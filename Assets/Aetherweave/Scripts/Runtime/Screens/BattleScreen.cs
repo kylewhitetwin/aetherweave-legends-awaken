@@ -12,11 +12,12 @@ namespace Aetherweave
         {
             public BattleUnit unit;
             public RectTransform rt;
-            public Image art, frame, hp, shield, energy, marker, weak, glow;
+            public Image art, frame, hp, shield, energy, marker, weak, glow, ultGlow, ultRim, aura, auraRim;
             public Text status;
             public CanvasGroup group;
             public Vector2 home;
-            public float phase;
+            public float phase, bob, w, h;
+            public bool ultWasReady;
         }
 
         static bool auto, fast;
@@ -24,7 +25,7 @@ namespace Aetherweave
         BattleEngine eng;
         RectTransform field, units, fx, dock, timeline;
         Text waveText, whoText, hintText, skillLabel, ultLabel, skillCd;
-        Button atkBtn, skillBtn, ultBtn, autoBtn, fastBtn;
+        Button atkBtn, skillBtn, ultBtn, defBtn, autoBtn, fastBtn;
         Image ultFill, skillShade;
         readonly Dictionary<int, UnitView> views = new Dictionary<int, UnitView>();
         BattleUnit selected;
@@ -101,12 +102,13 @@ namespace Aetherweave
             UI.HLayout(timeline, 10, 0, TextAnchor.MiddleLeft);
 
             var acts = UI.Node("Actions", dock);
-            UI.Place(acts, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-30, 10), new Vector2(560, 190));
+            UI.Place(acts, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-30, 10), new Vector2(720, 190));
             UI.HLayout(acts, 22, 0, TextAnchor.LowerRight);
             Text dummy;
             atkBtn = ActionButton(acts, "Attack", 116, new Color32(200, 168, 255, 255), 0, out dummy);
             skillBtn = ActionButton(acts, "Skill", 116, UI.Gold, 1, out skillLabel);
             ultBtn = ActionButton(acts, "Ultimate", 156, new Color32(255, 208, 96, 255), 2, out ultLabel);
+            defBtn = ActionButton(acts, "Defend", 104, new Color32(150, 205, 255, 255), 3, out dummy);
             var sb = skillBtn.GetComponent<Image>();
             skillShade = UI.Image(sb.transform, new Color(0, 0, 0, 0.7f), UI.Circle, "Cooldown");
             UI.Fill(skillShade.rectTransform);
@@ -132,6 +134,7 @@ namespace Aetherweave
             var ic = UI.Image(circle.transform, Color.white, kind == 2 ? UI.Star : kind == 1 ? UI.Diamond : UI.Diamond, "Icon");
             UI.Fill(ic.rectTransform, size * 0.28f, size * 0.28f, size * 0.28f, size * 0.28f);
             if (kind == 0) { ic.sprite = UI.Diamond; ic.color = new Color(1, 1, 1, 0.85f); ic.rectTransform.localEulerAngles = new Vector3(0, 0, 0); }
+            if (kind == 3) { ic.sprite = UI.Shield; ic.color = new Color(1, 1, 1, 0.92f); }
             labelText = UI.Text(col, label, 24, UI.Ink, TextAnchor.UpperCenter, true, FontStyle.Italic);
             UI.Place(labelText.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 2), new Vector2(size + 60, 56));
             UI.Shadow(labelText, 2);
@@ -162,12 +165,23 @@ namespace Aetherweave
             UI.Place(v.glow.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -h / 2), new Vector2(w * 1.6f, h * 1.4f));
             var shadow = UI.Image(v.rt, new Color(0, 0, 0, 0.55f), UI.Soft, "Shadow");
             UI.Place(shadow.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 52), new Vector2(w * 1.1f, 40));
+            v.w = w; v.h = h;
+            if (u.isHero)
+            {
+                // ultimate-ready glow: a soft halo plus a bright rim behind the frame
+                v.ultGlow = UI.Image(v.rt, Cfg.ultimateReadyGlow, UI.Soft, "UltGlow");
+                UI.Place(v.ultGlow.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -h / 2), new Vector2(w * 2f, h * 1.7f));
+                v.ultRim = UI.Image(v.rt, Cfg.ultimateReadyGlow, UI.Rounded, "UltRim");
+                UI.Place(v.ultRim.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, 8), new Vector2(w + 16, h + 16));
+                v.ultGlow.gameObject.SetActive(false); v.ultRim.gameObject.SetActive(false);
+            }
             v.frame = UI.Image(v.rt, ec, UI.Rounded, "Frame");
             UI.Place(v.frame.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(w, h));
             var box = Widgets.PortraitBox(v.frame.transform, u.Art, Color.white);
             UI.Fill(box.rectTransform, 4, 4, 4, 4);
             v.art = box.transform.GetChild(0).GetComponent<Image>();
-            if (u.isHero && u.hero != null) v.art.color = u.hero.GetTint(u.costume);
+            v.art.color = u.Tint;
+            BuildAura(v);
             var plate = UI.Node("Plate", v.rt);
             UI.Place(plate, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 30), new Vector2(w + 20, 26));
             UI.HLayout(plate, 4, 0, TextAnchor.MiddleLeft);
@@ -231,10 +245,20 @@ namespace Aetherweave
             v.frame.color = cur ? Color.white : ElementInfo.Color(u.element);
             v.glow.color = ElementInfo.Color(u.element) * new Color(1, 1, 1, cur ? 0.85f : 0.4f);
             v.marker.gameObject.SetActive(!u.isHero && u == selected && !u.dead);
+            if (v.aura != null) v.aura.gameObject.SetActive(u.defending && !u.dead);
+            if (v.ultGlow != null)
+            {
+                bool ready = !u.dead && u.energy >= Cfg.ultimateCost;
+                v.ultGlow.gameObject.SetActive(ready); v.ultRim.gameObject.SetActive(ready);
+                if (ready && !v.ultWasReady) { Popup(v, "Ultimate ready!", Cfg.ultimateReadyGlow, 24); AudioManager.I.Sfx("buff"); }
+                v.ultWasReady = ready;
+            }
             bool weak = !u.isHero && eng.current != null && eng.current.isHero && ElementInfo.Beats(eng.current.element, u.element);
             v.weak.gameObject.SetActive(weak && !u.dead);
             var s = "";
             if (u.taunt > 0) s += "<color=#ffe08a>TAUNT</color>  ";
+            if (u.defending) s += "<color=#bfe4ff>GUARD</color>  ";
+            if (u.enraged) s += "<color=#ff7a5a>ENRAGED</color>  ";
             foreach (var b in u.buffs) s += (b.value > 0 ? "<color=#9f9>" : "<color=#f99>") + b.stat + (b.value > 0 ? "↑" : "↓") + "</color> ";
             v.status.text = s;
         }
@@ -302,6 +326,7 @@ namespace Aetherweave
             if (k == KeyCode.Alpha1) Choose(0);
             if (k == KeyCode.Alpha2) Choose(1);
             if (k == KeyCode.Alpha3) Choose(2);
+            if (k == KeyCode.Alpha4) Choose(3);
         }
 
         // ---------- loop ----------
@@ -374,7 +399,7 @@ namespace Aetherweave
         void ShowActions(BattleUnit u)
         {
             SetActionsVisible(true);
-            hintText.text = "Choose an action. Tap an enemy to change target. Keys 1, 2, 3.";
+            hintText.text = "Tap an enemy to target. Keys 1-4. Defend: " + Mathf.RoundToInt(Cfg.defendDamageReduction * 100) + "% less damage until your next turn, +" + Cfg.energyOnDefend + " energy.";
             skillLabel.text = u.hero.skill.name;
             ultLabel.text = u.hero.ultimate.name;
             skillShade.gameObject.SetActive(u.cooldown > 0);
@@ -411,14 +436,37 @@ namespace Aetherweave
                         Flash(); Shake(0.8f);
                         break;
                     case BattleEventType.BossSpecial:
-                        Banner(e.text, true);
-                        AudioManager.I.Sfx("boss");
-                        yield return Wait(0.5f);
+                        if (e.source != null && e.source.enemy != null && e.source.enemy.bossHero != null && Cfg.heroBossCutIn)
+                        {
+                            var bh = e.source.enemy.bossHero;
+                            yield return CutInArt(e.source.Art, e.source.Tint, e.source.name, e.text, e.source.element, bh.ultimate.effect, true);
+                            Flash(); Shake(0.6f);
+                        }
+                        else
+                        {
+                            Banner(e.text, true);
+                            AudioManager.I.Sfx("boss");
+                            yield return Wait(0.5f);
+                        }
+                        break;
+                    case BattleEventType.Defend:
+                        if (tv == null) break;
+                        if (e.effect != null) AudioManager.I.PlayEffect(e.effect); else AudioManager.I.Sfx("shield");
+                        Burst(tv, col, e.effect);
+                        Popup(tv, "Defend  +" + e.amount + " energy", new Color32(191, 228, 255, 255), 26);
+                        Refresh(tv);
+                        yield return Wait(0.35f);
+                        break;
+                    case BattleEventType.Trait:
+                        if (tv != null) Popup(tv, e.text, new Color32(255, 170, 120, 255), 26);
+                        AudioManager.I.Sfx("debuff");
+                        yield return Wait(0.25f);
                         break;
                     case BattleEventType.Damage:
                         if (tv == null) break;
                         Burst(tv, col, e.effect);
-                        Popup(tv, e.amount + (e.crit ? "!" : "") + (e.weak ? "  WEAK" : ""), e.crit ? new Color32(255, 208, 74, 255) : e.resisted ? new Color32(170, 170, 187, 255) : (Color32)Color.white, e.crit ? 44 : 34);
+                        Popup(tv, e.amount + (e.crit ? "!" : "") + (e.weak ? "  WEAK" : "") + (e.guarded ? "  GUARD" : ""), e.crit ? new Color32(255, 208, 74, 255) : e.guarded ? new Color32(191, 228, 255, 255) : e.resisted ? new Color32(170, 170, 187, 255) : (Color32)Color.white, e.crit ? 44 : 34);
+                        if (e.guarded && tv.aura != null) PulseAura(tv);
                         if (e.effect != null && !string.IsNullOrEmpty(e.effect.soundKey) && e.effect.soundKey != "hit") AudioManager.I.PlayEffect(e.effect);
                         AudioManager.I.Sfx(e.crit ? "crit" : "hit");
                         if (e.weak) AudioManager.I.Sfx("weak");
@@ -527,7 +575,7 @@ namespace Aetherweave
         void Hurt(UnitView v)
         {
             var art = v.art;
-            var baseColor = v.unit.isHero && v.unit.hero != null ? v.unit.hero.GetTint(v.unit.costume) : Color.white;
+            var baseColor = v.unit.Tint;
             UI.Tween(0.3f, k =>
             {
                 if (art == null) return;
@@ -574,26 +622,33 @@ namespace Aetherweave
         IEnumerator CutIn(BattleUnit u, string ultName)
         {
             if (u == null || !u.isHero || (u.hero != null && !u.hero.ultimate.playCutIn)) { AudioManager.I.Sfx("ult"); yield return Wait(0.3f); yield break; }
-            AudioManager.I.PlayEffect(u.hero.ultimate.effect);
-            AudioManager.I.Sfx("ult");
+            yield return CutInArt(u.hero.GetBattleSprite(u.costume), u.hero.GetTint(u.costume), u.hero.displayName, ultName, u.element, u.hero.ultimate.effect, false);
+        }
+
+        /// <summary>Full-screen ultimate cut-in. Enemy cut-ins come from the right with a darker band.</summary>
+        IEnumerator CutInArt(Sprite artSprite, Color tint, string whoName, string ultName, Element element, BattleEffect effect, bool enemy)
+        {
+            if (effect != null) AudioManager.I.PlayEffect(effect);
+            AudioManager.I.Sfx(enemy ? "boss" : "ult");
             var o = UI.Fill(UI.Node("CutIn", fx));
             var dim = UI.Image(o, new Color(0, 0, 0, 0.55f), UI.White, "Dim"); UI.Fill(dim.rectTransform);
             var band = UI.Image(o, Color.white, UI.White, "Band");
-            var g = band.gameObject.AddComponent<UIGradient>(); g.top = ElementInfo.Color(u.element); g.bottom = new Color32(11, 6, 22, 255);
+            var g = band.gameObject.AddComponent<UIGradient>(); g.top = enemy ? Color.Lerp(ElementInfo.Color(element), new Color32(120, 20, 40, 255), 0.5f) : ElementInfo.Color(element); g.bottom = new Color32(11, 6, 22, 255);
             UI.Place(band.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(2600, 520));
-            band.rectTransform.localEulerAngles = new Vector3(0, 0, 7);
+            band.rectTransform.localEulerAngles = new Vector3(0, 0, enemy ? -7 : 7);
             for (int i = 0; i < 14; i++)
             {
                 var line = UI.Image(band.transform, new Color(1, 1, 1, 0.16f), UI.White, "Speed");
                 UI.Place(line.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(i * 190, Random.Range(-220f, 220f)), new Vector2(Random.Range(120f, 340f), 4));
             }
-            var art = UI.FadedArt(o, u.hero.GetBattleSprite(u.costume), u.hero.GetTint(u.costume));
-            UI.Place(art.rectTransform, new Vector2(0.3f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(900, 900));
-            var who = UI.Text(o, u.hero.displayName, 34, Color.white, TextAnchor.MiddleRight, true);
-            UI.Place(who.rectTransform, new Vector2(0.93f, 0.56f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(1100, 50));
-            var nm = UI.Text(o, ultName, 92, new Color32(255, 226, 140, 255), TextAnchor.MiddleRight, true, FontStyle.BoldAndItalic);
+            var art = UI.FadedArt(o, artSprite, tint);
+            UI.Place(art.rectTransform, new Vector2(enemy ? 0.7f : 0.3f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(900, 900));
+            var who = UI.Text(o, whoName, 34, Color.white, enemy ? TextAnchor.MiddleLeft : TextAnchor.MiddleRight, true);
+            UI.Place(who.rectTransform, new Vector2(enemy ? 0.07f : 0.93f, 0.56f), new Vector2(enemy ? 0 : 1, 0.5f), Vector2.zero, new Vector2(1100, 50));
+            var nm = UI.Text(o, ultName, 92, enemy ? new Color32(255, 150, 140, 255) : new Color32(255, 226, 140, 255), enemy ? TextAnchor.MiddleLeft : TextAnchor.MiddleRight, true, FontStyle.BoldAndItalic);
             UI.Outline(nm, new Color(0, 0, 0, 0.8f), 3);
-            UI.Place(nm.rectTransform, new Vector2(0.93f, 0.46f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(1300, 120));
+            UI.Place(nm.rectTransform, new Vector2(enemy ? 0.07f : 0.93f, 0.46f), new Vector2(enemy ? 0 : 1, 0.5f), Vector2.zero, new Vector2(1300, 120));
+            float dir = enemy ? -1 : 1;
             var cg = o.gameObject.AddComponent<CanvasGroup>();
             cg.blocksRaycasts = false;
             float dur = Cfg.ultimateCutInSeconds / Speed, t = 0;
@@ -602,14 +657,57 @@ namespace Aetherweave
                 t += Time.unscaledDeltaTime;
                 float k = Mathf.Clamp01(t / dur);
                 float inK = UI.EaseOut(Mathf.Clamp01(k * 4));
-                art.rectTransform.anchoredPosition = new Vector2(Mathf.Lerp(-700, 0, inK) + k * 60, 0);
+                art.rectTransform.anchoredPosition = new Vector2(dir * (Mathf.Lerp(-700, 0, inK) + k * 60), 0);
                 band.rectTransform.localScale = new Vector3(1, Mathf.Clamp01(k * 6), 1);
-                nm.rectTransform.anchoredPosition = new Vector2(Mathf.Lerp(400, 0, UI.EaseOut(Mathf.Clamp01(k * 3 - 0.3f))), 0);
+                nm.rectTransform.anchoredPosition = new Vector2(dir * Mathf.Lerp(400, 0, UI.EaseOut(Mathf.Clamp01(k * 3 - 0.3f))), 0);
                 cg.alpha = k > 0.85f ? 1 - (k - 0.85f) / 0.15f : 1;
-                foreach (Transform s in band.transform) s.localPosition += new Vector3(-3000 * Time.unscaledDeltaTime, 0, 0);
+                foreach (Transform s in band.transform) s.localPosition += new Vector3(-dir * 3000 * Time.unscaledDeltaTime, 0, 0);
                 yield return null;
             }
             Object.Destroy(o.gameObject);
+        }
+
+        // ---------- defend aura ----------
+
+        BattleEffect DefendFx { get { return Cfg.defendEffect; } }
+
+        static Sprite AuraFill(AuraShape s) { return s == AuraShape.Hexagon ? UI.Hexagon : s == AuraShape.Ring ? UI.Ring : UI.Circle; }
+        static Sprite AuraEdge(AuraShape s) { return s == AuraShape.Hexagon ? UI.HexRing : UI.Ring; }
+
+        void BuildAura(UnitView v)
+        {
+            if (!v.unit.isHero) return;
+            var fxd = DefendFx;
+            if (fxd != null && !fxd.showAura) return;
+            var shape = fxd != null ? fxd.auraShape : AuraShape.Bubble;
+            float size = Mathf.Max(v.w, v.h) * (fxd != null ? fxd.auraScale : 1.15f);
+            v.aura = UI.Image(v.rt, Color.white, AuraFill(shape), "DefendAura");
+            UI.Place(v.aura.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -v.h / 2), new Vector2(size, size));
+            v.aura.raycastTarget = false;
+            v.auraRim = UI.Image(v.aura.transform, Color.white, AuraEdge(shape), "Rim");
+            UI.Fill(v.auraRim.rectTransform);
+            v.auraRim.gameObject.SetActive(fxd == null || fxd.auraRim);
+            v.aura.gameObject.SetActive(false);
+        }
+
+        void AnimateAura(UnitView v, float t)
+        {
+            var fxd = DefendFx;
+            Color c = fxd != null ? fxd.color : new Color(0.6f, 0.85f, 1f, 1f);
+            float op = fxd != null ? fxd.auraOpacity : 0.55f;
+            float speed = fxd != null ? fxd.auraPulseSpeed : 2f;
+            float grow = fxd != null ? fxd.auraPulseSize : 0.06f;
+            float k = speed > 0 ? 0.5f + 0.5f * Mathf.Sin(t * speed * Mathf.PI * 2f) : 0.5f;
+            bool ringOnly = fxd != null && fxd.auraShape == AuraShape.Ring;
+            v.aura.color = new Color(c.r, c.g, c.b, ringOnly ? op : op * Mathf.Lerp(0.35f, 0.55f, k));
+            v.auraRim.color = new Color(Mathf.Min(1, c.r + 0.25f), Mathf.Min(1, c.g + 0.25f), Mathf.Min(1, c.b + 0.25f), Mathf.Clamp01(op * 1.6f));
+            v.aura.rectTransform.localScale = Vector3.one * (1f + grow * k);
+        }
+
+        void PulseAura(UnitView v)
+        {
+            var a = v.aura;
+            UI.Tween(0.25f, k => { if (a != null) a.rectTransform.localScale = Vector3.one * (1.18f - 0.18f * k); });
         }
 
         // ---------- end ----------
@@ -696,11 +794,31 @@ namespace Aetherweave
                 if (shakeTime <= 0) { shakeOffset = Vector2.zero; shakeAmount = 0; }
             }
             field.anchoredPosition = shakeOffset;
+            var cfg = Cfg;
+            float dt = Time.unscaledDeltaTime;
+            var cur = eng != null ? eng.current : null;
+            bool heroTurn = cur != null && cur.isHero && !ended;
             foreach (var v in views.Values)
             {
                 if (v.rt == null) continue;
-                v.rt.anchoredPosition = v.home + new Vector2(0, Mathf.Sin(t * 2.2f + v.phase) * 5f);
+                var u = v.unit;
+                // the acting unit (and, on a hero's turn, the targeted enemy) bobs; everyone else breathes gently
+                bool active = !u.dead && !ended && (u == cur || (heroTurn && u == selected));
+                v.bob = Mathf.MoveTowards(v.bob, active ? 1f : 0f, dt * 3f);
+                float speed = Mathf.Lerp(0.3f, Mathf.Max(0.05f, cfg.activeBobSpeed), v.bob);
+                v.phase += dt * speed * Mathf.PI * 2f;
+                float amp = Mathf.Lerp(cfg.idleBobHeight, cfg.activeBobHeight, v.bob);
+                v.rt.anchoredPosition = v.home + new Vector2(0, Mathf.Sin(v.phase) * amp);
                 if (v.marker.gameObject.activeSelf) v.marker.rectTransform.anchoredPosition = new Vector2(0, 8 + Mathf.Abs(Mathf.Sin(t * 4)) * 8);
+                if (v.ultGlow != null && v.ultGlow.gameObject.activeSelf)
+                {
+                    float k = 0.5f + 0.5f * Mathf.Sin(t * cfg.ultimateGlowPulse * Mathf.PI * 2f);
+                    var c = cfg.ultimateReadyGlow;
+                    v.ultGlow.color = new Color(c.r, c.g, c.b, Mathf.Lerp(0.35f, 0.9f, k));
+                    v.ultGlow.rectTransform.localScale = Vector3.one * Mathf.Lerp(0.95f, 1.08f, k);
+                    v.ultRim.color = new Color(c.r, c.g, c.b, Mathf.Lerp(0.55f, 1f, k));
+                }
+                if (v.aura != null && v.aura.gameObject.activeSelf) AnimateAura(v, t);
             }
         }
 

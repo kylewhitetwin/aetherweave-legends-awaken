@@ -17,6 +17,9 @@ namespace Aetherweave
         public List<BattleEffect> effects = new List<BattleEffect>();
         public BattleConfig battle;
         public GachaConfig gacha;
+        public ShopConfig shop;
+        [Tooltip("Version of the default content this database was built from. Used to offer content updates.")]
+        public int contentVersion;
 
         [Header("Art")]
         public Sprite keyArt;
@@ -38,6 +41,14 @@ namespace Aetherweave
         public int storyBondReward = 20;
         public int talkBond = 4;
         public int talksPerDay = 5;
+
+        [Header("Interact")]
+        [Tooltip("Background of the Interact room. Falls back to the 'home' background.")]
+        public Sprite interactBackground;
+        [Tooltip("Taps per hero per day that give hearts (bond).")]
+        public int interactTapsPerDay = 3;
+        [Tooltip("Bond points per heart. 100 points = one bond level.")]
+        public int interactBondPerTap = 6;
 
         [Header("Economy")]
         public int startingGems = 4800;

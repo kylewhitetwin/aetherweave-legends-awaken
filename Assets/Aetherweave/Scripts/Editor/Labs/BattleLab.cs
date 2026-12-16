@@ -27,7 +27,7 @@ namespace Aetherweave.EditorTools
         {
             if (!LabUtil.RequireDB(out db)) return;
             if (db.battle == null) { EditorGUILayout.HelpBox("The Game Database has no Battle Config.", MessageType.Error); return; }
-            tab = GUILayout.Toolbar(tab, new[] { "Rules", "Stages", "Enemies", "Simulator" }, GUILayout.Height(26));
+            tab = GUILayout.Toolbar(tab, new[] { "Rules", "Stages", "Monsters", "Simulator" }, GUILayout.Height(26));
             switch (tab)
             {
                 case 0: RulesGUI(); break;
@@ -176,51 +176,19 @@ namespace Aetherweave.EditorTools
 
         void EnemiesGUI()
         {
-            EditorGUILayout.BeginHorizontal();
-            EditorGUILayout.BeginVertical(GUILayout.Width(240));
+            EditorGUILayout.HelpBox("Monsters and hero bosses have their own lab: art, tiers, stats, traits, boss specials and a scaling table.", MessageType.Info);
+            if (GUILayout.Button("Open Monster Lab", GUILayout.Height(32))) MonsterLab.Open();
+            LabUtil.Header("Quick list");
             listScroll = EditorGUILayout.BeginScrollView(listScroll);
             foreach (var e in db.enemies)
             {
                 if (e == null) continue;
                 var r = EditorGUILayout.GetControlRect(false, 40);
-                if (e == enemy) EditorGUI.DrawRect(r, new Color(0.3f, 0.45f, 0.8f, 0.35f));
-                LabUtil.DrawSprite(new Rect(r.x + 2, r.y + 2, 36, 36), e.portrait, Color.white);
-                GUI.Label(new Rect(r.x + 44, r.y + 10, r.width, 20), e.displayName + (e.isBoss ? "  (boss)" : ""));
-                if (Event.current.type == EventType.MouseDown && r.Contains(Event.current.mousePosition)) { enemy = e; Event.current.Use(); Repaint(); }
+                LabUtil.DrawSprite(new Rect(r.x + 2, r.y + 2, 36, 36), e.portrait, e.tint);
+                GUI.Label(new Rect(r.x + 44, r.y + 10, r.width - 160, 20), e.displayName + "  ·  tier " + e.tier + (e.isBoss ? "  (boss)" : ""));
+                if (GUI.Button(new Rect(r.xMax - 100, r.y + 8, 96, 24), "Edit")) MonsterLab.Open(e);
             }
             EditorGUILayout.EndScrollView();
-            if (GUILayout.Button("+ New enemy", GUILayout.Height(26)))
-            {
-                var e = LabUtil.CreateAsset<EnemyData>(LabUtil.DataRoot + "/Enemies", "NewEnemy");
-                e.id = "enemy_" + System.DateTime.Now.ToString("HHmmss");
-                Undo.RecordObject(db, "Add enemy"); db.enemies.Add(e); LabUtil.Dirty(db);
-                enemy = e;
-            }
-            EditorGUILayout.EndVertical();
-            EditorGUILayout.BeginVertical();
-            if (enemy == null) EditorGUILayout.HelpBox("Select an enemy. HP and ATK multiply the per-level enemy numbers in Rules.", MessageType.Info);
-            else
-            {
-                var so = new SerializedObject(enemy);
-                so.Update();
-                EditorGUILayout.BeginHorizontal();
-                LabUtil.Preview(enemy.portrait, 140, Color.white);
-                EditorGUILayout.BeginVertical();
-                var it = so.GetIterator();
-                it.NextVisible(true);
-                while (it.NextVisible(false)) EditorGUILayout.PropertyField(it, true);
-                EditorGUILayout.EndVertical();
-                EditorGUILayout.EndHorizontal();
-                if (so.ApplyModifiedProperties()) LabUtil.Dirty(enemy);
-                LabUtil.Header("Appears in");
-                foreach (var s in db.stages)
-                {
-                    if (s == null) continue;
-                    foreach (var w in s.waves) if (w.enemies.Contains(enemy)) { EditorGUILayout.LabelField(s.id + " " + s.displayName); break; }
-                }
-            }
-            EditorGUILayout.EndVertical();
-            EditorGUILayout.EndHorizontal();
         }
 
         // ---------- simulator ----------

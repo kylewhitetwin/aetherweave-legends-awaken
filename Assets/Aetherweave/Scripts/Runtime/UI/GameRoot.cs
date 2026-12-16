@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle }
+    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop }
 
     /// <summary>Base for every screen. Screens build their UI from code into <see cref="root"/>.</summary>
     public abstract class GameScreen
@@ -39,7 +39,7 @@ namespace Aetherweave
         readonly Stack<GameObject> modals = new Stack<GameObject>();
         Text gemsText, goldText;
         readonly Dictionary<ScreenId, Button> navButtons = new Dictionary<ScreenId, Button>();
-        Image heroesDot;
+        Image heroesDot, interactDot;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
@@ -144,18 +144,24 @@ namespace Aetherweave
             UI.Fill(row, 28, 0, 28, 0);
             UI.HLayout(row, 10, 0, TextAnchor.MiddleLeft);
             var logo = UI.Text(row, Game.DB != null ? Game.DB.gameTitle : "Aetherweave", 40, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(logo, 300, 70);
-            var navs = new[] { ScreenId.Home, ScreenId.Campaign, ScreenId.Summon, ScreenId.Heroes, ScreenId.Team };
+            UI.Size(logo, 250, 70);
+            logo.resizeTextForBestFit = true; logo.resizeTextMinSize = 24; logo.resizeTextMaxSize = 40;
+            var navs = new[] { ScreenId.Home, ScreenId.Campaign, ScreenId.Summon, ScreenId.Heroes, ScreenId.Team, ScreenId.Interact, ScreenId.Shop };
             foreach (var id in navs)
             {
                 var sid = id;
-                var b = UI.Button(row, id.ToString(), () => Navigate(sid), BtnStyle.Ghost, 26);
-                UI.Size(b, 170, 58);
+                var b = UI.Button(row, id.ToString(), () => Navigate(sid), BtnStyle.Ghost, 24);
+                UI.Size(b, 142, 58);
                 navButtons[id] = b;
                 if (id == ScreenId.Heroes)
                 {
                     heroesDot = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");
                     UI.Place(heroesDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -10), new Vector2(16, 16));
+                }
+                if (id == ScreenId.Interact)
+                {
+                    interactDot = UI.Image(b.transform, UI.Pink, UI.Heart, "Dot");
+                    UI.Place(interactDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -10), new Vector2(18, 18));
                 }
             }
             var spacer = UI.Node("Spacer", row); UI.Size(spacer, -1, -1, 1);
@@ -169,7 +175,7 @@ namespace Aetherweave
         {
             var p = UI.Image(row, new Color(0, 0, 0, 0.4f), UI.Pill, "Counter");
             UI.Outline(p, UI.Line, 1);
-            UI.Size(p, 200, 54);
+            UI.Size(p, 180, 54);
             var d = UI.Image(p.transform, dot, UI.Diamond, "Icon");
             UI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(30, 30));
             var t = UI.Text(p.transform, "0", 28, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold);
@@ -184,11 +190,12 @@ namespace Aetherweave
             goldText.text = Game.Save.gold.ToString("N0");
             foreach (var kv in navButtons)
             {
-                bool on = kv.Key == CurrentId || (CurrentId == ScreenId.HeroDetail && kv.Key == ScreenId.Heroes);
+                bool on = kv.Key == CurrentId || (CurrentId == ScreenId.HeroDetail && kv.Key == ScreenId.Heroes) || (CurrentId == ScreenId.InteractRoom && kv.Key == ScreenId.Interact);
                 var txt = kv.Value.GetComponentsInChildren<Text>(true);
                 if (txt.Length > 0) txt[0].color = on ? UI.Gold : UI.Mute;
             }
             if (heroesDot != null) heroesDot.gameObject.SetActive(Game.UnreadAll() > 0);
+            if (interactDot != null) interactDot.gameObject.SetActive(Game.PetsLeftAll() > 0);
         }
 
         // ---------- navigation ----------
@@ -208,6 +215,9 @@ namespace Aetherweave
                 case ScreenId.HeroDetail: current = new HeroDetailScreen((CharacterData)arg); break;
                 case ScreenId.Team: current = new TeamScreen(); break;
                 case ScreenId.Battle: current = new BattleScreen((StageData)arg); break;
+                case ScreenId.Interact: current = new InteractScreen(); break;
+                case ScreenId.InteractRoom: current = new InteractRoomScreen((CharacterData)arg); break;
+                case ScreenId.Shop: current = new ShopScreen(); break;
             }
             topBar.gameObject.SetActive(current.ShowTopBar);
             UI.Fill(screenLayer, 0, current.ShowTopBar ? 96 : 0, 0, 0);
@@ -374,7 +384,7 @@ namespace Aetherweave
         {
             if (current != null) current.Update();
             if (Story != null) Story.Tick();
-            KeyCode[] keys = { KeyCode.Space, KeyCode.Return, KeyCode.KeypadEnter, KeyCode.Escape, KeyCode.Alpha1, KeyCode.Alpha2, KeyCode.Alpha3 };
+            KeyCode[] keys = { KeyCode.Space, KeyCode.Return, KeyCode.KeypadEnter, KeyCode.Escape, KeyCode.Alpha1, KeyCode.Alpha2, KeyCode.Alpha3, KeyCode.Alpha4 };
             foreach (var k in keys)
             {
                 bool down;

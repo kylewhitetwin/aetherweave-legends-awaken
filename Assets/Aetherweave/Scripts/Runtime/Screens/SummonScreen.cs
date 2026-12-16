@@ -34,7 +34,7 @@ namespace Aetherweave
             left.anchorMin = new Vector2(0, 0); left.anchorMax = new Vector2(1, 1);
             left.offsetMin = new Vector2(40, 30); left.offsetMax = new Vector2(-460, -30);
             UI.VLayout(left, 14);
-            Widgets.Header(left, "Summon", "Each summon costs " + cfg.costPerPull + " Aether Gems. A 4-star or better every " + cfg.pity4 + " summons; a 5-star by summon " + cfg.hardPity + ".");
+            Widgets.Header(left, "Summon", "Each summon costs " + cfg.costPerPull + " Aether Gems or one Summon Ticket (you have " + Game.Save.tickets + "). A 4-star or better every " + cfg.pity4 + " summons; a 5-star by summon " + cfg.hardPity + ".");
             var art = Widgets.PortraitBox(left, b.image, Color.white, "Banner");
             UI.Size(art, -1, 640);
             UI.Outline(art, UI.GoldDark, 3);
@@ -54,13 +54,12 @@ namespace Aetherweave
                 foreach (var f in b.featured4) if (f != null) UI.Tag(row, "4-star " + f.displayName, UI.RarityColor(4));
             }
             var pr = Widgets.Row(left, 80, 18);
-            var one = UI.Button(pr, "Summon ×1\n<size=20>" + cfg.costPerPull + " gems</size>", () => Pull(b, 1), BtnStyle.Gold, 28);
+            var one = UI.Button(pr, "Summon ×1\n<size=20>" + PriceLabel(1) + "</size>", () => Pull(b, 1), BtnStyle.Gold, 28);
             UI.Size(one, 260, 80);
-            one.interactable = Game.Save.gems >= cfg.costPerPull;
-            int multiCost = cfg.costPerPull * cfg.multiPullCount;
-            var ten = UI.Button(pr, "Summon ×" + cfg.multiPullCount + "\n<size=20>" + multiCost.ToString("N0") + " gems</size>", () => Pull(b, cfg.multiPullCount), BtnStyle.Gold, 28);
+            one.interactable = Game.CanAffordPulls(1);
+            var ten = UI.Button(pr, "Summon ×" + cfg.multiPullCount + "\n<size=20>" + PriceLabel(cfg.multiPullCount) + "</size>", () => Pull(b, cfg.multiPullCount), BtnStyle.Gold, 28);
             UI.Size(ten, 260, 80);
-            ten.interactable = Game.Save.gems >= multiCost;
+            ten.interactable = Game.CanAffordPulls(cfg.multiPullCount);
             string pityText = "5-star pity <b>" + p.pity5 + "</b>/" + cfg.hardPity + "   ·   4-star pity <b>" + p.pity4 + "</b>/" + cfg.pity4;
             if (b.featured5 != null) pityText += p.guaranteed ? "\n<color=#ffc54a>Next 5-star is " + b.featured5.displayName + "</color>" : "\n" + Mathf.RoundToInt(b.featured5Chance * 100) + "% chance the next 5-star is featured";
             var pt = UI.Text(pr, pityText, 22, UI.Mute);
@@ -116,12 +115,15 @@ namespace Aetherweave
             return ((int)(c.r * 255)).ToString("x2") + ((int)(c.g * 255)).ToString("x2") + ((int)(c.b * 255)).ToString("x2");
         }
 
+        static string PriceLabel(int n)
+        {
+            if (Game.UsesTickets(n)) return n + " ticket" + (n > 1 ? "s" : "") + " (" + Game.Save.tickets + " owned)";
+            return (n * Game.DB.gacha.costPerPull).ToString("N0") + " gems";
+        }
+
         void Pull(BannerData b, int n)
         {
-            var cfg = Game.DB.gacha;
-            int cost = n * cfg.costPerPull;
-            if (Game.Save.gems < cost) { GameRoot.I.Toast("Not enough Aether Gems"); return; }
-            Game.Save.gems -= cost;
+            if (!Game.PayPulls(n)) { GameRoot.I.Toast("Not enough Aether Gems or Summon Tickets. Visit the Shop for more."); return; }
             var rng = new System.Random();
             var results = new List<PullResult>();
             var p = Game.Pity(b.id);
@@ -223,7 +225,7 @@ namespace Aetherweave
             UI.HLayout(row, 20, 0, TextAnchor.MiddleCenter);
             UI.Place(row, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 60), new Vector2(800, 80));
             var cfg = Game.DB.gacha;
-            if (results.Count > 1 && Game.Save.gems >= cfg.costPerPull * results.Count)
+            if (results.Count > 1 && Game.CanAffordPulls(results.Count))
                 UI.Size(UI.Button(row, "Summon ×" + results.Count + " again", () => { Object.Destroy(o.gameObject); again(); }), 340, 72);
             UI.Size(UI.Button(row, "Done", () => { Object.Destroy(o.gameObject); done(); }, BtnStyle.Dark), 220, 72);
         }

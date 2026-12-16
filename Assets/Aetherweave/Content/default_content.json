@@ -32,7 +32,7 @@
    "rarity": 5,
    "element": "fire",
    "role": "DPS",
-   "weapon": "Catalyst \u00b7 Cards",
+   "weapon": "Catalyst · Cards",
    "personality": "Roguish",
    "quote": "Every fight is a wager, and he never bets against himself.",
    "skillName": "Marked Card",
@@ -82,7 +82,7 @@
    "rarity": 5,
    "element": "verdant",
    "role": "Healer",
-   "weapon": "Catalyst \u00b7 Codex",
+   "weapon": "Catalyst · Codex",
    "personality": "Cool",
    "quote": "Has read every book in the Aether Archive. Twice. Annotated.",
    "skillName": "Verdant Annotation",
@@ -603,76 +603,188 @@
  ],
  "enemies": [
   {
-   "id": "raider",
-   "name": "Ashfang Raider",
-   "element": "fire",
-   "hpMul": 1,
-   "atkMul": 1,
-   "speed": 98,
-   "boss": false
-  },
-  {
-   "id": "acolyte",
-   "name": "Hexbound Acolyte",
-   "element": "arcane",
-   "hpMul": 0.8,
-   "atkMul": 1.2,
-   "speed": 106,
-   "boss": false
-  },
-  {
-   "id": "brute",
-   "name": "Thornback Brute",
+   "id": "mossling",
+   "name": "Mossling",
    "element": "verdant",
-   "hpMul": 1.5,
-   "atkMul": 0.9,
-   "speed": 86,
-   "boss": false
-  },
-  {
-   "id": "lurker",
-   "name": "Mire Lurker",
-   "element": "tide",
-   "hpMul": 1.2,
-   "atkMul": 1,
-   "speed": 94,
-   "boss": false
-  },
-  {
-   "id": "sentinel",
-   "name": "Gilded Sentinel",
-   "element": "solar",
-   "hpMul": 1.4,
-   "atkMul": 1,
+   "hpMul": 0.75,
+   "atkMul": 0.7,
+   "defMul": 0.8,
    "speed": 90,
-   "boss": false
+   "boss": false,
+   "tier": 1,
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "A wobbling heap of living moss. Harmless alone, a nuisance in a crowd."
   },
   {
-   "id": "gravemaw",
-   "name": "Gravemaw, Ash Warlord",
+   "id": "cinderbat",
+   "name": "Cinder Bat",
    "element": "fire",
-   "hpMul": 5,
-   "atkMul": 1.35,
-   "speed": 100,
-   "boss": true
+   "hpMul": 0.7,
+   "atkMul": 0.9,
+   "defMul": 0.8,
+   "speed": 122,
+   "boss": false,
+   "tier": 2,
+   "trait": "Drain",
+   "traitChance": 1,
+   "traitPower": 0.3,
+   "desc": "Ember-winged and quick. Drinks a little life with every bite."
   },
   {
-   "id": "moloch",
-   "name": "Moloch Brassborn",
+   "id": "reefjaw",
+   "name": "Reefjaw Crab",
+   "element": "tide",
+   "hpMul": 1.25,
+   "atkMul": 0.9,
+   "defMul": 1.4,
+   "speed": 86,
+   "boss": false,
+   "tier": 3,
+   "trait": "Harden",
+   "traitChance": 0.35,
+   "traitPower": 0.12,
+   "desc": "Coral-crusted claws and a shell that keeps getting thicker."
+  },
+  {
+   "id": "thornboar",
+   "name": "Thornback Boar",
+   "element": "verdant",
+   "hpMul": 1.35,
+   "atkMul": 1.15,
+   "defMul": 1.1,
+   "speed": 96,
+   "boss": false,
+   "tier": 4,
+   "trait": "Sunder",
+   "traitChance": 0.35,
+   "traitPower": 0.25,
+   "desc": "Charges headlong. Its thorns tear armour open."
+  },
+  {
+   "id": "gloommoth",
+   "name": "Gloomwing Moth",
+   "element": "arcane",
+   "hpMul": 1.0,
+   "atkMul": 1.25,
+   "defMul": 0.9,
+   "speed": 112,
+   "boss": false,
+   "tier": 5,
+   "trait": "Weaken",
+   "traitChance": 0.4,
+   "traitPower": 0.2,
+   "desc": "Its dust saps the strength from anyone it touches."
+  },
+  {
+   "id": "sungolem",
+   "name": "Sunforged Golem",
    "element": "solar",
-   "hpMul": 6,
-   "atkMul": 1.45,
-   "speed": 92,
-   "boss": true
+   "hpMul": 1.9,
+   "atkMul": 1.1,
+   "defMul": 1.6,
+   "speed": 78,
+   "boss": false,
+   "tier": 6,
+   "trait": "Harden",
+   "traitChance": 0.45,
+   "traitPower": 0.15,
+   "desc": "A temple guardian woken by loose threads. Slow, but almost unbreakable."
   },
   {
-   "id": "nyx",
-   "name": "Nyx Hollowcrown",
+   "id": "direwolf",
+   "name": "Ashmaw Direwolf",
+   "element": "fire",
+   "hpMul": 1.45,
+   "atkMul": 1.35,
+   "defMul": 1.0,
+   "speed": 120,
+   "boss": false,
+   "tier": 7,
+   "trait": "TwinStrike",
+   "traitChance": 0.35,
+   "traitPower": 0.65,
+   "desc": "Hunts in pairs and bites twice before you can blink."
+  },
+  {
+   "id": "stormdrake",
+   "name": "Abyssal Stormdrake",
+   "element": "tide",
+   "hpMul": 2.3,
+   "atkMul": 1.55,
+   "defMul": 1.25,
+   "speed": 104,
+   "boss": false,
+   "tier": 8,
+   "trait": "Enrage",
+   "traitChance": 1,
+   "traitPower": 0.4,
+   "desc": "A sky-sea drake. Wound it and the storm in its chest breaks loose."
+  },
+  {
+   "id": "boss_elden",
+   "name": "Elden, Threadbound",
+   "element": "verdant",
+   "hpMul": 4.4,
+   "atkMul": 1.4,
+   "defMul": 1.1,
+   "speed": 98,
+   "boss": true,
+   "tier": 3,
+   "hero": "elden",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "The grove-keeper, bound by stolen threads. His healing now feeds the moss."
+  },
+  {
+   "id": "boss_caelum",
+   "name": "Caelum, Threadbound",
+   "element": "arcane",
+   "hpMul": 5.0,
+   "atkMul": 1.3,
+   "defMul": 1.1,
+   "speed": 108,
+   "boss": true,
+   "tier": 5,
+   "hero": "caelum",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "The silver-tongued duelist, his eclipse turned on his friends."
+  },
+  {
+   "id": "boss_durgan",
+   "name": "Durgan, Threadbound",
+   "element": "fire",
+   "hpMul": 6.0,
+   "atkMul": 1.45,
+   "defMul": 1.15,
+   "speed": 100,
+   "boss": true,
+   "tier": 7,
+   "hero": "durgan",
+   "trait": "Enrage",
+   "traitChance": 1,
+   "traitPower": 0.3,
+   "desc": "The pit champion, his frenzy fed by a thousand loose threads."
+  },
+  {
+   "id": "boss_vesper",
+   "name": "Vesper, Threadbound",
    "element": "arcane",
    "hpMul": 6.5,
    "atkMul": 1.55,
-   "speed": 112,
-   "boss": true
+   "defMul": 1.2,
+   "speed": 114,
+   "boss": true,
+   "tier": 8,
+   "hero": "vesper",
+   "trait": "Weaken",
+   "traitChance": 0.3,
+   "traitPower": 0.2,
+   "desc": "The shadow of the Eclipse Spire, bound at its very peak."
   }
  ],
  "stages": [
@@ -685,18 +797,19 @@
    "waves": [
     {
      "enemies": [
-      "raider",
-      "raider"
+      "mossling",
+      "mossling"
      ]
     },
     {
      "enemies": [
-      "raider",
-      "acolyte"
+      "mossling",
+      "cinderbat"
      ]
     }
    ],
-   "intro": "stage_1-1"
+   "intro": "stage_1-1",
+   "outro": ""
   },
   {
    "id": "1-2",
@@ -707,42 +820,44 @@
    "waves": [
     {
      "enemies": [
-      "raider",
-      "brute"
+      "cinderbat",
+      "mossling"
      ]
     },
     {
      "enemies": [
-      "acolyte",
-      "raider",
-      "raider"
+      "cinderbat",
+      "mossling",
+      "cinderbat"
      ]
     }
    ],
-   "intro": "stage_1-2"
+   "intro": "stage_1-2",
+   "outro": ""
   },
   {
    "id": "1-3",
    "name": "Mossy Colonnade",
    "chapter": 0,
    "level": 3,
-   "boss": false,
+   "boss": true,
    "waves": [
     {
      "enemies": [
-      "brute",
-      "lurker"
+      "reefjaw",
+      "mossling"
      ]
     },
     {
      "enemies": [
-      "lurker",
-      "acolyte",
-      "brute"
+      "mossling",
+      "boss_elden",
+      "cinderbat"
      ]
     }
    ],
-   "intro": "stage_1-3"
+   "intro": "stage_1-3",
+   "outro": "stage_1-3_after"
   },
   {
    "id": "1-4",
@@ -753,20 +868,20 @@
    "waves": [
     {
      "enemies": [
-      "lurker",
-      "lurker",
-      "raider"
+      "reefjaw",
+      "reefjaw",
+      "cinderbat"
      ]
     },
     {
      "enemies": [
-      "brute",
-      "acolyte",
-      "lurker"
+      "thornboar",
+      "reefjaw"
      ]
     }
    ],
-   "intro": "stage_1-4"
+   "intro": "stage_1-4",
+   "outro": ""
   },
   {
    "id": "1-5",
@@ -777,49 +892,51 @@
    "waves": [
     {
      "enemies": [
-      "sentinel",
-      "raider"
+      "thornboar",
+      "cinderbat"
      ]
     },
     {
      "enemies": [
-      "sentinel",
-      "acolyte",
-      "brute"
+      "thornboar",
+      "reefjaw",
+      "gloommoth"
      ]
     },
     {
      "enemies": [
-      "sentinel",
-      "sentinel"
+      "gloommoth",
+      "gloommoth"
      ]
     }
    ],
-   "intro": "stage_1-5"
+   "intro": "stage_1-5",
+   "outro": ""
   },
   {
    "id": "1-6",
-   "name": "Gravemaw's Throne",
+   "name": "The Shattered Throne",
    "chapter": 0,
    "level": 8,
    "boss": true,
    "waves": [
     {
      "enemies": [
-      "raider",
-      "acolyte",
-      "raider"
+      "gloommoth",
+      "thornboar",
+      "cinderbat"
      ]
     },
     {
      "enemies": [
-      "raider",
-      "gravemaw",
-      "raider"
+      "gloommoth",
+      "boss_caelum",
+      "thornboar"
      ]
     }
    ],
-   "intro": "stage_1-6"
+   "intro": "stage_1-6",
+   "outro": "stage_1-6_after"
   },
   {
    "id": "2-1",
@@ -830,20 +947,20 @@
    "waves": [
     {
      "enemies": [
-      "acolyte",
-      "lurker",
-      "acolyte"
+      "gloommoth",
+      "reefjaw",
+      "gloommoth"
      ]
     },
     {
      "enemies": [
-      "sentinel",
-      "brute",
-      "sentinel"
+      "sungolem",
+      "thornboar"
      ]
     }
    ],
-   "intro": "stage_2-1"
+   "intro": "stage_2-1",
+   "outro": ""
   },
   {
    "id": "2-2",
@@ -854,26 +971,27 @@
    "waves": [
     {
      "enemies": [
-      "raider",
-      "raider",
-      "raider"
+      "direwolf",
+      "direwolf"
      ]
     },
     {
      "enemies": [
-      "lurker",
-      "sentinel",
-      "lurker"
+      "sungolem",
+      "gloommoth",
+      "sungolem"
      ]
     },
     {
      "enemies": [
-      "brute",
-      "brute"
+      "direwolf",
+      "thornboar",
+      "direwolf"
      ]
     }
    ],
-   "intro": "stage_2-2"
+   "intro": "stage_2-2",
+   "outro": ""
   },
   {
    "id": "2-3",
@@ -884,20 +1002,21 @@
    "waves": [
     {
      "enemies": [
-      "sentinel",
-      "sentinel",
-      "sentinel"
+      "sungolem",
+      "direwolf",
+      "sungolem"
      ]
     },
     {
      "enemies": [
-      "raider",
-      "moloch",
-      "acolyte"
+      "direwolf",
+      "boss_durgan",
+      "sungolem"
      ]
     }
    ],
-   "intro": "stage_2-3"
+   "intro": "stage_2-3",
+   "outro": "stage_2-3_after"
   },
   {
    "id": "2-4",
@@ -908,32 +1027,32 @@
    "waves": [
     {
      "enemies": [
-      "acolyte",
-      "acolyte",
-      "lurker"
+      "stormdrake",
+      "gloommoth"
      ]
     },
     {
      "enemies": [
-      "sentinel",
-      "brute",
-      "acolyte"
+      "direwolf",
+      "stormdrake",
+      "sungolem"
      ]
     },
     {
      "enemies": [
-      "acolyte",
-      "nyx",
-      "acolyte"
+      "stormdrake",
+      "boss_vesper",
+      "stormdrake"
      ]
     }
    ],
-   "intro": "stage_2-4"
+   "intro": "stage_2-4",
+   "outro": "stage_2-4_after"
   }
  ],
  "chapters": [
-  "Chapter I \u00b7 The Shattered Arches",
-  "Chapter II \u00b7 Skyreach Isles"
+  "Chapter I · The Shattered Arches",
+  "Chapter II · Skyreach Isles"
  ],
  "greetings": [
   {
@@ -4532,17 +4651,20 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The Aether threads above the Shattered Arches flicker like a candle in the wind."
+     "text": "Grey light falls through the broken arches. Something squelches in the rubble.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "bartholomew",
-     "text": "Weaver. You are awake at last. Raiders have reached the outer arches."
+     "text": "Weaver. You are awake at last. The ruins are crawling with Mosslings.",
+     "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
-     "text": "They're stomping all over the temple steps! Can we go bite them? Please?"
+     "speaker": "hildergrant",
+     "text": "Moss that walks. And here I thought this morning could not get stranger.",
+     "choices": []
     },
     {
      "kind": "Choice",
@@ -4550,19 +4672,20 @@
      "text": "",
      "choices": [
       {
-       "text": "Let's drive them out.",
-       "reply": "Spoken like a commander. Stay behind my shield."
+       "text": "Where did they come from?",
+       "reply": "The Aether threads were stolen. Where they snapped, beasts twisted into monsters."
       },
       {
-       "text": "Who are they?",
-       "reply": "Ashfang raiders. Gravemaw's pack. They burn what they cannot steal."
+       "text": "Let's clear them out.",
+       "reply": "Spoken like a commander. Stay behind my shield."
       }
      ]
     },
     {
      "kind": "Say",
-     "speaker": "hildergrant",
-     "text": "Three to one odds. My favourite kind of evening."
+     "speaker": "bartholomew",
+     "text": "Mend the threads, and the wilds calm again. Begin here.",
+     "choices": []
     }
    ]
   },
@@ -4576,22 +4699,35 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Torn banners hang over the hall where the Weavers once held council."
+     "text": "Ember-winged bats circle the old banner hall, nipping at the woven wards.",
+     "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "elden",
-     "text": "These banners are woven with old wards. The raiders are cutting them down one by one."
+     "speaker": "tezca",
+     "text": "Cinder Bats! They're chewing the banners! Those are VERY old banners!",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "hildergrant",
-     "text": "Vandals. No sense of style."
+     "text": "They bite, then they drink. Keep them off our healers.",
+     "choices": []
     },
     {
-     "kind": "Say",
-     "speaker": "elden",
-     "text": "Every ward that falls weakens the Aetherweave itself. We should hurry."
+     "kind": "Choice",
+     "speaker": "tezca",
+     "text": "",
+     "choices": [
+      {
+       "text": "Can we save the wards?",
+       "reply": "If we're quick! I'll pounce first. You aim!"
+      },
+      {
+       "text": "Stay close to me.",
+       "reply": "Close? I can do close. I am excellent at close."
+      }
+     ]
     }
    ]
   },
@@ -4605,22 +4741,83 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Morning mist curls between the columns. Something large is moving in the moss."
+     "text": "The colonnade is overgrown. Green threads pulse in the vines like veins.",
+     "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "durgan",
-     "text": "HA! I smell a Thornback! Big, ugly, and slow!"
+     "speaker": "bartholomew",
+     "text": "Those threads lead to the grove. Elden keeps the grove.",
+     "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "caelum",
-     "text": "You could be describing yourself, darling."
+     "speaker": "enemy:boss_elden",
+     "text": "Leave, Weaver. The moss has asked me to keep you out.",
+     "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "durgan",
-     "text": "...Fair. Let's go!"
+     "speaker": "tezca",
+     "text": "Elden? Your eyes are all... threaded. That isn't you!",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bartholomew",
+     "text": "",
+     "choices": [
+      {
+       "text": "We cut the threads.",
+       "reply": "Gently, if we can. Quickly, if we must."
+      },
+      {
+       "text": "Elden, fight it!",
+       "reply": "He hears you. But the threads hold him fast."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_1-3_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Elden, Unbound",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The green threads go slack and drift away like pollen.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "...My head is quiet again. Forgive me. I was a puppet with a garden in it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "Someone is gathering the stolen threads. Heroes are being bound, one by one.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "elden",
+     "text": "",
+     "choices": [
+      {
+       "text": "Then we free them all.",
+       "reply": "Then I hope your arms are strong, Weaver. There will be many."
+      },
+      {
+       "text": "Rest now.",
+       "reply": "Rest? No. I will tend your wounds instead. Lead on."
+      }
+     ]
     }
    ]
   },
@@ -4634,30 +4831,33 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The stairway descends into black water. Lurkers watch from below."
+     "text": "The stairway descends into black water. Coral-crusted claws click on the steps.",
+     "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "caelum",
-     "text": "Mire Lurkers. They prefer to drag their dinner down the stairs."
+     "speaker": "bram",
+     "text": "Reefjaws. Hit 'em before their shells harden, or you'll be at it all night.",
+     "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
-     "text": "I'm not anybody's dinner!"
+     "speaker": "hildergrant",
+     "text": "And if a boar charges down those stairs, I am stepping aside.",
+     "choices": []
     },
     {
      "kind": "Choice",
-     "speaker": "bartholomew",
+     "speaker": "bram",
      "text": "",
      "choices": [
       {
-       "text": "Stay close, everyone.",
-       "reply": "Formation, then. Slow and steady."
+       "text": "Smash the shells!",
+       "reply": "Now you're talking my language!"
       },
       {
-       "text": "Tezca, scout ahead.",
-       "reply": "(Tezca is already gone, tail high.) ...I suppose that answers that."
+       "text": "Watch for boars.",
+       "reply": "Heh. Already hear one snorting."
       }
      ]
     }
@@ -4673,17 +4873,35 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Golden sentinels guard the last gate. They were built to protect the Weavers."
+     "text": "Thornback boars root through the gatehouse. Gloomwing moths drift between the pillars.",
+     "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "elden",
-     "text": "Someone has rewritten their orders. They will not recognise you, Weaver."
+     "speaker": "noct",
+     "text": "Do not breathe the moth dust. It steals the strength from your arms.",
+     "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Then we break them gently, and mend them after."
+     "speaker": "tezca",
+     "text": "Then I'll hold my breath! ...For how long?",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "noct",
+     "text": "",
+     "choices": [
+      {
+       "text": "Defend if it gets rough.",
+       "reply": "Wise. A raised guard turns a killing blow into a bruise."
+      },
+      {
+       "text": "Strike first.",
+       "reply": "Then strike true. I will sing you through it."
+      }
+     ]
     }
    ]
   },
@@ -4691,48 +4909,89 @@
    "id": "stage_1-6",
    "owner": "",
    "episode": -1,
-   "title": "The Ash Warlord",
+   "title": "The Shattered Throne",
    "background": "night",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the shattered throne room, a crowned wolf sits among stolen Aether threads."
+     "text": "In the shattered throne room, a figure lounges on a broken throne, wrapped in violet threads.",
+     "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "enemy:gravemaw",
-     "text": "So the last Weaver crawls out of the ruins. How quaint."
-    },
-    {
-     "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Gravemaw. You burned my chapel."
-    },
-    {
-     "kind": "Say",
-     "speaker": "enemy:gravemaw",
-     "text": "I have burned many chapels. Remind me which one was yours?"
-    },
-    {
-     "kind": "Choice",
-     "speaker": "bartholomew",
-     "text": "",
-     "choices": [
-      {
-       "text": "We end this tonight.",
-       "reply": "For the Briar. For the living."
-      },
-      {
-       "text": "Give back the threads.",
-       "reply": "He will not. So we take them."
-      }
-     ]
+     "speaker": "enemy:boss_caelum",
+     "text": "Weaver, darling. You're late. I have been dueling shadows for hours.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "hildergrant",
-     "text": "All in, then."
+     "text": "Caelum. You owe me thirty gold and an apology.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:boss_caelum",
+     "text": "Cut my threads and I will pay both. Fail, and I keep the gold.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "hildergrant",
+     "text": "",
+     "choices": [
+      {
+       "text": "All in, then.",
+       "reply": "All in. My favourite way to lose a friend's money."
+      },
+      {
+       "text": "We'll free you, Caelum.",
+       "reply": "He's still in there. Smug as ever. Good sign."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_1-6_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Caelum, Unbound",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The violet threads snap one by one, ringing like harp strings.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "Ah. That is much better. I was being terribly rude, wasn't I?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "The threads go up, Weaver. Up to the Skyreach Isles. Whoever stole them is building something there.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "caelum",
+     "text": "",
+     "choices": [
+      {
+       "text": "Then we go up.",
+       "reply": "Splendid. I do love a dramatic ascent."
+      },
+      {
+       "text": "Pay Hildergrant first.",
+       "reply": "...Must I? Very well. Thirty gold. And the apology. Later."
+      }
+     ]
     }
    ]
   },
@@ -4746,22 +5005,35 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Beyond the arches, the Skyreach Isles drift on Aether currents."
+     "text": "Islands drift above the clouds. Golden temple guardians wake as you land.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "aurelian",
-     "text": "The Floating Market. My court traded pearls here, long ago."
-    },
-    {
-     "kind": "Say",
-     "speaker": "ishan",
-     "text": "And by my reckoning, we are only slightly off course."
+     "text": "Sunforged Golems. My ancestors built them to guard these isles.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "aurelian",
-     "text": "Something is wrong. The merchants have all fled."
+     "text": "The stolen threads have woken them without a master. They will not stop on their own.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "aurelian",
+     "text": "",
+     "choices": [
+      {
+       "text": "Can they be stopped?",
+       "reply": "Their cores. Strike while their shells are thin."
+      },
+      {
+       "text": "Your ancestors built big.",
+       "reply": "We did everything big. It is a family failing."
+      }
+     ]
     }
    ]
   },
@@ -4775,17 +5047,35 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The cloudrail sways over a mile of empty sky."
+     "text": "A narrow bridge crosses open sky. Ashmaw Direwolves pace along the rails.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "kael",
-     "text": "...Bridge. Long. Enemies."
+     "text": "Direwolves. They hit twice. Don't blink.",
+     "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "griff",
-     "text": "Heh! Love a man of few words. Let's crash it."
+     "speaker": "bram",
+     "text": "I never blink. Ask anyone.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "kael",
+     "text": "",
+     "choices": [
+      {
+       "text": "Guard the rear.",
+       "reply": "Fine. Nothing gets past me."
+      },
+      {
+       "text": "Race you across.",
+       "reply": "...You're on."
+      }
+     ]
     }
    ]
   },
@@ -4799,17 +5089,26 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Heat pours from a forge carved into a floating mountain. Something enormous hammers inside."
+     "text": "Heat pours from a forge carved into a floating mountain. Something enormous hammers inside.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "bram",
-     "text": "That's Moloch Brassborn. Pit legend. Never lost a fight."
+     "text": "That's... Durgan Ironhide. Pit legend. Never lost a fight.",
+     "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "durgan",
-     "text": "Neither have I! Let's see who blinks first!"
+     "speaker": "enemy:boss_durgan",
+     "text": "WHO INTERRUPTS THE FORGE? THE THREADS SAY HIT. SO I HIT.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "He's bound. Look at his eyes. Durgan would never fight for a thread.",
+     "choices": []
     },
     {
      "kind": "Choice",
@@ -4825,11 +5124,48 @@
        "reply": "With you calling the shots? Yeah. I think we can."
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "stage_2-3_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Durgan, Unbound",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The forge fire gutters. Durgan drops to one knee, laughing.",
+     "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "enemy:moloch",
-     "text": "WHO DARES INTERRUPT THE FORGE?"
+     "speaker": "durgan",
+     "text": "HA! First loss of my life, and I don't even remember throwing the punches!",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "Next time, Weaver, we fight properly. Fists only. No threads.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "durgan",
+     "text": "",
+     "choices": [
+      {
+       "text": "Deal.",
+       "reply": "A deal! And a drink after. My treat."
+      },
+      {
+       "text": "Join us instead.",
+       "reply": "Join? Hmph. ...Fine. Only because you hit hard."
+      }
+     ]
     }
    ]
   },
@@ -4843,22 +5179,68 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The spire pierces the clouds. Above it, the sun is going dark."
-    },
-    {
-     "kind": "Say",
-     "speaker": "vesper",
-     "text": "Nyx Hollowcrown. She ran the Eclipse Guild. I know her tricks."
+     "text": "The spire pierces the clouds. Above it, the sun is going dark.",
+     "choices": []
     },
     {
      "kind": "Say",
      "speaker": "noct",
-     "text": "I have already written her requiem. Shall we perform it?"
+     "text": "The threads all end here. And so does Vesper.",
+     "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "enemy:nyx",
-     "text": "Little shadow. You came home at last."
+     "speaker": "enemy:boss_vesper",
+     "text": "Little Weaver. You came all this way to be unravelled.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "Vesper never says little. Something is speaking through her.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "noct",
+     "text": "",
+     "choices": [
+      {
+       "text": "Together, then.",
+       "reply": "Together. I have already written the requiem. For the threads."
+      },
+      {
+       "text": "Hold on, Vesper.",
+       "reply": "She heard you. Her blade arm hesitated. Now!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_2-4_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Dawn Returns",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The last threads unwind from the spire and fall like silver rain. The sun returns.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "vesper",
+     "text": "...Tch. Don't look at me like that. I'm fine.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "vesper",
+     "text": "Whoever did this is still out there. They wanted heroes as puppets. We should make them regret it.",
+     "choices": []
     },
     {
      "kind": "Choice",
@@ -4866,12 +5248,12 @@
      "text": "",
      "choices": [
       {
-       "text": "Together, as always.",
-       "reply": "...Together."
+       "text": "We will.",
+       "reply": "Good. I'd hate to have been rescued for nothing."
       },
       {
-       "text": "I'll protect you too.",
-       "reply": "Tch. Fine. Watch my back, then."
+       "text": "Welcome back.",
+       "reply": "...Thanks. Really."
       }
      ]
     }
@@ -4882,7 +5264,7 @@
   {
    "id": "dawn",
    "name": "Dawnfeather's Call",
-   "subtitle": "Limited \u00b7 Tezca rate-up",
+   "subtitle": "Limited · Tezca rate-up",
    "image": "banner",
    "featured5": "tezca",
    "featured4": [
@@ -4895,7 +5277,7 @@
   {
    "id": "std",
    "name": "Aetherweave Chronicle",
-   "subtitle": "Standard \u00b7 Permanent",
+   "subtitle": "Standard · Permanent",
    "image": "keyart",
    "featured5": "",
    "featured4": [],
@@ -4944,5 +5326,297 @@
   "bulwark": {
    "d": "Shields every ally for 30% of this hero's max HP and taunts for 2 turns."
   }
+ },
+ "shop": {
+  "armorySlots": 6,
+  "refreshGems": 50,
+  "tonicXp": 400,
+  "treatBond": 60,
+  "items": [
+   {
+    "id": "daily_treat",
+    "name": "Daily Treat",
+    "desc": "A free honey cake, once a day.",
+    "kind": "BondTreat",
+    "section": "Deals",
+    "currency": "Gold",
+    "price": 0,
+    "amount": 1,
+    "dailyLimit": 1,
+    "icon": "treat"
+   },
+   {
+    "id": "deal_tonic",
+    "name": "Tonic Crate",
+    "desc": "Three Wild Tonics at a discount.",
+    "kind": "XpTonic",
+    "section": "Deals",
+    "currency": "Gold",
+    "price": 1500,
+    "amount": 3,
+    "dailyLimit": 1,
+    "icon": "tonic"
+   },
+   {
+    "id": "deal_ticket",
+    "name": "Lucky Ticket",
+    "desc": "One Summon Ticket, discounted. Once a day.",
+    "kind": "SummonTicket",
+    "section": "Deals",
+    "currency": "Gems",
+    "price": 100,
+    "amount": 1,
+    "dailyLimit": 1,
+    "icon": "ticket"
+   },
+   {
+    "id": "ticket1",
+    "name": "Summon Ticket",
+    "desc": "Exchange for one summon on any banner.",
+    "kind": "SummonTicket",
+    "section": "Summoning",
+    "currency": "Gems",
+    "price": 160,
+    "amount": 1,
+    "icon": "ticket"
+   },
+   {
+    "id": "ticket10",
+    "name": "Ticket Bundle",
+    "desc": "Ten Summon Tickets for a full ten-summon.",
+    "kind": "SummonTicket",
+    "section": "Summoning",
+    "currency": "Gems",
+    "price": 1500,
+    "amount": 10,
+    "icon": "tickets"
+   },
+   {
+    "id": "ticket_gold",
+    "name": "Gold-forged Ticket",
+    "desc": "One Summon Ticket, bought with gold. Three a day.",
+    "kind": "SummonTicket",
+    "section": "Summoning",
+    "currency": "Gold",
+    "price": 12000,
+    "amount": 1,
+    "dailyLimit": 3,
+    "icon": "ticket"
+   },
+   {
+    "id": "tonic",
+    "name": "Wild Tonic",
+    "desc": "Gives a hero 400 EXP. Use it on the hero's Stats tab.",
+    "kind": "XpTonic",
+    "section": "Supplies",
+    "currency": "Gold",
+    "price": 600,
+    "amount": 1,
+    "icon": "tonic"
+   },
+   {
+    "id": "treat",
+    "name": "Honey Treat",
+    "desc": "A favourite snack. +60 bond. Give it in Interact or on Bond & Stories.",
+    "kind": "BondTreat",
+    "section": "Supplies",
+    "currency": "Gold",
+    "price": 900,
+    "amount": 1,
+    "icon": "treat"
+   },
+   {
+    "id": "shard",
+    "name": "Awakening Shard",
+    "desc": "Awakens any hero by one level (+8% stats).",
+    "kind": "AwakeningShard",
+    "section": "Supplies",
+    "currency": "Gems",
+    "price": 900,
+    "amount": 1,
+    "dailyLimit": 2,
+    "icon": "shard"
+   },
+   {
+    "id": "gems_gold",
+    "name": "Gem Exchange",
+    "desc": "Trade gold for Aether Gems. Five a day.",
+    "kind": "Gems",
+    "section": "Exchange",
+    "currency": "Gold",
+    "price": 5000,
+    "amount": 100,
+    "dailyLimit": 5,
+    "icon": "gems_small"
+   },
+   {
+    "id": "gold_gems",
+    "name": "Gold Sack",
+    "desc": "Trade gems for a sack of gold.",
+    "kind": "Gold",
+    "section": "Exchange",
+    "currency": "Gems",
+    "price": 100,
+    "amount": 6000,
+    "icon": "gold"
+   },
+   {
+    "id": "gems_chest",
+    "name": "Aether Chest",
+    "desc": "A chest of gems for the big spenders of gold. Once a day.",
+    "kind": "Gems",
+    "section": "Exchange",
+    "currency": "Gold",
+    "price": 40000,
+    "amount": 1000,
+    "dailyLimit": 1,
+    "icon": "gems_chest"
+   }
+  ],
+  "gear": [
+   {
+    "id": "w_talon",
+    "name": "Sunforged Talon",
+    "slot": "Weapon",
+    "rarity": 3,
+    "stat": "ATK",
+    "value": 18,
+    "currency": "Gold",
+    "price": 2500,
+    "icon": "claw"
+   },
+   {
+    "id": "w_thorn",
+    "name": "Thornsteel Edge",
+    "slot": "Weapon",
+    "rarity": 3,
+    "stat": "ATK",
+    "value": 18,
+    "currency": "Gold",
+    "price": 2500,
+    "icon": "blade"
+   },
+   {
+    "id": "w_bow",
+    "name": "Windstring Bow",
+    "slot": "Weapon",
+    "rarity": 3,
+    "stat": "ATK",
+    "value": 20,
+    "currency": "Gold",
+    "price": 2800,
+    "icon": "bow"
+   },
+   {
+    "id": "w_axe",
+    "name": "Ironhide Cleaver",
+    "slot": "Weapon",
+    "rarity": 4,
+    "stat": "ATK",
+    "value": 30,
+    "currency": "Gold",
+    "price": 7000,
+    "icon": "axe"
+   },
+   {
+    "id": "w_staff",
+    "name": "Moonshard Staff",
+    "slot": "Weapon",
+    "rarity": 4,
+    "stat": "ATK",
+    "value": 30,
+    "currency": "Gold",
+    "price": 7000,
+    "icon": "staff"
+   },
+   {
+    "id": "w_fang",
+    "name": "Tidebreaker Fang",
+    "slot": "Weapon",
+    "rarity": 4,
+    "stat": "ATK",
+    "value": 32,
+    "currency": "Gems",
+    "price": 300,
+    "icon": "claw"
+   },
+   {
+    "id": "w_jade",
+    "name": "Jade Obsidian Claw",
+    "slot": "Weapon",
+    "rarity": 5,
+    "stat": "ATK",
+    "value": 46,
+    "currency": "Gems",
+    "price": 900,
+    "icon": "claw"
+   },
+   {
+    "id": "w_dawn",
+    "name": "Dawnbreaker Blade",
+    "slot": "Weapon",
+    "rarity": 5,
+    "stat": "ATK",
+    "value": 46,
+    "currency": "Gems",
+    "price": 900,
+    "icon": "blade"
+   },
+   {
+    "id": "r_charm",
+    "name": "Owl-feather Charm",
+    "slot": "Relic",
+    "rarity": 3,
+    "stat": "DEF",
+    "value": 11,
+    "currency": "Gold",
+    "price": 2200,
+    "icon": "charm"
+   },
+   {
+    "id": "r_locket",
+    "name": "Pearl Locket",
+    "slot": "Relic",
+    "rarity": 4,
+    "stat": "HP",
+    "value": 200,
+    "currency": "Gold",
+    "price": 6500,
+    "icon": "locket"
+   },
+   {
+    "id": "r_lantern",
+    "name": "Lantern of Dawn",
+    "slot": "Relic",
+    "rarity": 4,
+    "stat": "SPD",
+    "value": 5,
+    "currency": "Gems",
+    "price": 280,
+    "icon": "lantern"
+   },
+   {
+    "id": "r_card",
+    "name": "Lucky Card",
+    "slot": "Relic",
+    "rarity": 5,
+    "stat": "SPD",
+    "value": 8,
+    "currency": "Gems",
+    "price": 850,
+    "icon": "charm"
+   },
+   {
+    "id": "r_rosary",
+    "name": "Briar Rosary",
+    "slot": "Relic",
+    "rarity": 5,
+    "stat": "HP",
+    "value": 310,
+    "currency": "Gems",
+    "price": 850,
+    "icon": "locket"
+   }
+  ]
  }
 }

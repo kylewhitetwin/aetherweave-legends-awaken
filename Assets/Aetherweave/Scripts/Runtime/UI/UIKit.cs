@@ -26,7 +26,7 @@ namespace Aetherweave
         public static readonly Color Pink = new Color32(255, 106, 138, 255);
         public static readonly Color DarkText = new Color32(43, 22, 6, 255);
 
-        public static Sprite Rounded, RoundedSmall, Pill, Circle, Soft, Ring, Star, Heart, Diamond, White;
+        public static Sprite Rounded, RoundedSmall, Pill, Circle, Soft, Ring, Star, Heart, Diamond, White, Shield, Hexagon, HexRing;
 
         public static Color RarityColor(int r)
         {
@@ -48,6 +48,9 @@ namespace Aetherweave
             Diamond = Make(64, (x, y) => Edge(0.5f - (Mathf.Abs(x - 0.5f) + Mathf.Abs(y - 0.5f)), 64));
             Star = Make(128, StarShape);
             Heart = Make(128, HeartShape);
+            Shield = Make(128, ShieldShape);
+            Hexagon = Make(256, (x, y) => Edge(0.47f - Hex(x - 0.5f, y - 0.5f), 256));
+            HexRing = Make(256, (x, y) => { float d = Hex(x - 0.5f, y - 0.5f); return Mathf.Min(Edge(0.47f - d, 256), Edge(d - 0.43f, 256)); });
             var tex = new Texture2D(4, 4);
             var px = new Color[16];
             for (int i = 0; i < 16; i++) px[i] = Color.white;
@@ -96,6 +99,23 @@ namespace Aetherweave
             float f = Mathf.Abs(Mathf.Repeat(k, 1f) - 0.5f) * 2f;
             float rad = Mathf.Lerp(0.2f, 0.48f, f * f);
             return Mathf.Clamp01((rad - d) * 128 + 0.5f);
+        }
+
+        /// <summary>Distance to the edge of a flat-topped hexagon of "radius" 1 (scaled to the unit square).</summary>
+        static float Hex(float x, float y)
+        {
+            x = Mathf.Abs(x); y = Mathf.Abs(y);
+            return Mathf.Max(x * 0.8660254f + y * 0.5f, y);
+        }
+
+        static float ShieldShape(float x, float y)
+        {
+            float px = x - 0.5f, py = y - 0.5f;
+            // texture y runs bottom to top: flat top edge, rounded point at the bottom
+            if (py > 0.38f || Mathf.Abs(px) > 0.4f) return 0f;
+            if (py >= 0f) return 1f;
+            float w = 0.4f * Mathf.Sqrt(Mathf.Clamp01(1f - (py * py) / (0.46f * 0.46f)));
+            return Mathf.Clamp01((w - Mathf.Abs(px)) * 128 + 0.5f) * (py > -0.46f ? 1f : 0f);
         }
 
         static float HeartShape(float x, float y)

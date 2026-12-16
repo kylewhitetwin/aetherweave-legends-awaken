@@ -1,0 +1,174 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Aetherweave
+{
+    /// <summary>Shop rules: daily limits, the rotating Armory, purchases and the items they grant.</summary>
+    public static class Shop
+    {
+        static ShopConfig Cfg { get { return Game.DB.shop; } }
+
+        /// <summary>Resets daily limits and rolls new Armory stock when the day changes.</summary>
+        public static void Daily()
+        {
+            var s = Game.Save;
+            if (s.shopDate == Game.Today && s.armoryStock.Count > 0) return;
+            bool newDay = s.shopDate != Game.Today;
+            s.shopDate = Game.Today;
+            if (newDay) { s.purchases.Clear(); s.armoryRefreshes = 0; }
+            RollArmory(Game.Today.GetHashCode());
+        }
+
+        static void RollArmory(int seed)
+        {
+            var s = Game.Save;
+            s.armoryStock.Clear();
+            s.armoryBought.Clear();
+            if (Cfg == null) return;
+            var pool = new List<ShopItem>();
+            foreach (var i in Cfg.armory) if (i != null && i.enabled) pool.Add(i);
+            var rng = new System.Random(seed);
+            int n = Mathf.Min(Cfg.armorySlots, pool.Count);
+            for (int k = 0; k < n; k++)
+            {
+                int j = rng.Next(pool.Count);
+                s.armoryStock.Add(pool[j].id);
+                pool.RemoveAt(j);
+            }
+        }
+
+        public static int RefreshCost { get { return Cfg.refreshGems * (Game.Save.armoryRefreshes + 1); } }
+
+        public static bool RefreshArmory()
+        {
+            int cost = RefreshCost;
+            if (Game.Save.gems < cost) return false;
+            Game.Save.gems -= cost;
+            Game.Save.armoryRefreshes++;
+            RollArmory(Environment.TickCount);
+            Game.Commit();
+            return true;
+        }
+
+        public static List<ShopItem> ArmoryStock()
+        {
+            Daily();
+            var list = new List<ShopItem>();
+            foreach (var id in Game.Save.armoryStock)
+                foreach (var i in Cfg.armory) if (i != null && i.id == id) { list.Add(i); break; }
+            return list;
+        }
+
+        public static List<ShopItem> Section(ShopSection sec)
+        {
+            if (sec == ShopSection.Armory) return ArmoryStock();
+            var list = new List<ShopItem>();
+            foreach (var i in Cfg.items) if (i != null && i.enabled && i.section == sec) list.Add(i);
+            return list;
+        }
+
+        public static int Bought(string id)
+        {
+            foreach (var p in Game.Save.purchases) if (p.id == id) return p.count;
+            return 0;
+        }
+
+        /// <summary>Purchases left today, or -1 for no limit.</summary>
+        public static int Left(ShopItem i)
+        {
+            if (i.IsGear) return Game.Save.armoryBought.Contains(i.id) ? 0 : 1;
+            if (i.dailyLimit <= 0) return -1;
+            return Mathf.Max(0, i.dailyLimit - Bought(i.id));
+        }
+
+        public static int Wallet(Currency c) { return c == Currency.Gems ? Game.Save.gems : Game.Save.gold; }
+
+        public static bool CanAfford(ShopItem i) { return Wallet(i.currency) >= i.price; }
+
+        public static bool CanBuy(ShopItem i) { return Left(i) != 0 && CanAfford(i); }
+
+        /// <summary>Spends the price and grants the item. Returns a line describing what was received, or null.</summary>
+        public static string Buy(ShopItem i)
+        {
+            Daily();
+            if (!CanBuy(i)) return null;
+            if (i.currency == Currency.Gems) Game.Save.gems -= i.price; else Game.Save.gold -= i.price;
+            if (i.IsGear) Game.Save.armoryBought.Add(i.id);
+            else
+            {
+                PurchaseCount pc = null;
+                foreach (var p in Game.Save.purchases) if (p.id == i.id) pc = p;
+                if (pc == null) { pc = new PurchaseCount { id = i.id }; Game.Save.purchases.Add(pc); }
+                pc.count++;
+            }
+            string got = Grant(i);
+            Game.Commit();
+            return got;
+        }
+
+        static string Grant(ShopItem i)
+        {
+            var s = Game.Save;
+            switch (i.kind)
+            {
+                case ShopItemKind.Gems: s.gems += i.amount; return "+" + i.amount.ToString("N0") + " Aether Gems";
+                case ShopItemKind.Gold: s.gold += i.amount; return "+" + i.amount.ToString("N0") + " gold";
+                case ShopItemKind.SummonTicket: s.tickets += i.amount; return "+" + i.amount + " Summon Ticket" + (i.amount > 1 ? "s" : "");
+                case ShopItemKind.XpTonic: s.tonics += i.amount; return "+" + i.amount + " Wild Tonic" + (i.amount > 1 ? "s" : "");
+                case ShopItemKind.BondTreat: s.treats += i.amount; return "+" + i.amount + " Honey Treat" + (i.amount > 1 ? "s" : "");
+                case ShopItemKind.AwakeningShard: s.shards += i.amount; return "+" + i.amount + " Awakening Shard" + (i.amount > 1 ? "s" : "");
+                case ShopItemKind.Gear:
+                    s.gear.Add(new GearItem { id = "g" + (s.gearCounter++), name = i.displayName, slot = i.slot, rarity = i.rarity, stat = i.stat, value = i.statValue });
+                    return i.displayName + " added to your gear";
+            }
+            return null;
+        }
+
+        public static string PriceText(ShopItem i) { return i.price <= 0 ? "Free" : i.price.ToString("N0"); }
+
+        public static string Effect(ShopItem i)
+        {
+            if (i.IsGear) return "+" + i.statValue + " " + i.stat + " · " + i.slot;
+            switch (i.kind)
+            {
+                case ShopItemKind.Gems: return "×" + i.amount.ToString("N0") + " gems";
+                case ShopItemKind.Gold: return "×" + i.amount.ToString("N0") + " gold";
+                default: return "×" + i.amount;
+            }
+        }
+
+        // ---------- using items ----------
+
+        public static bool UseTonic(HeroSave h)
+        {
+            if (h == null || Game.Save.tonics <= 0 || h.level >= Game.DB.battle.maxLevel) return false;
+            Game.Save.tonics--;
+            Game.AddXp(h, Cfg.tonicXp);
+            Game.Commit();
+            return true;
+        }
+
+        /// <summary>Gives a Honey Treat. Returns true if bond rose a level.</summary>
+        public static bool UseTreat(string heroId, out bool used)
+        {
+            used = false;
+            var h = Game.Owned(heroId);
+            if (h == null || Game.Save.treats <= 0 || h.bond >= 5) return false;
+            Game.Save.treats--;
+            used = true;
+            bool up = Game.AddBond(heroId, Cfg.treatBond);
+            Game.Commit();
+            return up;
+        }
+
+        public static bool UseShard(HeroSave h)
+        {
+            if (h == null || Game.Save.shards <= 0 || h.awakening >= Game.DB.gacha.maxAwakening) return false;
+            Game.Save.shards--;
+            h.awakening++;
+            Game.Commit();
+            return true;
+        }
+    }
+}

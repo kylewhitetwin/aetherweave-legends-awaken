@@ -13,6 +13,11 @@ namespace Aetherweave
     public enum MusicTrack { None, Home, Battle, Story }
     public enum GearSlot { Weapon, Relic }
     public enum StatKind { HP, ATK, DEF, SPD }
+    public enum MonsterTrait { None, Drain, Harden, Sunder, Weaken, TwinStrike, Enrage }
+    public enum AuraShape { Bubble, Ring, Hexagon }
+    public enum ShopSection { Deals, Armory, Summoning, Supplies, Exchange }
+    public enum ShopItemKind { Gems, Gold, SummonTicket, Gear, XpTonic, BondTreat, AwakeningShard }
+    public enum Currency { Gold, Gems }
 
     public static class ElementInfo
     {

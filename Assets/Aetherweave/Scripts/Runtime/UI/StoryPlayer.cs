@@ -167,7 +167,12 @@ namespace Aetherweave
                     tint = line.speaker.GetTint(cos);
                     pitch = line.speaker.voicePitch;
                 }
-                else if (line.enemySpeaker != null) { speaker = line.enemySpeaker.displayName; portrait = line.enemySpeaker.portrait; pitch = 0.7f; }
+                else if (line.enemySpeaker != null)
+                {
+                    var en = line.enemySpeaker;
+                    speaker = en.displayName; portrait = en.portrait; tint = en.tint;
+                    pitch = en.bossHero != null ? en.bossHero.voicePitch * 0.85f : 0.7f;
+                }
                 if (!string.IsNullOrEmpty(line.speakerNameOverride)) speaker = line.speakerNameOverride;
             }
             if (portrait != currentArt && portrait != null)

@@ -165,6 +165,52 @@ namespace Aetherweave
             return true;
         }
 
+        // ---------- interact ----------
+
+        public static int PetsLeft(string id)
+        {
+            var h = Owned(id);
+            if (h == null) return 0;
+            if (h.petDate != Today) return DB.interactTapsPerDay;
+            return Mathf.Max(0, DB.interactTapsPerDay - h.petCount);
+        }
+
+        /// <summary>A tap in the Interact room. Returns true if it gave a heart.</summary>
+        public static bool Pet(string id, out bool bondUp)
+        {
+            bondUp = false;
+            var h = Owned(id);
+            if (h == null || PetsLeft(id) <= 0) return false;
+            if (h.petDate != Today) { h.petDate = Today; h.petCount = 0; }
+            h.petCount++;
+            bondUp = AddBond(id, DB.interactBondPerTap);
+            Commit();
+            return true;
+        }
+
+        public static int PetsLeftAll()
+        {
+            int n = 0;
+            foreach (var h in Save.heroes) if (DB.Character(h.id) != null) n += PetsLeft(h.id);
+            return n;
+        }
+
+        // ---------- summon payment ----------
+
+        /// <summary>Summon Tickets pay first when there are enough for the whole summon; otherwise gems.</summary>
+        public static bool UsesTickets(int pulls) { return Save.tickets >= pulls; }
+
+        public static bool CanAffordPulls(int pulls) { return UsesTickets(pulls) || Save.gems >= pulls * DB.gacha.costPerPull; }
+
+        public static bool PayPulls(int pulls)
+        {
+            if (UsesTickets(pulls)) { Save.tickets -= pulls; return true; }
+            int cost = pulls * DB.gacha.costPerPull;
+            if (Save.gems < cost) return false;
+            Save.gems -= cost;
+            return true;
+        }
+
         public static int EpisodeRequirement(int i)
         {
             var r = DB.episodeBondRequirements;

@@ -3,9 +3,9 @@ using UnityEngine;
 
 namespace Aetherweave
 {
-    public enum ActionKind { Attack, Skill, Ultimate }
+    public enum ActionKind { Attack, Skill, Ultimate, Defend }
     public enum BattleStep { HeroTurn, EnemyTurn, WaveCleared, Victory, Defeat }
-    public enum BattleEventType { WaveStart, Lunge, Damage, Heal, Shield, Buff, Death, SkillCast, UltimateCast, BossSpecial, Taunt }
+    public enum BattleEventType { WaveStart, Lunge, Damage, Heal, Shield, Buff, Death, SkillCast, UltimateCast, BossSpecial, Taunt, Defend, Trait }
 
     public class StatusEffect
     {
@@ -26,7 +26,7 @@ namespace Aetherweave
         public float maxHp, hp, atk, def, spd;
         public float energy, shield;
         public int cooldown, taunt, tauntStamp, turns, slot, costume;
-        public bool dead, isBoss;
+        public bool dead, isBoss, defending, enraged;
         public readonly List<StatusEffect> buffs = new List<StatusEffect>();
         public float damageDealt;
 
@@ -48,6 +48,15 @@ namespace Aetherweave
                 return enemy != null ? enemy.portrait : null;
             }
         }
+
+        public Color Tint
+        {
+            get
+            {
+                if (isHero && hero != null) return hero.GetTint(costume);
+                return enemy != null ? enemy.tint : Color.white;
+            }
+        }
     }
 
     public class BattleEvent
@@ -55,7 +64,7 @@ namespace Aetherweave
         public BattleEventType type;
         public BattleUnit source, target;
         public int amount;
-        public bool crit, weak, resisted;
+        public bool crit, weak, resisted, guarded;
         public string text;
         public BattleEffect effect;
         public Element element;
@@ -148,7 +157,7 @@ namespace Aetherweave
                 {
                     uid = uidCounter++, isHero = false, enemy = e, name = e.displayName, element = e.element,
                     maxHp = Mathf.Round(hp), hp = Mathf.Round(hp), atk = Mathf.Round(e.atkMultiplier * (cfg.enemyAtkBase + lv * cfg.enemyAtkPerLevel)),
-                    def = cfg.enemyDefBase + lv * cfg.enemyDefPerLevel, spd = e.speed, slot = i, isBoss = e.isBoss
+                    def = (cfg.enemyDefBase + lv * cfg.enemyDefPerLevel) * Mathf.Max(0.1f, e.defMultiplier), spd = e.speed, slot = i, isBoss = e.isBoss
                 });
             }
             return new List<BattleEvent> { new BattleEvent { type = BattleEventType.WaveStart, amount = wave + 1 } };
@@ -174,6 +183,7 @@ namespace Aetherweave
             stamp++;
             totalTurns++;
             if (current.cooldown > 0) current.cooldown--;
+            current.defending = false; // a guard lasts until the defender's next turn
             return current.isHero ? BattleStep.HeroTurn : BattleStep.EnemyTurn;
         }
 
@@ -219,11 +229,13 @@ namespace Aetherweave
         {
             target = DefaultTarget(u);
             if (CanUse(u, ActionKind.Ultimate)) return ActionKind.Ultimate;
+            bool healReady = CanUse(u, ActionKind.Skill) && u.hero.skill.type == SkillType.Heal;
             if (CanUse(u, ActionKind.Skill))
             {
                 if (u.hero.skill.type != SkillType.Heal) return ActionKind.Skill;
                 foreach (var a in Allies(u)) if (a.HpRatio < 0.6f) return ActionKind.Skill;
             }
+            if (!healReady && u.HpRatio < cfg.autoDefendBelowHp && Alive(enemies).Count > 0) return ActionKind.Defend;
             return ActionKind.Attack;
         }
 
@@ -246,6 +258,11 @@ namespace Aetherweave
                     break;
                 case ActionKind.Ultimate:
                     DoUltimate(u, c.ultimate, target, ev);
+                    break;
+                case ActionKind.Defend:
+                    u.defending = true;
+                    GainEnergy(u, cfg.energyOnDefend);
+                    ev.Add(new BattleEvent { type = BattleEventType.Defend, source = u, target = u, amount = Mathf.RoundToInt(cfg.energyOnDefend), effect = cfg.defendEffect, element = u.element });
                     break;
             }
             return ev;
@@ -337,59 +354,152 @@ namespace Aetherweave
             u.turns++;
             var hs = Alive(heroes);
             if (hs.Count == 0) return ev;
+            var e = u.enemy;
+            if (e.trait == MonsterTrait.Harden && rng.NextDouble() < e.traitChance)
+            {
+                ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Harden" });
+                AddShield(u, u, u.maxHp * e.traitPower, ev, null);
+            }
             if (u.isBoss && cfg.bossSpecialEvery > 0 && u.turns % cfg.bossSpecialEvery == 0)
             {
-                ev.Add(new BattleEvent { type = BattleEventType.BossSpecial, source = u, text = u.enemy.bossSkillName, effect = u.enemy.effect, element = u.element });
-                ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
-                foreach (var h in hs) Hit(u, h, cfg.bossSpecialPower, ev, u.enemy.effect);
+                BossSpecial(u, hs, ev);
                 return ev;
             }
-            BattleUnit t = null;
-            foreach (var h in hs) if (h.taunt > 0) { t = h; break; }
-            if (t == null)
-            {
-                if (rng.NextDouble() < cfg.enemyFocusWeakest)
-                {
-                    t = hs[0];
-                    foreach (var h in hs) if (h.HpRatio < t.HpRatio) t = h;
-                }
-                else t = hs[rng.Next(hs.Count)];
-            }
+            BattleUnit t = PickTarget(hs);
             ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
-            Hit(u, t, 1f, ev, u.enemy.effect);
-            if (!t.dead && u.enemy.weakenChance > 0 && rng.NextDouble() < u.enemy.weakenChance) AddBuff(t, StatKind.ATK, -0.2f, ev);
+            int dealt = Hit(u, t, 1f, ev, e.effect);
+            AfterEnemyHit(u, t, dealt, ev);
+            if (e.trait == MonsterTrait.TwinStrike && rng.NextDouble() < e.traitChance)
+            {
+                var hs2 = Alive(heroes);
+                if (hs2.Count > 0)
+                {
+                    var t2 = t.dead ? PickTarget(hs2) : t;
+                    ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Twin Strike" });
+                    ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
+                    dealt = Hit(u, t2, e.traitPower, ev, e.effect);
+                    AfterEnemyHit(u, t2, dealt, ev);
+                }
+            }
             return ev;
+        }
+
+        BattleUnit PickTarget(List<BattleUnit> hs)
+        {
+            foreach (var h in hs) if (h.taunt > 0) return h;
+            if (rng.NextDouble() < cfg.enemyFocusWeakest)
+            {
+                var t = hs[0];
+                foreach (var h in hs) if (h.HpRatio < t.HpRatio) t = h;
+                return t;
+            }
+            return hs[rng.Next(hs.Count)];
+        }
+
+        void AfterEnemyHit(BattleUnit u, BattleUnit t, int dealt, List<BattleEvent> ev)
+        {
+            var e = u.enemy;
+            if (e.trait == MonsterTrait.Drain && dealt > 0 && !u.dead) Heal(u, u, dealt * e.traitPower, ev, null);
+            if (t == null || t.dead) return;
+            if (e.trait == MonsterTrait.Sunder && rng.NextDouble() < e.traitChance) AddBuff(t, StatKind.DEF, -e.traitPower, ev);
+            if (e.trait == MonsterTrait.Weaken && rng.NextDouble() < e.traitChance) AddBuff(t, StatKind.ATK, -e.traitPower, ev);
+            else if (e.weakenChance > 0 && rng.NextDouble() < e.weakenChance) AddBuff(t, StatKind.ATK, -0.2f, ev);
+        }
+
+        /// <summary>Boss special. A hero boss uses a version of their own ultimate.</summary>
+        void BossSpecial(BattleUnit u, List<BattleUnit> hs, List<BattleEvent> ev)
+        {
+            var e = u.enemy;
+            var fx = e.SpecialEffect;
+            float p = cfg.bossSpecialPower;
+            ev.Add(new BattleEvent { type = BattleEventType.BossSpecial, source = u, text = e.SpecialName, effect = fx, element = u.element });
+            if (e.bossHero == null)
+            {
+                ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
+                foreach (var h in hs) Hit(u, h, p, ev, fx);
+                return;
+            }
+            switch (e.bossHero.ultimate.type)
+            {
+                case UltimateType.Execute:
+                {
+                    var t = hs[0];
+                    foreach (var h in hs) if (h.HpRatio < t.HpRatio) t = h;
+                    ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
+                    Hit(u, t, p * 2.4f, ev, fx);
+                    break;
+                }
+                case UltimateType.Frenzy:
+                    for (int i = 0; i < 4; i++)
+                    {
+                        var a = Alive(heroes);
+                        if (a.Count == 0) break;
+                        ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
+                        Hit(u, a[rng.Next(a.Count)], p * 0.6f, ev, fx);
+                    }
+                    break;
+                case UltimateType.Eclipse:
+                    ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
+                    foreach (var h in hs) { Hit(u, h, p * 0.8f, ev, fx); if (!h.dead) AddBuff(h, StatKind.DEF, -cfg.hexDefenseDown, ev); }
+                    break;
+                case UltimateType.Sanctuary:
+                    Heal(u, u, u.maxHp * 0.12f, ev, fx);
+                    AddShield(u, u, u.maxHp * 0.1f, ev, fx);
+                    ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
+                    foreach (var h in hs) Hit(u, h, p * 0.5f, ev, fx);
+                    break;
+                case UltimateType.Bulwark:
+                    AddShield(u, u, u.maxHp * 0.2f, ev, fx);
+                    ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
+                    foreach (var h in hs) Hit(u, h, p * 0.6f, ev, fx);
+                    break;
+                default:
+                    ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
+                    foreach (var h in hs) Hit(u, h, p, ev, fx);
+                    break;
+            }
         }
 
         // ---------- primitives ----------
 
-        void Hit(BattleUnit a, BattleUnit t, float mult, List<BattleEvent> ev, BattleEffect fx)
+        int Hit(BattleUnit a, BattleUnit t, float mult, List<BattleEvent> ev, BattleEffect fx)
         {
-            if (t == null || t.dead) return;
+            if (t == null || t.dead) return 0;
             bool weak = ElementInfo.Beats(a.element, t.element);
             bool res = !weak && ElementInfo.Resists(a.element, t.element);
             float em = weak ? cfg.advantageMultiplier : res ? cfg.disadvantageMultiplier : 1f;
             bool crit = rng.NextDouble() < cfg.critChance;
             float variance = 1f + (float)(rng.NextDouble() * 2 - 1) * cfg.damageVariance;
             float d = a.Stat(StatKind.ATK) * mult * cfg.defenseConstant / (cfg.defenseConstant + t.Stat(StatKind.DEF)) * em * (crit ? cfg.critMultiplier : 1f) * variance;
+            bool guarded = t.defending;
+            if (guarded) d *= 1f - cfg.defendDamageReduction;
             int dmg = Mathf.Max(1, Mathf.RoundToInt(d));
             float rem = dmg;
             if (t.shield > 0) { float ab = Mathf.Min(t.shield, rem); t.shield -= ab; rem -= ab; }
             t.hp = Mathf.Max(0, t.hp - rem);
             a.damageDealt += dmg;
             if (t.isHero) t.energy = Mathf.Min(cfg.ultimateCost, t.energy + cfg.energyWhenHit);
-            ev.Add(new BattleEvent { type = BattleEventType.Damage, source = a, target = t, amount = dmg, crit = crit, weak = weak, resisted = res, effect = fx, element = a.element });
+            ev.Add(new BattleEvent { type = BattleEventType.Damage, source = a, target = t, amount = dmg, crit = crit, weak = weak, resisted = res, guarded = guarded, effect = fx, element = a.element });
             if (t.hp <= 0)
             {
-                t.dead = true; t.shield = 0;
+                t.dead = true; t.shield = 0; t.defending = false;
                 ev.Add(new BattleEvent { type = BattleEventType.Death, target = t });
             }
+            else if (!t.isHero && t.enemy != null && t.enemy.trait == MonsterTrait.Enrage && !t.enraged && t.HpRatio < 0.5f)
+            {
+                t.enraged = true;
+                t.buffs.Add(new StatusEffect { stat = StatKind.ATK, value = t.enemy.traitPower, turns = 9999, stamp = stamp });
+                ev.Add(new BattleEvent { type = BattleEventType.Trait, source = t, target = t, text = "Enraged" });
+                ev.Add(new BattleEvent { type = BattleEventType.Buff, target = t, amount = Mathf.RoundToInt(t.enemy.traitPower * 100), text = "ATK" });
+            }
+            return dmg;
         }
 
         void Heal(BattleUnit src, BattleUnit t, float amount, List<BattleEvent> ev, BattleEffect fx)
         {
             if (t.dead) return;
             int n = Mathf.RoundToInt(amount);
+            if (n <= 0) return;
             t.hp = Mathf.Min(t.maxHp, t.hp + n);
             ev.Add(new BattleEvent { type = BattleEventType.Heal, source = src, target = t, amount = n, effect = fx, element = src.element });
         }

@@ -9,6 +9,15 @@ namespace Aetherweave
         public string id;
         public int level = 1, xp, awakening, bond, bondPoints, costume;
         public string weapon = "", relic = "";
+        public string petDate = "";
+        public int petCount;
+    }
+
+    [Serializable]
+    public class PurchaseCount
+    {
+        public string id;
+        public int count;
     }
 
     [Serializable]
@@ -44,5 +53,13 @@ namespace Aetherweave
         public List<string> history = new List<string>();
         public string lastDaily = "", talkDate = "", companion = "";
         public int talkCount, gearCounter = 1;
+
+        // shop and items
+        public int tickets, tonics, treats, shards;
+        public string shopDate = "";
+        public List<PurchaseCount> purchases = new List<PurchaseCount>();
+        public List<string> armoryStock = new List<string>();
+        public List<string> armoryBought = new List<string>();
+        public int armoryRefreshes;
     }
 }

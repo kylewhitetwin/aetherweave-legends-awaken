@@ -24,6 +24,16 @@ namespace Aetherweave
         public int skillCooldown = 3;
         public int buffTurns = 2;
 
+        [Header("Defend")]
+        [Tooltip("Energy a hero gains when they defend.")]
+        public float energyOnDefend = 30f;
+        [Tooltip("Share of incoming damage blocked until the defender's next turn.")]
+        [Range(0, 0.95f)] public float defendDamageReduction = 0.5f;
+        [Tooltip("Shield look and sound. Edit it in Character Lab > Battle Effects.")]
+        public BattleEffect defendEffect;
+        [Tooltip("On auto, heroes defend when their HP falls below this share and their ultimate is not ready.")]
+        [Range(0, 1)] public float autoDefendBelowHp = 0.3f;
+
         [Header("Skill defaults")]
         public float strikePower = 2.2f;
         public float blastPower = 1.1f;
@@ -81,6 +91,8 @@ namespace Aetherweave
         public float enemyDefPerLevel = 6f;
         public int bossSpecialEvery = 3;
         public float bossSpecialPower = 0.85f;
+        [Tooltip("Hero bosses play their ultimate cut-in when they use their special.")]
+        public bool heroBossCutIn = true;
         [Range(0, 1)] public float enemyFocusWeakest = 0.6f;
 
         [Header("Rewards")]
@@ -95,6 +107,15 @@ namespace Aetherweave
 
         [Header("Presentation")]
         public float turnDelay = 0.45f;
+        [Tooltip("How far the acting unit and the targeted enemy bob, in pixels.")]
+        public float activeBobHeight = 10f;
+        [Tooltip("Bobs per second for the acting unit.")]
+        public float activeBobSpeed = 0.55f;
+        [Tooltip("Gentle breathing for everyone else, in pixels. 0 holds them still.")]
+        public float idleBobHeight = 2f;
+        public Color ultimateReadyGlow = new Color(1f, 0.82f, 0.35f, 1f);
+        [Tooltip("Glow pulses per second when a hero's ultimate is ready.")]
+        public float ultimateGlowPulse = 1.4f;
         public float ultimateCutInSeconds = 1.5f;
         public float fastSpeed = 2f;
 

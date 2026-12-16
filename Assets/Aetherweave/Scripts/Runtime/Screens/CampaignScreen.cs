@@ -54,9 +54,24 @@ namespace Aetherweave
             var m = GameRoot.I.Modal(1100);
             GameRoot.ModalTitle(m, s.id + " · " + s.displayName);
             GameRoot.ModalText(m, s.waves.Count + " waves · enemy level " + s.level, 24, UI.Mute);
-            var enemies = Widgets.Row(m, 40, 10);
+            var enemies = Widgets.Row(m, 150, 14);
             var seen = new HashSet<EnemyData>();
-            foreach (var w in s.waves) foreach (var e in w.enemies) if (e != null && seen.Add(e)) UI.Tag(enemies, e.displayName, ElementInfo.Color(e.element));
+            foreach (var w in s.waves)
+                foreach (var e in w.enemies)
+                {
+                    if (e == null || !seen.Add(e)) continue;
+                    var cell = UI.Node(e.id, enemies);
+                    UI.Size(cell, e.isBoss ? 150 : 116, 150);
+                    float sz = e.isBoss ? 118 : 92;
+                    var fr = UI.Image(cell, e.isBoss ? (Color)new Color32(232, 64, 58, 255) : ElementInfo.Color(e.element), UI.Rounded, "Frame");
+                    UI.Place(fr.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(sz, sz));
+                    var pb = Widgets.PortraitBox(fr.transform, e.portrait, e.tint);
+                    UI.Fill(pb.rectTransform, 3, 3, 3, 3);
+                    var ei = UI.ElementIcon(fr.transform, e.element, 26);
+                    UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), new Vector2(26, 26));
+                    var nt = UI.Text(cell, (e.isBoss ? "<color=#ff8a7a>BOSS</color> " : "") + e.displayName, 16, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
+                    UI.Place(nt.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(e.isBoss ? 150 : 116, 40));
+                }
             var tt = UI.Text(m, "Your team", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(tt, -1, 40);
             var team = Game.Team();

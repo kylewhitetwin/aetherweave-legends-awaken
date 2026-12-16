@@ -79,10 +79,10 @@ namespace Aetherweave
             var col = UI.Node("Menu", root);
             col.anchorMin = new Vector2(1, 0); col.anchorMax = new Vector2(1, 1); col.pivot = new Vector2(1, 0.5f);
             col.sizeDelta = new Vector2(520, -40); col.anchoredPosition = new Vector2(-30, 0);
-            UI.VLayout(col, 14, 0, TextAnchor.MiddleCenter);
+            UI.VLayout(col, 10, 0, TextAnchor.MiddleCenter);
 
             var news = UI.Panel(col);
-            UI.Size(news, -1, 170);
+            UI.Size(news, -1, 150);
             UI.HLayout(news, 16, 14);
             Sprite bannerArt = null;
             BannerData featured = null;
@@ -90,7 +90,7 @@ namespace Aetherweave
             if (featured == null && Game.DB.gacha.banners.Count > 0) featured = Game.DB.gacha.banners[0];
             if (featured != null) bannerArt = featured.image;
             var thumb = Widgets.PortraitBox(news.transform, bannerArt, Color.white, "Thumb");
-            UI.Size(thumb, 220, 124);
+            UI.Size(thumb, 200, 112);
             var info = UI.Node("Info", news.transform);
             UI.VLayout(info, 6);
             UI.Size(info, -1, -1, 1);
@@ -106,6 +106,9 @@ namespace Aetherweave
             MenuButton(col, "Summon", "Call new heroes to your side", Element.Arcane, () => GameRoot.I.Navigate(ScreenId.Summon));
             MenuButton(col, "Heroes", unread > 0 ? unread + " new " + (unread > 1 ? "stories" : "story") + " to read" : Game.Save.heroes.Count + " of " + Game.DB.characters.Count + " recruited", Element.Verdant, () => GameRoot.I.Navigate(ScreenId.Heroes));
             MenuButton(col, "Team", "Power " + Game.TeamPower().ToString("N0"), Element.Fire, () => GameRoot.I.Navigate(ScreenId.Team));
+            int hearts = Game.PetsLeftAll();
+            MenuButton(col, "Interact", hearts > 0 ? hearts + " hearts waiting at the lodge" : "Everyone has been visited today", Element.Verdant, () => GameRoot.I.Navigate(ScreenId.Interact));
+            MenuButton(col, "Shop", "Weapons, tickets and supplies", Element.Solar, () => GameRoot.I.Navigate(ScreenId.Shop));
             bool canDaily = Game.Save.lastDaily != Game.Today;
             var daily = MenuButton(col, "Daily supply", canDaily ? "Claim " + Game.DB.dailyGems + " Aether Gems" : "Claimed today. Come back tomorrow", Element.Tide, () =>
             {
@@ -124,13 +127,13 @@ namespace Aetherweave
         Button MenuButton(Transform parent, string title, string sub, Element icon, Action onClick)
         {
             var b = UI.Button(parent, null, onClick, BtnStyle.Dark);
-            UI.Size(b, -1, 104);
-            var ic = UI.ElementIcon(b.transform, icon, 56);
-            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(22, 0), new Vector2(56, 56));
-            var t = UI.Text(b.transform, title, 32, UI.Gold, TextAnchor.LowerLeft, true, FontStyle.Bold);
-            UI.Fill(t.rectTransform, 96, 10, 10, 52);
-            var s = UI.Text(b.transform, sub, 21, UI.Mute, TextAnchor.UpperLeft);
-            UI.Fill(s.rectTransform, 96, 56, 10, 8);
+            UI.Size(b, -1, 82);
+            var ic = UI.ElementIcon(b.transform, icon, 48);
+            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(20, 0), new Vector2(48, 48));
+            var t = UI.Text(b.transform, title, 30, UI.Gold, TextAnchor.LowerLeft, true, FontStyle.Bold);
+            UI.Fill(t.rectTransform, 84, 6, 10, 40);
+            var s = UI.Text(b.transform, sub, 20, UI.Mute, TextAnchor.UpperLeft);
+            UI.Fill(s.rectTransform, 84, 44, 10, 4);
             return b;
         }
 

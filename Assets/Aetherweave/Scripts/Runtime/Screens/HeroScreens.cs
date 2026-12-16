@@ -147,6 +147,31 @@ namespace Aetherweave
                 b.interactable = h.level < cfg.maxLevel && Game.Save.gold >= cost;
                 var note = UI.Text(row, "Fills this level's EXP with gold.", 22, UI.Mute);
                 UI.Size(note, 500, 60);
+                var items = Widgets.Row(p, 64, 16);
+                var tonic = UI.Button(items, "Use Wild Tonic  (" + Game.Save.tonics + ")", () =>
+                {
+                    int before = h.level;
+                    if (!Shop.UseTonic(h)) return;
+                    AudioManager.I.Sfx("buff");
+                    GameRoot.I.Toast("+" + Game.DB.shop.tonicXp + " EXP" + (h.level > before ? ". " + c.ShortName + " reached level " + h.level + "!" : ""));
+                    Rebuild();
+                }, BtnStyle.Dark, 22);
+                UI.Size(tonic, 300, 60);
+                tonic.interactable = Game.Save.tonics > 0 && h.level < cfg.maxLevel && Game.DB.shop != null;
+                var shard = UI.Button(items, "Awaken with Shard  (" + Game.Save.shards + ")", () =>
+                {
+                    if (!Shop.UseShard(h)) return;
+                    AudioManager.I.Sfx("reveal5");
+                    GameRoot.I.Toast(c.displayName + " awakened to " + h.awakening + "!");
+                    Rebuild();
+                }, BtnStyle.Dark, 22);
+                UI.Size(shard, 340, 60);
+                shard.interactable = Game.Save.shards > 0 && h.awakening < Game.DB.gacha.maxAwakening;
+                if (Game.Save.tonics + Game.Save.shards == 0)
+                {
+                    var sh = UI.Button(items, "Shop", () => GameRoot.I.Navigate(ScreenId.Shop), BtnStyle.Ghost, 22);
+                    UI.Size(sh, 120, 60);
+                }
             }
         }
 
@@ -222,7 +247,26 @@ namespace Aetherweave
                 }, BtnStyle.Gold, 24);
                 UI.Size(gift, 320, 60);
                 gift.interactable = Game.Save.gold >= Game.DB.giftCost;
-                var gn = UI.Text(gr, "+" + Game.DB.giftBond + " bond", 22, UI.Mute); UI.Size(gn, 200, 60);
+                var gn = UI.Text(gr, "+" + Game.DB.giftBond + " bond", 22, UI.Mute); UI.Size(gn, 140, 60);
+                if (Game.DB.shop != null)
+                {
+                    var treat = UI.Button(gr, "Honey Treat  (" + Game.Save.treats + ")", () =>
+                    {
+                        bool used;
+                        bool up = Shop.UseTreat(c.id, out used);
+                        if (!used) return;
+                        AudioManager.I.Sfx("heart");
+                        GameRoot.I.Toast("+" + Game.DB.shop.treatBond + " bond" + (up ? ". Bond rose to " + Game.Owned(c.id).bond + "!" : ""));
+                        Rebuild();
+                    }, BtnStyle.Dark, 22);
+                    UI.Size(treat, 270, 60);
+                    treat.interactable = Game.Save.treats > 0;
+                }
+            }
+            if (h != null)
+            {
+                var visit = UI.Button(p, "Visit " + c.ShortName + " at the lodge  (" + Game.PetsLeft(c.id) + " hearts today)", () => GameRoot.I.Navigate(ScreenId.InteractRoom, c), BtnStyle.Dark, 22);
+                UI.Size(visit, -1, 58);
             }
         }
 

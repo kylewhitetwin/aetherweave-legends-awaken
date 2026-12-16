@@ -286,7 +286,7 @@ namespace Aetherweave.EditorTools
             }
             EditorGUILayout.EndVertical();
             EditorGUILayout.BeginVertical();
-            if (selectedEffect == null) EditorGUILayout.HelpBox("Effects set the colour, size, particles, screen shake, flash and sound of a skill or ultimate. Assign them to heroes in the Skills tab.", MessageType.Info);
+            if (selectedEffect == null) EditorGUILayout.HelpBox("Effects set the colour, size, particles, screen shake, flash and sound of a skill or ultimate. Assign them to heroes in the Skills tab. The Defend Shield effect also has a lingering aura: shape, size, opacity and pulse.", MessageType.Info);
             else
             {
                 var eso = new SerializedObject(selectedEffect);
@@ -311,8 +311,34 @@ namespace Aetherweave.EditorTools
                     var p = center + new Vector2(Mathf.Cos(ang), Mathf.Sin(ang)) * (60 + (i * 37 % 70)) * selectedEffect.burstScale * k;
                     Handles.DrawSolidDisc(p, Vector3.forward, 5);
                 }
+                if (selectedEffect.showAura)
+                {
+                    LabUtil.Header("Aura preview");
+                    var ar = GUILayoutUtility.GetRect(260, 260, GUILayout.Width(260), GUILayout.Height(260));
+                    EditorGUI.DrawRect(ar, new Color(0.08f, 0.05f, 0.12f));
+                    var portrait = new Rect(ar.center.x - 60, ar.center.y - 80, 120, 160);
+                    EditorGUI.DrawRect(portrait, new Color(0.35f, 0.3f, 0.45f));
+                    float pulse = selectedEffect.auraPulseSpeed > 0 ? 0.5f + 0.5f * Mathf.Sin((float)EditorApplication.timeSinceStartup * selectedEffect.auraPulseSpeed * Mathf.PI * 2) : 0.5f;
+                    float radius = 160 * selectedEffect.auraScale * 0.5f * (1 + selectedEffect.auraPulseSize * pulse);
+                    var ac = selectedEffect.color;
+                    Handles.color = new Color(ac.r, ac.g, ac.b, selectedEffect.auraShape == AuraShape.Ring ? 0 : selectedEffect.auraOpacity * Mathf.Lerp(0.35f, 0.55f, pulse));
+                    if (selectedEffect.auraShape == AuraShape.Hexagon)
+                    {
+                        var pts = new Vector3[7];
+                        for (int i = 0; i < 7; i++) { float a = i * Mathf.PI / 3; pts[i] = new Vector3(ar.center.x + Mathf.Cos(a) * radius, ar.center.y + Mathf.Sin(a) * radius, 0); }
+                        Handles.DrawAAConvexPolygon(pts);
+                        if (selectedEffect.auraRim) { Handles.color = new Color(Mathf.Min(1, ac.r + 0.25f), Mathf.Min(1, ac.g + 0.25f), Mathf.Min(1, ac.b + 0.25f), Mathf.Clamp01(selectedEffect.auraOpacity * 1.6f)); Handles.DrawAAPolyLine(4, pts); }
+                    }
+                    else
+                    {
+                        Handles.DrawSolidDisc(ar.center, Vector3.forward, radius);
+                        if (selectedEffect.auraRim || selectedEffect.auraShape == AuraShape.Ring) { Handles.color = new Color(Mathf.Min(1, ac.r + 0.25f), Mathf.Min(1, ac.g + 0.25f), Mathf.Min(1, ac.b + 0.25f), Mathf.Clamp01(selectedEffect.auraOpacity * 1.6f)); Handles.DrawWireDisc(ar.center, Vector3.forward, radius, 4); }
+                    }
+                }
                 Repaint();
                 LabUtil.Header("Used by");
+                if (db.battle != null && db.battle.defendEffect == selectedEffect) EditorGUILayout.LabelField("Defend action (set in Battle Lab > Rules > Defend)");
+                foreach (var en in db.enemies) if (en != null && en.effect == selectedEffect) EditorGUILayout.LabelField(en.displayName + " · attacks");
                 foreach (var ch in db.characters)
                 {
                     if (ch == null) continue;
