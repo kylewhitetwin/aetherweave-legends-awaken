@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: lucien_ep2
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: lucien_ep2
+  title: The Joust
+  background: {fileID: 21300000, guid: 8c68747db2d1fe84db6f01303938feb8, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 8eb3e22d5da96ed459e63f0d93d28114, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Lucien is practising charges with his lance against a hay dummy.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 8eb3e22d5da96ed459e63f0d93d28114, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: In my homeland, knights joust on horseback.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 8eb3e22d5da96ed459e63f0d93d28114, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: As I am the horse, it has always been somewhat complicated.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 8eb3e22d5da96ed459e63f0d93d28114, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: You're both knight and horse. That's impressive.
+      reply: Ha! I have never thought of it that way. Twice the knight!
+      jumpLabel: 
+    - text: Want me to ride?
+      reply: ...That would be most improper. ...Perhaps one lap.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: After a single, very dignified lap, he bows deeply.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 8eb3e22d5da96ed459e63f0d93d28114, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: You have a natural seat, Weaver. Do not tell the other knights.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

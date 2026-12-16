@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e7eb266135f7ae4898bc8d9c69a1c7f, type: 3}
+  m_Name: griff
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.CharacterData
+  id: griff
+  displayName: Griff Hollowfang
+  title: The Laughing Mercenary
+  rarity: 4
+  element: 0
+  role: 4
+  weapon: Chain Flail
+  personality: 2
+  quote: Paid in coin, loyal in practice, cackling in battle.
+  portrait: {fileID: 21300000, guid: 3cd656e2a41fe5c498385476057ff10a, type: 3}
+  battleSprite: {fileID: 0}
+  costumes:
+  - name: Twilight Regalia
+    portrait: {fileID: 0}
+    tint: {r: 0.72, g: 0.8, b: 1, a: 1}
+    bondRequired: 3
+  - name: Festival Whites
+    portrait: {fileID: 0}
+    tint: {r: 1, g: 0.93, b: 0.78, a: 1}
+    bondRequired: 5
+  skill:
+    name: Chain Rush
+    type: 3
+    power: -1
+    cooldown: -1
+    effect: {fileID: 11400000, guid: 0ec28de6f6996b84a93f459a4493e721, type: 2}
+    description: 
+  ultimate:
+    name: Cackling Carnage
+    type: 2
+    power: -1
+    effect: {fileID: 11400000, guid: 0d94173bfa1314247abdac51ba2660f5, type: 2}
+    playCutIn: 1
+    description: 
+  statModifiers:
+    hp: 1
+    atk: 1
+    def: 1
+    speedBonus: 0
+  voicePitch: 0.7419355
+  tapLines:
+  - Heh-heh! You again! Got any work that pays in coin and chaos?
+  - Loyalty's free. Snacks are extra.
+  - Somebody's gonna get hurt today. Hopefully not us. Heh.
+  - Laughing scares enemies more than swords do.
+  episodes:
+  - {fileID: 11400000, guid: 116af4da65c80144e8971692d6567c9e, type: 2}
+  - {fileID: 11400000, guid: 9ff6a7a99c489a84787d884271213e8f, type: 2}
+  - {fileID: 11400000, guid: 0f3b54c8d7c55604fbb9681e5435ce1e, type: 2}
+  inGachaPool: 1
+  limited: 0

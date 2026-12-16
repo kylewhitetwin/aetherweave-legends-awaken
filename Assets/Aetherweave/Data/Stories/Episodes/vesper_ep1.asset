@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: vesper_ep1
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: vesper_ep1
+  title: Rooftops
+  background: {fileID: 21300000, guid: 1566bf44ca60edb498aa3b0ec2fc1771, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 9b4be709ea6c6944ca01501684d1de2f, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: You find Vesper on the highest broken rooftop, watching the camp below.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 9b4be709ea6c6944ca01501684d1de2f, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: You climbed all the way up here. Persistent.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 9b4be709ea6c6944ca01501684d1de2f, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I keep watch at night. Old instinct. Nobody asked me to.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 9b4be709ea6c6944ca01501684d1de2f, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: Can I keep watch too?
+      reply: ...If you're quiet. And if you don't fall. I won't catch you. ...I would. Don't test it.
+      jumpLabel: 
+    - text: You should sleep sometime.
+      reply: Sleep is for people who aren't being hunted. I'm working on being one of them.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: The two of you sit in silence. It's comfortable.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 9b4be709ea6c6944ca01501684d1de2f, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: You're easy to be quiet with. That's rare. Don't get used to the compliment.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: stage_2-2
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: stage_2-2
+  title: The Cloudrail
+  background: {fileID: 21300000, guid: 86445568f9eaf564d8374b97d3369768, type: 3}
+  music: 3
+  owner: {fileID: 0}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: The cloudrail sways over a mile of empty sky.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 0734b28dda1577441bf5f28ecfd68717, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: ...Bridge. Long. Enemies.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 1640a8b00ac5b2749802eebe421f98e7, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Heh! Love a man of few words. Let's crash it.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

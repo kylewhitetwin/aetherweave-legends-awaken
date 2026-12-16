@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: hildergrant_ep3
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: hildergrant_ep3
+  title: All In
+  background: {fileID: 21300000, guid: 2ec8d8c82c8398c4592f90498008bc57, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 15c5c61fc8512614988a15be93183dcc, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Before a hard battle, Hildergrant shuffles slowly, not looking at the deck.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 15c5c61fc8512614988a15be93183dcc, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I've bet on myself my whole life, Weaver. It's the only stake I never lost.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 15c5c61fc8512614988a15be93183dcc, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Tonight I'm betting on something else. On the party. On you.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 15c5c61fc8512614988a15be93183dcc, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: I won't let you lose.
+      reply: Ha. Careful. That almost sounded like a promise.
+      jumpLabel: 
+    - text: Isn't that risky?
+      reply: Terribly. That's what makes it worth it.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: He tucks the singed card into your coat pocket.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 15c5c61fc8512614988a15be93183dcc, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Hold that for me. If we win, I'll want it back. If we lose... well. Keep it.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

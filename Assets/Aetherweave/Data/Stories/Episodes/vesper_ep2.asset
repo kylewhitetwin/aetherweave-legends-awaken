@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: vesper_ep2
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: vesper_ep2
+  title: The Scar
+  background: {fileID: 21300000, guid: 2ec8d8c82c8398c4592f90498008bc57, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 9b4be709ea6c6944ca01501684d1de2f, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Vesper is cleaning his daggers. His scar catches the dying light.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 9b4be709ea6c6944ca01501684d1de2f, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: You've been looking at it. Everyone does.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 9b4be709ea6c6944ca01501684d1de2f, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I got it the night I left the Eclipse Guild. They don't like people leaving.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 9b4be709ea6c6944ca01501684d1de2f, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: Was it worth it?
+      reply: Every drop. I'd rather be scarred and free than whole and owned.
+      jumpLabel: 
+    - text: Are they still after you?
+      reply: Probably. Let them come. I've got something worth defending now.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: He slides one dagger across to you, handle first.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 9b4be709ea6c6944ca01501684d1de2f, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Keep it. If anyone from the guild comes, you'll want it. And so you know I trust you.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

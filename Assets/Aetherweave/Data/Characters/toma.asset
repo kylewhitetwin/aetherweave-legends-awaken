@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e7eb266135f7ae4898bc8d9c69a1c7f, type: 3}
+  m_Name: toma
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.CharacterData
+  id: toma
+  displayName: Toma Leafbell
+  title: Lantern Keeper
+  rarity: 3
+  element: 3
+  role: 3
+  weapon: Paper Lantern
+  personality: 0
+  quote: Lights the way home for anyone who wanders too far.
+  portrait: {fileID: 21300000, guid: a1b1c87dc294ef141a8ddf9d65327e3e, type: 3}
+  battleSprite: {fileID: 0}
+  costumes:
+  - name: Twilight Regalia
+    portrait: {fileID: 0}
+    tint: {r: 0.72, g: 0.8, b: 1, a: 1}
+    bondRequired: 3
+  skill:
+    name: Lantern Glow
+    type: 5
+    power: -1
+    cooldown: -1
+    effect: {fileID: 11400000, guid: 4647fedc685f0e940965f257b1c266ac, type: 2}
+    description: 
+  ultimate:
+    name: Festival of Lights
+    type: 4
+    power: -1
+    effect: {fileID: 11400000, guid: 32273c379fe91be42ba008034d553af0, type: 2}
+    playCutIn: 1
+    description: 
+  statModifiers:
+    hp: 1
+    atk: 1
+    def: 1
+    speedBonus: 0
+  voicePitch: 1.451613
+  tapLines:
+  - The lantern's lit. You'll always find your way back.
+  - I made tea. Too much tea. Please help.
+  - Little lights add up, you know.
+  - Tanuki magic is mostly snacks and good intentions.
+  episodes:
+  - {fileID: 11400000, guid: e24422e6cfcf935418852fe406740d2c, type: 2}
+  - {fileID: 11400000, guid: 520306a7b715fa642a8234390e2a2f91, type: 2}
+  - {fileID: 11400000, guid: f666ff4a409d52249b45b81ca2ab4c66, type: 2}
+  inGachaPool: 1
+  limited: 0

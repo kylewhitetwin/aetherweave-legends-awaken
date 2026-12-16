@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e7eb266135f7ae4898bc8d9c69a1c7f, type: 3}
+  m_Name: hildergrant
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.CharacterData
+  id: hildergrant
+  displayName: Hildergrant
+  title: The Gambler
+  rarity: 5
+  element: 0
+  role: 0
+  weapon: "Catalyst \xB7 Cards"
+  personality: 7
+  quote: Every fight is a wager, and he never bets against himself.
+  portrait: {fileID: 21300000, guid: a1d803a2a6fab384b9be1ffaf1cd9d99, type: 3}
+  battleSprite: {fileID: 0}
+  costumes:
+  - name: Twilight Regalia
+    portrait: {fileID: 0}
+    tint: {r: 0.72, g: 0.8, b: 1, a: 1}
+    bondRequired: 3
+  - name: Festival Whites
+    portrait: {fileID: 0}
+    tint: {r: 1, g: 0.93, b: 0.78, a: 1}
+    bondRequired: 5
+  skill:
+    name: Marked Card
+    type: 2
+    power: -1
+    cooldown: -1
+    effect: {fileID: 11400000, guid: 0ec28de6f6996b84a93f459a4493e721, type: 2}
+    description: 
+  ultimate:
+    name: All-In Inferno
+    type: 1
+    power: -1
+    effect: {fileID: 11400000, guid: 0d94173bfa1314247abdac51ba2660f5, type: 2}
+    playCutIn: 1
+    description: 
+  statModifiers:
+    hp: 1
+    atk: 1
+    def: 1
+    speedBonus: 0
+  voicePitch: 1.0967742
+  tapLines:
+  - Pick a card, Weaver. Any card. ...Not that one.
+  - Luck isn't magic. It's paying attention when nobody else is.
+  - You look like a winning hand today.
+  - Fire and cards have a lot in common. Both burn the careless.
+  episodes:
+  - {fileID: 11400000, guid: 7a5ae2bd3a1474c4b8468462615762ba, type: 2}
+  - {fileID: 11400000, guid: 5e65fe666118b804cb6ac42549b1728c, type: 2}
+  - {fileID: 11400000, guid: c300623f1d8438d4495377d42a360940, type: 2}
+  inGachaPool: 1
+  limited: 0

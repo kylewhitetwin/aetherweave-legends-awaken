@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: hector_ep1
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: hector_ep1
+  title: Name and Reason
+  background: {fileID: 21300000, guid: 1566bf44ca60edb498aa3b0ec2fc1771, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 0d00e662e1c447e46b8edffe3930f778, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Hector blocks the gate with his halberd, stern, as you return late.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 0d00e662e1c447e46b8edffe3930f778, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Halt. Name and reason for entry.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 0d00e662e1c447e46b8edffe3930f778, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: ...You know I know your name. But the rule applies to everyone.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 0d00e662e1c447e46b8edffe3930f778, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: Weaver. Coming home.
+      reply: ...Good answer. The best one, actually. Enter.
+      jumpLabel: 
+    - text: Weaver. Here to see you.
+      reply: That is... not a standard reason. I'll allow it.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: As you pass, he quietly hands you a warm cloak.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 0d00e662e1c447e46b8edffe3930f778, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: It's cold tonight. Wear that. That's an order. Unofficially.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

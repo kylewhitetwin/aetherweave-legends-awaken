@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: kael_ep3
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: kael_ep3
+  title: More Than One Word
+  background: {fileID: 21300000, guid: 1566bf44ca60edb498aa3b0ec2fc1771, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 0734b28dda1577441bf5f28ecfd68717, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Kael finds you at the fire and sits closer than usual.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 0734b28dda1577441bf5f28ecfd68717, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I'm bad with words. You know that.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 0734b28dda1577441bf5f28ecfd68717, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: So I'll say it plainly. I'm glad I fight beside you.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 0734b28dda1577441bf5f28ecfd68717, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: Me too, Kael.
+      reply: ...Good. That's settled, then.
+      jumpLabel: 
+    - text: That was a lot of words for you.
+      reply: Don't get used to it. ...Maybe a little.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: He offers you half his rice ball, then looks firmly away.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 0734b28dda1577441bf5f28ecfd68717, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Eat. You fought well today.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

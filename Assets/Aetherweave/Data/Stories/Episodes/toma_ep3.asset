@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: toma_ep3
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: toma_ep3
+  title: Festival of Lights
+  background: {fileID: 21300000, guid: 2ec8d8c82c8398c4592f90498008bc57, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 62d0bfd8bf4e24d49a438fbd0f2be116, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Toma has set a hundred lanterns floating on the lake.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 62d0bfd8bf4e24d49a438fbd0f2be116, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Every year my village sent lanterns out for people we missed.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 62d0bfd8bf4e24d49a438fbd0f2be116, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: This year I made one for someone I'd miss. But you're right here. So I'm keeping it.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 62d0bfd8bf4e24d49a438fbd0f2be116, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: I'm not going anywhere.
+      reply: Good! Then this lantern stays home with us.
+      jumpLabel: 
+    - text: Send one with me, then.
+      reply: Hmm... no. It's a staying lantern. Those are the best kind.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: He hands you the lantern, glowing softly in the dusk.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 62d0bfd8bf4e24d49a438fbd0f2be116, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Keep it lit. I'll always find you.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

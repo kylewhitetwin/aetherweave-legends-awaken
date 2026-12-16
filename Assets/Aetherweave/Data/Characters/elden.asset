@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e7eb266135f7ae4898bc8d9c69a1c7f, type: 3}
+  m_Name: elden
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.CharacterData
+  id: elden
+  displayName: Elden Marrow
+  title: The Sage
+  rarity: 5
+  element: 1
+  role: 3
+  weapon: "Catalyst \xB7 Codex"
+  personality: 1
+  quote: Has read every book in the Aether Archive. Twice. Annotated.
+  portrait: {fileID: 21300000, guid: e58b26f9dbb6c104a92416c38843ae44, type: 3}
+  battleSprite: {fileID: 0}
+  costumes:
+  - name: Twilight Regalia
+    portrait: {fileID: 0}
+    tint: {r: 0.72, g: 0.8, b: 1, a: 1}
+    bondRequired: 3
+  - name: Festival Whites
+    portrait: {fileID: 0}
+    tint: {r: 1, g: 0.93, b: 0.78, a: 1}
+    bondRequired: 5
+  skill:
+    name: Verdant Annotation
+    type: 5
+    power: -1
+    cooldown: -1
+    effect: {fileID: 11400000, guid: 7505f99789f05464d8c30750c95526f8, type: 2}
+    description: 
+  ultimate:
+    name: Codex of Renewal
+    type: 4
+    power: -1
+    effect: {fileID: 11400000, guid: 47b9ae08b3854fc44babbcb27354212d, type: 2}
+    playCutIn: 1
+    description: 
+  statModifiers:
+    hp: 1
+    atk: 1
+    def: 1
+    speedBonus: 0
+  voicePitch: 0.83870965
+  tapLines:
+  - Ah. You've interrupted chapter nine. I'll forgive you.
+  - Did you know moss grows faster near Aether ley lines? Fascinating.
+  - My spectacles are not decorative, before you ask.
+  - Healing is mostly paying attention. And a little magic.
+  episodes:
+  - {fileID: 11400000, guid: 0a4140c93de8e94458bfa1314197c4f5, type: 2}
+  - {fileID: 11400000, guid: 58bc392bbeb751d428f9327dc9c9939f, type: 2}
+  - {fileID: 11400000, guid: d6061b3a0c4658f4a9865735dadcb612, type: 2}
+  inGachaPool: 1
+  limited: 0

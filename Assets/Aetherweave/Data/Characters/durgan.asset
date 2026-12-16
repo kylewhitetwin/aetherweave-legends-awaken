@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e7eb266135f7ae4898bc8d9c69a1c7f, type: 3}
+  m_Name: durgan
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.CharacterData
+  id: durgan
+  displayName: Durgan Ironhide
+  title: The Berserker
+  rarity: 5
+  element: 0
+  role: 0
+  weapon: Claymore
+  personality: 3
+  quote: Laughs loudest when the odds are worst. Carries his claymore like a toothpick.
+  portrait: {fileID: 21300000, guid: d33bc49f97543304785c24d4bad5aa6d, type: 3}
+  battleSprite: {fileID: 0}
+  costumes:
+  - name: Twilight Regalia
+    portrait: {fileID: 0}
+    tint: {r: 0.72, g: 0.8, b: 1, a: 1}
+    bondRequired: 3
+  - name: Festival Whites
+    portrait: {fileID: 0}
+    tint: {r: 1, g: 0.93, b: 0.78, a: 1}
+    bondRequired: 5
+  skill:
+    name: Ironhide Cleave
+    type: 1
+    power: -1
+    cooldown: -1
+    effect: {fileID: 11400000, guid: 0ec28de6f6996b84a93f459a4493e721, type: 2}
+    description: 
+  ultimate:
+    name: Bloodroar Rampage
+    type: 2
+    power: -1
+    effect: {fileID: 11400000, guid: 0d94173bfa1314247abdac51ba2660f5, type: 2}
+    playCutIn: 1
+    description: 
+  statModifiers:
+    hp: 1
+    atk: 1
+    def: 1
+    speedBonus: 0
+  voicePitch: 0.5322581
+  tapLines:
+  - HA! Weaver! Lift something heavy with me!
+  - My claymore's called Brenna. Say hello to Brenna.
+  - Eat. You look thin. Here, have half my roast.
+  - No fight is too big. Some are just bigger than others!
+  episodes:
+  - {fileID: 11400000, guid: 1f30ab185d73e1c429bd31ee613eb885, type: 2}
+  - {fileID: 11400000, guid: 0df77f6929f227042901a2d82b1bcaf1, type: 2}
+  - {fileID: 11400000, guid: a3ab4640a2050d24680ec1fc90643c54, type: 2}
+  inGachaPool: 1
+  limited: 0

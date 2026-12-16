@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: marrek_ep2
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: marrek_ep2
+  title: The Smuggler's Code
+  background: {fileID: 21300000, guid: 1566bf44ca60edb498aa3b0ec2fc1771, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 439940a8c45c7fa449aa57a0cd094a01, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Marrek is counting crates by moonlight, unusually serious.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 439940a8c45c7fa449aa57a0cd094a01, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: People think smugglers have no rules. We have plenty.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 439940a8c45c7fa449aa57a0cd094a01, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Never smuggle people. Never sell medicine for profit. Always share the catch.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 439940a8c45c7fa449aa57a0cd094a01, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: That's a good code.
+      reply: Got it from my old captain. She was the best. Bit of a pirate. Mostly a saint.
+      jumpLabel: 
+    - text: So what's in the crates?
+      reply: Blankets and food. For the village the raiders hit. Don't make it a big deal.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: He tosses you a crate lid with a wink.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 439940a8c45c7fa449aa57a0cd094a01, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Help me deliver these and I'll owe you one. I always pay my debts.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

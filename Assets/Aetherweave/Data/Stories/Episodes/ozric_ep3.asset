@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: ozric_ep3
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: ozric_ep3
+  title: A Good Curse
+  background: {fileID: 21300000, guid: 2ec8d8c82c8398c4592f90498008bc57, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: d6e96d8fc9bc1fa4fa04d69bcadc843c, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Ozric presents a tiny cloth charm, slightly lopsided.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: d6e96d8fc9bc1fa4fa04d69bcadc843c, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I made you a curse.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: d6e96d8fc9bc1fa4fa04d69bcadc843c, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: A good one. Anyone who hurts you will trip on every stair for a year.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: d6e96d8fc9bc1fa4fa04d69bcadc843c, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: That's... sweet?
+      reply: It is! A curse is a promise. This one promises you're protected.
+      jumpLabel: 
+    - text: Is it safe for me?
+      reply: Perfectly. It only bites strangers. It likes you. I told it to.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: You tuck the charm away. It feels oddly warm.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: d6e96d8fc9bc1fa4fa04d69bcadc843c, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: There. Now you're hexed. Lovingly.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

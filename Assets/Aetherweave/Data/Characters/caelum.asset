@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e7eb266135f7ae4898bc8d9c69a1c7f, type: 3}
+  m_Name: caelum
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.CharacterData
+  id: caelum
+  displayName: Caelum Virell
+  title: The Charmer
+  rarity: 5
+  element: 4
+  role: 0
+  weapon: Sword
+  personality: 4
+  quote: A smile, a bow, a blade in the dark. Usually in that order.
+  portrait: {fileID: 21300000, guid: 8fd829171eea8f34680d05d367d70979, type: 3}
+  battleSprite: {fileID: 0}
+  costumes:
+  - name: Twilight Regalia
+    portrait: {fileID: 0}
+    tint: {r: 0.72, g: 0.8, b: 1, a: 1}
+    bondRequired: 3
+  - name: Festival Whites
+    portrait: {fileID: 0}
+    tint: {r: 1, g: 0.93, b: 0.78, a: 1}
+    bondRequired: 5
+  skill:
+    name: Velvet Riposte
+    type: 0
+    power: -1
+    cooldown: -1
+    effect: {fileID: 11400000, guid: 5dbec5fec118a7041bd433a5680757cd, type: 2}
+    description: 
+  ultimate:
+    name: Moonlit Waltz
+    type: 3
+    power: -1
+    effect: {fileID: 11400000, guid: 15972d58f908f584aa1f88489c168407, type: 2}
+    playCutIn: 1
+    description: 
+  statModifiers:
+    hp: 1
+    atk: 1
+    def: 1
+    speedBonus: 0
+  voicePitch: 0.9032258
+  tapLines:
+  - Weaver. You do know how to make an entrance.
+  - Shall we dance, or shall we duel? Either way, I lead.
+  - A gentleman never tells. I, however, occasionally hint.
+  - Violet suits the moon. And, if I may say, you.
+  episodes:
+  - {fileID: 11400000, guid: fe1ac7e48bc6c77419b34ea4d85de858, type: 2}
+  - {fileID: 11400000, guid: 1aabd50c634b41b438863f44b6ac0711, type: 2}
+  - {fileID: 11400000, guid: 7118d74b3a2e75d4aaa4b6908a046edf, type: 2}
+  inGachaPool: 1
+  limited: 0

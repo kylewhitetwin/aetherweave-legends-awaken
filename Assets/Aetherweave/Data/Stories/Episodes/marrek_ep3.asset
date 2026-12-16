@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: marrek_ep3
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: marrek_ep3
+  title: Maelstrom
+  background: {fileID: 21300000, guid: 2ec8d8c82c8398c4592f90498008bc57, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 439940a8c45c7fa449aa57a0cd094a01, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Marrek is floating on his back in a calm cove, staring at the clouds.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 439940a8c45c7fa449aa57a0cd094a01, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Y'know, I've sailed everywhere. Every port, every island.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 439940a8c45c7fa449aa57a0cd094a01, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Never found a place I wanted to stay. Until I joined this lot.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 439940a8c45c7fa449aa57a0cd094a01, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: Stay, then.
+      reply: ...Easy as that, huh? Yeah. Maybe I will.
+      jumpLabel: 
+    - text: What changed?
+      reply: Dunno. Someone started looking out for me. Weird feeling. Nice, though.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: He swims over and drops a real, perfect pearl into your hand.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 439940a8c45c7fa449aa57a0cd094a01, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: This one's not for sale. Never was.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

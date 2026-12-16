@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e7eb266135f7ae4898bc8d9c69a1c7f, type: 3}
+  m_Name: lucien
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.CharacterData
+  id: lucien
+  displayName: Sir Lucien Ashford
+  title: Knight of the White Rose
+  rarity: 4
+  element: 3
+  role: 1
+  weapon: Dawn Lance
+  personality: 6
+  quote: Bows to every lady, every lord, and every opponent before the charge.
+  portrait: {fileID: 21300000, guid: 854794dbb4007034a83cad69293e07da, type: 3}
+  battleSprite: {fileID: 0}
+  costumes:
+  - name: Twilight Regalia
+    portrait: {fileID: 0}
+    tint: {r: 0.72, g: 0.8, b: 1, a: 1}
+    bondRequired: 3
+  - name: Festival Whites
+    portrait: {fileID: 0}
+    tint: {r: 1, g: 0.93, b: 0.78, a: 1}
+    bondRequired: 5
+  skill:
+    name: White Rose Vow
+    type: 4
+    power: -1
+    cooldown: -1
+    effect: {fileID: 11400000, guid: 4647fedc685f0e940965f257b1c266ac, type: 2}
+    description: 
+  ultimate:
+    name: Charge of the Dawn Lance
+    type: 1
+    power: -1
+    effect: {fileID: 11400000, guid: 32273c379fe91be42ba008034d553af0, type: 2}
+    playCutIn: 1
+    description: 
+  statModifiers:
+    hp: 1
+    atk: 1
+    def: 1
+    speedBonus: 0
+  voicePitch: 0.7741935
+  tapLines:
+  - My lady, my lord, my Weaver. A good day to you.
+  - The White Rose never wilts. Neither shall I.
+  - Shall I saddle a horse for you? Ah. I suppose I am the horse.
+  - Courtesy costs nothing and wins much.
+  episodes:
+  - {fileID: 11400000, guid: 6f58e64696774214cb10e4a97310cf7b, type: 2}
+  - {fileID: 11400000, guid: 0f19bc086854ae94aaf3aaeaa5ba3611, type: 2}
+  - {fileID: 11400000, guid: 96ae9c839ff02bb45a16e0b4dff022a6, type: 2}
+  inGachaPool: 1
+  limited: 0

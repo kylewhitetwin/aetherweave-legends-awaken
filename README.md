@@ -4,7 +4,7 @@ A turn-based fantasy gacha RPG prototype with anthropomorphic heroes: summon her
 
 ## Open and play
 
-1. Open the folder in **Unity 6 LTS** (6000.0.x) from Unity Hub (**Add > Add project from disk**). Unity will suggest a newer 6000.0 patch if you don't have this exact one; that's fine.
+1. Open the folder in **Unity 6** (tested on 6000.7) from Unity Hub (**Add > Add project from disk**). Unity will suggest a newer 6000.0 patch if you don't have this exact one; that's fine.
 2. On first open, the project builds its content automatically: 24 heroes, 8 enemies, 10 stages, 82 story scenes, effects, configs and the `Main` scene. The Console says `Default content generated` when it's done. If it didn't run, use **Aetherweave > Setup > Generate Default Content**.
 3. Open `Assets/Aetherweave/Scenes/Main.unity` and press **Play**. (Play in any scene also works: the game boots itself.)
 

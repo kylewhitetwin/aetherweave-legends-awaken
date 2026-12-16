@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: noct_ep3
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: noct_ep3
+  title: Requiem for No One
+  background: {fileID: 21300000, guid: 2ec8d8c82c8398c4592f90498008bc57, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 34e09fe0b5e5eaa4b886a2bade4a2680, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Noct plays a new song, slow and warm, unlike his usual dirges.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 34e09fe0b5e5eaa4b886a2bade4a2680, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I've written requiems for everyone I've met. It helps me let them go.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 34e09fe0b5e5eaa4b886a2bade4a2680, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I tried to write one for you. I couldn't finish it.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 34e09fe0b5e5eaa4b886a2bade4a2680, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: Why not?
+      reply: Because I don't want to let you go. So I wrote this instead. It's a song for staying.
+      jumpLabel: 
+    - text: Good. I'm not going anywhere.
+      reply: ...Then I'll keep playing it. Every night, if you like.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: The last note fades into the dusk.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 34e09fe0b5e5eaa4b886a2bade4a2680, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: That's the first song I've ever written for the living. Don't tell the dead.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

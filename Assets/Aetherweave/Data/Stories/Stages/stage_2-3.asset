@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: stage_2-3
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: stage_2-3
+  title: The Brassborn Forge
+  background: {fileID: 21300000, guid: 2ec8d8c82c8398c4592f90498008bc57, type: 3}
+  music: 3
+  owner: {fileID: 0}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Heat pours from a forge carved into a floating mountain. Something enormous hammers inside.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 2ef98c27af182b6409fcfa3b8920729e, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: That's Moloch Brassborn. Pit legend. Never lost a fight.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: ba11c7bfe69fa0f46b781c6274e59b34, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Neither have I! Let's see who blinks first!
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 2ef98c27af182b6409fcfa3b8920729e, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: Any weaknesses?
+      reply: His left side. He drops his guard after a big swing.
+      jumpLabel: 
+    - text: Can we win this?
+      reply: With you calling the shots? Yeah. I think we can.
+      jumpLabel: 
+  - kind: 0
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 11400000, guid: 8d56c0cf5c87a6e47bda1b7fa0f8da66, type: 2}
+    speakerNameOverride: 
+    text: WHO DARES INTERRUPT THE FORGE?
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

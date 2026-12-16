@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: ishan_ep2
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: ishan_ep2
+  title: The Unscheduled Route
+  background: {fileID: 21300000, guid: 86445568f9eaf564d8374b97d3369768, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 5a0aba4c6e388c54594b1e33177b2950, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Ishan is frowning at a map that is very clearly upside down.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 5a0aba4c6e388c54594b1e33177b2950, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: We are exactly where I intended. Mostly. Within reason.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 5a0aba4c6e388c54594b1e33177b2950, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: The wind took us east. The stars say north. My stomach says lunch.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 5a0aba4c6e388c54594b1e33177b2950, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: Let's follow your stomach.
+      reply: A bold navigational choice. I respect it.
+      jumpLabel: 
+    - text: Your map is upside down.
+      reply: ...I knew that. I was testing you. You passed.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: The detour leads to a hidden waterfall nobody has mapped. He beams.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 5a0aba4c6e388c54594b1e33177b2950, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: See? Unscheduled routes. Best kind.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

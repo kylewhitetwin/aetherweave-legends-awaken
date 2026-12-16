@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: brannoc_ep3
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: brannoc_ep3
+  title: Mountain's Embrace
+  background: {fileID: 21300000, guid: 2ec8d8c82c8398c4592f90498008bc57, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: cdf6e07baab91c34bb6672ef2c08abde, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: After a hard battle, Brannoc sits down heavily beside you.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: cdf6e07baab91c34bb6672ef2c08abde, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: You got hit today. I saw it. I should've been faster.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: cdf6e07baab91c34bb6672ef2c08abde, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I don't like seeing you hurt, Weaver.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: cdf6e07baab91c34bb6672ef2c08abde, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: I'm okay. You protected me.
+      reply: ...Yeah. I did, didn't I. I'll keep doing it.
+      jumpLabel: 
+    - text: We protect each other.
+      reply: Ha. That's a better rule than mine. I'll learn it.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: He wraps one huge arm around your shoulders, careful and warm.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: cdf6e07baab91c34bb6672ef2c08abde, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Big shield. Bigger hugs. I told you.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

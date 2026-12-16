@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: griff_ep1
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: griff_ep1
+  title: Paid in Coin
+  background: {fileID: 21300000, guid: 56cca7af2f4b3874bbe33dd851c4aba3, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 1640a8b00ac5b2749802eebe421f98e7, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Griff is counting coins very loudly by the fire.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 1640a8b00ac5b2749802eebe421f98e7, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Heh! Payday! Twelve gold, three silver, one button. Who paid me in a button?
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 1640a8b00ac5b2749802eebe421f98e7, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Mercenary life, Weaver. You get what you get. Usually buttons.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 1640a8b00ac5b2749802eebe421f98e7, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: I'll pay you properly.
+      reply: Ooh, a generous boss! Rare as dragon teeth. I'll take it.
+      jumpLabel: 
+    - text: Why be a mercenary?
+      reply: Nobody else would hire a laughing hyena. So I hired myself!
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: He flips you the button with a grin.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 1640a8b00ac5b2749802eebe421f98e7, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Here. Your first payment for putting up with me.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

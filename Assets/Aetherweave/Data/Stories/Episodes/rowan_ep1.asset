@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: rowan_ep1
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: rowan_ep1
+  title: Talking to Flowers
+  background: {fileID: 21300000, guid: d77992b8292dbc444bd4293a36df462f, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 0e888a7638934cc449c956bbe1d6adf1, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Rowan is kneeling in a patch of wildflowers, whispering to them.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 0e888a7638934cc449c956bbe1d6adf1, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Oh! Weaver! Don't mind me, I'm just asking how they slept.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 0e888a7638934cc449c956bbe1d6adf1, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: The bluebells are grumpy. It rained too much. The daisies don't mind at all.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 0e888a7638934cc449c956bbe1d6adf1, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: What do they say about me?
+      reply: They say you're nice! And you have dirt on your nose. Hold still.
+      jumpLabel: 
+    - text: Can I talk to them too?
+      reply: Of course! Just be gentle. And compliment the bluebells, they need it.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: You both sit in the flowers until the dew dries.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 0e888a7638934cc449c956bbe1d6adf1, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Thank you for not laughing. Most people laugh.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

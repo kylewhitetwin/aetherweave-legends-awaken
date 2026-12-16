@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: caelum_ep3
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: caelum_ep3
+  title: Moonlit Waltz
+  background: {fileID: 21300000, guid: 2ec8d8c82c8398c4592f90498008bc57, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 6c60e45ac28651c4594c81b1d7d12550, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: On a balcony under a violet moon, Caelum offers his paw with a bow.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 6c60e45ac28651c4594c81b1d7d12550, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I have danced with nobles, spies, and one rather confused duke.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 6c60e45ac28651c4594c81b1d7d12550, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I have never asked anyone to dance a second time. Until now.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 6c60e45ac28651c4594c81b1d7d12550, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: I'd love to.
+      reply: Then let the moon be jealous. One, two, three...
+      jumpLabel: 
+    - text: Why me?
+      reply: Because you see the man behind the bow. That is rarer than any jewel.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: You waltz slowly as the moon rises, and he does not let go when the music ends.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 6c60e45ac28651c4594c81b1d7d12550, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Whatever comes, Weaver, this dance is ours.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

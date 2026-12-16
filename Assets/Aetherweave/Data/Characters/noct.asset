@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e7eb266135f7ae4898bc8d9c69a1c7f, type: 3}
+  m_Name: noct
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.CharacterData
+  id: noct
+  displayName: Noct Vanterre
+  title: The Midnight Choir
+  rarity: 4
+  element: 4
+  role: 2
+  weapon: Bone Violin
+  personality: 2
+  quote: Plays requiems for enemies who have not fallen yet.
+  portrait: {fileID: 21300000, guid: 8377bca0400ea5b43b451e67e6c5362b, type: 3}
+  battleSprite: {fileID: 0}
+  costumes:
+  - name: Twilight Regalia
+    portrait: {fileID: 0}
+    tint: {r: 0.72, g: 0.8, b: 1, a: 1}
+    bondRequired: 3
+  - name: Festival Whites
+    portrait: {fileID: 0}
+    tint: {r: 1, g: 0.93, b: 0.78, a: 1}
+    bondRequired: 5
+  skill:
+    name: Dirge of Weakness
+    type: 2
+    power: -1
+    cooldown: -1
+    effect: {fileID: 11400000, guid: 5dbec5fec118a7041bd433a5680757cd, type: 2}
+    description: 
+  ultimate:
+    name: Midnight Requiem
+    type: 3
+    power: -1
+    effect: {fileID: 11400000, guid: 15972d58f908f584aa1f88489c168407, type: 2}
+    playCutIn: 1
+    description: 
+  statModifiers:
+    hp: 1
+    atk: 1
+    def: 1
+    speedBonus: 0
+  voicePitch: 0.7419355
+  tapLines:
+  - Listen. Even silence has a melody.
+  - I wrote a requiem for you. Don't worry, it's for much later.
+  - Night is the only honest hour.
+  - My violin is made of bone. Don't ask whose.
+  episodes:
+  - {fileID: 11400000, guid: b2d5209150641d9468fdabf1bceb6ea9, type: 2}
+  - {fileID: 11400000, guid: 651bf9b4b0d5bbe46b2146b8c3c4aeab, type: 2}
+  - {fileID: 11400000, guid: cb707af8c7a1d9241bd9e89ee31343fa, type: 2}
+  inGachaPool: 1
+  limited: 0

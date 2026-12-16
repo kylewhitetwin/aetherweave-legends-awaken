@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: durgan_ep3
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: durgan_ep3
+  title: Feast of the Ironhide
+  background: {fileID: 21300000, guid: 2ec8d8c82c8398c4592f90498008bc57, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: ba11c7bfe69fa0f46b781c6274e59b34, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Durgan has roasted an entire boar-sized pumpkin and invited everyone.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: ba11c7bfe69fa0f46b781c6274e59b34, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: The Ironhide clan holds a feast for anyone who becomes family.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: ba11c7bfe69fa0f46b781c6274e59b34, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Didn't have a clan for a long while. Now I've got this lot. And you.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: ba11c7bfe69fa0f46b781c6274e59b34, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: Thank you for including me.
+      reply: Including you? It's FOR you, Weaver! Sit at the head! That's the rule!
+      jumpLabel: 
+    - text: Do I have to give a speech?
+      reply: Ha! A speech, a song, or arm-wrestle me. Choose!
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: The feast goes until the stars come out, loud and warm and full.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: ba11c7bfe69fa0f46b781c6274e59b34, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Family. Good word, that. Better with a full belly.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

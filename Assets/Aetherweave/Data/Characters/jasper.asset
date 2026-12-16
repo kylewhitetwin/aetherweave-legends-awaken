@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e7eb266135f7ae4898bc8d9c69a1c7f, type: 3}
+  m_Name: jasper
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.CharacterData
+  id: jasper
+  displayName: Jasper Quill
+  title: Masked Courier
+  rarity: 3
+  element: 4
+  role: 4
+  weapon: Letter Knives
+  personality: 7
+  quote: Delivers any letter, any time. Reads a few of them on the way.
+  portrait: {fileID: 21300000, guid: 29e89b1d3f102f94d96000c1795003fe, type: 3}
+  battleSprite: {fileID: 0}
+  costumes:
+  - name: Twilight Regalia
+    portrait: {fileID: 0}
+    tint: {r: 0.72, g: 0.8, b: 1, a: 1}
+    bondRequired: 3
+  skill:
+    name: Pickpocket
+    type: 3
+    power: -1
+    cooldown: -1
+    effect: {fileID: 11400000, guid: 5dbec5fec118a7041bd433a5680757cd, type: 2}
+    description: 
+  ultimate:
+    name: Smoke and Mirrors
+    type: 3
+    power: -1
+    effect: {fileID: 11400000, guid: 15972d58f908f584aa1f88489c168407, type: 2}
+    playCutIn: 1
+    description: 
+  statModifiers:
+    hp: 1
+    atk: 1
+    def: 1
+    speedBonus: 0
+  voicePitch: 1.0967742
+  tapLines:
+  - Letter for you! ...Well, it was for someone. Close enough.
+  - I don't snoop. I verify contents.
+  - Masks are practical. Also, very stylish.
+  - Fastest courier in three kingdoms. Slowest at goodbyes.
+  episodes:
+  - {fileID: 11400000, guid: 11ea04a28ad767546875ac7f491b81ac, type: 2}
+  - {fileID: 11400000, guid: ee097a43f54333f43b0206d4f0fb31dc, type: 2}
+  - {fileID: 11400000, guid: 2587a1813b77cfb4b8ea24cdc883f60c, type: 2}
+  inGachaPool: 1
+  limited: 0

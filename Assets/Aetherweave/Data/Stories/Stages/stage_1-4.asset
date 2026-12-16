@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: stage_1-4
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: stage_1-4
+  title: Down the Sunken Stair
+  background: {fileID: 21300000, guid: 2ec8d8c82c8398c4592f90498008bc57, type: 3}
+  music: 3
+  owner: {fileID: 0}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: The stairway descends into black water. Lurkers watch from below.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 6c60e45ac28651c4594c81b1d7d12550, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Mire Lurkers. They prefer to drag their dinner down the stairs.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: c16503c82c8f99e49bee9353f9f9af97, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I'm not anybody's dinner!
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: e92b0314c7eee6144b9b2a19bb68d507, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: Stay close, everyone.
+      reply: Formation, then. Slow and steady.
+      jumpLabel: 
+    - text: Tezca, scout ahead.
+      reply: (Tezca is already gone, tail high.) ...I suppose that answers that.
+      jumpLabel: 

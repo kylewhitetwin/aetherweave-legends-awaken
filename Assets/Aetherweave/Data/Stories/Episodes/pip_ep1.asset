@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: pip_ep1
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: pip_ep1
+  title: Squire to Nobody
+  background: {fileID: 21300000, guid: d77992b8292dbc444bd4293a36df462f, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 98e3f1626d569c7419a363c82198a12c, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Pip is polishing a breastplate that is much too big for him.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 98e3f1626d569c7419a363c82198a12c, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Every knight needs a squire. And every squire needs a knight.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 98e3f1626d569c7419a363c82198a12c, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I haven't found my knight yet. So I'm practising until I do!
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 98e3f1626d569c7419a363c82198a12c, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: I could use a squire.
+      reply: REALLY?! I mean. Ahem. I accept this honour with great dignity! Yay!
+      jumpLabel: 
+    - text: You'll find your knight.
+      reply: I know! And I'll be so ready when I do.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: He salutes so hard his helmet slips over his eyes.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 98e3f1626d569c7419a363c82198a12c, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Still ready! Just a bit dark in here!
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

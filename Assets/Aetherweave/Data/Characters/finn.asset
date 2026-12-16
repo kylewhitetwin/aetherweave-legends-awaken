@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e7eb266135f7ae4898bc8d9c69a1c7f, type: 3}
+  m_Name: finn
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.CharacterData
+  id: finn
+  displayName: Finn Saltjaw
+  title: Reef Raider
+  rarity: 3
+  element: 2
+  role: 0
+  weapon: Cutlass
+  personality: 2
+  quote: All teeth, all swagger, all the time.
+  portrait: {fileID: 21300000, guid: 3075274efff6a4f44802f5a46e50ebb5, type: 3}
+  battleSprite: {fileID: 0}
+  costumes:
+  - name: Twilight Regalia
+    portrait: {fileID: 0}
+    tint: {r: 0.72, g: 0.8, b: 1, a: 1}
+    bondRequired: 3
+  skill:
+    name: Bite Down
+    type: 0
+    power: -1
+    cooldown: -1
+    effect: {fileID: 11400000, guid: efc5b793cd22f974681f1ac5aae753ce, type: 2}
+    description: 
+  ultimate:
+    name: Riptide Frenzy
+    type: 2
+    power: -1
+    effect: {fileID: 11400000, guid: d9dcc5869fb5f774a997bcd3f28aaa30, type: 2}
+    playCutIn: 1
+    description: 
+  statModifiers:
+    hp: 1
+    atk: 1
+    def: 1
+    speedBonus: 0
+  voicePitch: 0.7419355
+  tapLines:
+  - Ha! Look at these teeth. Gorgeous, right?
+  - Land's too still. Makes me twitchy.
+  - Wanna go raid something? Legally, I mean. Mostly.
+  - 'The reef taught me one thing: bite first.'
+  episodes:
+  - {fileID: 11400000, guid: 4dd52cf8bda34a545abf4f85727d3a44, type: 2}
+  - {fileID: 11400000, guid: 3aab3565df702e5438bf7aa4b05444e8, type: 2}
+  - {fileID: 11400000, guid: aa45482f850a6694cbf9a5b19b53b7cf, type: 2}
+  inGachaPool: 1
+  limited: 0

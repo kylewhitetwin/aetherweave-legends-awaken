@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e7eb266135f7ae4898bc8d9c69a1c7f, type: 3}
+  m_Name: bram
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.CharacterData
+  id: bram
+  displayName: Bram Hornsby
+  title: Arena Brawler
+  rarity: 3
+  element: 0
+  role: 0
+  weapon: Gauntlets
+  personality: 3
+  quote: Undefeated champion of the Pit, three summers running.
+  portrait: {fileID: 21300000, guid: 89f9f323f925c4b4d9636cdc2308e80b, type: 3}
+  battleSprite: {fileID: 0}
+  costumes:
+  - name: Twilight Regalia
+    portrait: {fileID: 0}
+    tint: {r: 0.72, g: 0.8, b: 1, a: 1}
+    bondRequired: 3
+  skill:
+    name: Horn Bash
+    type: 0
+    power: -1
+    cooldown: -1
+    effect: {fileID: 11400000, guid: 0ec28de6f6996b84a93f459a4493e721, type: 2}
+    description: 
+  ultimate:
+    name: Stampede Fists
+    type: 2
+    power: -1
+    effect: {fileID: 11400000, guid: 0d94173bfa1314247abdac51ba2660f5, type: 2}
+    playCutIn: 1
+    description: 
+  statModifiers:
+    hp: 1
+    atk: 1
+    def: 1
+    speedBonus: 0
+  voicePitch: 0.5322581
+  tapLines:
+  - Three summers undefeated! Wanna make it four with me?
+  - Punch first, ask questions while they're down.
+  - Grab a towel, Weaver. We're training.
+  - My horns are for show. My fists are for business.
+  episodes:
+  - {fileID: 11400000, guid: 399085eaa58cf9846b40cab2e8cf14fa, type: 2}
+  - {fileID: 11400000, guid: 4751b0aebbf83ee41b2338a7cd7da66e, type: 2}
+  - {fileID: 11400000, guid: c4595f2438cef4b4fa6c696f219b5955, type: 2}
+  inGachaPool: 1
+  limited: 0

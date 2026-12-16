@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: tezca_ep1
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: tezca_ep1
+  title: First Light
+  background: {fileID: 21300000, guid: d77992b8292dbc444bd4293a36df462f, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: c16503c82c8f99e49bee9353f9f9af97, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Before dawn, you find Tezca perched on a broken pillar, tail flicking.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: c16503c82c8f99e49bee9353f9f9af97, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Shh! The sun's about to come up. I watch every single morning.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: c16503c82c8f99e49bee9353f9f9af97, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: The old priests said the guardian has to greet the light. I'm the only one left, so... that's me!
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: c16503c82c8f99e49bee9353f9f9af97, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: Can I watch with you?
+      reply: Really? Nobody ever asks! Sit here, this stone gets warm first.
+      jumpLabel: 
+    - text: Isn't that lonely?
+      reply: Kind of. But it's less lonely now that you showed up.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: The sun breaks over the canopy and Tezca throws both arms up with a happy yowl.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: c16503c82c8f99e49bee9353f9f9af97, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Good morning, sun! Good morning, Weaver! Okay. Now breakfast.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: lucien_ep3
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: lucien_ep3
+  title: A Knight's Vow
+  background: {fileID: 21300000, guid: 2ec8d8c82c8398c4592f90498008bc57, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 8eb3e22d5da96ed459e63f0d93d28114, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: At dusk Lucien removes his circlet and kneels again, serious this time.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 8eb3e22d5da96ed459e63f0d93d28114, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I was knighted to serve a kingdom. That kingdom no longer needs me.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 8eb3e22d5da96ed459e63f0d93d28114, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I would choose a new liege. One I believe in.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 8eb3e22d5da96ed459e63f0d93d28114, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: I'd be honoured.
+      reply: Then I swear it. My lance, my shield, my honour. Yours.
+      jumpLabel: 
+    - text: You don't have to serve anyone.
+      reply: I know. That is why I choose to. Freely given loyalty is the only kind worth having.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: He rises and offers his arm with a smile.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 8eb3e22d5da96ed459e63f0d93d28114, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Come, Weaver. A knight escorts his liege to supper. It is tradition.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

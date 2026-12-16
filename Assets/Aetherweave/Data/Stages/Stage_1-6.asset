@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9be773b4c616ce14e87bae2a9d2a16cd, type: 3}
+  m_Name: Stage_1-6
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StageData
+  id: 1-6
+  displayName: Gravemaw's Throne
+  chapter: 0
+  level: 8
+  isBoss: 1
+  background: {fileID: 21300000, guid: 8c68747db2d1fe84db6f01303938feb8, type: 3}
+  waves:
+  - enemies:
+    - {fileID: 11400000, guid: cf219854a75cad148b6aa4c5139c647b, type: 2}
+    - {fileID: 11400000, guid: 562ece758f734084aa7ef2063e153987, type: 2}
+    - {fileID: 11400000, guid: cf219854a75cad148b6aa4c5139c647b, type: 2}
+  - enemies:
+    - {fileID: 11400000, guid: cf219854a75cad148b6aa4c5139c647b, type: 2}
+    - {fileID: 11400000, guid: afb3ed1326e134b43919029f3a098996, type: 2}
+    - {fileID: 11400000, guid: cf219854a75cad148b6aa4c5139c647b, type: 2}
+  introScene: {fileID: 11400000, guid: d3aa819d872fac546bf15b7754d6425f, type: 2}
+  outroScene: {fileID: 0}

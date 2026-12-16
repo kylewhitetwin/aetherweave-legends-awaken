@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: vesper_ep3
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: vesper_ep3
+  title: After the Eclipse
+  background: {fileID: 21300000, guid: d77992b8292dbc444bd4293a36df462f, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 9b4be709ea6c6944ca01501684d1de2f, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: For the first time, you find Vesper standing in full sunlight, squinting.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 9b4be709ea6c6944ca01501684d1de2f, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Don't laugh. I'm trying something.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 9b4be709ea6c6944ca01501684d1de2f, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: You said I should stop hiding. I'm... seeing how the light feels.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 9b4be709ea6c6944ca01501684d1de2f, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: How does it feel?
+      reply: Bright. Warm. Annoying. ...Not bad.
+      jumpLabel: 
+    - text: I'm proud of you.
+      reply: Tch. Don't say things like that. ...Say it again later.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: He steps closer, letting his shadow fall over you both.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 9b4be709ea6c6944ca01501684d1de2f, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I don't need the dark anymore, Weaver. I've got you to stand next to.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

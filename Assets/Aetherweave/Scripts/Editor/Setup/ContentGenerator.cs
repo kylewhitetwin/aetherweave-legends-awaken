@@ -97,12 +97,8 @@ namespace Aetherweave.EditorTools
         {
             string json = File.ReadAllText(Root + "/Content/default_content.json");
             var c = JsonUtility.FromJson<JContent>(json);
-            try
-            {
-                AssetDatabase.StartAssetEditing();
-                foreach (var f in new[] { Data + "/Characters", Data + "/Enemies", Data + "/Stages", Data + "/Stories/Episodes", Data + "/Stories/Stages", Data + "/Effects", Root + "/Resources", Root + "/Scenes" }) Folder(f);
-            }
-            finally { AssetDatabase.StopAssetEditing(); }
+            // Created one at a time (not inside StartAssetEditing), so each new folder is visible to the next check.
+            foreach (var f in new[] { Data + "/Characters", Data + "/Enemies", Data + "/Stages", Data + "/Stories/Episodes", Data + "/Stories/Stages", Data + "/Effects", Root + "/Resources", Root + "/Scenes" }) Folder(f);
             AssetDatabase.Refresh();
 
             var db = Asset<GameDatabase>(DbPath);

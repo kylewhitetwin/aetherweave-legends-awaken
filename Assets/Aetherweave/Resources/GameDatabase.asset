@@ -1,0 +1,322 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 707aa043340813840885a78fc643dd3b, type: 3}
+  m_Name: GameDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.GameDatabase
+  gameTitle: Aetherweave
+  gameSubtitle: Legends Awaken
+  characters:
+  - {fileID: 11400000, guid: c16503c82c8f99e49bee9353f9f9af97, type: 2}
+  - {fileID: 11400000, guid: 15c5c61fc8512614988a15be93183dcc, type: 2}
+  - {fileID: 11400000, guid: e92b0314c7eee6144b9b2a19bb68d507, type: 2}
+  - {fileID: 11400000, guid: 13e0b6400cff7a540a8bdc024cc594ac, type: 2}
+  - {fileID: 11400000, guid: ba11c7bfe69fa0f46b781c6274e59b34, type: 2}
+  - {fileID: 11400000, guid: 6c60e45ac28651c4594c81b1d7d12550, type: 2}
+  - {fileID: 11400000, guid: 082f5e05a0530dd4a8e0a227120d8c58, type: 2}
+  - {fileID: 11400000, guid: 9b4be709ea6c6944ca01501684d1de2f, type: 2}
+  - {fileID: 11400000, guid: 0734b28dda1577441bf5f28ecfd68717, type: 2}
+  - {fileID: 11400000, guid: cdf6e07baab91c34bb6672ef2c08abde, type: 2}
+  - {fileID: 11400000, guid: 0e888a7638934cc449c956bbe1d6adf1, type: 2}
+  - {fileID: 11400000, guid: 439940a8c45c7fa449aa57a0cd094a01, type: 2}
+  - {fileID: 11400000, guid: 8eb3e22d5da96ed459e63f0d93d28114, type: 2}
+  - {fileID: 11400000, guid: 34e09fe0b5e5eaa4b886a2bade4a2680, type: 2}
+  - {fileID: 11400000, guid: 5a0aba4c6e388c54594b1e33177b2950, type: 2}
+  - {fileID: 11400000, guid: 1640a8b00ac5b2749802eebe421f98e7, type: 2}
+  - {fileID: 11400000, guid: 98e3f1626d569c7419a363c82198a12c, type: 2}
+  - {fileID: 11400000, guid: 62d0bfd8bf4e24d49a438fbd0f2be116, type: 2}
+  - {fileID: 11400000, guid: 2ef98c27af182b6409fcfa3b8920729e, type: 2}
+  - {fileID: 11400000, guid: 0d00e662e1c447e46b8edffe3930f778, type: 2}
+  - {fileID: 11400000, guid: 69ec42f39074c5c4aa708c6f77535db4, type: 2}
+  - {fileID: 11400000, guid: c61688582c21cf64981d4b1fcdf0601b, type: 2}
+  - {fileID: 11400000, guid: b64297163a55c6d4f8efa9c5ac812de2, type: 2}
+  - {fileID: 11400000, guid: d6e96d8fc9bc1fa4fa04d69bcadc843c, type: 2}
+  enemies:
+  - {fileID: 11400000, guid: cf219854a75cad148b6aa4c5139c647b, type: 2}
+  - {fileID: 11400000, guid: 562ece758f734084aa7ef2063e153987, type: 2}
+  - {fileID: 11400000, guid: 51226dc0442d82e40ac7507212177a16, type: 2}
+  - {fileID: 11400000, guid: 55daf5066a32cba4dbd97dc081e6429a, type: 2}
+  - {fileID: 11400000, guid: 5c6c04ecd4c4bd94387a518f6a1762aa, type: 2}
+  - {fileID: 11400000, guid: afb3ed1326e134b43919029f3a098996, type: 2}
+  - {fileID: 11400000, guid: 8d56c0cf5c87a6e47bda1b7fa0f8da66, type: 2}
+  - {fileID: 11400000, guid: 512a017ef5fa23d4abd1a5fb68e6de77, type: 2}
+  stages:
+  - {fileID: 11400000, guid: 3fd925f0c2fd8714ca78dd30bf8dde3e, type: 2}
+  - {fileID: 11400000, guid: baf99c60788e1e4479d0a1706c306ee7, type: 2}
+  - {fileID: 11400000, guid: 9c5f35eaaeea7ad48911dd869a3a68c9, type: 2}
+  - {fileID: 11400000, guid: 5a714359cf22fbe46baa590159fe314f, type: 2}
+  - {fileID: 11400000, guid: 5afc6f42092773741a1601b237dfc547, type: 2}
+  - {fileID: 11400000, guid: 8a96a02fbc501a04ab89d92b68d4ed09, type: 2}
+  - {fileID: 11400000, guid: 25e2834ac04c46547a314f8fdd20e513, type: 2}
+  - {fileID: 11400000, guid: b88d2dee044bd294795dfc486ff9eae8, type: 2}
+  - {fileID: 11400000, guid: 15352560a096f5945853b107db0d925c, type: 2}
+  - {fileID: 11400000, guid: a015f86a2aa97df4285927db1e0b1b24, type: 2}
+  chapterNames:
+  - "Chapter I \xB7 The Shattered Arches"
+  - "Chapter II \xB7 Skyreach Isles"
+  stories:
+  - {fileID: 11400000, guid: cc9dbe96e35b3574da6207d519e6335e, type: 2}
+  - {fileID: 11400000, guid: 84c9b270f5796bb4b996bcff40d4952a, type: 2}
+  - {fileID: 11400000, guid: c3978e892cc03e04aa03edfb07046b4d, type: 2}
+  - {fileID: 11400000, guid: 7a5ae2bd3a1474c4b8468462615762ba, type: 2}
+  - {fileID: 11400000, guid: 5e65fe666118b804cb6ac42549b1728c, type: 2}
+  - {fileID: 11400000, guid: c300623f1d8438d4495377d42a360940, type: 2}
+  - {fileID: 11400000, guid: 21286e500cc7fa646a25bdcdddcc9782, type: 2}
+  - {fileID: 11400000, guid: 1fbcc0146ec8fe242a14ff0fc7bf3d67, type: 2}
+  - {fileID: 11400000, guid: fbf5ec6755444e440b320ac7b103155e, type: 2}
+  - {fileID: 11400000, guid: 0a4140c93de8e94458bfa1314197c4f5, type: 2}
+  - {fileID: 11400000, guid: 58bc392bbeb751d428f9327dc9c9939f, type: 2}
+  - {fileID: 11400000, guid: d6061b3a0c4658f4a9865735dadcb612, type: 2}
+  - {fileID: 11400000, guid: 1f30ab185d73e1c429bd31ee613eb885, type: 2}
+  - {fileID: 11400000, guid: 0df77f6929f227042901a2d82b1bcaf1, type: 2}
+  - {fileID: 11400000, guid: a3ab4640a2050d24680ec1fc90643c54, type: 2}
+  - {fileID: 11400000, guid: fe1ac7e48bc6c77419b34ea4d85de858, type: 2}
+  - {fileID: 11400000, guid: 1aabd50c634b41b438863f44b6ac0711, type: 2}
+  - {fileID: 11400000, guid: 7118d74b3a2e75d4aaa4b6908a046edf, type: 2}
+  - {fileID: 11400000, guid: 5f945cc675713464daa2c957e5106c6f, type: 2}
+  - {fileID: 11400000, guid: cf6f3929f9cd40e4aab8582920595a5e, type: 2}
+  - {fileID: 11400000, guid: 1ac195eb620a7ad4cb596a9a8dbb5ff5, type: 2}
+  - {fileID: 11400000, guid: 94cf99b09b5f8e34c9530d9a9f82c568, type: 2}
+  - {fileID: 11400000, guid: 2c56393572967b945b10570129ae79a6, type: 2}
+  - {fileID: 11400000, guid: 409694526ec259848a3606e4d298f9cc, type: 2}
+  - {fileID: 11400000, guid: fd817fcbc6ac44543918c7039a784163, type: 2}
+  - {fileID: 11400000, guid: ef269b90284b2f24a960a602815028eb, type: 2}
+  - {fileID: 11400000, guid: 8d5981e3b1050e64f8934334e381db5c, type: 2}
+  - {fileID: 11400000, guid: 11af8e444c0b0ca459b40544fd3d9c38, type: 2}
+  - {fileID: 11400000, guid: 03964358b1be86249be3b5cc78b4f4ee, type: 2}
+  - {fileID: 11400000, guid: aca7c6e887af4ea49a9e3170ddb585ce, type: 2}
+  - {fileID: 11400000, guid: 327e04bff117d694daf932fd3b4ee263, type: 2}
+  - {fileID: 11400000, guid: e03a5cbf5952498408cb57320b28185b, type: 2}
+  - {fileID: 11400000, guid: e3c5be121be2e6b49b257b605b0666e1, type: 2}
+  - {fileID: 11400000, guid: 3253d50c82b5b2c408d0893a16e0d410, type: 2}
+  - {fileID: 11400000, guid: ef4ee8127e0d57748b3acac31fc96429, type: 2}
+  - {fileID: 11400000, guid: 28ae5fcc65a46ff48b8a06a7f5db2e38, type: 2}
+  - {fileID: 11400000, guid: 6f58e64696774214cb10e4a97310cf7b, type: 2}
+  - {fileID: 11400000, guid: 0f19bc086854ae94aaf3aaeaa5ba3611, type: 2}
+  - {fileID: 11400000, guid: 96ae9c839ff02bb45a16e0b4dff022a6, type: 2}
+  - {fileID: 11400000, guid: b2d5209150641d9468fdabf1bceb6ea9, type: 2}
+  - {fileID: 11400000, guid: 651bf9b4b0d5bbe46b2146b8c3c4aeab, type: 2}
+  - {fileID: 11400000, guid: cb707af8c7a1d9241bd9e89ee31343fa, type: 2}
+  - {fileID: 11400000, guid: 718a98fdbbe27e94a95e5a2896f80e51, type: 2}
+  - {fileID: 11400000, guid: d342af76c21df6c4dbe87ef3b057b47e, type: 2}
+  - {fileID: 11400000, guid: 606428d70b3d0a84da08843df051d066, type: 2}
+  - {fileID: 11400000, guid: 116af4da65c80144e8971692d6567c9e, type: 2}
+  - {fileID: 11400000, guid: 9ff6a7a99c489a84787d884271213e8f, type: 2}
+  - {fileID: 11400000, guid: 0f3b54c8d7c55604fbb9681e5435ce1e, type: 2}
+  - {fileID: 11400000, guid: a478545f541e6c04db43dc5cf1cec154, type: 2}
+  - {fileID: 11400000, guid: 1c49a5d3ec4349841b4211e44aecf667, type: 2}
+  - {fileID: 11400000, guid: cce3750f1fa33d9438552f01e74186c9, type: 2}
+  - {fileID: 11400000, guid: e24422e6cfcf935418852fe406740d2c, type: 2}
+  - {fileID: 11400000, guid: 520306a7b715fa642a8234390e2a2f91, type: 2}
+  - {fileID: 11400000, guid: f666ff4a409d52249b45b81ca2ab4c66, type: 2}
+  - {fileID: 11400000, guid: 399085eaa58cf9846b40cab2e8cf14fa, type: 2}
+  - {fileID: 11400000, guid: 4751b0aebbf83ee41b2338a7cd7da66e, type: 2}
+  - {fileID: 11400000, guid: c4595f2438cef4b4fa6c696f219b5955, type: 2}
+  - {fileID: 11400000, guid: 8a6656584471403409b9836c438d5e9c, type: 2}
+  - {fileID: 11400000, guid: 9e14260b8790cd841a15e4f162035400, type: 2}
+  - {fileID: 11400000, guid: 8b68632608d563f4e9a71c1ead150b22, type: 2}
+  - {fileID: 11400000, guid: 7596c75a0b75d2d4592048fac5016316, type: 2}
+  - {fileID: 11400000, guid: 727f0921f31aad3468a6772195cfcb19, type: 2}
+  - {fileID: 11400000, guid: 2b280fd77fd83164da02e205f813eabc, type: 2}
+  - {fileID: 11400000, guid: 4dd52cf8bda34a545abf4f85727d3a44, type: 2}
+  - {fileID: 11400000, guid: 3aab3565df702e5438bf7aa4b05444e8, type: 2}
+  - {fileID: 11400000, guid: aa45482f850a6694cbf9a5b19b53b7cf, type: 2}
+  - {fileID: 11400000, guid: 11ea04a28ad767546875ac7f491b81ac, type: 2}
+  - {fileID: 11400000, guid: ee097a43f54333f43b0206d4f0fb31dc, type: 2}
+  - {fileID: 11400000, guid: 2587a1813b77cfb4b8ea24cdc883f60c, type: 2}
+  - {fileID: 11400000, guid: 3c863e88c8912f9428f79115064a7cbf, type: 2}
+  - {fileID: 11400000, guid: 97b769ef87bfd99468163f7d49229bdf, type: 2}
+  - {fileID: 11400000, guid: 282c810ed2da6bb459c154e19bb17f5c, type: 2}
+  - {fileID: 11400000, guid: 14dde78646389d14abc1c68e5db8e12c, type: 2}
+  - {fileID: 11400000, guid: 4bcf908125492ab44bd3b7757e584267, type: 2}
+  - {fileID: 11400000, guid: 0ebfc74f58f01e84990f86b982cdaa00, type: 2}
+  - {fileID: 11400000, guid: 845ffcca82e2e3b4e9be7753c710d1ea, type: 2}
+  - {fileID: 11400000, guid: 87f3e8bd43215bc4d8c9bbb92256cf1b, type: 2}
+  - {fileID: 11400000, guid: d3aa819d872fac546bf15b7754d6425f, type: 2}
+  - {fileID: 11400000, guid: 9e99e3dbc596d2949938eb2eef2da10c, type: 2}
+  - {fileID: 11400000, guid: c16661e9a93b3814d9a9f714954d60d4, type: 2}
+  - {fileID: 11400000, guid: 2e3c9eb21e596b149a12b427c3b7a140, type: 2}
+  - {fileID: 11400000, guid: 35893c54b45562a4d994c2fb16079e38, type: 2}
+  effects:
+  - {fileID: 11400000, guid: 0ec28de6f6996b84a93f459a4493e721, type: 2}
+  - {fileID: 11400000, guid: 0d94173bfa1314247abdac51ba2660f5, type: 2}
+  - {fileID: 11400000, guid: 7505f99789f05464d8c30750c95526f8, type: 2}
+  - {fileID: 11400000, guid: 47b9ae08b3854fc44babbcb27354212d, type: 2}
+  - {fileID: 11400000, guid: efc5b793cd22f974681f1ac5aae753ce, type: 2}
+  - {fileID: 11400000, guid: d9dcc5869fb5f774a997bcd3f28aaa30, type: 2}
+  - {fileID: 11400000, guid: 4647fedc685f0e940965f257b1c266ac, type: 2}
+  - {fileID: 11400000, guid: 32273c379fe91be42ba008034d553af0, type: 2}
+  - {fileID: 11400000, guid: 5dbec5fec118a7041bd433a5680757cd, type: 2}
+  - {fileID: 11400000, guid: 15972d58f908f584aa1f88489c168407, type: 2}
+  battle: {fileID: 11400000, guid: 2ce71500a2c888a49bac9a9acc0cc4a4, type: 2}
+  gacha: {fileID: 11400000, guid: 02ff92b07fb388141b460617b1a019ef, type: 2}
+  keyArt: {fileID: 21300000, guid: 582cad4510c578f48a72cf711c6bb2f6, type: 3}
+  backgrounds:
+  - key: ruins
+    sprite: {fileID: 21300000, guid: 8c68747db2d1fe84db6f01303938feb8, type: 3}
+  - key: sky
+    sprite: {fileID: 21300000, guid: 86445568f9eaf564d8374b97d3369768, type: 3}
+  - key: dawn
+    sprite: {fileID: 21300000, guid: d77992b8292dbc444bd4293a36df462f, type: 3}
+  - key: dusk
+    sprite: {fileID: 21300000, guid: 2ec8d8c82c8398c4592f90498008bc57, type: 3}
+  - key: night
+    sprite: {fileID: 21300000, guid: 1566bf44ca60edb498aa3b0ec2fc1771, type: 3}
+  - key: camp
+    sprite: {fileID: 21300000, guid: 56cca7af2f4b3874bbe33dd851c4aba3, type: 3}
+  elementIcons:
+  - {fileID: 21300000, guid: ef590dd7d8f79814bafeaed7ec9b7f95, type: 3}
+  - {fileID: 21300000, guid: 174f04476eef3e640a43c9f64b94dd31, type: 3}
+  - {fileID: 21300000, guid: b8530486f9a87ce4aae2a52266e232e2, type: 3}
+  - {fileID: 21300000, guid: 904f220efa89c3e408647f479e3504ea, type: 3}
+  - {fileID: 21300000, guid: 9f60aebf23194594a9313ea526fe6801, type: 3}
+  titleFont: {fileID: 0}
+  bodyFont: {fileID: 0}
+  homeMusic: {fileID: 8300000, guid: dafcb452022a5b04ea87353abca5875a, type: 3}
+  battleMusic: {fileID: 8300000, guid: 4204adb67b78ec248810498527e18222, type: 3}
+  storyMusic: {fileID: 8300000, guid: 250e967d10c917847816dabbbca2a5e4, type: 3}
+  sounds:
+  - key: blip
+    clip: {fileID: 8300000, guid: 57307325a22844d41b6692f3258f95a1, type: 3}
+    volume: 0.5
+  - key: boss
+    clip: {fileID: 8300000, guid: 73ca89694e921654981712f9caf4140e, type: 3}
+    volume: 1
+  - key: buff
+    clip: {fileID: 8300000, guid: 5d8b2e7e0dd29f2419f00c7325d481d7, type: 3}
+    volume: 1
+  - key: charge
+    clip: {fileID: 8300000, guid: a6c36dfaf36415b4c861efe33c1f28bf, type: 3}
+    volume: 1
+  - key: choice
+    clip: {fileID: 8300000, guid: baeb1492693c8514d983c9767a5a246c, type: 3}
+    volume: 1
+  - key: click
+    clip: {fileID: 8300000, guid: bf8e8e88fd9cfe4459f0ff5bdf2cdf59, type: 3}
+    volume: 0.6
+  - key: coin
+    clip: {fileID: 8300000, guid: f01e0adbb0b2b584cb08d11caa200aaa, type: 3}
+    volume: 1
+  - key: crit
+    clip: {fileID: 8300000, guid: f1a637ca07ef51c45929ee6e5316aa7a, type: 3}
+    volume: 1
+  - key: debuff
+    clip: {fileID: 8300000, guid: f0e8463c825a98c468d471561f6ecb9b, type: 3}
+    volume: 1
+  - key: defeat
+    clip: {fileID: 8300000, guid: e9eac35bf7cdb9747b3b8e290929b9c6, type: 3}
+    volume: 1
+  - key: flip
+    clip: {fileID: 8300000, guid: 0244e27bc9e47e74981f6a54b582c088, type: 3}
+    volume: 1
+  - key: heal
+    clip: {fileID: 8300000, guid: cfc2731c757bc4342a37f6f15f0618cd, type: 3}
+    volume: 1
+  - key: heart
+    clip: {fileID: 8300000, guid: 3091111251dda3d45a652c2d7a487fa1, type: 3}
+    volume: 1
+  - key: hit
+    clip: {fileID: 8300000, guid: 7d9601de6f040464db8d00bd801adc16, type: 3}
+    volume: 1
+  - key: open
+    clip: {fileID: 8300000, guid: 15fb50e0ca8eff2449f277abcd518f7a, type: 3}
+    volume: 1
+  - key: page
+    clip: {fileID: 8300000, guid: 787cd00e5c997934a9a668f6ac4769a8, type: 3}
+    volume: 1
+  - key: reveal3
+    clip: {fileID: 8300000, guid: 15c9bb3ea8e4db84982ea6b92fd40e91, type: 3}
+    volume: 1
+  - key: reveal4
+    clip: {fileID: 8300000, guid: 3f2afef4281c19c469f6781a71aef2ff, type: 3}
+    volume: 1
+  - key: reveal5
+    clip: {fileID: 8300000, guid: 329d0154cf33f334e896dcdc1578f185, type: 3}
+    volume: 1
+  - key: shield
+    clip: {fileID: 8300000, guid: 95722185be77fa5499f4e32f71e71c3f, type: 3}
+    volume: 1
+  - key: skill
+    clip: {fileID: 8300000, guid: 9a23f72e4c04cab49aec8ab7dddc8400, type: 3}
+    volume: 1
+  - key: swing
+    clip: {fileID: 8300000, guid: 295ed5ca616bbcc4693ff1135af46212, type: 3}
+    volume: 1
+  - key: ult
+    clip: {fileID: 8300000, guid: c8f8ddcd3757f4142a4f538184db6f17, type: 3}
+    volume: 1
+  - key: victory
+    clip: {fileID: 8300000, guid: d3fe6551ed115da42a18029fc25d5adf, type: 3}
+    volume: 1
+  - key: wave
+    clip: {fileID: 8300000, guid: 1992f8ede4d7ac743bb73d19da02b948, type: 3}
+    volume: 1
+  - key: weak
+    clip: {fileID: 8300000, guid: bb84996d91f688544af195e446ff368f, type: 3}
+    volume: 1
+  greetings:
+  - personality: 0
+    morning: Good morning, Weaver! I was up before the sun. Almost.
+    afternoon: Afternoon snack time! Did you bring anything?
+    evening: The sky's going all orange. Sit with me?
+    night: You're up late too? Let's whisper so nobody hears.
+  - personality: 1
+    morning: Morning. You're early.
+    afternoon: Afternoon. Nothing to report.
+    evening: Evening. The air's calmer now.
+    night: Can't sleep either? ...Stay a while, then.
+  - personality: 2
+    morning: Morning already? Ugh. Fine.
+    afternoon: Sun's too bright. Stand in my shade.
+    evening: Finally. The good hours are coming.
+    night: Night suits you, Weaver. Don't let it go to your head.
+  - personality: 3
+    morning: MORNING! Stretches, then breakfast, then more stretches!
+    afternoon: Perfect weather for hauling boulders. Join me!
+    evening: Long day? Sit. I'll rub the knots out of your shoulders.
+    night: Still awake? Good. Midnight snack run, you and me.
+  - personality: 4
+    morning: Good morning. The light is flattering you again.
+    afternoon: An afternoon stroll, perhaps? I know a quiet terrace.
+    evening: Evening suits you. Shall I find us some wine?
+    night: Ah, the night owl returns. I was hoping you would.
+  - personality: 5
+    morning: Good morning, Weaver. I had tea poured for two.
+    afternoon: Good afternoon. Court was dull without you.
+    evening: The evening tide is beautiful. Walk with me?
+    night: Rest, Weaver. Even royalty must sleep. ...Eventually.
+  - personality: 6
+    morning: Good morning. I stood the dawn watch. All is well.
+    afternoon: Good afternoon. Your orders, Weaver?
+    evening: The day's duty is done. You did well.
+    night: Sleep. I will keep watch until dawn.
+  - personality: 7
+    morning: Morning, sunshine. Lucky you, finding me awake.
+    afternoon: Afternoon. Fancy a little wager to pass the time?
+    evening: Evening's when the good games start.
+    night: Couldn't sleep without seeing me? I'm flattered.
+  episodeBondRequirements: 000000000200000004000000i
+  storyFirstReadGems: 50
+  storyBondReward: 20
+  talkBond: 4
+  talksPerDay: 5
+  startingGems: 4800
+  startingGold: 6000
+  startingHeroes:
+  - {fileID: 11400000, guid: 98e3f1626d569c7419a363c82198a12c, type: 2}
+  - {fileID: 11400000, guid: 2ef98c27af182b6409fcfa3b8920729e, type: 2}
+  - {fileID: 11400000, guid: 0d00e662e1c447e46b8edffe3930f778, type: 2}
+  - {fileID: 11400000, guid: 0e888a7638934cc449c956bbe1d6adf1, type: 2}
+  - {fileID: 11400000, guid: 69ec42f39074c5c4aa708c6f77535db4, type: 2}
+  dailyGems: 800
+  giftCost: 600
+  giftBond: 35
+  trainCostPerLevel: 250

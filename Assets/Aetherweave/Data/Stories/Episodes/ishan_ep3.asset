@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: ishan_ep3
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: ishan_ep3
+  title: Polaris Alignment
+  background: {fileID: 21300000, guid: d77992b8292dbc444bd4293a36df462f, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 5a0aba4c6e388c54594b1e33177b2950, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Before dawn, Ishan shows you a chart covered in tiny ink stars.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 5a0aba4c6e388c54594b1e33177b2950, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I've mapped every place we've travelled together.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 5a0aba4c6e388c54594b1e33177b2950, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I put a star where each good memory happened. There are quite a lot.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 5a0aba4c6e388c54594b1e33177b2950, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: That's a beautiful map.
+      reply: It's the only one I've ever drawn that I know is correct.
+      jumpLabel: 
+    - text: Where does it lead?
+      reply: Wherever we go next. I'm leaving room. A lot of room.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: He rolls the map and presses it into your hands.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 5a0aba4c6e388c54594b1e33177b2950, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Keep it. Navigators shouldn't hold their most precious maps. We lose them.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

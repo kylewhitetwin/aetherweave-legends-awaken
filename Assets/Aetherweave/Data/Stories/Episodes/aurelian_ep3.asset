@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: aurelian_ep3
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: aurelian_ep3
+  title: A Shared Crown
+  background: {fileID: 21300000, guid: 2ec8d8c82c8398c4592f90498008bc57, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 082f5e05a0530dd4a8e0a227120d8c58, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: At sunset Aurelian holds out his crown to you.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 082f5e05a0530dd4a8e0a227120d8c58, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I have been thinking about what kind of king I would be.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 082f5e05a0530dd4a8e0a227120d8c58, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: A crown is meant to be heavy. It should be carried by those who care, not those who want it.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 082f5e05a0530dd4a8e0a227120d8c58, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: I can't take your crown.
+      reply: Not take. Share. I would like to rule nothing at all, beside someone who makes me better.
+      jumpLabel: 
+    - text: You'll be a good king.
+      reply: Only if you are there to remind me why. Will you?
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: He sets the crown gently between you both on the stone.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 082f5e05a0530dd4a8e0a227120d8c58, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Let it rest there for now. Halfway is a fine place to start.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

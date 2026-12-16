@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: reyn_ep2
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: reyn_ep2
+  title: The Dust Sea
+  background: {fileID: 21300000, guid: 86445568f9eaf564d8374b97d3369768, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 69ec42f39074c5c4aa708c6f77535db4, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Reyn looks toward a distant golden haze on the horizon.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 69ec42f39074c5c4aa708c6f77535db4, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: That's the Dust Sea. Where I grew up. Nothing but sand and stars.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 69ec42f39074c5c4aa708c6f77535db4, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Left because it was too quiet. Now I miss the quiet.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 69ec42f39074c5c4aa708c6f77535db4, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: We could visit someday.
+      reply: ...I'd like that. I'll show you where the stars touch the dunes.
+      jumpLabel: 
+    - text: Is it quiet here?
+      reply: No. But it's the good kind of noise. Friends make noise.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: He shares his canteen without asking.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 69ec42f39074c5c4aa708c6f77535db4, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Desert rule. Always share water. Always.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

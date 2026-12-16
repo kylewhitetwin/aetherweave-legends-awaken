@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: elden_ep1
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: elden_ep1
+  title: Overdue Books
+  background: {fileID: 21300000, guid: 8c68747db2d1fe84db6f01303938feb8, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 13e0b6400cff7a540a8bdc024cc594ac, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Elden is surrounded by a tower of books taller than he is.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 13e0b6400cff7a540a8bdc024cc594ac, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Weaver. Excellent timing. I require an assistant with functioning wings. Or hands. Hands will do.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 13e0b6400cff7a540a8bdc024cc594ac, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I have borrowed these from the Aether Archive. Some of them are three hundred years overdue.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 13e0b6400cff7a540a8bdc024cc594ac, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: Who would even notice?
+      reply: The librarian is a ghost, Weaver. Ghosts notice everything.
+      jumpLabel: 
+    - text: I'll help carry them.
+      reply: Splendid. Start from the top. No, the other top.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: The book tower wobbles but holds. Elden looks quietly delighted.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 13e0b6400cff7a540a8bdc024cc594ac, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: You may borrow any of these, by the way. On my account. I'll take the blame.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

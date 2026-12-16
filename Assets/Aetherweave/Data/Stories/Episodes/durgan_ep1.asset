@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: durgan_ep1
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: durgan_ep1
+  title: Brenna
+  background: {fileID: 21300000, guid: 56cca7af2f4b3874bbe33dd851c4aba3, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: ba11c7bfe69fa0f46b781c6274e59b34, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Durgan is sharpening his enormous claymore by the campfire, humming off-key.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: ba11c7bfe69fa0f46b781c6274e59b34, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: This is Brenna. Named after my grandmother. Both terrifying, both lovely.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: ba11c7bfe69fa0f46b781c6274e59b34, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 'She taught me two things: swing hard, and always feed your friends.'
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: ba11c7bfe69fa0f46b781c6274e59b34, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: Your grandmother sounds great.
+      reply: She was! She once wrestled a bear for a honey pot. The bear apologised.
+      jumpLabel: 
+    - text: Can I hold Brenna?
+      reply: Ha! Try! ...Both hands. Both legs. Maybe a third leg. There you go!
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: He laughs so loud a nearby owl leaves in protest.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: ba11c7bfe69fa0f46b781c6274e59b34, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: You're all right, Weaver. Grandmother would've fed you twice.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

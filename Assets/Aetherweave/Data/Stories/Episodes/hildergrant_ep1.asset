@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: hildergrant_ep1
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: hildergrant_ep1
+  title: House Rules
+  background: {fileID: 21300000, guid: 1566bf44ca60edb498aa3b0ec2fc1771, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 15c5c61fc8512614988a15be93183dcc, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: The tavern is loud. Hildergrant's table is louder, until he sees you and waves the others off.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 15c5c61fc8512614988a15be93183dcc, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Weaver! Sit. I've just cleaned out three mercenaries and a very sad merchant.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 15c5c61fc8512614988a15be93183dcc, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Care for a hand? Friendly stakes. Loser buys the next round.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 15c5c61fc8512614988a15be93183dcc, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: Deal me in.
+      reply: Bold. I like that. ...You're holding your cards upside down, by the way.
+      jumpLabel: 
+    - text: I've heard you cheat.
+      reply: Cheat? I observe. Everyone else simply refuses to.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: You lose, of course. He pays for the round anyway.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 15c5c61fc8512614988a15be93183dcc, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Don't tell anyone I'm generous. It's terrible for my reputation.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

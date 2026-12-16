@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: aurelian_ep1
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: aurelian_ep1
+  title: The Sunken Throne
+  background: {fileID: 21300000, guid: 86445568f9eaf564d8374b97d3369768, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 082f5e05a0530dd4a8e0a227120d8c58, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Aurelian stands at the cliff edge, looking down at the sea where his city lies drowned.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 082f5e05a0530dd4a8e0a227120d8c58, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: The Pearl Court is down there. Towers, gardens, all of it beneath the waves.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 082f5e05a0530dd4a8e0a227120d8c58, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I am a prince of a kingdom that no longer exists. Rather absurd, isn't it?
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 082f5e05a0530dd4a8e0a227120d8c58, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: It exists in you.
+      reply: ...What a kind thing to say. Perhaps that is what a kingdom truly is.
+      jumpLabel: 
+    - text: Do you want to raise it again?
+      reply: Some days. Other days I think I would rather build something new, with people I choose.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: He takes off the crown and turns it in the sunlight.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 082f5e05a0530dd4a8e0a227120d8c58, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Thank you for listening, Weaver. A prince rarely gets to simply talk.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

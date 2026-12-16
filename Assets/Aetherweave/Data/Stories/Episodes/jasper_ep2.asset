@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: jasper_ep2
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: jasper_ep2
+  title: Behind the Mask
+  background: {fileID: 21300000, guid: 1566bf44ca60edb498aa3b0ec2fc1771, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: b64297163a55c6d4f8efa9c5ac812de2, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: You catch Jasper without his mask, washing his face in a stream.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: b64297163a55c6d4f8efa9c5ac812de2, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Ack! No looking! It's very unprofessional!
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: b64297163a55c6d4f8efa9c5ac812de2, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: ...Fine. It's just a face. The mask's actually fur, you know.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: b64297163a55c6d4f8efa9c5ac812de2, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: It's a nice face.
+      reply: It's a raccoon face. We all look the same. But... thanks.
+      jumpLabel: 
+    - text: Why act so secretive?
+      reply: Couriers who stand out get robbed. Couriers who blend in get forgotten. I picked forgotten.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: He shakes off the water and grins.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: b64297163a55c6d4f8efa9c5ac812de2, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: You didn't forget me, though. That's new.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

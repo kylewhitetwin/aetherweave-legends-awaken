@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: brannoc_ep2
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: brannoc_ep2
+  title: The Mountain Pass
+  background: {fileID: 21300000, guid: 86445568f9eaf564d8374b97d3369768, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: cdf6e07baab91c34bb6672ef2c08abde, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Brannoc stands at the top of a windy pass, looking toward distant peaks.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: cdf6e07baab91c34bb6672ef2c08abde, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: That's home, back there. The Stoneholt range.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: cdf6e07baab91c34bb6672ef2c08abde, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I left to protect it from far away. Silly, maybe. But a shield works best in front.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: cdf6e07baab91c34bb6672ef2c08abde, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: That isn't silly at all.
+      reply: Heh. You're kind. Mother would like you.
+      jumpLabel: 
+    - text: Will you go back someday?
+      reply: When the fighting's done. I'd like to show you the hives in spring.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: A cold wind blows. He shifts so you're standing in his windbreak.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: cdf6e07baab91c34bb6672ef2c08abde, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: There. Better? Mountains are cold. Bears aren't.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

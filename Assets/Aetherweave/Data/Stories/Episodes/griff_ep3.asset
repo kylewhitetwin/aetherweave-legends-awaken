@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: griff_ep3
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: griff_ep3
+  title: Loyalty's Free
+  background: {fileID: 21300000, guid: 1566bf44ca60edb498aa3b0ec2fc1771, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 1640a8b00ac5b2749802eebe421f98e7, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Griff finds you alone after a battle and plops down beside you.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 1640a8b00ac5b2749802eebe421f98e7, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: So. Got an offer from another captain today. Triple pay.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 1640a8b00ac5b2749802eebe421f98e7, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Told him no. Then laughed at him. He did not like that.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 1640a8b00ac5b2749802eebe421f98e7, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: Why turn it down?
+      reply: Loyalty's free, remember? And I already gave mine to you. No refunds.
+      jumpLabel: 
+    - text: Triple is a lot of gold.
+      reply: Gold's nice. Family's nicer. Even family that pays in buttons.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: He bumps his shoulder against yours, grinning wide.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 1640a8b00ac5b2749802eebe421f98e7, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: You're stuck with me, Weaver. Heh-heh. Forever.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []

@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 907b0caadc7737f4581d90b99b755253, type: 3}
+  m_Name: noct_ep2
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.StoryScene
+  id: noct_ep2
+  title: Bone and String
+  background: {fileID: 21300000, guid: 8c68747db2d1fe84db6f01303938feb8, type: 3}
+  music: 3
+  owner: {fileID: 11400000, guid: 34e09fe0b5e5eaa4b886a2bade4a2680, type: 2}
+  lines:
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: Noct is restringing his violin with careful, clawed fingers.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 34e09fe0b5e5eaa4b886a2bade4a2680, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: You want to know about the violin. Everyone does.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 34e09fe0b5e5eaa4b886a2bade4a2680, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: It was made from the bones of a whale that sang until it died. I didn't kill it. I just listened.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 2
+    speaker: {fileID: 11400000, guid: 34e09fe0b5e5eaa4b886a2bade4a2680, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: 
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices:
+    - text: That's sad and lovely.
+      reply: That's most things, Weaver. You're learning.
+      jumpLabel: 
+    - text: Does it still sing?
+      reply: Every time I play. I just help it remember the notes.
+      jumpLabel: 
+  - kind: 1
+    speaker: {fileID: 0}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: He plucks a single string. It hums for a long time.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
+  - kind: 0
+    speaker: {fileID: 11400000, guid: 34e09fe0b5e5eaa4b886a2bade4a2680, type: 2}
+    enemySpeaker: {fileID: 0}
+    speakerNameOverride: 
+    text: I'll teach you to listen. Not to play. Listening is harder.
+    background: {fileID: 0}
+    sfx: {fileID: 0}
+    label: 
+    costume: -1
+    choices: []
