@@ -1,0 +1,253 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Aetherweave
+{
+    public class HeroStats
+    {
+        public int hp, atk, def, spd;
+        public int Power { get { return Mathf.RoundToInt(hp / 8f + atk * 2.2f + def * 1.5f + spd * 2f); } }
+    }
+
+    /// <summary>Game state: the loaded database, the player's save and the rules that act on them.</summary>
+    public static class Game
+    {
+        const string SaveKey = "aetherweave.save.v1";
+        public static GameDatabase DB { get; private set; }
+        public static SaveData Save { get; private set; }
+        public static event Action Changed;
+
+        public static bool Load()
+        {
+            DB = Resources.Load<GameDatabase>("GameDatabase");
+            if (DB == null) return false;
+            string json = PlayerPrefs.GetString(SaveKey, "");
+            Save = null;
+            if (!string.IsNullOrEmpty(json))
+            {
+                try { Save = JsonUtility.FromJson<SaveData>(json); } catch (Exception) { Save = null; }
+            }
+            if (Save == null || Save.heroes == null || Save.heroes.Count == 0) Save = NewSave();
+            while (Save.team.Count < 5) Save.team.Add("");
+            return true;
+        }
+
+        public static SaveData NewSave()
+        {
+            var s = new SaveData { gems = DB.startingGems, gold = DB.startingGold };
+            foreach (var c in DB.startingHeroes)
+            {
+                if (c == null) continue;
+                s.heroes.Add(new HeroSave { id = c.id });
+                if (s.team.Count < 5) s.team.Add(c.id);
+            }
+            while (s.team.Count < 5) s.team.Add("");
+            return s;
+        }
+
+        public static void Reset() { Save = NewSave(); Commit(); }
+
+        public static void Commit()
+        {
+            PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(Save));
+            PlayerPrefs.Save();
+            if (Changed != null) Changed();
+        }
+
+        public static string Today { get { return DateTime.Now.ToString("yyyy-MM-dd"); } }
+
+        public static HeroSave Owned(string id)
+        {
+            if (Save == null) return null;
+            foreach (var h in Save.heroes) if (h.id == id) return h;
+            return null;
+        }
+
+        public static List<CharacterData> OwnedCharacters()
+        {
+            var list = new List<CharacterData>();
+            foreach (var h in Save.heroes)
+            {
+                var c = DB.Character(h.id);
+                if (c != null) list.Add(c);
+            }
+            list.Sort((a, b) => b.rarity != a.rarity ? b.rarity - a.rarity : Power(b.id) - Power(a.id));
+            return list;
+        }
+
+        public static List<CharacterData> Team()
+        {
+            var list = new List<CharacterData>();
+            foreach (var id in Save.team)
+            {
+                if (string.IsNullOrEmpty(id) || Owned(id) == null) continue;
+                var c = DB.Character(id);
+                if (c != null) list.Add(c);
+            }
+            return list;
+        }
+
+        public static GearItem Gear(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return null;
+            foreach (var g in Save.gear) if (g.id == id) return g;
+            return null;
+        }
+
+        /// <summary>Stats for a hero at given progression, without save data. Used by the game and the Battle Lab.</summary>
+        public static HeroStats BaseStats(CharacterData c, BattleConfig cfg, int level, int awakening, int bond)
+        {
+            var r = cfg.Rarity(c.rarity);
+            var m = cfg.RoleOf(c.role);
+            float k = 1f + (level - 1) * cfg.growthPerLevel + awakening * cfg.awakeningBonus + bond * cfg.bondBonus;
+            var mod = c.statModifiers ?? new StatModifiers();
+            return new HeroStats
+            {
+                hp = Mathf.RoundToInt(r.hp * m.hp * mod.hp * k),
+                atk = Mathf.RoundToInt(r.atk * m.atk * mod.atk * k),
+                def = Mathf.RoundToInt(r.def * m.def * mod.def * k),
+                spd = m.speed + mod.speedBonus + awakening * 2
+            };
+        }
+
+        public static HeroStats Stats(string id)
+        {
+            var c = DB.Character(id);
+            var o = Owned(id);
+            var s = BaseStats(c, DB.battle, o != null ? o.level : 1, o != null ? o.awakening : 0, o != null ? o.bond : 0);
+            if (o != null)
+            {
+                AddGear(s, Gear(o.weapon));
+                AddGear(s, Gear(o.relic));
+            }
+            return s;
+        }
+
+        static void AddGear(HeroStats s, GearItem g)
+        {
+            if (g == null) return;
+            switch (g.stat)
+            {
+                case StatKind.HP: s.hp += g.value; break;
+                case StatKind.ATK: s.atk += g.value; break;
+                case StatKind.DEF: s.def += g.value; break;
+                case StatKind.SPD: s.spd += g.value; break;
+            }
+        }
+
+        public static int Power(string id) { return Stats(id).Power; }
+
+        public static int TeamPower()
+        {
+            int p = 0;
+            foreach (var c in Team()) p += Power(c.id);
+            return p;
+        }
+
+        public static void AddXp(HeroSave h, int xp)
+        {
+            var cfg = DB.battle;
+            if (h.level >= cfg.maxLevel) return;
+            h.xp += xp;
+            while (h.level < cfg.maxLevel && h.xp >= cfg.XpNeed(h.level)) { h.xp -= cfg.XpNeed(h.level); h.level++; }
+        }
+
+        /// <summary>Adds bond points. Returns true if the bond level rose.</summary>
+        public static bool AddBond(string id, int points)
+        {
+            var h = Owned(id);
+            if (h == null || h.bond >= 5) return false;
+            h.bondPoints += points;
+            if (h.bondPoints < 100) return false;
+            h.bondPoints -= 100;
+            h.bond++;
+            return true;
+        }
+
+        public static int EpisodeRequirement(int i)
+        {
+            var r = DB.episodeBondRequirements;
+            return r != null && i < r.Length ? r[i] : i * 2;
+        }
+
+        public static string EpisodeKey(CharacterData c, int i) { return c.id + "#" + i; }
+
+        public static bool EpisodeUnlocked(CharacterData c, int i)
+        {
+            var h = Owned(c.id);
+            return h != null && i < c.episodes.Count && c.episodes[i] != null && h.bond >= EpisodeRequirement(i);
+        }
+
+        public static int Unread(CharacterData c)
+        {
+            int n = 0;
+            for (int i = 0; i < c.episodes.Count; i++)
+                if (EpisodeUnlocked(c, i) && !Save.readStories.Contains(EpisodeKey(c, i))) n++;
+            return n;
+        }
+
+        public static int UnreadAll()
+        {
+            int n = 0;
+            foreach (var c in OwnedCharacters()) n += Unread(c);
+            return n;
+        }
+
+        public static CharacterData Companion()
+        {
+            if (!string.IsNullOrEmpty(Save.companion) && Owned(Save.companion) != null) return DB.Character(Save.companion);
+            var team = Team();
+            if (team.Count > 0) return team[0];
+            var owned = OwnedCharacters();
+            return owned.Count > 0 ? owned[0] : null;
+        }
+
+        public static Dictionary<Element, int> Resonance(List<CharacterData> team)
+        {
+            var d = new Dictionary<Element, int>();
+            foreach (var c in team)
+            {
+                int n;
+                d.TryGetValue(c.element, out n);
+                d[c.element] = n + 1;
+            }
+            return d;
+        }
+
+        public static bool IsStageOpen(int index)
+        {
+            if (index <= 0) return true;
+            var prev = DB.stages[index - 1];
+            return prev != null && Save.cleared.Contains(prev.id);
+        }
+
+        public static PitySave Pity(string bannerId)
+        {
+            foreach (var p in Save.pity) if (p.bannerId == bannerId) return p;
+            var n = new PitySave { bannerId = bannerId };
+            Save.pity.Add(n);
+            return n;
+        }
+
+        static readonly string[] WeaponNames = { "Sunforged Talon", "Thornsteel Edge", "Tidebreaker Fang", "Ember Gambit", "Moonshard Blade", "Jade Obsidian Claw" };
+        static readonly string[] RelicNames = { "Owl-feather Charm", "Pearl Locket", "Hexglass Eye", "Briar Rosary", "Lucky Card", "Lantern of Dawn" };
+
+        public static GearItem RollGear(int stageLevel, System.Random rng)
+        {
+            int r = rng.NextDouble() < 0.12 + stageLevel * 0.01 ? 5 : rng.NextDouble() < 0.45 ? 4 : 3;
+            var slot = rng.NextDouble() < 0.5 ? GearSlot.Weapon : GearSlot.Relic;
+            StatKind stat = slot == GearSlot.Weapon ? StatKind.ATK : (StatKind)(new[] { 0, 2, 3 }[rng.Next(3)]);
+            int[] vals;
+            switch (stat)
+            {
+                case StatKind.ATK: vals = new[] { 16, 28, 44 }; break;
+                case StatKind.HP: vals = new[] { 110, 190, 300 }; break;
+                case StatKind.DEF: vals = new[] { 10, 18, 28 }; break;
+                default: vals = new[] { 3, 5, 8 }; break;
+            }
+            var names = slot == GearSlot.Weapon ? WeaponNames : RelicNames;
+            return new GearItem { id = "g" + (Save.gearCounter++), name = names[rng.Next(names.Length)], slot = slot, rarity = r, stat = stat, value = vals[r - 3] };
+        }
+    }
+}

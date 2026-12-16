@@ -1,0 +1,113 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Aetherweave
+{
+    /// <summary>Music with crossfades and a small pool of sound-effect sources.</summary>
+    public class AudioManager : MonoBehaviour
+    {
+        public static AudioManager I { get; private set; }
+        AudioSource musicA, musicB;
+        readonly List<AudioSource> pool = new List<AudioSource>();
+        MusicTrack current = MusicTrack.None;
+        Coroutine fade;
+        readonly Dictionary<string, float> lastPlayed = new Dictionary<string, float>();
+
+        public MusicTrack CurrentTrack { get { return current; } }
+        public float MusicVolume { get { return PlayerPrefs.GetFloat("aw.music", 0.6f); } set { PlayerPrefs.SetFloat("aw.music", value); Apply(); } }
+        public float SfxVolume { get { return PlayerPrefs.GetFloat("aw.sfx", 0.8f); } set { PlayerPrefs.SetFloat("aw.sfx", value); } }
+        public bool SoundOn { get { return PlayerPrefs.GetInt("aw.sound", 1) == 1; } set { PlayerPrefs.SetInt("aw.sound", value ? 1 : 0); Apply(); } }
+
+        void Awake()
+        {
+            I = this;
+            musicA = gameObject.AddComponent<AudioSource>();
+            musicB = gameObject.AddComponent<AudioSource>();
+            foreach (var m in new[] { musicA, musicB }) { m.loop = true; m.playOnAwake = false; m.volume = 0; }
+            for (int i = 0; i < 10; i++)
+            {
+                var s = gameObject.AddComponent<AudioSource>();
+                s.playOnAwake = false;
+                pool.Add(s);
+            }
+        }
+
+        float TargetMusic { get { return SoundOn ? MusicVolume : 0f; } }
+
+        void Apply()
+        {
+            if (fade != null) return;
+            if (musicA.isPlaying) musicA.volume = TargetMusic;
+        }
+
+        AudioClip Clip(MusicTrack t)
+        {
+            var db = Game.DB;
+            if (db == null) return null;
+            switch (t)
+            {
+                case MusicTrack.Home: return db.homeMusic;
+                case MusicTrack.Battle: return db.battleMusic;
+                case MusicTrack.Story: return db.storyMusic;
+            }
+            return null;
+        }
+
+        public void PlayMusic(MusicTrack t)
+        {
+            if (t == current) return;
+            current = t;
+            if (fade != null) StopCoroutine(fade);
+            fade = StartCoroutine(Crossfade(Clip(t)));
+        }
+
+        IEnumerator Crossfade(AudioClip clip)
+        {
+            var from = musicA; var to = musicB;
+            to.clip = clip; to.volume = 0;
+            if (clip != null) to.Play();
+            float t = 0, start = from.volume;
+            while (t < 0.6f)
+            {
+                t += Time.unscaledDeltaTime;
+                float k = Mathf.Clamp01(t / 0.6f);
+                from.volume = start * (1 - k);
+                to.volume = TargetMusic * k;
+                yield return null;
+            }
+            from.Stop();
+            musicA = to; musicB = from;
+            fade = null;
+            musicA.volume = TargetMusic;
+        }
+
+        public void Sfx(string key, float pitch = 1f)
+        {
+            if (!SoundOn || Game.DB == null) return;
+            float now = Time.unscaledTime, last;
+            if (key != "blip" && lastPlayed.TryGetValue(key, out last) && now - last < 0.05f) return;
+            lastPlayed[key] = now;
+            var e = Game.DB.Sound(key);
+            if (e == null || e.clip == null) return;
+            PlayClip(e.clip, e.volume, pitch);
+        }
+
+        public void PlayClip(AudioClip clip, float volume = 1f, float pitch = 1f)
+        {
+            if (!SoundOn || clip == null) return;
+            AudioSource free = null;
+            foreach (var s in pool) if (!s.isPlaying) { free = s; break; }
+            if (free == null) free = pool[0];
+            free.pitch = pitch;
+            free.PlayOneShot(clip, volume * SfxVolume);
+        }
+
+        public void PlayEffect(BattleEffect fx)
+        {
+            if (fx == null) return;
+            if (fx.sound != null) PlayClip(fx.sound);
+            else if (!string.IsNullOrEmpty(fx.soundKey)) Sfx(fx.soundKey);
+        }
+    }
+}

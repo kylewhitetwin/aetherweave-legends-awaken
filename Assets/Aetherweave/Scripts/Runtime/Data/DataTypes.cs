@@ -1,0 +1,171 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Aetherweave
+{
+    public enum Element { Fire, Verdant, Tide, Solar, Arcane }
+    public enum Role { DPS, Tank, Support, Healer, Vanguard }
+    public enum Personality { Cute, Cool, Edgy, Muscular, Suave, Princely, Honorable, Roguish }
+    public enum SkillType { Strike, Blast, Hex, Pounce, Guard, Heal, Rally }
+    public enum UltimateType { Nova, Execute, Frenzy, Eclipse, Sanctuary, Bulwark }
+    public enum StoryLineKind { Say, Narrate, Choice, Background, Sfx, Label, Jump, End }
+    public enum MusicTrack { None, Home, Battle, Story }
+    public enum GearSlot { Weapon, Relic }
+    public enum StatKind { HP, ATK, DEF, SPD }
+
+    public static class ElementInfo
+    {
+        static readonly Color[] colors =
+        {
+            new Color32(255, 106, 61, 255), new Color32(56, 211, 159, 255), new Color32(61, 155, 255, 255),
+            new Color32(255, 201, 61, 255), new Color32(176, 107, 255, 255)
+        };
+        public static Color Color(Element e) { return colors[(int)e]; }
+        public static string Name(Element e) { return e.ToString(); }
+
+        /// <summary>Fire beats Verdant, Verdant beats Tide, Tide beats Fire; Solar and Arcane beat each other.</summary>
+        public static bool Beats(Element attacker, Element defender)
+        {
+            switch (attacker)
+            {
+                case Element.Fire: return defender == Element.Verdant;
+                case Element.Verdant: return defender == Element.Tide;
+                case Element.Tide: return defender == Element.Fire;
+                case Element.Solar: return defender == Element.Arcane;
+                case Element.Arcane: return defender == Element.Solar;
+            }
+            return false;
+        }
+
+        public static bool Resists(Element attacker, Element defender)
+        {
+            if (attacker == Element.Solar || attacker == Element.Arcane) return false;
+            return Beats(defender, attacker);
+        }
+    }
+
+    [Serializable]
+    public class SkillData
+    {
+        public string name = "New Skill";
+        public SkillType type = SkillType.Strike;
+        [Tooltip("Damage or effect multiplier. Leave at -1 to use the default from the Battle Config.")]
+        public float power = -1f;
+        [Tooltip("Turns between uses. -1 uses the Battle Config default.")]
+        public int cooldown = -1;
+        public BattleEffect effect;
+        [TextArea(2, 4)] public string description;
+    }
+
+    [Serializable]
+    public class UltimateData
+    {
+        public string name = "New Ultimate";
+        public UltimateType type = UltimateType.Nova;
+        [Tooltip("Damage or effect multiplier. Leave at -1 to use the default from the Battle Config.")]
+        public float power = -1f;
+        public BattleEffect effect;
+        public bool playCutIn = true;
+        [TextArea(2, 4)] public string description;
+    }
+
+    [Serializable]
+    public class CostumeData
+    {
+        public string name = "New Costume";
+        [Tooltip("Full replacement art. Leave empty to recolour the default portrait with the tint.")]
+        public Sprite portrait;
+        public Color tint = Color.white;
+        public int bondRequired = 3;
+    }
+
+    [Serializable]
+    public class StatModifiers
+    {
+        public float hp = 1f, atk = 1f, def = 1f;
+        public int speedBonus;
+    }
+
+    [Serializable]
+    public class StoryChoice
+    {
+        public string text = "Choice";
+        [TextArea(2, 4)] public string reply;
+        [Tooltip("Optional label to jump to after this choice.")]
+        public string jumpLabel;
+    }
+
+    [Serializable]
+    public class StoryLine
+    {
+        public StoryLineKind kind = StoryLineKind.Say;
+        public CharacterData speaker;
+        public EnemyData enemySpeaker;
+        public string speakerNameOverride;
+        [TextArea(2, 6)] public string text;
+        public Sprite background;
+        public AudioClip sfx;
+        public string label;
+        public int costume = -1;
+        public List<StoryChoice> choices = new List<StoryChoice>();
+    }
+
+    [Serializable]
+    public class EnemyWave
+    {
+        public List<EnemyData> enemies = new List<EnemyData>();
+    }
+
+    [Serializable]
+    public class BannerData
+    {
+        public string id = "banner";
+        public string name = "New Banner";
+        public string subtitle;
+        public Sprite image;
+        public bool limited;
+        public CharacterData featured5;
+        public List<CharacterData> featured4 = new List<CharacterData>();
+        [Range(0, 1)] public float featured5Chance = 0.5f;
+        [Range(0, 1)] public float featured4Chance = 0.5f;
+        public bool enabled = true;
+    }
+
+    [Serializable]
+    public class RarityStats
+    {
+        public int rarity;
+        public float hp, atk, def;
+    }
+
+    [Serializable]
+    public class RoleStats
+    {
+        public Role role;
+        public float hp = 1, atk = 1, def = 1;
+        public int speed = 100;
+    }
+
+    [Serializable]
+    public class PersonalityGreeting
+    {
+        public Personality personality;
+        public string morning, afternoon, evening, night;
+    }
+
+    [Serializable]
+    public class SoundEntry
+    {
+        public string key;
+        public AudioClip clip;
+        [Range(0, 1.5f)] public float volume = 1f;
+    }
+
+    [Serializable]
+    public class NamedSprite
+    {
+        public string key;
+        public Sprite sprite;
+    }
+}

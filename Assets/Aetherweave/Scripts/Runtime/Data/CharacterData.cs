@@ -1,0 +1,76 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Aetherweave
+{
+    [CreateAssetMenu(menuName = "Aetherweave/Character", fileName = "Character")]
+    public class CharacterData : ScriptableObject
+    {
+        public string id = "new_hero";
+        public string displayName = "New Hero";
+        public string title = "Title";
+        [Range(3, 5)] public int rarity = 3;
+        public Element element;
+        public Role role;
+        public string weapon = "Sword";
+        public Personality personality;
+        [TextArea(2, 4)] public string quote;
+
+        [Header("Art")]
+        public Sprite portrait;
+        [Tooltip("Optional separate art used on the battlefield. Falls back to the portrait.")]
+        public Sprite battleSprite;
+        [Tooltip("Alternate outfits. Costume 0 is always the default portrait.")]
+        public List<CostumeData> costumes = new List<CostumeData>();
+
+        [Header("Battle")]
+        public SkillData skill = new SkillData();
+        public UltimateData ultimate = new UltimateData();
+        public StatModifiers statModifiers = new StatModifiers();
+
+        [Header("Personality")]
+        [Tooltip("Pitch of the dialogue blip, 1 = default.")]
+        [Range(0.4f, 2f)] public float voicePitch = 1f;
+        public List<string> tapLines = new List<string>();
+        public List<StoryScene> episodes = new List<StoryScene>();
+
+        [Header("Gacha")]
+        public bool inGachaPool = true;
+        [Tooltip("Limited heroes only appear as the featured hero of a limited banner.")]
+        public bool limited;
+
+        public int CostumeCount { get { return 1 + costumes.Count; } }
+
+        public Sprite GetPortrait(int costume)
+        {
+            if (costume > 0 && costume <= costumes.Count && costumes[costume - 1].portrait != null)
+                return costumes[costume - 1].portrait;
+            return portrait;
+        }
+
+        public Color GetTint(int costume)
+        {
+            if (costume > 0 && costume <= costumes.Count && costumes[costume - 1].portrait == null)
+                return costumes[costume - 1].tint;
+            return Color.white;
+        }
+
+        public Sprite GetBattleSprite(int costume)
+        {
+            if (costume > 0 && costume <= costumes.Count && costumes[costume - 1].portrait != null)
+                return costumes[costume - 1].portrait;
+            return battleSprite != null ? battleSprite : portrait;
+        }
+
+        public string ShortName
+        {
+            get
+            {
+                var n = displayName ?? "";
+                if (n.StartsWith("Sir ")) n = n.Substring(4);
+                int i = n.IndexOf(' ');
+                return i > 0 ? n.Substring(0, i) : n;
+            }
+        }
+    }
+}

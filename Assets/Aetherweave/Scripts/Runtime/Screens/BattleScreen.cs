@@ -1,0 +1,713 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aetherweave
+{
+    /// <summary>Presents a <see cref="BattleEngine"/>: standees, HP and energy bars, targeting, actions, effects and cut-ins.</summary>
+    public class BattleScreen : GameScreen
+    {
+        class UnitView
+        {
+            public BattleUnit unit;
+            public RectTransform rt;
+            public Image art, frame, hp, shield, energy, marker, weak, glow;
+            public Text status;
+            public CanvasGroup group;
+            public Vector2 home;
+            public float phase;
+        }
+
+        static bool auto, fast;
+        readonly StageData stage;
+        BattleEngine eng;
+        RectTransform field, units, fx, dock, timeline;
+        Text waveText, whoText, hintText, skillLabel, ultLabel, skillCd;
+        Button atkBtn, skillBtn, ultBtn, autoBtn, fastBtn;
+        Image ultFill, skillShade;
+        readonly Dictionary<int, UnitView> views = new Dictionary<int, UnitView>();
+        BattleUnit selected;
+        int chosen = -1;
+        bool waiting, ended;
+        Coroutine loop;
+        Vector2 shakeOffset;
+        float shakeTime, shakeAmount;
+
+        static readonly Vector2[] HeroSlots = { new Vector2(0.30f, 0.70f), new Vector2(0.36f, 0.28f), new Vector2(0.16f, 0.72f), new Vector2(0.22f, 0.28f), new Vector2(0.08f, 0.50f) };
+
+        public BattleScreen(StageData s) { stage = s; }
+        public override bool ShowTopBar { get { return false; } }
+        public override MusicTrack Music { get { return MusicTrack.Battle; } }
+        BattleConfig Cfg { get { return Game.DB.battle; } }
+        float Speed { get { return fast ? Mathf.Max(1f, Cfg.fastSpeed) : 1f; } }
+
+        public override void Build()
+        {
+            var team = new List<HeroEntry>();
+            foreach (var c in Game.Team())
+            {
+                var h = Game.Owned(c.id);
+                team.Add(new HeroEntry { character = c, stats = Game.Stats(c.id), costume = h != null ? h.costume : 0 });
+            }
+            eng = new BattleEngine(stage, team, Cfg, System.Environment.TickCount);
+            Sprite bgSprite = stage.background != null ? stage.background : Game.DB.Background(stage.chapter == 0 ? "ruins" : "sky");
+            UI.Cover(root, bgSprite, Color.white);
+
+            field = UI.Fill(UI.Node("Field", root), 0, 90, 0, 190);
+            units = UI.Fill(UI.Node("Units", field));
+            fx = UI.Fill(UI.Node("FX", root));
+            BuildHud();
+            BuildDock();
+            foreach (var u in eng.heroes) AddView(u);
+            loop = GameRoot.I.StartCoroutine(Loop());
+        }
+
+        // ---------- layout ----------
+
+        void BuildHud()
+        {
+            var hud = UI.Node("Hud", root);
+            hud.anchorMin = new Vector2(0, 1); hud.anchorMax = new Vector2(1, 1); hud.pivot = new Vector2(0.5f, 1);
+            hud.sizeDelta = new Vector2(-40, 80); hud.anchoredPosition = new Vector2(0, -14);
+            UI.HLayout(hud, 12, 0, TextAnchor.MiddleLeft);
+            var wv = UI.Panel(hud, new Color(0.06f, 0.03f, 0.1f, 0.85f));
+            UI.Size(wv, 760, 66);
+            waveText = UI.Text(wv.transform, "", 32, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Italic);
+            UI.Fill(waveText.rectTransform, 24, 0, 16, 0);
+            var spacer = UI.Node("Spacer", hud); UI.Size(spacer, -1, -1, 1);
+            UI.Size(UI.Button(hud, "♪", GameRoot.I.ShowSoundSettings, BtnStyle.Dark, 30), 76, 66);
+            autoBtn = UI.Button(hud, "Auto", ToggleAuto, auto ? BtnStyle.Gold : BtnStyle.Dark, 24);
+            UI.Size(autoBtn, 110, 66);
+            fastBtn = UI.Button(hud, "×" + Cfg.fastSpeed.ToString("0.#"), ToggleFast, fast ? BtnStyle.Gold : BtnStyle.Dark, 24);
+            UI.Size(fastBtn, 100, 66);
+            UI.Size(UI.Button(hud, "Retreat", () => GameRoot.I.Confirm("Retreat?", "You will leave this battle without rewards.", "Retreat", () => GameRoot.I.Navigate(ScreenId.Campaign), "Keep fighting"), BtnStyle.Dark, 22), 150, 66);
+        }
+
+        void BuildDock()
+        {
+            dock = UI.Node("Dock", root);
+            dock.anchorMin = new Vector2(0, 0); dock.anchorMax = new Vector2(1, 0); dock.pivot = new Vector2(0.5f, 0);
+            dock.sizeDelta = new Vector2(0, 200); dock.anchoredPosition = Vector2.zero;
+            var bg = UI.Image(dock, Color.white, UI.White, "Bg");
+            UI.Fill(bg.rectTransform);
+            var g = bg.gameObject.AddComponent<UIGradient>(); g.top = new Color(0.03f, 0.01f, 0.06f, 0); g.bottom = new Color(0.03f, 0.01f, 0.06f, 0.92f);
+            whoText = UI.Text(dock, "", 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Place(whoText.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(30, 112), new Vector2(1100, 44));
+            hintText = UI.Text(dock, "", 22, UI.Mute);
+            UI.Place(hintText.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(30, 84), new Vector2(1100, 30));
+            timeline = UI.Node("Timeline", dock);
+            UI.Place(timeline, new Vector2(0, 0), new Vector2(0, 0), new Vector2(30, 14), new Vector2(1000, 66));
+            UI.HLayout(timeline, 10, 0, TextAnchor.MiddleLeft);
+
+            var acts = UI.Node("Actions", dock);
+            UI.Place(acts, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-30, 10), new Vector2(560, 190));
+            UI.HLayout(acts, 22, 0, TextAnchor.LowerRight);
+            Text dummy;
+            atkBtn = ActionButton(acts, "Attack", 116, new Color32(200, 168, 255, 255), 0, out dummy);
+            skillBtn = ActionButton(acts, "Skill", 116, UI.Gold, 1, out skillLabel);
+            ultBtn = ActionButton(acts, "Ultimate", 156, new Color32(255, 208, 96, 255), 2, out ultLabel);
+            var sb = skillBtn.GetComponent<Image>();
+            skillShade = UI.Image(sb.transform, new Color(0, 0, 0, 0.7f), UI.Circle, "Cooldown");
+            UI.Fill(skillShade.rectTransform);
+            skillCd = UI.Text(skillShade.transform, "", 44, Color.white, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Fill(skillCd.rectTransform);
+            var ub = ultBtn.GetComponent<Image>();
+            var ring = UI.Image(ub.transform, new Color(0.15f, 0.09f, 0.22f, 1), UI.Ring, "Ring");
+            UI.Fill(ring.rectTransform, -10, -10, -10, -10);
+            ultFill = UI.Image(ub.transform, new Color32(255, 208, 96, 255), UI.Ring, "Energy");
+            UI.Fill(ultFill.rectTransform, -10, -10, -10, -10);
+            ultFill.type = Image.Type.Filled; ultFill.fillMethod = Image.FillMethod.Radial360; ultFill.fillOrigin = 2; ultFill.fillClockwise = true;
+            SetActionsVisible(false);
+        }
+
+        Button ActionButton(Transform parent, string label, float size, Color accent, int kind, out Text labelText)
+        {
+            var col = UI.Node(label, parent);
+            UI.Size(col, size + 20, 190);
+            var circle = UI.Image(col, Color.white, UI.Circle, "Circle");
+            UI.Place(circle.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(size, size));
+            var g = circle.gameObject.AddComponent<UIGradient>(); g.top = accent; g.bottom = new Color32(26, 13, 38, 255);
+            UI.Outline(circle, UI.Gold, 2);
+            var ic = UI.Image(circle.transform, Color.white, kind == 2 ? UI.Star : kind == 1 ? UI.Diamond : UI.Diamond, "Icon");
+            UI.Fill(ic.rectTransform, size * 0.28f, size * 0.28f, size * 0.28f, size * 0.28f);
+            if (kind == 0) { ic.sprite = UI.Diamond; ic.color = new Color(1, 1, 1, 0.85f); ic.rectTransform.localEulerAngles = new Vector3(0, 0, 0); }
+            labelText = UI.Text(col, label, 24, UI.Ink, TextAnchor.UpperCenter, true, FontStyle.Italic);
+            UI.Place(labelText.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 2), new Vector2(size + 60, 56));
+            UI.Shadow(labelText, 2);
+            int k = kind;
+            return UI.Click(circle, () => Choose(k));
+        }
+
+        void SetActionsVisible(bool v)
+        {
+            atkBtn.transform.parent.parent.gameObject.SetActive(v);
+        }
+
+        void AddView(BattleUnit u)
+        {
+            var v = new UnitView { unit = u, phase = Random.Range(0f, 6f) };
+            bool boss = u.isBoss;
+            float w = boss ? 270 : u.isHero ? 190 : 200;
+            float h = w * 4f / 3f;
+            v.rt = UI.Node(u.name, units);
+            Vector2 a = Slot(u);
+            v.rt.anchorMin = v.rt.anchorMax = a;
+            v.rt.pivot = new Vector2(0.5f, 0.5f);
+            v.rt.sizeDelta = new Vector2(w, h + 60);
+            v.home = Vector2.zero;
+            v.group = v.rt.gameObject.AddComponent<CanvasGroup>();
+            Color ec = ElementInfo.Color(u.element);
+            v.glow = UI.Image(v.rt, ec * new Color(1, 1, 1, 0.5f), UI.Soft, "Glow");
+            UI.Place(v.glow.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -h / 2), new Vector2(w * 1.6f, h * 1.4f));
+            var shadow = UI.Image(v.rt, new Color(0, 0, 0, 0.55f), UI.Soft, "Shadow");
+            UI.Place(shadow.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 52), new Vector2(w * 1.1f, 40));
+            v.frame = UI.Image(v.rt, ec, UI.Rounded, "Frame");
+            UI.Place(v.frame.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(w, h));
+            var box = Widgets.PortraitBox(v.frame.transform, u.Art, Color.white);
+            UI.Fill(box.rectTransform, 4, 4, 4, 4);
+            v.art = box.transform.GetChild(0).GetComponent<Image>();
+            if (u.isHero && u.hero != null) v.art.color = u.hero.GetTint(u.costume);
+            var plate = UI.Node("Plate", v.rt);
+            UI.Place(plate, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 30), new Vector2(w + 20, 26));
+            UI.HLayout(plate, 4, 0, TextAnchor.MiddleLeft);
+            UI.ElementIcon(plate, u.element, 22);
+            var nm = UI.Text(plate, u.name, 19, Color.white, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            UI.Shadow(nm, 2);
+            UI.Size(nm, w, 26);
+            var hpHolder = UI.Node("HP", v.rt);
+            UI.Place(hpHolder, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 16), new Vector2(w, 12));
+            var hpBg = UI.Image(hpHolder, new Color(0, 0, 0, 0.7f), UI.Pill, "Bg"); UI.Fill(hpBg.rectTransform);
+            v.hp = UI.Image(hpHolder, u.isHero ? (Color)new Color32(122, 240, 160, 255) : (Color)new Color32(255, 110, 96, 255), UI.White, "Fill");
+            v.hp.type = Image.Type.Filled; v.hp.fillMethod = Image.FillMethod.Horizontal;
+            UI.Fill(v.hp.rectTransform, 2, 2, 2, 2);
+            v.shield = UI.Image(hpHolder, new Color(0.78f, 0.9f, 1f, 0.85f), UI.White, "Shield");
+            v.shield.type = Image.Type.Filled; v.shield.fillMethod = Image.FillMethod.Horizontal;
+            UI.Fill(v.shield.rectTransform, 2, 2, 2, 2);
+            if (u.isHero)
+            {
+                var enHolder = UI.Node("Energy", v.rt);
+                UI.Place(enHolder, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 4), new Vector2(w, 8));
+                var enBg = UI.Image(enHolder, new Color(0, 0, 0, 0.7f), UI.Pill, "Bg"); UI.Fill(enBg.rectTransform);
+                v.energy = UI.Image(enHolder, new Color32(255, 196, 70, 255), UI.White, "Fill");
+                v.energy.type = Image.Type.Filled; v.energy.fillMethod = Image.FillMethod.Horizontal;
+                UI.Fill(v.energy.rectTransform, 1, 1, 1, 1);
+            }
+            v.marker = UI.Image(v.rt, new Color32(255, 90, 74, 255), UI.Diamond, "Target");
+            UI.Place(v.marker.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0), new Vector2(0, 8), new Vector2(30, 30));
+            UI.Outline(v.marker, Color.white, 2);
+            v.weak = UI.Image(v.rt, new Color32(255, 208, 74, 255), UI.RoundedSmall, "Weak");
+            UI.Place(v.weak.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(10, -8), new Vector2(78, 28));
+            var wt = UI.Text(v.weak.transform, "WEAK", 17, new Color32(58, 26, 0, 255), TextAnchor.MiddleCenter, false, FontStyle.Bold); UI.Fill(wt.rectTransform);
+            v.status = UI.Text(v.rt, "", 16, Color.white, TextAnchor.UpperLeft, false, FontStyle.Bold);
+            UI.Place(v.status.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(8, -8), new Vector2(w - 16, 60));
+            UI.Shadow(v.status, 2);
+            if (!u.isHero) UI.Click(v.frame, () => Select(u));
+            views[u.uid] = v;
+            Refresh(v);
+        }
+
+        Vector2 Slot(BattleUnit u)
+        {
+            if (u.isHero) return HeroSlots[Mathf.Clamp(u.slot, 0, HeroSlots.Length - 1)];
+            int n = eng.enemies.Count;
+            bool bossWave = false;
+            foreach (var e in eng.enemies) if (e.isBoss) bossWave = true;
+            Vector2[] slots;
+            if (bossWave && n == 3) slots = new[] { new Vector2(0.60f, 0.72f), new Vector2(0.79f, 0.50f), new Vector2(0.60f, 0.28f) };
+            else if (n == 1) slots = new[] { new Vector2(0.74f, 0.50f) };
+            else if (n == 2) slots = new[] { new Vector2(0.66f, 0.68f), new Vector2(0.82f, 0.32f) };
+            else slots = new[] { new Vector2(0.64f, 0.70f), new Vector2(0.84f, 0.66f), new Vector2(0.74f, 0.28f), new Vector2(0.56f, 0.28f) };
+            return slots[Mathf.Clamp(u.slot, 0, slots.Length - 1)];
+        }
+
+        void Refresh(UnitView v)
+        {
+            var u = v.unit;
+            v.hp.fillAmount = u.HpRatio;
+            v.shield.fillAmount = Mathf.Clamp01(u.shield / Mathf.Max(1, u.maxHp));
+            if (v.energy != null) v.energy.fillAmount = u.energy / Cfg.ultimateCost;
+            bool cur = eng.current == u && !u.dead;
+            v.frame.color = cur ? Color.white : ElementInfo.Color(u.element);
+            v.glow.color = ElementInfo.Color(u.element) * new Color(1, 1, 1, cur ? 0.85f : 0.4f);
+            v.marker.gameObject.SetActive(!u.isHero && u == selected && !u.dead);
+            bool weak = !u.isHero && eng.current != null && eng.current.isHero && ElementInfo.Beats(eng.current.element, u.element);
+            v.weak.gameObject.SetActive(weak && !u.dead);
+            var s = "";
+            if (u.taunt > 0) s += "<color=#ffe08a>TAUNT</color>  ";
+            foreach (var b in u.buffs) s += (b.value > 0 ? "<color=#9f9>" : "<color=#f99>") + b.stat + (b.value > 0 ? "↑" : "↓") + "</color> ";
+            v.status.text = s;
+        }
+
+        void RefreshAll()
+        {
+            foreach (var v in views.Values) Refresh(v);
+            waveText.text = stage.id + " · " + stage.displayName + "    Wave " + (eng.wave + 1) + "/" + eng.WaveCount + " · Turn " + Mathf.Max(1, eng.round);
+            UI.Clear(timeline);
+            var order = eng.TurnOrder(10);
+            for (int i = 0; i < order.Count; i++)
+            {
+                var u = order[i];
+                float s = i == 0 ? 64 : 50;
+                var holder = UI.Image(timeline, u.isHero ? (Color)new Color32(90, 160, 255, 255) : (Color)new Color32(255, 90, 74, 255), UI.RoundedSmall, "T");
+                UI.Size(holder, s, s);
+                if (i == 0) UI.Outline(holder, Color.white, 3);
+                var pb = Widgets.PortraitBox(holder.transform, u.Art, Color.white);
+                UI.Fill(pb.rectTransform, 3, 3, 3, 3);
+            }
+        }
+
+        // ---------- input ----------
+
+        void Select(BattleUnit u)
+        {
+            if (u.dead) return;
+            selected = u;
+            AudioManager.I.Sfx("click");
+            RefreshAll();
+        }
+
+        void Choose(int kind)
+        {
+            if (!waiting) return;
+            var u = eng.current;
+            var k = (ActionKind)kind;
+            if (!eng.CanUse(u, k)) { AudioManager.I.Sfx("debuff"); return; }
+            chosen = kind;
+        }
+
+        void ToggleAuto()
+        {
+            auto = !auto;
+            SetStyle(autoBtn, auto);
+        }
+
+        void ToggleFast()
+        {
+            fast = !fast;
+            SetStyle(fastBtn, fast);
+        }
+
+        static void SetStyle(Button b, bool on)
+        {
+            var g = b.GetComponent<UIGradient>();
+            if (on) { g.top = UI.GoldLight; g.bottom = new Color32(185, 138, 53, 255); }
+            else { g.top = new Color32(69, 48, 95, 255); g.bottom = new Color32(29, 18, 49, 255); }
+            b.GetComponent<Image>().SetVerticesDirty();
+            b.GetComponentsInChildren<Text>(true)[0].color = on ? UI.DarkText : UI.Gold;
+        }
+
+        public override void OnKey(KeyCode k)
+        {
+            if (k == KeyCode.Alpha1) Choose(0);
+            if (k == KeyCode.Alpha2) Choose(1);
+            if (k == KeyCode.Alpha3) Choose(2);
+        }
+
+        // ---------- loop ----------
+
+        IEnumerator Wait(float seconds)
+        {
+            float t = 0;
+            while (t < seconds / Speed) { if (!GameRoot.I.ModalOpen) t += Time.unscaledDeltaTime; yield return null; }
+        }
+
+        IEnumerator Loop()
+        {
+            yield return StartWave();
+            while (!ended)
+            {
+                while (GameRoot.I.ModalOpen) yield return null;
+                var step = eng.Advance();
+                if (step == BattleStep.WaveCleared) { yield return Wait(0.6f); yield return StartWave(); continue; }
+                if (step == BattleStep.Victory || step == BattleStep.Defeat) { yield return End(step == BattleStep.Victory); yield break; }
+                var u = eng.current;
+                if (selected == null || selected.dead) selected = eng.DefaultTarget(u.isHero ? u : null);
+                RefreshAll();
+                List<BattleEvent> events;
+                if (step == BattleStep.HeroTurn)
+                {
+                    whoText.text = u.hero.displayName;
+                    if (!auto)
+                    {
+                        ShowActions(u);
+                        waiting = true; chosen = -1;
+                        while (chosen < 0 && !auto) yield return null;
+                        waiting = false;
+                        SetActionsVisible(false);
+                    }
+                    ActionKind kind;
+                    BattleUnit target = selected;
+                    if (chosen < 0) { yield return Wait(0.35f); kind = eng.AutoAction(u, out target); }
+                    else kind = (ActionKind)chosen;
+                    events = eng.HeroAct(u, kind, target);
+                }
+                else
+                {
+                    whoText.text = "<color=#ff9a8a>" + u.name + "</color>";
+                    hintText.text = "";
+                    yield return Wait(Cfg.turnDelay);
+                    events = eng.EnemyAct(u);
+                }
+                yield return PlayEvents(events);
+                eng.EndTurn(u);
+                RefreshAll();
+                yield return Wait(0.25f);
+            }
+        }
+
+        IEnumerator StartWave()
+        {
+            foreach (var v in new List<UnitView>(views.Values))
+                if (!v.unit.isHero) { Object.Destroy(v.rt.gameObject); views.Remove(v.unit.uid); }
+            eng.NextWave();
+            foreach (var e in eng.enemies) AddView(e);
+            selected = eng.DefaultTarget(null);
+            RefreshAll();
+            BattleUnit boss = null;
+            foreach (var e in eng.enemies) if (e.isBoss) boss = e;
+            Banner(boss != null ? "Wave " + (eng.wave + 1) + " · " + boss.name : "Wave " + (eng.wave + 1), boss != null);
+            AudioManager.I.Sfx(boss != null ? "boss" : "wave");
+            yield return Wait(1.1f);
+        }
+
+        void ShowActions(BattleUnit u)
+        {
+            SetActionsVisible(true);
+            hintText.text = "Choose an action. Tap an enemy to change target. Keys 1, 2, 3.";
+            skillLabel.text = u.hero.skill.name;
+            ultLabel.text = u.hero.ultimate.name;
+            skillShade.gameObject.SetActive(u.cooldown > 0);
+            skillCd.text = u.cooldown.ToString();
+            skillBtn.transform.parent.GetComponentsInChildren<UIGradient>(true)[0].top = ElementInfo.Color(u.element);
+            skillBtn.GetComponent<Image>().SetVerticesDirty();
+            ultFill.fillAmount = u.energy / Cfg.ultimateCost;
+            ultBtn.GetComponent<Image>().color = eng.CanUse(u, ActionKind.Ultimate) ? Color.white : new Color(0.55f, 0.55f, 0.55f, 1);
+        }
+
+        // ---------- events ----------
+
+        IEnumerator PlayEvents(List<BattleEvent> events)
+        {
+            int damageInRow = 0;
+            foreach (var e in events)
+            {
+                UnitView tv = e.target != null && views.ContainsKey(e.target.uid) ? views[e.target.uid] : null;
+                UnitView sv = e.source != null && views.ContainsKey(e.source.uid) ? views[e.source.uid] : null;
+                Color col = e.effect != null ? e.effect.color : ElementInfo.Color(e.element);
+                switch (e.type)
+                {
+                    case BattleEventType.Lunge:
+                        if (sv != null) yield return Lunge(sv);
+                        damageInRow = 0;
+                        break;
+                    case BattleEventType.SkillCast:
+                        if (e.effect != null) AudioManager.I.PlayEffect(e.effect); else AudioManager.I.Sfx("skill");
+                        if (sv != null) Popup(sv, e.text, UI.GoldLight, 26);
+                        yield return Wait(0.15f);
+                        break;
+                    case BattleEventType.UltimateCast:
+                        yield return CutIn(e.source, e.text);
+                        Flash(); Shake(0.8f);
+                        break;
+                    case BattleEventType.BossSpecial:
+                        Banner(e.text, true);
+                        AudioManager.I.Sfx("boss");
+                        yield return Wait(0.5f);
+                        break;
+                    case BattleEventType.Damage:
+                        if (tv == null) break;
+                        Burst(tv, col, e.effect);
+                        Popup(tv, e.amount + (e.crit ? "!" : "") + (e.weak ? "  WEAK" : ""), e.crit ? new Color32(255, 208, 74, 255) : e.resisted ? new Color32(170, 170, 187, 255) : (Color32)Color.white, e.crit ? 44 : 34);
+                        if (e.effect != null && !string.IsNullOrEmpty(e.effect.soundKey) && e.effect.soundKey != "hit") AudioManager.I.PlayEffect(e.effect);
+                        AudioManager.I.Sfx(e.crit ? "crit" : "hit");
+                        if (e.weak) AudioManager.I.Sfx("weak");
+                        Hurt(tv);
+                        if (e.crit || (e.effect != null && e.effect.screenShake > 0.3f)) Shake(e.effect != null ? e.effect.screenShake : 0.4f);
+                        Refresh(tv);
+                        damageInRow++;
+                        yield return Wait(damageInRow > 1 ? 0.12f : 0.08f);
+                        break;
+                    case BattleEventType.Heal:
+                        if (tv == null) break;
+                        Burst(tv, col, null); Popup(tv, "+" + e.amount, UI.Green, 32); AudioManager.I.Sfx("heal"); Refresh(tv);
+                        yield return Wait(0.06f);
+                        break;
+                    case BattleEventType.Shield:
+                        if (tv == null) break;
+                        Popup(tv, "Shield " + e.amount, new Color32(191, 228, 255, 255), 26); AudioManager.I.Sfx("shield"); Refresh(tv);
+                        yield return Wait(0.05f);
+                        break;
+                    case BattleEventType.Buff:
+                        if (tv == null) break;
+                        Popup(tv, e.text + (e.amount > 0 ? " ↑" : " ↓"), new Color32(255, 176, 224, 255), 22);
+                        AudioManager.I.Sfx(e.amount > 0 ? "buff" : "debuff"); Refresh(tv);
+                        break;
+                    case BattleEventType.Taunt:
+                        if (tv != null) Popup(tv, "TAUNT", new Color32(255, 224, 138, 255), 26);
+                        break;
+                    case BattleEventType.Death:
+                        if (tv != null) Die(tv);
+                        break;
+                }
+            }
+            yield return Wait(0.2f);
+        }
+
+        IEnumerator Lunge(UnitView v)
+        {
+            AudioManager.I.Sfx("swing");
+            float dir = v.unit.isHero ? 1 : -1;
+            float d = 0.22f / Speed, t = 0;
+            while (t < d)
+            {
+                t += Time.unscaledDeltaTime;
+                float k = Mathf.Sin(Mathf.Clamp01(t / d) * Mathf.PI);
+                v.home = new Vector2(dir * 90 * k, 0);
+                v.rt.localScale = Vector3.one * (1 + 0.06f * k);
+                yield return null;
+            }
+            v.home = Vector2.zero;
+            v.rt.localScale = Vector3.one;
+        }
+
+        void Popup(UnitView v, string s, Color c, int size)
+        {
+            var t = UI.Text(fx, s, size, c, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Shadow(t, 3);
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            var rt = t.rectTransform;
+            rt.SetParent(v.rt, false);
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.75f);
+            rt.sizeDelta = new Vector2(400, 60);
+            var start = new Vector2(Random.Range(-30f, 30f), 0);
+            rt.anchoredPosition = start;
+            UI.Tween(1f / Mathf.Sqrt(Speed), k =>
+            {
+                if (t == null) return;
+                rt.anchoredPosition = start + new Vector2(0, 90 * UI.EaseOut(k));
+                float sc = k < 0.15f ? Mathf.Lerp(0.6f, 1.15f, k / 0.15f) : Mathf.Lerp(1.15f, 1f, (k - 0.15f) * 3);
+                rt.localScale = Vector3.one * sc;
+                t.color = new Color(c.r, c.g, c.b, k > 0.6f ? 1 - (k - 0.6f) / 0.4f : 1);
+            }, () => { if (t != null) Object.Destroy(t.gameObject); });
+        }
+
+        void Burst(UnitView v, Color c, BattleEffect fxData)
+        {
+            float scale = fxData != null ? fxData.burstScale : 1.4f;
+            float dur = (fxData != null ? fxData.duration : 0.5f) / Speed;
+            int particles = fxData != null ? fxData.particles : 8;
+            var b = UI.Image(v.rt, c, UI.Soft, "Burst");
+            b.rectTransform.anchorMin = b.rectTransform.anchorMax = new Vector2(0.5f, 0.62f);
+            b.rectTransform.sizeDelta = new Vector2(80, 80);
+            UI.Tween(dur, k =>
+            {
+                if (b == null) return;
+                b.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(80, 260 * scale, UI.EaseOut(k));
+                b.color = new Color(Mathf.Min(1, c.r + 0.3f), Mathf.Min(1, c.g + 0.3f), Mathf.Min(1, c.b + 0.3f), 1 - k);
+            }, () => { if (b != null) Object.Destroy(b.gameObject); });
+            for (int i = 0; i < particles; i++)
+            {
+                var p = UI.Image(v.rt, c, UI.Circle, "Spark");
+                p.rectTransform.anchorMin = p.rectTransform.anchorMax = new Vector2(0.5f, 0.62f);
+                float s = Random.Range(8f, 18f);
+                p.rectTransform.sizeDelta = new Vector2(s, s);
+                float ang = Random.Range(0f, Mathf.PI * 2), dist = Random.Range(80f, 180f) * scale;
+                var dirv = new Vector2(Mathf.Cos(ang), Mathf.Sin(ang)) * dist;
+                UI.Tween(dur * 1.2f, k =>
+                {
+                    if (p == null) return;
+                    p.rectTransform.anchoredPosition = dirv * UI.EaseOut(k);
+                    p.color = new Color(c.r, c.g, c.b, 1 - k);
+                }, () => { if (p != null) Object.Destroy(p.gameObject); });
+            }
+            if (fxData != null && fxData.screenFlash) Flash();
+        }
+
+        void Hurt(UnitView v)
+        {
+            var art = v.art;
+            var baseColor = v.unit.isHero && v.unit.hero != null ? v.unit.hero.GetTint(v.unit.costume) : Color.white;
+            UI.Tween(0.3f, k =>
+            {
+                if (art == null) return;
+                art.color = Color.Lerp(new Color(1f, 0.35f, 0.35f, 1), baseColor, k);
+                art.transform.parent.localPosition = new Vector3(Mathf.Sin(k * 30) * 8 * (1 - k), 0, 0);
+            });
+        }
+
+        void Die(UnitView v)
+        {
+            var g = v.group; var rt = v.rt;
+            UI.Tween(0.6f / Speed, k => { if (g == null) return; g.alpha = 1 - k; rt.localScale = Vector3.one * (1 - 0.1f * k); });
+            g.blocksRaycasts = false;
+            if (v.unit == selected) selected = null;
+        }
+
+        void Shake(float amount)
+        {
+            shakeAmount = Mathf.Max(shakeAmount, 24 * amount);
+            shakeTime = 0.35f;
+        }
+
+        void Flash()
+        {
+            var f = UI.Image(fx, Color.white, UI.White, "Flash");
+            UI.Fill(f.rectTransform);
+            UI.Tween(0.4f, k => { if (f != null) f.color = new Color(1, 1, 1, 0.85f * (1 - k)); }, () => { if (f != null) Object.Destroy(f.gameObject); });
+        }
+
+        void Banner(string text, bool small)
+        {
+            var t = UI.Text(fx, text, small ? 56 : 96, new Color32(255, 243, 200, 255), TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Outline(t, new Color(0.9f, 0.6f, 0.2f, 0.8f), 3);
+            UI.Place(t.rectTransform, new Vector2(0.5f, small ? 0.75f : 0.55f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1800, 140));
+            UI.Tween(1.3f, k =>
+            {
+                if (t == null) return;
+                float a = k < 0.2f ? k / 0.2f : k > 0.8f ? (1 - k) / 0.2f : 1;
+                t.color = new Color(1, 0.95f, 0.78f, a);
+                t.rectTransform.localScale = Vector3.one * (k < 0.2f ? Mathf.Lerp(1.4f, 1f, k / 0.2f) : 1);
+            }, () => { if (t != null) Object.Destroy(t.gameObject); });
+        }
+
+        IEnumerator CutIn(BattleUnit u, string ultName)
+        {
+            if (u == null || !u.isHero || (u.hero != null && !u.hero.ultimate.playCutIn)) { AudioManager.I.Sfx("ult"); yield return Wait(0.3f); yield break; }
+            AudioManager.I.PlayEffect(u.hero.ultimate.effect);
+            AudioManager.I.Sfx("ult");
+            var o = UI.Fill(UI.Node("CutIn", fx));
+            var dim = UI.Image(o, new Color(0, 0, 0, 0.55f), UI.White, "Dim"); UI.Fill(dim.rectTransform);
+            var band = UI.Image(o, Color.white, UI.White, "Band");
+            var g = band.gameObject.AddComponent<UIGradient>(); g.top = ElementInfo.Color(u.element); g.bottom = new Color32(11, 6, 22, 255);
+            UI.Place(band.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(2600, 520));
+            band.rectTransform.localEulerAngles = new Vector3(0, 0, 7);
+            for (int i = 0; i < 14; i++)
+            {
+                var line = UI.Image(band.transform, new Color(1, 1, 1, 0.16f), UI.White, "Speed");
+                UI.Place(line.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(i * 190, Random.Range(-220f, 220f)), new Vector2(Random.Range(120f, 340f), 4));
+            }
+            var art = UI.FadedArt(o, u.hero.GetBattleSprite(u.costume), u.hero.GetTint(u.costume));
+            UI.Place(art.rectTransform, new Vector2(0.3f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(900, 900));
+            var who = UI.Text(o, u.hero.displayName, 34, Color.white, TextAnchor.MiddleRight, true);
+            UI.Place(who.rectTransform, new Vector2(0.93f, 0.56f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(1100, 50));
+            var nm = UI.Text(o, ultName, 92, new Color32(255, 226, 140, 255), TextAnchor.MiddleRight, true, FontStyle.BoldAndItalic);
+            UI.Outline(nm, new Color(0, 0, 0, 0.8f), 3);
+            UI.Place(nm.rectTransform, new Vector2(0.93f, 0.46f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(1300, 120));
+            var cg = o.gameObject.AddComponent<CanvasGroup>();
+            cg.blocksRaycasts = false;
+            float dur = Cfg.ultimateCutInSeconds / Speed, t = 0;
+            while (t < dur)
+            {
+                t += Time.unscaledDeltaTime;
+                float k = Mathf.Clamp01(t / dur);
+                float inK = UI.EaseOut(Mathf.Clamp01(k * 4));
+                art.rectTransform.anchoredPosition = new Vector2(Mathf.Lerp(-700, 0, inK) + k * 60, 0);
+                band.rectTransform.localScale = new Vector3(1, Mathf.Clamp01(k * 6), 1);
+                nm.rectTransform.anchoredPosition = new Vector2(Mathf.Lerp(400, 0, UI.EaseOut(Mathf.Clamp01(k * 3 - 0.3f))), 0);
+                cg.alpha = k > 0.85f ? 1 - (k - 0.85f) / 0.15f : 1;
+                foreach (Transform s in band.transform) s.localPosition += new Vector3(-3000 * Time.unscaledDeltaTime, 0, 0);
+                yield return null;
+            }
+            Object.Destroy(o.gameObject);
+        }
+
+        // ---------- end ----------
+
+        IEnumerator End(bool won)
+        {
+            ended = true;
+            SetActionsVisible(false);
+            Banner(won ? "Victory" : "Defeat", false);
+            AudioManager.I.Sfx(won ? "victory" : "defeat");
+            yield return new WaitForSecondsRealtime(1.4f);
+            if (won)
+            {
+                var cfg = Cfg;
+                bool first = !Game.Save.cleared.Contains(stage.id);
+                if (first) Game.Save.cleared.Add(stage.id);
+                int gems = first ? cfg.firstClearGems : cfg.repeatGems;
+                int gold = cfg.goldBase + stage.level * cfg.goldPerLevel;
+                int xp = cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel;
+                Game.Save.gems += gems; Game.Save.gold += gold;
+                var levelled = new List<string>();
+                var bonds = new List<string>();
+                foreach (var hu in eng.heroes)
+                {
+                    var h = Game.Owned(hu.hero.id);
+                    if (h == null) continue;
+                    int before = h.level;
+                    Game.AddXp(h, xp);
+                    if (h.level > before) levelled.Add(hu.hero.ShortName);
+                    if (Game.AddBond(hu.hero.id, cfg.bondPerBattle)) bonds.Add(hu.hero.ShortName);
+                }
+                GearItem drop = null;
+                var rng = new System.Random();
+                if (rng.NextDouble() < cfg.gearDropChance) { drop = Game.RollGear(stage.level, rng); Game.Save.gear.Add(drop); }
+                Game.Commit();
+                AudioManager.I.Sfx("coin");
+                if (stage.outroScene != null)
+                {
+                    bool done = false;
+                    GameRoot.I.Story.Play(stage.outroScene, () => done = true, -1, null, "Stage " + stage.id);
+                    while (!done && GameRoot.I.Story.IsOpen) yield return null;
+                }
+                var m = GameRoot.I.Modal(900);
+                var title = GameRoot.ModalTitle(m, "Victory");
+                title.fontSize = 64;
+                GameRoot.ModalText(m, stage.id + " · " + stage.displayName, 26, UI.Mute);
+                string rewards = "Aether Gems  <b>+" + gems + "</b>" + (first ? "  <color=#ffc54a>(first clear)</color>" : "") +
+                                 "\nGold  <b>+" + gold + "</b>\nHero EXP  <b>+" + xp + "</b> each\nBond  <b>+" + cfg.bondPerBattle + "</b> each";
+                if (drop != null) rewards += "\nGear  <color=#" + SummonScreen.ColorUtilityHex(UI.RarityColor(drop.rarity)) + "><b>" + drop.name + "</b></color> +" + drop.value + " " + drop.stat;
+                if (levelled.Count > 0) rewards += "\n<color=#7ee0a0>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>";
+                if (bonds.Count > 0) rewards += "\n<color=#ff6a8a>Bond up: " + string.Join(", ", bonds.ToArray()) + "</color>";
+                var rt = UI.Text(m, rewards, 28, UI.Ink, TextAnchor.UpperCenter);
+                UI.Size(rt, -1, 260);
+                var row = GameRoot.ButtonRow(m);
+                int idx = Game.DB.stages.IndexOf(stage);
+                if (idx >= 0 && idx + 1 < Game.DB.stages.Count)
+                {
+                    var next = Game.DB.stages[idx + 1];
+                    UI.Size(UI.Button(row, "Next stage", () => CampaignScreen.StartStage(next, next.introScene != null && !Game.Save.seenIntros.Contains(next.id))), 260, 68);
+                }
+                UI.Size(UI.Button(row, "Campaign", () => GameRoot.I.Navigate(ScreenId.Campaign), BtnStyle.Dark), 220, 68);
+            }
+            else
+            {
+                var m = GameRoot.I.Modal(900);
+                var title = GameRoot.ModalTitle(m, "Defeat");
+                title.color = new Color32(255, 138, 138, 255);
+                GameRoot.ModalText(m, "Train your heroes, equip gear, or summon new allies, then try again. Elemental advantage deals " + Mathf.RoundToInt(Cfg.advantageMultiplier * 100) + "% damage.", 24, UI.Mute);
+                var row = GameRoot.ButtonRow(m);
+                UI.Size(UI.Button(row, "Retry", () => GameRoot.I.Navigate(ScreenId.Battle, stage)), 200, 68);
+                UI.Size(UI.Button(row, "Team", () => GameRoot.I.Navigate(ScreenId.Team), BtnStyle.Dark), 180, 68);
+                UI.Size(UI.Button(row, "Campaign", () => GameRoot.I.Navigate(ScreenId.Campaign), BtnStyle.Dark), 200, 68);
+            }
+        }
+
+        public override void Update()
+        {
+            if (field == null) return;
+            float t = Time.unscaledTime;
+            if (shakeTime > 0)
+            {
+                shakeTime -= Time.unscaledDeltaTime;
+                shakeOffset = new Vector2(Random.Range(-1f, 1f), Random.Range(-1f, 1f)) * shakeAmount * Mathf.Clamp01(shakeTime / 0.35f);
+                if (shakeTime <= 0) { shakeOffset = Vector2.zero; shakeAmount = 0; }
+            }
+            field.anchoredPosition = shakeOffset;
+            foreach (var v in views.Values)
+            {
+                if (v.rt == null) continue;
+                v.rt.anchoredPosition = v.home + new Vector2(0, Mathf.Sin(t * 2.2f + v.phase) * 5f);
+                if (v.marker.gameObject.activeSelf) v.marker.rectTransform.anchoredPosition = new Vector2(0, 8 + Mathf.Abs(Mathf.Sin(t * 4)) * 8);
+            }
+        }
+
+        public override void OnClose()
+        {
+            ended = true;
+            if (loop != null && GameRoot.I != null) GameRoot.I.StopCoroutine(loop);
+        }
+    }
+}

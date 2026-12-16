@@ -1,0 +1,4948 @@
+{
+ "characters": [
+  {
+   "id": "tezca",
+   "name": "Tezca",
+   "title": "Sunfeather of the Jade Canopy",
+   "rarity": 5,
+   "element": "solar",
+   "role": "Vanguard",
+   "weapon": "Obsidian Claws",
+   "personality": "Cute",
+   "quote": "Temple guardian of the dawn. Brave, cheeky, and always first to leap, tongue out and tail high.",
+   "skillName": "Sunleap Pounce",
+   "skillType": "pounce",
+   "ultName": "Dawnbreak Stampede",
+   "ultType": "nova",
+   "limited": true,
+   "voicePitch": 1.4516129032258065,
+   "tapLines": [
+    "Weaver! Race you to the top of the temple stairs!",
+    "I sharpened my claws this morning. Don't tell Elden I used his whetstone.",
+    "The sun's up, so I'm up. That's the rule!",
+    "Look, look! I can balance on one paw!"
+   ],
+   "outfit": "#b81f2c",
+   "outfit2": "#86121e"
+  },
+  {
+   "id": "hildergrant",
+   "name": "Hildergrant",
+   "title": "The Gambler",
+   "rarity": 5,
+   "element": "fire",
+   "role": "DPS",
+   "weapon": "Catalyst \u00b7 Cards",
+   "personality": "Roguish",
+   "quote": "Every fight is a wager, and he never bets against himself.",
+   "skillName": "Marked Card",
+   "skillType": "hex",
+   "ultName": "All-In Inferno",
+   "ultType": "execute",
+   "limited": false,
+   "voicePitch": 1.096774193548387,
+   "tapLines": [
+    "Pick a card, Weaver. Any card. ...Not that one.",
+    "Luck isn't magic. It's paying attention when nobody else is.",
+    "You look like a winning hand today.",
+    "Fire and cards have a lot in common. Both burn the careless."
+   ],
+   "outfit": "#2b1e1a",
+   "outfit2": "#9e1d22"
+  },
+  {
+   "id": "bartholomew",
+   "name": "Bartholomew of the Briar",
+   "title": "The Vengeful Paladin",
+   "rarity": 5,
+   "element": "solar",
+   "role": "Tank",
+   "weapon": "Sword & Shield",
+   "personality": "Honorable",
+   "quote": "He swore an oath on a ruined chapel. He has not broken it once.",
+   "skillName": "Briar Oath",
+   "skillType": "guard",
+   "ultName": "Wall of Thorned Light",
+   "ultType": "bulwark",
+   "limited": false,
+   "voicePitch": 0.7741935483870968,
+   "tapLines": [
+    "Stand behind me, Weaver. Always.",
+    "A knight's oath is only as strong as the next morning.",
+    "I polish this shield every night. Old habit. Good habit.",
+    "Briar roses only bloom where they're stubborn enough to."
+   ],
+   "outfit": "#1f2f6b",
+   "outfit2": "#16224f"
+  },
+  {
+   "id": "elden",
+   "name": "Elden Marrow",
+   "title": "The Sage",
+   "rarity": 5,
+   "element": "verdant",
+   "role": "Healer",
+   "weapon": "Catalyst \u00b7 Codex",
+   "personality": "Cool",
+   "quote": "Has read every book in the Aether Archive. Twice. Annotated.",
+   "skillName": "Verdant Annotation",
+   "skillType": "heal",
+   "ultName": "Codex of Renewal",
+   "ultType": "sanctuary",
+   "limited": false,
+   "voicePitch": 0.8387096774193549,
+   "tapLines": [
+    "Ah. You've interrupted chapter nine. I'll forgive you.",
+    "Did you know moss grows faster near Aether ley lines? Fascinating.",
+    "My spectacles are not decorative, before you ask.",
+    "Healing is mostly paying attention. And a little magic."
+   ],
+   "outfit": "#1f4a34",
+   "outfit2": "#e9e1cc"
+  },
+  {
+   "id": "durgan",
+   "name": "Durgan Ironhide",
+   "title": "The Berserker",
+   "rarity": 5,
+   "element": "fire",
+   "role": "DPS",
+   "weapon": "Claymore",
+   "personality": "Muscular",
+   "quote": "Laughs loudest when the odds are worst. Carries his claymore like a toothpick.",
+   "skillName": "Ironhide Cleave",
+   "skillType": "blast",
+   "ultName": "Bloodroar Rampage",
+   "ultType": "frenzy",
+   "limited": false,
+   "voicePitch": 0.532258064516129,
+   "tapLines": [
+    "HA! Weaver! Lift something heavy with me!",
+    "My claymore's called Brenna. Say hello to Brenna.",
+    "Eat. You look thin. Here, have half my roast.",
+    "No fight is too big. Some are just bigger than others!"
+   ],
+   "outfit": "#3a2618",
+   "outfit2": "#6b4a2a"
+  },
+  {
+   "id": "caelum",
+   "name": "Caelum Virell",
+   "title": "The Charmer",
+   "rarity": 5,
+   "element": "arcane",
+   "role": "DPS",
+   "weapon": "Sword",
+   "personality": "Suave",
+   "quote": "A smile, a bow, a blade in the dark. Usually in that order.",
+   "skillName": "Velvet Riposte",
+   "skillType": "strike",
+   "ultName": "Moonlit Waltz",
+   "ultType": "eclipse",
+   "limited": false,
+   "voicePitch": 0.9032258064516129,
+   "tapLines": [
+    "Weaver. You do know how to make an entrance.",
+    "Shall we dance, or shall we duel? Either way, I lead.",
+    "A gentleman never tells. I, however, occasionally hint.",
+    "Violet suits the moon. And, if I may say, you."
+   ],
+   "outfit": "#2a1838",
+   "outfit2": "#6a2fa8"
+  },
+  {
+   "id": "aurelian",
+   "name": "Aurelian Tidecrown",
+   "title": "Prince of the Pearl Court",
+   "rarity": 5,
+   "element": "tide",
+   "role": "Support",
+   "weapon": "Rapier",
+   "personality": "Princely",
+   "quote": "Heir to a sunken throne who would rather share his crown than wear it alone.",
+   "skillName": "Royal Decree",
+   "skillType": "rally",
+   "ultName": "Tide of the Pearl Throne",
+   "ultType": "nova",
+   "limited": false,
+   "voicePitch": 1.032258064516129,
+   "tapLines": [
+    "Good day, Weaver. Walk with me? Palaces are dull without company.",
+    "My crown keeps slipping. I think it knows I'd rather not wear it.",
+    "The sea sends her regards. She told me this morning.",
+    "A prince should listen more than he speaks. I am practising."
+   ],
+   "outfit": "#f2f4fa",
+   "outfit2": "#2a6ab8"
+  },
+  {
+   "id": "vesper",
+   "name": "Vesper Duskmane",
+   "title": "The Eclipse Blade",
+   "rarity": 5,
+   "element": "arcane",
+   "role": "DPS",
+   "weapon": "Twin Daggers",
+   "personality": "Edgy",
+   "quote": "Nobody hears him arrive. Everybody hears him leave.",
+   "skillName": "Shade Step",
+   "skillType": "strike",
+   "ultName": "Total Eclipse",
+   "ultType": "execute",
+   "limited": false,
+   "voicePitch": 0.7419354838709677,
+   "tapLines": [
+    "...You found me. Not many do.",
+    "Don't stand where the light catches you. Habit of mine. Make it yours.",
+    "I'm not brooding. I'm thinking quietly. There's a difference.",
+    "Shadows keep secrets. I keep mine."
+   ],
+   "outfit": "#141018",
+   "outfit2": "#3a1858"
+  },
+  {
+   "id": "kael",
+   "name": "Kael Emberclaw",
+   "title": "The Ashen Duelist",
+   "rarity": 4,
+   "element": "fire",
+   "role": "DPS",
+   "weapon": "Katana",
+   "personality": "Cool",
+   "quote": "Speaks in one-word answers and fights in one-cut duels.",
+   "skillName": "Ember Draw",
+   "skillType": "strike",
+   "ultName": "Thousand Ash Petals",
+   "ultType": "frenzy",
+   "limited": false,
+   "voicePitch": 0.8387096774193549,
+   "tapLines": [
+    "Hm.",
+    "Practice. Then more practice.",
+    "...Your stance is wrong. Here. Like this.",
+    "One cut. That's all it ever takes."
+   ],
+   "outfit": "#1e1e28",
+   "outfit2": "#a8281e"
+  },
+  {
+   "id": "brannoc",
+   "name": "Brannoc Stoneholt",
+   "title": "The Mountain's Shield",
+   "rarity": 4,
+   "element": "verdant",
+   "role": "Tank",
+   "weapon": "Tower Shield",
+   "personality": "Muscular",
+   "quote": "A gentle giant who bakes honey bread between sieges.",
+   "skillName": "Stonehide Stance",
+   "skillType": "guard",
+   "ultName": "Mountain's Embrace",
+   "ultType": "bulwark",
+   "limited": false,
+   "voicePitch": 0.532258064516129,
+   "tapLines": [
+    "Fresh honey bread! Careful, it's hot.",
+    "I'll hold the line. You hold the bread.",
+    "Big shield, bigger hugs. Ask anyone.",
+    "The mountain doesn't rush. Neither do I."
+   ],
+   "outfit": "#3c5a2c",
+   "outfit2": "#5a3a22"
+  },
+  {
+   "id": "rowan",
+   "name": "Rowan Thistlebrook",
+   "title": "Fawn of the Glade",
+   "rarity": 4,
+   "element": "verdant",
+   "role": "Healer",
+   "weapon": "Willow Staff",
+   "personality": "Cute",
+   "quote": "Talks to flowers. The flowers, apparently, talk back.",
+   "skillName": "Glade Song",
+   "skillType": "heal",
+   "ultName": "Bloom of the First Spring",
+   "ultType": "sanctuary",
+   "limited": false,
+   "voicePitch": 1.4516129032258065,
+   "tapLines": [
+    "The daisies say good morning!",
+    "I patched up your cloak. It had a sad little tear.",
+    "Deep breath, Weaver. In... and out. Better?",
+    "Flowers grow back. People need a little more help."
+   ],
+   "outfit": "#e8e0c8",
+   "outfit2": "#4a8a4a"
+  },
+  {
+   "id": "marrek",
+   "name": "Marrek Tidewell",
+   "title": "The Smuggler's Grin",
+   "rarity": 4,
+   "element": "tide",
+   "role": "DPS",
+   "weapon": "Harpoon",
+   "personality": "Roguish",
+   "quote": "If it floats, he has smuggled it. If it sinks, he knows where.",
+   "skillName": "Harpoon Hook",
+   "skillType": "hex",
+   "ultName": "Maelstrom Heist",
+   "ultType": "nova",
+   "limited": false,
+   "voicePitch": 1.096774193548387,
+   "tapLines": [
+    "Psst. Want a genuine pearl? Only slightly stolen.",
+    "The tide's turning. So's my luck. Probably.",
+    "If anyone asks, I was never here.",
+    "Rule one of smuggling: always smile."
+   ],
+   "outfit": "#20405a",
+   "outfit2": "#c8a050"
+  },
+  {
+   "id": "lucien",
+   "name": "Sir Lucien Ashford",
+   "title": "Knight of the White Rose",
+   "rarity": 4,
+   "element": "solar",
+   "role": "Tank",
+   "weapon": "Dawn Lance",
+   "personality": "Honorable",
+   "quote": "Bows to every lady, every lord, and every opponent before the charge.",
+   "skillName": "White Rose Vow",
+   "skillType": "guard",
+   "ultName": "Charge of the Dawn Lance",
+   "ultType": "execute",
+   "limited": false,
+   "voicePitch": 0.7741935483870968,
+   "tapLines": [
+    "My lady, my lord, my Weaver. A good day to you.",
+    "The White Rose never wilts. Neither shall I.",
+    "Shall I saddle a horse for you? Ah. I suppose I am the horse.",
+    "Courtesy costs nothing and wins much."
+   ],
+   "outfit": "#e8e4dc",
+   "outfit2": "#b02a3a"
+  },
+  {
+   "id": "noct",
+   "name": "Noct Vanterre",
+   "title": "The Midnight Choir",
+   "rarity": 4,
+   "element": "arcane",
+   "role": "Support",
+   "weapon": "Bone Violin",
+   "personality": "Edgy",
+   "quote": "Plays requiems for enemies who have not fallen yet.",
+   "skillName": "Dirge of Weakness",
+   "skillType": "hex",
+   "ultName": "Midnight Requiem",
+   "ultType": "eclipse",
+   "limited": false,
+   "voicePitch": 0.7419354838709677,
+   "tapLines": [
+    "Listen. Even silence has a melody.",
+    "I wrote a requiem for you. Don't worry, it's for much later.",
+    "Night is the only honest hour.",
+    "My violin is made of bone. Don't ask whose."
+   ],
+   "outfit": "#160f20",
+   "outfit2": "#5a1430"
+  },
+  {
+   "id": "ishan",
+   "name": "Ishan Starwhisker",
+   "title": "The Astral Navigator",
+   "rarity": 4,
+   "element": "tide",
+   "role": "Support",
+   "weapon": "Astrolabe",
+   "personality": "Cool",
+   "quote": "Charts the stars so the party never gets lost. Mostly.",
+   "skillName": "Starchart",
+   "skillType": "rally",
+   "ultName": "Polaris Alignment",
+   "ultType": "sanctuary",
+   "limited": false,
+   "voicePitch": 0.8387096774193549,
+   "tapLines": [
+    "North is that way. Probably. Let me check.",
+    "The stars moved half a degree last night. Curious.",
+    "Lost? Never. Merely exploring unscheduled routes.",
+    "Every star is a map, if you know how to read it."
+   ],
+   "outfit": "#1a3a6a",
+   "outfit2": "#d8e4f4"
+  },
+  {
+   "id": "griff",
+   "name": "Griff Hollowfang",
+   "title": "The Laughing Mercenary",
+   "rarity": 4,
+   "element": "fire",
+   "role": "Vanguard",
+   "weapon": "Chain Flail",
+   "personality": "Edgy",
+   "quote": "Paid in coin, loyal in practice, cackling in battle.",
+   "skillName": "Chain Rush",
+   "skillType": "pounce",
+   "ultName": "Cackling Carnage",
+   "ultType": "frenzy",
+   "limited": false,
+   "voicePitch": 0.7419354838709677,
+   "tapLines": [
+    "Heh-heh! You again! Got any work that pays in coin and chaos?",
+    "Loyalty's free. Snacks are extra.",
+    "Somebody's gonna get hurt today. Hopefully not us. Heh.",
+    "Laughing scares enemies more than swords do."
+   ],
+   "outfit": "#3a2420",
+   "outfit2": "#8a2a1a"
+  },
+  {
+   "id": "pip",
+   "name": "Pip Clovertuft",
+   "title": "Hedge Squire",
+   "rarity": 3,
+   "element": "verdant",
+   "role": "Vanguard",
+   "weapon": "Short Sword",
+   "personality": "Cute",
+   "quote": "Squire to nobody yet, and polishing his armor just in case.",
+   "skillName": "Brave Hop",
+   "skillType": "pounce",
+   "ultName": "Clover Charge",
+   "ultType": "execute",
+   "limited": false,
+   "voicePitch": 1.4516129032258065,
+   "tapLines": [
+    "Sir Weaver! I mean, Weaver! I polished my armor again!",
+    "One day I'll be a real knight. Then I'll protect everybody.",
+    "I'm not scared. My ears just do that.",
+    "I practised my bow fifty times today!"
+   ],
+   "outfit": "#3a7a4a",
+   "outfit2": "#c8a050"
+  },
+  {
+   "id": "toma",
+   "name": "Toma Leafbell",
+   "title": "Lantern Keeper",
+   "rarity": 3,
+   "element": "solar",
+   "role": "Healer",
+   "weapon": "Paper Lantern",
+   "personality": "Cute",
+   "quote": "Lights the way home for anyone who wanders too far.",
+   "skillName": "Lantern Glow",
+   "skillType": "heal",
+   "ultName": "Festival of Lights",
+   "ultType": "sanctuary",
+   "limited": false,
+   "voicePitch": 1.4516129032258065,
+   "tapLines": [
+    "The lantern's lit. You'll always find your way back.",
+    "I made tea. Too much tea. Please help.",
+    "Little lights add up, you know.",
+    "Tanuki magic is mostly snacks and good intentions."
+   ],
+   "outfit": "#c87a2a",
+   "outfit2": "#5a3a2a"
+  },
+  {
+   "id": "bram",
+   "name": "Bram Hornsby",
+   "title": "Arena Brawler",
+   "rarity": 3,
+   "element": "fire",
+   "role": "DPS",
+   "weapon": "Gauntlets",
+   "personality": "Muscular",
+   "quote": "Undefeated champion of the Pit, three summers running.",
+   "skillName": "Horn Bash",
+   "skillType": "strike",
+   "ultName": "Stampede Fists",
+   "ultType": "frenzy",
+   "limited": false,
+   "voicePitch": 0.532258064516129,
+   "tapLines": [
+    "Three summers undefeated! Wanna make it four with me?",
+    "Punch first, ask questions while they're down.",
+    "Grab a towel, Weaver. We're training.",
+    "My horns are for show. My fists are for business."
+   ],
+   "outfit": "#7a1a1a",
+   "outfit2": "#2a1a12"
+  },
+  {
+   "id": "hector",
+   "name": "Hector Vale",
+   "title": "Gate Warden",
+   "rarity": 3,
+   "element": "tide",
+   "role": "Tank",
+   "weapon": "Halberd",
+   "personality": "Honorable",
+   "quote": "No one passes his gate without a name and a reason.",
+   "skillName": "Hold the Gate",
+   "skillType": "guard",
+   "ultName": "Warden's Bastion",
+   "ultType": "bulwark",
+   "limited": false,
+   "voicePitch": 0.7741935483870968,
+   "tapLines": [
+    "Name and reason. ...Kidding. You're always welcome.",
+    "The gate holds. As long as I stand, it holds.",
+    "Duty is a quiet thing, most days.",
+    "A good guard notices. A great guard remembers."
+   ],
+   "outfit": "#2a3a5a",
+   "outfit2": "#1a2440"
+  },
+  {
+   "id": "reyn",
+   "name": "Reyn Dustwalker",
+   "title": "Desert Scout",
+   "rarity": 3,
+   "element": "verdant",
+   "role": "DPS",
+   "weapon": "Recurve Bow",
+   "personality": "Cool",
+   "quote": "Can track a sparrow across bare stone at dusk.",
+   "skillName": "Pinning Shot",
+   "skillType": "hex",
+   "ultName": "Arrow Rain",
+   "ultType": "nova",
+   "limited": false,
+   "voicePitch": 0.8387096774193549,
+   "tapLines": [
+    "Tracks. Fresh ones. Stay sharp.",
+    "The desert teaches patience. The forest teaches humility.",
+    "I'll scout ahead. Keep the fire low.",
+    "An arrow is just a question you already know the answer to."
+   ],
+   "outfit": "#6a5a3a",
+   "outfit2": "#3a5a3a"
+  },
+  {
+   "id": "finn",
+   "name": "Finn Saltjaw",
+   "title": "Reef Raider",
+   "rarity": 3,
+   "element": "tide",
+   "role": "DPS",
+   "weapon": "Cutlass",
+   "personality": "Edgy",
+   "quote": "All teeth, all swagger, all the time.",
+   "skillName": "Bite Down",
+   "skillType": "strike",
+   "ultName": "Riptide Frenzy",
+   "ultType": "frenzy",
+   "limited": false,
+   "voicePitch": 0.7419354838709677,
+   "tapLines": [
+    "Ha! Look at these teeth. Gorgeous, right?",
+    "Land's too still. Makes me twitchy.",
+    "Wanna go raid something? Legally, I mean. Mostly.",
+    "The reef taught me one thing: bite first."
+   ],
+   "outfit": "#1a2a3a",
+   "outfit2": "#2a6a8a"
+  },
+  {
+   "id": "jasper",
+   "name": "Jasper Quill",
+   "title": "Masked Courier",
+   "rarity": 3,
+   "element": "arcane",
+   "role": "Vanguard",
+   "weapon": "Letter Knives",
+   "personality": "Roguish",
+   "quote": "Delivers any letter, any time. Reads a few of them on the way.",
+   "skillName": "Pickpocket",
+   "skillType": "pounce",
+   "ultName": "Smoke and Mirrors",
+   "ultType": "eclipse",
+   "limited": false,
+   "voicePitch": 1.096774193548387,
+   "tapLines": [
+    "Letter for you! ...Well, it was for someone. Close enough.",
+    "I don't snoop. I verify contents.",
+    "Masks are practical. Also, very stylish.",
+    "Fastest courier in three kingdoms. Slowest at goodbyes."
+   ],
+   "outfit": "#3a2a4a",
+   "outfit2": "#6a3a8a"
+  },
+  {
+   "id": "ozric",
+   "name": "Ozric Fen",
+   "title": "Swamp Hexer",
+   "rarity": 3,
+   "element": "arcane",
+   "role": "Support",
+   "weapon": "Bog Totem",
+   "personality": "Cool",
+   "quote": "Brews hexes in a teacup and serves them with a smile.",
+   "skillName": "Swamp Hex",
+   "skillType": "hex",
+   "ultName": "Bog Curse",
+   "ultType": "eclipse",
+   "limited": false,
+   "voicePitch": 0.8387096774193549,
+   "tapLines": [
+    "Tea? Hex-free. Probably.",
+    "The bog remembers everything. So do I.",
+    "A curse is just a promise with bad manners.",
+    "Swamp magic is slow. So am I. On purpose."
+   ],
+   "outfit": "#3a2a4a",
+   "outfit2": "#5a3a7a"
+  }
+ ],
+ "enemies": [
+  {
+   "id": "raider",
+   "name": "Ashfang Raider",
+   "element": "fire",
+   "hpMul": 1,
+   "atkMul": 1,
+   "speed": 98,
+   "boss": false
+  },
+  {
+   "id": "acolyte",
+   "name": "Hexbound Acolyte",
+   "element": "arcane",
+   "hpMul": 0.8,
+   "atkMul": 1.2,
+   "speed": 106,
+   "boss": false
+  },
+  {
+   "id": "brute",
+   "name": "Thornback Brute",
+   "element": "verdant",
+   "hpMul": 1.5,
+   "atkMul": 0.9,
+   "speed": 86,
+   "boss": false
+  },
+  {
+   "id": "lurker",
+   "name": "Mire Lurker",
+   "element": "tide",
+   "hpMul": 1.2,
+   "atkMul": 1,
+   "speed": 94,
+   "boss": false
+  },
+  {
+   "id": "sentinel",
+   "name": "Gilded Sentinel",
+   "element": "solar",
+   "hpMul": 1.4,
+   "atkMul": 1,
+   "speed": 90,
+   "boss": false
+  },
+  {
+   "id": "gravemaw",
+   "name": "Gravemaw, Ash Warlord",
+   "element": "fire",
+   "hpMul": 5,
+   "atkMul": 1.35,
+   "speed": 100,
+   "boss": true
+  },
+  {
+   "id": "moloch",
+   "name": "Moloch Brassborn",
+   "element": "solar",
+   "hpMul": 6,
+   "atkMul": 1.45,
+   "speed": 92,
+   "boss": true
+  },
+  {
+   "id": "nyx",
+   "name": "Nyx Hollowcrown",
+   "element": "arcane",
+   "hpMul": 6.5,
+   "atkMul": 1.55,
+   "speed": 112,
+   "boss": true
+  }
+ ],
+ "stages": [
+  {
+   "id": "1-1",
+   "name": "Ruined Approach",
+   "chapter": 0,
+   "level": 1,
+   "boss": false,
+   "waves": [
+    {
+     "enemies": [
+      "raider",
+      "raider"
+     ]
+    },
+    {
+     "enemies": [
+      "raider",
+      "acolyte"
+     ]
+    }
+   ],
+   "intro": "stage_1-1"
+  },
+  {
+   "id": "1-2",
+   "name": "Banner Hall",
+   "chapter": 0,
+   "level": 2,
+   "boss": false,
+   "waves": [
+    {
+     "enemies": [
+      "raider",
+      "brute"
+     ]
+    },
+    {
+     "enemies": [
+      "acolyte",
+      "raider",
+      "raider"
+     ]
+    }
+   ],
+   "intro": "stage_1-2"
+  },
+  {
+   "id": "1-3",
+   "name": "Mossy Colonnade",
+   "chapter": 0,
+   "level": 3,
+   "boss": false,
+   "waves": [
+    {
+     "enemies": [
+      "brute",
+      "lurker"
+     ]
+    },
+    {
+     "enemies": [
+      "lurker",
+      "acolyte",
+      "brute"
+     ]
+    }
+   ],
+   "intro": "stage_1-3"
+  },
+  {
+   "id": "1-4",
+   "name": "Sunken Stair",
+   "chapter": 0,
+   "level": 5,
+   "boss": false,
+   "waves": [
+    {
+     "enemies": [
+      "lurker",
+      "lurker",
+      "raider"
+     ]
+    },
+    {
+     "enemies": [
+      "brute",
+      "acolyte",
+      "lurker"
+     ]
+    }
+   ],
+   "intro": "stage_1-4"
+  },
+  {
+   "id": "1-5",
+   "name": "Gilded Watch",
+   "chapter": 0,
+   "level": 6,
+   "boss": false,
+   "waves": [
+    {
+     "enemies": [
+      "sentinel",
+      "raider"
+     ]
+    },
+    {
+     "enemies": [
+      "sentinel",
+      "acolyte",
+      "brute"
+     ]
+    },
+    {
+     "enemies": [
+      "sentinel",
+      "sentinel"
+     ]
+    }
+   ],
+   "intro": "stage_1-5"
+  },
+  {
+   "id": "1-6",
+   "name": "Gravemaw's Throne",
+   "chapter": 0,
+   "level": 8,
+   "boss": true,
+   "waves": [
+    {
+     "enemies": [
+      "raider",
+      "acolyte",
+      "raider"
+     ]
+    },
+    {
+     "enemies": [
+      "raider",
+      "gravemaw",
+      "raider"
+     ]
+    }
+   ],
+   "intro": "stage_1-6"
+  },
+  {
+   "id": "2-1",
+   "name": "Floating Market",
+   "chapter": 1,
+   "level": 10,
+   "boss": false,
+   "waves": [
+    {
+     "enemies": [
+      "acolyte",
+      "lurker",
+      "acolyte"
+     ]
+    },
+    {
+     "enemies": [
+      "sentinel",
+      "brute",
+      "sentinel"
+     ]
+    }
+   ],
+   "intro": "stage_2-1"
+  },
+  {
+   "id": "2-2",
+   "name": "Cloudrail Bridge",
+   "chapter": 1,
+   "level": 12,
+   "boss": false,
+   "waves": [
+    {
+     "enemies": [
+      "raider",
+      "raider",
+      "raider"
+     ]
+    },
+    {
+     "enemies": [
+      "lurker",
+      "sentinel",
+      "lurker"
+     ]
+    },
+    {
+     "enemies": [
+      "brute",
+      "brute"
+     ]
+    }
+   ],
+   "intro": "stage_2-2"
+  },
+  {
+   "id": "2-3",
+   "name": "Brassborn Forge",
+   "chapter": 1,
+   "level": 14,
+   "boss": true,
+   "waves": [
+    {
+     "enemies": [
+      "sentinel",
+      "sentinel",
+      "sentinel"
+     ]
+    },
+    {
+     "enemies": [
+      "raider",
+      "moloch",
+      "acolyte"
+     ]
+    }
+   ],
+   "intro": "stage_2-3"
+  },
+  {
+   "id": "2-4",
+   "name": "Eclipse Spire",
+   "chapter": 1,
+   "level": 18,
+   "boss": true,
+   "waves": [
+    {
+     "enemies": [
+      "acolyte",
+      "acolyte",
+      "lurker"
+     ]
+    },
+    {
+     "enemies": [
+      "sentinel",
+      "brute",
+      "acolyte"
+     ]
+    },
+    {
+     "enemies": [
+      "acolyte",
+      "nyx",
+      "acolyte"
+     ]
+    }
+   ],
+   "intro": "stage_2-4"
+  }
+ ],
+ "chapters": [
+  "Chapter I \u00b7 The Shattered Arches",
+  "Chapter II \u00b7 Skyreach Isles"
+ ],
+ "greetings": [
+  {
+   "personality": "Cute",
+   "morning": "Good morning, Weaver! I was up before the sun. Almost.",
+   "afternoon": "Afternoon snack time! Did you bring anything?",
+   "evening": "The sky's going all orange. Sit with me?",
+   "night": "You're up late too? Let's whisper so nobody hears."
+  },
+  {
+   "personality": "Cool",
+   "morning": "Morning. You're early.",
+   "afternoon": "Afternoon. Nothing to report.",
+   "evening": "Evening. The air's calmer now.",
+   "night": "Can't sleep either? ...Stay a while, then."
+  },
+  {
+   "personality": "Edgy",
+   "morning": "Morning already? Ugh. Fine.",
+   "afternoon": "Sun's too bright. Stand in my shade.",
+   "evening": "Finally. The good hours are coming.",
+   "night": "Night suits you, Weaver. Don't let it go to your head."
+  },
+  {
+   "personality": "Muscular",
+   "morning": "MORNING! Stretches, then breakfast, then more stretches!",
+   "afternoon": "Perfect weather for hauling boulders. Join me!",
+   "evening": "Long day? Sit. I'll rub the knots out of your shoulders.",
+   "night": "Still awake? Good. Midnight snack run, you and me."
+  },
+  {
+   "personality": "Suave",
+   "morning": "Good morning. The light is flattering you again.",
+   "afternoon": "An afternoon stroll, perhaps? I know a quiet terrace.",
+   "evening": "Evening suits you. Shall I find us some wine?",
+   "night": "Ah, the night owl returns. I was hoping you would."
+  },
+  {
+   "personality": "Princely",
+   "morning": "Good morning, Weaver. I had tea poured for two.",
+   "afternoon": "Good afternoon. Court was dull without you.",
+   "evening": "The evening tide is beautiful. Walk with me?",
+   "night": "Rest, Weaver. Even royalty must sleep. ...Eventually."
+  },
+  {
+   "personality": "Honorable",
+   "morning": "Good morning. I stood the dawn watch. All is well.",
+   "afternoon": "Good afternoon. Your orders, Weaver?",
+   "evening": "The day's duty is done. You did well.",
+   "night": "Sleep. I will keep watch until dawn."
+  },
+  {
+   "personality": "Roguish",
+   "morning": "Morning, sunshine. Lucky you, finding me awake.",
+   "afternoon": "Afternoon. Fancy a little wager to pass the time?",
+   "evening": "Evening's when the good games start.",
+   "night": "Couldn't sleep without seeing me? I'm flattered."
+  }
+ ],
+ "stories": [
+  {
+   "id": "tezca_ep1",
+   "owner": "tezca",
+   "episode": 0,
+   "title": "First Light",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Before dawn, you find Tezca perched on a broken pillar, tail flicking."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Shh! The sun's about to come up. I watch every single morning."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "The old priests said the guardian has to greet the light. I'm the only one left, so... that's me!"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca",
+     "text": "",
+     "choices": [
+      {
+       "text": "Can I watch with you?",
+       "reply": "Really? Nobody ever asks! Sit here, this stone gets warm first."
+      },
+      {
+       "text": "Isn't that lonely?",
+       "reply": "Kind of. But it's less lonely now that you showed up."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The sun breaks over the canopy and Tezca throws both arms up with a happy yowl."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Good morning, sun! Good morning, Weaver! Okay. Now breakfast."
+    }
+   ]
+  },
+  {
+   "id": "tezca_ep2",
+   "owner": "tezca",
+   "episode": 1,
+   "title": "The Feather Count",
+   "background": "ruins",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca is crouched over a pile of feathers, counting under his breath."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Forty-one... forty-two... I lost one! A red one, from my headdress!"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Every feather is from someone who protected the temple. I can't lose any of them."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca",
+     "text": "",
+     "choices": [
+      {
+       "text": "Let's search together.",
+       "reply": "You'd do that? Okay! You check the moss, I'll check the high places!"
+      },
+      {
+       "text": "Maybe it landed somewhere safe.",
+       "reply": "...Like a bird took it home? That'd be okay, actually. It'd still be protecting something."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Later, you find the feather caught in a vine near the gate. Tezca beams."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Forty-three! You'll get a feather of your own someday, Weaver. You've earned it."
+    }
+   ]
+  },
+  {
+   "id": "tezca_ep3",
+   "owner": "tezca",
+   "episode": 2,
+   "title": "Guardian's Promise",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At dusk Tezca is quieter than usual, tail wrapped around his paws."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "I used to think I had to guard the temple all by myself."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "But you, and everyone in the party... you're kind of my temple now."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca",
+     "text": "",
+     "choices": [
+      {
+       "text": "Then we'll guard you too.",
+       "reply": "Heh. That's not how guardians work! ...But okay. Deal."
+      },
+      {
+       "text": "You don't have to carry it alone.",
+       "reply": "I know that now. It feels lighter. Like jumping is easier."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He presses a small red feather into your hand."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "That's a guardian's feather. It means you're family. No take-backs!"
+    }
+   ]
+  },
+  {
+   "id": "hildergrant_ep1",
+   "owner": "hildergrant",
+   "episode": 0,
+   "title": "House Rules",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The tavern is loud. Hildergrant's table is louder, until he sees you and waves the others off."
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Weaver! Sit. I've just cleaned out three mercenaries and a very sad merchant."
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Care for a hand? Friendly stakes. Loser buys the next round."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "hildergrant",
+     "text": "",
+     "choices": [
+      {
+       "text": "Deal me in.",
+       "reply": "Bold. I like that. ...You're holding your cards upside down, by the way."
+      },
+      {
+       "text": "I've heard you cheat.",
+       "reply": "Cheat? I observe. Everyone else simply refuses to."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You lose, of course. He pays for the round anyway."
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Don't tell anyone I'm generous. It's terrible for my reputation."
+    }
+   ]
+  },
+  {
+   "id": "hildergrant_ep2",
+   "owner": "hildergrant",
+   "episode": 1,
+   "title": "The Marked Card",
+   "background": "ruins",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Hildergrant turns a single card over and over between two claws. Its corner is singed."
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "This was the first card I ever won with. Also the first time I nearly got killed for it."
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "The man I beat swore I'd marked it. I hadn't. That was the funny part."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "hildergrant",
+     "text": "",
+     "choices": [
+      {
+       "text": "What happened?",
+       "reply": "I ran. Fast. Turns out foxes are good at that. I kept the card as a reminder."
+      },
+      {
+       "text": "So you really never cheat?",
+       "reply": "Not at cards, darling. Only at fate."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He flicks the card and it catches flame, then goes out without burning."
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Every gambler needs one thing they won't bet. That card is mine. Well. That card, and maybe you."
+    }
+   ]
+  },
+  {
+   "id": "hildergrant_ep3",
+   "owner": "hildergrant",
+   "episode": 2,
+   "title": "All In",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Before a hard battle, Hildergrant shuffles slowly, not looking at the deck."
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "I've bet on myself my whole life, Weaver. It's the only stake I never lost."
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Tonight I'm betting on something else. On the party. On you."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "hildergrant",
+     "text": "",
+     "choices": [
+      {
+       "text": "I won't let you lose.",
+       "reply": "Ha. Careful. That almost sounded like a promise."
+      },
+      {
+       "text": "Isn't that risky?",
+       "reply": "Terribly. That's what makes it worth it."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He tucks the singed card into your coat pocket."
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Hold that for me. If we win, I'll want it back. If we lose... well. Keep it."
+    }
+   ]
+  },
+  {
+   "id": "bartholomew_ep1",
+   "owner": "bartholomew",
+   "episode": 0,
+   "title": "The Ruined Chapel",
+   "background": "ruins",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Bartholomew kneels before a roofless chapel overgrown with thorns."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "This is where my order fell. I was the only one who walked out."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "I swore an oath here. To protect what remains, and to find who burned it."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bartholomew",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'll help you find them.",
+       "reply": "...Thank you. But vengeance is a heavy thing to share. Carry it lightly, if you must."
+      },
+      {
+       "text": "Does the oath ever feel too heavy?",
+       "reply": "Every day. And every day I lift it anyway. That is what an oath is."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He sets a single white flower on the altar stone."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Come. The living need guarding more than the dead."
+    }
+   ]
+  },
+  {
+   "id": "bartholomew_ep2",
+   "owner": "bartholomew",
+   "episode": 1,
+   "title": "Shield Drills",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At dawn you find Bartholomew drilling alone, shield up against an invisible storm."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Weaver. Good. Pick up that wooden sword and strike at me."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Hold nothing back. I need to know the shield still remembers."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bartholomew",
+     "text": "",
+     "choices": [
+      {
+       "text": "Strike with everything.",
+       "reply": "Good! Again! ...Your form is reckless, but your heart is true."
+      },
+      {
+       "text": "Strike carefully.",
+       "reply": "No mercy in drills, Weaver. Mercy is for the battlefield, where it costs something."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "When you're both breathless, he sits beside you on the grass."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "My old captain trained me exactly so. It is good to have a sparring partner again."
+    }
+   ]
+  },
+  {
+   "id": "bartholomew_ep3",
+   "owner": "bartholomew",
+   "episode": 2,
+   "title": "The Oath Renewed",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Late at night Bartholomew is speaking softly to no one, hand on his sword."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "I have been reconsidering my oath, Weaver."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Vengeance kept me alive. But it is no longer why I fight."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bartholomew",
+     "text": "",
+     "choices": [
+      {
+       "text": "Then why do you fight?",
+       "reply": "For this party. For tomorrow. For you. A knight may choose a better oath."
+      },
+      {
+       "text": "Is that a betrayal of your order?",
+       "reply": "No. My captain would say: protect the living. I finally hear him."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He draws his blade and lays it flat across his palms before you."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "My shield is yours, Weaver. Not for revenge. For every dawn we have left."
+    }
+   ]
+  },
+  {
+   "id": "elden_ep1",
+   "owner": "elden",
+   "episode": 0,
+   "title": "Overdue Books",
+   "background": "ruins",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Elden is surrounded by a tower of books taller than he is."
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "Weaver. Excellent timing. I require an assistant with functioning wings. Or hands. Hands will do."
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "I have borrowed these from the Aether Archive. Some of them are three hundred years overdue."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "elden",
+     "text": "",
+     "choices": [
+      {
+       "text": "Who would even notice?",
+       "reply": "The librarian is a ghost, Weaver. Ghosts notice everything."
+      },
+      {
+       "text": "I'll help carry them.",
+       "reply": "Splendid. Start from the top. No, the other top."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The book tower wobbles but holds. Elden looks quietly delighted."
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "You may borrow any of these, by the way. On my account. I'll take the blame."
+    }
+   ]
+  },
+  {
+   "id": "elden_ep2",
+   "owner": "elden",
+   "episode": 1,
+   "title": "Margin Notes",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "By lamplight Elden is writing tiny notes in the margins of a battered codex."
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "I annotate everything. It helps me remember how a page made me feel."
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "This one says, \"First healing that worked. I cried. Embarrassing.\""
+    },
+    {
+     "kind": "Choice",
+     "speaker": "elden",
+     "text": "",
+     "choices": [
+      {
+       "text": "That's not embarrassing.",
+       "reply": "...Hm. Perhaps not. I shall cross out \"embarrassing.\""
+      },
+      {
+       "text": "What will you write about today?",
+       "reply": "\"Weaver asked a kind question.\" It's a short note. It deserves a full page."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He turns the codex so you can see. Your name is already in the margin, twice."
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "Don't look so surprised. You make excellent reading."
+    }
+   ]
+  },
+  {
+   "id": "elden_ep3",
+   "owner": "elden",
+   "episode": 2,
+   "title": "The Living Page",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Elden leads you to a clearing where moss glows faintly under the dew."
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "I wanted to show you something that is not in any book."
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "The ley lines meet here. Everything I know about healing started in this grass."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "elden",
+     "text": "",
+     "choices": [
+      {
+       "text": "It's beautiful.",
+       "reply": "Isn't it? Most people walk right past. You stopped. I knew you would."
+      },
+      {
+       "text": "Why show me?",
+       "reply": "Because a sage who keeps every secret is only a library. I would rather be a friend."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He removes his spectacles and simply watches the light for a while."
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "Thank you for being here, Weaver. I mean it. Write that down somewhere."
+    }
+   ]
+  },
+  {
+   "id": "durgan_ep1",
+   "owner": "durgan",
+   "episode": 0,
+   "title": "Brenna",
+   "background": "camp",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Durgan is sharpening his enormous claymore by the campfire, humming off-key."
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "This is Brenna. Named after my grandmother. Both terrifying, both lovely."
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "She taught me two things: swing hard, and always feed your friends."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "durgan",
+     "text": "",
+     "choices": [
+      {
+       "text": "Your grandmother sounds great.",
+       "reply": "She was! She once wrestled a bear for a honey pot. The bear apologised."
+      },
+      {
+       "text": "Can I hold Brenna?",
+       "reply": "Ha! Try! ...Both hands. Both legs. Maybe a third leg. There you go!"
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He laughs so loud a nearby owl leaves in protest."
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "You're all right, Weaver. Grandmother would've fed you twice."
+    }
+   ]
+  },
+  {
+   "id": "durgan_ep2",
+   "owner": "durgan",
+   "episode": 1,
+   "title": "The Quiet Hour",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You find Durgan sitting alone, unusually still, staring at his scarred knuckles."
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "People think a berserker doesn't feel fear. We feel all of it. We just run toward it."
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "After a fight I need a moment to remember I'm not angry anymore."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "durgan",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'll sit with you.",
+       "reply": "...Yeah. That helps. Don't tell the others I like quiet."
+      },
+      {
+       "text": "You don't have to be strong all the time.",
+       "reply": "Ha... Grandmother used to say that. Strange hearing it again."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He leans his huge shoulder against yours. It's warm, like leaning on a hearth."
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "Thanks, Weaver. Now. Snacks. Rule number two."
+    }
+   ]
+  },
+  {
+   "id": "durgan_ep3",
+   "owner": "durgan",
+   "episode": 2,
+   "title": "Feast of the Ironhide",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Durgan has roasted an entire boar-sized pumpkin and invited everyone."
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "The Ironhide clan holds a feast for anyone who becomes family."
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "Didn't have a clan for a long while. Now I've got this lot. And you."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "durgan",
+     "text": "",
+     "choices": [
+      {
+       "text": "Thank you for including me.",
+       "reply": "Including you? It's FOR you, Weaver! Sit at the head! That's the rule!"
+      },
+      {
+       "text": "Do I have to give a speech?",
+       "reply": "Ha! A speech, a song, or arm-wrestle me. Choose!"
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The feast goes until the stars come out, loud and warm and full."
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "Family. Good word, that. Better with a full belly."
+    }
+   ]
+  },
+  {
+   "id": "caelum_ep1",
+   "owner": "caelum",
+   "episode": 0,
+   "title": "The Masquerade",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Lanterns, music, masks. Caelum appears at your elbow with two glasses."
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "A masquerade in a ruined ballroom. Delightfully dramatic, isn't it?"
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "Every guest here wants something. I am curious what you want, Weaver."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "caelum",
+     "text": "",
+     "choices": [
+      {
+       "text": "To dance.",
+       "reply": "Then you shall. Hand on my shoulder. Follow my lead. ...Well done."
+      },
+      {
+       "text": "To know what you want.",
+       "reply": "Ah. Clever. Tonight, I want nothing more than your company. Tomorrow, we shall see."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The music swells. For a moment the ruins feel like a palace."
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "You dance better than you think. Remember that."
+    }
+   ]
+  },
+  {
+   "id": "caelum_ep2",
+   "owner": "caelum",
+   "episode": 1,
+   "title": "Behind the Smile",
+   "background": "ruins",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Caelum is alone in the courtyard, practising a blade form with none of his usual flourish."
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "You caught me without an audience. How rude of you. And how rare."
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "The charm is armour, Weaver. It always has been."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "caelum",
+     "text": "",
+     "choices": [
+      {
+       "text": "You don't need armour with me.",
+       "reply": "...Careful. I may start believing that."
+      },
+      {
+       "text": "It's good armour, though.",
+       "reply": "Ha! Isn't it? Tailored to perfection. But it does get heavy."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He sheathes his sword and, for once, simply smiles. It looks different."
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "There. That one's real. Don't tell anyone."
+    }
+   ]
+  },
+  {
+   "id": "caelum_ep3",
+   "owner": "caelum",
+   "episode": 2,
+   "title": "Moonlit Waltz",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "On a balcony under a violet moon, Caelum offers his paw with a bow."
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "I have danced with nobles, spies, and one rather confused duke."
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "I have never asked anyone to dance a second time. Until now."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "caelum",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'd love to.",
+       "reply": "Then let the moon be jealous. One, two, three..."
+      },
+      {
+       "text": "Why me?",
+       "reply": "Because you see the man behind the bow. That is rarer than any jewel."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You waltz slowly as the moon rises, and he does not let go when the music ends."
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "Whatever comes, Weaver, this dance is ours."
+    }
+   ]
+  },
+  {
+   "id": "aurelian_ep1",
+   "owner": "aurelian",
+   "episode": 0,
+   "title": "The Sunken Throne",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Aurelian stands at the cliff edge, looking down at the sea where his city lies drowned."
+    },
+    {
+     "kind": "Say",
+     "speaker": "aurelian",
+     "text": "The Pearl Court is down there. Towers, gardens, all of it beneath the waves."
+    },
+    {
+     "kind": "Say",
+     "speaker": "aurelian",
+     "text": "I am a prince of a kingdom that no longer exists. Rather absurd, isn't it?"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "aurelian",
+     "text": "",
+     "choices": [
+      {
+       "text": "It exists in you.",
+       "reply": "...What a kind thing to say. Perhaps that is what a kingdom truly is."
+      },
+      {
+       "text": "Do you want to raise it again?",
+       "reply": "Some days. Other days I think I would rather build something new, with people I choose."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He takes off the crown and turns it in the sunlight."
+    },
+    {
+     "kind": "Say",
+     "speaker": "aurelian",
+     "text": "Thank you for listening, Weaver. A prince rarely gets to simply talk."
+    }
+   ]
+  },
+  {
+   "id": "aurelian_ep2",
+   "owner": "aurelian",
+   "episode": 1,
+   "title": "Tea for Two",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Aurelian has laid out a tea set on a rock, with great ceremony and a little sand."
+    },
+    {
+     "kind": "Say",
+     "speaker": "aurelian",
+     "text": "Royal custom demands tea at dawn. I have no servants, so I have learned to pour it myself."
+    },
+    {
+     "kind": "Say",
+     "speaker": "aurelian",
+     "text": "I may have used seawater. Please be honest."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "aurelian",
+     "text": "",
+     "choices": [
+      {
+       "text": "It's perfect.",
+       "reply": "You are a terrible liar and a wonderful friend. Thank you."
+      },
+      {
+       "text": "It's... very salty.",
+       "reply": "Ha! Thank you! Finally, someone at court who tells me the truth!"
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You drink terrible tea together and watch the waves come in."
+    },
+    {
+     "kind": "Say",
+     "speaker": "aurelian",
+     "text": "I would trade every palace for mornings like this."
+    }
+   ]
+  },
+  {
+   "id": "aurelian_ep3",
+   "owner": "aurelian",
+   "episode": 2,
+   "title": "A Shared Crown",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At sunset Aurelian holds out his crown to you."
+    },
+    {
+     "kind": "Say",
+     "speaker": "aurelian",
+     "text": "I have been thinking about what kind of king I would be."
+    },
+    {
+     "kind": "Say",
+     "speaker": "aurelian",
+     "text": "A crown is meant to be heavy. It should be carried by those who care, not those who want it."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "aurelian",
+     "text": "",
+     "choices": [
+      {
+       "text": "I can't take your crown.",
+       "reply": "Not take. Share. I would like to rule nothing at all, beside someone who makes me better."
+      },
+      {
+       "text": "You'll be a good king.",
+       "reply": "Only if you are there to remind me why. Will you?"
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He sets the crown gently between you both on the stone."
+    },
+    {
+     "kind": "Say",
+     "speaker": "aurelian",
+     "text": "Let it rest there for now. Halfway is a fine place to start."
+    }
+   ]
+  },
+  {
+   "id": "vesper_ep1",
+   "owner": "vesper",
+   "episode": 0,
+   "title": "Rooftops",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You find Vesper on the highest broken rooftop, watching the camp below."
+    },
+    {
+     "kind": "Say",
+     "speaker": "vesper",
+     "text": "You climbed all the way up here. Persistent."
+    },
+    {
+     "kind": "Say",
+     "speaker": "vesper",
+     "text": "I keep watch at night. Old instinct. Nobody asked me to."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "vesper",
+     "text": "",
+     "choices": [
+      {
+       "text": "Can I keep watch too?",
+       "reply": "...If you're quiet. And if you don't fall. I won't catch you. ...I would. Don't test it."
+      },
+      {
+       "text": "You should sleep sometime.",
+       "reply": "Sleep is for people who aren't being hunted. I'm working on being one of them."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The two of you sit in silence. It's comfortable."
+    },
+    {
+     "kind": "Say",
+     "speaker": "vesper",
+     "text": "You're easy to be quiet with. That's rare. Don't get used to the compliment."
+    }
+   ]
+  },
+  {
+   "id": "vesper_ep2",
+   "owner": "vesper",
+   "episode": 1,
+   "title": "The Scar",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Vesper is cleaning his daggers. His scar catches the dying light."
+    },
+    {
+     "kind": "Say",
+     "speaker": "vesper",
+     "text": "You've been looking at it. Everyone does."
+    },
+    {
+     "kind": "Say",
+     "speaker": "vesper",
+     "text": "I got it the night I left the Eclipse Guild. They don't like people leaving."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "vesper",
+     "text": "",
+     "choices": [
+      {
+       "text": "Was it worth it?",
+       "reply": "Every drop. I'd rather be scarred and free than whole and owned."
+      },
+      {
+       "text": "Are they still after you?",
+       "reply": "Probably. Let them come. I've got something worth defending now."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He slides one dagger across to you, handle first."
+    },
+    {
+     "kind": "Say",
+     "speaker": "vesper",
+     "text": "Keep it. If anyone from the guild comes, you'll want it. And so you know I trust you."
+    }
+   ]
+  },
+  {
+   "id": "vesper_ep3",
+   "owner": "vesper",
+   "episode": 2,
+   "title": "After the Eclipse",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "For the first time, you find Vesper standing in full sunlight, squinting."
+    },
+    {
+     "kind": "Say",
+     "speaker": "vesper",
+     "text": "Don't laugh. I'm trying something."
+    },
+    {
+     "kind": "Say",
+     "speaker": "vesper",
+     "text": "You said I should stop hiding. I'm... seeing how the light feels."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "vesper",
+     "text": "",
+     "choices": [
+      {
+       "text": "How does it feel?",
+       "reply": "Bright. Warm. Annoying. ...Not bad."
+      },
+      {
+       "text": "I'm proud of you.",
+       "reply": "Tch. Don't say things like that. ...Say it again later."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He steps closer, letting his shadow fall over you both."
+    },
+    {
+     "kind": "Say",
+     "speaker": "vesper",
+     "text": "I don't need the dark anymore, Weaver. I've got you to stand next to."
+    }
+   ]
+  },
+  {
+   "id": "kael_ep1",
+   "owner": "kael",
+   "episode": 0,
+   "title": "One Cut",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kael stands motionless before a falling leaf, katana sheathed."
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "...Watch."
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A flash. The leaf drifts down in two perfect halves."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "kael",
+     "text": "",
+     "choices": [
+      {
+       "text": "That was incredible.",
+       "reply": "It was adequate. ...Thank you."
+      },
+      {
+       "text": "Teach me.",
+       "reply": "A thousand mornings. Then maybe."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He hands you a practice blade without another word."
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Tomorrow. Dawn. Don't be late."
+    }
+   ]
+  },
+  {
+   "id": "kael_ep2",
+   "owner": "kael",
+   "episode": 1,
+   "title": "Ash Petals",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kael is sitting beneath a tree with red leaves, eyes closed."
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "My master planted trees like this. When he died, I burned his house as he asked."
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "The ash looked like petals. I named my strongest technique after it."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "kael",
+     "text": "",
+     "choices": [
+      {
+       "text": "He'd be proud of you.",
+       "reply": "...I hope so. I don't know how to ask him."
+      },
+      {
+       "text": "Do you miss him?",
+       "reply": "Every cut I make is a letter to him. Most of them are short."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A red leaf lands on his shoulder. He doesn't brush it off."
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "You're easy to talk to. I don't know why."
+    }
+   ]
+  },
+  {
+   "id": "kael_ep3",
+   "owner": "kael",
+   "episode": 2,
+   "title": "More Than One Word",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kael finds you at the fire and sits closer than usual."
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "I'm bad with words. You know that."
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "So I'll say it plainly. I'm glad I fight beside you."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "kael",
+     "text": "",
+     "choices": [
+      {
+       "text": "Me too, Kael.",
+       "reply": "...Good. That's settled, then."
+      },
+      {
+       "text": "That was a lot of words for you.",
+       "reply": "Don't get used to it. ...Maybe a little."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He offers you half his rice ball, then looks firmly away."
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Eat. You fought well today."
+    }
+   ]
+  },
+  {
+   "id": "brannoc_ep1",
+   "owner": "brannoc",
+   "episode": 0,
+   "title": "Honey Bread",
+   "background": "camp",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A warm smell drifts through camp. Brannoc is pulling bread from a stone oven he built himself."
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "Weaver! Perfect timing. First slice always goes to someone who looks tired."
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "My mother said a siege is easier on a full stomach."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "brannoc",
+     "text": "",
+     "choices": [
+      {
+       "text": "This is amazing.",
+       "reply": "Ha! Mother's recipe. Honey from the mountain hives, flour from the valley."
+      },
+      {
+       "text": "You built an oven? Here?",
+       "reply": "Can't bake on a battlefield without an oven. That'd be silly."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He wraps the rest of the loaf in a cloth and presses it into your arms."
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "For the road. Share it with someone who needs it."
+    }
+   ]
+  },
+  {
+   "id": "brannoc_ep2",
+   "owner": "brannoc",
+   "episode": 1,
+   "title": "The Mountain Pass",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Brannoc stands at the top of a windy pass, looking toward distant peaks."
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "That's home, back there. The Stoneholt range."
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "I left to protect it from far away. Silly, maybe. But a shield works best in front."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "brannoc",
+     "text": "",
+     "choices": [
+      {
+       "text": "That isn't silly at all.",
+       "reply": "Heh. You're kind. Mother would like you."
+      },
+      {
+       "text": "Will you go back someday?",
+       "reply": "When the fighting's done. I'd like to show you the hives in spring."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A cold wind blows. He shifts so you're standing in his windbreak."
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "There. Better? Mountains are cold. Bears aren't."
+    }
+   ]
+  },
+  {
+   "id": "brannoc_ep3",
+   "owner": "brannoc",
+   "episode": 2,
+   "title": "Mountain's Embrace",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "After a hard battle, Brannoc sits down heavily beside you."
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "You got hit today. I saw it. I should've been faster."
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "I don't like seeing you hurt, Weaver."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "brannoc",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'm okay. You protected me.",
+       "reply": "...Yeah. I did, didn't I. I'll keep doing it."
+      },
+      {
+       "text": "We protect each other.",
+       "reply": "Ha. That's a better rule than mine. I'll learn it."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He wraps one huge arm around your shoulders, careful and warm."
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "Big shield. Bigger hugs. I told you."
+    }
+   ]
+  },
+  {
+   "id": "rowan_ep1",
+   "owner": "rowan",
+   "episode": 0,
+   "title": "Talking to Flowers",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Rowan is kneeling in a patch of wildflowers, whispering to them."
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Oh! Weaver! Don't mind me, I'm just asking how they slept."
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "The bluebells are grumpy. It rained too much. The daisies don't mind at all."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "rowan",
+     "text": "",
+     "choices": [
+      {
+       "text": "What do they say about me?",
+       "reply": "They say you're nice! And you have dirt on your nose. Hold still."
+      },
+      {
+       "text": "Can I talk to them too?",
+       "reply": "Of course! Just be gentle. And compliment the bluebells, they need it."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You both sit in the flowers until the dew dries."
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Thank you for not laughing. Most people laugh."
+    }
+   ]
+  },
+  {
+   "id": "rowan_ep2",
+   "owner": "rowan",
+   "episode": 1,
+   "title": "Glade Song",
+   "background": "ruins",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Rowan is humming as he wraps a bandage around an injured bird's wing."
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "I learned healing from the glade. Everything there wanted to get better."
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Sometimes I worry I can't help everyone, though."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "rowan",
+     "text": "",
+     "choices": [
+      {
+       "text": "You help more than you know.",
+       "reply": "Really? ...That makes my ears feel warm."
+      },
+      {
+       "text": "No one can help everyone.",
+       "reply": "I know. But I can help the one in front of me. That's enough, isn't it?"
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The bird hops, flutters, and takes off into the sky. Rowan claps."
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "See? One at a time. That's the trick."
+    }
+   ]
+  },
+  {
+   "id": "rowan_ep3",
+   "owner": "rowan",
+   "episode": 2,
+   "title": "The First Spring",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Rowan leads you to a hill where a single sapling grows from old ashes."
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "This was a burned glade. I planted this tree here last year."
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "It's small, but it's going to be huge someday. Like us!"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "rowan",
+     "text": "",
+     "choices": [
+      {
+       "text": "It's going to be beautiful.",
+       "reply": "It is! You have to come back with me every spring to see it grow. Promise?"
+      },
+      {
+       "text": "Why show it to me?",
+       "reply": "Because you help things grow too. Me, mostly."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He ties a little ribbon around the sapling."
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "That one's for you. So the tree remembers who to wait for."
+    }
+   ]
+  },
+  {
+   "id": "marrek_ep1",
+   "owner": "marrek",
+   "episode": 0,
+   "title": "Genuine Pearls",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Marrek pops out of the water near the dock, holding up a glittering pearl."
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Weaver! Have I got a deal for you. Genuine sea pearl. Ten gold."
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Five gold. For you, three. Free if you don't ask where I got it."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "marrek",
+     "text": "",
+     "choices": [
+      {
+       "text": "Where did you get it?",
+       "reply": "...Ten gold, then. Kidding! A clam owed me a favour."
+      },
+      {
+       "text": "I'll take it for free.",
+       "reply": "Smart! Here. Don't tell the harbourmaster. Or the clam."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He flops onto the dock, grinning, and shakes water all over you."
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Oops. Consider that a bonus."
+    }
+   ]
+  },
+  {
+   "id": "marrek_ep2",
+   "owner": "marrek",
+   "episode": 1,
+   "title": "The Smuggler's Code",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Marrek is counting crates by moonlight, unusually serious."
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "People think smugglers have no rules. We have plenty."
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Never smuggle people. Never sell medicine for profit. Always share the catch."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "marrek",
+     "text": "",
+     "choices": [
+      {
+       "text": "That's a good code.",
+       "reply": "Got it from my old captain. She was the best. Bit of a pirate. Mostly a saint."
+      },
+      {
+       "text": "So what's in the crates?",
+       "reply": "Blankets and food. For the village the raiders hit. Don't make it a big deal."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He tosses you a crate lid with a wink."
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Help me deliver these and I'll owe you one. I always pay my debts."
+    }
+   ]
+  },
+  {
+   "id": "marrek_ep3",
+   "owner": "marrek",
+   "episode": 2,
+   "title": "Maelstrom",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Marrek is floating on his back in a calm cove, staring at the clouds."
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Y'know, I've sailed everywhere. Every port, every island."
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Never found a place I wanted to stay. Until I joined this lot."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "marrek",
+     "text": "",
+     "choices": [
+      {
+       "text": "Stay, then.",
+       "reply": "...Easy as that, huh? Yeah. Maybe I will."
+      },
+      {
+       "text": "What changed?",
+       "reply": "Dunno. Someone started looking out for me. Weird feeling. Nice, though."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He swims over and drops a real, perfect pearl into your hand."
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "This one's not for sale. Never was."
+    }
+   ]
+  },
+  {
+   "id": "lucien_ep1",
+   "owner": "lucien",
+   "episode": 0,
+   "title": "The White Rose",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Sir Lucien kneels formally as you approach. You did not ask him to."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "Good morning, Weaver. I have composed a short poem of greeting."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "It is forty verses. I shall begin."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "lucien",
+     "text": "",
+     "choices": [
+      {
+       "text": "Please, go ahead.",
+       "reply": "How gracious! Verse the first: \"O Weaver, bright as...\" ...Hm. Perhaps a shorter version."
+      },
+      {
+       "text": "Maybe just the first verse?",
+       "reply": "A wise edit. The White Rose values brevity. Occasionally."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He stands and pins a white rose to your coat."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "There. A knight's token. You are now under my protection, officially."
+    }
+   ]
+  },
+  {
+   "id": "lucien_ep2",
+   "owner": "lucien",
+   "episode": 1,
+   "title": "The Joust",
+   "background": "ruins",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Lucien is practising charges with his lance against a hay dummy."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "In my homeland, knights joust on horseback."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "As I am the horse, it has always been somewhat complicated."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "lucien",
+     "text": "",
+     "choices": [
+      {
+       "text": "You're both knight and horse. That's impressive.",
+       "reply": "Ha! I have never thought of it that way. Twice the knight!"
+      },
+      {
+       "text": "Want me to ride?",
+       "reply": "...That would be most improper. ...Perhaps one lap."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "After a single, very dignified lap, he bows deeply."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "You have a natural seat, Weaver. Do not tell the other knights."
+    }
+   ]
+  },
+  {
+   "id": "lucien_ep3",
+   "owner": "lucien",
+   "episode": 2,
+   "title": "A Knight's Vow",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At dusk Lucien removes his circlet and kneels again, serious this time."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "I was knighted to serve a kingdom. That kingdom no longer needs me."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "I would choose a new liege. One I believe in."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "lucien",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'd be honoured.",
+       "reply": "Then I swear it. My lance, my shield, my honour. Yours."
+      },
+      {
+       "text": "You don't have to serve anyone.",
+       "reply": "I know. That is why I choose to. Freely given loyalty is the only kind worth having."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He rises and offers his arm with a smile."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "Come, Weaver. A knight escorts his liege to supper. It is tradition."
+    }
+   ]
+  },
+  {
+   "id": "noct_ep1",
+   "owner": "noct",
+   "episode": 0,
+   "title": "The Midnight Choir",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A violin plays somewhere in the ruins, low and beautiful. You follow it to Noct."
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "You found the music. Most people run from it."
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "I play for the dead. They're a very appreciative audience."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "noct",
+     "text": "",
+     "choices": [
+      {
+       "text": "It's beautiful.",
+       "reply": "...Thank you. No one has said that before. Usually they scream."
+      },
+      {
+       "text": "Can you play something happy?",
+       "reply": "Happy. Hm. I know one happy song. It's about a funeral, but a cheerful one."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He plays. It is, oddly, quite cheerful."
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "You should come back. The dead like you. So do I, a little."
+    }
+   ]
+  },
+  {
+   "id": "noct_ep2",
+   "owner": "noct",
+   "episode": 1,
+   "title": "Bone and String",
+   "background": "ruins",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Noct is restringing his violin with careful, clawed fingers."
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "You want to know about the violin. Everyone does."
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "It was made from the bones of a whale that sang until it died. I didn't kill it. I just listened."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "noct",
+     "text": "",
+     "choices": [
+      {
+       "text": "That's sad and lovely.",
+       "reply": "That's most things, Weaver. You're learning."
+      },
+      {
+       "text": "Does it still sing?",
+       "reply": "Every time I play. I just help it remember the notes."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He plucks a single string. It hums for a long time."
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "I'll teach you to listen. Not to play. Listening is harder."
+    }
+   ]
+  },
+  {
+   "id": "noct_ep3",
+   "owner": "noct",
+   "episode": 2,
+   "title": "Requiem for No One",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Noct plays a new song, slow and warm, unlike his usual dirges."
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "I've written requiems for everyone I've met. It helps me let them go."
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "I tried to write one for you. I couldn't finish it."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "noct",
+     "text": "",
+     "choices": [
+      {
+       "text": "Why not?",
+       "reply": "Because I don't want to let you go. So I wrote this instead. It's a song for staying."
+      },
+      {
+       "text": "Good. I'm not going anywhere.",
+       "reply": "...Then I'll keep playing it. Every night, if you like."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The last note fades into the dusk."
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "That's the first song I've ever written for the living. Don't tell the dead."
+    }
+   ]
+  },
+  {
+   "id": "ishan_ep1",
+   "owner": "ishan",
+   "episode": 0,
+   "title": "Charting Stars",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Ishan lies on a hill, an astrolabe balanced on his chest."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ishan",
+     "text": "Weaver, come here. Lie down. You can't read stars standing up, it's rude."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ishan",
+     "text": "That bright one is Polaris. I navigate everything by it."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "ishan",
+     "text": "",
+     "choices": [
+      {
+       "text": "Which star is mine?",
+       "reply": "Hm. That small, stubborn one. It never moves, no matter the season. Fitting."
+      },
+      {
+       "text": "Have you ever been lost?",
+       "reply": "Constantly. That's how I found most of the good places."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You stay until the dew settles, naming constellations he makes up on the spot."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ishan",
+     "text": "That one's the Weaver. I just decided. It's official now."
+    }
+   ]
+  },
+  {
+   "id": "ishan_ep2",
+   "owner": "ishan",
+   "episode": 1,
+   "title": "The Unscheduled Route",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Ishan is frowning at a map that is very clearly upside down."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ishan",
+     "text": "We are exactly where I intended. Mostly. Within reason."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ishan",
+     "text": "The wind took us east. The stars say north. My stomach says lunch."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "ishan",
+     "text": "",
+     "choices": [
+      {
+       "text": "Let's follow your stomach.",
+       "reply": "A bold navigational choice. I respect it."
+      },
+      {
+       "text": "Your map is upside down.",
+       "reply": "...I knew that. I was testing you. You passed."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The detour leads to a hidden waterfall nobody has mapped. He beams."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ishan",
+     "text": "See? Unscheduled routes. Best kind."
+    }
+   ]
+  },
+  {
+   "id": "ishan_ep3",
+   "owner": "ishan",
+   "episode": 2,
+   "title": "Polaris Alignment",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Before dawn, Ishan shows you a chart covered in tiny ink stars."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ishan",
+     "text": "I've mapped every place we've travelled together."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ishan",
+     "text": "I put a star where each good memory happened. There are quite a lot."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "ishan",
+     "text": "",
+     "choices": [
+      {
+       "text": "That's a beautiful map.",
+       "reply": "It's the only one I've ever drawn that I know is correct."
+      },
+      {
+       "text": "Where does it lead?",
+       "reply": "Wherever we go next. I'm leaving room. A lot of room."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He rolls the map and presses it into your hands."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ishan",
+     "text": "Keep it. Navigators shouldn't hold their most precious maps. We lose them."
+    }
+   ]
+  },
+  {
+   "id": "griff_ep1",
+   "owner": "griff",
+   "episode": 0,
+   "title": "Paid in Coin",
+   "background": "camp",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Griff is counting coins very loudly by the fire."
+    },
+    {
+     "kind": "Say",
+     "speaker": "griff",
+     "text": "Heh! Payday! Twelve gold, three silver, one button. Who paid me in a button?"
+    },
+    {
+     "kind": "Say",
+     "speaker": "griff",
+     "text": "Mercenary life, Weaver. You get what you get. Usually buttons."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "griff",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'll pay you properly.",
+       "reply": "Ooh, a generous boss! Rare as dragon teeth. I'll take it."
+      },
+      {
+       "text": "Why be a mercenary?",
+       "reply": "Nobody else would hire a laughing hyena. So I hired myself!"
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He flips you the button with a grin."
+    },
+    {
+     "kind": "Say",
+     "speaker": "griff",
+     "text": "Here. Your first payment for putting up with me."
+    }
+   ]
+  },
+  {
+   "id": "griff_ep2",
+   "owner": "griff",
+   "episode": 1,
+   "title": "Why He Laughs",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "For once, Griff isn't laughing. He's watching the sunset, quiet."
+    },
+    {
+     "kind": "Say",
+     "speaker": "griff",
+     "text": "People think I laugh because I'm crazy. Heh. Maybe a little."
+    },
+    {
+     "kind": "Say",
+     "speaker": "griff",
+     "text": "My pack laughed when they were scared. Taught me it's better than crying."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "griff",
+     "text": "",
+     "choices": [
+      {
+       "text": "You can be scared with me.",
+       "reply": "...Heh. Funny thing to hear. Nice, though. Real nice."
+      },
+      {
+       "text": "Your laugh helps everyone.",
+       "reply": "Yeah? Then I'll keep doing it. Loud as I can."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He laughs softly, then louder, until you're laughing too."
+    },
+    {
+     "kind": "Say",
+     "speaker": "griff",
+     "text": "See? Works every time. Even on me."
+    }
+   ]
+  },
+  {
+   "id": "griff_ep3",
+   "owner": "griff",
+   "episode": 2,
+   "title": "Loyalty's Free",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Griff finds you alone after a battle and plops down beside you."
+    },
+    {
+     "kind": "Say",
+     "speaker": "griff",
+     "text": "So. Got an offer from another captain today. Triple pay."
+    },
+    {
+     "kind": "Say",
+     "speaker": "griff",
+     "text": "Told him no. Then laughed at him. He did not like that."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "griff",
+     "text": "",
+     "choices": [
+      {
+       "text": "Why turn it down?",
+       "reply": "Loyalty's free, remember? And I already gave mine to you. No refunds."
+      },
+      {
+       "text": "Triple is a lot of gold.",
+       "reply": "Gold's nice. Family's nicer. Even family that pays in buttons."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He bumps his shoulder against yours, grinning wide."
+    },
+    {
+     "kind": "Say",
+     "speaker": "griff",
+     "text": "You're stuck with me, Weaver. Heh-heh. Forever."
+    }
+   ]
+  },
+  {
+   "id": "pip_ep1",
+   "owner": "pip",
+   "episode": 0,
+   "title": "Squire to Nobody",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Pip is polishing a breastplate that is much too big for him."
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Every knight needs a squire. And every squire needs a knight."
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "I haven't found my knight yet. So I'm practising until I do!"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "pip",
+     "text": "",
+     "choices": [
+      {
+       "text": "I could use a squire.",
+       "reply": "REALLY?! I mean. Ahem. I accept this honour with great dignity! Yay!"
+      },
+      {
+       "text": "You'll find your knight.",
+       "reply": "I know! And I'll be so ready when I do."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He salutes so hard his helmet slips over his eyes."
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Still ready! Just a bit dark in here!"
+    }
+   ]
+  },
+  {
+   "id": "pip_ep2",
+   "owner": "pip",
+   "episode": 1,
+   "title": "Brave Hop",
+   "background": "ruins",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Pip is staring up at a tall wall, ears flat."
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Sir Lucien jumped this in one go. I have to jump it too."
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "What if I can't? What if I'm too small?"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "pip",
+     "text": "",
+     "choices": [
+      {
+       "text": "Try with me. Together.",
+       "reply": "Together? Okay! One, two, three, HOP!"
+      },
+      {
+       "text": "Small doesn't mean weak.",
+       "reply": "...Right! Small means fast! And bouncy! Here I go!"
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He makes it, barely, and tumbles over the top with a squeak."
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "I DID IT! Did you see?! I'm basically a knight now!"
+    }
+   ]
+  },
+  {
+   "id": "pip_ep3",
+   "owner": "pip",
+   "episode": 2,
+   "title": "Clover Charge",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Pip presents you with a four-leaf clover, very solemnly."
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "I looked all day for this. It's lucky. The luckiest."
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "I want you to have it. Because you believed I could be brave."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "pip",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'll keep it forever.",
+       "reply": "Forever is a really long time! ...Good. That's good."
+      },
+      {
+       "text": "You keep it. You need luck too.",
+       "reply": "Nuh-uh! A squire gives gifts to his knight. That's the rule. I just made it."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You tuck the clover into your coat. Pip glows with pride."
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Squire Pip, reporting for duty. Forever and ever!"
+    }
+   ]
+  },
+  {
+   "id": "toma_ep1",
+   "owner": "toma",
+   "episode": 0,
+   "title": "Lantern Keeper",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Toma is lighting paper lanterns along the path back to camp."
+    },
+    {
+     "kind": "Say",
+     "speaker": "toma",
+     "text": "Someone always gets lost at night. So I make sure there's light."
+    },
+    {
+     "kind": "Say",
+     "speaker": "toma",
+     "text": "This one's yours, Weaver. It's got your name on it. Well, a drawing of you."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "toma",
+     "text": "",
+     "choices": [
+      {
+       "text": "That's me? It's cute.",
+       "reply": "I gave you a nice smile! You smile like that when you're not worried."
+      },
+      {
+       "text": "You do this every night?",
+       "reply": "Every night. It's my job. Nobody gave it to me. I just took it."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The path glows warm and gold all the way home."
+    },
+    {
+     "kind": "Say",
+     "speaker": "toma",
+     "text": "Now you'll never get lost. That's a lantern promise."
+    }
+   ]
+  },
+  {
+   "id": "toma_ep2",
+   "owner": "toma",
+   "episode": 1,
+   "title": "Too Much Tea",
+   "background": "camp",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Toma is surrounded by teapots. So many teapots."
+    },
+    {
+     "kind": "Say",
+     "speaker": "toma",
+     "text": "I wanted to make tea for everyone. I may have miscounted everyone."
+    },
+    {
+     "kind": "Say",
+     "speaker": "toma",
+     "text": "There are fourteen pots. There are seven of us. Help."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "toma",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'll drink two pots.",
+       "reply": "My hero! Here, this one's honey. That one's... I don't remember. Brave choice."
+      },
+      {
+       "text": "Let's invite the village.",
+       "reply": "Oh! That's brilliant! More people, more tea, fewer pots!"
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "By evening the camp is full of neighbours and empty teapots."
+    },
+    {
+     "kind": "Say",
+     "speaker": "toma",
+     "text": "See? Little lights add up. So does tea."
+    }
+   ]
+  },
+  {
+   "id": "toma_ep3",
+   "owner": "toma",
+   "episode": 2,
+   "title": "Festival of Lights",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Toma has set a hundred lanterns floating on the lake."
+    },
+    {
+     "kind": "Say",
+     "speaker": "toma",
+     "text": "Every year my village sent lanterns out for people we missed."
+    },
+    {
+     "kind": "Say",
+     "speaker": "toma",
+     "text": "This year I made one for someone I'd miss. But you're right here. So I'm keeping it."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "toma",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'm not going anywhere.",
+       "reply": "Good! Then this lantern stays home with us."
+      },
+      {
+       "text": "Send one with me, then.",
+       "reply": "Hmm... no. It's a staying lantern. Those are the best kind."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He hands you the lantern, glowing softly in the dusk."
+    },
+    {
+     "kind": "Say",
+     "speaker": "toma",
+     "text": "Keep it lit. I'll always find you."
+    }
+   ]
+  },
+  {
+   "id": "bram_ep1",
+   "owner": "bram",
+   "episode": 0,
+   "title": "The Pit",
+   "background": "ruins",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Bram is wrapping his fists, cracking his neck with a grin."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "In the Pit, I fought for a crowd. Here, I fight for something better."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Still miss the roar, though. Wanna spar? I'll go easy."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bram",
+     "text": "",
+     "choices": [
+      {
+       "text": "Don't go easy.",
+       "reply": "HA! I like you! Fine. I'll go medium."
+      },
+      {
+       "text": "Please go very easy.",
+       "reply": "Feather-light. I promise. ...Mostly."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You end up flat on your back, laughing. He offers a hand up."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Not bad! You got back up. That's the whole secret."
+    }
+   ]
+  },
+  {
+   "id": "bram_ep2",
+   "owner": "bram",
+   "episode": 1,
+   "title": "Champion's Belt",
+   "background": "camp",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Bram is turning a battered champion's belt over in his hands."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Won this my first summer. Lost it to nobody. Retired with it."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Thing is... the Pit felt lonely, even with a crowd."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bram",
+     "text": "",
+     "choices": [
+      {
+       "text": "You're not alone now.",
+       "reply": "Yeah. I noticed. Feels good. Better than winning."
+      },
+      {
+       "text": "Why did you retire?",
+       "reply": "Got tired of fighting for gold. Wanted to fight for someone."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He loops the belt around your waist, way too big."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "There. Honorary champion. Wear it with pride. Or don't, it's heavy."
+    }
+   ]
+  },
+  {
+   "id": "bram_ep3",
+   "owner": "bram",
+   "episode": 2,
+   "title": "Stampede",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Bram sits beside you, uncharacteristically quiet."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Did good today. You were right there with me. Every hit."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Never had a corner partner before. Someone watching my back."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bram",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'll always be in your corner.",
+       "reply": "...Ha. Don't make a bull cry, Weaver. It's undignified."
+      },
+      {
+       "text": "You watch mine too.",
+       "reply": "Every round. Every fight. That's a promise."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He bumps his fist against yours."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Partners. Undefeated. Forever."
+    }
+   ]
+  },
+  {
+   "id": "hector_ep1",
+   "owner": "hector",
+   "episode": 0,
+   "title": "Name and Reason",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Hector blocks the gate with his halberd, stern, as you return late."
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Halt. Name and reason for entry."
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "...You know I know your name. But the rule applies to everyone."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "hector",
+     "text": "",
+     "choices": [
+      {
+       "text": "Weaver. Coming home.",
+       "reply": "...Good answer. The best one, actually. Enter."
+      },
+      {
+       "text": "Weaver. Here to see you.",
+       "reply": "That is... not a standard reason. I'll allow it."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "As you pass, he quietly hands you a warm cloak."
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "It's cold tonight. Wear that. That's an order. Unofficially."
+    }
+   ]
+  },
+  {
+   "id": "hector_ep2",
+   "owner": "hector",
+   "episode": 1,
+   "title": "The Quiet Watch",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You find Hector at his post at dawn, eyes heavy but alert."
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Nothing happened tonight. That's a good night."
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "People don't thank guards for nothing happening. That's fine. It's the job."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "hector",
+     "text": "",
+     "choices": [
+      {
+       "text": "Thank you, Hector.",
+       "reply": "...You're the first to say that. I'll remember it."
+      },
+      {
+       "text": "I'll take the next watch.",
+       "reply": "Absolutely not. ...Unless you bring breakfast."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He finally lets himself smile, just slightly."
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "The gate held. Because you came back to it."
+    }
+   ]
+  },
+  {
+   "id": "hector_ep3",
+   "owner": "hector",
+   "episode": 2,
+   "title": "Warden's Bastion",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Hector shows you a key on a chain around his neck."
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "This opens the old gate. The only key. I've guarded it for ten years."
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I want you to hold the second copy. I had it made yesterday."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "hector",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'll keep it safe.",
+       "reply": "I know you will. That's why it's yours."
+      },
+      {
+       "text": "Why trust me with it?",
+       "reply": "Because a gate is only as good as who it lets in. And I want you in."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He fastens the chain around your neck carefully."
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Now you can always come home. No questions asked."
+    }
+   ]
+  },
+  {
+   "id": "reyn_ep1",
+   "owner": "reyn",
+   "episode": 0,
+   "title": "Tracks",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Reyn crouches by a riverbank, studying faint marks in the mud."
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Deer, two hours ago. Fox, one hour. And you, just now. Loudly."
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Want to learn? Most people don't have the patience."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "reyn",
+     "text": "",
+     "choices": [
+      {
+       "text": "Teach me.",
+       "reply": "Kneel. Look, don't touch. The ground tells the story."
+      },
+      {
+       "text": "How did you hear me?",
+       "reply": "You step heel first. Like a city person. We'll fix it."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "By noon you can tell a rabbit's track from a squirrel's. He nods once."
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Not bad. You'd survive a week in the desert. Maybe two."
+    }
+   ]
+  },
+  {
+   "id": "reyn_ep2",
+   "owner": "reyn",
+   "episode": 1,
+   "title": "The Dust Sea",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Reyn looks toward a distant golden haze on the horizon."
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "That's the Dust Sea. Where I grew up. Nothing but sand and stars."
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Left because it was too quiet. Now I miss the quiet."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "reyn",
+     "text": "",
+     "choices": [
+      {
+       "text": "We could visit someday.",
+       "reply": "...I'd like that. I'll show you where the stars touch the dunes."
+      },
+      {
+       "text": "Is it quiet here?",
+       "reply": "No. But it's the good kind of noise. Friends make noise."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He shares his canteen without asking."
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Desert rule. Always share water. Always."
+    }
+   ]
+  },
+  {
+   "id": "reyn_ep3",
+   "owner": "reyn",
+   "episode": 2,
+   "title": "Arrow Rain",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Reyn is fletching arrows by the fire, fast and precise."
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Every arrow I make, I make for a reason. Hunting. Protecting. Surviving."
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "This one's different. I made it for you."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "reyn",
+     "text": "",
+     "choices": [
+      {
+       "text": "What's it for?",
+       "reply": "Nothing. That's the point. It's just a gift. Something I made because I wanted to."
+      },
+      {
+       "text": "It's beautiful.",
+       "reply": "Took me three tries. Don't tell anyone."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The fletching is made of red feathers, carefully trimmed."
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Scouts don't usually stay. I think I'm staying."
+    }
+   ]
+  },
+  {
+   "id": "finn_ep1",
+   "owner": "finn",
+   "episode": 0,
+   "title": "All Teeth",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Finn grins at you from the shallows, all teeth."
+    },
+    {
+     "kind": "Say",
+     "speaker": "finn",
+     "text": "Weaver! Come swim! Water's perfect! Mostly sharks, but they're friendly!"
+    },
+    {
+     "kind": "Say",
+     "speaker": "finn",
+     "text": "I'm a shark, by the way. In case you couldn't tell."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "finn",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'll swim with you.",
+       "reply": "Ha! Brave! I like brave! Don't splash too much, it attracts my cousins."
+      },
+      {
+       "text": "I'll stay on land, thanks.",
+       "reply": "Boring! ...Fine. I'll come to you. Land's still weird, though."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He flops onto the sand beside you, dripping."
+    },
+    {
+     "kind": "Say",
+     "speaker": "finn",
+     "text": "You're okay, for a land creature. Really okay."
+    }
+   ]
+  },
+  {
+   "id": "finn_ep2",
+   "owner": "finn",
+   "episode": 1,
+   "title": "The Reef Crew",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Finn is quiet for once, staring at the dark sea."
+    },
+    {
+     "kind": "Say",
+     "speaker": "finn",
+     "text": "My crew's still out there. The Reef Raiders. I left 'em."
+    },
+    {
+     "kind": "Say",
+     "speaker": "finn",
+     "text": "Got tired of raiding just to raid. Wanted to bite something that mattered."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "finn",
+     "text": "",
+     "choices": [
+      {
+       "text": "You found something that matters.",
+       "reply": "...Yeah. Yeah, I did. Funny how that works."
+      },
+      {
+       "text": "Do you miss them?",
+       "reply": "Sometimes. But a shark's gotta keep moving forward. Can't swim backwards."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He picks up a shell and hands it to you."
+    },
+    {
+     "kind": "Say",
+     "speaker": "finn",
+     "text": "Reef token. Means you're crew now. My crew."
+    }
+   ]
+  },
+  {
+   "id": "finn_ep3",
+   "owner": "finn",
+   "episode": 2,
+   "title": "Riptide",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Finn sits on the dock, feet in the water, unusually calm."
+    },
+    {
+     "kind": "Say",
+     "speaker": "finn",
+     "text": "Know what's weird? I don't get twitchy on land anymore."
+    },
+    {
+     "kind": "Say",
+     "speaker": "finn",
+     "text": "I think it's 'cause I've got somewhere to come back to."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "finn",
+     "text": "",
+     "choices": [
+      {
+       "text": "You always do.",
+       "reply": "...Yeah. Don't make it sound so nice, I'll get soft."
+      },
+      {
+       "text": "You're still all teeth.",
+       "reply": "HA! You bet I am. Soft teeth, though. For you."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He bumps your shoulder with a grin."
+    },
+    {
+     "kind": "Say",
+     "speaker": "finn",
+     "text": "Crew forever. Shark's honour."
+    }
+   ]
+  },
+  {
+   "id": "jasper_ep1",
+   "owner": "jasper",
+   "episode": 0,
+   "title": "Special Delivery",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Jasper drops from a tree, holding out a letter with a flourish."
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "Delivery for one Weaver! Signed, sealed, slightly read."
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "Okay, fully read. It's from a fan! Very flattering."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "jasper",
+     "text": "",
+     "choices": [
+      {
+       "text": "Who's it from?",
+       "reply": "No name. Lovely handwriting though. ...Definitely not mine. Why would it be mine."
+      },
+      {
+       "text": "You read my mail?",
+       "reply": "Verified it! For safety! There could have been a curse!"
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The letter just says \"thanks for being nice to the courier.\""
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "...So, anyway. I have other deliveries. Bye!"
+    }
+   ]
+  },
+  {
+   "id": "jasper_ep2",
+   "owner": "jasper",
+   "episode": 1,
+   "title": "Behind the Mask",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You catch Jasper without his mask, washing his face in a stream."
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "Ack! No looking! It's very unprofessional!"
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "...Fine. It's just a face. The mask's actually fur, you know."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "jasper",
+     "text": "",
+     "choices": [
+      {
+       "text": "It's a nice face.",
+       "reply": "It's a raccoon face. We all look the same. But... thanks."
+      },
+      {
+       "text": "Why act so secretive?",
+       "reply": "Couriers who stand out get robbed. Couriers who blend in get forgotten. I picked forgotten."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He shakes off the water and grins."
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "You didn't forget me, though. That's new."
+    }
+   ]
+  },
+  {
+   "id": "jasper_ep3",
+   "owner": "jasper",
+   "episode": 2,
+   "title": "Smoke and Mirrors",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Jasper hands you a small sealed envelope, fidgeting."
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "This one's really from me. I wrote it. Don't open it now."
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "Couriers never deliver their own letters. Too embarrassing."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "jasper",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'll read it later.",
+       "reply": "Good. Much later. When I'm far away. Or asleep."
+      },
+      {
+       "text": "Can I open it now?",
+       "reply": "No! Absolutely not! ...Okay. One line. Then I'm running."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It says: \"You're my favourite delivery.\" He's already gone in a puff of smoke."
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "(from somewhere in the trees) I SAID LATER!"
+    }
+   ]
+  },
+  {
+   "id": "ozric_ep1",
+   "owner": "ozric",
+   "episode": 0,
+   "title": "Teacup Hexes",
+   "background": "camp",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Ozric is stirring a teacup that bubbles slightly green."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ozric",
+     "text": "Ah, Weaver. Tea? This one's for you. That one's for our enemies."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ozric",
+     "text": "Please don't mix them up. I did once. Long week."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "ozric",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'll trust you.",
+       "reply": "Trust a hexer? Bold. Well placed, though. Here."
+      },
+      {
+       "text": "Which one is which?",
+       "reply": "Green bubbles: hex. Green leaves: tea. Mostly reliable."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The tea is excellent. Nothing happens to you. You think."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ozric",
+     "text": "See? Hex-free. Probably. Let me know if you start croaking."
+    }
+   ]
+  },
+  {
+   "id": "ozric_ep2",
+   "owner": "ozric",
+   "episode": 1,
+   "title": "The Bog Remembers",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Ozric is crouched by a dark pool, listening."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ozric",
+     "text": "The bog keeps everything that falls into it. Leaves, bones, stories."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ozric",
+     "text": "I came from here. The bog raised me, in a way."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "ozric",
+     "text": "",
+     "choices": [
+      {
+       "text": "What does it remember about you?",
+       "reply": "That I was small and scared. It remembers that I grew up anyway."
+      },
+      {
+       "text": "Is that why you hex?",
+       "reply": "I hex to protect. The bog taught me teeth are for defence."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He drops a smooth stone into the water."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ozric",
+     "text": "Now it remembers you too. You're part of the story."
+    }
+   ]
+  },
+  {
+   "id": "ozric_ep3",
+   "owner": "ozric",
+   "episode": 2,
+   "title": "A Good Curse",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Ozric presents a tiny cloth charm, slightly lopsided."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ozric",
+     "text": "I made you a curse."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ozric",
+     "text": "A good one. Anyone who hurts you will trip on every stair for a year."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "ozric",
+     "text": "",
+     "choices": [
+      {
+       "text": "That's... sweet?",
+       "reply": "It is! A curse is a promise. This one promises you're protected."
+      },
+      {
+       "text": "Is it safe for me?",
+       "reply": "Perfectly. It only bites strangers. It likes you. I told it to."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You tuck the charm away. It feels oddly warm."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ozric",
+     "text": "There. Now you're hexed. Lovingly."
+    }
+   ]
+  },
+  {
+   "id": "stage_1-1",
+   "owner": "",
+   "episode": -1,
+   "title": "The Last Weaver",
+   "background": "ruins",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The Aether threads above the Shattered Arches flicker like a candle in the wind."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Weaver. You are awake at last. Raiders have reached the outer arches."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "They're stomping all over the temple steps! Can we go bite them? Please?"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bartholomew",
+     "text": "",
+     "choices": [
+      {
+       "text": "Let's drive them out.",
+       "reply": "Spoken like a commander. Stay behind my shield."
+      },
+      {
+       "text": "Who are they?",
+       "reply": "Ashfang raiders. Gravemaw's pack. They burn what they cannot steal."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Three to one odds. My favourite kind of evening."
+    }
+   ]
+  },
+  {
+   "id": "stage_1-2",
+   "owner": "",
+   "episode": -1,
+   "title": "Torn Banners",
+   "background": "ruins",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Torn banners hang over the hall where the Weavers once held council."
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "These banners are woven with old wards. The raiders are cutting them down one by one."
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Vandals. No sense of style."
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "Every ward that falls weakens the Aetherweave itself. We should hurry."
+    }
+   ]
+  },
+  {
+   "id": "stage_1-3",
+   "owner": "",
+   "episode": -1,
+   "title": "Something in the Moss",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Morning mist curls between the columns. Something large is moving in the moss."
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "HA! I smell a Thornback! Big, ugly, and slow!"
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "You could be describing yourself, darling."
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "...Fair. Let's go!"
+    }
+   ]
+  },
+  {
+   "id": "stage_1-4",
+   "owner": "",
+   "episode": -1,
+   "title": "Down the Sunken Stair",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The stairway descends into black water. Lurkers watch from below."
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "Mire Lurkers. They prefer to drag their dinner down the stairs."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "I'm not anybody's dinner!"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bartholomew",
+     "text": "",
+     "choices": [
+      {
+       "text": "Stay close, everyone.",
+       "reply": "Formation, then. Slow and steady."
+      },
+      {
+       "text": "Tezca, scout ahead.",
+       "reply": "(Tezca is already gone, tail high.) ...I suppose that answers that."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_1-5",
+   "owner": "",
+   "episode": -1,
+   "title": "The Gilded Watch",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Golden sentinels guard the last gate. They were built to protect the Weavers."
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "Someone has rewritten their orders. They will not recognise you, Weaver."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Then we break them gently, and mend them after."
+    }
+   ]
+  },
+  {
+   "id": "stage_1-6",
+   "owner": "",
+   "episode": -1,
+   "title": "The Ash Warlord",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "In the shattered throne room, a crowned wolf sits among stolen Aether threads."
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:gravemaw",
+     "text": "So the last Weaver crawls out of the ruins. How quaint."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Gravemaw. You burned my chapel."
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:gravemaw",
+     "text": "I have burned many chapels. Remind me which one was yours?"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bartholomew",
+     "text": "",
+     "choices": [
+      {
+       "text": "We end this tonight.",
+       "reply": "For the Briar. For the living."
+      },
+      {
+       "text": "Give back the threads.",
+       "reply": "He will not. So we take them."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "All in, then."
+    }
+   ]
+  },
+  {
+   "id": "stage_2-1",
+   "owner": "",
+   "episode": -1,
+   "title": "Skyreach Isles",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Beyond the arches, the Skyreach Isles drift on Aether currents."
+    },
+    {
+     "kind": "Say",
+     "speaker": "aurelian",
+     "text": "The Floating Market. My court traded pearls here, long ago."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ishan",
+     "text": "And by my reckoning, we are only slightly off course."
+    },
+    {
+     "kind": "Say",
+     "speaker": "aurelian",
+     "text": "Something is wrong. The merchants have all fled."
+    }
+   ]
+  },
+  {
+   "id": "stage_2-2",
+   "owner": "",
+   "episode": -1,
+   "title": "The Cloudrail",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The cloudrail sways over a mile of empty sky."
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "...Bridge. Long. Enemies."
+    },
+    {
+     "kind": "Say",
+     "speaker": "griff",
+     "text": "Heh! Love a man of few words. Let's crash it."
+    }
+   ]
+  },
+  {
+   "id": "stage_2-3",
+   "owner": "",
+   "episode": -1,
+   "title": "The Brassborn Forge",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Heat pours from a forge carved into a floating mountain. Something enormous hammers inside."
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "That's Moloch Brassborn. Pit legend. Never lost a fight."
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "Neither have I! Let's see who blinks first!"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bram",
+     "text": "",
+     "choices": [
+      {
+       "text": "Any weaknesses?",
+       "reply": "His left side. He drops his guard after a big swing."
+      },
+      {
+       "text": "Can we win this?",
+       "reply": "With you calling the shots? Yeah. I think we can."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:moloch",
+     "text": "WHO DARES INTERRUPT THE FORGE?"
+    }
+   ]
+  },
+  {
+   "id": "stage_2-4",
+   "owner": "",
+   "episode": -1,
+   "title": "Eclipse",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The spire pierces the clouds. Above it, the sun is going dark."
+    },
+    {
+     "kind": "Say",
+     "speaker": "vesper",
+     "text": "Nyx Hollowcrown. She ran the Eclipse Guild. I know her tricks."
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "I have already written her requiem. Shall we perform it?"
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:nyx",
+     "text": "Little shadow. You came home at last."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "vesper",
+     "text": "",
+     "choices": [
+      {
+       "text": "Together, as always.",
+       "reply": "...Together."
+      },
+      {
+       "text": "I'll protect you too.",
+       "reply": "Tch. Fine. Watch my back, then."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "banners": [
+  {
+   "id": "dawn",
+   "name": "Dawnfeather's Call",
+   "subtitle": "Limited \u00b7 Tezca rate-up",
+   "image": "banner",
+   "featured5": "tezca",
+   "featured4": [
+    "rowan",
+    "kael",
+    "lucien"
+   ],
+   "limited": true
+  },
+  {
+   "id": "std",
+   "name": "Aetherweave Chronicle",
+   "subtitle": "Standard \u00b7 Permanent",
+   "image": "keyart",
+   "featured5": "",
+   "featured4": [],
+   "limited": false
+  }
+ ],
+ "skillDesc": {
+  "strike": {
+   "d": "A heavy single-target blow for 220% ATK."
+  },
+  "blast": {
+   "d": "Sweeps every enemy for 110% ATK."
+  },
+  "hex": {
+   "d": "Hits one enemy for 160% ATK and cuts its DEF by 30% for 2 turns."
+  },
+  "pounce": {
+   "d": "Leaping strike for 170% ATK; the whole party gains 15 energy."
+  },
+  "guard": {
+   "d": "Taunts enemies for 2 turns and raises a shield worth 25% max HP."
+  },
+  "heal": {
+   "d": "Restores 20% max HP plus 60% ATK to every ally."
+  },
+  "rally": {
+   "d": "Party ATK +30% for 2 turns and +10 energy each."
+  }
+ },
+ "ultDesc": {
+  "nova": {
+   "d": "Cataclysm on all enemies for 260% ATK."
+  },
+  "execute": {
+   "d": "One devastating blow for 480% ATK, +50% against targets under half HP."
+  },
+  "frenzy": {
+   "d": "Five rapid hits on random enemies for 115% ATK each."
+  },
+  "eclipse": {
+   "d": "All enemies take 200% ATK and lose 30% DEF for 2 turns."
+  },
+  "sanctuary": {
+   "d": "Heals every ally for 40% max HP and shields 15% max HP."
+  },
+  "bulwark": {
+   "d": "Shields every ally for 30% of this hero's max HP and taunts for 2 turns."
+  }
+ }
+}

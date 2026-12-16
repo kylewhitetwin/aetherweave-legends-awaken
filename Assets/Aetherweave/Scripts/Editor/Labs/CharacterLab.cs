@@ -1,0 +1,327 @@
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
+
+namespace Aetherweave.EditorTools
+{
+    /// <summary>Add and edit heroes: identity, art, stats, skills, battle effects, costumes, voice, tap lines and episodes.</summary>
+    public class CharacterLab : EditorWindow
+    {
+        GameDatabase db;
+        CharacterData selected;
+        BattleEffect selectedEffect;
+        string search = "";
+        int tab, mode, previewLevel = 1, previewCostume;
+        Vector2 listScroll, bodyScroll;
+        SerializedObject so;
+        static readonly string[] Tabs = { "Identity", "Art & Costumes", "Stats", "Skills", "Voice & Stories", "Gacha" };
+
+        [MenuItem("Aetherweave/Labs/Character Lab", false, 1)]
+        public static void Open() { GetWindow<CharacterLab>("Character Lab").minSize = new Vector2(980, 600); }
+
+        public static void Open(CharacterData c) { var w = GetWindow<CharacterLab>("Character Lab"); w.mode = 0; w.Select(c); }
+
+        void Select(CharacterData c) { selected = c; so = c != null ? new SerializedObject(c) : null; GUI.FocusControl(null); }
+
+        void OnGUI()
+        {
+            if (!LabUtil.RequireDB(out db)) return;
+            mode = GUILayout.Toolbar(mode, new[] { "Heroes", "Battle Effects" }, GUILayout.Height(26));
+            if (mode == 1) { EffectsGUI(); return; }
+            EditorGUILayout.BeginHorizontal();
+            ListGUI();
+            EditorGUILayout.BeginVertical();
+            if (selected == null) EditorGUILayout.HelpBox("Select a hero on the left, or create a new one.", MessageType.Info);
+            else DetailGUI();
+            EditorGUILayout.EndVertical();
+            EditorGUILayout.EndHorizontal();
+        }
+
+        void ListGUI()
+        {
+            EditorGUILayout.BeginVertical(GUILayout.Width(250));
+            search = EditorGUILayout.TextField(search, EditorStyles.toolbarSearchField);
+            listScroll = EditorGUILayout.BeginScrollView(listScroll);
+            foreach (var c in db.characters)
+            {
+                if (c == null || !LabUtil.SearchMatch(search, c.displayName, c.id, c.element.ToString(), c.personality.ToString())) continue;
+                var r = EditorGUILayout.GetControlRect(false, 44);
+                if (c == selected) EditorGUI.DrawRect(r, new Color(0.3f, 0.45f, 0.8f, 0.35f));
+                LabUtil.DrawSprite(new Rect(r.x + 2, r.y + 2, 40, 40), c.portrait, Color.white);
+                GUI.Label(new Rect(r.x + 48, r.y + 4, r.width - 50, 18), c.displayName, EditorStyles.boldLabel);
+                GUI.Label(new Rect(r.x + 48, r.y + 22, r.width - 50, 18), c.rarity + "-star" + "  " + c.element + " · " + c.role, EditorStyles.miniLabel);
+                if (Event.current.type == EventType.MouseDown && r.Contains(Event.current.mousePosition)) { Select(c); Event.current.Use(); Repaint(); }
+            }
+            EditorGUILayout.EndScrollView();
+            if (GUILayout.Button("+ New hero", GUILayout.Height(28))) NewHero();
+            EditorGUI.BeginDisabledGroup(selected == null);
+            EditorGUILayout.BeginHorizontal();
+            if (GUILayout.Button("Duplicate")) DuplicateHero();
+            if (GUILayout.Button("Remove")) RemoveHero();
+            EditorGUILayout.EndHorizontal();
+            EditorGUI.EndDisabledGroup();
+            EditorGUILayout.EndVertical();
+        }
+
+        void NewHero()
+        {
+            var c = LabUtil.CreateAsset<CharacterData>(LabUtil.DataRoot + "/Characters", "NewHero");
+            c.id = "hero_" + System.DateTime.Now.ToString("HHmmss");
+            c.displayName = "New Hero";
+            c.skill = new SkillData { name = "New Skill" };
+            c.ultimate = new UltimateData { name = "New Ultimate" };
+            c.tapLines = new List<string> { "Hello, Weaver." };
+            Undo.RecordObject(db, "Add hero");
+            db.characters.Add(c);
+            LabUtil.Dirty(c); LabUtil.Dirty(db);
+            AssetDatabase.SaveAssets();
+            Select(c);
+            tab = 0;
+        }
+
+        void DuplicateHero()
+        {
+            var c = LabUtil.Duplicate(selected);
+            c.id = selected.id + "_copy";
+            c.displayName = selected.displayName + " (copy)";
+            c.episodes = new List<StoryScene>();
+            Undo.RecordObject(db, "Duplicate hero");
+            db.characters.Add(c);
+            LabUtil.Dirty(c); LabUtil.Dirty(db);
+            AssetDatabase.SaveAssets();
+            Select(c);
+        }
+
+        void RemoveHero()
+        {
+            if (!EditorUtility.DisplayDialog("Remove hero", "Remove " + selected.displayName + " from the game? The asset stays in the project so you can add it back.", "Remove", "Cancel")) return;
+            Undo.RecordObject(db, "Remove hero");
+            db.characters.Remove(selected);
+            db.startingHeroes.Remove(selected);
+            LabUtil.Dirty(db);
+            Select(null);
+        }
+
+        void DetailGUI()
+        {
+            so.Update();
+            EditorGUILayout.BeginHorizontal();
+            LabUtil.Preview(selected.GetPortrait(previewCostume), 120, selected.GetTint(previewCostume));
+            EditorGUILayout.BeginVertical();
+            var big = new GUIStyle(EditorStyles.boldLabel); big.fontSize = 20;
+            EditorGUILayout.LabelField(selected.displayName, big, GUILayout.Height(28));
+            EditorGUILayout.LabelField(selected.rarity + "-star" + "   " + selected.title + "   ·   " + selected.element + " " + selected.role + "   ·   " + selected.personality);
+            var st = Game.BaseStats(selected, db.battle, 1, 0, 0);
+            EditorGUILayout.LabelField("Level 1:  HP " + st.hp + "   ATK " + st.atk + "   DEF " + st.def + "   SPD " + st.spd + "   Power " + st.Power);
+            EditorGUILayout.BeginHorizontal();
+            if (GUILayout.Button("Select asset", GUILayout.Width(110))) { Selection.activeObject = selected; EditorGUIUtility.PingObject(selected); }
+            bool starter = db.startingHeroes.Contains(selected);
+            bool ns = GUILayout.Toggle(starter, " Starting hero", GUILayout.Width(120));
+            if (ns != starter) { Undo.RecordObject(db, "Starting hero"); if (ns) db.startingHeroes.Add(selected); else db.startingHeroes.Remove(selected); LabUtil.Dirty(db); }
+            EditorGUILayout.EndHorizontal();
+            EditorGUILayout.EndVertical();
+            EditorGUILayout.EndHorizontal();
+            tab = GUILayout.Toolbar(tab, Tabs, GUILayout.Height(24));
+            bodyScroll = EditorGUILayout.BeginScrollView(bodyScroll);
+            switch (tab)
+            {
+                case 0: Props("id", "displayName", "title", "rarity", "element", "role", "weapon", "personality", "quote"); break;
+                case 1: ArtTab(); break;
+                case 2: StatsTab(); break;
+                case 3: SkillsTab(); break;
+                case 4: VoiceTab(); break;
+                case 5: Props("inGachaPool", "limited"); GachaInfo(); break;
+            }
+            EditorGUILayout.EndScrollView();
+            if (so.ApplyModifiedProperties()) LabUtil.Dirty(selected);
+        }
+
+        void Props(params string[] names)
+        {
+            foreach (var n in names)
+            {
+                var p = so.FindProperty(n);
+                if (p != null) EditorGUILayout.PropertyField(p, true);
+            }
+        }
+
+        void ArtTab()
+        {
+            EditorGUILayout.HelpBox("Drop any PNG or JPG into the project, then drag it here. Portrait art works best square (512x512 or larger) with the face in the upper middle. Battle sprite is optional; costumes can either recolour the portrait with a tint or replace it with new art.", MessageType.None);
+            Props("portrait", "battleSprite");
+            if (selected.portrait != null && GUILayout.Button("Make portrait art ready (Read/Write, uncompressed)", GUILayout.Width(360)))
+            {
+                AetherweaveImporter.MakePortraitReady(selected.portrait);
+                AetherweaveImporter.MakePortraitReady(selected.battleSprite);
+            }
+            LabUtil.Header("Costumes");
+            EditorGUILayout.LabelField("Costume 0 is the default portrait. Each costume unlocks at a bond level.", EditorStyles.miniLabel);
+            EditorGUILayout.BeginHorizontal();
+            for (int i = 0; i < selected.CostumeCount; i++)
+            {
+                EditorGUILayout.BeginVertical(GUILayout.Width(110));
+                LabUtil.Preview(selected.GetPortrait(i), 100, selected.GetTint(i));
+                string n = i == 0 ? "Default" : selected.costumes[i - 1].name;
+                if (GUILayout.Toggle(previewCostume == i, n, "Button", GUILayout.Width(100))) previewCostume = i;
+                EditorGUILayout.EndVertical();
+            }
+            EditorGUILayout.EndHorizontal();
+            Props("costumes");
+            foreach (var c in selected.costumes) if (c.portrait != null && !c.portrait.texture.isReadable)
+                {
+                    EditorGUILayout.HelpBox("Costume art " + c.portrait.name + " is not readable; its edges won't fade in the story player.", MessageType.Warning);
+                    if (GUILayout.Button("Fix " + c.portrait.name)) AetherweaveImporter.MakePortraitReady(c.portrait);
+                }
+        }
+
+        void StatsTab()
+        {
+            Props("statModifiers");
+            LabUtil.Header("Preview");
+            previewLevel = EditorGUILayout.IntSlider("Level", previewLevel, 1, db.battle.maxLevel);
+            var s = Game.BaseStats(selected, db.battle, previewLevel, 0, 0);
+            EditorGUILayout.LabelField("HP " + s.hp + "    ATK " + s.atk + "    DEF " + s.def + "    SPD " + s.spd + "    Power " + s.Power, EditorStyles.boldLabel);
+            LabUtil.Header("Compared with other heroes of the same rarity (level " + previewLevel + ")");
+            foreach (var c in db.characters)
+            {
+                if (c == null || c.rarity != selected.rarity) continue;
+                var cs = Game.BaseStats(c, db.battle, previewLevel, 0, 0);
+                var r = EditorGUILayout.GetControlRect(false, 18);
+                GUI.Label(new Rect(r.x, r.y, 170, 18), (c == selected ? "> " : "") + c.displayName);
+                LabUtil.Bar(new Rect(r.x + 175, r.y + 4, r.width - 260, 10), cs.Power / 4000f, c == selected ? new Color(1f, 0.8f, 0.3f) : new Color(0.5f, 0.6f, 0.9f));
+                GUI.Label(new Rect(r.xMax - 80, r.y, 80, 18), cs.Power.ToString());
+            }
+            EditorGUILayout.HelpBox("Global growth, role and rarity numbers live in the Battle Lab.", MessageType.None);
+        }
+
+        void SkillsTab()
+        {
+            Props("skill");
+            EditorGUILayout.LabelField("In game: " + db.battle.DescribeSkill(selected.skill), LabUtil.Wrap);
+            GUILayout.Space(8);
+            Props("ultimate");
+            EditorGUILayout.LabelField("In game: " + db.battle.DescribeUltimate(selected.ultimate), LabUtil.Wrap);
+            EditorGUILayout.HelpBox("Power -1 and cooldown -1 use the defaults in the Battle Lab. Effects are edited in the Battle Effects tab at the top.", MessageType.None);
+            EditorGUILayout.BeginHorizontal();
+            if (selected.skill.effect != null && GUILayout.Button("Edit skill effect")) { mode = 1; selectedEffect = selected.skill.effect; }
+            if (selected.ultimate.effect != null && GUILayout.Button("Edit ultimate effect")) { mode = 1; selectedEffect = selected.ultimate.effect; }
+            EditorGUILayout.EndHorizontal();
+        }
+
+        void VoiceTab()
+        {
+            Props("voicePitch", "tapLines");
+            LabUtil.Header("Story episodes");
+            for (int i = 0; i < selected.episodes.Count; i++)
+            {
+                var ep = selected.episodes[i];
+                EditorGUILayout.BeginHorizontal();
+                EditorGUILayout.LabelField("Episode " + (i + 1) + "  (Bond " + (i < db.episodeBondRequirements.Length ? db.episodeBondRequirements[i] : i * 2) + ")", GUILayout.Width(170));
+                var n = (StoryScene)EditorGUILayout.ObjectField(ep, typeof(StoryScene), false);
+                if (n != ep) { Undo.RecordObject(selected, "Episode"); selected.episodes[i] = n; LabUtil.Dirty(selected); }
+                EditorGUI.BeginDisabledGroup(ep == null);
+                if (GUILayout.Button("Edit", GUILayout.Width(50))) StoryLab.Open(ep);
+                if (GUILayout.Button("Play", GUILayout.Width(50))) LabUtil.PlayStory(ep);
+                EditorGUI.EndDisabledGroup();
+                if (GUILayout.Button("X", GUILayout.Width(24))) { Undo.RecordObject(selected, "Remove episode"); selected.episodes.RemoveAt(i); LabUtil.Dirty(selected); break; }
+                EditorGUILayout.EndHorizontal();
+            }
+            if (GUILayout.Button("+ New episode for " + selected.ShortName, GUILayout.Width(260)))
+            {
+                var s = LabUtil.CreateAsset<StoryScene>(LabUtil.DataRoot + "/Stories/Episodes", selected.id + "_ep" + (selected.episodes.Count + 1));
+                s.id = selected.id + "_ep" + (selected.episodes.Count + 1);
+                s.title = "New Episode";
+                s.owner = selected;
+                s.background = db.Background("ruins");
+                s.lines.Add(new StoryLine { kind = StoryLineKind.Narrate, text = "Scene description." });
+                s.lines.Add(new StoryLine { kind = StoryLineKind.Say, speaker = selected, text = "Hello, Weaver." });
+                LabUtil.Dirty(s);
+                Undo.RecordObject(selected, "Add episode");
+                selected.episodes.Add(s);
+                db.stories.Add(s);
+                LabUtil.Dirty(selected); LabUtil.Dirty(db);
+                AssetDatabase.SaveAssets();
+                StoryLab.Open(s);
+            }
+        }
+
+        void GachaInfo()
+        {
+            int pool = 0;
+            foreach (var c in db.characters) if (c != null && c.rarity == selected.rarity && c.inGachaPool && !c.limited) pool++;
+            EditorGUILayout.HelpBox(selected.limited ? "Limited: appears only as the featured 5-star of a banner that names this hero." :
+                selected.inGachaPool ? "In the general " + selected.rarity + "-star pool with " + pool + " heroes; each is equally likely when a " + selected.rarity + "-star is rolled off-banner." :
+                "Not summonable. Use for story-only or starter heroes.", MessageType.Info);
+            foreach (var b in db.gacha.banners)
+                if (b.featured5 == selected || b.featured4.Contains(selected)) EditorGUILayout.LabelField("Featured on: " + b.name);
+            if (GUILayout.Button("Open Gacha Lab", GUILayout.Width(160))) GachaLab.Open();
+        }
+
+        // ---------- effects ----------
+
+        Vector2 fxScroll;
+        void EffectsGUI()
+        {
+            EditorGUILayout.BeginHorizontal();
+            EditorGUILayout.BeginVertical(GUILayout.Width(250));
+            fxScroll = EditorGUILayout.BeginScrollView(fxScroll);
+            foreach (var e in db.effects)
+            {
+                if (e == null) continue;
+                var r = EditorGUILayout.GetControlRect(false, 26);
+                if (e == selectedEffect) EditorGUI.DrawRect(r, new Color(0.3f, 0.45f, 0.8f, 0.35f));
+                EditorGUI.DrawRect(new Rect(r.x + 2, r.y + 3, 20, 20), e.color);
+                GUI.Label(new Rect(r.x + 28, r.y + 4, r.width, 18), e.displayName);
+                if (Event.current.type == EventType.MouseDown && r.Contains(Event.current.mousePosition)) { selectedEffect = e; Event.current.Use(); Repaint(); }
+            }
+            EditorGUILayout.EndScrollView();
+            if (GUILayout.Button("+ New effect", GUILayout.Height(28)))
+            {
+                var e = LabUtil.CreateAsset<BattleEffect>(LabUtil.DataRoot + "/Effects", "NewEffect");
+                e.displayName = "New Effect";
+                Undo.RecordObject(db, "Add effect");
+                db.effects.Add(e);
+                LabUtil.Dirty(db);
+                selectedEffect = e;
+            }
+            EditorGUILayout.EndVertical();
+            EditorGUILayout.BeginVertical();
+            if (selectedEffect == null) EditorGUILayout.HelpBox("Effects set the colour, size, particles, screen shake, flash and sound of a skill or ultimate. Assign them to heroes in the Skills tab.", MessageType.Info);
+            else
+            {
+                var eso = new SerializedObject(selectedEffect);
+                eso.Update();
+                var it = eso.GetIterator();
+                it.NextVisible(true);
+                while (it.NextVisible(false)) EditorGUILayout.PropertyField(it, true);
+                if (eso.ApplyModifiedProperties()) LabUtil.Dirty(selectedEffect);
+                LabUtil.Header("Preview");
+                var r = GUILayoutUtility.GetRect(260, 260, GUILayout.Width(260), GUILayout.Height(260));
+                EditorGUI.DrawRect(r, new Color(0.08f, 0.05f, 0.12f));
+                float t = (float)(EditorApplication.timeSinceStartup % (selectedEffect.duration + 0.4f)) / Mathf.Max(0.1f, selectedEffect.duration);
+                float k = Mathf.Clamp01(t);
+                float size = Mathf.Lerp(20, 120 * selectedEffect.burstScale, 1 - (1 - k) * (1 - k));
+                var c = selectedEffect.color; c.a = 1 - k;
+                var center = r.center;
+                Handles.color = c;
+                Handles.DrawSolidDisc(center, Vector3.forward, size * 0.5f);
+                for (int i = 0; i < selectedEffect.particles; i++)
+                {
+                    float ang = i * 2.39996f;
+                    var p = center + new Vector2(Mathf.Cos(ang), Mathf.Sin(ang)) * (60 + (i * 37 % 70)) * selectedEffect.burstScale * k;
+                    Handles.DrawSolidDisc(p, Vector3.forward, 5);
+                }
+                Repaint();
+                LabUtil.Header("Used by");
+                foreach (var ch in db.characters)
+                {
+                    if (ch == null) continue;
+                    if (ch.skill.effect == selectedEffect) EditorGUILayout.LabelField(ch.displayName + " · skill " + ch.skill.name);
+                    if (ch.ultimate.effect == selectedEffect) EditorGUILayout.LabelField(ch.displayName + " · ultimate " + ch.ultimate.name);
+                }
+            }
+            EditorGUILayout.EndVertical();
+            EditorGUILayout.EndHorizontal();
+        }
+    }
+}

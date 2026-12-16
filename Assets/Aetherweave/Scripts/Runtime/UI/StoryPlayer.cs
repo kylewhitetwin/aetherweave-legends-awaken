@@ -1,0 +1,293 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aetherweave
+{
+    /// <summary>Visual novel player for hero episodes and stage cutscenes.</summary>
+    public class StoryPlayer
+    {
+        RectTransform root, box, choiceBox, top;
+        Image bg, plate;
+        RawImage art;
+        Text nameText, bodyText, indicator;
+        StoryScene scene;
+        Action onFinish;
+        CharacterData owner;
+        int episode;
+        Coroutine routine;
+        bool advance, skipping, finished;
+        int choice = -1;
+        Sprite currentArt;
+        MusicTrack previous;
+        float talkBounce;
+
+        public bool IsOpen { get { return root != null; } }
+
+        public void Play(StoryScene s, Action onDone, int episodeIndex, CharacterData episodeOwner, string label = null)
+        {
+            if (s == null) { if (onDone != null) onDone(); return; }
+            Close(false);
+            scene = s; onFinish = onDone; episode = episodeIndex; owner = episodeOwner;
+            previous = AudioManager.I.CurrentTrack;
+            if (s.music != MusicTrack.None) AudioManager.I.PlayMusic(s.music);
+            AudioManager.I.Sfx("page");
+            Build(label);
+            routine = GameRoot.I.StartCoroutine(Run(label));
+        }
+
+        void Build(string label)
+        {
+            root = GameRoot.I.Overlay("Story");
+            bg = UI.Cover(root, scene.background != null ? scene.background : Game.DB.Background("ruins"), Color.white);
+            var shade = UI.Image(root, Color.white, UI.White, "Shade");
+            UI.Fill(shade.rectTransform);
+            var sg = shade.gameObject.AddComponent<UIGradient>(); sg.top = new Color(0, 0, 0, 0); sg.bottom = new Color(0.02f, 0.01f, 0.05f, 0.7f);
+            art = UI.FadedArt(root, null, Color.white);
+            UI.Place(art.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(980, 980));
+            art.color = new Color(1, 1, 1, 0);
+            UI.Hit(root, Advance);
+
+            box = UI.Panel(root, new Color32(18, 10, 32, 245)).rectTransform;
+            UI.Place(box, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(1500, 230));
+            UI.Outline(box.GetComponent<Image>(), UI.GoldDark, 2);
+            UI.Click(box.GetComponent<Image>(), Advance, false);
+            plate = UI.Image(box, Color.white, UI.Pill, "Name");
+            var pg = plate.gameObject.AddComponent<UIGradient>(); pg.top = UI.GoldLight; pg.bottom = new Color32(185, 138, 53, 255);
+            UI.Place(plate.rectTransform, new Vector2(0, 1), new Vector2(0, 0.5f), new Vector2(28, 0), new Vector2(280, 50));
+            nameText = UI.Text(plate.transform, "", 28, UI.DarkText, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Fill(nameText.rectTransform, 10, 0, 10, 0);
+            bodyText = UI.Text(box, "", 32, UI.Ink, TextAnchor.UpperLeft);
+            UI.Fill(bodyText.rectTransform, 40, 46, 40, 30);
+            indicator = UI.Text(box, "▼", 26, UI.Gold, TextAnchor.LowerRight);
+            UI.Fill(indicator.rectTransform, 0, 0, 24, 10);
+
+            choiceBox = UI.Node("Choices", root);
+            UI.Place(choiceBox, new Vector2(0.5f, 0.58f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(900, 300));
+            UI.VLayout(choiceBox, 16, 0, TextAnchor.MiddleCenter);
+
+            top = UI.Node("Top", root);
+            top.anchorMin = new Vector2(0, 1); top.anchorMax = new Vector2(1, 1); top.pivot = new Vector2(0.5f, 1);
+            top.sizeDelta = new Vector2(-48, 70); top.anchoredPosition = new Vector2(0, -20);
+            UI.HLayout(top, 12, 0, TextAnchor.MiddleLeft);
+            var tag = UI.Tag(top, (label ?? (owner != null ? owner.displayName + " · Episode " + (episode + 1) : "Story")) + "  ·  " + scene.title);
+            tag.transform.parent.GetComponent<Image>().color = new Color(0.04f, 0.02f, 0.08f, 0.85f);
+            UI.Size(tag.transform.parent.GetComponent<Image>(), Mathf.Max(200, tag.text.Length * 11 + 40), 44);
+            var spacer = UI.Node("Spacer", top); UI.Size(spacer, -1, -1, 1);
+            UI.Size(UI.Button(top, "Skip", () => { skipping = true; advance = true; }, BtnStyle.Dark, 22), 140, 54);
+            UI.Size(UI.Button(top, "Close", () => Close(true), BtnStyle.Dark, 22), 140, 54);
+        }
+
+        IEnumerator Run(string label)
+        {
+            box.gameObject.SetActive(false);
+            var card = UI.Image(root, new Color(0.02f, 0.01f, 0.05f, 0.6f), UI.White, "TitleCard");
+            UI.Fill(card.rectTransform);
+            card.raycastTarget = false;
+            var head = UI.Text(card.transform, (label ?? (episode >= 0 ? "EPISODE " + (episode + 1) : "STORY")).ToUpperInvariant(), 28, UI.Gold, TextAnchor.MiddleCenter, true);
+            UI.Place(head.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 90), new Vector2(1400, 40));
+            var t = UI.Text(card.transform, scene.title, 84, Color.white, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Place(t.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1600, 120));
+            var hint = UI.Text(card.transform, "Tap to begin", 24, UI.Mute, TextAnchor.MiddleCenter);
+            UI.Place(hint.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -90), new Vector2(800, 40));
+            advance = false;
+            float w = 0;
+            while (!advance && w < 2.6f) { w += Time.unscaledDeltaTime; yield return null; }
+            UnityEngine.Object.Destroy(card.gameObject);
+            box.gameObject.SetActive(true);
+
+            var labels = new Dictionary<string, int>();
+            for (int i = 0; i < scene.lines.Count; i++)
+                if (scene.lines[i].kind == StoryLineKind.Label && !string.IsNullOrEmpty(scene.lines[i].label)) labels[scene.lines[i].label] = i;
+
+            int guard = 0;
+            for (int i = 0; i < scene.lines.Count && guard < 2000; i++, guard++)
+            {
+                var line = scene.lines[i];
+                switch (line.kind)
+                {
+                    case StoryLineKind.Say:
+                    case StoryLineKind.Narrate:
+                        yield return Show(line, line.text, line.kind == StoryLineKind.Narrate);
+                        break;
+                    case StoryLineKind.Background:
+                        if (line.background != null) SetBackground(line.background);
+                        break;
+                    case StoryLineKind.Sfx:
+                        if (line.sfx != null) AudioManager.I.PlayClip(line.sfx);
+                        break;
+                    case StoryLineKind.Jump:
+                        int target;
+                        if (!string.IsNullOrEmpty(line.label) && labels.TryGetValue(line.label, out target)) i = target;
+                        break;
+                    case StoryLineKind.End:
+                        i = scene.lines.Count;
+                        break;
+                    case StoryLineKind.Choice:
+                        if (!string.IsNullOrEmpty(line.text)) yield return Show(line, line.text, false);
+                        skipping = false;
+                        yield return Choose(line);
+                        if (choice >= 0 && choice < line.choices.Count)
+                        {
+                            var ch = line.choices[choice];
+                            if (!string.IsNullOrEmpty(ch.reply)) yield return Show(line, ch.reply, false);
+                            int jt;
+                            if (!string.IsNullOrEmpty(ch.jumpLabel) && labels.TryGetValue(ch.jumpLabel, out jt)) i = jt;
+                        }
+                        break;
+                }
+                if (!IsOpen) yield break;
+            }
+            yield return Finish();
+        }
+
+        void SetBackground(Sprite s)
+        {
+            bg.sprite = s;
+            var f = bg.GetComponent<AspectRatioFitter>();
+            if (f != null) f.aspectRatio = s.rect.width / s.rect.height;
+        }
+
+        IEnumerator Show(StoryLine line, string text, bool narration)
+        {
+            string speaker = "";
+            Sprite portrait = currentArt;
+            Color tint = Color.white;
+            float pitch = 1f;
+            if (!narration)
+            {
+                if (line.speaker != null)
+                {
+                    var h = Game.Owned(line.speaker.id);
+                    int cos = line.costume >= 0 ? line.costume : h != null ? h.costume : 0;
+                    speaker = line.speaker.ShortName;
+                    portrait = line.speaker.GetPortrait(cos);
+                    tint = line.speaker.GetTint(cos);
+                    pitch = line.speaker.voicePitch;
+                }
+                else if (line.enemySpeaker != null) { speaker = line.enemySpeaker.displayName; portrait = line.enemySpeaker.portrait; pitch = 0.7f; }
+                if (!string.IsNullOrEmpty(line.speakerNameOverride)) speaker = line.speakerNameOverride;
+            }
+            if (portrait != currentArt && portrait != null)
+            {
+                currentArt = portrait;
+                art.texture = UI.Faded(portrait);
+                art.uvRect = new Rect(0, 0, 1, 1);
+                if (art.texture == portrait.texture)
+                {
+                    var tr = portrait.textureRect;
+                    art.uvRect = new Rect(tr.x / portrait.texture.width, tr.y / portrait.texture.height, tr.width / portrait.texture.width, tr.height / portrait.texture.height);
+                }
+            }
+            float a = currentArt != null ? 1 : 0;
+            art.color = narration ? new Color(0.5f * tint.r, 0.5f * tint.g, 0.55f * tint.b, a) : new Color(tint.r, tint.g, tint.b, a);
+            if (!narration) talkBounce = 1f;
+            plate.gameObject.SetActive(!string.IsNullOrEmpty(speaker));
+            nameText.text = speaker;
+            bodyText.fontStyle = narration ? FontStyle.Italic : FontStyle.Normal;
+            bodyText.color = narration ? (Color)new Color32(224, 212, 238, 255) : UI.Ink;
+            indicator.gameObject.SetActive(false);
+            advance = false;
+            if (!skipping)
+            {
+                for (int i = 1; i <= text.Length; i++)
+                {
+                    if (advance || skipping || !IsOpen) break;
+                    bodyText.text = text.Substring(0, i);
+                    if (!narration && i % 3 == 0) AudioManager.I.Sfx("blip", pitch);
+                    yield return new WaitForSecondsRealtime(0.024f);
+                }
+            }
+            if (!IsOpen) yield break;
+            bodyText.text = text;
+            indicator.gameObject.SetActive(true);
+            advance = false;
+            if (skipping) { yield return new WaitForSecondsRealtime(0.06f); yield break; }
+            while (!advance && IsOpen) yield return null;
+            advance = false;
+        }
+
+        IEnumerator Choose(StoryLine line)
+        {
+            choice = -1;
+            UI.Clear(choiceBox);
+            AudioManager.I.Sfx("choice");
+            for (int i = 0; i < line.choices.Count; i++)
+            {
+                int k = i;
+                var b = UI.Button(choiceBox, line.choices[i].text, () => { choice = k; AudioManager.I.Sfx("heart"); }, BtnStyle.Dark, 30);
+                UI.Size(b, 900, 76);
+            }
+            while (choice < 0 && IsOpen) yield return null;
+            if (IsOpen) UI.Clear(choiceBox);
+        }
+
+        IEnumerator Finish()
+        {
+            finished = true;
+            bool rewarded = false;
+            if (owner != null && episode >= 0)
+            {
+                string key = Game.EpisodeKey(owner, episode);
+                if (!Game.Save.readStories.Contains(key))
+                {
+                    Game.Save.readStories.Add(key);
+                    Game.Save.gems += Game.DB.storyFirstReadGems;
+                    if (Game.AddBond(owner.id, Game.DB.storyBondReward)) GameRoot.I.Toast(owner.displayName + ": bond rose to " + Game.Owned(owner.id).bond);
+                    Game.Commit();
+                    AudioManager.I.Sfx("coin");
+                    rewarded = true;
+                }
+                box.gameObject.SetActive(false);
+                top.gameObject.SetActive(false);
+                var dim = UI.Image(root, new Color(0.02f, 0.01f, 0.05f, 0.6f), UI.White, "Dim");
+                UI.Fill(dim.rectTransform); dim.raycastTarget = true;
+                var p = UI.Panel(root);
+                UI.Place(p.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(760, 340));
+                UI.VLayout(p, 12, 36, TextAnchor.MiddleCenter);
+                var h1 = UI.Text(p.transform, "EPISODE " + (episode + 1) + " COMPLETE", 24, UI.Gold, TextAnchor.MiddleCenter, true); UI.Size(h1, -1, 34);
+                var h2 = UI.Text(p.transform, scene.title, 48, Color.white, TextAnchor.MiddleCenter, true, FontStyle.Bold); UI.Size(h2, -1, 64);
+                var r = UI.Text(p.transform, rewarded ? "+" + Game.DB.storyFirstReadGems + " Aether Gems   ·   <color=#ff6a8a>+" + Game.DB.storyBondReward + " bond</color>" : "Replayed", 28, UI.Ink, TextAnchor.MiddleCenter); UI.Size(r, -1, 44);
+                bool done = false;
+                UI.Size(UI.Button(p.transform, "Continue", () => done = true, BtnStyle.Gold, 28), 260, 70);
+                while (!done && IsOpen) yield return null;
+            }
+            Close(true);
+        }
+
+        public void Advance() { advance = true; }
+
+        public void OnKey(KeyCode k)
+        {
+            if (k == KeyCode.Escape) Close(true);
+            else if (choice < 0 && choiceBox != null && choiceBox.childCount > 0) return;
+            else Advance();
+        }
+
+        public void Tick()
+        {
+            if (art == null) return;
+            talkBounce = Mathf.MoveTowards(talkBounce, 0, Time.unscaledDeltaTime * 4f);
+            art.rectTransform.anchoredPosition = new Vector2(0, Mathf.Sin(talkBounce * Mathf.PI) * 10f + Mathf.Sin(Time.unscaledTime * 1.2f) * 4f);
+        }
+
+        /// <summary>Closes the player. With callback true, runs the finish callback (stage intros then start the battle).</summary>
+        public void Close(bool callback)
+        {
+            if (root == null) return;
+            if (routine != null && GameRoot.I != null) GameRoot.I.StopCoroutine(routine);
+            routine = null;
+            UnityEngine.Object.Destroy(root.gameObject);
+            root = null; art = null;
+            currentArt = null;
+            skipping = false;
+            var cb = onFinish;
+            onFinish = null;
+            if (previous != MusicTrack.None && GameRoot.I.CurrentId != ScreenId.Battle) AudioManager.I.PlayMusic(previous);
+            finished = false;
+            if (callback && cb != null) cb();
+        }
+    }
+}

@@ -1,0 +1,111 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Aetherweave
+{
+    public class PullResult
+    {
+        public CharacterData hero;
+        public bool isNew;
+        public bool featured;
+        public int pullNumber;
+    }
+
+    public class GachaSimulation
+    {
+        public int pulls, count5, count4, count3, featured5, offBanner5;
+        public float averagePullsPer5;
+        public int maxPullsFor5;
+        public int[] histogram = new int[10];
+        public Dictionary<string, int> perHero = new Dictionary<string, int>();
+    }
+
+    /// <summary>Summon logic. Pure: works on a PitySave so the Gacha Lab can simulate without touching the player's save.</summary>
+    public static class Gacha
+    {
+        public static List<CharacterData> Pool(GameDatabase db, int rarity)
+        {
+            var list = new List<CharacterData>();
+            foreach (var c in db.characters)
+                if (c != null && c.rarity == rarity && c.inGachaPool && !c.limited) list.Add(c);
+            return list;
+        }
+
+        static CharacterData Pick(List<CharacterData> l, System.Random rng)
+        {
+            return l.Count == 0 ? null : l[rng.Next(l.Count)];
+        }
+
+        public static PullResult Roll(GameDatabase db, BannerData banner, PitySave p, System.Random rng)
+        {
+            var cfg = db.gacha;
+            p.pity5++; p.pity4++;
+            var res = new PullResult { pullNumber = p.pity5 };
+            double r = rng.NextDouble();
+            float p5 = cfg.Rate5At(p.pity5);
+            int rarity = r < p5 ? 5 : (p.pity4 >= cfg.pity4 || r < p5 + cfg.rate4) ? 4 : 3;
+            if (rarity == 5)
+            {
+                p.pity5 = 0;
+                if (banner.featured5 != null)
+                {
+                    if (p.guaranteed || rng.NextDouble() < banner.featured5Chance) { res.hero = banner.featured5; res.featured = true; p.guaranteed = false; }
+                    else { res.hero = Pick(Pool(db, 5), rng); p.guaranteed = true; }
+                }
+                else res.hero = Pick(Pool(db, 5), rng);
+                if (res.hero == null) rarity = 4;
+            }
+            if (rarity == 4 && res.hero == null)
+            {
+                p.pity4 = 0;
+                if (banner.featured4 != null && banner.featured4.Count > 0 && rng.NextDouble() < banner.featured4Chance)
+                { res.hero = Pick(banner.featured4, rng); res.featured = true; }
+                else res.hero = Pick(Pool(db, 4), rng);
+                if (res.hero == null) rarity = 3;
+            }
+            if (res.hero == null) res.hero = Pick(Pool(db, 3), rng);
+            return res;
+        }
+
+        /// <summary>Adds a pulled hero to the save: new hero, or an awakening for a duplicate.</summary>
+        public static void Grant(PullResult r)
+        {
+            if (r.hero == null) return;
+            var h = Game.Owned(r.hero.id);
+            if (h == null) { Game.Save.heroes.Add(new HeroSave { id = r.hero.id }); r.isNew = true; return; }
+            if (h.awakening < Game.DB.gacha.maxAwakening) h.awakening++;
+            else Game.Save.gold += r.hero.rarity * Game.DB.gacha.overflowGoldPerStar;
+        }
+
+        public static GachaSimulation Simulate(GameDatabase db, BannerData banner, int pulls, int seed)
+        {
+            var rng = new System.Random(seed);
+            var p = new PitySave { bannerId = "sim" };
+            var s = new GachaSimulation { pulls = pulls };
+            int since = 0, total5Pulls = 0;
+            for (int i = 0; i < pulls; i++)
+            {
+                since++;
+                var r = Roll(db, banner, p, rng);
+                if (r.hero == null) continue;
+                int n;
+                s.perHero.TryGetValue(r.hero.id, out n);
+                s.perHero[r.hero.id] = n + 1;
+                if (r.hero.rarity == 5)
+                {
+                    s.count5++;
+                    if (r.featured) s.featured5++; else s.offBanner5++;
+                    total5Pulls += since;
+                    s.maxPullsFor5 = Mathf.Max(s.maxPullsFor5, since);
+                    int bucket = Mathf.Clamp((since - 1) / 10, 0, s.histogram.Length - 1);
+                    s.histogram[bucket]++;
+                    since = 0;
+                }
+                else if (r.hero.rarity == 4) s.count4++;
+                else s.count3++;
+            }
+            s.averagePullsPer5 = s.count5 > 0 ? (float)total5Pulls / s.count5 : 0;
+            return s;
+        }
+    }
+}

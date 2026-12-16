@@ -1,0 +1,105 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aetherweave
+{
+    public class CampaignScreen : GameScreen
+    {
+        public override void Build()
+        {
+            var content = UI.Scroll(root, 18, 36);
+            int power = Game.TeamPower();
+            Widgets.Header(content, "Campaign", "Team power " + power.ToString("N0") + ". First clears award " + Game.DB.battle.firstClearGems + " Aether Gems. Each stage opens with a story scene.");
+            var stages = Game.DB.stages;
+            int chapters = 0;
+            foreach (var s in stages) if (s != null) chapters = Mathf.Max(chapters, s.chapter + 1);
+            for (int ch = 0; ch < chapters; ch++)
+            {
+                var list = new List<int>();
+                for (int i = 0; i < stages.Count; i++) if (stages[i] != null && stages[i].chapter == ch) list.Add(i);
+                if (list.Count == 0) continue;
+                var ht = UI.Text(content, Game.DB.ChapterName(ch), 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                UI.Size(ht, -1, 50);
+                var grid = Widgets.GridOf(content, new Vector2(420, 190), list.Count, 1800);
+                foreach (int i in list) StageCard(grid, i, power);
+            }
+        }
+
+        void StageCard(Transform grid, int index, int power)
+        {
+            var s = Game.DB.stages[index];
+            bool open = Game.IsStageOpen(index);
+            bool cleared = Game.Save.cleared.Contains(s.id);
+            var card = UI.Panel(grid, open ? UI.PanelColor : new Color(0.08f, 0.05f, 0.12f, 0.8f));
+            if (s.isBoss) UI.Outline(card, new Color(0.91f, 0.25f, 0.23f, 0.9f), 3);
+            UI.VLayout(card, 6, 20);
+            var id = UI.Text(card.transform, s.id + (s.isBoss ? "  ·  Boss" : ""), 24, open ? UI.Gold : UI.Mute, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Size(id, -1, 30);
+            var n = UI.Text(card.transform, s.displayName, 30, open ? UI.Ink : UI.Mute, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Size(n, -1, 38);
+            var els = Widgets.Row(card.transform, 30, 6);
+            var seen = new HashSet<Element>();
+            foreach (var w in s.waves) foreach (var e in w.enemies) if (e != null && seen.Add(e.element)) UI.ElementIcon(els, e.element, 28);
+            string status = cleared ? "<color=#7ee0a0><b>Cleared</b></color>" : open ? "" : "Locked";
+            var info = UI.Text(card.transform, "<color=" + (power >= s.RecommendedPower ? "#bdb0c9" : "#ff9a8a") + ">Recommended " + s.RecommendedPower.ToString("N0") + " · " + s.waves.Count + " waves</color>   " + status, 20, UI.Mute);
+            UI.Size(info, -1, 30);
+            if (open) UI.Click(card, () => Prepare(s));
+        }
+
+        public static bool playIntro = true;
+
+        static void Prepare(StageData s)
+        {
+            var m = GameRoot.I.Modal(1100);
+            GameRoot.ModalTitle(m, s.id + " · " + s.displayName);
+            GameRoot.ModalText(m, s.waves.Count + " waves · enemy level " + s.level, 24, UI.Mute);
+            var enemies = Widgets.Row(m, 40, 10);
+            var seen = new HashSet<EnemyData>();
+            foreach (var w in s.waves) foreach (var e in w.enemies) if (e != null && seen.Add(e)) UI.Tag(enemies, e.displayName, ElementInfo.Color(e.element));
+            var tt = UI.Text(m, "Your team", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Size(tt, -1, 40);
+            var team = Game.Team();
+            var row = Widgets.Row(m, 250, 14);
+            foreach (var c in team)
+            {
+                var holder = UI.Node("H", row); UI.Size(holder, 180, 240);
+                Widgets.HeroCard(holder, c, null);
+                UI.Fill(holder.GetChild(0).GetComponent<RectTransform>());
+            }
+            if (team.Count == 0) { var e = UI.Text(row, "Your team is empty.", 26, UI.Red); UI.Size(e, 600, 60); }
+            bool seenIntro = Game.Save.seenIntros.Contains(s.id);
+            if (s.introScene != null)
+            {
+                playIntro = !seenIntro;
+                var toggle = UI.Button(m, IntroLabel(s), null, BtnStyle.Dark, 22);
+                UI.Size(toggle, -1, 54);
+                toggle.onClick.AddListener(() => { playIntro = !playIntro; toggle.GetComponentsInChildren<Text>(true)[0].text = IntroLabel(s); });
+            }
+            var br = GameRoot.ButtonRow(m);
+            var go = UI.Button(br, "Battle", () => { GameRoot.I.CloseModal(); StartStage(s, s.introScene != null && playIntro); }, BtnStyle.Gold, 30);
+            UI.Size(go, 260, 70);
+            go.interactable = team.Count > 0;
+            UI.Size(UI.Button(br, "Edit team", () => GameRoot.I.Navigate(ScreenId.Team), BtnStyle.Dark), 220, 64);
+            UI.Size(UI.Button(br, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 64);
+        }
+
+        static string IntroLabel(StageData s)
+        {
+            return "Story intro: " + (playIntro ? "On" : "Off") + "   (" + s.introScene.title + ")";
+        }
+
+        /// <summary>Plays the stage's intro cutscene (if asked), then starts the battle.</summary>
+        public static void StartStage(StageData s, bool withIntro)
+        {
+            if (Game.Team().Count == 0) { GameRoot.I.Toast("Add heroes to your team first"); return; }
+            GameRoot.I.CloseAllModals();
+            if (withIntro && s.introScene != null)
+            {
+                if (!Game.Save.seenIntros.Contains(s.id)) { Game.Save.seenIntros.Add(s.id); Game.Commit(); }
+                GameRoot.I.Story.Play(s.introScene, () => GameRoot.I.Navigate(ScreenId.Battle, s), -1, null, "Stage " + s.id);
+            }
+            else GameRoot.I.Navigate(ScreenId.Battle, s);
+        }
+    }
+}

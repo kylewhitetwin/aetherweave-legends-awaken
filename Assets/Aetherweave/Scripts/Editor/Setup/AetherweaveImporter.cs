@@ -1,0 +1,52 @@
+using UnityEditor;
+using UnityEngine;
+
+namespace Aetherweave.EditorTools
+{
+    /// <summary>Import rules for game art: sprites everywhere; portraits readable and uncompressed so the game can fade their edges.</summary>
+    public class AetherweaveImporter : AssetPostprocessor
+    {
+        public const string ArtRoot = "Assets/Aetherweave/Art";
+
+        void OnPreprocessTexture()
+        {
+            if (!assetPath.StartsWith(ArtRoot)) return;
+            var ti = (TextureImporter)assetImporter;
+            ApplySettings(ti, assetPath);
+        }
+
+        public static bool NeedsReadable(string path)
+        {
+            return path.Contains("/Portraits/") || path.Contains("/Enemies/") || path.Contains("/Costumes/");
+        }
+
+        public static void ApplySettings(TextureImporter ti, string path)
+        {
+            ti.textureType = TextureImporterType.Sprite;
+            ti.spriteImportMode = SpriteImportMode.Single;
+            ti.mipmapEnabled = false;
+            ti.alphaIsTransparency = true;
+            if (NeedsReadable(path))
+            {
+                ti.isReadable = true;
+                ti.textureCompression = TextureImporterCompression.Uncompressed;
+                ti.maxTextureSize = 1024;
+            }
+            else ti.maxTextureSize = 2048;
+        }
+
+        /// <summary>Makes any sprite usable as a faded portrait (Read/Write on, uncompressed). Used by the Character Lab.</summary>
+        public static void MakePortraitReady(Sprite s)
+        {
+            if (s == null) return;
+            string path = AssetDatabase.GetAssetPath(s);
+            var ti = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (ti == null) return;
+            if (ti.textureType == TextureImporterType.Sprite && ti.isReadable && ti.textureCompression == TextureImporterCompression.Uncompressed) return;
+            ti.textureType = TextureImporterType.Sprite;
+            ti.isReadable = true;
+            ti.textureCompression = TextureImporterCompression.Uncompressed;
+            ti.SaveAndReimport();
+        }
+    }
+}
