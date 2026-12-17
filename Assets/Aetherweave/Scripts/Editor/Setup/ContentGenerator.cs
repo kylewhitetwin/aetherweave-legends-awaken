@@ -20,7 +20,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 9;
+        public const int ContentVersion = 10;
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -35,7 +35,7 @@ namespace Aetherweave.EditorTools
                 {
                     SessionState.SetBool("aw.updateAsked", true);
                     if (EditorUtility.DisplayDialog("Aetherweave content update",
-                        "This version renames Noct's violin to a bone lute and fixes pronouns so every playable character is male" + (db.contentVersion < 6 ? ", and turns archetypes into classes (Guardian, Striker, Afflictor, Controller, Support, Healer, Duelist, Specialist) with new moves, poison, paralysis, slows and counters, class weapons, and rebalanced battles" : "") + (db.contentVersion < 5 ? ", plus the title screen, ascension and the Totem Hall, the Fangforge weapon banner, relics and the Wyrmroot Depths" : "") + (db.contentVersion < 4 ? ", plus two battle towers, move levels, the Ember element and a 5% 5-star rate" : "") + (db.contentVersion < 3 ? ", plus the Dawnfeather Festival event, stamina, the 5-Star Selector and the Account screen" : "") + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ".\n\n" +
+                        "This version gives the Jadeheart Golem its own art, renames Noct's violin to a bone lute and fixes pronouns so every playable character is male" + (db.contentVersion < 6 ? ", and turns archetypes into classes (Guardian, Striker, Afflictor, Controller, Support, Healer, Duelist, Specialist) with new moves, poison, paralysis, slows and counters, class weapons, and rebalanced battles" : "") + (db.contentVersion < 5 ? ", plus the title screen, ascension and the Totem Hall, the Fangforge weapon banner, relics and the Wyrmroot Depths" : "") + (db.contentVersion < 4 ? ", plus two battle towers, move levels, the Ember element and a 5% 5-star rate" : "") + (db.contentVersion < 3 ? ", plus the Dawnfeather Festival event, stamina, the 5-Star Selector and the Account screen" : "") + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ".\n\n" +
                         "Update now? Monsters, stages, stage and event cutscenes, the shop, events, towers, weapons and the dungeon are rebuilt. Your heroes, hero stories and banners are kept; the pity and ascension settings are updated.",
                         "Update now", "Later"))
                         Update(true);
@@ -302,7 +302,7 @@ namespace Aetherweave.EditorTools
                     e.effect = skillFx[e.element];
                 }
                 if (je.tint != null && je.tint.Length >= 3) e.tint = new Color(je.tint[0], je.tint[1], je.tint[2], 1f);
-                if (!string.IsNullOrEmpty(je.art) && e.bossHero == null) e.effect = ultFx[e.element];
+                if ((je.boss || !string.IsNullOrEmpty(je.art)) && e.bossHero == null) e.effect = ultFx[e.element];
                 EditorUtility.SetDirty(e);
                 db.enemies.Add(e);
             }

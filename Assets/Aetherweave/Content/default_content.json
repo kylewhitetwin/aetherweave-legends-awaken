@@ -790,12 +790,6 @@
    "id": "ev_golem",
    "name": "Jadeheart Golem",
    "element": "verdant",
-   "art": "sungolem",
-   "tint": [
-    0.62,
-    1.0,
-    0.72
-   ],
    "hpMul": 5.0,
    "atkMul": 1.5,
    "defMul": 1.3,
