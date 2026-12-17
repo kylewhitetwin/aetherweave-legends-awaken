@@ -180,7 +180,7 @@ namespace Aetherweave
             UI.Fill(num.rectTransform, 16, 12, 16, 150);
             if (cleared)
             {
-                var ok = UI.Text(card.transform, "Cleared", 18, UI.Green, TextAnchor.UpperRight, false, FontStyle.Bold);
+                var ok = UI.Text(card.transform, EventSys.CanSkip(e, m) ? "Cleared · Skip" : "Cleared", 18, UI.Green, TextAnchor.UpperRight, false, FontStyle.Bold);
                 UI.Fill(ok.rectTransform, 16, 12, 16, 150);
             }
             var nm = UI.Text(card.transform, m.displayName, 25, open ? UI.Ink : UI.Mute, TextAnchor.UpperLeft, true, FontStyle.Bold);
@@ -228,7 +228,7 @@ namespace Aetherweave
             rw += "\n+" + m.currencyReward + " " + e.currencyName + "s per win";
             var rt = UI.Text(card.transform, rw, 19, UI.Ink, TextAnchor.UpperLeft);
             UI.Fill(rt.rectTransform, 182, 118, 14, 50);
-            var cost = UI.Text(card.transform, (open ? "" : "Locked  ·  ") + m.staminaCost + " stamina" + (cleared ? "  ·  Cleared" : ""), 19, open ? (Color)new Color32(127, 224, 122, 255) : UI.Mute, TextAnchor.LowerLeft, false, FontStyle.Bold);
+            var cost = UI.Text(card.transform, (open ? "" : "Locked  ·  ") + m.staminaCost + " stamina" + (cleared ? (EventSys.CanSkip(e, m) ? "  ·  Cleared · Skip" : "  ·  Cleared") : ""), 19, open ? (Color)new Color32(127, 224, 122, 255) : UI.Mute, TextAnchor.LowerLeft, false, FontStyle.Bold);
             UI.Fill(cost.rectTransform, 182, 0, 14, 14);
             if (!open) { var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.6f; }
             else UI.Click(card, () => MissionModal(m));
@@ -284,10 +284,57 @@ namespace Aetherweave
             GameRoot.ModalText(md, rewards, 24);
             int st = Account.Stamina;
             GameRoot.ModalText(md, "Costs <b>" + m.staminaCost + "</b> stamina   ·   you have " + st + " / " + Account.MaxStamina + "   ·   team power " + Game.TeamPower().ToString("N0") + (m.stage != null ? "  (recommended " + m.stage.RecommendedPower.ToString("N0") + ")" : ""), 22, st >= m.staminaCost ? UI.Mute : (Color)new Color32(255, 154, 138, 255));
+            if (EventSys.CanSkip(e, m)) SkipRow(md, m);
             var r = GameRoot.ButtonRow(md);
             UI.Size(UI.Button(r, "Start", () => EventSys.Start(e, m)), 240, 66);
             UI.Size(UI.Button(r, "Team", () => GameRoot.I.Navigate(ScreenId.Team), BtnStyle.Dark), 180, 66);
             UI.Size(UI.Button(r, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark), 180, 66);
+        }
+
+        /// <summary>Skip controls for a cleared mission: choose a count, then take the rewards without a battle.</summary>
+        void SkipRow(RectTransform md, EventMission m)
+        {
+            int max = EventSys.MaxSkips(m);
+            int count = Mathf.Clamp(1, 1, Mathf.Max(1, max));
+            var panel = UI.Image(md, new Color(0, 0, 0, 0.35f), UI.Rounded, "Skip");
+            UI.Size(panel, -1, 96);
+            var row = UI.Node("Row", panel.transform);
+            UI.Fill(row, 20, 0, 20, 0);
+            UI.HLayout(row, 12, 0, TextAnchor.MiddleCenter);
+            var label = UI.Text(row, "Skip", 26, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            UI.Size(label, 70, 60);
+            Button go = null;
+            Text countText = null;
+            Action refresh = () =>
+            {
+                countText.text = "×" + count;
+                go.GetComponentsInChildren<Text>(true)[0].text = "Skip ×" + count + "  (" + (EventSys.Cost(m) * count) + " stamina)";
+                go.interactable = max > 0 && count <= max;
+            };
+            UI.Size(UI.Button(row, "−", () => { count = Mathf.Max(1, count - 1); refresh(); }, BtnStyle.Dark, 30), 60, 60);
+            countText = UI.Text(row, "", 28, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            UI.Size(countText, 70, 60);
+            UI.Size(UI.Button(row, "+", () => { count = Mathf.Min(Mathf.Max(1, max), count + 1); refresh(); }, BtnStyle.Dark, 30), 60, 60);
+            UI.Size(UI.Button(row, "Max", () => { count = Mathf.Max(1, max); refresh(); }, BtnStyle.Dark, 22), 90, 60);
+            go = UI.Button(row, "", () =>
+            {
+                var lines = EventSys.Skip(e, m, count);
+                GameRoot.I.CloseAllModals();
+                if (lines.Count == 0) { StaminaUI.ShowRefill("You need " + (EventSys.Cost(m) * count) + " stamina to skip " + count + " time" + (count > 1 ? "s" : "") + "."); return; }
+                AudioManager.I.Sfx("coin");
+                var rm = GameRoot.I.Modal(820);
+                GameRoot.ModalTitle(rm, "Skipped ×" + count);
+                GameRoot.ModalText(rm, m.displayName, 24, UI.Mute);
+                GameRoot.ModalText(rm, string.Join("\n", lines.ToArray()), 28);
+                GameRoot.ModalText(rm, "Stamina " + Account.Stamina + " / " + Account.MaxStamina, 22, UI.Mute);
+                var br = GameRoot.ButtonRow(rm);
+                UI.Size(UI.Button(br, "Again", () => { GameRoot.I.CloseModal(); MissionModal(m); }, BtnStyle.Dark), 200, 64);
+                UI.Size(UI.Button(br, "Done", () => { GameRoot.I.CloseModal(); Rebuild(); }), 200, 64);
+                Rebuild();
+            }, BtnStyle.Gold, 22);
+            UI.Size(go, 420, 60);
+            refresh();
+            if (max <= 0) GameRoot.ModalText(md, "Not enough stamina to skip.", 20, new Color32(255, 154, 138, 255));
         }
 
         // ---------- store ----------

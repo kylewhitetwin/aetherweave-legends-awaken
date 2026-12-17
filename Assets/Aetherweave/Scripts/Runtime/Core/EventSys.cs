@@ -83,6 +83,49 @@ namespace Aetherweave
             return lines;
         }
 
+        // ---------- skip ----------
+
+        public static bool CanSkip(EventData e, EventMission m)
+        {
+            return m != null && m.canSkip && m.kind != EventMissionKind.Story && m.stage != null && Cleared(e, m);
+        }
+
+        /// <summary>How many skips the current stamina pays for.</summary>
+        public static int MaxSkips(EventMission m)
+        {
+            int cost = Mathf.Max(1, Cost(m));
+            return Account.Stamina / cost;
+        }
+
+        /// <summary>Skips a cleared mission several times: spends the stamina and gives the repeatable rewards (currency, gold, hero EXP) at once.</summary>
+        public static List<string> Skip(EventData e, EventMission m, int times)
+        {
+            var lines = new List<string>();
+            if (!CanSkip(e, m) || times <= 0) return lines;
+            if (!Account.Spend(Cost(m) * times)) return lines;
+            var cfg = Game.DB.battle;
+            int cur = m.currencyReward * times;
+            int gold = (cfg.goldBase + m.stage.level * cfg.goldPerLevel) * times;
+            int xp = (cfg.xpRewardBase + m.stage.level * cfg.xpRewardPerLevel) * times;
+            Save(e).currency += cur;
+            Game.Save.gold += gold;
+            var levelled = new List<string>();
+            foreach (var c in Game.Team())
+            {
+                var h = Game.Owned(c.id);
+                if (h == null) continue;
+                int before = h.level;
+                Game.AddXp(h, xp);
+                if (h.level > before) levelled.Add(c.ShortName + " " + h.level);
+            }
+            Game.Commit();
+            if (cur > 0) lines.Add(e.currencyName + "s  <b>+" + cur + "</b>");
+            lines.Add("Gold  <b>+" + gold.ToString("N0") + "</b>");
+            lines.Add("Hero EXP  <b>+" + xp.ToString("N0") + "</b> each (team)");
+            if (levelled.Count > 0) lines.Add("<color=#7ee0a0>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>");
+            return lines;
+        }
+
         public static EventMission Next(EventData e, EventMission m)
         {
             int i = e.missions.IndexOf(m);

@@ -19,6 +19,8 @@ namespace Aetherweave
         public StoryScene scene;
         [Tooltip("Event currency for every win (repeatable).")]
         public int currencyReward = 30;
+        [Tooltip("Once cleared, the mission can be skipped: stamina is spent and the repeatable rewards are given at once.")]
+        public bool canSkip = true;
         [Header("First clear only")]
         public int firstClearTickets;
         public int firstClearGems;
