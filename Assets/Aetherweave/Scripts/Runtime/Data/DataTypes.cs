@@ -15,12 +15,100 @@ namespace Aetherweave
     public enum StatKind { HP, ATK, DEF, SPD }
     public enum MonsterTrait { None, Drain, Harden, Sunder, Weaken, TwinStrike, Enrage }
     public enum AuraShape { Bubble, Ring, Hexagon }
-    public enum ShopSection { Deals, Armory, Summoning, Supplies, Exchange }
-    public enum ShopItemKind { Gems, Gold, SummonTicket, Gear, XpTonic, BondTreat, AwakeningShard, Selector, StaminaDrink, EventCurrency, SkillScroll, ElderTome }
+    public enum ShopSection { Deals, Armory, Summoning, Supplies, Exchange, TotemHall }
+    public enum ShopItemKind { Gems, Gold, SummonTicket, Gear, XpTonic, BondTreat, AwakeningShard, Selector, StaminaDrink, EventCurrency, SkillScroll, ElderTome, FangCrystal, Totem3, Totem4, Totem5, Moonglint }
     public enum TowerRule { None, MaxRarity, SingleElement }
     public enum MoveKind { Attack, Skill, Ultimate }
     public enum EventMissionKind { Battle, Story, Trial }
     public enum Currency { Gold, Gems }
+
+    public enum ModKind { HPPct, ATKPct, DEFPct, SPD, CritRate, CritDamage, StartEnergy, SkillPower, UltPower, Healing, DamageReduction }
+
+    /// <summary>A stat change from a weapon, relic or dungeon blessing. Percentages are fractions (0.1 = 10%).</summary>
+    [Serializable]
+    public class StatMod
+    {
+        public ModKind kind;
+        public float value;
+
+        public StatMod() { }
+        public StatMod(ModKind k, float v) { kind = k; value = v; }
+
+        public string Text { get { return ModInfo.Text(kind, value); } }
+    }
+
+    public static class ModInfo
+    {
+        public static string Name(ModKind k)
+        {
+            switch (k)
+            {
+                case ModKind.HPPct: return "HP";
+                case ModKind.ATKPct: return "ATK";
+                case ModKind.DEFPct: return "DEF";
+                case ModKind.SPD: return "SPD";
+                case ModKind.CritRate: return "Crit rate";
+                case ModKind.CritDamage: return "Crit damage";
+                case ModKind.StartEnergy: return "Starting energy";
+                case ModKind.SkillPower: return "Skill power";
+                case ModKind.UltPower: return "Ultimate power";
+                case ModKind.Healing: return "Healing done";
+                case ModKind.DamageReduction: return "Damage taken";
+            }
+            return k.ToString();
+        }
+
+        public static bool Flat(ModKind k) { return k == ModKind.SPD || k == ModKind.StartEnergy; }
+
+        public static string Text(ModKind k, float v)
+        {
+            if (k == ModKind.DamageReduction) return "Damage taken −" + Mathf.RoundToInt(v * 100) + "%";
+            return Name(k) + " +" + (Flat(k) ? Mathf.RoundToInt(v).ToString() : (v * 100).ToString(v * 100 < 10 ? "0.#" : "0") + "%");
+        }
+
+        public static string Summary(ModTotals t)
+        {
+            var parts = new System.Collections.Generic.List<string>();
+            if (t.hpPct > 0) parts.Add(Text(ModKind.HPPct, t.hpPct));
+            if (t.atkPct > 0) parts.Add(Text(ModKind.ATKPct, t.atkPct));
+            if (t.defPct > 0) parts.Add(Text(ModKind.DEFPct, t.defPct));
+            if (t.spd > 0) parts.Add(Text(ModKind.SPD, t.spd));
+            if (t.critRate > 0) parts.Add(Text(ModKind.CritRate, t.critRate));
+            if (t.critDamage > 0) parts.Add(Text(ModKind.CritDamage, t.critDamage));
+            if (t.startEnergy > 0) parts.Add(Text(ModKind.StartEnergy, t.startEnergy));
+            if (t.skillPower > 0) parts.Add(Text(ModKind.SkillPower, t.skillPower));
+            if (t.ultPower > 0) parts.Add(Text(ModKind.UltPower, t.ultPower));
+            if (t.healing > 0) parts.Add(Text(ModKind.Healing, t.healing));
+            if (t.damageReduction > 0) parts.Add(Text(ModKind.DamageReduction, t.damageReduction));
+            return string.Join(" · ", parts.ToArray());
+        }
+    }
+
+    /// <summary>All modifiers on a hero, summed.</summary>
+    public class ModTotals
+    {
+        public float hpPct, atkPct, defPct, spd, critRate, critDamage, startEnergy, skillPower, ultPower, healing, damageReduction;
+
+        public void Add(StatMod m, float scale = 1f)
+        {
+            if (m == null) return;
+            float v = m.value * scale;
+            switch (m.kind)
+            {
+                case ModKind.HPPct: hpPct += v; break;
+                case ModKind.ATKPct: atkPct += v; break;
+                case ModKind.DEFPct: defPct += v; break;
+                case ModKind.SPD: spd += v; break;
+                case ModKind.CritRate: critRate += v; break;
+                case ModKind.CritDamage: critDamage += v; break;
+                case ModKind.StartEnergy: startEnergy += v; break;
+                case ModKind.SkillPower: skillPower += v; break;
+                case ModKind.UltPower: ultPower += v; break;
+                case ModKind.Healing: healing += v; break;
+                case ModKind.DamageReduction: damageReduction += v; break;
+            }
+        }
+    }
 
     [Serializable]
     public class RewardItem

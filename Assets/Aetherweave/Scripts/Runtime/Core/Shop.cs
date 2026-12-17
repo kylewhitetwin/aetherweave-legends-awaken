@@ -51,6 +51,31 @@ namespace Aetherweave
             return true;
         }
 
+        // ---------- Totem Hall: each hero's own Totems ----------
+        public const int HeroTotemDaily = 10;
+
+        public static int HeroTotemPrice(CharacterData c) { return c.rarity >= 5 ? 120 : c.rarity == 4 ? 60 : 30; }
+
+        public static int HeroTotemLeft(CharacterData c)
+        {
+            return Mathf.Max(0, HeroTotemDaily - Bought("totem_" + c.id));
+        }
+
+        public static bool BuyHeroTotems(CharacterData c, int n)
+        {
+            Daily();
+            int cost = HeroTotemPrice(c) * n;
+            if (n <= 0 || HeroTotemLeft(c) < n || Game.Save.gems < cost) return false;
+            Game.Save.gems -= cost;
+            PurchaseCount pc = null;
+            foreach (var x in Game.Save.purchases) if (x.id == "totem_" + c.id) pc = x;
+            if (pc == null) { pc = new PurchaseCount { id = "totem_" + c.id }; Game.Save.purchases.Add(pc); }
+            pc.count += n;
+            Ascension.AddTotems(c.id, n);
+            Game.Commit();
+            return true;
+        }
+
         public static List<ShopItem> ArmoryStock()
         {
             Daily();
@@ -129,6 +154,11 @@ namespace Aetherweave
             switch (i.kind)
             {
                 case ShopItemKind.Selector: s.selectors += i.amount; return "+" + i.amount + " 5-Star Selector. Use it in Account > Inventory";
+                case ShopItemKind.FangCrystal: s.fangCrystals += i.amount; return "+" + i.amount + " Fang Crystal" + (i.amount > 1 ? "s" : "");
+                case ShopItemKind.Moonglint: s.moonglints += i.amount; return "+" + i.amount + " Moonglints";
+                case ShopItemKind.Totem3: Ascension.AddGeneral(3, i.amount); return "+" + i.amount + " Bronze Totem" + (i.amount > 1 ? "s" : "");
+                case ShopItemKind.Totem4: Ascension.AddGeneral(4, i.amount); return "+" + i.amount + " Silver Totem" + (i.amount > 1 ? "s" : "");
+                case ShopItemKind.Totem5: Ascension.AddGeneral(5, i.amount); return "+" + i.amount + " Gold Totem" + (i.amount > 1 ? "s" : "");
                 case ShopItemKind.SkillScroll: s.scrolls += i.amount; return "+" + i.amount + " Wildlore Scroll" + (i.amount > 1 ? "s" : "");
                 case ShopItemKind.ElderTome: s.tomes += i.amount; return "+" + i.amount + " Elder Tome" + (i.amount > 1 ? "s" : "");
                 case ShopItemKind.StaminaDrink: s.staminaDrinks += i.amount; return "+" + i.amount + " Stamina Drink" + (i.amount > 1 ? "s" : "");
@@ -141,10 +171,10 @@ namespace Aetherweave
                 case ShopItemKind.SummonTicket: s.tickets += i.amount; return "+" + i.amount + " Summon Ticket" + (i.amount > 1 ? "s" : "");
                 case ShopItemKind.XpTonic: s.tonics += i.amount; return "+" + i.amount + " Wild Tonic" + (i.amount > 1 ? "s" : "");
                 case ShopItemKind.BondTreat: s.treats += i.amount; return "+" + i.amount + " Honey Treat" + (i.amount > 1 ? "s" : "");
-                case ShopItemKind.AwakeningShard: s.shards += i.amount; return "+" + i.amount + " Awakening Shard" + (i.amount > 1 ? "s" : "");
-                case ShopItemKind.Gear:
-                    s.gear.Add(new GearItem { id = "g" + (s.gearCounter++), name = i.displayName, slot = i.slot, rarity = i.rarity, stat = i.stat, value = i.statValue });
-                    return i.displayName + " added to your gear";
+                case ShopItemKind.AwakeningShard: s.totem5 += i.amount * 5; return "+" + (i.amount * 5) + " Gold Totems"; // retired item: paid out as Totems
+                case ShopItemKind.Gear: // retired: weapons come from the Fangforge banner now; old gear items pay out gold
+                    s.gold += Mathf.Max(3, i.rarity) * 800 * i.amount;
+                    return "+" + (Mathf.Max(3, i.rarity) * 800 * i.amount).ToString("N0") + " gold";
             }
             return null;
         }
@@ -199,13 +229,6 @@ namespace Aetherweave
             return true;
         }
 
-        public static bool UseShard(HeroSave h)
-        {
-            if (h == null || Game.Save.shards <= 0 || h.awakening >= Game.DB.gacha.maxAwakening) return false;
-            Game.Save.shards--;
-            h.awakening++;
-            Game.Commit();
-            return true;
-        }
+
     }
 }

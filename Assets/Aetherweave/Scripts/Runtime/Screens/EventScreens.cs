@@ -29,7 +29,41 @@ namespace Aetherweave
                 foreach (var t in towers) TowerCard(tg, t);
                 shown += towers.Count;
             }
+            var dg = DungeonSys.Dungeon;
+            if (dg != null)
+            {
+                var dh = UI.Text(content, "Daily Dungeon", 38, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                UI.Size(dh, -1, 56);
+                DungeonCard(content, dg);
+                shown++;
+            }
             if (shown == 0) { var t = UI.Text(content, "No events are running right now. Add one in Aetherweave > Labs > Event Lab.", 28, UI.Mute); UI.Size(t, -1, 60); }
+        }
+
+        static void DungeonCard(Transform parent, DungeonData d)
+        {
+            var card = UI.Image(parent, new Color32(14, 22, 18, 255), UI.Rounded, "Dungeon_" + d.id);
+            UI.Size(card, -1, 300);
+            UI.Outline(card, d.accent, 3);
+            card.gameObject.AddComponent<Mask>();
+            var bg = UI.Image(card.transform, new Color(0.6f, 0.65f, 0.6f, 1f), d.background, "Bg");
+            UI.Fill(bg.rectTransform);
+            var fit = bg.gameObject.AddComponent<AspectRatioFitter>();
+            fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = 16f / 9f;
+            var shade = UI.Image(card.transform, new Color(0.02f, 0.05f, 0.03f, 0.72f), UI.White, "Shade");
+            UI.Fill(shade.rectTransform);
+            var st = DungeonSys.State;
+            var title = UI.Text(card.transform, d.displayName, 48, UI.Gold, TextAnchor.UpperLeft, true, FontStyle.Bold);
+            UI.Shadow(title, 3);
+            UI.Fill(title.rectTransform, 30, 22, 30, 210);
+            var sub = UI.Text(card.transform, d.subtitle + "\n<color=#bdb0c9>" + d.description + "</color>", 22, UI.Ink, TextAnchor.UpperLeft, false, FontStyle.Italic);
+            UI.Fill(sub.rectTransform, 30, 90, 560, 70);
+            string status = !st.started ? "Today's run is ready" : st.finished ? "Today's run is done · " + st.cleared + " / " + d.floors.Count + " floors" : "Run in progress · floor " + (st.cleared + 1) + " / " + d.floors.Count;
+            var prog = UI.Text(card.transform, status, 28, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold);
+            UI.Fill(prog.rectTransform, 30, 220, 500, 22);
+            var go = UI.Button(card.transform, st.finished ? "View" : st.started ? "Continue" : "Enter", () => GameRoot.I.Navigate(ScreenId.Dungeon), BtnStyle.Gold, 26);
+            UI.Place(go.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 20), new Vector2(220, 64));
+            UI.Click(card, () => GameRoot.I.Navigate(ScreenId.Dungeon));
         }
 
         static void TowerCard(Transform parent, TowerData t)

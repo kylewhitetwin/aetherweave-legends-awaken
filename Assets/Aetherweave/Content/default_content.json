@@ -5742,18 +5742,6 @@
     "icon": "treat"
    },
    {
-    "id": "shard",
-    "name": "Awakening Shard",
-    "desc": "Awakens any hero by one level (+8% stats).",
-    "kind": "AwakeningShard",
-    "section": "Supplies",
-    "currency": "Gems",
-    "price": 900,
-    "amount": 1,
-    "dailyLimit": 2,
-    "icon": "shard"
-   },
-   {
     "id": "gems_gold",
     "name": "Gem Exchange",
     "desc": "Trade gold for Aether Gems. Five a day.",
@@ -5799,153 +5787,69 @@
     "amount": 1,
     "dailyLimit": 3,
     "icon": "stamina"
+   },
+   {
+    "id": "fang1",
+    "name": "Fang Crystal",
+    "desc": "One weapon summon on the Fangforge banner. Three a day.",
+    "kind": "FangCrystal",
+    "section": "Summoning",
+    "currency": "Gems",
+    "price": 180,
+    "amount": 1,
+    "dailyLimit": 3,
+    "icon": "fang"
+   },
+   {
+    "id": "th_bronze",
+    "name": "Bronze Totem",
+    "desc": "Ascends any 3-star hero. Counts toward one rank.",
+    "kind": "Totem3",
+    "section": "TotemHall",
+    "currency": "Gold",
+    "price": 3000,
+    "amount": 1,
+    "dailyLimit": 10,
+    "icon": "totem_3"
+   },
+   {
+    "id": "th_silver",
+    "name": "Silver Totem",
+    "desc": "Ascends any 4-star hero. Counts toward one rank.",
+    "kind": "Totem4",
+    "section": "TotemHall",
+    "currency": "Gems",
+    "price": 60,
+    "amount": 1,
+    "dailyLimit": 10,
+    "icon": "totem_4"
+   },
+   {
+    "id": "th_gold",
+    "name": "Gold Totem",
+    "desc": "Ascends any 5-star hero. Counts toward one rank.",
+    "kind": "Totem5",
+    "section": "TotemHall",
+    "currency": "Gems",
+    "price": 150,
+    "amount": 1,
+    "dailyLimit": 6,
+    "icon": "totem_5"
+   },
+   {
+    "id": "th_gold_bundle",
+    "name": "Gold Totem Bundle",
+    "desc": "Ten Gold Totems at a discount. Once a day.",
+    "kind": "Totem5",
+    "section": "TotemHall",
+    "currency": "Gems",
+    "price": 1200,
+    "amount": 10,
+    "dailyLimit": 1,
+    "icon": "totem_5"
    }
   ],
-  "gear": [
-   {
-    "id": "w_talon",
-    "name": "Sunforged Talon",
-    "slot": "Weapon",
-    "rarity": 3,
-    "stat": "ATK",
-    "value": 18,
-    "currency": "Gold",
-    "price": 2500,
-    "icon": "claw"
-   },
-   {
-    "id": "w_thorn",
-    "name": "Thornsteel Edge",
-    "slot": "Weapon",
-    "rarity": 3,
-    "stat": "ATK",
-    "value": 18,
-    "currency": "Gold",
-    "price": 2500,
-    "icon": "blade"
-   },
-   {
-    "id": "w_bow",
-    "name": "Windstring Bow",
-    "slot": "Weapon",
-    "rarity": 3,
-    "stat": "ATK",
-    "value": 20,
-    "currency": "Gold",
-    "price": 2800,
-    "icon": "bow"
-   },
-   {
-    "id": "w_axe",
-    "name": "Ironhide Cleaver",
-    "slot": "Weapon",
-    "rarity": 4,
-    "stat": "ATK",
-    "value": 30,
-    "currency": "Gold",
-    "price": 7000,
-    "icon": "axe"
-   },
-   {
-    "id": "w_staff",
-    "name": "Moonshard Staff",
-    "slot": "Weapon",
-    "rarity": 4,
-    "stat": "ATK",
-    "value": 30,
-    "currency": "Gold",
-    "price": 7000,
-    "icon": "staff"
-   },
-   {
-    "id": "w_fang",
-    "name": "Tidebreaker Fang",
-    "slot": "Weapon",
-    "rarity": 4,
-    "stat": "ATK",
-    "value": 32,
-    "currency": "Gems",
-    "price": 300,
-    "icon": "claw"
-   },
-   {
-    "id": "w_jade",
-    "name": "Jade Obsidian Claw",
-    "slot": "Weapon",
-    "rarity": 5,
-    "stat": "ATK",
-    "value": 46,
-    "currency": "Gems",
-    "price": 900,
-    "icon": "claw"
-   },
-   {
-    "id": "w_dawn",
-    "name": "Dawnbreaker Blade",
-    "slot": "Weapon",
-    "rarity": 5,
-    "stat": "ATK",
-    "value": 46,
-    "currency": "Gems",
-    "price": 900,
-    "icon": "blade"
-   },
-   {
-    "id": "r_charm",
-    "name": "Owl-feather Charm",
-    "slot": "Relic",
-    "rarity": 3,
-    "stat": "DEF",
-    "value": 11,
-    "currency": "Gold",
-    "price": 2200,
-    "icon": "charm"
-   },
-   {
-    "id": "r_locket",
-    "name": "Pearl Locket",
-    "slot": "Relic",
-    "rarity": 4,
-    "stat": "HP",
-    "value": 200,
-    "currency": "Gold",
-    "price": 6500,
-    "icon": "locket"
-   },
-   {
-    "id": "r_lantern",
-    "name": "Lantern of Dawn",
-    "slot": "Relic",
-    "rarity": 4,
-    "stat": "SPD",
-    "value": 5,
-    "currency": "Gems",
-    "price": 280,
-    "icon": "lantern"
-   },
-   {
-    "id": "r_card",
-    "name": "Lucky Card",
-    "slot": "Relic",
-    "rarity": 5,
-    "stat": "SPD",
-    "value": 8,
-    "currency": "Gems",
-    "price": 850,
-    "icon": "charm"
-   },
-   {
-    "id": "r_rosary",
-    "name": "Briar Rosary",
-    "slot": "Relic",
-    "rarity": 5,
-    "stat": "HP",
-    "value": 310,
-    "currency": "Gems",
-    "price": 850,
-    "icon": "locket"
-   }
-  ]
+  "gear": []
  },
  "events": [
   {
@@ -6308,7 +6212,7 @@
      "name": "Trial of Stone",
      "kind": "Trial",
      "desc": "Strength. The Jadeheart Golem hardens its shell every few turns; burst it down.",
-     "level": 30,
+     "level": 33,
      "waves": [
       {
        "enemies": [
@@ -6335,7 +6239,7 @@
      "name": "Trial of Wings",
      "kind": "Trial",
      "desc": "Speed. Quetzal strikes twice; keep shields and heals ready.",
-     "level": 34,
+     "level": 38,
      "waves": [
       {
        "enemies": [
@@ -6361,7 +6265,7 @@
      "name": "Trial of the Sun",
      "kind": "Trial",
      "desc": "Heart. Shadow Tezca grows stronger when hurt. Defend, then strike together.",
-     "level": 40,
+     "level": 45,
      "waves": [
       {
        "enemies": [
@@ -6400,51 +6304,44 @@
      "dailyLimit": 0
     },
     {
-     "id": "es_talon",
-     "name": "Festival Talon",
-     "desc": "4-star weapon made for the festival. Event exclusive.",
-     "kind": "Gear",
-     "price": 500,
+     "id": "es_gold_totem",
+     "name": "Gold Totem",
+     "desc": "Ascends any 5-star hero. Five in stock.",
+     "kind": "Totem5",
+     "price": 400,
      "amount": 1,
-     "lifetimeLimit": 1,
-     "icon": "claw",
-     "section": "Deals",
-     "currency": "Gold",
-     "dailyLimit": 0,
-     "slot": "Weapon",
-     "rarity": 4,
-     "stat": "ATK",
-     "value": 34
+     "lifetimeLimit": 5,
+     "icon": "totem_5"
     },
     {
-     "id": "es_plume",
-     "name": "Sunrise Plume Charm",
-     "desc": "5-star relic. A feather from the Herald's Plume.",
-     "kind": "Gear",
-     "price": 900,
+     "id": "es_silver_totem",
+     "name": "Silver Totem",
+     "desc": "Ascends any 4-star hero. Ten in stock.",
+     "kind": "Totem4",
+     "price": 150,
      "amount": 1,
-     "lifetimeLimit": 1,
-     "icon": "charm",
-     "section": "Deals",
-     "currency": "Gold",
-     "dailyLimit": 0,
-     "slot": "Relic",
-     "rarity": 5,
-     "stat": "SPD",
-     "value": 9
+     "lifetimeLimit": 10,
+     "icon": "totem_4"
     },
     {
-     "id": "es_shard",
-     "name": "Awakening Shard",
-     "desc": "Awaken any hero by one level.",
-     "kind": "AwakeningShard",
-     "price": 600,
+     "id": "es_bronze_totem",
+     "name": "Bronze Totem",
+     "desc": "Ascends any 3-star hero. Fifteen in stock.",
+     "kind": "Totem3",
+     "price": 60,
      "amount": 1,
-     "lifetimeLimit": 2,
-     "icon": "shard",
-     "section": "Deals",
-     "currency": "Gold",
-     "dailyLimit": 0
+     "lifetimeLimit": 15,
+     "icon": "totem_3"
+    },
+    {
+     "id": "es_fang",
+     "name": "Fang Crystal",
+     "desc": "One weapon summon. Five in stock.",
+     "kind": "FangCrystal",
+     "price": 350,
+     "amount": 1,
+     "lifetimeLimit": 5,
+     "icon": "fang"
     },
     {
      "id": "es_drink",
@@ -6556,6 +6453,11 @@
    "code": "HONEYCAKE",
    "kind": "BondTreat",
    "amount": 3
+  },
+  {
+   "code": "FANGFORGE",
+   "kind": "FangCrystal",
+   "amount": 5
   }
  ],
  "towers": [
@@ -6598,6 +6500,10 @@
       {
        "kind": "Gold",
        "amount": 2250
+      },
+      {
+       "kind": "Totem3",
+       "amount": 2
       }
      ]
     },
@@ -6625,6 +6531,10 @@
       {
        "kind": "Gold",
        "amount": 2500
+      },
+      {
+       "kind": "Totem3",
+       "amount": 2
       }
      ]
     },
@@ -6652,6 +6562,10 @@
       {
        "kind": "Gold",
        "amount": 2750
+      },
+      {
+       "kind": "Totem3",
+       "amount": 2
       }
      ]
     },
@@ -6680,6 +6594,10 @@
       {
        "kind": "Gold",
        "amount": 3000
+      },
+      {
+       "kind": "Totem3",
+       "amount": 2
       }
      ]
     },
@@ -6716,11 +6634,19 @@
       {
        "kind": "Gems",
        "amount": 100
+      },
+      {
+       "kind": "Totem3",
+       "amount": 2
+      },
+      {
+       "kind": "Totem4",
+       "amount": 2
       }
      ]
     },
     {
-     "level": 17,
+     "level": 18,
      "waves": [
       {
        "enemies": [
@@ -6750,11 +6676,19 @@
       {
        "kind": "Gold",
        "amount": 3500
+      },
+      {
+       "kind": "Totem3",
+       "amount": 2
+      },
+      {
+       "kind": "Totem4",
+       "amount": 1
       }
      ]
     },
     {
-     "level": 19,
+     "level": 20,
      "waves": [
       {
        "enemies": [
@@ -6784,11 +6718,19 @@
       {
        "kind": "Gold",
        "amount": 3750
+      },
+      {
+       "kind": "Totem3",
+       "amount": 2
+      },
+      {
+       "kind": "Totem4",
+       "amount": 1
       }
      ]
     },
     {
-     "level": 20,
+     "level": 21,
      "waves": [
       {
        "enemies": [
@@ -6818,11 +6760,19 @@
       {
        "kind": "Gold",
        "amount": 4000
+      },
+      {
+       "kind": "Totem3",
+       "amount": 2
+      },
+      {
+       "kind": "Totem4",
+       "amount": 1
       }
      ]
     },
     {
-     "level": 22,
+     "level": 23,
      "waves": [
       {
        "enemies": [
@@ -6854,11 +6804,19 @@
       {
        "kind": "Gold",
        "amount": 4250
+      },
+      {
+       "kind": "Totem3",
+       "amount": 2
+      },
+      {
+       "kind": "Totem4",
+       "amount": 1
       }
      ]
     },
     {
-     "level": 24,
+     "level": 26,
      "waves": [
       {
        "enemies": [
@@ -6898,11 +6856,23 @@
       {
        "kind": "Gems",
        "amount": 100
+      },
+      {
+       "kind": "Totem3",
+       "amount": 2
+      },
+      {
+       "kind": "Totem4",
+       "amount": 1
+      },
+      {
+       "kind": "Totem4",
+       "amount": 2
       }
      ]
     },
     {
-     "level": 26,
+     "level": 28,
      "waves": [
       {
        "enemies": [
@@ -6934,11 +6904,19 @@
       {
        "kind": "Gold",
        "amount": 4750
+      },
+      {
+       "kind": "Totem3",
+       "amount": 2
+      },
+      {
+       "kind": "Totem4",
+       "amount": 1
       }
      ]
     },
     {
-     "level": 28,
+     "level": 31,
      "waves": [
       {
        "enemies": [
@@ -6970,11 +6948,19 @@
       {
        "kind": "Gold",
        "amount": 5000
+      },
+      {
+       "kind": "Totem3",
+       "amount": 2
+      },
+      {
+       "kind": "Totem4",
+       "amount": 1
       }
      ]
     },
     {
-     "level": 29,
+     "level": 32,
      "waves": [
       {
        "enemies": [
@@ -7006,11 +6992,19 @@
       {
        "kind": "Gold",
        "amount": 5250
+      },
+      {
+       "kind": "Totem3",
+       "amount": 3
+      },
+      {
+       "kind": "Totem4",
+       "amount": 1
       }
      ]
     },
     {
-     "level": 31,
+     "level": 35,
      "waves": [
       {
        "enemies": [
@@ -7042,11 +7036,19 @@
       {
        "kind": "Gold",
        "amount": 5500
+      },
+      {
+       "kind": "Totem3",
+       "amount": 3
+      },
+      {
+       "kind": "Totem4",
+       "amount": 1
       }
      ]
     },
     {
-     "level": 33,
+     "level": 37,
      "waves": [
       {
        "enemies": [
@@ -7086,11 +7088,23 @@
       {
        "kind": "Gems",
        "amount": 100
+      },
+      {
+       "kind": "Totem3",
+       "amount": 3
+      },
+      {
+       "kind": "Totem4",
+       "amount": 1
+      },
+      {
+       "kind": "Totem4",
+       "amount": 2
       }
      ]
     },
     {
-     "level": 35,
+     "level": 40,
      "waves": [
       {
        "enemies": [
@@ -7122,11 +7136,19 @@
       {
        "kind": "Gold",
        "amount": 6000
+      },
+      {
+       "kind": "Totem3",
+       "amount": 3
+      },
+      {
+       "kind": "Totem4",
+       "amount": 2
       }
      ]
     },
     {
-     "level": 37,
+     "level": 43,
      "waves": [
       {
        "enemies": [
@@ -7158,11 +7180,19 @@
       {
        "kind": "Gold",
        "amount": 6250
+      },
+      {
+       "kind": "Totem3",
+       "amount": 3
+      },
+      {
+       "kind": "Totem4",
+       "amount": 2
       }
      ]
     },
     {
-     "level": 38,
+     "level": 44,
      "waves": [
       {
        "enemies": [
@@ -7194,11 +7224,19 @@
       {
        "kind": "Gold",
        "amount": 6500
+      },
+      {
+       "kind": "Totem3",
+       "amount": 3
+      },
+      {
+       "kind": "Totem4",
+       "amount": 2
       }
      ]
     },
     {
-     "level": 40,
+     "level": 47,
      "waves": [
       {
        "enemies": [
@@ -7230,11 +7268,19 @@
       {
        "kind": "Gold",
        "amount": 6750
+      },
+      {
+       "kind": "Totem3",
+       "amount": 3
+      },
+      {
+       "kind": "Totem4",
+       "amount": 2
       }
      ]
     },
     {
-     "level": 42,
+     "level": 49,
      "waves": [
       {
        "enemies": [
@@ -7274,11 +7320,23 @@
       {
        "kind": "Gems",
        "amount": 100
+      },
+      {
+       "kind": "Totem3",
+       "amount": 3
+      },
+      {
+       "kind": "Totem4",
+       "amount": 2
+      },
+      {
+       "kind": "Totem4",
+       "amount": 2
       }
      ]
     },
     {
-     "level": 44,
+     "level": 53,
      "waves": [
       {
        "enemies": [
@@ -7310,11 +7368,19 @@
       {
        "kind": "Gold",
        "amount": 7250
+      },
+      {
+       "kind": "Totem3",
+       "amount": 3
+      },
+      {
+       "kind": "Totem4",
+       "amount": 2
       }
      ]
     },
     {
-     "level": 46,
+     "level": 56,
      "waves": [
       {
        "enemies": [
@@ -7346,11 +7412,19 @@
       {
        "kind": "Gold",
        "amount": 7500
+      },
+      {
+       "kind": "Totem3",
+       "amount": 3
+      },
+      {
+       "kind": "Totem4",
+       "amount": 2
       }
      ]
     },
     {
-     "level": 47,
+     "level": 58,
      "waves": [
       {
        "enemies": [
@@ -7382,11 +7456,19 @@
       {
        "kind": "Gold",
        "amount": 7750
+      },
+      {
+       "kind": "Totem3",
+       "amount": 3
+      },
+      {
+       "kind": "Totem4",
+       "amount": 2
       }
      ]
     },
     {
-     "level": 49,
+     "level": 61,
      "waves": [
       {
        "enemies": [
@@ -7418,11 +7500,19 @@
       {
        "kind": "Gold",
        "amount": 8000
+      },
+      {
+       "kind": "Totem3",
+       "amount": 3
+      },
+      {
+       "kind": "Totem4",
+       "amount": 2
       }
      ]
     },
     {
-     "level": 51,
+     "level": 64,
      "waves": [
       {
        "enemies": [
@@ -7470,6 +7560,18 @@
       {
        "kind": "ElderTome",
        "amount": 4
+      },
+      {
+       "kind": "Totem3",
+       "amount": 3
+      },
+      {
+       "kind": "Totem4",
+       "amount": 2
+      },
+      {
+       "kind": "Totem4",
+       "amount": 2
       }
      ]
     }
@@ -7636,6 +7738,10 @@
       {
        "kind": "Gems",
        "amount": 100
+      },
+      {
+       "kind": "FangCrystal",
+       "amount": 1
       }
      ],
      "element": "arcane"
@@ -7676,7 +7782,7 @@
      "element": "verdant"
     },
     {
-     "level": 19,
+     "level": 20,
      "waves": [
       {
        "enemies": [
@@ -7711,7 +7817,7 @@
      "element": "tide"
     },
     {
-     "level": 20,
+     "level": 21,
      "waves": [
       {
        "enemies": [
@@ -7746,7 +7852,7 @@
      "element": "solar"
     },
     {
-     "level": 22,
+     "level": 23,
      "waves": [
       {
        "enemies": [
@@ -7783,7 +7889,7 @@
      "element": "arcane"
     },
     {
-     "level": 24,
+     "level": 25,
      "waves": [
       {
        "enemies": [
@@ -7823,12 +7929,16 @@
       {
        "kind": "Gems",
        "amount": 100
+      },
+      {
+       "kind": "FangCrystal",
+       "amount": 1
       }
      ],
      "element": "ember"
     },
     {
-     "level": 25,
+     "level": 27,
      "waves": [
       {
        "enemies": [
@@ -7865,7 +7975,7 @@
      "element": "tide"
     },
     {
-     "level": 27,
+     "level": 29,
      "waves": [
       {
        "enemies": [
@@ -7902,7 +8012,7 @@
      "element": "solar"
     },
     {
-     "level": 28,
+     "level": 30,
      "waves": [
       {
        "enemies": [
@@ -7939,7 +8049,7 @@
      "element": "arcane"
     },
     {
-     "level": 30,
+     "level": 33,
      "waves": [
       {
        "enemies": [
@@ -7976,7 +8086,7 @@
      "element": "ember"
     },
     {
-     "level": 31,
+     "level": 34,
      "waves": [
       {
        "enemies": [
@@ -8016,12 +8126,16 @@
       {
        "kind": "Gems",
        "amount": 100
+      },
+      {
+       "kind": "FangCrystal",
+       "amount": 1
       }
      ],
      "element": "verdant"
     },
     {
-     "level": 33,
+     "level": 37,
      "waves": [
       {
        "enemies": [
@@ -8058,7 +8172,7 @@
      "element": "solar"
     },
     {
-     "level": 34,
+     "level": 38,
      "waves": [
       {
        "enemies": [
@@ -8095,7 +8209,7 @@
      "element": "arcane"
     },
     {
-     "level": 36,
+     "level": 41,
      "waves": [
       {
        "enemies": [
@@ -8132,7 +8246,7 @@
      "element": "ember"
     },
     {
-     "level": 37,
+     "level": 42,
      "waves": [
       {
        "enemies": [
@@ -8168,7 +8282,7 @@
      "element": "verdant"
     },
     {
-     "level": 39,
+     "level": 45,
      "waves": [
       {
        "enemies": [
@@ -8208,12 +8322,16 @@
       {
        "kind": "Gems",
        "amount": 100
+      },
+      {
+       "kind": "FangCrystal",
+       "amount": 1
       }
      ],
      "element": "tide"
     },
     {
-     "level": 41,
+     "level": 47,
      "waves": [
       {
        "enemies": [
@@ -8247,7 +8365,7 @@
      "element": "arcane"
     },
     {
-     "level": 42,
+     "level": 49,
      "waves": [
       {
        "enemies": [
@@ -8281,7 +8399,7 @@
      "element": "ember"
     },
     {
-     "level": 44,
+     "level": 52,
      "waves": [
       {
        "enemies": [
@@ -8316,7 +8434,7 @@
      "element": "verdant"
     },
     {
-     "level": 45,
+     "level": 54,
      "waves": [
       {
        "enemies": [
@@ -8353,7 +8471,7 @@
      "element": "tide"
     },
     {
-     "level": 45,
+     "level": 54,
      "waves": [
       {
        "enemies": [
@@ -8392,11 +8510,932 @@
       {
        "kind": "ElderTome",
        "amount": 4
+      },
+      {
+       "kind": "FangCrystal",
+       "amount": 1
       }
      ],
      "element": "verdant"
     }
    ]
   }
- ]
+ ],
+ "weapons": [
+  {
+   "id": "sig_tezca",
+   "name": "Sunfang Obsidian Claws",
+   "rarity": 5,
+   "type": "Claws",
+   "atk": 60,
+   "mods": [
+    {
+     "kind": "SPD",
+     "value": 8.0
+    },
+    {
+     "kind": "SkillPower",
+     "value": 0.2
+    }
+   ],
+   "owner": "tezca",
+   "bestFor": "Built for Tezca's relentless openers: speed and skill power keep his claws first and hardest.",
+   "desc": "Tezca's signature obsidian claws.",
+   "pool": false,
+   "icon": "wpn_sig_tezca"
+  },
+  {
+   "id": "sig_hildergrant",
+   "name": "Ember-Gilt Fortune Deck",
+   "rarity": 5,
+   "type": "Cards",
+   "atk": 64,
+   "mods": [
+    {
+     "kind": "CritRate",
+     "value": 0.12
+    },
+    {
+     "kind": "CritDamage",
+     "value": 0.3
+    }
+   ],
+   "owner": "hildergrant",
+   "bestFor": "Best for Hildergrant: crit chance and crit damage turn every card he draws into a jackpot.",
+   "desc": "Hildergrant's signature catalyst · cards.",
+   "pool": true,
+   "icon": "wpn_sig_hildergrant"
+  },
+  {
+   "id": "sig_bartholomew",
+   "name": "Briarward Oath & Blade",
+   "rarity": 5,
+   "type": "Shield",
+   "atk": 60,
+   "mods": [
+    {
+     "kind": "HPPct",
+     "value": 0.18
+    },
+    {
+     "kind": "DamageReduction",
+     "value": 0.08
+    }
+   ],
+   "owner": "bartholomew",
+   "bestFor": "Best for Bartholomew: extra HP and damage reduction let the Briar knight hold the line all fight.",
+   "desc": "Bartholomew's signature sword & shield.",
+   "pool": true,
+   "icon": "wpn_sig_bartholomew"
+  },
+  {
+   "id": "sig_elden",
+   "name": "Codex of Marrowroot",
+   "rarity": 5,
+   "type": "Tome",
+   "atk": 60,
+   "mods": [
+    {
+     "kind": "Healing",
+     "value": 0.25
+    },
+    {
+     "kind": "HPPct",
+     "value": 0.12
+    }
+   ],
+   "owner": "elden",
+   "bestFor": "Best for Elden: stronger healing and a sturdier frame keep the whole team standing.",
+   "desc": "Elden's signature catalyst · codex.",
+   "pool": true,
+   "icon": "wpn_sig_elden"
+  },
+  {
+   "id": "sig_durgan",
+   "name": "Ironhide Mountaincleaver",
+   "rarity": 5,
+   "type": "Greatsword",
+   "atk": 64,
+   "mods": [
+    {
+     "kind": "CritRate",
+     "value": 0.12
+    },
+    {
+     "kind": "CritDamage",
+     "value": 0.3
+    }
+   ],
+   "owner": "durgan",
+   "bestFor": "Best for Durgan: heavy crits make his slow, brutal swings end fights.",
+   "desc": "Durgan's signature claymore.",
+   "pool": true,
+   "icon": "wpn_sig_durgan"
+  },
+  {
+   "id": "sig_caelum",
+   "name": "Virell Starsplitter",
+   "rarity": 5,
+   "type": "Blade",
+   "atk": 64,
+   "mods": [
+    {
+     "kind": "CritRate",
+     "value": 0.12
+    },
+    {
+     "kind": "CritDamage",
+     "value": 0.3
+    }
+   ],
+   "owner": "caelum",
+   "bestFor": "Best for Caelum: sharper crits for an arcane duelist who strikes at weak points.",
+   "desc": "Caelum's signature sword.",
+   "pool": true,
+   "icon": "wpn_sig_caelum"
+  },
+  {
+   "id": "sig_aurelian",
+   "name": "Tidecrown Rapier",
+   "rarity": 5,
+   "type": "Blade",
+   "atk": 60,
+   "mods": [
+    {
+     "kind": "StartEnergy",
+     "value": 20.0
+    },
+    {
+     "kind": "UltPower",
+     "value": 0.2
+    }
+   ],
+   "owner": "aurelian",
+   "bestFor": "Best for Aurelian: starting energy and ultimate power get his tidal ultimate out early and often.",
+   "desc": "Aurelian's signature rapier.",
+   "pool": true,
+   "icon": "wpn_sig_aurelian"
+  },
+  {
+   "id": "sig_vesper",
+   "name": "Duskmane Twinfangs",
+   "rarity": 5,
+   "type": "Dagger",
+   "atk": 64,
+   "mods": [
+    {
+     "kind": "CritRate",
+     "value": 0.12
+    },
+    {
+     "kind": "CritDamage",
+     "value": 0.3
+    }
+   ],
+   "owner": "vesper",
+   "bestFor": "Best for Vesper: crit rate and crit damage reward his quick double strikes.",
+   "desc": "Vesper's signature twin daggers.",
+   "pool": true,
+   "icon": "wpn_sig_vesper"
+  },
+  {
+   "id": "sig_kael",
+   "name": "Emberclaw Katana",
+   "rarity": 4,
+   "type": "Blade",
+   "atk": 46,
+   "mods": [
+    {
+     "kind": "CritRate",
+     "value": 0.09
+    },
+    {
+     "kind": "CritDamage",
+     "value": 0.225
+    }
+   ],
+   "owner": "kael",
+   "bestFor": "Best for Kael: crits stack up fast on a fiery single-target striker.",
+   "desc": "Kael's signature katana.",
+   "pool": true,
+   "icon": "wpn_sig_kael"
+  },
+  {
+   "id": "sig_brannoc",
+   "name": "Stoneholt Bulwark",
+   "rarity": 4,
+   "type": "Shield",
+   "atk": 42,
+   "mods": [
+    {
+     "kind": "HPPct",
+     "value": 0.135
+    },
+    {
+     "kind": "DamageReduction",
+     "value": 0.06
+    }
+   ],
+   "owner": "brannoc",
+   "bestFor": "Best for Brannoc: more HP and less damage taken for the Verdant wall.",
+   "desc": "Brannoc's signature tower shield.",
+   "pool": true,
+   "icon": "wpn_sig_brannoc"
+  },
+  {
+   "id": "sig_rowan",
+   "name": "Thistlebrook Willow",
+   "rarity": 4,
+   "type": "Staff",
+   "atk": 42,
+   "mods": [
+    {
+     "kind": "Healing",
+     "value": 0.188
+    },
+    {
+     "kind": "HPPct",
+     "value": 0.09
+    }
+   ],
+   "owner": "rowan",
+   "bestFor": "Best for Rowan: bigger heals and extra HP keep his mending steady.",
+   "desc": "Rowan's signature willow staff.",
+   "pool": true,
+   "icon": "wpn_sig_rowan"
+  },
+  {
+   "id": "sig_marrek",
+   "name": "Tidewell Leviathan Harpoon",
+   "rarity": 4,
+   "type": "Spear",
+   "atk": 46,
+   "mods": [
+    {
+     "kind": "CritRate",
+     "value": 0.09
+    },
+    {
+     "kind": "CritDamage",
+     "value": 0.225
+    }
+   ],
+   "owner": "marrek",
+   "bestFor": "Best for Marrek: crits make every harpoon throw land like a breaking wave.",
+   "desc": "Marrek's signature harpoon.",
+   "pool": true,
+   "icon": "wpn_sig_marrek"
+  },
+  {
+   "id": "sig_lucien",
+   "name": "Ashford Dawn Lance",
+   "rarity": 4,
+   "type": "Spear",
+   "atk": 42,
+   "mods": [
+    {
+     "kind": "HPPct",
+     "value": 0.135
+    },
+    {
+     "kind": "DamageReduction",
+     "value": 0.06
+    }
+   ],
+   "owner": "lucien",
+   "bestFor": "Best for Sir Lucien: HP and damage reduction for a knight who takes the hits.",
+   "desc": "Sir's signature dawn lance.",
+   "pool": true,
+   "icon": "wpn_sig_lucien"
+  },
+  {
+   "id": "sig_noct",
+   "name": "Vanterre Bone Violin",
+   "rarity": 4,
+   "type": "Lute",
+   "atk": 42,
+   "mods": [
+    {
+     "kind": "StartEnergy",
+     "value": 15.0
+    },
+    {
+     "kind": "UltPower",
+     "value": 0.15
+    }
+   ],
+   "owner": "noct",
+   "bestFor": "Best for Noct: energy and ultimate power make his haunting songs come sooner and hit harder.",
+   "desc": "Noct's signature bone violin.",
+   "pool": true,
+   "icon": "wpn_sig_noct"
+  },
+  {
+   "id": "sig_ishan",
+   "name": "Starwhisker Astrolabe",
+   "rarity": 4,
+   "type": "Tome",
+   "atk": 42,
+   "mods": [
+    {
+     "kind": "StartEnergy",
+     "value": 15.0
+    },
+    {
+     "kind": "UltPower",
+     "value": 0.15
+    }
+   ],
+   "owner": "ishan",
+   "bestFor": "Best for Ishan: starting energy and ultimate power for a support who charts the team's turns.",
+   "desc": "Ishan's signature astrolabe.",
+   "pool": true,
+   "icon": "wpn_sig_ishan"
+  },
+  {
+   "id": "sig_griff",
+   "name": "Hollowfang Chain Flail",
+   "rarity": 4,
+   "type": "Hammer",
+   "atk": 42,
+   "mods": [
+    {
+     "kind": "SPD",
+     "value": 6.0
+    },
+    {
+     "kind": "SkillPower",
+     "value": 0.15
+    }
+   ],
+   "owner": "griff",
+   "bestFor": "Best for Griff: speed and skill power keep his flail swinging before the enemy moves.",
+   "desc": "Griff's signature chain flail.",
+   "pool": true,
+   "icon": "wpn_sig_griff"
+  },
+  {
+   "id": "sig_pip",
+   "name": "Clovertuft Lucky Blade",
+   "rarity": 3,
+   "type": "Blade",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "SPD",
+     "value": 4.0
+    },
+    {
+     "kind": "SkillPower",
+     "value": 0.11
+    }
+   ],
+   "owner": "pip",
+   "bestFor": "Best for Pip: speed and skill power suit a nimble opener.",
+   "desc": "Pip's signature short sword.",
+   "pool": true,
+   "icon": "wpn_sig_pip"
+  },
+  {
+   "id": "sig_toma",
+   "name": "Leafbell Glow Lantern",
+   "rarity": 3,
+   "type": "Staff",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "Healing",
+     "value": 0.138
+    },
+    {
+     "kind": "HPPct",
+     "value": 0.066
+    }
+   ],
+   "owner": "toma",
+   "bestFor": "Best for Toma: stronger healing from a gentle light.",
+   "desc": "Toma's signature paper lantern.",
+   "pool": true,
+   "icon": "wpn_sig_toma"
+  },
+  {
+   "id": "sig_bram",
+   "name": "Hornsby Knuckle Guards",
+   "rarity": 3,
+   "type": "Gauntlets",
+   "atk": 32,
+   "mods": [
+    {
+     "kind": "CritRate",
+     "value": 0.066
+    },
+    {
+     "kind": "CritDamage",
+     "value": 0.165
+    }
+   ],
+   "owner": "bram",
+   "bestFor": "Best for Bram: crits make his close-range brawling count.",
+   "desc": "Bram's signature gauntlets.",
+   "pool": true,
+   "icon": "wpn_sig_bram"
+  },
+  {
+   "id": "sig_hector",
+   "name": "Vale Halberd",
+   "rarity": 3,
+   "type": "Spear",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "HPPct",
+     "value": 0.099
+    },
+    {
+     "kind": "DamageReduction",
+     "value": 0.044
+    }
+   ],
+   "owner": "hector",
+   "bestFor": "Best for Hector: HP and damage reduction for a steady Tide guard.",
+   "desc": "Hector's signature halberd.",
+   "pool": true,
+   "icon": "wpn_sig_hector"
+  },
+  {
+   "id": "sig_reyn",
+   "name": "Dustwalker Longbow",
+   "rarity": 3,
+   "type": "Bow",
+   "atk": 32,
+   "mods": [
+    {
+     "kind": "CritRate",
+     "value": 0.066
+    },
+    {
+     "kind": "CritDamage",
+     "value": 0.165
+    }
+   ],
+   "owner": "reyn",
+   "bestFor": "Best for Reyn: crits from range for a patient Verdant archer.",
+   "desc": "Reyn's signature recurve bow.",
+   "pool": true,
+   "icon": "wpn_sig_reyn"
+  },
+  {
+   "id": "sig_finn",
+   "name": "Saltjaw Cutlass",
+   "rarity": 3,
+   "type": "Blade",
+   "atk": 32,
+   "mods": [
+    {
+     "kind": "CritRate",
+     "value": 0.066
+    },
+    {
+     "kind": "CritDamage",
+     "value": 0.165
+    }
+   ],
+   "owner": "finn",
+   "bestFor": "Best for Finn: crits make his swashbuckling strikes bite.",
+   "desc": "Finn's signature cutlass.",
+   "pool": true,
+   "icon": "wpn_sig_finn"
+  },
+  {
+   "id": "sig_jasper",
+   "name": "Quill Letter Knives",
+   "rarity": 3,
+   "type": "Dagger",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "SPD",
+     "value": 4.0
+    },
+    {
+     "kind": "SkillPower",
+     "value": 0.11
+    }
+   ],
+   "owner": "jasper",
+   "bestFor": "Best for Jasper: speed and skill power for a sharp-witted opener.",
+   "desc": "Jasper's signature letter knives.",
+   "pool": true,
+   "icon": "wpn_sig_jasper"
+  },
+  {
+   "id": "sig_ozric",
+   "name": "Fen Bog Totem",
+   "rarity": 3,
+   "type": "Staff",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "StartEnergy",
+     "value": 11.0
+    },
+    {
+     "kind": "UltPower",
+     "value": 0.11
+    }
+   ],
+   "owner": "ozric",
+   "bestFor": "Best for Ozric: energy and ultimate power for a swamp mystic's spells.",
+   "desc": "Ozric's signature bog totem.",
+   "pool": true,
+   "icon": "wpn_sig_ozric"
+  },
+  {
+   "id": "g_wolfsteel",
+   "name": "Wolfsteel Saber",
+   "rarity": 4,
+   "type": "Blade",
+   "atk": 42,
+   "mods": [
+    {
+     "kind": "ATKPct",
+     "value": 0.1
+    },
+    {
+     "kind": "CritRate",
+     "value": 0.06
+    }
+   ],
+   "owner": "",
+   "bestFor": "Good for any damage dealer: a little ATK and crit.",
+   "desc": "A 4-star weapon any hero can wield.",
+   "pool": true,
+   "icon": "wpn_g_wolfsteel"
+  },
+  {
+   "id": "g_oakheart",
+   "name": "Oakheart Aegis",
+   "rarity": 4,
+   "type": "Shield",
+   "atk": 42,
+   "mods": [
+    {
+     "kind": "HPPct",
+     "value": 0.12
+    },
+    {
+     "kind": "DEFPct",
+     "value": 0.12
+    }
+   ],
+   "owner": "",
+   "bestFor": "Good for tanks and frontliners who need to last.",
+   "desc": "A 4-star weapon any hero can wield.",
+   "pool": true,
+   "icon": "wpn_g_oakheart"
+  },
+  {
+   "id": "g_moonwell",
+   "name": "Moonwell Staff",
+   "rarity": 4,
+   "type": "Staff",
+   "atk": 42,
+   "mods": [
+    {
+     "kind": "Healing",
+     "value": 0.18
+    },
+    {
+     "kind": "StartEnergy",
+     "value": 10
+    }
+   ],
+   "owner": "",
+   "bestFor": "Good for healers: stronger heals and a faster start.",
+   "desc": "A 4-star weapon any hero can wield.",
+   "pool": true,
+   "icon": "wpn_g_moonwell"
+  },
+  {
+   "id": "g_galebow",
+   "name": "Galewind Bow",
+   "rarity": 4,
+   "type": "Bow",
+   "atk": 42,
+   "mods": [
+    {
+     "kind": "SPD",
+     "value": 6
+    },
+    {
+     "kind": "ATKPct",
+     "value": 0.08
+    }
+   ],
+   "owner": "",
+   "bestFor": "Good for anyone who wants to act sooner.",
+   "desc": "A 4-star weapon any hero can wield.",
+   "pool": true,
+   "icon": "wpn_g_galebow"
+  },
+  {
+   "id": "g_runehammer",
+   "name": "Runebound Maul",
+   "rarity": 4,
+   "type": "Hammer",
+   "atk": 42,
+   "mods": [
+    {
+     "kind": "SkillPower",
+     "value": 0.15
+    },
+    {
+     "kind": "ATKPct",
+     "value": 0.06
+    }
+   ],
+   "owner": "",
+   "bestFor": "Good for heroes who lean on their skill.",
+   "desc": "A 4-star weapon any hero can wield.",
+   "pool": true,
+   "icon": "wpn_g_runehammer"
+  },
+  {
+   "id": "g_cinderfan",
+   "name": "Cinder Codex",
+   "rarity": 4,
+   "type": "Tome",
+   "atk": 42,
+   "mods": [
+    {
+     "kind": "UltPower",
+     "value": 0.15
+    },
+    {
+     "kind": "StartEnergy",
+     "value": 10
+    }
+   ],
+   "owner": "",
+   "bestFor": "Good for heroes built around their ultimate.",
+   "desc": "A 4-star weapon any hero can wield.",
+   "pool": true,
+   "icon": "wpn_g_cinderfan"
+  },
+  {
+   "id": "g_ironfang",
+   "name": "Ironfang Shortsword",
+   "rarity": 3,
+   "type": "Blade",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "ATKPct",
+     "value": 0.08
+    }
+   ],
+   "owner": "",
+   "bestFor": "A plain, sharp blade for anyone.",
+   "desc": "A 3-star weapon any hero can wield.",
+   "pool": true,
+   "icon": "wpn_g_ironfang"
+  },
+  {
+   "id": "g_hidebuckler",
+   "name": "Hide Buckler",
+   "rarity": 3,
+   "type": "Shield",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "HPPct",
+     "value": 0.1
+    }
+   ],
+   "owner": "",
+   "bestFor": "Extra HP for any hero.",
+   "desc": "A 3-star weapon any hero can wield.",
+   "pool": true,
+   "icon": "wpn_g_hidebuckler"
+  },
+  {
+   "id": "g_ashspear",
+   "name": "Ash Spear",
+   "rarity": 3,
+   "type": "Spear",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "CritRate",
+     "value": 0.06
+    }
+   ],
+   "owner": "",
+   "bestFor": "A little crit for any attacker.",
+   "desc": "A 3-star weapon any hero can wield.",
+   "pool": true,
+   "icon": "wpn_g_ashspear"
+  },
+  {
+   "id": "g_reedstaff",
+   "name": "Reed Staff",
+   "rarity": 3,
+   "type": "Staff",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "Healing",
+     "value": 0.12
+    }
+   ],
+   "owner": "",
+   "bestFor": "A small boost for healers.",
+   "desc": "A 3-star weapon any hero can wield.",
+   "pool": true,
+   "icon": "wpn_g_reedstaff"
+  },
+  {
+   "id": "g_flintknives",
+   "name": "Flint Knives",
+   "rarity": 3,
+   "type": "Dagger",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "SPD",
+     "value": 4
+    }
+   ],
+   "owner": "",
+   "bestFor": "A little speed for any hero.",
+   "desc": "A 3-star weapon any hero can wield.",
+   "pool": true,
+   "icon": "wpn_g_flintknives"
+  },
+  {
+   "id": "g_bonecharm",
+   "name": "Bone Rattle",
+   "rarity": 3,
+   "type": "Staff",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "StartEnergy",
+     "value": 8
+    }
+   ],
+   "owner": "",
+   "bestFor": "A small energy head start for supports.",
+   "desc": "A 3-star weapon any hero can wield.",
+   "pool": true,
+   "icon": "wpn_g_bonecharm"
+  },
+  {
+   "id": "g_hatchet",
+   "name": "Woodsman's Hatchet",
+   "rarity": 3,
+   "type": "Axe",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "DEFPct",
+     "value": 0.1
+    }
+   ],
+   "owner": "",
+   "bestFor": "Sturdier defence for any hero.",
+   "desc": "A 3-star weapon any hero can wield.",
+   "pool": true,
+   "icon": "wpn_g_hatchet"
+  },
+  {
+   "id": "g_slingbow",
+   "name": "Hunter's Shortbow",
+   "rarity": 3,
+   "type": "Bow",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "ATKPct",
+     "value": 0.06
+    },
+    {
+     "kind": "SPD",
+     "value": 2
+    }
+   ],
+   "owner": "",
+   "bestFor": "A balanced bow for anyone.",
+   "desc": "A 3-star weapon any hero can wield.",
+   "pool": true,
+   "icon": "wpn_g_slingbow"
+  }
+ ],
+ "weaponBanner": {
+  "name": "Fangforge Armory",
+  "featured5": "sig_tezca",
+  "featured4": [
+   "sig_griff",
+   "g_wolfsteel",
+   "g_oakheart"
+  ]
+ },
+ "dungeon": {
+  "id": "wyrmroot",
+  "name": "The Wyrmroot Depths",
+  "subtitle": "A daily descent beneath the World-Tree",
+  "background": "depths",
+  "music": "music_depths",
+  "accent": [
+   0.45,
+   1.0,
+   0.72
+  ],
+  "desc": "Roots older than the Weave coil through a stair that is never the same twice. Ten floors, one descent a day, and at the bottom a relic worth the climb back up.",
+  "pool": [
+   "mossling",
+   "cinderbat",
+   "reefjaw",
+   "thornboar",
+   "gloommoth",
+   "sungolem",
+   "direwolf",
+   "stormdrake"
+  ],
+  "floors": [
+   {
+    "level": 22,
+    "tierMin": 1,
+    "tierMax": 3,
+    "waves": 2,
+    "enemies": 3
+   },
+   {
+    "level": 28,
+    "tierMin": 1,
+    "tierMax": 4,
+    "waves": 2,
+    "enemies": 3
+   },
+   {
+    "level": 34,
+    "tierMin": 2,
+    "tierMax": 5,
+    "waves": 2,
+    "enemies": 3
+   },
+   {
+    "level": 40,
+    "tierMin": 3,
+    "tierMax": 5,
+    "waves": 2,
+    "enemies": 4
+   },
+   {
+    "level": 46,
+    "tierMin": 3,
+    "tierMax": 6,
+    "waves": 2,
+    "enemies": 3,
+    "boss": "boss_elden"
+   },
+   {
+    "level": 52,
+    "tierMin": 4,
+    "tierMax": 7,
+    "waves": 2,
+    "enemies": 4
+   },
+   {
+    "level": 58,
+    "tierMin": 5,
+    "tierMax": 7,
+    "waves": 3,
+    "enemies": 3
+   },
+   {
+    "level": 63,
+    "tierMin": 5,
+    "tierMax": 8,
+    "waves": 3,
+    "enemies": 4
+   },
+   {
+    "level": 64,
+    "tierMin": 6,
+    "tierMax": 8,
+    "waves": 3,
+    "enemies": 4,
+    "boss": "boss_durgan"
+   },
+   {
+    "level": 74,
+    "tierMin": 7,
+    "tierMax": 8,
+    "waves": 3,
+    "enemies": 4,
+    "boss": "ev_shadowtezca"
+   }
+  ]
+ }
 }

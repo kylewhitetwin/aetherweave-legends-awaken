@@ -1,0 +1,206 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aetherweave
+{
+    /// <summary>The daily roguelike dungeon: floors on the left, the run on the right.</summary>
+    public class DungeonScreen : GameScreen
+    {
+        public override AudioClip MusicClip { get { var d = DungeonSys.Dungeon; return d != null ? d.music : null; } }
+
+        public override void Build()
+        {
+            var d = DungeonSys.Dungeon;
+            if (d == null || d.floors.Count == 0) { GameRoot.I.Navigate(ScreenId.Events); return; }
+            var st = DungeonSys.State;
+            UI.Cover(root, d.background, new Color(0.5f, 0.56f, 0.5f, 1f));
+            var dim = UI.Image(root, new Color(0.01f, 0.04f, 0.02f, 0.55f), UI.White, "Dim");
+            UI.Fill(dim.rectTransform);
+            var title = UI.Text(root, d.displayName, 54, UI.Gold, TextAnchor.UpperLeft, true, FontStyle.Bold);
+            UI.Shadow(title, 3);
+            UI.Place(title.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -16), new Vector2(1100, 66));
+            var sub = UI.Text(root, d.subtitle + "   ·   One run a day · No stamina · Floors change daily", 24, UI.Ink, TextAnchor.UpperLeft, false, FontStyle.Italic);
+            UI.Place(sub.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -84), new Vector2(1400, 34));
+            var back = UI.Button(root, "‹ Events", () => GameRoot.I.Navigate(ScreenId.Events), BtnStyle.Dark, 22);
+            UI.Place(back.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-40, -24), new Vector2(170, 54));
+
+            // floors
+            var colBox = UI.Image(root, new Color(0.03f, 0.06f, 0.04f, 0.85f), UI.Rounded, "Floors");
+            UI.Outline(colBox, d.accent, 2);
+            var rt = colBox.rectTransform;
+            rt.anchorMin = new Vector2(0, 0); rt.anchorMax = new Vector2(0, 1); rt.pivot = new Vector2(0, 0.5f);
+            rt.offsetMin = new Vector2(40, 30); rt.offsetMax = new Vector2(520, -136);
+            var col = UI.Scroll(rt, 8, 12);
+            for (int i = d.floors.Count - 1; i >= 0; i--)
+            {
+                var stg = DungeonSys.Floor(i);
+                bool done = i < st.cleared, current = st.started && !st.finished && i == st.cleared, boss = d.floors[i].boss != null;
+                Color bg = current ? new Color(d.accent.r * 0.4f, d.accent.g * 0.4f, d.accent.b * 0.4f, 0.95f) : done ? new Color(0.12f, 0.2f, 0.16f, 0.9f) : new Color(0.07f, 0.08f, 0.08f, 0.9f);
+                var plate = UI.Image(col, bg, UI.Rounded, "Floor" + (i + 1));
+                UI.Size(plate, -1, boss ? 84 : 68);
+                if (current) UI.Outline(plate, d.accent, 3); else if (boss) UI.Outline(plate, new Color32(232, 84, 64, 200), 2);
+                var num = UI.Text(plate.transform, (i + 1).ToString(), 32, done || current ? UI.Gold : UI.Mute, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                UI.Place(num.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(64, 60));
+                var nm = UI.Text(plate.transform, "Floor " + (i + 1) + (boss ? "  ·  <color=#ff8a7a>Guardian</color>" : "") + "\n<size=17><color=#bdb0c9>Enemy level " + (stg != null ? stg.level : 0) + " · relic " + OddsShort(d, i + 1) + "</color></size>", 21, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+                UI.Fill(nm.rectTransform, 78, 4, 110, 4);
+                var s2 = UI.Text(plate.transform, done ? "Cleared" : current ? "Next" : "", 19, done ? UI.Green : UI.Gold, TextAnchor.MiddleRight, false, FontStyle.Bold);
+                UI.Fill(s2.rectTransform, 0, 0, 14, 0);
+            }
+
+            // run panel
+            var panel = UI.Image(root, new Color(0.03f, 0.05f, 0.04f, 0.88f), UI.Rounded, "Run");
+            UI.Outline(panel, d.accent, 2);
+            var pr = panel.rectTransform;
+            pr.anchorMin = new Vector2(0, 0); pr.anchorMax = new Vector2(1, 1);
+            pr.offsetMin = new Vector2(550, 30); pr.offsetMax = new Vector2(-40, -136);
+            var body = UI.Scroll(pr, 12, 24);
+            if (!st.started) BuildIntro(body, d);
+            else BuildRun(body, d, st);
+        }
+
+        static string OddsShort(DungeonData d, int cleared)
+        {
+            if (cleared >= d.floors.Count) return "5★";
+            if (cleared <= 5) return "3★";
+            int c5 = Mathf.RoundToInt(d.chance5[cleared] * 100), c4 = Mathf.RoundToInt(d.chance4[cleared] * 100);
+            return "5★ " + c5 + "% · 4★ " + c4 + "%";
+        }
+
+        void BuildIntro(RectTransform body, DungeonData d)
+        {
+            var h = UI.Text(body, "Today's descent", 38, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(h, -1, 54);
+            var t = UI.Text(body, d.description + "\n\n• Fight " + d.floors.Count + " battles back to back. HP and energy carry over; fallen heroes stay down.\n• After each floor, choose 1 of " + d.choices + " blessings.\n• When the run ends you get one relic: 3★ for floors 1–5, rising 4★/5★ odds after floor 5, a guaranteed 5★ for clearing all " + d.floors.Count + ".\n• One run a day. Floors reset at midnight.", 23, UI.Ink);
+            UI.Size(t, -1, 260);
+            var th = UI.Text(body, "Team for this run", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(th, -1, 44);
+            Widgets.MiniTeam(body, Rebuild);
+            var row = Widgets.Row(body, 76, 16);
+            var b = UI.Button(row, "Begin the descent", () => { if (DungeonSys.Start()) { AudioManager.I.Sfx("buff"); DungeonSys.Fight(); } }, BtnStyle.Gold, 28);
+            UI.Size(b, 400, 70);
+            b.interactable = Game.Team().Count > 0;
+        }
+
+        void BuildRun(RectTransform body, DungeonData d, DungeonSave st)
+        {
+            string head = st.finished ? (st.cleared >= d.floors.Count ? "Dungeon conquered!" : "Run over · " + st.cleared + " / " + d.floors.Count + " floors") : "Floor " + (st.cleared + 1) + " of " + d.floors.Count;
+            var h = UI.Text(body, head, 40, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(h, -1, 56);
+            // team status
+            var tr = Widgets.Row(body, 230, 14);
+            for (int i = 0; i < st.team.Count; i++)
+            {
+                var c = Game.DB.Character(st.team[i]);
+                if (c == null) continue;
+                var box = UI.Node("Hero", tr); UI.Size(box, 180, 230); UI.VLayout(box, 6);
+                var card = Widgets.HeroCard(box, c, null);
+                UI.Size(card.GetComponent<RectTransform>(), 170, 190);
+                if (st.hp[i] <= 0) { var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.35f; }
+                var bh = UI.Node("Bar", box); UI.Size(bh, 170, 12);
+                var bar = Widgets.Bar(bh, st.hp[i], st.hp[i] > 0.5f ? UI.Green : st.hp[i] > 0 ? UI.Gold : UI.Red, 12);
+                UI.Fill(bar.transform.parent.GetComponent<RectTransform>());
+                var ht = UI.Text(box, st.hp[i] <= 0 ? "Fallen" : Mathf.RoundToInt(st.hp[i] * 100) + "% HP", 18, st.hp[i] <= 0 ? UI.Red : UI.Ink, TextAnchor.MiddleCenter);
+                UI.Size(ht, 170, 22);
+            }
+            // blessings
+            var bl = UI.Text(body, "Blessings", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(bl, -1, 42);
+            var counts = new Dictionary<int, int>();
+            foreach (var x in st.blessings) { int n; counts.TryGetValue(x, out n); counts[x] = n + 1; }
+            var parts = new List<string>();
+            foreach (var kv in counts) parts.Add(DungeonSys.Describe((Blessing)kv.Key).Split('|')[0] + (kv.Value > 1 ? " ×" + kv.Value : ""));
+            var bt = UI.Text(body, parts.Count > 0 ? string.Join("  ·  ", parts.ToArray()) : "None yet.", 23, UI.Ink); UI.Size(bt, -1, 40);
+
+            var row = Widgets.Row(body, 76, 16);
+            if (st.finished)
+            {
+                var r = Relics.Item(st.relicUid);
+                var rt = UI.Text(body, r != null ? "Today's relic:  " + HeroDetailScreen.RelicLine(r) : "No relic today: no floors were cleared.", 24, UI.Ink); UI.Size(rt, -1, 70);
+                var nt = UI.Text(body, "The dungeon reshapes itself at midnight.", 22, UI.Mute); UI.Size(nt, -1, 34);
+                if (r != null) UI.Size(UI.Button(row, "Equip a relic", () => { AccountScreen.StartTab = 1; GameRoot.I.Navigate(ScreenId.Account); }, BtnStyle.Dark, 24), 280, 66);
+                return;
+            }
+            var odds = UI.Text(body, "If the run ended now: " + (st.cleared == 0 ? "no relic" : OddsShort(d, st.cleared) + " relic") + ".", 22, UI.Mute); UI.Size(odds, -1, 34);
+            if (st.offer.Count > 0)
+                UI.Size(UI.Button(row, "Choose a blessing", () => ShowBlessings(false), BtnStyle.Gold, 28), 360, 70);
+            else
+            {
+                var b = UI.Button(row, "Fight floor " + (st.cleared + 1), DungeonSys.Fight, BtnStyle.Gold, 28);
+                UI.Size(b, 340, 70);
+                b.interactable = DungeonSys.Alive > 0;
+            }
+            UI.Size(UI.Button(row, "End run", () => GameRoot.I.Confirm("End today's run?", "You keep the relic for " + st.cleared + " cleared floor" + (st.cleared == 1 ? "" : "s") + ". You can't start again until tomorrow.", "End run", () => { DungeonSys.Finish(); ShowResult(); }), BtnStyle.Dark, 24), 220, 70);
+        }
+
+        /// <summary>The pick-one-of-three blessing modal. After a battle it leads on to the next floor.</summary>
+        public static void ShowBlessings(bool fromBattle)
+        {
+            var st = DungeonSys.State;
+            if (st.offer.Count == 0) { GameRoot.I.Navigate(ScreenId.Dungeon); return; }
+            var d = DungeonSys.Dungeon;
+            var m = GameRoot.I.Modal(1300);
+            var t = GameRoot.ModalTitle(m, "Floor " + st.cleared + " cleared");
+            if (fromBattle) t.fontSize = 58;
+            GameRoot.ModalText(m, "Choose a blessing for the rest of the run.  Heroes standing: " + DungeonSys.Alive + " / " + st.team.Count, 24, UI.Mute);
+            var row = UI.Node("Choices", m); UI.Size(row, -1, 330);
+            UI.HLayout(row, 20);
+            row.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.MiddleCenter;
+            foreach (var b in st.offer)
+            {
+                int pick = b;
+                var parts = DungeonSys.Describe((Blessing)b).Split('|');
+                var card = UI.Image(row, new Color32(22, 34, 26, 255), UI.Rounded, "Blessing");
+                UI.Size(card, 360, 320);
+                UI.Outline(card, d.accent, 3);
+                var glow = UI.Image(card.transform, d.accent * new Color(1, 1, 1, 0.3f), UI.Soft, "Glow");
+                UI.Place(glow.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -80), new Vector2(240, 160));
+                var ic = UI.Image(card.transform, d.accent, UI.Diamond, "Icon");
+                UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -80), new Vector2(70, 70));
+                var nm = UI.Text(card.transform, parts[0], 32, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                UI.Place(nm.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -140), new Vector2(330, 44));
+                var ds = UI.Text(card.transform, parts.Length > 1 ? parts[1] : "", 22, UI.Ink, TextAnchor.UpperCenter);
+                UI.Place(ds.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -190), new Vector2(320, 70));
+                var bb = UI.Button(card.transform, "Take", () =>
+                {
+                    DungeonSys.Choose(pick);
+                    AudioManager.I.Sfx("buff");
+                    GameRoot.I.CloseAllModals();
+                    if (fromBattle) NextPrompt(); else GameRoot.I.RefreshScreen();
+                }, BtnStyle.Gold, 24);
+                UI.Place(bb.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 18), new Vector2(220, 56));
+            }
+        }
+
+        static void NextPrompt()
+        {
+            var st = DungeonSys.State;
+            var m = GameRoot.I.Modal(820);
+            GameRoot.ModalTitle(m, "Onward?");
+            GameRoot.ModalText(m, "Floor " + (st.cleared + 1) + " awaits. Heroes standing: " + DungeonSys.Alive + " / " + st.team.Count + ".", 26);
+            var row = GameRoot.ButtonRow(m);
+            var b = UI.Button(row, "Next floor", DungeonSys.Fight);
+            UI.Size(b, 260, 68);
+            b.interactable = DungeonSys.Alive > 0;
+            UI.Size(UI.Button(row, "Catch a breath", () => GameRoot.I.Navigate(ScreenId.Dungeon), BtnStyle.Dark), 260, 68);
+        }
+
+        public static void ShowResult()
+        {
+            var st = DungeonSys.State;
+            var d = DungeonSys.Dungeon;
+            var r = Relics.Item(st.relicUid);
+            var m = GameRoot.I.Modal(960);
+            var t = GameRoot.ModalTitle(m, st.cleared >= d.floors.Count ? "Dungeon conquered!" : "The descent ends");
+            t.fontSize = 56;
+            GameRoot.ModalText(m, d.displayName + " · " + st.cleared + " / " + d.floors.Count + " floors cleared", 26, UI.Mute);
+            if (r != null)
+            {
+                var ic = UI.Image(m, UI.RarityColor(r.rarity), Relics.Icon(r), "Relic"); ic.preserveAspect = true; UI.Size(ic, 170, 170);
+                var st2 = UI.Stars(m, r.rarity, 34); UI.Size(st2, r.rarity * 35, 34);
+                GameRoot.ModalText(m, HeroDetailScreen.RelicLine(r), 28);
+            }
+            else GameRoot.ModalText(m, "No relic today. Clear at least one floor to earn one.", 26);
+            GameRoot.ModalText(m, "A new descent opens at midnight.", 22, UI.Mute);
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Continue", () => GameRoot.I.Navigate(ScreenId.Dungeon)), 260, 68);
+            if (r != null) AudioManager.I.Sfx(r.rarity >= 5 ? "reveal5" : "buff");
+        }
+    }
+}

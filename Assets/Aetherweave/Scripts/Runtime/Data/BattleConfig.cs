@@ -88,7 +88,8 @@ namespace Aetherweave
             new RoleStats { role = Role.Vanguard, hp = 1f, atk = 1.06f, def = 0.95f, speed = 116 },
         };
         public float growthPerLevel = 0.07f;
-        public float awakeningBonus = 0.08f;
+        [Tooltip("Stat bonus per ascension rank (+1 to +15).")]
+        public float awakeningBonus = 0.015f;
         public float bondBonus = 0.03f;
         public int maxLevel = 40;
         public int xpBase = 80;

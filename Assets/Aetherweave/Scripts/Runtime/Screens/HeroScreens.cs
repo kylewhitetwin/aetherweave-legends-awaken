@@ -137,10 +137,10 @@ namespace Aetherweave
 
             var frame = UI.Image(root, new Color32(26, 16, 40, 255), UI.Rounded, "Frame");
             UI.Place(frame.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -96), new Vector2(620, 620));
-            UI.Outline(frame, UI.RarityColor(c.rarity), 4);
+            AscensionUI.Border(frame, c, 4);
             var art = Widgets.PortraitBox(frame.transform, c.GetPortrait(own ? h.costume : 0), c.GetTint(own ? h.costume : 0));
             UI.Fill(art.rectTransform, 6, 6, 6, 6);
-            var st = UI.Stars(frame.transform, c.rarity, 38);
+            var st = AscensionUI.Stars(frame.transform, c, 38);
             UI.Place(st, new Vector2(0, 0), new Vector2(0, 0), new Vector2(22, 20), new Vector2(c.rarity * 39, 38));
 
             var right = UI.Node("Info", root);
@@ -165,11 +165,11 @@ namespace Aetherweave
                 else UI.Size(UI.Button(cr, "Set as home companion", () => { Game.Save.companion = c.id; Game.Commit(); GameRoot.I.Toast(c.displayName + " will greet you at home"); Rebuild(); }, BtnStyle.Dark, 20), 300, 48);
             }
             var tabs = Widgets.Row(right, 56, 8);
-            string[] names = { "Stats", "Skills", "Bond & Stories", "Gear", "Costumes" };
+            string[] names = { "Stats", "Ascend", "Skills", "Bond & Stories", "Gear", "Costumes" };
             for (int i = 0; i < names.Length; i++)
             {
                 int k = i;
-                UI.Size(UI.Button(tabs, names[i], () => { tab = k; Rebuild(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 22), i == 2 ? 230 : 160, 52);
+                UI.Size(UI.Button(tabs, names[i], () => { tab = k; Rebuild(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 22), i == 3 ? 220 : 150, 52);
             }
             var body = UI.Node("Body", right);
             UI.Size(body, -1, -1, -1, 1);
@@ -177,10 +177,11 @@ namespace Aetherweave
             switch (tab)
             {
                 case 0: StatsTab(content, h); break;
-                case 1: SkillsTab(content); break;
-                case 2: BondTab(content, h); break;
-                case 3: GearTab(content, h); break;
-                case 4: CostumeTab(content, h); break;
+                case 1: AscendTab(content, h); break;
+                case 2: SkillsTab(content); break;
+                case 3: BondTab(content, h); break;
+                case 4: GearTab(content, h); break;
+                case 5: CostumeTab(content, h); break;
             }
         }
 
@@ -199,8 +200,14 @@ namespace Aetherweave
             StatRow(p, "DEF", s.def, 260);
             StatRow(p, "SPD", s.spd, 140);
             int aw = h != null ? h.awakening : 0;
-            var at = UI.Text(p, "Awakening  <color=#ffc54a><b>" + aw + " / " + Game.DB.gacha.maxAwakening + "</b></color>   <size=20><color=#bdb0c9>Duplicate summons awaken a hero: +" + Mathf.RoundToInt(cfg.awakeningBonus * 100) + "% stats each.</color></size>", 26, UI.Ink);
+            var at = UI.Text(p, "Ascension  <color=#ffc54a><b>+" + aw + " / +" + Ascension.Max(c) + "</b></color>   <size=20><color=#bdb0c9>Each rank: +" + (cfg.awakeningBonus * 100).ToString("0.#") + "% stats. See the Ascend tab.</color></size>", 26, UI.Ink);
             UI.Size(at, -1, 44);
+            if (h != null)
+            {
+                var m = Game.Mods(c.id);
+                var mt = ModInfo.Summary(m);
+                if (mt.Length > 0) { var mx = UI.Text(p, "<color=#e8c46c>Gear bonuses:</color> " + mt, 22, UI.Ink); UI.Size(mx, -1, 60); }
+            }
             if (h != null)
             {
                 int cost = h.level * Game.DB.trainCostPerLevel;
@@ -227,16 +234,7 @@ namespace Aetherweave
                 }, BtnStyle.Dark, 22);
                 UI.Size(tonic, 300, 60);
                 tonic.interactable = Game.Save.tonics > 0 && h.level < cfg.maxLevel && Game.DB.shop != null;
-                var shard = UI.Button(items, "Awaken with Shard  (" + Game.Save.shards + ")", () =>
-                {
-                    if (!Shop.UseShard(h)) return;
-                    AudioManager.I.Sfx("reveal5");
-                    GameRoot.I.Toast(c.displayName + " awakened to " + h.awakening + "!");
-                    Rebuild();
-                }, BtnStyle.Dark, 22);
-                UI.Size(shard, 340, 60);
-                shard.interactable = Game.Save.shards > 0 && h.awakening < Game.DB.gacha.maxAwakening;
-                if (Game.Save.tonics + Game.Save.shards == 0)
+                if (Game.Save.tonics == 0)
                 {
                     var sh = UI.Button(items, "Shop", () => GameRoot.I.Navigate(ScreenId.Shop), BtnStyle.Ghost, 22);
                     UI.Size(sh, 120, 60);
@@ -370,51 +368,142 @@ namespace Aetherweave
             }
         }
 
+        void AscendTab(RectTransform p, HeroSave h)
+        {
+            var g = Game.DB.gacha;
+            int asc = h != null ? h.awakening : 0, max = Ascension.Max(c);
+            var head = Widgets.Row(p, 64, 16);
+            var st = AscensionUI.Stars(head, c.rarity, asc, 48);
+            var rt = UI.Text(head, "<b>+" + asc + "</b> / +" + max, 36, Ascension.StarColor(c.rarity, asc, 0), TextAnchor.MiddleLeft, false);
+            UI.Size(rt, 260, 64);
+            var info = UI.Text(p, "Each rank raises all stats by " + (Game.DB.battle.awakeningBonus * 100).ToString("0.#") + "% and turns one star from gold to red, then purple, then rainbow. " +
+                (c.rarity >= 5 ? "At +15 a 5-star hero earns a rainbow border." : c.rarity == 4 ? "4-star heroes stop at +12." : "3-star heroes stop at +9.") +
+                "\nDuplicate summons give " + g.DupTotems(c.rarity) + " " + Ascension.HeroTotemName(c) + "s. " + Ascension.GeneralName(c.rarity) + "s from the Totem Hall work for any " + c.rarity + "-star hero.", 22, UI.Mute);
+            UI.Size(info, -1, 96);
+            var wallet = Widgets.Row(p, 60, 16);
+            IconCount(wallet, Game.DB.totemIcon, c.GetPortrait(0), Ascension.HeroTotemName(c), Ascension.Totems(c.id));
+            IconCount(wallet, c.rarity >= 5 ? Game.DB.totem5Icon : c.rarity == 4 ? Game.DB.totem4Icon : Game.DB.totem3Icon, null, Ascension.GeneralName(c.rarity), Ascension.General(c.rarity));
+            if (h == null) { var n = UI.Text(p, "Recruit " + c.ShortName + " to ascend.", 24, UI.Mute); UI.Size(n, -1, 40); return; }
+            int cost; string why;
+            bool ok = Ascension.CanAscend(c, out cost, out why);
+            var row = Widgets.Row(p, 70, 16);
+            var b = UI.Button(row, cost < 0 ? "Max rank reached" : "Ascend to +" + (asc + 1) + "  ·  " + cost + " Totems", () =>
+            {
+                if (!Ascension.Ascend(c)) return;
+                AudioManager.I.Sfx("reveal5");
+                GameRoot.I.Toast(c.displayName + " ascended to +" + Game.Owned(c.id).awakening + "!");
+                Rebuild();
+            }, BtnStyle.Gold, 24);
+            UI.Size(b, 460, 64);
+            b.interactable = ok;
+            if (!ok && cost > 0) { var w = UI.Text(row, why + " (you have " + (Ascension.Totems(c.id) + Ascension.General(c.rarity)) + ")", 22, UI.Mute); UI.Size(w, 420, 64); }
+            var sh = UI.Button(row, "Totem Hall", () => { ShopScreen.StartSection = ShopSection.TotemHall; GameRoot.I.Navigate(ScreenId.Shop); }, BtnStyle.Dark, 22);
+            UI.Size(sh, 200, 64);
+            // rank table
+            var tt = UI.Text(p, "Rank costs", 26, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold); UI.Size(tt, -1, 40);
+            var grid = Widgets.GridOf(p, new Vector2(118, 70), max, 1100);
+            for (int r = 0; r < max; r++)
+            {
+                var cell = UI.Image(grid, r < asc ? new Color32(60, 44, 20, 255) : new Color32(34, 22, 50, 255), UI.RoundedSmall, "Rank");
+                var ct = UI.Text(cell.transform, "<b>+" + (r + 1) + "</b>\n<size=18>" + g.AscCost(c.rarity, r) + " totems</size>", 22, r < asc ? UI.Gold : UI.Ink, TextAnchor.MiddleCenter);
+                UI.Fill(ct.rectTransform);
+            }
+        }
+
+        static void IconCount(Transform row, Sprite icon, Sprite fallback, string name, int n)
+        {
+            var box = UI.Node("Count", row); UI.Size(box, 380, 60);
+            UI.HLayout(box, 10);
+            var ic = UI.Image(box, Color.white, icon != null ? icon : fallback, "Icon"); ic.preserveAspect = true; UI.Size(ic, 52, 52);
+            var t = UI.Text(box, name + "  <b>×" + n + "</b>", 24, UI.Ink); UI.Size(t, 310, 60);
+        }
+
         void GearTab(RectTransform p, HeroSave h)
         {
-            foreach (GearSlot slot in Enum.GetValues(typeof(GearSlot)))
+            // weapon slot
+            var w = h != null ? Weapons.Item(h.weapon) : null;
+            var wd = Weapons.Data(w);
+            var wc = UI.Panel(p); UI.Size(wc, -1, 130);
+            if (wd != null) { var ic = UI.Image(wc.transform, Color.white, wd.icon, "Icon"); ic.preserveAspect = true; UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(16, 0), new Vector2(100, 100)); }
+            var wt = UI.Text(wc.transform, "<size=20><color=#bdb0c9>Weapon</color></size>\n" + (wd != null ? WeaponLine(wd, w.asc) : "Empty — weapons come from the Fangforge banner in Summon."), 24, UI.Ink);
+            UI.Fill(wt.rectTransform, 130, 6, 220, 6);
+            if (wd != null) { var rb = UI.Button(wc.transform, "Remove", () => { h.weapon = ""; Game.Commit(); Rebuild(); }, BtnStyle.Dark, 22); UI.Place(rb.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(170, 54)); }
+            // relic slot
+            var r = h != null ? Relics.Item(h.relic) : null;
+            var rc = UI.Panel(p); UI.Size(rc, -1, 130);
+            if (r != null) { var ic = UI.Image(rc.transform, UI.RarityColor(r.rarity), Relics.Icon(r), "Icon"); ic.preserveAspect = true; UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(16, 0), new Vector2(100, 100)); }
+            var rt2 = UI.Text(rc.transform, "<size=20><color=#bdb0c9>Relic</color></size>\n" + (r != null ? RelicLine(r) : "Empty — relics come from the daily dungeon in Events."), 24, UI.Ink);
+            UI.Fill(rt2.rectTransform, 130, 6, 220, 6);
+            if (r != null) { var rb = UI.Button(rc.transform, "Remove", () => { h.relic = ""; Game.Commit(); Rebuild(); }, BtnStyle.Dark, 22); UI.Place(rb.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(170, 54)); }
+            var sig = Game.DB.Signature(c);
+            if (sig != null) { var sn = UI.Text(p, "<color=#e8c46c>Signature weapon:</color> " + sig.displayName + " (" + sig.rarity + "★). " + sig.bestFor, 22, UI.Mute); UI.Size(sn, -1, 60); }
+            if (h == null) return;
+
+            var it = UI.Text(p, "Weapons", 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(it, -1, 50);
+            int shown = 0;
+            foreach (var item in SortedWeapons())
             {
-                var gid = h == null ? "" : slot == GearSlot.Weapon ? h.weapon : h.relic;
-                var g = Game.Gear(gid);
-                var card = UI.Panel(p);
-                UI.Size(card, -1, 90);
-                var t = UI.Text(card.transform, "<size=20><color=#bdb0c9>" + slot + "</color></size>\n" + (g != null ? g.name + "   <color=#e8c46c>+" + g.value + " " + g.stat + "</color>" : "Empty"), 26, UI.Ink);
-                UI.Fill(t.rectTransform, 24, 8, 220, 8);
-                if (g != null)
-                {
-                    var s = slot;
-                    var b = UI.Button(card.transform, "Remove", () => { if (s == GearSlot.Weapon) h.weapon = ""; else h.relic = ""; Game.Commit(); Rebuild(); }, BtnStyle.Dark, 22);
-                    UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(170, 54));
-                }
+                var d = Weapons.Data(item);
+                if (d == null || !d.CanEquip(c) || item.uid == h.weapon) continue;
+                shown++;
+                var x = item;
+                var wearer = Weapons.EquippedBy(item.uid);
+                var card = UI.Panel(p); UI.Size(card, -1, 100);
+                var ic = UI.Image(card.transform, Color.white, d.icon, "Icon"); ic.preserveAspect = true; UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(80, 80));
+                var wcd = wearer != null ? Game.DB.Character(wearer.id) : null;
+                var t = UI.Text(card.transform, WeaponLine(d, item.asc) + (wcd != null ? "   <size=18><color=#bdb0c9>on " + wcd.ShortName + "</color></size>" : ""), 22, UI.Ink);
+                UI.Fill(t.rectTransform, 110, 4, 210, 4);
+                var b = UI.Button(card.transform, "Equip", () => { if (Weapons.Equip(c, x)) { AudioManager.I.Sfx("buff"); Rebuild(); } }, BtnStyle.Gold, 22);
+                UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(170, 54));
             }
-            var it = UI.Text(p, "Inventory", 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(it, -1, 50);
-            if (Game.Save.gear.Count == 0)
+            if (shown == 0) { var e = UI.Text(p, "No other weapons " + c.ShortName + " can use.", 22, UI.Mute); UI.Size(e, -1, 36); }
+
+            var rl = UI.Text(p, "Relics", 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(rl, -1, 50);
+            shown = 0;
+            var relics = new List<RelicItem>(Game.Save.relics);
+            relics.Sort((a, b2) => b2.rarity.CompareTo(a.rarity));
+            foreach (var item in relics)
             {
-                var e = UI.Text(p, "No gear yet. Battles drop weapons and relics.", 24, UI.Mute); UI.Size(e, -1, 40);
-                return;
+                if (item.uid == h.relic) continue;
+                shown++;
+                var x = item;
+                var wearer = Relics.EquippedBy(item.uid);
+                var card = UI.Panel(p); UI.Size(card, -1, 100);
+                var ic = UI.Image(card.transform, UI.RarityColor(item.rarity), Relics.Icon(item), "Icon"); ic.preserveAspect = true; UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(80, 80));
+                var wcd = wearer != null ? Game.DB.Character(wearer.id) : null;
+                var t = UI.Text(card.transform, RelicLine(item) + (wcd != null ? "   <size=18><color=#bdb0c9>on " + wcd.ShortName + "</color></size>" : ""), 22, UI.Ink);
+                UI.Fill(t.rectTransform, 110, 4, 210, 4);
+                var b = UI.Button(card.transform, "Equip", () => { if (Relics.Equip(c, x)) { AudioManager.I.Sfx("buff"); Rebuild(); } }, BtnStyle.Gold, 22);
+                UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(170, 54));
             }
-            foreach (var g in Game.Save.gear)
+            if (shown == 0) { var e = UI.Text(p, "No spare relics. Clear floors of the daily dungeon to earn them.", 22, UI.Mute); UI.Size(e, -1, 36); }
+        }
+
+        static List<WeaponItem> SortedWeapons()
+        {
+            var l = new List<WeaponItem>(Game.Save.weapons);
+            l.Sort((a, b) =>
             {
-                var item = g;
-                string wearer = null;
-                foreach (var o in Game.Save.heroes) if (o.weapon == g.id || o.relic == g.id) wearer = o.id;
-                var card = UI.Panel(p);
-                UI.Size(card, -1, 80);
-                var wc = wearer != null ? Game.DB.Character(wearer) : null;
-                var t = UI.Text(card.transform, "<color=#" + SummonScreen.ColorUtilityHex(UI.RarityColor(g.rarity)) + ">" + g.rarity + "-star" + "</color>  " + g.name + "   <color=#e8c46c>+" + g.value + " " + g.stat + "</color>" + (wc != null ? "   <size=20><color=#bdb0c9>on " + wc.displayName + "</color></size>" : ""), 24, UI.Ink);
-                UI.Fill(t.rectTransform, 24, 0, 220, 0);
-                if (h != null && wearer != c.id)
-                {
-                    var b = UI.Button(card.transform, "Equip", () =>
-                    {
-                        foreach (var o in Game.Save.heroes) { if (o.weapon == item.id) o.weapon = ""; if (o.relic == item.id) o.relic = ""; }
-                        if (item.slot == GearSlot.Weapon) h.weapon = item.id; else h.relic = item.id;
-                        Game.Commit(); AudioManager.I.Sfx("buff"); Rebuild();
-                    }, BtnStyle.Gold, 22);
-                    UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(170, 54));
-                }
-            }
+                var da = Weapons.Data(a); var db = Weapons.Data(b);
+                int ra = da != null ? da.rarity : 0, rb = db != null ? db.rarity : 0;
+                return ra != rb ? rb.CompareTo(ra) : b.asc.CompareTo(a.asc);
+            });
+            return l;
+        }
+
+        public static string WeaponLine(WeaponData d, int asc)
+        {
+            var parts = new List<string>();
+            foreach (var m in d.mods) parts.Add(ModInfo.Text(m.kind, m.value * d.Scale(asc)));
+            return "<color=#" + SummonScreen.ColorUtilityHex(UI.RarityColor(d.rarity)) + ">" + d.rarity + "★</color> <b>" + d.displayName + "</b> <color=#ffc54a>+" + asc + "</color>" + (d.IsSignature ? " <size=18><color=#ff9be0>Signature</color></size>" : "") +
+                "\n<size=20><color=#e8c46c>ATK +" + d.Atk(asc) + "</color>  " + string.Join(" · ", parts.ToArray()) + "</size>";
+        }
+
+        public static string RelicLine(RelicItem r)
+        {
+            var parts = new List<string>();
+            foreach (var m in r.mods) parts.Add(ModInfo.Text(m.kind, m.value));
+            return "<color=#" + SummonScreen.ColorUtilityHex(UI.RarityColor(r.rarity)) + ">" + r.rarity + "★</color> <b>" + r.name + "</b>\n<size=20>" + string.Join(" · ", parts.ToArray()) + "</size>";
         }
 
         void CostumeTab(RectTransform p, HeroSave h)

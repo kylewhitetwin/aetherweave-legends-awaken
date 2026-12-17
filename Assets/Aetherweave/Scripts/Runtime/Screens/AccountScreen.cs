@@ -358,6 +358,11 @@ namespace Aetherweave
         {
             if (k == ShopItemKind.SkillScroll) return Game.DB.scrollIcon;
             if (k == ShopItemKind.ElderTome) return Game.DB.tomeIcon;
+            if (k == ShopItemKind.FangCrystal) return Game.DB.fangIcon;
+            if (k == ShopItemKind.Moonglint) return Game.DB.moonglintIcon;
+            if (k == ShopItemKind.Totem3) return Game.DB.totem3Icon;
+            if (k == ShopItemKind.Totem4) return Game.DB.totem4Icon;
+            if (k == ShopItemKind.Totem5) return Game.DB.totem5Icon;
             var shop = Game.DB.shop;
             if (shop != null) foreach (var i in shop.items) if (i != null && i.kind == k && i.icon != null) return i.icon;
             var ev = Game.DB.ActiveEvent;
@@ -365,9 +370,21 @@ namespace Aetherweave
             return null;
         }
 
+        static int invTab;
+        static readonly string[] InvTabs = { "Items", "Weapons", "Relics" };
+
         void Inventory(RectTransform content)
         {
             var s = Game.Save;
+            var sub = Widgets.Row(content, 60, 10);
+            for (int i = 0; i < InvTabs.Length; i++)
+            {
+                int k = i;
+                string label = InvTabs[i] + (i == 1 ? "  (" + s.weapons.Count + ")" : i == 2 ? "  (" + s.relics.Count + ")" : "");
+                UI.Size(UI.Button(sub, label, () => { invTab = k; Rebuild(); }, i == invTab ? BtnStyle.Gold : BtnStyle.Dark, 24), 240, 56);
+            }
+            if (invTab == 1) { WeaponsInv(content); return; }
+            if (invTab == 2) { RelicsInv(content); return; }
             var h1 = UI.Text(content, "Currencies", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(h1, -1, 50);
             var ev = Game.DB.ActiveEvent;
@@ -375,6 +392,10 @@ namespace Aetherweave
             Currency(cur, IconFor(ShopItemKind.Gems), "Aether Gems", s.gems.ToString("N0"), new Color32(122, 216, 255, 255));
             Currency(cur, IconFor(ShopItemKind.Gold), "Gold", s.gold.ToString("N0"), new Color32(240, 192, 80, 255));
             Currency(cur, IconFor(ShopItemKind.StaminaDrink), "Stamina", Account.Stamina + " / " + Account.MaxStamina, new Color32(127, 224, 122, 255));
+            var cur2 = Widgets.Row(content, 110, 14);
+            Currency(cur2, Game.DB.fangIcon, "Fang Crystals", s.fangCrystals.ToString("N0"), new Color32(255, 120, 90, 255));
+            Currency(cur2, Game.DB.moonglintIcon, "Moonglints", s.moonglints.ToString("N0"), new Color32(190, 200, 255, 255));
+            Currency(cur2, null, "Forge rebate", s.forgeRebate + " / " + Game.DB.gacha.forgeRebatePerTicket, new Color32(255, 160, 90, 255));
             if (ev != null) Currency(cur, ev.currencyIcon, ev.currencyName + "s", EventSys.Currency(ev).ToString("N0"), UI.Gold);
 
             var h2 = UI.Text(content, "Items", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
@@ -395,28 +416,103 @@ namespace Aetherweave
                 if (used) { AudioManager.I.Sfx("heart"); GameRoot.I.Toast(c.ShortName + " loved it!" + (up ? " Bond " + Game.Owned(c.id).bond + "!" : "")); }
                 else GameRoot.I.Toast(c.ShortName + " is already at max bond");
             }));
-            Item(grid, ShopItemKind.SkillScroll, "Wildlore Scroll", s.scrolls, "Levels moves 1 to " + Game.DB.battle.moveTomeFromLevel + ".", "Use", () => PickHero("Level a move for", c => { HeroDetailScreen.StartTab = 1; HeroDetailScreen.BackTo = ScreenId.Account; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }));
-            Item(grid, ShopItemKind.ElderTome, "Elder Tome", s.tomes, "Levels moves " + Game.DB.battle.moveTomeFromLevel + " to " + Game.DB.battle.moveMaxLevel + ".", "Use", () => PickHero("Level a move for", c => { HeroDetailScreen.StartTab = 1; HeroDetailScreen.BackTo = ScreenId.Account; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }));
-            Item(grid, ShopItemKind.AwakeningShard, "Awakening Shard", s.shards, "Awakens one hero by one level.", "Use", () => PickHero("Awaken", c =>
-            {
-                if (Shop.UseShard(Game.Owned(c.id))) { AudioManager.I.Sfx("reveal5"); GameRoot.I.Toast(c.ShortName + " awakened!"); }
-                else GameRoot.I.Toast(c.ShortName + " is fully awakened");
-            }));
+            Item(grid, ShopItemKind.SkillScroll, "Wildlore Scroll", s.scrolls, "Levels moves 1 to " + Game.DB.battle.moveTomeFromLevel + ".", "Use", () => PickHero("Level a move for", c => { HeroDetailScreen.StartTab = 2; HeroDetailScreen.BackTo = ScreenId.Account; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }));
+            Item(grid, ShopItemKind.ElderTome, "Elder Tome", s.tomes, "Levels moves " + Game.DB.battle.moveTomeFromLevel + " to " + Game.DB.battle.moveMaxLevel + ".", "Use", () => PickHero("Level a move for", c => { HeroDetailScreen.StartTab = 2; HeroDetailScreen.BackTo = ScreenId.Account; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }));
+            Item(grid, ShopItemKind.Totem5, "Gold Totem", s.totem5, "Ascends any 5-star hero.", "Ascend", () => PickAscend(5));
+            Item(grid, ShopItemKind.Totem4, "Silver Totem", s.totem4, "Ascends any 4-star hero.", "Ascend", () => PickAscend(4));
+            Item(grid, ShopItemKind.Totem3, "Bronze Totem", s.totem3, "Ascends any 3-star hero.", "Ascend", () => PickAscend(3));
 
-            var h3 = UI.Text(content, "Gear  (" + s.gear.Count + ")", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(h3, -1, 50);
-            if (s.gear.Count == 0) { var e = UI.Text(content, "No gear yet. Win battles or visit the Armory in the Shop.", 24, UI.Mute); UI.Size(e, -1, 40); }
-            var sorted = new List<GearItem>(s.gear);
-            sorted.Sort((a, b) => b.rarity != a.rarity ? b.rarity - a.rarity : b.value - a.value);
-            var gg = Widgets.GridOf(content, new Vector2(490, 74), sorted.Count, 1500);
-            foreach (var g in sorted)
+            int heroTotems = 0;
+            foreach (var t in s.totems) heroTotems += t.count;
+            if (heroTotems > 0)
             {
-                var row = UI.Panel(gg, new Color32(26, 16, 40, 230));
-                UI.Outline(row, UI.RarityColor(g.rarity), 2);
-                string by = "";
-                foreach (var h in s.heroes) if (h.weapon == g.id || h.relic == g.id) { var c = Game.DB.Character(h.id); if (c != null) by = c.ShortName; }
-                var t = UI.Text(row.transform, "<color=#" + SummonScreen.ColorUtilityHex(UI.RarityColor(g.rarity)) + "><b>" + g.name + "</b></color>  " + g.rarity + "-star" + "\n<color=#bdb0c9>" + g.slot + " · +" + g.value + " " + g.stat + (by != "" ? " · equipped by " + by : "") + "</color>", 20, UI.Ink, TextAnchor.MiddleLeft);
-                UI.Fill(t.rectTransform, 16, 4, 12, 4);
+                var h3 = UI.Text(content, "Hero Totems", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                UI.Size(h3, -1, 50);
+                var list = new List<PurchaseCount>();
+                foreach (var t in s.totems) if (t.count > 0 && Game.DB.Character(t.id) != null) list.Add(t);
+                var tg = Widgets.GridOf(content, new Vector2(300, 90), list.Count, 1500);
+                foreach (var t in list)
+                {
+                    var c = Game.DB.Character(t.id);
+                    var row = UI.Panel(tg, new Color32(26, 16, 40, 230));
+                    UI.Outline(row, UI.RarityColor(c.rarity), 2);
+                    UI.Click(row, () => { HeroDetailScreen.StartTab = 1; HeroDetailScreen.BackTo = ScreenId.Account; GameRoot.I.Navigate(ScreenId.HeroDetail, c); });
+                    var pb = Widgets.PortraitBox(row.transform, c.GetPortrait(0), c.GetTint(0));
+                    UI.Place(pb.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(74, 74));
+                    var tx = UI.Text(row.transform, "<b>" + c.ShortName + " Totem</b>\n<color=#ffc54a>×" + t.count + "</color>", 22, UI.Ink);
+                    UI.Fill(tx.rectTransform, 92, 4, 8, 4);
+                }
+            }
+        }
+
+        static void PickAscend(int rarity)
+        {
+            PickHero("Ascend a " + rarity + "-star hero", c =>
+            {
+                HeroDetailScreen.StartTab = 1; HeroDetailScreen.BackTo = ScreenId.Account; GameRoot.I.Navigate(ScreenId.HeroDetail, c);
+            }, c => c.rarity == rarity);
+        }
+
+        void WeaponsInv(RectTransform content)
+        {
+            var s = Game.Save;
+            var head = Widgets.Row(content, 64, 16);
+            var h = UI.Text(head, "Weapons", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(h, 300, 60);
+            UI.Size(UI.Button(head, "Fangforge banner", () => { SummonScreen.OpenWeapons = true; GameRoot.I.Navigate(ScreenId.Summon); }, BtnStyle.Dark, 22), 280, 56);
+            if (s.weapons.Count == 0) { var e = UI.Text(content, "No weapons yet. Summon on the Fangforge weapon banner with Fang Crystals from the daily login calendar.", 24, UI.Mute); UI.Size(e, -1, 70); return; }
+            var list = new List<WeaponItem>(s.weapons);
+            list.Sort((a, b) =>
+            {
+                var da = Weapons.Data(a); var db = Weapons.Data(b);
+                int ra = da != null ? da.rarity : 0, rb = db != null ? db.rarity : 0;
+                return ra != rb ? rb.CompareTo(ra) : b.asc.CompareTo(a.asc);
+            });
+            var grid = Widgets.GridOf(content, new Vector2(740, 170), list.Count, 1500);
+            foreach (var w in list)
+            {
+                var d = Weapons.Data(w);
+                if (d == null) continue;
+                var row = UI.Panel(grid, new Color32(26, 16, 40, 230));
+                UI.Outline(row, UI.RarityColor(d.rarity), 2);
+                var ic = UI.Image(row.transform, Color.white, d.icon, "Icon"); ic.preserveAspect = true;
+                UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(130, 130));
+                var by = Weapons.EquippedBy(w.uid);
+                var bc = by != null ? Game.DB.Character(by.id) : null;
+                var t = UI.Text(row.transform, HeroDetailScreen.WeaponLine(d, w.asc) + "\n<size=18><color=#bdb0c9><i>" + d.bestFor + "</i>" + (bc != null ? "  ·  equipped by " + bc.ShortName : "") + "</color></size>", 22, UI.Ink, TextAnchor.MiddleLeft);
+                UI.Fill(t.rectTransform, 156, 6, 12, 6);
+            }
+        }
+
+        void RelicsInv(RectTransform content)
+        {
+            var s = Game.Save;
+            var h = UI.Text(content, "Relics", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(h, -1, 50);
+            var n = UI.Text(content, "One relic a day from the " + (DungeonSys.Dungeon != null ? DungeonSys.Dungeon.displayName : "daily dungeon") + " in Events. Effects are random; equip from a hero's Gear tab.", 22, UI.Mute); UI.Size(n, -1, 40);
+            if (s.relics.Count == 0) return;
+            var list = new List<RelicItem>(s.relics);
+            list.Sort((a, b) => b.rarity.CompareTo(a.rarity));
+            var grid = Widgets.GridOf(content, new Vector2(740, 150), list.Count, 1500);
+            foreach (var r in list)
+            {
+                var x = r;
+                var row = UI.Panel(grid, new Color32(26, 16, 40, 230));
+                UI.Outline(row, UI.RarityColor(r.rarity), 2);
+                var ic = UI.Image(row.transform, UI.RarityColor(r.rarity), Relics.Icon(r), "Icon"); ic.preserveAspect = true;
+                UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(110, 110));
+                var by = Relics.EquippedBy(r.uid);
+                var bc = by != null ? Game.DB.Character(by.id) : null;
+                var t = UI.Text(row.transform, HeroDetailScreen.RelicLine(r) + (bc != null ? "\n<size=18><color=#bdb0c9>equipped by " + bc.ShortName + "</color></size>" : ""), 22, UI.Ink, TextAnchor.MiddleLeft);
+                UI.Fill(t.rectTransform, 136, 6, 190, 6);
+                if (by == null)
+                {
+                    var b = UI.Button(row.transform, "Salvage", () =>
+                    {
+                        int gold = x.rarity * x.rarity * 400;
+                        Game.Save.relics.Remove(x); Game.Save.gold += gold; Game.Commit();
+                        GameRoot.I.Toast("+" + gold.ToString("N0") + " gold"); AudioManager.I.Sfx("coin");
+                    }, BtnStyle.Dark, 20);
+                    UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-14, 0), new Vector2(160, 50));
+                }
             }
         }
 
@@ -453,11 +549,12 @@ namespace Aetherweave
         }
 
         /// <summary>A modal grid of owned heroes. The action runs on the picked hero, then the screen refreshes.</summary>
-        static void PickHero(string title, Action<CharacterData> act)
+        static void PickHero(string title, Action<CharacterData> act, Func<CharacterData, bool> filter = null)
         {
             var m = GameRoot.I.Modal(1560);
             GameRoot.ModalTitle(m, title + "...");
             var owned = Game.OwnedCharacters();
+            if (filter != null) owned = owned.FindAll(c => filter(c));
             var holder = UI.Node("Heroes", m);
             UI.Size(holder, -1, 640);
             var content = UI.Scroll(holder, 10, 4);
@@ -478,7 +575,7 @@ namespace Aetherweave
             var pool = Shop.SelectorPool();
             var m = GameRoot.I.Modal(1500);
             GameRoot.ModalTitle(m, "Choose a 5-star hero");
-            GameRoot.ModalText(m, "Any 5-star from the standard banner. A hero you already own awakens by one level instead.", 24, UI.Mute);
+            GameRoot.ModalText(m, "Any 5-star from the standard banner. A hero you already own gets their duplicate Totems instead.", 24, UI.Mute);
             var grid = Widgets.GridOf(m, new Vector2(200, 268), pool.Count, 1400);
             foreach (var c in pool)
             {
@@ -486,7 +583,7 @@ namespace Aetherweave
                 bool owned = Game.Owned(c.id) != null;
                 Widgets.HeroCard(grid, c, () => ConfirmSelect(ch), false, false, false, false);
                 var card = grid.GetChild(grid.childCount - 1);
-                var tag = UI.Text(card, owned ? "Owned: awakens" : "New", 18, owned ? UI.Mute : UI.Green, TextAnchor.UpperCenter, false, FontStyle.Bold);
+                var tag = UI.Text(card, owned ? "Owned: +Totems" : "New", 18, owned ? UI.Mute : UI.Green, TextAnchor.UpperCenter, false, FontStyle.Bold);
                 UI.Shadow(tag, 2);
                 UI.Place(tag.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -6), new Vector2(190, 26));
             }
@@ -533,7 +630,8 @@ namespace Aetherweave
                 new[] { "Battles won", s.battlesWon.ToString("N0") },
                 new[] { "Summons", s.summons.ToString("N0") },
                 new[] { "Stamina spent", s.staminaSpent.ToString("N0") },
-                new[] { "Gear owned", s.gear.Count.ToString() },
+                new[] { "Weapons owned", s.weapons.Count.ToString() },
+                new[] { "Relics owned", s.relics.Count.ToString() },
                 new[] { "Team power", Game.TeamPower().ToString("N0") },
             };
             foreach (var e in db.events)

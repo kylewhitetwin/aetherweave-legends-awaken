@@ -1,0 +1,36 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Aetherweave
+{
+    public enum WeaponType { Claws, Blade, Greatsword, Axe, Hammer, Spear, Bow, Staff, Tome, Dagger, Shield, Fan, Lute, Cards, Gauntlets }
+
+    /// <summary>A weapon from the weapon banner. Signature weapons can only be equipped by their owner.</summary>
+    [CreateAssetMenu(menuName = "Aetherweave/Weapon", fileName = "Weapon")]
+    public class WeaponData : ScriptableObject
+    {
+        public string id = "weapon";
+        public string displayName = "Weapon";
+        [Range(3, 5)] public int rarity = 4;
+        public WeaponType type;
+        public Sprite icon;
+        [Tooltip("Flat ATK added to the wielder.")]
+        public int baseAtk = 30;
+        [Tooltip("Extra effects. Each ascension raises ATK and these by Asc Step.")]
+        public List<StatMod> mods = new List<StatMod>();
+        [Tooltip("If set, only this hero can equip it.")]
+        public CharacterData signatureOwner;
+        [Tooltip("Shown on the weapon: who it suits best.")]
+        public string bestFor = "";
+        [TextArea(2, 3)] public string description;
+        public bool inGachaPool = true;
+
+        public const int MaxAscension = 5;
+        public const float AscStep = 0.12f;
+
+        public float Scale(int asc) { return 1f + AscStep * Mathf.Clamp(asc, 0, MaxAscension); }
+        public int Atk(int asc) { return Mathf.RoundToInt(baseAtk * Scale(asc)); }
+        public bool CanEquip(CharacterData c) { return signatureOwner == null || signatureOwner == c; }
+        public bool IsSignature { get { return signatureOwner != null; } }
+    }
+}

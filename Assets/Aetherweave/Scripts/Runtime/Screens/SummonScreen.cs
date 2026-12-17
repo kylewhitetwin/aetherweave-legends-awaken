@@ -8,6 +8,9 @@ namespace Aetherweave
     public class SummonScreen : GameScreen
     {
         static int bannerIndex;
+        static bool weaponMode;
+        /// <summary>Set before navigating here to open the Fangforge weapon banner.</summary>
+        public static bool OpenWeapons;
 
         List<BannerData> Banners()
         {
@@ -26,6 +29,9 @@ namespace Aetherweave
                 UI.Fill(t.rectTransform);
                 return;
             }
+            if (OpenWeapons) { weaponMode = true; OpenWeapons = false; }
+            BuildBannerList(banners);
+            if (weaponMode) { BuildWeaponBanner(); return; }
             bannerIndex = Mathf.Clamp(bannerIndex, 0, banners.Count - 1);
             var b = banners[bannerIndex];
             var p = Game.Pity(b.id);
@@ -90,7 +96,14 @@ namespace Aetherweave
             UI.Size(pt, 520, 80);
             var rates = UI.Button(pr, "Rates and history", () => ShowRates(b), BtnStyle.Dark, 22);
             UI.Size(rates, 240, 60);
+            var rb = Widgets.Row(left, 56, 16);
+            var rbt = UI.Text(rb, "Moonglint rebate  <b>" + Game.Save.moonglints + "</b>   <size=19><color=#bdb0c9>Every summon earns Moonglints (more for duplicates). Trade them for tickets and Fang Crystals.</color></size>", 22, UI.Ink);
+            UI.Size(rbt, 1000, 56);
+            UI.Size(UI.Button(rb, "Rebate exchange", ShowRebate, BtnStyle.Dark, 22), 240, 54);
+        }
 
+        void BuildBannerList(List<BannerData> banners)
+        {
             var right = UI.Node("Banners", root);
             right.anchorMin = new Vector2(1, 0); right.anchorMax = new Vector2(1, 1); right.pivot = new Vector2(1, 0.5f);
             right.sizeDelta = new Vector2(400, -60); right.anchoredPosition = new Vector2(-30, 0);
@@ -99,13 +112,129 @@ namespace Aetherweave
             {
                 int idx = i;
                 var bb = banners[i];
-                var tab = UI.Button(right, null, () => { bannerIndex = idx; Rebuild(); }, i == bannerIndex ? BtnStyle.Gold : BtnStyle.Dark);
+                bool sel = !weaponMode && i == bannerIndex;
+                var tab = UI.Button(right, null, () => { bannerIndex = idx; weaponMode = false; Rebuild(); }, sel ? BtnStyle.Gold : BtnStyle.Dark);
                 UI.Size(tab, -1, 120);
                 var th = Widgets.PortraitBox(tab.transform, bb.image, Color.white, "Thumb");
                 UI.Place(th.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(170, 100));
-                var tn = UI.Text(tab.transform, bb.name + "\n<size=18>" + bb.subtitle + "</size>", 22, i == bannerIndex ? UI.DarkText : UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                var tn = UI.Text(tab.transform, bb.name + "\n<size=18>" + bb.subtitle + "</size>", 22, sel ? UI.DarkText : UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
                 UI.Fill(tn.rectTransform, 194, 6, 10, 6);
             }
+            var cfg = Game.DB.gacha;
+            var wl = UI.Text(right, "Weapons", 26, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(wl, -1, 36);
+            var wt = UI.Button(right, null, () => { weaponMode = true; Rebuild(); }, weaponMode ? BtnStyle.Gold : BtnStyle.Dark);
+            UI.Size(wt, -1, 120);
+            var wf = cfg.weaponFeatured5;
+            var wth = Widgets.PortraitBox(wt.transform, cfg.weaponBannerArt != null ? cfg.weaponBannerArt : wf != null ? wf.icon : null, Color.white, "Thumb");
+            UI.Place(wth.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(170, 100));
+            var wn = UI.Text(wt.transform, cfg.weaponBannerName + "\n<size=18>" + (wf != null ? "Featured: " + wf.displayName : "Weapon summons") + "</size>", 22, weaponMode ? UI.DarkText : UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Fill(wn.rectTransform, 194, 6, 10, 6);
+        }
+
+        // ---------- rebate exchange ----------
+
+        void ShowRebate()
+        {
+            var cfg = Game.DB.gacha;
+            var m = GameRoot.I.Modal(900);
+            GameRoot.ModalTitle(m, "Moonglint rebate");
+            GameRoot.ModalText(m, "Every hero summon earns Moonglints: " + cfg.rebate3 + " for a 3-star, " + cfg.rebate4 + " for a 4-star, " + cfg.rebate5 + " for a 5-star, doubled for duplicates.", 24, UI.Mute);
+            GameRoot.ModalText(m, "You have <b>" + Game.Save.moonglints + "</b> Moonglints.", 28);
+            var row = GameRoot.ButtonRow(m);
+            var a = UI.Button(row, "1 Summon Ticket\n<size=20>" + cfg.moonglintsPerTicket + " Moonglints</size>", () =>
+            {
+                if (Game.Save.moonglints < cfg.moonglintsPerTicket) return;
+                Game.Save.moonglints -= cfg.moonglintsPerTicket; Game.Save.tickets++; Game.Commit();
+                AudioManager.I.Sfx("coin"); GameRoot.I.Toast("+1 Summon Ticket"); GameRoot.I.CloseModal(); Rebuild();
+            });
+            UI.Size(a, 300, 80);
+            a.interactable = Game.Save.moonglints >= cfg.moonglintsPerTicket;
+            var bb = UI.Button(row, "1 Fang Crystal\n<size=20>" + cfg.moonglintsPerFang + " Moonglints</size>", () =>
+            {
+                if (Game.Save.moonglints < cfg.moonglintsPerFang) return;
+                Game.Save.moonglints -= cfg.moonglintsPerFang; Game.Save.fangCrystals++; Game.Commit();
+                AudioManager.I.Sfx("coin"); GameRoot.I.Toast("+1 Fang Crystal"); GameRoot.I.CloseModal(); Rebuild();
+            });
+            UI.Size(bb, 300, 80);
+            bb.interactable = Game.Save.moonglints >= cfg.moonglintsPerFang;
+            UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 180, 80);
+        }
+
+        // ---------- the Fangforge weapon banner ----------
+
+        void BuildWeaponBanner()
+        {
+            var cfg = Game.DB.gacha;
+            var p = Game.Save.weaponPity;
+            var left = UI.Node("Left", root);
+            left.anchorMin = new Vector2(0, 0); left.anchorMax = new Vector2(1, 1);
+            left.offsetMin = new Vector2(40, 30); left.offsetMax = new Vector2(-460, -30);
+            UI.VLayout(left, 14);
+            Widgets.Header(left, cfg.weaponBannerName, "Weapon summons cost " + cfg.weaponCost + " Fang Crystal each (you have " + Game.Save.fangCrystals + "). Fang Crystals come from the daily login calendar, events and the rebate exchange.");
+            var art = UI.Image(left, new Color32(24, 12, 10, 255), UI.Rounded, "Banner");
+            UI.Size(art, -1, 640);
+            UI.Outline(art, new Color32(255, 120, 70, 255), 3);
+            art.gameObject.AddComponent<Mask>();
+            if (cfg.weaponBannerArt != null) { var ba = UI.Image(art.transform, Color.white, cfg.weaponBannerArt, "Art"); UI.Fill(ba.rectTransform); var fit = ba.gameObject.AddComponent<AspectRatioFitter>(); fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = 16f / 9f; }
+            var wf = cfg.weaponFeatured5;
+            if (wf != null)
+            {
+                if (wf.signatureOwner != null)
+                {
+                    var hero = UI.FadedArt(art.transform, wf.signatureOwner.portrait, Color.white);
+                    UI.Place(hero.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(-40, -60), new Vector2(720, 720));
+                }
+                var glow = UI.Image(art.transform, new Color(1f, 0.55f, 0.25f, 0.45f), UI.Soft, "Glow");
+                UI.Place(glow.rectTransform, new Vector2(0.62f, 0.55f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(520, 520));
+                var wi = UI.Image(art.transform, Color.white, wf.icon, "Weapon"); wi.preserveAspect = true;
+                UI.Place(wi.rectTransform, new Vector2(0.62f, 0.55f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(380, 380));
+                wi.transform.localEulerAngles = new Vector3(0, 0, -12);
+                var info = UI.Image(art.transform, new Color(0.04f, 0.02f, 0.03f, 0.82f), UI.Rounded, "Info");
+                UI.Place(info.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-20, 20), new Vector2(640, 220));
+                var it = UI.Text(info.transform, "<size=20><color=#ffc54a>FEATURED 5★ SIGNATURE</color></size>\n<b>" + wf.displayName + "</b>\n<size=21>" + HeroDetailScreen.WeaponLine(wf, 0).Split('\n')[1] + "</size>\n<size=20><color=#ff9be0>" + (wf.signatureOwner != null ? "Only " + wf.signatureOwner.displayName + " can wield it." : "") + "</color> <color=#bdb0c9><i>" + wf.bestFor + "</i></color></size>", 30, UI.Ink, TextAnchor.UpperLeft);
+                UI.Fill(it.rectTransform, 18, 12, 18, 12);
+            }
+            if (cfg.weaponFeatured4.Count > 0)
+            {
+                var col = UI.Image(art.transform, new Color(0.04f, 0.02f, 0.08f, 0.75f), UI.Rounded, "RateUp4");
+                UI.Place(col.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -20), new Vector2(400, 60 + cfg.weaponFeatured4.Count * 74));
+                UI.Outline(col, UI.RarityColor(4), 2);
+                var lbl = UI.Text(col.transform, "Rate-up 4★ weapons", 20, UI.RarityColor(4), TextAnchor.UpperCenter, false, FontStyle.Bold);
+                UI.Place(lbl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(380, 28));
+                for (int i = 0; i < cfg.weaponFeatured4.Count; i++)
+                {
+                    var w = cfg.weaponFeatured4[i];
+                    if (w == null) continue;
+                    var ic = UI.Image(col.transform, Color.white, w.icon, "Icon"); ic.preserveAspect = true;
+                    UI.Place(ic.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(14, -46 - i * 74), new Vector2(62, 62));
+                    var nt = UI.Text(col.transform, w.displayName + "\n<size=16><color=#bdb0c9>" + w.bestFor + "</color></size>", 19, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                    UI.Place(nt.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(86, -46 - i * 74), new Vector2(300, 66));
+                }
+            }
+            var pr = Widgets.Row(left, 80, 18);
+            var one = UI.Button(pr, "Forge ×1\n<size=20>" + cfg.weaponCost + " Fang Crystal</size>", () => PullWeapons(1), BtnStyle.Gold, 28);
+            UI.Size(one, 260, 80);
+            one.interactable = Game.Save.fangCrystals >= cfg.weaponCost;
+            var ten = UI.Button(pr, "Forge ×10\n<size=20>" + cfg.weaponCost * 10 + " Fang Crystals</size>", () => PullWeapons(10), BtnStyle.Gold, 28);
+            UI.Size(ten, 260, 80);
+            ten.interactable = Game.Save.fangCrystals >= cfg.weaponCost * 10;
+            string pityText = "5★ pity <b>" + p.pity5 + "</b>/" + cfg.weaponHardPity + "  ·  4★ pity <b>" + p.pity4 + "</b>/" + cfg.weaponPity4 + "\n" + (p.guaranteed && wf != null ? "<color=#ffc54a>Next 5★ is " + wf.displayName + "</color>" : "5★ " + (cfg.weaponRate5 * 100).ToString("0") + "% · 4★ " + (cfg.weaponRate4 * 100).ToString("0") + "%");
+            var pt = UI.Text(pr, pityText, 22, UI.Mute); UI.Size(pt, 460, 80);
+            var rbRow = Widgets.Row(left, 60, 16);
+            var holder = UI.Node("Rebate", rbRow); UI.Size(holder, 420, 14);
+            var bar = Widgets.Bar(holder, Mathf.Clamp01(Game.Save.forgeRebate / (float)cfg.forgeRebatePerTicket), new Color32(255, 140, 80, 255), 14);
+            UI.Fill(bar.transform.parent.GetComponent<RectTransform>());
+            var rt = UI.Text(rbRow, "Forge rebate <b>" + Game.Save.forgeRebate + " / " + cfg.forgeRebatePerTicket + "</b>  <size=19><color=#bdb0c9>Each weapon summon adds " + cfg.forgeRebatePerPull + ".</color></size>", 22, UI.Ink); UI.Size(rt, 520, 60);
+            var redeem = UI.Button(rbRow, "Redeem: Summon Ticket", () => { if (Weapons.RedeemRebate()) { AudioManager.I.Sfx("coin"); GameRoot.I.Toast("+1 Summon Ticket"); Rebuild(); } }, BtnStyle.Dark, 22);
+            UI.Size(redeem, 320, 56);
+            redeem.interactable = Game.Save.forgeRebate >= cfg.forgeRebatePerTicket;
+        }
+
+        void PullWeapons(int n)
+        {
+            var results = Weapons.Pull(n);
+            if (results.Count == 0) { GameRoot.I.Toast("Not enough Fang Crystals"); return; }
+            GameRoot.I.StartCoroutine(GachaSequence.PlayWeapons(results, () => PullWeapons(n), () => { OpenWeapons = true; GameRoot.I.Navigate(ScreenId.Summon); }));
         }
 
         void ShowRates(BannerData b)
@@ -113,7 +242,7 @@ namespace Aetherweave
             var cfg = Game.DB.gacha;
             var m = GameRoot.I.Modal(900);
             GameRoot.ModalTitle(m, "Rates · " + b.name);
-            string s = "5-star hero: " + (cfg.baseRate5 * 100).ToString("0.0") + "% (rising after summon " + cfg.softPityStart + ", certain at " + cfg.hardPity + ")\n" +
+            string s = "5-star hero: " + (cfg.baseRate5 * 100).ToString("0.0") + "% (rising after summon " + cfg.softPityStart + ", certain by " + cfg.hardPity + ")\n" +
                        "4-star hero: " + (cfg.rate4 * 100).ToString("0.0") + "% (certain every " + cfg.pity4 + ")\n" +
                        "3-star hero: " + ((1 - cfg.baseRate5 - cfg.rate4) * 100).ToString("0.0") + "%";
             if (b.featured5 != null) s += "\nFeatured 5-star: " + Mathf.RoundToInt(b.featured5Chance * 100) + "%, then guaranteed";
@@ -234,6 +363,13 @@ namespace Aetherweave
                 if (r.hero == null) continue;
                 Widgets.HeroCard(grid, r.hero, null, false, false, r.isNew, false);
                 var cardT = grid.GetChild(grid.childCount - 1);
+                if (!r.isNew && !string.IsNullOrEmpty(r.dupLabel))
+                {
+                    var dl = UI.Image(cardT, new Color(0, 0, 0, 0.7f), UI.Pill, "Dup");
+                    UI.Place(dl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(190, 30));
+                    var dt = UI.Text(dl.transform, r.dupLabel, 17, UI.GoldLight, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                    UI.Fill(dt.rectTransform);
+                }
                 cardT.localScale = new Vector3(0, 1, 1);
                 cards.Add(cardT);
             }
@@ -251,6 +387,68 @@ namespace Aetherweave
             var cfg = Game.DB.gacha;
             if (results.Count > 1 && Game.CanAffordPulls(results.Count))
                 UI.Size(UI.Button(row, "Summon ×" + results.Count + " again", () => { Object.Destroy(o.gameObject); again(); }), 340, 72);
+            UI.Size(UI.Button(row, "Done", () => { Object.Destroy(o.gameObject); done(); }, BtnStyle.Dark), 220, 72);
+        }
+
+        /// <summary>Weapon summons: a forge flash, then the weapon cards.</summary>
+        public static IEnumerator PlayWeapons(List<Weapons.Result> results, System.Action again, System.Action done)
+        {
+            int top = 3;
+            foreach (var r in results) if (r.weapon != null) top = Mathf.Max(top, r.weapon.rarity);
+            Color gc = UI.RarityColor(top);
+            var o = GameRoot.I.Overlay("Forge");
+            var bg = UI.Image(o, new Color32(14, 6, 4, 255), UI.White, "Bg");
+            UI.Fill(bg.rectTransform);
+            bg.raycastTarget = true;
+            var glow = UI.Image(o, new Color(1f, 0.45f, 0.2f, 0.5f), UI.Soft, "Glow");
+            UI.Place(glow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1600, 1600));
+            var anvil = UI.Image(o, gc, UI.Diamond, "Spark");
+            UI.Place(anvil.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(160, 160));
+            AudioManager.I.Sfx("charge");
+            yield return UI.TweenRoutine(0.9f, k => { if (anvil != null) { anvil.transform.localEulerAngles = new Vector3(0, 0, k * 360); anvil.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(160, 40, k); } });
+            AudioManager.I.Sfx("reveal" + top);
+            var flash = UI.Image(o, gc, UI.Soft, "Burst");
+            UI.Place(flash.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(300, 300));
+            yield return UI.TweenRoutine(0.45f, k => { flash.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(300, 3400, k); flash.color = new Color(gc.r, gc.g, gc.b, 1 - k * 0.6f); });
+            UI.Clear(o);
+            var bg2 = UI.Image(o, new Color32(16, 8, 10, 255), UI.White, "Bg");
+            UI.Fill(bg2.rectTransform);
+            bg2.raycastTarget = true;
+            var title = UI.Text(o, "Forge results", 46, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Place(title.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -60), new Vector2(900, 70));
+            int cols = results.Count >= 5 ? 5 : results.Count;
+            var grid = UI.Node("Grid", o);
+            var gl = UI.Grid(grid, new Vector2(300, 320), new Vector2(20, 20));
+            gl.constraint = GridLayoutGroup.Constraint.FixedColumnCount; gl.constraintCount = cols;
+            gl.childAlignment = TextAnchor.MiddleCenter;
+            UI.Place(grid, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 10), new Vector2(cols * 320, 680));
+            foreach (var r in results)
+            {
+                if (r.weapon == null) continue;
+                var w = r.weapon;
+                var card = UI.Image(grid, new Color32(30, 18, 24, 255), UI.Rounded, "W");
+                UI.Outline(card, UI.RarityColor(w.rarity), w.rarity >= 5 ? 4 : 2);
+                var gw = UI.Image(card.transform, UI.RarityColor(w.rarity) * new Color(1, 1, 1, 0.35f), UI.Soft, "Glow");
+                UI.Place(gw.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -100), new Vector2(260, 220));
+                var ic = UI.Image(card.transform, Color.white, w.icon, "Icon"); ic.preserveAspect = true;
+                UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -16), new Vector2(170, 170));
+                var st = UI.Stars(card.transform, w.rarity, 22, UI.RarityColor(w.rarity));
+                UI.Place(st, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -192), new Vector2(w.rarity * 23, 22));
+                var nt = UI.Text(card.transform, "<b>" + w.displayName + "</b>\n<size=17><color=#bdb0c9>" + (w.signatureOwner != null ? "Signature · " + w.signatureOwner.ShortName : w.bestFor) + "</color></size>", 21, UI.Ink, TextAnchor.UpperCenter, true);
+                UI.Place(nt.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -222), new Vector2(286, 60));
+                var tag = UI.Text(card.transform, r.label, 18, r.label == "New" ? UI.Green : UI.GoldLight, TextAnchor.LowerCenter, false, FontStyle.Bold);
+                UI.Fill(tag.rectTransform, 4, 4, 4, 10);
+                card.transform.localScale = new Vector3(0, 1, 1);
+                var tr = card.transform;
+                AudioManager.I.Sfx(w.rarity > 3 ? "reveal" + w.rarity : "flip");
+                UI.Tween(0.3f, k => { if (tr != null) tr.localScale = new Vector3(UI.EaseOutBack(k), 1, 1); });
+                yield return new WaitForSecondsRealtime(0.09f);
+            }
+            var row = UI.Node("Buttons", o);
+            UI.HLayout(row, 20, 0, TextAnchor.MiddleCenter);
+            UI.Place(row, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 50), new Vector2(800, 80));
+            if (Game.Save.fangCrystals >= results.Count * Game.DB.gacha.weaponCost)
+                UI.Size(UI.Button(row, "Forge ×" + results.Count + " again", () => { Object.Destroy(o.gameObject); again(); }), 340, 72);
             UI.Size(UI.Button(row, "Done", () => { Object.Destroy(o.gameObject); done(); }, BtnStyle.Dark), 220, 72);
         }
 
@@ -273,7 +471,7 @@ namespace Aetherweave
             var ti = UI.Text(txt, c.title, 36, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Italic); UI.Size(ti, -1, 50);
             var tags = Widgets.Row(txt, 40, 10);
             UI.Tag(tags, ElementInfo.Name(c.element)); UI.Tag(tags, c.role.ToString()); UI.Tag(tags, c.personality.ToString());
-            UI.Tag(tags, r.isNew ? "New hero" : "Awakened", r.isNew ? UI.Red : UI.Gold);
+            UI.Tag(tags, r.isNew ? "New hero" : "Duplicate · " + r.dupLabel, r.isNew ? UI.Red : UI.Gold);
             var q = UI.Text(txt, "“" + c.quote + "”", 30, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Italic); UI.Size(q, -1, 140);
             AudioManager.I.Sfx("reveal5");
             var start = art.rectTransform.anchoredPosition;

@@ -44,22 +44,27 @@ namespace Aetherweave
         readonly TowerData tower;
         readonly int floor;
 
-        public BattleScreen(BattleRequest r) { stage = r.stage; ev = r.ev; mission = r.mission; tower = r.tower; floor = r.floor; }
+        readonly DungeonData dungeon;
+
+        public BattleScreen(BattleRequest r) { stage = r.stage; ev = r.ev; mission = r.mission; tower = r.tower; floor = r.floor; dungeon = r.dungeon; }
 
         bool IsEvent { get { return ev != null && mission != null; } }
         bool IsTower { get { return tower != null; } }
-        string StageLabel { get { return IsTower ? tower.displayName + " · Floor " + (floor + 1) : IsEvent ? ev.displayName + " · " + mission.displayName : stage.id + " · " + stage.displayName; } }
-        public override AudioClip MusicClip { get { return IsTower ? tower.music : IsEvent ? ev.music : null; } }
+        bool IsDungeon { get { return dungeon != null; } }
+        string StageLabel { get { return IsDungeon ? dungeon.displayName + " · Floor " + (floor + 1) + " / " + dungeon.floors.Count : IsTower ? tower.displayName + " · Floor " + (floor + 1) : IsEvent ? ev.displayName + " · " + mission.displayName : stage.id + " · " + stage.displayName; } }
+        public override AudioClip MusicClip { get { return IsDungeon ? dungeon.music : IsTower ? tower.music : IsEvent ? ev.music : null; } }
 
         void Leave()
         {
-            if (IsTower) GameRoot.I.Navigate(ScreenId.Tower, tower);
+            if (IsDungeon) GameRoot.I.Navigate(ScreenId.Dungeon);
+            else if (IsTower) GameRoot.I.Navigate(ScreenId.Tower, tower);
             else if (IsEvent) { EventScreen.StartTab = 0; GameRoot.I.Navigate(ScreenId.Event, ev); }
             else GameRoot.I.Navigate(ScreenId.Campaign);
         }
 
         void Retry()
         {
+            if (IsDungeon) { DungeonSys.Fight(); return; }
             if (IsTower) { TowerSys.Start(tower, floor); return; }
             if (IsEvent) { EventSys.Start(ev, mission); return; }
             GameRoot.I.Navigate(ScreenId.Battle, stage);
@@ -72,11 +77,8 @@ namespace Aetherweave
         public override void Build()
         {
             var team = new List<HeroEntry>();
-            foreach (var c in Game.Team())
-            {
-                var h = Game.Owned(c.id);
-                team.Add(Game.Entry(c));
-            }
+            if (IsDungeon) team = DungeonSys.Entries();
+            else foreach (var c in Game.Team()) team.Add(Game.Entry(c));
             eng = new BattleEngine(stage, team, Cfg, System.Environment.TickCount);
             Sprite bgSprite = stage.background != null ? stage.background : Game.DB.Background(stage.chapter == 0 ? "ruins" : "sky");
             UI.Cover(root, bgSprite, Color.white);
@@ -109,7 +111,11 @@ namespace Aetherweave
             UI.Size(autoBtn, 110, 66);
             fastBtn = UI.Button(hud, "×" + Cfg.fastSpeed.ToString("0.#"), ToggleFast, fast ? BtnStyle.Gold : BtnStyle.Dark, 24);
             UI.Size(fastBtn, 100, 66);
-            UI.Size(UI.Button(hud, "Retreat", () => GameRoot.I.Confirm("Retreat?", "You will leave this battle without rewards" + (IsEvent && !IsTower ? " and the stamina is not returned." : "."), "Retreat", Leave, "Keep fighting"), BtnStyle.Dark, 22), 150, 66);
+            UI.Size(UI.Button(hud, "Retreat", () =>
+            {
+                if (IsDungeon) GameRoot.I.Confirm("Retreat?", "This ends today's run. You keep the relic for the floors already cleared.", "End run", () => { DungeonSys.Lose(eng.heroes); Leave(); }, "Keep fighting");
+                else GameRoot.I.Confirm("Retreat?", "You will leave this battle without rewards" + (IsEvent && !IsTower ? " and the stamina is not returned." : "."), "Retreat", Leave, "Keep fighting");
+            }, BtnStyle.Dark, 22), 150, 66);
         }
 
         /// <summary>A small chart of elemental advantage: arrows point from each element to the one it beats.</summary>
@@ -808,6 +814,7 @@ namespace Aetherweave
             Banner(won ? "Victory" : "Defeat", false);
             AudioManager.I.Sfx(won ? "victory" : "defeat");
             yield return new WaitForSecondsRealtime(1.4f);
+            if (IsDungeon) { EndDungeon(won); yield break; }
             if (won && IsTower) { EndTower(); yield break; }
             if (!won && IsTower) { TowerDefeat(); yield break; }
             if (won && IsEvent) { yield return EndEvent(); yield break; }
@@ -834,9 +841,6 @@ namespace Aetherweave
                     if (h.level > before) levelled.Add(hu.hero.ShortName);
                     if (Game.AddBond(hu.hero.id, cfg.bondPerBattle)) bonds.Add(hu.hero.ShortName);
                 }
-                GearItem drop = null;
-                var rng = new System.Random();
-                if (rng.NextDouble() < cfg.gearDropChance) { drop = Game.RollGear(stage.level, rng); Game.Save.gear.Add(drop); }
                 Game.Commit();
                 AudioManager.I.Sfx("coin");
                 if (stage.outroScene != null)
@@ -851,7 +855,6 @@ namespace Aetherweave
                 GameRoot.ModalText(m, stage.id + " · " + stage.displayName, 26, UI.Mute);
                 string rewards = "Aether Gems  <b>+" + gems + "</b>" + (first ? "  <color=#ffc54a>(first clear)</color>" : "") +
                                  "\nGold  <b>+" + gold + "</b>\nHero EXP  <b>+" + xp + "</b> each\nBond  <b>+" + cfg.bondPerBattle + "</b> each";
-                if (drop != null) rewards += "\nGear  <color=#" + SummonScreen.ColorUtilityHex(UI.RarityColor(drop.rarity)) + "><b>" + drop.name + "</b></color> +" + drop.value + " " + drop.stat;
                 if (levelled.Count > 0) rewards += "\n<color=#7ee0a0>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>";
                 if (bonds.Count > 0) rewards += "\n<color=#ff6a8a>Bond up: " + string.Join(", ", bonds.ToArray()) + "</color>";
                 rewards += "\nAccount EXP  <b>+" + (20 + stage.level * 2) + "</b>" + (levelsUp > 0 ? "  <color=#7ee0a0>Account level " + Account.Level + "! Stamina refilled</color>" : "");
@@ -968,12 +971,21 @@ namespace Aetherweave
             UI.Size(UI.Button(row, "Tower", Leave, BtnStyle.Dark), 180, 68);
         }
 
+        void EndDungeon(bool won)
+        {
+            if (won) Game.Save.battlesWon++;
+            bool goOn = won ? DungeonSys.Win(eng.heroes) : false;
+            if (!won) DungeonSys.Lose(eng.heroes);
+            if (goOn) { DungeonScreen.ShowBlessings(true); return; }
+            DungeonScreen.ShowResult();
+        }
+
         void TowerDefeat()
         {
             var m = GameRoot.I.Modal(900);
             var title = GameRoot.ModalTitle(m, "Defeat");
             title.color = new Color32(255, 138, 138, 255);
-            GameRoot.ModalText(m, "Later floors expect well-trained heroes: high levels, awakenings, gear, and levelled moves (Hero > Skills).", 24, UI.Mute);
+            GameRoot.ModalText(m, "Later floors expect well-trained heroes: high levels, ascension, weapons, relics and levelled moves (Hero > Skills).", 24, UI.Mute);
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Retry", Retry), 200, 68);
             UI.Size(UI.Button(row, "Team", () => GameRoot.I.Navigate(ScreenId.Team), BtnStyle.Dark), 170, 68);
@@ -986,7 +998,7 @@ namespace Aetherweave
             var title = GameRoot.ModalTitle(m, "Defeat");
             title.color = new Color32(255, 138, 138, 255);
             GameRoot.ModalText(m, mission.kind == EventMissionKind.Trial
-                ? "Trials are meant to be hard. Level your heroes, awaken them with shards, and bring elemental advantage."
+                ? "Trials are meant to be hard. Level your heroes, ascend them with Totems, equip weapons and relics, and bring elemental advantage."
                 : "Train your heroes or change your team, then try again.", 24, UI.Mute);
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Retry  (" + EventSys.Cost(mission) + " stamina)", Retry), 330, 68);

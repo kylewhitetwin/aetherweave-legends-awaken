@@ -16,6 +16,11 @@ namespace Aetherweave
     public class GameDatabase : ScriptableObject
     {
         public string gameTitle = "Aetherweave";
+        [Tooltip("Title screen: logo art (optional), subtitle and background music.")]
+        public Sprite titleLogo;
+        public Sprite titleBackground;
+        public string titleSubtitle = "Legends Awaken";
+        public AudioClip titleMusic;
         public string gameSubtitle = "Legends Awaken";
         public List<CharacterData> characters = new List<CharacterData>();
         public List<EnemyData> enemies = new List<EnemyData>();
@@ -30,6 +35,18 @@ namespace Aetherweave
         public List<EventData> events = new List<EventData>();
         [Tooltip("Battle towers shown in the Events tab.")]
         public List<TowerData> towers = new List<TowerData>();
+        public List<DungeonData> dungeons = new List<DungeonData>();
+        [Tooltip("Every weapon in the game: signature weapons and general ones.")]
+        public List<WeaponData> weapons = new List<WeaponData>();
+        [Tooltip("Icons for relics, picked at random when a relic is made.")]
+        public List<Sprite> relicIcons = new List<Sprite>();
+        [Tooltip("Home menu icons: campaign, events, summon, heroes, team, shop, daily, background.")]
+        public List<NamedSprite> menuIcons = new List<NamedSprite>();
+        [Tooltip("Totem icons: hero, 3-star, 4-star, 5-star.")]
+        public Sprite totemIcon, totem3Icon, totem4Icon, totem5Icon, fangIcon, moonglintIcon;
+        [Tooltip("Fang Crystals for each day of the 7-day login calendar.")]
+        public int[] loginFangs = { 2, 2, 3, 2, 2, 3, 5 };
+        public int loginDay7Gems = 300;
         [Tooltip("Icons for each archetype, in Personality order: Cute, Cool, Edgy, Muscular, Suave, Princely, Honorable, Roguish.")]
         public Sprite[] personalityIcons = new Sprite[0];
         [Tooltip("Icons for the move-level items.")]
@@ -112,6 +129,24 @@ namespace Aetherweave
         public SoundEntry Sound(string key)
         {
             foreach (var s in sounds) if (s != null && s.key == key) return s;
+            return null;
+        }
+
+        public Sprite MenuIcon(string key)
+        {
+            foreach (var m in menuIcons) if (m != null && m.key == key) return m.sprite;
+            return null;
+        }
+
+        public WeaponData Weapon(string id)
+        {
+            foreach (var w in weapons) if (w != null && w.id == id) return w;
+            return null;
+        }
+
+        public WeaponData Signature(CharacterData c)
+        {
+            foreach (var w in weapons) if (w != null && w.signatureOwner == c) return w;
             return null;
         }
 

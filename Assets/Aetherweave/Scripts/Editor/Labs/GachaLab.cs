@@ -23,7 +23,7 @@ namespace Aetherweave.EditorTools
             var cfg = db.gacha;
             if (cfg == null) { EditorGUILayout.HelpBox("The Game Database has no Gacha Config.", MessageType.Error); return; }
             if (so == null || so.targetObject != cfg) so = new SerializedObject(cfg);
-            tab = GUILayout.Toolbar(tab, new[] { "Rates & Pity", "Banners", "Hero Pool", "Simulator" }, GUILayout.Height(26));
+            tab = GUILayout.Toolbar(tab, new[] { "Rates & Pity", "Banners", "Hero Pool", "Simulator", "Ascension", "Weapon Banner", "Weapons" }, GUILayout.Height(26));
             scroll = EditorGUILayout.BeginScrollView(scroll);
             so.Update();
             switch (tab)
@@ -32,6 +32,9 @@ namespace Aetherweave.EditorTools
                 case 1: BannersGUI(cfg); break;
                 case 2: PoolGUI(); break;
                 case 3: SimGUI(cfg); break;
+                case 4: AscensionGUI(cfg); break;
+                case 5: WeaponBannerGUI(cfg); break;
+                case 6: WeaponsGUI(); break;
             }
             if (so.ApplyModifiedProperties()) LabUtil.Dirty(cfg);
             EditorGUILayout.EndScrollView();
@@ -39,7 +42,7 @@ namespace Aetherweave.EditorTools
 
         void RatesGUI(GachaConfig cfg)
         {
-            foreach (var n in new[] { "costPerPull", "multiPullCount", "baseRate5", "softPityStart", "softPityStep", "hardPity", "rate4", "pity4", "maxAwakening", "overflowGoldPerStar" })
+            foreach (var n in new[] { "costPerPull", "multiPullCount", "baseRate5", "softPityStart", "softPityStep", "hardPity", "rate4", "pity4", "overflowGoldPerStar" })
                 EditorGUILayout.PropertyField(so.FindProperty(n));
             Validate(cfg);
             LabUtil.Header("5-star chance on each pull since the last 5-star");
@@ -71,6 +74,87 @@ namespace Aetherweave.EditorTools
                 LabUtil.Dirty(cfg);
                 so = new SerializedObject(cfg);
             }
+        }
+
+        void AscensionGUI(GachaConfig cfg)
+        {
+            EditorGUILayout.HelpBox("Duplicates give a hero's own Totems; Gold, Silver and Bronze Totems work for any hero of that rarity. Each rank costs the Totems below. 3-star heroes stop at +9, 4-star at +12, 5-star at +15. Stars turn gold → red → purple → rainbow, one star per rank; a +15 five-star gets the rainbow border.", MessageType.None);
+            foreach (var n in new[] { "ascCost3", "ascCost4", "ascCost5", "dupTotems3", "dupTotems4", "dupTotems5" })
+                EditorGUILayout.PropertyField(so.FindProperty(n), true);
+            var bso = new SerializedObject(db.battle);
+            bso.Update();
+            EditorGUILayout.PropertyField(bso.FindProperty("awakeningBonus"));
+            if (bso.ApplyModifiedProperties()) LabUtil.Dirty(db.battle);
+            LabUtil.Header("Totals");
+            foreach (var r in new[] { 3, 4, 5 })
+            {
+                int total = 0, max = cfg.MaxAscension(r);
+                for (int i = 0; i < max; i++) total += Mathf.Max(0, cfg.AscCost(r, i));
+                var costs = r == 5 ? cfg.ascCost5 : r == 4 ? cfg.ascCost4 : cfg.ascCost3;
+                if (costs == null || costs.Length < max) EditorGUILayout.HelpBox(r + "-star costs list needs " + max + " entries.", MessageType.Error);
+                EditorGUILayout.LabelField(r + "-star: +" + max + " needs " + total + " Totems (about " + Mathf.CeilToInt(total / (float)Mathf.Max(1, cfg.DupTotems(r))) + " duplicates) for +" + (max * db.battle.awakeningBonus * 100).ToString("0.#") + "% stats");
+            }
+            LabUtil.Header("Summon rebate (Moonglints)");
+            foreach (var n in new[] { "rebate3", "rebate4", "rebate5", "moonglintsPerTicket", "moonglintsPerFang" })
+                EditorGUILayout.PropertyField(so.FindProperty(n));
+        }
+
+        void WeaponBannerGUI(GachaConfig cfg)
+        {
+            EditorGUILayout.HelpBox("The Fangforge weapon banner uses Fang Crystals and has its own pity. Rates are higher than the hero banners. The featured 5-star is usually a signature weapon that only its hero can equip.", MessageType.None);
+            foreach (var n in new[] { "weaponBannerName", "weaponBannerArt", "weaponCost", "weaponRate5", "weaponRate4", "weaponSoftPityStart", "weaponSoftPityStep", "weaponHardPity", "weaponPity4", "weaponFeatured5Chance", "weaponFeatured5", "weaponFeatured4", "forgeRebatePerPull", "forgeRebatePerTicket" })
+                EditorGUILayout.PropertyField(so.FindProperty(n), true);
+            if (cfg.weaponRate5 + cfg.weaponRate4 > 1f) EditorGUILayout.HelpBox("5-star and 4-star rates add up to more than 100%.", MessageType.Error);
+            float survive = 1f, expected = 0f;
+            for (int n = 1; n <= Mathf.Max(1, cfg.weaponHardPity); n++) { float pr = cfg.WeaponRate5At(n); expected += n * survive * pr; survive *= 1 - pr; }
+            EditorGUILayout.LabelField("Average weapon summons per 5-star: " + expected.ToString("0.0") + "  ·  effective rate " + (100f / Mathf.Max(1, expected)).ToString("0.00") + "%");
+            var dso = new SerializedObject(db);
+            dso.Update();
+            LabUtil.Header("Daily login (Fang Crystals)");
+            EditorGUILayout.PropertyField(dso.FindProperty("loginFangs"), true);
+            EditorGUILayout.PropertyField(dso.FindProperty("loginDay7Gems"));
+            if (dso.ApplyModifiedProperties()) LabUtil.Dirty(db);
+        }
+
+        Vector2 wScroll;
+        WeaponData wSel;
+        SerializedObject wso;
+
+        void WeaponsGUI()
+        {
+            EditorGUILayout.BeginHorizontal();
+            EditorGUILayout.BeginVertical(GUILayout.Width(300));
+            if (GUILayout.Button("+ New weapon"))
+            {
+                var w = LabUtil.CreateAsset<WeaponData>("Assets/Aetherweave/Data/Weapons", "NewWeapon");
+                w.id = "weapon_" + db.weapons.Count; w.displayName = "New Weapon";
+                db.weapons.Add(w); LabUtil.Dirty(db); wSel = w;
+            }
+            wScroll = EditorGUILayout.BeginScrollView(wScroll, GUILayout.Height(520));
+            foreach (var w in db.weapons)
+            {
+                if (w == null) continue;
+                string tag = w.rarity + "★ " + w.displayName + (w.signatureOwner != null ? "  (" + w.signatureOwner.ShortName + ")" : "");
+                if (GUILayout.Toggle(wSel == w, tag, "Button")) wSel = w;
+            }
+            EditorGUILayout.EndScrollView();
+            EditorGUILayout.EndVertical();
+            EditorGUILayout.BeginVertical();
+            if (wSel != null)
+            {
+                if (wso == null || wso.targetObject != wSel) wso = new SerializedObject(wSel);
+                wso.Update();
+                LabUtil.Preview(wSel.icon, 128, Color.white);
+                foreach (var n in new[] { "id", "displayName", "rarity", "type", "icon", "baseAtk", "mods", "signatureOwner", "bestFor", "description", "inGachaPool" })
+                    EditorGUILayout.PropertyField(wso.FindProperty(n), true);
+                if (wso.ApplyModifiedProperties()) LabUtil.Dirty(wSel);
+                EditorGUILayout.LabelField("At +5: ATK " + wSel.Atk(WeaponData.MaxAscension) + " and effects ×" + wSel.Scale(WeaponData.MaxAscension).ToString("0.00"));
+                if (GUILayout.Button("Remove from game", GUILayout.Width(180)) && EditorUtility.DisplayDialog("Remove weapon", "Remove " + wSel.displayName + " from the weapon list? The asset file stays.", "Remove", "Cancel"))
+                { db.weapons.Remove(wSel); LabUtil.Dirty(db); wSel = null; }
+            }
+            else EditorGUILayout.HelpBox("Pick a weapon to edit it. Every hero has a signature weapon; general weapons can be used by anyone.", MessageType.Info);
+            EditorGUILayout.EndVertical();
+            EditorGUILayout.EndHorizontal();
         }
 
         void Validate(GachaConfig cfg)

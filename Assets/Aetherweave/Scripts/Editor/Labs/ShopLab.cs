@@ -30,13 +30,13 @@ namespace Aetherweave.EditorTools
             }
             if (so == null || so.targetObject != db.shop) so = new SerializedObject(db.shop);
             int was = tab;
-            tab = GUILayout.Toolbar(tab, new[] { "Catalogue", "Armory", "Settings", "Testing" }, GUILayout.Height(26));
+            tab = GUILayout.Toolbar(tab, new[] { "Catalogue", "Armory (retired)", "Settings", "Testing" }, GUILayout.Height(26));
             if (tab != was) selected = -1;
             so.Update();
             switch (tab)
             {
                 case 0: ListGUI("items", "Deals, Summoning, Supplies and Exchange. Each item has a price, a currency and an optional daily limit. Section decides the tab it appears on."); break;
-                case 1: ListGUI("armory", "Weapons and relics. The shop picks " + db.shop.armorySlots + " of these at random each day; each can be bought once per rotation. Set Kind to Gear."); break;
+                case 1: ListGUI("armory", "Retired: weapons now come from the Fangforge banner (Gacha Lab > Weapon Banner) and relics from the daily dungeon (Event Lab > Daily Dungeon). The shop no longer shows this list."); break;
                 case 2: SettingsGUI(); break;
                 case 3: TestGUI(); break;
             }
@@ -121,7 +121,12 @@ namespace Aetherweave.EditorTools
                 case ShopItemKind.SummonTicket: return "Gives Summon Tickets. One ticket pays for one summon on any banner.";
                 case ShopItemKind.XpTonic: return "Gives Wild Tonics. Each gives " + db.shop.tonicXp + " EXP, used on a hero's Stats tab.";
                 case ShopItemKind.BondTreat: return "Gives Honey Treats. Each gives " + db.shop.treatBond + " bond, used in Interact or on Bond & Stories.";
-                case ShopItemKind.AwakeningShard: return "Gives Awakening Shards. Each awakens a hero by one level, used on the Stats tab.";
+                case ShopItemKind.AwakeningShard: return "Retired. Pays out 5 Gold Totems per shard.";
+                case ShopItemKind.FangCrystal: return "Fang Crystals pay for the Fangforge weapon banner.";
+                case ShopItemKind.Moonglint: return "Moonglints: the hero summon rebate currency, traded for tickets and Fang Crystals.";
+                case ShopItemKind.Totem3: return "Bronze Totems ascend any 3-star hero. Put them in the Totem Hall section.";
+                case ShopItemKind.Totem4: return "Silver Totems ascend any 4-star hero. Put them in the Totem Hall section.";
+                case ShopItemKind.Totem5: return "Gold Totems ascend any 5-star hero. Put them in the Totem Hall section.";
                 case ShopItemKind.Gear: return "A weapon or relic with the slot, rarity, stat and value below. Put gear in the Armory list.";
                 case ShopItemKind.Selector: return "Gives a 5-Star Selector: the player picks any 5-star from the standard banner (Account > Inventory). Set Lifetime Limit to 1 for a one-time item.";
                 case ShopItemKind.StaminaDrink: return "Gives Stamina Drinks. Each restores " + db.shop.staminaDrink + " stamina.";

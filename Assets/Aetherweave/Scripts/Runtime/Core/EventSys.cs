@@ -188,9 +188,14 @@ namespace Aetherweave
                 case ShopItemKind.SummonTicket: return amount + " Summon Ticket" + (amount > 1 ? "s" : "");
                 case ShopItemKind.XpTonic: return amount + " Wild Tonic" + (amount > 1 ? "s" : "");
                 case ShopItemKind.BondTreat: return amount + " Honey Treat" + (amount > 1 ? "s" : "");
-                case ShopItemKind.AwakeningShard: return amount + " Awakening Shard" + (amount > 1 ? "s" : "");
+                case ShopItemKind.AwakeningShard: return (amount * 5) + " Gold Totems";
                 case ShopItemKind.StaminaDrink: return amount + " Stamina Drink" + (amount > 1 ? "s" : "");
                 case ShopItemKind.Selector: return amount + " 5-Star Selector";
+                case ShopItemKind.FangCrystal: return amount + " Fang Crystal" + (amount > 1 ? "s" : "");
+                case ShopItemKind.Moonglint: return amount + " Moonglints";
+                case ShopItemKind.Totem3: return amount + " Bronze Totem" + (amount > 1 ? "s" : "");
+                case ShopItemKind.Totem4: return amount + " Silver Totem" + (amount > 1 ? "s" : "");
+                case ShopItemKind.Totem5: return amount + " Gold Totem" + (amount > 1 ? "s" : "");
                 case ShopItemKind.SkillScroll: return amount + " Wildlore Scroll" + (amount > 1 ? "s" : "");
                 case ShopItemKind.ElderTome: return amount + " Elder Tome" + (amount > 1 ? "s" : "");
             }

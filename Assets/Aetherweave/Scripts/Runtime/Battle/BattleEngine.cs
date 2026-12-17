@@ -27,7 +27,7 @@ namespace Aetherweave
         public float energy, shield;
         public int cooldown, taunt, tauntStamp, turns, slot, costume;
         public bool dead, isBoss, defending, enraged;
-        public float atkMul = 1f, skillMul = 1f, ultMul = 1f;
+        public float atkMul = 1f, skillMul = 1f, ultMul = 1f, critRate, critDamage, healing, damageReduction;
         public readonly List<StatusEffect> buffs = new List<StatusEffect>();
         public float damageDealt;
 
@@ -77,6 +77,12 @@ namespace Aetherweave
         public HeroStats stats;
         public int costume;
         public int atkLv = 1, skillLv = 1, ultLv = 1;
+        /// <summary>Weapon, relic and blessing modifiers not already folded into stats.</summary>
+        public ModTotals mods = new ModTotals();
+        /// <summary>Starting HP as a share of max (dungeon runs carry damage between floors).</summary>
+        public float hpStart = 1f;
+        /// <summary>Starting energy; below 0 uses the normal start.</summary>
+        public float energyStart = -1f;
     }
 
     public class BattleSimResult
@@ -123,9 +129,10 @@ namespace Aetherweave
                 heroes.Add(new BattleUnit
                 {
                     uid = uidCounter++, isHero = true, hero = h.character, name = h.character.ShortName,
-                    element = h.character.element, maxHp = h.stats.hp, hp = h.stats.hp, atk = h.stats.atk * (1 + bonus),
-                    def = h.stats.def, spd = h.stats.spd, energy = cfg.startEnergy, slot = i, costume = h.costume,
-                    atkMul = cfg.MoveMultiplier(MoveKind.Attack, h.atkLv), skillMul = cfg.MoveMultiplier(MoveKind.Skill, h.skillLv), ultMul = cfg.MoveMultiplier(MoveKind.Ultimate, h.ultLv)
+                    element = h.character.element, maxHp = h.stats.hp, hp = Mathf.Max(1f, Mathf.Round(h.stats.hp * Mathf.Clamp01(h.hpStart))), atk = h.stats.atk * (1 + bonus),
+                    def = h.stats.def, spd = h.stats.spd, energy = Mathf.Min(cfg.ultimateCost, (h.energyStart >= 0 ? h.energyStart : cfg.startEnergy) + h.mods.startEnergy), slot = i, costume = h.costume,
+                    atkMul = cfg.MoveMultiplier(MoveKind.Attack, h.atkLv), skillMul = cfg.MoveMultiplier(MoveKind.Skill, h.skillLv) * (1 + h.mods.skillPower), ultMul = cfg.MoveMultiplier(MoveKind.Ultimate, h.ultLv) * (1 + h.mods.ultPower),
+                    critRate = h.mods.critRate, critDamage = h.mods.critDamage, healing = h.mods.healing, damageReduction = Mathf.Min(0.6f, h.mods.damageReduction)
                 });
             }
         }
@@ -471,9 +478,10 @@ namespace Aetherweave
             bool weak = ElementInfo.Beats(a.element, t.element);
             bool res = !weak && ElementInfo.Resists(a.element, t.element);
             float em = weak ? cfg.advantageMultiplier : res ? cfg.disadvantageMultiplier : 1f;
-            bool crit = rng.NextDouble() < cfg.critChance;
+            bool crit = rng.NextDouble() < cfg.critChance + a.critRate;
             float variance = 1f + (float)(rng.NextDouble() * 2 - 1) * cfg.damageVariance;
-            float d = a.Stat(StatKind.ATK) * mult * cfg.defenseConstant / (cfg.defenseConstant + t.Stat(StatKind.DEF)) * em * (crit ? cfg.critMultiplier : 1f) * variance;
+            float d = a.Stat(StatKind.ATK) * mult * cfg.defenseConstant / (cfg.defenseConstant + t.Stat(StatKind.DEF)) * em * (crit ? cfg.critMultiplier + a.critDamage : 1f) * variance;
+            d *= 1f - t.damageReduction;
             bool guarded = t.defending;
             if (guarded) d *= 1f - cfg.defendDamageReduction;
             int dmg = Mathf.Max(1, Mathf.RoundToInt(d));
@@ -501,7 +509,7 @@ namespace Aetherweave
         void Heal(BattleUnit src, BattleUnit t, float amount, List<BattleEvent> ev, BattleEffect fx)
         {
             if (t.dead) return;
-            int n = Mathf.RoundToInt(amount);
+            int n = Mathf.RoundToInt(amount * (1f + (src != null ? src.healing : 0f)));
             if (n <= 0) return;
             t.hp = Mathf.Min(t.maxHp, t.hp + n);
             ev.Add(new BattleEvent { type = BattleEventType.Heal, source = src, target = t, amount = n, effect = fx, element = src.element });
@@ -526,7 +534,14 @@ namespace Aetherweave
 
         public static BattleSimResult Simulate(StageData stage, List<HeroEntry> team, BattleConfig cfg, int seed, int maxTurns = 600)
         {
-            var b = new BattleEngine(stage, team, cfg, seed);
+            BattleEngine b;
+            return Simulate(stage, team, cfg, seed, out b, maxTurns);
+        }
+
+        /// <summary>Auto-plays a battle and also hands back the finished engine (the dungeon sim reads the heroes' HP from it).</summary>
+        public static BattleSimResult Simulate(StageData stage, List<HeroEntry> team, BattleConfig cfg, int seed, out BattleEngine b, int maxTurns = 600)
+        {
+            b = new BattleEngine(stage, team, cfg, seed);
             var r = new BattleSimResult();
             b.NextWave();
             while (!b.over && b.totalTurns < maxTurns)

@@ -12,6 +12,7 @@ namespace Aetherweave
         public EventData ev;
         public EventMission mission;
         public TowerData tower;
+        public DungeonData dungeon;
         public int floor;
     }
 

@@ -30,12 +30,13 @@ namespace Aetherweave
             }
             if (Save == null || Save.heroes == null || Save.heroes.Count == 0) Save = NewSave();
             while (Save.team.Count < 5) Save.team.Add("");
+            Migrate();
             return true;
         }
 
         public static SaveData NewSave()
         {
-            var s = new SaveData { gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd") };
+            var s = new SaveData { gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd"), migrated = 5, fangCrystals = 3 };
             foreach (var c in DB.startingHeroes)
             {
                 if (c == null) continue;
@@ -46,7 +47,22 @@ namespace Aetherweave
             return s;
         }
 
-        public static void Reset() { Save = NewSave(); Commit(); }
+        public static void Reset() { Save = NewSave(); Save.migrated = 5; Commit(); }
+
+        /// <summary>Upgrades older saves: old gear becomes gold, Awakening Shards become Gold Totems, awakening ranks carry over as ascension ranks.</summary>
+        static void Migrate()
+        {
+            if (Save.migrated >= 5) return;
+            int gold = 0;
+            foreach (var g in Save.gear) gold += g.rarity * 800;
+            Save.gold += gold;
+            Save.gear.Clear();
+            foreach (var h in Save.heroes) { h.weapon = ""; h.relic = ""; }
+            Save.totem5 += Save.shards * 5;
+            Save.shards = 0;
+            Save.migrated = 5;
+            Commit();
+        }
 
         public static void Commit()
         {
@@ -107,7 +123,7 @@ namespace Aetherweave
                 hp = Mathf.RoundToInt(r.hp * m.hp * mod.hp * k),
                 atk = Mathf.RoundToInt(r.atk * m.atk * mod.atk * k),
                 def = Mathf.RoundToInt(r.def * m.def * mod.def * k),
-                spd = m.speed + mod.speedBonus + awakening * 2
+                spd = m.speed + mod.speedBonus + awakening / 3
             };
         }
 
@@ -116,24 +132,31 @@ namespace Aetherweave
             var c = DB.Character(id);
             var o = Owned(id);
             var s = BaseStats(c, DB.battle, o != null ? o.level : 1, o != null ? o.awakening : 0, o != null ? o.bond : 0);
-            if (o != null)
-            {
-                AddGear(s, Gear(o.weapon));
-                AddGear(s, Gear(o.relic));
-            }
+            if (o == null) return s;
+            var w = Weapons.Item(o.weapon);
+            var wd = Weapons.Data(w);
+            if (wd != null && wd.CanEquip(c)) s.atk += wd.Atk(w.asc);
+            var m = Mods(id);
+            s.hp = Mathf.RoundToInt(s.hp * (1f + m.hpPct));
+            s.atk = Mathf.RoundToInt(s.atk * (1f + m.atkPct));
+            s.def = Mathf.RoundToInt(s.def * (1f + m.defPct));
+            s.spd += Mathf.RoundToInt(m.spd);
             return s;
         }
 
-        static void AddGear(HeroStats s, GearItem g)
+        /// <summary>All weapon and relic modifiers on an owned hero.</summary>
+        public static ModTotals Mods(string id)
         {
-            if (g == null) return;
-            switch (g.stat)
-            {
-                case StatKind.HP: s.hp += g.value; break;
-                case StatKind.ATK: s.atk += g.value; break;
-                case StatKind.DEF: s.def += g.value; break;
-                case StatKind.SPD: s.spd += g.value; break;
-            }
+            var t = new ModTotals();
+            var o = Owned(id);
+            if (o == null) return t;
+            var c = DB.Character(id);
+            var w = Weapons.Item(o.weapon);
+            var wd = Weapons.Data(w);
+            if (wd != null && wd.CanEquip(c)) foreach (var m in wd.mods) t.Add(m, wd.Scale(w.asc));
+            var r = Relics.Item(o.relic);
+            if (r != null) foreach (var m in r.mods) t.Add(m);
+            return t;
         }
 
         /// <summary>Power includes a share for move levels.</summary>
@@ -149,7 +172,7 @@ namespace Aetherweave
             var h = Owned(c.id);
             return new HeroEntry
             {
-                character = c, stats = Stats(c.id), costume = h != null ? h.costume : 0,
+                character = c, stats = Stats(c.id), costume = h != null ? h.costume : 0, mods = Mods(c.id),
                 atkLv = h != null ? h.MoveLevel(MoveKind.Attack) : 1, skillLv = h != null ? h.MoveLevel(MoveKind.Skill) : 1, ultLv = h != null ? h.MoveLevel(MoveKind.Ultimate) : 1
             };
         }
@@ -360,21 +383,6 @@ namespace Aetherweave
         static readonly string[] WeaponNames = { "Sunforged Talon", "Thornsteel Edge", "Tidebreaker Fang", "Ember Gambit", "Moonshard Blade", "Jade Obsidian Claw" };
         static readonly string[] RelicNames = { "Owl-feather Charm", "Pearl Locket", "Hexglass Eye", "Briar Rosary", "Lucky Card", "Lantern of Dawn" };
 
-        public static GearItem RollGear(int stageLevel, System.Random rng)
-        {
-            int r = rng.NextDouble() < 0.12 + stageLevel * 0.01 ? 5 : rng.NextDouble() < 0.45 ? 4 : 3;
-            var slot = rng.NextDouble() < 0.5 ? GearSlot.Weapon : GearSlot.Relic;
-            StatKind stat = slot == GearSlot.Weapon ? StatKind.ATK : (StatKind)(new[] { 0, 2, 3 }[rng.Next(3)]);
-            int[] vals;
-            switch (stat)
-            {
-                case StatKind.ATK: vals = new[] { 16, 28, 44 }; break;
-                case StatKind.HP: vals = new[] { 110, 190, 300 }; break;
-                case StatKind.DEF: vals = new[] { 10, 18, 28 }; break;
-                default: vals = new[] { 3, 5, 8 }; break;
-            }
-            var names = slot == GearSlot.Weapon ? WeaponNames : RelicNames;
-            return new GearItem { id = "g" + (Save.gearCounter++), name = names[rng.Next(names.Length)], slot = slot, rarity = r, stat = stat, value = vals[r - 3] };
-        }
+
     }
 }

@@ -9,14 +9,18 @@ namespace Aetherweave
     public class ShopScreen : GameScreen
     {
         static ShopSection section = ShopSection.Deals;
-        static readonly string[] SectionNames = { "Daily Deals", "Armory", "Summoning", "Supplies", "Exchange" };
+        /// <summary>Set before navigating here to open a section.</summary>
+        public static ShopSection StartSection = (ShopSection)(-1);
+        static readonly ShopSection[] Order = { ShopSection.Deals, ShopSection.Summoning, ShopSection.TotemHall, ShopSection.Supplies, ShopSection.Exchange };
+        static readonly string[] SectionNames = { "Daily Deals", "Armory", "Summoning", "Supplies", "Exchange", "Totem Hall" };
         static readonly string[] SectionNotes =
         {
             "Limited offers that reset every day at midnight.",
-            "Weapons and relics. New stock every day; each piece sells once per rotation.",
-            "Summon Tickets pay for summons in place of gems, on any banner.",
-            "Tonics level heroes, treats raise bond, shards awaken.",
+            "",
+            "Summon Tickets pay for character summons in place of gems. Fang Crystals pay for the Fangforge weapon banner.",
+            "Tonics level heroes, treats raise bond, scrolls and tomes level moves.",
             "Trade gold and gems.",
+            "Totems ascend heroes. Gold, Silver and Bronze Totems work for any hero of that rarity; a hero's own Totem works only for them.",
         };
         Text bubble;
 
@@ -30,6 +34,8 @@ namespace Aetherweave
                 return;
             }
             Shop.Daily();
+            if ((int)StartSection >= 0) { section = StartSection; StartSection = (ShopSection)(-1); }
+            if (section == ShopSection.Armory) section = ShopSection.Deals;
             BuildLeft(cfg);
             BuildRight(cfg);
         }
@@ -42,16 +48,16 @@ namespace Aetherweave
 
             // top: shop name, wallet, event store
             var stack = UI.Node("Stack", col);
-            UI.Place(stack, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(440, 330));
+            UI.Place(stack, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(440, 360));
             UI.VLayout(stack, 10);
             var title = UI.Text(stack, cfg.shopName, 46, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(title, -1, 60);
             var wallet = UI.Panel(stack);
-            UI.Size(wallet, -1, 150);
+            UI.Size(wallet, -1, 180);
             var s = Game.Save;
             var wt = UI.Text(wallet.transform,
                 "<b>Wallet</b>\n" + s.gems.ToString("N0") + " gems   ·   " + s.gold.ToString("N0") + " gold\n" +
-                "<color=#bdb0c9>Tickets " + s.tickets + " · Tonics " + s.tonics + " · Treats " + s.treats + " · Shards " + s.shards + "\nDrinks " + s.staminaDrinks + " · Scrolls " + s.scrolls + " · Tomes " + s.tomes + (s.selectors > 0 ? " · Selector " + s.selectors : "") + "</color>",
+                "<color=#bdb0c9>Tickets " + s.tickets + " · Fang Crystals " + s.fangCrystals + " · Moonglints " + s.moonglints + "\nTotems  Gold " + s.totem5 + " · Silver " + s.totem4 + " · Bronze " + s.totem3 + "\nTonics " + s.tonics + " · Treats " + s.treats + " · Drinks " + s.staminaDrinks + " · Scrolls " + s.scrolls + " · Tomes " + s.tomes + (s.selectors > 0 ? " · Selector " + s.selectors : "") + "</color>",
                 21, UI.Ink, TextAnchor.UpperLeft);
             UI.Fill(wt.rectTransform, 18, 12, 14, 10);
             var ev = Game.DB.ActiveEvent;
@@ -110,10 +116,10 @@ namespace Aetherweave
             var tabs = Widgets.Row(right, 62, 10);
             tabs.anchorMin = new Vector2(0, 1); tabs.anchorMax = new Vector2(1, 1); tabs.pivot = new Vector2(0.5f, 1);
             tabs.sizeDelta = new Vector2(0, 62); tabs.anchoredPosition = Vector2.zero;
-            for (int i = 0; i < SectionNames.Length; i++)
+            foreach (var sec0 in Order)
             {
-                var sec = (ShopSection)i;
-                var b = UI.Button(tabs, SectionNames[i], () => { section = sec; Rebuild(); }, sec == section ? BtnStyle.Gold : BtnStyle.Dark, 24);
+                var sec = sec0;
+                var b = UI.Button(tabs, SectionNames[(int)sec], () => { section = sec; Rebuild(); }, sec == section ? BtnStyle.Gold : BtnStyle.Dark, 24);
                 UI.Size(b, 250, 60);
                 if (sec == ShopSection.Deals && HasFreeDeal())
                 {
@@ -143,6 +149,7 @@ namespace Aetherweave
             var note = UI.Text(content, SectionNotes[(int)section], 24, UI.Mute);
             UI.Size(note, -1, 36);
             var list = Shop.Section(section);
+            if (section == ShopSection.TotemHall) { TotemHall(content, list); return; }
             if (list.Count == 0)
             {
                 var e = UI.Text(content, "Nothing on sale here. Add items in Aetherweave > Labs > Shop Lab.", 26, UI.Mute);
@@ -151,6 +158,62 @@ namespace Aetherweave
             }
             var grid = Widgets.GridOf(content, new Vector2(330, 430), list.Count, 1370);
             foreach (var item in list) Card(grid, item);
+        }
+
+        void TotemHall(RectTransform content, List<ShopItem> list)
+        {
+            if (list.Count > 0)
+            {
+                var grid = Widgets.GridOf(content, new Vector2(330, 430), list.Count, 1370);
+                foreach (var item in list) Card(grid, item);
+            }
+            var ht = UI.Text(content, "Hero Totems", 36, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Size(ht, -1, 54);
+            var nt = UI.Text(content, "Each recruited hero's own Totem. Up to " + Shop.HeroTotemDaily + " per hero each day.", 22, UI.Mute);
+            UI.Size(nt, -1, 34);
+            var heroes = new List<CharacterData>();
+            foreach (var c in Game.DB.characters) if (c != null && Game.Owned(c.id) != null) heroes.Add(c);
+            heroes.Sort((a, b) => a.rarity != b.rarity ? b.rarity.CompareTo(a.rarity) : string.Compare(a.displayName, b.displayName, StringComparison.Ordinal));
+            var hg = Widgets.GridCols(content, new Vector2(258, 372), heroes.Count, 5);
+            foreach (var c in heroes) HeroTotemCard(hg, c);
+        }
+
+        void HeroTotemCard(Transform parent, CharacterData c)
+        {
+            var card = UI.Image(parent, new Color32(26, 16, 40, 245), UI.Rounded, "Totem_" + c.id);
+            AscensionUI.Border(card, c, 2);
+            var pb = Widgets.PortraitBox(card.transform, c.GetPortrait(0), c.GetTint(0));
+            UI.Place(pb.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(150, 150));
+            if (Game.DB.totemIcon != null)
+            {
+                var ti = UI.Image(card.transform, UI.RarityColor(c.rarity), Game.DB.totemIcon, "Totem"); ti.preserveAspect = true;
+                UI.Place(ti.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(78, -110), new Vector2(64, 64));
+            }
+            var st = AscensionUI.Stars(card.transform, c, 18);
+            UI.Place(st, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -168), new Vector2(c.rarity * 19, 18));
+            var h = Game.Owned(c.id);
+            int cost; string why;
+            Ascension.CanAscend(c, out cost, out why);
+            var t = UI.Text(card.transform, "<b>" + c.ShortName + "</b> <color=#ffc54a>+" + h.awakening + "</color>\n<size=18><color=#bdb0c9>Owned " + Ascension.Totems(c.id) + (cost > 0 ? " · next rank " + cost : " · max rank") + "</color></size>", 22, UI.Ink, TextAnchor.UpperCenter);
+            UI.Place(t.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -194), new Vector2(240, 64));
+            int left = Shop.HeroTotemLeft(c);
+            int price = Shop.HeroTotemPrice(c);
+            var sk = UI.Text(card.transform, left + " / " + Shop.HeroTotemDaily + " left today", 17, left == 0 ? UI.Red : UI.Mute, TextAnchor.MiddleCenter);
+            UI.Place(sk.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 112), new Vector2(240, 22));
+            var row = UI.Node("Buy", card.transform);
+            UI.Place(row, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 14), new Vector2(240, 92));
+            UI.VLayout(row, 6);
+            for (int k = 0; k < 2; k++)
+            {
+                int n = k == 0 ? 1 : Mathf.Min(5, Mathf.Max(1, left));
+                var b = UI.Button(row, "×" + n + " · " + (price * n) + " gems", () =>
+                {
+                    if (!Shop.BuyHeroTotems(c, n)) { GameRoot.I.Toast("Can't buy that right now"); return; }
+                    AudioManager.I.Sfx("coin"); GameRoot.I.Toast("+" + n + " " + Ascension.HeroTotemName(c)); Rebuild();
+                }, k == 0 ? BtnStyle.Dark : BtnStyle.Gold, 20);
+                UI.Size(b, -1, 42);
+                b.interactable = left >= n && Game.Save.gems >= price * n && (k == 0 || n > 1);
+            }
         }
 
         void Card(Transform parent, ShopItem item)
@@ -169,7 +232,8 @@ namespace Aetherweave
         public static void ItemCard(Transform parent, ShopItem item, int left, string stock, string priceLabel, Sprite coinSprite, Color coinColor, bool canAfford, Action onBuy)
         {
             bool soldOut = left == 0;
-            Color rim = item.IsGear ? UI.RarityColor(item.rarity) : item.price <= 0 ? UI.Green : item.kind == ShopItemKind.Selector ? UI.Gold : UI.Line;
+            Color rim = item.IsGear ? UI.RarityColor(item.rarity) : item.price <= 0 ? UI.Green : item.kind == ShopItemKind.Selector ? UI.Gold
+                : item.kind == ShopItemKind.Totem5 ? UI.RarityColor(5) : item.kind == ShopItemKind.Totem4 ? UI.RarityColor(4) : item.kind == ShopItemKind.Totem3 ? UI.RarityColor(3) : UI.Line;
             var card = UI.Image(parent, new Color32(26, 16, 40, 245), UI.Rounded, "Item_" + item.id);
             UI.Outline(card, rim, item.IsGear ? 3 : 2);
             var glow = UI.Image(card.transform, (item.IsGear ? UI.RarityColor(item.rarity) : UI.Gold) * new Color(1, 1, 1, 0.28f), UI.Soft, "Glow");

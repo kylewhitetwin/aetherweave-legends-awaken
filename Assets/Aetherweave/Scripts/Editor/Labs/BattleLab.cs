@@ -210,7 +210,7 @@ namespace Aetherweave.EditorTools
             if (GUILayout.Button("Use strongest 5-star")) { int k = 0; foreach (var c in db.characters) if (c != null && c.rarity == 5 && k < 5) simTeam[k++] = c; }
             EditorGUILayout.EndHorizontal();
             simLevel = EditorGUILayout.IntSlider("Hero level", simLevel, 1, db.battle.maxLevel);
-            simAwakening = EditorGUILayout.IntSlider("Awakening", simAwakening, 0, 6);
+            simAwakening = EditorGUILayout.IntSlider("Ascension", simAwakening, 0, 15);
             simBond = EditorGUILayout.IntSlider("Bond", simBond, 0, 5);
             simStage = EditorGUILayout.Popup("Stage", Mathf.Clamp(simStage, 0, Mathf.Max(0, db.stages.Count - 1)), LabUtil.Names(db.stages, s => s.id + " " + s.displayName));
             simRuns = EditorGUILayout.IntSlider("Battles", simRuns, 10, 2000);

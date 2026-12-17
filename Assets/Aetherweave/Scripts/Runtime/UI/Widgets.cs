@@ -30,7 +30,7 @@ namespace Aetherweave
         {
             var root = UI.Image(parent, new Color32(26, 16, 40, 255), UI.Rounded, "Card_" + c.id);
             root.raycastTarget = true;
-            UI.Outline(root, UI.RarityColor(c.rarity), 3);
+            AscensionUI.Border(root, c, 3);
             var owned = Game.Owned(c.id);
             int costume = owned != null ? owned.costume : 0;
             var pb = PortraitBox(root.transform, c.GetPortrait(costume), locked ? new Color(0.25f, 0.25f, 0.25f) : c.GetTint(costume));
@@ -47,6 +47,13 @@ namespace Aetherweave
                 UI.Place(lv.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-8, -10), new Vector2(76, 30));
                 var lt = UI.Text(lv.transform, "Lv " + owned.level, 18, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
                 UI.Fill(lt.rectTransform);
+                if (owned.awakening > 0)
+                {
+                    var ab = UI.Image(root.transform, new Color(0, 0, 0, 0.65f), UI.Pill, "Asc");
+                    UI.Place(ab.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-8, 8), new Vector2(54, 26));
+                    var at = UI.Text(ab.transform, "+" + owned.awakening, 17, Ascension.StarColor(c.rarity, owned.awakening, 0), TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                    UI.Fill(at.rectTransform);
+                }
             }
             if (owned != null && Game.Unread(c) > 0)
             {
@@ -65,7 +72,7 @@ namespace Aetherweave
             name.horizontalOverflow = HorizontalWrapMode.Overflow;
             UI.Place(name.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(10, 30), new Vector2(180, 28));
             name.resizeTextForBestFit = true; name.resizeTextMinSize = 12; name.resizeTextMaxSize = 20; name.horizontalOverflow = HorizontalWrapMode.Wrap;
-            var stars = UI.Stars(root.transform, c.rarity, 16);
+            var stars = AscensionUI.Stars(root.transform, c, 16);
             UI.Place(stars, new Vector2(0, 0), new Vector2(0, 0), new Vector2(10, 8), new Vector2(c.rarity * 17, 16));
             if (locked)
             {

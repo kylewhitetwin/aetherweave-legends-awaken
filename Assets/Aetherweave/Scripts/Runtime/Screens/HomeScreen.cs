@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,7 +19,7 @@ namespace Aetherweave
         public override void Build()
         {
             var db = Game.DB;
-            var bg = UI.Cover(root, db.keyArt, new Color(0.42f, 0.38f, 0.5f, 1f));
+            var bg = UI.Cover(root, HomeBackground(), new Color(0.42f, 0.38f, 0.5f, 1f));
             var dim = UI.Image(root, Color.white, UI.White, "Shade");
             UI.Fill(dim.rectTransform);
             var g = dim.gameObject.AddComponent<UIGradient>();
@@ -26,6 +27,117 @@ namespace Aetherweave
 
             BuildCompanion();
             BuildMenu();
+            BuildCorner();
+            int day = Login.Check(); // once a day: claims the calendar reward and shows it
+            DungeonSys.Daily();
+            if (day > 0) ShowLogin(day, true);
+        }
+
+        public static Sprite HomeBackground()
+        {
+            var key = Game.Save.homeBg;
+            if (!string.IsNullOrEmpty(key)) foreach (var b in Game.DB.backgrounds) if (b != null && b.key == key && b.sprite != null) return b.sprite;
+            return Game.DB.keyArt;
+        }
+
+        void BuildCorner()
+        {
+            var bar = UI.Node("Corner", root);
+            UI.Place(bar, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(260, 84));
+            UI.HLayout(bar, 14);
+            RoundIcon(bar, "background", "Backdrop", PickBackground);
+            RoundIcon(bar, "login", "Login", () => ShowLogin(Game.Save.loginDay, false));
+        }
+
+        static void RoundIcon(Transform parent, string key, string label, Action onClick)
+        {
+            var b = UI.Button(parent, null, onClick, BtnStyle.Dark);
+            UI.Size(b, 110, 84);
+            var sp = Game.DB.MenuIcon(key);
+            if (sp == null) sp = UI.Diamond;
+            var ic = UI.Image(b.transform, Color.white, sp, "Icon");
+            ic.preserveAspect = true;
+            UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -6), new Vector2(50, 50));
+            var t = UI.Text(b.transform, label, 17, UI.Ink, TextAnchor.LowerCenter, false, FontStyle.Bold);
+            UI.Fill(t.rectTransform, 2, 2, 2, 4);
+        }
+
+        void PickBackground()
+        {
+            var m = GameRoot.I.Modal(1500);
+            GameRoot.ModalTitle(m, "Home backdrop");
+            GameRoot.ModalText(m, "Pick the scene behind your home screen.", 24, UI.Mute);
+            var list = new List<NamedSprite>();
+            list.Add(new NamedSprite { key = "", sprite = Game.DB.keyArt });
+            foreach (var b in Game.DB.backgrounds) if (b != null && b.sprite != null) list.Add(b);
+            var grid = Widgets.GridOf(m, new Vector2(320, 210), list.Count, 1400);
+            foreach (var b in list)
+            {
+                var key = b.key;
+                var card = UI.Image(grid, Color.black, UI.Rounded, "Bg");
+                card.gameObject.AddComponent<Mask>();
+                var img = UI.Image(card.transform, Color.white, b.sprite, "Art");
+                UI.Fill(img.rectTransform);
+                var fit = img.gameObject.AddComponent<AspectRatioFitter>();
+                fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = 16f / 9f;
+                bool on = (Game.Save.homeBg ?? "") == key;
+                var frame = UI.Image(grid.GetChild(grid.childCount - 1), new Color(0, 0, 0, 0), null, "Frame");
+                UI.Fill(frame.rectTransform);
+                frame.raycastTarget = false;
+                UI.Outline(frame, on ? UI.Gold : UI.Line, on ? 5 : 2);
+                var name = UI.Text(card.transform, key == "" ? "Key art" : Pretty(key), 22, UI.Ink, TextAnchor.LowerCenter, false, FontStyle.Bold);
+                UI.Shadow(name, 2);
+                name.raycastTarget = false;
+                UI.Fill(name.rectTransform, 6, 6, 6, 8);
+                UI.Click(card, () => { Game.Save.homeBg = key; Game.Commit(); AudioManager.I.Sfx("click"); GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); });
+            }
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 220, 60);
+        }
+
+        static string Pretty(string key)
+        {
+            var k = key.StartsWith("bg_") ? key.Substring(3) : key;
+            return k.Length > 0 ? char.ToUpper(k[0]) + k.Substring(1) : k;
+        }
+
+        /// <summary>The 7-day login calendar. Each day gives Fang Crystals for the Fangforge weapon banner.</summary>
+        public static void ShowLogin(int day, bool fresh)
+        {
+            var db = Game.DB;
+            var m = GameRoot.I.Modal(1400);
+            var t = GameRoot.ModalTitle(m, fresh ? "Daily login · Day " + day : "Login calendar");
+            GameRoot.ModalText(m, fresh ? "Today's reward is in your inventory. Fang Crystals pay for the Fangforge weapon banner." : "Log in each day for Fang Crystals. The calendar loops after day 7.", 24, UI.Mute);
+            var row = UI.Node("Days", m); UI.Size(row, -1, 230);
+            UI.HLayout(row, 12);
+            row.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.MiddleCenter;
+            for (int i = 1; i <= 7; i++)
+            {
+                bool claimed = i <= day && Game.Save.loginDate == Game.Today || i < day;
+                bool today = i == day && Game.Save.loginDate == Game.Today;
+                var card = UI.Image(row, today ? new Color32(70, 46, 20, 255) : new Color32(30, 20, 44, 255), UI.Rounded, "Day" + i);
+                UI.Size(card, 170, 220);
+                UI.Outline(card, today ? UI.Gold : i == 7 ? UI.RarityColor(5) : UI.Line, today ? 4 : 2);
+                var dt = UI.Text(card.transform, "Day " + i, 22, today ? UI.Gold : UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
+                UI.Fill(dt.rectTransform, 4, 8, 4, 180);
+                var ic = UI.Image(card.transform, Color.white, db.fangIcon != null ? db.fangIcon : UI.Diamond, "Icon"); ic.preserveAspect = true;
+                UI.Place(ic.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 6), new Vector2(90, 90));
+                int f = db.loginFangs != null && db.loginFangs.Length >= i ? db.loginFangs[i - 1] : 2;
+                var at = UI.Text(card.transform, "×" + f + (i == 7 ? "\n<size=17>+" + db.loginDay7Gems + " gems</size>" : ""), 24, UI.GoldLight, TextAnchor.LowerCenter, true, FontStyle.Bold);
+                UI.Fill(at.rectTransform, 4, 4, 4, 10);
+                if (claimed)
+                {
+                    var ck = UI.Image(card.transform, new Color(0, 0, 0, 0.55f), UI.Rounded, "Claimed");
+                    UI.Fill(ck.rectTransform);
+                    var ct = UI.Text(ck.transform, "✓", 70, UI.Green, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                    UI.Fill(ct.rectTransform);
+                }
+            }
+            GameRoot.ModalText(m, "Fang Crystals: <b>" + Game.Save.fangCrystals + "</b>", 26);
+            var br = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(br, "Weapon banner", () => { SummonScreen.OpenWeapons = true; GameRoot.I.Navigate(ScreenId.Summon); }), 280, 62);
+            UI.Size(UI.Button(br, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 62);
+            if (fresh) AudioManager.I.Sfx("coin");
         }
 
         void BuildCompanion()
@@ -64,7 +176,7 @@ namespace Aetherweave
             UI.Size(nm, 300, 50);
             UI.Hearts(plate.transform, h.bond, 5, 24);
             int unread = Game.Unread(c);
-            var st = UI.Button(plate.transform, unread > 0 ? "Stories (" + unread + ")" : "Stories", () => { HeroDetailScreen.StartTab = 2; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }, BtnStyle.Dark, 22);
+            var st = UI.Button(plate.transform, unread > 0 ? "Stories (" + unread + ")" : "Stories", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }, BtnStyle.Dark, 22);
             UI.Size(st, 170, 54);
             var ch = UI.Button(plate.transform, "Change", PickCompanion, BtnStyle.Dark, 22);
             UI.Size(ch, 140, 54);
@@ -102,16 +214,18 @@ namespace Aetherweave
             UI.Size(go, 180, 52);
 
             int unread = Game.UnreadAll();
-            MenuButton(col, "Campaign", "Story stages and bosses", Element.Solar, () => GameRoot.I.Navigate(ScreenId.Campaign));
-            MenuButton(col, "Summon", "Call new heroes to your side", Element.Arcane, () => GameRoot.I.Navigate(ScreenId.Summon));
-            MenuButton(col, "Heroes", unread > 0 ? unread + " new " + (unread > 1 ? "stories" : "story") + " to read" : Game.Save.heroes.Count + " of " + Game.DB.characters.Count + " recruited", Element.Verdant, () => GameRoot.I.Navigate(ScreenId.Heroes));
-            MenuButton(col, "Team", "Power " + Game.TeamPower().ToString("N0"), Element.Ember, () => GameRoot.I.Navigate(ScreenId.Team));
+            MenuButton(col, "Campaign", "Story stages and bosses", "campaign", Element.Solar, () => GameRoot.I.Navigate(ScreenId.Campaign));
+            MenuButton(col, "Summon", "Heroes and the Fangforge weapon banner", "summon", Element.Arcane, () => GameRoot.I.Navigate(ScreenId.Summon));
+            MenuButton(col, "Heroes", unread > 0 ? unread + " new " + (unread > 1 ? "stories" : "story") + " to read" : Game.Save.heroes.Count + " of " + Game.DB.characters.Count + " recruited", "heroes", Element.Verdant, () => GameRoot.I.Navigate(ScreenId.Heroes));
+            MenuButton(col, "Team", "Power " + Game.TeamPower().ToString("N0"), "team", Element.Ember, () => GameRoot.I.Navigate(ScreenId.Team));
             var ev = Game.DB.ActiveEvent;
-            if (ev != null)
-                MenuButton(col, "Events", ev.displayName + (ev.DaysLeft >= 0 ? " · " + ev.DaysLeft + " days left" : ""), Element.Solar, () => GameRoot.I.Navigate(ScreenId.Events));
-            MenuButton(col, "Shop", "Weapons, tickets and supplies", Element.Solar, () => GameRoot.I.Navigate(ScreenId.Shop));
+            var dg = DungeonSys.Dungeon;
+            string evSub = ev != null ? ev.displayName + (ev.DaysLeft >= 0 ? " · " + ev.DaysLeft + " days left" : "") : "Towers and the daily dungeon";
+            if (dg != null && !DungeonSys.State.started) evSub += " · dungeon ready";
+            MenuButton(col, "Events", evSub, "events", Element.Solar, () => GameRoot.I.Navigate(ScreenId.Events));
+            MenuButton(col, "Shop", "Totem Hall, tickets and supplies", "shop", Element.Solar, () => GameRoot.I.Navigate(ScreenId.Shop));
             bool canDaily = Game.Save.lastDaily != Game.Today;
-            var daily = MenuButton(col, "Daily supply", canDaily ? "Claim " + Game.DB.dailyGems + " Aether Gems" : "Claimed today. Come back tomorrow", Element.Tide, () =>
+            var daily = MenuButton(col, "Daily supply", canDaily ? "Claim " + Game.DB.dailyGems + " Aether Gems" : "Claimed today. Come back tomorrow", "daily", Element.Tide, () =>
             {
                 Game.Save.lastDaily = Game.Today;
                 Game.Save.gems += Game.DB.dailyGems;
@@ -123,12 +237,15 @@ namespace Aetherweave
             daily.interactable = canDaily;
         }
 
-        Button MenuButton(Transform parent, string title, string sub, Element icon, Action onClick)
+        Button MenuButton(Transform parent, string title, string sub, string iconKey, Element fallback, Action onClick)
         {
             var b = UI.Button(parent, null, onClick, BtnStyle.Dark);
             UI.Size(b, -1, 76);
-            var ic = UI.ElementIcon(b.transform, icon, 48);
-            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(20, 0), new Vector2(48, 48));
+            var sprite = Game.DB.MenuIcon(iconKey);
+            Image ic;
+            if (sprite != null) { ic = UI.Image(b.transform, Color.white, sprite, "Icon"); ic.preserveAspect = true; }
+            else ic = UI.ElementIcon(b.transform, fallback, 48);
+            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(60, 60));
             var t = UI.Text(b.transform, title, 30, UI.Gold, TextAnchor.LowerLeft, true, FontStyle.Bold);
             UI.Fill(t.rectTransform, 84, 4, 10, 38);
             var s = UI.Text(b.transform, sub, 20, UI.Mute, TextAnchor.UpperLeft);

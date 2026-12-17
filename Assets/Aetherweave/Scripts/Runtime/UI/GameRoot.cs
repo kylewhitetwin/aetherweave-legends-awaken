@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower }
+    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title }
 
     /// <summary>Base for every screen. Screens build their UI from code into <see cref="root"/>.</summary>
     public abstract class GameScreen
@@ -84,7 +84,8 @@ namespace Aetherweave
             }
             Story = new StoryPlayer();
             Game.Changed += RefreshTopBar;
-            Navigate(ScreenId.Home);
+            bool preview = PlayerPrefs.HasKey(PreviewStoryKey) || PlayerPrefs.HasKey(PreviewStageKey) || PlayerPrefs.HasKey(PreviewMissionKey) || PlayerPrefs.HasKey(PreviewTowerKey);
+            Navigate(preview ? ScreenId.Home : ScreenId.Title);
             RunEditorPreview();
         }
 
@@ -243,7 +244,7 @@ namespace Aetherweave
             foreach (var kv in navButtons)
             {
                 if (kv.Key == ScreenId.Account) continue;
-                bool on = kv.Key == CurrentId || (CurrentId == ScreenId.HeroDetail && kv.Key == ScreenId.Heroes) || ((CurrentId == ScreenId.InteractRoom || CurrentId == ScreenId.Interact) && kv.Key == ScreenId.Team) || ((CurrentId == ScreenId.Event || CurrentId == ScreenId.Tower) && kv.Key == ScreenId.Events);
+                bool on = kv.Key == CurrentId || (CurrentId == ScreenId.HeroDetail && kv.Key == ScreenId.Heroes) || ((CurrentId == ScreenId.InteractRoom || CurrentId == ScreenId.Interact) && kv.Key == ScreenId.Team) || ((CurrentId == ScreenId.Event || CurrentId == ScreenId.Tower || CurrentId == ScreenId.Dungeon) && kv.Key == ScreenId.Events);
                 var txt = kv.Value.GetComponentsInChildren<Text>(true);
                 if (txt.Length > 0) txt[0].color = on ? UI.Gold : UI.Mute;
             }
@@ -275,6 +276,8 @@ namespace Aetherweave
                 case ScreenId.Interact: current = new InteractScreen(); break;
                 case ScreenId.InteractRoom: current = new InteractRoomScreen((CharacterData)arg); break;
                 case ScreenId.Shop: current = new ShopScreen(); break;
+                case ScreenId.Dungeon: current = new DungeonScreen(); break;
+                case ScreenId.Title: current = new TitleScreen(); break;
             }
             topBar.gameObject.SetActive(current.ShowTopBar);
             UI.Fill(screenLayer, 0, current.ShowTopBar ? 96 : 0, 0, 0);

@@ -13,6 +13,37 @@ namespace Aetherweave.EditorTools
         SerializedObject so, tso;
         int floorSel = -1;
         bool towersMode;
+        int mode;
+        SerializedObject dso;
+        Vector2 dScroll;
+
+        void DungeonGUI()
+        {
+            DungeonData d = null;
+            foreach (var x in db.dungeons) if (x != null) { d = x; break; }
+            if (d == null)
+            {
+                EditorGUILayout.HelpBox("No dungeon yet. Run Aetherweave > Setup > Apply Content Update for the Wyrmroot Depths, or create one.", MessageType.Info);
+                if (GUILayout.Button("+ New dungeon", GUILayout.Width(160))) { d = LabUtil.CreateAsset<DungeonData>("Assets/Aetherweave/Data/Dungeons", "Dungeon"); db.dungeons.Add(d); LabUtil.Dirty(db); }
+                return;
+            }
+            EditorGUILayout.HelpBox("One run a day: floors are drawn from the monster pool by tier and reshuffled each day. HP and energy carry between floors; a blessing is chosen after each. The run gives one relic: 3-star up to floor 5, then the 4/5-star odds below, and a 5-star for clearing every floor.", MessageType.None);
+            if (dso == null || dso.targetObject != d) dso = new SerializedObject(d);
+            dso.Update();
+            dScroll = EditorGUILayout.BeginScrollView(dScroll);
+            foreach (var n in new[] { "id", "displayName", "subtitle", "description", "active", "background", "music", "accent", "choices", "pool", "floors", "chance4", "chance5" })
+                EditorGUILayout.PropertyField(dso.FindProperty(n), true);
+            if (dso.ApplyModifiedProperties()) LabUtil.Dirty(d);
+            LabUtil.Header("Relic odds by floors cleared");
+            for (int i = 1; i <= d.floors.Count; i++)
+            {
+                string o = i >= d.floors.Count ? "5★ guaranteed" : i <= 5 ? "3★" : "5★ " + (d.chance5.Length > i ? d.chance5[i] * 100 : 0).ToString("0") + "%  ·  4★ " + (d.chance4.Length > i ? d.chance4[i] * 100 : 0).ToString("0") + "%";
+                EditorGUILayout.LabelField("Floor " + i + ": enemy level " + d.floors[i - 1].level + "   →   " + o);
+            }
+            if (GUILayout.Button("Reset today's run (play mode or saved game)", GUILayout.Width(320)) && Game.Save != null)
+            { Game.Save.dungeon = new DungeonSave(); Game.Commit(); }
+            EditorGUILayout.EndScrollView();
+        }
         int tab, selected = -1;
         Vector2 listScroll, scroll;
 
@@ -22,7 +53,9 @@ namespace Aetherweave.EditorTools
         void OnGUI()
         {
             if (!LabUtil.RequireDB(out db)) return;
-            towersMode = GUILayout.Toolbar(towersMode ? 1 : 0, new[] { "Events", "Battle Towers" }, GUILayout.Height(28)) == 1;
+            mode = GUILayout.Toolbar(mode, new[] { "Events", "Battle Towers", "Daily Dungeon" }, GUILayout.Height(28));
+            towersMode = mode == 1;
+            if (mode == 2) { DungeonGUI(); return; }
             if (towersMode) { TowersGUI(); return; }
             EditorGUILayout.BeginHorizontal();
             var names = new List<string>();
@@ -141,7 +174,7 @@ namespace Aetherweave.EditorTools
                     sso.Update();
                     foreach (var n in new[] { "level", "isBoss", "waves" }) EditorGUILayout.PropertyField(sso.FindProperty(n), true);
                     if (sso.ApplyModifiedProperties()) LabUtil.Dirty(f.stage);
-                    EditorGUILayout.LabelField("Recommended team power " + f.stage.RecommendedPower.ToString("N0") + ". Later floors are meant for highly invested heroes: level 40, awakened, with levelled moves.", LabUtil.Wrap);
+                    EditorGUILayout.LabelField("Recommended team power " + f.stage.RecommendedPower.ToString("N0") + ". Later floors are meant for highly invested heroes: level 40, ascended, with weapons, relics and levelled moves.", LabUtil.Wrap);
                 }
                 if (GUILayout.Button("Play this floor (test, rules not checked)", GUILayout.Height(26))) { tso.ApplyModifiedProperties(); LabUtil.PlayTowerFloor(tower, floorSel); }
             }

@@ -18,6 +18,35 @@ namespace Aetherweave
     }
 
     [Serializable]
+    public class WeaponItem
+    {
+        public string uid, id;
+        public int asc;
+    }
+
+    [Serializable]
+    public class RelicItem
+    {
+        public string uid, name;
+        public int rarity = 3, icon;
+        public List<StatMod> mods = new List<StatMod>();
+    }
+
+    [Serializable]
+    public class DungeonSave
+    {
+        public string date = "";
+        public bool started, finished;
+        public int cleared;
+        public List<string> team = new List<string>();
+        public List<float> hp = new List<float>();
+        public List<float> energy = new List<float>();
+        public List<int> blessings = new List<int>();
+        public List<int> offer = new List<int>();
+        public string relicUid = "";
+    }
+
+    [Serializable]
     public class TeamPreset
     {
         public string name = "";
@@ -114,5 +143,19 @@ namespace Aetherweave
         public int frame, accent;
         public List<string> favorites = new List<string>();
         public bool showBirthday = true, showRecords = true, showFavorites = true;
+
+        // ascension, weapons, relics, rebates, login
+        public List<PurchaseCount> totems = new List<PurchaseCount>();
+        public int totem3, totem4, totem5;
+        public int fangCrystals, moonglints, forgeRebate;
+        public List<WeaponItem> weapons = new List<WeaponItem>();
+        public List<RelicItem> relics = new List<RelicItem>();
+        public int itemCounter = 1;
+        public PitySave weaponPity = new PitySave { bannerId = "weapon" };
+        public string loginDate = "";
+        public int loginDay;
+        public string homeBg = "";
+        public DungeonSave dungeon = new DungeonSave();
+        public int migrated;
     }
 }

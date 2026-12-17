@@ -9,6 +9,7 @@ namespace Aetherweave
         public bool isNew;
         public bool featured;
         public int pullNumber;
+        public string dupLabel = "";
     }
 
     public class GachaSimulation
@@ -72,9 +73,9 @@ namespace Aetherweave
         {
             if (r.hero == null) return;
             var h = Game.Owned(r.hero.id);
+            Game.Save.moonglints += Game.DB.gacha.Rebate(r.hero.rarity) * (h == null ? 1 : 2);
             if (h == null) { Game.Save.heroes.Add(new HeroSave { id = r.hero.id }); r.isNew = true; return; }
-            if (h.awakening < Game.DB.gacha.maxAwakening) h.awakening++;
-            else Game.Save.gold += r.hero.rarity * Game.DB.gacha.overflowGoldPerStar;
+            r.dupLabel = Ascension.Duplicate(r.hero);
         }
 
         public static GachaSimulation Simulate(GameDatabase db, BannerData banner, int pulls, int seed)

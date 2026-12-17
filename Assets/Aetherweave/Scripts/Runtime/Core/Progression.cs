@@ -1,0 +1,293 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Aetherweave
+{
+    /// <summary>Hero ascension with Totems: duplicates and the Totem Hall give Totems, Totems buy ranks.</summary>
+    public static class Ascension
+    {
+        static GachaConfig Cfg { get { return Game.DB.gacha; } }
+
+        public static int Totems(string heroId)
+        {
+            foreach (var p in Game.Save.totems) if (p.id == heroId) return p.count;
+            return 0;
+        }
+
+        public static void AddTotems(string heroId, int n)
+        {
+            foreach (var p in Game.Save.totems) if (p.id == heroId) { p.count = Mathf.Max(0, p.count + n); return; }
+            Game.Save.totems.Add(new PurchaseCount { id = heroId, count = Mathf.Max(0, n) });
+        }
+
+        public static int General(int rarity) { var s = Game.Save; return rarity >= 5 ? s.totem5 : rarity == 4 ? s.totem4 : s.totem3; }
+        public static void AddGeneral(int rarity, int n)
+        {
+            var s = Game.Save;
+            if (rarity >= 5) s.totem5 = Mathf.Max(0, s.totem5 + n); else if (rarity == 4) s.totem4 = Mathf.Max(0, s.totem4 + n); else s.totem3 = Mathf.Max(0, s.totem3 + n);
+        }
+
+        public static string GeneralName(int rarity) { return rarity >= 5 ? "Gold Totem" : rarity == 4 ? "Silver Totem" : "Bronze Totem"; }
+        public static string HeroTotemName(CharacterData c) { return c.ShortName + " Totem"; }
+
+        public static int Max(CharacterData c) { return Cfg.MaxAscension(c.rarity); }
+
+        /// <summary>Checks the next rank. Uses the hero's own Totems first, then general Totems of the same rarity.</summary>
+        public static bool CanAscend(CharacterData c, out int cost, out string why)
+        {
+            why = null;
+            var h = Game.Owned(c.id);
+            cost = -1;
+            if (h == null) { why = "Not recruited"; return false; }
+            cost = Cfg.AscCost(c.rarity, h.awakening);
+            if (cost < 0) { why = "Max rank"; return false; }
+            if (Totems(c.id) + General(c.rarity) < cost) { why = "Need " + cost + " Totems"; return false; }
+            return true;
+        }
+
+        public static bool Ascend(CharacterData c)
+        {
+            int cost; string why;
+            if (!CanAscend(c, out cost, out why)) return false;
+            int own = Mathf.Min(cost, Totems(c.id));
+            AddTotems(c.id, -own);
+            AddGeneral(c.rarity, -(cost - own));
+            Game.Owned(c.id).awakening++;
+            Game.Commit();
+            return true;
+        }
+
+        /// <summary>Colour of star i (0-based) for a hero of this rarity at this rank: gold, then red, purple, rainbow.</summary>
+        public static Color StarColor(int rarity, int asc, int i)
+        {
+            int tier = asc / rarity + (i < asc % rarity ? 1 : 0);
+            switch (Mathf.Clamp(tier, 0, 3))
+            {
+                case 1: return new Color32(255, 84, 84, 255);
+                case 2: return new Color32(186, 104, 255, 255);
+                case 3: return Color.HSVToRGB((i / (float)Mathf.Max(1, rarity) * 0.8f) % 1f, 0.55f, 1f);
+            }
+            return UI.Gold;
+        }
+
+        /// <summary>A 5-star at max rank gets the rainbow border.</summary>
+        public static bool Rainbow(CharacterData c)
+        {
+            if (c == null || c.rarity < 5) return false;
+            var h = Game.Owned(c.id);
+            return h != null && h.awakening >= Max(c);
+        }
+
+        /// <summary>A duplicate summon: Totems for that hero (gold if already at max rank). Returns a short label.</summary>
+        public static string Duplicate(CharacterData c)
+        {
+            var h = Game.Owned(c.id);
+            if (h != null && h.awakening >= Max(c)) { Game.Save.gold += c.rarity * Cfg.overflowGoldPerStar; return "+" + (c.rarity * Cfg.overflowGoldPerStar).ToString("N0") + " gold"; }
+            int n = Cfg.DupTotems(c.rarity);
+            AddTotems(c.id, n);
+            return "+" + n + " Totems";
+        }
+    }
+
+    /// <summary>The weapon banner, weapon copies and equipping.</summary>
+    public static class Weapons
+    {
+        static GachaConfig Cfg { get { return Game.DB.gacha; } }
+
+        public static WeaponItem Item(string uid)
+        {
+            if (string.IsNullOrEmpty(uid)) return null;
+            foreach (var w in Game.Save.weapons) if (w.uid == uid) return w;
+            return null;
+        }
+
+        public static WeaponData Data(WeaponItem w) { return w != null ? Game.DB.Weapon(w.id) : null; }
+
+        public static List<WeaponData> Pool(int rarity)
+        {
+            var l = new List<WeaponData>();
+            foreach (var w in Game.DB.weapons) if (w != null && w.inGachaPool && w.rarity == rarity) l.Add(w);
+            return l;
+        }
+
+        public static WeaponData Roll(PitySave p, System.Random rng, out bool featured)
+        {
+            featured = false;
+            p.pity5++; p.pity4++;
+            double r = rng.NextDouble();
+            float p5 = Cfg.WeaponRate5At(p.pity5);
+            int rarity = r < p5 ? 5 : (p.pity4 >= Cfg.weaponPity4 || r < p5 + Cfg.weaponRate4) ? 4 : 3;
+            WeaponData w = null;
+            if (rarity == 5)
+            {
+                p.pity5 = 0;
+                if (Cfg.weaponFeatured5 != null && (p.guaranteed || rng.NextDouble() < Cfg.weaponFeatured5Chance)) { w = Cfg.weaponFeatured5; featured = true; p.guaranteed = false; }
+                else { var pool = Pool(5); if (pool.Count > 0) w = pool[rng.Next(pool.Count)]; p.guaranteed = Cfg.weaponFeatured5 != null && w != Cfg.weaponFeatured5; if (w == Cfg.weaponFeatured5) featured = true; }
+                if (w == null) rarity = 4;
+            }
+            if (rarity == 4 && w == null)
+            {
+                p.pity4 = 0;
+                if (Cfg.weaponFeatured4.Count > 0 && rng.NextDouble() < 0.5) { w = Cfg.weaponFeatured4[rng.Next(Cfg.weaponFeatured4.Count)]; featured = true; }
+                else { var pool = Pool(4); if (pool.Count > 0) w = pool[rng.Next(pool.Count)]; }
+                if (w == null) rarity = 3;
+            }
+            if (w == null) { var pool = Pool(3); if (pool.Count > 0) w = pool[rng.Next(pool.Count)]; }
+            return w;
+        }
+
+        /// <summary>Adds a weapon: a duplicate ascends the copy you own (up to +5); otherwise a new copy. Returns a label.</summary>
+        public static string Grant(WeaponData w)
+        {
+            if (w == null) return "";
+            foreach (var it in Game.Save.weapons)
+                if (it.id == w.id && it.asc < WeaponData.MaxAscension) { it.asc++; return "Ascended +" + it.asc; }
+            Game.Save.weapons.Add(new WeaponItem { uid = "w" + (Game.Save.itemCounter++), id = w.id });
+            return "New";
+        }
+
+        public class Result { public WeaponData weapon; public string label; public bool featured; }
+
+        public static List<Result> Pull(int n)
+        {
+            var list = new List<Result>();
+            int cost = n * Cfg.weaponCost;
+            if (Game.Save.fangCrystals < cost) return list;
+            Game.Save.fangCrystals -= cost;
+            var rng = new System.Random(Environment.TickCount);
+            for (int i = 0; i < n; i++)
+            {
+                bool f;
+                var w = Roll(Game.Save.weaponPity, rng, out f);
+                list.Add(new Result { weapon = w, featured = f, label = Grant(w) });
+            }
+            Game.Save.forgeRebate += n * Cfg.forgeRebatePerPull;
+            Game.Commit();
+            return list;
+        }
+
+        public static bool RedeemRebate()
+        {
+            if (Game.Save.forgeRebate < Cfg.forgeRebatePerTicket) return false;
+            Game.Save.forgeRebate -= Cfg.forgeRebatePerTicket;
+            Game.Save.tickets++;
+            Game.Commit();
+            return true;
+        }
+
+        public static HeroSave EquippedBy(string uid)
+        {
+            foreach (var h in Game.Save.heroes) if (h.weapon == uid && !string.IsNullOrEmpty(uid)) return h;
+            return null;
+        }
+
+        public static bool Equip(CharacterData c, WeaponItem w)
+        {
+            var h = Game.Owned(c.id);
+            var d = Data(w);
+            if (h == null || d == null || !d.CanEquip(c)) return false;
+            var other = EquippedBy(w.uid);
+            if (other != null) other.weapon = "";
+            h.weapon = w.uid;
+            Game.Commit();
+            return true;
+        }
+    }
+
+    /// <summary>Relics: random effects, made by the dungeon.</summary>
+    public static class Relics
+    {
+        static readonly ModKind[] Kinds = (ModKind[])Enum.GetValues(typeof(ModKind));
+        static readonly string[] Prefix = { "Heartwood", "Fang", "Ironbark", "Windrunner", "Hawk-eye", "Bloodmoon", "Emberheart", "Wildlore", "Starfall", "Lifebloom", "Thickhide" };
+        static readonly string[] Nouns = { "Charm", "Talisman", "Totem", "Locket", "Idol", "Pendant", "Amulet", "Fetish" };
+
+        public static float Base(ModKind k)
+        {
+            switch (k)
+            {
+                case ModKind.HPPct: return 0.05f;
+                case ModKind.ATKPct: return 0.05f;
+                case ModKind.DEFPct: return 0.06f;
+                case ModKind.SPD: return 3f;
+                case ModKind.CritRate: return 0.04f;
+                case ModKind.CritDamage: return 0.10f;
+                case ModKind.StartEnergy: return 8f;
+                case ModKind.SkillPower: return 0.06f;
+                case ModKind.UltPower: return 0.07f;
+                case ModKind.Healing: return 0.07f;
+                case ModKind.DamageReduction: return 0.025f;
+            }
+            return 0.05f;
+        }
+
+        public static RelicItem Make(int rarity, System.Random rng)
+        {
+            rarity = Mathf.Clamp(rarity, 3, 5);
+            float scale = rarity == 5 ? 2.1f : rarity == 4 ? 1.5f : 1f;
+            var r = new RelicItem { uid = "r" + (Game.Save.itemCounter++), rarity = rarity, icon = rng.Next(Mathf.Max(1, Game.DB.relicIcons.Count)) };
+            int count = rarity - 1; // 2, 3 or 4 effects
+            var used = new List<ModKind>();
+            for (int i = 0; i < count; i++)
+            {
+                ModKind k;
+                do { k = Kinds[rng.Next(Kinds.Length)]; } while (used.Contains(k));
+                used.Add(k);
+                float v = Base(k) * scale * (i == 0 ? 1.6f : 1f) * (0.8f + (float)rng.NextDouble() * 0.4f);
+                if (ModInfo.Flat(k)) v = Mathf.Max(1, Mathf.Round(v)); else v = Mathf.Round(v * 1000f) / 1000f;
+                r.mods.Add(new StatMod(k, v));
+            }
+            r.name = Prefix[(int)used[0]] + " " + Nouns[rng.Next(Nouns.Length)];
+            return r;
+        }
+
+        public static RelicItem Item(string uid)
+        {
+            if (string.IsNullOrEmpty(uid)) return null;
+            foreach (var r in Game.Save.relics) if (r.uid == uid) return r;
+            return null;
+        }
+
+        public static HeroSave EquippedBy(string uid)
+        {
+            foreach (var h in Game.Save.heroes) if (h.relic == uid && !string.IsNullOrEmpty(uid)) return h;
+            return null;
+        }
+
+        public static bool Equip(CharacterData c, RelicItem r)
+        {
+            var h = Game.Owned(c.id);
+            if (h == null || r == null) return false;
+            var other = EquippedBy(r.uid);
+            if (other != null) other.relic = "";
+            h.relic = r.uid;
+            Game.Commit();
+            return true;
+        }
+
+        public static Sprite Icon(RelicItem r)
+        {
+            var l = Game.DB.relicIcons;
+            return l.Count == 0 ? null : l[Mathf.Clamp(r.icon, 0, l.Count - 1)];
+        }
+    }
+
+    /// <summary>The 7-day login calendar. Rewards Fang Crystals each day, plus gems on day 7.</summary>
+    public static class Login
+    {
+        /// <summary>Claims today's reward if not yet claimed. Returns the day (1-7) claimed, or 0.</summary>
+        public static int Check()
+        {
+            var s = Game.Save;
+            if (s.loginDate == Game.Today) return 0;
+            s.loginDate = Game.Today;
+            s.loginDay = s.loginDay % 7 + 1;
+            var fangs = Game.DB.loginFangs;
+            int f = fangs != null && fangs.Length >= s.loginDay ? fangs[s.loginDay - 1] : 2;
+            s.fangCrystals += f;
+            if (s.loginDay == 7) s.gems += Game.DB.loginDay7Gems;
+            Game.Commit();
+            return s.loginDay;
+        }
+    }
+}
