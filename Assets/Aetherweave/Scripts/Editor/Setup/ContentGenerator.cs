@@ -20,7 +20,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 6;
+        public const int ContentVersion = 7;
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -35,7 +35,7 @@ namespace Aetherweave.EditorTools
                 {
                     SessionState.SetBool("aw.updateAsked", true);
                     if (EditorUtility.DisplayDialog("Aetherweave content update",
-                        "This version turns archetypes into classes (Guardian, Striker, Afflictor, Controller, Support, Healer, Duelist, Specialist) with new moves, poison, paralysis, slows and counters, class weapons, and rebalanced battles" + (db.contentVersion < 5 ? ", plus the title screen, ascension and the Totem Hall, the Fangforge weapon banner, relics and the Wyrmroot Depths" : "") + (db.contentVersion < 4 ? ", plus two battle towers, move levels, the Ember element and a 5% 5-star rate" : "") + (db.contentVersion < 3 ? ", plus the Dawnfeather Festival event, stamina, the 5-Star Selector and the Account screen" : "") + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ".\n\n" +
+                        "This version fixes pronouns so every character is male" + (db.contentVersion < 6 ? ", and turns archetypes into classes (Guardian, Striker, Afflictor, Controller, Support, Healer, Duelist, Specialist) with new moves, poison, paralysis, slows and counters, class weapons, and rebalanced battles" : "") + (db.contentVersion < 5 ? ", plus the title screen, ascension and the Totem Hall, the Fangforge weapon banner, relics and the Wyrmroot Depths" : "") + (db.contentVersion < 4 ? ", plus two battle towers, move levels, the Ember element and a 5% 5-star rate" : "") + (db.contentVersion < 3 ? ", plus the Dawnfeather Festival event, stamina, the 5-Star Selector and the Account screen" : "") + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ".\n\n" +
                         "Update now? Monsters, stages, stage and event cutscenes, the shop, events, towers, weapons and the dungeon are rebuilt. Your heroes, hero stories and banners are kept; the pity and ascension settings are updated.",
                         "Update now", "Later"))
                         Update(true);
@@ -172,6 +172,7 @@ namespace Aetherweave.EditorTools
             db.relicIcons = new List<Sprite>();
             for (int ri = 0; ri < 6; ri++) { var rs = LoadSprite(Root + "/Art/Relics/relic_" + ri + ".png"); if (rs != null) db.relicIcons.Add(rs); }
             if (db.titleMusic == null) db.titleMusic = AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Audio/Music/music_home.wav");
+            if (db.contentVersion < 7) MaleTextFixes(db);
             if (db.contentVersion < 6)
             {
                 // archetypes became classes: new class stats, and every hero's archetype, class and moves follow default_content.json
@@ -510,6 +511,54 @@ namespace Aetherweave.EditorTools
                 EditorUtility.SetDirty(t);
                 db.towers.RemoveAll(x => x == null || x.id == t.id);
                 db.towers.Add(t);
+            }
+        }
+
+        /// <summary>Every character is male: fixes pronouns in hero lines and stories already in the project (hero episodes are kept on updates, so they are patched here).</summary>
+        static void MaleTextFixes(GameDatabase db)
+        {
+            var fix = new Dictionary<string, string>
+            {
+                { "The sea sends her regards. She told me this morning.", "The sea sends his regards. He told me this morning." },
+                { "This is Brenna. Named after my grandmother. Both terrifying, both lovely.", "This is Brennan. Named after my grandfather. Both terrifying, both lovely." },
+                { "She taught me two things: swing hard, and always feed your friends.", "He taught me two things: swing hard, and always feed your friends." },
+                { "Your grandmother sounds great.", "Your grandfather sounds great." },
+                { "She was! She once wrestled a bear for a honey pot. The bear apologised.", "He was! He once wrestled a bear for a honey pot. The bear apologised." },
+                { "My claymore's called Brenna. Say hello to Brenna.", "My claymore's called Brennan. Say hello to Brennan." },
+                { "Can I hold Brenna?", "Can I hold Brennan?" },
+                { "You're all right, Weaver. Grandmother would've fed you twice.", "You're all right, Weaver. Grandfather would've fed you twice." },
+                { "Ha... Grandmother used to say that. Strange hearing it again.", "Ha... Grandfather used to say that. Strange hearing it again." },
+                { "My mother said a siege is easier on a full stomach.", "My father said a siege is easier on a full stomach." },
+                { "Ha! Mother's recipe. Honey from the mountain hives, flour from the valley.", "Ha! Father's recipe. Honey from the mountain hives, flour from the valley." },
+                { "Heh. You're kind. Mother would like you.", "Heh. You're kind. Father would like you." },
+                { "Got it from my old captain. She was the best. Bit of a pirate. Mostly a saint.", "Got it from my old captain. He was the best. Bit of a pirate. Mostly a saint." },
+                { "Vesper never says little. Something is speaking through her.", "Vesper never says little. Something is speaking through him." },
+                { "She heard you. Her blade arm hesitated. Now!", "He heard you. His blade arm hesitated. Now!" },
+                { "Brenna", "Brennan" }
+            };
+            Func<string, string> F = t =>
+            {
+                if (string.IsNullOrEmpty(t)) return t;
+                string v;
+                if (fix.TryGetValue(t, out v)) return v;
+                return t == "Brenna" ? "Brennan" : t;
+            };
+            foreach (var ch in db.characters)
+            {
+                if (ch == null) continue;
+                for (int i = 0; i < ch.tapLines.Count; i++) ch.tapLines[i] = F(ch.tapLines[i]);
+                EditorUtility.SetDirty(ch);
+            }
+            foreach (var st in db.stories)
+            {
+                if (st == null) continue;
+                st.title = F(st.title);
+                foreach (var l in st.lines)
+                {
+                    l.text = F(l.text);
+                    if (l.choices != null) foreach (var ch in l.choices) { ch.text = F(ch.text); ch.reply = F(ch.reply); }
+                }
+                EditorUtility.SetDirty(st);
             }
         }
 
