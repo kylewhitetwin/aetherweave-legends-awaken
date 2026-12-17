@@ -349,6 +349,9 @@ namespace Aetherweave
             if (u.taunt > 0) s += "<color=#ffe08a>TAUNT</color>  ";
             if (u.defending) s += "<color=#bfe4ff>GUARD</color>  ";
             if (u.enraged) s += "<color=#ff7a5a>ENRAGED</color>  ";
+            if (u.poisonTurns > 0) s += "<color=#b4f06a>POISON " + u.poisonTurns + "</color>  ";
+            if (u.paralyzed > 0) s += "<color=#ffe45a>PARALYZED</color>  ";
+            if (u.counter) s += "<color=#ffd0f0>COUNTER</color>  ";
             foreach (var b in u.buffs) s += (b.value > 0 ? "<color=#9f9>" : "<color=#f99>") + b.stat + (b.value > 0 ? "↑" : "↓") + "</color> ";
             v.status.text = s;
         }

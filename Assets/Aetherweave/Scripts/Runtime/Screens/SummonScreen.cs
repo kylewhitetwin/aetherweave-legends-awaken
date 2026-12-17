@@ -470,7 +470,7 @@ namespace Aetherweave
             n.resizeTextForBestFit = true; n.resizeTextMaxSize = 76; n.resizeTextMinSize = 40;
             var ti = UI.Text(txt, c.title, 36, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Italic); UI.Size(ti, -1, 50);
             var tags = Widgets.Row(txt, 40, 10);
-            UI.Tag(tags, ElementInfo.Name(c.element)); UI.Tag(tags, c.role.ToString()); UI.Tag(tags, c.personality.ToString());
+            UI.Tag(tags, ElementInfo.Name(c.element)); UI.Tag(tags, ClassInfo.Name(c.Class)); UI.Tag(tags, c.personality.ToString());
             UI.Tag(tags, r.isNew ? "New hero" : "Duplicate · " + r.dupLabel, r.isNew ? UI.Red : UI.Gold);
             var q = UI.Text(txt, "“" + c.quote + "”", 30, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Italic); UI.Size(q, -1, 140);
             AudioManager.I.Sfx("reveal5");

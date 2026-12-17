@@ -5,10 +5,11 @@ using UnityEngine;
 namespace Aetherweave
 {
     public enum Element { Ember, Verdant, Tide, Solar, Arcane }
-    public enum Role { DPS, Tank, Support, Healer, Vanguard }
+    /// <summary>Hero classes. Each archetype (Personality) is one class; see ClassInfo. DPS shows as Striker, Tank as Guardian, Vanguard as Duelist.</summary>
+    public enum Role { DPS, Tank, Support, Healer, Vanguard, Afflictor, Controller, Specialist }
     public enum Personality { Cute, Cool, Edgy, Muscular, Suave, Princely, Honorable, Roguish }
-    public enum SkillType { Strike, Blast, Hex, Pounce, Guard, Heal, Rally }
-    public enum UltimateType { Nova, Execute, Frenzy, Eclipse, Sanctuary, Bulwark }
+    public enum SkillType { Strike, Blast, Hex, Pounce, Guard, Heal, Rally, Venom, Shock, Hinder, Riposte, Trick, Inspire }
+    public enum UltimateType { Nova, Execute, Frenzy, Eclipse, Sanctuary, Bulwark, Plague, Storm, Stasis, Anthem, Gambit, Flourish }
     public enum StoryLineKind { Say, Narrate, Choice, Background, Sfx, Label, Jump, End }
     public enum MusicTrack { None, Home, Battle, Story, Custom }
     public enum GearSlot { Weapon, Relic }
@@ -22,7 +23,7 @@ namespace Aetherweave
     public enum EventMissionKind { Battle, Story, Trial }
     public enum Currency { Gold, Gems }
 
-    public enum ModKind { HPPct, ATKPct, DEFPct, SPD, CritRate, CritDamage, StartEnergy, SkillPower, UltPower, Healing, DamageReduction }
+    public enum ModKind { HPPct, ATKPct, DEFPct, SPD, CritRate, CritDamage, StartEnergy, SkillPower, UltPower, Healing, DamageReduction, StatusChance }
 
     /// <summary>A stat change from a weapon, relic or dungeon blessing. Percentages are fractions (0.1 = 10%).</summary>
     [Serializable]
@@ -35,6 +36,59 @@ namespace Aetherweave
         public StatMod(ModKind k, float v) { kind = k; value = v; }
 
         public string Text { get { return ModInfo.Text(kind, value); } }
+    }
+
+    /// <summary>Archetypes are classes: each personality fights in one role.</summary>
+    public static class ClassInfo
+    {
+        public static Role Of(Personality p)
+        {
+            switch (p)
+            {
+                case Personality.Honorable: return Role.Tank;
+                case Personality.Muscular: return Role.DPS;
+                case Personality.Edgy: return Role.Afflictor;
+                case Personality.Cool: return Role.Controller;
+                case Personality.Cute: return Role.Support;
+                case Personality.Princely: return Role.Healer;
+                case Personality.Suave: return Role.Vanguard;
+                case Personality.Roguish: return Role.Specialist;
+            }
+            return Role.DPS;
+        }
+
+        public static Personality Archetype(Role r)
+        {
+            foreach (Personality p in Enum.GetValues(typeof(Personality))) if (Of(p) == r) return p;
+            return Personality.Muscular;
+        }
+
+        public static string Name(Role r)
+        {
+            switch (r)
+            {
+                case Role.DPS: return "Striker";
+                case Role.Tank: return "Guardian";
+                case Role.Vanguard: return "Duelist";
+            }
+            return r.ToString();
+        }
+
+        public static string Passive(Role r)
+        {
+            switch (r)
+            {
+                case Role.Tank: return "Guardian: takes 15% less damage. Taunts and shields the party.";
+                case Role.DPS: return "Striker: deals 10% more damage. Big single hits and cleaves.";
+                case Role.Afflictor: return "Afflictor: basic attacks and skills may poison (20%). Poison and paralysis.";
+                case Role.Controller: return "Controller: deals 30% more damage to slowed foes. Slowed foes act later and hit 20% softer.";
+                case Role.Support: return "Support: the party starts every battle with +15 energy (once per team). Buffs ATK, SPD and DEF.";
+                case Role.Healer: return "Healer: +20% healing, and heals cleanse debuffs. Heals and shields the party.";
+                case Role.Vanguard: return "Duelist: +12% crit rate, and crits restore 8 energy. Fast strikes and counterattacks.";
+                case Role.Specialist: return "Specialist: +5% skill and ultimate power, and can equip any class's weapons. Skills adapt to the fight: heal, poison, execute or break.";
+            }
+            return "";
+        }
     }
 
     public static class ModInfo
@@ -54,6 +108,7 @@ namespace Aetherweave
                 case ModKind.UltPower: return "Ultimate power";
                 case ModKind.Healing: return "Healing done";
                 case ModKind.DamageReduction: return "Damage taken";
+                case ModKind.StatusChance: return "Status chance";
             }
             return k.ToString();
         }
@@ -80,6 +135,7 @@ namespace Aetherweave
             if (t.ultPower > 0) parts.Add(Text(ModKind.UltPower, t.ultPower));
             if (t.healing > 0) parts.Add(Text(ModKind.Healing, t.healing));
             if (t.damageReduction > 0) parts.Add(Text(ModKind.DamageReduction, t.damageReduction));
+            if (t.statusChance > 0) parts.Add(Text(ModKind.StatusChance, t.statusChance));
             return string.Join(" · ", parts.ToArray());
         }
     }
@@ -87,7 +143,7 @@ namespace Aetherweave
     /// <summary>All modifiers on a hero, summed.</summary>
     public class ModTotals
     {
-        public float hpPct, atkPct, defPct, spd, critRate, critDamage, startEnergy, skillPower, ultPower, healing, damageReduction;
+        public float hpPct, atkPct, defPct, spd, critRate, critDamage, startEnergy, skillPower, ultPower, healing, damageReduction, statusChance;
 
         public void Add(StatMod m, float scale = 1f)
         {
@@ -106,6 +162,7 @@ namespace Aetherweave
                 case ModKind.UltPower: ultPower += v; break;
                 case ModKind.Healing: healing += v; break;
                 case ModKind.DamageReduction: damageReduction += v; break;
+                case ModKind.StatusChance: statusChance += v; break;
             }
         }
     }

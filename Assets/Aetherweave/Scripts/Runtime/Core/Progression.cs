@@ -199,7 +199,7 @@ namespace Aetherweave
     public static class Relics
     {
         static readonly ModKind[] Kinds = (ModKind[])Enum.GetValues(typeof(ModKind));
-        static readonly string[] Prefix = { "Heartwood", "Fang", "Ironbark", "Windrunner", "Hawk-eye", "Bloodmoon", "Emberheart", "Wildlore", "Starfall", "Lifebloom", "Thickhide" };
+        static readonly string[] Prefix = { "Heartwood", "Fang", "Ironbark", "Windrunner", "Hawk-eye", "Bloodmoon", "Emberheart", "Wildlore", "Starfall", "Lifebloom", "Thickhide", "Nightshade" };
         static readonly string[] Nouns = { "Charm", "Talisman", "Totem", "Locket", "Idol", "Pendant", "Amulet", "Fetish" };
 
         public static float Base(ModKind k)
@@ -217,6 +217,7 @@ namespace Aetherweave
                 case ModKind.UltPower: return 0.07f;
                 case ModKind.Healing: return 0.07f;
                 case ModKind.DamageReduction: return 0.025f;
+                case ModKind.StatusChance: return 0.05f;
             }
             return 0.05f;
         }

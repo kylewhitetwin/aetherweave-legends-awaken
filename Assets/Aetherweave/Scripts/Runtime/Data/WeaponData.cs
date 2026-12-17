@@ -20,6 +20,10 @@ namespace Aetherweave
         public List<StatMod> mods = new List<StatMod>();
         [Tooltip("If set, only this hero can equip it.")]
         public CharacterData signatureOwner;
+        [Tooltip("General weapons: the class that can wield it. Specialists can wield any class's weapon.")]
+        public Role forClass;
+        [Tooltip("General weapons: tick to let every class wield it.")]
+        public bool anyClass;
         [Tooltip("Shown on the weapon: who it suits best.")]
         public string bestFor = "";
         [TextArea(2, 3)] public string description;
@@ -30,7 +34,15 @@ namespace Aetherweave
 
         public float Scale(int asc) { return 1f + AscStep * Mathf.Clamp(asc, 0, MaxAscension); }
         public int Atk(int asc) { return Mathf.RoundToInt(baseAtk * Scale(asc)); }
-        public bool CanEquip(CharacterData c) { return signatureOwner == null || signatureOwner == c; }
+        public bool CanEquip(CharacterData c)
+        {
+            if (c == null) return false;
+            if (signatureOwner != null) return signatureOwner == c;
+            return anyClass || c.Class == forClass || c.Class == Role.Specialist;
+        }
+
+        /// <summary>Who can wield it, for labels.</summary>
+        public string WielderText { get { return signatureOwner != null ? signatureOwner.ShortName + " only" : anyClass ? "Any class" : ClassInfo.Name(forClass) + " weapon"; } }
         public bool IsSignature { get { return signatureOwner != null; } }
     }
 }

@@ -45,13 +45,13 @@ namespace Aetherweave
                 UI.IconChip(r2, Game.DB.ElementIcon(e), Color.white, ElementInfo.Name(e) + "  " + Count(c => c.element == e), elementF == ei, () => { elementF = elementF == ei ? -1 : ei; Rebuild(); }, 180);
             }
 
-            var r3 = FilterRow(panel.transform, "Archetype");
+            var r3 = FilterRow(panel.transform, "Class");
             UI.IconChip(r3, null, Color.white, "All", persF < 0, () => { persF = -1; Rebuild(); }, 90);
             foreach (Personality pe in Enum.GetValues(typeof(Personality)))
             {
                 int pi = (int)pe;
                 var icons = Game.DB.personalityIcons;
-                UI.IconChip(r3, icons != null && pi < icons.Length ? icons[pi] : null, Color.white, pe + "  " + Count(c => c.personality == pe), persF == pi, () => { persF = persF == pi ? -1 : pi; Rebuild(); }, 178);
+                UI.IconChip(r3, icons != null && pi < icons.Length ? icons[pi] : null, Color.white, ClassInfo.Name(ClassInfo.Of(pe)) + "  " + Count(c => c.personality == pe), persF == pi, () => { persF = persF == pi ? -1 : pi; Rebuild(); }, 178);
             }
 
             var list = new List<CharacterData>();
@@ -154,7 +154,7 @@ namespace Aetherweave
             var title = UI.Text(right, c.title, 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Italic);
             UI.Size(title, -1, 44);
             var tags = Widgets.Row(right, 38, 10);
-            UI.Tag(tags, ElementInfo.Name(c.element)); UI.Tag(tags, c.role.ToString()); UI.Tag(tags, c.weapon); UI.PersonalityIcon(tags, c.personality, 36); UI.Tag(tags, c.personality + " · " + PersonalityInfo.Describe(c.personality));
+            UI.Tag(tags, ElementInfo.Name(c.element)); UI.Tag(tags, ClassInfo.Name(c.Class)); UI.Tag(tags, c.weapon); UI.PersonalityIcon(tags, c.personality, 36); UI.Tag(tags, c.personality + " · " + PersonalityInfo.Describe(c.personality));
             if (own) UI.Tag(tags, "Power " + Game.Power(c.id).ToString("N0")); else UI.Tag(tags, "Not recruited", UI.Red);
             var q = UI.Text(right, "“" + c.quote + "”", 28, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Italic);
             UI.Size(q, -1, 46);
@@ -256,6 +256,10 @@ namespace Aetherweave
         {
             var cfg = Game.DB.battle;
             var h = Game.Owned(c.id);
+            var cls = Widgets.Row(p, 64, 12);
+            UI.PersonalityIcon(cls, c.personality, 52);
+            var ct = UI.Text(cls, "<color=#ffc54a><b>" + ClassInfo.Name(c.Class) + "</b></color>  <size=19><color=#bdb0c9>(" + c.personality + " archetype)</color></size>\n<size=20>" + ClassInfo.Passive(c.Class) + "</size>", 24, UI.Ink);
+            UI.Size(ct, 1050, 64);
             var inv = UI.Text(p, "Level moves with gold, <color=#7fd6ff>Wildlore Scrolls</color> (levels 2-" + cfg.moveTomeFromLevel + ") and <color=#e8c46c>Elder Tomes</color> (" + (cfg.moveTomeFromLevel + 1) + "-" + cfg.moveMaxLevel + "). Win them in the battle towers (Events).   You have <b>" + Game.Save.scrolls + "</b> scrolls, <b>" + Game.Save.tomes + "</b> tomes.", 21, UI.Mute);
             UI.Size(inv, -1, 56);
             MoveCard(p, h, MoveKind.Attack, "Basic", "Attack", "Basic strike for " + Mathf.RoundToInt(100 * cfg.MoveMultiplier(MoveKind.Attack, h != null ? h.atkLv : 1)) + "% ATK. Builds " + cfg.energyOnAttack + " energy.", UI.Mute);
@@ -456,7 +460,7 @@ namespace Aetherweave
                 var b = UI.Button(card.transform, "Equip", () => { if (Weapons.Equip(c, x)) { AudioManager.I.Sfx("buff"); Rebuild(); } }, BtnStyle.Gold, 22);
                 UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(170, 54));
             }
-            if (shown == 0) { var e = UI.Text(p, "No other weapons " + c.ShortName + " can use.", 22, UI.Mute); UI.Size(e, -1, 36); }
+            if (shown == 0) { var e = UI.Text(p, "No other weapons " + c.ShortName + " can use. " + ClassInfo.Name(c.Class) + (c.Class == Role.Specialist ? "s can wield any class weapon." : "s wield their signature weapon and " + ClassInfo.Name(c.Class) + " weapons."), 22, UI.Mute); UI.Size(e, -1, 36); }
 
             var rl = UI.Text(p, "Relics", 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(rl, -1, 50);
             shown = 0;
@@ -495,7 +499,7 @@ namespace Aetherweave
         {
             var parts = new List<string>();
             foreach (var m in d.mods) parts.Add(ModInfo.Text(m.kind, m.value * d.Scale(asc)));
-            return "<color=#" + SummonScreen.ColorUtilityHex(UI.RarityColor(d.rarity)) + ">" + d.rarity + "★</color> <b>" + d.displayName + "</b> <color=#ffc54a>+" + asc + "</color>" + (d.IsSignature ? " <size=18><color=#ff9be0>Signature</color></size>" : "") +
+            return "<color=#" + SummonScreen.ColorUtilityHex(UI.RarityColor(d.rarity)) + ">" + d.rarity + "★</color> <b>" + d.displayName + "</b> <color=#ffc54a>+" + asc + "</color>" + (d.IsSignature ? " <size=18><color=#ff9be0>Signature</color></size>" : " <size=18><color=#9fd8ff>" + d.WielderText + "</color></size>") +
                 "\n<size=20><color=#e8c46c>ATK +" + d.Atk(asc) + "</color>  " + string.Join(" · ", parts.ToArray()) + "</size>";
         }
 

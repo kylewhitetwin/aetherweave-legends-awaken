@@ -20,7 +20,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 5;
+        public const int ContentVersion = 6;
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -35,7 +35,7 @@ namespace Aetherweave.EditorTools
                 {
                     SessionState.SetBool("aw.updateAsked", true);
                     if (EditorUtility.DisplayDialog("Aetherweave content update",
-                        "This version adds the title screen, hero ascension with Totems and the Totem Hall, the Fangforge weapon banner with signature weapons, relics and the Wyrmroot Depths daily dungeon, the login calendar and 50-summon pity" + (db.contentVersion < 4 ? ", plus two battle towers, move levels, the Ember element and a 5% 5-star rate" : "") + (db.contentVersion < 3 ? ", plus the Dawnfeather Festival event, stamina, the 5-Star Selector and the Account screen" : "") + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ".\n\n" +
+                        "This version turns archetypes into classes (Guardian, Striker, Afflictor, Controller, Support, Healer, Duelist, Specialist) with new moves, poison, paralysis, slows and counters, class weapons, and rebalanced battles" + (db.contentVersion < 5 ? ", plus the title screen, ascension and the Totem Hall, the Fangforge weapon banner, relics and the Wyrmroot Depths" : "") + (db.contentVersion < 4 ? ", plus two battle towers, move levels, the Ember element and a 5% 5-star rate" : "") + (db.contentVersion < 3 ? ", plus the Dawnfeather Festival event, stamina, the 5-Star Selector and the Account screen" : "") + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ".\n\n" +
                         "Update now? Monsters, stages, stage and event cutscenes, the shop, events, towers, weapons and the dungeon are rebuilt. Your heroes, hero stories and banners are kept; the pity and ascension settings are updated.",
                         "Update now", "Later"))
                         Update(true);
@@ -70,7 +70,7 @@ namespace Aetherweave.EditorTools
         [Serializable] public class JBanner { public string id, name, subtitle, image, featured5; public List<string> featured4 = new List<string>(); public bool limited; }
         [Serializable] public class JContent { public List<JChar> characters; public List<JEnemy> enemies; public List<JStage> stages; public List<string> chapters; public List<JGreet> greetings; public List<JStory> stories; public List<JBanner> banners; public JShop shop; public List<JEvent> events; public List<JCode> redeemCodes; public List<JTower> towers; public List<JWeapon> weapons; public JWeaponBanner weaponBanner; public JDungeon dungeon; }
         [Serializable] public class JMod { public string kind; public float value; }
-        [Serializable] public class JWeapon { public string id, name, type, owner, bestFor, desc, icon; public int rarity = 3, atk = 30; public bool pool = true; public List<JMod> mods = new List<JMod>(); }
+        [Serializable] public class JWeapon { public string id, name, type, owner, bestFor, desc, icon, cls; public bool any; public int rarity = 3, atk = 30; public bool pool = true; public List<JMod> mods = new List<JMod>(); }
         [Serializable] public class JWeaponBanner { public string name, featured5; public List<string> featured4 = new List<string>(); }
         [Serializable] public class JDFloor { public int level, tierMin = 1, tierMax = 3, waves = 2, enemies = 3; public string boss; }
         [Serializable] public class JDungeon { public string id, name, subtitle, desc, background, music; public float[] accent; public List<string> pool = new List<string>(); public List<JDFloor> floors = new List<JDFloor>(); }
@@ -172,6 +172,21 @@ namespace Aetherweave.EditorTools
             db.relicIcons = new List<Sprite>();
             for (int ri = 0; ri < 6; ri++) { var rs = LoadSprite(Root + "/Art/Relics/relic_" + ri + ".png"); if (rs != null) db.relicIcons.Add(rs); }
             if (db.titleMusic == null) db.titleMusic = AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Audio/Music/music_home.wav");
+            if (db.contentVersion < 6)
+            {
+                // archetypes became classes: new class stats, and every hero's archetype, class and moves follow default_content.json
+                battle.roleStats = BattleConfig.DefaultClasses();
+                foreach (var jc in c.characters)
+                {
+                    var ch = db.Character(jc.id);
+                    if (ch == null) continue;
+                    ch.personality = Parse(jc.personality, ch.personality);
+                    ch.role = ch.Class;
+                    ch.skill.name = jc.skillName; ch.skill.type = Parse(jc.skillType, SkillType.Strike); ch.skill.power = -1f; ch.skill.cooldown = -1; ch.skill.description = "";
+                    ch.ultimate.name = jc.ultName; ch.ultimate.type = Parse(jc.ultType, UltimateType.Nova); ch.ultimate.power = -1f; ch.ultimate.description = "";
+                    EditorUtility.SetDirty(ch);
+                }
+            }
             if (db.contentVersion < 5)
             {
                 // ascension replaces awakening; character pity at 50
@@ -237,8 +252,8 @@ namespace Aetherweave.EditorTools
                 {
                     var ch = Asset<CharacterData>(Data + "/Characters/" + jc.id + ".asset");
                     ch.id = jc.id; ch.displayName = jc.name; ch.title = jc.title; ch.rarity = jc.rarity;
-                    ch.element = Parse(jc.element, Element.Ember); ch.role = Parse(jc.role, Role.DPS); ch.weapon = jc.weapon;
-                    ch.personality = Parse(jc.personality, Personality.Cool); ch.quote = jc.quote;
+                    ch.element = Parse(jc.element, Element.Ember); ch.weapon = jc.weapon;
+                    ch.personality = Parse(jc.personality, Personality.Cool); ch.quote = jc.quote; ch.role = ch.Class;
                     ch.portrait = LoadSprite(Root + "/Art/Portraits/" + jc.id + ".png");
                     ch.skill = new SkillData { name = jc.skillName, type = Parse(jc.skillType, SkillType.Strike), effect = skillFx[ch.element] };
                     ch.ultimate = new UltimateData { name = jc.ultName, type = Parse(jc.ultType, UltimateType.Nova), effect = ultFx[ch.element] };
@@ -510,6 +525,7 @@ namespace Aetherweave.EditorTools
                 w.id = jw.id; w.displayName = jw.name; w.rarity = Mathf.Clamp(jw.rarity, 3, 5); w.type = Parse(jw.type, WeaponType.Blade);
                 w.baseAtk = jw.atk; w.bestFor = jw.bestFor; w.description = jw.desc; w.inGachaPool = jw.pool;
                 w.signatureOwner = string.IsNullOrEmpty(jw.owner) ? null : db.Character(jw.owner);
+                w.forClass = Parse(jw.cls, Role.DPS); w.anyClass = jw.any;
                 w.icon = LoadSprite(Root + "/Art/Weapons/" + jw.icon + ".png");
                 w.mods = new List<StatMod>();
                 foreach (var m in jw.mods) w.mods.Add(new StatMod(Parse(m.kind, ModKind.ATKPct), m.value));

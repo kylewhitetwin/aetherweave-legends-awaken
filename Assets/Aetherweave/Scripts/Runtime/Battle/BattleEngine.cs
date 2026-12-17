@@ -27,7 +27,16 @@ namespace Aetherweave
         public float energy, shield;
         public int cooldown, taunt, tauntStamp, turns, slot, costume;
         public bool dead, isBoss, defending, enraged;
-        public float atkMul = 1f, skillMul = 1f, ultMul = 1f, critRate, critDamage, healing, damageReduction;
+        public float atkMul = 1f, skillMul = 1f, ultMul = 1f, critRate, critDamage, healing, damageReduction, statusChance;
+        /// <summary>Hero class (heroes only).</summary>
+        public Role cls;
+        // status effects (heroes inflict these on enemies)
+        public float poison;
+        public int poisonTurns, paralyzed;
+        public BattleUnit poisoner;
+        /// <summary>Duelist counter stance: answers the next enemy hit before their next turn.</summary>
+        public bool counter;
+        public bool Slowed { get { foreach (var b in buffs) if (b.stat == StatKind.SPD && b.value < 0) return true; return false; } }
         public readonly List<StatusEffect> buffs = new List<StatusEffect>();
         public float damageDealt;
 
@@ -132,8 +141,22 @@ namespace Aetherweave
                     element = h.character.element, maxHp = h.stats.hp, hp = Mathf.Max(1f, Mathf.Round(h.stats.hp * Mathf.Clamp01(h.hpStart))), atk = h.stats.atk * (1 + bonus),
                     def = h.stats.def, spd = h.stats.spd, energy = Mathf.Min(cfg.ultimateCost, (h.energyStart >= 0 ? h.energyStart : cfg.startEnergy) + h.mods.startEnergy), slot = i, costume = h.costume,
                     atkMul = cfg.MoveMultiplier(MoveKind.Attack, h.atkLv), skillMul = cfg.MoveMultiplier(MoveKind.Skill, h.skillLv) * (1 + h.mods.skillPower), ultMul = cfg.MoveMultiplier(MoveKind.Ultimate, h.ultLv) * (1 + h.mods.ultPower),
-                    critRate = h.mods.critRate, critDamage = h.mods.critDamage, healing = h.mods.healing, damageReduction = Mathf.Min(0.6f, h.mods.damageReduction)
+                    critRate = h.mods.critRate, critDamage = h.mods.critDamage, healing = h.mods.healing, damageReduction = Mathf.Min(0.6f, h.mods.damageReduction),
+                    statusChance = h.mods.statusChance, cls = h.character.Class
                 });
+            }
+            // class passives
+            bool supported = false;
+            foreach (var u in heroes)
+            {
+                switch (u.cls)
+                {
+                    case Role.Tank: u.damageReduction = Mathf.Min(0.6f, u.damageReduction + cfg.guardianDamageTaken); break;
+                    case Role.Healer: u.healing += cfg.healerHealing; break;
+                    case Role.Vanguard: u.critRate += cfg.duelistCrit; break;
+                    case Role.Specialist: u.skillMul *= 1 + cfg.specialistPower; u.ultMul *= 1 + cfg.specialistPower; break;
+                    case Role.Support: if (!supported) { supported = true; foreach (var a in heroes) a.energy = Mathf.Min(cfg.ultimateCost, a.energy + cfg.supportStartEnergy); } break;
+                }
             }
         }
 
@@ -194,6 +217,7 @@ namespace Aetherweave
             totalTurns++;
             if (current.cooldown > 0) current.cooldown--;
             current.defending = false; // a guard lasts until the defender's next turn
+            current.counter = false;
             return current.isHero ? BattleStep.HeroTurn : BattleStep.EnemyTurn;
         }
 
@@ -240,6 +264,15 @@ namespace Aetherweave
             target = DefaultTarget(u);
             if (CanUse(u, ActionKind.Ultimate)) return ActionKind.Ultimate;
             bool healReady = CanUse(u, ActionKind.Skill) && u.hero.skill.type == SkillType.Heal;
+            if (CanUse(u, ActionKind.Skill) && (u.hero.skill.type == SkillType.Venom || u.hero.skill.type == SkillType.Shock || u.hero.skill.type == SkillType.Hinder))
+            {
+                // status skills go on the foe that doesn't have that status yet, if any
+                foreach (var f in Alive(enemies))
+                {
+                    bool has = u.hero.skill.type == SkillType.Venom ? f.poisonTurns > 0 : u.hero.skill.type == SkillType.Shock ? f.paralyzed > 0 : f.Slowed;
+                    if (!has) { target = f; break; }
+                }
+            }
             if (CanUse(u, ActionKind.Skill))
             {
                 if (u.hero.skill.type != SkillType.Heal) return ActionKind.Skill;
@@ -314,8 +347,79 @@ namespace Aetherweave
                 case SkillType.Rally:
                     foreach (var a in Allies(u)) { AddBuff(a, StatKind.ATK, p, ev); GainEnergy(a, cfg.rallyEnergy); }
                     break;
+                case SkillType.Venom:
+                    ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
+                    if (t != null && t.poisonTurns > 0) p *= 1.3f;
+                    Hit(u, t, p, ev, s.effect);
+                    if (t != null && !t.dead) Poison(u, t, ev);
+                    break;
+                case SkillType.Shock:
+                    ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
+                    Hit(u, t, p, ev, s.effect);
+                    if (t != null && !t.dead) Paralyze(u, t, ev);
+                    break;
+                case SkillType.Hinder:
+                    ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
+                    Hit(u, t, p, ev, s.effect);
+                    if (t != null && !t.dead) Slow(t, ev);
+                    break;
+                case SkillType.Riposte:
+                    ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
+                    Hit(u, t, p, ev, s.effect);
+                    AddBuff(u, StatKind.SPD, 0.2f, ev);
+                    u.counter = true;
+                    ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Counter stance" });
+                    break;
+                case SkillType.Trick:
+                    Trick(u, t, p, s.effect, ev);
+                    break;
+                case SkillType.Inspire:
+                    foreach (var a in Allies(u))
+                    {
+                        AddBuff(a, StatKind.ATK, p, ev, cfg.buffTurns + 1);
+                        AddBuff(a, StatKind.SPD, cfg.inspireSpdUp, ev, cfg.buffTurns + 1);
+                        GainEnergy(a, 10);
+                    }
+                    break;
             }
             u.cooldown = cfg.SkillCooldown(s);
+        }
+
+        /// <summary>The Specialist's adaptive skill: the most useful of four moves for the moment.</summary>
+        void Trick(BattleUnit u, BattleUnit t, float p, BattleEffect fx, List<BattleEvent> ev)
+        {
+            BattleUnit hurt = null;
+            foreach (var a in Allies(u)) if (a.HpRatio < 0.45f && (hurt == null || a.HpRatio < hurt.HpRatio)) hurt = a;
+            if (hurt != null)
+            {
+                ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Trick: Patch Up" });
+                Heal(u, hurt, hurt.maxHp * 0.22f * p / cfg.trickPower + u.atk * 0.8f, ev, fx);
+                foreach (var a in Allies(u)) if (a != hurt) Heal(u, a, a.maxHp * 0.06f, ev, fx);
+                return;
+            }
+            BattleUnit low = null;
+            foreach (var f in Foes(u)) if (f.HpRatio < 0.4f && (low == null || f.hp < low.hp)) low = f;
+            ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
+            if (low != null)
+            {
+                ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = low, text = "Trick: Finisher" });
+                Hit(u, low, p * 1.4f, ev, fx);
+                return;
+            }
+            if (t == null || t.dead) t = DefaultTarget(u);
+            if (t == null) return;
+            if (t.poisonTurns <= 0)
+            {
+                ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = t, text = "Trick: Dirty Blade" });
+                Hit(u, t, p * 0.8f, ev, fx);
+                if (!t.dead) Poison(u, t, ev);
+            }
+            else
+            {
+                ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = t, text = "Trick: Sunder" });
+                Hit(u, t, p, ev, fx);
+                if (!t.dead) AddBuff(t, StatKind.DEF, -cfg.hexDefenseDown, ev);
+            }
         }
 
         void DoUltimate(BattleUnit u, UltimateData ul, BattleUnit t, List<BattleEvent> ev)
@@ -355,12 +459,90 @@ namespace Aetherweave
                     ev.Add(new BattleEvent { type = BattleEventType.Taunt, source = u, target = u });
                     foreach (var a in Allies(u)) AddShield(u, a, u.maxHp * p, ev, ul.effect);
                     break;
+                case UltimateType.Plague:
+                    foreach (var f in Foes(u)) { Hit(u, f, p, ev, ul.effect); if (!f.dead) Poison(u, f, ev); }
+                    break;
+                case UltimateType.Storm:
+                    foreach (var f in Foes(u)) { Hit(u, f, p, ev, ul.effect); if (!f.dead && rng.NextDouble() < cfg.stormParalyzeChance + u.statusChance) Paralyze(u, f, ev); }
+                    break;
+                case UltimateType.Stasis:
+                    foreach (var f in Foes(u)) { Hit(u, f, p, ev, ul.effect); if (!f.dead) Slow(f, ev); }
+                    break;
+                case UltimateType.Anthem:
+                    foreach (var a in Allies(u))
+                    {
+                        AddBuff(a, StatKind.ATK, p, ev, cfg.buffTurns + 1);
+                        AddBuff(a, StatKind.DEF, cfg.anthemDefUp, ev, cfg.buffTurns + 1);
+                        if (a != u) GainEnergy(a, cfg.anthemEnergy);
+                        Heal(u, a, a.maxHp * 0.1f, ev, ul.effect);
+                    }
+                    break;
+                case UltimateType.Flourish:
+                    for (int i = 0; i < cfg.flourishHits; i++)
+                    {
+                        if (t == null || t.dead) t = DefaultTarget(u);
+                        if (t == null) break;
+                        ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
+                        Hit(u, t, p, ev, ul.effect, true);
+                    }
+                    break;
+                case UltimateType.Gambit:
+                {
+                    float avg = 0; var al = Allies(u);
+                    foreach (var a in al) avg += a.HpRatio;
+                    avg /= Mathf.Max(1, al.Count);
+                    var foes = Foes(u);
+                    if (avg < 0.55f)
+                    {
+                        ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Gambit: Second Wind" });
+                        foreach (var a in al) { Heal(u, a, a.maxHp * 0.28f * p, ev, ul.effect); AddShield(u, a, a.maxHp * 0.1f * p, ev, ul.effect); }
+                    }
+                    else if (foes.Count >= 3)
+                    {
+                        ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Gambit: Wildfire" });
+                        foreach (var f in foes) { Hit(u, f, 1.5f * p, ev, ul.effect); if (!f.dead) Poison(u, f, ev); }
+                    }
+                    else
+                    {
+                        if (t == null || t.dead) t = DefaultTarget(u);
+                        ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = t, text = "Gambit: All In" });
+                        ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
+                        Hit(u, t, 3.6f * p, ev, ul.effect);
+                        if (t != null && !t.dead) Paralyze(u, t, ev);
+                    }
+                    break;
+                }
             }
         }
 
         public List<BattleEvent> EnemyAct(BattleUnit u)
         {
             var ev = new List<BattleEvent>();
+            if (u.poisonTurns > 0)
+            {
+                u.poisonTurns--;
+                int dmg = Mathf.Max(1, Mathf.RoundToInt(u.poison * cfg.defenseConstant / (cfg.defenseConstant + u.Stat(StatKind.DEF))));
+                u.hp = Mathf.Max(0, u.hp - dmg);
+                if (u.poisoner != null) u.poisoner.damageDealt += dmg;
+                ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Poison" });
+                ev.Add(new BattleEvent { type = BattleEventType.Damage, source = u.poisoner, target = u, amount = dmg, element = u.poisoner != null ? u.poisoner.element : u.element });
+                if (u.poisonTurns == 0) u.poison = 0;
+                if (u.hp <= 0)
+                {
+                    u.dead = true; u.shield = 0;
+                    ev.Add(new BattleEvent { type = BattleEventType.Death, target = u });
+                    return ev;
+                }
+            }
+            if (u.paralyzed > 0)
+            {
+                u.paralyzed--;
+                if (rng.NextDouble() < (u.isBoss ? cfg.bossParalyzeSkip : cfg.paralyzeSkip))
+                {
+                    ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Paralyzed!" });
+                    return ev;
+                }
+            }
             u.turns++;
             var hs = Alive(heroes);
             if (hs.Count == 0) return ev;
@@ -431,6 +613,13 @@ namespace Aetherweave
             }
             switch (e.bossHero.ultimate.type)
             {
+                case UltimateType.Flourish:
+                {
+                    var t = hs[0];
+                    foreach (var h in hs) if (h.HpRatio < t.HpRatio) t = h;
+                    for (int i = 0; i < 3 && !t.dead; i++) { ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u }); Hit(u, t, p * 0.75f, ev, fx); }
+                    break;
+                }
                 case UltimateType.Execute:
                 {
                     var t = hs[0];
@@ -472,13 +661,16 @@ namespace Aetherweave
 
         // ---------- primitives ----------
 
-        int Hit(BattleUnit a, BattleUnit t, float mult, List<BattleEvent> ev, BattleEffect fx)
+        int Hit(BattleUnit a, BattleUnit t, float mult, List<BattleEvent> ev, BattleEffect fx, bool forceCrit = false)
         {
             if (t == null || t.dead) return 0;
+            if (a.isHero && a.cls == Role.DPS) mult *= 1 + cfg.strikerDamage;
+            if (a.isHero && a.cls == Role.Controller && t.Slowed) mult *= 1 + cfg.controllerVsSlowed;
+            if (!a.isHero && a.Slowed) mult *= 1 - cfg.slowDamageDown;
             bool weak = ElementInfo.Beats(a.element, t.element);
             bool res = !weak && ElementInfo.Resists(a.element, t.element);
             float em = weak ? cfg.advantageMultiplier : res ? cfg.disadvantageMultiplier : 1f;
-            bool crit = rng.NextDouble() < cfg.critChance + a.critRate;
+            bool crit = forceCrit || rng.NextDouble() < cfg.critChance + a.critRate;
             float variance = 1f + (float)(rng.NextDouble() * 2 - 1) * cfg.damageVariance;
             float d = a.Stat(StatKind.ATK) * mult * cfg.defenseConstant / (cfg.defenseConstant + t.Stat(StatKind.DEF)) * em * (crit ? cfg.critMultiplier + a.critDamage : 1f) * variance;
             d *= 1f - t.damageReduction;
@@ -490,6 +682,7 @@ namespace Aetherweave
             t.hp = Mathf.Max(0, t.hp - rem);
             a.damageDealt += dmg;
             if (t.isHero) t.energy = Mathf.Min(cfg.ultimateCost, t.energy + cfg.energyWhenHit);
+            if (crit && a.isHero && a.cls == Role.Vanguard) GainEnergy(a, cfg.duelistCritEnergy);
             ev.Add(new BattleEvent { type = BattleEventType.Damage, source = a, target = t, amount = dmg, crit = crit, weak = weak, resisted = res, guarded = guarded, effect = fx, element = a.element });
             if (t.hp <= 0)
             {
@@ -503,7 +696,39 @@ namespace Aetherweave
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = t, target = t, text = "Enraged" });
                 ev.Add(new BattleEvent { type = BattleEventType.Buff, target = t, amount = Mathf.RoundToInt(t.enemy.traitPower * 100), text = "ATK" });
             }
+            if (!t.dead && a.isHero && a.cls == Role.Afflictor && t.poisonTurns <= 0 && rng.NextDouble() < cfg.afflictorPoisonChance + a.statusChance) Poison(a, t, ev);
+            if (!t.dead && t.isHero && t.counter && !a.isHero && !a.dead)
+            {
+                t.counter = false;
+                ev.Add(new BattleEvent { type = BattleEventType.Trait, source = t, target = t, text = "Counter!" });
+                ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = t });
+                Hit(t, a, cfg.counterPower * t.atkMul, ev, null);
+            }
             return dmg;
+        }
+
+        void Poison(BattleUnit src, BattleUnit t, List<BattleEvent> ev)
+        {
+            if (t == null || t.dead || t.isHero) return;
+            t.poison = Mathf.Max(t.poison, src.Stat(StatKind.ATK) * cfg.poisonPower * (1 + src.statusChance));
+            t.poisonTurns = cfg.poisonTurns;
+            t.poisoner = src;
+            ev.Add(new BattleEvent { type = BattleEventType.Trait, source = src, target = t, text = "Poisoned" });
+        }
+
+        void Paralyze(BattleUnit src, BattleUnit t, List<BattleEvent> ev)
+        {
+            if (t == null || t.dead || t.isHero) return;
+            t.paralyzed = cfg.paralyzeTurns + (src.statusChance >= 0.15f ? 1 : 0);
+            ev.Add(new BattleEvent { type = BattleEventType.Trait, source = src, target = t, text = "Paralyzed" });
+        }
+
+        void Slow(BattleUnit t, List<BattleEvent> ev)
+        {
+            if (t == null || t.dead) return;
+            AddBuff(t, StatKind.SPD, -cfg.slowAmount, ev);
+            if (queue.Remove(t)) queue.Add(t); // pushed to the back of this round
+            ev.Add(new BattleEvent { type = BattleEventType.Trait, source = t, target = t, text = "Slowed" });
         }
 
         void Heal(BattleUnit src, BattleUnit t, float amount, List<BattleEvent> ev, BattleEffect fx)
@@ -512,6 +737,7 @@ namespace Aetherweave
             int n = Mathf.RoundToInt(amount * (1f + (src != null ? src.healing : 0f)));
             if (n <= 0) return;
             t.hp = Mathf.Min(t.maxHp, t.hp + n);
+            if (src != null && src.isHero && src.cls == Role.Healer && t.isHero) t.buffs.RemoveAll(b => b.value < 0); // healers cleanse
             ev.Add(new BattleEvent { type = BattleEventType.Heal, source = src, target = t, amount = n, effect = fx, element = src.element });
         }
 
@@ -522,9 +748,9 @@ namespace Aetherweave
             ev.Add(new BattleEvent { type = BattleEventType.Shield, source = src, target = t, amount = n, effect = fx, element = src.element });
         }
 
-        void AddBuff(BattleUnit t, StatKind k, float v, List<BattleEvent> ev)
+        void AddBuff(BattleUnit t, StatKind k, float v, List<BattleEvent> ev, int turns = -1)
         {
-            t.buffs.Add(new StatusEffect { stat = k, value = v, turns = cfg.buffTurns, stamp = stamp });
+            t.buffs.Add(new StatusEffect { stat = k, value = v, turns = turns > 0 ? turns : cfg.buffTurns, stamp = stamp });
             ev.Add(new BattleEvent { type = BattleEventType.Buff, target = t, amount = Mathf.RoundToInt(v * 100), text = k.ToString() });
         }
 

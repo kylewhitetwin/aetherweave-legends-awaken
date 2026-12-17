@@ -49,7 +49,7 @@ namespace Aetherweave.EditorTools
                 if (c == selected) EditorGUI.DrawRect(r, new Color(0.3f, 0.45f, 0.8f, 0.35f));
                 LabUtil.DrawSprite(new Rect(r.x + 2, r.y + 2, 40, 40), c.portrait, Color.white);
                 GUI.Label(new Rect(r.x + 48, r.y + 4, r.width - 50, 18), c.displayName, EditorStyles.boldLabel);
-                GUI.Label(new Rect(r.x + 48, r.y + 22, r.width - 50, 18), c.rarity + "-star" + "  " + c.element + " · " + c.role, EditorStyles.miniLabel);
+                GUI.Label(new Rect(r.x + 48, r.y + 22, r.width - 50, 18), c.rarity + "-star" + "  " + c.element + " · " + ClassInfo.Name(c.Class), EditorStyles.miniLabel);
                 if (Event.current.type == EventType.MouseDown && r.Contains(Event.current.mousePosition)) { Select(c); Event.current.Use(); Repaint(); }
             }
             EditorGUILayout.EndScrollView();
@@ -110,7 +110,7 @@ namespace Aetherweave.EditorTools
             EditorGUILayout.BeginVertical();
             var big = new GUIStyle(EditorStyles.boldLabel); big.fontSize = 20;
             EditorGUILayout.LabelField(selected.displayName, big, GUILayout.Height(28));
-            EditorGUILayout.LabelField(selected.rarity + "-star" + "   " + selected.title + "   ·   " + selected.element + " " + selected.role + "   ·   " + selected.personality);
+            EditorGUILayout.LabelField(selected.rarity + "-star" + "   " + selected.title + "   ·   " + selected.element + " " + ClassInfo.Name(selected.Class) + "   ·   " + selected.personality);
             var st = Game.BaseStats(selected, db.battle, 1, 0, 0);
             EditorGUILayout.LabelField("Level 1:  HP " + st.hp + "   ATK " + st.atk + "   DEF " + st.def + "   SPD " + st.spd + "   Power " + st.Power);
             EditorGUILayout.BeginHorizontal();
@@ -125,7 +125,11 @@ namespace Aetherweave.EditorTools
             bodyScroll = EditorGUILayout.BeginScrollView(bodyScroll);
             switch (tab)
             {
-                case 0: Props("id", "displayName", "title", "rarity", "element", "role", "weapon", "personality", "quote"); break;
+                case 0:
+                    Props("id", "displayName", "title", "rarity", "element", "weapon", "personality", "quote");
+                    if (selected.role != selected.Class) { selected.role = selected.Class; LabUtil.Dirty(selected); }
+                    EditorGUILayout.HelpBox("Class: " + ClassInfo.Name(selected.Class) + " (set by the archetype). " + ClassInfo.Passive(selected.Class) + "\nGive them a matching skill and ultimate on the Skills tab: Guardian Guard/Bulwark, Striker Strike or Blast/Execute or Frenzy, Afflictor Venom or Shock/Plague or Storm, Controller Hinder/Stasis, Support Inspire, Rally or Pounce/Anthem, Healer Heal/Sanctuary, Duelist Riposte/Flourish, Specialist Trick/Gambit.", MessageType.None);
+                    break;
                 case 1: ArtTab(); break;
                 case 2: StatsTab(); break;
                 case 3: SkillsTab(); break;

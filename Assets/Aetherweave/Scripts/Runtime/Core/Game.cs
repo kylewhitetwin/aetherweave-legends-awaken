@@ -36,7 +36,7 @@ namespace Aetherweave
 
         public static SaveData NewSave()
         {
-            var s = new SaveData { gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd"), migrated = 5, fangCrystals = 3 };
+            var s = new SaveData { gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd"), migrated = 6, fangCrystals = 3 };
             foreach (var c in DB.startingHeroes)
             {
                 if (c == null) continue;
@@ -47,22 +47,33 @@ namespace Aetherweave
             return s;
         }
 
-        public static void Reset() { Save = NewSave(); Save.migrated = 5; Commit(); }
+        public static void Reset() { Save = NewSave(); Commit(); }
 
         /// <summary>Upgrades older saves: old gear becomes gold, Awakening Shards become Gold Totems, awakening ranks carry over as ascension ranks.</summary>
         static void Migrate()
         {
-            if (Save.migrated >= 5) return;
-            int gold = 0;
-            foreach (var g in Save.gear) gold += g.rarity * 800;
-            Save.gold += gold;
-            Save.gear.Clear();
-            foreach (var h in Save.heroes) { h.weapon = ""; h.relic = ""; }
-            Save.totem5 += Save.shards * 5;
-            Save.shards = 0;
-            Save.migrated = 5;
+            if (Save.migrated >= 6) return;
+            if (Save.migrated < 5)
+            {
+                int gold = 0;
+                foreach (var g in Save.gear) gold += g.rarity * 800;
+                Save.gold += gold;
+                Save.gear.Clear();
+                foreach (var h in Save.heroes) { h.weapon = ""; h.relic = ""; }
+                Save.totem5 += Save.shards * 5;
+                Save.shards = 0;
+            }
+            // classes: unequip weapons a hero's new class can't wield
+            foreach (var h in Save.heroes)
+            {
+                var c = DB.Character(h.id);
+                var w = Weapons.Data(Weapons.Item(h.weapon));
+                if (c != null && w != null && !w.CanEquip(c)) h.weapon = "";
+            }
+            Save.migrated = 6;
             Commit();
         }
+
 
         public static void Commit()
         {
@@ -115,7 +126,7 @@ namespace Aetherweave
         public static HeroStats BaseStats(CharacterData c, BattleConfig cfg, int level, int awakening, int bond)
         {
             var r = cfg.Rarity(c.rarity);
-            var m = cfg.RoleOf(c.role);
+            var m = cfg.RoleOf(c.Class);
             float k = 1f + (level - 1) * cfg.growthPerLevel + awakening * cfg.awakeningBonus + bond * cfg.bondBonus;
             var mod = c.statModifiers ?? new StatModifiers();
             return new HeroStats

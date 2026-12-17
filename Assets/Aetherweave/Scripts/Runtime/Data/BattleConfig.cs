@@ -58,8 +58,45 @@ namespace Aetherweave
         [Range(0, 1)] public float guardShield = 0.15f;
         [Range(0, 1)] public float healPercent = 0.12f;
         public float healAtkRatio = 0.6f;
-        [Range(0, 1)] public float rallyAtkUp = 0.3f;
+        [Range(0, 1)] public float rallyAtkUp = 0.25f;
         public float rallyEnergy = 10f;
+
+        [Header("Class skills")]
+        public float venomPower = 1.7f;
+        public float shockPower = 1.4f;
+        public float hinderPower = 2.1f;
+        public float ripostePower = 2.0f;
+        [Tooltip("Counterattack power while a Duelist's Riposte stance holds.")]
+        public float counterPower = 0.9f;
+        public float trickPower = 1.6f;
+        [Range(0, 1)] public float inspireAtkUp = 0.25f;
+        [Range(0, 1)] public float inspireSpdUp = 0.15f;
+
+        [Header("Status effects")]
+        [Tooltip("Poison damage each turn, as a share of the poisoner's ATK (reduced by DEF like a hit, never crits).")]
+        public float poisonPower = 0.6f;
+        public int poisonTurns = 3;
+        public int paralyzeTurns = 2;
+        [Tooltip("Chance a paralyzed enemy loses its turn (bosses use the boss chance).")]
+        [Range(0, 1)] public float paralyzeSkip = 0.4f;
+        [Range(0, 1)] public float bossParalyzeSkip = 0.25f;
+        [Tooltip("SPD lost while slowed. Slowing also pushes the target to the back of this round's turn order.")]
+        [Range(0, 0.9f)] public float slowAmount = 0.35f;
+        [Tooltip("Slowed enemies also deal this much less damage.")]
+        [Range(0, 0.9f)] public float slowDamageDown = 0.2f;
+        [Tooltip("Chance a Storm ultimate paralyzes each enemy.")]
+        [Range(0, 1)] public float stormParalyzeChance = 0.6f;
+
+        [Header("Class passives")]
+        [Range(0, 0.6f)] public float guardianDamageTaken = 0.15f;
+        public float strikerDamage = 0.1f;
+        [Range(0, 1)] public float afflictorPoisonChance = 0.2f;
+        public float controllerVsSlowed = 0.3f;
+        public float supportStartEnergy = 15f;
+        public float healerHealing = 0.2f;
+        [Range(0, 1)] public float duelistCrit = 0.12f;
+        public float duelistCritEnergy = 8f;
+        public float specialistPower = 0.05f;
 
         [Header("Ultimate defaults")]
         public float novaPower = 2.6f;
@@ -71,6 +108,15 @@ namespace Aetherweave
         [Range(0, 1)] public float sanctuaryHeal = 0.25f;
         [Range(0, 1)] public float sanctuaryShield = 0.1f;
         [Range(0, 1)] public float bulwarkShield = 0.15f;
+        public float plaguePower = 1.6f;
+        public float stormPower = 1.45f;
+        public float stasisPower = 2.2f;
+        [Range(0, 1)] public float anthemAtkUp = 0.25f;
+        [Range(0, 1)] public float anthemDefUp = 0.25f;
+        public float anthemEnergy = 25f;
+        public float gambitPower = 1f;
+        public int flourishHits = 3;
+        public float flourishPower = 1.35f;
 
         [Header("Hero growth")]
         public List<RarityStats> rarityStats = new List<RarityStats>
@@ -79,14 +125,22 @@ namespace Aetherweave
             new RarityStats { rarity = 4, hp = 1080, atk = 134, def = 70 },
             new RarityStats { rarity = 5, hp = 1300, atk = 162, def = 84 },
         };
-        public List<RoleStats> roleStats = new List<RoleStats>
+        public List<RoleStats> roleStats = DefaultClasses();
+
+        public static List<RoleStats> DefaultClasses()
         {
-            new RoleStats { role = Role.DPS, hp = 0.9f, atk = 1.22f, def = 0.9f, speed = 104 },
-            new RoleStats { role = Role.Tank, hp = 1.4f, atk = 0.75f, def = 1.45f, speed = 92 },
-            new RoleStats { role = Role.Support, hp = 1.05f, atk = 0.92f, def = 1f, speed = 102 },
-            new RoleStats { role = Role.Healer, hp = 1.1f, atk = 0.84f, def = 1f, speed = 98 },
-            new RoleStats { role = Role.Vanguard, hp = 1f, atk = 1.06f, def = 0.95f, speed = 116 },
-        };
+            return new List<RoleStats>
+            {
+                new RoleStats { role = Role.DPS, hp = 0.95f, atk = 1.28f, def = 0.9f, speed = 100 },
+                new RoleStats { role = Role.Tank, hp = 1.45f, atk = 0.74f, def = 1.5f, speed = 92 },
+                new RoleStats { role = Role.Support, hp = 1.05f, atk = 0.92f, def = 1f, speed = 106 },
+                new RoleStats { role = Role.Healer, hp = 1.12f, atk = 0.84f, def = 1.02f, speed = 98 },
+                new RoleStats { role = Role.Vanguard, hp = 0.95f, atk = 1.12f, def = 0.9f, speed = 118 },
+                new RoleStats { role = Role.Afflictor, hp = 0.98f, atk = 1.05f, def = 0.92f, speed = 108 },
+                new RoleStats { role = Role.Controller, hp = 1.02f, atk = 1.08f, def = 0.95f, speed = 112 },
+                new RoleStats { role = Role.Specialist, hp = 1f, atk = 1.06f, def = 0.98f, speed = 108 },
+            };
+        }
         public float growthPerLevel = 0.07f;
         [Tooltip("Stat bonus per ascension rank (+1 to +15).")]
         public float awakeningBonus = 0.015f;
@@ -143,6 +197,7 @@ namespace Aetherweave
         public RoleStats RoleOf(Role r)
         {
             foreach (var s in roleStats) if (s.role == r) return s;
+            foreach (var s in DefaultClasses()) if (s.role == r) return s;
             return new RoleStats { role = r };
         }
 
@@ -175,6 +230,12 @@ namespace Aetherweave
                 case SkillType.Guard: return guardShield;
                 case SkillType.Heal: return healPercent;
                 case SkillType.Rally: return rallyAtkUp;
+                case SkillType.Venom: return venomPower;
+                case SkillType.Shock: return shockPower;
+                case SkillType.Hinder: return hinderPower;
+                case SkillType.Riposte: return ripostePower;
+                case SkillType.Trick: return trickPower;
+                case SkillType.Inspire: return inspireAtkUp;
             }
             return 1f;
         }
@@ -190,6 +251,12 @@ namespace Aetherweave
                 case UltimateType.Eclipse: return eclipsePower;
                 case UltimateType.Sanctuary: return sanctuaryHeal;
                 case UltimateType.Bulwark: return bulwarkShield;
+                case UltimateType.Plague: return plaguePower;
+                case UltimateType.Storm: return stormPower;
+                case UltimateType.Stasis: return stasisPower;
+                case UltimateType.Anthem: return anthemAtkUp;
+                case UltimateType.Gambit: return gambitPower;
+                case UltimateType.Flourish: return flourishPower;
             }
             return 1f;
         }
@@ -210,6 +277,12 @@ namespace Aetherweave
                 case SkillType.Guard: return "Taunts enemies for " + buffTurns + " turns and raises a shield worth " + Pct(p) + " max HP." + cd;
                 case SkillType.Heal: return "Restores " + Pct(p) + " max HP plus " + Pct(healAtkRatio) + " ATK to every ally." + cd;
                 case SkillType.Rally: return "Party ATK +" + Pct(p) + " for " + buffTurns + " turns and +" + rallyEnergy + " energy." + cd;
+                case SkillType.Venom: return "Hits one enemy for " + Pct(p) + " ATK and poisons it for " + poisonTurns + " turns (" + Pct(poisonPower) + " ATK each turn). Hits already-poisoned foes 30% harder." + cd;
+                case SkillType.Shock: return "Hits one enemy for " + Pct(p) + " ATK and paralyzes it for " + paralyzeTurns + " turns (" + Pct(paralyzeSkip) + " chance to lose each turn; bosses " + Pct(bossParalyzeSkip) + ")." + cd;
+                case SkillType.Hinder: return "Hits one enemy for " + Pct(p) + " ATK, slows it by " + Pct(slowAmount) + " SPD (and " + Pct(slowDamageDown) + " damage) for " + buffTurns + " turns and pushes its turn back." + cd;
+                case SkillType.Riposte: return "A fast strike for " + Pct(p) + " ATK, then SPD +20% and a counter stance: the next enemy hit is answered with " + Pct(counterPower) + " ATK." + cd;
+                case SkillType.Trick: return "Adapts to the fight: heals a badly hurt ally, executes a weakened foe, poisons a fresh one, or breaks a poisoned one's DEF. Base power " + Pct(p) + " ATK." + cd;
+                case SkillType.Inspire: return "Party ATK +" + Pct(p) + " and SPD +" + Pct(inspireSpdUp) + " for " + (buffTurns + 1) + " turns, and +10 energy." + cd;
             }
             return "";
         }
@@ -227,6 +300,12 @@ namespace Aetherweave
                 case UltimateType.Eclipse: return "All enemies take " + Pct(p) + " ATK and lose " + Pct(hexDefenseDown) + " DEF." + cost;
                 case UltimateType.Sanctuary: return "Heals every ally for " + Pct(p) + " max HP and shields " + Pct(sanctuaryShield) + "." + cost;
                 case UltimateType.Bulwark: return "Shields every ally for " + Pct(p) + " of this hero's max HP and taunts." + cost;
+                case UltimateType.Plague: return "All enemies take " + Pct(p) + " ATK and are poisoned for " + poisonTurns + " turns." + cost;
+                case UltimateType.Storm: return "All enemies take " + Pct(p) + " ATK, with a " + Pct(stormParalyzeChance) + " chance each to be paralyzed for " + paralyzeTurns + " turns." + cost;
+                case UltimateType.Stasis: return "All enemies take " + Pct(p) + " ATK, lose " + Pct(slowAmount) + " SPD and are pushed to the back of the turn order." + cost;
+                case UltimateType.Anthem: return "Party ATK +" + Pct(p) + " and DEF +" + Pct(anthemDefUp) + " for " + (buffTurns + 1) + " turns, +" + anthemEnergy + " energy for allies, and a 10% heal." + cost;
+                case UltimateType.Gambit: return "Reads the fight: a big party heal and shields when the team is hurt, a poisoning sweep against crowds, or a crushing paralyzing blow against a lone foe." + cost;
+                case UltimateType.Flourish: return flourishHits + " flashing strikes on one enemy for " + Pct(p) + " ATK each. Every strike crits." + cost;
             }
             return "";
         }

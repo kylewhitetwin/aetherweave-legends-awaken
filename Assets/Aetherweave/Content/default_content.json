@@ -6,14 +6,14 @@
    "title": "Sunfeather of the Jade Canopy",
    "rarity": 5,
    "element": "solar",
-   "role": "Vanguard",
+   "role": "Support",
    "weapon": "Obsidian Claws",
    "personality": "Cute",
    "quote": "Temple guardian of the dawn. Brave, cheeky, and always first to leap, tongue out and tail high.",
-   "skillName": "Sunleap Pounce",
-   "skillType": "pounce",
+   "skillName": "Sunleap Roar",
+   "skillType": "inspire",
    "ultName": "Dawnbreak Stampede",
-   "ultType": "nova",
+   "ultType": "anthem",
    "limited": true,
    "voicePitch": 1.4516129032258065,
    "tapLines": [
@@ -31,14 +31,14 @@
    "title": "The Gambler",
    "rarity": 5,
    "element": "ember",
-   "role": "DPS",
+   "role": "Specialist",
    "weapon": "Catalyst · Cards",
    "personality": "Roguish",
    "quote": "Every fight is a wager, and he never bets against himself.",
    "skillName": "Marked Card",
-   "skillType": "hex",
+   "skillType": "trick",
    "ultName": "All-In Inferno",
-   "ultType": "execute",
+   "ultType": "gambit",
    "limited": false,
    "voicePitch": 1.096774193548387,
    "tapLines": [
@@ -83,7 +83,7 @@
    "element": "verdant",
    "role": "Healer",
    "weapon": "Catalyst · Codex",
-   "personality": "Cool",
+   "personality": "Princely",
    "quote": "Has read every book in the Aether Archive. Twice. Annotated.",
    "skillName": "Verdant Annotation",
    "skillType": "heal",
@@ -131,14 +131,14 @@
    "title": "The Charmer",
    "rarity": 5,
    "element": "arcane",
-   "role": "DPS",
+   "role": "Vanguard",
    "weapon": "Sword",
    "personality": "Suave",
    "quote": "A smile, a bow, a blade in the dark. Usually in that order.",
    "skillName": "Velvet Riposte",
-   "skillType": "strike",
+   "skillType": "riposte",
    "ultName": "Moonlit Waltz",
-   "ultType": "eclipse",
+   "ultType": "flourish",
    "limited": false,
    "voicePitch": 0.9032258064516129,
    "tapLines": [
@@ -156,14 +156,14 @@
    "title": "Prince of the Pearl Court",
    "rarity": 5,
    "element": "tide",
-   "role": "Support",
+   "role": "Healer",
    "weapon": "Rapier",
    "personality": "Princely",
    "quote": "Heir to a sunken throne who would rather share his crown than wear it alone.",
    "skillName": "Royal Decree",
-   "skillType": "rally",
+   "skillType": "heal",
    "ultName": "Tide of the Pearl Throne",
-   "ultType": "nova",
+   "ultType": "sanctuary",
    "limited": false,
    "voicePitch": 1.032258064516129,
    "tapLines": [
@@ -181,14 +181,14 @@
    "title": "The Eclipse Blade",
    "rarity": 5,
    "element": "arcane",
-   "role": "DPS",
+   "role": "Afflictor",
    "weapon": "Twin Daggers",
    "personality": "Edgy",
    "quote": "Nobody hears him arrive. Everybody hears him leave.",
    "skillName": "Shade Step",
-   "skillType": "strike",
+   "skillType": "venom",
    "ultName": "Total Eclipse",
-   "ultType": "execute",
+   "ultType": "plague",
    "limited": false,
    "voicePitch": 0.7419354838709677,
    "tapLines": [
@@ -206,14 +206,14 @@
    "title": "The Ashen Duelist",
    "rarity": 4,
    "element": "ember",
-   "role": "DPS",
+   "role": "Vanguard",
    "weapon": "Katana",
-   "personality": "Cool",
+   "personality": "Suave",
    "quote": "Speaks in one-word answers and fights in one-cut duels.",
    "skillName": "Ember Draw",
-   "skillType": "strike",
+   "skillType": "riposte",
    "ultName": "Thousand Ash Petals",
-   "ultType": "frenzy",
+   "ultType": "flourish",
    "limited": false,
    "voicePitch": 0.8387096774193549,
    "tapLines": [
@@ -231,14 +231,14 @@
    "title": "The Mountain's Shield",
    "rarity": 4,
    "element": "verdant",
-   "role": "Tank",
+   "role": "DPS",
    "weapon": "Tower Shield",
    "personality": "Muscular",
    "quote": "A gentle giant who bakes honey bread between sieges.",
-   "skillName": "Stonehide Stance",
-   "skillType": "guard",
-   "ultName": "Mountain's Embrace",
-   "ultType": "bulwark",
+   "skillName": "Stonehide Slam",
+   "skillType": "strike",
+   "ultName": "Mountain's Fall",
+   "ultType": "execute",
    "limited": false,
    "voicePitch": 0.532258064516129,
    "tapLines": [
@@ -258,7 +258,7 @@
    "element": "verdant",
    "role": "Healer",
    "weapon": "Willow Staff",
-   "personality": "Cute",
+   "personality": "Princely",
    "quote": "Talks to flowers. The flowers, apparently, talk back.",
    "skillName": "Glade Song",
    "skillType": "heal",
@@ -281,14 +281,14 @@
    "title": "The Smuggler's Grin",
    "rarity": 4,
    "element": "tide",
-   "role": "DPS",
+   "role": "Specialist",
    "weapon": "Harpoon",
    "personality": "Roguish",
    "quote": "If it floats, he has smuggled it. If it sinks, he knows where.",
    "skillName": "Harpoon Hook",
-   "skillType": "hex",
+   "skillType": "trick",
    "ultName": "Maelstrom Heist",
-   "ultType": "nova",
+   "ultType": "gambit",
    "limited": false,
    "voicePitch": 1.096774193548387,
    "tapLines": [
@@ -313,7 +313,7 @@
    "skillName": "White Rose Vow",
    "skillType": "guard",
    "ultName": "Charge of the Dawn Lance",
-   "ultType": "execute",
+   "ultType": "bulwark",
    "limited": false,
    "voicePitch": 0.7741935483870968,
    "tapLines": [
@@ -331,14 +331,14 @@
    "title": "The Midnight Choir",
    "rarity": 4,
    "element": "arcane",
-   "role": "Support",
+   "role": "Afflictor",
    "weapon": "Bone Violin",
    "personality": "Edgy",
    "quote": "Plays requiems for enemies who have not fallen yet.",
-   "skillName": "Dirge of Weakness",
-   "skillType": "hex",
+   "skillName": "Dirge of Stillness",
+   "skillType": "shock",
    "ultName": "Midnight Requiem",
-   "ultType": "eclipse",
+   "ultType": "storm",
    "limited": false,
    "voicePitch": 0.7419354838709677,
    "tapLines": [
@@ -356,14 +356,14 @@
    "title": "The Astral Navigator",
    "rarity": 4,
    "element": "tide",
-   "role": "Support",
+   "role": "Controller",
    "weapon": "Astrolabe",
    "personality": "Cool",
    "quote": "Charts the stars so the party never gets lost. Mostly.",
    "skillName": "Starchart",
-   "skillType": "rally",
+   "skillType": "hinder",
    "ultName": "Polaris Alignment",
-   "ultType": "sanctuary",
+   "ultType": "stasis",
    "limited": false,
    "voicePitch": 0.8387096774193549,
    "tapLines": [
@@ -381,14 +381,14 @@
    "title": "The Laughing Mercenary",
    "rarity": 4,
    "element": "ember",
-   "role": "Vanguard",
+   "role": "Afflictor",
    "weapon": "Chain Flail",
    "personality": "Edgy",
    "quote": "Paid in coin, loyal in practice, cackling in battle.",
    "skillName": "Chain Rush",
-   "skillType": "pounce",
+   "skillType": "shock",
    "ultName": "Cackling Carnage",
-   "ultType": "frenzy",
+   "ultType": "plague",
    "limited": false,
    "voicePitch": 0.7419354838709677,
    "tapLines": [
@@ -406,14 +406,14 @@
    "title": "Hedge Squire",
    "rarity": 3,
    "element": "verdant",
-   "role": "Vanguard",
+   "role": "Support",
    "weapon": "Short Sword",
    "personality": "Cute",
    "quote": "Squire to nobody yet, and polishing his armor just in case.",
    "skillName": "Brave Hop",
    "skillType": "pounce",
    "ultName": "Clover Charge",
-   "ultType": "execute",
+   "ultType": "anthem",
    "limited": false,
    "voicePitch": 1.4516129032258065,
    "tapLines": [
@@ -431,14 +431,14 @@
    "title": "Lantern Keeper",
    "rarity": 3,
    "element": "solar",
-   "role": "Healer",
+   "role": "Support",
    "weapon": "Paper Lantern",
    "personality": "Cute",
    "quote": "Lights the way home for anyone who wanders too far.",
    "skillName": "Lantern Glow",
-   "skillType": "heal",
+   "skillType": "rally",
    "ultName": "Festival of Lights",
-   "ultType": "sanctuary",
+   "ultType": "anthem",
    "limited": false,
    "voicePitch": 1.4516129032258065,
    "tapLines": [
@@ -506,14 +506,14 @@
    "title": "Desert Scout",
    "rarity": 3,
    "element": "verdant",
-   "role": "DPS",
+   "role": "Controller",
    "weapon": "Recurve Bow",
    "personality": "Cool",
    "quote": "Can track a sparrow across bare stone at dusk.",
    "skillName": "Pinning Shot",
-   "skillType": "hex",
+   "skillType": "hinder",
    "ultName": "Arrow Rain",
-   "ultType": "nova",
+   "ultType": "stasis",
    "limited": false,
    "voicePitch": 0.8387096774193549,
    "tapLines": [
@@ -531,14 +531,14 @@
    "title": "Reef Raider",
    "rarity": 3,
    "element": "tide",
-   "role": "DPS",
+   "role": "Vanguard",
    "weapon": "Cutlass",
-   "personality": "Edgy",
+   "personality": "Suave",
    "quote": "All teeth, all swagger, all the time.",
    "skillName": "Bite Down",
-   "skillType": "strike",
-   "ultName": "Riptide Frenzy",
-   "ultType": "frenzy",
+   "skillType": "riposte",
+   "ultName": "Riptide Flurry",
+   "ultType": "flourish",
    "limited": false,
    "voicePitch": 0.7419354838709677,
    "tapLines": [
@@ -556,14 +556,14 @@
    "title": "Masked Courier",
    "rarity": 3,
    "element": "arcane",
-   "role": "Vanguard",
+   "role": "Specialist",
    "weapon": "Letter Knives",
    "personality": "Roguish",
    "quote": "Delivers any letter, any time. Reads a few of them on the way.",
    "skillName": "Pickpocket",
-   "skillType": "pounce",
+   "skillType": "trick",
    "ultName": "Smoke and Mirrors",
-   "ultType": "eclipse",
+   "ultType": "gambit",
    "limited": false,
    "voicePitch": 1.096774193548387,
    "tapLines": [
@@ -581,14 +581,14 @@
    "title": "Swamp Hexer",
    "rarity": 3,
    "element": "arcane",
-   "role": "Support",
+   "role": "Controller",
    "weapon": "Bog Totem",
    "personality": "Cool",
    "quote": "Brews hexes in a teacup and serves them with a smile.",
    "skillName": "Swamp Hex",
-   "skillType": "hex",
+   "skillType": "hinder",
    "ultName": "Bog Curse",
-   "ultType": "eclipse",
+   "ultType": "stasis",
    "limited": false,
    "voicePitch": 0.8387096774193549,
    "tapLines": [
@@ -6212,7 +6212,7 @@
      "name": "Trial of Stone",
      "kind": "Trial",
      "desc": "Strength. The Jadeheart Golem hardens its shell every few turns; burst it down.",
-     "level": 33,
+     "level": 36,
      "waves": [
       {
        "enemies": [
@@ -6239,7 +6239,7 @@
      "name": "Trial of Wings",
      "kind": "Trial",
      "desc": "Speed. Quetzal strikes twice; keep shields and heals ready.",
-     "level": 38,
+     "level": 43,
      "waves": [
       {
        "enemies": [
@@ -6265,7 +6265,7 @@
      "name": "Trial of the Sun",
      "kind": "Trial",
      "desc": "Heart. Shadow Tezca grows stronger when hurt. Defend, then strike together.",
-     "level": 45,
+     "level": 50,
      "waves": [
       {
        "enemies": [
@@ -7336,7 +7336,7 @@
      ]
     },
     {
-     "level": 53,
+     "level": 52,
      "waves": [
       {
        "enemies": [
@@ -7424,7 +7424,7 @@
      ]
     },
     {
-     "level": 58,
+     "level": 59,
      "waves": [
       {
        "enemies": [
@@ -7468,7 +7468,7 @@
      ]
     },
     {
-     "level": 61,
+     "level": 62,
      "waves": [
       {
        "enemies": [
@@ -7512,7 +7512,7 @@
      ]
     },
     {
-     "level": 64,
+     "level": 58,
      "waves": [
       {
        "enemies": [
@@ -7677,7 +7677,7 @@
      "element": "tide"
     },
     {
-     "level": 14,
+     "level": 12,
      "waves": [
       {
        "enemies": [
@@ -7817,7 +7817,7 @@
      "element": "tide"
     },
     {
-     "level": 21,
+     "level": 18,
      "waves": [
       {
        "enemies": [
@@ -7975,7 +7975,7 @@
      "element": "tide"
     },
     {
-     "level": 29,
+     "level": 25,
      "waves": [
       {
        "enemies": [
@@ -8135,7 +8135,7 @@
      "element": "verdant"
     },
     {
-     "level": 37,
+     "level": 31,
      "waves": [
       {
        "enemies": [
@@ -8282,7 +8282,7 @@
      "element": "verdant"
     },
     {
-     "level": 45,
+     "level": 50,
      "waves": [
       {
        "enemies": [
@@ -8331,7 +8331,7 @@
      "element": "tide"
     },
     {
-     "level": 47,
+     "level": 54,
      "waves": [
       {
        "enemies": [
@@ -8365,7 +8365,7 @@
      "element": "arcane"
     },
     {
-     "level": 49,
+     "level": 58,
      "waves": [
       {
        "enemies": [
@@ -8399,7 +8399,7 @@
      "element": "ember"
     },
     {
-     "level": 52,
+     "level": 62,
      "waves": [
       {
        "enemies": [
@@ -8434,7 +8434,7 @@
      "element": "verdant"
     },
     {
-     "level": 54,
+     "level": 60,
      "waves": [
       {
        "enemies": [
@@ -8471,7 +8471,7 @@
      "element": "tide"
     },
     {
-     "level": 54,
+     "level": 69,
      "waves": [
       {
        "enemies": [
@@ -8530,16 +8530,18 @@
    "atk": 60,
    "mods": [
     {
-     "kind": "SPD",
-     "value": 8.0
+     "kind": "StartEnergy",
+     "value": 20.0
     },
     {
-     "kind": "SkillPower",
+     "kind": "UltPower",
      "value": 0.2
     }
    ],
    "owner": "tezca",
-   "bestFor": "Built for Tezca's relentless openers: speed and skill power keep his claws first and hardest.",
+   "cls": "Support",
+   "any": false,
+   "bestFor": "Best for Tezca: starting energy and ultimate power get his Dawnbreak Stampede anthem out on turn one.",
    "desc": "Tezca's signature obsidian claws.",
    "pool": false,
    "icon": "wpn_sig_tezca"
@@ -8549,19 +8551,25 @@
    "name": "Ember-Gilt Fortune Deck",
    "rarity": 5,
    "type": "Cards",
-   "atk": 64,
+   "atk": 60,
    "mods": [
     {
-     "kind": "CritRate",
-     "value": 0.12
+     "kind": "ATKPct",
+     "value": 0.08
     },
     {
-     "kind": "CritDamage",
-     "value": 0.3
+     "kind": "CritRate",
+     "value": 0.06
+    },
+    {
+     "kind": "Healing",
+     "value": 0.1
     }
    ],
    "owner": "hildergrant",
-   "bestFor": "Best for Hildergrant: crit chance and crit damage turn every card he draws into a jackpot.",
+   "cls": "Specialist",
+   "any": false,
+   "bestFor": "Best for Hildergrant: a little of everything, so every trick he pulls lands harder.",
    "desc": "Hildergrant's signature catalyst · cards.",
    "pool": true,
    "icon": "wpn_sig_hildergrant"
@@ -8583,6 +8591,8 @@
     }
    ],
    "owner": "bartholomew",
+   "cls": "Tank",
+   "any": false,
    "bestFor": "Best for Bartholomew: extra HP and damage reduction let the Briar knight hold the line all fight.",
    "desc": "Bartholomew's signature sword & shield.",
    "pool": true,
@@ -8605,6 +8615,8 @@
     }
    ],
    "owner": "elden",
+   "cls": "Healer",
+   "any": false,
    "bestFor": "Best for Elden: stronger healing and a sturdier frame keep the whole team standing.",
    "desc": "Elden's signature catalyst · codex.",
    "pool": true,
@@ -8618,8 +8630,8 @@
    "atk": 64,
    "mods": [
     {
-     "kind": "CritRate",
-     "value": 0.12
+     "kind": "ATKPct",
+     "value": 0.15
     },
     {
      "kind": "CritDamage",
@@ -8627,7 +8639,9 @@
     }
    ],
    "owner": "durgan",
-   "bestFor": "Best for Durgan: heavy crits make his slow, brutal swings end fights.",
+   "cls": "DPS",
+   "any": false,
+   "bestFor": "Best for Durgan: raw ATK and crit damage turn his cleaves into finishers.",
    "desc": "Durgan's signature claymore.",
    "pool": true,
    "icon": "wpn_sig_durgan"
@@ -8644,12 +8658,14 @@
      "value": 0.12
     },
     {
-     "kind": "CritDamage",
-     "value": 0.3
+     "kind": "SPD",
+     "value": 6.0
     }
    ],
    "owner": "caelum",
-   "bestFor": "Best for Caelum: sharper crits for an arcane duelist who strikes at weak points.",
+   "cls": "Vanguard",
+   "any": false,
+   "bestFor": "Best for Caelum: crit and speed feed a duelist who strikes first and counters hard.",
    "desc": "Caelum's signature sword.",
    "pool": true,
    "icon": "wpn_sig_caelum"
@@ -8662,16 +8678,18 @@
    "atk": 60,
    "mods": [
     {
-     "kind": "StartEnergy",
-     "value": 20.0
+     "kind": "Healing",
+     "value": 0.25
     },
     {
-     "kind": "UltPower",
-     "value": 0.2
+     "kind": "HPPct",
+     "value": 0.12
     }
    ],
    "owner": "aurelian",
-   "bestFor": "Best for Aurelian: starting energy and ultimate power get his tidal ultimate out early and often.",
+   "cls": "Healer",
+   "any": false,
+   "bestFor": "Best for Aurelian: bigger heals and more HP for the Pearl Throne's healer.",
    "desc": "Aurelian's signature rapier.",
    "pool": true,
    "icon": "wpn_sig_aurelian"
@@ -8681,19 +8699,21 @@
    "name": "Duskmane Twinfangs",
    "rarity": 5,
    "type": "Dagger",
-   "atk": 64,
+   "atk": 60,
    "mods": [
     {
-     "kind": "CritRate",
-     "value": 0.12
+     "kind": "StatusChance",
+     "value": 0.15
     },
     {
-     "kind": "CritDamage",
-     "value": 0.3
+     "kind": "SkillPower",
+     "value": 0.2
     }
    ],
    "owner": "vesper",
-   "bestFor": "Best for Vesper: crit rate and crit damage reward his quick double strikes.",
+   "cls": "Afflictor",
+   "any": false,
+   "bestFor": "Best for Vesper: status chance and skill power make his poison spread and bite.",
    "desc": "Vesper's signature twin daggers.",
    "pool": true,
    "icon": "wpn_sig_vesper"
@@ -8710,12 +8730,14 @@
      "value": 0.09
     },
     {
-     "kind": "CritDamage",
-     "value": 0.225
+     "kind": "SPD",
+     "value": 4.0
     }
    ],
    "owner": "kael",
-   "bestFor": "Best for Kael: crits stack up fast on a fiery single-target striker.",
+   "cls": "Vanguard",
+   "any": false,
+   "bestFor": "Best for Kael: crit and speed keep his katana flashing before the enemy moves.",
    "desc": "Kael's signature katana.",
    "pool": true,
    "icon": "wpn_sig_kael"
@@ -8725,19 +8747,21 @@
    "name": "Stoneholt Bulwark",
    "rarity": 4,
    "type": "Shield",
-   "atk": 42,
+   "atk": 46,
    "mods": [
     {
-     "kind": "HPPct",
-     "value": 0.135
+     "kind": "ATKPct",
+     "value": 0.112
     },
     {
-     "kind": "DamageReduction",
-     "value": 0.06
+     "kind": "CritDamage",
+     "value": 0.225
     }
    ],
    "owner": "brannoc",
-   "bestFor": "Best for Brannoc: more HP and less damage taken for the Verdant wall.",
+   "cls": "DPS",
+   "any": false,
+   "bestFor": "Best for Brannoc: raw ATK and crit damage for a wall who now swings back.",
    "desc": "Brannoc's signature tower shield.",
    "pool": true,
    "icon": "wpn_sig_brannoc"
@@ -8759,7 +8783,9 @@
     }
    ],
    "owner": "rowan",
-   "bestFor": "Best for Rowan: bigger heals and extra HP keep his mending steady.",
+   "cls": "Healer",
+   "any": false,
+   "bestFor": "Best for Rowan: bigger heals and more HP keep his mending steady.",
    "desc": "Rowan's signature willow staff.",
    "pool": true,
    "icon": "wpn_sig_rowan"
@@ -8769,19 +8795,25 @@
    "name": "Tidewell Leviathan Harpoon",
    "rarity": 4,
    "type": "Spear",
-   "atk": 46,
+   "atk": 42,
    "mods": [
     {
-     "kind": "CritRate",
-     "value": 0.09
+     "kind": "ATKPct",
+     "value": 0.06
     },
     {
-     "kind": "CritDamage",
-     "value": 0.225
+     "kind": "CritRate",
+     "value": 0.045
+    },
+    {
+     "kind": "Healing",
+     "value": 0.075
     }
    ],
    "owner": "marrek",
-   "bestFor": "Best for Marrek: crits make every harpoon throw land like a breaking wave.",
+   "cls": "Specialist",
+   "any": false,
+   "bestFor": "Best for Marrek: a balanced mix for a hunter whose hook adapts to any fight.",
    "desc": "Marrek's signature harpoon.",
    "pool": true,
    "icon": "wpn_sig_marrek"
@@ -8803,6 +8835,8 @@
     }
    ],
    "owner": "lucien",
+   "cls": "Tank",
+   "any": false,
    "bestFor": "Best for Sir Lucien: HP and damage reduction for a knight who takes the hits.",
    "desc": "Sir's signature dawn lance.",
    "pool": true,
@@ -8816,16 +8850,18 @@
    "atk": 42,
    "mods": [
     {
-     "kind": "StartEnergy",
-     "value": 15.0
+     "kind": "StatusChance",
+     "value": 0.112
     },
     {
-     "kind": "UltPower",
+     "kind": "SkillPower",
      "value": 0.15
     }
    ],
    "owner": "noct",
-   "bestFor": "Best for Noct: energy and ultimate power make his haunting songs come sooner and hit harder.",
+   "cls": "Afflictor",
+   "any": false,
+   "bestFor": "Best for Noct: status chance and skill power make his paralyzing songs last longer.",
    "desc": "Noct's signature bone violin.",
    "pool": true,
    "icon": "wpn_sig_noct"
@@ -8838,16 +8874,18 @@
    "atk": 42,
    "mods": [
     {
-     "kind": "StartEnergy",
-     "value": 15.0
+     "kind": "SPD",
+     "value": 6.0
     },
     {
-     "kind": "UltPower",
-     "value": 0.15
+     "kind": "SkillPower",
+     "value": 0.135
     }
    ],
    "owner": "ishan",
-   "bestFor": "Best for Ishan: starting energy and ultimate power for a support who charts the team's turns.",
+   "cls": "Controller",
+   "any": false,
+   "bestFor": "Best for Ishan: speed and skill power so his slows land before the enemy acts.",
    "desc": "Ishan's signature astrolabe.",
    "pool": true,
    "icon": "wpn_sig_ishan"
@@ -8860,8 +8898,8 @@
    "atk": 42,
    "mods": [
     {
-     "kind": "SPD",
-     "value": 6.0
+     "kind": "StatusChance",
+     "value": 0.112
     },
     {
      "kind": "SkillPower",
@@ -8869,7 +8907,9 @@
     }
    ],
    "owner": "griff",
-   "bestFor": "Best for Griff: speed and skill power keep his flail swinging before the enemy moves.",
+   "cls": "Afflictor",
+   "any": false,
+   "bestFor": "Best for Griff: status chance and skill power for chains that paralyze and poison.",
    "desc": "Griff's signature chain flail.",
    "pool": true,
    "icon": "wpn_sig_griff"
@@ -8882,16 +8922,18 @@
    "atk": 28,
    "mods": [
     {
-     "kind": "SPD",
-     "value": 4.0
+     "kind": "StartEnergy",
+     "value": 11.0
     },
     {
-     "kind": "SkillPower",
+     "kind": "UltPower",
      "value": 0.11
     }
    ],
    "owner": "pip",
-   "bestFor": "Best for Pip: speed and skill power suit a nimble opener.",
+   "cls": "Support",
+   "any": false,
+   "bestFor": "Best for Pip: starting energy and ultimate power for a brave little cheerleader.",
    "desc": "Pip's signature short sword.",
    "pool": true,
    "icon": "wpn_sig_pip"
@@ -8904,16 +8946,18 @@
    "atk": 28,
    "mods": [
     {
-     "kind": "Healing",
-     "value": 0.138
+     "kind": "StartEnergy",
+     "value": 11.0
     },
     {
-     "kind": "HPPct",
-     "value": 0.066
+     "kind": "UltPower",
+     "value": 0.11
     }
    ],
    "owner": "toma",
-   "bestFor": "Best for Toma: stronger healing from a gentle light.",
+   "cls": "Support",
+   "any": false,
+   "bestFor": "Best for Toma: energy and ultimate power so the Festival of Lights comes sooner.",
    "desc": "Toma's signature paper lantern.",
    "pool": true,
    "icon": "wpn_sig_toma"
@@ -8926,8 +8970,8 @@
    "atk": 32,
    "mods": [
     {
-     "kind": "CritRate",
-     "value": 0.066
+     "kind": "ATKPct",
+     "value": 0.083
     },
     {
      "kind": "CritDamage",
@@ -8935,7 +8979,9 @@
     }
    ],
    "owner": "bram",
-   "bestFor": "Best for Bram: crits make his close-range brawling count.",
+   "cls": "DPS",
+   "any": false,
+   "bestFor": "Best for Bram: raw ATK and crit damage make his brawling count.",
    "desc": "Bram's signature gauntlets.",
    "pool": true,
    "icon": "wpn_sig_bram"
@@ -8957,6 +9003,8 @@
     }
    ],
    "owner": "hector",
+   "cls": "Tank",
+   "any": false,
    "bestFor": "Best for Hector: HP and damage reduction for a steady Tide guard.",
    "desc": "Hector's signature halberd.",
    "pool": true,
@@ -8967,19 +9015,21 @@
    "name": "Dustwalker Longbow",
    "rarity": 3,
    "type": "Bow",
-   "atk": 32,
+   "atk": 28,
    "mods": [
     {
-     "kind": "CritRate",
-     "value": 0.066
+     "kind": "SPD",
+     "value": 4.0
     },
     {
-     "kind": "CritDamage",
-     "value": 0.165
+     "kind": "SkillPower",
+     "value": 0.099
     }
    ],
    "owner": "reyn",
-   "bestFor": "Best for Reyn: crits from range for a patient Verdant archer.",
+   "cls": "Controller",
+   "any": false,
+   "bestFor": "Best for Reyn: speed and skill power so his pinning shots slow foes first.",
    "desc": "Reyn's signature recurve bow.",
    "pool": true,
    "icon": "wpn_sig_reyn"
@@ -8996,12 +9046,14 @@
      "value": 0.066
     },
     {
-     "kind": "CritDamage",
-     "value": 0.165
+     "kind": "SPD",
+     "value": 3.0
     }
    ],
    "owner": "finn",
-   "bestFor": "Best for Finn: crits make his swashbuckling strikes bite.",
+   "cls": "Vanguard",
+   "any": false,
+   "bestFor": "Best for Finn: crit and speed for a swashbuckler who counters every bite.",
    "desc": "Finn's signature cutlass.",
    "pool": true,
    "icon": "wpn_sig_finn"
@@ -9014,16 +9066,22 @@
    "atk": 28,
    "mods": [
     {
-     "kind": "SPD",
-     "value": 4.0
+     "kind": "ATKPct",
+     "value": 0.044
     },
     {
-     "kind": "SkillPower",
-     "value": 0.11
+     "kind": "CritRate",
+     "value": 0.033
+    },
+    {
+     "kind": "Healing",
+     "value": 0.055
     }
    ],
    "owner": "jasper",
-   "bestFor": "Best for Jasper: speed and skill power for a sharp-witted opener.",
+   "cls": "Specialist",
+   "any": false,
+   "bestFor": "Best for Jasper: a balanced mix for a pickpocket who can do a bit of everything.",
    "desc": "Jasper's signature letter knives.",
    "pool": true,
    "icon": "wpn_sig_jasper"
@@ -9036,41 +9094,21 @@
    "atk": 28,
    "mods": [
     {
-     "kind": "StartEnergy",
-     "value": 11.0
+     "kind": "SPD",
+     "value": 4.0
     },
     {
-     "kind": "UltPower",
-     "value": 0.11
+     "kind": "SkillPower",
+     "value": 0.099
     }
    ],
    "owner": "ozric",
-   "bestFor": "Best for Ozric: energy and ultimate power for a swamp mystic's spells.",
+   "cls": "Controller",
+   "any": false,
+   "bestFor": "Best for Ozric: speed and skill power so his bog slows foes before they move.",
    "desc": "Ozric's signature bog totem.",
    "pool": true,
    "icon": "wpn_sig_ozric"
-  },
-  {
-   "id": "g_wolfsteel",
-   "name": "Wolfsteel Saber",
-   "rarity": 4,
-   "type": "Blade",
-   "atk": 42,
-   "mods": [
-    {
-     "kind": "ATKPct",
-     "value": 0.1
-    },
-    {
-     "kind": "CritRate",
-     "value": 0.06
-    }
-   ],
-   "owner": "",
-   "bestFor": "Good for any damage dealer: a little ATK and crit.",
-   "desc": "A 4-star weapon any hero can wield.",
-   "pool": true,
-   "icon": "wpn_g_wolfsteel"
   },
   {
    "id": "g_oakheart",
@@ -9089,32 +9127,120 @@
     }
    ],
    "owner": "",
-   "bestFor": "Good for tanks and frontliners who need to last.",
-   "desc": "A 4-star weapon any hero can wield.",
+   "cls": "Tank",
+   "any": false,
+   "bestFor": "Guardian weapon: more HP and DEF to hold the line.",
+   "desc": "A 4-star weapon for the Tank class.",
    "pool": true,
    "icon": "wpn_g_oakheart"
   },
   {
-   "id": "g_moonwell",
-   "name": "Moonwell Staff",
-   "rarity": 4,
-   "type": "Staff",
-   "atk": 42,
+   "id": "g_hidebuckler",
+   "name": "Hide Buckler",
+   "rarity": 3,
+   "type": "Shield",
+   "atk": 28,
    "mods": [
     {
-     "kind": "Healing",
-     "value": 0.18
-    },
-    {
-     "kind": "StartEnergy",
-     "value": 10
+     "kind": "HPPct",
+     "value": 0.1
     }
    ],
    "owner": "",
-   "bestFor": "Good for healers: stronger heals and a faster start.",
-   "desc": "A 4-star weapon any hero can wield.",
+   "cls": "Tank",
+   "any": false,
+   "bestFor": "Guardian weapon: extra HP.",
+   "desc": "A 3-star weapon for the Tank class.",
    "pool": true,
-   "icon": "wpn_g_moonwell"
+   "icon": "wpn_g_hidebuckler"
+  },
+  {
+   "id": "g_runehammer",
+   "name": "Runebound Maul",
+   "rarity": 4,
+   "type": "Hammer",
+   "atk": 42,
+   "mods": [
+    {
+     "kind": "ATKPct",
+     "value": 0.12
+    },
+    {
+     "kind": "CritDamage",
+     "value": 0.15
+    }
+   ],
+   "owner": "",
+   "cls": "DPS",
+   "any": false,
+   "bestFor": "Striker weapon: heavier hits.",
+   "desc": "A 4-star weapon for the DPS class.",
+   "pool": true,
+   "icon": "wpn_g_runehammer"
+  },
+  {
+   "id": "g_ironfang",
+   "name": "Ironfang Greatblade",
+   "rarity": 3,
+   "type": "Greatsword",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "ATKPct",
+     "value": 0.08
+    }
+   ],
+   "owner": "",
+   "cls": "DPS",
+   "any": false,
+   "bestFor": "Striker weapon: a plain heavy blade.",
+   "desc": "A 3-star weapon for the DPS class.",
+   "pool": true,
+   "icon": "wpn_g_ironfang"
+  },
+  {
+   "id": "g_nightshade",
+   "name": "Nightshade Fangs",
+   "rarity": 4,
+   "type": "Dagger",
+   "atk": 42,
+   "mods": [
+    {
+     "kind": "StatusChance",
+     "value": 0.12
+    },
+    {
+     "kind": "SkillPower",
+     "value": 0.1
+    }
+   ],
+   "owner": "",
+   "cls": "Afflictor",
+   "any": false,
+   "bestFor": "Afflictor weapon: more poison and longer paralysis.",
+   "desc": "A 4-star weapon for the Afflictor class.",
+   "pool": true,
+   "icon": "wpn_g_nightshade"
+  },
+  {
+   "id": "g_flintknives",
+   "name": "Flint Knives",
+   "rarity": 3,
+   "type": "Dagger",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "StatusChance",
+     "value": 0.08
+    }
+   ],
+   "owner": "",
+   "cls": "Afflictor",
+   "any": false,
+   "bestFor": "Afflictor weapon: a little more poison.",
+   "desc": "A 3-star weapon for the Afflictor class.",
+   "pool": true,
+   "icon": "wpn_g_flintknives"
   },
   {
    "id": "g_galebow",
@@ -9128,37 +9254,37 @@
      "value": 6
     },
     {
-     "kind": "ATKPct",
-     "value": 0.08
+     "kind": "SkillPower",
+     "value": 0.1
     }
    ],
    "owner": "",
-   "bestFor": "Good for anyone who wants to act sooner.",
-   "desc": "A 4-star weapon any hero can wield.",
+   "cls": "Controller",
+   "any": false,
+   "bestFor": "Controller weapon: act first and slow harder.",
+   "desc": "A 4-star weapon for the Controller class.",
    "pool": true,
    "icon": "wpn_g_galebow"
   },
   {
-   "id": "g_runehammer",
-   "name": "Runebound Maul",
-   "rarity": 4,
-   "type": "Hammer",
-   "atk": 42,
+   "id": "g_slingbow",
+   "name": "Hunter's Shortbow",
+   "rarity": 3,
+   "type": "Bow",
+   "atk": 28,
    "mods": [
     {
-     "kind": "SkillPower",
-     "value": 0.15
-    },
-    {
-     "kind": "ATKPct",
-     "value": 0.06
+     "kind": "SPD",
+     "value": 4
     }
    ],
    "owner": "",
-   "bestFor": "Good for heroes who lean on their skill.",
-   "desc": "A 4-star weapon any hero can wield.",
+   "cls": "Controller",
+   "any": false,
+   "bestFor": "Controller weapon: a little speed.",
+   "desc": "A 3-star weapon for the Controller class.",
    "pool": true,
-   "icon": "wpn_g_runehammer"
+   "icon": "wpn_g_slingbow"
   },
   {
    "id": "g_cinderfan",
@@ -9177,100 +9303,12 @@
     }
    ],
    "owner": "",
-   "bestFor": "Good for heroes built around their ultimate.",
-   "desc": "A 4-star weapon any hero can wield.",
+   "cls": "Support",
+   "any": false,
+   "bestFor": "Support weapon: faster, stronger anthems.",
+   "desc": "A 4-star weapon for the Support class.",
    "pool": true,
    "icon": "wpn_g_cinderfan"
-  },
-  {
-   "id": "g_ironfang",
-   "name": "Ironfang Shortsword",
-   "rarity": 3,
-   "type": "Blade",
-   "atk": 28,
-   "mods": [
-    {
-     "kind": "ATKPct",
-     "value": 0.08
-    }
-   ],
-   "owner": "",
-   "bestFor": "A plain, sharp blade for anyone.",
-   "desc": "A 3-star weapon any hero can wield.",
-   "pool": true,
-   "icon": "wpn_g_ironfang"
-  },
-  {
-   "id": "g_hidebuckler",
-   "name": "Hide Buckler",
-   "rarity": 3,
-   "type": "Shield",
-   "atk": 28,
-   "mods": [
-    {
-     "kind": "HPPct",
-     "value": 0.1
-    }
-   ],
-   "owner": "",
-   "bestFor": "Extra HP for any hero.",
-   "desc": "A 3-star weapon any hero can wield.",
-   "pool": true,
-   "icon": "wpn_g_hidebuckler"
-  },
-  {
-   "id": "g_ashspear",
-   "name": "Ash Spear",
-   "rarity": 3,
-   "type": "Spear",
-   "atk": 28,
-   "mods": [
-    {
-     "kind": "CritRate",
-     "value": 0.06
-    }
-   ],
-   "owner": "",
-   "bestFor": "A little crit for any attacker.",
-   "desc": "A 3-star weapon any hero can wield.",
-   "pool": true,
-   "icon": "wpn_g_ashspear"
-  },
-  {
-   "id": "g_reedstaff",
-   "name": "Reed Staff",
-   "rarity": 3,
-   "type": "Staff",
-   "atk": 28,
-   "mods": [
-    {
-     "kind": "Healing",
-     "value": 0.12
-    }
-   ],
-   "owner": "",
-   "bestFor": "A small boost for healers.",
-   "desc": "A 3-star weapon any hero can wield.",
-   "pool": true,
-   "icon": "wpn_g_reedstaff"
-  },
-  {
-   "id": "g_flintknives",
-   "name": "Flint Knives",
-   "rarity": 3,
-   "type": "Dagger",
-   "atk": 28,
-   "mods": [
-    {
-     "kind": "SPD",
-     "value": 4
-    }
-   ],
-   "owner": "",
-   "bestFor": "A little speed for any hero.",
-   "desc": "A 3-star weapon any hero can wield.",
-   "pool": true,
-   "icon": "wpn_g_flintknives"
   },
   {
    "id": "g_bonecharm",
@@ -9285,50 +9323,152 @@
     }
    ],
    "owner": "",
-   "bestFor": "A small energy head start for supports.",
-   "desc": "A 3-star weapon any hero can wield.",
+   "cls": "Support",
+   "any": false,
+   "bestFor": "Support weapon: an energy head start.",
+   "desc": "A 3-star weapon for the Support class.",
    "pool": true,
    "icon": "wpn_g_bonecharm"
   },
   {
-   "id": "g_hatchet",
-   "name": "Woodsman's Hatchet",
-   "rarity": 3,
-   "type": "Axe",
-   "atk": 28,
+   "id": "g_moonwell",
+   "name": "Moonwell Staff",
+   "rarity": 4,
+   "type": "Staff",
+   "atk": 42,
    "mods": [
     {
-     "kind": "DEFPct",
-     "value": 0.1
+     "kind": "Healing",
+     "value": 0.18
+    },
+    {
+     "kind": "HPPct",
+     "value": 0.08
     }
    ],
    "owner": "",
-   "bestFor": "Sturdier defence for any hero.",
-   "desc": "A 3-star weapon any hero can wield.",
+   "cls": "Healer",
+   "any": false,
+   "bestFor": "Healer weapon: stronger heals.",
+   "desc": "A 4-star weapon for the Healer class.",
    "pool": true,
-   "icon": "wpn_g_hatchet"
+   "icon": "wpn_g_moonwell"
   },
   {
-   "id": "g_slingbow",
-   "name": "Hunter's Shortbow",
+   "id": "g_reedstaff",
+   "name": "Reed Staff",
    "rarity": 3,
-   "type": "Bow",
+   "type": "Staff",
    "atk": 28,
+   "mods": [
+    {
+     "kind": "Healing",
+     "value": 0.12
+    }
+   ],
+   "owner": "",
+   "cls": "Healer",
+   "any": false,
+   "bestFor": "Healer weapon: a small boost to heals.",
+   "desc": "A 3-star weapon for the Healer class.",
+   "pool": true,
+   "icon": "wpn_g_reedstaff"
+  },
+  {
+   "id": "g_wolfsteel",
+   "name": "Wolfsteel Saber",
+   "rarity": 4,
+   "type": "Blade",
+   "atk": 42,
+   "mods": [
+    {
+     "kind": "CritRate",
+     "value": 0.08
+    },
+    {
+     "kind": "SPD",
+     "value": 4
+    }
+   ],
+   "owner": "",
+   "cls": "Vanguard",
+   "any": false,
+   "bestFor": "Duelist weapon: sharper crits and quicker feet.",
+   "desc": "A 4-star weapon for the Vanguard class.",
+   "pool": true,
+   "icon": "wpn_g_wolfsteel"
+  },
+  {
+   "id": "g_ashspear",
+   "name": "Ash Rapier",
+   "rarity": 3,
+   "type": "Blade",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "CritRate",
+     "value": 0.06
+    }
+   ],
+   "owner": "",
+   "cls": "Vanguard",
+   "any": false,
+   "bestFor": "Duelist weapon: a little crit.",
+   "desc": "A 3-star weapon for the Vanguard class.",
+   "pool": true,
+   "icon": "wpn_g_ashspear"
+  },
+  {
+   "id": "g_trickster",
+   "name": "Trickster's Deck",
+   "rarity": 4,
+   "type": "Cards",
+   "atk": 42,
    "mods": [
     {
      "kind": "ATKPct",
      "value": 0.06
     },
     {
-     "kind": "SPD",
-     "value": 2
+     "kind": "CritRate",
+     "value": 0.05
+    },
+    {
+     "kind": "Healing",
+     "value": 0.08
     }
    ],
    "owner": "",
-   "bestFor": "A balanced bow for anyone.",
-   "desc": "A 3-star weapon any hero can wield.",
+   "cls": "Specialist",
+   "any": false,
+   "bestFor": "Specialist weapon: a bit of everything. Specialists can also use any class weapon.",
+   "desc": "A 4-star weapon for the Specialist class.",
    "pool": true,
-   "icon": "wpn_g_slingbow"
+   "icon": "wpn_g_trickster"
+  },
+  {
+   "id": "g_hatchet",
+   "name": "Tinker's Hatchet",
+   "rarity": 3,
+   "type": "Axe",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "ATKPct",
+     "value": 0.05
+    },
+    {
+     "kind": "HPPct",
+     "value": 0.05
+    }
+   ],
+   "owner": "",
+   "cls": "Specialist",
+   "any": false,
+   "bestFor": "Specialist weapon: balanced. Specialists can also use any class weapon.",
+   "desc": "A 3-star weapon for the Specialist class.",
+   "pool": true,
+   "icon": "wpn_g_hatchet"
   }
  ],
  "weaponBanner": {
@@ -9392,7 +9532,7 @@
     "enemies": 4
    },
    {
-    "level": 46,
+    "level": 47,
     "tierMin": 3,
     "tierMax": 6,
     "waves": 2,
@@ -9400,28 +9540,28 @@
     "boss": "boss_elden"
    },
    {
-    "level": 52,
+    "level": 54,
     "tierMin": 4,
     "tierMax": 7,
     "waves": 2,
     "enemies": 4
    },
    {
-    "level": 58,
+    "level": 61,
     "tierMin": 5,
     "tierMax": 7,
     "waves": 3,
     "enemies": 3
    },
    {
-    "level": 63,
+    "level": 66,
     "tierMin": 5,
     "tierMax": 8,
     "waves": 3,
     "enemies": 4
    },
    {
-    "level": 64,
+    "level": 68,
     "tierMin": 6,
     "tierMax": 8,
     "waves": 3,
@@ -9429,7 +9569,7 @@
     "boss": "boss_durgan"
    },
    {
-    "level": 74,
+    "level": 78,
     "tierMin": 7,
     "tierMax": 8,
     "waves": 3,

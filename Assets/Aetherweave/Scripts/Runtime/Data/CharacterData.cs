@@ -14,6 +14,8 @@ namespace Aetherweave
         public Role role;
         public string weapon = "Sword";
         public Personality personality;
+        /// <summary>The hero's class, set by their archetype.</summary>
+        public Role Class { get { return ClassInfo.Of(personality); } }
         [TextArea(2, 4)] public string quote;
 
         [Header("Art")]
