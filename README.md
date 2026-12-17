@@ -9,7 +9,7 @@ A turn-based fantasy gacha RPG prototype with anthropomorphic heroes: summon her
    **Updating an existing project:** after pulling a new version, Unity offers a **content update**. It rebuilds monsters, stages, stage and event cutscenes, the shop and events, and keeps your heroes, hero stories, banners and battle rules. You can run it later from **Aetherweave > Setup > Apply Content Update**.
 3. Open `Assets/Aetherweave/Scenes/Main.unity` and press **Play**. (Play in any scene also works: the game boots itself.)
 
-Set the Game view to 16:9 (1920x1080 works best). Progress is saved to PlayerPrefs. **Reset progress** is on the home screen.
+Set the Game view to 16:9 (1920x1080 works best). Progress is saved to PlayerPrefs. **Reset progress** is in Account > Settings.
 
 ## What's in the game
 

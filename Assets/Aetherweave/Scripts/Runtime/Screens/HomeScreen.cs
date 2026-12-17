@@ -123,8 +123,6 @@ namespace Aetherweave
                 GameRoot.I.RefreshScreen();
             });
             daily.interactable = canDaily;
-            var reset = UI.Button(col, "Reset progress", () => GameRoot.I.Confirm("Reset progress?", "This erases heroes, gems and campaign progress on this device.", "Reset", () => { Game.Reset(); GameRoot.I.Navigate(ScreenId.Home); }, "Keep playing"), BtnStyle.Dark, 18);
-            UI.Size(reset, -1, 44);
         }
 
         Button MenuButton(Transform parent, string title, string sub, Element icon, Action onClick)
