@@ -91,8 +91,10 @@ namespace Aetherweave
                 var c = Game.DB.Character(st.team[i]);
                 if (c == null) continue;
                 var box = UI.Node("Hero", tr); UI.Size(box, 180, 230); UI.VLayout(box, 6);
-                var card = Widgets.HeroCard(box, c, null);
-                UI.Size(card.GetComponent<RectTransform>(), 170, 190);
+                // HeroCard returns null when the card isn't tappable, so take the card from the box
+                Widgets.HeroCard(box, c, null);
+                var card = (RectTransform)box.GetChild(box.childCount - 1);
+                UI.Size(card, 170, 190);
                 if (st.hp[i] <= 0) { var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.35f; }
                 var bh = UI.Node("Bar", box); UI.Size(bh, 170, 12);
                 var bar = Widgets.Bar(bh, st.hp[i], st.hp[i] > 0.5f ? UI.Green : st.hp[i] > 0 ? UI.Gold : UI.Red, 12);
@@ -108,16 +110,35 @@ namespace Aetherweave
             foreach (var kv in counts) parts.Add(DungeonSys.Describe((Blessing)kv.Key).Split('|')[0] + (kv.Value > 1 ? " ×" + kv.Value : ""));
             var bt = UI.Text(body, parts.Count > 0 ? string.Join("  ·  ", parts.ToArray()) : "None yet.", 23, UI.Ink); UI.Size(bt, -1, 40);
 
-            var row = Widgets.Row(body, 76, 16);
             if (st.finished)
             {
+                // the result: today's relic as a card (or why there isn't one)
                 var r = Relics.Item(st.relicUid);
-                var rt = UI.Text(body, r != null ? "Today's relic:  " + HeroDetailScreen.RelicLine(r) : "No relic today: no floors were cleared.", 24, UI.Ink); UI.Size(rt, -1, 70);
+                var rc = UI.Panel(body, new Color32(26, 16, 40, 240));
+                UI.Size(rc, -1, 140);
+                if (r != null)
+                {
+                    UI.Outline(rc, UI.RarityColor(r.rarity), 3);
+                    var glow = UI.Image(rc.transform, UI.RarityColor(r.rarity) * new Color(1, 1, 1, 0.3f), UI.Soft, "Glow");
+                    UI.Place(glow.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(80, 0), new Vector2(200, 200));
+                    var ic = UI.Image(rc.transform, UI.RarityColor(r.rarity), Relics.Icon(r), "Relic"); ic.preserveAspect = true;
+                    UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(80, 0), new Vector2(110, 110));
+                    var rt = UI.Text(rc.transform, "<size=20><color=#bdb0c9>Today's relic</color></size>\n" + HeroDetailScreen.RelicLine(r), 26, UI.Ink, TextAnchor.MiddleLeft);
+                    UI.Fill(rt.rectTransform, 160, 8, 16, 8);
+                    UI.Hold(rc, () => GameRoot.I.Info(r.name, Relics.Icon(r), UI.RarityColor(r.rarity), HeroDetailScreen.RelicLine(r) + "\n\nEquip it from the Relic dropdown on any hero's Stats tab."));
+                }
+                else
+                {
+                    var rt = UI.Text(rc.transform, "<b>No relic today</b>\n<size=22><color=#bdb0c9>A relic needs at least one cleared floor. Level up your team or try a Healer or Guardian, then come back tomorrow.</color></size>", 26, UI.Ink, TextAnchor.MiddleLeft);
+                    UI.Fill(rt.rectTransform, 24, 8, 16, 8);
+                }
                 var nt = UI.Text(body, "The dungeon reshapes itself at midnight.", 22, UI.Mute); UI.Size(nt, -1, 34);
-                if (r != null) UI.Size(UI.Button(row, "Equip a relic", () => { AccountScreen.StartTab = 1; GameRoot.I.Navigate(ScreenId.Account); }, BtnStyle.Dark, 24), 280, 66);
+                var frow = Widgets.Row(body, 76, 16);
+                if (r != null) UI.Size(UI.Button(frow, "Equip it on a hero", () => GameRoot.I.Navigate(ScreenId.Heroes), BtnStyle.Dark, 24), 300, 66);
                 return;
             }
             var odds = UI.Text(body, "If the run ended now: " + (st.cleared == 0 ? "no relic" : OddsShort(d, st.cleared) + " relic") + ".", 22, UI.Mute); UI.Size(odds, -1, 34);
+            var row = Widgets.Row(body, 76, 16);
             if (st.offer.Count > 0)
                 UI.Size(UI.Button(row, "Choose a blessing", () => ShowBlessings(false), BtnStyle.Gold, 28), 360, 70);
             else
