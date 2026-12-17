@@ -509,7 +509,8 @@ namespace Aetherweave
             flashImg = UI.Image(play, new Color(1, 0.2f, 0.2f, 0), UI.White, "Flash");
             UI.Fill(flashImg.rectTransform);
             flashImg.raycastTarget = false;
-            readyText = UI.Text(play, UI.ByDevice("Drag " + (e.featuredHero != null ? e.featuredHero.ShortName : "the catcher") + " left and right. Drag anywhere in the field.", "Drag with the mouse, or use the arrow keys or A and D.") + "\nCatch golden feathers (+1) and rainbow feathers (+3).\nDodge the thorn seeds (−3).", 28, UI.Ink, TextAnchor.MiddleCenter, true);
+            // touch-first instructions on every device (the arrow keys still work on PC, unlisted)
+            readyText = UI.Text(play, "Slide your finger left and right to move " + (e.featuredHero != null ? e.featuredHero.ShortName : "the catcher") + ".\nTouch anywhere in the field, no need to cover the icon.\nCatch golden feathers (+1) and rainbow feathers (+3).\nDodge the thorn seeds (−3).", 28, UI.Ink, TextAnchor.MiddleCenter, true);
             readyText.raycastTarget = false;
             UI.Shadow(readyText, 3);
             UI.Place(readyText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 40), new Vector2(1000, 200));
