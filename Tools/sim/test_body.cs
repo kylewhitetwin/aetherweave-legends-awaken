@@ -131,4 +131,12 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   var legacy=Game.NewSave(); legacy.tutorialVersion=0; SetSave.Invoke(null,new object[]{legacy}); After.Invoke(null,null);
   Check(Game.Save.allUnlocked && Unlocks.Has(Feature.Depths) && !Tutorial.Active && !Tutorial.BeginnerAvailable && Unlocks.Unseen().Count==0,"an older save keeps every feature open and skips the tutorial");
   SetSave.Invoke(null,new object[]{keep}); }
+// Interact hearts: 15 a day shared by all heroes, at most 5 from any one hero
+{ var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true);
+  var hs=Game.NewSave(); SetSave.Invoke(null,new object[]{hs}); bool up;
+  int ha=0; for(int i=0;i<8;i++) if(Game.Pet("pip",out up)) ha++;
+  Check(ha==db.interactTapsPerDay && ha==5 && Game.PetsLeft("pip")==0 && Game.HeartsLeftToday()==10,"one hero gives at most 5 hearts a day ("+ha+"), and they come out of the shared 15");
+  int hb=0; foreach(var id in new[]{"bram","hector","rowan","reyn"}) for(int i=0;i<5;i++) if(Game.Pet(id,out up)) hb++;
+  Check(hb==10 && Game.HeartsLeftToday()==0 && Game.PetsLeft("reyn")==0 && Game.PetsLeftAll()==0,"the shared pool stops at 15 hearts a day across all heroes ("+(ha+hb)+")");
+  SetSave.Invoke(null,new object[]{keep}); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

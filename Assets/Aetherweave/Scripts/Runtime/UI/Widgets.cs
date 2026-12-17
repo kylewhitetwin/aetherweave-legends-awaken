@@ -141,6 +141,27 @@ namespace Aetherweave
         }
 
         /// <summary>Team / Presets / Interact tabs shown at the top of the team screens.</summary>
+        /// <summary>Today's shared hearts: a heart, a bar and "N / 15 left". Returns the panel so callers can size it.</summary>
+        public static RectTransform HeartPool(Transform parent, float height = 64)
+        {
+            int total = Mathf.Max(1, Game.DB.interactDailyTotal), left = Game.HeartsLeftToday();
+            var panel = UI.Panel(parent, new Color(0.18f, 0.05f, 0.1f, 0.85f));
+            UI.Size(panel, -1, height);
+            UI.Outline(panel, new Color(1f, 0.55f, 0.75f, 0.5f), 1.5f);
+            var hi = UI.Image(panel.transform, left > 0 ? UI.Pink : new Color(1, 1, 1, 0.3f), UI.Heart, "Heart");
+            UI.Place(hi.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(16, 0), new Vector2(height * 0.62f, height * 0.62f));
+            var label = UI.Text(panel.transform, "Today's hearts", 22, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            UI.Place(label.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(height * 0.62f + 28, 0), new Vector2(190, height));
+            var barHolder = UI.Node("Bar", panel.transform);
+            barHolder.anchorMin = new Vector2(0, 0.5f); barHolder.anchorMax = new Vector2(1, 0.5f); barHolder.pivot = new Vector2(0, 0.5f);
+            barHolder.offsetMin = new Vector2(height * 0.62f + 226, -8); barHolder.offsetMax = new Vector2(-220, 8);
+            var fill = Bar(barHolder, left / (float)total, UI.Pink, 16);
+            UI.Fill(fill.transform.parent.GetComponent<RectTransform>());
+            var count = UI.Text(panel.transform, left > 0 ? "<b>" + left + "</b> / " + total + " left" : "All " + total + " given today", 22, left > 0 ? UI.Ink : UI.Mute, TextAnchor.MiddleRight, false);
+            UI.Place(count.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-16, 0), new Vector2(200, height));
+            return panel.rectTransform;
+        }
+
         /// <summary>
         /// The Heroes area's tabs: the hero list, Build Team (team and presets) and Interact (the lodge).
         /// active: 0 Heroes, 1 Build Team, 2 Interact. The current tab looks pressed and does nothing when tapped.

@@ -461,7 +461,7 @@ namespace Aetherweave
             }
             if (h != null)
             {
-                var visit = UI.Button(p, "Visit " + c.ShortName + " at the lodge  (" + Game.PetsLeft(c.id) + " hearts today)", () => GameRoot.I.Navigate(ScreenId.InteractRoom, c), BtnStyle.Dark, 22);
+                var visit = UI.Button(p, "Visit " + c.ShortName + " at the lodge  (" + Game.PetsLeft(c.id) + " hearts left today)", () => GameRoot.I.Navigate(ScreenId.InteractRoom, c), BtnStyle.Dark, 22);
                 UI.Size(visit, -1, 58);
             }
         }

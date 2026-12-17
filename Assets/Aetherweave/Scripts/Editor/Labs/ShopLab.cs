@@ -135,7 +135,7 @@ namespace Aetherweave.EditorTools
             LabUtil.Header("Interact room");
             var dso = new SerializedObject(db);
             dso.Update();
-            foreach (var n in new[] { "interactBackground", "interactTapsPerDay", "interactBondPerTap" }) EditorGUILayout.PropertyField(dso.FindProperty(n), true);
+            foreach (var n in new[] { "interactBackground", "interactTapsPerDay", "interactDailyTotal", "interactBondPerTap" }) EditorGUILayout.PropertyField(dso.FindProperty(n), true);
             if (dso.ApplyModifiedProperties()) LabUtil.Dirty(db);
             EditorGUILayout.EndScrollView();
         }

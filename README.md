@@ -80,7 +80,7 @@ Set the Game view to 16:9 (1920x1080 works best), or a wide phone size such as 2
 - **Music:** each event and tower has its own theme.
 - **5-Star Selector:** free once in the Shop's Daily Deals. Pick any 5-star from the standard banner; one you already own gets duplicate Totems instead.
 - **Shop (Wild Bazaar):** Daily Deals (a free treat each day), **Summoning** (tickets, and up to 3 Fang Crystals a day), the **Totem Hall** (Bronze, Silver and Gold Totems, and every recruited hero's own Totems for gems, 10 per hero a day), **Supplies** (Wild Tonic for EXP, Honey Treat for bond, stamina drinks), and gold and gem **Exchange**. Weapons are no longer sold or dropped by missions. Hildergrant runs the stall.
-- **Interact** (a tab inside Team): pick any hero you own and visit them in a cosy lodge. Tap them for up to 15 hearts a day each (bond), give Honey Treats, read their stories or make them your home companion, and step through your heroes with the arrows.
+- **Interact** (a tab inside Heroes): pick any hero you own and visit them in a cosy lodge. You have **15 hearts a day shared by all heroes**, and each hero can take up to 5; a bar under the tabs shows how many are left. Tap a hero for a heart (bond), give Honey Treats, read their stories or make them your home companion, and step through your heroes with the arrows.
 - **Story player:** title card, backgrounds, speaker art, name plate, typewriter text with per-hero voice blips, choices with replies and branches, Skip and Close. Space or Enter advances; Esc closes.
 - **Audio:** home, battle and story music loops plus 26 sound effects, with music and effects volume under the sound button.
 

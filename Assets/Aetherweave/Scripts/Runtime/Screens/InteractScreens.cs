@@ -15,8 +15,9 @@ namespace Aetherweave
             var content = UI.Scroll(root, 16, 36);
             int left = Game.PetsLeftAll();
             Widgets.HeroTabs(content, 2);
-            var note = UI.Text(content, "Visit a hero at the lodge. Tap them for up to " + Game.DB.interactTapsPerDay + " hearts a day each. " +
-                (left > 0 ? left + " hearts left today." : "Every heart collected today. Come back tomorrow!"), 24, UI.Ink);
+            Widgets.HeartPool(content);
+            var note = UI.Text(content, "Visit a hero at the lodge and tap him for hearts (bond). You have " + Game.DB.interactDailyTotal + " hearts a day to share, and each hero can take up to " + Game.DB.interactTapsPerDay + ". " +
+                (left > 0 ? "" : "Every heart is given for today. Come back tomorrow!"), 22, UI.Ink);
             UI.Size(note, -1, 40);
             var owned = Game.OwnedCharacters();
             owned.Sort((a, b) =>
@@ -31,12 +32,12 @@ namespace Aetherweave
                 var ch = c;
                 Widgets.HeroCard(grid, c, () => GameRoot.I.Navigate(ScreenId.InteractRoom, ch));
                 var card = grid.GetChild(grid.childCount - 1);
-                int n = Game.PetsLeft(c.id);
+                int n = Game.PetsLeft(c.id), given = Game.PetsToday(c.id);
                 var pill = UI.Image(card, n > 0 ? new Color(0.55f, 0.1f, 0.22f, 0.9f) : new Color(0, 0, 0, 0.6f), UI.Pill, "Hearts");
                 UI.Place(pill.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-8, 62), new Vector2(86, 32));
                 var hi = UI.Image(pill.transform, n > 0 ? UI.Pink : new Color(1, 1, 1, 0.3f), UI.Heart, "Heart");
                 UI.Place(hi.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(22, 22));
-                var ht = UI.Text(pill.transform, n + "/" + Game.DB.interactTapsPerDay, 18, Color.white, TextAnchor.MiddleRight, false, FontStyle.Bold);
+                var ht = UI.Text(pill.transform, given + "/" + Game.DB.interactTapsPerDay, 18, Color.white, TextAnchor.MiddleRight, false, FontStyle.Bold);
                 UI.Fill(ht.rectTransform, 30, 0, 12, 0);
             }
         }
@@ -49,7 +50,7 @@ namespace Aetherweave
         RawImage art;
         RectTransform artRt;
         Text bubbleText, heartNote;
-        RectTransform heartsRow, todayRow;
+        RectTransform heartsRow, todayRow, poolHolder;
         Image bondFill;
         Text bondText;
         Coroutine typing;
@@ -134,10 +135,13 @@ namespace Aetherweave
             bondText = UI.Text(panel.transform, "", 21, UI.Mute);
             UI.Size(bondText, -1, 30);
 
-            var tl = UI.Text(panel.transform, "Today's hearts", 24, UI.Mute, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            var tl = UI.Text(panel.transform, "Hearts from " + c.ShortName + " today", 24, UI.Mute, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UI.Size(tl, -1, 30);
             todayRow = Widgets.Row(panel.transform, 52, 6);
-            var hint = UI.Text(panel.transform, "Tap " + c.ShortName + " to collect a heart. Each heart adds " + Game.DB.interactBondPerTap + " bond.", 21, UI.Mute);
+            poolHolder = UI.Node("Pool", panel.transform);
+            UI.Size(poolHolder, -1, 56);
+            UI.VLayout(poolHolder, 0);
+            var hint = UI.Text(panel.transform, "Tap " + c.ShortName + " for a heart (+" + Game.DB.interactBondPerTap + " bond), up to " + Game.DB.interactTapsPerDay + " a day. All heroes share " + Game.DB.interactDailyTotal + " hearts a day.", 20, UI.Mute);
             UI.Size(hint, -1, 56);
 
             int treats = Game.Save.treats;
@@ -172,13 +176,16 @@ namespace Aetherweave
             bondFill.fillAmount = h.bond >= 5 ? 1 : h.bondPoints / 100f;
             bondText.text = h.bond >= 5 ? "Max bond. " + c.ShortName + " trusts you completely." : h.bondPoints + " / 100 to Bond " + (h.bond + 1);
             UI.Clear(todayRow);
-            int total = Game.DB.interactTapsPerDay, left = Game.PetsLeft(c.id);
+            int total = Game.DB.interactTapsPerDay, given = Game.PetsToday(c.id);
             for (int i = 0; i < total; i++)
             {
-                var img = UI.Image(todayRow, i < total - left ? UI.Pink : new Color(1, 1, 1, 0.18f), UI.Heart, "Heart");
+                var img = UI.Image(todayRow, i < given ? UI.Pink : new Color(1, 1, 1, 0.18f), UI.Heart, "Heart");
                 float hs = total > 10 ? 28 : total > 6 ? 38 : 48;
                 UI.Size(img, hs, hs);
             }
+            // take the old bar out at once (Destroy waits for the end of the frame)
+            for (int i = poolHolder.childCount - 1; i >= 0; i--) { var old = poolHolder.GetChild(i).gameObject; old.SetActive(false); old.transform.SetParent(null, false); UnityEngine.Object.Destroy(old); }
+            Widgets.HeartPool(poolHolder, 56);
         }
 
         void Step(int dir)
@@ -214,7 +221,7 @@ namespace Aetherweave
             {
                 AudioManager.I.Sfx("click");
                 SpawnHeart(0, 0.8f);
-                heartNote.text = "No more hearts today. Come back tomorrow!";
+                heartNote.text = Game.HeartsLeftToday() <= 0 ? "All " + Game.DB.interactDailyTotal + " of today's hearts are given. Come back tomorrow!" : c.ShortName + " has given all " + Game.DB.interactTapsPerDay + " of his hearts today. Visit someone else!";
             }
         }
 

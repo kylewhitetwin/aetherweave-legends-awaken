@@ -96,8 +96,10 @@ namespace Aetherweave
         [Header("Interact")]
         [Tooltip("Background of the Interact room. Falls back to the 'home' background.")]
         public Sprite interactBackground;
-        [Tooltip("Taps per hero per day that give hearts (bond).")]
-        public int interactTapsPerDay = 15;
+        [Tooltip("Hearts (bond taps) a single hero can give per day.")]
+        public int interactTapsPerDay = 5;
+        [Tooltip("Hearts per day shared by all heroes together.")]
+        public int interactDailyTotal = 15;
         [Tooltip("Bond points per heart. 100 points = one bond level.")]
         public int interactBondPerTap = 6;
 

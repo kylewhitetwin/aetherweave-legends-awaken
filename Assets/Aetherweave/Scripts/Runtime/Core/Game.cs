@@ -325,12 +325,27 @@ namespace Aetherweave
 
         // ---------- interact ----------
 
+        /// <summary>Hearts left today in the shared pool (every hero together).</summary>
+        public static int HeartsLeftToday()
+        {
+            int used = Save.heartDay == Today ? Save.heartsToday : 0;
+            return Mathf.Max(0, DB.interactDailyTotal - used);
+        }
+
+        /// <summary>Hearts this hero can still give today: his own daily cap, limited by the shared pool.</summary>
         public static int PetsLeft(string id)
         {
             var h = Owned(id);
             if (h == null) return 0;
-            if (h.petDate != Today) return DB.interactTapsPerDay;
-            return Mathf.Max(0, DB.interactTapsPerDay - h.petCount);
+            int own = h.petDate != Today ? DB.interactTapsPerDay : Mathf.Max(0, DB.interactTapsPerDay - h.petCount);
+            return Mathf.Min(own, HeartsLeftToday());
+        }
+
+        /// <summary>Hearts this hero has given today.</summary>
+        public static int PetsToday(string id)
+        {
+            var h = Owned(id);
+            return h == null || h.petDate != Today ? 0 : h.petCount;
         }
 
         /// <summary>A tap in the Interact room. Returns true if it gave a heart.</summary>
@@ -340,17 +355,22 @@ namespace Aetherweave
             var h = Owned(id);
             if (h == null || PetsLeft(id) <= 0) return false;
             if (h.petDate != Today) { h.petDate = Today; h.petCount = 0; }
+            if (Save.heartDay != Today) { Save.heartDay = Today; Save.heartsToday = 0; }
             h.petCount++;
+            Save.heartsToday++;
             bondUp = AddBond(id, DB.interactBondPerTap);
             Commit();
             return true;
         }
 
+        /// <summary>Hearts that can still be collected today: the shared pool, if any hero still has hearts to give.</summary>
         public static int PetsLeftAll()
         {
+            int pool = HeartsLeftToday();
+            if (pool <= 0) return 0;
             int n = 0;
             foreach (var h in Save.heroes) if (DB.Character(h.id) != null) n += PetsLeft(h.id);
-            return n;
+            return Mathf.Min(pool, n);
         }
 
         // ---------- summon payment ----------
