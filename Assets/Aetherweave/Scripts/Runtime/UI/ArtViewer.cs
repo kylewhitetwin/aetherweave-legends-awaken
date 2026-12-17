@@ -104,10 +104,85 @@ namespace Aetherweave
                 Voice.Speak(c, line, VoiceMood.Happy);
             }, BtnStyle.Dark, 22), 140, 70);
             UI.Size(UI.Button(bar, "Reset view", zoom.ResetView, BtnStyle.Dark, 22), 190, 70);
-            UI.Size(UI.Button(bar, "Hide controls", zoom.ToggleChrome, BtnStyle.Dark, 22), 210, 70);
+            UI.Size(UI.Button(bar, "Photo", () => PhotoMode(sheet, chrome, cg, c, zoom), BtnStyle.Gold, 24), 150, 70);
 
             var hint = UI.Text(chrome, UI.ByDevice("Pinch to zoom · drag to move · double-tap to zoom · tap to hide controls", "Scroll to zoom · drag to move · double-click to zoom · click to hide controls"), 20, UI.Mute, TextAnchor.MiddleCenter);
             UI.Place(hint.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 124), new Vector2(1200, 26));
+        }
+
+        // ---------- photo mode ----------
+
+        static readonly string[] FrameNames = { "No frame", "Gold frame", "Name card" };
+
+        /// <summary>Hides the viewer controls, lets the player pick a frame and pose (zoom and drag still work), and saves a picture.</summary>
+        static void PhotoMode(RectTransform sheet, RectTransform chrome, CanvasGroup chromeGroup, CharacterData c, ZoomPan zoom)
+        {
+            chromeGroup.alpha = 0; chromeGroup.blocksRaycasts = false;
+            zoom.photoMode = true;
+
+            // frames sit above the art and below the photo controls
+            var frames = UI.Fill(UI.Node("Frames", sheet));
+            var gold = UI.Fill(UI.Node("Gold", frames));
+            var border = UI.Image(gold, new Color(0, 0, 0, 0), UI.White, "Border");
+            UI.Fill(border.rectTransform, 22, 22, 22, 22);
+            UI.Outline(border, UI.Gold, 6);
+            foreach (var corner in new[] { new Vector2(0, 0), new Vector2(1, 0), new Vector2(0, 1), new Vector2(1, 1) })
+            {
+                var dmd = UI.Image(gold, UI.GoldLight, UI.Diamond, "Corner");
+                UI.Place(dmd.rectTransform, corner, new Vector2(0.5f, 0.5f), new Vector2(corner.x > 0 ? -22 : 22, corner.y > 0 ? -22 : 22), new Vector2(44, 44));
+            }
+            var card = UI.Fill(UI.Node("Card", frames));
+            var band = UI.Image(card, Color.white, UI.White, "Band");
+            band.rectTransform.anchorMin = new Vector2(0, 0); band.rectTransform.anchorMax = new Vector2(1, 0); band.rectTransform.pivot = new Vector2(0.5f, 0);
+            band.rectTransform.sizeDelta = new Vector2(0, 230);
+            var g = band.gameObject.AddComponent<UIGradient>(); g.top = new Color(0.04f, 0.02f, 0.08f, 0); g.bottom = new Color(0.04f, 0.02f, 0.08f, 0.92f);
+            var cn = UI.Text(card, "<b>" + c.displayName + "</b>\n<size=28><color=#e8c46c><i>" + c.title + "</i></color></size>", 52, UI.Ink, TextAnchor.LowerLeft, true);
+            UI.Shadow(cn, 3);
+            UI.Place(cn.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(60, 70), new Vector2(1200, 130));
+            var cs = AscensionUI.Stars(card, c, 30);
+            UI.Place(cs, new Vector2(0, 0), new Vector2(0, 0), new Vector2(62, 34), new Vector2(c.rarity * 31, 30));
+            var wm = UI.Text(card, "AETHERWEAVE", 26, new Color(1, 1, 1, 0.7f), TextAnchor.LowerRight, true, FontStyle.Bold);
+            UI.Place(wm.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-50, 36), new Vector2(400, 40));
+            foreach (var gr in frames.GetComponentsInChildren<Graphic>(true)) gr.raycastTarget = false;
+            int frame = 2;
+            System.Action applyFrame = () => { gold.gameObject.SetActive(frame == 1); card.gameObject.SetActive(frame == 2); };
+            applyFrame();
+
+            // photo controls
+            var bar = UI.Node("PhotoBar", sheet);
+            UI.Place(bar, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -24), new Vector2(1200, 80));
+            UI.HLayout(bar, 14, 0, TextAnchor.MiddleCenter);
+            Button fb = null;
+            fb = UI.Button(bar, FrameNames[frame], () => { frame = (frame + 1) % FrameNames.Length; applyFrame(); fb.GetComponentsInChildren<Text>(true)[0].text = FrameNames[frame]; }, BtnStyle.Dark, 22);
+            UI.Size(fb, 230, 70);
+            UI.Size(UI.Button(bar, "Take photo", () => GameRoot.I.StartCoroutine(Capture(bar.gameObject, c)), BtnStyle.Gold, 26), 260, 70);
+            UI.Size(UI.Button(bar, "Done", () =>
+            {
+                Object.Destroy(frames.gameObject); Object.Destroy(bar.gameObject);
+                zoom.photoMode = false;
+                chromeGroup.alpha = 1; chromeGroup.blocksRaycasts = true;
+            }, BtnStyle.Dark, 22), 150, 70);
+            var tip = UI.Text(bar, UI.ByDevice("Pinch and drag to pose", "Scroll and drag to pose"), 20, UI.Mute, TextAnchor.MiddleLeft);
+            UI.Size(tip, 300, 70);
+        }
+
+        static System.Collections.IEnumerator Capture(GameObject controls, CharacterData c)
+        {
+            controls.SetActive(false);
+            bool tap = TapFX.Enabled;
+            TapFX.Enabled = false;
+            yield return new WaitForSecondsRealtime(0.5f); // let the tap ripple fade
+            yield return new WaitForEndOfFrame();
+            // read the finished frame (core API; avoids the optional ScreenCapture module)
+            var tex = new Texture2D(Screen.width, Screen.height, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, Screen.width, Screen.height), 0, 0);
+            tex.Apply();
+            TapFX.Enabled = tap;
+            if (controls != null) controls.SetActive(true);
+            AudioManager.I.Sfx("coin");
+            Haptics.Tick();
+            string where = PhotoSaver.Save(tex, c.id);
+            GameRoot.I.Toast(where == "gallery" ? "Photo saved to your gallery" : "Photo saved: " + where);
         }
     }
 
@@ -116,6 +191,7 @@ namespace Aetherweave
     {
         public RectTransform target;
         public CanvasGroup chrome;
+        public bool photoMode;
         const float MinZoom = 1f, MaxZoom = 3.5f;
         float zoom = 1f;
         float lastPinch = -1f;
@@ -147,6 +223,7 @@ namespace Aetherweave
         public void OnPointerClick(PointerEventData e)
         {
             if (dragged) { dragged = false; return; }
+            if (photoMode) { if (e.clickCount >= 2) SetZoom(zoom > 1.2f ? 1f : 2.2f); return; }
             if (e.clickCount >= 2) { SetZoom(zoom > 1.2f ? 1f : 2.2f); ToggleChrome(); } // the first click of the pair already toggled
             else ToggleChrome();
         }

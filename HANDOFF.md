@@ -12,7 +12,7 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthrop
 | Phone pass 1 (fit to screen, tap effect, bigger tabs and touch areas, Back button, mini-game drag) | Built after the owner's first phone screenshots. Not yet re-checked on the phone. |
 | Phone pass 2 (Settings, long-press details, vibration, backup codes, notifications, mail) | Compiles and passes tests. **Not yet run in Unity or on a phone.** |
 | Voices, legacy cleanup, shop keepers | Compiles and passes tests. **Not yet run in Unity.** A listening preview of the voices was approved for a trial. |
-| Checks | `Tools/compile_check.sh` OK, `Tools/sim/test.sh` 43/43 pass, Android-only code compiles against stand-ins, and the simulators show unchanged balance. |
+| Checks | `Tools/compile_check.sh` OK, `Tools/sim/test.sh` 46/46 pass, Android-only code compiles against stand-ins, and the simulators show unchanged balance. |
 
 **First thing next session:** ask the owner to open Unity, accept the **content update to v12** (it adds the shop keepers), let it import the Mobile Notifications package, build the APK, and send screenshots of Settings, a long-press in battle, the mailbox and the shop. Red errors in the Console come first.
 
@@ -95,6 +95,14 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthrop
   - Tap the art or **View art** to open `UI/ArtViewer.cs`. It's a full-screen viewer: pinch or scroll to zoom, drag to pan, double-tap to zoom, tap to hide the controls. It also switches unlocked outfits, cycles the backdrop (dark, element glow, home) and plays a voice line with a caption.
   - **‹ ›** arrows step through the list you came from (`HeroDetailScreen.Browse`, which is the filtered and sorted Heroes grid, or your owned heroes from Team).
   - `GameRoot.Sheet()` is the full-screen layer that Back closes.
+- **Hero page extras** (the owner chose these from a list; logic in `Core/HeroExtras.cs`):
+  - **Favourite** (heart): `SaveData.liked`. Favourites sort first in Heroes and the Team grid and show a heart on their cards.
+  - **Lock**: `SaveData.locked`. Heroes are never consumed in this game, so a lock means "keep in team". `Game.AutoTeam` leaves locked team members in their slots and refills only the unlocked ones, which it empties first. Team slots show a LOCKED tag.
+  - **Swipe and idle motion**: swipe the art sideways for the previous or next hero (`SwipeNav`). The art breathes gently (`IdleBreath`, in TouchFX.cs).
+  - **Level-up preview**: next to Train it shows the stats gained at the next level (`NextLevelGain`); next to Tonic, the EXP to go.
+  - **Stat change preview**: every dropdown option shows what it would change (Power, HP, ATK, DEF and SPD, in green or red). It's worked out by `HeroExtras.Preview`, which tries the item on and puts it back without saving.
+  - **Best-fit badges**: weapons are marked ★ Signature (the hero's own) or Class fit. Relics are marked Best fit (2+ effects the class wants) or Good fit (1), using `HeroExtras.Wants(Role)`. Best fits are listed first.
+  - **Photo mode** (Photo in the art viewer): hides the controls and lets the player choose No frame, Gold frame or Name card (name, title, stars and an AETHERWEAVE mark). Zooming and dragging still pose the art. Take photo reads the frame with `Texture2D.ReadPixels` (no extra Unity module needed). `PhotoSaver` writes a PNG to persistentDataPath/Photos and, on Android, adds it to the phone's gallery through MediaStore.
 
 ## Key balance decisions (and why)
 - **Ascension:** +1.5% stats per rank, up to +9, +12 or +15 by rarity. Duplicates give 10, 20 or 40 Totems. (`HeroSave.awakening` and `awakeningBonus` are the ascension rank under an old name.)

@@ -94,6 +94,8 @@ namespace Aetherweave
         {
             bool oa = Game.Owned(a.id) != null, ob = Game.Owned(b.id) != null;
             if (oa != ob) return oa ? -1 : 1;
+            bool fa = HeroExtras.IsFavorite(a.id), fb = HeroExtras.IsFavorite(b.id);
+            if (fa != fb) return fa ? -1 : 1; // favourites first
             switch (sortMode)
             {
                 case 1: if (oa) { int d = Game.Power(b.id) - Game.Power(a.id); if (d != 0) return d; } break;
@@ -171,12 +173,16 @@ namespace Aetherweave
             var view = UI.Button(frame.transform, "View art", () => ArtViewer.Show(c, cos), BtnStyle.Dark, 20);
             UI.Place(view.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-14, 16), new Vector2(150, 48));
             // previous / next hero in the list you came from
+            // idle motion on the art (the inner image breathes inside the frame mask)
+            if (art.transform.childCount > 0) art.transform.GetChild(0).gameObject.AddComponent<IdleBreath>();
             var ring = BrowseList();
             if (ring.Count > 1)
             {
                 int at = Mathf.Max(0, ring.IndexOf(c.id));
                 var prev = Game.DB.Character(ring[(at + ring.Count - 1) % ring.Count]);
                 var next = Game.DB.Character(ring[(at + 1) % ring.Count]);
+                var swipe = art.gameObject.AddComponent<SwipeNav>();
+                swipe.onNext = () => Open(next); swipe.onPrev = () => Open(prev);
                 var pb = UI.Button(root, "‹", () => Open(prev), BtnStyle.Dark, 44);
                 UI.Place(pb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 0.5f), new Vector2(50, -406), new Vector2(64, 120));
                 var nb = UI.Button(root, "›", () => Open(next), BtnStyle.Dark, 44);
@@ -190,7 +196,17 @@ namespace Aetherweave
             var nameRow = Widgets.Row(right, 70, 16);
             UI.ElementIcon(nameRow, c.element, 60);
             var nm = UI.Text(nameRow, c.displayName, 54, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(nm, 1000, 70);
+            UI.Size(nm, own ? 760 : 1000, 70);
+            if (own)
+            {
+                bool fav = HeroExtras.IsFavorite(c.id), lk = HeroExtras.IsLocked(c.id);
+                var fb = UI.Button(nameRow, null, () => { bool on = HeroExtras.ToggleFavorite(c.id); GameRoot.I.Toast(on ? c.ShortName + " is a favourite" : "Removed from favourites"); Rebuild(); }, fav ? BtnStyle.ChipOn : BtnStyle.Chip);
+                UI.Size(fb, 64, 60);
+                var hi = UI.Image(fb.transform, fav ? UI.Pink : new Color(1, 1, 1, 0.45f), UI.Heart, "Heart");
+                UI.Place(hi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(34, 34));
+                var lb = UI.Button(nameRow, lk ? "Locked" : "Lock", () => { bool on = HeroExtras.ToggleLock(c.id); GameRoot.I.Toast(on ? "Locked: Auto team keeps " + c.ShortName + " in place" : "Unlocked"); Rebuild(); }, lk ? BtnStyle.ChipOn : BtnStyle.Chip, 20);
+                UI.Size(lb, 110, 60);
+            }
             var title = UI.Text(right, c.title, 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Italic);
             UI.Size(title, -1, 44);
             var tags = Widgets.Row(right, 38, 10);
@@ -262,8 +278,8 @@ namespace Aetherweave
                 }, BtnStyle.Gold, 24);
                 UI.Size(b, 300, 60);
                 b.interactable = h.level < cfg.maxLevel && Game.Save.gold >= cost;
-                var note = UI.Text(row, "Fills this level's EXP with gold.", 22, UI.Mute);
-                UI.Size(note, 500, 60);
+                var note = UI.Text(row, h.level < cfg.maxLevel ? "Next level: " + HeroExtras.NextLevelGain(c, h) : "Max level reached.", 22, UI.Ink);
+                UI.Size(note, 700, 60);
                 var items = Widgets.Row(p, 64, 16);
                 var tonic = UI.Button(items, "Use Wild Tonic  (" + Game.Save.tonics + ")", () =>
                 {
@@ -275,6 +291,11 @@ namespace Aetherweave
                 }, BtnStyle.Dark, 22);
                 UI.Size(tonic, 300, 60);
                 tonic.interactable = Game.Save.tonics > 0 && h.level < cfg.maxLevel && Game.DB.shop != null;
+                if (h.level < cfg.maxLevel && Game.DB.shop != null)
+                {
+                    var tn = UI.Text(items, "+" + Game.DB.shop.tonicXp + " EXP each · " + Mathf.Max(0, cfg.XpNeed(h.level) - h.xp) + " EXP to the next level", 22, UI.Mute);
+                    UI.Size(tn, 560, 60);
+                }
                 if (Game.Save.tonics == 0)
                 {
                     var sh = UI.Button(items, "Shop", () => GameRoot.I.Navigate(ScreenId.Shop), BtnStyle.Ghost, 22);
@@ -560,19 +581,31 @@ namespace Aetherweave
 
         void WeaponMenu(RectTransform anchor, HeroSave h)
         {
+            HeroStats s0; int p0;
+            HeroExtras.Preview(c, null, null, out s0, out p0);
             var list = new List<MenuOption>();
-            list.Add(new MenuOption { text = "<color=#bdb0c9>None</color>", current = string.IsNullOrEmpty(h.weapon), pick = () => { h.weapon = ""; Game.Commit(); } });
-            foreach (var item in SortedWeapons())
+            list.Add(new MenuOption { text = "<color=#bdb0c9>None</color>" + DeltaLine(s0, p0, "", null), current = string.IsNullOrEmpty(h.weapon), pick = () => { h.weapon = ""; Game.Commit(); } });
+            var usable = new List<WeaponItem>();
+            foreach (var item in SortedWeapons()) { var d0 = Weapons.Data(item); if (d0 != null && d0.CanEquip(c)) usable.Add(item); }
+            // best fit first (own signature, then class weapons), then rarity and ascension as before
+            usable.Sort((a, b) =>
+            {
+                var da = Weapons.Data(a); var db = Weapons.Data(b);
+                int f = HeroExtras.WeaponFit(db, c).CompareTo(HeroExtras.WeaponFit(da, c));
+                if (f != 0) return f;
+                return da.rarity != db.rarity ? db.rarity.CompareTo(da.rarity) : b.asc.CompareTo(a.asc);
+            });
+            foreach (var item in usable)
             {
                 var d = Weapons.Data(item);
-                if (d == null || !d.CanEquip(c)) continue;
                 var x = item;
                 var wearer = Weapons.EquippedBy(item.uid);
                 var wc = wearer != null && wearer != h ? Game.DB.Character(wearer.id) : null;
+                string badge = HeroExtras.WeaponBadge(d, c);
                 list.Add(new MenuOption
                 {
                     icon = d.icon, current = item.uid == h.weapon,
-                    text = WeaponLine(d, item.asc) + (wc != null ? "  <size=18><color=#ff9a8a>on " + wc.ShortName + "</color></size>" : ""),
+                    text = WeaponLine(d, item.asc) + (badge != "" ? "  <size=18>" + badge + "</size>" : "") + (wc != null ? "  <size=18><color=#ff9a8a>on " + wc.ShortName + "</color></size>" : "") + (item.uid == h.weapon ? "" : DeltaLine(s0, p0, item.uid, null)),
                     pick = () => { if (Weapons.Equip(c, x) && wc != null) GameRoot.I.Toast("Taken from " + wc.ShortName); },
                 });
             }
@@ -581,23 +614,36 @@ namespace Aetherweave
 
         void RelicMenu(RectTransform anchor, HeroSave h)
         {
+            HeroStats s0; int p0;
+            HeroExtras.Preview(c, null, null, out s0, out p0);
             var list = new List<MenuOption>();
-            list.Add(new MenuOption { text = "<color=#bdb0c9>None</color>", current = string.IsNullOrEmpty(h.relic), pick = () => { h.relic = ""; Game.Commit(); } });
+            list.Add(new MenuOption { text = "<color=#bdb0c9>None</color>" + DeltaLine(s0, p0, null, ""), current = string.IsNullOrEmpty(h.relic), pick = () => { h.relic = ""; Game.Commit(); } });
             var relics = new List<RelicItem>(Game.Save.relics);
-            relics.Sort((a, b) => b.rarity.CompareTo(a.rarity));
+            // best fit for this class first, then rarity
+            relics.Sort((a, b) => { int f = HeroExtras.RelicFit(b, c).CompareTo(HeroExtras.RelicFit(a, c)); return f != 0 ? f : b.rarity.CompareTo(a.rarity); });
             foreach (var item in relics)
             {
                 var x = item;
                 var wearer = Relics.EquippedBy(item.uid);
                 var wc = wearer != null && wearer != h ? Game.DB.Character(wearer.id) : null;
+                string badge = HeroExtras.RelicBadge(item, c);
                 list.Add(new MenuOption
                 {
                     icon = Relics.Icon(item), tint = UI.RarityColor(item.rarity), current = item.uid == h.relic,
-                    text = RelicLine(item) + (wc != null ? "  <size=18><color=#ff9a8a>on " + wc.ShortName + "</color></size>" : ""),
+                    text = RelicLine(item) + (badge != "" ? "  <size=18>" + badge + "</size>" : "") + (wc != null ? "  <size=18><color=#ff9a8a>on " + wc.ShortName + "</color></size>" : "") + (item.uid == h.relic ? "" : DeltaLine(s0, p0, null, item.uid)),
                     pick = () => { if (Relics.Equip(c, x) && wc != null) GameRoot.I.Toast("Taken from " + wc.ShortName); },
                 });
             }
             ShowMenu(anchor, list, list.Count == 1 ? "No relics yet. Run the daily dungeon in Events to earn them." : null);
+        }
+
+        /// <summary>The stat-change line for a dropdown option: what equipping it would do to this hero.</summary>
+        string DeltaLine(HeroStats s0, int p0, string weaponUid, string relicUid)
+        {
+            HeroStats s1; int p1;
+            HeroExtras.Preview(c, weaponUid, relicUid, out s1, out p1);
+            string d = HeroExtras.Delta(s0, p0, s1, p1);
+            return "\n<size=18>" + (d != "" ? d : "<color=#bdb0c9>no stat change</color>") + "</size>";
         }
 
         /// <summary>A dropdown under (or above) the anchor button. Picking an option runs it and refreshes the page.</summary>
@@ -611,7 +657,7 @@ namespace Aetherweave
             RectTransformUtility.ScreenPointToLocalPointInRectangle(root, RectTransformUtility.WorldToScreenPoint(null, corners[2]), null, out tr);
             float width = Mathf.Max(tr.x - bl.x, 760f);
             int rows = options.Count + (emptyNote != null ? 1 : 0);
-            float height = Mathf.Min(rows * 90f + 16f, 520f);
+            float height = Mathf.Min(rows * 112f + 16f, 560f);
             var half = root.rect.size * 0.5f;
             var panel = UI.Panel(root, new Color32(26, 16, 40, 252));
             var prt = panel.rectTransform;
@@ -633,7 +679,7 @@ namespace Aetherweave
                     if (!opt.current) { opt.pick(); AudioManager.I.Sfx("buff"); }
                     Rebuild();
                 }, opt.current ? BtnStyle.ChipOn : BtnStyle.Dark);
-                UI.Size(b, -1, 84);
+                UI.Size(b, -1, 106);
                 if (opt.icon != null)
                 {
                     var ic = UI.Image(b.transform, opt.tint, opt.icon, "Icon"); ic.preserveAspect = true;
@@ -724,6 +770,14 @@ namespace Aetherweave
                     var ch = c;
                     var card = Widgets.HeroCard(holder, c, () => { Game.Save.team[idx] = ""; Game.Commit(); Rebuild(); });
                     UI.Fill(holder.GetChild(0).GetComponent<RectTransform>());
+                    if (HeroExtras.IsLocked(c.id))
+                    {
+                        var lt = UI.Tag(holder, "LOCKED", UI.Gold);
+                        var ltp = lt.transform.parent.GetComponent<RectTransform>();
+                        ltp.GetComponent<LayoutElement>().ignoreLayout = true;
+                        UI.Place(ltp, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, 0), new Vector2(110, 30));
+                        ltp.GetComponent<Image>().color = new Color(0.08f, 0.04f, 0.12f, 0.9f);
+                    }
                     LongPress.Add(card, () => OpenDetail(ch));
                 }
             }
@@ -741,6 +795,11 @@ namespace Aetherweave
                 UI.Size(t, kv.Value >= 2 ? 170 : 50, 50);
             }
             var owned = Game.OwnedCharacters();
+            // favourites first, otherwise the usual order
+            var order = new List<CharacterData>();
+            foreach (var oc in owned) if (HeroExtras.IsFavorite(oc.id)) order.Add(oc);
+            foreach (var oc in owned) if (!HeroExtras.IsFavorite(oc.id)) order.Add(oc);
+            owned = order;
             var grid = Widgets.GridOf(content, new Vector2(200, 268), owned.Count, 1800);
             foreach (var c in owned)
             {

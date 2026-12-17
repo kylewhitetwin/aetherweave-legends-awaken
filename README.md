@@ -28,7 +28,7 @@ Set the Game view to 16:9 (1920x1080 works best), or a wide phone size such as 2
 - **Vibration and phone notifications** (stamina full, new day, event ending).
 - **Cleaner Home:** the companion and a big featured-banner card. The daily 800-gem supply now comes with the daily login, and the Events tab is gold.
 - **Auto party** on the Team screen and in battle prep (the five strongest heroes).
-- **Hero page:** a full-screen art viewer (zoom, pan, outfits, backdrops, voice line) and ‹ › arrows to flip between heroes. Weapons and relics are equipped from dropdowns on the Stats tab, and any hero can wield any weapon of his class.
+- **Hero page:** a full-screen art viewer (zoom, pan, outfits, backdrops, voice line, **photo mode** that saves to the gallery), ‹ › arrows and swipes to flip between heroes, gently moving art, favourite and lock toggles (Auto team keeps locked heroes), a level-up preview, and stat-change previews with best-fit badges in the equipment dropdowns. Weapons and relics are equipped from dropdowns on the Stats tab, and any hero can wield any weapon of his class.
 - Feather Catch is played by dragging. The old Armory and gear code has been removed.
 
 ## What's in the game

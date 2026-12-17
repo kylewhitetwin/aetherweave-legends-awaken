@@ -221,3 +221,43 @@ namespace Aetherweave
         }
     }
 }
+
+namespace Aetherweave
+{
+    /// <summary>A sideways swipe (or mouse drag) on a graphic: left goes to the next item, right to the previous one.</summary>
+    public class SwipeNav : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+    {
+        public Action onNext, onPrev;
+        public float threshold = 110f;
+        Vector2 start;
+
+        public void OnBeginDrag(PointerEventData e) { start = e.position; }
+        public void OnDrag(PointerEventData e) { }
+        public void OnEndDrag(PointerEventData e)
+        {
+            var d = e.position - start;
+            float scale = Screen.height / 1080f; // threshold in layout units
+            if (Mathf.Abs(d.x) < threshold * scale || Mathf.Abs(d.x) < Mathf.Abs(d.y) * 1.3f) return;
+            if (d.x < 0) { if (onNext != null) onNext(); }
+            else if (onPrev != null) onPrev();
+        }
+    }
+
+    /// <summary>Idle motion for character art: a slow breath (slight scale) and sway.</summary>
+    public class IdleBreath : MonoBehaviour
+    {
+        public float amount = 0.018f, sway = 5f, speed = 0.33f;
+        RectTransform rt;
+        Vector2 home;
+        float phase;
+
+        void Awake() { rt = (RectTransform)transform; phase = UnityEngine.Random.value * 10f; }
+        void Start() { home = rt.anchoredPosition; }
+        void Update()
+        {
+            float t = (Time.unscaledTime + phase) * speed * Mathf.PI * 2f;
+            rt.localScale = Vector3.one * (1f + amount * (0.5f + 0.5f * Mathf.Sin(t)));
+            rt.anchoredPosition = home + new Vector2(0, sway * Mathf.Sin(t * 0.5f));
+        }
+    }
+}

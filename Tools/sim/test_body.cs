@@ -62,6 +62,10 @@ var old=new SaveData{migrated=4}; old.heroes.Add(new HeroSave{id="pip"});
 Check(!Game.IsCurrentFormat(old) && Game.IsCurrentFormat(Game.NewSave()) && Game.NewSave().migrated==Game.SaveFormat,"old-format saves start fresh, new saves are current");
 // auto party: the strongest owned heroes, strongest first
 { int n=Game.AutoTeam(); var tm=Game.Team(); bool sorted=true; for(int i=1;i<tm.Count;i++) if(Game.Power(tm[i-1].id)<Game.Power(tm[i].id)) sorted=false; int best=0; foreach(var oc in Game.OwnedCharacters()) best=Math.Max(best,Game.Power(oc.id)); Check(n==Math.Min(5,Game.OwnedCharacters().Count) && tm.Count==n && sorted && Game.Power(tm[0].id)==best,"auto party picks the strongest heroes ("+n+", top power "+best+")"); }
+// locked heroes keep their slot when Auto fills the rest
+{ var weak=Game.OwnedCharacters(); weak.Sort((a1,b1)=>Game.Power(a1.id).CompareTo(Game.Power(b1.id))); var w=weak[0]; Game.Save.team[2]=w.id; if(!HeroExtras.IsLocked(w.id)) HeroExtras.ToggleLock(w.id); Game.AutoTeam(); bool kept=Game.Save.team[2]==w.id; int dup=0; var seen=new HashSet<string>(); foreach(var t in Game.Save.team) if(t!="" && !seen.Add(t)) dup++; Check(kept && dup==0,"Auto keeps a locked hero in place ("+w.id+") with no duplicates"); HeroExtras.ToggleLock(w.id); HeroExtras.ToggleFavorite(w.id); Check(HeroExtras.IsFavorite(w.id),"favourite toggles on"); HeroExtras.ToggleFavorite(w.id); }
+// relic fit: a Guardian wants HP/DEF/damage reduction
+{ var r=new RelicItem{rarity=4}; r.mods.Add(new StatMod(ModKind.HPPct,0.1f)); r.mods.Add(new StatMod(ModKind.DEFPct,0.1f)); r.mods.Add(new StatMod(ModKind.CritRate,0.05f)); Check(HeroExtras.RelicFit(r,CH["hector"])==2 && HeroExtras.RelicFit(r,CH["durgan"])==1,"relic fit scores by class"); }
 // login includes the daily supply
 { var S2=Game.Save; S2.loginDate=""; int g0=S2.gems; Login.Check(); Check(S2.gems>=g0+db.dailyGems && S2.lastDaily==Game.Today,"login pays the daily supply (+"+(S2.gems-g0)+" gems)"); }
 // classes

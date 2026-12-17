@@ -41,6 +41,12 @@ namespace Aetherweave
             fitter.aspectRatio = 1;
             var el = UI.ElementIcon(root.transform, c.element, 36);
             UI.Place(el.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(8, -8), new Vector2(36, 36));
+            if (owned != null && HeroExtras.IsFavorite(c.id))
+            {
+                var fav = UI.Image(root.transform, UI.Pink, UI.Heart, "Favorite");
+                UI.Place(fav.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(13, -50), new Vector2(26, 26));
+                UI.Outline(fav, Color.white, 1.5f);
+            }
             if (owned != null && showLevel)
             {
                 var lv = UI.Image(root.transform, new Color(0, 0, 0, 0.65f), UI.Pill, "Level");

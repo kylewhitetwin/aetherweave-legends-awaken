@@ -239,15 +239,28 @@ namespace Aetherweave
             return true;
         }
 
-        /// <summary>Auto party: the five strongest owned heroes by power (ties go to higher rarity). Returns how many were placed.</summary>
+        /// <summary>
+        /// Auto party: locked heroes already in the team keep their slots; the other slots get the strongest
+        /// remaining owned heroes by power (ties go to higher rarity). Returns how many heroes are in the team.
+        /// </summary>
         public static int AutoTeam()
         {
             var owned = OwnedCharacters();
             owned.Sort((a, b) => { int d = Power(b.id).CompareTo(Power(a.id)); return d != 0 ? d : b.rarity.CompareTo(a.rarity); });
             while (Save.team.Count < 5) Save.team.Add("");
-            for (int i = 0; i < 5; i++) Save.team[i] = i < owned.Count ? owned[i].id : "";
+            var keep = new bool[5];
+            for (int i = 0; i < 5; i++) keep[i] = !string.IsNullOrEmpty(Save.team[i]) && HeroExtras.IsLocked(Save.team[i]) && Owned(Save.team[i]) != null;
+            for (int i = 0; i < 5; i++) if (!keep[i]) Save.team[i] = ""; // unlocked slots are refilled from scratch
+            int next = 0, n = 0;
+            for (int i = 0; i < 5; i++)
+            {
+                if (keep[i]) { n++; continue; }
+                while (next < owned.Count && Save.team.Contains(owned[next].id)) next++;
+                Save.team[i] = next < owned.Count ? owned[next++].id : "";
+                if (Save.team[i] != "") n++;
+            }
             Commit();
-            return Mathf.Min(5, owned.Count);
+            return n;
         }
 
         public static int TeamPower()

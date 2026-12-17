@@ -145,5 +145,7 @@ namespace Aetherweave
         public int migrated;
         public List<MailSave> mail = new List<MailSave>();
         public List<string> mailDelivered = new List<string>();
+        public List<string> liked = new List<string>();   // favourite heroes (sort first)
+        public List<string> locked = new List<string>();  // heroes Auto team keeps in place
     }
 }
