@@ -488,7 +488,7 @@ namespace Aetherweave
                     HeroDetailScreen.WeaponLine(d, wi.asc) +
                     (!string.IsNullOrEmpty(d.description) ? "\n\n" + d.description : "") +
                     (!string.IsNullOrEmpty(d.bestFor) ? "\n\n<color=#e8c46c><b>Best for</b></color>\n" + d.bestFor : "") +
-                    "\n\n<color=#e8c46c><b>How it works</b></color>\nEquip it from a hero's Gear tab. " + (d.IsSignature ? "A signature weapon: only " + d.signatureOwner.ShortName + " can wield it." : d.anyClass ? "Any class can wield it." : ClassInfo.Name(d.forClass) + "s and Specialists can wield it.") + " Forging duplicates on the Fangforge banner raises it to +" + WeaponData.MaxAscension + ", strengthening its ATK and effects." +
+                    "\n\n<color=#e8c46c><b>How it works</b></color>\nEquip it from the Weapon dropdown on a hero's Stats tab. " + (d.anyClass ? "Any class can wield it." : "Any " + ClassInfo.Name(d.forClass) + " (and any Specialist) can wield it." + (d.IsSignature ? " It's " + d.signatureOwner.ShortName + "'s signature weapon." : "")) + " Forging duplicates on the Fangforge banner raises it to +" + WeaponData.MaxAscension + ", strengthening its ATK and effects." +
                     (bc != null ? "\n\nEquipped by " + bc.ShortName + "." : "")));
             }
         }
@@ -497,7 +497,7 @@ namespace Aetherweave
         {
             var s = Game.Save;
             var h = UI.Text(content, "Relics", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(h, -1, 50);
-            var n = UI.Text(content, "One relic a day from the " + (DungeonSys.Dungeon != null ? DungeonSys.Dungeon.displayName : "daily dungeon") + " in Events. Effects are random; equip from a hero's Gear tab.", 22, UI.Mute); UI.Size(n, -1, 40);
+            var n = UI.Text(content, "One relic a day from the " + (DungeonSys.Dungeon != null ? DungeonSys.Dungeon.displayName : "daily dungeon") + " in Events. Effects are random; equip from the Relic dropdown on a hero's Stats tab.", 22, UI.Mute); UI.Size(n, -1, 40);
             if (s.relics.Count == 0) return;
             var list = new List<RelicItem>(s.relics);
             list.Sort((a, b) => b.rarity.CompareTo(a.rarity));
@@ -515,7 +515,7 @@ namespace Aetherweave
                 UI.Fill(t.rectTransform, 136, 6, 190, 6);
                 UI.Hold(row, () => GameRoot.I.Info(x.name, Relics.Icon(x), UI.RarityColor(x.rarity),
                     HeroDetailScreen.RelicLine(x) +
-                    "\n\n<color=#e8c46c><b>How it works</b></color>\nA relic from the daily dungeon, with " + x.mods.Count + " random effect" + (x.mods.Count != 1 ? "s" : "") + ". Equip it from any hero's Gear tab; one relic per hero." +
+                    "\n\n<color=#e8c46c><b>How it works</b></color>\nA relic from the daily dungeon, with " + x.mods.Count + " random effect" + (x.mods.Count != 1 ? "s" : "") + ". Equip it from the Relic dropdown on any hero's Stats tab; one relic per hero." +
                     (bc != null ? "\n\nEquipped by " + bc.ShortName + "." : "\n\nSalvaging it gives " + (x.rarity * x.rarity * 400).ToString("N0") + " gold.")));
                 if (by == null)
                 {

@@ -210,6 +210,7 @@ namespace Aetherweave
                 var mt = ModInfo.Summary(m);
                 if (mt.Length > 0) { var mx = UI.Text(p, "<color=#e8c46c>Gear bonuses:</color> " + mt, 22, UI.Ink); UI.Size(mx, -1, 60); }
             }
+            if (h != null) EquipRow(p, h);
             if (h != null)
             {
                 int cost = h.level * Game.DB.trainCostPerLevel;
@@ -462,7 +463,7 @@ namespace Aetherweave
                 var b = UI.Button(card.transform, "Equip", () => { if (Weapons.Equip(c, x)) { AudioManager.I.Sfx("buff"); Rebuild(); } }, BtnStyle.Gold, 22);
                 UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(170, 54));
             }
-            if (shown == 0) { var e = UI.Text(p, "No other weapons " + c.ShortName + " can use. " + ClassInfo.Name(c.Class) + (c.Class == Role.Specialist ? "s can wield any class weapon." : "s wield their signature weapon and " + ClassInfo.Name(c.Class) + " weapons."), 22, UI.Mute); UI.Size(e, -1, 36); }
+            if (shown == 0) { var e = UI.Text(p, "No other weapons " + c.ShortName + " can use. " + ClassInfo.Name(c.Class) + (c.Class == Role.Specialist ? "s can wield any class weapon." : "s wield every " + ClassInfo.Name(c.Class) + " weapon, signatures included."), 22, UI.Mute); UI.Size(e, -1, 36); }
 
             var rl = UI.Text(p, "Relics", 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(rl, -1, 50);
             shown = 0;
@@ -483,6 +484,126 @@ namespace Aetherweave
                 UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(170, 54));
             }
             if (shown == 0) { var e = UI.Text(p, "No spare relics. Clear floors of the daily dungeon to earn them.", 22, UI.Mute); UI.Size(e, -1, 36); }
+        }
+
+        // ---------- equipment dropdowns (Stats tab) ----------
+
+        class MenuOption { public Sprite icon; public Color tint = Color.white; public string text; public bool current; public System.Action pick; }
+
+        void EquipRow(RectTransform p, HeroSave h)
+        {
+            var head = UI.Text(p, "Equipment   <size=20><color=#bdb0c9>Tap to change. Any " + ClassInfo.Name(c.Class) + (c.Class == Role.Specialist ? " can wield any class's weapon." : " weapon fits, signatures included.") + "</color></size>", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Size(head, -1, 44);
+            var row = Widgets.Row(p, 104, 16);
+            var w = Weapons.Item(h.weapon);
+            var wd = Weapons.Data(w);
+            DropButton(row, "Weapon", wd != null ? wd.icon : null, Color.white, wd != null ? WeaponLine(wd, w.asc) : "<color=#bdb0c9>None. Tap to equip a weapon.</color>", a => WeaponMenu(a, h));
+            var r = Relics.Item(h.relic);
+            DropButton(row, "Relic", r != null ? Relics.Icon(r) : null, r != null ? UI.RarityColor(r.rarity) : Color.white, r != null ? RelicLine(r) : "<color=#bdb0c9>None. Tap to equip a relic.</color>", a => RelicMenu(a, h));
+        }
+
+        static void DropButton(Transform row, string label, Sprite icon, Color tint, string text, System.Action<RectTransform> open)
+        {
+            Button b = null;
+            b = UI.Button(row, null, () => open(b.GetComponent<RectTransform>()), BtnStyle.Dark);
+            UI.Size(b, -1, 104, 1);
+            var lab = UI.Text(b.transform, label, 18, UI.Gold, TextAnchor.UpperLeft, false, FontStyle.Bold);
+            UI.Place(lab.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(14, -6), new Vector2(120, 24));
+            if (icon != null)
+            {
+                var ic = UI.Image(b.transform, tint, icon, "Icon"); ic.preserveAspect = true;
+                UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, -8), new Vector2(66, 66));
+            }
+            var t = UI.Text(b.transform, text, 22, UI.Ink, TextAnchor.MiddleLeft);
+            UI.Fill(t.rectTransform, icon != null ? 92 : 16, 22, 56, 4);
+            var arrow = UI.Text(b.transform, "▼", 26, UI.Gold, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            UI.Place(arrow.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-14, 0), new Vector2(36, 40));
+        }
+
+        void WeaponMenu(RectTransform anchor, HeroSave h)
+        {
+            var list = new List<MenuOption>();
+            list.Add(new MenuOption { text = "<color=#bdb0c9>None</color>", current = string.IsNullOrEmpty(h.weapon), pick = () => { h.weapon = ""; Game.Commit(); } });
+            foreach (var item in SortedWeapons())
+            {
+                var d = Weapons.Data(item);
+                if (d == null || !d.CanEquip(c)) continue;
+                var x = item;
+                var wearer = Weapons.EquippedBy(item.uid);
+                var wc = wearer != null && wearer != h ? Game.DB.Character(wearer.id) : null;
+                list.Add(new MenuOption
+                {
+                    icon = d.icon, current = item.uid == h.weapon,
+                    text = WeaponLine(d, item.asc) + (wc != null ? "  <size=18><color=#ff9a8a>on " + wc.ShortName + "</color></size>" : ""),
+                    pick = () => { if (Weapons.Equip(c, x) && wc != null) GameRoot.I.Toast("Taken from " + wc.ShortName); },
+                });
+            }
+            ShowMenu(anchor, list, list.Count == 1 ? "No " + ClassInfo.Name(c.Class) + " weapons yet. Forge them on the Fangforge banner in Summon." : null);
+        }
+
+        void RelicMenu(RectTransform anchor, HeroSave h)
+        {
+            var list = new List<MenuOption>();
+            list.Add(new MenuOption { text = "<color=#bdb0c9>None</color>", current = string.IsNullOrEmpty(h.relic), pick = () => { h.relic = ""; Game.Commit(); } });
+            var relics = new List<RelicItem>(Game.Save.relics);
+            relics.Sort((a, b) => b.rarity.CompareTo(a.rarity));
+            foreach (var item in relics)
+            {
+                var x = item;
+                var wearer = Relics.EquippedBy(item.uid);
+                var wc = wearer != null && wearer != h ? Game.DB.Character(wearer.id) : null;
+                list.Add(new MenuOption
+                {
+                    icon = Relics.Icon(item), tint = UI.RarityColor(item.rarity), current = item.uid == h.relic,
+                    text = RelicLine(item) + (wc != null ? "  <size=18><color=#ff9a8a>on " + wc.ShortName + "</color></size>" : ""),
+                    pick = () => { if (Relics.Equip(c, x) && wc != null) GameRoot.I.Toast("Taken from " + wc.ShortName); },
+                });
+            }
+            ShowMenu(anchor, list, list.Count == 1 ? "No relics yet. Run the daily dungeon in Events to earn them." : null);
+        }
+
+        /// <summary>A dropdown under (or above) the anchor button. Picking an option runs it and refreshes the page.</summary>
+        void ShowMenu(RectTransform anchor, List<MenuOption> options, string emptyNote)
+        {
+            var root = GameRoot.I.Popup();
+            var corners = new Vector3[4];
+            anchor.GetWorldCorners(corners); // 0 bottom-left, 2 top-right
+            Vector2 bl, tr;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(root, RectTransformUtility.WorldToScreenPoint(null, corners[0]), null, out bl);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(root, RectTransformUtility.WorldToScreenPoint(null, corners[2]), null, out tr);
+            float width = Mathf.Max(tr.x - bl.x, 760f);
+            int rows = options.Count + (emptyNote != null ? 1 : 0);
+            float height = Mathf.Min(rows * 90f + 16f, 520f);
+            var half = root.rect.size * 0.5f;
+            var panel = UI.Panel(root, new Color32(26, 16, 40, 252));
+            var prt = panel.rectTransform;
+            prt.anchorMin = prt.anchorMax = new Vector2(0.5f, 0.5f);
+            prt.sizeDelta = new Vector2(width, height);
+            float x = Mathf.Min(bl.x, half.x - 12f - width);
+            bool below = bl.y - 6f - height >= -half.y + 12f;
+            prt.pivot = below ? new Vector2(0, 1) : new Vector2(0, 0);
+            prt.anchoredPosition = below ? new Vector2(x, bl.y - 6f) : new Vector2(x, Mathf.Min(tr.y + 6f, half.y - 12f - height));
+            UI.Outline(panel, UI.Gold, 2);
+            var content = UI.Scroll(prt, 6, 8);
+            if (emptyNote != null) { var n = UI.Text(content, emptyNote, 22, UI.Mute, TextAnchor.MiddleLeft); UI.Size(n, -1, 84); }
+            foreach (var o in options)
+            {
+                var opt = o;
+                var b = UI.Button(content, null, () =>
+                {
+                    GameRoot.I.CloseModal();
+                    if (!opt.current) { opt.pick(); AudioManager.I.Sfx("buff"); }
+                    Rebuild();
+                }, opt.current ? BtnStyle.ChipOn : BtnStyle.Dark);
+                UI.Size(b, -1, 84);
+                if (opt.icon != null)
+                {
+                    var ic = UI.Image(b.transform, opt.tint, opt.icon, "Icon"); ic.preserveAspect = true;
+                    UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(64, 64));
+                }
+                var t = UI.Text(b.transform, opt.text + (opt.current ? "   <size=18><b>EQUIPPED</b></size>" : ""), 22, opt.current ? UI.DarkText : UI.Ink, TextAnchor.MiddleLeft);
+                UI.Fill(t.rectTransform, opt.icon != null ? 88 : 20, 4, 14, 4);
+            }
         }
 
         static List<WeaponItem> SortedWeapons()

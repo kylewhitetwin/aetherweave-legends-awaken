@@ -360,6 +360,17 @@ namespace Aetherweave
             return rt;
         }
 
+        /// <summary>A bare popup layer (dropdown menus): tapping outside or pressing Back closes it.</summary>
+        public RectTransform Popup()
+        {
+            var o = UI.Fill(UI.Node("Popup", modalLayer));
+            var block = UI.Image(o, new Color(0.02f, 0.01f, 0.05f, 0.35f), null, "Outside");
+            UI.Fill(block.rectTransform);
+            UI.Click(block, CloseModal, false);
+            modals.Push(o.gameObject);
+            return o;
+        }
+
         public void CloseModal()
         {
             if (modals.Count == 0) return;

@@ -12,13 +12,14 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthrop
 | Phone pass 1 (fit to screen, tap effect, bigger tabs and touch areas, Back button, mini-game drag) | Built after the owner's first phone screenshots. Not yet re-checked on the phone. |
 | Phone pass 2 (Settings, long-press details, vibration, backup codes, notifications, mail) | Compiles and passes tests. **Not yet run in Unity or on a phone.** |
 | Voices, legacy cleanup, shop keepers | Compiles and passes tests. **Not yet run in Unity.** A listening preview of the voices was approved for a trial. |
-| Checks | `Tools/compile_check.sh` OK, `Tools/sim/test.sh` 40/40 pass, Android-only code compiles against stand-ins, and the simulators show unchanged balance. |
+| Checks | `Tools/compile_check.sh` OK, `Tools/sim/test.sh` 41/41 pass, Android-only code compiles against stand-ins, and the simulators show unchanged balance. |
 
 **First thing next session:** ask the owner to open Unity, accept the **content update to v12** (it adds the shop keepers), let it import the Mobile Notifications package, build the APK, and send screenshots of Settings, a long-press in battle, the mailbox and the shop. Red errors in the Console come first.
 
 ## The owner's rules and preferences (keep these)
 - **Every playable character is male.** Non-playable people mentioned in stories (mothers, a grandmother, a ship captain) can be any gender. Only playable heroes, and bosses based on them, must use male pronouns. The same goes for voices: they're pitched male (80-200 Hz).
 - **Each archetype is a class.** Honorable is Guardian (tank), Muscular is Striker (attack), Edgy is Afflictor (poison and paralysis), Cool is Controller (slows), Cute is Support (buffs), Princely is Healer, Suave is Duelist (crit and counter), and Roguish is Specialist (adaptive, and can use any class's weapons). Each class has 3 heroes. A hero's class comes from their personality (`CharacterData.Class`).
+- **Weapons fit their whole class.** Any hero can equip any weapon of their class, signature weapons included (a signature is "built for" its hero, not locked to him). Specialists can wield any class's weapon. Equipping is done from the **Weapon and Relic dropdowns on the hero's Stats tab** (`HeroDetailScreen.EquipRow`/`ShowMenu`, using `GameRoot.Popup`). The Gear tab still lists everything as well.
 - **Healers stay in the game, but no class should be mandatory** ("a strong pick but not a requirement"). Balance has to be checked against several team compositions.
 - **The UI redesign is on hold** ("put a pin in it"). Phone fixes are fine; don't restyle unless asked.
 - **The art is prototype art.** Several images have artists' signatures in a corner. The owner should confirm permission before any public release.

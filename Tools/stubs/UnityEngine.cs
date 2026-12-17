@@ -57,7 +57,7 @@ public enum VerticalWrapMode{Truncate,Overflow}
 public class AudioClip:Object{ public static AudioClip Create(string n,int len,int ch,int freq,bool stream){return null;} public bool SetData(float[] d,int off){return true;}  public float length; public int frequency; }
 public class AudioSource:Behaviour{ public AudioClip clip; public float volume,pitch; public bool loop,playOnAwake,isPlaying; public void Play(){} public void Stop(){} public void PlayOneShot(AudioClip c,float v){} public void PlayOneShot(AudioClip c){} }
 public static class SystemInfo{ public static string deviceUniqueIdentifier=""; }
-public static class RectTransformUtility{ public static bool ScreenPointToLocalPointInRectangle(RectTransform r,Vector2 p,Camera c,out Vector2 l){l=p;return true;} }
+public static class RectTransformUtility{ public static Vector2 WorldToScreenPoint(Camera c,Vector3 w){return new Vector2();}  public static bool ScreenPointToLocalPointInRectangle(RectTransform r,Vector2 p,Camera c,out Vector2 l){l=p;return true;} }
 public class Camera:Behaviour{ public static Camera main; public Color backgroundColor; public CameraClearFlags clearFlags; public bool orthographic; }
 public enum CameraClearFlags{Skybox=1,SolidColor=2,Depth=3,Nothing=4}
 public class AudioListener:Behaviour{}
