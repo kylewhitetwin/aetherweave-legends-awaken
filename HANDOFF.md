@@ -12,7 +12,7 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthrop
 | Phone pass 1 (fit to screen, tap effect, bigger tabs and touch areas, Back button, mini-game drag) | Built after the owner's first phone screenshots. Not yet re-checked on the phone. |
 | Phone pass 2 (Settings, long-press details, vibration, backup codes, notifications, mail) | Compiles and passes tests. **Not yet run in Unity or on a phone.** |
 | Voices, legacy cleanup, shop keepers | Compiles and passes tests. **Not yet run in Unity.** A listening preview of the voices was approved for a trial. |
-| Checks | `Tools/compile_check.sh` OK, `Tools/sim/test.sh` 41/41 pass, Android-only code compiles against stand-ins, and the simulators show unchanged balance. |
+| Checks | `Tools/compile_check.sh` OK, `Tools/sim/test.sh` 43/43 pass, Android-only code compiles against stand-ins, and the simulators show unchanged balance. |
 
 **First thing next session:** ask the owner to open Unity, accept the **content update to v12** (it adds the shop keepers), let it import the Mobile Notifications package, build the APK, and send screenshots of Settings, a long-press in battle, the mailbox and the shop. Red errors in the Console come first.
 
@@ -86,6 +86,15 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthrop
   | Supplies | Brannoc |
   | Exchange | Marrek |
   | Totem Hall | Elden |
+
+## Home, team and hero page (latest round)
+- **Home** is the companion plus one large featured-banner card on the right (`HomeScreen.BuildMenu`). The menu buttons are gone, because everything is in the top bar. Backdrop, Login and Mail sit in a column on the left. The top bar's **Events** tab is gold.
+- **The daily supply comes with the login reward:** `Login.Check` adds `dailyGems` (800) every day, plus `loginDay7Gems` on day 7, and sets `lastDaily`. The calendar shows the gems on each day.
+- **Auto party:** `Game.AutoTeam()` puts the five strongest owned heroes by power in the team (ties go to rarity). It's on the Team screen (Auto and Clear) and in the sixth cell of the battle-prep presets grid.
+- **Hero page:**
+  - Tap the art or **View art** to open `UI/ArtViewer.cs`. It's a full-screen viewer: pinch or scroll to zoom, drag to pan, double-tap to zoom, tap to hide the controls. It also switches unlocked outfits, cycles the backdrop (dark, element glow, home) and plays a voice line with a caption.
+  - **‹ ›** arrows step through the list you came from (`HeroDetailScreen.Browse`, which is the filtered and sorted Heroes grid, or your owned heroes from Team).
+  - `GameRoot.Sheet()` is the full-screen layer that Back closes.
 
 ## Key balance decisions (and why)
 - **Ascension:** +1.5% stats per rank, up to +9, +12 or +15 by rarity. Duplicates give 10, 20 or 40 Totems. (`HeroSave.awakening` and `awakeningBonus` are the ascension rank under an old name.)

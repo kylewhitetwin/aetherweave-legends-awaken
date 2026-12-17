@@ -138,7 +138,7 @@ namespace Aetherweave
             var db = Game.DB;
             var m = GameRoot.I.Modal(1400);
             var t = GameRoot.ModalTitle(m, fresh ? "Daily login · Day " + day : "Login calendar");
-            GameRoot.ModalText(m, fresh ? "Today's reward is in your inventory. Fang Crystals pay for the Fangforge weapon banner." : "Log in each day for Fang Crystals. The calendar loops after day 7.", 24, UI.Mute);
+            GameRoot.ModalText(m, fresh ? "Today's reward is in your inventory: " + db.dailyGems + " Aether Gems (your daily supply) and Fang Crystals for the Fangforge weapon banner." : "Log in each day for " + db.dailyGems + " Aether Gems and Fang Crystals. The calendar loops after day 7.", 24, UI.Mute);
             var row = UI.Node("Days", m); UI.Size(row, -1, 230);
             UI.HLayout(row, 12);
             row.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.MiddleCenter;
@@ -152,9 +152,9 @@ namespace Aetherweave
                 var dt = UI.Text(card.transform, "Day " + i, 22, today ? UI.Gold : UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
                 UI.Fill(dt.rectTransform, 4, 8, 4, 180);
                 var ic = UI.Image(card.transform, Color.white, db.fangIcon != null ? db.fangIcon : UI.Diamond, "Icon"); ic.preserveAspect = true;
-                UI.Place(ic.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 6), new Vector2(90, 90));
+                UI.Place(ic.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 18), new Vector2(80, 80));
                 int f = db.loginFangs != null && db.loginFangs.Length >= i ? db.loginFangs[i - 1] : 2;
-                var at = UI.Text(card.transform, "×" + f + (i == 7 ? "\n<size=17>+" + db.loginDay7Gems + " gems</size>" : ""), 24, UI.GoldLight, TextAnchor.LowerCenter, true, FontStyle.Bold);
+                var at = UI.Text(card.transform, "×" + f + "\n<size=17>+" + (db.dailyGems + (i == 7 ? db.loginDay7Gems : 0)).ToString("N0") + " gems</size>", 24, UI.GoldLight, TextAnchor.LowerCenter, true, FontStyle.Bold);
                 UI.Fill(at.rectTransform, 4, 4, 4, 10);
                 if (claimed)
                 {
@@ -177,8 +177,9 @@ namespace Aetherweave
             if (c == null) return;
             var h = Game.Owned(c.id);
             var area = UI.Node("Companion", root);
-            area.anchorMin = new Vector2(0, 0); area.anchorMax = new Vector2(0.72f, 1);
-            area.offsetMin = Vector2.zero; area.offsetMax = Vector2.zero;
+            // everything left of the banner card (620 wide + margins), clear of the icon column on the left
+            area.anchorMin = new Vector2(0, 0); area.anchorMax = new Vector2(1, 1);
+            area.offsetMin = new Vector2(150, 0); area.offsetMax = new Vector2(-690, 0);
 
             var glow = UI.Image(area, ElementInfo.Color(c.element) * new Color(1, 1, 1, 0.45f), UI.Soft, "Glow");
             UI.Place(glow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -10), new Vector2(900, 900));
@@ -217,76 +218,39 @@ namespace Aetherweave
 
         static GameDatabase db() { return Game.DB; }
 
+        /// <summary>
+        /// The right side of Home: one large card for the featured banner (the rest of the game is in the top bar,
+        /// and the daily supply now comes with the login reward).
+        /// </summary>
         void BuildMenu()
         {
-            var col = UI.Node("Menu", root);
-            col.anchorMin = new Vector2(1, 0); col.anchorMax = new Vector2(1, 1); col.pivot = new Vector2(1, 0.5f);
-            col.sizeDelta = new Vector2(520, -40); col.anchoredPosition = new Vector2(-30, 0);
-            UI.VLayout(col, 10, 0, TextAnchor.MiddleCenter);
-
-            var news = UI.Panel(col);
-            UI.Size(news, -1, 150);
-            UI.HLayout(news, 16, 14);
-            Sprite bannerArt = null;
             BannerData featured = null;
             foreach (var b in Game.DB.gacha.banners) if (b.enabled && b.limited) { featured = b; break; }
-            if (featured == null && Game.DB.gacha.banners.Count > 0) featured = Game.DB.gacha.banners[0];
-            if (featured != null) bannerArt = featured.image;
-            var thumb = Widgets.PortraitBox(news.transform, bannerArt, Color.white, "Thumb");
-            UI.Size(thumb, 200, 112);
-            var info = UI.Node("Info", news.transform);
-            UI.VLayout(info, 6);
-            UI.Size(info, -1, -1, 1);
-            var tag = UI.Text(info, featured != null && featured.limited ? "LIMITED BANNER" : "SUMMON", 18, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold);
-            UI.Size(tag, -1, 24);
-            var bt = UI.Text(info, featured != null ? featured.name : "Summon", 28, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(bt, -1, 36);
-            var go = UI.Button(info, "Summon", () => GameRoot.I.Navigate(ScreenId.Summon), BtnStyle.Gold, 22);
-            UI.Size(go, 180, 52);
+            if (featured == null) foreach (var b in Game.DB.gacha.banners) if (b.enabled) { featured = b; break; }
 
-            int unread = Game.UnreadAll();
-            MenuButton(col, "Campaign", "Story stages and bosses", "campaign", Element.Solar, () => GameRoot.I.Navigate(ScreenId.Campaign));
-            MenuButton(col, "Summon", "Heroes and the Fangforge weapon banner", "summon", Element.Arcane, () => GameRoot.I.Navigate(ScreenId.Summon));
-            MenuButton(col, "Heroes", unread > 0 ? unread + " new " + (unread > 1 ? "stories" : "story") + " to read" : Game.Save.heroes.Count + " of " + Game.DB.characters.Count + " recruited", "heroes", Element.Verdant, () => GameRoot.I.Navigate(ScreenId.Heroes));
-            MenuButton(col, "Team", "Power " + Game.TeamPower().ToString("N0"), "team", Element.Ember, () => GameRoot.I.Navigate(ScreenId.Team));
-            var ev = Game.DB.ActiveEvent;
-            var dg = DungeonSys.Dungeon;
-            string evSub = ev != null ? ev.displayName + (ev.DaysLeft >= 0 ? " · " + ev.DaysLeft + " days left" : "") : "Towers and the daily dungeon";
-            if (dg != null && !DungeonSys.State.started) evSub += " · dungeon ready";
-            MenuButton(col, "Events", evSub, "events", Element.Solar, () => GameRoot.I.Navigate(ScreenId.Events));
-            MenuButton(col, "Shop", "Totem Hall, tickets and supplies", "shop", Element.Solar, () => GameRoot.I.Navigate(ScreenId.Shop));
-            bool canDaily = Game.Save.lastDaily != Game.Today;
-            var daily = MenuButton(col, "Daily supply", canDaily ? "Claim " + Game.DB.dailyGems + " Aether Gems" : "Claimed today. Come back tomorrow", "daily", Element.Tide, () =>
+            var card = UI.Panel(root);
+            var crt = card.rectTransform;
+            crt.anchorMin = crt.anchorMax = new Vector2(1, 0.5f); crt.pivot = new Vector2(1, 0.5f);
+            crt.sizeDelta = new Vector2(620, 560); crt.anchoredPosition = new Vector2(-40, 10);
+            UI.Outline(card, UI.Gold, 2);
+
+            // banner art, 16:9, tap to summon
+            var art = Widgets.PortraitBox(card.transform, featured != null ? featured.image : Game.DB.keyArt, Color.white, "Art");
+            UI.Place(art.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -16), new Vector2(588, 331));
+            UI.Outline(art, UI.GoldDark, 2);
+            UI.Click(art, () => GameRoot.I.Navigate(ScreenId.Summon));
+
+            var tag = UI.Text(card.transform, featured != null && featured.limited ? "LIMITED BANNER" : "SUMMON", 20, UI.Gold, TextAnchor.UpperLeft, false, FontStyle.Bold);
+            UI.Place(tag.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -356), new Vector2(570, 28));
+            var title = UI.Text(card.transform, featured != null ? featured.name : "Summon", 36, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Bold);
+            UI.Place(title.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -384), new Vector2(570, 46));
+            if (featured != null && !string.IsNullOrEmpty(featured.subtitle))
             {
-                Game.Save.lastDaily = Game.Today;
-                Game.Save.gems += Game.DB.dailyGems;
-                Game.Commit();
-                AudioManager.I.Sfx("coin");
-                GameRoot.I.Toast("+" + Game.DB.dailyGems + " Aether Gems");
-                GameRoot.I.RefreshScreen();
-            });
-            daily.interactable = canDaily;
-        }
-
-        Button MenuButton(Transform parent, string title, string sub, string iconKey, Element fallback, Action onClick)
-        {
-            var b = UI.Button(parent, null, onClick, BtnStyle.Dark);
-            UI.Size(b, -1, 76);
-            var sprite = Game.DB.MenuIcon(iconKey);
-            Image ic;
-            if (sprite != null) { ic = UI.Image(b.transform, Color.white, sprite, "Icon"); ic.preserveAspect = true; }
-            else ic = UI.ElementIcon(b.transform, fallback, 48);
-            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(60, 60));
-            var t = UI.Text(b.transform, title, 30, UI.Gold, TextAnchor.LowerLeft, true, FontStyle.Bold);
-            UI.Fill(t.rectTransform, 84, 4, 10, 38);
-            var s = UI.Text(b.transform, sub, 20, UI.Mute, TextAnchor.UpperLeft);
-            UI.Fill(s.rectTransform, 84, 42, 10, 2);
-            // long lines (the event name, "dungeon ready") shrink to one line instead of spilling out of the button
-            s.verticalOverflow = VerticalWrapMode.Truncate;
-            s.resizeTextForBestFit = true;
-            s.resizeTextMaxSize = s.fontSize;
-            s.resizeTextMinSize = 14;
-            return b;
+                var sub = UI.Text(card.transform, featured.subtitle, 22, UI.Mute, TextAnchor.UpperLeft, false, FontStyle.Italic);
+                UI.Place(sub.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -432), new Vector2(570, 30));
+            }
+            var go = UI.Button(card.transform, "Summon", () => GameRoot.I.Navigate(ScreenId.Summon), BtnStyle.Gold, 30);
+            UI.Place(go.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(580, 72));
         }
 
         void PickCompanion()

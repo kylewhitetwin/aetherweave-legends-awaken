@@ -234,6 +234,14 @@ namespace Aetherweave
                 }, empty ? BtnStyle.Dark : BtnStyle.Chip, 17);
                 if (empty) { var cg = b.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.5f; }
             }
+            // the sixth cell: auto party (the five strongest heroes)
+            UI.Button(grid, "Auto", () =>
+            {
+                Game.AutoTeam();
+                AudioManager.I.Sfx("buff");
+                GameRoot.I.Toast("Strongest team set · Power " + Game.TeamPower().ToString("N0"));
+                if (onChanged != null) onChanged();
+            }, BtnStyle.Gold, 18);
             return box.rectTransform;
         }
 

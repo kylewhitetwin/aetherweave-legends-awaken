@@ -286,6 +286,8 @@ namespace Aetherweave
             var fangs = Game.DB.loginFangs;
             int f = fangs != null && fangs.Length >= s.loginDay ? fangs[s.loginDay - 1] : 2;
             s.fangCrystals += f;
+            s.gems += Game.DB.dailyGems; // the daily supply comes with the login reward
+            s.lastDaily = Game.Today;
             if (s.loginDay == 7) s.gems += Game.DB.loginDay7Gems;
             Game.Commit();
             return s.loginDay;

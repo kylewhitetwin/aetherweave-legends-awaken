@@ -220,7 +220,8 @@ namespace Aetherweave
             {
                 var sid = id;
                 // phones get taller, thumb-sized tabs; the bar is 96 tall either way
-                var b = UI.Button(row, id.ToString(), () => Navigate(sid), BtnStyle.Ghost, phone ? 25 : 22);
+                // Events is gold so the live event stands out
+                var b = UI.Button(row, id.ToString(), () => Navigate(sid), id == ScreenId.Events ? BtnStyle.Gold : BtnStyle.Ghost, phone ? 25 : 22);
                 UI.Size(b, phone ? 138 : 134, phone ? 76 : 58);
                 navButtons[id] = b;
                 if (id == ScreenId.Heroes)
@@ -275,6 +276,7 @@ namespace Aetherweave
                 if (kv.Key == ScreenId.Account) continue;
                 bool on = kv.Key == CurrentId || (CurrentId == ScreenId.HeroDetail && kv.Key == ScreenId.Heroes) || ((CurrentId == ScreenId.InteractRoom || CurrentId == ScreenId.Interact) && kv.Key == ScreenId.Team) || ((CurrentId == ScreenId.Event || CurrentId == ScreenId.Tower || CurrentId == ScreenId.Dungeon) && kv.Key == ScreenId.Events);
                 var txt = kv.Value.GetComponentsInChildren<Text>(true);
+                if (kv.Key == ScreenId.Events) { if (txt.Length > 0) { txt[0].color = UI.DarkText; txt[0].fontStyle = on ? FontStyle.BoldAndItalic : FontStyle.Bold; } continue; }
                 if (txt.Length > 0) txt[0].color = on ? UI.Gold : UI.Mute;
             }
             if (heroesDot != null) heroesDot.gameObject.SetActive(Game.UnreadAll() > 0);
@@ -358,6 +360,17 @@ namespace Aetherweave
             panel.transform.localScale = Vector3.one * 0.92f;
             UI.Tween(0.18f, t => { if (panel != null) panel.transform.localScale = Vector3.one * Mathf.Lerp(0.92f, 1f, UI.EaseOutBack(t)); });
             return rt;
+        }
+
+        /// <summary>A full-screen layer (the art viewer). Back closes it like a modal.</summary>
+        public RectTransform Sheet(Color bg)
+        {
+            var o = UI.Fill(UI.Node("Sheet", modalLayer));
+            var block = UI.Image(o, bg, UI.White, "Back");
+            UI.Fill(block.rectTransform);
+            block.raycastTarget = true;
+            modals.Push(o.gameObject);
+            return o;
         }
 
         /// <summary>A bare popup layer (dropdown menus): tapping outside or pressing Back closes it.</summary>

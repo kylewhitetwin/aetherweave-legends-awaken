@@ -60,6 +60,10 @@ S.loginDate=""; S.loginDay=0; int f0=S.fangCrystals; Check(Login.Check()==1 && S
 // migration
 var old=new SaveData{migrated=4}; old.heroes.Add(new HeroSave{id="pip"});
 Check(!Game.IsCurrentFormat(old) && Game.IsCurrentFormat(Game.NewSave()) && Game.NewSave().migrated==Game.SaveFormat,"old-format saves start fresh, new saves are current");
+// auto party: the strongest owned heroes, strongest first
+{ int n=Game.AutoTeam(); var tm=Game.Team(); bool sorted=true; for(int i=1;i<tm.Count;i++) if(Game.Power(tm[i-1].id)<Game.Power(tm[i].id)) sorted=false; int best=0; foreach(var oc in Game.OwnedCharacters()) best=Math.Max(best,Game.Power(oc.id)); Check(n==Math.Min(5,Game.OwnedCharacters().Count) && tm.Count==n && sorted && Game.Power(tm[0].id)==best,"auto party picks the strongest heroes ("+n+", top power "+best+")"); }
+// login includes the daily supply
+{ var S2=Game.Save; S2.loginDate=""; int g0=S2.gems; Login.Check(); Check(S2.gems>=g0+db.dailyGems && S2.lastDaily==Game.Today,"login pays the daily supply (+"+(S2.gems-g0)+" gems)"); }
 // classes
 Check(CH["bartholomew"].Class==Role.Tank && CH["durgan"].Class==Role.DPS && CH["vesper"].Class==Role.Afflictor && CH["reyn"].Class==Role.Controller && CH["pip"].Class==Role.Support && CH["elden"].Class==Role.Healer && CH["kael"].Class==Role.Vanguard && CH["jasper"].Class==Role.Specialist,"archetypes map to classes");
 Check(!WP["g_oakheart"].CanEquip(CH["durgan"]) && WP["g_oakheart"].CanEquip(CH["hector"]) && WP["g_oakheart"].CanEquip(CH["jasper"]),"class weapons: Guardian shield refuses a Striker, fits a Guardian and a Specialist");

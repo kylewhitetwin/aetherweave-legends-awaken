@@ -57,6 +57,8 @@ namespace Aetherweave
             var list = new List<CharacterData>();
             foreach (var c in Game.DB.characters) if (c != null && Match(c)) list.Add(c);
             list.Sort(Compare);
+            HeroDetailScreen.Browse = new List<string>();
+            foreach (var c in list) HeroDetailScreen.Browse.Add(c.id);
             var info = UI.Text(content, list.Count + " heroes" + (rarityF > 0 || elementF >= 0 || persF >= 0 || ownedOnly ? " match these filters" : ""), 22, UI.Mute);
             UI.Size(info, -1, 30);
             var grid = Widgets.GridOf(content, new Vector2(200, 268), list.Count, 1800);
@@ -123,6 +125,25 @@ namespace Aetherweave
 
         /// <summary>The screen the back button (and Android's Back) returns to.</summary>
         public ScreenId ReturnTo { get { return back; } }
+        /// <summary>The order of the last Heroes list (filters and sort applied), for the previous/next arrows.</summary>
+        public static List<string> Browse;
+
+        List<string> BrowseList()
+        {
+            var l = new List<string>();
+            if (back == ScreenId.Team) { foreach (var oc in Game.OwnedCharacters()) l.Add(oc.id); }
+            else if (Browse != null && Browse.Contains(c.id)) l.AddRange(Browse);
+            else foreach (var ac in Game.DB.characters) if (ac != null) l.Add(ac.id);
+            return l;
+        }
+
+        void Open(CharacterData other)
+        {
+            if (other == null) return;
+            BackTo = back; StartTab = tab;
+            GameRoot.I.Navigate(ScreenId.HeroDetail, other);
+        }
+
         public HeroDetailScreen(CharacterData c) { this.c = c; tab = StartTab; StartTab = 0; back = BackTo; BackTo = ScreenId.Heroes; }
 
         public override void Build()
@@ -144,6 +165,23 @@ namespace Aetherweave
             UI.Fill(art.rectTransform, 6, 6, 6, 6);
             var st = AscensionUI.Stars(frame.transform, c, 38);
             UI.Place(st, new Vector2(0, 0), new Vector2(0, 0), new Vector2(22, 20), new Vector2(c.rarity * 39, 38));
+            // art viewer: tap the art, or the button
+            int cos = own ? h.costume : 0;
+            UI.Click(art, () => ArtViewer.Show(c, cos));
+            var view = UI.Button(frame.transform, "View art", () => ArtViewer.Show(c, cos), BtnStyle.Dark, 20);
+            UI.Place(view.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-14, 16), new Vector2(150, 48));
+            // previous / next hero in the list you came from
+            var ring = BrowseList();
+            if (ring.Count > 1)
+            {
+                int at = Mathf.Max(0, ring.IndexOf(c.id));
+                var prev = Game.DB.Character(ring[(at + ring.Count - 1) % ring.Count]);
+                var next = Game.DB.Character(ring[(at + 1) % ring.Count]);
+                var pb = UI.Button(root, "‹", () => Open(prev), BtnStyle.Dark, 44);
+                UI.Place(pb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 0.5f), new Vector2(50, -406), new Vector2(64, 120));
+                var nb = UI.Button(root, "›", () => Open(next), BtnStyle.Dark, 44);
+                UI.Place(nb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(1, 0.5f), new Vector2(650, -406), new Vector2(64, 120));
+            }
 
             var right = UI.Node("Info", root);
             right.anchorMin = new Vector2(0, 0); right.anchorMax = new Vector2(1, 1);
@@ -694,6 +732,8 @@ namespace Aetherweave
             UI.HLayout(syn, 24, 14);
             var pw = UI.Text(syn.transform, "Power " + Game.TeamPower().ToString("N0"), 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(pw, 300, 50);
+            UI.Size(UI.Button(syn.transform, "Auto", () => { Game.AutoTeam(); AudioManager.I.Sfx("buff"); GameRoot.I.Toast("Strongest team set · Power " + Game.TeamPower().ToString("N0")); Rebuild(); }, BtnStyle.Gold, 24), 130, 52);
+            UI.Size(UI.Button(syn.transform, "Clear", () => { for (int i = 0; i < Game.Save.team.Count; i++) Game.Save.team[i] = ""; Game.Commit(); Rebuild(); }, BtnStyle.Dark, 22), 110, 52);
             foreach (var kv in res)
             {
                 UI.ElementIcon(syn.transform, kv.Key, 36);

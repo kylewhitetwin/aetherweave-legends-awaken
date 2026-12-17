@@ -42,7 +42,7 @@ namespace Aetherweave
             {
                 case ShopItemKind.Gems:
                     does = "The premium currency. " + pull + " gems buy one summon on a hero banner (" + (pull * 10).ToString("N0") + " for ten). Also refills stamina and buys Totems and Fang Crystals in the Shop.";
-                    get = "Daily supply on Home (" + db.dailyGems + " a day), first clears of stages, day 7 of the login calendar, events, towers, redeem codes and mail."; break;
+                    get = "The daily login (" + db.dailyGems + " a day, more on day 7), first clears of stages, events, towers, redeem codes and mail."; break;
                 case ShopItemKind.Gold:
                     does = "Levels up heroes and their moves, buys gifts that raise bond, and pays for many Shop items.";
                     get = "Battles, events, towers, salvaging relics, and trading Aether Gems in the Shop."; break;

@@ -239,6 +239,17 @@ namespace Aetherweave
             return true;
         }
 
+        /// <summary>Auto party: the five strongest owned heroes by power (ties go to higher rarity). Returns how many were placed.</summary>
+        public static int AutoTeam()
+        {
+            var owned = OwnedCharacters();
+            owned.Sort((a, b) => { int d = Power(b.id).CompareTo(Power(a.id)); return d != 0 ? d : b.rarity.CompareTo(a.rarity); });
+            while (Save.team.Count < 5) Save.team.Add("");
+            for (int i = 0; i < 5; i++) Save.team[i] = i < owned.Count ? owned[i].id : "";
+            Commit();
+            return Mathf.Min(5, owned.Count);
+        }
+
         public static int TeamPower()
         {
             int p = 0;

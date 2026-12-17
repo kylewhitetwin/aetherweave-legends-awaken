@@ -86,7 +86,7 @@ public class EventSystem:UIBehaviour{ public static EventSystem current; }
 public class BaseInputModule:UIBehaviour{}
 public class StandaloneInputModule:BaseInputModule{}
 public class BaseEventData{}
-public class PointerEventData:BaseEventData{ public bool dragging,eligibleForClick; public Vector2 pressPosition,delta;  public Vector2 position; public Camera pressEventCamera,enterEventCamera; }
+public class PointerEventData:BaseEventData{ public bool dragging,eligibleForClick; public Vector2 scrollDelta; public int clickCount; public Vector2 pressPosition,delta;  public Vector2 position; public Camera pressEventCamera,enterEventCamera; }
 public interface IEventSystemHandler{}
 public interface IPointerClickHandler:IEventSystemHandler{ void OnPointerClick(PointerEventData e); }
 public interface IPointerDownHandler:IEventSystemHandler{ void OnPointerDown(PointerEventData e); }
@@ -94,7 +94,7 @@ public interface IPointerUpHandler:IEventSystemHandler{ void OnPointerUp(Pointer
 public interface IPointerEnterHandler:IEventSystemHandler{ void OnPointerEnter(PointerEventData e); }
 public interface IPointerExitHandler:IEventSystemHandler{ void OnPointerExit(PointerEventData e); }
 public interface IPointerMoveHandler:IEventSystemHandler{ void OnPointerMove(PointerEventData e); }
-public interface IDragHandler:IEventSystemHandler{ void OnDrag(PointerEventData e); } public interface IBeginDragHandler:IEventSystemHandler{ void OnBeginDrag(PointerEventData e); } public interface IEndDragHandler:IEventSystemHandler{ void OnEndDrag(PointerEventData e); }
+public interface IDragHandler:IEventSystemHandler{ void OnDrag(PointerEventData e); } public interface IScrollHandler:IEventSystemHandler{ void OnScroll(PointerEventData e); } public interface IBeginDragHandler:IEventSystemHandler{ void OnBeginDrag(PointerEventData e); } public interface IEndDragHandler:IEventSystemHandler{ void OnEndDrag(PointerEventData e); }
 }
 namespace UnityEngine.UI{
 using UnityEngine.EventSystems; using UnityEngine.Events;
