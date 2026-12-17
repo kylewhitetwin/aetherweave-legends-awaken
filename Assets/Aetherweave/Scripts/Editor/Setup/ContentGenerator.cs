@@ -20,7 +20,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 12;
+        public const int ContentVersion = 13;
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -172,6 +172,22 @@ namespace Aetherweave.EditorTools
             db.relicIcons = new List<Sprite>();
             for (int ri = 0; ri < 6; ri++) { var rs = LoadSprite(Root + "/Art/Relics/relic_" + ri + ".png"); if (rs != null) db.relicIcons.Add(rs); }
             if (db.titleMusic == null) db.titleMusic = AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Audio/Music/music_home.wav");
+            if (db.contentVersion < 13)
+            {
+                // skills got their own cooldowns (3 to 5 turns by strength); the slower skills hit harder or last longer to make up for it
+                var fresh = ScriptableObject.CreateInstance<BattleConfig>();
+                battle.blastPower = fresh.blastPower; battle.healPercent = fresh.healPercent; battle.healAtkRatio = fresh.healAtkRatio;
+                battle.rallyAtkUp = fresh.rallyAtkUp; battle.rallyTurns = fresh.rallyTurns; battle.rallyEnergy = fresh.rallyEnergy;
+                battle.shockPower = fresh.shockPower; battle.hinderPower = fresh.hinderPower;
+                battle.inspireAtkUp = fresh.inspireAtkUp; battle.inspireSpdUp = fresh.inspireSpdUp; battle.inspireTurns = fresh.inspireTurns; battle.inspireEnergy = fresh.inspireEnergy;
+                battle.strikeCooldown = fresh.strikeCooldown; battle.blastCooldown = fresh.blastCooldown; battle.hexCooldown = fresh.hexCooldown;
+                battle.pounceCooldown = fresh.pounceCooldown; battle.guardCooldown = fresh.guardCooldown; battle.healCooldown = fresh.healCooldown;
+                battle.rallyCooldown = fresh.rallyCooldown; battle.venomCooldown = fresh.venomCooldown; battle.shockCooldown = fresh.shockCooldown;
+                battle.hinderCooldown = fresh.hinderCooldown; battle.riposteCooldown = fresh.riposteCooldown; battle.trickCooldown = fresh.trickCooldown;
+                battle.inspireCooldown = fresh.inspireCooldown; battle.maxSkillCooldown = fresh.maxSkillCooldown;
+                UnityEngine.Object.DestroyImmediate(fresh);
+                EditorUtility.SetDirty(battle);
+            }
             if (db.contentVersion < 9) MaleTextFixes(db);
             if (db.contentVersion < 6)
             {

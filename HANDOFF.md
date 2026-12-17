@@ -12,7 +12,7 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthrop
 | Phone pass 1 (fit to screen, tap effect, bigger tabs and touch areas, Back button, mini-game drag) | Built after the owner's first phone screenshots. Not yet re-checked on the phone. |
 | Phone pass 2 (Settings, long-press details, vibration, backup codes, notifications, mail) | Compiles and passes tests. **Not yet run in Unity or on a phone.** |
 | Voices, legacy cleanup, shop keepers | Compiles and passes tests. **Not yet run in Unity.** A listening preview of the voices was approved for a trial. |
-| Checks | `Tools/compile_check.sh` OK, `Tools/sim/test.sh` 46/46 pass, Android-only code compiles against stand-ins, and the simulators show unchanged balance. |
+| Checks | `Tools/compile_check.sh` OK, `Tools/sim/test.sh` 48/48 pass, Android-only code compiles against stand-ins, and the simulators show unchanged balance. |
 
 **First thing next session:** ask the owner to open Unity, accept the **content update to v12** (it adds the shop keepers), let it import the Mobile Notifications package, build the APK, and send screenshots of Settings, a long-press in battle, the mailbox and the shop. Red errors in the Console come first.
 
@@ -29,6 +29,7 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthrop
 ## How to work on it without breaking things
 - **Workflow used so far:** edit in a cloud copy, run the checks, confirm the files on the PC haven't changed since the last write (compare modification times and contents), then write them into the Desktop project. Unity creates the `.meta` files for new scripts.
 - **Check your work:** run `Tools/compile_check.sh` and `Tools/sim/test.sh` (they need `mono` and `python3`). Android-only code (`#if UNITY_ANDROID`: notifications, vibration) isn't covered by the stubs. Compile it with `-define:UNITY_ANDROID` and small stand-ins for `AndroidJavaObject` and `Unity.Notifications.Android`. When new code uses a Unity API the stubs lack, add it to `Tools/stubs` with the real signature.
+- **Balance sims use the code defaults in `BattleConfig.cs`**, not the asset, so keep the two in step (they matched again as of content version 13). To try other numbers without editing code, set `AW_CFG`, for example `AW_CFG="blastPower=1.5,inspireCooldown=4" Tools/sim/campaign.sh`. It works with `campaign.sh` and `run.sh`.
 - **Content updates are versioned.** `ContentGenerator.ContentVersion` is **12** (v12 added the shop counter keepers). When the project opens with an older version, Unity offers an update. Update mode rebuilds monsters, stages, stage and event stories, the shop, events, towers, weapons and the dungeon. It **keeps** hero assets, hero stories and banners. So:
   - If you change hero fields, tap lines or episode text, add an `if (db.contentVersion < N)` patch in `Generate()` (see `MaleTextFixes`).
   - New serialized fields on existing config assets keep their stored values, so set them in a version-gated block.
@@ -109,11 +110,17 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthrop
 - **Character pity:** soft pity from summon 40, hard pity at 50, and a 5% base rate for 5★. **Weapon banner:** 8% 5★ and 25% 4★, hard pity at 40, and a 4★ every 8 summons.
 - **Poison respects DEF.** **Guardians were toned down** to 8% damage reduction and 10%/12% shields, and enemies follow a taunt only 55% of the time.
 - **Healers:** +30% healing, heals cleanse, and overheal becomes a shield of up to 20% max HP. **Specialists:** +12% skill and ultimate power. **Support's** +15 starting energy applies once per team.
+- **Skill cooldowns follow skill strength** (owner's request). Strike, Hex, Pounce, Guard, Venom, Riposte and Trick wait 3 turns. Blast, Heal, Rally, Shock and Hinder wait 4, and Inspire waits 5. Nothing waits longer than `maxSkillCooldown` (5), including a hero's own override. Every skill is ready at the start of a battle. The slower skills got stronger so overall balance stays where it was:
+  - Blast: 110% to 140% ATK. Shock: 140% to 185%. Hinder: 210% to 275%.
+  - Heal: 12% max HP plus 60% ATK, now 15% plus 75%.
+  - Rally: +30% ATK for 2 turns and +10 energy, now +35% for 3 turns and +15.
+  - Inspire: +25% ATK and +15% SPD for 3 turns with +10 energy, now +30% and +20% for 4 turns with +20.
+  - The sims are back within a few points of the old numbers (campaign levels, towers, trials, class win rates). Content version 13 writes these numbers into an existing project's BattleConfig.
 - **Prism Spire's Solar floors are about 15% lower** (the Solar heroes have little damage).
 - **Current results:**
   - Dungeon floor 10: a maxed Healer team clears it about 96% of the time and a maxed Guardian team about 93%. An all-damage team clears it about 38% of the time, and a nearly maxed team about 50%.
   - Towers: floor 25 needs a nearly maxed or maxed team.
-  - Event trials sit at levels 36, 41 and 47. With MID investment, a starter team wins 100%, 100% and 77%, and a 5★ team 100%, 100% and 87%.
+  - Event trials sit at levels 36, 41 and 47. With MID investment, a starter team wins 100%, 100% and 85%, and a 5★ team 100%, 100% and 92%.
 
 ## Known issues and open questions
 1. **Phone pass 2, voices and shop keepers are untested in Unity or on the phone.** Expect a few layout overflows from the bigger text and the new popups. The Settings modal is the tallest new UI (about 900 of 984 units).

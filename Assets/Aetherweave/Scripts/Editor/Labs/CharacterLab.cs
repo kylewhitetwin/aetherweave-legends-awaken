@@ -205,7 +205,7 @@ namespace Aetherweave.EditorTools
             GUILayout.Space(8);
             Props("ultimate");
             EditorGUILayout.LabelField("In game: " + db.battle.DescribeUltimate(selected.ultimate), LabUtil.Wrap);
-            EditorGUILayout.HelpBox("Power -1 and cooldown -1 use the defaults in the Battle Lab. Effects are edited in the Battle Effects tab at the top.", MessageType.None);
+            EditorGUILayout.HelpBox("Power -1 and cooldown -1 use the defaults for the skill type in the Battle Lab (cooldowns are capped at its Max Skill Cooldown). Effects are edited in the Battle Effects tab at the top.", MessageType.None);
             EditorGUILayout.BeginHorizontal();
             if (selected.skill.effect != null && GUILayout.Button("Edit skill effect")) { mode = 1; selectedEffect = selected.skill.effect; }
             if (selected.ultimate.effect != null && GUILayout.Button("Edit ultimate effect")) { mode = 1; selectedEffect = selected.ultimate.effect; }

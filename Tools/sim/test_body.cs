@@ -83,4 +83,18 @@ Check(T1.Contains("Counter stance") && T1.Contains("Counter!"),"Duelists counter
 Check(T1.Exists(x=>x.StartsWith("Trick:")) && T1.Exists(x=>x.StartsWith("Gambit:")),"Specialists adapt (" + string.Join(", ", T1.FindAll(x=>x.StartsWith("Trick:")||x.StartsWith("Gambit:")).ToArray()).Substring(0,60) + "...)");
 var T2=Texts(new[]{"pip","elden","bartholomew","kael","durgan"});
 Check(T2.Count>0,"support/healer/guardian team fights");
+// skill cooldowns follow skill strength, capped
+{ int mx=0; foreach(SkillType ty in Enum.GetValues(typeof(SkillType))){ int c1=cfg.SkillCooldown(new SkillData{type=ty}); if(c1>mx) mx=c1; if(c1<1) mx=99; }
+  Check(cfg.SkillCooldown(new SkillData{type=SkillType.Inspire})==5 && cfg.SkillCooldown(new SkillData{type=SkillType.Strike})==3 && cfg.SkillCooldown(new SkillData{type=SkillType.Heal})==4 && mx==cfg.maxSkillCooldown && cfg.SkillCooldown(new SkillData{type=SkillType.Strike,cooldown=9})==cfg.maxSkillCooldown,"skill cooldowns run 3 to "+mx+" turns by strength, overrides capped");
+  var st=new StageData(); st.level=30; st.waves=new List<EnemyWave>(); var wave=new EnemyWave(); wave.enemies.Add(EN["boss_caelum"]); st.waves.Add(wave);
+  var team=new List<HeroEntry>(); foreach(var id in new[]{"tezca","durgan","toma","bartholomew","elden"}) team.Add(new HeroEntry{character=CH[id],stats=Game.BaseStats(CH[id],cfg,40,0,0)});
+  var b=new BattleEngine(st,team,cfg,5); b.NextWave(); var turns=new Dictionary<string,int>(); var last=new Dictionary<string,int>(); var gaps=new Dictionary<string,List<int>>(); bool firstReady=true;
+  while(!b.over && b.totalTurns<300){ var step=b.Advance(); if(step!=BattleStep.HeroTurn){ if(step==BattleStep.EnemyTurn){ b.EnemyAct(b.current); b.EndTurn(b.current);} if(step==BattleStep.Victory||step==BattleStep.Defeat) break; continue; }
+    var u=b.current; string id=u.hero.id; turns[id]=(turns.ContainsKey(id)?turns[id]:0)+1;
+    if(turns[id]==1 && !b.CanUse(u,ActionKind.Skill)) firstReady=false;
+    if(b.CanUse(u,ActionKind.Skill)){ if(last.ContainsKey(id)){ if(!gaps.ContainsKey(id)) gaps[id]=new List<int>(); gaps[id].Add(turns[id]-last[id]); } last[id]=turns[id]; BattleUnit t=b.DefaultTarget(u); b.HeroAct(u,ActionKind.Skill,t); } else b.HeroAct(u,ActionKind.Attack,b.DefaultTarget(u));
+    b.EndTurn(u); }
+  bool ok=firstReady && gaps.ContainsKey("tezca") && gaps.ContainsKey("durgan") && gaps.ContainsKey("toma");
+  if(ok){ foreach(var g in gaps["tezca"]) if(g!=5) ok=false; foreach(var g in gaps["durgan"]) if(g!=4) ok=false; foreach(var g in gaps["toma"]) if(g!=4) ok=false; }
+  string gs="tezca turns "+(turns.ContainsKey("tezca")?turns["tezca"]:0)+" "; foreach(var kv in gaps) gs+=kv.Key+":"+string.Join(",",kv.Value.ConvertAll(x=>x.ToString()).ToArray())+" "; Check(ok,"in battle skills start ready, then Inspire waits 5 turns, Blast and Rally 4 ("+gs+(firstReady?"":"first not ready")+")"); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

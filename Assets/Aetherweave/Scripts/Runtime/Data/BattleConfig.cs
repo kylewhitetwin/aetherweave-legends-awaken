@@ -21,8 +21,25 @@ namespace Aetherweave
         public float energyOnSkill = 10f;
         public float energyWhenHit = 5f;
         public float ultimateCost = 100f;
-        public int skillCooldown = 3;
         public int buffTurns = 2;
+
+        [Header("Skill cooldowns")]
+        [Tooltip("Turns a skill waits after use. Stronger skills wait longer. Every skill is ready at the start of a battle.")]
+        public int strikeCooldown = 3;
+        public int blastCooldown = 4;
+        public int hexCooldown = 3;
+        public int pounceCooldown = 3;
+        public int guardCooldown = 3;
+        public int healCooldown = 4;
+        public int rallyCooldown = 4;
+        public int venomCooldown = 3;
+        public int shockCooldown = 4;
+        public int hinderCooldown = 4;
+        public int riposteCooldown = 3;
+        public int trickCooldown = 3;
+        public int inspireCooldown = 5;
+        [Tooltip("No skill waits longer than this, including a hero's own cooldown override.")]
+        public int maxSkillCooldown = 5;
 
         [Header("Move levels")]
         [Tooltip("Highest level for Attack, Skill and Ultimate.")]
@@ -50,27 +67,32 @@ namespace Aetherweave
 
         [Header("Skill defaults")]
         public float strikePower = 2.2f;
-        public float blastPower = 1.1f;
+        public float blastPower = 1.4f;
         public float hexPower = 1.6f;
         [Range(0, 1)] public float hexDefenseDown = 0.3f;
         public float pouncePower = 1.7f;
         public float pounceTeamEnergy = 15f;
-        [Range(0, 1)] public float guardShield = 0.12f;
-        [Range(0, 1)] public float healPercent = 0.12f;
-        public float healAtkRatio = 0.6f;
-        [Range(0, 1)] public float rallyAtkUp = 0.25f;
-        public float rallyEnergy = 10f;
+        [Range(0, 1)] public float guardShield = 0.15f;
+        [Range(0, 1)] public float healPercent = 0.15f;
+        public float healAtkRatio = 0.75f;
+        [Range(0, 1)] public float rallyAtkUp = 0.35f;
+        public float rallyEnergy = 15f;
+        [Tooltip("Turns Rally's ATK boost lasts.")]
+        public int rallyTurns = 3;
 
         [Header("Class skills")]
         public float venomPower = 1.7f;
-        public float shockPower = 1.4f;
-        public float hinderPower = 2.1f;
+        public float shockPower = 1.85f;
+        public float hinderPower = 2.75f;
         public float ripostePower = 2.0f;
         [Tooltip("Counterattack power while a Duelist's Riposte stance holds.")]
         public float counterPower = 0.9f;
         public float trickPower = 1.75f;
-        [Range(0, 1)] public float inspireAtkUp = 0.25f;
-        [Range(0, 1)] public float inspireSpdUp = 0.15f;
+        [Range(0, 1)] public float inspireAtkUp = 0.3f;
+        [Range(0, 1)] public float inspireSpdUp = 0.2f;
+        [Tooltip("Turns Inspire's boosts last.")]
+        public int inspireTurns = 4;
+        public float inspireEnergy = 20f;
 
         [Header("Status effects")]
         [Tooltip("Poison damage each turn, as a share of the poisoner's ATK (reduced by DEF like a hit, never crits).")]
@@ -112,7 +134,7 @@ namespace Aetherweave
         public float eclipsePower = 2f;
         [Range(0, 1)] public float sanctuaryHeal = 0.25f;
         [Range(0, 1)] public float sanctuaryShield = 0.1f;
-        [Range(0, 1)] public float bulwarkShield = 0.1f;
+        [Range(0, 1)] public float bulwarkShield = 0.15f;
         public float plaguePower = 1.6f;
         public float stormPower = 1.45f;
         public float stasisPower = 2.2f;
@@ -266,7 +288,32 @@ namespace Aetherweave
             return 1f;
         }
 
-        public int SkillCooldown(SkillData s) { return s.cooldown >= 0 ? s.cooldown : skillCooldown; }
+        public int SkillCooldown(SkillData s)
+        {
+            int cd = s.cooldown >= 0 ? s.cooldown : TypeCooldown(s.type);
+            return Mathf.Clamp(cd, 1, Mathf.Max(1, maxSkillCooldown));
+        }
+
+        public int TypeCooldown(SkillType t)
+        {
+            switch (t)
+            {
+                case SkillType.Strike: return strikeCooldown;
+                case SkillType.Blast: return blastCooldown;
+                case SkillType.Hex: return hexCooldown;
+                case SkillType.Pounce: return pounceCooldown;
+                case SkillType.Guard: return guardCooldown;
+                case SkillType.Heal: return healCooldown;
+                case SkillType.Rally: return rallyCooldown;
+                case SkillType.Venom: return venomCooldown;
+                case SkillType.Shock: return shockCooldown;
+                case SkillType.Hinder: return hinderCooldown;
+                case SkillType.Riposte: return riposteCooldown;
+                case SkillType.Trick: return trickCooldown;
+                case SkillType.Inspire: return inspireCooldown;
+            }
+            return 3;
+        }
 
         public string DescribeSkill(SkillData s)
         {
@@ -281,13 +328,13 @@ namespace Aetherweave
                 case SkillType.Pounce: return "Leaping strike for " + Pct(p) + " ATK; the party gains " + pounceTeamEnergy + " energy." + cd;
                 case SkillType.Guard: return "Taunts enemies for " + buffTurns + " turns and raises a shield worth " + Pct(p) + " max HP." + cd;
                 case SkillType.Heal: return "Restores " + Pct(p) + " max HP plus " + Pct(healAtkRatio) + " ATK to every ally." + cd;
-                case SkillType.Rally: return "Party ATK +" + Pct(p) + " for " + buffTurns + " turns and +" + rallyEnergy + " energy." + cd;
+                case SkillType.Rally: return "Party ATK +" + Pct(p) + " for " + rallyTurns + " turns and +" + rallyEnergy + " energy." + cd;
                 case SkillType.Venom: return "Hits one enemy for " + Pct(p) + " ATK and poisons it for " + poisonTurns + " turns (" + Pct(poisonPower) + " ATK each turn). Hits already-poisoned foes 30% harder." + cd;
                 case SkillType.Shock: return "Hits one enemy for " + Pct(p) + " ATK and paralyzes it for " + paralyzeTurns + " turns (" + Pct(paralyzeSkip) + " chance to lose each turn; bosses " + Pct(bossParalyzeSkip) + ")." + cd;
                 case SkillType.Hinder: return "Hits one enemy for " + Pct(p) + " ATK, slows it by " + Pct(slowAmount) + " SPD (and " + Pct(slowDamageDown) + " damage) for " + buffTurns + " turns and pushes its turn back." + cd;
                 case SkillType.Riposte: return "A fast strike for " + Pct(p) + " ATK, then SPD +20% and a counter stance: the next enemy hit is answered with " + Pct(counterPower) + " ATK." + cd;
                 case SkillType.Trick: return "Adapts to the fight: heals a badly hurt ally, executes a weakened foe, poisons a fresh one, or breaks a poisoned one's DEF. Base power " + Pct(p) + " ATK." + cd;
-                case SkillType.Inspire: return "Party ATK +" + Pct(p) + " and SPD +" + Pct(inspireSpdUp) + " for " + (buffTurns + 1) + " turns, and +10 energy." + cd;
+                case SkillType.Inspire: return "Party ATK +" + Pct(p) + " and SPD +" + Pct(inspireSpdUp) + " for " + inspireTurns + " turns, and +" + inspireEnergy + " energy." + cd;
             }
             return "";
         }

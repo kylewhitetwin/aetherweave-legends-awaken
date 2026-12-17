@@ -345,7 +345,7 @@ namespace Aetherweave
                     foreach (var a in Allies(u)) Heal(u, a, a.maxHp * p + u.atk * cfg.healAtkRatio, ev, s.effect);
                     break;
                 case SkillType.Rally:
-                    foreach (var a in Allies(u)) { AddBuff(a, StatKind.ATK, p, ev); GainEnergy(a, cfg.rallyEnergy); }
+                    foreach (var a in Allies(u)) { AddBuff(a, StatKind.ATK, p, ev, cfg.rallyTurns); GainEnergy(a, cfg.rallyEnergy); }
                     break;
                 case SkillType.Venom:
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
@@ -376,9 +376,9 @@ namespace Aetherweave
                 case SkillType.Inspire:
                     foreach (var a in Allies(u))
                     {
-                        AddBuff(a, StatKind.ATK, p, ev, cfg.buffTurns + 1);
-                        AddBuff(a, StatKind.SPD, cfg.inspireSpdUp, ev, cfg.buffTurns + 1);
-                        GainEnergy(a, 10);
+                        AddBuff(a, StatKind.ATK, p, ev, cfg.inspireTurns);
+                        AddBuff(a, StatKind.SPD, cfg.inspireSpdUp, ev, cfg.inspireTurns);
+                        GainEnergy(a, cfg.inspireEnergy);
                     }
                     break;
             }
