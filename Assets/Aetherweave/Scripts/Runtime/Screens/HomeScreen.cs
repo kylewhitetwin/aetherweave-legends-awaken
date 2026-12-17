@@ -43,8 +43,9 @@ namespace Aetherweave
         void BuildCorner()
         {
             var bar = UI.Node("Corner", root);
-            UI.Place(bar, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(260, 84));
-            UI.HLayout(bar, 14);
+            // a column down the left edge, clear of the companion's speech bubble
+            UI.Place(bar, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(110, 3 * 84 + 2 * 14));
+            UI.VLayout(bar, 14);
             RoundIcon(bar, "background", "Backdrop", PickBackground);
             RoundIcon(bar, "login", "Login", () => ShowLogin(Game.Save.loginDay, false));
             var mail = RoundIcon(bar, "mail", "Mail", MailUI.Show);
