@@ -165,14 +165,8 @@ namespace Aetherweave
             var l = new List<CharacterData>();
             foreach (var c in Game.DB.characters)
                 if (c != null && c.rarity == 4 && c.inGachaPool && !c.limited && Game.Owned(c.id) == null) l.Add(c);
-            l.Sort((a, b) => Recommended(b).CompareTo(Recommended(a)) != 0 ? Recommended(b).CompareTo(Recommended(a)) : string.Compare(a.displayName, b.displayName, StringComparison.Ordinal));
+            l.Sort((a, b) => string.Compare(a.displayName, b.displayName, StringComparison.Ordinal));
             return l;
-        }
-
-        /// <summary>Strong first picks: they carry the starter team through the campaign bosses (see the campaign sim).</summary>
-        public static bool Recommended(CharacterData c)
-        {
-            return c != null && (c.id == "kael" || c.id == "griff" || c.id == "marrek" || c.id == "ishan" || c.id == "brannoc");
         }
 
         /// <summary>One line on what a class does in a team, for the picker.</summary>

@@ -44,7 +44,12 @@ namespace Aetherweave
             string status = cleared ? "<color=#7ee0a0><b>Cleared</b></color>" : open ? "" : "Locked";
             var info = UI.Text(card.transform, "<color=" + (power >= s.RecommendedPower ? "#bdb0c9" : "#ff9a8a") + ">Power " + s.RecommendedPower.ToString("N0") + "  ·  " + s.waves.Count + " waves</color>\n" + (status == "" ? "<color=#ffc54a>Next</color>" : status), 19, UI.Mute);
             UI.Size(info, -1, 50);
-            if (open) TutorialCoach.Mark("stage_" + s.id, UI.Click(card, () => Prepare(s)));
+            if (open) TutorialCoach.Mark("stage_" + s.id, UI.Click(card, () =>
+            {
+                // during the tutorial, new features are shown before the next stage
+                if (TutorialCoach.I != null && TutorialCoach.I.Pending()) { GameRoot.I.Toast("Bartholomew has something new to show you first"); return; }
+                Prepare(s);
+            }));
         }
 
         public static bool playIntro = true;

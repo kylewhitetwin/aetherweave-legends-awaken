@@ -13,7 +13,9 @@ namespace Aetherweave
             public BattleUnit unit;
             public RectTransform rt;
             public Image art, frame, hp, shield, energy, marker, weak, glow, ultGlow, ultRim, aura, auraRim;
-            public Text status;
+            public RectTransform status;
+            public string statusKey = "";
+            public float width;
             public CanvasGroup group;
             public Vector2 home;
             public float phase, bob, w, h;
@@ -399,9 +401,12 @@ namespace Aetherweave
             v.weak = UI.Image(v.rt, new Color32(255, 208, 74, 255), UI.RoundedSmall, "Weak");
             UI.Place(v.weak.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(10, -8), new Vector2(78, 28));
             var wt = UI.Text(v.weak.transform, "WEAK", 17, new Color32(58, 26, 0, 255), TextAnchor.MiddleCenter, false, FontStyle.Bold); UI.Fill(wt.rectTransform);
-            v.status = UI.Text(v.rt, "", 16, Color.white, TextAnchor.UpperLeft, false, FontStyle.Bold);
-            UI.Place(v.status.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(8, -8), new Vector2(w - 16, 60));
-            UI.Shadow(v.status, 2);
+            // status effects as a row of icons (hold the fighter for what each one means)
+            v.status = UI.Node("Status", v.rt);
+            UI.Place(v.status, new Vector2(0, 1), new Vector2(0, 1), new Vector2(6, -6), new Vector2(w - 12, 40));
+            v.status.pivot = new Vector2(0, 1);
+            UI.HLayout(v.status, 3, 0, TextAnchor.UpperLeft);
+            v.width = w;
             if (!u.isHero) UI.Click(v.frame, () => Select(u));
             UI.Hold(v.frame, () => UnitInfo(u));
             views[u.uid] = v;
@@ -442,15 +447,52 @@ namespace Aetherweave
             }
             bool weak = !u.isHero && eng.current != null && eng.current.isHero && ElementInfo.Beats(eng.current.element, u.element);
             v.weak.gameObject.SetActive(weak && !u.dead);
-            var s = "";
-            if (u.taunt > 0) s += "<color=#ffe08a>TAUNT</color>  ";
-            if (u.defending) s += "<color=#bfe4ff>GUARD</color>  ";
-            if (u.enraged) s += "<color=#ff7a5a>ENRAGED</color>  ";
-            if (u.poisonTurns > 0) s += "<color=#b4f06a>POISON " + u.poisonTurns + "</color>  ";
-            if (u.paralyzed > 0) s += "<color=#ffe45a>PARALYZED</color>  ";
-            if (u.counter) s += "<color=#ffd0f0>COUNTER</color>  ";
-            foreach (var b in u.buffs) s += (b.value > 0 ? "<color=#9f9>" : "<color=#f99>") + b.stat + (b.value > 0 ? "↑" : "↓") + "</color> ";
-            v.status.text = s;
+            StatusIcons(v);
+        }
+
+        /// <summary>One icon per status: taunt, guard, enraged, poison (turns), paralyzed, counter, and a stat icon with a green or red arrow per buff.</summary>
+        void StatusIcons(UnitView v)
+        {
+            var u = v.unit;
+            var list = new List<string>();
+            if (!u.dead)
+            {
+                if (u.taunt > 0) list.Add("st_taunt|" + u.taunt);
+                if (u.defending) list.Add("st_guard|");
+                if (u.enraged) list.Add("st_enraged|");
+                if (u.poisonTurns > 0) list.Add("st_poison|" + u.poisonTurns);
+                if (u.paralyzed > 0) list.Add("st_paralyze|" + u.paralyzed);
+                if (u.counter) list.Add("st_counter|");
+                foreach (var b in u.buffs) list.Add("st_" + b.stat.ToString().ToLowerInvariant() + "|" + b.turns + "|" + (b.value > 0 ? "up" : "down"));
+            }
+            string key = string.Join(",", list.ToArray());
+            if (key == v.statusKey) return;
+            v.statusKey = key;
+            for (int i = v.status.childCount - 1; i >= 0; i--) { var old = v.status.GetChild(i).gameObject; old.SetActive(false); old.transform.SetParent(null, false); Object.Destroy(old); }
+            if (list.Count == 0) return;
+            float size = Mathf.Min(38f, (v.width - 12f) / list.Count - 3f);
+            foreach (var entry in list)
+            {
+                var parts = entry.Split('|');
+                var cell = UI.Node("S", v.status);
+                UI.Size(cell, size, size);
+                var ic = UI.Image(cell, Color.white, Game.DB.MenuIcon(parts[0]), "Icon");
+                ic.preserveAspect = true; ic.raycastTarget = false;
+                UI.Fill(ic.rectTransform);
+                if (parts.Length > 2)
+                {
+                    var ar = UI.Image(cell, Color.white, Game.DB.MenuIcon(parts[2] == "up" ? "st_up" : "st_down"), "Arrow");
+                    ar.preserveAspect = true; ar.raycastTarget = false;
+                    UI.Place(ar.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(4, 4), new Vector2(size * 0.55f, size * 0.55f));
+                }
+                if (parts.Length > 1 && parts[1] != "")
+                {
+                    var n = UI.Text(cell, parts[1], Mathf.RoundToInt(size * 0.46f), Color.white, TextAnchor.LowerRight, false, FontStyle.Bold);
+                    n.raycastTarget = false;
+                    UI.Fill(n.rectTransform, 0, -4, -2, 0);
+                    UI.Shadow(n, 2);
+                }
+            }
         }
 
         void RefreshAll()
@@ -981,14 +1023,24 @@ namespace Aetherweave
                 rewards += "\nAccount EXP  <b>+" + (20 + stage.level * 2) + "</b>" + (levelsUp > 0 ? "  <color=#7ee0a0>Account level " + Account.Level + "! Stamina refilled</color>" : "");
                 var rt = UI.Text(m, rewards, 28, UI.Ink, TextAnchor.UpperCenter);
                 UI.Size(rt, -1, 260);
+                // during the tutorial, a clear that unlocks something sends you to see it before the next stage
+                var opened = new List<string>();
+                if (Tutorial.Active) foreach (var r in Unlocks.Rules) if (r.stage == stage.id && !Game.Save.unlockSeen.Contains(r.feature.ToString())) opened.Add(r.name);
+                if (opened.Count > 0)
+                {
+                    var nt = UI.Text(m, "<color=#ffc54a>New: " + string.Join(", ", opened.ToArray()) + "</color>\nTry it out before the next stage.", 26, UI.Ink, TextAnchor.MiddleCenter);
+                    UI.Size(nt, -1, 76);
+                }
                 var row = GameRoot.ButtonRow(m);
                 int idx = Game.DB.stages.IndexOf(stage);
-                if (idx >= 0 && idx + 1 < Game.DB.stages.Count)
+                if (opened.Count > 0)
+                    UI.Size(UI.Button(row, "See what's new", () => GameRoot.I.Navigate(ScreenId.Campaign), BtnStyle.Teal, 26), 300, 68);
+                else if (idx >= 0 && idx + 1 < Game.DB.stages.Count)
                 {
                     var next = Game.DB.stages[idx + 1];
                     UI.Size(UI.Button(row, "Next stage", () => CampaignScreen.StartStage(next, next.introScene != null && !Game.Save.seenIntros.Contains(next.id))), 260, 68);
                 }
-                UI.Size(UI.Button(row, "Campaign", () => GameRoot.I.Navigate(ScreenId.Campaign), BtnStyle.Dark), 220, 68);
+                if (opened.Count == 0) UI.Size(UI.Button(row, "Campaign", () => GameRoot.I.Navigate(ScreenId.Campaign), BtnStyle.Dark), 220, 68);
             }
             else
             {

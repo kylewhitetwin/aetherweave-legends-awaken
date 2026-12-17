@@ -388,6 +388,117 @@ def pointer():
     save(s, "ui_pointer")
 
 
+# ---------------- battle status icons ----------------
+
+def st_taunt():
+    """Taunt: a red-and-gold target, 'hit me'."""
+    s, c = new()
+    for r, col in ((110, '#ff6b5e'), (78, '#fff4e0'), (46, '#ff6b5e')):
+        c.arc(128, 128, r, 0, 2 * math.pi); fill_stroke(c, col, 10)
+    c.arc(128, 128, 16, 0, 2 * math.pi); fill_stroke(c, '#ffc54a', 8)
+    save(s, "ui_st_taunt")
+
+
+def st_guard():
+    """Guard: a blue shield."""
+    s, c = new()
+    c.move_to(128, 16); c.line_to(226, 52); c.curve_to(226, 150, 194, 206, 128, 242); c.curve_to(62, 206, 30, 150, 30, 52); c.close_path()
+    fill_stroke(c, '#5ab4ff', 12)
+    c.move_to(128, 44); c.line_to(198, 70); c.curve_to(198, 140, 174, 182, 128, 210); c.close_path(); fill(c, '#bfe4ff')
+    save(s, "ui_st_guard")
+
+
+def st_enraged():
+    """Enraged: a red anger mark."""
+    s, c = new()
+    c.set_line_width(34); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for ang in (0, 90, 180, 270):
+        c.save(); c.translate(128, 128); c.rotate(math.radians(ang))
+        c.move_to(-86, -30); c.curve_to(-40, -34, -32, -40, -30, -86)
+        c.set_source_rgb(*INK); c.set_line_width(46); c.stroke_preserve(); c.set_source_rgb(*hexc('#ff4a3a')); c.set_line_width(28); c.stroke()
+        c.restore()
+    save(s, "ui_st_enraged")
+
+
+def st_poison():
+    """Poison: a green drop with bubbles."""
+    s, c = new()
+    c.move_to(128, 18); c.curve_to(170, 90, 212, 130, 212, 168); c.curve_to(212, 216, 174, 244, 128, 244); c.curve_to(82, 244, 44, 216, 44, 168); c.curve_to(44, 130, 86, 90, 128, 18); c.close_path()
+    fill_stroke(c, '#7ad84a', 12)
+    c.arc(104, 178, 18, 0, 2 * math.pi); fill(c, '#d4ffb0')
+    c.arc(148, 204, 11, 0, 2 * math.pi); fill(c, '#d4ffb0')
+    c.arc(154, 150, 8, 0, 2 * math.pi); fill(c, '#d4ffb0')
+    save(s, "ui_st_poison")
+
+
+def st_paralyze():
+    """Paralyzed: a yellow lightning bolt."""
+    s, c = new()
+    c.move_to(150, 12); c.line_to(52, 146); c.line_to(118, 146); c.line_to(96, 244); c.line_to(204, 100); c.line_to(136, 100); c.close_path()
+    fill_stroke(c, '#ffe45a', 12)
+    save(s, "ui_st_paralyze")
+
+
+def st_counter():
+    """Counter: a pink arrow that turns back."""
+    s, c = new()
+    c.new_path(); c.arc_negative(128, 140, 72, math.radians(200), math.radians(-20))
+    c.set_source_rgb(*INK); c.set_line_width(48); c.stroke()
+    c.new_path(); c.arc_negative(128, 140, 72, math.radians(200), math.radians(-20))
+    c.set_source_rgb(*hexc('#ff8fd0')); c.set_line_width(28); c.stroke()
+    a = math.radians(200); x, y = 128 + 72 * math.cos(a), 140 + 72 * math.sin(a)
+    c.move_to(x - 44, y - 8); c.line_to(x + 34, y - 26); c.line_to(x + 10, y + 52); c.close_path(); fill_stroke(c, '#ff8fd0', 10)
+    save(s, "ui_st_counter")
+
+
+def st_atk():
+    """ATK: a sword."""
+    s, c = new()
+    c.save(); c.translate(128, 128); c.rotate(math.radians(45)); c.translate(-128, -128)
+    c.move_to(128, 14); c.line_to(148, 40); c.line_to(148, 160); c.line_to(108, 160); c.line_to(108, 40); c.close_path(); fill_stroke(c, '#e8eef6', 10)
+    rrect(c, 78, 158, 100, 22, 8); fill_stroke(c, '#ffc54a', 9)
+    rrect(c, 116, 180, 24, 52, 8); fill_stroke(c, '#8e5a2a', 9)
+    c.restore()
+    save(s, "ui_st_atk")
+
+
+def st_def():
+    """DEF: a steel shield."""
+    s, c = new()
+    c.move_to(128, 16); c.line_to(226, 52); c.curve_to(226, 150, 194, 206, 128, 242); c.curve_to(62, 206, 30, 150, 30, 52); c.close_path()
+    fill_stroke(c, '#c9d2de', 12)
+    c.move_to(128, 16); c.line_to(128, 242); c.set_source_rgb(*INK); c.set_line_width(8); c.stroke()
+    save(s, "ui_st_def")
+
+
+def st_spd():
+    """SPD: a feathered wing."""
+    s, c = new()
+    c.move_to(40, 200); c.curve_to(40, 100, 120, 30, 230, 34); c.curve_to(214, 80, 190, 96, 160, 104); c.curve_to(196, 110, 204, 120, 210, 134)
+    c.curve_to(170, 150, 150, 150, 132, 148); c.curve_to(160, 162, 168, 176, 170, 190); c.curve_to(120, 206, 80, 206, 40, 200); c.close_path()
+    fill_stroke(c, '#7ad8ff', 11)
+    save(s, "ui_st_spd")
+
+
+def st_hp():
+    """HP: a heart."""
+    s, c = new()
+    c.move_to(128, 230); c.curve_to(30, 160, 20, 100, 50, 66); c.curve_to(80, 34, 118, 46, 128, 82); c.curve_to(138, 46, 176, 34, 206, 66); c.curve_to(236, 100, 226, 160, 128, 230); c.close_path()
+    fill_stroke(c, '#ff6a8a', 12)
+    save(s, "ui_st_hp")
+
+
+def st_arrow(up):
+    """The small arrow added to a stat icon: green up for a buff, red down for a debuff."""
+    s, c = new()
+    c.save()
+    if not up: c.translate(128, 128); c.rotate(math.pi); c.translate(-128, -128)
+    c.move_to(128, 20); c.line_to(232, 140); c.line_to(170, 140); c.line_to(170, 236); c.line_to(86, 236); c.line_to(86, 140); c.line_to(24, 140); c.close_path()
+    c.restore()
+    fill_stroke(c, '#5ee07a' if up else '#ff5a5a', 16)
+    save(s, "ui_st_up" if up else "ui_st_down")
+
+
 def app_icon():
     """The featured hero's face (Tezca) for the launcher."""
     from PIL import Image
@@ -401,7 +512,9 @@ def app_icon():
 
 
 if __name__ == "__main__":
-    for f in (campaign, summon, shop, events, heroes, home, deals, summoning, totems, supplies, exchange, armory, story, store, minigame, lock, pointer):
+    for f in (campaign, summon, shop, events, heroes, home, deals, summoning, totems, supplies, exchange, armory, story, store, minigame, lock, pointer, st_taunt, st_guard, st_enraged, st_poison, st_paralyze, st_counter, st_atk, st_def, st_spd, st_hp):
         f()
+    for up in (True, False):
+        st_arrow(up)
     app_icon()
     print("icons drawn")

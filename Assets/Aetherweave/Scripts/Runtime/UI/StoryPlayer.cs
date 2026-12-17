@@ -24,6 +24,10 @@ namespace Aetherweave
         MusicTrack previous;
         AudioClip previousClip;
         float talkBounce;
+        // the log of lines shown so far, and whether the text box is hidden (tap the screen to bring it back)
+        readonly List<string> log = new List<string>();
+        bool hidden;
+        Text hiddenHint;
 
         public bool IsOpen { get { return root != null; } }
 
@@ -32,6 +36,7 @@ namespace Aetherweave
             if (s == null) { if (onDone != null) onDone(); return; }
             Close(false);
             scene = s; onFinish = onDone; episode = episodeIndex; owner = episodeOwner;
+            log.Clear(); hidden = false;
             previous = AudioManager.I.CurrentTrack; previousClip = AudioManager.I.CurrentClip;
             if (s.music != MusicTrack.None) AudioManager.I.PlayMusic(s.music);
             AudioManager.I.Sfx("page");
@@ -65,6 +70,11 @@ namespace Aetherweave
             indicator = UI.Text(box, "▼", 26, UI.Gold, TextAnchor.LowerRight);
             UI.Fill(indicator.rectTransform, 0, 0, 24, 10);
 
+            hiddenHint = UI.Text(root, "Tap to show the text", 22, new Color(1, 1, 1, 0.55f), TextAnchor.LowerRight, false, FontStyle.Italic);
+            UI.Place(hiddenHint.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-30, 24), new Vector2(500, 40));
+            hiddenHint.raycastTarget = false;
+            hiddenHint.gameObject.SetActive(false);
+
             choiceBox = UI.Node("Choices", root);
             UI.Place(choiceBox, new Vector2(0.5f, 0.58f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(900, 300));
             UI.VLayout(choiceBox, 16, 0, TextAnchor.MiddleCenter);
@@ -77,6 +87,8 @@ namespace Aetherweave
             tag.transform.parent.GetComponent<Image>().color = new Color(0.04f, 0.02f, 0.08f, 0.85f);
             UI.Size(tag.transform.parent.GetComponent<Image>(), Mathf.Max(200, tag.text.Length * 11 + 40), 44);
             var spacer = UI.Node("Spacer", top); UI.Size(spacer, -1, -1, 1);
+            UI.Size(UI.Button(top, "Log", ShowLog, BtnStyle.Dark, 22), 120, 54);
+            UI.Size(UI.Button(top, "Hide text", () => SetHidden(true), BtnStyle.Dark, 22), 160, 54);
             UI.Size(UI.Button(top, "Skip", () => { skipping = true; advance = true; }, BtnStyle.Dark, 22), 140, 54);
             UI.Size(UI.Button(top, "Close", () => Close(true), BtnStyle.Dark, 22), 140, 54);
         }
@@ -97,7 +109,7 @@ namespace Aetherweave
             float w = 0;
             while (!advance && w < 2.6f) { w += Time.unscaledDeltaTime; yield return null; }
             UnityEngine.Object.Destroy(card.gameObject);
-            box.gameObject.SetActive(true);
+            box.gameObject.SetActive(!hidden);
 
             var labels = new Dictionary<string, int>();
             for (int i = 0; i < scene.lines.Count; i++)
@@ -215,6 +227,7 @@ namespace Aetherweave
             if (!IsOpen) yield break;
             bodyText.text = text;
             indicator.gameObject.SetActive(true);
+            if (log.Count == 0 || log[log.Count - 1] != LogLine(speaker, text, narration)) log.Add(LogLine(speaker, text, narration));
             advance = false;
             if (skipping) { yield return new WaitForSecondsRealtime(0.06f); yield break; }
             while (!advance && IsOpen) yield return null;
@@ -229,7 +242,7 @@ namespace Aetherweave
             for (int i = 0; i < line.choices.Count; i++)
             {
                 int k = i;
-                var b = UI.Button(choiceBox, line.choices[i].text, () => { choice = k; AudioManager.I.Sfx("heart"); }, BtnStyle.Dark, 30);
+                var b = UI.Button(choiceBox, line.choices[i].text, () => { choice = k; log.Add("<color=#ffc54a>› " + line.choices[k].text + "</color>"); AudioManager.I.Sfx("heart"); }, BtnStyle.Dark, 30);
                 UI.Size(b, 900, 76);
             }
             while (choice < 0 && IsOpen) yield return null;
@@ -269,10 +282,66 @@ namespace Aetherweave
             Close(true);
         }
 
-        public void Advance() { advance = true; }
+        /// <summary>A tap on the scene: brings a hidden text box back, otherwise moves the story on.</summary>
+        public void Advance()
+        {
+            if (hidden) { SetHidden(false); return; }
+            advance = true;
+        }
+
+        static string LogLine(string speaker, string text, bool narration)
+        {
+            if (narration || string.IsNullOrEmpty(speaker)) return "<i><color=#d8cfe6>" + text + "</color></i>";
+            return "<b><color=#ffc54a>" + speaker + "</color></b>\n" + text;
+        }
+
+        /// <summary>Hides the text box, the top buttons and choices so the art can be seen; any tap brings them back.</summary>
+        void SetHidden(bool h)
+        {
+            if (root == null) return;
+            hidden = h;
+            box.gameObject.SetActive(!h && !finished);
+            top.gameObject.SetActive(!h);
+            choiceBox.gameObject.SetActive(!h);
+            hiddenHint.gameObject.SetActive(h);
+            if (!h) AudioManager.I.Sfx("click");
+        }
+
+        /// <summary>Everything said so far in this scene, newest at the bottom.</summary>
+        void ShowLog()
+        {
+            var m = GameRoot.I.Modal(1300);
+            GameRoot.ModalTitle(m, "Log");
+            var holder = UI.Node("Lines", m);
+            UI.Size(holder, -1, 620);
+            var content = UI.Scroll(holder, 14, 10);
+            if (log.Count == 0)
+            {
+                var t = UI.Text(content, "Nothing yet.", 26, UI.Mute, TextAnchor.MiddleCenter);
+                UI.Size(t, -1, 60);
+            }
+            foreach (var l in log)
+            {
+                var t = UI.Text(content, l, 26, UI.Ink, TextAnchor.UpperLeft);
+                int lines = 1 + l.Length / 70 + (l.Contains("\n") ? 1 : 0);
+                UI.Size(t, -1, 20 + lines * 34);
+            }
+            // open at the newest line
+            var sr = content.GetComponentInParent<ScrollRect>();
+            if (sr != null) GameRoot.I.StartCoroutine(ScrollToEnd(sr));
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Gold, 26), 220, 64);
+        }
+
+        static IEnumerator ScrollToEnd(ScrollRect sr)
+        {
+            yield return null;
+            if (sr != null) sr.verticalNormalizedPosition = 0f;
+        }
 
         public void OnKey(KeyCode k)
         {
+            if (hidden && k != KeyCode.Escape) { SetHidden(false); return; }
             if (k == KeyCode.Escape) Close(true);
             else if (choice < 0 && choiceBox != null && choiceBox.childCount > 0) return;
             else Advance();

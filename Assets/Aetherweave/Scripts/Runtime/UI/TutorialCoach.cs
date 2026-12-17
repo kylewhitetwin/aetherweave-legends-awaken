@@ -294,6 +294,21 @@ namespace Aetherweave
             }
         }
 
+        /// <summary>
+        /// True while the tutorial has something to show right now (a lesson in progress or ready to start, or a new
+        /// feature to announce). Stage cards wait for it, so players see what they unlocked before moving on.
+        /// </summary>
+        public bool Pending()
+        {
+            if (!Tutorial.Active || Game.Save == null) return false;
+            // a lesson pointing at a stage card (the prologue's 1-1) is what the stage tap is for
+            if (lesson != null) return !(beat < lesson.beats.Count && lesson.beats[beat].kind == Kind.Tap && lesson.beats[beat].key != null && lesson.beats[beat].key.StartsWith("stage_"));
+            foreach (var ls in Lessons()) if (!Tutorial.Done(ls.id) && ls.ready()) return true;
+            var unseen = Unlocks.Unseen();
+            unseen.RemoveAll(r => (r.feature == Feature.LevelUp && !Tutorial.Done("levelup")) || ((r.feature == Feature.Summon || r.feature == Feature.BuildTeam) && !Tutorial.Done("summon") && Tutorial.BeginnerAvailable) || (r.feature == Feature.Weapons && !Tutorial.Done("forge") && Tutorial.FreeForge));
+            return unseen.Count > 0;
+        }
+
         /// <summary>Announces features that opened without a lesson: one window per stage's worth of unlocks, then its story scene.</summary>
         void Announce()
         {
@@ -508,7 +523,7 @@ namespace Aetherweave
         {
             var m = GameRoot.I.Modal(1700);
             GameRoot.ModalTitle(m, "Choose your hero");
-            GameRoot.ModalText(m, "Your tenth summon brings the 4-star you choose. Later, your free Fangforge summon brings his signature weapon. Heroes marked <color=#ffc54a>Recommended</color> make the campaign smoother.", 22, UI.Mute);
+            GameRoot.ModalText(m, "Your tenth summon brings the 4-star you choose. Later, your free Fangforge summon brings his signature weapon.", 22, UI.Mute);
             var grid = UI.Node("Choices", m);
             var opts = Tutorial.PickOptions();
             var gl = UI.Grid(grid, new Vector2(400, 300), new Vector2(14, 14));
@@ -530,14 +545,6 @@ namespace Aetherweave
                 UI.Place(role.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(176, -104), new Vector2(214, 110));
                 var q = UI.Text(card.transform, "“" + c.quote + "”", 17, UI.Mute, TextAnchor.UpperLeft, false, FontStyle.Italic);
                 UI.Place(q.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(12, 8), new Vector2(376, 84));
-                if (Tutorial.Recommended(c))
-                {
-                    var tag = UI.Image(card.transform, UI.Gold, UI.Pill, "Recommended");
-                    UI.Place(tag.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-10, -10), new Vector2(150, 32));
-                    var tt = UI.Text(tag.transform, "Recommended", 17, UI.DarkText, TextAnchor.MiddleCenter, false, FontStyle.Bold);
-                    UI.Fill(tt.rectTransform);
-                    tag.rectTransform.SetAsLastSibling();
-                }
             }
             var br = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(br, "Later", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
