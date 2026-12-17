@@ -332,7 +332,7 @@
    "rarity": 4,
    "element": "arcane",
    "role": "Afflictor",
-   "weapon": "Bone Violin",
+   "weapon": "Bone Lute",
    "personality": "Edgy",
    "quote": "Plays requiems for enemies who have not fallen yet.",
    "skillName": "Dirge of Stillness",
@@ -345,7 +345,7 @@
     "Listen. Even silence has a melody.",
     "I wrote a requiem for you. Don't worry, it's for much later.",
     "Night is the only honest hour.",
-    "My violin is made of bone. Don't ask whose."
+    "My lute is made of bone. Don't ask whose."
    ],
    "outfit": "#160f20",
    "outfit2": "#5a1430"
@@ -3097,7 +3097,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A violin plays somewhere in the ruins, low and beautiful. You follow it to Noct."
+     "text": "A lute plays somewhere in the ruins, low and beautiful. You follow it to Noct."
     },
     {
      "kind": "Say",
@@ -3146,12 +3146,12 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Noct is restringing his violin with careful, clawed fingers."
+     "text": "Noct is restringing his lute with careful, clawed fingers."
     },
     {
      "kind": "Say",
      "speaker": "noct",
-     "text": "You want to know about the violin. Everyone does."
+     "text": "You want to know about the lute. Everyone does."
     },
     {
      "kind": "Say",
@@ -8844,7 +8844,7 @@
   },
   {
    "id": "sig_noct",
-   "name": "Vanterre Bone Violin",
+   "name": "Vanterre Bone Lute",
    "rarity": 4,
    "type": "Lute",
    "atk": 42,
@@ -8862,7 +8862,7 @@
    "cls": "Afflictor",
    "any": false,
    "bestFor": "Best for Noct: status chance and skill power make his paralyzing songs last longer.",
-   "desc": "Noct's signature bone violin.",
+   "desc": "Noct's signature bone lute.",
    "pool": true,
    "icon": "wpn_sig_noct"
   },

@@ -20,7 +20,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 8;
+        public const int ContentVersion = 9;
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -35,7 +35,7 @@ namespace Aetherweave.EditorTools
                 {
                     SessionState.SetBool("aw.updateAsked", true);
                     if (EditorUtility.DisplayDialog("Aetherweave content update",
-                        "This version fixes pronouns so every playable character is male" + (db.contentVersion < 6 ? ", and turns archetypes into classes (Guardian, Striker, Afflictor, Controller, Support, Healer, Duelist, Specialist) with new moves, poison, paralysis, slows and counters, class weapons, and rebalanced battles" : "") + (db.contentVersion < 5 ? ", plus the title screen, ascension and the Totem Hall, the Fangforge weapon banner, relics and the Wyrmroot Depths" : "") + (db.contentVersion < 4 ? ", plus two battle towers, move levels, the Ember element and a 5% 5-star rate" : "") + (db.contentVersion < 3 ? ", plus the Dawnfeather Festival event, stamina, the 5-Star Selector and the Account screen" : "") + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ".\n\n" +
+                        "This version renames Noct's violin to a bone lute and fixes pronouns so every playable character is male" + (db.contentVersion < 6 ? ", and turns archetypes into classes (Guardian, Striker, Afflictor, Controller, Support, Healer, Duelist, Specialist) with new moves, poison, paralysis, slows and counters, class weapons, and rebalanced battles" : "") + (db.contentVersion < 5 ? ", plus the title screen, ascension and the Totem Hall, the Fangforge weapon banner, relics and the Wyrmroot Depths" : "") + (db.contentVersion < 4 ? ", plus two battle towers, move levels, the Ember element and a 5% 5-star rate" : "") + (db.contentVersion < 3 ? ", plus the Dawnfeather Festival event, stamina, the 5-Star Selector and the Account screen" : "") + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ".\n\n" +
                         "Update now? Monsters, stages, stage and event cutscenes, the shop, events, towers, weapons and the dungeon are rebuilt. Your heroes, hero stories and banners are kept; the pity and ascension settings are updated.",
                         "Update now", "Later"))
                         Update(true);
@@ -172,7 +172,7 @@ namespace Aetherweave.EditorTools
             db.relicIcons = new List<Sprite>();
             for (int ri = 0; ri < 6; ri++) { var rs = LoadSprite(Root + "/Art/Relics/relic_" + ri + ".png"); if (rs != null) db.relicIcons.Add(rs); }
             if (db.titleMusic == null) db.titleMusic = AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Audio/Music/music_home.wav");
-            if (db.contentVersion < 8) MaleTextFixes(db);
+            if (db.contentVersion < 9) MaleTextFixes(db);
             if (db.contentVersion < 6)
             {
                 // archetypes became classes: new class stats, and every hero's archetype, class and moves follow default_content.json
@@ -535,7 +535,11 @@ namespace Aetherweave.EditorTools
                 { "Ha! Father's recipe. Honey from the mountain hives, flour from the valley.", "Ha! Mother's recipe. Honey from the mountain hives, flour from the valley." },
                 { "Heh. You're kind. Father would like you.", "Heh. You're kind. Mother would like you." },
                 { "Got it from my old captain. He was the best. Bit of a pirate. Mostly a saint.", "Got it from my old captain. She was the best. Bit of a pirate. Mostly a saint." },
-                { "Brennan", "Brenna" }
+                { "Brennan", "Brenna" },
+                { "My violin is made of bone. Don't ask whose.", "My lute is made of bone. Don't ask whose." },
+                { "A violin plays somewhere in the ruins, low and beautiful. You follow it to Noct.", "A lute plays somewhere in the ruins, low and beautiful. You follow it to Noct." },
+                { "Noct is restringing his violin with careful, clawed fingers.", "Noct is restringing his lute with careful, clawed fingers." },
+                { "You want to know about the violin. Everyone does.", "You want to know about the lute. Everyone does." }
             };
             Func<string, string> F = t =>
             {
@@ -547,6 +551,7 @@ namespace Aetherweave.EditorTools
             {
                 if (ch == null) continue;
                 for (int i = 0; i < ch.tapLines.Count; i++) ch.tapLines[i] = F(ch.tapLines[i]);
+                if (ch.weapon == "Bone Violin") ch.weapon = "Bone Lute";
                 EditorUtility.SetDirty(ch);
             }
             foreach (var st in db.stories)
