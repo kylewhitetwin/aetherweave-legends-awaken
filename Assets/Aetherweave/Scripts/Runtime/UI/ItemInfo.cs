@@ -1,0 +1,120 @@
+using UnityEngine;
+
+namespace Aetherweave
+{
+    /// <summary>
+    /// What each item and currency does and where it comes from, for the long-press details popup
+    /// (inventory, mail rewards). Numbers come from the live config, so they stay right after rebalancing.
+    /// </summary>
+    public static class ItemInfo
+    {
+        public static string Name(ShopItemKind k)
+        {
+            switch (k)
+            {
+                case ShopItemKind.Gems: return "Aether Gems";
+                case ShopItemKind.Gold: return "Gold";
+                case ShopItemKind.SummonTicket: return "Summon Ticket";
+                case ShopItemKind.Selector: return "5-Star Selector";
+                case ShopItemKind.StaminaDrink: return "Stamina Drink";
+                case ShopItemKind.XpTonic: return "Wild Tonic";
+                case ShopItemKind.BondTreat: return "Honey Treat";
+                case ShopItemKind.SkillScroll: return "Wildlore Scroll";
+                case ShopItemKind.ElderTome: return "Elder Tome";
+                case ShopItemKind.Totem3: return "Bronze Totem";
+                case ShopItemKind.Totem4: return "Silver Totem";
+                case ShopItemKind.Totem5: return "Gold Totem";
+                case ShopItemKind.FangCrystal: return "Fang Crystal";
+                case ShopItemKind.Moonglint: return "Moonglint";
+                case ShopItemKind.EventCurrency: { var ev = Game.DB.ActiveEvent; return ev != null ? ev.currencyName : "Event currency"; }
+            }
+            return k.ToString();
+        }
+
+        /// <summary>"What it does" and "How to get it", as rich text.</summary>
+        public static string Describe(ShopItemKind k)
+        {
+            var db = Game.DB;
+            var cfg = db.battle;
+            int pull = db.gacha != null ? db.gacha.costPerPull : 160;
+            string does = "", get = "";
+            switch (k)
+            {
+                case ShopItemKind.Gems:
+                    does = "The premium currency. " + pull + " gems buy one summon on a hero banner (" + (pull * 10).ToString("N0") + " for ten). Also refills stamina and buys Totems and Fang Crystals in the Shop.";
+                    get = "Daily supply on Home (" + db.dailyGems + " a day), first clears of stages, day 7 of the login calendar, events, towers, redeem codes and mail."; break;
+                case ShopItemKind.Gold:
+                    does = "Levels up heroes and their moves, buys gifts that raise bond, and pays for many Shop items.";
+                    get = "Battles, events, towers, salvaging relics, and trading Aether Gems in the Shop."; break;
+                case ShopItemKind.SummonTicket:
+                    does = "Pays for one summon on any hero banner instead of " + pull + " Aether Gems.";
+                    get = "The Shop, events and the Feather Catch mini-game, towers, redeem codes, the Moonglint rebate exchange and the forge rebate on the weapon banner."; break;
+                case ShopItemKind.Selector:
+                    does = "Choose any 5-star hero from the standard banner and recruit them. Use it from Account > Inventory.";
+                    get = "The Shop."; break;
+                case ShopItemKind.StaminaDrink:
+                    does = "Restores " + (db.shop != null ? db.shop.staminaDrink : 60) + " stamina right away. Stamina can go over the maximum this way.";
+                    get = "The Shop and events."; break;
+                case ShopItemKind.XpTonic:
+                    does = "Gives one hero " + (db.shop != null ? db.shop.tonicXp : 400) + " EXP. A quick way to level a new recruit.";
+                    get = "The Shop and events."; break;
+                case ShopItemKind.BondTreat:
+                    does = "Raises bond with one hero by " + (db.shop != null ? db.shop.treatBond : 60) + ". Bond unlocks their stories and makes them a little stronger.";
+                    get = "The Shop, events and redeem codes."; break;
+                case ShopItemKind.SkillScroll:
+                    does = "Levels a hero's moves from 1 to " + cfg.moveTomeFromLevel + " (with some gold). Stronger moves hit harder and heal more.";
+                    get = "Battle tower rewards."; break;
+                case ShopItemKind.ElderTome:
+                    does = "Levels a hero's moves from " + cfg.moveTomeFromLevel + " to " + cfg.moveMaxLevel + " (with some gold).";
+                    get = "Battle tower rewards, on the higher floors."; break;
+                case ShopItemKind.Totem3:
+                case ShopItemKind.Totem4:
+                case ShopItemKind.Totem5:
+                    int r = k == ShopItemKind.Totem3 ? 3 : k == ShopItemKind.Totem4 ? 4 : 5;
+                    does = "Ascends any " + r + "-star hero, like their own hero Totems. Each ascension rank adds about 1.5% to all stats, up to +" + (r == 3 ? 9 : r == 4 ? 12 : 15) + ".";
+                    get = "The Shop's Totem Hall and events" + (r < 5 ? ", and battle towers" : "") + ". Duplicate heroes give their own hero Totems."; break;
+                case ShopItemKind.FangCrystal:
+                    does = "Pays for summons on the Fangforge weapon banner, which forges weapons and signature weapons.";
+                    get = "The daily login calendar, events, towers, redeem codes, the Moonglint rebate exchange and the Shop."; break;
+                case ShopItemKind.Moonglint:
+                    does = "A rebate from summoning. Trade Moonglints for Summon Tickets and Fang Crystals in Summon > Rebate exchange.";
+                    get = "Every hero summon earns some, and duplicates earn more."; break;
+                case ShopItemKind.EventCurrency:
+                    does = "Spend it in the event store before the event ends.";
+                    get = "Event missions, trials and the mini-game."; break;
+                default:
+                    does = "A game item."; break;
+            }
+            return "<color=#e8c46c><b>What it does</b></color>\n" + does + (get != "" ? "\n\n<color=#e8c46c><b>How to get it</b></color>\n" + get : "");
+        }
+
+        public static void Show(ShopItemKind k, int owned = -1)
+        {
+            string body = (owned >= 0 ? "<color=#bdb0c9>You have</color> <b>" + owned.ToString("N0") + "</b>\n\n" : "") + Describe(k);
+            Sprite icon = k == ShopItemKind.EventCurrency && Game.DB.ActiveEvent != null ? Game.DB.ActiveEvent.currencyIcon : AccountScreen.IconFor(k);
+            GameRoot.I.Info(Name(k), icon, Color.white, body);
+        }
+
+        /// <summary>Details for the currency cards at the top of the inventory.</summary>
+        public static void ShowCurrency(string name, Sprite icon, string value)
+        {
+            string body;
+            switch (name)
+            {
+                case "Aether Gems": body = Describe(ShopItemKind.Gems); break;
+                case "Gold": body = Describe(ShopItemKind.Gold); break;
+                case "Fang Crystals": body = Describe(ShopItemKind.FangCrystal); break;
+                case "Moonglints": body = Describe(ShopItemKind.Moonglint); break;
+                case "Stamina":
+                    body = "<color=#e8c46c><b>What it does</b></color>\nEvery battle costs stamina. It refills by itself over time: " + Account.NextText + ".\n\n<color=#e8c46c><b>How to get more</b></color>\nWait, level up your account (the maximum grows), drink a Stamina Drink, or tap + on the stamina counter to refill with Aether Gems.";
+                    break;
+                case "Forge rebate":
+                    var g = Game.DB.gacha;
+                    body = "<color=#e8c46c><b>What it does</b></color>\nEach summon on the Fangforge weapon banner adds " + g.forgeRebatePerPull + ". At " + g.forgeRebatePerTicket + " you can redeem a free Summon Ticket on the weapon banner page.";
+                    break;
+                default: body = Describe(ShopItemKind.EventCurrency); break;
+            }
+            GameRoot.I.Info(name, icon, Color.white, "<color=#bdb0c9>You have</color> <b>" + value + "</b>\n\n" + body);
+        }
+    }
+}

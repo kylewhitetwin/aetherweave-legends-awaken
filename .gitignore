@@ -38,3 +38,4 @@ crashlytics-buildid.txt
 .DS_Store
 Thumbs.db
 Tools/sim/build/
+Tools/voice/out/

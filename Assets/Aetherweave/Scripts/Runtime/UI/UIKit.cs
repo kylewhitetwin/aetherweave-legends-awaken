@@ -12,6 +12,19 @@ namespace Aetherweave
     public static class UI
     {
         public static Font Body, Title;
+
+        /// <summary>Set by Aetherweave > Android > Preview Phone Layout, so the phone layout can be checked in the editor.</summary>
+        public static bool ForcePhone;
+        /// <summary>True on phones and tablets (or when previewing): bigger text, bigger touch areas, touch wording.</summary>
+        public static bool Phone { get { return Application.isMobilePlatform || ForcePhone; } }
+        /// <summary>On phones, small text grows by up to 3 points, to a minimum of about 19 and at most 22.</summary>
+        public static int PhoneSize(int size)
+        {
+            if (Settings.LargeText) return size < 26 ? Mathf.Min(26, size + 5) : size; // Settings > Large text, any platform
+            return Phone && size < 22 ? Mathf.Min(22, size + 3) : size;
+        }
+        /// <summary>Picks the phone or the desktop wording.</summary>
+        public static string ByDevice(string phone, string desktop) { return Phone ? phone : desktop; }
         public static readonly Color Gold = new Color32(232, 196, 108, 255);
         public static readonly Color GoldLight = new Color32(246, 221, 146, 255);
         public static readonly Color GoldDark = new Color32(168, 129, 58, 255);
@@ -189,7 +202,7 @@ namespace Aetherweave
             var t = rt.gameObject.AddComponent<Text>();
             t.font = title ? Title : Body;
             t.text = s;
-            t.fontSize = size;
+            t.fontSize = PhoneSize(size);
             t.color = c;
             t.alignment = a;
             t.fontStyle = style;
@@ -223,7 +236,9 @@ namespace Aetherweave
             cb.colorMultiplier = 1.2f;
             b.colors = cb;
             var nav = Navigation.defaultNavigation; nav.mode = Navigation.Mode.None; b.navigation = nav;
-            if (onClick != null) b.onClick.AddListener(() => { if (AudioManager.I != null) AudioManager.I.Sfx("click"); onClick(); });
+            if (onClick != null) b.onClick.AddListener(() => { if (AudioManager.I != null) AudioManager.I.Sfx("click"); Haptics.Tick(); onClick(); });
+            img.gameObject.AddComponent<PressScale>();
+            if (Phone) TouchPad(img.transform, 6); // 6 keeps clear of neighbours in the tightest layouts (6 apart)
             if (!string.IsNullOrEmpty(label))
             {
                 var t = Text(img.transform, label, fontSize, textColor, TextAnchor.MiddleCenter, true, FontStyle.Bold);
@@ -242,6 +257,49 @@ namespace Aetherweave
             var nav = Navigation.defaultNavigation; nav.mode = Navigation.Mode.None; b.navigation = nav;
             b.onClick.AddListener(() => { if (sound && AudioManager.I != null) AudioManager.I.Sfx("click"); onClick(); });
             return b;
+        }
+
+        /// <summary>An invisible area a little larger than a button, so a thumb that lands just outside it still counts.</summary>
+        public static Image TouchPad(Transform button, float margin)
+        {
+            var pad = Image(button, new Color(0, 0, 0, 0), null, "TouchPad");
+            pad.raycastTarget = true;
+            Fill(pad.rectTransform, -margin, -margin, -margin, -margin);
+            pad.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            pad.transform.SetAsFirstSibling();
+            return pad;
+        }
+
+        /// <summary>Hold for about half a second to run onHold (details popups). A hold doesn't also count as a tap.</summary>
+        public static HoldInfo Hold(Graphic g, Action onHold)
+        {
+            g.raycastTarget = true;
+            var lp = g.gameObject.GetComponent<HoldInfo>();
+            if (lp == null) lp = g.gameObject.AddComponent<HoldInfo>();
+            lp.onHold = onHold;
+            return lp;
+        }
+
+        /// <summary>A simple drawn gear icon (ring, eight teeth, hub).</summary>
+        public static RectTransform Gear(Transform parent, float size, Color c)
+        {
+            var root = Node("Gear", parent);
+            Place(root, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(size, size));
+            for (int i = 0; i < 8; i++)
+            {
+                var tooth = Image(root, c, White, "Tooth");
+                var rt = tooth.rectTransform;
+                rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+                rt.pivot = new Vector2(0.5f, 0f);
+                rt.sizeDelta = new Vector2(size * 0.2f, size * 0.5f);
+                rt.anchoredPosition = Vector2.zero;
+                rt.localEulerAngles = new Vector3(0, 0, i * 45f);
+            }
+            var body = Image(root, c, Circle, "Body");
+            Place(body.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(size * 0.78f, size * 0.78f));
+            var hub = Image(root, new Color32(29, 18, 49, 255), Circle, "Hub");
+            Place(hub.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(size * 0.34f, size * 0.34f));
+            return root;
         }
 
         public static Image Hit(Transform parent, Action onClick)

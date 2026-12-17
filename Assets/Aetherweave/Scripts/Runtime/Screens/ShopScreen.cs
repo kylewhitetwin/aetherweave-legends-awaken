@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    /// <summary>The Wild Bazaar: daily deals, a rotating armory, summon tickets, supplies and currency exchange.</summary>
+    /// <summary>The Wild Bazaar: daily deals, summon tickets, supplies, currency exchange and the Totem Hall.</summary>
     public class ShopScreen : GameScreen
     {
         static ShopSection section = ShopSection.Deals;
@@ -35,7 +35,7 @@ namespace Aetherweave
             }
             Shop.Daily();
             if ((int)StartSection >= 0) { section = StartSection; StartSection = (ShopSection)(-1); }
-            if (section == ShopSection.Armory) section = ShopSection.Deals;
+            if (section == ShopSection.Armory) section = ShopSection.Deals; // retired section
             BuildLeft(cfg);
             BuildRight(cfg);
         }
@@ -74,12 +74,13 @@ namespace Aetherweave
                 }
             }
 
-            // bottom: the shopkeeper in full view, with the speech bubble above
-            if (cfg.shopkeeper != null)
+            // bottom: this counter's keeper in full view, with the speech bubble above
+            var who = KeeperOf(cfg);
+            if (who != null)
             {
                 var glow = UI.Image(col, new Color(1f, 0.8f, 0.45f, 0.22f), UI.Soft, "Glow");
                 UI.Place(glow.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(520, 460));
-                var keeper = UI.FadedArt(col, cfg.shopkeeper.portrait, Color.white);
+                var keeper = UI.FadedArt(col, who.portrait, Color.white);
                 UI.Place(keeper.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, -10), new Vector2(440, 440));
                 keeper.raycastTarget = true;
                 UI.Click(keeper, () => SayLine(cfg), false);
@@ -91,7 +92,31 @@ namespace Aetherweave
             UI.Place(tail.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(20, 0), new Vector2(30, 30));
             bubble = UI.Text(bub.transform, "", 21, new Color32(42, 26, 16, 255), TextAnchor.MiddleLeft, true, FontStyle.Italic);
             UI.Fill(bubble.rectTransform, 18, 8, 18, 8);
-            SayLine(cfg);
+            if (pendingLine != null) { Say(who, pendingLine); pendingLine = null; } // a thank-you survives the refresh after buying
+            else SayLine(cfg);
+        }
+
+        static string pendingLine;
+
+        /// <summary>The hero running the open counter: its own keeper, else the main shopkeeper.</summary>
+        CharacterData KeeperOf(ShopConfig cfg)
+        {
+            var k = cfg.Keeper(section);
+            return k != null ? k.character : cfg.shopkeeper;
+        }
+
+        List<string> LinesOf(ShopConfig cfg, bool thanks)
+        {
+            var k = cfg.Keeper(section);
+            if (k != null) return thanks ? k.thanks : k.lines;
+            return thanks ? null : cfg.keeperLines;
+        }
+
+        void Say(CharacterData who, string line)
+        {
+            if (bubble == null) return;
+            bubble.text = (who != null ? who.ShortName + ": " : "") + line;
+            if (who != null) Voice.Speak(who, line);
         }
 
         static bool HasFreeDeal()
@@ -103,9 +128,8 @@ namespace Aetherweave
         void SayLine(ShopConfig cfg)
         {
             if (bubble == null) return;
-            var lines = cfg.keeperLines;
-            string who = cfg.shopkeeper != null ? cfg.shopkeeper.ShortName + ": " : "";
-            bubble.text = who + (lines.Count > 0 ? lines[UnityEngine.Random.Range(0, lines.Count)] : "Take a look around.");
+            var lines = LinesOf(cfg, false);
+            Say(KeeperOf(cfg), lines != null && lines.Count > 0 ? lines[UnityEngine.Random.Range(0, lines.Count)] : "Take a look around.");
         }
 
         void BuildRight(ShopConfig cfg)
@@ -134,18 +158,6 @@ namespace Aetherweave
             var head = Widgets.Row(content, 64, 16);
             var ht = UI.Text(head, SectionNames[(int)section], 44, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(ht, 600, 64);
-            if (section == ShopSection.Armory)
-            {
-                var spacer = UI.Node("Spacer", head); UI.Size(spacer, -1, -1, 1);
-                int cost = Shop.RefreshCost;
-                var rb = UI.Button(head, "Refresh stock · " + cost + " gems", () =>
-                {
-                    if (Shop.RefreshArmory()) { AudioManager.I.Sfx("coin"); Rebuild(); }
-                    else GameRoot.I.Toast("Not enough Aether Gems");
-                }, BtnStyle.Dark, 22);
-                UI.Size(rb, 330, 56);
-                rb.interactable = Game.Save.gems >= cost;
-            }
             var note = UI.Text(content, SectionNotes[(int)section], 24, UI.Mute);
             UI.Size(note, -1, 36);
             var list = Shop.Section(section);
@@ -219,8 +231,7 @@ namespace Aetherweave
         void Card(Transform parent, ShopItem item)
         {
             int left = Shop.Left(item);
-            string stock = item.IsGear ? (left == 0 ? "Sold" : "1 in stock")
-                : left < 0 ? ""
+            string stock = left < 0 ? ""
                 : item.lifetimeLimit > 0 && (item.dailyLimit <= 0 || Shop.BoughtEver(item.id) >= item.lifetimeLimit - 1) ? (left == 0 ? "Claimed" : left + " left · once per account")
                 : left + " / " + item.dailyLimit + " left today";
             string price = item.price <= 0 ? "Free" : Shop.PriceText(item) + (item.currency == Currency.Gems ? " gems" : " gold");
@@ -232,37 +243,31 @@ namespace Aetherweave
         public static void ItemCard(Transform parent, ShopItem item, int left, string stock, string priceLabel, Sprite coinSprite, Color coinColor, bool canAfford, Action onBuy)
         {
             bool soldOut = left == 0;
-            Color rim = item.IsGear ? UI.RarityColor(item.rarity) : item.price <= 0 ? UI.Green : item.kind == ShopItemKind.Selector ? UI.Gold
+            Color rim = item.price <= 0 ? UI.Green : item.kind == ShopItemKind.Selector ? UI.Gold
                 : item.kind == ShopItemKind.Totem5 ? UI.RarityColor(5) : item.kind == ShopItemKind.Totem4 ? UI.RarityColor(4) : item.kind == ShopItemKind.Totem3 ? UI.RarityColor(3) : UI.Line;
             var card = UI.Image(parent, new Color32(26, 16, 40, 245), UI.Rounded, "Item_" + item.id);
-            UI.Outline(card, rim, item.IsGear ? 3 : 2);
-            var glow = UI.Image(card.transform, (item.IsGear ? UI.RarityColor(item.rarity) : UI.Gold) * new Color(1, 1, 1, 0.28f), UI.Soft, "Glow");
+            UI.Outline(card, rim, 2);
+            var glow = UI.Image(card.transform, UI.Gold * new Color(1, 1, 1, 0.28f), UI.Soft, "Glow");
             UI.Place(glow.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -95), new Vector2(260, 200));
             var icon = UI.Image(card.transform, item.icon != null ? Color.white : UI.Gold, item.icon != null ? item.icon : UI.Diamond, "Icon");
             icon.preserveAspect = true;
             UI.Place(icon.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -20), new Vector2(150, 150));
-            if (item.IsGear)
-            {
-                var st = UI.Stars(card.transform, item.rarity, 20);
-                UI.Place(st, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -182), new Vector2(item.rarity * 21, 20));
-            }
-            else if (item.amount > 1 || item.kind == ShopItemKind.Gems || item.kind == ShopItemKind.Gold)
+            if (item.amount > 1 || item.kind == ShopItemKind.Gems || item.kind == ShopItemKind.Gold)
             {
                 var amt = UI.Text(card.transform, Shop.Effect(item), 24, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold);
                 UI.Shadow(amt, 2);
                 UI.Place(amt.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -176), new Vector2(300, 30));
             }
-            var nm = UI.Text(card.transform, item.displayName, 26, item.IsGear ? UI.RarityColor(item.rarity) : UI.Ink, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            var nm = UI.Text(card.transform, item.displayName, 26, UI.Ink, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Place(nm.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -210), new Vector2(310, 36));
-            string desc = item.IsGear ? "<color=#e8c46c>" + Shop.Effect(item) + "</color>\n" + item.description : item.description;
-            var d = UI.Text(card.transform, desc, 19, UI.Mute, TextAnchor.UpperCenter);
+            var d = UI.Text(card.transform, item.description, 19, UI.Mute, TextAnchor.UpperCenter);
             UI.Place(d.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -250), new Vector2(300, 74));
             if (stock != "")
             {
                 var sk = UI.Text(card.transform, stock, 18, soldOut ? UI.Red : UI.Mute, TextAnchor.MiddleCenter);
                 UI.Place(sk.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 80), new Vector2(300, 24));
             }
-            string label = soldOut ? (item.IsGear ? "Sold" : "Sold out") : priceLabel;
+            string label = soldOut ? "Sold out" : priceLabel;
             var buy = UI.Button(card.transform, label, () => onBuy(), soldOut ? BtnStyle.Dark : BtnStyle.Gold, 24);
             UI.Place(buy.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 16), new Vector2(290, 58));
             if (!soldOut && coinSprite != null)
@@ -286,7 +291,7 @@ namespace Aetherweave
                 ic.preserveAspect = true;
                 UI.Size(ic, 150, 150);
             }
-            GameRoot.ModalText(m, (item.IsGear ? Shop.Effect(item) + ". " : "") + item.description, 24, UI.Mute);
+            GameRoot.ModalText(m, item.description, 24, UI.Mute);
             GameRoot.ModalText(m, "Buy for <b>" + item.price.ToString("N0") + " " + (item.currency == Currency.Gems ? "Aether Gems" : "gold") + "</b>?  You have " + Shop.Wallet(item.currency).ToString("N0") + ".", 26);
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Buy", () => { GameRoot.I.CloseModal(); Purchase(item); }), 240, 64);
@@ -301,7 +306,8 @@ namespace Aetherweave
             GameRoot.I.Toast(got);
             if (item.kind == ShopItemKind.Selector) { Rebuild(); AccountScreen.ShowSelector(); return; }
             var cfg = Game.DB.shop;
-            if (bubble != null && cfg.shopkeeper != null) bubble.text = cfg.shopkeeper.ShortName + ": " + (item.IsGear ? "A fine choice. Treat it well." : "Pleasure doing business.");
+            var thanks = LinesOf(cfg, true);
+            pendingLine = thanks != null && thanks.Count > 0 ? thanks[UnityEngine.Random.Range(0, thanks.Count)] : "Pleasure doing business.";
             Rebuild();
         }
     }

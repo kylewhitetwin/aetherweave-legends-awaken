@@ -15,6 +15,8 @@ namespace Aetherweave
 
     public class GameDatabase : ScriptableObject
     {
+        [Tooltip("Mail delivered once to every save (edit in Aetherweave > Labs > Mail Lab).")]
+        public List<MailDef> mail = new List<MailDef>();
         public string gameTitle = "Aetherweave";
         [Tooltip("Title screen: logo art (optional), subtitle and background music.")]
         public Sprite titleLogo;

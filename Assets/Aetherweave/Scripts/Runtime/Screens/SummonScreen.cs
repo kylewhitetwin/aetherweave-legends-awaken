@@ -43,6 +43,7 @@ namespace Aetherweave
             Widgets.Header(left, "Summon", "Each summon costs " + cfg.costPerPull + " Aether Gems or one Summon Ticket (you have " + Game.Save.tickets + "). A 4-star or better every " + cfg.pity4 + " summons; a 5-star by summon " + cfg.hardPity + ".");
             var art = Widgets.PortraitBox(left, b.image, Color.white, "Banner");
             UI.Size(art, -1, 690);
+            art.GetComponent<LayoutElement>().minHeight = 380; // the banner gives way first, so the buttons below always fit
             UI.Outline(art, UI.GoldDark, 3);
             var capBg = UI.Image(art.transform, Color.white, UI.White, "Caption");
             capBg.rectTransform.anchorMin = new Vector2(0, 0); capBg.rectTransform.anchorMax = new Vector2(1, 0); capBg.rectTransform.pivot = new Vector2(0.5f, 0);
@@ -173,6 +174,7 @@ namespace Aetherweave
             Widgets.Header(left, cfg.weaponBannerName, "Weapon summons cost " + cfg.weaponCost + " Fang Crystal each (you have " + Game.Save.fangCrystals + "). Fang Crystals come from the daily login calendar, events and the rebate exchange.");
             var art = UI.Image(left, new Color32(24, 12, 10, 255), UI.Rounded, "Banner");
             UI.Size(art, -1, 640);
+            art.GetComponent<LayoutElement>().minHeight = 380;
             UI.Outline(art, new Color32(255, 120, 70, 255), 3);
             art.gameObject.AddComponent<Mask>();
             if (cfg.weaponBannerArt != null) { var ba = UI.Image(art.transform, Color.white, cfg.weaponBannerArt, "Art"); UI.Fill(ba.rectTransform); var fit = ba.gameObject.AddComponent<AspectRatioFitter>(); fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = 16f / 9f; }
@@ -331,7 +333,7 @@ namespace Aetherweave
                 sigil.localScale = Vector3.one * (1 + t * 0.05f);
                 yield return null;
             }
-            AudioManager.I.Sfx("reveal" + top);
+            AudioManager.I.Sfx("reveal" + top); if (top >= 5) Haptics.Big(); else if (top == 4) Haptics.Ultimate();
             var flash = UI.Image(o, gc, UI.Soft, "Burst");
             UI.Place(flash.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(400, 400));
             yield return UI.TweenRoutine(0.5f, k => { flash.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(400, 3600, k); flash.color = new Color(gc.r, gc.g, gc.b, 1 - k * 0.6f); });
@@ -406,7 +408,7 @@ namespace Aetherweave
             UI.Place(anvil.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(160, 160));
             AudioManager.I.Sfx("charge");
             yield return UI.TweenRoutine(0.9f, k => { if (anvil != null) { anvil.transform.localEulerAngles = new Vector3(0, 0, k * 360); anvil.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(160, 40, k); } });
-            AudioManager.I.Sfx("reveal" + top);
+            AudioManager.I.Sfx("reveal" + top); if (top >= 5) Haptics.Big(); else if (top == 4) Haptics.Ultimate();
             var flash = UI.Image(o, gc, UI.Soft, "Burst");
             UI.Place(flash.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(300, 300));
             yield return UI.TweenRoutine(0.45f, k => { flash.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(300, 3400, k); flash.color = new Color(gc.r, gc.g, gc.b, 1 - k * 0.6f); });
@@ -473,7 +475,8 @@ namespace Aetherweave
             UI.Tag(tags, ElementInfo.Name(c.element)); UI.Tag(tags, ClassInfo.Name(c.Class)); UI.Tag(tags, c.personality.ToString());
             UI.Tag(tags, r.isNew ? "New hero" : "Duplicate · " + r.dupLabel, r.isNew ? UI.Red : UI.Gold);
             var q = UI.Text(txt, "“" + c.quote + "”", 30, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Italic); UI.Size(q, -1, 140);
-            AudioManager.I.Sfx("reveal5");
+            AudioManager.I.Sfx("reveal5"); Haptics.Big();
+            Voice.Speak(c, c.quote, VoiceMood.Happy);
             var start = art.rectTransform.anchoredPosition;
             UI.Tween(0.7f, k => { if (art != null) { art.rectTransform.anchoredPosition = start + new Vector2(-300 * (1 - UI.EaseOut(k)), 0); art.color = new Color(1, 1, 1, k); } });
             tapped = false;

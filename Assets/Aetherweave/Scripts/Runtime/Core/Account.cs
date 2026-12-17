@@ -65,6 +65,17 @@ namespace Aetherweave
             }
         }
 
+        /// <summary>Seconds until stamina is full, or 0 when it already is.</summary>
+        public static int SecondsToFull
+        {
+            get
+            {
+                int s = SecondsToNext;
+                if (s <= 0) return 0;
+                return s + (int)((MaxStamina - S.stamina - 1) * (RegenTicks / TimeSpan.TicksPerSecond));
+            }
+        }
+
         public static string NextText
         {
             get

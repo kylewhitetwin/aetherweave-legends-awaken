@@ -79,16 +79,6 @@ namespace Aetherweave
     }
 
     [Serializable]
-    public class GearItem
-    {
-        public string id, name;
-        public GearSlot slot;
-        public int rarity;
-        public StatKind stat;
-        public int value;
-    }
-
-    [Serializable]
     public class PitySave
     {
         public string bannerId;
@@ -107,18 +97,14 @@ namespace Aetherweave
         public List<string> cleared = new List<string>();
         public List<string> readStories = new List<string>();
         public List<string> seenIntros = new List<string>();
-        public List<GearItem> gear = new List<GearItem>();
         public List<string> history = new List<string>();
         public string lastDaily = "", talkDate = "", companion = "";
-        public int talkCount, gearCounter = 1;
+        public int talkCount;
 
         // shop and items
-        public int tickets, tonics, treats, shards;
+        public int tickets, tonics, treats;
         public string shopDate = "";
         public List<PurchaseCount> purchases = new List<PurchaseCount>();
-        public List<string> armoryStock = new List<string>();
-        public List<string> armoryBought = new List<string>();
-        public int armoryRefreshes;
         public int selectors, staminaDrinks;
         public List<PurchaseCount> boughtEver = new List<PurchaseCount>();
 
@@ -157,5 +143,7 @@ namespace Aetherweave
         public string homeBg = "";
         public DungeonSave dungeon = new DungeonSave();
         public int migrated;
+        public List<MailSave> mail = new List<MailSave>();
+        public List<string> mailDelivered = new List<string>();
     }
 }

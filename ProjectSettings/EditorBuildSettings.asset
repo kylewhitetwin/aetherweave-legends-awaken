@@ -4,5 +4,8 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Aetherweave/Scenes/Main.unity
+    guid: 49936dabc70f60a44af0ee81d6981efe
   m_configObjects: {}

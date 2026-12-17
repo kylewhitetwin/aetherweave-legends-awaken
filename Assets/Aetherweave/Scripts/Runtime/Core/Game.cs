@@ -30,13 +30,18 @@ namespace Aetherweave
             }
             if (Save == null || Save.heroes == null || Save.heroes.Count == 0) Save = NewSave();
             while (Save.team.Count < 5) Save.team.Add("");
-            Migrate();
+            if (!IsCurrentFormat(Save))
+            {
+                Debug.Log("Aetherweave: save is from an older prototype format; starting a new game.");
+                Save = NewSave();
+                Commit();
+            }
             return true;
         }
 
         public static SaveData NewSave()
         {
-            var s = new SaveData { gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd"), migrated = 6, fangCrystals = 3 };
+            var s = new SaveData { gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd"), migrated = SaveFormat, fangCrystals = 3 };
             foreach (var c in DB.startingHeroes)
             {
                 if (c == null) continue;
@@ -49,31 +54,19 @@ namespace Aetherweave
 
         public static void Reset() { Save = NewSave(); Commit(); }
 
-        /// <summary>Upgrades older saves: old gear becomes gold, Awakening Shards become Gold Totems, awakening ranks carry over as ascension ranks.</summary>
-        static void Migrate()
+        /// <summary>Replaces the whole save (restoring a backup), then reloads it so migrations run.</summary>
+        public static void Replace(SaveData s)
         {
-            if (Save.migrated >= 6) return;
-            if (Save.migrated < 5)
-            {
-                int gold = 0;
-                foreach (var g in Save.gear) gold += g.rarity * 800;
-                Save.gold += gold;
-                Save.gear.Clear();
-                foreach (var h in Save.heroes) { h.weapon = ""; h.relic = ""; }
-                Save.totem5 += Save.shards * 5;
-                Save.shards = 0;
-            }
-            // classes: unequip weapons a hero's new class can't wield
-            foreach (var h in Save.heroes)
-            {
-                var c = DB.Character(h.id);
-                var w = Weapons.Data(Weapons.Item(h.weapon));
-                if (c != null && w != null && !w.CanEquip(c)) h.weapon = "";
-            }
-            Save.migrated = 6;
+            PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(s));
+            PlayerPrefs.Save();
+            Load();
             Commit();
         }
 
+        /// <summary>The save format this build reads. Older prototype saves (before the class update) start a new game.</summary>
+        public const int SaveFormat = 6;
+
+        public static bool IsCurrentFormat(SaveData s) { return s != null && s.migrated >= SaveFormat; }
 
         public static void Commit()
         {
@@ -113,13 +106,6 @@ namespace Aetherweave
                 if (c != null) list.Add(c);
             }
             return list;
-        }
-
-        public static GearItem Gear(string id)
-        {
-            if (string.IsNullOrEmpty(id)) return null;
-            foreach (var g in Save.gear) if (g.id == id) return g;
-            return null;
         }
 
         /// <summary>Stats for a hero at given progression, without save data. Used by the game and the Battle Lab.</summary>
@@ -393,7 +379,6 @@ namespace Aetherweave
 
         static readonly string[] WeaponNames = { "Sunforged Talon", "Thornsteel Edge", "Tidebreaker Fang", "Ember Gambit", "Moonshard Blade", "Jade Obsidian Claw" };
         static readonly string[] RelicNames = { "Owl-feather Charm", "Pearl Locket", "Hexglass Eye", "Briar Rosary", "Lucky Card", "Lantern of Dawn" };
-
 
     }
 }

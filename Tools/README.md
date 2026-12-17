@@ -29,6 +29,9 @@ Developer tools that live outside `Assets/`, so Unity ignores them. All of them 
 | NEAR | 40 | +9 | signature +2 | 4★ | 8 |
 | MAX | 40 | +15 (capped by rarity) | signature +5 | 5★ | 10 |
 
+## Voices
+`Tools/voice/preview.sh` renders every hero's babble voice (talk, happy, skill shout, ultimate cry) to `Tools/voice/out/<id>.wav`. It uses the game's own `Voice.Profile` and `VoiceSynth`, so what you hear is what plays in game.
+
 ## Art and music generators
 These scripts produced the placeholder and UI art. Most portraits and monsters have since been replaced with real art.
 - `art/render.py W H t|f files…` renders SVGs to PNG with headless Chrome (Playwright). `t` gives a transparent background.

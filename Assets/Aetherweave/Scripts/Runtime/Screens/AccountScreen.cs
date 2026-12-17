@@ -354,7 +354,7 @@ namespace Aetherweave
 
         // ---------- inventory ----------
 
-        static Sprite IconFor(ShopItemKind k)
+        public static Sprite IconFor(ShopItemKind k)
         {
             if (k == ShopItemKind.SkillScroll) return Game.DB.scrollIcon;
             if (k == ShopItemKind.ElderTome) return Game.DB.tomeIcon;
@@ -385,7 +385,7 @@ namespace Aetherweave
             }
             if (invTab == 1) { WeaponsInv(content); return; }
             if (invTab == 2) { RelicsInv(content); return; }
-            var h1 = UI.Text(content, "Currencies", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            var h1 = UI.Text(content, "Currencies   <size=20><color=#bdb0c9>" + UI.ByDevice("Hold anything for details", "Hold the mouse on anything for details") + "</color></size>", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(h1, -1, 50);
             var ev = Game.DB.ActiveEvent;
             var cur = Widgets.Row(content, 110, 14);
@@ -437,6 +437,9 @@ namespace Aetherweave
                     var row = UI.Panel(tg, new Color32(26, 16, 40, 230));
                     UI.Outline(row, UI.RarityColor(c.rarity), 2);
                     UI.Click(row, () => { HeroDetailScreen.StartTab = 1; HeroDetailScreen.BackTo = ScreenId.Account; GameRoot.I.Navigate(ScreenId.HeroDetail, c); });
+                    var tc = t.count;
+                    UI.Hold(row, () => GameRoot.I.Info(c.ShortName + " Totem", c.GetPortrait(0), Color.white,
+                        "<color=#bdb0c9>You have</color> <b>" + tc + "</b>\n\n<color=#e8c46c><b>What it does</b></color>\nAscends " + c.ShortName + ". Each rank adds about 1.5% to all stats, up to +" + (c.rarity >= 5 ? 15 : c.rarity == 4 ? 12 : 9) + ". Tap the card to open " + c.ShortName + "'s Ascension tab.\n\n<color=#e8c46c><b>How to get it</b></color>\nSummoning " + c.ShortName + " again, or the Totem Hall in the Shop."));
                     var pb = Widgets.PortraitBox(row.transform, c.GetPortrait(0), c.GetTint(0));
                     UI.Place(pb.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(74, 74));
                     var tx = UI.Text(row.transform, "<b>" + c.ShortName + " Totem</b>\n<color=#ffc54a>×" + t.count + "</color>", 22, UI.Ink);
@@ -480,6 +483,13 @@ namespace Aetherweave
                 var bc = by != null ? Game.DB.Character(by.id) : null;
                 var t = UI.Text(row.transform, HeroDetailScreen.WeaponLine(d, w.asc) + "\n<size=18><color=#bdb0c9><i>" + d.bestFor + "</i>" + (bc != null ? "  ·  equipped by " + bc.ShortName : "") + "</color></size>", 22, UI.Ink, TextAnchor.MiddleLeft);
                 UI.Fill(t.rectTransform, 156, 6, 12, 6);
+                var wi = w;
+                UI.Hold(row, () => GameRoot.I.Info(d.displayName, d.icon, Color.white,
+                    HeroDetailScreen.WeaponLine(d, wi.asc) +
+                    (!string.IsNullOrEmpty(d.description) ? "\n\n" + d.description : "") +
+                    (!string.IsNullOrEmpty(d.bestFor) ? "\n\n<color=#e8c46c><b>Best for</b></color>\n" + d.bestFor : "") +
+                    "\n\n<color=#e8c46c><b>How it works</b></color>\nEquip it from a hero's Gear tab. " + (d.IsSignature ? "A signature weapon: only " + d.signatureOwner.ShortName + " can wield it." : d.anyClass ? "Any class can wield it." : ClassInfo.Name(d.forClass) + "s and Specialists can wield it.") + " Forging duplicates on the Fangforge banner raises it to +" + WeaponData.MaxAscension + ", strengthening its ATK and effects." +
+                    (bc != null ? "\n\nEquipped by " + bc.ShortName + "." : "")));
             }
         }
 
@@ -503,6 +513,10 @@ namespace Aetherweave
                 var bc = by != null ? Game.DB.Character(by.id) : null;
                 var t = UI.Text(row.transform, HeroDetailScreen.RelicLine(r) + (bc != null ? "\n<size=18><color=#bdb0c9>equipped by " + bc.ShortName + "</color></size>" : ""), 22, UI.Ink, TextAnchor.MiddleLeft);
                 UI.Fill(t.rectTransform, 136, 6, 190, 6);
+                UI.Hold(row, () => GameRoot.I.Info(x.name, Relics.Icon(x), UI.RarityColor(x.rarity),
+                    HeroDetailScreen.RelicLine(x) +
+                    "\n\n<color=#e8c46c><b>How it works</b></color>\nA relic from the daily dungeon, with " + x.mods.Count + " random effect" + (x.mods.Count != 1 ? "s" : "") + ". Equip it from any hero's Gear tab; one relic per hero." +
+                    (bc != null ? "\n\nEquipped by " + bc.ShortName + "." : "\n\nSalvaging it gives " + (x.rarity * x.rarity * 400).ToString("N0") + " gold.")));
                 if (by == null)
                 {
                     var b = UI.Button(row.transform, "Salvage", () =>
@@ -524,12 +538,14 @@ namespace Aetherweave
             else { var d = UI.Image(p.transform, c, UI.Diamond, "Icon"); UI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(24, 0), new Vector2(50, 50)); }
             var t = UI.Text(p.transform, "<size=20><color=#bdb0c9>" + name + "</color></size>\n" + value, 34, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UI.Fill(t.rectTransform, 104, 6, 12, 6);
+            UI.Hold(p, () => ItemInfo.ShowCurrency(name, icon, value));
         }
 
         void Item(Transform grid, ShopItemKind kind, string name, int count, string desc, string verb, Action use)
         {
             var card = UI.Panel(grid, new Color32(26, 16, 40, 240));
             if (kind == ShopItemKind.Selector && count > 0) UI.Outline(card, UI.Gold, 3);
+            UI.Hold(card, () => ItemInfo.Show(kind, count));
             var icon = IconFor(kind);
             if (icon != null)
             {
@@ -662,7 +678,7 @@ namespace Aetherweave
             var p = UI.Panel(content);
             UI.Size(p, 900, 330);
             UI.VLayout(p, 14, 26);
-            UI.Size(UI.Button(p.transform, "Sound and music", GameRoot.I.ShowSoundSettings, BtnStyle.Dark, 26), -1, 66);
+            UI.Size(UI.Button(p.transform, "Settings", GameRoot.I.ShowSettings, BtnStyle.Dark, 26), -1, 66);
             var intro = UI.Button(p.transform, IntroLabel(), null, BtnStyle.Dark, 26);
             intro.onClick.AddListener(() => { CampaignScreen.playIntro = !CampaignScreen.playIntro; intro.GetComponentsInChildren<Text>(true)[0].text = IntroLabel(); });
             UI.Size(intro, -1, 66);

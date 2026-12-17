@@ -47,19 +47,49 @@ namespace Aetherweave
             UI.HLayout(bar, 14);
             RoundIcon(bar, "background", "Backdrop", PickBackground);
             RoundIcon(bar, "login", "Login", () => ShowLogin(Game.Save.loginDay, false));
+            var mail = RoundIcon(bar, "mail", "Mail", MailUI.Show);
+            int waiting = MailSys.Waiting;
+            if (waiting > 0)
+            {
+                var dot = UI.Image(mail.transform, UI.Red, UI.Circle, "Dot");
+                UI.Place(dot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-10, -8), new Vector2(30, 30));
+                var n = UI.Text(dot.transform, waiting > 9 ? "9+" : waiting.ToString(), 18, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                UI.Fill(n.rectTransform);
+            }
         }
 
-        static void RoundIcon(Transform parent, string key, string label, Action onClick)
+        static Button RoundIcon(Transform parent, string key, string label, Action onClick)
         {
             var b = UI.Button(parent, null, onClick, BtnStyle.Dark);
             UI.Size(b, 110, 84);
             var sp = Game.DB.MenuIcon(key);
-            if (sp == null) sp = UI.Diamond;
-            var ic = UI.Image(b.transform, Color.white, sp, "Icon");
-            ic.preserveAspect = true;
-            UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -6), new Vector2(50, 50));
+            if (sp == null && key == "mail") Envelope(b.transform);
+            else
+            {
+                if (sp == null) sp = UI.Diamond;
+                var ic = UI.Image(b.transform, Color.white, sp, "Icon");
+                ic.preserveAspect = true;
+                UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -6), new Vector2(50, 50));
+            }
             var t = UI.Text(b.transform, label, 17, UI.Ink, TextAnchor.LowerCenter, false, FontStyle.Bold);
             UI.Fill(t.rectTransform, 2, 2, 2, 4);
+            return b;
+        }
+
+        /// <summary>A drawn envelope for the Mail button, until a "mail" menu icon is added to the database.</summary>
+        static void Envelope(Transform parent)
+        {
+            var body = UI.Image(parent, new Color32(246, 236, 216, 255), UI.RoundedSmall, "Envelope");
+            UI.Place(body.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -12), new Vector2(50, 36));
+            var flap = UI.Image(body.transform, UI.GoldDark, UI.Triangle, "Flap");
+            flap.rectTransform.anchorMin = flap.rectTransform.anchorMax = new Vector2(0.5f, 1);
+            flap.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            // the triangle sprite points right: turn it to point down (length 24, base 46)
+            flap.rectTransform.sizeDelta = new Vector2(24, 46);
+            flap.rectTransform.anchoredPosition = new Vector2(0, -12);
+            flap.rectTransform.localEulerAngles = new Vector3(0, 0, -90);
+            var seal = UI.Image(body.transform, UI.Red, UI.Circle, "Seal");
+            UI.Place(seal.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -1), new Vector2(12, 12));
         }
 
         void PickBackground()
@@ -250,6 +280,11 @@ namespace Aetherweave
             UI.Fill(t.rectTransform, 84, 4, 10, 38);
             var s = UI.Text(b.transform, sub, 20, UI.Mute, TextAnchor.UpperLeft);
             UI.Fill(s.rectTransform, 84, 42, 10, 2);
+            // long lines (the event name, "dungeon ready") shrink to one line instead of spilling out of the button
+            s.verticalOverflow = VerticalWrapMode.Truncate;
+            s.resizeTextForBestFit = true;
+            s.resizeTextMaxSize = s.fontSize;
+            s.resizeTextMinSize = 14;
             return b;
         }
 
@@ -330,11 +365,13 @@ namespace Aetherweave
         IEnumerator Type(CharacterData c, string line)
         {
             bubbleText.text = "";
+            bool babble = AudioManager.I.VoicesOn;
+            if (babble) Voice.Speak(c, line);
             for (int i = 1; i <= line.Length; i++)
             {
                 if (bubbleText == null) yield break;
                 bubbleText.text = line.Substring(0, i);
-                if (i % 3 == 0) AudioManager.I.Sfx("blip", c.voicePitch);
+                if (!babble && i % 3 == 0) AudioManager.I.Sfx("blip", c.voicePitch);
                 yield return new WaitForSecondsRealtime(0.022f);
             }
         }

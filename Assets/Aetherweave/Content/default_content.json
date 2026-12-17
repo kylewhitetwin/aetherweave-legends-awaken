@@ -5619,8 +5619,6 @@
   }
  },
  "shop": {
-  "armorySlots": 6,
-  "refreshGems": 50,
   "tonicXp": 400,
   "treatBond": 60,
   "items": [
@@ -5836,8 +5834,7 @@
     "dailyLimit": 1,
     "icon": "totem_5"
    }
-  ],
-  "gear": []
+  ]
  },
  "events": [
   {

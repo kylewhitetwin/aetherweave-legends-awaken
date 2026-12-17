@@ -19,6 +19,8 @@ namespace Aetherweave
         public virtual AudioClip MusicClip { get { return null; } }
         public abstract void Build();
         public virtual void OnKey(KeyCode k) { }
+        /// <summary>True while Escape / Android Back must not close the open modal (battle results).</summary>
+        public virtual bool LockModals { get { return false; } }
         public virtual void OnClose() { }
         public virtual void Update() { }
         public void Rebuild() { UI.Clear(root); Build(); }
@@ -83,6 +85,9 @@ namespace Aetherweave
                 return;
             }
             Story = new StoryPlayer();
+            Settings.Apply();
+            MailSys.DeliverPending();
+            PhoneNotify.Init();
             Game.Changed += RefreshTopBar;
             bool preview = PlayerPrefs.HasKey(PreviewStoryKey) || PlayerPrefs.HasKey(PreviewStageKey) || PlayerPrefs.HasKey(PreviewMissionKey) || PlayerPrefs.HasKey(PreviewTowerKey);
             Navigate(preview ? ScreenId.Home : ScreenId.Title);
@@ -90,6 +95,15 @@ namespace Aetherweave
         }
 
         void OnDestroy() { Game.Changed -= RefreshTopBar; }
+
+        // phone notifications are scheduled while the game is away and cleared when it comes back
+        void OnApplicationPause(bool paused)
+        {
+            if (Game.Save == null) return;
+            if (paused) PhoneNotify.ScheduleAll(); else PhoneNotify.Clear();
+        }
+
+        void OnApplicationQuit() { if (Game.Save != null) PhoneNotify.ScheduleAll(); }
 
         void RunEditorPreview()
         {
@@ -146,15 +160,26 @@ namespace Aetherweave
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
             scaler.matchWidthOrHeight = 0.5f;
             go.AddComponent<GraphicRaycaster>();
-            canvasRoot = go.GetComponent<RectTransform>();
+            var canvasRect = go.GetComponent<RectTransform>();
 
-            var bg = UI.Image(canvasRoot, UI.Bg, null, "Background");
+            // the background fills the whole screen; everything else stays inside the safe area (notches, camera holes)
+            var bg = UI.Image(canvasRect, UI.Bg, null, "Background");
             UI.Fill(bg.rectTransform);
+            canvasRoot = UI.Fill(UI.Node("SafeArea", canvasRect));
+            var fit = go.AddComponent<ScreenFit>();
+            fit.scaler = scaler;
+            fit.content = canvasRoot;
+            fit.Apply();
+
             screenLayer = UI.Fill(UI.Node("Screens", canvasRoot), 0, 96, 0, 0);
             BuildTopBar();
             overlayLayer = UI.Fill(UI.Node("Overlays", canvasRoot));
             modalLayer = UI.Fill(UI.Node("Modals", canvasRoot));
             toastLayer = UI.Fill(UI.Node("Toasts", canvasRoot));
+
+            // tap ripples sit above everything, on the whole screen
+            var tapLayer = UI.Fill(UI.Node("TapFX", canvasRect));
+            go.AddComponent<TapFX>().layer = tapLayer;
         }
 
         // ---------- top bar ----------
@@ -176,8 +201,9 @@ namespace Aetherweave
             UI.Fill(row, 28, 0, 28, 0);
             UI.HLayout(row, 10, 0, TextAnchor.MiddleLeft);
             // account chip: companion avatar, player name and level
+            bool phone = UI.Phone;
             var chip = UI.Button(row, null, () => Navigate(ScreenId.Account), BtnStyle.Dark);
-            UI.Size(chip, 230, 70);
+            UI.Size(chip, 230, phone ? 80 : 70);
             var ring = UI.Image(chip.transform, UI.Gold, UI.Circle, "Ring");
             UI.Place(ring.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(56, 56));
             var avMask = UI.Image(ring.transform, Color.white, UI.Circle, "Mask");
@@ -193,8 +219,9 @@ namespace Aetherweave
             foreach (var id in navs)
             {
                 var sid = id;
-                var b = UI.Button(row, id.ToString(), () => Navigate(sid), BtnStyle.Ghost, 22);
-                UI.Size(b, 134, 58);
+                // phones get taller, thumb-sized tabs; the bar is 96 tall either way
+                var b = UI.Button(row, id.ToString(), () => Navigate(sid), BtnStyle.Ghost, phone ? 25 : 22);
+                UI.Size(b, phone ? 138 : 134, phone ? 76 : 58);
                 navButtons[id] = b;
                 if (id == ScreenId.Heroes)
                 {
@@ -215,15 +242,17 @@ namespace Aetherweave
             UI.Fill(plus.rectTransform, 0, 0, 10, 2);
             gemsText = Counter(row, new Color32(122, 216, 255, 255));
             goldText = Counter(row, new Color32(240, 192, 80, 255));
-            var snd = UI.Button(row, "♪", ShowSoundSettings, BtnStyle.Dark, 32);
-            UI.Size(snd, 58, 58);
+            // settings (sound lives inside): a drawn gear, in the old sound button's spot
+            var gear = UI.Button(row, null, ShowSettings, BtnStyle.Dark);
+            UI.Size(gear, phone ? 72 : 58, phone ? 72 : 58);
+            UI.Gear(gear.transform, phone ? 44 : 36, UI.Gold);
         }
 
         Text Counter(Transform row, Color dot)
         {
             var p = UI.Image(row, new Color(0, 0, 0, 0.4f), UI.Pill, "Counter");
             UI.Outline(p, UI.Line, 1);
-            UI.Size(p, 158, 54);
+            UI.Size(p, 158, UI.Phone ? 64 : 54);
             var d = UI.Image(p.transform, dot, UI.Diamond, "Icon");
             UI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(30, 30));
             var t = UI.Text(p.transform, "0", 23, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold);
@@ -279,6 +308,8 @@ namespace Aetherweave
                 case ScreenId.Dungeon: current = new DungeonScreen(); break;
                 case ScreenId.Title: current = new TitleScreen(); break;
             }
+            // keep the phone awake through battles (Auto can run a long time without a touch)
+            Screen.sleepTimeout = id == ScreenId.Battle ? SleepTimeout.NeverSleep : SleepTimeout.SystemSetting;
             topBar.gameObject.SetActive(current.ShowTopBar);
             UI.Fill(screenLayer, 0, current.ShowTopBar ? 96 : 0, 0, 0);
             current.root = UI.Fill(UI.Node(id.ToString(), screenLayer));
@@ -390,22 +421,136 @@ namespace Aetherweave
             if (go != null) Destroy(go);
         }
 
-        public void ShowSoundSettings()
+        public void ShowSoundSettings() { ShowSettings(); }
+
+        /// <summary>Settings: sound, display, feedback, notifications and save backups. Opened from the gear in the top bar.</summary>
+        public void ShowSettings()
         {
             var a = AudioManager.I;
-            var m = Modal(760);
-            ModalTitle(m, "Sound");
-            var on = UI.Button(m, a.SoundOn ? "Sound: On" : "Sound: Off", null, BtnStyle.Dark);
-            UI.Size(on, -1, 64);
-            on.onClick.AddListener(() =>
+            bool largeBefore = Settings.LargeText;
+            var m = Modal(1500);
+            ModalTitle(m, "Settings");
+            var cols = UI.Node("Columns", m);
+            UI.HLayout(cols, 40, 0, TextAnchor.UpperCenter);
+            var left = UI.Node("Left", cols); UI.VLayout(left, 10); UI.Size(left, 690, -1); UI.FitHeight(left);
+            var right = UI.Node("Right", cols); UI.VLayout(right, 10); UI.Size(right, 690, -1); UI.FitHeight(right);
+
+            SettingsHeader(left, "Sound");
+            ToggleRow(left, "Sound", "Mutes all music and effects when off.", a.SoundOn, v => a.SoundOn = v);
+            SliderRow(left, "Music", a.MusicVolume, v => a.MusicVolume = v);
+            SliderRow(left, "Effects", a.SfxVolume, v => { a.SfxVolume = v; a.Sfx("click"); });
+            float lastVoice = 0;
+            SliderRow(left, "Voices", a.VoiceVolume, v =>
             {
-                a.SoundOn = !a.SoundOn;
-                on.GetComponentsInChildren<Text>(true)[0].text = a.SoundOn ? "Sound: On" : "Sound: Off";
+                a.VoiceVolume = v;
+                if (Time.unscaledTime - lastVoice < 0.6f) return; // a sample now and then while dragging
+                lastVoice = Time.unscaledTime;
+                var who = Account.AvatarHero();
+                if (who != null) Voice.Speak(who, "Like this, Weaver?", VoiceMood.Happy);
             });
-            SliderRow(m, "Music", a.MusicVolume, v => a.MusicVolume = v);
-            SliderRow(m, "Effects", a.SfxVolume, v => { a.SfxVolume = v; a.Sfx("click"); });
+            SettingsHeader(left, "Display");
+            ToggleRow(left, "Large text", "Bigger text on every screen.", Settings.LargeText, v => Settings.LargeText = v);
+            ToggleRow(left, "Battery saver", "Runs at 30 frames a second instead of 60.", Settings.BatterySaver, v => Settings.BatterySaver = v);
+            ToggleRow(left, "Tap effect", "A gold ripple wherever you touch.", Settings.TapEffect, v => Settings.TapEffect = v);
+
+            bool android = Application.platform == RuntimePlatform.Android;
+            SettingsHeader(right, "Phone");
+            ToggleRow(right, "Vibration", android ? "Buzz on hits, ultimates, 5-stars and taps." : "Works on Android phones.", Settings.Vibration, v => { Settings.Vibration = v; if (v) Haptics.Big(); });
+            ToggleRow(right, "Notifications", android ? "Stamina full, new day, event ending." : "Works on Android phones.", Settings.Notifications, v => Settings.Notifications = v);
+            SettingsHeader(right, "Save data");
+            var info = UI.Text(right, "Progress is saved on this device only. Uninstalling the game or clearing its data erases it. Make a backup code and keep it somewhere safe, like a notes app or an email to yourself.", 20, UI.Mute, TextAnchor.UpperLeft);
+            UI.Size(info, -1, 92);
+            var brow = UI.Node("Backup", right); UI.HLayout(brow, 14, 0); UI.Size(brow, -1, 70);
+            UI.Size(UI.Button(brow, "Back up progress", () => { CloseModal(); MakeBackup(); }, BtnStyle.Gold, 24), 330, 66);
+            UI.Size(UI.Button(brow, "Restore from backup", () => { CloseModal(); RestoreBackup(); }, BtnStyle.Dark, 24), 330, 66);
+
             var row = ButtonRow(m);
+            UI.Size(UI.Button(row, "Done", () =>
+            {
+                CloseModal();
+                if (Settings.LargeText != largeBefore) RefreshScreen();
+            }, BtnStyle.Gold), 240, 64);
+        }
+
+        static void SettingsHeader(Transform parent, string s)
+        {
+            var t = UI.Text(parent, s, 30, UI.Gold, TextAnchor.LowerLeft, true, FontStyle.Bold);
+            UI.Size(t, -1, 48);
+        }
+
+        static void ToggleRow(Transform parent, string label, string sub, bool value, Action<bool> set)
+        {
+            var row = UI.Node(label, parent);
+            UI.Size(row, -1, 72);
+            var t = UI.Text(row, label + "\n<size=18><color=#bdb0c9>" + sub + "</color></size>", 26, UI.Ink, TextAnchor.MiddleLeft);
+            UI.Fill(t.rectTransform, 0, 0, 170, 0);
+            bool on = value;
+            Button b = null;
+            b = UI.Button(row, on ? "On" : "Off", () =>
+            {
+                on = !on;
+                set(on);
+                var img = b.GetComponent<Image>().GetComponent<UIGradient>();
+                if (img != null) { img.top = on ? UI.GoldLight : (Color)new Color32(69, 48, 95, 255); img.bottom = on ? new Color32(185, 138, 53, 255) : new Color32(29, 18, 49, 255); b.GetComponent<Image>().SetVerticesDirty(); }
+                var lbl = b.GetComponentsInChildren<Text>(true);
+                if (lbl.Length > 0) { lbl[0].text = on ? "On" : "Off"; lbl[0].color = on ? UI.DarkText : UI.Gold; }
+            }, on ? BtnStyle.Gold : BtnStyle.Dark, 24);
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(150, 58));
+        }
+
+        void MakeBackup()
+        {
+            string code = Backup.Export();
+            GUIUtility.systemCopyBuffer = code;
+            Backup.WriteFile(code);
+            var m = Modal(1000);
+            ModalTitle(m, "Backup code copied");
+            ModalText(m, "Your backup code is on the clipboard. Paste it into a notes app or an email to yourself now.\n\nTo restore it later, on this phone or a new one, copy the whole code, then open Settings and tap Restore from backup.", 24, UI.Ink);
+            ModalText(m, "<size=18>" + code.Length.ToString("N0") + " characters, starting " + code.Substring(0, Mathf.Min(24, code.Length)) + "…</size>", 18, UI.Mute);
+            var row = ButtonRow(m);
+            UI.Size(UI.Button(row, "Copy again", () => { GUIUtility.systemCopyBuffer = code; Toast("Copied"); }, BtnStyle.Dark), 240, 64);
             UI.Size(UI.Button(row, "Done", CloseModal, BtnStyle.Gold), 240, 64);
+        }
+
+        void RestoreBackup()
+        {
+            string err;
+            var s = Backup.Decode(GUIUtility.systemCopyBuffer, out err);
+            if (s == null)
+            {
+                var m = Modal(900);
+                ModalTitle(m, "No backup found");
+                ModalText(m, err + "\n\nCopy your whole backup code first, then tap Restore from backup again.", 24, UI.Ink);
+                var row = ButtonRow(m);
+                UI.Size(UI.Button(row, "OK", CloseModal, BtnStyle.Gold), 240, 64);
+                return;
+            }
+            Confirm("Restore this backup?", Backup.Summary(s) + "\n\nThis replaces all progress on this device.", "Restore", () =>
+            {
+                Game.Replace(s);
+                MailSys.DeliverPending();
+                Navigate(ScreenId.Home);
+                Toast("Backup restored");
+            }, "Cancel");
+        }
+
+        /// <summary>A details popup: icon, name and description. Used by long-presses.</summary>
+        public void Info(string title, Sprite icon, Color iconTint, string body)
+        {
+            var m = Modal(900);
+            if (icon != null)
+            {
+                var holder = UI.Node("Icon", m);
+                UI.Size(holder, -1, 150);
+                var ic = UI.Image(holder, iconTint, icon, "Icon");
+                ic.preserveAspect = true;
+                UI.Place(ic.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(150, 150));
+            }
+            ModalTitle(m, title);
+            var t = UI.Text(m, body, 24, UI.Ink, TextAnchor.UpperLeft);
+            // the modal's vertical layout sizes the text to its wrapped height
+            var row = ButtonRow(m);
+            UI.Size(UI.Button(row, "Close", CloseModal, BtnStyle.Gold), 240, 64);
         }
 
         static void SliderRow(RectTransform parent, string label, float value, Action<float> onChange)
@@ -440,6 +585,32 @@ namespace Aetherweave
 
         // ---------- input ----------
 
+        /// <summary>
+        /// The Escape key, which is also Android's Back button, with no modal open: step back to the parent screen.
+        /// Battle handles it itself (Retreat); on Home and the title screen it asks before closing the game (phones only).
+        /// </summary>
+        bool Back()
+        {
+            if (current == null) return false;
+            switch (CurrentId)
+            {
+                case ScreenId.Battle:
+                    return false;
+                case ScreenId.Title:
+                case ScreenId.Home:
+                    if (!UI.Phone) return false;
+                    Confirm("Leave Aetherweave?", "Your progress is saved.", "Quit", Application.Quit, "Stay");
+                    return true;
+                case ScreenId.HeroDetail: { var hd = current as HeroDetailScreen; Navigate(hd != null ? hd.ReturnTo : ScreenId.Heroes); return true; }
+                case ScreenId.InteractRoom: Navigate(ScreenId.Interact); return true;
+                case ScreenId.Interact: Navigate(ScreenId.Team); return true;
+                case ScreenId.Event:
+                case ScreenId.Tower:
+                case ScreenId.Dungeon: Navigate(ScreenId.Events); return true;
+                default: Navigate(ScreenId.Home); return true;
+            }
+        }
+
         void Update()
         {
             if (current != null) current.Update();
@@ -460,7 +631,8 @@ namespace Aetherweave
                 catch (InvalidOperationException) { return; } // project set to the new Input System only
                 if (!down) continue;
                 if (Story != null && Story.IsOpen) { Story.OnKey(k); continue; }
-                if (k == KeyCode.Escape && ModalOpen) { CloseModal(); continue; }
+                if (k == KeyCode.Escape && ModalOpen) { if (current == null || !current.LockModals) CloseModal(); continue; }
+                if (k == KeyCode.Escape && !ModalOpen && Back()) continue;
                 if (!ModalOpen && current != null) current.OnKey(k);
             }
         }

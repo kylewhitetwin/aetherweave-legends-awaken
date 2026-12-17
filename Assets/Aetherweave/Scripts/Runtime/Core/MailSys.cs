@@ -1,0 +1,149 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Aetherweave
+{
+    [Serializable]
+    public class MailReward
+    {
+        public ShopItemKind kind = ShopItemKind.Gems;
+        public int amount = 100;
+    }
+
+    /// <summary>A mail as authored: built into the game (<see cref="MailSys.BuiltIn"/>) or added in the Mail Lab (GameDatabase.mail).</summary>
+    [Serializable]
+    public class MailDef
+    {
+        [Tooltip("Unique. Each id is delivered to a save once.")] public string id = "";
+        public string from = "Aetherweave";
+        public string title = "";
+        [TextArea(3, 10)] public string body = "";
+        public List<MailReward> rewards = new List<MailReward>();
+    }
+
+    /// <summary>A mail in the player's mailbox.</summary>
+    [Serializable]
+    public class MailSave
+    {
+        public string id = "", from = "", title = "", body = "", date = "";
+        public List<MailReward> rewards = new List<MailReward>();
+        public bool read, claimed;
+        public bool HasRewards { get { return rewards != null && rewards.Count > 0; } }
+    }
+
+    /// <summary>
+    /// The mailbox: messages with optional rewards. Mail arrives once per id, from the built-in list below
+    /// and from the database (Aetherweave > Labs > Mail Lab). There is no server: mail ships with the build.
+    /// </summary>
+    public static class MailSys
+    {
+        public static readonly MailDef[] BuiltIn =
+        {
+            new MailDef
+            {
+                id = "test-welcome-gems-1",
+                from = "Bartholomew",
+                title = "A gift for the Weaver",
+                body = "Weaver,\n\nThe Arches feel less empty with you awake. The guild pooled what Aether it could spare so you can call new allies to our side.\n\nSpend it well, and come home safe.\n\nBartholomew",
+                rewards = new List<MailReward> { new MailReward { kind = ShopItemKind.Gems, amount = 1600 } },
+            },
+        };
+
+        static List<MailSave> Box
+        {
+            get
+            {
+                if (Game.Save.mail == null) Game.Save.mail = new List<MailSave>();
+                if (Game.Save.mailDelivered == null) Game.Save.mailDelivered = new List<string>();
+                return Game.Save.mail;
+            }
+        }
+
+        /// <summary>Newest first.</summary>
+        public static List<MailSave> All { get { return Box; } }
+
+        /// <summary>Mails that are unread or still have rewards waiting.</summary>
+        public static int Waiting
+        {
+            get
+            {
+                if (Game.Save == null) return 0;
+                int n = 0;
+                foreach (var m in Box) if (!m.read || (m.HasRewards && !m.claimed)) n++;
+                return n;
+            }
+        }
+
+        /// <summary>Delivers any built-in or database mail this save hasn't had yet. Returns how many arrived.</summary>
+        public static int DeliverPending()
+        {
+            if (Game.Save == null) return 0;
+            int n = 0;
+            foreach (var d in BuiltIn) if (Deliver(d)) n++;
+            if (Game.DB != null && Game.DB.mail != null) foreach (var d in Game.DB.mail) if (Deliver(d)) n++;
+            if (n > 0) Game.Commit();
+            return n;
+        }
+
+        static bool Deliver(MailDef d)
+        {
+            if (d == null || string.IsNullOrEmpty(d.id)) return false;
+            var box = Box;
+            if (Game.Save.mailDelivered.Contains(d.id)) return false;
+            Game.Save.mailDelivered.Add(d.id);
+            box.Insert(0, Make(d));
+            return true;
+        }
+
+        /// <summary>Puts a mail straight into the mailbox (used by the Mail Lab "send now"), even if its id arrived before.</summary>
+        public static void Send(MailDef d)
+        {
+            var m = Make(d);
+            if (string.IsNullOrEmpty(m.id)) m.id = "lab-" + DateTime.Now.Ticks;
+            Box.Insert(0, m);
+            Game.Commit();
+        }
+
+        static MailSave Make(MailDef d)
+        {
+            var m = new MailSave { id = d.id, from = d.from, title = d.title, body = d.body, date = DateTime.Now.ToString("yyyy-MM-dd") };
+            if (d.rewards != null) foreach (var r in d.rewards) if (r != null && r.amount > 0) m.rewards.Add(new MailReward { kind = r.kind, amount = r.amount });
+            return m;
+        }
+
+        public static string RewardText(MailReward r) { return EventSys.RewardText(Game.DB.ActiveEvent, r.kind, r.amount); }
+
+        /// <summary>Pays out a mail's rewards. Returns the lines to show ("+1,600 Aether Gems").</summary>
+        public static List<string> Claim(MailSave m)
+        {
+            var lines = new List<string>();
+            if (m == null || m.claimed || !m.HasRewards) return lines;
+            foreach (var r in m.rewards)
+            {
+                var got = Shop.Grant(new ShopItem { kind = r.kind, amount = r.amount, displayName = r.kind.ToString() }, Game.DB.ActiveEvent);
+                if (!string.IsNullOrEmpty(got)) lines.Add(got);
+            }
+            m.claimed = true; m.read = true;
+            Game.Commit();
+            return lines;
+        }
+
+        public static List<string> ClaimAll()
+        {
+            var lines = new List<string>();
+            foreach (var m in Box) if (m.HasRewards && !m.claimed) lines.AddRange(Claim(m));
+            foreach (var m in Box) m.read = true;
+            Game.Commit();
+            return lines;
+        }
+
+        /// <summary>Removes read mails whose rewards are claimed (or that had none).</summary>
+        public static int DeleteRead()
+        {
+            int n = Box.RemoveAll(m => m.read && (!m.HasRewards || m.claimed));
+            Game.Commit();
+            return n;
+        }
+    }
+}

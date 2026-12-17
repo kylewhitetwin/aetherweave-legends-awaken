@@ -121,6 +121,8 @@ namespace Aetherweave
         public static ScreenId BackTo = ScreenId.Heroes;
         readonly ScreenId back;
 
+        /// <summary>The screen the back button (and Android's Back) returns to.</summary>
+        public ScreenId ReturnTo { get { return back; } }
         public HeroDetailScreen(CharacterData c) { this.c = c; tab = StartTab; StartTab = 0; back = BackTo; BackTo = ScreenId.Heroes; }
 
         public override void Build()

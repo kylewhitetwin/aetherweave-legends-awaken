@@ -111,7 +111,7 @@ namespace Aetherweave
             UI.Size(autoBtn, 110, 66);
             fastBtn = UI.Button(hud, "×" + Cfg.fastSpeed.ToString("0.#"), ToggleFast, fast ? BtnStyle.Gold : BtnStyle.Dark, 24);
             UI.Size(fastBtn, 100, 66);
-            UI.Size(UI.Button(hud, "Retreat", () =>
+            UI.Size(retreatBtn = UI.Button(hud, "Retreat", () =>
             {
                 if (IsDungeon) GameRoot.I.Confirm("Retreat?", "This ends today's run. You keep the relic for the floors already cleared.", "End run", () => { DungeonSys.Lose(eng.heroes); Leave(); }, "Keep fighting");
                 else GameRoot.I.Confirm("Retreat?", "You will leave this battle without rewards" + (IsEvent && !IsTower ? " and the stamina is not returned." : "."), "Retreat", Leave, "Keep fighting");
@@ -229,7 +229,61 @@ namespace Aetherweave
             UI.Place(labelText.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 2), new Vector2(size + 60, 56));
             UI.Shadow(labelText, 2);
             int k = kind;
-            return UI.Click(circle, () => Choose(k));
+            var btn = UI.Click(circle, () => Choose(k));
+            UI.Hold(circle, () => MoveInfo(k));
+            return btn;
+        }
+
+        /// <summary>Long-press on an action button: what the current hero's move does.</summary>
+        void MoveInfo(int kind)
+        {
+            var u = eng.current;
+            if (u == null || !u.isHero || u.hero == null) return;
+            string title, body;
+            switch (kind)
+            {
+                case 0:
+                    title = "Attack";
+                    body = "A basic hit on the targeted enemy. Gains " + Mathf.RoundToInt(Cfg.energyOnAttack) + " energy toward the ultimate.";
+                    break;
+                case 1:
+                    title = u.hero.skill.name;
+                    body = Cfg.DescribeSkill(u.hero.skill) + (u.cooldown > 0 ? "\n\n<color=#ff9a8a>Ready in " + u.cooldown + " turn" + (u.cooldown > 1 ? "s" : "") + ".</color>" : "\n\n<color=#7ee0a0>Ready.</color>");
+                    break;
+                case 2:
+                    title = u.hero.ultimate.name;
+                    body = Cfg.DescribeUltimate(u.hero.ultimate) + "\n\nEnergy <b>" + Mathf.FloorToInt(u.energy) + " / " + Mathf.RoundToInt(Cfg.ultimateCost) + "</b>";
+                    break;
+                default:
+                    title = "Defend";
+                    body = "Takes " + Mathf.RoundToInt(Cfg.defendDamageReduction * 100) + "% less damage until " + u.name + "'s next turn, and gains " + Cfg.energyOnDefend + " energy.";
+                    break;
+            }
+            GameRoot.I.Info(title, u.hero.portrait, Color.white, "<color=#bdb0c9>" + u.name + "</color>\n\n" + body);
+        }
+
+        /// <summary>Long-press on a fighter: element, class, stats and what each status means.</summary>
+        void UnitInfo(BattleUnit u)
+        {
+            var sb = new System.Text.StringBuilder();
+            string beats = "";
+            foreach (Element e in System.Enum.GetValues(typeof(Element))) if (e != u.element && ElementInfo.Beats(u.element, e)) beats += (beats != "" ? ", " : "") + ElementInfo.Name(e);
+            sb.Append("<color=#bdb0c9>" + ElementInfo.Name(u.element) + (u.isHero ? "  ·  " + ClassInfo.Name(u.cls) : u.isBoss ? "  ·  Boss" : "") + "</color>");
+            if (beats != "") sb.Append("\n<color=#bdb0c9>Strong against " + beats + "</color>");
+            sb.Append("\n\nHP <b>" + Mathf.CeilToInt(u.hp).ToString("N0") + " / " + Mathf.CeilToInt(u.maxHp).ToString("N0") + "</b>" + (u.shield > 0 ? "  ·  shield " + Mathf.CeilToInt(u.shield) : ""));
+            sb.Append("\nATK " + Mathf.RoundToInt(u.Stat(StatKind.ATK)) + "  ·  DEF " + Mathf.RoundToInt(u.Stat(StatKind.DEF)) + "  ·  SPD " + Mathf.RoundToInt(u.Stat(StatKind.SPD)));
+            if (u.isHero) sb.Append("\n\n<color=#e8c46c><b>Class passive</b></color>\n" + ClassInfo.Passive(u.cls));
+            var st = new System.Text.StringBuilder();
+            if (u.taunt > 0) st.Append("\n<color=#ffe08a>Taunt</color>: enemies usually attack this fighter.");
+            if (u.defending) st.Append("\n<color=#bfe4ff>Guard</color>: takes " + Mathf.RoundToInt(Cfg.defendDamageReduction * 100) + "% less damage until its next turn.");
+            if (u.enraged) st.Append("\n<color=#ff7a5a>Enraged</color>: hits much harder.");
+            if (u.poisonTurns > 0) st.Append("\n<color=#b4f06a>Poison</color>: takes damage each turn for " + u.poisonTurns + " more turn" + (u.poisonTurns > 1 ? "s" : "") + ".");
+            if (u.paralyzed > 0) st.Append("\n<color=#ffe45a>Paralyzed</color>: may lose its turns (" + u.paralyzed + " left).");
+            if (u.counter) st.Append("\n<color=#ffd0f0>Counter</color>: strikes back at the next enemy hit.");
+            foreach (var b in u.buffs) st.Append("\n" + (b.value > 0 ? "<color=#9f9>" : "<color=#f99>") + b.stat + (b.value > 0 ? " up " : " down ") + Mathf.RoundToInt(Mathf.Abs(b.value) * 100) + "%</color> for " + b.turns + " turn" + (b.turns != 1 ? "s" : "") + ".");
+            if (st.Length > 0) sb.Append("\n\n<color=#e8c46c><b>Status</b></color>" + st);
+            Sprite art = u.isHero && u.hero != null ? u.hero.portrait : u.enemy != null ? u.enemy.portrait : null;
+            GameRoot.I.Info(u.name, art, Color.white, sb.ToString());
         }
 
         void SetActionsVisible(bool v)
@@ -307,6 +361,7 @@ namespace Aetherweave
             UI.Place(v.status.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(8, -8), new Vector2(w - 16, 60));
             UI.Shadow(v.status, 2);
             if (!u.isHero) UI.Click(v.frame, () => Select(u));
+            UI.Hold(v.frame, () => UnitInfo(u));
             views[u.uid] = v;
             Refresh(v);
         }
@@ -417,8 +472,13 @@ namespace Aetherweave
             b.GetComponentsInChildren<Text>(true)[0].color = on ? UI.DarkText : UI.Gold;
         }
 
+        Button retreatBtn;
+        public override bool LockModals { get { return ended; } }
+
         public override void OnKey(KeyCode k)
         {
+            // Escape, and Android's Back button, asks to retreat
+            if (k == KeyCode.Escape && !ended && retreatBtn != null && retreatBtn.interactable && retreatBtn.gameObject.activeInHierarchy) { retreatBtn.onClick.Invoke(); return; }
             if (k == KeyCode.Alpha1) Choose(0);
             if (k == KeyCode.Alpha2) Choose(1);
             if (k == KeyCode.Alpha3) Choose(2);
@@ -495,7 +555,7 @@ namespace Aetherweave
         void ShowActions(BattleUnit u)
         {
             SetActionsVisible(true);
-            hintText.text = "Tap an enemy to target. Keys 1-4. Defend: " + Mathf.RoundToInt(Cfg.defendDamageReduction * 100) + "% less damage until your next turn, +" + Cfg.energyOnDefend + " energy.";
+            hintText.text = UI.ByDevice("Tap an enemy to target, hold a move or fighter for details. ", "Tap an enemy to target. Keys 1-4. Hold for details. ") + "Defend: " + Mathf.RoundToInt(Cfg.defendDamageReduction * 100) + "% less damage until your next turn, +" + Cfg.energyOnDefend + " energy.";
             skillLabel.text = u.hero.skill.name;
             ultLabel.text = u.hero.ultimate.name;
             skillShade.gameObject.SetActive(u.cooldown > 0);
@@ -524,6 +584,7 @@ namespace Aetherweave
                         break;
                     case BattleEventType.SkillCast:
                         if (e.effect != null) AudioManager.I.PlayEffect(e.effect); else AudioManager.I.Sfx("skill");
+                        if (e.source != null) Voice.Exclaim(e.source.isHero ? e.source.hero : e.source.enemy != null ? e.source.enemy.bossHero : null, VoiceMood.Shout, e.source.isHero ? 1f : 0.85f);
                         if (sv != null) Popup(sv, e.text, UI.GoldLight, 26);
                         yield return Wait(0.15f);
                         break;
@@ -565,6 +626,7 @@ namespace Aetherweave
                         if (e.guarded && tv.aura != null) PulseAura(tv);
                         if (e.effect != null && !string.IsNullOrEmpty(e.effect.soundKey) && e.effect.soundKey != "hit") AudioManager.I.PlayEffect(e.effect);
                         AudioManager.I.Sfx(e.crit ? "crit" : "hit");
+                        Haptics.Hit(e.crit);
                         if (e.weak) AudioManager.I.Sfx("weak");
                         Hurt(tv);
                         if (e.crit || (e.effect != null && e.effect.screenShake > 0.3f)) Shake(e.effect != null ? e.effect.screenShake : 0.4f);
@@ -719,6 +781,8 @@ namespace Aetherweave
 
         IEnumerator CutIn(BattleUnit u, string ultName)
         {
+            Haptics.Ultimate();
+            if (u != null) Voice.Exclaim(u.isHero ? u.hero : u.enemy != null ? u.enemy.bossHero : null, VoiceMood.Cry, u.isHero ? 1f : 0.85f);
             if (u == null || !u.isHero || (u.hero != null && !u.hero.ultimate.playCutIn)) { AudioManager.I.Sfx("ult"); yield return Wait(0.3f); yield break; }
             yield return CutInArt(u.hero.GetBattleSprite(u.costume), u.hero.GetTint(u.costume), u.hero.displayName, ultName, u.element, u.hero.ultimate.effect, false);
         }
@@ -816,6 +880,11 @@ namespace Aetherweave
             SetActionsVisible(false);
             Banner(won ? "Victory" : "Defeat", false);
             AudioManager.I.Sfx(won ? "victory" : "defeat");
+            if (won)
+            {
+                var alive = eng.heroes.FindAll(h => h != null && !h.dead && h.hero != null);
+                if (alive.Count > 0) Voice.Exclaim(alive[Random.Range(0, alive.Count)].hero, VoiceMood.Happy);
+            }
             yield return new WaitForSecondsRealtime(1.4f);
             if (IsDungeon) { EndDungeon(won); yield break; }
             if (won && IsTower) { EndTower(); yield break; }

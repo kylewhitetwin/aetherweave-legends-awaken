@@ -3,63 +3,127 @@
 Read this first if you're picking the project up in a new session. `README.md` describes what's in the game. This file covers **why things are the way they are, how to work on the project safely, and what comes next.**
 
 ## The project in one paragraph
-Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthropomorphic heroes, styled after XXL Woofia and Nu Carnival. It's built in **Unity 6 (tested on 6000.7.0f1)**, and the owner's local copy is at `C:\Users\Kylew\Desktop\Aetherweave`. All UI is built from code with UGUI (`Scripts/Runtime/UI/UIKit.cs`, `Widgets.cs`). Content lives in ScriptableObjects that are generated from `Assets/Aetherweave/Content/default_content.json` by `Scripts/Editor/Setup/ContentGenerator.cs`. The game is at the **working prototype** stage, **version 0.1** (Player Settings > Version, shown on the title screen; git tag `v0.1`): every system exists, and the art is prototype art. Bump the version in `ProjectSettings/ProjectSettings.asset` (`bundleVersion`) and tag releases (`v0.2`, …) as milestones land.
+Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthropomorphic heroes, styled after XXL Woofia and Nu Carnival. It's built in **Unity 6 (tested on 6000.7.0f1)** and ships as an **Android APK** (landscape). The owner's local copy is at `C:\Users\Kylew\Desktop\Aetherweave`, and the repo is `kylewhitetwin/aetherweave-legends-awaken`. All UI is built from code with UGUI (`Scripts/Runtime/UI/UIKit.cs`, `Widgets.cs`). Content lives in ScriptableObjects that `Scripts/Editor/Setup/ContentGenerator.cs` generates from `Assets/Aetherweave/Content/default_content.json`. The game is a **working prototype** with prototype art. Player Settings > Version still says **0.1**; release tag `0.1` is the PC prototype. The mobile update (Android build, phone UI, settings, mail, voices and shop keepers) is **0.2**. When it's merged, set `bundleVersion` to 0.2 in Unity (the APK version code follows: 0.2 is 200) and tag `0.2`.
+
+## Status at a glance (December 2026)
+| Area | State |
+| --- | --- |
+| Android APK | **Runs on the owner's phone** (2520×1080, camera hole on the left), built with Aetherweave > Android > Build APK. |
+| Phone pass 1 (fit to screen, tap effect, bigger tabs and touch areas, Back button, mini-game drag) | Built after the owner's first phone screenshots. Not yet re-checked on the phone. |
+| Phone pass 2 (Settings, long-press details, vibration, backup codes, notifications, mail) | Compiles and passes tests. **Not yet run in Unity or on a phone.** |
+| Voices, legacy cleanup, shop keepers | Compiles and passes tests. **Not yet run in Unity.** A listening preview of the voices was approved for a trial. |
+| Checks | `Tools/compile_check.sh` OK, `Tools/sim/test.sh` 40/40 pass, Android-only code compiles against stand-ins, and the simulators show unchanged balance. |
+
+**First thing next session:** ask the owner to open Unity, accept the **content update to v12** (it adds the shop keepers), let it import the Mobile Notifications package, build the APK, and send screenshots of Settings, a long-press in battle, the mailbox and the shop. Red errors in the Console come first.
 
 ## The owner's rules and preferences (keep these)
-- **Every playable character is male.** Non-playable people mentioned in stories (mothers, a grandmother, a ship captain) can be any gender. Only playable heroes, and bosses based on them, must use male pronouns.
-- **Each archetype is a class.** Honorable is Guardian (tank), Muscular is Striker (attack), Edgy is Afflictor (poison and paralysis), Cool is Controller (slows), Cute is Support (buffs), Princely is Healer, Suave is Duelist (crit and counter), and Roguish is Specialist (adaptive, and can use any class's weapons). Each class has 3 heroes. A hero's class comes from their personality (`CharacterData.Class`). The `role` field is kept in sync only for compatibility.
-- **Healers stay in the game, but no class should be mandatory.** The owner asked for "a strong pick but not a requirement." Balance has to be checked against several team compositions, not one.
-- **The UI redesign is on hold** ("put a pin in it"). A design-directions canvas exists in Claude. Don't restyle the UI unless asked.
-- **The art is prototype art.** Don't fuss over mismatched styles. Several images have artists' signatures in a corner (Jasper, Ozric, Reyn, Vesper, Thornback Boar, Abyssal Stormdrake, Quetzal and others). The owner should confirm permission before any public release.
-- **When the owner sends an image with a hero's name**, replace `Art/Portraits/<id>.png` at full resolution (768×768). The same goes for monsters (`Art/Enemies/<id>.png`). Bosses that borrowed another monster's art (`art`/`tint` keys in the JSON) need those keys removed and a ContentVersion bump.
-- **Communication:** the owner likes being asked before large or ambiguous reworks, and likes honest opinions ("is this a good idea?"). Report results with numbers.
+- **Every playable character is male.** Non-playable people mentioned in stories (mothers, a grandmother, a ship captain) can be any gender. Only playable heroes, and bosses based on them, must use male pronouns. The same goes for voices: they're pitched male (80-200 Hz).
+- **Each archetype is a class.** Honorable is Guardian (tank), Muscular is Striker (attack), Edgy is Afflictor (poison and paralysis), Cool is Controller (slows), Cute is Support (buffs), Princely is Healer, Suave is Duelist (crit and counter), and Roguish is Specialist (adaptive, and can use any class's weapons). Each class has 3 heroes. A hero's class comes from their personality (`CharacterData.Class`).
+- **Healers stay in the game, but no class should be mandatory** ("a strong pick but not a requirement"). Balance has to be checked against several team compositions.
+- **The UI redesign is on hold** ("put a pin in it"). Phone fixes are fine; don't restyle unless asked.
+- **The art is prototype art.** Several images have artists' signatures in a corner. The owner should confirm permission before any public release.
+- **When the owner sends an image with a hero's name**, replace `Art/Portraits/<id>.png` at full resolution (768×768). The same goes for monsters (`Art/Enemies/<id>.png`).
+- **Communication:** the owner often works from the phone. They like being asked before large or ambiguous reworks, offered choices for open-ended asks (for example "list 5 ideas, we'll pick"), honest opinions, and results with numbers.
 
 ## How to work on it without breaking things
-- **Check your work before handing it over:** run `Tools/compile_check.sh` and `Tools/sim/test.sh` (see `Tools/README.md`). Nobody has run Unity since several big updates, so these are the only safety net.
-- **Content updates are versioned.** `ContentGenerator.ContentVersion` is currently **11**. When the project opens with an older version, Unity offers an update. Update mode rebuilds monsters, stages, stage and event stories, the shop, events, towers, weapons and the dungeon. It **keeps** hero assets, hero stories (episodes) and banners. So:
-  - If you change a hero field, hero tap lines or episode text in the JSON, also add an `if (db.contentVersion < N)` patch in `Generate()`. See `MaleTextFixes` and the v6 class migration for examples.
-  - If you add new serialized fields to an existing config asset (BattleConfig, GachaConfig), their defaults only apply to new assets. Existing assets keep stored values, so set them in a version-gated block.
-  - Bump `ContentVersion` and update the update-dialog text.
-- **Save data:** saves are stored as JSON in PlayerPrefs. `Game.Migrate()` upgrades old saves: `SaveData.migrated` is now 6. Gear becomes gold, Awakening Shards become Gold Totems, and weapons a hero's class can't use are unequipped. New fields need safe defaults.
-- **Rebalancing:** use `Tools/sim/run.sh`. Tower levels were calibrated with `fit2`, which averages several compositions, and then smoothed by hand. The dungeon was calibrated with `dungeon` across Healer, Guardian and all-out comps.
+- **Workflow used so far:** edit in a cloud copy, run the checks, confirm the files on the PC haven't changed since the last write (compare modification times and contents), then write them into the Desktop project. Unity creates the `.meta` files for new scripts.
+- **Check your work:** run `Tools/compile_check.sh` and `Tools/sim/test.sh` (they need `mono` and `python3`). Android-only code (`#if UNITY_ANDROID`: notifications, vibration) isn't covered by the stubs. Compile it with `-define:UNITY_ANDROID` and small stand-ins for `AndroidJavaObject` and `Unity.Notifications.Android`. When new code uses a Unity API the stubs lack, add it to `Tools/stubs` with the real signature.
+- **Content updates are versioned.** `ContentGenerator.ContentVersion` is **12** (v12 added the shop counter keepers). When the project opens with an older version, Unity offers an update. Update mode rebuilds monsters, stages, stage and event stories, the shop, events, towers, weapons and the dungeon. It **keeps** hero assets, hero stories and banners. So:
+  - If you change hero fields, tap lines or episode text, add an `if (db.contentVersion < N)` patch in `Generate()` (see `MaleTextFixes`).
+  - New serialized fields on existing config assets keep their stored values, so set them in a version-gated block.
+  - Bump `ContentVersion` and put the new feature first in the update-dialog text.
+- **Save data:** saves are JSON in PlayerPrefs. The format is `Game.SaveFormat` (6, stored in `SaveData.migrated`), and older saves start a new game: the owner agreed saves can reset. New fields need safe defaults, because JsonUtility keeps field initialisers for missing keys. Device settings (`aw.set.*`, volumes) live outside the save, so restoring a backup keeps the phone's settings.
+- **Enums are stored as numbers** in assets: never delete or reorder enum members. `ShopItemKind.Gear`, `AwakeningShard` and `ShopSection.Armory` are retired placeholders for that reason.
+- **Rebalancing:** use `Tools/sim/run.sh` (`trials`, `towers`, `fit2`, `dungeon`, `classes`, `heal`) and `Tools/sim/campaign.sh`.
+
+## Mobile and Android
+- **Build:** `Scripts/Editor/Build/AndroidBuild.cs` adds **Aetherweave > Android > Apply Android Settings** and **Build APK**. They set package ID **`com.aetherweave.legendsawaken`**, company Aetherweave, **landscape only**, IL2CPP + ARM64, target SDK auto, min SDK 26, and draw under the notch. The build writes `Builds/Android/Aetherweave-<version>.apk` (git-ignored). The version code comes from `bundleVersion` and only goes up. It needs Unity Hub's Android Build Support with OpenJDK and the SDK & NDK. APKs are debug-signed (fine for sideloading); Google Play would need a keystore and an AAB.
+- **Screen fit:** `UI/ScreenFit.cs` scales the canvas so a full 1920×1080 box fits inside `Screen.safeArea`. Wider screens get extra room. The background fills the whole screen, and everything else sits under the `SafeArea` node (`GameRoot.canvasRoot`).
+- **Phone mode:** `UI.Phone` is true on mobile, or in the editor with **Aetherweave > Android > Preview Phone Layout**. Use `UI.ByDevice(phone, desktop)` for wording that mentions keys or the mouse.
+  - On phones, text under 22 grows by up to 3 points (`UI.PhoneSize`). Settings > Large text adds up to 5 on any platform.
+  - Every `UI.Button` gets an invisible `TouchPad` 6 units wider on each side; 6 is the tightest spacing in any layout, so pads never cover a neighbour.
+  - The top-bar tabs are 138×76.
+- **Touch** (`UI/TouchFX.cs`):
+  - `TapFX` draws a gold ripple on the topmost layer.
+  - `PressScale` sinks a button to 94% while it's held.
+  - `DragPad` powers Feather Catch: drag anywhere and the catcher moves 1:1. Its hit area must have `raycastTarget = true`, because `UI.Image` ignores touches by default. That was the real reason the mini-game couldn't be moved on the phone.
+  - `HoldInfo` is the long-press: `UI.Hold(graphic, action)`, about 0.45 s, cancelled by scrolling. It stops the tap from also firing. The older `LongPress` in StaminaUI.cs, used by Team screen hero cards, is separate.
+- **Back button** (Escape): with a modal open it closes the modal. Otherwise `GameRoot.Back()` steps to the parent screen. In battle it opens Retreat, and on Home and the title screen it asks to quit (phones only). `GameScreen.LockModals` stops Back from closing battle results.
+- The screen stays awake during battles. Saves commit on every change, so nothing is lost if Android closes the app.
+
+## Systems added in the mobile update
+- **Settings** (`GameRoot.ShowSettings`, the gear in the top bar; `Core/Settings.cs`):
+  - Sound on/off with Music, Effects and Voices volumes
+  - Large text, Battery saver (30 fps), Tap effect
+  - Vibration, Notifications
+  - Back up progress, Restore from backup
+- **Long-press details:** `GameRoot.Info()` is the popup, and `UI/ItemInfo.cs` holds "what it does" and "how to get it" for every item and currency. The numbers come from the config, and the sources were checked against the JSON. It covers:
+  - the inventory: currencies, items, weapons, relics and hero Totems
+  - battle: moves (`DescribeSkill` and `DescribeUltimate`), and fighters with their element, class passive, stats and statuses
+  - mail rewards
+- **Vibration** (`Haptics` in Settings.cs): Android one-shot vibration pulses called through JNI, with `Handheld.Vibrate` as a fallback (it also adds the permission). It fires on taps, hits (stronger on crits), ultimates and 4★/5★ reveals, and repeats are throttled.
+- **Backup codes** (`Backup`): "AW1-" followed by base64 of the gzipped save JSON. The code is copied to the clipboard and also saved to persistentDataPath. Restore reads the clipboard, shows a summary, and calls `Game.Replace`.
+- **Notifications** (`PhoneNotify`; package `com.unity.mobile.notifications` 2.4.3): stamina full, the new day (00:05) and an event ending (6 pm the evening before its last day). They're scheduled when the app is paused or quit and cleared when it resumes. Android 13+ asks for permission once.
+- **Mail** (`Core/MailSys.cs`, `UI/MailUI.cs`, **Aetherweave > Labs > Mail Lab**):
+  - The Mail button on Home shows a count badge.
+  - Mail lives in `SaveData.mail`, and each id is delivered once (`mailDelivered`). Rewards are paid through `Shop.Grant`.
+  - Sources: `MailSys.BuiltIn` (the test mail from Bartholomew with 1,600 Aether Gems) and `GameDatabase.mail`.
+  - Mail Lab can "send to my save now" (this PC) or "add to the game" (every player, once, on the next build). There's no server.
+- **Voices** (`Core/VoiceSynth.cs`, `Core/Voice.cs`): babble speech, like Animal Crossing.
+  - VoiceSynth is plain C# additive synthesis: harmonics shaped by vowel formants, plus consonant noise, breath and growl.
+  - Pitch is 122 Hz × `voicePitch` (Character Lab). Personality sets speed, rasp, growl and melody, and the hero id adds small differences.
+  - Where heroes speak: story lines, the Home, Interact and shop keeper bubbles, and the 5★ summon quote. In battle they shout on skills, cry on ultimates and cheer on victory.
+  - Hero-based bosses use the hero's voice at ×0.85, and monsters keep the blip. At Voices volume 0 the blips come back.
+  - `Tools/voice/preview.sh` renders every hero to WAV with the same code.
+  - Real voice acting can replace babble later, hero by hero, on the same channel.
+- **Shop keepers** (`ShopConfig.keepers`, edited in Shop Lab > Settings and written in `ContentGenerator.BuildShop`): each counter has its own keeper with greeting and thank-you lines, spoken in that keeper's voice.
+
+  | Counter | Keeper |
+  | --- | --- |
+  | Daily Deals | Hildergrant (kept by request) |
+  | Summoning | Ishan |
+  | Supplies | Brannoc |
+  | Exchange | Marrek |
+  | Totem Hall | Elden |
 
 ## Key balance decisions (and why)
-- **Ascension:** +1.5% stats per rank, up to +9, +12 or +15 by rarity. This replaced awakening at +8% per level ×6. Duplicates give 10, 20 or 40 Totems.
-- **Character pity:** soft pity from summon 40, hard pity at 50, and a 5% base rate for 5★.
-- **Weapon banner:** 8% 5★, 25% 4★, hard pity at 40, and the 4★ pity counter is 8.
-- **Poison respects DEF.** It used to ignore DEF, which made Afflictors far too strong.
-- **Guardians were toned down** to 8% damage reduction, a 10% Bulwark shield and a 12% Guard shield. Enemies now follow a taunt only **55%** of the time. Before this, Guardian teams trivialised the dungeon.
-- **Healers:** +30% healing, heals cleanse debuffs, and overheal becomes a shield worth up to 20% of max HP.
-- **Specialists:** +12% skill and ultimate power, sturdier stats, and the adaptive heal kicks in below 50% HP.
-- **Support's +15 starting energy applies once per team.** It used to stack.
-- **Prism Spire's Solar floors are about 15% lower,** because the Solar heroes are Guardians and Supports with little damage.
-- **Current results:** in the dungeon, a maxed Healer team clears floor 10 about 96% of the time and a maxed Guardian team about 93%. An all-damage team is the high-risk option at about 38%, and a nearly maxed team about 50%. On the towers, floor 25 needs a nearly maxed or maxed team. Event trials are at levels 36, 41 and 47.
+- **Ascension:** +1.5% stats per rank, up to +9, +12 or +15 by rarity. Duplicates give 10, 20 or 40 Totems. (`HeroSave.awakening` and `awakeningBonus` are the ascension rank under an old name.)
+- **Character pity:** soft pity from summon 40, hard pity at 50, and a 5% base rate for 5★. **Weapon banner:** 8% 5★ and 25% 4★, hard pity at 40, and a 4★ every 8 summons.
+- **Poison respects DEF.** **Guardians were toned down** to 8% damage reduction and 10%/12% shields, and enemies follow a taunt only 55% of the time.
+- **Healers:** +30% healing, heals cleanse, and overheal becomes a shield of up to 20% max HP. **Specialists:** +12% skill and ultimate power. **Support's** +15 starting energy applies once per team.
+- **Prism Spire's Solar floors are about 15% lower** (the Solar heroes have little damage).
+- **Current results:**
+  - Dungeon floor 10: a maxed Healer team clears it about 96% of the time and a maxed Guardian team about 93%. An all-damage team clears it about 38% of the time, and a nearly maxed team about 50%.
+  - Towers: floor 25 needs a nearly maxed or maxed team.
+  - Event trials sit at levels 36, 41 and 47. With MID investment, a starter team wins 100%, 100% and 77%, and a 5★ team 100%, 100% and 87%.
 
 ## Known issues and open questions
-1. **Untested in Unity** since the title screen, weapons, dungeon and class updates. Expect layout and overflow bugs. **Top priority: a playtest and bug pass.**
-2. **Verdant roster gap:** 2 of the 5 Verdant heroes are Healers (Elden, Rowan), so Prism Spire's Verdant-only floors from 15 up need one of them. The owner hasn't decided whether to fix this.
-3. **Economy pacing is unchecked:** gem, Fang Crystal and Totem income versus costs (+15 on a 5★ needs 300 Totems). It needs a 30-90 day player simulation.
-4. **The simulator plays on Auto with simple targeting,** so real players will likely find content a bit easier than the numbers suggest.
-5. **Legacy code** kept for save compatibility: the Armory and gear (`GearItem`, `ShopConfig.armory`, `ShopItemKind.Gear`) and Awakening Shards. It's harmless, but could be cleaned up eventually.
-6. **Art notes:** Finn's new art looks feral or Edgy, but he is a Suave Duelist (the owner kept it). Kael's portrait is a waist-up shot on a light background. Shadow Tezca and the four Threadbound bosses use tinted hero portraits.
+1. **Phone pass 2, voices and shop keepers are untested in Unity or on the phone.** Expect a few layout overflows from the bigger text and the new popups. The Settings modal is the tallest new UI (about 900 of 984 units).
+2. **packages-lock.json** updates when Unity next opens and imports Mobile Notifications. Commit it afterwards.
+3. **Verdant roster gap:** 2 of the 5 Verdant heroes are Healers (Elden and Rowan), so Prism Spire's Verdant-only floors from 15 up need one of them. Still undecided.
+4. **Economy pacing is unchecked:** gem, Fang Crystal and Totem income against costs (+15 on a 5★ needs 300 Totems). It needs a 30-90 day player simulation.
+5. **The simulator plays on Auto with simple targeting,** so real players will find content a little easier than the numbers suggest.
+6. **Art notes:** Finn's art looks feral or Edgy, but he's a Suave Duelist (the owner kept it). Kael's portrait is a waist-up shot on a light background. Shadow Tezca and the four Threadbound bosses use tinted hero portraits. The Mail button uses a drawn envelope until a `mail` menu icon is added.
 
-## Suggested next steps (agreed order)
-1. A playtest and bug pass. Ask the owner for screenshots.
-2. An economy simulation and reward tuning.
-3. The UI redesign (only when the owner asks; directions canvas exists).
-4. More content: story chapters, a second event with a new featured hero, and more bond episodes.
-5. Polish: battle animation and impact effects, voice lines, more music.
-6. Production basics: file or cloud saves, a mobile build target, settings and accessibility.
+## Suggested next steps
+1. **Phone test of the mobile update:** screenshots, Console errors, then fixes. Check that small text is readable and buttons are easy to tap.
+2. **Set the version to 0.2** and tag the release once the build is confirmed on the phone.
+3. **Economy simulation** and reward tuning.
+4. **More content:** story chapters, a second event with a new featured hero, and more bond episodes. Mail can deliver launch gifts for these.
+5. **Polish:** battle animation and impact effects, more music, and real voice lines if wanted.
+6. **The UI redesign**, only when the owner asks. A directions canvas exists.
 
 ## Where things are
 ```
 Assets/Aetherweave/
   Content/default_content.json   all default content (heroes, enemies, stages, stories, shop, events, towers, weapons, dungeon)
-  Scripts/Runtime/Core           Game (stats, saves, migration), Gacha, Progression (Ascension, Weapons, Relics, Login), DungeonSys, Shop, EventSys, TowerSys, Account
+  Scripts/Runtime/Core           Game (stats, saves), Gacha, Progression, DungeonSys, Shop, EventSys, TowerSys, Account,
+                                 AudioManager, MailSys, Settings (+Haptics, Backup, PhoneNotify), Voice, VoiceSynth
   Scripts/Runtime/Battle         BattleEngine (rules, class passives, statuses), plain C#
-  Scripts/Runtime/Data           ScriptableObject types, DataTypes (enums, ClassInfo, ModInfo), BattleConfig, GachaConfig
+  Scripts/Runtime/Data           ScriptableObject types, DataTypes (enums, ClassInfo, ModInfo), BattleConfig, GachaConfig, ShopConfig
   Scripts/Runtime/Screens        one file per screen (Title, Home, Summon, Heroes, Team, Battle, Events, Dungeon, Tower, Shop, Account, Interact)
-  Scripts/Editor                 ContentGenerator, importer, Labs (Character, Battle, Monster, Shop, Event, Gacha, Story)
-Tools/                           stubs, simulators, tests, art and music generators (see Tools/README.md)
+  Scripts/Runtime/UI             GameRoot (canvas, top bar, modals, Settings, Back), UIKit, Widgets, ScreenFit, TouchFX, ItemInfo, MailUI, StoryPlayer
+  Scripts/Editor/Build           AndroidBuild (settings, Build APK, phone preview)
+  Scripts/Editor                 ContentGenerator, importer, Labs (Character, Battle, Monster, Shop, Event, Gacha, Story, Mail)
+Tools/                           stubs, compile check, simulators and tests, voice preview, art and music generators (see Tools/README.md)
 ```
-The repo is `Kylewhitetwin/aetherweave-legends-awaken`, branch `main`.

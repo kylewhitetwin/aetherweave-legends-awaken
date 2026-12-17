@@ -20,7 +20,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 11;
+        public const int ContentVersion = 12;
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -35,7 +35,7 @@ namespace Aetherweave.EditorTools
                 {
                     SessionState.SetBool("aw.updateAsked", true);
                     if (EditorUtility.DisplayDialog("Aetherweave content update",
-                        "This version gives the Jadeheart Golem and Quetzal their own art, renames Noct's violin to a bone lute and fixes pronouns so every playable character is male" + (db.contentVersion < 6 ? ", and turns archetypes into classes (Guardian, Striker, Afflictor, Controller, Support, Healer, Duelist, Specialist) with new moves, poison, paralysis, slows and counters, class weapons, and rebalanced battles" : "") + (db.contentVersion < 5 ? ", plus the title screen, ascension and the Totem Hall, the Fangforge weapon banner, relics and the Wyrmroot Depths" : "") + (db.contentVersion < 4 ? ", plus two battle towers, move levels, the Ember element and a 5% 5-star rate" : "") + (db.contentVersion < 3 ? ", plus the Dawnfeather Festival event, stamina, the 5-Star Selector and the Account screen" : "") + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ".\n\n" +
+                        "This version gives every shop counter its own keeper: Hildergrant (Daily Deals), Ishan (Summoning), Brannoc (Supplies), Marrek (Exchange) and Elden (Totem Hall)" + (db.contentVersion < 11 ? ", gives the Jadeheart Golem and Quetzal their own art, renames Noct's violin to a bone lute and fixes pronouns so every playable character is male" : "") + (db.contentVersion < 6 ? ", and turns archetypes into classes (Guardian, Striker, Afflictor, Controller, Support, Healer, Duelist, Specialist) with new moves, poison, paralysis, slows and counters, class weapons, and rebalanced battles" : "") + (db.contentVersion < 5 ? ", plus the title screen, ascension and the Totem Hall, the Fangforge weapon banner, relics and the Wyrmroot Depths" : "") + (db.contentVersion < 4 ? ", plus two battle towers, move levels, the Ember element and a 5% 5-star rate" : "") + (db.contentVersion < 3 ? ", plus the Dawnfeather Festival event, stamina, the 5-Star Selector and the Account screen" : "") + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ".\n\n" +
                         "Update now? Monsters, stages, stage and event cutscenes, the shop, events, towers, weapons and the dungeon are rebuilt. Your heroes, hero stories and banners are kept; the pity and ascension settings are updated.",
                         "Update now", "Later"))
                         Update(true);
@@ -57,7 +57,7 @@ namespace Aetherweave.EditorTools
         [Serializable] public class JEnemy { public string id, name, element, hero, trait, desc, art; public float[] tint; public float hpMul, atkMul, defMul = 1, traitChance, traitPower; public int speed, tier = 1; public bool boss; }
         [Serializable] public class JWave { public List<string> enemies = new List<string>(); }
         [Serializable] public class JStage { public string id, name, intro, outro; public int chapter, level; public bool boss; public List<JWave> waves = new List<JWave>(); }
-        [Serializable] public class JShopItem { public string id, name, desc, kind, section, currency, icon, slot, stat; public int price, amount = 1, dailyLimit, lifetimeLimit, rarity = 3, value; }
+        [Serializable] public class JShopItem { public string id, name, desc, kind, section, currency, icon; public int price, amount = 1, dailyLimit, lifetimeLimit; }
         [Serializable] public class JMission { public string id, name, kind, desc, scene, bg, intro, outro; public int level, stamina, currency, tickets, gems; public List<JWave> waves = new List<JWave>(); }
         [Serializable] public class JReward { public int score, amount; public string kind; }
         [Serializable] public class JMini { public string name; public float seconds = 30; public List<JReward> rewards = new List<JReward>(); }
@@ -65,7 +65,7 @@ namespace Aetherweave.EditorTools
         [Serializable] public class JTower { public string id, name, subtitle, desc, background, music, rule; public int maxRarity = 4; public float[] accent; public List<JFloor> floors = new List<JFloor>(); }
         [Serializable] public class JEvent { public string id, name, subtitle, desc, endDate, hero, background, currencyName, currencyIcon, music; public List<JMission> missions = new List<JMission>(); public List<JShopItem> store = new List<JShopItem>(); public JMini minigame; }
         [Serializable] public class JCode { public string code, kind; public int amount; }
-        [Serializable] public class JShop { public int armorySlots = 6, refreshGems = 50, tonicXp = 400, treatBond = 60; public List<JShopItem> items = new List<JShopItem>(); public List<JShopItem> gear = new List<JShopItem>(); }
+        [Serializable] public class JShop { public int tonicXp = 400, treatBond = 60; public List<JShopItem> items = new List<JShopItem>(); }
         [Serializable] public class JGreet { public string personality, morning, afternoon, evening, night; }
         [Serializable] public class JBanner { public string id, name, subtitle, image, featured5; public List<string> featured4 = new List<string>(); public bool limited; }
         [Serializable] public class JContent { public List<JChar> characters; public List<JEnemy> enemies; public List<JStage> stages; public List<string> chapters; public List<JGreet> greetings; public List<JStory> stories; public List<JBanner> banners; public JShop shop; public List<JEvent> events; public List<JCode> redeemCodes; public List<JTower> towers; public List<JWeapon> weapons; public JWeaponBanner weaponBanner; public JDungeon dungeon; }
@@ -417,8 +417,7 @@ namespace Aetherweave.EditorTools
             {
                 id = j.id, displayName = j.name, description = j.desc, kind = kind, section = ShopSection.Deals, currency = Currency.Gold,
                 price = j.price, amount = Mathf.Max(1, j.amount), lifetimeLimit = j.lifetimeLimit, enabled = true,
-                icon = LoadSprite(Root + "/Art/Items/item_" + j.icon + ".png"),
-                slot = Parse(j.slot, GearSlot.Weapon), rarity = Mathf.Clamp(j.rarity, 3, 5), stat = Parse(j.stat, StatKind.ATK), statValue = j.value
+                icon = LoadSprite(Root + "/Art/Items/item_" + j.icon + ".png")
             };
         }
 
@@ -621,6 +620,11 @@ namespace Aetherweave.EditorTools
             return null;
         }
 
+        static ShopKeeper Keeper(GameDatabase db, ShopSection section, string heroId, string[] lines, string[] thanks)
+        {
+            return new ShopKeeper { section = section, character = db.Character(heroId), lines = new List<string>(lines), thanks = new List<string>(thanks) };
+        }
+
         static void BuildShop(ShopConfig shop, JShop js, GameDatabase db)
         {
             if (js == null) return;
@@ -629,13 +633,58 @@ namespace Aetherweave.EditorTools
             shop.keeperLines = new List<string>
             {
                 "Welcome, Weaver. Everything's for sale. Except me. Probably.",
-                "The Totem Hall's stocked. Carved them myself. Mostly.",
                 "Weapons? Not here anymore. Try the Fangforge, and bring Fang Crystals.",
-                "Feeling lucky? Tickets are on the Summoning shelf.",
-                "Honey treats. Trust me, the big ones melt for these.",
-                "Gold for gems, gems for gold. The house always wins. I am the house.",
             };
-            shop.armorySlots = js.armorySlots; shop.refreshGems = js.refreshGems; shop.tonicXp = js.tonicXp; shop.treatBond = js.treatBond;
+            // each counter has its own keeper (all playable heroes, so all male)
+            shop.keepers = new List<ShopKeeper>
+            {
+                Keeper(db, ShopSection.Deals, "hildergrant",
+                    new[] {
+                        "Welcome, Weaver. Today's deals, and I'd bet my tail they're good ones.",
+                        "Everything's for sale. Except me. Probably.",
+                        "Fresh deals every morning. Luck favours the early riser.",
+                        "Free ones first, Weaver. Never leave a sure bet on the table.",
+                        "Gold for gems, gems for gold. The house always wins. I am the house.",
+                    },
+                    new[] { "Pleasure doing business.", "A fine wager, Weaver.", "Come back tomorrow. New odds." }),
+                Keeper(db, ShopSection.Summoning, "ishan",
+                    new[] {
+                        "The stars say a summon is in your future. They usually do.",
+                        "Tickets for the summoning gate. Each one opens a door to someone new.",
+                        "I chart the sky; you make the wish. A fair trade.",
+                        "A five-star? The constellations are cautiously optimistic.",
+                        "Mind the step. I lose track of the ground when I'm stargazing.",
+                    },
+                    new[] { "May your next summon shine bright.", "Noted in the star charts.", "Fortune favours the patient." }),
+                Keeper(db, ShopSection.Supplies, "brannoc",
+                    new[] {
+                        "Honey Treats, still warm. I baked them between sieges.",
+                        "Wild Tonics for the young ones. Builds them up quick.",
+                        "Tired? A Stamina Drink and a slice of honey bread. My orders.",
+                        "Take what you need. Nobody goes hungry on my watch.",
+                        "Careful, the jars are heavy. I'll carry them for you.",
+                    },
+                    new[] { "Eat well, Weaver.", "Share those with the little ones.", "Come back when the cupboard's bare." }),
+                Keeper(db, ShopSection.Exchange, "marrek",
+                    new[] {
+                        "Gems, gold, Fang Crystals. Everything has a price, and I know them all.",
+                        "No questions asked, no receipts given.",
+                        "If it floats, I've traded it. If it sinks, I know where to dive.",
+                        "Psst. Fang Crystals feed the Fangforge. Just saying.",
+                        "Keep your voice down. The tide has ears.",
+                    },
+                    new[] { "Pleasure. Forget you saw me.", "Done and done.", "Coin changed hands. Nothing else did." }),
+                Keeper(db, ShopSection.TotemHall, "elden",
+                    new[] {
+                        "Each Totem holds a hero's echo. Ascension draws it out.",
+                        "Bronze for three stars, Silver for four, Gold for five. I wrote a treatise on it.",
+                        "Hero Totems are shelved by name, ten of each a day.",
+                        "Every rank adds a little strength. Patience, Weaver.",
+                        "Handle them gently. Some of these carvings are older than the Arches.",
+                    },
+                    new[] { "A wise investment.", "I'll note it in the ledger. Annotated.", "May they rise well." }),
+            };
+            shop.tonicXp = js.tonicXp; shop.treatBond = js.treatBond;
             shop.staminaDrink = 60;
             shop.items = new List<ShopItem>();
             foreach (var j in js.items)
@@ -645,14 +694,6 @@ namespace Aetherweave.EditorTools
                     id = j.id, displayName = j.name, description = j.desc, kind = Parse(j.kind, ShopItemKind.Gems), section = Parse(j.section, ShopSection.Supplies),
                     currency = Parse(j.currency, Currency.Gold), price = j.price, amount = Mathf.Max(1, j.amount), dailyLimit = j.dailyLimit,
                     icon = LoadSprite(Root + "/Art/Items/item_" + j.icon + ".png"), enabled = true
-                });
-            shop.armory = new List<ShopItem>(); // weapons now come from the Fangforge banner
-            if (js.gear != null) foreach (var j in js.gear)
-                shop.armory.Add(new ShopItem
-                {
-                    id = j.id, displayName = j.name, description = j.rarity + "-star " + j.slot.ToLowerInvariant() + ".", kind = ShopItemKind.Gear, section = ShopSection.Armory,
-                    currency = Parse(j.currency, Currency.Gold), price = j.price, amount = 1, slot = Parse(j.slot, GearSlot.Weapon), rarity = Mathf.Clamp(j.rarity, 3, 5),
-                    stat = Parse(j.stat, StatKind.ATK), statValue = j.value, icon = LoadSprite(Root + "/Art/Items/item_" + j.icon + ".png"), enabled = true
                 });
         }
 

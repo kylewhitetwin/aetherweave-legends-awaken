@@ -188,7 +188,6 @@ namespace Aetherweave
                 case ShopItemKind.SummonTicket: return amount + " Summon Ticket" + (amount > 1 ? "s" : "");
                 case ShopItemKind.XpTonic: return amount + " Wild Tonic" + (amount > 1 ? "s" : "");
                 case ShopItemKind.BondTreat: return amount + " Honey Treat" + (amount > 1 ? "s" : "");
-                case ShopItemKind.AwakeningShard: return (amount * 5) + " Gold Totems";
                 case ShopItemKind.StaminaDrink: return amount + " Stamina Drink" + (amount > 1 ? "s" : "");
                 case ShopItemKind.Selector: return amount + " 5-Star Selector";
                 case ShopItemKind.FangCrystal: return amount + " Fang Crystal" + (amount > 1 ? "s" : "");

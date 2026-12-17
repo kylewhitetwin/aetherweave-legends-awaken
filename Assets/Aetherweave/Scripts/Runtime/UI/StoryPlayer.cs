@@ -196,13 +196,19 @@ namespace Aetherweave
             bodyText.color = narration ? (Color)new Color32(224, 212, 238, 255) : UI.Ink;
             indicator.gameObject.SetActive(false);
             advance = false;
+            // heroes (and bosses based on them) babble in their own voice; monsters keep the text blip
+            CharacterData voiced = null; float voiceMul = 1f;
+            if (!narration && line.speaker != null) voiced = line.speaker;
+            else if (!narration && line.enemySpeaker != null && line.enemySpeaker.bossHero != null) { voiced = line.enemySpeaker.bossHero; voiceMul = 0.85f; }
+            bool babble = voiced != null && !skipping && AudioManager.I.VoicesOn;
+            if (babble) Voice.Speak(voiced, text, VoiceMood.Talk, voiceMul);
             if (!skipping)
             {
                 for (int i = 1; i <= text.Length; i++)
                 {
                     if (advance || skipping || !IsOpen) break;
                     bodyText.text = text.Substring(0, i);
-                    if (!narration && i % 3 == 0) AudioManager.I.Sfx("blip", pitch);
+                    if (!narration && !babble && i % 3 == 0) AudioManager.I.Sfx("blip", pitch);
                     yield return new WaitForSecondsRealtime(0.024f);
                 }
             }
@@ -283,6 +289,7 @@ namespace Aetherweave
         public void Close(bool callback)
         {
             if (root == null) return;
+            Voice.Stop();
             if (routine != null && GameRoot.I != null) GameRoot.I.StopCoroutine(routine);
             routine = null;
             UnityEngine.Object.Destroy(root.gameObject);

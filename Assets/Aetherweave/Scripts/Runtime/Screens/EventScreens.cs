@@ -144,7 +144,8 @@ namespace Aetherweave
         // mini-game state
         class Drop { public RectTransform rt; public Image img; public int kind; public float speed, spin; }
         RectTransform play, player;
-        PointerTracker tracker;
+        DragPad tracker;
+        Text[] dragHints;
         Text scoreText, timeText, readyText;
         Image timeFill;
         readonly List<Drop> drops = new List<Drop>();
@@ -437,7 +438,7 @@ namespace Aetherweave
             var m = GameRoot.I.Modal(760);
             GameRoot.ModalTitle(m, it.displayName);
             if (it.icon != null) { var ic = UI.Image(m, Color.white, it.icon, "Icon"); ic.preserveAspect = true; UI.Size(ic, 140, 140); }
-            GameRoot.ModalText(m, (it.IsGear ? Shop.Effect(it) + ". " : "") + it.description, 24, UI.Mute);
+            GameRoot.ModalText(m, it.description, 24, UI.Mute);
             GameRoot.ModalText(m, "Exchange for <b>" + it.price.ToString("N0") + " " + e.currencyName + "s</b>?  You have " + EventSys.Currency(e).ToString("N0") + ".", 26);
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Exchange", () =>
@@ -466,7 +467,8 @@ namespace Aetherweave
             play = UI.Fill(UI.Node("Play", box.transform));
             var hit = UI.Image(play, new Color(0, 0, 0, 0.001f), UI.White, "Hit");
             UI.Fill(hit.rectTransform);
-            tracker = hit.gameObject.AddComponent<PointerTracker>();
+            hit.raycastTarget = true; // UI.Image ignores touches by default; the drag pad needs them
+            tracker = hit.gameObject.AddComponent<DragPad>();
 
             player = UI.Node("Player", play);
             player.anchorMin = player.anchorMax = new Vector2(0.5f, 0); player.pivot = new Vector2(0.5f, 0);
@@ -479,6 +481,16 @@ namespace Aetherweave
             var face = UI.Image(mask.transform, Color.white, e.featuredHero != null ? e.featuredHero.portrait : null, "Face");
             UI.Fill(face.rectTransform, -6, -14, -6, 2);
             basket.raycastTarget = false; mask.raycastTarget = false; face.raycastTarget = false;
+            // ‹ › either side of the icon until the first drag: "move me sideways"
+            dragHints = new Text[2];
+            for (int i = 0; i < 2; i++)
+            {
+                var ht = UI.Text(player, i == 0 ? "‹" : "›", 72, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                ht.raycastTarget = false;
+                UI.Shadow(ht, 3);
+                UI.Place(ht.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(i == 0 ? -100 : 100, 6), new Vector2(60, 90));
+                dragHints[i] = ht;
+            }
             playerX = 0;
 
             scoreText = UI.Text(play, "", 40, UI.Gold, TextAnchor.UpperLeft, true, FontStyle.Bold);
@@ -497,7 +509,7 @@ namespace Aetherweave
             flashImg = UI.Image(play, new Color(1, 0.2f, 0.2f, 0), UI.White, "Flash");
             UI.Fill(flashImg.rectTransform);
             flashImg.raycastTarget = false;
-            readyText = UI.Text(play, "Move with the mouse, or the arrow keys or A and D.\nCatch golden feathers (+1) and rainbow feathers (+3).\nDodge the thorn seeds (−3).", 28, UI.Ink, TextAnchor.MiddleCenter, true);
+            readyText = UI.Text(play, UI.ByDevice("Drag " + (e.featuredHero != null ? e.featuredHero.ShortName : "the catcher") + " left and right. Drag anywhere in the field.", "Drag with the mouse, or use the arrow keys or A and D.") + "\nCatch golden feathers (+1) and rainbow feathers (+3).\nDodge the thorn seeds (−3).", 28, UI.Ink, TextAnchor.MiddleCenter, true);
             readyText.raycastTarget = false;
             UI.Shadow(readyText, 3);
             UI.Place(readyText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 40), new Vector2(1000, 200));
@@ -559,12 +571,21 @@ namespace Aetherweave
             float dt = Time.unscaledDeltaTime;
             float half = play.rect.width / 2f - 70f;
             if (flash > 0) { flash -= dt * 2.5f; flashImg.color = new Color(1, 0.2f, 0.2f, Mathf.Max(0, flash) * 0.35f); }
+            float dragged = tracker != null ? tracker.TakeDelta() : 0;
+            if (dragHints != null)
+            {
+                float a = playing ? 0 : 0.55f + 0.45f * Mathf.Sin(Time.unscaledTime * 4f);
+                for (int i = 0; i < dragHints.Length; i++) if (dragHints[i] != null)
+                {
+                    dragHints[i].color = new Color(UI.GoldLight.r, UI.GoldLight.g, UI.GoldLight.b, a);
+                    dragHints[i].rectTransform.anchoredPosition = new Vector2((i == 0 ? -1 : 1) * (100 + 8 * Mathf.Sin(Time.unscaledTime * 4f)), 6);
+                }
+            }
             if (!playing) return;
 
-            // move: keys first, otherwise follow the pointer
+            // move: the icon follows the finger's drag 1:1; arrow keys or A/D on a keyboard
             float dir = (Key(KeyCode.LeftArrow) || Key(KeyCode.A) ? -1 : 0) + (Key(KeyCode.RightArrow) || Key(KeyCode.D) ? 1 : 0);
-            if (dir != 0) playerX += dir * 900f * dt;
-            else if (tracker != null && tracker.hasPoint) playerX = Mathf.MoveTowards(playerX, tracker.local.x, 1800f * dt);
+            playerX += dragged + dir * 900f * dt;
             playerX = Mathf.Clamp(playerX, -half, half);
             player.anchoredPosition = new Vector2(playerX, 14);
 

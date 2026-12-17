@@ -259,11 +259,13 @@ namespace Aetherweave
         IEnumerator Type(string line)
         {
             bubbleText.text = "";
+            bool babble = AudioManager.I.VoicesOn;
+            if (babble) Voice.Speak(c, line, VoiceMood.Happy);
             for (int i = 1; i <= line.Length; i++)
             {
                 if (bubbleText == null) yield break;
                 bubbleText.text = line.Substring(0, i);
-                if (i % 3 == 0) AudioManager.I.Sfx("blip", c.voicePitch);
+                if (!babble && i % 3 == 0) AudioManager.I.Sfx("blip", c.voicePitch);
                 yield return new WaitForSecondsRealtime(0.022f);
             }
         }

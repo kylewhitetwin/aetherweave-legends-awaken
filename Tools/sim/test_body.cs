@@ -58,10 +58,8 @@ Check(DungeonSys.RelicRarity(5,rg)==3 && DungeonSys.RelicRarity(10,rg)==5 && Dun
 // login
 S.loginDate=""; S.loginDay=0; int f0=S.fangCrystals; Check(Login.Check()==1 && S.fangCrystals==f0+db.loginFangs[0],"login day 1 gives Fang Crystals"); Check(Login.Check()==0,"login only once a day");
 // migration
-var old=new SaveData(); old.heroes.Add(new HeroSave{id="pip",weapon="g1"}); old.gear.Add(new GearItem{id="g1",rarity=4}); old.shards=2; old.team=new List<string>{"pip","","","",""};
-typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{old});
-typeof(Game).GetMethod("Migrate",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static).Invoke(null,null);
-Check(old.gear.Count==0 && old.totem5==10 && old.heroes[0].weapon=="" && old.migrated==6,"old saves: gear to gold, shards to Gold Totems");
+var old=new SaveData{migrated=4}; old.heroes.Add(new HeroSave{id="pip"});
+Check(!Game.IsCurrentFormat(old) && Game.IsCurrentFormat(Game.NewSave()) && Game.NewSave().migrated==Game.SaveFormat,"old-format saves start fresh, new saves are current");
 // classes
 Check(CH["bartholomew"].Class==Role.Tank && CH["durgan"].Class==Role.DPS && CH["vesper"].Class==Role.Afflictor && CH["reyn"].Class==Role.Controller && CH["pip"].Class==Role.Support && CH["elden"].Class==Role.Healer && CH["kael"].Class==Role.Vanguard && CH["jasper"].Class==Role.Specialist,"archetypes map to classes");
 Check(!WP["g_oakheart"].CanEquip(CH["durgan"]) && WP["g_oakheart"].CanEquip(CH["hector"]) && WP["g_oakheart"].CanEquip(CH["jasper"]),"class weapons: Guardian shield refuses a Striker, fits a Guardian and a Specialist");
