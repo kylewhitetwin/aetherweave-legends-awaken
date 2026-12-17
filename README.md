@@ -1,4 +1,4 @@
-# Aetherweave: Legends Awaken (Unity)
+# Aetherweave: Legends Awaken (Unity) · v0.1
 
 > **Picking this up in a new session?** Read [HANDOFF.md](HANDOFF.md) first, then [Tools/README.md](Tools/README.md).
 
