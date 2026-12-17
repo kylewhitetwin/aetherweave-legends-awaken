@@ -36,7 +36,7 @@ namespace Aetherweave
             UI.VLayout(left, 14);
             Widgets.Header(left, "Summon", "Each summon costs " + cfg.costPerPull + " Aether Gems or one Summon Ticket (you have " + Game.Save.tickets + "). A 4-star or better every " + cfg.pity4 + " summons; a 5-star by summon " + cfg.hardPity + ".");
             var art = Widgets.PortraitBox(left, b.image, Color.white, "Banner");
-            UI.Size(art, -1, 640);
+            UI.Size(art, -1, 690);
             UI.Outline(art, UI.GoldDark, 3);
             var capBg = UI.Image(art.transform, Color.white, UI.White, "Caption");
             capBg.rectTransform.anchorMin = new Vector2(0, 0); capBg.rectTransform.anchorMax = new Vector2(1, 0); capBg.rectTransform.pivot = new Vector2(0.5f, 0);
@@ -47,11 +47,35 @@ namespace Aetherweave
             var bs = UI.Text(capBg.transform, b.subtitle, 26, UI.Gold, TextAnchor.LowerLeft, true, FontStyle.Italic);
             UI.Fill(bs.rectTransform, 24, 70, 24, 14);
 
-            if (b.featured5 != null || b.featured4.Count > 0)
+            // rate-up 4-stars as portrait icons down the banner's right edge
+            var f4 = new List<CharacterData>();
+            foreach (var f in b.featured4) if (f != null) f4.Add(f);
+            if (f4.Count > 0)
             {
-                var row = Widgets.Row(left, 40, 10);
-                if (b.featured5 != null) UI.Tag(row, "5-star " + b.featured5.displayName, UI.RarityColor(5));
-                foreach (var f in b.featured4) if (f != null) UI.Tag(row, "4-star " + f.displayName, UI.RarityColor(4));
+                var col = UI.Image(art.transform, new Color(0.04f, 0.02f, 0.08f, 0.72f), UI.Rounded, "RateUp");
+                var crt = col.rectTransform;
+                crt.anchorMin = new Vector2(1, 0.5f); crt.anchorMax = new Vector2(1, 0.5f); crt.pivot = new Vector2(1, 0.5f);
+                float h = 56 + f4.Count * 152;
+                crt.sizeDelta = new Vector2(150, h); crt.anchoredPosition = new Vector2(-14, 20);
+                UI.Outline(col, UI.RarityColor(4), 2);
+                var lbl = UI.Text(col.transform, "Rate-up", 20, UI.RarityColor(4), TextAnchor.UpperCenter, true, FontStyle.Bold);
+                UI.Place(lbl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(150, 26));
+                var st = UI.Stars(col.transform, 4, 16, UI.RarityColor(4));
+                UI.Place(st, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -34), new Vector2(68, 16));
+                for (int i = 0; i < f4.Count; i++)
+                {
+                    var ch = f4[i];
+                    var fr = UI.Image(col.transform, UI.RarityColor(4), UI.Rounded, ch.id);
+                    UI.Place(fr.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -58 - i * 152), new Vector2(120, 120));
+                    var pb = Widgets.PortraitBox(fr.transform, ch.portrait, Color.white);
+                    UI.Fill(pb.rectTransform, 3, 3, 3, 3);
+                    var ei = UI.ElementIcon(fr.transform, ch.element, 28);
+                    UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), new Vector2(28, 28));
+                    var nm = UI.Text(col.transform, ch.ShortName, 18, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
+                    UI.Shadow(nm, 2);
+                    UI.Place(nm.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -180 - i * 152), new Vector2(146, 26));
+                    UI.Click(fr, () => { HeroDetailScreen.BackTo = ScreenId.Summon; GameRoot.I.Navigate(ScreenId.HeroDetail, ch); });
+                }
             }
             var pr = Widgets.Row(left, 80, 18);
             var one = UI.Button(pr, "Summon ×1\n<size=20>" + PriceLabel(1) + "</size>", () => Pull(b, 1), BtnStyle.Gold, 28);

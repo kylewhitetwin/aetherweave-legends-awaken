@@ -4,21 +4,49 @@ using UnityEngine;
 
 namespace Aetherweave
 {
-    public enum Element { Fire, Verdant, Tide, Solar, Arcane }
+    public enum Element { Ember, Verdant, Tide, Solar, Arcane }
     public enum Role { DPS, Tank, Support, Healer, Vanguard }
     public enum Personality { Cute, Cool, Edgy, Muscular, Suave, Princely, Honorable, Roguish }
     public enum SkillType { Strike, Blast, Hex, Pounce, Guard, Heal, Rally }
     public enum UltimateType { Nova, Execute, Frenzy, Eclipse, Sanctuary, Bulwark }
     public enum StoryLineKind { Say, Narrate, Choice, Background, Sfx, Label, Jump, End }
-    public enum MusicTrack { None, Home, Battle, Story }
+    public enum MusicTrack { None, Home, Battle, Story, Custom }
     public enum GearSlot { Weapon, Relic }
     public enum StatKind { HP, ATK, DEF, SPD }
     public enum MonsterTrait { None, Drain, Harden, Sunder, Weaken, TwinStrike, Enrage }
     public enum AuraShape { Bubble, Ring, Hexagon }
     public enum ShopSection { Deals, Armory, Summoning, Supplies, Exchange }
-    public enum ShopItemKind { Gems, Gold, SummonTicket, Gear, XpTonic, BondTreat, AwakeningShard, Selector, StaminaDrink, EventCurrency }
+    public enum ShopItemKind { Gems, Gold, SummonTicket, Gear, XpTonic, BondTreat, AwakeningShard, Selector, StaminaDrink, EventCurrency, SkillScroll, ElderTome }
+    public enum TowerRule { None, MaxRarity, SingleElement }
+    public enum MoveKind { Attack, Skill, Ultimate }
     public enum EventMissionKind { Battle, Story, Trial }
     public enum Currency { Gold, Gems }
+
+    [Serializable]
+    public class RewardItem
+    {
+        public ShopItemKind kind = ShopItemKind.Gold;
+        public int amount = 1000;
+    }
+
+    public static class PersonalityInfo
+    {
+        public static string Describe(Personality p)
+        {
+            switch (p)
+            {
+                case Personality.Cute: return "Cheerful and earnest";
+                case Personality.Cool: return "Calm and collected";
+                case Personality.Edgy: return "Sharp and defiant";
+                case Personality.Muscular: return "Strong and proud";
+                case Personality.Suave: return "Charming and smooth";
+                case Personality.Princely: return "Noble and gracious";
+                case Personality.Honorable: return "Loyal and steadfast";
+                case Personality.Roguish: return "Sly and daring";
+            }
+            return "";
+        }
+    }
 
     public static class ElementInfo
     {
@@ -30,14 +58,14 @@ namespace Aetherweave
         public static Color Color(Element e) { return colors[(int)e]; }
         public static string Name(Element e) { return e.ToString(); }
 
-        /// <summary>Fire beats Verdant, Verdant beats Tide, Tide beats Fire; Solar and Arcane beat each other.</summary>
+        /// <summary>Ember beats Verdant, Verdant beats Tide, Tide beats Ember; Solar and Arcane beat each other.</summary>
         public static bool Beats(Element attacker, Element defender)
         {
             switch (attacker)
             {
-                case Element.Fire: return defender == Element.Verdant;
+                case Element.Ember: return defender == Element.Verdant;
                 case Element.Verdant: return defender == Element.Tide;
-                case Element.Tide: return defender == Element.Fire;
+                case Element.Tide: return defender == Element.Ember;
                 case Element.Solar: return defender == Element.Arcane;
                 case Element.Arcane: return defender == Element.Solar;
             }

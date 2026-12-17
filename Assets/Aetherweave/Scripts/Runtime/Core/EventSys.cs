@@ -182,7 +182,7 @@ namespace Aetherweave
         {
             switch (kind)
             {
-                case ShopItemKind.EventCurrency: return amount + " " + e.currencyName + "s";
+                case ShopItemKind.EventCurrency: return amount + " " + (e != null ? e.currencyName : "event coin") + "s";
                 case ShopItemKind.Gems: return amount + " Aether Gems";
                 case ShopItemKind.Gold: return amount.ToString("N0") + " gold";
                 case ShopItemKind.SummonTicket: return amount + " Summon Ticket" + (amount > 1 ? "s" : "");
@@ -191,6 +191,8 @@ namespace Aetherweave
                 case ShopItemKind.AwakeningShard: return amount + " Awakening Shard" + (amount > 1 ? "s" : "");
                 case ShopItemKind.StaminaDrink: return amount + " Stamina Drink" + (amount > 1 ? "s" : "");
                 case ShopItemKind.Selector: return amount + " 5-Star Selector";
+                case ShopItemKind.SkillScroll: return amount + " Wildlore Scroll" + (amount > 1 ? "s" : "");
+                case ShopItemKind.ElderTome: return amount + " Elder Tome" + (amount > 1 ? "s" : "");
             }
             return amount + " " + kind;
         }

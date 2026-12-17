@@ -14,8 +14,10 @@ namespace Aetherweave
             var bg = UI.Cover(root, InteractRoomScreen.Background(), new Color(0.35f, 0.3f, 0.32f, 1f));
             var content = UI.Scroll(root, 16, 36);
             int left = Game.PetsLeftAll();
-            Widgets.Header(content, "Interact", "Visit a hero at the lodge. Tap them for up to " + Game.DB.interactTapsPerDay + " hearts a day each. " +
-                (left > 0 ? left + " hearts left today." : "Every heart collected today. Come back tomorrow!"));
+            Widgets.TeamTabs(content, 2);
+            var note = UI.Text(content, "Visit a hero at the lodge. Tap them for up to " + Game.DB.interactTapsPerDay + " hearts a day each. " +
+                (left > 0 ? left + " hearts left today." : "Every heart collected today. Come back tomorrow!"), 24, UI.Ink);
+            UI.Size(note, -1, 40);
             var owned = Game.OwnedCharacters();
             owned.Sort((a, b) =>
             {
@@ -134,7 +136,7 @@ namespace Aetherweave
 
             var tl = UI.Text(panel.transform, "Today's hearts", 24, UI.Mute, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UI.Size(tl, -1, 30);
-            todayRow = Widgets.Row(panel.transform, 52, 12);
+            todayRow = Widgets.Row(panel.transform, 52, 6);
             var hint = UI.Text(panel.transform, "Tap " + c.ShortName + " to collect a heart. Each heart adds " + Game.DB.interactBondPerTap + " bond.", 21, UI.Mute);
             UI.Size(hint, -1, 56);
 
@@ -174,7 +176,8 @@ namespace Aetherweave
             for (int i = 0; i < total; i++)
             {
                 var img = UI.Image(todayRow, i < total - left ? UI.Pink : new Color(1, 1, 1, 0.18f), UI.Heart, "Heart");
-                UI.Size(img, 48, 48);
+                float hs = total > 10 ? 28 : total > 6 ? 38 : 48;
+                UI.Size(img, hs, hs);
             }
         }
 

@@ -47,6 +47,8 @@ namespace Aetherweave
         public string endDate = "";
         public CharacterData featuredHero;
         public Sprite background;
+        [Tooltip("Music for the event screen and its battles.")]
+        public AudioClip music;
 
         [Header("Currency")]
         public string currencyName = "Sunfeather";

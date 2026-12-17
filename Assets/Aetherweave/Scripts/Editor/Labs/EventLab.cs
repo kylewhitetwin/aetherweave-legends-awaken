@@ -9,7 +9,10 @@ namespace Aetherweave.EditorTools
     {
         GameDatabase db;
         EventData ev;
-        SerializedObject so;
+        TowerData tower;
+        SerializedObject so, tso;
+        int floorSel = -1;
+        bool towersMode;
         int tab, selected = -1;
         Vector2 listScroll, scroll;
 
@@ -19,6 +22,8 @@ namespace Aetherweave.EditorTools
         void OnGUI()
         {
             if (!LabUtil.RequireDB(out db)) return;
+            towersMode = GUILayout.Toolbar(towersMode ? 1 : 0, new[] { "Events", "Battle Towers" }, GUILayout.Height(28)) == 1;
+            if (towersMode) { TowersGUI(); return; }
             EditorGUILayout.BeginHorizontal();
             var names = new List<string>();
             int cur = -1;
@@ -54,6 +59,107 @@ namespace Aetherweave.EditorTools
             if (so.ApplyModifiedProperties()) LabUtil.Dirty(ev);
         }
 
+        // ---------- towers ----------
+
+        void TowersGUI()
+        {
+            EditorGUILayout.BeginHorizontal();
+            var names = new List<string>();
+            int cur = -1;
+            for (int i = 0; i < db.towers.Count; i++) { names.Add(db.towers[i] != null ? db.towers[i].displayName : "(missing)"); if (db.towers[i] == tower) cur = i; }
+            if (tower == null && db.towers.Count > 0) { tower = db.towers[0]; cur = 0; }
+            if (names.Count > 0)
+            {
+                int pick = EditorGUILayout.Popup(Mathf.Max(0, cur), names.ToArray(), GUILayout.Width(300));
+                if (pick != cur) { tower = db.towers[pick]; floorSel = -1; }
+            }
+            if (GUILayout.Button("+ New tower", GUILayout.Width(120)))
+            {
+                var t = LabUtil.CreateAsset<TowerData>(LabUtil.DataRoot + "/Towers", "NewTower");
+                t.id = "tower_" + System.DateTime.Now.ToString("HHmmss"); t.displayName = "New Tower";
+                Undo.RecordObject(db, "Add tower"); db.towers.Add(t); LabUtil.Dirty(db); LabUtil.Dirty(t);
+                tower = t;
+            }
+            EditorGUILayout.EndHorizontal();
+            if (tower == null) { EditorGUILayout.HelpBox("No towers yet. Create one, or run Aetherweave > Setup > Apply Content Update.", MessageType.Info); return; }
+            if (tso == null || tso.targetObject != tower) tso = new SerializedObject(tower);
+            tso.Update();
+            EditorGUILayout.BeginHorizontal();
+            EditorGUILayout.BeginVertical(GUILayout.Width(330));
+            foreach (var n in new[] { "id", "displayName", "subtitle", "active", "rule", "maxRarity", "background", "music", "accent" })
+                EditorGUILayout.PropertyField(tso.FindProperty(n), true);
+            EditorGUILayout.PropertyField(tso.FindProperty("description"), true);
+            LabUtil.Header("Floors (" + tower.floors.Count + ")");
+            listScroll = EditorGUILayout.BeginScrollView(listScroll);
+            for (int i = tower.floors.Count - 1; i >= 0; i--)
+            {
+                var f = tower.floors[i];
+                var r = EditorGUILayout.GetControlRect(false, 30);
+                if (i == floorSel) EditorGUI.DrawRect(r, new Color(0.3f, 0.45f, 0.8f, 0.35f));
+                if (tower.rule == TowerRule.SingleElement) EditorGUI.DrawRect(new Rect(r.x, r.y + 4, 6, 22), ElementInfo.Color(f.requiredElement));
+                GUI.Label(new Rect(r.x + 12, r.y + 6, r.width - 12, 18), "Floor " + (i + 1) + ((i + 1) % 5 == 0 ? "  · boss" : "") + "   lv " + (f.stage != null ? f.stage.level : 0) + (tower.rule == TowerRule.SingleElement ? "   " + f.requiredElement : ""));
+                if (Event.current.type == EventType.MouseDown && r.Contains(Event.current.mousePosition)) { floorSel = i; GUI.FocusControl(null); Event.current.Use(); Repaint(); }
+            }
+            EditorGUILayout.EndScrollView();
+            EditorGUILayout.BeginHorizontal();
+            if (GUILayout.Button("+ Floor on top"))
+            {
+                tso.ApplyModifiedProperties();
+                Undo.RecordObject(tower, "Add floor");
+                var st = LabUtil.CreateAsset<StageData>(LabUtil.DataRoot + "/Towers", tower.id + "_Floor" + (tower.floors.Count + 1));
+                var prev = tower.floors.Count > 0 ? tower.floors[tower.floors.Count - 1].stage : null;
+                st.id = tower.id + "-" + (tower.floors.Count + 1); st.chapter = 9; st.level = prev != null ? prev.level + 2 : 10; st.background = tower.background;
+                st.waves = new List<EnemyWave> { new EnemyWave() };
+                if (prev != null) { st.waves = new List<EnemyWave>(); foreach (var w in prev.waves) { var nw = new EnemyWave(); nw.enemies.AddRange(w.enemies); st.waves.Add(nw); } }
+                LabUtil.Dirty(st);
+                tower.floors.Add(new TowerFloor { stage = st, rewards = new List<RewardItem> { new RewardItem { kind = ShopItemKind.SkillScroll, amount = 3 } } });
+                LabUtil.Dirty(tower); tso.Update();
+                floorSel = tower.floors.Count - 1;
+            }
+            EditorGUI.BeginDisabledGroup(floorSel < 0 || floorSel >= tower.floors.Count);
+            if (GUILayout.Button("Remove floor") && EditorUtility.DisplayDialog("Remove floor " + (floorSel + 1) + "?", "Floors above move down one.", "Remove", "Cancel"))
+            { Undo.RecordObject(tower, "Remove floor"); tower.floors.RemoveAt(floorSel); LabUtil.Dirty(tower); tso.Update(); floorSel = -1; }
+            EditorGUI.EndDisabledGroup();
+            EditorGUILayout.EndHorizontal();
+            EditorGUILayout.EndVertical();
+
+            EditorGUILayout.BeginVertical();
+            scroll = EditorGUILayout.BeginScrollView(scroll);
+            var arr = tso.FindProperty("floors");
+            if (floorSel >= 0 && floorSel < arr.arraySize)
+            {
+                var f = tower.floors[floorSel];
+                EditorGUILayout.LabelField("Floor " + (floorSel + 1), new GUIStyle(EditorStyles.boldLabel) { fontSize = 16 }, GUILayout.Height(24));
+                var el = arr.GetArrayElementAtIndex(floorSel);
+                if (tower.rule == TowerRule.SingleElement) EditorGUILayout.PropertyField(el.FindPropertyRelative("requiredElement"));
+                EditorGUILayout.PropertyField(el.FindPropertyRelative("rewards"), true);
+                EditorGUILayout.PropertyField(el.FindPropertyRelative("stage"));
+                if (f.stage != null)
+                {
+                    LabUtil.Header("Battle");
+                    var sso = new SerializedObject(f.stage);
+                    sso.Update();
+                    foreach (var n in new[] { "level", "isBoss", "waves" }) EditorGUILayout.PropertyField(sso.FindProperty(n), true);
+                    if (sso.ApplyModifiedProperties()) LabUtil.Dirty(f.stage);
+                    EditorGUILayout.LabelField("Recommended team power " + f.stage.RecommendedPower.ToString("N0") + ". Later floors are meant for highly invested heroes: level 40, awakened, with levelled moves.", LabUtil.Wrap);
+                }
+                if (GUILayout.Button("Play this floor (test, rules not checked)", GUILayout.Height(26))) { tso.ApplyModifiedProperties(); LabUtil.PlayTowerFloor(tower, floorSel); }
+            }
+            else EditorGUILayout.HelpBox("Select a floor on the left. Floor 1 is at the bottom of the list.", MessageType.Info);
+            LabUtil.Header("Play Mode helpers");
+            EditorGUI.BeginDisabledGroup(!Application.isPlaying || Game.Save == null);
+            EditorGUILayout.BeginHorizontal();
+            if (GUILayout.Button("Unlock all floors")) { TowerSys.Save(tower).cleared = Mathf.Max(0, tower.floors.Count - 1); Done(); }
+            if (GUILayout.Button("Reset tower")) { Game.Save.towers.RemoveAll(x => x.id == tower.id); Done(); }
+            if (GUILayout.Button("+50 scrolls, +20 tomes")) { Game.Save.scrolls += 50; Game.Save.tomes += 20; Done(); }
+            EditorGUILayout.EndHorizontal();
+            EditorGUI.EndDisabledGroup();
+            EditorGUILayout.EndScrollView();
+            EditorGUILayout.EndVertical();
+            EditorGUILayout.EndHorizontal();
+            if (tso.ApplyModifiedProperties()) LabUtil.Dirty(tower);
+        }
+
         void NewEvent()
         {
             var e = LabUtil.CreateAsset<EventData>(LabUtil.DataRoot + "/Events", "NewEvent");
@@ -67,7 +173,7 @@ namespace Aetherweave.EditorTools
         {
             scroll = EditorGUILayout.BeginScrollView(scroll);
             EditorGUILayout.HelpBox("The first active event is shown in the Events tab and in the Shop's Event Store button.", MessageType.None);
-            foreach (var n in new[] { "id", "displayName", "subtitle", "description", "active", "endDate", "featuredHero", "background", "currencyName", "currencyIcon" })
+            foreach (var n in new[] { "id", "displayName", "subtitle", "description", "active", "endDate", "featuredHero", "background", "music", "currencyName", "currencyIcon" })
                 EditorGUILayout.PropertyField(so.FindProperty(n), true);
             LabUtil.Preview(ev.background, 200, Color.white);
             GUILayout.Space(6);

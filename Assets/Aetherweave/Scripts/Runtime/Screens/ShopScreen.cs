@@ -38,36 +38,22 @@ namespace Aetherweave
         {
             var col = UI.Node("Left", root);
             col.anchorMin = new Vector2(0, 0); col.anchorMax = new Vector2(0, 1); col.pivot = new Vector2(0, 0.5f);
-            col.sizeDelta = new Vector2(430, -40); col.anchoredPosition = new Vector2(30, 0);
+            col.sizeDelta = new Vector2(440, -40); col.anchoredPosition = new Vector2(30, 0);
 
-            if (cfg.shopkeeper != null)
-            {
-                var keeper = UI.FadedArt(col, cfg.shopkeeper.portrait, Color.white);
-                UI.Place(keeper.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, -16), new Vector2(380, 380));
-                keeper.raycastTarget = true;
-                UI.Click(keeper, () => SayLine(cfg), false);
-            }
+            // top: shop name, wallet, event store
             var stack = UI.Node("Stack", col);
-            UI.Fill(stack);
+            UI.Place(stack, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(440, 330));
             UI.VLayout(stack, 10);
             var title = UI.Text(stack, cfg.shopName, 46, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(title, -1, 60);
-            var bub = UI.Image(stack, new Color32(255, 248, 234, 255), UI.Rounded, "Bubble");
-            UI.Size(bub, -1, 92);
-            bubble = UI.Text(bub.transform, "", 22, new Color32(42, 26, 16, 255), TextAnchor.MiddleLeft, true, FontStyle.Italic);
-            UI.Fill(bubble.rectTransform, 18, 8, 18, 8);
-            SayLine(cfg);
-            for (int i = 0; i < SectionNames.Length; i++)
-            {
-                var sec = (ShopSection)i;
-                var b = UI.Button(stack, SectionNames[i], () => { section = sec; Rebuild(); }, sec == section ? BtnStyle.Gold : BtnStyle.Dark, 26);
-                UI.Size(b, -1, 62);
-                if (sec == ShopSection.Deals && HasFreeDeal())
-                {
-                    var dot = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");
-                    UI.Place(dot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-14, -12), new Vector2(18, 18));
-                }
-            }
+            var wallet = UI.Panel(stack);
+            UI.Size(wallet, -1, 150);
+            var s = Game.Save;
+            var wt = UI.Text(wallet.transform,
+                "<b>Wallet</b>\n" + s.gems.ToString("N0") + " gems   ·   " + s.gold.ToString("N0") + " gold\n" +
+                "<color=#bdb0c9>Tickets " + s.tickets + " · Tonics " + s.tonics + " · Treats " + s.treats + " · Shards " + s.shards + "\nDrinks " + s.staminaDrinks + " · Scrolls " + s.scrolls + " · Tomes " + s.tomes + (s.selectors > 0 ? " · Selector " + s.selectors : "") + "</color>",
+                21, UI.Ink, TextAnchor.UpperLeft);
+            UI.Fill(wt.rectTransform, 18, 12, 14, 10);
             var ev = Game.DB.ActiveEvent;
             if (ev != null)
             {
@@ -81,14 +67,25 @@ namespace Aetherweave
                     UI.Place(ei.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(44, 44));
                 }
             }
-            var wallet = UI.Panel(stack);
-            UI.Size(wallet, -1, 132);
-            var s = Game.Save;
-            var wt = UI.Text(wallet.transform,
-                "<b>Wallet</b>\n" + s.gems.ToString("N0") + " gems   ·   " + s.gold.ToString("N0") + " gold\n" +
-                "<color=#bdb0c9>Tickets " + s.tickets + " · Tonics " + s.tonics + " · Treats " + s.treats + " · Shards " + s.shards + " · Drinks " + s.staminaDrinks + (s.selectors > 0 ? " · Selector " + s.selectors : "") + "</color>",
-                21, UI.Ink, TextAnchor.UpperLeft);
-            UI.Fill(wt.rectTransform, 18, 12, 14, 10);
+
+            // bottom: the shopkeeper in full view, with the speech bubble above
+            if (cfg.shopkeeper != null)
+            {
+                var glow = UI.Image(col, new Color(1f, 0.8f, 0.45f, 0.22f), UI.Soft, "Glow");
+                UI.Place(glow.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(520, 460));
+                var keeper = UI.FadedArt(col, cfg.shopkeeper.portrait, Color.white);
+                UI.Place(keeper.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, -10), new Vector2(440, 440));
+                keeper.raycastTarget = true;
+                UI.Click(keeper, () => SayLine(cfg), false);
+            }
+            var bub = UI.Image(col, new Color32(255, 248, 234, 255), UI.Rounded, "Bubble");
+            UI.Place(bub.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 444), new Vector2(430, 110));
+            UI.Shadow(bub, 5);
+            var tail = UI.Image(bub.transform, new Color32(255, 248, 234, 255), UI.Diamond, "Tail");
+            UI.Place(tail.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(20, 0), new Vector2(30, 30));
+            bubble = UI.Text(bub.transform, "", 21, new Color32(42, 26, 16, 255), TextAnchor.MiddleLeft, true, FontStyle.Italic);
+            UI.Fill(bubble.rectTransform, 18, 8, 18, 8);
+            SayLine(cfg);
         }
 
         static bool HasFreeDeal()
@@ -110,7 +107,24 @@ namespace Aetherweave
             var right = UI.Node("Right", root);
             right.anchorMin = new Vector2(0, 0); right.anchorMax = new Vector2(1, 1);
             right.offsetMin = new Vector2(500, 20); right.offsetMax = new Vector2(-30, -20);
-            var content = UI.Scroll(right, 14, 10);
+            var tabs = Widgets.Row(right, 62, 10);
+            tabs.anchorMin = new Vector2(0, 1); tabs.anchorMax = new Vector2(1, 1); tabs.pivot = new Vector2(0.5f, 1);
+            tabs.sizeDelta = new Vector2(0, 62); tabs.anchoredPosition = Vector2.zero;
+            for (int i = 0; i < SectionNames.Length; i++)
+            {
+                var sec = (ShopSection)i;
+                var b = UI.Button(tabs, SectionNames[i], () => { section = sec; Rebuild(); }, sec == section ? BtnStyle.Gold : BtnStyle.Dark, 24);
+                UI.Size(b, 250, 60);
+                if (sec == ShopSection.Deals && HasFreeDeal())
+                {
+                    var dot = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");
+                    UI.Place(dot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-14, -12), new Vector2(18, 18));
+                }
+            }
+            var body = UI.Node("Body", right);
+            body.anchorMin = Vector2.zero; body.anchorMax = Vector2.one;
+            body.offsetMin = Vector2.zero; body.offsetMax = new Vector2(0, -76);
+            var content = UI.Scroll(body, 14, 10);
             var head = Widgets.Row(content, 64, 16);
             var ht = UI.Text(head, SectionNames[(int)section], 44, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(ht, 600, 64);

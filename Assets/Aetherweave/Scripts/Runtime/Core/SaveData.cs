@@ -11,6 +11,24 @@ namespace Aetherweave
         public string weapon = "", relic = "";
         public string petDate = "";
         public int petCount;
+        public int atkLv = 1, skillLv = 1, ultLv = 1;
+
+        public int MoveLevel(MoveKind k) { return Math.Max(1, k == MoveKind.Attack ? atkLv : k == MoveKind.Skill ? skillLv : ultLv); }
+        public void SetMoveLevel(MoveKind k, int v) { if (k == MoveKind.Attack) atkLv = v; else if (k == MoveKind.Skill) skillLv = v; else ultLv = v; }
+    }
+
+    [Serializable]
+    public class TeamPreset
+    {
+        public string name = "";
+        public List<string> members = new List<string>();
+    }
+
+    [Serializable]
+    public class TowerSave
+    {
+        public string id;
+        public int cleared;
     }
 
     [Serializable]
@@ -84,5 +102,17 @@ namespace Aetherweave
         public string playerName = "Weaver", title = "Last Weaver", created = "";
         public List<string> redeemed = new List<string>();
         public List<EventSave> events = new List<EventSave>();
+
+        // move items, presets, towers
+        public int scrolls, tomes;
+        public List<TeamPreset> presets = new List<TeamPreset>();
+        public int presetPage;
+        public List<TowerSave> towers = new List<TowerSave>();
+
+        // profile card
+        public string avatar = "", cardBg = "dawn", signature = "", birthday = "";
+        public int frame, accent;
+        public List<string> favorites = new List<string>();
+        public bool showBirthday = true, showRecords = true, showFavorites = true;
     }
 }

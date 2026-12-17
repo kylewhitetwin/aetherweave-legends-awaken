@@ -11,6 +11,8 @@ namespace Aetherweave
         public StageData stage;
         public EventData ev;
         public EventMission mission;
+        public TowerData tower;
+        public int floor;
     }
 
     /// <summary>The stamina refill window (from the top bar, or when a mission needs more).</summary>
@@ -40,6 +42,50 @@ namespace Aetherweave
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Shop", () => { GameRoot.I.CloseModal(); GameRoot.I.Navigate(ScreenId.Shop); }, BtnStyle.Dark), 200, 60);
             UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
+        }
+    }
+
+    /// <summary>Hold to trigger an action; a short tap still clicks the button normally.</summary>
+    public class LongPress : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler
+    {
+        public Action action;
+        public float seconds = 0.5f;
+        Button button;
+        float held = -1f;
+        bool fired;
+
+        public static void Add(Component target, Action action)
+        {
+            if (target == null) return;
+            var lp = target.gameObject.AddComponent<LongPress>();
+            lp.action = action;
+            lp.button = target.GetComponent<Button>();
+        }
+
+        public void OnPointerDown(PointerEventData e) { held = 0f; fired = false; if (button != null) button.interactable = true; }
+        public void OnPointerExit(PointerEventData e) { held = -1f; transform.localScale = Vector3.one; }
+        public void OnPointerUp(PointerEventData e)
+        {
+            held = -1f;
+            transform.localScale = Vector3.one;
+            if (fired && button != null) StartCoroutine(ReEnable());
+        }
+
+        System.Collections.IEnumerator ReEnable() { yield return null; if (button != null) button.interactable = true; }
+
+        void Update()
+        {
+            if (held < 0f || fired) return;
+            held += Time.unscaledDeltaTime;
+            transform.localScale = Vector3.one * (1f - 0.04f * Mathf.Clamp01(held / seconds));
+            if (held >= seconds)
+            {
+                fired = true;
+                transform.localScale = Vector3.one;
+                if (button != null) button.interactable = false; // swallow the click that would follow
+                AudioManager.I.Sfx("click");
+                if (action != null) action();
+            }
         }
     }
 

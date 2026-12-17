@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account }
+    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower }
 
     /// <summary>Base for every screen. Screens build their UI from code into <see cref="root"/>.</summary>
     public abstract class GameScreen
@@ -15,6 +15,8 @@ namespace Aetherweave
         public RectTransform root;
         public virtual bool ShowTopBar { get { return true; } }
         public virtual MusicTrack Music { get { return MusicTrack.Home; } }
+        /// <summary>A screen's own music clip (events, towers). When set it plays in place of Music.</summary>
+        public virtual AudioClip MusicClip { get { return null; } }
         public abstract void Build();
         public virtual void OnKey(KeyCode k) { }
         public virtual void OnClose() { }
@@ -32,6 +34,7 @@ namespace Aetherweave
         public const string PreviewStoryKey = "aw.preview.story";
         public const string PreviewStageKey = "aw.preview.stage";
         public const string PreviewMissionKey = "aw.preview.mission";
+        public const string PreviewTowerKey = "aw.preview.tower";
 
         RectTransform canvasRoot, screenLayer, topBar, overlayLayer, modalLayer, toastLayer;
         GameScreen current;
@@ -93,6 +96,16 @@ namespace Aetherweave
             string stage = PlayerPrefs.GetString(PreviewStageKey, "");
             string mission = PlayerPrefs.GetString(PreviewMissionKey, "");
             PlayerPrefs.DeleteKey(PreviewMissionKey);
+            string towerKey = PlayerPrefs.GetString(PreviewTowerKey, "");
+            PlayerPrefs.DeleteKey(PreviewTowerKey);
+            if (!string.IsNullOrEmpty(towerKey))
+            {
+                var parts = towerKey.Split('|');
+                int fl;
+                foreach (var tw in Game.DB.towers)
+                    if (tw != null && parts.Length == 2 && tw.id == parts[0] && int.TryParse(parts[1], out fl) && fl >= 0 && fl < tw.floors.Count && tw.floors[fl].stage != null)
+                    { Navigate(ScreenId.Battle, new BattleRequest { stage = tw.floors[fl].stage, tower = tw, floor = fl }); return; } // lab test: rules not checked
+            }
             if (!string.IsNullOrEmpty(mission))
             {
                 var parts = mission.Split('|');
@@ -175,19 +188,19 @@ namespace Aetherweave
             playerText = UI.Text(chip.transform, "", 21, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UI.Fill(playerText.rectTransform, 74, 6, 8, 6);
             navButtons[ScreenId.Account] = chip;
-            var navs = new[] { ScreenId.Home, ScreenId.Campaign, ScreenId.Events, ScreenId.Summon, ScreenId.Heroes, ScreenId.Team, ScreenId.Interact, ScreenId.Shop };
+            var navs = new[] { ScreenId.Home, ScreenId.Campaign, ScreenId.Events, ScreenId.Summon, ScreenId.Heroes, ScreenId.Team, ScreenId.Shop };
             foreach (var id in navs)
             {
                 var sid = id;
                 var b = UI.Button(row, id.ToString(), () => Navigate(sid), BtnStyle.Ghost, 22);
-                UI.Size(b, 120, 58);
+                UI.Size(b, 134, 58);
                 navButtons[id] = b;
                 if (id == ScreenId.Heroes)
                 {
                     heroesDot = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");
                     UI.Place(heroesDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -10), new Vector2(16, 16));
                 }
-                if (id == ScreenId.Interact)
+                if (id == ScreenId.Team)
                 {
                     interactDot = UI.Image(b.transform, UI.Pink, UI.Heart, "Dot");
                     UI.Place(interactDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -10), new Vector2(18, 18));
@@ -223,14 +236,14 @@ namespace Aetherweave
             gemsText.text = Game.Save.gems.ToString("N0");
             staminaText.text = Account.Stamina + "/" + Account.MaxStamina;
             playerText.text = Game.Save.playerName + "\n<size=17><color=#e8c46c>Lv " + Account.Level + "</color></size>";
-            var comp = Game.Companion();
+            var comp = Account.AvatarHero();
             avatar.sprite = comp != null ? comp.portrait : null;
             avatar.color = comp != null ? Color.white : Color.clear;
             goldText.text = Game.Save.gold.ToString("N0");
             foreach (var kv in navButtons)
             {
                 if (kv.Key == ScreenId.Account) continue;
-                bool on = kv.Key == CurrentId || (CurrentId == ScreenId.HeroDetail && kv.Key == ScreenId.Heroes) || (CurrentId == ScreenId.InteractRoom && kv.Key == ScreenId.Interact) || (CurrentId == ScreenId.Event && kv.Key == ScreenId.Events);
+                bool on = kv.Key == CurrentId || (CurrentId == ScreenId.HeroDetail && kv.Key == ScreenId.Heroes) || ((CurrentId == ScreenId.InteractRoom || CurrentId == ScreenId.Interact) && kv.Key == ScreenId.Team) || ((CurrentId == ScreenId.Event || CurrentId == ScreenId.Tower) && kv.Key == ScreenId.Events);
                 var txt = kv.Value.GetComponentsInChildren<Text>(true);
                 if (txt.Length > 0) txt[0].color = on ? UI.Gold : UI.Mute;
             }
@@ -258,6 +271,7 @@ namespace Aetherweave
                 case ScreenId.Events: current = new EventsScreen(); break;
                 case ScreenId.Event: current = new EventScreen((EventData)arg ?? Game.DB.ActiveEvent); break;
                 case ScreenId.Account: current = new AccountScreen(); break;
+                case ScreenId.Tower: current = new TowerScreen((TowerData)arg); break;
                 case ScreenId.Interact: current = new InteractScreen(); break;
                 case ScreenId.InteractRoom: current = new InteractRoomScreen((CharacterData)arg); break;
                 case ScreenId.Shop: current = new ShopScreen(); break;
@@ -266,7 +280,7 @@ namespace Aetherweave
             UI.Fill(screenLayer, 0, current.ShowTopBar ? 96 : 0, 0, 0);
             current.root = UI.Fill(UI.Node(id.ToString(), screenLayer));
             current.Build();
-            AudioManager.I.PlayMusic(current.Music);
+            if (current.MusicClip != null) AudioManager.I.PlayMusicClip(current.MusicClip); else AudioManager.I.PlayMusic(current.Music);
             RefreshTopBar();
         }
 

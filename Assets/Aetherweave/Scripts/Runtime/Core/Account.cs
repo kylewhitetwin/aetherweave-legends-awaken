@@ -129,6 +129,58 @@ namespace Aetherweave
             }
         }
 
+        // ---------- profile card ----------
+
+        public static CharacterData AvatarHero()
+        {
+            var c = string.IsNullOrEmpty(S.avatar) ? null : DB.Character(S.avatar);
+            if (c != null && Game.Owned(c.id) != null) return c;
+            return Game.Companion();
+        }
+
+        public static readonly string[] FrameNames = { "Gilded", "Silver Moon", "Jade Vine", "Ember Crown", "Tidal Pearl", "Dawn Herald", "Tower Climber" };
+        public static readonly Color[] FrameColors =
+        {
+            new Color32(232, 196, 108, 255), new Color32(210, 220, 240, 255), new Color32(80, 210, 150, 255), new Color32(255, 120, 70, 255),
+            new Color32(110, 190, 255, 255), new Color32(255, 214, 110, 255), new Color32(190, 140, 255, 255)
+        };
+        public static readonly Color[] AccentColors =
+        {
+            new Color32(232, 196, 108, 255), new Color32(255, 128, 160, 255), new Color32(110, 200, 255, 255),
+            new Color32(120, 224, 150, 255), new Color32(190, 140, 255, 255), new Color32(255, 140, 90, 255)
+        };
+
+        /// <summary>Frames 0-4 are free; 5 needs the Dawn Herald title; 6 needs a conquered tower.</summary>
+        public static bool FrameUnlocked(int i, out string how)
+        {
+            how = null;
+            if (i == 5)
+            {
+                foreach (var t in Titles()) if (t.name == "Dawn Herald" && !t.unlocked) { how = "Clear the Trial of the Sun"; return false; }
+            }
+            if (i == 6)
+            {
+                foreach (var t in DB.towers) if (t != null && t.floors.Count > 0 && TowerSys.Cleared(t) >= t.floors.Count) return true;
+                how = "Conquer a battle tower";
+                return false;
+            }
+            return i >= 0 && i < FrameNames.Length;
+        }
+
+        public static Sprite CardBackground()
+        {
+            if (S.cardBg == "keyart") return DB.keyArt;
+            var bg = DB.Background(S.cardBg);
+            return bg != null ? bg : DB.keyArt;
+        }
+
+        public static int BestTowerFloor()
+        {
+            int best = 0;
+            foreach (var t in DB.towers) if (t != null) best = Mathf.Max(best, TowerSys.Cleared(t));
+            return best;
+        }
+
         public class TitleInfo { public string name, how; public bool unlocked; }
 
         public static List<TitleInfo> Titles()
@@ -154,6 +206,7 @@ namespace Aetherweave
                 new TitleInfo { name = "Starcaller", how = "Own three 5-star heroes.", unlocked = fives >= 3 },
                 new TitleInfo { name = "Kindred Soul", how = "Reach max bond with a hero.", unlocked = maxBond >= 1 },
                 new TitleInfo { name = "Veteran", how = "Win 100 battles.", unlocked = S.battlesWon >= 100 },
+                new TitleInfo { name = "Skybreaker", how = "Clear floor 25 of a battle tower.", unlocked = BestTowerFloor() >= 25 },
             };
         }
 

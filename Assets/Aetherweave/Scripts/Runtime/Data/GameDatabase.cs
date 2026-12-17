@@ -28,6 +28,12 @@ namespace Aetherweave
         public ShopConfig shop;
         [Tooltip("Limited events. The first active one is shown in the Events tab.")]
         public List<EventData> events = new List<EventData>();
+        [Tooltip("Battle towers shown in the Events tab.")]
+        public List<TowerData> towers = new List<TowerData>();
+        [Tooltip("Icons for each archetype, in Personality order: Cute, Cool, Edgy, Muscular, Suave, Princely, Honorable, Roguish.")]
+        public Sprite[] personalityIcons = new Sprite[0];
+        [Tooltip("Icons for the move-level items.")]
+        public Sprite scrollIcon, tomeIcon;
         [Tooltip("Version of the default content this database was built from. Used to offer content updates.")]
         public int contentVersion;
 
@@ -72,7 +78,7 @@ namespace Aetherweave
         [Tooltip("Background of the Interact room. Falls back to the 'home' background.")]
         public Sprite interactBackground;
         [Tooltip("Taps per hero per day that give hearts (bond).")]
-        public int interactTapsPerDay = 3;
+        public int interactTapsPerDay = 15;
         [Tooltip("Bond points per heart. 100 points = one bond level.")]
         public int interactBondPerTap = 6;
 

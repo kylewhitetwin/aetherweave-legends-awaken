@@ -21,7 +21,7 @@ namespace Aetherweave
                 if (list.Count == 0) continue;
                 var ht = UI.Text(content, Game.DB.ChapterName(ch), 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
                 UI.Size(ht, -1, 50);
-                var grid = Widgets.GridOf(content, new Vector2(420, 190), list.Count, 1800);
+                var grid = Widgets.GridCols(content, new Vector2(344, 214), list.Count, 5, 18);
                 foreach (int i in list) StageCard(grid, i, power);
             }
         }
@@ -33,7 +33,7 @@ namespace Aetherweave
             bool cleared = Game.Save.cleared.Contains(s.id);
             var card = UI.Panel(grid, open ? UI.PanelColor : new Color(0.08f, 0.05f, 0.12f, 0.8f));
             if (s.isBoss) UI.Outline(card, new Color(0.91f, 0.25f, 0.23f, 0.9f), 3);
-            UI.VLayout(card, 6, 20);
+            UI.VLayout(card, 4, 16);
             var id = UI.Text(card.transform, s.id + (s.isBoss ? "  ·  Boss" : ""), 24, open ? UI.Gold : UI.Mute, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(id, -1, 30);
             var n = UI.Text(card.transform, s.displayName, 30, open ? UI.Ink : UI.Mute, TextAnchor.MiddleLeft, true, FontStyle.Bold);
@@ -42,8 +42,8 @@ namespace Aetherweave
             var seen = new HashSet<Element>();
             foreach (var w in s.waves) foreach (var e in w.enemies) if (e != null && seen.Add(e.element)) UI.ElementIcon(els, e.element, 28);
             string status = cleared ? "<color=#7ee0a0><b>Cleared</b></color>" : open ? "" : "Locked";
-            var info = UI.Text(card.transform, "<color=" + (power >= s.RecommendedPower ? "#bdb0c9" : "#ff9a8a") + ">Recommended " + s.RecommendedPower.ToString("N0") + " · " + s.waves.Count + " waves</color>   " + status, 20, UI.Mute);
-            UI.Size(info, -1, 30);
+            var info = UI.Text(card.transform, "<color=" + (power >= s.RecommendedPower ? "#bdb0c9" : "#ff9a8a") + ">Power " + s.RecommendedPower.ToString("N0") + "  ·  " + s.waves.Count + " waves</color>\n" + (status == "" ? "<color=#ffc54a>Next</color>" : status), 19, UI.Mute);
+            UI.Size(info, -1, 50);
             if (open) UI.Click(card, () => Prepare(s));
         }
 
@@ -51,7 +51,7 @@ namespace Aetherweave
 
         static void Prepare(StageData s)
         {
-            var m = GameRoot.I.Modal(1100);
+            var m = GameRoot.I.Modal(1300);
             GameRoot.ModalTitle(m, s.id + " · " + s.displayName);
             GameRoot.ModalText(m, s.waves.Count + " waves · enemy level " + s.level, 24, UI.Mute);
             var enemies = Widgets.Row(m, 150, 14);
@@ -72,17 +72,10 @@ namespace Aetherweave
                     var nt = UI.Text(cell, (e.isBoss ? "<color=#ff8a7a>BOSS</color> " : "") + e.displayName, 16, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
                     UI.Place(nt.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(e.isBoss ? 150 : 116, 40));
                 }
-            var tt = UI.Text(m, "Your team", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(tt, -1, 40);
+            var tt = UI.Text(m, "Your team  ·  power " + Game.TeamPower().ToString("N0"), 26, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Size(tt, -1, 38);
             var team = Game.Team();
-            var row = Widgets.Row(m, 250, 14);
-            foreach (var c in team)
-            {
-                var holder = UI.Node("H", row); UI.Size(holder, 180, 240);
-                Widgets.HeroCard(holder, c, null);
-                UI.Fill(holder.GetChild(0).GetComponent<RectTransform>());
-            }
-            if (team.Count == 0) { var e = UI.Text(row, "Your team is empty.", 26, UI.Red); UI.Size(e, 600, 60); }
+            Widgets.MiniTeam(m, () => { GameRoot.I.CloseModal(); Prepare(s); });
             bool seenIntro = Game.Save.seenIntros.Contains(s.id);
             if (s.introScene != null)
             {

@@ -7,47 +7,107 @@ namespace Aetherweave
 {
     public class HeroesScreen : GameScreen
     {
-        static string filter = "All";
+        static int rarityF, elementF = -1, persF = -1, sortMode;
+        static bool ownedOnly;
+        static readonly string[] Sorts = { "Rarity", "Power", "Level", "Name" };
 
         public override void Build()
         {
-            var content = UI.Scroll(root, 16, 36);
+            var content = UI.Scroll(root, 14, 36);
             int owned = Game.Save.heroes.Count;
-            Widgets.Header(content, "Heroes", owned + " of " + Game.DB.characters.Count + " recruited. Choose a hero for stats, stories, gear and costumes.");
-            var chips = new List<string> { "All", "5-star", "4-star", "3-star" };
-            foreach (Element e in Enum.GetValues(typeof(Element))) chips.Add(e.ToString());
-            foreach (Personality p in Enum.GetValues(typeof(Personality))) chips.Add(p.ToString());
-            var fr = UI.Node("Filters", content);
-            var fg = UI.Grid(fr, new Vector2(140, 46), new Vector2(10, 10));
-            fg.constraint = GridLayoutGroup.Constraint.FixedColumnCount; fg.constraintCount = 11;
-            UI.Size(fr, -1, 102);
-            foreach (var chip in chips)
+            Widgets.Header(content, "Heroes", owned + " of " + Game.DB.characters.Count + " recruited. Choose a hero for stats, moves, stories, gear and costumes.");
+
+            var panel = UI.Panel(content, new Color(0.06f, 0.03f, 0.1f, 0.8f));
+            UI.Size(panel, -1, 262);
+            UI.VLayout(panel, 8, 14);
+
+            var r1 = FilterRow(panel.transform, "Rarity");
+            UI.IconChip(r1, null, Color.white, "All", rarityF == 0, () => { rarityF = 0; Rebuild(); }, 90);
+            for (int r = 5; r >= 3; r--)
             {
-                string f = chip;
-                UI.Button(fr, chip, () => { filter = f; Rebuild(); }, chip == filter ? BtnStyle.ChipOn : BtnStyle.Chip, 20);
+                int rr = r;
+                UI.IconChip(r1, UI.Star, UI.RarityColor(r), r + "-star", rarityF == r, () => { rarityF = rarityF == rr ? 0 : rr; Rebuild(); }, 130);
             }
+            var sp1 = UI.Node("Spacer", r1); UI.Size(sp1, 40, 10);
+            var sl = UI.Text(r1, "Sort", 20, UI.Mute, TextAnchor.MiddleRight, false, FontStyle.Bold); UI.Size(sl, 60, 50);
+            for (int i = 0; i < Sorts.Length; i++)
+            {
+                int k = i;
+                UI.IconChip(r1, null, Color.white, Sorts[i], sortMode == i, () => { sortMode = k; Rebuild(); }, 110);
+            }
+            UI.IconChip(r1, null, Color.white, "Owned only", ownedOnly, () => { ownedOnly = !ownedOnly; Rebuild(); }, 190);
+
+            var r2 = FilterRow(panel.transform, "Element");
+            UI.IconChip(r2, null, Color.white, "All", elementF < 0, () => { elementF = -1; Rebuild(); }, 90);
+            foreach (Element e in Enum.GetValues(typeof(Element)))
+            {
+                int ei = (int)e;
+                UI.IconChip(r2, Game.DB.ElementIcon(e), Color.white, ElementInfo.Name(e) + "  " + Count(c => c.element == e), elementF == ei, () => { elementF = elementF == ei ? -1 : ei; Rebuild(); }, 180);
+            }
+
+            var r3 = FilterRow(panel.transform, "Archetype");
+            UI.IconChip(r3, null, Color.white, "All", persF < 0, () => { persF = -1; Rebuild(); }, 90);
+            foreach (Personality pe in Enum.GetValues(typeof(Personality)))
+            {
+                int pi = (int)pe;
+                var icons = Game.DB.personalityIcons;
+                UI.IconChip(r3, icons != null && pi < icons.Length ? icons[pi] : null, Color.white, pe + "  " + Count(c => c.personality == pe), persF == pi, () => { persF = persF == pi ? -1 : pi; Rebuild(); }, 178);
+            }
+
             var list = new List<CharacterData>();
             foreach (var c in Game.DB.characters) if (c != null && Match(c)) list.Add(c);
-            list.Sort((a, b) =>
-            {
-                bool oa = Game.Owned(a.id) != null, ob = Game.Owned(b.id) != null;
-                if (oa != ob) return oa ? -1 : 1;
-                return b.rarity != a.rarity ? b.rarity - a.rarity : string.Compare(a.displayName, b.displayName, StringComparison.Ordinal);
-            });
+            list.Sort(Compare);
+            var info = UI.Text(content, list.Count + " heroes" + (rarityF > 0 || elementF >= 0 || persF >= 0 || ownedOnly ? " match these filters" : ""), 22, UI.Mute);
+            UI.Size(info, -1, 30);
             var grid = Widgets.GridOf(content, new Vector2(200, 268), list.Count, 1800);
             foreach (var c in list)
             {
                 var ch = c;
-                Widgets.HeroCard(grid, c, () => GameRoot.I.Navigate(ScreenId.HeroDetail, ch), Game.Owned(c.id) == null);
+                var card = Widgets.HeroCard(grid, c, () => GameRoot.I.Navigate(ScreenId.HeroDetail, ch), Game.Owned(c.id) == null);
+                if (card != null)
+                {
+                    var pi = UI.PersonalityIcon(card.transform, c.personality, 34);
+                    pi.raycastTarget = false;
+                    UI.Place(pi.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-8, 46), new Vector2(34, 34));
+                }
             }
+        }
+
+        static RectTransform FilterRow(Transform parent, string label)
+        {
+            var row = Widgets.Row(parent, 66, 8);
+            var l = UI.Text(row, label, 22, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            UI.Size(l, 130, 50);
+            return row;
+        }
+
+        static int Count(Func<CharacterData, bool> f)
+        {
+            int n = 0;
+            foreach (var c in Game.DB.characters) if (c != null && f(c)) n++;
+            return n;
+        }
+
+        static int Compare(CharacterData a, CharacterData b)
+        {
+            bool oa = Game.Owned(a.id) != null, ob = Game.Owned(b.id) != null;
+            if (oa != ob) return oa ? -1 : 1;
+            switch (sortMode)
+            {
+                case 1: if (oa) { int d = Game.Power(b.id) - Game.Power(a.id); if (d != 0) return d; } break;
+                case 2: if (oa) { int d = Game.Owned(b.id).level - Game.Owned(a.id).level; if (d != 0) return d; } break;
+                case 3: return string.Compare(a.displayName, b.displayName, StringComparison.Ordinal);
+            }
+            return b.rarity != a.rarity ? b.rarity - a.rarity : string.Compare(a.displayName, b.displayName, StringComparison.Ordinal);
         }
 
         static bool Match(CharacterData c)
         {
-            if (filter == "All") return true;
-            if (filter.EndsWith("-star")) return c.rarity.ToString() == filter.Substring(0, 1);
-            if (c.element.ToString() == filter) return true;
-            return c.personality.ToString() == filter;
+            if (ownedOnly && Game.Owned(c.id) == null) return false;
+            if (rarityF > 0 && c.rarity != rarityF) return false;
+            if (elementF >= 0 && (int)c.element != elementF) return false;
+            if (persF >= 0 && (int)c.personality != persF) return false;
+            return true;
         }
     }
 
@@ -57,14 +117,23 @@ namespace Aetherweave
         readonly CharacterData c;
         int tab;
 
-        public HeroDetailScreen(CharacterData c) { this.c = c; tab = StartTab; StartTab = 0; }
+        /// <summary>Where the back button goes. Set before navigating here; it resets to Heroes afterwards.</summary>
+        public static ScreenId BackTo = ScreenId.Heroes;
+        readonly ScreenId back;
+
+        public HeroDetailScreen(CharacterData c) { this.c = c; tab = StartTab; StartTab = 0; back = BackTo; BackTo = ScreenId.Heroes; }
 
         public override void Build()
         {
             var h = Game.Owned(c.id);
             bool own = h != null;
-            var back = UI.Button(root, "‹ Heroes", () => GameRoot.I.Navigate(ScreenId.Heroes), BtnStyle.Dark, 22);
-            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -24), new Vector2(180, 52));
+            var backTo = back;
+            var backBtn = UI.Button(root, "‹ " + (backTo == ScreenId.Team ? "Team" : backTo == ScreenId.Summon ? "Summon" : backTo == ScreenId.Account ? "Account" : "Heroes"), () =>
+            {
+                if (backTo == ScreenId.Team || backTo == ScreenId.Summon || backTo == ScreenId.Account) HeroDetailScreen.BackTo = ScreenId.Heroes;
+                GameRoot.I.Navigate(backTo);
+            }, BtnStyle.Dark, 22);
+            UI.Place(backBtn.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -24), new Vector2(180, 52));
 
             var frame = UI.Image(root, new Color32(26, 16, 40, 255), UI.Rounded, "Frame");
             UI.Place(frame.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -96), new Vector2(620, 620));
@@ -85,7 +154,7 @@ namespace Aetherweave
             var title = UI.Text(right, c.title, 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Italic);
             UI.Size(title, -1, 44);
             var tags = Widgets.Row(right, 38, 10);
-            UI.Tag(tags, c.element.ToString()); UI.Tag(tags, c.role.ToString()); UI.Tag(tags, c.weapon); UI.Tag(tags, c.personality.ToString());
+            UI.Tag(tags, ElementInfo.Name(c.element)); UI.Tag(tags, c.role.ToString()); UI.Tag(tags, c.weapon); UI.PersonalityIcon(tags, c.personality, 36); UI.Tag(tags, c.personality + " · " + PersonalityInfo.Describe(c.personality));
             if (own) UI.Tag(tags, "Power " + Game.Power(c.id).ToString("N0")); else UI.Tag(tags, "Not recruited", UI.Red);
             var q = UI.Text(right, "“" + c.quote + "”", 28, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Italic);
             UI.Size(q, -1, 46);
@@ -188,20 +257,51 @@ namespace Aetherweave
         void SkillsTab(RectTransform p)
         {
             var cfg = Game.DB.battle;
-            SkillCard(p, "Basic", "Attack", "Basic strike for 100% ATK. Builds " + cfg.energyOnAttack + " energy.", UI.Mute);
-            SkillCard(p, "Skill", c.skill.name, cfg.DescribeSkill(c.skill), ElementInfo.Color(c.element));
-            SkillCard(p, "Ultimate", c.ultimate.name, cfg.DescribeUltimate(c.ultimate), UI.RarityColor(5));
+            var h = Game.Owned(c.id);
+            var inv = UI.Text(p, "Level moves with gold, <color=#7fd6ff>Wildlore Scrolls</color> (levels 2-" + cfg.moveTomeFromLevel + ") and <color=#e8c46c>Elder Tomes</color> (" + (cfg.moveTomeFromLevel + 1) + "-" + cfg.moveMaxLevel + "). Win them in the battle towers (Events).   You have <b>" + Game.Save.scrolls + "</b> scrolls, <b>" + Game.Save.tomes + "</b> tomes.", 21, UI.Mute);
+            UI.Size(inv, -1, 56);
+            MoveCard(p, h, MoveKind.Attack, "Basic", "Attack", "Basic strike for " + Mathf.RoundToInt(100 * cfg.MoveMultiplier(MoveKind.Attack, h != null ? h.atkLv : 1)) + "% ATK. Builds " + cfg.energyOnAttack + " energy.", UI.Mute);
+            MoveCard(p, h, MoveKind.Skill, "Skill", c.skill.name, cfg.DescribeSkill(c.skill), ElementInfo.Color(c.element));
+            MoveCard(p, h, MoveKind.Ultimate, "Ultimate", c.ultimate.name, cfg.DescribeUltimate(c.ultimate), UI.RarityColor(5));
         }
 
-        static void SkillCard(Transform p, string kind, string name, string desc, Color accent)
+        void MoveCard(Transform p, HeroSave h, MoveKind k, string kind, string name, string desc, Color accent)
         {
+            var cfg = Game.DB.battle;
+            int lv = h != null ? h.MoveLevel(k) : 1;
+            float mul = cfg.MoveMultiplier(k, lv);
             var card = UI.Panel(p);
-            UI.Size(card, -1, 130);
+            UI.Size(card, -1, 150);
             var ic = UI.Image(card.transform, accent, UI.Circle, "Icon");
-            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(20, 0), new Vector2(64, 64));
-            var k = UI.Text(card.transform, kind, 20, UI.Mute); UI.Fill(k.rectTransform, 104, 12, 20, 90);
-            var n = UI.Text(card.transform, name, 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Fill(n.rectTransform, 104, 34, 20, 54);
-            var d = UI.Text(card.transform, desc, 22, UI.Ink, TextAnchor.UpperLeft); UI.Fill(d.rectTransform, 104, 76, 20, 6);
+            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(20, 0), new Vector2(72, 72));
+            var lt = UI.Text(ic.transform, lv.ToString(), 32, UI.DarkText, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Fill(lt.rectTransform);
+            var kt = UI.Text(card.transform, kind + "  ·  Level " + lv + " / " + cfg.moveMaxLevel + (lv > 1 ? "  <color=#7ee0a0>(+" + Mathf.RoundToInt((mul - 1) * 100) + "% power)</color>" : ""), 20, UI.Mute);
+            UI.Fill(kt.rectTransform, 112, 12, 380, 110);
+            var n = UI.Text(card.transform, name, 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Fill(n.rectTransform, 112, 36, 380, 72);
+            var d = UI.Text(card.transform, desc + (k != MoveKind.Attack && lv > 1 ? "  <color=#7ee0a0>Power ×" + mul.ToString("0.00") + " from level.</color>" : ""), 21, UI.Ink, TextAnchor.UpperLeft); UI.Fill(d.rectTransform, 112, 78, 380, 6);
+            if (h == null) return;
+            var box = UI.Node("Level", card.transform);
+            UI.Place(box, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-16, 0), new Vector2(350, 130));
+            if (lv >= cfg.moveMaxLevel)
+            {
+                var mx = UI.Text(box, "Max level", 26, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                UI.Fill(mx.rectTransform);
+                return;
+            }
+            int gold, sc, tm;
+            cfg.MoveCost(lv, out gold, out sc, out tm);
+            string cost = gold.ToString("N0") + " gold" + (sc > 0 ? "  ·  " + sc + " scroll" + (sc > 1 ? "s" : "") : "") + (tm > 0 ? "  ·  " + tm + " tome" + (tm > 1 ? "s" : "") : "");
+            var ct = UI.Text(box, "Next: " + cost, 19, UI.Mute, TextAnchor.UpperCenter);
+            UI.Place(ct.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -6), new Vector2(350, 50));
+            string why;
+            bool ok = Game.CanLevelMove(h, k, out why);
+            var b = UI.Button(box, ok ? "Level up" : why, () =>
+            {
+                if (Game.LevelMove(h, k)) { AudioManager.I.Sfx("buff"); GameRoot.I.Toast(name + " reached level " + h.MoveLevel(k) + "!"); Rebuild(); }
+            }, ok ? BtnStyle.Gold : BtnStyle.Dark, 22);
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 8), new Vector2(300, 60));
+            b.interactable = ok;
         }
 
         void BondTab(RectTransform p, HeroSave h)
@@ -341,11 +441,16 @@ namespace Aetherweave
 
     public class TeamScreen : GameScreen
     {
+        public static int Tab;
+
         public override void Build()
         {
             var content = UI.Scroll(root, 16, 36);
+            Widgets.TeamTabs(content, Mathf.Clamp(Tab, 0, 1));
+            if (Tab == 1) { PresetsTab(content); return; }
             var res = Game.Resonance(Game.Team());
-            Widgets.Header(content, "Team", "Pick up to five heroes. Two of one element gives those heroes +" + Mathf.RoundToInt(Game.DB.battle.resonance2 * 100) + "% ATK; three or more gives +" + Mathf.RoundToInt(Game.DB.battle.resonance3 * 100) + "%.");
+            var note = UI.Text(content, "Pick up to five heroes. Tap to add or remove; <b>hold</b> a hero to open their details. Two of one element gives those heroes +" + Mathf.RoundToInt(Game.DB.battle.resonance2 * 100) + "% ATK; three or more gives +" + Mathf.RoundToInt(Game.DB.battle.resonance3 * 100) + "%.", 24, UI.Mute);
+            UI.Size(note, -1, 64);
             var slots = Widgets.Row(content, 290, 20);
             for (int i = 0; i < 5; i++)
             {
@@ -362,8 +467,10 @@ namespace Aetherweave
                 }
                 else
                 {
-                    Widgets.HeroCard(holder, c, () => { Game.Save.team[idx] = ""; Game.Commit(); Rebuild(); });
+                    var ch = c;
+                    var card = Widgets.HeroCard(holder, c, () => { Game.Save.team[idx] = ""; Game.Commit(); Rebuild(); });
                     UI.Fill(holder.GetChild(0).GetComponent<RectTransform>());
+                    LongPress.Add(card, () => OpenDetail(ch));
                 }
             }
             var syn = UI.Panel(content);
@@ -383,8 +490,81 @@ namespace Aetherweave
             {
                 var ch = c;
                 bool inTeam = Game.Save.team.Contains(c.id);
-                Widgets.HeroCard(grid, c, () => Toggle(ch), false, inTeam);
+                var card = Widgets.HeroCard(grid, c, () => Toggle(ch), false, inTeam);
+                LongPress.Add(card, () => OpenDetail(ch));
             }
+        }
+
+        static void OpenDetail(CharacterData c)
+        {
+            HeroDetailScreen.BackTo = ScreenId.Team;
+            GameRoot.I.Navigate(ScreenId.HeroDetail, c);
+        }
+
+        void PresetsTab(RectTransform content)
+        {
+            var note = UI.Text(content, "Ten team presets on two pages. Save your current team into a preset, then switch teams in one tap here or from any menu before a battle.", 24, UI.Mute);
+            UI.Size(note, -1, 64);
+            int page = Mathf.Clamp(Game.Save.presetPage, 0, 1);
+            var pr = Widgets.Row(content, 60, 12);
+            for (int p = 0; p < 2; p++)
+            {
+                int pp = p;
+                UI.Size(UI.Button(pr, "Page " + (p + 1) + "  ·  " + (p * 5 + 1) + "-" + (p * 5 + 5), () => { Game.Save.presetPage = pp; Game.Commit(); Rebuild(); }, p == page ? BtnStyle.Gold : BtnStyle.Dark, 24), 260, 58);
+            }
+            var presets = Game.Presets();
+            for (int i = page * 5; i < page * 5 + 5; i++)
+            {
+                int idx = i;
+                var p = presets[i];
+                var row = UI.Panel(content);
+                UI.Size(row, -1, 176);
+                var nm = UI.Text(row.transform, (i + 1) + ".  " + p.name, 30, UI.Gold, TextAnchor.UpperLeft, true, FontStyle.Bold);
+                UI.Place(nm.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -16), new Vector2(330, 44));
+                int power = 0;
+                foreach (var m in p.members) if (!string.IsNullOrEmpty(m) && Game.Owned(m) != null) power += Game.Power(m);
+                var pw = UI.Text(row.transform, Game.PresetEmpty(i) ? "Empty" : "Power " + power.ToString("N0"), 22, UI.Mute, TextAnchor.UpperLeft);
+                UI.Place(pw.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -64), new Vector2(330, 30));
+                var faces = UI.Node("Faces", row.transform);
+                UI.Place(faces, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(370, 0), new Vector2(660, 150));
+                UI.HLayout(faces, 10);
+                for (int k = 0; k < 5; k++)
+                {
+                    string id = k < p.members.Count ? p.members[k] : "";
+                    var c = string.IsNullOrEmpty(id) ? null : Game.DB.Character(id);
+                    var fr = UI.Image(faces, c != null ? UI.RarityColor(c.rarity) : new Color(1, 1, 1, 0.06f), UI.Rounded, "Face");
+                    UI.Size(fr, 120, 150);
+                    if (c == null) continue;
+                    var pb = Widgets.PortraitBox(fr.transform, c.portrait, Color.white);
+                    UI.Fill(pb.rectTransform, 3, 3, 3, 3);
+                    var ei = UI.ElementIcon(fr.transform, c.element, 26);
+                    UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), new Vector2(26, 26));
+                }
+                var btns = UI.Node("Buttons", row.transform);
+                UI.Place(btns, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(460, 140));
+                var gl = UI.Grid(btns, new Vector2(220, 60), new Vector2(12, 12));
+                gl.constraint = GridLayoutGroup.Constraint.FixedColumnCount; gl.constraintCount = 2;
+                var load = UI.Button(btns, "Use this team", () => { if (Game.LoadPreset(idx)) { GameRoot.I.Toast(p.name + " is now your team"); Tab = 0; Rebuild(); } else GameRoot.I.Toast("This preset is empty"); }, BtnStyle.Gold, 22);
+                load.interactable = !Game.PresetEmpty(i);
+                UI.Button(btns, "Save current team", () =>
+                {
+                    if (Game.PresetEmpty(idx)) { Game.SavePreset(idx); GameRoot.I.Toast("Saved to " + p.name); Rebuild(); }
+                    else GameRoot.I.Confirm("Overwrite " + p.name + "?", "Replace this preset with your current team.", "Overwrite", () => { Game.SavePreset(idx); Rebuild(); });
+                }, BtnStyle.Dark, 22);
+                UI.Button(btns, "Rename", () => Rename(idx), BtnStyle.Dark, 22);
+                UI.Button(btns, "Clear", () => { presets[idx].members = new List<string> { "", "", "", "", "" }; Game.Commit(); Rebuild(); }, BtnStyle.Dark, 22);
+            }
+        }
+
+        void Rename(int i)
+        {
+            var p = Game.Presets()[i];
+            var m = GameRoot.I.Modal(760);
+            GameRoot.ModalTitle(m, "Rename preset " + (i + 1));
+            var f = AccountScreen.TextField(m, p.name, "Team " + (i + 1), 18);
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Save", () => { string n = f.text.Trim(); p.name = n.Length > 0 ? n : "Team " + (i + 1); Game.Commit(); GameRoot.I.CloseModal(); Rebuild(); }), 220, 64);
+            UI.Size(UI.Button(row, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 64);
         }
 
         void Toggle(CharacterData c)

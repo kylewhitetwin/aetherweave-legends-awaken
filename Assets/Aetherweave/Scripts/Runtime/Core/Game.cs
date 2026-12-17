@@ -136,7 +136,88 @@ namespace Aetherweave
             }
         }
 
-        public static int Power(string id) { return Stats(id).Power; }
+        /// <summary>Power includes a share for move levels.</summary>
+        public static int Power(string id)
+        {
+            var h = Owned(id);
+            int moves = h != null ? h.atkLv + h.skillLv + h.ultLv - 3 : 0;
+            return Mathf.RoundToInt(Stats(id).Power * (1f + moves * 0.02f));
+        }
+
+        public static HeroEntry Entry(CharacterData c)
+        {
+            var h = Owned(c.id);
+            return new HeroEntry
+            {
+                character = c, stats = Stats(c.id), costume = h != null ? h.costume : 0,
+                atkLv = h != null ? h.MoveLevel(MoveKind.Attack) : 1, skillLv = h != null ? h.MoveLevel(MoveKind.Skill) : 1, ultLv = h != null ? h.MoveLevel(MoveKind.Ultimate) : 1
+            };
+        }
+
+        // ---------- move levels ----------
+
+        public static bool CanLevelMove(HeroSave h, MoveKind k, out string why)
+        {
+            why = null;
+            var cfg = DB.battle;
+            int lv = h.MoveLevel(k);
+            if (lv >= cfg.moveMaxLevel) { why = "Max level"; return false; }
+            int gold, sc, tm;
+            cfg.MoveCost(lv, out gold, out sc, out tm);
+            if (Save.gold < gold) { why = "Not enough gold"; return false; }
+            if (Save.scrolls < sc) { why = "Need " + sc + " Wildlore Scrolls"; return false; }
+            if (Save.tomes < tm) { why = "Need " + tm + " Elder Tomes"; return false; }
+            return true;
+        }
+
+        public static bool LevelMove(HeroSave h, MoveKind k)
+        {
+            string why;
+            if (h == null || !CanLevelMove(h, k, out why)) return false;
+            int gold, sc, tm;
+            DB.battle.MoveCost(h.MoveLevel(k), out gold, out sc, out tm);
+            Save.gold -= gold; Save.scrolls -= sc; Save.tomes -= tm;
+            h.SetMoveLevel(k, h.MoveLevel(k) + 1);
+            Commit();
+            return true;
+        }
+
+        // ---------- team presets ----------
+
+        public static List<TeamPreset> Presets()
+        {
+            while (Save.presets.Count < 10) Save.presets.Add(new TeamPreset { name = "Team " + (Save.presets.Count + 1) });
+            foreach (var p in Save.presets) while (p.members.Count < 5) p.members.Add("");
+            return Save.presets;
+        }
+
+        public static void SavePreset(int i)
+        {
+            var p = Presets()[i];
+            p.members = new List<string>(Save.team);
+            Commit();
+        }
+
+        public static bool LoadPreset(int i)
+        {
+            var p = Presets()[i];
+            bool any = false;
+            for (int k = 0; k < 5; k++)
+            {
+                string id = k < p.members.Count ? p.members[k] : "";
+                if (!string.IsNullOrEmpty(id) && Owned(id) == null) id = "";
+                Save.team[k] = id;
+                if (id != "") any = true;
+            }
+            Commit();
+            return any;
+        }
+
+        public static bool PresetEmpty(int i)
+        {
+            foreach (var m in Presets()[i].members) if (!string.IsNullOrEmpty(m)) return false;
+            return true;
+        }
 
         public static int TeamPower()
         {

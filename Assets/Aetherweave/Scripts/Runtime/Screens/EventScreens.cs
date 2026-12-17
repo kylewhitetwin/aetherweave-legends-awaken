@@ -19,7 +19,45 @@ namespace Aetherweave
                 shown++;
                 Card(content, e);
             }
+            var towers = new List<TowerData>();
+            foreach (var t in Game.DB.towers) if (t != null && t.active) towers.Add(t);
+            if (towers.Count > 0)
+            {
+                var th = UI.Text(content, "Battle Towers", 38, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                UI.Size(th, -1, 56);
+                var tg = Widgets.GridCols(content, new Vector2(880, 300), towers.Count, 2, 20);
+                foreach (var t in towers) TowerCard(tg, t);
+                shown += towers.Count;
+            }
             if (shown == 0) { var t = UI.Text(content, "No events are running right now. Add one in Aetherweave > Labs > Event Lab.", 28, UI.Mute); UI.Size(t, -1, 60); }
+        }
+
+        static void TowerCard(Transform parent, TowerData t)
+        {
+            var card = UI.Image(parent, new Color32(20, 12, 30, 255), UI.Rounded, "Tower_" + t.id);
+            UI.Outline(card, t.accent, 3);
+            card.gameObject.AddComponent<Mask>();
+            var bg = UI.Image(card.transform, new Color(0.55f, 0.5f, 0.6f, 1f), t.background, "Bg");
+            UI.Fill(bg.rectTransform);
+            var fit = bg.gameObject.AddComponent<AspectRatioFitter>();
+            fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = 16f / 9f;
+            var shade = UI.Image(card.transform, new Color(0.03f, 0.01f, 0.08f, 0.7f), UI.White, "Shade");
+            UI.Fill(shade.rectTransform);
+            int cleared = TowerSys.Cleared(t);
+            var title = UI.Text(card.transform, t.displayName, 44, UI.Gold, TextAnchor.UpperLeft, true, FontStyle.Bold);
+            UI.Shadow(title, 3);
+            UI.Fill(title.rectTransform, 30, 22, 30, 210);
+            var sub = UI.Text(card.transform, t.subtitle + "\n<color=#bdb0c9>" + t.description + "</color>", 22, UI.Ink, TextAnchor.UpperLeft, false, FontStyle.Italic);
+            UI.Fill(sub.rectTransform, 30, 86, 30, 90);
+            var prog = UI.Text(card.transform, "Floor " + cleared + " / " + t.floors.Count, 30, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold);
+            UI.Fill(prog.rectTransform, 30, 200, 300, 26);
+            var holder = UI.Node("Bar", card.transform);
+            UI.Place(holder, new Vector2(0, 0), new Vector2(0, 0), new Vector2(30, 16), new Vector2(500, 10));
+            var bar = Widgets.Bar(holder, t.floors.Count > 0 ? cleared / (float)t.floors.Count : 0, t.accent, 10);
+            UI.Fill(bar.transform.parent.GetComponent<RectTransform>());
+            var go = UI.Button(card.transform, cleared >= t.floors.Count ? "Conquered" : "Climb", () => GameRoot.I.Navigate(ScreenId.Tower, t), BtnStyle.Gold, 26);
+            UI.Place(go.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 20), new Vector2(220, 64));
+            UI.Click(card, () => GameRoot.I.Navigate(ScreenId.Tower, t));
         }
 
         static void Card(Transform parent, EventData e)
@@ -82,6 +120,7 @@ namespace Aetherweave
         Image flashImg;
 
         public EventScreen(EventData e) { this.e = e; tab = StartTab; }
+        public override AudioClip MusicClip { get { return e != null ? e.music : null; } }
 
         public override void Build()
         {
@@ -158,13 +197,14 @@ namespace Aetherweave
             foreach (var m in e.missions) if (m != null) (m.kind == EventMissionKind.Trial ? trials : normal).Add(m);
             var hd = UI.Text(content, "Story missions  ·  battles give " + e.currencyName + "s every time you win", 24, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UI.Size(hd, -1, 34);
-            var grid = Widgets.GridOf(content, new Vector2(262, 196), normal.Count, 1360);
-            for (int i = 0; i < normal.Count; i++) MissionCard(grid, normal[i], i + 1);
+            var grid = Widgets.GridCols(content, new Vector2(262, 200), normal.Count, 5, 10);
+            int battleNo = 0;
+            for (int i = 0; i < normal.Count; i++) { if (normal[i].kind == EventMissionKind.Battle) battleNo++; MissionCard(grid, normal[i], battleNo); }
             if (trials.Count > 0)
             {
                 var th = UI.Text(content, "Trials  ·  hard bosses with one-time summon rewards", 24, new Color32(255, 150, 130, 255), TextAnchor.MiddleLeft, false, FontStyle.Bold);
                 UI.Size(th, -1, 40);
-                var tg = Widgets.GridOf(content, new Vector2(446, 230), trials.Count, 1360);
+                var tg = Widgets.GridCols(content, new Vector2(446, 230), trials.Count, 3, 10);
                 foreach (var m in trials) TrialCard(tg, m);
             }
         }
@@ -244,7 +284,7 @@ namespace Aetherweave
 
         void MissionModal(EventMission m)
         {
-            var md = GameRoot.I.Modal(1100);
+            var md = GameRoot.I.Modal(1300);
             GameRoot.ModalTitle(md, m.displayName);
             if (!string.IsNullOrEmpty(m.description)) GameRoot.ModalText(md, m.description, 24, UI.Mute);
             if (m.kind == EventMissionKind.Story)
@@ -282,6 +322,7 @@ namespace Aetherweave
             if (m.firstClearTickets > 0) rewards += "\n" + (claimed ? "<color=#7ee0a0>Claimed</color> " : "<color=#ffc54a>First clear:</color> ") + m.firstClearTickets + " Summon Tickets";
             if (m.firstClearGems > 0) rewards += "\n" + (claimed ? "<color=#7ee0a0>Claimed</color> " : "<color=#ffc54a>First clear:</color> ") + m.firstClearGems + " Aether Gems";
             GameRoot.ModalText(md, rewards, 24);
+            Widgets.MiniTeam(md, () => { GameRoot.I.CloseModal(); MissionModal(m); });
             int st = Account.Stamina;
             GameRoot.ModalText(md, "Costs <b>" + m.staminaCost + "</b> stamina   ·   you have " + st + " / " + Account.MaxStamina + "   ·   team power " + Game.TeamPower().ToString("N0") + (m.stage != null ? "  (recommended " + m.stage.RecommendedPower.ToString("N0") + ")" : ""), 22, st >= m.staminaCost ? UI.Mute : (Color)new Color32(255, 154, 138, 255));
             if (EventSys.CanSkip(e, m)) SkipRow(md, m);
@@ -403,22 +444,27 @@ namespace Aetherweave
             mask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
             var face = UI.Image(mask.transform, Color.white, e.featuredHero != null ? e.featuredHero.portrait : null, "Face");
             UI.Fill(face.rectTransform, -6, -14, -6, 2);
+            basket.raycastTarget = false; mask.raycastTarget = false; face.raycastTarget = false;
             playerX = 0;
 
             scoreText = UI.Text(play, "", 40, UI.Gold, TextAnchor.UpperLeft, true, FontStyle.Bold);
+            scoreText.raycastTarget = false;
             UI.Shadow(scoreText, 3);
             UI.Place(scoreText.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -16), new Vector2(400, 56));
             timeText = UI.Text(play, "", 30, UI.Ink, TextAnchor.UpperRight, false, FontStyle.Bold);
+            timeText.raycastTarget = false;
             UI.Shadow(timeText, 2);
             UI.Place(timeText.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -20), new Vector2(300, 44));
             var barHolder = UI.Node("Time", play);
             UI.Place(barHolder, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -80), new Vector2(1100, 10));
             timeFill = Widgets.Bar(barHolder, 1, UI.Gold, 10);
+            foreach (var g in barHolder.GetComponentsInChildren<Graphic>(true)) g.raycastTarget = false;
             UI.Fill(timeFill.transform.parent.GetComponent<RectTransform>());
             flashImg = UI.Image(play, new Color(1, 0.2f, 0.2f, 0), UI.White, "Flash");
             UI.Fill(flashImg.rectTransform);
             flashImg.raycastTarget = false;
             readyText = UI.Text(play, "Move with the mouse, or the arrow keys or A and D.\nCatch golden feathers (+1) and rainbow feathers (+3).\nDodge the thorn seeds (−3).", 28, UI.Ink, TextAnchor.MiddleCenter, true);
+            readyText.raycastTarget = false;
             UI.Shadow(readyText, 3);
             UI.Place(readyText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 40), new Vector2(1000, 200));
             UpdateHud();
@@ -551,6 +597,7 @@ namespace Aetherweave
             AudioManager.I.Sfx(d.kind == 1 ? "hurt" : d.kind == 2 ? "heart" : "coin");
             if (d.kind == 1) flash = 1f;
             var pop = UI.Text(play, (pts > 0 ? "+" : "") + pts, 34, d.kind == 1 ? UI.Red : d.kind == 2 ? UI.Pink : UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            pop.raycastTarget = false;
             UI.Shadow(pop, 2);
             var rt = pop.rectTransform;
             rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0);

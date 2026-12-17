@@ -30,7 +30,7 @@
    "name": "Hildergrant",
    "title": "The Gambler",
    "rarity": 5,
-   "element": "fire",
+   "element": "ember",
    "role": "DPS",
    "weapon": "Catalyst · Cards",
    "personality": "Roguish",
@@ -105,7 +105,7 @@
    "name": "Durgan Ironhide",
    "title": "The Berserker",
    "rarity": 5,
-   "element": "fire",
+   "element": "ember",
    "role": "DPS",
    "weapon": "Claymore",
    "personality": "Muscular",
@@ -205,7 +205,7 @@
    "name": "Kael Emberclaw",
    "title": "The Ashen Duelist",
    "rarity": 4,
-   "element": "fire",
+   "element": "ember",
    "role": "DPS",
    "weapon": "Katana",
    "personality": "Cool",
@@ -380,7 +380,7 @@
    "name": "Griff Hollowfang",
    "title": "The Laughing Mercenary",
    "rarity": 4,
-   "element": "fire",
+   "element": "ember",
    "role": "Vanguard",
    "weapon": "Chain Flail",
    "personality": "Edgy",
@@ -455,7 +455,7 @@
    "name": "Bram Hornsby",
    "title": "Arena Brawler",
    "rarity": 3,
-   "element": "fire",
+   "element": "ember",
    "role": "DPS",
    "weapon": "Gauntlets",
    "personality": "Muscular",
@@ -620,7 +620,7 @@
   {
    "id": "cinderbat",
    "name": "Cinder Bat",
-   "element": "fire",
+   "element": "ember",
    "hpMul": 0.7,
    "atkMul": 0.9,
    "defMul": 0.8,
@@ -695,7 +695,7 @@
   {
    "id": "direwolf",
    "name": "Ashmaw Direwolf",
-   "element": "fire",
+   "element": "ember",
    "hpMul": 1.45,
    "atkMul": 1.35,
    "defMul": 1.0,
@@ -757,7 +757,7 @@
   {
    "id": "boss_durgan",
    "name": "Durgan, Threadbound",
-   "element": "fire",
+   "element": "ember",
    "hpMul": 6.0,
    "atkMul": 1.45,
    "defMul": 1.15,
@@ -5960,7 +5960,16 @@
    "currencyIcon": "sunfeather",
    "missions": [
     {
-     "id": "m01",
+     "id": "s1",
+     "name": "Festival Eve",
+     "kind": "Story",
+     "desc": "The night before the Dawnfeather Festival.",
+     "scene": "ev_dawn_prologue",
+     "stamina": 0,
+     "currency": 0
+    },
+    {
+     "id": "b01",
      "name": "Festival Eve",
      "kind": "Battle",
      "desc": "Mosslings have wandered in after the lantern light.",
@@ -5983,10 +5992,10 @@
      "stamina": 10,
      "currency": 30,
      "bg": "festival",
-     "intro": "ev_dawn_prologue"
+     "intro": ""
     },
     {
-     "id": "m02",
+     "id": "b02",
      "name": "Lantern Path",
      "kind": "Battle",
      "desc": "Cinder Bats are snatching festival lanterns.",
@@ -6012,7 +6021,7 @@
      "intro": ""
     },
     {
-     "id": "m03",
+     "id": "b03",
      "name": "Honey Market",
      "kind": "Battle",
      "desc": "Something big is rooting through the honey stalls.",
@@ -6037,7 +6046,7 @@
      "intro": ""
     },
     {
-     "id": "m04",
+     "id": "b04",
      "name": "Drum Circle",
      "kind": "Battle",
      "desc": "Keep the drummers safe until the music ends.",
@@ -6063,16 +6072,16 @@
      "intro": ""
     },
     {
-     "id": "m05",
+     "id": "s2",
      "name": "The Stolen Plume",
      "kind": "Story",
-     "desc": "A story mission.",
+     "desc": "A thief with Tezca's face.",
      "scene": "ev_dawn_story1",
      "stamina": 0,
      "currency": 0
     },
     {
-     "id": "m06",
+     "id": "b05",
      "name": "Shrine Roof",
      "kind": "Battle",
      "desc": "Chase the shadow across the shrine rooftops.",
@@ -6098,7 +6107,7 @@
      "intro": ""
     },
     {
-     "id": "m07",
+     "id": "b06",
      "name": "Canopy Road",
      "kind": "Battle",
      "desc": "The road up the canopy is crawling with moths.",
@@ -6124,7 +6133,7 @@
      "intro": ""
     },
     {
-     "id": "m08",
+     "id": "b07",
      "name": "Vine Bridge",
      "kind": "Battle",
      "desc": "A golem blocks the vine bridge.",
@@ -6150,7 +6159,7 @@
      "intro": ""
     },
     {
-     "id": "m09",
+     "id": "b08",
      "name": "Hollow Tree",
      "kind": "Battle",
      "desc": "Direwolves have made a den in the hollow tree.",
@@ -6176,16 +6185,16 @@
      "intro": ""
     },
     {
-     "id": "m10",
+     "id": "s3",
      "name": "Tezca's Doubt",
      "kind": "Story",
-     "desc": "A story mission.",
+     "desc": "Halfway up the canopy road.",
      "scene": "ev_dawn_story2",
      "stamina": 0,
      "currency": 0
     },
     {
-     "id": "m11",
+     "id": "b09",
      "name": "Jade Steps",
      "kind": "Battle",
      "desc": "The first temple steps. The guardians are awake.",
@@ -6217,7 +6226,7 @@
      "intro": ""
     },
     {
-     "id": "m12",
+     "id": "b10",
      "name": "Feather Rain",
      "kind": "Battle",
      "desc": "Storm clouds gather over the temple.",
@@ -6242,7 +6251,7 @@
      "intro": ""
     },
     {
-     "id": "m13",
+     "id": "b11",
      "name": "Thread Wind",
      "kind": "Battle",
      "desc": "Loose threads whip through the air.",
@@ -6268,7 +6277,7 @@
      "intro": ""
     },
     {
-     "id": "m14",
+     "id": "b12",
      "name": "Gate of Three",
      "kind": "Battle",
      "desc": "The last fight before the Trials.",
@@ -6295,15 +6304,6 @@
      "intro": ""
     },
     {
-     "id": "m15",
-     "name": "Herald of Dawn",
-     "kind": "Story",
-     "desc": "A story mission.",
-     "scene": "ev_dawn_story3",
-     "stamina": 0,
-     "currency": 0
-    },
-    {
      "id": "t1",
      "name": "Trial of Stone",
      "kind": "Trial",
@@ -6327,7 +6327,8 @@
      "stamina": 20,
      "currency": 100,
      "tickets": 3,
-     "bg": "festival"
+     "bg": "festival",
+     "intro": "ev_dawn_story3"
     },
     {
      "id": "t2",
@@ -6536,7 +6537,8 @@
       "amount": 3
      }
     ]
-   }
+   },
+   "music": "music_dawnfeather"
   }
  ],
  "redeemCodes": [
@@ -6554,6 +6556,1847 @@
    "code": "HONEYCAKE",
    "kind": "BondTreat",
    "amount": 3
+  }
+ ],
+ "towers": [
+  {
+   "id": "starlit",
+   "name": "Starlit Ascent",
+   "subtitle": "A tower for rising stars",
+   "desc": "Only 3-star and 4-star heroes may climb. The upper floors demand heroes trained to their limits.",
+   "background": "night",
+   "music": "music_starlit",
+   "accent": [
+    0.7,
+    0.55,
+    1.0
+   ],
+   "rule": "MaxRarity",
+   "maxRarity": 4,
+   "floors": [
+    {
+     "level": 8,
+     "waves": [
+      {
+       "enemies": [
+        "cinderbat",
+        "cinderbat"
+       ]
+      },
+      {
+       "enemies": [
+        "cinderbat",
+        "mossling"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 2250
+      }
+     ]
+    },
+    {
+     "level": 10,
+     "waves": [
+      {
+       "enemies": [
+        "mossling",
+        "cinderbat"
+       ]
+      },
+      {
+       "enemies": [
+        "mossling",
+        "mossling"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 2500
+      }
+     ]
+    },
+    {
+     "level": 11,
+     "waves": [
+      {
+       "enemies": [
+        "cinderbat",
+        "cinderbat"
+       ]
+      },
+      {
+       "enemies": [
+        "mossling",
+        "mossling"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 2750
+      }
+     ]
+    },
+    {
+     "level": 13,
+     "waves": [
+      {
+       "enemies": [
+        "reefjaw",
+        "reefjaw"
+       ]
+      },
+      {
+       "enemies": [
+        "reefjaw",
+        "mossling",
+        "reefjaw"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 3000
+      }
+     ]
+    },
+    {
+     "level": 15,
+     "waves": [
+      {
+       "enemies": [
+        "cinderbat",
+        "cinderbat"
+       ]
+      },
+      {
+       "enemies": [
+        "reefjaw",
+        "boss_elden",
+        "reefjaw"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 3250
+      },
+      {
+       "kind": "ElderTome",
+       "amount": 2
+      },
+      {
+       "kind": "Gems",
+       "amount": 100
+      }
+     ]
+    },
+    {
+     "level": 17,
+     "waves": [
+      {
+       "enemies": [
+        "cinderbat",
+        "mossling"
+       ]
+      },
+      {
+       "enemies": [
+        "mossling",
+        "mossling"
+       ]
+      },
+      {
+       "enemies": [
+        "mossling",
+        "cinderbat",
+        "cinderbat"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 3500
+      }
+     ]
+    },
+    {
+     "level": 19,
+     "waves": [
+      {
+       "enemies": [
+        "mossling",
+        "thornboar"
+       ]
+      },
+      {
+       "enemies": [
+        "reefjaw",
+        "thornboar"
+       ]
+      },
+      {
+       "enemies": [
+        "cinderbat",
+        "cinderbat",
+        "reefjaw"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 3750
+      }
+     ]
+    },
+    {
+     "level": 20,
+     "waves": [
+      {
+       "enemies": [
+        "thornboar",
+        "mossling"
+       ]
+      },
+      {
+       "enemies": [
+        "mossling",
+        "thornboar"
+       ]
+      },
+      {
+       "enemies": [
+        "reefjaw",
+        "thornboar",
+        "mossling"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 4
+      },
+      {
+       "kind": "Gold",
+       "amount": 4000
+      }
+     ]
+    },
+    {
+     "level": 22,
+     "waves": [
+      {
+       "enemies": [
+        "thornboar",
+        "thornboar",
+        "reefjaw"
+       ]
+      },
+      {
+       "enemies": [
+        "thornboar",
+        "cinderbat",
+        "cinderbat"
+       ]
+      },
+      {
+       "enemies": [
+        "cinderbat",
+        "gloommoth",
+        "cinderbat"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 4
+      },
+      {
+       "kind": "Gold",
+       "amount": 4250
+      }
+     ]
+    },
+    {
+     "level": 24,
+     "waves": [
+      {
+       "enemies": [
+        "thornboar",
+        "gloommoth",
+        "cinderbat"
+       ]
+      },
+      {
+       "enemies": [
+        "cinderbat",
+        "cinderbat",
+        "reefjaw"
+       ]
+      },
+      {
+       "enemies": [
+        "reefjaw",
+        "boss_caelum",
+        "gloommoth"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 4
+      },
+      {
+       "kind": "Gold",
+       "amount": 4500
+      },
+      {
+       "kind": "ElderTome",
+       "amount": 3
+      },
+      {
+       "kind": "Gems",
+       "amount": 100
+      }
+     ]
+    },
+    {
+     "level": 26,
+     "waves": [
+      {
+       "enemies": [
+        "gloommoth",
+        "gloommoth",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "cinderbat",
+        "reefjaw",
+        "thornboar"
+       ]
+      },
+      {
+       "enemies": [
+        "thornboar",
+        "cinderbat",
+        "thornboar"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 4
+      },
+      {
+       "kind": "Gold",
+       "amount": 4750
+      }
+     ]
+    },
+    {
+     "level": 28,
+     "waves": [
+      {
+       "enemies": [
+        "gloommoth",
+        "reefjaw",
+        "sungolem"
+       ]
+      },
+      {
+       "enemies": [
+        "reefjaw",
+        "thornboar",
+        "thornboar"
+       ]
+      },
+      {
+       "enemies": [
+        "reefjaw",
+        "reefjaw",
+        "reefjaw"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 5
+      },
+      {
+       "kind": "Gold",
+       "amount": 5000
+      }
+     ]
+    },
+    {
+     "level": 29,
+     "waves": [
+      {
+       "enemies": [
+        "sungolem",
+        "sungolem",
+        "thornboar"
+       ]
+      },
+      {
+       "enemies": [
+        "thornboar",
+        "sungolem",
+        "thornboar"
+       ]
+      },
+      {
+       "enemies": [
+        "thornboar",
+        "sungolem",
+        "sungolem"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 5
+      },
+      {
+       "kind": "Gold",
+       "amount": 5250
+      }
+     ]
+    },
+    {
+     "level": 31,
+     "waves": [
+      {
+       "enemies": [
+        "reefjaw",
+        "sungolem",
+        "sungolem"
+       ]
+      },
+      {
+       "enemies": [
+        "thornboar",
+        "reefjaw",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "gloommoth",
+        "reefjaw",
+        "thornboar"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 5
+      },
+      {
+       "kind": "Gold",
+       "amount": 5500
+      }
+     ]
+    },
+    {
+     "level": 33,
+     "waves": [
+      {
+       "enemies": [
+        "gloommoth",
+        "direwolf",
+        "thornboar"
+       ]
+      },
+      {
+       "enemies": [
+        "thornboar",
+        "gloommoth",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "direwolf",
+        "ev_golem",
+        "thornboar"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 5
+      },
+      {
+       "kind": "Gold",
+       "amount": 5750
+      },
+      {
+       "kind": "ElderTome",
+       "amount": 4
+      },
+      {
+       "kind": "Gems",
+       "amount": 100
+      }
+     ]
+    },
+    {
+     "level": 35,
+     "waves": [
+      {
+       "enemies": [
+        "sungolem",
+        "sungolem",
+        "direwolf"
+       ]
+      },
+      {
+       "enemies": [
+        "thornboar",
+        "thornboar",
+        "thornboar"
+       ]
+      },
+      {
+       "enemies": [
+        "gloommoth",
+        "gloommoth",
+        "thornboar"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 6
+      },
+      {
+       "kind": "Gold",
+       "amount": 6000
+      }
+     ]
+    },
+    {
+     "level": 37,
+     "waves": [
+      {
+       "enemies": [
+        "sungolem",
+        "sungolem",
+        "direwolf"
+       ]
+      },
+      {
+       "enemies": [
+        "gloommoth",
+        "direwolf",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "direwolf",
+        "gloommoth",
+        "gloommoth"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 6
+      },
+      {
+       "kind": "Gold",
+       "amount": 6250
+      }
+     ]
+    },
+    {
+     "level": 38,
+     "waves": [
+      {
+       "enemies": [
+        "direwolf",
+        "sungolem",
+        "sungolem"
+       ]
+      },
+      {
+       "enemies": [
+        "sungolem",
+        "sungolem",
+        "sungolem"
+       ]
+      },
+      {
+       "enemies": [
+        "stormdrake",
+        "stormdrake",
+        "gloommoth"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 6
+      },
+      {
+       "kind": "Gold",
+       "amount": 6500
+      }
+     ]
+    },
+    {
+     "level": 40,
+     "waves": [
+      {
+       "enemies": [
+        "stormdrake",
+        "gloommoth",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "gloommoth",
+        "gloommoth",
+        "direwolf"
+       ]
+      },
+      {
+       "enemies": [
+        "sungolem",
+        "stormdrake",
+        "direwolf"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 6
+      },
+      {
+       "kind": "Gold",
+       "amount": 6750
+      }
+     ]
+    },
+    {
+     "level": 42,
+     "waves": [
+      {
+       "enemies": [
+        "stormdrake",
+        "stormdrake",
+        "direwolf"
+       ]
+      },
+      {
+       "enemies": [
+        "sungolem",
+        "gloommoth",
+        "sungolem"
+       ]
+      },
+      {
+       "enemies": [
+        "sungolem",
+        "ev_quetzal",
+        "gloommoth"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 7
+      },
+      {
+       "kind": "Gold",
+       "amount": 7000
+      },
+      {
+       "kind": "ElderTome",
+       "amount": 5
+      },
+      {
+       "kind": "Gems",
+       "amount": 100
+      }
+     ]
+    },
+    {
+     "level": 44,
+     "waves": [
+      {
+       "enemies": [
+        "direwolf",
+        "sungolem",
+        "sungolem"
+       ]
+      },
+      {
+       "enemies": [
+        "gloommoth",
+        "gloommoth",
+        "direwolf"
+       ]
+      },
+      {
+       "enemies": [
+        "stormdrake",
+        "stormdrake",
+        "sungolem"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 7
+      },
+      {
+       "kind": "Gold",
+       "amount": 7250
+      }
+     ]
+    },
+    {
+     "level": 46,
+     "waves": [
+      {
+       "enemies": [
+        "gloommoth",
+        "gloommoth",
+        "sungolem"
+       ]
+      },
+      {
+       "enemies": [
+        "direwolf",
+        "direwolf",
+        "sungolem"
+       ]
+      },
+      {
+       "enemies": [
+        "gloommoth",
+        "direwolf",
+        "sungolem"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 7
+      },
+      {
+       "kind": "Gold",
+       "amount": 7500
+      }
+     ]
+    },
+    {
+     "level": 47,
+     "waves": [
+      {
+       "enemies": [
+        "stormdrake",
+        "direwolf",
+        "sungolem"
+       ]
+      },
+      {
+       "enemies": [
+        "gloommoth",
+        "gloommoth",
+        "stormdrake"
+       ]
+      },
+      {
+       "enemies": [
+        "direwolf",
+        "direwolf",
+        "gloommoth"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 7
+      },
+      {
+       "kind": "Gold",
+       "amount": 7750
+      }
+     ]
+    },
+    {
+     "level": 49,
+     "waves": [
+      {
+       "enemies": [
+        "gloommoth",
+        "gloommoth",
+        "stormdrake"
+       ]
+      },
+      {
+       "enemies": [
+        "gloommoth",
+        "direwolf",
+        "direwolf"
+       ]
+      },
+      {
+       "enemies": [
+        "sungolem",
+        "gloommoth",
+        "gloommoth"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 8
+      },
+      {
+       "kind": "Gold",
+       "amount": 8000
+      }
+     ]
+    },
+    {
+     "level": 51,
+     "waves": [
+      {
+       "enemies": [
+        "stormdrake",
+        "direwolf",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "sungolem",
+        "direwolf",
+        "direwolf"
+       ]
+      },
+      {
+       "enemies": [
+        "gloommoth",
+        "ev_shadowtezca",
+        "gloommoth"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 8
+      },
+      {
+       "kind": "Gold",
+       "amount": 8250
+      },
+      {
+       "kind": "ElderTome",
+       "amount": 6
+      },
+      {
+       "kind": "Gems",
+       "amount": 100
+      },
+      {
+       "kind": "SummonTicket",
+       "amount": 3
+      },
+      {
+       "kind": "ElderTome",
+       "amount": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prism",
+   "name": "Prism Spire",
+   "subtitle": "One element per floor",
+   "desc": "Each floor allows heroes of a single element, and it changes every floor. Build a team for every element.",
+   "background": "sky",
+   "music": "music_prism",
+   "accent": [
+    0.45,
+    0.85,
+    1.0
+   ],
+   "rule": "SingleElement",
+   "maxRarity": 5,
+   "floors": [
+    {
+     "level": 10,
+     "waves": [
+      {
+       "enemies": [
+        "cinderbat",
+        "mossling"
+       ]
+      },
+      {
+       "enemies": [
+        "mossling",
+        "cinderbat"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 2250
+      }
+     ],
+     "element": "ember"
+    },
+    {
+     "level": 11,
+     "waves": [
+      {
+       "enemies": [
+        "mossling",
+        "mossling"
+       ]
+      },
+      {
+       "enemies": [
+        "mossling",
+        "mossling"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 2500
+      }
+     ],
+     "element": "verdant"
+    },
+    {
+     "level": 13,
+     "waves": [
+      {
+       "enemies": [
+        "cinderbat",
+        "reefjaw"
+       ]
+      },
+      {
+       "enemies": [
+        "reefjaw",
+        "cinderbat"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 2
+      },
+      {
+       "kind": "Gold",
+       "amount": 2750
+      }
+     ],
+     "element": "tide"
+    },
+    {
+     "level": 14,
+     "waves": [
+      {
+       "enemies": [
+        "mossling",
+        "reefjaw"
+       ]
+      },
+      {
+       "enemies": [
+        "cinderbat",
+        "mossling",
+        "mossling"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 3000
+      }
+     ],
+     "element": "solar"
+    },
+    {
+     "level": 16,
+     "waves": [
+      {
+       "enemies": [
+        "mossling",
+        "reefjaw"
+       ]
+      },
+      {
+       "enemies": [
+        "cinderbat",
+        "boss_durgan",
+        "mossling"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 3250
+      },
+      {
+       "kind": "ElderTome",
+       "amount": 2
+      },
+      {
+       "kind": "Gems",
+       "amount": 100
+      }
+     ],
+     "element": "arcane"
+    },
+    {
+     "level": 17,
+     "waves": [
+      {
+       "enemies": [
+        "thornboar",
+        "reefjaw"
+       ]
+      },
+      {
+       "enemies": [
+        "reefjaw",
+        "mossling"
+       ]
+      },
+      {
+       "enemies": [
+        "reefjaw",
+        "reefjaw",
+        "mossling"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 3500
+      }
+     ],
+     "element": "verdant"
+    },
+    {
+     "level": 19,
+     "waves": [
+      {
+       "enemies": [
+        "cinderbat",
+        "reefjaw"
+       ]
+      },
+      {
+       "enemies": [
+        "reefjaw",
+        "reefjaw"
+       ]
+      },
+      {
+       "enemies": [
+        "reefjaw",
+        "cinderbat",
+        "reefjaw"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 3
+      },
+      {
+       "kind": "Gold",
+       "amount": 3750
+      }
+     ],
+     "element": "tide"
+    },
+    {
+     "level": 20,
+     "waves": [
+      {
+       "enemies": [
+        "cinderbat",
+        "thornboar"
+       ]
+      },
+      {
+       "enemies": [
+        "thornboar",
+        "cinderbat"
+       ]
+      },
+      {
+       "enemies": [
+        "cinderbat",
+        "cinderbat",
+        "reefjaw"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 4
+      },
+      {
+       "kind": "Gold",
+       "amount": 4000
+      }
+     ],
+     "element": "solar"
+    },
+    {
+     "level": 22,
+     "waves": [
+      {
+       "enemies": [
+        "reefjaw",
+        "cinderbat",
+        "cinderbat"
+       ]
+      },
+      {
+       "enemies": [
+        "cinderbat",
+        "gloommoth",
+        "cinderbat"
+       ]
+      },
+      {
+       "enemies": [
+        "thornboar",
+        "thornboar",
+        "thornboar"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 4
+      },
+      {
+       "kind": "Gold",
+       "amount": 4250
+      }
+     ],
+     "element": "arcane"
+    },
+    {
+     "level": 24,
+     "waves": [
+      {
+       "enemies": [
+        "thornboar",
+        "thornboar",
+        "thornboar"
+       ]
+      },
+      {
+       "enemies": [
+        "thornboar",
+        "gloommoth",
+        "cinderbat"
+       ]
+      },
+      {
+       "enemies": [
+        "thornboar",
+        "ev_golem",
+        "thornboar"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 4
+      },
+      {
+       "kind": "Gold",
+       "amount": 4500
+      },
+      {
+       "kind": "ElderTome",
+       "amount": 3
+      },
+      {
+       "kind": "Gems",
+       "amount": 100
+      }
+     ],
+     "element": "ember"
+    },
+    {
+     "level": 25,
+     "waves": [
+      {
+       "enemies": [
+        "gloommoth",
+        "cinderbat",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "reefjaw",
+        "cinderbat",
+        "reefjaw"
+       ]
+      },
+      {
+       "enemies": [
+        "gloommoth",
+        "cinderbat",
+        "gloommoth"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 4
+      },
+      {
+       "kind": "Gold",
+       "amount": 4750
+      }
+     ],
+     "element": "tide"
+    },
+    {
+     "level": 27,
+     "waves": [
+      {
+       "enemies": [
+        "sungolem",
+        "reefjaw",
+        "thornboar"
+       ]
+      },
+      {
+       "enemies": [
+        "reefjaw",
+        "thornboar",
+        "reefjaw"
+       ]
+      },
+      {
+       "enemies": [
+        "reefjaw",
+        "sungolem",
+        "thornboar"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 5
+      },
+      {
+       "kind": "Gold",
+       "amount": 5000
+      }
+     ],
+     "element": "solar"
+    },
+    {
+     "level": 28,
+     "waves": [
+      {
+       "enemies": [
+        "thornboar",
+        "reefjaw",
+        "reefjaw"
+       ]
+      },
+      {
+       "enemies": [
+        "reefjaw",
+        "gloommoth",
+        "reefjaw"
+       ]
+      },
+      {
+       "enemies": [
+        "reefjaw",
+        "gloommoth",
+        "reefjaw"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 5
+      },
+      {
+       "kind": "Gold",
+       "amount": 5250
+      }
+     ],
+     "element": "arcane"
+    },
+    {
+     "level": 30,
+     "waves": [
+      {
+       "enemies": [
+        "sungolem",
+        "thornboar",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "thornboar",
+        "sungolem",
+        "sungolem"
+       ]
+      },
+      {
+       "enemies": [
+        "thornboar",
+        "thornboar",
+        "thornboar"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 5
+      },
+      {
+       "kind": "Gold",
+       "amount": 5500
+      }
+     ],
+     "element": "ember"
+    },
+    {
+     "level": 31,
+     "waves": [
+      {
+       "enemies": [
+        "gloommoth",
+        "gloommoth",
+        "sungolem"
+       ]
+      },
+      {
+       "enemies": [
+        "thornboar",
+        "gloommoth",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "thornboar",
+        "boss_vesper",
+        "thornboar"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 5
+      },
+      {
+       "kind": "Gold",
+       "amount": 5750
+      },
+      {
+       "kind": "ElderTome",
+       "amount": 4
+      },
+      {
+       "kind": "Gems",
+       "amount": 100
+      }
+     ],
+     "element": "verdant"
+    },
+    {
+     "level": 33,
+     "waves": [
+      {
+       "enemies": [
+        "direwolf",
+        "direwolf",
+        "direwolf"
+       ]
+      },
+      {
+       "enemies": [
+        "thornboar",
+        "direwolf",
+        "direwolf"
+       ]
+      },
+      {
+       "enemies": [
+        "direwolf",
+        "thornboar",
+        "sungolem"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 6
+      },
+      {
+       "kind": "Gold",
+       "amount": 6000
+      }
+     ],
+     "element": "solar"
+    },
+    {
+     "level": 34,
+     "waves": [
+      {
+       "enemies": [
+        "thornboar",
+        "gloommoth",
+        "thornboar"
+       ]
+      },
+      {
+       "enemies": [
+        "thornboar",
+        "gloommoth",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "direwolf",
+        "gloommoth",
+        "thornboar"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 6
+      },
+      {
+       "kind": "Gold",
+       "amount": 6250
+      }
+     ],
+     "element": "arcane"
+    },
+    {
+     "level": 36,
+     "waves": [
+      {
+       "enemies": [
+        "direwolf",
+        "direwolf",
+        "sungolem"
+       ]
+      },
+      {
+       "enemies": [
+        "gloommoth",
+        "direwolf",
+        "direwolf"
+       ]
+      },
+      {
+       "enemies": [
+        "direwolf",
+        "gloommoth",
+        "direwolf"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 6
+      },
+      {
+       "kind": "Gold",
+       "amount": 6500
+      }
+     ],
+     "element": "ember"
+    },
+    {
+     "level": 37,
+     "waves": [
+      {
+       "enemies": [
+        "sungolem",
+        "sungolem"
+       ]
+      },
+      {
+       "enemies": [
+        "sungolem",
+        "stormdrake",
+        "stormdrake"
+       ]
+      },
+      {
+       "enemies": [
+        "stormdrake",
+        "gloommoth",
+        "sungolem"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 6
+      },
+      {
+       "kind": "Gold",
+       "amount": 6750
+      }
+     ],
+     "element": "verdant"
+    },
+    {
+     "level": 39,
+     "waves": [
+      {
+       "enemies": [
+        "direwolf",
+        "direwolf",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "sungolem",
+        "stormdrake",
+        "direwolf"
+       ]
+      },
+      {
+       "enemies": [
+        "gloommoth",
+        "ev_quetzal",
+        "direwolf"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 7
+      },
+      {
+       "kind": "Gold",
+       "amount": 7000
+      },
+      {
+       "kind": "ElderTome",
+       "amount": 5
+      },
+      {
+       "kind": "Gems",
+       "amount": 100
+      }
+     ],
+     "element": "tide"
+    },
+    {
+     "level": 41,
+     "waves": [
+      {
+       "enemies": [
+        "direwolf",
+        "stormdrake"
+       ]
+      },
+      {
+       "enemies": [
+        "stormdrake",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "stormdrake",
+        "direwolf"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 7
+      },
+      {
+       "kind": "Gold",
+       "amount": 7250
+      }
+     ],
+     "element": "arcane"
+    },
+    {
+     "level": 42,
+     "waves": [
+      {
+       "enemies": [
+        "direwolf",
+        "sungolem"
+       ]
+      },
+      {
+       "enemies": [
+        "sungolem",
+        "sungolem"
+       ]
+      },
+      {
+       "enemies": [
+        "gloommoth",
+        "direwolf"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 7
+      },
+      {
+       "kind": "Gold",
+       "amount": 7500
+      }
+     ],
+     "element": "ember"
+    },
+    {
+     "level": 44,
+     "waves": [
+      {
+       "enemies": [
+        "gloommoth",
+        "stormdrake"
+       ]
+      },
+      {
+       "enemies": [
+        "gloommoth",
+        "stormdrake"
+       ]
+      },
+      {
+       "enemies": [
+        "stormdrake",
+        "sungolem",
+        "gloommoth"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 7
+      },
+      {
+       "kind": "Gold",
+       "amount": 7750
+      }
+     ],
+     "element": "verdant"
+    },
+    {
+     "level": 45,
+     "waves": [
+      {
+       "enemies": [
+        "direwolf",
+        "sungolem",
+        "direwolf"
+       ]
+      },
+      {
+       "enemies": [
+        "stormdrake",
+        "stormdrake",
+        "stormdrake"
+       ]
+      },
+      {
+       "enemies": [
+        "gloommoth",
+        "stormdrake",
+        "stormdrake"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 8
+      },
+      {
+       "kind": "Gold",
+       "amount": 8000
+      }
+     ],
+     "element": "tide"
+    },
+    {
+     "level": 45,
+     "waves": [
+      {
+       "enemies": [
+        "stormdrake",
+        "sungolem"
+       ]
+      },
+      {
+       "enemies": [
+        "gloommoth",
+        "ev_shadowtezca"
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "SkillScroll",
+       "amount": 8
+      },
+      {
+       "kind": "Gold",
+       "amount": 8250
+      },
+      {
+       "kind": "ElderTome",
+       "amount": 6
+      },
+      {
+       "kind": "Gems",
+       "amount": 100
+      },
+      {
+       "kind": "SummonTicket",
+       "amount": 3
+      },
+      {
+       "kind": "ElderTome",
+       "amount": 4
+      }
+     ],
+     "element": "verdant"
+    }
+   ]
   }
  ]
 }

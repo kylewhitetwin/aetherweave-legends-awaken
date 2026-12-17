@@ -45,54 +45,278 @@ namespace Aetherweave
 
         void Profile(RectTransform content)
         {
-            var s = Game.Save;
-            var card = UI.Panel(content);
-            UI.Size(card, -1, 360);
-            var comp = Game.Companion();
-            var ring = UI.Image(card.transform, UI.Gold, UI.Circle, "Ring");
-            UI.Place(ring.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(40, 0), new Vector2(260, 260));
-            var mask = UI.Image(ring.transform, Color.white, UI.Circle, "Mask");
-            UI.Fill(mask.rectTransform, 8, 8, 8, 8);
-            mask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
-            if (comp != null) { var av = UI.Image(mask.transform, Color.white, comp.portrait, "Avatar"); UI.Fill(av.rectTransform, -10, -24, -10, 4); }
-            var col = UI.Node("Info", card.transform);
-            UI.Place(col, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(340, 0), new Vector2(1100, 310));
-            UI.VLayout(col, 8);
-            var nameRow = Widgets.Row(col, 70, 16);
-            var nm = UI.Text(nameRow, s.playerName, 52, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(nm, 560, 70);
-            UI.Size(UI.Button(nameRow, "Rename", Rename, BtnStyle.Dark, 22), 150, 54);
-            var tl = UI.Text(col, "<i>" + s.title + "</i>", 30, UI.GoldLight, TextAnchor.MiddleLeft, true);
-            UI.Size(tl, -1, 40);
+            var row = Widgets.Row(content, 920, 20);
+            row.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.UpperLeft;
+            var left = UI.Node("Card", row);
+            UI.Size(left, 960, 920);
+            UI.VLayout(left, 14);
+            BuildCard(left);
+            var quick = Widgets.Row(left, 62, 12);
+            UI.Size(UI.Button(quick, "Rename", Rename, BtnStyle.Dark, 22), 170, 58);
+            UI.Size(UI.Button(quick, "Copy player ID", () => { GUIUtility.systemCopyBuffer = Account.PlayerId; GameRoot.I.Toast("Player ID " + Account.PlayerId + " copied"); }, BtnStyle.Dark, 22), 230, 58);
+            UI.Size(UI.Button(quick, "Home companion", () => GameRoot.I.Navigate(ScreenId.Interact), BtnStyle.Dark, 22), 230, 58);
             int lvl, into, need;
             Account.Progress(out lvl, out into, out need);
-            var lv = UI.Text(col, "Account level <b>" + lvl + "</b>    <color=#bdb0c9>" + into + " / " + need + " EXP to the next level</color>", 26, UI.Ink);
-            UI.Size(lv, -1, 38);
-            var barHolder = UI.Node("Xp", col); UI.Size(barHolder, -1, 14);
-            var fill = Widgets.Bar(barHolder, lvl >= Game.DB.maxAccountLevel ? 1 : into / (float)need, UI.Gold, 14);
+            var lv = UI.Text(left, "Account level <b>" + lvl + "</b>   <color=#bdb0c9>" + into + " / " + need + " EXP · stamina " + Account.Stamina + " / " + Account.MaxStamina + " · " + Account.NextText + "</color>", 22, UI.Ink);
+            UI.Size(lv, -1, 34);
+            var barHolder = UI.Node("Xp", left); UI.Size(barHolder, -1, 12);
+            var fill = Widgets.Bar(barHolder, lvl >= Game.DB.maxAccountLevel ? 1 : into / (float)need, UI.Gold, 12);
             UI.Fill(fill.transform.parent.GetComponent<RectTransform>());
-            var st = UI.Text(col, "Stamina <b>" + Account.Stamina + " / " + Account.MaxStamina + "</b>   ·   " + Account.NextText + "\nPlayer ID " + Account.PlayerId + "   ·   Playing since " + s.created, 22, UI.Mute);
-            UI.Size(st, -1, 66);
-            var how = UI.Text(col, "Account EXP comes from spending stamina and winning campaign battles. Each level raises max stamina by " + Game.DB.staminaPerLevel + " and fills it.", 20, UI.Mute);
+            var how = UI.Text(left, "Account EXP comes from spending stamina and winning campaign battles. Each level raises max stamina by " + Game.DB.staminaPerLevel + " and fills it.", 19, UI.Mute);
             UI.Size(how, -1, 50);
+
+            var right = UI.Panel(row);
+            UI.Size(right, 520, 920);
+            UI.VLayout(right, 6, 18);
+            Customize(right.transform);
 
             var th = UI.Text(content, "Titles", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(th, -1, 50);
-            var grid = Widgets.GridOf(content, new Vector2(500, 110), Account.Titles().Count, 1500);
-            foreach (var t in Account.Titles())
+            var titles = Account.Titles();
+            var grid = Widgets.GridCols(content, new Vector2(486, 104), titles.Count, 3, 14);
+            foreach (var t in titles)
             {
                 var ti = t;
-                bool on = s.title == t.name;
+                bool on = Game.Save.title == t.name;
                 var tc = UI.Panel(grid, on ? new Color32(70, 48, 20, 240) : t.unlocked ? new Color32(30, 18, 44, 240) : new Color32(14, 9, 20, 200));
                 if (on) UI.Outline(tc, UI.Gold, 3);
-                var tn = UI.Text(tc.transform, t.name + (on ? "   <size=18><color=#7ee0a0>Equipped</color></size>" : ""), 28, t.unlocked ? UI.Gold : UI.Mute, TextAnchor.UpperLeft, true, FontStyle.Bold);
-                UI.Fill(tn.rectTransform, 18, 12, 18, 50);
-                var tw = UI.Text(tc.transform, t.unlocked ? t.how : "Locked: " + t.how, 20, UI.Mute, TextAnchor.LowerLeft);
-                UI.Fill(tw.rectTransform, 18, 56, 18, 12);
+                var tn = UI.Text(tc.transform, t.name + (on ? "   <size=18><color=#7ee0a0>Equipped</color></size>" : ""), 27, t.unlocked ? UI.Gold : UI.Mute, TextAnchor.UpperLeft, true, FontStyle.Bold);
+                UI.Fill(tn.rectTransform, 18, 12, 18, 48);
+                var tw = UI.Text(tc.transform, t.unlocked ? t.how : "Locked: " + t.how, 19, UI.Mute, TextAnchor.LowerLeft);
+                UI.Fill(tw.rectTransform, 18, 54, 18, 10);
                 if (t.unlocked && !on) UI.Click(tc, () => { Game.Save.title = ti.name; Game.Commit(); Rebuild(); });
             }
-            var cr = Widgets.Row(content, 64, 14);
-            UI.Size(UI.Button(cr, "Change home companion", () => GameRoot.I.Navigate(ScreenId.Interact), BtnStyle.Dark, 22), 360, 60);
+        }
+
+        /// <summary>The player card as others would see it.</summary>
+        void BuildCard(Transform parent)
+        {
+            var s = Game.Save;
+            Color accent = Account.AccentColors[Mathf.Clamp(s.accent, 0, Account.AccentColors.Length - 1)];
+            var card = UI.Image(parent, new Color32(16, 10, 26, 255), UI.Rounded, "PlayerCard");
+            UI.Size(card, 960, 600);
+            UI.Outline(card, accent, 4);
+            card.gameObject.AddComponent<Mask>();
+            var bg = UI.Image(card.transform, Color.white, Account.CardBackground(), "Bg");
+            UI.Fill(bg.rectTransform);
+            var fit = bg.gameObject.AddComponent<AspectRatioFitter>();
+            fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = 16f / 9f;
+            var shade = UI.Image(card.transform, Color.white, UI.White, "Shade");
+            UI.Fill(shade.rectTransform);
+            var g = shade.gameObject.AddComponent<UIGradient>(); g.top = new Color(0.04f, 0.02f, 0.08f, 0.35f); g.bottom = new Color(0.04f, 0.02f, 0.08f, 0.92f);
+            var strip = UI.Image(card.transform, accent, UI.White, "Strip");
+            UI.Place(strip.rectTransform, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(960, 8));
+
+            // avatar in its frame
+            int fi = Mathf.Clamp(s.frame, 0, Account.FrameColors.Length - 1);
+            AvatarFrame(card.transform, new Vector2(40, -40), 200, fi, Account.AvatarHero());
+
+            var nm = UI.Text(card.transform, s.playerName, 50, accent, TextAnchor.UpperLeft, true, FontStyle.Bold);
+            UI.Shadow(nm, 3);
+            UI.Place(nm.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(270, -40), new Vector2(660, 62));
+            var tl = UI.Text(card.transform, "<i>" + s.title + "</i>", 28, UI.Ink, TextAnchor.UpperLeft, true);
+            UI.Shadow(tl, 2);
+            UI.Place(tl.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(270, -104), new Vector2(660, 38));
+            string meta = "Lv " + Account.Level + "   ·   ID " + Account.PlayerId;
+            if (s.showBirthday && !string.IsNullOrEmpty(s.birthday)) meta += "   ·   Birthday " + BirthdayText(s.birthday);
+            var mt = UI.Text(card.transform, meta, 21, new Color32(220, 210, 235, 255), TextAnchor.UpperLeft, false, FontStyle.Bold);
+            UI.Shadow(mt, 2);
+            UI.Place(mt.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(270, -146), new Vector2(660, 30));
+            var sigBox = UI.Image(card.transform, new Color(0, 0, 0, 0.45f), UI.Rounded, "Signature");
+            UI.Place(sigBox.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(270, -184), new Vector2(650, 64));
+            var sig = UI.Text(sigBox.transform, string.IsNullOrEmpty(s.signature) ? "<color=#8a7f99>Write a signature in Customize ›</color>" : "“" + s.signature + "”", 22, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Italic);
+            UI.Fill(sig.rectTransform, 16, 4, 16, 4);
+
+            if (s.showRecords)
+            {
+                var rec = UI.Node("Records", card.transform);
+                UI.Place(rec, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -262), new Vector2(880, 44));
+                UI.HLayout(rec, 10);
+                int owned = 0;
+                foreach (var h in s.heroes) if (Game.DB.Character(h.id) != null) owned++;
+                UI.Tag(rec, "Heroes " + owned + "/" + Game.DB.characters.Count, accent);
+                UI.Tag(rec, "Battles won " + s.battlesWon.ToString("N0"), accent);
+                UI.Tag(rec, "Campaign " + s.cleared.Count + "/" + Game.DB.stages.Count, accent);
+                UI.Tag(rec, "Tower best " + Account.BestTowerFloor(), accent);
+                UI.Tag(rec, "Power " + Game.TeamPower().ToString("N0"), accent);
+            }
+
+            if (s.showFavorites)
+            {
+                var fl = UI.Text(card.transform, "Favourite heroes", 22, accent, TextAnchor.UpperLeft, false, FontStyle.Bold);
+                UI.Shadow(fl, 2);
+                UI.Place(fl.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -318), new Vector2(400, 30));
+                var favs = UI.Node("Favorites", card.transform);
+                UI.Place(favs, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -352), new Vector2(880, 230));
+                UI.HLayout(favs, 16);
+                while (s.favorites.Count < 5) s.favorites.Add("");
+                for (int i = 0; i < 5; i++)
+                {
+                    int idx = i;
+                    var c = string.IsNullOrEmpty(s.favorites[i]) ? null : Game.DB.Character(s.favorites[i]);
+                    var h = c != null ? Game.Owned(c.id) : null;
+                    var cell = UI.Node("Fav" + i, favs);
+                    UI.Size(cell, 160, 230);
+                    var fr = UI.Image(cell, c != null ? UI.RarityColor(c.rarity) : new Color(1, 1, 1, 0.12f), UI.Rounded, "Frame");
+                    UI.Place(fr.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(160, 196));
+                    if (c != null && h != null)
+                    {
+                        var pb = Widgets.PortraitBox(fr.transform, c.GetPortrait(h.costume), c.GetTint(h.costume));
+                        UI.Fill(pb.rectTransform, 3, 3, 3, 3);
+                        var ei = UI.ElementIcon(fr.transform, c.element, 30);
+                        UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), new Vector2(30, 30));
+                        var lv = UI.Text(fr.transform, "Lv " + h.level, 18, Color.white, TextAnchor.LowerRight, false, FontStyle.Bold);
+                        UI.Shadow(lv, 2);
+                        UI.Fill(lv.rectTransform, 6, 6, 8, 4);
+                        var n = UI.Text(cell, c.ShortName, 19, UI.Ink, TextAnchor.LowerCenter, false, FontStyle.Bold);
+                        UI.Shadow(n, 2);
+                        UI.Fill(n.rectTransform, 0, 0, 0, 0);
+                    }
+                    else
+                    {
+                        var plus = UI.Text(fr.transform, "+", 64, new Color(1, 1, 1, 0.5f), TextAnchor.MiddleCenter, true);
+                        UI.Fill(plus.rectTransform);
+                    }
+                    UI.Click(fr, () => PickHero("Choose favourite #" + (idx + 1), ch =>
+                    {
+                        var list = Game.Save.favorites;
+                        int already = list.IndexOf(ch.id);
+                        if (already >= 0) list[already] = list[idx];
+                        list[idx] = ch.id;
+                        Game.Commit();
+                    }));
+                }
+            }
+        }
+
+        static string BirthdayText(string b)
+        {
+            var parts = b.Split('-');
+            int m, d;
+            if (parts.Length != 2 || !int.TryParse(parts[0], out m) || !int.TryParse(parts[1], out d)) return b;
+            string[] months = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
+            return months[Mathf.Clamp(m, 1, 12) - 1] + " " + d;
+        }
+
+        static void AvatarFrame(Transform parent, Vector2 topLeft, float size, int frame, CharacterData c)
+        {
+            Color fc = Account.FrameColors[frame];
+            var outer = UI.Image(parent, fc, UI.Circle, "Frame");
+            UI.Place(outer.rectTransform, new Vector2(0, 1), new Vector2(0, 1), topLeft, new Vector2(size, size));
+            var inner = UI.Image(outer.transform, new Color32(16, 10, 26, 255), UI.Circle, "Inner");
+            UI.Fill(inner.rectTransform, 8, 8, 8, 8);
+            var mask = UI.Image(inner.transform, Color.white, UI.Circle, "Mask");
+            UI.Fill(mask.rectTransform, 4, 4, 4, 4);
+            mask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+            if (c != null) { var av = UI.Image(mask.transform, Color.white, c.portrait, "Avatar"); UI.Fill(av.rectTransform, -10, -24, -10, 4); }
+            var ring = UI.Image(outer.transform, new Color(1, 1, 1, 0.5f), UI.Ring, "Ring");
+            UI.Fill(ring.rectTransform, -6, -6, -6, -6);
+            ring.color = new Color(fc.r, fc.g, fc.b, 0.7f);
+            // four ornaments; the special frames get stars
+            Vector2[] at = { new Vector2(0.5f, 1), new Vector2(1, 0.5f), new Vector2(0.5f, 0), new Vector2(0, 0.5f) };
+            foreach (var a in at)
+            {
+                var o = UI.Image(outer.transform, fc, frame >= 5 ? UI.Star : UI.Diamond, "Gem");
+                UI.Place(o.rectTransform, a, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(frame >= 5 ? 40 : 26, frame >= 5 ? 40 : 26));
+                o.raycastTarget = false;
+            }
+        }
+
+        void Customize(Transform p)
+        {
+            var s = Game.Save;
+            var h = UI.Text(p, "Customize", 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Size(h, -1, 42);
+
+            Section(p, "Avatar");
+            var ar = Widgets.Row(p, 56, 10);
+            var av = Account.AvatarHero();
+            var al = UI.Text(ar, av != null ? av.displayName : "None", 22, UI.Ink);
+            UI.Size(al, 300, 56);
+            UI.Size(UI.Button(ar, "Change", () => PickHero("Choose your avatar", c => { Game.Save.avatar = c.id; Game.Commit(); }), BtnStyle.Dark, 20), 150, 52);
+
+            Section(p, "Avatar frame  ·  " + Account.FrameNames[Mathf.Clamp(s.frame, 0, Account.FrameNames.Length - 1)]);
+            var fr = Widgets.Row(p, 56, 8);
+            for (int i = 0; i < Account.FrameColors.Length; i++)
+            {
+                int k = i;
+                string how;
+                bool ok = Account.FrameUnlocked(i, out how);
+                var sw = UI.Image(fr, ok ? Account.FrameColors[i] : new Color(0.3f, 0.3f, 0.35f, 1), i >= 5 ? UI.Star : UI.Circle, "Frame" + i);
+                UI.Size(sw, 52, 52);
+                if (s.frame == i) UI.Outline(sw, Color.white, 3);
+                UI.Click(sw, () => { if (!ok) { GameRoot.I.Toast("Locked: " + how); return; } Game.Save.frame = k; Game.Commit(); Rebuild(); });
+            }
+
+            Section(p, "Card background");
+            var keys = new List<string> { "keyart" };
+            foreach (var b in Game.DB.backgrounds) if (b != null && b.sprite != null) keys.Add(b.key);
+            var bg = Widgets.GridCols(p, new Vector2(88, 50), keys.Count, 5, 8);
+            foreach (var k in keys)
+            {
+                string kk = k;
+                var spr = k == "keyart" ? Game.DB.keyArt : Game.DB.Background(k);
+                var th = Widgets.PortraitBox(bg, spr, Color.white, "Bg_" + k);
+                if (s.cardBg == k) UI.Outline(th, UI.Gold, 3);
+                UI.Click(th, () => { Game.Save.cardBg = kk; Game.Commit(); Rebuild(); });
+            }
+
+            Section(p, "Accent colour");
+            var ac = Widgets.Row(p, 48, 10);
+            for (int i = 0; i < Account.AccentColors.Length; i++)
+            {
+                int k = i;
+                var sw = UI.Image(ac, Account.AccentColors[i], UI.Rounded, "Accent" + i);
+                UI.Size(sw, 60, 44);
+                if (s.accent == i) UI.Outline(sw, Color.white, 3);
+                UI.Click(sw, () => { Game.Save.accent = k; Game.Commit(); Rebuild(); });
+            }
+
+            Section(p, "Signature");
+            var sr = Widgets.Row(p, 70, 8);
+            var field = TextField(sr, s.signature, "Say something...", 60);
+            UI.Size(field, 340, 64);
+            UI.Size(UI.Button(sr, "Save", () => { Game.Save.signature = field.text.Trim(); Game.Commit(); Rebuild(); }, BtnStyle.Gold, 20), 120, 60);
+
+            Section(p, "Birthday");
+            var br = Widgets.Row(p, 52, 6);
+            int bm = 0, bd = 0;
+            if (!string.IsNullOrEmpty(s.birthday)) { var parts = s.birthday.Split('-'); if (parts.Length == 2) { int.TryParse(parts[0], out bm); int.TryParse(parts[1], out bd); } }
+            if (bm < 1) { bm = 1; bd = 1; }
+            int[] days = { 31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+            Action<int, int> set = (m, d) =>
+            {
+                m = (m + 11) % 12 + 1;
+                d = Mathf.Clamp(d, 1, days[m - 1]);
+                Game.Save.birthday = m.ToString("00") + "-" + d.ToString("00"); Game.Commit(); Rebuild();
+            };
+            UI.Size(UI.Button(br, "‹", () => set(bm - 1, bd), BtnStyle.Dark, 24), 44, 48);
+            var bt = UI.Text(br, string.IsNullOrEmpty(s.birthday) ? "Not set" : BirthdayText(s.birthday), 22, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            UI.Size(bt, 120, 48);
+            UI.Size(UI.Button(br, "›", () => set(bm + 1, bd), BtnStyle.Dark, 24), 44, 48);
+            UI.Size(UI.Button(br, "−", () => set(bm, bd - 1), BtnStyle.Dark, 24), 44, 48);
+            UI.Size(UI.Button(br, "+", () => set(bm, bd + 1), BtnStyle.Dark, 24), 44, 48);
+            UI.Size(UI.Button(br, "Clear", () => { Game.Save.birthday = ""; Game.Commit(); Rebuild(); }, BtnStyle.Ghost, 18), 80, 48);
+
+            Section(p, "Show on my card");
+            var tg = Widgets.Row(p, 50, 8);
+            Toggle(tg, "Birthday", s.showBirthday, v => Game.Save.showBirthday = v);
+            Toggle(tg, "Records", s.showRecords, v => Game.Save.showRecords = v);
+            Toggle(tg, "Favourites", s.showFavorites, v => Game.Save.showFavorites = v);
+            var tip = UI.Text(p, "Tap a favourite slot on the card to choose up to 5 heroes.", 18, UI.Mute);
+            UI.Size(tip, -1, 26);
+        }
+
+        static void Section(Transform p, string label)
+        {
+            var t = UI.Text(p, label, 20, UI.GoldLight, TextAnchor.LowerLeft, false, FontStyle.Bold);
+            UI.Size(t, -1, 28);
+        }
+
+        void Toggle(Transform row, string label, bool on, Action<bool> set)
+        {
+            var b = UI.Button(row, label + (on ? ": on" : ": off"), () => { set(!on); Game.Commit(); Rebuild(); }, on ? BtnStyle.ChipOn : BtnStyle.Chip, 18);
+            UI.Size(b, 152, 46);
         }
 
         void Rename()
@@ -132,6 +356,8 @@ namespace Aetherweave
 
         static Sprite IconFor(ShopItemKind k)
         {
+            if (k == ShopItemKind.SkillScroll) return Game.DB.scrollIcon;
+            if (k == ShopItemKind.ElderTome) return Game.DB.tomeIcon;
             var shop = Game.DB.shop;
             if (shop != null) foreach (var i in shop.items) if (i != null && i.kind == k && i.icon != null) return i.icon;
             var ev = Game.DB.ActiveEvent;
@@ -153,7 +379,7 @@ namespace Aetherweave
 
             var h2 = UI.Text(content, "Items", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(h2, -1, 50);
-            var grid = Widgets.GridOf(content, new Vector2(250, 330), 6, 1500);
+            var grid = Widgets.GridCols(content, new Vector2(240, 330), 8, 6, 10);
             Item(grid, ShopItemKind.Selector, "5-Star Selector", s.selectors, "Choose any 5-star hero from the standard banner.", "Choose", ShowSelector);
             Item(grid, ShopItemKind.SummonTicket, "Summon Ticket", s.tickets, "Pays for one summon on any banner.", "Summon", () => GameRoot.I.Navigate(ScreenId.Summon));
             Item(grid, ShopItemKind.StaminaDrink, "Stamina Drink", s.staminaDrinks, "Restores " + (Game.DB.shop != null ? Game.DB.shop.staminaDrink : 60) + " stamina.", "Drink", () => { if (Account.UseDrink()) { AudioManager.I.Sfx("buff"); GameRoot.I.Toast("Stamina restored"); Rebuild(); } });
@@ -169,6 +395,8 @@ namespace Aetherweave
                 if (used) { AudioManager.I.Sfx("heart"); GameRoot.I.Toast(c.ShortName + " loved it!" + (up ? " Bond " + Game.Owned(c.id).bond + "!" : "")); }
                 else GameRoot.I.Toast(c.ShortName + " is already at max bond");
             }));
+            Item(grid, ShopItemKind.SkillScroll, "Wildlore Scroll", s.scrolls, "Levels moves 1 to " + Game.DB.battle.moveTomeFromLevel + ".", "Use", () => PickHero("Level a move for", c => { HeroDetailScreen.StartTab = 1; HeroDetailScreen.BackTo = ScreenId.Account; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }));
+            Item(grid, ShopItemKind.ElderTome, "Elder Tome", s.tomes, "Levels moves " + Game.DB.battle.moveTomeFromLevel + " to " + Game.DB.battle.moveMaxLevel + ".", "Use", () => PickHero("Level a move for", c => { HeroDetailScreen.StartTab = 1; HeroDetailScreen.BackTo = ScreenId.Account; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }));
             Item(grid, ShopItemKind.AwakeningShard, "Awakening Shard", s.shards, "Awakens one hero by one level.", "Use", () => PickHero("Awaken", c =>
             {
                 if (Shop.UseShard(Game.Owned(c.id))) { AudioManager.I.Sfx("reveal5"); GameRoot.I.Toast(c.ShortName + " awakened!"); }

@@ -120,6 +120,14 @@ namespace Aetherweave.EditorTools
             EnterPlay();
         }
 
+        public static void PlayTowerFloor(TowerData t, int floor)
+        {
+            if (t == null) return;
+            PlayerPrefs.SetString(GameRoot.PreviewTowerKey, t.id + "|" + floor);
+            PlayerPrefs.Save();
+            EnterPlay();
+        }
+
         static void EnterPlay()
         {
             AssetDatabase.SaveAssets();

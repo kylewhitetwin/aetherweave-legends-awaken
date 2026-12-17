@@ -129,6 +129,8 @@ namespace Aetherweave
             switch (i.kind)
             {
                 case ShopItemKind.Selector: s.selectors += i.amount; return "+" + i.amount + " 5-Star Selector. Use it in Account > Inventory";
+                case ShopItemKind.SkillScroll: s.scrolls += i.amount; return "+" + i.amount + " Wildlore Scroll" + (i.amount > 1 ? "s" : "");
+                case ShopItemKind.ElderTome: s.tomes += i.amount; return "+" + i.amount + " Elder Tome" + (i.amount > 1 ? "s" : "");
                 case ShopItemKind.StaminaDrink: s.staminaDrinks += i.amount; return "+" + i.amount + " Stamina Drink" + (i.amount > 1 ? "s" : "");
                 case ShopItemKind.EventCurrency:
                     if (ev == null) return null;

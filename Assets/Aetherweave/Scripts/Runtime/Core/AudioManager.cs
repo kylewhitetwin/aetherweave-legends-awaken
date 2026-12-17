@@ -14,7 +14,9 @@ namespace Aetherweave
         Coroutine fade;
         readonly Dictionary<string, float> lastPlayed = new Dictionary<string, float>();
 
+        AudioClip currentClip;
         public MusicTrack CurrentTrack { get { return current; } }
+        public AudioClip CurrentClip { get { return currentClip; } }
         public float MusicVolume { get { return PlayerPrefs.GetFloat("aw.music", 0.6f); } set { PlayerPrefs.SetFloat("aw.music", value); Apply(); } }
         public float SfxVolume { get { return PlayerPrefs.GetFloat("aw.sfx", 0.8f); } set { PlayerPrefs.SetFloat("aw.sfx", value); } }
         public bool SoundOn { get { return PlayerPrefs.GetInt("aw.sound", 1) == 1; } set { PlayerPrefs.SetInt("aw.sound", value ? 1 : 0); Apply(); } }
@@ -56,10 +58,27 @@ namespace Aetherweave
 
         public void PlayMusic(MusicTrack t)
         {
-            if (t == current) return;
-            current = t;
+            if (t == current && t != MusicTrack.Custom) return;
+            if (t == MusicTrack.Custom) { PlayMusicClip(currentClip); return; }
+            current = t; currentClip = null;
             if (fade != null) StopCoroutine(fade);
             fade = StartCoroutine(Crossfade(Clip(t)));
+        }
+
+        /// <summary>Plays a specific clip (an event's or tower's own music).</summary>
+        public void PlayMusicClip(AudioClip clip)
+        {
+            if (clip == null) { PlayMusic(MusicTrack.Home); return; }
+            if (current == MusicTrack.Custom && currentClip == clip) return;
+            current = MusicTrack.Custom; currentClip = clip;
+            if (fade != null) StopCoroutine(fade);
+            fade = StartCoroutine(Crossfade(clip));
+        }
+
+        /// <summary>Returns to a track saved earlier with CurrentTrack and CurrentClip.</summary>
+        public void Resume(MusicTrack t, AudioClip clip)
+        {
+            if (t == MusicTrack.Custom && clip != null) PlayMusicClip(clip); else PlayMusic(t);
         }
 
         IEnumerator Crossfade(AudioClip clip)

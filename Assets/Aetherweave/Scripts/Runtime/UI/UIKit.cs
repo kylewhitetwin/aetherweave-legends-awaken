@@ -26,7 +26,7 @@ namespace Aetherweave
         public static readonly Color Pink = new Color32(255, 106, 138, 255);
         public static readonly Color DarkText = new Color32(43, 22, 6, 255);
 
-        public static Sprite Rounded, RoundedSmall, Pill, Circle, Soft, Ring, Star, Heart, Diamond, White, Shield, Hexagon, HexRing;
+        public static Sprite Rounded, RoundedSmall, Pill, Circle, Soft, Ring, Star, Heart, Diamond, White, Shield, Hexagon, HexRing, Triangle;
 
         public static Color RarityColor(int r)
         {
@@ -49,6 +49,7 @@ namespace Aetherweave
             Star = Make(128, StarShape);
             Heart = Make(128, HeartShape);
             Shield = Make(128, ShieldShape);
+            Triangle = Make(64, (x, y) => { float ty = Mathf.Abs(y - 0.5f); return Mathf.Clamp01(((1f - x) * 0.5f - ty) * 64f + 0.5f) * (x > 0.02f ? 1f : 0f); });
             Hexagon = Make(256, (x, y) => Edge(0.47f - Hex(x - 0.5f, y - 0.5f), 256));
             HexRing = Make(256, (x, y) => { float d = Hex(x - 0.5f, y - 0.5f); return Mathf.Min(Edge(0.47f - d, 256), Edge(d - 0.43f, 256)); });
             var tex = new Texture2D(4, 4);
@@ -361,6 +362,35 @@ namespace Aetherweave
             Size(img, size, size);
             img.rectTransform.sizeDelta = new Vector2(size, size);
             return img;
+        }
+
+        public static Image PersonalityIcon(Transform parent, Personality p, float size)
+        {
+            var icons = Game.DB != null ? Game.DB.personalityIcons : null;
+            Sprite s = icons != null && (int)p < icons.Length ? icons[(int)p] : null;
+            var img = Image(parent, s != null ? Color.white : Mute, s != null ? s : Circle, "Archetype");
+            Size(img, size, size);
+            img.rectTransform.sizeDelta = new Vector2(size, size);
+            return img;
+        }
+
+        /// <summary>A chip button with an icon on the left.</summary>
+        public static Button IconChip(Transform parent, Sprite icon, Color iconTint, string label, bool on, Action onClick, float width)
+        {
+            var b = Button(parent, label, onClick, on ? BtnStyle.ChipOn : BtnStyle.Chip, 20);
+            Size(b, width, 50);
+            var ts = b.GetComponentsInChildren<Text>(true);
+            var t = ts.Length > 0 ? ts[0] : null;
+            if (icon != null && t != null)
+            {
+                var ic = Image(b.transform, iconTint, icon, "Icon");
+                ic.preserveAspect = true;
+                ic.raycastTarget = false;
+                Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(36, 36));
+                t.rectTransform.offsetMin = new Vector2(44, t.rectTransform.offsetMin.y);
+                t.alignment = TextAnchor.MiddleLeft;
+            }
+            return b;
         }
 
         public static Text Tag(Transform parent, string s, Color? c = null)

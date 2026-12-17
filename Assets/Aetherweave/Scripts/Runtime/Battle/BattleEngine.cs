@@ -27,6 +27,7 @@ namespace Aetherweave
         public float energy, shield;
         public int cooldown, taunt, tauntStamp, turns, slot, costume;
         public bool dead, isBoss, defending, enraged;
+        public float atkMul = 1f, skillMul = 1f, ultMul = 1f;
         public readonly List<StatusEffect> buffs = new List<StatusEffect>();
         public float damageDealt;
 
@@ -75,6 +76,7 @@ namespace Aetherweave
         public CharacterData character;
         public HeroStats stats;
         public int costume;
+        public int atkLv = 1, skillLv = 1, ultLv = 1;
     }
 
     public class BattleSimResult
@@ -122,7 +124,8 @@ namespace Aetherweave
                 {
                     uid = uidCounter++, isHero = true, hero = h.character, name = h.character.ShortName,
                     element = h.character.element, maxHp = h.stats.hp, hp = h.stats.hp, atk = h.stats.atk * (1 + bonus),
-                    def = h.stats.def, spd = h.stats.spd, energy = cfg.startEnergy, slot = i, costume = h.costume
+                    def = h.stats.def, spd = h.stats.spd, energy = cfg.startEnergy, slot = i, costume = h.costume,
+                    atkMul = cfg.MoveMultiplier(MoveKind.Attack, h.atkLv), skillMul = cfg.MoveMultiplier(MoveKind.Skill, h.skillLv), ultMul = cfg.MoveMultiplier(MoveKind.Ultimate, h.ultLv)
                 });
             }
         }
@@ -250,7 +253,7 @@ namespace Aetherweave
             {
                 case ActionKind.Attack:
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
-                    Hit(u, target, 1f, ev, null);
+                    Hit(u, target, u.atkMul, ev, null);
                     GainEnergy(u, cfg.energyOnAttack);
                     break;
                 case ActionKind.Skill:
@@ -270,7 +273,7 @@ namespace Aetherweave
 
         void DoSkill(BattleUnit u, SkillData s, BattleUnit t, List<BattleEvent> ev)
         {
-            float p = cfg.SkillPower(s);
+            float p = cfg.SkillPower(s) * u.skillMul;
             ev.Add(new BattleEvent { type = BattleEventType.SkillCast, source = u, text = s.name, effect = s.effect, element = u.element });
             GainEnergy(u, cfg.energyOnSkill);
             switch (s.type)
@@ -310,7 +313,7 @@ namespace Aetherweave
 
         void DoUltimate(BattleUnit u, UltimateData ul, BattleUnit t, List<BattleEvent> ev)
         {
-            float p = cfg.UltimatePower(ul);
+            float p = cfg.UltimatePower(ul) * u.ultMul;
             u.energy = 0;
             ev.Add(new BattleEvent { type = BattleEventType.UltimateCast, source = u, text = ul.name, effect = ul.effect, element = u.element });
             switch (ul.type)

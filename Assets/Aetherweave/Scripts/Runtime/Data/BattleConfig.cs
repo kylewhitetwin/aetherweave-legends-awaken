@@ -24,6 +24,20 @@ namespace Aetherweave
         public int skillCooldown = 3;
         public int buffTurns = 2;
 
+        [Header("Move levels")]
+        [Tooltip("Highest level for Attack, Skill and Ultimate.")]
+        public int moveMaxLevel = 10;
+        [Tooltip("Extra basic-attack power per level above 1.")]
+        public float attackPerLevel = 0.05f;
+        [Tooltip("Extra skill power per level above 1 (damage, heals, shields and buffs).")]
+        public float skillPerLevel = 0.06f;
+        [Tooltip("Extra ultimate power per level above 1.")]
+        public float ultimatePerLevel = 0.08f;
+        [Tooltip("Gold to go from level L to L+1 is this times L.")]
+        public int moveGoldPerLevel = 2500;
+        [Tooltip("Levels below this use Wildlore Scrolls (L+1 each); from this level on they use Elder Tomes (1, 1, 2, 2, 3...).")]
+        public int moveTomeFromLevel = 5;
+
         [Header("Defend")]
         [Tooltip("Energy a hero gains when they defend.")]
         public float energyOnDefend = 30f;
@@ -129,6 +143,21 @@ namespace Aetherweave
         {
             foreach (var s in roleStats) if (s.role == r) return s;
             return new RoleStats { role = r };
+        }
+
+        public float MoveMultiplier(MoveKind k, int level)
+        {
+            int l = Mathf.Clamp(level, 1, Mathf.Max(1, moveMaxLevel)) - 1;
+            float per = k == MoveKind.Attack ? attackPerLevel : k == MoveKind.Skill ? skillPerLevel : ultimatePerLevel;
+            return 1f + per * l;
+        }
+
+        /// <summary>Cost of raising a move from level L to L+1.</summary>
+        public void MoveCost(int level, out int gold, out int scrolls, out int tomes)
+        {
+            gold = moveGoldPerLevel * level;
+            scrolls = level < moveTomeFromLevel ? level + 1 : 0;
+            tomes = level >= moveTomeFromLevel ? (level - moveTomeFromLevel) / 2 + 1 : 0;
         }
 
         public int XpNeed(int level) { return xpBase + level * xpPerLevel; }

@@ -105,12 +105,10 @@ namespace Aetherweave
             MenuButton(col, "Campaign", "Story stages and bosses", Element.Solar, () => GameRoot.I.Navigate(ScreenId.Campaign));
             MenuButton(col, "Summon", "Call new heroes to your side", Element.Arcane, () => GameRoot.I.Navigate(ScreenId.Summon));
             MenuButton(col, "Heroes", unread > 0 ? unread + " new " + (unread > 1 ? "stories" : "story") + " to read" : Game.Save.heroes.Count + " of " + Game.DB.characters.Count + " recruited", Element.Verdant, () => GameRoot.I.Navigate(ScreenId.Heroes));
-            MenuButton(col, "Team", "Power " + Game.TeamPower().ToString("N0"), Element.Fire, () => GameRoot.I.Navigate(ScreenId.Team));
+            MenuButton(col, "Team", "Power " + Game.TeamPower().ToString("N0"), Element.Ember, () => GameRoot.I.Navigate(ScreenId.Team));
             var ev = Game.DB.ActiveEvent;
             if (ev != null)
                 MenuButton(col, "Events", ev.displayName + (ev.DaysLeft >= 0 ? " · " + ev.DaysLeft + " days left" : ""), Element.Solar, () => GameRoot.I.Navigate(ScreenId.Events));
-            int hearts = Game.PetsLeftAll();
-            MenuButton(col, "Interact", hearts > 0 ? hearts + " hearts waiting at the lodge" : "Everyone has been visited today", Element.Verdant, () => GameRoot.I.Navigate(ScreenId.Interact));
             MenuButton(col, "Shop", "Weapons, tickets and supplies", Element.Solar, () => GameRoot.I.Navigate(ScreenId.Shop));
             bool canDaily = Game.Save.lastDaily != Game.Today;
             var daily = MenuButton(col, "Daily supply", canDaily ? "Claim " + Game.DB.dailyGems + " Aether Gems" : "Claimed today. Come back tomorrow", Element.Tide, () =>

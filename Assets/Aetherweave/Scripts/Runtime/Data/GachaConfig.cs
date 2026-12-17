@@ -9,7 +9,7 @@ namespace Aetherweave
         public int costPerPull = 160;
         public int multiPullCount = 10;
         [Header("5-star")]
-        [Range(0, 1)] public float baseRate5 = 0.016f;
+        [Range(0, 1)] public float baseRate5 = 0.05f;
         [Tooltip("Pull number after which the 5-star rate starts rising.")]
         public int softPityStart = 65;
         [Range(0, 1)] public float softPityStep = 0.06f;

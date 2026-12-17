@@ -35,21 +35,32 @@ namespace Aetherweave
         Vector2 shakeOffset;
         float shakeTime, shakeAmount;
 
-        static readonly Vector2[] HeroSlots = { new Vector2(0.30f, 0.70f), new Vector2(0.36f, 0.28f), new Vector2(0.16f, 0.72f), new Vector2(0.22f, 0.28f), new Vector2(0.08f, 0.50f) };
+        static readonly Vector2[] HeroSlots = { new Vector2(0.33f, 0.70f), new Vector2(0.39f, 0.28f), new Vector2(0.19f, 0.72f), new Vector2(0.25f, 0.28f), new Vector2(0.11f, 0.48f) };
 
         readonly EventData ev;
         readonly EventMission mission;
 
         public BattleScreen(StageData s) { stage = s; }
-        public BattleScreen(BattleRequest r) { stage = r.stage; ev = r.ev; mission = r.mission; }
+        readonly TowerData tower;
+        readonly int floor;
+
+        public BattleScreen(BattleRequest r) { stage = r.stage; ev = r.ev; mission = r.mission; tower = r.tower; floor = r.floor; }
 
         bool IsEvent { get { return ev != null && mission != null; } }
-        string StageLabel { get { return IsEvent ? ev.displayName + " · " + mission.displayName : stage.id + " · " + stage.displayName; } }
+        bool IsTower { get { return tower != null; } }
+        string StageLabel { get { return IsTower ? tower.displayName + " · Floor " + (floor + 1) : IsEvent ? ev.displayName + " · " + mission.displayName : stage.id + " · " + stage.displayName; } }
+        public override AudioClip MusicClip { get { return IsTower ? tower.music : IsEvent ? ev.music : null; } }
 
-        void Leave() { if (IsEvent) { EventScreen.StartTab = 0; GameRoot.I.Navigate(ScreenId.Event, ev); } else GameRoot.I.Navigate(ScreenId.Campaign); }
+        void Leave()
+        {
+            if (IsTower) GameRoot.I.Navigate(ScreenId.Tower, tower);
+            else if (IsEvent) { EventScreen.StartTab = 0; GameRoot.I.Navigate(ScreenId.Event, ev); }
+            else GameRoot.I.Navigate(ScreenId.Campaign);
+        }
 
         void Retry()
         {
+            if (IsTower) { TowerSys.Start(tower, floor); return; }
             if (IsEvent) { EventSys.Start(ev, mission); return; }
             GameRoot.I.Navigate(ScreenId.Battle, stage);
         }
@@ -64,13 +75,13 @@ namespace Aetherweave
             foreach (var c in Game.Team())
             {
                 var h = Game.Owned(c.id);
-                team.Add(new HeroEntry { character = c, stats = Game.Stats(c.id), costume = h != null ? h.costume : 0 });
+                team.Add(Game.Entry(c));
             }
             eng = new BattleEngine(stage, team, Cfg, System.Environment.TickCount);
             Sprite bgSprite = stage.background != null ? stage.background : Game.DB.Background(stage.chapter == 0 ? "ruins" : "sky");
             UI.Cover(root, bgSprite, Color.white);
 
-            field = UI.Fill(UI.Node("Field", root), 0, 90, 0, 190);
+            field = UI.Fill(UI.Node("Field", root), 0, 90, 0, 226);
             units = UI.Fill(UI.Node("Units", field));
             fx = UI.Fill(UI.Node("FX", root));
             BuildHud();
@@ -93,27 +104,85 @@ namespace Aetherweave
             UI.Fill(waveText.rectTransform, 24, 0, 16, 0);
             var spacer = UI.Node("Spacer", hud); UI.Size(spacer, -1, -1, 1);
             UI.Size(UI.Button(hud, "♪", GameRoot.I.ShowSoundSettings, BtnStyle.Dark, 30), 76, 66);
+            BuildElementChart();
             autoBtn = UI.Button(hud, "Auto", ToggleAuto, auto ? BtnStyle.Gold : BtnStyle.Dark, 24);
             UI.Size(autoBtn, 110, 66);
             fastBtn = UI.Button(hud, "×" + Cfg.fastSpeed.ToString("0.#"), ToggleFast, fast ? BtnStyle.Gold : BtnStyle.Dark, 24);
             UI.Size(fastBtn, 100, 66);
-            UI.Size(UI.Button(hud, "Retreat", () => GameRoot.I.Confirm("Retreat?", "You will leave this battle without rewards" + (IsEvent ? " and the stamina is not returned." : "."), "Retreat", Leave, "Keep fighting"), BtnStyle.Dark, 22), 150, 66);
+            UI.Size(UI.Button(hud, "Retreat", () => GameRoot.I.Confirm("Retreat?", "You will leave this battle without rewards" + (IsEvent && !IsTower ? " and the stamina is not returned." : "."), "Retreat", Leave, "Keep fighting"), BtnStyle.Dark, 22), 150, 66);
+        }
+
+        /// <summary>A small chart of elemental advantage: arrows point from each element to the one it beats.</summary>
+        void BuildElementChart()
+        {
+            var box = UI.Image(root, new Color(0.04f, 0.02f, 0.08f, 0.78f), UI.Rounded, "ElementChart");
+            UI.Outline(box, UI.Line, 1);
+            UI.Place(box.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(20, -92), new Vector2(220, 210));
+            box.raycastTarget = false;
+            var cap = UI.Text(box.transform, "Beats  →", 17, UI.Mute, TextAnchor.UpperLeft, false, FontStyle.Bold);
+            UI.Place(cap.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(10, -6), new Vector2(200, 22));
+            cap.raycastTarget = false;
+            var pos = new Dictionary<Element, Vector2>
+            {
+                { Element.Ember, new Vector2(110, -52) },
+                { Element.Verdant, new Vector2(174, -128) },
+                { Element.Tide, new Vector2(46, -128) },
+                { Element.Solar, new Vector2(60, -182) },
+                { Element.Arcane, new Vector2(160, -182) },
+            };
+            foreach (var kv in pos)
+                foreach (var kv2 in pos)
+                    if (kv.Key != kv2.Key && ElementInfo.Beats(kv.Key, kv2.Key))
+                    {
+                        bool mutual = ElementInfo.Beats(kv2.Key, kv.Key);
+                        Vector2 a = kv.Value, b = kv2.Value;
+                        if (mutual) { var off = new Vector2(0, kv.Key < kv2.Key ? 7 : -7); a += off; b += off; }
+                        Arrow(box.transform, a, b, ElementInfo.Color(kv.Key), 22);
+                    }
+            foreach (var kv in pos)
+            {
+                var ic = UI.ElementIcon(box.transform, kv.Key, 38);
+                ic.raycastTarget = false;
+                UI.Place(ic.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), kv.Value, new Vector2(38, 38));
+            }
+        }
+
+        static void Arrow(Transform parent, Vector2 from, Vector2 to, Color c, float trim)
+        {
+            Vector2 d = to - from;
+            float len = d.magnitude;
+            if (len < 1) return;
+            Vector2 dir = d / len;
+            Vector2 a = from + dir * trim, b = to - dir * (trim + 4);
+            float ang = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            var line = UI.Image(parent, c, UI.White, "Arrow");
+            line.raycastTarget = false;
+            var lr = line.rectTransform;
+            lr.anchorMin = lr.anchorMax = new Vector2(0, 1); lr.pivot = new Vector2(0, 0.5f);
+            lr.sizeDelta = new Vector2((b - a).magnitude - 8, 4); lr.anchoredPosition = a;
+            lr.localEulerAngles = new Vector3(0, 0, ang);
+            var head = UI.Image(parent, c, UI.Triangle, "Head");
+            head.raycastTarget = false;
+            var hr = head.rectTransform;
+            hr.anchorMin = hr.anchorMax = new Vector2(0, 1); hr.pivot = new Vector2(1, 0.5f);
+            hr.sizeDelta = new Vector2(16, 16); hr.anchoredPosition = b;
+            hr.localEulerAngles = new Vector3(0, 0, ang);
         }
 
         void BuildDock()
         {
             dock = UI.Node("Dock", root);
             dock.anchorMin = new Vector2(0, 0); dock.anchorMax = new Vector2(1, 0); dock.pivot = new Vector2(0.5f, 0);
-            dock.sizeDelta = new Vector2(0, 200); dock.anchoredPosition = Vector2.zero;
+            dock.sizeDelta = new Vector2(0, 236); dock.anchoredPosition = Vector2.zero;
             var bg = UI.Image(dock, Color.white, UI.White, "Bg");
             UI.Fill(bg.rectTransform);
             var g = bg.gameObject.AddComponent<UIGradient>(); g.top = new Color(0.03f, 0.01f, 0.06f, 0); g.bottom = new Color(0.03f, 0.01f, 0.06f, 0.92f);
             whoText = UI.Text(dock, "", 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Place(whoText.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(30, 112), new Vector2(1100, 44));
+            UI.Place(whoText.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(30, 150), new Vector2(1100, 44));
             hintText = UI.Text(dock, "", 22, UI.Mute);
-            UI.Place(hintText.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(30, 84), new Vector2(1100, 30));
+            UI.Place(hintText.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(30, 120), new Vector2(1100, 30));
             timeline = UI.Node("Timeline", dock);
-            UI.Place(timeline, new Vector2(0, 0), new Vector2(0, 0), new Vector2(30, 14), new Vector2(1000, 66));
+            UI.Place(timeline, new Vector2(0, 0), new Vector2(0, 0), new Vector2(30, 10), new Vector2(1100, 104));
             UI.HLayout(timeline, 10, 0, TextAnchor.MiddleLeft);
 
             var acts = UI.Node("Actions", dock);
@@ -287,12 +356,15 @@ namespace Aetherweave
             for (int i = 0; i < order.Count; i++)
             {
                 var u = order[i];
-                float s = i == 0 ? 64 : 50;
+                float s = i == 0 ? 100 : 78;
                 var holder = UI.Image(timeline, u.isHero ? (Color)new Color32(90, 160, 255, 255) : (Color)new Color32(255, 90, 74, 255), UI.RoundedSmall, "T");
                 UI.Size(holder, s, s);
-                if (i == 0) UI.Outline(holder, Color.white, 3);
-                var pb = Widgets.PortraitBox(holder.transform, u.Art, Color.white);
-                UI.Fill(pb.rectTransform, 3, 3, 3, 3);
+                if (i == 0) UI.Outline(holder, Color.white, 4);
+                var pb = Widgets.PortraitBox(holder.transform, u.Art, u.Tint);
+                UI.Fill(pb.rectTransform, 4, 4, 4, 4);
+                var ei = UI.ElementIcon(holder.transform, u.element, i == 0 ? 30 : 24);
+                ei.raycastTarget = false;
+                UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(3, -3), new Vector2(i == 0 ? 30 : 24, i == 0 ? 30 : 24));
             }
         }
 
@@ -736,6 +808,8 @@ namespace Aetherweave
             Banner(won ? "Victory" : "Defeat", false);
             AudioManager.I.Sfx(won ? "victory" : "defeat");
             yield return new WaitForSecondsRealtime(1.4f);
+            if (won && IsTower) { EndTower(); yield break; }
+            if (!won && IsTower) { TowerDefeat(); yield break; }
             if (won && IsEvent) { yield return EndEvent(); yield break; }
             if (!won && IsEvent) { EventDefeat(); yield break; }
             if (won)
@@ -860,6 +934,50 @@ namespace Aetherweave
             }
             UI.Size(UI.Button(row, "Again  (" + EventSys.Cost(mission) + ")", Retry, BtnStyle.Dark), 230, 68);
             UI.Size(UI.Button(row, "Event", Leave, BtnStyle.Dark), 170, 68);
+        }
+
+        void EndTower()
+        {
+            Game.Save.battlesWon++;
+            var lines = TowerSys.Win(tower, floor);
+            int gold, xp;
+            var levelled = new List<string>();
+            var bonds = new List<string>();
+            HeroRewards(out gold, out xp, levelled, bonds);
+            Game.Commit();
+            AudioManager.I.Sfx("coin");
+            var m = GameRoot.I.Modal(960);
+            var title = GameRoot.ModalTitle(m, "Floor " + (floor + 1) + " cleared");
+            title.fontSize = 58;
+            GameRoot.ModalText(m, tower.displayName, 26, UI.Mute);
+            string rewards = string.Join("\n", lines.ToArray());
+            rewards += (rewards.Length > 0 ? "\n" : "") + "Gold  <b>+" + gold + "</b>\nHero EXP  <b>+" + xp + "</b> each";
+            if (levelled.Count > 0) rewards += "\n<color=#7ee0a0>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>";
+            var rt = UI.Text(m, rewards, 28, UI.Ink, TextAnchor.UpperCenter);
+            UI.Size(rt, -1, 230);
+            int next = floor + 1;
+            var row = GameRoot.ButtonRow(m);
+            if (next < tower.floors.Count)
+            {
+                string why = TowerSys.TeamProblem(tower, next);
+                if (why != null) GameRoot.ModalText(m, "<color=#ff9a8a>Floor " + (next + 1) + ": " + why + "</color>", 22);
+                var nb = UI.Button(row, "Next floor", () => TowerSys.Start(tower, next));
+                UI.Size(nb, 240, 68);
+                nb.interactable = why == null;
+            }
+            UI.Size(UI.Button(row, "Tower", Leave, BtnStyle.Dark), 180, 68);
+        }
+
+        void TowerDefeat()
+        {
+            var m = GameRoot.I.Modal(900);
+            var title = GameRoot.ModalTitle(m, "Defeat");
+            title.color = new Color32(255, 138, 138, 255);
+            GameRoot.ModalText(m, "Later floors expect well-trained heroes: high levels, awakenings, gear, and levelled moves (Hero > Skills).", 24, UI.Mute);
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Retry", Retry), 200, 68);
+            UI.Size(UI.Button(row, "Team", () => GameRoot.I.Navigate(ScreenId.Team), BtnStyle.Dark), 170, 68);
+            UI.Size(UI.Button(row, "Tower", Leave, BtnStyle.Dark), 170, 68);
         }
 
         void EventDefeat()

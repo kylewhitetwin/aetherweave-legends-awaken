@@ -22,6 +22,7 @@ namespace Aetherweave
         int choice = -1;
         Sprite currentArt;
         MusicTrack previous;
+        AudioClip previousClip;
         float talkBounce;
 
         public bool IsOpen { get { return root != null; } }
@@ -31,7 +32,7 @@ namespace Aetherweave
             if (s == null) { if (onDone != null) onDone(); return; }
             Close(false);
             scene = s; onFinish = onDone; episode = episodeIndex; owner = episodeOwner;
-            previous = AudioManager.I.CurrentTrack;
+            previous = AudioManager.I.CurrentTrack; previousClip = AudioManager.I.CurrentClip;
             if (s.music != MusicTrack.None) AudioManager.I.PlayMusic(s.music);
             AudioManager.I.Sfx("page");
             Build(label);
@@ -290,7 +291,7 @@ namespace Aetherweave
             skipping = false;
             var cb = onFinish;
             onFinish = null;
-            if (previous != MusicTrack.None && GameRoot.I.CurrentId != ScreenId.Battle) AudioManager.I.PlayMusic(previous);
+            if (previous != MusicTrack.None && GameRoot.I.CurrentId != ScreenId.Battle) AudioManager.I.Resume(previous, previousClip);
             finished = false;
             if (callback && cb != null) cb();
         }

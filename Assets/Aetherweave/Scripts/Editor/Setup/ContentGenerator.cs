@@ -20,7 +20,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 3;
+        public const int ContentVersion = 4;
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -35,7 +35,7 @@ namespace Aetherweave.EditorTools
                 {
                     SessionState.SetBool("aw.updateAsked", true);
                     if (EditorUtility.DisplayDialog("Aetherweave content update",
-                        "This version adds the Dawnfeather Festival event (missions, trials, event store and mini-game), stamina, the 5-Star Selector and the Account screen" + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ".\n\n" +
+                        "This version adds two battle towers (Starlit Ascent and Prism Spire), move-level items, event and tower music, archetype icons, the Ember element (was Fire), a 5% 5-star rate and 15 daily hearts" + (db.contentVersion < 3 ? ", plus the Dawnfeather Festival event, stamina, the 5-Star Selector and the Account screen" : "") + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ".\n\n" +
                         "Update now? Monsters, stages, stage and event cutscenes, the shop and events are rebuilt. Your heroes, hero stories, banners and battle rules are kept.",
                         "Update now", "Later"))
                         Update(true);
@@ -61,12 +61,14 @@ namespace Aetherweave.EditorTools
         [Serializable] public class JMission { public string id, name, kind, desc, scene, bg, intro, outro; public int level, stamina, currency, tickets, gems; public List<JWave> waves = new List<JWave>(); }
         [Serializable] public class JReward { public int score, amount; public string kind; }
         [Serializable] public class JMini { public string name; public float seconds = 30; public List<JReward> rewards = new List<JReward>(); }
-        [Serializable] public class JEvent { public string id, name, subtitle, desc, endDate, hero, background, currencyName, currencyIcon; public List<JMission> missions = new List<JMission>(); public List<JShopItem> store = new List<JShopItem>(); public JMini minigame; }
+        [Serializable] public class JFloor { public int level; public string element; public List<JWave> waves = new List<JWave>(); public List<JReward> rewards = new List<JReward>(); }
+        [Serializable] public class JTower { public string id, name, subtitle, desc, background, music, rule; public int maxRarity = 4; public float[] accent; public List<JFloor> floors = new List<JFloor>(); }
+        [Serializable] public class JEvent { public string id, name, subtitle, desc, endDate, hero, background, currencyName, currencyIcon, music; public List<JMission> missions = new List<JMission>(); public List<JShopItem> store = new List<JShopItem>(); public JMini minigame; }
         [Serializable] public class JCode { public string code, kind; public int amount; }
         [Serializable] public class JShop { public int armorySlots = 6, refreshGems = 50, tonicXp = 400, treatBond = 60; public List<JShopItem> items = new List<JShopItem>(); public List<JShopItem> gear = new List<JShopItem>(); }
         [Serializable] public class JGreet { public string personality, morning, afternoon, evening, night; }
         [Serializable] public class JBanner { public string id, name, subtitle, image, featured5; public List<string> featured4 = new List<string>(); public bool limited; }
-        [Serializable] public class JContent { public List<JChar> characters; public List<JEnemy> enemies; public List<JStage> stages; public List<string> chapters; public List<JGreet> greetings; public List<JStory> stories; public List<JBanner> banners; public JShop shop; public List<JEvent> events; public List<JCode> redeemCodes; }
+        [Serializable] public class JContent { public List<JChar> characters; public List<JEnemy> enemies; public List<JStage> stages; public List<string> chapters; public List<JGreet> greetings; public List<JStory> stories; public List<JBanner> banners; public JShop shop; public List<JEvent> events; public List<JCode> redeemCodes; public List<JTower> towers; }
 
         [MenuItem("Aetherweave/Setup/Generate Default Content", false, 100)]
         public static void GenerateMenu()
@@ -129,7 +131,7 @@ namespace Aetherweave.EditorTools
             string json = File.ReadAllText(Root + "/Content/default_content.json");
             var c = JsonUtility.FromJson<JContent>(json);
             // Created one at a time (not inside StartAssetEditing), so each new folder is visible to the next check.
-            foreach (var f in new[] { Data + "/Characters", Data + "/Enemies", Data + "/Stages", Data + "/Stories/Episodes", Data + "/Stories/Stages", Data + "/Stories/Events", Data + "/Effects", Data + "/Events", Data + "/Events/Stages", Root + "/Resources", Root + "/Scenes" }) Folder(f);
+            foreach (var f in new[] { Data + "/Characters", Data + "/Enemies", Data + "/Stages", Data + "/Stories/Episodes", Data + "/Stories/Stages", Data + "/Stories/Events", Data + "/Effects", Data + "/Events", Data + "/Events/Stages", Data + "/Towers", Root + "/Resources", Root + "/Scenes" }) Folder(f);
             AssetDatabase.Refresh();
 
             var db = Asset<GameDatabase>(DbPath);
@@ -148,6 +150,21 @@ namespace Aetherweave.EditorTools
             db.elementIcons = new Sprite[elements.Length];
             foreach (var e in elements) db.elementIcons[(int)e] = LoadSprite(Root + "/Art/Icons/el_" + e.ToString().ToLowerInvariant() + ".png");
             db.keyArt = LoadSprite(Root + "/Art/KeyArt/keyart.jpg");
+            var pers = (Personality[])Enum.GetValues(typeof(Personality));
+            db.personalityIcons = new Sprite[pers.Length];
+            foreach (var p in pers) db.personalityIcons[(int)p] = LoadSprite(Root + "/Art/Icons/pers_" + p.ToString().ToLowerInvariant() + ".png");
+            db.scrollIcon = LoadSprite(Root + "/Art/Items/item_scroll.png");
+            db.tomeIcon = LoadSprite(Root + "/Art/Items/item_tome.png");
+            if (db.contentVersion < 4)
+            {
+                gacha.baseRate5 = 0.05f;
+                db.interactTapsPerDay = 15;
+                foreach (var fxName in new[] { "EmberBurst", "EmberCataclysm" })
+                {
+                    var fxa = AssetDatabase.LoadAssetAtPath<BattleEffect>(Data + "/Effects/" + fxName + ".asset");
+                    if (fxa != null && fxa.displayName.StartsWith("Fire")) { fxa.displayName = fxa.displayName.Replace("Fire", "Ember"); EditorUtility.SetDirty(fxa); }
+                }
+            }
             db.homeMusic = AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Audio/Music/music_home.wav");
             db.battleMusic = AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Audio/Music/music_battle.wav");
             db.storyMusic = AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Audio/Music/music_story.wav");
@@ -197,7 +214,7 @@ namespace Aetherweave.EditorTools
                 {
                     var ch = Asset<CharacterData>(Data + "/Characters/" + jc.id + ".asset");
                     ch.id = jc.id; ch.displayName = jc.name; ch.title = jc.title; ch.rarity = jc.rarity;
-                    ch.element = Parse(jc.element, Element.Fire); ch.role = Parse(jc.role, Role.DPS); ch.weapon = jc.weapon;
+                    ch.element = Parse(jc.element, Element.Ember); ch.role = Parse(jc.role, Role.DPS); ch.weapon = jc.weapon;
                     ch.personality = Parse(jc.personality, Personality.Cool); ch.quote = jc.quote;
                     ch.portrait = LoadSprite(Root + "/Art/Portraits/" + jc.id + ".png");
                     ch.skill = new SkillData { name = jc.skillName, type = Parse(jc.skillType, SkillType.Strike), effect = skillFx[ch.element] };
@@ -226,7 +243,7 @@ namespace Aetherweave.EditorTools
             foreach (var je in c.enemies)
             {
                 var e = Asset<EnemyData>(Data + "/Enemies/" + je.id + ".asset");
-                e.id = je.id; e.displayName = je.name; e.element = Parse(je.element, Element.Fire); e.description = je.desc;
+                e.id = je.id; e.displayName = je.name; e.element = Parse(je.element, Element.Ember); e.description = je.desc;
                 e.tier = Mathf.Max(1, je.tier);
                 e.hpMultiplier = je.hpMul; e.atkMultiplier = je.atkMul; e.defMultiplier = je.defMul > 0 ? je.defMul : 1f; e.speed = je.speed; e.isBoss = je.boss;
                 e.trait = Parse(je.trait, MonsterTrait.None); e.traitChance = je.traitChance; e.traitPower = je.traitPower; e.weakenChance = 0f;
@@ -337,6 +354,7 @@ namespace Aetherweave.EditorTools
 
             BuildShop(shop, c.shop, db);
             BuildEvents(c, db);
+            BuildTowers(c, db);
             if (c.redeemCodes != null)
             {
                 db.redeemCodes = new List<RedeemCode>();
@@ -373,6 +391,7 @@ namespace Aetherweave.EditorTools
                 ev.featuredHero = db.Character(je.hero);
                 ev.background = db.Background(je.background);
                 ev.currencyName = je.currencyName;
+                ev.music = string.IsNullOrEmpty(je.music) ? null : AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Audio/Music/" + je.music + ".wav");
                 ev.currencyIcon = LoadSprite(Root + "/Art/Items/item_" + je.currencyIcon + ".png");
                 ev.missions = new List<EventMission>();
                 foreach (var jm in je.missions)
@@ -413,6 +432,44 @@ namespace Aetherweave.EditorTools
                 EditorUtility.SetDirty(ev);
                 db.events.RemoveAll(x => x == null || x.id == ev.id);
                 db.events.Insert(0, ev);
+            }
+        }
+
+        static void BuildTowers(JContent c, GameDatabase db)
+        {
+            if (c.towers == null) return;
+            foreach (var jt in c.towers)
+            {
+                Folder(Data + "/Towers/" + jt.id);
+                var t = Asset<TowerData>(Data + "/Towers/" + jt.id + ".asset");
+                t.id = jt.id; t.displayName = jt.name; t.subtitle = jt.subtitle; t.description = jt.desc; t.active = true;
+                t.background = db.Background(jt.background);
+                t.music = string.IsNullOrEmpty(jt.music) ? null : AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Audio/Music/" + jt.music + ".wav");
+                if (jt.accent != null && jt.accent.Length >= 3) t.accent = new Color(jt.accent[0], jt.accent[1], jt.accent[2], 1f);
+                t.rule = Parse(jt.rule, TowerRule.None); t.maxRarity = jt.maxRarity;
+                t.floors = new List<TowerFloor>();
+                for (int i = 0; i < jt.floors.Count; i++)
+                {
+                    var jf = jt.floors[i];
+                    var st = Asset<StageData>(Data + "/Towers/" + jt.id + "/Floor" + (i + 1).ToString("00") + ".asset");
+                    st.id = jt.id + "-" + (i + 1); st.displayName = jt.name + " · Floor " + (i + 1); st.chapter = 9; st.level = jf.level; st.isBoss = (i + 1) % 5 == 0;
+                    st.background = t.background;
+                    st.waves = new List<EnemyWave>();
+                    foreach (var w in jf.waves)
+                    {
+                        var wave = new EnemyWave();
+                        foreach (var id in w.enemies) { var en = db.Enemy(id); if (en != null) wave.enemies.Add(en); }
+                        st.waves.Add(wave);
+                    }
+                    st.introScene = null; st.outroScene = null;
+                    EditorUtility.SetDirty(st);
+                    var f = new TowerFloor { stage = st, requiredElement = Parse(jf.element, Element.Ember), rewards = new List<RewardItem>() };
+                    foreach (var r in jf.rewards) f.rewards.Add(new RewardItem { kind = Parse(r.kind, ShopItemKind.Gold), amount = r.amount });
+                    t.floors.Add(f);
+                }
+                EditorUtility.SetDirty(t);
+                db.towers.RemoveAll(x => x == null || x.id == t.id);
+                db.towers.Add(t);
             }
         }
 

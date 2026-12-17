@@ -115,6 +115,121 @@ namespace Aetherweave
             return r;
         }
 
+        /// <summary>A grid with a fixed number of columns.</summary>
+        public static RectTransform GridCols(Transform parent, Vector2 cell, int count, int cols, float spacing = 16)
+        {
+            var g = UI.Node("Grid", parent);
+            var grid = UI.Grid(g, cell, new Vector2(spacing, spacing));
+            grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            grid.constraintCount = Mathf.Max(1, cols);
+            int rows = Mathf.CeilToInt(count / (float)Mathf.Max(1, cols));
+            UI.Size(g, -1, Mathf.Max(0, rows * (cell.y + spacing) - spacing));
+            return g;
+        }
+
+        /// <summary>Team / Presets / Interact tabs shown at the top of the team screens.</summary>
+        public static void TeamTabs(Transform parent, int active)
+        {
+            var row = Row(parent, 70, 12);
+            string[] names = { "Team", "Presets", "Interact" };
+            for (int i = 0; i < names.Length; i++)
+            {
+                int k = i;
+                var b = UI.Button(row, names[i], () =>
+                {
+                    if (k == 2) GameRoot.I.Navigate(ScreenId.Interact);
+                    else { TeamScreen.Tab = k; GameRoot.I.Navigate(ScreenId.Team); }
+                }, i == active ? BtnStyle.Gold : BtnStyle.Dark, i == 0 ? 34 : 28);
+                UI.Size(b, i == 0 ? 200 : 180, 64);
+                if (k == 2 && Game.PetsLeftAll() > 0)
+                {
+                    var dot = UI.Image(b.transform, UI.Pink, UI.Heart, "Dot");
+                    UI.Place(dot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-14, -12), new Vector2(20, 20));
+                }
+            }
+        }
+
+        /// <summary>
+        /// A compact team strip for menus before battle: the current team plus preset shortcuts (two pages of five),
+        /// so the team can be swapped without leaving. check (optional) marks heroes that break a rule.
+        /// </summary>
+        public static RectTransform MiniTeam(Transform parent, Action onChanged, Func<CharacterData, bool> check = null)
+        {
+            var box = UI.Panel(parent, new Color(0, 0, 0, 0.35f));
+            UI.Size(box, -1, 214);
+            var team = UI.Node("Team", box.transform);
+            UI.Place(team, new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -14), new Vector2(660, 190));
+            UI.HLayout(team, 10);
+            var t = Game.Save.team;
+            for (int i = 0; i < 5; i++)
+            {
+                var c = string.IsNullOrEmpty(t[i]) ? null : Game.DB.Character(t[i]);
+                var cell = UI.Node("Slot" + i, team);
+                UI.Size(cell, 120, 186);
+                if (c == null)
+                {
+                    var e = UI.Image(cell, new Color(1, 1, 1, 0.06f), UI.Rounded, "Empty");
+                    UI.Place(e.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(120, 150));
+                    continue;
+                }
+                bool ok = check == null || check(c);
+                var fr = UI.Image(cell, ok ? UI.RarityColor(c.rarity) : (Color)UI.Red, UI.Rounded, "Frame");
+                UI.Place(fr.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(120, 150));
+                var h = Game.Owned(c.id);
+                var pb = PortraitBox(fr.transform, c.GetPortrait(h != null ? h.costume : 0), c.GetTint(h != null ? h.costume : 0));
+                UI.Fill(pb.rectTransform, 3, 3, 3, 3);
+                var ei = UI.ElementIcon(fr.transform, c.element, 28);
+                UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), new Vector2(28, 28));
+                if (!ok)
+                {
+                    var x = UI.Image(fr.transform, new Color(0.6f, 0.05f, 0.1f, 0.55f), UI.White, "Bad");
+                    UI.Fill(x.rectTransform, 3, 3, 3, 3);
+                    var xt = UI.Text(x.transform, "Not allowed", 18, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                    UI.Fill(xt.rectTransform);
+                }
+                var lv = UI.Text(cell, c.ShortName + (h != null ? "  Lv " + h.level : ""), 17, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
+                UI.Place(lv.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(130, 32));
+            }
+
+            var right = UI.Node("Presets", box.transform);
+            right.anchorMin = new Vector2(0, 0); right.anchorMax = new Vector2(1, 1);
+            right.offsetMin = new Vector2(700, 14); right.offsetMax = new Vector2(-16, -14);
+            UI.VLayout(right, 8);
+            var head = Row(right, 44, 8);
+            var hl = UI.Text(head, "Presets", 22, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            UI.Size(hl, 86, 44);
+            int page = Mathf.Clamp(Game.Save.presetPage, 0, 1);
+            for (int p = 0; p < 2; p++)
+            {
+                int pp = p;
+                var pb = UI.Button(head, (p * 5 + 1) + "-" + (p * 5 + 5), () => { Game.Save.presetPage = pp; Game.Commit(); if (onChanged != null) onChanged(); }, p == page ? BtnStyle.ChipOn : BtnStyle.Chip, 18);
+                UI.Size(pb, 66, 40);
+            }
+            var edit = UI.Button(head, "Edit team", () => { TeamScreen.Tab = 0; GameRoot.I.Navigate(ScreenId.Team); }, BtnStyle.Ghost, 18);
+            UI.Size(edit, 112, 40);
+            var presets = Game.Presets();
+            var grid = UI.Node("Shortcuts", right);
+            UI.Size(grid, -1, 120);
+            var gl = UI.Grid(grid, new Vector2(118, 56), new Vector2(8, 8));
+            gl.constraint = GridLayoutGroup.Constraint.FixedColumnCount; gl.constraintCount = 3;
+            for (int i = page * 5; i < page * 5 + 5; i++)
+            {
+                int idx = i;
+                bool empty = Game.PresetEmpty(i);
+                string nm = presets[i].name;
+                if (nm.Length > 10) nm = nm.Substring(0, 10);
+                var b = UI.Button(grid, (i + 1) + ". " + nm, () =>
+                {
+                    if (empty) { GameRoot.I.Toast("Preset " + (idx + 1) + " is empty. Save one in Team > Presets."); return; }
+                    if (!Game.LoadPreset(idx)) { GameRoot.I.Toast("None of that preset's heroes are owned"); return; }
+                    AudioManager.I.Sfx("click");
+                    if (onChanged != null) onChanged();
+                }, empty ? BtnStyle.Dark : BtnStyle.Chip, 17);
+                if (empty) { var cg = b.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.5f; }
+            }
+            return box.rectTransform;
+        }
+
         public static RectTransform GridOf(Transform parent, Vector2 cell, int count, float width = 1760)
         {
             var g = UI.Node("Grid", parent);
