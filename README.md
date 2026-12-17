@@ -23,7 +23,7 @@ Set the Game view to 16:9 (1920x1080 works best). Progress is saved to PlayerPre
 
   | Archetype | Class | Plays like | Heroes |
   | --- | --- | --- | --- |
-  | Honorable | **Guardian** | Tank: taunts and shields the party, takes 15% less damage | Bartholomew, Sir Lucien, Hector |
+  | Honorable | **Guardian** | Tank: taunts and shields the party, takes 8% less damage | Bartholomew, Sir Lucien, Hector |
   | Muscular | **Striker** | Attack: big single hits and cleaves, +10% damage | Durgan, Brannoc, Bram |
   | Edgy | **Afflictor** | Status: poison (damage each turn) and paralysis (foes lose turns); attacks may poison | Vesper, Noct, Griff |
   | Cool | **Controller** | Slows: foes lose speed, get pushed back in the turn order and hit softer; +30% damage to slowed foes | Ishan, Reyn, Ozric |

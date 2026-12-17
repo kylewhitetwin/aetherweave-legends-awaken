@@ -55,7 +55,7 @@ namespace Aetherweave
         [Range(0, 1)] public float hexDefenseDown = 0.3f;
         public float pouncePower = 1.7f;
         public float pounceTeamEnergy = 15f;
-        [Range(0, 1)] public float guardShield = 0.15f;
+        [Range(0, 1)] public float guardShield = 0.12f;
         [Range(0, 1)] public float healPercent = 0.12f;
         public float healAtkRatio = 0.6f;
         [Range(0, 1)] public float rallyAtkUp = 0.25f;
@@ -68,7 +68,7 @@ namespace Aetherweave
         public float ripostePower = 2.0f;
         [Tooltip("Counterattack power while a Duelist's Riposte stance holds.")]
         public float counterPower = 0.9f;
-        public float trickPower = 1.6f;
+        public float trickPower = 1.75f;
         [Range(0, 1)] public float inspireAtkUp = 0.25f;
         [Range(0, 1)] public float inspireSpdUp = 0.15f;
 
@@ -87,16 +87,21 @@ namespace Aetherweave
         [Tooltip("Chance a Storm ultimate paralyzes each enemy.")]
         [Range(0, 1)] public float stormParalyzeChance = 0.6f;
 
+        [Tooltip("Chance an enemy attacks a taunting hero instead of choosing its own target.")]
+        [Range(0, 1)] public float tauntChance = 0.55f;
+
         [Header("Class passives")]
-        [Range(0, 0.6f)] public float guardianDamageTaken = 0.15f;
+        [Range(0, 0.6f)] public float guardianDamageTaken = 0.08f;
         public float strikerDamage = 0.1f;
         [Range(0, 1)] public float afflictorPoisonChance = 0.2f;
         public float controllerVsSlowed = 0.3f;
         public float supportStartEnergy = 15f;
-        public float healerHealing = 0.2f;
+        public float healerHealing = 0.3f;
+        [Tooltip("Healer overheal: healing past full HP becomes a shield up to this share of the target's max HP.")]
+        [Range(0, 1)] public float healerOverhealCap = 0.2f;
         [Range(0, 1)] public float duelistCrit = 0.12f;
         public float duelistCritEnergy = 8f;
-        public float specialistPower = 0.05f;
+        public float specialistPower = 0.12f;
 
         [Header("Ultimate defaults")]
         public float novaPower = 2.6f;
@@ -107,7 +112,7 @@ namespace Aetherweave
         public float eclipsePower = 2f;
         [Range(0, 1)] public float sanctuaryHeal = 0.25f;
         [Range(0, 1)] public float sanctuaryShield = 0.1f;
-        [Range(0, 1)] public float bulwarkShield = 0.15f;
+        [Range(0, 1)] public float bulwarkShield = 0.1f;
         public float plaguePower = 1.6f;
         public float stormPower = 1.45f;
         public float stasisPower = 2.2f;
@@ -138,7 +143,7 @@ namespace Aetherweave
                 new RoleStats { role = Role.Vanguard, hp = 0.95f, atk = 1.12f, def = 0.9f, speed = 118 },
                 new RoleStats { role = Role.Afflictor, hp = 0.98f, atk = 1.05f, def = 0.92f, speed = 108 },
                 new RoleStats { role = Role.Controller, hp = 1.02f, atk = 1.08f, def = 0.95f, speed = 112 },
-                new RoleStats { role = Role.Specialist, hp = 1f, atk = 1.06f, def = 0.98f, speed = 108 },
+                new RoleStats { role = Role.Specialist, hp = 1.06f, atk = 1.08f, def = 1.02f, speed = 108 },
             };
         }
         public float growthPerLevel = 0.07f;

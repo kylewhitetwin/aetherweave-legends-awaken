@@ -389,11 +389,11 @@ namespace Aetherweave
         void Trick(BattleUnit u, BattleUnit t, float p, BattleEffect fx, List<BattleEvent> ev)
         {
             BattleUnit hurt = null;
-            foreach (var a in Allies(u)) if (a.HpRatio < 0.45f && (hurt == null || a.HpRatio < hurt.HpRatio)) hurt = a;
+            foreach (var a in Allies(u)) if (a.HpRatio < 0.5f && (hurt == null || a.HpRatio < hurt.HpRatio)) hurt = a;
             if (hurt != null)
             {
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Trick: Patch Up" });
-                Heal(u, hurt, hurt.maxHp * 0.22f * p / cfg.trickPower + u.atk * 0.8f, ev, fx);
+                Heal(u, hurt, hurt.maxHp * 0.28f * p / cfg.trickPower + u.atk * 0.8f, ev, fx);
                 foreach (var a in Allies(u)) if (a != hurt) Heal(u, a, a.maxHp * 0.06f, ev, fx);
                 return;
             }
@@ -492,7 +492,7 @@ namespace Aetherweave
                     foreach (var a in al) avg += a.HpRatio;
                     avg /= Mathf.Max(1, al.Count);
                     var foes = Foes(u);
-                    if (avg < 0.55f)
+                    if (avg < 0.6f)
                     {
                         ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Gambit: Second Wind" });
                         foreach (var a in al) { Heal(u, a, a.maxHp * 0.28f * p, ev, ul.effect); AddShield(u, a, a.maxHp * 0.1f * p, ev, ul.effect); }
@@ -578,7 +578,7 @@ namespace Aetherweave
 
         BattleUnit PickTarget(List<BattleUnit> hs)
         {
-            foreach (var h in hs) if (h.taunt > 0) return h;
+            foreach (var h in hs) if (h.taunt > 0 && rng.NextDouble() < cfg.tauntChance) return h;
             if (rng.NextDouble() < cfg.enemyFocusWeakest)
             {
                 var t = hs[0];
@@ -736,9 +736,18 @@ namespace Aetherweave
             if (t.dead) return;
             int n = Mathf.RoundToInt(amount * (1f + (src != null ? src.healing : 0f)));
             if (n <= 0) return;
+            float over = t.hp + n - t.maxHp;
             t.hp = Mathf.Min(t.maxHp, t.hp + n);
-            if (src != null && src.isHero && src.cls == Role.Healer && t.isHero) t.buffs.RemoveAll(b => b.value < 0); // healers cleanse
+            bool healer = src != null && src.isHero && src.cls == Role.Healer && t.isHero;
+            if (healer) t.buffs.RemoveAll(b => b.value < 0); // healers cleanse
             ev.Add(new BattleEvent { type = BattleEventType.Heal, source = src, target = t, amount = n, effect = fx, element = src.element });
+            if (healer && over > 0)
+            {
+                // overheal: healing past full HP becomes a shield, up to a share of max HP
+                float room = t.maxHp * cfg.healerOverhealCap - t.shield;
+                float s = Mathf.Min(over, room);
+                if (s >= 1) AddShield(src, t, s, ev, fx);
+            }
         }
 
         void AddShield(BattleUnit src, BattleUnit t, float amount, List<BattleEvent> ev, BattleEffect fx)

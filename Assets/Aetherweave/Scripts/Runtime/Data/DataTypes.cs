@@ -78,14 +78,14 @@ namespace Aetherweave
         {
             switch (r)
             {
-                case Role.Tank: return "Guardian: takes 15% less damage. Taunts and shields the party.";
+                case Role.Tank: return "Guardian: takes 8% less damage. Taunts and shields the party.";
                 case Role.DPS: return "Striker: deals 10% more damage. Big single hits and cleaves.";
                 case Role.Afflictor: return "Afflictor: basic attacks and skills may poison (20%). Poison and paralysis.";
                 case Role.Controller: return "Controller: deals 30% more damage to slowed foes. Slowed foes act later and hit 20% softer.";
                 case Role.Support: return "Support: the party starts every battle with +15 energy (once per team). Buffs ATK, SPD and DEF.";
-                case Role.Healer: return "Healer: +20% healing, and heals cleanse debuffs. Heals and shields the party.";
+                case Role.Healer: return "Healer: +30% healing, heals cleanse debuffs, and overhealing becomes a shield (up to 20% max HP). Heals and shields the party.";
                 case Role.Vanguard: return "Duelist: +12% crit rate, and crits restore 8 energy. Fast strikes and counterattacks.";
-                case Role.Specialist: return "Specialist: +5% skill and ultimate power, and can equip any class's weapons. Skills adapt to the fight: heal, poison, execute or break.";
+                case Role.Specialist: return "Specialist: +12% skill and ultimate power, and can equip any class's weapons. Skills adapt to the fight: heal, poison, execute or break.";
             }
             return "";
         }
