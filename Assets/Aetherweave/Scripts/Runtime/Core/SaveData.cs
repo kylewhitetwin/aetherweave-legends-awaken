@@ -143,6 +143,8 @@ namespace Aetherweave
         public string homeBg = "";
         public DungeonSave dungeon = new DungeonSave();
         public int migrated;
+        /// <summary>1 once gems were rescaled for the 100-gem summon (old balances x0.625).</summary>
+        public int economy;
         public List<MailSave> mail = new List<MailSave>();
         public List<string> mailDelivered = new List<string>();
         public List<string> liked = new List<string>();   // favourite heroes (sort first)

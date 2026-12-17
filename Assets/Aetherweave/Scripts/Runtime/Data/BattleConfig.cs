@@ -192,8 +192,8 @@ namespace Aetherweave
         [Range(0, 1)] public float enemyFocusWeakest = 0.6f;
 
         [Header("Rewards")]
-        public int firstClearGems = 300;
-        public int repeatGems = 40;
+        public int firstClearGems = 200;
+        public int repeatGems = 25;
         public int goldBase = 300;
         public int goldPerLevel = 80;
         public int xpRewardBase = 60;

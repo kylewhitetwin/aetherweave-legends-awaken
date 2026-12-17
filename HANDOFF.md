@@ -12,14 +12,14 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthrop
 | Phone pass 1 (fit to screen, tap effect, bigger tabs and touch areas, Back button, mini-game drag) | Built after the owner's first phone screenshots. Not yet re-checked on the phone. |
 | Phone pass 2 (Settings, long-press details, vibration, backup codes, notifications, mail) | Compiles and passes tests. **Not yet run in Unity or on a phone.** |
 | Voices, legacy cleanup, shop keepers | Compiles and passes tests. **Not yet run in Unity.** A listening preview of the voices was approved for a trial. |
-| Checks | `Tools/compile_check.sh` OK, `Tools/sim/test.sh` 48/48 pass, Android-only code compiles against stand-ins, and the simulators show unchanged balance. |
+| Checks | `Tools/compile_check.sh` OK, `Tools/sim/test.sh` 51/51 pass, Android-only code compiles against stand-ins, and the simulators show unchanged balance. |
 
 **First thing next session:** ask the owner to open Unity, accept the **content update to v12** (it adds the shop keepers), let it import the Mobile Notifications package, build the APK, and send screenshots of Settings, a long-press in battle, the mailbox and the shop. Red errors in the Console come first.
 
 ## The owner's rules and preferences (keep these)
 - **Every playable character is male.** Non-playable people mentioned in stories (mothers, a grandmother, a ship captain) can be any gender. Only playable heroes, and bosses based on them, must use male pronouns. The same goes for voices: they're pitched male (80-200 Hz).
 - **Each archetype is a class.** Honorable is Guardian (tank), Muscular is Striker (attack), Edgy is Afflictor (poison and paralysis), Cool is Controller (slows), Cute is Support (buffs), Princely is Healer, Suave is Duelist (crit and counter), and Roguish is Specialist (adaptive, and can use any class's weapons). Each class has 3 heroes. A hero's class comes from their personality (`CharacterData.Class`).
-- **Weapons fit their whole class.** Any hero can equip any weapon of their class, signature weapons included (a signature is "built for" its hero, not locked to him). Specialists can wield any class's weapon. Equipping is done from the **Weapon and Relic dropdowns on the hero's Stats tab** (`HeroDetailScreen.EquipRow`/`ShowMenu`, using `GameRoot.Popup`). The Gear tab still lists everything as well.
+- **Class weapons fit their whole class; signatures fit their own hero only** (owner's call, December 2026). Specialists can wield any class's weapon, but not someone else's signature. `Game.AfterLoad` takes a signature off any other hero in an older save. Equipping is done from the **Weapon and Relic dropdowns on the hero's Stats tab** (`HeroDetailScreen.EquipRow`/`ShowMenu`, using `GameRoot.Popup`). The Gear tab was removed because it repeated the Stats tab.
 - **Healers stay in the game, but no class should be mandatory** ("a strong pick but not a requirement"). Balance has to be checked against several team compositions.
 - **The UI redesign is on hold** ("put a pin in it"). Phone fixes are fine; don't restyle unless asked.
 - **The art is prototype art.** Several images have artists' signatures in a corner. The owner should confirm permission before any public release.
@@ -69,7 +69,7 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthrop
 - **Mail** (`Core/MailSys.cs`, `UI/MailUI.cs`, **Aetherweave > Labs > Mail Lab**):
   - The Mail button on Home shows a count badge.
   - Mail lives in `SaveData.mail`, and each id is delivered once (`mailDelivered`). Rewards are paid through `Shop.Grant`.
-  - Sources: `MailSys.BuiltIn` (Bartholomew's 1,600 Aether Gems test mail, and Brannoc's 10 Fang Crystals) and `GameDatabase.mail`.
+  - Sources: `MailSys.BuiltIn` (Bartholomew's 1,000 Aether Gems test mail, and Brannoc's 10 Fang Crystals) and `GameDatabase.mail`.
   - Mail Lab can "send to my save now" (this PC) or "add to the game" (every player, once, on the next build). There's no server.
 - **Voices** (`Core/VoiceSynth.cs`, `Core/Voice.cs`): babble speech, like Animal Crossing.
   - VoiceSynth is plain C# additive synthesis: harmonics shaped by vowel formants, plus consonant noise, breath and growl.
@@ -90,7 +90,7 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthrop
 
 ## Home, team and hero page (latest round)
 - **Home** is the companion plus one large featured-banner card on the right (`HomeScreen.BuildMenu`). The menu buttons are gone, because everything is in the top bar. Backdrop, Login and Mail sit in a column on the left. The top bar's **Events** tab is gold.
-- **The daily supply comes with the login reward:** `Login.Check` adds `dailyGems` (800) every day, plus `loginDay7Gems` on day 7, and sets `lastDaily`. The calendar shows the gems on each day.
+- **The daily supply comes with the login reward:** `Login.Check` adds `dailyGems` (500) every day, plus `loginDay7Gems` on day 7, and sets `lastDaily`. The calendar shows the gems on each day.
 - **Auto party:** `Game.AutoTeam()` puts the five strongest owned heroes by power in the team (ties go to rarity). It's on the Team screen (Auto and Clear) and in the sixth cell of the battle-prep presets grid.
 - **Hero page:**
   - Tap the art or **View art** to open `UI/ArtViewer.cs`. It's a full-screen viewer: pinch or scroll to zoom, drag to pan, double-tap to zoom, tap to hide the controls. It also switches unlocked outfits, cycles the backdrop (dark, element glow, home) and plays a voice line with a caption.
@@ -104,6 +104,35 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthrop
   - **Stat change preview**: every dropdown option shows what it would change (Power, HP, ATK, DEF and SPD, in green or red). It's worked out by `HeroExtras.Preview`, which tries the item on and puts it back without saving.
   - **Best-fit badges**: weapons are marked ★ Signature (the hero's own) or Class fit. Relics are marked Best fit (2+ effects the class wants) or Good fit (1), using `HeroExtras.Wants(Role)`. Best fits are listed first.
   - **Photo mode** (Photo in the art viewer): hides the controls and lets the player choose No frame, Gold frame or Name card (name, title, stars and an AETHERWEAVE mark). Zooming and dragging still pose the art. Take photo reads the frame with `Texture2D.ReadPixels` (no extra Unity module needed). `PhotoSaver` writes a PNG to persistentDataPath/Photos and, on Android, adds it to the phone's gallery through MediaStore.
+
+## Top bar, Heroes area and economy (latest round)
+- **Rowan is now Linden Thistlebrook.** His id is still `rowan` (saves, tests and asset names), only the shown name changed. Content version 13 renames him and every story line that mentions him.
+- **Top bar:** the account chip, then a gold **Home** house button (styled like the settings gear), then Campaign, Events (gold), Summon (teal, `BtnStyle.Teal`), Heroes and Shop, each with an icon left of its label. Team and Home tabs are gone. The current tab looks pressed in (`PressedLook` in TouchFX.cs) and tapping it does nothing, so a tab can't reload itself. `GameRoot.NavGroup` maps sub-screens to their tab: the hero page, Build Team and Interact count as Heroes, and an event, tower or dungeon counts as Events.
+- **Stamina** opens a dropdown under the counter (`StaminaUI.ShowDropdown`, built on `GameRoot.Dropdown`) instead of a window. The window (`ShowRefill`) is still used when a mission needs more stamina.
+- **Heroes area:** a tab row (`Widgets.HeroTabs`): **Heroes**, **Build Team** (the old Team screen, with Current team and Presets chips) and **Interact**. On Build Team, Power, Auto and Clear sit above the five slots, and the same search bar as Heroes (`HeroFilter`, with shared filters) separates the team from the roster. Back from Build Team or Interact goes to Heroes.
+- **Hero page tabs** are Stats, Ascend, Skills, Bond & Stories and Costumes (Costumes is index 4 now). Changing tab redraws only the tab row and body (`ShowTab`). `IdleBreath` runs on one shared clock, so even a full rebuild doesn't make the art jump.
+- **Icons:** `Tools/art/draw_icons.py` draws flat icons into `Art/Icons/ui_*.png`: top bar tabs, Home, shop counters and event tabs. The content update loads them into `GameDatabase.menuIcons` (keys `nav_*`, `home`, `shop_*`, `ev_*`), and `UI.IconLabel` puts one left of a button's label. The same script makes `Art/AppIcon/app_icon.png` (Tezca's face, the featured hero). `AndroidBuild.ApplySettings` sets it as the app icon.
+- **Login calendar:** each day shows the gem and Fang Crystal icons side by side with their amounts. The Weapon banner button was removed.
+- **Economy: a summon costs 100 gems, so a ten-summon costs 1,000** (it was 160 and 1,600). Every other gem amount was scaled by the same 0.625, so each reward still buys the same number of summons:
+  | | Before | Now |
+  |---|---|---|
+  | Starting gems | 4,800 | 3,000 |
+  | Daily supply (login) | 800 | 500 |
+  | Login day 7 bonus | 300 | 200 |
+  | Campaign first clear / repeat | 300 / 40 | 200 / 25 |
+  | Story first read | 50 | 30 |
+  | Tower milestone floors | 100 | 60 |
+  | Mini-game 30 points / AETHERWEAVE code | 300 | 200 |
+  | Test mail (Bartholomew) | 1,600 | 1,000 |
+  | Stamina refill | 60 | 40 |
+  | Lucky Ticket / Summon Ticket / ten tickets | 100 / 160 / 1,500 | 60 / 100 / 950 |
+  | Fang Crystal | 180 | 110 |
+  | Silver / Gold Totem / ten Gold | 60 / 150 / 1,200 | 40 / 95 / 750 |
+  | Gold Sack (6,000 gold) | 100 | 60 |
+  | Gem Exchange (5,000 gold) / Aether Chest (40,000 gold) | 100 / 1,000 gems | 60 / 600 gems |
+  | Event store gems (150 Sunfeathers) | 100 gems | 60 gems |
+
+  Older saves have their gem balance scaled by 0.625 once (`SaveData.economy`, `Game.AfterLoad`), so the same gems buy the same number of summons. Content version 13 writes the new costs into the Gacha config, the battle config and the database.
 
 ## Key balance decisions (and why)
 - **Ascension:** +1.5% stats per rank, up to +9, +12 or +15 by rarity. Duplicates give 10, 20 or 40 Totems. (`HeroSave.awakening` and `awakeningBonus` are the ascension rank under an old name.)
@@ -125,7 +154,7 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthrop
 ## Known issues and open questions
 1. **Phone pass 2, voices and shop keepers are untested in Unity or on the phone.** Expect a few layout overflows from the bigger text and the new popups. The Settings modal is the tallest new UI (about 900 of 984 units).
 2. **packages-lock.json** updates when Unity next opens and imports Mobile Notifications. Commit it afterwards.
-3. **Verdant roster gap:** 2 of the 5 Verdant heroes are Healers (Elden and Rowan), so Prism Spire's Verdant-only floors from 15 up need one of them. Still undecided.
+3. **Verdant roster gap:** 2 of the 5 Verdant heroes are Healers (Elden and Linden), so Prism Spire's Verdant-only floors from 15 up need one of them. Still undecided.
 4. **Economy pacing is unchecked:** gem, Fang Crystal and Totem income against costs (+15 on a 5★ needs 300 Totems). It needs a 30-90 day player simulation.
 5. **The simulator plays on Auto with simple targeting,** so real players will find content a little easier than the numbers suggest.
 6. **Art notes:** Finn's art looks feral or Edgy, but he's a Suave Duelist (the owner kept it). Kael's portrait is a waist-up shot on a light background. Shadow Tezca and the four Threadbound bosses use tinted hero portraits. The Mail button uses a drawn envelope until a `mail` menu icon is added.

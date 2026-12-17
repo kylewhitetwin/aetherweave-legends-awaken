@@ -140,6 +140,7 @@ namespace Aetherweave
         readonly EventData e;
         int tab;
         static readonly string[] Tabs = { "Event Story", "Event Store", "Mini-game" };
+        static readonly string[] TabIcons = { "ev_story", "ev_store", "ev_minigame" };
 
         // mini-game state
         class Drop { public RectTransform rt; public Image img; public int kind; public float speed, spin; }
@@ -171,8 +172,9 @@ namespace Aetherweave
             for (int i = 0; i < Tabs.Length; i++)
             {
                 int k = i;
-                var b = UI.Button(tabsRow, Tabs[i], () => { tab = k; StartTab = k; Rebuild(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 26);
+                var b = UI.Button(tabsRow, Tabs[i], () => { if (tab == k) return; tab = k; StartTab = k; Rebuild(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 26);
                 UI.Size(b, 300, 62);
+                UI.IconLabel(b, Game.DB.MenuIcon(TabIcons[i]), 46);
             }
             var area = UI.Node("Content", root);
             area.anchorMin = Vector2.zero; area.anchorMax = Vector2.one;

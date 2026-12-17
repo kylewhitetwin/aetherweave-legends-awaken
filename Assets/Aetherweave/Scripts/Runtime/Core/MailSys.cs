@@ -46,7 +46,7 @@ namespace Aetherweave
                 from = "Bartholomew",
                 title = "A gift for the Weaver",
                 body = "Weaver,\n\nThe Arches feel less empty with you awake. The guild pooled what Aether it could spare so you can call new allies to our side.\n\nSpend it well, and come home safe.\n\nBartholomew",
-                rewards = new List<MailReward> { new MailReward { kind = ShopItemKind.Gems, amount = 1600 } },
+                rewards = new List<MailReward> { new MailReward { kind = ShopItemKind.Gems, amount = 1000 } },
             },
             new MailDef
             {
@@ -122,7 +122,7 @@ namespace Aetherweave
 
         public static string RewardText(MailReward r) { return EventSys.RewardText(Game.DB.ActiveEvent, r.kind, r.amount); }
 
-        /// <summary>Pays out a mail's rewards. Returns the lines to show ("+1,600 Aether Gems").</summary>
+        /// <summary>Pays out a mail's rewards. Returns the lines to show ("+1,000 Aether Gems").</summary>
         public static List<string> Claim(MailSave m)
         {
             var lines = new List<string>();

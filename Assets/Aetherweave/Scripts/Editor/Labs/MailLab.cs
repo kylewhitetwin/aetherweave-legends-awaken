@@ -26,7 +26,7 @@ namespace Aetherweave.EditorTools
                 from = "Aetherweave",
                 title = "A gift",
                 body = "Thank you for playing, Weaver.",
-                rewards = new List<MailReward> { new MailReward { kind = ShopItemKind.Gems, amount = 1600 } },
+                rewards = new List<MailReward> { new MailReward { kind = ShopItemKind.Gems, amount = 1000 } },
             };
         }
 
@@ -52,7 +52,7 @@ namespace Aetherweave.EditorTools
                 EditorGUILayout.EndHorizontal();
             }
             if (GUILayout.Button("+ Add item", GUILayout.Width(120))) draft.rewards.Add(new MailReward());
-            EditorGUILayout.HelpBox("Pull currency is Gems (160 per summon, 1,600 for ten). Gear and AwakeningShard are retired and give nothing.", MessageType.None);
+            EditorGUILayout.HelpBox("Pull currency is Gems (100 per summon, 1,000 for ten). Gear and AwakeningShard are retired and give nothing.", MessageType.None);
 
             GUILayout.Space(8);
             EditorGUILayout.BeginHorizontal();

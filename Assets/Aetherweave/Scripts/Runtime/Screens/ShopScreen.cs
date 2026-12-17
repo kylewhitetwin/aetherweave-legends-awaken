@@ -13,6 +13,7 @@ namespace Aetherweave
         public static ShopSection StartSection = (ShopSection)(-1);
         static readonly ShopSection[] Order = { ShopSection.Deals, ShopSection.Summoning, ShopSection.TotemHall, ShopSection.Supplies, ShopSection.Exchange };
         static readonly string[] SectionNames = { "Daily Deals", "Armory", "Summoning", "Supplies", "Exchange", "Totem Hall" };
+        static readonly string[] SectionIcons = { "shop_deals", "shop_armory", "shop_summoning", "shop_supplies", "shop_exchange", "shop_totems" };
         static readonly string[] SectionNotes =
         {
             "Limited offers that reset every day at midnight.",
@@ -143,8 +144,9 @@ namespace Aetherweave
             foreach (var sec0 in Order)
             {
                 var sec = sec0;
-                var b = UI.Button(tabs, SectionNames[(int)sec], () => { section = sec; Rebuild(); }, sec == section ? BtnStyle.Gold : BtnStyle.Dark, 24);
+                var b = UI.Button(tabs, SectionNames[(int)sec], () => { if (section == sec) return; section = sec; Rebuild(); }, sec == section ? BtnStyle.Gold : BtnStyle.Dark, 24);
                 UI.Size(b, 250, 60);
+                UI.IconLabel(b, Game.DB.MenuIcon(SectionIcons[(int)sec]), 44);
                 if (sec == ShopSection.Deals && HasFreeDeal())
                 {
                     var dot = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");

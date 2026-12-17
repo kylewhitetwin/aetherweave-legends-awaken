@@ -35,7 +35,7 @@ namespace Aetherweave.EditorTools
                 {
                     SessionState.SetBool("aw.updateAsked", true);
                     if (EditorUtility.DisplayDialog("Aetherweave content update",
-                        "This version gives every shop counter its own keeper: Hildergrant (Daily Deals), Ishan (Summoning), Brannoc (Supplies), Marrek (Exchange) and Elden (Totem Hall)" + (db.contentVersion < 11 ? ", gives the Jadeheart Golem and Quetzal their own art, renames Noct's violin to a bone lute and fixes pronouns so every playable character is male" : "") + (db.contentVersion < 6 ? ", and turns archetypes into classes (Guardian, Striker, Afflictor, Controller, Support, Healer, Duelist, Specialist) with new moves, poison, paralysis, slows and counters, class weapons, and rebalanced battles" : "") + (db.contentVersion < 5 ? ", plus the title screen, ascension and the Totem Hall, the Fangforge weapon banner, relics and the Wyrmroot Depths" : "") + (db.contentVersion < 4 ? ", plus two battle towers, move levels, the Ember element and a 5% 5-star rate" : "") + (db.contentVersion < 3 ? ", plus the Dawnfeather Festival event, stamina, the 5-Star Selector and the Account screen" : "") + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ".\n\n" +
+                        "This version gives skills their own cooldowns (3 to 5 turns, stronger skills wait longer), makes a ten-summon cost 1,000 gems with every gem reward and price scaled to match, and renames Rowan to Linden" + (db.contentVersion < 12 ? ". It also gives every shop counter its own keeper: Hildergrant (Daily Deals), Ishan (Summoning), Brannoc (Supplies), Marrek (Exchange) and Elden (Totem Hall)" : "") + (db.contentVersion < 11 ? ", gives the Jadeheart Golem and Quetzal their own art, renames Noct's violin to a bone lute and fixes pronouns so every playable character is male" : "") + (db.contentVersion < 6 ? ", and turns archetypes into classes (Guardian, Striker, Afflictor, Controller, Support, Healer, Duelist, Specialist) with new moves, poison, paralysis, slows and counters, class weapons, and rebalanced battles" : "") + (db.contentVersion < 5 ? ", plus the title screen, ascension and the Totem Hall, the Fangforge weapon banner, relics and the Wyrmroot Depths" : "") + (db.contentVersion < 4 ? ", plus two battle towers, move levels, the Ember element and a 5% 5-star rate" : "") + (db.contentVersion < 3 ? ", plus the Dawnfeather Festival event, stamina, the 5-Star Selector and the Account screen" : "") + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ".\n\n" +
                         "Update now? Monsters, stages, stage and event cutscenes, the shop, events, towers, weapons and the dungeon are rebuilt. Your heroes, hero stories and banners are kept; the pity and ascension settings are updated.",
                         "Update now", "Later"))
                         Update(true);
@@ -163,6 +163,9 @@ namespace Aetherweave.EditorTools
             db.menuIcons = new List<NamedSprite>();
             foreach (var k in new[] { "campaign", "summon", "heroes", "team", "events", "shop", "daily", "background", "login" })
                 db.menuIcons.Add(new NamedSprite { key = k, sprite = LoadSprite(Root + "/Art/Icons/menu_" + k + ".png") });
+            // flat UI icons: top bar tabs, the Home button, shop counters and event tabs (Tools/art/draw_icons.py draws them)
+            foreach (var k in new[] { "nav_campaign", "nav_summon", "nav_shop", "nav_events", "nav_heroes", "home", "shop_deals", "shop_summoning", "shop_totems", "shop_supplies", "shop_exchange", "shop_armory", "ev_story", "ev_store", "ev_minigame" })
+                db.menuIcons.Add(new NamedSprite { key = k, sprite = LoadSprite(Root + "/Art/Icons/ui_" + k + ".png") });
             db.totemIcon = LoadSprite(Root + "/Art/Items/item_totem_hero.png");
             db.totem3Icon = LoadSprite(Root + "/Art/Items/item_totem_3.png");
             db.totem4Icon = LoadSprite(Root + "/Art/Items/item_totem_4.png");
@@ -185,8 +188,34 @@ namespace Aetherweave.EditorTools
                 battle.rallyCooldown = fresh.rallyCooldown; battle.venomCooldown = fresh.venomCooldown; battle.shockCooldown = fresh.shockCooldown;
                 battle.hinderCooldown = fresh.hinderCooldown; battle.riposteCooldown = fresh.riposteCooldown; battle.trickCooldown = fresh.trickCooldown;
                 battle.inspireCooldown = fresh.inspireCooldown; battle.maxSkillCooldown = fresh.maxSkillCooldown;
+                // gems: a summon costs 100 (1,000 for ten), and every gem amount is scaled by the same 0.625
+                battle.firstClearGems = fresh.firstClearGems; battle.repeatGems = fresh.repeatGems;
                 UnityEngine.Object.DestroyImmediate(fresh);
                 EditorUtility.SetDirty(battle);
+                var freshGacha = ScriptableObject.CreateInstance<GachaConfig>();
+                gacha.costPerPull = freshGacha.costPerPull;
+                UnityEngine.Object.DestroyImmediate(freshGacha);
+                EditorUtility.SetDirty(gacha);
+                var freshDb = ScriptableObject.CreateInstance<GameDatabase>();
+                db.startingGems = freshDb.startingGems; db.dailyGems = freshDb.dailyGems; db.loginDay7Gems = freshDb.loginDay7Gems;
+                db.storyFirstReadGems = freshDb.storyFirstReadGems; db.staminaRefillGems = freshDb.staminaRefillGems;
+                UnityEngine.Object.DestroyImmediate(freshDb);
+                // Rowan is now Linden (his id stays "rowan", so saves keep him)
+                var rw = db.Character("rowan");
+                if (rw != null && rw.displayName.StartsWith("Rowan")) { rw.displayName = "Linden" + rw.displayName.Substring(5); EditorUtility.SetDirty(rw); }
+                foreach (var guid in AssetDatabase.FindAssets("t:StoryScene"))
+                {
+                    var sc = AssetDatabase.LoadAssetAtPath<StoryScene>(AssetDatabase.GUIDToAssetPath(guid));
+                    if (sc == null) continue;
+                    bool changed = false;
+                    if (sc.title != null && sc.title.Contains("Rowan")) { sc.title = sc.title.Replace("Rowan", "Linden"); changed = true; }
+                    foreach (var ln in sc.lines)
+                    {
+                        if (ln.text != null && ln.text.Contains("Rowan")) { ln.text = ln.text.Replace("Rowan", "Linden"); changed = true; }
+                        if (ln.speakerNameOverride != null && ln.speakerNameOverride.Contains("Rowan")) { ln.speakerNameOverride = ln.speakerNameOverride.Replace("Rowan", "Linden"); changed = true; }
+                    }
+                    if (changed) EditorUtility.SetDirty(sc);
+                }
             }
             if (db.contentVersion < 9) MaleTextFixes(db);
             if (db.contentVersion < 6)

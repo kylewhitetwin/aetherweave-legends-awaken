@@ -141,19 +141,33 @@ namespace Aetherweave
         }
 
         /// <summary>Team / Presets / Interact tabs shown at the top of the team screens.</summary>
-        public static void TeamTabs(Transform parent, int active)
+        /// <summary>
+        /// The Heroes area's tabs: the hero list, Build Team (team and presets) and Interact (the lodge).
+        /// active: 0 Heroes, 1 Build Team, 2 Interact. The current tab looks pressed and does nothing when tapped.
+        /// </summary>
+        public static void HeroTabs(Transform parent, int active)
         {
-            var row = Row(parent, 70, 12);
-            string[] names = { "Team", "Presets", "Interact" };
+            var row = Row(parent, 74, 12);
+            string[] names = { "Heroes", "Build Team", "Interact" };
+            string[] icons = { "nav_heroes", "team", null };
             for (int i = 0; i < names.Length; i++)
             {
                 int k = i;
                 var b = UI.Button(row, names[i], () =>
                 {
-                    if (k == 2) GameRoot.I.Navigate(ScreenId.Interact);
-                    else { TeamScreen.Tab = k; GameRoot.I.Navigate(ScreenId.Team); }
-                }, i == active ? BtnStyle.Gold : BtnStyle.Dark, i == 0 ? 34 : 28);
-                UI.Size(b, i == 0 ? 200 : 180, 64);
+                    if (k == active) return;
+                    if (k == 0) GameRoot.I.Navigate(ScreenId.Heroes);
+                    else if (k == 1) { TeamScreen.Tab = 0; GameRoot.I.Navigate(ScreenId.Team); }
+                    else GameRoot.I.Navigate(ScreenId.Interact);
+                }, i == active ? BtnStyle.Gold : BtnStyle.Dark, 28);
+                UI.Size(b, i == 1 ? 260 : 220, 66);
+                var ic = UI.IconLabel(b, icons[i] != null ? Game.DB.MenuIcon(icons[i]) : UI.Heart, 44, icons[i] == null ? UI.Pink : (Color?)null);
+                if (i == active) b.gameObject.AddComponent<PressedLook>().Apply(true);
+                if (k == 0 && Game.UnreadAll() > 0)
+                {
+                    var dot = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");
+                    UI.Place(dot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-14, -12), new Vector2(18, 18));
+                }
                 if (k == 2 && Game.PetsLeftAll() > 0)
                 {
                     var dot = UI.Image(b.transform, UI.Pink, UI.Heart, "Dot");

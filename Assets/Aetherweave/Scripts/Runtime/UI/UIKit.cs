@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public enum BtnStyle { Gold, Dark, Ghost, Chip, ChipOn }
+    public enum BtnStyle { Gold, Dark, Ghost, Chip, ChipOn, Teal }
 
     /// <summary>Builds the gold-framed fantasy UI from code: procedural sprites, text, buttons, layouts and tweens.</summary>
     public static class UI
@@ -224,6 +224,7 @@ namespace Aetherweave
                 case BtnStyle.Gold: g.top = GoldLight; g.bottom = new Color32(185, 138, 53, 255); textColor = DarkText; Outline(img, new Color(1, 0.95f, 0.75f, 0.6f), 1.5f); break;
                 case BtnStyle.Dark: g.top = new Color32(69, 48, 95, 255); g.bottom = new Color32(29, 18, 49, 255); textColor = Gold; Outline(img, Line, 1.5f); break;
                 case BtnStyle.ChipOn: g.top = GoldLight; g.bottom = Gold; textColor = DarkText; break;
+                case BtnStyle.Teal: g.top = new Color32(92, 214, 214, 255); g.bottom = new Color32(22, 112, 138, 255); textColor = Color.white; Outline(img, new Color(0.75f, 1f, 1f, 0.6f), 1.5f); break;
                 case BtnStyle.Chip: g.top = new Color(0, 0, 0, 0.45f); g.bottom = new Color(0, 0, 0, 0.45f); textColor = Mute; Outline(img, Line, 1f); break;
                 default: g.top = new Color(1, 1, 1, 0.05f); g.bottom = new Color(1, 1, 1, 0.02f); textColor = Ink; Outline(img, Line, 1f); break;
             }
@@ -245,6 +246,26 @@ namespace Aetherweave
                 Fill(t.rectTransform, 10, 2, 10, 2);
             }
             return b;
+        }
+
+        /// <summary>Puts an icon on the left side of a button, with the label beside it.</summary>
+        public static Image IconLabel(Button b, Sprite icon, float size, Color? tint = null)
+        {
+            if (b == null) return null;
+            var t = b.GetComponentInChildren<Text>(true);
+            var ic = Image(b.transform, tint ?? Color.white, icon, "Icon");
+            ic.preserveAspect = true;
+            ic.raycastTarget = false;
+            if (icon == null) ic.color = Color.clear;
+            Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(size, size));
+            if (t != null)
+            {
+                t.alignment = TextAnchor.MiddleLeft;
+                Fill(t.rectTransform, 10 + size + 6, 2, 6, 2);
+                t.resizeTextForBestFit = true; t.resizeTextMinSize = Mathf.Max(12, t.fontSize - 8); t.resizeTextMaxSize = t.fontSize;
+                t.horizontalOverflow = HorizontalWrapMode.Wrap;
+            }
+            return ic;
         }
 
         /// <summary>Makes any graphic clickable.</summary>

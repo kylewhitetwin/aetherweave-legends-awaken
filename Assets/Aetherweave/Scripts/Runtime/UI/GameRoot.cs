@@ -202,7 +202,7 @@ namespace Aetherweave
             UI.HLayout(row, 10, 0, TextAnchor.MiddleLeft);
             // account chip: companion avatar, player name and level
             bool phone = UI.Phone;
-            var chip = UI.Button(row, null, () => Navigate(ScreenId.Account), BtnStyle.Dark);
+            var chip = UI.Button(row, null, () => NavTap(ScreenId.Account), BtnStyle.Dark);
             UI.Size(chip, 230, phone ? 80 : 70);
             var ring = UI.Image(chip.transform, UI.Gold, UI.Circle, "Ring");
             UI.Place(ring.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(56, 56));
@@ -215,30 +215,45 @@ namespace Aetherweave
             playerText = UI.Text(chip.transform, "", 21, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UI.Fill(playerText.rectTransform, 74, 6, 8, 6);
             navButtons[ScreenId.Account] = chip;
-            var navs = new[] { ScreenId.Home, ScreenId.Campaign, ScreenId.Events, ScreenId.Summon, ScreenId.Heroes, ScreenId.Team, ScreenId.Shop };
-            foreach (var id in navs)
+            chip.gameObject.AddComponent<PressedLook>();
+            // Home: a drawn house next to the account chip, styled like the settings gear
+            var home = UI.Button(row, null, () => NavTap(ScreenId.Home), BtnStyle.Dark);
+            UI.Size(home, phone ? 72 : 58, phone ? 72 : 58);
+            var house = UI.Image(home.transform, UI.Gold, Game.DB != null ? Game.DB.MenuIcon("home") : null, "House");
+            house.preserveAspect = true; house.raycastTarget = false;
+            UI.Place(house.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(phone ? 44 : 36, phone ? 44 : 36));
+            if (house.sprite == null) house.sprite = UI.Diamond;
+            home.gameObject.AddComponent<PressedLook>();
+            navButtons[ScreenId.Home] = home;
+            var navs = new[] { ScreenId.Campaign, ScreenId.Events, ScreenId.Summon, ScreenId.Heroes, ScreenId.Shop };
+            var icons = new[] { "nav_campaign", "nav_events", "nav_summon", "nav_heroes", "nav_shop" };
+            for (int n = 0; n < navs.Length; n++)
             {
-                var sid = id;
+                var sid = navs[n];
                 // phones get taller, thumb-sized tabs; the bar is 96 tall either way
-                // Events is gold so the live event stands out
-                var b = UI.Button(row, id.ToString(), () => Navigate(sid), id == ScreenId.Events ? BtnStyle.Gold : BtnStyle.Ghost, phone ? 25 : 22);
-                UI.Size(b, phone ? 138 : 134, phone ? 76 : 58);
-                navButtons[id] = b;
-                if (id == ScreenId.Heroes)
+                // Events is gold so the live event stands out; Summon is teal
+                var style = sid == ScreenId.Events ? BtnStyle.Gold : sid == ScreenId.Summon ? BtnStyle.Teal : BtnStyle.Ghost;
+                var b = UI.Button(row, sid.ToString(), () => NavTap(sid), style, phone ? 25 : 22);
+                UI.Size(b, phone ? 178 : 170, phone ? 76 : 58);
+                UI.IconLabel(b, Game.DB != null ? Game.DB.MenuIcon(icons[n]) : null, phone ? 46 : 40);
+                b.gameObject.AddComponent<PressedLook>();
+                navButtons[sid] = b;
+                if (sid == ScreenId.Heroes)
                 {
+                    // red: unread hero stories; heart: heroes who would like a visit (Interact lives under Heroes)
                     heroesDot = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");
                     UI.Place(heroesDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -10), new Vector2(16, 16));
-                }
-                if (id == ScreenId.Team)
-                {
-                    interactDot = UI.Image(b.transform, UI.Pink, UI.Heart, "Dot");
-                    UI.Place(interactDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -10), new Vector2(18, 18));
+                    interactDot = UI.Image(b.transform, UI.Pink, UI.Heart, "Heart");
+                    UI.Place(interactDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-34, -10), new Vector2(18, 18));
                 }
             }
             var spacer = UI.Node("Spacer", row); UI.Size(spacer, -1, -1, 1);
             staminaText = Counter(row, new Color32(127, 224, 122, 255));
-            var stBtn = staminaText.transform.parent.gameObject.AddComponent<Button>();
-            stBtn.onClick.AddListener(() => StaminaUI.ShowRefill());
+            var stPill = (RectTransform)staminaText.transform.parent;
+            var stBtn = stPill.gameObject.AddComponent<Button>();
+            stBtn.transition = Selectable.Transition.None;
+            stBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); StaminaUI.ShowDropdown(stPill); });
+            if (phone) UI.TouchPad(stPill, 6);
             var plus = UI.Text(staminaText.transform.parent, "+", 26, UI.Green, TextAnchor.MiddleRight, false, FontStyle.Bold);
             UI.Fill(plus.rectTransform, 0, 0, 10, 2);
             gemsText = Counter(row, new Color32(122, 216, 255, 255));
@@ -271,19 +286,42 @@ namespace Aetherweave
             avatar.sprite = comp != null ? comp.portrait : null;
             avatar.color = comp != null ? Color.white : Color.clear;
             goldText.text = Game.Save.gold.ToString("N0");
+            var group = NavGroup(CurrentId);
             foreach (var kv in navButtons)
             {
-                if (kv.Key == ScreenId.Account) continue;
-                bool on = kv.Key == CurrentId || (CurrentId == ScreenId.HeroDetail && kv.Key == ScreenId.Heroes) || ((CurrentId == ScreenId.InteractRoom || CurrentId == ScreenId.Interact) && kv.Key == ScreenId.Team) || ((CurrentId == ScreenId.Event || CurrentId == ScreenId.Tower || CurrentId == ScreenId.Dungeon) && kv.Key == ScreenId.Events);
+                bool on = kv.Key == group;
+                var look = kv.Value.GetComponent<PressedLook>();
+                if (look != null && look.On != on) look.Apply(on);
+                if (kv.Key == ScreenId.Account || kv.Key == ScreenId.Home) continue;
                 var txt = kv.Value.GetComponentsInChildren<Text>(true);
-                if (kv.Key == ScreenId.Events) { if (txt.Length > 0) { txt[0].color = UI.DarkText; txt[0].fontStyle = on ? FontStyle.BoldAndItalic : FontStyle.Bold; } continue; }
-                if (txt.Length > 0) txt[0].color = on ? UI.Gold : UI.Mute;
+                if (txt.Length == 0) continue;
+                if (kv.Key == ScreenId.Events) txt[0].color = UI.DarkText;
+                else if (kv.Key == ScreenId.Summon) txt[0].color = Color.white;
+                else txt[0].color = on ? UI.Gold : UI.Ink;
             }
             if (heroesDot != null) heroesDot.gameObject.SetActive(Game.UnreadAll() > 0);
             if (interactDot != null) interactDot.gameObject.SetActive(Game.PetsLeftAll() > 0);
         }
 
         // ---------- navigation ----------
+
+        /// <summary>The top bar tab a screen belongs to (the hero page, Build Team and Interact live under Heroes).</summary>
+        public static ScreenId NavGroup(ScreenId id)
+        {
+            switch (id)
+            {
+                case ScreenId.HeroDetail: case ScreenId.Team: case ScreenId.Interact: case ScreenId.InteractRoom: return ScreenId.Heroes;
+                case ScreenId.Event: case ScreenId.Tower: case ScreenId.Dungeon: return ScreenId.Events;
+                default: return id;
+            }
+        }
+
+        /// <summary>A top bar tab: does nothing while you are already on that screen (no reload), otherwise goes there.</summary>
+        void NavTap(ScreenId id)
+        {
+            if (CurrentId == id) return;
+            Navigate(id);
+        }
 
         public void Navigate(ScreenId id, object arg = null)
         {
@@ -382,6 +420,35 @@ namespace Aetherweave
             UI.Click(block, CloseModal, false);
             modals.Push(o.gameObject);
             return o;
+        }
+
+        /// <summary>A dropdown panel hanging under a top bar element. It grows to fit what you add; tapping outside closes it.</summary>
+        public RectTransform Dropdown(RectTransform anchor, float width)
+        {
+            var root = Popup();
+            var corners = new Vector3[4];
+            anchor.GetWorldCorners(corners); // 0 bottom-left, 2 top-right
+            Vector2 bl, tr;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(root, RectTransformUtility.WorldToScreenPoint(null, corners[0]), null, out bl);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(root, RectTransformUtility.WorldToScreenPoint(null, corners[2]), null, out tr);
+            var half = root.rect.size * 0.5f;
+            var panel = UI.Panel(root, new Color32(26, 16, 40, 252));
+            UI.Outline(panel, UI.Gold, 2);
+            var prt = panel.rectTransform;
+            prt.anchorMin = prt.anchorMax = new Vector2(0.5f, 0.5f);
+            prt.pivot = new Vector2(0, 1);
+            float x = Mathf.Clamp((bl.x + tr.x) * 0.5f - width * 0.5f, -half.x + 12f, half.x - 12f - width);
+            prt.anchoredPosition = new Vector2(x, bl.y - 8f);
+            prt.sizeDelta = new Vector2(width, 0);
+            UI.VLayout(panel, 12, 22, TextAnchor.UpperCenter);
+            UI.FitHeight(panel);
+            // a small notch pointing at the anchor
+            var notch = UI.Image(root, UI.Gold, UI.Diamond, "Notch");
+            notch.raycastTarget = false;
+            UI.Place(notch.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2((bl.x + tr.x) * 0.5f, bl.y - 6f), new Vector2(18, 18));
+            panel.transform.localScale = new Vector3(1f, 0.85f, 1f);
+            UI.Tween(0.14f, t => { if (panel != null) panel.transform.localScale = new Vector3(1f, Mathf.Lerp(0.85f, 1f, t), 1f); });
+            return prt;
         }
 
         public void CloseModal()
@@ -627,7 +694,8 @@ namespace Aetherweave
                     return true;
                 case ScreenId.HeroDetail: { var hd = current as HeroDetailScreen; Navigate(hd != null ? hd.ReturnTo : ScreenId.Heroes); return true; }
                 case ScreenId.InteractRoom: Navigate(ScreenId.Interact); return true;
-                case ScreenId.Interact: Navigate(ScreenId.Team); return true;
+                case ScreenId.Interact: Navigate(ScreenId.Heroes); return true;
+                case ScreenId.Team: Navigate(ScreenId.Heroes); return true;
                 case ScreenId.Event:
                 case ScreenId.Tower:
                 case ScreenId.Dungeon: Navigate(ScreenId.Events); return true;

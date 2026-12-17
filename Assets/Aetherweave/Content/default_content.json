@@ -252,7 +252,7 @@
   },
   {
    "id": "rowan",
-   "name": "Rowan Thistlebrook",
+   "name": "Linden Thistlebrook",
    "title": "Fawn of the Glade",
    "rarity": 4,
    "element": "verdant",
@@ -2644,7 +2644,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Rowan is kneeling in a patch of wildflowers, whispering to them."
+     "text": "Linden is kneeling in a patch of wildflowers, whispering to them."
     },
     {
      "kind": "Say",
@@ -2693,7 +2693,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Rowan is humming as he wraps a bandage around an injured bird's wing."
+     "text": "Linden is humming as he wraps a bandage around an injured bird's wing."
     },
     {
      "kind": "Say",
@@ -2723,7 +2723,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The bird hops, flutters, and takes off into the sky. Rowan claps."
+     "text": "The bird hops, flutters, and takes off into the sky. Linden claps."
     },
     {
      "kind": "Say",
@@ -2742,7 +2742,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Rowan leads you to a hill where a single sapling grows from old ashes."
+     "text": "Linden leads you to a hill where a single sapling grows from old ashes."
     },
     {
      "kind": "Say",
@@ -5666,7 +5666,7 @@
     "kind": "SummonTicket",
     "section": "Deals",
     "currency": "Gems",
-    "price": 100,
+    "price": 60,
     "amount": 1,
     "dailyLimit": 1,
     "icon": "ticket"
@@ -5678,7 +5678,7 @@
     "kind": "SummonTicket",
     "section": "Summoning",
     "currency": "Gems",
-    "price": 160,
+    "price": 100,
     "amount": 1,
     "icon": "ticket"
    },
@@ -5689,7 +5689,7 @@
     "kind": "SummonTicket",
     "section": "Summoning",
     "currency": "Gems",
-    "price": 1500,
+    "price": 950,
     "amount": 10,
     "icon": "tickets"
    },
@@ -5735,7 +5735,7 @@
     "section": "Exchange",
     "currency": "Gold",
     "price": 5000,
-    "amount": 100,
+    "amount": 60,
     "dailyLimit": 5,
     "icon": "gems_small"
    },
@@ -5746,7 +5746,7 @@
     "kind": "Gold",
     "section": "Exchange",
     "currency": "Gems",
-    "price": 100,
+    "price": 60,
     "amount": 6000,
     "icon": "gold"
    },
@@ -5758,7 +5758,7 @@
     "section": "Exchange",
     "currency": "Gold",
     "price": 40000,
-    "amount": 1000,
+    "amount": 600,
     "dailyLimit": 1,
     "icon": "gems_chest"
    },
@@ -5781,7 +5781,7 @@
     "kind": "FangCrystal",
     "section": "Summoning",
     "currency": "Gems",
-    "price": 180,
+    "price": 110,
     "amount": 1,
     "dailyLimit": 3,
     "icon": "fang"
@@ -5805,7 +5805,7 @@
     "kind": "Totem4",
     "section": "TotemHall",
     "currency": "Gems",
-    "price": 60,
+    "price": 40,
     "amount": 1,
     "dailyLimit": 10,
     "icon": "totem_4"
@@ -5817,7 +5817,7 @@
     "kind": "Totem5",
     "section": "TotemHall",
     "currency": "Gems",
-    "price": 150,
+    "price": 95,
     "amount": 1,
     "dailyLimit": 6,
     "icon": "totem_5"
@@ -5829,7 +5829,7 @@
     "kind": "Totem5",
     "section": "TotemHall",
     "currency": "Gems",
-    "price": 1200,
+    "price": 750,
     "amount": 10,
     "dailyLimit": 1,
     "icon": "totem_5"
@@ -6344,10 +6344,10 @@
     {
      "id": "es_gems",
      "name": "Aether Gems",
-     "desc": "100 gems.",
+     "desc": "60 gems.",
      "kind": "Gems",
      "price": 150,
-     "amount": 100,
+     "amount": 60,
      "lifetimeLimit": 10,
      "icon": "gems_small",
      "section": "Deals",
@@ -6406,7 +6406,7 @@
      {
       "score": 30,
       "kind": "Gems",
-      "amount": 300
+      "amount": 200
      },
      {
       "score": 45,
@@ -6427,7 +6427,7 @@
   {
    "code": "AETHERWEAVE",
    "kind": "Gems",
-   "amount": 300
+   "amount": 200
   },
   {
    "code": "DAWNFEATHER",
@@ -6618,7 +6618,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 100
+       "amount": 60
       },
       {
        "kind": "Totem3",
@@ -6840,7 +6840,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 100
+       "amount": 60
       },
       {
        "kind": "Totem3",
@@ -7072,7 +7072,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 100
+       "amount": 60
       },
       {
        "kind": "Totem3",
@@ -7304,7 +7304,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 100
+       "amount": 60
       },
       {
        "kind": "Totem3",
@@ -7536,7 +7536,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 100
+       "amount": 60
       },
       {
        "kind": "SummonTicket",
@@ -7722,7 +7722,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 100
+       "amount": 60
       },
       {
        "kind": "FangCrystal",
@@ -7913,7 +7913,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 100
+       "amount": 60
       },
       {
        "kind": "FangCrystal",
@@ -8110,7 +8110,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 100
+       "amount": 60
       },
       {
        "kind": "FangCrystal",
@@ -8306,7 +8306,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 100
+       "amount": 60
       },
       {
        "kind": "FangCrystal",
@@ -8486,7 +8486,7 @@
       },
       {
        "kind": "Gems",
-       "amount": 100
+       "amount": 60
       },
       {
        "kind": "SummonTicket",
@@ -8770,8 +8770,8 @@
    "owner": "rowan",
    "cls": "Healer",
    "any": false,
-   "bestFor": "Best for Rowan: bigger heals and more HP keep his mending steady.",
-   "desc": "Rowan's signature willow staff.",
+   "bestFor": "Best for Linden: bigger heals and more HP keep his mending steady.",
+   "desc": "Linden's signature willow staff.",
    "pool": true,
    "icon": "wpn_sig_rowan"
   },

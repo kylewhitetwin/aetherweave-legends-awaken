@@ -19,7 +19,7 @@ public enum SpriteImportMode{None,Single,Multiple}
 public enum TextureImporterCompression{Uncompressed,Compressed,CompressedHQ,CompressedLQ}
 public class TextureImporter:AssetImporter{ public TextureImporterType textureType; public SpriteImportMode spriteImportMode; public bool mipmapEnabled,alphaIsTransparency,isReadable; public TextureImporterCompression textureCompression; public int maxTextureSize; }
 public class AssetPostprocessor{ public string assetPath; public AssetImporter assetImporter; }
-public static class AssetDatabase{ public static T LoadAssetAtPath<T>(string p) where T:Object{return null;} public static void CreateAsset(Object o,string p){} public static bool IsValidFolder(string p){return false;} public static string CreateFolder(string a,string b){return "";} public static void StartAssetEditing(){} public static void StopAssetEditing(){} public static void Refresh(){} public static string[] FindAssets(string f,string[] folders){return null;} public static string GUIDToAssetPath(string g){return "";} public static void SaveAssets(){} public static string GetAssetPath(Object o){return "";} public static string GenerateUniqueAssetPath(string p){return p;} public static bool CopyAsset(string a,string b){return true;} public static bool DeleteAsset(string p){return true;} }
+public static class AssetDatabase{ public static T LoadAssetAtPath<T>(string p) where T:Object{return null;} public static void CreateAsset(Object o,string p){} public static bool IsValidFolder(string p){return false;} public static string CreateFolder(string a,string b){return "";} public static void StartAssetEditing(){} public static void StopAssetEditing(){} public static void Refresh(){} public static string[] FindAssets(string f,string[] folders){return null;} public static string[] FindAssets(string f){return null;} public static string GUIDToAssetPath(string g){return "";} public static void SaveAssets(){} public static string GetAssetPath(Object o){return "";} public static string GenerateUniqueAssetPath(string p){return p;} public static bool CopyAsset(string a,string b){return true;} public static bool DeleteAsset(string p){return true;} }
 public static class EditorUtility{ public static void SetDirty(Object o){} public static bool DisplayDialog(string t,string m,string ok,string cancel){return true;} public static bool DisplayDialog(string t,string m,string ok){return true;} public static void CopySerialized(Object a,Object b){} public static void RevealInFinder(string p){} }
 [AttributeUsage(AttributeTargets.Class)] public class InitializeOnLoadAttribute:Attribute{}
 [AttributeUsage(AttributeTargets.Method)] public class MenuItem:Attribute{ public MenuItem(string p){} public MenuItem(string p,bool v,int prio){} public MenuItem(string p,bool v){} }
@@ -66,6 +66,7 @@ public enum ScriptingImplementation{Mono2x,IL2CPP}
 [System.Flags] public enum AndroidArchitecture{None=0,ARMv7=1,ARM64=2,X86_64=8}
 public enum AndroidSdkVersions{AndroidApiLevelAuto=0,AndroidApiLevel26=26}
 public enum BuildTargetGroup{Unknown,Standalone,Android}
+public enum IconKind{Any=-1,Application=0,Settings=1,Notification=2,Spotlight=3,Store=4}
 public enum BuildTarget{StandaloneWindows64=19,Android=13}
 [System.Flags] public enum BuildOptions{None=0}
 public static class PlayerSettings{
@@ -73,13 +74,14 @@ public static class PlayerSettings{
  public static bool allowedAutorotateToPortrait,allowedAutorotateToPortraitUpsideDown,allowedAutorotateToLandscapeLeft,allowedAutorotateToLandscapeRight,useAnimatedAutorotation;
  public static void SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget t,string id){}
  public static void SetScriptingBackend(UnityEditor.Build.NamedBuildTarget t,ScriptingImplementation s){}
+ public static void SetIcons(UnityEditor.Build.NamedBuildTarget t,UnityEngine.Texture2D[] icons,IconKind k){}
  public static class Android{ public static AndroidArchitecture targetArchitectures; public static AndroidSdkVersions targetSdkVersion,minSdkVersion; public static int bundleVersionCode; public static bool renderOutsideSafeArea; }
 }
 public struct BuildPlayerOptions{ public string[] scenes; public string locationPathName; public BuildTarget target; public BuildTargetGroup targetGroup; public BuildOptions options; }
 public static class BuildPipeline{ public static bool IsBuildTargetSupported(BuildTargetGroup g,BuildTarget t){return true;} public static UnityEditor.Build.Reporting.BuildReport BuildPlayer(BuildPlayerOptions o){return null;} }
 public static class EditorUserBuildSettings{ public static BuildTarget activeBuildTarget; public static bool buildAppBundle; public static bool SwitchActiveBuildTarget(BuildTargetGroup g,BuildTarget t){return true;} }
 }
-namespace UnityEditor.Build { public struct NamedBuildTarget{ public static readonly NamedBuildTarget Android, Standalone; } }
+namespace UnityEditor.Build { public struct NamedBuildTarget{ public static readonly NamedBuildTarget Android, Standalone, Unknown; } }
 namespace UnityEditor.Build.Reporting {
 public enum BuildResult{Unknown,Succeeded,Failed,Cancelled}
 public struct BuildSummary{ public BuildResult result; public ulong totalSize; public int totalErrors; }

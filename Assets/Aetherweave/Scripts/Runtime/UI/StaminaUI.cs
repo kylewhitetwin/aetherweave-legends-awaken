@@ -16,9 +16,36 @@ namespace Aetherweave
         public int floor;
     }
 
-    /// <summary>The stamina refill window (from the top bar, or when a mission needs more).</summary>
+    /// <summary>Stamina refills: a dropdown under the stamina counter in the top bar, or a window when a mission needs more.</summary>
     public static class StaminaUI
     {
+        /// <summary>The dropdown that opens when you tap the stamina counter.</summary>
+        public static void ShowDropdown(RectTransform anchor)
+        {
+            var db = Game.DB;
+            var p = GameRoot.I.Dropdown(anchor, 620);
+            var head = UI.Text(p, "Stamina  <b>" + Account.Stamina + " / " + Account.MaxStamina + "</b>", 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Size(head, -1, 44);
+            Widgets.Bar(p, Account.MaxStamina > 0 ? Mathf.Clamp01(Account.Stamina / (float)Account.MaxStamina) : 0f, UI.Green, 12);
+            var next = UI.Text(p, Account.NextText + "  ·  one every " + db.staminaRegenMinutes.ToString("0.#") + " min. Event missions cost stamina; campaign story missions are free.", 20, UI.Mute);
+            UI.Size(next, -1, 56);
+            var drink = UI.Button(p, "Use Stamina Drink  +" + (db.shop != null ? db.shop.staminaDrink : 60) + "   (" + Game.Save.staminaDrinks + " owned)", () =>
+            {
+                if (Account.UseDrink()) { AudioManager.I.Sfx("buff"); GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); GameRoot.I.Toast("Stamina restored"); }
+            }, BtnStyle.Dark, 22);
+            UI.Size(drink, -1, 64);
+            drink.interactable = Game.Save.staminaDrinks > 0;
+            var gems = UI.Button(p, "Full refill · " + db.staminaRefillGems + " gems   (" + Account.RefillsLeft + " left today)", () =>
+            {
+                if (Account.RefillWithGems()) { AudioManager.I.Sfx("coin"); GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); GameRoot.I.Toast("Stamina refilled"); }
+                else GameRoot.I.Toast("Not enough gems, or no refills left today");
+            }, BtnStyle.Gold, 22);
+            UI.Size(gems, -1, 64);
+            gems.interactable = Account.RefillsLeft > 0 && Game.Save.gems >= db.staminaRefillGems;
+            var shop = UI.Button(p, "Buy drinks in the Shop", () => { GameRoot.I.CloseModal(); ShopScreen.StartSection = ShopSection.Supplies; GameRoot.I.Navigate(ScreenId.Shop); }, BtnStyle.Ghost, 20);
+            UI.Size(shop, -1, 54);
+        }
+
         public static void ShowRefill(string reason = null)
         {
             var db = Game.DB;

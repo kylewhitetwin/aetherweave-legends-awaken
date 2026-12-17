@@ -48,7 +48,7 @@ namespace Aetherweave
         public Sprite totemIcon, totem3Icon, totem4Icon, totem5Icon, fangIcon, moonglintIcon;
         [Tooltip("Fang Crystals for each day of the 7-day login calendar.")]
         public int[] loginFangs = { 2, 2, 3, 2, 2, 3, 5 };
-        public int loginDay7Gems = 300;
+        public int loginDay7Gems = 200;
         [Tooltip("Icons for each archetype, in Personality order: Cute, Cool, Edgy, Muscular, Suave, Princely, Honorable, Roguish.")]
         public Sprite[] personalityIcons = new Sprite[0];
         [Tooltip("Icons for the move-level items.")]
@@ -72,7 +72,7 @@ namespace Aetherweave
         [Header("Companion and stories")]
         public List<PersonalityGreeting> greetings = new List<PersonalityGreeting>();
         public int[] episodeBondRequirements = { 0, 2, 4 };
-        public int storyFirstReadGems = 50;
+        public int storyFirstReadGems = 30;
         public int storyBondReward = 20;
         public int talkBond = 4;
         public int talksPerDay = 5;
@@ -85,7 +85,7 @@ namespace Aetherweave
         [Tooltip("Minutes to regain one stamina.")]
         public float staminaRegenMinutes = 4f;
         [Tooltip("Gem price of a full stamina refill.")]
-        public int staminaRefillGems = 60;
+        public int staminaRefillGems = 40;
         public int staminaRefillsPerDay = 3;
         [Tooltip("Account EXP needed for level 2. Each level needs this much more.")]
         public int accountXpBase = 100;
@@ -102,10 +102,10 @@ namespace Aetherweave
         public int interactBondPerTap = 6;
 
         [Header("Economy")]
-        public int startingGems = 4800;
+        public int startingGems = 3000;
         public int startingGold = 6000;
         public List<CharacterData> startingHeroes = new List<CharacterData>();
-        public int dailyGems = 800;
+        public int dailyGems = 500;
         public int giftCost = 600;
         public int giftBond = 35;
         public int trainCostPerLevel = 250;

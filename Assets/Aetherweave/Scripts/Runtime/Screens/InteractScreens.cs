@@ -14,7 +14,7 @@ namespace Aetherweave
             var bg = UI.Cover(root, InteractRoomScreen.Background(), new Color(0.35f, 0.3f, 0.32f, 1f));
             var content = UI.Scroll(root, 16, 36);
             int left = Game.PetsLeftAll();
-            Widgets.TeamTabs(content, 2);
+            Widgets.HeroTabs(content, 2);
             var note = UI.Text(content, "Visit a hero at the lodge. Tap them for up to " + Game.DB.interactTapsPerDay + " hearts a day each. " +
                 (left > 0 ? left + " hearts left today." : "Every heart collected today. Come back tomorrow!"), 24, UI.Ink);
             UI.Size(note, -1, 40);

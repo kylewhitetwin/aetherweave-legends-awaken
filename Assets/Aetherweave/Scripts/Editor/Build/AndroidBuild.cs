@@ -41,6 +41,8 @@ namespace Aetherweave.EditorTools
         public const string ProductName = "Aetherweave";
         const string ScenePath = "Assets/Aetherweave/Scenes/Main.unity";
         const string OutputFolder = "Builds/Android";
+        /// <summary>The launcher icon: the featured hero's face (Tools/art/draw_icons.py makes it).</summary>
+        public const string AppIconPath = "Assets/Aetherweave/Art/AppIcon/app_icon.png";
 
         [MenuItem("Aetherweave/Android/Apply Android Settings", false, 200)]
         public static void ApplySettingsMenu()
@@ -50,6 +52,7 @@ namespace Aetherweave.EditorTools
                 "Android settings applied:\n\n" +
                 "Package ID: " + PackageId + "\n" +
                 "Orientation: landscape only\n" +
+                "App icon: " + (AssetDatabase.LoadAssetAtPath<Texture2D>(AppIconPath) != null ? "featured hero's face" : "missing (" + AppIconPath + ")") + "\n" +
                 "Scripting: IL2CPP, ARM64\n" +
                 "Version " + PlayerSettings.bundleVersion + " (code " + PlayerSettings.Android.bundleVersionCode + ")", "OK");
         }
@@ -116,6 +119,10 @@ namespace Aetherweave.EditorTools
             // the version code must go up for a new APK to install over an old one: 0.1 -> 100, 0.2 -> 200, 1.0.3 -> 10003
             int code = VersionCode(PlayerSettings.bundleVersion);
             if (code > PlayerSettings.Android.bundleVersionCode) PlayerSettings.Android.bundleVersionCode = code;
+
+            // the app icon, used on every platform unless one is set for it
+            var icon = AssetDatabase.LoadAssetAtPath<Texture2D>(AppIconPath);
+            if (icon != null) PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { icon }, IconKind.Any);
 
             EditorUserBuildSettings.buildAppBundle = false;
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };

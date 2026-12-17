@@ -36,12 +36,13 @@ namespace Aetherweave
                 Save = NewSave();
                 Commit();
             }
+            AfterLoad();
             return true;
         }
 
         public static SaveData NewSave()
         {
-            var s = new SaveData { gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd"), migrated = SaveFormat, fangCrystals = 3 };
+            var s = new SaveData { gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd"), migrated = SaveFormat, fangCrystals = 3, economy = EconomyVersion };
             foreach (var c in DB.startingHeroes)
             {
                 if (c == null) continue;
@@ -53,6 +54,30 @@ namespace Aetherweave
         }
 
         public static void Reset() { Save = NewSave(); Commit(); }
+
+        /// <summary>1: a summon costs 100 gems instead of 160, so older gem balances are scaled by 0.625 once.</summary>
+        public const int EconomyVersion = 1;
+
+        /// <summary>Small fix-ups for saves made by earlier builds. Safe to run on every load.</summary>
+        static void AfterLoad()
+        {
+            bool changed = false;
+            if (Save.economy < EconomyVersion)
+            {
+                Save.gems = Mathf.RoundToInt(Save.gems * 0.625f);
+                Save.economy = EconomyVersion;
+                changed = true;
+            }
+            // signatures now fit their own hero only: take them off anyone else
+            foreach (var h in Save.heroes)
+            {
+                if (string.IsNullOrEmpty(h.weapon)) continue;
+                var d = Weapons.Data(Weapons.Item(h.weapon));
+                var c = DB.Character(h.id);
+                if (d != null && c != null && !d.CanEquip(c)) { h.weapon = ""; changed = true; }
+            }
+            if (changed) Commit();
+        }
 
         /// <summary>Replaces the whole save (restoring a backup), then reloads it so migrations run.</summary>
         public static void Replace(SaveData s)

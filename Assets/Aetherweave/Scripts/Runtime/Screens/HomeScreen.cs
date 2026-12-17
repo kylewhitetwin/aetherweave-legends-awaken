@@ -151,11 +151,18 @@ namespace Aetherweave
                 UI.Outline(card, today ? UI.Gold : i == 7 ? UI.RarityColor(5) : UI.Line, today ? 4 : 2);
                 var dt = UI.Text(card.transform, "Day " + i, 22, today ? UI.Gold : UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
                 UI.Fill(dt.rectTransform, 4, 8, 4, 180);
-                var ic = UI.Image(card.transform, Color.white, db.fangIcon != null ? db.fangIcon : UI.Diamond, "Icon"); ic.preserveAspect = true;
-                UI.Place(ic.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 18), new Vector2(80, 80));
+                // the day's two rewards side by side: gems and Fang Crystals
                 int f = db.loginFangs != null && db.loginFangs.Length >= i ? db.loginFangs[i - 1] : 2;
-                var at = UI.Text(card.transform, "×" + f + "\n<size=17>+" + (db.dailyGems + (i == 7 ? db.loginDay7Gems : 0)).ToString("N0") + " gems</size>", 24, UI.GoldLight, TextAnchor.LowerCenter, true, FontStyle.Bold);
-                UI.Fill(at.rectTransform, 4, 4, 4, 10);
+                int g = db.dailyGems + (i == 7 ? db.loginDay7Gems : 0);
+                var gemSprite = AccountScreen.IconFor(ShopItemKind.Gems);
+                var gi = UI.Image(card.transform, gemSprite != null ? Color.white : (Color)new Color32(122, 216, 255, 255), gemSprite != null ? gemSprite : UI.Diamond, "Gems"); gi.preserveAspect = true;
+                UI.Place(gi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-38, 22), new Vector2(66, 66));
+                var fi = UI.Image(card.transform, Color.white, db.fangIcon != null ? db.fangIcon : UI.Diamond, "Fangs"); fi.preserveAspect = true;
+                UI.Place(fi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(38, 22), new Vector2(66, 66));
+                var gt = UI.Text(card.transform, g.ToString("N0"), 20, new Color32(160, 228, 255, 255), TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                UI.Place(gt.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-38, 44), new Vector2(84, 30));
+                var ft = UI.Text(card.transform, "×" + f, 22, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                UI.Place(ft.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(38, 44), new Vector2(84, 30));
                 if (claimed)
                 {
                     var ck = UI.Image(card.transform, new Color(0, 0, 0, 0.55f), UI.Rounded, "Claimed");
@@ -164,9 +171,8 @@ namespace Aetherweave
                     UI.Fill(ct.rectTransform);
                 }
             }
-            GameRoot.ModalText(m, "Fang Crystals: <b>" + Game.Save.fangCrystals + "</b>", 26);
+            GameRoot.ModalText(m, "Aether Gems: <b>" + Game.Save.gems.ToString("N0") + "</b>     Fang Crystals: <b>" + Game.Save.fangCrystals + "</b>", 26);
             var br = GameRoot.ButtonRow(m);
-            UI.Size(UI.Button(br, "Weapon banner", () => { SummonScreen.OpenWeapons = true; GameRoot.I.Navigate(ScreenId.Summon); }), 280, 62);
             UI.Size(UI.Button(br, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 62);
             if (fresh) AudioManager.I.Sfx("coin");
         }
@@ -249,7 +255,7 @@ namespace Aetherweave
                 var sub = UI.Text(card.transform, featured.subtitle, 22, UI.Mute, TextAnchor.UpperLeft, false, FontStyle.Italic);
                 UI.Place(sub.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -432), new Vector2(570, 30));
             }
-            var go = UI.Button(card.transform, "Summon", () => GameRoot.I.Navigate(ScreenId.Summon), BtnStyle.Gold, 30);
+            var go = UI.Button(card.transform, "Summon", () => GameRoot.I.Navigate(ScreenId.Summon), BtnStyle.Teal, 30);
             UI.Place(go.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(580, 72));
         }
 

@@ -36,7 +36,7 @@ namespace Aetherweave
         {
             var db = Game.DB;
             var cfg = db.battle;
-            int pull = db.gacha != null ? db.gacha.costPerPull : 160;
+            int pull = db.gacha != null ? db.gacha.costPerPull : 100;
             string does = "", get = "";
             switch (k)
             {

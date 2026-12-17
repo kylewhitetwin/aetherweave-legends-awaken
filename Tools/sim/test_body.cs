@@ -35,7 +35,7 @@ Check(S.fangCrystals==0 && S.forgeRebate==400,"Fang Crystals spent and forge reb
 int tk=S.tickets; Check(Weapons.RedeemRebate() && S.tickets==tk+1,"forge rebate redeems a Summon Ticket");
 WeaponItem sig=null; foreach(var w in S.weapons) if(w.id=="sig_tezca") sig=w;
 Check(sig!=null,"featured Tezca signature was forged");
-if(sig!=null){ var hb=CH["hector"]; Check(!Weapons.Equip(hb,sig),"signature weapon refuses other classes"); var sameClass=default(CharacterData); foreach(var ch in CH.Values) if(ch!=null && ch.id!="tezca" && ch.Class==CH["tezca"].Class) sameClass=ch; Check(sameClass!=null && Weapons.Data(sig).CanEquip(sameClass),"signature fits another hero of the same class ("+(sameClass!=null?sameClass.id:"none")+")"); int a0=Game.Stats("tezca").atk; Check(Weapons.Equip(tz,sig) && Game.Stats("tezca").atk>a0,"signature equips on Tezca and adds ATK"); Check(ModInfo.Summary(Game.Mods("tezca")).Length>0,"signature effects apply ("+ModInfo.Summary(Game.Mods("tezca"))+")"); }
+if(sig!=null){ var hb=CH["hector"]; Check(!Weapons.Equip(hb,sig),"signature weapon refuses other classes"); var sameClass=default(CharacterData); foreach(var ch in CH.Values) if(ch!=null && ch.id!="tezca" && ch.Class==CH["tezca"].Class) sameClass=ch; Check(sameClass!=null && !Weapons.Data(sig).CanEquip(sameClass) && !Weapons.Data(sig).CanEquip(CH["jasper"]),"signature refuses another hero of the same class ("+(sameClass!=null?sameClass.id:"none")+") and Specialists"); int a0=Game.Stats("tezca").atk; Check(Weapons.Equip(tz,sig) && Game.Stats("tezca").atk>a0,"signature equips on Tezca and adds ATK"); Check(ModInfo.Summary(Game.Mods("tezca")).Length>0,"signature effects apply ("+ModInfo.Summary(Game.Mods("tezca"))+")"); }
 bool anyNonPool=false; foreach(var w in S.weapons){ var d=Weapons.Data(w); if(d==null) anyNonPool=true; } Check(!anyNonPool,"all forged weapons resolve");
 // shop totems
 S.gems=10000; Check(Shop.BuyHeroTotems(CH["reyn"],5) && Ascension.Totems("reyn")>=5,"Totem Hall sells hero Totems");
@@ -97,4 +97,15 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   bool ok=firstReady && gaps.ContainsKey("tezca") && gaps.ContainsKey("durgan") && gaps.ContainsKey("toma");
   if(ok){ foreach(var g in gaps["tezca"]) if(g!=5) ok=false; foreach(var g in gaps["durgan"]) if(g!=4) ok=false; foreach(var g in gaps["toma"]) if(g!=4) ok=false; }
   string gs="tezca turns "+(turns.ContainsKey("tezca")?turns["tezca"]:0)+" "; foreach(var kv in gaps) gs+=kv.Key+":"+string.Join(",",kv.Value.ConvertAll(x=>x.ToString()).ToArray())+" "; Check(ok,"in battle skills start ready, then Inspire waits 5 turns, Blast and Rally 4 ("+gs+(firstReady?"":"first not ready")+")"); }
+// economy: 100 gems a summon; old saves rescale once; signatures come off other heroes
+{ var keep=Game.Save;
+  Check(db.gacha.costPerPull*10==1000 && Game.NewSave().gems==db.startingGems && Game.NewSave().economy==Game.EconomyVersion,"a ten-summon costs 1,000 gems and new saves start on the new economy");
+  var oldSave=Game.NewSave(); oldSave.economy=0; oldSave.gems=1600;
+  oldSave.weapons.Add(new WeaponItem{uid="wx",id="sig_tezca"}); oldSave.heroes[0].weapon="wx"; // pip holds Tezca's signature
+  typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{oldSave});
+  typeof(Game).GetMethod("AfterLoad",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static).Invoke(null,null);
+  int g1=Game.Save.gems; typeof(Game).GetMethod("AfterLoad",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static).Invoke(null,null);
+  Check(g1==1000 && Game.Save.gems==1000,"old gem balances rescale once (1,600 -> "+g1+", then "+Game.Save.gems+")");
+  Check(Game.Save.heroes[0].weapon=="","a signature on the wrong hero is unequipped on load");
+  typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{keep}); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

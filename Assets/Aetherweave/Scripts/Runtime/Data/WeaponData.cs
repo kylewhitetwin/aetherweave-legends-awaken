@@ -37,13 +37,14 @@ namespace Aetherweave
         public bool CanEquip(CharacterData c)
         {
             if (c == null) return false;
-            if (signatureOwner == c) return true;
-            // every weapon, signatures included, fits its whole class; Specialists can wield any class's weapon
+            // a signature belongs to its hero alone
+            if (signatureOwner != null) return signatureOwner == c;
+            // class weapons fit their whole class; Specialists can wield any class's weapon
             return anyClass || c.Class == forClass || c.Class == Role.Specialist;
         }
 
         /// <summary>Who can wield it, for labels.</summary>
-        public string WielderText { get { return anyClass ? "Any class" : ClassInfo.Name(forClass) + " weapon"; } }
+        public string WielderText { get { return signatureOwner != null ? signatureOwner.ShortName + " only" : anyClass ? "Any class" : ClassInfo.Name(forClass) + " weapon"; } }
         public bool IsSignature { get { return signatureOwner != null; } }
     }
 }

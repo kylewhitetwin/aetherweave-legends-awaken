@@ -22,6 +22,15 @@ namespace Aetherweave.EditorTools
 
         public static void ApplySettings(TextureImporter ti, string path)
         {
+            if (path.Contains("/AppIcon/"))
+            {
+                // the launcher icon stays a plain texture at full quality
+                ti.textureType = TextureImporterType.Default;
+                ti.mipmapEnabled = false;
+                ti.textureCompression = TextureImporterCompression.Uncompressed;
+                ti.maxTextureSize = 1024;
+                return;
+            }
             ti.textureType = TextureImporterType.Sprite;
             ti.spriteImportMode = SpriteImportMode.Single;
             ti.mipmapEnabled = false;

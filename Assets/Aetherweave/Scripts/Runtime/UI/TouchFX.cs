@@ -251,13 +251,60 @@ namespace Aetherweave
         Vector2 home;
         float phase;
 
-        void Awake() { rt = (RectTransform)transform; phase = UnityEngine.Random.value * 10f; }
+        // one shared clock (no random phase), so a page rebuilt by a tab change carries on mid-motion instead of jumping
+        void Awake() { rt = (RectTransform)transform; phase = 0f; }
         void Start() { home = rt.anchoredPosition; }
         void Update()
         {
             float t = (Time.unscaledTime + phase) * speed * Mathf.PI * 2f;
             rt.localScale = Vector3.one * (1f + amount * (0.5f + 0.5f * Mathf.Sin(t)));
             rt.anchoredPosition = home + new Vector2(0, sway * Mathf.Sin(t * 0.5f));
+        }
+    }
+
+    /// <summary>
+    /// A sunken, pressed-in look for the selected top bar tab: the gradient flips darker, the label sits a little lower,
+    /// and a shadow lines the top edge.
+    /// </summary>
+    public class PressedLook : MonoBehaviour
+    {
+        public bool On { get; private set; }
+        UIGradient g;
+        Color top, bottom;
+        Image shade;
+        readonly List<RectTransform> content = new List<RectTransform>();
+        readonly List<Vector2> homes = new List<Vector2>();
+
+        void Init()
+        {
+            if (g != null) return;
+            g = GetComponent<UIGradient>();
+            if (g != null) { top = g.top; bottom = g.bottom; }
+            foreach (Transform ch in transform)
+            {
+                var r = ch as RectTransform;
+                if (r == null || ch.name == "TouchPad") continue;
+                content.Add(r); homes.Add(r.anchoredPosition);
+            }
+            shade = UI.Image(transform, new Color(0, 0, 0, 0.35f), UI.White, "PressShade");
+            shade.raycastTarget = false;
+            UI.Place(shade.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(0, 6));
+            shade.rectTransform.anchorMax = new Vector2(1, 1); shade.rectTransform.offsetMin = new Vector2(6, -8); shade.rectTransform.offsetMax = new Vector2(-6, -2);
+            var le = shade.gameObject.AddComponent<LayoutElement>(); le.ignoreLayout = true;
+        }
+
+        public void Apply(bool on)
+        {
+            Init();
+            On = on;
+            if (g != null)
+            {
+                g.top = on ? bottom * new Color(0.7f, 0.7f, 0.7f, 1f) : top;
+                g.bottom = on ? top * new Color(0.82f, 0.82f, 0.82f, 1f) : bottom;
+                var gr = GetComponent<Graphic>(); if (gr != null) gr.SetVerticesDirty();
+            }
+            for (int i = 0; i < content.Count; i++) if (content[i] != null) content[i].anchoredPosition = homes[i] + (on ? new Vector2(0, -3) : Vector2.zero);
+            shade.gameObject.SetActive(on);
         }
     }
 }
