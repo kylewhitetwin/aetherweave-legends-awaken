@@ -63,7 +63,7 @@ namespace Aetherweave
         {
             if (cleared >= d.floors.Count) return "5★";
             if (cleared <= 5) return "3★";
-            int c5 = Mathf.RoundToInt(d.chance5[cleared] * 100), c4 = Mathf.RoundToInt(d.chance4[cleared] * 100);
+            int c5 = cleared < d.chance5.Length ? Mathf.RoundToInt(d.chance5[cleared] * 100) : 0, c4 = cleared < d.chance4.Length ? Mathf.RoundToInt(d.chance4[cleared] * 100) : 0;
             return "5★ " + c5 + "% · 4★ " + c4 + "%";
         }
 
