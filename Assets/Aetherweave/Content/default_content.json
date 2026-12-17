@@ -805,12 +805,6 @@
    "id": "ev_quetzal",
    "name": "Quetzal, the Plumed Storm",
    "element": "solar",
-   "art": "stormdrake",
-   "tint": [
-    1.0,
-    0.92,
-    0.55
-   ],
    "hpMul": 7.5,
    "atkMul": 1.7,
    "defMul": 1.25,
