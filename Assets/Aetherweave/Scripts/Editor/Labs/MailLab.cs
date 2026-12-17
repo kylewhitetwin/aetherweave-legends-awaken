@@ -65,7 +65,12 @@ namespace Aetherweave.EditorTools
 
             GUILayout.Space(10);
             EditorGUILayout.LabelField("Mail in the game (" + db.mail.Count + ")", EditorStyles.boldLabel);
-            EditorGUILayout.LabelField("Built in: " + MailSys.BuiltIn.Length + " (test mail: " + MailSys.BuiltIn[0].title + ", 1,600 gems)", EditorStyles.miniLabel);
+            foreach (var b in MailSys.BuiltIn)
+            {
+                var items = new List<string>();
+                foreach (var r in b.rewards) items.Add(r.amount + " " + r.kind);
+                EditorGUILayout.LabelField("Built in: " + b.title + "  [" + b.id + "]", string.Join(", ", items.ToArray()), EditorStyles.miniLabel);
+            }
             for (int i = 0; i < db.mail.Count; i++)
             {
                 var m = db.mail[i];

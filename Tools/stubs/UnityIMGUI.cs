@@ -39,7 +39,7 @@ public static class EditorGUILayout{
  public static string TextArea(string v,params GUILayoutOption[] o){return v;}
  public static Vector2 BeginScrollView(Vector2 v,params GUILayoutOption[] o){return v;} public static void EndScrollView(){}
  public static Rect GetControlRect(bool hasLabel,float h,params GUILayoutOption[] o){return new Rect();}
- public static void LabelField(string s,params GUILayoutOption[] o){} public static void LabelField(string s,GUIStyle st,params GUILayoutOption[] o){} public static void LabelField(string a,string b,params GUILayoutOption[] o){}
+ public static void LabelField(string s,params GUILayoutOption[] o){} public static void LabelField(string s,GUIStyle st,params GUILayoutOption[] o){} public static void LabelField(string a,string b,params GUILayoutOption[] o){} public static void LabelField(string a,string b,GUIStyle st,params GUILayoutOption[] o){}
  public static bool PropertyField(SerializedProperty p,params GUILayoutOption[] o){return false;} public static bool PropertyField(SerializedProperty p,bool children,params GUILayoutOption[] o){return false;}
  public static int IntSlider(string l,int v,int a,int b,params GUILayoutOption[] o){return v;} public static int IntSlider(int v,int a,int b,params GUILayoutOption[] o){return v;}
  public static int Popup(string l,int i,string[] opts,params GUILayoutOption[] o){return i;} public static int Popup(int i,string[] opts,params GUILayoutOption[] o){return i;}

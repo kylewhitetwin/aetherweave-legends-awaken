@@ -68,7 +68,7 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthrop
 - **Mail** (`Core/MailSys.cs`, `UI/MailUI.cs`, **Aetherweave > Labs > Mail Lab**):
   - The Mail button on Home shows a count badge.
   - Mail lives in `SaveData.mail`, and each id is delivered once (`mailDelivered`). Rewards are paid through `Shop.Grant`.
-  - Sources: `MailSys.BuiltIn` (the test mail from Bartholomew with 1,600 Aether Gems) and `GameDatabase.mail`.
+  - Sources: `MailSys.BuiltIn` (Bartholomew's 1,600 Aether Gems test mail, and Brannoc's 10 Fang Crystals) and `GameDatabase.mail`.
   - Mail Lab can "send to my save now" (this PC) or "add to the game" (every player, once, on the next build). There's no server.
 - **Voices** (`Core/VoiceSynth.cs`, `Core/Voice.cs`): babble speech, like Animal Crossing.
   - VoiceSynth is plain C# additive synthesis: harmonics shaped by vowel formants, plus consonant noise, breath and growl.

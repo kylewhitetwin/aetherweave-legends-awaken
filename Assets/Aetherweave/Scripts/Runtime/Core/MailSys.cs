@@ -48,6 +48,14 @@ namespace Aetherweave
                 body = "Weaver,\n\nThe Arches feel less empty with you awake. The guild pooled what Aether it could spare so you can call new allies to our side.\n\nSpend it well, and come home safe.\n\nBartholomew",
                 rewards = new List<MailReward> { new MailReward { kind = ShopItemKind.Gems, amount = 1600 } },
             },
+            new MailDef
+            {
+                id = "gift-fang-crystals-1",
+                from = "Brannoc",
+                title = "Something for the forge",
+                body = "Weaver,\n\nI was banking the fire behind the Fangforge and found these glinting in the ashes. Ten of them. That's a full round at the anvil.\n\nWhatever you forge, I hope it keeps you and the others safe out there.\n\nThere's honey bread waiting when you get back. Still warm.\n\nBrannoc",
+                rewards = new List<MailReward> { new MailReward { kind = ShopItemKind.FangCrystal, amount = 10 } },
+            },
         };
 
         static List<MailSave> Box
