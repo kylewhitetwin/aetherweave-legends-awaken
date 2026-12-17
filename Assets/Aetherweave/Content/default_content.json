@@ -118,7 +118,7 @@
    "voicePitch": 0.532258064516129,
    "tapLines": [
     "HA! Weaver! Lift something heavy with me!",
-    "My claymore's called Brennan. Say hello to Brennan.",
+    "My claymore's called Brenna. Say hello to Brenna.",
     "Eat. You look thin. Here, have half my roast.",
     "No fight is too big. Some are just bigger than others!"
    ],
@@ -169,7 +169,7 @@
    "tapLines": [
     "Good day, Weaver. Walk with me? Palaces are dull without company.",
     "My crown keeps slipping. I think it knows I'd rather not wear it.",
-    "The sea sends his regards. He told me this morning.",
+    "The sea sends her regards. She told me this morning.",
     "A prince should listen more than he speaks. I am practising."
    ],
    "outfit": "#f2f4fa",
@@ -1768,7 +1768,7 @@
    "id": "durgan_ep1",
    "owner": "durgan",
    "episode": 0,
-   "title": "Brennan",
+   "title": "Brenna",
    "background": "camp",
    "lines": [
     {
@@ -1779,12 +1779,12 @@
     {
      "kind": "Say",
      "speaker": "durgan",
-     "text": "This is Brennan. Named after my grandfather. Both terrifying, both lovely."
+     "text": "This is Brenna. Named after my grandmother. Both terrifying, both lovely."
     },
     {
      "kind": "Say",
      "speaker": "durgan",
-     "text": "He taught me two things: swing hard, and always feed your friends."
+     "text": "She taught me two things: swing hard, and always feed your friends."
     },
     {
      "kind": "Choice",
@@ -1792,11 +1792,11 @@
      "text": "",
      "choices": [
       {
-       "text": "Your grandfather sounds great.",
-       "reply": "He was! He once wrestled a bear for a honey pot. The bear apologised."
+       "text": "Your grandmother sounds great.",
+       "reply": "She was! She once wrestled a bear for a honey pot. The bear apologised."
       },
       {
-       "text": "Can I hold Brennan?",
+       "text": "Can I hold Brenna?",
        "reply": "Ha! Try! ...Both hands. Both legs. Maybe a third leg. There you go!"
       }
      ]
@@ -1809,7 +1809,7 @@
     {
      "kind": "Say",
      "speaker": "durgan",
-     "text": "You're all right, Weaver. Grandfather would've fed you twice."
+     "text": "You're all right, Weaver. Grandmother would've fed you twice."
     }
    ]
   },
@@ -1846,7 +1846,7 @@
       },
       {
        "text": "You don't have to be strong all the time.",
-       "reply": "Ha... Grandfather used to say that. Strange hearing it again."
+       "reply": "Ha... Grandmother used to say that. Strange hearing it again."
       }
      ]
     },
@@ -2519,7 +2519,7 @@
     {
      "kind": "Say",
      "speaker": "brannoc",
-     "text": "My father said a siege is easier on a full stomach."
+     "text": "My mother said a siege is easier on a full stomach."
     },
     {
      "kind": "Choice",
@@ -2528,7 +2528,7 @@
      "choices": [
       {
        "text": "This is amazing.",
-       "reply": "Ha! Father's recipe. Honey from the mountain hives, flour from the valley."
+       "reply": "Ha! Mother's recipe. Honey from the mountain hives, flour from the valley."
       },
       {
        "text": "You built an oven? Here?",
@@ -2577,7 +2577,7 @@
      "choices": [
       {
        "text": "That isn't silly at all.",
-       "reply": "Heh. You're kind. Father would like you."
+       "reply": "Heh. You're kind. Mother would like you."
       },
       {
        "text": "Will you go back someday?",
@@ -2871,7 +2871,7 @@
      "choices": [
       {
        "text": "That's a good code.",
-       "reply": "Got it from my old captain. He was the best. Bit of a pirate. Mostly a saint."
+       "reply": "Got it from my old captain. She was the best. Bit of a pirate. Mostly a saint."
       },
       {
        "text": "So what's in the crates?",
