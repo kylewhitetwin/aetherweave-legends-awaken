@@ -191,6 +191,7 @@ namespace Aetherweave
             if (other != null) other.weapon = "";
             h.weapon = w.uid;
             Game.Commit();
+            Tutorial.Signal(d.IsSignature ? "equip_signature" : "equip_class");
             return true;
         }
     }

@@ -107,8 +107,10 @@ namespace Aetherweave
             var spacer = UI.Node("Spacer", hud); UI.Size(spacer, -1, -1, 1);
             UI.Size(UI.Button(hud, "♪", GameRoot.I.ShowSoundSettings, BtnStyle.Dark, 30), 76, 66);
             BuildElementChart();
+            if (Coaching) { coachStep = 0; auto = false; }
             autoBtn = UI.Button(hud, "Auto", ToggleAuto, auto ? BtnStyle.Gold : BtnStyle.Dark, 24);
             UI.Size(autoBtn, 110, 66);
+            TutorialCoach.Mark("battle_auto", autoBtn);
             fastBtn = UI.Button(hud, "×" + Cfg.fastSpeed.ToString("0.#"), ToggleFast, fast ? BtnStyle.Gold : BtnStyle.Dark, 24);
             UI.Size(fastBtn, 100, 66);
             UI.Size(retreatBtn = UI.Button(hud, "Retreat", () =>
@@ -211,6 +213,46 @@ namespace Aetherweave
             UI.Fill(ultFill.rectTransform, -10, -10, -10, -10);
             ultFill.type = Image.Type.Filled; ultFill.fillMethod = Image.FillMethod.Radial360; ultFill.fillOrigin = 2; ultFill.fillClockwise = true;
             SetActionsVisible(false);
+            TutorialCoach.Mark("battle_attack", atkBtn);
+            TutorialCoach.Mark("battle_skill", skillBtn);
+            TutorialCoach.Mark("battle_ult", ultBtn);
+            TutorialCoach.Mark("battle_defend", defBtn);
+        }
+
+        // ---------- the tutorial's first battle (stage 1-1) ----------
+
+        int coachStep = -1, required = -1;
+        bool Coaching { get { return !IsEvent && !IsTower && !IsDungeon && stage != null && stage.id == "1-1" && Tutorial.Active && !Tutorial.Done("battle"); } }
+
+        /// <summary>One lesson per hero turn: Attack, Skill, Ultimate, Defend, then tips on elements and Auto.</summary>
+        void CoachTurn(BattleUnit u)
+        {
+            required = -1;
+            var coach = TutorialCoach.I;
+            if (coach == null || coachStep < 0) return;
+            switch (coachStep)
+            {
+                case 0: required = 0; coach.Hint("battle_attack", "Attack hits the targeted enemy and builds energy for the ultimate. Tap Attack.", true); break;
+                case 1:
+                    if (!eng.CanUse(u, ActionKind.Skill)) { coachStep++; CoachTurn(u); return; }
+                    required = 1; coach.Hint("battle_skill", "Skills hit harder, then need a few turns to recharge: 3 to 5, by how strong they are. Tap Skill.", true); break;
+                case 2:
+                    u.energy = Cfg.ultimateCost; // Bartholomew lends his strength for the lesson
+                    required = 2; coach.Hint("battle_ult", "I've lent " + u.hero.ShortName + " my strength: energy is full! An Ultimate is each hero's strongest move. Tap Ultimate.", true); break;
+                case 3: required = 3; coach.Hint("battle_defend", "Defend halves the damage this hero takes until his next turn, and builds energy. Tap Defend.", true); break;
+                case 4: coach.Hint(null, "Elements matter. An enemy marked WEAK takes 150% damage from this hero. Tap an enemy to target it, then pick any move. Hold anything for details.", false); break;
+                case 5: coach.Hint("battle_auto", "Auto lets your heroes fight on their own. Turn it on whenever you like.", false); break;
+                default: coach.ClearHint(); coachStep = -1; Tutorial.Finish("battle"); break;
+            }
+        }
+
+        void CoachDone(bool all)
+        {
+            required = -1;
+            if (TutorialCoach.I != null) TutorialCoach.I.ClearHint();
+            if (coachStep < 0) return;
+            coachStep++;
+            if (all || coachStep > 5) { coachStep = -1; if (Coaching) Tutorial.Finish("battle"); }
         }
 
         Button ActionButton(Transform parent, string label, float size, Color accent, int kind, out Text labelText)
@@ -447,12 +489,15 @@ namespace Aetherweave
             if (!waiting) return;
             var u = eng.current;
             var k = (ActionKind)kind;
+            if (required >= 0 && kind != required && Tutorial.Active) { AudioManager.I.Sfx("debuff"); return; } // the lesson asks for one move
             if (!eng.CanUse(u, k)) { AudioManager.I.Sfx("debuff"); return; }
             chosen = kind;
         }
 
         void ToggleAuto()
         {
+            if (coachStep >= 0 && coachStep < 5 && Tutorial.Active) { GameRoot.I.Toast("Finish Bartholomew's lesson first"); return; }
+            if (coachStep >= 0) CoachDone(true);
             auto = !auto;
             SetStyle(autoBtn, auto);
         }
@@ -511,11 +556,13 @@ namespace Aetherweave
                     whoText.text = u.hero.displayName;
                     if (!auto)
                     {
+                        if (coachStep >= 0 && Tutorial.Active) CoachTurn(u); else required = -1;
                         ShowActions(u);
                         waiting = true; chosen = -1;
                         while (chosen < 0 && !auto) yield return null;
                         waiting = false;
                         SetActionsVisible(false);
+                        if (coachStep >= 0) CoachDone(false);
                     }
                     ActionKind kind;
                     BattleUnit target = selected;
@@ -876,6 +923,7 @@ namespace Aetherweave
 
         IEnumerator End(bool won)
         {
+            if (coachStep >= 0 || Coaching) CoachDone(true);
             ended = true;
             SetActionsVisible(false);
             Banner(won ? "Victory" : "Defeat", false);
@@ -901,6 +949,7 @@ namespace Aetherweave
                 int gems = first ? cfg.firstClearGems : cfg.repeatGems;
                 int gold = cfg.goldBase + stage.level * cfg.goldPerLevel;
                 int xp = cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel;
+                if (first) xp = Mathf.RoundToInt(xp * Mathf.Max(1f, cfg.firstClearXpMultiplier));
                 Game.Save.gems += gems; Game.Save.gold += gold;
                 var levelled = new List<string>();
                 var bonds = new List<string>();

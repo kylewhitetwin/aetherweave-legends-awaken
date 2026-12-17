@@ -176,6 +176,8 @@ namespace Aetherweave
             overlayLayer = UI.Fill(UI.Node("Overlays", canvasRoot));
             modalLayer = UI.Fill(UI.Node("Modals", canvasRoot));
             toastLayer = UI.Fill(UI.Node("Toasts", canvasRoot));
+            // the tutorial's spotlight and guide sit above everything except tap ripples
+            go.AddComponent<TutorialCoach>().Build(canvasRoot);
 
             // tap ripples sit above everything, on the whole screen
             var tapLayer = UI.Fill(UI.Node("TapFX", canvasRect));
@@ -238,6 +240,7 @@ namespace Aetherweave
                 UI.IconLabel(b, Game.DB != null ? Game.DB.MenuIcon(icons[n]) : null, phone ? 46 : 40);
                 b.gameObject.AddComponent<PressedLook>();
                 navButtons[sid] = b;
+                TutorialCoach.Mark("nav_" + sid, b);
                 if (sid == ScreenId.Heroes)
                 {
                     // red: unread hero stories; heart: heroes who would like a visit (Interact lives under Heroes)
@@ -286,6 +289,11 @@ namespace Aetherweave
             avatar.sprite = comp != null ? comp.portrait : null;
             avatar.color = comp != null ? Color.white : Color.clear;
             goldText.text = Game.Save.gold.ToString("N0");
+            // tabs that open later in the campaign wear a lock
+            Button nb;
+            if (navButtons.TryGetValue(ScreenId.Summon, out nb)) Unlocks.Badge(nb, Feature.Summon);
+            if (navButtons.TryGetValue(ScreenId.Events, out nb)) Unlocks.Badge(nb, Feature.Towers);
+            if (navButtons.TryGetValue(ScreenId.Shop, out nb)) Unlocks.Badge(nb, Feature.Shop);
             var group = NavGroup(CurrentId);
             foreach (var kv in navButtons)
             {
@@ -325,6 +333,9 @@ namespace Aetherweave
 
         public void Navigate(ScreenId id, object arg = null)
         {
+            // features open as the campaign goes on: a locked screen says which stage opens it
+            var need = Unlocks.ForScreen(id, arg);
+            if (need.HasValue && !Unlocks.Has(need.Value)) { Unlocks.Gate(need.Value); return; }
             if (current != null) current.OnClose();
             UI.Clear(screenLayer);
             CloseAllModals();
@@ -378,7 +389,18 @@ namespace Aetherweave
         }
 
         public bool ModalOpen { get { return modals.Count > 0; } }
-        public bool OverlayOpen { get { return overlayLayer.childCount > 0; } }
+
+        /// <summary>A full-screen overlay (story scene, summon animation) is showing.</summary>
+        public bool OverlayOpen { get { return overlayLayer != null && overlayLayer.childCount > 0; } }
+
+        /// <summary>True when something sits on top of t (a modal or overlay it isn't part of), so a tap can't reach it.</summary>
+        public bool Blocked(Transform t)
+        {
+            if (t == null) return true;
+            if (modals.Count > 0) { var top = modals.Peek(); return top == null || !t.IsChildOf(top.transform); }
+            if (OverlayOpen && !t.IsChildOf(overlayLayer)) return true;
+            return false;
+        }
 
         /// <summary>Opens a centred dialog. Returns its content node (vertical layout).</summary>
         public RectTransform Modal(float width = 900)

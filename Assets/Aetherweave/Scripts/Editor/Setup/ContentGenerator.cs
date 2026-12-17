@@ -20,7 +20,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 13;
+        public const int ContentVersion = 14;
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -35,7 +35,7 @@ namespace Aetherweave.EditorTools
                 {
                     SessionState.SetBool("aw.updateAsked", true);
                     if (EditorUtility.DisplayDialog("Aetherweave content update",
-                        "This version gives skills their own cooldowns (3 to 5 turns, stronger skills wait longer), makes a ten-summon cost 1,000 gems with every gem reward and price scaled to match, and renames Rowan to Linden" + (db.contentVersion < 12 ? ". It also gives every shop counter its own keeper: Hildergrant (Daily Deals), Ishan (Summoning), Brannoc (Supplies), Marrek (Exchange) and Elden (Totem Hall)" : "") + (db.contentVersion < 11 ? ", gives the Jadeheart Golem and Quetzal their own art, renames Noct's violin to a bone lute and fixes pronouns so every playable character is male" : "") + (db.contentVersion < 6 ? ", and turns archetypes into classes (Guardian, Striker, Afflictor, Controller, Support, Healer, Duelist, Specialist) with new moves, poison, paralysis, slows and counters, class weapons, and rebalanced battles" : "") + (db.contentVersion < 5 ? ", plus the title screen, ascension and the Totem Hall, the Fangforge weapon banner, relics and the Wyrmroot Depths" : "") + (db.contentVersion < 4 ? ", plus two battle towers, move levels, the Ember element and a 5% 5-star rate" : "") + (db.contentVersion < 3 ? ", plus the Dawnfeather Festival event, stamina, the 5-Star Selector and the Account screen" : "") + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ".\n\n" +
+                        "This version adds the new player tutorial and grows the campaign to five chapters (30 stages, new elite monsters, six bound heroes and the Moth Weaver)" + (db.contentVersion < 13 ? ". It also gives skills their own cooldowns (3 to 5 turns), makes a ten-summon cost 1,000 gems with every gem reward scaled to match, and renames Rowan to Linden" : "") + (db.contentVersion < 12 ? ". It also gives every shop counter its own keeper: Hildergrant (Daily Deals), Ishan (Summoning), Brannoc (Supplies), Marrek (Exchange) and Elden (Totem Hall)" : "") + (db.contentVersion < 11 ? ", gives the Jadeheart Golem and Quetzal their own art, renames Noct's violin to a bone lute and fixes pronouns so every playable character is male" : "") + (db.contentVersion < 6 ? ", and turns archetypes into classes (Guardian, Striker, Afflictor, Controller, Support, Healer, Duelist, Specialist) with new moves, poison, paralysis, slows and counters, class weapons, and rebalanced battles" : "") + (db.contentVersion < 5 ? ", plus the title screen, ascension and the Totem Hall, the Fangforge weapon banner, relics and the Wyrmroot Depths" : "") + (db.contentVersion < 4 ? ", plus two battle towers, move levels, the Ember element and a 5% 5-star rate" : "") + (db.contentVersion < 3 ? ", plus the Dawnfeather Festival event, stamina, the 5-Star Selector and the Account screen" : "") + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ".\n\n" +
                         "Update now? Monsters, stages, stage and event cutscenes, the shop, events, towers, weapons and the dungeon are rebuilt. Your heroes, hero stories and banners are kept; the pity and ascension settings are updated.",
                         "Update now", "Later"))
                         Update(true);
@@ -56,7 +56,7 @@ namespace Aetherweave.EditorTools
         [Serializable] public class JChar { public string id, name, title, element, role, weapon, personality, quote, skillName, skillType, ultName, ultType; public int rarity; public bool limited; public float voicePitch; public List<string> tapLines = new List<string>(); }
         [Serializable] public class JEnemy { public string id, name, element, hero, trait, desc, art; public float[] tint; public float hpMul, atkMul, defMul = 1, traitChance, traitPower; public int speed, tier = 1; public bool boss; }
         [Serializable] public class JWave { public List<string> enemies = new List<string>(); }
-        [Serializable] public class JStage { public string id, name, intro, outro; public int chapter, level; public bool boss; public List<JWave> waves = new List<JWave>(); }
+        [Serializable] public class JStage { public string id, name, intro, outro; public int chapter, level; public float power; public bool boss; public List<JWave> waves = new List<JWave>(); }
         [Serializable] public class JShopItem { public string id, name, desc, kind, section, currency, icon; public int price, amount = 1, dailyLimit, lifetimeLimit; }
         [Serializable] public class JMission { public string id, name, kind, desc, scene, bg, intro, outro; public int level, stamina, currency, tickets, gems; public List<JWave> waves = new List<JWave>(); }
         [Serializable] public class JReward { public int score, amount; public string kind; }
@@ -164,7 +164,7 @@ namespace Aetherweave.EditorTools
             foreach (var k in new[] { "campaign", "summon", "heroes", "team", "events", "shop", "daily", "background", "login" })
                 db.menuIcons.Add(new NamedSprite { key = k, sprite = LoadSprite(Root + "/Art/Icons/menu_" + k + ".png") });
             // flat UI icons: top bar tabs, the Home button, shop counters and event tabs (Tools/art/draw_icons.py draws them)
-            foreach (var k in new[] { "nav_campaign", "nav_summon", "nav_shop", "nav_events", "nav_heroes", "home", "shop_deals", "shop_summoning", "shop_totems", "shop_supplies", "shop_exchange", "shop_armory", "ev_story", "ev_store", "ev_minigame" })
+            foreach (var k in new[] { "nav_campaign", "nav_summon", "nav_shop", "nav_events", "nav_heroes", "home", "shop_deals", "shop_summoning", "shop_totems", "shop_supplies", "shop_exchange", "shop_armory", "ev_story", "ev_store", "ev_minigame", "lock", "pointer" })
                 db.menuIcons.Add(new NamedSprite { key = k, sprite = LoadSprite(Root + "/Art/Icons/ui_" + k + ".png") });
             db.totemIcon = LoadSprite(Root + "/Art/Items/item_totem_hero.png");
             db.totem3Icon = LoadSprite(Root + "/Art/Items/item_totem_3.png");
@@ -360,7 +360,7 @@ namespace Aetherweave.EditorTools
 
             // stories: everything on a full build; stage cutscenes only on an update
             if (full) db.stories.Clear();
-            else db.stories.RemoveAll(st => st == null || (st.owner == null && st.id != null && (st.id.StartsWith("stage_") || st.id.StartsWith("ev_"))));
+            else db.stories.RemoveAll(st => st == null || (st.owner == null && st.id != null && (st.id.StartsWith("stage_") || st.id.StartsWith("ev_") || st.id.StartsWith("tut_"))));
             foreach (var js in c.stories)
             {
                 bool episode = js.episode >= 0;
@@ -396,7 +396,7 @@ namespace Aetherweave.EditorTools
             foreach (var jst in c.stages)
             {
                 var st = Asset<StageData>(Data + "/Stages/Stage_" + jst.id + ".asset");
-                st.id = jst.id; st.displayName = jst.name; st.chapter = jst.chapter; st.level = jst.level; st.isBoss = jst.boss;
+                st.id = jst.id; st.displayName = jst.name; st.chapter = jst.chapter; st.level = jst.level; st.isBoss = jst.boss; st.enemyPower = jst.power > 0 ? jst.power : 1f;
                 st.background = db.Background(jst.chapter == 0 ? "ruins" : "sky");
                 st.waves = new List<EnemyWave>();
                 foreach (var w in jst.waves)
@@ -452,7 +452,7 @@ namespace Aetherweave.EditorTools
             AssetDatabase.SaveAssets();
             CreateScene();
             Debug.Log("[Aetherweave] " + (full ? "Default content generated: " : "Content updated: ") + db.characters.Count + " heroes, " + db.enemies.Count + " monsters and bosses, " + db.stages.Count + " stages, " + db.stories.Count + " story scenes, " + shop.items.Count + " shop items, " + db.weapons.Count + " weapons and " + db.dungeons.Count + " dungeon.");
-            if (interactive) EditorUtility.DisplayDialog("Aetherweave", full ? "Default content generated. Open the Main scene and press Play." : "Content updated. Press Play to see the title screen, the Fangforge weapon banner, the Totem Hall and the Wyrmroot Depths.", "OK");
+            if (interactive) EditorUtility.DisplayDialog("Aetherweave", full ? "Default content generated. Open the Main scene and press Play." : "Content updated. Your current save keeps everything unlocked; use Account > Reset progress to play the tutorial from the start.", "OK");
         }
 
         static ShopItem StoreItem(JShopItem j)

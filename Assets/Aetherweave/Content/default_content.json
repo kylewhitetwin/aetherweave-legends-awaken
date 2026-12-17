@@ -836,6 +836,354 @@
    "traitChance": 1,
    "traitPower": 0.35,
    "desc": "Tezca's doubts, spun from stolen threads into his own shape. It tests the heart."
+  },
+  {
+   "id": "duskmoss",
+   "name": "Duskmoss Shambler",
+   "element": "verdant",
+   "hpMul": 2.25,
+   "atkMul": 1.72,
+   "defMul": 1.1,
+   "speed": 92,
+   "boss": false,
+   "tier": 6,
+   "trait": "Drain",
+   "traitChance": 0.35,
+   "traitPower": 0.2,
+   "desc": "Mossling grown fat on stolen threads. It drinks what it hits.",
+   "art": "mossling",
+   "tint": [
+    0.62,
+    0.48,
+    0.86
+   ]
+  },
+  {
+   "id": "embermaw",
+   "name": "Embermaw Bat",
+   "element": "ember",
+   "hpMul": 1.65,
+   "atkMul": 2.03,
+   "defMul": 0.9,
+   "speed": 124,
+   "boss": false,
+   "tier": 6,
+   "trait": "Drain",
+   "traitChance": 1,
+   "traitPower": 0.3,
+   "desc": "A Cinder Bat gone feral in the dark woods.",
+   "art": "cinderbat",
+   "tint": [
+    1.0,
+    0.56,
+    0.46
+   ]
+  },
+  {
+   "id": "moth_acolyte",
+   "name": "Moth Acolyte",
+   "element": "arcane",
+   "hpMul": 1.95,
+   "atkMul": 2.1,
+   "defMul": 1.0,
+   "speed": 114,
+   "boss": false,
+   "tier": 7,
+   "trait": "Weaken",
+   "traitChance": 0.45,
+   "traitPower": 0.22,
+   "desc": "A servant of the Moth Weaver. Its dust saps the arms.",
+   "art": "gloommoth",
+   "tint": [
+    0.56,
+    0.42,
+    0.78
+   ]
+  },
+  {
+   "id": "gravemoth",
+   "name": "Gravewing Moth",
+   "element": "arcane",
+   "hpMul": 2.1,
+   "atkMul": 2.25,
+   "defMul": 1.0,
+   "speed": 116,
+   "boss": false,
+   "tier": 7,
+   "trait": "Weaken",
+   "traitChance": 0.5,
+   "traitPower": 0.25,
+   "desc": "Pale wings, cold dust. It nests where threads were cut.",
+   "art": "gloommoth",
+   "tint": [
+    0.86,
+    0.86,
+    1.0
+   ]
+  },
+  {
+   "id": "nightmaw",
+   "name": "Nightmaw Direwolf",
+   "element": "arcane",
+   "hpMul": 2.55,
+   "atkMul": 2.33,
+   "defMul": 1.05,
+   "speed": 122,
+   "boss": false,
+   "tier": 8,
+   "trait": "TwinStrike",
+   "traitChance": 0.35,
+   "traitPower": 0.65,
+   "desc": "A direwolf with stars caught in its fur. It bites twice.",
+   "art": "direwolf",
+   "tint": [
+    0.56,
+    0.5,
+    0.86
+   ]
+  },
+  {
+   "id": "duskhorn",
+   "name": "Duskhorn Boar",
+   "element": "verdant",
+   "hpMul": 2.85,
+   "atkMul": 2.1,
+   "defMul": 1.25,
+   "speed": 98,
+   "boss": false,
+   "tier": 8,
+   "trait": "Sunder",
+   "traitChance": 0.4,
+   "traitPower": 0.3,
+   "desc": "Its tusks split armour like bark.",
+   "art": "thornboar",
+   "tint": [
+    0.66,
+    0.56,
+    0.86
+   ]
+  },
+  {
+   "id": "tidebreaker",
+   "name": "Tidebreaker Crab",
+   "element": "tide",
+   "hpMul": 1.4,
+   "atkMul": 0.84,
+   "defMul": 1.7,
+   "speed": 88,
+   "boss": false,
+   "tier": 8,
+   "trait": "Harden",
+   "traitChance": 0.45,
+   "traitPower": 0.15,
+   "desc": "Shell like a sea wall. Hit it before it hardens.",
+   "art": "reefjaw",
+   "tint": [
+    0.56,
+    0.72,
+    1.0
+   ]
+  },
+  {
+   "id": "hollow_golem",
+   "name": "Hollow Golem",
+   "element": "solar",
+   "hpMul": 1.56,
+   "atkMul": 0.88,
+   "defMul": 1.8,
+   "speed": 80,
+   "boss": false,
+   "tier": 9,
+   "trait": "Harden",
+   "traitChance": 0.5,
+   "traitPower": 0.15,
+   "desc": "A guardian with nothing left inside but orders.",
+   "art": "sungolem",
+   "tint": [
+    0.72,
+    0.62,
+    0.52
+   ]
+  },
+  {
+   "id": "rootwyrm",
+   "name": "Rootwyrm",
+   "element": "verdant",
+   "hpMul": 1.56,
+   "atkMul": 0.99,
+   "defMul": 1.3,
+   "speed": 104,
+   "boss": false,
+   "tier": 9,
+   "trait": "Enrage",
+   "traitChance": 1,
+   "traitPower": 0.4,
+   "desc": "It coils through the world's roots and rages when hurt.",
+   "art": "stormdrake",
+   "tint": [
+    0.56,
+    0.86,
+    0.56
+   ]
+  },
+  {
+   "id": "silk_sentinel",
+   "name": "Silk Sentinel",
+   "element": "solar",
+   "hpMul": 1.43,
+   "atkMul": 0.8,
+   "defMul": 1.9,
+   "speed": 82,
+   "boss": false,
+   "tier": 10,
+   "trait": "Harden",
+   "traitChance": 0.5,
+   "traitPower": 0.18,
+   "desc": "Spun from moonlight silk to guard the Loom.",
+   "art": "sungolem",
+   "tint": [
+    0.92,
+    0.92,
+    1.0
+   ]
+  },
+  {
+   "id": "loomwyrm",
+   "name": "Loomwyrm",
+   "element": "arcane",
+   "hpMul": 1.4,
+   "atkMul": 0.88,
+   "defMul": 1.35,
+   "speed": 108,
+   "boss": false,
+   "tier": 10,
+   "trait": "Enrage",
+   "traitChance": 1,
+   "traitPower": 0.45,
+   "desc": "A drake woven from the Loom's own threads.",
+   "art": "stormdrake",
+   "tint": [
+    0.72,
+    0.52,
+    0.96
+   ]
+  },
+  {
+   "id": "boss_lucien",
+   "name": "Sir Lucien, Threadbound",
+   "element": "solar",
+   "hpMul": 5.6,
+   "atkMul": 1.4,
+   "defMul": 1.15,
+   "speed": 100,
+   "boss": true,
+   "tier": 8,
+   "hero": "lucien",
+   "trait": "None",
+   "traitChance": 0,
+   "traitPower": 0,
+   "desc": "The White Rose knight, bound to guard the gate to the lands below."
+  },
+  {
+   "id": "boss_griff",
+   "name": "Griff, Threadbound",
+   "element": "ember",
+   "hpMul": 6.8,
+   "atkMul": 1.6,
+   "defMul": 1.15,
+   "speed": 112,
+   "boss": true,
+   "tier": 8,
+   "hero": "griff",
+   "trait": "Drain",
+   "traitChance": 1,
+   "traitPower": 0.25,
+   "desc": "A mercenary paid in stolen silk. He is still laughing."
+  },
+  {
+   "id": "boss_ishan",
+   "name": "Ishan, Threadbound",
+   "element": "tide",
+   "hpMul": 7.2,
+   "atkMul": 1.6,
+   "defMul": 1.2,
+   "speed": 118,
+   "boss": true,
+   "tier": 9,
+   "hero": "ishan",
+   "trait": "Weaken",
+   "traitChance": 0.35,
+   "traitPower": 0.2,
+   "desc": "The star navigator, charting a path for the Moth Weaver."
+  },
+  {
+   "id": "boss_marrek",
+   "name": "Marrek, Threadbound",
+   "element": "tide",
+   "hpMul": 7.5,
+   "atkMul": 1.65,
+   "defMul": 1.25,
+   "speed": 116,
+   "boss": true,
+   "tier": 9,
+   "hero": "marrek",
+   "trait": "TwinStrike",
+   "traitChance": 0.3,
+   "traitPower": 0.6,
+   "desc": "The smuggler, running stolen threads through the roots."
+  },
+  {
+   "id": "boss_hildergrant",
+   "name": "Hildergrant, Threadbound",
+   "element": "ember",
+   "hpMul": 8.0,
+   "atkMul": 1.75,
+   "defMul": 1.3,
+   "speed": 118,
+   "boss": true,
+   "tier": 10,
+   "hero": "hildergrant",
+   "trait": "Enrage",
+   "traitChance": 1,
+   "traitPower": 0.35,
+   "desc": "He wagered himself to buy you time, and lost."
+  },
+  {
+   "id": "boss_brannoc",
+   "name": "Brannoc, Threadbound",
+   "element": "verdant",
+   "hpMul": 8.5,
+   "atkMul": 1.7,
+   "defMul": 1.4,
+   "speed": 102,
+   "boss": true,
+   "tier": 10,
+   "hero": "brannoc",
+   "trait": "Harden",
+   "traitChance": 0.35,
+   "traitPower": 0.15,
+   "desc": "The Mountain's Shield, turned against the people he guards."
+  },
+  {
+   "id": "boss_morrow",
+   "name": "Morrow, the Moth Weaver",
+   "element": "arcane",
+   "hpMul": 10.0,
+   "atkMul": 1.9,
+   "defMul": 1.4,
+   "speed": 120,
+   "boss": true,
+   "tier": 10,
+   "trait": "Enrage",
+   "traitChance": 1,
+   "traitPower": 0.35,
+   "desc": "A Weaver who decided heroes are safer bound than free.",
+   "art": "gloommoth",
+   "tint": [
+    0.4,
+    0.28,
+    0.6
+   ]
   }
  ],
  "stages": [
@@ -1099,11 +1447,609 @@
    ],
    "intro": "stage_2-4",
    "outro": "stage_2-4_after"
+  },
+  {
+   "id": "2-5",
+   "name": "Skyfall Cascade",
+   "chapter": 1,
+   "level": 19,
+   "power": 1.27,
+   "boss": false,
+   "waves": [
+    {
+     "enemies": [
+      "stormdrake",
+      "direwolf"
+     ]
+    },
+    {
+     "enemies": [
+      "sungolem",
+      "stormdrake",
+      "gloommoth"
+     ]
+    }
+   ],
+   "intro": "stage_2-5",
+   "outro": ""
+  },
+  {
+   "id": "2-6",
+   "name": "The Descent Gate",
+   "chapter": 1,
+   "level": 20,
+   "power": 0.83,
+   "boss": true,
+   "waves": [
+    {
+     "enemies": [
+      "direwolf",
+      "sungolem",
+      "direwolf"
+     ]
+    },
+    {
+     "enemies": [
+      "stormdrake",
+      "boss_lucien",
+      "sungolem"
+     ]
+    }
+   ],
+   "intro": "stage_2-6",
+   "outro": "stage_2-6_after"
+  },
+  {
+   "id": "3-1",
+   "name": "Duskwood Edge",
+   "chapter": 2,
+   "level": 22,
+   "power": 1.25,
+   "boss": false,
+   "waves": [
+    {
+     "enemies": [
+      "duskmoss",
+      "duskmoss",
+      "embermaw"
+     ]
+    },
+    {
+     "enemies": [
+      "nightmaw",
+      "duskmoss"
+     ]
+    }
+   ],
+   "intro": "stage_3-1",
+   "outro": ""
+  },
+  {
+   "id": "3-2",
+   "name": "Lantern Hollow",
+   "chapter": 2,
+   "level": 24,
+   "power": 1.04,
+   "boss": false,
+   "waves": [
+    {
+     "enemies": [
+      "embermaw",
+      "moth_acolyte",
+      "embermaw"
+     ]
+    },
+    {
+     "enemies": [
+      "nightmaw",
+      "gravemoth",
+      "duskmoss"
+     ]
+    },
+    {
+     "enemies": [
+      "moth_acolyte",
+      "moth_acolyte"
+     ]
+    }
+   ],
+   "intro": "stage_3-2",
+   "outro": ""
+  },
+  {
+   "id": "3-3",
+   "name": "The Mercenary's Toll",
+   "chapter": 2,
+   "level": 25,
+   "power": 1.13,
+   "boss": true,
+   "waves": [
+    {
+     "enemies": [
+      "nightmaw",
+      "embermaw",
+      "duskmoss"
+     ]
+    },
+    {
+     "enemies": [
+      "moth_acolyte",
+      "boss_griff",
+      "embermaw"
+     ]
+    }
+   ],
+   "intro": "stage_3-3",
+   "outro": "stage_3-3_after"
+  },
+  {
+   "id": "3-4",
+   "name": "Moonless Glade",
+   "chapter": 2,
+   "level": 27,
+   "power": 1.14,
+   "boss": false,
+   "waves": [
+    {
+     "enemies": [
+      "duskmoss",
+      "gravemoth",
+      "duskmoss"
+     ]
+    },
+    {
+     "enemies": [
+      "duskhorn",
+      "gravemoth"
+     ]
+    },
+    {
+     "enemies": [
+      "duskhorn",
+      "moth_acolyte",
+      "duskhorn"
+     ]
+    }
+   ],
+   "intro": "stage_3-4",
+   "outro": ""
+  },
+  {
+   "id": "3-5",
+   "name": "Silkfall Bridge",
+   "chapter": 2,
+   "level": 28,
+   "power": 1.04,
+   "boss": false,
+   "waves": [
+    {
+     "enemies": [
+      "nightmaw",
+      "nightmaw"
+     ]
+    },
+    {
+     "enemies": [
+      "gravemoth",
+      "duskhorn",
+      "embermaw"
+     ]
+    },
+    {
+     "enemies": [
+      "nightmaw",
+      "moth_acolyte",
+      "nightmaw"
+     ]
+    }
+   ],
+   "intro": "stage_3-5",
+   "outro": ""
+  },
+  {
+   "id": "3-6",
+   "name": "The Star Orrery",
+   "chapter": 2,
+   "level": 30,
+   "power": 1.02,
+   "boss": true,
+   "waves": [
+    {
+     "enemies": [
+      "gravemoth",
+      "tidebreaker",
+      "gravemoth"
+     ]
+    },
+    {
+     "enemies": [
+      "duskhorn",
+      "moth_acolyte",
+      "tidebreaker"
+     ]
+    },
+    {
+     "enemies": [
+      "tidebreaker",
+      "boss_ishan",
+      "gravemoth"
+     ]
+    }
+   ],
+   "intro": "stage_3-6",
+   "outro": "stage_3-6_after"
+  },
+  {
+   "id": "4-1",
+   "name": "Rootgate",
+   "chapter": 3,
+   "level": 32,
+   "power": 1.08,
+   "boss": false,
+   "waves": [
+    {
+     "enemies": [
+      "tidebreaker",
+      "duskhorn"
+     ]
+    },
+    {
+     "enemies": [
+      "hollow_golem",
+      "tidebreaker",
+      "embermaw"
+     ]
+    }
+   ],
+   "intro": "stage_4-1",
+   "outro": ""
+  },
+  {
+   "id": "4-2",
+   "name": "Glowworm Market",
+   "chapter": 3,
+   "level": 34,
+   "power": 0.82,
+   "boss": false,
+   "waves": [
+    {
+     "enemies": [
+      "embermaw",
+      "embermaw",
+      "gravemoth"
+     ]
+    },
+    {
+     "enemies": [
+      "tidebreaker",
+      "hollow_golem",
+      "tidebreaker"
+     ]
+    },
+    {
+     "enemies": [
+      "rootwyrm",
+      "gravemoth"
+     ]
+    }
+   ],
+   "intro": "stage_4-2",
+   "outro": ""
+  },
+  {
+   "id": "4-3",
+   "name": "Smuggler's Run",
+   "chapter": 3,
+   "level": 35,
+   "power": 1.23,
+   "boss": true,
+   "waves": [
+    {
+     "enemies": [
+      "tidebreaker",
+      "rootwyrm"
+     ]
+    },
+    {
+     "enemies": [
+      "hollow_golem",
+      "boss_marrek",
+      "embermaw"
+     ]
+    }
+   ],
+   "intro": "stage_4-3",
+   "outro": "stage_4-3_after"
+  },
+  {
+   "id": "4-4",
+   "name": "The Drowned Roots",
+   "chapter": 3,
+   "level": 37,
+   "power": 0.77,
+   "boss": false,
+   "waves": [
+    {
+     "enemies": [
+      "rootwyrm",
+      "duskhorn",
+      "rootwyrm"
+     ]
+    },
+    {
+     "enemies": [
+      "hollow_golem",
+      "gravemoth",
+      "hollow_golem"
+     ]
+    },
+    {
+     "enemies": [
+      "tidebreaker",
+      "rootwyrm",
+      "tidebreaker"
+     ]
+    }
+   ],
+   "intro": "stage_4-4",
+   "outro": ""
+  },
+  {
+   "id": "4-5",
+   "name": "Heartwood Vault",
+   "chapter": 3,
+   "level": 38,
+   "power": 0.7,
+   "boss": false,
+   "waves": [
+    {
+     "enemies": [
+      "nightmaw",
+      "nightmaw",
+      "embermaw"
+     ]
+    },
+    {
+     "enemies": [
+      "rootwyrm",
+      "moth_acolyte",
+      "rootwyrm"
+     ]
+    },
+    {
+     "enemies": [
+      "hollow_golem",
+      "tidebreaker",
+      "hollow_golem"
+     ]
+    }
+   ],
+   "intro": "stage_4-5",
+   "outro": ""
+  },
+  {
+   "id": "4-6",
+   "name": "The Gambler's Wager",
+   "chapter": 3,
+   "level": 40,
+   "power": 0.9,
+   "boss": true,
+   "waves": [
+    {
+     "enemies": [
+      "rootwyrm",
+      "hollow_golem",
+      "nightmaw"
+     ]
+    },
+    {
+     "enemies": [
+      "moth_acolyte",
+      "tidebreaker",
+      "moth_acolyte"
+     ]
+    },
+    {
+     "enemies": [
+      "rootwyrm",
+      "boss_hildergrant",
+      "hollow_golem"
+     ]
+    }
+   ],
+   "intro": "stage_4-6",
+   "outro": "stage_4-6_after"
+  },
+  {
+   "id": "5-1",
+   "name": "Moonlit Stair",
+   "chapter": 4,
+   "level": 42,
+   "power": 0.81,
+   "boss": false,
+   "waves": [
+    {
+     "enemies": [
+      "moth_acolyte",
+      "nightmaw",
+      "moth_acolyte"
+     ]
+    },
+    {
+     "enemies": [
+      "silk_sentinel",
+      "gravemoth",
+      "silk_sentinel"
+     ]
+    }
+   ],
+   "intro": "stage_5-1",
+   "outro": ""
+  },
+  {
+   "id": "5-2",
+   "name": "Hall of Spools",
+   "chapter": 4,
+   "level": 44,
+   "power": 0.79,
+   "boss": false,
+   "waves": [
+    {
+     "enemies": [
+      "loomwyrm",
+      "embermaw"
+     ]
+    },
+    {
+     "enemies": [
+      "silk_sentinel",
+      "duskhorn",
+      "tidebreaker"
+     ]
+    },
+    {
+     "enemies": [
+      "loomwyrm",
+      "moth_acolyte",
+      "loomwyrm"
+     ]
+    }
+   ],
+   "intro": "stage_5-2",
+   "outro": ""
+  },
+  {
+   "id": "5-3",
+   "name": "The Mountain Bound",
+   "chapter": 4,
+   "level": 45,
+   "power": 0.56,
+   "boss": true,
+   "waves": [
+    {
+     "enemies": [
+      "silk_sentinel",
+      "nightmaw",
+      "silk_sentinel"
+     ]
+    },
+    {
+     "enemies": [
+      "moth_acolyte",
+      "boss_brannoc",
+      "gravemoth"
+     ]
+    }
+   ],
+   "intro": "stage_5-3",
+   "outro": "stage_5-3_after"
+  },
+  {
+   "id": "5-4",
+   "name": "Moth Choir",
+   "chapter": 4,
+   "level": 47,
+   "power": 0.78,
+   "boss": false,
+   "waves": [
+    {
+     "enemies": [
+      "gravemoth",
+      "gravemoth",
+      "moth_acolyte"
+     ]
+    },
+    {
+     "enemies": [
+      "loomwyrm",
+      "silk_sentinel",
+      "nightmaw"
+     ]
+    },
+    {
+     "enemies": [
+      "loomwyrm",
+      "moth_acolyte",
+      "loomwyrm"
+     ]
+    }
+   ],
+   "intro": "stage_5-4",
+   "outro": ""
+  },
+  {
+   "id": "5-5",
+   "name": "Threadstorm",
+   "chapter": 4,
+   "level": 48,
+   "power": 0.55,
+   "boss": false,
+   "waves": [
+    {
+     "enemies": [
+      "nightmaw",
+      "loomwyrm",
+      "nightmaw"
+     ]
+    },
+    {
+     "enemies": [
+      "silk_sentinel",
+      "tidebreaker",
+      "silk_sentinel"
+     ]
+    },
+    {
+     "enemies": [
+      "loomwyrm",
+      "duskhorn",
+      "loomwyrm"
+     ]
+    }
+   ],
+   "intro": "stage_5-5",
+   "outro": ""
+  },
+  {
+   "id": "5-6",
+   "name": "The Moth Weaver",
+   "chapter": 4,
+   "level": 50,
+   "power": 0.7,
+   "boss": true,
+   "waves": [
+    {
+     "enemies": [
+      "moth_acolyte",
+      "loomwyrm",
+      "moth_acolyte"
+     ]
+    },
+    {
+     "enemies": [
+      "silk_sentinel",
+      "gravemoth",
+      "silk_sentinel"
+     ]
+    },
+    {
+     "enemies": [
+      "loomwyrm",
+      "boss_morrow",
+      "moth_acolyte"
+     ]
+    }
+   ],
+   "intro": "stage_5-6",
+   "outro": "stage_5-6_after"
   }
  ],
  "chapters": [
   "Chapter I · The Shattered Arches",
-  "Chapter II · Skyreach Isles"
+  "Chapter II · Skyreach Isles",
+  "Chapter III · Duskwood",
+  "Chapter IV · Wyrmroot Hollows",
+  "Chapter V · The Loom of Night"
  ],
  "greetings": [
   {
@@ -5547,6 +6493,1272 @@
        "reply": "I was, wasn't I? But only because you were right there."
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "stage_2-5",
+   "owner": "",
+   "episode": -1,
+   "title": "Skyfall Cascade",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Silver threads fall from the spire like rain, sliding off the edge of the isles into the clouds below.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "vesper",
+     "text": "They're not falling. They're being pulled. Something down there is reeling them in.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "Then we follow the line, darling. Politely, with swords.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bartholomew",
+     "text": "",
+     "choices": [
+      {
+       "text": "Where do the threads lead?",
+       "reply": "Down. Below the isles there is only Duskwood, and no one goes there willingly."
+      },
+      {
+       "text": "Let's move quickly.",
+       "reply": "Agreed. A pulled thread can be cut at the other end."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_2-6",
+   "owner": "",
+   "episode": -1,
+   "title": "The Descent Gate",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A white gate stands at the foot of the cascade. A knight bows before it, wrapped in pale threads.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:boss_lucien",
+     "text": "Forgive me, Weaver. The Moth Weaver has asked me to guard this gate. A knight keeps his word.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "That's Sir Lucien! He bows to everyone, even to people he's about to hit.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:boss_lucien",
+     "text": "Especially to them. En garde.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_2-6_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Lucien, Unbound",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The pale threads part like a curtain. Lucien lowers his blade and bows, deeper than before.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "My thanks, and my apologies. I swore an oath to a voice in the dark. That was foolish.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "He calls himself the Moth Weaver. He wears wings like a mask, and he collects heroes the way some collect butterflies.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "...A Weaver. There should be no other Weaver but you.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "He went down into Duskwood. I will show you the way.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_3-1",
+   "owner": "",
+   "episode": -1,
+   "title": "Duskwood Edge",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Duskwood never sees the sun. Its trees glow faintly, and moss creeps along the path like it is listening.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "The trees are crying. Can you hear it? Someone has been pulling threads out of their roots.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "I hear something. It's... squelching. It's DEFINITELY squelching.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Duskmoss. Mosslings that fed on stolen threads. Stay close, Weaver.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_3-2",
+   "owner": "",
+   "episode": -1,
+   "title": "Lantern Hollow",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Paper lanterns hang from every branch, and moths crowd around them. Hooded figures tend the flames.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Lanterns! Is it a festival? ...Why do I feel like it isn't a festival.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Those are Moth Acolytes. Whatever they're lighting the way for, I don't want to meet it in the dark.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bartholomew",
+     "text": "",
+     "choices": [
+      {
+       "text": "Snuff the lanterns.",
+       "reply": "Good. Without light, the moths will scatter."
+      },
+      {
+       "text": "Who are they guiding?",
+       "reply": "We will find out at the end of the road."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_3-3",
+   "owner": "",
+   "episode": -1,
+   "title": "The Mercenary's Toll",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A toll gate made of bones and silk blocks the road. Someone is sitting on it, swinging his legs and laughing.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:boss_griff",
+     "text": "Toll's one Weaver, paid in full! Ha ha! Sorry, friend. The Moth Weaver pays in silk, and silk pays well.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Griff! You'd sell your own tail for a coin!",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:boss_griff",
+     "text": "Already did. Twice. Now hold still!",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_3-3_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Griff, Unbound",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The silk around Griff unspools. He topples off the gate and lands in the moss, still laughing, more quietly now.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "griff",
+     "text": "Heh. That silk itched. Never take payment from a man with moth wings for a face.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "griff",
+     "text": "I saw them drag the star-cat deeper in. Ishan. They want his maps.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Maps of what?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "griff",
+     "text": "Of where the threads go. All of them.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_3-4",
+   "owner": "",
+   "episode": -1,
+   "title": "Moonless Glade",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A glade where flowers used to bloom. Now the petals are grey, and the moths are feeding on them.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "This was a healing grove. Someone has drained it to the roots.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "We can bring it back. Flowers grow back. Just... let me get the moths off first.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_3-5",
+   "owner": "",
+   "episode": -1,
+   "title": "Silkfall Bridge",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A bridge of silk spans a black ravine. It sways with every step, and wolves wait on the far side.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Wolves. Two bites each. Keep moving.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "I'll go first. If it holds me, it holds anyone.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "...That's the problem.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_3-6",
+   "owner": "",
+   "episode": -1,
+   "title": "The Star Orrery",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At the heart of Duskwood, a great brass orrery turns. Ishan stands at its centre, charting stars with threaded eyes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:boss_ishan",
+     "text": "Seven threads to the roots. Nine to the moon. The Loom needs them all. Do not interrupt the count.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Ishan, it's us! You never get lost. Not even now. Come back.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:boss_ishan",
+     "text": "...Lost? I am exactly where he wants me.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_3-6_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Ishan, Unbound",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The orrery grinds to a halt. Ishan blinks, then sits down hard on the brass floor.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ishan",
+     "text": "I was mapping the world's threads for him. All of them. Where they are tied, where they could be pulled.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ishan",
+     "text": "He is going to the Wyrmroot, where the world's roots run deepest. He wants to tie every thread to his Loom.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Then we go down. Before he finishes the knot.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-1",
+   "owner": "",
+   "episode": -1,
+   "title": "Rootgate",
+   "background": "depths",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Roots as wide as towers twist down into the dark. A gate has been carved into one of them.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ishan",
+     "text": "The Wyrmroot Hollows. My maps say the threads run along the roots like rivers.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "And rivers have smugglers. I'd bet my hat someone is moving threads through here.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-2",
+   "owner": "",
+   "episode": -1,
+   "title": "Glowworm Market",
+   "background": "depths",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Glowworms light an underground market. Most of the stalls are empty. One is piled high with stolen silk.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Told you. Smuggled threads, sold by the yard. Someone knows these tunnels well.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Only one person knows tunnels that well. Marrek! ...Right? It's always Marrek.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-3",
+   "owner": "",
+   "episode": -1,
+   "title": "Smuggler's Run",
+   "background": "depths",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A raft piled with silk drifts down an underground river. Marrek poles it along, grinning with threaded eyes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:boss_marrek",
+     "text": "Special delivery for the Loom! No refunds, no returns, and absolutely no Weavers.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Marrek, you owe me a card game and an explanation.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:boss_marrek",
+     "text": "Put it on my tab!",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-3_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Marrek, Unbound",
+   "background": "depths",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The raft runs aground. Marrek climbs off, wringing silk out of his tail.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Well. That's the worst job I ever took, and I once smuggled a live octopus.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "The silk goes to the Heartwood Vault, at the bottom of the roots. Something's being spun down there.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Then I'll go ahead and look. Quietly. I'm very quiet when there's money on it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Hildergrant, wait—",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-4",
+   "owner": "",
+   "episode": -1,
+   "title": "The Drowned Roots",
+   "background": "depths",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The tunnels flood with black water. Hildergrant's tracks lead down, and stop at the water's edge.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "He went in. Of course he went in. Gamblers always double down.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Rootwyrms nest in these waters. Be ready, Weaver.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-5",
+   "owner": "",
+   "episode": -1,
+   "title": "Heartwood Vault",
+   "background": "depths",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A vault inside the oldest root. Spools of silk line the walls, each one humming with a stolen thread.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Each spool is a hero. Or a tree. Or a river. He's taken so much.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ishan",
+     "text": "And the biggest spool is missing. It's already been carried up. To the Loom.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-6",
+   "owner": "",
+   "episode": -1,
+   "title": "The Gambler's Wager",
+   "background": "depths",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At the bottom of the vault, Hildergrant shuffles a deck of cards. Every card is wrapped in silk.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:boss_hildergrant",
+     "text": "I bet him I could stall you. I bet myself, actually. He took the bet.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:boss_hildergrant",
+     "text": "So now I have to win, Weaver. Nothing personal. Ante up.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bartholomew",
+     "text": "",
+     "choices": [
+      {
+       "text": "We'll win you back.",
+       "reply": "Then let us play our hand."
+      },
+      {
+       "text": "You always lose to the Weaver.",
+       "reply": "Ha. That I do. But not without a fight."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_4-6_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Hildergrant, Unbound",
+   "background": "depths",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The cards scatter like leaves. Hildergrant catches one and laughs.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "I lost the bet. But I won something better. He talked while he bound me.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "The Loom of Night hangs in the moon's shadow, above everything. That's where he's going to tie the last knot.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Then that is where this ends.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_5-1",
+   "owner": "",
+   "episode": -1,
+   "title": "Moonlit Stair",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A stair of silk climbs straight up into the night sky. The moon hangs huge and pale behind it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Is it just me, or is the moon... watching us?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "vesper",
+     "text": "It's the Loom. It's weaving the moonlight. Keep climbing.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_5-2",
+   "owner": "",
+   "episode": -1,
+   "title": "Hall of Spools",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A hall of endless spinning wheels. Each one draws a thread from the world below.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "How tasteless. Somebody's been redecorating with other people's souls.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Cut the wheels as you pass. Every thread you free goes home.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_5-3",
+   "owner": "",
+   "episode": -1,
+   "title": "The Mountain Bound",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A huge figure blocks the hall, shield raised, threads pouring out of his back like a cloak.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:boss_brannoc",
+     "text": "I'm sorry. I'm so sorry. I can't stop my arms.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Brannoc! He bakes bread for orphans! Who would bind BRANNOC?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:boss_brannoc",
+     "text": "Someone who needed a wall. Please. Knock me down.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_5-3_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Brannoc, Unbound",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The threads fall away. Brannoc sits down heavily and wipes his eyes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "Thank you. I'll make you honey bread every day for a year.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "He's up there, at the Loom. He talks to the threads like they're children.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "...I knew a Weaver who did that once.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_5-4",
+   "owner": "",
+   "episode": -1,
+   "title": "Moth Choir",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Thousands of moths sing in the dark, a low hum that makes your bones ache.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "noct",
+     "text": "A choir. Out of tune. I'll play them a requiem.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "vesper",
+     "text": "Play faster. They're getting louder.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_5-5",
+   "owner": "",
+   "episode": -1,
+   "title": "Threadstorm",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The threads whip through the air like a storm. Somewhere above, a great wheel turns.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Weaver. Before we go on. There is something I should have told you.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "I trained another Weaver, long ago. His name was Morrow. He was the best of us, and the most afraid.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bartholomew",
+     "text": "",
+     "choices": [
+      {
+       "text": "Afraid of what?",
+       "reply": "Of losing heroes. He thought a bound hero could never be hurt again."
+      },
+      {
+       "text": "Is he the Moth Weaver?",
+       "reply": "...Yes. I think he is."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_5-6",
+   "owner": "",
+   "episode": -1,
+   "title": "The Moth Weaver",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At the top of the storm stands the Loom of Night. A figure in a mask of moth wings works its threads.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:boss_morrow",
+     "text": "Bartholomew. You brought a Weaver. How sweet. And how late.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Morrow. Let them go. Heroes are not meant to be kept.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:boss_morrow",
+     "text": "Free heroes die, old man. Bound ones live forever. I'm saving them. All of them. Even from you.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bartholomew",
+     "text": "",
+     "choices": [
+      {
+       "text": "We choose to be free.",
+       "reply": "Then show him, Weaver. Show him what free heroes can do."
+      },
+      {
+       "text": "Cut the threads!",
+       "reply": "Every last one!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_5-6_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Last Weaver",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The Loom shatters. Threads pour down from the sky in every colour, finding their way home.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Morrow. It's over.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The moth mask cracks and falls. Underneath is a tired young man, staring at his empty hands.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Even unravelled threads can be rewoven. You will come home with me.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "We did it! We actually did it! ...Can we have snacks now?",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The sun rises over a world stitched back together. Somewhere far away, a single dark thread twitches.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "tut_prologue",
+   "owner": "",
+   "episode": -1,
+   "title": "The Weaver Wakes",
+   "background": "ruins",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Silence. Then a heartbeat. Then threads of light, humming in the dark.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Easy, Weaver. You have slept a long time. I am Bartholomew, and I have waited for you.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Every hero is tied to this world by an Aether thread. Someone has stolen them. Where the threads snapped, beasts twisted into monsters.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bartholomew",
+     "text": "",
+     "choices": [
+      {
+       "text": "Who am I?",
+       "reply": "The Last Weaver. You can mend threads, and call heroes along them."
+      },
+      {
+       "text": "What do I do?",
+       "reply": "Mend the threads, one stage at a time. Every stage you clear opens new paths."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Hi! I'm Pip! We kept watch while you slept. Me, Bram, Hector, Linden and Reyn. Mostly I watched the snacks.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "These five answered your call before you even woke. Lead them. I will teach you as we go.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "tut_summon",
+   "owner": "",
+   "episode": -1,
+   "title": "First Threads",
+   "background": "camp",
+   "lines": [
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Two threads mended. Feel that? The Loom of the world remembers you.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "A Weaver can pull on a thread and call a hero across it. We call it summoning.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Take this spool of First Threads. Ten summons, and the tenth brings a hero you choose. Choose with care: he will fight beside you for a long time.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Ooh, a new friend! Pick someone fun! Or someone strong! Or someone fun AND strong!",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "tut_banners",
+   "owner": "",
+   "episode": -1,
+   "title": "The Open Banners",
+   "background": "camp",
+   "lines": [
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "The First Threads are spent. From now on you summon on the open banners.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Each summon costs 100 Aether Gems or one Summon Ticket. Ten at once costs 1,000 gems.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Every summon is at least a 3-star. A 4-star comes at least every 10 summons, and a 5-star by summon 50 at the latest. We call that pity, and it carries over between visits.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "A limited banner features one 5-star hero. When a 5-star comes, there is a 50% chance it is him. If it is not, the next 5-star surely will be.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Every summon also leaves Moonglints behind. Trade them for tickets in the rebate exchange. Clearing stages for the first time pays gems, and so does logging in each day.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "tut_forge",
+   "owner": "",
+   "episode": -1,
+   "title": "The Fangforge",
+   "background": "camp",
+   "lines": [
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "So you're the Weaver. Bartholomew said you'd come looking for steel.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "This is the Fangforge. Feed it Fang Crystals, and it forges weapons out of the threads.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "Every hero has a signature weapon, woven to his own thread. Nobody else can lift it. On its owner, it's the best there is.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "Class weapons are different. Any hero of that class can use one: a Guardian's shield fits any Guardian.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "First forging's on the house. Let's see what the threads have for your new friend.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "tut_skills",
+   "owner": "",
+   "episode": -1,
+   "title": "Sharper Moves",
+   "background": "camp",
+   "lines": [
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Weaver! Watch this. Hup! ...Okay, that was the old move. I want a NEW move.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Moves grow with practice. Wildlore Scrolls raise a move's level, and later, Elder Tomes. Higher levels hit harder and heal more.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Open a hero's Skills tab to level his Attack, Skill and Ultimate. Stronger skills need longer to recharge, from 3 to 5 turns.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "tut_camp",
+   "owner": "",
+   "episode": -1,
+   "title": "A Place to Rest",
+   "background": "home",
+   "lines": [
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Weaver! You've earned a proper camp. And a proper shop. Mine, mostly.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "The Shop sells tickets, Tonics, scrolls and more. Daily Deals reset at midnight. Some of them are free.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "And you can visit us at the lodge. Spend time with a hero, and his bond grows. Bond opens his stories and makes him a little stronger.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "From today, the login calendar gives you gems and Fang Crystals every day. And your mailbox may hold gifts.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "tut_ascend",
+   "owner": "",
+   "episode": -1,
+   "title": "Ascension",
+   "background": "camp",
+   "lines": [
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Summoning a hero you already have is never wasted. The extra copy becomes Totems.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Spend Totems on a hero's Ascend tab to raise his rank. Each rank makes him stronger and turns one of his stars a new colour.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "The Totem Hall in the Shop sells Totems for any hero of a rarity, if luck is slow.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "tut_towers",
+   "owner": "",
+   "episode": -1,
+   "title": "The Starlit Ascent",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Say",
+     "speaker": "caelum",
+     "text": "Bored of the campaign already, darling? There's a tower that goes all the way up.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "The Starlit Ascent. Each floor is harder than the last, and every fifth floor pays well. Find it under Events.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "tut_events",
+   "owner": "",
+   "episode": -1,
+   "title": "Festivals",
+   "background": "festival",
+   "lines": [
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "WEAVER! The festival is open! There are lanterns and missions and a store and a mini-game!",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Events come and go. They have their own story, missions that cost stamina, a store that takes the event's currency, and a mini-game.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Stamina refills over time. Tap the stamina counter at the top for a drink or a refill.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "tut_prism",
+   "owner": "",
+   "episode": -1,
+   "title": "More Challenges",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Say",
+     "speaker": "ishan",
+     "text": "My maps show another tower: the Prism Spire. Each floor allows only heroes of one element.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "You will want more than one team for that. Team presets on Build Team let you save up to ten.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "tut_depths",
+   "owner": "",
+   "episode": -1,
+   "title": "The Wyrmroot Depths",
+   "background": "depths",
+   "lines": [
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Fancy a dive? The Wyrmroot Depths change every day. Go deep enough and you'll find relics.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "The Depths are under Events. Go as far as you dare.",
+     "choices": []
     }
    ]
   }

@@ -181,15 +181,16 @@ namespace Aetherweave
             queue.Clear();
             var w = stage.waves[wave];
             int lv = stage.level;
+            float pw = stage.enemyPower > 0 ? stage.enemyPower : 1f;
             for (int i = 0; i < w.enemies.Count; i++)
             {
                 var e = w.enemies[i];
                 if (e == null) continue;
-                float hp = e.hpMultiplier * (cfg.enemyHpBase + lv * cfg.enemyHpPerLevel);
+                float hp = e.hpMultiplier * (cfg.enemyHpBase + lv * cfg.enemyHpPerLevel) * pw;
                 enemies.Add(new BattleUnit
                 {
                     uid = uidCounter++, isHero = false, enemy = e, name = e.displayName, element = e.element,
-                    maxHp = Mathf.Round(hp), hp = Mathf.Round(hp), atk = Mathf.Round(e.atkMultiplier * (cfg.enemyAtkBase + lv * cfg.enemyAtkPerLevel)),
+                    maxHp = Mathf.Round(hp), hp = Mathf.Round(hp), atk = Mathf.Round(e.atkMultiplier * (cfg.enemyAtkBase + lv * cfg.enemyAtkPerLevel) * pw),
                     def = (cfg.enemyDefBase + lv * cfg.enemyDefPerLevel) * Mathf.Max(0.1f, e.defMultiplier), spd = e.speed, slot = i, isBoss = e.isBoss
                 });
             }

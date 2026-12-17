@@ -42,7 +42,7 @@ namespace Aetherweave
 
         public static SaveData NewSave()
         {
-            var s = new SaveData { gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd"), migrated = SaveFormat, fangCrystals = 3, economy = EconomyVersion };
+            var s = new SaveData { gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd"), migrated = SaveFormat, fangCrystals = 3, economy = EconomyVersion, tutorialVersion = Tutorial.Version };
             foreach (var c in DB.startingHeroes)
             {
                 if (c == null) continue;
@@ -75,6 +75,14 @@ namespace Aetherweave
                 var d = Weapons.Data(Weapons.Item(h.weapon));
                 var c = DB.Character(h.id);
                 if (d != null && c != null && !d.CanEquip(c)) { h.weapon = ""; changed = true; }
+            }
+            // saves from before the tutorial keep their progress: every feature open, no guidance
+            if (Save.tutorialVersion < 1)
+            {
+                Save.tutorialVersion = Tutorial.Version;
+                Save.allUnlocked = true; Save.tutorialSkipped = true; Save.beginnerDone = true; Save.freeForgeDone = true;
+                foreach (var r in Unlocks.Rules) if (!Save.unlockSeen.Contains(r.feature.ToString())) Save.unlockSeen.Add(r.feature.ToString());
+                changed = true;
             }
             if (changed) Commit();
         }

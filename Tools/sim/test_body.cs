@@ -108,4 +108,27 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(g1==1000 && Game.Save.gems==1000,"old gem balances rescale once (1,600 -> "+g1+", then "+Game.Save.gems+")");
   Check(Game.Save.heroes[0].weapon=="","a signature on the wrong hero is unequipped on load");
   typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{keep}); }
+// tutorial: unlocks by stage, the beginner banner, the free forging, older saves
+{ var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true); var After=typeof(Game).GetMethod("AfterLoad",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static);
+  foreach(var sid in new[]{"1-1","1-2","1-3","1-4","1-6","2-2","2-4","2-6","3-3","3-6"}) if(db.Stage(sid)==null) db.stages.Add(new StageData{id=sid});
+  var ns=Game.NewSave(); SetSave.Invoke(null,new object[]{ns}); After.Invoke(null,null);
+  Check(Game.Save.tutorialVersion==Tutorial.Version && !Game.Save.allUnlocked && !Unlocks.Has(Feature.Summon) && !Unlocks.Has(Feature.Depths) && Tutorial.Active,"a new save starts with the tutorial and features locked");
+  Game.Save.cleared.Add("1-1"); Game.Save.cleared.Add("1-2");
+  Check(Unlocks.Has(Feature.LevelUp) && Unlocks.Has(Feature.Summon) && Unlocks.Has(Feature.BuildTeam) && !Unlocks.Has(Feature.Weapons) && Tutorial.BeginnerAvailable,"clearing 1-2 opens Summon, Build Team and the beginner banner");
+  Check(Unlocks.ForScreen(ScreenId.Shop,null)==Feature.Shop && Unlocks.ForScreen(ScreenId.Tower,new TowerData{id="prism"})==Feature.Prism && Unlocks.ForScreen(ScreenId.Campaign,null)==null,"screens map to the features that gate them");
+  var opts=Tutorial.PickOptions(); bool noOwned=true; foreach(var o in opts) if(o.rarity!=4||Game.Owned(o.id)!=null) noOwned=false;
+  Check(opts.Count==7 && noOwned,"the beginner pick offers the seven 4-stars you don't own ("+opts.Count+")");
+  Game.Save.beginnerPick="kael"; var pulls=Tutorial.BeginnerPull(); int threes=0; foreach(var r in pulls) if(r.hero.rarity==3) threes++;
+  Check(pulls.Count==10 && threes==9 && pulls[9].hero.id=="kael" && Game.Owned("kael")!=null && !Tutorial.BeginnerAvailable,"the beginner ten-summon gives nine 3-stars, then the chosen 4-star, once");
+  int top=1; foreach(var h in Game.Save.heroes) if(h.id!="kael") top=Math.Max(top,h.level);
+  Check(Game.Owned("kael").level>=top && Game.Save.gems==db.startingGems,"the pick joins at the team's level and the summon is free");
+  Check(!Tutorial.FreeForge,"the free forging waits for stage 1-3");
+  Game.Save.cleared.Add("1-3"); var fr=Tutorial.FreeForgePull();
+  Check(fr.Count==1 && fr[0].weapon!=null && fr[0].weapon.signatureOwner==CH["kael"] && !Tutorial.FreeForge,"the free forging gives the pick's signature ("+(fr.Count>0&&fr[0].weapon!=null?fr[0].weapon.id:"none")+")");
+  string got=null; Action<string> h1=x=>got=x; Tutorial.Signalled+=h1; WeaponItem kw=null; foreach(var it in Game.Save.weapons) if(it.id==fr[0].weapon.id) kw=it; Weapons.Equip(CH["kael"],kw); Tutorial.Signalled-=h1;
+  var blade=Tutorial.ClassWeaponFor(CH["bram"]);
+  Check(got=="equip_signature" && blade!=null && blade.CanEquip(CH["bram"]) && blade.signatureOwner==null,"equipping reports to the tutorial, and Bram gets a class blade ("+(blade!=null?blade.id:"none")+")");
+  var legacy=Game.NewSave(); legacy.tutorialVersion=0; SetSave.Invoke(null,new object[]{legacy}); After.Invoke(null,null);
+  Check(Game.Save.allUnlocked && Unlocks.Has(Feature.Depths) && !Tutorial.Active && !Tutorial.BeginnerAvailable && Unlocks.Unseen().Count==0,"an older save keeps every feature open and skips the tutorial");
+  SetSave.Invoke(null,new object[]{keep}); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

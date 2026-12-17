@@ -368,6 +368,26 @@ def minigame():
     save(s, "ui_ev_minigame")
 
 
+def lock():
+    """A padlock for features that open later."""
+    s, c = new()
+    c.new_path(); c.arc(128, 112, 52, math.pi, 0); c.line_to(180, 128); c.line_to(156, 128); c.line_to(156, 112); c.arc_negative(128, 112, 28, 0, math.pi); c.line_to(100, 128); c.line_to(76, 128); c.close_path()
+    fill_stroke(c, '#c9c2d8')
+    rrect(c, 52, 120, 152, 116, 18); fill_stroke(c, '#ffc54a')
+    c.arc(128, 166, 16, 0, 2 * math.pi); fill(c, '#5a3a2a')
+    c.move_to(120, 172); c.line_to(136, 172); c.line_to(132, 204); c.line_to(124, 204); c.close_path(); fill(c, '#5a3a2a')
+    save(s, "ui_lock")
+
+
+def pointer():
+    """The tutorial's pointer: a chunky gold arrow pointing down."""
+    s, c = new()
+    c.move_to(96, 16); c.line_to(160, 16); c.line_to(160, 120); c.line_to(214, 120); c.line_to(128, 236); c.line_to(42, 120); c.line_to(96, 120); c.close_path()
+    fill_stroke(c, '#ffc54a', 12)
+    c.move_to(112, 32); c.line_to(112, 132); c.set_source_rgba(1, 1, 1, 0.55); c.set_line_width(12); c.stroke()
+    save(s, "ui_pointer")
+
+
 def app_icon():
     """The featured hero's face (Tezca) for the launcher."""
     from PIL import Image
@@ -381,7 +401,7 @@ def app_icon():
 
 
 if __name__ == "__main__":
-    for f in (campaign, summon, shop, events, heroes, home, deals, summoning, totems, supplies, exchange, armory, story, store, minigame):
+    for f in (campaign, summon, shop, events, heroes, home, deals, summoning, totems, supplies, exchange, armory, story, store, minigame, lock, pointer):
         f()
     app_icon()
     print("icons drawn")

@@ -1,0 +1,609 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aetherweave
+{
+    /// <summary>
+    /// The tutorial on screen. Bartholomew's panel explains, a spotlight shows what to tap (taps elsewhere are
+    /// blocked during a step), and story scenes carry the plot. Lessons start by themselves when their feature
+    /// unlocks. UI code registers tap targets with Mark(key, button); game code reports events with Tutorial.Signal.
+    /// </summary>
+    public class TutorialCoach : MonoBehaviour
+    {
+        public static TutorialCoach I { get; private set; }
+
+        // ---------- tap targets ----------
+
+        static readonly Dictionary<string, Component> marks = new Dictionary<string, Component>();
+
+        /// <summary>Registers a tap target. Buttons also report their taps to the coach.</summary>
+        public static void Mark(string key, Component c)
+        {
+            if (c == null) return;
+            marks[key] = c;
+            var b = c as Button ?? c.GetComponent<Button>();
+            if (b != null) b.onClick.AddListener(() => { if (I != null) I.Tapped(key); });
+        }
+
+        static RectTransform Find(string key)
+        {
+            Component c;
+            if (key == null || !marks.TryGetValue(key, out c) || c == null) return null;
+            if (!c.gameObject.activeInHierarchy) return null;
+            return c.transform as RectTransform;
+        }
+
+        // ---------- lessons ----------
+
+        enum Kind { Tap, Say, Scene, Signal, Act, Fanfare }
+
+        class Beat
+        {
+            public Kind kind;
+            public string key, text, signal, scene;
+            public Action act;
+            public Feature feature;
+            /// <summary>Skips the step when its goal is already met (the player got ahead of the lesson).</summary>
+            public Func<bool> skip;
+        }
+
+        class Lesson
+        {
+            public string id;
+            public Func<bool> ready;
+            public List<Beat> beats = new List<Beat>();
+            public Action onFinish;
+        }
+
+        static Beat Tap(string key, string text) { return new Beat { kind = Kind.Tap, key = key, text = text }; }
+        static Beat Say(string text) { return new Beat { kind = Kind.Say, text = text }; }
+        static Beat Scene(string id) { return new Beat { kind = Kind.Scene, scene = id }; }
+        static Beat Wait(string signal, string key, string text) { return new Beat { kind = Kind.Signal, signal = signal, key = key, text = text }; }
+        static Beat Act(Action a) { return new Beat { kind = Kind.Act, act = a }; }
+        static Beat Fanfare(Feature f) { return new Beat { kind = Kind.Fanfare, feature = f }; }
+        static Beat Unless(Beat b, Func<bool> done) { b.skip = done; return b; }
+
+        static bool HasEquipped(string heroId, bool signature)
+        {
+            var h = Game.Owned(heroId);
+            var d = h != null ? Weapons.Data(Weapons.Item(h.weapon)) : null;
+            return d != null && d.IsSignature == signature;
+        }
+
+        static bool On(params ScreenId[] ids)
+        {
+            var cur = GameRoot.I.CurrentId;
+            foreach (var id in ids) if (cur == id) return true;
+            return false;
+        }
+
+        List<Lesson> Lessons()
+        {
+            var l = new List<Lesson>();
+            var S = Game.Save;
+            // 1. waking up: the prologue, then into stage 1-1
+            l.Add(new Lesson
+            {
+                id = "prologue",
+                ready = () => S.cleared.Count == 0 && On(ScreenId.Home),
+                beats =
+                {
+                    Scene("tut_prologue"),
+                    Tap("nav_Campaign", "The Campaign shows where the threads are torn. Open it."),
+                    Tap("stage_1-1", "Every stage you clear mends a thread and opens something new. Start with the first."),
+                    Tap("stage_battle", "Your five heroes are ready. Into battle!"),
+                }
+            });
+            // 2. after 1-1: levelling
+            l.Add(new Lesson
+            {
+                id = "levelup",
+                ready = () => Unlocks.Has(Feature.LevelUp) && On(ScreenId.Campaign, ScreenId.Home),
+                beats =
+                {
+                    Fanfare(Feature.LevelUp),
+                    Act(() => { S.tonics += 6; S.gold += 2000; Game.Commit(); GameRoot.I.Toast("+6 Wild Tonics · +2,000 gold"); }),
+                    Tap("nav_Heroes", "Heroes grow stronger with every level. Open Heroes."),
+                    Tap("hero_pip", "Let's start with Pip."),
+                    Tap("hero_tonic", "A Wild Tonic gives 400 EXP. Use one on Pip. Train does the same for gold."),
+                    Say("Each level raises HP, ATK, DEF and SPD. Clearing a stage for the first time also gives double EXP. Share the other Tonics with the team whenever you like."),
+                }
+            });
+            // 3. after 1-2: the beginner banner, the open banners, then Build Team
+            l.Add(new Lesson
+            {
+                id = "summon",
+                ready = () => Unlocks.Has(Feature.Summon) && Tutorial.BeginnerAvailable && On(ScreenId.Campaign, ScreenId.Home, ScreenId.Heroes),
+                beats =
+                {
+                    Fanfare(Feature.Summon),
+                    Scene("tut_summon"),
+                    Tap("nav_Summon", "Open Summon."),
+                    Unless(Tap("beginner_choose", "First, choose the hero your tenth summon will bring."), () => Tutorial.Pick != null),
+                    Unless(Wait("beginner_picked", null, null), () => Tutorial.Pick != null),
+                    Unless(Tap("beginner_pull", "Now summon! The First Threads are free."), () => !Tutorial.BeginnerAvailable),
+                    Unless(Wait("beginner_done", null, null), () => !Tutorial.BeginnerAvailable && !GameRoot.I.OverlayOpen),
+                    Scene("tut_banners"),
+                    Tap("nav_Heroes", "Let's put your new hero in the team. Open Heroes."),
+                    Tap("herotab_1", "Build Team is where you choose your five."),
+                    Tap("team_auto", "Auto puts your five strongest heroes in the team."),
+                    Say("That's your team. Tap heroes to swap them by hand, and hold a hero to see his details."),
+                }
+            });
+            // 4. after 1-3: the free forging and the right weapon for the right hero
+            l.Add(new Lesson
+            {
+                id = "forge",
+                ready = () => Unlocks.Has(Feature.Weapons) && Tutorial.Done("summon") && Tutorial.FreeForge && Tutorial.Pick != null && On(ScreenId.Campaign, ScreenId.Home, ScreenId.Heroes),
+                beats =
+                {
+                    Fanfare(Feature.Weapons),
+                    Scene("tut_forge"),
+                    Tap("nav_Summon", "Open Summon."),
+                    Tap("banner_forge", "The Fangforge is the weapon banner."),
+                    Unless(Tap("forge_1", "Your first forging is free."), () => !Tutorial.FreeForge),
+                    Unless(Wait("forge_done", null, null), () => !Tutorial.FreeForge && !GameRoot.I.OverlayOpen),
+                    Tap("nav_Heroes", "That's " + PickName() + "'s signature weapon. Let's equip it. Open Heroes."),
+                    Tap("hero_" + (Tutorial.Pick != null ? Tutorial.Pick.id : ""), "Open " + PickName() + "."),
+                    Tap("equip_weapon", "Tap the weapon slot on the Stats tab."),
+                    Unless(Wait("equip_signature", null, "Pick the weapon marked ★ Signature. The green numbers show what it adds."), () => Tutorial.Pick != null && HasEquipped(Tutorial.Pick.id, true)),
+                    Act(GiveBramABlade),
+                    Say("Brannoc sent a Striker's blade for Bram too. A signature fits only its own hero, but a class weapon fits any hero of that class."),
+                    Tap("nav_Heroes", "Back to Heroes."),
+                    Tap("hero_bram", "Open Bram."),
+                    Tap("equip_weapon", "Tap his weapon slot."),
+                    Unless(Wait("equip_class", null, "Pick the blade marked Class fit."), () => HasEquipped("bram", false)),
+                    Say("The right weapon for the right hero: signatures for their owner, class weapons for the class. You can always open the Weaver's Codex in Account to read this again."),
+                }
+            });
+            return l;
+        }
+
+        static string PickName() { var p = Tutorial.Pick; return p != null ? p.ShortName : "your hero"; }
+
+        static void GiveBramABlade()
+        {
+            var bram = Game.DB.Character("bram");
+            var w = Tutorial.ClassWeaponFor(bram);
+            if (w == null) return;
+            bool owned = false;
+            foreach (var it in Game.Save.weapons) if (it.id == w.id) owned = true;
+            if (!owned) { Weapons.Grant(w); Game.Commit(); }
+        }
+
+        Lesson lesson;
+        int beat;
+        float lessonCheck;
+        string lastSignal;
+
+        void Awake()
+        {
+            I = this;
+            Tutorial.Signalled += OnSignal;
+        }
+
+        void OnDestroy() { Tutorial.Signalled -= OnSignal; if (I == this) I = null; }
+
+        void OnSignal(string s)
+        {
+            lastSignal = s;
+            if (lesson != null && beat < lesson.beats.Count && lesson.beats[beat].kind == Kind.Signal && lesson.beats[beat].signal == s) Next();
+        }
+
+        void Tapped(string key)
+        {
+            if (hintKey == key) { hintTapped = true; }
+            if (lesson == null || beat >= lesson.beats.Count) return;
+            var b = lesson.beats[beat];
+            if (b.kind == Kind.Tap && b.key == key) Next();
+        }
+
+        void Next()
+        {
+            beat++;
+            sceneStarted = false;
+            fanfareShown = false;
+            Hide();
+            if (lesson != null && beat >= lesson.beats.Count) EndLesson();
+        }
+
+        void EndLesson()
+        {
+            if (lesson == null) return;
+            Tutorial.Finish(lesson.id);
+            if (lesson.onFinish != null) lesson.onFinish();
+            lesson = null;
+            Hide();
+        }
+
+        public void SkipAll()
+        {
+            Tutorial.Skip();
+            lesson = null;
+            hintKey = null;
+            Hide();
+            GameRoot.I.Toast("Tutorial skipped. The Weaver's Codex in Account explains everything.");
+        }
+
+        bool sceneStarted, fanfareShown;
+
+        void Update()
+        {
+            if (Game.Save == null || GameRoot.I == null) return;
+            if (lesson == null)
+            {
+                if (hintKey != null || hintText != null) { DrawHint(); return; }
+                lessonCheck -= Time.unscaledDeltaTime;
+                if (lessonCheck > 0) return;
+                lessonCheck = 0.4f;
+                if (GameRoot.I.ModalOpen || GameRoot.I.OverlayOpen || GameRoot.I.CurrentId == ScreenId.Battle || GameRoot.I.CurrentId == ScreenId.Title) return;
+                if (Tutorial.Active)
+                {
+                    foreach (var ls in Lessons())
+                        if (!Tutorial.Done(ls.id) && ls.ready()) { lesson = ls; beat = 0; sceneStarted = false; fanfareShown = false; break; }
+                }
+                // features with no lesson of their own (or every feature, once the tutorial is skipped): announce them
+                if (lesson == null) Announce();
+                return;
+            }
+            if (beat >= lesson.beats.Count) { EndLesson(); return; }
+            var b = lesson.beats[beat];
+            if (b.skip != null && b.skip()) { Next(); return; }
+            switch (b.kind)
+            {
+                case Kind.Act:
+                    b.act(); Next(); return;
+                case Kind.Scene:
+                    Hide();
+                    if (!sceneStarted)
+                    {
+                        if (GameRoot.I.ModalOpen || GameRoot.I.OverlayOpen) return;
+                        var sc = Game.DB.Story(b.scene);
+                        if (sc == null) { Next(); return; }
+                        sceneStarted = true;
+                        GameRoot.I.Story.Play(sc, () => Next(), -1, null, sc.title);
+                    }
+                    return;
+                case Kind.Fanfare:
+                    Hide();
+                    if (!fanfareShown)
+                    {
+                        if (GameRoot.I.ModalOpen || GameRoot.I.OverlayOpen) return;
+                        fanfareShown = true;
+                        ShowFanfare(b.feature, () => Next());
+                    }
+                    return;
+                case Kind.Say:
+                    Draw(null, b.text, true);
+                    return;
+                case Kind.Tap:
+                case Kind.Signal:
+                {
+                    var t = Find(b.key);
+                    if (b.kind == Kind.Signal && t == null)
+                    {
+                        if (b.text != null && !GameRoot.I.OverlayOpen) DrawTip(b.text); else Hide();
+                        return;
+                    }
+                    if (t == null || GameRoot.I.Blocked(t)) { Hide(); return; }
+                    Draw(t, b.text, false);
+                    return;
+                }
+            }
+        }
+
+        /// <summary>Announces features that opened without a lesson: one window per stage's worth of unlocks, then its story scene.</summary>
+        void Announce()
+        {
+            var unseen = Unlocks.Unseen();
+            if (unseen.Count == 0) return;
+            // the lesson features wait for their lesson while the tutorial is on
+            if (Tutorial.Active) unseen.RemoveAll(r => (r.feature == Feature.LevelUp && !Tutorial.Done("levelup")) || ((r.feature == Feature.Summon || r.feature == Feature.BuildTeam) && !Tutorial.Done("summon") && Tutorial.BeginnerAvailable) || (r.feature == Feature.Weapons && !Tutorial.Done("forge") && Tutorial.FreeForge));
+            if (unseen.Count == 0) return;
+            var first = unseen[0];
+            ShowFanfare(first.feature, () =>
+            {
+                if (first.feature == Feature.Skills && Tutorial.Active) { Game.Save.scrolls += 5; Game.Commit(); GameRoot.I.Toast("+5 Wildlore Scrolls"); }
+                var sc = Tutorial.Active && !string.IsNullOrEmpty(first.scene) && !Game.Save.tutDone.Contains("scene_" + first.scene) ? Game.DB.Story(first.scene) : null;
+                if (sc != null) { Tutorial.Finish("scene_" + first.scene); GameRoot.I.Story.Play(sc, () => { }, -1, null, sc.title); }
+            });
+        }
+
+        /// <summary>"New feature" window for a feature and anything else the same stage opened.</summary>
+        public static void ShowFanfare(Feature f, Action done)
+        {
+            var rule = Unlocks.Of(f);
+            var group = new List<Unlocks.Rule>();
+            foreach (var r in Unlocks.Rules) if (r.stage == rule.stage && Unlocks.Has(r.feature) && (r.feature == f || !Game.Save.unlockSeen.Contains(r.feature.ToString()))) group.Add(r);
+            // lesson features in the same group keep their own announcement
+            group.RemoveAll(r => r.feature != f && Tutorial.Active && ((r.feature == Feature.Weapons && Tutorial.FreeForge) || (r.feature == Feature.Summon && Tutorial.BeginnerAvailable)));
+            foreach (var r in group) Unlocks.MarkSeen(r.feature);
+            var m = GameRoot.I.Modal(1000);
+            AudioManager.I.Sfx("reveal4");
+            Haptics.Ultimate();
+            GameRoot.ModalTitle(m, group.Count > 1 ? "New features unlocked" : "New feature unlocked");
+            GameRoot.ModalText(m, "Stage " + rule.stage + " cleared", 24, UI.Mute);
+            foreach (var r in group)
+            {
+                var row = Widgets.Row(m, 110, 20);
+                var ic = UI.Image(row, Color.white, Game.DB.MenuIcon(r.icon), "Icon"); ic.preserveAspect = true; UI.Size(ic, 96, 96);
+                if (ic.sprite == null) { ic.sprite = UI.Star; ic.color = UI.Gold; }
+                var t = UI.Text(row, "<b>" + r.name + "</b>\n<size=22><color=#bdb0c9>" + r.desc + "</color></size>", 30, UI.Gold, TextAnchor.MiddleLeft, true);
+                UI.Size(t, 780, 110);
+            }
+            var br = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(br, "Continue", () => { GameRoot.I.CloseModal(); if (done != null) done(); }, BtnStyle.Gold, 28), 280, 66);
+        }
+
+        // ---------- battle coaching (used by BattleScreen) ----------
+
+        string hintKey, hintText;
+        bool hintBlock, hintTapped;
+
+        /// <summary>Shows a step outside a lesson: a spotlight on a target (block = taps elsewhere are ignored) or a tip.</summary>
+        public void Hint(string key, string text, bool block)
+        {
+            hintKey = key; hintText = text; hintBlock = block; hintTapped = false;
+        }
+
+        public void ClearHint() { hintKey = null; hintText = null; Hide(); }
+
+        void DrawHint()
+        {
+            var t = Find(hintKey);
+            if (hintBlock && t != null && !GameRoot.I.Blocked(t)) { Draw(t, hintText, false); return; }
+            if (hintText != null && !GameRoot.I.ModalOpen) DrawTip(hintText, t); else Hide();
+        }
+
+        // ---------- drawing ----------
+
+        RectTransform layer, spot, panel, pointer;
+        Image[] dims;
+        Text panelText;
+        Button nextBtn, skipBtn;
+        Image guide;
+
+        public void Build(RectTransform parent)
+        {
+            layer = UI.Fill(UI.Node("Coach", parent));
+            dims = new Image[4];
+            for (int i = 0; i < 4; i++)
+            {
+                dims[i] = UI.Image(layer, new Color(0.02f, 0.01f, 0.05f, 0.62f), UI.White, "Dim" + i);
+                dims[i].raycastTarget = true;
+                var rt = dims[i].rectTransform; rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f); rt.pivot = new Vector2(0, 0);
+            }
+            spot = UI.Node("Spot", layer);
+            spot.anchorMin = spot.anchorMax = new Vector2(0.5f, 0.5f); spot.pivot = new Vector2(0.5f, 0.5f);
+            foreach (var side in new[] { "T", "B", "L", "R" })
+            {
+                var e = UI.Image(spot, UI.Gold, UI.White, "Edge" + side);
+                e.raycastTarget = false;
+                var r = e.rectTransform;
+                if (side == "T") { r.anchorMin = new Vector2(0, 1); r.anchorMax = new Vector2(1, 1); r.offsetMin = new Vector2(-6, 0); r.offsetMax = new Vector2(6, 6); }
+                if (side == "B") { r.anchorMin = new Vector2(0, 0); r.anchorMax = new Vector2(1, 0); r.offsetMin = new Vector2(-6, -6); r.offsetMax = new Vector2(6, 0); }
+                if (side == "L") { r.anchorMin = new Vector2(0, 0); r.anchorMax = new Vector2(0, 1); r.offsetMin = new Vector2(-6, 0); r.offsetMax = new Vector2(0, 0); }
+                if (side == "R") { r.anchorMin = new Vector2(1, 0); r.anchorMax = new Vector2(1, 1); r.offsetMin = new Vector2(0, 0); r.offsetMax = new Vector2(6, 0); }
+            }
+            var pimg = UI.Image(layer, Color.white, Game.DB != null ? Game.DB.MenuIcon("pointer") : null, "Pointer");
+            pimg.preserveAspect = true; pimg.raycastTarget = false;
+            if (pimg.sprite == null) { pimg.sprite = UI.Diamond; pimg.color = UI.Gold; }
+            pointer = pimg.rectTransform;
+            pointer.anchorMin = pointer.anchorMax = new Vector2(0.5f, 0.5f); pointer.sizeDelta = new Vector2(90, 90);
+
+            var p = UI.Panel(layer, new Color32(26, 16, 40, 246));
+            UI.Outline(p, UI.Gold, 2);
+            panel = p.rectTransform;
+            panel.anchorMin = panel.anchorMax = new Vector2(0.5f, 0.5f); panel.pivot = new Vector2(0.5f, 0.5f);
+            panel.sizeDelta = new Vector2(1000, 190);
+            var ring = UI.Image(panel, UI.Gold, UI.Circle, "Ring");
+            UI.Place(ring.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(20, 0), new Vector2(140, 140));
+            var mask = UI.Image(ring.transform, Color.white, UI.Circle, "Mask");
+            UI.Fill(mask.rectTransform, 4, 4, 4, 4);
+            mask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+            var bart = Game.DB != null ? Game.DB.Character("bartholomew") : null;
+            guide = UI.Image(mask.transform, Color.white, bart != null ? bart.portrait : null, "Guide");
+            guide.preserveAspect = true;
+            UI.Fill(guide.rectTransform, -10, -30, -10, 0);
+            panelText = UI.Text(panel, "", 26, UI.Ink, TextAnchor.MiddleLeft);
+            UI.Fill(panelText.rectTransform, 180, 16, 30, 16);
+            nextBtn = UI.Button(panel, "Next", () => { if (lesson != null && beat < lesson.beats.Count && lesson.beats[beat].kind == Kind.Say) Next(); }, BtnStyle.Gold, 24);
+            UI.Place(nextBtn.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-20, 16), new Vector2(150, 54));
+            skipBtn = UI.Button(panel, "Skip tutorial", () => GameRoot.I.Confirm("Skip the tutorial?", "Bartholomew stops guiding you. Features still open as you clear stages, your free summons stay, and the Weaver's Codex in Account explains everything.", "Skip", SkipAll), BtnStyle.Ghost, 18);
+            UI.Place(skipBtn.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-12, -10), new Vector2(170, 40));
+            Hide();
+        }
+
+        void Hide() { if (layer != null) layer.gameObject.SetActive(false); }
+
+        /// <summary>Spotlight on a target (or a full dim with no target) and the guide's panel.</summary>
+        void Draw(RectTransform target, string text, bool withNext)
+        {
+            if (layer == null) return;
+            layer.gameObject.SetActive(true);
+            layer.SetAsLastSibling();
+            var half = layer.rect.size * 0.5f;
+            Rect hole = new Rect(0, 0, 0, 0);
+            if (target != null)
+            {
+                var c = new Vector3[4];
+                target.GetWorldCorners(c);
+                Vector2 bl = layer.InverseTransformPoint(c[0]), tr = layer.InverseTransformPoint(c[2]);
+                hole = Rect.MinMaxRect(bl.x - 8, bl.y - 8, tr.x + 8, tr.y + 8);
+            }
+            // four dims around the hole (a zero hole means the whole screen is dimmed)
+            Rect full = new Rect(-half.x, -half.y, half.x * 2, half.y * 2);
+            if (target == null) { SetDim(0, full); SetDim(1, Rect.zero); SetDim(2, Rect.zero); SetDim(3, Rect.zero); }
+            else
+            {
+                SetDim(0, Rect.MinMaxRect(full.xMin, hole.yMax, full.xMax, full.yMax));
+                SetDim(1, Rect.MinMaxRect(full.xMin, full.yMin, full.xMax, hole.yMin));
+                SetDim(2, Rect.MinMaxRect(full.xMin, hole.yMin, hole.xMin, hole.yMax));
+                SetDim(3, Rect.MinMaxRect(hole.xMax, hole.yMin, full.xMax, hole.yMax));
+            }
+            spot.gameObject.SetActive(target != null);
+            pointer.gameObject.SetActive(target != null);
+            if (target != null)
+            {
+                spot.anchoredPosition = hole.center; spot.sizeDelta = hole.size;
+                float bob = Mathf.Sin(Time.unscaledTime * 6f) * 10f;
+                bool fromAbove = hole.yMax + 110 < half.y;
+                pointer.localEulerAngles = new Vector3(0, 0, fromAbove ? 0 : 180);
+                pointer.anchoredPosition = new Vector2(hole.center.x, fromAbove ? hole.yMax + 56 + bob : hole.yMin - 56 - bob);
+                foreach (var g in spot.GetComponentsInChildren<Image>()) g.color = new Color(UI.Gold.r, UI.Gold.g, UI.Gold.b, 0.6f + 0.4f * Mathf.Sin(Time.unscaledTime * 5f));
+            }
+            ShowPanel(text, withNext, target != null ? hole : (Rect?)null, half);
+        }
+
+        /// <summary>A tip that doesn't block: just the panel (and a pointer, if there is a target).</summary>
+        void DrawTip(string text, RectTransform target = null)
+        {
+            if (layer == null) return;
+            layer.gameObject.SetActive(true);
+            layer.SetAsLastSibling();
+            for (int i = 0; i < 4; i++) SetDim(i, Rect.zero);
+            spot.gameObject.SetActive(false);
+            var half = layer.rect.size * 0.5f;
+            Rect? hole = null;
+            if (target != null && !GameRoot.I.Blocked(target))
+            {
+                var c = new Vector3[4];
+                target.GetWorldCorners(c);
+                Vector2 bl = layer.InverseTransformPoint(c[0]), tr = layer.InverseTransformPoint(c[2]);
+                hole = Rect.MinMaxRect(bl.x, bl.y, tr.x, tr.y);
+                float bob = Mathf.Sin(Time.unscaledTime * 6f) * 10f;
+                bool fromAbove = hole.Value.yMax + 110 < half.y;
+                pointer.gameObject.SetActive(true);
+                pointer.localEulerAngles = new Vector3(0, 0, fromAbove ? 0 : 180);
+                pointer.anchoredPosition = new Vector2(hole.Value.center.x, fromAbove ? hole.Value.yMax + 56 + bob : hole.Value.yMin - 56 - bob);
+            }
+            else pointer.gameObject.SetActive(false);
+            ShowPanel(text, false, hole, half);
+        }
+
+        void ShowPanel(string text, bool withNext, Rect? avoid, Vector2 half)
+        {
+            panel.gameObject.SetActive(!string.IsNullOrEmpty(text));
+            panelText.text = text ?? "";
+            nextBtn.gameObject.SetActive(withNext);
+            skipBtn.gameObject.SetActive(Tutorial.Active);
+            // the panel sits at the bottom, unless the target is down there
+            bool top = (avoid.HasValue && avoid.Value.center.y < 0) || GameRoot.I.CurrentId == ScreenId.Battle || GameRoot.I.ModalOpen;
+            panel.anchoredPosition = new Vector2(0, top ? half.y - 130 - 100 : -half.y + 130);
+        }
+
+        void SetDim(int i, Rect r)
+        {
+            var rt = dims[i].rectTransform;
+            dims[i].gameObject.SetActive(r.width > 0 && r.height > 0);
+            rt.anchoredPosition = r.position; rt.sizeDelta = r.size;
+        }
+
+        // ---------- the beginner pick ----------
+
+        /// <summary>Choose the 4-star for the beginner banner's tenth summon.</summary>
+        public static void ShowPicker(Action picked)
+        {
+            var m = GameRoot.I.Modal(1700);
+            GameRoot.ModalTitle(m, "Choose your hero");
+            GameRoot.ModalText(m, "Your tenth summon brings the 4-star you choose. Later, your free Fangforge summon brings his signature weapon. Heroes marked <color=#ffc54a>Recommended</color> make the campaign smoother.", 22, UI.Mute);
+            var grid = UI.Node("Choices", m);
+            var opts = Tutorial.PickOptions();
+            var gl = UI.Grid(grid, new Vector2(400, 300), new Vector2(14, 14));
+            gl.constraint = GridLayoutGroup.Constraint.FixedColumnCount; gl.constraintCount = 4;
+            UI.Size(grid, 1642, 300 * Mathf.CeilToInt(opts.Count / 4f) + 14 * Mathf.Max(0, Mathf.CeilToInt(opts.Count / 4f) - 1));
+            foreach (var c in opts)
+            {
+                var ch = c;
+                var card = UI.Button(grid, null, () => ConfirmPick(ch, picked), BtnStyle.Dark);
+                var fr = UI.Image(card.transform, UI.RarityColor(4), UI.Rounded, "Frame");
+                UI.Place(fr.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(12, -12), new Vector2(150, 190));
+                var pb = Widgets.PortraitBox(fr.transform, c.portrait, Color.white);
+                UI.Fill(pb.rectTransform, 3, 3, 3, 3);
+                var ei = UI.ElementIcon(fr.transform, c.element, 30);
+                UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), new Vector2(30, 30));
+                var nm = UI.Text(card.transform, "<b>" + c.ShortName + "</b>\n<size=20><color=#bdb0c9>" + ElementInfo.Name(c.element) + " · " + ClassInfo.Name(c.Class) + "</color></size>", 26, UI.Gold, TextAnchor.UpperLeft, true);
+                UI.Place(nm.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(176, -14), new Vector2(214, 90));
+                var role = UI.Text(card.transform, Tutorial.RoleLine(c.Class), 18, UI.Ink, TextAnchor.UpperLeft);
+                UI.Place(role.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(176, -104), new Vector2(214, 110));
+                var q = UI.Text(card.transform, "“" + c.quote + "”", 17, UI.Mute, TextAnchor.UpperLeft, false, FontStyle.Italic);
+                UI.Place(q.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(12, 8), new Vector2(376, 84));
+                if (Tutorial.Recommended(c))
+                {
+                    var tag = UI.Image(card.transform, UI.Gold, UI.Pill, "Recommended");
+                    UI.Place(tag.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-10, -10), new Vector2(150, 32));
+                    var tt = UI.Text(tag.transform, "Recommended", 17, UI.DarkText, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                    UI.Fill(tt.rectTransform);
+                    tag.rectTransform.SetAsLastSibling();
+                }
+            }
+            var br = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(br, "Later", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
+        }
+
+        static void ConfirmPick(CharacterData c, Action picked)
+        {
+            GameRoot.I.Confirm("Choose " + c.ShortName + "?", c.displayName + " will join on your tenth summon. You can't change this choice later.", "Choose " + c.ShortName, () =>
+            {
+                Game.Save.beginnerPick = c.id;
+                Game.Commit();
+                GameRoot.I.CloseModal();
+                if (picked != null) picked();
+                Tutorial.Signal("beginner_picked");
+            });
+        }
+
+        // ---------- the Weaver's Codex ----------
+
+        static readonly string[][] Basics =
+        {
+            new[] { "Battle", "Heroes act in speed order. Attack builds energy; Skills hit harder but wait 3 to 5 turns; Ultimates need full energy; Defend halves damage until the hero's next turn. Tap an enemy to target it, and hold anything for details." },
+            new[] { "Elements", "Ember beats Verdant, Verdant beats Tide, Tide beats Ember. Solar and Arcane beat each other. A WEAK hit deals 150% damage; a resisted hit deals 75%." },
+            new[] { "Classes", "Guardians protect, Strikers hit hard, Afflictors poison and paralyze, Controllers slow, Supports boost, Healers heal, Duelists crit and counter, and Specialists adapt to the fight." },
+            new[] { "Campaign", "Each stage you clear mends a thread and can open a new feature. A first clear pays gems and double hero EXP." },
+            new[] { "Summoning", "100 Aether Gems or one Summon Ticket a summon, 1,000 for ten. A 4-star at least every 10 summons, a 5-star by summon 50. On a limited banner, a 5-star has a 50% chance to be the featured hero; if not, the next one is. Every summon leaves Moonglints for the rebate exchange." },
+            new[] { "Weapons", "The Fangforge forges weapons with Fang Crystals. A signature weapon fits only its own hero. A class weapon fits any hero of its class, and Specialists can use any class weapon. Equip them on the hero page's Stats tab." },
+            new[] { "Levels", "Wild Tonics give 400 EXP; Train spends gold for a level. Heroes go up to level 40." },
+        };
+
+        public static void ShowCodex()
+        {
+            var m = GameRoot.I.Modal(1400);
+            GameRoot.ModalTitle(m, "Weaver's Codex");
+            var box = UI.Node("Entries", m);
+            UI.Size(box, -1, 640);
+            var content = UI.Scroll(box, 10, 8);
+            foreach (var e in Basics) Entry(content, e[0], e[1], null);
+            foreach (var r in Unlocks.Rules)
+            {
+                if (r.feature == Feature.Summon || r.feature == Feature.Weapons || r.feature == Feature.LevelUp) continue; // covered above
+                bool open = Unlocks.Has(r.feature);
+                Entry(content, r.name, open ? r.desc : "<color=#9a8fb0>" + Unlocks.LockText(r.feature) + ".</color>", open ? r.scene : null);
+            }
+            var br = GameRoot.ButtonRow(m);
+            if (Tutorial.Active && I != null) UI.Size(UI.Button(br, "Skip tutorial", () => { GameRoot.I.CloseModal(); I.SkipAll(); }, BtnStyle.Dark, 22), 240, 60);
+            if (!Tutorial.Active && Game.Save.tutorialVersion >= 1 && Game.Save.tutorialSkipped && !Game.Save.allUnlocked)
+                UI.Size(UI.Button(br, "Turn guidance back on", () => { Game.Save.tutorialSkipped = false; Game.Commit(); GameRoot.I.CloseModal(); GameRoot.I.Toast("Bartholomew will guide you again"); }, BtnStyle.Dark, 22), 340, 60);
+            UI.Size(UI.Button(br, "Close", GameRoot.I.CloseModal, BtnStyle.Gold), 200, 60);
+        }
+
+        static void Entry(Transform content, string title, string body, string scene)
+        {
+            var p = UI.Panel(content);
+            UI.Size(p, -1, 150);
+            var t = UI.Text(p.transform, "<b>" + title + "</b>\n<size=21><color=#d8cfe6>" + body + "</color></size>", 28, UI.Gold, TextAnchor.UpperLeft, true);
+            UI.Fill(t.rectTransform, 20, 12, scene != null ? 220 : 20, 10);
+            if (scene != null)
+            {
+                var b = UI.Button(p.transform, "Replay scene", () =>
+                {
+                    var sc = Game.DB.Story(scene);
+                    if (sc != null) { GameRoot.I.CloseModal(); GameRoot.I.Story.Play(sc, () => { }, -1, null, sc.title); }
+                }, BtnStyle.Dark, 20);
+                UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-16, 0), new Vector2(190, 54));
+            }
+        }
+    }
+}

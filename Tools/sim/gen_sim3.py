@@ -28,7 +28,7 @@ for m in d['events'][0]['missions']:
 o.append('var CAMP=new List<StageData>(); var CAMPN=new List<string>();')
 for st in d['stages']+[m for m in d['events'][0]['missions'] if m.get('kind')!='Story']:
     w=''.join('{var w=new EnemyWave(); '+''.join(f'w.enemies.Add(EN["{e}"]);' for e in wv['enemies'])+' x.waves.Add(w);}' for wv in st['waves'])
-    o.append(f'{{var x=new StageData(); x.level={st["level"]}; {w} CAMP.Add(x); CAMPN.Add("{st["id"]}");}}')
+    o.append(f'{{var x=new StageData(); x.level={st["level"]}; x.enemyPower={st.get("power",1)}f; {w} CAMP.Add(x); CAMPN.Add("{st["id"]}");}}')
 dg=d['dungeon']
 o.append('var dpool=new List<EnemyData>(); var dfl=new List<int[]>(); var dboss=new List<EnemyData>();')
 for e in dg['pool']: o.append(f'dpool.Add(EN["{e}"]);')

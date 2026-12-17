@@ -29,8 +29,11 @@ namespace Aetherweave
                 UI.Fill(t.rectTransform);
                 return;
             }
-            if (OpenWeapons) { weaponMode = true; OpenWeapons = false; }
+            if (OpenWeapons) { weaponMode = true; OpenWeapons = false; beginnerMode = false; }
+            if (!Tutorial.BeginnerAvailable) beginnerMode = false;
+            else if (!beginnerShown) { beginnerShown = true; beginnerMode = true; weaponMode = false; } // the beginner banner comes first while it lasts
             BuildBannerList(banners);
+            if (beginnerMode) { BuildBeginnerBanner(); return; }
             if (weaponMode) { BuildWeaponBanner(); return; }
             bannerIndex = Mathf.Clamp(bannerIndex, 0, banners.Count - 1);
             var b = banners[bannerIndex];
@@ -109,12 +112,21 @@ namespace Aetherweave
             right.anchorMin = new Vector2(1, 0); right.anchorMax = new Vector2(1, 1); right.pivot = new Vector2(1, 0.5f);
             right.sizeDelta = new Vector2(400, -60); right.anchoredPosition = new Vector2(-30, 0);
             UI.VLayout(right, 14);
+            if (Tutorial.BeginnerAvailable)
+            {
+                var bt = UI.Button(right, null, () => { beginnerMode = true; weaponMode = false; Rebuild(); }, beginnerMode ? BtnStyle.Gold : BtnStyle.Teal);
+                UI.Size(bt, -1, 120);
+                var bth = Widgets.PortraitBox(bt.transform, Tutorial.Pick != null ? Tutorial.Pick.portrait : Game.DB.keyArt, Color.white, "Thumb");
+                UI.Place(bth.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(170, 100));
+                var btn = UI.Text(bt.transform, Tutorial.BeginnerName + "\n<size=18>Beginner · one free ten-summon</size>", 22, beginnerMode ? UI.DarkText : Color.white, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                UI.Fill(btn.rectTransform, 194, 6, 10, 6);
+            }
             for (int i = 0; i < banners.Count; i++)
             {
                 int idx = i;
                 var bb = banners[i];
-                bool sel = !weaponMode && i == bannerIndex;
-                var tab = UI.Button(right, null, () => { bannerIndex = idx; weaponMode = false; Rebuild(); }, sel ? BtnStyle.Gold : BtnStyle.Dark);
+                bool sel = !weaponMode && !beginnerMode && i == bannerIndex;
+                var tab = UI.Button(right, null, () => { bannerIndex = idx; weaponMode = false; beginnerMode = false; Rebuild(); }, sel ? BtnStyle.Gold : BtnStyle.Dark);
                 UI.Size(tab, -1, 120);
                 var th = Widgets.PortraitBox(tab.transform, bb.image, Color.white, "Thumb");
                 UI.Place(th.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(170, 100));
@@ -123,8 +135,10 @@ namespace Aetherweave
             }
             var cfg = Game.DB.gacha;
             var wl = UI.Text(right, "Weapons", 26, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(wl, -1, 36);
-            var wt = UI.Button(right, null, () => { weaponMode = true; Rebuild(); }, weaponMode ? BtnStyle.Gold : BtnStyle.Dark);
+            var wt = UI.Button(right, null, () => { if (!Unlocks.Gate(Feature.Weapons)) return; weaponMode = true; beginnerMode = false; Rebuild(); }, weaponMode ? BtnStyle.Gold : BtnStyle.Dark);
             UI.Size(wt, -1, 120);
+            TutorialCoach.Mark("banner_forge", wt);
+            Unlocks.Badge(wt, Feature.Weapons, 34);
             var wf = cfg.weaponFeatured5;
             var wth = Widgets.PortraitBox(wt.transform, cfg.weaponBannerArt != null ? cfg.weaponBannerArt : wf != null ? wf.icon : null, Color.white, "Thumb");
             UI.Place(wth.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(170, 100));
@@ -214,9 +228,11 @@ namespace Aetherweave
                 }
             }
             var pr = Widgets.Row(left, 80, 18);
-            var one = UI.Button(pr, "Forge ×1\n<size=20>" + cfg.weaponCost + " Fang Crystal</size>", () => PullWeapons(1), BtnStyle.Gold, 28);
+            bool free = Tutorial.FreeForge;
+            var one = UI.Button(pr, "Forge ×1\n<size=20>" + (free ? "Free" : cfg.weaponCost + " Fang Crystal") + "</size>", () => { if (Tutorial.FreeForge) FreeForge(); else PullWeapons(1); }, free ? BtnStyle.Teal : BtnStyle.Gold, 28);
             UI.Size(one, 260, 80);
-            one.interactable = Game.Save.fangCrystals >= cfg.weaponCost;
+            one.interactable = free || Game.Save.fangCrystals >= cfg.weaponCost;
+            TutorialCoach.Mark("forge_1", one);
             var ten = UI.Button(pr, "Forge ×10\n<size=20>" + cfg.weaponCost * 10 + " Fang Crystals</size>", () => PullWeapons(10), BtnStyle.Gold, 28);
             UI.Size(ten, 260, 80);
             ten.interactable = Game.Save.fangCrystals >= cfg.weaponCost * 10;
@@ -230,6 +246,59 @@ namespace Aetherweave
             var redeem = UI.Button(rbRow, "Redeem: Summon Ticket", () => { if (Weapons.RedeemRebate()) { AudioManager.I.Sfx("coin"); GameRoot.I.Toast("+1 Summon Ticket"); Rebuild(); } }, BtnStyle.Dark, 22);
             UI.Size(redeem, 320, 56);
             redeem.interactable = Game.Save.forgeRebate >= cfg.forgeRebatePerTicket;
+        }
+
+        /// <summary>The tutorial's free forging: the beginner 4-star's signature weapon.</summary>
+        void FreeForge()
+        {
+            var results = Tutorial.FreeForgePull();
+            if (results.Count == 0) return;
+            GameRoot.I.StartCoroutine(GachaSequence.PlayWeapons(results, null, () => { OpenWeapons = true; GameRoot.I.Navigate(ScreenId.Summon); Tutorial.Signal("forge_done"); }));
+        }
+
+        // ---------- the beginner banner ----------
+
+        static bool beginnerMode, beginnerShown;
+
+        void BuildBeginnerBanner()
+        {
+            var pick = Tutorial.Pick;
+            var left = UI.Node("Left", root);
+            left.anchorMin = new Vector2(0, 0); left.anchorMax = new Vector2(1, 1);
+            left.offsetMin = new Vector2(40, 30); left.offsetMax = new Vector2(-460, -30);
+            UI.VLayout(left, 14);
+            Widgets.Header(left, "Summon", "Your first ten summons are free. There are no 5-stars on this banner: nine 3-stars, and the tenth is the 4-star you choose. It disappears once used.");
+            var art = Widgets.PortraitBox(left, pick != null ? pick.portrait : Game.DB.keyArt, Color.white, "Banner");
+            UI.Size(art, -1, 640);
+            art.GetComponent<LayoutElement>().minHeight = 360;
+            UI.Outline(art, new Color32(92, 214, 214, 255), 3);
+            var capBg = UI.Image(art.transform, Color.white, UI.White, "Caption");
+            capBg.rectTransform.anchorMin = new Vector2(0, 0); capBg.rectTransform.anchorMax = new Vector2(1, 0); capBg.rectTransform.pivot = new Vector2(0.5f, 0);
+            capBg.rectTransform.sizeDelta = new Vector2(0, 120);
+            var cg = capBg.gameObject.AddComponent<UIGradient>(); cg.top = new Color(0.04f, 0.02f, 0.08f, 0); cg.bottom = new Color(0.04f, 0.02f, 0.08f, 0.92f);
+            var bn = UI.Text(capBg.transform, Tutorial.BeginnerName, 40, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold);
+            UI.Fill(bn.rectTransform, 24, 0, 24, 50);
+            var bs = UI.Text(capBg.transform, pick != null ? "Tenth summon: " + pick.displayName + " (4-star " + ClassInfo.Name(pick.Class) + ")" : "Choose the 4-star your tenth summon brings", 26, new Color32(150, 236, 236, 255), TextAnchor.LowerLeft, true, FontStyle.Italic);
+            UI.Fill(bs.rectTransform, 24, 70, 24, 14);
+            var pr = Widgets.Row(left, 80, 18);
+            if (pick == null)
+            {
+                var choose = UI.Button(pr, "Choose your hero", () => TutorialCoach.ShowPicker(Rebuild), BtnStyle.Teal, 28);
+                UI.Size(choose, 380, 80);
+                TutorialCoach.Mark("beginner_choose", choose);
+            }
+            var pull = UI.Button(pr, "Summon ×10\n<size=20>Free · once</size>", () =>
+            {
+                var results = Tutorial.BeginnerPull();
+                if (results.Count == 0) return;
+                beginnerMode = false; bannerIndex = 0;
+                GameRoot.I.StartCoroutine(GachaSequence.Play(results, null, () => { GameRoot.I.Navigate(ScreenId.Summon); Tutorial.Signal("beginner_done"); }));
+            }, BtnStyle.Gold, 28);
+            UI.Size(pull, 300, 80);
+            pull.interactable = pick != null;
+            TutorialCoach.Mark("beginner_pull", pull);
+            var note = UI.Text(pr, pick != null ? "No gems or tickets needed. Pity on the other banners isn't affected." : "Pick a hero first. You can't change the choice later.", 22, UI.Mute);
+            UI.Size(note, 600, 80);
         }
 
         void PullWeapons(int n)
@@ -388,7 +457,7 @@ namespace Aetherweave
             UI.Place(row, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 60), new Vector2(800, 80));
             var cfg = Game.DB.gacha;
             if (results.Count > 1 && Game.CanAffordPulls(results.Count))
-                UI.Size(UI.Button(row, "Summon ×" + results.Count + " again", () => { Object.Destroy(o.gameObject); again(); }), 340, 72);
+                if (again != null) UI.Size(UI.Button(row, "Summon ×" + results.Count + " again", () => { Object.Destroy(o.gameObject); again(); }), 340, 72);
             UI.Size(UI.Button(row, "Done", () => { Object.Destroy(o.gameObject); done(); }, BtnStyle.Dark), 220, 72);
         }
 
@@ -450,7 +519,7 @@ namespace Aetherweave
             UI.HLayout(row, 20, 0, TextAnchor.MiddleCenter);
             UI.Place(row, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 50), new Vector2(800, 80));
             if (Game.Save.fangCrystals >= results.Count * Game.DB.gacha.weaponCost)
-                UI.Size(UI.Button(row, "Forge ×" + results.Count + " again", () => { Object.Destroy(o.gameObject); again(); }), 340, 72);
+                if (again != null) UI.Size(UI.Button(row, "Forge ×" + results.Count + " again", () => { Object.Destroy(o.gameObject); again(); }), 340, 72);
             UI.Size(UI.Button(row, "Done", () => { Object.Destroy(o.gameObject); done(); }, BtnStyle.Dark), 220, 72);
         }
 

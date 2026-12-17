@@ -64,6 +64,7 @@ namespace Aetherweave
             var go = UI.Button(card.transform, st.finished ? "View" : st.started ? "Continue" : "Enter", () => GameRoot.I.Navigate(ScreenId.Dungeon), BtnStyle.Gold, 26);
             UI.Place(go.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 20), new Vector2(220, 64));
             UI.Click(card, () => GameRoot.I.Navigate(ScreenId.Dungeon));
+            Unlocks.Cover(card.rectTransform, Feature.Depths);
         }
 
         static void TowerCard(Transform parent, TowerData t)
@@ -92,6 +93,7 @@ namespace Aetherweave
             var go = UI.Button(card.transform, cleared >= t.floors.Count ? "Conquered" : "Climb", () => GameRoot.I.Navigate(ScreenId.Tower, t), BtnStyle.Gold, 26);
             UI.Place(go.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 20), new Vector2(220, 64));
             UI.Click(card, () => GameRoot.I.Navigate(ScreenId.Tower, t));
+            Unlocks.Cover(card.rectTransform, t.id == "prism" ? Feature.Prism : Feature.Towers);
         }
 
         static void Card(Transform parent, EventData e)
@@ -130,6 +132,7 @@ namespace Aetherweave
             UI.Size(UI.Button(row, "Enter event", () => { EventScreen.StartTab = 0; GameRoot.I.Navigate(ScreenId.Event, e); }, BtnStyle.Gold, 28), 280, 64);
             UI.Size(UI.Button(row, "Rate-up summon", () => GameRoot.I.Navigate(ScreenId.Summon), BtnStyle.Dark, 24), 260, 64);
             UI.Click(card, () => { EventScreen.StartTab = 0; GameRoot.I.Navigate(ScreenId.Event, e); });
+            Unlocks.Cover(card.rectTransform, Feature.Events);
         }
     }
 

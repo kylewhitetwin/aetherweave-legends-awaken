@@ -10,6 +10,8 @@ namespace Aetherweave
         public string displayName = "New Stage";
         public int chapter;
         public int level = 1;
+        [Tooltip("Scales every enemy's HP and ATK in this stage (1 = as the level says). Tunes a stage without changing its level.")]
+        public float enemyPower = 1f;
         public bool isBoss;
         public Sprite background;
         public List<EnemyWave> waves = new List<EnemyWave>();
@@ -18,6 +20,6 @@ namespace Aetherweave
         public StoryScene introScene;
         [Tooltip("Optional scene played after victory.")]
         public StoryScene outroScene;
-        public int RecommendedPower { get { return 1400 + level * 520; } }
+        public int RecommendedPower { get { return Mathf.RoundToInt((1400 + level * 520) * Mathf.Lerp(1f, Mathf.Max(0.1f, enemyPower), 0.6f)); } }
     }
 }

@@ -163,6 +163,9 @@ namespace Aetherweave
                 UI.Size(b, i == 1 ? 260 : 220, 66);
                 var ic = UI.IconLabel(b, icons[i] != null ? Game.DB.MenuIcon(icons[i]) : UI.Heart, 44, icons[i] == null ? UI.Pink : (Color?)null);
                 if (i == active) b.gameObject.AddComponent<PressedLook>().Apply(true);
+                TutorialCoach.Mark("herotab_" + i, b);
+                if (k == 1) Unlocks.Badge(b, Feature.BuildTeam, 30);
+                if (k == 2) Unlocks.Badge(b, Feature.Interact, 30);
                 if (k == 0 && Game.UnreadAll() > 0)
                 {
                     var dot = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");
@@ -221,6 +224,20 @@ namespace Aetherweave
             var right = UI.Node("Presets", box.transform);
             right.anchorMin = new Vector2(0, 0); right.anchorMax = new Vector2(1, 1);
             right.offsetMin = new Vector2(700, 14); right.offsetMax = new Vector2(-16, -14);
+            if (!Unlocks.Has(Feature.Presets))
+            {
+                // before presets open: Auto and Edit team (once Build Team is open), and when presets arrive
+                UI.VLayout(right, 10);
+                if (Unlocks.Has(Feature.BuildTeam))
+                {
+                    var r0 = Row(right, 60, 10);
+                    UI.Size(UI.Button(r0, "Auto", () => { Game.AutoTeam(); AudioManager.I.Sfx("buff"); GameRoot.I.Toast("Strongest team set · Power " + Game.TeamPower().ToString("N0")); if (onChanged != null) onChanged(); }, BtnStyle.Gold, 22), 150, 56);
+                    UI.Size(UI.Button(r0, "Edit team", () => { TeamScreen.Tab = 0; GameRoot.I.Navigate(ScreenId.Team); }, BtnStyle.Dark, 22), 180, 56);
+                }
+                var lt = UI.Text(right, "Team presets: " + Unlocks.LockText(Feature.Presets).Replace("Clear", "clear") + ".", 20, UI.Mute, TextAnchor.MiddleLeft, false, FontStyle.Italic);
+                UI.Size(lt, -1, 60);
+                return box.rectTransform;
+            }
             UI.VLayout(right, 8);
             var head = Row(right, 44, 8);
             var hl = UI.Text(head, "Presets", 22, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);

@@ -152,8 +152,8 @@ namespace Aetherweave.EditorTools
                     if (wave.enemies[i] != null)
                     {
                         var en = wave.enemies[i];
-                        float hp = en.hpMultiplier * (db.battle.enemyHpBase + stage.level * db.battle.enemyHpPerLevel);
-                        float atk = en.atkMultiplier * (db.battle.enemyAtkBase + stage.level * db.battle.enemyAtkPerLevel);
+                        float hp = en.hpMultiplier * (db.battle.enemyHpBase + stage.level * db.battle.enemyHpPerLevel) * stage.enemyPower;
+                        float atk = en.atkMultiplier * (db.battle.enemyAtkBase + stage.level * db.battle.enemyAtkPerLevel) * stage.enemyPower;
                         GUILayout.Label(en.element + "  HP " + Mathf.RoundToInt(hp) + "  ATK " + Mathf.RoundToInt(atk), GUILayout.Width(220));
                     }
                     if (GUILayout.Button("X", GUILayout.Width(24))) { Undo.RecordObject(stage, "Remove enemy"); wave.enemies.RemoveAt(i); LabUtil.Dirty(stage); break; }

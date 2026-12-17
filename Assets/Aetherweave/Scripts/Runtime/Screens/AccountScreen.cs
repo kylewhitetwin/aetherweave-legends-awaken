@@ -55,6 +55,7 @@ namespace Aetherweave
             UI.Size(UI.Button(quick, "Rename", Rename, BtnStyle.Dark, 22), 170, 58);
             UI.Size(UI.Button(quick, "Copy player ID", () => { GUIUtility.systemCopyBuffer = Account.PlayerId; GameRoot.I.Toast("Player ID " + Account.PlayerId + " copied"); }, BtnStyle.Dark, 22), 230, 58);
             UI.Size(UI.Button(quick, "Home companion", () => GameRoot.I.Navigate(ScreenId.Interact), BtnStyle.Dark, 22), 230, 58);
+            UI.Size(UI.Button(quick, "Weaver's Codex", TutorialCoach.ShowCodex, BtnStyle.Gold, 22), 240, 58);
             int lvl, into, need;
             Account.Progress(out lvl, out into, out need);
             var lv = UI.Text(left, "Account level <b>" + lvl + "</b>   <color=#bdb0c9>" + into + " / " + need + " EXP · stamina " + Account.Stamina + " / " + Account.MaxStamina + " · " + Account.NextText + "</color>", 22, UI.Ink);

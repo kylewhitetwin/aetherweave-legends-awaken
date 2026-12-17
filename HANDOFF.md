@@ -12,9 +12,9 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthrop
 | Phone pass 1 (fit to screen, tap effect, bigger tabs and touch areas, Back button, mini-game drag) | Built after the owner's first phone screenshots. Not yet re-checked on the phone. |
 | Phone pass 2 (Settings, long-press details, vibration, backup codes, notifications, mail) | Compiles and passes tests. **Not yet run in Unity or on a phone.** |
 | Voices, legacy cleanup, shop keepers | Compiles and passes tests. **Not yet run in Unity.** A listening preview of the voices was approved for a trial. |
-| Checks | `Tools/compile_check.sh` OK, `Tools/sim/test.sh` 51/51 pass, Android-only code compiles against stand-ins, and the simulators show unchanged balance. |
+| Checks | `Tools/compile_check.sh` OK, `Tools/sim/test.sh` 61/61 pass, Android-only code compiles against stand-ins, and the simulators show unchanged balance. |
 
-**First thing next session:** ask the owner to open Unity, accept the **content update to v12** (it adds the shop keepers), let it import the Mobile Notifications package, build the APK, and send screenshots of Settings, a long-press in battle, the mailbox and the shop. Red errors in the Console come first.
+**First thing next session:** ask the owner to open Unity, accept the **content update to v14** (skill cooldowns, the 1,000-gem economy, the 5-chapter campaign and the tutorial), use Account > Reset progress to play the tutorial from the start, let it import the Mobile Notifications package, build the APK, and send screenshots of Settings, a long-press in battle, the mailbox and the shop. Red errors in the Console come first.
 
 ## The owner's rules and preferences (keep these)
 - **Every playable character is male.** Non-playable people mentioned in stories (mothers, a grandmother, a ship captain) can be any gender. Only playable heroes, and bosses based on them, must use male pronouns. The same goes for voices: they're pitched male (80-200 Hz).
@@ -134,6 +134,27 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthrop
 
   Older saves have their gem balance scaled by 0.625 once (`SaveData.economy`, `Game.AfterLoad`), so the same gems buy the same number of summons. Content version 13 writes the new costs into the Gacha config, the battle config and the database.
 
+## New player tutorial and 5-chapter campaign (latest round)
+The owner asked for a tutorial that eases players in and unlocks features through the campaign, approved the plan below, and chose: the player **picks** the beginner 4★, the beginner ten-summon is **free once**, and **older saves keep their progress** (everything unlocked, no tutorial).
+- **Campaign:** 5 chapters of 6 stages (30). Ch I The Shattered Arches (lv 1-8, the tutorial chapter), Ch II Skyreach Isles (lv 10-20, 2-5 and 2-6 are new), Ch III Duskwood (22-30), Ch IV Wyrmroot Hollows (32-40), Ch V The Loom of Night (42-50).
+  - **Story:** it follows on from "Dawn Returns". The silver threads lead below the isles. The villain is **Morrow, the Moth Weaver**, Bartholomew's former apprentice, who thinks bound heroes are safe heroes. Bound bosses: Lucien (2-6), Griff (3-3), Ishan (3-6), Marrek (4-3), Hildergrant (4-6), Brannoc (5-3), then Morrow (5-6). Bosses that are heroes use their tinted portrait. Morrow uses the moth art, tinted.
+  - **New monsters** are elite versions of the old ones (`art` plus `tint` in default_content.json, no new art): Duskmoss Shambler, Embermaw Bat, Moth Acolyte, Gravewing Moth, Nightmaw Direwolf, Duskhorn Boar, Tidebreaker Crab, Hollow Golem, Rootwyrm, Silk Sentinel and Loomwyrm.
+  - **`StageData.enemyPower`** (JSON `power`) scales a stage's enemy HP and ATK. The new stages were tuned with it at their planned levels.
+- **Balance targets** (`Tools/sim/run.sh campaigntune` searches each new stage's power; `bosspicks` shows every pick on every boss):
+  - The modelled team is the four starters minus Reyn, plus the beginner pick with his signature. It grows by chapter (ascension 0→4, move levels 1→5, class 4★ weapons from Ch III, relics in Ch IV and V).
+  - Hero levels come from one first clear of each stage. **A first clear now gives double hero EXP** (`BattleConfig.firstClearXpMultiplier`), which keeps heroes about one level under each stage through Ch IV. They hit the cap of 40 in Ch V.
+  - Normal stages win about 90%, bosses about 75%. Every pick but **Lucien** clears each boss in at least 1 run in 3 (most in 3 of 4 or better). Lucien is a second Guardian next to Hector and brings too little damage. The picker says so, and marks Kael, Griff, Marrek, Ishan and Brannoc as Recommended.
+- **Unlocks** (`Core/Tutorial.cs`, `Unlocks.Rules`): Level up 1-1 · Summon + Build Team 1-2 · Fangforge and equipping 1-3 · move levels 1-4 · Shop, daily login and Interact 1-6 · Ascension 2-2 · Starlit Ascent (and the Events tab) 2-4 · the live event 2-6 · Prism Spire and presets 3-3 · Wyrmroot Depths 3-6. Settings, Mail, Account and Heroes are always open.
+  - `GameRoot.Navigate` refuses a locked screen and says which stage opens it. Top bar tabs and Heroes tabs wear a lock badge (`Unlocks.Badge`), and event and tower cards get a lock cover (`Unlocks.Cover`). On the hero page, Train and Tonics, equipment, Ascend and move levels show a lock line until they open.
+  - `SaveData.tutorialVersion` 0 marks a save from before the tutorial: `Game.AfterLoad` sets `allUnlocked`, skips the tutorial and marks every feature as seen.
+- **Guided steps** (`UI/TutorialCoach.cs`): Bartholomew's panel, a spotlight with a bouncing pointer (taps outside it are blocked), and story scenes (`tut_*` in default_content.json).
+  - UI code registers tap targets with `TutorialCoach.Mark(key, button)`, and game code reports events with `Tutorial.Signal(name)`. Lessons start on their own when their feature opens and the player is on Campaign, Home or Heroes. A step skips itself when its goal is already done.
+  - Lessons: **prologue** (scene, then Campaign, stage 1-1, Battle); **battle** (`BattleScreen.CoachTurn`, in 1-1: Attack, Skill, Ultimate with energy filled, Defend, then tips on elements and Auto); **levelup** (6 Tonics and 2,000 gold, then a Tonic on Pip); **summon** (the beginner banner: pick, then the free ten-summon, the `tut_banners` explainer, then Build Team > Auto); **forge** (the free Fangforge summon gives the pick's signature; equip it from the Stats dropdown; Bram gets a 3★ Striker blade to show Class fit).
+  - Other unlocks get a "New feature" window and their scene once. Move levels also give 5 Wildlore Scrolls.
+  - **Skip tutorial** is on the guide's panel and in the **Weaver's Codex** (Account), which lists every system and can replay scenes.
+- **Beginner banner** (`Tutorial.BeginnerPull`): shown first in Summon until used. Nine random 3★, then the pick. It doesn't touch any banner's pity, and the pick joins at the team's highest level. The pick list is every pool 4★ the player doesn't own (7, since Linden is a starter).
+- **Icons:** `ui_lock` and `ui_pointer` were added to `Tools/art/draw_icons.py`.
+
 ## Key balance decisions (and why)
 - **Ascension:** +1.5% stats per rank, up to +9, +12 or +15 by rarity. Duplicates give 10, 20 or 40 Totems. (`HeroSave.awakening` and `awakeningBonus` are the ascension rank under an old name.)
 - **Character pity:** soft pity from summon 40, hard pity at 50, and a 5% base rate for 5★. **Weapon banner:** 8% 5★ and 25% 4★, hard pity at 40, and a 4★ every 8 summons.
@@ -157,15 +178,18 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthrop
 3. **Verdant roster gap:** 2 of the 5 Verdant heroes are Healers (Elden and Linden), so Prism Spire's Verdant-only floors from 15 up need one of them. Still undecided.
 4. **Economy pacing is unchecked:** gem, Fang Crystal and Totem income against costs (+15 on a 5★ needs 300 Totems). It needs a 30-90 day player simulation.
 5. **The simulator plays on Auto with simple targeting,** so real players will find content a little easier than the numbers suggest.
+7. **The tutorial is untested in Unity.** Watch for: the spotlight lining up with its target after layout, a lesson waiting on a target that isn't on screen, and the guide panel covering something it shouldn't. `TutorialCoach.Update` drives everything; a step hides itself when its target is missing or covered by a modal.
+8. **Lucien as the beginner pick** is the weak choice for the campaign bosses (see above). Either buff 4★ Guardians a little or leave the picker's warning.
 6. **Art notes:** Finn's art looks feral or Edgy, but he's a Suave Duelist (the owner kept it). Kael's portrait is a waist-up shot on a light background. Shadow Tezca and the four Threadbound bosses use tinted hero portraits. The Mail button uses a drawn envelope until a `mail` menu icon is added.
 
 ## Suggested next steps
 1. **Phone test of the mobile update:** screenshots, Console errors, then fixes. Check that small text is readable and buttons are easy to tap.
 2. **Set the version to 0.2** and tag the release once the build is confirmed on the phone.
 3. **Economy simulation** and reward tuning.
-4. **More content:** story chapters, a second event with a new featured hero, and more bond episodes. Mail can deliver launch gifts for these.
-5. **Polish:** battle animation and impact effects, more music, and real voice lines if wanted.
-6. **The UI redesign**, only when the owner asks. A directions canvas exists.
+4. **Tutorial expansions** (ideas the owner was sent): a 7-day "Weaver's Path" beginner checklist with a 4★ selector at the end; 1-3 stage stars with chests; trial battles on banners; an optional element drill; Home companion tips; a "previously on" recap for returning players.
+5. **More content:** a second event with a new featured hero, more bond episodes, and art for Morrow and the elite monsters if wanted.
+6. **Polish:** battle animation and impact effects, more music, and real voice lines if wanted.
+7. **The UI redesign**, only when the owner asks. A directions canvas exists.
 
 ## Where things are
 ```

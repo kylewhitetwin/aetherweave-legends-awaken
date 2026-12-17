@@ -122,6 +122,12 @@ namespace Aetherweave
             return null;
         }
 
+        public StoryScene Story(string id)
+        {
+            foreach (var s in stories) if (s != null && s.id == id) return s;
+            return null;
+        }
+
         public StageData Stage(string id)
         {
             foreach (var s in stages) if (s != null && s.id == id) return s;

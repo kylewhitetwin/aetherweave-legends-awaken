@@ -198,6 +198,8 @@ namespace Aetherweave
         public int goldPerLevel = 80;
         public int xpRewardBase = 60;
         public int xpRewardPerLevel = 30;
+        [Tooltip("A campaign stage's first clear gives this many times the usual hero EXP, so story progress keeps heroes near the stage level.")]
+        public float firstClearXpMultiplier = 2f;
         public int bondPerBattle = 25;
         [Range(0, 1)] public float gearDropChance = 0.7f;
 

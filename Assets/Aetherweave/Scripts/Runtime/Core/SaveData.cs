@@ -145,6 +145,15 @@ namespace Aetherweave
         public int migrated;
         /// <summary>1 once gems were rescaled for the 100-gem summon (old balances x0.625).</summary>
         public int economy;
+
+        // ---------- tutorial and unlocks ----------
+        /// <summary>0: a save from before the tutorial (everything unlocked, no guidance). 1: plays the tutorial.</summary>
+        public int tutorialVersion;
+        public bool allUnlocked, tutorialSkipped, beginnerDone, freeForgeDone;
+        /// <summary>The 4-star chosen for the beginner banner's tenth summon.</summary>
+        public string beginnerPick = "";
+        public List<string> tutDone = new List<string>();
+        public List<string> unlockSeen = new List<string>();
         public List<MailSave> mail = new List<MailSave>();
         public List<string> mailDelivered = new List<string>();
         public List<string> liked = new List<string>();   // favourite heroes (sort first)

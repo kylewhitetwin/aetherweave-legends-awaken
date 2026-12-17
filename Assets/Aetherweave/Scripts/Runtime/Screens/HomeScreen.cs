@@ -28,7 +28,7 @@ namespace Aetherweave
             BuildCompanion();
             BuildMenu();
             BuildCorner();
-            int day = Login.Check(); // once a day: claims the calendar reward and shows it
+            int day = Unlocks.Has(Feature.Login) ? Login.Check() : 0; // once a day (from stage 1-6): claims the calendar reward and shows it
             DungeonSys.Daily();
             if (day > 0) ShowLogin(day, true);
         }
@@ -47,7 +47,7 @@ namespace Aetherweave
             UI.Place(bar, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(110, 3 * 84 + 2 * 14));
             UI.VLayout(bar, 14);
             RoundIcon(bar, "background", "Backdrop", PickBackground);
-            RoundIcon(bar, "login", "Login", () => ShowLogin(Game.Save.loginDay, false));
+            RoundIcon(bar, "login", "Login", () => { if (Unlocks.Gate(Feature.Login)) ShowLogin(Game.Save.loginDay, false); });
             var mail = RoundIcon(bar, "mail", "Mail", MailUI.Show);
             int waiting = MailSys.Waiting;
             if (waiting > 0)

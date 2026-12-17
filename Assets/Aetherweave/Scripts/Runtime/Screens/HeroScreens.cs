@@ -119,6 +119,7 @@ namespace Aetherweave
             {
                 var ch = c;
                 var card = Widgets.HeroCard(grid, c, () => GameRoot.I.Navigate(ScreenId.HeroDetail, ch), Game.Owned(c.id) == null);
+                TutorialCoach.Mark("hero_" + c.id, card);
                 if (card != null)
                 {
                     var pi = UI.PersonalityIcon(card.transform, c.personality, 34);
@@ -291,8 +292,9 @@ namespace Aetherweave
                 var mt = ModInfo.Summary(m);
                 if (mt.Length > 0) { var mx = UI.Text(p, "<color=#e8c46c>Gear bonuses:</color> " + mt, 22, UI.Ink); UI.Size(mx, -1, 60); }
             }
-            if (h != null) EquipRow(p, h);
-            if (h != null)
+            if (h != null) { if (Unlocks.Has(Feature.Weapons)) EquipRow(p, h); else LockedNote(p, Feature.Weapons); }
+            if (h != null && !Unlocks.Has(Feature.LevelUp)) LockedNote(p, Feature.LevelUp);
+            else if (h != null)
             {
                 int cost = h.level * Game.DB.trainCostPerLevel;
                 var row = Widgets.Row(p, 64, 16);
@@ -318,6 +320,7 @@ namespace Aetherweave
                 }, BtnStyle.Dark, 22);
                 UI.Size(tonic, 300, 60);
                 tonic.interactable = Game.Save.tonics > 0 && h.level < cfg.maxLevel && Game.DB.shop != null;
+                TutorialCoach.Mark("hero_tonic", tonic);
                 if (h.level < cfg.maxLevel && Game.DB.shop != null)
                 {
                     var tn = UI.Text(items, "+" + Game.DB.shop.tonicXp + " EXP each · " + Mathf.Max(0, cfg.XpNeed(h.level) - h.xp) + " EXP to the next level", 22, UI.Mute);
@@ -326,6 +329,7 @@ namespace Aetherweave
                 if (Game.Save.tonics == 0)
                 {
                     var sh = UI.Button(items, "Shop", () => GameRoot.I.Navigate(ScreenId.Shop), BtnStyle.Ghost, 22);
+                    if (!Unlocks.Has(Feature.Shop)) sh.gameObject.SetActive(false);
                     UI.Size(sh, 120, 60);
                 }
             }
@@ -387,6 +391,7 @@ namespace Aetherweave
             UI.Place(ct.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -6), new Vector2(350, 50));
             string why;
             bool ok = Game.CanLevelMove(h, k, out why);
+            if (!Unlocks.Has(Feature.Skills)) { ok = false; why = "Clear " + Unlocks.Of(Feature.Skills).stage; }
             var b = UI.Button(box, ok ? "Level up" : why, () =>
             {
                 if (Game.LevelMove(h, k)) { AudioManager.I.Sfx("buff"); GameRoot.I.Toast(name + " reached level " + h.MoveLevel(k) + "!"); Rebuild(); }
@@ -461,8 +466,18 @@ namespace Aetherweave
             }
         }
 
+        /// <summary>A line saying which stage opens a part of the hero page.</summary>
+        static void LockedNote(RectTransform p, Feature f)
+        {
+            var row = Widgets.Row(p, 64, 12);
+            var lk = UI.Image(row, Color.white, Game.DB.MenuIcon("lock"), "Lock"); lk.preserveAspect = true; UI.Size(lk, 44, 44);
+            var t = UI.Text(row, Unlocks.LockText(f) + ".", 24, UI.Mute, TextAnchor.MiddleLeft, false, FontStyle.Italic);
+            UI.Size(t, 900, 60);
+        }
+
         void AscendTab(RectTransform p, HeroSave h)
         {
+            if (!Unlocks.Has(Feature.Ascend)) { LockedNote(p, Feature.Ascend); return; }
             var g = Game.DB.gacha;
             int asc = h != null ? h.awakening : 0, max = Ascension.Max(c);
             var head = Widgets.Row(p, 64, 16);
@@ -522,12 +537,12 @@ namespace Aetherweave
             var row = Widgets.Row(p, 104, 16);
             var w = Weapons.Item(h.weapon);
             var wd = Weapons.Data(w);
-            DropButton(row, "Weapon", wd != null ? wd.icon : null, Color.white, wd != null ? WeaponLine(wd, w.asc) : "<color=#bdb0c9>None. Tap to equip a weapon.</color>", a => WeaponMenu(a, h));
+            TutorialCoach.Mark("equip_weapon", DropButton(row, "Weapon", wd != null ? wd.icon : null, Color.white, wd != null ? WeaponLine(wd, w.asc) : "<color=#bdb0c9>None. Tap to equip a weapon.</color>", a => WeaponMenu(a, h)));
             var r = Relics.Item(h.relic);
             DropButton(row, "Relic", r != null ? Relics.Icon(r) : null, r != null ? UI.RarityColor(r.rarity) : Color.white, r != null ? RelicLine(r) : "<color=#bdb0c9>None. Tap to equip a relic.</color>", a => RelicMenu(a, h));
         }
 
-        static void DropButton(Transform row, string label, Sprite icon, Color tint, string text, System.Action<RectTransform> open)
+        static Button DropButton(Transform row, string label, Sprite icon, Color tint, string text, System.Action<RectTransform> open)
         {
             Button b = null;
             b = UI.Button(row, null, () => open(b.GetComponent<RectTransform>()), BtnStyle.Dark);
@@ -543,6 +558,7 @@ namespace Aetherweave
             UI.Fill(t.rectTransform, icon != null ? 92 : 16, 22, 56, 4);
             var arrow = UI.Text(b.transform, "▼", 26, UI.Gold, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             UI.Place(arrow.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-14, 0), new Vector2(36, 40));
+            return b;
         }
 
         void WeaponMenu(RectTransform anchor, HeroSave h)
@@ -716,7 +732,8 @@ namespace Aetherweave
             // Build Team: the current team, or the presets
             var mode = Widgets.Row(content, 56, 10);
             UI.IconChip(mode, null, Color.white, "Current team", Tab == 0, () => { Tab = 0; Rebuild(); }, 210);
-            UI.IconChip(mode, null, Color.white, "Presets", Tab == 1, () => { Tab = 1; Rebuild(); }, 160);
+            UI.IconChip(mode, null, Color.white, "Presets", Tab == 1, () => { if (!Unlocks.Gate(Feature.Presets)) return; Tab = 1; Rebuild(); }, 160);
+            if (Tab == 1 && !Unlocks.Has(Feature.Presets)) Tab = 0;
             if (Tab == 1) { PresetsTab(content); return; }
             var res = Game.Resonance(Game.Team());
 
@@ -726,7 +743,9 @@ namespace Aetherweave
             UI.HLayout(syn, 24, 14);
             var pw = UI.Text(syn.transform, "Power " + Game.TeamPower().ToString("N0"), 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(pw, 300, 50);
-            UI.Size(UI.Button(syn.transform, "Auto", () => { Game.AutoTeam(); AudioManager.I.Sfx("buff"); GameRoot.I.Toast("Strongest team set · Power " + Game.TeamPower().ToString("N0")); Rebuild(); }, BtnStyle.Gold, 24), 130, 52);
+            var autoB = UI.Button(syn.transform, "Auto", () => { Game.AutoTeam(); AudioManager.I.Sfx("buff"); GameRoot.I.Toast("Strongest team set · Power " + Game.TeamPower().ToString("N0")); Rebuild(); }, BtnStyle.Gold, 24);
+            UI.Size(autoB, 130, 52);
+            TutorialCoach.Mark("team_auto", autoB);
             UI.Size(UI.Button(syn.transform, "Clear", () => { for (int i = 0; i < Game.Save.team.Count; i++) Game.Save.team[i] = ""; Game.Commit(); Rebuild(); }, BtnStyle.Dark, 22), 110, 52);
             foreach (var kv in res)
             {

@@ -13,7 +13,7 @@ for e in d['enemies']:
 o.append('var ST=new List<StageData>();')
 for s in d['stages']+[dict(id=m['id'],level=m['level'],waves=m['waves']) for m in d['events'][0]['missions'] if m['kind']!='Story']:
     w=';'.join('{var w=new EnemyWave(); '+''.join(f'w.enemies.Add(EN["{e}"]);' for e in wv['enemies'])+' x.waves.Add(w);}' for wv in s['waves'])
-    o.append(f'{{var x=new StageData(); x.id="{s["id"]}"; x.level={s["level"]}; {w}; ST.Add(x);}}')
+    o.append(f'{{var x=new StageData(); x.id="{s["id"]}"; x.level={s["level"]}; x.enemyPower={s.get("power",1)}f; {w}; ST.Add(x);}}')
 o.append('''
 string[][] teams={new[]{"pip","bram","hector","rowan","reyn"}, new[]{"tezca","hildergrant","bartholomew","elden","durgan"}};
 int[] levels={5,10,15,20,25,30,35,40,50};
