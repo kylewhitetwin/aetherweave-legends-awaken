@@ -75,11 +75,23 @@ namespace Aetherweave
         }
 
         /// <summary>Purchases left today, or -1 for no limit.</summary>
+        public static int BoughtEver(string id)
+        {
+            foreach (var p in Game.Save.boughtEver) if (p.id == id) return p.count;
+            return 0;
+        }
+
         public static int Left(ShopItem i)
         {
             if (i.IsGear) return Game.Save.armoryBought.Contains(i.id) ? 0 : 1;
-            if (i.dailyLimit <= 0) return -1;
-            return Mathf.Max(0, i.dailyLimit - Bought(i.id));
+            int left = -1;
+            if (i.dailyLimit > 0) left = Mathf.Max(0, i.dailyLimit - Bought(i.id));
+            if (i.lifetimeLimit > 0)
+            {
+                int ever = Mathf.Max(0, i.lifetimeLimit - BoughtEver(i.id));
+                left = left < 0 ? ever : Mathf.Min(left, ever);
+            }
+            return left;
         }
 
         public static int Wallet(Currency c) { return c == Currency.Gems ? Game.Save.gems : Game.Save.gold; }
@@ -101,17 +113,27 @@ namespace Aetherweave
                 foreach (var p in Game.Save.purchases) if (p.id == i.id) pc = p;
                 if (pc == null) { pc = new PurchaseCount { id = i.id }; Game.Save.purchases.Add(pc); }
                 pc.count++;
+                PurchaseCount ever = null;
+                foreach (var p in Game.Save.boughtEver) if (p.id == i.id) ever = p;
+                if (ever == null) { ever = new PurchaseCount { id = i.id }; Game.Save.boughtEver.Add(ever); }
+                ever.count++;
             }
-            string got = Grant(i);
+            string got = Grant(i, Game.DB.ActiveEvent);
             Game.Commit();
             return got;
         }
 
-        static string Grant(ShopItem i)
+        public static string Grant(ShopItem i, EventData ev)
         {
             var s = Game.Save;
             switch (i.kind)
             {
+                case ShopItemKind.Selector: s.selectors += i.amount; return "+" + i.amount + " 5-Star Selector. Use it in Account > Inventory";
+                case ShopItemKind.StaminaDrink: s.staminaDrinks += i.amount; return "+" + i.amount + " Stamina Drink" + (i.amount > 1 ? "s" : "");
+                case ShopItemKind.EventCurrency:
+                    if (ev == null) return null;
+                    EventSys.Save(ev).currency += i.amount;
+                    return "+" + i.amount + " " + ev.currencyName + "s";
                 case ShopItemKind.Gems: s.gems += i.amount; return "+" + i.amount.ToString("N0") + " Aether Gems";
                 case ShopItemKind.Gold: s.gold += i.amount; return "+" + i.amount.ToString("N0") + " gold";
                 case ShopItemKind.SummonTicket: s.tickets += i.amount; return "+" + i.amount + " Summon Ticket" + (i.amount > 1 ? "s" : "");
@@ -130,6 +152,7 @@ namespace Aetherweave
         public static string Effect(ShopItem i)
         {
             if (i.IsGear) return "+" + i.statValue + " " + i.stat + " · " + i.slot;
+            if (i.kind == ShopItemKind.Selector) return "Choose a 5-star";
             switch (i.kind)
             {
                 case ShopItemKind.Gems: return "×" + i.amount.ToString("N0") + " gems";
@@ -160,6 +183,18 @@ namespace Aetherweave
             bool up = Game.AddBond(heroId, Cfg.treatBond);
             Game.Commit();
             return up;
+        }
+
+        /// <summary>The 5-star heroes a selector can choose from: the standard banner's pool.</summary>
+        public static List<CharacterData> SelectorPool() { return Gacha.Pool(Game.DB, 5); }
+
+        public static bool UseSelector(CharacterData c)
+        {
+            if (c == null || Game.Save.selectors <= 0 || !SelectorPool().Contains(c)) return false;
+            Game.Save.selectors--;
+            Gacha.Grant(new PullResult { hero = c });
+            Game.Commit();
+            return true;
         }
 
         public static bool UseShard(HeroSave h)

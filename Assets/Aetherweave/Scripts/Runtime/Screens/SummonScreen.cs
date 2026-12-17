@@ -132,7 +132,7 @@ namespace Aetherweave
                 var r = Gacha.Roll(Game.DB, b, p, rng);
                 Gacha.Grant(r);
                 results.Add(r);
-                if (r.hero != null) Game.Save.history.Insert(0, r.hero.id);
+                if (r.hero != null) { Game.Save.history.Insert(0, r.hero.id); Game.Save.summons++; }
             }
             while (Game.Save.history.Count > 60) Game.Save.history.RemoveAt(Game.Save.history.Count - 1);
             Game.Commit();

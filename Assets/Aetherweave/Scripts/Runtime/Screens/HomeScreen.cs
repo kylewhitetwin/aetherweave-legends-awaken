@@ -106,6 +106,9 @@ namespace Aetherweave
             MenuButton(col, "Summon", "Call new heroes to your side", Element.Arcane, () => GameRoot.I.Navigate(ScreenId.Summon));
             MenuButton(col, "Heroes", unread > 0 ? unread + " new " + (unread > 1 ? "stories" : "story") + " to read" : Game.Save.heroes.Count + " of " + Game.DB.characters.Count + " recruited", Element.Verdant, () => GameRoot.I.Navigate(ScreenId.Heroes));
             MenuButton(col, "Team", "Power " + Game.TeamPower().ToString("N0"), Element.Fire, () => GameRoot.I.Navigate(ScreenId.Team));
+            var ev = Game.DB.ActiveEvent;
+            if (ev != null)
+                MenuButton(col, "Events", ev.displayName + (ev.DaysLeft >= 0 ? " · " + ev.DaysLeft + " days left" : ""), Element.Solar, () => GameRoot.I.Navigate(ScreenId.Events));
             int hearts = Game.PetsLeftAll();
             MenuButton(col, "Interact", hearts > 0 ? hearts + " hearts waiting at the lodge" : "Everyone has been visited today", Element.Verdant, () => GameRoot.I.Navigate(ScreenId.Interact));
             MenuButton(col, "Shop", "Weapons, tickets and supplies", Element.Solar, () => GameRoot.I.Navigate(ScreenId.Shop));
@@ -127,13 +130,13 @@ namespace Aetherweave
         Button MenuButton(Transform parent, string title, string sub, Element icon, Action onClick)
         {
             var b = UI.Button(parent, null, onClick, BtnStyle.Dark);
-            UI.Size(b, -1, 82);
+            UI.Size(b, -1, 76);
             var ic = UI.ElementIcon(b.transform, icon, 48);
             UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(20, 0), new Vector2(48, 48));
             var t = UI.Text(b.transform, title, 30, UI.Gold, TextAnchor.LowerLeft, true, FontStyle.Bold);
-            UI.Fill(t.rectTransform, 84, 6, 10, 40);
+            UI.Fill(t.rectTransform, 84, 4, 10, 38);
             var s = UI.Text(b.transform, sub, 20, UI.Mute, TextAnchor.UpperLeft);
-            UI.Fill(s.rectTransform, 84, 44, 10, 4);
+            UI.Fill(s.rectTransform, 84, 42, 10, 2);
             return b;
         }
 

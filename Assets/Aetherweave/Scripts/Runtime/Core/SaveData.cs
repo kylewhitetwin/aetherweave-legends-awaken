@@ -21,6 +21,17 @@ namespace Aetherweave
     }
 
     [Serializable]
+    public class EventSave
+    {
+        public string id;
+        public int currency, bestScore;
+        public List<string> cleared = new List<string>();
+        public List<string> firstClaimed = new List<string>();
+        public List<PurchaseCount> bought = new List<PurchaseCount>();
+        public List<int> miniClaimed = new List<int>();
+    }
+
+    [Serializable]
     public class GearItem
     {
         public string id, name;
@@ -61,5 +72,17 @@ namespace Aetherweave
         public List<string> armoryStock = new List<string>();
         public List<string> armoryBought = new List<string>();
         public int armoryRefreshes;
+        public int selectors, staminaDrinks;
+        public List<PurchaseCount> boughtEver = new List<PurchaseCount>();
+
+        // stamina and account
+        public int stamina = -1;
+        public long staminaStamp;
+        public string refillDate = "";
+        public int refillCount;
+        public int accountXp, battlesWon, staminaSpent, summons;
+        public string playerName = "Weaver", title = "Last Weaver", created = "";
+        public List<string> redeemed = new List<string>();
+        public List<EventSave> events = new List<EventSave>();
     }
 }

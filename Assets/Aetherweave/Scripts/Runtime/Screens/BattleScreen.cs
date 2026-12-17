@@ -37,7 +37,22 @@ namespace Aetherweave
 
         static readonly Vector2[] HeroSlots = { new Vector2(0.30f, 0.70f), new Vector2(0.36f, 0.28f), new Vector2(0.16f, 0.72f), new Vector2(0.22f, 0.28f), new Vector2(0.08f, 0.50f) };
 
+        readonly EventData ev;
+        readonly EventMission mission;
+
         public BattleScreen(StageData s) { stage = s; }
+        public BattleScreen(BattleRequest r) { stage = r.stage; ev = r.ev; mission = r.mission; }
+
+        bool IsEvent { get { return ev != null && mission != null; } }
+        string StageLabel { get { return IsEvent ? ev.displayName + " · " + mission.displayName : stage.id + " · " + stage.displayName; } }
+
+        void Leave() { if (IsEvent) { EventScreen.StartTab = 0; GameRoot.I.Navigate(ScreenId.Event, ev); } else GameRoot.I.Navigate(ScreenId.Campaign); }
+
+        void Retry()
+        {
+            if (IsEvent) { EventSys.Start(ev, mission); return; }
+            GameRoot.I.Navigate(ScreenId.Battle, stage);
+        }
         public override bool ShowTopBar { get { return false; } }
         public override MusicTrack Music { get { return MusicTrack.Battle; } }
         BattleConfig Cfg { get { return Game.DB.battle; } }
@@ -82,7 +97,7 @@ namespace Aetherweave
             UI.Size(autoBtn, 110, 66);
             fastBtn = UI.Button(hud, "×" + Cfg.fastSpeed.ToString("0.#"), ToggleFast, fast ? BtnStyle.Gold : BtnStyle.Dark, 24);
             UI.Size(fastBtn, 100, 66);
-            UI.Size(UI.Button(hud, "Retreat", () => GameRoot.I.Confirm("Retreat?", "You will leave this battle without rewards.", "Retreat", () => GameRoot.I.Navigate(ScreenId.Campaign), "Keep fighting"), BtnStyle.Dark, 22), 150, 66);
+            UI.Size(UI.Button(hud, "Retreat", () => GameRoot.I.Confirm("Retreat?", "You will leave this battle without rewards" + (IsEvent ? " and the stamina is not returned." : "."), "Retreat", Leave, "Keep fighting"), BtnStyle.Dark, 22), 150, 66);
         }
 
         void BuildDock()
@@ -266,7 +281,7 @@ namespace Aetherweave
         void RefreshAll()
         {
             foreach (var v in views.Values) Refresh(v);
-            waveText.text = stage.id + " · " + stage.displayName + "    Wave " + (eng.wave + 1) + "/" + eng.WaveCount + " · Turn " + Mathf.Max(1, eng.round);
+            waveText.text = StageLabel + "    Wave " + (eng.wave + 1) + "/" + eng.WaveCount + " · Turn " + Mathf.Max(1, eng.round);
             UI.Clear(timeline);
             var order = eng.TurnOrder(10);
             for (int i = 0; i < order.Count; i++)
@@ -576,12 +591,14 @@ namespace Aetherweave
         {
             var art = v.art;
             var baseColor = v.unit.Tint;
+            // shake sideways only: the portrait box is stretched inside its frame, so its anchored position rests at zero
+            var box = (RectTransform)art.transform.parent;
             UI.Tween(0.3f, k =>
             {
-                if (art == null) return;
+                if (art == null || box == null) return;
                 art.color = Color.Lerp(new Color(1f, 0.35f, 0.35f, 1), baseColor, k);
-                art.transform.parent.localPosition = new Vector3(Mathf.Sin(k * 30) * 8 * (1 - k), 0, 0);
-            });
+                box.anchoredPosition = new Vector2(Mathf.Sin(k * 30) * 8 * (1 - k), 0);
+            }, () => { if (box != null) box.anchoredPosition = Vector2.zero; });
         }
 
         void Die(UnitView v)
@@ -719,9 +736,13 @@ namespace Aetherweave
             Banner(won ? "Victory" : "Defeat", false);
             AudioManager.I.Sfx(won ? "victory" : "defeat");
             yield return new WaitForSecondsRealtime(1.4f);
+            if (won && IsEvent) { yield return EndEvent(); yield break; }
+            if (!won && IsEvent) { EventDefeat(); yield break; }
             if (won)
             {
                 var cfg = Cfg;
+                Game.Save.battlesWon++;
+                int levelsUp = Account.AddXp(20 + stage.level * 2);
                 bool first = !Game.Save.cleared.Contains(stage.id);
                 if (first) Game.Save.cleared.Add(stage.id);
                 int gems = first ? cfg.firstClearGems : cfg.repeatGems;
@@ -759,6 +780,7 @@ namespace Aetherweave
                 if (drop != null) rewards += "\nGear  <color=#" + SummonScreen.ColorUtilityHex(UI.RarityColor(drop.rarity)) + "><b>" + drop.name + "</b></color> +" + drop.value + " " + drop.stat;
                 if (levelled.Count > 0) rewards += "\n<color=#7ee0a0>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>";
                 if (bonds.Count > 0) rewards += "\n<color=#ff6a8a>Bond up: " + string.Join(", ", bonds.ToArray()) + "</color>";
+                rewards += "\nAccount EXP  <b>+" + (20 + stage.level * 2) + "</b>" + (levelsUp > 0 ? "  <color=#7ee0a0>Account level " + Account.Level + "! Stamina refilled</color>" : "");
                 var rt = UI.Text(m, rewards, 28, UI.Ink, TextAnchor.UpperCenter);
                 UI.Size(rt, -1, 260);
                 var row = GameRoot.ButtonRow(m);
@@ -781,6 +803,77 @@ namespace Aetherweave
                 UI.Size(UI.Button(row, "Team", () => GameRoot.I.Navigate(ScreenId.Team), BtnStyle.Dark), 180, 68);
                 UI.Size(UI.Button(row, "Campaign", () => GameRoot.I.Navigate(ScreenId.Campaign), BtnStyle.Dark), 200, 68);
             }
+        }
+
+        /// <summary>Hero EXP, bond, gold and a chance of gear, shared by campaign and event wins.</summary>
+        void HeroRewards(out int gold, out int xp, List<string> levelled, List<string> bonds)
+        {
+            var cfg = Cfg;
+            gold = cfg.goldBase + stage.level * cfg.goldPerLevel;
+            xp = cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel;
+            Game.Save.gold += gold;
+            foreach (var hu in eng.heroes)
+            {
+                var h = Game.Owned(hu.hero.id);
+                if (h == null) continue;
+                int before = h.level;
+                Game.AddXp(h, xp);
+                if (h.level > before) levelled.Add(hu.hero.ShortName);
+                if (Game.AddBond(hu.hero.id, cfg.bondPerBattle)) bonds.Add(hu.hero.ShortName);
+            }
+        }
+
+        IEnumerator EndEvent()
+        {
+            Game.Save.battlesWon++;
+            var lines = EventSys.Win(ev, mission);
+            int gold, xp;
+            var levelled = new List<string>();
+            var bonds = new List<string>();
+            HeroRewards(out gold, out xp, levelled, bonds);
+            Game.Commit();
+            AudioManager.I.Sfx("coin");
+            if (stage.outroScene != null && !Game.Save.seenIntros.Contains("evout:" + ev.id + ":" + mission.id))
+            {
+                Game.Save.seenIntros.Add("evout:" + ev.id + ":" + mission.id); Game.Commit();
+                bool done = false;
+                GameRoot.I.Story.Play(stage.outroScene, () => done = true, -1, null, ev.displayName);
+                while (!done && GameRoot.I.Story.IsOpen) yield return null;
+            }
+            var m = GameRoot.I.Modal(900);
+            var title = GameRoot.ModalTitle(m, mission.kind == EventMissionKind.Trial ? "Trial cleared" : "Victory");
+            title.fontSize = 60;
+            GameRoot.ModalText(m, StageLabel, 26, UI.Mute);
+            string rewards = string.Join("\n", lines.ToArray());
+            rewards += (rewards.Length > 0 ? "\n" : "") + "Gold  <b>+" + gold + "</b>\nHero EXP  <b>+" + xp + "</b> each";
+            if (levelled.Count > 0) rewards += "\n<color=#7ee0a0>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>";
+            if (bonds.Count > 0) rewards += "\n<color=#ff6a8a>Bond up: " + string.Join(", ", bonds.ToArray()) + "</color>";
+            var rt = UI.Text(m, rewards, 28, UI.Ink, TextAnchor.UpperCenter);
+            UI.Size(rt, -1, 250);
+            GameRoot.ModalText(m, "Stamina " + Account.Stamina + " / " + Account.MaxStamina, 22, UI.Mute);
+            var row = GameRoot.ButtonRow(m);
+            var next = EventSys.Next(ev, mission);
+            if (next != null)
+            {
+                string nl = next.kind == EventMissionKind.Story ? "Next: story" : "Next  (" + EventSys.Cost(next) + " stamina)";
+                UI.Size(UI.Button(row, nl, () => EventSys.Start(ev, next)), 290, 68);
+            }
+            UI.Size(UI.Button(row, "Again  (" + EventSys.Cost(mission) + ")", Retry, BtnStyle.Dark), 230, 68);
+            UI.Size(UI.Button(row, "Event", Leave, BtnStyle.Dark), 170, 68);
+        }
+
+        void EventDefeat()
+        {
+            var m = GameRoot.I.Modal(900);
+            var title = GameRoot.ModalTitle(m, "Defeat");
+            title.color = new Color32(255, 138, 138, 255);
+            GameRoot.ModalText(m, mission.kind == EventMissionKind.Trial
+                ? "Trials are meant to be hard. Level your heroes, awaken them with shards, and bring elemental advantage."
+                : "Train your heroes or change your team, then try again.", 24, UI.Mute);
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Retry  (" + EventSys.Cost(mission) + " stamina)", Retry), 330, 68);
+            UI.Size(UI.Button(row, "Team", () => GameRoot.I.Navigate(ScreenId.Team), BtnStyle.Dark), 170, 68);
+            UI.Size(UI.Button(row, "Event", Leave, BtnStyle.Dark), 170, 68);
         }
 
         public override void Update()

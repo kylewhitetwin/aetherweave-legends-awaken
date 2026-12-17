@@ -785,6 +785,69 @@
    "traitChance": 0.3,
    "traitPower": 0.2,
    "desc": "The shadow of the Eclipse Spire, bound at its very peak."
+  },
+  {
+   "id": "ev_golem",
+   "name": "Jadeheart Golem",
+   "element": "verdant",
+   "art": "sungolem",
+   "tint": [
+    0.62,
+    1.0,
+    0.72
+   ],
+   "hpMul": 5.0,
+   "atkMul": 1.5,
+   "defMul": 1.3,
+   "speed": 84,
+   "boss": true,
+   "tier": 8,
+   "trait": "Harden",
+   "traitChance": 0.3,
+   "traitPower": 0.1,
+   "desc": "The temple's oldest guardian, its heart a block of living jade. It tests strength."
+  },
+  {
+   "id": "ev_quetzal",
+   "name": "Quetzal, the Plumed Storm",
+   "element": "solar",
+   "art": "stormdrake",
+   "tint": [
+    1.0,
+    0.92,
+    0.55
+   ],
+   "hpMul": 7.5,
+   "atkMul": 1.7,
+   "defMul": 1.25,
+   "speed": 114,
+   "boss": true,
+   "tier": 9,
+   "trait": "TwinStrike",
+   "traitChance": 0.35,
+   "traitPower": 0.6,
+   "desc": "A feathered serpent of sunlight and storm. It tests speed."
+  },
+  {
+   "id": "ev_shadowtezca",
+   "name": "Shadow Tezca",
+   "element": "arcane",
+   "hero": "tezca",
+   "tint": [
+    0.42,
+    0.34,
+    0.72
+   ],
+   "hpMul": 8.5,
+   "atkMul": 1.85,
+   "defMul": 1.3,
+   "speed": 120,
+   "boss": true,
+   "tier": 10,
+   "trait": "Enrage",
+   "traitChance": 1,
+   "traitPower": 0.35,
+   "desc": "Tezca's doubts, spun from stolen threads into his own shape. It tests the heart."
   }
  ],
  "stages": [
@@ -5258,6 +5321,246 @@
      ]
     }
    ]
+  },
+  {
+   "id": "ev_dawn_prologue",
+   "owner": "",
+   "episode": -1,
+   "title": "Festival Eve",
+   "background": "festival",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Lanterns sway over the Jade Canopy. Tomorrow is the Dawnfeather Festival, and the whole jungle smells of honey and woodsmoke.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Weaver! Weaver! Guess who the elders picked to carry the Sunrise Plume up the temple at dawn?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "ME! The Dawn Herald! Me! I practised my serious face all night. Look. ...Okay, I can't hold it.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca",
+     "text": "",
+     "choices": [
+      {
+       "text": "Congratulations, Herald.",
+       "reply": "Herald Tezca. Herald. Tezca. It sounds so good, I might faint."
+      },
+      {
+       "text": "What does a Herald do?",
+       "reply": "Carry the Plume to the top and greet the sun before anyone else. It's basically my job already!"
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "But the lights are drawing monsters out of the canopy. Help me keep the festival safe? Please please please?",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "ev_dawn_story1",
+   "owner": "",
+   "episode": -1,
+   "title": "The Stolen Plume",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Midnight. A scream from the shrine. The Sunrise Plume is gone from its pedestal.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "The elders found pawprints in the ash. Small ones. With a tail mark.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Those look like... mine. But I was with you! I was with the Weaver all night!",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A shape darts across the shrine roof: small, quick, tongue out, tail high. It grins back with violet eyes, then vanishes.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca",
+     "text": "",
+     "choices": [
+      {
+       "text": "That wasn't you.",
+       "reply": "...Thank you. I needed someone to say it out loud."
+      },
+      {
+       "text": "We'll catch it.",
+       "reply": "Then I'm leading the chase. Nobody steals my face AND my Plume!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ev_dawn_story2",
+   "owner": "",
+   "episode": -1,
+   "title": "Tezca's Doubt",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Halfway up the canopy road, Tezca stops and sits on a root, very quiet for once.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Weaver... what if the shadow is the real Herald? It's faster than me. It didn't trip on the lantern path.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Maybe I'm just the loud one who greets the sun because nobody else bothered to.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca",
+     "text": "",
+     "choices": [
+      {
+       "text": "Loud is a kind of brave.",
+       "reply": "...Huh. Loud is a kind of brave. I'm writing that on the temple wall."
+      },
+      {
+       "text": "I chose you, not the shadow.",
+       "reply": "You did, didn't you. You keep choosing me. Okay. Okay! Up we go!"
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "The threads feed on doubt. Every step you take anyway, the shadow grows thinner.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "ev_dawn_story3",
+   "owner": "",
+   "episode": -1,
+   "title": "Herald of Dawn",
+   "background": "festival",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The temple rises above the canopy. Three gates of carved jade stand between you and the summit.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "The Trials of the Herald. Stone, Wing and Sun. No one has walked all three in a hundred years.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Stone tests strength. Wing tests speed. And Sun...",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "enemy:ev_shadowtezca",
+     "text": "Sun tests whether you deserve to be seen, little Herald.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca",
+     "text": "",
+     "choices": [
+      {
+       "text": "Ignore it. Climb.",
+       "reply": "Climbing! Watch me climb! Very bravely! With my mouth closed!"
+      },
+      {
+       "text": "You deserve it, Tezca.",
+       "reply": "Then let's go prove it. Together, Weaver. To the top."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ev_dawn_finale",
+   "owner": "",
+   "episode": -1,
+   "title": "First Light",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The shadow comes apart like smoke in sunlight. In its place, the Sunrise Plume floats down into Tezca's paws.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "It's warm. It was never stolen from me, Weaver. It was stolen from my courage.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The sun breaks over the canopy. Tezca lifts the Plume and lets out the loudest, happiest yowl in the history of the jungle.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "GOOD MORNING, SUN! Good morning, Weaver! I'm the Herald! We're the Heralds! Now... festival breakfast?",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca",
+     "text": "",
+     "choices": [
+      {
+       "text": "Festival breakfast.",
+       "reply": "Honey cakes for the Herald and the Weaver. And second honey cakes. It's tradition. I just made it tradition."
+      },
+      {
+       "text": "You were amazing.",
+       "reply": "I was, wasn't I? But only because you were right there."
+      }
+     ]
+    }
+   ]
   }
  ],
  "banners": [
@@ -5344,6 +5647,19 @@
     "amount": 1,
     "dailyLimit": 1,
     "icon": "treat"
+   },
+   {
+    "id": "selector_free",
+    "name": "Starlight Selector",
+    "desc": "Choose any 5-star hero from the standard banner. Free, once per account.",
+    "kind": "Selector",
+    "section": "Deals",
+    "currency": "Gold",
+    "price": 0,
+    "amount": 1,
+    "dailyLimit": 0,
+    "lifetimeLimit": 1,
+    "icon": "selector"
    },
    {
     "id": "deal_tonic",
@@ -5471,6 +5787,18 @@
     "amount": 1000,
     "dailyLimit": 1,
     "icon": "gems_chest"
+   },
+   {
+    "id": "stamina_drink",
+    "name": "Stamina Drink",
+    "desc": "Restores 60 stamina. Three a day.",
+    "kind": "StaminaDrink",
+    "section": "Supplies",
+    "currency": "Gold",
+    "price": 2500,
+    "amount": 1,
+    "dailyLimit": 3,
+    "icon": "stamina"
    }
   ],
   "gear": [
@@ -5618,5 +5946,614 @@
     "icon": "locket"
    }
   ]
- }
+ },
+ "events": [
+  {
+   "id": "dawnfeather",
+   "name": "Dawnfeather Festival",
+   "subtitle": "Tezca's Trial of the Rising Sun",
+   "desc": "The Sunrise Plume has been stolen on the eve of the festival, and the thief wears Tezca's face. Clear the festival missions, earn Sunfeathers, and climb the three Trials of the Herald.",
+   "endDate": "2027-01-20",
+   "hero": "tezca",
+   "background": "festival",
+   "currencyName": "Sunfeather",
+   "currencyIcon": "sunfeather",
+   "missions": [
+    {
+     "id": "m01",
+     "name": "Festival Eve",
+     "kind": "Battle",
+     "desc": "Mosslings have wandered in after the lantern light.",
+     "level": 5,
+     "waves": [
+      {
+       "enemies": [
+        "mossling",
+        "mossling"
+       ]
+      },
+      {
+       "enemies": [
+        "mossling",
+        "cinderbat",
+        "mossling"
+       ]
+      }
+     ],
+     "stamina": 10,
+     "currency": 30,
+     "bg": "festival",
+     "intro": "ev_dawn_prologue"
+    },
+    {
+     "id": "m02",
+     "name": "Lantern Path",
+     "kind": "Battle",
+     "desc": "Cinder Bats are snatching festival lanterns.",
+     "level": 7,
+     "waves": [
+      {
+       "enemies": [
+        "cinderbat",
+        "cinderbat"
+       ]
+      },
+      {
+       "enemies": [
+        "cinderbat",
+        "mossling",
+        "cinderbat"
+       ]
+      }
+     ],
+     "stamina": 10,
+     "currency": 30,
+     "bg": "festival",
+     "intro": ""
+    },
+    {
+     "id": "m03",
+     "name": "Honey Market",
+     "kind": "Battle",
+     "desc": "Something big is rooting through the honey stalls.",
+     "level": 9,
+     "waves": [
+      {
+       "enemies": [
+        "reefjaw",
+        "mossling"
+       ]
+      },
+      {
+       "enemies": [
+        "thornboar",
+        "cinderbat"
+       ]
+      }
+     ],
+     "stamina": 10,
+     "currency": 35,
+     "bg": "festival",
+     "intro": ""
+    },
+    {
+     "id": "m04",
+     "name": "Drum Circle",
+     "kind": "Battle",
+     "desc": "Keep the drummers safe until the music ends.",
+     "level": 11,
+     "waves": [
+      {
+       "enemies": [
+        "thornboar",
+        "reefjaw"
+       ]
+      },
+      {
+       "enemies": [
+        "gloommoth",
+        "thornboar",
+        "cinderbat"
+       ]
+      }
+     ],
+     "stamina": 10,
+     "currency": 35,
+     "bg": "festival",
+     "intro": ""
+    },
+    {
+     "id": "m05",
+     "name": "The Stolen Plume",
+     "kind": "Story",
+     "desc": "A story mission.",
+     "scene": "ev_dawn_story1",
+     "stamina": 0,
+     "currency": 0
+    },
+    {
+     "id": "m06",
+     "name": "Shrine Roof",
+     "kind": "Battle",
+     "desc": "Chase the shadow across the shrine rooftops.",
+     "level": 13,
+     "waves": [
+      {
+       "enemies": [
+        "gloommoth",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "thornboar",
+        "gloommoth",
+        "reefjaw"
+       ]
+      }
+     ],
+     "stamina": 12,
+     "currency": 40,
+     "bg": "festival",
+     "intro": ""
+    },
+    {
+     "id": "m07",
+     "name": "Canopy Road",
+     "kind": "Battle",
+     "desc": "The road up the canopy is crawling with moths.",
+     "level": 15,
+     "waves": [
+      {
+       "enemies": [
+        "gloommoth",
+        "reefjaw",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "sungolem",
+        "gloommoth"
+       ]
+      }
+     ],
+     "stamina": 12,
+     "currency": 40,
+     "bg": "festival",
+     "intro": ""
+    },
+    {
+     "id": "m08",
+     "name": "Vine Bridge",
+     "kind": "Battle",
+     "desc": "A golem blocks the vine bridge.",
+     "level": 17,
+     "waves": [
+      {
+       "enemies": [
+        "sungolem",
+        "thornboar"
+       ]
+      },
+      {
+       "enemies": [
+        "sungolem",
+        "gloommoth",
+        "sungolem"
+       ]
+      }
+     ],
+     "stamina": 12,
+     "currency": 45,
+     "bg": "festival",
+     "intro": ""
+    },
+    {
+     "id": "m09",
+     "name": "Hollow Tree",
+     "kind": "Battle",
+     "desc": "Direwolves have made a den in the hollow tree.",
+     "level": 19,
+     "waves": [
+      {
+       "enemies": [
+        "direwolf",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "direwolf",
+        "sungolem",
+        "direwolf"
+       ]
+      }
+     ],
+     "stamina": 12,
+     "currency": 45,
+     "bg": "festival",
+     "intro": ""
+    },
+    {
+     "id": "m10",
+     "name": "Tezca's Doubt",
+     "kind": "Story",
+     "desc": "A story mission.",
+     "scene": "ev_dawn_story2",
+     "stamina": 0,
+     "currency": 0
+    },
+    {
+     "id": "m11",
+     "name": "Jade Steps",
+     "kind": "Battle",
+     "desc": "The first temple steps. The guardians are awake.",
+     "level": 21,
+     "waves": [
+      {
+       "enemies": [
+        "sungolem",
+        "direwolf"
+       ]
+      },
+      {
+       "enemies": [
+        "direwolf",
+        "sungolem",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "sungolem",
+        "sungolem"
+       ]
+      }
+     ],
+     "stamina": 15,
+     "currency": 50,
+     "bg": "festival",
+     "intro": ""
+    },
+    {
+     "id": "m12",
+     "name": "Feather Rain",
+     "kind": "Battle",
+     "desc": "Storm clouds gather over the temple.",
+     "level": 23,
+     "waves": [
+      {
+       "enemies": [
+        "stormdrake",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "direwolf",
+        "stormdrake"
+       ]
+      }
+     ],
+     "stamina": 15,
+     "currency": 50,
+     "bg": "festival",
+     "intro": ""
+    },
+    {
+     "id": "m13",
+     "name": "Thread Wind",
+     "kind": "Battle",
+     "desc": "Loose threads whip through the air.",
+     "level": 25,
+     "waves": [
+      {
+       "enemies": [
+        "stormdrake",
+        "direwolf"
+       ]
+      },
+      {
+       "enemies": [
+        "sungolem",
+        "stormdrake",
+        "direwolf"
+       ]
+      }
+     ],
+     "stamina": 15,
+     "currency": 55,
+     "bg": "festival",
+     "intro": ""
+    },
+    {
+     "id": "m14",
+     "name": "Gate of Three",
+     "kind": "Battle",
+     "desc": "The last fight before the Trials.",
+     "level": 27,
+     "waves": [
+      {
+       "enemies": [
+        "direwolf",
+        "stormdrake",
+        "direwolf"
+       ]
+      },
+      {
+       "enemies": [
+        "stormdrake",
+        "sungolem",
+        "stormdrake"
+       ]
+      }
+     ],
+     "stamina": 15,
+     "currency": 55,
+     "bg": "festival",
+     "intro": ""
+    },
+    {
+     "id": "m15",
+     "name": "Herald of Dawn",
+     "kind": "Story",
+     "desc": "A story mission.",
+     "scene": "ev_dawn_story3",
+     "stamina": 0,
+     "currency": 0
+    },
+    {
+     "id": "t1",
+     "name": "Trial of Stone",
+     "kind": "Trial",
+     "desc": "Strength. The Jadeheart Golem hardens its shell every few turns; burst it down.",
+     "level": 30,
+     "waves": [
+      {
+       "enemies": [
+        "sungolem",
+        "gloommoth"
+       ]
+      },
+      {
+       "enemies": [
+        "gloommoth",
+        "ev_golem",
+        "direwolf"
+       ]
+      }
+     ],
+     "stamina": 20,
+     "currency": 100,
+     "tickets": 3,
+     "bg": "festival"
+    },
+    {
+     "id": "t2",
+     "name": "Trial of Wings",
+     "kind": "Trial",
+     "desc": "Speed. Quetzal strikes twice; keep shields and heals ready.",
+     "level": 34,
+     "waves": [
+      {
+       "enemies": [
+        "direwolf",
+        "stormdrake"
+       ]
+      },
+      {
+       "enemies": [
+        "stormdrake",
+        "ev_quetzal",
+        "direwolf"
+       ]
+      }
+     ],
+     "stamina": 25,
+     "currency": 120,
+     "tickets": 3,
+     "bg": "festival"
+    },
+    {
+     "id": "t3",
+     "name": "Trial of the Sun",
+     "kind": "Trial",
+     "desc": "Heart. Shadow Tezca grows stronger when hurt. Defend, then strike together.",
+     "level": 40,
+     "waves": [
+      {
+       "enemies": [
+        "stormdrake",
+        "direwolf",
+        "stormdrake"
+       ]
+      },
+      {
+       "enemies": [
+        "direwolf",
+        "ev_shadowtezca",
+        "stormdrake"
+       ]
+      }
+     ],
+     "stamina": 30,
+     "currency": 150,
+     "tickets": 4,
+     "bg": "dawn",
+     "outro": "ev_dawn_finale"
+    }
+   ],
+   "store": [
+    {
+     "id": "es_ticket",
+     "name": "Summon Ticket",
+     "desc": "One summon on any banner. Try for Tezca!",
+     "kind": "SummonTicket",
+     "price": 300,
+     "amount": 1,
+     "lifetimeLimit": 10,
+     "icon": "ticket",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0
+    },
+    {
+     "id": "es_talon",
+     "name": "Festival Talon",
+     "desc": "4-star weapon made for the festival. Event exclusive.",
+     "kind": "Gear",
+     "price": 500,
+     "amount": 1,
+     "lifetimeLimit": 1,
+     "icon": "claw",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0,
+     "slot": "Weapon",
+     "rarity": 4,
+     "stat": "ATK",
+     "value": 34
+    },
+    {
+     "id": "es_plume",
+     "name": "Sunrise Plume Charm",
+     "desc": "5-star relic. A feather from the Herald's Plume.",
+     "kind": "Gear",
+     "price": 900,
+     "amount": 1,
+     "lifetimeLimit": 1,
+     "icon": "charm",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0,
+     "slot": "Relic",
+     "rarity": 5,
+     "stat": "SPD",
+     "value": 9
+    },
+    {
+     "id": "es_shard",
+     "name": "Awakening Shard",
+     "desc": "Awaken any hero by one level.",
+     "kind": "AwakeningShard",
+     "price": 600,
+     "amount": 1,
+     "lifetimeLimit": 2,
+     "icon": "shard",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0
+    },
+    {
+     "id": "es_drink",
+     "name": "Stamina Drink",
+     "desc": "Restores 60 stamina.",
+     "kind": "StaminaDrink",
+     "price": 100,
+     "amount": 1,
+     "lifetimeLimit": 6,
+     "icon": "stamina",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0
+    },
+    {
+     "id": "es_gems",
+     "name": "Aether Gems",
+     "desc": "100 gems.",
+     "kind": "Gems",
+     "price": 150,
+     "amount": 100,
+     "lifetimeLimit": 10,
+     "icon": "gems_small",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0
+    },
+    {
+     "id": "es_tonic",
+     "name": "Wild Tonic ×2",
+     "desc": "Two tonics of hero EXP.",
+     "kind": "XpTonic",
+     "price": 80,
+     "amount": 2,
+     "lifetimeLimit": 15,
+     "icon": "tonic",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0
+    },
+    {
+     "id": "es_treat",
+     "name": "Honey Treat",
+     "desc": "Tezca's favourite. +60 bond.",
+     "kind": "BondTreat",
+     "price": 60,
+     "amount": 1,
+     "lifetimeLimit": 15,
+     "icon": "treat",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0
+    },
+    {
+     "id": "es_gold",
+     "name": "Gold Sack",
+     "desc": "5,000 gold. No limit.",
+     "kind": "Gold",
+     "price": 40,
+     "amount": 5000,
+     "lifetimeLimit": 0,
+     "icon": "gold",
+     "section": "Deals",
+     "currency": "Gold",
+     "dailyLimit": 0
+    }
+   ],
+   "minigame": {
+    "name": "Feather Catch",
+    "seconds": 30,
+    "rewards": [
+     {
+      "score": 15,
+      "kind": "EventCurrency",
+      "amount": 200
+     },
+     {
+      "score": 30,
+      "kind": "Gems",
+      "amount": 300
+     },
+     {
+      "score": 45,
+      "kind": "SummonTicket",
+      "amount": 2
+     },
+     {
+      "score": 60,
+      "kind": "SummonTicket",
+      "amount": 3
+     }
+    ]
+   }
+  }
+ ],
+ "redeemCodes": [
+  {
+   "code": "AETHERWEAVE",
+   "kind": "Gems",
+   "amount": 300
+  },
+  {
+   "code": "DAWNFEATHER",
+   "kind": "SummonTicket",
+   "amount": 1
+  },
+  {
+   "code": "HONEYCAKE",
+   "kind": "BondTreat",
+   "amount": 3
+  }
+ ]
 }

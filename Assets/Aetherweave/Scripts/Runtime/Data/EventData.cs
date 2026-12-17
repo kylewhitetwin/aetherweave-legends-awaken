@@ -1,0 +1,88 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Aetherweave
+{
+    [Serializable]
+    public class EventMission
+    {
+        public string id = "m1";
+        public string displayName = "Mission";
+        public EventMissionKind kind = EventMissionKind.Battle;
+        [TextArea(1, 3)] public string description;
+        [Tooltip("Stamina spent to start. Story missions are always free.")]
+        public int staminaCost = 10;
+        [Tooltip("Battle and Trial missions: the waves, level and background. Its intro and outro scenes play too.")]
+        public StageData stage;
+        [Tooltip("Story missions: the scene to play.")]
+        public StoryScene scene;
+        [Tooltip("Event currency for every win (repeatable).")]
+        public int currencyReward = 30;
+        [Header("First clear only")]
+        public int firstClearTickets;
+        public int firstClearGems;
+    }
+
+    [Serializable]
+    public class MiniGameReward
+    {
+        public int score = 10;
+        public ShopItemKind kind = ShopItemKind.EventCurrency;
+        public int amount = 100;
+    }
+
+    /// <summary>A limited event: story missions that cost stamina, trials, an event store and a mini-game. Edit in Aetherweave > Labs > Event Lab.</summary>
+    [CreateAssetMenu(menuName = "Aetherweave/Event", fileName = "Event")]
+    public class EventData : ScriptableObject
+    {
+        public string id = "event";
+        public string displayName = "Event";
+        public string subtitle;
+        [TextArea(2, 4)] public string description;
+        public bool active = true;
+        [Tooltip("Shown as the end date, yyyy-MM-dd. Leave empty for no end.")]
+        public string endDate = "";
+        public CharacterData featuredHero;
+        public Sprite background;
+
+        [Header("Currency")]
+        public string currencyName = "Sunfeather";
+        public Sprite currencyIcon;
+
+        [Header("Missions")]
+        public List<EventMission> missions = new List<EventMission>();
+
+        [Header("Event store")]
+        [Tooltip("Price is in event currency. Lifetime Limit is the limit for the whole event.")]
+        public List<ShopItem> store = new List<ShopItem>();
+
+        [Header("Mini-game: Feather Catch")]
+        public string miniGameName = "Feather Catch";
+        [Range(10, 120)] public float miniGameSeconds = 30f;
+        [Tooltip("Items falling per second at the start and at the end of a round.")]
+        public Vector2 spawnRate = new Vector2(1.6f, 3.4f);
+        [Tooltip("Fall speed in pixels per second at the start and at the end.")]
+        public Vector2 fallSpeed = new Vector2(320f, 560f);
+        [Range(0, 1)] public float thornChance = 0.22f;
+        [Range(0, 1)] public float rainbowChance = 0.08f;
+        [Tooltip("One-time rewards for reaching each score.")]
+        public List<MiniGameReward> miniGameRewards = new List<MiniGameReward>();
+
+        public EventMission Mission(string mid)
+        {
+            foreach (var m in missions) if (m != null && m.id == mid) return m;
+            return null;
+        }
+
+        public int DaysLeft
+        {
+            get
+            {
+                DateTime end;
+                if (string.IsNullOrEmpty(endDate) || !DateTime.TryParse(endDate, out end)) return -1;
+                return Mathf.Max(0, (int)Math.Ceiling((end.Date.AddDays(1) - DateTime.Now).TotalDays));
+            }
+        }
+    }
+}

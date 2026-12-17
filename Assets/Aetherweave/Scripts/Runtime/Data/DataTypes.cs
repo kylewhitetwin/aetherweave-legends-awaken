@@ -16,7 +16,8 @@ namespace Aetherweave
     public enum MonsterTrait { None, Drain, Harden, Sunder, Weaken, TwinStrike, Enrage }
     public enum AuraShape { Bubble, Ring, Hexagon }
     public enum ShopSection { Deals, Armory, Summoning, Supplies, Exchange }
-    public enum ShopItemKind { Gems, Gold, SummonTicket, Gear, XpTonic, BondTreat, AwakeningShard }
+    public enum ShopItemKind { Gems, Gold, SummonTicket, Gear, XpTonic, BondTreat, AwakeningShard, Selector, StaminaDrink, EventCurrency }
+    public enum EventMissionKind { Battle, Story, Trial }
     public enum Currency { Gold, Gems }
 
     public static class ElementInfo

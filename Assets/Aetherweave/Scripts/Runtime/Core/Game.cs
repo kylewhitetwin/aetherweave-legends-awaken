@@ -35,7 +35,7 @@ namespace Aetherweave
 
         public static SaveData NewSave()
         {
-            var s = new SaveData { gems = DB.startingGems, gold = DB.startingGold };
+            var s = new SaveData { gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd") };
             foreach (var c in DB.startingHeroes)
             {
                 if (c == null) continue;

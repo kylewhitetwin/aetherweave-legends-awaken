@@ -1,0 +1,155 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Aetherweave
+{
+    /// <summary>Event rules: unlocking and starting missions, rewards, the event store and the mini-game.</summary>
+    public static class EventSys
+    {
+        public static EventSave Save(EventData e)
+        {
+            foreach (var s in Game.Save.events) if (s.id == e.id) return s;
+            var n = new EventSave { id = e.id };
+            Game.Save.events.Add(n);
+            return n;
+        }
+
+        public static int Currency(EventData e) { return e == null ? 0 : Save(e).currency; }
+
+        public static bool Cleared(EventData e, EventMission m) { return m != null && Save(e).cleared.Contains(m.id); }
+
+        public static bool Unlocked(EventData e, EventMission m)
+        {
+            int i = e.missions.IndexOf(m);
+            if (i <= 0) return true;
+            return Cleared(e, e.missions[i - 1]);
+        }
+
+        public static int ClearedCount(EventData e)
+        {
+            int n = 0;
+            foreach (var m in e.missions) if (m != null && Cleared(e, m)) n++;
+            return n;
+        }
+
+        public static int Cost(EventMission m) { return m.kind == EventMissionKind.Story ? 0 : m.staminaCost; }
+
+        /// <summary>Starts a mission. Story missions play at once; battles spend stamina first.</summary>
+        public static void Start(EventData e, EventMission m)
+        {
+            if (!Unlocked(e, m)) { GameRoot.I.Toast("Clear the previous mission first"); return; }
+            GameRoot.I.CloseAllModals();
+            if (m.kind == EventMissionKind.Story)
+            {
+                if (m.scene == null) { MarkCleared(e, m); return; }
+                GameRoot.I.Story.Play(m.scene, () => { MarkCleared(e, m); GameRoot.I.RefreshScreen(); }, -1, null, e.displayName);
+                return;
+            }
+            if (m.stage == null) { GameRoot.I.Toast("This mission has no battle set up (Event Lab)"); return; }
+            if (Game.Team().Count == 0) { GameRoot.I.Toast("Add heroes to your team first"); return; }
+            if (!Account.Spend(Cost(m))) { StaminaUI.ShowRefill("You need " + Cost(m) + " stamina for this mission."); return; }
+            var req = new BattleRequest { stage = m.stage, ev = e, mission = m };
+            string key = "ev:" + e.id + ":" + m.id;
+            if (m.stage.introScene != null && !Game.Save.seenIntros.Contains(key))
+            {
+                Game.Save.seenIntros.Add(key); Game.Commit();
+                GameRoot.I.Story.Play(m.stage.introScene, () => GameRoot.I.Navigate(ScreenId.Battle, req), -1, null, e.displayName);
+            }
+            else GameRoot.I.Navigate(ScreenId.Battle, req);
+        }
+
+        static void MarkCleared(EventData e, EventMission m)
+        {
+            var s = Save(e);
+            if (!s.cleared.Contains(m.id)) s.cleared.Add(m.id);
+            Game.Commit();
+        }
+
+        /// <summary>Grants mission rewards after a win and returns lines describing them.</summary>
+        public static List<string> Win(EventData e, EventMission m)
+        {
+            var lines = new List<string>();
+            var s = Save(e);
+            if (m.currencyReward > 0) { s.currency += m.currencyReward; lines.Add(e.currencyName + "s  <b>+" + m.currencyReward + "</b>"); }
+            if (!s.cleared.Contains(m.id)) s.cleared.Add(m.id);
+            if (!s.firstClaimed.Contains(m.id))
+            {
+                s.firstClaimed.Add(m.id);
+                if (m.firstClearTickets > 0) { Game.Save.tickets += m.firstClearTickets; lines.Add("Summon Tickets  <b>+" + m.firstClearTickets + "</b>  <color=#ffc54a>(first clear)</color>"); }
+                if (m.firstClearGems > 0) { Game.Save.gems += m.firstClearGems; lines.Add("Aether Gems  <b>+" + m.firstClearGems + "</b>  <color=#ffc54a>(first clear)</color>"); }
+            }
+            Game.Commit();
+            return lines;
+        }
+
+        public static EventMission Next(EventData e, EventMission m)
+        {
+            int i = e.missions.IndexOf(m);
+            return i >= 0 && i + 1 < e.missions.Count ? e.missions[i + 1] : null;
+        }
+
+        // ---------- store ----------
+
+        public static int Bought(EventData e, ShopItem i)
+        {
+            foreach (var p in Save(e).bought) if (p.id == i.id) return p.count;
+            return 0;
+        }
+
+        public static int Left(EventData e, ShopItem i)
+        {
+            if (i.lifetimeLimit <= 0) return -1;
+            return Mathf.Max(0, i.lifetimeLimit - Bought(e, i));
+        }
+
+        public static string Buy(EventData e, ShopItem i)
+        {
+            var s = Save(e);
+            if (Left(e, i) == 0 || s.currency < i.price) return null;
+            s.currency -= i.price;
+            PurchaseCount pc = null;
+            foreach (var p in s.bought) if (p.id == i.id) pc = p;
+            if (pc == null) { pc = new PurchaseCount { id = i.id }; s.bought.Add(pc); }
+            pc.count++;
+            string got = Shop.Grant(i, e);
+            Game.Commit();
+            return got;
+        }
+
+        // ---------- mini-game ----------
+
+        /// <summary>Records a score and claims any new milestone rewards. Returns the reward lines.</summary>
+        public static List<string> SubmitScore(EventData e, int score)
+        {
+            var s = Save(e);
+            if (score > s.bestScore) s.bestScore = score;
+            var lines = new List<string>();
+            foreach (var r in e.miniGameRewards)
+            {
+                if (r == null || score < r.score || s.miniClaimed.Contains(r.score)) continue;
+                s.miniClaimed.Add(r.score);
+                lines.Add(Shop.Grant(new ShopItem { kind = r.kind, amount = r.amount, displayName = r.kind.ToString() }, e));
+            }
+            Game.Commit();
+            return lines;
+        }
+
+        public static string RewardText(EventData e, ShopItemKind kind, int amount)
+        {
+            switch (kind)
+            {
+                case ShopItemKind.EventCurrency: return amount + " " + e.currencyName + "s";
+                case ShopItemKind.Gems: return amount + " Aether Gems";
+                case ShopItemKind.Gold: return amount.ToString("N0") + " gold";
+                case ShopItemKind.SummonTicket: return amount + " Summon Ticket" + (amount > 1 ? "s" : "");
+                case ShopItemKind.XpTonic: return amount + " Wild Tonic" + (amount > 1 ? "s" : "");
+                case ShopItemKind.BondTreat: return amount + " Honey Treat" + (amount > 1 ? "s" : "");
+                case ShopItemKind.AwakeningShard: return amount + " Awakening Shard" + (amount > 1 ? "s" : "");
+                case ShopItemKind.StaminaDrink: return amount + " Stamina Drink" + (amount > 1 ? "s" : "");
+                case ShopItemKind.Selector: return amount + " 5-Star Selector";
+            }
+            return amount + " " + kind;
+        }
+    }
+}

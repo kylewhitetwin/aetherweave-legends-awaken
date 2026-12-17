@@ -1,0 +1,177 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Aetherweave
+{
+    /// <summary>Account level, stamina, titles and redeem codes.</summary>
+    public static class Account
+    {
+        static GameDatabase DB { get { return Game.DB; } }
+        static SaveData S { get { return Game.Save; } }
+        static long Now { get { return DateTime.Now.Ticks; } }
+
+        // ---------- level ----------
+
+        public static void Progress(out int level, out int into, out int need)
+        {
+            level = 1; into = Mathf.Max(0, S.accountXp); need = Mathf.Max(1, DB.accountXpBase);
+            while (into >= need && level < DB.maxAccountLevel) { into -= need; level++; need += DB.accountXpStep; }
+        }
+
+        public static int Level { get { int l, a, b; Progress(out l, out a, out b); return l; } }
+
+        /// <summary>Adds account EXP. Each level gained also adds a full bar of stamina.</summary>
+        public static int AddXp(int n)
+        {
+            if (n <= 0) return 0;
+            int before = Level;
+            S.accountXp += n;
+            int gained = Level - before;
+            if (gained > 0) { Tick(); S.stamina += MaxStamina; }
+            return gained;
+        }
+
+        // ---------- stamina ----------
+
+        public static int MaxStamina { get { return DB.staminaBase + (Level - 1) * DB.staminaPerLevel; } }
+
+        static long RegenTicks { get { return (long)(Mathf.Max(0.05f, DB.staminaRegenMinutes) * TimeSpan.TicksPerMinute); } }
+
+        /// <summary>Applies regeneration since the last check. Stamina above the maximum (from drinks or level-ups) is kept but does not regenerate.</summary>
+        public static void Tick()
+        {
+            if (S == null || DB == null) return;
+            long now = Now;
+            if (S.stamina < 0 || S.staminaStamp <= 0 || S.staminaStamp > now) { if (S.stamina < 0) S.stamina = MaxStamina; S.staminaStamp = now; return; }
+            if (S.stamina >= MaxStamina) { S.staminaStamp = now; return; }
+            long gained = (now - S.staminaStamp) / RegenTicks;
+            if (gained <= 0) return;
+            S.stamina = (int)Math.Min(MaxStamina, S.stamina + gained);
+            S.staminaStamp = S.stamina >= MaxStamina ? now : S.staminaStamp + gained * RegenTicks;
+        }
+
+        public static int Stamina { get { Tick(); return S.stamina; } }
+
+        /// <summary>Seconds until the next point, or 0 when full.</summary>
+        public static int SecondsToNext
+        {
+            get
+            {
+                Tick();
+                if (S.stamina >= MaxStamina) return 0;
+                long left = RegenTicks - (Now - S.staminaStamp);
+                return Mathf.Max(0, (int)(left / TimeSpan.TicksPerSecond));
+            }
+        }
+
+        public static string NextText
+        {
+            get
+            {
+                int s = SecondsToNext;
+                if (s <= 0) return "Full";
+                int full = s + (int)((MaxStamina - S.stamina - 1) * (RegenTicks / TimeSpan.TicksPerSecond));
+                return "+1 in " + (s / 60) + ":" + (s % 60).ToString("00") + "  ·  full in " + (full / 3600 > 0 ? (full / 3600) + "h " : "") + ((full / 60) % 60) + "m";
+            }
+        }
+
+        public static bool Spend(int n)
+        {
+            if (n <= 0) return true;
+            Tick();
+            if (S.stamina < n) return false;
+            if (S.stamina >= MaxStamina) S.staminaStamp = Now; // regen starts counting now
+            S.stamina -= n;
+            S.staminaSpent += n;
+            AddXp(n);
+            Game.Commit();
+            return true;
+        }
+
+        public static void Add(int n) { Tick(); S.stamina += n; }
+
+        public static int RefillsLeft
+        {
+            get { return S.refillDate != Game.Today ? DB.staminaRefillsPerDay : Mathf.Max(0, DB.staminaRefillsPerDay - S.refillCount); }
+        }
+
+        public static bool RefillWithGems()
+        {
+            if (RefillsLeft <= 0 || S.gems < DB.staminaRefillGems) return false;
+            if (S.refillDate != Game.Today) { S.refillDate = Game.Today; S.refillCount = 0; }
+            S.refillCount++;
+            S.gems -= DB.staminaRefillGems;
+            Add(MaxStamina);
+            Game.Commit();
+            return true;
+        }
+
+        public static bool UseDrink()
+        {
+            if (S.staminaDrinks <= 0) return false;
+            S.staminaDrinks--;
+            Add(DB.shop != null ? DB.shop.staminaDrink : 60);
+            Game.Commit();
+            return true;
+        }
+
+        // ---------- profile ----------
+
+        public static string PlayerId
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(S.created)) { S.created = DateTime.Now.ToString("yyyy-MM-dd"); Game.Commit(); }
+                uint h = 2166136261;
+                foreach (char ch in S.created + SystemInfo.deviceUniqueIdentifier) { h ^= ch; h *= 16777619; }
+                return (h % 900000000 + 100000000).ToString();
+            }
+        }
+
+        public class TitleInfo { public string name, how; public bool unlocked; }
+
+        public static List<TitleInfo> Titles()
+        {
+            int owned = 0, fives = 0, maxBond = 0;
+            foreach (var h in S.heroes)
+            {
+                var c = DB.Character(h.id);
+                if (c == null) continue;
+                owned++;
+                if (c.rarity == 5) fives++;
+                if (h.bond >= 5) maxBond++;
+            }
+            var ev = DB.ActiveEvent;
+            bool herald = false;
+            if (ev != null && ev.missions.Count > 0) herald = EventSys.Cleared(ev, ev.missions[ev.missions.Count - 1]);
+            return new List<TitleInfo>
+            {
+                new TitleInfo { name = "Last Weaver", how = "Where every story starts.", unlocked = true },
+                new TitleInfo { name = "Threadbreaker", how = "Clear the whole campaign.", unlocked = DB.stages.Count > 0 && S.cleared.Contains(DB.stages[DB.stages.Count - 1].id) },
+                new TitleInfo { name = "Dawn Herald", how = "Clear the final trial of the Dawnfeather Festival.", unlocked = herald },
+                new TitleInfo { name = "Pack Leader", how = "Own 15 heroes.", unlocked = owned >= 15 },
+                new TitleInfo { name = "Starcaller", how = "Own three 5-star heroes.", unlocked = fives >= 3 },
+                new TitleInfo { name = "Kindred Soul", how = "Reach max bond with a hero.", unlocked = maxBond >= 1 },
+                new TitleInfo { name = "Veteran", how = "Win 100 battles.", unlocked = S.battlesWon >= 100 },
+            };
+        }
+
+        /// <summary>Redeems a code. Returns a message for the player.</summary>
+        public static string Redeem(string code)
+        {
+            code = (code ?? "").Trim().ToUpperInvariant();
+            if (code.Length == 0) return "Type a code first.";
+            foreach (var rc in DB.redeemCodes)
+            {
+                if (rc == null || rc.code.ToUpperInvariant() != code) continue;
+                if (S.redeemed.Contains(code)) return "You already redeemed this code.";
+                S.redeemed.Add(code);
+                string got = Shop.Grant(new ShopItem { kind = rc.kind, amount = rc.amount, displayName = rc.kind.ToString() }, DB.ActiveEvent);
+                Game.Commit();
+                return "Code redeemed: " + got;
+            }
+            return "That code doesn't exist.";
+        }
+    }
+}

@@ -20,7 +20,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 2;
+        public const int ContentVersion = 3;
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -35,8 +35,8 @@ namespace Aetherweave.EditorTools
                 {
                     SessionState.SetBool("aw.updateAsked", true);
                     if (EditorUtility.DisplayDialog("Aetherweave content update",
-                        "This version adds 8 monsters, heroes as campaign bosses, new stage cutscenes, the Defend shield effect, the Shop and the Interact room.\n\n" +
-                        "Update now? Monsters, stages, stage cutscenes and the shop are rebuilt. Your heroes, hero stories, banners and battle rules are kept.",
+                        "This version adds the Dawnfeather Festival event (missions, trials, event store and mini-game), stamina, the 5-Star Selector and the Account screen" + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ".\n\n" +
+                        "Update now? Monsters, stages, stage and event cutscenes, the shop and events are rebuilt. Your heroes, hero stories, banners and battle rules are kept.",
                         "Update now", "Later"))
                         Update(true);
                 }
@@ -54,14 +54,19 @@ namespace Aetherweave.EditorTools
         [Serializable] public class JLine { public string kind, speaker, text, name; public List<JChoice> choices = new List<JChoice>(); }
         [Serializable] public class JStory { public string id, owner, title, background; public int episode; public List<JLine> lines = new List<JLine>(); }
         [Serializable] public class JChar { public string id, name, title, element, role, weapon, personality, quote, skillName, skillType, ultName, ultType; public int rarity; public bool limited; public float voicePitch; public List<string> tapLines = new List<string>(); }
-        [Serializable] public class JEnemy { public string id, name, element, hero, trait, desc; public float hpMul, atkMul, defMul = 1, traitChance, traitPower; public int speed, tier = 1; public bool boss; }
+        [Serializable] public class JEnemy { public string id, name, element, hero, trait, desc, art; public float[] tint; public float hpMul, atkMul, defMul = 1, traitChance, traitPower; public int speed, tier = 1; public bool boss; }
         [Serializable] public class JWave { public List<string> enemies = new List<string>(); }
         [Serializable] public class JStage { public string id, name, intro, outro; public int chapter, level; public bool boss; public List<JWave> waves = new List<JWave>(); }
-        [Serializable] public class JShopItem { public string id, name, desc, kind, section, currency, icon, slot, stat; public int price, amount = 1, dailyLimit, rarity = 3, value; }
+        [Serializable] public class JShopItem { public string id, name, desc, kind, section, currency, icon, slot, stat; public int price, amount = 1, dailyLimit, lifetimeLimit, rarity = 3, value; }
+        [Serializable] public class JMission { public string id, name, kind, desc, scene, bg, intro, outro; public int level, stamina, currency, tickets, gems; public List<JWave> waves = new List<JWave>(); }
+        [Serializable] public class JReward { public int score, amount; public string kind; }
+        [Serializable] public class JMini { public string name; public float seconds = 30; public List<JReward> rewards = new List<JReward>(); }
+        [Serializable] public class JEvent { public string id, name, subtitle, desc, endDate, hero, background, currencyName, currencyIcon; public List<JMission> missions = new List<JMission>(); public List<JShopItem> store = new List<JShopItem>(); public JMini minigame; }
+        [Serializable] public class JCode { public string code, kind; public int amount; }
         [Serializable] public class JShop { public int armorySlots = 6, refreshGems = 50, tonicXp = 400, treatBond = 60; public List<JShopItem> items = new List<JShopItem>(); public List<JShopItem> gear = new List<JShopItem>(); }
         [Serializable] public class JGreet { public string personality, morning, afternoon, evening, night; }
         [Serializable] public class JBanner { public string id, name, subtitle, image, featured5; public List<string> featured4 = new List<string>(); public bool limited; }
-        [Serializable] public class JContent { public List<JChar> characters; public List<JEnemy> enemies; public List<JStage> stages; public List<string> chapters; public List<JGreet> greetings; public List<JStory> stories; public List<JBanner> banners; public JShop shop; }
+        [Serializable] public class JContent { public List<JChar> characters; public List<JEnemy> enemies; public List<JStage> stages; public List<string> chapters; public List<JGreet> greetings; public List<JStory> stories; public List<JBanner> banners; public JShop shop; public List<JEvent> events; public List<JCode> redeemCodes; }
 
         [MenuItem("Aetherweave/Setup/Generate Default Content", false, 100)]
         public static void GenerateMenu()
@@ -124,7 +129,7 @@ namespace Aetherweave.EditorTools
             string json = File.ReadAllText(Root + "/Content/default_content.json");
             var c = JsonUtility.FromJson<JContent>(json);
             // Created one at a time (not inside StartAssetEditing), so each new folder is visible to the next check.
-            foreach (var f in new[] { Data + "/Characters", Data + "/Enemies", Data + "/Stages", Data + "/Stories/Episodes", Data + "/Stories/Stages", Data + "/Effects", Root + "/Resources", Root + "/Scenes" }) Folder(f);
+            foreach (var f in new[] { Data + "/Characters", Data + "/Enemies", Data + "/Stages", Data + "/Stories/Episodes", Data + "/Stories/Stages", Data + "/Stories/Events", Data + "/Effects", Data + "/Events", Data + "/Events/Stages", Root + "/Resources", Root + "/Scenes" }) Folder(f);
             AssetDatabase.Refresh();
 
             var db = Asset<GameDatabase>(DbPath);
@@ -136,7 +141,7 @@ namespace Aetherweave.EditorTools
 
             // backgrounds, icons, key art, audio
             db.backgrounds.Clear();
-            foreach (var k in new[] { "ruins", "sky", "dawn", "dusk", "night", "camp", "home" })
+            foreach (var k in new[] { "ruins", "sky", "dawn", "dusk", "night", "camp", "home", "festival" })
                 db.backgrounds.Add(new NamedSprite { key = k, sprite = LoadSprite(Root + "/Art/Backgrounds/bg_" + k + ".png") });
             db.interactBackground = LoadSprite(Root + "/Art/Backgrounds/bg_home.png");
             var elements = (Element[])Enum.GetValues(typeof(Element));
@@ -235,11 +240,13 @@ namespace Aetherweave.EditorTools
                 }
                 else
                 {
-                    e.portrait = LoadSprite(Root + "/Art/Enemies/" + je.id + ".png");
+                    e.portrait = LoadSprite(Root + "/Art/Enemies/" + (string.IsNullOrEmpty(je.art) ? je.id : je.art) + ".png");
                     e.tint = Color.white;
                     e.bossSkillName = "Crushing Blow";
                     e.effect = skillFx[e.element];
                 }
+                if (je.tint != null && je.tint.Length >= 3) e.tint = new Color(je.tint[0], je.tint[1], je.tint[2], 1f);
+                if (!string.IsNullOrEmpty(je.art) && e.bossHero == null) e.effect = ultFx[e.element];
                 EditorUtility.SetDirty(e);
                 db.enemies.Add(e);
             }
@@ -252,12 +259,12 @@ namespace Aetherweave.EditorTools
 
             // stories: everything on a full build; stage cutscenes only on an update
             if (full) db.stories.Clear();
-            else db.stories.RemoveAll(st => st == null || (st.owner == null && st.id != null && st.id.StartsWith("stage_")));
+            else db.stories.RemoveAll(st => st == null || (st.owner == null && st.id != null && (st.id.StartsWith("stage_") || st.id.StartsWith("ev_"))));
             foreach (var js in c.stories)
             {
                 bool episode = js.episode >= 0;
                 if (episode && !full) continue;
-                var s = Asset<StoryScene>(Data + "/Stories/" + (episode ? "Episodes/" : "Stages/") + js.id + ".asset");
+                var s = Asset<StoryScene>(Data + "/Stories/" + (episode ? "Episodes/" : js.id.StartsWith("ev_") ? "Events/" : "Stages/") + js.id + ".asset");
                 s.id = js.id; s.title = js.title; s.music = MusicTrack.Story;
                 s.background = db.Background(js.background);
                 s.owner = episode ? db.Character(js.owner) : null;
@@ -329,6 +336,12 @@ namespace Aetherweave.EditorTools
             }
 
             BuildShop(shop, c.shop, db);
+            BuildEvents(c, db);
+            if (c.redeemCodes != null)
+            {
+                db.redeemCodes = new List<RedeemCode>();
+                foreach (var rc in c.redeemCodes) db.redeemCodes.Add(new RedeemCode { code = rc.code, kind = Parse(rc.kind, ShopItemKind.Gems), amount = rc.amount });
+            }
 
             db.contentVersion = ContentVersion;
             EditorUtility.SetDirty(db); EditorUtility.SetDirty(battle); EditorUtility.SetDirty(gacha); EditorUtility.SetDirty(shop);
@@ -336,6 +349,77 @@ namespace Aetherweave.EditorTools
             CreateScene();
             Debug.Log("[Aetherweave] " + (full ? "Default content generated: " : "Content updated: ") + db.characters.Count + " heroes, " + db.enemies.Count + " monsters and bosses, " + db.stages.Count + " stages, " + db.stories.Count + " story scenes, " + shop.items.Count + " shop items and " + shop.armory.Count + " armory pieces.");
             if (interactive) EditorUtility.DisplayDialog("Aetherweave", full ? "Default content generated. Open the Main scene and press Play." : "Content updated. Press Play to try the new monsters, bosses, Shop and Interact room.", "OK");
+        }
+
+        static ShopItem StoreItem(JShopItem j)
+        {
+            var kind = Parse(j.kind, ShopItemKind.Gems);
+            return new ShopItem
+            {
+                id = j.id, displayName = j.name, description = j.desc, kind = kind, section = ShopSection.Deals, currency = Currency.Gold,
+                price = j.price, amount = Mathf.Max(1, j.amount), lifetimeLimit = j.lifetimeLimit, enabled = true,
+                icon = LoadSprite(Root + "/Art/Items/item_" + j.icon + ".png"),
+                slot = Parse(j.slot, GearSlot.Weapon), rarity = Mathf.Clamp(j.rarity, 3, 5), stat = Parse(j.stat, StatKind.ATK), statValue = j.value
+            };
+        }
+
+        static void BuildEvents(JContent c, GameDatabase db)
+        {
+            if (c.events == null) return;
+            foreach (var je in c.events)
+            {
+                var ev = Asset<EventData>(Data + "/Events/" + je.id + ".asset");
+                ev.id = je.id; ev.displayName = je.name; ev.subtitle = je.subtitle; ev.description = je.desc; ev.endDate = je.endDate; ev.active = true;
+                ev.featuredHero = db.Character(je.hero);
+                ev.background = db.Background(je.background);
+                ev.currencyName = je.currencyName;
+                ev.currencyIcon = LoadSprite(Root + "/Art/Items/item_" + je.currencyIcon + ".png");
+                ev.missions = new List<EventMission>();
+                foreach (var jm in je.missions)
+                {
+                    var m = new EventMission
+                    {
+                        id = jm.id, displayName = jm.name, kind = Parse(jm.kind, EventMissionKind.Battle), description = jm.desc,
+                        staminaCost = jm.stamina, currencyReward = jm.currency, firstClearTickets = jm.tickets, firstClearGems = jm.gems
+                    };
+                    if (!string.IsNullOrEmpty(jm.scene)) m.scene = FindStory(db, jm.scene);
+                    if (m.kind != EventMissionKind.Story)
+                    {
+                        var st = Asset<StageData>(Data + "/Events/Stages/" + je.id + "_" + jm.id + ".asset");
+                        st.id = je.id + "-" + jm.id; st.displayName = jm.name; st.chapter = 9; st.level = jm.level; st.isBoss = m.kind == EventMissionKind.Trial;
+                        st.background = db.Background(string.IsNullOrEmpty(jm.bg) ? je.background : jm.bg);
+                        st.waves = new List<EnemyWave>();
+                        foreach (var w in jm.waves)
+                        {
+                            var wave = new EnemyWave();
+                            foreach (var id in w.enemies) { var en = db.Enemy(id); if (en != null) wave.enemies.Add(en); }
+                            st.waves.Add(wave);
+                        }
+                        st.introScene = string.IsNullOrEmpty(jm.intro) ? null : FindStory(db, jm.intro);
+                        st.outroScene = string.IsNullOrEmpty(jm.outro) ? null : FindStory(db, jm.outro);
+                        EditorUtility.SetDirty(st);
+                        m.stage = st;
+                    }
+                    ev.missions.Add(m);
+                }
+                ev.store = new List<ShopItem>();
+                foreach (var js in je.store) ev.store.Add(StoreItem(js));
+                if (je.minigame != null)
+                {
+                    ev.miniGameName = je.minigame.name; ev.miniGameSeconds = je.minigame.seconds;
+                    ev.miniGameRewards = new List<MiniGameReward>();
+                    foreach (var r in je.minigame.rewards) ev.miniGameRewards.Add(new MiniGameReward { score = r.score, kind = Parse(r.kind, ShopItemKind.EventCurrency), amount = r.amount });
+                }
+                EditorUtility.SetDirty(ev);
+                db.events.RemoveAll(x => x == null || x.id == ev.id);
+                db.events.Insert(0, ev);
+            }
+        }
+
+        static StoryScene FindStory(GameDatabase db, string id)
+        {
+            foreach (var s in db.stories) if (s != null && s.id == id) return s;
+            return null;
         }
 
         static void BuildShop(ShopConfig shop, JShop js, GameDatabase db)
@@ -352,10 +436,12 @@ namespace Aetherweave.EditorTools
                 "Gold for gems, gems for gold. The house always wins. I am the house.",
             };
             shop.armorySlots = js.armorySlots; shop.refreshGems = js.refreshGems; shop.tonicXp = js.tonicXp; shop.treatBond = js.treatBond;
+            shop.staminaDrink = 60;
             shop.items = new List<ShopItem>();
             foreach (var j in js.items)
                 shop.items.Add(new ShopItem
                 {
+                    lifetimeLimit = j.lifetimeLimit,
                     id = j.id, displayName = j.name, description = j.desc, kind = Parse(j.kind, ShopItemKind.Gems), section = Parse(j.section, ShopSection.Supplies),
                     currency = Parse(j.currency, Currency.Gold), price = j.price, amount = Mathf.Max(1, j.amount), dailyLimit = j.dailyLimit,
                     icon = LoadSprite(Root + "/Art/Items/item_" + j.icon + ".png"), enabled = true

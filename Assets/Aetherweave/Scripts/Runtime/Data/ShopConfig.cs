@@ -19,6 +19,8 @@ namespace Aetherweave
         public int amount = 1;
         [Tooltip("Purchases allowed per day. 0 means no limit.")]
         public int dailyLimit;
+        [Tooltip("Purchases allowed ever (per account, or per event in an event store). 0 means no limit.")]
+        public int lifetimeLimit;
         public Sprite icon;
         public bool enabled = true;
 
@@ -56,6 +58,8 @@ namespace Aetherweave
         public int tonicXp = 400;
         [Tooltip("Bond points given by one Honey Treat (100 points = one bond level).")]
         public int treatBond = 60;
+        [Tooltip("Stamina restored by one Stamina Drink.")]
+        public int staminaDrink = 60;
 
         public ShopItem Find(string id)
         {

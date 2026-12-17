@@ -112,6 +112,14 @@ namespace Aetherweave.EditorTools
             EnterPlay();
         }
 
+        public static void PlayMission(EventData e, EventMission m)
+        {
+            if (e == null || m == null) return;
+            PlayerPrefs.SetString(GameRoot.PreviewMissionKey, e.id + "|" + m.id);
+            PlayerPrefs.Save();
+            EnterPlay();
+        }
+
         static void EnterPlay()
         {
             AssetDatabase.SaveAssets();

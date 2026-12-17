@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop }
+    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account }
 
     /// <summary>Base for every screen. Screens build their UI from code into <see cref="root"/>.</summary>
     public abstract class GameScreen
@@ -31,6 +31,7 @@ namespace Aetherweave
         public static GameRoot I { get; private set; }
         public const string PreviewStoryKey = "aw.preview.story";
         public const string PreviewStageKey = "aw.preview.stage";
+        public const string PreviewMissionKey = "aw.preview.mission";
 
         RectTransform canvasRoot, screenLayer, topBar, overlayLayer, modalLayer, toastLayer;
         GameScreen current;
@@ -39,7 +40,9 @@ namespace Aetherweave
         readonly Stack<GameObject> modals = new Stack<GameObject>();
         Text gemsText, goldText;
         readonly Dictionary<ScreenId, Button> navButtons = new Dictionary<ScreenId, Button>();
-        Image heroesDot, interactDot;
+        Image heroesDot, interactDot, avatar;
+        Text staminaText, playerText;
+        float staminaTick;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot()
@@ -88,6 +91,21 @@ namespace Aetherweave
         {
             string story = PlayerPrefs.GetString(PreviewStoryKey, "");
             string stage = PlayerPrefs.GetString(PreviewStageKey, "");
+            string mission = PlayerPrefs.GetString(PreviewMissionKey, "");
+            PlayerPrefs.DeleteKey(PreviewMissionKey);
+            if (!string.IsNullOrEmpty(mission))
+            {
+                var parts = mission.Split('|');
+                foreach (var ev in Game.DB.events)
+                {
+                    if (ev == null || parts.Length < 2 || ev.id != parts[0]) continue;
+                    var m = ev.Mission(parts[1]);
+                    if (m == null) break;
+                    if (m.kind == EventMissionKind.Story) { if (m.scene != null) Story.Play(m.scene, null, -1, null, ev.displayName); }
+                    else if (m.stage != null) Navigate(ScreenId.Battle, new BattleRequest { stage = m.stage, ev = ev, mission = m }); // lab test: no stamina spent
+                    return;
+                }
+            }
             PlayerPrefs.DeleteKey(PreviewStoryKey);
             PlayerPrefs.DeleteKey(PreviewStageKey);
             if (!string.IsNullOrEmpty(story))
@@ -143,15 +161,26 @@ namespace Aetherweave
             var row = UI.Node("Row", topBar);
             UI.Fill(row, 28, 0, 28, 0);
             UI.HLayout(row, 10, 0, TextAnchor.MiddleLeft);
-            var logo = UI.Text(row, Game.DB != null ? Game.DB.gameTitle : "Aetherweave", 40, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(logo, 250, 70);
-            logo.resizeTextForBestFit = true; logo.resizeTextMinSize = 24; logo.resizeTextMaxSize = 40;
-            var navs = new[] { ScreenId.Home, ScreenId.Campaign, ScreenId.Summon, ScreenId.Heroes, ScreenId.Team, ScreenId.Interact, ScreenId.Shop };
+            // account chip: companion avatar, player name and level
+            var chip = UI.Button(row, null, () => Navigate(ScreenId.Account), BtnStyle.Dark);
+            UI.Size(chip, 230, 70);
+            var ring = UI.Image(chip.transform, UI.Gold, UI.Circle, "Ring");
+            UI.Place(ring.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(56, 56));
+            var avMask = UI.Image(ring.transform, Color.white, UI.Circle, "Mask");
+            UI.Fill(avMask.rectTransform, 3, 3, 3, 3);
+            avMask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+            avatar = UI.Image(avMask.transform, Color.white, null, "Avatar");
+            avatar.preserveAspect = true;
+            UI.Fill(avatar.rectTransform, -4, -10, -4, 2);
+            playerText = UI.Text(chip.transform, "", 21, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            UI.Fill(playerText.rectTransform, 74, 6, 8, 6);
+            navButtons[ScreenId.Account] = chip;
+            var navs = new[] { ScreenId.Home, ScreenId.Campaign, ScreenId.Events, ScreenId.Summon, ScreenId.Heroes, ScreenId.Team, ScreenId.Interact, ScreenId.Shop };
             foreach (var id in navs)
             {
                 var sid = id;
-                var b = UI.Button(row, id.ToString(), () => Navigate(sid), BtnStyle.Ghost, 24);
-                UI.Size(b, 142, 58);
+                var b = UI.Button(row, id.ToString(), () => Navigate(sid), BtnStyle.Ghost, 22);
+                UI.Size(b, 120, 58);
                 navButtons[id] = b;
                 if (id == ScreenId.Heroes)
                 {
@@ -165,21 +194,26 @@ namespace Aetherweave
                 }
             }
             var spacer = UI.Node("Spacer", row); UI.Size(spacer, -1, -1, 1);
+            staminaText = Counter(row, new Color32(127, 224, 122, 255));
+            var stBtn = staminaText.transform.parent.gameObject.AddComponent<Button>();
+            stBtn.onClick.AddListener(() => StaminaUI.ShowRefill());
+            var plus = UI.Text(staminaText.transform.parent, "+", 26, UI.Green, TextAnchor.MiddleRight, false, FontStyle.Bold);
+            UI.Fill(plus.rectTransform, 0, 0, 10, 2);
             gemsText = Counter(row, new Color32(122, 216, 255, 255));
             goldText = Counter(row, new Color32(240, 192, 80, 255));
             var snd = UI.Button(row, "♪", ShowSoundSettings, BtnStyle.Dark, 32);
-            UI.Size(snd, 64, 58);
+            UI.Size(snd, 58, 58);
         }
 
         Text Counter(Transform row, Color dot)
         {
             var p = UI.Image(row, new Color(0, 0, 0, 0.4f), UI.Pill, "Counter");
             UI.Outline(p, UI.Line, 1);
-            UI.Size(p, 180, 54);
+            UI.Size(p, 158, 54);
             var d = UI.Image(p.transform, dot, UI.Diamond, "Icon");
             UI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(30, 30));
-            var t = UI.Text(p.transform, "0", 28, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold);
-            UI.Fill(t.rectTransform, 50, 0, 20, 0);
+            var t = UI.Text(p.transform, "0", 23, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold);
+            UI.Fill(t.rectTransform, 46, 0, 26, 0);
             return t;
         }
 
@@ -187,10 +221,16 @@ namespace Aetherweave
         {
             if (Game.Save == null || gemsText == null) return;
             gemsText.text = Game.Save.gems.ToString("N0");
+            staminaText.text = Account.Stamina + "/" + Account.MaxStamina;
+            playerText.text = Game.Save.playerName + "\n<size=17><color=#e8c46c>Lv " + Account.Level + "</color></size>";
+            var comp = Game.Companion();
+            avatar.sprite = comp != null ? comp.portrait : null;
+            avatar.color = comp != null ? Color.white : Color.clear;
             goldText.text = Game.Save.gold.ToString("N0");
             foreach (var kv in navButtons)
             {
-                bool on = kv.Key == CurrentId || (CurrentId == ScreenId.HeroDetail && kv.Key == ScreenId.Heroes) || (CurrentId == ScreenId.InteractRoom && kv.Key == ScreenId.Interact);
+                if (kv.Key == ScreenId.Account) continue;
+                bool on = kv.Key == CurrentId || (CurrentId == ScreenId.HeroDetail && kv.Key == ScreenId.Heroes) || (CurrentId == ScreenId.InteractRoom && kv.Key == ScreenId.Interact) || (CurrentId == ScreenId.Event && kv.Key == ScreenId.Events);
                 var txt = kv.Value.GetComponentsInChildren<Text>(true);
                 if (txt.Length > 0) txt[0].color = on ? UI.Gold : UI.Mute;
             }
@@ -214,7 +254,10 @@ namespace Aetherweave
                 case ScreenId.Heroes: current = new HeroesScreen(); break;
                 case ScreenId.HeroDetail: current = new HeroDetailScreen((CharacterData)arg); break;
                 case ScreenId.Team: current = new TeamScreen(); break;
-                case ScreenId.Battle: current = new BattleScreen((StageData)arg); break;
+                case ScreenId.Battle: current = arg is BattleRequest ? new BattleScreen((BattleRequest)arg) : new BattleScreen((StageData)arg); break;
+                case ScreenId.Events: current = new EventsScreen(); break;
+                case ScreenId.Event: current = new EventScreen((EventData)arg ?? Game.DB.ActiveEvent); break;
+                case ScreenId.Account: current = new AccountScreen(); break;
                 case ScreenId.Interact: current = new InteractScreen(); break;
                 case ScreenId.InteractRoom: current = new InteractRoomScreen((CharacterData)arg); break;
                 case ScreenId.Shop: current = new ShopScreen(); break;
@@ -383,6 +426,14 @@ namespace Aetherweave
         void Update()
         {
             if (current != null) current.Update();
+            staminaTick -= Time.unscaledDeltaTime;
+            if (staminaTick <= 0 && staminaText != null && Game.Save != null)
+            {
+                staminaTick = 1f;
+                int before = Game.Save.stamina;
+                staminaText.text = Account.Stamina + "/" + Account.MaxStamina;
+                if (Game.Save.stamina != before) Game.Commit();
+            }
             if (Story != null) Story.Tick();
             KeyCode[] keys = { KeyCode.Space, KeyCode.Return, KeyCode.KeypadEnter, KeyCode.Escape, KeyCode.Alpha1, KeyCode.Alpha2, KeyCode.Alpha3, KeyCode.Alpha4 };
             foreach (var k in keys)

@@ -123,6 +123,9 @@ namespace Aetherweave.EditorTools
                 case ShopItemKind.BondTreat: return "Gives Honey Treats. Each gives " + db.shop.treatBond + " bond, used in Interact or on Bond & Stories.";
                 case ShopItemKind.AwakeningShard: return "Gives Awakening Shards. Each awakens a hero by one level, used on the Stats tab.";
                 case ShopItemKind.Gear: return "A weapon or relic with the slot, rarity, stat and value below. Put gear in the Armory list.";
+                case ShopItemKind.Selector: return "Gives a 5-Star Selector: the player picks any 5-star from the standard banner (Account > Inventory). Set Lifetime Limit to 1 for a one-time item.";
+                case ShopItemKind.StaminaDrink: return "Gives Stamina Drinks. Each restores " + db.shop.staminaDrink + " stamina.";
+                case ShopItemKind.EventCurrency: return "Gives the active event's currency.";
             }
             return "";
         }
@@ -130,7 +133,7 @@ namespace Aetherweave.EditorTools
         void SettingsGUI()
         {
             scroll = EditorGUILayout.BeginScrollView(scroll);
-            foreach (var n in new[] { "shopkeeper", "shopName", "keeperLines", "armorySlots", "refreshGems", "tonicXp", "treatBond" })
+            foreach (var n in new[] { "shopkeeper", "shopName", "keeperLines", "armorySlots", "refreshGems", "tonicXp", "treatBond", "staminaDrink" })
                 EditorGUILayout.PropertyField(so.FindProperty(n), true);
             LabUtil.Header("Interact room");
             var dso = new SerializedObject(db);

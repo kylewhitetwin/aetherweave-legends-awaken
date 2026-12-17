@@ -5,6 +5,14 @@ namespace Aetherweave
 {
     /// <summary>Root of all game content. Lives at Resources/GameDatabase.asset.</summary>
     [CreateAssetMenu(menuName = "Aetherweave/Game Database", fileName = "GameDatabase")]
+    [System.Serializable]
+    public class RedeemCode
+    {
+        public string code = "CODE";
+        public ShopItemKind kind = ShopItemKind.Gems;
+        public int amount = 100;
+    }
+
     public class GameDatabase : ScriptableObject
     {
         public string gameTitle = "Aetherweave";
@@ -18,6 +26,8 @@ namespace Aetherweave
         public BattleConfig battle;
         public GachaConfig gacha;
         public ShopConfig shop;
+        [Tooltip("Limited events. The first active one is shown in the Events tab.")]
+        public List<EventData> events = new List<EventData>();
         [Tooltip("Version of the default content this database was built from. Used to offer content updates.")]
         public int contentVersion;
 
@@ -41,6 +51,22 @@ namespace Aetherweave
         public int storyBondReward = 20;
         public int talkBond = 4;
         public int talksPerDay = 5;
+
+        [Header("Stamina and account")]
+        [Tooltip("Maximum stamina at account level 1. Story (campaign) missions never cost stamina.")]
+        public int staminaBase = 80;
+        [Tooltip("Extra maximum stamina per account level.")]
+        public int staminaPerLevel = 2;
+        [Tooltip("Minutes to regain one stamina.")]
+        public float staminaRegenMinutes = 4f;
+        [Tooltip("Gem price of a full stamina refill.")]
+        public int staminaRefillGems = 60;
+        public int staminaRefillsPerDay = 3;
+        [Tooltip("Account EXP needed for level 2. Each level needs this much more.")]
+        public int accountXpBase = 100;
+        public int accountXpStep = 25;
+        public int maxAccountLevel = 60;
+        public List<RedeemCode> redeemCodes = new List<RedeemCode>();
 
         [Header("Interact")]
         [Tooltip("Background of the Interact room. Falls back to the 'home' background.")]
@@ -81,6 +107,11 @@ namespace Aetherweave
         {
             foreach (var s in sounds) if (s != null && s.key == key) return s;
             return null;
+        }
+
+        public EventData ActiveEvent
+        {
+            get { foreach (var e in events) if (e != null && e.active) return e; return null; }
         }
 
         public Sprite Background(string key)
