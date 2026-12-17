@@ -1,0 +1,27 @@
+import sys
+import json
+d=json.load(open('Assets/Aetherweave/Content/default_content.json'))
+o=['using System;using System.Collections.Generic;using Aetherweave;using UnityEngine;',
+'public static class T{ static T E<T>(string s) where T:struct{return (T)Enum.Parse(typeof(T),s,true);}',
+'public static void Main(string[] a){ var cfg=new BattleConfig(); var db=new GameDatabase(); db.battle=cfg;',
+'var CH=new Dictionary<string,CharacterData>(); var EN=new Dictionary<string,EnemyData>();']
+for c in d['characters']:
+    o.append(f'{{var x=new CharacterData(); x.id="{c["id"]}"; x.displayName="{c["name"]}"; x.rarity={c["rarity"]}; x.element=E<Element>("{c["element"]}"); x.personality=E<Personality>("{c["personality"]}"); x.role=E<Role>("{c["role"]}"); x.skill=new SkillData{{name="{c["skillName"]}",type=E<SkillType>("{c["skillType"]}")}}; x.ultimate=new UltimateData{{name="{c["ultName"]}",type=E<UltimateType>("{c["ultType"]}")}}; CH[x.id]=x;}}')
+for e in d['enemies']:
+    hero=f'x.bossHero=CH["{e["hero"]}"];' if e.get('hero') else ''
+    o.append(f'{{var x=new EnemyData(); x.id="{e["id"]}"; x.displayName="{e["name"]}"; x.element=E<Element>("{e["element"]}"); x.hpMultiplier={e["hpMul"]}f; x.atkMultiplier={e["atkMul"]}f; x.defMultiplier={e["defMul"]}f; x.speed={e["speed"]}; x.isBoss={str(e["boss"]).lower()}; x.trait=E<MonsterTrait>("{e["trait"]}"); x.traitChance={e["traitChance"]}f; x.traitPower={e["traitPower"]}f; {hero} EN[x.id]=x;}}')
+o.append('var ST=new List<StageData>();')
+for s in d['stages']+[dict(id=m['id'],level=m['level'],waves=m['waves']) for m in d['events'][0]['missions'] if m['kind']!='Story']:
+    w=';'.join('{var w=new EnemyWave(); '+''.join(f'w.enemies.Add(EN["{e}"]);' for e in wv['enemies'])+' x.waves.Add(w);}' for wv in s['waves'])
+    o.append(f'{{var x=new StageData(); x.id="{s["id"]}"; x.level={s["level"]}; {w}; ST.Add(x);}}')
+o.append('''
+string[][] teams={new[]{"pip","bram","hector","rowan","reyn"}, new[]{"tezca","hildergrant","bartholomew","elden","durgan"}};
+int[] levels={5,10,15,20,25,30,35,40,50};
+foreach(var tm in teams){ Console.WriteLine("Team "+string.Join(",",tm));
+ foreach(var st in ST){ var line=st.id+" lv"+st.level+": ";
+  foreach(var L in levels){ var team=new List<HeroEntry>(); foreach(var id in tm) team.Add(new HeroEntry{character=CH[id],stats=Game.BaseStats(CH[id],cfg,L,0,0)});
+   int win=0; for(int i=0;i<150;i++) if(BattleEngine.Simulate(st,team,cfg,1000+i).won) win++;
+   line+=" L"+L+"="+(win*100/150)+"%"; }
+  Console.WriteLine(line);} }
+}}''')
+open(sys.argv[1] if len(sys.argv)>1 else 'T5.cs','w').write('\n'.join(o))

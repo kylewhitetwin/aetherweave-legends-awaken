@@ -1,0 +1,39 @@
+# Tools
+
+Developer tools that live outside `Assets/`, so Unity ignores them. All of them run without Unity. They need `mono` (for `mcs` and `mono`) and `python3`.
+
+## Checks
+| Command | What it does |
+| --- | --- |
+| `Tools/compile_check.sh` | Compiles every runtime and editor script against the stubs in `Tools/stubs`. This catches C# errors without opening Unity. |
+| `Tools/sim/test.sh` | Logic tests: pity limits, duplicates and Totems, ascension caps and star colours, the weapon banner and rebates, signature and class weapon rules, relics, the dungeon run, login, save migration, and the class mechanics (poison, paralysis, slow, counter, Specialist tricks). Ends with `ALL PASS`. |
+
+## Balance simulators
+`Tools/sim/run.sh <mode> …` turns `Tools/sim/sim3_body.cs` and the content JSON into a C# program, then runs the real `BattleEngine` headless.
+
+- `trials`: event trials 1-3 for the starter team and a 5★ team.
+- `towers`: every floor of Starlit Ascent and Prism Spire for each profile. `towers fit` rescales floor levels, and `towers late` raises only floors 20-25.
+- `fit2`: recalibrates both towers against the average of several team compositions. This is what produced the current levels.
+- `dungeon <days> <10 levels,csv> <profiles,csv> "<team;team>"`: full Wyrmroot Depths runs, with HP carrying over between floors and blessings. Example: `Tools/sim/run.sh dungeon 60 22,28,34,40,47,55,63,69,72,83 MAX,NEAR "durgan,vesper,caelum,elden,tezca;durgan,vesper,caelum,bartholomew,tezca"`
+- `classes <level> <profile>`: puts each hero into a fixed team of four and reports win rate and damage share. Use it to compare classes.
+- `heal`: compares teams with and without a Healer across all content.
+
+`Tools/sim/campaign.sh` prints win rates by hero level (no gear) for every campaign stage and event mission.
+
+**Investment profiles** are defined in `sim3_body.cs`:
+
+| Profile | Level | Ascension | Weapon | Relic | Move levels |
+| --- | --- | --- | --- | --- | --- |
+| LOW | 28 | +1 | generic 4★ | none | 4 |
+| MID | 35 | +4 | generic 4★ | 3★ | 6 |
+| NEAR | 40 | +9 | signature +2 | 4★ | 8 |
+| MAX | 40 | +15 (capped by rarity) | signature +5 | 5★ | 10 |
+
+## Art and music generators
+These scripts produced the placeholder and UI art. Most portraits and monsters have since been replaced with real art.
+- `art/render.py W H t|f files…` renders SVGs to PNG with headless Chrome (Playwright). `t` gives a transparent background.
+- `art/icons.py`, `icons2.py`, `ev.py`: item icons. `pers.py`: archetype icons (Cool is now an hourglass, and the SVG lives in the repo history). `monsters.py`: the original monster placeholders. `home.py`: the lodge background.
+- `art/v5/wdata.py` builds `weapons.json` (the 40 weapons with class mods and "best for" notes). `weapons.py` draws the weapon icons. `misc.py` draws the menu icons, Totems, Fang Crystal, Moonglint, relic icons and the dungeon background.
+- `music/synth.py` holds numpy synth loops (22050 Hz mono WAV) for the home, battle, story, event, tower and dungeon themes.
+
+These write into the current folder. Copy the results into `Assets/Aetherweave/Art/...` or `Audio/Music`.

@@ -1,5 +1,7 @@
 # Aetherweave: Legends Awaken (Unity)
 
+> **Picking this up in a new session?** Read [HANDOFF.md](HANDOFF.md) first, then [Tools/README.md](Tools/README.md).
+
 A turn-based fantasy gacha RPG prototype with anthropomorphic heroes: summon heroes on banners with pity, build a five-hero team, and fight elemental battles with skills, targeting and cinematic ultimates. Bonds unlock visual novel episodes and costumes, and every campaign stage opens with a story cutscene. Monsters fill the campaign and heroes bound by stolen threads are its bosses. Heroes ascend with Totems from duplicates and the Totem Hall, weapons come from their own gacha banner (every hero has a signature weapon), and relics come from the Wyrmroot Depths, a daily roguelike dungeon. The Interact room lets you visit any hero for daily hearts. The Dawnfeather Festival event has its own story missions, trials, store and mini-game, paid for with stamina. Two battle towers test your roster, and moves level up with tower items. Designers tune everything in seven editor labs.
 
 ## Open and play

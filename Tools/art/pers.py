@@ -1,0 +1,14 @@
+O='stroke="#22141a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"'
+def bg(c): return f'<circle cx="100" cy="100" r="92" fill="{c}" stroke="#22141a" stroke-width="6"/><circle cx="100" cy="100" r="80" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="4"/>'
+I={}
+I['cute']=bg('#ff8ab0')+f'<path d="M100 158 C40 116 52 64 82 64 C94 64 100 74 100 80 C100 74 106 64 118 64 C148 64 160 116 100 158Z" fill="#fff" {O}/><circle cx="100" cy="112" r="12" fill="#ff8ab0"/><circle cx="84" cy="92" r="6" fill="#ff8ab0"/><circle cx="100" cy="86" r="6" fill="#ff8ab0"/><circle cx="116" cy="92" r="6" fill="#ff8ab0"/>'
+import math
+sn=''.join(f'<g transform="rotate({a} 100 100)"><path d="M100 44 L100 156 M100 62 L86 50 M100 62 L114 50 M100 138 L86 150 M100 138 L114 150" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>' for a in (0,60,120))
+I['cool']=bg('#4aa8e8')+sn+'<circle cx="100" cy="100" r="12" fill="#fff"/>'
+I['edgy']=bg('#7a4ad8')+f'<path d="M112 34 L62 108 L96 108 L82 166 L140 84 L104 84 L122 34Z" fill="#ffe14a" {O}/>'
+I['muscular']=bg('#e86a3a')+f'<path d="M50 140 Q44 96 70 80 Q78 56 100 58 Q116 60 112 76 Q100 78 96 90 Q122 84 140 100 Q158 118 146 146 Q120 160 50 140Z" fill="#ffd2a8" {O}/><path d="M96 90 Q104 104 124 106" fill="none" stroke="#22141a" stroke-width="4"/>'
+I['suave']=bg('#c8304a')+f'<path d="M100 104 L100 168" stroke="#2f7d3c" stroke-width="8"/><path d="M100 140 Q80 130 72 146 Q90 150 100 140Z" fill="#4fbf6a" {O}/><circle cx="100" cy="82" r="36" fill="#ff5a7a" {O}/><path d="M100 82 m-18 0 a18 16 0 1 0 36 0 q-4 -14 -18 -16 q-16 4 -18 16Z" fill="#e8304a" stroke="#22141a" stroke-width="4"/><path d="M90 74 Q100 64 112 76" fill="none" stroke="#22141a" stroke-width="4"/>'
+I['princely']=bg('#e8b83a')+f'<path d="M44 140 L50 74 L76 104 L100 58 L124 104 L150 74 L156 140Z" fill="#fff2b0" {O}/><rect x="44" y="138" width="112" height="20" rx="6" fill="#fff2b0" {O}/><circle cx="100" cy="116" r="9" fill="#3d9bff" stroke="#22141a" stroke-width="3"/><circle cx="70" cy="124" r="6" fill="#e8304a"/><circle cx="130" cy="124" r="6" fill="#38d39f"/>'
+I['honorable']=bg('#3a8a6a')+f'<path d="M100 40 L150 58 L150 100 Q150 146 100 166 Q50 146 50 100 L50 58Z" fill="#dfe8f4" {O}/><path d="M100 60 L100 146 M76 84 L124 84" stroke="#3a8a6a" stroke-width="12" stroke-linecap="round"/>'
+I['roguish']=bg('#5a5a6a')+f'<rect x="56" y="50" width="70" height="98" rx="10" fill="#fff" {O} transform="rotate(-14 90 100)"/><rect x="82" y="56" width="70" height="98" rx="10" fill="#fff" {O} transform="rotate(12 116 104)"/><path d="M118 88 L130 104 L118 120 L106 104Z" fill="#e8304a" transform="rotate(12 116 104)"/><path d="M72 76 l6 10 l-6 10 l-6 -10Z" fill="#22141a" transform="rotate(-14 90 100)"/>'
+for k,v in I.items(): open(f'svg_pers_{k}.svg','w').write(f'<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="128" height="128">{v}</svg>')

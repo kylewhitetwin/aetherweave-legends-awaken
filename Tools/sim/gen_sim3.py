@@ -1,0 +1,39 @@
+import sys
+BODY=sys.argv[1] if len(sys.argv)>1 else 'sim3_body.cs'
+OUT=sys.argv[2] if len(sys.argv)>2 else 'T7.cs'
+import json
+d=json.load(open('Assets/Aetherweave/Content/default_content.json'))
+o=['using System;using System.Collections.Generic;using Aetherweave;using UnityEngine;',
+'public static class T{ static T E<T>(string s) where T:struct{return (T)Enum.Parse(typeof(T),s,true);}',
+'public static void Main(string[] a){ var cfg=new BattleConfig(); var CH=new Dictionary<string,CharacterData>(); var EN=new Dictionary<string,EnemyData>(); var WP=new Dictionary<string,WeaponData>(); var SIG=new Dictionary<string,WeaponData>();']
+for c in d['characters']:
+    o.append(f'{{var x=new CharacterData(); x.id="{c["id"]}"; x.displayName="{c["name"]}"; x.rarity={c["rarity"]}; x.element=E<Element>("{c["element"]}"); x.personality=E<Personality>("{c["personality"]}"); x.role=E<Role>("{c["role"]}"); x.skill=new SkillData{{name="s",type=E<SkillType>("{c["skillType"]}")}}; x.ultimate=new UltimateData{{name="u",type=E<UltimateType>("{c["ultType"]}")}}; CH[x.id]=x;}}')
+for e in d['enemies']:
+    hero=f'x.bossHero=CH["{e["hero"]}"];' if e.get('hero') else ''
+    o.append(f'{{var x=new EnemyData(); x.id="{e["id"]}"; x.tier={e["tier"]}; x.element=E<Element>("{e["element"]}"); x.hpMultiplier={e["hpMul"]}f; x.atkMultiplier={e["atkMul"]}f; x.defMultiplier={e["defMul"]}f; x.speed={e["speed"]}; x.isBoss={str(e["boss"]).lower()}; x.trait=E<MonsterTrait>("{e["trait"]}"); x.traitChance={e["traitChance"]}f; x.traitPower={e["traitPower"]}f; {hero} EN[x.id]=x;}}')
+for w in d['weapons']:
+    mods=''.join(f'x.mods.Add(new StatMod(E<ModKind>("{m["kind"]}"),{m["value"]}f));' for m in w['mods'])
+    own=(f'x.signatureOwner=CH["{w["owner"]}"]; SIG["{w["owner"]}"]=x;' if w['owner'] else '')+f'x.forClass=E<Role>("{w["cls"]}");'
+    o.append(f'{{var x=new WeaponData(); x.id="{w["id"]}"; x.rarity={w["rarity"]}; x.baseAtk={w["atk"]}; {mods} {own} WP[x.id]=x;}}')
+for t in d['towers']:
+    o.append(f'var {t["id"]}=new List<StageData>(); var {t["id"]}E=new List<string>();')
+    for f in t['floors']:
+        w=''.join('{var w=new EnemyWave(); '+''.join(f'w.enemies.Add(EN["{e}"]);' for e in wv['enemies'])+' x.waves.Add(w);}' for wv in f['waves'])
+        o.append(f'{{var x=new StageData(); x.level={f["level"]}; {w} {t["id"]}.Add(x); {t["id"]}E.Add("{f.get("element","")}");}}')
+o.append('var trials=new List<StageData>(); var trialN=new List<string>();')
+for m in d['events'][0]['missions']:
+    if m.get('kind')=='Trial':
+        w=''.join('{var w=new EnemyWave(); '+''.join(f'w.enemies.Add(EN["{e}"]);' for e in wv['enemies'])+' x.waves.Add(w);}' for wv in m['waves'])
+        o.append(f'{{var x=new StageData(); x.level={m["level"]}; {w} trials.Add(x); trialN.Add("{m["id"]}");}}')
+o.append('var CAMP=new List<StageData>(); var CAMPN=new List<string>();')
+for st in d['stages']+[m for m in d['events'][0]['missions'] if m.get('kind')!='Story']:
+    w=''.join('{var w=new EnemyWave(); '+''.join(f'w.enemies.Add(EN["{e}"]);' for e in wv['enemies'])+' x.waves.Add(w);}' for wv in st['waves'])
+    o.append(f'{{var x=new StageData(); x.level={st["level"]}; {w} CAMP.Add(x); CAMPN.Add("{st["id"]}");}}')
+dg=d['dungeon']
+o.append('var dpool=new List<EnemyData>(); var dfl=new List<int[]>(); var dboss=new List<EnemyData>();')
+for e in dg['pool']: o.append(f'dpool.Add(EN["{e}"]);')
+for f in dg['floors']:
+    o.append(f'dfl.Add(new[]{{{f["level"]},{f["tierMin"]},{f["tierMax"]},{f["waves"]},{f["enemies"]}}}); dboss.Add({("EN[\""+f["boss"]+"\"]") if f.get("boss") else "null"});')
+o.append(open(BODY).read())
+o.append('}}')
+open(OUT,'w').write('\n'.join(o))

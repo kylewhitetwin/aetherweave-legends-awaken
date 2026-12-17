@@ -37,3 +37,4 @@ crashlytics-buildid.txt
 # OS
 .DS_Store
 Thumbs.db
+Tools/sim/build/

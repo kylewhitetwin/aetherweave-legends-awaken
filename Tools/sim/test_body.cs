@@ -1,0 +1,80 @@
+var db=new GameDatabase(); db.battle=cfg; db.gacha=new GachaConfig(); db.shop=new ShopConfig();
+foreach(var c in CH.Values) db.characters.Add(c);
+foreach(var e in EN.Values) db.enemies.Add(e);
+foreach(var w in WP.Values) db.weapons.Add(w);
+db.gacha.weaponFeatured5=WP["sig_tezca"]; db.gacha.weaponFeatured4.Add(WP["g_wolfsteel"]);
+var dg=new DungeonData(); dg.id="wyrmroot"; dg.pool=dpool; for(int i=0;i<dfl.Count;i++) dg.floors.Add(new DungeonFloor{level=dfl[i][0],tierMin=dfl[i][1],tierMax=dfl[i][2],waves=dfl[i][3],enemiesPerWave=dfl[i][4],boss=dboss[i]}); db.dungeons.Add(dg);
+var banner=new BannerData{id="std",name="Standard"}; banner.featured5=CH["tezca"]; db.gacha.banners.Add(banner);
+foreach(var id in new[]{"pip","bram","hector","rowan","reyn"}) db.startingHeroes.Add(CH[id]);
+typeof(Game).GetProperty("DB").GetSetMethod(true).Invoke(null,new object[]{db});
+typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{Game.NewSave()});
+int fails=0; Action<bool,string> Check=(ok,msg)=>{ Console.WriteLine((ok?"PASS ":"FAIL ")+msg); if(!ok) fails++; };
+var S=Game.Save;
+Check(S.migrated==6 && S.fangCrystals==3,"new save starts migrated with 3 Fang Crystals");
+// hero gacha
+var rng=new System.Random(5); var pity=Game.Pity("std"); int maxGap=0,gap=0, fives=0;
+for(int i=0;i<600;i++){ var r=Gacha.Roll(db,banner,pity,rng); Gacha.Grant(r); gap++; if(r.hero!=null&&r.hero.rarity==5){ fives++; maxGap=Math.Max(maxGap,gap); gap=0; } }
+Check(maxGap<=50,"5-star within 50 summons (longest gap "+maxGap+", "+fives+" five-stars in 600)");
+Check(S.moonglints>600,"Moonglint rebate accrues ("+S.moonglints+")");
+int tot=0; foreach(var t in S.totems) tot+=t.count; Check(tot>0,"duplicates give hero Totems ("+tot+")");
+// ascension
+var tz=CH["tezca"]; if(Game.Owned("tezca")==null) S.heroes.Add(new HeroSave{id="tezca"});
+var th=Game.Owned("tezca"); th.awakening=0; int before=Game.Stats("tezca").atk;
+S.totem5=10000; int steps=0; while(Ascension.Ascend(tz)) steps++;
+Check(th.awakening==15 && steps==15,"5-star ascends to +15 ("+th.awakening+")");
+Check(Ascension.Rainbow(tz),"+15 five-star gets the rainbow border");
+var pp=CH["pip"]; S.totem3=10000; while(Ascension.Ascend(pp)){} Check(Game.Owned("pip").awakening==9 && !Ascension.Rainbow(pp),"3-star stops at +9, no rainbow border");
+var kk=CH["kael"]; S.heroes.Add(new HeroSave{id="kael"}); S.totem4=10000; while(Ascension.Ascend(kk)){} Check(Game.Owned("kael").awakening==12 && !Ascension.Rainbow(kk),"4-star stops at +12, no rainbow border");
+int after=Game.Stats("tezca").atk; Check(after>before && after<before*1.3f,"ascension raises stats slightly ("+before+" -> "+after+")");
+Check(Ascension.StarColor(5,1,0)!=Ascension.StarColor(5,1,1) && Ascension.StarColor(5,0,0)==UI.Gold,"stars change colour one at a time");
+// weapon gacha
+S.fangCrystals=400; int wgap=0,wmax=0,w5=0;
+for(int i=0;i<40;i++){ var res=Weapons.Pull(10); foreach(var r in res){ wgap++; if(r.weapon.rarity==5){w5++; wmax=Math.Max(wmax,wgap); wgap=0;} } }
+Check(wmax<=40,"weapon 5-star within 40 (longest "+wmax+", "+w5+" in 400)");
+Check(S.fangCrystals==0 && S.forgeRebate==400,"Fang Crystals spent and forge rebate counted");
+int tk=S.tickets; Check(Weapons.RedeemRebate() && S.tickets==tk+1,"forge rebate redeems a Summon Ticket");
+WeaponItem sig=null; foreach(var w in S.weapons) if(w.id=="sig_tezca") sig=w;
+Check(sig!=null,"featured Tezca signature was forged");
+if(sig!=null){ var hb=CH["hector"]; Check(!Weapons.Equip(hb,sig),"signature weapon refuses other heroes"); int a0=Game.Stats("tezca").atk; Check(Weapons.Equip(tz,sig) && Game.Stats("tezca").atk>a0,"signature equips on Tezca and adds ATK"); Check(ModInfo.Summary(Game.Mods("tezca")).Length>0,"signature effects apply ("+ModInfo.Summary(Game.Mods("tezca"))+")"); }
+bool anyNonPool=false; foreach(var w in S.weapons){ var d=Weapons.Data(w); if(d==null) anyNonPool=true; } Check(!anyNonPool,"all forged weapons resolve");
+// shop totems
+S.gems=10000; Check(Shop.BuyHeroTotems(CH["reyn"],5) && Ascension.Totems("reyn")>=5,"Totem Hall sells hero Totems");
+// dungeon
+S.team.Clear(); foreach(var id in new[]{"tezca","kael","pip","rowan","hector"}) S.team.Add(id);
+foreach(var id in new[]{"tezca","kael","pip","rowan","hector"}){ var h=Game.Owned(id); if(h==null){h=new HeroSave{id=id}; S.heroes.Add(h);} h.level=40; h.atkLv=h.skillLv=h.ultLv=10; }
+Check(DungeonSys.Start(),"dungeon run starts");
+Check(!DungeonSys.Start(),"only one run a day");
+int floors=0;
+for(int f=0;f<10;f++){ var st=DungeonSys.Floor(DungeonSys.State.cleared); var ents=DungeonSys.Entries(); BattleEngine b; var r=BattleEngine.Simulate(st,ents,cfg,77+f,out b);
+  if(!r.won){ DungeonSys.Lose(b.heroes); break; } floors++; bool more=DungeonSys.Win(b.heroes); if(!more) break; DungeonSys.Choose(DungeonSys.State.offer[0]); }
+var ds=DungeonSys.State; var rel=Relics.Item(ds.relicUid);
+Check(ds.finished,"run finished after "+floors+" floors");
+Check(floors==0 ? rel==null : rel!=null,"relic given for progress"+(rel!=null?" ("+rel.rarity+"★ "+rel.name+", "+rel.mods.Count+" effects)":""));
+if(rel!=null){ Check(floors>=10? rel.rarity==5 : floors<=5 ? rel.rarity==3 : rel.rarity>=3,"relic rarity matches floors"); Check(rel.mods.Count==rel.rarity-1,"relic has rarity-1 random effects"); int hp0=Game.Stats("kael").hp; Relics.Equip(kk,rel); Check(Game.Mods("kael").hpPct+Game.Mods("kael").atkPct+Game.Mods("kael").critRate+Game.Mods("kael").spd+Game.Mods("kael").defPct+Game.Mods("kael").startEnergy+Game.Mods("kael").critDamage+Game.Mods("kael").skillPower+Game.Mods("kael").ultPower+Game.Mods("kael").healing+Game.Mods("kael").damageReduction>0,"relic effects apply"); }
+int counts=0; for(int k=0;k<300;k++){ var rr=Relics.Make(4,new System.Random(k)); if(rr.mods.Count==3) counts++; } Check(counts==300,"4-star relics roll 3 effects");
+int r5=0,r4=0; var rg=new System.Random(3); for(int k=0;k<2000;k++){ int q=DungeonSys.RelicRarity(9,rg); if(q==5) r5++; if(q==4) r4++; }
+Check(r5>400 && r4>900,"floor-9 odds about 28% 5-star / 55% 4-star ("+r5/20+"% / "+r4/20+"%)");
+Check(DungeonSys.RelicRarity(5,rg)==3 && DungeonSys.RelicRarity(10,rg)==5 && DungeonSys.RelicRarity(0,rg)==0,"floors 1-5 give 3-star, full clear gives 5-star, none gives nothing");
+// login
+S.loginDate=""; S.loginDay=0; int f0=S.fangCrystals; Check(Login.Check()==1 && S.fangCrystals==f0+db.loginFangs[0],"login day 1 gives Fang Crystals"); Check(Login.Check()==0,"login only once a day");
+// migration
+var old=new SaveData(); old.heroes.Add(new HeroSave{id="pip",weapon="g1"}); old.gear.Add(new GearItem{id="g1",rarity=4}); old.shards=2; old.team=new List<string>{"pip","","","",""};
+typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{old});
+typeof(Game).GetMethod("Migrate",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static).Invoke(null,null);
+Check(old.gear.Count==0 && old.totem5==10 && old.heroes[0].weapon=="" && old.migrated==6,"old saves: gear to gold, shards to Gold Totems");
+// classes
+Check(CH["bartholomew"].Class==Role.Tank && CH["durgan"].Class==Role.DPS && CH["vesper"].Class==Role.Afflictor && CH["reyn"].Class==Role.Controller && CH["pip"].Class==Role.Support && CH["elden"].Class==Role.Healer && CH["kael"].Class==Role.Vanguard && CH["jasper"].Class==Role.Specialist,"archetypes map to classes");
+Check(!WP["g_oakheart"].CanEquip(CH["durgan"]) && WP["g_oakheart"].CanEquip(CH["hector"]) && WP["g_oakheart"].CanEquip(CH["jasper"]),"class weapons: Guardian shield refuses a Striker, fits a Guardian and a Specialist");
+Func<string[],List<string>> Texts=(ids)=>{ var st=new StageData(); st.level=20; st.waves=new List<EnemyWave>(); for(int w=0;w<3;w++){var wave=new EnemyWave(); wave.enemies.Add(EN["thornboar"]); wave.enemies.Add(EN["sungolem"]); wave.enemies.Add(EN["boss_caelum"]); st.waves.Add(wave);}
+  var team=new List<HeroEntry>(); foreach(var id in ids){ team.Add(new HeroEntry{character=CH[id],stats=Game.BaseStats(CH[id],cfg,40,0,0)}); }
+  var b=new BattleEngine(st,team,cfg,9); b.NextWave(); var tx=new List<string>();
+  while(!b.over && b.totalTurns<400){ var step=b.Advance(); if(step==BattleStep.WaveCleared){b.NextWave();continue;} if(step==BattleStep.Victory||step==BattleStep.Defeat) break; var u=b.current; List<BattleEvent> ev; if(step==BattleStep.HeroTurn){BattleUnit t; var k=b.AutoAction(u,out t); ev=b.HeroAct(u,k,t);} else ev=b.EnemyAct(u); foreach(var e in ev) if(e.text!=null) tx.Add(e.text); b.EndTurn(u);} return tx; };
+var T1=Texts(new[]{"vesper","noct","reyn","caelum","hildergrant"});
+Check(T1.Contains("Poisoned") && T1.Contains("Poison"),"Afflictors poison, and poison ticks");
+Check(T1.Contains("Paralyzed") && T1.Contains("Paralyzed!"),"Shock paralyzes and enemies lose turns");
+Check(T1.Contains("Slowed"),"Controllers slow");
+Check(T1.Contains("Counter stance") && T1.Contains("Counter!"),"Duelists counter");
+Check(T1.Exists(x=>x.StartsWith("Trick:")) && T1.Exists(x=>x.StartsWith("Gambit:")),"Specialists adapt (" + string.Join(", ", T1.FindAll(x=>x.StartsWith("Trick:")||x.StartsWith("Gambit:")).ToArray()).Substring(0,60) + "...)");
+var T2=Texts(new[]{"pip","elden","bartholomew","kael","durgan"});
+Check(T2.Count>0,"support/healer/guardian team fights");
+Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");
