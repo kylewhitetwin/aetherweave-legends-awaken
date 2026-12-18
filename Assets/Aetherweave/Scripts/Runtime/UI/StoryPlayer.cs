@@ -10,7 +10,8 @@ namespace Aetherweave
     public class StoryPlayer
     {
         RectTransform root, box, choiceBox, top;
-        Image bg, plate;
+        Image bg, plate, plateGlyph;
+        RectTransform sideRow;
         RawImage art;
         Text nameText, bodyText, indicator;
         StoryScene scene;
@@ -55,19 +56,44 @@ namespace Aetherweave
             art.color = new Color(1, 1, 1, 0);
             UI.Hit(root, Advance);
 
-            box = UI.Panel(root, new Color32(22, 18, 16, 245)).rectTransform;
+            // the obsidian dialogue tablet (system text), with a second carved band inside the gold trim
+            box = UI.Panel(root, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.96f)).rectTransform;
             UI.Place(box, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(1500, 230));
-            UI.Outline(box.GetComponent<Image>(), UI.GoldDark, 2);
+            UI.Outline(box.GetComponent<Image>(), UI.Gold, 2);
+            var band = UI.Image(box, new Color(UI.SandstoneDark.r, UI.SandstoneDark.g, UI.SandstoneDark.b, 0.7f), UI.TrimRounded, "Band");
+            UI.Fill(band.rectTransform, 8, 8, 8, 8);
+            band.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             UI.Click(box.GetComponent<Image>(), Advance, false);
-            plate = UI.Image(box, Color.white, UI.Pill, "Name");
-            var pg = plate.gameObject.AddComponent<UIGradient>(); pg.top = UI.GoldLight; pg.bottom = new Color32(185, 138, 53, 255);
-            UI.Place(plate.rectTransform, new Vector2(0, 1), new Vector2(0, 0.5f), new Vector2(28, 0), new Vector2(280, 50));
-            nameText = UI.Text(plate.transform, "", 28, UI.DarkText, TextAnchor.MiddleCenter, true, FontStyle.Bold);
-            UI.Fill(nameText.rectTransform, 10, 0, 10, 0);
+            // the speaker's red banner nameplate, with their element glyph on a medallion
+            plate = UI.Image(box, Color.white, UI.RoundedSmall, "Name");
+            var pg = plate.gameObject.AddComponent<UIGradient>(); pg.top = UI.BannerRed; pg.bottom = UI.BannerRedDeep;
+            UI.Trim(plate, UI.GoldBright);
+            UI.Place(plate.rectTransform, new Vector2(0, 1), new Vector2(0, 0.5f), new Vector2(60, 4), new Vector2(330, 58));
+            var medal = UI.Image(plate.transform, UI.Obsidian, UI.Circle, "Medallion");
+            UI.Place(medal.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 0), new Vector2(70, 70));
+            var medalRing = UI.Image(medal.transform, UI.Gold, UI.Ring, "Ring");
+            UI.Fill(medalRing.rectTransform);
+            plateGlyph = UI.Image(medal.transform, Color.white, UI.Circle, "Glyph");
+            plateGlyph.preserveAspect = true;
+            UI.Fill(plateGlyph.rectTransform, 12, 12, 12, 12);
+            nameText = UI.Text(plate.transform, "", 30, UI.Parchment, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Fill(nameText.rectTransform, 44, 0, 12, 0);
+            nameText.resizeTextForBestFit = true; nameText.resizeTextMinSize = 18; nameText.resizeTextMaxSize = UI.PhoneSize(30);
             bodyText = UI.Text(box, "", 32, UI.Ink, TextAnchor.UpperLeft);
-            UI.Fill(bodyText.rectTransform, 40, 46, 40, 30);
-            indicator = UI.Text(box, "▼", 26, UI.Gold, TextAnchor.LowerRight);
-            UI.Fill(indicator.rectTransform, 0, 0, 24, 10);
+            UI.Fill(bodyText.rectTransform, 44, 50, 44, 30);
+            // gold advance chevron (a drawn arrow, so it never depends on a font glyph)
+            indicator = UI.Text(box, "", 26, UI.Gold, TextAnchor.LowerRight);
+            UI.Place(indicator.rectTransform, new Vector2(1, 0), new Vector2(0.5f, 0.5f), new Vector2(-48, 34), new Vector2(40, 40));
+            var chev = UI.Image(indicator.transform, UI.GoldBright, UI.Triangle, "Chevron");
+            UI.Place(chev.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(24, 34));
+            chev.rectTransform.localEulerAngles = new Vector3(0, 0, -90);
+
+            // Log and Hide sit on the dialogue tablet's top edge, as stone tabs
+            sideRow = UI.Node("SideRow", box);
+            UI.Place(sideRow, new Vector2(1, 1), new Vector2(1, 0), new Vector2(-40, 6), new Vector2(330, 50));
+            UI.HLayout(sideRow, 10, 0, TextAnchor.LowerRight);
+            UI.Size(UI.Button(sideRow, "Log", ShowLog, BtnStyle.Dark, 20), 120, 46);
+            UI.Size(UI.Button(sideRow, "Hide text", () => SetHidden(true), BtnStyle.Dark, 20), 170, 46);
 
             choiceBox = UI.Node("Choices", root);
             UI.Place(choiceBox, new Vector2(0.5f, 0.58f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(900, 300));
@@ -77,12 +103,13 @@ namespace Aetherweave
             top.anchorMin = new Vector2(0, 1); top.anchorMax = new Vector2(1, 1); top.pivot = new Vector2(0.5f, 1);
             top.sizeDelta = new Vector2(-48, 70); top.anchoredPosition = new Vector2(0, -20);
             UI.HLayout(top, 12, 0, TextAnchor.MiddleLeft);
+            // the stage plaque, led by a sun medallion
+            var sun = Relic.Sun(top, 64, 4f);
+            UI.Size(sun, 64, 64);
             var tag = UI.Tag(top, (label ?? (owner != null ? owner.displayName + " · Episode " + (episode + 1) : "Story")) + "  ·  " + scene.title);
-            tag.transform.parent.GetComponent<Image>().color = new Color(0.049f, 0.041f, 0.034f, 0.85f);
-            UI.Size(tag.transform.parent.GetComponent<Image>(), Mathf.Max(200, tag.text.Length * 11 + 40), 44);
+            tag.fontSize = UI.PhoneSize(22); tag.color = UI.Parchment;
+            UI.Size(tag.transform.parent.GetComponent<Image>(), Mathf.Max(220, tag.text.Length * 12 + 48), 50);
             var spacer = UI.Node("Spacer", top); UI.Size(spacer, -1, -1, 1);
-            UI.Size(UI.Button(top, "Log", ShowLog, BtnStyle.Dark, 22), 120, 54);
-            UI.Size(UI.Button(top, "Hide text", () => SetHidden(true), BtnStyle.Dark, 22), 160, 54);
             UI.Size(UI.Button(top, "Skip", () => { skipping = true; advance = true; }, BtnStyle.Dark, 22), 140, 54);
             UI.Size(UI.Button(top, "Close", () => Close(true), BtnStyle.Dark, 22), 140, 54);
         }
@@ -198,6 +225,12 @@ namespace Aetherweave
             if (!narration) talkBounce = 1f;
             plate.gameObject.SetActive(!string.IsNullOrEmpty(speaker));
             nameText.text = speaker;
+            // element glyph on the nameplate medallion
+            bool hasEl = !narration && (line.speaker != null || line.enemySpeaker != null);
+            var el = line.speaker != null ? line.speaker.element : line.enemySpeaker != null ? line.enemySpeaker.element : Element.Ember;
+            var es = hasEl && Game.DB != null ? Game.DB.ElementIcon(el) : null;
+            plateGlyph.sprite = es != null ? es : UI.Circle;
+            plateGlyph.color = !hasEl ? new Color(0, 0, 0, 0) : es != null ? Color.white : ElementInfo.Color(el);
             bodyText.fontStyle = narration ? FontStyle.Italic : FontStyle.Normal;
             bodyText.color = narration ? (Color)new Color32(224, 212, 238, 255) : UI.Ink;
             indicator.gameObject.SetActive(false);

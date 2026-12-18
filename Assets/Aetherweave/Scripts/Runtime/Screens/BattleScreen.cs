@@ -31,6 +31,7 @@ namespace Aetherweave
         RectTransform field, units, fx, dock, timeline;
         Text waveText, whoText, hintText, skillLabel, ultLabel, skillCd;
         Button atkBtn, skillBtn, ultBtn, defBtn, autoBtn, fastBtn;
+        RectTransform ultSun;
         Image ultFill, skillShade;
         readonly Dictionary<int, UnitView> views = new Dictionary<int, UnitView>();
         BattleUnit selected;
@@ -113,7 +114,9 @@ namespace Aetherweave
             var wv = UI.Panel(hud, new Color(0.07f, 0.058f, 0.049f, 0.85f));
             UI.Size(wv, 760, 66);
             waveText = UI.Text(wv.transform, "", 32, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Italic);
-            UI.Fill(waveText.rectTransform, 24, 0, 16, 0);
+            UI.Fill(waveText.rectTransform, 24, 0, 60, 0);
+            var wsun = Relic.Sun(wv.transform, 60, 4f);
+            wsun.anchorMin = wsun.anchorMax = new Vector2(1, 0.5f); wsun.anchoredPosition = new Vector2(-8, 0);
             var spacer = UI.Node("Spacer", hud); UI.Size(spacer, -1, -1, 1);
             UI.Size(UI.Button(hud, "♪", GameRoot.I.ShowSoundSettings, BtnStyle.Dark, 30), 76, 66);
             BuildElementChart();
@@ -133,10 +136,26 @@ namespace Aetherweave
         /// <summary>A small chart of elemental advantage: arrows point from each element to the one it beats.</summary>
         void BuildElementChart()
         {
-            var box = UI.Image(root, new Color(0.049f, 0.041f, 0.034f, 0.78f), UI.Rounded, "ElementChart");
-            UI.Outline(box, UI.Line, 1);
+            var box = UI.Image(root, new Color(0, 0, 0, 0), null, "ElementChart");
             UI.Place(box.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(20, -92), new Vector2(220, 192));
             box.raycastTarget = false;
+            // the calendar wheel: an obsidian disc in a carved gold ring
+            var wheel = UI.Image(box.transform, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.86f), UI.Circle, "Wheel");
+            UI.Place(wheel.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(110, -100), new Vector2(236, 236));
+            var outer = UI.Image(wheel.transform, UI.GoldDeep, UI.Ring, "Ring");
+            UI.Fill(outer.rectTransform, -6, -6, -6, -6);
+            var inner = UI.Image(wheel.transform, UI.Gold, UI.Ring, "RingInner");
+            UI.Fill(inner.rectTransform, 2, 2, 2, 2);
+            for (int i = 0; i < 20; i++)
+            {
+                var notch = UI.Image(wheel.transform, UI.SandstoneDark, UI.White, "Notch");
+                var nr = notch.rectTransform;
+                nr.anchorMin = nr.anchorMax = new Vector2(0.5f, 0.5f); nr.pivot = new Vector2(0.5f, 0f);
+                nr.sizeDelta = new Vector2(3, 10);
+                nr.localEulerAngles = new Vector3(0, 0, i * 18f);
+                float ang = i * 18f * Mathf.Deg2Rad;
+                nr.anchoredPosition = new Vector2(-Mathf.Sin(ang) * 104f, Mathf.Cos(ang) * 104f);
+            }
             var pos = new Dictionary<Element, Vector2>
             {
                 { Element.Ember, new Vector2(110, -34) },
@@ -192,6 +211,9 @@ namespace Aetherweave
             var bg = UI.Image(dock, Color.white, UI.White, "Bg");
             UI.Fill(bg.rectTransform);
             var g = bg.gameObject.AddComponent<UIGradient>(); g.top = new Color(0.032f, 0.027f, 0.023f, 0f); g.bottom = new Color(0.032f, 0.027f, 0.023f, 0.92f);
+            var who = UI.Image(dock, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.88f), UI.Rounded, "WhoTablet");
+            UI.Trim(who, UI.GoldDeep);
+            UI.Place(who.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(16, 112), new Vector2(1130, 92));
             whoText = UI.Text(dock, "", 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Place(whoText.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(30, 150), new Vector2(1100, 44));
             hintText = UI.Text(dock, "", 22, UI.Mute);
@@ -214,6 +236,12 @@ namespace Aetherweave
             skillCd = UI.Text(skillShade.transform, "", 44, Color.white, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Fill(skillCd.rectTransform);
             var ub = ultBtn.GetComponent<Image>();
+            // the gold sun ring that blazes behind the ultimate once it's ready
+            ultSun = Relic.Sun(ub.transform.parent, 230, 8f);
+            ultSun.anchorMin = ultSun.anchorMax = new Vector2(0.5f, 1); ultSun.anchoredPosition = new Vector2(0, -10 - 78);
+            ultSun.SetAsFirstSibling();
+            ultSun.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            ultSun.gameObject.SetActive(false);
             var ring = UI.Image(ub.transform, new Color(0.184f, 0.152f, 0.128f, 1f), UI.Ring, "Ring");
             UI.Fill(ring.rectTransform, -10, -10, -10, -10);
             ultFill = UI.Image(ub.transform, new Color32(255, 208, 96, 255), UI.Ring, "Energy");
@@ -268,14 +296,22 @@ namespace Aetherweave
             UI.Size(col, size + 20, 190);
             var circle = UI.Image(col, Color.white, UI.Circle, "Circle");
             UI.Place(circle.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(size, size));
-            var g = circle.gameObject.AddComponent<UIGradient>(); g.top = accent; g.bottom = new Color32(26, 13, 38, 255);
-            UI.Outline(circle, UI.Gold, 2);
+            var g = circle.gameObject.AddComponent<UIGradient>(); g.top = accent; g.bottom = UI.Obsidian;
+            // the carved disc rim: deep gold outside, bright gold inside
+            var rimOut = UI.Image(circle.transform, UI.GoldDeep, UI.Ring, "Rim");
+            UI.Fill(rimOut.rectTransform, -7, -7, -7, -7);
+            var rimIn = UI.Image(circle.transform, UI.GoldBright, UI.Ring, "RimInner");
+            UI.Fill(rimIn.rectTransform, -1, -1, -1, -1);
             var ic = UI.Image(circle.transform, Color.white, kind == 2 ? UI.Star : kind == 1 ? UI.Diamond : UI.Diamond, "Icon");
             UI.Fill(ic.rectTransform, size * 0.28f, size * 0.28f, size * 0.28f, size * 0.28f);
             if (kind == 0) { ic.sprite = UI.Diamond; ic.color = new Color(1, 1, 1, 0.85f); ic.rectTransform.localEulerAngles = new Vector3(0, 0, 0); }
             if (kind == 3) { ic.sprite = UI.Shield; ic.color = new Color(1, 1, 1, 0.92f); }
-            labelText = UI.Text(col, label, 24, UI.Ink, TextAnchor.UpperCenter, true, FontStyle.Italic);
-            UI.Place(labelText.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 2), new Vector2(size + 60, 56));
+            var lplate = UI.Image(col, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.9f), UI.Pill, "LabelPlate");
+            UI.Trim(lplate, UI.SandstoneDark);
+            UI.Place(lplate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 4), new Vector2(size + 44, 40));
+            labelText = UI.Text(col, label, 24, UI.Ink, TextAnchor.MiddleCenter, true, FontStyle.Italic);
+            UI.Place(labelText.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 4), new Vector2(size + 40, 40));
+            labelText.resizeTextForBestFit = true; labelText.resizeTextMinSize = 14; labelText.resizeTextMaxSize = UI.PhoneSize(24);
             UI.Shadow(labelText, 2);
             int k = kind;
             var btn = UI.Click(circle, () => Choose(k));
@@ -369,6 +405,7 @@ namespace Aetherweave
                 v.ultGlow.gameObject.SetActive(false); v.ultRim.gameObject.SetActive(false);
             }
             v.frame = UI.Image(v.rt, ec, UI.Rounded, "Frame");
+            UI.Trim(v.frame, UI.GoldDeep);
             UI.Place(v.frame.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(w, h));
             var box = Widgets.PortraitBox(v.frame.transform, u.Art, Color.white);
             UI.Fill(box.rectTransform, 4, 4, 4, 4);
@@ -524,11 +561,13 @@ namespace Aetherweave
             {
                 var u = order[i];
                 float s = i == 0 ? 100 : 78;
-                var holder = UI.Image(timeline, u.isHero ? (Color)new Color32(90, 160, 255, 255) : (Color)new Color32(255, 90, 74, 255), UI.RoundedSmall, "T");
+                var holder = UI.Image(timeline, UI.Panel1, UI.RoundedSmall, "T");
                 UI.Size(holder, s, s);
-                if (i == 0) UI.Outline(holder, Color.white, 4);
                 var pb = Widgets.PortraitBox(holder.transform, u.Art, u.Tint);
-                UI.Fill(pb.rectTransform, 4, 4, 4, 4);
+                UI.Fill(pb.rectTransform, 5, 5, 5, 5);
+                // trim over the portrait edge: gold for whoever acts now, else jade (ally) or red (enemy)
+                var tt0 = UI.Image(holder.transform, i == 0 ? UI.GoldBright : u.isHero ? UI.JadeBright : (Color)new Color32(230, 70, 60, 255), UI.TrimSmall, "Side");
+                UI.Fill(tt0.rectTransform);
                 if (i < 2)
                 {
                     var tag = UI.Image(holder.transform, i == 0 ? (Color)UI.Gold : new Color(0.091f, 0.076f, 0.064f, 0.9f), UI.Pill, "Tag");
@@ -684,6 +723,7 @@ namespace Aetherweave
             skillBtn.GetComponent<Image>().SetVerticesDirty();
             ultFill.fillAmount = u.energy / Cfg.ultimateCost;
             ultBtn.GetComponent<Image>().color = eng.CanUse(u, ActionKind.Ultimate) ? Color.white : new Color(0.55f, 0.55f, 0.55f, 1);
+            if (ultSun != null) ultSun.gameObject.SetActive(eng.CanUse(u, ActionKind.Ultimate));
         }
 
         // ---------- events ----------
