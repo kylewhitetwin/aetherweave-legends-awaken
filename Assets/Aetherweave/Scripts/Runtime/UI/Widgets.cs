@@ -123,6 +123,7 @@ namespace Aetherweave
             }
             else UI.Place(name.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(10, 30), new Vector2(180, 28));
             name.resizeTextForBestFit = true; name.resizeTextMinSize = 11; name.resizeTextMaxSize = 20; name.horizontalOverflow = HorizontalWrapMode.Wrap;
+            name.verticalOverflow = VerticalWrapMode.Truncate; // lets best fit shrink a long name onto one line instead of wrapping over the stars
             UI.Shadow(name, 2);
             float ss = painted ? 13 : 16;
             var stars = AscensionUI.Stars(root.transform, c, ss);
@@ -372,6 +373,7 @@ namespace Aetherweave
         {
             var g = UI.Node("Grid", parent);
             var grid = UI.Grid(g, cell, new Vector2(16, 16));
+            grid.childAlignment = TextAnchor.UpperCenter;   // rows sit centred, not hard left with a gap on the right
             grid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             int cols = Mathf.Max(1, Mathf.FloorToInt((width + 16) / (cell.x + 16)));
             grid.constraintCount = cols;
