@@ -371,7 +371,7 @@ namespace Aetherweave
         }
     }
 
-    /// <summary>The summon animation: summoning circle, reveal flash, 5-star splash, then the results cards.</summary>
+    /// <summary>The summon animation: the cinematic for the best rarity (the drawn circle if it can't play), 5-star splash, then the results cards.</summary>
     public static class GachaSequence
     {
         static bool tapped, backPressed;
@@ -388,54 +388,58 @@ namespace Aetherweave
             Color gc = UI.RarityColor(top);
             Busy = true;
             var o = GameRoot.I.Overlay("Gacha");
-            var bg = UI.Image(o, new Color32(7, 3, 15, 255), UI.White, "Bg");
-            UI.Fill(bg.rectTransform);
-            var glow = UI.Image(o, new Color(0.3f, 0.15f, 0.55f, 0.8f), UI.Soft, "Glow");
-            UI.Place(glow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1800, 1800));
-            var sigil = UI.Node("Sigil", o);
-            UI.Place(sigil, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(700, 700));
-            var r1 = UI.Image(sigil, gc, UI.Ring, "Ring1"); UI.Fill(r1.rectTransform);
-            var r2 = UI.Image(sigil, gc * new Color(1, 1, 1, 0.6f), UI.Ring, "Ring2"); UI.Fill(r2.rectTransform, 60, 60, 60, 60);
-            var r3 = UI.Image(sigil, Color.white, UI.Ring, "Ring3"); UI.Fill(r3.rectTransform, 160, 160, 160, 160);
-            var star = UI.Image(sigil, gc * new Color(1, 1, 1, 0.5f), UI.Star, "Star"); UI.Fill(star.rectTransform, 170, 170, 170, 170);
-            var core = UI.Image(sigil, Color.white, UI.Soft, "Core"); UI.Fill(core.rectTransform, 260, 260, 260, 260);
-            var hint = UI.Text(o, "Tap to reveal", 34, UI.Gold, TextAnchor.MiddleCenter, true);
-            UI.Place(hint.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 90), new Vector2(800, 60));
-            // the cinematic for the pull's best rarity loads while the circle spins
-            var cine = SummonCinematic.Prepare(top);
-            tapped = false;
-            UI.Hit(o, () => tapped = true);
-            AudioManager.I.Sfx("charge");
-            float t = 0;
-            System.Action<float> spin = dt =>
-            {
-                t += dt;
-                r1.transform.localEulerAngles = new Vector3(0, 0, t * 40);
-                r2.transform.localEulerAngles = new Vector3(0, 0, -t * 60);
-                star.transform.localEulerAngles = new Vector3(0, 0, t * 25);
-                hint.color = new Color(UI.Gold.r, UI.Gold.g, UI.Gold.b, 0.5f + 0.5f * Mathf.Sin(t * 5));
-                sigil.localScale = Vector3.one * (1 + t * 0.05f);
-            };
-            while (!tapped && t < 2.4f) { spin(Time.unscaledDeltaTime); yield return null; }
 
+            // straight into the video for the pull's best rarity: the screen dips to black while it loads
             RectTransform whiteOut = null;
+            var cine = SummonCinematic.Prepare(top);
             if (cine != null)
             {
-                // a slow phone may still be loading: keep the circle spinning a little longer
-                hint.text = "";
+                var dip = CoverScreen.On(UI.Image(o, new Color(0, 0, 0, 0), UI.White, "Dip"));
+                dip.raycastTarget = true;
+                AudioManager.I.Duck(0f, 0.4f);
                 float wait = 0;
-                while (!cine.Ready && !cine.Failed && wait < 2f) { wait += Time.unscaledDeltaTime; spin(Time.unscaledDeltaTime); yield return null; }
+                while (wait < 0.25f || (!cine.Ready && !cine.Failed && wait < 2.5f))
+                {
+                    wait += Time.unscaledDeltaTime;
+                    dip.color = new Color(0, 0, 0, UI.EaseOut(Mathf.Clamp01(wait / 0.25f)));
+                    yield return null;
+                }
                 if (cine.Ready && !cine.Failed)
                 {
                     var holder = new RectTransform[1];
-                    yield return Cinematic(o, sigil, core, cine, top, holder);
+                    yield return Cinematic(o, cine, top, holder);
                     whiteOut = holder[0];
                 }
                 cine.Dispose();
+                if (whiteOut == null) UI.Clear(o);
             }
 
+            // backup when a video is missing or won't load: the drawn summoning circle and flash
             if (whiteOut == null)
             {
+                var bg = UI.Image(o, new Color32(7, 3, 15, 255), UI.White, "Bg");
+                UI.Fill(bg.rectTransform);
+                bg.raycastTarget = true;
+                var glow = UI.Image(o, new Color(0.3f, 0.15f, 0.55f, 0.8f), UI.Soft, "Glow");
+                UI.Place(glow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1800, 1800));
+                var sigil = UI.Node("Sigil", o);
+                UI.Place(sigil, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(700, 700));
+                var r1 = UI.Image(sigil, gc, UI.Ring, "Ring1"); UI.Fill(r1.rectTransform);
+                var r2 = UI.Image(sigil, gc * new Color(1, 1, 1, 0.6f), UI.Ring, "Ring2"); UI.Fill(r2.rectTransform, 60, 60, 60, 60);
+                var r3 = UI.Image(sigil, Color.white, UI.Ring, "Ring3"); UI.Fill(r3.rectTransform, 160, 160, 160, 160);
+                var star = UI.Image(sigil, gc * new Color(1, 1, 1, 0.5f), UI.Star, "Star"); UI.Fill(star.rectTransform, 170, 170, 170, 170);
+                var core = UI.Image(sigil, Color.white, UI.Soft, "Core"); UI.Fill(core.rectTransform, 260, 260, 260, 260);
+                AudioManager.I.Sfx("charge");
+                float t = 0;
+                while (t < 1.2f)
+                {
+                    t += Time.unscaledDeltaTime;
+                    r1.transform.localEulerAngles = new Vector3(0, 0, t * 40);
+                    r2.transform.localEulerAngles = new Vector3(0, 0, -t * 60);
+                    star.transform.localEulerAngles = new Vector3(0, 0, t * 25);
+                    sigil.localScale = Vector3.one * (1 + t * 0.05f);
+                    yield return null;
+                }
                 AudioManager.I.Sfx("reveal" + top); if (top >= 5) Haptics.Big(); else if (top == 4) Haptics.Ultimate();
                 var flash = UI.Image(o, gc, UI.Soft, "Burst");
                 UI.Place(flash.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(400, 400));
@@ -571,25 +575,13 @@ namespace Aetherweave
         }
 
         /// <summary>
-        /// Plays the summon cinematic full screen. The circle collapses into a dip to black, the clip
-        /// fades in, and its own white flash at the end is caught by a white layer that stays up
+        /// Plays the summon cinematic full screen from black. The clip fades in, and its own white flash at the end is caught by a white layer that stays up
         /// (returned in whiteOut) while the next screen is built underneath it.
         /// </summary>
-        static IEnumerator Cinematic(RectTransform o, RectTransform sigil, Image core, SummonCinematic cine, int top, RectTransform[] whiteOut)
+        static IEnumerator Cinematic(RectTransform o, SummonCinematic cine, int top, RectTransform[] whiteOut)
         {
             AudioManager.I.Duck(0f, 0.4f);
             Haptics.Tick();
-
-            // the circle pulls in on itself as the screen dips to black
-            var dip = CoverScreen.On(UI.Image(o, new Color(0, 0, 0, 0), UI.White, "Dip"));
-            var s0 = sigil.localScale;
-            yield return UI.TweenRoutine(0.35f, k =>
-            {
-                sigil.localScale = s0 * Mathf.Lerp(1f, 0.15f, k * k);
-                if (core != null) core.rectTransform.localScale = Vector3.one * (1 + 1.5f * k);
-                dip.color = new Color(0, 0, 0, UI.EaseOut(k));
-            });
-
             UI.Clear(o);
             var black = CoverScreen.On(UI.Image(o, Color.black, UI.White, "Black"));
             black.raycastTarget = true;
