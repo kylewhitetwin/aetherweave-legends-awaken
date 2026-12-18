@@ -99,3 +99,4 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomor
 - Lodge: gifts moved here from Bond & Stories; Today's hearts bar spaced inside its frame (`Widgets.HeartPool`).
 - Open ideas (not approved): Train discards leftover EXP (bug) and is always worse than Tonics; bond may need more Treat sources.
 - A shareable summary of the game and plans is the Claude doc "Aetherweave: Legends Awaken — game summary and handoff".
+- **Shop music:** `ShopScreen.MusicClip` plays `GameDatabase.shopMusic`, else `Resources/Music/shop` (else home music). The owner's placeholder is a commercial track (Wizardry Variants Daphne, "Adventurers Guild"), on the PC only and git-ignored; replace it before any public release.
