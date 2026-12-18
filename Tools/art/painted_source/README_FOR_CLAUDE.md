@@ -19,6 +19,9 @@ sizes requested, plus 8 bonus class icons. 36 PNGs total.
   sym_debuff, sym_advantage, ctl_close/back/chevron_right/plus/info/lock/
   check/auto/speed/retreat/skip/hide/advance, ctl_toggle_on/off,
   ctl_slider_thumb (+ 2 contact sheets)
+- `mockups-extra/` — Style 1 mockups for previously unmocked screens:
+  events, mail-login, build-team, interact-bond, stage-results,
+  hero-ascend-skills (1600x900; names/numbers illustrative, bind real data)
 - `fonts/` — Cinzel + Alegreya Sans + Alegreya Italic TTFs (OFL, licenses
   included) with FONTS_README.md Unity/TextMeshPro setup notes
 
