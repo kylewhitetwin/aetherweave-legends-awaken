@@ -21,12 +21,16 @@ namespace Aetherweave
         {
             var db = Game.DB;
             started = Time.unscaledTime;
-            var bg = UI.Cover(root, db.titleBackground != null ? db.titleBackground : db.keyArt, new Color(0.55f, 0.5f, 0.62f, 1f));
+            var bg = UI.Cover(root, db.titleBackground != null ? db.titleBackground : db.keyArt, new Color(0.82f, 0.74f, 0.64f, 1f)); // warm sunrise light on the key art
             art = bg.rectTransform;
             var shade = UI.Image(root, Color.white, UI.White, "Shade");
             UI.Fill(shade.rectTransform);
             var g = shade.gameObject.AddComponent<UIGradient>();
-            g.top = new Color(0.049f, 0.041f, 0.034f, 0.35f); g.bottom = new Color(0.049f, 0.041f, 0.034f, 0.92f);
+            g.top = new Color(0.09f, 0.07f, 0.06f, 0.2f); g.bottom = new Color(0.09f, 0.07f, 0.06f, 0.88f);
+
+            // red woven temple banners hanging at both edges
+            Relic.Pennant(root, new Vector2(0, 1), new Vector2(110, 0), new Vector2(120, 520));
+            Relic.Pennant(root, new Vector2(1, 1), new Vector2(-110, 0), new Vector2(120, 520));
 
             // embers
             var rng = new System.Random(7);
@@ -50,23 +54,40 @@ namespace Aetherweave
             {
                 var glow = UI.Image(logo, new Color(1f, 0.72f, 0.3f, 0.35f), UI.Soft, "Glow");
                 UI.Place(glow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1500, 420));
-                var t = UI.Text(logo, db.gameTitle.ToUpperInvariant(), 150, UI.Gold, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                // the sun-disc medallion behind the name, turning slowly
+                var sun = Relic.Sun(logo, 400, 4f);
+                sun.anchoredPosition = new Vector2(0, 50);
+                foreach (var im in sun.GetComponentsInChildren<Image>()) im.color = new Color(im.color.r, im.color.g, im.color.b, im.color.a * 0.55f);
+                // carved gold lettering with the aether thread woven through it
+                var t = UI.Text(logo, db.gameTitle.ToUpperInvariant(), 150, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                var tg = t.gameObject.AddComponent<UIGradient>(); tg.top = UI.GoldBright; tg.bottom = UI.GoldDeep;
                 UI.Shadow(t, 8);
                 var o = t.gameObject.AddComponent<Outline>(); o.effectColor = new Color32(60, 28, 8, 255); o.effectDistance = new Vector2(3, -3);
                 UI.Place(t.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 40), new Vector2(1500, 180));
+                var thread = Relic.AetherThread(logo, 1240, 38, 9);
+                thread.anchoredPosition = new Vector2(0, 30);
                 var line = UI.Image(logo, UI.Gold, UI.White, "Rule");
                 UI.Place(line.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -60), new Vector2(760, 3));
                 var gemL = UI.Image(logo, UI.Gold, UI.Diamond, "Gem"); UI.Place(gemL.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -60), new Vector2(26, 26));
-                var s = UI.Text(logo, db.titleSubtitle, 56, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Italic);
+                var s = UI.Text(logo, db.titleSubtitle, 56, UI.Ink, TextAnchor.MiddleCenter, true, FontStyle.Italic);
                 UI.Shadow(s, 4);
                 UI.Place(s.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -120), new Vector2(1200, 80));
             }
 
-            prompt = UI.Text(root, "Tap to begin", 40, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            // "Tap to begin" on an obsidian tablet, crowned by a small sun
+            var tablet = Relic.Tablet(root, new Vector2(560, 110));
+            UI.Place(tablet.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 200), new Vector2(560, 110));
+            var crown = Relic.Sun(tablet.transform, 64, 10f);
+            crown.anchorMin = crown.anchorMax = new Vector2(0.5f, 1f); crown.anchoredPosition = new Vector2(0, 6);
+            prompt = UI.Text(tablet.transform, UI.ByDevice("Tap to begin", "Click to begin"), 46, UI.Parchment, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Shadow(prompt, 3);
-            UI.Place(prompt.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 220), new Vector2(800, 60));
-            var info = UI.Text(root, "Player " + Game.Save.playerName + "  ·  ID " + Account.PlayerId + "  ·  v" + Application.version, 20, UI.Mute, TextAnchor.LowerRight);
-            UI.Place(info.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-30, 24), new Vector2(1000, 30));
+            UI.Fill(prompt.rectTransform, 10, 8, 10, 4);
+            // player ID and version on a small stepped plaque
+            string infoText = "Player " + Game.Save.playerName + "  ·  ID " + Account.PlayerId + "  ·  v" + Application.version;
+            var plaque = Relic.Tablet(root, new Vector2(Mathf.Max(360, infoText.Length * 11 + 60), 46), true);
+            UI.Place(plaque.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-30, 24), plaque.rectTransform.sizeDelta);
+            var info = UI.Text(plaque.transform, infoText, 20, UI.Parchment, TextAnchor.MiddleCenter);
+            UI.Fill(info.rectTransform, 14, 0, 14, 0);
 
             var hit = UI.Image(root, new Color(0, 0, 0, 0), null, "Tap");
             UI.Fill(hit.rectTransform);
@@ -90,7 +111,7 @@ namespace Aetherweave
             float e = 1 - Mathf.Pow(1 - intro, 3);
             logo.localScale = Vector3.one * (0.85f + 0.15f * e + Mathf.Sin(t * 1.2f) * 0.008f);
             art.localScale = Vector3.one * (1.06f + Mathf.Sin(t * 0.15f) * 0.03f);
-            if (prompt != null) prompt.color = new Color(1, 1, 1, intro * (0.45f + 0.55f * Mathf.Abs(Mathf.Sin(t * 1.8f))));
+            if (prompt != null) prompt.color = new Color(UI.Parchment.r, UI.Parchment.g, UI.Parchment.b, intro * (0.55f + 0.45f * Mathf.Abs(Mathf.Sin(t * 1.8f))));
             for (int i = 0; i < motes.Count; i++)
             {
                 var d = moteData[i];

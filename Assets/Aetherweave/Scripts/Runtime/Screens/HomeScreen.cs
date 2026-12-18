@@ -21,7 +21,7 @@ namespace Aetherweave
         public override void Build()
         {
             var db = Game.DB;
-            var bg = UI.Cover(root, HomeBackground(), new Color(0.42f, 0.38f, 0.5f, 1f));
+            var bg = UI.Cover(root, HomeBackground(), new Color(0.62f, 0.56f, 0.5f, 1f)); // warm light
             var dim = UI.Image(root, Color.white, UI.White, "Shade");
             UI.Fill(dim.rectTransform);
             var g = dim.gameObject.AddComponent<UIGradient>();
@@ -57,25 +57,13 @@ namespace Aetherweave
                 // the Weaver's Path: the 7-day beginner missions
                 var pb = RoundIcon(bar, "nav_campaign", "Path", WeaversPathUI.Show);
                 int ready = WeaversPath.Claimable();
-                if (ready > 0)
-                {
-                    var pd = UI.Image(pb.transform, UI.Red, UI.Circle, "Dot");
-                    UI.Place(pd.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-10, -8), new Vector2(30, 30));
-                    var pn = UI.Text(pd.transform, ready > 9 ? "9+" : ready.ToString(), 18, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
-                    UI.Fill(pn.rectTransform);
-                }
+                if (ready > 0) Relic.GemDot(pb.transform); // something to claim: a red gem, not a number
             }
             RoundIcon(bar, "background", "Backdrop", PickBackground);
             RoundIcon(bar, "login", "Login", () => { if (Unlocks.Gate(Feature.Login)) ShowLogin(Game.Save.loginDay, false); });
             var mail = RoundIcon(bar, "mail", "Mail", MailUI.Show);
             int waiting = MailSys.Waiting;
-            if (waiting > 0)
-            {
-                var dot = UI.Image(mail.transform, UI.Red, UI.Circle, "Dot");
-                UI.Place(dot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-10, -8), new Vector2(30, 30));
-                var n = UI.Text(dot.transform, waiting > 9 ? "9+" : waiting.ToString(), 18, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
-                UI.Fill(n.rectTransform);
-            }
+            if (waiting > 0) Relic.GemDot(mail.transform);
         }
 
         static Button RoundIcon(Transform parent, string key, string label, Action onClick)
@@ -219,7 +207,8 @@ namespace Aetherweave
             UI.Shadow(bubble, 6);
             var tail = UI.Image(bubble.transform, new Color32(255, 248, 234, 255), UI.Diamond, "Tail");
             UI.Place(tail.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(34, 34));
-            bubbleName = UI.Text(bubble.transform, c.ShortName, 20, new Color32(138, 90, 32, 255), TextAnchor.UpperLeft, false, FontStyle.Bold);
+            UI.Trim(bubble, UI.Sandstone);
+            bubbleName = UI.Text(bubble.transform, c.ShortName, 21, UI.BannerRed, TextAnchor.UpperLeft, true, FontStyle.Bold); // speaker names are red
             UI.Fill(bubbleName.rectTransform, 26, 14, 26, 100);
             bubbleText = UI.Text(bubble.transform, "", 30, new Color32(42, 26, 16, 255), TextAnchor.UpperLeft, true, FontStyle.Italic);
             UI.Fill(bubbleText.rectTransform, 26, 44, 26, 12);
@@ -243,6 +232,14 @@ namespace Aetherweave
             UI.Size(st, 170, 54);
             var ch = UI.Button(plate.transform, "Change", PickCompanion, BtnStyle.Dark, 22);
             UI.Size(ch, 140, 54);
+            // sun medallions capping both ends of the nameplate
+            foreach (var side in new[] { 0f, 1f })
+            {
+                var sn = Relic.Sun(plate.transform, 64);
+                sn.anchorMin = sn.anchorMax = new Vector2(side, 0.5f);
+                sn.anchoredPosition = new Vector2(side < 0.5f ? -30 : 30, 0); // outside the plate, clear of the buttons
+                sn.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            }
 
             Say(c, db().Greeting(c.personality, DateTime.Now.Hour));
             tipAt = Time.unscaledTime + 5f; // after the greeting, a suggestion
@@ -297,6 +294,9 @@ namespace Aetherweave
             crt.anchorMin = crt.anchorMax = new Vector2(1, 0.5f); crt.pivot = new Vector2(1, 0.5f);
             crt.sizeDelta = new Vector2(620, 560); crt.anchoredPosition = new Vector2(-40, 10);
             UI.Outline(card, UI.Gold, 2);
+            // the shrine frame: red woven banners at both sides and a sun medallion on top
+            Relic.Pennant(card.transform, new Vector2(0, 1), new Vector2(-4, -10), new Vector2(44, 300));
+            Relic.Pennant(card.transform, new Vector2(1, 1), new Vector2(4, -10), new Vector2(44, 300));
 
             // banner art, 16:9, tap to summon
             var art = Widgets.PortraitBox(card.transform, featured != null ? featured.image : Game.DB.keyArt, Color.white, "Art");
@@ -304,8 +304,12 @@ namespace Aetherweave
             UI.Outline(art, UI.GoldDark, 2);
             UI.Click(art, () => GameRoot.I.Navigate(ScreenId.Summon));
 
+            var crown = Relic.Sun(card.transform, 96, 6f);
+            crown.anchorMin = crown.anchorMax = new Vector2(0.5f, 1f); crown.anchoredPosition = new Vector2(0, 4);
+            var tagGem = UI.Image(card.transform, UI.Gold, UI.Diamond, "TagGem");
+            UI.Place(tagGem.rectTransform, new Vector2(0, 1), new Vector2(0, 0.5f), new Vector2(24, -370), new Vector2(14, 14));
             var tag = UI.Text(card.transform, featured != null && featured.limited ? "LIMITED BANNER" : "SUMMON", 20, UI.Gold, TextAnchor.UpperLeft, false, FontStyle.Bold);
-            UI.Place(tag.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -356), new Vector2(570, 28));
+            UI.Place(tag.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(44, -356), new Vector2(550, 28));
             var title = UI.Text(card.transform, featured != null ? featured.name : "Summon", 36, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Bold);
             UI.Place(title.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -384), new Vector2(570, 46));
             if (featured != null && !string.IsNullOrEmpty(featured.subtitle))
@@ -315,6 +319,12 @@ namespace Aetherweave
             }
             var go = UI.Button(card.transform, "Summon", () => GameRoot.I.Navigate(ScreenId.Summon), BtnStyle.Teal, 30);
             UI.Place(go.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(580, 72));
+            // small suns either side of the word, as on the kit's aether button
+            foreach (var x in new[] { -110f, 110f })
+            {
+                var sn = Relic.Sun(go.transform, 40, x < 0 ? 12f : -12f, new Color32(6, 90, 84, 255));
+                sn.anchoredPosition = new Vector2(x, 0);
+            }
         }
 
         void PickCompanion()

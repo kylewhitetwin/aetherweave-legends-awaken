@@ -1,0 +1,172 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aetherweave
+{
+    /// <summary>
+    /// Sun Temple Relic ornaments drawn from code: sun-disc medallions, red gem notification dots, woven red pennants,
+    /// obsidian tablets and the turquoise aether thread. Motion stops when Settings > Battery saver is on (the reduced-motion path).
+    /// </summary>
+    public static class Relic
+    {
+        static bool Still { get { return Settings.BatterySaver; } }
+
+        /// <summary>A sun-disc medallion: gold rays around a carved ring and a bright core. Spins slowly when spin != 0.</summary>
+        public static RectTransform Sun(Transform parent, float size, float spin = 0f, Color? tint = null)
+        {
+            var c = tint ?? UI.Gold;
+            var root = UI.Node("Sun", parent);
+            UI.Place(root, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(size, size));
+            var rays = UI.Node("Rays", root);
+            UI.Fill(rays);
+            for (int i = 0; i < 12; i++)
+            {
+                var r = UI.Image(rays, i % 2 == 0 ? c : UI.GoldDeep, UI.Diamond, "Ray");
+                var rt = r.rectTransform;
+                rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+                rt.pivot = new Vector2(0.5f, 0f);
+                float len = i % 2 == 0 ? 0.5f : 0.4f;
+                rt.sizeDelta = new Vector2(size * 0.16f, size * len);
+                rt.anchoredPosition = Vector2.zero;
+                rt.localEulerAngles = new Vector3(0, 0, i * 30f);
+            }
+            var disc = UI.Image(root, UI.GoldDeep, UI.Circle, "Disc");
+            UI.Place(disc.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(size * 0.56f, size * 0.56f));
+            var ring = UI.Image(root, UI.GoldBright, UI.Ring, "Ring");
+            UI.Place(ring.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(size * 0.56f, size * 0.56f));
+            var core = UI.Image(root, c, UI.Circle, "Core");
+            UI.Place(core.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(size * 0.34f, size * 0.34f));
+            var shine = UI.Image(core.transform, new Color(1f, 0.97f, 0.85f, 0.7f), UI.Soft, "Shine");
+            UI.Place(shine.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-size * 0.04f, size * 0.04f), new Vector2(size * 0.24f, size * 0.24f));
+            if (spin != 0f) rays.gameObject.AddComponent<RelicSpin>().degreesPerSecond = spin;
+            return root;
+        }
+
+        /// <summary>The kit's notification mark: a small red gem, never a numbered badge.</summary>
+        public static Image GemDot(Transform parent, float size = 22f)
+        {
+            var gem = UI.Image(parent, UI.BannerRed, UI.Diamond, "GemDot");
+            UI.Place(gem.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -10), new Vector2(size, size));
+            var edge = UI.Image(gem.transform, UI.GoldBright, UI.Diamond, "Edge");
+            UI.Fill(edge.rectTransform, -2, -2, -2, -2);
+            edge.transform.SetAsFirstSibling();
+            // the gem sits on its gold setting: draw the setting first, then the gem face over it
+            var face = UI.Image(gem.transform, new Color32(255, 90, 110, 255), UI.Diamond, "Face");
+            UI.Fill(face.rectTransform, 2, 2, 2, 2);
+            var glint = UI.Image(face.transform, new Color(1, 1, 1, 0.75f), UI.Soft, "Glint");
+            UI.Place(glint.rectTransform, new Vector2(0.4f, 0.65f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(size * 0.4f, size * 0.4f));
+            gem.color = new Color(0, 0, 0, 0); // the setting and face carry the colour
+            return gem;
+        }
+
+        /// <summary>A red woven banner hanging from the top of `parent`: stepped red cloth, gold trim and a gold gem.
+        /// Sways gently when sway is true.</summary>
+        public static RectTransform Pennant(Transform parent, Vector2 anchor, Vector2 pos, Vector2 size, bool sway = true)
+        {
+            var holder = UI.Node("Pennant", parent);
+            UI.Place(holder, anchor, new Vector2(0.5f, 1f), pos, size);
+            holder.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            var cloth = UI.Image(holder, Color.white, UI.Rounded, "Cloth");
+            UI.Fill(cloth.rectTransform);
+            var g = cloth.gameObject.AddComponent<UIGradient>(); g.top = UI.BannerRed; g.bottom = UI.BannerRedDeep;
+            UI.Trim(cloth, UI.GoldDeep);
+            // woven stripes
+            for (int i = 1; i <= 3; i++)
+            {
+                var band = UI.Image(cloth.transform, new Color(0, 0, 0, 0.18f), UI.White, "Weave");
+                var rt = band.rectTransform;
+                rt.anchorMin = new Vector2(0, 1 - i * 0.24f); rt.anchorMax = new Vector2(1, 1 - i * 0.24f);
+                rt.sizeDelta = new Vector2(-size.x * 0.3f, 4); rt.anchoredPosition = Vector2.zero;
+            }
+            var gem = UI.Image(cloth.transform, UI.GoldBright, UI.Diamond, "Gem");
+            UI.Place(gem.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(0, size.x * 0.35f), new Vector2(size.x * 0.4f, size.x * 0.4f));
+            if (sway) holder.gameObject.AddComponent<RelicSway>();
+            return holder;
+        }
+
+        /// <summary>An obsidian tablet with carved gold trim and its contents centred (title prompts, plaques).</summary>
+        public static Image Tablet(Transform parent, Vector2 size, bool small = false)
+        {
+            var img = UI.Image(parent, UI.PanelColor, small ? UI.Pill : UI.Rounded, "Tablet");
+            UI.Trim(img, small ? UI.SandstoneDark : UI.Gold);
+            img.rectTransform.sizeDelta = size;
+            return img;
+        }
+
+        /// <summary>The signature turquoise aether thread: a glowing wave of `width` that drifts slowly. Use sparingly.</summary>
+        public static RectTransform AetherThread(Transform parent, float width, float amplitude, float thickness = 10f)
+        {
+            var root = UI.Node("AetherThread", parent);
+            UI.Place(root, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(width, amplitude * 2 + thickness * 4));
+            root.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            var fx = root.gameObject.AddComponent<RelicThread>();
+            fx.Build(width, amplitude, thickness);
+            return root;
+        }
+    }
+
+    /// <summary>Slow rotation for sun discs. Holds still on Battery saver.</summary>
+    public class RelicSpin : MonoBehaviour
+    {
+        public float degreesPerSecond = 6f;
+        void Update()
+        {
+            if (Settings.BatterySaver) return;
+            transform.localEulerAngles = new Vector3(0, 0, transform.localEulerAngles.z - degreesPerSecond * Time.unscaledDeltaTime);
+        }
+    }
+
+    /// <summary>A gentle hanging sway for banners. Holds still on Battery saver.</summary>
+    public class RelicSway : MonoBehaviour
+    {
+        float seed;
+        void Awake() { seed = Random.value * 10f; }
+        void Update()
+        {
+            if (Settings.BatterySaver) { transform.localEulerAngles = Vector3.zero; return; }
+            transform.localEulerAngles = new Vector3(0, 0, Mathf.Sin(Time.unscaledTime * 0.8f + seed) * 1.6f);
+        }
+    }
+
+    /// <summary>Draws the aether thread as a chain of soft glowing beads along two crossing sine waves.</summary>
+    public class RelicThread : MonoBehaviour
+    {
+        const int Beads = 64;
+        RectTransform[] a, b;
+        Image[] ia, ib;
+        float w, amp, thick;
+
+        public void Build(float width, float amplitude, float thickness)
+        {
+            w = width; amp = amplitude; thick = thickness;
+            a = new RectTransform[Beads]; b = new RectTransform[Beads];
+            ia = new Image[Beads]; ib = new Image[Beads];
+            for (int i = 0; i < Beads; i++)
+            {
+                ia[i] = UI.Image(transform, UI.Aether, UI.Soft, "Bead"); a[i] = ia[i].rectTransform;
+                ib[i] = UI.Image(transform, new Color(0.72f, 1f, 0.96f, 1f), UI.Soft, "Bead"); b[i] = ib[i].rectTransform;
+                a[i].anchorMin = a[i].anchorMax = b[i].anchorMin = b[i].anchorMax = new Vector2(0.5f, 0.5f);
+            }
+            Layout(0f);
+        }
+
+        void Update() { if (!Settings.BatterySaver) Layout(Time.unscaledTime); }
+
+        void Layout(float t)
+        {
+            for (int i = 0; i < Beads; i++)
+            {
+                float u = i / (float)(Beads - 1);
+                float x = (u - 0.5f) * w;
+                float fade = Mathf.Sin(u * Mathf.PI); // thin out at both ends
+                float y1 = Mathf.Sin(u * Mathf.PI * 3f + t * 0.9f) * amp * fade;
+                float y2 = Mathf.Sin(u * Mathf.PI * 3f + t * 0.9f + 2.4f) * amp * 0.55f * fade;
+                float s = thick * (1.6f + fade * 1.8f);
+                a[i].anchoredPosition = new Vector2(x, y1); a[i].sizeDelta = new Vector2(s * 2.2f, s * 2.2f);
+                b[i].anchoredPosition = new Vector2(x, y2); b[i].sizeDelta = new Vector2(s * 1.2f, s * 1.2f);
+                ia[i].color = new Color(UI.Aether.r, UI.Aether.g, UI.Aether.b, 0.7f * fade);
+                ib[i].color = new Color(0.72f, 1f, 0.96f, 0.85f * fade);
+            }
+        }
+    }
+}
