@@ -184,6 +184,68 @@ namespace Aetherweave
             GameRoot.I.Navigate(ScreenId.HeroDetail, other);
         }
 
+        // the hero's speech bubble under the portrait: tap it for the next line, as on Home
+        Text sayText;
+        Coroutine typing;
+        int sayAt = -1;
+
+        void SpeechBubble()
+        {
+            var lines = c.tapLines;
+            if (lines == null || lines.Count == 0) return;
+            var cream = new Color32(255, 248, 234, 255);
+            var bubble = UI.Image(root, cream, UI.ParchmentTablet, "Bubble");
+            // fills the space under the portrait, down to the foot of the screen
+            bubble.rectTransform.anchorMin = new Vector2(0, 0); bubble.rectTransform.anchorMax = new Vector2(0, 1);
+            bubble.rectTransform.offsetMin = new Vector2(40, 20); bubble.rectTransform.offsetMax = new Vector2(660, -748);
+            UI.Shadow(bubble, 6);
+            var tail = UI.Image(bubble.transform, cream, UI.Diamond, "Tail");   // points up at the hero
+            UI.Place(tail.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(34, 34));
+            UI.Trim(bubble, UI.Sandstone);
+            var who = UI.Text(bubble.transform, c.ShortName, 21, UI.BannerRed, TextAnchor.UpperLeft, true, FontStyle.Bold);
+            UI.Fill(who.rectTransform, 26, 12, 26, -1);
+            who.rectTransform.anchorMin = new Vector2(0, 1); who.rectTransform.offsetMin = new Vector2(26, -40);
+            var more = UI.Text(bubble.transform, lines.Count > 1 ? "Tap for more ›" : "", 18, new Color32(138, 90, 32, 255), TextAnchor.UpperRight, false, FontStyle.Bold);
+            UI.Fill(more.rectTransform, 26, 12, 26, -1);
+            more.rectTransform.anchorMin = new Vector2(0, 1); more.rectTransform.offsetMin = new Vector2(26, -40);
+            sayText = UI.Text(bubble.transform, "", 28, new Color32(42, 26, 16, 255), TextAnchor.UpperLeft, true, FontStyle.Italic);
+            UI.Fill(sayText.rectTransform, 26, 44, 26, 12);
+            sayText.resizeTextForBestFit = true; sayText.resizeTextMinSize = 16; sayText.resizeTextMaxSize = 28;
+            UI.Click(bubble, () => { AudioManager.I.Sfx("click"); NextLine(); }, false);
+            // a new visit starts on a random line; switching tabs keeps the line that was showing
+            sayAt = sayAt < 0 ? UnityEngine.Random.Range(0, lines.Count) - 1 : sayAt - 1;
+            NextLine();
+        }
+
+        void NextLine()
+        {
+            var lines = c.tapLines;
+            if (sayText == null || lines == null || lines.Count == 0) return;
+            sayAt = (sayAt + 1) % lines.Count;
+            if (typing != null) GameRoot.I.StopCoroutine(typing);
+            typing = GameRoot.I.StartCoroutine(TypeLine(lines[sayAt]));
+        }
+
+        System.Collections.IEnumerator TypeLine(string line)
+        {
+            sayText.text = "";
+            bool babble = AudioManager.I.VoicesOn;
+            if (babble) Voice.Speak(c, line);
+            for (int i = 1; i <= line.Length; i++)
+            {
+                if (sayText == null) yield break;
+                sayText.text = line.Substring(0, i);
+                if (!babble && i % 3 == 0) AudioManager.I.Sfx("blip", c.voicePitch);
+                yield return new WaitForSecondsRealtime(0.022f);
+            }
+        }
+
+        public override void OnClose()
+        {
+            if (typing != null && GameRoot.I != null) GameRoot.I.StopCoroutine(typing);
+            base.OnClose();
+        }
+
         public HeroDetailScreen(CharacterData c) { this.c = c; tab = StartTab; StartTab = 0; back = BackTo; BackTo = ScreenId.Heroes; }
 
         public override void Build()
@@ -235,6 +297,7 @@ namespace Aetherweave
                 var nb = UI.Button(root, "›", () => Open(next), BtnStyle.Dark, 44);
                 UI.Place(nb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(1, 0.5f), new Vector2(650, -406), new Vector2(64, 120));
             }
+            SpeechBubble();
 
             // the info side sits on an obsidian tablet
             var tablet = UI.Panel(root, UI.PanelColor);
