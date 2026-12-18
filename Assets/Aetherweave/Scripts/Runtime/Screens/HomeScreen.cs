@@ -213,11 +213,11 @@ namespace Aetherweave
             UI.Place(companionRt, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 110), new Vector2(760, 760));
             UI.Click(companionArt, Tap, false);
 
-            var bubble = UI.Image(area, new Color32(255, 248, 234, 255), UI.ParchmentTablet, "Bubble");
+            var cream = new Color32(255, 248, 234, 220);   // a little see-through, so the backdrop shows faintly
+            var bubble = UI.Image(area, cream, UI.ParchmentTablet, "Bubble");
             UI.Place(bubble.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -24), new Vector2(760, 150));
-            UI.Shadow(bubble, 6);
-            var tail = UI.Image(bubble.transform, new Color32(255, 248, 234, 255), UI.Diamond, "Tail");
-            UI.Place(tail.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(34, 34));
+            // no drop shadow: it would show through the see-through parchment as a grey cast
+            UI.Tail(bubble, cream, false);
             UI.Trim(bubble, UI.Sandstone);
             bubbleName = UI.Text(bubble.transform, c.ShortName, 21, UI.BannerRed, TextAnchor.UpperLeft, true, FontStyle.Bold); // speaker names are red
             UI.Fill(bubbleName.rectTransform, 26, 14, 26, 100);

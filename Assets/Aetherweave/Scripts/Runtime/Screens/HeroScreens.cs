@@ -193,21 +193,17 @@ namespace Aetherweave
         {
             var lines = c.tapLines;
             if (lines == null || lines.Count == 0) return;
-            var cream = new Color32(255, 248, 234, 255);
+            var cream = new Color32(255, 248, 234, 220);   // a little see-through, like the Home bubble
             var bubble = UI.Image(root, cream, UI.ParchmentTablet, "Bubble");
             // fills the space under the portrait, down to the foot of the screen
             bubble.rectTransform.anchorMin = new Vector2(0, 0); bubble.rectTransform.anchorMax = new Vector2(0, 1);
             bubble.rectTransform.offsetMin = new Vector2(40, 20); bubble.rectTransform.offsetMax = new Vector2(660, -748);
-            UI.Shadow(bubble, 6);
-            var tail = UI.Image(bubble.transform, cream, UI.Diamond, "Tail");   // points up at the hero
-            UI.Place(tail.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(34, 34));
+            // no drop shadow: it would show through the see-through parchment as a grey cast
+            UI.Tail(bubble, cream, true);   // points up at the hero
             UI.Trim(bubble, UI.Sandstone);
             var who = UI.Text(bubble.transform, c.ShortName, 21, UI.BannerRed, TextAnchor.UpperLeft, true, FontStyle.Bold);
             UI.Fill(who.rectTransform, 26, 12, 26, -1);
             who.rectTransform.anchorMin = new Vector2(0, 1); who.rectTransform.offsetMin = new Vector2(26, -40);
-            var more = UI.Text(bubble.transform, lines.Count > 1 ? "Tap for more ›" : "", 18, new Color32(138, 90, 32, 255), TextAnchor.UpperRight, false, FontStyle.Bold);
-            UI.Fill(more.rectTransform, 26, 12, 26, -1);
-            more.rectTransform.anchorMin = new Vector2(0, 1); more.rectTransform.offsetMin = new Vector2(26, -40);
             sayText = UI.Text(bubble.transform, "", 28, new Color32(42, 26, 16, 255), TextAnchor.UpperLeft, true, FontStyle.Italic);
             UI.Fill(sayText.rectTransform, 26, 44, 26, 12);
             sayText.resizeTextForBestFit = true; sayText.resizeTextMinSize = 16; sayText.resizeTextMaxSize = 28;

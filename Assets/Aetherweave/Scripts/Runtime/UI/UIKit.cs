@@ -538,6 +538,22 @@ namespace Aetherweave
             return img;
         }
 
+        /// <summary>A speech bubble's pointer: a triangle just outside the bubble's top or bottom edge (outside, so a
+        /// see-through bubble doesn't show a darker overlap).</summary>
+        public static Image Tail(Image bubble, Color c, bool up)
+        {
+            const float len = 22, width = 38;
+            var t = Image(bubble.transform, c, Triangle, "Tail");
+            var rt = t.rectTransform;
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, up ? 1 : 0);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(len, width);   // the sprite points right: turn it up or down
+            rt.localEulerAngles = new Vector3(0, 0, up ? 90 : -90);
+            rt.anchoredPosition = new Vector2(0, up ? len * 0.5f - 1 : -len * 0.5f + 1);
+            t.raycastTarget = false;
+            return t;
+        }
+
         /// <summary>The shortest a button may be on a phone (in 1920x1080 units).</summary>
         public const float PhoneButtonMin = 64;
 
