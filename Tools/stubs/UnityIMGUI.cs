@@ -1,6 +1,6 @@
 using System;
 namespace UnityEngine {
-public sealed class GUILayoutOption{}
+public sealed class GUILayoutOption{} public class GUIContent{ public GUIContent(string t){} }
 public class GUIStyleState{ public Color textColor; }
 public class GUIStyle{ public GUIStyle(){} public GUIStyle(GUIStyle o){} public bool wordWrap,richText; public int fontSize; public FontStyle fontStyle; public GUIStyleState normal=new GUIStyleState(); public TextAnchor alignment; public static implicit operator GUIStyle(string s){return null;} }
 public enum EventType{MouseDown,MouseUp,Repaint,Layout,KeyDown}
@@ -19,15 +19,15 @@ public enum SpriteImportMode{None,Single,Multiple}
 public enum TextureImporterCompression{Uncompressed,Compressed,CompressedHQ,CompressedLQ}
 public class TextureImporter:AssetImporter{ public TextureImporterType textureType; public SpriteImportMode spriteImportMode; public bool mipmapEnabled,alphaIsTransparency,isReadable; public TextureImporterCompression textureCompression; public int maxTextureSize; }
 public class AssetPostprocessor{ public string assetPath; public AssetImporter assetImporter; }
-public static class AssetDatabase{ public static T LoadAssetAtPath<T>(string p) where T:Object{return null;} public static void CreateAsset(Object o,string p){} public static bool IsValidFolder(string p){return false;} public static string CreateFolder(string a,string b){return "";} public static void StartAssetEditing(){} public static void StopAssetEditing(){} public static void Refresh(){} public static string[] FindAssets(string f,string[] folders){return null;} public static string GUIDToAssetPath(string g){return "";} public static void SaveAssets(){} public static string GetAssetPath(Object o){return "";} public static string GenerateUniqueAssetPath(string p){return p;} public static bool CopyAsset(string a,string b){return true;} public static bool DeleteAsset(string p){return true;} }
-public static class EditorUtility{ public static void SetDirty(Object o){} public static bool DisplayDialog(string t,string m,string ok,string cancel){return true;} public static bool DisplayDialog(string t,string m,string ok){return true;} public static void CopySerialized(Object a,Object b){} }
+public static class AssetDatabase{ public static T LoadAssetAtPath<T>(string p) where T:Object{return null;} public static void CreateAsset(Object o,string p){} public static bool IsValidFolder(string p){return false;} public static string CreateFolder(string a,string b){return "";} public static void StartAssetEditing(){} public static void StopAssetEditing(){} public static void Refresh(){} public static string[] FindAssets(string f,string[] folders){return null;} public static string[] FindAssets(string f){return null;} public static string GUIDToAssetPath(string g){return "";} public static void SaveAssets(){} public static string GetAssetPath(Object o){return "";} public static string GenerateUniqueAssetPath(string p){return p;} public static bool CopyAsset(string a,string b){return true;} public static bool DeleteAsset(string p){return true;} }
+public static class EditorUtility{ public static void SetDirty(Object o){} public static bool DisplayDialog(string t,string m,string ok,string cancel){return true;} public static bool DisplayDialog(string t,string m,string ok){return true;} public static void CopySerialized(Object a,Object b){} public static void RevealInFinder(string p){} }
 [AttributeUsage(AttributeTargets.Class)] public class InitializeOnLoadAttribute:Attribute{}
-[AttributeUsage(AttributeTargets.Method)] public class MenuItem:Attribute{ public MenuItem(string p){} public MenuItem(string p,bool v,int prio){} }
+[AttributeUsage(AttributeTargets.Method)] public class MenuItem:Attribute{ public MenuItem(string p){} public MenuItem(string p,bool v,int prio){} public MenuItem(string p,bool v){} }
 public static class SessionState{ public static bool GetBool(string k,bool d){return d;} public static void SetBool(string k,bool v){} }
 public static class EditorApplication{ public delegate void CallbackFunction(); public static CallbackFunction delayCall; public static bool isPlayingOrWillChangePlaymode,isPlaying; public static double timeSinceStartup; }
 public class EditorBuildSettingsScene{ public EditorBuildSettingsScene(string p,bool e){} }
 public static class EditorBuildSettings{ public static EditorBuildSettingsScene[] scenes; }
-public class EditorWindow:ScriptableObject{ public static T GetWindow<T>(string title) where T:EditorWindow{return null;} public Vector2 minSize; public Rect position; public void Repaint(){} }
+public class EditorWindow:ScriptableObject{ public void ShowNotification(GUIContent c){}  public static T GetWindow<T>(string title) where T:EditorWindow{return null;} public Vector2 minSize; public Rect position; public void Repaint(){} }
 public class SerializedProperty{ public bool NextVisible(bool c){return false;} public SerializedProperty FindPropertyRelative(string n){return null;} public int arraySize; public SerializedProperty GetArrayElementAtIndex(int i){return null;} public void DeleteArrayElementAtIndex(int i){} public void InsertArrayElementAtIndex(int i){} public string stringValue; public bool boolValue; public string name; public Object objectReferenceValue; public int intValue; public int enumValueIndex; public string[] enumDisplayNames; public void MoveArrayElement(int a,int b){} public SerializedProperty GetEndProperty(){return null;} public SerializedProperty Copy(){return this;} public static bool EqualContents(SerializedProperty a,SerializedProperty b){return true;} }
 public class SerializedObject{ public SerializedObject(Object o){} public Object targetObject; public void Update(){} public bool ApplyModifiedProperties(){return false;} public SerializedProperty FindProperty(string n){return null;} public SerializedProperty GetIterator(){return null;} }
 public enum MessageType{None,Info,Warning,Error}
@@ -39,13 +39,13 @@ public static class EditorGUILayout{
  public static string TextArea(string v,params GUILayoutOption[] o){return v;}
  public static Vector2 BeginScrollView(Vector2 v,params GUILayoutOption[] o){return v;} public static void EndScrollView(){}
  public static Rect GetControlRect(bool hasLabel,float h,params GUILayoutOption[] o){return new Rect();}
- public static void LabelField(string s,params GUILayoutOption[] o){} public static void LabelField(string s,GUIStyle st,params GUILayoutOption[] o){} public static void LabelField(string a,string b,params GUILayoutOption[] o){}
+ public static void LabelField(string s,params GUILayoutOption[] o){} public static void LabelField(string s,GUIStyle st,params GUILayoutOption[] o){} public static void LabelField(string a,string b,params GUILayoutOption[] o){} public static void LabelField(string a,string b,GUIStyle st,params GUILayoutOption[] o){}
  public static bool PropertyField(SerializedProperty p,params GUILayoutOption[] o){return false;} public static bool PropertyField(SerializedProperty p,bool children,params GUILayoutOption[] o){return false;}
  public static int IntSlider(string l,int v,int a,int b,params GUILayoutOption[] o){return v;} public static int IntSlider(int v,int a,int b,params GUILayoutOption[] o){return v;}
  public static int Popup(string l,int i,string[] opts,params GUILayoutOption[] o){return i;} public static int Popup(int i,string[] opts,params GUILayoutOption[] o){return i;}
  public static bool ToggleLeft(string l,bool v,params GUILayoutOption[] o){return v;}
  public static Object ObjectField(Object v,Type t,bool scene,params GUILayoutOption[] o){return v;} public static Object ObjectField(string l,Object v,Type t,bool scene,params GUILayoutOption[] o){return v;}
- public static Enum EnumPopup(Enum v,params GUILayoutOption[] o){return v;}
+ public static Enum EnumPopup(Enum v,params GUILayoutOption[] o){return v;} public static int IntField(int v,params GUILayoutOption[] o){return v;}
 }
 public static class EditorGUI{ public static void DrawRect(Rect r,Color c){} public static void BeginDisabledGroup(bool d){} public static void EndDisabledGroup(){} public static void BeginChangeCheck(){} public static bool EndChangeCheck(){return false;} public static int indentLevel; }
 public static class EditorGUIUtility{ public static void PingObject(Object o){} }
@@ -58,4 +58,42 @@ using UnityEngine.SceneManagement;
 public enum NewSceneSetup{EmptyScene,DefaultGameObjects}
 public enum NewSceneMode{Single,Additive}
 public static class EditorSceneManager{ public static bool SaveCurrentModifiedScenesIfUserWantsTo(){return true;} public static Scene OpenScene(string p){return new Scene();} public static Scene NewScene(NewSceneSetup s,NewSceneMode m){return new Scene();} public static bool SaveScene(Scene s,string p){return true;} }
+}
+
+namespace UnityEditor {
+public enum UIOrientation{Portrait,PortraitUpsideDown,LandscapeRight,LandscapeLeft,AutoRotation}
+public enum ScriptingImplementation{Mono2x,IL2CPP}
+[System.Flags] public enum AndroidArchitecture{None=0,ARMv7=1,ARM64=2,X86_64=8}
+public enum AndroidSdkVersions{AndroidApiLevelAuto=0,AndroidApiLevel26=26}
+public enum BuildTargetGroup{Unknown,Standalone,Android}
+public enum IconKind{Any=-1,Application=0,Settings=1,Notification=2,Spotlight=3,Store=4}
+public class PlatformIconKind{}
+public class PlatformIcon{ public int width, height, minLayerCount, maxLayerCount, layerCount; public void SetTexture(UnityEngine.Texture2D t,int layer=0){} public void SetTextures(params UnityEngine.Texture2D[] t){} }
+public enum BuildTarget{StandaloneWindows64=19,Android=13}
+[System.Flags] public enum BuildOptions{None=0}
+public static class PlayerSettings{
+ public static string companyName,productName,bundleVersion; public static UIOrientation defaultInterfaceOrientation;
+ public static bool allowedAutorotateToPortrait,allowedAutorotateToPortraitUpsideDown,allowedAutorotateToLandscapeLeft,allowedAutorotateToLandscapeRight,useAnimatedAutorotation;
+ public static void SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget t,string id){}
+ public static void SetScriptingBackend(UnityEditor.Build.NamedBuildTarget t,ScriptingImplementation s){}
+ public static void SetIcons(UnityEditor.Build.NamedBuildTarget t,UnityEngine.Texture2D[] icons,IconKind k){}
+ public static PlatformIconKind[] GetSupportedIconKinds(UnityEditor.Build.NamedBuildTarget t){return null;}
+ public static PlatformIcon[] GetPlatformIcons(UnityEditor.Build.NamedBuildTarget t,PlatformIconKind k){return null;}
+ public static void SetPlatformIcons(UnityEditor.Build.NamedBuildTarget t,PlatformIconKind k,PlatformIcon[] icons){}
+ public static class Android{ public static AndroidArchitecture targetArchitectures; public static AndroidSdkVersions targetSdkVersion,minSdkVersion; public static int bundleVersionCode; public static bool renderOutsideSafeArea; }
+}
+public struct BuildPlayerOptions{ public string[] scenes; public string locationPathName; public BuildTarget target; public BuildTargetGroup targetGroup; public BuildOptions options; }
+public static class BuildPipeline{ public static bool IsBuildTargetSupported(BuildTargetGroup g,BuildTarget t){return true;} public static UnityEditor.Build.Reporting.BuildReport BuildPlayer(BuildPlayerOptions o){return null;} }
+public static class EditorUserBuildSettings{ public static BuildTarget activeBuildTarget; public static bool buildAppBundle; public static bool SwitchActiveBuildTarget(BuildTargetGroup g,BuildTarget t){return true;} }
+}
+namespace UnityEditor.Build { public struct NamedBuildTarget{ public static readonly NamedBuildTarget Android, Standalone, Unknown; } }
+namespace UnityEditor.Build.Reporting {
+public enum BuildResult{Unknown,Succeeded,Failed,Cancelled}
+public struct BuildSummary{ public BuildResult result; public ulong totalSize; public int totalErrors; }
+public class BuildReport{ public BuildSummary summary; }
+}
+
+namespace UnityEditor {
+public static class EditorPrefs{ public static bool GetBool(string k,bool d){return d;} public static void SetBool(string k,bool v){} }
+public static class Menu{ public static void SetChecked(string p,bool c){} }
 }

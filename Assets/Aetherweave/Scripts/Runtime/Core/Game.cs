@@ -30,13 +30,19 @@ namespace Aetherweave
             }
             if (Save == null || Save.heroes == null || Save.heroes.Count == 0) Save = NewSave();
             while (Save.team.Count < 5) Save.team.Add("");
-            Migrate();
+            if (!IsCurrentFormat(Save))
+            {
+                Debug.Log("Aetherweave: save is from an older prototype format; starting a new game.");
+                Save = NewSave();
+                Commit();
+            }
+            AfterLoad();
             return true;
         }
 
         public static SaveData NewSave()
         {
-            var s = new SaveData { gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd"), migrated = 6, fangCrystals = 3 };
+            var s = new SaveData { gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd"), migrated = SaveFormat, fangCrystals = 3, economy = EconomyVersion, tutorialVersion = Tutorial.Version };
             foreach (var c in DB.startingHeroes)
             {
                 if (c == null) continue;
@@ -49,31 +55,51 @@ namespace Aetherweave
 
         public static void Reset() { Save = NewSave(); Commit(); }
 
-        /// <summary>Upgrades older saves: old gear becomes gold, Awakening Shards become Gold Totems, awakening ranks carry over as ascension ranks.</summary>
-        static void Migrate()
+        /// <summary>1: a summon costs 100 gems instead of 160, so older gem balances are scaled by 0.625 once.</summary>
+        public const int EconomyVersion = 1;
+
+        /// <summary>Small fix-ups for saves made by earlier builds. Safe to run on every load.</summary>
+        static void AfterLoad()
         {
-            if (Save.migrated >= 6) return;
-            if (Save.migrated < 5)
+            bool changed = false;
+            if (Save.economy < EconomyVersion)
             {
-                int gold = 0;
-                foreach (var g in Save.gear) gold += g.rarity * 800;
-                Save.gold += gold;
-                Save.gear.Clear();
-                foreach (var h in Save.heroes) { h.weapon = ""; h.relic = ""; }
-                Save.totem5 += Save.shards * 5;
-                Save.shards = 0;
+                Save.gems = Mathf.RoundToInt(Save.gems * 0.625f);
+                Save.economy = EconomyVersion;
+                changed = true;
             }
-            // classes: unequip weapons a hero's new class can't wield
+            // signatures now fit their own hero only: take them off anyone else
             foreach (var h in Save.heroes)
             {
+                if (string.IsNullOrEmpty(h.weapon)) continue;
+                var d = Weapons.Data(Weapons.Item(h.weapon));
                 var c = DB.Character(h.id);
-                var w = Weapons.Data(Weapons.Item(h.weapon));
-                if (c != null && w != null && !w.CanEquip(c)) h.weapon = "";
+                if (d != null && c != null && !d.CanEquip(c)) { h.weapon = ""; changed = true; }
             }
-            Save.migrated = 6;
+            // saves from before the tutorial keep their progress: every feature open, no guidance
+            if (Save.tutorialVersion < 1)
+            {
+                Save.tutorialVersion = Tutorial.Version;
+                Save.allUnlocked = true; Save.tutorialSkipped = true; Save.beginnerDone = true; Save.freeForgeDone = true;
+                foreach (var r in Unlocks.Rules) if (!Save.unlockSeen.Contains(r.feature.ToString())) Save.unlockSeen.Add(r.feature.ToString());
+                changed = true;
+            }
+            if (changed) Commit();
+        }
+
+        /// <summary>Replaces the whole save (restoring a backup), then reloads it so migrations run.</summary>
+        public static void Replace(SaveData s)
+        {
+            PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(s));
+            PlayerPrefs.Save();
+            Load();
             Commit();
         }
 
+        /// <summary>The save format this build reads. Older prototype saves (before the class update) start a new game.</summary>
+        public const int SaveFormat = 6;
+
+        public static bool IsCurrentFormat(SaveData s) { return s != null && s.migrated >= SaveFormat; }
 
         public static void Commit()
         {
@@ -113,13 +139,6 @@ namespace Aetherweave
                 if (c != null) list.Add(c);
             }
             return list;
-        }
-
-        public static GearItem Gear(string id)
-        {
-            if (string.IsNullOrEmpty(id)) return null;
-            foreach (var g in Save.gear) if (g.id == id) return g;
-            return null;
         }
 
         /// <summary>Stats for a hero at given progression, without save data. Used by the game and the Battle Lab.</summary>
@@ -253,6 +272,30 @@ namespace Aetherweave
             return true;
         }
 
+        /// <summary>
+        /// Auto party: locked heroes already in the team keep their slots; the other slots get the strongest
+        /// remaining owned heroes by power (ties go to higher rarity). Returns how many heroes are in the team.
+        /// </summary>
+        public static int AutoTeam()
+        {
+            var owned = OwnedCharacters();
+            owned.Sort((a, b) => { int d = Power(b.id).CompareTo(Power(a.id)); return d != 0 ? d : b.rarity.CompareTo(a.rarity); });
+            while (Save.team.Count < 5) Save.team.Add("");
+            var keep = new bool[5];
+            for (int i = 0; i < 5; i++) keep[i] = !string.IsNullOrEmpty(Save.team[i]) && HeroExtras.IsLocked(Save.team[i]) && Owned(Save.team[i]) != null;
+            for (int i = 0; i < 5; i++) if (!keep[i]) Save.team[i] = ""; // unlocked slots are refilled from scratch
+            int next = 0, n = 0;
+            for (int i = 0; i < 5; i++)
+            {
+                if (keep[i]) { n++; continue; }
+                while (next < owned.Count && Save.team.Contains(owned[next].id)) next++;
+                Save.team[i] = next < owned.Count ? owned[next++].id : "";
+                if (Save.team[i] != "") n++;
+            }
+            Commit();
+            return n;
+        }
+
         public static int TeamPower()
         {
             int p = 0;
@@ -282,12 +325,27 @@ namespace Aetherweave
 
         // ---------- interact ----------
 
+        /// <summary>Hearts left today in the shared pool (every hero together).</summary>
+        public static int HeartsLeftToday()
+        {
+            int used = Save.heartDay == Today ? Save.heartsToday : 0;
+            return Mathf.Max(0, DB.interactDailyTotal - used);
+        }
+
+        /// <summary>Hearts this hero can still give today: his own daily cap, limited by the shared pool.</summary>
         public static int PetsLeft(string id)
         {
             var h = Owned(id);
             if (h == null) return 0;
-            if (h.petDate != Today) return DB.interactTapsPerDay;
-            return Mathf.Max(0, DB.interactTapsPerDay - h.petCount);
+            int own = h.petDate != Today ? DB.interactTapsPerDay : Mathf.Max(0, DB.interactTapsPerDay - h.petCount);
+            return Mathf.Min(own, HeartsLeftToday());
+        }
+
+        /// <summary>Hearts this hero has given today.</summary>
+        public static int PetsToday(string id)
+        {
+            var h = Owned(id);
+            return h == null || h.petDate != Today ? 0 : h.petCount;
         }
 
         /// <summary>A tap in the Interact room. Returns true if it gave a heart.</summary>
@@ -297,17 +355,23 @@ namespace Aetherweave
             var h = Owned(id);
             if (h == null || PetsLeft(id) <= 0) return false;
             if (h.petDate != Today) { h.petDate = Today; h.petCount = 0; }
+            if (Save.heartDay != Today) { Save.heartDay = Today; Save.heartsToday = 0; }
             h.petCount++;
+            Save.heartsToday++;
+            Save.heartsEver++;
             bondUp = AddBond(id, DB.interactBondPerTap);
             Commit();
             return true;
         }
 
+        /// <summary>Hearts that can still be collected today: the shared pool, if any hero still has hearts to give.</summary>
         public static int PetsLeftAll()
         {
+            int pool = HeartsLeftToday();
+            if (pool <= 0) return 0;
             int n = 0;
             foreach (var h in Save.heroes) if (DB.Character(h.id) != null) n += PetsLeft(h.id);
-            return n;
+            return Mathf.Min(pool, n);
         }
 
         // ---------- summon payment ----------
@@ -345,7 +409,48 @@ namespace Aetherweave
             int n = 0;
             for (int i = 0; i < c.episodes.Count; i++)
                 if (EpisodeUnlocked(c, i) && !Save.readStories.Contains(EpisodeKey(c, i))) n++;
+            if (BonusOpen(c) && !BonusRead(c)) n++;
             return n;
+        }
+
+        /// <summary>Gems for a repeat campaign clear: the usual amount for the first few each day, then none.</summary>
+        public static int RepeatGems()
+        {
+            var cfg = DB.battle;
+            if (Save.repeatGemsDate != Today) { Save.repeatGemsDate = Today; Save.repeatGemsToday = 0; }
+            if (cfg.repeatGemsDailyCap > 0 && Save.repeatGemsToday >= cfg.repeatGemsDailyCap) return 0;
+            Save.repeatGemsToday++;
+            return cfg.repeatGems;
+        }
+
+        /// <summary>Repeat clears left today that still pay gems (-1 if there is no limit).</summary>
+        public static int RepeatGemsLeft()
+        {
+            var cfg = DB.battle;
+            if (cfg.repeatGemsDailyCap <= 0) return -1;
+            return Save.repeatGemsDate != Today ? cfg.repeatGemsDailyCap : Mathf.Max(0, cfg.repeatGemsDailyCap - Save.repeatGemsToday);
+        }
+
+        // ---------- bonus stories (free, opened by beating the hero's campaign boss stage) ----------
+
+        public static bool BonusOpen(CharacterData c)
+        {
+            var b = DB.Bonus(c);
+            return b != null && b.story != null && Save.cleared.Contains(b.stage);
+        }
+
+        public static bool BonusRead(CharacterData c) { return Save.readStories.Contains("bonus#" + c.id); }
+
+        /// <summary>Marks a bonus story read. The first read pays the story gems, plus bond if the hero is owned. Returns true on that first read.</summary>
+        public static bool FinishBonus(CharacterData c, out bool bondUp)
+        {
+            bondUp = false;
+            if (BonusRead(c)) return false;
+            Save.readStories.Add("bonus#" + c.id);
+            Save.gems += DB.storyFirstReadGems;
+            if (Owned(c.id) != null) bondUp = AddBond(c.id, DB.storyBondReward);
+            Commit();
+            return true;
         }
 
         public static int UnreadAll()
@@ -393,7 +498,6 @@ namespace Aetherweave
 
         static readonly string[] WeaponNames = { "Sunforged Talon", "Thornsteel Edge", "Tidebreaker Fang", "Ember Gambit", "Moonshard Blade", "Jade Obsidian Claw" };
         static readonly string[] RelicNames = { "Owl-feather Charm", "Pearl Locket", "Hexglass Eye", "Briar Rosary", "Lucky Card", "Lantern of Dawn" };
-
 
     }
 }

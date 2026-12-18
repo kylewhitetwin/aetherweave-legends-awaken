@@ -15,6 +15,8 @@ namespace Aetherweave
 
     public class GameDatabase : ScriptableObject
     {
+        [Tooltip("Mail delivered once to every save (edit in Aetherweave > Labs > Mail Lab).")]
+        public List<MailDef> mail = new List<MailDef>();
         public string gameTitle = "Aetherweave";
         [Tooltip("Title screen: logo art (optional), subtitle and background music.")]
         public Sprite titleLogo;
@@ -26,6 +28,8 @@ namespace Aetherweave
         public List<EnemyData> enemies = new List<EnemyData>();
         public List<StageData> stages = new List<StageData>();
         public List<string> chapterNames = new List<string>();
+        [Tooltip("The story so far, shown to returning players: before each chapter, then one more for after the last.")]
+        [TextArea(2, 6)] public List<string> chapterRecaps = new List<string>();
         public List<StoryScene> stories = new List<StoryScene>();
         public List<BattleEffect> effects = new List<BattleEffect>();
         public BattleConfig battle;
@@ -46,7 +50,7 @@ namespace Aetherweave
         public Sprite totemIcon, totem3Icon, totem4Icon, totem5Icon, fangIcon, moonglintIcon;
         [Tooltip("Fang Crystals for each day of the 7-day login calendar.")]
         public int[] loginFangs = { 2, 2, 3, 2, 2, 3, 5 };
-        public int loginDay7Gems = 300;
+        public int loginDay7Gems = 200;
         [Tooltip("Icons for each archetype, in Personality order: Cute, Cool, Edgy, Muscular, Suave, Princely, Honorable, Roguish.")]
         public Sprite[] personalityIcons = new Sprite[0];
         [Tooltip("Icons for the move-level items.")]
@@ -64,13 +68,25 @@ namespace Aetherweave
         [Header("Audio")]
         public AudioClip homeMusic;
         public AudioClip battleMusic;
+        [Tooltip("Campaign battle music by chapter (an empty slot uses Battle Music).")]
+        public List<AudioClip> chapterBattleMusic = new List<AudioClip>();
+        [Tooltip("Music for campaign boss stages and trial battles.")]
+        public AudioClip bossMusic;
+
+        /// <summary>The music for a campaign stage: the boss theme on boss stages, else the chapter's theme.</summary>
+        public AudioClip StageMusic(StageData s)
+        {
+            if (s == null) return null;
+            if (s.isBoss && bossMusic != null) return bossMusic;
+            return s.chapter >= 0 && s.chapter < chapterBattleMusic.Count ? chapterBattleMusic[s.chapter] : null;
+        }
         public AudioClip storyMusic;
         public List<SoundEntry> sounds = new List<SoundEntry>();
 
         [Header("Companion and stories")]
         public List<PersonalityGreeting> greetings = new List<PersonalityGreeting>();
         public int[] episodeBondRequirements = { 0, 2, 4 };
-        public int storyFirstReadGems = 50;
+        public int storyFirstReadGems = 30;
         public int storyBondReward = 20;
         public int talkBond = 4;
         public int talksPerDay = 5;
@@ -83,7 +99,7 @@ namespace Aetherweave
         [Tooltip("Minutes to regain one stamina.")]
         public float staminaRegenMinutes = 4f;
         [Tooltip("Gem price of a full stamina refill.")]
-        public int staminaRefillGems = 60;
+        public int staminaRefillGems = 40;
         public int staminaRefillsPerDay = 3;
         [Tooltip("Account EXP needed for level 2. Each level needs this much more.")]
         public int accountXpBase = 100;
@@ -94,16 +110,18 @@ namespace Aetherweave
         [Header("Interact")]
         [Tooltip("Background of the Interact room. Falls back to the 'home' background.")]
         public Sprite interactBackground;
-        [Tooltip("Taps per hero per day that give hearts (bond).")]
-        public int interactTapsPerDay = 15;
+        [Tooltip("Hearts (bond taps) a single hero can give per day.")]
+        public int interactTapsPerDay = 5;
+        [Tooltip("Hearts per day shared by all heroes together.")]
+        public int interactDailyTotal = 15;
         [Tooltip("Bond points per heart. 100 points = one bond level.")]
         public int interactBondPerTap = 6;
 
         [Header("Economy")]
-        public int startingGems = 4800;
+        public int startingGems = 3000;
         public int startingGold = 6000;
         public List<CharacterData> startingHeroes = new List<CharacterData>();
-        public int dailyGems = 800;
+        public int dailyGems = 500;
         public int giftCost = 600;
         public int giftBond = 35;
         public int trainCostPerLevel = 250;
@@ -117,6 +135,22 @@ namespace Aetherweave
         public EnemyData Enemy(string id)
         {
             foreach (var e in enemies) if (e != null && e.id == id) return e;
+            return null;
+        }
+
+        [Header("Bonus stories")]
+        [Tooltip("Free extra stories for heroes who were campaign bosses. Each opens when its stage is first cleared, with no bond needed.")]
+        public List<BonusStory> bonusStories = new List<BonusStory>();
+
+        public BonusStory Bonus(CharacterData c)
+        {
+            foreach (var b in bonusStories) if (b != null && b.hero == c) return b;
+            return null;
+        }
+
+        public StoryScene Story(string id)
+        {
+            foreach (var s in stories) if (s != null && s.id == id) return s;
             return null;
         }
 

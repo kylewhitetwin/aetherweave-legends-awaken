@@ -5,7 +5,7 @@ import json
 d=json.load(open('Assets/Aetherweave/Content/default_content.json'))
 o=['using System;using System.Collections.Generic;using Aetherweave;using UnityEngine;',
 'public static class T{ static T E<T>(string s) where T:struct{return (T)Enum.Parse(typeof(T),s,true);}',
-'public static void Main(string[] a){ var cfg=new BattleConfig(); var CH=new Dictionary<string,CharacterData>(); var EN=new Dictionary<string,EnemyData>(); var WP=new Dictionary<string,WeaponData>(); var SIG=new Dictionary<string,WeaponData>();']
+'public static void Main(string[] a){ var cfg=new BattleConfig(); { var ovs=Environment.GetEnvironmentVariable("AW_CFG"); if(!string.IsNullOrEmpty(ovs)) foreach(var kv in ovs.Split(\',\')){ var q=kv.Split(\'=\'); var fi=typeof(BattleConfig).GetField(q[0]); if(fi==null) throw new Exception("no field "+q[0]); fi.SetValue(cfg, fi.FieldType==typeof(int)?(object)int.Parse(q[1]):(object)float.Parse(q[1],System.Globalization.CultureInfo.InvariantCulture)); } } var CH=new Dictionary<string,CharacterData>(); var EN=new Dictionary<string,EnemyData>(); var WP=new Dictionary<string,WeaponData>(); var SIG=new Dictionary<string,WeaponData>();']
 for c in d['characters']:
     o.append(f'{{var x=new CharacterData(); x.id="{c["id"]}"; x.displayName="{c["name"]}"; x.rarity={c["rarity"]}; x.element=E<Element>("{c["element"]}"); x.personality=E<Personality>("{c["personality"]}"); x.role=E<Role>("{c["role"]}"); x.skill=new SkillData{{name="s",type=E<SkillType>("{c["skillType"]}")}}; x.ultimate=new UltimateData{{name="u",type=E<UltimateType>("{c["ultType"]}")}}; CH[x.id]=x;}}')
 for e in d['enemies']:
@@ -28,7 +28,7 @@ for m in d['events'][0]['missions']:
 o.append('var CAMP=new List<StageData>(); var CAMPN=new List<string>();')
 for st in d['stages']+[m for m in d['events'][0]['missions'] if m.get('kind')!='Story']:
     w=''.join('{var w=new EnemyWave(); '+''.join(f'w.enemies.Add(EN["{e}"]);' for e in wv['enemies'])+' x.waves.Add(w);}' for wv in st['waves'])
-    o.append(f'{{var x=new StageData(); x.level={st["level"]}; {w} CAMP.Add(x); CAMPN.Add("{st["id"]}");}}')
+    o.append(f'{{var x=new StageData(); x.level={st["level"]}; x.enemyPower={st.get("power",1)}f; {w} CAMP.Add(x); CAMPN.Add("{st["id"]}");}}')
 dg=d['dungeon']
 o.append('var dpool=new List<EnemyData>(); var dfl=new List<int[]>(); var dboss=new List<EnemyData>();')
 for e in dg['pool']: o.append(f'dpool.Add(EN["{e}"]);')

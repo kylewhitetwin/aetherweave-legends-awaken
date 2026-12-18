@@ -6,7 +6,7 @@ namespace Aetherweave
     [CreateAssetMenu(menuName = "Aetherweave/Gacha Config", fileName = "GachaConfig")]
     public class GachaConfig : ScriptableObject
     {
-        public int costPerPull = 160;
+        public int costPerPull = 100;
         public int multiPullCount = 10;
         [Header("5-star")]
         [Range(0, 1)] public float baseRate5 = 0.05f;

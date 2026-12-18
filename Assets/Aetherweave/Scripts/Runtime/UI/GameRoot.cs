@@ -19,6 +19,8 @@ namespace Aetherweave
         public virtual AudioClip MusicClip { get { return null; } }
         public abstract void Build();
         public virtual void OnKey(KeyCode k) { }
+        /// <summary>True while Escape / Android Back must not close the open modal (battle results).</summary>
+        public virtual bool LockModals { get { return false; } }
         public virtual void OnClose() { }
         public virtual void Update() { }
         public void Rebuild() { UI.Clear(root); Build(); }
@@ -83,6 +85,9 @@ namespace Aetherweave
                 return;
             }
             Story = new StoryPlayer();
+            Settings.Apply();
+            MailSys.DeliverPending();
+            PhoneNotify.Init();
             Game.Changed += RefreshTopBar;
             bool preview = PlayerPrefs.HasKey(PreviewStoryKey) || PlayerPrefs.HasKey(PreviewStageKey) || PlayerPrefs.HasKey(PreviewMissionKey) || PlayerPrefs.HasKey(PreviewTowerKey);
             Navigate(preview ? ScreenId.Home : ScreenId.Title);
@@ -90,6 +95,15 @@ namespace Aetherweave
         }
 
         void OnDestroy() { Game.Changed -= RefreshTopBar; }
+
+        // phone notifications are scheduled while the game is away and cleared when it comes back
+        void OnApplicationPause(bool paused)
+        {
+            if (Game.Save == null) return;
+            if (paused) PhoneNotify.ScheduleAll(); else PhoneNotify.Clear();
+        }
+
+        void OnApplicationQuit() { if (Game.Save != null) PhoneNotify.ScheduleAll(); }
 
         void RunEditorPreview()
         {
@@ -146,15 +160,28 @@ namespace Aetherweave
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
             scaler.matchWidthOrHeight = 0.5f;
             go.AddComponent<GraphicRaycaster>();
-            canvasRoot = go.GetComponent<RectTransform>();
+            var canvasRect = go.GetComponent<RectTransform>();
 
-            var bg = UI.Image(canvasRoot, UI.Bg, null, "Background");
+            // the background fills the whole screen; everything else stays inside the safe area (notches, camera holes)
+            var bg = UI.Image(canvasRect, UI.Bg, null, "Background");
             UI.Fill(bg.rectTransform);
+            canvasRoot = UI.Fill(UI.Node("SafeArea", canvasRect));
+            var fit = go.AddComponent<ScreenFit>();
+            fit.scaler = scaler;
+            fit.content = canvasRoot;
+            fit.Apply();
+
             screenLayer = UI.Fill(UI.Node("Screens", canvasRoot), 0, 96, 0, 0);
             BuildTopBar();
             overlayLayer = UI.Fill(UI.Node("Overlays", canvasRoot));
             modalLayer = UI.Fill(UI.Node("Modals", canvasRoot));
             toastLayer = UI.Fill(UI.Node("Toasts", canvasRoot));
+            // the tutorial's spotlight and guide sit above everything except tap ripples
+            go.AddComponent<TutorialCoach>().Build(canvasRoot);
+
+            // tap ripples sit above everything, on the whole screen
+            var tapLayer = UI.Fill(UI.Node("TapFX", canvasRect));
+            go.AddComponent<TapFX>().layer = tapLayer;
         }
 
         // ---------- top bar ----------
@@ -167,8 +194,8 @@ namespace Aetherweave
             var bg = UI.Image(topBar, Color.white, UI.White, "Bar");
             UI.Fill(bg.rectTransform);
             var gr = bg.gameObject.AddComponent<UIGradient>();
-            gr.top = new Color32(30, 17, 52, 255); gr.bottom = new Color32(18, 10, 32, 255);
-            var line = UI.Image(topBar, UI.Line, UI.White, "Line");
+            gr.top = new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.97f); gr.bottom = new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.86f);
+            var line = UI.Image(topBar, UI.SandstoneDark, UI.White, "Line");
             UI.Place(line.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(4000, 2));
             line.rectTransform.anchorMin = new Vector2(0, 0); line.rectTransform.anchorMax = new Vector2(1, 0); line.rectTransform.sizeDelta = new Vector2(0, 2);
 
@@ -176,8 +203,9 @@ namespace Aetherweave
             UI.Fill(row, 28, 0, 28, 0);
             UI.HLayout(row, 10, 0, TextAnchor.MiddleLeft);
             // account chip: companion avatar, player name and level
-            var chip = UI.Button(row, null, () => Navigate(ScreenId.Account), BtnStyle.Dark);
-            UI.Size(chip, 230, 70);
+            bool phone = UI.Phone;
+            var chip = UI.Button(row, null, () => NavTap(ScreenId.Account), BtnStyle.Dark);
+            UI.Size(chip, 230, phone ? 80 : 70);
             var ring = UI.Image(chip.transform, UI.Gold, UI.Circle, "Ring");
             UI.Place(ring.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(56, 56));
             var avMask = UI.Image(ring.transform, Color.white, UI.Circle, "Mask");
@@ -189,41 +217,61 @@ namespace Aetherweave
             playerText = UI.Text(chip.transform, "", 21, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UI.Fill(playerText.rectTransform, 74, 6, 8, 6);
             navButtons[ScreenId.Account] = chip;
-            var navs = new[] { ScreenId.Home, ScreenId.Campaign, ScreenId.Events, ScreenId.Summon, ScreenId.Heroes, ScreenId.Team, ScreenId.Shop };
-            foreach (var id in navs)
+            chip.gameObject.AddComponent<PressedLook>();
+            // Home: a drawn house next to the account chip, styled like the settings gear
+            var home = UI.Button(row, null, () => NavTap(ScreenId.Home), BtnStyle.Dark);
+            UI.Size(home, phone ? 72 : 58, phone ? 72 : 58);
+            var house = UI.Image(home.transform, UI.Gold, Game.DB != null ? Game.DB.MenuIcon("home") : null, "House");
+            house.preserveAspect = true; house.raycastTarget = false;
+            UI.Place(house.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(phone ? 44 : 36, phone ? 44 : 36));
+            if (house.sprite == null) house.sprite = UI.Diamond;
+            home.gameObject.AddComponent<PressedLook>();
+            navButtons[ScreenId.Home] = home;
+            var navs = new[] { ScreenId.Campaign, ScreenId.Events, ScreenId.Summon, ScreenId.Heroes, ScreenId.Shop };
+            var icons = new[] { "nav_campaign", "nav_events", "nav_summon", "nav_heroes", "nav_shop" };
+            for (int n = 0; n < navs.Length; n++)
             {
-                var sid = id;
-                var b = UI.Button(row, id.ToString(), () => Navigate(sid), BtnStyle.Ghost, 22);
-                UI.Size(b, 134, 58);
-                navButtons[id] = b;
-                if (id == ScreenId.Heroes)
+                var sid = navs[n];
+                // phones get taller, thumb-sized tabs; the bar is 96 tall either way
+                // Events hangs as a red woven banner; Summon is the only aether (turquoise) tablet in the bar
+                var style = sid == ScreenId.Events ? BtnStyle.Banner : sid == ScreenId.Summon ? BtnStyle.Teal : BtnStyle.Ghost;
+                var b = UI.Button(row, sid.ToString(), () => NavTap(sid), style, phone ? 25 : 22);
+                UI.Size(b, phone ? 178 : 170, phone ? 76 : 58);
+                UI.IconLabel(b, Game.DB != null ? Game.DB.MenuIcon(icons[n]) : null, phone ? 46 : 40);
+                b.gameObject.AddComponent<PressedLook>();
+                navButtons[sid] = b;
+                TutorialCoach.Mark("nav_" + sid, b);
+                if (sid == ScreenId.Heroes)
                 {
+                    // red: unread hero stories; heart: heroes who would like a visit (Interact lives under Heroes)
                     heroesDot = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");
                     UI.Place(heroesDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -10), new Vector2(16, 16));
-                }
-                if (id == ScreenId.Team)
-                {
-                    interactDot = UI.Image(b.transform, UI.Pink, UI.Heart, "Dot");
-                    UI.Place(interactDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -10), new Vector2(18, 18));
+                    interactDot = UI.Image(b.transform, UI.Pink, UI.Heart, "Heart");
+                    UI.Place(interactDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-34, -10), new Vector2(18, 18));
                 }
             }
             var spacer = UI.Node("Spacer", row); UI.Size(spacer, -1, -1, 1);
-            staminaText = Counter(row, new Color32(127, 224, 122, 255));
-            var stBtn = staminaText.transform.parent.gameObject.AddComponent<Button>();
-            stBtn.onClick.AddListener(() => StaminaUI.ShowRefill());
+            staminaText = Counter(row, UI.JadeBright);
+            var stPill = (RectTransform)staminaText.transform.parent;
+            var stBtn = stPill.gameObject.AddComponent<Button>();
+            stBtn.transition = Selectable.Transition.None;
+            stBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); StaminaUI.ShowDropdown(stPill); });
+            if (phone) UI.TouchPad(stPill, 6);
             var plus = UI.Text(staminaText.transform.parent, "+", 26, UI.Green, TextAnchor.MiddleRight, false, FontStyle.Bold);
             UI.Fill(plus.rectTransform, 0, 0, 10, 2);
-            gemsText = Counter(row, new Color32(122, 216, 255, 255));
-            goldText = Counter(row, new Color32(240, 192, 80, 255));
-            var snd = UI.Button(row, "♪", ShowSoundSettings, BtnStyle.Dark, 32);
-            UI.Size(snd, 58, 58);
+            gemsText = Counter(row, new Color32(111, 195, 255, 255));
+            goldText = Counter(row, UI.Gold);
+            // settings (sound lives inside): a drawn gear, in the old sound button's spot
+            var gear = UI.Button(row, null, ShowSettings, BtnStyle.Dark);
+            UI.Size(gear, phone ? 72 : 58, phone ? 72 : 58);
+            UI.Gear(gear.transform, phone ? 44 : 36, UI.Gold);
         }
 
         Text Counter(Transform row, Color dot)
         {
-            var p = UI.Image(row, new Color(0, 0, 0, 0.4f), UI.Pill, "Counter");
-            UI.Outline(p, UI.Line, 1);
-            UI.Size(p, 158, 54);
+            var p = UI.Image(row, UI.Panel1, UI.Pill, "Counter");
+            UI.Trim(p, UI.Sandstone);
+            UI.Size(p, 158, UI.Phone ? 64 : 54);
             var d = UI.Image(p.transform, dot, UI.Diamond, "Icon");
             UI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(30, 30));
             var t = UI.Text(p.transform, "0", 23, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold);
@@ -236,17 +284,28 @@ namespace Aetherweave
             if (Game.Save == null || gemsText == null) return;
             gemsText.text = Game.Save.gems.ToString("N0");
             staminaText.text = Account.Stamina + "/" + Account.MaxStamina;
-            playerText.text = Game.Save.playerName + "\n<size=17><color=#e8c46c>Lv " + Account.Level + "</color></size>";
+            playerText.text = Game.Save.playerName + "\n<size=17><color=#e3b341>Lv " + Account.Level + "</color></size>";
             var comp = Account.AvatarHero();
             avatar.sprite = comp != null ? comp.portrait : null;
             avatar.color = comp != null ? Color.white : Color.clear;
             goldText.text = Game.Save.gold.ToString("N0");
+            // tabs that open later in the campaign wear a lock
+            Button nb;
+            if (navButtons.TryGetValue(ScreenId.Summon, out nb)) Unlocks.Badge(nb, Feature.Summon);
+            if (navButtons.TryGetValue(ScreenId.Events, out nb)) Unlocks.Badge(nb, Feature.Events);
+            if (navButtons.TryGetValue(ScreenId.Shop, out nb)) Unlocks.Badge(nb, Feature.Shop);
+            var group = NavGroup(CurrentId);
             foreach (var kv in navButtons)
             {
-                if (kv.Key == ScreenId.Account) continue;
-                bool on = kv.Key == CurrentId || (CurrentId == ScreenId.HeroDetail && kv.Key == ScreenId.Heroes) || ((CurrentId == ScreenId.InteractRoom || CurrentId == ScreenId.Interact) && kv.Key == ScreenId.Team) || ((CurrentId == ScreenId.Event || CurrentId == ScreenId.Tower || CurrentId == ScreenId.Dungeon) && kv.Key == ScreenId.Events);
+                bool on = kv.Key == group;
+                var look = kv.Value.GetComponent<PressedLook>();
+                if (look != null && look.On != on) look.Apply(on);
+                if (kv.Key == ScreenId.Account || kv.Key == ScreenId.Home) continue;
                 var txt = kv.Value.GetComponentsInChildren<Text>(true);
-                if (txt.Length > 0) txt[0].color = on ? UI.Gold : UI.Mute;
+                if (txt.Length == 0) continue;
+                if (kv.Key == ScreenId.Events) txt[0].color = UI.DarkText;
+                else if (kv.Key == ScreenId.Summon) txt[0].color = Color.white;
+                else txt[0].color = on ? UI.Gold : UI.Ink;
             }
             if (heroesDot != null) heroesDot.gameObject.SetActive(Game.UnreadAll() > 0);
             if (interactDot != null) interactDot.gameObject.SetActive(Game.PetsLeftAll() > 0);
@@ -254,8 +313,29 @@ namespace Aetherweave
 
         // ---------- navigation ----------
 
+        /// <summary>The top bar tab a screen belongs to (the hero page, Build Team and Interact live under Heroes).</summary>
+        public static ScreenId NavGroup(ScreenId id)
+        {
+            switch (id)
+            {
+                case ScreenId.HeroDetail: case ScreenId.Team: case ScreenId.Interact: case ScreenId.InteractRoom: return ScreenId.Heroes;
+                case ScreenId.Event: case ScreenId.Tower: case ScreenId.Dungeon: return ScreenId.Events;
+                default: return id;
+            }
+        }
+
+        /// <summary>A top bar tab: does nothing while you are already on that screen (no reload), otherwise goes there.</summary>
+        void NavTap(ScreenId id)
+        {
+            if (CurrentId == id) return;
+            Navigate(id);
+        }
+
         public void Navigate(ScreenId id, object arg = null)
         {
+            // features open as the campaign goes on: a locked screen says which stage opens it
+            var need = Unlocks.ForScreen(id, arg);
+            if (need.HasValue && !Unlocks.Has(need.Value)) { Unlocks.Gate(need.Value); return; }
             if (current != null) current.OnClose();
             UI.Clear(screenLayer);
             CloseAllModals();
@@ -279,6 +359,8 @@ namespace Aetherweave
                 case ScreenId.Dungeon: current = new DungeonScreen(); break;
                 case ScreenId.Title: current = new TitleScreen(); break;
             }
+            // keep the phone awake through battles (Auto can run a long time without a touch)
+            Screen.sleepTimeout = id == ScreenId.Battle ? SleepTimeout.NeverSleep : SleepTimeout.SystemSetting;
             topBar.gameObject.SetActive(current.ShowTopBar);
             UI.Fill(screenLayer, 0, current.ShowTopBar ? 96 : 0, 0, 0);
             current.root = UI.Fill(UI.Node(id.ToString(), screenLayer));
@@ -307,26 +389,96 @@ namespace Aetherweave
         }
 
         public bool ModalOpen { get { return modals.Count > 0; } }
-        public bool OverlayOpen { get { return overlayLayer.childCount > 0; } }
+
+        /// <summary>A full-screen overlay (story scene, summon animation) is showing.</summary>
+        public bool OverlayOpen { get { return overlayLayer != null && overlayLayer.childCount > 0; } }
+
+        /// <summary>True when something sits on top of t (a modal or overlay it isn't part of), so a tap can't reach it.</summary>
+        public bool Blocked(Transform t)
+        {
+            if (t == null) return true;
+            if (modals.Count > 0) { var top = modals.Peek(); return top == null || !t.IsChildOf(top.transform); }
+            if (OverlayOpen && !t.IsChildOf(overlayLayer)) return true;
+            return false;
+        }
 
         /// <summary>Opens a centred dialog. Returns its content node (vertical layout).</summary>
         public RectTransform Modal(float width = 900)
         {
             var o = UI.Fill(UI.Node("Modal", modalLayer));
-            var dim = UI.Image(o, new Color(0.02f, 0.01f, 0.05f, 0.8f), null, "Dim");
+            var dim = UI.Image(o, new Color(0.026f, 0.022f, 0.018f, 0.8f), null, "Dim");
             UI.Fill(dim.rectTransform);
             dim.raycastTarget = true;
-            var panel = UI.Panel(o);
+            var panel = UI.Panel(o, new Color(UI.Panel1.r, UI.Panel1.g, UI.Panel1.b, 0.98f));
+            UI.Trim(panel, UI.Gold);
             var rt = panel.rectTransform;
             rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
             rt.pivot = new Vector2(0.5f, 0.5f);
             rt.sizeDelta = new Vector2(width, 0);
+            // the temple tablet: a carved inner band and a sun crest on the top edge
+            var band = UI.Image(panel.transform, new Color(UI.SandstoneDark.r, UI.SandstoneDark.g, UI.SandstoneDark.b, 0.75f), UI.TrimRounded, "Band");
+            UI.Fill(band.rectTransform, 9, 9, 9, 9);
+            band.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            var crest = Relic.Sun(panel.transform, 84, 4f);
+            crest.anchorMin = crest.anchorMax = new Vector2(0.5f, 1f); crest.anchoredPosition = new Vector2(0, 2);
+            crest.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             UI.VLayout(panel, 18, 40, TextAnchor.UpperCenter);
             UI.FitHeight(panel);
             modals.Push(o.gameObject);
             panel.transform.localScale = Vector3.one * 0.92f;
             UI.Tween(0.18f, t => { if (panel != null) panel.transform.localScale = Vector3.one * Mathf.Lerp(0.92f, 1f, UI.EaseOutBack(t)); });
             return rt;
+        }
+
+        /// <summary>A full-screen layer (the art viewer). Back closes it like a modal.</summary>
+        public RectTransform Sheet(Color bg)
+        {
+            var o = UI.Fill(UI.Node("Sheet", modalLayer));
+            var block = UI.Image(o, bg, UI.White, "Back");
+            UI.Fill(block.rectTransform);
+            block.raycastTarget = true;
+            modals.Push(o.gameObject);
+            return o;
+        }
+
+        /// <summary>A bare popup layer (dropdown menus): tapping outside or pressing Back closes it.</summary>
+        public RectTransform Popup()
+        {
+            var o = UI.Fill(UI.Node("Popup", modalLayer));
+            var block = UI.Image(o, new Color(0.026f, 0.022f, 0.018f, 0.35f), null, "Outside");
+            UI.Fill(block.rectTransform);
+            UI.Click(block, CloseModal, false);
+            modals.Push(o.gameObject);
+            return o;
+        }
+
+        /// <summary>A dropdown panel hanging under a top bar element. It grows to fit what you add; tapping outside closes it.</summary>
+        public RectTransform Dropdown(RectTransform anchor, float width)
+        {
+            var root = Popup();
+            var corners = new Vector3[4];
+            anchor.GetWorldCorners(corners); // 0 bottom-left, 2 top-right
+            Vector2 bl, tr;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(root, RectTransformUtility.WorldToScreenPoint(null, corners[0]), null, out bl);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(root, RectTransformUtility.WorldToScreenPoint(null, corners[2]), null, out tr);
+            var half = root.rect.size * 0.5f;
+            var panel = UI.Panel(root, new Color32(33, 27, 23, 252));
+            UI.Outline(panel, UI.Gold, 2);
+            var prt = panel.rectTransform;
+            prt.anchorMin = prt.anchorMax = new Vector2(0.5f, 0.5f);
+            prt.pivot = new Vector2(0, 1);
+            float x = Mathf.Clamp((bl.x + tr.x) * 0.5f - width * 0.5f, -half.x + 12f, half.x - 12f - width);
+            prt.anchoredPosition = new Vector2(x, bl.y - 8f);
+            prt.sizeDelta = new Vector2(width, 0);
+            UI.VLayout(panel, 12, 22, TextAnchor.UpperCenter);
+            UI.FitHeight(panel);
+            // a small notch pointing at the anchor
+            var notch = UI.Image(root, UI.Gold, UI.Diamond, "Notch");
+            notch.raycastTarget = false;
+            UI.Place(notch.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2((bl.x + tr.x) * 0.5f, bl.y - 6f), new Vector2(18, 18));
+            panel.transform.localScale = new Vector3(1f, 0.85f, 1f);
+            UI.Tween(0.14f, t => { if (panel != null) panel.transform.localScale = new Vector3(1f, Mathf.Lerp(0.85f, 1f, t), 1f); });
+            return prt;
         }
 
         public void CloseModal()
@@ -341,7 +493,12 @@ namespace Aetherweave
         public static Text ModalTitle(RectTransform m, string s)
         {
             var t = UI.Text(m, s, 44, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
-            UI.Size(t, -1, 60);
+            UI.Size(t, -1, 70);
+            // a gold rule with a diamond under every title
+            var rule = UI.Image(t.transform, UI.GoldDeep, UI.White, "Rule");
+            UI.Place(rule.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 2), new Vector2(380, 2));
+            var gem = UI.Image(t.transform, UI.Gold, UI.Diamond, "RuleGem");
+            UI.Place(gem.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 2), new Vector2(14, 14));
             return t;
         }
 
@@ -372,7 +529,7 @@ namespace Aetherweave
 
         public void Toast(string s)
         {
-            var p = UI.Panel(toastLayer, new Color32(20, 10, 30, 245));
+            var p = UI.Panel(toastLayer, new Color32(23, 19, 16, 245));
             UI.Place(p.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -120 - toastLayer.childCount * 70), new Vector2(900, 60));
             p.raycastTarget = false;
             var t = UI.Text(p.transform, s, 26, UI.Ink, TextAnchor.MiddleCenter);
@@ -390,22 +547,174 @@ namespace Aetherweave
             if (go != null) Destroy(go);
         }
 
-        public void ShowSoundSettings()
+        public void ShowSoundSettings() { ShowSettings(); }
+
+        /// <summary>Settings: sound, display, feedback, notifications and save backups. Opened from the gear in the top bar.</summary>
+        public void ShowSettings()
         {
             var a = AudioManager.I;
-            var m = Modal(760);
-            ModalTitle(m, "Sound");
-            var on = UI.Button(m, a.SoundOn ? "Sound: On" : "Sound: Off", null, BtnStyle.Dark);
-            UI.Size(on, -1, 64);
-            on.onClick.AddListener(() =>
+            bool largeBefore = Settings.LargeText;
+            var m = Modal(1500);
+            ModalTitle(m, "Settings");
+            var cols = UI.Node("Columns", m);
+            UI.HLayout(cols, 40, 0, TextAnchor.UpperCenter);
+            var left = UI.Node("Left", cols); UI.VLayout(left, 10); UI.Size(left, 690, -1); UI.FitHeight(left);
+            var right = UI.Node("Right", cols); UI.VLayout(right, 10); UI.Size(right, 690, -1); UI.FitHeight(right);
+
+            SettingsHeader(left, "Sound");
+            ToggleRow(left, "Sound", "Mutes all music and effects when off.", a.SoundOn, v => a.SoundOn = v);
+            SliderRow(left, "Music", a.MusicVolume, v => a.MusicVolume = v);
+            SliderRow(left, "Effects", a.SfxVolume, v => { a.SfxVolume = v; a.Sfx("click"); });
+            float lastVoice = 0;
+            SliderRow(left, "Voices", a.VoiceVolume, v =>
             {
-                a.SoundOn = !a.SoundOn;
-                on.GetComponentsInChildren<Text>(true)[0].text = a.SoundOn ? "Sound: On" : "Sound: Off";
+                a.VoiceVolume = v;
+                if (Time.unscaledTime - lastVoice < 0.6f) return; // a sample now and then while dragging
+                lastVoice = Time.unscaledTime;
+                var who = Account.AvatarHero();
+                if (who != null) Voice.Speak(who, "Like this, Weaver?", VoiceMood.Happy);
             });
-            SliderRow(m, "Music", a.MusicVolume, v => a.MusicVolume = v);
-            SliderRow(m, "Effects", a.SfxVolume, v => { a.SfxVolume = v; a.Sfx("click"); });
+            SettingsHeader(left, "Display");
+            ToggleRow(left, "Large text", "Bigger text on every screen.", Settings.LargeText, v => Settings.LargeText = v);
+            ToggleRow(left, "Battery saver", "Runs at 30 frames a second instead of 60.", Settings.BatterySaver, v => Settings.BatterySaver = v);
+            ToggleRow(left, "Tap effect", "A gold ripple wherever you touch.", Settings.TapEffect, v => Settings.TapEffect = v);
+
+            bool android = Application.platform == RuntimePlatform.Android;
+            SettingsHeader(right, "Phone");
+            ToggleRow(right, "Vibration", android ? "Buzz on hits, ultimates, 5-stars and taps." : "Works on Android phones.", Settings.Vibration, v => { Settings.Vibration = v; if (v) Haptics.Big(); });
+            ToggleRow(right, "Notifications", android ? "Stamina full, new day, event ending." : "Works on Android phones.", Settings.Notifications, v => Settings.Notifications = v);
+            // Save data is set apart: a red-trimmed tablet with a warning glyph
+            var gap = UI.Node("Gap", right); UI.Size(gap, -1, 20);
+            var save = UI.Panel(right, new Color(0.13f, 0.06f, 0.05f, 0.96f));
+            UI.Trim(save, UI.BannerRed);
+            save.raycastTarget = false;
+            var sv = UI.VLayout(save, 10, 0); sv.padding = new RectOffset(22, 22, 12, 18);
+            var head = UI.Image(save.transform, Color.white, UI.Pill, "Head");
+            var hg = head.gameObject.AddComponent<UIGradient>(); hg.top = UI.BannerRed; hg.bottom = UI.BannerRedDeep;
+            UI.Size(head, -1, 52);
+            var ht = UI.Text(head.transform, "Save data", 30, UI.Parchment, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Fill(ht.rectTransform, 64, 0, 10, 0);
+            Medallion(head.transform, 46).anchoredPosition = new Vector2(30, 0);
+            var irow = UI.Node("Info", save.transform); UI.HLayout(irow, 14, 0, TextAnchor.MiddleLeft); UI.Size(irow, -1, 104);
+            var warn = UI.Image(irow, UI.BannerRed, UI.Diamond, "Warning"); UI.Size(warn, 44, 44);
+            var bang = UI.Text(warn.transform, "!", 30, UI.Parchment, TextAnchor.MiddleCenter, true, FontStyle.Bold); UI.Fill(bang.rectTransform);
+            var info = UI.Text(irow, "Progress is saved on this device only. Uninstalling the game or clearing its data erases it. Make a backup code and keep it somewhere safe, like a notes app or an email to yourself.", 20, UI.Ink, TextAnchor.MiddleLeft);
+            UI.Size(info, 560, 104);
+            var brow = UI.Node("Backup", save.transform); UI.HLayout(brow, 14, 0); UI.Size(brow, -1, 70);
+            UI.Size(UI.Button(brow, "Back up progress", () => { CloseModal(); MakeBackup(); }, BtnStyle.Gold, 24), 300, 66);
+            UI.Size(UI.Button(brow, "Restore from backup", () => { CloseModal(); RestoreBackup(); }, BtnStyle.Dark, 24), 300, 66);
+
             var row = ButtonRow(m);
+            UI.Size(UI.Button(row, "Done", () =>
+            {
+                CloseModal();
+                if (Settings.LargeText != largeBefore) RefreshScreen();
+            }, BtnStyle.Gold), 240, 64);
+        }
+
+        /// <summary>A section heading: a carved glyph medallion, the title and a gold rule beneath.</summary>
+        static void SettingsHeader(Transform parent, string s)
+        {
+            var t = UI.Text(parent, s, 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Size(t, -1, 60);
+            // the text is pushed right by a leading gap so the medallion sits before it
+            t.text = "      " + s;
+            Medallion(t.transform, 50).anchoredPosition = new Vector2(25, 0);
+            var rule = UI.Image(t.transform, UI.GoldDeep, UI.White, "Rule");
+            rule.rectTransform.anchorMin = new Vector2(0, 0); rule.rectTransform.anchorMax = new Vector2(1, 0);
+            rule.rectTransform.sizeDelta = new Vector2(-60, 2); rule.rectTransform.anchoredPosition = new Vector2(30, 0);
+        }
+
+        /// <summary>A small carved glyph medallion: obsidian disc, gold ring, sun at its heart.</summary>
+        static RectTransform Medallion(Transform parent, float size)
+        {
+            var d = UI.Image(parent, UI.Obsidian, UI.Circle, "Medallion");
+            d.rectTransform.anchorMin = d.rectTransform.anchorMax = new Vector2(0, 0.5f);
+            d.rectTransform.sizeDelta = new Vector2(size, size);
+            d.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            var r = UI.Image(d.transform, UI.Gold, UI.Ring, "Ring"); UI.Fill(r.rectTransform);
+            Relic.Sun(d.transform, size * 0.62f);
+            return d.rectTransform;
+        }
+
+        static void ToggleRow(Transform parent, string label, string sub, bool value, Action<bool> set)
+        {
+            var row = UI.Node(label, parent);
+            UI.Size(row, -1, 72);
+            var t = UI.Text(row, label + "\n<size=18><color=#cbb99e>" + sub + "</color></size>", 26, UI.Ink, TextAnchor.MiddleLeft);
+            UI.Fill(t.rectTransform, 0, 0, 170, 0);
+            bool on = value;
+            Button b = null;
+            RectTransform glyph = null;
+            b = UI.Button(row, on ? "On" : "Off", () =>
+            {
+                on = !on;
+                set(on);
+                UI.SetStyle(b, on ? BtnStyle.Gold : BtnStyle.Dark); // On = lit gold tablet, Off = dark obsidian
+                var lbl = b.GetComponentsInChildren<Text>(true);
+                if (lbl.Length > 0) lbl[0].text = on ? "On" : "Off";
+                if (glyph != null) glyph.gameObject.SetActive(on);
+            }, on ? BtnStyle.Gold : BtnStyle.Dark, 24);
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(150, 58));
+            // a sun lights the On tablet; Off is dark, so the state reads from brightness alone
+            glyph = Relic.Sun(b.transform, 36, 0f, UI.GoldDeep);
+            glyph.anchorMin = glyph.anchorMax = new Vector2(0, 0.5f); glyph.anchoredPosition = new Vector2(28, 0);
+            glyph.gameObject.SetActive(on);
+        }
+
+        void MakeBackup()
+        {
+            string code = Backup.Export();
+            GUIUtility.systemCopyBuffer = code;
+            Backup.WriteFile(code);
+            var m = Modal(1000);
+            ModalTitle(m, "Backup code copied");
+            ModalText(m, "Your backup code is on the clipboard. Paste it into a notes app or an email to yourself now.\n\nTo restore it later, on this phone or a new one, copy the whole code, then open Settings and tap Restore from backup.", 24, UI.Ink);
+            ModalText(m, "<size=18>" + code.Length.ToString("N0") + " characters, starting " + code.Substring(0, Mathf.Min(24, code.Length)) + "…</size>", 18, UI.Mute);
+            var row = ButtonRow(m);
+            UI.Size(UI.Button(row, "Copy again", () => { GUIUtility.systemCopyBuffer = code; Toast("Copied"); }, BtnStyle.Dark), 240, 64);
             UI.Size(UI.Button(row, "Done", CloseModal, BtnStyle.Gold), 240, 64);
+        }
+
+        void RestoreBackup()
+        {
+            string err;
+            var s = Backup.Decode(GUIUtility.systemCopyBuffer, out err);
+            if (s == null)
+            {
+                var m = Modal(900);
+                ModalTitle(m, "No backup found");
+                ModalText(m, err + "\n\nCopy your whole backup code first, then tap Restore from backup again.", 24, UI.Ink);
+                var row = ButtonRow(m);
+                UI.Size(UI.Button(row, "OK", CloseModal, BtnStyle.Gold), 240, 64);
+                return;
+            }
+            Confirm("Restore this backup?", Backup.Summary(s) + "\n\nThis replaces all progress on this device.", "Restore", () =>
+            {
+                Game.Replace(s);
+                MailSys.DeliverPending();
+                Navigate(ScreenId.Home);
+                Toast("Backup restored");
+            }, "Cancel");
+        }
+
+        /// <summary>A details popup: icon, name and description. Used by long-presses.</summary>
+        public void Info(string title, Sprite icon, Color iconTint, string body)
+        {
+            var m = Modal(900);
+            if (icon != null)
+            {
+                var holder = UI.Node("Icon", m);
+                UI.Size(holder, -1, 150);
+                var ic = UI.Image(holder, iconTint, icon, "Icon");
+                ic.preserveAspect = true;
+                UI.Place(ic.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(150, 150));
+            }
+            ModalTitle(m, title);
+            var t = UI.Text(m, body, 24, UI.Ink, TextAnchor.UpperLeft);
+            // the modal's vertical layout sizes the text to its wrapped height
+            var row = ButtonRow(m);
+            UI.Size(UI.Button(row, "Close", CloseModal, BtnStyle.Gold), 240, 64);
         }
 
         static void SliderRow(RectTransform parent, string label, float value, Action<float> onChange)
@@ -417,15 +726,20 @@ namespace Aetherweave
             UI.Size(l, 160, 56);
             var holder = UI.Node("Slider", row);
             UI.Size(holder, 460, 40);
-            var track = UI.Image(holder, new Color(1, 1, 1, 0.12f), UI.Pill, "Track");
-            UI.Fill(track.rectTransform, 0, 12, 0, 12);
-            var fillArea = UI.Fill(UI.Node("FillArea", holder), 0, 12, 0, 12);
-            var fill = UI.Image(fillArea, UI.Gold, UI.Pill, "Fill");
+            // carved groove, gold fill, sun-disc thumb
+            var track = UI.Image(holder, UI.Obsidian, UI.Pill, "Track");
+            UI.Trim(track, UI.SandstoneDark);
+            UI.Fill(track.rectTransform, 0, 10, 0, 10);
+            var fillArea = UI.Fill(UI.Node("FillArea", holder), 3, 13, 3, 13);
+            var fill = UI.Image(fillArea, Color.white, UI.Pill, "Fill");
+            var fg = fill.gameObject.AddComponent<UIGradient>(); fg.top = UI.GoldBright; fg.bottom = UI.GoldDeep;
             UI.Fill(fill.rectTransform);
-            var handleArea = UI.Fill(UI.Node("HandleArea", holder), 14, 0, 14, 0);
-            var handle = UI.Image(handleArea, UI.GoldLight, UI.Circle, "Handle");
-            handle.rectTransform.sizeDelta = new Vector2(34, 34);
+            var handleArea = UI.Fill(UI.Node("HandleArea", holder), 18, 0, 18, 0);
+            var handle = UI.Image(handleArea, UI.GoldDeep, UI.Circle, "Handle");
+            handle.rectTransform.sizeDelta = new Vector2(46, 46);
             handle.raycastTarget = true;
+            var thumb = Relic.Sun(handle.transform, 56);
+            thumb.anchoredPosition = Vector2.zero;
             var s = holder.gameObject.AddComponent<Slider>();
             s.fillRect = fill.rectTransform;
             s.handleRect = handle.rectTransform;
@@ -433,12 +747,43 @@ namespace Aetherweave
             s.direction = Slider.Direction.LeftToRight;
             s.minValue = 0; s.maxValue = 1;
             s.SetValueWithoutNotify(value);
-            var valText = UI.Text(row, Mathf.RoundToInt(value * 100).ToString(), 26, UI.Mute, TextAnchor.MiddleRight);
-            UI.Size(valText, 60, 56);
+            // the value on a stepped obsidian plaque, updated live
+            var plaque = UI.Image(row, UI.Obsidian, UI.Pill, "ValuePlaque");
+            UI.Trim(plaque, UI.GoldDeep);
+            UI.Size(plaque, 74, 46);
+            var valText = UI.Text(plaque.transform, Mathf.RoundToInt(value * 100).ToString(), 24, UI.Parchment, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            UI.Fill(valText.rectTransform);
             s.onValueChanged.AddListener(v => { valText.text = Mathf.RoundToInt(v * 100).ToString(); onChange(v); });
         }
 
         // ---------- input ----------
+
+        /// <summary>
+        /// The Escape key, which is also Android's Back button, with no modal open: step back to the parent screen.
+        /// Battle handles it itself (Retreat); on Home and the title screen it asks before closing the game (phones only).
+        /// </summary>
+        bool Back()
+        {
+            if (current == null) return false;
+            switch (CurrentId)
+            {
+                case ScreenId.Battle:
+                    return false;
+                case ScreenId.Title:
+                case ScreenId.Home:
+                    if (!UI.Phone) return false;
+                    Confirm("Leave Aetherweave?", "Your progress is saved.", "Quit", Application.Quit, "Stay");
+                    return true;
+                case ScreenId.HeroDetail: { var hd = current as HeroDetailScreen; Navigate(hd != null ? hd.ReturnTo : ScreenId.Heroes); return true; }
+                case ScreenId.InteractRoom: Navigate(ScreenId.Interact); return true;
+                case ScreenId.Interact: Navigate(ScreenId.Heroes); return true;
+                case ScreenId.Team: Navigate(ScreenId.Heroes); return true;
+                case ScreenId.Event:
+                case ScreenId.Tower:
+                case ScreenId.Dungeon: Navigate(ScreenId.Events); return true;
+                default: Navigate(ScreenId.Home); return true;
+            }
+        }
 
         void Update()
         {
@@ -460,7 +805,9 @@ namespace Aetherweave
                 catch (InvalidOperationException) { return; } // project set to the new Input System only
                 if (!down) continue;
                 if (Story != null && Story.IsOpen) { Story.OnKey(k); continue; }
-                if (k == KeyCode.Escape && ModalOpen) { CloseModal(); continue; }
+                if (k == KeyCode.Escape && GachaSequence.Busy && OverlayOpen) { GachaSequence.Back(); continue; }
+                if (k == KeyCode.Escape && ModalOpen) { if (current == null || !current.LockModals) CloseModal(); continue; }
+                if (k == KeyCode.Escape && !ModalOpen && Back()) continue;
                 if (!ModalOpen && current != null) current.OnKey(k);
             }
         }

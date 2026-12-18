@@ -6,7 +6,7 @@ Developer tools that live outside `Assets/`, so Unity ignores them. All of them 
 | Command | What it does |
 | --- | --- |
 | `Tools/compile_check.sh` | Compiles every runtime and editor script against the stubs in `Tools/stubs`. This catches C# errors without opening Unity. |
-| `Tools/sim/test.sh` | Logic tests: pity limits, duplicates and Totems, ascension caps and star colours, the weapon banner and rebates, signature and class weapon rules, relics, the dungeon run, login, save migration, and the class mechanics (poison, paralysis, slow, counter, Specialist tricks). Ends with `ALL PASS`. |
+| `Tools/sim/test.sh` | Logic tests: pity limits, duplicates and Totems, ascension caps and star colours, the weapon banner and rebates, signature and class weapon rules, relics, the dungeon run, login, save migration, and the class mechanics (poison, paralysis, slow, counter, Specialist tricks), the tutorial unlocks, Interact hearts, bonus stories, the daily cap on repeat gems and the Weaver's Path. Ends with `ALL PASS`. |
 
 ## Balance simulators
 `Tools/sim/run.sh <mode> …` turns `Tools/sim/sim3_body.cs` and the content JSON into a C# program, then runs the real `BattleEngine` headless.
@@ -17,6 +17,8 @@ Developer tools that live outside `Assets/`, so Unity ignores them. All of them 
 - `dungeon <days> <10 levels,csv> <profiles,csv> "<team;team>"`: full Wyrmroot Depths runs, with HP carrying over between floors and blessings. Example: `Tools/sim/run.sh dungeon 60 22,28,34,40,47,55,63,69,72,83 MAX,NEAR "durgan,vesper,caelum,elden,tezca;durgan,vesper,caelum,bartholomew,tezca"`
 - `classes <level> <profile>`: puts each hero into a fixed team of four and reports win rate and damage share. Use it to compare classes.
 - `heal`: compares teams with and without a Healer across all content.
+
+`python3 Tools/sim/economy.py [key=value …]` simulates 7 to 90 days of gems, tickets, Fang Crystals and gold for a casual, a regular and a grinding free player: summons, 5-stars, distinct 5-stars, weapon summons and how far the team gets trained. Pass settings to try tuning, for example `dailyGems=300 baseRate5=0.02`.
 
 `Tools/sim/campaign.sh` prints win rates by hero level (no gear) for every campaign stage and event mission.
 
@@ -29,11 +31,15 @@ Developer tools that live outside `Assets/`, so Unity ignores them. All of them 
 | NEAR | 40 | +9 | signature +2 | 4★ | 8 |
 | MAX | 40 | +15 (capped by rarity) | signature +5 | 5★ | 10 |
 
+## Voices
+`Tools/voice/preview.sh` renders every hero's babble voice (talk, happy, skill shout, ultimate cry) to `Tools/voice/out/<id>.wav`. It uses the game's own `Voice.Profile` and `VoiceSynth`, so what you hear is what plays in game.
+
 ## Art and music generators
 These scripts produced the placeholder and UI art. Most portraits and monsters have since been replaced with real art.
 - `art/render.py W H t|f files…` renders SVGs to PNG with headless Chrome (Playwright). `t` gives a transparent background.
 - `art/icons.py`, `icons2.py`, `ev.py`: item icons. `pers.py`: archetype icons (Cool is now an hourglass, and the SVG lives in the repo history). `monsters.py`: the original monster placeholders. `home.py`: the lodge background.
 - `art/v5/wdata.py` builds `weapons.json` (the 40 weapons with class mods and "best for" notes). `weapons.py` draws the weapon icons. `misc.py` draws the menu icons, Totems, Fang Crystal, Moonglint, relic icons and the dungeon background.
+- `music/chapters.py` writes the Chapter II–V battle themes, the boss theme and the impact, ready and tip sounds straight into `Assets/Aetherweave/Audio` (run from the repo root).
 - `music/synth.py` holds numpy synth loops (22050 Hz mono WAV) for the home, battle, story, event, tower and dungeon themes.
 
 These write into the current folder. Copy the results into `Assets/Aetherweave/Art/...` or `Audio/Music`.

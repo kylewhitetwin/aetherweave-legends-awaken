@@ -48,7 +48,16 @@ namespace Aetherweave
         {
             UI.Outline(g, UI.RarityColor(c.rarity), w);
             if (!Ascension.Rainbow(c)) return;
+            // stepped tablets carry their border as a trim image: cycle that
+            var trim = g.transform.Find(UI.TrimName);
+            if (trim != null && trim.GetComponent<Image>() != null)
+            {
+                var rt = g.gameObject.AddComponent<RainbowCycle>();
+                rt.graphic = trim.GetComponent<Image>();
+                return;
+            }
             var o = g.GetComponent<Outline>();
+            if (o == null) return;
             var rc = g.gameObject.AddComponent<RainbowCycle>();
             rc.outline = o;
             o.effectDistance = new Vector2(w + 2, -(w + 2));

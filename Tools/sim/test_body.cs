@@ -35,7 +35,7 @@ Check(S.fangCrystals==0 && S.forgeRebate==400,"Fang Crystals spent and forge reb
 int tk=S.tickets; Check(Weapons.RedeemRebate() && S.tickets==tk+1,"forge rebate redeems a Summon Ticket");
 WeaponItem sig=null; foreach(var w in S.weapons) if(w.id=="sig_tezca") sig=w;
 Check(sig!=null,"featured Tezca signature was forged");
-if(sig!=null){ var hb=CH["hector"]; Check(!Weapons.Equip(hb,sig),"signature weapon refuses other heroes"); int a0=Game.Stats("tezca").atk; Check(Weapons.Equip(tz,sig) && Game.Stats("tezca").atk>a0,"signature equips on Tezca and adds ATK"); Check(ModInfo.Summary(Game.Mods("tezca")).Length>0,"signature effects apply ("+ModInfo.Summary(Game.Mods("tezca"))+")"); }
+if(sig!=null){ var hb=CH["hector"]; Check(!Weapons.Equip(hb,sig),"signature weapon refuses other classes"); var sameClass=default(CharacterData); foreach(var ch in CH.Values) if(ch!=null && ch.id!="tezca" && ch.Class==CH["tezca"].Class) sameClass=ch; Check(sameClass!=null && !Weapons.Data(sig).CanEquip(sameClass) && !Weapons.Data(sig).CanEquip(CH["jasper"]),"signature refuses another hero of the same class ("+(sameClass!=null?sameClass.id:"none")+") and Specialists"); int a0=Game.Stats("tezca").atk; Check(Weapons.Equip(tz,sig) && Game.Stats("tezca").atk>a0,"signature equips on Tezca and adds ATK"); Check(ModInfo.Summary(Game.Mods("tezca")).Length>0,"signature effects apply ("+ModInfo.Summary(Game.Mods("tezca"))+")"); }
 bool anyNonPool=false; foreach(var w in S.weapons){ var d=Weapons.Data(w); if(d==null) anyNonPool=true; } Check(!anyNonPool,"all forged weapons resolve");
 // shop totems
 S.gems=10000; Check(Shop.BuyHeroTotems(CH["reyn"],5) && Ascension.Totems("reyn")>=5,"Totem Hall sells hero Totems");
@@ -58,10 +58,16 @@ Check(DungeonSys.RelicRarity(5,rg)==3 && DungeonSys.RelicRarity(10,rg)==5 && Dun
 // login
 S.loginDate=""; S.loginDay=0; int f0=S.fangCrystals; Check(Login.Check()==1 && S.fangCrystals==f0+db.loginFangs[0],"login day 1 gives Fang Crystals"); Check(Login.Check()==0,"login only once a day");
 // migration
-var old=new SaveData(); old.heroes.Add(new HeroSave{id="pip",weapon="g1"}); old.gear.Add(new GearItem{id="g1",rarity=4}); old.shards=2; old.team=new List<string>{"pip","","","",""};
-typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{old});
-typeof(Game).GetMethod("Migrate",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static).Invoke(null,null);
-Check(old.gear.Count==0 && old.totem5==10 && old.heroes[0].weapon=="" && old.migrated==6,"old saves: gear to gold, shards to Gold Totems");
+var old=new SaveData{migrated=4}; old.heroes.Add(new HeroSave{id="pip"});
+Check(!Game.IsCurrentFormat(old) && Game.IsCurrentFormat(Game.NewSave()) && Game.NewSave().migrated==Game.SaveFormat,"old-format saves start fresh, new saves are current");
+// auto party: the strongest owned heroes, strongest first
+{ int n=Game.AutoTeam(); var tm=Game.Team(); bool sorted=true; for(int i=1;i<tm.Count;i++) if(Game.Power(tm[i-1].id)<Game.Power(tm[i].id)) sorted=false; int best=0; foreach(var oc in Game.OwnedCharacters()) best=Math.Max(best,Game.Power(oc.id)); Check(n==Math.Min(5,Game.OwnedCharacters().Count) && tm.Count==n && sorted && Game.Power(tm[0].id)==best,"auto party picks the strongest heroes ("+n+", top power "+best+")"); }
+// locked heroes keep their slot when Auto fills the rest
+{ var weak=Game.OwnedCharacters(); weak.Sort((a1,b1)=>Game.Power(a1.id).CompareTo(Game.Power(b1.id))); var w=weak[0]; Game.Save.team[2]=w.id; if(!HeroExtras.IsLocked(w.id)) HeroExtras.ToggleLock(w.id); Game.AutoTeam(); bool kept=Game.Save.team[2]==w.id; int dup=0; var seen=new HashSet<string>(); foreach(var t in Game.Save.team) if(t!="" && !seen.Add(t)) dup++; Check(kept && dup==0,"Auto keeps a locked hero in place ("+w.id+") with no duplicates"); HeroExtras.ToggleLock(w.id); HeroExtras.ToggleFavorite(w.id); Check(HeroExtras.IsFavorite(w.id),"favourite toggles on"); HeroExtras.ToggleFavorite(w.id); }
+// relic fit: a Guardian wants HP/DEF/damage reduction
+{ var r=new RelicItem{rarity=4}; r.mods.Add(new StatMod(ModKind.HPPct,0.1f)); r.mods.Add(new StatMod(ModKind.DEFPct,0.1f)); r.mods.Add(new StatMod(ModKind.CritRate,0.05f)); Check(HeroExtras.RelicFit(r,CH["hector"])==2 && HeroExtras.RelicFit(r,CH["durgan"])==1,"relic fit scores by class"); }
+// login includes the daily supply
+{ var S2=Game.Save; S2.loginDate=""; int g0=S2.gems; Login.Check(); Check(S2.gems>=g0+db.dailyGems && S2.lastDaily==Game.Today,"login pays the daily supply (+"+(S2.gems-g0)+" gems)"); }
 // classes
 Check(CH["bartholomew"].Class==Role.Tank && CH["durgan"].Class==Role.DPS && CH["vesper"].Class==Role.Afflictor && CH["reyn"].Class==Role.Controller && CH["pip"].Class==Role.Support && CH["elden"].Class==Role.Healer && CH["kael"].Class==Role.Vanguard && CH["jasper"].Class==Role.Specialist,"archetypes map to classes");
 Check(!WP["g_oakheart"].CanEquip(CH["durgan"]) && WP["g_oakheart"].CanEquip(CH["hector"]) && WP["g_oakheart"].CanEquip(CH["jasper"]),"class weapons: Guardian shield refuses a Striker, fits a Guardian and a Specialist");
@@ -77,4 +83,122 @@ Check(T1.Contains("Counter stance") && T1.Contains("Counter!"),"Duelists counter
 Check(T1.Exists(x=>x.StartsWith("Trick:")) && T1.Exists(x=>x.StartsWith("Gambit:")),"Specialists adapt (" + string.Join(", ", T1.FindAll(x=>x.StartsWith("Trick:")||x.StartsWith("Gambit:")).ToArray()).Substring(0,60) + "...)");
 var T2=Texts(new[]{"pip","elden","bartholomew","kael","durgan"});
 Check(T2.Count>0,"support/healer/guardian team fights");
+// skill cooldowns follow skill strength, capped
+{ int mx=0; foreach(SkillType ty in Enum.GetValues(typeof(SkillType))){ int c1=cfg.SkillCooldown(new SkillData{type=ty}); if(c1>mx) mx=c1; if(c1<1) mx=99; }
+  Check(cfg.SkillCooldown(new SkillData{type=SkillType.Inspire})==5 && cfg.SkillCooldown(new SkillData{type=SkillType.Strike})==3 && cfg.SkillCooldown(new SkillData{type=SkillType.Heal})==4 && mx==cfg.maxSkillCooldown && cfg.SkillCooldown(new SkillData{type=SkillType.Strike,cooldown=9})==cfg.maxSkillCooldown,"skill cooldowns run 3 to "+mx+" turns by strength, overrides capped");
+  var st=new StageData(); st.level=30; st.waves=new List<EnemyWave>(); var wave=new EnemyWave(); wave.enemies.Add(EN["boss_caelum"]); st.waves.Add(wave);
+  var team=new List<HeroEntry>(); foreach(var id in new[]{"tezca","durgan","toma","bartholomew","elden"}) team.Add(new HeroEntry{character=CH[id],stats=Game.BaseStats(CH[id],cfg,40,0,0)});
+  var b=new BattleEngine(st,team,cfg,5); b.NextWave(); var turns=new Dictionary<string,int>(); var last=new Dictionary<string,int>(); var gaps=new Dictionary<string,List<int>>(); bool firstReady=true;
+  while(!b.over && b.totalTurns<300){ var step=b.Advance(); if(step!=BattleStep.HeroTurn){ if(step==BattleStep.EnemyTurn){ b.EnemyAct(b.current); b.EndTurn(b.current);} if(step==BattleStep.Victory||step==BattleStep.Defeat) break; continue; }
+    var u=b.current; string id=u.hero.id; turns[id]=(turns.ContainsKey(id)?turns[id]:0)+1;
+    if(turns[id]==1 && !b.CanUse(u,ActionKind.Skill)) firstReady=false;
+    if(b.CanUse(u,ActionKind.Skill)){ if(last.ContainsKey(id)){ if(!gaps.ContainsKey(id)) gaps[id]=new List<int>(); gaps[id].Add(turns[id]-last[id]); } last[id]=turns[id]; BattleUnit t=b.DefaultTarget(u); b.HeroAct(u,ActionKind.Skill,t); } else b.HeroAct(u,ActionKind.Attack,b.DefaultTarget(u));
+    b.EndTurn(u); }
+  bool ok=firstReady && gaps.ContainsKey("tezca") && gaps.ContainsKey("durgan") && gaps.ContainsKey("toma");
+  if(ok){ foreach(var g in gaps["tezca"]) if(g!=5) ok=false; foreach(var g in gaps["durgan"]) if(g!=4) ok=false; foreach(var g in gaps["toma"]) if(g!=4) ok=false; }
+  string gs="tezca turns "+(turns.ContainsKey("tezca")?turns["tezca"]:0)+" "; foreach(var kv in gaps) gs+=kv.Key+":"+string.Join(",",kv.Value.ConvertAll(x=>x.ToString()).ToArray())+" "; Check(ok,"in battle skills start ready, then Inspire waits 5 turns, Blast and Rally 4 ("+gs+(firstReady?"":"first not ready")+")"); }
+// economy: 100 gems a summon; old saves rescale once; signatures come off other heroes
+{ var keep=Game.Save;
+  Check(db.gacha.costPerPull*10==1000 && Game.NewSave().gems==db.startingGems && Game.NewSave().economy==Game.EconomyVersion,"a ten-summon costs 1,000 gems and new saves start on the new economy");
+  var oldSave=Game.NewSave(); oldSave.economy=0; oldSave.gems=1600;
+  oldSave.weapons.Add(new WeaponItem{uid="wx",id="sig_tezca"}); oldSave.heroes[0].weapon="wx"; // pip holds Tezca's signature
+  typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{oldSave});
+  typeof(Game).GetMethod("AfterLoad",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static).Invoke(null,null);
+  int g1=Game.Save.gems; typeof(Game).GetMethod("AfterLoad",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static).Invoke(null,null);
+  Check(g1==1000 && Game.Save.gems==1000,"old gem balances rescale once (1,600 -> "+g1+", then "+Game.Save.gems+")");
+  Check(Game.Save.heroes[0].weapon=="","a signature on the wrong hero is unequipped on load");
+  typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{keep}); }
+// tutorial: unlocks by stage, the beginner banner, the free forging, older saves
+{ var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true); var After=typeof(Game).GetMethod("AfterLoad",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static);
+  foreach(var sid in new[]{"1-1","1-2","1-3","1-4","1-6","2-2","2-4","2-6","3-3","3-6"}) if(db.Stage(sid)==null) db.stages.Add(new StageData{id=sid});
+  var ns=Game.NewSave(); SetSave.Invoke(null,new object[]{ns}); After.Invoke(null,null);
+  Check(Game.Save.tutorialVersion==Tutorial.Version && !Game.Save.allUnlocked && !Unlocks.Has(Feature.Summon) && !Unlocks.Has(Feature.Depths) && Tutorial.Active,"a new save starts with the tutorial and features locked");
+  Game.Save.cleared.Add("1-1"); Game.Save.cleared.Add("1-2");
+  Check(Unlocks.Has(Feature.LevelUp) && Unlocks.Has(Feature.Summon) && Unlocks.Has(Feature.BuildTeam) && !Unlocks.Has(Feature.Weapons) && Tutorial.BeginnerAvailable,"clearing 1-2 opens Summon, Build Team and the beginner banner");
+  Check(Unlocks.ForScreen(ScreenId.Shop,null)==Feature.Shop && Unlocks.ForScreen(ScreenId.Tower,new TowerData{id="prism"})==Feature.Prism && Unlocks.ForScreen(ScreenId.Campaign,null)==null,"screens map to the features that gate them");
+  var opts=Tutorial.PickOptions(); bool noOwned=true; foreach(var o in opts) if(o.rarity!=4||Game.Owned(o.id)!=null) noOwned=false;
+  Check(opts.Count==7 && noOwned,"the beginner pick offers the seven 4-stars you don't own ("+opts.Count+")");
+  Game.Save.beginnerPick="kael"; var pulls=Tutorial.BeginnerPull(); int threes=0; foreach(var r in pulls) if(r.hero.rarity==3) threes++;
+  Check(pulls.Count==10 && threes==9 && pulls[9].hero.id=="kael" && Game.Owned("kael")!=null && !Tutorial.BeginnerAvailable,"the beginner ten-summon gives nine 3-stars, then the chosen 4-star, once");
+  int top=1; foreach(var h in Game.Save.heroes) if(h.id!="kael") top=Math.Max(top,h.level);
+  Check(Game.Owned("kael").level>=top && Game.Save.gems==db.startingGems,"the pick joins at the team's level and the summon is free");
+  Check(!Tutorial.FreeForge,"the free forging waits for stage 1-3");
+  Game.Save.cleared.Add("1-3"); var fr=Tutorial.FreeForgePull();
+  Check(fr.Count==1 && fr[0].weapon!=null && fr[0].weapon.signatureOwner==CH["kael"] && !Tutorial.FreeForge,"the free forging gives the pick's signature ("+(fr.Count>0&&fr[0].weapon!=null?fr[0].weapon.id:"none")+")");
+  string got=null; Action<string> h1=x=>got=x; Tutorial.Signalled+=h1; WeaponItem kw=null; foreach(var it in Game.Save.weapons) if(it.id==fr[0].weapon.id) kw=it; Weapons.Equip(CH["kael"],kw); Tutorial.Signalled-=h1;
+  var blade=Tutorial.ClassWeaponFor(CH["bram"]);
+  Check(got=="equip_signature" && blade!=null && blade.CanEquip(CH["bram"]) && blade.signatureOwner==null,"equipping reports to the tutorial, and Bram gets a class blade ("+(blade!=null?blade.id:"none")+")");
+  var legacy=Game.NewSave(); legacy.tutorialVersion=0; SetSave.Invoke(null,new object[]{legacy}); After.Invoke(null,null);
+  Check(Game.Save.allUnlocked && Unlocks.Has(Feature.Depths) && !Tutorial.Active && !Tutorial.BeginnerAvailable && Unlocks.Unseen().Count==0,"an older save keeps every feature open and skips the tutorial");
+  SetSave.Invoke(null,new object[]{keep}); }
+// Interact hearts: 15 a day shared by all heroes, at most 5 from any one hero
+{ var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true);
+  var hs=Game.NewSave(); SetSave.Invoke(null,new object[]{hs}); bool up;
+  int ha=0; for(int i=0;i<8;i++) if(Game.Pet("pip",out up)) ha++;
+  Check(ha==db.interactTapsPerDay && ha==5 && Game.PetsLeft("pip")==0 && Game.HeartsLeftToday()==10,"one hero gives at most 5 hearts a day ("+ha+"), and they come out of the shared 15");
+  int hb=0; foreach(var id in new[]{"bram","hector","rowan","reyn"}) for(int i=0;i<5;i++) if(Game.Pet(id,out up)) hb++;
+  Check(hb==10 && Game.HeartsLeftToday()==0 && Game.PetsLeft("reyn")==0 && Game.PetsLeftAll()==0,"the shared pool stops at 15 hearts a day across all heroes ("+(ha+hb)+")");
+  SetSave.Invoke(null,new object[]{keep}); }
+// bonus stories: free, open once the hero's boss stage is cleared, pay once
+{ var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true);
+  var bs=Game.NewSave(); bs.allUnlocked=true; SetSave.Invoke(null,new object[]{bs}); bool up;
+  var sc=new StoryScene(); sc.id="bonus_test"; db.bonusStories.Add(new BonusStory{hero=CH["hector"],stage="2-6",story=sc});
+  Check(!Game.BonusOpen(CH["hector"]) && Game.DB.Bonus(CH["pip"])==null,"a bonus story is locked until its stage is cleared");
+  Game.Save.cleared.Add("2-6"); int gb=Game.Save.gems; int hearts=Game.HeartsLeftToday();
+  Check(Game.BonusOpen(CH["hector"]) && !Game.BonusRead(CH["hector"]),"clearing the boss stage opens the bonus story");
+  bool f1=Game.FinishBonus(CH["hector"],out up), f2=Game.FinishBonus(CH["hector"],out up);
+  Check(f1 && !f2 && Game.Save.gems==gb+db.storyFirstReadGems && Game.HeartsLeftToday()==hearts,"the bonus story pays once and costs no hearts");
+  db.bonusStories.Clear(); SetSave.Invoke(null,new object[]{keep}); }
+// repeat clears pay gems only for the first few each day
+{ var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true);
+  SetSave.Invoke(null,new object[]{Game.NewSave()}); int paid=0;
+  for(int i=0;i<15;i++) paid+=Game.RepeatGems();
+  Check(paid==db.battle.repeatGems*db.battle.repeatGemsDailyCap && Game.RepeatGemsLeft()==0,"repeat gems stop after "+db.battle.repeatGemsDailyCap+" clears a day ("+paid+")");
+  Game.Save.repeatGemsDate="2000-01-01"; Check(Game.RepeatGemsLeft()==db.battle.repeatGemsDailyCap && Game.RepeatGems()==db.battle.repeatGems,"the count resets the next day");
+  SetSave.Invoke(null,new object[]{keep}); }
+// Weaver's Path: days open one by one, claims pay once, 24 claims give the 4-Star Selector
+{ var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true);
+  var ws=Game.NewSave(); ws.allUnlocked=true; SetSave.Invoke(null,new object[]{ws});
+  Check(WeaversPath.All().Count==28 && WeaversPath.Available,"the path has 28 missions and opens with levelling up");
+  WeaversPath.Start(); Check(WeaversPath.DaysOpen()==1,"day 1 opens first");
+  Game.Save.pathStart=DateTime.Now.AddDays(-2).ToString("yyyy-MM-dd"); Check(WeaversPath.DaysOpen()==3,"two days later, three days are open");
+  Game.Save.pathStart=DateTime.Now.AddDays(-30).ToString("yyyy-MM-dd"); Check(WeaversPath.DaysOpen()==7,"it never opens more than seven days");
+  Game.Save.pathStart=DateTime.Now.ToString("yyyy-MM-dd");
+  WeaversPath.Mission c13=null, c16=null; foreach(var m in WeaversPath.All()){ if(m.id=="clear13") c13=m; if(m.id=="clear16") c16=m; }
+  Game.Save.cleared.Add("1-3"); Game.Save.cleared.Add("1-6"); int g0=Game.Save.gems;
+  Check(WeaversPath.CanClaim(c13) && !WeaversPath.CanClaim(c16) && WeaversPath.Done(c16),"a finished mission waits for its day before it can be claimed");
+  Check(WeaversPath.Claim(c13)!=null && WeaversPath.Claim(c13)==null && Game.Save.gems==g0+200,"a claim pays once (+200 gems)");
+  int n=0; foreach(var m in WeaversPath.All()) if(n<23 && !WeaversPath.Claimed(m)){ Game.Save.pathClaimed.Add(m.id); n++; }
+  Check(WeaversPath.FinalReady && WeaversPath.ClaimFinal()!=null && Game.Save.selectors4==1 && WeaversPath.ClaimFinal()==null,"24 claims give one 4-Star Selector");
+  Check(WeaversPath.Available,"the path stays open while missions are unclaimed");
+  CharacterData four=null; foreach(var c in Shop.Selector4Pool()) if(Game.Owned(c.id)==null){ four=c; break; }
+  Check(four!=null && Shop.UseSelector4(four) && Game.Owned(four.id)!=null && Game.Save.selectors4==0 && !Shop.UseSelector4(four),"the selector gives the chosen 4-star ("+(four!=null?four.id:"none")+")");
+  foreach(var m in WeaversPath.All()) if(!WeaversPath.Claimed(m)) Game.Save.pathClaimed.Add(m.id);
+  Check(!WeaversPath.Available,"the path closes once everything is claimed");
+  SetSave.Invoke(null,new object[]{keep}); }
+// trial battles: the featured heroes as guests at a fixed level, the first win pays once
+{ var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true);
+  SetSave.Invoke(null,new object[]{Game.NewSave()}); Game.Save.allUnlocked=true;
+  if(db.Stage(Trials.StageId)==null) db.stages.Add(new StageData{id=Trials.StageId,level=28});
+  var tb=new BannerData{id="trialtest",name="Test",featured5=CH["tezca"]}; tb.featured4.Add(CH["kael"]);
+  var tt=Trials.Team(tb); var te=Trials.Entries(tb);
+  Check(Trials.Has(tb) && !Trials.Has(new BannerData{id="std"}) && tt.Count==4 && tt[0]==CH["tezca"] && tt[1]==CH["kael"] && Game.Owned("tezca")==null,"a trial team is the featured heroes plus your own, up to four ("+tt.Count+")");
+  Check(te[0].atkLv==Trials.MoveLevel && te[0].stats.atk>Game.BaseStats(CH["tezca"],db.battle,Trials.Level,0,0).atk,"guests fight at level "+Trials.Level+" with their signature weapon");
+  int g0=Game.Save.gems; int p1=Trials.Finish(tb,false), p2=Trials.Finish(tb,true), p3=Trials.Finish(tb,true);
+  Check(p1==0 && p2==Trials.FirstWinGems && p3==0 && Game.Save.gems==g0+Trials.FirstWinGems && Trials.Done(tb),"only the first trial win pays gems");
+  SetSave.Invoke(null,new object[]{keep}); }
+// the Home companion's tips and the returning-player recap
+{ var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true);
+  SetSave.Invoke(null,new object[]{Game.NewSave()}); Game.Save.allUnlocked=true;
+  db.chapterRecaps=new List<string>{"r0","r1","r2","r3","r4","r5"};
+  var keys=new List<string>(); foreach(var t in CompanionTips.All()) keys.Add(t.key);
+  Check(keys.Count>0 && keys.Contains("stage"),"the companion has tips for a new player ("+string.Join(",",keys.ToArray())+")");
+  Game.Save.cleared.Add(db.stages[0].id);
+  Check(!CompanionTips.RecapDue(),"no recap without a last visit");
+  Game.Save.lastSeen=DateTime.Now.AddDays(-1).ToString("yyyy-MM-dd"); bool d1=CompanionTips.RecapDue();
+  Game.Save.lastSeen=DateTime.Now.AddDays(-CompanionTips.RecapAfterDays).ToString("yyyy-MM-dd"); bool d3=CompanionTips.RecapDue();
+  CompanionTips.MarkSeen();
+  Check(!d1 && d3 && !CompanionTips.RecapDue(),"the recap shows after "+CompanionTips.RecapAfterDays+" days away, once");
+  var ns=CompanionTips.NextStage(); Check(CompanionTips.RecapText()==(ns!=null?"r"+Math.Min(ns.chapter,5):"r5"),"the recap is the one before the next stage's chapter");
+  SetSave.Invoke(null,new object[]{keep}); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

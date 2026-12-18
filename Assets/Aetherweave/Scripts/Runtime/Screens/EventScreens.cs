@@ -56,7 +56,7 @@ namespace Aetherweave
             var title = UI.Text(card.transform, d.displayName, 48, UI.Gold, TextAnchor.UpperLeft, true, FontStyle.Bold);
             UI.Shadow(title, 3);
             UI.Fill(title.rectTransform, 30, 22, 30, 210);
-            var sub = UI.Text(card.transform, d.subtitle + "\n<color=#bdb0c9>" + d.description + "</color>", 22, UI.Ink, TextAnchor.UpperLeft, false, FontStyle.Italic);
+            var sub = UI.Text(card.transform, d.subtitle + "\n<color=#cbb99e>" + d.description + "</color>", 22, UI.Ink, TextAnchor.UpperLeft, false, FontStyle.Italic);
             UI.Fill(sub.rectTransform, 30, 90, 560, 70);
             string status = !st.started ? "Today's run is ready" : st.finished ? "Today's run is done · " + st.cleared + " / " + d.floors.Count + " floors" : "Run in progress · floor " + (st.cleared + 1) + " / " + d.floors.Count;
             var prog = UI.Text(card.transform, status, 28, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold);
@@ -64,24 +64,25 @@ namespace Aetherweave
             var go = UI.Button(card.transform, st.finished ? "View" : st.started ? "Continue" : "Enter", () => GameRoot.I.Navigate(ScreenId.Dungeon), BtnStyle.Gold, 26);
             UI.Place(go.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 20), new Vector2(220, 64));
             UI.Click(card, () => GameRoot.I.Navigate(ScreenId.Dungeon));
+            Unlocks.Cover(card.rectTransform, Feature.Depths);
         }
 
         static void TowerCard(Transform parent, TowerData t)
         {
-            var card = UI.Image(parent, new Color32(20, 12, 30, 255), UI.Rounded, "Tower_" + t.id);
+            var card = UI.Image(parent, new Color32(25, 20, 17, 255), UI.Rounded, "Tower_" + t.id);
             UI.Outline(card, t.accent, 3);
             card.gameObject.AddComponent<Mask>();
             var bg = UI.Image(card.transform, new Color(0.55f, 0.5f, 0.6f, 1f), t.background, "Bg");
             UI.Fill(bg.rectTransform);
             var fit = bg.gameObject.AddComponent<AspectRatioFitter>();
             fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = 16f / 9f;
-            var shade = UI.Image(card.transform, new Color(0.03f, 0.01f, 0.08f, 0.7f), UI.White, "Shade");
+            var shade = UI.Image(card.transform, new Color(0.036f, 0.029f, 0.025f, 0.7f), UI.White, "Shade");
             UI.Fill(shade.rectTransform);
             int cleared = TowerSys.Cleared(t);
             var title = UI.Text(card.transform, t.displayName, 44, UI.Gold, TextAnchor.UpperLeft, true, FontStyle.Bold);
             UI.Shadow(title, 3);
             UI.Fill(title.rectTransform, 30, 22, 30, 210);
-            var sub = UI.Text(card.transform, t.subtitle + "\n<color=#bdb0c9>" + t.description + "</color>", 22, UI.Ink, TextAnchor.UpperLeft, false, FontStyle.Italic);
+            var sub = UI.Text(card.transform, t.subtitle + "\n<color=#cbb99e>" + t.description + "</color>", 22, UI.Ink, TextAnchor.UpperLeft, false, FontStyle.Italic);
             UI.Fill(sub.rectTransform, 30, 86, 30, 90);
             var prog = UI.Text(card.transform, "Floor " + cleared + " / " + t.floors.Count, 30, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold);
             UI.Fill(prog.rectTransform, 30, 200, 300, 26);
@@ -92,11 +93,12 @@ namespace Aetherweave
             var go = UI.Button(card.transform, cleared >= t.floors.Count ? "Conquered" : "Climb", () => GameRoot.I.Navigate(ScreenId.Tower, t), BtnStyle.Gold, 26);
             UI.Place(go.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 20), new Vector2(220, 64));
             UI.Click(card, () => GameRoot.I.Navigate(ScreenId.Tower, t));
+            Unlocks.Cover(card.rectTransform, t.id == "prism" ? Feature.Prism : Feature.Towers);
         }
 
         static void Card(Transform parent, EventData e)
         {
-            var card = UI.Image(parent, new Color32(20, 12, 30, 255), UI.Rounded, "Event_" + e.id);
+            var card = UI.Image(parent, new Color32(25, 20, 17, 255), UI.Rounded, "Event_" + e.id);
             UI.Size(card, -1, 470);
             UI.Outline(card, UI.Gold, 3);
             card.gameObject.AddComponent<Mask>();
@@ -105,7 +107,7 @@ namespace Aetherweave
             UI.Fill(bg.rectTransform);
             var fit = bg.gameObject.AddComponent<AspectRatioFitter>();
             fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = 16f / 9f;
-            var shade = UI.Image(card.transform, new Color(0.05f, 0.02f, 0.1f, 0.88f), UI.Soft, "Shade");
+            var shade = UI.Image(card.transform, new Color(0.057f, 0.047f, 0.04f, 0.88f), UI.Soft, "Shade");
             UI.Place(shade.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(180, 0), new Vector2(1900, 1100));
             if (e.featuredHero != null)
             {
@@ -130,6 +132,7 @@ namespace Aetherweave
             UI.Size(UI.Button(row, "Enter event", () => { EventScreen.StartTab = 0; GameRoot.I.Navigate(ScreenId.Event, e); }, BtnStyle.Gold, 28), 280, 64);
             UI.Size(UI.Button(row, "Rate-up summon", () => GameRoot.I.Navigate(ScreenId.Summon), BtnStyle.Dark, 24), 260, 64);
             UI.Click(card, () => { EventScreen.StartTab = 0; GameRoot.I.Navigate(ScreenId.Event, e); });
+            Unlocks.Cover(card.rectTransform, Feature.Events);
         }
     }
 
@@ -140,11 +143,13 @@ namespace Aetherweave
         readonly EventData e;
         int tab;
         static readonly string[] Tabs = { "Event Story", "Event Store", "Mini-game" };
+        static readonly string[] TabIcons = { "ev_story", "ev_store", "ev_minigame" };
 
         // mini-game state
         class Drop { public RectTransform rt; public Image img; public int kind; public float speed, spin; }
         RectTransform play, player;
-        PointerTracker tracker;
+        DragPad tracker;
+        Text[] dragHints;
         Text scoreText, timeText, readyText;
         Image timeFill;
         readonly List<Drop> drops = new List<Drop>();
@@ -161,7 +166,7 @@ namespace Aetherweave
             if (e == null) { GameRoot.I.Navigate(ScreenId.Events); return; }
             playing = false; drops.Clear(); play = null;
             UI.Cover(root, e.background, new Color(0.55f, 0.5f, 0.55f, 1f));
-            var dim = UI.Image(root, new Color(0.03f, 0.01f, 0.06f, 0.45f), UI.White, "Dim");
+            var dim = UI.Image(root, new Color(0.032f, 0.027f, 0.023f, 0.45f), UI.White, "Dim");
             UI.Fill(dim.rectTransform);
             BuildHeader();
             var tabsRow = UI.Node("Tabs", root);
@@ -170,8 +175,9 @@ namespace Aetherweave
             for (int i = 0; i < Tabs.Length; i++)
             {
                 int k = i;
-                var b = UI.Button(tabsRow, Tabs[i], () => { tab = k; StartTab = k; Rebuild(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 26);
+                var b = UI.Button(tabsRow, Tabs[i], () => { if (tab == k) return; tab = k; StartTab = k; Rebuild(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 26);
                 UI.Size(b, 300, 62);
+                UI.IconLabel(b, Game.DB.MenuIcon(TabIcons[i]), 46);
             }
             var area = UI.Node("Content", root);
             area.anchorMin = Vector2.zero; area.anchorMax = Vector2.one;
@@ -247,7 +253,7 @@ namespace Aetherweave
         {
             bool open = EventSys.Unlocked(e, m), cleared = EventSys.Cleared(e, m);
             bool story = m.kind == EventMissionKind.Story;
-            var card = UI.Panel(grid, open ? (story ? new Color32(48, 22, 44, 240) : new Color32(26, 16, 40, 240)) : new Color32(14, 9, 20, 220));
+            var card = UI.Panel(grid, open ? (story ? new Color32(48, 22, 44, 240) : new Color32(33, 27, 23, 240)) : new Color32(14, 9, 20, 220));
             if (story) UI.Outline(card, UI.Pink, 2);
             else if (open && !cleared) UI.Outline(card, UI.Gold, 2);
             var num = UI.Text(card.transform, story ? "Story" : "Mission " + number, 19, open ? UI.GoldLight : UI.Mute, TextAnchor.UpperLeft, false, FontStyle.Bold);
@@ -298,7 +304,7 @@ namespace Aetherweave
             UI.Fill(nm.rectTransform, 182, 16, 14, 170);
             var bn = UI.Text(card.transform, (boss != null ? "Boss: " + boss.displayName : "") + (m.stage != null ? "\nEnemy level " + m.stage.level : ""), 19, UI.Mute, TextAnchor.UpperLeft);
             UI.Fill(bn.rectTransform, 182, 58, 14, 110);
-            string rw = m.firstClearTickets > 0 ? (claimed ? "<color=#7ee0a0>Claimed: " : "<color=#ffc54a>First clear: ") + m.firstClearTickets + " Summon Tickets</color>" : "";
+            string rw = m.firstClearTickets > 0 ? (claimed ? "<color=#35c48d>Claimed: " : "<color=#ffc54a>First clear: ") + m.firstClearTickets + " Summon Tickets</color>" : "";
             rw += "\n+" + m.currencyReward + " " + e.currencyName + "s per win";
             var rt = UI.Text(card.transform, rw, 19, UI.Ink, TextAnchor.UpperLeft);
             UI.Fill(rt.rectTransform, 182, 118, 14, 50);
@@ -353,8 +359,8 @@ namespace Aetherweave
             }
             bool claimed = EventSys.Save(e).firstClaimed.Contains(m.id);
             string rewards = "+" + m.currencyReward + " " + e.currencyName + "s every win, plus gold and hero EXP";
-            if (m.firstClearTickets > 0) rewards += "\n" + (claimed ? "<color=#7ee0a0>Claimed</color> " : "<color=#ffc54a>First clear:</color> ") + m.firstClearTickets + " Summon Tickets";
-            if (m.firstClearGems > 0) rewards += "\n" + (claimed ? "<color=#7ee0a0>Claimed</color> " : "<color=#ffc54a>First clear:</color> ") + m.firstClearGems + " Aether Gems";
+            if (m.firstClearTickets > 0) rewards += "\n" + (claimed ? "<color=#35c48d>Claimed</color> " : "<color=#ffc54a>First clear:</color> ") + m.firstClearTickets + " Summon Tickets";
+            if (m.firstClearGems > 0) rewards += "\n" + (claimed ? "<color=#35c48d>Claimed</color> " : "<color=#ffc54a>First clear:</color> ") + m.firstClearGems + " Aether Gems";
             GameRoot.ModalText(md, rewards, 24);
             Widgets.MiniTeam(md, () => { GameRoot.I.CloseModal(); MissionModal(m); });
             int st = Account.Stamina;
@@ -437,7 +443,7 @@ namespace Aetherweave
             var m = GameRoot.I.Modal(760);
             GameRoot.ModalTitle(m, it.displayName);
             if (it.icon != null) { var ic = UI.Image(m, Color.white, it.icon, "Icon"); ic.preserveAspect = true; UI.Size(ic, 140, 140); }
-            GameRoot.ModalText(m, (it.IsGear ? Shop.Effect(it) + ". " : "") + it.description, 24, UI.Mute);
+            GameRoot.ModalText(m, it.description, 24, UI.Mute);
             GameRoot.ModalText(m, "Exchange for <b>" + it.price.ToString("N0") + " " + e.currencyName + "s</b>?  You have " + EventSys.Currency(e).ToString("N0") + ".", 26);
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Exchange", () =>
@@ -456,7 +462,7 @@ namespace Aetherweave
 
         void MiniGameTab(RectTransform area)
         {
-            var box = UI.Image(area, new Color(0.04f, 0.02f, 0.08f, 0.8f), UI.Rounded, "PlayArea");
+            var box = UI.Image(area, new Color(0.049f, 0.041f, 0.034f, 0.8f), UI.Rounded, "PlayArea");
             UI.Outline(box, UI.Gold, 3);
             UI.Place(box.rectTransform, new Vector2(0, 0), new Vector2(0, 0), Vector2.zero, new Vector2(1180, 700));
             box.gameObject.AddComponent<Mask>();
@@ -466,7 +472,8 @@ namespace Aetherweave
             play = UI.Fill(UI.Node("Play", box.transform));
             var hit = UI.Image(play, new Color(0, 0, 0, 0.001f), UI.White, "Hit");
             UI.Fill(hit.rectTransform);
-            tracker = hit.gameObject.AddComponent<PointerTracker>();
+            hit.raycastTarget = true; // UI.Image ignores touches by default; the drag pad needs them
+            tracker = hit.gameObject.AddComponent<DragPad>();
 
             player = UI.Node("Player", play);
             player.anchorMin = player.anchorMax = new Vector2(0.5f, 0); player.pivot = new Vector2(0.5f, 0);
@@ -479,6 +486,16 @@ namespace Aetherweave
             var face = UI.Image(mask.transform, Color.white, e.featuredHero != null ? e.featuredHero.portrait : null, "Face");
             UI.Fill(face.rectTransform, -6, -14, -6, 2);
             basket.raycastTarget = false; mask.raycastTarget = false; face.raycastTarget = false;
+            // ‹ › either side of the icon until the first drag: "move me sideways"
+            dragHints = new Text[2];
+            for (int i = 0; i < 2; i++)
+            {
+                var ht = UI.Text(player, i == 0 ? "‹" : "›", 72, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                ht.raycastTarget = false;
+                UI.Shadow(ht, 3);
+                UI.Place(ht.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(i == 0 ? -100 : 100, 6), new Vector2(60, 90));
+                dragHints[i] = ht;
+            }
             playerX = 0;
 
             scoreText = UI.Text(play, "", 40, UI.Gold, TextAnchor.UpperLeft, true, FontStyle.Bold);
@@ -497,7 +514,8 @@ namespace Aetherweave
             flashImg = UI.Image(play, new Color(1, 0.2f, 0.2f, 0), UI.White, "Flash");
             UI.Fill(flashImg.rectTransform);
             flashImg.raycastTarget = false;
-            readyText = UI.Text(play, "Move with the mouse, or the arrow keys or A and D.\nCatch golden feathers (+1) and rainbow feathers (+3).\nDodge the thorn seeds (−3).", 28, UI.Ink, TextAnchor.MiddleCenter, true);
+            // touch-first instructions on every device (the arrow keys still work on PC, unlisted)
+            readyText = UI.Text(play, "Slide your finger left and right to move " + (e.featuredHero != null ? e.featuredHero.ShortName : "the catcher") + ".\nTouch anywhere in the field, no need to cover the icon.\nCatch golden feathers (+1) and rainbow feathers (+3).\nDodge the thorn seeds (−3).", 28, UI.Ink, TextAnchor.MiddleCenter, true);
             readyText.raycastTarget = false;
             UI.Shadow(readyText, 3);
             UI.Place(readyText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 40), new Vector2(1000, 200));
@@ -559,12 +577,21 @@ namespace Aetherweave
             float dt = Time.unscaledDeltaTime;
             float half = play.rect.width / 2f - 70f;
             if (flash > 0) { flash -= dt * 2.5f; flashImg.color = new Color(1, 0.2f, 0.2f, Mathf.Max(0, flash) * 0.35f); }
+            float dragged = tracker != null ? tracker.TakeDelta() : 0;
+            if (dragHints != null)
+            {
+                float a = playing ? 0 : 0.55f + 0.45f * Mathf.Sin(Time.unscaledTime * 4f);
+                for (int i = 0; i < dragHints.Length; i++) if (dragHints[i] != null)
+                {
+                    dragHints[i].color = new Color(UI.GoldLight.r, UI.GoldLight.g, UI.GoldLight.b, a);
+                    dragHints[i].rectTransform.anchoredPosition = new Vector2((i == 0 ? -1 : 1) * (100 + 8 * Mathf.Sin(Time.unscaledTime * 4f)), 6);
+                }
+            }
             if (!playing) return;
 
-            // move: keys first, otherwise follow the pointer
+            // move: the icon follows the finger's drag 1:1; arrow keys or A/D on a keyboard
             float dir = (Key(KeyCode.LeftArrow) || Key(KeyCode.A) ? -1 : 0) + (Key(KeyCode.RightArrow) || Key(KeyCode.D) ? 1 : 0);
-            if (dir != 0) playerX += dir * 900f * dt;
-            else if (tracker != null && tracker.hasPoint) playerX = Mathf.MoveTowards(playerX, tracker.local.x, 1800f * dt);
+            playerX += dragged + dir * 900f * dt;
             playerX = Mathf.Clamp(playerX, -half, half);
             player.anchoredPosition = new Vector2(playerX, 14);
 

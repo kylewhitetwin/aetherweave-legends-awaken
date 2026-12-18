@@ -79,16 +79,6 @@ namespace Aetherweave
     }
 
     [Serializable]
-    public class GearItem
-    {
-        public string id, name;
-        public GearSlot slot;
-        public int rarity;
-        public StatKind stat;
-        public int value;
-    }
-
-    [Serializable]
     public class PitySave
     {
         public string bannerId;
@@ -107,18 +97,14 @@ namespace Aetherweave
         public List<string> cleared = new List<string>();
         public List<string> readStories = new List<string>();
         public List<string> seenIntros = new List<string>();
-        public List<GearItem> gear = new List<GearItem>();
         public List<string> history = new List<string>();
         public string lastDaily = "", talkDate = "", companion = "";
-        public int talkCount, gearCounter = 1;
+        public int talkCount;
 
         // shop and items
-        public int tickets, tonics, treats, shards;
+        public int tickets, tonics, treats;
         public string shopDate = "";
         public List<PurchaseCount> purchases = new List<PurchaseCount>();
-        public List<string> armoryStock = new List<string>();
-        public List<string> armoryBought = new List<string>();
-        public int armoryRefreshes;
         public int selectors, staminaDrinks;
         public List<PurchaseCount> boughtEver = new List<PurchaseCount>();
 
@@ -157,5 +143,36 @@ namespace Aetherweave
         public string homeBg = "";
         public DungeonSave dungeon = new DungeonSave();
         public int migrated;
+        /// <summary>1 once gems were rescaled for the 100-gem summon (old balances x0.625).</summary>
+        public int economy;
+        /// <summary>Hearts collected today across every hero (the daily pool), and the day they count for.</summary>
+        public string heartDay = "";
+        public int heartsToday;
+
+        // Weaver's Path (the 7-day beginner missions) and the lifetime counters it checks
+        public string pathStart = "";
+        public List<string> pathClaimed = new List<string>();
+        public bool pathFinal;
+        /// <summary>Repeat campaign clears that paid gems today, and the day they count for.</summary>
+        /// <summary>Banners whose trial battle has been won (the first win pays gems).</summary>
+        /// <summary>The last day Home was opened (for the returning-player recap).</summary>
+        public string lastSeen = "";
+        public List<string> trialsDone = new List<string>();
+        public string repeatGemsDate = "";
+        public int repeatGemsToday;
+        public int selectors4, heartsEver, shopBuys, loginsEver;
+
+        // ---------- tutorial and unlocks ----------
+        /// <summary>0: a save from before the tutorial (everything unlocked, no guidance). 1: plays the tutorial.</summary>
+        public int tutorialVersion;
+        public bool allUnlocked, tutorialSkipped, beginnerDone, freeForgeDone;
+        /// <summary>The 4-star chosen for the beginner banner's tenth summon.</summary>
+        public string beginnerPick = "";
+        public List<string> tutDone = new List<string>();
+        public List<string> unlockSeen = new List<string>();
+        public List<MailSave> mail = new List<MailSave>();
+        public List<string> mailDelivered = new List<string>();
+        public List<string> liked = new List<string>();   // favourite heroes (sort first)
+        public List<string> locked = new List<string>();  // heroes Auto team keeps in place
     }
 }

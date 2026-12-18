@@ -191,6 +191,7 @@ namespace Aetherweave
             if (other != null) other.weapon = "";
             h.weapon = w.uid;
             Game.Commit();
+            Tutorial.Signal(d.IsSignature ? "equip_signature" : "equip_class");
             return true;
         }
     }
@@ -283,9 +284,12 @@ namespace Aetherweave
             if (s.loginDate == Game.Today) return 0;
             s.loginDate = Game.Today;
             s.loginDay = s.loginDay % 7 + 1;
+            s.loginsEver++;
             var fangs = Game.DB.loginFangs;
             int f = fangs != null && fangs.Length >= s.loginDay ? fangs[s.loginDay - 1] : 2;
             s.fangCrystals += f;
+            s.gems += Game.DB.dailyGems; // the daily supply comes with the login reward
+            s.lastDaily = Game.Today;
             if (s.loginDay == 7) s.gems += Game.DB.loginDay7Gems;
             Game.Commit();
             return s.loginDay;

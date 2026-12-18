@@ -23,19 +23,55 @@ MonoBehaviour:
   energyOnSkill: 10
   energyWhenHit: 5
   ultimateCost: 100
-  skillCooldown: 3
   buffTurns: 2
+  moveMaxLevel: 10
+  attackPerLevel: 0.05
+  skillPerLevel: 0.06
+  ultimatePerLevel: 0.08
+  moveGoldPerLevel: 2500
+  moveTomeFromLevel: 5
+  energyOnDefend: 30
+  defendDamageReduction: 0.5
+  defendEffect: {fileID: 11400000, guid: 93afad4a8a3fc9b4ab043a2a0acd4332, type: 2}
+  autoDefendBelowHp: 0.3
   strikePower: 2.2
-  blastPower: 1.1
+  blastPower: 1.4
   hexPower: 1.6
   hexDefenseDown: 0.3
   pouncePower: 1.7
   pounceTeamEnergy: 15
   guardShield: 0.15
-  healPercent: 0.12
-  healAtkRatio: 0.6
-  rallyAtkUp: 0.3
-  rallyEnergy: 10
+  healPercent: 0.15
+  healAtkRatio: 0.75
+  rallyAtkUp: 0.35
+  rallyEnergy: 15
+  venomPower: 1.7
+  shockPower: 1.85
+  hinderPower: 2.75
+  ripostePower: 2
+  counterPower: 0.9
+  trickPower: 1.75
+  inspireAtkUp: 0.3
+  inspireSpdUp: 0.2
+  poisonPower: 0.6
+  poisonTurns: 3
+  paralyzeTurns: 2
+  paralyzeSkip: 0.4
+  bossParalyzeSkip: 0.25
+  slowAmount: 0.35
+  slowDamageDown: 0.2
+  stormParalyzeChance: 0.6
+  tauntChance: 0.55
+  guardianDamageTaken: 0.08
+  strikerDamage: 0.1
+  afflictorPoisonChance: 0.2
+  controllerVsSlowed: 0.3
+  supportStartEnergy: 15
+  healerHealing: 0.3
+  healerOverhealCap: 0.2
+  duelistCrit: 0.12
+  duelistCritEnergy: 8
+  specialistPower: 0.12
   novaPower: 2.6
   executePower: 4.8
   executeLowHpBonus: 1.5
@@ -45,6 +81,15 @@ MonoBehaviour:
   sanctuaryHeal: 0.25
   sanctuaryShield: 0.1
   bulwarkShield: 0.15
+  plaguePower: 1.6
+  stormPower: 1.45
+  stasisPower: 2.2
+  anthemAtkUp: 0.25
+  anthemDefUp: 0.25
+  anthemEnergy: 25
+  gambitPower: 1
+  flourishHits: 3
+  flourishPower: 1.35
   rarityStats:
   - rarity: 3
     hp: 900
@@ -60,32 +105,47 @@ MonoBehaviour:
     def: 84
   roleStats:
   - role: 0
-    hp: 0.9
-    atk: 1.22
+    hp: 0.95
+    atk: 1.28
     def: 0.9
-    speed: 104
+    speed: 100
   - role: 1
-    hp: 1.4
-    atk: 0.75
-    def: 1.45
+    hp: 1.45
+    atk: 0.74
+    def: 1.5
     speed: 92
   - role: 2
     hp: 1.05
     atk: 0.92
     def: 1
-    speed: 102
+    speed: 106
   - role: 3
-    hp: 1.1
+    hp: 1.12
     atk: 0.84
-    def: 1
+    def: 1.02
     speed: 98
   - role: 4
-    hp: 1
-    atk: 1.06
+    hp: 0.95
+    atk: 1.12
+    def: 0.9
+    speed: 118
+  - role: 5
+    hp: 0.98
+    atk: 1.05
+    def: 0.92
+    speed: 108
+  - role: 6
+    hp: 1.02
+    atk: 1.08
     def: 0.95
-    speed: 116
+    speed: 112
+  - role: 7
+    hp: 1.06
+    atk: 1.08
+    def: 1.02
+    speed: 108
   growthPerLevel: 0.07
-  awakeningBonus: 0.08
+  awakeningBonus: 0.015
   bondBonus: 0.03
   maxLevel: 40
   xpBase: 80
@@ -100,6 +160,7 @@ MonoBehaviour:
   enemyDefPerLevel: 6
   bossSpecialEvery: 3
   bossSpecialPower: 0.85
+  heroBossCutIn: 1
   enemyFocusWeakest: 0.6
   firstClearGems: 300
   repeatGems: 40
@@ -110,5 +171,10 @@ MonoBehaviour:
   bondPerBattle: 25
   gearDropChance: 0.7
   turnDelay: 0.45
+  activeBobHeight: 10
+  activeBobSpeed: 0.55
+  idleBobHeight: 2
+  ultimateReadyGlow: {r: 1, g: 0.82, b: 0.35, a: 1}
+  ultimateGlowPulse: 1.4
   ultimateCutInSeconds: 1.5
   fastSpeed: 2

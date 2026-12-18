@@ -122,7 +122,7 @@ namespace Aetherweave
             if (cur > 0) lines.Add(e.currencyName + "s  <b>+" + cur + "</b>");
             lines.Add("Gold  <b>+" + gold.ToString("N0") + "</b>");
             lines.Add("Hero EXP  <b>+" + xp.ToString("N0") + "</b> each (team)");
-            if (levelled.Count > 0) lines.Add("<color=#7ee0a0>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>");
+            if (levelled.Count > 0) lines.Add("<color=#35c48d>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>");
             return lines;
         }
 
@@ -188,9 +188,9 @@ namespace Aetherweave
                 case ShopItemKind.SummonTicket: return amount + " Summon Ticket" + (amount > 1 ? "s" : "");
                 case ShopItemKind.XpTonic: return amount + " Wild Tonic" + (amount > 1 ? "s" : "");
                 case ShopItemKind.BondTreat: return amount + " Honey Treat" + (amount > 1 ? "s" : "");
-                case ShopItemKind.AwakeningShard: return (amount * 5) + " Gold Totems";
                 case ShopItemKind.StaminaDrink: return amount + " Stamina Drink" + (amount > 1 ? "s" : "");
                 case ShopItemKind.Selector: return amount + " 5-Star Selector";
+                case ShopItemKind.Selector4: return amount + " 4-Star Selector";
                 case ShopItemKind.FangCrystal: return amount + " Fang Crystal" + (amount > 1 ? "s" : "");
                 case ShopItemKind.Moonglint: return amount + " Moonglints";
                 case ShopItemKind.Totem3: return amount + " Bronze Totem" + (amount > 1 ? "s" : "");

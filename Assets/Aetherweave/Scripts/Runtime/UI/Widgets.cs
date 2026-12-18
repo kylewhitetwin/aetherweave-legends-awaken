@@ -12,7 +12,7 @@ namespace Aetherweave
             var mask = UI.Image(parent, Color.white, UI.Rounded, name);
             var m = mask.gameObject.AddComponent<Mask>();
             m.showMaskGraphic = false;
-            var img = UI.Image(mask.transform, art != null ? tint : new Color(0.2f, 0.15f, 0.3f, 1), art, "Art");
+            var img = UI.Image(mask.transform, art != null ? tint : new Color(0.273f, 0.226f, 0.19f, 1f), art, "Art");
             img.type = Image.Type.Simple;
             img.preserveAspect = false;
             UI.Fill(img.rectTransform);
@@ -28,7 +28,7 @@ namespace Aetherweave
 
         public static Button HeroCard(Transform parent, CharacterData c, Action onClick, bool locked = false, bool selected = false, bool isNew = false, bool showLevel = true)
         {
-            var root = UI.Image(parent, new Color32(26, 16, 40, 255), UI.Rounded, "Card_" + c.id);
+            var root = UI.Image(parent, UI.Panel1, UI.Rounded, "Card_" + c.id);
             root.raycastTarget = true;
             AscensionUI.Border(root, c, 3);
             var owned = Game.Owned(c.id);
@@ -39,17 +39,36 @@ namespace Aetherweave
             var fitter = pb.gameObject.AddComponent<AspectRatioFitter>();
             fitter.aspectMode = AspectRatioFitter.AspectMode.WidthControlsHeight;
             fitter.aspectRatio = 1;
+            // obsidian nameplate across the foot of the card
+            var plate = UI.Image(root.transform, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.94f), UI.Pill, "Nameplate");
+            plate.rectTransform.anchorMin = new Vector2(0, 0); plate.rectTransform.anchorMax = new Vector2(1, 0); plate.rectTransform.pivot = new Vector2(0.5f, 0);
+            plate.rectTransform.offsetMin = new Vector2(6, 6); plate.rectTransform.offsetMax = new Vector2(-6, 62);
+            UI.Trim(plate, locked ? UI.Disabled : UI.SandstoneDark);
+            if (c.rarity >= 5 && !locked)
+            {
+                // the 5-star sunburst crest
+                var crest = Relic.Sun(root.transform, 40);
+                crest.anchorMin = crest.anchorMax = new Vector2(0.5f, 1f); crest.anchoredPosition = new Vector2(0, -2);
+            }
             var el = UI.ElementIcon(root.transform, c.element, 36);
             UI.Place(el.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(8, -8), new Vector2(36, 36));
+            if (owned != null && HeroExtras.IsFavorite(c.id))
+            {
+                var fav = UI.Image(root.transform, UI.Pink, UI.Heart, "Favorite");
+                UI.Place(fav.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(13, -50), new Vector2(26, 26));
+                UI.Outline(fav, Color.white, 1.5f);
+            }
             if (owned != null && showLevel)
             {
-                var lv = UI.Image(root.transform, new Color(0, 0, 0, 0.65f), UI.Pill, "Level");
+                var lv = UI.Image(root.transform, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.88f), UI.Pill, "Level");
+                UI.Trim(lv, UI.GoldDeep);
                 UI.Place(lv.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-8, -10), new Vector2(76, 30));
                 var lt = UI.Text(lv.transform, "Lv " + owned.level, 18, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
                 UI.Fill(lt.rectTransform);
                 if (owned.awakening > 0)
                 {
-                    var ab = UI.Image(root.transform, new Color(0, 0, 0, 0.65f), UI.Pill, "Asc");
+                    var ab = UI.Image(root.transform, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.88f), UI.Pill, "Asc");
+                    UI.Trim(ab, UI.GoldDeep);
                     UI.Place(ab.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-8, 8), new Vector2(54, 26));
                     var at = UI.Text(ab.transform, "+" + owned.awakening, 17, Ascension.StarColor(c.rarity, owned.awakening, 0), TextAnchor.MiddleCenter, false, FontStyle.Bold);
                     UI.Fill(at.rectTransform);
@@ -57,13 +76,13 @@ namespace Aetherweave
             }
             if (owned != null && Game.Unread(c) > 0)
             {
-                var dot = UI.Image(root.transform, UI.Red, UI.Circle, "Story");
-                UI.Place(dot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-18, -56), new Vector2(18, 18));
-                UI.Outline(dot, Color.white, 2);
+                var dot = Relic.GemDot(root.transform); // an unread story: red gem
+                dot.rectTransform.anchoredPosition = new Vector2(-18, -56);
             }
             if (isNew)
             {
-                var n = UI.Image(root.transform, UI.Red, UI.RoundedSmall, "New");
+                var n = UI.Image(root.transform, UI.BannerRed, UI.RoundedSmall, "New"); // red banner ribbon
+                UI.Trim(n, UI.GoldBright);
                 UI.Place(n.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(0, -48), new Vector2(70, 28));
                 var nt = UI.Text(n.transform, "NEW", 17, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
                 UI.Fill(nt.rectTransform);
@@ -83,21 +102,40 @@ namespace Aetherweave
             {
                 var sel = UI.Image(root.transform, new Color(1, 1, 1, 0), UI.Rounded, "Selected");
                 UI.Fill(sel.rectTransform, -4, -4, -4, -4);
-                UI.Outline(sel, Color.white, 4);
+                UI.Trim(sel, UI.GoldBright);
                 var check = UI.Image(root.transform, UI.Gold, UI.Circle, "Check");
                 UI.Place(check.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -4), new Vector2(26, 26));
             }
+            RarityFrame(root, c.rarity, locked); // laid over the portrait's edge, like a frame
             return onClick != null ? UI.Click(root, onClick) : null;
         }
 
+        /// <summary>A carved rarity frame: an inner band inside the outer trim. 3-star blue-grey stone, 4-star amethyst,
+        /// 5-star gold; not-recruited heroes are dark carvings.</summary>
+        public static void RarityFrame(Image card, int rarity, bool locked)
+        {
+            var c = locked ? UI.Disabled : UI.RarityColor(rarity);
+            var inner = UI.Image(card.transform, new Color(c.r * 0.55f, c.g * 0.55f, c.b * 0.55f, 1f), UI.TrimRounded, "FrameInner");
+            UI.Fill(inner.rectTransform, 4, 4, 4, 4);
+            inner.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            if (locked)
+            {
+                var t = card.transform.Find(UI.TrimName);
+                if (t != null && t.GetComponent<Image>() != null) t.GetComponent<Image>().color = new Color(0.32f, 0.29f, 0.26f, 1f);
+            }
+        }
+
+        /// <summary>A carved groove with a fill, stepped like the kit's bars. The fill is lit at the top.</summary>
         public static Image Bar(Transform parent, float value, Color color, float height = 10)
         {
-            var bg = UI.Image(parent, new Color(0, 0, 0, 0.6f), UI.Pill, "Bar");
+            var bg = UI.Image(parent, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.92f), UI.Pill, "Bar");
+            UI.Trim(bg, UI.SandstoneDark);
             var fill = UI.Image(bg.transform, color, UI.White, "Fill");
             fill.type = Image.Type.Filled;
             fill.fillMethod = Image.FillMethod.Horizontal;
             fill.fillAmount = Mathf.Clamp01(value);
-            UI.Fill(fill.rectTransform, 2, 2, 2, 2);
+            var shade = fill.gameObject.AddComponent<UIGradient>(); shade.top = Color.white; shade.bottom = new Color(0.7f, 0.7f, 0.7f, 1f);
+            UI.Fill(fill.rectTransform, 4, 3, 4, 3);
             UI.Size(bg, -1, height);
             return fill;
         }
@@ -135,19 +173,57 @@ namespace Aetherweave
         }
 
         /// <summary>Team / Presets / Interact tabs shown at the top of the team screens.</summary>
-        public static void TeamTabs(Transform parent, int active)
+        /// <summary>Today's shared hearts: a heart, a bar and "N / 15 left". Returns the panel so callers can size it.</summary>
+        public static RectTransform HeartPool(Transform parent, float height = 64)
         {
-            var row = Row(parent, 70, 12);
-            string[] names = { "Team", "Presets", "Interact" };
+            int total = Mathf.Max(1, Game.DB.interactDailyTotal), left = Game.HeartsLeftToday();
+            var panel = UI.Panel(parent, new Color(0.18f, 0.05f, 0.1f, 0.85f));
+            UI.Size(panel, -1, height);
+            UI.Outline(panel, new Color(1f, 0.55f, 0.75f, 0.5f), 1.5f);
+            var hi = UI.Image(panel.transform, left > 0 ? UI.Pink : new Color(1, 1, 1, 0.3f), UI.Heart, "Heart");
+            UI.Place(hi.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(16, 0), new Vector2(height * 0.62f, height * 0.62f));
+            var label = UI.Text(panel.transform, "Today's hearts", 22, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            UI.Place(label.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(height * 0.62f + 28, 0), new Vector2(190, height));
+            var barHolder = UI.Node("Bar", panel.transform);
+            barHolder.anchorMin = new Vector2(0, 0.5f); barHolder.anchorMax = new Vector2(1, 0.5f); barHolder.pivot = new Vector2(0, 0.5f);
+            barHolder.offsetMin = new Vector2(height * 0.62f + 226, -8); barHolder.offsetMax = new Vector2(-220, 8);
+            var fill = Bar(barHolder, left / (float)total, UI.Pink, 16);
+            UI.Fill(fill.transform.parent.GetComponent<RectTransform>());
+            var count = UI.Text(panel.transform, left > 0 ? "<b>" + left + "</b> / " + total + " left" : "All " + total + " given today", 22, left > 0 ? UI.Ink : UI.Mute, TextAnchor.MiddleRight, false);
+            UI.Place(count.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-16, 0), new Vector2(200, height));
+            return panel.rectTransform;
+        }
+
+        /// <summary>
+        /// The Heroes area's tabs: the hero list, Build Team (team and presets) and Interact (the lodge).
+        /// active: 0 Heroes, 1 Build Team, 2 Interact. The current tab looks pressed and does nothing when tapped.
+        /// </summary>
+        public static void HeroTabs(Transform parent, int active)
+        {
+            var row = Row(parent, 74, 12);
+            string[] names = { "Heroes", "Build Team", "Interact" };
+            string[] icons = { "nav_heroes", "team", null };
             for (int i = 0; i < names.Length; i++)
             {
                 int k = i;
                 var b = UI.Button(row, names[i], () =>
                 {
-                    if (k == 2) GameRoot.I.Navigate(ScreenId.Interact);
-                    else { TeamScreen.Tab = k; GameRoot.I.Navigate(ScreenId.Team); }
-                }, i == active ? BtnStyle.Gold : BtnStyle.Dark, i == 0 ? 34 : 28);
-                UI.Size(b, i == 0 ? 200 : 180, 64);
+                    if (k == active) return;
+                    if (k == 0) GameRoot.I.Navigate(ScreenId.Heroes);
+                    else if (k == 1) { TeamScreen.Tab = 0; GameRoot.I.Navigate(ScreenId.Team); }
+                    else GameRoot.I.Navigate(ScreenId.Interact);
+                }, i == active ? BtnStyle.Gold : BtnStyle.Dark, 28);
+                UI.Size(b, i == 1 ? 260 : 220, 66);
+                var ic = UI.IconLabel(b, icons[i] != null ? Game.DB.MenuIcon(icons[i]) : UI.Heart, 44, icons[i] == null ? UI.Pink : (Color?)null);
+                if (i == active) b.gameObject.AddComponent<PressedLook>().Apply(true);
+                TutorialCoach.Mark("herotab_" + i, b);
+                if (k == 1) Unlocks.Badge(b, Feature.BuildTeam, 30);
+                if (k == 2) Unlocks.Badge(b, Feature.Interact, 30);
+                if (k == 0 && Game.UnreadAll() > 0)
+                {
+                    var dot = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");
+                    UI.Place(dot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-14, -12), new Vector2(18, 18));
+                }
                 if (k == 2 && Game.PetsLeftAll() > 0)
                 {
                     var dot = UI.Image(b.transform, UI.Pink, UI.Heart, "Dot");
@@ -201,6 +277,20 @@ namespace Aetherweave
             var right = UI.Node("Presets", box.transform);
             right.anchorMin = new Vector2(0, 0); right.anchorMax = new Vector2(1, 1);
             right.offsetMin = new Vector2(700, 14); right.offsetMax = new Vector2(-16, -14);
+            if (!Unlocks.Has(Feature.Presets))
+            {
+                // before presets open: Auto and Edit team (once Build Team is open), and when presets arrive
+                UI.VLayout(right, 10);
+                if (Unlocks.Has(Feature.BuildTeam))
+                {
+                    var r0 = Row(right, 60, 10);
+                    UI.Size(UI.Button(r0, "Auto", () => { Game.AutoTeam(); AudioManager.I.Sfx("buff"); GameRoot.I.Toast("Strongest team set · Power " + Game.TeamPower().ToString("N0")); if (onChanged != null) onChanged(); }, BtnStyle.Gold, 22), 150, 56);
+                    UI.Size(UI.Button(r0, "Edit team", () => { TeamScreen.Tab = 0; GameRoot.I.Navigate(ScreenId.Team); }, BtnStyle.Dark, 22), 180, 56);
+                }
+                var lt = UI.Text(right, "Team presets: " + Unlocks.LockText(Feature.Presets).Replace("Clear", "clear") + ".", 20, UI.Mute, TextAnchor.MiddleLeft, false, FontStyle.Italic);
+                UI.Size(lt, -1, 60);
+                return box.rectTransform;
+            }
             UI.VLayout(right, 8);
             var head = Row(right, 44, 8);
             var hl = UI.Text(head, "Presets", 22, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
@@ -234,6 +324,14 @@ namespace Aetherweave
                 }, empty ? BtnStyle.Dark : BtnStyle.Chip, 17);
                 if (empty) { var cg = b.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.5f; }
             }
+            // the sixth cell: auto party (the five strongest heroes)
+            UI.Button(grid, "Auto", () =>
+            {
+                Game.AutoTeam();
+                AudioManager.I.Sfx("buff");
+                GameRoot.I.Toast("Strongest team set · Power " + Game.TeamPower().ToString("N0"));
+                if (onChanged != null) onChanged();
+            }, BtnStyle.Gold, 18);
             return box.rectTransform;
         }
 

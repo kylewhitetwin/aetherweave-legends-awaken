@@ -6,42 +6,93 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public enum BtnStyle { Gold, Dark, Ghost, Chip, ChipOn }
+    /// <summary>Button roles (Sun Temple Relic): Gold = selected/premium, Dark = secondary obsidian tablet, Ghost = quiet tablet,
+    /// Chip/ChipOn = filter chips, Teal = aether (Summon only), Forge = ember (weapon forge), Free = jade (free/claim),
+    /// Banner = red woven banner (limited, alerts, the one main action per screen).</summary>
+    public enum BtnStyle { Gold, Dark, Ghost, Chip, ChipOn, Teal, Forge, Free, Banner }
 
-    /// <summary>Builds the gold-framed fantasy UI from code: procedural sprites, text, buttons, layouts and tweens.</summary>
+    /// <summary>Builds the Sun Temple Relic UI from code: stepped Aztec tablets, text, buttons, layouts and tweens.</summary>
     public static class UI
     {
-        public static Font Body, Title;
-        public static readonly Color Gold = new Color32(232, 196, 108, 255);
-        public static readonly Color GoldLight = new Color32(246, 221, 146, 255);
-        public static readonly Color GoldDark = new Color32(168, 129, 58, 255);
-        public static readonly Color Ink = new Color32(246, 236, 216, 255);
-        public static readonly Color Mute = new Color32(189, 176, 201, 255);
-        public static readonly Color Bg = new Color32(16, 10, 28, 255);
-        public static readonly Color PanelColor = new Color32(22, 13, 36, 238);
-        public static readonly Color PanelLight = new Color32(60, 36, 92, 240);
-        public static readonly Color Line = new Color32(232, 196, 108, 115);
-        public static readonly Color Red = new Color32(255, 90, 106, 255);
-        public static readonly Color Green = new Color32(126, 224, 160, 255);
-        public static readonly Color Pink = new Color32(255, 106, 138, 255);
-        public static readonly Color DarkText = new Color32(43, 22, 6, 255);
+        public static Font Body, Title, Quote;
+
+        /// <summary>Set by Aetherweave > Android > Preview Phone Layout, so the phone layout can be checked in the editor.</summary>
+        public static bool ForcePhone;
+        /// <summary>True on phones and tablets (or when previewing): bigger text, bigger touch areas, touch wording.</summary>
+        public static bool Phone { get { return Application.isMobilePlatform || ForcePhone; } }
+        /// <summary>On phones, small text grows by up to 3 points, to a minimum of about 19 and at most 22.</summary>
+        public static int PhoneSize(int size)
+        {
+            if (Settings.LargeText) return size < 26 ? Mathf.Min(26, size + 5) : size; // Settings > Large text, any platform
+            return Phone && size < 22 ? Mathf.Min(22, size + 3) : size;
+        }
+        /// <summary>Picks the phone or the desktop wording.</summary>
+        public static string ByDevice(string phone, string desktop) { return Phone ? phone : desktop; }
+        // ---------- Sun Temple Relic design tokens (aetherweave-hud.css). Reference these, never scattered hex values. ----------
+        public static readonly Color Obsidian = new Color32(23, 19, 16, 255);       // panel base, text backing
+        public static readonly Color Panel1 = new Color32(34, 26, 20, 255);        // panel gradient (dark)
+        public static readonly Color Panel2 = new Color32(44, 33, 24, 255);        // panel gradient (light)
+        public static readonly Color Sandstone = new Color32(200, 155, 98, 255);   // borders, carved trim
+        public static readonly Color SandstoneDark = new Color32(138, 101, 56, 255);
+        public static readonly Color GoldBright = new Color32(255, 217, 112, 255);
+        public static readonly Color GoldDeep = new Color32(168, 123, 36, 255);
+        public static readonly Color Jade = new Color32(28, 123, 71, 255);         // HP, nature, free/claimable
+        public static readonly Color JadeBright = new Color32(53, 196, 141, 255);
+        public static readonly Color Aether = new Color32(46, 211, 198, 255);      // Summon / magic ONLY
+        public static readonly Color AetherDeep = new Color32(14, 125, 120, 255);
+        public static readonly Color BannerRed = new Color32(179, 34, 40, 255);    // limited, alerts, bond, main CTA
+        public static readonly Color BannerRedDeep = new Color32(124, 20, 27, 255);
+        public static readonly Color Parchment = new Color32(242, 230, 216, 255);  // primary text, spoken text panels
+        public static readonly Color ParchmentDim = new Color32(203, 185, 158, 255);
+        public static readonly Color Amethyst = new Color32(139, 61, 255, 255);    // 4-star
+        public static readonly Color StarBlue = new Color32(74, 127, 165, 255);    // 3-star
+        public static readonly Color Ember = new Color32(255, 122, 47, 255);       // weapon forge
+        public static readonly Color Disabled = new Color32(90, 83, 76, 255);
+
+        // Older names, kept so every screen picks up the new palette without edits.
+        public static readonly Color Gold = new Color32(227, 179, 65, 255);
+        public static readonly Color GoldLight = GoldBright;
+        public static readonly Color GoldDark = GoldDeep;
+        public static readonly Color Ink = Parchment;
+        public static readonly Color Mute = ParchmentDim;
+        public static readonly Color Bg = Obsidian;
+        public static readonly Color PanelColor = new Color32(34, 26, 20, 240);
+        public static readonly Color PanelLight = new Color32(44, 33, 24, 245);
+        public static readonly Color Line = new Color32(200, 155, 98, 150);
+        public static readonly Color Red = new Color32(255, 90, 110, 255);         // readable red for warning text
+        public static readonly Color Green = JadeBright;
+        public static readonly Color Pink = new Color32(255, 90, 110, 255);        // bond hearts (red gems)
+        public static readonly Color DarkText = new Color32(58, 39, 3, 255);
+
+        /// <summary>One stair of a stepped corner, in reference pixels: tablets 10, buttons and small tablets 7, chips and plaques 6.</summary>
+        public const int Step = 10, StepSmall = 7, StepChip = 6;
 
         public static Sprite Rounded, RoundedSmall, Pill, Circle, Soft, Ring, Star, Heart, Diamond, White, Shield, Hexagon, HexRing, Triangle;
+        /// <summary>Stepped outline rings matching Rounded, RoundedSmall and Pill: the carved gold trim laid over a tablet.</summary>
+        public static Sprite TrimRounded, TrimSmall, TrimPill;
+        public const string TrimName = "AW_Trim";
 
         public static Color RarityColor(int r)
         {
-            return r >= 5 ? (Color)new Color32(255, 197, 74, 255) : r == 4 ? (Color)new Color32(184, 107, 255, 255) : (Color)new Color32(90, 160, 255, 255);
+            // lifted a touch from the kit's amethyst and star-blue so stars and names stay readable on obsidian
+            return r >= 5 ? Gold : r == 4 ? (Color)new Color32(164, 104, 255, 255) : (Color)new Color32(110, 160, 200, 255);
         }
 
         public static void Init()
         {
             var builtin = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            Body = Game.DB != null && Game.DB.bodyFont != null ? Game.DB.bodyFont : builtin;
-            Title = Game.DB != null && Game.DB.titleFont != null ? Game.DB.titleFont : Body;
+            var kitBody = Resources.Load<Font>("Fonts/AlegreyaSans-Regular");
+            var kitTitle = Resources.Load<Font>("Fonts/Cinzel");
+            Body = Game.DB != null && Game.DB.bodyFont != null ? Game.DB.bodyFont : kitBody != null ? kitBody : builtin;
+            Title = Game.DB != null && Game.DB.titleFont != null ? Game.DB.titleFont : kitTitle != null ? kitTitle : Body;
+            Quote = Resources.Load<Font>("Fonts/Alegreya-Italic"); // quotes and spoken lines (Cinzel has no italic)
             if (Rounded != null) return;
-            Rounded = RoundRect(64, 18);
-            RoundedSmall = RoundRect(32, 8);
-            Pill = RoundRect(64, 31);
+            Rounded = SteppedRect(64, Step, 0);
+            RoundedSmall = SteppedRect(48, StepSmall, 0);
+            Pill = SteppedRect(32, StepChip, 0);
+            TrimRounded = SteppedRect(64, Step, 3);
+            TrimSmall = SteppedRect(48, StepSmall, 2);
+            TrimPill = SteppedRect(32, StepChip, 2);
             Circle = Make(128, (x, y) => Edge(0.5f - Len(x - 0.5f, y - 0.5f), 128));
             Soft = Make(128, (x, y) => { float d = Len(x - 0.5f, y - 0.5f) * 2f; return Mathf.Clamp01(1f - d) * Mathf.Clamp01(1f - d); });
             Ring = Make(256, (x, y) => { float d = Len(x - 0.5f, y - 0.5f); return Mathf.Min(Edge(0.5f - d, 256), Edge(d - 0.47f, 256)); });
@@ -79,6 +130,28 @@ namespace Aetherweave
             tex.SetPixels(px);
             tex.Apply();
             return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(border, border, border, border));
+        }
+
+        /// <summary>True inside a rectangle of w by h pixels whose corners are cut in two stairs of `step` pixels (the kit's clip-path).</summary>
+        static bool InStepped(float px, float py, float w, float h, float step)
+        {
+            if (px < 0 || py < 0 || px >= w || py >= h) return false;
+            float dx = Mathf.Min(px, w - px), dy = Mathf.Min(py, h - py);
+            return !((dx < step * 2 && dy < step) || (dx < step && dy < step * 2));
+        }
+
+        /// <summary>A white stepped-corner tablet, 9-sliced so the stairs never stretch. With ring > 0, only a band of that
+        /// width along the stepped edge (the carved trim drawn over a tablet's face).</summary>
+        static Sprite SteppedRect(int size, int step, int ring)
+        {
+            int border = step * 2 + ring + 1;
+            return Make(size, (x, y) =>
+            {
+                float px = x * size, py = y * size;
+                if (!InStepped(px, py, size, size, step)) return 0f;
+                if (ring <= 0) return 1f;
+                return InStepped(px - ring, py - ring, size - ring * 2, size - ring * 2, step) ? 0f : 1f;
+            }, border);
         }
 
         static Sprite RoundRect(int size, int radius)
@@ -165,12 +238,53 @@ namespace Aetherweave
         {
             var img = Image(parent, fill ?? PanelColor, Rounded, name);
             img.raycastTarget = true;
-            if (frame) Outline(img, Line, 2);
+            if (frame) Trim(img, Sandstone);
             return img;
         }
 
+        /// <summary>The stepped trim sprite that matches a tablet sprite, or null if the sprite isn't a stepped tablet.</summary>
+        public static Sprite TrimFor(Sprite s)
+        {
+            if (s == null) return null;
+            if (s == Rounded) return TrimRounded;
+            if (s == RoundedSmall) return TrimSmall;
+            if (s == Pill) return TrimPill;
+            return null;
+        }
+
+        /// <summary>Lays the carved stepped trim over a tablet (a child named AW_Trim, outside layouts, ignored by Clear).
+        /// Calling it again just recolours the trim.</summary>
+        public static Image Trim(Image host, Color c)
+        {
+            var sprite = TrimFor(host.sprite);
+            if (sprite == null) return null;
+            var existing = host.transform.Find(TrimName);
+            Image trim = existing != null ? existing.GetComponent<Image>() : null;
+            if (trim == null)
+            {
+                trim = Image(host.transform, c, sprite, TrimName);
+                Fill(trim.rectTransform);
+                trim.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                // on a masked picture the trim must sit over the art, or the art covers it
+                if (host.GetComponent<Mask>() != null) trim.transform.SetAsLastSibling();
+                else trim.transform.SetAsFirstSibling();
+            }
+            trim.color = c;
+            return trim;
+        }
+
+        /// <summary>Brings a tablet's trim back in front of everything added since (framed pictures, banners).</summary>
+        public static void TrimToFront(Component host)
+        {
+            var t = host.transform.Find(TrimName);
+            if (t != null) t.SetAsLastSibling();
+        }
+
+        /// <summary>A border. On a stepped tablet this is the carved trim; on anything else (text, circles) a plain outline.</summary>
         public static void Outline(Graphic g, Color c, float w)
         {
+            var img = g as Image;
+            if (img != null && TrimFor(img.sprite) != null) { Trim(img, c); return; }
             var o = g.gameObject.AddComponent<Outline>();
             o.effectColor = c;
             o.effectDistance = new Vector2(w, -w);
@@ -189,10 +303,12 @@ namespace Aetherweave
             var t = rt.gameObject.AddComponent<Text>();
             t.font = title ? Title : Body;
             t.text = s;
-            t.fontSize = size;
+            t.fontSize = PhoneSize(size);
             t.color = c;
             t.alignment = a;
             t.fontStyle = style;
+            // display text asked for in italics is a quote or a spoken line: the kit sets those in Alegreya Italic
+            if (title && style == FontStyle.Italic && Quote != null) { t.font = Quote; t.fontStyle = FontStyle.Normal; }
             t.supportRichText = true;
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
             t.verticalOverflow = VerticalWrapMode.Overflow;
@@ -202,18 +318,13 @@ namespace Aetherweave
 
         public static Button Button(Transform parent, string label, Action onClick, BtnStyle style = BtnStyle.Gold, int fontSize = 26)
         {
-            var img = Image(parent, Color.white, style == BtnStyle.Chip || style == BtnStyle.ChipOn ? Pill : Rounded, "Button");
+            var img = Image(parent, Color.white, style == BtnStyle.Chip || style == BtnStyle.ChipOn ? Pill : RoundedSmall, "Button");
             img.raycastTarget = true;
             var g = img.gameObject.AddComponent<UIGradient>();
-            Color textColor;
-            switch (style)
-            {
-                case BtnStyle.Gold: g.top = GoldLight; g.bottom = new Color32(185, 138, 53, 255); textColor = DarkText; Outline(img, new Color(1, 0.95f, 0.75f, 0.6f), 1.5f); break;
-                case BtnStyle.Dark: g.top = new Color32(69, 48, 95, 255); g.bottom = new Color32(29, 18, 49, 255); textColor = Gold; Outline(img, Line, 1.5f); break;
-                case BtnStyle.ChipOn: g.top = GoldLight; g.bottom = Gold; textColor = DarkText; break;
-                case BtnStyle.Chip: g.top = new Color(0, 0, 0, 0.45f); g.bottom = new Color(0, 0, 0, 0.45f); textColor = Mute; Outline(img, Line, 1f); break;
-                default: g.top = new Color(1, 1, 1, 0.05f); g.bottom = new Color(1, 1, 1, 0.02f); textColor = Ink; Outline(img, Line, 1f); break;
-            }
+            Color top, bottom, trim, textColor;
+            StyleColors(style, out top, out bottom, out trim, out textColor);
+            g.top = top; g.bottom = bottom;
+            Trim(img, trim);
             var b = img.gameObject.AddComponent<Button>();
             b.targetGraphic = img;
             var cb = ColorBlock.defaultColorBlock;
@@ -223,13 +334,76 @@ namespace Aetherweave
             cb.colorMultiplier = 1.2f;
             b.colors = cb;
             var nav = Navigation.defaultNavigation; nav.mode = Navigation.Mode.None; b.navigation = nav;
-            if (onClick != null) b.onClick.AddListener(() => { if (AudioManager.I != null) AudioManager.I.Sfx("click"); onClick(); });
+            if (onClick != null) b.onClick.AddListener(() => { if (AudioManager.I != null) AudioManager.I.Sfx("click"); Haptics.Tick(); onClick(); });
+            img.gameObject.AddComponent<PressScale>();
+            if (Phone) TouchPad(img.transform, 6); // 6 keeps clear of neighbours in the tightest layouts (6 apart)
             if (!string.IsNullOrEmpty(label))
             {
-                var t = Text(img.transform, label, fontSize, textColor, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                bool chip = style == BtnStyle.Chip || style == BtnStyle.ChipOn; // chips use the body face, like the kit
+                var t = Text(img.transform, label, fontSize, textColor, TextAnchor.MiddleCenter, !chip, FontStyle.Bold);
                 Fill(t.rectTransform, 10, 2, 10, 2);
             }
             return b;
+        }
+
+        /// <summary>Face gradient, trim and label colours for each button role, straight from the kit.</summary>
+        public static void StyleColors(BtnStyle style, out Color top, out Color bottom, out Color trim, out Color text)
+        {
+            switch (style)
+            {
+                case BtnStyle.Gold: // selected / premium
+                    top = GoldBright; bottom = GoldDeep; trim = new Color32(255, 240, 189, 255); text = DarkText; break;
+                case BtnStyle.Dark: // secondary obsidian tablet
+                    top = Panel2; bottom = Obsidian; trim = Gold; text = Parchment; break;
+                case BtnStyle.ChipOn:
+                    top = GoldBright; bottom = Gold; trim = GoldDeep; text = DarkText; break;
+                case BtnStyle.Chip:
+                    top = Panel2; bottom = Obsidian; trim = SandstoneDark; text = Parchment; break;
+                case BtnStyle.Teal: // aether: Summon only
+                    top = new Color32(125, 242, 228, 255); bottom = new Color32(23, 169, 156, 255); trim = new Color32(184, 255, 246, 255); text = new Color32(6, 48, 44, 255); break;
+                case BtnStyle.Forge: // weapon forge: ember, never aether
+                    top = new Color32(224, 123, 36, 255); bottom = new Color32(156, 61, 14, 255); trim = GoldBright; text = new Color32(255, 247, 232, 255); break;
+                case BtnStyle.Free: // free / claimable
+                    top = new Color32(125, 232, 187, 255); bottom = Jade; trim = new Color32(200, 255, 233, 255); text = new Color32(6, 48, 42, 255); break;
+                case BtnStyle.Banner: // red woven banner: limited, alerts, the main call to action
+                    top = BannerRed; bottom = BannerRedDeep; trim = GoldBright; text = Parchment; break;
+                default: // Ghost: a quiet obsidian tablet with sandstone trim
+                    top = new Color(Panel2.r, Panel2.g, Panel2.b, 0.92f); bottom = new Color(Obsidian.r, Obsidian.g, Obsidian.b, 0.92f); trim = Sandstone; text = Parchment; break;
+            }
+        }
+
+        /// <summary>Restyles an existing button to another role (on/off toggles, selected tabs).</summary>
+        public static void SetStyle(Button b, BtnStyle style)
+        {
+            if (b == null) return;
+            Color top, bottom, trim, text;
+            StyleColors(style, out top, out bottom, out trim, out text);
+            var img = b.GetComponent<Image>();
+            var g = b.GetComponent<UIGradient>();
+            if (g != null) { g.top = top; g.bottom = bottom; }
+            if (img != null) { Trim(img, trim); img.SetVerticesDirty(); }
+            var lbl = b.GetComponentsInChildren<Text>(true);
+            if (lbl.Length > 0) lbl[0].color = text;
+        }
+
+        /// <summary>Puts an icon on the left side of a button, with the label beside it.</summary>
+        public static Image IconLabel(Button b, Sprite icon, float size, Color? tint = null)
+        {
+            if (b == null) return null;
+            var t = b.GetComponentInChildren<Text>(true);
+            var ic = Image(b.transform, tint ?? Color.white, icon, "Icon");
+            ic.preserveAspect = true;
+            ic.raycastTarget = false;
+            if (icon == null) ic.color = Color.clear;
+            Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(size, size));
+            if (t != null)
+            {
+                t.alignment = TextAnchor.MiddleLeft;
+                Fill(t.rectTransform, 10 + size + 6, 2, 6, 2);
+                t.resizeTextForBestFit = true; t.resizeTextMinSize = Mathf.Max(12, t.fontSize - 8); t.resizeTextMaxSize = t.fontSize;
+                t.horizontalOverflow = HorizontalWrapMode.Wrap;
+            }
+            return ic;
         }
 
         /// <summary>Makes any graphic clickable.</summary>
@@ -242,6 +416,49 @@ namespace Aetherweave
             var nav = Navigation.defaultNavigation; nav.mode = Navigation.Mode.None; b.navigation = nav;
             b.onClick.AddListener(() => { if (sound && AudioManager.I != null) AudioManager.I.Sfx("click"); onClick(); });
             return b;
+        }
+
+        /// <summary>An invisible area a little larger than a button, so a thumb that lands just outside it still counts.</summary>
+        public static Image TouchPad(Transform button, float margin)
+        {
+            var pad = Image(button, new Color(0, 0, 0, 0), null, "TouchPad");
+            pad.raycastTarget = true;
+            Fill(pad.rectTransform, -margin, -margin, -margin, -margin);
+            pad.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            pad.transform.SetAsFirstSibling();
+            return pad;
+        }
+
+        /// <summary>Hold for about half a second to run onHold (details popups). A hold doesn't also count as a tap.</summary>
+        public static HoldInfo Hold(Graphic g, Action onHold)
+        {
+            g.raycastTarget = true;
+            var lp = g.gameObject.GetComponent<HoldInfo>();
+            if (lp == null) lp = g.gameObject.AddComponent<HoldInfo>();
+            lp.onHold = onHold;
+            return lp;
+        }
+
+        /// <summary>A simple drawn gear icon (ring, eight teeth, hub).</summary>
+        public static RectTransform Gear(Transform parent, float size, Color c)
+        {
+            var root = Node("Gear", parent);
+            Place(root, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(size, size));
+            for (int i = 0; i < 8; i++)
+            {
+                var tooth = Image(root, c, White, "Tooth");
+                var rt = tooth.rectTransform;
+                rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+                rt.pivot = new Vector2(0.5f, 0f);
+                rt.sizeDelta = new Vector2(size * 0.2f, size * 0.5f);
+                rt.anchoredPosition = Vector2.zero;
+                rt.localEulerAngles = new Vector3(0, 0, i * 45f);
+            }
+            var body = Image(root, c, Circle, "Body");
+            Place(body.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(size * 0.78f, size * 0.78f));
+            var hub = Image(root, Obsidian, Circle, "Hub");
+            Place(hub.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(size * 0.34f, size * 0.34f));
+            return root;
         }
 
         public static Image Hit(Transform parent, Action onClick)
@@ -313,7 +530,12 @@ namespace Aetherweave
 
         public static void Clear(Transform t)
         {
-            for (int i = t.childCount - 1; i >= 0; i--) UnityEngine.Object.Destroy(t.GetChild(i).gameObject);
+            for (int i = t.childCount - 1; i >= 0; i--)
+            {
+                var ch = t.GetChild(i);
+                if (ch.name == TrimName) continue; // a tablet keeps its carved trim when its contents are rebuilt
+                UnityEngine.Object.Destroy(ch.gameObject);
+            }
         }
 
         public static Image Cover(Transform parent, Sprite s, Color tint)
@@ -395,8 +617,9 @@ namespace Aetherweave
 
         public static Text Tag(Transform parent, string s, Color? c = null)
         {
-            var bg = Image(parent, new Color(0.91f, 0.77f, 0.42f, 0.14f), Pill, "Tag");
-            Outline(bg, Line, 1);
+            // a small stepped obsidian plaque with sandstone trim (the kit's stock/totem plaque)
+            var bg = Image(parent, new Color(Obsidian.r, Obsidian.g, Obsidian.b, 0.92f), Pill, "Tag");
+            Trim(bg, SandstoneDark);
             var t = Text(bg.transform, s, 18, c ?? Gold, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             Fill(t.rectTransform, 12, 0, 12, 0);
             t.horizontalOverflow = HorizontalWrapMode.Overflow;

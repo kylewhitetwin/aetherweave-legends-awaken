@@ -23,14 +23,18 @@ namespace Aetherweave
         public int lifetimeLimit;
         public Sprite icon;
         public bool enabled = true;
+    }
 
-        [Header("Gear (Armory items only)")]
-        public GearSlot slot = GearSlot.Weapon;
-        [Range(3, 5)] public int rarity = 3;
-        public StatKind stat = StatKind.ATK;
-        public int statValue = 20;
-
-        public bool IsGear { get { return kind == ShopItemKind.Gear; } }
+    /// <summary>Who runs one shop counter (section), with their own greeting and thank-you lines.</summary>
+    [Serializable]
+    public class ShopKeeper
+    {
+        public ShopSection section = ShopSection.Deals;
+        public CharacterData character;
+        [Tooltip("Said when the counter opens and when the keeper is tapped.")]
+        public List<string> lines = new List<string>();
+        [Tooltip("Said after a purchase.")]
+        public List<string> thanks = new List<string>();
     }
 
     /// <summary>Shop catalogue and prices. Edit in Aetherweave > Labs > Shop Lab.</summary>
@@ -41,17 +45,12 @@ namespace Aetherweave
         public CharacterData shopkeeper;
         public string shopName = "Wild Bazaar";
         public List<string> keeperLines = new List<string>();
+        [Tooltip("A keeper for each counter. A counter without one uses the shopkeeper and lines above.")]
+        public List<ShopKeeper> keepers = new List<ShopKeeper>();
 
         [Header("Fixed stock")]
         [Tooltip("Deals, Summoning, Supplies and Exchange items. Daily limits reset at midnight.")]
         public List<ShopItem> items = new List<ShopItem>();
-
-        [Header("Armory")]
-        [Tooltip("Weapons and relics. A random selection is on sale each day; each can be bought once per rotation.")]
-        public List<ShopItem> armory = new List<ShopItem>();
-        [Range(1, 12)] public int armorySlots = 6;
-        [Tooltip("Gem cost to refresh the Armory early. Each refresh on the same day costs this much more.")]
-        public int refreshGems = 50;
 
         [Header("Item effects")]
         [Tooltip("EXP given by one Wild Tonic.")]
@@ -61,10 +60,15 @@ namespace Aetherweave
         [Tooltip("Stamina restored by one Stamina Drink.")]
         public int staminaDrink = 60;
 
+        public ShopKeeper Keeper(ShopSection s)
+        {
+            foreach (var k in keepers) if (k != null && k.section == s && k.character != null) return k;
+            return null;
+        }
+
         public ShopItem Find(string id)
         {
             foreach (var i in items) if (i != null && i.id == id) return i;
-            foreach (var i in armory) if (i != null && i.id == id) return i;
             return null;
         }
     }

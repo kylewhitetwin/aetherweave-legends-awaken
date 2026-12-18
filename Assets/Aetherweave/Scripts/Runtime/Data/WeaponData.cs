@@ -37,7 +37,9 @@ namespace Aetherweave
         public bool CanEquip(CharacterData c)
         {
             if (c == null) return false;
+            // a signature belongs to its hero alone
             if (signatureOwner != null) return signatureOwner == c;
+            // class weapons fit their whole class; Specialists can wield any class's weapon
             return anyClass || c.Class == forClass || c.Class == Role.Specialist;
         }
 

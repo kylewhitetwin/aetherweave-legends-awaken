@@ -24,6 +24,48 @@ var F5=new[]{"durgan","vesper","caelum","elden","tezca"};
 var STARTERS=new[]{"pip","bram","hector","rowan","reyn"};
 var byEl=new Dictionary<string,string[]>{{"ember",new[]{"kael","griff","bram","durgan","hildergrant"}},{"verdant",new[]{"brannoc","rowan","pip","reyn","elden"}},{"tide",new[]{"marrek","ishan","hector","finn","aurelian"}},{"solar",new[]{"lucien","toma","tezca","bartholomew"}},{"arcane",new[]{"noct","jasper","ozric","caelum","vesper"}}};
 string mode=a.Length>0?a[0]:"all";
+// campaign: the starters (minus Reyn) plus the beginner 4-star with his signature, growing as a real player would
+// campaigntune: finds each new stage's level so the expected team wins ~90% (bosses ~75%)
+// bannertrial: the Dawnfeather trial team (guests at Trials.Level with signatures, move level 3) on its stage, by stage id
+if(mode=="bannertrial"){
+ foreach(var sid in new[]{"3-3","3-4","3-5","3-6","4-1"}){ int idx=CAMPN.IndexOf(sid); if(idx<0) continue; var st=CAMP[idx];
+  foreach(var L in new[]{25,30,35}){ int w=0; for(int k=0;k<60;k++){ var team=new List<HeroEntry>(); foreach(var id in new[]{"tezca","rowan","kael","lucien"}) team.Add(Entry(CH[id],L,0,1,0,0,3)); if(BattleEngine.Simulate(st,team,cfg,500+k).won) w++; }
+   Console.WriteLine(sid+" lv"+L+": "+(w*100/60)+"%"); } }
+}
+if(mode=="bosspicks"){
+ var picks=new[]{"kael","brannoc","marrek","lucien","noct","ishan","griff"};
+ var prof=new int[][]{ new[]{0,0,0,0,0,1}, new[]{0,1,0,0,0,2}, new[]{0,2,2,0,0,3}, new[]{0,3,2,1,3,4}, new[]{0,4,2,1,4,5} };
+ var plan=new Dictionary<string,int>{{"2-6",20},{"3-3",25},{"3-6",30},{"4-3",34},{"4-6",39},{"5-3",40},{"5-6",40}};
+ for(int i=0;i<CAMP.Count;i++){ string id=CAMPN[i]; if(!plan.ContainsKey(id)) continue; var st=CAMP[i]; int ch=int.Parse(id.Substring(0,1))-1; var q=prof[ch]; int L=plan[id]; var line=id+":";
+  foreach(var pk in picks){ var team=new List<HeroEntry>(); foreach(var hid in (pk=="lucien"?new[]{"pip","bram","reyn","rowan"}:new[]{"pip","bram","hector","rowan"})) team.Add(Entry(CH[hid],L,q[1],q[2],q[3],q[4],q[5])); team.Add(Entry(CH[pk],L,q[1],1,q[3],q[4],q[5])); int w=0; for(int k=0;k<30;k++) if(BattleEngine.Simulate(st,team,cfg,900+k).won) w++; line+=" "+pk+"="+(w*100/30); }
+  Console.WriteLine(line); }
+}
+if(mode=="campaigntune"){
+ var picks=new[]{"kael","brannoc","marrek","lucien","noct","ishan","griff"};
+ var prof=new int[][]{ new[]{0,0,0,0,0,1}, new[]{0,1,0,0,0,2}, new[]{0,2,2,0,0,3}, new[]{0,3,2,1,3,4}, new[]{0,4,2,1,4,5} };
+ var plan=new Dictionary<string,int>{{"2-5",18},{"2-6",20},{"3-1",21},{"3-2",23},{"3-3",25},{"3-4",26},{"3-5",28},{"3-6",30},{"4-1",31},{"4-2",33},{"4-3",34},{"4-4",36},{"4-5",38},{"4-6",39},{"5-1",40},{"5-2",40},{"5-3",40},{"5-4",40},{"5-5",40},{"5-6",40}};
+ Func<StageData,int,int,int[]> Avg=(st,L,ch)=>{ var q=prof[ch]; int tot=0,wv=101; foreach(var pk in picks){ var team=new List<HeroEntry>(); foreach(var id in new[]{"pip","bram","hector","rowan"}) team.Add(Entry(CH[id],L,q[1],q[2],q[3],q[4],q[5])); team.Add(Entry(CH[pk],L,q[1],1,q[3],q[4],q[5])); int w=0; for(int k=0;k<30;k++) if(BattleEngine.Simulate(st,team,cfg,900+k).won) w++; int r=w*100/30; tot+=r; wv=Math.Min(wv,r);} return new[]{tot/picks.Length,wv}; };
+ var outs=new List<string>();
+ for(int i=0;i<CAMP.Count;i++){ string id=CAMPN[i]; if(!plan.ContainsKey(id)) continue; var st=CAMP[i]; int ch=int.Parse(id.Substring(0,1))-1; int L=plan[id];
+  bool boss=false; foreach(var w in st.waves) foreach(var e in w.enemies) if(e.isBoss) boss=true; int target=boss?75:90;
+  // binary search the stage's enemy power at its own level
+  float lo=0.2f, hi=4f; for(int it=0;it<9;it++){ float mid=(lo+hi)/2; st.enemyPower=mid; if(Avg(st,L,ch)[0]>=target) lo=mid; else hi=mid; }
+  st.enemyPower=(float)Math.Round(lo,2); var r=Avg(st,L,ch);
+  outs.Add(id+" lv"+st.level+" heroes L"+L+" -> power "+st.enemyPower.ToString("0.00")+"  avg "+r[0]+"% worst "+r[1]+"%"+(boss?" (boss)":"")); Console.WriteLine(outs[outs.Count-1]); }
+ Console.WriteLine("POWERS "+string.Join(",",outs.ConvertAll(x=>x.Split(' ')[0]+"="+x.Split(new[]{"power "},StringSplitOptions.None)[1].Split(' ')[0]).ToArray()));
+}
+if(mode=="campaign"){
+ var picks=new[]{"kael","brannoc","marrek","lucien","noct","ishan","griff"};
+ // per chapter: level offset, ascension, starter weapon mode, weapon asc, relic rarity, move level
+ var prof=new int[][]{ new[]{1,0,0,0,0,1}, new[]{1,1,0,0,0,2}, new[]{1,2,2,0,0,3}, new[]{0,3,2,1,3,4}, new[]{-99,4,2,1,4,5} };
+ for(int i=0;i<CAMP.Count;i++){ if(!CAMPN[i].Contains("-")) continue; var st=CAMP[i];
+  int ch=int.Parse(CAMPN[i].Substring(0,1))-1; var q=prof[ch]; int L=q[0]==-99?40:Math.Min(40,Math.Max(1,st.level+q[0]));
+  int tot=0; var worst=""; int wv=101;
+  foreach(var pk in picks){ var team=new List<HeroEntry>(); foreach(var id in new[]{"pip","bram","hector","rowan"}) team.Add(Entry(CH[id],L,q[1],q[2],q[3],q[4],q[5])); team.Add(Entry(CH[pk],L,q[1],1,q[3],q[4],q[5]));
+   int w=0; for(int k=0;k<40;k++) if(BattleEngine.Simulate(st,team,cfg,700+k).won) w++; int r=w*100/40; tot+=r; if(r<wv){wv=r;worst=pk;} }
+  Console.WriteLine(CAMPN[i].PadRight(4)+" lv"+st.level+" heroes L"+L+": avg "+(tot/picks.Length)+"%  worst "+worst+" "+wv+"%");
+ }
+}
 if(mode=="towers"||mode=="all"){
 foreach(var pair in new[]{"starlit","prism"}){
  var list= pair=="starlit"?starlit:prism; var els= pair=="starlit"?starlitE:prismE;

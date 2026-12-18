@@ -4,51 +4,18 @@ using UnityEngine;
 
 namespace Aetherweave
 {
-    /// <summary>Shop rules: daily limits, the rotating Armory, purchases and the items they grant.</summary>
+    /// <summary>Shop rules: daily limits, purchases and the items they grant.</summary>
     public static class Shop
     {
         static ShopConfig Cfg { get { return Game.DB.shop; } }
 
-        /// <summary>Resets daily limits and rolls new Armory stock when the day changes.</summary>
+        /// <summary>Resets daily limits when the day changes.</summary>
         public static void Daily()
         {
             var s = Game.Save;
-            if (s.shopDate == Game.Today && s.armoryStock.Count > 0) return;
-            bool newDay = s.shopDate != Game.Today;
+            if (s.shopDate == Game.Today) return;
             s.shopDate = Game.Today;
-            if (newDay) { s.purchases.Clear(); s.armoryRefreshes = 0; }
-            RollArmory(Game.Today.GetHashCode());
-        }
-
-        static void RollArmory(int seed)
-        {
-            var s = Game.Save;
-            s.armoryStock.Clear();
-            s.armoryBought.Clear();
-            if (Cfg == null) return;
-            var pool = new List<ShopItem>();
-            foreach (var i in Cfg.armory) if (i != null && i.enabled) pool.Add(i);
-            var rng = new System.Random(seed);
-            int n = Mathf.Min(Cfg.armorySlots, pool.Count);
-            for (int k = 0; k < n; k++)
-            {
-                int j = rng.Next(pool.Count);
-                s.armoryStock.Add(pool[j].id);
-                pool.RemoveAt(j);
-            }
-        }
-
-        public static int RefreshCost { get { return Cfg.refreshGems * (Game.Save.armoryRefreshes + 1); } }
-
-        public static bool RefreshArmory()
-        {
-            int cost = RefreshCost;
-            if (Game.Save.gems < cost) return false;
-            Game.Save.gems -= cost;
-            Game.Save.armoryRefreshes++;
-            RollArmory(Environment.TickCount);
-            Game.Commit();
-            return true;
+            s.purchases.Clear();
         }
 
         // ---------- Totem Hall: each hero's own Totems ----------
@@ -76,18 +43,8 @@ namespace Aetherweave
             return true;
         }
 
-        public static List<ShopItem> ArmoryStock()
-        {
-            Daily();
-            var list = new List<ShopItem>();
-            foreach (var id in Game.Save.armoryStock)
-                foreach (var i in Cfg.armory) if (i != null && i.id == id) { list.Add(i); break; }
-            return list;
-        }
-
         public static List<ShopItem> Section(ShopSection sec)
         {
-            if (sec == ShopSection.Armory) return ArmoryStock();
             var list = new List<ShopItem>();
             foreach (var i in Cfg.items) if (i != null && i.enabled && i.section == sec) list.Add(i);
             return list;
@@ -108,7 +65,6 @@ namespace Aetherweave
 
         public static int Left(ShopItem i)
         {
-            if (i.IsGear) return Game.Save.armoryBought.Contains(i.id) ? 0 : 1;
             int left = -1;
             if (i.dailyLimit > 0) left = Mathf.Max(0, i.dailyLimit - Bought(i.id));
             if (i.lifetimeLimit > 0)
@@ -131,8 +87,7 @@ namespace Aetherweave
             Daily();
             if (!CanBuy(i)) return null;
             if (i.currency == Currency.Gems) Game.Save.gems -= i.price; else Game.Save.gold -= i.price;
-            if (i.IsGear) Game.Save.armoryBought.Add(i.id);
-            else
+            Game.Save.shopBuys++;
             {
                 PurchaseCount pc = null;
                 foreach (var p in Game.Save.purchases) if (p.id == i.id) pc = p;
@@ -154,6 +109,7 @@ namespace Aetherweave
             switch (i.kind)
             {
                 case ShopItemKind.Selector: s.selectors += i.amount; return "+" + i.amount + " 5-Star Selector. Use it in Account > Inventory";
+                case ShopItemKind.Selector4: s.selectors4 += i.amount; return "+" + i.amount + " 4-Star Selector. Use it in Account > Inventory";
                 case ShopItemKind.FangCrystal: s.fangCrystals += i.amount; return "+" + i.amount + " Fang Crystal" + (i.amount > 1 ? "s" : "");
                 case ShopItemKind.Moonglint: s.moonglints += i.amount; return "+" + i.amount + " Moonglints";
                 case ShopItemKind.Totem3: Ascension.AddGeneral(3, i.amount); return "+" + i.amount + " Bronze Totem" + (i.amount > 1 ? "s" : "");
@@ -171,10 +127,6 @@ namespace Aetherweave
                 case ShopItemKind.SummonTicket: s.tickets += i.amount; return "+" + i.amount + " Summon Ticket" + (i.amount > 1 ? "s" : "");
                 case ShopItemKind.XpTonic: s.tonics += i.amount; return "+" + i.amount + " Wild Tonic" + (i.amount > 1 ? "s" : "");
                 case ShopItemKind.BondTreat: s.treats += i.amount; return "+" + i.amount + " Honey Treat" + (i.amount > 1 ? "s" : "");
-                case ShopItemKind.AwakeningShard: s.totem5 += i.amount * 5; return "+" + (i.amount * 5) + " Gold Totems"; // retired item: paid out as Totems
-                case ShopItemKind.Gear: // retired: weapons come from the Fangforge banner now; old gear items pay out gold
-                    s.gold += Mathf.Max(3, i.rarity) * 800 * i.amount;
-                    return "+" + (Mathf.Max(3, i.rarity) * 800 * i.amount).ToString("N0") + " gold";
             }
             return null;
         }
@@ -183,7 +135,6 @@ namespace Aetherweave
 
         public static string Effect(ShopItem i)
         {
-            if (i.IsGear) return "+" + i.statValue + " " + i.stat + " · " + i.slot;
             if (i.kind == ShopItemKind.Selector) return "Choose a 5-star";
             switch (i.kind)
             {
@@ -219,6 +170,18 @@ namespace Aetherweave
 
         /// <summary>The 5-star heroes a selector can choose from: the standard banner's pool.</summary>
         public static List<CharacterData> SelectorPool() { return Gacha.Pool(Game.DB, 5); }
+
+        /// <summary>The 4-star heroes a 4-Star Selector can choose from: the standard pool's 4-stars.</summary>
+        public static List<CharacterData> Selector4Pool() { return Gacha.Pool(Game.DB, 4); }
+
+        public static bool UseSelector4(CharacterData c)
+        {
+            if (c == null || Game.Save.selectors4 <= 0 || !Selector4Pool().Contains(c)) return false;
+            Game.Save.selectors4--;
+            Gacha.Grant(new PullResult { hero = c });
+            Game.Commit();
+            return true;
+        }
 
         public static bool UseSelector(CharacterData c)
         {

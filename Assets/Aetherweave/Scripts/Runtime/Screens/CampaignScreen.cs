@@ -10,7 +10,7 @@ namespace Aetherweave
         {
             var content = UI.Scroll(root, 18, 36);
             int power = Game.TeamPower();
-            Widgets.Header(content, "Campaign", "Team power " + power.ToString("N0") + ". First clears award " + Game.DB.battle.firstClearGems + " Aether Gems. Each stage opens with a story scene.");
+            Widgets.Header(content, "Campaign", "Team power " + power.ToString("N0") + ". First clears award " + Game.DB.battle.firstClearGems + " Aether Gems and double hero EXP, and can unlock new features.");
             var stages = Game.DB.stages;
             int chapters = 0;
             foreach (var s in stages) if (s != null) chapters = Mathf.Max(chapters, s.chapter + 1);
@@ -31,7 +31,7 @@ namespace Aetherweave
             var s = Game.DB.stages[index];
             bool open = Game.IsStageOpen(index);
             bool cleared = Game.Save.cleared.Contains(s.id);
-            var card = UI.Panel(grid, open ? UI.PanelColor : new Color(0.08f, 0.05f, 0.12f, 0.8f));
+            var card = UI.Panel(grid, open ? UI.PanelColor : new Color(0.1f, 0.083f, 0.07f, 0.8f));
             if (s.isBoss) UI.Outline(card, new Color(0.91f, 0.25f, 0.23f, 0.9f), 3);
             UI.VLayout(card, 4, 16);
             var id = UI.Text(card.transform, s.id + (s.isBoss ? "  ·  Boss" : ""), 24, open ? UI.Gold : UI.Mute, TextAnchor.MiddleLeft, true, FontStyle.Bold);
@@ -41,10 +41,15 @@ namespace Aetherweave
             var els = Widgets.Row(card.transform, 30, 6);
             var seen = new HashSet<Element>();
             foreach (var w in s.waves) foreach (var e in w.enemies) if (e != null && seen.Add(e.element)) UI.ElementIcon(els, e.element, 28);
-            string status = cleared ? "<color=#7ee0a0><b>Cleared</b></color>" : open ? "" : "Locked";
-            var info = UI.Text(card.transform, "<color=" + (power >= s.RecommendedPower ? "#bdb0c9" : "#ff9a8a") + ">Power " + s.RecommendedPower.ToString("N0") + "  ·  " + s.waves.Count + " waves</color>\n" + (status == "" ? "<color=#ffc54a>Next</color>" : status), 19, UI.Mute);
+            string status = cleared ? "<color=#35c48d><b>Cleared</b></color>" : open ? "" : "Locked";
+            var info = UI.Text(card.transform, "<color=" + (power >= s.RecommendedPower ? "#cbb99e" : "#ff9a8a") + ">Power " + s.RecommendedPower.ToString("N0") + "  ·  " + s.waves.Count + " waves</color>\n" + (status == "" ? "<color=#ffc54a>Next</color>" : status), 19, UI.Mute);
             UI.Size(info, -1, 50);
-            if (open) UI.Click(card, () => Prepare(s));
+            if (open) TutorialCoach.Mark("stage_" + s.id, UI.Click(card, () =>
+            {
+                // during the tutorial, new features are shown before the next stage
+                if (TutorialCoach.I != null && TutorialCoach.I.Pending()) { GameRoot.I.Toast("Bartholomew has something new to show you first"); return; }
+                Prepare(s);
+            }));
         }
 
         public static bool playIntro = true;
@@ -88,6 +93,7 @@ namespace Aetherweave
             var go = UI.Button(br, "Battle", () => { GameRoot.I.CloseModal(); StartStage(s, s.introScene != null && playIntro); }, BtnStyle.Gold, 30);
             UI.Size(go, 260, 70);
             go.interactable = team.Count > 0;
+            TutorialCoach.Mark("stage_battle", go);
             UI.Size(UI.Button(br, "Edit team", () => GameRoot.I.Navigate(ScreenId.Team), BtnStyle.Dark), 220, 64);
             UI.Size(UI.Button(br, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 64);
         }
