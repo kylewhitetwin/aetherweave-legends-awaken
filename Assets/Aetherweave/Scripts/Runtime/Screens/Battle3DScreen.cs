@@ -1331,8 +1331,12 @@ namespace Aetherweave
         {
             if (GameRoot.I.ModalOpen) { dragging = false; return; }
             var es = EventSystem.current;
+            // the camera only moves while the player is choosing an action; during attacks and
+            // close-ups it stays where the battle puts it (taps on enemies still pick the target)
+            bool canMove = waiting && !FocusActive && !ended;
             if (Input.touchCount >= 2)
             {
+                if (!canMove) { pinchLast = 0; dragging = false; return; }
                 var a = Input.GetTouch(0); var b = Input.GetTouch(1);
                 float d = (a.position - b.position).magnitude;
                 if (pinchLast > 0) dist -= (d - pinchLast) * 0.02f;
@@ -1355,7 +1359,7 @@ namespace Aetherweave
                 pos = Input.mousePosition; finger = -1;
                 down = Input.GetMouseButtonDown(0); held = Input.GetMouseButton(0); up = Input.GetMouseButtonUp(0);
                 float wheel = Input.mouseScrollDelta.y;
-                if (wheel != 0) dist -= wheel * 0.8f;
+                if (wheel != 0 && canMove) dist -= wheel * 0.8f;
             }
             if (down)
             {
@@ -1368,7 +1372,7 @@ namespace Aetherweave
             {
                 var delta = pos - dragLast;
                 if ((pos - dragStart).magnitude > 18f) dragMoved = true;
-                if (dragMoved)
+                if (dragMoved && canMove)
                 {
                     float scale = 1920f / Mathf.Max(1, Screen.width);
                     yaw += delta.x * 0.22f * scale;
