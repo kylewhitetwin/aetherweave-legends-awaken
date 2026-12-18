@@ -1224,6 +1224,14 @@ namespace Aetherweave
                 bool first = !Game.Save.cleared.Contains(stage.id);
                 if (first) Game.Save.cleared.Add(stage.id);
                 int gems = first ? cfg.firstClearGems : Game.RepeatGems();
+                // the stage rating: 1 star for the win, 1 if no hero was knocked out, 1 for a quick win
+                bool noFalls = eng.heroes.TrueForAll(u => u == null || !u.dead);
+                int turnLimit = Mathf.Max(1, cfg.starTurnsPerWave) * Mathf.Max(1, eng.WaveCount);
+                bool quick = eng.round <= turnLimit;
+                int stars = 1 + (noFalls ? 1 : 0) + (quick ? 1 : 0);
+                int bestBefore = Game.SetStars(stage.id, stars);
+                int starGems = stars >= 3 && bestBefore < 3 ? cfg.threeStarGems : 0;
+                gems += starGems;
                 int gold = cfg.goldBase + stage.level * cfg.goldPerLevel;
                 int xp = cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel;
                 if (first) xp = Mathf.RoundToInt(xp * Mathf.Max(1f, cfg.firstClearXpMultiplier));
@@ -1255,6 +1263,8 @@ namespace Aetherweave
                 rewards.Add(new ResultsUI.Reward(UI.HeartFilled, UI.Pink, "+" + cfg.bondPerBattle, "Bond each"));
                 var notes = new List<string>();
                 int gemsLeft = Game.RepeatGemsLeft();
+                notes.Add("<color=#ffc54a>★</color> Win    " + (noFalls ? "<color=#ffc54a>★</color>" : "<color=#6a5a4a>★</color>") + " No hero knocked out    " + (quick ? "<color=#ffc54a>★</color>" : "<color=#6a5a4a>★</color>") + " Win within " + turnLimit + " turns" + (stars > bestBefore && bestBefore > 0 ? "   <color=#35c48d>New best!</color>" : ""));
+                if (starGems > 0) notes.Add("<color=#ffc54a>First 3 stars: +" + starGems + " Aether Gems</color>");
                 if (first) notes.Add("<color=#ffc54a>First clear!</color>");
                 else if (gemsLeft >= 0) notes.Add(gems == 0 ? "Daily repeat gems used up" : gemsLeft + " gem repeats left today");
                 notes.Add("Account EXP +" + (20 + stage.level * 2) + (levelsUp > 0 ? "  <color=#35c48d>Account level " + Account.Level + "! Stamina refilled</color>" : ""));
@@ -1275,7 +1285,7 @@ namespace Aetherweave
                 }
                 else nextBtn = new ResultsUI.Btn("Campaign", () => GameRoot.I.Navigate(ScreenId.Campaign));
                 ShowResults(true, stage.id + "  ·  " + stage.displayName, Party(levelled, bonds), rewards, notes,
-                    new ResultsUI.Btn("Home", () => GameRoot.I.Navigate(ScreenId.Home)), new ResultsUI.Btn("Retry", Retry), nextBtn);
+                    new ResultsUI.Btn("Home", () => GameRoot.I.Navigate(ScreenId.Home)), new ResultsUI.Btn("Retry", Retry), nextBtn, null, stars);
             }
             else
             {
@@ -1477,9 +1487,9 @@ namespace Aetherweave
         }
 
         void ShowResults(bool won, string stageLabel, List<ResultsUI.Hero> party, List<ResultsUI.Reward> rewards, List<string> notes,
-            ResultsUI.Btn left, ResultsUI.Btn middle, ResultsUI.Btn main, string headline = null)
+            ResultsUI.Btn left, ResultsUI.Btn middle, ResultsUI.Btn main, string headline = null, int stars = -1)
         {
-            ResultsUI.Show(root, won, headline, stageLabel, party, rewards, notes, left, middle, main);
+            ResultsUI.Show(root, won, headline, stageLabel, party, rewards, notes, left, middle, main, stars);
         }
     }
 }

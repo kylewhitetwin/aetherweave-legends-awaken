@@ -45,7 +45,7 @@ namespace Aetherweave
         readonly Stack<GameObject> modals = new Stack<GameObject>();
         Text gemsText, goldText;
         readonly Dictionary<ScreenId, Button> navButtons = new Dictionary<ScreenId, Button>();
-        Image heroesDot, interactDot, avatar;
+        Image heroesDot, interactDot, avatar, eventsDot;
         Text staminaText, playerText;
         float staminaTick;
 
@@ -253,6 +253,11 @@ namespace Aetherweave
                 b.gameObject.AddComponent<PressedLook>();
                 navButtons[sid] = b;
                 TutorialCoach.Mark("nav_" + sid, b);
+                if (sid == ScreenId.Events)
+                {
+                    // a finished daily mission waiting to be claimed
+                    eventsDot = Relic.GemDot(b.transform);
+                }
                 if (sid == ScreenId.Heroes)
                 {
                     // red: unread hero stories; heart: heroes who would like a visit (Interact lives under Heroes)
@@ -339,6 +344,7 @@ namespace Aetherweave
                 else txt[0].color = on ? UI.Gold : UI.Ink;
             }
             if (heroesDot != null) heroesDot.gameObject.SetActive(Game.UnreadAll() > 0);
+            if (eventsDot != null) eventsDot.gameObject.SetActive(Unlocks.Has(Feature.Events) && DailyMissions.Claimable > 0);
             if (interactDot != null) interactDot.gameObject.SetActive(Game.PetsLeftAll() > 0);
         }
 

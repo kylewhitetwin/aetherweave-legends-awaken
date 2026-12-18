@@ -33,7 +33,7 @@ namespace Aetherweave
         }
 
         public static RectTransform Show(RectTransform parent, bool won, string headline, string stageLabel, List<Hero> party, List<Reward> rewards,
-            List<string> notes, Btn left, Btn middle, Btn main)
+            List<string> notes, Btn left, Btn middle, Btn main, int stars = -1)
         {
             var layer = UI.Node("Results", parent);
             UI.Fill(layer);
@@ -86,8 +86,31 @@ namespace Aetherweave
             UI.Fill(st.rectTransform, 16, 2, 16, 2);
             st.resizeTextForBestFit = true; st.resizeTextMinSize = 16; st.resizeTextMaxSize = 28; st.verticalOverflow = VerticalWrapMode.Truncate;
 
-            float y = -284;
-            if (party != null && party.Count > 0) { PartyPanel(layer, party, y); y -= 352; }
+            float y = -284, partyH = 340;
+            if (stars >= 0)
+            {
+                // the stage rating: three carved stars, lit for each one earned, popping in one by one
+                var row = UI.Node("Stars", layer);
+                UI.Place(row, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -318), new Vector2(300, 84));
+                UI.HLayout(row, 10, 0, TextAnchor.MiddleCenter);
+                for (int i = 0; i < 3; i++)
+                {
+                    bool on = i < stars;
+                    var spr = on ? (UI.ResultStarOn != null ? UI.ResultStarOn : UI.StarFilled) : (UI.ResultStarOff != null ? UI.ResultStarOff : UI.StarEmpty);
+                    var st2 = UI.Image(row, spr != null ? Color.white : (on ? UI.Gold : new Color(1, 1, 1, 0.25f)), spr != null ? spr : UI.Star, "Star");
+                    st2.preserveAspect = true;
+                    float sz = i == 1 ? 84 : 70;
+                    UI.Size(st2, sz, sz);
+                    if (on)
+                    {
+                        var rt = st2.rectTransform; float delay = 0.35f + i * 0.22f;
+                        rt.localScale = Vector3.zero;
+                        UI.Tween(delay + 0.3f, k => { if (rt != null) { float t = Mathf.Clamp01((k * (delay + 0.3f) - delay) / 0.3f); rt.localScale = Vector3.one * (t <= 0 ? 0 : 1f + 0.25f * Mathf.Sin(t * Mathf.PI)); } });
+                    }
+                }
+                y = -364; partyH = 316;
+            }
+            if (party != null && party.Count > 0) { PartyPanel(layer, party, y, partyH); y -= partyH + 12; }
             if (rewards != null && rewards.Count > 0) { RewardsPanel(layer, rewards, y); y -= 228; }
 
             // a few notes (first clear, account level, unlocks; or the defeat advice)
@@ -137,10 +160,11 @@ namespace Aetherweave
             return layer;
         }
 
-        static void PartyPanel(RectTransform layer, List<Hero> party, float y)
+        static void PartyPanel(RectTransform layer, List<Hero> party, float y, float h)
         {
             var pp = UI.Panel(layer, new Color(0.07f, 0.058f, 0.049f, 0.94f));
-            UI.Place(pp.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(1240, 340));
+            UI.Place(pp.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(1240, h));
+            float k = h / 340f;   // a shorter panel scales its cards down
             SectionTitle(pp.transform, "Party EXP");
             var row = UI.Node("Party", pp.transform);
             UI.Fill(row, 30, 56, 30, 16);
@@ -148,9 +172,9 @@ namespace Aetherweave
             foreach (var pr in party)
             {
                 var cell = UI.Node(pr.c.ShortName, row);
-                UI.Size(cell, 196, 270);
+                UI.Size(cell, 196, 270 * k);
                 var card = UI.Image(cell, new Color32(33, 27, 23, 255), UI.RoundedSmall, "Card");
-                UI.Place(card.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(166, 218));
+                UI.Place(card.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(166 * k, 218 * k));
                 var art = Widgets.PortraitBox(card.transform, pr.c.GetPortrait(pr.costume), pr.c.GetTint(pr.costume));
                 var frame = UI.CardFrame(pr.c.rarity);
                 if (frame != null)

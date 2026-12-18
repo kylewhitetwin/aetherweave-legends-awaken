@@ -163,9 +163,37 @@ namespace Aetherweave
             if (h == null || Game.Save.treats <= 0 || h.bond >= 5) return false;
             Game.Save.treats--;
             used = true;
-            bool up = Game.AddBond(heroId, Cfg.treatBond);
+            bool up = Game.AddBond(heroId, GiftBond(heroId, true));
             Game.Commit();
             return up;
+        }
+
+        /// <summary>Gives a Wild Tonic as a gift (Interact > Gifts). Returns true if bond rose a level.</summary>
+        public static bool UseTonicGift(string heroId, out bool used)
+        {
+            used = false;
+            var h = Game.Owned(heroId);
+            if (h == null || Game.Save.tonics <= 0 || h.bond >= 5) return false;
+            Game.Save.tonics--;
+            used = true;
+            bool up = Game.AddBond(heroId, GiftBond(heroId, false));
+            Game.Commit();
+            return up;
+        }
+
+        /// <summary>Each hero's favourite gift: the Honey Treat or the Wild Tonic, fixed per hero.</summary>
+        public static bool FavouriteIsTreat(string heroId)
+        {
+            int sum = 0;
+            if (heroId != null) foreach (char ch in heroId) sum += ch;
+            return sum % 2 == 0;
+        }
+
+        /// <summary>Bond points a gift gives this hero (doubled for their favourite).</summary>
+        public static int GiftBond(string heroId, bool treat)
+        {
+            int b = treat ? Cfg.treatBond : Cfg.tonicGiftBond;
+            return FavouriteIsTreat(heroId) == treat ? b * Mathf.Max(1, Cfg.favouriteGiftMultiplier) : b;
         }
 
         /// <summary>The 5-star heroes a selector can choose from: the standard banner's pool.</summary>

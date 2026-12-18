@@ -74,3 +74,9 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomor
 6. **Daily/weekly quests;** buff 4★ Guardians or rework Lucien; art for Morrow and the elite monsters.
 7. **Economy** when the owner wants to revisit it.
 8. **Campaign screen in the Sun Temple style** (mockup 16) when the owner OKs it.
+
+## Owner-approved features (18 Dec 2026)
+- **3-star stage ratings** (campaign): 1★ win, 2★ no hero knocked out, 3★ win within `BattleConfig.starTurnsPerWave` x waves turns. Best rating in `SaveData.stageStars`; first 3★ pays `threeStarGems`. Shown on the results screen.
+- **Daily Missions** (`Core/DailyMissions.cs`, Events hub panel, red gem on the Events tab): log in, win `missionWins` battles, spend `missionStamina` stamina; `missionGems` each; resets at midnight. Progress is measured from the day's starting `battlesWon` / `staminaSpent`.
+- **Bond Gifts** (Interact > Gifts): Honey Treat (`ShopConfig.treatBond`) or Wild Tonic (`tonicGiftBond`); each hero's favourite (fixed per hero id) gives `favouriteGiftMultiplier`x.
+

@@ -117,8 +117,6 @@ namespace Aetherweave
             var title = UI.Text(panel.transform, c.title, 26, UI.GoldLight, TextAnchor.MiddleLeft, true, FontStyle.Italic);
             UI.Size(title, -1, 36);
 
-            var bl = UI.Text(panel.transform, "Bond", 24, UI.Mute, TextAnchor.MiddleLeft, false, FontStyle.Bold);
-            UI.Size(bl, -1, 30);
             heartsRow = Widgets.Row(panel.transform, 40, 10);
             var barHolder = UI.Node("BondBar", panel.transform);
             UI.Size(barHolder, -1, 14);
@@ -131,16 +129,9 @@ namespace Aetherweave
             UI.Size(poolHolder, -1, 56);
             UI.VLayout(poolHolder, 0);
             var hint = UI.Text(panel.transform, "Tap " + c.ShortName + " for a heart (+" + Game.DB.interactBondPerTap + " bond), up to " + Game.DB.interactTapsPerDay + " a day. All heroes share " + Game.DB.interactDailyTotal + " hearts a day.", 20, UI.Mute);
-            UI.Size(hint, -1, 56);
+            UI.Size(hint, -1, 46);
 
-            int treats = Game.Save.treats;
-            var tb = UI.Button(panel.transform, treats > 0 ? "Give Honey Treat  (" + treats + " left)" : "Buy Honey Treats in the Shop", () =>
-            {
-                if (Game.Save.treats <= 0) { GameRoot.I.Navigate(ScreenId.Shop); return; }
-                GiveTreat();
-            }, treats > 0 ? BtnStyle.Gold : BtnStyle.Dark, 24);
-            UI.Size(tb, -1, 64);
-            tb.interactable = h.bond < 5;
+            GiftsPanel(panel.transform, h);
             int unread = Game.Unread(c);
             var sb = UI.Button(panel.transform, unread > 0 ? "Read stories  (" + unread + " new)" : "Stories", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }, BtnStyle.Dark, 24);
             UI.Size(sb, -1, 60);
@@ -206,18 +197,79 @@ namespace Aetherweave
             }
         }
 
-        void GiveTreat()
+        // ---------- gifts ----------
+
+        static bool giftTreat = true;   // the picked gift (Honey Treat or Wild Tonic), kept between heroes
+
+        /// <summary>The Gifts panel: a tile for each gift (count, bond it gives, the hero's favourite marked), then Give Gift.</summary>
+        void GiftsPanel(Transform parent, HeroSave h)
         {
+            var gt = UI.Text(parent, "Gifts", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Size(gt, -1, 36);
+            var row = Widgets.Row(parent, 130, 14);
+            bool favTreat = Shop.FavouriteIsTreat(c.id);
+            GiftTile(row, true, Game.Save.treats, favTreat);
+            GiftTile(row, false, Game.Save.tonics, !favTreat);
+            int have = giftTreat ? Game.Save.treats : Game.Save.tonics;
+            string what = giftTreat ? "Honey Treat" : "Wild Tonic";
+            var give = UI.Button(parent, have > 0 ? "Give Gift" : "Get " + what + "s in the Shop", () =>
+            {
+                if ((giftTreat ? Game.Save.treats : Game.Save.tonics) <= 0) { GameRoot.I.Navigate(ScreenId.Shop); return; }
+                GiveGift();
+            }, have > 0 ? BtnStyle.Teal : BtnStyle.Dark, 26);
+            UI.Size(give, -1, 62);
+            give.interactable = h.bond < 5;
+        }
+
+        void GiftTile(Transform row, bool treat, int count, bool favourite)
+        {
+            bool picked = giftTreat == treat;
+            var tile = UI.Image(row, picked ? new Color32(30, 60, 56, 255) : new Color32(26, 21, 18, 255), UI.RoundedSmall, treat ? "Treat" : "Tonic");
+            UI.Size(tile, 190, 130);
+            UI.Trim(tile, picked ? (Color)new Color32(46, 211, 198, 255) : UI.SandstoneDark);   // the picked gift glows aether
+            var icon = treat ? AccountScreen.IconFor(ShopItemKind.BondTreat) : AccountScreen.IconFor(ShopItemKind.XpTonic);
+            var ic = UI.Image(tile.transform, Color.white, icon != null ? icon : UI.Diamond, "Icon"); ic.preserveAspect = true;
+            UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(64, 64));
+            var t = UI.Text(tile.transform, (treat ? "Honey Treat" : "Wild Tonic") + "\n<size=18><color=#cbb99e>×" + count + "  ·  +" + Shop.GiftBond(c.id, treat) + " bond</color></size>", 20, UI.Ink, TextAnchor.LowerCenter, false, FontStyle.Bold);
+            UI.Fill(t.rectTransform, 6, 74, 6, 8);
+            if (favourite)
+            {
+                var fav = UI.HeartImage(tile.transform, true); fav.name = "Favourite";
+                UI.Place(fav.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(22, -22), new Vector2(30, 30));
+                var ft = UI.Tag(tile.transform, "Favourite", UI.Pink);
+                var frt = (RectTransform)ft.transform.parent;
+                frt.anchorMin = frt.anchorMax = new Vector2(0.5f, 0); frt.anchoredPosition = new Vector2(0, -4);
+                frt.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            }
+            UI.Click(tile, () => { giftTreat = treat; Rebuild(); });
+        }
+
+        void GiveGift()
+        {
+            if (giftTreat) { GiveTreat(); return; }
             bool used;
-            bool up = Shop.UseTreat(c.id, out used);
+            bool up = Shop.UseTonicGift(c.id, out used);
             if (!used) return;
+            GiftThanks(Shop.GiftBond(c.id, false), up);
+        }
+
+        void GiftThanks(int bond, bool up)
+        {
             Rebuild();
             AudioManager.I.Sfx("heart");
             hop = 1f;
             for (int i = 0; i < 10; i++) SpawnHeart(i, 1.6f);
             Say(c.tapLines.Count > 0 ? c.tapLines[UnityEngine.Random.Range(0, c.tapLines.Count)] : "For me? Thank you!");
-            heartNote.text = "+" + Game.DB.shop.treatBond + " bond";
+            heartNote.text = "+" + bond + " bond";
             if (up) GameRoot.I.Toast(c.displayName + ": bond rose to " + Game.Owned(c.id).bond + "!");
+        }
+
+        void GiveTreat()
+        {
+            bool used;
+            bool up = Shop.UseTreat(c.id, out used);
+            if (!used) return;
+            GiftThanks(Shop.GiftBond(c.id, true), up);
         }
 
         void SpawnHeart(int i, float size)
