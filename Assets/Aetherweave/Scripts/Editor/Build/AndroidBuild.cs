@@ -75,6 +75,11 @@ namespace Aetherweave.EditorTools
                     "with OpenJDK and Android SDK & NDK Tools ticked. Then restart Unity and try again.", "OK");
                 return;
             }
+            if (EditorApplication.isPlaying)
+            {
+                EditorUtility.DisplayDialog("Aetherweave", "Stop Play Mode first, then choose Build APK again.", "OK");
+                return;
+            }
             if (!File.Exists(ScenePath))
             {
                 EditorUtility.DisplayDialog("Aetherweave", "Main scene not found at " + ScenePath + ".\nRun Aetherweave > Setup > Generate Default Content first.", "OK");

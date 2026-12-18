@@ -55,7 +55,7 @@ namespace Aetherweave
             UI.Place(close.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-30, -26), new Vector2(160, 72));
 
             // a caption for voice lines
-            var cap = UI.Image(chrome, new Color32(255, 248, 234, 235), UI.Rounded, "Caption");
+            var cap = UI.Image(chrome, new Color32(255, 248, 234, 235), UI.ParchmentTablet, "Caption");
             UI.Place(cap.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 150), new Vector2(900, 90));
             var capText = UI.Text(cap.transform, "", 26, new Color32(42, 26, 16, 255), TextAnchor.MiddleCenter, true, FontStyle.Italic);
             UI.Fill(capText.rectTransform, 20, 6, 20, 6);

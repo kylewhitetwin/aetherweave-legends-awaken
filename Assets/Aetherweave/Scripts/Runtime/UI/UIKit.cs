@@ -70,6 +70,8 @@ namespace Aetherweave
         public static Sprite Rounded, RoundedSmall, Pill, Circle, Soft, Ring, Star, Heart, Diamond, White, Shield, Hexagon, HexRing, Triangle;
         /// <summary>Stepped outline rings matching Rounded, RoundedSmall and Pill: the carved gold trim laid over a tablet.</summary>
         public static Sprite TrimRounded, TrimSmall, TrimPill;
+        /// <summary>The plain stepped tablet with no stone texture: parchment speech bubbles and captions.</summary>
+        public static Sprite ParchmentTablet;
         public const string TrimName = "AW_Trim";
         /// <summary>Texture slots (Resources/UI/Relic, see Tools/art/ART_SLOTS.md): jade corner inlays laid on the trim,
         /// the gold meander strip, a plain stone tile and the carved temple wall. Null when a file is missing.</summary>
@@ -106,6 +108,7 @@ namespace Aetherweave
             TrimRounded = SteppedRect(64, Step, 3);
             TrimSmall = SteppedRect(48, StepSmall, 2);
             TrimPill = SteppedRect(32, StepChip, 2);
+            ParchmentTablet = Rounded;
             // carved stone and gold textures, where the art files are present (each falls back to the drawn shape)
             Rounded = Slot("face_large", Rounded, true);
             RoundedSmall = Slot("face_small", RoundedSmall);
@@ -254,7 +257,7 @@ namespace Aetherweave
             var img = rt.gameObject.AddComponent<Image>();
             img.sprite = s;
             img.color = c;
-            if (s != null && tiledSprites.Contains(s)) img.type = UnityEngine.UI.Image.Type.Tiled;
+            if (s != null && tiledSprites.Contains(s)) { img.type = UnityEngine.UI.Image.Type.Tiled; img.gameObject.AddComponent<StoneFill>(); }
             else if (s != null && s.border != Vector4.zero) img.type = UnityEngine.UI.Image.Type.Sliced;
             img.raycastTarget = false;
             return img;
@@ -272,7 +275,7 @@ namespace Aetherweave
         public static Sprite TrimFor(Sprite s)
         {
             if (s == null) return null;
-            if (s == Rounded) return TrimRounded;
+            if (s == Rounded || s == ParchmentTablet) return TrimRounded;
             if (s == RoundedSmall) return TrimSmall;
             if (s == Pill) return TrimPill;
             return null;
@@ -732,4 +735,26 @@ namespace Aetherweave
         public static float EaseOut(float t) { return 1f - (1f - t) * (1f - t); }
         public static float EaseOutBack(float t) { float c = 1.7f; t -= 1; return 1 + (c + 1) * t * t * t + c * t * t; }
     }
+
+    /// <summary>Tiled stone repeats on large tablets; on pieces smaller than the texture's corners it switches to
+    /// sliced, which scales the corners down cleanly.</summary>
+    [DisallowMultipleComponent]
+    public class StoneFill : UnityEngine.EventSystems.UIBehaviour
+    {
+        Image img;
+        protected override void OnEnable() { base.OnEnable(); Apply(); }
+        protected override void OnRectTransformDimensionsChange() { Apply(); }
+
+        void Apply()
+        {
+            if (img == null) img = GetComponent<Image>();
+            if (img == null || img.sprite == null) return;
+            var b = img.sprite.border; float ppu = Mathf.Max(0.01f, img.pixelsPerUnit);   // corners in UI units
+            var r = ((RectTransform)transform).rect;
+            bool roomy = r.width >= (b.x + b.z) / ppu + 4 && r.height >= (b.y + b.w) / ppu + 4;
+            var want = roomy ? UnityEngine.UI.Image.Type.Tiled : UnityEngine.UI.Image.Type.Sliced;
+            if (img.type != want) img.type = want;
+        }
+    }
 }
+

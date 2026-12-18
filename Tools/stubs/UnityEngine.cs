@@ -83,7 +83,7 @@ public static class GUIUtility{ public static void ExitGUI(){}  public static st
 }
 namespace UnityEngine.Events{ public class UnityEvent{ public void AddListener(Action a){} public void RemoveAllListeners(){} public void Invoke(){} } public class UnityEvent<T>{ public void AddListener(Action<T> a){} public void RemoveAllListeners(){} } public delegate void UnityAction(); }
 namespace UnityEngine.EventSystems{
-public class UIBehaviour:MonoBehaviour{ public virtual bool IsActive(){return true;} protected virtual void Awake(){} protected virtual void OnEnable(){} protected virtual void Start(){} protected virtual void OnDisable(){} }
+public class UIBehaviour:MonoBehaviour{ public virtual bool IsActive(){return true;} protected virtual void Awake(){} protected virtual void OnEnable(){} protected virtual void Start(){} protected virtual void OnDisable(){} protected virtual void OnRectTransformDimensionsChange(){} }
 public class EventSystem:UIBehaviour{ public static EventSystem current; }
 public class BaseInputModule:UIBehaviour{}
 public class StandaloneInputModule:BaseInputModule{}
@@ -104,7 +104,7 @@ public class InputField:Selectable{ public string text; public Text textComponen
 public class Graphic:UIBehaviour{ public Color color; public bool raycastTarget; public RectTransform rectTransform; public Material material; public virtual void SetVerticesDirty(){} public virtual void SetAllDirty(){} public Canvas canvas; }
 public class Material:Object{}
 public class MaskableGraphic:Graphic{ public bool maskable; }
-public class Image:MaskableGraphic{ public enum Type{Simple,Sliced,Tiled,Filled} public enum FillMethod{Horizontal,Vertical,Radial90,Radial180,Radial360} public enum Origin360{Bottom,Right,Top,Left} public enum OriginHorizontal{Left,Right} public Sprite sprite; public Type type; public FillMethod fillMethod; public int fillOrigin; public float fillAmount; public bool fillClockwise; public bool preserveAspect; public float pixelsPerUnitMultiplier; public void SetNativeSize(){} }
+public class Image:MaskableGraphic{public float pixelsPerUnit{get{return 1f;}}  public enum Type{Simple,Sliced,Tiled,Filled} public enum FillMethod{Horizontal,Vertical,Radial90,Radial180,Radial360} public enum Origin360{Bottom,Right,Top,Left} public enum OriginHorizontal{Left,Right} public Sprite sprite; public Type type; public FillMethod fillMethod; public int fillOrigin; public float fillAmount; public bool fillClockwise; public bool preserveAspect; public float pixelsPerUnitMultiplier; public void SetNativeSize(){} }
 public class RawImage:MaskableGraphic{ public Texture texture; public Rect uvRect; }
 public class Text:MaskableGraphic{ public string text; public Font font; public int fontSize; public FontStyle fontStyle; public TextAnchor alignment; public bool supportRichText,resizeTextForBestFit,alignByGeometry; public int resizeTextMinSize,resizeTextMaxSize; public HorizontalWrapMode horizontalOverflow; public VerticalWrapMode verticalOverflow; public float lineSpacing; public float preferredHeight,preferredWidth; }
 public class Selectable:UIBehaviour{ public bool IsInteractable(){return true;} public bool interactable; public Graphic targetGraphic; public ColorBlock colors; public Transition transition; public enum Transition{None,ColorTint,SpriteSwap,Animation} public Navigation navigation; }
