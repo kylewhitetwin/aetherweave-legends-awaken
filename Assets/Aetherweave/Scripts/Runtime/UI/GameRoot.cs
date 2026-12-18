@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title }
+    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D }
 
     /// <summary>Base for every screen. Screens build their UI from code into <see cref="root"/>.</summary>
     public abstract class GameScreen
@@ -166,6 +166,7 @@ namespace Aetherweave
             // the carved temple wall behind every screen (plain obsidian if the texture is missing)
             var bg = UI.Image(canvasRect, UI.WallTile != null ? new Color(0.85f, 0.85f, 0.85f, 1f) : UI.Bg, UI.WallTile, "Background");
             UI.Fill(bg.rectTransform);
+            backdrop = bg;
             canvasRoot = UI.Fill(UI.Node("SafeArea", canvasRect));
             var fit = go.AddComponent<ScreenFit>();
             fit.scaler = scaler;
@@ -395,9 +396,10 @@ namespace Aetherweave
                 case ScreenId.Shop: current = new ShopScreen(); break;
                 case ScreenId.Dungeon: current = new DungeonScreen(); break;
                 case ScreenId.Title: current = new TitleScreen(); break;
+                case ScreenId.Battle3D: current = new Battle3DScreen(); break;
             }
             // keep the phone awake through battles (Auto can run a long time without a touch)
-            Screen.sleepTimeout = id == ScreenId.Battle ? SleepTimeout.NeverSleep : SleepTimeout.SystemSetting;
+            Screen.sleepTimeout = id == ScreenId.Battle || id == ScreenId.Battle3D ? SleepTimeout.NeverSleep : SleepTimeout.SystemSetting;
             topBar.gameObject.SetActive(current.ShowTopBar);
             UI.Fill(screenLayer, 0, current.ShowTopBar ? BarH : 0, 0, 0);
             current.root = UI.Fill(UI.Node(id.ToString(), screenLayer));
@@ -413,6 +415,10 @@ namespace Aetherweave
         }
 
         public GameScreen Current { get { return current; } }
+
+        Image backdrop;
+        /// <summary>Hides the stone wall behind every screen, so a 3D scene (the battle prototype) shows through.</summary>
+        public void SetBackdrop(bool on) { if (backdrop != null) backdrop.gameObject.SetActive(on); }
 
         // ---------- overlays, modals, toasts ----------
 

@@ -1,0 +1,21 @@
+// Compile-only stubs for the 3D API used by the Battle Simulation Prototype. Signatures follow Unity 6.
+using System;
+using System.Collections.Generic;
+namespace UnityEngine.Rendering { public enum IndexFormat { UInt16, UInt32 } }
+namespace UnityEngine {
+public class Material:Object{ public Material(Shader s){} public Material(Material m){} public Color color; public Texture mainTexture; public int renderQueue; }
+public class Shader:Object{ public static Shader Find(string n){return null;} }
+public class Mesh:Object{ public Rendering.IndexFormat indexFormat; public void SetVertices(List<Vector3> v){} public void SetNormals(List<Vector3> v){} public void SetUVs(int c,List<Vector2> v){} public void SetColors(List<Color> v){} public void SetTriangles(List<int> t,int s){} public void RecalculateBounds(){} }
+public class MeshFilter:Component{ public Mesh sharedMesh, mesh; }
+public class Renderer:Component{ public Material material, sharedMaterial; public bool enabled; }
+public class MeshRenderer:Renderer{}
+public enum LightType{Spot,Directional,Point}
+public class Light:Behaviour{ public LightType type; public Color color; public float intensity; }
+public enum FogMode{Linear=1,Exponential,ExponentialSquared}
+public static class RenderSettings{ public static Color ambientLight, fogColor; public static bool fog; public static FogMode fogMode; public static float fogStartDistance, fogEndDistance; }
+public struct Ray{ public Vector3 origin, direction; }
+public struct RaycastHit{ public Collider collider; public Vector3 point; }
+public class Collider:Component{}
+public class BoxCollider:Collider{ public Vector3 center, size; }
+public static class Physics{ public static bool Raycast(Ray r,out RaycastHit h,float d){h=new RaycastHit();return false;} }
+}
