@@ -16,15 +16,15 @@ namespace Aetherweave
             int left = Game.PetsLeftAll();
             Widgets.HeroTabs(content, 2);
             Widgets.HeartPool(content);
-            var note = UI.Text(content, "Visit a hero at the lodge and tap him for hearts (bond). You have " + Game.DB.interactDailyTotal + " hearts a day to share, and each hero can take up to " + Game.DB.interactTapsPerDay + ". " +
-                (left > 0 ? "" : "Every heart is given for today. Come back tomorrow!"), 22, UI.Ink);
+            // the heart pool above already shows today's hearts
+            var note = UI.Text(content, left > 0 ? "Pick a hero to visit. Tap them for hearts (bond), or give them a gift." : "Every heart is given for today. Gifts still work. Come back tomorrow for more hearts!", 22, UI.Ink);
             UI.Size(note, -1, 40);
             var owned = Game.OwnedCharacters();
             owned.Sort((a, b) =>
             {
                 int pa = Game.PetsLeft(a.id), pb = Game.PetsLeft(b.id);
                 if ((pa > 0) != (pb > 0)) return pa > 0 ? -1 : 1;
-                return 0;
+                return string.Compare(a.displayName, b.displayName, StringComparison.Ordinal);   // List.Sort isn't stable
             });
             var grid = Widgets.GridOf(content, new Vector2(200, 268), owned.Count, 1800);
             foreach (var c in owned)
@@ -128,23 +128,13 @@ namespace Aetherweave
             poolHolder = UI.Node("Pool", panel.transform);
             UI.Size(poolHolder, -1, 56);
             UI.VLayout(poolHolder, 0);
-            var hint = UI.Text(panel.transform, "Tap " + c.ShortName + " for a heart (+" + Game.DB.interactBondPerTap + " bond), up to " + Game.DB.interactTapsPerDay + " a day. All heroes share " + Game.DB.interactDailyTotal + " hearts a day.", 20, UI.Mute);
-            UI.Size(hint, -1, 46);
+            var hint = UI.Text(panel.transform, "Tap " + c.ShortName + " for a heart: +" + Game.DB.interactBondPerTap + " bond, up to " + Game.DB.interactTapsPerDay + " a day.", 20, UI.Mute);
+            UI.Size(hint, -1, 30);
 
             GiftsPanel(panel.transform, h);
             int unread = Game.Unread(c);
             var sb = UI.Button(panel.transform, unread > 0 ? "Read stories  (" + unread + " new)" : "Stories", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }, BtnStyle.Dark, 24);
             UI.Size(sb, -1, 60);
-            if (Game.Companion() != c)
-            {
-                var cb = UI.Button(panel.transform, "Set as home companion", () => { Game.Save.companion = c.id; Game.Commit(); GameRoot.I.Toast(c.displayName + " will greet you at home"); Rebuild(); }, BtnStyle.Dark, 22);
-                UI.Size(cb, -1, 56);
-            }
-            else
-            {
-                var t = UI.Text(panel.transform, "Your home companion", 22, UI.Gold, TextAnchor.MiddleCenter, false, FontStyle.Bold);
-                UI.Size(t, -1, 56);
-            }
         }
 
         void RefreshHearts()
@@ -163,8 +153,8 @@ namespace Aetherweave
         void Step(int dir)
         {
             var owned = Game.OwnedCharacters();
-            int i = owned.IndexOf(c);
             if (owned.Count == 0) return;
+            int i = Mathf.Max(0, owned.IndexOf(c));
             var next = owned[(i + dir + owned.Count) % owned.Count];
             GameRoot.I.Navigate(ScreenId.InteractRoom, next);
         }
@@ -172,7 +162,7 @@ namespace Aetherweave
         void Tap()
         {
             var lines = c.tapLines;
-            if (lines.Count > 0)
+            if (lines != null && lines.Count > 0)
             {
                 int k;
                 do { k = UnityEngine.Random.Range(0, lines.Count); } while (lines.Count > 1 && k == lastTap);
@@ -193,45 +183,53 @@ namespace Aetherweave
             {
                 AudioManager.I.Sfx("click");
                 SpawnHeart(0, 0.8f);
-                heartNote.text = Game.HeartsLeftToday() <= 0 ? "All " + Game.DB.interactDailyTotal + " of today's hearts are given. Come back tomorrow!" : c.ShortName + " has given all " + Game.DB.interactTapsPerDay + " of his hearts today. Visit someone else!";
+                heartNote.text = Game.HeartsLeftToday() <= 0 ? "All " + Game.DB.interactDailyTotal + " of today's hearts are given. Come back tomorrow!" : c.ShortName + " has had all " + Game.DB.interactTapsPerDay + " hearts today. Visit someone else!";
             }
         }
 
         // ---------- gifts ----------
 
-        static bool giftTreat = true;   // the picked gift (Honey Treat or Wild Tonic), kept between heroes
+        enum Gift { Treat, Tonic, Gold }
+        static Gift pick = Gift.Treat;   // the picked gift, kept between heroes
 
-        /// <summary>The Gifts panel: a tile for each gift (count, bond it gives, the hero's favourite marked), then Give Gift.</summary>
+        static int Have(Gift g) { return g == Gift.Treat ? Game.Save.treats : g == Gift.Tonic ? Game.Save.tonics : Game.Save.gold; }
+        static bool CanGive(Gift g) { return g == Gift.Gold ? Game.Save.gold >= Game.DB.giftCost : Have(g) > 0; }
+        int Bond(Gift g) { return g == Gift.Gold ? Game.DB.giftBond : Shop.GiftBond(c.id, g == Gift.Treat); }
+
+        /// <summary>The Gifts panel: Honey Treat, Wild Tonic and a gold gift (count or cost, bond it gives, the favourite marked), then Give Gift.</summary>
         void GiftsPanel(Transform parent, HeroSave h)
         {
             var gt = UI.Text(parent, "Gifts", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(gt, -1, 36);
             var row = Widgets.Row(parent, 130, 14);
             bool favTreat = Shop.FavouriteIsTreat(c.id);
-            GiftTile(row, true, Game.Save.treats, favTreat);
-            GiftTile(row, false, Game.Save.tonics, !favTreat);
-            int have = giftTreat ? Game.Save.treats : Game.Save.tonics;
-            string what = giftTreat ? "Honey Treat" : "Wild Tonic";
-            var give = UI.Button(parent, have > 0 ? "Give Gift" : "Get " + what + "s in the Shop", () =>
+            GiftTile(row, Gift.Treat, favTreat);
+            GiftTile(row, Gift.Tonic, !favTreat);
+            GiftTile(row, Gift.Gold, false);
+            bool maxed = h.bond >= 5, can = CanGive(pick);
+            string label = maxed ? "Max bond" : can ? "Give Gift" : pick == Gift.Gold ? "Not enough gold" : "Get " + (pick == Gift.Treat ? "Honey Treats" : "Wild Tonics") + " in the Shop";
+            var give = UI.Button(parent, label, () =>
             {
-                if ((giftTreat ? Game.Save.treats : Game.Save.tonics) <= 0) { GameRoot.I.Navigate(ScreenId.Shop); return; }
+                if (!CanGive(pick)) { if (pick != Gift.Gold) GameRoot.I.Navigate(ScreenId.Shop); return; }
                 GiveGift();
-            }, have > 0 ? BtnStyle.Teal : BtnStyle.Dark, 26);
+            }, can && !maxed ? BtnStyle.Teal : BtnStyle.Dark, 26);
             UI.Size(give, -1, 62);
-            give.interactable = h.bond < 5;
+            give.interactable = !maxed && (can || pick != Gift.Gold);
         }
 
-        void GiftTile(Transform row, bool treat, int count, bool favourite)
+        void GiftTile(Transform row, Gift g, bool favourite)
         {
-            bool picked = giftTreat == treat;
-            var tile = UI.Image(row, picked ? new Color32(30, 60, 56, 255) : new Color32(26, 21, 18, 255), UI.RoundedSmall, treat ? "Treat" : "Tonic");
-            UI.Size(tile, 190, 130);
+            bool picked = pick == g;
+            var tile = UI.Image(row, picked ? new Color32(30, 60, 56, 255) : new Color32(26, 21, 18, 255), UI.RoundedSmall, g.ToString());
+            UI.Size(tile, 170, 130);
             UI.Trim(tile, picked ? (Color)new Color32(46, 211, 198, 255) : UI.SandstoneDark);   // the picked gift glows aether
-            var icon = treat ? AccountScreen.IconFor(ShopItemKind.BondTreat) : AccountScreen.IconFor(ShopItemKind.XpTonic);
+            var icon = g == Gift.Treat ? AccountScreen.IconFor(ShopItemKind.BondTreat) : g == Gift.Tonic ? AccountScreen.IconFor(ShopItemKind.XpTonic) : UI.GoldIcon;
             var ic = UI.Image(tile.transform, Color.white, icon != null ? icon : UI.Diamond, "Icon"); ic.preserveAspect = true;
             UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(64, 64));
-            var t = UI.Text(tile.transform, (treat ? "Honey Treat" : "Wild Tonic") + "\n<size=18><color=#cbb99e>×" + count + "  ·  +" + Shop.GiftBond(c.id, treat) + " bond</color></size>", 20, UI.Ink, TextAnchor.LowerCenter, false, FontStyle.Bold);
-            UI.Fill(t.rectTransform, 6, 74, 6, 8);
+            string name = g == Gift.Treat ? "Honey Treat" : g == Gift.Tonic ? "Wild Tonic" : "Gold gift";
+            string amount = g == Gift.Gold ? Game.DB.giftCost.ToString("N0") + " gold" : "×" + Have(g);
+            var t = UI.Text(tile.transform, name + "\n<size=18><color=#cbb99e>" + amount + "  ·  +" + Bond(g) + "</color></size>", 20, UI.Ink, TextAnchor.LowerCenter, false, FontStyle.Bold);
+            UI.Fill(t.rectTransform, 4, 74, 4, 8);
             if (favourite)
             {
                 var fav = UI.HeartImage(tile.transform, true); fav.name = "Favourite";
@@ -241,16 +239,24 @@ namespace Aetherweave
                 frt.anchorMin = frt.anchorMax = new Vector2(0.5f, 0); frt.anchoredPosition = new Vector2(0, -4);
                 frt.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             }
-            UI.Click(tile, () => { giftTreat = treat; Rebuild(); });
+            UI.Click(tile, () => { pick = g; Rebuild(); });
         }
 
         void GiveGift()
         {
-            if (giftTreat) { GiveTreat(); return; }
-            bool used;
-            bool up = Shop.UseTonicGift(c.id, out used);
+            bool used, up;
+            if (pick == Gift.Treat) up = Shop.UseTreat(c.id, out used);
+            else if (pick == Gift.Tonic) up = Shop.UseTonicGift(c.id, out used);
+            else
+            {
+                var h = Game.Owned(c.id);
+                used = h != null && h.bond < 5 && Game.Save.gold >= Game.DB.giftCost;
+                up = false;
+                if (used) { Game.Save.gold -= Game.DB.giftCost; up = Game.AddBond(c.id, Game.DB.giftBond); Game.Commit(); }
+            }
             if (!used) return;
-            GiftThanks(Shop.GiftBond(c.id, false), up);
+            GiftThanks(Bond(pick), up);
+            GameRoot.I.RefreshTopBar();
         }
 
         void GiftThanks(int bond, bool up)
@@ -259,17 +265,9 @@ namespace Aetherweave
             AudioManager.I.Sfx("heart");
             hop = 1f;
             for (int i = 0; i < 10; i++) SpawnHeart(i, 1.6f);
-            Say(c.tapLines.Count > 0 ? c.tapLines[UnityEngine.Random.Range(0, c.tapLines.Count)] : "For me? Thank you!");
+            Say(c.tapLines != null && c.tapLines.Count > 0 ? c.tapLines[UnityEngine.Random.Range(0, c.tapLines.Count)] : "For me? Thank you!");
             heartNote.text = "+" + bond + " bond";
-            if (up) GameRoot.I.Toast(c.displayName + ": bond rose to " + Game.Owned(c.id).bond + "!");
-        }
-
-        void GiveTreat()
-        {
-            bool used;
-            bool up = Shop.UseTreat(c.id, out used);
-            if (!used) return;
-            GiftThanks(Shop.GiftBond(c.id, true), up);
+            if (up) GameRoot.I.Toast(c.displayName + ": bond rose to " + Game.Owned(c.id).bond + "! New stories may be open.");
         }
 
         void SpawnHeart(int i, float size)

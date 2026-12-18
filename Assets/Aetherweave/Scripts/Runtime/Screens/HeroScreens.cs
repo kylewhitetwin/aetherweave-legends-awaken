@@ -578,36 +578,6 @@ namespace Aetherweave
                     UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(200, 60));
                 }
             }
-            if (h != null && bond < 5)
-            {
-                var gr = Widgets.Row(p, 64, 16);
-                var gift = UI.Button(gr, "Give gift · " + Game.DB.giftCost + " gold", () =>
-                {
-                    Game.Save.gold -= Game.DB.giftCost;
-                    bool up = Game.AddBond(c.id, Game.DB.giftBond);
-                    AudioManager.I.Sfx("heart");
-                    if (up) GameRoot.I.Toast("Bond rose to " + Game.Owned(c.id).bond + ". New stories may be open.");
-                    Game.Commit();
-                    Rebuild();
-                }, BtnStyle.Gold, 24);
-                UI.Size(gift, 320, 60);
-                gift.interactable = Game.Save.gold >= Game.DB.giftCost;
-                var gn = UI.Text(gr, "+" + Game.DB.giftBond + " bond", 22, UI.Mute); UI.Size(gn, 140, 60);
-                if (Game.DB.shop != null)
-                {
-                    var treat = UI.Button(gr, "Honey Treat  (" + Game.Save.treats + ")", () =>
-                    {
-                        bool used;
-                        bool up = Shop.UseTreat(c.id, out used);
-                        if (!used) return;
-                        AudioManager.I.Sfx("heart");
-                        GameRoot.I.Toast("+" + Game.DB.shop.treatBond + " bond" + (up ? ". Bond rose to " + Game.Owned(c.id).bond + "!" : ""));
-                        Rebuild();
-                    }, BtnStyle.Dark, 22);
-                    UI.Size(treat, 270, 60);
-                    treat.interactable = Game.Save.treats > 0;
-                }
-            }
             if (h != null)
             {
                 var visit = UI.Button(p, "Visit " + c.ShortName + " at the lodge  (" + Game.PetsLeft(c.id) + " hearts left today)", () => GameRoot.I.Navigate(ScreenId.InteractRoom, c), BtnStyle.Dark, 22);
