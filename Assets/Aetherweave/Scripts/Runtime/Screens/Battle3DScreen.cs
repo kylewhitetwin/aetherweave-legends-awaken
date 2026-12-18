@@ -54,6 +54,86 @@ namespace Aetherweave
             public Image hpFill, shieldFill, energyFill;
             public Text nameText;
             public Image ring;
+            public Transform aura;          // the gold glow behind a hero whose Ultimate is ready
+            public Renderer auraR;
+        }
+
+        // ---------- effects: auras and the Ultimate close-up ----------
+
+        class Fx { public Transform t; public Renderer r; public float age, life; public System.Action<Fx, float> step; }
+        readonly List<Fx> effects = new List<Fx>();
+        View focusOn;                       // the Ultimate close-up: the camera turns to this hero
+        float focusBlend;                   // 0 = the player's own view, 1 = the close-up
+        Vector3 focusPoint; float focusYaw;
+
+        Renderer Glow(string name, Color c, float w, float h, int queue, Transform parent)
+        {
+            var go = Piece(name, Meshes.Quad(w, h, 0.5f), Unlit(UI.Soft != null ? UI.Soft.texture : null, c, queue), parent);
+            return go.GetComponent<MeshRenderer>();
+        }
+
+        /// <summary>The Ultimate's aura: an element-coloured flare behind the card, a ring rolling out across the floor
+        /// and a column of light rising from it.</summary>
+        void CastAura(View v)
+        {
+            if (v == null || world == null) return;
+            var col = ElementInfo.Color(v.unit.element);
+            float sc = v.unit.isBoss ? 1.45f : 1f;
+            // the flare behind the card (faces the camera with the card)
+            var flare = Glow("UltFlare", new Color(col.r, col.g, col.b, 0.9f), 4.2f * sc, 5.2f * sc, 2998, v.card);
+            flare.transform.localPosition = new Vector3(0, 1.2f * sc, 0.3f);
+            effects.Add(new Fx { t = flare.transform, r = flare, life = 1.6f, step = (f, k) =>
+            {
+                float s = 0.6f + 0.7f * Mathf.Sin(Mathf.Min(1f, k * 2.2f) * Mathf.PI * 0.5f);
+                f.t.localScale = new Vector3(s, s, 1);
+                var c = f.r.material.color; c.a = 0.9f * (k < 0.7f ? 1f : 1f - (k - 0.7f) / 0.3f); f.r.material.color = c;
+            } });
+            // the floor ring rolling outward
+            var ring = Piece("UltRing", Meshes.Annulus(0.8f, 1.15f, 48, 1f), Unlit(null, new Color(col.r, col.g, col.b, 0.9f), 2006), world.transform);
+            ring.transform.position = v.pivot.position + new Vector3(0, 0.07f, 0);
+            var rr = ring.GetComponent<MeshRenderer>();
+            effects.Add(new Fx { t = ring.transform, r = rr, life = 1.1f, step = (f, k) =>
+            {
+                float s = 1f + k * 4.5f; f.t.localScale = new Vector3(s, 1, s);
+                var c = f.r.material.color; c.a = 0.9f * (1f - k); f.r.material.color = c;
+            } });
+            // the column of light
+            var pillar = Glow("UltPillar", new Color(Mathf.Lerp(col.r, 1f, 0.5f), Mathf.Lerp(col.g, 1f, 0.5f), Mathf.Lerp(col.b, 1f, 0.5f), 0.8f), 1.6f * sc, 9f, 2997, world.transform);
+            pillar.transform.position = v.pivot.position + new Vector3(0, 4.5f, 0);
+            effects.Add(new Fx { t = pillar.transform, r = pillar, life = 1.3f, step = (f, k) =>
+            {
+                var to = f.t.position - cam.transform.position; to.y = 0;
+                if (to.sqrMagnitude > 0.001f) f.t.rotation = Quaternion.LookRotation(to);
+                f.t.localScale = new Vector3(0.4f + k * 1.2f, Mathf.Min(1f, k * 4f), 1);
+                var c = f.r.material.color; c.a = 0.8f * (k < 0.5f ? 1f : 1f - (k - 0.5f) / 0.5f); f.r.material.color = c;
+            } });
+            // sparks rising around the card
+            for (int i = 0; i < 10; i++)
+            {
+                var sp = Glow("UltSpark", new Color(Mathf.Lerp(col.r, 1f, 0.6f), Mathf.Lerp(col.g, 1f, 0.6f), Mathf.Lerp(col.b, 1f, 0.6f), 1f), 0.35f, 0.35f, 2999, world.transform);
+                float a = i * Mathf.PI * 2f / 10f + Random.value * 0.4f, rad = 0.9f + Random.value * 0.8f;
+                var start = v.pivot.position + new Vector3(Mathf.Cos(a) * rad, 0.2f + Random.value * 0.6f, Mathf.Sin(a) * rad);
+                float rise = 2.5f + Random.value * 2.5f, delay = Random.value * 0.4f;
+                effects.Add(new Fx { t = sp.transform, r = sp, life = 1.4f, step = (f, k) =>
+                {
+                    float kk = Mathf.Clamp01((k * 1.4f - delay) / 1f);
+                    f.t.position = start + new Vector3(0, rise * kk, 0);
+                    f.t.rotation = Quaternion.LookRotation(f.t.position - cam.transform.position);
+                    var c = f.r.material.color; c.a = kk <= 0 ? 0 : 1f - kk; f.r.material.color = c;
+                } });
+            }
+        }
+
+        /// <summary>Turns the camera to face the caster, close in, for the length of the Ultimate.</summary>
+        void FocusOn(View v)
+        {
+            if (v == null) return;
+            focusOn = v;
+            focusPoint = v.pivot.position + new Vector3(0, 1.4f * (v.unit.isBoss ? 1.45f : 1f), 0);
+            // stand in front of the caster (on the opponents' side) looking back at them, turned a little toward the
+            // outside of the line so no neighbour stands in the way
+            float outward = v.pivot.position.x >= 0 ? 1f : -1f;
+            focusYaw = v.unit.isHero ? 180f + 15f * outward : -15f * outward;
         }
         readonly Dictionary<BattleUnit, View> views = new Dictionary<BattleUnit, View>();
         BattleUnit selected;
@@ -306,6 +386,14 @@ namespace Aetherweave
                 v.frame = back.GetComponent<MeshRenderer>();
                 var artGo = Piece("Art", Meshes.Card(w, h, art, 0f, 0f), artMat, card.transform);
                 v.art = artGo.GetComponent<MeshRenderer>();
+            }
+            if (u.isHero)
+            {
+                // the gold aura that glows behind the card while the Ultimate is ready
+                v.auraR = Glow("ReadyAura", new Color(1f, 0.8f, 0.3f, 0.75f), 2.9f, 3.6f, 2996, card.transform);
+                v.aura = v.auraR.transform;
+                v.aura.localPosition = new Vector3(0, h * 0.5f, 0.25f);
+                v.aura.gameObject.SetActive(false);
             }
             // a box to tap (target an enemy)
             var col = card.AddComponent<BoxCollider>();
@@ -621,8 +709,17 @@ namespace Aetherweave
                         bool ult = e.type == BattleEventType.UltimateCast;
                         Banner(string.IsNullOrEmpty(e.text) ? (ult ? "Ultimate" : "Skill") : e.text, ult ? (Color)new Color32(255, 214, 100, 255) : e.type == BattleEventType.BossSpecial ? (Color)new Color32(255, 120, 100, 255) : UI.GoldLight);
                         AudioManager.I.Sfx(ult ? "ult" : "skill");
-                        if (ult) { shake = 0.5f; dist = Mathf.Max(9f, dist - 2.5f); }
-                        yield return Wait(ult ? 0.7f : 0.45f);
+                        if (ult && sv != null)
+                        {
+                            // the close-up: the camera swings round to the caster while their aura flares
+                            FocusOn(sv);
+                            CastAura(sv);
+                            shake = 0.25f;
+                            yield return Wait(1.25f);
+                            focusOn = null;   // back to the player's view as the blow lands
+                            shake = 0.45f;
+                        }
+                        else yield return Wait(ult ? 0.7f : 0.45f);
                         break;
                     case BattleEventType.Damage:
                         if (tv == null) break;
@@ -669,7 +766,7 @@ namespace Aetherweave
                         break;
                 }
             }
-            if (dist < DefaultDist) dist = DefaultDist;
+            focusOn = null;
             yield return Wait(0.15f);
         }
 
@@ -747,10 +844,30 @@ namespace Aetherweave
                 float fl = 1f + Mathf.Sin(time * 13f + f.position.x) * 0.06f + Mathf.Sin(time * 7.3f + f.position.z) * 0.05f;
                 f.localScale = new Vector3(fl, fl * 1.05f, 1f);
             }
+            for (int i = effects.Count - 1; i >= 0; i--)
+            {
+                var f = effects[i];
+                if (f.t == null) { effects.RemoveAt(i); continue; }
+                f.age += dt * Speed;
+                float k = Mathf.Clamp01(f.age / f.life);
+                f.step(f, k);
+                if (k >= 1f) { Object.Destroy(f.t.gameObject); effects.RemoveAt(i); }
+            }
             foreach (var kv in views)
             {
                 var v = kv.Value;
                 if (v.pivot == null) continue;
+                if (v.aura != null)
+                {
+                    bool ready = eng != null && !v.unit.dead && v.unit.energy >= Cfg.ultimateCost;
+                    if (v.aura.gameObject.activeSelf != ready) v.aura.gameObject.SetActive(ready);
+                    if (ready)
+                    {
+                        float pulse = 0.5f + 0.5f * Mathf.Sin(time * 3.2f + v.bobSeed);
+                        v.aura.localScale = new Vector3(1f + 0.08f * pulse, 1f + 0.06f * pulse, 1f);
+                        var ac = v.auraR.material.color; ac.a = 0.45f + 0.35f * pulse; v.auraR.material.color = ac;
+                    }
+                }
                 // the card turns to face the camera around its upright axis
                 var to = v.card.position - cam.transform.position; to.y = 0;
                 if (to.sqrMagnitude > 0.001f) v.card.rotation = Quaternion.LookRotation(to);
@@ -799,9 +916,12 @@ namespace Aetherweave
             dist = Mathf.Clamp(dist, 8f, 22f);
             float s = shake > 0 ? shake : 0;
             if (shake > 0) shake = Mathf.Max(0, shake - Time.unscaledDeltaTime * 1.5f);
-            var rot = Quaternion.Euler(pitch, yaw, 0);
-            var target = focus + new Vector3(Random.Range(-1f, 1f), Random.Range(-1f, 1f), 0) * 0.15f * s;
-            var wanted = target + rot * new Vector3(0, 0, -dist);
+            focusBlend = Mathf.MoveTowards(focusBlend, focusOn != null ? 1f : 0f, Time.unscaledDeltaTime * (focusOn != null ? 2.4f : 1.6f));
+            float e = focusBlend * focusBlend * (3f - 2f * focusBlend);   // smooth in and out
+            float y = Mathf.LerpAngle(yaw, focusYaw, e), pi = Mathf.Lerp(pitch, 10f, e), di = Mathf.Lerp(dist, 6.5f, e);
+            var rot = Quaternion.Euler(pi, y, 0);
+            var target = Vector3.Lerp(focus, focusPoint, e) + new Vector3(Random.Range(-1f, 1f), Random.Range(-1f, 1f), 0) * 0.15f * s;
+            var wanted = target + rot * new Vector3(0, 0, -di);
             // keep the camera inside the wall
             var flat = new Vector3(wanted.x, 0, wanted.z);
             if (flat.magnitude > WallRadius - 1.2f) { flat = flat.normalized * (WallRadius - 1.2f); wanted = new Vector3(flat.x, wanted.y, flat.z); }
