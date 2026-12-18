@@ -292,7 +292,7 @@ namespace Aetherweave
             // tabs that open later in the campaign wear a lock
             Button nb;
             if (navButtons.TryGetValue(ScreenId.Summon, out nb)) Unlocks.Badge(nb, Feature.Summon);
-            if (navButtons.TryGetValue(ScreenId.Events, out nb)) Unlocks.Badge(nb, Feature.Towers);
+            if (navButtons.TryGetValue(ScreenId.Events, out nb)) Unlocks.Badge(nb, Feature.Events);
             if (navButtons.TryGetValue(ScreenId.Shop, out nb)) Unlocks.Badge(nb, Feature.Shop);
             var group = NavGroup(CurrentId);
             foreach (var kv in navButtons)

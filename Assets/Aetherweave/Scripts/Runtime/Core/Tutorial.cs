@@ -27,9 +27,9 @@ namespace Aetherweave
             new Rule { feature = Feature.Shop, stage = "1-6", name = "Shop", icon = "nav_shop", scene = "tut_camp", desc = "Tickets, Tonics, scrolls, Totems and daily deals." },
             new Rule { feature = Feature.Login, stage = "1-6", name = "Daily login", icon = "login", scene = "tut_camp", desc = "Log in each day for gems and Fang Crystals." },
             new Rule { feature = Feature.Interact, stage = "1-6", name = "Interact", icon = "nav_heroes", scene = "tut_camp", desc = "Visit heroes at the lodge (Heroes > Interact) to raise their bond." },
+            new Rule { feature = Feature.Events, stage = "1-6", name = "Dawnfeather Festival", icon = "nav_events", scene = "tut_events", desc = "The festival is open under Events: limited-time stories with missions, a store and a mini-game." },
             new Rule { feature = Feature.Ascend, stage = "2-2", name = "Ascension", icon = "shop_totems", scene = "tut_ascend", desc = "Spend Totems on a hero's Ascend tab to raise his rank." },
             new Rule { feature = Feature.Towers, stage = "2-4", name = "Starlit Ascent", icon = "nav_events", scene = "tut_towers", desc = "A battle tower under Events. Every fifth floor pays well." },
-            new Rule { feature = Feature.Events, stage = "2-6", name = "Events", icon = "nav_events", scene = "tut_events", desc = "Limited-time stories with missions, a store and a mini-game." },
             new Rule { feature = Feature.Prism, stage = "3-3", name = "Prism Spire", icon = "nav_events", scene = "tut_prism", desc = "A tower where each floor allows only one element." },
             new Rule { feature = Feature.Presets, stage = "3-3", name = "Team presets", icon = "team", scene = "tut_prism", desc = "Save up to ten teams on Build Team and switch before any battle." },
             new Rule { feature = Feature.Depths, stage = "3-6", name = "Wyrmroot Depths", icon = "nav_events", scene = "tut_depths", desc = "A daily dungeon under Events, with relics in its depths." },
@@ -75,7 +75,7 @@ namespace Aetherweave
                 case ScreenId.Team: return Feature.BuildTeam;
                 case ScreenId.Interact: case ScreenId.InteractRoom: return Feature.Interact;
                 case ScreenId.Shop: return Feature.Shop;
-                case ScreenId.Events: return Feature.Towers;
+                case ScreenId.Events: return Feature.Events; // the tab opens with the festival (1-6); its tower cards stay locked until 2-4
                 case ScreenId.Event: return Feature.Events;
                 case ScreenId.Dungeon: return Feature.Depths;
                 case ScreenId.Tower: { var t = arg as TowerData; return t != null && t.id == "prism" ? Feature.Prism : Feature.Towers; }
