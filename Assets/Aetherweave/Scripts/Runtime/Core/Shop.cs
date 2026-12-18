@@ -168,20 +168,7 @@ namespace Aetherweave
             return up;
         }
 
-        /// <summary>Gives a Wild Tonic as a gift (Interact > Gifts). Returns true if bond rose a level.</summary>
-        public static bool UseTonicGift(string heroId, out bool used)
-        {
-            used = false;
-            var h = Game.Owned(heroId);
-            if (h == null || Game.Save.tonics <= 0 || h.bond >= 5) return false;
-            Game.Save.tonics--;
-            used = true;
-            bool up = Game.AddBond(heroId, GiftBond(heroId, false));
-            Game.Commit();
-            return up;
-        }
-
-        /// <summary>Each hero's favourite gift: the Honey Treat or the Wild Tonic, fixed per hero.</summary>
+        /// <summary>Each hero's favourite gift: the Honey Treat or the gold gift, fixed per hero. (Wild Tonics are EXP only.)</summary>
         public static bool FavouriteIsTreat(string heroId)
         {
             int sum = 0;
@@ -192,7 +179,7 @@ namespace Aetherweave
         /// <summary>Bond points a gift gives this hero (doubled for their favourite).</summary>
         public static int GiftBond(string heroId, bool treat)
         {
-            int b = treat ? Cfg.treatBond : Cfg.tonicGiftBond;
+            int b = treat ? Cfg.treatBond : Game.DB.giftBond;   // not a treat: the gold gift
             return FavouriteIsTreat(heroId) == treat ? b * Mathf.Max(1, Cfg.favouriteGiftMultiplier) : b;
         }
 
