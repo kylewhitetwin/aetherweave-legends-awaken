@@ -18,6 +18,7 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomor
 - **UI is the Sun Temple Relic style (0.3).** The spec is the owner's handoff kit (CSS tokens, component catalogue, mockups 00-16). Build new UI from `UIKit` and `Relic` (Ornaments.cs) and borrow a colour role; never add raw hex colours. Turquoise is for summoning only; ember for the forge; jade for free/HP; red banner for the one main action; gold for selected. **Campaign (mockup 16) is reference only: ask before implementing it.** Don't add story Auto without asking.
 - **Economy is parked as-is** (generous on purpose for now). Revisit later from `Tools/sim/economy.py`; a stricter option is `dailyGems=300 baseRate5=0.02 softPityStart=60 hardPity=80 chestGems=300`.
 - **Prototype art** has artists' signatures in places; confirm permission before any public release. An image sent with a hero's name replaces `Art/Portraits/<id>.png` at 768×768 (monsters: `Art/Enemies/<id>.png`).
+- **Branches:** work on `ui-phone`; after every change commit, merge into `main` and push (owner's standing OK), and copy changed files to the PC.
 - **Communication:** the owner works mostly from the phone. Ask before large or ambiguous reworks, offer choices for open-ended asks, give honest opinions and numbers, keep replies short.
 - **Saving tokens (owner's request):** keep files out of the chat (don't send files for review unless asked; read only the parts of files you need), batch small changes, and for tiny tweaks the full doc update can wait until the end of a session.
 
@@ -34,7 +35,7 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomor
 ## Mobile and Android
 - **Version and icon:** `AndroidBuild.Version` (0.4) is the floor for `bundleVersion` on every build (Unity kept 0.1 in memory over a file edit). The build fills Android's own icon slots (Legacy, Round, Adaptive) from `Art/AppIcon/app_icon.png` plus the adaptive layers `app_icon_bg.png`, `app_icon_fg.png` and `app_icon_mono.png` (Unity 6.7 offers only adaptive phone icons and requires 3 layers: background, foreground, monochrome for themed icons). Each slot gets the layer count it asks for; the non-square TV banner is skipped. The default icon alone left the Unity icon on the phone.
 - **Build:** `Scripts/Editor/Build/AndroidBuild.cs` (Aetherweave > Android > Apply Android Settings / Build APK / Preview Phone Layout). Package `com.aetherweave.legendsawaken`, landscape, IL2CPP + ARM64, min SDK 26, debug-signed (Play would need a keystore and AAB). Output `Builds/Android/Aetherweave-<version>.apk` (git-ignored).
-- **Layout:** `UI/ScreenFit.cs` fits a 1920×1080 box inside the safe area. `UI.Phone` switches phone wording and text sizes (`UI.ByDevice`, `UI.PhoneSize`). Buttons get a 6-unit invisible touch pad.
+- **Layout:** `UI/ScreenFit.cs` fits a 1920×1080 box inside the safe area. `UI.Phone` is now always true: **PC and phone use the same (phone) layout, and every change must apply to both** (owner's rule, 18 Dec). The Preview Phone Layout menu no longer changes anything. Buttons get a 6-unit invisible touch pad.
 - **Touch** (`UI/TouchFX.cs`): tap ripple, press scale, `DragPad` (needs `raycastTarget = true`), `UI.Hold` long-press, `PressedLook` for the current tab.
 - **Back button:** closes a modal, else `GameRoot.Back()`; Retreat in battle; quit prompt on Home/Title. `GameScreen.LockModals` protects battle results.
 
@@ -78,7 +79,7 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomor
 ## Owner-approved features (18 Dec 2026)
 - **3-star stage ratings** (campaign): 1★ win, 2★ no hero knocked out, 3★ win within `BattleConfig.starTurnsPerWave` x waves turns. Best rating in `SaveData.stageStars`; first 3★ pays `threeStarGems`. Shown on the results screen.
 - **Daily Missions** (`Core/DailyMissions.cs`, Events hub panel, red gem on the Events tab): log in, win `missionWins` battles, spend `missionStamina` stamina; `missionGems` each; resets at midnight. Progress is measured from the day's starting `battlesWon` / `staminaSpent`.
-- **Bond Gifts** (Interact > Gifts): Honey Treat (`ShopConfig.treatBond`) or Wild Tonic (`tonicGiftBond`); each hero's favourite (fixed per hero id) gives `favouriteGiftMultiplier`x.
+- **Bond Gifts** (lodge only, Interact > Gifts): Honey Treat (`ShopConfig.treatBond`, +60) or the gold gift (`GameDatabase.giftCost` 600 / `giftBond` +35). No favourite gifts. Wild Tonics are EXP only.
 
 ## Battle Simulation Prototype (3D, separate from the real battles)
 - Home > bottom-right button > `ScreenId.Battle3D` (`Screens/Battle3DScreen.cs`). Nothing here touches `BattleScreen`.
@@ -93,3 +94,8 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomor
 - Element hit sounds and the Ultimate-ready hum are generated in code (`ProtoSounds`).
 - **Battle maps** (`Resources/Battle3D/battle_maps.json`, read by `ProtoMaps` in `Battle3DMaps.cs` each time the prototype opens): one map per campaign chapter (ShatteredArches, SkyIsles, Duskwood, RootHollow, NightLoom) plus the five extra arenas. Each map sets arena, time of day, music (`battle`, `boss`, `chapter:N`, `stage`, `res:Path`), the normal and boss fight (stage id and optional waves of monster ids), level/power, particles, reflections, sky/fog overrides and the starting camera. The `_help` block at the top explains each field. Menu > Change arena lists the maps; picking one with other monsters starts a new fight. Edit maps in **Aetherweave > Labs > Battle Map Lab** (`Editor/Labs/BattleMapLab.cs`): list with swatches, + New / Duplicate / Delete / reorder, tabs for Map (arena, time, music incl. a Resources clip picker), Fights (stage pickers and monster waves with portraits), Look (particles, reflections, sky/fog colours, light) and Camera, a problems box, Save, and ▶ Play this map / boss fight (`GameRoot.PreviewMapKey`).
 
+## Session of 18 Dec 2026 (late)
+- Hero page: stats corner (level, EXP, HP/ATK/DEF/SPD) on every tab; Ascension line only at the bottom of the Ascend tab; padlock lock icon under the heart (`Resources/UI/Relic/sym_lock.png`, `UI.LockIcon`). Set as home companion lives in the art viewer (`UI/ArtViewer.cs`).
+- Lodge: gifts moved here from Bond & Stories; Today's hearts bar spaced inside its frame (`Widgets.HeartPool`).
+- Open ideas (not approved): Train discards leftover EXP (bug) and is always worse than Tonics; bond may need more Treat sources.
+- A shareable summary of the game and plans is the Claude doc "Aetherweave: Legends Awaken — game summary and handoff".
