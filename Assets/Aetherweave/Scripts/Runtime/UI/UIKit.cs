@@ -15,6 +15,8 @@ namespace Aetherweave
     public static class UI
     {
         public static Font Body, Title, Quote;
+        /// <summary>The kit's real weights: bold and italic body, and the heavy display cut for bold titles.</summary>
+        public static Font BodyBold, BodyItalic, TitleHeavy;
 
         /// <summary>Set by Aetherweave > Android > Preview Phone Layout, so the phone layout can be checked in the editor.</summary>
         public static bool ForcePhone;
@@ -103,10 +105,17 @@ namespace Aetherweave
         {
             var builtin = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             var kitBody = Resources.Load<Font>("Fonts/AlegreyaSans-Regular");
-            var kitTitle = Resources.Load<Font>("Fonts/Cinzel");
-            Body = Game.DB != null && Game.DB.bodyFont != null ? Game.DB.bodyFont : kitBody != null ? kitBody : builtin;
-            Title = Game.DB != null && Game.DB.titleFont != null ? Game.DB.titleFont : kitTitle != null ? kitTitle : Body;
-            Quote = Resources.Load<Font>("Fonts/Alegreya-Italic"); // quotes and spoken lines (Cinzel has no italic)
+            var kitTitle = Resources.Load<Font>("Fonts/Cinzel-Bold");
+            if (kitTitle == null) kitTitle = Resources.Load<Font>("Fonts/Cinzel");
+            bool dbBody = Game.DB != null && Game.DB.bodyFont != null, dbTitle = Game.DB != null && Game.DB.titleFont != null;
+            Body = dbBody ? Game.DB.bodyFont : kitBody != null ? kitBody : builtin;
+            Title = dbTitle ? Game.DB.titleFont : kitTitle != null ? kitTitle : Body;
+            // real bold and italic cuts (a font set on the database keeps Unity's own bold and italic)
+            BodyBold = dbBody ? null : Resources.Load<Font>("Fonts/AlegreyaSans-Bold");
+            BodyItalic = dbBody ? null : Resources.Load<Font>("Fonts/AlegreyaSans-Italic");
+            TitleHeavy = dbTitle ? null : Resources.Load<Font>("Fonts/Cinzel-Black");
+            Quote = Resources.Load<Font>("Fonts/Alegreya-MediumItalic"); // quotes and spoken lines (Cinzel has no italic)
+            if (Quote == null) Quote = Resources.Load<Font>("Fonts/Alegreya-Italic");
             if (Rounded != null) return;
             Rounded = SteppedRect(64, Step, 0);
             RoundedSmall = SteppedRect(48, StepSmall, 0);
@@ -356,14 +365,24 @@ namespace Aetherweave
             t.fontSize = PhoneSize(size);
             t.color = c;
             t.alignment = a;
-            t.fontStyle = style;
-            // display text asked for in italics is a quote or a spoken line: the kit sets those in Alegreya Italic
-            if (title && style == FontStyle.Italic && Quote != null) { t.font = Quote; t.fontStyle = FontStyle.Normal; }
+            SetFontStyle(t, title, style);
             t.supportRichText = true;
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
             t.verticalOverflow = VerticalWrapMode.Overflow;
             t.raycastTarget = false;
             return t;
+        }
+
+        /// <summary>Sets a text's weight or slant, using the kit's real bold, black and italic cuts where they are loaded
+        /// (Unity's own bold and italic otherwise). Display text in italics is a quote or a spoken line: Alegreya Italic.</summary>
+        public static void SetFontStyle(Text t, bool title, FontStyle style)
+        {
+            Font f = title ? Title : Body;
+            if (title && style == FontStyle.Italic && Quote != null) { f = Quote; style = FontStyle.Normal; }
+            else if (title && style == FontStyle.Bold && TitleHeavy != null) { f = TitleHeavy; style = FontStyle.Normal; }
+            else if (!title && style == FontStyle.Bold && BodyBold != null) { f = BodyBold; style = FontStyle.Normal; }
+            else if (!title && style == FontStyle.Italic && BodyItalic != null) { f = BodyItalic; style = FontStyle.Normal; }
+            t.font = f; t.fontStyle = style;
         }
 
         public static Button Button(Transform parent, string label, Action onClick, BtnStyle style = BtnStyle.Gold, int fontSize = 26)

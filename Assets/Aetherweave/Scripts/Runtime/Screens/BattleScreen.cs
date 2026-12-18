@@ -241,7 +241,7 @@ namespace Aetherweave
             {
                 // the painted rim blazing gold, laid over the ultimate's own rim when it is ready
                 var blaze = UI.Image(ub.transform.parent, Color.white, UI.SkillRimReady, "UltReady");
-                blaze.rectTransform.sizeDelta = new Vector2(156 * 1.55f, 156 * 1.55f);
+                blaze.rectTransform.sizeDelta = new Vector2(156 * 1.45f, 156 * 1.45f); // its opening matches the plain rim's
                 ultSun = blaze.rectTransform;
             }
             else ultSun = Relic.Sun(ub.transform.parent, 230, 8f);

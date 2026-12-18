@@ -231,7 +231,7 @@ namespace Aetherweave
             var es = hasEl && Game.DB != null ? Game.DB.ElementIcon(el) : null;
             plateGlyph.sprite = es != null ? es : UI.Circle;
             plateGlyph.color = !hasEl ? new Color(0, 0, 0, 0) : es != null ? Color.white : ElementInfo.Color(el);
-            bodyText.fontStyle = narration ? FontStyle.Italic : FontStyle.Normal;
+            UI.SetFontStyle(bodyText, false, narration ? FontStyle.Italic : FontStyle.Normal);
             bodyText.color = narration ? (Color)new Color32(224, 212, 238, 255) : UI.Ink;
             indicator.gameObject.SetActive(false);
             advance = false;
