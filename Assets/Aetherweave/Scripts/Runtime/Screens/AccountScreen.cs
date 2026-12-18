@@ -510,13 +510,13 @@ namespace Aetherweave
                 var x = r;
                 var row = UI.Panel(grid, new Color32(33, 27, 23, 230));
                 UI.Outline(row, UI.RarityColor(r.rarity), 2);
-                var ic = UI.Image(row.transform, UI.RarityColor(r.rarity), Relics.Icon(r), "Icon"); ic.preserveAspect = true;
+                var ic = UI.Image(row.transform, Relics.Tint(r), Relics.Icon(r), "Icon"); ic.preserveAspect = true;
                 UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(110, 110));
                 var by = Relics.EquippedBy(r.uid);
                 var bc = by != null ? Game.DB.Character(by.id) : null;
                 var t = UI.Text(row.transform, HeroDetailScreen.RelicLine(r) + (bc != null ? "\n<size=18><color=#cbb99e>equipped by " + bc.ShortName + "</color></size>" : ""), 22, UI.Ink, TextAnchor.MiddleLeft);
                 UI.Fill(t.rectTransform, 136, 6, 190, 6);
-                UI.Hold(row, () => GameRoot.I.Info(x.name, Relics.Icon(x), UI.RarityColor(x.rarity),
+                UI.Hold(row, () => GameRoot.I.Info(x.name, Relics.Icon(x), Relics.Tint(x),
                     HeroDetailScreen.RelicLine(x) +
                     "\n\n<color=#e3b341><b>How it works</b></color>\nA relic from the daily dungeon, with " + x.mods.Count + " random effect" + (x.mods.Count != 1 ? "s" : "") + ". Equip it from the Relic dropdown on any hero's Stats tab; one relic per hero." +
                     (bc != null ? "\n\nEquipped by " + bc.ShortName + "." : "\n\nSalvaging it gives " + (x.rarity * x.rarity * 400).ToString("N0") + " gold.")));

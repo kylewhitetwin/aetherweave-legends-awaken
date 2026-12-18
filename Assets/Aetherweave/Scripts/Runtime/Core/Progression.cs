@@ -199,6 +199,10 @@ namespace Aetherweave
     /// <summary>Relics: random effects, made by the dungeon.</summary>
     public static class Relics
     {
+        /// <summary>The tint a relic's picture is drawn with: white, since the relic pictures are painted in their own colours
+        /// (the rarity shows in its stars and name).</summary>
+        public static Color Tint(RelicItem r) { return Color.white; }
+
         static readonly ModKind[] Kinds = (ModKind[])Enum.GetValues(typeof(ModKind));
         static readonly string[] Prefix = { "Heartwood", "Fang", "Ironbark", "Windrunner", "Hawk-eye", "Bloodmoon", "Emberheart", "Wildlore", "Starfall", "Lifebloom", "Thickhide", "Nightshade" };
         static readonly string[] Nouns = { "Charm", "Talisman", "Totem", "Locket", "Idol", "Pendant", "Amulet", "Fetish" };

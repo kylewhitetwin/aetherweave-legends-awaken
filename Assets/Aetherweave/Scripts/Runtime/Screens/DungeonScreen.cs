@@ -121,11 +121,11 @@ namespace Aetherweave
                     UI.Outline(rc, UI.RarityColor(r.rarity), 3);
                     var glow = UI.Image(rc.transform, UI.RarityColor(r.rarity) * new Color(1, 1, 1, 0.3f), UI.Soft, "Glow");
                     UI.Place(glow.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(80, 0), new Vector2(200, 200));
-                    var ic = UI.Image(rc.transform, UI.RarityColor(r.rarity), Relics.Icon(r), "Relic"); ic.preserveAspect = true;
+                    var ic = UI.Image(rc.transform, Relics.Tint(r), Relics.Icon(r), "Relic"); ic.preserveAspect = true;
                     UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(80, 0), new Vector2(110, 110));
                     var rt = UI.Text(rc.transform, "<size=20><color=#cbb99e>Today's relic</color></size>\n" + HeroDetailScreen.RelicLine(r), 26, UI.Ink, TextAnchor.MiddleLeft);
                     UI.Fill(rt.rectTransform, 160, 8, 16, 8);
-                    UI.Hold(rc, () => GameRoot.I.Info(r.name, Relics.Icon(r), UI.RarityColor(r.rarity), HeroDetailScreen.RelicLine(r) + "\n\nEquip it from the Relic dropdown on any hero's Stats tab."));
+                    UI.Hold(rc, () => GameRoot.I.Info(r.name, Relics.Icon(r), Relics.Tint(r), HeroDetailScreen.RelicLine(r) + "\n\nEquip it from the Relic dropdown on any hero's Stats tab."));
                 }
                 else
                 {
@@ -212,9 +212,7 @@ namespace Aetherweave
             var notes = new List<string>();
             if (r != null)
             {
-                // the relic, tinted by rarity (a negative alpha asks ResultsUI to tint the icon)
-                var rc = UI.RarityColor(r.rarity);
-                rewards.Add(new ResultsUI.Reward(Relics.Icon(r), new Color(rc.r, rc.g, rc.b, -1f), r.rarity + "★ relic", "Kept"));
+                rewards.Add(new ResultsUI.Reward(Relics.Icon(r), Color.white, r.rarity + "★ relic", "Kept"));
                 notes.Add(HeroDetailScreen.RelicLine(r));
                 AudioManager.I.Sfx(r.rarity >= 5 ? "reveal5" : "buff");
             }

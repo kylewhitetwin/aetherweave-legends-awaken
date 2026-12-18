@@ -174,6 +174,42 @@ def controls(folder):
             print("icon", src, "->", dst)
 
 
+# ---------- part 5: the remaining pieces (Remaining Handoff, Part A) ----------
+
+RELICS = os.path.join(os.path.dirname(ICONS), "Relics")
+# A1 and A2: menu, shop-tab, event-tab and battle-status icons the database already points at (Art/Icons)
+P5_ICONS = ["menu_background", "menu_login", "menu_daily", "ui_ev_story", "ui_ev_store", "ui_ev_minigame",
+            "ui_shop_deals", "ui_shop_summoning", "ui_shop_totems", "ui_shop_supplies", "ui_shop_exchange",
+            "ui_shop_armory", "ui_pointer", "ui_st_taunt", "ui_st_guard", "ui_st_enraged", "ui_st_poison",
+            "ui_st_paralyze", "ui_st_counter", "ui_st_atk", "ui_st_def", "ui_st_spd", "ui_st_hp"]
+# A3: item pictures (Art/Items). item_fang is NOT replaced: that file is the Fang Crystal currency (pack 3);
+# the fang necklace goes to the relic set instead.
+P5_ITEMS = ["item_totem_hero", "item_scroll", "item_tome", "item_shard", "item_tickets", "item_charm",
+            "item_locket", "item_lantern", "item_claw", "item_axe", "item_blade", "item_bow", "item_staff"]
+# the six relic pictures relics are drawn with (Art/Relics/relic_0..5), matched to the old shapes
+P5_RELICS = [("item_locket", "relic_0"), ("item_charm", "relic_1"), ("item_fang", "relic_2"),
+             ("item_shard", "relic_3"), ("item_claw", "relic_4"), ("item_lantern", "relic_5")]
+# A4 and the mail icon: UI slots (Resources/UI/Relic), drawn by code
+P5_SLOTS = [("menu_mail", 128, 128), ("mail_seal", 128, 128), ("result_banner", 1024, 320), ("result_star_on", 128, 128),
+            ("result_star_off", 128, 128), ("reward_ring", 256, 256), ("event_frame", 1024, 640),
+            ("asc_orb_on", 128, 128), ("asc_orb_off", 128, 128), ("pedestal", 512, 128),
+            ("stat_hp", 128, 128), ("stat_atk", 128, 128), ("stat_def", 128, 128), ("stat_spd", 128, 128)]
+
+
+def remaining(folder):
+    def put(src, dst_dir, dst):
+        p = os.path.join(folder, src + ".png")
+        if not os.path.exists(p): print("missing", src); return
+        Image.open(p).convert("RGBA").resize((256, 256), Image.LANCZOS).save(os.path.join(dst_dir, dst + ".png"))
+        print("p5", src, "->", dst)
+    for n in P5_ICONS: put(n, ICONS, n)
+    for n in P5_ITEMS: put(n, ITEMS, n)
+    for src, dst in P5_RELICS: put(src, RELICS, dst)
+    for name, w, h in P5_SLOTS:
+        if os.path.exists(os.path.join(folder, name + ".png")):
+            own(folder, name, name, w, h, 200)
+
+
 if __name__ == "__main__":
     src = sys.argv[1] if len(sys.argv) > 1 else "."
     p1, p2o, p2i = (os.path.join(src, d) for d in ("part1", "part2-ornaments", "part2-icons"))
@@ -190,3 +226,5 @@ if __name__ == "__main__":
     if os.path.isdir(p3): items(p3)
     p4 = os.path.join(src, "part4-controls")
     if os.path.isdir(p4): controls(p4)
+    p5 = os.path.join(src, "part5-remaining")
+    if os.path.isdir(p5): remaining(p5)
