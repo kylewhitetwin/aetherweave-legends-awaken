@@ -304,16 +304,20 @@ namespace Aetherweave
             right.anchorMin = new Vector2(0, 0); right.anchorMax = new Vector2(1, 1);
             right.offsetMin = new Vector2(708, 20); right.offsetMax = new Vector2(-56, -30);
             UI.VLayout(right, 12);
-            // wide phones: level and stats sit in the top-right corner on every tab, the header beside them;
-            // narrower screens: the same block heads every tab instead
-            statsInCorner = ScreenFit.Width >= 2150f;
+            // level and stats sit in the top-right corner on every tab (PC and phone alike), the header beside them;
+            // the corner narrows on 16:9 screens and the tags wrap onto two rows when the header gets tight
+            float rightW = ScreenFit.Width - 764f;
+            cornerW = Mathf.Clamp(rightW * 0.42f, 440f, 580f);
+            float headW = rightW - cornerW - 24f;
+            bool tight = headW < 900f;
             var head = UI.Node("Head", right);
             var hl = UI.VLayout(head, 12);
-            if (statsInCorner) hl.padding = new RectOffset(0, CornerWidth + 24, 0, 0);
+            hl.padding = new RectOffset(0, Mathf.RoundToInt(cornerW + 24), 0, 0);
+            head.gameObject.AddComponent<LayoutElement>().minHeight = 330;
             var nameRow = Widgets.Row(head, 70, 16);
             UI.ElementIcon(nameRow, c.element, 60);
             var nm = UI.Text(nameRow, c.displayName, 54, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(nm, own ? 760 : 1000, 70);
+            UI.Size(nm, Mathf.Min(own ? 760 : 1000, headW - (own ? 210 : 80)), 70);
             // long names shrink to stay on one line
             nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 28; nm.resizeTextMaxSize = nm.fontSize; nm.verticalOverflow = VerticalWrapMode.Truncate;
             if (own)
@@ -329,26 +333,28 @@ namespace Aetherweave
             var title = UI.Text(head, c.title, 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Italic);
             UI.Size(title, -1, 44);
             var tags = Widgets.Row(head, 38, 10);
-            UI.Tag(tags, ElementInfo.Name(c.element)); UI.Tag(tags, ClassInfo.Name(c.Class)); UI.Tag(tags, c.weapon); UI.PersonalityIcon(tags, c.personality, 36); UI.Tag(tags, c.personality + " · " + PersonalityInfo.Describe(c.personality));
+            UI.Tag(tags, ElementInfo.Name(c.element)); UI.Tag(tags, ClassInfo.Name(c.Class)); UI.Tag(tags, c.weapon);
+            if (tight) tags = Widgets.Row(head, 38, 10);
+            UI.PersonalityIcon(tags, c.personality, 36); UI.Tag(tags, c.personality + " · " + PersonalityInfo.Describe(c.personality));
             if (own) UI.Tag(tags, "Power " + Game.Power(c.id).ToString("N0")); else UI.Tag(tags, "Not recruited", UI.Red);
             var q = UI.Text(head, "“" + c.quote + "”", 28, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Italic);
             UI.Size(q, -1, 46);
+            q.resizeTextForBestFit = true; q.resizeTextMinSize = 18; q.resizeTextMaxSize = q.fontSize; q.verticalOverflow = VerticalWrapMode.Truncate;
             if (own)
             {
                 var cr = Widgets.Row(head, 50, 10);
                 if (Game.Companion() == c) UI.Tag(cr, "Home companion");
                 else UI.Size(UI.Button(cr, "Set as home companion", () => { Game.Save.companion = c.id; Game.Commit(); GameRoot.I.Toast(c.displayName + " will greet you at home"); Rebuild(); }, BtnStyle.Dark, 20), 300, 48);
             }
-            tabsRow = Widgets.Row(head, 56, 8);
+            tabsRow = Widgets.Row(right, 56, 8);   // full width, under the corner
             body = UI.Node("Body", right);
             UI.Size(body, -1, -1, -1, 1);
-            if (statsInCorner)
             {
                 var card = UI.Node("StatsCorner", right);
                 card.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
                 card.anchorMin = card.anchorMax = new Vector2(1, 1); card.pivot = new Vector2(1, 1);
                 card.anchoredPosition = new Vector2(0, -2);
-                card.sizeDelta = new Vector2(CornerWidth, 340);
+                card.sizeDelta = new Vector2(cornerW, 340);
                 UI.VLayout(card, 4);
                 StatsBlock(card, Game.Owned(c.id), true);
             }
@@ -356,8 +362,7 @@ namespace Aetherweave
         }
 
         RectTransform tabsRow, body;
-        bool statsInCorner;
-        const int CornerWidth = 580;
+        float cornerW = 580;
         static readonly string[] TabNames = { "Stats", "Ascend", "Skills", "Bond & Stories", "Costumes" };
 
         /// <summary>Redraws only the tab buttons and the tab's content, so the art (and its idle motion) carries on.</summary>
@@ -375,7 +380,6 @@ namespace Aetherweave
             }
             var h = Game.Owned(c.id);
             var content = UI.Scroll(body, 12, 4);
-            if (!statsInCorner) StatsBlock(content, h, false);   // level and stats on every tab
             switch (tab)
             {
                 case 0: StatsTab(content, h); break;
