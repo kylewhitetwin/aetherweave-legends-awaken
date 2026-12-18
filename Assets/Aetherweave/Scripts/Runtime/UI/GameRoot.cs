@@ -656,7 +656,7 @@ namespace Aetherweave
         }
 
         /// <summary>A section heading: a carved glyph medallion, the title and a gold rule beneath.</summary>
-        static void SettingsHeader(Transform parent, string s)
+        public static void SettingsHeader(Transform parent, string s)
         {
             var t = UI.Text(parent, s, 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(t, -1, 60);
@@ -774,7 +774,7 @@ namespace Aetherweave
             UI.Size(UI.Button(row, "Close", CloseModal, BtnStyle.Gold), 240, 64);
         }
 
-        static void SliderRow(RectTransform parent, string label, float value, Action<float> onChange)
+        public static void SliderRow(RectTransform parent, string label, float value, Action<float> onChange)
         {
             var row = UI.Node(label, parent);
             UI.HLayout(row, 20, 0);
