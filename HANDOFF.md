@@ -193,7 +193,7 @@ The owner picked items 3, 4, 8 and 10 from the "what next" list.
 1. **Phone pass 2, voices and shop keepers are untested in Unity or on the phone.** Expect a few layout overflows from the bigger text and the new popups. The Settings modal is the tallest new UI (about 900 of 984 units).
 2. **packages-lock.json** updates when Unity next opens and imports Mobile Notifications. Commit it afterwards.
 3. **Verdant roster gap:** 2 of the 5 Verdant heroes are Healers (Elden and Linden), so Prism Spire's Verdant-only floors from 15 up need one of them. Still undecided.
-4. **Economy is generous** (see the economy notes above). The owner hasn't yet chosen between the current numbers and the stricter option. Totems for +15 on a 5★ (210 Totems) aren't modelled in the sim yet.
+4. **Economy is generous, on purpose for now** (see the economy notes above). The owner said on 17 Dec 2026 to keep the current numbers and revisit the economy later; the stricter option is parked. Totems for +15 on a 5★ (210 Totems) aren't modelled in the sim yet.
 5. **The simulator plays on Auto with simple targeting,** so real players will find content a little easier than the numbers suggest.
 7. **The tutorial is untested in Unity.** Watch for: the spotlight lining up with its target after layout, a lesson waiting on a target that isn't on screen, and the guide panel covering something it shouldn't. `TutorialCoach.Update` drives everything; a step hides itself when its target is missing or covered by a modal.
 8. **Lucien as the beginner pick** is the weak choice for the campaign bosses (see above). Either buff 4★ Guardians a little or leave the picker's warning.
@@ -202,7 +202,7 @@ The owner picked items 3, 4, 8 and 10 from the "what next" list.
 ## Suggested next steps
 1. **Phone test of the mobile update:** screenshots, Console errors, then fixes. Check that small text is readable and buttons are easy to tap.
 2. **Set the version to 0.2** and tag the release once the build is confirmed on the phone.
-3. **Economy decision:** keep the generous numbers or apply the stricter option (`Tools/sim/economy.py`).
+3. **Economy (parked by the owner):** revisit later; start from `Tools/sim/economy.py` and the stricter option above.
 4. **Tutorial expansions** (ideas the owner was sent): 1-3 stage stars with chests; trial battles on banners; an optional element drill; Home companion tips; a "previously on" recap for returning players.
 5. **More content:** a second event with a new featured hero, more bond episodes, and art for Morrow and the elite monsters if wanted.
 6. **Polish:** check the new battle effects on the phone, more music, and real voice lines if wanted.
