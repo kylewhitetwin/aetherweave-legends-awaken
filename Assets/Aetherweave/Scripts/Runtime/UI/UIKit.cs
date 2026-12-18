@@ -21,7 +21,8 @@ namespace Aetherweave
         /// <summary>Set by Aetherweave > Android > Preview Phone Layout, so the phone layout can be checked in the editor.</summary>
         public static bool ForcePhone;
         /// <summary>True on phones and tablets (or when previewing): bigger text, bigger touch areas, touch wording.</summary>
-        public static bool Phone { get { return Application.isMobilePlatform || ForcePhone; } }
+        /// <remarks>The owner wants PC and phone to look the same, so every platform uses the phone layout.</remarks>
+        public static bool Phone { get { return true; } }
         /// <summary>On phones, small text grows by up to 3 points, to a minimum of about 19 and at most 22.</summary>
         public static int PhoneSize(int size)
         {
