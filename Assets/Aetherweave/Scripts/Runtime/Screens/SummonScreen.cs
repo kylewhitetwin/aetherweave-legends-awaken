@@ -51,7 +51,7 @@ namespace Aetherweave
             var capBg = UI.Image(art.transform, Color.white, UI.White, "Caption");
             capBg.rectTransform.anchorMin = new Vector2(0, 0); capBg.rectTransform.anchorMax = new Vector2(1, 0); capBg.rectTransform.pivot = new Vector2(0.5f, 0);
             capBg.rectTransform.sizeDelta = new Vector2(0, 120);
-            var cg = capBg.gameObject.AddComponent<UIGradient>(); cg.top = new Color(0.04f, 0.02f, 0.08f, 0); cg.bottom = new Color(0.04f, 0.02f, 0.08f, 0.92f);
+            var cg = capBg.gameObject.AddComponent<UIGradient>(); cg.top = new Color(0.049f, 0.041f, 0.034f, 0f); cg.bottom = new Color(0.049f, 0.041f, 0.034f, 0.92f);
             var bn = UI.Text(capBg.transform, b.name, 40, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold);
             UI.Fill(bn.rectTransform, 24, 0, 24, 50);
             var bs = UI.Text(capBg.transform, b.subtitle, 26, UI.Gold, TextAnchor.LowerLeft, true, FontStyle.Italic);
@@ -62,7 +62,7 @@ namespace Aetherweave
             foreach (var f in b.featured4) if (f != null) f4.Add(f);
             if (f4.Count > 0)
             {
-                var col = UI.Image(art.transform, new Color(0.04f, 0.02f, 0.08f, 0.72f), UI.Rounded, "RateUp");
+                var col = UI.Image(art.transform, new Color(0.049f, 0.041f, 0.034f, 0.72f), UI.Rounded, "RateUp");
                 var crt = col.rectTransform;
                 crt.anchorMin = new Vector2(1, 0.5f); crt.anchorMax = new Vector2(1, 0.5f); crt.pivot = new Vector2(1, 0.5f);
                 float h = 56 + f4.Count * 152;
@@ -108,7 +108,7 @@ namespace Aetherweave
             var rates = UI.Button(pr, "Rates and history", () => ShowRates(b), BtnStyle.Dark, 22);
             UI.Size(rates, 240, 60);
             var rb = Widgets.Row(left, 56, 16);
-            var rbt = UI.Text(rb, "Moonglint rebate  <b>" + Game.Save.moonglints + "</b>   <size=19><color=#bdb0c9>Every summon earns Moonglints (more for duplicates). Trade them for tickets and Fang Crystals.</color></size>", 22, UI.Ink);
+            var rbt = UI.Text(rb, "Moonglint rebate  <b>" + Game.Save.moonglints + "</b>   <size=19><color=#cbb99e>Every summon earns Moonglints (more for duplicates). Trade them for tickets and Fang Crystals.</color></size>", 22, UI.Ink);
             UI.Size(rbt, 1000, 56);
             UI.Size(UI.Button(rb, "Rebate exchange", ShowRebate, BtnStyle.Dark, 22), 240, 54);
         }
@@ -214,12 +214,12 @@ namespace Aetherweave
                 wi.transform.localEulerAngles = new Vector3(0, 0, -12);
                 var info = UI.Image(art.transform, new Color(0.04f, 0.02f, 0.03f, 0.82f), UI.Rounded, "Info");
                 UI.Place(info.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-20, 20), new Vector2(640, 220));
-                var it = UI.Text(info.transform, "<size=20><color=#ffc54a>FEATURED 5★ SIGNATURE</color></size>\n<b>" + wf.displayName + "</b>\n<size=21>" + HeroDetailScreen.WeaponLine(wf, 0).Split('\n')[1] + "</size>\n<size=20><color=#ff9be0>" + (wf.signatureOwner != null ? "Only " + wf.signatureOwner.displayName + " can wield it." : "") + "</color> <color=#bdb0c9><i>" + wf.bestFor + "</i></color></size>", 30, UI.Ink, TextAnchor.UpperLeft);
+                var it = UI.Text(info.transform, "<size=20><color=#ffc54a>FEATURED 5★ SIGNATURE</color></size>\n<b>" + wf.displayName + "</b>\n<size=21>" + HeroDetailScreen.WeaponLine(wf, 0).Split('\n')[1] + "</size>\n<size=20><color=#ff9be0>" + (wf.signatureOwner != null ? "Only " + wf.signatureOwner.displayName + " can wield it." : "") + "</color> <color=#cbb99e><i>" + wf.bestFor + "</i></color></size>", 30, UI.Ink, TextAnchor.UpperLeft);
                 UI.Fill(it.rectTransform, 18, 12, 18, 12);
             }
             if (cfg.weaponFeatured4.Count > 0)
             {
-                var col = UI.Image(art.transform, new Color(0.04f, 0.02f, 0.08f, 0.75f), UI.Rounded, "RateUp4");
+                var col = UI.Image(art.transform, new Color(0.049f, 0.041f, 0.034f, 0.75f), UI.Rounded, "RateUp4");
                 UI.Place(col.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -20), new Vector2(400, 60 + cfg.weaponFeatured4.Count * 74));
                 UI.Outline(col, UI.RarityColor(4), 2);
                 var lbl = UI.Text(col.transform, "Rate-up 4★ weapons", 20, UI.RarityColor(4), TextAnchor.UpperCenter, false, FontStyle.Bold);
@@ -230,7 +230,7 @@ namespace Aetherweave
                     if (w == null) continue;
                     var ic = UI.Image(col.transform, Color.white, w.icon, "Icon"); ic.preserveAspect = true;
                     UI.Place(ic.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(14, -46 - i * 74), new Vector2(62, 62));
-                    var nt = UI.Text(col.transform, w.displayName + "\n<size=16><color=#bdb0c9>" + w.bestFor + "</color></size>", 19, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                    var nt = UI.Text(col.transform, w.displayName + "\n<size=16><color=#cbb99e>" + w.bestFor + "</color></size>", 19, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
                     UI.Place(nt.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(86, -46 - i * 74), new Vector2(300, 66));
                 }
             }
@@ -249,7 +249,7 @@ namespace Aetherweave
             var holder = UI.Node("Rebate", rbRow); UI.Size(holder, 420, 14);
             var bar = Widgets.Bar(holder, Mathf.Clamp01(Game.Save.forgeRebate / (float)cfg.forgeRebatePerTicket), new Color32(255, 140, 80, 255), 14);
             UI.Fill(bar.transform.parent.GetComponent<RectTransform>());
-            var rt = UI.Text(rbRow, "Forge rebate <b>" + Game.Save.forgeRebate + " / " + cfg.forgeRebatePerTicket + "</b>  <size=19><color=#bdb0c9>Each weapon summon adds " + cfg.forgeRebatePerPull + ".</color></size>", 22, UI.Ink); UI.Size(rt, 520, 60);
+            var rt = UI.Text(rbRow, "Forge rebate <b>" + Game.Save.forgeRebate + " / " + cfg.forgeRebatePerTicket + "</b>  <size=19><color=#cbb99e>Each weapon summon adds " + cfg.forgeRebatePerPull + ".</color></size>", 22, UI.Ink); UI.Size(rt, 520, 60);
             var redeem = UI.Button(rbRow, "Redeem: Summon Ticket", () => { if (Weapons.RedeemRebate()) { AudioManager.I.Sfx("coin"); GameRoot.I.Toast("+1 Summon Ticket"); Rebuild(); } }, BtnStyle.Dark, 22);
             UI.Size(redeem, 320, 56);
             redeem.interactable = Game.Save.forgeRebate >= cfg.forgeRebatePerTicket;
@@ -282,7 +282,7 @@ namespace Aetherweave
             var capBg = UI.Image(art.transform, Color.white, UI.White, "Caption");
             capBg.rectTransform.anchorMin = new Vector2(0, 0); capBg.rectTransform.anchorMax = new Vector2(1, 0); capBg.rectTransform.pivot = new Vector2(0.5f, 0);
             capBg.rectTransform.sizeDelta = new Vector2(0, 120);
-            var cg = capBg.gameObject.AddComponent<UIGradient>(); cg.top = new Color(0.04f, 0.02f, 0.08f, 0); cg.bottom = new Color(0.04f, 0.02f, 0.08f, 0.92f);
+            var cg = capBg.gameObject.AddComponent<UIGradient>(); cg.top = new Color(0.049f, 0.041f, 0.034f, 0f); cg.bottom = new Color(0.049f, 0.041f, 0.034f, 0.92f);
             var bn = UI.Text(capBg.transform, Tutorial.BeginnerName, 40, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold);
             UI.Fill(bn.rectTransform, 24, 0, 24, 50);
             var bs = UI.Text(capBg.transform, pick != null ? "Tenth summon: " + pick.displayName + " (4-star " + ClassInfo.Name(pick.Class) + ")" : "Choose the 4-star your tenth summon brings", 26, new Color32(150, 236, 236, 255), TextAnchor.LowerLeft, true, FontStyle.Italic);
@@ -461,7 +461,7 @@ namespace Aetherweave
             }
 
             UI.Clear(o);
-            var bg2 = UI.Image(o, new Color32(10, 5, 20, 255), UI.White, "Bg");
+            var bg2 = UI.Image(o, new Color32(12, 10, 9, 255), UI.White, "Bg");
             UI.Fill(bg2.rectTransform);
             bg2.raycastTarget = true;
             var g2 = UI.Image(o, new Color(0.25f, 0.12f, 0.45f, 0.7f), UI.Soft, "Glow");
@@ -559,7 +559,7 @@ namespace Aetherweave
                 UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -16), new Vector2(170, 170));
                 var st = UI.Stars(card.transform, w.rarity, 22, UI.RarityColor(w.rarity));
                 UI.Place(st, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -192), new Vector2(w.rarity * 23, 22));
-                var nt = UI.Text(card.transform, "<b>" + w.displayName + "</b>\n<size=17><color=#bdb0c9>" + (w.signatureOwner != null ? "Signature · " + w.signatureOwner.ShortName : w.bestFor) + "</color></size>", 21, UI.Ink, TextAnchor.UpperCenter, true);
+                var nt = UI.Text(card.transform, "<b>" + w.displayName + "</b>\n<size=17><color=#cbb99e>" + (w.signatureOwner != null ? "Signature · " + w.signatureOwner.ShortName : w.bestFor) + "</color></size>", 21, UI.Ink, TextAnchor.UpperCenter, true);
                 UI.Place(nt.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -222), new Vector2(286, 60));
                 var tag = UI.Text(card.transform, r.label, 18, r.label == "New" ? UI.Green : UI.GoldLight, TextAnchor.LowerCenter, false, FontStyle.Bold);
                 UI.Fill(tag.rectTransform, 4, 4, 4, 10);
@@ -673,7 +673,7 @@ namespace Aetherweave
             var bg = UI.Image(o, Color.white, UI.White, "Bg");
             UI.Fill(bg.rectTransform);
             bg.raycastTarget = true;
-            var g = bg.gameObject.AddComponent<UIGradient>(); g.top = new Color32(11, 6, 22, 255); g.bottom = ec * new Color(0.6f, 0.6f, 0.6f, 1);
+            var g = bg.gameObject.AddComponent<UIGradient>(); g.top = new Color32(14, 12, 10, 255); g.bottom = ec * new Color(0.6f, 0.6f, 0.6f, 1);
             var art = UI.FadedArt(o, c.portrait, Color.white);
             UI.Place(art.rectTransform, new Vector2(0.3f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(980, 980));
             var txt = UI.Node("Text", o);

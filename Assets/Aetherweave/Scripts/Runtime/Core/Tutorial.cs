@@ -101,7 +101,7 @@ namespace Aetherweave
         public static void Cover(RectTransform card, Feature f)
         {
             if (card == null || Has(f)) return;
-            var veil = UI.Image(card, new Color(0.04f, 0.02f, 0.07f, 0.78f), UI.Rounded, "Locked");
+            var veil = UI.Image(card, new Color(0.047f, 0.039f, 0.033f, 0.78f), UI.Rounded, "Locked");
             UI.Fill(veil.rectTransform);
             veil.raycastTarget = true;
             var le = veil.gameObject.AddComponent<UnityEngine.UI.LayoutElement>(); le.ignoreLayout = true;

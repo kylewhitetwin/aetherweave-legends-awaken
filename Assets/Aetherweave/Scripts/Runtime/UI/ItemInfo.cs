@@ -89,12 +89,12 @@ namespace Aetherweave
                 default:
                     does = "A game item."; break;
             }
-            return "<color=#e8c46c><b>What it does</b></color>\n" + does + (get != "" ? "\n\n<color=#e8c46c><b>How to get it</b></color>\n" + get : "");
+            return "<color=#e3b341><b>What it does</b></color>\n" + does + (get != "" ? "\n\n<color=#e3b341><b>How to get it</b></color>\n" + get : "");
         }
 
         public static void Show(ShopItemKind k, int owned = -1)
         {
-            string body = (owned >= 0 ? "<color=#bdb0c9>You have</color> <b>" + owned.ToString("N0") + "</b>\n\n" : "") + Describe(k);
+            string body = (owned >= 0 ? "<color=#cbb99e>You have</color> <b>" + owned.ToString("N0") + "</b>\n\n" : "") + Describe(k);
             Sprite icon = k == ShopItemKind.EventCurrency && Game.DB.ActiveEvent != null ? Game.DB.ActiveEvent.currencyIcon : AccountScreen.IconFor(k);
             GameRoot.I.Info(Name(k), icon, Color.white, body);
         }
@@ -110,15 +110,15 @@ namespace Aetherweave
                 case "Fang Crystals": body = Describe(ShopItemKind.FangCrystal); break;
                 case "Moonglints": body = Describe(ShopItemKind.Moonglint); break;
                 case "Stamina":
-                    body = "<color=#e8c46c><b>What it does</b></color>\nEvery battle costs stamina. It refills by itself over time: " + Account.NextText + ".\n\n<color=#e8c46c><b>How to get more</b></color>\nWait, level up your account (the maximum grows), drink a Stamina Drink, or tap + on the stamina counter to refill with Aether Gems.";
+                    body = "<color=#e3b341><b>What it does</b></color>\nEvery battle costs stamina. It refills by itself over time: " + Account.NextText + ".\n\n<color=#e3b341><b>How to get more</b></color>\nWait, level up your account (the maximum grows), drink a Stamina Drink, or tap + on the stamina counter to refill with Aether Gems.";
                     break;
                 case "Forge rebate":
                     var g = Game.DB.gacha;
-                    body = "<color=#e8c46c><b>What it does</b></color>\nEach summon on the Fangforge weapon banner adds " + g.forgeRebatePerPull + ". At " + g.forgeRebatePerTicket + " you can redeem a free Summon Ticket on the weapon banner page.";
+                    body = "<color=#e3b341><b>What it does</b></color>\nEach summon on the Fangforge weapon banner adds " + g.forgeRebatePerPull + ". At " + g.forgeRebatePerTicket + " you can redeem a free Summon Ticket on the weapon banner page.";
                     break;
                 default: body = Describe(ShopItemKind.EventCurrency); break;
             }
-            GameRoot.I.Info(name, icon, Color.white, "<color=#bdb0c9>You have</color> <b>" + value + "</b>\n\n" + body);
+            GameRoot.I.Info(name, icon, Color.white, "<color=#cbb99e>You have</color> <b>" + value + "</b>\n\n" + body);
         }
     }
 }

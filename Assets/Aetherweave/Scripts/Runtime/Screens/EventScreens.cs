@@ -56,7 +56,7 @@ namespace Aetherweave
             var title = UI.Text(card.transform, d.displayName, 48, UI.Gold, TextAnchor.UpperLeft, true, FontStyle.Bold);
             UI.Shadow(title, 3);
             UI.Fill(title.rectTransform, 30, 22, 30, 210);
-            var sub = UI.Text(card.transform, d.subtitle + "\n<color=#bdb0c9>" + d.description + "</color>", 22, UI.Ink, TextAnchor.UpperLeft, false, FontStyle.Italic);
+            var sub = UI.Text(card.transform, d.subtitle + "\n<color=#cbb99e>" + d.description + "</color>", 22, UI.Ink, TextAnchor.UpperLeft, false, FontStyle.Italic);
             UI.Fill(sub.rectTransform, 30, 90, 560, 70);
             string status = !st.started ? "Today's run is ready" : st.finished ? "Today's run is done · " + st.cleared + " / " + d.floors.Count + " floors" : "Run in progress · floor " + (st.cleared + 1) + " / " + d.floors.Count;
             var prog = UI.Text(card.transform, status, 28, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold);
@@ -69,20 +69,20 @@ namespace Aetherweave
 
         static void TowerCard(Transform parent, TowerData t)
         {
-            var card = UI.Image(parent, new Color32(20, 12, 30, 255), UI.Rounded, "Tower_" + t.id);
+            var card = UI.Image(parent, new Color32(25, 20, 17, 255), UI.Rounded, "Tower_" + t.id);
             UI.Outline(card, t.accent, 3);
             card.gameObject.AddComponent<Mask>();
             var bg = UI.Image(card.transform, new Color(0.55f, 0.5f, 0.6f, 1f), t.background, "Bg");
             UI.Fill(bg.rectTransform);
             var fit = bg.gameObject.AddComponent<AspectRatioFitter>();
             fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = 16f / 9f;
-            var shade = UI.Image(card.transform, new Color(0.03f, 0.01f, 0.08f, 0.7f), UI.White, "Shade");
+            var shade = UI.Image(card.transform, new Color(0.036f, 0.029f, 0.025f, 0.7f), UI.White, "Shade");
             UI.Fill(shade.rectTransform);
             int cleared = TowerSys.Cleared(t);
             var title = UI.Text(card.transform, t.displayName, 44, UI.Gold, TextAnchor.UpperLeft, true, FontStyle.Bold);
             UI.Shadow(title, 3);
             UI.Fill(title.rectTransform, 30, 22, 30, 210);
-            var sub = UI.Text(card.transform, t.subtitle + "\n<color=#bdb0c9>" + t.description + "</color>", 22, UI.Ink, TextAnchor.UpperLeft, false, FontStyle.Italic);
+            var sub = UI.Text(card.transform, t.subtitle + "\n<color=#cbb99e>" + t.description + "</color>", 22, UI.Ink, TextAnchor.UpperLeft, false, FontStyle.Italic);
             UI.Fill(sub.rectTransform, 30, 86, 30, 90);
             var prog = UI.Text(card.transform, "Floor " + cleared + " / " + t.floors.Count, 30, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold);
             UI.Fill(prog.rectTransform, 30, 200, 300, 26);
@@ -98,7 +98,7 @@ namespace Aetherweave
 
         static void Card(Transform parent, EventData e)
         {
-            var card = UI.Image(parent, new Color32(20, 12, 30, 255), UI.Rounded, "Event_" + e.id);
+            var card = UI.Image(parent, new Color32(25, 20, 17, 255), UI.Rounded, "Event_" + e.id);
             UI.Size(card, -1, 470);
             UI.Outline(card, UI.Gold, 3);
             card.gameObject.AddComponent<Mask>();
@@ -107,7 +107,7 @@ namespace Aetherweave
             UI.Fill(bg.rectTransform);
             var fit = bg.gameObject.AddComponent<AspectRatioFitter>();
             fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = 16f / 9f;
-            var shade = UI.Image(card.transform, new Color(0.05f, 0.02f, 0.1f, 0.88f), UI.Soft, "Shade");
+            var shade = UI.Image(card.transform, new Color(0.057f, 0.047f, 0.04f, 0.88f), UI.Soft, "Shade");
             UI.Place(shade.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(180, 0), new Vector2(1900, 1100));
             if (e.featuredHero != null)
             {
@@ -166,7 +166,7 @@ namespace Aetherweave
             if (e == null) { GameRoot.I.Navigate(ScreenId.Events); return; }
             playing = false; drops.Clear(); play = null;
             UI.Cover(root, e.background, new Color(0.55f, 0.5f, 0.55f, 1f));
-            var dim = UI.Image(root, new Color(0.03f, 0.01f, 0.06f, 0.45f), UI.White, "Dim");
+            var dim = UI.Image(root, new Color(0.032f, 0.027f, 0.023f, 0.45f), UI.White, "Dim");
             UI.Fill(dim.rectTransform);
             BuildHeader();
             var tabsRow = UI.Node("Tabs", root);
@@ -253,7 +253,7 @@ namespace Aetherweave
         {
             bool open = EventSys.Unlocked(e, m), cleared = EventSys.Cleared(e, m);
             bool story = m.kind == EventMissionKind.Story;
-            var card = UI.Panel(grid, open ? (story ? new Color32(48, 22, 44, 240) : new Color32(26, 16, 40, 240)) : new Color32(14, 9, 20, 220));
+            var card = UI.Panel(grid, open ? (story ? new Color32(48, 22, 44, 240) : new Color32(33, 27, 23, 240)) : new Color32(14, 9, 20, 220));
             if (story) UI.Outline(card, UI.Pink, 2);
             else if (open && !cleared) UI.Outline(card, UI.Gold, 2);
             var num = UI.Text(card.transform, story ? "Story" : "Mission " + number, 19, open ? UI.GoldLight : UI.Mute, TextAnchor.UpperLeft, false, FontStyle.Bold);
@@ -304,7 +304,7 @@ namespace Aetherweave
             UI.Fill(nm.rectTransform, 182, 16, 14, 170);
             var bn = UI.Text(card.transform, (boss != null ? "Boss: " + boss.displayName : "") + (m.stage != null ? "\nEnemy level " + m.stage.level : ""), 19, UI.Mute, TextAnchor.UpperLeft);
             UI.Fill(bn.rectTransform, 182, 58, 14, 110);
-            string rw = m.firstClearTickets > 0 ? (claimed ? "<color=#7ee0a0>Claimed: " : "<color=#ffc54a>First clear: ") + m.firstClearTickets + " Summon Tickets</color>" : "";
+            string rw = m.firstClearTickets > 0 ? (claimed ? "<color=#35c48d>Claimed: " : "<color=#ffc54a>First clear: ") + m.firstClearTickets + " Summon Tickets</color>" : "";
             rw += "\n+" + m.currencyReward + " " + e.currencyName + "s per win";
             var rt = UI.Text(card.transform, rw, 19, UI.Ink, TextAnchor.UpperLeft);
             UI.Fill(rt.rectTransform, 182, 118, 14, 50);
@@ -359,8 +359,8 @@ namespace Aetherweave
             }
             bool claimed = EventSys.Save(e).firstClaimed.Contains(m.id);
             string rewards = "+" + m.currencyReward + " " + e.currencyName + "s every win, plus gold and hero EXP";
-            if (m.firstClearTickets > 0) rewards += "\n" + (claimed ? "<color=#7ee0a0>Claimed</color> " : "<color=#ffc54a>First clear:</color> ") + m.firstClearTickets + " Summon Tickets";
-            if (m.firstClearGems > 0) rewards += "\n" + (claimed ? "<color=#7ee0a0>Claimed</color> " : "<color=#ffc54a>First clear:</color> ") + m.firstClearGems + " Aether Gems";
+            if (m.firstClearTickets > 0) rewards += "\n" + (claimed ? "<color=#35c48d>Claimed</color> " : "<color=#ffc54a>First clear:</color> ") + m.firstClearTickets + " Summon Tickets";
+            if (m.firstClearGems > 0) rewards += "\n" + (claimed ? "<color=#35c48d>Claimed</color> " : "<color=#ffc54a>First clear:</color> ") + m.firstClearGems + " Aether Gems";
             GameRoot.ModalText(md, rewards, 24);
             Widgets.MiniTeam(md, () => { GameRoot.I.CloseModal(); MissionModal(m); });
             int st = Account.Stamina;
@@ -462,7 +462,7 @@ namespace Aetherweave
 
         void MiniGameTab(RectTransform area)
         {
-            var box = UI.Image(area, new Color(0.04f, 0.02f, 0.08f, 0.8f), UI.Rounded, "PlayArea");
+            var box = UI.Image(area, new Color(0.049f, 0.041f, 0.034f, 0.8f), UI.Rounded, "PlayArea");
             UI.Outline(box, UI.Gold, 3);
             UI.Place(box.rectTransform, new Vector2(0, 0), new Vector2(0, 0), Vector2.zero, new Vector2(1180, 700));
             box.gameObject.AddComponent<Mask>();

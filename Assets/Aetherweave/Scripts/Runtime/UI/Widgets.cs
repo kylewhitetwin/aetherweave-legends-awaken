@@ -12,7 +12,7 @@ namespace Aetherweave
             var mask = UI.Image(parent, Color.white, UI.Rounded, name);
             var m = mask.gameObject.AddComponent<Mask>();
             m.showMaskGraphic = false;
-            var img = UI.Image(mask.transform, art != null ? tint : new Color(0.2f, 0.15f, 0.3f, 1), art, "Art");
+            var img = UI.Image(mask.transform, art != null ? tint : new Color(0.273f, 0.226f, 0.19f, 1f), art, "Art");
             img.type = Image.Type.Simple;
             img.preserveAspect = false;
             UI.Fill(img.rectTransform);
@@ -28,7 +28,7 @@ namespace Aetherweave
 
         public static Button HeroCard(Transform parent, CharacterData c, Action onClick, bool locked = false, bool selected = false, bool isNew = false, bool showLevel = true)
         {
-            var root = UI.Image(parent, new Color32(26, 16, 40, 255), UI.Rounded, "Card_" + c.id);
+            var root = UI.Image(parent, new Color32(33, 27, 23, 255), UI.Rounded, "Card_" + c.id);
             root.raycastTarget = true;
             AscensionUI.Border(root, c, 3);
             var owned = Game.Owned(c.id);

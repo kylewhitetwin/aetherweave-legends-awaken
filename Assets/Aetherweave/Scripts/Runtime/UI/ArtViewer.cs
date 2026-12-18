@@ -46,7 +46,7 @@ namespace Aetherweave
             var cg = chrome.gameObject.AddComponent<CanvasGroup>();
             zoom.chrome = cg;
 
-            var name = UI.Text(chrome, "<b>" + c.displayName + "</b>\n<size=26><color=#e8c46c><i>" + c.title + "</i></color></size>", 44, UI.Ink, TextAnchor.UpperLeft, true);
+            var name = UI.Text(chrome, "<b>" + c.displayName + "</b>\n<size=26><color=#e3b341><i>" + c.title + "</i></color></size>", 44, UI.Ink, TextAnchor.UpperLeft, true);
             UI.Shadow(name, 3);
             UI.Place(name.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -30), new Vector2(900, 110));
             var stars = AscensionUI.Stars(chrome, c, 34);
@@ -135,8 +135,8 @@ namespace Aetherweave
             var band = UI.Image(card, Color.white, UI.White, "Band");
             band.rectTransform.anchorMin = new Vector2(0, 0); band.rectTransform.anchorMax = new Vector2(1, 0); band.rectTransform.pivot = new Vector2(0.5f, 0);
             band.rectTransform.sizeDelta = new Vector2(0, 230);
-            var g = band.gameObject.AddComponent<UIGradient>(); g.top = new Color(0.04f, 0.02f, 0.08f, 0); g.bottom = new Color(0.04f, 0.02f, 0.08f, 0.92f);
-            var cn = UI.Text(card, "<b>" + c.displayName + "</b>\n<size=28><color=#e8c46c><i>" + c.title + "</i></color></size>", 52, UI.Ink, TextAnchor.LowerLeft, true);
+            var g = band.gameObject.AddComponent<UIGradient>(); g.top = new Color(0.049f, 0.041f, 0.034f, 0f); g.bottom = new Color(0.049f, 0.041f, 0.034f, 0.92f);
+            var cn = UI.Text(card, "<b>" + c.displayName + "</b>\n<size=28><color=#e3b341><i>" + c.title + "</i></color></size>", 52, UI.Ink, TextAnchor.LowerLeft, true);
             UI.Shadow(cn, 3);
             UI.Place(cn.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(60, 70), new Vector2(1200, 130));
             var cs = AscensionUI.Stars(card, c, 30);

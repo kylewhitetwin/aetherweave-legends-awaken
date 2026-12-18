@@ -122,7 +122,7 @@ namespace Aetherweave
             if (cur > 0) lines.Add(e.currencyName + "s  <b>+" + cur + "</b>");
             lines.Add("Gold  <b>+" + gold.ToString("N0") + "</b>");
             lines.Add("Hero EXP  <b>+" + xp.ToString("N0") + "</b> each (team)");
-            if (levelled.Count > 0) lines.Add("<color=#7ee0a0>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>");
+            if (levelled.Count > 0) lines.Add("<color=#35c48d>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>");
             return lines;
         }
 

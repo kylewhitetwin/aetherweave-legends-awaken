@@ -58,13 +58,13 @@ namespace Aetherweave
         public static string WeaponBadge(WeaponData d, CharacterData c)
         {
             int f = WeaponFit(d, c);
-            return f == 2 ? "<color=#ff9be0><b>★ Signature</b></color>" : f == 1 ? "<color=#7ee0a0><b>Class fit</b></color>" : "";
+            return f == 2 ? "<color=#ff9be0><b>★ Signature</b></color>" : f == 1 ? "<color=#35c48d><b>Class fit</b></color>" : "";
         }
 
         public static string RelicBadge(RelicItem r, CharacterData c)
         {
             int f = RelicFit(r, c);
-            return f >= 2 ? "<color=#7ee0a0><b>Best fit</b></color>" : f == 1 ? "<color=#bfe4ff><b>Good fit</b></color>" : "";
+            return f >= 2 ? "<color=#35c48d><b>Best fit</b></color>" : f == 1 ? "<color=#bfe4ff><b>Good fit</b></color>" : "";
         }
 
         // ---------- previews ----------
@@ -95,7 +95,7 @@ namespace Aetherweave
         static void Add(List<string> parts, string label, int d)
         {
             if (d == 0) return;
-            parts.Add((d > 0 ? "<color=#7ee0a0>" : "<color=#ff8a8a>") + label + " " + (d > 0 ? "+" : "−") + Mathf.Abs(d).ToString("N0") + "</color>");
+            parts.Add((d > 0 ? "<color=#35c48d>" : "<color=#ff8a8a>") + label + " " + (d > 0 ? "+" : "−") + Mathf.Abs(d).ToString("N0") + "</color>");
         }
 
         /// <summary>Base stat gains from the next level (equipment aside).</summary>

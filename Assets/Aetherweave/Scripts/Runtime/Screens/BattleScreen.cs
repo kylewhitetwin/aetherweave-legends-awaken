@@ -110,7 +110,7 @@ namespace Aetherweave
             hud.anchorMin = new Vector2(0, 1); hud.anchorMax = new Vector2(1, 1); hud.pivot = new Vector2(0.5f, 1);
             hud.sizeDelta = new Vector2(-40, 80); hud.anchoredPosition = new Vector2(0, -14);
             UI.HLayout(hud, 12, 0, TextAnchor.MiddleLeft);
-            var wv = UI.Panel(hud, new Color(0.06f, 0.03f, 0.1f, 0.85f));
+            var wv = UI.Panel(hud, new Color(0.07f, 0.058f, 0.049f, 0.85f));
             UI.Size(wv, 760, 66);
             waveText = UI.Text(wv.transform, "", 32, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Italic);
             UI.Fill(waveText.rectTransform, 24, 0, 16, 0);
@@ -133,7 +133,7 @@ namespace Aetherweave
         /// <summary>A small chart of elemental advantage: arrows point from each element to the one it beats.</summary>
         void BuildElementChart()
         {
-            var box = UI.Image(root, new Color(0.04f, 0.02f, 0.08f, 0.78f), UI.Rounded, "ElementChart");
+            var box = UI.Image(root, new Color(0.049f, 0.041f, 0.034f, 0.78f), UI.Rounded, "ElementChart");
             UI.Outline(box, UI.Line, 1);
             UI.Place(box.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(20, -92), new Vector2(220, 192));
             box.raycastTarget = false;
@@ -191,7 +191,7 @@ namespace Aetherweave
             dock.sizeDelta = new Vector2(0, 236); dock.anchoredPosition = Vector2.zero;
             var bg = UI.Image(dock, Color.white, UI.White, "Bg");
             UI.Fill(bg.rectTransform);
-            var g = bg.gameObject.AddComponent<UIGradient>(); g.top = new Color(0.03f, 0.01f, 0.06f, 0); g.bottom = new Color(0.03f, 0.01f, 0.06f, 0.92f);
+            var g = bg.gameObject.AddComponent<UIGradient>(); g.top = new Color(0.032f, 0.027f, 0.023f, 0f); g.bottom = new Color(0.032f, 0.027f, 0.023f, 0.92f);
             whoText = UI.Text(dock, "", 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Place(whoText.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(30, 150), new Vector2(1100, 44));
             hintText = UI.Text(dock, "", 22, UI.Mute);
@@ -214,7 +214,7 @@ namespace Aetherweave
             skillCd = UI.Text(skillShade.transform, "", 44, Color.white, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Fill(skillCd.rectTransform);
             var ub = ultBtn.GetComponent<Image>();
-            var ring = UI.Image(ub.transform, new Color(0.15f, 0.09f, 0.22f, 1), UI.Ring, "Ring");
+            var ring = UI.Image(ub.transform, new Color(0.184f, 0.152f, 0.128f, 1f), UI.Ring, "Ring");
             UI.Fill(ring.rectTransform, -10, -10, -10, -10);
             ultFill = UI.Image(ub.transform, new Color32(255, 208, 96, 255), UI.Ring, "Energy");
             UI.Fill(ultFill.rectTransform, -10, -10, -10, -10);
@@ -297,7 +297,7 @@ namespace Aetherweave
                     break;
                 case 1:
                     title = u.hero.skill.name;
-                    body = Cfg.DescribeSkill(u.hero.skill) + (u.cooldown > 0 ? "\n\n<color=#ff9a8a>Ready in " + u.cooldown + " turn" + (u.cooldown > 1 ? "s" : "") + ".</color>" : "\n\n<color=#7ee0a0>Ready.</color>");
+                    body = Cfg.DescribeSkill(u.hero.skill) + (u.cooldown > 0 ? "\n\n<color=#ff9a8a>Ready in " + u.cooldown + " turn" + (u.cooldown > 1 ? "s" : "") + ".</color>" : "\n\n<color=#35c48d>Ready.</color>");
                     break;
                 case 2:
                     title = u.hero.ultimate.name;
@@ -308,7 +308,7 @@ namespace Aetherweave
                     body = "Takes " + Mathf.RoundToInt(Cfg.defendDamageReduction * 100) + "% less damage until " + u.name + "'s next turn, and gains " + Cfg.energyOnDefend + " energy.";
                     break;
             }
-            GameRoot.I.Info(title, u.hero.portrait, Color.white, "<color=#bdb0c9>" + u.name + "</color>\n\n" + body);
+            GameRoot.I.Info(title, u.hero.portrait, Color.white, "<color=#cbb99e>" + u.name + "</color>\n\n" + body);
         }
 
         /// <summary>Long-press on a fighter: element, class, stats and what each status means.</summary>
@@ -317,11 +317,11 @@ namespace Aetherweave
             var sb = new System.Text.StringBuilder();
             string beats = "";
             foreach (Element e in System.Enum.GetValues(typeof(Element))) if (e != u.element && ElementInfo.Beats(u.element, e)) beats += (beats != "" ? ", " : "") + ElementInfo.Name(e);
-            sb.Append("<color=#bdb0c9>" + ElementInfo.Name(u.element) + (u.isHero ? "  ·  " + ClassInfo.Name(u.cls) : u.isBoss ? "  ·  Boss" : "") + "</color>");
-            if (beats != "") sb.Append("\n<color=#bdb0c9>Strong against " + beats + "</color>");
+            sb.Append("<color=#cbb99e>" + ElementInfo.Name(u.element) + (u.isHero ? "  ·  " + ClassInfo.Name(u.cls) : u.isBoss ? "  ·  Boss" : "") + "</color>");
+            if (beats != "") sb.Append("\n<color=#cbb99e>Strong against " + beats + "</color>");
             sb.Append("\n\nHP <b>" + Mathf.CeilToInt(u.hp).ToString("N0") + " / " + Mathf.CeilToInt(u.maxHp).ToString("N0") + "</b>" + (u.shield > 0 ? "  ·  shield " + Mathf.CeilToInt(u.shield) : ""));
             sb.Append("\nATK " + Mathf.RoundToInt(u.Stat(StatKind.ATK)) + "  ·  DEF " + Mathf.RoundToInt(u.Stat(StatKind.DEF)) + "  ·  SPD " + Mathf.RoundToInt(u.Stat(StatKind.SPD)));
-            if (u.isHero) sb.Append("\n\n<color=#e8c46c><b>Class passive</b></color>\n" + ClassInfo.Passive(u.cls));
+            if (u.isHero) sb.Append("\n\n<color=#e3b341><b>Class passive</b></color>\n" + ClassInfo.Passive(u.cls));
             var st = new System.Text.StringBuilder();
             if (u.taunt > 0) st.Append("\n<color=#ffe08a>Taunt</color>: enemies usually attack this fighter.");
             if (u.defending) st.Append("\n<color=#bfe4ff>Guard</color>: takes " + Mathf.RoundToInt(Cfg.defendDamageReduction * 100) + "% less damage until its next turn.");
@@ -330,7 +330,7 @@ namespace Aetherweave
             if (u.paralyzed > 0) st.Append("\n<color=#ffe45a>Paralyzed</color>: may lose its turns (" + u.paralyzed + " left).");
             if (u.counter) st.Append("\n<color=#ffd0f0>Counter</color>: strikes back at the next enemy hit.");
             foreach (var b in u.buffs) st.Append("\n" + (b.value > 0 ? "<color=#9f9>" : "<color=#f99>") + b.stat + (b.value > 0 ? " up " : " down ") + Mathf.RoundToInt(Mathf.Abs(b.value) * 100) + "%</color> for " + b.turns + " turn" + (b.turns != 1 ? "s" : "") + ".");
-            if (st.Length > 0) sb.Append("\n\n<color=#e8c46c><b>Status</b></color>" + st);
+            if (st.Length > 0) sb.Append("\n\n<color=#e3b341><b>Status</b></color>" + st);
             Sprite art = u.isHero && u.hero != null ? u.hero.portrait : u.enemy != null ? u.enemy.portrait : null;
             GameRoot.I.Info(u.name, art, Color.white, sb.ToString());
         }
@@ -531,7 +531,7 @@ namespace Aetherweave
                 UI.Fill(pb.rectTransform, 4, 4, 4, 4);
                 if (i < 2)
                 {
-                    var tag = UI.Image(holder.transform, i == 0 ? (Color)UI.Gold : new Color(0.08f, 0.04f, 0.12f, 0.9f), UI.Pill, "Tag");
+                    var tag = UI.Image(holder.transform, i == 0 ? (Color)UI.Gold : new Color(0.091f, 0.076f, 0.064f, 0.9f), UI.Pill, "Tag");
                     tag.raycastTarget = false;
                     UI.Place(tag.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 4), new Vector2(i == 0 ? 76 : 62, 24));
                     var tt = UI.Text(tag.transform, i == 0 ? "NOW" : "NEXT", i == 0 ? 17 : 15, i == 0 ? (Color)new Color32(58, 26, 0, 255) : Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
@@ -585,11 +585,7 @@ namespace Aetherweave
 
         static void SetStyle(Button b, bool on)
         {
-            var g = b.GetComponent<UIGradient>();
-            if (on) { g.top = UI.GoldLight; g.bottom = new Color32(185, 138, 53, 255); }
-            else { g.top = new Color32(69, 48, 95, 255); g.bottom = new Color32(29, 18, 49, 255); }
-            b.GetComponent<Image>().SetVerticesDirty();
-            b.GetComponentsInChildren<Text>(true)[0].color = on ? UI.DarkText : UI.Gold;
+            UI.SetStyle(b, on ? BtnStyle.Gold : BtnStyle.Dark);
         }
 
         Button retreatBtn;
@@ -1059,7 +1055,7 @@ namespace Aetherweave
             var o = UI.Fill(UI.Node("CutIn", fx));
             var dim = UI.Image(o, new Color(0, 0, 0, 0.55f), UI.White, "Dim"); UI.Fill(dim.rectTransform);
             var band = UI.Image(o, Color.white, UI.White, "Band");
-            var g = band.gameObject.AddComponent<UIGradient>(); g.top = enemy ? Color.Lerp(ElementInfo.Color(element), new Color32(120, 20, 40, 255), 0.5f) : ElementInfo.Color(element); g.bottom = new Color32(11, 6, 22, 255);
+            var g = band.gameObject.AddComponent<UIGradient>(); g.top = enemy ? Color.Lerp(ElementInfo.Color(element), new Color32(120, 20, 40, 255), 0.5f) : ElementInfo.Color(element); g.bottom = new Color32(14, 12, 10, 255);
             UI.Place(band.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(2600, 520));
             band.rectTransform.localEulerAngles = new Vector3(0, 0, enemy ? -7 : 7);
             for (int i = 0; i < 14; i++)
@@ -1193,11 +1189,11 @@ namespace Aetherweave
                 title.fontSize = 64;
                 GameRoot.ModalText(m, stage.id + " · " + stage.displayName, 26, UI.Mute);
                 int gemsLeft = Game.RepeatGemsLeft();
-                string rewards = "Aether Gems  <b>+" + gems + "</b>" + (first ? "  <color=#ffc54a>(first clear)</color>" : gemsLeft >= 0 ? "  <color=#bdb0c9>(" + (gems == 0 ? "daily repeat gems used up" : gemsLeft + " gem repeats left today") + ")</color>" : "") +
+                string rewards = "Aether Gems  <b>+" + gems + "</b>" + (first ? "  <color=#ffc54a>(first clear)</color>" : gemsLeft >= 0 ? "  <color=#cbb99e>(" + (gems == 0 ? "daily repeat gems used up" : gemsLeft + " gem repeats left today") + ")</color>" : "") +
                                  "\nGold  <b>+" + gold + "</b>\nHero EXP  <b>+" + xp + "</b> each\nBond  <b>+" + cfg.bondPerBattle + "</b> each";
-                if (levelled.Count > 0) rewards += "\n<color=#7ee0a0>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>";
+                if (levelled.Count > 0) rewards += "\n<color=#35c48d>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>";
                 if (bonds.Count > 0) rewards += "\n<color=#ff6a8a>Bond up: " + string.Join(", ", bonds.ToArray()) + "</color>";
-                rewards += "\nAccount EXP  <b>+" + (20 + stage.level * 2) + "</b>" + (levelsUp > 0 ? "  <color=#7ee0a0>Account level " + Account.Level + "! Stamina refilled</color>" : "");
+                rewards += "\nAccount EXP  <b>+" + (20 + stage.level * 2) + "</b>" + (levelsUp > 0 ? "  <color=#35c48d>Account level " + Account.Level + "! Stamina refilled</color>" : "");
                 if (first) foreach (var bs in Game.DB.bonusStories)
                     if (bs != null && bs.stage == stage.id && bs.hero != null && bs.story != null)
                         rewards += "\n<color=#ffc54a>Bonus story unlocked: " + bs.hero.ShortName + " · " + bs.story.title + "</color> <size=20>(hero page > Bond & Stories)</size>";
@@ -1276,7 +1272,7 @@ namespace Aetherweave
             GameRoot.ModalText(m, StageLabel, 26, UI.Mute);
             string rewards = string.Join("\n", lines.ToArray());
             rewards += (rewards.Length > 0 ? "\n" : "") + "Gold  <b>+" + gold + "</b>\nHero EXP  <b>+" + xp + "</b> each";
-            if (levelled.Count > 0) rewards += "\n<color=#7ee0a0>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>";
+            if (levelled.Count > 0) rewards += "\n<color=#35c48d>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>";
             if (bonds.Count > 0) rewards += "\n<color=#ff6a8a>Bond up: " + string.Join(", ", bonds.ToArray()) + "</color>";
             var rt = UI.Text(m, rewards, 28, UI.Ink, TextAnchor.UpperCenter);
             UI.Size(rt, -1, 250);
@@ -1304,8 +1300,8 @@ namespace Aetherweave
             foreach (var c in Trials.Team(trial)) if (Trials.IsGuest(trial, c)) names.Add(c.ShortName);
             string body = "You fought with " + string.Join(", ", names.ToArray()) + " at level " + Trials.Level + ".";
             if (gems > 0) body += "\n\nAether Gems  <b>+" + gems + "</b>  <color=#ffc54a>(first trial win)</color>";
-            else if (won) body += "\n\n<color=#bdb0c9>The first-win gems for this trial were already claimed.</color>";
-            else body += "\n\n<color=#bdb0c9>Trials give no other rewards and cost nothing, so try again any time.</color>";
+            else if (won) body += "\n\n<color=#cbb99e>The first-win gems for this trial were already claimed.</color>";
+            else body += "\n\n<color=#cbb99e>Trials give no other rewards and cost nothing, so try again any time.</color>";
             GameRoot.ModalText(m, body, 26);
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Summon", Leave, BtnStyle.Gold), 220, 68);
@@ -1328,7 +1324,7 @@ namespace Aetherweave
             GameRoot.ModalText(m, tower.displayName, 26, UI.Mute);
             string rewards = string.Join("\n", lines.ToArray());
             rewards += (rewards.Length > 0 ? "\n" : "") + "Gold  <b>+" + gold + "</b>\nHero EXP  <b>+" + xp + "</b> each";
-            if (levelled.Count > 0) rewards += "\n<color=#7ee0a0>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>";
+            if (levelled.Count > 0) rewards += "\n<color=#35c48d>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>";
             var rt = UI.Text(m, rewards, 28, UI.Ink, TextAnchor.UpperCenter);
             UI.Size(rt, -1, 230);
             int next = floor + 1;

@@ -42,7 +42,7 @@ namespace Aetherweave
                 if (current) UI.Outline(plate, d.accent, 3); else if (boss) UI.Outline(plate, new Color32(232, 84, 64, 200), 2);
                 var num = UI.Text(plate.transform, (i + 1).ToString(), 32, done || current ? UI.Gold : UI.Mute, TextAnchor.MiddleCenter, true, FontStyle.Bold);
                 UI.Place(num.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(64, 60));
-                var nm = UI.Text(plate.transform, "Floor " + (i + 1) + (boss ? "  ·  <color=#ff8a7a>Guardian</color>" : "") + "\n<size=17><color=#bdb0c9>Enemy level " + (stg != null ? stg.level : 0) + " · relic " + OddsShort(d, i + 1) + "</color></size>", 21, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+                var nm = UI.Text(plate.transform, "Floor " + (i + 1) + (boss ? "  ·  <color=#ff8a7a>Guardian</color>" : "") + "\n<size=17><color=#cbb99e>Enemy level " + (stg != null ? stg.level : 0) + " · relic " + OddsShort(d, i + 1) + "</color></size>", 21, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
                 UI.Fill(nm.rectTransform, 78, 4, 110, 4);
                 var s2 = UI.Text(plate.transform, done ? "Cleared" : current ? "Next" : "", 19, done ? UI.Green : UI.Gold, TextAnchor.MiddleRight, false, FontStyle.Bold);
                 UI.Fill(s2.rectTransform, 0, 0, 14, 0);
@@ -114,7 +114,7 @@ namespace Aetherweave
             {
                 // the result: today's relic as a card (or why there isn't one)
                 var r = Relics.Item(st.relicUid);
-                var rc = UI.Panel(body, new Color32(26, 16, 40, 240));
+                var rc = UI.Panel(body, new Color32(33, 27, 23, 240));
                 UI.Size(rc, -1, 140);
                 if (r != null)
                 {
@@ -123,13 +123,13 @@ namespace Aetherweave
                     UI.Place(glow.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(80, 0), new Vector2(200, 200));
                     var ic = UI.Image(rc.transform, UI.RarityColor(r.rarity), Relics.Icon(r), "Relic"); ic.preserveAspect = true;
                     UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(80, 0), new Vector2(110, 110));
-                    var rt = UI.Text(rc.transform, "<size=20><color=#bdb0c9>Today's relic</color></size>\n" + HeroDetailScreen.RelicLine(r), 26, UI.Ink, TextAnchor.MiddleLeft);
+                    var rt = UI.Text(rc.transform, "<size=20><color=#cbb99e>Today's relic</color></size>\n" + HeroDetailScreen.RelicLine(r), 26, UI.Ink, TextAnchor.MiddleLeft);
                     UI.Fill(rt.rectTransform, 160, 8, 16, 8);
                     UI.Hold(rc, () => GameRoot.I.Info(r.name, Relics.Icon(r), UI.RarityColor(r.rarity), HeroDetailScreen.RelicLine(r) + "\n\nEquip it from the Relic dropdown on any hero's Stats tab."));
                 }
                 else
                 {
-                    var rt = UI.Text(rc.transform, "<b>No relic today</b>\n<size=22><color=#bdb0c9>A relic needs at least one cleared floor. Level up your team or try a Healer or Guardian, then come back tomorrow.</color></size>", 26, UI.Ink, TextAnchor.MiddleLeft);
+                    var rt = UI.Text(rc.transform, "<b>No relic today</b>\n<size=22><color=#cbb99e>A relic needs at least one cleared floor. Level up your team or try a Healer or Guardian, then come back tomorrow.</color></size>", 26, UI.Ink, TextAnchor.MiddleLeft);
                     UI.Fill(rt.rectTransform, 24, 8, 16, 8);
                 }
                 var nt = UI.Text(body, "The dungeon reshapes itself at midnight.", 22, UI.Mute); UI.Size(nt, -1, 34);

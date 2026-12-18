@@ -65,11 +65,11 @@ namespace Aetherweave
             }
 
             // the final reward
-            var fin = UI.Panel(m, new Color32(46, 26, 58, 235));
+            var fin = UI.Panel(m, new Color32(53, 44, 37, 235));
             UI.Size(fin, -1, 100);
             UI.Outline(fin, UI.Gold, 2);
             int got2 = WeaversPath.ClaimedCount();
-            var ft = UI.Text(fin.transform, "<b>Final reward: 4-Star Selector</b>\n<size=22><color=#bdb0c9>Choose any 4-star hero from the standard banner. " + got2 + " / " + WeaversPath.FinalNeeded + " missions claimed.</color></size>", 28, UI.Gold, TextAnchor.MiddleLeft, true);
+            var ft = UI.Text(fin.transform, "<b>Final reward: 4-Star Selector</b>\n<size=22><color=#cbb99e>Choose any 4-star hero from the standard banner. " + got2 + " / " + WeaversPath.FinalNeeded + " missions claimed.</color></size>", 28, UI.Gold, TextAnchor.MiddleLeft, true);
             UI.Fill(ft.rectTransform, 24, 8, 260, 8);
             var fb = UI.Button(fin.transform, "Claim", () =>
             {

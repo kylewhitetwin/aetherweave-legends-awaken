@@ -58,7 +58,7 @@ namespace Aetherweave
             var s = Game.Save;
             var wt = UI.Text(wallet.transform,
                 "<b>Wallet</b>\n" + s.gems.ToString("N0") + " gems   ·   " + s.gold.ToString("N0") + " gold\n" +
-                "<color=#bdb0c9>Tickets " + s.tickets + " · Fang Crystals " + s.fangCrystals + " · Moonglints " + s.moonglints + "\nTotems  Gold " + s.totem5 + " · Silver " + s.totem4 + " · Bronze " + s.totem3 + "\nTonics " + s.tonics + " · Treats " + s.treats + " · Drinks " + s.staminaDrinks + " · Scrolls " + s.scrolls + " · Tomes " + s.tomes + (s.selectors > 0 ? " · Selector " + s.selectors : "") + "</color>",
+                "<color=#cbb99e>Tickets " + s.tickets + " · Fang Crystals " + s.fangCrystals + " · Moonglints " + s.moonglints + "\nTotems  Gold " + s.totem5 + " · Silver " + s.totem4 + " · Bronze " + s.totem3 + "\nTonics " + s.tonics + " · Treats " + s.treats + " · Drinks " + s.staminaDrinks + " · Scrolls " + s.scrolls + " · Tomes " + s.tomes + (s.selectors > 0 ? " · Selector " + s.selectors : "") + "</color>",
                 21, UI.Ink, TextAnchor.UpperLeft);
             UI.Fill(wt.rectTransform, 18, 12, 14, 10);
             var ev = Game.DB.ActiveEvent;
@@ -194,7 +194,7 @@ namespace Aetherweave
 
         void HeroTotemCard(Transform parent, CharacterData c)
         {
-            var card = UI.Image(parent, new Color32(26, 16, 40, 245), UI.Rounded, "Totem_" + c.id);
+            var card = UI.Image(parent, new Color32(33, 27, 23, 245), UI.Rounded, "Totem_" + c.id);
             AscensionUI.Border(card, c, 2);
             var pb = Widgets.PortraitBox(card.transform, c.GetPortrait(0), c.GetTint(0));
             UI.Place(pb.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(150, 150));
@@ -208,7 +208,7 @@ namespace Aetherweave
             var h = Game.Owned(c.id);
             int cost; string why;
             Ascension.CanAscend(c, out cost, out why);
-            var t = UI.Text(card.transform, "<b>" + c.ShortName + "</b> <color=#ffc54a>+" + h.awakening + "</color>\n<size=18><color=#bdb0c9>Owned " + Ascension.Totems(c.id) + (cost > 0 ? " · next rank " + cost : " · max rank") + "</color></size>", 22, UI.Ink, TextAnchor.UpperCenter);
+            var t = UI.Text(card.transform, "<b>" + c.ShortName + "</b> <color=#ffc54a>+" + h.awakening + "</color>\n<size=18><color=#cbb99e>Owned " + Ascension.Totems(c.id) + (cost > 0 ? " · next rank " + cost : " · max rank") + "</color></size>", 22, UI.Ink, TextAnchor.UpperCenter);
             UI.Place(t.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -194), new Vector2(240, 64));
             int left = Shop.HeroTotemLeft(c);
             int price = Shop.HeroTotemPrice(c);
@@ -247,7 +247,7 @@ namespace Aetherweave
             bool soldOut = left == 0;
             Color rim = item.price <= 0 ? UI.Green : item.kind == ShopItemKind.Selector ? UI.Gold
                 : item.kind == ShopItemKind.Totem5 ? UI.RarityColor(5) : item.kind == ShopItemKind.Totem4 ? UI.RarityColor(4) : item.kind == ShopItemKind.Totem3 ? UI.RarityColor(3) : UI.Line;
-            var card = UI.Image(parent, new Color32(26, 16, 40, 245), UI.Rounded, "Item_" + item.id);
+            var card = UI.Image(parent, new Color32(33, 27, 23, 245), UI.Rounded, "Item_" + item.id);
             UI.Outline(card, rim, 2);
             var glow = UI.Image(card.transform, UI.Gold * new Color(1, 1, 1, 0.28f), UI.Soft, "Glow");
             UI.Place(glow.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -95), new Vector2(260, 200));

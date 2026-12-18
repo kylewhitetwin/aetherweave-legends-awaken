@@ -246,7 +246,7 @@ namespace Aetherweave.EditorTools
                 foreach (var kv in r.damage) { float v; dmg.TryGetValue(kv.Key, out v); dmg[kv.Key] = v + kv.Value; }
             }
             float rate = wins / (float)runs;
-            string verdict = rate >= 0.95f ? "<color=#7ee0a0>comfortable</color>" : rate >= 0.6f ? "<color=#ffd060>fair</color>" : rate >= 0.25f ? "<color=#ffa050>hard</color>" : "<color=#ff6060>wall</color>";
+            string verdict = rate >= 0.95f ? "<color=#35c48d>comfortable</color>" : rate >= 0.6f ? "<color=#ffd060>fair</color>" : rate >= 0.25f ? "<color=#ffa050>hard</color>" : "<color=#ff6060>wall</color>";
             int power = 0;
             foreach (var h in team) power += h.stats.Power;
             string line = "<b>" + s.id + " " + s.displayName + "</b>   win " + Mathf.RoundToInt(rate * 100) + "%  (" + verdict + ")   avg rounds " + (rounds / (float)runs).ToString("0.0") + "   heroes lost " + (deaths / (float)runs).ToString("0.0") + "   team power " + power + " vs recommended " + s.RecommendedPower;

@@ -49,13 +49,13 @@ namespace Aetherweave
             bg = UI.Cover(root, scene.background != null ? scene.background : Game.DB.Background("ruins"), Color.white);
             var shade = UI.Image(root, Color.white, UI.White, "Shade");
             UI.Fill(shade.rectTransform);
-            var sg = shade.gameObject.AddComponent<UIGradient>(); sg.top = new Color(0, 0, 0, 0); sg.bottom = new Color(0.02f, 0.01f, 0.05f, 0.7f);
+            var sg = shade.gameObject.AddComponent<UIGradient>(); sg.top = new Color(0, 0, 0, 0); sg.bottom = new Color(0.026f, 0.022f, 0.018f, 0.7f);
             art = UI.FadedArt(root, null, Color.white);
             UI.Place(art.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(980, 980));
             art.color = new Color(1, 1, 1, 0);
             UI.Hit(root, Advance);
 
-            box = UI.Panel(root, new Color32(18, 10, 32, 245)).rectTransform;
+            box = UI.Panel(root, new Color32(22, 18, 16, 245)).rectTransform;
             UI.Place(box, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(1500, 230));
             UI.Outline(box.GetComponent<Image>(), UI.GoldDark, 2);
             UI.Click(box.GetComponent<Image>(), Advance, false);
@@ -78,7 +78,7 @@ namespace Aetherweave
             top.sizeDelta = new Vector2(-48, 70); top.anchoredPosition = new Vector2(0, -20);
             UI.HLayout(top, 12, 0, TextAnchor.MiddleLeft);
             var tag = UI.Tag(top, (label ?? (owner != null ? owner.displayName + " · Episode " + (episode + 1) : "Story")) + "  ·  " + scene.title);
-            tag.transform.parent.GetComponent<Image>().color = new Color(0.04f, 0.02f, 0.08f, 0.85f);
+            tag.transform.parent.GetComponent<Image>().color = new Color(0.049f, 0.041f, 0.034f, 0.85f);
             UI.Size(tag.transform.parent.GetComponent<Image>(), Mathf.Max(200, tag.text.Length * 11 + 40), 44);
             var spacer = UI.Node("Spacer", top); UI.Size(spacer, -1, -1, 1);
             UI.Size(UI.Button(top, "Log", ShowLog, BtnStyle.Dark, 22), 120, 54);
@@ -90,7 +90,7 @@ namespace Aetherweave
         IEnumerator Run(string label)
         {
             box.gameObject.SetActive(false);
-            var card = UI.Image(root, new Color(0.02f, 0.01f, 0.05f, 0.6f), UI.White, "TitleCard");
+            var card = UI.Image(root, new Color(0.026f, 0.022f, 0.018f, 0.6f), UI.White, "TitleCard");
             UI.Fill(card.rectTransform);
             card.raycastTarget = false;
             var head = UI.Text(card.transform, (label ?? (episode >= 0 ? "EPISODE " + (episode + 1) : "STORY")).ToUpperInvariant(), 28, UI.Gold, TextAnchor.MiddleCenter, true);
@@ -261,7 +261,7 @@ namespace Aetherweave
                 }
                 box.gameObject.SetActive(false);
                 top.gameObject.SetActive(false);
-                var dim = UI.Image(root, new Color(0.02f, 0.01f, 0.05f, 0.6f), UI.White, "Dim");
+                var dim = UI.Image(root, new Color(0.026f, 0.022f, 0.018f, 0.6f), UI.White, "Dim");
                 UI.Fill(dim.rectTransform); dim.raycastTarget = true;
                 var p = UI.Panel(root);
                 UI.Place(p.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(760, 340));
@@ -285,7 +285,7 @@ namespace Aetherweave
 
         static string LogLine(string speaker, string text, bool narration)
         {
-            if (narration || string.IsNullOrEmpty(speaker)) return "<i><color=#d8cfe6>" + text + "</color></i>";
+            if (narration || string.IsNullOrEmpty(speaker)) return "<i><color=#e8dccb>" + text + "</color></i>";
             return "<b><color=#ffc54a>" + speaker + "</color></b>\n" + text;
         }
 

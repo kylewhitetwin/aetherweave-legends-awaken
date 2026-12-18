@@ -62,16 +62,16 @@ namespace Aetherweave
                 var dot = UI.Image(b.transform, UI.Red, UI.Circle, "New");
                 UI.Place(dot.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(26, 0), new Vector2(18, 18));
             }
-            var t = UI.Text(b.transform, "<b>" + mail.title + "</b>\n<size=20><color=#bdb0c9>From " + mail.from + "  ·  " + mail.date + "</color></size>", 28, mail.read ? UI.Mute : UI.Ink, TextAnchor.MiddleLeft);
+            var t = UI.Text(b.transform, "<b>" + mail.title + "</b>\n<size=20><color=#cbb99e>From " + mail.from + "  ·  " + mail.date + "</color></size>", 28, mail.read ? UI.Mute : UI.Ink, TextAnchor.MiddleLeft);
             UI.Fill(t.rectTransform, 50, 6, 380, 6);
             string right;
-            if (!mail.HasRewards) right = "<color=#bdb0c9>Message</color>";
-            else if (mail.claimed) right = "<color=#7ee0a0>Claimed</color>";
+            if (!mail.HasRewards) right = "<color=#cbb99e>Message</color>";
+            else if (mail.claimed) right = "<color=#35c48d>Claimed</color>";
             else
             {
                 var parts = new List<string>();
                 foreach (var r in mail.rewards) parts.Add(MailSys.RewardText(r));
-                right = "<color=#e8c46c>" + string.Join("\n", parts.ToArray()) + "</color>";
+                right = "<color=#e3b341>" + string.Join("\n", parts.ToArray()) + "</color>";
             }
             var rt = UI.Text(b.transform, right, 22, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold);
             UI.Fill(rt.rectTransform, 0, 6, 24, 6);
@@ -112,7 +112,7 @@ namespace Aetherweave
 
         static void RewardChip(Transform parent, MailReward r, bool claimed)
         {
-            var p = UI.Panel(parent, new Color32(26, 16, 40, 240));
+            var p = UI.Panel(parent, new Color32(33, 27, 23, 240));
             UI.Size(p, 300, 110);
             var icon = AccountScreen.IconFor(r.kind);
             if (icon != null)

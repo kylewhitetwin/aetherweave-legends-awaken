@@ -345,7 +345,7 @@ namespace Aetherweave
                 var row = Widgets.Row(m, 110, 20);
                 var ic = UI.Image(row, Color.white, Game.DB.MenuIcon(r.icon), "Icon"); ic.preserveAspect = true; UI.Size(ic, 96, 96);
                 if (ic.sprite == null) { ic.sprite = UI.Star; ic.color = UI.Gold; }
-                var t = UI.Text(row, "<b>" + r.name + "</b>\n<size=22><color=#bdb0c9>" + r.desc + "</color></size>", 30, UI.Gold, TextAnchor.MiddleLeft, true);
+                var t = UI.Text(row, "<b>" + r.name + "</b>\n<size=22><color=#cbb99e>" + r.desc + "</color></size>", 30, UI.Gold, TextAnchor.MiddleLeft, true);
                 UI.Size(t, 780, 110);
             }
             var br = GameRoot.ButtonRow(m);
@@ -386,7 +386,7 @@ namespace Aetherweave
             dims = new Image[4];
             for (int i = 0; i < 4; i++)
             {
-                dims[i] = UI.Image(layer, new Color(0.02f, 0.01f, 0.05f, 0.62f), UI.White, "Dim" + i);
+                dims[i] = UI.Image(layer, new Color(0.026f, 0.022f, 0.018f, 0.62f), UI.White, "Dim" + i);
                 dims[i].raycastTarget = true;
                 var rt = dims[i].rectTransform; rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f); rt.pivot = new Vector2(0, 0);
             }
@@ -408,7 +408,7 @@ namespace Aetherweave
             pointer = pimg.rectTransform;
             pointer.anchorMin = pointer.anchorMax = new Vector2(0.5f, 0.5f); pointer.sizeDelta = new Vector2(90, 90);
 
-            var p = UI.Panel(layer, new Color32(26, 16, 40, 246));
+            var p = UI.Panel(layer, new Color32(33, 27, 23, 246));
             UI.Outline(p, UI.Gold, 2);
             panel = p.rectTransform;
             panel.anchorMin = panel.anchorMax = new Vector2(0.5f, 0.5f); panel.pivot = new Vector2(0.5f, 0.5f);
@@ -539,7 +539,7 @@ namespace Aetherweave
                 UI.Fill(pb.rectTransform, 3, 3, 3, 3);
                 var ei = UI.ElementIcon(fr.transform, c.element, 30);
                 UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), new Vector2(30, 30));
-                var nm = UI.Text(card.transform, "<b>" + c.ShortName + "</b>\n<size=20><color=#bdb0c9>" + ElementInfo.Name(c.element) + " · " + ClassInfo.Name(c.Class) + "</color></size>", 26, UI.Gold, TextAnchor.UpperLeft, true);
+                var nm = UI.Text(card.transform, "<b>" + c.ShortName + "</b>\n<size=20><color=#cbb99e>" + ElementInfo.Name(c.element) + " · " + ClassInfo.Name(c.Class) + "</color></size>", 26, UI.Gold, TextAnchor.UpperLeft, true);
                 UI.Place(nm.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(176, -14), new Vector2(214, 90));
                 var role = UI.Text(card.transform, Tutorial.RoleLine(c.Class), 18, UI.Ink, TextAnchor.UpperLeft);
                 UI.Place(role.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(176, -104), new Vector2(214, 110));
@@ -600,7 +600,7 @@ namespace Aetherweave
         {
             var p = UI.Panel(content);
             UI.Size(p, -1, 150);
-            var t = UI.Text(p.transform, "<b>" + title + "</b>\n<size=21><color=#d8cfe6>" + body + "</color></size>", 28, UI.Gold, TextAnchor.UpperLeft, true);
+            var t = UI.Text(p.transform, "<b>" + title + "</b>\n<size=21><color=#e8dccb>" + body + "</color></size>", 28, UI.Gold, TextAnchor.UpperLeft, true);
             UI.Fill(t.rectTransform, 20, 12, scene != null ? 220 : 20, 10);
             if (scene != null)
             {

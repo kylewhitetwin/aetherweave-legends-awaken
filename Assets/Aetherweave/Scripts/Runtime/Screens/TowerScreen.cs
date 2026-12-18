@@ -29,7 +29,7 @@ namespace Aetherweave
         {
             if (t == null || t.floors.Count == 0) { GameRoot.I.Navigate(ScreenId.Events); return; }
             UI.Cover(root, t.background, new Color(0.5f, 0.48f, 0.58f, 1f));
-            var dim = UI.Image(root, new Color(0.02f, 0.01f, 0.06f, 0.55f), UI.White, "Dim");
+            var dim = UI.Image(root, new Color(0.028f, 0.023f, 0.019f, 0.55f), UI.White, "Dim");
             UI.Fill(dim.rectTransform);
 
             // header
@@ -48,7 +48,7 @@ namespace Aetherweave
 
         void BuildColumn(int cleared)
         {
-            var colBox = UI.Image(root, new Color(0.05f, 0.03f, 0.09f, 0.85f), UI.Rounded, "Tower");
+            var colBox = UI.Image(root, new Color(0.064f, 0.053f, 0.045f, 0.85f), UI.Rounded, "Tower");
             UI.Outline(colBox, t.accent, 2);
             var rt = colBox.rectTransform;
             rt.anchorMin = new Vector2(0, 0); rt.anchorMax = new Vector2(0, 1); rt.pivot = new Vector2(0, 0.5f);
@@ -60,7 +60,7 @@ namespace Aetherweave
                 int idx = i;
                 var f = t.floors[i];
                 bool open = TowerSys.Unlocked(t, i), done = i < cleared, boss = (i + 1) % 5 == 0;
-                Color bg = i == sel ? new Color(t.accent.r * 0.45f, t.accent.g * 0.45f, t.accent.b * 0.45f, 0.95f) : done ? new Color(0.12f, 0.2f, 0.16f, 0.9f) : open ? new Color(0.16f, 0.1f, 0.24f, 0.95f) : new Color(0.08f, 0.06f, 0.1f, 0.9f);
+                Color bg = i == sel ? new Color(t.accent.r * 0.45f, t.accent.g * 0.45f, t.accent.b * 0.45f, 0.95f) : done ? new Color(0.12f, 0.2f, 0.16f, 0.9f) : open ? new Color(0.201f, 0.166f, 0.14f, 0.95f) : new Color(0.08f, 0.06f, 0.1f, 0.9f);
                 var plate = UI.Image(content, bg, UI.Rounded, "Floor" + (i + 1));
                 UI.Size(plate, -1, boss ? 88 : 72);
                 if (i == sel) UI.Outline(plate, t.accent, 3);
@@ -68,7 +68,7 @@ namespace Aetherweave
                 var num = UI.Text(plate.transform, (i + 1).ToString(), boss ? 38 : 32, open ? UI.Gold : UI.Mute, TextAnchor.MiddleCenter, true, FontStyle.Bold);
                 UI.Place(num.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(70, 60));
                 string label = "Floor " + (i + 1) + (boss ? "  ·  <color=#ff8a7a>Boss</color>" : "");
-                var nm = UI.Text(plate.transform, label + "\n<size=17><color=#bdb0c9>" + (f.stage != null ? "Enemy level " + f.stage.level : "") + "</color></size>", 22, open ? UI.Ink : UI.Mute, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+                var nm = UI.Text(plate.transform, label + "\n<size=17><color=#cbb99e>" + (f.stage != null ? "Enemy level " + f.stage.level : "") + "</color></size>", 22, open ? UI.Ink : UI.Mute, TextAnchor.MiddleLeft, false, FontStyle.Bold);
                 UI.Fill(nm.rectTransform, 84, 4, 150, 4);
                 if (t.rule == TowerRule.SingleElement)
                 {
@@ -98,7 +98,7 @@ namespace Aetherweave
         {
             int i = Selected;
             var f = t.floors[i];
-            var panel = UI.Panel(root, new Color(0.05f, 0.03f, 0.09f, 0.88f));
+            var panel = UI.Panel(root, new Color(0.064f, 0.053f, 0.045f, 0.88f));
             var rt = panel.rectTransform;
             rt.anchorMin = new Vector2(0, 0); rt.anchorMax = new Vector2(1, 1);
             rt.offsetMin = new Vector2(630, 30); rt.offsetMax = new Vector2(-40, -136);
@@ -139,14 +139,14 @@ namespace Aetherweave
                     }
             }
             bool done = i < cleared;
-            var rw = UI.Text(panel.transform, (done ? "<color=#7ee0a0>First-clear rewards claimed:</color> " : "<color=#ffc54a>First clear:</color> ") + TowerSys.RewardsText(f), 24, UI.Ink);
+            var rw = UI.Text(panel.transform, (done ? "<color=#35c48d>First-clear rewards claimed:</color> " : "<color=#ffc54a>First clear:</color> ") + TowerSys.RewardsText(f), 24, UI.Ink);
             UI.Size(rw, -1, 40);
 
             Widgets.MiniTeam(panel.transform, Rebuild, c => t.Allows(c, f));
 
             string problem = TowerSys.TeamProblem(t, i);
             bool open = TowerSys.Unlocked(t, i);
-            var status = UI.Text(panel.transform, !open ? "Clear floor " + i + " first." : problem != null ? "<color=#ff9a8a>" + problem + "</color>" : "<color=#7ee0a0>Your team meets the rule.</color>", 24, UI.Ink);
+            var status = UI.Text(panel.transform, !open ? "Clear floor " + i + " first." : problem != null ? "<color=#ff9a8a>" + problem + "</color>" : "<color=#35c48d>Your team meets the rule.</color>", 24, UI.Ink);
             UI.Size(status, -1, 36);
             var br = Widgets.Row(panel.transform, 72, 14);
             var go = UI.Button(br, done ? "Challenge again" : "Challenge floor " + (i + 1), () => TowerSys.Start(t, i), BtnStyle.Gold, 28);

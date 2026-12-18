@@ -271,7 +271,8 @@ namespace Aetherweave
         public bool On { get; private set; }
         UIGradient g;
         Color top, bottom;
-        Image shade;
+        Image shade, trim;
+        Color trimColor;
         readonly List<RectTransform> content = new List<RectTransform>();
         readonly List<Vector2> homes = new List<Vector2>();
 
@@ -280,16 +281,18 @@ namespace Aetherweave
             if (g != null) return;
             g = GetComponent<UIGradient>();
             if (g != null) { top = g.top; bottom = g.bottom; }
+            var tr = transform.Find(UI.TrimName);
+            if (tr != null) { trim = tr.GetComponent<Image>(); if (trim != null) trimColor = trim.color; }
             foreach (Transform ch in transform)
             {
                 var r = ch as RectTransform;
-                if (r == null || ch.name == "TouchPad") continue;
+                if (r == null || ch.name == "TouchPad" || ch.name == UI.TrimName) continue;
                 content.Add(r); homes.Add(r.anchoredPosition);
             }
             shade = UI.Image(transform, new Color(0, 0, 0, 0.35f), UI.White, "PressShade");
             shade.raycastTarget = false;
             UI.Place(shade.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(0, 6));
-            shade.rectTransform.anchorMax = new Vector2(1, 1); shade.rectTransform.offsetMin = new Vector2(6, -8); shade.rectTransform.offsetMax = new Vector2(-6, -2);
+            shade.rectTransform.anchorMax = new Vector2(1, 1); shade.rectTransform.offsetMin = new Vector2(16, -9); shade.rectTransform.offsetMax = new Vector2(-16, -3); // inside the stepped corners
             var le = shade.gameObject.AddComponent<LayoutElement>(); le.ignoreLayout = true;
         }
 
@@ -305,6 +308,7 @@ namespace Aetherweave
             }
             for (int i = 0; i < content.Count; i++) if (content[i] != null) content[i].anchoredPosition = homes[i] + (on ? new Vector2(0, -3) : Vector2.zero);
             shade.gameObject.SetActive(on);
+            if (trim != null) trim.color = on ? UI.GoldBright : trimColor; // the current tab is picked out in gold
         }
     }
 }

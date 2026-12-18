@@ -194,8 +194,8 @@ namespace Aetherweave
             var bg = UI.Image(topBar, Color.white, UI.White, "Bar");
             UI.Fill(bg.rectTransform);
             var gr = bg.gameObject.AddComponent<UIGradient>();
-            gr.top = new Color32(30, 17, 52, 255); gr.bottom = new Color32(18, 10, 32, 255);
-            var line = UI.Image(topBar, UI.Line, UI.White, "Line");
+            gr.top = new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.97f); gr.bottom = new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.86f);
+            var line = UI.Image(topBar, UI.SandstoneDark, UI.White, "Line");
             UI.Place(line.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(4000, 2));
             line.rectTransform.anchorMin = new Vector2(0, 0); line.rectTransform.anchorMax = new Vector2(1, 0); line.rectTransform.sizeDelta = new Vector2(0, 2);
 
@@ -233,8 +233,8 @@ namespace Aetherweave
             {
                 var sid = navs[n];
                 // phones get taller, thumb-sized tabs; the bar is 96 tall either way
-                // Events is gold so the live event stands out; Summon is teal
-                var style = sid == ScreenId.Events ? BtnStyle.Gold : sid == ScreenId.Summon ? BtnStyle.Teal : BtnStyle.Ghost;
+                // Events hangs as a red woven banner; Summon is the only aether (turquoise) tablet in the bar
+                var style = sid == ScreenId.Events ? BtnStyle.Banner : sid == ScreenId.Summon ? BtnStyle.Teal : BtnStyle.Ghost;
                 var b = UI.Button(row, sid.ToString(), () => NavTap(sid), style, phone ? 25 : 22);
                 UI.Size(b, phone ? 178 : 170, phone ? 76 : 58);
                 UI.IconLabel(b, Game.DB != null ? Game.DB.MenuIcon(icons[n]) : null, phone ? 46 : 40);
@@ -251,7 +251,7 @@ namespace Aetherweave
                 }
             }
             var spacer = UI.Node("Spacer", row); UI.Size(spacer, -1, -1, 1);
-            staminaText = Counter(row, new Color32(127, 224, 122, 255));
+            staminaText = Counter(row, UI.JadeBright);
             var stPill = (RectTransform)staminaText.transform.parent;
             var stBtn = stPill.gameObject.AddComponent<Button>();
             stBtn.transition = Selectable.Transition.None;
@@ -259,8 +259,8 @@ namespace Aetherweave
             if (phone) UI.TouchPad(stPill, 6);
             var plus = UI.Text(staminaText.transform.parent, "+", 26, UI.Green, TextAnchor.MiddleRight, false, FontStyle.Bold);
             UI.Fill(plus.rectTransform, 0, 0, 10, 2);
-            gemsText = Counter(row, new Color32(122, 216, 255, 255));
-            goldText = Counter(row, new Color32(240, 192, 80, 255));
+            gemsText = Counter(row, new Color32(111, 195, 255, 255));
+            goldText = Counter(row, UI.Gold);
             // settings (sound lives inside): a drawn gear, in the old sound button's spot
             var gear = UI.Button(row, null, ShowSettings, BtnStyle.Dark);
             UI.Size(gear, phone ? 72 : 58, phone ? 72 : 58);
@@ -269,8 +269,8 @@ namespace Aetherweave
 
         Text Counter(Transform row, Color dot)
         {
-            var p = UI.Image(row, new Color(0, 0, 0, 0.4f), UI.Pill, "Counter");
-            UI.Outline(p, UI.Line, 1);
+            var p = UI.Image(row, UI.Panel1, UI.Pill, "Counter");
+            UI.Trim(p, UI.Sandstone);
             UI.Size(p, 158, UI.Phone ? 64 : 54);
             var d = UI.Image(p.transform, dot, UI.Diamond, "Icon");
             UI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(30, 30));
@@ -284,7 +284,7 @@ namespace Aetherweave
             if (Game.Save == null || gemsText == null) return;
             gemsText.text = Game.Save.gems.ToString("N0");
             staminaText.text = Account.Stamina + "/" + Account.MaxStamina;
-            playerText.text = Game.Save.playerName + "\n<size=17><color=#e8c46c>Lv " + Account.Level + "</color></size>";
+            playerText.text = Game.Save.playerName + "\n<size=17><color=#e3b341>Lv " + Account.Level + "</color></size>";
             var comp = Account.AvatarHero();
             avatar.sprite = comp != null ? comp.portrait : null;
             avatar.color = comp != null ? Color.white : Color.clear;
@@ -406,7 +406,7 @@ namespace Aetherweave
         public RectTransform Modal(float width = 900)
         {
             var o = UI.Fill(UI.Node("Modal", modalLayer));
-            var dim = UI.Image(o, new Color(0.02f, 0.01f, 0.05f, 0.8f), null, "Dim");
+            var dim = UI.Image(o, new Color(0.026f, 0.022f, 0.018f, 0.8f), null, "Dim");
             UI.Fill(dim.rectTransform);
             dim.raycastTarget = true;
             var panel = UI.Panel(o);
@@ -437,7 +437,7 @@ namespace Aetherweave
         public RectTransform Popup()
         {
             var o = UI.Fill(UI.Node("Popup", modalLayer));
-            var block = UI.Image(o, new Color(0.02f, 0.01f, 0.05f, 0.35f), null, "Outside");
+            var block = UI.Image(o, new Color(0.026f, 0.022f, 0.018f, 0.35f), null, "Outside");
             UI.Fill(block.rectTransform);
             UI.Click(block, CloseModal, false);
             modals.Push(o.gameObject);
@@ -454,7 +454,7 @@ namespace Aetherweave
             RectTransformUtility.ScreenPointToLocalPointInRectangle(root, RectTransformUtility.WorldToScreenPoint(null, corners[0]), null, out bl);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(root, RectTransformUtility.WorldToScreenPoint(null, corners[2]), null, out tr);
             var half = root.rect.size * 0.5f;
-            var panel = UI.Panel(root, new Color32(26, 16, 40, 252));
+            var panel = UI.Panel(root, new Color32(33, 27, 23, 252));
             UI.Outline(panel, UI.Gold, 2);
             var prt = panel.rectTransform;
             prt.anchorMin = prt.anchorMax = new Vector2(0.5f, 0.5f);
@@ -516,7 +516,7 @@ namespace Aetherweave
 
         public void Toast(string s)
         {
-            var p = UI.Panel(toastLayer, new Color32(20, 10, 30, 245));
+            var p = UI.Panel(toastLayer, new Color32(23, 19, 16, 245));
             UI.Place(p.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -120 - toastLayer.childCount * 70), new Vector2(900, 60));
             p.raycastTarget = false;
             var t = UI.Text(p.transform, s, 26, UI.Ink, TextAnchor.MiddleCenter);
@@ -595,7 +595,7 @@ namespace Aetherweave
         {
             var row = UI.Node(label, parent);
             UI.Size(row, -1, 72);
-            var t = UI.Text(row, label + "\n<size=18><color=#bdb0c9>" + sub + "</color></size>", 26, UI.Ink, TextAnchor.MiddleLeft);
+            var t = UI.Text(row, label + "\n<size=18><color=#cbb99e>" + sub + "</color></size>", 26, UI.Ink, TextAnchor.MiddleLeft);
             UI.Fill(t.rectTransform, 0, 0, 170, 0);
             bool on = value;
             Button b = null;
@@ -603,10 +603,9 @@ namespace Aetherweave
             {
                 on = !on;
                 set(on);
-                var img = b.GetComponent<Image>().GetComponent<UIGradient>();
-                if (img != null) { img.top = on ? UI.GoldLight : (Color)new Color32(69, 48, 95, 255); img.bottom = on ? new Color32(185, 138, 53, 255) : new Color32(29, 18, 49, 255); b.GetComponent<Image>().SetVerticesDirty(); }
+                UI.SetStyle(b, on ? BtnStyle.Gold : BtnStyle.Dark); // On = lit gold tablet, Off = dark obsidian
                 var lbl = b.GetComponentsInChildren<Text>(true);
-                if (lbl.Length > 0) { lbl[0].text = on ? "On" : "Off"; lbl[0].color = on ? UI.DarkText : UI.Gold; }
+                if (lbl.Length > 0) lbl[0].text = on ? "On" : "Off";
             }, on ? BtnStyle.Gold : BtnStyle.Dark, 24);
             UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(150, 58));
         }

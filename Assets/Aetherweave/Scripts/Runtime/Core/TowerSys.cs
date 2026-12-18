@@ -56,7 +56,7 @@ namespace Aetherweave
                     if (got != null) lines.Add(got);
                 }
             }
-            else lines.Add("<color=#bdb0c9>Already cleared: no floor rewards this time.</color>");
+            else lines.Add("<color=#cbb99e>Already cleared: no floor rewards this time.</color>");
             Game.Commit();
             return lines;
         }

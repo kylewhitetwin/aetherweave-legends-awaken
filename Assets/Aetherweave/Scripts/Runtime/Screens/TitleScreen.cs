@@ -26,7 +26,7 @@ namespace Aetherweave
             var shade = UI.Image(root, Color.white, UI.White, "Shade");
             UI.Fill(shade.rectTransform);
             var g = shade.gameObject.AddComponent<UIGradient>();
-            g.top = new Color(0.04f, 0.02f, 0.08f, 0.35f); g.bottom = new Color(0.04f, 0.02f, 0.08f, 0.92f);
+            g.top = new Color(0.049f, 0.041f, 0.034f, 0.35f); g.bottom = new Color(0.049f, 0.041f, 0.034f, 0.92f);
 
             // embers
             var rng = new System.Random(7);

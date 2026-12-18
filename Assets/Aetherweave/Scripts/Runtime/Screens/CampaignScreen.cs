@@ -31,7 +31,7 @@ namespace Aetherweave
             var s = Game.DB.stages[index];
             bool open = Game.IsStageOpen(index);
             bool cleared = Game.Save.cleared.Contains(s.id);
-            var card = UI.Panel(grid, open ? UI.PanelColor : new Color(0.08f, 0.05f, 0.12f, 0.8f));
+            var card = UI.Panel(grid, open ? UI.PanelColor : new Color(0.1f, 0.083f, 0.07f, 0.8f));
             if (s.isBoss) UI.Outline(card, new Color(0.91f, 0.25f, 0.23f, 0.9f), 3);
             UI.VLayout(card, 4, 16);
             var id = UI.Text(card.transform, s.id + (s.isBoss ? "  ·  Boss" : ""), 24, open ? UI.Gold : UI.Mute, TextAnchor.MiddleLeft, true, FontStyle.Bold);
@@ -41,8 +41,8 @@ namespace Aetherweave
             var els = Widgets.Row(card.transform, 30, 6);
             var seen = new HashSet<Element>();
             foreach (var w in s.waves) foreach (var e in w.enemies) if (e != null && seen.Add(e.element)) UI.ElementIcon(els, e.element, 28);
-            string status = cleared ? "<color=#7ee0a0><b>Cleared</b></color>" : open ? "" : "Locked";
-            var info = UI.Text(card.transform, "<color=" + (power >= s.RecommendedPower ? "#bdb0c9" : "#ff9a8a") + ">Power " + s.RecommendedPower.ToString("N0") + "  ·  " + s.waves.Count + " waves</color>\n" + (status == "" ? "<color=#ffc54a>Next</color>" : status), 19, UI.Mute);
+            string status = cleared ? "<color=#35c48d><b>Cleared</b></color>" : open ? "" : "Locked";
+            var info = UI.Text(card.transform, "<color=" + (power >= s.RecommendedPower ? "#cbb99e" : "#ff9a8a") + ">Power " + s.RecommendedPower.ToString("N0") + "  ·  " + s.waves.Count + " waves</color>\n" + (status == "" ? "<color=#ffc54a>Next</color>" : status), 19, UI.Mute);
             UI.Size(info, -1, 50);
             if (open) TutorialCoach.Mark("stage_" + s.id, UI.Click(card, () =>
             {

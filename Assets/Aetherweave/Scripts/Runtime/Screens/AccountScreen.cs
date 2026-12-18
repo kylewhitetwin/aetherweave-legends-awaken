@@ -16,7 +16,7 @@ namespace Aetherweave
 
         public override void Build()
         {
-            var bg = UI.Cover(root, Game.DB.keyArt, new Color(0.25f, 0.2f, 0.3f, 1f));
+            var bg = UI.Cover(root, Game.DB.keyArt, new Color(0.34f, 0.281f, 0.237f, 1f));
             var tabsCol = UI.Node("Tabs", root);
             UI.Place(tabsCol, new Vector2(0, 1), new Vector2(0, 1), new Vector2(30, -30), new Vector2(300, 600));
             UI.VLayout(tabsCol, 12);
@@ -58,7 +58,7 @@ namespace Aetherweave
             UI.Size(UI.Button(quick, "Weaver's Codex", TutorialCoach.ShowCodex, BtnStyle.Gold, 22), 240, 58);
             int lvl, into, need;
             Account.Progress(out lvl, out into, out need);
-            var lv = UI.Text(left, "Account level <b>" + lvl + "</b>   <color=#bdb0c9>" + into + " / " + need + " EXP · stamina " + Account.Stamina + " / " + Account.MaxStamina + " · " + Account.NextText + "</color>", 22, UI.Ink);
+            var lv = UI.Text(left, "Account level <b>" + lvl + "</b>   <color=#cbb99e>" + into + " / " + need + " EXP · stamina " + Account.Stamina + " / " + Account.MaxStamina + " · " + Account.NextText + "</color>", 22, UI.Ink);
             UI.Size(lv, -1, 34);
             var barHolder = UI.Node("Xp", left); UI.Size(barHolder, -1, 12);
             var fill = Widgets.Bar(barHolder, lvl >= Game.DB.maxAccountLevel ? 1 : into / (float)need, UI.Gold, 12);
@@ -79,9 +79,9 @@ namespace Aetherweave
             {
                 var ti = t;
                 bool on = Game.Save.title == t.name;
-                var tc = UI.Panel(grid, on ? new Color32(70, 48, 20, 240) : t.unlocked ? new Color32(30, 18, 44, 240) : new Color32(14, 9, 20, 200));
+                var tc = UI.Panel(grid, on ? new Color32(70, 48, 20, 240) : t.unlocked ? new Color32(37, 30, 26, 240) : new Color32(14, 9, 20, 200));
                 if (on) UI.Outline(tc, UI.Gold, 3);
-                var tn = UI.Text(tc.transform, t.name + (on ? "   <size=18><color=#7ee0a0>Equipped</color></size>" : ""), 27, t.unlocked ? UI.Gold : UI.Mute, TextAnchor.UpperLeft, true, FontStyle.Bold);
+                var tn = UI.Text(tc.transform, t.name + (on ? "   <size=18><color=#35c48d>Equipped</color></size>" : ""), 27, t.unlocked ? UI.Gold : UI.Mute, TextAnchor.UpperLeft, true, FontStyle.Bold);
                 UI.Fill(tn.rectTransform, 18, 12, 18, 48);
                 var tw = UI.Text(tc.transform, t.unlocked ? t.how : "Locked: " + t.how, 19, UI.Mute, TextAnchor.LowerLeft);
                 UI.Fill(tw.rectTransform, 18, 54, 18, 10);
@@ -94,7 +94,7 @@ namespace Aetherweave
         {
             var s = Game.Save;
             Color accent = Account.AccentColors[Mathf.Clamp(s.accent, 0, Account.AccentColors.Length - 1)];
-            var card = UI.Image(parent, new Color32(16, 10, 26, 255), UI.Rounded, "PlayerCard");
+            var card = UI.Image(parent, new Color32(20, 17, 14, 255), UI.Rounded, "PlayerCard");
             UI.Size(card, 960, 600);
             UI.Outline(card, accent, 4);
             card.gameObject.AddComponent<Mask>();
@@ -104,7 +104,7 @@ namespace Aetherweave
             fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = 16f / 9f;
             var shade = UI.Image(card.transform, Color.white, UI.White, "Shade");
             UI.Fill(shade.rectTransform);
-            var g = shade.gameObject.AddComponent<UIGradient>(); g.top = new Color(0.04f, 0.02f, 0.08f, 0.35f); g.bottom = new Color(0.04f, 0.02f, 0.08f, 0.92f);
+            var g = shade.gameObject.AddComponent<UIGradient>(); g.top = new Color(0.049f, 0.041f, 0.034f, 0.35f); g.bottom = new Color(0.049f, 0.041f, 0.034f, 0.92f);
             var strip = UI.Image(card.transform, accent, UI.White, "Strip");
             UI.Place(strip.rectTransform, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(960, 8));
 
@@ -204,7 +204,7 @@ namespace Aetherweave
             Color fc = Account.FrameColors[frame];
             var outer = UI.Image(parent, fc, UI.Circle, "Frame");
             UI.Place(outer.rectTransform, new Vector2(0, 1), new Vector2(0, 1), topLeft, new Vector2(size, size));
-            var inner = UI.Image(outer.transform, new Color32(16, 10, 26, 255), UI.Circle, "Inner");
+            var inner = UI.Image(outer.transform, new Color32(20, 17, 14, 255), UI.Circle, "Inner");
             UI.Fill(inner.rectTransform, 8, 8, 8, 8);
             var mask = UI.Image(inner.transform, Color.white, UI.Circle, "Mask");
             UI.Fill(mask.rectTransform, 4, 4, 4, 4);
@@ -243,7 +243,7 @@ namespace Aetherweave
                 int k = i;
                 string how;
                 bool ok = Account.FrameUnlocked(i, out how);
-                var sw = UI.Image(fr, ok ? Account.FrameColors[i] : new Color(0.3f, 0.3f, 0.35f, 1), i >= 5 ? UI.Star : UI.Circle, "Frame" + i);
+                var sw = UI.Image(fr, ok ? Account.FrameColors[i] : new Color(0.46f, 0.38f, 0.32f, 1f), i >= 5 ? UI.Star : UI.Circle, "Frame" + i);
                 UI.Size(sw, 52, 52);
                 if (s.frame == i) UI.Outline(sw, Color.white, 3);
                 UI.Click(sw, () => { if (!ok) { GameRoot.I.Toast("Locked: " + how); return; } Game.Save.frame = k; Game.Commit(); Rebuild(); });
@@ -387,7 +387,7 @@ namespace Aetherweave
             }
             if (invTab == 1) { WeaponsInv(content); return; }
             if (invTab == 2) { RelicsInv(content); return; }
-            var h1 = UI.Text(content, "Currencies   <size=20><color=#bdb0c9>" + UI.ByDevice("Hold anything for details", "Hold the mouse on anything for details") + "</color></size>", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            var h1 = UI.Text(content, "Currencies   <size=20><color=#cbb99e>" + UI.ByDevice("Hold anything for details", "Hold the mouse on anything for details") + "</color></size>", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(h1, -1, 50);
             var ev = Game.DB.ActiveEvent;
             var cur = Widgets.Row(content, 110, 14);
@@ -437,12 +437,12 @@ namespace Aetherweave
                 foreach (var t in list)
                 {
                     var c = Game.DB.Character(t.id);
-                    var row = UI.Panel(tg, new Color32(26, 16, 40, 230));
+                    var row = UI.Panel(tg, new Color32(33, 27, 23, 230));
                     UI.Outline(row, UI.RarityColor(c.rarity), 2);
                     UI.Click(row, () => { HeroDetailScreen.StartTab = 1; HeroDetailScreen.BackTo = ScreenId.Account; GameRoot.I.Navigate(ScreenId.HeroDetail, c); });
                     var tc = t.count;
                     UI.Hold(row, () => GameRoot.I.Info(c.ShortName + " Totem", c.GetPortrait(0), Color.white,
-                        "<color=#bdb0c9>You have</color> <b>" + tc + "</b>\n\n<color=#e8c46c><b>What it does</b></color>\nAscends " + c.ShortName + ". Each rank adds about 1.5% to all stats, up to +" + (c.rarity >= 5 ? 15 : c.rarity == 4 ? 12 : 9) + ". Tap the card to open " + c.ShortName + "'s Ascension tab.\n\n<color=#e8c46c><b>How to get it</b></color>\nSummoning " + c.ShortName + " again, or the Totem Hall in the Shop."));
+                        "<color=#cbb99e>You have</color> <b>" + tc + "</b>\n\n<color=#e3b341><b>What it does</b></color>\nAscends " + c.ShortName + ". Each rank adds about 1.5% to all stats, up to +" + (c.rarity >= 5 ? 15 : c.rarity == 4 ? 12 : 9) + ". Tap the card to open " + c.ShortName + "'s Ascension tab.\n\n<color=#e3b341><b>How to get it</b></color>\nSummoning " + c.ShortName + " again, or the Totem Hall in the Shop."));
                     var pb = Widgets.PortraitBox(row.transform, c.GetPortrait(0), c.GetTint(0));
                     UI.Place(pb.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(74, 74));
                     var tx = UI.Text(row.transform, "<b>" + c.ShortName + " Totem</b>\n<color=#ffc54a>×" + t.count + "</color>", 22, UI.Ink);
@@ -478,20 +478,20 @@ namespace Aetherweave
             {
                 var d = Weapons.Data(w);
                 if (d == null) continue;
-                var row = UI.Panel(grid, new Color32(26, 16, 40, 230));
+                var row = UI.Panel(grid, new Color32(33, 27, 23, 230));
                 UI.Outline(row, UI.RarityColor(d.rarity), 2);
                 var ic = UI.Image(row.transform, Color.white, d.icon, "Icon"); ic.preserveAspect = true;
                 UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(130, 130));
                 var by = Weapons.EquippedBy(w.uid);
                 var bc = by != null ? Game.DB.Character(by.id) : null;
-                var t = UI.Text(row.transform, HeroDetailScreen.WeaponLine(d, w.asc) + "\n<size=18><color=#bdb0c9><i>" + d.bestFor + "</i>" + (bc != null ? "  ·  equipped by " + bc.ShortName : "") + "</color></size>", 22, UI.Ink, TextAnchor.MiddleLeft);
+                var t = UI.Text(row.transform, HeroDetailScreen.WeaponLine(d, w.asc) + "\n<size=18><color=#cbb99e><i>" + d.bestFor + "</i>" + (bc != null ? "  ·  equipped by " + bc.ShortName : "") + "</color></size>", 22, UI.Ink, TextAnchor.MiddleLeft);
                 UI.Fill(t.rectTransform, 156, 6, 12, 6);
                 var wi = w;
                 UI.Hold(row, () => GameRoot.I.Info(d.displayName, d.icon, Color.white,
                     HeroDetailScreen.WeaponLine(d, wi.asc) +
                     (!string.IsNullOrEmpty(d.description) ? "\n\n" + d.description : "") +
-                    (!string.IsNullOrEmpty(d.bestFor) ? "\n\n<color=#e8c46c><b>Best for</b></color>\n" + d.bestFor : "") +
-                    "\n\n<color=#e8c46c><b>How it works</b></color>\nEquip it from the Weapon dropdown on a hero's Stats tab. " + (d.anyClass ? "Any class can wield it." : "Any " + ClassInfo.Name(d.forClass) + " (and any Specialist) can wield it." + (d.IsSignature ? " It's " + d.signatureOwner.ShortName + "'s signature weapon." : "")) + " Forging duplicates on the Fangforge banner raises it to +" + WeaponData.MaxAscension + ", strengthening its ATK and effects." +
+                    (!string.IsNullOrEmpty(d.bestFor) ? "\n\n<color=#e3b341><b>Best for</b></color>\n" + d.bestFor : "") +
+                    "\n\n<color=#e3b341><b>How it works</b></color>\nEquip it from the Weapon dropdown on a hero's Stats tab. " + (d.anyClass ? "Any class can wield it." : "Any " + ClassInfo.Name(d.forClass) + " (and any Specialist) can wield it." + (d.IsSignature ? " It's " + d.signatureOwner.ShortName + "'s signature weapon." : "")) + " Forging duplicates on the Fangforge banner raises it to +" + WeaponData.MaxAscension + ", strengthening its ATK and effects." +
                     (bc != null ? "\n\nEquipped by " + bc.ShortName + "." : "")));
             }
         }
@@ -508,17 +508,17 @@ namespace Aetherweave
             foreach (var r in list)
             {
                 var x = r;
-                var row = UI.Panel(grid, new Color32(26, 16, 40, 230));
+                var row = UI.Panel(grid, new Color32(33, 27, 23, 230));
                 UI.Outline(row, UI.RarityColor(r.rarity), 2);
                 var ic = UI.Image(row.transform, UI.RarityColor(r.rarity), Relics.Icon(r), "Icon"); ic.preserveAspect = true;
                 UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(110, 110));
                 var by = Relics.EquippedBy(r.uid);
                 var bc = by != null ? Game.DB.Character(by.id) : null;
-                var t = UI.Text(row.transform, HeroDetailScreen.RelicLine(r) + (bc != null ? "\n<size=18><color=#bdb0c9>equipped by " + bc.ShortName + "</color></size>" : ""), 22, UI.Ink, TextAnchor.MiddleLeft);
+                var t = UI.Text(row.transform, HeroDetailScreen.RelicLine(r) + (bc != null ? "\n<size=18><color=#cbb99e>equipped by " + bc.ShortName + "</color></size>" : ""), 22, UI.Ink, TextAnchor.MiddleLeft);
                 UI.Fill(t.rectTransform, 136, 6, 190, 6);
                 UI.Hold(row, () => GameRoot.I.Info(x.name, Relics.Icon(x), UI.RarityColor(x.rarity),
                     HeroDetailScreen.RelicLine(x) +
-                    "\n\n<color=#e8c46c><b>How it works</b></color>\nA relic from the daily dungeon, with " + x.mods.Count + " random effect" + (x.mods.Count != 1 ? "s" : "") + ". Equip it from the Relic dropdown on any hero's Stats tab; one relic per hero." +
+                    "\n\n<color=#e3b341><b>How it works</b></color>\nA relic from the daily dungeon, with " + x.mods.Count + " random effect" + (x.mods.Count != 1 ? "s" : "") + ". Equip it from the Relic dropdown on any hero's Stats tab; one relic per hero." +
                     (bc != null ? "\n\nEquipped by " + bc.ShortName + "." : "\n\nSalvaging it gives " + (x.rarity * x.rarity * 400).ToString("N0") + " gold.")));
                 if (by == null)
                 {
@@ -539,14 +539,14 @@ namespace Aetherweave
             UI.Size(p, 360, 110);
             if (icon != null) { var ic = UI.Image(p.transform, Color.white, icon, "Icon"); ic.preserveAspect = true; UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(80, 80)); }
             else { var d = UI.Image(p.transform, c, UI.Diamond, "Icon"); UI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(24, 0), new Vector2(50, 50)); }
-            var t = UI.Text(p.transform, "<size=20><color=#bdb0c9>" + name + "</color></size>\n" + value, 34, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            var t = UI.Text(p.transform, "<size=20><color=#cbb99e>" + name + "</color></size>\n" + value, 34, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UI.Fill(t.rectTransform, 104, 6, 12, 6);
             UI.Hold(p, () => ItemInfo.ShowCurrency(name, icon, value));
         }
 
         void Item(Transform grid, ShopItemKind kind, string name, int count, string desc, string verb, Action use)
         {
-            var card = UI.Panel(grid, new Color32(26, 16, 40, 240));
+            var card = UI.Panel(grid, new Color32(33, 27, 23, 240));
             if ((kind == ShopItemKind.Selector || kind == ShopItemKind.Selector4) && count > 0) UI.Outline(card, UI.Gold, 3);
             UI.Hold(card, () => ItemInfo.Show(kind, count));
             var icon = IconFor(kind);
@@ -694,7 +694,7 @@ namespace Aetherweave
             var grid = Widgets.GridOf(content, new Vector2(740, 78), rows.Count, 1500);
             foreach (var r in rows)
             {
-                var p = UI.Panel(grid, new Color32(26, 16, 40, 230));
+                var p = UI.Panel(grid, new Color32(33, 27, 23, 230));
                 var l = UI.Text(p.transform, r[0], 26, UI.Mute);
                 UI.Fill(l.rectTransform, 24, 0, 200, 0);
                 var v = UI.Text(p.transform, r[1], 30, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold);

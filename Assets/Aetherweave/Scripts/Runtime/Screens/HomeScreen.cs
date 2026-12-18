@@ -25,7 +25,7 @@ namespace Aetherweave
             var dim = UI.Image(root, Color.white, UI.White, "Shade");
             UI.Fill(dim.rectTransform);
             var g = dim.gameObject.AddComponent<UIGradient>();
-            g.top = new Color(0.05f, 0.03f, 0.09f, 0.25f); g.bottom = new Color(0.05f, 0.03f, 0.09f, 0.85f);
+            g.top = new Color(0.064f, 0.053f, 0.045f, 0.25f); g.bottom = new Color(0.064f, 0.053f, 0.045f, 0.85f);
 
             BuildCompanion();
             BuildMenu();
@@ -165,7 +165,7 @@ namespace Aetherweave
             {
                 bool claimed = i <= day && Game.Save.loginDate == Game.Today || i < day;
                 bool today = i == day && Game.Save.loginDate == Game.Today;
-                var card = UI.Image(row, today ? new Color32(70, 46, 20, 255) : new Color32(30, 20, 44, 255), UI.Rounded, "Day" + i);
+                var card = UI.Image(row, today ? new Color32(70, 46, 20, 255) : new Color32(39, 32, 27, 255), UI.Rounded, "Day" + i);
                 UI.Size(card, 170, 220);
                 UI.Outline(card, today ? UI.Gold : i == 7 ? UI.RarityColor(5) : UI.Line, today ? 4 : 2);
                 var dt = UI.Text(card.transform, "Day " + i, 22, today ? UI.Gold : UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
