@@ -56,15 +56,21 @@ namespace Aetherweave
             public Image ring;
             public Transform aura;          // the gold glow behind a hero whose Ultimate is ready
             public Renderer auraR;
+            public float punch;             // a hit makes the card jump a little bigger
+            public float rise = 1f;         // 0 to 1 while a new enemy rises out of the floor
+            public Transform emblem;        // the element mark floating above the card
+            public Renderer shieldR, enrageR; // status auras: blue shimmer, red heat
+            public float poisonTick, shockTick;
         }
 
         // ---------- effects: auras and the Ultimate close-up ----------
 
-        class Fx { public Transform t; public Renderer r; public float age, life; public System.Action<Fx, float> step; }
+        class Fx { public Transform t; public Renderer r; public Light light; public float age, life; public System.Action<Fx, float> step; }
         readonly List<Fx> effects = new List<Fx>();
         View focusOn;                       // the Ultimate close-up: the camera turns to this hero
         float focusBlend;                   // 0 = the player's own view, 1 = the close-up
-        Vector3 focusPoint; float focusYaw;
+        Vector3 focusPoint; float focusYaw, focusPitch = 10f, focusDist = 6.5f;
+        bool FocusActive { get { return focusOn != null || sweepT >= 0f; } }
 
         Renderer Glow(string name, Color c, float w, float h, int queue, Transform parent)
         {
@@ -74,10 +80,12 @@ namespace Aetherweave
 
         /// <summary>The Ultimate's aura: an element-coloured flare behind the card, a ring rolling out across the floor
         /// and a column of light rising from it.</summary>
-        void CastAura(View v)
+        void CastAura(View v, Color? tint = null)
         {
             if (v == null || world == null) return;
-            var col = ElementInfo.Color(v.unit.element);
+            var col = tint ?? ElementInfo.Color(v.unit.element);
+            // a burst of coloured light that washes the floor and walls around the caster
+            FlashLight(v.pivot.position + new Vector3(0, 2.2f, 0), col, 3.2f, 13f, 1.5f);
             float sc = v.unit.isBoss ? 1.45f : 1f;
             // the flare behind the card (faces the camera with the card)
             var flare = Glow("UltFlare", new Color(col.r, col.g, col.b, 0.9f), 4.2f * sc, 5.2f * sc, 2998, v.card);
@@ -124,11 +132,83 @@ namespace Aetherweave
             }
         }
 
+        /// <summary>A short-lived point light: rises fast, then fades.</summary>
+        void FlashLight(Vector3 at, Color col, float intensity, float range, float life)
+        {
+            var go = new GameObject("FlashLight");
+            go.transform.SetParent(world.transform, false);
+            go.transform.position = at;
+            var l = go.AddComponent<Light>();
+            l.type = LightType.Point; l.color = col; l.range = range; l.intensity = 0f;
+            effects.Add(new Fx { t = go.transform, light = l, life = life, step = (f, k) => { f.light.intensity = intensity * (k < 0.15f ? k / 0.15f : 1f - (k - 0.15f) / 0.85f); } });
+        }
+
+        /// <summary>A hit: a burst of the attacker's element colour on the target, a ring of shards, the card jumps.</summary>
+        void HitBurst(View tv, Color col, bool big)
+        {
+            if (tv == null || world == null) return;
+            tv.punch = big ? 1.4f : 1f;
+            var b = Glow("HitBurst", new Color(Mathf.Lerp(col.r, 1f, 0.35f), Mathf.Lerp(col.g, 1f, 0.35f), Mathf.Lerp(col.b, 1f, 0.35f), 1f), 2.4f, 2.4f, 3002, world.transform);
+            var at = tv.pivot.position + new Vector3(0, 1.3f * (tv.unit.isBoss ? 1.45f : 1f), 0);
+            b.transform.position = at;
+            effects.Add(new Fx { t = b.transform, r = b, life = 0.4f, step = (f, k) =>
+            {
+                f.t.rotation = Quaternion.LookRotation(f.t.position - cam.transform.position);
+                float sc = (big ? 1.6f : 1f) * (0.4f + 1.2f * k); f.t.localScale = new Vector3(sc, sc, 1);
+                var c = f.r.material.color; c.a = 1f - k; f.r.material.color = c;
+            } });
+            for (int i = 0; i < (big ? 10 : 6); i++)
+            {
+                var sh = Glow("Shard", col, 0.3f, 0.3f, 3003, world.transform);
+                var dir = new Vector3(Random.Range(-1f, 1f), Random.Range(-0.2f, 1f), Random.Range(-1f, 1f)).normalized * Random.Range(1.2f, 2.6f);
+                effects.Add(new Fx { t = sh.transform, r = sh, life = 0.5f, step = (f, k) =>
+                {
+                    f.t.position = at + dir * k + new Vector3(0, -1.5f * k * k, 0);
+                    f.t.rotation = Quaternion.LookRotation(f.t.position - cam.transform.position);
+                    var c = f.r.material.color; c.a = 1f - k; f.r.material.color = c;
+                } });
+            }
+            FlashLight(at, col, big ? 2.4f : 1.4f, 6f, 0.35f);
+        }
+
+        /// <summary>Dust thrown up where an enemy rises out of the floor.</summary>
+        void DustBurst(Vector3 at)
+        {
+            for (int i = 0; i < 8; i++)
+            {
+                var d = Glow("Dust", new Color(0.62f, 0.5f, 0.4f, 0.8f), 1.6f, 1.6f, 2994, world.transform);
+                float a = i * Mathf.PI / 4f;
+                var dir = new Vector3(Mathf.Cos(a), 0.25f, Mathf.Sin(a));
+                effects.Add(new Fx { t = d.transform, r = d, life = 0.9f, step = (f, k) =>
+                {
+                    f.t.position = at + dir * (0.4f + 1.6f * k) + new Vector3(0, 0.4f, 0);
+                    f.t.rotation = Quaternion.LookRotation(f.t.position - cam.transform.position);
+                    float sc = 0.6f + 1.2f * k; f.t.localScale = new Vector3(sc, sc, 1);
+                    var c = f.r.material.color; c.a = 0.8f * (1f - k); f.r.material.color = c;
+                } });
+            }
+        }
+
+        /// <summary>A small rising particle (poison bubbles, paralysis sparks).</summary>
+        void Mote(View v, Color col, float size, float rise)
+        {
+            var m = Glow("Mote", col, size, size, 2999, world.transform);
+            var start = v.pivot.position + new Vector3(Random.Range(-0.8f, 0.8f), Random.Range(0.3f, 1.8f), Random.Range(-0.3f, 0.3f));
+            float wob = Random.value * 6f;
+            effects.Add(new Fx { t = m.transform, r = m, life = 1.1f, step = (f, k) =>
+            {
+                f.t.position = start + new Vector3(Mathf.Sin(k * 8f + wob) * 0.12f, rise * k, 0);
+                f.t.rotation = Quaternion.LookRotation(f.t.position - cam.transform.position);
+                var c = f.r.material.color; c.a = k < 0.2f ? k / 0.2f : 1f - (k - 0.2f) / 0.8f; f.r.material.color = c;
+            } });
+        }
+
         /// <summary>Turns the camera to face the caster, close in, for the length of the Ultimate.</summary>
         void FocusOn(View v)
         {
             if (v == null) return;
             focusOn = v;
+            focusPitch = 10f; focusDist = v.unit.isBoss ? 8.5f : 6.5f;
             focusPoint = v.pivot.position + new Vector3(0, 1.4f * (v.unit.isBoss ? 1.45f : 1f), 0);
             // stand in front of the caster (on the opponents' side) looking back at them, turned a little toward the
             // outside of the line so no neighbour stands in the way
@@ -151,7 +231,15 @@ namespace Aetherweave
         bool auto, fast, ended, waiting;
         int chosen = -1;
         Coroutine loop;
-        float Speed { get { return fast ? Mathf.Max(1f, Cfg.fastSpeed) : 1f; } }
+        float Speed { get { return (fast ? Mathf.Max(1f, Cfg.fastSpeed) : 1f) * (slowMo > 0 ? 0.3f : 1f); } }
+        float slowMo;                       // a critical hit slows everything for a moment
+        // lighting borrowed from the quality settings (given back on close)
+        int pixelLights = -1;
+        readonly List<Light> braziers = new List<Light>();
+        // the cinematic bars and dimming during close-ups
+        RectTransform barTop, barBottom; Image dimmer; CanvasGroup overheadGroup;
+        // the camera sweep across a new wave
+        float sweepT = -1f;
 
         public override void Build()
         {
@@ -188,6 +276,7 @@ namespace Aetherweave
                 cam.clearFlags = camClear; cam.backgroundColor = camBg;
             }
             if (sceneLight != null) sceneLight.intensity = sceneLightIntensity;
+            if (pixelLights >= 0) QualitySettings.pixelLightCount = pixelLights;
             RenderSettings.ambientLight = ambient;
             RenderSettings.fog = fog; RenderSettings.fogColor = fogColor; RenderSettings.fogMode = fogMode;
             RenderSettings.fogStartDistance = fogStart; RenderSettings.fogEndDistance = fogEnd;
@@ -246,8 +335,17 @@ namespace Aetherweave
             var sun = sunGo.AddComponent<Light>();
             sun.type = LightType.Directional;
             sun.color = new Color32(255, 214, 170, 255);
-            sun.intensity = 1.15f;
+            sun.intensity = 1.0f;
             sunGo.transform.rotation = Quaternion.Euler(42f, -35f, 0f);
+            // a cool fill from the other side, so walls in the sun's shadow keep some shape
+            var fillGo = new GameObject("Arena Fill");
+            fillGo.transform.SetParent(world.transform, false);
+            var fill = fillGo.AddComponent<Light>();
+            fill.type = LightType.Directional; fill.color = new Color32(120, 140, 220, 255); fill.intensity = 0.35f;
+            fillGo.transform.rotation = Quaternion.Euler(30f, 150f, 0f);
+            // per-pixel point lights for the braziers and effects (given back on close)
+            pixelLights = QualitySettings.pixelLightCount;
+            QualitySettings.pixelLightCount = Mathf.Max(pixelLights, 8);
             ambient = RenderSettings.ambientLight;
             RenderSettings.ambientLight = new Color32(120, 96, 92, 255);
             fog = RenderSettings.fog; fogColor = RenderSettings.fogColor; fogMode = RenderSettings.fogMode;
@@ -267,10 +365,10 @@ namespace Aetherweave
             Piece("Hills", Meshes.Mountains(70f, 96, 3f, 10f, 11, new Color32(60, 44, 52, 255), new Color32(104, 66, 70, 255)), Unlit(null, Color.white, 1003), world.transform);
 
             // the arena: stone floor, an outer flagstone apron, a carved wall, pillars with torches
-            Piece("Floor", Meshes.Disc(ArenaRadius, 64, 4f), Lit(UI.StoneTile != null ? UI.StoneTile : UI.Rounded, new Color32(205, 190, 172, 255)), world.transform);
+            Piece("Floor", Meshes.Disc(ArenaRadius, 64, 4f, 14), Lit(UI.StoneTile != null ? UI.StoneTile : UI.Rounded, new Color32(205, 190, 172, 255)), world.transform);
             var apron = Piece("Apron", Meshes.Annulus(ArenaRadius, WallRadius, 64, 3f), Lit(UI.StoneTile != null ? UI.StoneTile : UI.Rounded, new Color32(150, 132, 118, 255)), world.transform);
             apron.transform.position = new Vector3(0, -0.02f, 0);
-            Piece("Wall", Meshes.Wall(WallRadius, WallHeight, 64, 5f), Lit(UI.WallTile, new Color32(230, 214, 196, 255)), world.transform);
+            Piece("Wall", Meshes.Wall(WallRadius, WallHeight, 64, 5f, 6), Lit(UI.WallTile, new Color32(230, 214, 196, 255)), world.transform);
             var ledge = Piece("Ledge", Meshes.Annulus(WallRadius - 0.6f, WallRadius + 0.4f, 64, 2f), Lit(UI.StoneTile, new Color32(176, 150, 120, 255)), world.transform);
             ledge.transform.position = new Vector3(0, WallHeight, 0);
             // a gold sun medallion set into the centre of the floor, and a gold ring around the fighting space
@@ -305,6 +403,13 @@ namespace Aetherweave
                     var halo = Piece("Halo" + i, Meshes.Quad(3.6f, 3.6f, 0.5f), Unlit(UI.Soft != null ? UI.Soft.texture : null, new Color(1f, 0.55f, 0.2f, 0.35f), 2989), world.transform);
                     halo.transform.position = post.transform.position + new Vector3(0, 0.6f, 0);
                     flames.Add(halo.transform);
+                    // the brazier's warm, flickering light on the floor and wall
+                    var lg = new GameObject("BrazierLight" + i);
+                    lg.transform.SetParent(world.transform, false);
+                    lg.transform.position = post.transform.position + new Vector3(0, 0.8f, 0) + inward * 0.6f;
+                    var bl = lg.AddComponent<Light>();
+                    bl.type = LightType.Point; bl.color = new Color32(255, 150, 70, 255); bl.range = 8f; bl.intensity = 1.25f;
+                    braziers.Add(bl);
                 }
             }
 
@@ -395,6 +500,23 @@ namespace Aetherweave
                 v.aura.localPosition = new Vector3(0, h * 0.5f, 0.25f);
                 v.aura.gameObject.SetActive(false);
             }
+            // status auras behind the card (shield shimmer, enraged heat), off until needed
+            v.shieldR = Glow("ShieldAura", new Color(0.55f, 0.82f, 1f, 0.5f), 2.7f, 3.4f, 2995, card.transform);
+            v.shieldR.transform.localPosition = new Vector3(0, h * 0.5f, 0.2f);
+            v.shieldR.gameObject.SetActive(false);
+            if (!u.isHero)
+            {
+                v.enrageR = Glow("EnrageAura", new Color(1f, 0.25f, 0.12f, 0.6f), 3.2f, 4f, 2995, card.transform);
+                v.enrageR.transform.localPosition = new Vector3(0, h * 0.55f, 0.22f);
+                v.enrageR.gameObject.SetActive(false);
+            }
+            // the element mark floating above the card
+            var es = Game.DB.ElementIcon(u.element);
+            if (es != null)
+            {
+                var em = Piece("Emblem", Meshes.Card(0.5f, 0.5f, es, -0.25f, 0f), Unlit(es.texture, Color.white, 3004), world.transform);
+                v.emblem = em.transform;
+            }
             // a box to tap (target an enemy)
             var col = card.AddComponent<BoxCollider>();
             col.center = new Vector3(0, h * 0.5f, 0);
@@ -438,6 +560,7 @@ namespace Aetherweave
                 if (!kv.Key.isHero)
                 {
                     if (kv.Value.pivot != null) Object.Destroy(kv.Value.pivot.gameObject);
+                    if (kv.Value.emblem != null) Object.Destroy(kv.Value.emblem.gameObject);
                     if (kv.Value.hud != null) Object.Destroy(kv.Value.hud.gameObject);
                     views.Remove(kv.Key);
                 }
@@ -455,7 +578,11 @@ namespace Aetherweave
 
         void BuildHud()
         {
+            dimmer = UI.Image(root, new Color(0, 0, 0, 0), UI.White, "Dim");
+            UI.Fill(dimmer.rectTransform);
             overlay = UI.Fill(UI.Node("Overheads", root));
+            overheadGroup = overlay.gameObject.AddComponent<CanvasGroup>();
+            overheadGroup.blocksRaycasts = false;
             popups = UI.Fill(UI.Node("Popups", root));
 
             BackButton();
@@ -559,6 +686,11 @@ namespace Aetherweave
             bannerGroup = banner.gameObject.AddComponent<CanvasGroup>();
             bannerGroup.alpha = 0; bannerGroup.blocksRaycasts = false;
 
+            // cinematic bars for close-ups (slide in from the top and bottom edges)
+            var bt = UI.Image(root, Color.black, UI.White, "BarTop");
+            barTop = bt.rectTransform; barTop.anchorMin = new Vector2(0, 1); barTop.anchorMax = new Vector2(1, 1); barTop.pivot = new Vector2(0.5f, 1); barTop.sizeDelta = Vector2.zero; barTop.anchoredPosition = Vector2.zero;
+            var bb = UI.Image(root, Color.black, UI.White, "BarBottom");
+            barBottom = bb.rectTransform; barBottom.anchorMin = new Vector2(0, 0); barBottom.anchorMax = new Vector2(1, 0); barBottom.pivot = new Vector2(0.5f, 0); barBottom.sizeDelta = Vector2.zero; barBottom.anchoredPosition = Vector2.zero;
             // a hint for the controls, fading after a few seconds
             var hint = UI.Text(root, UI.ByDevice("Drag to turn the camera · pinch to zoom · tap an enemy to target", "Drag to turn the camera · scroll to zoom · click an enemy to target"), 22, UI.Parchment, TextAnchor.MiddleCenter);
             UI.Place(hint.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 170), new Vector2(1000, 34));
@@ -683,6 +815,10 @@ namespace Aetherweave
             ClearEnemies();
             eng.NextWave();
             for (int i = 0; i < eng.enemies.Count; i++) AddUnit(eng.enemies[i], i, eng.enemies.Count);
+            // the new enemies rise out of the floor in a burst of dust while the camera sweeps across them
+            foreach (var en in eng.enemies)
+                if (views.ContainsKey(en)) { var ev = views[en]; ev.rise = 0f; ev.pivot.position = ev.home + new Vector3(0, -2.8f, 0); DustBurst(ev.home); }
+            focusPoint = new Vector3(0, 1.4f, 4.6f); focusPitch = 20f; focusDist = 8f; sweepT = 0f;
             selected = eng.DefaultTarget(null);
             RefreshHud();
             BattleUnit boss = null;
@@ -690,6 +826,7 @@ namespace Aetherweave
             Banner(boss != null ? "Wave " + (eng.wave + 1) + "  ·  " + boss.name : "Wave " + (eng.wave + 1), boss != null ? (Color)new Color32(255, 120, 100, 255) : UI.Gold);
             AudioManager.I.Sfx(boss != null ? "boss" : "wave");
             yield return Wait(1.1f);
+            while (sweepT >= 0f && !ended) yield return null;
         }
 
         IEnumerator Play(List<BattleEvent> events)
@@ -709,11 +846,12 @@ namespace Aetherweave
                         bool ult = e.type == BattleEventType.UltimateCast;
                         Banner(string.IsNullOrEmpty(e.text) ? (ult ? "Ultimate" : "Skill") : e.text, ult ? (Color)new Color32(255, 214, 100, 255) : e.type == BattleEventType.BossSpecial ? (Color)new Color32(255, 120, 100, 255) : UI.GoldLight);
                         AudioManager.I.Sfx(ult ? "ult" : "skill");
-                        if (ult && sv != null)
+                        bool boss = e.type == BattleEventType.BossSpecial;
+                        if ((ult || boss) && sv != null)
                         {
                             // the close-up: the camera swings round to the caster while their aura flares
                             FocusOn(sv);
-                            CastAura(sv);
+                            if (boss) CastAura(sv, new Color(1f, 0.22f, 0.15f, 1f)); else CastAura(sv);
                             shake = 0.25f;
                             yield return Wait(1.25f);
                             focusOn = null;   // back to the player's view as the blow lands
@@ -724,7 +862,11 @@ namespace Aetherweave
                     case BattleEventType.Damage:
                         if (tv == null) break;
                         tv.hurt = 1f;
-                        Popup(tv, e.amount + (e.crit ? "!" : "") + (e.weak ? "  WEAK" : "") + (e.guarded ? "  GUARD" : ""), e.crit ? new Color32(255, 208, 74, 255) : e.guarded ? new Color32(191, 228, 255, 255) : (Color32)Color.white, e.crit ? 46 : 36);
+                        var hitCol = e.source != null ? ElementInfo.Color(e.source.element) : Color.white;
+                        HitBurst(tv, hitCol, e.crit || e.weak);
+                        if (e.crit) slowMo = 0.22f;   // a beat of slow motion on a critical hit
+                        Popup(tv, e.amount + (e.crit ? "!" : "") + (e.guarded ? "  GUARD" : ""), e.crit ? new Color32(255, 208, 74, 255) : e.guarded ? new Color32(191, 228, 255, 255) : (Color32)Color.white, e.crit ? 46 : 36);
+                        if (e.weak) Popup(tv, "WEAK", Color.Lerp(hitCol, Color.white, 0.25f), 30, 0.6f);
                         AudioManager.I.Sfx(e.crit ? "crit" : "hit");
                         if (e.weak) AudioManager.I.Sfx("weak");
                         if (e.crit) shake = 0.35f;
@@ -799,14 +941,14 @@ namespace Aetherweave
         }
 
         /// <summary>A number or word rising from a card and fading.</summary>
-        void Popup(View v, string text, Color c, int size)
+        void Popup(View v, string text, Color c, int size, float lift = 0f)
         {
             if (v == null || cam == null) return;
             var t = UI.Text(popups, text, size, c, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             t.rectTransform.anchorMin = t.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
             t.rectTransform.sizeDelta = new Vector2(420, 70);
             var o = t.gameObject.AddComponent<Outline>(); o.effectColor = new Color(0, 0, 0, 0.85f); o.effectDistance = new Vector2(2, -2);
-            Vector3 world = v.pivot.position + new Vector3(Random.Range(-0.4f, 0.4f), 2.9f * (v.unit.isBoss ? 1.45f : 1f), 0);
+            Vector3 world = v.pivot.position + new Vector3(Random.Range(-0.4f, 0.4f), 2.9f * (v.unit.isBoss ? 1.45f : 1f) + lift, 0);
             var rt = t.rectTransform;
             UI.Tween(1.0f, k =>
             {
@@ -853,6 +995,9 @@ namespace Aetherweave
                 f.step(f, k);
                 if (k >= 1f) { Object.Destroy(f.t.gameObject); effects.RemoveAt(i); }
             }
+            if (slowMo > 0) slowMo -= dt;
+            foreach (var l in braziers)
+                if (l != null) l.intensity = 1.25f + Mathf.Sin(time * 11f + l.transform.position.x) * 0.15f + Mathf.Sin(time * 6.1f + l.transform.position.z) * 0.12f;
             foreach (var kv in views)
             {
                 var v = kv.Value;
@@ -873,6 +1018,45 @@ namespace Aetherweave
                 if (to.sqrMagnitude > 0.001f) v.card.rotation = Quaternion.LookRotation(to);
                 // idle bob, lunge toward the target, hurt shake, falling over when defeated
                 Vector3 pos = v.home;
+                if (v.rise < 1f)
+                {
+                    v.rise = Mathf.Min(1f, v.rise + dt * 1.6f);
+                    float r = 1f - (1f - v.rise) * (1f - v.rise);
+                    pos += new Vector3(0, -2.8f * (1f - r), 0);
+                }
+                float sc0 = v.unit.isBoss ? 1.45f : 1f;
+                if (v.punch > 0) v.punch = Mathf.Max(0, v.punch - dt * 5f);
+                v.card.localScale = Vector3.one * sc0 * (1f + 0.12f * Mathf.Min(1f, v.punch));
+                if (v.emblem != null)
+                {
+                    v.emblem.gameObject.SetActive(!v.unit.dead);
+                    v.emblem.position = v.pivot.position + new Vector3(0, 2.5f * sc0 + 0.25f + Mathf.Sin(time * 2f + v.bobSeed) * 0.08f, 0);
+                    v.emblem.rotation = Quaternion.LookRotation(v.emblem.position - cam.transform.position);
+                }
+                if (!v.unit.dead)
+                {
+                    // status auras
+                    float pulse = 0.5f + 0.5f * Mathf.Sin(time * 4f + v.bobSeed);
+                    bool shielded = v.unit.shield > 0 || v.unit.defending;
+                    if (v.shieldR != null)
+                    {
+                        if (v.shieldR.gameObject.activeSelf != shielded) v.shieldR.gameObject.SetActive(shielded);
+                        if (shielded) { var c = v.shieldR.material.color; c.a = 0.35f + 0.25f * pulse; v.shieldR.material.color = c; }
+                    }
+                    if (v.enrageR != null)
+                    {
+                        bool hot = v.unit.enraged;
+                        if (v.enrageR.gameObject.activeSelf != hot) v.enrageR.gameObject.SetActive(hot);
+                        if (hot) { var c = v.enrageR.material.color; c.a = 0.4f + 0.3f * Mathf.Abs(Mathf.Sin(time * 9f)); v.enrageR.material.color = c; v.enrageR.transform.localScale = new Vector3(1f + 0.06f * pulse, 1f + 0.1f * pulse, 1); }
+                    }
+                    if (v.unit.poisonTurns > 0 && (v.poisonTick -= dt) <= 0) { v.poisonTick = 0.28f; Mote(v, new Color(0.45f, 0.95f, 0.35f, 1f), 0.3f, 1.4f); }
+                    if (v.unit.paralyzed > 0 && (v.shockTick -= dt) <= 0) { v.shockTick = 0.18f; Mote(v, new Color(1f, 0.92f, 0.3f, 1f), 0.22f, 0.5f); }
+                }
+                else
+                {
+                    if (v.shieldR != null) v.shieldR.gameObject.SetActive(false);
+                    if (v.enrageR != null) v.enrageR.gameObject.SetActive(false);
+                }
                 if (v.lunge > 0)
                 {
                     v.lunge = Mathf.Max(0, v.lunge - dt * 4.5f * Speed);
@@ -902,7 +1086,7 @@ namespace Aetherweave
                 if (v.hud != null && v.hud.gameObject.activeSelf)
                 {
                     Vector2 p;
-                    bool vis = ScreenToLocal(v.pivot.position + new Vector3(0, 2.75f * (v.unit.isBoss ? 1.45f : 1f), 0), out p);
+                    bool vis = ScreenToLocal(v.pivot.position + new Vector3(0, 2.75f * (v.unit.isBoss ? 1.45f : 1f) + 0.5f, 0), out p);
                     v.hud.anchoredPosition = p + new Vector2(0, 30);
                     v.hud.localScale = vis ? Vector3.one : Vector3.zero;
                 }
@@ -916,9 +1100,24 @@ namespace Aetherweave
             dist = Mathf.Clamp(dist, 8f, 22f);
             float s = shake > 0 ? shake : 0;
             if (shake > 0) shake = Mathf.Max(0, shake - Time.unscaledDeltaTime * 1.5f);
-            focusBlend = Mathf.MoveTowards(focusBlend, focusOn != null ? 1f : 0f, Time.unscaledDeltaTime * (focusOn != null ? 2.4f : 1.6f));
+            if (sweepT >= 0f)
+            {
+                // a new wave: the camera glides across the enemies from left to right
+                sweepT += Time.unscaledDeltaTime / 1.8f;
+                focusYaw = Mathf.Lerp(-32f, 32f, sweepT);
+                if (sweepT >= 1f) sweepT = -1f;
+            }
+            focusBlend = Mathf.MoveTowards(focusBlend, FocusActive ? 1f : 0f, Time.unscaledDeltaTime * (FocusActive ? 2.4f : 1.6f));
             float e = focusBlend * focusBlend * (3f - 2f * focusBlend);   // smooth in and out
-            float y = Mathf.LerpAngle(yaw, focusYaw, e), pi = Mathf.Lerp(pitch, 10f, e), di = Mathf.Lerp(dist, 6.5f, e);
+            float y = Mathf.LerpAngle(yaw, focusYaw, e), pi = Mathf.Lerp(pitch, focusPitch, e), di = Mathf.Lerp(dist, focusDist, e);
+            // the cinematic bars and dimming follow the close-up (not the wave sweep)
+            if (barTop != null)
+            {
+                float bh = 110f * (focusOn != null ? e : (sweepT >= 0 ? 0f : e));
+                barTop.sizeDelta = new Vector2(0, bh); barBottom.sizeDelta = new Vector2(0, bh);
+                dimmer.color = new Color(0, 0, 0, 0.32f * (focusOn != null ? e : 0f));
+                overheadGroup.alpha = 1f - 0.85f * (focusOn != null ? e : 0f);
+            }
             var rot = Quaternion.Euler(pi, y, 0);
             var target = Vector3.Lerp(focus, focusPoint, e) + new Vector3(Random.Range(-1f, 1f), Random.Range(-1f, 1f), 0) * 0.15f * s;
             var wanted = target + rot * new Vector3(0, 0, -di);
@@ -1028,17 +1227,27 @@ namespace Aetherweave
             }
         }
 
-        public static Mesh Disc(float r, int seg, float uvScale)
+        public static Mesh Disc(float r, int seg, float uvScale, int rings = 1)
         {
             var b = new Builder();
             int c0 = b.V(Vector3.zero, Vector3.up, Vector2.zero, Color.white);
-            for (int i = 0; i <= seg; i++)
+            int row = seg + 1;
+            for (int j = 1; j <= rings; j++)
             {
-                float a = i * Mathf.PI * 2f / seg;
-                var p = new Vector3(Mathf.Cos(a) * r, 0, Mathf.Sin(a) * r);
-                b.V(p, Vector3.up, new Vector2(p.x / uvScale, p.z / uvScale), Color.white);
+                float rr = r * j / rings;
+                for (int i = 0; i <= seg; i++)
+                {
+                    float a = i * Mathf.PI * 2f / seg;
+                    var p = new Vector3(Mathf.Cos(a) * rr, 0, Mathf.Sin(a) * rr);
+                    b.V(p, Vector3.up, new Vector2(p.x / uvScale, p.z / uvScale), Color.white);
+                }
             }
             for (int i = 0; i < seg; i++) b.Tri(c0, c0 + 2 + i, c0 + 1 + i);
+            for (int j = 1; j < rings; j++)
+            {
+                int inner = 1 + (j - 1) * row, outer = 1 + j * row;
+                for (int i = 0; i < seg; i++) b.Quad(inner + i, outer + i, outer + i + 1, inner + i + 1);
+            }
             return b.Build();
         }
 
@@ -1056,7 +1265,7 @@ namespace Aetherweave
             return b.Build();
         }
 
-        public static Mesh Wall(float r, float h, int seg, float uvScale)
+        public static Mesh Wall(float r, float h, int seg, float uvScale, int rows = 1)
         {
             var b = new Builder();
             float circ = Mathf.PI * 2f * r;
@@ -1065,10 +1274,16 @@ namespace Aetherweave
                 float a = i * Mathf.PI * 2f / seg;
                 var d = new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a));
                 float u = (i / (float)seg) * circ / uvScale;
-                b.V(d * r, -d, new Vector2(u, 0), Color.white);
-                b.V(d * r + new Vector3(0, h, 0), -d, new Vector2(u, h / uvScale), Color.white);
+                for (int j = 0; j <= rows; j++)
+                {
+                    float y = h * j / rows;
+                    b.V(d * r + new Vector3(0, y, 0), -d, new Vector2(u, y / uvScale), Color.white);
+                }
             }
-            for (int i = 0; i < seg; i++) b.Quad(i * 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
+            int col = rows + 1;
+            for (int i = 0; i < seg; i++)
+                for (int j = 0; j < rows; j++)
+                    b.Quad(i * col + j, i * col + j + 1, (i + 1) * col + j + 1, (i + 1) * col + j);
             return b.Build();
         }
 

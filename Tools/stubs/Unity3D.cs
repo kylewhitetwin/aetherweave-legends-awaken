@@ -10,7 +10,7 @@ public class MeshFilter:Component{ public Mesh sharedMesh, mesh; }
 public class Renderer:Component{ public Material material, sharedMaterial; public bool enabled; }
 public class MeshRenderer:Renderer{}
 public enum LightType{Spot,Directional,Point}
-public class Light:Behaviour{ public LightType type; public Color color; public float intensity; }
+public class Light:Behaviour{ public LightType type; public Color color; public float intensity; public float range = 10f; }
 public enum FogMode{Linear=1,Exponential,ExponentialSquared}
 public static class RenderSettings{ public static Color ambientLight, fogColor; public static bool fog; public static FogMode fogMode; public static float fogStartDistance, fogEndDistance; }
 public struct Ray{ public Vector3 origin, direction; }
@@ -18,4 +18,5 @@ public struct RaycastHit{ public Collider collider; public Vector3 point; }
 public class Collider:Component{}
 public class BoxCollider:Collider{ public Vector3 center, size; }
 public static class Physics{ public static bool Raycast(Ray r,out RaycastHit h,float d){h=new RaycastHit();return false;} }
+    public static class QualitySettings { public static int pixelLightCount = 4; }
 }
