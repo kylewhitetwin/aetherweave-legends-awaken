@@ -47,3 +47,8 @@ Painted art must keep that exact outline (transparent outside it) so frames, fac
 ## Not slots yet (painted by code for now)
 These are still drawn in code. Each could become a slot later: sun-disc medallions, the round element, class and
 skill-disc rings, the rarity card frames with feathers and sunburst, the red woven banners, and the nav icons.
+
+## Painted art (v0.3 art pass)
+The painted return package lives in `Tools/art/painted_source/`. `python3 Tools/art/import_painted_ui.py <package dir>` rebuilds every slot from it
+(stone faces, gold rims, jade inlays, meander, temple wall, top bar, medallion, glyph ring, skill rims, card frames 3/4/5, red banner, nav/element/personality icons).
+Code falls back to the drawn versions when a slot PNG is missing.

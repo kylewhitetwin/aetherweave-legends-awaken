@@ -75,7 +75,13 @@ namespace Aetherweave
         public const string TrimName = "AW_Trim";
         /// <summary>Texture slots (Resources/UI/Relic, see Tools/art/ART_SLOTS.md): jade corner inlays laid on the trim,
         /// the gold meander strip, a plain stone tile and the carved temple wall. Null when a file is missing.</summary>
-        public static Sprite InlayLarge, InlaySmall, Meander, StoneTile, WallTile;
+        public static Sprite InlayLarge, InlaySmall, Meander, StoneTile, WallTile, TopBar;
+        /// <summary>Painted ornaments (own colours): sun medallion, glyph ring, battle skill rims, red banner, settings gear,
+        /// and hero card frames by rarity (index 0 = 3-star, 1 = 4-star, 2 = 5-star). Null when missing.</summary>
+        public static Sprite SunMedallion, GlyphRing, SkillRim, SkillRimReady, BannerArt, SettingsIcon;
+        public static Sprite[] CardFrames = new Sprite[3];
+        /// <summary>The painted card frame for a rarity, or null.</summary>
+        public static Sprite CardFrame(int rarity) { int i = Mathf.Clamp(rarity - 3, 0, 2); return CardFrames != null && i < CardFrames.Length ? CardFrames[i] : null; }
         /// <summary>Sprites drawn Tiled (their stone repeats instead of stretching).</summary>
         static readonly HashSet<Sprite> tiledSprites = new HashSet<Sprite>();
 
@@ -111,8 +117,8 @@ namespace Aetherweave
             ParchmentTablet = Rounded;
             // carved stone and gold textures, where the art files are present (each falls back to the drawn shape)
             Rounded = Slot("face_large", Rounded, true);
-            RoundedSmall = Slot("face_small", RoundedSmall);
-            Pill = Slot("face_chip", Pill);
+            RoundedSmall = Slot("face_small", RoundedSmall, true);
+            Pill = Slot("face_chip", Pill, true);
             TrimRounded = Slot("rim_large", TrimRounded);
             TrimSmall = Slot("rim_small", TrimSmall);
             TrimPill = Slot("rim_chip", TrimPill);
@@ -120,6 +126,14 @@ namespace Aetherweave
             InlaySmall = Slot("inlay_small", null);
             Meander = Slot("meander", null, true);
             StoneTile = Slot("stone_tile", null, true);
+            TopBar = Slot("top_bar", null, true);
+            SunMedallion = Slot("sun_medallion", null);
+            GlyphRing = Slot("glyph_ring", null);
+            SkillRim = Slot("skill_disc_rim", null);
+            SkillRimReady = Slot("skill_disc_rim_ready", null);
+            BannerArt = Slot("banner_red", null);
+            SettingsIcon = Slot("nav_settings", null);
+            CardFrames = new[] { Slot("card_frame_3", null), Slot("card_frame_4", null), Slot("card_frame_5", null) };
             WallTile = Slot("temple_wall", null, true);
             Circle = Make(128, (x, y) => Edge(0.5f - Len(x - 0.5f, y - 0.5f), 128));
             Soft = Make(128, (x, y) => { float d = Len(x - 0.5f, y - 0.5f) * 2f; return Mathf.Clamp01(1f - d) * Mathf.Clamp01(1f - d); });

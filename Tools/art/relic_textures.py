@@ -62,7 +62,7 @@ def lighting(mask, width):
     return np.clip(light, -1, 1)[sl], d[sl]
 
 
-def save(name, rgba, border_px, tiled=False):
+def save(name, rgba, border_px, tiled=False, ppu=None):
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, name + ".png")
     Image.fromarray(np.clip(rgba * 255 + 0.5, 0, 255).astype(np.uint8), "RGBA").save(path)
@@ -72,7 +72,7 @@ def save(name, rgba, border_px, tiled=False):
         for line in open(meta):
             if line.startswith("guid:"): guid = line.split()[1]
     b = border_px  # left, bottom, right, top
-    open(meta, "w").write(META.format(guid=guid, ppu=PPU, l=b[0], bt=b[1], r=b[2], t=b[3]))
+    open(meta, "w").write(META.format(guid=guid, ppu=ppu or PPU, l=b[0], bt=b[1], r=b[2], t=b[3]))
     print("wrote", name, rgba.shape[1], "x", rgba.shape[0], "border", b)
 
 

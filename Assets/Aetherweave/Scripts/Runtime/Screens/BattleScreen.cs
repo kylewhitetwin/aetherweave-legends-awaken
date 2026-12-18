@@ -237,9 +237,17 @@ namespace Aetherweave
             UI.Fill(skillCd.rectTransform);
             var ub = ultBtn.GetComponent<Image>();
             // the gold sun ring that blazes behind the ultimate once it's ready
-            ultSun = Relic.Sun(ub.transform.parent, 230, 8f);
+            if (UI.SkillRimReady != null)
+            {
+                // the painted rim blazing gold, laid over the ultimate's own rim when it is ready
+                var blaze = UI.Image(ub.transform.parent, Color.white, UI.SkillRimReady, "UltReady");
+                blaze.rectTransform.sizeDelta = new Vector2(156 * 1.55f, 156 * 1.55f);
+                ultSun = blaze.rectTransform;
+            }
+            else ultSun = Relic.Sun(ub.transform.parent, 230, 8f);
             ultSun.anchorMin = ultSun.anchorMax = new Vector2(0.5f, 1); ultSun.anchoredPosition = new Vector2(0, -10 - 78);
-            ultSun.SetAsFirstSibling();
+            if (UI.SkillRimReady != null) ultSun.SetSiblingIndex(ub.transform.GetSiblingIndex() + 1); // over the disc, under its name
+            else ultSun.SetAsFirstSibling();
             ultSun.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             ultSun.gameObject.SetActive(false);
             var ring = UI.Image(ub.transform, new Color(0.184f, 0.152f, 0.128f, 1f), UI.Ring, "Ring");
@@ -297,11 +305,21 @@ namespace Aetherweave
             var circle = UI.Image(col, Color.white, UI.Circle, "Circle");
             UI.Place(circle.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(size, size));
             var g = circle.gameObject.AddComponent<UIGradient>(); g.top = accent; g.bottom = UI.Obsidian;
-            // the carved disc rim: deep gold outside, bright gold inside
-            var rimOut = UI.Image(circle.transform, UI.GoldDeep, UI.Ring, "Rim");
-            UI.Fill(rimOut.rectTransform, -7, -7, -7, -7);
-            var rimIn = UI.Image(circle.transform, UI.GoldBright, UI.Ring, "RimInner");
-            UI.Fill(rimIn.rectTransform, -1, -1, -1, -1);
+            if (UI.SkillRim != null)
+            {
+                // the painted carved rim, a little larger than the disc so its inner edge sits on the disc's edge
+                var rim = UI.Image(circle.transform, Color.white, UI.SkillRim, "Rim");
+                float pad = size * 0.2f;
+                UI.Fill(rim.rectTransform, -pad, -pad, -pad, -pad);
+            }
+            else
+            {
+                // the carved disc rim: deep gold outside, bright gold inside
+                var rimOut = UI.Image(circle.transform, UI.GoldDeep, UI.Ring, "Rim");
+                UI.Fill(rimOut.rectTransform, -7, -7, -7, -7);
+                var rimIn = UI.Image(circle.transform, UI.GoldBright, UI.Ring, "RimInner");
+                UI.Fill(rimIn.rectTransform, -1, -1, -1, -1);
+            }
             var ic = UI.Image(circle.transform, Color.white, kind == 2 ? UI.Star : kind == 1 ? UI.Diamond : UI.Diamond, "Icon");
             UI.Fill(ic.rectTransform, size * 0.28f, size * 0.28f, size * 0.28f, size * 0.28f);
             if (kind == 0) { ic.sprite = UI.Diamond; ic.color = new Color(1, 1, 1, 0.85f); ic.rectTransform.localEulerAngles = new Vector3(0, 0, 0); }

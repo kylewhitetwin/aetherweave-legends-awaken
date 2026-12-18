@@ -1,0 +1,141 @@
+"""Turns the painted UI art (the return of Tools/art/ui_art_handoff) into the game's texture slots.
+
+    python3 Tools/art/import_painted_ui.py <folder with part1/, part2-ornaments/, part2-icons/>
+
+Part 1 -> Assets/Aetherweave/Resources/UI/Relic/ (with .meta files: 9-slice borders, pixels per unit):
+  stone_face      -> face_large (tiled), face_small, face_chip: the painted stone as greyscale, with the kit's stepped
+                     outline and bevel, so the kit's role tints still colour it
+  frame_*         -> rim_large / rim_small / rim_chip: the painted gold as greyscale (tinted gold, pale aether, ...)
+                     and inlay_large / inlay_small: the frames' own jade gems, in their own colours
+  meander_strip, temple_wall, top_bar_stone -> meander, temple_wall, top_bar (own colours)
+Part 2 ornaments -> Resources/UI/Relic/ (own colours): sun_medallion, glyph_ring, skill_disc_rim(_ready), card_frame_3/4/5, banner_red
+Part 2 icons    -> overwrite Assets/Aetherweave/Art/Icons (ui_nav_*, ui_home, el_*, pers_* by class), keeping their .meta
+"""
+import os, sys, shutil
+import numpy as np, cv2
+from PIL import Image
+
+sys.path.insert(0, os.path.dirname(__file__))
+import relic_textures as rt   # stepped_mask, lighting, save, OUT, S
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ICONS = os.path.join(ROOT, "Assets/Aetherweave/Art/Icons")
+
+
+def load(path):
+    return np.asarray(Image.open(path).convert("RGBA")).astype(np.float32) / 255
+
+
+def resize_rgba(a, w, h):
+    """Premultiplied resize, so transparent edges don't bleed dark fringes."""
+    pm = a.copy(); pm[..., :3] *= pm[..., 3:4]
+    r = cv2.resize(pm, (w, h), interpolation=cv2.INTER_AREA)
+    al = np.maximum(r[..., 3:4], 1e-6)
+    out = r.copy(); out[..., :3] = np.where(r[..., 3:4] > 0, r[..., :3] / al, 0)
+    return np.clip(out, 0, 1)
+
+
+def lum(rgb):
+    return rgb[..., 0] * 0.3 + rgb[..., 1] * 0.59 + rgb[..., 2] * 0.11
+
+
+# ---------- part 1 ----------
+
+def stone_faces(stone):
+    L = lum(stone[..., :3])
+    for name, size_u, step_u, bev_u, groove_u, tiled, period in [
+            ("face_large", 128, 10, 6, 12, True, 256),
+            ("face_small", 64, 7, 4, 7, True, 128),
+            ("face_chip", 40, 6, 3, 0, True, 96)]:
+        step = step_u * rt.S; bev = bev_u * rt.S
+        border = step * 2 + bev + 2
+        if tiled:
+            P = period; sz = P + 2 * border                       # the centre repeats exactly one stone tile
+            g = cv2.resize(L, (P, P), interpolation=cv2.INTER_AREA)
+            idx = (np.arange(sz) - border) % P
+            grain = g[np.ix_(idx, idx)]
+        else:
+            sz = size_u * rt.S
+            grain = cv2.resize(L, (sz * 2, sz * 2), interpolation=cv2.INTER_AREA)[:sz, :sz]
+        v = 0.72 * grain / max(1e-6, grain.mean())                # average ~72% grey: the kit's tint shows through
+        v = 0.72 + (v - 0.72) * 1.6                               # a little more relief than the dark original
+        m = rt.stepped_mask(sz, sz, step)
+        light, d = rt.lighting(m, bev)
+        v += light * 0.30
+        if groove_u:
+            gd = groove_u * rt.S
+            v -= 0.16 * np.exp(-((d - gd) ** 2) / (2 * (rt.S * 0.7) ** 2)) * (d > 0)
+            v += 0.08 * np.exp(-((d - gd - rt.S * 1.2) ** 2) / (2 * (rt.S * 0.6) ** 2)) * (d > 0)
+        v = np.clip(v, 0.25, 1.0)
+        rt.save(name, np.dstack([v, v, v, m]), (border, border, border, border))
+
+
+def frames(part1):
+    # template stairs (px) -> game stairs (px): large 40->20, button 45->14, chip 68->12
+    for src, rim, inlay, scale, step, band in [
+            ("frame_large", "rim_large", "inlay_large", 20 / 40, 20, 16),
+            ("frame_button", "rim_small", "inlay_small", 14 / 45, 14, 9),
+            ("frame_chip", "rim_chip", None, 12 / 68, 12, 5)]:
+        a = load(os.path.join(part1, src + ".png"))
+        h, w = a.shape[:2]
+        a = resize_rgba(a, max(8, round(w * scale)), max(8, round(h * scale)))
+        r, g, b = a[..., 0], a[..., 1], a[..., 2]
+        jade = np.clip(((g + b) / 2 - r - 0.10) / 0.15, 0, 1) * (a[..., 3] > 0.05)   # cyan-green gems vs gold
+        jade = cv2.GaussianBlur(jade, (0, 0), 0.6)
+        L = lum(a[..., :3])
+        gold = L[(jade < 0.2) & (a[..., 3] > 0.5)]
+        norm = np.percentile(gold, 97) if gold.size else 1.0
+        v = np.clip(L / max(1e-3, norm), 0, 1)
+        # under a gem, use the gold around it so a tint never shows a dark hole
+        if inlay:
+            fill = cv2.blur(np.where(jade < 0.2, v, 0), (9, 9)) / np.maximum(cv2.blur((jade < 0.2).astype(np.float32), (9, 9)), 1e-3)
+            v = v * (1 - jade) + fill * jade
+        border = step * 2 + band + 2
+        rt.save(rim, np.dstack([v, v, v, a[..., 3]]), (border,) * 4)
+        if inlay:
+            out = a.copy(); out[..., 3] = a[..., 3] * jade
+            rt.save(inlay, out, (border,) * 4)
+
+
+def own(part, src, name, w, h, ppu, dim=1.0):
+    a = resize_rgba(load(os.path.join(part, src + ".png")), w, h)
+    a[..., :3] *= dim
+    rt.save(name, a, (0, 0, 0, 0), ppu=ppu)
+
+
+# ---------- part 2 ----------
+
+ORNAMENTS = [("sun_medallion", 256, 256), ("glyph_ring", 256, 256), ("skill_disc_rim", 256, 256),
+             ("skill_disc_rim_ready", 256, 256), ("card_frame_3", 384, 512), ("card_frame_4", 384, 512),
+             ("card_frame_5", 384, 512), ("banner_red", 128, 512)]
+CLASS_TO_PERSONALITY = {"support": "cute", "controller": "cool", "afflictor": "edgy", "striker": "muscular",
+                        "duelist": "suave", "healer": "princely", "guardian": "honorable", "specialist": "roguish"}
+
+
+def icons(folder):
+    pairs = [("nav_home", "ui_home"), ("nav_campaign", "ui_nav_campaign"), ("nav_events", "ui_nav_events"),
+             ("nav_summon", "ui_nav_summon"), ("nav_heroes", "ui_nav_heroes"), ("nav_shop", "ui_nav_shop")]
+    pairs += [("el_" + e, "el_" + e) for e in ("ember", "verdant", "tide", "solar", "arcane")]
+    pairs += [("class_" + c, "pers_" + p) for c, p in CLASS_TO_PERSONALITY.items()]
+    for src, dst in pairs:
+        p = os.path.join(folder, src + ".png")
+        if not os.path.exists(p): print("missing", src); continue
+        Image.open(p).convert("RGBA").save(os.path.join(ICONS, dst + ".png"))   # the existing .meta (and its guid) stays
+        print("icon", src, "->", dst)
+    s = os.path.join(folder, "nav_settings.png")
+    if os.path.exists(s):
+        rt.save("nav_settings", load(s), (0, 0, 0, 0), ppu=200)
+
+
+if __name__ == "__main__":
+    src = sys.argv[1] if len(sys.argv) > 1 else "."
+    p1, p2o, p2i = (os.path.join(src, d) for d in ("part1", "part2-ornaments", "part2-icons"))
+    stone_faces(load(os.path.join(p1, "stone_face.png")))
+    frames(p1)
+    own(p1, "meander_strip", "meander", 320, 128, 800, dim=0.86)       # 16 UI units tall, 5 keys per 40 units
+    own(p1, "temple_wall", "temple_wall", 512, 512, 200)
+    own(p1, "top_bar_stone", "top_bar", 768, 192, 200)                  # 96 UI units: the top bar's height
+    for name, w, h in ORNAMENTS:
+        if os.path.exists(os.path.join(p2o, name + ".png")):
+            own(p2o, name, name, w, h, 200)
+    icons(p2i)
