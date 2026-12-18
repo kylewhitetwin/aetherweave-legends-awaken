@@ -249,7 +249,6 @@ namespace Aetherweave.EditorTools
             if (db.contentVersion < 4)
             {
                 gacha.baseRate5 = 0.05f;
-                db.interactTapsPerDay = 15;
                 foreach (var fxName in new[] { "EmberBurst", "EmberCataclysm" })
                 {
                     var fxa = AssetDatabase.LoadAssetAtPath<BattleEffect>(Data + "/Effects/" + fxName + ".asset");
