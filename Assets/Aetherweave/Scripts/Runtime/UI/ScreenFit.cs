@@ -15,6 +15,18 @@ namespace Aetherweave
     {
         public static readonly Vector2 Reference = new Vector2(1920, 1080);
 
+        /// <summary>The width of the safe area in canvas units: 1920 on a 16:9 screen, wider on long phones.</summary>
+        public static float Width
+        {
+            get
+            {
+                Rect safe = Screen.safeArea;
+                if (safe.width <= 0 || safe.height <= 0) safe = new Rect(0, 0, Screen.width, Screen.height);
+                float scale = Mathf.Max(0.01f, Mathf.Min(safe.width / Reference.x, safe.height / Reference.y));
+                return safe.width / scale;
+            }
+        }
+
         public CanvasScaler scaler;
         public RectTransform content;
 

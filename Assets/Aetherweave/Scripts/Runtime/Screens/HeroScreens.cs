@@ -132,8 +132,8 @@ namespace Aetherweave
             foreach (var c in list) HeroDetailScreen.Browse.Add(c.id);
             var info = UI.Text(content, list.Count + " heroes" + (HeroFilter.Active || HeroFilter.ownedOnly ? " match these filters" : "") + "  ·  " + owned + " of " + Game.DB.characters.Count + " recruited", 22, UI.Mute);
             UI.Size(info, -1, 30);
-            // big cards: 6 across on phones (the painted frames' 3:4 shape)
-            var grid = Widgets.GridOf(content, UI.Phone ? new Vector2(270, 360) : new Vector2(228, 304), list.Count, 1800);
+            // big cards, as many across as the screen is wide (wide phones fit more)
+            var grid = Widgets.GridOf(content, UI.Phone ? new Vector2(270, 360) : new Vector2(228, 304), list.Count, Mathf.Max(1800f, ScreenFit.Width - 100f));
             foreach (var c in list)
             {
                 var ch = c;
@@ -439,10 +439,11 @@ namespace Aetherweave
             var icon = label == "HP" ? UI.StatHp : label == "ATK" ? UI.StatAtk : label == "DEF" ? UI.StatDef : label == "SPD" ? UI.StatSpd : null;
             if (icon != null) { var ic = UI.Image(row, Color.white, icon, "Icon"); ic.preserveAspect = true; UI.Size(ic, 34, 34); }
             var l = UI.Text(row, label, 24, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold); UI.Size(l, 80, 34);
-            var holder = UI.Node("BarHolder", row); UI.Size(holder, icon != null ? 752 : 800, 14);
+            var holder = UI.Node("BarHolder", row); UI.Size(holder, 300, 14, 1);   // the bar stretches across the panel; the number sits at the right edge
             var bar = Widgets.Bar(holder, value / (float)max, UI.Gold, 14);
             UI.Fill(bar.transform.parent.GetComponent<RectTransform>());
             var v = UI.Text(row, value.ToString(), 26, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold); UI.Size(v, 100, 34);
+            var gap = UI.Node("Gap", row); UI.Size(gap, 6, 34);
         }
 
         void SkillsTab(RectTransform p)
