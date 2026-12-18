@@ -128,6 +128,15 @@ namespace Aetherweave.EditorTools
             EnterPlay();
         }
 
+        /// <summary>Battle Map Lab: Play opens the 3D prototype on this map.</summary>
+        public static void PlayBattleMap(string mapId, bool boss)
+        {
+            if (string.IsNullOrEmpty(mapId)) return;
+            PlayerPrefs.SetString(GameRoot.PreviewMapKey, mapId + "|" + (boss ? "1" : "0"));
+            PlayerPrefs.Save();
+            EnterPlay();
+        }
+
         static void EnterPlay()
         {
             AssetDatabase.SaveAssets();

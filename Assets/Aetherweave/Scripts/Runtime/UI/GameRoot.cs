@@ -37,6 +37,8 @@ namespace Aetherweave
         public const string PreviewStageKey = "aw.preview.stage";
         public const string PreviewMissionKey = "aw.preview.mission";
         public const string PreviewTowerKey = "aw.preview.tower";
+        /// <summary>Battle Map Lab: "mapId|0" or "mapId|1" (boss) opens the 3D prototype on that map.</summary>
+        public const string PreviewMapKey = "aw.preview.map3d";
 
         RectTransform canvasRoot, screenLayer, topBar, overlayLayer, modalLayer, toastLayer;
         GameScreen current;
@@ -89,7 +91,7 @@ namespace Aetherweave
             MailSys.DeliverPending();
             PhoneNotify.Init();
             Game.Changed += RefreshTopBar;
-            bool preview = PlayerPrefs.HasKey(PreviewStoryKey) || PlayerPrefs.HasKey(PreviewStageKey) || PlayerPrefs.HasKey(PreviewMissionKey) || PlayerPrefs.HasKey(PreviewTowerKey);
+            bool preview = PlayerPrefs.HasKey(PreviewStoryKey) || PlayerPrefs.HasKey(PreviewStageKey) || PlayerPrefs.HasKey(PreviewMissionKey) || PlayerPrefs.HasKey(PreviewTowerKey) || PlayerPrefs.HasKey(PreviewMapKey);
             Navigate(preview ? ScreenId.Home : ScreenId.Title);
             RunEditorPreview();
         }
@@ -113,6 +115,18 @@ namespace Aetherweave
             PlayerPrefs.DeleteKey(PreviewMissionKey);
             string towerKey = PlayerPrefs.GetString(PreviewTowerKey, "");
             PlayerPrefs.DeleteKey(PreviewTowerKey);
+            string mapKey = PlayerPrefs.GetString(PreviewMapKey, "");
+            PlayerPrefs.DeleteKey(PreviewMapKey);
+            if (!string.IsNullOrEmpty(mapKey))
+            {
+                var parts = mapKey.Split('|');
+                ProtoSettings.MapId = parts[0];
+                ProtoSettings.TimeOverride = -1;
+                ProtoSettings.Stage = parts.Length > 1 && parts[1] == "1" ? 1 : 0;
+                PlayerPrefs.DeleteKey(PreviewStageKey); PlayerPrefs.DeleteKey(PreviewStoryKey);
+                Navigate(ScreenId.Battle3D);
+                return;
+            }
             if (!string.IsNullOrEmpty(towerKey))
             {
                 var parts = towerKey.Split('|');

@@ -6,7 +6,7 @@ namespace Aetherweave
     // =========================================================================
     // Battle maps for the 3D prototype, read from Resources/Battle3D/battle_maps.json.
     // Each map names an arena (the 3D scene), its time of day, its music, its monsters and a few looks.
-    // Edit the JSON in Unity (it is a plain text asset) and press Play again to see the change.
+    // Edit the maps in Aetherweave > Labs > Battle Map Lab (it writes the JSON), then press Play.
     // =========================================================================
 
     [System.Serializable]
@@ -89,6 +89,8 @@ namespace Aetherweave
     [System.Serializable]
     public class ProtoMapFile
     {
+        /// <summary>Notes for anyone opening the file by hand (the Battle Map Lab keeps them).</summary>
+        public List<string> _help = new List<string>();
         public string startMap = "";
         public List<ProtoMap> maps = new List<ProtoMap>();
     }
