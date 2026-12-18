@@ -263,7 +263,7 @@ namespace Aetherweave
                 }
             }
             var spacer = UI.Node("Spacer", row); UI.Size(spacer, -1, -1, 1);
-            staminaText = Counter(row, UI.JadeBright);
+            staminaText = Counter(row, UI.JadeBright, UI.StaminaIcon);
             var stPill = (RectTransform)staminaText.transform.parent;
             var stBtn = stPill.gameObject.AddComponent<Button>();
             stBtn.transition = Selectable.Transition.None;
@@ -271,8 +271,8 @@ namespace Aetherweave
             if (phone) UI.TouchPad(stPill, 6);
             var plus = UI.Text(staminaText.transform.parent, "+", 26, UI.Green, TextAnchor.MiddleRight, false, FontStyle.Bold);
             UI.Fill(plus.rectTransform, 0, 0, 10, 2);
-            gemsText = Counter(row, new Color32(111, 195, 255, 255));
-            goldText = Counter(row, UI.Gold);
+            gemsText = Counter(row, new Color32(111, 195, 255, 255), UI.GemIcon);
+            goldText = Counter(row, UI.Gold, UI.GoldIcon);
             // settings (sound lives inside): a drawn gear, in the old sound button's spot
             var gear = UI.Button(row, null, ShowSettings, BtnStyle.Dark);
             UI.Size(gear, phone ? 98 : 58, phone ? 98 : 58);
@@ -284,15 +284,16 @@ namespace Aetherweave
             else UI.Gear(gear.transform, phone ? 60 : 36, UI.Gold);
         }
 
-        Text Counter(Transform row, Color dot)
+        Text Counter(Transform row, Color dot, Sprite icon = null)
         {
             var p = UI.Image(row, UI.Panel1, UI.Pill, "Counter");
             UI.Trim(p, UI.Sandstone);
             bool phone = UI.Phone;
             UI.Size(p, phone ? 176 : 158, phone ? 84 : 54).minWidth = phone ? 146 : 158;
-            float ds = phone ? 38 : 30;
-            var d = UI.Image(p.transform, dot, UI.Diamond, "Icon");
-            UI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(ds, ds));
+            float ds = icon != null ? (phone ? 56 : 44) : (phone ? 38 : 30);   // the painted marks are drawn a little larger
+            var d = UI.Image(p.transform, icon != null ? Color.white : dot, icon != null ? icon : UI.Diamond, "Icon");
+            d.preserveAspect = true;
+            UI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(icon != null ? 6 : 14, 0), new Vector2(ds, ds));
             var t = UI.Text(p.transform, "0", phone ? 28 : 23, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold);
             UI.Fill(t.rectTransform, ds + 18, 0, 26, 0);
             t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = t.fontSize;

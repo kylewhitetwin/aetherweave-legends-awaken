@@ -249,7 +249,9 @@ namespace Aetherweave
                 : left + " / " + item.dailyLimit + " left today";
             string price = item.price <= 0 ? "Free" : Shop.PriceText(item) + (item.currency == Currency.Gems ? " gems" : " gold");
             Color coin = item.currency == Currency.Gems ? (Color)new Color32(122, 216, 255, 255) : (Color)new Color32(240, 192, 80, 255);
-            ItemCard(parent, item, left, stock, price, item.price > 0 ? UI.Diamond : null, coin, Shop.CanAfford(item), () => Confirm(item));
+            var mark = item.currency == Currency.Gems ? UI.GemIcon : UI.GoldIcon;   // the painted gem or gold coin
+            if (mark != null) coin = Color.white;
+            ItemCard(parent, item, left, stock, price, item.price > 0 ? (mark != null ? mark : UI.Diamond) : null, coin, Shop.CanAfford(item), () => Confirm(item));
         }
 
         /// <summary>A shop card. Also used by the event store.</summary>
@@ -306,7 +308,8 @@ namespace Aetherweave
             {
                 var coin = UI.Image(buy.transform, coinColor, coinSprite, "Coin");
                 coin.preserveAspect = true;
-                UI.Place(coin.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(16, 0), new Vector2(26, 26));
+                float cs = coinSprite == UI.Diamond ? 26 : 40;
+                UI.Place(coin.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(coinSprite == UI.Diamond ? 16 : 10, 0), new Vector2(cs, cs));
             }
             buy.interactable = !soldOut && canAfford;
             if (soldOut) { var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.55f; }

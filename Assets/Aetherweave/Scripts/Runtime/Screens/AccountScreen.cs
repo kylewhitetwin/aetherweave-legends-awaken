@@ -391,9 +391,9 @@ namespace Aetherweave
             UI.Size(h1, -1, 50);
             var ev = Game.DB.ActiveEvent;
             var cur = Widgets.Row(content, 110, 14);
-            Currency(cur, IconFor(ShopItemKind.Gems), "Aether Gems", s.gems.ToString("N0"), new Color32(122, 216, 255, 255));
-            Currency(cur, IconFor(ShopItemKind.Gold), "Gold", s.gold.ToString("N0"), new Color32(240, 192, 80, 255));
-            Currency(cur, IconFor(ShopItemKind.StaminaDrink), "Stamina", Account.Stamina + " / " + Account.MaxStamina, new Color32(127, 224, 122, 255));
+            Currency(cur, UI.GemIcon != null ? UI.GemIcon : IconFor(ShopItemKind.Gems), "Aether Gems", s.gems.ToString("N0"), new Color32(122, 216, 255, 255));
+            Currency(cur, UI.GoldIcon != null ? UI.GoldIcon : IconFor(ShopItemKind.Gold), "Gold", s.gold.ToString("N0"), new Color32(240, 192, 80, 255));
+            Currency(cur, UI.StaminaIcon != null ? UI.StaminaIcon : IconFor(ShopItemKind.StaminaDrink), "Stamina", Account.Stamina + " / " + Account.MaxStamina, new Color32(127, 224, 122, 255));
             var cur2 = Widgets.Row(content, 110, 14);
             Currency(cur2, Game.DB.fangIcon, "Fang Crystals", s.fangCrystals.ToString("N0"), new Color32(255, 120, 90, 255));
             Currency(cur2, Game.DB.moonglintIcon, "Moonglints", s.moonglints.ToString("N0"), new Color32(190, 200, 255, 255));

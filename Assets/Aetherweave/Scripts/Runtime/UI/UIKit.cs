@@ -80,6 +80,7 @@ namespace Aetherweave
         public static Sprite InlayLarge, InlaySmall, Meander, StoneTile, WallTile, TopBar;
         /// <summary>Painted ornaments (own colours): sun medallion, glyph ring, battle skill rims, red banner, settings gear,
         /// and hero card frames by rarity (index 0 = 3-star, 1 = 4-star, 2 = 5-star). Null when missing.</summary>
+        public static Sprite GemIcon, GoldIcon, StaminaIcon;   // painted currency marks for counters and prices
         public static Sprite SunMedallion, GlyphRing, SkillRim, SkillRimReady, BannerArt, SettingsIcon;
         public static Sprite[] CardFrames = new Sprite[3];
         /// <summary>The painted card frame for a rarity, or null.</summary>
@@ -147,6 +148,7 @@ namespace Aetherweave
             SettingsIcon = Slot("nav_settings", null);
             CardFrames = new[] { Slot("card_frame_3", null), Slot("card_frame_4", null), Slot("card_frame_5", null) };
             WallTile = Slot("temple_wall", null, true);
+            GemIcon = Slot("cur_gem", null); GoldIcon = Slot("cur_gold", null); StaminaIcon = Slot("cur_stamina", null);
             Circle = Make(128, (x, y) => Edge(0.5f - Len(x - 0.5f, y - 0.5f), 128));
             Soft = Make(128, (x, y) => { float d = Len(x - 0.5f, y - 0.5f) * 2f; return Mathf.Clamp01(1f - d) * Mathf.Clamp01(1f - d); });
             Ring = Make(256, (x, y) => { float d = Len(x - 0.5f, y - 0.5f); return Mathf.Min(Edge(0.5f - d, 256), Edge(d - 0.47f, 256)); });
