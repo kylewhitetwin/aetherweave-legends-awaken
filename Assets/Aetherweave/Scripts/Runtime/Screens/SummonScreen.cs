@@ -401,7 +401,7 @@ namespace Aetherweave
             var core = UI.Image(sigil, Color.white, UI.Soft, "Core"); UI.Fill(core.rectTransform, 260, 260, 260, 260);
             var hint = UI.Text(o, "Tap to reveal", 34, UI.Gold, TextAnchor.MiddleCenter, true);
             UI.Place(hint.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 90), new Vector2(800, 60));
-            // 4-star and 5-star pulls get the cinematic; it loads while the circle spins
+            // the cinematic for the pull's best rarity loads while the circle spins
             var cine = SummonCinematic.Prepare(top);
             tapped = false;
             UI.Hit(o, () => tapped = true);
@@ -485,8 +485,8 @@ namespace Aetherweave
             }
             if (whiteOut != null)
             {
-                // 4-star best: the white flash clears straight onto the cards
-                AudioManager.I.Sfx("reveal" + top); Haptics.Ultimate();
+                // no 5-star: the white flash clears straight onto the cards
+                AudioManager.I.Sfx(top >= 4 ? "reveal" + top : "flip");
                 FadeWhite(whiteOut);
                 yield return new WaitForSecondsRealtime(0.25f);
             }
@@ -649,7 +649,7 @@ namespace Aetherweave
                     if (cine.audio != null) cine.audio.volume = vol * (1 - k);
                 });
             cine.player.Pause();
-            if (top >= 5) Haptics.Big(); else Haptics.Ultimate();
+            if (top >= 5) Haptics.Big(); else if (top == 4) Haptics.Ultimate(); else Haptics.Hit(false);
 
             // hold the white on a layer of its own while the summon overlay is rebuilt
             var hold = GameRoot.I.Overlay("GachaWhite");

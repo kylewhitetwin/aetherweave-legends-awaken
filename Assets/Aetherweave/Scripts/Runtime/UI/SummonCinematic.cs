@@ -45,8 +45,9 @@ namespace Aetherweave
     }
 
     /// <summary>
-    /// The pre-rendered summon cinematic for 4-star and 5-star pulls.
-    /// Clips live in Resources/Cinematics as summon_4star and summon_5star. A 5-star pull with no
+    /// The pre-rendered summon cinematic, chosen by the best rarity in the pull.
+    /// Clips live in Resources/Cinematics as summon_3star, summon_4star and summon_5star; a rarity
+    /// with no clip plays the drawn summoning-circle flash instead. A 5-star pull with no
     /// 5-star clip yet plays the 4-star clip with a gold finish. The clip is prepared as soon as the
     /// summon starts, so the summoning circle hides the loading time.
     /// </summary>
@@ -66,10 +67,9 @@ namespace Aetherweave
 
         public static VideoClip Clip(int rarity) { return Resources.Load<VideoClip>(Folder + "summon_" + rarity + "star"); }
 
-        /// <summary>Starts loading the clip for this rarity. Null when there's no clip (3-star pulls play the drawn animation).</summary>
+        /// <summary>Starts loading the clip for this rarity. Null when there's no clip for it.</summary>
         public static SummonCinematic Prepare(int rarity)
         {
-            if (rarity < 4) return null;
             var clip = Clip(rarity);
             bool borrowed = false;
             if (clip == null && rarity >= 5) { clip = Clip(4); borrowed = true; }
