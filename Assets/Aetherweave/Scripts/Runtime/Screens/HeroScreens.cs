@@ -322,16 +322,27 @@ namespace Aetherweave
             nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 28; nm.resizeTextMaxSize = nm.fontSize; nm.verticalOverflow = VerticalWrapMode.Truncate;
             if (own)
             {
-                bool fav = HeroExtras.IsFavorite(c.id), lk = HeroExtras.IsLocked(c.id);
+                bool fav = HeroExtras.IsFavorite(c.id);
                 var fb = UI.Button(nameRow, null, () => { bool on = HeroExtras.ToggleFavorite(c.id); GameRoot.I.Toast(on ? c.ShortName + " is a favourite" : "Removed from favourites"); Rebuild(); }, fav ? BtnStyle.ChipOn : BtnStyle.Chip);
                 UI.Size(fb, 64, 60);
                 var hi = UI.HeartImage(fb.transform, fav);
                 UI.Place(hi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(34, 34));
-                var lb = UI.Button(nameRow, lk ? "Locked" : "Lock", () => { bool on = HeroExtras.ToggleLock(c.id); GameRoot.I.Toast(on ? "Locked: Auto team keeps " + c.ShortName + " in place" : "Unlocked"); Rebuild(); }, lk ? BtnStyle.ChipOn : BtnStyle.Chip, 20);
-                UI.Size(lb, 110, 60);
             }
-            var title = UI.Text(head, c.title, 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Italic);
-            UI.Size(title, -1, 44);
+            // the title shares its row with the lock, which sits right under the favourite heart
+            float nmW = Mathf.Min(own ? 760 : 1000, headW - (own ? 210 : 80));
+            var titleRow = Widgets.Row(head, own ? 60 : 44, 0);
+            var title = UI.Text(titleRow, c.title, 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Italic);
+            UI.Size(title, own ? 60 + 16 + nmW + 16 : -1, own ? 60 : 44, own ? 0 : 1);
+            title.resizeTextForBestFit = true; title.resizeTextMinSize = 20; title.resizeTextMaxSize = 32; title.verticalOverflow = VerticalWrapMode.Truncate;
+            if (own)
+            {
+                bool lk = HeroExtras.IsLocked(c.id);
+                var lb = UI.Button(titleRow, null, () => { bool on = HeroExtras.ToggleLock(c.id); GameRoot.I.Toast(on ? "Locked: Auto team keeps " + c.ShortName + " in place" : "Unlocked"); Rebuild(); }, lk ? BtnStyle.ChipOn : BtnStyle.Chip);
+                UI.Size(lb, 64, 60);
+                var li = UI.Image(lb.transform, lk ? Color.white : new Color(1, 1, 1, 0.45f), UI.LockIcon != null ? UI.LockIcon : UI.Diamond, "Lock");   // dim when unlocked
+                li.preserveAspect = true; li.raycastTarget = false;
+                UI.Place(li.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(36, 36));
+            }
             var tags = Widgets.Row(head, 38, 10);
             UI.Tag(tags, ElementInfo.Name(c.element)); UI.Tag(tags, ClassInfo.Name(c.Class)); UI.Tag(tags, c.weapon);
             if (tight) tags = Widgets.Row(head, 38, 10);

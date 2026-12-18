@@ -83,7 +83,7 @@ namespace Aetherweave
         /// and hero card frames by rarity (index 0 = 3-star, 1 = 4-star, 2 = 5-star). Null when missing.</summary>
         public static Sprite GemIcon, GoldIcon, StaminaIcon;
         // painted controls and symbols (each falls back to the drawn shape or text when missing)
-        public static Sprite StarFilled, StarEmpty, HeartFilled, HeartEmpty, NotifDot, Advantage;
+        public static Sprite StarFilled, StarEmpty, HeartFilled, HeartEmpty, NotifDot, Advantage, LockIcon;
         public static Sprite CtlClose, CtlBack, CtlNext, CtlPlus, CtlInfo, CtlCheck, CtlAuto, CtlSpeed, CtlRetreat, CtlSkip, CtlHide, CtlAdvance;
         public static Sprite ToggleOn, ToggleOff, SliderThumb;
         // part 5: mail, results, event frame, ascension pips, team pedestal, stat icons
@@ -158,7 +158,7 @@ namespace Aetherweave
             WallTile = Slot("temple_wall", null, true);
             GemIcon = Slot("cur_gem", null); GoldIcon = Slot("cur_gold", null); StaminaIcon = Slot("cur_stamina", null);
             StarFilled = Slot("sym_star_filled", null); StarEmpty = Slot("sym_star_empty", null);
-            HeartFilled = Slot("sym_heart_filled", null); HeartEmpty = Slot("sym_heart_empty", null);
+            HeartFilled = Slot("sym_heart_filled", null); HeartEmpty = Slot("sym_heart_empty", null); LockIcon = Slot("sym_lock", null);
             NotifDot = Slot("sym_notif_dot", null); Advantage = Slot("sym_advantage", null);
             CtlClose = Slot("ctl_close", null); CtlBack = Slot("ctl_back", null); CtlNext = Slot("ctl_chevron_right", null);
             CtlPlus = Slot("ctl_plus", null); CtlInfo = Slot("ctl_info", null); CtlCheck = Slot("ctl_check", null);
