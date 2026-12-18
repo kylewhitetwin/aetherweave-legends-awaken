@@ -1,0 +1,514 @@
+{
+  "_help": [
+    "Battle maps for the 3D Battle Simulation Prototype. Edit this file in Unity, save, and press Play again.",
+    "id: a short unique name. name / description: shown in Menu > Change arena. chapter: 1-5 (0 = not a chapter map).",
+    "arena: the 3D scene - SunTemple, Desert, Forest, Summit, Jungle, ShatteredArches, SkyIsles, Duskwood, RootHollow, NightLoom.",
+    "time: Noon, Dusk or Night (the menu can override it).",
+    "music / bossMusic: battle, boss, story, home, stage, chapter:1 to chapter:5, or res:Folder/Clip for an AudioClip in any Resources folder.",
+    "stage / bossStage: the campaign stage id the fight comes from (level, power, waves). Menu > Battle picks the normal or the boss fight.",
+    "waves / bossWaves: optional; when filled they replace the stage's waves. Each wave lists monster ids (see Content/default_content.json > enemies).",
+    "level / enemyPower: 0 keeps the stage's own. particles: '' keeps the arena's own, or embers, sand, leaves, fireflies, petals, wind, snow, motes, glowworms, sparkles, none.",
+    "reflections: false turns off the mirror floors and water on this map. skyTop / skyHorizon / fogColor: '' or a hex colour like #2a3468.",
+    "fogStart / fogEnd / sunIntensity / torchIntensity: 0 keeps the arena's own. camera: the starting view (yaw, pitch 8-62, distance 8-22).",
+    "startMap: the map used until one is picked in the menu."
+  ],
+  "startMap": "ch1",
+  "maps": [
+    {
+      "id": "ch1",
+      "name": "The Shattered Arches",
+      "description": "Broken arches, ivy and still pools around the fight, a fallen gateway above.",
+      "chapter": 1,
+      "arena": "ShatteredArches",
+      "time": "Dusk",
+      "music": "chapter:1",
+      "bossMusic": "boss",
+      "stage": "1-4",
+      "bossStage": "1-6",
+      "waves": [
+        {
+          "enemies": [
+            "reefjaw",
+            "reefjaw",
+            "cinderbat"
+          ]
+        },
+        {
+          "enemies": [
+            "thornboar",
+            "reefjaw"
+          ]
+        }
+      ],
+      "bossWaves": [
+        {
+          "enemies": [
+            "gloommoth",
+            "thornboar",
+            "cinderbat"
+          ]
+        },
+        {
+          "enemies": [
+            "gloommoth",
+            "boss_caelum",
+            "thornboar"
+          ]
+        }
+      ],
+      "level": 0,
+      "enemyPower": 0,
+      "particles": "",
+      "reflections": true,
+      "skyTop": "",
+      "skyHorizon": "",
+      "fogColor": "",
+      "fogStart": 0,
+      "fogEnd": 0,
+      "sunIntensity": 0,
+      "torchIntensity": 0,
+      "camera": {
+        "yaw": 0,
+        "pitch": 22,
+        "distance": 15
+      }
+    },
+    {
+      "id": "ch2",
+      "name": "Skyreach Isles",
+      "description": "High on a floating island: brass rail, turning gears, a rope bridge to the market isle.",
+      "chapter": 2,
+      "arena": "SkyIsles",
+      "time": "Noon",
+      "music": "chapter:2",
+      "bossMusic": "boss",
+      "stage": "2-2",
+      "bossStage": "2-6",
+      "waves": [
+        {
+          "enemies": [
+            "direwolf",
+            "direwolf"
+          ]
+        },
+        {
+          "enemies": [
+            "sungolem",
+            "gloommoth",
+            "sungolem"
+          ]
+        },
+        {
+          "enemies": [
+            "direwolf",
+            "thornboar",
+            "direwolf"
+          ]
+        }
+      ],
+      "bossWaves": [
+        {
+          "enemies": [
+            "direwolf",
+            "sungolem",
+            "direwolf"
+          ]
+        },
+        {
+          "enemies": [
+            "stormdrake",
+            "boss_lucien",
+            "sungolem"
+          ]
+        }
+      ],
+      "level": 0,
+      "enemyPower": 0,
+      "particles": "",
+      "reflections": true,
+      "skyTop": "",
+      "skyHorizon": "",
+      "fogColor": "",
+      "fogStart": 0,
+      "fogEnd": 0,
+      "sunIntensity": 0,
+      "torchIntensity": 0,
+      "camera": {
+        "yaw": 0,
+        "pitch": 26,
+        "distance": 16
+      }
+    },
+    {
+      "id": "ch3",
+      "name": "Duskwood",
+      "description": "A dark glade of twisted trees, glowing mushrooms, lanterns and mist.",
+      "chapter": 3,
+      "arena": "Duskwood",
+      "time": "Night",
+      "music": "chapter:3",
+      "bossMusic": "boss",
+      "stage": "3-4",
+      "bossStage": "3-6",
+      "waves": [
+        {
+          "enemies": [
+            "duskmoss",
+            "gravemoth",
+            "duskmoss"
+          ]
+        },
+        {
+          "enemies": [
+            "duskhorn",
+            "gravemoth"
+          ]
+        },
+        {
+          "enemies": [
+            "duskhorn",
+            "moth_acolyte",
+            "duskhorn"
+          ]
+        }
+      ],
+      "bossWaves": [
+        {
+          "enemies": [
+            "gravemoth",
+            "tidebreaker",
+            "gravemoth"
+          ]
+        },
+        {
+          "enemies": [
+            "duskhorn",
+            "moth_acolyte",
+            "tidebreaker"
+          ]
+        },
+        {
+          "enemies": [
+            "tidebreaker",
+            "boss_ishan",
+            "gravemoth"
+          ]
+        }
+      ],
+      "level": 0,
+      "enemyPower": 0,
+      "particles": "",
+      "reflections": true,
+      "skyTop": "",
+      "skyHorizon": "",
+      "fogColor": "",
+      "fogStart": 0,
+      "fogEnd": 0,
+      "sunIntensity": 0,
+      "torchIntensity": 0,
+      "camera": {
+        "yaw": 0,
+        "pitch": 24,
+        "distance": 15
+      }
+    },
+    {
+      "id": "ch4",
+      "name": "Wyrmroot Hollows",
+      "description": "Deep under the roots: glowworms, crystals and drowned roots around the floor.",
+      "chapter": 4,
+      "arena": "RootHollow",
+      "time": "Night",
+      "music": "chapter:4",
+      "bossMusic": "boss",
+      "stage": "4-4",
+      "bossStage": "4-6",
+      "waves": [
+        {
+          "enemies": [
+            "rootwyrm",
+            "duskhorn",
+            "rootwyrm"
+          ]
+        },
+        {
+          "enemies": [
+            "hollow_golem",
+            "gravemoth",
+            "hollow_golem"
+          ]
+        },
+        {
+          "enemies": [
+            "tidebreaker",
+            "rootwyrm",
+            "tidebreaker"
+          ]
+        }
+      ],
+      "bossWaves": [
+        {
+          "enemies": [
+            "rootwyrm",
+            "hollow_golem",
+            "nightmaw"
+          ]
+        },
+        {
+          "enemies": [
+            "moth_acolyte",
+            "tidebreaker",
+            "moth_acolyte"
+          ]
+        },
+        {
+          "enemies": [
+            "rootwyrm",
+            "boss_hildergrant",
+            "hollow_golem"
+          ]
+        }
+      ],
+      "level": 0,
+      "enemyPower": 0,
+      "particles": "",
+      "reflections": true,
+      "skyTop": "",
+      "skyHorizon": "",
+      "fogColor": "",
+      "fogStart": 0,
+      "fogEnd": 0,
+      "sunIntensity": 0,
+      "torchIntensity": 0,
+      "camera": {
+        "yaw": 0,
+        "pitch": 20,
+        "distance": 15
+      }
+    },
+    {
+      "id": "ch5",
+      "name": "The Loom of Night",
+      "description": "An obsidian mirror floor among giant spools, threads running up to the great loom.",
+      "chapter": 5,
+      "arena": "NightLoom",
+      "time": "Night",
+      "music": "chapter:5",
+      "bossMusic": "boss",
+      "stage": "5-4",
+      "bossStage": "5-6",
+      "waves": [
+        {
+          "enemies": [
+            "gravemoth",
+            "gravemoth",
+            "moth_acolyte"
+          ]
+        },
+        {
+          "enemies": [
+            "loomwyrm",
+            "silk_sentinel",
+            "nightmaw"
+          ]
+        },
+        {
+          "enemies": [
+            "loomwyrm",
+            "moth_acolyte",
+            "loomwyrm"
+          ]
+        }
+      ],
+      "bossWaves": [
+        {
+          "enemies": [
+            "moth_acolyte",
+            "loomwyrm",
+            "moth_acolyte"
+          ]
+        },
+        {
+          "enemies": [
+            "silk_sentinel",
+            "gravemoth",
+            "silk_sentinel"
+          ]
+        },
+        {
+          "enemies": [
+            "loomwyrm",
+            "boss_morrow",
+            "moth_acolyte"
+          ]
+        }
+      ],
+      "level": 0,
+      "enemyPower": 0,
+      "particles": "",
+      "reflections": true,
+      "skyTop": "",
+      "skyHorizon": "",
+      "fogColor": "",
+      "fogStart": 0,
+      "fogEnd": 0,
+      "sunIntensity": 0,
+      "torchIntensity": 0,
+      "camera": {
+        "yaw": 0,
+        "pitch": 22,
+        "distance": 16
+      }
+    },
+    {
+      "id": "temple",
+      "name": "Sun Temple",
+      "description": "",
+      "chapter": 0,
+      "arena": "SunTemple",
+      "time": "Dusk",
+      "music": "battle",
+      "bossMusic": "boss",
+      "stage": "1-4",
+      "bossStage": "1-6",
+      "waves": [],
+      "bossWaves": [],
+      "level": 0,
+      "enemyPower": 0,
+      "particles": "",
+      "reflections": true,
+      "skyTop": "",
+      "skyHorizon": "",
+      "fogColor": "",
+      "fogStart": 0,
+      "fogEnd": 0,
+      "sunIntensity": 0,
+      "torchIntensity": 0,
+      "camera": {
+        "yaw": 0,
+        "pitch": 24,
+        "distance": 15
+      }
+    },
+    {
+      "id": "desert",
+      "name": "Sunscorch Ruins",
+      "description": "",
+      "chapter": 0,
+      "arena": "Desert",
+      "time": "Noon",
+      "music": "battle",
+      "bossMusic": "boss",
+      "stage": "1-4",
+      "bossStage": "1-6",
+      "waves": [],
+      "bossWaves": [],
+      "level": 0,
+      "enemyPower": 0,
+      "particles": "",
+      "reflections": true,
+      "skyTop": "",
+      "skyHorizon": "",
+      "fogColor": "",
+      "fogStart": 0,
+      "fogEnd": 0,
+      "sunIntensity": 0,
+      "torchIntensity": 0,
+      "camera": {
+        "yaw": 0,
+        "pitch": 24,
+        "distance": 15
+      }
+    },
+    {
+      "id": "forest",
+      "name": "Whisperleaf Glade",
+      "description": "",
+      "chapter": 0,
+      "arena": "Forest",
+      "time": "Dusk",
+      "music": "battle",
+      "bossMusic": "boss",
+      "stage": "1-4",
+      "bossStage": "1-6",
+      "waves": [],
+      "bossWaves": [],
+      "level": 0,
+      "enemyPower": 0,
+      "particles": "",
+      "reflections": true,
+      "skyTop": "",
+      "skyHorizon": "",
+      "fogColor": "",
+      "fogStart": 0,
+      "fogEnd": 0,
+      "sunIntensity": 0,
+      "torchIntensity": 0,
+      "camera": {
+        "yaw": 0,
+        "pitch": 24,
+        "distance": 15
+      }
+    },
+    {
+      "id": "summit",
+      "name": "Skyfang Summit",
+      "description": "",
+      "chapter": 0,
+      "arena": "Summit",
+      "time": "Noon",
+      "music": "battle",
+      "bossMusic": "boss",
+      "stage": "1-4",
+      "bossStage": "1-6",
+      "waves": [],
+      "bossWaves": [],
+      "level": 0,
+      "enemyPower": 0,
+      "particles": "",
+      "reflections": true,
+      "skyTop": "",
+      "skyHorizon": "",
+      "fogColor": "",
+      "fogStart": 0,
+      "fogEnd": 0,
+      "sunIntensity": 0,
+      "torchIntensity": 0,
+      "camera": {
+        "yaw": 0,
+        "pitch": 24,
+        "distance": 15
+      }
+    },
+    {
+      "id": "jungle",
+      "name": "Jade Serpent Temple",
+      "description": "",
+      "chapter": 0,
+      "arena": "Jungle",
+      "time": "Dusk",
+      "music": "battle",
+      "bossMusic": "boss",
+      "stage": "1-4",
+      "bossStage": "1-6",
+      "waves": [],
+      "bossWaves": [],
+      "level": 0,
+      "enemyPower": 0,
+      "particles": "",
+      "reflections": true,
+      "skyTop": "",
+      "skyHorizon": "",
+      "fogColor": "",
+      "fogStart": 0,
+      "fogEnd": 0,
+      "sunIntensity": 0,
+      "torchIntensity": 0,
+      "camera": {
+        "yaw": 0,
+        "pitch": 24,
+        "distance": 15
+      }
+    }
+  ]
+}

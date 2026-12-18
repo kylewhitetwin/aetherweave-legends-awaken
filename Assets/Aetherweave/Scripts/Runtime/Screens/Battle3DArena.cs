@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Aetherweave
 {
     /// <summary>The arenas of the Battle Simulation Prototype.</summary>
-    public enum ProtoArena { SunTemple, Desert, Forest, Summit, Jungle }
+    public enum ProtoArena { SunTemple, Desert, Forest, Summit, Jungle, ShatteredArches, SkyIsles, Duskwood, RootHollow, NightLoom }
 
     /// <summary>The time of day the arena is lit for.</summary>
     public enum ProtoTime { Noon, Dusk, Night }
@@ -12,9 +12,11 @@ namespace Aetherweave
     /// <summary>The prototype's own settings, kept on the device (nothing in the save file).</summary>
     public static class ProtoSettings
     {
-        public static ProtoArena Arena { get { return (ProtoArena)Mathf.Clamp(PlayerPrefs.GetInt("aw.proto.arena", 0), 0, 4); } set { PlayerPrefs.SetInt("aw.proto.arena", (int)value); } }
-        public static ProtoTime Time { get { return (ProtoTime)Mathf.Clamp(PlayerPrefs.GetInt("aw.proto.time", 1), 0, 2); } set { PlayerPrefs.SetInt("aw.proto.time", (int)value); } }
-        /// <summary>0 = stage 1-4 (Sunken Stair), 1 = the boss stage 1-6 (Gravemaw's Throne).</summary>
+        /// <summary>The battle map picked in the menu (an id from battle_maps.json); "" uses the file's start map.</summary>
+        public static string MapId { get { return PlayerPrefs.GetString("aw.proto.map", ""); } set { PlayerPrefs.SetString("aw.proto.map", value); } }
+        /// <summary>-1 uses the map's own time of day; 0, 1, 2 force Noon, Dusk or Night.</summary>
+        public static int TimeOverride { get { return Mathf.Clamp(PlayerPrefs.GetInt("aw.proto.timeOverride", -1), -1, 2); } set { PlayerPrefs.SetInt("aw.proto.timeOverride", value); } }
+        /// <summary>0 = the map's normal fight, 1 = its boss fight.</summary>
         public static int Stage { get { return Mathf.Clamp(PlayerPrefs.GetInt("aw.proto.stage", 0), 0, 1); } set { PlayerPrefs.SetInt("aw.proto.stage", value); } }
         /// <summary>Camera turn speed, 0.5 to 2.</summary>
         public static float Sensitivity { get { return Mathf.Clamp(PlayerPrefs.GetFloat("aw.proto.sens", 1f), 0.5f, 2f); } set { PlayerPrefs.SetFloat("aw.proto.sens", value); } }
@@ -31,6 +33,11 @@ namespace Aetherweave
                 case ProtoArena.Forest: return "Whisperleaf Glade";
                 case ProtoArena.Summit: return "Skyfang Summit";
                 case ProtoArena.Jungle: return "Jade Serpent Temple";
+                case ProtoArena.ShatteredArches: return "The Shattered Arches";
+                case ProtoArena.SkyIsles: return "Skyreach Isles";
+                case ProtoArena.Duskwood: return "Duskwood";
+                case ProtoArena.RootHollow: return "Wyrmroot Hollows";
+                case ProtoArena.NightLoom: return "The Loom of Night";
                 default: return "Sun Temple";
             }
         }
@@ -43,6 +50,11 @@ namespace Aetherweave
                 case ProtoArena.Forest: return "A ring of standing stones in a forest clearing, with a still pond that mirrors the trees.";
                 case ProtoArena.Summit: return "A stepped pyramid above the clouds among snowy peaks, with serpent statues.";
                 case ProtoArena.Jungle: return "A mossy temple floor ringed by a reflecting moat, with a great pyramid in the jungle.";
+                case ProtoArena.ShatteredArches: return "A ring of broken arches, ivy and still pools, with a fallen gateway at the top of a stair.";
+                case ProtoArena.SkyIsles: return "The top of a floating island with a brass rail, turning gears and a rope bridge to a market isle.";
+                case ProtoArena.Duskwood: return "A dark glade of twisted trees, glowing mushrooms, lanterns, mist and a black pool.";
+                case ProtoArena.RootHollow: return "A cavern of giant roots and glowworms, with crystals and drowned roots around the floor.";
+                case ProtoArena.NightLoom: return "An obsidian mirror floor among giant spools, threads running up to a great loom and orrery.";
                 default: return "The round temple arena with braziers and a polished floor that reflects the fight.";
             }
         }
@@ -117,6 +129,30 @@ namespace Aetherweave
                     if (t == ProtoTime.Night) { l.fog = C(18, 34, 40); l.fogStart = 18f; l.fogEnd = 85f; }
                     break;
             }
+            switch (a)
+            {
+                case ProtoArena.SkyIsles:
+                    l.zenith = Color.Lerp(l.zenith, C(30, 90, 200), 0.35f);
+                    if (t == ProtoTime.Noon) { l.horizon = C(206, 228, 250); l.fog = C(206, 226, 248); }
+                    l.fogStart = 80f; l.fogEnd = 300f;
+                    break;
+                case ProtoArena.Duskwood:
+                    if (t == ProtoTime.Noon) { l.horizon = C(170, 170, 180); l.fog = C(120, 120, 130); l.ambient = C(80, 84, 90); l.sunInt = 0.6f; }
+                    if (t == ProtoTime.Dusk) { l.horizon = C(160, 100, 130); l.fog = C(90, 64, 96); l.ambient = C(70, 60, 80); }
+                    if (t == ProtoTime.Night) { l.fog = C(34, 26, 54); l.ambient = C(40, 36, 64); }
+                    l.fogStart = 14f; l.fogEnd = 70f; l.torch = Mathf.Max(l.torch, 1.5f);
+                    break;
+                case ProtoArena.RootHollow:
+                    // underground: the time of day only tints the light that falls through the cracks
+                    l.zenith = C(14, 18, 20); l.horizon = C(36, 40, 40); l.fog = C(16, 30, 32); l.ambient = C(52, 70, 70);
+                    l.sun = t == ProtoTime.Noon ? C(220, 230, 210) : t == ProtoTime.Dusk ? C(240, 170, 130) : C(120, 150, 230);
+                    l.sunInt = 0.3f; l.sunPitch = 70f; l.fogStart = 16f; l.fogEnd = 72f; l.torch = 1.6f; l.stars = false;
+                    break;
+                case ProtoArena.NightLoom:
+                    if (t == ProtoTime.Night) { l.zenith = C(14, 8, 40); l.horizon = C(70, 50, 120); l.fog = C(40, 30, 80); l.ambient = C(60, 52, 100); }
+                    if (t == ProtoTime.Dusk) { l.horizon = C(200, 120, 170); l.fog = C(120, 80, 130); }
+                    break;
+            }
             return l;
         }
 
@@ -128,9 +164,12 @@ namespace Aetherweave
         void BuildEnvironment()
         {
             if (env != null) Object.Destroy(env);
-            flames.Clear(); braziers.Clear(); drifters.Clear(); flocks.Clear(); reflective.Clear(); emberSources.Clear(); shafts.Clear();
-            arena = ProtoSettings.Arena; timeOfDay = ProtoSettings.Time;
+            flames.Clear(); braziers.Clear(); drifters.Clear(); flocks.Clear(); reflective.Clear(); emberSources.Clear(); shafts.Clear(); bobbers.Clear();
+            map = ProtoMaps.Current;
+            arena = map.Arena;
+            timeOfDay = ProtoSettings.TimeOverride >= 0 ? (ProtoTime)ProtoSettings.TimeOverride : map.Time;
             look = LookFor(arena, timeOfDay);
+            ApplyMapLook();
             env = new GameObject("Environment");
             env.transform.SetParent(world.transform, false);
             var root = env.transform;
@@ -161,14 +200,21 @@ namespace Aetherweave
                 case ProtoArena.Forest: BuildForest(root); break;
                 case ProtoArena.Summit: BuildSummit(root); break;
                 case ProtoArena.Jungle: BuildJungle(root); break;
+                case ProtoArena.ShatteredArches: BuildArches(root); break;
+                case ProtoArena.SkyIsles: BuildSkyIsles(root); break;
+                case ProtoArena.Duskwood: BuildDuskwood(root); break;
+                case ProtoArena.RootHollow: BuildHollow(root); break;
+                case ProtoArena.NightLoom: BuildLoom(root); break;
                 default: BuildTemple(root); break;
             }
+            ApplyMapLife();
             BuildLife(root);
             SetupReflection();
         }
 
         void BuildSky(Transform root)
         {
+            if (arena == ProtoArena.RootHollow) { BuildCave(root); return; }
             Piece("Sky", Meshes.Dome(110f, 32, 12, look.zenith, look.horizon), Unlit(null, Color.white, 1000), root);
             // the sun (or moon) glow, placed along the light's direction
             var dir = Quaternion.Euler(look.sunPitch, look.sunYaw, 0f) * Vector3.forward;
@@ -236,7 +282,7 @@ namespace Aetherweave
         GameObject ReflectiveFloor(string name, Mesh mesh, Texture tex, Color c, float strength, float ripple, Color deep, Transform root)
         {
             Material m = null;
-            if (ProtoSettings.Quality > 0 && ReflectShader != null)
+            if (ProtoSettings.Quality > 0 && ReflectShader != null && (map == null || map.reflections))
             {
                 m = new Material(ReflectShader);
                 m.color = c;
@@ -617,7 +663,7 @@ namespace Aetherweave
         // the living background: clouds, birds and drifting particles
         // =====================================================================
 
-        enum LifeKind { Embers, Sand, Leaves, Fireflies, Petals, Wind, Snow }
+        enum LifeKind { Embers, Sand, Leaves, Fireflies, Petals, Wind, Snow, Motes, Glowworms, Sparkles, None }
         LifeKind lifeKind;
 
         class Drifter { public Transform t; public Renderer r; public Vector3 pos, vel; public float age, life, size, phase, alpha; public bool cloud; }
@@ -630,8 +676,8 @@ namespace Aetherweave
         void BuildLife(Transform root)
         {
             int q = ProtoSettings.Quality;
-            // clouds drifting across the sky (not at night, and below the summit they are the cloud sea)
-            if (timeOfDay != ProtoTime.Night)
+            // clouds drifting across the sky (not at night or underground; at the summit they pass below)
+            if (timeOfDay != ProtoTime.Night && arena != ProtoArena.RootHollow)
             {
                 var cloudCol = timeOfDay == ProtoTime.Dusk ? C(255, 196, 170) : C(255, 255, 255);
                 int n = q == 0 ? 4 : 9;
@@ -639,13 +685,14 @@ namespace Aetherweave
                 {
                     var r = Piece("Cloud", Meshes.Quad(26f, 10f, 0.5f), Unlit(ProtoTextures.CloudPuff(), new Color(cloudCol.r, cloudCol.g, cloudCol.b, 0.75f), 1005), root).GetComponent<MeshRenderer>();
                     float a = i * Mathf.PI * 2f / n;
-                    float y = arena == ProtoArena.Summit ? -8f + (i % 3) * 4f : 34f + (i % 3) * 8f;
-                    float rad = arena == ProtoArena.Summit ? 40f + (i % 4) * 9f : 70f + (i % 3) * 10f;
+                    bool below = arena == ProtoArena.Summit || arena == ProtoArena.SkyIsles;
+                    float y = below ? -12f + (i % 3) * 5f : 34f + (i % 3) * 8f;
+                    float rad = below ? 40f + (i % 4) * 9f : 70f + (i % 3) * 10f;
                     drifters.Add(new Drifter { t = r.transform, r = r, pos = new Vector3(Mathf.Cos(a) * rad, y, Mathf.Sin(a) * rad), cloud = true, phase = a, size = rad, alpha = 0.75f });
                 }
             }
             // birds circling far off (bats at night)
-            int flockCount = q == 0 ? 0 : q == 1 ? 1 : 2;
+            int flockCount = q == 0 || arena == ProtoArena.RootHollow ? 0 : q == 1 ? 1 : 2;
             if (arena == ProtoArena.Summit) flockCount = Mathf.Min(flockCount, 1);
             for (int f = 0; f < flockCount; f++)
             {
@@ -668,7 +715,7 @@ namespace Aetherweave
                 flocks.Add(fl);
             }
             // drifting particles near the fight
-            int count = q == 0 ? 12 : q == 1 ? 28 : 46;
+            int count = lifeKind == LifeKind.None ? 0 : q == 0 ? 12 : q == 1 ? 28 : 46;
             for (int i = 0; i < count; i++)
             {
                 var r = Piece("Mote", Meshes.Quad(1f, 1f, 0.5f), Unlit(LifeTexture(), Color.white, 2997), root).GetComponent<MeshRenderer>();
@@ -727,6 +774,22 @@ namespace Aetherweave
                     c = lifeKind == LifeKind.Petals ? (Random.value < 0.5f ? new Color(1f, 0.6f, 0.75f, 1f) : new Color(1f, 0.85f, 0.5f, 1f))
                                                      : (Random.value < 0.5f ? new Color(0.55f, 0.75f, 0.3f, 1f) : new Color(0.9f, 0.65f, 0.25f, 1f));
                     break;
+                case LifeKind.Motes:
+                    d.pos = new Vector3(Mathf.Cos(a) * r, Random.Range(0.5f, 6f), Mathf.Sin(a) * r);
+                    d.vel = new Vector3(Random.Range(-0.15f, 0.15f), Random.Range(-0.05f, 0.12f), Random.Range(-0.15f, 0.15f));
+                    d.life = Random.Range(5f, 9f); d.size = Random.Range(0.06f, 0.12f); c = new Color(1f, 0.9f, 0.65f, 0.8f);
+                    break;
+                case LifeKind.Glowworms:
+                    d.pos = new Vector3(Mathf.Cos(a) * (r + 2f), Random.Range(0.5f, 8f), Mathf.Sin(a) * (r + 2f));
+                    d.vel = new Vector3(Random.Range(-0.2f, 0.2f), Random.Range(-0.1f, 0.1f), Random.Range(-0.2f, 0.2f));
+                    d.life = Random.Range(4f, 8f); d.size = Random.Range(0.1f, 0.2f); c = new Color(0.45f, 1f, 0.92f, 1f);
+                    break;
+                case LifeKind.Sparkles:
+                    d.pos = new Vector3(Mathf.Cos(a) * r, Random.Range(0.5f, 9f), Mathf.Sin(a) * r);
+                    d.vel = new Vector3(Random.Range(-0.1f, 0.1f), Random.Range(-0.35f, -0.1f), Random.Range(-0.1f, 0.1f));
+                    d.life = Random.Range(3f, 6f); d.size = Random.Range(0.08f, 0.18f);
+                    c = Random.value < 0.5f ? new Color(0.85f, 0.88f, 1f, 1f) : new Color(0.8f, 0.6f, 1f, 1f);
+                    break;
                 case LifeKind.Fireflies:
                     d.pos = new Vector3(Mathf.Cos(a) * r, Random.Range(0.4f, 3.5f), Mathf.Sin(a) * r);
                     d.vel = new Vector3(Random.Range(-0.3f, 0.3f), Random.Range(-0.1f, 0.1f), Random.Range(-0.3f, 0.3f));
@@ -741,6 +804,7 @@ namespace Aetherweave
 
         void UpdateEnvironment(float dt, float time)
         {
+            UpdateBobbers(time);
             foreach (var l in braziers)
                 if (l != null) l.intensity = torchBase * (1f + Mathf.Sin(time * 11f + l.transform.position.x) * 0.12f + Mathf.Sin(time * 6.1f + l.transform.position.z) * 0.1f);
             var camPos = cam.transform.position;
@@ -773,6 +837,9 @@ namespace Aetherweave
                     case LifeKind.Fireflies:
                         p += new Vector3(Mathf.Sin(time * 0.9f + d.phase) * 0.8f, Mathf.Sin(time * 1.7f + d.phase) * 0.3f, Mathf.Cos(time * 0.7f + d.phase) * 0.8f);
                         break;
+                    case LifeKind.Glowworms: case LifeKind.Motes:
+                        p += new Vector3(Mathf.Sin(time * 0.6f + d.phase) * 0.5f, Mathf.Sin(time * 1.1f + d.phase) * 0.2f, Mathf.Cos(time * 0.5f + d.phase) * 0.5f);
+                        break;
                 }
                 d.t.position = p;
                 if (lifeKind == LifeKind.Sand || lifeKind == LifeKind.Wind)
@@ -787,7 +854,7 @@ namespace Aetherweave
                     d.t.rotation = Quaternion.LookRotation(p - camPos) * Quaternion.Euler(0, 0, time * 90f * (d.phase - 5f) * 0.1f);
                 }
                 float fade = k < 0.15f ? k / 0.15f : k > 0.75f ? (1f - k) / 0.25f : 1f;
-                if (lifeKind == LifeKind.Fireflies) fade *= 0.4f + 0.6f * Mathf.Abs(Mathf.Sin(time * 2.4f + d.phase));
+                if (lifeKind == LifeKind.Fireflies || lifeKind == LifeKind.Glowworms || lifeKind == LifeKind.Sparkles) fade *= 0.4f + 0.6f * Mathf.Abs(Mathf.Sin(time * (lifeKind == LifeKind.Sparkles ? 6f : 2.4f) + d.phase));
                 var c = d.r.material.color; c.a = d.alpha * fade; d.r.material.color = c;
             }
             foreach (var f in flocks)
@@ -859,7 +926,7 @@ namespace Aetherweave
             if (reflCam == null || reflective.Count == 0 || cam == null) return;
             int div = ProtoSettings.Quality >= 2 ? 2 : 3;
             if (reflRT == null || reflRT.width != Mathf.Max(64, Screen.width / div) || reflRT.height != Mathf.Max(64, Screen.height / div)) MakeReflectionTexture();
-            float planeY = arena == ProtoArena.Jungle ? -0.45f : arena == ProtoArena.Forest ? 0.02f : 0f;
+            float planeY = arena == ProtoArena.Jungle ? -0.45f : (arena == ProtoArena.Forest || arena == ProtoArena.ShatteredArches || arena == ProtoArena.Duskwood || arena == ProtoArena.RootHollow) ? 0.02f : 0f;
             var normal = Vector3.up;
             float d = -planeY;
             var r = Matrix4x4.identity;

@@ -358,13 +358,13 @@ namespace Aetherweave
             var right = UI.Node("Right", cols); UI.VLayout(right, 10); UI.Size(right, 620, -1); UI.FitHeight(right);
 
             GameRoot.SettingsHeader(left, "Arena");
-            var where = UI.Text(left, ProtoSettings.ArenaName(arena) + "  ·  " + timeOfDay, 26, UI.Ink, TextAnchor.MiddleLeft);
+            var where = UI.Text(left, (map != null ? map.name : ProtoSettings.ArenaName(arena)) + "  ·  " + timeOfDay, 26, UI.Ink, TextAnchor.MiddleLeft);
             UI.Size(where, -1, 44);
             UI.Size(UI.Button(left, "Change arena", ShowArenaPicker, BtnStyle.Gold, 26), 320, 66);
             GameRoot.SettingsHeader(left, "Battle");
-            var stageNote = UI.Text(left, "Stage (changing it starts a new fight)", 20, UI.Mute, TextAnchor.MiddleLeft);
+            var stageNote = UI.Text(left, "Fight (changing it starts a new fight)", 20, UI.Mute, TextAnchor.MiddleLeft);
             UI.Size(stageNote, -1, 30);
-            Segmented(left, new[] { "1-4 Sunken Stair", "1-6 Boss" }, ProtoSettings.Stage, 290, k =>
+            Segmented(left, new[] { "Normal fight", "Boss fight" }, ProtoSettings.Stage, 290, k =>
             {
                 if (k == ProtoSettings.Stage) return;
                 ProtoSettings.Stage = k;
@@ -378,7 +378,7 @@ namespace Aetherweave
 
             GameRoot.SettingsHeader(right, "Camera");
             GameRoot.SliderRow(right, "Turn speed", (ProtoSettings.Sensitivity - 0.5f) / 1.5f, v => ProtoSettings.Sensitivity = 0.5f + v * 1.5f);
-            UI.Size(UI.Button(right, "Reset camera", () => { yaw = DefaultYaw; pitch = DefaultPitch; dist = DefaultDist; }, BtnStyle.Dark, 24), 280, 62);
+            UI.Size(UI.Button(right, "Reset camera", ResetCamera, BtnStyle.Dark, 24), 280, 62);
             GameRoot.SettingsHeader(right, "Graphics");
             var qNote = UI.Text(right, "Low turns off reflections and most of the background life, for smoother play on older phones.", 20, UI.Mute, TextAnchor.MiddleLeft);
             UI.Size(qNote, -1, 56);
@@ -416,64 +416,79 @@ namespace Aetherweave
 
         void ShowArenaPicker()
         {
-            var pickArena = arena; var pickTime = timeOfDay;
-            var m = GameRoot.I.Modal(1640);
+            var maps = ProtoMaps.All;
+            var pick = map; int pickTime = ProtoSettings.TimeOverride;
+            var m = GameRoot.I.Modal(1660);
             GameRoot.ModalTitle(m, "Change arena");
-            var grid = UI.Node("Arenas", m);
-            UI.HLayout(grid, 14, 0, TextAnchor.UpperCenter);
-            UI.Size(grid, -1, 330);
+            // the maps from battle_maps.json, five to a row
             var tiles = new List<Image>();
             var swatches = new List<RectTransform>();
             System.Action redraw = null;
-            for (int i = 0; i < 5; i++)
+            RectTransform row = null;
+            for (int i = 0; i < maps.Count; i++)
             {
-                var a = (ProtoArena)i;
-                var tile = UI.Image(grid, new Color(0.07f, 0.058f, 0.049f, 0.92f), UI.RoundedSmall, "Arena");
-                UI.Size(tile, 296, 326);
+                if (i % 5 == 0)
+                {
+                    row = UI.Node("Maps", m);
+                    UI.HLayout(row, 12, 0, TextAnchor.UpperCenter);
+                    UI.Size(row, -1, 246);
+                }
+                var mp = maps[i];
+                var tile = UI.Image(row, new Color(0.07f, 0.058f, 0.049f, 0.92f), UI.RoundedSmall, "Map");
+                UI.Size(tile, 300, 242);
                 tiles.Add(tile);
                 var sw = UI.Node("Swatch", tile.transform);
-                UI.Place(sw, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(272, 132));
+                UI.Place(sw, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(280, 96));
                 swatches.Add(sw);
-                var nm = UI.Text(tile.transform, ProtoSettings.ArenaName(a), 24, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold);
-                UI.Place(nm.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -150), new Vector2(276, 34));
-                nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 16; nm.resizeTextMaxSize = 24;
-                var bl = UI.Text(tile.transform, ProtoSettings.ArenaBlurb(a), 18, UI.Ink, TextAnchor.UpperCenter);
-                UI.Place(bl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -188), new Vector2(266, 130));
-                UI.Click(tile, () => { pickArena = a; AudioManager.I.Sfx("click"); redraw(); }, false);
+                var nm = UI.Text(tile.transform, mp.name, 22, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                UI.Place(nm.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -110), new Vector2(284, 30));
+                nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 14; nm.resizeTextMaxSize = 22;
+                string sub = (mp.chapter > 0 ? "Chapter " + mp.chapter + "  ·  " : "") + mp.Time;
+                var st = UI.Text(tile.transform, sub, 16, UI.Mute, TextAnchor.MiddleCenter);
+                UI.Place(st.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -136), new Vector2(284, 22));
+                var bl = UI.Text(tile.transform, string.IsNullOrEmpty(mp.description) ? ProtoSettings.ArenaBlurb(mp.Arena) : mp.description, 16, UI.Ink, TextAnchor.UpperCenter);
+                UI.Place(bl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -160), new Vector2(280, 80));
+                UI.Click(tile, () => { pick = mp; AudioManager.I.Sfx("click"); redraw(); }, false);
             }
             var tnote = UI.Text(m, "Time of day", 24, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
-            UI.Size(tnote, -1, 40);
+            UI.Size(tnote, -1, 38);
             var trow = UI.Node("Time", m);
             UI.HLayout(trow, 12, 0, TextAnchor.MiddleCenter);
-            UI.Size(trow, -1, 66);
-            var tb = new Button[3];
-            string[] tl = { "Noon", "Dusk", "Night" };
-            for (int i = 0; i < 3; i++)
+            UI.Size(trow, -1, 64);
+            var tb = new Button[4];
+            string[] tl = { "Map's own", "Noon", "Dusk", "Night" };
+            for (int i = 0; i < 4; i++)
             {
-                int k = i;
-                tb[i] = UI.Button(trow, tl[i], () => { pickTime = (ProtoTime)k; AudioManager.I.Sfx("click"); redraw(); }, BtnStyle.Dark, 24);
-                UI.Size(tb[i], 200, 62);
+                int k = i - 1;
+                tb[i] = UI.Button(trow, tl[i], () => { pickTime = k; AudioManager.I.Sfx("click"); redraw(); }, BtnStyle.Dark, 22);
+                UI.Size(tb[i], i == 0 ? 220 : 180, 60);
             }
             redraw = () =>
             {
                 for (int i = 0; i < tiles.Count; i++)
                 {
-                    UI.Trim(tiles[i], (int)pickArena == i ? UI.GoldBright : UI.SandstoneDark);
-                    tiles[i].color = (int)pickArena == i ? (Color)new Color32(60, 46, 24, 245) : new Color(0.07f, 0.058f, 0.049f, 0.92f);
-                    Swatch(swatches[i], (ProtoArena)i, pickTime);
+                    bool on = maps[i] == pick;
+                    UI.Trim(tiles[i], on ? UI.GoldBright : UI.SandstoneDark);
+                    tiles[i].color = on ? (Color)new Color32(60, 46, 24, 245) : new Color(0.07f, 0.058f, 0.049f, 0.92f);
+                    Swatch(swatches[i], maps[i].Arena, pickTime >= 0 ? (ProtoTime)pickTime : maps[i].Time);
                 }
-                for (int i = 0; i < 3; i++) UI.SetStyle(tb[i], (int)pickTime == i ? BtnStyle.Gold : BtnStyle.Dark);
+                for (int i = 0; i < 4; i++) UI.SetStyle(tb[i], i - 1 == pickTime ? BtnStyle.Gold : BtnStyle.Dark);
             };
             redraw();
-            var row = GameRoot.ButtonRow(m);
-            UI.Size(UI.Button(row, "Back", GameRoot.I.CloseModal, BtnStyle.Dark), 220, 64);
-            UI.Size(UI.Button(row, "Go there", () =>
+            var brow = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(brow, "Back", GameRoot.I.CloseModal, BtnStyle.Dark), 220, 64);
+            UI.Size(UI.Button(brow, "Go there", () =>
             {
-                ProtoSettings.Arena = pickArena; ProtoSettings.Time = pickTime;
+                bool boss = ProtoSettings.Stage == 1;
+                bool sameFight = map != null && pick.BattleKey(boss) == map.BattleKey(boss);
+                ProtoSettings.MapId = pick.id; ProtoSettings.TimeOverride = pickTime;
                 GameRoot.I.CloseAllModals();
+                if (!sameFight) { GameRoot.I.Navigate(ScreenId.Battle3D); return; }   // other monsters: a new fight
                 BuildEnvironment();
+                var clip = ProtoMaps.Music(boss ? map.bossMusic : map.music, stage);
+                if (clip != null) AudioManager.I.PlayMusicClip(clip); else AudioManager.I.PlayMusic(MusicTrack.Battle);
                 RefreshHud();
-                Banner(ProtoSettings.ArenaName(pickArena), UI.GoldLight);
+                Banner(map.name, UI.GoldLight);
             }, BtnStyle.Gold), 260, 64);
         }
 
@@ -495,6 +510,11 @@ namespace Aetherweave
                 case ProtoArena.Forest: far = C(42, 80, 46); near = C(110, 150, 80); break;
                 case ProtoArena.Summit: far = C(236, 238, 246); near = C(186, 168, 150); break;
                 case ProtoArena.Jungle: far = C(34, 74, 42); near = C(60, 110, 96); break;
+                case ProtoArena.ShatteredArches: far = C(150, 140, 128); near = C(196, 184, 168); break;
+                case ProtoArena.SkyIsles: far = C(236, 240, 248); near = C(130, 170, 100); break;
+                case ProtoArena.Duskwood: far = C(44, 42, 62); near = C(70, 84, 76); break;
+                case ProtoArena.RootHollow: far = C(34, 36, 36); near = C(110, 96, 86); break;
+                case ProtoArena.NightLoom: far = C(60, 50, 96); near = C(70, 64, 90); break;
                 default: far = C(150, 88, 96); near = C(205, 190, 172); break;
             }
             if (t == ProtoTime.Night) { far = Color.Lerp(far * 0.35f, C(30, 40, 80), 0.35f); near = Color.Lerp(near * 0.4f, C(30, 40, 80), 0.3f); }
@@ -502,7 +522,7 @@ namespace Aetherweave
             UI.Place(hills.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 30), new Vector2(272, 26));
             var ground = UI.Image(holder, near, UI.White, "Ground");
             UI.Place(ground.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(272, 34));
-            if (a == ProtoArena.Jungle || a == ProtoArena.Forest || a == ProtoArena.SunTemple)
+            if (a == ProtoArena.Jungle || a == ProtoArena.Forest || a == ProtoArena.SunTemple || a == ProtoArena.NightLoom || a == ProtoArena.ShatteredArches || a == ProtoArena.RootHollow)
             {
                 // a strip of shine: this arena has reflections
                 var shine = UI.Image(holder, new Color(1f, 1f, 1f, 0.28f), UI.White, "Shine");
