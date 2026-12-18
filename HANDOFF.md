@@ -3,7 +3,7 @@
 Read this first in a new session. `README.md` describes what's in the game; this file covers how to work on it safely, the owner's rules, where things live, and what's still open. Finished work isn't listed here (it's in git history and README).
 
 ## The project
-Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomorphic heroes, styled after XXL Woofia and Nu Carnival), built in **Unity 6 (6000.7.0f1)** for **Android APK, landscape**. Owner's copy: `C:\Users\Kylew\Desktop\Aetherweave` (reached through the device bridge; Desktop folder granted). Repo: `kylewhitetwin/aetherweave-legends-awaken`. Release tag `0.1` is the PC prototype on `main`; all current work is on branch **`mobile-v0.2`**, **PR #1**. **Don't merge PR #1 without the owner's OK.** When it's merged, set `bundleVersion` to 0.2 in Unity (version code 200) and tag `0.2`. UI is built from code with UGUI (`UI/UIKit.cs`, `UI/Widgets.cs`). Content is ScriptableObjects generated from `Assets/Aetherweave/Content/default_content.json` by `Scripts/Editor/Setup/ContentGenerator.cs`. Prototype art.
+Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomorphic heroes, styled after XXL Woofia and Nu Carnival), built in **Unity 6 (6000.7.0f1)** for **Android APK, landscape**. Owner's copy: `C:\Users\Kylew\Desktop\Aetherweave` (reached through the device bridge; Desktop folder granted). Repo: `kylewhitetwin/aetherweave-legends-awaken`. Release tag `0.1` is the PC prototype on `main`. The mobile work is on branch **`mobile-v0.2`**, **PR #1**. The Sun Temple UI redesign is **version 0.3** on branch **`ui-sun-temple`** (built on `mobile-v0.2`; `bundleVersion` 0.3, version code 300). **Don't merge anything without the owner's OK.** The owner chose to ship the UI as 0.3 rather than tag 0.2 separately; tag `0.3` once the build is confirmed. UI is built from code with UGUI (`UI/UIKit.cs`, `UI/Widgets.cs`, `UI/Ornaments.cs`). Stepped tablets carry their border as a child image named `AW_Trim` (`UI.Trim`); `UI.Clear` keeps it, and on masked pictures it is drawn over the art. Content is ScriptableObjects generated from `Assets/Aetherweave/Content/default_content.json` by `Scripts/Editor/Setup/ContentGenerator.cs`. Prototype art.
 
 ## Status
 - Checks pass: `Tools/compile_check.sh`, `Tools/sim/test.sh` (85/85), the Android compile, and the balance sims.
@@ -15,7 +15,7 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomor
 - **Each archetype is a class**, 3 heroes each: Honorable Guardian (tank), Muscular Striker, Edgy Afflictor (poison/paralysis), Cool Controller (slows), Cute Support, Princely Healer, Suave Duelist (crit/counter), Roguish Specialist (any class's weapons). `CharacterData.Class` comes from personality.
 - **Class weapons fit the whole class; signatures fit only their own hero.** Equipping is the Weapon/Relic dropdowns on the hero's Stats tab.
 - **No class should be mandatory**; healers are strong but optional. Check balance against several team types.
-- **UI redesign is on hold.** Phone fixes are fine; don't restyle unless asked.
+- **UI is the Sun Temple Relic style (0.3).** The spec is the owner's handoff kit (CSS tokens, component catalogue, mockups 00-16). Build new UI from `UIKit` and `Relic` (Ornaments.cs) and borrow a colour role; never add raw hex colours. Turquoise is for summoning only; ember for the forge; jade for free/HP; red banner for the one main action; gold for selected. **Campaign (mockup 16) is reference only: ask before implementing it.** Don't add story Auto without asking.
 - **Economy is parked as-is** (generous on purpose for now). Revisit later from `Tools/sim/economy.py`; a stricter option is `dailyGems=300 baseRate5=0.02 softPityStart=60 hardPity=80 chestGems=300`.
 - **Prototype art** has artists' signatures in places; confirm permission before any public release. An image sent with a hero's name replaces `Art/Portraits/<id>.png` at 768×768 (monsters: `Art/Enemies/<id>.png`).
 - **Communication:** the owner works mostly from the phone. Ask before large or ambiguous reworks, offer choices for open-ended asks, give honest opinions and numbers, keep replies short.
@@ -56,6 +56,7 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomor
 - Targets: normal stages win ~90%, bosses ~75% for the modelled team. Prism Spire's Solar floors are ~15% lower.
 
 ## Known issues and open questions
+0. **0.3 UI, screens not yet seen in Play Mode:** settings, shop (all tabs and the event store), summon/forge/results, the battle sun ring on a ready ultimate. Check for text overflow on phones. ★ ✓ ♪ ↑ ↓ are not in the Cinzel/Alegreya fonts and rely on Unity's system-font fallback; if any show as boxes, draw them instead.
 1. **Untested in Unity/phone:** the summon cinematic (check the video import, playback on the phone, the skip button and the white hand-off), phone pass 2 (settings, long-press, mail), voices, shop keepers, the tutorial (spotlight alignment, steps waiting on hidden targets), Weaver's Path, bonus stories, trials, tips and recap, battle effects, new music. Expect some layout overflows.
 2. **packages-lock.json** changes when Unity imports Mobile Notifications; commit it afterwards.
 3. **Verdant roster gap:** 2 of 5 Verdant heroes are Healers, so Prism Spire's Verdant-only floors from 15 need one. Undecided.
@@ -71,4 +72,4 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomor
 5. **A second event** with a new featured hero; more bond episodes.
 6. **Daily/weekly quests;** buff 4★ Guardians or rework Lucien; art for Morrow and the elite monsters.
 7. **Economy** when the owner wants to revisit it.
-8. **UI redesign** only when asked.
+8. **Campaign screen in the Sun Temple style** (mockup 16) when the owner OKs it.

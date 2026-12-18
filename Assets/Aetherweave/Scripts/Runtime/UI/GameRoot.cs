@@ -409,11 +409,19 @@ namespace Aetherweave
             var dim = UI.Image(o, new Color(0.026f, 0.022f, 0.018f, 0.8f), null, "Dim");
             UI.Fill(dim.rectTransform);
             dim.raycastTarget = true;
-            var panel = UI.Panel(o);
+            var panel = UI.Panel(o, new Color(UI.Panel1.r, UI.Panel1.g, UI.Panel1.b, 0.98f));
+            UI.Trim(panel, UI.Gold);
             var rt = panel.rectTransform;
             rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
             rt.pivot = new Vector2(0.5f, 0.5f);
             rt.sizeDelta = new Vector2(width, 0);
+            // the temple tablet: a carved inner band and a sun crest on the top edge
+            var band = UI.Image(panel.transform, new Color(UI.SandstoneDark.r, UI.SandstoneDark.g, UI.SandstoneDark.b, 0.75f), UI.TrimRounded, "Band");
+            UI.Fill(band.rectTransform, 9, 9, 9, 9);
+            band.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            var crest = Relic.Sun(panel.transform, 84, 4f);
+            crest.anchorMin = crest.anchorMax = new Vector2(0.5f, 1f); crest.anchoredPosition = new Vector2(0, 2);
+            crest.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             UI.VLayout(panel, 18, 40, TextAnchor.UpperCenter);
             UI.FitHeight(panel);
             modals.Push(o.gameObject);
@@ -485,7 +493,12 @@ namespace Aetherweave
         public static Text ModalTitle(RectTransform m, string s)
         {
             var t = UI.Text(m, s, 44, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
-            UI.Size(t, -1, 60);
+            UI.Size(t, -1, 70);
+            // a gold rule with a diamond under every title
+            var rule = UI.Image(t.transform, UI.GoldDeep, UI.White, "Rule");
+            UI.Place(rule.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 2), new Vector2(380, 2));
+            var gem = UI.Image(t.transform, UI.Gold, UI.Diamond, "RuleGem");
+            UI.Place(gem.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 2), new Vector2(14, 14));
             return t;
         }
 
@@ -570,12 +583,26 @@ namespace Aetherweave
             SettingsHeader(right, "Phone");
             ToggleRow(right, "Vibration", android ? "Buzz on hits, ultimates, 5-stars and taps." : "Works on Android phones.", Settings.Vibration, v => { Settings.Vibration = v; if (v) Haptics.Big(); });
             ToggleRow(right, "Notifications", android ? "Stamina full, new day, event ending." : "Works on Android phones.", Settings.Notifications, v => Settings.Notifications = v);
-            SettingsHeader(right, "Save data");
-            var info = UI.Text(right, "Progress is saved on this device only. Uninstalling the game or clearing its data erases it. Make a backup code and keep it somewhere safe, like a notes app or an email to yourself.", 20, UI.Mute, TextAnchor.UpperLeft);
-            UI.Size(info, -1, 92);
-            var brow = UI.Node("Backup", right); UI.HLayout(brow, 14, 0); UI.Size(brow, -1, 70);
-            UI.Size(UI.Button(brow, "Back up progress", () => { CloseModal(); MakeBackup(); }, BtnStyle.Gold, 24), 330, 66);
-            UI.Size(UI.Button(brow, "Restore from backup", () => { CloseModal(); RestoreBackup(); }, BtnStyle.Dark, 24), 330, 66);
+            // Save data is set apart: a red-trimmed tablet with a warning glyph
+            var gap = UI.Node("Gap", right); UI.Size(gap, -1, 20);
+            var save = UI.Panel(right, new Color(0.13f, 0.06f, 0.05f, 0.96f));
+            UI.Trim(save, UI.BannerRed);
+            save.raycastTarget = false;
+            var sv = UI.VLayout(save, 10, 0); sv.padding = new RectOffset(22, 22, 12, 18);
+            var head = UI.Image(save.transform, Color.white, UI.Pill, "Head");
+            var hg = head.gameObject.AddComponent<UIGradient>(); hg.top = UI.BannerRed; hg.bottom = UI.BannerRedDeep;
+            UI.Size(head, -1, 52);
+            var ht = UI.Text(head.transform, "Save data", 30, UI.Parchment, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Fill(ht.rectTransform, 64, 0, 10, 0);
+            Medallion(head.transform, 46).anchoredPosition = new Vector2(30, 0);
+            var irow = UI.Node("Info", save.transform); UI.HLayout(irow, 14, 0, TextAnchor.MiddleLeft); UI.Size(irow, -1, 104);
+            var warn = UI.Image(irow, UI.BannerRed, UI.Diamond, "Warning"); UI.Size(warn, 44, 44);
+            var bang = UI.Text(warn.transform, "!", 30, UI.Parchment, TextAnchor.MiddleCenter, true, FontStyle.Bold); UI.Fill(bang.rectTransform);
+            var info = UI.Text(irow, "Progress is saved on this device only. Uninstalling the game or clearing its data erases it. Make a backup code and keep it somewhere safe, like a notes app or an email to yourself.", 20, UI.Ink, TextAnchor.MiddleLeft);
+            UI.Size(info, 560, 104);
+            var brow = UI.Node("Backup", save.transform); UI.HLayout(brow, 14, 0); UI.Size(brow, -1, 70);
+            UI.Size(UI.Button(brow, "Back up progress", () => { CloseModal(); MakeBackup(); }, BtnStyle.Gold, 24), 300, 66);
+            UI.Size(UI.Button(brow, "Restore from backup", () => { CloseModal(); RestoreBackup(); }, BtnStyle.Dark, 24), 300, 66);
 
             var row = ButtonRow(m);
             UI.Size(UI.Button(row, "Done", () =>
@@ -585,10 +612,29 @@ namespace Aetherweave
             }, BtnStyle.Gold), 240, 64);
         }
 
+        /// <summary>A section heading: a carved glyph medallion, the title and a gold rule beneath.</summary>
         static void SettingsHeader(Transform parent, string s)
         {
-            var t = UI.Text(parent, s, 30, UI.Gold, TextAnchor.LowerLeft, true, FontStyle.Bold);
-            UI.Size(t, -1, 48);
+            var t = UI.Text(parent, s, 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Size(t, -1, 60);
+            // the text is pushed right by a leading gap so the medallion sits before it
+            t.text = "      " + s;
+            Medallion(t.transform, 50).anchoredPosition = new Vector2(25, 0);
+            var rule = UI.Image(t.transform, UI.GoldDeep, UI.White, "Rule");
+            rule.rectTransform.anchorMin = new Vector2(0, 0); rule.rectTransform.anchorMax = new Vector2(1, 0);
+            rule.rectTransform.sizeDelta = new Vector2(-60, 2); rule.rectTransform.anchoredPosition = new Vector2(30, 0);
+        }
+
+        /// <summary>A small carved glyph medallion: obsidian disc, gold ring, sun at its heart.</summary>
+        static RectTransform Medallion(Transform parent, float size)
+        {
+            var d = UI.Image(parent, UI.Obsidian, UI.Circle, "Medallion");
+            d.rectTransform.anchorMin = d.rectTransform.anchorMax = new Vector2(0, 0.5f);
+            d.rectTransform.sizeDelta = new Vector2(size, size);
+            d.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            var r = UI.Image(d.transform, UI.Gold, UI.Ring, "Ring"); UI.Fill(r.rectTransform);
+            Relic.Sun(d.transform, size * 0.62f);
+            return d.rectTransform;
         }
 
         static void ToggleRow(Transform parent, string label, string sub, bool value, Action<bool> set)
@@ -599,6 +645,7 @@ namespace Aetherweave
             UI.Fill(t.rectTransform, 0, 0, 170, 0);
             bool on = value;
             Button b = null;
+            RectTransform glyph = null;
             b = UI.Button(row, on ? "On" : "Off", () =>
             {
                 on = !on;
@@ -606,8 +653,13 @@ namespace Aetherweave
                 UI.SetStyle(b, on ? BtnStyle.Gold : BtnStyle.Dark); // On = lit gold tablet, Off = dark obsidian
                 var lbl = b.GetComponentsInChildren<Text>(true);
                 if (lbl.Length > 0) lbl[0].text = on ? "On" : "Off";
+                if (glyph != null) glyph.gameObject.SetActive(on);
             }, on ? BtnStyle.Gold : BtnStyle.Dark, 24);
             UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(150, 58));
+            // a sun lights the On tablet; Off is dark, so the state reads from brightness alone
+            glyph = Relic.Sun(b.transform, 36, 0f, UI.GoldDeep);
+            glyph.anchorMin = glyph.anchorMax = new Vector2(0, 0.5f); glyph.anchoredPosition = new Vector2(28, 0);
+            glyph.gameObject.SetActive(on);
         }
 
         void MakeBackup()
@@ -674,15 +726,20 @@ namespace Aetherweave
             UI.Size(l, 160, 56);
             var holder = UI.Node("Slider", row);
             UI.Size(holder, 460, 40);
-            var track = UI.Image(holder, new Color(1, 1, 1, 0.12f), UI.Pill, "Track");
-            UI.Fill(track.rectTransform, 0, 12, 0, 12);
-            var fillArea = UI.Fill(UI.Node("FillArea", holder), 0, 12, 0, 12);
-            var fill = UI.Image(fillArea, UI.Gold, UI.Pill, "Fill");
+            // carved groove, gold fill, sun-disc thumb
+            var track = UI.Image(holder, UI.Obsidian, UI.Pill, "Track");
+            UI.Trim(track, UI.SandstoneDark);
+            UI.Fill(track.rectTransform, 0, 10, 0, 10);
+            var fillArea = UI.Fill(UI.Node("FillArea", holder), 3, 13, 3, 13);
+            var fill = UI.Image(fillArea, Color.white, UI.Pill, "Fill");
+            var fg = fill.gameObject.AddComponent<UIGradient>(); fg.top = UI.GoldBright; fg.bottom = UI.GoldDeep;
             UI.Fill(fill.rectTransform);
-            var handleArea = UI.Fill(UI.Node("HandleArea", holder), 14, 0, 14, 0);
-            var handle = UI.Image(handleArea, UI.GoldLight, UI.Circle, "Handle");
-            handle.rectTransform.sizeDelta = new Vector2(34, 34);
+            var handleArea = UI.Fill(UI.Node("HandleArea", holder), 18, 0, 18, 0);
+            var handle = UI.Image(handleArea, UI.GoldDeep, UI.Circle, "Handle");
+            handle.rectTransform.sizeDelta = new Vector2(46, 46);
             handle.raycastTarget = true;
+            var thumb = Relic.Sun(handle.transform, 56);
+            thumb.anchoredPosition = Vector2.zero;
             var s = holder.gameObject.AddComponent<Slider>();
             s.fillRect = fill.rectTransform;
             s.handleRect = handle.rectTransform;
@@ -690,8 +747,12 @@ namespace Aetherweave
             s.direction = Slider.Direction.LeftToRight;
             s.minValue = 0; s.maxValue = 1;
             s.SetValueWithoutNotify(value);
-            var valText = UI.Text(row, Mathf.RoundToInt(value * 100).ToString(), 26, UI.Mute, TextAnchor.MiddleRight);
-            UI.Size(valText, 60, 56);
+            // the value on a stepped obsidian plaque, updated live
+            var plaque = UI.Image(row, UI.Obsidian, UI.Pill, "ValuePlaque");
+            UI.Trim(plaque, UI.GoldDeep);
+            UI.Size(plaque, 74, 46);
+            var valText = UI.Text(plaque.transform, Mathf.RoundToInt(value * 100).ToString(), 24, UI.Parchment, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            UI.Fill(valText.rectTransform);
             s.onValueChanged.AddListener(v => { valText.text = Mathf.RoundToInt(v * 100).ToString(); onChange(v); });
         }
 

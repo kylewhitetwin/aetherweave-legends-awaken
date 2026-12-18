@@ -1,4 +1,4 @@
-# Aetherweave: Legends Awaken (Unity) · v0.2 mobile update (in testing)
+# Aetherweave: Legends Awaken (Unity) · v0.3 Sun Temple UI (in testing)
 
 > **Picking this up in a new session?** Read [HANDOFF.md](HANDOFF.md) first, then [Tools/README.md](Tools/README.md).
 
@@ -17,6 +17,13 @@ Set the Game view to 16:9 (1920x1080 works best), or a wide phone size such as 2
 1. In Unity Hub, add **Android Build Support** (with OpenJDK and Android SDK & NDK Tools) to your Unity 6 install.
 2. Choose **Aetherweave > Android > Build APK**. It applies the Android settings (package `com.aetherweave.legendsawaken`, landscape only, IL2CPP/ARM64), switches the platform after asking, and writes `Builds/Android/Aetherweave-<version>.apk`.
 3. Copy the APK to the phone and open it to install. **Aetherweave > Android > Preview Phone Layout** shows the phone layout in the editor.
+
+## The Sun Temple UI (0.3)
+The whole interface is restyled to the approved **Style 1: Sun Temple Relic** design (carved sandstone, obsidian tablets, jade, temple gold, red woven banners, turquoise aether, stepped Aztec corners). Presentation only: no gameplay, economy, rates, pity or save changes. 0.3 includes everything in 0.2 below.
+- **Kit** (`UI/UIKit.cs`): Sun Temple colour tokens, stepped-corner tablets with carved trim in place of rounded purple boxes, Cinzel titles, Alegreya Sans body text and Alegreya Italic for quotes and spoken lines (`Resources/Fonts`, OFL). Button roles: gold (selected/premium), obsidian (secondary), turquoise **only** for summoning, ember for the weapon forge, jade for free/claim, red banner for the one main action.
+- **Ornaments** (`UI/Ornaments.cs`): sun-disc medallions, red gem notification dots (no numbered badges), woven red banners, the turquoise aether thread. Their motion stops with Battery saver on.
+- **Screens:** title (sun disc, aether thread, banners, tablet prompt, ID plaque), home, heroes grid (carved rarity frames), hero page (shrine frame, red Train), battle (calendar-wheel element chart, carved move discs, sun ring when an ultimate is ready, fighter nameplates), story scenes (red banner nameplate with element medallion), summon, Fangforge and results, the Wild Bazaar, settings, and every popup (sun crest, carved band, title rule).
+- Campaign has no Sun Temple design yet and keeps the kit styling only.
 
 ## The mobile update (0.2)
 - **Made for phones:** the layout fits any wide screen and keeps clear of notches and camera holes. Text and tabs are bigger, buttons are easier to hit, and taps show a gold ripple. Android's Back button steps back through the screens (and asks before quitting). Battles keep the screen awake.
