@@ -1247,50 +1247,42 @@ namespace Aetherweave
                     GameRoot.I.Story.Play(stage.outroScene, () => done = true, -1, null, "Stage " + stage.id);
                     while (!done && GameRoot.I.Story.IsOpen) yield return null;
                 }
-                var m = GameRoot.I.Modal(900);
-                var title = GameRoot.ModalTitle(m, "Victory");
-                title.fontSize = 64;
-                GameRoot.ModalText(m, stage.id + " · " + stage.displayName, 26, UI.Mute);
+                // the results layer: banner, party EXP, rewards, then Home / Retry / Next
+                var rewards = new List<RewardItem>();
+                if (gems > 0) rewards.Add(new RewardItem(UI.GemIcon, new Color32(122, 216, 255, 255), "×" + gems, "Aether Gems"));
+                rewards.Add(new RewardItem(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Gold"));
+                rewards.Add(new RewardItem(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
+                rewards.Add(new RewardItem(UI.HeartFilled, UI.Pink, "+" + cfg.bondPerBattle, "Bond each"));
+                var notes = new List<string>();
                 int gemsLeft = Game.RepeatGemsLeft();
-                string rewards = "Aether Gems  <b>+" + gems + "</b>" + (first ? "  <color=#ffc54a>(first clear)</color>" : gemsLeft >= 0 ? "  <color=#cbb99e>(" + (gems == 0 ? "daily repeat gems used up" : gemsLeft + " gem repeats left today") + ")</color>" : "") +
-                                 "\nGold  <b>+" + gold + "</b>\nHero EXP  <b>+" + xp + "</b> each\nBond  <b>+" + cfg.bondPerBattle + "</b> each";
-                if (levelled.Count > 0) rewards += "\n<color=#35c48d>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>";
-                if (bonds.Count > 0) rewards += "\n<color=#ff6a8a>Bond up: " + string.Join(", ", bonds.ToArray()) + "</color>";
-                rewards += "\nAccount EXP  <b>+" + (20 + stage.level * 2) + "</b>" + (levelsUp > 0 ? "  <color=#35c48d>Account level " + Account.Level + "! Stamina refilled</color>" : "");
+                if (first) notes.Add("<color=#ffc54a>First clear!</color>");
+                else if (gemsLeft >= 0) notes.Add(gems == 0 ? "Daily repeat gems used up" : gemsLeft + " gem repeats left today");
+                notes.Add("Account EXP +" + (20 + stage.level * 2) + (levelsUp > 0 ? "  <color=#35c48d>Account level " + Account.Level + "! Stamina refilled</color>" : ""));
                 if (first) foreach (var bs in Game.DB.bonusStories)
                     if (bs != null && bs.stage == stage.id && bs.hero != null && bs.story != null)
-                        rewards += "\n<color=#ffc54a>Bonus story unlocked: " + bs.hero.ShortName + " · " + bs.story.title + "</color> <size=20>(hero page > Bond & Stories)</size>";
-                var rt = UI.Text(m, rewards, 28, UI.Ink, TextAnchor.UpperCenter);
-                UI.Size(rt, -1, Mathf.Max(260, 36 * (rewards.Split('\n').Length) + 12));
+                        notes.Add("<color=#ffc54a>Bonus story unlocked: " + bs.hero.ShortName + " · " + bs.story.title + "</color>");
                 // during the tutorial, a clear that unlocks something sends you to see it before the next stage
                 var opened = new List<string>();
                 if (Tutorial.Active) foreach (var r in Unlocks.Rules) if (r.stage == stage.id && !Game.Save.unlockSeen.Contains(r.feature.ToString())) opened.Add(r.name);
-                if (opened.Count > 0)
-                {
-                    var nt = UI.Text(m, "<color=#ffc54a>New: " + string.Join(", ", opened.ToArray()) + "</color>\nTry it out before the next stage.", 26, UI.Ink, TextAnchor.MiddleCenter);
-                    UI.Size(nt, -1, 76);
-                }
-                var row = GameRoot.ButtonRow(m);
+                if (opened.Count > 0) notes.Add("<color=#ffc54a>New: " + string.Join(", ", opened.ToArray()) + ". Try it out before the next stage.</color>");
                 int idx = Game.DB.stages.IndexOf(stage);
-                if (opened.Count > 0)
-                    UI.Size(UI.Button(row, "See what's new", () => GameRoot.I.Navigate(ScreenId.Campaign), BtnStyle.Teal, 26), 300, 68);
+                ResultButton nextBtn;
+                if (opened.Count > 0) nextBtn = new ResultButton("See what's new", () => GameRoot.I.Navigate(ScreenId.Campaign));
                 else if (idx >= 0 && idx + 1 < Game.DB.stages.Count)
                 {
                     var next = Game.DB.stages[idx + 1];
-                    UI.Size(UI.Button(row, "Next stage", () => CampaignScreen.StartStage(next, next.introScene != null && !Game.Save.seenIntros.Contains(next.id))), 260, 68);
+                    nextBtn = new ResultButton("Next", () => CampaignScreen.StartStage(next, next.introScene != null && !Game.Save.seenIntros.Contains(next.id)));
                 }
-                if (opened.Count == 0) UI.Size(UI.Button(row, "Campaign", () => GameRoot.I.Navigate(ScreenId.Campaign), BtnStyle.Dark), 220, 68);
+                else nextBtn = new ResultButton("Campaign", () => GameRoot.I.Navigate(ScreenId.Campaign));
+                ShowResults(true, stage.id + "  ·  " + stage.displayName, Party(levelled, bonds), rewards, notes,
+                    new ResultButton("Home", () => GameRoot.I.Navigate(ScreenId.Home)), new ResultButton("Retry", Retry), nextBtn);
             }
             else
             {
-                var m = GameRoot.I.Modal(900);
-                var title = GameRoot.ModalTitle(m, "Defeat");
-                title.color = new Color32(255, 138, 138, 255);
-                GameRoot.ModalText(m, "Train your heroes, equip gear, or summon new allies, then try again. Elemental advantage deals " + Mathf.RoundToInt(Cfg.advantageMultiplier * 100) + "% damage.", 24, UI.Mute);
-                var row = GameRoot.ButtonRow(m);
-                UI.Size(UI.Button(row, "Retry", () => GameRoot.I.Navigate(ScreenId.Battle, stage)), 200, 68);
-                UI.Size(UI.Button(row, "Team", () => GameRoot.I.Navigate(ScreenId.Team), BtnStyle.Dark), 180, 68);
-                UI.Size(UI.Button(row, "Campaign", () => GameRoot.I.Navigate(ScreenId.Campaign), BtnStyle.Dark), 200, 68);
+                var notes = new List<string> { "Train your heroes, equip gear, or summon new allies, then try again. Elemental advantage deals " + Mathf.RoundToInt(Cfg.advantageMultiplier * 100) + "% damage." };
+                ShowResults(false, stage.id + "  ·  " + stage.displayName, Party(null, null), null, notes,
+                    new ResultButton("Campaign", () => GameRoot.I.Navigate(ScreenId.Campaign)), new ResultButton("Team", () => GameRoot.I.Navigate(ScreenId.Team)),
+                    new ResultButton("Retry", () => GameRoot.I.Navigate(ScreenId.Battle, stage)));
             }
         }
 
@@ -1329,26 +1321,18 @@ namespace Aetherweave
                 GameRoot.I.Story.Play(stage.outroScene, () => done = true, -1, null, ev.displayName);
                 while (!done && GameRoot.I.Story.IsOpen) yield return null;
             }
-            var m = GameRoot.I.Modal(900);
-            var title = GameRoot.ModalTitle(m, mission.kind == EventMissionKind.Trial ? "Trial cleared" : "Victory");
-            title.fontSize = 60;
-            GameRoot.ModalText(m, StageLabel, 26, UI.Mute);
-            string rewards = string.Join("\n", lines.ToArray());
-            rewards += (rewards.Length > 0 ? "\n" : "") + "Gold  <b>+" + gold + "</b>\nHero EXP  <b>+" + xp + "</b> each";
-            if (levelled.Count > 0) rewards += "\n<color=#35c48d>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>";
-            if (bonds.Count > 0) rewards += "\n<color=#ff6a8a>Bond up: " + string.Join(", ", bonds.ToArray()) + "</color>";
-            var rt = UI.Text(m, rewards, 28, UI.Ink, TextAnchor.UpperCenter);
-            UI.Size(rt, -1, 250);
-            GameRoot.ModalText(m, "Stamina " + Account.Stamina + " / " + Account.MaxStamina, 22, UI.Mute);
-            var row = GameRoot.ButtonRow(m);
+            var rewards = new List<RewardItem>();
+            rewards.Add(new RewardItem(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Gold"));
+            rewards.Add(new RewardItem(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
+            var notes = new List<string>(lines);   // the event's own rewards, in its own words
+            notes.Add("Stamina " + Account.Stamina + " / " + Account.MaxStamina);
             var next = EventSys.Next(ev, mission);
-            if (next != null)
-            {
-                string nl = next.kind == EventMissionKind.Story ? "Next: story" : "Next  (" + EventSys.Cost(next) + " stamina)";
-                UI.Size(UI.Button(row, nl, () => EventSys.Start(ev, next)), 290, 68);
-            }
-            UI.Size(UI.Button(row, "Again  (" + EventSys.Cost(mission) + ")", Retry, BtnStyle.Dark), 230, 68);
-            UI.Size(UI.Button(row, "Event", Leave, BtnStyle.Dark), 170, 68);
+            ResultButton nextBtn = next != null
+                ? new ResultButton(next.kind == EventMissionKind.Story ? "Next: story" : "Next  (" + EventSys.Cost(next) + ")", () => EventSys.Start(ev, next))
+                : new ResultButton("Event", Leave);
+            ShowResults(true, StageLabel, Party(levelled, bonds), rewards, notes,
+                new ResultButton("Event", Leave), new ResultButton("Again  (" + EventSys.Cost(mission) + ")", Retry), nextBtn,
+                mission.kind == EventMissionKind.Trial ? "Trial cleared" : "Victory");
         }
 
         void EndTrial(bool won)
@@ -1482,6 +1466,204 @@ namespace Aetherweave
         {
             ended = true;
             if (loop != null && GameRoot.I != null) GameRoot.I.StopCoroutine(loop);
+        }
+            // ---------- results layer (the Victory / Defeat screen) ----------
+
+        struct RewardItem
+        {
+            public Sprite icon; public Color tint; public string amount, name;
+            public RewardItem(Sprite icon, Color tint, string amount, string name) { this.icon = icon; this.tint = tint; this.amount = amount; this.name = name; }
+        }
+
+        struct ResultButton
+        {
+            public string label; public System.Action onClick;
+            public ResultButton(string label, System.Action onClick) { this.label = label; this.onClick = onClick; }
+        }
+
+        class PartyRow { public CharacterData c; public HeroSave h; public bool levelUp, bondUp; }
+
+        List<PartyRow> Party(List<string> levelled, List<string> bonds)
+        {
+            var list = new List<PartyRow>();
+            foreach (var hu in eng.heroes)
+            {
+                if (hu == null || hu.hero == null) continue;
+                var h = Game.Owned(hu.hero.id);
+                if (h == null) continue;
+                list.Add(new PartyRow { c = hu.hero, h = h, levelUp = levelled != null && levelled.Contains(hu.hero.ShortName), bondUp = bonds != null && bonds.Contains(hu.hero.ShortName) });
+            }
+            return list;
+        }
+
+        /// <summary>The full-screen results: a red ribbon banner with the stage below it, each hero's EXP,
+        /// the rewards in gold rings, a few notes, and three buttons (the last is the red main action).</summary>
+        void ShowResults(bool won, string stageLabel, List<PartyRow> party, List<RewardItem> rewards, List<string> notes,
+            ResultButton left, ResultButton middle, ResultButton main, string headline = null)
+        {
+            var layer = UI.Node("Results", root);
+            UI.Fill(layer);
+            layer.SetAsLastSibling();
+            var veil = UI.Image(layer, new Color(0.03f, 0.02f, 0.02f, 0.74f), UI.White, "Veil");
+            UI.Fill(veil.rectTransform); veil.raycastTarget = true;   // the battle behind can't be tapped
+
+            // the banner: a sun crest over a red ribbon, the word in carved gold, the stage on an obsidian plaque
+            var crest = Relic.Sun(layer, 170, 4f);
+            crest.anchorMin = crest.anchorMax = new Vector2(0.5f, 1f); crest.anchoredPosition = new Vector2(0, -92);
+            var ribbon = UI.Image(layer, Color.white, UI.RoundedSmall, "Ribbon");
+            UI.Place(ribbon.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -78), new Vector2(760, 132));
+            var rg = ribbon.gameObject.AddComponent<UIGradient>();
+            if (won) { rg.top = UI.BannerRed; rg.bottom = UI.BannerRedDeep; } else { rg.top = new Color32(90, 70, 70, 255); rg.bottom = new Color32(46, 34, 34, 255); }
+            UI.Trim(ribbon, won ? UI.GoldBright : UI.SandstoneDark);
+            foreach (var side in new[] { -1f, 1f })
+            {
+                // ribbon tails
+                var tailImg = UI.Image(layer, won ? UI.BannerRedDeep : (Color)new Color32(46, 34, 34, 255), UI.Triangle, "Tail");
+                tailImg.rectTransform.anchorMin = tailImg.rectTransform.anchorMax = new Vector2(0.5f, 1);
+                tailImg.rectTransform.sizeDelta = new Vector2(90, 96);
+                tailImg.rectTransform.anchoredPosition = new Vector2(side * 410, -158);
+                tailImg.rectTransform.localEulerAngles = new Vector3(0, 0, side < 0 ? 0 : 180);
+                tailImg.transform.SetSiblingIndex(ribbon.transform.GetSiblingIndex());
+            }
+            var word = UI.Text(ribbon.transform, (headline ?? (won ? "Victory" : "Defeat")).ToUpperInvariant(), 92, won ? UI.Gold : (Color)new Color32(255, 160, 150, 255), TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Fill(word.rectTransform, 20, 4, 20, 8);
+            word.resizeTextForBestFit = true; word.resizeTextMinSize = 40; word.resizeTextMaxSize = 92;
+            if (won) { var wg = word.gameObject.AddComponent<UIGradient>(); wg.top = UI.GoldBright; wg.bottom = UI.GoldDeep; }
+            var wo = word.gameObject.AddComponent<Outline>(); wo.effectColor = new Color32(60, 20, 8, 255); wo.effectDistance = new Vector2(3, -3);
+            var plaque = UI.Image(layer, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.96f), UI.Pill, "Stage");
+            UI.Place(plaque.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -214), new Vector2(620, 58));
+            UI.Trim(plaque, UI.GoldDeep);
+            var st = UI.Text(plaque.transform, stageLabel, 28, UI.Parchment, TextAnchor.MiddleCenter, true, FontStyle.Normal);
+            UI.Fill(st.rectTransform, 16, 2, 16, 2);
+            st.resizeTextForBestFit = true; st.resizeTextMinSize = 16; st.resizeTextMaxSize = 28;
+
+            float y = -284;
+            // party EXP: each hero in their painted frame, with an EXP bar and level
+            if (party != null && party.Count > 0)
+            {
+                var pp = UI.Panel(layer, new Color(0.07f, 0.058f, 0.049f, 0.94f));
+                UI.Place(pp.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(1240, 340));
+                SectionTitle(pp.transform, "Party EXP");
+                var row = UI.Node("Party", pp.transform);
+                UI.Fill(row, 30, 56, 30, 16);
+                UI.HLayout(row, 26, 0, TextAnchor.MiddleCenter);
+                var cfg = Cfg;
+                foreach (var pr in party)
+                {
+                    var cell = UI.Node(pr.c.ShortName, row);
+                    UI.Size(cell, 196, 270);
+                    var card = UI.Image(cell, new Color32(33, 27, 23, 255), UI.RoundedSmall, "Card");
+                    UI.Place(card.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(166, 218));
+                    var art = Widgets.PortraitBox(card.transform, pr.c.GetPortrait(pr.h.costume), pr.c.GetTint(pr.h.costume));
+                    var frame = UI.CardFrame(pr.c.rarity);
+                    if (frame != null)
+                    {
+                        var w = Widgets.FrameWindow;
+                        art.rectTransform.anchorMin = new Vector2(w.x, w.y); art.rectTransform.anchorMax = new Vector2(w.z, w.w);
+                        art.rectTransform.offsetMin = art.rectTransform.offsetMax = Vector2.zero;
+                        var fi = UI.Image(card.transform, Color.white, frame, "Frame");
+                        UI.Fill(fi.rectTransform, -2, -2, -2, -2);
+                        card.color = new Color(0, 0, 0, 0);
+                    }
+                    else UI.Fill(art.rectTransform, 6, 6, 6, 6);
+                    var el = UI.ElementIcon(card.transform, pr.c.element, 34);
+                    UI.Place(el.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(14, -16), new Vector2(34, 34));
+                    var nm = UI.Text(card.transform, pr.c.ShortName, 22, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                    nm.rectTransform.anchorMin = new Vector2(0.1f, 0.06f); nm.rectTransform.anchorMax = new Vector2(0.9f, 0.17f);
+                    nm.rectTransform.offsetMin = nm.rectTransform.offsetMax = Vector2.zero;
+                    nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 12; nm.resizeTextMaxSize = 22; nm.verticalOverflow = VerticalWrapMode.Truncate;
+                    if (pr.levelUp || pr.bondUp)
+                    {
+                        var up = UI.Tag(card.transform, pr.levelUp ? "LEVEL UP" : "BOND UP", pr.levelUp ? UI.JadeBright : UI.Pink);
+                        var upRt = (RectTransform)up.transform.parent;
+                        upRt.anchorMin = upRt.anchorMax = new Vector2(0.5f, 1); upRt.anchoredPosition = new Vector2(0, -2);
+                        upRt.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                    }
+                    // EXP toward the next level (full at the level cap)
+                    bool cap = pr.h.level >= cfg.maxLevel;
+                    float fill = cap ? 1f : pr.h.xp / (float)Mathf.Max(1, cfg.XpNeed(pr.h.level));
+                    var barHolder = UI.Node("Exp", cell);
+                    UI.Place(barHolder, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(170, 16));
+                    var bar = Widgets.Bar(barHolder, fill, UI.JadeBright, 16);
+                    UI.Fill((RectTransform)bar.transform.parent);
+                    var lv = UI.Text(cell, cap ? "Lv " + pr.h.level + "  ·  MAX" : "Lv " + pr.h.level, 20, UI.GoldLight, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                    UI.Place(lv.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(190, 26));
+                }
+                y -= 352;
+            }
+
+            // rewards: each in a gold ring, with its amount and name
+            if (rewards != null && rewards.Count > 0)
+            {
+                var rp = UI.Panel(layer, new Color(0.07f, 0.058f, 0.049f, 0.94f));
+                UI.Place(rp.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(Mathf.Max(560, rewards.Count * 220 + 80), 220));
+                SectionTitle(rp.transform, "Rewards");
+                var row = UI.Node("Rewards", rp.transform);
+                UI.Fill(row, 30, 48, 30, 8);
+                UI.HLayout(row, 30, 0, TextAnchor.MiddleCenter);
+                foreach (var r in rewards)
+                {
+                    var cell = UI.Node(r.name, row);
+                    UI.Size(cell, 190, 160);
+                    var ring = UI.Image(cell, UI.GlyphRing != null ? Color.white : UI.GoldDeep, UI.GlyphRing != null ? UI.GlyphRing : UI.Ring, "Ring");
+                    UI.Place(ring.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(104, 104));
+                    var disc = UI.Image(ring.transform, new Color(0.05f, 0.04f, 0.035f, 0.9f), UI.Circle, "Disc");
+                    UI.Fill(disc.rectTransform, 16, 16, 16, 16);
+                    disc.transform.SetAsFirstSibling();
+                    var ic = UI.Image(ring.transform, r.icon != null ? Color.white : r.tint, r.icon != null ? r.icon : UI.Diamond, "Icon");
+                    ic.preserveAspect = true;
+                    UI.Fill(ic.rectTransform, 24, 24, 24, 24);
+                    var amt = UI.Text(cell, r.amount, 28, UI.Ink, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                    UI.Place(amt.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 26), new Vector2(190, 34));
+                    var nm = UI.Text(cell, r.name, 19, UI.Mute, TextAnchor.MiddleCenter);
+                    UI.Place(nm.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(190, 26));
+                }
+                y -= 228;
+            }
+
+            // a few notes (first clear, account level, unlocks; or the defeat advice)
+            if (notes != null && notes.Count > 0)
+            {
+                var nt = UI.Text(layer, string.Join("\n", notes.ToArray()), 21, won ? UI.Parchment : UI.Ink, TextAnchor.UpperCenter);
+                UI.Place(nt.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, y - 2), new Vector2(1300, Mathf.Max(30, notes.Count * 26 + (won ? 0 : 40))));
+                UI.Shadow(nt, 2);
+            }
+
+            // Home / Retry / Next: two dark tablets and the red main action
+            var buttons = UI.Node("Buttons", layer);
+            UI.Place(buttons, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 22), new Vector2(1300, 98));
+            UI.HLayout(buttons, 40, 0, TextAnchor.MiddleCenter);
+            var lb = UI.Button(buttons, left.label, () => left.onClick(), BtnStyle.Dark, 32);
+            UI.Size(lb, 300, 86);
+            if (left.label == "Home" && Game.DB.MenuIcon("home") != null) UI.IconLabel(lb, Game.DB.MenuIcon("home"), 44);
+            var mb = UI.Button(buttons, middle.label, () => middle.onClick(), BtnStyle.Dark, 32);
+            UI.Size(mb, 320, 86);
+            if (middle.label == "Retry" && UI.CtlAuto != null) UI.IconLabel(mb, UI.CtlAuto, 44);
+            var nb = UI.Button(buttons, main.label, () => main.onClick(), BtnStyle.Banner, 40);
+            UI.Size(nb, 380, 98);
+            if (UI.CtlNext != null)
+            {
+                var arrow = UI.Image(nb.transform, Color.white, UI.CtlNext, "Arrow"); arrow.preserveAspect = true; arrow.raycastTarget = false;
+                UI.Place(arrow.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-22, 0), new Vector2(46, 46));
+            }
+
+            // a short rise-in so the screen arrives rather than pops
+            var cg = layer.gameObject.AddComponent<CanvasGroup>();
+            cg.alpha = 0f;
+            UI.Tween(0.35f, k => { if (cg != null) { cg.alpha = k; layer.anchoredPosition = new Vector2(0, -30 * (1 - k)); } });
+        }
+
+        static void SectionTitle(Transform panel, string title)
+        {
+            var t = UI.Text(panel, title.ToUpperInvariant(), 30, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            t.rectTransform.anchorMin = new Vector2(0, 1); t.rectTransform.anchorMax = new Vector2(1, 1); t.rectTransform.pivot = new Vector2(0.5f, 1);
+            t.rectTransform.sizeDelta = new Vector2(0, 44); t.rectTransform.anchoredPosition = new Vector2(0, -8);
+            foreach (var side in new[] { -1f, 1f })
+            {
+                var g = UI.Image(panel, UI.Gold, UI.Diamond, "Gem");
+                g.rectTransform.anchorMin = g.rectTransform.anchorMax = new Vector2(0.5f, 1);
+                g.rectTransform.sizeDelta = new Vector2(14, 14); g.rectTransform.anchoredPosition = new Vector2(side * (title.Length * 11 + 40), -30);
+            }
         }
     }
 }
