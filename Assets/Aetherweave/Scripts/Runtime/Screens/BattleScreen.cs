@@ -135,18 +135,15 @@ namespace Aetherweave
         {
             var box = UI.Image(root, new Color(0.04f, 0.02f, 0.08f, 0.78f), UI.Rounded, "ElementChart");
             UI.Outline(box, UI.Line, 1);
-            UI.Place(box.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(20, -92), new Vector2(220, 210));
+            UI.Place(box.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(20, -92), new Vector2(220, 192));
             box.raycastTarget = false;
-            var cap = UI.Text(box.transform, "Beats  →", 17, UI.Mute, TextAnchor.UpperLeft, false, FontStyle.Bold);
-            UI.Place(cap.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(10, -6), new Vector2(200, 22));
-            cap.raycastTarget = false;
             var pos = new Dictionary<Element, Vector2>
             {
-                { Element.Ember, new Vector2(110, -52) },
-                { Element.Verdant, new Vector2(174, -128) },
-                { Element.Tide, new Vector2(46, -128) },
-                { Element.Solar, new Vector2(60, -182) },
-                { Element.Arcane, new Vector2(160, -182) },
+                { Element.Ember, new Vector2(110, -34) },
+                { Element.Verdant, new Vector2(174, -110) },
+                { Element.Tide, new Vector2(46, -110) },
+                { Element.Solar, new Vector2(60, -164) },
+                { Element.Arcane, new Vector2(160, -164) },
             };
             foreach (var kv in pos)
                 foreach (var kv2 in pos)
