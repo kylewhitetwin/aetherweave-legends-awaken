@@ -21,7 +21,9 @@ namespace Aetherweave
         {
             var db = Game.DB;
             started = Time.unscaledTime;
-            var bg = UI.Cover(root, db.titleBackground != null ? db.titleBackground : db.keyArt, new Color(0.82f, 0.74f, 0.64f, 1f)); // warm sunrise light on the key art
+            // the temple at sunrise (Resources/Title); the Game Database's Title Background overrides it, the key art is the fallback
+            var backdrop = db.titleBackground != null ? db.titleBackground : Resources.Load<Sprite>("Title/title_temple");
+            var bg = UI.Cover(root, backdrop != null ? backdrop : db.keyArt, backdrop != null ? new Color(0.9f, 0.86f, 0.8f, 1f) : new Color(0.82f, 0.74f, 0.64f, 1f));
             art = bg.rectTransform;
             var shade = UI.Image(root, Color.white, UI.White, "Shade");
             UI.Fill(shade.rectTransform);
