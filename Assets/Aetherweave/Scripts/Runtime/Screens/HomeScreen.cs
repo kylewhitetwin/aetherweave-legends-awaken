@@ -81,6 +81,7 @@ namespace Aetherweave
             UI.Size(b, phone ? 132 : 110, phone ? 106 : 84);
             float isz = phone ? 64 : 50;
             var sp = Game.DB.MenuIcon(key);
+            if (sp == null && key == "mail") sp = UI.MenuMail;   // the painted envelope
             if (sp == null && key == "mail") Envelope(b.transform, phone ? 1.25f : 1f);
             else
             {

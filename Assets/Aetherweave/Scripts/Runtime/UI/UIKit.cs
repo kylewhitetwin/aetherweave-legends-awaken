@@ -84,7 +84,10 @@ namespace Aetherweave
         // painted controls and symbols (each falls back to the drawn shape or text when missing)
         public static Sprite StarFilled, StarEmpty, HeartFilled, HeartEmpty, NotifDot, Advantage;
         public static Sprite CtlClose, CtlBack, CtlNext, CtlPlus, CtlInfo, CtlCheck, CtlAuto, CtlSpeed, CtlRetreat, CtlSkip, CtlHide, CtlAdvance;
-        public static Sprite ToggleOn, ToggleOff, SliderThumb;   // painted currency marks for counters and prices
+        public static Sprite ToggleOn, ToggleOff, SliderThumb;
+        // part 5: mail, results, event frame, ascension pips, team pedestal, stat icons
+        public static Sprite MenuMail, MailSeal, ResultBanner, ResultStarOn, ResultStarOff, RewardRing, EventFrame, AscOrbOn, AscOrbOff, Pedestal;
+        public static Sprite StatHp, StatAtk, StatDef, StatSpd;   // painted currency marks for counters and prices
         public static Sprite SunMedallion, GlyphRing, SkillRim, SkillRimReady, BannerArt, SettingsIcon;
         public static Sprite[] CardFrames = new Sprite[3];
         /// <summary>The painted card frame for a rarity, or null.</summary>
@@ -161,6 +164,10 @@ namespace Aetherweave
             CtlAuto = Slot("ctl_auto", null); CtlSpeed = Slot("ctl_speed", null); CtlRetreat = Slot("ctl_retreat", null);
             CtlSkip = Slot("ctl_skip", null); CtlHide = Slot("ctl_hide", null); CtlAdvance = Slot("ctl_advance", null);
             ToggleOn = Slot("ctl_toggle_on", null); ToggleOff = Slot("ctl_toggle_off", null); SliderThumb = Slot("ctl_slider_thumb", null);
+            MenuMail = Slot("menu_mail", null); MailSeal = Slot("mail_seal", null); ResultBanner = Slot("result_banner", null);
+            ResultStarOn = Slot("result_star_on", null); ResultStarOff = Slot("result_star_off", null); RewardRing = Slot("reward_ring", null);
+            EventFrame = Slot("event_frame", null); AscOrbOn = Slot("asc_orb_on", null); AscOrbOff = Slot("asc_orb_off", null); Pedestal = Slot("pedestal", null);
+            StatHp = Slot("stat_hp", null); StatAtk = Slot("stat_atk", null); StatDef = Slot("stat_def", null); StatSpd = Slot("stat_spd", null);
             Circle = Make(128, (x, y) => Edge(0.5f - Len(x - 0.5f, y - 0.5f), 128));
             Soft = Make(128, (x, y) => { float d = Len(x - 0.5f, y - 0.5f) * 2f; return Mathf.Clamp01(1f - d) * Mathf.Clamp01(1f - d); });
             Ring = Make(256, (x, y) => { float d = Len(x - 0.5f, y - 0.5f); return Mathf.Min(Edge(0.5f - d, 256), Edge(d - 0.47f, 256)); });

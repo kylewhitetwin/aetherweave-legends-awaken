@@ -46,11 +46,24 @@ namespace Aetherweave
             var crest = Relic.Sun(layer, 170, 4f);
             crest.anchorMin = crest.anchorMax = new Vector2(0.5f, 1f); crest.anchoredPosition = new Vector2(0, -92);
             Color ribTop = won ? UI.BannerRed : (Color)new Color32(90, 70, 70, 255), ribBottom = won ? UI.BannerRedDeep : (Color)new Color32(46, 34, 34, 255);
-            var ribbon = UI.Image(layer, Color.white, UI.RoundedSmall, "Ribbon");
-            UI.Place(ribbon.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -78), new Vector2(760, 132));
-            var rg = ribbon.gameObject.AddComponent<UIGradient>(); rg.top = ribTop; rg.bottom = ribBottom;
-            UI.Trim(ribbon, won ? UI.GoldBright : UI.SandstoneDark);
-            foreach (var side in new[] { -1f, 1f })
+            Image ribbon;
+            bool painted = UI.ResultBanner != null;
+            if (painted)
+            {
+                // the painted ribbon scroll with its sun crest (the crest is part of the art); dimmed for a defeat
+                crest.gameObject.SetActive(false);
+                ribbon = UI.Image(layer, won ? Color.white : new Color(0.55f, 0.48f, 0.48f, 1f), UI.ResultBanner, "Ribbon");
+                ribbon.preserveAspect = true;
+                UI.Place(ribbon.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -6), new Vector2(880, 275));
+            }
+            else
+            {
+                ribbon = UI.Image(layer, Color.white, UI.RoundedSmall, "Ribbon");
+                UI.Place(ribbon.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -78), new Vector2(760, 132));
+                var rg = ribbon.gameObject.AddComponent<UIGradient>(); rg.top = ribTop; rg.bottom = ribBottom;
+                UI.Trim(ribbon, won ? UI.GoldBright : UI.SandstoneDark);
+            }
+            if (!painted) foreach (var side in new[] { -1f, 1f })
             {
                 // ribbon tails
                 var tail = UI.Image(layer, ribBottom, UI.Triangle, "Tail");
@@ -61,12 +74,13 @@ namespace Aetherweave
                 tail.transform.SetSiblingIndex(ribbon.transform.GetSiblingIndex());
             }
             var word = UI.Text(ribbon.transform, (headline ?? (won ? "Victory" : "Defeat")).ToUpperInvariant(), 92, won ? UI.Gold : (Color)new Color32(255, 160, 150, 255), TextAnchor.MiddleCenter, true, FontStyle.Bold);
-            UI.Fill(word.rectTransform, 24, 4, 24, 8);
+            if (painted) { word.rectTransform.anchorMin = new Vector2(0.2f, 0.15f); word.rectTransform.anchorMax = new Vector2(0.8f, 0.65f); /* the red panel of the art */ word.rectTransform.offsetMin = word.rectTransform.offsetMax = Vector2.zero; }
+            else UI.Fill(word.rectTransform, 24, 4, 24, 8);
             word.resizeTextForBestFit = true; word.resizeTextMinSize = 36; word.resizeTextMaxSize = 92; word.verticalOverflow = VerticalWrapMode.Truncate;
             if (won) { var wg = word.gameObject.AddComponent<UIGradient>(); wg.top = UI.GoldBright; wg.bottom = UI.GoldDeep; }
             var wo = word.gameObject.AddComponent<Outline>(); wo.effectColor = new Color32(60, 20, 8, 255); wo.effectDistance = new Vector2(3, -3);
             var plaque = UI.Image(layer, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.96f), UI.Pill, "Stage");
-            UI.Place(plaque.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -214), new Vector2(660, 58));
+            UI.Place(plaque.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, painted ? -222 : -214), new Vector2(660, 58));
             UI.Trim(plaque, UI.GoldDeep);
             var st = UI.Text(plaque.transform, stageLabel ?? "", 28, UI.Parchment, TextAnchor.MiddleCenter, true, FontStyle.Normal);
             UI.Fill(st.rectTransform, 16, 2, 16, 2);
@@ -187,12 +201,13 @@ namespace Aetherweave
             {
                 var cell = UI.Node(r.name, row);
                 UI.Size(cell, 190, 160);
-                var ring = UI.Image(cell, UI.GlyphRing != null ? Color.white : UI.GoldDeep, UI.GlyphRing != null ? UI.GlyphRing : UI.Ring, "Ring");
+                var ringSprite = UI.RewardRing != null ? UI.RewardRing : UI.GlyphRing;
+                var ring = UI.Image(cell, ringSprite != null ? Color.white : UI.GoldDeep, ringSprite != null ? ringSprite : UI.Ring, "Ring");
                 UI.Place(ring.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(104, 104));
                 var disc = UI.Image(ring.transform, new Color(0.05f, 0.04f, 0.035f, 0.9f), UI.Circle, "Disc");
                 UI.Fill(disc.rectTransform, 16, 16, 16, 16);
                 disc.transform.SetAsFirstSibling();
-                var ic = UI.Image(ring.transform, r.icon != null ? (r.tint.a < 0 ? new Color(r.tint.r, r.tint.g, r.tint.b, 1f) : Color.white) : r.tint, r.icon != null ? r.icon : UI.Diamond, "Icon");
+                var ic = UI.Image(ring.transform, r.icon != null ? Color.white : r.tint, r.icon != null ? r.icon : UI.Diamond, "Icon");
                 ic.preserveAspect = true;
                 UI.Fill(ic.rectTransform, 24, 24, 24, 24);
                 var amt = UI.Text(cell, r.amount, 28, UI.Ink, TextAnchor.MiddleCenter, true, FontStyle.Bold);

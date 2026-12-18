@@ -62,8 +62,16 @@ namespace Aetherweave
                 var dot = UI.Image(b.transform, UI.Red, UI.Circle, "New");
                 UI.Place(dot.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(26, 0), new Vector2(18, 18));
             }
+            float left = 50;
+            if (UI.MailSeal != null)
+            {
+                // the red rosette with a gold sun at the start of each letter
+                var seal = UI.Image(b.transform, mail.read && !waiting ? new Color(0.75f, 0.7f, 0.66f, 1f) : Color.white, UI.MailSeal, "Seal"); seal.preserveAspect = true;
+                UI.Place(seal.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(44, 0), new Vector2(76, 76));
+                left = 130;
+            }
             var t = UI.Text(b.transform, "<b>" + mail.title + "</b>\n<size=20><color=#cbb99e>From " + mail.from + "  ·  " + mail.date + "</color></size>", 28, mail.read ? UI.Mute : UI.Ink, TextAnchor.MiddleLeft);
-            UI.Fill(t.rectTransform, 50, 6, 380, 6);
+            UI.Fill(t.rectTransform, left, 6, 380, 6);
             string right;
             if (!mail.HasRewards) right = "<color=#cbb99e>Message</color>";
             else if (mail.claimed) right = "<color=#35c48d>Claimed</color>";

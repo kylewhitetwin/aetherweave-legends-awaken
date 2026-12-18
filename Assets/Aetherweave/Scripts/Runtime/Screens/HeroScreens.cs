@@ -436,8 +436,10 @@ namespace Aetherweave
         static void StatRow(Transform p, string label, int value, int max)
         {
             var row = Widgets.Row(p, 34, 14);
+            var icon = label == "HP" ? UI.StatHp : label == "ATK" ? UI.StatAtk : label == "DEF" ? UI.StatDef : label == "SPD" ? UI.StatSpd : null;
+            if (icon != null) { var ic = UI.Image(row, Color.white, icon, "Icon"); ic.preserveAspect = true; UI.Size(ic, 34, 34); }
             var l = UI.Text(row, label, 24, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold); UI.Size(l, 80, 34);
-            var holder = UI.Node("BarHolder", row); UI.Size(holder, 800, 14);
+            var holder = UI.Node("BarHolder", row); UI.Size(holder, icon != null ? 752 : 800, 14);
             var bar = Widgets.Bar(holder, value / (float)max, UI.Gold, 14);
             UI.Fill(bar.transform.parent.GetComponent<RectTransform>());
             var v = UI.Text(row, value.ToString(), 26, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold); UI.Size(v, 100, 34);
@@ -612,6 +614,13 @@ namespace Aetherweave
             var st = AscensionUI.Stars(head, c.rarity, asc, 48);
             var rt = UI.Text(head, "<b>+" + asc + "</b> / +" + max, 36, Ascension.StarColor(c.rarity, asc, 0), TextAnchor.MiddleLeft, false);
             UI.Size(rt, 260, 64);
+            if (UI.AscOrbOn != null && UI.AscOrbOff != null)
+            {
+                // one sun pip per rank: lit up to the current rank
+                var pips = Widgets.Row(p, 52, 6);
+                float ps = Mathf.Min(48, 980f / Mathf.Max(1, max) - 6);
+                for (int i = 0; i < max; i++) { var o = UI.Image(pips, Color.white, i < asc ? UI.AscOrbOn : UI.AscOrbOff, "Pip"); o.preserveAspect = true; UI.Size(o, ps, ps); }
+            }
             var info = UI.Text(p, "Each rank raises all stats by " + (Game.DB.battle.awakeningBonus * 100).ToString("0.#") + "% and turns one star from gold to red, then purple, then rainbow. " +
                 (c.rarity >= 5 ? "At +15 a 5-star hero earns a rainbow border." : c.rarity == 4 ? "4-star heroes stop at +12." : "3-star heroes stop at +9.") +
                 "\nDuplicate summons give " + g.DupTotems(c.rarity) + " " + Ascension.HeroTotemName(c) + "s. " + Ascension.GeneralName(c.rarity) + "s from the Totem Hall work for any " + c.rarity + "-star hero.", 22, UI.Mute);
@@ -629,8 +638,8 @@ namespace Aetherweave
                 AudioManager.I.Sfx("reveal5");
                 GameRoot.I.Toast(c.displayName + " ascended to +" + Game.Owned(c.id).awakening + "!");
                 Rebuild();
-            }, BtnStyle.Gold, 24);
-            UI.Size(b, 460, 64);
+            }, BtnStyle.Free, 26);   // jade: the kit's growth action
+            UI.Size(b, 480, 72);
             b.interactable = ok;
             if (!ok && cost > 0) { var w = UI.Text(row, why + " (you have " + (Ascension.Totems(c.id) + Ascension.General(c.rarity)) + ")", 22, UI.Mute); UI.Size(w, 420, 64); }
             var sh = UI.Button(row, "Totem Hall", () => { ShopScreen.StartSection = ShopSection.TotemHall; GameRoot.I.Navigate(ScreenId.Shop); }, BtnStyle.Dark, 22);
@@ -667,7 +676,7 @@ namespace Aetherweave
             var wd = Weapons.Data(w);
             TutorialCoach.Mark("equip_weapon", DropButton(row, "Weapon", wd != null ? wd.icon : null, Color.white, wd != null ? WeaponLine(wd, w.asc) : "<color=#cbb99e>None. Tap to equip a weapon.</color>", a => WeaponMenu(a, h)));
             var r = Relics.Item(h.relic);
-            DropButton(row, "Relic", r != null ? Relics.Icon(r) : null, r != null ? UI.RarityColor(r.rarity) : Color.white, r != null ? RelicLine(r) : "<color=#cbb99e>None. Tap to equip a relic.</color>", a => RelicMenu(a, h));
+            DropButton(row, "Relic", r != null ? Relics.Icon(r) : null, r != null ? Relics.Tint(r) : Color.white, r != null ? RelicLine(r) : "<color=#cbb99e>None. Tap to equip a relic.</color>", a => RelicMenu(a, h));
         }
 
         static Button DropButton(Transform row, string label, Sprite icon, Color tint, string text, System.Action<RectTransform> open)
@@ -739,7 +748,7 @@ namespace Aetherweave
                 string badge = HeroExtras.RelicBadge(item, c);
                 list.Add(new MenuOption
                 {
-                    icon = Relics.Icon(item), tint = UI.RarityColor(item.rarity), current = item.uid == h.relic,
+                    icon = Relics.Icon(item), tint = Relics.Tint(item), current = item.uid == h.relic,
                     text = RelicLine(item) + (badge != "" ? "  <size=18>" + badge + "</size>" : "") + (wc != null ? "  <size=18><color=#ff9a8a>on " + wc.ShortName + "</color></size>" : "") + (item.uid == h.relic ? "" : DeltaLine(s0, p0, null, item.uid)),
                     pick = () => { if (Relics.Equip(c, x) && wc != null) GameRoot.I.Toast("Taken from " + wc.ShortName); },
                 });
