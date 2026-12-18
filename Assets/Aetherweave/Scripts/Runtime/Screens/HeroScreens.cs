@@ -474,8 +474,6 @@ namespace Aetherweave
             UI.PersonalityIcon(cls, c.personality, 52);
             var ct = UI.Text(cls, "<color=#ffc54a><b>" + ClassInfo.Name(c.Class) + "</b></color>  <size=19><color=#cbb99e>(" + c.personality + " archetype)</color></size>\n<size=20>" + ClassInfo.Passive(c.Class) + "</size>", 24, UI.Ink);
             UI.Size(ct, 1050, 64);
-            var inv = UI.Text(p, "Level moves with gold, <color=#7fd6ff>Wildlore Scrolls</color> (levels 2-" + cfg.moveTomeFromLevel + ") and <color=#e3b341>Elder Tomes</color> (" + (cfg.moveTomeFromLevel + 1) + "-" + cfg.moveMaxLevel + "). Win them in the battle towers (Events).   You have <b>" + Game.Save.scrolls + "</b> scrolls, <b>" + Game.Save.tomes + "</b> tomes.", 21, UI.Mute);
-            UI.Size(inv, -1, 56);
             MoveCard(p, h, MoveKind.Attack, "Basic", "Attack", "Basic strike for " + Mathf.RoundToInt(100 * cfg.MoveMultiplier(MoveKind.Attack, h != null ? h.atkLv : 1)) + "% ATK. Builds " + cfg.energyOnAttack + " energy.", UI.Mute);
             MoveCard(p, h, MoveKind.Skill, "Skill", c.skill.name, cfg.DescribeSkill(c.skill), ElementInfo.Color(c.element));
             MoveCard(p, h, MoveKind.Ultimate, "Ultimate", c.ultimate.name, cfg.DescribeUltimate(c.ultimate), UI.RarityColor(5));
