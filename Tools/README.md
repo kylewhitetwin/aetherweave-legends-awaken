@@ -39,6 +39,7 @@ These scripts produced the placeholder and UI art. Most portraits and monsters h
 - `art/render.py W H t|f files…` renders SVGs to PNG with headless Chrome (Playwright). `t` gives a transparent background.
 - `art/icons.py`, `icons2.py`, `ev.py`: item icons. `pers.py`: archetype icons (Cool is now an hourglass, and the SVG lives in the repo history). `monsters.py`: the original monster placeholders. `home.py`: the lodge background.
 - `art/v5/wdata.py` builds `weapons.json` (the 40 weapons with class mods and "best for" notes). `weapons.py` draws the weapon icons. `misc.py` draws the menu icons, Totems, Fang Crystal, Moonglint, relic icons and the dungeon background.
+- `music/chapters.py` writes the Chapter II–V battle themes, the boss theme and the impact, ready and tip sounds straight into `Assets/Aetherweave/Audio` (run from the repo root).
 - `music/synth.py` holds numpy synth loops (22050 Hz mono WAV) for the home, battle, story, event, tower and dungeon themes.
 
 These write into the current folder. Copy the results into `Assets/Aetherweave/Art/...` or `Audio/Music`.

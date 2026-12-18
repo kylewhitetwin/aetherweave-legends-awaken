@@ -87,6 +87,13 @@ namespace Aetherweave
                     UI.Click(fr, () => { HeroDetailScreen.BackTo = ScreenId.Summon; GameRoot.I.Navigate(ScreenId.HeroDetail, ch); });
                 }
             }
+            if (Trials.Has(b))
+            {
+                // trial battle: fight with the featured heroes before summoning
+                var tb = UI.Button(art.transform, "Trial battle" + (Trials.Done(b) ? "" : "\n<size=19>+" + Trials.FirstWinGems + " gems first win</size>"), () => Trials.Start(b), BtnStyle.Gold, 24);
+                UI.Place(tb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -16), new Vector2(240, 76));
+                var tle = tb.gameObject.AddComponent<LayoutElement>(); tle.ignoreLayout = true;
+            }
             var pr = Widgets.Row(left, 80, 18);
             var one = UI.Button(pr, "Summon ×1\n<size=20>" + PriceLabel(1) + "</size>", () => Pull(b, 1), BtnStyle.Gold, 28);
             UI.Size(one, 260, 80);

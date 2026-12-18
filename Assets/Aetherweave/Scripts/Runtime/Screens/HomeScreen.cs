@@ -13,8 +13,10 @@ namespace Aetherweave
         RectTransform companionRt;
         Text bubbleText, bubbleName;
         Coroutine typing;
-        int lastTap = -1;
-        float hop;
+        int lastTap = -1, taps, tipIndex;
+        float hop, tipAt = -1;
+        CompanionTips.Tip tip;
+        Text tipGo;
 
         public override void Build()
         {
@@ -30,7 +32,10 @@ namespace Aetherweave
             BuildCorner();
             int day = Unlocks.Has(Feature.Login) ? Login.Check() : 0; // once a day (from stage 1-6): claims the calendar reward and shows it
             DungeonSys.Daily();
-            if (day > 0) ShowLogin(day, true);
+            bool recap = CompanionTips.RecapDue() && (TutorialCoach.I == null || !TutorialCoach.I.Pending());
+            CompanionTips.MarkSeen();
+            if (recap) ShowRecap(day);
+            else if (day > 0) ShowLogin(day, true);
         }
 
         public static Sprite HomeBackground()
@@ -218,6 +223,12 @@ namespace Aetherweave
             UI.Fill(bubbleName.rectTransform, 26, 14, 26, 100);
             bubbleText = UI.Text(bubble.transform, "", 30, new Color32(42, 26, 16, 255), TextAnchor.UpperLeft, true, FontStyle.Italic);
             UI.Fill(bubbleText.rectTransform, 26, 44, 26, 12);
+            bubbleText.resizeTextForBestFit = true; bubbleText.resizeTextMinSize = 20; bubbleText.resizeTextMaxSize = 30;
+            // a tip can take you where it points: tap the bubble
+            tipGo = UI.Text(bubble.transform, "Tap to go ›", 19, new Color32(138, 90, 32, 255), TextAnchor.UpperRight, false, FontStyle.Bold);
+            UI.Fill(tipGo.rectTransform, 26, 14, 26, 100);
+            tipGo.gameObject.SetActive(false);
+            UI.Click(bubble, () => { if (tip != null && tip.go != null) { AudioManager.I.Sfx("click"); tip.go(); } }, false);
 
             var plate = UI.Panel(area);
             UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(860, 84));
@@ -234,6 +245,39 @@ namespace Aetherweave
             UI.Size(ch, 140, 54);
 
             Say(c, db().Greeting(c.personality, DateTime.Now.Hour));
+            tipAt = Time.unscaledTime + 5f; // after the greeting, a suggestion
+        }
+
+        /// <summary>The companion suggests something useful (tips rotate each time).</summary>
+        bool ShowTip()
+        {
+            var c = Game.Companion();
+            var all = CompanionTips.All();
+            if (c == null || all.Count == 0) return false;
+            tip = all[tipIndex % all.Count];
+            tipIndex++;
+            AudioManager.I.Sfx("tip");
+            Say(c, tip.text);
+            tipGo.gameObject.SetActive(tip.go != null);
+            return true;
+        }
+
+        /// <summary>"Previously in Aetherweave": the story so far, after a few days away. The login reward follows.</summary>
+        static void ShowRecap(int loginDay)
+        {
+            var m = GameRoot.I.Modal(1300);
+            GameRoot.ModalTitle(m, "Previously in Aetherweave");
+            GameRoot.ModalText(m, CompanionTips.RecapTitle(), 26, UI.Gold);
+            GameRoot.ModalText(m, CompanionTips.RecapText(), 28);
+            var waiting = CompanionTips.All();
+            if (waiting.Count > 0)
+            {
+                var lines = new List<string>();
+                for (int i = 0; i < waiting.Count && i < 4; i++) lines.Add("•  " + waiting[i].text);
+                GameRoot.ModalText(m, "<b>Waiting for you</b>\n" + string.Join("\n", lines.ToArray()), 23, UI.Mute);
+            }
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Continue", () => { GameRoot.I.CloseModal(); if (loginDay > 0) ShowLogin(loginDay, true); }, BtnStyle.Gold), 240, 64);
         }
 
         static GameDatabase db() { return Game.DB; }
@@ -302,11 +346,14 @@ namespace Aetherweave
             var c = Game.Companion();
             if (c == null) return;
             var lines = c.tapLines;
-            if (lines.Count > 0)
+            taps++;
+            if (taps % 2 == 0 && ShowTip()) { }
+            else if (lines.Count > 0)
             {
                 int k;
                 do { k = UnityEngine.Random.Range(0, lines.Count); } while (lines.Count > 1 && k == lastTap);
                 lastTap = k;
+                tip = null; tipGo.gameObject.SetActive(false);
                 Say(c, lines[k]);
             }
             hop = 1f;
@@ -368,6 +415,7 @@ namespace Aetherweave
             hop = Mathf.MoveTowards(hop, 0, Time.unscaledDeltaTime * 2.4f);
             float jump = Mathf.Sin(hop * Mathf.PI) * 26f;
             companionRt.anchoredPosition = new Vector2(0, 110 + Mathf.Sin(t * 1.4f) * 6f + jump);
+            if (tipAt > 0 && t > tipAt && !GameRoot.I.ModalOpen) { tipAt = -1; ShowTip(); }
         }
 
         public override void OnClose()

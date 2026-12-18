@@ -176,4 +176,29 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   foreach(var m in WeaversPath.All()) if(!WeaversPath.Claimed(m)) Game.Save.pathClaimed.Add(m.id);
   Check(!WeaversPath.Available,"the path closes once everything is claimed");
   SetSave.Invoke(null,new object[]{keep}); }
+// trial battles: the featured heroes as guests at a fixed level, the first win pays once
+{ var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true);
+  SetSave.Invoke(null,new object[]{Game.NewSave()}); Game.Save.allUnlocked=true;
+  if(db.Stage(Trials.StageId)==null) db.stages.Add(new StageData{id=Trials.StageId,level=28});
+  var tb=new BannerData{id="trialtest",name="Test",featured5=CH["tezca"]}; tb.featured4.Add(CH["kael"]);
+  var tt=Trials.Team(tb); var te=Trials.Entries(tb);
+  Check(Trials.Has(tb) && !Trials.Has(new BannerData{id="std"}) && tt.Count==4 && tt[0]==CH["tezca"] && tt[1]==CH["kael"] && Game.Owned("tezca")==null,"a trial team is the featured heroes plus your own, up to four ("+tt.Count+")");
+  Check(te[0].atkLv==Trials.MoveLevel && te[0].stats.atk>Game.BaseStats(CH["tezca"],db.battle,Trials.Level,0,0).atk,"guests fight at level "+Trials.Level+" with their signature weapon");
+  int g0=Game.Save.gems; int p1=Trials.Finish(tb,false), p2=Trials.Finish(tb,true), p3=Trials.Finish(tb,true);
+  Check(p1==0 && p2==Trials.FirstWinGems && p3==0 && Game.Save.gems==g0+Trials.FirstWinGems && Trials.Done(tb),"only the first trial win pays gems");
+  SetSave.Invoke(null,new object[]{keep}); }
+// the Home companion's tips and the returning-player recap
+{ var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true);
+  SetSave.Invoke(null,new object[]{Game.NewSave()}); Game.Save.allUnlocked=true;
+  db.chapterRecaps=new List<string>{"r0","r1","r2","r3","r4","r5"};
+  var keys=new List<string>(); foreach(var t in CompanionTips.All()) keys.Add(t.key);
+  Check(keys.Count>0 && keys.Contains("stage"),"the companion has tips for a new player ("+string.Join(",",keys.ToArray())+")");
+  Game.Save.cleared.Add(db.stages[0].id);
+  Check(!CompanionTips.RecapDue(),"no recap without a last visit");
+  Game.Save.lastSeen=DateTime.Now.AddDays(-1).ToString("yyyy-MM-dd"); bool d1=CompanionTips.RecapDue();
+  Game.Save.lastSeen=DateTime.Now.AddDays(-CompanionTips.RecapAfterDays).ToString("yyyy-MM-dd"); bool d3=CompanionTips.RecapDue();
+  CompanionTips.MarkSeen();
+  Check(!d1 && d3 && !CompanionTips.RecapDue(),"the recap shows after "+CompanionTips.RecapAfterDays+" days away, once");
+  var ns=CompanionTips.NextStage(); Check(CompanionTips.RecapText()==(ns!=null?"r"+Math.Min(ns.chapter,5):"r5"),"the recap is the one before the next stage's chapter");
+  SetSave.Invoke(null,new object[]{keep}); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

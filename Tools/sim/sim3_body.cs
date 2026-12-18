@@ -26,6 +26,12 @@ var byEl=new Dictionary<string,string[]>{{"ember",new[]{"kael","griff","bram","d
 string mode=a.Length>0?a[0]:"all";
 // campaign: the starters (minus Reyn) plus the beginner 4-star with his signature, growing as a real player would
 // campaigntune: finds each new stage's level so the expected team wins ~90% (bosses ~75%)
+// bannertrial: the Dawnfeather trial team (guests at Trials.Level with signatures, move level 3) on its stage, by stage id
+if(mode=="bannertrial"){
+ foreach(var sid in new[]{"3-3","3-4","3-5","3-6","4-1"}){ int idx=CAMPN.IndexOf(sid); if(idx<0) continue; var st=CAMP[idx];
+  foreach(var L in new[]{25,30,35}){ int w=0; for(int k=0;k<60;k++){ var team=new List<HeroEntry>(); foreach(var id in new[]{"tezca","rowan","kael","lucien"}) team.Add(Entry(CH[id],L,0,1,0,0,3)); if(BattleEngine.Simulate(st,team,cfg,500+k).won) w++; }
+   Console.WriteLine(sid+" lv"+L+": "+(w*100/60)+"%"); } }
+}
 if(mode=="bosspicks"){
  var picks=new[]{"kael","brannoc","marrek","lucien","noct","ishan","griff"};
  var prof=new int[][]{ new[]{0,0,0,0,0,1}, new[]{0,1,0,0,0,2}, new[]{0,2,2,0,0,3}, new[]{0,3,2,1,3,4}, new[]{0,4,2,1,4,5} };

@@ -154,6 +154,10 @@ namespace Aetherweave
         public List<string> pathClaimed = new List<string>();
         public bool pathFinal;
         /// <summary>Repeat campaign clears that paid gems today, and the day they count for.</summary>
+        /// <summary>Banners whose trial battle has been won (the first win pays gems).</summary>
+        /// <summary>The last day Home was opened (for the returning-player recap).</summary>
+        public string lastSeen = "";
+        public List<string> trialsDone = new List<string>();
         public string repeatGemsDate = "";
         public int repeatGemsToday;
         public int selectors4, heartsEver, shopBuys, loginsEver;

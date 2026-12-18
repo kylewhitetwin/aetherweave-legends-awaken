@@ -28,6 +28,8 @@ namespace Aetherweave
         public List<EnemyData> enemies = new List<EnemyData>();
         public List<StageData> stages = new List<StageData>();
         public List<string> chapterNames = new List<string>();
+        [Tooltip("The story so far, shown to returning players: before each chapter, then one more for after the last.")]
+        [TextArea(2, 6)] public List<string> chapterRecaps = new List<string>();
         public List<StoryScene> stories = new List<StoryScene>();
         public List<BattleEffect> effects = new List<BattleEffect>();
         public BattleConfig battle;
@@ -66,6 +68,18 @@ namespace Aetherweave
         [Header("Audio")]
         public AudioClip homeMusic;
         public AudioClip battleMusic;
+        [Tooltip("Campaign battle music by chapter (an empty slot uses Battle Music).")]
+        public List<AudioClip> chapterBattleMusic = new List<AudioClip>();
+        [Tooltip("Music for campaign boss stages and trial battles.")]
+        public AudioClip bossMusic;
+
+        /// <summary>The music for a campaign stage: the boss theme on boss stages, else the chapter's theme.</summary>
+        public AudioClip StageMusic(StageData s)
+        {
+            if (s == null) return null;
+            if (s.isBoss && bossMusic != null) return bossMusic;
+            return s.chapter >= 0 && s.chapter < chapterBattleMusic.Count ? chapterBattleMusic[s.chapter] : null;
+        }
         public AudioClip storyMusic;
         public List<SoundEntry> sounds = new List<SoundEntry>();
 

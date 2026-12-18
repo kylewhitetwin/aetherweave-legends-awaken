@@ -36,6 +36,9 @@ Set the Game view to 16:9 (1920x1080 works best), or a wide phone size such as 2
 - **Weaver's Path:** a 7-day beginner checklist on Home (4 missions a day, one more day each day). Claim 24 of the 28 for a **4-Star Selector**.
 - **Bonus stories:** each of the six bound bosses has a free extra story on his hero page, opened by beating him in the campaign. It costs no hearts.
 - **Battle feel:** hit flashes, shockwaves, slashes, knock backs and hit-stop; a charge-up when a skill is cast; NOW and NEXT in the turn order with an arrow over whoever is acting; and a flare when a skill comes off cooldown.
+- **Trial battles:** try a banner's featured heroes in a free fight before summoning. The first win pays 100 gems.
+- **Companion tips and recap:** your Home companion suggests what to do next (tap the bubble to go there), and after a few days away you get a "Previously in Aetherweave" recap.
+- **Music:** a battle theme for each chapter, a boss theme, and new impact and skill-ready sounds.
 - **Repeat clears:** the first 10 campaign repeats each day pay 25 gems; after that they pay gold and EXP only.
 - **Five chapters, 30 stages:** Skyreach Isles gains two stages, then Duskwood, the Wyrmroot Hollows and the Loom of Night, with elite monsters, six more bound heroes and the Moth Weaver. A stage's first clear gives double hero EXP.
 - **Auto party** on Build Team and in battle prep (the five strongest heroes).

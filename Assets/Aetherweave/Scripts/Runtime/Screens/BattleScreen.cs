@@ -51,17 +51,20 @@ namespace Aetherweave
 
         readonly DungeonData dungeon;
 
-        public BattleScreen(BattleRequest r) { stage = r.stage; ev = r.ev; mission = r.mission; tower = r.tower; floor = r.floor; dungeon = r.dungeon; }
+        public BattleScreen(BattleRequest r) { stage = r.stage; ev = r.ev; mission = r.mission; tower = r.tower; floor = r.floor; dungeon = r.dungeon; trial = r.trial; }
+        readonly BannerData trial;
+        bool IsTrial { get { return trial != null; } }
 
         bool IsEvent { get { return ev != null && mission != null; } }
         bool IsTower { get { return tower != null; } }
         bool IsDungeon { get { return dungeon != null; } }
-        string StageLabel { get { return IsDungeon ? dungeon.displayName + " · Floor " + (floor + 1) + " / " + dungeon.floors.Count : IsTower ? tower.displayName + " · Floor " + (floor + 1) : IsEvent ? ev.displayName + " · " + mission.displayName : stage.id + " · " + stage.displayName; } }
-        public override AudioClip MusicClip { get { return IsDungeon ? dungeon.music : IsTower ? tower.music : IsEvent ? ev.music : null; } }
+        string StageLabel { get { return IsTrial ? "Trial battle · " + trial.name : IsDungeon ? dungeon.displayName + " · Floor " + (floor + 1) + " / " + dungeon.floors.Count : IsTower ? tower.displayName + " · Floor " + (floor + 1) : IsEvent ? ev.displayName + " · " + mission.displayName : stage.id + " · " + stage.displayName; } }
+        public override AudioClip MusicClip { get { return IsTrial ? Game.DB.bossMusic : IsDungeon ? dungeon.music : IsTower ? tower.music : IsEvent ? ev.music : Game.DB.StageMusic(stage); } }
 
         void Leave()
         {
-            if (IsDungeon) GameRoot.I.Navigate(ScreenId.Dungeon);
+            if (IsTrial) GameRoot.I.Navigate(ScreenId.Summon);
+            else if (IsDungeon) GameRoot.I.Navigate(ScreenId.Dungeon);
             else if (IsTower) GameRoot.I.Navigate(ScreenId.Tower, tower);
             else if (IsEvent) { EventScreen.StartTab = 0; GameRoot.I.Navigate(ScreenId.Event, ev); }
             else GameRoot.I.Navigate(ScreenId.Campaign);
@@ -69,6 +72,7 @@ namespace Aetherweave
 
         void Retry()
         {
+            if (IsTrial) { Trials.Start(trial); return; }
             if (IsDungeon) { DungeonSys.Fight(); return; }
             if (IsTower) { TowerSys.Start(tower, floor); return; }
             if (IsEvent) { EventSys.Start(ev, mission); return; }
@@ -82,7 +86,8 @@ namespace Aetherweave
         public override void Build()
         {
             var team = new List<HeroEntry>();
-            if (IsDungeon) team = DungeonSys.Entries();
+            if (IsTrial) team = Trials.Entries(trial);
+            else if (IsDungeon) team = DungeonSys.Entries();
             else foreach (var c in Game.Team()) team.Add(Game.Entry(c));
             eng = new BattleEngine(stage, team, Cfg, System.Environment.TickCount);
             Sprite bgSprite = stage.background != null ? stage.background : Game.DB.Background(stage.chapter == 0 ? "ruins" : "sky");
@@ -752,6 +757,7 @@ namespace Aetherweave
                         if (e.weak) AudioManager.I.Sfx("weak");
                         Hurt(tv);
                         Impact(tv, sv, col, e.crit, e.weak);
+                        AudioManager.I.Sfx("impact", e.crit ? 0.85f : Random.Range(0.95f, 1.1f));
                         if (e.crit || (e.effect != null && e.effect.screenShake > 0.3f)) Shake(e.effect != null ? e.effect.screenShake : 0.4f);
                         Refresh(tv);
                         damageInRow++;
@@ -919,7 +925,7 @@ namespace Aetherweave
             Burst(v, UI.Gold, null);
             Rising(v, UI.GoldLight, false, 8);
             Popup(v, "Skill ready!", UI.Gold, 30);
-            AudioManager.I.Sfx("charge");
+            AudioManager.I.Sfx("ready");
         }
 
         /// <summary>A button that has just become usable bounces and throws off a ring.</summary>
@@ -1148,6 +1154,7 @@ namespace Aetherweave
                 if (alive.Count > 0) Voice.Exclaim(alive[Random.Range(0, alive.Count)].hero, VoiceMood.Happy);
             }
             yield return new WaitForSecondsRealtime(1.4f);
+            if (IsTrial) { EndTrial(won); yield break; }
             if (IsDungeon) { EndDungeon(won); yield break; }
             if (won && IsTower) { EndTower(); yield break; }
             if (!won && IsTower) { TowerDefeat(); yield break; }
@@ -1286,6 +1293,26 @@ namespace Aetherweave
             }
             UI.Size(UI.Button(row, "Again  (" + EventSys.Cost(mission) + ")", Retry, BtnStyle.Dark), 230, 68);
             UI.Size(UI.Button(row, "Event", Leave, BtnStyle.Dark), 170, 68);
+        }
+
+        void EndTrial(bool won)
+        {
+            int gems = Trials.Finish(trial, won);
+            if (won) AudioManager.I.Sfx("coin");
+            var m = GameRoot.I.Modal(960);
+            var title = GameRoot.ModalTitle(m, won ? "Trial won" : "Trial over");
+            title.fontSize = 58;
+            GameRoot.ModalText(m, trial.name, 26, UI.Mute);
+            var names = new List<string>();
+            foreach (var c in Trials.Team(trial)) if (Trials.IsGuest(trial, c)) names.Add(c.ShortName);
+            string body = "You fought with " + string.Join(", ", names.ToArray()) + " at level " + Trials.Level + ".";
+            if (gems > 0) body += "\n\nAether Gems  <b>+" + gems + "</b>  <color=#ffc54a>(first trial win)</color>";
+            else if (won) body += "\n\n<color=#bdb0c9>The first-win gems for this trial were already claimed.</color>";
+            else body += "\n\n<color=#bdb0c9>Trials give no other rewards and cost nothing, so try again any time.</color>";
+            GameRoot.ModalText(m, body, 26);
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Summon", Leave, BtnStyle.Gold), 220, 68);
+            UI.Size(UI.Button(row, "Try again", Retry, BtnStyle.Dark), 220, 68);
         }
 
         void EndTower()

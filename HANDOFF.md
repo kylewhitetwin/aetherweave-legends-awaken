@@ -12,9 +12,9 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthrop
 | Phone pass 1 (fit to screen, tap effect, bigger tabs and touch areas, Back button, mini-game drag) | Built after the owner's first phone screenshots. Not yet re-checked on the phone. |
 | Phone pass 2 (Settings, long-press details, vibration, backup codes, notifications, mail) | Compiles and passes tests. **Not yet run in Unity or on a phone.** |
 | Voices, legacy cleanup, shop keepers | Compiles and passes tests. **Not yet run in Unity.** A listening preview of the voices was approved for a trial. |
-| Checks | `Tools/compile_check.sh` OK, `Tools/sim/test.sh` 78/78 pass, Android-only code compiles against stand-ins, and the simulators show unchanged balance. |
+| Checks | `Tools/compile_check.sh` OK, `Tools/sim/test.sh` 85/85 pass, Android-only code compiles against stand-ins, and the simulators show unchanged balance. |
 
-**First thing next session:** ask the owner to open Unity, accept the **content update to v17** (skill cooldowns, the 1,000-gem economy, the 5-chapter campaign and the tutorial), use Account > Reset progress to play the tutorial from the start, let it import the Mobile Notifications package, build the APK, and send screenshots of Settings, a long-press in battle, the mailbox and the shop. Red errors in the Console come first.
+**First thing next session:** ask the owner to open Unity, accept the **content update to v18** (skill cooldowns, the 1,000-gem economy, the 5-chapter campaign and the tutorial), use Account > Reset progress to play the tutorial from the start, let it import the Mobile Notifications package, build the APK, and send screenshots of Settings, a long-press in battle, the mailbox and the shop. Red errors in the Console come first.
 
 ## The owner's rules and preferences (keep these)
 - **Every playable character is male.** Non-playable people mentioned in stories (mothers, a grandmother, a ship captain) can be any gender. Only playable heroes, and bosses based on them, must use male pronouns. The same goes for voices: they're pitched male (80-200 Hz).
@@ -172,6 +172,13 @@ The owner picked items 3, 4, 8 and 10 from the "what next" list.
   - Turn order: the timeline tags the first two fighters **NOW** and **NEXT**, with a chevron after the acting one, and a gold arrow bobs over the acting fighter on the field.
   - Skill ready: when a hero's cooldown reaches 0, two rings flare, light bursts and "Skill ready!" pops up with a sound; on that hero's next turn the Skill button bounces and throws a ring (`SkillReady`, `PulseButton`).
 
+## Trial battles, companion tips, recap, music (latest round)
+The owner picked items 8, 9 and 10 from the next "what next" list.
+- **Trial battles** (`Core/Trials.cs`): a **Trial battle** button on any banner with a featured 5★ (top left of the banner art). The team is the featured 5★ and rate-up 4★s as guests at **level 30, move level 3, with their signature weapon**, filled up to four from the player's team. They fight stage 3-5's waves (level 28). No stamina, no campaign progress; the first win on each banner pays **100 gems** (`SaveData.trialsDone`). The sim (`Tools/sim/run.sh bannertrial`) has the Dawnfeather trial team winning 100% on Auto at level 30.
+- **Companion tips** (`Core/CompanionTips.cs`): five seconds after the greeting, the Home companion suggests the most useful thing to do (Weaver's Path rewards, mail, the next stage, an unread bonus story, the Depths, full stamina for the event, an untried trial, hearts left, tickets, a hero who can ascend). Tapping the bubble goes there ("Tap to go ›"). Every second tap on the companion gives the next tip instead of a chatter line. A soft `tip` sound plays.
+- **"Previously in Aetherweave"** recap: after **3 or more days away** (`SaveData.lastSeen`), Home first shows the story so far for the chapter of the next stage, plus up to four things waiting, then the login reward. Texts are `recaps` in default_content.json (six: before each chapter, then after the ending), loaded into `GameDatabase.chapterRecaps`. Content version 18.
+- **Music and sound** (`Tools/music/chapters.py`, same instruments as `synth.py`): battle themes for Chapters II–V (`music_battle_ch2..5`: Skyreach airy D major, Duskwood eerie E minor, Wyrmroot heavy C minor, Loom of Night driving B minor) and a **boss theme** (`music_boss`) for campaign boss stages and trial battles. Chapter I keeps the old battle theme. New sounds: `impact` (a thud and crack on every hit), `ready` (a rising chime when a skill comes off cooldown) and `tip`. `GameDatabase.StageMusic` picks the track.
+
 ## Key balance decisions (and why)
 - **Ascension:** +1.5% stats per rank, up to +9, +12 or +15 by rarity. Duplicates give 10, 20 or 40 Totems. (`HeroSave.awakening` and `awakeningBonus` are the ascension rank under an old name.)
 - **Character pity:** soft pity from summon 40, hard pity at 50, and a 5% base rate for 5★. **Weapon banner:** 8% 5★ and 25% 4★, hard pity at 40, and a 4★ every 8 summons.
@@ -203,10 +210,11 @@ The owner picked items 3, 4, 8 and 10 from the "what next" list.
 1. **Phone test of the mobile update:** screenshots, Console errors, then fixes. Check that small text is readable and buttons are easy to tap.
 2. **Set the version to 0.2** and tag the release once the build is confirmed on the phone.
 3. **Economy (parked by the owner):** revisit later; start from `Tools/sim/economy.py` and the stricter option above.
-4. **Tutorial expansions** (ideas the owner was sent): 1-3 stage stars with chests; trial battles on banners; an optional element drill; Home companion tips; a "previously on" recap for returning players.
-5. **More content:** a second event with a new featured hero, more bond episodes, and art for Morrow and the elite monsters if wanted.
-6. **Polish:** check the new battle effects on the phone, more music, and real voice lines if wanted.
-7. **The UI redesign**, only when the owner asks. A directions canvas exists.
+4. **Tutorial expansions** still open: 1-3 stage stars with chests and an optional element drill (trials, tips and the recap are done).
+5. **Listen through the new music on the phone** and say which tracks to keep or redo.
+6. **More content:** a second event with a new featured hero, more bond episodes, and art for Morrow and the elite monsters if wanted.
+7. **Polish:** check the new battle effects on the phone, and real voice lines if wanted.
+8. **The UI redesign**, only when the owner asks. A directions canvas exists.
 
 ## Where things are
 ```

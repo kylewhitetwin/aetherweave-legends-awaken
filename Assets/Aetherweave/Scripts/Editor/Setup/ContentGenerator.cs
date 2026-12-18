@@ -20,7 +20,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 17;
+        public const int ContentVersion = 18;
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -35,7 +35,7 @@ namespace Aetherweave.EditorTools
                 {
                     SessionState.SetBool("aw.updateAsked", true);
                     if (EditorUtility.DisplayDialog("Aetherweave content update",
-                        (db.contentVersion == 16 ? "This version adds a free bonus story for each of the six bound heroes, opened by beating them in the campaign" : db.contentVersion == 15 ? "This version adds icons for battle status effects and bonus stories for the six bound heroes" : db.contentVersion == 14 ? "This version makes Interact hearts 15 a day shared by all heroes, with at most 5 from each hero" : "This version adds the new player tutorial and grows the campaign to five chapters (30 stages, new elite monsters, six bound heroes and the Moth Weaver)" + (db.contentVersion < 13 ? ". It also gives skills their own cooldowns (3 to 5 turns), makes a ten-summon cost 1,000 gems with every gem reward scaled to match, and renames Rowan to Linden" : "") + (db.contentVersion < 12 ? ". It also gives every shop counter its own keeper: Hildergrant (Daily Deals), Ishan (Summoning), Brannoc (Supplies), Marrek (Exchange) and Elden (Totem Hall)" : "") + (db.contentVersion < 11 ? ", gives the Jadeheart Golem and Quetzal their own art, renames Noct's violin to a bone lute and fixes pronouns so every playable character is male" : "") + (db.contentVersion < 6 ? ", and turns archetypes into classes (Guardian, Striker, Afflictor, Controller, Support, Healer, Duelist, Specialist) with new moves, poison, paralysis, slows and counters, class weapons, and rebalanced battles" : "") + (db.contentVersion < 5 ? ", plus the title screen, ascension and the Totem Hall, the Fangforge weapon banner, relics and the Wyrmroot Depths" : "") + (db.contentVersion < 4 ? ", plus two battle towers, move levels, the Ember element and a 5% 5-star rate" : "") + (db.contentVersion < 3 ? ", plus the Dawnfeather Festival event, stamina, the 5-Star Selector and the Account screen" : "") + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ", and makes Interact hearts 15 a day shared by all heroes (5 per hero at most)") + (db.contentVersion < 15 ? ". It also adds icons for battle status effects and bonus stories for the six bound heroes" : "") + ".\n\n" +
+                        (db.contentVersion == 17 ? "This version adds the \"previously in Aetherweave\" recap shown after a few days away" : db.contentVersion == 16 ? "This version adds the story-so-far recap and a free bonus story for each of the six bound heroes, opened by beating them in the campaign" : db.contentVersion == 15 ? "This version adds icons for battle status effects and bonus stories for the six bound heroes" : db.contentVersion == 14 ? "This version makes Interact hearts 15 a day shared by all heroes, with at most 5 from each hero" : "This version adds the new player tutorial and grows the campaign to five chapters (30 stages, new elite monsters, six bound heroes and the Moth Weaver)" + (db.contentVersion < 13 ? ". It also gives skills their own cooldowns (3 to 5 turns), makes a ten-summon cost 1,000 gems with every gem reward scaled to match, and renames Rowan to Linden" : "") + (db.contentVersion < 12 ? ". It also gives every shop counter its own keeper: Hildergrant (Daily Deals), Ishan (Summoning), Brannoc (Supplies), Marrek (Exchange) and Elden (Totem Hall)" : "") + (db.contentVersion < 11 ? ", gives the Jadeheart Golem and Quetzal their own art, renames Noct's violin to a bone lute and fixes pronouns so every playable character is male" : "") + (db.contentVersion < 6 ? ", and turns archetypes into classes (Guardian, Striker, Afflictor, Controller, Support, Healer, Duelist, Specialist) with new moves, poison, paralysis, slows and counters, class weapons, and rebalanced battles" : "") + (db.contentVersion < 5 ? ", plus the title screen, ascension and the Totem Hall, the Fangforge weapon banner, relics and the Wyrmroot Depths" : "") + (db.contentVersion < 4 ? ", plus two battle towers, move levels, the Ember element and a 5% 5-star rate" : "") + (db.contentVersion < 3 ? ", plus the Dawnfeather Festival event, stamina, the 5-Star Selector and the Account screen" : "") + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ", and makes Interact hearts 15 a day shared by all heroes (5 per hero at most)") + (db.contentVersion < 15 ? ". It also adds icons for battle status effects and bonus stories for the six bound heroes" : "") + ".\n\n" +
                         "Update now? Monsters, stages, stage and event cutscenes, the shop, events, towers, weapons and the dungeon are rebuilt. Your heroes, hero stories and banners are kept; the pity and ascension settings are updated.",
                         "Update now", "Later"))
                         Update(true);
@@ -68,7 +68,7 @@ namespace Aetherweave.EditorTools
         [Serializable] public class JShop { public int tonicXp = 400, treatBond = 60; public List<JShopItem> items = new List<JShopItem>(); }
         [Serializable] public class JGreet { public string personality, morning, afternoon, evening, night; }
         [Serializable] public class JBanner { public string id, name, subtitle, image, featured5; public List<string> featured4 = new List<string>(); public bool limited; }
-        [Serializable] public class JContent { public List<JChar> characters; public List<JEnemy> enemies; public List<JStage> stages; public List<string> chapters; public List<JGreet> greetings; public List<JStory> stories; public List<JBanner> banners; public JShop shop; public List<JEvent> events; public List<JCode> redeemCodes; public List<JTower> towers; public List<JWeapon> weapons; public JWeaponBanner weaponBanner; public JDungeon dungeon; public List<JBonus> bonusStories; }
+        [Serializable] public class JContent { public List<JChar> characters; public List<JEnemy> enemies; public List<JStage> stages; public List<string> chapters; public List<JGreet> greetings; public List<JStory> stories; public List<JBanner> banners; public JShop shop; public List<JEvent> events; public List<JCode> redeemCodes; public List<JTower> towers; public List<JWeapon> weapons; public JWeaponBanner weaponBanner; public JDungeon dungeon; public List<JBonus> bonusStories; public List<string> recaps; }
         [Serializable] public class JBonus { public string hero, stage, story; }
         [Serializable] public class JMod { public string kind; public float value; }
         [Serializable] public class JWeapon { public string id, name, type, owner, bestFor, desc, icon, cls; public bool any; public int rarity = 3, atk = 30; public bool pool = true; public List<JMod> mods = new List<JMod>(); }
@@ -259,6 +259,9 @@ namespace Aetherweave.EditorTools
             db.homeMusic = AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Audio/Music/music_home.wav");
             db.battleMusic = AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Audio/Music/music_battle.wav");
             db.storyMusic = AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Audio/Music/music_story.wav");
+            db.bossMusic = AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Audio/Music/music_boss.wav");
+            db.chapterBattleMusic = new List<AudioClip> { db.battleMusic };
+            for (int ci = 2; ci <= 5; ci++) db.chapterBattleMusic.Add(AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "/Audio/Music/music_battle_ch" + ci + ".wav"));
             db.sounds.Clear();
             foreach (var guid in AssetDatabase.FindAssets("t:AudioClip", new[] { Root + "/Audio/SFX" }))
             {
@@ -423,6 +426,7 @@ namespace Aetherweave.EditorTools
                 db.stages.Add(st);
             }
             db.chapterNames = new List<string>(c.chapters);
+            db.chapterRecaps = c.recaps != null ? new List<string>(c.recaps) : new List<string>();
             // bonus stories: free extra stories that open when a hero's campaign boss is beaten
             db.bonusStories = new List<BonusStory>();
             if (c.bonusStories != null)

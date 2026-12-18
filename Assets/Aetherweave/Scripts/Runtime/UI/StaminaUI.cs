@@ -14,6 +14,8 @@ namespace Aetherweave
         public TowerData tower;
         public DungeonData dungeon;
         public int floor;
+        /// <summary>A banner's trial battle: its featured heroes as guests, no stamina, no campaign progress.</summary>
+        public BannerData trial;
     }
 
     /// <summary>Stamina refills: a dropdown under the stamina counter in the top bar, or a window when a mission needs more.</summary>
