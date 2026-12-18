@@ -57,7 +57,8 @@ namespace Aetherweave
             var bar = UI.Node("Corner", root);
             // a column down the left edge, clear of the companion's speech bubble
             bool path = WeaversPath.Available;
-            UI.Place(bar, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(110, (path ? 4 : 3) * 84 + (path ? 3 : 2) * 14));
+            float bw = UI.Phone ? 132 : 110, bh = UI.Phone ? 106 : 84;
+            UI.Place(bar, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(bw, (path ? 4 : 3) * bh + (path ? 3 : 2) * 14));
             UI.VLayout(bar, 14);
             if (path)
             {
@@ -75,36 +76,39 @@ namespace Aetherweave
 
         static Button RoundIcon(Transform parent, string key, string label, Action onClick)
         {
+            bool phone = UI.Phone;
             var b = UI.Button(parent, null, onClick, BtnStyle.Dark);
-            UI.Size(b, 110, 84);
+            UI.Size(b, phone ? 132 : 110, phone ? 106 : 84);
+            float isz = phone ? 64 : 50;
             var sp = Game.DB.MenuIcon(key);
-            if (sp == null && key == "mail") Envelope(b.transform);
+            if (sp == null && key == "mail") Envelope(b.transform, phone ? 1.25f : 1f);
             else
             {
                 if (sp == null) sp = UI.Diamond;
                 var ic = UI.Image(b.transform, Color.white, sp, "Icon");
                 ic.preserveAspect = true;
-                UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -6), new Vector2(50, 50));
+                UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -6), new Vector2(isz, isz));
             }
-            var t = UI.Text(b.transform, label, 17, UI.Ink, TextAnchor.LowerCenter, false, FontStyle.Bold);
+            var t = UI.Text(b.transform, label, phone ? 20 : 17, UI.Ink, TextAnchor.LowerCenter, false, FontStyle.Bold);
             UI.Fill(t.rectTransform, 2, 2, 2, 4);
             return b;
         }
 
         /// <summary>A drawn envelope for the Mail button, until a "mail" menu icon is added to the database.</summary>
-        static void Envelope(Transform parent)
+        static void Envelope(Transform parent, float k)
         {
-            var body = UI.Image(parent, new Color32(246, 236, 216, 255), UI.RoundedSmall, "Envelope");
-            UI.Place(body.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -12), new Vector2(50, 36));
+            // a plain square-cornered paper envelope
+            var body = UI.Image(parent, new Color32(246, 236, 216, 255), UI.White, "Envelope");
+            UI.Place(body.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -12 * k), new Vector2(52 * k, 36 * k));
             var flap = UI.Image(body.transform, UI.GoldDark, UI.Triangle, "Flap");
             flap.rectTransform.anchorMin = flap.rectTransform.anchorMax = new Vector2(0.5f, 1);
             flap.rectTransform.pivot = new Vector2(0.5f, 0.5f);
-            // the triangle sprite points right: turn it to point down (length 24, base 46)
-            flap.rectTransform.sizeDelta = new Vector2(24, 46);
-            flap.rectTransform.anchoredPosition = new Vector2(0, -12);
+            // the triangle sprite points right: turn it to point down (length 24, base 52)
+            flap.rectTransform.sizeDelta = new Vector2(24 * k, 52 * k);
+            flap.rectTransform.anchoredPosition = new Vector2(0, -12 * k);
             flap.rectTransform.localEulerAngles = new Vector3(0, 0, -90);
             var seal = UI.Image(body.transform, UI.Red, UI.Circle, "Seal");
-            UI.Place(seal.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -1), new Vector2(12, 12));
+            UI.Place(seal.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -1), new Vector2(12 * k, 12 * k));
         }
 
         void PickBackground()

@@ -538,10 +538,15 @@ namespace Aetherweave
             return img;
         }
 
+        /// <summary>The shortest a button may be on a phone (in 1920x1080 units).</summary>
+        public const float PhoneButtonMin = 64;
+
         public static LayoutElement Size(Component c, float w = -1, float h = -1, float flexW = -1, float flexH = -1)
         {
             var le = c.gameObject.GetComponent<LayoutElement>();
             if (le == null) le = c.gameObject.AddComponent<LayoutElement>();
+            // phones: no button is shorter than a comfortable thumb press
+            if (Phone && h > 0 && h < PhoneButtonMin && c.GetComponent<Button>() != null) h = PhoneButtonMin;
             if (w >= 0) { le.preferredWidth = w; le.minWidth = w; }
             if (h >= 0) { le.preferredHeight = h; le.minHeight = h; }
             if (flexW >= 0) le.flexibleWidth = flexW;
@@ -669,7 +674,16 @@ namespace Aetherweave
         public static Button IconChip(Transform parent, Sprite icon, Color iconTint, string label, bool on, Action onClick, float width)
         {
             var b = Button(parent, label, onClick, on ? BtnStyle.ChipOn : BtnStyle.Chip, 20);
-            Size(b, width, 50);
+            Size(b, width, Phone ? 64 : 50);
+            if (string.IsNullOrEmpty(label) && icon != null)
+            {
+                // icon only: the picture fills the chip
+                float s = Phone ? 50 : 40;
+                var only = Image(b.transform, iconTint, icon, "Icon");
+                only.preserveAspect = true; only.raycastTarget = false;
+                Place(only.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(s, s));
+                return b;
+            }
             var ts = b.GetComponentsInChildren<Text>(true);
             var t = ts.Length > 0 ? ts[0] : null;
             if (icon != null && t != null)
@@ -677,8 +691,9 @@ namespace Aetherweave
                 var ic = Image(b.transform, iconTint, icon, "Icon");
                 ic.preserveAspect = true;
                 ic.raycastTarget = false;
-                Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(36, 36));
-                t.rectTransform.offsetMin = new Vector2(44, t.rectTransform.offsetMin.y);
+                float s = Phone ? 44 : 36;
+                Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(s, s));
+                t.rectTransform.offsetMin = new Vector2(s + 8, t.rectTransform.offsetMin.y);
                 t.alignment = TextAnchor.MiddleLeft;
             }
             return b;
