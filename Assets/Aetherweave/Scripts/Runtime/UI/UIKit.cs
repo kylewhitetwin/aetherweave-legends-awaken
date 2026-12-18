@@ -116,7 +116,10 @@ namespace Aetherweave
             TitleHeavy = dbTitle ? null : Resources.Load<Font>("Fonts/Cinzel-Black");
             Quote = Resources.Load<Font>("Fonts/Alegreya-MediumItalic"); // quotes and spoken lines (Cinzel has no italic)
             if (Quote == null) Quote = Resources.Load<Font>("Fonts/Alegreya-Italic");
-            if (Rounded != null) return;
+            // the drawn sprites are made at run time; the editor destroys them when Play Mode stops, while static fields
+            // (and loaded art) can survive into the next Play, so check a drawn one, not Rounded (which is now loaded art)
+            if (White != null) return;
+            tiledSprites.Clear();
             Rounded = SteppedRect(64, Step, 0);
             RoundedSmall = SteppedRect(48, StepSmall, 0);
             Pill = SteppedRect(32, StepChip, 0);
@@ -405,6 +408,7 @@ namespace Aetherweave
             var nav = Navigation.defaultNavigation; nav.mode = Navigation.Mode.None; b.navigation = nav;
             if (onClick != null) b.onClick.AddListener(() => { if (AudioManager.I != null) AudioManager.I.Sfx("click"); Haptics.Tick(); onClick(); });
             img.gameObject.AddComponent<PressScale>();
+            img.gameObject.AddComponent<DisabledLabel>();
             if (Phone) TouchPad(img.transform, 6); // 6 keeps clear of neighbours in the tightest layouts (6 apart)
             if (!string.IsNullOrEmpty(label))
             {
@@ -820,5 +824,22 @@ namespace Aetherweave
             if (img.type != want) img.type = want;
         }
     }
-}
 
+    /// <summary>A button that can't be pressed (too few gems, nothing to claim) dims its face; this keeps its label
+    /// readable by turning it a soft parchment grey, and gives the label its colour back when it can be pressed again.</summary>
+    public class DisabledLabel : MonoBehaviour
+    {
+        static readonly Color Off = new Color(0.86f, 0.82f, 0.76f, 0.92f);
+        Button b; Text t; Color on; bool was = true;
+
+        void LateUpdate()
+        {
+            if (b == null) { b = GetComponent<Button>(); if (b == null) return; }
+            if (t == null) { t = GetComponentInChildren<Text>(true); if (t == null) return; on = t.color; }
+            bool i = b.interactable;
+            if (i) { if (!was) t.color = on; else on = t.color; }
+            else if (was) { on = t.color; t.color = Off; }
+            was = i;
+        }
+    }
+}

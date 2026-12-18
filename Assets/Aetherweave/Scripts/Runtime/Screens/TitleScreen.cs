@@ -68,6 +68,7 @@ namespace Aetherweave
                 UI.Place(t.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 40), new Vector2(1500, 180));
                 var thread = Relic.AetherThread(logo, 1240, 38, 9);
                 thread.anchoredPosition = new Vector2(0, 30);
+                thread.SetSiblingIndex(t.transform.GetSiblingIndex());   // behind the lettering, so the name stays readable
                 var line = UI.Image(logo, UI.Gold, UI.White, "Rule");
                 UI.Place(line.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -60), new Vector2(760, 3));
                 var gemL = UI.Image(logo, UI.Gold, UI.Diamond, "Gem"); UI.Place(gemL.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -60), new Vector2(26, 26));

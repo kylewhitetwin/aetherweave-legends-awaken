@@ -323,7 +323,7 @@ namespace Aetherweave
                 if (kv.Key == ScreenId.Account || kv.Key == ScreenId.Home) continue;
                 var txt = kv.Value.GetComponentsInChildren<Text>(true);
                 if (txt.Length == 0) continue;
-                if (kv.Key == ScreenId.Events) txt[0].color = UI.DarkText;
+                if (kv.Key == ScreenId.Events) txt[0].color = UI.Parchment;   // light on the red banner
                 else if (kv.Key == ScreenId.Summon) txt[0].color = Color.white;
                 else txt[0].color = on ? UI.Gold : UI.Ink;
             }
