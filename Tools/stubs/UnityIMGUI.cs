@@ -77,6 +77,7 @@ public static class PlayerSettings{
  public static void SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget t,string id){}
  public static void SetScriptingBackend(UnityEditor.Build.NamedBuildTarget t,ScriptingImplementation s){}
  public static void SetIcons(UnityEditor.Build.NamedBuildTarget t,UnityEngine.Texture2D[] icons,IconKind k){}
+ public static PlatformIconKind[] GetSupportedIconKinds(UnityEditor.Build.NamedBuildTarget t){return null;}
  public static PlatformIcon[] GetPlatformIcons(UnityEditor.Build.NamedBuildTarget t,PlatformIconKind k){return null;}
  public static void SetPlatformIcons(UnityEditor.Build.NamedBuildTarget t,PlatformIconKind k,PlatformIcon[] icons){}
  public static class Android{ public static AndroidArchitecture targetArchitectures; public static AndroidSdkVersions targetSdkVersion,minSdkVersion; public static int bundleVersionCode; public static bool renderOutsideSafeArea; }

@@ -137,41 +137,37 @@ namespace Aetherweave.EditorTools
             AssetDatabase.SaveAssets();
         }
 
-        /// <summary>Sets every Android launcher icon slot. The icon kinds live in the Android module, so they are looked up
-        /// by name: the project still compiles where Android Build Support isn't installed.</summary>
+        /// <summary>Fills every Android launcher icon slot this Unity version supports (Adaptive, Round, and Legacy where it
+        /// still exists). Unity lists the kinds itself, so a kind that has been retired is simply skipped. An icon problem
+        /// is reported in the Console and never stops a build.</summary>
         static void SetAndroidIcons(Texture2D icon, Texture2D bg, Texture2D fg)
         {
-            Type kinds = null;
-            foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+            PlatformIconKind[] kinds;
+            try { kinds = PlayerSettings.GetSupportedIconKinds(NamedBuildTarget.Android); }
+            catch (Exception e) { Debug.LogWarning("Aetherweave: couldn't read the Android icon kinds (" + e.Message + "). Icons left as they are."); return; }
+            if (kinds == null || kinds.Length == 0) { Debug.LogWarning("Aetherweave: no Android icon kinds (is Android Build Support installed?)."); return; }
+            int set = 0;
+            foreach (var kind in kinds)
             {
-                kinds = asm.GetType("UnityEditor.Android.AndroidPlatformIconKind");
-                if (kinds != null) break;
-            }
-            if (kinds == null) { Debug.LogWarning("Aetherweave: Android Build Support not found, so the Android icons were not set."); return; }
-            foreach (var name in new[] { "Legacy", "Round", "Adaptive" })
-            {
-                var kind = Kind(kinds, name);
                 if (kind == null) continue;
-                var slots = PlayerSettings.GetPlatformIcons(NamedBuildTarget.Android, kind);
-                if (slots == null) continue;
-                bool adaptive = name == "Adaptive";
+                string name = kind.ToString();
+                bool adaptive = name.IndexOf("Adaptive", StringComparison.OrdinalIgnoreCase) >= 0;
                 if (adaptive && (bg == null || fg == null)) continue;
-                foreach (var slot in slots)
+                try
                 {
-                    if (adaptive) slot.SetTextures(bg, fg); // layer 0 background, layer 1 foreground
-                    else slot.SetTexture(icon);
+                    var slots = PlayerSettings.GetPlatformIcons(NamedBuildTarget.Android, kind);
+                    if (slots == null || slots.Length == 0) continue;
+                    foreach (var slot in slots)
+                    {
+                        if (adaptive) slot.SetTextures(bg, fg); // layer 0 background, layer 1 foreground
+                        else slot.SetTexture(icon);
+                    }
+                    PlayerSettings.SetPlatformIcons(NamedBuildTarget.Android, kind, slots);
+                    set++;
                 }
-                PlayerSettings.SetPlatformIcons(NamedBuildTarget.Android, kind, slots);
+                catch (Exception e) { Debug.LogWarning("Aetherweave: skipped the Android '" + name + "' icons (" + e.Message + ")."); }
             }
-        }
-
-        static PlatformIconKind Kind(Type t, string name)
-        {
-            var flags = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static;
-            var p = t.GetProperty(name, flags);
-            if (p != null) return p.GetValue(null, null) as PlatformIconKind;
-            var f = t.GetField(name, flags);
-            return f != null ? f.GetValue(null) as PlatformIconKind : null;
+            Debug.Log("Aetherweave: Android launcher icons set (" + set + " kind" + (set == 1 ? "" : "s") + ").");
         }
 
         public static int VersionCode(string version)
