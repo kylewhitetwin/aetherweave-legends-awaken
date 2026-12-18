@@ -7,7 +7,7 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomor
 
 ## Status
 - Checks pass: `Tools/compile_check.sh`, `Tools/sim/test.sh` (85/85), the Android compile, and the balance sims.
-- **Nothing since the first phone build has been run in Unity or on the phone.** No APK with the latest work exists yet; `Builds/Android/Aetherweave-0.1.apk` is old.
+- **18 Dec Unity Play-mode test (by Claude):** no Console errors; title, home, hero grid, hero page (stats corner, padlock, Ascend/Bond tabs), lodge layout and taps, and the Totem Hall all looked right. Claude's injected clicks on the right quarter of the Game view did nothing (settings gear, Exchange tab, lodge gift tiles/arrows) although the EventSystem showed the pointer over them; the owner's clicks worked, so it's probably the remote input. Confirm the Gold gift tile and lodge arrows by hand. The phone build of the latest work is untested.
 - **First thing next session (if the owner is at the PC):** open Unity, accept the **content update to v18**, let it import Mobile Notifications, use Account > Reset progress to play from the start, build with **Aetherweave > Android > Build APK**, and send screenshots plus any red Console errors.
 
 ## The owner's rules and preferences
