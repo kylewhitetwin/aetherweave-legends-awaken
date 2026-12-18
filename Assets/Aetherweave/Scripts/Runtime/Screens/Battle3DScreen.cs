@@ -430,8 +430,8 @@ namespace Aetherweave
 
             // bottom right: the four actions as carved discs
             actionsRow = UI.Node("Actions", root);
-            UI.Place(actionsRow, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-30, 26), new Vector2(620, 170));
-            UI.HLayout(actionsRow, 18, 0, TextAnchor.LowerRight);
+            UI.Place(actionsRow, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-34, 14), new Vector2(700, 250));
+            UI.HLayout(actionsRow, 30, 0, TextAnchor.LowerRight);
             string[] names = { "Attack", "Skill", "Ultimate", "Defend" };
             float[] sizes = { 112, 112, 150, 100 };
             Color[] colors = { new Color32(200, 168, 255, 255), UI.Gold, new Color32(255, 208, 96, 255), new Color32(150, 205, 255, 255) };
@@ -439,14 +439,14 @@ namespace Aetherweave
             {
                 int k = i;
                 var cell = UI.Node(names[i], actionsRow);
-                UI.Size(cell, sizes[i] + 20, 170);
+                UI.Size(cell, sizes[i] * 1.3f + 6, sizes[i] * 1.3f + 46);   // room for the rim and the label below it
                 var disc = UI.Image(cell, Color.white, UI.Circle, "Disc");
-                UI.Place(disc.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(sizes[i], sizes[i]));
+                UI.Place(disc.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -sizes[i] * 0.15f), new Vector2(sizes[i], sizes[i]));
                 var g = disc.gameObject.AddComponent<UIGradient>(); g.top = colors[i]; g.bottom = UI.Obsidian;
                 if (UI.SkillRim != null)
                 {
                     var rim = UI.Image(disc.transform, Color.white, k == 2 && UI.SkillRimReady != null ? UI.SkillRimReady : UI.SkillRim, "Rim");
-                    UI.Fill(rim.rectTransform, -sizes[i] * 0.2f, -sizes[i] * 0.2f, -sizes[i] * 0.2f, -sizes[i] * 0.2f);
+                    UI.Fill(rim.rectTransform, -sizes[i] * 0.15f, -sizes[i] * 0.15f, -sizes[i] * 0.15f, -sizes[i] * 0.15f);
                 }
                 var b = disc.gameObject.AddComponent<Button>();
                 b.targetGraphic = disc;
@@ -455,7 +455,7 @@ namespace Aetherweave
                 disc.gameObject.AddComponent<PressScale>();
                 actionBtns[i] = b;
                 var lbl = UI.Text(cell, names[i], 22, UI.Ink, TextAnchor.LowerCenter, true, FontStyle.Bold);
-                UI.Place(lbl.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(sizes[i] + 40, 40));
+                UI.Place(lbl.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(sizes[i] + 40, 36));
                 UI.Shadow(lbl, 2);
                 actionLabels[i] = lbl;
             }
