@@ -247,6 +247,20 @@ namespace Aetherweave
             tomes = level >= moveTomeFromLevel ? (level - moveTomeFromLevel) / 2 + 1 : 0;
         }
 
+        [Header("Stage stars")]
+        [Tooltip("3rd star: win within this many turns per wave (1st star: win; 2nd: no hero knocked out).")]
+        public int starTurnsPerWave = 5;
+        [Tooltip("Aether Gems the first time a campaign stage earns 3 stars.")]
+        public int threeStarGems = 20;
+
+        [Header("Daily missions")]
+        [Tooltip("Aether Gems for each daily mission.")]
+        public int missionGems = 20;
+        [Tooltip("Battles to win for the daily mission.")]
+        public int missionWins = 3;
+        [Tooltip("Stamina to spend for the daily mission.")]
+        public int missionStamina = 60;
+
         public int XpNeed(int level) { return xpBase + level * xpPerLevel; }
 
         public float SkillPower(SkillData s)

@@ -311,6 +311,22 @@ namespace Aetherweave
             while (h.level < cfg.maxLevel && h.xp >= cfg.XpNeed(h.level)) { h.xp -= cfg.XpNeed(h.level); h.level++; }
         }
 
+        /// <summary>The best star rating (0-3) for a campaign stage.</summary>
+        public static int Stars(string stageId)
+        {
+            foreach (var p in Save.stageStars) if (p.id == stageId) return p.count;
+            return 0;
+        }
+
+        /// <summary>Records a star rating; returns the previous best.</summary>
+        public static int SetStars(string stageId, int stars)
+        {
+            foreach (var p in Save.stageStars)
+                if (p.id == stageId) { int was = p.count; if (stars > was) p.count = stars; return was; }
+            Save.stageStars.Add(new PurchaseCount { id = stageId, count = stars });
+            return 0;
+        }
+
         /// <summary>Adds bond points. Returns true if the bond level rose.</summary>
         public static bool AddBond(string id, int points)
         {

@@ -12,6 +12,7 @@ namespace Aetherweave
         {
             var content = UI.Scroll(root, 20, 36);
             Widgets.Header(content, "Events", "Limited-time stories with their own missions, store and mini-game. Event missions use stamina.");
+            MissionsPanel(content);
             int shown = 0;
             foreach (var e in Game.DB.events)
             {
@@ -38,6 +39,49 @@ namespace Aetherweave
                 shown++;
             }
             if (shown == 0) { var t = UI.Text(content, "No events are running right now. Add one in Aetherweave > Labs > Event Lab.", 28, UI.Mute); UI.Size(t, -1, 60); }
+        }
+
+        /// <summary>Today's three daily missions: icon, task, progress, gem reward, and Claim / Done / Go.</summary>
+        void MissionsPanel(Transform content)
+        {
+            var list = DailyMissions.All;
+            var panel = UI.Panel(content, new Color(0.07f, 0.058f, 0.049f, 0.92f));
+            UI.Size(panel, -1, 96 + list.Count * 92);
+            UI.VLayout(panel, 8, 18);
+            var head = Widgets.Row(panel.transform, 54, 14);
+            var ht = UI.Text(head, "Daily Missions", 36, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(ht, 420, 54);
+            var sp = UI.Node("Spacer", head); UI.Size(sp, -1, -1, 1);
+            var rs = UI.Text(head, "Resets in " + DailyMissions.ResetsIn, 22, UI.Mute, TextAnchor.MiddleRight); UI.Size(rs, 300, 54);
+            foreach (var m in list)
+            {
+                var mm = m;
+                var row = UI.Image(panel.transform, new Color(0.12f, 0.1f, 0.085f, 0.95f), UI.RoundedSmall, "Mission_" + m.id);
+                UI.Size(row, -1, 84);
+                UI.Trim(row, UI.SandstoneDark);
+                var icon = m.id == "login" ? Game.DB.MenuIcon("login") : m.id == "wins" ? UI.StatAtk : UI.StaminaIcon;
+                var ic = UI.Image(row.transform, Color.white, icon != null ? icon : UI.Diamond, "Icon"); ic.preserveAspect = true;
+                UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(18, 0), new Vector2(60, 60));
+                int prog = DailyMissions.Progress(m);
+                var t = UI.Text(row.transform, "<b>" + m.title + "</b>\n<size=22><color=#cbb99e>" + prog + " / " + m.goal + "</color></size>", 28, UI.Ink, TextAnchor.MiddleLeft);
+                UI.Fill(t.rectTransform, 96, 4, 560, 4);
+                // the gem reward
+                var gi = UI.Image(row.transform, Color.white, UI.GemIcon != null ? UI.GemIcon : UI.Diamond, "Gem"); gi.preserveAspect = true;
+                UI.Place(gi.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-400, 0), new Vector2(40, 40));
+                var gt = UI.Text(row.transform, "×" + DailyMissions.Reward, 26, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                UI.Place(gt.rectTransform, new Vector2(1, 0.5f), new Vector2(0, 0.5f), new Vector2(-372, 0), new Vector2(100, 40));
+                Button b;
+                if (DailyMissions.Claimed(m)) { b = UI.Button(row.transform, "Done", null, BtnStyle.Dark, 24); b.interactable = false; if (UI.CtlCheck != null) UI.IconLabel(b, UI.CtlCheck, 30); }
+                else if (DailyMissions.Done(m)) b = UI.Button(row.transform, "Claim", () =>
+                {
+                    if (!DailyMissions.Claim(mm)) return;
+                    AudioManager.I.Sfx("coin");
+                    GameRoot.I.Toast("+" + DailyMissions.Reward + " Aether Gems");
+                    GameRoot.I.RefreshTopBar();
+                    Rebuild();
+                }, BtnStyle.Free, 26);
+                else b = UI.Button(row.transform, "Go", () => GameRoot.I.Navigate(mm.target), BtnStyle.Dark, 26);
+                UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-18, 0), new Vector2(220, 62));
+            }
         }
 
         static void DungeonCard(Transform parent, DungeonData d)
