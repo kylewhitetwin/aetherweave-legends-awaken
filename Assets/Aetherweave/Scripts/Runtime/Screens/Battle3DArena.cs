@@ -973,14 +973,18 @@ namespace Aetherweave
             return t;
         }
 
-        /// <summary>Tileable noise: Perlin sampled on a torus so the edges meet.</summary>
+        /// <summary>Tileable 2D noise: four Perlin samples blended so the texture's edges meet without seams or stripes.</summary>
         static float N(int x, int y, int size, float freq, float seed)
         {
-            float u = x / (float)size * Mathf.PI * 2f, v = y / (float)size * Mathf.PI * 2f;
-            float r = freq / (Mathf.PI * 2f);
-            float a = Mathf.PerlinNoise(seed + Mathf.Cos(u) * r, seed + Mathf.Sin(u) * r);
-            float b = Mathf.PerlinNoise(seed * 1.7f + Mathf.Cos(v) * r, seed * 1.3f + Mathf.Sin(v) * r);
-            return (a + b) * 0.5f;
+            float fx = x / (float)size * freq, fy = y / (float)size * freq;
+            float u = x / (float)size, v = y / (float)size;
+            float a = Mathf.PerlinNoise(seed + fx, seed * 1.37f + fy);
+            float b = Mathf.PerlinNoise(seed + fx - freq, seed * 1.37f + fy);
+            float c = Mathf.PerlinNoise(seed + fx, seed * 1.37f + fy - freq);
+            float d = Mathf.PerlinNoise(seed + fx - freq, seed * 1.37f + fy - freq);
+            float n = Mathf.Lerp(Mathf.Lerp(a, b, u), Mathf.Lerp(c, d, u), v);
+            // blending flattens the middle of the tile a little; stretch it back out
+            return Mathf.Clamp01(0.5f + (n - 0.5f) * 1.5f);
         }
 
         static float Fbm(int x, int y, int size, float freq, float seed)
@@ -1037,8 +1041,9 @@ namespace Aetherweave
         {
             if (bark == null) bark = Make(64, (x, y) =>
             {
-                float n = N(x * 4, y / 2, 64, 6f, 31f);
-                float v = 0.6f + (n - 0.5f) * 0.7f;
+                float n = N(x, y, 64, 8f, 31f);
+                float groove = Mathf.Sin((x / 64f + n * 0.15f) * Mathf.PI * 2f * 6f) * 0.5f + 0.5f;   // six bark ridges around the tile
+                float v = 0.5f + groove * 0.25f + (n - 0.5f) * 0.4f;
                 return new Color(v, v * 0.9f, v * 0.8f, 1f);
             });
             return bark;

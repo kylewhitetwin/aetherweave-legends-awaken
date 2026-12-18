@@ -30,7 +30,7 @@ namespace Aetherweave
         // the 3D world and what it borrowed from the scene (given back on close)
         GameObject world;
         Camera cam;
-        Vector3 camPos; Quaternion camRot; float camFov, camNear, camFar; CameraClearFlags camClear; Color camBg;
+        Vector3 camPos; Quaternion camRot; float camFov, camNear, camFar; CameraClearFlags camClear; Color camBg; bool camOrtho;
         Light sceneLight; float sceneLightIntensity; Color ambient; bool fog; Color fogColor; FogMode fogMode; float fogStart, fogEnd;
         Material matCard, matGlow;
         readonly List<Transform> flames = new List<Transform>();
@@ -416,7 +416,7 @@ namespace Aetherweave
             {
                 cam.transform.position = camPos; cam.transform.rotation = camRot;
                 cam.fieldOfView = camFov; cam.nearClipPlane = camNear; cam.farClipPlane = camFar;
-                cam.clearFlags = camClear; cam.backgroundColor = camBg;
+                cam.clearFlags = camClear; cam.backgroundColor = camBg; cam.orthographic = camOrtho;
             }
             if (sceneLight != null) sceneLight.intensity = sceneLightIntensity;
             if (pixelLights >= 0) QualitySettings.pixelLightCount = pixelLights;
@@ -465,7 +465,8 @@ namespace Aetherweave
             cam = Camera.main;
             if (cam == null) { var cg = new GameObject("Arena Camera"); cg.transform.SetParent(world.transform, false); cam = cg.AddComponent<Camera>(); }
             camPos = cam.transform.position; camRot = cam.transform.rotation; camFov = cam.fieldOfView; camNear = cam.nearClipPlane; camFar = cam.farClipPlane;
-            camClear = cam.clearFlags; camBg = cam.backgroundColor;
+            camClear = cam.clearFlags; camBg = cam.backgroundColor; camOrtho = cam.orthographic;
+            cam.orthographic = false;   // the game's camera is orthographic for the 2D screens; the arena needs perspective
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color32(232, 150, 92, 255);
             cam.fieldOfView = 50f; cam.nearClipPlane = 0.1f; cam.farClipPlane = 300f;
@@ -618,7 +619,8 @@ namespace Aetherweave
             v.ghost.raycastTarget = false;
             v.ghost.gameObject.SetActive(false);
             v.pvText = UI.Text(hud, "", 24, new Color32(255, 214, 190, 255), TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Place(v.pvText.rectTransform, new Vector2(1, 0), new Vector2(0, 0.5f), new Vector2(6, 14), new Vector2(240, 32));
+            v.pvText.alignment = TextAnchor.LowerCenter;
+            UI.Place(v.pvText.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0), new Vector2(0, 2), new Vector2(300, 32));
             var po = v.pvText.gameObject.AddComponent<Outline>(); po.effectColor = new Color(0, 0, 0, 0.9f); po.effectDistance = new Vector2(2, -2);
             v.pvText.gameObject.SetActive(false);
             if (u.isHero)
@@ -661,7 +663,7 @@ namespace Aetherweave
         void BuildHud()
         {
             dimmer = UI.Image(root, new Color(0, 0, 0, 0), UI.White, "Dim");
-            UI.Fill(dimmer.rectTransform);
+            UI.Fill(dimmer.rectTransform, -400, -400, -400, -400);   // past the safe area to the screen edges
             overlay = UI.Fill(UI.Node("Overheads", root));
             overheadGroup = overlay.gameObject.AddComponent<CanvasGroup>();
             overheadGroup.blocksRaycasts = false;
@@ -746,6 +748,10 @@ namespace Aetherweave
                     var rim = UI.Image(disc.transform, Color.white, k == 2 && UI.SkillRimReady != null ? UI.SkillRimReady : UI.SkillRim, "Rim");
                     UI.Fill(rim.rectTransform, -sizes[i] * 0.15f, -sizes[i] * 0.15f, -sizes[i] * 0.15f, -sizes[i] * 0.15f);
                 }
+                // the same marks as the 2D battle: diamond (attack, skill), star (Ultimate), shield (defend)
+                var ic = UI.Image(disc.transform, new Color(1f, 1f, 1f, 0.9f), k == 2 ? UI.Star : k == 3 ? UI.Shield : UI.Diamond, "Icon");
+                ic.raycastTarget = false;
+                UI.Fill(ic.rectTransform, sizes[i] * 0.28f, sizes[i] * 0.28f, sizes[i] * 0.28f, sizes[i] * 0.28f);
                 var b = disc.gameObject.AddComponent<Button>();
                 b.targetGraphic = disc;
                 b.onClick.AddListener(() => Choose(k));
@@ -753,8 +759,12 @@ namespace Aetherweave
                 disc.gameObject.AddComponent<PressScale>();
                 disc.gameObject.AddComponent<ProtoHold>().changed = down => OnHold(k, down);
                 actionBtns[i] = b;
-                var lbl = UI.Text(cell, names[i], 22, UI.Ink, TextAnchor.LowerCenter, true, FontStyle.Bold);
-                UI.Place(lbl.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(sizes[i] + 40, 36));
+                var plate = UI.Image(cell, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.9f), UI.Pill, "LabelPlate");
+                UI.Trim(plate, UI.SandstoneDark);
+                plate.raycastTarget = false;
+                UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(sizes[i] + 44, 38));
+                var lbl = UI.Text(cell, names[i], 22, UI.Ink, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                UI.Place(lbl.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(sizes[i] + 40, 38));
                 UI.Shadow(lbl, 2);
                 actionLabels[i] = lbl;
             }
@@ -780,8 +790,10 @@ namespace Aetherweave
             // cinematic bars for close-ups (slide in from the top and bottom edges)
             var bt = UI.Image(root, Color.black, UI.White, "BarTop");
             barTop = bt.rectTransform; barTop.anchorMin = new Vector2(0, 1); barTop.anchorMax = new Vector2(1, 1); barTop.pivot = new Vector2(0.5f, 1); barTop.sizeDelta = Vector2.zero; barTop.anchoredPosition = Vector2.zero;
+            barTop.offsetMin = new Vector2(-400, barTop.offsetMin.y); barTop.offsetMax = new Vector2(400, barTop.offsetMax.y);
             var bb = UI.Image(root, Color.black, UI.White, "BarBottom");
             barBottom = bb.rectTransform; barBottom.anchorMin = new Vector2(0, 0); barBottom.anchorMax = new Vector2(1, 0); barBottom.pivot = new Vector2(0.5f, 0); barBottom.sizeDelta = Vector2.zero; barBottom.anchoredPosition = Vector2.zero;
+            barBottom.offsetMin = new Vector2(-400, barBottom.offsetMin.y); barBottom.offsetMax = new Vector2(400, barBottom.offsetMax.y);
             // a hint for the controls, fading after a few seconds
             var hint = UI.Text(root, UI.ByDevice("Drag to turn the camera · tap an enemy to target · hold a card or an action to see more", "Drag to turn the camera · click an enemy to target · hold a card or an action to see more"), 22, UI.Parchment, TextAnchor.MiddleCenter);
             UI.Place(hint.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 170), new Vector2(1000, 34));
@@ -1232,7 +1244,9 @@ namespace Aetherweave
                 {
                     Vector2 p;
                     bool vis = ScreenToLocal(v.pivot.position + new Vector3(0, 2.75f * (v.unit.isBoss ? 1.45f : 1f) + 0.5f, 0), out p);
-                    v.hud.anchoredPosition = p + new Vector2(0, 30);
+                    // keep the name and bars clear of the title and turn order at the top
+                    float topLimit = overlay.rect.height * 0.5f - 250f;
+                    v.hud.anchoredPosition = new Vector2(p.x, Mathf.Min(p.y + 30f, topLimit));
                     v.hud.localScale = vis ? Vector3.one : Vector3.zero;
                 }
             }
@@ -1269,7 +1283,7 @@ namespace Aetherweave
             if (barTop != null)
             {
                 float bh = 110f * (focusOn != null ? e : (sweepT >= 0 ? 0f : e));
-                barTop.sizeDelta = new Vector2(0, bh); barBottom.sizeDelta = new Vector2(0, bh);
+                barTop.sizeDelta = new Vector2(800, bh); barBottom.sizeDelta = new Vector2(800, bh);   // 800 wider: past the safe area
                 dimmer.color = new Color(0, 0, 0, 0.32f * (focusOn != null ? e : 0f));
                 overheadGroup.alpha = 1f - 0.85f * (focusOn != null ? e : 0f);
             }
