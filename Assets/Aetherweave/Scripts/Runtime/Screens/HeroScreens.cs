@@ -17,52 +17,69 @@ namespace Aetherweave
         /// <summary>The filter panel. ownedToggle shows the "Owned only" chip (the Heroes list); Build Team lists owned heroes only.</summary>
         public static void Panel(Transform content, Action rebuild, bool ownedToggle, Func<CharacterData, bool> counted)
         {
+            // two compact rows: rarity, sort and owned; then element and class as icon-only chips (hold one for its name)
+            bool phone = UI.Phone;
+            float rowH = phone ? 72 : 60;
             var panel = UI.Panel(content, new Color(0.07f, 0.058f, 0.049f, 0.8f));
-            UI.Size(panel, -1, 262);
-            UI.VLayout(panel, 8, 14);
-            var crest = Relic.Sun(panel.transform, 44);
-            crest.anchorMin = crest.anchorMax = new Vector2(0.5f, 1f); crest.anchoredPosition = new Vector2(0, -4);
-            crest.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            UI.Size(panel, -1, rowH * 2 + 8 + 20);
+            UI.VLayout(panel, 8, 10);
 
-            var r1 = FilterRow(panel.transform, "Rarity");
-            UI.IconChip(r1, null, Color.white, "All", rarityF == 0, () => { rarityF = 0; rebuild(); }, 90);
+            var r1 = FilterRow(panel.transform, "Rarity", rowH);
+            UI.IconChip(r1, null, Color.white, "All", rarityF == 0, () => { rarityF = 0; rebuild(); }, 84);
             for (int r = 5; r >= 3; r--)
             {
                 int rr = r;
-                UI.IconChip(r1, UI.Star, UI.RarityColor(r), r + "-star", rarityF == r, () => { rarityF = rarityF == rr ? 0 : rr; rebuild(); }, 130);
+                UI.IconChip(r1, UI.Star, UI.RarityColor(r), r.ToString(), rarityF == r, () => { rarityF = rarityF == rr ? 0 : rr; rebuild(); }, 92);
             }
-            var sp1 = UI.Node("Spacer", r1); UI.Size(sp1, 40, 10);
-            var sl = UI.Text(r1, "Sort", 20, UI.Mute, TextAnchor.MiddleRight, false, FontStyle.Bold); UI.Size(sl, 60, 50);
+            Gap(r1);
+            var sl = UI.Text(r1, "Sort", 20, UI.GoldLight, TextAnchor.MiddleRight, false, FontStyle.Bold); UI.Size(sl, 56, 50);
             for (int i = 0; i < Sorts.Length; i++)
             {
                 int k = i;
                 UI.IconChip(r1, null, Color.white, Sorts[i], sortMode == i, () => { sortMode = k; rebuild(); }, 110);
             }
-            if (ownedToggle) UI.IconChip(r1, null, Color.white, "Owned only", ownedOnly, () => { ownedOnly = !ownedOnly; rebuild(); }, 190);
+            if (ownedToggle) { Gap(r1); UI.IconChip(r1, null, Color.white, "Owned only", ownedOnly, () => { ownedOnly = !ownedOnly; rebuild(); }, 170); }
 
-            var r2 = FilterRow(panel.transform, "Element");
-            UI.IconChip(r2, null, Color.white, "All", elementF < 0, () => { elementF = -1; rebuild(); }, 90);
+            float sq = phone ? 72 : 60;   // the icon chips are square
+            var r2 = FilterRow(panel.transform, "Element", rowH);
+            UI.IconChip(r2, null, Color.white, "All", elementF < 0, () => { elementF = -1; rebuild(); }, 84);
             foreach (Element e in Enum.GetValues(typeof(Element)))
             {
                 int ei = (int)e;
-                UI.IconChip(r2, Game.DB.ElementIcon(e), Color.white, ElementInfo.Name(e) + "  " + Count(c => c.element == e && counted(c)), elementF == ei, () => { elementF = elementF == ei ? -1 : ei; rebuild(); }, 180);
+                var ee = e;
+                var b = UI.IconChip(r2, Game.DB.ElementIcon(e), Color.white, null, elementF == ei, () => { elementF = elementF == ei ? -1 : ei; rebuild(); }, sq);
+                NameOnHold(b, ElementInfo.Name(ee) + " · " + Count(c => c.element == ee && counted(c)) + " heroes");
             }
-
-            var r3 = FilterRow(panel.transform, "Class");
-            UI.IconChip(r3, null, Color.white, "All", persF < 0, () => { persF = -1; rebuild(); }, 90);
+            Gap(r2);
+            var cl = UI.Text(r2, "Class", 22, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold); UI.Size(cl, 76, 50);
+            UI.IconChip(r2, null, Color.white, "All", persF < 0, () => { persF = -1; rebuild(); }, 84);
             foreach (Personality pe in Enum.GetValues(typeof(Personality)))
             {
                 int pi = (int)pe;
+                var pp = pe;
                 var icons = Game.DB.personalityIcons;
-                UI.IconChip(r3, icons != null && pi < icons.Length ? icons[pi] : null, Color.white, ClassInfo.Name(ClassInfo.Of(pe)) + "  " + Count(c => c.personality == pe && counted(c)), persF == pi, () => { persF = persF == pi ? -1 : pi; rebuild(); }, 178);
+                var icon = icons != null && pi < icons.Length ? icons[pi] : null;
+                string name = ClassInfo.Name(ClassInfo.Of(pe));
+                // a class without a picture keeps its name on the chip
+                var b = UI.IconChip(r2, icon, Color.white, icon != null ? null : name, persF == pi, () => { persF = persF == pi ? -1 : pi; rebuild(); }, icon != null ? sq : 150);
+                NameOnHold(b, name + " · " + Count(c => c.personality == pp && counted(c)) + " heroes");
             }
         }
 
-        static RectTransform FilterRow(Transform parent, string label)
+        static void Gap(Transform row) { var g = UI.Node("Gap", row); UI.Size(g, 24, 10); }
+
+        /// <summary>Holding an icon-only chip shows what it is.</summary>
+        static void NameOnHold(Button b, string text)
         {
-            var row = Widgets.Row(parent, 66, 8);
+            var g = b != null ? b.GetComponent<Image>() : null;
+            if (g != null) UI.Hold(g, () => GameRoot.I.Toast(text));
+        }
+
+        static RectTransform FilterRow(Transform parent, string label, float height)
+        {
+            var row = Widgets.Row(parent, height, 8);
             var l = UI.Text(row, label, 22, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
-            UI.Size(l, 130, 50);
+            UI.Size(l, 100, 50);
             return row;
         }
 
@@ -106,8 +123,6 @@ namespace Aetherweave
             var content = UI.Scroll(root, 14, 36);
             Widgets.HeroTabs(content, 0);
             int owned = Game.Save.heroes.Count;
-            var sub = UI.Text(content, owned + " of " + Game.DB.characters.Count + " recruited. Choose a hero for stats, moves, stories and costumes.", 24, UI.Mute);
-            UI.Size(sub, -1, 36);
             HeroFilter.Panel(content, Rebuild, true, c => true);
 
             var list = new List<CharacterData>();
@@ -115,9 +130,10 @@ namespace Aetherweave
             list.Sort(HeroFilter.Compare);
             HeroDetailScreen.Browse = new List<string>();
             foreach (var c in list) HeroDetailScreen.Browse.Add(c.id);
-            var info = UI.Text(content, list.Count + " heroes" + (HeroFilter.Active || HeroFilter.ownedOnly ? " match these filters" : ""), 22, UI.Mute);
+            var info = UI.Text(content, list.Count + " heroes" + (HeroFilter.Active || HeroFilter.ownedOnly ? " match these filters" : "") + "  ·  " + owned + " of " + Game.DB.characters.Count + " recruited", 22, UI.Mute);
             UI.Size(info, -1, 30);
-            var grid = Widgets.GridOf(content, new Vector2(200, 268), list.Count, 1800);
+            // big cards: 6 across on phones (the painted frames' 3:4 shape)
+            var grid = Widgets.GridOf(content, UI.Phone ? new Vector2(270, 360) : new Vector2(228, 304), list.Count, 1800);
             foreach (var c in list)
             {
                 var ch = c;
@@ -125,9 +141,13 @@ namespace Aetherweave
                 TutorialCoach.Mark("hero_" + c.id, card);
                 if (card != null)
                 {
-                    var pi = UI.PersonalityIcon(card.transform, c.personality, 34);
+                    float ps = UI.Phone ? 44 : 36;
+                    var pi = UI.PersonalityIcon(card.transform, c.personality, ps);
                     pi.raycastTarget = false;
-                    UI.Place(pi.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-8, 46), new Vector2(34, 34));
+                    // inside the painted frame's window (bottom left), or above the drawn nameplate
+                    if (UI.CardFrame(c.rarity) != null)
+                        UI.Place(pi.rectTransform, new Vector2(Widgets.FrameWindow.x, Widgets.FrameWindow.y), new Vector2(0, 0), new Vector2(6, 6), new Vector2(ps, ps));
+                    else UI.Place(pi.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-8, 46), new Vector2(ps, ps));
                 }
             }
         }

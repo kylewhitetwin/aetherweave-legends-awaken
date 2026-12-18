@@ -68,7 +68,7 @@ namespace Aetherweave
         }
 
         /// <summary>The painted card frames' portrait window, as anchors (minX, minY, maxX, maxY) of the card.</summary>
-        static readonly Vector4 FrameWindow = new Vector4(80f / 768f, 1f - 840f / 1024f, 687f / 768f, 1f - 92f / 1024f);
+        public static readonly Vector4 FrameWindow = new Vector4(80f / 768f, 1f - 840f / 1024f, 687f / 768f, 1f - 92f / 1024f);
 
         /// <summary>Element, favourite, level, rank, story gem, NEW ribbon, name, stars and selection on a hero card.
         /// On a painted frame they sit inside its window and on its nameplate.</summary>

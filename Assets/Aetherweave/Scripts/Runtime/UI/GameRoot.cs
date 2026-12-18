@@ -172,7 +172,7 @@ namespace Aetherweave
             fit.content = canvasRoot;
             fit.Apply();
 
-            screenLayer = UI.Fill(UI.Node("Screens", canvasRoot), 0, 96, 0, 0);
+            screenLayer = UI.Fill(UI.Node("Screens", canvasRoot), 0, BarH, 0, 0);
             BuildTopBar();
             overlayLayer = UI.Fill(UI.Node("Overlays", canvasRoot));
             modalLayer = UI.Fill(UI.Node("Modals", canvasRoot));
@@ -187,11 +187,14 @@ namespace Aetherweave
 
         // ---------- top bar ----------
 
+        /// <summary>The top bar's height: taller on phones, for thumb-sized tabs.</summary>
+        public static float BarH { get { return UI.Phone ? 124 : 96; } }
+
         void BuildTopBar()
         {
             topBar = UI.Node("TopBar", canvasRoot);
             topBar.anchorMin = new Vector2(0, 1); topBar.anchorMax = new Vector2(1, 1); topBar.pivot = new Vector2(0.5f, 1);
-            topBar.sizeDelta = new Vector2(0, 96); topBar.anchoredPosition = Vector2.zero;
+            topBar.sizeDelta = new Vector2(0, BarH); topBar.anchoredPosition = Vector2.zero;
             // the temple frieze: carved stone across the top, a gold meander running along its foot
             var bg = UI.Image(topBar, Color.white, UI.TopBar != null ? UI.TopBar : UI.StoneTile != null ? UI.StoneTile : UI.White, "Bar");
             UI.Fill(bg.rectTransform);
@@ -204,30 +207,32 @@ namespace Aetherweave
             line.rectTransform.pivot = new Vector2(0.5f, 1f); line.rectTransform.sizeDelta = new Vector2(0, lh); line.rectTransform.anchoredPosition = new Vector2(0, lh * 0.5f);
 
             var row = UI.Node("Row", topBar);
-            UI.Fill(row, 28, 0, 28, 0);
+            bool phone = UI.Phone;
+            UI.Fill(row, phone ? 20 : 28, phone ? 10 : 0, phone ? 20 : 28, 0);   // phones: clear of the meander at the foot
             UI.HLayout(row, 10, 0, TextAnchor.MiddleLeft);
             // account chip: companion avatar, player name and level
-            bool phone = UI.Phone;
             var chip = UI.Button(row, null, () => NavTap(ScreenId.Account), BtnStyle.Dark);
-            UI.Size(chip, 230, phone ? 80 : 70);
+            UI.Size(chip, phone ? 260 : 230, phone ? 98 : 70).minWidth = phone ? 200 : 230;
+            float rs = phone ? 76 : 56;
             var ring = UI.Image(chip.transform, UI.Gold, UI.Circle, "Ring");
-            UI.Place(ring.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(56, 56));
+            UI.Place(ring.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(rs, rs));
             var avMask = UI.Image(ring.transform, Color.white, UI.Circle, "Mask");
             UI.Fill(avMask.rectTransform, 3, 3, 3, 3);
             avMask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
             avatar = UI.Image(avMask.transform, Color.white, null, "Avatar");
             avatar.preserveAspect = true;
             UI.Fill(avatar.rectTransform, -4, -10, -4, 2);
-            playerText = UI.Text(chip.transform, "", 21, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
-            UI.Fill(playerText.rectTransform, 74, 6, 8, 6);
+            playerText = UI.Text(chip.transform, "", phone ? 24 : 21, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            UI.Fill(playerText.rectTransform, rs + 18, 6, 8, 6);
+            playerText.resizeTextForBestFit = true; playerText.resizeTextMinSize = 14; playerText.resizeTextMaxSize = playerText.fontSize;
             navButtons[ScreenId.Account] = chip;
             chip.gameObject.AddComponent<PressedLook>();
             // Home: a drawn house next to the account chip, styled like the settings gear
             var home = UI.Button(row, null, () => NavTap(ScreenId.Home), BtnStyle.Dark);
-            UI.Size(home, phone ? 72 : 58, phone ? 72 : 58);
+            UI.Size(home, phone ? 98 : 58, phone ? 98 : 58);
             var house = UI.Image(home.transform, UI.Gold, Game.DB != null ? Game.DB.MenuIcon("home") : null, "House");
             house.preserveAspect = true; house.raycastTarget = false;
-            UI.Place(house.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(phone ? 44 : 36, phone ? 44 : 36));
+            UI.Place(house.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(phone ? 66 : 36, phone ? 66 : 36));
             if (house.sprite == null) house.sprite = UI.Diamond;
             home.gameObject.AddComponent<PressedLook>();
             navButtons[ScreenId.Home] = home;
@@ -239,9 +244,12 @@ namespace Aetherweave
                 // phones get taller, thumb-sized tabs; the bar is 96 tall either way
                 // Events hangs as a red woven banner; Summon is the only aether (turquoise) tablet in the bar
                 var style = sid == ScreenId.Events ? BtnStyle.Banner : sid == ScreenId.Summon ? BtnStyle.Teal : BtnStyle.Ghost;
-                var b = UI.Button(row, sid.ToString(), () => NavTap(sid), style, phone ? 25 : 22);
-                UI.Size(b, phone ? 178 : 170, phone ? 76 : 58);
-                UI.IconLabel(b, Game.DB != null ? Game.DB.MenuIcon(icons[n]) : null, phone ? 46 : 40);
+                var b = UI.Button(row, sid.ToString(), () => NavTap(sid), style, phone ? 27 : 22);
+                // phones: big tabs that give way (down to 150 wide) on narrow screens rather than run off the edge
+                UI.Size(b, phone ? 200 : 170, phone ? 98 : 58).minWidth = phone ? 150 : 170;
+                var bt = b.GetComponentInChildren<Text>(true);
+                if (bt != null) { bt.resizeTextForBestFit = true; bt.resizeTextMinSize = 16; bt.resizeTextMaxSize = bt.fontSize; }
+                UI.IconLabel(b, Game.DB != null ? Game.DB.MenuIcon(icons[n]) : null, phone ? 60 : 40);
                 b.gameObject.AddComponent<PressedLook>();
                 navButtons[sid] = b;
                 TutorialCoach.Mark("nav_" + sid, b);
@@ -267,24 +275,27 @@ namespace Aetherweave
             goldText = Counter(row, UI.Gold);
             // settings (sound lives inside): a drawn gear, in the old sound button's spot
             var gear = UI.Button(row, null, ShowSettings, BtnStyle.Dark);
-            UI.Size(gear, phone ? 72 : 58, phone ? 72 : 58);
+            UI.Size(gear, phone ? 98 : 58, phone ? 98 : 58);
             if (UI.SettingsIcon != null)
             {
                 var gi = UI.Image(gear.transform, Color.white, UI.SettingsIcon, "Gear"); gi.preserveAspect = true;
-                UI.Place(gi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(phone ? 50 : 42, phone ? 50 : 42));
+                UI.Place(gi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(phone ? 72 : 42, phone ? 72 : 42));
             }
-            else UI.Gear(gear.transform, phone ? 44 : 36, UI.Gold);
+            else UI.Gear(gear.transform, phone ? 60 : 36, UI.Gold);
         }
 
         Text Counter(Transform row, Color dot)
         {
             var p = UI.Image(row, UI.Panel1, UI.Pill, "Counter");
             UI.Trim(p, UI.Sandstone);
-            UI.Size(p, 158, UI.Phone ? 64 : 54);
+            bool phone = UI.Phone;
+            UI.Size(p, phone ? 176 : 158, phone ? 84 : 54).minWidth = phone ? 146 : 158;
+            float ds = phone ? 38 : 30;
             var d = UI.Image(p.transform, dot, UI.Diamond, "Icon");
-            UI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(30, 30));
-            var t = UI.Text(p.transform, "0", 23, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold);
-            UI.Fill(t.rectTransform, 46, 0, 26, 0);
+            UI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(ds, ds));
+            var t = UI.Text(p.transform, "0", phone ? 28 : 23, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold);
+            UI.Fill(t.rectTransform, ds + 18, 0, 26, 0);
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = t.fontSize;
             return t;
         }
 
@@ -293,7 +304,7 @@ namespace Aetherweave
             if (Game.Save == null || gemsText == null) return;
             gemsText.text = Game.Save.gems.ToString("N0");
             staminaText.text = Account.Stamina + "/" + Account.MaxStamina;
-            playerText.text = Game.Save.playerName + "\n<size=17><color=#e3b341>Lv " + Account.Level + "</color></size>";
+            playerText.text = Game.Save.playerName + "\n<size=" + (UI.Phone ? 21 : 17) + "><color=#e3b341>Lv " + Account.Level + "</color></size>";
             var comp = Account.AvatarHero();
             avatar.sprite = comp != null ? comp.portrait : null;
             avatar.color = comp != null ? Color.white : Color.clear;
@@ -371,7 +382,7 @@ namespace Aetherweave
             // keep the phone awake through battles (Auto can run a long time without a touch)
             Screen.sleepTimeout = id == ScreenId.Battle ? SleepTimeout.NeverSleep : SleepTimeout.SystemSetting;
             topBar.gameObject.SetActive(current.ShowTopBar);
-            UI.Fill(screenLayer, 0, current.ShowTopBar ? 96 : 0, 0, 0);
+            UI.Fill(screenLayer, 0, current.ShowTopBar ? BarH : 0, 0, 0);
             current.root = UI.Fill(UI.Node(id.ToString(), screenLayer));
             current.Build();
             if (current.MusicClip != null) AudioManager.I.PlayMusicClip(current.MusicClip); else AudioManager.I.PlayMusic(current.Music);
