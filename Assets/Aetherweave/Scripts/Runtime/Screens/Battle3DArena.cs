@@ -75,8 +75,8 @@ namespace Aetherweave
             switch (t)
             {
                 case ProtoTime.Noon:
-                    l.zenith = C(64, 128, 214); l.horizon = C(226, 222, 206); l.fog = C(214, 214, 204); l.ambient = C(150, 146, 140);
-                    l.sun = C(255, 244, 222); l.sunInt = 1.15f; l.sunPitch = 62f; l.sunYaw = -30f;
+                    l.zenith = C(64, 128, 214); l.horizon = C(226, 222, 206); l.fog = C(214, 214, 204); l.ambient = C(112, 110, 106);
+                    l.sun = C(255, 244, 222); l.sunInt = 0.85f; l.sunPitch = 62f; l.sunYaw = -30f;
                     l.fill = C(150, 170, 220); l.fillInt = 0.3f; l.glow = C(255, 250, 225); l.glowSize = 34f;
                     l.fogStart = 40f; l.fogEnd = 170f; l.torch = 0.55f;
                     break;
@@ -97,11 +97,11 @@ namespace Aetherweave
             switch (a)
             {
                 case ProtoArena.Desert:
-                    if (t == ProtoTime.Noon) { l.horizon = C(244, 222, 176); l.fog = C(236, 214, 170); l.zenith = C(58, 132, 222); l.sunInt = 1.3f; l.ambient = C(170, 150, 128); }
+                    if (t == ProtoTime.Noon) { l.horizon = C(244, 222, 176); l.fog = C(236, 214, 170); l.zenith = C(58, 132, 222); l.sunInt = 0.9f; l.ambient = C(118, 108, 94); }
                     if (t == ProtoTime.Dusk) { l.horizon = C(250, 140, 74); l.fog = C(226, 132, 86); }
                     break;
                 case ProtoArena.Forest:
-                    if (t == ProtoTime.Noon) { l.horizon = C(206, 226, 228); l.fog = C(178, 204, 190); l.ambient = C(124, 140, 120); l.fogEnd = 120f; }
+                    if (t == ProtoTime.Noon) { l.horizon = C(206, 226, 228); l.fog = C(178, 204, 190); l.ambient = C(100, 112, 96); l.fogEnd = 120f; }
                     if (t == ProtoTime.Dusk) { l.horizon = C(232, 156, 120); l.fog = C(150, 120, 110); l.fogEnd = 110f; }
                     if (t == ProtoTime.Night) { l.fog = C(20, 30, 44); l.fogEnd = 90f; }
                     break;
@@ -112,7 +112,7 @@ namespace Aetherweave
                     if (t == ProtoTime.Night) { l.fogStart = 60f; l.fogEnd = 220f; }
                     break;
                 case ProtoArena.Jungle:
-                    if (t == ProtoTime.Noon) { l.horizon = C(196, 222, 196); l.fog = C(168, 200, 168); l.ambient = C(120, 140, 116); l.fogStart = 26f; l.fogEnd = 110f; }
+                    if (t == ProtoTime.Noon) { l.horizon = C(196, 222, 196); l.fog = C(168, 200, 168); l.ambient = C(96, 112, 92); l.fogStart = 26f; l.fogEnd = 110f; }
                     if (t == ProtoTime.Dusk) { l.horizon = C(236, 150, 140); l.fog = C(170, 120, 120); l.fogStart = 22f; l.fogEnd = 100f; }
                     if (t == ProtoTime.Night) { l.fog = C(18, 34, 40); l.fogStart = 18f; l.fogEnd = 85f; }
                     break;
