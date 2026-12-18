@@ -53,20 +53,24 @@ namespace Aetherweave
             UI.VLayout(stack, 10);
             var title = UI.Text(stack, cfg.shopName, 46, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(title, -1, 60);
-            var wallet = UI.Panel(stack);
+            var tsun = Relic.Sun(title.transform, 50, 4f);
+            tsun.anchorMin = tsun.anchorMax = new Vector2(0, 0.5f);
+            tsun.anchoredPosition = new Vector2(Mathf.Min(400, title.preferredWidth + 34), 0);
+            var wallet = UI.Panel(stack, UI.PanelColor);
             UI.Size(wallet, -1, 180);
+            var wsun = Relic.Sun(wallet.transform, 34);
+            wsun.anchorMin = wsun.anchorMax = new Vector2(0, 1); wsun.anchoredPosition = new Vector2(34, -28);
             var s = Game.Save;
             var wt = UI.Text(wallet.transform,
-                "<b>Wallet</b>\n" + s.gems.ToString("N0") + " gems   ·   " + s.gold.ToString("N0") + " gold\n" +
+                "<b>      Wallet</b>\n" + s.gems.ToString("N0") + " gems   ·   " + s.gold.ToString("N0") + " gold\n" +
                 "<color=#cbb99e>Tickets " + s.tickets + " · Fang Crystals " + s.fangCrystals + " · Moonglints " + s.moonglints + "\nTotems  Gold " + s.totem5 + " · Silver " + s.totem4 + " · Bronze " + s.totem3 + "\nTonics " + s.tonics + " · Treats " + s.treats + " · Drinks " + s.staminaDrinks + " · Scrolls " + s.scrolls + " · Tomes " + s.tomes + (s.selectors > 0 ? " · Selector " + s.selectors : "") + "</color>",
                 21, UI.Ink, TextAnchor.UpperLeft);
             UI.Fill(wt.rectTransform, 18, 12, 14, 10);
             var ev = Game.DB.ActiveEvent;
             if (ev != null)
             {
-                var eb = UI.Button(stack, "Event Store · " + EventSys.Currency(ev).ToString("N0") + " " + ev.currencyName + "s", () => { EventScreen.StartTab = 1; GameRoot.I.Navigate(ScreenId.Event, ev); }, BtnStyle.Dark, 22);
+                var eb = UI.Button(stack, "Event Store · " + EventSys.Currency(ev).ToString("N0") + " " + ev.currencyName + "s", () => { EventScreen.StartTab = 1; GameRoot.I.Navigate(ScreenId.Event, ev); }, BtnStyle.Banner, 22); // the limited event: red banner
                 UI.Size(eb, -1, 62);
-                UI.Outline(eb.GetComponent<Image>(), UI.Gold, 2);
                 if (ev.currencyIcon != null)
                 {
                     var ei = UI.Image(eb.transform, Color.white, ev.currencyIcon, "Icon");
@@ -79,6 +83,12 @@ namespace Aetherweave
             var who = KeeperOf(cfg);
             if (who != null)
             {
+                // the stall: a great sun arch behind the keeper, with red banners hanging at its sides
+                var arch = Relic.Sun(col, 470, 2f);
+                arch.anchorMin = arch.anchorMax = new Vector2(0.5f, 0); arch.anchoredPosition = new Vector2(0, 210);
+                foreach (var im in arch.GetComponentsInChildren<Image>()) im.color = new Color(im.color.r, im.color.g, im.color.b, im.color.a * 0.35f);
+                Relic.Pennant(col, new Vector2(0, 0), new Vector2(16, 420), new Vector2(40, 210));
+                Relic.Pennant(col, new Vector2(1, 0), new Vector2(-16, 420), new Vector2(40, 210));
                 var glow = UI.Image(col, new Color(1f, 0.8f, 0.45f, 0.22f), UI.Soft, "Glow");
                 UI.Place(glow.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(520, 460));
                 var keeper = UI.FadedArt(col, who.portrait, Color.white);
@@ -89,6 +99,7 @@ namespace Aetherweave
             var bub = UI.Image(col, new Color32(255, 248, 234, 255), UI.Rounded, "Bubble");
             UI.Place(bub.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 444), new Vector2(430, 110));
             UI.Shadow(bub, 5);
+            UI.Trim(bub, UI.Sandstone);
             var tail = UI.Image(bub.transform, new Color32(255, 248, 234, 255), UI.Diamond, "Tail");
             UI.Place(tail.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(20, 0), new Vector2(30, 30));
             bubble = UI.Text(bub.transform, "", 21, new Color32(42, 26, 16, 255), TextAnchor.MiddleLeft, true, FontStyle.Italic);
@@ -116,7 +127,7 @@ namespace Aetherweave
         void Say(CharacterData who, string line)
         {
             if (bubble == null) return;
-            bubble.text = (who != null ? who.ShortName + ": " : "") + line;
+            bubble.text = (who != null ? "<color=#b32228><b>" + who.ShortName + ":</b></color> " : "") + line; // speaker names are red
             if (who != null) Voice.Speak(who, line);
         }
 
@@ -149,8 +160,7 @@ namespace Aetherweave
                 UI.IconLabel(b, Game.DB.MenuIcon(SectionIcons[(int)sec]), 44);
                 if (sec == ShopSection.Deals && HasFreeDeal())
                 {
-                    var dot = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");
-                    UI.Place(dot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-14, -12), new Vector2(18, 18));
+                    Relic.GemDot(b.transform); // a free deal is waiting
                 }
             }
             var body = UI.Node("Body", right);
@@ -194,8 +204,9 @@ namespace Aetherweave
 
         void HeroTotemCard(Transform parent, CharacterData c)
         {
-            var card = UI.Image(parent, new Color32(33, 27, 23, 245), UI.Rounded, "Totem_" + c.id);
+            var card = UI.Image(parent, UI.Panel1, UI.Rounded, "Totem_" + c.id);
             AscensionUI.Border(card, c, 2);
+            Widgets.RarityFrame(card, c.rarity, false);
             var pb = Widgets.PortraitBox(card.transform, c.GetPortrait(0), c.GetTint(0));
             UI.Place(pb.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(150, 150));
             if (Game.DB.totemIcon != null)
@@ -245,15 +256,30 @@ namespace Aetherweave
         public static void ItemCard(Transform parent, ShopItem item, int left, string stock, string priceLabel, Sprite coinSprite, Color coinColor, bool canAfford, Action onBuy)
         {
             bool soldOut = left == 0;
-            Color rim = item.price <= 0 ? UI.Green : item.kind == ShopItemKind.Selector ? UI.Gold
-                : item.kind == ShopItemKind.Totem5 ? UI.RarityColor(5) : item.kind == ShopItemKind.Totem4 ? UI.RarityColor(4) : item.kind == ShopItemKind.Totem3 ? UI.RarityColor(3) : UI.Line;
-            var card = UI.Image(parent, new Color32(33, 27, 23, 245), UI.Rounded, "Item_" + item.id);
+            bool free = item.price <= 0;
+            bool gems = item.kind == ShopItemKind.Gems; // gems glow aether-blue, gold stays gold, so a trade reads by colour
+            // the accent is the card's role: free = jade, totems = rarity frame, selector = gold, else carved sandstone
+            Color rim = free ? UI.JadeBright : item.kind == ShopItemKind.Selector ? UI.GoldBright
+                : item.kind == ShopItemKind.Totem5 ? UI.RarityColor(5) : item.kind == ShopItemKind.Totem4 ? UI.RarityColor(4) : item.kind == ShopItemKind.Totem3 ? UI.RarityColor(3) : UI.Sandstone;
+            if (soldOut) rim = UI.Disabled;
+            var card = UI.Image(parent, UI.Panel1, UI.Rounded, "Item_" + item.id);
             UI.Outline(card, rim, 2);
-            var glow = UI.Image(card.transform, UI.Gold * new Color(1, 1, 1, 0.28f), UI.Soft, "Glow");
+            var band = UI.Image(card.transform, new Color(rim.r * 0.55f, rim.g * 0.55f, rim.b * 0.55f, 1f), UI.TrimRounded, "Band");
+            UI.Fill(band.rectTransform, 5, 5, 5, 5);
+            Color glowC = gems ? new Color(0.35f, 0.8f, 1f, 0.4f) : free ? new Color(UI.JadeBright.r, UI.JadeBright.g, UI.JadeBright.b, 0.32f) : UI.Gold * new Color(1, 1, 1, 0.28f);
+            var glow = UI.Image(card.transform, glowC, UI.Soft, "Glow");
             UI.Place(glow.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -95), new Vector2(260, 200));
+            // the item medallion: an obsidian disc in a carved gold ring, rayed like a sun
+            var medal = Relic.Sun(card.transform, 184);
+            medal.anchorMin = medal.anchorMax = new Vector2(0.5f, 1); medal.anchoredPosition = new Vector2(0, -95);
+            foreach (var im in medal.GetComponentsInChildren<Image>()) if (im.name == "Core" || im.name == "Shine") im.color = new Color(0, 0, 0, 0);
+            var disc = UI.Image(medal, UI.Obsidian, UI.Circle, "Face");
+            UI.Place(disc.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(96, 96));
+            var ring = UI.Image(disc.transform, gems ? (Color)new Color32(111, 195, 255, 255) : UI.GoldBright, UI.Ring, "Ring");
+            UI.Fill(ring.rectTransform, -4, -4, -4, -4);
             var icon = UI.Image(card.transform, item.icon != null ? Color.white : UI.Gold, item.icon != null ? item.icon : UI.Diamond, "Icon");
             icon.preserveAspect = true;
-            UI.Place(icon.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -20), new Vector2(150, 150));
+            UI.Place(icon.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -38), new Vector2(114, 114)); // inside the medallion
             if (item.amount > 1 || item.kind == ShopItemKind.Gems || item.kind == ShopItemKind.Gold)
             {
                 var amt = UI.Text(card.transform, Shop.Effect(item), 24, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold);
@@ -266,11 +292,15 @@ namespace Aetherweave
             UI.Place(d.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -250), new Vector2(300, 74));
             if (stock != "")
             {
-                var sk = UI.Text(card.transform, stock, 18, soldOut ? UI.Red : UI.Mute, TextAnchor.MiddleCenter);
-                UI.Place(sk.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 80), new Vector2(300, 24));
+                // stock plaque
+                var plaque = UI.Image(card.transform, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.92f), UI.Pill, "Stock");
+                UI.Trim(plaque, UI.SandstoneDark);
+                UI.Place(plaque.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 80), new Vector2(260, 30));
+                var sk = UI.Text(plaque.transform, stock, 18, soldOut ? UI.Red : UI.Parchment, TextAnchor.MiddleCenter);
+                UI.Fill(sk.rectTransform, 6, 0, 6, 0);
             }
             string label = soldOut ? "Sold out" : priceLabel;
-            var buy = UI.Button(card.transform, label, () => onBuy(), soldOut ? BtnStyle.Dark : BtnStyle.Gold, 24);
+            var buy = UI.Button(card.transform, label, () => onBuy(), soldOut ? BtnStyle.Dark : free ? BtnStyle.Free : BtnStyle.Gold, 24); // gold = pay, jade = free
             UI.Place(buy.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 16), new Vector2(290, 58));
             if (!soldOut && coinSprite != null)
             {
