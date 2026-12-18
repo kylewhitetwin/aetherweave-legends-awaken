@@ -232,12 +232,10 @@ namespace Aetherweave
             UI.Fill(t.rectTransform, 4, 74, 4, 8);
             if (favourite)
             {
+                // the favourite is marked by a heart alone, tucked inside the tile's frame
                 var fav = UI.HeartImage(tile.transform, true); fav.name = "Favourite";
-                UI.Place(fav.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(22, -22), new Vector2(30, 30));
-                // the tag sat on top of the tile's text; a small label in the top-right corner instead
-                var ft = UI.Text(tile.transform, "Favourite", 16, UI.Pink, TextAnchor.UpperRight, false, FontStyle.Bold);
-                UI.Place(ft.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-8, -6), new Vector2(100, 22));
-                ft.raycastTarget = false;
+                fav.raycastTarget = false;
+                UI.Place(fav.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-12, -12), new Vector2(28, 28));
             }
             UI.Click(tile, () => { pick = g; Rebuild(); });
         }
