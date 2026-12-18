@@ -92,7 +92,7 @@ namespace Aetherweave
                 bgGlow.gameObject.SetActive(backdrop == 1);
                 if (bgBtn != null) bgBtn.GetComponentsInChildren<Text>(true)[0].text = "Backdrop: " + BackdropNames[backdrop];
             };
-            bgBtn = UI.Button(bar, "", () => { backdrop = (backdrop + 1) % BackdropNames.Length; applyBackdrop(); }, BtnStyle.Dark, 22);
+            bgBtn = UI.Button(bar, "Backdrop", () => { backdrop = (backdrop + 1) % BackdropNames.Length; applyBackdrop(); }, BtnStyle.Dark, 22);
             UI.Size(bgBtn, 290, 70);
             applyBackdrop();
 
@@ -105,6 +105,28 @@ namespace Aetherweave
             }, BtnStyle.Dark, 22), 140, 70);
             UI.Size(UI.Button(bar, "Reset view", zoom.ResetView, BtnStyle.Dark, 22), 190, 70);
             UI.Size(UI.Button(bar, "Photo", () => PhotoMode(sheet, chrome, cg, c, zoom), BtnStyle.Gold, 24), 150, 70);
+
+            // home companion: moved here from the hero page
+            if (h != null)
+            {
+                if (Game.Companion() == c)
+                {
+                    var tag = UI.Image(chrome, new Color(0, 0, 0, 0.45f), UI.Pill, "Companion");
+                    var tt = UI.Text(tag.transform, "Home companion", 22, UI.GoldLight, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                    UI.Fill(tt.rectTransform, 10, 0, 10, 0);
+                    UI.Place(tag.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-206, -26), new Vector2(260, 72));
+                }
+                else
+                {
+                    var comp = UI.Button(chrome, "Set as home companion", () =>
+                    {
+                        Game.Save.companion = c.id; Game.Commit();
+                        GameRoot.I.Toast(c.displayName + " will greet you at home");
+                        GameRoot.I.CloseModal(); Show(c, unlocked[ci]);
+                    }, BtnStyle.Gold, 22);
+                    UI.Place(comp.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-206, -26), new Vector2(340, 72));
+                }
+            }
 
             var hint = UI.Text(chrome, UI.ByDevice("Pinch to zoom · drag to move · double-tap to zoom · tap to hide controls", "Scroll to zoom · drag to move · double-click to zoom · click to hide controls"), 20, UI.Mute, TextAnchor.MiddleCenter);
             UI.Place(hint.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 124), new Vector2(1200, 26));

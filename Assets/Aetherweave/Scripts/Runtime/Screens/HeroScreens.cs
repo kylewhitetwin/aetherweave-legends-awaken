@@ -340,12 +340,6 @@ namespace Aetherweave
             var q = UI.Text(head, "“" + c.quote + "”", 28, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Italic);
             UI.Size(q, -1, 46);
             q.resizeTextForBestFit = true; q.resizeTextMinSize = 18; q.resizeTextMaxSize = q.fontSize; q.verticalOverflow = VerticalWrapMode.Truncate;
-            if (own)
-            {
-                var cr = Widgets.Row(head, 50, 10);
-                if (Game.Companion() == c) UI.Tag(cr, "Home companion");
-                else UI.Size(UI.Button(cr, "Set as home companion", () => { Game.Save.companion = c.id; Game.Commit(); GameRoot.I.Toast(c.displayName + " will greet you at home"); Rebuild(); }, BtnStyle.Dark, 20), 300, 48);
-            }
             tabsRow = Widgets.Row(right, 56, 8);   // full width, under the corner
             body = UI.Node("Body", right);
             UI.Size(body, -1, -1, -1, 1);
