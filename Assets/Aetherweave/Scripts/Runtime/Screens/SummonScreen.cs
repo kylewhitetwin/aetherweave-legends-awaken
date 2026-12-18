@@ -376,6 +376,9 @@ namespace Aetherweave
     {
         static bool tapped, backPressed;
 
+        /// <summary>How visible the Skip button is over the summon video (kept faint so it doesn't distract).</summary>
+        const float SkipAlpha = 0.4f;
+
         /// <summary>True while a summon is animating; the Back button skips ahead instead of leaving.</summary>
         public static bool Busy { get; private set; }
 
@@ -620,7 +623,7 @@ namespace Aetherweave
                 shown += d;
                 float vt = cine.Time;
                 raw.color = new Color(1, 1, 1, Mathf.Clamp01(shown / 0.4f));
-                if (shown > 0.9f && skipGroup.alpha < 1) { skipGroup.alpha = Mathf.Min(1, skipGroup.alpha + d * 3); skipGroup.interactable = true; }
+                if (shown > 0.9f && skipGroup.alpha < SkipAlpha) { skipGroup.alpha = Mathf.Min(SkipAlpha, skipGroup.alpha + d * 1.5f); skipGroup.interactable = true; }
                 // the screen whites out with the clip's own flash, so the hand-off has no seam
                 float w = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(whiteFrom, whiteTo, vt));
                 white.color = new Color(1, 1, 1, w);
