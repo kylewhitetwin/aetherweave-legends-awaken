@@ -34,7 +34,7 @@ namespace Aetherweave
             UI.HLayout(row, 1);
             for (int i = 0; i < rarity; i++)
             {
-                var s = UI.Image(row, Ascension.StarColor(rarity, asc, i), UI.Star, "Star");
+                var s = UI.StarImage(row, Ascension.StarColor(rarity, asc, i));
                 UI.Size(s, size, size);
                 int tier = asc / rarity + (i < asc % rarity ? 1 : 0);
                 if (tier >= 3) { var rc = s.gameObject.AddComponent<RainbowCycle>(); rc.graphic = s; rc.offset = i / (float)rarity; rc.sat = 0.45f; }

@@ -54,6 +54,15 @@ namespace Aetherweave
         /// <summary>The kit's notification mark: a small red gem, never a numbered badge.</summary>
         public static Image GemDot(Transform parent, float size = 22f)
         {
+            if (UI.NotifDot != null)
+            {
+                // the painted red dot in its gold ring
+                var dot = UI.Image(parent, Color.white, UI.NotifDot, "GemDot");
+                dot.raycastTarget = false;
+                UI.Place(dot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -10), new Vector2(size * 1.25f, size * 1.25f));
+                dot.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().ignoreLayout = true;
+                return dot;
+            }
             var gem = UI.Image(parent, UI.BannerRed, UI.Diamond, "GemDot");
             UI.Place(gem.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -10), new Vector2(size, size));
             var edge = UI.Image(gem.transform, UI.GoldBright, UI.Diamond, "Edge");

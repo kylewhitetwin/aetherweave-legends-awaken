@@ -185,8 +185,16 @@ namespace Aetherweave
                 {
                     var ck = UI.Image(card.transform, new Color(0, 0, 0, 0.55f), UI.Rounded, "Claimed");
                     UI.Fill(ck.rectTransform);
-                    var ct = UI.Text(ck.transform, "✓", 70, UI.Green, TextAnchor.MiddleCenter, false, FontStyle.Bold);
-                    UI.Fill(ct.rectTransform);
+                    if (UI.CtlCheck != null)
+                    {
+                        var ci = UI.Image(ck.transform, Color.white, UI.CtlCheck, "Check"); ci.preserveAspect = true;
+                        UI.Place(ci.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(80, 80));
+                    }
+                    else
+                    {
+                        var ct = UI.Text(ck.transform, "✓", 70, UI.Green, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                        UI.Fill(ct.rectTransform);
+                    }
                 }
             }
             GameRoot.ModalText(m, "Aether Gems: <b>" + Game.Save.gems.ToString("N0") + "</b>     Fang Crystals: <b>" + Game.Save.fangCrystals + "</b>", 26);

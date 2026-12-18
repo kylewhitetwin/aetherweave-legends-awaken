@@ -14,6 +14,11 @@ sizes requested, plus 8 bonus class icons. 36 PNGs total.
   item_ticket, item_ticket_gold, item_totem_bronze/silver/gold, item_tonic,
   item_honey_treat, item_stamina_drink, item_chest, item_gold_sack,
   item_selector (+ 2 contact sheets)
+- `part4-controls/` — 24 control/symbol icons 256x256 transparent:
+  sym_star_filled/empty, sym_heart_filled/empty, sym_notif_dot, sym_buff,
+  sym_debuff, sym_advantage, ctl_close/back/chevron_right/plus/info/lock/
+  check/auto/speed/retreat/skip/hide/advance, ctl_toggle_on/off,
+  ctl_slider_thumb (+ 2 contact sheets)
 - `fonts/` — Cinzel + Alegreya Sans + Alegreya Italic TTFs (OFL, licenses
   included) with FONTS_README.md Unity/TextMeshPro setup notes
 

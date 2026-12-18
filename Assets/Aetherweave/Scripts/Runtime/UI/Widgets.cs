@@ -79,7 +79,7 @@ namespace Aetherweave
             UI.Place(el.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(ix, -iy), new Vector2(36, 36));
             if (owned != null && HeroExtras.IsFavorite(c.id))
             {
-                var fav = UI.Image(root.transform, UI.Pink, UI.Heart, "Favorite");
+                var fav = UI.HeartImage(root.transform, true); fav.name = "Favorite";
                 UI.Place(fav.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(ix + 5, -iy - 42), new Vector2(26, 26));
                 UI.Outline(fav, Color.white, 1.5f);
             }
@@ -214,7 +214,7 @@ namespace Aetherweave
             var panel = UI.Panel(parent, new Color(0.18f, 0.05f, 0.1f, 0.85f));
             UI.Size(panel, -1, height);
             UI.Outline(panel, new Color(1f, 0.55f, 0.75f, 0.5f), 1.5f);
-            var hi = UI.Image(panel.transform, left > 0 ? UI.Pink : new Color(1, 1, 1, 0.3f), UI.Heart, "Heart");
+            var hi = UI.HeartImage(panel.transform, left > 0);
             UI.Place(hi.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(16, 0), new Vector2(height * 0.62f, height * 0.62f));
             var label = UI.Text(panel.transform, "Today's hearts", 22, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UI.Place(label.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(height * 0.62f + 28, 0), new Vector2(190, height));

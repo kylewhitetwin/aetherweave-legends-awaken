@@ -269,8 +269,18 @@ namespace Aetherweave
             stBtn.transition = Selectable.Transition.None;
             stBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); StaminaUI.ShowDropdown(stPill); });
             if (phone) UI.TouchPad(stPill, 6);
-            var plus = UI.Text(staminaText.transform.parent, "+", 26, UI.Green, TextAnchor.MiddleRight, false, FontStyle.Bold);
-            UI.Fill(plus.rectTransform, 0, 0, 10, 2);
+            if (UI.CtlPlus != null)
+            {
+                var pi = UI.Image(staminaText.transform.parent, Color.white, UI.CtlPlus, "Plus"); pi.preserveAspect = true;
+                float ps = phone ? 30 : 24;
+                UI.Place(pi.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-6, 0), new Vector2(ps, ps));
+                staminaText.rectTransform.offsetMax = new Vector2(-(ps + 10), staminaText.rectTransform.offsetMax.y);
+            }
+            else
+            {
+                var plus = UI.Text(staminaText.transform.parent, "+", 26, UI.Green, TextAnchor.MiddleRight, false, FontStyle.Bold);
+                UI.Fill(plus.rectTransform, 0, 0, 10, 2);
+            }
             gemsText = Counter(row, new Color32(111, 195, 255, 255), UI.GemIcon);
             goldText = Counter(row, UI.Gold, UI.GoldIcon);
             // settings (sound lives inside): a drawn gear, in the old sound button's spot
@@ -667,6 +677,8 @@ namespace Aetherweave
             bool on = value;
             Button b = null;
             RectTransform glyph = null;
+            Image disc = null;
+            bool painted = UI.ToggleOn != null && UI.ToggleOff != null;
             b = UI.Button(row, on ? "On" : "Off", () =>
             {
                 on = !on;
@@ -675,12 +687,24 @@ namespace Aetherweave
                 var lbl = b.GetComponentsInChildren<Text>(true);
                 if (lbl.Length > 0) lbl[0].text = on ? "On" : "Off";
                 if (glyph != null) glyph.gameObject.SetActive(on);
+                if (disc != null) disc.sprite = on ? UI.ToggleOn : UI.ToggleOff;
             }, on ? BtnStyle.Gold : BtnStyle.Dark, 24);
             UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(150, 58));
-            // a sun lights the On tablet; Off is dark, so the state reads from brightness alone
-            glyph = Relic.Sun(b.transform, 36, 0f, UI.GoldDeep);
-            glyph.anchorMin = glyph.anchorMax = new Vector2(0, 0.5f); glyph.anchoredPosition = new Vector2(28, 0);
-            glyph.gameObject.SetActive(on);
+            if (painted)
+            {
+                // the painted sun disc: lit gold for On, dark bronze for Off
+                disc = UI.Image(b.transform, Color.white, on ? UI.ToggleOn : UI.ToggleOff, "Disc"); disc.preserveAspect = true; disc.raycastTarget = false;
+                UI.Place(disc.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(30, 0), new Vector2(50, 50));
+                var lt = b.GetComponentsInChildren<Text>(true);
+                if (lt.Length > 0) lt[0].rectTransform.offsetMin = new Vector2(52, lt[0].rectTransform.offsetMin.y);
+            }
+            else
+            {
+                // a sun lights the On tablet; Off is dark, so the state reads from brightness alone
+                glyph = Relic.Sun(b.transform, 36, 0f, UI.GoldDeep);
+                glyph.anchorMin = glyph.anchorMax = new Vector2(0, 0.5f); glyph.anchoredPosition = new Vector2(28, 0);
+                glyph.gameObject.SetActive(on);
+            }
         }
 
         void MakeBackup()
@@ -756,11 +780,15 @@ namespace Aetherweave
             var fg = fill.gameObject.AddComponent<UIGradient>(); fg.top = UI.GoldBright; fg.bottom = UI.GoldDeep;
             UI.Fill(fill.rectTransform);
             var handleArea = UI.Fill(UI.Node("HandleArea", holder), 18, 0, 18, 0);
-            var handle = UI.Image(handleArea, UI.GoldDeep, UI.Circle, "Handle");
-            handle.rectTransform.sizeDelta = new Vector2(46, 46);
+            var handle = UI.Image(handleArea, UI.SliderThumb != null ? Color.white : UI.GoldDeep, UI.SliderThumb != null ? UI.SliderThumb : UI.Circle, "Handle");
+            handle.rectTransform.sizeDelta = UI.SliderThumb != null ? new Vector2(60, 60) : new Vector2(46, 46);
             handle.raycastTarget = true;
-            var thumb = Relic.Sun(handle.transform, 56);
-            thumb.anchoredPosition = Vector2.zero;
+            handle.preserveAspect = true;
+            if (UI.SliderThumb == null)
+            {
+                var thumb = Relic.Sun(handle.transform, 56);
+                thumb.anchoredPosition = Vector2.zero;
+            }
             var s = holder.gameObject.AddComponent<Slider>();
             s.fillRect = fill.rectTransform;
             s.handleRect = handle.rectTransform;

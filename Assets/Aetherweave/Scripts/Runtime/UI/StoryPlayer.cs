@@ -84,9 +84,17 @@ namespace Aetherweave
             // gold advance chevron (a drawn arrow, so it never depends on a font glyph)
             indicator = UI.Text(box, "", 26, UI.Gold, TextAnchor.LowerRight);
             UI.Place(indicator.rectTransform, new Vector2(1, 0), new Vector2(0.5f, 0.5f), new Vector2(-48, 34), new Vector2(40, 40));
-            var chev = UI.Image(indicator.transform, UI.GoldBright, UI.Triangle, "Chevron");
-            UI.Place(chev.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(24, 34));
-            chev.rectTransform.localEulerAngles = new Vector3(0, 0, -90);
+            if (UI.CtlAdvance != null)
+            {
+                var chev = UI.Image(indicator.transform, Color.white, UI.CtlAdvance, "Chevron"); chev.preserveAspect = true;
+                UI.Place(chev.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(40, 40));
+            }
+            else
+            {
+                var chev = UI.Image(indicator.transform, UI.GoldBright, UI.Triangle, "Chevron");
+                UI.Place(chev.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(24, 34));
+                chev.rectTransform.localEulerAngles = new Vector3(0, 0, -90);
+            }
 
             // Log and Hide sit on the dialogue tablet's top edge, as stone tabs
             sideRow = UI.Node("SideRow", box);
