@@ -3,8 +3,8 @@ using System;
 using System.Collections.Generic;
 namespace UnityEngine.Rendering { public enum IndexFormat { UInt16, UInt32 } }
 namespace UnityEngine {
-public class Material:Object{ public Material(Shader s){} public Material(Material m){} public Color color; public Texture mainTexture; public int renderQueue; }
-public class Shader:Object{ public static Shader Find(string n){return null;} }
+public class Material:Object{ public Material(Shader s){} public Material(Material m){} public Color color; public Texture mainTexture; public int renderQueue; public Vector2 mainTextureScale, mainTextureOffset; public void SetFloat(string n,float v){} public void SetColor(string n,Color c){} public void SetTexture(string n,Texture t){} }
+public class Shader:Object{ public static Shader Find(string n){return null;} public bool isSupported; }
 public class Mesh:Object{ public Rendering.IndexFormat indexFormat; public void SetVertices(List<Vector3> v){} public void SetNormals(List<Vector3> v){} public void SetUVs(int c,List<Vector2> v){} public void SetColors(List<Color> v){} public void SetTriangles(List<int> t,int s){} public void RecalculateBounds(){} }
 public class MeshFilter:Component{ public Mesh sharedMesh, mesh; }
 public class Renderer:Component{ public Material material, sharedMaterial; public bool enabled; }
@@ -19,4 +19,8 @@ public class Collider:Component{}
 public class BoxCollider:Collider{ public Vector3 center, size; }
 public static class Physics{ public static bool Raycast(Ray r,out RaycastHit h,float d){h=new RaycastHit();return false;} }
     public static class QualitySettings { public static int pixelLightCount = 4; }
+    public struct Matrix4x4{ public float m00,m01,m02,m03,m10,m11,m12,m13,m20,m21,m22,m23,m30,m31,m32,m33; public static Matrix4x4 identity{get{return new Matrix4x4();}} public static Matrix4x4 operator*(Matrix4x4 a,Matrix4x4 b){return a;} public Vector3 MultiplyPoint(Vector3 p){return p;} public Vector3 MultiplyVector(Vector3 p){return p;} }
+    public static class GL{ public static bool invertCulling; }
+    public static class ColorUtility{ public static string ToHtmlStringRGB(Color c){return "";} }
+    public static class Mathf3DExt{}
 }

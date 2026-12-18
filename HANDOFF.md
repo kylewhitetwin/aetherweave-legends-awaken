@@ -86,4 +86,9 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomor
 - Cards stand in for 3D models: your current team vs the monsters of stage 1-4, run by the same `BattleEngine` (no stamina, no rewards, nothing saved).
 - Controls: drag empty space to orbit, pinch/scroll to zoom, tap an enemy card to target, View resets the camera. HUD: back, title/wave/turn, turn order, Auto, speed, team strip, four action discs, overhead HP/shield/energy, damage popups, banners, results.
 - To replace a card with a 3D model later: in `AddUnit`, put the model under `v.pivot` instead of the `Card` object (keep a collider on it for targeting).
+- Split into three files: `Battle3DScreen.cs` (battle, HUD, effects, camera), `Battle3DArena.cs` (arenas, time of day, background life, reflections, `ProtoSettings`, `ProtoTextures`, extra `Meshes`) and `Battle3DPanels.cs` (card info, previews, turn marker, card idle life, pause/settings and arena picker, `ProtoSounds`).
+- Arenas (`ProtoArena`): Sun Temple, Sunscorch Ruins (desert), Whisperleaf Glade (forest), Skyfang Summit (Aztec mountain), Jade Serpent Temple (Aztec jungle); times (`ProtoTime`) Noon, Dusk, Night. Picked in Menu > Change arena; kept in PlayerPrefs (`aw.proto.*`), not the save file.
+- Reflections: `Resources/Shaders/PlanarReflection.shader` plus a mirrored camera rendering into a RenderTexture (temple floor, forest pond, jungle moat). Reflective surfaces sit on the built-in Water layer (4) so the mirror camera skips them. Graphics Low turns reflections off.
+- Stage: 1-4 or the boss stage 1-6 (Menu > Battle). `BattleEngine.Preview` is read-only (targets and expected damage without crits or spread) and must be kept in step with `HeroAct`/`Hit`.
+- Element hit sounds and the Ultimate-ready hum are generated in code (`ProtoSounds`).
 

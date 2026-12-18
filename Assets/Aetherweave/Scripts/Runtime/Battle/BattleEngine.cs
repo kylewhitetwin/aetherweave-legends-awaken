@@ -80,6 +80,20 @@ namespace Aetherweave
         public Element element;
     }
 
+    /// <summary>The result of BattleEngine.Preview.</summary>
+    public class ActionPreview
+    {
+        public readonly List<BattleUnit> targets = new List<BattleUnit>();
+        /// <summary>Expected damage of one hit on each target (no critical hit, no random spread).</summary>
+        public readonly Dictionary<BattleUnit, int> damage = new Dictionary<BattleUnit, int>();
+        public readonly HashSet<BattleUnit> weak = new HashSet<BattleUnit>(), resisted = new HashSet<BattleUnit>();
+        /// <summary>True when the action helps allies (heal, shield, buff) instead of hitting foes.</summary>
+        public bool allies;
+        public int hits = 1;
+        /// <summary>Frenzy: the hits land on random foes.</summary>
+        public bool randomTargets;
+    }
+
     public class HeroEntry
     {
         public CharacterData character;
@@ -514,6 +528,108 @@ namespace Aetherweave
                     break;
                 }
             }
+        }
+
+        // ---------- preview (read-only) ----------
+
+        /// <summary>What a hero's action would do, for the 3D prototype's previews: who it touches, and the expected
+        /// damage of each hit (no critical hit, no random spread). Changes nothing. Keep in step with HeroAct,
+        /// DoSkill, DoUltimate and Hit.</summary>
+        public ActionPreview Preview(BattleUnit u, ActionKind kind, BattleUnit target)
+        {
+            var pv = new ActionPreview();
+            if (u == null || !u.isHero || u.hero == null) return pv;
+            if (target == null || target.dead) target = DefaultTarget(u);
+            var c = u.hero;
+            switch (kind)
+            {
+                case ActionKind.Attack:
+                    PreviewHit(pv, u, target, u.atkMul, false);
+                    break;
+                case ActionKind.Skill:
+                {
+                    var s = c.skill;
+                    float p = cfg.SkillPower(s) * u.skillMul;
+                    switch (s.type)
+                    {
+                        case SkillType.Blast:
+                            foreach (var f in Foes(u)) PreviewHit(pv, u, f, p, false);
+                            break;
+                        case SkillType.Venom:
+                            PreviewHit(pv, u, target, target != null && target.poisonTurns > 0 ? p * 1.3f : p, false);
+                            break;
+                        case SkillType.Guard:
+                            pv.allies = true; pv.targets.Add(u);
+                            break;
+                        case SkillType.Heal: case SkillType.Rally: case SkillType.Inspire:
+                            pv.allies = true; pv.targets.AddRange(Allies(u));
+                            break;
+                        default:   // Strike, Hex, Pounce, Shock, Hinder, Riposte, Trick
+                            PreviewHit(pv, u, target, p, false);
+                            break;
+                    }
+                    break;
+                }
+                case ActionKind.Ultimate:
+                {
+                    var ul = c.ultimate;
+                    float p = cfg.UltimatePower(ul) * u.ultMul;
+                    switch (ul.type)
+                    {
+                        case UltimateType.Nova: case UltimateType.Eclipse: case UltimateType.Plague:
+                        case UltimateType.Storm: case UltimateType.Stasis:
+                            foreach (var f in Foes(u)) PreviewHit(pv, u, f, p, false);
+                            break;
+                        case UltimateType.Execute:
+                            if (target != null) PreviewHit(pv, u, target, target.HpRatio < 0.5f ? p * cfg.executeLowHpBonus : p, false);
+                            break;
+                        case UltimateType.Frenzy:
+                            foreach (var f in Foes(u)) PreviewHit(pv, u, f, p, false);
+                            pv.hits = cfg.frenzyHits; pv.randomTargets = true;
+                            break;
+                        case UltimateType.Flourish:
+                            PreviewHit(pv, u, target, p, true);
+                            pv.hits = cfg.flourishHits;
+                            break;
+                        case UltimateType.Gambit:
+                        {
+                            float avg = 0; var al = Allies(u);
+                            foreach (var a in al) avg += a.HpRatio;
+                            avg /= Mathf.Max(1, al.Count);
+                            var foes = Foes(u);
+                            if (avg < 0.6f) { pv.allies = true; pv.targets.AddRange(al); }
+                            else if (foes.Count >= 3) foreach (var f in foes) PreviewHit(pv, u, f, 1.5f * p, false);
+                            else PreviewHit(pv, u, target, 3.6f * p, false);
+                            break;
+                        }
+                        default:   // Sanctuary, Bulwark, Anthem
+                            pv.allies = true; pv.targets.AddRange(Allies(u));
+                            break;
+                    }
+                    break;
+                }
+                case ActionKind.Defend:
+                    pv.allies = true; pv.targets.Add(u);
+                    break;
+            }
+            return pv;
+        }
+
+        void PreviewHit(ActionPreview pv, BattleUnit a, BattleUnit t, float mult, bool crit)
+        {
+            if (t == null || t.dead) return;
+            if (a.isHero && a.cls == Role.DPS) mult *= 1 + cfg.strikerDamage;
+            if (a.isHero && a.cls == Role.Controller && t.Slowed) mult *= 1 + cfg.controllerVsSlowed;
+            bool weak = ElementInfo.Beats(a.element, t.element);
+            bool res = !weak && ElementInfo.Resists(a.element, t.element);
+            float em = weak ? cfg.advantageMultiplier : res ? cfg.disadvantageMultiplier : 1f;
+            float d = a.Stat(StatKind.ATK) * mult * cfg.defenseConstant / (cfg.defenseConstant + t.Stat(StatKind.DEF)) * em * (crit ? cfg.critMultiplier + a.critDamage : 1f);
+            d *= 1f - t.damageReduction;
+            if (t.defending) d *= 1f - cfg.defendDamageReduction;
+            pv.targets.Add(t);
+            pv.damage[t] = Mathf.Max(1, Mathf.RoundToInt(d));
+            if (weak) pv.weak.Add(t);
+            if (res) pv.resisted.Add(t);
         }
 
         public List<BattleEvent> EnemyAct(BattleUnit u)
