@@ -14,7 +14,7 @@ namespace Aetherweave
     /// <summary>Builds the Sun Temple Relic UI from code: stepped Aztec tablets, text, buttons, layouts and tweens.</summary>
     public static class UI
     {
-        public static Font Body, Title;
+        public static Font Body, Title, Quote;
 
         /// <summary>Set by Aetherweave > Android > Preview Phone Layout, so the phone layout can be checked in the editor.</summary>
         public static bool ForcePhone;
@@ -85,6 +85,7 @@ namespace Aetherweave
             var kitTitle = Resources.Load<Font>("Fonts/Cinzel");
             Body = Game.DB != null && Game.DB.bodyFont != null ? Game.DB.bodyFont : kitBody != null ? kitBody : builtin;
             Title = Game.DB != null && Game.DB.titleFont != null ? Game.DB.titleFont : kitTitle != null ? kitTitle : Body;
+            Quote = Resources.Load<Font>("Fonts/Alegreya-Italic"); // quotes and spoken lines (Cinzel has no italic)
             if (Rounded != null) return;
             Rounded = SteppedRect(64, Step, 0);
             RoundedSmall = SteppedRect(48, StepSmall, 0);
@@ -297,6 +298,8 @@ namespace Aetherweave
             t.color = c;
             t.alignment = a;
             t.fontStyle = style;
+            // display text asked for in italics is a quote or a spoken line: the kit sets those in Alegreya Italic
+            if (title && style == FontStyle.Italic && Quote != null) { t.font = Quote; t.fontStyle = FontStyle.Normal; }
             t.supportRichText = true;
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
             t.verticalOverflow = VerticalWrapMode.Overflow;
@@ -327,7 +330,8 @@ namespace Aetherweave
             if (Phone) TouchPad(img.transform, 6); // 6 keeps clear of neighbours in the tightest layouts (6 apart)
             if (!string.IsNullOrEmpty(label))
             {
-                var t = Text(img.transform, label, fontSize, textColor, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                bool chip = style == BtnStyle.Chip || style == BtnStyle.ChipOn; // chips use the body face, like the kit
+                var t = Text(img.transform, label, fontSize, textColor, TextAnchor.MiddleCenter, !chip, FontStyle.Bold);
                 Fill(t.rectTransform, 10, 2, 10, 2);
             }
             return b;
