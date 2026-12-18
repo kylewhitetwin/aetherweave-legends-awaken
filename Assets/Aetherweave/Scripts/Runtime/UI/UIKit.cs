@@ -71,6 +71,19 @@ namespace Aetherweave
         /// <summary>Stepped outline rings matching Rounded, RoundedSmall and Pill: the carved gold trim laid over a tablet.</summary>
         public static Sprite TrimRounded, TrimSmall, TrimPill;
         public const string TrimName = "AW_Trim";
+        /// <summary>Texture slots (Resources/UI/Relic, see Tools/art/ART_SLOTS.md): jade corner inlays laid on the trim,
+        /// the gold meander strip, a plain stone tile and the carved temple wall. Null when a file is missing.</summary>
+        public static Sprite InlayLarge, InlaySmall, Meander, StoneTile, WallTile;
+        /// <summary>Sprites drawn Tiled (their stone repeats instead of stretching).</summary>
+        static readonly HashSet<Sprite> tiledSprites = new HashSet<Sprite>();
+
+        static Sprite Slot(string name, Sprite fallback, bool tiled = false)
+        {
+            var s = Resources.Load<Sprite>("UI/Relic/" + name);
+            if (s == null) return fallback;
+            if (tiled) tiledSprites.Add(s);
+            return s;
+        }
 
         public static Color RarityColor(int r)
         {
@@ -93,6 +106,18 @@ namespace Aetherweave
             TrimRounded = SteppedRect(64, Step, 3);
             TrimSmall = SteppedRect(48, StepSmall, 2);
             TrimPill = SteppedRect(32, StepChip, 2);
+            // carved stone and gold textures, where the art files are present (each falls back to the drawn shape)
+            Rounded = Slot("face_large", Rounded, true);
+            RoundedSmall = Slot("face_small", RoundedSmall);
+            Pill = Slot("face_chip", Pill);
+            TrimRounded = Slot("rim_large", TrimRounded);
+            TrimSmall = Slot("rim_small", TrimSmall);
+            TrimPill = Slot("rim_chip", TrimPill);
+            InlayLarge = Slot("inlay_large", null);
+            InlaySmall = Slot("inlay_small", null);
+            Meander = Slot("meander", null, true);
+            StoneTile = Slot("stone_tile", null, true);
+            WallTile = Slot("temple_wall", null, true);
             Circle = Make(128, (x, y) => Edge(0.5f - Len(x - 0.5f, y - 0.5f), 128));
             Soft = Make(128, (x, y) => { float d = Len(x - 0.5f, y - 0.5f) * 2f; return Mathf.Clamp01(1f - d) * Mathf.Clamp01(1f - d); });
             Ring = Make(256, (x, y) => { float d = Len(x - 0.5f, y - 0.5f); return Mathf.Min(Edge(0.5f - d, 256), Edge(d - 0.47f, 256)); });
@@ -229,7 +254,8 @@ namespace Aetherweave
             var img = rt.gameObject.AddComponent<Image>();
             img.sprite = s;
             img.color = c;
-            if (s != null && s.border != Vector4.zero) img.type = UnityEngine.UI.Image.Type.Sliced;
+            if (s != null && tiledSprites.Contains(s)) img.type = UnityEngine.UI.Image.Type.Tiled;
+            else if (s != null && s.border != Vector4.zero) img.type = UnityEngine.UI.Image.Type.Sliced;
             img.raycastTarget = false;
             return img;
         }
@@ -268,6 +294,13 @@ namespace Aetherweave
                 // on a masked picture the trim must sit over the art, or the art covers it
                 if (host.GetComponent<Mask>() != null) trim.transform.SetAsLastSibling();
                 else trim.transform.SetAsFirstSibling();
+                // jade inlays in the stepped corners of tablets and buttons (their own colours, never tinted)
+                var inlay = host.sprite == Rounded ? InlayLarge : host.sprite == RoundedSmall ? InlaySmall : null;
+                if (inlay != null)
+                {
+                    var j = Image(trim.transform, Color.white, inlay, "AW_Inlay");
+                    Fill(j.rectTransform);
+                }
             }
             trim.color = c;
             return trim;
