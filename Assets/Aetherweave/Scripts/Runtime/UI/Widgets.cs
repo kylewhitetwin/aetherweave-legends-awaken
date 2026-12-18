@@ -28,7 +28,7 @@ namespace Aetherweave
 
         public static Button HeroCard(Transform parent, CharacterData c, Action onClick, bool locked = false, bool selected = false, bool isNew = false, bool showLevel = true)
         {
-            var root = UI.Image(parent, new Color32(33, 27, 23, 255), UI.Rounded, "Card_" + c.id);
+            var root = UI.Image(parent, UI.Panel1, UI.Rounded, "Card_" + c.id);
             root.raycastTarget = true;
             AscensionUI.Border(root, c, 3);
             var owned = Game.Owned(c.id);
@@ -39,6 +39,17 @@ namespace Aetherweave
             var fitter = pb.gameObject.AddComponent<AspectRatioFitter>();
             fitter.aspectMode = AspectRatioFitter.AspectMode.WidthControlsHeight;
             fitter.aspectRatio = 1;
+            // obsidian nameplate across the foot of the card
+            var plate = UI.Image(root.transform, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.94f), UI.Pill, "Nameplate");
+            plate.rectTransform.anchorMin = new Vector2(0, 0); plate.rectTransform.anchorMax = new Vector2(1, 0); plate.rectTransform.pivot = new Vector2(0.5f, 0);
+            plate.rectTransform.offsetMin = new Vector2(6, 6); plate.rectTransform.offsetMax = new Vector2(-6, 62);
+            UI.Trim(plate, locked ? UI.Disabled : UI.SandstoneDark);
+            if (c.rarity >= 5 && !locked)
+            {
+                // the 5-star sunburst crest
+                var crest = Relic.Sun(root.transform, 40);
+                crest.anchorMin = crest.anchorMax = new Vector2(0.5f, 1f); crest.anchoredPosition = new Vector2(0, -2);
+            }
             var el = UI.ElementIcon(root.transform, c.element, 36);
             UI.Place(el.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(8, -8), new Vector2(36, 36));
             if (owned != null && HeroExtras.IsFavorite(c.id))
@@ -49,13 +60,15 @@ namespace Aetherweave
             }
             if (owned != null && showLevel)
             {
-                var lv = UI.Image(root.transform, new Color(0, 0, 0, 0.65f), UI.Pill, "Level");
+                var lv = UI.Image(root.transform, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.88f), UI.Pill, "Level");
+                UI.Trim(lv, UI.GoldDeep);
                 UI.Place(lv.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-8, -10), new Vector2(76, 30));
                 var lt = UI.Text(lv.transform, "Lv " + owned.level, 18, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
                 UI.Fill(lt.rectTransform);
                 if (owned.awakening > 0)
                 {
-                    var ab = UI.Image(root.transform, new Color(0, 0, 0, 0.65f), UI.Pill, "Asc");
+                    var ab = UI.Image(root.transform, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.88f), UI.Pill, "Asc");
+                    UI.Trim(ab, UI.GoldDeep);
                     UI.Place(ab.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-8, 8), new Vector2(54, 26));
                     var at = UI.Text(ab.transform, "+" + owned.awakening, 17, Ascension.StarColor(c.rarity, owned.awakening, 0), TextAnchor.MiddleCenter, false, FontStyle.Bold);
                     UI.Fill(at.rectTransform);
@@ -63,13 +76,13 @@ namespace Aetherweave
             }
             if (owned != null && Game.Unread(c) > 0)
             {
-                var dot = UI.Image(root.transform, UI.Red, UI.Circle, "Story");
-                UI.Place(dot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-18, -56), new Vector2(18, 18));
-                UI.Outline(dot, Color.white, 2);
+                var dot = Relic.GemDot(root.transform); // an unread story: red gem
+                dot.rectTransform.anchoredPosition = new Vector2(-18, -56);
             }
             if (isNew)
             {
-                var n = UI.Image(root.transform, UI.Red, UI.RoundedSmall, "New");
+                var n = UI.Image(root.transform, UI.BannerRed, UI.RoundedSmall, "New"); // red banner ribbon
+                UI.Trim(n, UI.GoldBright);
                 UI.Place(n.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(0, -48), new Vector2(70, 28));
                 var nt = UI.Text(n.transform, "NEW", 17, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
                 UI.Fill(nt.rectTransform);
@@ -89,21 +102,40 @@ namespace Aetherweave
             {
                 var sel = UI.Image(root.transform, new Color(1, 1, 1, 0), UI.Rounded, "Selected");
                 UI.Fill(sel.rectTransform, -4, -4, -4, -4);
-                UI.Outline(sel, Color.white, 4);
+                UI.Trim(sel, UI.GoldBright);
                 var check = UI.Image(root.transform, UI.Gold, UI.Circle, "Check");
                 UI.Place(check.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -4), new Vector2(26, 26));
             }
+            RarityFrame(root, c.rarity, locked); // laid over the portrait's edge, like a frame
             return onClick != null ? UI.Click(root, onClick) : null;
         }
 
+        /// <summary>A carved rarity frame: an inner band inside the outer trim. 3-star blue-grey stone, 4-star amethyst,
+        /// 5-star gold; not-recruited heroes are dark carvings.</summary>
+        public static void RarityFrame(Image card, int rarity, bool locked)
+        {
+            var c = locked ? UI.Disabled : UI.RarityColor(rarity);
+            var inner = UI.Image(card.transform, new Color(c.r * 0.55f, c.g * 0.55f, c.b * 0.55f, 1f), UI.TrimRounded, "FrameInner");
+            UI.Fill(inner.rectTransform, 4, 4, 4, 4);
+            inner.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            if (locked)
+            {
+                var t = card.transform.Find(UI.TrimName);
+                if (t != null && t.GetComponent<Image>() != null) t.GetComponent<Image>().color = new Color(0.32f, 0.29f, 0.26f, 1f);
+            }
+        }
+
+        /// <summary>A carved groove with a fill, stepped like the kit's bars. The fill is lit at the top.</summary>
         public static Image Bar(Transform parent, float value, Color color, float height = 10)
         {
-            var bg = UI.Image(parent, new Color(0, 0, 0, 0.6f), UI.Pill, "Bar");
+            var bg = UI.Image(parent, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.92f), UI.Pill, "Bar");
+            UI.Trim(bg, UI.SandstoneDark);
             var fill = UI.Image(bg.transform, color, UI.White, "Fill");
             fill.type = Image.Type.Filled;
             fill.fillMethod = Image.FillMethod.Horizontal;
             fill.fillAmount = Mathf.Clamp01(value);
-            UI.Fill(fill.rectTransform, 2, 2, 2, 2);
+            var shade = fill.gameObject.AddComponent<UIGradient>(); shade.top = Color.white; shade.bottom = new Color(0.7f, 0.7f, 0.7f, 1f);
+            UI.Fill(fill.rectTransform, 4, 3, 4, 3);
             UI.Size(bg, -1, height);
             return fill;
         }

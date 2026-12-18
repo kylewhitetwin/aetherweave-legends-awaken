@@ -20,6 +20,9 @@ namespace Aetherweave
             var panel = UI.Panel(content, new Color(0.07f, 0.058f, 0.049f, 0.8f));
             UI.Size(panel, -1, 262);
             UI.VLayout(panel, 8, 14);
+            var crest = Relic.Sun(panel.transform, 44);
+            crest.anchorMin = crest.anchorMax = new Vector2(0.5f, 1f); crest.anchoredPosition = new Vector2(0, -4);
+            crest.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
 
             var r1 = FilterRow(panel.transform, "Rarity");
             UI.IconChip(r1, null, Color.white, "All", rarityF == 0, () => { rarityF = 0; rebuild(); }, 90);
@@ -178,8 +181,17 @@ namespace Aetherweave
             var frame = UI.Image(root, new Color32(33, 27, 23, 255), UI.Rounded, "Frame");
             UI.Place(frame.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -96), new Vector2(620, 620));
             AscensionUI.Border(frame, c, 4);
+            Widgets.RarityFrame(frame, c.rarity, !own);
             var art = Widgets.PortraitBox(frame.transform, c.GetPortrait(own ? h.costume : 0), c.GetTint(own ? h.costume : 0));
-            UI.Fill(art.rectTransform, 6, 6, 6, 6);
+            UI.Fill(art.rectTransform, 10, 10, 10, 10);
+            // the shrine: sun medallions on the top corners with red tassel banners hanging beneath
+            foreach (var side in new[] { 0f, 1f })
+            {
+                float x = side < 0.5f ? 20f : -20f;
+                Relic.Pennant(frame.transform, new Vector2(side, 1), new Vector2(x, -30), new Vector2(38, 170));
+                var sn = Relic.Sun(frame.transform, 76, side < 0.5f ? 5f : -5f);
+                sn.anchorMin = sn.anchorMax = new Vector2(side, 1); sn.anchoredPosition = new Vector2(x, -18);
+            }
             var st = AscensionUI.Stars(frame.transform, c, 38);
             UI.Place(st, new Vector2(0, 0), new Vector2(0, 0), new Vector2(22, 20), new Vector2(c.rarity * 39, 38));
             // art viewer: tap the art, or the button
@@ -204,9 +216,14 @@ namespace Aetherweave
                 UI.Place(nb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(1, 0.5f), new Vector2(650, -406), new Vector2(64, 120));
             }
 
+            // the info side sits on an obsidian tablet
+            var tablet = UI.Panel(root, UI.PanelColor);
+            tablet.raycastTarget = false;
+            tablet.rectTransform.anchorMin = new Vector2(0, 0); tablet.rectTransform.anchorMax = new Vector2(1, 1);
+            tablet.rectTransform.offsetMin = new Vector2(680, 6); tablet.rectTransform.offsetMax = new Vector2(-30, -14);
             var right = UI.Node("Info", root);
             right.anchorMin = new Vector2(0, 0); right.anchorMax = new Vector2(1, 1);
-            right.offsetMin = new Vector2(700, 20); right.offsetMax = new Vector2(-50, -30);
+            right.offsetMin = new Vector2(708, 20); right.offsetMax = new Vector2(-56, -30);
             UI.VLayout(right, 12);
             var nameRow = Widgets.Row(right, 70, 16);
             UI.ElementIcon(nameRow, c.element, 60);
@@ -277,7 +294,7 @@ namespace Aetherweave
             {
                 var lv = UI.Text(p, "Level " + h.level + " / " + cfg.maxLevel + "    <color=#cbb99e><size=22>" + h.xp + " / " + cfg.XpNeed(h.level) + " EXP</size></color>", 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
                 UI.Size(lv, -1, 44);
-                Widgets.Bar(p, h.xp / (float)cfg.XpNeed(h.level), UI.Green, 10);
+                Widgets.Bar(p, h.xp / (float)cfg.XpNeed(h.level), UI.Gold, 14); // EXP is gold
             }
             StatRow(p, "HP", s.hp, 3200);
             StatRow(p, "ATK", s.atk, 420);
@@ -304,8 +321,8 @@ namespace Aetherweave
                     AudioManager.I.Sfx("buff");
                     GameRoot.I.Toast(c.displayName + " reached level " + h.level);
                     Rebuild();
-                }, BtnStyle.Gold, 24);
-                UI.Size(b, 300, 60);
+                }, BtnStyle.Banner, 24); // the screen's one main action: red banner
+                UI.Size(b, 320, 60);
                 b.interactable = h.level < cfg.maxLevel && Game.Save.gold >= cost;
                 var note = UI.Text(row, h.level < cfg.maxLevel ? "Next level: " + HeroExtras.NextLevelGain(c, h) : "Max level reached.", 22, UI.Ink);
                 UI.Size(note, 700, 60);
