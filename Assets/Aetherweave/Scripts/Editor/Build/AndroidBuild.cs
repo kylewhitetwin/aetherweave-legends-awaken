@@ -46,6 +46,8 @@ namespace Aetherweave.EditorTools
         /// <summary>Android adaptive icon layers (Android 8+): a blurred backdrop, and Tezca's face in a gold ring inside the safe zone.</summary>
         public const string AppIconBgPath = "Assets/Aetherweave/Art/AppIcon/app_icon_bg.png";
         public const string AppIconFgPath = "Assets/Aetherweave/Art/AppIcon/app_icon_fg.png";
+        /// <summary>The monochrome layer Android 13+ tints for themed icons (Unity 6.7 requires it on adaptive icons).</summary>
+        public const string AppIconMonoPath = "Assets/Aetherweave/Art/AppIcon/app_icon_mono.png";
         /// <summary>The game version. Builds never go below it (Unity can keep an older value in memory).</summary>
         public const string Version = "0.3";
 
@@ -130,17 +132,17 @@ namespace Aetherweave.EditorTools
             var icon = AssetDatabase.LoadAssetAtPath<Texture2D>(AppIconPath);
             if (icon != null) PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { icon }, IconKind.Any);
             // Android reads its own icon slots, not the default icon: fill Legacy, Round and Adaptive
-            if (icon != null) SetAndroidIcons(icon, AssetDatabase.LoadAssetAtPath<Texture2D>(AppIconBgPath), AssetDatabase.LoadAssetAtPath<Texture2D>(AppIconFgPath));
+            if (icon != null) SetAndroidIcons(icon, AssetDatabase.LoadAssetAtPath<Texture2D>(AppIconBgPath), AssetDatabase.LoadAssetAtPath<Texture2D>(AppIconFgPath), AssetDatabase.LoadAssetAtPath<Texture2D>(AppIconMonoPath));
 
             EditorUserBuildSettings.buildAppBundle = false;
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
             AssetDatabase.SaveAssets();
         }
 
-        /// <summary>Fills every Android launcher icon slot this Unity version supports (Adaptive, Round, and Legacy where it
-        /// still exists). Unity lists the kinds itself, so a kind that has been retired is simply skipped. An icon problem
-        /// is reported in the Console and never stops a build.</summary>
-        static void SetAndroidIcons(Texture2D icon, Texture2D bg, Texture2D fg)
+        /// <summary>Fills every square Android launcher icon slot this Unity version offers, giving each slot the layers it
+        /// asks for: 1 = the icon, 2 = background + foreground, 3 = background + foreground + monochrome (themed icons).
+        /// Non-square slots (the Android TV banner) are left alone. An icon problem is a Console warning, never a failed build.</summary>
+        static void SetAndroidIcons(Texture2D icon, Texture2D bg, Texture2D fg, Texture2D mono)
         {
             PlatformIconKind[] kinds;
             try { kinds = PlayerSettings.GetSupportedIconKinds(NamedBuildTarget.Android); }
@@ -151,23 +153,27 @@ namespace Aetherweave.EditorTools
             {
                 if (kind == null) continue;
                 string name = kind.ToString();
-                bool adaptive = name.IndexOf("Adaptive", StringComparison.OrdinalIgnoreCase) >= 0;
-                if (adaptive && (bg == null || fg == null)) continue;
                 try
                 {
                     var slots = PlayerSettings.GetPlatformIcons(NamedBuildTarget.Android, kind);
                     if (slots == null || slots.Length == 0) continue;
+                    int filled = 0;
                     foreach (var slot in slots)
                     {
-                        if (adaptive) slot.SetTextures(bg, fg); // layer 0 background, layer 1 foreground
-                        else slot.SetTexture(icon);
+                        if (slot.width != slot.height) continue; // a banner, not a launcher icon
+                        var layers = slot.minLayerCount >= 3 ? new[] { bg, fg, mono } : slot.minLayerCount == 2 ? new[] { bg, fg } : new[] { icon };
+                        if (Array.IndexOf(layers, null) >= 0) { Debug.LogWarning("Aetherweave: an app icon layer is missing for '" + name + "'."); continue; }
+                        slot.SetTextures(layers);
+                        filled++;
                     }
+                    if (filled == 0) continue;
                     PlayerSettings.SetPlatformIcons(NamedBuildTarget.Android, kind, slots);
                     set++;
+                    Debug.Log("Aetherweave: Android '" + name + "' icons set (" + filled + " sizes, " + slots[0].minLayerCount + " layer" + (slots[0].minLayerCount == 1 ? "" : "s") + ").");
                 }
                 catch (Exception e) { Debug.LogWarning("Aetherweave: skipped the Android '" + name + "' icons (" + e.Message + ")."); }
             }
-            Debug.Log("Aetherweave: Android launcher icons set (" + set + " kind" + (set == 1 ? "" : "s") + ").");
+            if (set == 0) Debug.LogWarning("Aetherweave: no Android launcher icons were set; the phone will show Unity's icon.");
         }
 
         public static int VersionCode(string version)

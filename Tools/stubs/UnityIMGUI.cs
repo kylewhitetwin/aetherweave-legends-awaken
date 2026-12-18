@@ -68,7 +68,7 @@ public enum AndroidSdkVersions{AndroidApiLevelAuto=0,AndroidApiLevel26=26}
 public enum BuildTargetGroup{Unknown,Standalone,Android}
 public enum IconKind{Any=-1,Application=0,Settings=1,Notification=2,Spotlight=3,Store=4}
 public class PlatformIconKind{}
-public class PlatformIcon{ public void SetTexture(UnityEngine.Texture2D t,int layer=0){} public void SetTextures(params UnityEngine.Texture2D[] t){} }
+public class PlatformIcon{ public int width, height, minLayerCount, maxLayerCount, layerCount; public void SetTexture(UnityEngine.Texture2D t,int layer=0){} public void SetTextures(params UnityEngine.Texture2D[] t){} }
 public enum BuildTarget{StandaloneWindows64=19,Android=13}
 [System.Flags] public enum BuildOptions{None=0}
 public static class PlayerSettings{
