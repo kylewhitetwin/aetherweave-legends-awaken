@@ -20,7 +20,8 @@ namespace Aetherweave
         public override MusicTrack Music { get { return MusicTrack.Battle; } }
 
         const float ArenaRadius = 13f, WallRadius = 15f, WallHeight = 5f;
-        static string PrototypeStage { get { return ProtoSettings.Stage == 1 ? "1-6" : "1-4"; } }
+        AudioClip mapMusic;
+        public override AudioClip MusicClip { get { return mapMusic; } }
 
         StageData stage;
         BattleEngine eng;
@@ -379,9 +380,13 @@ namespace Aetherweave
 
         public override void Build()
         {
-            stage = null;
-            foreach (var s in Game.DB.stages) if (s != null && s.id == PrototypeStage) stage = s;
+            // the battle map (Resources/Battle3D/battle_maps.json) sets the monsters, music and scenery
+            ProtoMaps.Reload();
+            map = ProtoMaps.Current;
+            bool boss = ProtoSettings.Stage == 1;
+            stage = ProtoMaps.StageFor(map, boss);
             if (stage == null && Game.DB.stages.Count > 0) stage = Game.DB.stages[Mathf.Min(3, Game.DB.stages.Count - 1)];
+            mapMusic = ProtoMaps.Music(boss ? map.bossMusic : map.music, stage);
             var team = new List<HeroEntry>();
             foreach (var c in Game.Team()) team.Add(Game.Entry(c));
             if (stage == null || team.Count == 0)
@@ -478,8 +483,17 @@ namespace Aetherweave
             BuildEnvironment();
             BuildMarkers();
 
-            yaw = DefaultYaw; pitch = DefaultPitch; dist = DefaultDist;
+            ResetCamera();
             UpdateCamera();
+        }
+
+        /// <summary>The map's starting camera (battle_maps.json "camera"), or the default view.</summary>
+        void ResetCamera()
+        {
+            var c = map != null ? map.camera : null;
+            yaw = c != null ? c.yaw : DefaultYaw;
+            pitch = c != null ? c.pitch : DefaultPitch;
+            dist = c != null && c.distance > 0 ? c.distance : DefaultDist;
         }
 
         void AddUnit(BattleUnit u, int index, int count)
@@ -676,7 +690,7 @@ namespace Aetherweave
             var pauseBtn = UI.Button(tr, "Menu", ShowPause, BtnStyle.Dark, 22);
             UI.Size(pauseBtn, 130, 66);
             if (UI.SettingsIcon != null) UI.IconLabel(pauseBtn, UI.SettingsIcon, 32);
-            var cr = UI.Button(tr, "View", () => { yaw = DefaultYaw; pitch = DefaultPitch; dist = DefaultDist; }, BtnStyle.Dark, 22);
+            var cr = UI.Button(tr, "View", ResetCamera, BtnStyle.Dark, 22);
             UI.Size(cr, 120, 66);
             if (UI.CtlHide != null) UI.IconLabel(cr, UI.CtlHide, 30);
             autoBtn = UI.Button(tr, "Auto", () => { auto = !auto; UI.SetStyle(autoBtn, auto ? BtnStyle.Gold : BtnStyle.Dark); }, BtnStyle.Dark, 24);
@@ -802,7 +816,7 @@ namespace Aetherweave
         {
             if (eng == null) return;
             pvDirty = true;
-            titleText.text = "Prototype  ·  " + stage.id + " " + stage.displayName + "  ·  " + ProtoSettings.ArenaName(arena) + "  ·  Wave " + (eng.wave + 1) + "/" + eng.WaveCount + "  ·  Turn " + Mathf.Max(1, eng.round);
+            titleText.text = "Prototype  ·  " + stage.id + " " + stage.displayName + "  ·  " + (map != null ? map.name : ProtoSettings.ArenaName(arena)) + "  ·  Wave " + (eng.wave + 1) + "/" + eng.WaveCount + "  ·  Turn " + Mathf.Max(1, eng.round);
             foreach (var kv in views)
             {
                 var u = kv.Key; var v = kv.Value;
