@@ -27,7 +27,6 @@ namespace Aetherweave
         // the log of lines shown so far, and whether the text box is hidden (tap the screen to bring it back)
         readonly List<string> log = new List<string>();
         bool hidden;
-        Text hiddenHint;
 
         public bool IsOpen { get { return root != null; } }
 
@@ -69,11 +68,6 @@ namespace Aetherweave
             UI.Fill(bodyText.rectTransform, 40, 46, 40, 30);
             indicator = UI.Text(box, "▼", 26, UI.Gold, TextAnchor.LowerRight);
             UI.Fill(indicator.rectTransform, 0, 0, 24, 10);
-
-            hiddenHint = UI.Text(root, "Tap to show the text", 22, new Color(1, 1, 1, 0.55f), TextAnchor.LowerRight, false, FontStyle.Italic);
-            UI.Place(hiddenHint.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-30, 24), new Vector2(500, 40));
-            hiddenHint.raycastTarget = false;
-            hiddenHint.gameObject.SetActive(false);
 
             choiceBox = UI.Node("Choices", root);
             UI.Place(choiceBox, new Vector2(0.5f, 0.58f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(900, 300));
@@ -303,7 +297,6 @@ namespace Aetherweave
             box.gameObject.SetActive(!h && !finished);
             top.gameObject.SetActive(!h);
             choiceBox.gameObject.SetActive(!h);
-            hiddenHint.gameObject.SetActive(h);
             if (!h) AudioManager.I.Sfx("click");
         }
 
