@@ -215,16 +215,16 @@ namespace Aetherweave
             UI.Size(panel, -1, height);
             UI.Outline(panel, new Color(1f, 0.55f, 0.75f, 0.5f), 1.5f);
             var hi = UI.HeartImage(panel.transform, left > 0);
-            UI.Place(hi.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(16, 0), new Vector2(height * 0.62f, height * 0.62f));
+            UI.Place(hi.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(34, 0), new Vector2(height * 0.55f, height * 0.55f));   // clear of the frame's corner gems
             var label = UI.Text(panel.transform, "Today's hearts", 22, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
-            UI.Place(label.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(height * 0.62f + 24, 0), new Vector2(156, height));
+            UI.Place(label.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(height * 0.55f + 44, 0), new Vector2(150, height));
             var barHolder = UI.Node("Bar", panel.transform);
             barHolder.anchorMin = new Vector2(0, 0.5f); barHolder.anchorMax = new Vector2(1, 0.5f); barHolder.pivot = new Vector2(0, 0.5f);
-            barHolder.offsetMin = new Vector2(height * 0.62f + 188, -8); barHolder.offsetMax = new Vector2(-172, 8);   // label, bar and count sit close together
-            var fill = Bar(barHolder, left / (float)total, UI.Pink, 16);
+            barHolder.offsetMin = new Vector2(height * 0.55f + 200, -7); barHolder.offsetMax = new Vector2(-180, 7);   // label, bar and count sit close together
+            var fill = Bar(barHolder, left / (float)total, UI.Pink, 14);
             UI.Fill(fill.transform.parent.GetComponent<RectTransform>());
             var count = UI.Text(panel.transform, left > 0 ? "<b>" + left + "</b> / " + total + " left" : "All " + total + " given today", 22, left > 0 ? UI.Ink : UI.Mute, TextAnchor.MiddleRight, false);
-            UI.Place(count.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(144, height));
+            UI.Place(count.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-36, 0), new Vector2(136, height));
             count.resizeTextForBestFit = true; count.resizeTextMinSize = 14; count.resizeTextMaxSize = 22;   // stays inside the frame
             return panel.rectTransform;
         }
