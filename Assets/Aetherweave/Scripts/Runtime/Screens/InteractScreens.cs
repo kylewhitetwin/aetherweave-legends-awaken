@@ -196,15 +196,14 @@ namespace Aetherweave
         static bool CanGive(Gift g) { return g == Gift.Gold ? Game.Save.gold >= Game.DB.giftCost : Have(g) > 0; }
         int Bond(Gift g) { return Shop.GiftBond(c.id, g == Gift.Treat); }
 
-        /// <summary>The Gifts panel: Honey Treat and a gold gift (count or cost, bond it gives, the favourite marked), then Give Gift.</summary>
+        /// <summary>The Gifts panel: Honey Treat and a gold gift (count or cost, bond it gives), then Give Gift.</summary>
         void GiftsPanel(Transform parent, HeroSave h)
         {
             var gt = UI.Text(parent, "Gifts", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(gt, -1, 36);
             var row = Widgets.Row(parent, 130, 14);
-            bool favTreat = Shop.FavouriteIsTreat(c.id);
-            GiftTile(row, Gift.Treat, favTreat);
-            GiftTile(row, Gift.Gold, !favTreat);
+            GiftTile(row, Gift.Treat);
+            GiftTile(row, Gift.Gold);
             bool maxed = h.bond >= 5, can = CanGive(pick);
             string label = maxed ? "Max bond" : can ? "Give Gift" : pick == Gift.Gold ? "Not enough gold" : "Get Honey Treats in the Shop";
             var give = UI.Button(parent, label, () =>
@@ -216,7 +215,7 @@ namespace Aetherweave
             give.interactable = !maxed && (can || pick != Gift.Gold);
         }
 
-        void GiftTile(Transform row, Gift g, bool favourite)
+        void GiftTile(Transform row, Gift g)
         {
             bool picked = pick == g;
             var tile = UI.Image(row, picked ? new Color32(30, 60, 56, 255) : new Color32(26, 21, 18, 255), UI.RoundedSmall, g.ToString());
@@ -229,13 +228,6 @@ namespace Aetherweave
             string amount = g == Gift.Gold ? Game.DB.giftCost.ToString("N0") + " gold" : "×" + Have(g);
             var t = UI.Text(tile.transform, name + "\n<size=18><color=#cbb99e>" + amount + "  ·  +" + Bond(g) + "</color></size>", 20, UI.Ink, TextAnchor.LowerCenter, false, FontStyle.Bold);
             UI.Fill(t.rectTransform, 4, 74, 4, 8);
-            if (favourite)
-            {
-                // the favourite is marked by a heart alone, tucked inside the tile's frame
-                var fav = UI.HeartImage(tile.transform, true); fav.name = "Favourite";
-                fav.raycastTarget = false;
-                UI.Place(fav.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-12, -12), new Vector2(28, 28));
-            }
             UI.Click(tile, () => { pick = g; Rebuild(); });
         }
 

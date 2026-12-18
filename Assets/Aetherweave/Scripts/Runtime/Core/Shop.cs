@@ -168,19 +168,10 @@ namespace Aetherweave
             return up;
         }
 
-        /// <summary>Each hero's favourite gift: the Honey Treat or the gold gift, fixed per hero. (Wild Tonics are EXP only.)</summary>
-        public static bool FavouriteIsTreat(string heroId)
-        {
-            int sum = 0;
-            if (heroId != null) foreach (char ch in heroId) sum += ch;
-            return sum % 2 == 0;
-        }
-
-        /// <summary>Bond points a gift gives this hero (doubled for their favourite).</summary>
+        /// <summary>Bond points a gift gives: a Honey Treat or the gold gift. Every hero takes them the same.</summary>
         public static int GiftBond(string heroId, bool treat)
         {
-            int b = treat ? Cfg.treatBond : Game.DB.giftBond;   // not a treat: the gold gift
-            return FavouriteIsTreat(heroId) == treat ? b * Mathf.Max(1, Cfg.favouriteGiftMultiplier) : b;
+            return treat ? Cfg.treatBond : Game.DB.giftBond;   // not a treat: the gold gift
         }
 
         /// <summary>The 5-star heroes a selector can choose from: the standard banner's pool.</summary>

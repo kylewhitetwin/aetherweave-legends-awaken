@@ -114,7 +114,7 @@ namespace Aetherweave.EditorTools
                 case ShopItemKind.Gold: return "Gives gold (Amount).";
                 case ShopItemKind.SummonTicket: return "Gives Summon Tickets. One ticket pays for one summon on any banner.";
                 case ShopItemKind.XpTonic: return "Gives Wild Tonics. Each gives " + db.shop.tonicXp + " EXP, used on a hero's Stats tab.";
-                case ShopItemKind.BondTreat: return "Gives Honey Treats. Each gives " + db.shop.treatBond + " bond, used in Interact or on Bond & Stories.";
+                case ShopItemKind.BondTreat: return "Gives Honey Treats. Each gives " + db.shop.treatBond + " bond, given at the lodge (Interact).";
                 case ShopItemKind.FangCrystal: return "Fang Crystals pay for the Fangforge weapon banner.";
                 case ShopItemKind.Moonglint: return "Moonglints: the hero summon rebate currency, traded for tickets and Fang Crystals.";
                 case ShopItemKind.Totem3: return "Bronze Totems ascend any 3-star hero. Put them in the Totem Hall section.";

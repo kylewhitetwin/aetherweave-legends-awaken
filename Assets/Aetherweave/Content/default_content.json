@@ -8261,7 +8261,7 @@
    {
     "id": "treat",
     "name": "Honey Treat",
-    "desc": "A favourite snack. +60 bond. Give it in Interact or on Bond & Stories.",
+    "desc": "A sweet snack. +60 bond. Give it at the lodge (Interact).",
     "kind": "BondTreat",
     "section": "Supplies",
     "currency": "Gold",
@@ -8912,7 +8912,7 @@
     {
      "id": "es_treat",
      "name": "Honey Treat",
-     "desc": "Tezca's favourite. +60 bond.",
+     "desc": "Sweet and sticky. +60 bond.",
      "kind": "BondTreat",
      "price": 60,
      "amount": 1,
