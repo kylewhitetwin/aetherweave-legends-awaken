@@ -47,7 +47,7 @@ namespace Aetherweave
             var art = Widgets.PortraitBox(left, b.image, Color.white, "Banner");
             UI.Size(art, -1, 690);
             art.GetComponent<LayoutElement>().minHeight = 380; // the banner gives way first, so the buttons below always fit
-            UI.Outline(art, UI.GoldDark, 3);
+            UI.Outline(art, UI.Gold, 3);
             var capBg = UI.Image(art.transform, Color.white, UI.White, "Caption");
             capBg.rectTransform.anchorMin = new Vector2(0, 0); capBg.rectTransform.anchorMax = new Vector2(1, 0); capBg.rectTransform.pivot = new Vector2(0.5f, 0);
             capBg.rectTransform.sizeDelta = new Vector2(0, 120);
@@ -94,17 +94,16 @@ namespace Aetherweave
                 UI.Place(tb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -16), new Vector2(240, 76));
                 var tle = tb.gameObject.AddComponent<LayoutElement>(); tle.ignoreLayout = true;
             }
+            GachaSequence.Shrine(art);
             var pr = Widgets.Row(left, 80, 18);
-            var one = UI.Button(pr, "Summon ×1\n<size=20>" + PriceLabel(1) + "</size>", () => Pull(b, 1), BtnStyle.Gold, 28);
+            var one = UI.Button(pr, "Summon ×1\n<size=20>" + PriceLabel(1) + "</size>", () => Pull(b, 1), BtnStyle.Dark, 28);
             UI.Size(one, 260, 80);
             one.interactable = Game.CanAffordPulls(1);
-            var ten = UI.Button(pr, "Summon ×" + cfg.multiPullCount + "\n<size=20>" + PriceLabel(cfg.multiPullCount) + "</size>", () => Pull(b, cfg.multiPullCount), BtnStyle.Gold, 28);
+            var ten = UI.Button(pr, "Summon ×" + cfg.multiPullCount + "\n<size=20>" + PriceLabel(cfg.multiPullCount) + "</size>", () => Pull(b, cfg.multiPullCount), BtnStyle.Teal, 28); // aether: the summon
             UI.Size(ten, 260, 80);
             ten.interactable = Game.CanAffordPulls(cfg.multiPullCount);
-            string pityText = "5-star pity <b>" + p.pity5 + "</b>/" + cfg.hardPity + "   ·   4-star pity <b>" + p.pity4 + "</b>/" + cfg.pity4;
-            if (b.featured5 != null) pityText += p.guaranteed ? "\n<color=#ffc54a>Next 5-star is " + b.featured5.displayName + "</color>" : "\n" + Mathf.RoundToInt(b.featured5Chance * 100) + "% chance the next 5-star is featured";
-            var pt = UI.Text(pr, pityText, 22, UI.Mute);
-            UI.Size(pt, 520, 80);
+            string note = b.featured5 == null ? "" : p.guaranteed ? "<color=#ffc54a>Next 5-star is " + b.featured5.displayName + "</color>" : Mathf.RoundToInt(b.featured5Chance * 100) + "% chance the next 5-star is featured";
+            GachaSequence.PityTablet(pr, "5-star pity", p.pity5, cfg.hardPity, "4-star pity", p.pity4, cfg.pity4, note, 520);
             var rates = UI.Button(pr, "Rates and history", () => ShowRates(b), BtnStyle.Dark, 22);
             UI.Size(rates, 240, 60);
             var rb = Widgets.Row(left, 56, 16);
@@ -209,10 +208,17 @@ namespace Aetherweave
                 }
                 var glow = UI.Image(art.transform, new Color(1f, 0.55f, 0.25f, 0.45f), UI.Soft, "Glow");
                 UI.Place(glow.rectTransform, new Vector2(0.62f, 0.55f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(520, 520));
+                // a carved stone pedestal under the featured weapon
+                var ped = UI.Image(art.transform, UI.SandstoneDark, UI.Rounded, "Pedestal");
+                UI.Trim(ped, UI.Sandstone);
+                UI.Place(ped.rectTransform, new Vector2(0.62f, 0.55f), new Vector2(0.5f, 0.5f), new Vector2(0, -190), new Vector2(300, 46));
+                var pedTop = UI.Image(ped.transform, UI.Sandstone, UI.Pill, "Top");
+                UI.Place(pedTop.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0), new Vector2(0, -6), new Vector2(240, 18));
                 var wi = UI.Image(art.transform, Color.white, wf.icon, "Weapon"); wi.preserveAspect = true;
                 UI.Place(wi.rectTransform, new Vector2(0.62f, 0.55f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(380, 380));
                 wi.transform.localEulerAngles = new Vector3(0, 0, -12);
-                var info = UI.Image(art.transform, new Color(0.04f, 0.02f, 0.03f, 0.82f), UI.Rounded, "Info");
+                var info = UI.Image(art.transform, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.9f), UI.Rounded, "Info");
+                UI.Trim(info, UI.GoldDeep);
                 UI.Place(info.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-20, 20), new Vector2(640, 220));
                 var it = UI.Text(info.transform, "<size=20><color=#ffc54a>FEATURED 5★ SIGNATURE</color></size>\n<b>" + wf.displayName + "</b>\n<size=21>" + HeroDetailScreen.WeaponLine(wf, 0).Split('\n')[1] + "</size>\n<size=20><color=#ff9be0>" + (wf.signatureOwner != null ? "Only " + wf.signatureOwner.displayName + " can wield it." : "") + "</color> <color=#cbb99e><i>" + wf.bestFor + "</i></color></size>", 30, UI.Ink, TextAnchor.UpperLeft);
                 UI.Fill(it.rectTransform, 18, 12, 18, 12);
@@ -234,17 +240,18 @@ namespace Aetherweave
                     UI.Place(nt.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(86, -46 - i * 74), new Vector2(300, 66));
                 }
             }
+            UI.TrimToFront(art);
             var pr = Widgets.Row(left, 80, 18);
             bool free = Tutorial.FreeForge;
-            var one = UI.Button(pr, "Forge ×1\n<size=20>" + (free ? "Free" : cfg.weaponCost + " Fang Crystal") + "</size>", () => { if (Tutorial.FreeForge) FreeForge(); else PullWeapons(1); }, free ? BtnStyle.Teal : BtnStyle.Gold, 28);
+            var one = UI.Button(pr, "Forge ×1\n<size=20>" + (free ? "Free" : cfg.weaponCost + " Fang Crystal") + "</size>", () => { if (Tutorial.FreeForge) FreeForge(); else PullWeapons(1); }, free ? BtnStyle.Free : BtnStyle.Dark, 28);
             UI.Size(one, 260, 80);
             one.interactable = free || Game.Save.fangCrystals >= cfg.weaponCost;
             TutorialCoach.Mark("forge_1", one);
-            var ten = UI.Button(pr, "Forge ×10\n<size=20>" + cfg.weaponCost * 10 + " Fang Crystals</size>", () => PullWeapons(10), BtnStyle.Gold, 28);
+            var ten = UI.Button(pr, "Forge ×10\n<size=20>" + cfg.weaponCost * 10 + " Fang Crystals</size>", () => PullWeapons(10), BtnStyle.Forge, 28); // ember, never aether
             UI.Size(ten, 260, 80);
             ten.interactable = Game.Save.fangCrystals >= cfg.weaponCost * 10;
-            string pityText = "5★ pity <b>" + p.pity5 + "</b>/" + cfg.weaponHardPity + "  ·  4★ pity <b>" + p.pity4 + "</b>/" + cfg.weaponPity4 + "\n" + (p.guaranteed && wf != null ? "<color=#ffc54a>Next 5★ is " + wf.displayName + "</color>" : "5★ " + (cfg.weaponRate5 * 100).ToString("0") + "% · 4★ " + (cfg.weaponRate4 * 100).ToString("0") + "%");
-            var pt = UI.Text(pr, pityText, 22, UI.Mute); UI.Size(pt, 460, 80);
+            string wnote = p.guaranteed && wf != null ? "<color=#ffc54a>Next 5-star is " + wf.displayName + "</color>" : "5-star " + (cfg.weaponRate5 * 100).ToString("0") + "% · 4-star " + (cfg.weaponRate4 * 100).ToString("0") + "%";
+            GachaSequence.PityTablet(pr, "5-star pity", p.pity5, cfg.weaponHardPity, "4-star pity", p.pity4, cfg.weaponPity4, wnote, 460);
             var rbRow = Widgets.Row(left, 60, 16);
             var holder = UI.Node("Rebate", rbRow); UI.Size(holder, 420, 14);
             var bar = Widgets.Bar(holder, Mathf.Clamp01(Game.Save.forgeRebate / (float)cfg.forgeRebatePerTicket), new Color32(255, 140, 80, 255), 14);
@@ -290,7 +297,7 @@ namespace Aetherweave
             var pr = Widgets.Row(left, 80, 18);
             if (pick == null)
             {
-                var choose = UI.Button(pr, "Choose your hero", () => TutorialCoach.ShowPicker(Rebuild), BtnStyle.Teal, 28);
+                var choose = UI.Button(pr, "Choose your hero", () => TutorialCoach.ShowPicker(Rebuild), BtnStyle.Banner, 28);
                 UI.Size(choose, 380, 80);
                 TutorialCoach.Mark("beginner_choose", choose);
             }
@@ -300,7 +307,7 @@ namespace Aetherweave
                 if (results.Count == 0) return;
                 beginnerMode = false; bannerIndex = 0;
                 GameRoot.I.StartCoroutine(GachaSequence.Play(results, null, () => { GameRoot.I.Navigate(ScreenId.Summon); Tutorial.Signal("beginner_done"); }));
-            }, BtnStyle.Gold, 28);
+            }, pick != null ? BtnStyle.Teal : BtnStyle.Dark, 28); // aether once the hero is chosen
             UI.Size(pull, 300, 80);
             pull.interactable = pick != null;
             TutorialCoach.Mark("beginner_pull", pull);
@@ -384,6 +391,63 @@ namespace Aetherweave
 
         public static void Back() { backPressed = true; tapped = true; }
 
+        /// <summary>The results chamber: a warm glow, a great sun disc turning behind the cards, the title with a small sun,
+        /// and (for character summons) the aether thread running behind the cards. The forge burns ember instead.</summary>
+        static void Chamber(RectTransform o, string heading, bool forge = false)
+        {
+            var glow = UI.Image(o, forge ? new Color(1f, 0.45f, 0.15f, 0.32f) : new Color(1f, 0.72f, 0.3f, 0.22f), UI.Soft, "Glow");
+            UI.Place(glow.rectTransform, new Vector2(0.5f, 0.55f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(2200, 1500));
+            var disc = Relic.Sun(o, 1000, 2f);
+            disc.anchoredPosition = new Vector2(0, 20);
+            foreach (var im in disc.GetComponentsInChildren<Image>()) im.color = new Color(im.color.r, im.color.g, im.color.b, im.color.a * 0.14f);
+            if (!forge)
+            {
+                var thread = Relic.AetherThread(o, 1700, 70, 8);
+                thread.anchoredPosition = new Vector2(0, 10);
+            }
+            var title = UI.Text(o, heading, 46, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Place(title.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -60), new Vector2(900, 70));
+            var sun = Relic.Sun(o, 44);
+            sun.anchorMin = sun.anchorMax = new Vector2(0.5f, 1); sun.anchoredPosition = new Vector2(0, -112);
+            foreach (var x in new[] { -1f, 1f })
+            {
+                var rule = UI.Image(o, UI.GoldDeep, UI.White, "Rule");
+                UI.Place(rule.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(x * 150, -112), new Vector2(220, 2));
+            }
+        }
+
+        /// <summary>The pity tablet: two gold progress bars with counts, and a note below.</summary>
+        internal static void PityTablet(Transform parent, string l5, int v5, int max5, string l4, int v4, int max4, string note, float width)
+        {
+            var tab = UI.Panel(parent, UI.PanelColor);
+            tab.raycastTarget = false;
+            UI.Size(tab, width, 80);
+            UI.VLayout(tab, 2, 0);
+            var vl = tab.GetComponent<VerticalLayoutGroup>(); vl.padding = new RectOffset(18, 18, 6, 4);
+            foreach (var row in new[] { new object[] { l5, v5, max5 }, new object[] { l4, v4, max4 } })
+            {
+                var r = Widgets.Row(tab.transform, 22, 10);
+                var lt = UI.Text(r, (string)row[0], 18, UI.Ink); UI.Size(lt, 110, 22);
+                var holder = UI.Node("Bar", r); UI.Size(holder, -1, 10, 1);
+                var bar = Widgets.Bar(holder, (int)row[2] > 0 ? (int)row[1] / (float)(int)row[2] : 0f, UI.Gold, 10);
+                UI.Fill(bar.transform.parent.GetComponent<RectTransform>());
+                var vt = UI.Text(r, "<b>" + row[1] + "</b>/" + row[2], 18, UI.Ink, TextAnchor.MiddleRight); UI.Size(vt, 70, 22);
+            }
+            var nt = UI.Text(tab.transform, note, 16, UI.Mute, TextAnchor.MiddleLeft);
+            UI.Size(nt, -1, 20);
+            nt.resizeTextForBestFit = true; nt.resizeTextMinSize = 12; nt.resizeTextMaxSize = UI.PhoneSize(16);
+        }
+
+        /// <summary>The character banner's stepped gold shrine frame: the gold trim with a deep-gold band inside it
+        /// (inside the art, which is masked; the trial button and rate-up column leave no room for side banners).</summary>
+        internal static void Shrine(Image art)
+        {
+            var band = UI.Image(art.transform, UI.GoldDeep, UI.TrimRounded, "ShrineBand");
+            UI.Fill(band.rectTransform, 6, 6, 6, 6);
+            band.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            UI.TrimToFront(art);
+        }
+
         public static IEnumerator Play(List<PullResult> results, System.Action again, System.Action done)
         {
             int top = 3;
@@ -464,10 +528,7 @@ namespace Aetherweave
             var bg2 = UI.Image(o, new Color32(12, 10, 9, 255), UI.White, "Bg");
             UI.Fill(bg2.rectTransform);
             bg2.raycastTarget = true;
-            var g2 = UI.Image(o, new Color(0.25f, 0.12f, 0.45f, 0.7f), UI.Soft, "Glow");
-            UI.Place(g2.rectTransform, new Vector2(0.5f, 0.6f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(2200, 1600));
-            var title = UI.Text(o, "Summon results", 46, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
-            UI.Place(title.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -60), new Vector2(900, 70));
+            Chamber(o, "Summon results");
             int cols = results.Count >= 5 ? 5 : results.Count;
             var grid = UI.Node("Grid", o);
             var gl = UI.Grid(grid, new Vector2(230, 300), new Vector2(22, 22));
@@ -482,8 +543,10 @@ namespace Aetherweave
                 var cardT = grid.GetChild(grid.childCount - 1);
                 if (!r.isNew && !string.IsNullOrEmpty(r.dupLabel))
                 {
-                    var dl = UI.Image(cardT, new Color(0, 0, 0, 0.7f), UI.Pill, "Dup");
-                    UI.Place(dl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(190, 30));
+                    // totem plaque: a small stepped obsidian plaque, clear of the element glyph
+                    var dl = UI.Image(cardT, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.9f), UI.Pill, "Dup");
+                    UI.Trim(dl, UI.GoldDeep);
+                    UI.Place(dl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(18, -10), new Vector2(160, 32));
                     var dt = UI.Text(dl.transform, r.dupLabel, 17, UI.GoldLight, TextAnchor.MiddleCenter, false, FontStyle.Bold);
                     UI.Fill(dt.rectTransform);
                 }
@@ -511,7 +574,7 @@ namespace Aetherweave
             UI.Place(row, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 60), new Vector2(800, 80));
             var cfg = Game.DB.gacha;
             if (results.Count > 1 && Game.CanAffordPulls(results.Count))
-                if (again != null) UI.Size(UI.Button(row, "Summon ×" + results.Count + " again", () => { Object.Destroy(o.gameObject); again(); }), 340, 72);
+                if (again != null) UI.Size(UI.Button(row, "Summon ×" + results.Count + " again", () => { Object.Destroy(o.gameObject); again(); }, BtnStyle.Teal), 340, 72);
             UI.Size(UI.Button(row, "Done", () => { Object.Destroy(o.gameObject); done(); }, BtnStyle.Dark), 220, 72);
         }
 
@@ -539,8 +602,7 @@ namespace Aetherweave
             var bg2 = UI.Image(o, new Color32(16, 8, 10, 255), UI.White, "Bg");
             UI.Fill(bg2.rectTransform);
             bg2.raycastTarget = true;
-            var title = UI.Text(o, "Forge results", 46, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
-            UI.Place(title.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -60), new Vector2(900, 70));
+            Chamber(o, "Forge results", true);
             int cols = results.Count >= 5 ? 5 : results.Count;
             var grid = UI.Node("Grid", o);
             var gl = UI.Grid(grid, new Vector2(300, 320), new Vector2(20, 20));
@@ -551,7 +613,7 @@ namespace Aetherweave
             {
                 if (r.weapon == null) continue;
                 var w = r.weapon;
-                var card = UI.Image(grid, new Color32(30, 18, 24, 255), UI.Rounded, "W");
+                var card = UI.Image(grid, UI.Panel1, UI.Rounded, "W");
                 UI.Outline(card, UI.RarityColor(w.rarity), w.rarity >= 5 ? 4 : 2);
                 var gw = UI.Image(card.transform, UI.RarityColor(w.rarity) * new Color(1, 1, 1, 0.35f), UI.Soft, "Glow");
                 UI.Place(gw.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -100), new Vector2(260, 220));
@@ -573,7 +635,7 @@ namespace Aetherweave
             UI.HLayout(row, 20, 0, TextAnchor.MiddleCenter);
             UI.Place(row, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 50), new Vector2(800, 80));
             if (Game.Save.fangCrystals >= results.Count * Game.DB.gacha.weaponCost)
-                if (again != null) UI.Size(UI.Button(row, "Forge ×" + results.Count + " again", () => { Object.Destroy(o.gameObject); again(); }), 340, 72);
+                if (again != null) UI.Size(UI.Button(row, "Forge ×" + results.Count + " again", () => { Object.Destroy(o.gameObject); again(); }, BtnStyle.Forge), 340, 72);
             UI.Size(UI.Button(row, "Done", () => { Object.Destroy(o.gameObject); done(); }, BtnStyle.Dark), 220, 72);
         }
 

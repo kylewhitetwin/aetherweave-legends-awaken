@@ -265,10 +265,19 @@ namespace Aetherweave
                 trim = Image(host.transform, c, sprite, TrimName);
                 Fill(trim.rectTransform);
                 trim.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-                trim.transform.SetAsFirstSibling();
+                // on a masked picture the trim must sit over the art, or the art covers it
+                if (host.GetComponent<Mask>() != null) trim.transform.SetAsLastSibling();
+                else trim.transform.SetAsFirstSibling();
             }
             trim.color = c;
             return trim;
+        }
+
+        /// <summary>Brings a tablet's trim back in front of everything added since (framed pictures, banners).</summary>
+        public static void TrimToFront(Component host)
+        {
+            var t = host.transform.Find(TrimName);
+            if (t != null) t.SetAsLastSibling();
         }
 
         /// <summary>A border. On a stepped tablet this is the carved trim; on anything else (text, circles) a plain outline.</summary>
