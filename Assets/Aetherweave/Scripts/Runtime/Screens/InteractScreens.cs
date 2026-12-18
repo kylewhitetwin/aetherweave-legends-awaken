@@ -189,14 +189,14 @@ namespace Aetherweave
 
         // ---------- gifts ----------
 
-        enum Gift { Treat, Tonic, Gold }
+        enum Gift { Treat, Gold }   // Wild Tonics are EXP only
         static Gift pick = Gift.Treat;   // the picked gift, kept between heroes
 
-        static int Have(Gift g) { return g == Gift.Treat ? Game.Save.treats : g == Gift.Tonic ? Game.Save.tonics : Game.Save.gold; }
+        static int Have(Gift g) { return g == Gift.Treat ? Game.Save.treats : Game.Save.gold; }
         static bool CanGive(Gift g) { return g == Gift.Gold ? Game.Save.gold >= Game.DB.giftCost : Have(g) > 0; }
-        int Bond(Gift g) { return g == Gift.Gold ? Game.DB.giftBond : Shop.GiftBond(c.id, g == Gift.Treat); }
+        int Bond(Gift g) { return Shop.GiftBond(c.id, g == Gift.Treat); }
 
-        /// <summary>The Gifts panel: Honey Treat, Wild Tonic and a gold gift (count or cost, bond it gives, the favourite marked), then Give Gift.</summary>
+        /// <summary>The Gifts panel: Honey Treat and a gold gift (count or cost, bond it gives, the favourite marked), then Give Gift.</summary>
         void GiftsPanel(Transform parent, HeroSave h)
         {
             var gt = UI.Text(parent, "Gifts", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
@@ -204,10 +204,9 @@ namespace Aetherweave
             var row = Widgets.Row(parent, 130, 14);
             bool favTreat = Shop.FavouriteIsTreat(c.id);
             GiftTile(row, Gift.Treat, favTreat);
-            GiftTile(row, Gift.Tonic, !favTreat);
-            GiftTile(row, Gift.Gold, false);
+            GiftTile(row, Gift.Gold, !favTreat);
             bool maxed = h.bond >= 5, can = CanGive(pick);
-            string label = maxed ? "Max bond" : can ? "Give Gift" : pick == Gift.Gold ? "Not enough gold" : "Get " + (pick == Gift.Treat ? "Honey Treats" : "Wild Tonics") + " in the Shop";
+            string label = maxed ? "Max bond" : can ? "Give Gift" : pick == Gift.Gold ? "Not enough gold" : "Get Honey Treats in the Shop";
             var give = UI.Button(parent, label, () =>
             {
                 if (!CanGive(pick)) { if (pick != Gift.Gold) GameRoot.I.Navigate(ScreenId.Shop); return; }
@@ -221,12 +220,12 @@ namespace Aetherweave
         {
             bool picked = pick == g;
             var tile = UI.Image(row, picked ? new Color32(30, 60, 56, 255) : new Color32(26, 21, 18, 255), UI.RoundedSmall, g.ToString());
-            UI.Size(tile, 170, 130);
+            UI.Size(tile, 265, 130);
             UI.Trim(tile, picked ? (Color)new Color32(46, 211, 198, 255) : UI.SandstoneDark);   // the picked gift glows aether
-            var icon = g == Gift.Treat ? AccountScreen.IconFor(ShopItemKind.BondTreat) : g == Gift.Tonic ? AccountScreen.IconFor(ShopItemKind.XpTonic) : UI.GoldIcon;
+            var icon = g == Gift.Treat ? AccountScreen.IconFor(ShopItemKind.BondTreat) : UI.GoldIcon;
             var ic = UI.Image(tile.transform, Color.white, icon != null ? icon : UI.Diamond, "Icon"); ic.preserveAspect = true;
             UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(64, 64));
-            string name = g == Gift.Treat ? "Honey Treat" : g == Gift.Tonic ? "Wild Tonic" : "Gold gift";
+            string name = g == Gift.Treat ? "Honey Treat" : "Gold gift";
             string amount = g == Gift.Gold ? Game.DB.giftCost.ToString("N0") + " gold" : "×" + Have(g);
             var t = UI.Text(tile.transform, name + "\n<size=18><color=#cbb99e>" + amount + "  ·  +" + Bond(g) + "</color></size>", 20, UI.Ink, TextAnchor.LowerCenter, false, FontStyle.Bold);
             UI.Fill(t.rectTransform, 4, 74, 4, 8);
@@ -244,13 +243,12 @@ namespace Aetherweave
         {
             bool used, up;
             if (pick == Gift.Treat) up = Shop.UseTreat(c.id, out used);
-            else if (pick == Gift.Tonic) up = Shop.UseTonicGift(c.id, out used);
             else
             {
                 var h = Game.Owned(c.id);
                 used = h != null && h.bond < 5 && Game.Save.gold >= Game.DB.giftCost;
                 up = false;
-                if (used) { Game.Save.gold -= Game.DB.giftCost; up = Game.AddBond(c.id, Game.DB.giftBond); Game.Commit(); }
+                if (used) { Game.Save.gold -= Game.DB.giftCost; up = Game.AddBond(c.id, Shop.GiftBond(c.id, false)); Game.Commit(); }
             }
             if (!used) return;
             GiftThanks(Bond(pick), up);

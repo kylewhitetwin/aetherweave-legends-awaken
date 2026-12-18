@@ -57,8 +57,6 @@ namespace Aetherweave
         public int tonicXp = 400;
         [Tooltip("Bond points given by one Honey Treat (100 points = one bond level).")]
         public int treatBond = 60;
-        [Tooltip("Bond points given by one Wild Tonic used as a gift (Interact > Gifts).")]
-        public int tonicGiftBond = 30;
         [Tooltip("A hero's favourite gift gives this many times the bond.")]
         public int favouriteGiftMultiplier = 2;
         [Tooltip("Stamina restored by one Stamina Drink.")]
