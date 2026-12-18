@@ -42,7 +42,14 @@ namespace Aetherweave
         {
             var key = Game.Save.homeBg;
             if (!string.IsNullOrEmpty(key)) foreach (var b in Game.DB.backgrounds) if (b != null && b.key == key && b.sprite != null) return b.sprite;
-            return Game.DB.keyArt;
+            return DefaultBackdrop();
+        }
+
+        /// <summary>The default home backdrop: the Sun Temple at sunrise (shared with the title screen), else the key art.</summary>
+        public static Sprite DefaultBackdrop()
+        {
+            var temple = Resources.Load<Sprite>("Title/title_temple");
+            return temple != null ? temple : Game.DB.keyArt;
         }
 
         void BuildCorner()
@@ -106,7 +113,7 @@ namespace Aetherweave
             GameRoot.ModalTitle(m, "Home backdrop");
             GameRoot.ModalText(m, "Pick the scene behind your home screen.", 24, UI.Mute);
             var list = new List<NamedSprite>();
-            list.Add(new NamedSprite { key = "", sprite = Game.DB.keyArt });
+            list.Add(new NamedSprite { key = "", sprite = DefaultBackdrop() });
             foreach (var b in Game.DB.backgrounds) if (b != null && b.sprite != null) list.Add(b);
             var grid = Widgets.GridOf(m, new Vector2(320, 210), list.Count, 1400);
             foreach (var b in list)
@@ -123,7 +130,7 @@ namespace Aetherweave
                 UI.Fill(frame.rectTransform);
                 frame.raycastTarget = false;
                 UI.Outline(frame, on ? UI.Gold : UI.Line, on ? 5 : 2);
-                var name = UI.Text(card.transform, key == "" ? "Key art" : Pretty(key), 22, UI.Ink, TextAnchor.LowerCenter, false, FontStyle.Bold);
+                var name = UI.Text(card.transform, key == "" ? (DefaultBackdrop() != Game.DB.keyArt ? "Sun Temple" : "Key art") : Pretty(key), 22, UI.Ink, TextAnchor.LowerCenter, false, FontStyle.Bold);
                 UI.Shadow(name, 2);
                 name.raycastTarget = false;
                 UI.Fill(name.rectTransform, 6, 6, 6, 8);

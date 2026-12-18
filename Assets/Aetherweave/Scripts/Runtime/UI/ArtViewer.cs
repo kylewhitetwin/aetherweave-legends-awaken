@@ -26,7 +26,7 @@ namespace Aetherweave
             var sheet = GameRoot.I.Sheet(Color.black);
             var bgDark = UI.Image(sheet, new Color32(10, 6, 18, 255), UI.White, "Dark");
             UI.Fill(bgDark.rectTransform);
-            var bgHome = UI.Cover(sheet, HomeScreen.HomeBackground(), new Color(0.45f, 0.4f, 0.52f, 1f));
+            var bgHome = UI.Cover(sheet, HomeScreen.HomeBackground(), new Color(0.58f, 0.53f, 0.48f, 1f));
             var bgGlow = UI.Image(sheet, ElementInfo.Color(c.element) * new Color(1, 1, 1, 0.55f), UI.Soft, "Glow");
             UI.Place(bgGlow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1500, 1500));
 
