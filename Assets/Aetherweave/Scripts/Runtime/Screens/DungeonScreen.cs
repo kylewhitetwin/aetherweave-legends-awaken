@@ -207,21 +207,24 @@ namespace Aetherweave
             var st = DungeonSys.State;
             var d = DungeonSys.Dungeon;
             var r = Relics.Item(st.relicUid);
-            var m = GameRoot.I.Modal(960);
-            var t = GameRoot.ModalTitle(m, st.cleared >= d.floors.Count ? "Dungeon conquered!" : "The descent ends");
-            t.fontSize = 56;
-            GameRoot.ModalText(m, d.displayName + " · " + st.cleared + " / " + d.floors.Count + " floors cleared", 26, UI.Mute);
+            bool conquered = st.cleared >= d.floors.Count;
+            var rewards = new List<ResultsUI.Reward>();
+            var notes = new List<string>();
             if (r != null)
             {
-                var ic = UI.Image(m, UI.RarityColor(r.rarity), Relics.Icon(r), "Relic"); ic.preserveAspect = true; UI.Size(ic, 170, 170);
-                var st2 = UI.Stars(m, r.rarity, 34); UI.Size(st2, r.rarity * 35, 34);
-                GameRoot.ModalText(m, HeroDetailScreen.RelicLine(r), 28);
+                // the relic, tinted by rarity (a negative alpha asks ResultsUI to tint the icon)
+                var rc = UI.RarityColor(r.rarity);
+                rewards.Add(new ResultsUI.Reward(Relics.Icon(r), new Color(rc.r, rc.g, rc.b, -1f), r.rarity + "★ relic", "Kept"));
+                notes.Add(HeroDetailScreen.RelicLine(r));
+                AudioManager.I.Sfx(r.rarity >= 5 ? "reveal5" : "buff");
             }
-            else GameRoot.ModalText(m, "No relic today. Clear at least one floor to earn one.", 26);
-            GameRoot.ModalText(m, "A new descent opens at midnight.", 22, UI.Mute);
-            var row = GameRoot.ButtonRow(m);
-            UI.Size(UI.Button(row, "Continue", () => GameRoot.I.Navigate(ScreenId.Dungeon)), 260, 68);
-            if (r != null) AudioManager.I.Sfx(r.rarity >= 5 ? "reveal5" : "buff");
+            else notes.Add("No relic today. Clear at least one floor to earn one.");
+            notes.Add("A new descent opens at midnight.");
+            var parent = GameRoot.I.Current != null ? GameRoot.I.Current.root : null;
+            if (parent == null) { GameRoot.I.Navigate(ScreenId.Dungeon); return; }
+            ResultsUI.Show(parent, conquered || st.cleared > 0, conquered ? "Conquered" : "Descent ends",
+                d.displayName + "  ·  " + st.cleared + " / " + d.floors.Count + " floors cleared", null, rewards, notes,
+                default(ResultsUI.Btn), default(ResultsUI.Btn), new ResultsUI.Btn("Continue", () => GameRoot.I.Navigate(ScreenId.Dungeon)));
         }
     }
 }
