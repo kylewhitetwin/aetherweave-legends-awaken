@@ -218,7 +218,7 @@ namespace Aetherweave
             {
                 var art = UI.FadedArt(area, e.featuredHero.portrait, Color.white);
                 UI.Place(art.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(-40, -30), new Vector2(560, 560));
-                var bub = UI.Image(area, new Color32(255, 248, 234, 240), UI.Rounded, "Bubble");
+                var bub = UI.Image(area, new Color32(255, 248, 234, 240), UI.ParchmentTablet, "Bubble");
                 UI.Place(bub.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -6), new Vector2(440, 120));
                 int done = EventSys.ClearedCount(e);
                 string line = done == 0 ? "The festival's almost here! Help me get ready, Weaver?"

@@ -163,7 +163,8 @@ namespace Aetherweave
             var canvasRect = go.GetComponent<RectTransform>();
 
             // the background fills the whole screen; everything else stays inside the safe area (notches, camera holes)
-            var bg = UI.Image(canvasRect, UI.Bg, null, "Background");
+            // the carved temple wall behind every screen (plain obsidian if the texture is missing)
+            var bg = UI.Image(canvasRect, UI.WallTile != null ? new Color(0.85f, 0.85f, 0.85f, 1f) : UI.Bg, UI.WallTile, "Background");
             UI.Fill(bg.rectTransform);
             canvasRoot = UI.Fill(UI.Node("SafeArea", canvasRect));
             var fit = go.AddComponent<ScreenFit>();
@@ -191,13 +192,16 @@ namespace Aetherweave
             topBar = UI.Node("TopBar", canvasRoot);
             topBar.anchorMin = new Vector2(0, 1); topBar.anchorMax = new Vector2(1, 1); topBar.pivot = new Vector2(0.5f, 1);
             topBar.sizeDelta = new Vector2(0, 96); topBar.anchoredPosition = Vector2.zero;
-            var bg = UI.Image(topBar, Color.white, UI.White, "Bar");
+            // the temple frieze: carved stone across the top, a gold meander running along its foot
+            var bg = UI.Image(topBar, Color.white, UI.TopBar != null ? UI.TopBar : UI.StoneTile != null ? UI.StoneTile : UI.White, "Bar");
             UI.Fill(bg.rectTransform);
             var gr = bg.gameObject.AddComponent<UIGradient>();
-            gr.top = new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.97f); gr.bottom = new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.86f);
-            var line = UI.Image(topBar, UI.SandstoneDark, UI.White, "Line");
-            UI.Place(line.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(4000, 2));
-            line.rectTransform.anchorMin = new Vector2(0, 0); line.rectTransform.anchorMax = new Vector2(1, 0); line.rectTransform.sizeDelta = new Vector2(0, 2);
+            if (UI.TopBar != null) { gr.top = Color.white; gr.bottom = new Color(0.78f, 0.78f, 0.78f, 1f); } // the painted frieze, darkening toward its foot
+            else { gr.top = new Color(UI.Panel2.r, UI.Panel2.g, UI.Panel2.b, 0.98f); gr.bottom = new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.94f); }
+            var line = UI.Image(topBar, UI.Meander != null ? Color.white : UI.SandstoneDark, UI.Meander != null ? UI.Meander : UI.White, "Line");
+            float lh = UI.Meander != null ? 16 : 2;
+            line.rectTransform.anchorMin = new Vector2(0, 0); line.rectTransform.anchorMax = new Vector2(1, 0);
+            line.rectTransform.pivot = new Vector2(0.5f, 1f); line.rectTransform.sizeDelta = new Vector2(0, lh); line.rectTransform.anchoredPosition = new Vector2(0, lh * 0.5f);
 
             var row = UI.Node("Row", topBar);
             UI.Fill(row, 28, 0, 28, 0);
@@ -264,7 +268,12 @@ namespace Aetherweave
             // settings (sound lives inside): a drawn gear, in the old sound button's spot
             var gear = UI.Button(row, null, ShowSettings, BtnStyle.Dark);
             UI.Size(gear, phone ? 72 : 58, phone ? 72 : 58);
-            UI.Gear(gear.transform, phone ? 44 : 36, UI.Gold);
+            if (UI.SettingsIcon != null)
+            {
+                var gi = UI.Image(gear.transform, Color.white, UI.SettingsIcon, "Gear"); gi.preserveAspect = true;
+                UI.Place(gi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(phone ? 50 : 42, phone ? 50 : 42));
+            }
+            else UI.Gear(gear.transform, phone ? 44 : 36, UI.Gold);
         }
 
         Text Counter(Transform row, Color dot)

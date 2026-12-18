@@ -1,4 +1,4 @@
-# Aetherweave: Legends Awaken (Unity) · v0.3 Sun Temple UI (in testing)
+# Aetherweave: Legends Awaken (Unity) · v0.4 Painted Sun Temple art
 
 > **Picking this up in a new session?** Read [HANDOFF.md](HANDOFF.md) first, then [Tools/README.md](Tools/README.md).
 
@@ -17,6 +17,9 @@ Set the Game view to 16:9 (1920x1080 works best), or a wide phone size such as 2
 1. In Unity Hub, add **Android Build Support** (with OpenJDK and Android SDK & NDK Tools) to your Unity 6 install.
 2. Choose **Aetherweave > Android > Build APK**. It applies the Android settings (package `com.aetherweave.legendsawaken`, landscape only, IL2CPP/ARM64), switches the platform after asking, and writes `Builds/Android/Aetherweave-<version>.apk`.
 3. Copy the APK to the phone and open it to install. **Aetherweave > Android > Preview Phone Layout** shows the phone layout in the editor.
+
+## Painted art and kit fonts (0.4)
+The Sun Temple UI now uses the painted art set (`Tools/art/painted_source/`, imported by `Tools/art/import_painted_ui.py`): carved stone faces, gold rims with jade inlays, the meander strip, temple wall, painted top bar, sun medallion, skill-disc rims (and the blazing rim for a ready ultimate), painted 3/4/5-star hero card frames, the red banner, and new nav, element, personality and settings icons. Text uses the kit's real weights: Cinzel Bold/Black, Alegreya Sans Regular/Bold/Italic, Alegreya Medium Italic for quotes. Presentation only. 0.4 includes everything in 0.3 below.
 
 ## The Sun Temple UI (0.3)
 The whole interface is restyled to the approved **Style 1: Sun Temple Relic** design (carved sandstone, obsidian tablets, jade, temple gold, red woven banners, turquoise aether, stepped Aztec corners). Presentation only: no gameplay, economy, rates, pity or save changes. 0.3 includes everything in 0.2 below.

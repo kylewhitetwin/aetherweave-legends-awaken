@@ -96,7 +96,7 @@ namespace Aetherweave
                 keeper.raycastTarget = true;
                 UI.Click(keeper, () => SayLine(cfg), false);
             }
-            var bub = UI.Image(col, new Color32(255, 248, 234, 255), UI.Rounded, "Bubble");
+            var bub = UI.Image(col, new Color32(255, 248, 234, 255), UI.ParchmentTablet, "Bubble");
             UI.Place(bub.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 444), new Vector2(430, 110));
             UI.Shadow(bub, 5);
             UI.Trim(bub, UI.Sandstone);

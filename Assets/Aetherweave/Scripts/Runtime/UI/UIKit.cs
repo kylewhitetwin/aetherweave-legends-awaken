@@ -15,6 +15,8 @@ namespace Aetherweave
     public static class UI
     {
         public static Font Body, Title, Quote;
+        /// <summary>The kit's real weights: bold and italic body, and the heavy display cut for bold titles.</summary>
+        public static Font BodyBold, BodyItalic, TitleHeavy;
 
         /// <summary>Set by Aetherweave > Android > Preview Phone Layout, so the phone layout can be checked in the editor.</summary>
         public static bool ForcePhone;
@@ -70,7 +72,28 @@ namespace Aetherweave
         public static Sprite Rounded, RoundedSmall, Pill, Circle, Soft, Ring, Star, Heart, Diamond, White, Shield, Hexagon, HexRing, Triangle;
         /// <summary>Stepped outline rings matching Rounded, RoundedSmall and Pill: the carved gold trim laid over a tablet.</summary>
         public static Sprite TrimRounded, TrimSmall, TrimPill;
+        /// <summary>The plain stepped tablet with no stone texture: parchment speech bubbles and captions.</summary>
+        public static Sprite ParchmentTablet;
         public const string TrimName = "AW_Trim";
+        /// <summary>Texture slots (Resources/UI/Relic, see Tools/art/ART_SLOTS.md): jade corner inlays laid on the trim,
+        /// the gold meander strip, a plain stone tile and the carved temple wall. Null when a file is missing.</summary>
+        public static Sprite InlayLarge, InlaySmall, Meander, StoneTile, WallTile, TopBar;
+        /// <summary>Painted ornaments (own colours): sun medallion, glyph ring, battle skill rims, red banner, settings gear,
+        /// and hero card frames by rarity (index 0 = 3-star, 1 = 4-star, 2 = 5-star). Null when missing.</summary>
+        public static Sprite SunMedallion, GlyphRing, SkillRim, SkillRimReady, BannerArt, SettingsIcon;
+        public static Sprite[] CardFrames = new Sprite[3];
+        /// <summary>The painted card frame for a rarity, or null.</summary>
+        public static Sprite CardFrame(int rarity) { int i = Mathf.Clamp(rarity - 3, 0, 2); return CardFrames != null && i < CardFrames.Length ? CardFrames[i] : null; }
+        /// <summary>Sprites drawn Tiled (their stone repeats instead of stretching).</summary>
+        static readonly HashSet<Sprite> tiledSprites = new HashSet<Sprite>();
+
+        static Sprite Slot(string name, Sprite fallback, bool tiled = false)
+        {
+            var s = Resources.Load<Sprite>("UI/Relic/" + name);
+            if (s == null) return fallback;
+            if (tiled) tiledSprites.Add(s);
+            return s;
+        }
 
         public static Color RarityColor(int r)
         {
@@ -82,10 +105,17 @@ namespace Aetherweave
         {
             var builtin = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             var kitBody = Resources.Load<Font>("Fonts/AlegreyaSans-Regular");
-            var kitTitle = Resources.Load<Font>("Fonts/Cinzel");
-            Body = Game.DB != null && Game.DB.bodyFont != null ? Game.DB.bodyFont : kitBody != null ? kitBody : builtin;
-            Title = Game.DB != null && Game.DB.titleFont != null ? Game.DB.titleFont : kitTitle != null ? kitTitle : Body;
-            Quote = Resources.Load<Font>("Fonts/Alegreya-Italic"); // quotes and spoken lines (Cinzel has no italic)
+            var kitTitle = Resources.Load<Font>("Fonts/Cinzel-Bold");
+            if (kitTitle == null) kitTitle = Resources.Load<Font>("Fonts/Cinzel");
+            bool dbBody = Game.DB != null && Game.DB.bodyFont != null, dbTitle = Game.DB != null && Game.DB.titleFont != null;
+            Body = dbBody ? Game.DB.bodyFont : kitBody != null ? kitBody : builtin;
+            Title = dbTitle ? Game.DB.titleFont : kitTitle != null ? kitTitle : Body;
+            // real bold and italic cuts (a font set on the database keeps Unity's own bold and italic)
+            BodyBold = dbBody ? null : Resources.Load<Font>("Fonts/AlegreyaSans-Bold");
+            BodyItalic = dbBody ? null : Resources.Load<Font>("Fonts/AlegreyaSans-Italic");
+            TitleHeavy = dbTitle ? null : Resources.Load<Font>("Fonts/Cinzel-Black");
+            Quote = Resources.Load<Font>("Fonts/Alegreya-MediumItalic"); // quotes and spoken lines (Cinzel has no italic)
+            if (Quote == null) Quote = Resources.Load<Font>("Fonts/Alegreya-Italic");
             if (Rounded != null) return;
             Rounded = SteppedRect(64, Step, 0);
             RoundedSmall = SteppedRect(48, StepSmall, 0);
@@ -93,6 +123,27 @@ namespace Aetherweave
             TrimRounded = SteppedRect(64, Step, 3);
             TrimSmall = SteppedRect(48, StepSmall, 2);
             TrimPill = SteppedRect(32, StepChip, 2);
+            ParchmentTablet = Rounded;
+            // carved stone and gold textures, where the art files are present (each falls back to the drawn shape)
+            Rounded = Slot("face_large", Rounded, true);
+            RoundedSmall = Slot("face_small", RoundedSmall, true);
+            Pill = Slot("face_chip", Pill, true);
+            TrimRounded = Slot("rim_large", TrimRounded);
+            TrimSmall = Slot("rim_small", TrimSmall);
+            TrimPill = Slot("rim_chip", TrimPill);
+            InlayLarge = Slot("inlay_large", null);
+            InlaySmall = Slot("inlay_small", null);
+            Meander = Slot("meander", null, true);
+            StoneTile = Slot("stone_tile", null, true);
+            TopBar = Slot("top_bar", null, true);
+            SunMedallion = Slot("sun_medallion", null);
+            GlyphRing = Slot("glyph_ring", null);
+            SkillRim = Slot("skill_disc_rim", null);
+            SkillRimReady = Slot("skill_disc_rim_ready", null);
+            BannerArt = Slot("banner_red", null);
+            SettingsIcon = Slot("nav_settings", null);
+            CardFrames = new[] { Slot("card_frame_3", null), Slot("card_frame_4", null), Slot("card_frame_5", null) };
+            WallTile = Slot("temple_wall", null, true);
             Circle = Make(128, (x, y) => Edge(0.5f - Len(x - 0.5f, y - 0.5f), 128));
             Soft = Make(128, (x, y) => { float d = Len(x - 0.5f, y - 0.5f) * 2f; return Mathf.Clamp01(1f - d) * Mathf.Clamp01(1f - d); });
             Ring = Make(256, (x, y) => { float d = Len(x - 0.5f, y - 0.5f); return Mathf.Min(Edge(0.5f - d, 256), Edge(d - 0.47f, 256)); });
@@ -229,7 +280,8 @@ namespace Aetherweave
             var img = rt.gameObject.AddComponent<Image>();
             img.sprite = s;
             img.color = c;
-            if (s != null && s.border != Vector4.zero) img.type = UnityEngine.UI.Image.Type.Sliced;
+            if (s != null && tiledSprites.Contains(s)) { img.type = UnityEngine.UI.Image.Type.Tiled; img.gameObject.AddComponent<StoneFill>(); }
+            else if (s != null && s.border != Vector4.zero) img.type = UnityEngine.UI.Image.Type.Sliced;
             img.raycastTarget = false;
             return img;
         }
@@ -246,7 +298,7 @@ namespace Aetherweave
         public static Sprite TrimFor(Sprite s)
         {
             if (s == null) return null;
-            if (s == Rounded) return TrimRounded;
+            if (s == Rounded || s == ParchmentTablet) return TrimRounded;
             if (s == RoundedSmall) return TrimSmall;
             if (s == Pill) return TrimPill;
             return null;
@@ -268,6 +320,13 @@ namespace Aetherweave
                 // on a masked picture the trim must sit over the art, or the art covers it
                 if (host.GetComponent<Mask>() != null) trim.transform.SetAsLastSibling();
                 else trim.transform.SetAsFirstSibling();
+                // jade inlays in the stepped corners of tablets and buttons (their own colours, never tinted)
+                var inlay = host.sprite == Rounded ? InlayLarge : host.sprite == RoundedSmall ? InlaySmall : null;
+                if (inlay != null)
+                {
+                    var j = Image(trim.transform, Color.white, inlay, "AW_Inlay");
+                    Fill(j.rectTransform);
+                }
             }
             trim.color = c;
             return trim;
@@ -306,14 +365,24 @@ namespace Aetherweave
             t.fontSize = PhoneSize(size);
             t.color = c;
             t.alignment = a;
-            t.fontStyle = style;
-            // display text asked for in italics is a quote or a spoken line: the kit sets those in Alegreya Italic
-            if (title && style == FontStyle.Italic && Quote != null) { t.font = Quote; t.fontStyle = FontStyle.Normal; }
+            SetFontStyle(t, title, style);
             t.supportRichText = true;
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
             t.verticalOverflow = VerticalWrapMode.Overflow;
             t.raycastTarget = false;
             return t;
+        }
+
+        /// <summary>Sets a text's weight or slant, using the kit's real bold, black and italic cuts where they are loaded
+        /// (Unity's own bold and italic otherwise). Display text in italics is a quote or a spoken line: Alegreya Italic.</summary>
+        public static void SetFontStyle(Text t, bool title, FontStyle style)
+        {
+            Font f = title ? Title : Body;
+            if (title && style == FontStyle.Italic && Quote != null) { f = Quote; style = FontStyle.Normal; }
+            else if (title && style == FontStyle.Bold && TitleHeavy != null) { f = TitleHeavy; style = FontStyle.Normal; }
+            else if (!title && style == FontStyle.Bold && BodyBold != null) { f = BodyBold; style = FontStyle.Normal; }
+            else if (!title && style == FontStyle.Italic && BodyItalic != null) { f = BodyItalic; style = FontStyle.Normal; }
+            t.font = f; t.fontStyle = style;
         }
 
         public static Button Button(Transform parent, string label, Action onClick, BtnStyle style = BtnStyle.Gold, int fontSize = 26)
@@ -699,4 +768,26 @@ namespace Aetherweave
         public static float EaseOut(float t) { return 1f - (1f - t) * (1f - t); }
         public static float EaseOutBack(float t) { float c = 1.7f; t -= 1; return 1 + (c + 1) * t * t * t + c * t * t; }
     }
+
+    /// <summary>Tiled stone repeats on large tablets; on pieces smaller than the texture's corners it switches to
+    /// sliced, which scales the corners down cleanly.</summary>
+    [DisallowMultipleComponent]
+    public class StoneFill : UnityEngine.EventSystems.UIBehaviour
+    {
+        Image img;
+        protected override void OnEnable() { base.OnEnable(); Apply(); }
+        protected override void OnRectTransformDimensionsChange() { Apply(); }
+
+        void Apply()
+        {
+            if (img == null) img = GetComponent<Image>();
+            if (img == null || img.sprite == null) return;
+            var b = img.sprite.border; float ppu = Mathf.Max(0.01f, img.pixelsPerUnit);   // corners in UI units
+            var r = ((RectTransform)transform).rect;
+            bool roomy = r.width >= (b.x + b.z) / ppu + 4 && r.height >= (b.y + b.w) / ppu + 4;
+            var want = roomy ? UnityEngine.UI.Image.Type.Tiled : UnityEngine.UI.Image.Type.Sliced;
+            if (img.type != want) img.type = want;
+        }
+    }
 }
+

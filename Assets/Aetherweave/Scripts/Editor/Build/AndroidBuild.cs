@@ -49,7 +49,7 @@ namespace Aetherweave.EditorTools
         /// <summary>The monochrome layer Android 13+ tints for themed icons (Unity 6.7 requires it on adaptive icons).</summary>
         public const string AppIconMonoPath = "Assets/Aetherweave/Art/AppIcon/app_icon_mono.png";
         /// <summary>The game version. Builds never go below it (Unity can keep an older value in memory).</summary>
-        public const string Version = "0.3";
+        public const string Version = "0.4";
 
         [MenuItem("Aetherweave/Android/Apply Android Settings", false, 200)]
         public static void ApplySettingsMenu()
@@ -73,6 +73,11 @@ namespace Aetherweave.EditorTools
                     "This Unity install can't build for Android yet.\n\n" +
                     "In Unity Hub: Installs > (this Unity version) > Add modules > Android Build Support, " +
                     "with OpenJDK and Android SDK & NDK Tools ticked. Then restart Unity and try again.", "OK");
+                return;
+            }
+            if (EditorApplication.isPlaying)
+            {
+                EditorUtility.DisplayDialog("Aetherweave", "Stop Play Mode first, then choose Build APK again.", "OK");
                 return;
             }
             if (!File.Exists(ScenePath))

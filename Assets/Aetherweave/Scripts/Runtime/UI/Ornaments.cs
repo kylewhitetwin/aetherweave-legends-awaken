@@ -17,6 +17,15 @@ namespace Aetherweave
             var c = tint ?? UI.Gold;
             var root = UI.Node("Sun", parent);
             UI.Place(root, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(size, size));
+            if (UI.SunMedallion != null)
+            {
+                // the painted medallion; a tint only shades it, so it stays gold and jade
+                var art = UI.Image(root, tint.HasValue ? Color.Lerp(Color.white, c, 0.45f) : Color.white, UI.SunMedallion, "Medallion");
+                art.preserveAspect = true;
+                UI.Fill(art.rectTransform);
+                if (spin != 0f) art.gameObject.AddComponent<RelicSpin>().degreesPerSecond = spin;
+                return root;
+            }
             var rays = UI.Node("Rays", root);
             UI.Fill(rays);
             for (int i = 0; i < 12; i++)
@@ -66,6 +75,13 @@ namespace Aetherweave
             var holder = UI.Node("Pennant", parent);
             UI.Place(holder, anchor, new Vector2(0.5f, 1f), pos, size);
             holder.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            if (UI.BannerArt != null)
+            {
+                var woven = UI.Image(holder, Color.white, UI.BannerArt, "Cloth");   // the painted banner
+                UI.Fill(woven.rectTransform);
+                if (sway) holder.gameObject.AddComponent<RelicSway>();
+                return holder;
+            }
             var cloth = UI.Image(holder, Color.white, UI.Rounded, "Cloth");
             UI.Fill(cloth.rectTransform);
             var g = cloth.gameObject.AddComponent<UIGradient>(); g.top = UI.BannerRed; g.bottom = UI.BannerRedDeep;

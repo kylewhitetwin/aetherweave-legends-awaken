@@ -209,7 +209,7 @@ namespace Aetherweave
             UI.Place(companionRt, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 110), new Vector2(760, 760));
             UI.Click(companionArt, Tap, false);
 
-            var bubble = UI.Image(area, new Color32(255, 248, 234, 255), UI.Rounded, "Bubble");
+            var bubble = UI.Image(area, new Color32(255, 248, 234, 255), UI.ParchmentTablet, "Bubble");
             UI.Place(bubble.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -24), new Vector2(760, 150));
             UI.Shadow(bubble, 6);
             var tail = UI.Image(bubble.transform, new Color32(255, 248, 234, 255), UI.Diamond, "Tail");

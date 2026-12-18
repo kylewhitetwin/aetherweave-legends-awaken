@@ -34,6 +34,18 @@ namespace Aetherweave
             var owned = Game.Owned(c.id);
             int costume = owned != null ? owned.costume : 0;
             var pb = PortraitBox(root.transform, c.GetPortrait(costume), locked ? new Color(0.25f, 0.25f, 0.25f) : c.GetTint(costume));
+            // a painted rarity frame (3/4/5-star) carries its own portrait window, nameplate and crest
+            var painted = UI.CardFrame(c.rarity);
+            if (painted != null)
+            {
+                pb.rectTransform.anchorMin = new Vector2(FrameWindow.x, FrameWindow.y); pb.rectTransform.anchorMax = new Vector2(FrameWindow.z, FrameWindow.w);
+                pb.rectTransform.offsetMin = Vector2.zero; pb.rectTransform.offsetMax = Vector2.zero;
+                var frame = UI.Image(root.transform, locked ? new Color(0.42f, 0.4f, 0.38f, 1f) : Color.white, painted, "PaintedFrame");
+                UI.Fill(frame.rectTransform, -2, -2, -2, -2);
+                frame.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                CardBadges(root, c, owned, locked, selected, isNew, showLevel, true);
+                return onClick != null ? UI.Click(root, onClick) : null;
+            }
             pb.rectTransform.anchorMin = new Vector2(0, 1); pb.rectTransform.anchorMax = new Vector2(1, 1); pb.rectTransform.pivot = new Vector2(0.5f, 1);
             pb.rectTransform.offsetMin = new Vector2(4, 0); pb.rectTransform.offsetMax = new Vector2(-4, -4);
             var fitter = pb.gameObject.AddComponent<AspectRatioFitter>();
@@ -50,26 +62,40 @@ namespace Aetherweave
                 var crest = Relic.Sun(root.transform, 40);
                 crest.anchorMin = crest.anchorMax = new Vector2(0.5f, 1f); crest.anchoredPosition = new Vector2(0, -2);
             }
+            CardBadges(root, c, owned, locked, selected, isNew, showLevel, false);
+            RarityFrame(root, c.rarity, locked); // laid over the portrait's edge, like a frame
+            return onClick != null ? UI.Click(root, onClick) : null;
+        }
+
+        /// <summary>The painted card frames' portrait window, as anchors (minX, minY, maxX, maxY) of the card.</summary>
+        static readonly Vector4 FrameWindow = new Vector4(80f / 768f, 1f - 840f / 1024f, 687f / 768f, 1f - 92f / 1024f);
+
+        /// <summary>Element, favourite, level, rank, story gem, NEW ribbon, name, stars and selection on a hero card.
+        /// On a painted frame they sit inside its window and on its nameplate.</summary>
+        static void CardBadges(Image root, CharacterData c, HeroSave owned, bool locked, bool selected, bool isNew, bool showLevel, bool painted)
+        {
+            float ix = painted ? 16 : 8, iy = painted ? 20 : 8;   // inset from the corners (inside the painted window)
             var el = UI.ElementIcon(root.transform, c.element, 36);
-            UI.Place(el.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(8, -8), new Vector2(36, 36));
+            UI.Place(el.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(ix, -iy), new Vector2(36, 36));
             if (owned != null && HeroExtras.IsFavorite(c.id))
             {
                 var fav = UI.Image(root.transform, UI.Pink, UI.Heart, "Favorite");
-                UI.Place(fav.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(13, -50), new Vector2(26, 26));
+                UI.Place(fav.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(ix + 5, -iy - 42), new Vector2(26, 26));
                 UI.Outline(fav, Color.white, 1.5f);
             }
             if (owned != null && showLevel)
             {
                 var lv = UI.Image(root.transform, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.88f), UI.Pill, "Level");
                 UI.Trim(lv, UI.GoldDeep);
-                UI.Place(lv.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-8, -10), new Vector2(76, 30));
+                UI.Place(lv.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-ix, -iy - 2), new Vector2(76, 30));
                 var lt = UI.Text(lv.transform, "Lv " + owned.level, 18, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
                 UI.Fill(lt.rectTransform);
                 if (owned.awakening > 0)
                 {
                     var ab = UI.Image(root.transform, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.88f), UI.Pill, "Asc");
                     UI.Trim(ab, UI.GoldDeep);
-                    UI.Place(ab.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-8, 8), new Vector2(54, 26));
+                    if (painted) UI.Place(ab.rectTransform, new Vector2(FrameWindow.z, FrameWindow.y), new Vector2(1, 0), new Vector2(-4, 4), new Vector2(54, 26));
+                    else UI.Place(ab.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-8, 8), new Vector2(54, 26));
                     var at = UI.Text(ab.transform, "+" + owned.awakening, 17, Ascension.StarColor(c.rarity, owned.awakening, 0), TextAnchor.MiddleCenter, false, FontStyle.Bold);
                     UI.Fill(at.rectTransform);
                 }
@@ -77,7 +103,7 @@ namespace Aetherweave
             if (owned != null && Game.Unread(c) > 0)
             {
                 var dot = Relic.GemDot(root.transform); // an unread story: red gem
-                dot.rectTransform.anchoredPosition = new Vector2(-18, -56);
+                dot.rectTransform.anchoredPosition = new Vector2(-ix - 10, -iy - 48);
             }
             if (isNew)
             {
@@ -87,12 +113,21 @@ namespace Aetherweave
                 var nt = UI.Text(n.transform, "NEW", 17, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
                 UI.Fill(nt.rectTransform);
             }
-            var name = UI.Text(root.transform, c.displayName, 20, locked ? UI.Mute : UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            var name = UI.Text(root.transform, c.displayName, 20, locked ? UI.Mute : UI.Ink, painted ? TextAnchor.MiddleCenter : TextAnchor.MiddleLeft, false, FontStyle.Bold);
             name.horizontalOverflow = HorizontalWrapMode.Overflow;
-            UI.Place(name.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(10, 30), new Vector2(180, 28));
-            name.resizeTextForBestFit = true; name.resizeTextMinSize = 12; name.resizeTextMaxSize = 20; name.horizontalOverflow = HorizontalWrapMode.Wrap;
-            var stars = AscensionUI.Stars(root.transform, c, 16);
-            UI.Place(stars, new Vector2(0, 0), new Vector2(0, 0), new Vector2(10, 8), new Vector2(c.rarity * 17, 16));
+            if (painted)
+            {
+                // the painted nameplate runs across the foot of the frame: the name above, the stars below
+                name.rectTransform.anchorMin = new Vector2(0.13f, 0.108f); name.rectTransform.anchorMax = new Vector2(0.87f, 0.168f);
+                name.rectTransform.offsetMin = Vector2.zero; name.rectTransform.offsetMax = Vector2.zero;
+            }
+            else UI.Place(name.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(10, 30), new Vector2(180, 28));
+            name.resizeTextForBestFit = true; name.resizeTextMinSize = 11; name.resizeTextMaxSize = 20; name.horizontalOverflow = HorizontalWrapMode.Wrap;
+            UI.Shadow(name, 2);
+            float ss = painted ? 13 : 16;
+            var stars = AscensionUI.Stars(root.transform, c, ss);
+            if (painted) UI.Place(stars, new Vector2(0.5f, 0.082f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(c.rarity * (ss + 1), ss));
+            else UI.Place(stars, new Vector2(0, 0), new Vector2(0, 0), new Vector2(10, 8), new Vector2(c.rarity * 17, 16));
             if (locked)
             {
                 var lt = UI.Text(root.transform, "Not recruited", 18, UI.Mute, TextAnchor.MiddleCenter);
@@ -106,8 +141,6 @@ namespace Aetherweave
                 var check = UI.Image(root.transform, UI.Gold, UI.Circle, "Check");
                 UI.Place(check.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -4), new Vector2(26, 26));
             }
-            RarityFrame(root, c.rarity, locked); // laid over the portrait's edge, like a frame
-            return onClick != null ? UI.Click(root, onClick) : null;
         }
 
         /// <summary>A carved rarity frame: an inner band inside the outer trim. 3-star blue-grey stone, 4-star amethyst,
