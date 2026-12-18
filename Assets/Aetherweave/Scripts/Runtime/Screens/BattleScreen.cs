@@ -122,15 +122,16 @@ namespace Aetherweave
             BuildElementChart();
             if (Coaching) { coachStep = 0; auto = false; }
             autoBtn = UI.Button(hud, "Auto", ToggleAuto, auto ? BtnStyle.Gold : BtnStyle.Dark, 24);
-            UI.Size(autoBtn, 110, 66);
+            UI.Size(autoBtn, UI.CtlAuto != null ? 140 : 110, 66);
             TutorialCoach.Mark("battle_auto", autoBtn);
             fastBtn = UI.Button(hud, "×" + Cfg.fastSpeed.ToString("0.#"), ToggleFast, fast ? BtnStyle.Gold : BtnStyle.Dark, 24);
-            UI.Size(fastBtn, 100, 66);
+            UI.Size(fastBtn, UI.CtlSpeed != null ? 130 : 100, 66);
+            if (UI.CtlSpeed != null) UI.IconLabel(fastBtn, UI.CtlSpeed, 30);
             UI.Size(retreatBtn = UI.Button(hud, "Retreat", () =>
             {
                 if (IsDungeon) GameRoot.I.Confirm("Retreat?", "This ends today's run. You keep the relic for the floors already cleared.", "End run", () => { DungeonSys.Lose(eng.heroes); Leave(); }, "Keep fighting");
                 else GameRoot.I.Confirm("Retreat?", "You will leave this battle without rewards" + (IsEvent && !IsTower ? " and the stamina is not returned." : "."), "Retreat", Leave, "Keep fighting");
-            }, BtnStyle.Dark, 22), 150, 66);
+            }, BtnStyle.Dark, 22), UI.CtlRetreat != null ? 180 : 150, 66);
         }
 
         /// <summary>A small chart of elemental advantage: arrows point from each element to the one it beats.</summary>

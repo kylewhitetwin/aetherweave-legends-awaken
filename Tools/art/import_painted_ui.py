@@ -152,6 +152,28 @@ def items(folder):
             own(folder, name, name, 128, 128, 200)
 
 
+# ---------- part 4: controls and symbols ----------
+
+# drawn by code as UI slots (Resources/UI/Relic, loaded by UIKit), 128 px at 200 px per unit
+CONTROL_SLOTS = ["sym_star_filled", "sym_star_empty", "sym_heart_filled", "sym_heart_empty", "sym_notif_dot",
+                 "sym_advantage", "ctl_close", "ctl_back", "ctl_chevron_right", "ctl_plus", "ctl_info", "ctl_check",
+                 "ctl_auto", "ctl_speed", "ctl_retreat", "ctl_skip", "ctl_hide", "ctl_advance", "ctl_toggle_on",
+                 "ctl_toggle_off", "ctl_slider_thumb"]
+# menu icons the database already points at (Art/Icons), replaced in place
+CONTROL_ICONS = [("ctl_lock", "ui_lock"), ("sym_buff", "ui_st_up"), ("sym_debuff", "ui_st_down")]
+
+
+def controls(folder):
+    for name in CONTROL_SLOTS:
+        if os.path.exists(os.path.join(folder, name + ".png")):
+            own(folder, name, name, 128, 128, 200)
+    for src, dst in CONTROL_ICONS:
+        p = os.path.join(folder, src + ".png")
+        if os.path.exists(p):
+            Image.open(p).convert("RGBA").save(os.path.join(ICONS, dst + ".png"))
+            print("icon", src, "->", dst)
+
+
 if __name__ == "__main__":
     src = sys.argv[1] if len(sys.argv) > 1 else "."
     p1, p2o, p2i = (os.path.join(src, d) for d in ("part1", "part2-ornaments", "part2-icons"))
@@ -166,3 +188,5 @@ if __name__ == "__main__":
     icons(p2i)
     p3 = os.path.join(src, "part3-items")
     if os.path.isdir(p3): items(p3)
+    p4 = os.path.join(src, "part4-controls")
+    if os.path.isdir(p4): controls(p4)

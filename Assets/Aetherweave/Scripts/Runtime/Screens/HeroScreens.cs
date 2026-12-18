@@ -29,7 +29,7 @@ namespace Aetherweave
             for (int r = 5; r >= 3; r--)
             {
                 int rr = r;
-                UI.IconChip(r1, UI.Star, UI.RarityColor(r), r.ToString(), rarityF == r, () => { rarityF = rarityF == rr ? 0 : rr; rebuild(); }, 92);
+                UI.IconChip(r1, UI.StarFilled != null ? UI.StarFilled : UI.Star, UI.StarFilled != null ? (r == 5 ? Color.white : Color.Lerp(Color.white, UI.RarityColor(r), 0.7f)) : UI.RarityColor(r), r.ToString(), rarityF == r, () => { rarityF = rarityF == rr ? 0 : rr; rebuild(); }, 92);
             }
             Gap(r1);
             var sl = UI.Text(r1, "Sort", 20, UI.GoldLight, TextAnchor.MiddleRight, false, FontStyle.Bold); UI.Size(sl, 56, 50);
@@ -315,7 +315,7 @@ namespace Aetherweave
                 bool fav = HeroExtras.IsFavorite(c.id), lk = HeroExtras.IsLocked(c.id);
                 var fb = UI.Button(nameRow, null, () => { bool on = HeroExtras.ToggleFavorite(c.id); GameRoot.I.Toast(on ? c.ShortName + " is a favourite" : "Removed from favourites"); Rebuild(); }, fav ? BtnStyle.ChipOn : BtnStyle.Chip);
                 UI.Size(fb, 64, 60);
-                var hi = UI.Image(fb.transform, fav ? UI.Pink : new Color(1, 1, 1, 0.45f), UI.Heart, "Heart");
+                var hi = UI.HeartImage(fb.transform, fav);
                 UI.Place(hi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(34, 34));
                 var lb = UI.Button(nameRow, lk ? "Locked" : "Lock", () => { bool on = HeroExtras.ToggleLock(c.id); GameRoot.I.Toast(on ? "Locked: Auto team keeps " + c.ShortName + " in place" : "Unlocked"); Rebuild(); }, lk ? BtnStyle.ChipOn : BtnStyle.Chip, 20);
                 UI.Size(lb, 110, 60);
@@ -508,7 +508,7 @@ namespace Aetherweave
             UI.Size(card, -1, 100);
             UI.Outline(card, UI.Gold, 2);
             var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = open ? 1 : 0.6f;
-            var star = UI.Image(card.transform, UI.Gold, UI.Star, "Star");
+            var star = UI.StarImage(card.transform, UI.Gold);
             UI.Place(star.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(26, 0), new Vector2(48, 48));
             var t = UI.Text(card.transform, "Bonus story · " + b.story.title, 30, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold); UI.Fill(t.rectTransform, 96, 10, 260, 50);
             var stg = Game.DB.Stage(b.stage);

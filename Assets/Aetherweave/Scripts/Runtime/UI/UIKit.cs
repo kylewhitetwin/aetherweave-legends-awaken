@@ -80,7 +80,11 @@ namespace Aetherweave
         public static Sprite InlayLarge, InlaySmall, Meander, StoneTile, WallTile, TopBar;
         /// <summary>Painted ornaments (own colours): sun medallion, glyph ring, battle skill rims, red banner, settings gear,
         /// and hero card frames by rarity (index 0 = 3-star, 1 = 4-star, 2 = 5-star). Null when missing.</summary>
-        public static Sprite GemIcon, GoldIcon, StaminaIcon;   // painted currency marks for counters and prices
+        public static Sprite GemIcon, GoldIcon, StaminaIcon;
+        // painted controls and symbols (each falls back to the drawn shape or text when missing)
+        public static Sprite StarFilled, StarEmpty, HeartFilled, HeartEmpty, NotifDot, Advantage;
+        public static Sprite CtlClose, CtlBack, CtlNext, CtlPlus, CtlInfo, CtlCheck, CtlAuto, CtlSpeed, CtlRetreat, CtlSkip, CtlHide, CtlAdvance;
+        public static Sprite ToggleOn, ToggleOff, SliderThumb;   // painted currency marks for counters and prices
         public static Sprite SunMedallion, GlyphRing, SkillRim, SkillRimReady, BannerArt, SettingsIcon;
         public static Sprite[] CardFrames = new Sprite[3];
         /// <summary>The painted card frame for a rarity, or null.</summary>
@@ -149,6 +153,14 @@ namespace Aetherweave
             CardFrames = new[] { Slot("card_frame_3", null), Slot("card_frame_4", null), Slot("card_frame_5", null) };
             WallTile = Slot("temple_wall", null, true);
             GemIcon = Slot("cur_gem", null); GoldIcon = Slot("cur_gold", null); StaminaIcon = Slot("cur_stamina", null);
+            StarFilled = Slot("sym_star_filled", null); StarEmpty = Slot("sym_star_empty", null);
+            HeartFilled = Slot("sym_heart_filled", null); HeartEmpty = Slot("sym_heart_empty", null);
+            NotifDot = Slot("sym_notif_dot", null); Advantage = Slot("sym_advantage", null);
+            CtlClose = Slot("ctl_close", null); CtlBack = Slot("ctl_back", null); CtlNext = Slot("ctl_chevron_right", null);
+            CtlPlus = Slot("ctl_plus", null); CtlInfo = Slot("ctl_info", null); CtlCheck = Slot("ctl_check", null);
+            CtlAuto = Slot("ctl_auto", null); CtlSpeed = Slot("ctl_speed", null); CtlRetreat = Slot("ctl_retreat", null);
+            CtlSkip = Slot("ctl_skip", null); CtlHide = Slot("ctl_hide", null); CtlAdvance = Slot("ctl_advance", null);
+            ToggleOn = Slot("ctl_toggle_on", null); ToggleOff = Slot("ctl_toggle_off", null); SliderThumb = Slot("ctl_slider_thumb", null);
             Circle = Make(128, (x, y) => Edge(0.5f - Len(x - 0.5f, y - 0.5f), 128));
             Soft = Make(128, (x, y) => { float d = Len(x - 0.5f, y - 0.5f) * 2f; return Mathf.Clamp01(1f - d) * Mathf.Clamp01(1f - d); });
             Ring = Make(256, (x, y) => { float d = Len(x - 0.5f, y - 0.5f); return Mathf.Min(Edge(0.5f - d, 256), Edge(d - 0.47f, 256)); });
@@ -417,8 +429,33 @@ namespace Aetherweave
                 bool chip = style == BtnStyle.Chip || style == BtnStyle.ChipOn; // chips use the body face, like the kit
                 var t = Text(img.transform, label, fontSize, textColor, TextAnchor.MiddleCenter, !chip, FontStyle.Bold);
                 Fill(t.rectTransform, 10, 2, 10, 2);
+                ControlIcon(b, t, label);
             }
             return b;
+        }
+
+        /// <summary>Puts the painted control mark on buttons whose label names a common control:
+        /// "‹" and "›" become arrows alone; "‹ Heroes" gets a back arrow; Close, Auto, Skip, Retreat and Hide text get their marks.</summary>
+        static void ControlIcon(Button b, Text t, string label)
+        {
+            string l = label.Trim();
+            Sprite only = l == "‹" ? CtlBack : l == "›" ? CtlNext : null;
+            if (only != null)
+            {
+                t.text = "";
+                var ic = Image(b.transform, Color.white, only, "Arrow"); ic.preserveAspect = true; ic.raycastTarget = false;
+                ic.rectTransform.anchorMin = new Vector2(0.18f, 0.18f); ic.rectTransform.anchorMax = new Vector2(0.82f, 0.82f);
+                ic.rectTransform.offsetMin = ic.rectTransform.offsetMax = Vector2.zero;
+                return;
+            }
+            Sprite mark = null;
+            if (l.StartsWith("‹ ") && CtlBack != null) { mark = CtlBack; t.text = l.Substring(2); }
+            else if (l == "Close") mark = CtlClose;
+            else if (l == "Auto") mark = CtlAuto;
+            else if (l == "Retreat") mark = CtlRetreat;
+            else if (l == "Hide text") mark = CtlHide;
+            else if ((l == "Skip" || l == "Skip  ›") && CtlSkip != null) { mark = CtlSkip; t.text = "Skip"; }
+            if (mark != null) IconLabel(b, mark, Phone ? 36 : 30);
         }
 
         /// <summary>Face gradient, trim and label colours for each button role, straight from the kit.</summary>
@@ -653,11 +690,30 @@ namespace Aetherweave
             HLayout(row, 1);
             for (int i = 0; i < n; i++)
             {
-                var s = Image(row, c ?? RarityColor(5), Star, "Star");
+                var s = StarImage(row, c ?? RarityColor(5));
                 Size(s, size, size);
             }
             Size(row, n * (size + 1), size);
             return row;
+        }
+
+        /// <summary>A star: the painted gold star (tinted toward c when c isn't gold), or the drawn one.</summary>
+        public static Image StarImage(Transform parent, Color c)
+        {
+            if (StarFilled == null) return Image(parent, c, Star, "Star");
+            bool gold = Mathf.Abs(c.r - Gold.r) + Mathf.Abs(c.g - Gold.g) + Mathf.Abs(c.b - Gold.b) < 0.08f;
+            var s = Image(parent, gold ? Color.white : Color.Lerp(Color.white, c, 0.7f), StarFilled, "Star");
+            s.preserveAspect = true;
+            return s;
+        }
+
+        /// <summary>A heart: the painted filled or empty heart, or the drawn one.</summary>
+        public static Image HeartImage(Transform parent, bool filled)
+        {
+            var sp = filled ? HeartFilled : HeartEmpty;
+            if (sp == null) return Image(parent, filled ? Pink : new Color(1, 1, 1, 0.18f), Heart, "Heart");
+            var h = Image(parent, Color.white, sp, "Heart"); h.preserveAspect = true;
+            return h;
         }
 
         public static RectTransform Hearts(Transform parent, int filled, int total, float size)
@@ -666,7 +722,7 @@ namespace Aetherweave
             HLayout(row, 3);
             for (int i = 0; i < total; i++)
             {
-                var s = Image(row, i < filled ? Pink : new Color(1, 1, 1, 0.18f), Heart, "Heart");
+                var s = HeartImage(row, i < filled);
                 Size(s, size, size);
             }
             Size(row, total * (size + 3), size);
