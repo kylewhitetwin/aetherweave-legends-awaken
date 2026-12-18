@@ -234,10 +234,10 @@ namespace Aetherweave
             {
                 var fav = UI.HeartImage(tile.transform, true); fav.name = "Favourite";
                 UI.Place(fav.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(22, -22), new Vector2(30, 30));
-                var ft = UI.Tag(tile.transform, "Favourite", UI.Pink);
-                var frt = (RectTransform)ft.transform.parent;
-                frt.anchorMin = frt.anchorMax = new Vector2(0.5f, 0); frt.anchoredPosition = new Vector2(0, -4);
-                frt.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                // the tag sat on top of the tile's text; a small label in the top-right corner instead
+                var ft = UI.Text(tile.transform, "Favourite", 16, UI.Pink, TextAnchor.UpperRight, false, FontStyle.Bold);
+                UI.Place(ft.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-8, -6), new Vector2(100, 22));
+                ft.raycastTarget = false;
             }
             UI.Click(tile, () => { pick = g; Rebuild(); });
         }
