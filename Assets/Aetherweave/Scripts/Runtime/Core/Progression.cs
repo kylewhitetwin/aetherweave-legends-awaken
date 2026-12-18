@@ -284,6 +284,7 @@ namespace Aetherweave
             if (s.loginDate == Game.Today) return 0;
             s.loginDate = Game.Today;
             s.loginDay = s.loginDay % 7 + 1;
+            s.loginsEver++;
             var fangs = Game.DB.loginFangs;
             int f = fangs != null && fangs.Length >= s.loginDay ? fangs[s.loginDay - 1] : 2;
             s.fangCrystals += f;

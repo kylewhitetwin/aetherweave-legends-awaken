@@ -7761,6 +7761,336 @@
      "choices": []
     }
    ]
+  },
+  {
+   "id": "bonus_lucien",
+   "owner": "",
+   "episode": -1,
+   "title": "An Oath Remade",
+   "background": "camp",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Lucien kneels at the edge of camp, his sword laid flat across his palms. He has been there since dawn.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "Weaver. I swore an oath to a voice in the dark, and it made me a gatekeeper for a thief. A knight must not be without an oath for long.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "So I would swear a new one. To you.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "lucien",
+     "text": "",
+     "choices": [
+      {
+       "text": "Swear it to the team, not to me.",
+       "reply": "...To all of them? Then I shall need a great deal more bowing. I accept."
+      },
+      {
+       "text": "I don't need a knight. I need a friend.",
+       "reply": "A friend. That is a harder oath than any I have taken. I shall do my best."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Is he going to bow to ME? He's going to bow to me. Sir Lucien, bow to me!",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "Master Pip. A good day to you.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He bows. Pip squeaks with delight, and for the first time since the gate, Lucien laughs.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "bonus_griff",
+   "owner": "",
+   "episode": -1,
+   "title": "Paid in Full",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Griff drops a heavy purse on your table. It clinks. Some of the coins are definitely not from this realm.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "griff",
+     "text": "Heh. That's for the unbinding. Griff Hollowfang pays his debts. Usually. Eventually.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "griff",
+     "text": "",
+     "choices": [
+      {
+       "text": "Keep it. Friends don't keep tabs.",
+       "reply": "Friends, huh? ...That's a new kind of contract. No coin, no exit clause. Heh. Scary."
+      },
+      {
+       "text": "Where did you even get this?",
+       "reply": "You don't want to know. Okay, you want to know. A goblin. A very rude goblin."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "griff",
+     "text": "Look. The silk itched, but the worst part was being quiet. Never been quiet in my life.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "griff",
+     "text": "So if I'm loud in the lodge at three in the morning? That's me celebrating. Don't take it personal.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He leaves the purse anyway. Inside, under the coins, is a crooked little drawing of the whole team, Griff in the middle, laughing.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "bonus_ishan",
+   "owner": "",
+   "episode": -1,
+   "title": "The Map of Us",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Ishan has covered the lodge floor in charts. He is lying among them, staring at the ceiling.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ishan",
+     "text": "For months I drew maps of every thread in the world. Where to cut. Where to pull. I was very thorough.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ishan",
+     "text": "I would like to draw something else now. Something that is not for him.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "ishan",
+     "text": "",
+     "choices": [
+      {
+       "text": "Draw us a map of the lodge.",
+       "reply": "The lodge? It has four rooms and Pip in all of them. ...Yes. That is exactly what I need."
+      },
+      {
+       "text": "Draw the stars instead.",
+       "reply": "The stars. Yes. They never asked me to cut anything."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "By nightfall, a new map hangs above the fireplace. Every hero has a little star. At the centre, one word in careful ink: Home.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ishan",
+     "text": "Lost? Never. Not anymore.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "bonus_marrek",
+   "owner": "",
+   "episode": -1,
+   "title": "No Refunds",
+   "background": "depths",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Strange things keep appearing in the lodge. A pearl in Hector's boot. A violin string for Noct. A jar of honey on Brannoc's pillow.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Marrek! Did you smuggle things INTO the lodge?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Allegedly. Look, I spent weeks moving stolen threads for a man with moth wings. I'm doing reverse smuggling now. It's very wholesome.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "marrek",
+     "text": "",
+     "choices": [
+      {
+       "text": "Is any of it stolen?",
+       "reply": "Only slightly. The pearl belonged to a crab. The crab owed me money."
+      },
+      {
+       "text": "Thank you, Marrek.",
+       "reply": "Don't thank me. If anyone asks, I was never here."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "There's one more delivery. For you, Weaver. No refunds, no returns.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's a small bottle of seawater with a paper boat inside. On the sail: 'Thanks for the ride home.'",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "bonus_hildergrant",
+   "owner": "",
+   "episode": -1,
+   "title": "Double or Nothing",
+   "background": "home",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Hildergrant shuffles his cards at the shop counter after closing. He deals you a hand without asking.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "One game, Weaver. I owe you one, after betting myself away like a fool.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Want to know a secret? I wasn't brave in the Vault. I was terrified. Betting is what I do when I'm scared. It feels like choosing.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "hildergrant",
+     "text": "",
+     "choices": [
+      {
+       "text": "Then don't be scared alone next time.",
+       "reply": "...That's a terrible bet for you. Everyone's always scared around me. But fine. Deal."
+      },
+      {
+       "text": "You still saved us time.",
+       "reply": "I did, didn't I? Ha. The house always wins, eventually."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You win the hand. Hildergrant groans dramatically and slides a card across the counter. It's a Daily Deal coupon, signed.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Don't tell anyone I lost on purpose. I have a reputation.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "bonus_brannoc",
+   "owner": "",
+   "episode": -1,
+   "title": "Honey Bread for a Year",
+   "background": "camp",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The whole camp smells of honey. Brannoc has been baking since before sunrise, and there is bread on every flat surface.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "I promised. Honey bread every day for a year. This is... maybe a week's worth? I got carried away.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "A WEEK? Brannoc, there's bread in the weapon rack.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "brannoc",
+     "text": "I hit people I love while I was bound. I can't stop thinking about it. Baking helps. My hands want to make things now, not break them.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "brannoc",
+     "text": "",
+     "choices": [
+      {
+       "text": "Nobody blames you.",
+       "reply": "...You really mean that. Thank you. I'll try to believe it, one loaf at a time."
+      },
+      {
+       "text": "Then teach us to bake.",
+       "reply": "Oh! Yes! Everyone, aprons! Pip, not on your head!"
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "By evening, the camp is covered in flour, the bread is lopsided, and Brannoc is smiling the way he did before the threads.",
+     "choices": []
+    }
+   ]
   }
  ],
  "banners": [
@@ -11774,5 +12104,37 @@
     "boss": "ev_shadowtezca"
    }
   ]
- }
+ },
+ "bonusStories": [
+  {
+   "hero": "lucien",
+   "stage": "2-6",
+   "story": "bonus_lucien"
+  },
+  {
+   "hero": "griff",
+   "stage": "3-3",
+   "story": "bonus_griff"
+  },
+  {
+   "hero": "ishan",
+   "stage": "3-6",
+   "story": "bonus_ishan"
+  },
+  {
+   "hero": "marrek",
+   "stage": "4-3",
+   "story": "bonus_marrek"
+  },
+  {
+   "hero": "hildergrant",
+   "stage": "4-6",
+   "story": "bonus_hildergrant"
+  },
+  {
+   "hero": "brannoc",
+   "stage": "5-3",
+   "story": "bonus_brannoc"
+  }
+ ]
 }

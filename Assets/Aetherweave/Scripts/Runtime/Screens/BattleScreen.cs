@@ -20,6 +20,9 @@ namespace Aetherweave
             public Vector2 home;
             public float phase, bob, w, h;
             public bool ultWasReady;
+            public Image turnArrow;
+            public Vector2 knock;
+            public bool skillWasReady = true, skillJustReady;
         }
 
         static bool auto, fast;
@@ -398,6 +401,13 @@ namespace Aetherweave
             v.marker = UI.Image(v.rt, new Color32(255, 90, 74, 255), UI.Diamond, "Target");
             UI.Place(v.marker.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0), new Vector2(0, 8), new Vector2(30, 30));
             UI.Outline(v.marker, Color.white, 2);
+            // whose turn it is: a gold arrow bobbing over the acting fighter
+            v.turnArrow = UI.Image(v.rt, UI.Gold, UI.Triangle, "TurnArrow");
+            UI.Place(v.turnArrow.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, 52), new Vector2(34, 40));
+            v.turnArrow.rectTransform.localEulerAngles = new Vector3(0, 0, -90);
+            UI.Shadow(v.turnArrow, 3);
+            v.turnArrow.raycastTarget = false;
+            v.turnArrow.gameObject.SetActive(false);
             v.weak = UI.Image(v.rt, new Color32(255, 208, 74, 255), UI.RoundedSmall, "Weak");
             UI.Place(v.weak.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(10, -8), new Vector2(78, 28));
             var wt = UI.Text(v.weak.transform, "WEAK", 17, new Color32(58, 26, 0, 255), TextAnchor.MiddleCenter, false, FontStyle.Bold); UI.Fill(wt.rectTransform);
@@ -437,6 +447,13 @@ namespace Aetherweave
             v.frame.color = cur ? Color.white : ElementInfo.Color(u.element);
             v.glow.color = ElementInfo.Color(u.element) * new Color(1, 1, 1, cur ? 0.85f : 0.4f);
             v.marker.gameObject.SetActive(!u.isHero && u == selected && !u.dead);
+            if (v.turnArrow != null) v.turnArrow.gameObject.SetActive(cur && !ended);
+            if (u.isHero)
+            {
+                bool sready = !u.dead && u.cooldown <= 0;
+                if (sready && !v.skillWasReady) SkillReady(v);
+                v.skillWasReady = sready;
+            }
             if (v.aura != null) v.aura.gameObject.SetActive(u.defending && !u.dead);
             if (v.ultGlow != null)
             {
@@ -510,6 +527,20 @@ namespace Aetherweave
                 if (i == 0) UI.Outline(holder, Color.white, 4);
                 var pb = Widgets.PortraitBox(holder.transform, u.Art, u.Tint);
                 UI.Fill(pb.rectTransform, 4, 4, 4, 4);
+                if (i < 2)
+                {
+                    var tag = UI.Image(holder.transform, i == 0 ? (Color)UI.Gold : new Color(0.08f, 0.04f, 0.12f, 0.9f), UI.Pill, "Tag");
+                    tag.raycastTarget = false;
+                    UI.Place(tag.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 4), new Vector2(i == 0 ? 76 : 62, 24));
+                    var tt = UI.Text(tag.transform, i == 0 ? "NOW" : "NEXT", i == 0 ? 17 : 15, i == 0 ? (Color)new Color32(58, 26, 0, 255) : Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                    UI.Fill(tt.rectTransform);
+                }
+                if (i == 0 && order.Count > 1)
+                {
+                    // a chevron after the acting fighter: everything to its right waits in line
+                    var ch = UI.Image(timeline, new Color(1, 1, 1, 0.55f), UI.Triangle, "Then");
+                    UI.Size(ch, 18, 26); ch.raycastTarget = false;
+                }
                 var ei = UI.ElementIcon(holder.transform, u.element, i == 0 ? 30 : 24);
                 ei.raycastTarget = false;
                 UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(3, -3), new Vector2(i == 0 ? 30 : 24, i == 0 ? 30 : 24));
@@ -649,6 +680,8 @@ namespace Aetherweave
             ultLabel.text = u.hero.ultimate.name;
             skillShade.gameObject.SetActive(u.cooldown > 0);
             skillCd.text = u.cooldown.ToString();
+            UnitView me;
+            if (views.TryGetValue(u.uid, out me) && me.skillJustReady && u.cooldown <= 0) { me.skillJustReady = false; PulseButton(skillBtn, ElementInfo.Color(u.element)); }
             skillBtn.transform.parent.GetComponentsInChildren<UIGradient>(true)[0].top = ElementInfo.Color(u.element);
             skillBtn.GetComponent<Image>().SetVerticesDirty();
             ultFill.fillAmount = u.energy / Cfg.ultimateCost;
@@ -674,8 +707,8 @@ namespace Aetherweave
                     case BattleEventType.SkillCast:
                         if (e.effect != null) AudioManager.I.PlayEffect(e.effect); else AudioManager.I.Sfx("skill");
                         if (e.source != null) Voice.Exclaim(e.source.isHero ? e.source.hero : e.source.enemy != null ? e.source.enemy.bossHero : null, VoiceMood.Shout, e.source.isHero ? 1f : 0.85f);
-                        if (sv != null) Popup(sv, e.text, UI.GoldLight, 26);
-                        yield return Wait(0.15f);
+                        if (sv != null) { Popup(sv, e.text, UI.GoldLight, 28); CastCharge(sv, col); }
+                        yield return Wait(0.32f);
                         break;
                     case BattleEventType.UltimateCast:
                         yield return CutIn(e.source, e.text);
@@ -718,14 +751,17 @@ namespace Aetherweave
                         Haptics.Hit(e.crit);
                         if (e.weak) AudioManager.I.Sfx("weak");
                         Hurt(tv);
+                        Impact(tv, sv, col, e.crit, e.weak);
                         if (e.crit || (e.effect != null && e.effect.screenShake > 0.3f)) Shake(e.effect != null ? e.effect.screenShake : 0.4f);
                         Refresh(tv);
                         damageInRow++;
+                        // hit-stop: a beat's pause makes the blow land
+                        if (damageInRow == 1 || e.crit) yield return Wait(e.crit ? 0.1f : 0.05f);
                         yield return Wait(damageInRow > 1 ? 0.12f : 0.08f);
                         break;
                     case BattleEventType.Heal:
                         if (tv == null) break;
-                        Burst(tv, col, null); Popup(tv, "+" + e.amount, UI.Green, 32); AudioManager.I.Sfx("heal"); Refresh(tv);
+                        Burst(tv, col, null); Rising(tv, UI.Green, false, 7); Popup(tv, "+" + e.amount, UI.Green, 32); AudioManager.I.Sfx("heal"); Refresh(tv);
                         yield return Wait(0.06f);
                         break;
                     case BattleEventType.Shield:
@@ -736,6 +772,7 @@ namespace Aetherweave
                     case BattleEventType.Buff:
                         if (tv == null) break;
                         Popup(tv, e.text + (e.amount > 0 ? " ↑" : " ↓"), new Color32(255, 176, 224, 255), 22);
+                        Rising(tv, e.amount > 0 ? new Color32(126, 224, 160, 255) : new Color32(255, 120, 110, 255), true, 4, e.amount < 0);
                         AudioManager.I.Sfx(e.amount > 0 ? "buff" : "debuff"); Refresh(tv);
                         break;
                     case BattleEventType.Taunt:
@@ -764,6 +801,141 @@ namespace Aetherweave
             }
             v.home = Vector2.zero;
             v.rt.localScale = Vector3.one;
+        }
+
+        /// <summary>A blow landing: a white flash on the portrait, a shockwave ring, a slash streak (two on a crit) and a knock back.</summary>
+        void Impact(UnitView tv, UnitView sv, Color c, bool crit, bool weak)
+        {
+            var frame = tv.frame != null ? tv.frame.rectTransform : tv.rt;
+            var white = UI.Image(frame, Color.white, UI.Rounded, "HitFlash");
+            UI.Fill(white.rectTransform, 4, 4, 4, 4); white.raycastTarget = false;
+            UI.Tween(0.16f, k => { if (white != null) white.color = new Color(1, 1, 1, 0.75f * (1 - k)); }, () => { if (white != null) Object.Destroy(white.gameObject); });
+            var ring = UI.Image(tv.rt, c, UI.Ring, "Shock");
+            ring.raycastTarget = false;
+            ring.rectTransform.anchorMin = ring.rectTransform.anchorMax = new Vector2(0.5f, 0.62f);
+            float big = crit ? 360 : weak ? 290 : 230;
+            UI.Tween(0.32f / Speed, k =>
+            {
+                if (ring == null) return;
+                ring.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(50, big, UI.EaseOut(k));
+                ring.color = new Color(Mathf.Min(1, c.r + 0.4f), Mathf.Min(1, c.g + 0.4f), Mathf.Min(1, c.b + 0.4f), 0.9f * (1 - k));
+            }, () => { if (ring != null) Object.Destroy(ring.gameObject); });
+            for (int i = 0; i < (crit ? 2 : 1); i++)
+            {
+                var sl = UI.Image(tv.rt, Color.white, UI.Pill, "Slash");
+                sl.raycastTarget = false;
+                sl.rectTransform.anchorMin = sl.rectTransform.anchorMax = new Vector2(0.5f, 0.62f);
+                sl.rectTransform.localEulerAngles = new Vector3(0, 0, (i == 0 ? 35 : -35) + Random.Range(-8f, 8f));
+                float delay = i * 0.06f;
+                UI.Tween((0.2f + delay) / Speed, k =>
+                {
+                    if (sl == null) return;
+                    float q = Mathf.Clamp01((k * (0.2f + delay) - delay) / 0.2f);
+                    sl.rectTransform.sizeDelta = new Vector2(Mathf.Lerp(20, tv.w * 1.5f, UI.EaseOut(q)), Mathf.Lerp(14, 4, q));
+                    sl.color = new Color(1, 1, 0.92f, q <= 0 ? 0 : 1 - q * q);
+                }, () => { if (sl != null) Object.Destroy(sl.gameObject); });
+            }
+            float dir = tv.unit.isHero ? -1 : 1;
+            float push = crit ? 46 : 26;
+            UI.Tween(0.24f / Speed, k => { if (tv.rt != null) tv.knock = new Vector2(dir * push * Mathf.Sin(Mathf.PI * Mathf.Sqrt(k)) * (1 - k * 0.3f), 0); }, () => tv.knock = Vector2.zero);
+        }
+
+        /// <summary>The caster gathers power: sparks rush in, a ring rises at their feet and they swell for a moment.</summary>
+        void CastCharge(UnitView v, Color c)
+        {
+            float d = 0.3f / Speed;
+            for (int i = 0; i < 10; i++)
+            {
+                var p = UI.Image(v.rt, c, UI.Circle, "Charge");
+                p.raycastTarget = false;
+                p.rectTransform.anchorMin = p.rectTransform.anchorMax = new Vector2(0.5f, 0.6f);
+                float s = Random.Range(10f, 20f);
+                p.rectTransform.sizeDelta = new Vector2(s, s);
+                float ang = i * Mathf.PI * 2 / 10 + Random.Range(-0.2f, 0.2f), dist = Random.Range(170f, 240f);
+                var from = new Vector2(Mathf.Cos(ang), Mathf.Sin(ang)) * dist;
+                UI.Tween(d, k =>
+                {
+                    if (p == null) return;
+                    p.rectTransform.anchoredPosition = from * (1 - UI.EaseOut(k));
+                    p.color = new Color(Mathf.Min(1, c.r + 0.3f), Mathf.Min(1, c.g + 0.3f), Mathf.Min(1, c.b + 0.3f), Mathf.Sin(k * Mathf.PI));
+                }, () => { if (p != null) Object.Destroy(p.gameObject); });
+            }
+            var ring = UI.Image(v.rt, c, UI.Ring, "CastRing");
+            ring.raycastTarget = false;
+            ring.rectTransform.anchorMin = ring.rectTransform.anchorMax = new Vector2(0.5f, 0.1f);
+            UI.Tween(d * 1.6f, k =>
+            {
+                if (ring == null) return;
+                ring.rectTransform.sizeDelta = new Vector2(Mathf.Lerp(v.w * 1.4f, v.w * 0.6f, k), Mathf.Lerp(60, 26, k));
+                ring.rectTransform.anchoredPosition = new Vector2(0, Mathf.Lerp(0, v.h * 0.9f, UI.EaseOut(k)));
+                ring.color = new Color(c.r, c.g, c.b, 1 - k);
+            }, () => { if (ring != null) Object.Destroy(ring.gameObject); });
+            var rt = v.rt;
+            UI.Tween(d * 1.4f, k => { if (rt != null) rt.localScale = Vector3.one * (1 + 0.12f * Mathf.Sin(Mathf.PI * k)); }, () => { if (rt != null) rt.localScale = Vector3.one; });
+        }
+
+        /// <summary>Small shapes drifting up (heals, buffs) or down (debuffs) from a fighter.</summary>
+        void Rising(UnitView v, Color c, bool arrows, int n, bool down = false)
+        {
+            for (int i = 0; i < n; i++)
+            {
+                var p = UI.Image(v.rt, c, arrows ? UI.Triangle : UI.Circle, "Rise");
+                p.raycastTarget = false;
+                p.rectTransform.anchorMin = p.rectTransform.anchorMax = new Vector2(0.5f, down ? 0.85f : 0.25f);
+                float s = arrows ? 30 : Random.Range(10f, 18f);
+                p.rectTransform.sizeDelta = new Vector2(s, arrows ? s * 1.1f : s);
+                if (arrows) p.rectTransform.localEulerAngles = new Vector3(0, 0, down ? -90 : 90);
+                float x = Random.Range(-v.w * 0.4f, v.w * 0.4f), delay = i * 0.08f, rise = Random.Range(120f, 200f) * (down ? -1 : 1);
+                float d = (0.6f + delay) / Mathf.Sqrt(Speed);
+                UI.Tween(d, k =>
+                {
+                    if (p == null) return;
+                    float q = Mathf.Clamp01((k * (0.6f + delay) - delay) / 0.6f);
+                    p.rectTransform.anchoredPosition = new Vector2(x, rise * UI.EaseOut(q));
+                    p.color = new Color(c.r, c.g, c.b, q <= 0 ? 0 : Mathf.Sin(q * Mathf.PI));
+                }, () => { if (p != null) Object.Destroy(p.gameObject); });
+            }
+        }
+
+        /// <summary>The skill is off cooldown: a two-ring flare, a burst of light and a banner over the hero.</summary>
+        void SkillReady(UnitView v)
+        {
+            v.skillJustReady = true;
+            var c = ElementInfo.Color(v.unit.element);
+            for (int i = 0; i < 2; i++)
+            {
+                var ring = UI.Image(v.rt, i == 0 ? UI.Gold : c, UI.Ring, "ReadyRing");
+                ring.raycastTarget = false;
+                ring.rectTransform.anchorMin = ring.rectTransform.anchorMax = new Vector2(0.5f, 0.6f);
+                float delay = i * 0.12f;
+                UI.Tween(0.7f + delay, k =>
+                {
+                    if (ring == null) return;
+                    float q = Mathf.Clamp01((k * (0.7f + delay) - delay) / 0.7f);
+                    ring.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(v.w * 0.5f, v.w * 2.2f, UI.EaseOut(q));
+                    ring.color = new Color(ring.color.r, ring.color.g, ring.color.b, q <= 0 ? 0 : 1 - q);
+                }, () => { if (ring != null) Object.Destroy(ring.gameObject); });
+            }
+            Burst(v, UI.Gold, null);
+            Rising(v, UI.GoldLight, false, 8);
+            Popup(v, "Skill ready!", UI.Gold, 30);
+            AudioManager.I.Sfx("charge");
+        }
+
+        /// <summary>A button that has just become usable bounces and throws off a ring.</summary>
+        void PulseButton(Button b, Color c)
+        {
+            if (b == null) return;
+            var rt = b.GetComponent<RectTransform>();
+            var ring = UI.Image(rt, c, UI.Ring, "Pulse");
+            ring.raycastTarget = false;
+            UI.Fill(ring.rectTransform);
+            UI.Tween(0.7f, k =>
+            {
+                if (rt == null) return;
+                rt.localScale = Vector3.one * (1 + 0.18f * Mathf.Sin(Mathf.PI * Mathf.Min(1, k * 2)) );
+                if (ring != null) { ring.rectTransform.localScale = Vector3.one * Mathf.Lerp(1f, 1.9f, UI.EaseOut(k)); ring.color = new Color(c.r, c.g, c.b, 1 - k); }
+            }, () => { if (rt != null) rt.localScale = Vector3.one; if (ring != null) Object.Destroy(ring.gameObject); });
         }
 
         void Popup(UnitView v, string s, Color c, int size)
@@ -988,7 +1160,7 @@ namespace Aetherweave
                 int levelsUp = Account.AddXp(20 + stage.level * 2);
                 bool first = !Game.Save.cleared.Contains(stage.id);
                 if (first) Game.Save.cleared.Add(stage.id);
-                int gems = first ? cfg.firstClearGems : cfg.repeatGems;
+                int gems = first ? cfg.firstClearGems : Game.RepeatGems();
                 int gold = cfg.goldBase + stage.level * cfg.goldPerLevel;
                 int xp = cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel;
                 if (first) xp = Mathf.RoundToInt(xp * Mathf.Max(1f, cfg.firstClearXpMultiplier));
@@ -1016,13 +1188,17 @@ namespace Aetherweave
                 var title = GameRoot.ModalTitle(m, "Victory");
                 title.fontSize = 64;
                 GameRoot.ModalText(m, stage.id + " · " + stage.displayName, 26, UI.Mute);
-                string rewards = "Aether Gems  <b>+" + gems + "</b>" + (first ? "  <color=#ffc54a>(first clear)</color>" : "") +
+                int gemsLeft = Game.RepeatGemsLeft();
+                string rewards = "Aether Gems  <b>+" + gems + "</b>" + (first ? "  <color=#ffc54a>(first clear)</color>" : gemsLeft >= 0 ? "  <color=#bdb0c9>(" + (gems == 0 ? "daily repeat gems used up" : gemsLeft + " gem repeats left today") + ")</color>" : "") +
                                  "\nGold  <b>+" + gold + "</b>\nHero EXP  <b>+" + xp + "</b> each\nBond  <b>+" + cfg.bondPerBattle + "</b> each";
                 if (levelled.Count > 0) rewards += "\n<color=#7ee0a0>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>";
                 if (bonds.Count > 0) rewards += "\n<color=#ff6a8a>Bond up: " + string.Join(", ", bonds.ToArray()) + "</color>";
                 rewards += "\nAccount EXP  <b>+" + (20 + stage.level * 2) + "</b>" + (levelsUp > 0 ? "  <color=#7ee0a0>Account level " + Account.Level + "! Stamina refilled</color>" : "");
+                if (first) foreach (var bs in Game.DB.bonusStories)
+                    if (bs != null && bs.stage == stage.id && bs.hero != null && bs.story != null)
+                        rewards += "\n<color=#ffc54a>Bonus story unlocked: " + bs.hero.ShortName + " · " + bs.story.title + "</color> <size=20>(hero page > Bond & Stories)</size>";
                 var rt = UI.Text(m, rewards, 28, UI.Ink, TextAnchor.UpperCenter);
-                UI.Size(rt, -1, 260);
+                UI.Size(rt, -1, Mathf.Max(260, 36 * (rewards.Split('\n').Length) + 12));
                 // during the tutorial, a clear that unlocks something sends you to see it before the next stage
                 var opened = new List<string>();
                 if (Tutorial.Active) foreach (var r in Unlocks.Rules) if (r.stage == stage.id && !Game.Save.unlockSeen.Contains(r.feature.ToString())) opened.Add(r.name);
@@ -1204,7 +1380,8 @@ namespace Aetherweave
                 float speed = Mathf.Lerp(0.3f, Mathf.Max(0.05f, cfg.activeBobSpeed), v.bob);
                 v.phase += dt * speed * Mathf.PI * 2f;
                 float amp = Mathf.Lerp(cfg.idleBobHeight, cfg.activeBobHeight, v.bob);
-                v.rt.anchoredPosition = v.home + new Vector2(0, Mathf.Sin(v.phase) * amp);
+                v.rt.anchoredPosition = v.home + v.knock + new Vector2(0, Mathf.Sin(v.phase) * amp);
+                if (v.turnArrow != null && v.turnArrow.gameObject.activeSelf) v.turnArrow.rectTransform.anchoredPosition = new Vector2(0, 52 + Mathf.Abs(Mathf.Sin(t * 3.5f)) * 14);
                 if (v.marker.gameObject.activeSelf) v.marker.rectTransform.anchoredPosition = new Vector2(0, 8 + Mathf.Abs(Mathf.Sin(t * 4)) * 8);
                 if (v.ultGlow != null && v.ultGlow.gameObject.activeSelf)
                 {

@@ -12,9 +12,9 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG with anthrop
 | Phone pass 1 (fit to screen, tap effect, bigger tabs and touch areas, Back button, mini-game drag) | Built after the owner's first phone screenshots. Not yet re-checked on the phone. |
 | Phone pass 2 (Settings, long-press details, vibration, backup codes, notifications, mail) | Compiles and passes tests. **Not yet run in Unity or on a phone.** |
 | Voices, legacy cleanup, shop keepers | Compiles and passes tests. **Not yet run in Unity.** A listening preview of the voices was approved for a trial. |
-| Checks | `Tools/compile_check.sh` OK, `Tools/sim/test.sh` 63/63 pass, Android-only code compiles against stand-ins, and the simulators show unchanged balance. |
+| Checks | `Tools/compile_check.sh` OK, `Tools/sim/test.sh` 78/78 pass, Android-only code compiles against stand-ins, and the simulators show unchanged balance. |
 
-**First thing next session:** ask the owner to open Unity, accept the **content update to v14** (skill cooldowns, the 1,000-gem economy, the 5-chapter campaign and the tutorial), use Account > Reset progress to play the tutorial from the start, let it import the Mobile Notifications package, build the APK, and send screenshots of Settings, a long-press in battle, the mailbox and the shop. Red errors in the Console come first.
+**First thing next session:** ask the owner to open Unity, accept the **content update to v17** (skill cooldowns, the 1,000-gem economy, the 5-chapter campaign and the tutorial), use Account > Reset progress to play the tutorial from the start, let it import the Mobile Notifications package, build the APK, and send screenshots of Settings, a long-press in battle, the mailbox and the shop. Red errors in the Console come first.
 
 ## The owner's rules and preferences (keep these)
 - **Every playable character is male.** Non-playable people mentioned in stories (mothers, a grandmother, a ship captain) can be any gender. Only playable heroes, and bosses based on them, must use male pronouns. The same goes for voices: they're pitched male (80-200 Hz).
@@ -159,6 +159,19 @@ The owner asked for a tutorial that eases players in and unlocks features throug
 - **Beginner banner** (`Tutorial.BeginnerPull`): shown first in Summon until used. Nine random 3★, then the pick. It doesn't touch any banner's pity, and the pick joins at the team's highest level. The pick list is every pool 4★ the player doesn't own (7, since Linden is a starter).
 - **Icons:** `ui_lock` and `ui_pointer` were added to `Tools/art/draw_icons.py`.
 
+## Weaver's Path, bonus stories, economy and battle feel (latest round)
+The owner picked items 3, 4, 8 and 10 from the "what next" list.
+- **Bonus stories (item 10):** each bound boss (Lucien 2-6, Griff 3-3, Ishan 3-6, Marrek 4-3, Hildergrant 4-6, Brannoc 5-3) has a free extra story (`bonus_*` in default_content.json, listed under `bonusStories`). It is **locked until that boss stage is cleared** and **costs no hearts or bond**. It sits on the hero page, Bond & Stories tab, right under the bond note, even for heroes you don't own. The first read pays the usual story gems (and bond if owned). The victory window names the story it unlocks. Code: `Game.BonusOpen/BonusRead/FinishBonus`, `GameDatabase.Bonus`, `HeroScreens.BonusCard`. Content version 17.
+- **Weaver's Path (item 4):** a 7-day beginner checklist (`Core/WeaversPath.cs`, `UI/WeaversPathUI.cs`). 28 missions, 4 a day; one more day opens each calendar day from the first time the Path is opened, and progress counts from the start, so missions can be finished early and claimed when their day opens. **24 claims give a 4-Star Selector** (new `ShopItemKind.Selector4`, used from Account > Inventory). It shows as a **Path** button with a red claim count at the top of Home's left column once Level up is unlocked, and goes away when everything is claimed. New save counters: `heartsEver`, `shopBuys`, `loginsEver`, `selectors4`, `pathStart`, `pathClaimed`, `pathFinal`. The power goals (7,000 and 10,000) come from the starter team's measured power (L20 6,587, L30 8,261, L40 9,933).
+- **Economy (item 3):** `Tools/sim/economy.py` simulates 90 days for three free players (Casual 10 min, Regular 30 min, Grinder 2 h a day) and accepts overrides like `dailyGems=300`.
+  - **Found and fixed:** campaign repeats cost no stamina and paid 25 gems each without limit, so a grinder got roughly 50% more pulls than a regular player. Now only the first **10 repeat clears a day** pay gems (`BattleConfig.repeatGemsDailyCap`, shown in the victory window). Gold from repeats is still unlimited.
+  - **Still very generous (owner's call):** with the cap, a casual player makes about 160 summons in week 1 and about 400 by day 30 (about 22 five-stars, 6 of the 10 different ones). The 500 daily gems, the 5% base rate with soft pity from 40 (a 5★ every 18 summons on average) and the 3,000 starting gems drive this. A stricter option was sent to the owner: `dailyGems=300 baseRate5=0.02 softPityStart=60 hardPity=80 chestGems=300` gives a casual about 9 five-stars by day 30. Nothing beyond the repeat cap was changed without the owner's say.
+- **Battle feel (item 8):**
+  - Hits: a white flash on the portrait, a shockwave ring in the element colour (bigger on weak hits and crits), a slash streak (two on a crit), a knock back and a short hit-stop (`BattleScreen.Impact`).
+  - Skills: the caster charges up (sparks rush in, a ring rises, a quick swell; `CastCharge`). Heals send green sparks up and buffs and debuffs send arrows up or down (`Rising`).
+  - Turn order: the timeline tags the first two fighters **NOW** and **NEXT**, with a chevron after the acting one, and a gold arrow bobs over the acting fighter on the field.
+  - Skill ready: when a hero's cooldown reaches 0, two rings flare, light bursts and "Skill ready!" pops up with a sound; on that hero's next turn the Skill button bounces and throws a ring (`SkillReady`, `PulseButton`).
+
 ## Key balance decisions (and why)
 - **Ascension:** +1.5% stats per rank, up to +9, +12 or +15 by rarity. Duplicates give 10, 20 or 40 Totems. (`HeroSave.awakening` and `awakeningBonus` are the ascension rank under an old name.)
 - **Character pity:** soft pity from summon 40, hard pity at 50, and a 5% base rate for 5★. **Weapon banner:** 8% 5★ and 25% 4★, hard pity at 40, and a 4★ every 8 summons.
@@ -180,7 +193,7 @@ The owner asked for a tutorial that eases players in and unlocks features throug
 1. **Phone pass 2, voices and shop keepers are untested in Unity or on the phone.** Expect a few layout overflows from the bigger text and the new popups. The Settings modal is the tallest new UI (about 900 of 984 units).
 2. **packages-lock.json** updates when Unity next opens and imports Mobile Notifications. Commit it afterwards.
 3. **Verdant roster gap:** 2 of the 5 Verdant heroes are Healers (Elden and Linden), so Prism Spire's Verdant-only floors from 15 up need one of them. Still undecided.
-4. **Economy pacing is unchecked:** gem, Fang Crystal and Totem income against costs (+15 on a 5★ needs 300 Totems). It needs a 30-90 day player simulation.
+4. **Economy is generous** (see the economy notes above). The owner hasn't yet chosen between the current numbers and the stricter option. Totems for +15 on a 5★ (210 Totems) aren't modelled in the sim yet.
 5. **The simulator plays on Auto with simple targeting,** so real players will find content a little easier than the numbers suggest.
 7. **The tutorial is untested in Unity.** Watch for: the spotlight lining up with its target after layout, a lesson waiting on a target that isn't on screen, and the guide panel covering something it shouldn't. `TutorialCoach.Update` drives everything; a step hides itself when its target is missing or covered by a modal.
 8. **Lucien as the beginner pick** is the weak choice for the campaign bosses (see above). Either buff 4★ Guardians a little or leave the picker's warning.
@@ -189,10 +202,10 @@ The owner asked for a tutorial that eases players in and unlocks features throug
 ## Suggested next steps
 1. **Phone test of the mobile update:** screenshots, Console errors, then fixes. Check that small text is readable and buttons are easy to tap.
 2. **Set the version to 0.2** and tag the release once the build is confirmed on the phone.
-3. **Economy simulation** and reward tuning.
-4. **Tutorial expansions** (ideas the owner was sent): a 7-day "Weaver's Path" beginner checklist with a 4★ selector at the end; 1-3 stage stars with chests; trial battles on banners; an optional element drill; Home companion tips; a "previously on" recap for returning players.
+3. **Economy decision:** keep the generous numbers or apply the stricter option (`Tools/sim/economy.py`).
+4. **Tutorial expansions** (ideas the owner was sent): 1-3 stage stars with chests; trial battles on banners; an optional element drill; Home companion tips; a "previously on" recap for returning players.
 5. **More content:** a second event with a new featured hero, more bond episodes, and art for Morrow and the elite monsters if wanted.
-6. **Polish:** battle animation and impact effects, more music, and real voice lines if wanted.
+6. **Polish:** check the new battle effects on the phone, more music, and real voice lines if wanted.
 7. **The UI redesign**, only when the owner asks. A directions canvas exists.
 
 ## Where things are

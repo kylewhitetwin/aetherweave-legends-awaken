@@ -194,6 +194,8 @@ namespace Aetherweave
         [Header("Rewards")]
         public int firstClearGems = 200;
         public int repeatGems = 25;
+        [Tooltip("Repeat clears that pay Aether Gems each day (campaign missions cost no stamina, so this keeps gem farming in check). 0 = no limit.")]
+        public int repeatGemsDailyCap = 10;
         public int goldBase = 300;
         public int goldPerLevel = 80;
         public int xpRewardBase = 60;

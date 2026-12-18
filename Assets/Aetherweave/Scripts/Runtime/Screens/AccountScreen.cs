@@ -364,6 +364,7 @@ namespace Aetherweave
             if (k == ShopItemKind.Totem3) return Game.DB.totem3Icon;
             if (k == ShopItemKind.Totem4) return Game.DB.totem4Icon;
             if (k == ShopItemKind.Totem5) return Game.DB.totem5Icon;
+            if (k == ShopItemKind.Selector4) return IconFor(ShopItemKind.Selector); // same token as the 5-Star Selector
             var shop = Game.DB.shop;
             if (shop != null) foreach (var i in shop.items) if (i != null && i.kind == k && i.icon != null) return i.icon;
             var ev = Game.DB.ActiveEvent;
@@ -403,6 +404,7 @@ namespace Aetherweave
             UI.Size(h2, -1, 50);
             var grid = Widgets.GridCols(content, new Vector2(240, 330), 10, 6, 10);
             Item(grid, ShopItemKind.Selector, "5-Star Selector", s.selectors, "Choose any 5-star hero from the standard banner.", "Choose", ShowSelector);
+            if (s.selectors4 > 0) Item(grid, ShopItemKind.Selector4, "4-Star Selector", s.selectors4, "Choose any 4-star hero from the standard banner.", "Choose", ShowSelector4);
             Item(grid, ShopItemKind.SummonTicket, "Summon Ticket", s.tickets, "Pays for one summon on any banner.", "Summon", () => GameRoot.I.Navigate(ScreenId.Summon));
             Item(grid, ShopItemKind.StaminaDrink, "Stamina Drink", s.staminaDrinks, "Restores " + (Game.DB.shop != null ? Game.DB.shop.staminaDrink : 60) + " stamina.", "Drink", () => { if (Account.UseDrink()) { AudioManager.I.Sfx("buff"); GameRoot.I.Toast("Stamina restored"); Rebuild(); } });
             Item(grid, ShopItemKind.XpTonic, "Wild Tonic", s.tonics, "+" + (Game.DB.shop != null ? Game.DB.shop.tonicXp : 400) + " EXP for one hero.", "Use", () => PickHero("Give a Wild Tonic to", c =>
@@ -545,7 +547,7 @@ namespace Aetherweave
         void Item(Transform grid, ShopItemKind kind, string name, int count, string desc, string verb, Action use)
         {
             var card = UI.Panel(grid, new Color32(26, 16, 40, 240));
-            if (kind == ShopItemKind.Selector && count > 0) UI.Outline(card, UI.Gold, 3);
+            if ((kind == ShopItemKind.Selector || kind == ShopItemKind.Selector4) && count > 0) UI.Outline(card, UI.Gold, 3);
             UI.Hold(card, () => ItemInfo.Show(kind, count));
             var icon = IconFor(kind);
             if (icon != null)
@@ -599,6 +601,36 @@ namespace Aetherweave
                 var ch = c;
                 bool owned = Game.Owned(c.id) != null;
                 Widgets.HeroCard(grid, c, () => ConfirmSelect(ch), false, false, false, false);
+                var card = grid.GetChild(grid.childCount - 1);
+                var tag = UI.Text(card, owned ? "Owned: +Totems" : "New", 18, owned ? UI.Mute : UI.Green, TextAnchor.UpperCenter, false, FontStyle.Bold);
+                UI.Shadow(tag, 2);
+                UI.Place(tag.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -6), new Vector2(190, 26));
+            }
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Later", GameRoot.I.CloseModal, BtnStyle.Dark), 220, 60);
+        }
+
+        /// <summary>The 4-Star Selector (from the Weaver's Path): pick any 4-star from the standard banner.</summary>
+        public static void ShowSelector4()
+        {
+            if (Game.Save.selectors4 <= 0) { GameRoot.I.Toast("You don't have a 4-Star Selector"); return; }
+            var pool = Shop.Selector4Pool();
+            var m = GameRoot.I.Modal(1500);
+            GameRoot.ModalTitle(m, "Choose a 4-star hero");
+            GameRoot.ModalText(m, "Any 4-star from the standard banner. A hero you already own gets his duplicate Totems instead.", 24, UI.Mute);
+            var grid = Widgets.GridOf(m, new Vector2(200, 268), pool.Count, 1400);
+            foreach (var c in pool)
+            {
+                var ch = c;
+                bool owned = Game.Owned(c.id) != null;
+                Widgets.HeroCard(grid, c, () => GameRoot.I.Confirm("Choose " + ch.displayName + "?", ch.title + ". This uses your 4-Star Selector and can't be undone.", "Choose", () =>
+                {
+                    if (!Shop.UseSelector4(ch)) { GameRoot.I.Toast("Couldn't use the selector"); return; }
+                    AudioManager.I.Sfx("reveal4");
+                    GameRoot.I.CloseAllModals();
+                    GameRoot.I.Toast(ch.displayName + " joined your roster!");
+                    GameRoot.I.Navigate(ScreenId.HeroDetail, ch);
+                }, "Back"), false, false, false, false);
                 var card = grid.GetChild(grid.childCount - 1);
                 var tag = UI.Text(card, owned ? "Owned: +Totems" : "New", 18, owned ? UI.Mute : UI.Green, TextAnchor.UpperCenter, false, FontStyle.Bold);
                 UI.Shadow(tag, 2);

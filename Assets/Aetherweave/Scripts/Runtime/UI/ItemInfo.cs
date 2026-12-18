@@ -16,6 +16,7 @@ namespace Aetherweave
                 case ShopItemKind.Gold: return "Gold";
                 case ShopItemKind.SummonTicket: return "Summon Ticket";
                 case ShopItemKind.Selector: return "5-Star Selector";
+                case ShopItemKind.Selector4: return "4-Star Selector";
                 case ShopItemKind.StaminaDrink: return "Stamina Drink";
                 case ShopItemKind.XpTonic: return "Wild Tonic";
                 case ShopItemKind.BondTreat: return "Honey Treat";
@@ -52,6 +53,9 @@ namespace Aetherweave
                 case ShopItemKind.Selector:
                     does = "Choose any 5-star hero from the standard banner and recruit them. Use it from Account > Inventory.";
                     get = "The Shop."; break;
+                case ShopItemKind.Selector4:
+                    does = "Choose any 4-star hero from the standard banner and recruit him (a hero you own gets Totems instead). Use it from Account > Inventory.";
+                    get = "Finishing the Weaver's Path."; break;
                 case ShopItemKind.StaminaDrink:
                     does = "Restores " + (db.shop != null ? db.shop.staminaDrink : 60) + " stamina right away. Stamina can go over the maximum this way.";
                     get = "The Shop and events."; break;

@@ -44,8 +44,22 @@ namespace Aetherweave
         {
             var bar = UI.Node("Corner", root);
             // a column down the left edge, clear of the companion's speech bubble
-            UI.Place(bar, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(110, 3 * 84 + 2 * 14));
+            bool path = WeaversPath.Available;
+            UI.Place(bar, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(110, (path ? 4 : 3) * 84 + (path ? 3 : 2) * 14));
             UI.VLayout(bar, 14);
+            if (path)
+            {
+                // the Weaver's Path: the 7-day beginner missions
+                var pb = RoundIcon(bar, "nav_campaign", "Path", WeaversPathUI.Show);
+                int ready = WeaversPath.Claimable();
+                if (ready > 0)
+                {
+                    var pd = UI.Image(pb.transform, UI.Red, UI.Circle, "Dot");
+                    UI.Place(pd.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-10, -8), new Vector2(30, 30));
+                    var pn = UI.Text(pd.transform, ready > 9 ? "9+" : ready.ToString(), 18, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                    UI.Fill(pn.rectTransform);
+                }
+            }
             RoundIcon(bar, "background", "Backdrop", PickBackground);
             RoundIcon(bar, "login", "Login", () => { if (Unlocks.Gate(Feature.Login)) ShowLogin(Game.Save.loginDay, false); });
             var mail = RoundIcon(bar, "mail", "Mail", MailUI.Show);

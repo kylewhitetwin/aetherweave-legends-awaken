@@ -139,4 +139,41 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   int hb=0; foreach(var id in new[]{"bram","hector","rowan","reyn"}) for(int i=0;i<5;i++) if(Game.Pet(id,out up)) hb++;
   Check(hb==10 && Game.HeartsLeftToday()==0 && Game.PetsLeft("reyn")==0 && Game.PetsLeftAll()==0,"the shared pool stops at 15 hearts a day across all heroes ("+(ha+hb)+")");
   SetSave.Invoke(null,new object[]{keep}); }
+// bonus stories: free, open once the hero's boss stage is cleared, pay once
+{ var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true);
+  var bs=Game.NewSave(); bs.allUnlocked=true; SetSave.Invoke(null,new object[]{bs}); bool up;
+  var sc=new StoryScene(); sc.id="bonus_test"; db.bonusStories.Add(new BonusStory{hero=CH["hector"],stage="2-6",story=sc});
+  Check(!Game.BonusOpen(CH["hector"]) && Game.DB.Bonus(CH["pip"])==null,"a bonus story is locked until its stage is cleared");
+  Game.Save.cleared.Add("2-6"); int gb=Game.Save.gems; int hearts=Game.HeartsLeftToday();
+  Check(Game.BonusOpen(CH["hector"]) && !Game.BonusRead(CH["hector"]),"clearing the boss stage opens the bonus story");
+  bool f1=Game.FinishBonus(CH["hector"],out up), f2=Game.FinishBonus(CH["hector"],out up);
+  Check(f1 && !f2 && Game.Save.gems==gb+db.storyFirstReadGems && Game.HeartsLeftToday()==hearts,"the bonus story pays once and costs no hearts");
+  db.bonusStories.Clear(); SetSave.Invoke(null,new object[]{keep}); }
+// repeat clears pay gems only for the first few each day
+{ var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true);
+  SetSave.Invoke(null,new object[]{Game.NewSave()}); int paid=0;
+  for(int i=0;i<15;i++) paid+=Game.RepeatGems();
+  Check(paid==db.battle.repeatGems*db.battle.repeatGemsDailyCap && Game.RepeatGemsLeft()==0,"repeat gems stop after "+db.battle.repeatGemsDailyCap+" clears a day ("+paid+")");
+  Game.Save.repeatGemsDate="2000-01-01"; Check(Game.RepeatGemsLeft()==db.battle.repeatGemsDailyCap && Game.RepeatGems()==db.battle.repeatGems,"the count resets the next day");
+  SetSave.Invoke(null,new object[]{keep}); }
+// Weaver's Path: days open one by one, claims pay once, 24 claims give the 4-Star Selector
+{ var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true);
+  var ws=Game.NewSave(); ws.allUnlocked=true; SetSave.Invoke(null,new object[]{ws});
+  Check(WeaversPath.All().Count==28 && WeaversPath.Available,"the path has 28 missions and opens with levelling up");
+  WeaversPath.Start(); Check(WeaversPath.DaysOpen()==1,"day 1 opens first");
+  Game.Save.pathStart=DateTime.Now.AddDays(-2).ToString("yyyy-MM-dd"); Check(WeaversPath.DaysOpen()==3,"two days later, three days are open");
+  Game.Save.pathStart=DateTime.Now.AddDays(-30).ToString("yyyy-MM-dd"); Check(WeaversPath.DaysOpen()==7,"it never opens more than seven days");
+  Game.Save.pathStart=DateTime.Now.ToString("yyyy-MM-dd");
+  WeaversPath.Mission c13=null, c16=null; foreach(var m in WeaversPath.All()){ if(m.id=="clear13") c13=m; if(m.id=="clear16") c16=m; }
+  Game.Save.cleared.Add("1-3"); Game.Save.cleared.Add("1-6"); int g0=Game.Save.gems;
+  Check(WeaversPath.CanClaim(c13) && !WeaversPath.CanClaim(c16) && WeaversPath.Done(c16),"a finished mission waits for its day before it can be claimed");
+  Check(WeaversPath.Claim(c13)!=null && WeaversPath.Claim(c13)==null && Game.Save.gems==g0+200,"a claim pays once (+200 gems)");
+  int n=0; foreach(var m in WeaversPath.All()) if(n<23 && !WeaversPath.Claimed(m)){ Game.Save.pathClaimed.Add(m.id); n++; }
+  Check(WeaversPath.FinalReady && WeaversPath.ClaimFinal()!=null && Game.Save.selectors4==1 && WeaversPath.ClaimFinal()==null,"24 claims give one 4-Star Selector");
+  Check(WeaversPath.Available,"the path stays open while missions are unclaimed");
+  CharacterData four=null; foreach(var c in Shop.Selector4Pool()) if(Game.Owned(c.id)==null){ four=c; break; }
+  Check(four!=null && Shop.UseSelector4(four) && Game.Owned(four.id)!=null && Game.Save.selectors4==0 && !Shop.UseSelector4(four),"the selector gives the chosen 4-star ("+(four!=null?four.id:"none")+")");
+  foreach(var m in WeaversPath.All()) if(!WeaversPath.Claimed(m)) Game.Save.pathClaimed.Add(m.id);
+  Check(!WeaversPath.Available,"the path closes once everything is claimed");
+  SetSave.Invoke(null,new object[]{keep}); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

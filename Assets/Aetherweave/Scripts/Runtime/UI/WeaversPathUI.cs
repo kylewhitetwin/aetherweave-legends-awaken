@@ -1,0 +1,117 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aetherweave
+{
+    /// <summary>The Weaver's Path window: day tabs, each day's missions with progress and Claim, and the 4-Star Selector at the end.</summary>
+    public static class WeaversPathUI
+    {
+        static int day = -1;
+
+        public static void Show()
+        {
+            WeaversPath.Start();
+            int open = WeaversPath.DaysOpen();
+            if (day < 1) day = FirstWithClaim(open);
+            var m = GameRoot.I.Modal(1500);
+            GameRoot.ModalTitle(m, "Weaver's Path");
+            GameRoot.ModalText(m, "A new day of missions opens each day. Progress counts from the start, so you can finish missions early and claim them when their day opens. Claim " + WeaversPath.FinalNeeded + " of " + WeaversPath.All().Count + " for a <color=#ffc54a>4-Star Selector</color>.", 22, UI.Mute);
+
+            var tabs = Widgets.Row(m, 64, 8);
+            for (int d = 1; d <= WeaversPath.Days; d++)
+            {
+                int k = d;
+                bool locked = d > open;
+                int ready = 0;
+                foreach (var ms in WeaversPath.All()) if (ms.day == d && WeaversPath.CanClaim(ms)) ready++;
+                var b = UI.Button(tabs, "Day " + d, () => { if (k > WeaversPath.DaysOpen()) { GameRoot.I.Toast("Day " + k + " opens tomorrow or later"); return; } day = k; Reopen(); }, d == day ? BtnStyle.Gold : BtnStyle.Dark, 22);
+                UI.Size(b, 180, 58);
+                if (locked) LockIcon(b.transform);
+                if (ready > 0)
+                {
+                    var dot = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");
+                    UI.Place(dot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-10, -8), new Vector2(22, 22));
+                }
+            }
+
+            foreach (var ms in WeaversPath.All())
+            {
+                if (ms.day != day) continue;
+                var mission = ms;
+                var row = UI.Panel(m);
+                UI.Size(row, -1, 96);
+                int prog = WeaversPath.Progress(ms);
+                bool claimed = WeaversPath.Claimed(ms), done = WeaversPath.Done(ms);
+                var t = UI.Text(row.transform, ms.text, 28, claimed ? UI.Mute : UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Bold);
+                UI.Fill(t.rectTransform, 24, 12, 560, 44);
+                var barHolder = UI.Node("Bar", row.transform);
+                barHolder.anchorMin = new Vector2(0, 0); barHolder.anchorMax = new Vector2(0, 0); barHolder.pivot = new Vector2(0, 0);
+                barHolder.anchoredPosition = new Vector2(24, 18); barHolder.sizeDelta = new Vector2(420, 14);
+                var fill = Widgets.Bar(barHolder, ms.goal > 0 ? prog / (float)ms.goal : 1f, done ? UI.Green : UI.Gold, 14);
+                UI.Fill(fill.transform.parent.GetComponent<RectTransform>());
+                var pt = UI.Text(row.transform, ms.goal >= 1000 ? prog.ToString("N0") + " / " + ms.goal.ToString("N0") : prog + " / " + ms.goal, 20, UI.Mute, TextAnchor.LowerLeft);
+                UI.Place(pt.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(460, 8), new Vector2(200, 34));
+                var rw = UI.Text(row.transform, WeaversPath.RewardText(ms), 22, UI.GoldLight, TextAnchor.MiddleRight, true);
+                UI.Place(rw.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-250, 0), new Vector2(300, 80));
+                Button cb;
+                if (claimed) cb = UI.Button(row.transform, "Claimed", null, BtnStyle.Dark, 22);
+                else cb = UI.Button(row.transform, done ? "Claim" : "In progress", () =>
+                {
+                    var got = WeaversPath.Claim(mission);
+                    if (got != null) { AudioManager.I.Sfx("coin"); GameRoot.I.Toast(got); Reopen(); }
+                }, done ? BtnStyle.Gold : BtnStyle.Dark, 22);
+                cb.interactable = !claimed && WeaversPath.CanClaim(ms);
+                UI.Place(cb.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(210, 60));
+            }
+
+            // the final reward
+            var fin = UI.Panel(m, new Color32(46, 26, 58, 235));
+            UI.Size(fin, -1, 100);
+            UI.Outline(fin, UI.Gold, 2);
+            int got2 = WeaversPath.ClaimedCount();
+            var ft = UI.Text(fin.transform, "<b>Final reward: 4-Star Selector</b>\n<size=22><color=#bdb0c9>Choose any 4-star hero from the standard banner. " + got2 + " / " + WeaversPath.FinalNeeded + " missions claimed.</color></size>", 28, UI.Gold, TextAnchor.MiddleLeft, true);
+            UI.Fill(ft.rectTransform, 24, 8, 260, 8);
+            var fb = UI.Button(fin.transform, "Claim", () =>
+            {
+                var got = WeaversPath.ClaimFinal();
+                if (got == null) return;
+                AudioManager.I.Sfx("reveal4");
+                GameRoot.I.CloseModal();
+                GameRoot.I.Toast(got);
+                GameRoot.I.RefreshScreen();
+            }, BtnStyle.Gold, 24);
+            fb.interactable = WeaversPath.FinalReady;
+            UI.Place(fb.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(210, 60));
+
+            var br = GameRoot.ButtonRow(m);
+            int all = WeaversPath.Claimable() - (WeaversPath.FinalReady ? 1 : 0);
+            var ca = UI.Button(br, "Claim all", () =>
+            {
+                int n = 0;
+                foreach (var ms in WeaversPath.All()) if (WeaversPath.Claim(ms) != null) n++;
+                if (n > 0) { AudioManager.I.Sfx("coin"); GameRoot.I.Toast(n + " rewards claimed"); }
+                Reopen();
+            }, BtnStyle.Gold, 24);
+            UI.Size(ca, 240, 60);
+            ca.interactable = all > 0;
+            UI.Size(UI.Button(br, "Close", () => { GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); }, BtnStyle.Dark, 24), 200, 60);
+        }
+
+        static void Reopen() { GameRoot.I.CloseModal(); Show(); }
+
+        static int FirstWithClaim(int open)
+        {
+            for (int d = 1; d <= open; d++)
+                foreach (var ms in WeaversPath.All()) if (ms.day == d && !WeaversPath.Claimed(ms)) return d;
+            return open;
+        }
+
+        static void LockIcon(Transform t)
+        {
+            var lk = UI.Image(t, Color.white, Game.DB.MenuIcon("lock"), "LockBadge");
+            lk.preserveAspect = true; lk.raycastTarget = false;
+            UI.Place(lk.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -10), new Vector2(26, 26));
+            var le = lk.gameObject.AddComponent<LayoutElement>(); le.ignoreLayout = true;
+        }
+    }
+}

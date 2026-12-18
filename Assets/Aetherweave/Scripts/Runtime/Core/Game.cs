@@ -358,6 +358,7 @@ namespace Aetherweave
             if (Save.heartDay != Today) { Save.heartDay = Today; Save.heartsToday = 0; }
             h.petCount++;
             Save.heartsToday++;
+            Save.heartsEver++;
             bondUp = AddBond(id, DB.interactBondPerTap);
             Commit();
             return true;
@@ -408,7 +409,48 @@ namespace Aetherweave
             int n = 0;
             for (int i = 0; i < c.episodes.Count; i++)
                 if (EpisodeUnlocked(c, i) && !Save.readStories.Contains(EpisodeKey(c, i))) n++;
+            if (BonusOpen(c) && !BonusRead(c)) n++;
             return n;
+        }
+
+        /// <summary>Gems for a repeat campaign clear: the usual amount for the first few each day, then none.</summary>
+        public static int RepeatGems()
+        {
+            var cfg = DB.battle;
+            if (Save.repeatGemsDate != Today) { Save.repeatGemsDate = Today; Save.repeatGemsToday = 0; }
+            if (cfg.repeatGemsDailyCap > 0 && Save.repeatGemsToday >= cfg.repeatGemsDailyCap) return 0;
+            Save.repeatGemsToday++;
+            return cfg.repeatGems;
+        }
+
+        /// <summary>Repeat clears left today that still pay gems (-1 if there is no limit).</summary>
+        public static int RepeatGemsLeft()
+        {
+            var cfg = DB.battle;
+            if (cfg.repeatGemsDailyCap <= 0) return -1;
+            return Save.repeatGemsDate != Today ? cfg.repeatGemsDailyCap : Mathf.Max(0, cfg.repeatGemsDailyCap - Save.repeatGemsToday);
+        }
+
+        // ---------- bonus stories (free, opened by beating the hero's campaign boss stage) ----------
+
+        public static bool BonusOpen(CharacterData c)
+        {
+            var b = DB.Bonus(c);
+            return b != null && b.story != null && Save.cleared.Contains(b.stage);
+        }
+
+        public static bool BonusRead(CharacterData c) { return Save.readStories.Contains("bonus#" + c.id); }
+
+        /// <summary>Marks a bonus story read. The first read pays the story gems, plus bond if the hero is owned. Returns true on that first read.</summary>
+        public static bool FinishBonus(CharacterData c, out bool bondUp)
+        {
+            bondUp = false;
+            if (BonusRead(c)) return false;
+            Save.readStories.Add("bonus#" + c.id);
+            Save.gems += DB.storyFirstReadGems;
+            if (Owned(c.id) != null) bondUp = AddBond(c.id, DB.storyBondReward);
+            Commit();
+            return true;
         }
 
         public static int UnreadAll()

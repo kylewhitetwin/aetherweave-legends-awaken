@@ -400,6 +400,35 @@ namespace Aetherweave
             b.interactable = ok;
         }
 
+        /// <summary>The hero's free bonus story: opens when his campaign boss stage is cleared, no bond or recruiting needed.</summary>
+        void BonusCard(RectTransform p)
+        {
+            var b = Game.DB.Bonus(c);
+            if (b == null || b.story == null) return;
+            bool open = Game.BonusOpen(c), read = Game.BonusRead(c);
+            var card = UI.Panel(p, new Color32(46, 26, 58, 235));
+            UI.Size(card, -1, 100);
+            UI.Outline(card, UI.Gold, 2);
+            var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = open ? 1 : 0.6f;
+            var star = UI.Image(card.transform, UI.Gold, UI.Star, "Star");
+            UI.Place(star.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(26, 0), new Vector2(48, 48));
+            var t = UI.Text(card.transform, "Bonus story · " + b.story.title, 30, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold); UI.Fill(t.rectTransform, 96, 10, 260, 50);
+            var stg = Game.DB.Stage(b.stage);
+            string status = open ? (read ? "Read · free, no bond needed" : "<color=#ff8a9a><b>New</b></color> · free · first read gives " + Game.DB.storyFirstReadGems + " gems" + (Game.Owned(c.id) != null ? " and bond" : ""))
+                : "Free. Unlocks when you clear stage " + b.stage + (stg != null ? " (" + stg.displayName + ")" : "") + " and free " + c.ShortName + ".";
+            var s = UI.Text(card.transform, status, 21, UI.Mute, TextAnchor.UpperLeft); UI.Fill(s.rectTransform, 96, 54, 260, 8);
+            if (open)
+            {
+                var btn = UI.Button(card.transform, read ? "Replay" : "Read", () => GameRoot.I.Story.Play(b.story, () =>
+                {
+                    bool up;
+                    if (Game.FinishBonus(c, out up)) { AudioManager.I.Sfx("coin"); GameRoot.I.Toast("+" + Game.DB.storyFirstReadGems + " Aether Gems" + (up ? " · bond rose to " + Game.Owned(c.id).bond : "")); }
+                    GameRoot.I.RefreshScreen();
+                }, -1, null, "Bonus story · " + c.ShortName), read ? BtnStyle.Dark : BtnStyle.Gold, 24);
+                UI.Place(btn.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(200, 60));
+            }
+        }
+
         void BondTab(RectTransform p, HeroSave h)
         {
             int bond = h != null ? h.bond : 0;
@@ -409,6 +438,7 @@ namespace Aetherweave
             UI.Size(bt, 600, 44);
             var note = UI.Text(p, "Bond grows when " + c.ShortName + " fights in your team, when you chat on the home screen, or with gifts. Each level adds " + Mathf.RoundToInt(Game.DB.battle.bondBonus * 100) + "% to all stats and opens new story episodes.", 22, UI.Mute, TextAnchor.UpperLeft);
             UI.Size(note, -1, 64);
+            BonusCard(p);
             for (int i = 0; i < c.episodes.Count; i++)
             {
                 var ep = c.episodes[i];

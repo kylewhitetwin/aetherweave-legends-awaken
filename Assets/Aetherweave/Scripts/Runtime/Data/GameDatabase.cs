@@ -124,6 +124,16 @@ namespace Aetherweave
             return null;
         }
 
+        [Header("Bonus stories")]
+        [Tooltip("Free extra stories for heroes who were campaign bosses. Each opens when its stage is first cleared, with no bond needed.")]
+        public List<BonusStory> bonusStories = new List<BonusStory>();
+
+        public BonusStory Bonus(CharacterData c)
+        {
+            foreach (var b in bonusStories) if (b != null && b.hero == c) return b;
+            return null;
+        }
+
         public StoryScene Story(string id)
         {
             foreach (var s in stories) if (s != null && s.id == id) return s;

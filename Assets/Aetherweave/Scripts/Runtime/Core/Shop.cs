@@ -87,6 +87,7 @@ namespace Aetherweave
             Daily();
             if (!CanBuy(i)) return null;
             if (i.currency == Currency.Gems) Game.Save.gems -= i.price; else Game.Save.gold -= i.price;
+            Game.Save.shopBuys++;
             {
                 PurchaseCount pc = null;
                 foreach (var p in Game.Save.purchases) if (p.id == i.id) pc = p;
@@ -108,6 +109,7 @@ namespace Aetherweave
             switch (i.kind)
             {
                 case ShopItemKind.Selector: s.selectors += i.amount; return "+" + i.amount + " 5-Star Selector. Use it in Account > Inventory";
+                case ShopItemKind.Selector4: s.selectors4 += i.amount; return "+" + i.amount + " 4-Star Selector. Use it in Account > Inventory";
                 case ShopItemKind.FangCrystal: s.fangCrystals += i.amount; return "+" + i.amount + " Fang Crystal" + (i.amount > 1 ? "s" : "");
                 case ShopItemKind.Moonglint: s.moonglints += i.amount; return "+" + i.amount + " Moonglints";
                 case ShopItemKind.Totem3: Ascension.AddGeneral(3, i.amount); return "+" + i.amount + " Bronze Totem" + (i.amount > 1 ? "s" : "");
@@ -168,6 +170,18 @@ namespace Aetherweave
 
         /// <summary>The 5-star heroes a selector can choose from: the standard banner's pool.</summary>
         public static List<CharacterData> SelectorPool() { return Gacha.Pool(Game.DB, 5); }
+
+        /// <summary>The 4-star heroes a 4-Star Selector can choose from: the standard pool's 4-stars.</summary>
+        public static List<CharacterData> Selector4Pool() { return Gacha.Pool(Game.DB, 4); }
+
+        public static bool UseSelector4(CharacterData c)
+        {
+            if (c == null || Game.Save.selectors4 <= 0 || !Selector4Pool().Contains(c)) return false;
+            Game.Save.selectors4--;
+            Gacha.Grant(new PullResult { hero = c });
+            Game.Commit();
+            return true;
+        }
 
         public static bool UseSelector(CharacterData c)
         {

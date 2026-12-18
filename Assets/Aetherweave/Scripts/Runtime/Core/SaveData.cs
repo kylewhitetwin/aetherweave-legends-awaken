@@ -149,6 +149,15 @@ namespace Aetherweave
         public string heartDay = "";
         public int heartsToday;
 
+        // Weaver's Path (the 7-day beginner missions) and the lifetime counters it checks
+        public string pathStart = "";
+        public List<string> pathClaimed = new List<string>();
+        public bool pathFinal;
+        /// <summary>Repeat campaign clears that paid gems today, and the day they count for.</summary>
+        public string repeatGemsDate = "";
+        public int repeatGemsToday;
+        public int selectors4, heartsEver, shopBuys, loginsEver;
+
         // ---------- tutorial and unlocks ----------
         /// <summary>0: a save from before the tutorial (everything unlocked, no guidance). 1: plays the tutorial.</summary>
         public int tutorialVersion;

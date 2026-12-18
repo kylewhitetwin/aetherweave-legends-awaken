@@ -18,7 +18,7 @@ namespace Aetherweave
     // Armory, Gear and AwakeningShard are retired and unused. They stay as placeholders because assets store these enums as numbers:
     // removing them would renumber every value after them.
     public enum ShopSection { Deals, Armory, Summoning, Supplies, Exchange, TotemHall }
-    public enum ShopItemKind { Gems, Gold, SummonTicket, Gear, XpTonic, BondTreat, AwakeningShard, Selector, StaminaDrink, EventCurrency, SkillScroll, ElderTome, FangCrystal, Totem3, Totem4, Totem5, Moonglint }
+    public enum ShopItemKind { Gems, Gold, SummonTicket, Gear, XpTonic, BondTreat, AwakeningShard, Selector, StaminaDrink, EventCurrency, SkillScroll, ElderTome, FangCrystal, Totem3, Totem4, Totem5, Moonglint, Selector4 }
     public enum TowerRule { None, MaxRarity, SingleElement }
     public enum MoveKind { Attack, Skill, Ultimate }
     public enum EventMissionKind { Battle, Story, Trial }
@@ -347,5 +347,17 @@ namespace Aetherweave
     {
         public string key;
         public Sprite sprite;
+    }
+}
+
+namespace Aetherweave
+{
+    /// <summary>A free extra story for a hero, opened by clearing the campaign stage where he was a boss.</summary>
+    [System.Serializable]
+    public class BonusStory
+    {
+        public CharacterData hero;
+        public string stage;
+        public StoryScene story;
     }
 }
