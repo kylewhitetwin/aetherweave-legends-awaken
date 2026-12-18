@@ -745,6 +745,7 @@ namespace Aetherweave
                 catch (InvalidOperationException) { return; } // project set to the new Input System only
                 if (!down) continue;
                 if (Story != null && Story.IsOpen) { Story.OnKey(k); continue; }
+                if (k == KeyCode.Escape && GachaSequence.Busy && OverlayOpen) { GachaSequence.Back(); continue; }
                 if (k == KeyCode.Escape && ModalOpen) { if (current == null || !current.LockModals) CloseModal(); continue; }
                 if (k == KeyCode.Escape && !ModalOpen && Back()) continue;
                 if (!ModalOpen && current != null) current.OnKey(k);

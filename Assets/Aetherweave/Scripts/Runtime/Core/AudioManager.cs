@@ -52,7 +52,35 @@ namespace Aetherweave
             }
         }
 
-        float TargetMusic { get { return SoundOn ? MusicVolume : 0f; } }
+        float TargetMusic { get { return (SoundOn ? MusicVolume : 0f) * duck; } }
+
+        /// <summary>Volume for cinematics, which carry their own music and effects.</summary>
+        public float CinematicVolume { get { return SoundOn ? Mathf.Max(MusicVolume, SfxVolume) : 0f; } }
+
+        float duck = 1f;
+        Coroutine duckRoutine;
+
+        /// <summary>Fades the music to a share of its volume (0 = silent, 1 = normal), e.g. under a cinematic.</summary>
+        public void Duck(float to, float seconds)
+        {
+            if (duckRoutine != null) StopCoroutine(duckRoutine);
+            duckRoutine = StartCoroutine(DuckRoutine(Mathf.Clamp01(to), Mathf.Max(0.01f, seconds)));
+        }
+
+        IEnumerator DuckRoutine(float to, float seconds)
+        {
+            float from = duck, t = 0;
+            while (t < seconds)
+            {
+                t += Time.unscaledDeltaTime;
+                duck = Mathf.Lerp(from, to, t / seconds);
+                if (fade == null && musicA.isPlaying) musicA.volume = TargetMusic;
+                yield return null;
+            }
+            duck = to;
+            if (fade == null) musicA.volume = TargetMusic;
+            duckRoutine = null;
+        }
 
         void Apply()
         {

@@ -38,11 +38,13 @@ public static class Debug{ public static void Log(object o){} public static void
 public static class Resources{ public static T Load<T>(string p) where T:Object{return null;} public static T GetBuiltinResource<T>(string p) where T:Object{return null;} }
 public static class PlayerPrefs{ public static string GetString(string k,string d){return d;} public static void SetString(string k,string v){} public static float GetFloat(string k,float d){return d;} public static void SetFloat(string k,float v){} public static int GetInt(string k,int d){return d;} public static void SetInt(string k,int v){} public static void Save(){} public static void DeleteKey(string k){} public static bool HasKey(string k){return false;} }
 public static class JsonUtility{ public static string ToJson(object o){return "";} public static string ToJson(object o,bool p){return "";} public static T FromJson<T>(string j){return default(T);} public static void FromJsonOverwrite(string j,object o){} }
-public static class Application{ public static bool isPlaying; public static string persistentDataPath,dataPath,version; public static int targetFrameRate; public static bool isEditor,isMobilePlatform; public static RuntimePlatform platform; public static string companyName; public static void OpenURL(string u){} public static void Quit(){} }
+public static class Application{ public static bool isPlaying; public static string persistentDataPath,dataPath,version; public static int targetFrameRate; public static bool isEditor,isMobilePlatform,isFocused; public static RuntimePlatform platform; public static string companyName; public static void OpenURL(string u){} public static void Quit(){} }
 public static class Screen{ public static int width,height; public static Rect safeArea; public static int sleepTimeout; } public enum RuntimePlatform{WindowsPlayer=2,Android=11,IPhonePlayer=8,WindowsEditor=7} public static class Handheld{ public static void Vibrate(){} } public static class SleepTimeout{ public const int NeverSleep=-1; public const int SystemSetting=-2; } public enum TouchPhase{Began,Moved,Stationary,Ended,Canceled} public struct Touch{ public Vector2 position; public TouchPhase phase; public int fingerId; }
 public static class Input{ public static int touchCount; public static Touch GetTouch(int i){return new Touch();} public static bool GetKeyDown(KeyCode k){return false;} public static bool GetKey(KeyCode k){return false;} public static bool GetMouseButtonDown(int b){return false;} public static Vector3 mousePosition; public static bool anyKeyDown; }
 public enum KeyCode{None,Space,Return,Escape,Alpha1,Alpha2,Alpha3, Alpha4,A,KeypadEnter,D,LeftArrow,RightArrow}
 public class Texture:Object{ public int width,height; public FilterMode filterMode; public TextureWrapMode wrapMode; }
+public enum RenderTextureFormat{ARGB32=0,Default=7}
+public class RenderTexture:Texture{ public RenderTexture(int w,int h,int d){} public RenderTexture(int w,int h,int d,RenderTextureFormat f){} public bool Create(){return true;} public void Release(){} }
 public enum FilterMode{Point,Bilinear,Trilinear}
 public enum TextureWrapMode{Repeat,Clamp}
 public enum TextureFormat{RGBA32=4,ARGB32=5,RGB24=3,Alpha8=1}
@@ -62,7 +64,7 @@ public class Camera:Behaviour{ public static Camera main; public Color backgroun
 public enum CameraClearFlags{Skybox=1,SolidColor=2,Depth=3,Nothing=4}
 public class AudioListener:Behaviour{}
 public enum RenderMode{ScreenSpaceOverlay,ScreenSpaceCamera,WorldSpace}
-public sealed class Canvas:Behaviour{ public RenderMode renderMode; public int sortingOrder; public bool overrideSorting; public bool pixelPerfect; }
+public sealed class Canvas:Behaviour{ public RenderMode renderMode; public Canvas rootCanvas; public int sortingOrder; public bool overrideSorting; public bool pixelPerfect; }
 public sealed class CanvasGroup:Behaviour{ public float alpha; public bool interactable,blocksRaycasts; }
 public class AnimationCurve{ public static AnimationCurve EaseInOut(float a,float b,float c,float d){return null;} public float Evaluate(float t){return t;} }
 [AttributeUsage(AttributeTargets.Field)] public class HeaderAttribute:Attribute{public HeaderAttribute(string h){}}
@@ -132,4 +134,17 @@ public class ContentSizeFitter:UIBehaviour{ public enum FitMode{Unconstrained,Mi
 public class AspectRatioFitter:UIBehaviour{ public enum AspectMode{None,WidthControlsHeight,HeightControlsWidth,FitInParent,EnvelopeParent} public AspectMode aspectMode; public float aspectRatio; }
 public class LayoutElement:UIBehaviour{ public float minWidth,minHeight,preferredWidth,preferredHeight,flexibleWidth,flexibleHeight; public bool ignoreLayout; }
 public static class LayoutRebuilder{ public static void ForceRebuildLayoutImmediate(RectTransform r){} public static void MarkLayoutForRebuild(RectTransform r){} }
+}
+namespace UnityEngine.Video {
+public sealed class VideoClip:UnityEngine.Object{ public double length; public ulong frameCount; public uint width,height; }
+public enum VideoSource{VideoClip=0,Url=1}
+public enum VideoRenderMode{CameraFarPlane=0,CameraNearPlane=1,RenderTexture=2,MaterialOverride=3,APIOnly=4}
+public enum VideoAudioOutputMode{None=0,AudioSource=1,Direct=2,APIOnly=3}
+public enum VideoAspectRatio{NoScaling=0,FitVertically=1,FitHorizontally=2,FitInside=3,FitOutside=4,Stretch=5}
+public sealed class VideoPlayer:UnityEngine.Behaviour{
+ public delegate void EventHandler(VideoPlayer source); public delegate void ErrorEventHandler(VideoPlayer source,string message);
+ public VideoSource source; public VideoClip clip; public string url; public VideoRenderMode renderMode; public UnityEngine.RenderTexture targetTexture; public VideoAspectRatio aspectRatio;
+ public VideoAudioOutputMode audioOutputMode; public ushort controlledAudioTrackCount; public bool playOnAwake,isLooping,waitForFirstFrame,skipOnDrop,isPrepared,isPlaying,isPaused; public double time,length; public long frame; public ulong frameCount;
+ public event EventHandler prepareCompleted,loopPointReached; public event ErrorEventHandler errorReceived;
+ public void Prepare(){} public void Play(){} public void Pause(){} public void Stop(){} public void EnableAudioTrack(ushort t,bool e){} public void SetTargetAudioSource(ushort t,UnityEngine.AudioSource s){} public void SetDirectAudioVolume(ushort t,float v){} }
 }

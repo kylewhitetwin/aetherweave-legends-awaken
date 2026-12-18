@@ -374,13 +374,19 @@ namespace Aetherweave
     /// <summary>The summon animation: summoning circle, reveal flash, 5-star splash, then the results cards.</summary>
     public static class GachaSequence
     {
-        static bool tapped;
+        static bool tapped, backPressed;
+
+        /// <summary>True while a summon is animating; the Back button skips ahead instead of leaving.</summary>
+        public static bool Busy { get; private set; }
+
+        public static void Back() { backPressed = true; tapped = true; }
 
         public static IEnumerator Play(List<PullResult> results, System.Action again, System.Action done)
         {
             int top = 3;
             foreach (var r in results) if (r.hero != null) top = Mathf.Max(top, r.hero.rarity);
             Color gc = UI.RarityColor(top);
+            Busy = true;
             var o = GameRoot.I.Overlay("Gacha");
             var bg = UI.Image(o, new Color32(7, 3, 15, 255), UI.White, "Bg");
             UI.Fill(bg.rectTransform);
@@ -395,30 +401,56 @@ namespace Aetherweave
             var core = UI.Image(sigil, Color.white, UI.Soft, "Core"); UI.Fill(core.rectTransform, 260, 260, 260, 260);
             var hint = UI.Text(o, "Tap to reveal", 34, UI.Gold, TextAnchor.MiddleCenter, true);
             UI.Place(hint.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 90), new Vector2(800, 60));
+            // 4-star and 5-star pulls get the cinematic; it loads while the circle spins
+            var cine = SummonCinematic.Prepare(top);
             tapped = false;
             UI.Hit(o, () => tapped = true);
             AudioManager.I.Sfx("charge");
             float t = 0;
-            while (!tapped && t < 2.4f)
+            System.Action<float> spin = dt =>
             {
-                t += Time.unscaledDeltaTime;
+                t += dt;
                 r1.transform.localEulerAngles = new Vector3(0, 0, t * 40);
                 r2.transform.localEulerAngles = new Vector3(0, 0, -t * 60);
                 star.transform.localEulerAngles = new Vector3(0, 0, t * 25);
                 hint.color = new Color(UI.Gold.r, UI.Gold.g, UI.Gold.b, 0.5f + 0.5f * Mathf.Sin(t * 5));
                 sigil.localScale = Vector3.one * (1 + t * 0.05f);
-                yield return null;
-            }
-            AudioManager.I.Sfx("reveal" + top); if (top >= 5) Haptics.Big(); else if (top == 4) Haptics.Ultimate();
-            var flash = UI.Image(o, gc, UI.Soft, "Burst");
-            UI.Place(flash.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(400, 400));
-            yield return UI.TweenRoutine(0.5f, k => { flash.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(400, 3600, k); flash.color = new Color(gc.r, gc.g, gc.b, 1 - k * 0.6f); });
+            };
+            while (!tapped && t < 2.4f) { spin(Time.unscaledDeltaTime); yield return null; }
 
+            RectTransform whiteOut = null;
+            if (cine != null)
+            {
+                // a slow phone may still be loading: keep the circle spinning a little longer
+                hint.text = "";
+                float wait = 0;
+                while (!cine.Ready && !cine.Failed && wait < 2f) { wait += Time.unscaledDeltaTime; spin(Time.unscaledDeltaTime); yield return null; }
+                if (cine.Ready && !cine.Failed)
+                {
+                    var holder = new RectTransform[1];
+                    yield return Cinematic(o, sigil, core, cine, top, holder);
+                    whiteOut = holder[0];
+                }
+                cine.Dispose();
+            }
+
+            if (whiteOut == null)
+            {
+                AudioManager.I.Sfx("reveal" + top); if (top >= 5) Haptics.Big(); else if (top == 4) Haptics.Ultimate();
+                var flash = UI.Image(o, gc, UI.Soft, "Burst");
+                UI.Place(flash.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(400, 400));
+                yield return UI.TweenRoutine(0.5f, k => { flash.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(400, 3600, k); flash.color = new Color(gc.r, gc.g, gc.b, 1 - k * 0.6f); });
+            }
+
+            bool first = true;
             foreach (var r in results)
             {
                 if (r.hero == null || r.hero.rarity < 5) continue;
                 UI.Clear(o);
-                yield return Splash(o, r);
+                var splash = Splash(o, r);
+                splash.MoveNext(); // builds the splash under the white
+                if (first) { FadeWhite(whiteOut); whiteOut = null; first = false; }
+                while (splash.MoveNext()) yield return splash.Current;
             }
 
             UI.Clear(o);
@@ -451,6 +483,13 @@ namespace Aetherweave
                 cardT.localScale = new Vector3(0, 1, 1);
                 cards.Add(cardT);
             }
+            if (whiteOut != null)
+            {
+                // 4-star best: the white flash clears straight onto the cards
+                AudioManager.I.Sfx("reveal" + top); Haptics.Ultimate();
+                FadeWhite(whiteOut);
+                yield return new WaitForSecondsRealtime(0.25f);
+            }
             for (int i = 0; i < cards.Count; i++)
             {
                 var c = cards[i];
@@ -459,6 +498,7 @@ namespace Aetherweave
                 UI.Tween(0.3f, k => { if (c != null) c.localScale = new Vector3(UI.EaseOutBack(k), 1, 1); });
                 yield return new WaitForSecondsRealtime(0.09f);
             }
+            Busy = false;
             var row = UI.Node("Buttons", o);
             UI.HLayout(row, 20, 0, TextAnchor.MiddleCenter);
             UI.Place(row, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 60), new Vector2(800, 80));
@@ -528,6 +568,107 @@ namespace Aetherweave
             if (Game.Save.fangCrystals >= results.Count * Game.DB.gacha.weaponCost)
                 if (again != null) UI.Size(UI.Button(row, "Forge ×" + results.Count + " again", () => { Object.Destroy(o.gameObject); again(); }), 340, 72);
             UI.Size(UI.Button(row, "Done", () => { Object.Destroy(o.gameObject); done(); }, BtnStyle.Dark), 220, 72);
+        }
+
+        /// <summary>
+        /// Plays the summon cinematic full screen. The circle collapses into a dip to black, the clip
+        /// fades in, and its own white flash at the end is caught by a white layer that stays up
+        /// (returned in whiteOut) while the next screen is built underneath it.
+        /// </summary>
+        static IEnumerator Cinematic(RectTransform o, RectTransform sigil, Image core, SummonCinematic cine, int top, RectTransform[] whiteOut)
+        {
+            AudioManager.I.Duck(0f, 0.4f);
+            Haptics.Tick();
+
+            // the circle pulls in on itself as the screen dips to black
+            var dip = CoverScreen.On(UI.Image(o, new Color(0, 0, 0, 0), UI.White, "Dip"));
+            var s0 = sigil.localScale;
+            yield return UI.TweenRoutine(0.35f, k =>
+            {
+                sigil.localScale = s0 * Mathf.Lerp(1f, 0.15f, k * k);
+                if (core != null) core.rectTransform.localScale = Vector3.one * (1 + 1.5f * k);
+                dip.color = new Color(0, 0, 0, UI.EaseOut(k));
+            });
+
+            UI.Clear(o);
+            var black = CoverScreen.On(UI.Image(o, Color.black, UI.White, "Black"));
+            black.raycastTarget = true;
+            var vgo = new GameObject("Video", typeof(RectTransform));
+            vgo.transform.SetParent(o, false);
+            var raw = vgo.AddComponent<RawImage>();
+            raw.texture = cine.texture;
+            raw.raycastTarget = false;
+            raw.color = new Color(1, 1, 1, 0);
+            CoverScreen.On(raw, cine.Aspect);
+            Image gold = null;
+            if (cine.Borrowed) gold = CoverScreen.On(UI.Image(o, new Color(1f, 0.78f, 0.3f, 0), UI.White, "GoldGrade"));
+            var white = CoverScreen.On(UI.Image(o, new Color(1, 1, 1, 0), UI.White, "White"));
+            white.raycastTarget = false;
+
+            bool skip = false;
+            backPressed = false;
+            var skipBtn = UI.Button(o, "Skip  ›", () => skip = true, BtnStyle.Dark, 24);
+            var skipRt = (RectTransform)skipBtn.transform;
+            UI.Place(skipRt, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-36, -30), new Vector2(170, 60));
+            var skipGroup = skipBtn.gameObject.AddComponent<CanvasGroup>();
+            skipGroup.alpha = 0; skipGroup.interactable = false;
+
+            cine.player.Play();
+            float wait = 0;
+            while (cine.player.frame < 1 && !cine.Failed && wait < 1.5f) { wait += Time.unscaledDeltaTime; yield return null; }
+
+            float len = cine.Length, shown = 0, safety = 0;
+            float whiteFrom = len - 0.75f, whiteTo = len - 0.15f;
+            bool portalBuzz = false, finalBuzz = false;
+            while (!cine.Ended && !skip && !cine.Failed && safety < len + 4f)
+            {
+                if (backPressed) { skip = true; break; }
+                float d = Time.unscaledDeltaTime;
+                if (Application.isFocused) safety += d;
+                shown += d;
+                float vt = cine.Time;
+                raw.color = new Color(1, 1, 1, Mathf.Clamp01(shown / 0.4f));
+                if (shown > 0.9f && skipGroup.alpha < 1) { skipGroup.alpha = Mathf.Min(1, skipGroup.alpha + d * 3); skipGroup.interactable = true; }
+                // the screen whites out with the clip's own flash, so the hand-off has no seam
+                float w = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(whiteFrom, whiteTo, vt));
+                white.color = new Color(1, 1, 1, w);
+                if (gold != null) gold.color = new Color(1f, 0.78f, 0.3f, 0.38f * Mathf.InverseLerp(len - 4.2f, len - 1.6f, vt) * (1 - w));
+                // small buzzes on the light pillar and as the portal swallows the screen
+                if (!portalBuzz && vt >= len * 0.66f) { portalBuzz = true; Haptics.Tick(); }
+                if (!finalBuzz && vt >= len - 1.1f) { finalBuzz = true; Haptics.Hit(true); }
+                yield return null;
+            }
+            skipGroup.alpha = 0; skipGroup.interactable = false;
+
+            // a skip (or a clip that stops early) flashes to white fast instead
+            float from = white.color.a, vol = cine.audio != null ? cine.audio.volume : 0;
+            if (from < 1)
+                yield return UI.TweenRoutine(skip ? 0.2f : 0.12f, k =>
+                {
+                    white.color = new Color(1, 1, 1, Mathf.Lerp(from, 1, k));
+                    if (cine.audio != null) cine.audio.volume = vol * (1 - k);
+                });
+            cine.player.Pause();
+            if (top >= 5) Haptics.Big(); else Haptics.Ultimate();
+
+            // hold the white on a layer of its own while the summon overlay is rebuilt
+            var hold = GameRoot.I.Overlay("GachaWhite");
+            var hw = CoverScreen.On(UI.Image(hold, Color.white, UI.White, "White"));
+            hw.raycastTarget = true;
+            if (top >= 5 && cine.Borrowed) hw.color = new Color(1f, 0.97f, 0.88f, 1);
+            whiteOut[0] = hold;
+        }
+
+        /// <summary>Fades out and removes the white layer left by the cinematic.</summary>
+        static void FadeWhite(RectTransform hold)
+        {
+            if (hold == null) return;
+            var img = hold.GetComponentsInChildren<Image>();
+            UI.Tween(0.7f, k =>
+            {
+                if (hold == null) return;
+                foreach (var i in img) if (i != null && i.name == "White") { var c = i.color; c.a = 1 - UI.EaseOut(k); i.color = c; }
+            }, () => { if (hold != null) Object.Destroy(hold.gameObject); });
         }
 
         static IEnumerator Splash(RectTransform o, PullResult r)
