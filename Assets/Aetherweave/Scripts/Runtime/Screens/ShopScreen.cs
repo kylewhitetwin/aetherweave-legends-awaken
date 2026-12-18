@@ -189,6 +189,7 @@ namespace Aetherweave
             if (list.Count > 0)
             {
                 var grid = Widgets.GridOf(content, new Vector2(330, 430), list.Count, 1370);
+                grid.GetComponent<GridLayoutGroup>().childAlignment = TextAnchor.UpperLeft;   // lines up with the heading and the hero totems
                 foreach (var item in list) Card(grid, item);
             }
             var ht = UI.Text(content, "Hero Totems", 36, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
@@ -198,7 +199,9 @@ namespace Aetherweave
             var heroes = new List<CharacterData>();
             foreach (var c in Game.DB.characters) if (c != null && Game.Owned(c.id) != null) heroes.Add(c);
             heroes.Sort((a, b) => a.rarity != b.rarity ? b.rarity.CompareTo(a.rarity) : string.Compare(a.displayName, b.displayName, StringComparison.Ordinal));
-            var hg = Widgets.GridCols(content, new Vector2(258, 372), heroes.Count, 5);
+            // as many hero totems across as the screen fits (7 on a wide phone, 5 on 16:9)
+            int cols = Mathf.Max(5, Mathf.FloorToInt((ScreenFit.Width - 530f + 16f) / (250f + 16f)));
+            var hg = Widgets.GridCols(content, new Vector2(250, 360), heroes.Count, cols);
             foreach (var c in heroes) HeroTotemCard(hg, c);
         }
 

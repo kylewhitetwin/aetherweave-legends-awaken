@@ -15,6 +15,20 @@ namespace Aetherweave
     {
         public static readonly Vector2 Reference = new Vector2(1920, 1080);
 
+        /// <summary>How far the safe area sits in from each screen edge, in canvas units (x = left, y = bottom, z = right, w = top).
+        /// A screen can bleed past the safe area by these amounts, e.g. a full-screen backdrop.</summary>
+        public static Vector4 Insets
+        {
+            get
+            {
+                int w = Screen.width, h = Screen.height;
+                Rect safe = Screen.safeArea;
+                if (w <= 0 || h <= 0 || safe.width <= 0 || safe.height <= 0) return Vector4.zero;
+                float scale = Mathf.Max(0.01f, Mathf.Min(safe.width / Reference.x, safe.height / Reference.y));
+                return new Vector4(safe.x / scale, safe.y / scale, (w - safe.xMax) / scale, (h - safe.yMax) / scale);
+            }
+        }
+
         /// <summary>The width of the safe area in canvas units: 1920 on a 16:9 screen, wider on long phones.</summary>
         public static float Width
         {
