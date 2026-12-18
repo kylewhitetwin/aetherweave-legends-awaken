@@ -3,7 +3,7 @@
 Read this first in a new session. `README.md` describes what's in the game; this file covers how to work on it safely, the owner's rules, where things live, and what's still open. Finished work isn't listed here (it's in git history and README).
 
 ## The project
-Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomorphic heroes, styled after XXL Woofia and Nu Carnival), built in **Unity 6 (6000.7.0f1)** for **Android APK, landscape**. Owner's copy: `C:\Users\Kylew\Desktop\Aetherweave` (reached through the device bridge; Desktop folder granted). Repo: `kylewhitetwin/aetherweave-legends-awaken`. Release tag `0.1` is the PC prototype on `main`. The mobile work is on branch **`mobile-v0.2`**, **PR #1**. The Sun Temple UI redesign is **version 0.3** on branch **`ui-sun-temple`** (built on `mobile-v0.2`; `bundleVersion` 0.3, version code 300). **Don't merge anything without the owner's OK.** The owner chose to ship the UI as 0.3 rather than tag 0.2 separately; tag `0.3` once the build is confirmed. UI is built from code with UGUI (`UI/UIKit.cs`, `UI/Widgets.cs`, `UI/Ornaments.cs`). Stepped tablets carry their border as a child image named `AW_Trim` (`UI.Trim`); `UI.Clear` keeps it, and on masked pictures it is drawn over the art. Content is ScriptableObjects generated from `Assets/Aetherweave/Content/default_content.json` by `Scripts/Editor/Setup/ContentGenerator.cs`. Prototype art.
+Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomorphic heroes, styled after XXL Woofia and Nu Carnival), built in **Unity 6 (6000.7.0f1)** for **Android APK, landscape**. Owner's copy: `C:\Users\Kylew\Desktop\Aetherweave` (reached through the device bridge; Desktop folder granted). Repo: `kylewhitetwin/aetherweave-legends-awaken`. **`main` is version 0.3** (tag `0.3`): the Sun Temple UI redesign on top of the 0.2 mobile update, merged from branch `ui-sun-temple` with the owner's OK after the phone build was confirmed (0.2 was never tagged separately; tag `0.1` is the old PC prototype). `bundleVersion` 0.3, version code 300. Start new work on a branch from `main`, and **don't merge without the owner's OK.** UI is built from code with UGUI (`UI/UIKit.cs`, `UI/Widgets.cs`, `UI/Ornaments.cs`). Stepped tablets carry their border as a child image named `AW_Trim` (`UI.Trim`); `UI.Clear` keeps it, and on masked pictures it is drawn over the art. Content is ScriptableObjects generated from `Assets/Aetherweave/Content/default_content.json` by `Scripts/Editor/Setup/ContentGenerator.cs`. Prototype art.
 
 ## Status
 - Checks pass: `Tools/compile_check.sh`, `Tools/sim/test.sh` (85/85), the Android compile, and the balance sims.
@@ -22,7 +22,7 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomor
 - **Saving tokens (owner's request):** keep files out of the chat (don't send files for review unless asked; read only the parts of files you need), batch small changes, and for tiny tweaks the full doc update can wait until the end of a session.
 
 ## How to work on it
-- **Working copy:** clone the repo, check out `mobile-v0.2`. Edit there.
+- **Working copy:** clone the repo, branch from `main`. Edit there.
 - **Checks:** `bash Tools/compile_check.sh` and `bash Tools/sim/test.sh` (need `mono`, `python3`). Android-only code (`#if UNITY_ANDROID`) needs `mcs -define:UNITY_ANDROID` with small stand-ins for `AndroidJavaObject` and `Unity.Notifications.Android`. If code uses a Unity API the stubs lack, add the real signature to `Tools/stubs/`. In `test_body.cs`, local names must not clash with outer ones (`a`, `b`, `old`).
 - **Delivering to the PC:** stage the PC copies of changed files, confirm they match the last commit (strip `\r`; PC files are CRLF), then write the new files with `expectedMtimeMs` from the stage step. Then `git commit` and `git -c push.negotiate=true push`. Unity makes `.meta` files for new files.
 - **Content updates are versioned:** `ContentGenerator.ContentVersion` is **18**. Update mode rebuilds monsters, stages, stage/event/tutorial/bonus stories, shop, events, towers, weapons and the dungeon, and **keeps** heroes, hero stories and banners. So: changes to hero fields or existing config values need an `if (db.contentVersion < N)` block in `Generate()`; bump the version and put the new feature first in the update-dialog text. Rewrite the JSON with `json.dumps(d, indent=1, ensure_ascii=False)` to keep its formatting.
@@ -57,7 +57,7 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomor
 - Targets: normal stages win ~90%, bosses ~75% for the modelled team. Prism Spire's Solar floors are ~15% lower.
 
 ## Known issues and open questions
-0. **0.3 UI, screens not yet seen in Play Mode:** settings, shop (all tabs and the event store), summon/forge/results, the battle sun ring on a ready ultimate. Check for text overflow on phones. ★ ✓ ♪ ↑ ↓ are not in the Cinzel/Alegreya fonts and rely on Unity's system-font fallback; if any show as boxes, draw them instead.
+0. **0.3 phone build confirmed** (installs, Tezca launcher icon shows). **Screens Claude hasn't seen in Play Mode:** settings, shop (all tabs and the event store), summon/forge/results, the battle sun ring on a ready ultimate. Check for text overflow on phones. ★ ✓ ♪ ↑ ↓ are not in the Cinzel/Alegreya fonts and rely on Unity's system-font fallback; if any show as boxes, draw them instead.
 1. **Untested in Unity/phone:** the summon cinematic (check the video import, playback on the phone, the skip button and the white hand-off), phone pass 2 (settings, long-press, mail), voices, shop keepers, the tutorial (spotlight alignment, steps waiting on hidden targets), Weaver's Path, bonus stories, trials, tips and recap, battle effects, new music. Expect some layout overflows.
 2. **packages-lock.json** changes when Unity imports Mobile Notifications; commit it afterwards.
 3. **Verdant roster gap:** 2 of 5 Verdant heroes are Healers, so Prism Spire's Verdant-only floors from 15 need one. Undecided.
@@ -67,7 +67,7 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomor
 
 ## Suggested next steps
 1. **Phone test** of everything above: screenshots, Console errors, fixes.
-2. **Set version 0.2 and tag** once the build is confirmed (and the owner OKs merging PR #1).
+2. **Next version:** raise `AndroidBuild.Version` (the build's floor for `bundleVersion`) and tag after the owner confirms the build.
 3. **Rewrite C, "Ashes of the Five Crowns":** the owner plans to rewrite the story with it (intro and Chapter I synopsis were drafted in an earlier chat; ask the owner for them).
 4. **Stage stars and chapter chests;** an optional element drill.
 5. **A second event** with a new featured hero; more bond episodes.
