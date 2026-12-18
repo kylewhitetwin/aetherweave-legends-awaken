@@ -67,6 +67,8 @@ namespace Aetherweave
 
         [Header("Audio")]
         public AudioClip homeMusic;
+        [Tooltip("The Wild Bazaar's music. Empty: Resources/Music/shop, else the home music.")]
+        public AudioClip shopMusic;
         public AudioClip battleMusic;
         [Tooltip("Campaign battle music by chapter (an empty slot uses Battle Music).")]
         public List<AudioClip> chapterBattleMusic = new List<AudioClip>();

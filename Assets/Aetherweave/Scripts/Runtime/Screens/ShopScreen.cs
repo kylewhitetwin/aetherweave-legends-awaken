@@ -8,6 +8,17 @@ namespace Aetherweave
     /// <summary>The Wild Bazaar: daily deals, summon tickets, supplies, currency exchange and the Totem Hall.</summary>
     public class ShopScreen : GameScreen
     {
+        static AudioClip shopClip;
+        /// <summary>The shop's own music: the Game Database's Shop Music, else Resources/Music/shop (kept out of git), else the home music.</summary>
+        public override AudioClip MusicClip
+        {
+            get
+            {
+                if (Game.DB.shopMusic != null) return Game.DB.shopMusic;
+                if (shopClip == null) shopClip = Resources.Load<AudioClip>("Music/shop");
+                return shopClip;
+            }
+        }
         static ShopSection section = ShopSection.Deals;
         /// <summary>Set before navigating here to open a section.</summary>
         public static ShopSection StartSection = (ShopSection)(-1);

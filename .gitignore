@@ -39,3 +39,7 @@ crashlytics-buildid.txt
 Thumbs.db
 Tools/sim/build/
 Tools/voice/out/
+
+# Placeholder music the owner supplied (commercial tracks: never commit or ship)
+/Assets/Aetherweave/Resources/Music/shop.mp3
+/Assets/Aetherweave/Resources/Music/shop.mp3.meta
