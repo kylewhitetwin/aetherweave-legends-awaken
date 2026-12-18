@@ -304,7 +304,13 @@ namespace Aetherweave
             right.anchorMin = new Vector2(0, 0); right.anchorMax = new Vector2(1, 1);
             right.offsetMin = new Vector2(708, 20); right.offsetMax = new Vector2(-56, -30);
             UI.VLayout(right, 12);
-            var nameRow = Widgets.Row(right, 70, 16);
+            // wide phones: level and stats sit in the top-right corner on every tab, the header beside them;
+            // narrower screens: the same block heads every tab instead
+            statsInCorner = ScreenFit.Width >= 2150f;
+            var head = UI.Node("Head", right);
+            var hl = UI.VLayout(head, 12);
+            if (statsInCorner) hl.padding = new RectOffset(0, CornerWidth + 24, 0, 0);
+            var nameRow = Widgets.Row(head, 70, 16);
             UI.ElementIcon(nameRow, c.element, 60);
             var nm = UI.Text(nameRow, c.displayName, 54, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(nm, own ? 760 : 1000, 70);
@@ -320,26 +326,38 @@ namespace Aetherweave
                 var lb = UI.Button(nameRow, lk ? "Locked" : "Lock", () => { bool on = HeroExtras.ToggleLock(c.id); GameRoot.I.Toast(on ? "Locked: Auto team keeps " + c.ShortName + " in place" : "Unlocked"); Rebuild(); }, lk ? BtnStyle.ChipOn : BtnStyle.Chip, 20);
                 UI.Size(lb, 110, 60);
             }
-            var title = UI.Text(right, c.title, 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Italic);
+            var title = UI.Text(head, c.title, 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Italic);
             UI.Size(title, -1, 44);
-            var tags = Widgets.Row(right, 38, 10);
+            var tags = Widgets.Row(head, 38, 10);
             UI.Tag(tags, ElementInfo.Name(c.element)); UI.Tag(tags, ClassInfo.Name(c.Class)); UI.Tag(tags, c.weapon); UI.PersonalityIcon(tags, c.personality, 36); UI.Tag(tags, c.personality + " · " + PersonalityInfo.Describe(c.personality));
             if (own) UI.Tag(tags, "Power " + Game.Power(c.id).ToString("N0")); else UI.Tag(tags, "Not recruited", UI.Red);
-            var q = UI.Text(right, "“" + c.quote + "”", 28, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Italic);
+            var q = UI.Text(head, "“" + c.quote + "”", 28, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Italic);
             UI.Size(q, -1, 46);
             if (own)
             {
-                var cr = Widgets.Row(right, 50, 10);
+                var cr = Widgets.Row(head, 50, 10);
                 if (Game.Companion() == c) UI.Tag(cr, "Home companion");
                 else UI.Size(UI.Button(cr, "Set as home companion", () => { Game.Save.companion = c.id; Game.Commit(); GameRoot.I.Toast(c.displayName + " will greet you at home"); Rebuild(); }, BtnStyle.Dark, 20), 300, 48);
             }
-            tabsRow = Widgets.Row(right, 56, 8);
+            tabsRow = Widgets.Row(head, 56, 8);
             body = UI.Node("Body", right);
             UI.Size(body, -1, -1, -1, 1);
+            if (statsInCorner)
+            {
+                var card = UI.Node("StatsCorner", right);
+                card.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                card.anchorMin = card.anchorMax = new Vector2(1, 1); card.pivot = new Vector2(1, 1);
+                card.anchoredPosition = new Vector2(0, -2);
+                card.sizeDelta = new Vector2(CornerWidth, 340);
+                UI.VLayout(card, 4);
+                StatsBlock(card, Game.Owned(c.id), true);
+            }
             ShowTab();
         }
 
         RectTransform tabsRow, body;
+        bool statsInCorner;
+        const int CornerWidth = 580;
         static readonly string[] TabNames = { "Stats", "Ascend", "Skills", "Bond & Stories", "Costumes" };
 
         /// <summary>Redraws only the tab buttons and the tab's content, so the art (and its idle motion) carries on.</summary>
@@ -357,6 +375,7 @@ namespace Aetherweave
             }
             var h = Game.Owned(c.id);
             var content = UI.Scroll(body, 12, 4);
+            if (!statsInCorner) StatsBlock(content, h, false);   // level and stats on every tab
             switch (tab)
             {
                 case 0: StatsTab(content, h); break;
@@ -367,23 +386,30 @@ namespace Aetherweave
             }
         }
 
-        void StatsTab(RectTransform p, HeroSave h)
+        /// <summary>Level, EXP, the four stats and ascension: in the top-right corner, or at the head of every tab.</summary>
+        void StatsBlock(RectTransform p, HeroSave h, bool compact)
         {
             var cfg = Game.DB.battle;
             var s = Game.Stats(c.id);
             if (h != null)
             {
                 var lv = UI.Text(p, "Level " + h.level + " / " + cfg.maxLevel + "    <color=#cbb99e><size=22>" + h.xp + " / " + cfg.XpNeed(h.level) + " EXP</size></color>", 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-                UI.Size(lv, -1, 44);
+                UI.Size(lv, -1, compact ? 40 : 44);
                 Widgets.Bar(p, h.xp / (float)cfg.XpNeed(h.level), UI.Gold, 14); // EXP is gold
             }
-            StatRow(p, "HP", s.hp, 3200);
-            StatRow(p, "ATK", s.atk, 420);
-            StatRow(p, "DEF", s.def, 260);
-            StatRow(p, "SPD", s.spd, 140);
+            StatRow(p, "HP", s.hp, 3200, compact);
+            StatRow(p, "ATK", s.atk, 420, compact);
+            StatRow(p, "DEF", s.def, 260, compact);
+            StatRow(p, "SPD", s.spd, 140, compact);
             int aw = h != null ? h.awakening : 0;
-            var at = UI.Text(p, "Ascension  <color=#ffc54a><b>+" + aw + " / +" + Ascension.Max(c) + "</b></color>   <size=20><color=#cbb99e>Each rank: +" + (cfg.awakeningBonus * 100).ToString("0.#") + "% stats. See the Ascend tab.</color></size>", 26, UI.Ink);
-            UI.Size(at, -1, 44);
+            string asc = "Ascension  <color=#ffc54a><b>+" + aw + " / +" + Ascension.Max(c) + "</b></color>   <size=20><color=#cbb99e>" + (compact ? "+" + (cfg.awakeningBonus * 100).ToString("0.#") + "% stats per rank" : "Each rank: +" + (cfg.awakeningBonus * 100).ToString("0.#") + "% stats. See the Ascend tab.") + "</color></size>";
+            var at = UI.Text(p, asc, compact ? 24 : 26, UI.Ink);
+            UI.Size(at, -1, compact ? 38 : 44);
+        }
+
+        void StatsTab(RectTransform p, HeroSave h)
+        {
+            var cfg = Game.DB.battle;
             if (h != null)
             {
                 var m = Game.Mods(c.id);
@@ -433,9 +459,9 @@ namespace Aetherweave
             }
         }
 
-        static void StatRow(Transform p, string label, int value, int max)
+        static void StatRow(Transform p, string label, int value, int max, bool compact = false)
         {
-            var row = Widgets.Row(p, 34, 14);
+            var row = Widgets.Row(p, compact ? 40 : 34, 14);
             var icon = label == "HP" ? UI.StatHp : label == "ATK" ? UI.StatAtk : label == "DEF" ? UI.StatDef : label == "SPD" ? UI.StatSpd : null;
             if (icon != null) { var ic = UI.Image(row, Color.white, icon, "Icon"); ic.preserveAspect = true; UI.Size(ic, 34, 34); }
             var l = UI.Text(row, label, 24, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold); UI.Size(l, 80, 34);
