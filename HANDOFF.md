@@ -80,3 +80,10 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomor
 - **Daily Missions** (`Core/DailyMissions.cs`, Events hub panel, red gem on the Events tab): log in, win `missionWins` battles, spend `missionStamina` stamina; `missionGems` each; resets at midnight. Progress is measured from the day's starting `battlesWon` / `staminaSpent`.
 - **Bond Gifts** (Interact > Gifts): Honey Treat (`ShopConfig.treatBond`) or Wild Tonic (`tonicGiftBond`); each hero's favourite (fixed per hero id) gives `favouriteGiftMultiplier`x.
 
+## Battle Simulation Prototype (3D, separate from the real battles)
+- Home > bottom-right button > `ScreenId.Battle3D` (`Screens/Battle3DScreen.cs`). Nothing here touches `BattleScreen`.
+- A round temple arena built from code (procedural meshes in `Meshes`): stone floor with a sun medallion, carved wall, 12 pillars, braziers, red banners, sunset sky dome, two mountain rings, fog. Floor/wall use `Legacy Shaders/Diffuse` (always included); sky, cards and decals use `Sprites/Default`.
+- Cards stand in for 3D models: your current team vs the monsters of stage 1-4, run by the same `BattleEngine` (no stamina, no rewards, nothing saved).
+- Controls: drag empty space to orbit, pinch/scroll to zoom, tap an enemy card to target, View resets the camera. HUD: back, title/wave/turn, turn order, Auto, speed, team strip, four action discs, overhead HP/shield/energy, damage popups, banners, results.
+- To replace a card with a 3D model later: in `AddUnit`, put the model under `v.pivot` instead of the `Card` object (keep a collider on it for targeting).
+

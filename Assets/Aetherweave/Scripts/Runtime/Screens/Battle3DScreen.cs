@@ -1,0 +1,1073 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace Aetherweave
+{
+    /// <summary>
+    /// Battle Simulation Prototype: the first step toward 3D battles. A round temple arena (stone floor, carved wall,
+    /// pillars with torches, a sunset sky dome and distant mountains) built from code, with standing cards as
+    /// placeholders for 3D models: your current team on one side, the monsters of stage 1-4 on the other.
+    /// It runs on the same BattleEngine as the real battles, so the rules match, but it is a separate screen:
+    /// no stamina, no rewards, nothing saved. Drag on empty space to orbit the camera, pinch or scroll to zoom,
+    /// tap an enemy card to target it.
+    /// </summary>
+    public class Battle3DScreen : GameScreen
+    {
+        public override bool ShowTopBar { get { return false; } }
+        public override MusicTrack Music { get { return MusicTrack.Battle; } }
+
+        const float ArenaRadius = 13f, WallRadius = 15f, WallHeight = 5f;
+        const string PrototypeStage = "1-4";
+
+        StageData stage;
+        BattleEngine eng;
+        BattleConfig Cfg { get { return Game.DB.battle; } }
+
+        // the 3D world and what it borrowed from the scene (given back on close)
+        GameObject world;
+        Camera cam;
+        Vector3 camPos; Quaternion camRot; float camFov, camNear, camFar; CameraClearFlags camClear; Color camBg;
+        Light sceneLight; float sceneLightIntensity; Color ambient; bool fog; Color fogColor; FogMode fogMode; float fogStart, fogEnd;
+        Material matCard, matGlow;
+        readonly List<Transform> flames = new List<Transform>();
+
+        // the camera orbit
+        float yaw, pitch = 24f, dist = 15f;
+        const float DefaultYaw = 0f, DefaultPitch = 24f, DefaultDist = 15f;
+        Vector3 focus = new Vector3(0, 1.3f, 0.5f);
+        bool dragging, dragMoved; Vector2 dragStart, dragLast; int dragFinger = -1; float pinchLast;
+        float shake;
+
+        // units
+        class View
+        {
+            public BattleUnit unit;
+            public Transform pivot, card;
+            public Renderer art, frame;
+            public Vector3 home;
+            public float hurt, lunge, die = -1f, bobSeed;
+            public Vector3 lungeTo;
+            public RectTransform hud;
+            public Image hpFill, shieldFill, energyFill;
+            public Text nameText;
+            public Image ring;
+        }
+        readonly Dictionary<BattleUnit, View> views = new Dictionary<BattleUnit, View>();
+        BattleUnit selected;
+
+        // HUD
+        RectTransform overlay, popups, actionsRow, orderRow, heroStrip;
+        Text titleText, whoText, bannerText;
+        CanvasGroup bannerGroup;
+        Button autoBtn, speedBtn;
+        readonly Button[] actionBtns = new Button[4];
+        readonly Text[] actionLabels = new Text[4];
+        readonly Dictionary<BattleUnit, Image> stripFrames = new Dictionary<BattleUnit, Image>();
+        readonly Dictionary<BattleUnit, Image> stripHp = new Dictionary<BattleUnit, Image>();
+        readonly Dictionary<BattleUnit, Image> stripEnergy = new Dictionary<BattleUnit, Image>();
+        bool auto, fast, ended, waiting;
+        int chosen = -1;
+        Coroutine loop;
+        float Speed { get { return fast ? Mathf.Max(1f, Cfg.fastSpeed) : 1f; } }
+
+        public override void Build()
+        {
+            stage = null;
+            foreach (var s in Game.DB.stages) if (s != null && s.id == PrototypeStage) stage = s;
+            if (stage == null && Game.DB.stages.Count > 0) stage = Game.DB.stages[Mathf.Min(3, Game.DB.stages.Count - 1)];
+            var team = new List<HeroEntry>();
+            foreach (var c in Game.Team()) team.Add(Game.Entry(c));
+            if (stage == null || team.Count == 0)
+            {
+                var t = UI.Text(root, stage == null ? "No stages found." : "Put at least one hero in your team first (Heroes > Build Team).", 32, UI.Ink, TextAnchor.MiddleCenter);
+                UI.Fill(t.rectTransform);
+                BackButton();
+                return;
+            }
+            eng = new BattleEngine(stage, team, Cfg, System.Environment.TickCount);
+            GameRoot.I.SetBackdrop(false);   // the 3D world shows through
+            BuildWorld();
+            BuildHud();
+            ended = false;
+            loop = GameRoot.I.StartCoroutine(Loop());
+        }
+
+        public override void OnClose()
+        {
+            ended = true;
+            if (loop != null && GameRoot.I != null) GameRoot.I.StopCoroutine(loop);
+            if (world != null) Object.Destroy(world);
+            world = null;
+            if (cam != null)
+            {
+                cam.transform.position = camPos; cam.transform.rotation = camRot;
+                cam.fieldOfView = camFov; cam.nearClipPlane = camNear; cam.farClipPlane = camFar;
+                cam.clearFlags = camClear; cam.backgroundColor = camBg;
+            }
+            if (sceneLight != null) sceneLight.intensity = sceneLightIntensity;
+            RenderSettings.ambientLight = ambient;
+            RenderSettings.fog = fog; RenderSettings.fogColor = fogColor; RenderSettings.fogMode = fogMode;
+            RenderSettings.fogStartDistance = fogStart; RenderSettings.fogEndDistance = fogEnd;
+            if (GameRoot.I != null) GameRoot.I.SetBackdrop(true);
+        }
+
+        // =====================================================================
+        // world
+        // =====================================================================
+
+        static Shader LitShader { get { var s = Shader.Find("Legacy Shaders/Diffuse"); return s != null ? s : Shader.Find("Sprites/Default"); } }
+        static Shader UnlitShader { get { return Shader.Find("Sprites/Default"); } }
+
+        static Material Lit(Sprite sprite, Color c)
+        {
+            var m = new Material(LitShader);
+            m.color = c;
+            if (sprite != null) { m.mainTexture = sprite.texture; sprite.texture.wrapMode = TextureWrapMode.Repeat; }
+            return m;
+        }
+
+        static Material Unlit(Texture tex, Color c, int queue)
+        {
+            var m = new Material(UnlitShader);
+            m.color = c;
+            if (tex != null) m.mainTexture = tex;
+            m.renderQueue = queue;
+            return m;
+        }
+
+        GameObject Piece(string name, Mesh mesh, Material mat, Transform parent)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            go.AddComponent<MeshRenderer>().sharedMaterial = mat;
+            return go;
+        }
+
+        void BuildWorld()
+        {
+            world = new GameObject("Arena3D");
+            cam = Camera.main;
+            if (cam == null) { var cg = new GameObject("Arena Camera"); cg.transform.SetParent(world.transform, false); cam = cg.AddComponent<Camera>(); }
+            camPos = cam.transform.position; camRot = cam.transform.rotation; camFov = cam.fieldOfView; camNear = cam.nearClipPlane; camFar = cam.farClipPlane;
+            camClear = cam.clearFlags; camBg = cam.backgroundColor;
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color32(232, 150, 92, 255);
+            cam.fieldOfView = 50f; cam.nearClipPlane = 0.1f; cam.farClipPlane = 300f;
+
+            // light: a warm low sun; the scene's own light is dimmed while the arena is up
+            sceneLight = Object.FindFirstObjectByType<Light>();
+            if (sceneLight != null) { sceneLightIntensity = sceneLight.intensity; sceneLight.intensity = 0f; }
+            var sunGo = new GameObject("Arena Sun");
+            sunGo.transform.SetParent(world.transform, false);
+            var sun = sunGo.AddComponent<Light>();
+            sun.type = LightType.Directional;
+            sun.color = new Color32(255, 214, 170, 255);
+            sun.intensity = 1.15f;
+            sunGo.transform.rotation = Quaternion.Euler(42f, -35f, 0f);
+            ambient = RenderSettings.ambientLight;
+            RenderSettings.ambientLight = new Color32(120, 96, 92, 255);
+            fog = RenderSettings.fog; fogColor = RenderSettings.fogColor; fogMode = RenderSettings.fogMode;
+            fogStart = RenderSettings.fogStartDistance; fogEnd = RenderSettings.fogEndDistance;
+            RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Linear;
+            RenderSettings.fogColor = new Color32(214, 140, 104, 255);
+            RenderSettings.fogStartDistance = 30f; RenderSettings.fogEndDistance = 140f;
+
+            matCard = Unlit(null, Color.white, 3000);
+            matGlow = Unlit(UI.Soft != null ? UI.Soft.texture : null, Color.white, 2950);
+
+            // sky: a gradient dome, a low sun glow, a ring of distant mountains
+            Piece("Sky", Meshes.Dome(110f, 32, 12, new Color32(42, 52, 104, 255), new Color32(236, 150, 96, 255)), Unlit(null, Color.white, 1000), world.transform);
+            var sunDisc = Piece("SunGlow", Meshes.Quad(70f, 70f, 0.5f), Unlit(UI.Soft != null ? UI.Soft.texture : null, new Color(1f, 0.84f, 0.55f, 0.9f), 1001), world.transform);
+            sunDisc.transform.position = new Vector3(18f, 14f, 100f);
+            Piece("Mountains", Meshes.Mountains(92f, 96, 7f, 22f, 7, new Color32(92, 58, 82, 255), new Color32(150, 88, 96, 255)), Unlit(null, Color.white, 1002), world.transform);
+            Piece("Hills", Meshes.Mountains(70f, 96, 3f, 10f, 11, new Color32(60, 44, 52, 255), new Color32(104, 66, 70, 255)), Unlit(null, Color.white, 1003), world.transform);
+
+            // the arena: stone floor, an outer flagstone apron, a carved wall, pillars with torches
+            Piece("Floor", Meshes.Disc(ArenaRadius, 64, 4f), Lit(UI.StoneTile != null ? UI.StoneTile : UI.Rounded, new Color32(205, 190, 172, 255)), world.transform);
+            var apron = Piece("Apron", Meshes.Annulus(ArenaRadius, WallRadius, 64, 3f), Lit(UI.StoneTile != null ? UI.StoneTile : UI.Rounded, new Color32(150, 132, 118, 255)), world.transform);
+            apron.transform.position = new Vector3(0, -0.02f, 0);
+            Piece("Wall", Meshes.Wall(WallRadius, WallHeight, 64, 5f), Lit(UI.WallTile, new Color32(230, 214, 196, 255)), world.transform);
+            var ledge = Piece("Ledge", Meshes.Annulus(WallRadius - 0.6f, WallRadius + 0.4f, 64, 2f), Lit(UI.StoneTile, new Color32(176, 150, 120, 255)), world.transform);
+            ledge.transform.position = new Vector3(0, WallHeight, 0);
+            // a gold sun medallion set into the centre of the floor, and a gold ring around the fighting space
+            if (UI.SunMedallion != null)
+            {
+                var med = Piece("Medallion", Meshes.FlatQuad(7f), Unlit(UI.SunMedallion.texture, new Color(1f, 1f, 1f, 0.55f), 2001), world.transform);
+                med.transform.position = new Vector3(0, 0.02f, 0);
+            }
+            Piece("GoldRing", Meshes.Annulus(ArenaRadius - 0.35f, ArenaRadius - 0.1f, 64, 1f), Lit(null, new Color32(214, 162, 64, 255)), world.transform).transform.position = new Vector3(0, 0.015f, 0);
+
+            var stone = Lit(UI.StoneTile, new Color32(196, 172, 148, 255));
+            var bronze = Lit(null, new Color32(120, 86, 50, 255));
+            for (int i = 0; i < 12; i++)
+            {
+                float a = i * Mathf.PI * 2f / 12f + Mathf.PI / 12f;
+                var p = new Vector3(Mathf.Sin(a), 0, Mathf.Cos(a)) * (WallRadius - 0.7f);
+                var pillar = Piece("Pillar" + i, Meshes.Box(1.3f, WallHeight + 1.4f, 1.3f, 1.5f), stone, world.transform);
+                pillar.transform.position = p;
+                pillar.transform.rotation = Quaternion.Euler(0, a * Mathf.Rad2Deg, 0);
+                var cap = Piece("Cap" + i, Meshes.Box(1.8f, 0.45f, 1.8f, 1f), stone, world.transform);
+                cap.transform.position = p + new Vector3(0, WallHeight + 1.4f, 0);
+                cap.transform.rotation = pillar.transform.rotation;
+                if (i % 2 == 0)
+                {
+                    // a bronze brazier on a post with a flickering flame
+                    var inward = -p.normalized;
+                    var post = Piece("Brazier" + i, Meshes.Box(0.5f, 0.35f, 0.5f, 1f), bronze, world.transform);
+                    post.transform.position = p + inward * 1.1f + new Vector3(0, 2.6f, 0);
+                    var flame = Piece("Flame" + i, Meshes.Quad(1.3f, 1.8f, 0f), Unlit(UI.Soft != null ? UI.Soft.texture : null, new Color(1f, 0.62f, 0.22f, 0.95f), 2990), world.transform);
+                    flame.transform.position = post.transform.position + new Vector3(0, 0.2f, 0);
+                    flames.Add(flame.transform);
+                    var halo = Piece("Halo" + i, Meshes.Quad(3.6f, 3.6f, 0.5f), Unlit(UI.Soft != null ? UI.Soft.texture : null, new Color(1f, 0.55f, 0.2f, 0.35f), 2989), world.transform);
+                    halo.transform.position = post.transform.position + new Vector3(0, 0.6f, 0);
+                    flames.Add(halo.transform);
+                }
+            }
+
+            // red banners on the wall behind the enemies, gold sun discs behind the heroes
+            if (UI.BannerArt != null)
+                for (int i = -1; i <= 1; i += 2)
+                {
+                    float a = i * 0.32f;
+                    var b = Piece("Banner", Meshes.Quad(1.6f, 4.2f, 0f), Unlit(UI.BannerArt.texture, Color.white, 2002), world.transform);
+                    b.transform.position = new Vector3(Mathf.Sin(a), 0, Mathf.Cos(a)) * (WallRadius - 0.05f) + new Vector3(0, 0.6f, 0);
+                    b.transform.rotation = Quaternion.LookRotation(new Vector3(Mathf.Sin(a), 0, Mathf.Cos(a)));
+                }
+
+            yaw = DefaultYaw; pitch = DefaultPitch; dist = DefaultDist;
+            UpdateCamera();
+        }
+
+        void AddUnit(BattleUnit u, int index, int count)
+        {
+            var v = new View { unit = u, bobSeed = Random.value * 6f };
+            // heroes on an arc in front of the camera, enemies on the far arc
+            float spread = Mathf.Min(2.6f, 11f / Mathf.Max(1, count));
+            float x = (index - (count - 1) * 0.5f) * spread;
+            float z = u.isHero ? -4.6f + Mathf.Abs(x) * 0.18f : 4.6f - Mathf.Abs(x) * 0.18f;
+            v.home = new Vector3(x, 0, z);
+            var pivot = new GameObject(u.name);
+            pivot.transform.SetParent(world.transform, false);
+            pivot.transform.position = v.home;
+            v.pivot = pivot.transform;
+            float scale = u.isBoss ? 1.45f : 1f;
+
+            // the ground: a glowing pedestal for heroes, a red glow for enemies, and a soft shadow
+            var sh = Piece("Shadow", Meshes.FlatQuad(2.4f * scale), Unlit(UI.Soft != null ? UI.Soft.texture : null, new Color(0, 0, 0, 0.55f), 2003), v.pivot);
+            sh.transform.localPosition = new Vector3(0, 0.03f, 0);
+            if (u.isHero && UI.Pedestal != null)
+            {
+                var ped = Piece("Pedestal", Meshes.FlatQuad(2.6f, 0.65f), Unlit(UI.Pedestal.texture, Color.white, 2004), v.pivot);
+                ped.transform.localPosition = new Vector3(0, 0.05f, 0);
+                ped.transform.localScale = new Vector3(1, 1, 1);
+            }
+            else if (!u.isHero)
+            {
+                var glow = Piece("Glow", Meshes.FlatQuad(2.6f * scale), Unlit(UI.Soft != null ? UI.Soft.texture : null, new Color(0.9f, 0.2f, 0.15f, 0.45f), 2004), v.pivot);
+                glow.transform.localPosition = new Vector3(0, 0.05f, 0);
+            }
+            // the target ring (gold, under the selected enemy)
+            var ringGo = Piece("TargetRing", Meshes.Annulus(1.15f * scale, 1.4f * scale, 40, 1f), Unlit(null, new Color(1f, 0.82f, 0.3f, 0.95f), 2005), v.pivot);
+            ringGo.transform.localPosition = new Vector3(0, 0.06f, 0);
+            ringGo.SetActive(false);
+            v.ring = null;
+
+            // the card: the portrait in its painted rarity frame (heroes) or an obsidian frame (enemies)
+            var card = new GameObject("Card");
+            card.transform.SetParent(v.pivot, false);
+            card.transform.localPosition = new Vector3(0, 0.15f, 0);
+            card.transform.localScale = Vector3.one * scale;
+            v.card = card.transform;
+            float w = 1.7f, h = 2.27f;
+            var art = u.Art;
+            var artMat = new Material(UnlitShader);
+            artMat.renderQueue = 3000;
+            if (art != null) artMat.mainTexture = art.texture;
+            artMat.color = u.Tint;
+            Sprite frame = u.isHero && u.hero != null ? UI.CardFrame(u.hero.rarity) : null;
+            if (frame != null)
+            {
+                var wdw = Widgets.FrameWindow;   // the frame's portrait window
+                var artGo = Piece("Art", Meshes.Card(w * (wdw.z - wdw.x), h * (wdw.w - wdw.y), art, h * wdw.y, w * ((wdw.x + wdw.z) * 0.5f - 0.5f)), artMat, card.transform);
+                v.art = artGo.GetComponent<MeshRenderer>();
+                // same queue as the art: cards sort by distance, so the frame sits a little toward the camera
+                var frGo = Piece("Frame", Meshes.Card(w, h, frame, 0f, 0f), Unlit(frame.texture, Color.white, 3000), card.transform);
+                frGo.transform.localPosition = new Vector3(0, 0, -0.1f);
+                v.frame = frGo.GetComponent<MeshRenderer>();
+            }
+            else
+            {
+                var back = Piece("Back", Meshes.Card(w + 0.16f, h + 0.16f, null, -0.08f, 0f), Unlit(null, u.isHero ? (Color)UI.GoldDeep : (Color)new Color32(40, 24, 24, 255), 3000), card.transform);
+                back.transform.localPosition = new Vector3(0, 0, 0.1f);
+                v.frame = back.GetComponent<MeshRenderer>();
+                var artGo = Piece("Art", Meshes.Card(w, h, art, 0f, 0f), artMat, card.transform);
+                v.art = artGo.GetComponent<MeshRenderer>();
+            }
+            // a box to tap (target an enemy)
+            var col = card.AddComponent<BoxCollider>();
+            col.center = new Vector3(0, h * 0.5f, 0);
+            col.size = new Vector3(w, h, 0.3f);
+
+            // overhead: name, HP (and shield), energy for heroes
+            var hud = UI.Node("Overhead_" + u.name, overlay);
+            hud.anchorMin = hud.anchorMax = new Vector2(0.5f, 0.5f);
+            hud.sizeDelta = new Vector2(190, 56);
+            var nm = UI.Text(hud, u.name, 20, u.isHero ? UI.Ink : (Color)new Color32(255, 190, 170, 255), TextAnchor.LowerCenter, false, FontStyle.Bold);
+            UI.Place(nm.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(240, 26));
+            UI.Shadow(nm, 2);
+            v.nameText = nm;
+            var el = UI.ElementIcon(hud, u.element, 26);
+            UI.Place(el.rectTransform, new Vector2(0, 0), new Vector2(0.5f, 0.5f), new Vector2(-6, 14), new Vector2(26, 26));
+            var hpHolder = UI.Node("HP", hud);
+            UI.Place(hpHolder, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(10, 6), new Vector2(170, 16));
+            v.hpFill = Widgets.Bar(hpHolder, u.HpRatio, u.isHero ? UI.JadeBright : (Color)new Color32(214, 64, 52, 255), 16);
+            UI.Fill((RectTransform)v.hpFill.transform.parent);
+            v.shieldFill = UI.Image(v.hpFill.transform.parent, new Color32(191, 228, 255, 200), UI.White, "Shield");
+            v.shieldFill.type = Image.Type.Filled; v.shieldFill.fillMethod = Image.FillMethod.Horizontal;
+            UI.Fill(v.shieldFill.rectTransform, 4, 3, 4, 3);
+            if (u.isHero)
+            {
+                var enHolder = UI.Node("Energy", hud);
+                UI.Place(enHolder, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(10, -6), new Vector2(170, 9));
+                v.energyFill = Widgets.Bar(enHolder, 0, new Color32(255, 196, 70, 255), 9);
+                UI.Fill((RectTransform)v.energyFill.transform.parent);
+            }
+            v.hud = hud;
+            views[u] = v;
+            v.pivot.localScale = Vector3.one;
+            RingFor(v).SetActive(false);
+        }
+
+        static GameObject RingFor(View v) { var t = v.pivot.Find("TargetRing"); return t != null ? t.gameObject : null; }
+
+        void ClearEnemies()
+        {
+            foreach (var kv in new List<KeyValuePair<BattleUnit, View>>(views))
+                if (!kv.Key.isHero)
+                {
+                    if (kv.Value.pivot != null) Object.Destroy(kv.Value.pivot.gameObject);
+                    if (kv.Value.hud != null) Object.Destroy(kv.Value.hud.gameObject);
+                    views.Remove(kv.Key);
+                }
+        }
+
+        // =====================================================================
+        // HUD
+        // =====================================================================
+
+        void BackButton()
+        {
+            var back = UI.Button(root, "‹ Home", () => GameRoot.I.Navigate(ScreenId.Home), BtnStyle.Dark, 26);
+            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(200, 70));
+        }
+
+        void BuildHud()
+        {
+            overlay = UI.Fill(UI.Node("Overheads", root));
+            popups = UI.Fill(UI.Node("Popups", root));
+
+            BackButton();
+            // the title plaque: what this is, the stage, the wave and turn
+            var plaque = UI.Image(root, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.9f), UI.Pill, "Title");
+            UI.Place(plaque.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -18), new Vector2(760, 64));
+            UI.Trim(plaque, UI.GoldDeep);
+            titleText = UI.Text(plaque.transform, "", 24, UI.Parchment, TextAnchor.MiddleCenter, true, FontStyle.Normal);
+            UI.Fill(titleText.rectTransform, 16, 2, 16, 2);
+            titleText.resizeTextForBestFit = true; titleText.resizeTextMinSize = 14; titleText.resizeTextMaxSize = 24;
+            // whose turn it is, and the turn order below it
+            whoText = UI.Text(root, "", 26, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Place(whoText.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -88), new Vector2(700, 36));
+            UI.Shadow(whoText, 2);
+            orderRow = UI.Node("TurnOrder", root);
+            UI.Place(orderRow, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -128), new Vector2(600, 58));
+            UI.HLayout(orderRow, 8, 0, TextAnchor.MiddleCenter);
+
+            // top right: Auto, speed, camera reset
+            var tr = UI.Node("Controls", root);
+            UI.Place(tr, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -20), new Vector2(520, 70));
+            UI.HLayout(tr, 10, 0, TextAnchor.MiddleRight);
+            var cr = UI.Button(tr, "View", () => { yaw = DefaultYaw; pitch = DefaultPitch; dist = DefaultDist; }, BtnStyle.Dark, 22);
+            UI.Size(cr, 120, 66);
+            if (UI.CtlHide != null) UI.IconLabel(cr, UI.CtlHide, 30);
+            autoBtn = UI.Button(tr, "Auto", () => { auto = !auto; UI.SetStyle(autoBtn, auto ? BtnStyle.Gold : BtnStyle.Dark); }, BtnStyle.Dark, 24);
+            UI.Size(autoBtn, 150, 66);
+            speedBtn = UI.Button(tr, "×" + Cfg.fastSpeed.ToString("0.#"), () => { fast = !fast; UI.SetStyle(speedBtn, fast ? BtnStyle.Gold : BtnStyle.Dark); }, BtnStyle.Dark, 24);
+            UI.Size(speedBtn, 130, 66);
+            if (UI.CtlSpeed != null) UI.IconLabel(speedBtn, UI.CtlSpeed, 30);
+
+            // bottom left: the team strip (portrait, HP, energy; the active hero glows gold)
+            heroStrip = UI.Node("Team", root);
+            UI.Place(heroStrip, new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 20), new Vector2(1000, 120));
+            UI.HLayout(heroStrip, 10, 0, TextAnchor.LowerLeft);
+            foreach (var h in eng.heroes)
+            {
+                var p = UI.Image(heroStrip, new Color(0.07f, 0.058f, 0.049f, 0.92f), UI.RoundedSmall, "Hero");
+                UI.Size(p, 190, 116);
+                stripFrames[h] = p;
+                UI.Trim(p, UI.SandstoneDark);
+                var pb = Widgets.PortraitBox(p.transform, h.hero.GetPortrait(h.costume), h.hero.GetTint(h.costume));
+                UI.Place(pb.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 6), new Vector2(66, 66));
+                var nm = UI.Text(p.transform, h.hero.ShortName, 20, UI.Ink, TextAnchor.UpperLeft, false, FontStyle.Bold);
+                UI.Fill(nm.rectTransform, 84, 10, 8, 70);
+                nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 12; nm.resizeTextMaxSize = 20;
+                var hpH = UI.Node("HP", p.transform);
+                UI.Place(hpH, new Vector2(0, 0), new Vector2(0, 0), new Vector2(84, 40), new Vector2(96, 14));
+                stripHp[h] = Widgets.Bar(hpH, 1, UI.JadeBright, 14);
+                UI.Fill((RectTransform)stripHp[h].transform.parent);
+                var enH = UI.Node("EN", p.transform);
+                UI.Place(enH, new Vector2(0, 0), new Vector2(0, 0), new Vector2(84, 20), new Vector2(96, 10));
+                stripEnergy[h] = Widgets.Bar(enH, 0, new Color32(255, 196, 70, 255), 10);
+                UI.Fill((RectTransform)stripEnergy[h].transform.parent);
+                var hu = h;
+                UI.Click(p, () => GameRoot.I.Info(hu.hero.displayName, hu.hero.GetPortrait(hu.costume), Color.white,
+                    "HP " + Mathf.CeilToInt(hu.hp) + " / " + Mathf.CeilToInt(hu.maxHp) + "\nEnergy " + Mathf.RoundToInt(hu.energy) + " / " + Mathf.RoundToInt(Cfg.ultimateCost)
+                    + (hu.cooldown > 0 ? "\nSkill ready in " + hu.cooldown + " turn" + (hu.cooldown == 1 ? "" : "s") : "\nSkill ready")), false);
+            }
+
+            // bottom right: the four actions as carved discs
+            actionsRow = UI.Node("Actions", root);
+            UI.Place(actionsRow, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-30, 26), new Vector2(620, 170));
+            UI.HLayout(actionsRow, 18, 0, TextAnchor.LowerRight);
+            string[] names = { "Attack", "Skill", "Ultimate", "Defend" };
+            float[] sizes = { 112, 112, 150, 100 };
+            Color[] colors = { new Color32(200, 168, 255, 255), UI.Gold, new Color32(255, 208, 96, 255), new Color32(150, 205, 255, 255) };
+            for (int i = 0; i < 4; i++)
+            {
+                int k = i;
+                var cell = UI.Node(names[i], actionsRow);
+                UI.Size(cell, sizes[i] + 20, 170);
+                var disc = UI.Image(cell, Color.white, UI.Circle, "Disc");
+                UI.Place(disc.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(sizes[i], sizes[i]));
+                var g = disc.gameObject.AddComponent<UIGradient>(); g.top = colors[i]; g.bottom = UI.Obsidian;
+                if (UI.SkillRim != null)
+                {
+                    var rim = UI.Image(disc.transform, Color.white, k == 2 && UI.SkillRimReady != null ? UI.SkillRimReady : UI.SkillRim, "Rim");
+                    UI.Fill(rim.rectTransform, -sizes[i] * 0.2f, -sizes[i] * 0.2f, -sizes[i] * 0.2f, -sizes[i] * 0.2f);
+                }
+                var b = disc.gameObject.AddComponent<Button>();
+                b.targetGraphic = disc;
+                b.onClick.AddListener(() => Choose(k));
+                disc.raycastTarget = true;
+                disc.gameObject.AddComponent<PressScale>();
+                actionBtns[i] = b;
+                var lbl = UI.Text(cell, names[i], 22, UI.Ink, TextAnchor.LowerCenter, true, FontStyle.Bold);
+                UI.Place(lbl.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(sizes[i] + 40, 40));
+                UI.Shadow(lbl, 2);
+                actionLabels[i] = lbl;
+            }
+            actionsRow.gameObject.SetActive(false);
+
+            // the centre banner (waves, skill names)
+            var banner = UI.Image(root, new Color(0.08f, 0.04f, 0.03f, 0.78f), UI.Pill, "Banner");
+            UI.Place(banner.rectTransform, new Vector2(0.5f, 0.62f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(820, 96));
+            UI.Trim(banner, UI.GoldBright);
+            bannerText = UI.Text(banner.transform, "", 44, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Fill(bannerText.rectTransform, 20, 4, 20, 4);
+            bannerText.resizeTextForBestFit = true; bannerText.resizeTextMinSize = 20; bannerText.resizeTextMaxSize = 44;
+            bannerGroup = banner.gameObject.AddComponent<CanvasGroup>();
+            bannerGroup.alpha = 0; bannerGroup.blocksRaycasts = false;
+
+            // a hint for the controls, fading after a few seconds
+            var hint = UI.Text(root, UI.ByDevice("Drag to turn the camera · pinch to zoom · tap an enemy to target", "Drag to turn the camera · scroll to zoom · click an enemy to target"), 22, UI.Parchment, TextAnchor.MiddleCenter);
+            UI.Place(hint.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 170), new Vector2(1000, 34));
+            UI.Shadow(hint, 2);
+            var hg = hint.gameObject.AddComponent<CanvasGroup>();
+            UI.Tween(7f, k => { if (hg != null) hg.alpha = k < 0.75f ? 1f : 1f - (k - 0.75f) / 0.25f; });
+        }
+
+        void Choose(int k)
+        {
+            if (!waiting || eng.current == null) return;
+            if (!eng.CanUse(eng.current, (ActionKind)k)) { AudioManager.I.Sfx("click"); return; }
+            AudioManager.I.Sfx("click");
+            chosen = k;
+        }
+
+        void ShowActions(BattleUnit u)
+        {
+            actionsRow.gameObject.SetActive(true);
+            for (int i = 0; i < 4; i++)
+            {
+                bool ok = eng.CanUse(u, (ActionKind)i);
+                actionBtns[i].interactable = ok;
+                var img = actionBtns[i].GetComponent<Image>();
+                img.color = ok ? Color.white : new Color(0.45f, 0.45f, 0.45f, 1f);
+                string label = i == 0 ? "Attack" : i == 1 ? (u.cooldown > 0 ? "Skill (" + u.cooldown + ")" : "Skill") : i == 2 ? (ok ? "Ultimate!" : "Ultimate") : "Defend";
+                actionLabels[i].text = label;
+            }
+        }
+
+        void RefreshHud()
+        {
+            if (eng == null) return;
+            titleText.text = "Battle Simulation Prototype  ·  " + stage.id + " " + stage.displayName + "  ·  Wave " + (eng.wave + 1) + "/" + eng.WaveCount + "  ·  Turn " + Mathf.Max(1, eng.round);
+            foreach (var kv in views)
+            {
+                var u = kv.Key; var v = kv.Value;
+                if (v.hpFill != null) v.hpFill.fillAmount = u.HpRatio;
+                if (v.shieldFill != null) v.shieldFill.fillAmount = u.maxHp > 0 ? Mathf.Clamp01(u.shield / u.maxHp) : 0;
+                if (v.energyFill != null) v.energyFill.fillAmount = Mathf.Clamp01(u.energy / Mathf.Max(1f, Cfg.ultimateCost));
+                var ring = RingFor(v);
+                if (ring != null) ring.SetActive(!u.isHero && u == selected && !u.dead);
+            }
+            foreach (var h in eng.heroes)
+            {
+                if (stripHp.ContainsKey(h)) stripHp[h].fillAmount = h.HpRatio;
+                if (stripEnergy.ContainsKey(h)) stripEnergy[h].fillAmount = Mathf.Clamp01(h.energy / Mathf.Max(1f, Cfg.ultimateCost));
+                if (stripFrames.ContainsKey(h))
+                {
+                    stripFrames[h].color = h.dead ? new Color(0.2f, 0.16f, 0.14f, 0.8f) : h == eng.current ? (Color)new Color32(70, 52, 22, 240) : new Color(0.07f, 0.058f, 0.049f, 0.92f);
+                    UI.Trim(stripFrames[h], h == eng.current ? UI.GoldBright : UI.SandstoneDark);
+                }
+            }
+            // the turn order: the next six portraits
+            UI.Clear(orderRow);
+            foreach (var u in eng.TurnOrder(7))
+            {
+                var o = UI.Image(orderRow, u.isHero ? UI.GoldDeep : (Color)new Color32(150, 50, 40, 255), UI.Circle, "Next");
+                UI.Size(o, u == eng.current ? 56 : 44, u == eng.current ? 56 : 44);
+                var m = UI.Image(o.transform, Color.white, UI.Circle, "Mask"); UI.Fill(m.rectTransform, 3, 3, 3, 3);
+                m.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+                var a = UI.Image(m.transform, u.Tint, u.Art, "Art"); a.preserveAspect = true; UI.Fill(a.rectTransform, -6, -14, -6, 2);
+            }
+        }
+
+        // =====================================================================
+        // battle loop (the same engine and rules as the real battles)
+        // =====================================================================
+
+        IEnumerator Wait(float s)
+        {
+            float t = 0;
+            while (t < s / Speed) { if (!GameRoot.I.ModalOpen) t += Time.unscaledDeltaTime; yield return null; }
+        }
+
+        IEnumerator Loop()
+        {
+            for (int i = 0; i < eng.heroes.Count; i++) AddUnit(eng.heroes[i], i, eng.heroes.Count);
+            yield return StartWave();
+            while (!ended)
+            {
+                while (GameRoot.I.ModalOpen) yield return null;
+                var step = eng.Advance();
+                if (step == BattleStep.WaveCleared) { yield return Wait(0.7f); yield return StartWave(); continue; }
+                if (step == BattleStep.Victory || step == BattleStep.Defeat) { yield return End(step == BattleStep.Victory); yield break; }
+                var u = eng.current;
+                if (selected == null || selected.dead) selected = eng.DefaultTarget(u.isHero ? u : null);
+                RefreshHud();
+                List<BattleEvent> events;
+                if (step == BattleStep.HeroTurn)
+                {
+                    whoText.text = u.hero.displayName + "'s turn";
+                    ActionKind kind; BattleUnit target = selected;
+                    if (!auto)
+                    {
+                        ShowActions(u);
+                        waiting = true; chosen = -1;
+                        while (chosen < 0 && !auto && !ended) yield return null;
+                        waiting = false;
+                        actionsRow.gameObject.SetActive(false);
+                    }
+                    if (chosen < 0) { yield return Wait(0.35f); kind = eng.AutoAction(u, out target); }
+                    else kind = (ActionKind)chosen;
+                    if (target == null || target.dead) target = eng.DefaultTarget(u);
+                    events = eng.HeroAct(u, kind, target);
+                }
+                else
+                {
+                    whoText.text = "<color=#ff9a8a>" + u.name + "</color>";
+                    yield return Wait(Cfg.turnDelay);
+                    events = eng.EnemyAct(u);
+                }
+                yield return Play(events);
+                eng.EndTurn(u);
+                RefreshHud();
+                yield return Wait(0.25f);
+            }
+        }
+
+        IEnumerator StartWave()
+        {
+            ClearEnemies();
+            eng.NextWave();
+            for (int i = 0; i < eng.enemies.Count; i++) AddUnit(eng.enemies[i], i, eng.enemies.Count);
+            selected = eng.DefaultTarget(null);
+            RefreshHud();
+            BattleUnit boss = null;
+            foreach (var e in eng.enemies) if (e.isBoss) boss = e;
+            Banner(boss != null ? "Wave " + (eng.wave + 1) + "  ·  " + boss.name : "Wave " + (eng.wave + 1), boss != null ? (Color)new Color32(255, 120, 100, 255) : UI.Gold);
+            AudioManager.I.Sfx(boss != null ? "boss" : "wave");
+            yield return Wait(1.1f);
+        }
+
+        IEnumerator Play(List<BattleEvent> events)
+        {
+            foreach (var e in events)
+            {
+                View sv = e.source != null && views.ContainsKey(e.source) ? views[e.source] : null;
+                View tv = e.target != null && views.ContainsKey(e.target) ? views[e.target] : null;
+                switch (e.type)
+                {
+                    case BattleEventType.Lunge:
+                        if (sv != null && tv != null) { sv.lunge = 1f; sv.lungeTo = tv.pivot.position; AudioManager.I.Sfx("swing"); yield return Wait(0.22f); }
+                        break;
+                    case BattleEventType.SkillCast:
+                    case BattleEventType.UltimateCast:
+                    case BattleEventType.BossSpecial:
+                        bool ult = e.type == BattleEventType.UltimateCast;
+                        Banner(string.IsNullOrEmpty(e.text) ? (ult ? "Ultimate" : "Skill") : e.text, ult ? (Color)new Color32(255, 214, 100, 255) : e.type == BattleEventType.BossSpecial ? (Color)new Color32(255, 120, 100, 255) : UI.GoldLight);
+                        AudioManager.I.Sfx(ult ? "ult" : "skill");
+                        if (ult) { shake = 0.5f; dist = Mathf.Max(9f, dist - 2.5f); }
+                        yield return Wait(ult ? 0.7f : 0.45f);
+                        break;
+                    case BattleEventType.Damage:
+                        if (tv == null) break;
+                        tv.hurt = 1f;
+                        Popup(tv, e.amount + (e.crit ? "!" : "") + (e.weak ? "  WEAK" : "") + (e.guarded ? "  GUARD" : ""), e.crit ? new Color32(255, 208, 74, 255) : e.guarded ? new Color32(191, 228, 255, 255) : (Color32)Color.white, e.crit ? 46 : 36);
+                        AudioManager.I.Sfx(e.crit ? "crit" : "hit");
+                        if (e.weak) AudioManager.I.Sfx("weak");
+                        if (e.crit) shake = 0.35f;
+                        Haptics.Hit(e.crit);
+                        RefreshHud();
+                        yield return Wait(0.14f);
+                        break;
+                    case BattleEventType.Heal:
+                        if (tv == null) break;
+                        Popup(tv, "+" + e.amount, UI.Green, 34); AudioManager.I.Sfx("heal"); RefreshHud();
+                        yield return Wait(0.08f);
+                        break;
+                    case BattleEventType.Shield:
+                        if (tv == null) break;
+                        Popup(tv, "Shield " + e.amount, new Color32(191, 228, 255, 255), 28); AudioManager.I.Sfx("shield"); RefreshHud();
+                        yield return Wait(0.06f);
+                        break;
+                    case BattleEventType.Buff:
+                        if (tv == null) break;
+                        Popup(tv, e.text + (e.amount > 0 ? " up" : " down"), e.amount > 0 ? new Color32(126, 224, 160, 255) : new Color32(255, 140, 120, 255), 24);
+                        AudioManager.I.Sfx(e.amount > 0 ? "buff" : "debuff"); RefreshHud();
+                        break;
+                    case BattleEventType.Defend:
+                        if (tv == null) break;
+                        Popup(tv, "Defend  +" + e.amount + " energy", new Color32(191, 228, 255, 255), 26); AudioManager.I.Sfx("shield"); RefreshHud();
+                        yield return Wait(0.3f);
+                        break;
+                    case BattleEventType.Taunt:
+                        if (tv != null) Popup(tv, "TAUNT", new Color32(255, 224, 138, 255), 28);
+                        break;
+                    case BattleEventType.Trait:
+                        if (tv != null) Popup(tv, e.text, new Color32(255, 170, 120, 255), 26);
+                        yield return Wait(0.2f);
+                        break;
+                    case BattleEventType.Death:
+                        if (tv != null) { tv.die = 0f; if (tv.hud != null) tv.hud.gameObject.SetActive(false); }
+                        AudioManager.I.Sfx("defeat", 1.4f);
+                        yield return Wait(0.3f);
+                        break;
+                }
+            }
+            if (dist < DefaultDist) dist = DefaultDist;
+            yield return Wait(0.15f);
+        }
+
+        IEnumerator End(bool won)
+        {
+            ended = true;
+            actionsRow.gameObject.SetActive(false);
+            whoText.text = "";
+            Banner(won ? "Victory" : "Defeat", won ? UI.Gold : (Color)new Color32(255, 140, 130, 255));
+            AudioManager.I.Sfx(won ? "victory" : "defeat");
+            float t = 0;
+            while (t < 1.4f) { t += Time.unscaledDeltaTime; yield return null; }
+            var notes = new List<string>
+            {
+                "This is the Battle Simulation Prototype: the same rules as real battles, in a 3D arena with cards standing in for 3D models.",
+                "No stamina was used and nothing is saved or rewarded."
+            };
+            ResultsUI.Show(root, won, null, "Prototype  ·  " + stage.id + " " + stage.displayName, null, null, notes,
+                new ResultsUI.Btn("Home", () => GameRoot.I.Navigate(ScreenId.Home)), default(ResultsUI.Btn),
+                new ResultsUI.Btn("Fight again", () => GameRoot.I.Navigate(ScreenId.Battle3D)));
+        }
+
+        void Banner(string text, Color c)
+        {
+            if (bannerText == null) return;
+            bannerText.text = text.ToUpperInvariant();
+            bannerText.color = c;
+            var g = bannerGroup;
+            UI.Tween(1.3f, k => { if (g != null) g.alpha = k < 0.15f ? k / 0.15f : k > 0.75f ? 1f - (k - 0.75f) / 0.25f : 1f; });
+        }
+
+        /// <summary>A number or word rising from a card and fading.</summary>
+        void Popup(View v, string text, Color c, int size)
+        {
+            if (v == null || cam == null) return;
+            var t = UI.Text(popups, text, size, c, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            t.rectTransform.anchorMin = t.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+            t.rectTransform.sizeDelta = new Vector2(420, 70);
+            var o = t.gameObject.AddComponent<Outline>(); o.effectColor = new Color(0, 0, 0, 0.85f); o.effectDistance = new Vector2(2, -2);
+            Vector3 world = v.pivot.position + new Vector3(Random.Range(-0.4f, 0.4f), 2.9f * (v.unit.isBoss ? 1.45f : 1f), 0);
+            var rt = t.rectTransform;
+            UI.Tween(1.0f, k =>
+            {
+                if (rt == null) return;
+                Vector2 p;
+                if (!ScreenToLocal(world, out p)) { rt.gameObject.SetActive(false); return; }
+                rt.anchoredPosition = p + new Vector2(0, 90 * k);
+                t.color = new Color(c.r, c.g, c.b, k > 0.6f ? 1f - (k - 0.6f) / 0.4f : 1f);
+                rt.localScale = Vector3.one * (k < 0.12f ? 0.6f + k * 4f : 1.08f - k * 0.08f);
+            }, () => { if (rt != null) Object.Destroy(rt.gameObject); });
+        }
+
+        bool ScreenToLocal(Vector3 worldPos, out Vector2 local)
+        {
+            local = Vector2.zero;
+            var sp = cam.WorldToScreenPoint(worldPos);
+            if (sp.z <= 0) return false;
+            return RectTransformUtility.ScreenPointToLocalPointInRectangle(overlay, new Vector2(sp.x, sp.y), null, out local);
+        }
+
+        // =====================================================================
+        // per frame: camera orbit, input, cards facing the camera, overheads
+        // =====================================================================
+
+        public override void Update()
+        {
+            if (world == null || cam == null) return;
+            HandleInput();
+            UpdateCamera();
+            float time = Time.unscaledTime, dt = Time.unscaledDeltaTime;
+            foreach (var f in flames)
+            {
+                // flames always face the camera and flicker
+                f.rotation = Quaternion.LookRotation(f.position - cam.transform.position);
+                float fl = 1f + Mathf.Sin(time * 13f + f.position.x) * 0.06f + Mathf.Sin(time * 7.3f + f.position.z) * 0.05f;
+                f.localScale = new Vector3(fl, fl * 1.05f, 1f);
+            }
+            foreach (var kv in views)
+            {
+                var v = kv.Value;
+                if (v.pivot == null) continue;
+                // the card turns to face the camera around its upright axis
+                var to = v.card.position - cam.transform.position; to.y = 0;
+                if (to.sqrMagnitude > 0.001f) v.card.rotation = Quaternion.LookRotation(to);
+                // idle bob, lunge toward the target, hurt shake, falling over when defeated
+                Vector3 pos = v.home;
+                if (v.lunge > 0)
+                {
+                    v.lunge = Mathf.Max(0, v.lunge - dt * 4.5f * Speed);
+                    float k = Mathf.Sin((1f - v.lunge) * Mathf.PI);
+                    pos = Vector3.Lerp(v.home, v.lungeTo, 0.55f * k);
+                }
+                if (v.hurt > 0)
+                {
+                    v.hurt = Mathf.Max(0, v.hurt - dt * 3f);
+                    pos += new Vector3(Mathf.Sin(time * 70f) * 0.12f * v.hurt, 0, 0);
+                }
+                float bob = v.die < 0 ? Mathf.Sin(time * 1.7f + v.bobSeed) * 0.06f : 0f;
+                v.pivot.position = pos + new Vector3(0, bob, 0);
+                Color tint = v.unit.Tint;
+                if (v.hurt > 0) tint = Color.Lerp(tint, new Color(1f, 0.35f, 0.3f, 1f), v.hurt);
+                if (v.die >= 0)
+                {
+                    v.die = Mathf.Min(1f, v.die + dt * 1.6f);
+                    v.card.localRotation = Quaternion.Euler(-80f * v.die, 0, 0) * Quaternion.identity;
+                    var to2 = v.card.position - cam.transform.position; to2.y = 0;
+                    if (to2.sqrMagnitude > 0.001f) v.card.rotation = Quaternion.LookRotation(to2) * Quaternion.Euler(-80f * v.die, 0, 0);
+                    tint.a = 1f - v.die * 0.85f;
+                }
+                if (v.art != null) v.art.material.color = tint;
+                if (v.frame != null && v.die >= 0) { var fc = v.frame.material.color; fc.a = 1f - v.die * 0.85f; v.frame.material.color = fc; }
+                // the overhead follows the card's top
+                if (v.hud != null && v.hud.gameObject.activeSelf)
+                {
+                    Vector2 p;
+                    bool vis = ScreenToLocal(v.pivot.position + new Vector3(0, 2.75f * (v.unit.isBoss ? 1.45f : 1f), 0), out p);
+                    v.hud.anchoredPosition = p + new Vector2(0, 30);
+                    v.hud.localScale = vis ? Vector3.one : Vector3.zero;
+                }
+            }
+        }
+
+        void UpdateCamera()
+        {
+            if (cam == null) return;
+            pitch = Mathf.Clamp(pitch, 8f, 62f);
+            dist = Mathf.Clamp(dist, 8f, 22f);
+            float s = shake > 0 ? shake : 0;
+            if (shake > 0) shake = Mathf.Max(0, shake - Time.unscaledDeltaTime * 1.5f);
+            var rot = Quaternion.Euler(pitch, yaw, 0);
+            var target = focus + new Vector3(Random.Range(-1f, 1f), Random.Range(-1f, 1f), 0) * 0.15f * s;
+            var wanted = target + rot * new Vector3(0, 0, -dist);
+            // keep the camera inside the wall
+            var flat = new Vector3(wanted.x, 0, wanted.z);
+            if (flat.magnitude > WallRadius - 1.2f) { flat = flat.normalized * (WallRadius - 1.2f); wanted = new Vector3(flat.x, wanted.y, flat.z); }
+            cam.transform.position = Vector3.Lerp(cam.transform.position, wanted, Mathf.Clamp01(Time.unscaledDeltaTime * 10f));
+            cam.transform.rotation = Quaternion.LookRotation(target - cam.transform.position);
+        }
+
+        /// <summary>One finger (or the mouse) dragged on empty space orbits; two fingers pinch to zoom;
+        /// a short tap on an enemy card targets it. Touches that start on a button or panel are left to the UI.</summary>
+        void HandleInput()
+        {
+            if (GameRoot.I.ModalOpen) { dragging = false; return; }
+            var es = EventSystem.current;
+            if (Input.touchCount >= 2)
+            {
+                var a = Input.GetTouch(0); var b = Input.GetTouch(1);
+                float d = (a.position - b.position).magnitude;
+                if (pinchLast > 0) dist -= (d - pinchLast) * 0.02f;
+                pinchLast = d;
+                dragging = false;
+                return;
+            }
+            pinchLast = 0;
+            bool down, held, up; Vector2 pos; int finger;
+            if (Input.touchCount == 1)
+            {
+                var t = Input.GetTouch(0);
+                pos = t.position; finger = t.fingerId;
+                down = t.phase == TouchPhase.Began;
+                up = t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled;
+                held = !up;
+            }
+            else
+            {
+                pos = Input.mousePosition; finger = -1;
+                down = Input.GetMouseButtonDown(0); held = Input.GetMouseButton(0); up = Input.GetMouseButtonUp(0);
+                float wheel = Input.mouseScrollDelta.y;
+                if (wheel != 0) dist -= wheel * 0.8f;
+            }
+            if (down)
+            {
+                bool overUi = es != null && (finger >= 0 ? es.IsPointerOverGameObject(finger) : es.IsPointerOverGameObject());
+                if (overUi) return;
+                dragging = true; dragMoved = false; dragStart = dragLast = pos; dragFinger = finger;
+            }
+            if (!dragging) return;
+            if (held && !up)
+            {
+                var delta = pos - dragLast;
+                if ((pos - dragStart).magnitude > 18f) dragMoved = true;
+                if (dragMoved)
+                {
+                    float scale = 1920f / Mathf.Max(1, Screen.width);
+                    yaw += delta.x * 0.22f * scale;
+                    pitch -= delta.y * 0.12f * scale;
+                }
+                dragLast = pos;
+            }
+            if (up)
+            {
+                dragging = false;
+                if (!dragMoved) TapAt(pos);
+            }
+        }
+
+        void TapAt(Vector2 screenPos)
+        {
+            var ray = cam.ScreenPointToRay(new Vector3(screenPos.x, screenPos.y, 0));
+            RaycastHit hit;
+            if (!Physics.Raycast(ray, out hit, 200f)) return;
+            foreach (var kv in views)
+            {
+                if (kv.Value.card == null || hit.collider == null || hit.collider.transform != kv.Value.card) continue;
+                var u = kv.Key;
+                if (u.isHero || u.dead) return;
+                selected = u;
+                AudioManager.I.Sfx("click");
+                RefreshHud();
+                return;
+            }
+        }
+    }
+
+    /// <summary>Procedural meshes for the arena (floor, wall, sky, mountains, cards). Every face is double-sided.</summary>
+    public static class Meshes
+    {
+        class Builder
+        {
+            public readonly List<Vector3> v = new List<Vector3>();
+            public readonly List<Vector3> n = new List<Vector3>();
+            public readonly List<Vector2> uv = new List<Vector2>();
+            public readonly List<Color> c = new List<Color>();
+            public readonly List<int> t = new List<int>();
+            public int V(Vector3 p, Vector3 normal, Vector2 u, Color col) { v.Add(p); n.Add(normal); uv.Add(u); c.Add(col); return v.Count - 1; }
+            public void Tri(int a, int b, int d) { t.Add(a); t.Add(b); t.Add(d); t.Add(a); t.Add(d); t.Add(b); }
+            public void Quad(int a, int b, int d, int e) { Tri(a, b, d); Tri(a, d, e); }
+            public Mesh Build()
+            {
+                var m = new Mesh();
+                if (v.Count > 65000) m.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
+                m.SetVertices(v); m.SetNormals(n); m.SetUVs(0, uv); m.SetColors(c); m.SetTriangles(t, 0);
+                m.RecalculateBounds();
+                return m;
+            }
+        }
+
+        public static Mesh Disc(float r, int seg, float uvScale)
+        {
+            var b = new Builder();
+            int c0 = b.V(Vector3.zero, Vector3.up, Vector2.zero, Color.white);
+            for (int i = 0; i <= seg; i++)
+            {
+                float a = i * Mathf.PI * 2f / seg;
+                var p = new Vector3(Mathf.Cos(a) * r, 0, Mathf.Sin(a) * r);
+                b.V(p, Vector3.up, new Vector2(p.x / uvScale, p.z / uvScale), Color.white);
+            }
+            for (int i = 0; i < seg; i++) b.Tri(c0, c0 + 2 + i, c0 + 1 + i);
+            return b.Build();
+        }
+
+        public static Mesh Annulus(float r0, float r1, int seg, float uvScale)
+        {
+            var b = new Builder();
+            for (int i = 0; i <= seg; i++)
+            {
+                float a = i * Mathf.PI * 2f / seg;
+                var d = new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a));
+                b.V(d * r0, Vector3.up, new Vector2(d.x * r0 / uvScale, d.z * r0 / uvScale), Color.white);
+                b.V(d * r1, Vector3.up, new Vector2(d.x * r1 / uvScale, d.z * r1 / uvScale), Color.white);
+            }
+            for (int i = 0; i < seg; i++) b.Quad(i * 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
+            return b.Build();
+        }
+
+        public static Mesh Wall(float r, float h, int seg, float uvScale)
+        {
+            var b = new Builder();
+            float circ = Mathf.PI * 2f * r;
+            for (int i = 0; i <= seg; i++)
+            {
+                float a = i * Mathf.PI * 2f / seg;
+                var d = new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a));
+                float u = (i / (float)seg) * circ / uvScale;
+                b.V(d * r, -d, new Vector2(u, 0), Color.white);
+                b.V(d * r + new Vector3(0, h, 0), -d, new Vector2(u, h / uvScale), Color.white);
+            }
+            for (int i = 0; i < seg; i++) b.Quad(i * 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
+            return b.Build();
+        }
+
+        public static Mesh Box(float w, float h, float d, float uvScale)
+        {
+            var b = new Builder();
+            var hw = w * 0.5f; var hd = d * 0.5f;
+            Vector3[] n = { Vector3.forward, Vector3.back, Vector3.right, Vector3.left, Vector3.up };
+            foreach (var nn in n)
+            {
+                Vector3 up = nn == Vector3.up ? Vector3.forward : Vector3.up;
+                Vector3 side = Vector3.Cross(up, nn);
+                float sw = (nn == Vector3.right || nn == Vector3.left) ? hd : hw;
+                float sh = nn == Vector3.up ? hd : h * 0.5f;
+                Vector3 centre = nn == Vector3.up ? new Vector3(0, h, 0) : new Vector3(nn.x * hw, h * 0.5f, nn.z * hd);
+                int a = b.V(centre - side * sw - up * sh, nn, new Vector2(0, 0), Color.white);
+                int c = b.V(centre - side * sw + up * sh, nn, new Vector2(0, sh * 2 / uvScale), Color.white);
+                int e = b.V(centre + side * sw + up * sh, nn, new Vector2(sw * 2 / uvScale, sh * 2 / uvScale), Color.white);
+                int f = b.V(centre + side * sw - up * sh, nn, new Vector2(sw * 2 / uvScale, 0), Color.white);
+                b.Quad(a, c, e, f);
+            }
+            return b.Build();
+        }
+
+        /// <summary>A sky hemisphere seen from inside, shaded from the zenith colour down to the horizon colour.</summary>
+        public static Mesh Dome(float r, int seg, int rings, Color zenith, Color horizon)
+        {
+            var b = new Builder();
+            for (int j = 0; j <= rings; j++)
+            {
+                float el = (j / (float)rings) * Mathf.PI * 0.5f;   // 0 at the horizon
+                var col = Color.Lerp(horizon, zenith, Mathf.Pow(j / (float)rings, 0.7f));
+                for (int i = 0; i <= seg; i++)
+                {
+                    float a = i * Mathf.PI * 2f / seg;
+                    var p = new Vector3(Mathf.Cos(a) * Mathf.Cos(el), Mathf.Sin(el), Mathf.Sin(a) * Mathf.Cos(el)) * r + new Vector3(0, -8f, 0);
+                    b.V(p, -p.normalized, Vector2.zero, col);
+                }
+            }
+            // a skirt below the horizon so no gap shows under the mountains
+            for (int i = 0; i <= seg; i++)
+            {
+                float a = i * Mathf.PI * 2f / seg;
+                b.V(new Vector3(Mathf.Cos(a) * r, -40f, Mathf.Sin(a) * r), Vector3.up, Vector2.zero, horizon);
+            }
+            int row = seg + 1;
+            for (int j = 0; j < rings; j++)
+                for (int i = 0; i < seg; i++) b.Quad(j * row + i, (j + 1) * row + i, (j + 1) * row + i + 1, j * row + i + 1);
+            int sk = (rings + 1) * row;
+            for (int i = 0; i < seg; i++) b.Quad(sk + i, i, i + 1, sk + i + 1);
+            return b.Build();
+        }
+
+        /// <summary>A ring of jagged peaks around the horizon (vertex-coloured, darker at the base).</summary>
+        public static Mesh Mountains(float r, int seg, float minH, float maxH, int seed, Color baseCol, Color topCol)
+        {
+            var b = new Builder();
+            var rng = new System.Random(seed);
+            float prev = minH;
+            for (int i = 0; i <= seg; i++)
+            {
+                float a = i * Mathf.PI * 2f / seg;
+                float hgt = i == seg ? minH : Mathf.Lerp(prev, minH + (float)rng.NextDouble() * (maxH - minH), 0.6f);
+                prev = hgt;
+                var d = new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a));
+                b.V(d * r + new Vector3(0, -6f, 0), -d, Vector2.zero, baseCol);
+                b.V(d * r + new Vector3(0, hgt, 0), -d, Vector2.zero, topCol);
+            }
+            for (int i = 0; i < seg; i++) b.Quad(i * 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
+            return b.Build();
+        }
+
+        /// <summary>A quad standing in the XY plane, centred at x, from y = 0 (or centred on y when yCentre is 0.5).</summary>
+        public static Mesh Quad(float w, float h, float yCentre)
+        {
+            var b = new Builder();
+            float y0 = -h * yCentre;
+            int a = b.V(new Vector3(-w / 2, y0, 0), Vector3.back, new Vector2(0, 0), Color.white);
+            int c = b.V(new Vector3(-w / 2, y0 + h, 0), Vector3.back, new Vector2(0, 1), Color.white);
+            int d = b.V(new Vector3(w / 2, y0 + h, 0), Vector3.back, new Vector2(1, 1), Color.white);
+            int e = b.V(new Vector3(w / 2, y0, 0), Vector3.back, new Vector2(1, 0), Color.white);
+            b.Quad(a, c, d, e);
+            return b.Build();
+        }
+
+        /// <summary>A flat quad lying on the floor (XZ plane), centred.</summary>
+        public static Mesh FlatQuad(float w, float d = -1f)
+        {
+            if (d < 0) d = w;
+            var b = new Builder();
+            int a = b.V(new Vector3(-w / 2, 0, -d / 2), Vector3.up, new Vector2(0, 0), Color.white);
+            int c = b.V(new Vector3(-w / 2, 0, d / 2), Vector3.up, new Vector2(0, 1), Color.white);
+            int e = b.V(new Vector3(w / 2, 0, d / 2), Vector3.up, new Vector2(1, 1), Color.white);
+            int f = b.V(new Vector3(w / 2, 0, -d / 2), Vector3.up, new Vector2(1, 0), Color.white);
+            b.Quad(a, c, e, f);
+            return b.Build();
+        }
+
+        /// <summary>A standing card showing a sprite (its own part of the texture), bottom edge at y0, centred at x.</summary>
+        public static Mesh Card(float w, float h, Sprite sprite, float y0, float x)
+        {
+            var b = new Builder();
+            float u0 = 0, v0 = 0, u1 = 1, v1 = 1;
+            if (sprite != null && sprite.texture != null)
+            {
+                var r = sprite.textureRect;
+                float tw = sprite.texture.width, th = sprite.texture.height;
+                u0 = r.x / tw; v0 = r.y / th; u1 = (r.x + r.width) / tw; v1 = (r.y + r.height) / th;
+                // fill the card without stretching: crop the sprite to the card's shape
+                float sa = r.width / Mathf.Max(1f, r.height), ca = w / h;
+                if (sa > ca) { float cut = (u1 - u0) * (1f - ca / sa) * 0.5f; u0 += cut; u1 -= cut; }
+                else if (sa < ca) { float cut = (v1 - v0) * (1f - sa / ca); v0 += cut * 0.7f; v1 -= cut * 0.3f; }
+            }
+            int a = b.V(new Vector3(x - w / 2, y0, 0), Vector3.back, new Vector2(u0, v0), Color.white);
+            int c = b.V(new Vector3(x - w / 2, y0 + h, 0), Vector3.back, new Vector2(u0, v1), Color.white);
+            int d = b.V(new Vector3(x + w / 2, y0 + h, 0), Vector3.back, new Vector2(u1, v1), Color.white);
+            int e = b.V(new Vector3(x + w / 2, y0, 0), Vector3.back, new Vector2(u1, v0), Color.white);
+            b.Quad(a, c, d, e);
+            return b.Build();
+        }
+    }
+}
