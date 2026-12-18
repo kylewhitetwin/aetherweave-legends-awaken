@@ -141,7 +141,7 @@ namespace Aetherweave
             box.raycastTarget = false;
             // the calendar wheel: an obsidian disc in a carved gold ring
             var wheel = UI.Image(box.transform, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.86f), UI.Circle, "Wheel");
-            UI.Place(wheel.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(110, -100), new Vector2(236, 236));
+            UI.Place(wheel.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(110, -100), new Vector2(208, 208)); // kept clear of the front-row fighter
             var outer = UI.Image(wheel.transform, UI.GoldDeep, UI.Ring, "Ring");
             UI.Fill(outer.rectTransform, -6, -6, -6, -6);
             var inner = UI.Image(wheel.transform, UI.Gold, UI.Ring, "RingInner");
@@ -154,7 +154,7 @@ namespace Aetherweave
                 nr.sizeDelta = new Vector2(3, 10);
                 nr.localEulerAngles = new Vector3(0, 0, i * 18f);
                 float ang = i * 18f * Mathf.Deg2Rad;
-                nr.anchoredPosition = new Vector2(-Mathf.Sin(ang) * 104f, Mathf.Cos(ang) * 104f);
+                nr.anchoredPosition = new Vector2(-Mathf.Sin(ang) * 92f, Mathf.Cos(ang) * 92f);
             }
             var pos = new Dictionary<Element, Vector2>
             {
@@ -412,6 +412,10 @@ namespace Aetherweave
             v.art = box.transform.GetChild(0).GetComponent<Image>();
             v.art.color = u.Tint;
             BuildAura(v);
+            // an obsidian nameplate tablet under each fighter, holding the name and bars
+            var tab = UI.Image(v.rt, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.86f), UI.Pill, "PlateTablet");
+            UI.Trim(tab, u.isHero ? UI.SandstoneDark : (Color)new Color32(124, 40, 36, 255));
+            UI.Place(tab.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, -4), new Vector2(w + 30, 66));
             var plate = UI.Node("Plate", v.rt);
             UI.Place(plate, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 30), new Vector2(w + 20, 26));
             UI.HLayout(plate, 4, 0, TextAnchor.MiddleLeft);
@@ -422,7 +426,7 @@ namespace Aetherweave
             var hpHolder = UI.Node("HP", v.rt);
             UI.Place(hpHolder, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 16), new Vector2(w, 12));
             var hpBg = UI.Image(hpHolder, new Color(0, 0, 0, 0.7f), UI.Pill, "Bg"); UI.Fill(hpBg.rectTransform);
-            v.hp = UI.Image(hpHolder, u.isHero ? (Color)new Color32(122, 240, 160, 255) : (Color)new Color32(255, 110, 96, 255), UI.White, "Fill");
+            v.hp = UI.Image(hpHolder, u.isHero ? UI.JadeBright : (Color)new Color32(230, 70, 60, 255), UI.White, "Fill"); // HP jade, enemy red
             v.hp.type = Image.Type.Filled; v.hp.fillMethod = Image.FillMethod.Horizontal;
             UI.Fill(v.hp.rectTransform, 2, 2, 2, 2);
             v.shield = UI.Image(hpHolder, new Color(0.78f, 0.9f, 1f, 0.85f), UI.White, "Shield");
