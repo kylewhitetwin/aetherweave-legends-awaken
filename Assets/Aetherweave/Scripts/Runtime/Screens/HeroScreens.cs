@@ -313,7 +313,7 @@ namespace Aetherweave
             var head = UI.Node("Head", right);
             var hl = UI.VLayout(head, 12);
             hl.padding = new RectOffset(0, Mathf.RoundToInt(cornerW + 24), 0, 0);
-            head.gameObject.AddComponent<LayoutElement>().minHeight = 330;
+            head.gameObject.AddComponent<LayoutElement>().minHeight = 290;
             var nameRow = Widgets.Row(head, 70, 16);
             UI.ElementIcon(nameRow, c.element, 60);
             var nm = UI.Text(nameRow, c.displayName, 54, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
@@ -348,7 +348,7 @@ namespace Aetherweave
                 card.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
                 card.anchorMin = card.anchorMax = new Vector2(1, 1); card.pivot = new Vector2(1, 1);
                 card.anchoredPosition = new Vector2(0, -2);
-                card.sizeDelta = new Vector2(cornerW, 340);
+                card.sizeDelta = new Vector2(cornerW, 300);
                 UI.VLayout(card, 4);
                 StatsBlock(card, Game.Owned(c.id), true);
             }
@@ -399,10 +399,6 @@ namespace Aetherweave
             StatRow(p, "ATK", s.atk, 420, compact);
             StatRow(p, "DEF", s.def, 260, compact);
             StatRow(p, "SPD", s.spd, 140, compact);
-            int aw = h != null ? h.awakening : 0;
-            string asc = "Ascension  <color=#ffc54a><b>+" + aw + " / +" + Ascension.Max(c) + "</b></color>   <size=20><color=#cbb99e>" + (compact ? "+" + (cfg.awakeningBonus * 100).ToString("0.#") + "% stats per rank" : "Each rank: +" + (cfg.awakeningBonus * 100).ToString("0.#") + "% stats. See the Ascend tab.") + "</color></size>";
-            var at = UI.Text(p, asc, compact ? 24 : 26, UI.Ink);
-            UI.Size(at, -1, compact ? 38 : 44);
         }
 
         void StatsTab(RectTransform p, HeroSave h)
@@ -459,14 +455,14 @@ namespace Aetherweave
 
         static void StatRow(Transform p, string label, int value, int max, bool compact = false)
         {
-            var row = Widgets.Row(p, compact ? 40 : 34, 14);
+            var row = Widgets.Row(p, compact ? 40 : 34, compact ? 10 : 14);
             var icon = label == "HP" ? UI.StatHp : label == "ATK" ? UI.StatAtk : label == "DEF" ? UI.StatDef : label == "SPD" ? UI.StatSpd : null;
             if (icon != null) { var ic = UI.Image(row, Color.white, icon, "Icon"); ic.preserveAspect = true; UI.Size(ic, 34, 34); }
             var l = UI.Text(row, label, 24, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold); UI.Size(l, 80, 34);
-            var holder = UI.Node("BarHolder", row); UI.Size(holder, 300, 14, 1);   // the bar stretches across the panel; the number sits at the right edge
+            var holder = UI.Node("BarHolder", row); UI.Size(holder, compact ? 100 : 300, 14, 1);   // the bar stretches across the panel; the number sits at the right edge
             var bar = Widgets.Bar(holder, value / (float)max, UI.Gold, 14);
             UI.Fill(bar.transform.parent.GetComponent<RectTransform>());
-            var v = UI.Text(row, value.ToString(), 26, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold); UI.Size(v, 100, 34);
+            var v = UI.Text(row, value.ToString(), 26, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold); UI.Size(v, compact ? 76 : 100, 34);
             var gap = UI.Node("Gap", row); UI.Size(gap, 6, 34);
         }
 
@@ -667,6 +663,10 @@ namespace Aetherweave
                 var ct = UI.Text(cell.transform, "<b>+" + (r + 1) + "</b>\n<size=18>" + g.AscCost(c.rarity, r) + " totems</size>", 22, r < asc ? UI.Gold : UI.Ink, TextAnchor.MiddleCenter);
                 UI.Fill(ct.rectTransform);
             }
+            // the ascension summary lives only here, at the bottom of the Ascend tab
+            var cfg = Game.DB.battle;
+            var at = UI.Text(p, "Ascension  <color=#ffc54a><b>+" + asc + " / +" + max + "</b></color>   <size=20><color=#cbb99e>+" + (cfg.awakeningBonus * 100).ToString("0.#") + "% stats per rank</color></size>", 26, UI.Ink);
+            UI.Size(at, -1, 44);
         }
 
         static void IconCount(Transform row, Sprite icon, Sprite fallback, string name, int n)
