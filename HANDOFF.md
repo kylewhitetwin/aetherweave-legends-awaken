@@ -32,6 +32,7 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomor
 - **Generators:** icons `Tools/art/draw_icons.py` (cairocffi, into `Art/Icons/ui_*.png`, loaded as `db.menuIcons`), music/sounds `Tools/music/synth.py` and `Tools/music/chapters.py`, voice preview `Tools/voice/preview.sh`.
 
 ## Mobile and Android
+- **Version and icon:** `AndroidBuild.Version` (0.3) is the floor for `bundleVersion` on every build (Unity kept 0.1 in memory over a file edit). The build fills Android's own icon slots (Legacy, Round, Adaptive) from `Art/AppIcon/app_icon.png` plus the adaptive layers `app_icon_bg.png`/`app_icon_fg.png`; the default icon alone left the Unity icon on the phone.
 - **Build:** `Scripts/Editor/Build/AndroidBuild.cs` (Aetherweave > Android > Apply Android Settings / Build APK / Preview Phone Layout). Package `com.aetherweave.legendsawaken`, landscape, IL2CPP + ARM64, min SDK 26, debug-signed (Play would need a keystore and AAB). Output `Builds/Android/Aetherweave-<version>.apk` (git-ignored).
 - **Layout:** `UI/ScreenFit.cs` fits a 1920×1080 box inside the safe area. `UI.Phone` switches phone wording and text sizes (`UI.ByDevice`, `UI.PhoneSize`). Buttons get a 6-unit invisible touch pad.
 - **Touch** (`UI/TouchFX.cs`): tap ripple, press scale, `DragPad` (needs `raycastTarget = true`), `UI.Hold` long-press, `PressedLook` for the current tab.

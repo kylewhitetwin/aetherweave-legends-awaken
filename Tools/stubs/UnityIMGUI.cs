@@ -67,6 +67,8 @@ public enum ScriptingImplementation{Mono2x,IL2CPP}
 public enum AndroidSdkVersions{AndroidApiLevelAuto=0,AndroidApiLevel26=26}
 public enum BuildTargetGroup{Unknown,Standalone,Android}
 public enum IconKind{Any=-1,Application=0,Settings=1,Notification=2,Spotlight=3,Store=4}
+public class PlatformIconKind{}
+public class PlatformIcon{ public void SetTexture(UnityEngine.Texture2D t,int layer=0){} public void SetTextures(params UnityEngine.Texture2D[] t){} }
 public enum BuildTarget{StandaloneWindows64=19,Android=13}
 [System.Flags] public enum BuildOptions{None=0}
 public static class PlayerSettings{
@@ -75,6 +77,8 @@ public static class PlayerSettings{
  public static void SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget t,string id){}
  public static void SetScriptingBackend(UnityEditor.Build.NamedBuildTarget t,ScriptingImplementation s){}
  public static void SetIcons(UnityEditor.Build.NamedBuildTarget t,UnityEngine.Texture2D[] icons,IconKind k){}
+ public static PlatformIcon[] GetPlatformIcons(UnityEditor.Build.NamedBuildTarget t,PlatformIconKind k){return null;}
+ public static void SetPlatformIcons(UnityEditor.Build.NamedBuildTarget t,PlatformIconKind k,PlatformIcon[] icons){}
  public static class Android{ public static AndroidArchitecture targetArchitectures; public static AndroidSdkVersions targetSdkVersion,minSdkVersion; public static int bundleVersionCode; public static bool renderOutsideSafeArea; }
 }
 public struct BuildPlayerOptions{ public string[] scenes; public string locationPathName; public BuildTarget target; public BuildTargetGroup targetGroup; public BuildOptions options; }

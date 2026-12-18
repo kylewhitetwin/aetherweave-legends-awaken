@@ -43,6 +43,11 @@ namespace Aetherweave.EditorTools
         const string OutputFolder = "Builds/Android";
         /// <summary>The launcher icon: the featured hero's face (Tools/art/draw_icons.py makes it).</summary>
         public const string AppIconPath = "Assets/Aetherweave/Art/AppIcon/app_icon.png";
+        /// <summary>Android adaptive icon layers (Android 8+): a blurred backdrop, and Tezca's face in a gold ring inside the safe zone.</summary>
+        public const string AppIconBgPath = "Assets/Aetherweave/Art/AppIcon/app_icon_bg.png";
+        public const string AppIconFgPath = "Assets/Aetherweave/Art/AppIcon/app_icon_fg.png";
+        /// <summary>The game version. Builds never go below it (Unity can keep an older value in memory).</summary>
+        public const string Version = "0.3";
 
         [MenuItem("Aetherweave/Android/Apply Android Settings", false, 200)]
         public static void ApplySettingsMenu()
@@ -116,6 +121,7 @@ namespace Aetherweave.EditorTools
             // draw under notches; ScreenFit keeps the UI inside the safe area and the background fills the rest
             PlayerSettings.Android.renderOutsideSafeArea = true;
 
+            if (VersionCode(Version) > VersionCode(PlayerSettings.bundleVersion)) PlayerSettings.bundleVersion = Version;
             // the version code must go up for a new APK to install over an old one: 0.1 -> 100, 0.2 -> 200, 1.0.3 -> 10003
             int code = VersionCode(PlayerSettings.bundleVersion);
             if (code > PlayerSettings.Android.bundleVersionCode) PlayerSettings.Android.bundleVersionCode = code;
@@ -123,10 +129,49 @@ namespace Aetherweave.EditorTools
             // the app icon, used on every platform unless one is set for it
             var icon = AssetDatabase.LoadAssetAtPath<Texture2D>(AppIconPath);
             if (icon != null) PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { icon }, IconKind.Any);
+            // Android reads its own icon slots, not the default icon: fill Legacy, Round and Adaptive
+            if (icon != null) SetAndroidIcons(icon, AssetDatabase.LoadAssetAtPath<Texture2D>(AppIconBgPath), AssetDatabase.LoadAssetAtPath<Texture2D>(AppIconFgPath));
 
             EditorUserBuildSettings.buildAppBundle = false;
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
             AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>Sets every Android launcher icon slot. The icon kinds live in the Android module, so they are looked up
+        /// by name: the project still compiles where Android Build Support isn't installed.</summary>
+        static void SetAndroidIcons(Texture2D icon, Texture2D bg, Texture2D fg)
+        {
+            Type kinds = null;
+            foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                kinds = asm.GetType("UnityEditor.Android.AndroidPlatformIconKind");
+                if (kinds != null) break;
+            }
+            if (kinds == null) { Debug.LogWarning("Aetherweave: Android Build Support not found, so the Android icons were not set."); return; }
+            foreach (var name in new[] { "Legacy", "Round", "Adaptive" })
+            {
+                var kind = Kind(kinds, name);
+                if (kind == null) continue;
+                var slots = PlayerSettings.GetPlatformIcons(NamedBuildTarget.Android, kind);
+                if (slots == null) continue;
+                bool adaptive = name == "Adaptive";
+                if (adaptive && (bg == null || fg == null)) continue;
+                foreach (var slot in slots)
+                {
+                    if (adaptive) slot.SetTextures(bg, fg); // layer 0 background, layer 1 foreground
+                    else slot.SetTexture(icon);
+                }
+                PlayerSettings.SetPlatformIcons(NamedBuildTarget.Android, kind, slots);
+            }
+        }
+
+        static PlatformIconKind Kind(Type t, string name)
+        {
+            var flags = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static;
+            var p = t.GetProperty(name, flags);
+            if (p != null) return p.GetValue(null, null) as PlatformIconKind;
+            var f = t.GetField(name, flags);
+            return f != null ? f.GetValue(null) as PlatformIconKind : null;
         }
 
         public static int VersionCode(string version)
