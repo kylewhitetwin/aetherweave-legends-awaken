@@ -9,6 +9,13 @@ sizes requested, plus 8 bonus class icons. 36 PNGs total.
 - `part2-ornaments/` — sun_medallion, glyph_ring, skill_disc_rim,
   skill_disc_rim_ready, card_frame_3/4/5, banner_red (+ contact sheet)
 - `part2-icons/` — nav_* (7), el_* (5), class_* (8, bonus) (+ contact sheet)
+- `part3-items/` — 17 currency/item icons 256x256 transparent: cur_gem,
+  cur_gold, cur_stamina, cur_fang_crystal, cur_sunfeather, cur_moonglint,
+  item_ticket, item_ticket_gold, item_totem_bronze/silver/gold, item_tonic,
+  item_honey_treat, item_stamina_drink, item_chest, item_gold_sack,
+  item_selector (+ 2 contact sheets)
+- `fonts/` — Cinzel + Alegreya Sans + Alegreya Italic TTFs (OFL, licenses
+  included) with FONTS_README.md Unity/TextMeshPro setup notes
 
 ## Notes for wiring in
 - Frames follow the template masks exactly (stepped geometry, band widths,
@@ -24,7 +31,19 @@ sizes requested, plus 8 bonus class icons. 36 PNGs total.
 - Repainted after review against the Style 1 mockups/element sheet:
   sun_medallion has exactly 12 alternating rays; skill_disc_rim_ready
   blazes gold like the selected Arrow Rain disc; card_frame_5 window
-  (x80-687, y92-840) is fully transparent with crest/feathers contained in
-  the borders; banner_red fills its full height with fringe at the bottom.
-  Remaining note: meander_strip gold is bright — deepen via tint if it
-  fights the top bar.
+  (x85-683, y97-835) is essentially fully transparent with crest/feathers
+  contained in the borders; banner_red fills its full height with fringe
+  at the bottom. Remaining note: meander_strip gold is bright — deepen via
+  tint if it fights the top bar.
+- Edge-clipping audit (all 36 PNGs): banner_red rod finials and
+  card_frame_5 top/sides were touching the canvas edge, so both were inset
+  (banner content now x4-251; card_frame_5 outer bounds x4-763, y4-1017,
+  matching card_frame_3/4 so rarity frames swap at the same rect). All
+  icons have >=10px transparent margins; glyph_ring, skill_disc_rim and
+  card_frame_3/4 have 4px margins. Part 1 frames are intentionally
+  edge-to-edge (template/9-slice geometry) and the opaque textures tile.
+- skill_disc_rim_ready is inset further (22px margin) so its gold glow is
+  not clipped; its inner opening is ~286px vs ~296px for skill_disc_rim.
+  At the same display rect the ready ring reads slightly smaller — scale
+  it ~104% if you want the openings to align and can let the glow overflow
+  the rect.

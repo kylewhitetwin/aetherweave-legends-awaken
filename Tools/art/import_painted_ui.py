@@ -127,6 +127,31 @@ def icons(folder):
         rt.save("nav_settings", load(s), (0, 0, 0, 0), ppu=200)
 
 
+# ---------- part 3: currencies and items ----------
+
+ITEMS = os.path.join(os.path.dirname(ICONS), "Items")
+# the shop's item pictures (Art/Items, picked by name in default_content.json); each keeps its .meta and guid
+ITEM_PAIRS = [("cur_fang_crystal", "item_fang"), ("cur_moonglint", "item_moonglint"), ("cur_sunfeather", "item_sunfeather"),
+              ("cur_gem", "item_gems_small"), ("item_chest", "item_gems_chest"), ("item_gold_sack", "item_gold"),
+              ("item_stamina_drink", "item_stamina"), ("item_ticket", "item_ticket"), ("item_ticket_gold", "item_tickets"),
+              ("item_tonic", "item_tonic"), ("item_honey_treat", "item_treat"), ("item_selector", "item_selector"),
+              ("item_totem_bronze", "item_totem_3"), ("item_totem_silver", "item_totem_4"), ("item_totem_gold", "item_totem_5")]
+# the currency marks for counters and prices (Resources/UI/Relic, loaded by UIKit)
+CURRENCY_SLOTS = ["cur_gem", "cur_gold", "cur_stamina"]
+
+
+def items(folder):
+    for src, dst in ITEM_PAIRS:
+        p = os.path.join(folder, src + ".png")
+        if not os.path.exists(p): print("missing", src); continue
+        Image.open(p).convert("RGBA").resize((256, 256), Image.LANCZOS).save(os.path.join(ITEMS, dst + ".png"))
+        print("item", src, "->", dst)
+    for name in CURRENCY_SLOTS:
+        p = os.path.join(folder, name + ".png")
+        if os.path.exists(p):
+            own(folder, name, name, 128, 128, 200)
+
+
 if __name__ == "__main__":
     src = sys.argv[1] if len(sys.argv) > 1 else "."
     p1, p2o, p2i = (os.path.join(src, d) for d in ("part1", "part2-ornaments", "part2-icons"))
@@ -139,3 +164,5 @@ if __name__ == "__main__":
         if os.path.exists(os.path.join(p2o, name + ".png")):
             own(p2o, name, name, w, h, 200)
     icons(p2i)
+    p3 = os.path.join(src, "part3-items")
+    if os.path.isdir(p3): items(p3)

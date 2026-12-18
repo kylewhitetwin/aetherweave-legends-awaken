@@ -172,7 +172,7 @@ namespace Aetherweave
                 // the day's two rewards side by side: gems and Fang Crystals
                 int f = db.loginFangs != null && db.loginFangs.Length >= i ? db.loginFangs[i - 1] : 2;
                 int g = db.dailyGems + (i == 7 ? db.loginDay7Gems : 0);
-                var gemSprite = AccountScreen.IconFor(ShopItemKind.Gems);
+                var gemSprite = UI.GemIcon != null ? UI.GemIcon : AccountScreen.IconFor(ShopItemKind.Gems);
                 var gi = UI.Image(card.transform, gemSprite != null ? Color.white : (Color)new Color32(122, 216, 255, 255), gemSprite != null ? gemSprite : UI.Diamond, "Gems"); gi.preserveAspect = true;
                 UI.Place(gi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-38, 22), new Vector2(66, 66));
                 var fi = UI.Image(card.transform, Color.white, db.fangIcon != null ? db.fangIcon : UI.Diamond, "Fangs"); fi.preserveAspect = true;
