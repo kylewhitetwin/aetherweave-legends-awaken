@@ -21,6 +21,9 @@ namespace Aetherweave
         {
             var db = Game.DB;
             started = Time.unscaledTime;
+            // the title fills the whole screen, past the notch: the art reaches every edge and the logo sits in the true centre
+            var ins = ScreenFit.Insets;
+            root.offsetMin = new Vector2(-ins.x, -ins.y); root.offsetMax = new Vector2(ins.z, ins.w);
             // the temple at sunrise (Resources/Title); the Game Database's Title Background overrides it, the key art is the fallback
             var backdrop = db.titleBackground != null ? db.titleBackground : Resources.Load<Sprite>("Title/title_temple");
             var bg = UI.Cover(root, backdrop != null ? backdrop : db.keyArt, backdrop != null ? new Color(0.9f, 0.86f, 0.8f, 1f) : new Color(0.82f, 0.74f, 0.64f, 1f));

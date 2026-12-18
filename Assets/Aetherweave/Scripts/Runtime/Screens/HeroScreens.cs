@@ -641,17 +641,6 @@ namespace Aetherweave
             var st = AscensionUI.Stars(head, c.rarity, asc, 48);
             var rt = UI.Text(head, "<b>+" + asc + "</b> / +" + max, 36, Ascension.StarColor(c.rarity, asc, 0), TextAnchor.MiddleLeft, false);
             UI.Size(rt, 260, 64);
-            if (UI.AscOrbOn != null && UI.AscOrbOff != null)
-            {
-                // one sun pip per rank: lit up to the current rank
-                var pips = Widgets.Row(p, 52, 6);
-                float ps = Mathf.Min(48, 980f / Mathf.Max(1, max) - 6);
-                for (int i = 0; i < max; i++) { var o = UI.Image(pips, Color.white, i < asc ? UI.AscOrbOn : UI.AscOrbOff, "Pip"); o.preserveAspect = true; UI.Size(o, ps, ps); }
-            }
-            var info = UI.Text(p, "Each rank raises all stats by " + (Game.DB.battle.awakeningBonus * 100).ToString("0.#") + "% and turns one star from gold to red, then purple, then rainbow. " +
-                (c.rarity >= 5 ? "At +15 a 5-star hero earns a rainbow border." : c.rarity == 4 ? "4-star heroes stop at +12." : "3-star heroes stop at +9.") +
-                "\nDuplicate summons give " + g.DupTotems(c.rarity) + " " + Ascension.HeroTotemName(c) + "s. " + Ascension.GeneralName(c.rarity) + "s from the Totem Hall work for any " + c.rarity + "-star hero.", 22, UI.Mute);
-            UI.Size(info, -1, 96);
             var wallet = Widgets.Row(p, 60, 16);
             IconCount(wallet, Game.DB.totemIcon, c.GetPortrait(0), Ascension.HeroTotemName(c), Ascension.Totems(c.id));
             IconCount(wallet, c.rarity >= 5 ? Game.DB.totem5Icon : c.rarity == 4 ? Game.DB.totem4Icon : Game.DB.totem3Icon, null, Ascension.GeneralName(c.rarity), Ascension.General(c.rarity));
