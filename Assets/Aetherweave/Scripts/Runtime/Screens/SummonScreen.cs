@@ -254,8 +254,12 @@ namespace Aetherweave
                     if (w == null) continue;
                     var ic = UI.Image(col.transform, Color.white, w.icon, "Icon"); ic.preserveAspect = true;
                     UI.Place(ic.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(20, -44 - i * 58), new Vector2(52, 52));
-                    var nt = UI.Text(col.transform, w.displayName + "\n<size=16><color=#cbb99e>" + w.WielderText + "</color></size>", 19, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-                    UI.Place(nt.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(84, -44 - i * 58), new Vector2(276, 54));
+                    // who can wield it, as a picture at the row's right end (hero portrait or class icon)
+                    var rowNode = UI.Node("Row", col.transform);
+                    UI.Place(rowNode, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, -44 - i * 58), new Vector2(370, 54));
+                    float right = HeroDetailScreen.WielderMark(rowNode, w, 54f, 6f, false);
+                    var nt = UI.Text(col.transform, w.displayName, 19, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                    UI.Place(nt.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(84, -44 - i * 58), new Vector2(370 - 84 - right, 54));
                     FitText(nt);
                 }
             }

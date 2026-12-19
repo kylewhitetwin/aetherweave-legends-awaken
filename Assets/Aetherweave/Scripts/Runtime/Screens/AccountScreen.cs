@@ -485,24 +485,7 @@ namespace Aetherweave
                 var by = Weapons.EquippedBy(w.uid);
                 var bc = by != null ? Game.DB.Character(by.id) : null;
                 // who can wield it, as a picture on the right: the hero's faded portrait for a signature, else the class icon
-                float rightPad;
-                if (d.IsSignature)
-                {
-                    var face = UI.FadedArt(row.transform, d.signatureOwner.portrait, new Color(1, 1, 1, 0.45f));
-                    UI.Place(face.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-4, 0), new Vector2(166, 166));
-                    var who = UI.Text(row.transform, d.signatureOwner.ShortName, 17, new Color32(255, 155, 224, 255), TextAnchor.LowerCenter, false, FontStyle.Bold);
-                    UI.Shadow(who, 2);
-                    UI.Place(who.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-12, 8), new Vector2(150, 24));
-                    rightPad = 168;
-                }
-                else
-                {
-                    var ci = UI.PersonalityIcon(row.transform, ClassInfo.Archetype(d.forClass), 64);
-                    ci.raycastTarget = false;
-                    var cle = ci.GetComponent<LayoutElement>(); if (cle != null) cle.ignoreLayout = true;
-                    UI.Place(ci.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-22, 0), new Vector2(64, 64));
-                    rightPad = 100;
-                }
+                float rightPad = HeroDetailScreen.WielderMark(row.transform, d, 166f);
                 var t = UI.Text(row.transform, HeroDetailScreen.WeaponLine(d, w.asc, false) + "\n<size=18><color=#cbb99e><i>" + d.bestFor + "</i>" + (bc != null ? "  ·  equipped by " + bc.ShortName : "") + "</color></size>", 22, UI.Ink, TextAnchor.MiddleLeft);
                 UI.Fill(t.rectTransform, 156, 8, rightPad, 8);
                 t.resizeTextForBestFit = true; t.resizeTextMinSize = 14; t.resizeTextMaxSize = t.fontSize;

@@ -658,7 +658,7 @@ namespace Aetherweave
 
         // ---------- equipment dropdowns (Stats tab) ----------
 
-        class MenuOption { public Sprite icon; public Color tint = Color.white; public string text; public bool current; public System.Action pick; }
+        class MenuOption { public Sprite icon; public Color tint = Color.white; public string text; public bool current; public System.Action pick; public WeaponData weapon; }
 
         void EquipRow(RectTransform p, HeroSave h)
         {
@@ -667,12 +667,12 @@ namespace Aetherweave
             var row = Widgets.Row(p, 104, 16);
             var w = Weapons.Item(h.weapon);
             var wd = Weapons.Data(w);
-            TutorialCoach.Mark("equip_weapon", DropButton(row, "Weapon", wd != null ? wd.icon : null, Color.white, wd != null ? WeaponLine(wd, w.asc) : "<color=#cbb99e>None. Tap to equip a weapon.</color>", a => WeaponMenu(a, h)));
+            TutorialCoach.Mark("equip_weapon", DropButton(row, "Weapon", wd != null ? wd.icon : null, Color.white, wd != null ? WeaponLine(wd, w.asc, false) : "<color=#cbb99e>None. Tap to equip a weapon.</color>", a => WeaponMenu(a, h), wd));
             var r = Relics.Item(h.relic);
             DropButton(row, "Relic", r != null ? Relics.Icon(r) : null, r != null ? Relics.Tint(r) : Color.white, r != null ? RelicLine(r) : "<color=#cbb99e>None. Tap to equip a relic.</color>", a => RelicMenu(a, h));
         }
 
-        static Button DropButton(Transform row, string label, Sprite icon, Color tint, string text, System.Action<RectTransform> open)
+        static Button DropButton(Transform row, string label, Sprite icon, Color tint, string text, System.Action<RectTransform> open, WeaponData weapon = null)
         {
             Button b = null;
             b = UI.Button(row, null, () => open(b.GetComponent<RectTransform>()), BtnStyle.Dark);
@@ -684,8 +684,10 @@ namespace Aetherweave
                 var ic = UI.Image(b.transform, tint, icon, "Icon"); ic.preserveAspect = true;
                 UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, -8), new Vector2(66, 66));
             }
+            float right = weapon != null ? WielderMark(b.transform, weapon, 98f, 50f, false) : 0f;   // left of the ▼
             var t = UI.Text(b.transform, text, 22, UI.Ink, TextAnchor.MiddleLeft);
-            UI.Fill(t.rectTransform, icon != null ? 92 : 16, 22, 56, 4);
+            UI.Fill(t.rectTransform, icon != null ? 92 : 16, 22, Mathf.Max(56f, right + 6f), 4);
+            if (weapon != null) { t.resizeTextForBestFit = true; t.resizeTextMinSize = 14; t.resizeTextMaxSize = t.fontSize; }
             var arrow = UI.Text(b.transform, "▼", 26, UI.Gold, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             UI.Place(arrow.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-14, 0), new Vector2(36, 40));
             return b;
@@ -716,8 +718,8 @@ namespace Aetherweave
                 string badge = HeroExtras.WeaponBadge(d, c);
                 list.Add(new MenuOption
                 {
-                    icon = d.icon, current = item.uid == h.weapon,
-                    text = WeaponLine(d, item.asc) + (badge != "" ? "  <size=18>" + badge + "</size>" : "") + (wc != null ? "  <size=18><color=#ff9a8a>on " + wc.ShortName + "</color></size>" : "") + (item.uid == h.weapon ? "" : DeltaLine(s0, p0, item.uid, null)),
+                    icon = d.icon, current = item.uid == h.weapon, weapon = d,
+                    text = WeaponLine(d, item.asc, false) + (badge != "" ? "  <size=18>" + badge + "</size>" : "") + (wc != null ? "  <size=18><color=#ff9a8a>on " + wc.ShortName + "</color></size>" : "") + (item.uid == h.weapon ? "" : DeltaLine(s0, p0, item.uid, null)),
                     pick = () => { if (Weapons.Equip(c, x) && wc != null) GameRoot.I.Toast("Taken from " + wc.ShortName); },
                 });
             }
@@ -797,8 +799,10 @@ namespace Aetherweave
                     var ic = UI.Image(b.transform, opt.tint, opt.icon, "Icon"); ic.preserveAspect = true;
                     UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(64, 64));
                 }
+                float right = opt.weapon != null ? WielderMark(b.transform, opt.weapon, 100f, 6f) : 0f;
                 var t = UI.Text(b.transform, opt.text + (opt.current ? "   <size=18><b>EQUIPPED</b></size>" : ""), 22, opt.current ? UI.DarkText : UI.Ink, TextAnchor.MiddleLeft);
-                UI.Fill(t.rectTransform, opt.icon != null ? 88 : 20, 4, 14, 4);
+                UI.Fill(t.rectTransform, opt.icon != null ? 88 : 20, 4, 14 + right, 4);
+                if (opt.weapon != null) { t.resizeTextForBestFit = true; t.resizeTextMinSize = 14; t.resizeTextMaxSize = t.fontSize; }
             }
         }
 
@@ -812,6 +816,38 @@ namespace Aetherweave
                 return ra != rb ? rb.CompareTo(ra) : b.asc.CompareTo(a.asc);
             });
             return l;
+        }
+
+        /// <summary>
+        /// Who can wield a weapon, as a picture at the right edge of its row: a signature shows its hero's portrait,
+        /// faded into a soft circle at 45% opacity (with the hero's name under it when nameLabel); any other weapon shows
+        /// its class icon, plain. Returns how much room it takes from the right edge, for the row's text.
+        /// </summary>
+        public static float WielderMark(Transform parent, WeaponData d, float height, float rightInset = 4f, bool nameLabel = true)
+        {
+            if (d == null) return 0f;
+            if (d.IsSignature && d.signatureOwner != null)
+            {
+                var face = UI.FadedArt(parent, d.signatureOwner.portrait, new Color(1, 1, 1, 0.45f));
+                UI.Place(face.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-rightInset, 0), new Vector2(height, height));
+                face.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                if (nameLabel)
+                {
+                    var who = UI.Text(parent, d.signatureOwner.ShortName, height >= 140 ? 17 : 15, new Color32(255, 155, 224, 255), TextAnchor.LowerCenter, false, FontStyle.Bold);
+                    who.raycastTarget = false;
+                    UI.Shadow(who, 2);
+                    UI.Place(who.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-rightInset, height >= 140 ? 8 : 4), new Vector2(height, 22));
+                    who.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                }
+                return height + rightInset + 2f;
+            }
+            float s = Mathf.Min(64f, height * 0.62f);
+            var ci = UI.PersonalityIcon(parent, ClassInfo.Archetype(d.forClass), s);
+            ci.raycastTarget = false;
+            var le = ci.GetComponent<LayoutElement>(); if (le != null) le.ignoreLayout = true; else ci.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            float pad = 14f;
+            UI.Place(ci.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-(rightInset + pad), 0), new Vector2(s, s));
+            return s + rightInset + pad * 2f;
         }
 
         /// <summary>A weapon's name and stats. wielderTag false leaves out "Signature" / "Duelist weapon" (the inventory shows a picture instead).</summary>
