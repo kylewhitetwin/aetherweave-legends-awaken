@@ -133,7 +133,13 @@ namespace Aetherweave
                 if (IsDungeon) GameRoot.I.Confirm("Retreat?", "This ends today's run. You keep the relic for the floors already cleared.", "End run", () => { DungeonSys.Lose(eng.heroes); Leave(); }, "Keep fighting");
                 else GameRoot.I.Confirm("Retreat?", "You will leave this battle without rewards" + (IsEvent && !IsTower ? " and the stamina is not returned." : "."), "Retreat", Leave, "Keep fighting");
             }, BtnStyle.Dark, 22), UI.CtlRetreat != null ? 180 : 150, 66);
+            // the first market battle is part of the opening story: no retreating from it
+            if (StoryOpeningBattle) retreatBtn.gameObject.SetActive(false);
         }
+
+        /// <summary>The tutorial's first battle (stage 1-1, never cleared, guidance on). Its lessons may finish mid-fight, so
+        /// this is fixed when the battle starts rather than following Coaching.</summary>
+        bool StoryOpeningBattle { get { return !IsEvent && !IsTower && !IsDungeon && stage != null && stage.id == "1-1" && Tutorial.Active && !Game.Save.cleared.Contains("1-1"); } }
 
         /// <summary>A small chart of elemental advantage: arrows point from each element to the one it beats.</summary>
         void BuildElementChart()
