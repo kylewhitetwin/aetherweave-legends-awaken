@@ -173,7 +173,7 @@ namespace Aetherweave
     /// </summary>
     public class RelicShimmer : MonoBehaviour
     {
-        public float period = 4.5f;     // seconds from one pass to the next
+        public float period = 7f;      // seconds from one pass to the next
         public float sweep = 2f;        // seconds a pass takes
         public float phase;             // stagger, so a grid of cards doesn't flash at once
         public Image band;
