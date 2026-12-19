@@ -11,7 +11,7 @@ SIG={
 'caelum':("Virell Starsplitter","blade","Blade","Best for Caelum: sharper crits for an arcane duelist who strikes at weak points."),
 'aurelian':("Tidecrown Rapier","rapier","Blade","Best for Aurelian: starting energy and ultimate power get his tidal ultimate out early and often."),
 'vesper':("Duskmane Twinfangs","daggers","Dagger","Best for Vesper: crit rate and crit damage reward his quick double strikes."),
-'kael':("Emberclaw Katana","katana","Blade","Best for Kael: crits stack up fast on a fiery single-target striker."),
+'kael':("Emberclaw Rapier","rapier","Blade","Best for Kael: crits stack up fast on a fiery single-target striker."),
 'brannoc':("Stoneholt Bulwark","shield","Shield","Best for Brannoc: more HP and less damage taken for the Verdant wall."),
 'rowan':("Thistlebrook Willow","staff","Staff","Best for Rowan: bigger heals and extra HP keep his mending steady."),
 'marrek':("Tidewell Leviathan Harpoon","spear","Spear","Best for Marrek: crits make every harpoon throw land like a breaking wave."),
