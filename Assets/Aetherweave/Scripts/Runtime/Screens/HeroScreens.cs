@@ -814,11 +814,12 @@ namespace Aetherweave
             return l;
         }
 
-        public static string WeaponLine(WeaponData d, int asc)
+        /// <summary>A weapon's name and stats. wielderTag false leaves out "Signature" / "Duelist weapon" (the inventory shows a picture instead).</summary>
+        public static string WeaponLine(WeaponData d, int asc, bool wielderTag = true)
         {
             var parts = new List<string>();
             foreach (var m in d.mods) parts.Add(ModInfo.Text(m.kind, m.value * d.Scale(asc)));
-            return "<color=#" + SummonScreen.ColorUtilityHex(UI.RarityColor(d.rarity)) + ">" + d.rarity + "★</color> <b>" + d.displayName + "</b> <color=#ffc54a>+" + asc + "</color>" + (d.IsSignature ? " <size=18><color=#ff9be0>Signature</color></size>" : " <size=18><color=#9fd8ff>" + d.WielderText + "</color></size>") +
+            return "<color=#" + SummonScreen.ColorUtilityHex(UI.RarityColor(d.rarity)) + ">" + d.rarity + "★</color> <b>" + d.displayName + "</b> <color=#ffc54a>+" + asc + "</color>" + (!wielderTag ? "" : d.IsSignature ? " <size=18><color=#ff9be0>Signature</color></size>" : " <size=18><color=#9fd8ff>" + d.WielderText + "</color></size>") +
                 "\n<size=20><color=#e3b341>ATK +" + d.Atk(asc) + "</color>  " + string.Join(" · ", parts.ToArray()) + "</size>";
         }
 
