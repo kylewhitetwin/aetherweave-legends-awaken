@@ -114,7 +114,9 @@ namespace Aetherweave
             // the stage plaque, led by a sun medallion
             var sun = Relic.Sun(top, 64, 4f);
             UI.Size(sun, 64, 64);
-            var tag = UI.Tag(top, (label ?? (owner != null ? owner.displayName + " · Episode " + (episode + 1) : "Story")) + "  ·  " + scene.title);
+            // a label that just repeats the title (tutorial scenes) shows once
+            string lead = label ?? (owner != null ? owner.displayName + " · Episode " + (episode + 1) : "Story");
+            var tag = UI.Tag(top, lead == scene.title ? scene.title : lead + "  ·  " + scene.title);
             tag.fontSize = UI.PhoneSize(22); tag.color = UI.Parchment;
             UI.Size(tag.transform.parent.GetComponent<Image>(), Mathf.Max(220, tag.text.Length * 12 + 48), 50);
             var spacer = UI.Node("Spacer", top); UI.Size(spacer, -1, -1, 1);
@@ -128,7 +130,8 @@ namespace Aetherweave
             var card = UI.Image(root, new Color(0.026f, 0.022f, 0.018f, 0.6f), UI.White, "TitleCard");
             UI.Fill(card.rectTransform);
             card.raycastTarget = false;
-            var head = UI.Text(card.transform, (label ?? (episode >= 0 ? "EPISODE " + (episode + 1) : "STORY")).ToUpperInvariant(), 28, UI.Gold, TextAnchor.MiddleCenter, true);
+            string cardLead = label != null && label != scene.title ? label : (episode >= 0 ? "EPISODE " + (episode + 1) : "STORY");
+            var head = UI.Text(card.transform, cardLead.ToUpperInvariant(), 28, UI.Gold, TextAnchor.MiddleCenter, true);
             UI.Place(head.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 90), new Vector2(1400, 40));
             var t = UI.Text(card.transform, scene.title, 84, Color.white, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Place(t.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1600, 120));
