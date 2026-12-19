@@ -16,7 +16,8 @@ namespace Aetherweave
 
         // the main colour of each painted icon (sampled from Art/Icons el_*.png and pers_*.png), by enum order
         static readonly string[] ElementHex = { "ea5d2e", "48ea2e", "2e9cea", "eaa02e", "b643ea" };                          // Ember, Verdant, Tide, Solar, Arcane
-        static readonly string[] ClassHex = { "ed374c", "ea9938", "a442ea", "ea972e", "ea3a2e", "ea9c2e", "48ea63", "eab464" };   // Cute, Cool, Edgy, Muscular, Suave, Princely, Honorable, Roguish
+        // Striker (Muscular) is brown and Healer (Princely) white by the owner's choice, so the gold icons read apart
+        static readonly string[] ClassHex = { "ed374c", "ea9938", "a442ea", "c08850", "ea3a2e", "f4f1ea", "48ea63", "eab464" };   // Cute, Cool, Edgy, Muscular, Suave, Princely, Honorable, Roguish
 
         /// <summary>The picked element and class in words, under the filters, each in its icon's colour; "All" in grey.</summary>
         public static string Summary()
