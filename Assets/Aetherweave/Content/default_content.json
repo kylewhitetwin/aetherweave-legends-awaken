@@ -1495,7 +1495,7 @@
    "name": "Skyfall Cascade",
    "chapter": 1,
    "level": 19,
-   "power": 1.27,
+   "power": 1.47,
    "boss": false,
    "waves": [
     {
@@ -1520,7 +1520,7 @@
    "name": "The Descent Gate",
    "chapter": 1,
    "level": 20,
-   "power": 0.83,
+   "power": 0.9,
    "boss": true,
    "waves": [
     {
@@ -1546,7 +1546,7 @@
    "name": "Duskwood Edge",
    "chapter": 2,
    "level": 22,
-   "power": 1.25,
+   "power": 1.55,
    "boss": false,
    "waves": [
     {
@@ -1571,7 +1571,7 @@
    "name": "Lantern Hollow",
    "chapter": 2,
    "level": 24,
-   "power": 1.04,
+   "power": 1.25,
    "boss": false,
    "waves": [
     {
@@ -1603,7 +1603,7 @@
    "name": "The Mercenary's Toll",
    "chapter": 2,
    "level": 25,
-   "power": 1.13,
+   "power": 1.36,
    "boss": true,
    "waves": [
     {
@@ -1629,7 +1629,7 @@
    "name": "Moonless Glade",
    "chapter": 2,
    "level": 27,
-   "power": 1.14,
+   "power": 1.3,
    "boss": false,
    "waves": [
     {
@@ -1661,7 +1661,7 @@
    "name": "Silkfall Bridge",
    "chapter": 2,
    "level": 28,
-   "power": 1.04,
+   "power": 1.28,
    "boss": false,
    "waves": [
     {
@@ -1693,7 +1693,7 @@
    "name": "The Star Orrery",
    "chapter": 2,
    "level": 30,
-   "power": 1.02,
+   "power": 1.05,
    "boss": true,
    "waves": [
     {
@@ -10851,7 +10851,7 @@
      "element": "verdant"
     },
     {
-     "level": 54,
+     "level": 63,
      "waves": [
       {
        "enemies": [
@@ -10900,7 +10900,7 @@
      "element": "tide"
     },
     {
-     "level": 58,
+     "level": 65,
      "waves": [
       {
        "enemies": [
@@ -10934,7 +10934,7 @@
      "element": "arcane"
     },
     {
-     "level": 62,
+     "level": 73,
      "waves": [
       {
        "enemies": [
@@ -10968,7 +10968,7 @@
      "element": "ember"
     },
     {
-     "level": 66,
+     "level": 72,
      "waves": [
       {
        "enemies": [
@@ -11003,7 +11003,7 @@
      "element": "verdant"
     },
     {
-     "level": 58,
+     "level": 60,
      "waves": [
       {
        "enemies": [
@@ -11040,7 +11040,7 @@
      "element": "tide"
     },
     {
-     "level": 70,
+     "level": 74,
      "waves": [
       {
        "enemies": [
@@ -12123,14 +12123,14 @@
     "enemies": 3
    },
    {
-    "level": 69,
+    "level": 72,
     "tierMin": 5,
     "tierMax": 8,
     "waves": 3,
     "enemies": 4
    },
    {
-    "level": 72,
+    "level": 77,
     "tierMin": 6,
     "tierMax": 8,
     "waves": 3,
@@ -12138,7 +12138,7 @@
     "boss": "boss_durgan"
    },
    {
-    "level": 83,
+    "level": 88,
     "tierMin": 7,
     "tierMax": 8,
     "waves": 3,
