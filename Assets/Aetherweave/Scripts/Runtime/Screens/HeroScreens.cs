@@ -820,15 +820,15 @@ namespace Aetherweave
 
         /// <summary>
         /// Who can wield a weapon, as a picture at the right edge of its row: a signature shows its hero's portrait,
-        /// faded into a soft circle at 45% opacity (with the hero's name under it when nameLabel); any other weapon shows
-        /// its class icon, plain. Returns how much room it takes from the right edge, for the row's text.
+        /// faded into a soft circle (with the hero's name under it when nameLabel); any other weapon shows its class icon,
+        /// plain, at about the same size. Returns how much room it takes from the right edge, for the row's text.
         /// </summary>
         public static float WielderMark(Transform parent, WeaponData d, float height, float rightInset = 4f, bool nameLabel = true)
         {
             if (d == null) return 0f;
             if (d.IsSignature && d.signatureOwner != null)
             {
-                var face = UI.FadedArt(parent, d.signatureOwner.portrait, new Color(1, 1, 1, 0.45f));
+                var face = UI.FadedArt(parent, d.signatureOwner.portrait, Color.white);
                 UI.Place(face.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-rightInset, 0), new Vector2(height, height));
                 face.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
                 if (nameLabel)
@@ -841,11 +841,11 @@ namespace Aetherweave
                 }
                 return height + rightInset + 2f;
             }
-            float s = Mathf.Min(64f, height * 0.62f);
+            float s = height * 0.9f;   // as big as the portraits, with a little room so it doesn't touch the row's edges
             var ci = UI.PersonalityIcon(parent, ClassInfo.Archetype(d.forClass), s);
             ci.raycastTarget = false;
             var le = ci.GetComponent<LayoutElement>(); if (le != null) le.ignoreLayout = true; else ci.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            float pad = 14f;
+            float pad = height * 0.05f;
             UI.Place(ci.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-(rightInset + pad), 0), new Vector2(s, s));
             return s + rightInset + pad * 2f;
         }
