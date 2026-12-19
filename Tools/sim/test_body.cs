@@ -227,5 +227,17 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(Math.Abs(bart.damageReduction-(cfg.guardianDamageTaken+cfg.shieldWallFrontReduction))<0.001f,"Shield Wall: the front row takes "+(int)(cfg.shieldWallFrontReduction*100)+"% less damage");
   var al=Rows(new[]{"bartholomew","kael","finn","elden","rowan"},Formation.ArrowLine,11); var eld=al.heroes.Find(h=>h.hero.id=="elden"); var fin=al.heroes.Find(h=>h.hero.id=="finn");
   Check(eld.backRow && fin.backRow && Math.Abs(eld.healing-(cfg.healerHealing+cfg.arrowLineBackHealing))<0.001f,"Arrow Line: slots 3-5 back, and the back row heals "+(int)(cfg.arrowLineBackHealing*100)+"% more");
-  var swF=sw.heroes.Find(h=>h.hero.id=="finn"); Check(Math.Abs(fin.atk-swF.atk*(1+cfg.arrowLineBackAtk))<1f,"Arrow Line: the back row has +"+(int)(cfg.arrowLineBackAtk*100)+"% ATK"); }
+  var swF=sw.heroes.Find(h=>h.hero.id=="finn"); Check(Math.Abs(fin.atk-swF.atk*(1+cfg.arrowLineBackAtk))<1f,"Arrow Line: the back row has +"+(int)(cfg.arrowLineBackAtk*100)+"% ATK");
+  // Lucien's lance charge, the shield cap and boss fury
+  var lb=Rows(new[]{"lucien","hector","finn","elden","rowan"},Formation.ShieldWall,5); var luc=lb.heroes.Find(h=>h.hero.id=="lucien"); var hec=lb.heroes.Find(h=>h.hero.id=="hector");
+  Check(CH["lucien"].ultimate.strike>0 && CH["hector"].ultimate.strike==0,"only Lucien's Bulwark has a charge (ultStrike from the content file)");
+  luc.energy=cfg.ultimateCost; var le=lb.HeroAct(luc,ActionKind.Ultimate,null);
+  Check(le.Exists(x=>x.type==BattleEventType.Damage&&x.target!=null&&!x.target.isHero) && le.Exists(x=>x.type==BattleEventType.Shield),"Lucien's ultimate charges an enemy and still shields the team");
+  hec.energy=cfg.ultimateCost; var he=lb.HeroAct(hec,ActionKind.Ultimate,null); Check(!he.Exists(x=>x.type==BattleEventType.Damage),"Hector's Bulwark deals no damage");
+  for(int k=0;k<6;k++){ hec.energy=cfg.ultimateCost; lb.HeroAct(hec,ActionKind.Ultimate,null); }
+  Check(lb.heroes.TrueForAll(h=>h.shield<=h.maxHp*cfg.shieldCap+1),"shields stop at "+(int)(cfg.shieldCap*100)+"% of max HP");
+  var boss=lb.enemies.Find(e=>!e.dead); boss.isBoss=true; lb.round=lb.waveStartRound+cfg.bossEnrageRound-1; var fe=lb.EnemyAct(boss);
+  Check(boss.furyStacks==0 && !fe.Exists(x=>x.text=="Fury"),"no boss fury before round "+cfg.bossEnrageRound);
+  lb.round=lb.waveStartRound+cfg.bossEnrageRound+cfg.bossEnrageEvery; fe=lb.EnemyAct(boss);
+  Check(boss.furyStacks==2 && fe.Exists(x=>x.text=="Fury") && boss.buffs.FindAll(x=>x.stat==StatKind.ATK&&Math.Abs(x.value-cfg.bossEnrageAtk)<0.001f).Count>=2,"boss fury stacks +"+(int)(cfg.bossEnrageAtk*100)+"% ATK every "+cfg.bossEnrageEvery+" rounds"); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

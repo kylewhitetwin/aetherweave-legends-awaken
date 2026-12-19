@@ -190,7 +190,7 @@ namespace Aetherweave.EditorTools
             if (GUILayout.Button("Save tweak to content file", GUILayout.Width(200)))
             {
                 string err = SaveModsToContent(selected);
-                EditorUtility.DisplayDialog("Character Lab", err ?? "Saved " + selected.displayName + "'s stat tweak to default_content.json. Content updates and the balance sims now use it.", "OK");
+                EditorUtility.DisplayDialog("Character Lab", err ?? "Saved " + selected.displayName + "'s stat tweak and ultimate charge (Skills tab, Ultimate > Strike) to default_content.json. Content updates and the balance sims now use it.", "OK");
             }
             if (GUILayout.Button("Reset to 1x", GUILayout.Width(100))) { Undo.RecordObject(selected, "Reset stat tweak"); selected.statModifiers = new StatModifiers(); LabUtil.Dirty(selected); so.Update(); }
             EditorGUILayout.EndHorizontal();
@@ -232,7 +232,7 @@ namespace Aetherweave.EditorTools
             }
             if (start < 0 || end < 0) return "Couldn't read " + c.id + "'s entry in the content file.";
             string obj = text.Substring(start, end - start + 1);
-            obj = Regex.Replace(obj, "[ \\t]*\"(hpMod|atkMod|defMod|spdMod)\": [^,\\r\\n]*,?\\r?\\n", "");
+            obj = Regex.Replace(obj, "[ \\t]*\"(hpMod|atkMod|defMod|spdMod|ultStrike)\": [^,\\r\\n]*,?\\r?\\n", "");
             int lineEnd = obj.IndexOf('\n', obj.IndexOf("\"id\": \"" + c.id + "\"")) + 1;
             int lineStart = obj.LastIndexOf('\n', obj.IndexOf("\"id\": \"" + c.id + "\"")) + 1;
             string indent = Regex.Match(obj.Substring(lineStart), "^[ \\t]*").Value;
@@ -241,6 +241,7 @@ namespace Aetherweave.EditorTools
             System.Action<string, float> f = (k, v) => { if (Mathf.Abs(v - 1f) > 0.0001f && v > 0f) add.Append(indent + "\"" + k + "\": " + v.ToString("0.###", CultureInfo.InvariantCulture) + "," + nl); };
             f("hpMod", m.hp); f("atkMod", m.atk); f("defMod", m.def);
             if (m.speedBonus != 0) add.Append(indent + "\"spdMod\": " + m.speedBonus + "," + nl);
+            if (c.ultimate != null && c.ultimate.strike > 0) add.Append(indent + "\"ultStrike\": " + c.ultimate.strike.ToString("0.###", CultureInfo.InvariantCulture) + "," + nl);
             obj = obj.Insert(lineEnd, add.ToString());
             File.WriteAllText(path, text.Substring(0, start) + obj + text.Substring(end + 1));
             AssetDatabase.ImportAsset(path);

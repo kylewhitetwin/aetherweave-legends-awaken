@@ -253,6 +253,8 @@ namespace Aetherweave
         public UltimateType type = UltimateType.Nova;
         [Tooltip("Damage or effect multiplier. Leave at -1 to use the default from the Battle Config.")]
         public float power = -1f;
+        [Tooltip("Bulwark only: also charges one enemy for this share of ATK, reaching and piercing like the hero's attack (0 = no hit).")]
+        public float strike;
         public BattleEffect effect;
         public bool playCutIn = true;
         [TextArea(2, 4)] public string description;
