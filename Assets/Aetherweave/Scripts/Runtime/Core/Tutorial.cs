@@ -78,6 +78,7 @@ namespace Aetherweave
                 case ScreenId.Events: return Feature.Events; // the tab opens with the festival (1-6); its tower cards stay locked until 2-4
                 case ScreenId.Event: return Feature.Events;
                 case ScreenId.Dungeon: return Feature.Depths;
+                case ScreenId.Armory: return Feature.Weapons; // opens with the Fangforge (1-3)
                 case ScreenId.Tower: { var t = arg as TowerData; return t != null && t.id == "prism" ? Feature.Prism : Feature.Towers; }
             }
             return null;

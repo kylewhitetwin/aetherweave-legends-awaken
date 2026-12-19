@@ -107,6 +107,17 @@ namespace Aetherweave
         public int forgeRebatePerPull = 1;
         public int forgeRebatePerTicket = 10;
 
+        [Header("Armory (placeholder numbers: the economy pass sets them)")]
+        [Tooltip("Forge Embers from melding one 3-, 4- or 5-star weapon; each + it carries counts as another copy.")]
+        public int meldEmbers3 = 1, meldEmbers4 = 5, meldEmbers5 = 25;
+        [Tooltip("Forge Embers for one Temper Stone (a stand-in duplicate) of each rarity.")]
+        public int temperCost3 = 4, temperCost4 = 20, temperCost5 = 100;
+        [Tooltip("Forge Embers for one Fang Crystal.")]
+        public int fangCrystalEmbers = 8;
+
+        public int MeldEmbers(int rarity) { return rarity >= 5 ? meldEmbers5 : rarity == 4 ? meldEmbers4 : meldEmbers3; }
+        public int TemperCost(int rarity) { return rarity >= 5 ? temperCost5 : rarity == 4 ? temperCost4 : temperCost3; }
+
         public int MaxAscension(int rarity) { return Mathf.Clamp(rarity, 3, 5) * 3; }
 
         /// <summary>Totems needed to go from rank asc to asc+1, or -1 at max.</summary>

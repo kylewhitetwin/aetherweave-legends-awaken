@@ -494,7 +494,7 @@ namespace Aetherweave
                     HeroDetailScreen.WeaponLine(d, wi.asc) +
                     (!string.IsNullOrEmpty(d.description) ? "\n\n" + d.description : "") +
                     (!string.IsNullOrEmpty(d.bestFor) ? "\n\n<color=#e3b341><b>Best for</b></color>\n" + d.bestFor : "") +
-                    "\n\n<color=#e3b341><b>How it works</b></color>\nEquip it from the Weapon dropdown on a hero's Stats tab. " + (d.anyClass ? "Any class can wield it." : "Any " + ClassInfo.Name(d.forClass) + " (and any Specialist) can wield it." + (d.IsSignature ? " It's " + d.signatureOwner.ShortName + "'s signature weapon." : "")) + " Forging duplicates on the Fangforge banner raises it to +" + WeaponData.MaxAscension + ", strengthening its ATK and effects." +
+                    "\n\n<color=#e3b341><b>How it works</b></color>\nEquip it from the Weapon dropdown on a hero's Stats tab. " + (d.anyClass ? "Any class can wield it." : "Any " + ClassInfo.Name(d.forClass) + " (and any Specialist) can wield it." + (d.IsSignature ? " It's " + d.signatureOwner.ShortName + "'s signature weapon." : "")) + " Forge duplicates into it in the Armory (Home) to raise it to +" + WeaponData.MaxAscension + ", strengthening its ATK and effects." +
                     (bc != null ? "\n\nEquipped by " + bc.ShortName + "." : "")));
             }
         }
