@@ -278,26 +278,34 @@ namespace Aetherweave
                 }
             }
             var spacer = UI.Node("Spacer", row); UI.Size(spacer, -1, -1, 1);
-            staminaText = Counter(row, UI.JadeBright, UI.StaminaIcon);
-            var stPill = (RectTransform)staminaText.transform.parent;
-            var stBtn = stPill.gameObject.AddComponent<Button>();
+            // currencies: one slim strip (stamina | gems | gold) instead of three wide counters (owner, 18 Dec)
+            var strip = UI.Image(row, UI.Panel1, UI.Pill, "Currencies");
+            UI.Trim(strip, UI.Sandstone);
+            UI.Size(strip, -1, phone ? 70 : 44);
+            var shl = strip.gameObject.AddComponent<HorizontalLayoutGroup>();
+            shl.padding = new RectOffset(phone ? 14 : 10, phone ? 18 : 14, 0, 0);
+            shl.spacing = phone ? 8 : 6;
+            shl.childAlignment = TextAnchor.MiddleCenter;
+            shl.childControlWidth = true; shl.childControlHeight = true;
+            shl.childForceExpandWidth = false; shl.childForceExpandHeight = false;
+            RectTransform stSeg;
+            staminaText = Segment(strip.transform, UI.StaminaIcon, UI.JadeBright, out stSeg);
+            var stBtn = stSeg.gameObject.AddComponent<Button>();
             stBtn.transition = Selectable.Transition.None;
-            stBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); StaminaUI.ShowDropdown(stPill); });
-            if (phone) UI.TouchPad(stPill, 6);
-            if (UI.CtlPlus != null)
-            {
-                var pi = UI.Image(staminaText.transform.parent, Color.white, UI.CtlPlus, "Plus"); pi.preserveAspect = true;
-                float ps = phone ? 30 : 24;
-                UI.Place(pi.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-6, 0), new Vector2(ps, ps));
-                staminaText.rectTransform.offsetMax = new Vector2(-(ps + 10), staminaText.rectTransform.offsetMax.y);
-            }
-            else
-            {
-                var plus = UI.Text(staminaText.transform.parent, "+", 26, UI.Green, TextAnchor.MiddleRight, false, FontStyle.Bold);
-                UI.Fill(plus.rectTransform, 0, 0, 10, 2);
-            }
-            gemsText = Counter(row, new Color32(111, 195, 255, 255), UI.GemIcon);
-            goldText = Counter(row, UI.Gold, UI.GoldIcon);
+            stBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); StaminaUI.ShowDropdown(stSeg); });
+            if (phone) UI.TouchPad(stSeg, 6);
+            Divider(strip.transform);
+            RectTransform gemSeg;
+            gemsText = Segment(strip.transform, UI.GemIcon, UI.Aether, out gemSeg);
+            var gBtn = gemSeg.gameObject.AddComponent<Button>();
+            gBtn.transition = Selectable.Transition.None;
+            gBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
+            Divider(strip.transform);
+            RectTransform goldSeg;
+            goldText = Segment(strip.transform, UI.GoldIcon, UI.Gold, out goldSeg);
+            var gdBtn = goldSeg.gameObject.AddComponent<Button>();
+            gdBtn.transition = Selectable.Transition.None;
+            gdBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
             // settings (sound lives inside): a drawn gear, in the old sound button's spot
             var gear = UI.Button(row, null, ShowSettings, BtnStyle.Dark);
             UI.Size(gear, phone ? 98 : 58, phone ? 98 : 58);
@@ -309,20 +317,29 @@ namespace Aetherweave
             else UI.Gear(gear.transform, phone ? 60 : 36, UI.Gold);
         }
 
-        Text Counter(Transform row, Color dot, Sprite icon = null)
+        /// <summary>One currency in the top bar's slim strip: its painted mark and the number, sized to fit.</summary>
+        Text Segment(Transform strip, Sprite icon, Color dot, out RectTransform seg)
         {
-            var p = UI.Image(row, UI.Panel1, UI.Pill, "Counter");
-            UI.Trim(p, UI.Sandstone);
             bool phone = UI.Phone;
-            UI.Size(p, phone ? 176 : 158, phone ? 84 : 54).minWidth = phone ? 146 : 158;
-            float ds = icon != null ? (phone ? 56 : 44) : (phone ? 38 : 30);   // the painted marks are drawn a little larger
-            var d = UI.Image(p.transform, icon != null ? Color.white : dot, icon != null ? icon : UI.Diamond, "Icon");
-            d.preserveAspect = true;
-            UI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(icon != null ? 6 : 14, 0), new Vector2(ds, ds));
-            var t = UI.Text(p.transform, "0", phone ? 28 : 23, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold);
-            UI.Fill(t.rectTransform, ds + 18, 0, 26, 0);
-            t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = t.fontSize;
+            seg = UI.Node("Segment", strip);
+            var hl = seg.gameObject.AddComponent<HorizontalLayoutGroup>();
+            hl.spacing = phone ? 6 : 4; hl.childAlignment = TextAnchor.MiddleLeft;
+            hl.childControlWidth = true; hl.childControlHeight = true; hl.childForceExpandWidth = false; hl.childForceExpandHeight = false;
+            var segImg = seg.gameObject.AddComponent<Image>(); segImg.color = Color.clear; // a tap target across the whole segment
+            float ds = phone ? 44 : 32;
+            var d = UI.Image(seg, icon != null ? Color.white : dot, icon != null ? icon : UI.Diamond, "Icon");
+            d.preserveAspect = true; d.raycastTarget = false;
+            UI.Size(d, ds, ds);
+            var t = UI.Text(seg, "0", phone ? 26 : 20, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            t.horizontalOverflow = HorizontalWrapMode.Overflow; t.raycastTarget = false;
             return t;
+        }
+
+        static void Divider(Transform strip)
+        {
+            var line = UI.Image(strip, new Color(UI.Sandstone.r, UI.Sandstone.g, UI.Sandstone.b, 0.45f), null, "Divider");
+            line.raycastTarget = false;
+            UI.Size(line, 2, UI.Phone ? 40 : 26);
         }
 
         public void RefreshTopBar()
