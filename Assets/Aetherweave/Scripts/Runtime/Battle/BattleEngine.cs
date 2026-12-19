@@ -174,7 +174,15 @@ namespace Aetherweave
             foreach (var u in heroes)
             {
                 if (formation == Formation.ShieldWall && !u.backRow) u.damageReduction = Mathf.Min(0.6f, u.damageReduction + cfg.shieldWallFrontReduction);
-                if (formation == Formation.ArrowLine && u.backRow) u.healing += cfg.arrowLineBackHealing;
+                if (formation == Formation.ArrowLine && u.backRow)
+                {
+                    u.healing += cfg.arrowLineBackHealing;
+                    u.skillMul *= 1f + cfg.arrowLineBackSkillPower; u.ultMul *= 1f + cfg.arrowLineBackSkillPower;
+                    u.energy = Mathf.Min(cfg.ultimateCost, u.energy + cfg.arrowLineBackStartEnergy);
+                    u.spd += cfg.arrowLineBackSpd;
+                    u.critRate += cfg.arrowLineBackCrit;
+                    u.atk *= 1f + cfg.arrowLineBackAtk;
+                }
             }
             // class passives
             bool supported = false;
@@ -341,6 +349,7 @@ namespace Aetherweave
             stamp++;
             totalTurns++;
             if (current.cooldown > 0) current.cooldown--;
+            if (current.isHero && current.backRow && formation == Formation.ArrowLine && cfg.arrowLineBackEnergyPerTurn > 0) GainEnergy(current, cfg.arrowLineBackEnergyPerTurn);
             current.defending = false; // a guard lasts until the defender's next turn
             current.counter = false;
             return current.isHero ? BattleStep.HeroTurn : BattleStep.EnemyTurn;

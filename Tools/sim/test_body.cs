@@ -226,5 +226,6 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   var sw=Rows(new[]{"bartholomew","kael","finn","elden","rowan"},Formation.ShieldWall,11); var bart=sw.heroes.Find(h=>h.hero.id=="bartholomew");
   Check(Math.Abs(bart.damageReduction-(cfg.guardianDamageTaken+cfg.shieldWallFrontReduction))<0.001f,"Shield Wall: the front row takes "+(int)(cfg.shieldWallFrontReduction*100)+"% less damage");
   var al=Rows(new[]{"bartholomew","kael","finn","elden","rowan"},Formation.ArrowLine,11); var eld=al.heroes.Find(h=>h.hero.id=="elden"); var fin=al.heroes.Find(h=>h.hero.id=="finn");
-  Check(eld.backRow && fin.backRow && Math.Abs(eld.healing-(cfg.healerHealing+cfg.arrowLineBackHealing))<0.001f,"Arrow Line: slots 3-5 back, and the back row heals "+(int)(cfg.arrowLineBackHealing*100)+"% more"); }
+  Check(eld.backRow && fin.backRow && Math.Abs(eld.healing-(cfg.healerHealing+cfg.arrowLineBackHealing))<0.001f,"Arrow Line: slots 3-5 back, and the back row heals "+(int)(cfg.arrowLineBackHealing*100)+"% more");
+  var swF=sw.heroes.Find(h=>h.hero.id=="finn"); Check(Math.Abs(fin.atk-swF.atk*(1+cfg.arrowLineBackAtk))<1f,"Arrow Line: the back row has +"+(int)(cfg.arrowLineBackAtk*100)+"% ATK"); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

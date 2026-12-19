@@ -225,8 +225,20 @@ namespace Aetherweave
         [Range(0, 1)] public float frontRowTargetChance = 0.65f;
         [Tooltip("Shield Wall (3 front + 2 back): damage the front row takes is cut by this share.")]
         [Range(0, 0.5f)] public float shieldWallFrontReduction = 0.08f;
-        [Tooltip("Arrow Line (2 front + 3 back): extra healing done by back-row heroes.")]
-        [Range(0, 1)] public float arrowLineBackHealing = 0.10f;
+        [Tooltip("Arrow Line (2 front + 3 back): extra healing done by back-row heroes (owner's pick, 18 Dec: +8% healing and +6% ATK).")]
+        [Range(0, 1)] public float arrowLineBackHealing = 0.08f;
+        [Tooltip("Arrow Line: extra skill and ultimate power for back-row heroes.")]
+        [Range(0, 1)] public float arrowLineBackSkillPower = 0f;
+        [Tooltip("Arrow Line: extra starting energy for back-row heroes.")]
+        public float arrowLineBackStartEnergy = 0f;
+        [Tooltip("Arrow Line: energy back-row heroes gain at the start of each of their turns.")]
+        public float arrowLineBackEnergyPerTurn = 0f;
+        [Tooltip("Arrow Line: extra SPD for back-row heroes.")]
+        public float arrowLineBackSpd = 0f;
+        [Tooltip("Arrow Line: extra crit rate for back-row heroes.")]
+        [Range(0, 1)] public float arrowLineBackCrit = 0f;
+        [Tooltip("Arrow Line: extra ATK (share) for back-row heroes.")]
+        [Range(0, 1)] public float arrowLineBackAtk = 0.06f;
         [Tooltip("Pierce: power of the extra hit on the enemy behind the target, as a share of the main hit.")]
         [Range(0, 1)] public float pierceBehindPower = 0.7f;
 
