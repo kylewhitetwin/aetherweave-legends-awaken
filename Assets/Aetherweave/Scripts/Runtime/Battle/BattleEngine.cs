@@ -27,6 +27,8 @@ namespace Aetherweave
         public float energy, shield;
         public int cooldown, taunt, tauntStamp, turns, slot, costume;
         public bool dead, isBoss, defending, enraged;
+        /// <summary>Stands in the back row (heroes: by formation slot; enemies: EnemyData.backRow). See BattleEngine.FrontRow.</summary>
+        public bool backRow;
         public float atkMul = 1f, skillMul = 1f, ultMul = 1f, critRate, critDamage, healing, damageReduction, statusChance;
         /// <summary>Hero class (heroes only).</summary>
         public Role cls;
@@ -106,6 +108,8 @@ namespace Aetherweave
         public float hpStart = 1f;
         /// <summary>Starting energy; below 0 uses the normal start.</summary>
         public float energyStart = -1f;
+        /// <summary>The hero's slot in the team (0-4), which sets the row; -1 uses the order in the list.</summary>
+        public int slot = -1;
     }
 
     public class BattleSimResult
@@ -132,9 +136,15 @@ namespace Aetherweave
         public bool over, won;
         int uidCounter;
 
-        public BattleEngine(StageData stage, List<HeroEntry> team, BattleConfig cfg, int seed)
+        /// <summary>The team's formation: which slots stand in front, and its row bonus.</summary>
+        public readonly Formation formation;
+
+        public BattleEngine(StageData stage, List<HeroEntry> team, BattleConfig cfg, int seed) : this(stage, team, cfg, seed, Formation.ShieldWall) { }
+
+        public BattleEngine(StageData stage, List<HeroEntry> team, BattleConfig cfg, int seed, Formation formation)
         {
             this.cfg = cfg;
+            this.formation = formation;
             this.stage = stage;
             rng = new System.Random(seed);
             var res = new Dictionary<Element, int>();
@@ -156,8 +166,15 @@ namespace Aetherweave
                     def = h.stats.def, spd = h.stats.spd, energy = Mathf.Min(cfg.ultimateCost, (h.energyStart >= 0 ? h.energyStart : cfg.startEnergy) + h.mods.startEnergy), slot = i, costume = h.costume,
                     atkMul = cfg.MoveMultiplier(MoveKind.Attack, h.atkLv), skillMul = cfg.MoveMultiplier(MoveKind.Skill, h.skillLv) * (1 + h.mods.skillPower), ultMul = cfg.MoveMultiplier(MoveKind.Ultimate, h.ultLv) * (1 + h.mods.ultPower),
                     critRate = h.mods.critRate, critDamage = h.mods.critDamage, healing = h.mods.healing, damageReduction = Mathf.Min(0.6f, h.mods.damageReduction),
-                    statusChance = h.mods.statusChance, cls = h.character.Class
+                    statusChance = h.mods.statusChance, cls = h.character.Class,
+                    backRow = (h.slot >= 0 ? h.slot : i) >= BattleConfig.FrontCount(formation)
                 });
+            }
+            // formation bonuses: Shield Wall's front row takes less damage; Arrow Line's back row heals more
+            foreach (var u in heroes)
+            {
+                if (formation == Formation.ShieldWall && !u.backRow) u.damageReduction = Mathf.Min(0.6f, u.damageReduction + cfg.shieldWallFrontReduction);
+                if (formation == Formation.ArrowLine && u.backRow) u.healing += cfg.arrowLineBackHealing;
             }
             // class passives
             bool supported = false;
@@ -188,6 +205,99 @@ namespace Aetherweave
         public List<BattleUnit> Foes(BattleUnit u) { return Alive(u.isHero ? enemies : heroes); }
         public List<BattleUnit> Allies(BattleUnit u) { return Alive(u.isHero ? heroes : enemies); }
 
+        // ---------- rows ----------
+
+        /// <summary>The living units of a side that stand in front. When the whole front row has fallen, the back row becomes the front.</summary>
+        public static List<BattleUnit> FrontRow(List<BattleUnit> side)
+        {
+            var alive = Alive(side);
+            var f = alive.FindAll(x => !x.backRow);
+            return f.Count > 0 ? f : alive;
+        }
+
+        /// <summary>The living units still behind a standing front row (empty once the front row has fallen).</summary>
+        public static List<BattleUnit> BackRow(List<BattleUnit> side)
+        {
+            var alive = Alive(side);
+            if (!alive.Exists(x => !x.backRow)) return new List<BattleUnit>();
+            return alive.FindAll(x => x.backRow);
+        }
+
+        /// <summary>Whether a living unit counts as standing in front right now.</summary>
+        public bool InFront(BattleUnit u) { return u != null && FrontRow(u.isHero ? heroes : enemies).Contains(u); }
+
+        /// <summary>How a hero's move uses the enemy rows.</summary>
+        public static RowAttack RowOf(BattleUnit u, ActionKind k)
+        {
+            if (u == null || !u.isHero || u.hero == null) return RowAttack.None;
+            return k == ActionKind.Attack ? u.hero.attackRow : k == ActionKind.Skill ? u.hero.skillRow : k == ActionKind.Ultimate ? u.hero.ultRow : RowAttack.None;
+        }
+
+        /// <summary>Whether a hero's move aims at one chosen enemy (and so has to respect reach).</summary>
+        public static bool SingleTarget(BattleUnit u, ActionKind k)
+        {
+            if (u == null || u.hero == null) return false;
+            switch (k)
+            {
+                case ActionKind.Attack: return true;
+                case ActionKind.Skill:
+                    var st = u.hero.skill.type;
+                    return st != SkillType.Blast && st != SkillType.Guard && st != SkillType.Heal && st != SkillType.Rally && st != SkillType.Inspire;
+                case ActionKind.Ultimate:
+                    var ut = u.hero.ultimate.type;
+                    return ut == UltimateType.Execute || ut == UltimateType.Flourish || ut == UltimateType.Gambit;
+            }
+            return false;
+        }
+
+        /// <summary>True when the move can only reach the enemy front row: melee moves, and every Sweep or Pierce move (Snipe never).</summary>
+        public static bool NeedsFront(BattleUnit u, ActionKind k)
+        {
+            var r = RowOf(u, k);
+            if (r == RowAttack.Snipe) return false;
+            if (r == RowAttack.Sweep || r == RowAttack.Pierce) return true;
+            return u != null && u.hero != null && u.hero.attackReach == AttackReach.Melee;
+        }
+
+        /// <summary>The enemies a hero's move may be aimed at.</summary>
+        public List<BattleUnit> LegalTargets(BattleUnit u, ActionKind k)
+        {
+            if (u != null && u.isHero && SingleTarget(u, k) && NeedsFront(u, k)) return FrontRow(enemies);
+            return Alive(enemies);
+        }
+
+        /// <summary>Whether a hero may aim this move at that enemy (a melee move can't reach the back row while the front row stands).</summary>
+        public bool CanTarget(BattleUnit u, ActionKind k, BattleUnit t)
+        {
+            if (t == null || t.dead || t.isHero) return false;
+            return LegalTargets(u, k).Contains(t);
+        }
+
+        /// <summary>The enemy standing behind a front-row target (same place in its row), for Pierce. Null when nobody is behind.</summary>
+        public BattleUnit Behind(BattleUnit t)
+        {
+            if (t == null || t.isHero) return null;
+            var front = FrontRow(enemies);
+            var back = BackRow(enemies);
+            int i = front.IndexOf(t);
+            if (i < 0 || back.Count == 0) return null;
+            return back[Mathf.Clamp(i, 0, back.Count - 1)];
+        }
+
+        /// <summary>The foes a hero's spread move hits: only the front row for a Sweep, else everyone.</summary>
+        List<BattleUnit> Spread(BattleUnit u, ActionKind k) { return RowOf(u, k) == RowAttack.Sweep ? FrontRow(enemies) : Foes(u); }
+
+        RowAttack acting;   // the row behaviour of the hero move being resolved (for Pierce in HitT)
+
+        /// <summary>A single-target hit from the move being resolved: Pierce also strikes the enemy behind.</summary>
+        int HitT(BattleUnit a, BattleUnit t, float mult, List<BattleEvent> ev, BattleEffect fx, bool forceCrit = false)
+        {
+            var behind = acting == RowAttack.Pierce ? Behind(t) : null;
+            int d = Hit(a, t, mult, ev, fx, forceCrit);
+            if (behind != null && !behind.dead) Hit(a, behind, mult * cfg.pierceBehindPower, ev, fx, forceCrit);
+            return d;
+        }
+
         public List<BattleEvent> NextWave()
         {
             wave++;
@@ -205,7 +315,7 @@ namespace Aetherweave
                 {
                     uid = uidCounter++, isHero = false, enemy = e, name = e.displayName, element = e.element,
                     maxHp = Mathf.Round(hp), hp = Mathf.Round(hp), atk = Mathf.Round(e.atkMultiplier * (cfg.enemyAtkBase + lv * cfg.enemyAtkPerLevel) * pw),
-                    def = (cfg.enemyDefBase + lv * cfg.enemyDefPerLevel) * Mathf.Max(0.1f, e.defMultiplier), spd = e.speed, slot = i, isBoss = e.isBoss
+                    def = (cfg.enemyDefBase + lv * cfg.enemyDefPerLevel) * Mathf.Max(0.1f, e.defMultiplier), spd = e.speed, slot = i, isBoss = e.isBoss, backRow = e.backRow
                 });
             }
             return new List<BattleEvent> { new BattleEvent { type = BattleEventType.WaveStart, amount = wave + 1 } };
@@ -260,10 +370,19 @@ namespace Aetherweave
             return true;
         }
 
-        public BattleUnit DefaultTarget(BattleUnit forHero)
+        public BattleUnit DefaultTarget(BattleUnit forHero) { return DefaultTarget(forHero, ActionKind.Attack); }
+
+        /// <summary>The enemy a hero's move goes for by default: within reach, a Snipe prefers the back row, then an
+        /// element advantage (lowest HP), then a boss, then the first.</summary>
+        public BattleUnit DefaultTarget(BattleUnit forHero, ActionKind kind)
         {
-            var f = Alive(enemies);
+            var f = forHero != null && forHero.isHero ? LegalTargets(forHero, kind) : Alive(enemies);
             if (f.Count == 0) return null;
+            if (forHero != null && RowOf(forHero, kind) == RowAttack.Snipe)
+            {
+                var back = BackRow(enemies);
+                if (back.Count > 0) f = back;
+            }
             if (forHero != null)
             {
                 BattleUnit best = null;
@@ -276,13 +395,21 @@ namespace Aetherweave
 
         public ActionKind AutoAction(BattleUnit u, out BattleUnit target)
         {
-            target = DefaultTarget(u);
-            if (CanUse(u, ActionKind.Ultimate)) return ActionKind.Ultimate;
+            var k = AutoKind(u, out target);
+            if (target == null || !CanTarget(u, k, target)) target = DefaultTarget(u, k);
+            return k;
+        }
+
+        ActionKind AutoKind(BattleUnit u, out BattleUnit target)
+        {
+            target = DefaultTarget(u, ActionKind.Attack);
+            if (CanUse(u, ActionKind.Ultimate)) { target = DefaultTarget(u, ActionKind.Ultimate); return ActionKind.Ultimate; }
             bool healReady = CanUse(u, ActionKind.Skill) && u.hero.skill.type == SkillType.Heal;
             if (CanUse(u, ActionKind.Skill) && (u.hero.skill.type == SkillType.Venom || u.hero.skill.type == SkillType.Shock || u.hero.skill.type == SkillType.Hinder))
             {
-                // status skills go on the foe that doesn't have that status yet, if any
-                foreach (var f in Alive(enemies))
+                // status skills go on the foe that doesn't have that status yet, if any (within the skill's reach)
+                target = DefaultTarget(u, ActionKind.Skill);
+                foreach (var f in LegalTargets(u, ActionKind.Skill))
                 {
                     bool has = u.hero.skill.type == SkillType.Venom ? f.poisonTurns > 0 : u.hero.skill.type == SkillType.Shock ? f.paralyzed > 0 : f.Slowed;
                     if (!has) { target = f; break; }
@@ -290,7 +417,11 @@ namespace Aetherweave
             }
             if (CanUse(u, ActionKind.Skill))
             {
-                if (u.hero.skill.type != SkillType.Heal) return ActionKind.Skill;
+                if (u.hero.skill.type != SkillType.Heal)
+                {
+                    if (!(u.hero.skill.type == SkillType.Venom || u.hero.skill.type == SkillType.Shock || u.hero.skill.type == SkillType.Hinder)) target = DefaultTarget(u, ActionKind.Skill);
+                    return ActionKind.Skill;
+                }
                 foreach (var a in Allies(u)) if (a.HpRatio < 0.6f) return ActionKind.Skill;
             }
             if (!healReady && u.HpRatio < cfg.autoDefendBelowHp && Alive(enemies).Count > 0) return ActionKind.Defend;
@@ -302,13 +433,14 @@ namespace Aetherweave
         public List<BattleEvent> HeroAct(BattleUnit u, ActionKind kind, BattleUnit target)
         {
             var ev = new List<BattleEvent>();
-            if (target == null || target.dead) target = DefaultTarget(u);
+            if (target == null || target.dead || (SingleTarget(u, kind) && !CanTarget(u, kind, target))) target = DefaultTarget(u, kind);
             var c = u.hero;
+            acting = RowOf(u, kind);
             switch (kind)
             {
                 case ActionKind.Attack:
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
-                    Hit(u, target, u.atkMul, ev, null);
+                    HitT(u, target, u.atkMul, ev, null);
                     GainEnergy(u, cfg.energyOnAttack);
                     break;
                 case ActionKind.Skill:
@@ -323,6 +455,7 @@ namespace Aetherweave
                     ev.Add(new BattleEvent { type = BattleEventType.Defend, source = u, target = u, amount = Mathf.RoundToInt(cfg.energyOnDefend), effect = cfg.defendEffect, element = u.element });
                     break;
             }
+            acting = RowAttack.None;
             return ev;
         }
 
@@ -335,20 +468,20 @@ namespace Aetherweave
             {
                 case SkillType.Strike:
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
-                    Hit(u, t, p, ev, s.effect);
+                    HitT(u, t, p, ev, s.effect);
                     break;
                 case SkillType.Blast:
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
-                    foreach (var f in Foes(u)) Hit(u, f, p, ev, s.effect);
+                    foreach (var f in Spread(u, ActionKind.Skill)) Hit(u, f, p, ev, s.effect);
                     break;
                 case SkillType.Hex:
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
-                    Hit(u, t, p, ev, s.effect);
+                    HitT(u, t, p, ev, s.effect);
                     if (t != null && !t.dead) AddBuff(t, StatKind.DEF, -cfg.hexDefenseDown, ev);
                     break;
                 case SkillType.Pounce:
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
-                    Hit(u, t, p, ev, s.effect);
+                    HitT(u, t, p, ev, s.effect);
                     foreach (var a in Allies(u)) GainEnergy(a, cfg.pounceTeamEnergy);
                     break;
                 case SkillType.Guard:
@@ -365,22 +498,22 @@ namespace Aetherweave
                 case SkillType.Venom:
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
                     if (t != null && t.poisonTurns > 0) p *= 1.3f;
-                    Hit(u, t, p, ev, s.effect);
+                    HitT(u, t, p, ev, s.effect);
                     if (t != null && !t.dead) Poison(u, t, ev);
                     break;
                 case SkillType.Shock:
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
-                    Hit(u, t, p, ev, s.effect);
+                    HitT(u, t, p, ev, s.effect);
                     if (t != null && !t.dead) Paralyze(u, t, ev);
                     break;
                 case SkillType.Hinder:
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
-                    Hit(u, t, p, ev, s.effect);
+                    HitT(u, t, p, ev, s.effect);
                     if (t != null && !t.dead) Slow(t, ev);
                     break;
                 case SkillType.Riposte:
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
-                    Hit(u, t, p, ev, s.effect);
+                    HitT(u, t, p, ev, s.effect);
                     AddBuff(u, StatKind.SPD, 0.2f, ev);
                     u.counter = true;
                     ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Counter stance" });
@@ -413,26 +546,26 @@ namespace Aetherweave
                 return;
             }
             BattleUnit low = null;
-            foreach (var f in Foes(u)) if (f.HpRatio < 0.4f && (low == null || f.hp < low.hp)) low = f;
+            foreach (var f in LegalTargets(u, ActionKind.Skill)) if (f.HpRatio < 0.4f && (low == null || f.hp < low.hp)) low = f;
             ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
             if (low != null)
             {
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = low, text = "Trick: Finisher" });
-                Hit(u, low, p * 1.4f, ev, fx);
+                HitT(u, low, p * 1.4f, ev, fx);
                 return;
             }
-            if (t == null || t.dead) t = DefaultTarget(u);
+            if (t == null || t.dead) t = DefaultTarget(u, ActionKind.Skill);
             if (t == null) return;
             if (t.poisonTurns <= 0)
             {
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = t, text = "Trick: Dirty Blade" });
-                Hit(u, t, p * 0.8f, ev, fx);
+                HitT(u, t, p * 0.8f, ev, fx);
                 if (!t.dead) Poison(u, t, ev);
             }
             else
             {
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = t, text = "Trick: Sunder" });
-                Hit(u, t, p, ev, fx);
+                HitT(u, t, p, ev, fx);
                 if (!t.dead) AddBuff(t, StatKind.DEF, -cfg.hexDefenseDown, ev);
             }
         }
@@ -445,22 +578,22 @@ namespace Aetherweave
             switch (ul.type)
             {
                 case UltimateType.Nova:
-                    foreach (var f in Foes(u)) Hit(u, f, p, ev, ul.effect);
+                    foreach (var f in Spread(u, ActionKind.Ultimate)) Hit(u, f, p, ev, ul.effect);
                     break;
                 case UltimateType.Execute:
-                    if (t == null || t.dead) t = DefaultTarget(u);
-                    if (t != null) Hit(u, t, t.HpRatio < 0.5f ? p * cfg.executeLowHpBonus : p, ev, ul.effect);
+                    if (t == null || t.dead) t = DefaultTarget(u, ActionKind.Ultimate);
+                    if (t != null) HitT(u, t, t.HpRatio < 0.5f ? p * cfg.executeLowHpBonus : p, ev, ul.effect);
                     break;
                 case UltimateType.Frenzy:
                     for (int i = 0; i < cfg.frenzyHits; i++)
                     {
-                        var f = Foes(u);
+                        var f = Spread(u, ActionKind.Ultimate);
                         if (f.Count == 0) break;
                         Hit(u, f[rng.Next(f.Count)], p, ev, ul.effect);
                     }
                     break;
                 case UltimateType.Eclipse:
-                    foreach (var f in Foes(u))
+                    foreach (var f in Spread(u, ActionKind.Ultimate))
                     {
                         Hit(u, f, p, ev, ul.effect);
                         if (!f.dead) AddBuff(f, StatKind.DEF, -cfg.hexDefenseDown, ev);
@@ -475,13 +608,13 @@ namespace Aetherweave
                     foreach (var a in Allies(u)) AddShield(u, a, u.maxHp * p, ev, ul.effect);
                     break;
                 case UltimateType.Plague:
-                    foreach (var f in Foes(u)) { Hit(u, f, p, ev, ul.effect); if (!f.dead) Poison(u, f, ev); }
+                    foreach (var f in Spread(u, ActionKind.Ultimate)) { Hit(u, f, p, ev, ul.effect); if (!f.dead) Poison(u, f, ev); }
                     break;
                 case UltimateType.Storm:
-                    foreach (var f in Foes(u)) { Hit(u, f, p, ev, ul.effect); if (!f.dead && rng.NextDouble() < cfg.stormParalyzeChance + u.statusChance) Paralyze(u, f, ev); }
+                    foreach (var f in Spread(u, ActionKind.Ultimate)) { Hit(u, f, p, ev, ul.effect); if (!f.dead && rng.NextDouble() < cfg.stormParalyzeChance + u.statusChance) Paralyze(u, f, ev); }
                     break;
                 case UltimateType.Stasis:
-                    foreach (var f in Foes(u)) { Hit(u, f, p, ev, ul.effect); if (!f.dead) Slow(f, ev); }
+                    foreach (var f in Spread(u, ActionKind.Ultimate)) { Hit(u, f, p, ev, ul.effect); if (!f.dead) Slow(f, ev); }
                     break;
                 case UltimateType.Anthem:
                     foreach (var a in Allies(u))
@@ -495,10 +628,21 @@ namespace Aetherweave
                 case UltimateType.Flourish:
                     for (int i = 0; i < cfg.flourishHits; i++)
                     {
-                        if (t == null || t.dead) t = DefaultTarget(u);
+                        if (acting == RowAttack.Sweep)
+                        {
+                            // a sweeping flourish cuts across the front row, starting at the chosen foe
+                            var row = FrontRow(enemies);
+                            if (row.Count == 0) break;
+                            int at = t != null && row.Contains(t) ? row.IndexOf(t) : 0;
+                            var st = row[(at + i) % row.Count];
+                            ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
+                            Hit(u, st, p, ev, ul.effect, true);
+                            continue;
+                        }
+                        if (t == null || t.dead) t = DefaultTarget(u, ActionKind.Ultimate);
                         if (t == null) break;
                         ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
-                        Hit(u, t, p, ev, ul.effect, true);
+                        HitT(u, t, p, ev, ul.effect, true);
                     }
                     break;
                 case UltimateType.Gambit:
@@ -506,7 +650,7 @@ namespace Aetherweave
                     float avg = 0; var al = Allies(u);
                     foreach (var a in al) avg += a.HpRatio;
                     avg /= Mathf.Max(1, al.Count);
-                    var foes = Foes(u);
+                    var foes = Spread(u, ActionKind.Ultimate);
                     if (avg < 0.6f)
                     {
                         ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Gambit: Second Wind" });
@@ -519,10 +663,10 @@ namespace Aetherweave
                     }
                     else
                     {
-                        if (t == null || t.dead) t = DefaultTarget(u);
+                        if (t == null || t.dead) t = DefaultTarget(u, ActionKind.Ultimate);
                         ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = t, text = "Gambit: All In" });
                         ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
-                        Hit(u, t, 3.6f * p, ev, ul.effect);
+                        HitT(u, t, 3.6f * p, ev, ul.effect);
                         if (t != null && !t.dead) Paralyze(u, t, ev);
                     }
                     break;
@@ -539,12 +683,15 @@ namespace Aetherweave
         {
             var pv = new ActionPreview();
             if (u == null || !u.isHero || u.hero == null) return pv;
-            if (target == null || target.dead) target = DefaultTarget(u);
+            if (target == null || target.dead || (SingleTarget(u, kind) && !CanTarget(u, kind, target))) target = DefaultTarget(u, kind);
             var c = u.hero;
+            var row = RowOf(u, kind);
+            BattleUnit behind = row == RowAttack.Pierce ? Behind(target) : null;
             switch (kind)
             {
                 case ActionKind.Attack:
                     PreviewHit(pv, u, target, u.atkMul, false);
+                    PreviewHit(pv, u, behind, u.atkMul * cfg.pierceBehindPower, false);
                     break;
                 case ActionKind.Skill:
                 {
@@ -553,11 +700,15 @@ namespace Aetherweave
                     switch (s.type)
                     {
                         case SkillType.Blast:
-                            foreach (var f in Foes(u)) PreviewHit(pv, u, f, p, false);
+                            foreach (var f in Spread(u, ActionKind.Skill)) PreviewHit(pv, u, f, p, false);
                             break;
                         case SkillType.Venom:
-                            PreviewHit(pv, u, target, target != null && target.poisonTurns > 0 ? p * 1.3f : p, false);
+                        {
+                            float vp = target != null && target.poisonTurns > 0 ? p * 1.3f : p;
+                            PreviewHit(pv, u, target, vp, false);
+                            PreviewHit(pv, u, behind, vp * cfg.pierceBehindPower, false);
                             break;
+                        }
                         case SkillType.Guard:
                             pv.allies = true; pv.targets.Add(u);
                             break;
@@ -566,6 +717,7 @@ namespace Aetherweave
                             break;
                         default:   // Strike, Hex, Pounce, Shock, Hinder, Riposte, Trick
                             PreviewHit(pv, u, target, p, false);
+                            PreviewHit(pv, u, behind, p * cfg.pierceBehindPower, false);
                             break;
                     }
                     break;
@@ -578,17 +730,30 @@ namespace Aetherweave
                     {
                         case UltimateType.Nova: case UltimateType.Eclipse: case UltimateType.Plague:
                         case UltimateType.Storm: case UltimateType.Stasis:
-                            foreach (var f in Foes(u)) PreviewHit(pv, u, f, p, false);
+                            foreach (var f in Spread(u, ActionKind.Ultimate)) PreviewHit(pv, u, f, p, false);
                             break;
                         case UltimateType.Execute:
-                            if (target != null) PreviewHit(pv, u, target, target.HpRatio < 0.5f ? p * cfg.executeLowHpBonus : p, false);
+                            if (target != null)
+                            {
+                                float ep = target.HpRatio < 0.5f ? p * cfg.executeLowHpBonus : p;
+                                PreviewHit(pv, u, target, ep, false);
+                                PreviewHit(pv, u, behind, ep * cfg.pierceBehindPower, false);
+                            }
                             break;
                         case UltimateType.Frenzy:
-                            foreach (var f in Foes(u)) PreviewHit(pv, u, f, p, false);
+                            foreach (var f in Spread(u, ActionKind.Ultimate)) PreviewHit(pv, u, f, p, false);
                             pv.hits = cfg.frenzyHits; pv.randomTargets = true;
                             break;
                         case UltimateType.Flourish:
+                            if (row == RowAttack.Sweep)
+                            {
+                                // the hits cut across the front row
+                                foreach (var f in FrontRow(enemies)) PreviewHit(pv, u, f, p, true);
+                                pv.hits = cfg.flourishHits; pv.randomTargets = true;
+                                break;
+                            }
                             PreviewHit(pv, u, target, p, true);
+                            PreviewHit(pv, u, behind, p * cfg.pierceBehindPower, true);
                             pv.hits = cfg.flourishHits;
                             break;
                         case UltimateType.Gambit:
@@ -596,10 +761,10 @@ namespace Aetherweave
                             float avg = 0; var al = Allies(u);
                             foreach (var a in al) avg += a.HpRatio;
                             avg /= Mathf.Max(1, al.Count);
-                            var foes = Foes(u);
+                            var foes = Spread(u, ActionKind.Ultimate);
                             if (avg < 0.6f) { pv.allies = true; pv.targets.AddRange(al); }
                             else if (foes.Count >= 3) foreach (var f in foes) PreviewHit(pv, u, f, 1.5f * p, false);
-                            else PreviewHit(pv, u, target, 3.6f * p, false);
+                            else { PreviewHit(pv, u, target, 3.6f * p, false); PreviewHit(pv, u, behind, 3.6f * p * cfg.pierceBehindPower, false); }
                             break;
                         }
                         default:   // Sanctuary, Bulwark, Anthem
@@ -696,6 +861,12 @@ namespace Aetherweave
         BattleUnit PickTarget(List<BattleUnit> hs)
         {
             foreach (var h in hs) if (h.taunt > 0 && rng.NextDouble() < cfg.tauntChance) return h;
+            // rows: the front row is picked most of the time, the back row the rest (all of it once one row has fallen)
+            var front = FrontRow(heroes);
+            var back = BackRow(heroes);
+            if (back.Count > 0 && front.Count > 0) hs = rng.NextDouble() < cfg.frontRowTargetChance ? front : back;
+            else hs = front.Count > 0 ? front : back;
+            if (hs.Count == 0) return null;
             if (rng.NextDouble() < cfg.enemyFocusWeakest)
             {
                 var t = hs[0];
@@ -721,6 +892,10 @@ namespace Aetherweave
             var e = u.enemy;
             var fx = e.SpecialEffect;
             float p = cfg.bossSpecialPower;
+            // a hero boss's special keeps its ultimate's row habit: a Sweep only reaches the front row, a Snipe the back row
+            var bossRow = e.bossHero != null ? e.bossHero.ultRow : RowAttack.None;
+            if (bossRow == RowAttack.Sweep) hs = FrontRow(heroes);
+            else if (bossRow == RowAttack.Snipe && BackRow(heroes).Count > 0) hs = BackRow(heroes);
             ev.Add(new BattleEvent { type = BattleEventType.BossSpecial, source = u, text = e.SpecialName, effect = fx, element = u.element });
             if (e.bossHero == null)
             {
@@ -748,7 +923,7 @@ namespace Aetherweave
                 case UltimateType.Frenzy:
                     for (int i = 0; i < 4; i++)
                     {
-                        var a = Alive(heroes);
+                        var a = bossRow == RowAttack.Sweep ? FrontRow(heroes) : Alive(heroes);
                         if (a.Count == 0) break;
                         ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
                         Hit(u, a[rng.Next(a.Count)], p * 0.6f, ev, fx);
@@ -891,9 +1066,20 @@ namespace Aetherweave
         }
 
         /// <summary>Auto-plays a battle and also hands back the finished engine (the dungeon sim reads the heroes' HP from it).</summary>
+        /// <summary>The formation simulated battles use (the balance sims set it from AW_FORM).</summary>
+        public static Formation SimFormation = Formation.ShieldWall;
+
         public static BattleSimResult Simulate(StageData stage, List<HeroEntry> team, BattleConfig cfg, int seed, out BattleEngine b, int maxTurns = 600)
         {
-            b = new BattleEngine(stage, team, cfg, seed);
+            // a team given without slots is placed like Auto does: front-line classes in the front slots (list order unchanged)
+            if (team.TrueForAll(h => h.slot < 0))
+            {
+                var order = new List<int>();
+                for (int i = 0; i < team.Count; i++) order.Add(i);
+                order.Sort((x, y) => { int d = Game.RowPreference(team[x].character.Class).CompareTo(Game.RowPreference(team[y].character.Class)); return d != 0 ? d : x.CompareTo(y); });
+                for (int k = 0; k < order.Count; k++) team[order[k]].slot = k;
+            }
+            b = new BattleEngine(stage, team, cfg, seed, SimFormation);
             var r = new BattleSimResult();
             b.NextWave();
             while (!b.over && b.totalTurns < maxTurns)

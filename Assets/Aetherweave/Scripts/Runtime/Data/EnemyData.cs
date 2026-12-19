@@ -31,6 +31,9 @@ namespace Aetherweave
         [Tooltip("Old setting: chance on each attack to lower the target's ATK. Kept for older assets; use the Weaken trait instead.")]
         [Range(0, 1)] public float weakenChance;
 
+        [Tooltip("Stands in the back row (bats, moths, casters). Melee heroes can't reach it while the front row stands.")]
+        public bool backRow;
+
         [Header("Boss")]
         public bool isBoss;
         [Tooltip("A hero fought as a boss. Their ultimate becomes the boss special.")]

@@ -106,6 +106,7 @@ namespace Aetherweave
                 var c = Game.DB.Character(s.team[i]);
                 if (c == null || Game.Owned(c.id) == null) continue;
                 var e = Game.Entry(c);
+                e.slot = i;
                 e.hpStart = s.hp[i];
                 e.energyStart = s.energy[i];
                 Apply(e);

@@ -14,6 +14,14 @@ namespace Aetherweave
     public enum MusicTrack { None, Home, Battle, Story, Custom }
     public enum StatKind { HP, ATK, DEF, SPD }
     public enum MonsterTrait { None, Drain, Harden, Sunder, Weaken, TwinStrike, Enrage }
+    /// <summary>Battle rows. Melee single-target moves can only reach the enemy front row while it stands; ranged and magic reach anyone.</summary>
+    public enum AttackReach { Melee, Ranged }
+    /// <summary>How a move uses the enemy rows. Sweep: every enemy it picks comes from the front row. Pierce: the hit also
+    /// strikes the enemy behind its target. Snipe: may aim at the back row, and auto prefers it.</summary>
+    public enum RowAttack { None, Sweep, Pierce, Snipe }
+    /// <summary>Team formations: Shield Wall is 3 front + 2 back (front row takes less damage); Arrow Line is 2 front + 3 back
+    /// (back row heals more). Stored as numbers: only append.</summary>
+    public enum Formation { ShieldWall, ArrowLine }
     public enum AuraShape { Bubble, Ring, Hexagon }
     // Armory, Gear and AwakeningShard are retired and unused. They stay as placeholders because assets store these enums as numbers:
     // removing them would renumber every value after them.

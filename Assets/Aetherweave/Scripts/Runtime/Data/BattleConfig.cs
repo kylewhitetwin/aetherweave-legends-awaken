@@ -191,6 +191,19 @@ namespace Aetherweave
         public bool heroBossCutIn = true;
         [Range(0, 1)] public float enemyFocusWeakest = 0.6f;
 
+        [Header("Rows and formations")]
+        [Tooltip("Chance an enemy's single-target attack picks the hero front row (else the back row), after taunt.")]
+        [Range(0, 1)] public float frontRowTargetChance = 0.65f;
+        [Tooltip("Shield Wall (3 front + 2 back): damage the front row takes is cut by this share.")]
+        [Range(0, 0.5f)] public float shieldWallFrontReduction = 0.08f;
+        [Tooltip("Arrow Line (2 front + 3 back): extra healing done by back-row heroes.")]
+        [Range(0, 1)] public float arrowLineBackHealing = 0.10f;
+        [Tooltip("Pierce: power of the extra hit on the enemy behind the target, as a share of the main hit.")]
+        [Range(0, 1)] public float pierceBehindPower = 0.7f;
+
+        /// <summary>How many slots stand in the front row for a formation.</summary>
+        public static int FrontCount(Formation f) { return f == Formation.ArrowLine ? 2 : 3; }
+
         [Header("Rewards")]
         public int firstClearGems = 200;
         public int repeatGems = 25;

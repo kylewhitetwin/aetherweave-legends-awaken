@@ -9,7 +9,7 @@ Developer tools that live outside `Assets/`, so Unity ignores them. All of them 
 | `Tools/sim/test.sh` | Logic tests: pity limits, duplicates and Totems, ascension caps and star colours, the weapon banner and rebates, signature and class weapon rules, relics, the dungeon run, login, save migration, and the class mechanics (poison, paralysis, slow, counter, Specialist tricks), the tutorial unlocks, Interact hearts, bonus stories, the daily cap on repeat gems and the Weaver's Path. Ends with `ALL PASS`. |
 
 ## Balance simulators
-`Tools/sim/run.sh <mode> …` turns `Tools/sim/sim3_body.cs` and the content JSON into a C# program, then runs the real `BattleEngine` headless.
+`Tools/sim/run.sh <mode> …` turns `Tools/sim/sim3_body.cs` and the content JSON into a C# program, then runs the real `BattleEngine` headless. Set `AW_FORM=arrow` to simulate the Arrow Line formation (default Shield Wall); teams are placed in rows like Auto does.
 
 - `trials`: event trials 1-3 for the starter team and a 5★ team.
 - `towers`: every floor of Starlit Ascent and Prism Spire for each profile. `towers fit` rescales floor levels, and `towers late` raises only floors 20-25.

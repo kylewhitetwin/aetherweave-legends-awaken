@@ -129,6 +129,63 @@ namespace Aetherweave
             return list;
         }
 
+        /// <summary>The team's formation: Shield Wall (3 front + 2 back) or Arrow Line (2 front + 3 back).</summary>
+        public static Formation Formation
+        {
+            get { return Save.formation == 1 ? Formation.ArrowLine : Formation.ShieldWall; }
+            set { Save.formation = (int)value; Commit(); }
+        }
+
+        /// <summary>Whether a team slot (0-4) stands in the front row for the current formation.</summary>
+        public static bool FrontSlot(int slot) { return slot < BattleConfig.FrontCount(Formation); }
+
+        /// <summary>Moves the hero in a team slot to the other row: into its first empty slot, else swapping with its last hero.</summary>
+        public static void MoveRow(int slot)
+        {
+            while (Save.team.Count < 5) Save.team.Add("");
+            int f = BattleConfig.FrontCount(Formation);
+            bool front = slot < f;
+            int from = front ? f : 0, to = front ? 5 : f;
+            int dest = -1;
+            for (int i = from; i < to; i++) if (string.IsNullOrEmpty(Save.team[i])) { dest = i; break; }
+            if (dest < 0) dest = to - 1;
+            var tmp = Save.team[dest]; Save.team[dest] = Save.team[slot]; Save.team[slot] = tmp;
+            Commit();
+        }
+
+        /// <summary>The team as battle entries, each knowing its slot (and so its row).</summary>
+        public static List<HeroEntry> TeamEntries()
+        {
+            var list = new List<HeroEntry>();
+            for (int i = 0; i < Save.team.Count && i < 5; i++)
+            {
+                var id = Save.team[i];
+                if (string.IsNullOrEmpty(id) || Owned(id) == null) continue;
+                var c = DB.Character(id);
+                if (c == null) continue;
+                var e = Entry(c);
+                e.slot = i;
+                list.Add(e);
+            }
+            return list;
+        }
+
+        /// <summary>Which row a class prefers, for Auto: lower goes in front (Guardians, Duelists, Strikers first).</summary>
+        public static int RowPreference(Role r)
+        {
+            switch (r)
+            {
+                case Role.Tank: return 0;
+                case Role.Vanguard: return 1;
+                case Role.DPS: return 2;
+                case Role.Specialist: return 3;
+                case Role.Afflictor: return 4;
+                case Role.Controller: return 5;
+                case Role.Support: return 6;
+                default: return 7;   // Healer
+            }
+        }
+
         public static List<CharacterData> Team()
         {
             var list = new List<CharacterData>();
@@ -248,6 +305,7 @@ namespace Aetherweave
         {
             var p = Presets()[i];
             p.members = new List<string>(Save.team);
+            p.formation = Save.formation;
             Commit();
         }
 
@@ -262,6 +320,7 @@ namespace Aetherweave
                 Save.team[k] = id;
                 if (id != "") any = true;
             }
+            if (any) Save.formation = p.formation;
             Commit();
             return any;
         }
@@ -292,6 +351,15 @@ namespace Aetherweave
                 Save.team[i] = next < owned.Count ? owned[next++].id : "";
                 if (Save.team[i] != "") n++;
             }
+            // rows: the picked heroes (not locked ones) are placed so front-line classes stand in front
+            var free = new List<int>(); var ids = new List<string>();
+            for (int i = 0; i < 5; i++) if (!keep[i]) { free.Add(i); ids.Add(Save.team[i]); }
+            ids.Sort((a, b) =>
+            {
+                if (a == "" || b == "") return a == b ? 0 : a == "" ? 1 : -1;
+                return RowPreference(DB.Character(a).Class).CompareTo(RowPreference(DB.Character(b).Class));
+            });
+            for (int k = 0; k < free.Count; k++) Save.team[free[k]] = ids[k];
             Commit();
             return n;
         }
