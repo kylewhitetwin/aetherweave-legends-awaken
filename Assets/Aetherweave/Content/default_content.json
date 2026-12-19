@@ -23,7 +23,8 @@
     "Look, look! I can balance on one paw!"
    ],
    "outfit": "#b81f2c",
-   "outfit2": "#86121e"
+   "outfit2": "#86121e",
+   "reach": "Melee"
   },
   {
    "id": "hildergrant",
@@ -48,7 +49,9 @@
     "Fire and cards have a lot in common. Both burn the careless."
    ],
    "outfit": "#2b1e1a",
-   "outfit2": "#9e1d22"
+   "outfit2": "#9e1d22",
+   "reach": "Ranged",
+   "skillRow": "Snipe"
   },
   {
    "id": "bartholomew",
@@ -73,7 +76,8 @@
     "Briar roses only bloom where they're stubborn enough to."
    ],
    "outfit": "#1f2f6b",
-   "outfit2": "#16224f"
+   "outfit2": "#16224f",
+   "reach": "Melee"
   },
   {
    "id": "elden",
@@ -98,7 +102,8 @@
     "Healing is mostly paying attention. And a little magic."
    ],
    "outfit": "#1f4a34",
-   "outfit2": "#e9e1cc"
+   "outfit2": "#e9e1cc",
+   "reach": "Ranged"
   },
   {
    "id": "durgan",
@@ -123,7 +128,10 @@
     "No fight is too big. Some are just bigger than others!"
    ],
    "outfit": "#3a2618",
-   "outfit2": "#6b4a2a"
+   "outfit2": "#6b4a2a",
+   "reach": "Melee",
+   "skillRow": "Sweep",
+   "ultRow": "Sweep"
   },
   {
    "id": "caelum",
@@ -148,7 +156,8 @@
     "Violet suits the moon. And, if I may say, you."
    ],
    "outfit": "#2a1838",
-   "outfit2": "#6a2fa8"
+   "outfit2": "#6a2fa8",
+   "reach": "Melee"
   },
   {
    "id": "aurelian",
@@ -173,7 +182,8 @@
     "A prince should listen more than he speaks. I am practising."
    ],
    "outfit": "#f2f4fa",
-   "outfit2": "#2a6ab8"
+   "outfit2": "#2a6ab8",
+   "reach": "Melee"
   },
   {
    "id": "vesper",
@@ -198,7 +208,9 @@
     "Shadows keep secrets. I keep mine."
    ],
    "outfit": "#141018",
-   "outfit2": "#3a1858"
+   "outfit2": "#3a1858",
+   "reach": "Melee",
+   "skillRow": "Snipe"
   },
   {
    "id": "kael",
@@ -223,7 +235,9 @@
     "One cut. That's all it ever takes."
    ],
    "outfit": "#1e1e28",
-   "outfit2": "#a8281e"
+   "outfit2": "#a8281e",
+   "reach": "Melee",
+   "ultRow": "Sweep"
   },
   {
    "id": "brannoc",
@@ -248,7 +262,8 @@
     "The mountain doesn't rush. Neither do I."
    ],
    "outfit": "#3c5a2c",
-   "outfit2": "#5a3a22"
+   "outfit2": "#5a3a22",
+   "reach": "Melee"
   },
   {
    "id": "rowan",
@@ -273,7 +288,8 @@
     "Flowers grow back. People need a little more help."
    ],
    "outfit": "#e8e0c8",
-   "outfit2": "#4a8a4a"
+   "outfit2": "#4a8a4a",
+   "reach": "Ranged"
   },
   {
    "id": "marrek",
@@ -298,7 +314,10 @@
     "Rule one of smuggling: always smile."
    ],
    "outfit": "#20405a",
-   "outfit2": "#c8a050"
+   "outfit2": "#c8a050",
+   "reach": "Melee",
+   "attackRow": "Pierce",
+   "skillRow": "Pierce"
   },
   {
    "id": "lucien",
@@ -323,7 +342,9 @@
     "Courtesy costs nothing and wins much."
    ],
    "outfit": "#e8e4dc",
-   "outfit2": "#b02a3a"
+   "outfit2": "#b02a3a",
+   "reach": "Melee",
+   "attackRow": "Pierce"
   },
   {
    "id": "noct",
@@ -348,7 +369,8 @@
     "My lute is made of bone. Don't ask whose."
    ],
    "outfit": "#160f20",
-   "outfit2": "#5a1430"
+   "outfit2": "#5a1430",
+   "reach": "Ranged"
   },
   {
    "id": "ishan",
@@ -373,7 +395,8 @@
     "Every star is a map, if you know how to read it."
    ],
    "outfit": "#1a3a6a",
-   "outfit2": "#d8e4f4"
+   "outfit2": "#d8e4f4",
+   "reach": "Ranged"
   },
   {
    "id": "griff",
@@ -398,7 +421,8 @@
     "Laughing scares enemies more than swords do."
    ],
    "outfit": "#3a2420",
-   "outfit2": "#8a2a1a"
+   "outfit2": "#8a2a1a",
+   "reach": "Melee"
   },
   {
    "id": "pip",
@@ -423,7 +447,8 @@
     "I practised my bow fifty times today!"
    ],
    "outfit": "#3a7a4a",
-   "outfit2": "#c8a050"
+   "outfit2": "#c8a050",
+   "reach": "Melee"
   },
   {
    "id": "toma",
@@ -448,7 +473,8 @@
     "Tanuki magic is mostly snacks and good intentions."
    ],
    "outfit": "#c87a2a",
-   "outfit2": "#5a3a2a"
+   "outfit2": "#5a3a2a",
+   "reach": "Ranged"
   },
   {
    "id": "bram",
@@ -473,7 +499,9 @@
     "My horns are for show. My fists are for business."
    ],
    "outfit": "#7a1a1a",
-   "outfit2": "#2a1a12"
+   "outfit2": "#2a1a12",
+   "reach": "Melee",
+   "ultRow": "Sweep"
   },
   {
    "id": "hector",
@@ -498,7 +526,9 @@
     "A good guard notices. A great guard remembers."
    ],
    "outfit": "#2a3a5a",
-   "outfit2": "#1a2440"
+   "outfit2": "#1a2440",
+   "reach": "Melee",
+   "attackRow": "Pierce"
   },
   {
    "id": "reyn",
@@ -523,7 +553,9 @@
     "An arrow is just a question you already know the answer to."
    ],
    "outfit": "#6a5a3a",
-   "outfit2": "#3a5a3a"
+   "outfit2": "#3a5a3a",
+   "reach": "Ranged",
+   "skillRow": "Pierce"
   },
   {
    "id": "finn",
@@ -548,7 +580,8 @@
     "The reef taught me one thing: bite first."
    ],
    "outfit": "#1a2a3a",
-   "outfit2": "#2a6a8a"
+   "outfit2": "#2a6a8a",
+   "reach": "Melee"
   },
   {
    "id": "jasper",
@@ -573,7 +606,9 @@
     "Fastest courier in three kingdoms. Slowest at goodbyes."
    ],
    "outfit": "#3a2a4a",
-   "outfit2": "#6a3a8a"
+   "outfit2": "#6a3a8a",
+   "reach": "Ranged",
+   "skillRow": "Snipe"
   },
   {
    "id": "ozric",
@@ -598,7 +633,8 @@
     "Swamp magic is slow. So am I. On purpose."
    ],
    "outfit": "#3a2a4a",
-   "outfit2": "#5a3a7a"
+   "outfit2": "#5a3a7a",
+   "reach": "Ranged"
   }
  ],
  "enemies": [
@@ -630,7 +666,8 @@
    "trait": "Drain",
    "traitChance": 1,
    "traitPower": 0.3,
-   "desc": "Ember-winged and quick. Drinks a little life with every bite."
+   "desc": "Ember-winged and quick. Drinks a little life with every bite.",
+   "back": true
   },
   {
    "id": "reefjaw",
@@ -675,7 +712,8 @@
    "trait": "Weaken",
    "traitChance": 0.4,
    "traitPower": 0.2,
-   "desc": "Its dust saps the strength from anyone it touches."
+   "desc": "Its dust saps the strength from anyone it touches.",
+   "back": true
   },
   {
    "id": "sungolem",
@@ -720,7 +758,8 @@
    "trait": "Enrage",
    "traitChance": 1,
    "traitPower": 0.4,
-   "desc": "A sky-sea drake. Wound it and the storm in its chest breaks loose."
+   "desc": "A sky-sea drake. Wound it and the storm in its chest breaks loose.",
+   "back": true
   },
   {
    "id": "boss_elden",
@@ -877,7 +916,8 @@
     1.0,
     0.56,
     0.46
-   ]
+   ],
+   "back": true
   },
   {
    "id": "moth_acolyte",
@@ -898,7 +938,8 @@
     0.56,
     0.42,
     0.78
-   ]
+   ],
+   "back": true
   },
   {
    "id": "gravemoth",
@@ -919,7 +960,8 @@
     0.86,
     0.86,
     1.0
-   ]
+   ],
+   "back": true
   },
   {
    "id": "nightmaw",

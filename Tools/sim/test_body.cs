@@ -60,8 +60,8 @@ S.loginDate=""; S.loginDay=0; int f0=S.fangCrystals; Check(Login.Check()==1 && S
 // migration
 var old=new SaveData{migrated=4}; old.heroes.Add(new HeroSave{id="pip"});
 Check(!Game.IsCurrentFormat(old) && Game.IsCurrentFormat(Game.NewSave()) && Game.NewSave().migrated==Game.SaveFormat,"old-format saves start fresh, new saves are current");
-// auto party: the strongest owned heroes, strongest first
-{ int n=Game.AutoTeam(); var tm=Game.Team(); bool sorted=true; for(int i=1;i<tm.Count;i++) if(Game.Power(tm[i-1].id)<Game.Power(tm[i].id)) sorted=false; int best=0; foreach(var oc in Game.OwnedCharacters()) best=Math.Max(best,Game.Power(oc.id)); Check(n==Math.Min(5,Game.OwnedCharacters().Count) && tm.Count==n && sorted && Game.Power(tm[0].id)==best,"auto party picks the strongest heroes ("+n+", top power "+best+")"); }
+// auto party: the strongest owned heroes, placed so front-line classes stand in front
+{ int n=Game.AutoTeam(); var tm=Game.Team(); var own=Game.OwnedCharacters(); own.Sort((x,y)=>Game.Power(y.id).CompareTo(Game.Power(x.id))); bool same=true; for(int i=0;i<n;i++) if(!tm.Exists(c=>c.id==own[i].id)) same=false; bool ordered=true; for(int i=1;i<tm.Count;i++) if(Game.RowPreference(tm[i-1].Class)>Game.RowPreference(tm[i].Class)) ordered=false; Check(n==Math.Min(5,own.Count) && tm.Count==n && same && ordered,"auto party picks the strongest heroes and puts front-line classes first ("+n+")"); }
 // locked heroes keep their slot when Auto fills the rest
 { var weak=Game.OwnedCharacters(); weak.Sort((a1,b1)=>Game.Power(a1.id).CompareTo(Game.Power(b1.id))); var w=weak[0]; Game.Save.team[2]=w.id; if(!HeroExtras.IsLocked(w.id)) HeroExtras.ToggleLock(w.id); Game.AutoTeam(); bool kept=Game.Save.team[2]==w.id; int dup=0; var seen=new HashSet<string>(); foreach(var t in Game.Save.team) if(t!="" && !seen.Add(t)) dup++; Check(kept && dup==0,"Auto keeps a locked hero in place ("+w.id+") with no duplicates"); HeroExtras.ToggleLock(w.id); HeroExtras.ToggleFavorite(w.id); Check(HeroExtras.IsFavorite(w.id),"favourite toggles on"); HeroExtras.ToggleFavorite(w.id); }
 // relic fit: a Guardian wants HP/DEF/damage reduction
@@ -201,4 +201,25 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(!d1 && d3 && !CompanionTips.RecapDue(),"the recap shows after "+CompanionTips.RecapAfterDays+" days away, once");
   var ns=CompanionTips.NextStage(); Check(CompanionTips.RecapText()==(ns!=null?"r"+Math.Min(ns.chapter,5):"r5"),"the recap is the one before the next stage's chapter");
   SetSave.Invoke(null,new object[]{keep}); }
+// battle rows: reach, enemy targeting, pierce, sweep, snipe and formation bonuses
+{ Func<string[],Formation,int,BattleEngine> Rows=(ids,fm,sd)=>{ var st=new StageData(); st.level=20; st.waves=new List<EnemyWave>(); var wv=new EnemyWave(); wv.enemies.Add(EN["thornboar"]); wv.enemies.Add(EN["sungolem"]); wv.enemies.Add(EN["cinderbat"]); st.waves.Add(wv);
+    var tm=new List<HeroEntry>(); for(int i=0;i<ids.Length;i++){ if(ids[i]=="") continue; tm.Add(new HeroEntry{character=CH[ids[i]],stats=Game.BaseStats(CH[ids[i]],cfg,30,0,0),slot=i}); } var eg=new BattleEngine(st,tm,cfg,sd,fm); eg.NextWave(); return eg; };
+  var rb=Rows(new[]{"kael","marrek","durgan","reyn","jasper"},Formation.ShieldWall,11);
+  BattleUnit kael=rb.heroes.Find(h=>h.hero.id=="kael"), reyn=rb.heroes.Find(h=>h.hero.id=="reyn"), marrek=rb.heroes.Find(h=>h.hero.id=="marrek"), durgan=rb.heroes.Find(h=>h.hero.id=="durgan"), jasper=rb.heroes.Find(h=>h.hero.id=="jasper");
+  var bat=rb.enemies.Find(e=>e.enemy.id=="cinderbat"); var boar=rb.enemies.Find(e=>e.enemy.id=="thornboar");
+  Check(bat.backRow && !boar.backRow,"bats stand in the enemy back row, boars in front");
+  Check(!kael.backRow && reyn.backRow,"Shield Wall: slots 1-3 front, 4-5 back");
+  Check(!rb.CanTarget(kael,ActionKind.Attack,bat) && rb.CanTarget(kael,ActionKind.Attack,boar) && rb.CanTarget(reyn,ActionKind.Attack,bat),"melee can't reach the back row while the front stands; ranged can");
+  Check(rb.DefaultTarget(jasper,ActionKind.Skill)==bat,"a snipe skill aims at the back row");
+  var ev=rb.HeroAct(marrek,ActionKind.Attack,boar); Check(ev.Exists(x=>x.type==BattleEventType.Damage&&x.target==boar) && ev.Exists(x=>x.type==BattleEventType.Damage&&x.target==bat),"pierce also hits the enemy behind");
+  durgan.cooldown=0; var ev2=rb.HeroAct(durgan,ActionKind.Skill,null); Check(ev2.Exists(x=>x.type==BattleEventType.Damage&&!x.target.backRow) && !ev2.Exists(x=>x.type==BattleEventType.Damage&&x.target==bat),"a sweep hits only the front row");
+  var ev3=rb.HeroAct(kael,ActionKind.Attack,bat); Check(!ev3.Exists(x=>x.type==BattleEventType.Damage&&x.target==bat),"a melee attack aimed at the back row hits the front instead");
+  foreach(var e in rb.enemies) if(!e.backRow){ e.hp=0; e.dead=true; }
+  Check(rb.CanTarget(kael,ActionKind.Attack,bat),"once the front row falls, the back row is in reach");
+  int nBack=0,nAll=0; for(int k=0;k<1500;k++){ var bb=Rows(new[]{"kael","finn","durgan","bram","pip"},Formation.ShieldWall,100+k); var en=bb.enemies.Find(e=>e.enemy.id=="thornboar"); foreach(var x in bb.EnemyAct(en)) if(x.type==BattleEventType.Damage&&x.target!=null&&x.target.isHero){ nAll++; if(x.target.backRow) nBack++; break; } }
+  Check(nAll>0 && Math.Abs(nBack*100/nAll-35)<=5,"enemies aim at the back row about 35% of the time ("+(nAll>0?nBack*100/nAll:0)+"%)");
+  var sw=Rows(new[]{"bartholomew","kael","finn","elden","rowan"},Formation.ShieldWall,11); var bart=sw.heroes.Find(h=>h.hero.id=="bartholomew");
+  Check(Math.Abs(bart.damageReduction-(cfg.guardianDamageTaken+cfg.shieldWallFrontReduction))<0.001f,"Shield Wall: the front row takes "+(int)(cfg.shieldWallFrontReduction*100)+"% less damage");
+  var al=Rows(new[]{"bartholomew","kael","finn","elden","rowan"},Formation.ArrowLine,11); var eld=al.heroes.Find(h=>h.hero.id=="elden"); var fin=al.heroes.Find(h=>h.hero.id=="finn");
+  Check(eld.backRow && fin.backRow && Math.Abs(eld.healing-(cfg.healerHealing+cfg.arrowLineBackHealing))<0.001f,"Arrow Line: slots 3-5 back, and the back row heals "+(int)(cfg.arrowLineBackHealing*100)+"% more"); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

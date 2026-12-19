@@ -21,6 +21,7 @@ namespace Aetherweave
             public float phase, bob, w, h;
             public bool ultWasReady;
             public Image turnArrow;
+            public Image reachShade;   // enemies the acting melee hero can't reach (behind a standing front row)
             public Vector2 knock;
             public bool skillWasReady = true, skillJustReady;
         }
@@ -89,8 +90,8 @@ namespace Aetherweave
             var team = new List<HeroEntry>();
             if (IsTrial) team = Trials.Entries(trial);
             else if (IsDungeon) team = DungeonSys.Entries();
-            else foreach (var c in Game.Team()) team.Add(Game.Entry(c));
-            eng = new BattleEngine(stage, team, Cfg, System.Environment.TickCount);
+            else team = Game.TeamEntries();
+            eng = new BattleEngine(stage, team, Cfg, System.Environment.TickCount, IsTrial ? Formation.ShieldWall : Game.Formation);
             Sprite bgSprite = stage.background != null ? stage.background : Game.DB.Background(stage.chapter == 0 ? "ruins" : "sky");
             UI.Cover(root, bgSprite, Color.white);
 
@@ -428,6 +429,13 @@ namespace Aetherweave
             UI.Place(v.frame.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(w, h));
             var box = Widgets.PortraitBox(v.frame.transform, u.Art, Color.white);
             UI.Fill(box.rectTransform, 4, 4, 4, 4);
+            if (!u.isHero)
+            {
+                v.reachShade = UI.Image(v.frame.transform, new Color(0.03f, 0.025f, 0.02f, 0.55f), UI.Rounded, "OutOfReach");
+                v.reachShade.raycastTarget = false;
+                UI.Fill(v.reachShade.rectTransform, 4, 4, 4, 4);
+                v.reachShade.gameObject.SetActive(false);
+            }
             v.art = box.transform.GetChild(0).GetComponent<Image>();
             v.art.color = u.Tint;
             BuildAura(v);
@@ -485,10 +493,36 @@ namespace Aetherweave
             Refresh(v);
         }
 
+        // battle rows: the front row stands nearer the middle, the back row nearer the edge
+        static readonly Vector2[][] HeroFront = { new[] { new Vector2(0.40f, 0.50f) }, new[] { new Vector2(0.42f, 0.72f), new Vector2(0.36f, 0.28f) }, new[] { new Vector2(0.43f, 0.76f), new Vector2(0.34f, 0.50f), new Vector2(0.43f, 0.24f) } };
+        static readonly Vector2[][] HeroBack = { new[] { new Vector2(0.18f, 0.50f) }, new[] { new Vector2(0.21f, 0.72f), new Vector2(0.15f, 0.28f) }, new[] { new Vector2(0.24f, 0.76f), new Vector2(0.15f, 0.50f), new Vector2(0.24f, 0.24f) } };
+        static readonly Vector2[][] EnemyFront = { new[] { new Vector2(0.62f, 0.50f) }, new[] { new Vector2(0.60f, 0.72f), new Vector2(0.66f, 0.28f) }, new[] { new Vector2(0.57f, 0.76f), new Vector2(0.67f, 0.50f), new Vector2(0.57f, 0.24f) } };
+        static readonly Vector2[][] EnemyBack = { new[] { new Vector2(0.84f, 0.50f) }, new[] { new Vector2(0.84f, 0.70f), new Vector2(0.80f, 0.30f) }, new[] { new Vector2(0.88f, 0.76f), new Vector2(0.80f, 0.50f), new Vector2(0.88f, 0.24f) } };
+
+        /// <summary>Where a unit stands: by its row and its place in that row (heroes by formation slot, enemies by wave order).</summary>
+        static Vector2 RowSpot(List<BattleUnit> side, BattleUnit u, Vector2[][] front, Vector2[][] back)
+        {
+            var row = side.FindAll(x => x.backRow == u.backRow);
+            var table = u.backRow ? back : front;
+            int n = Mathf.Clamp(row.Count, 1, table.Length);
+            int i = Mathf.Clamp(row.IndexOf(u), 0, n - 1);
+            return table[n - 1][i];
+        }
+
         Vector2 Slot(BattleUnit u)
         {
-            if (u.isHero) return HeroSlots[Mathf.Clamp(u.slot, 0, HeroSlots.Length - 1)];
+            if (u.isHero)
+            {
+                bool rows = eng.heroes.Exists(x => x.backRow) && eng.heroes.Exists(x => !x.backRow)
+                    && eng.heroes.FindAll(x => x.backRow).Count <= 3 && eng.heroes.FindAll(x => !x.backRow).Count <= 3;
+                if (rows) return RowSpot(eng.heroes, u, HeroFront, HeroBack);
+                return HeroSlots[Mathf.Clamp(eng.heroes.IndexOf(u), 0, HeroSlots.Length - 1)];
+            }
             int n = eng.enemies.Count;
+            // a wave with a back row stands in two rows (up to three in each)
+            bool hasBack = eng.enemies.Exists(x => x.backRow) && eng.enemies.Exists(x => !x.backRow);
+            if (hasBack && eng.enemies.FindAll(x => x.backRow).Count <= 3 && eng.enemies.FindAll(x => !x.backRow).Count <= 3)
+                return RowSpot(eng.enemies, u, EnemyFront, EnemyBack);
             bool bossWave = false;
             foreach (var e in eng.enemies) if (e.isBoss) bossWave = true;
             Vector2[] slots;
@@ -523,6 +557,12 @@ namespace Aetherweave
                 v.ultGlow.gameObject.SetActive(ready); v.ultRim.gameObject.SetActive(ready);
                 if (ready && !v.ultWasReady) { Popup(v, "Ultimate ready!", Cfg.ultimateReadyGlow, 24); AudioManager.I.Sfx("buff"); }
                 v.ultWasReady = ready;
+            }
+            if (v.reachShade != null)
+            {
+                // a melee hero can't reach the back row while the front row stands: those enemies dim on its turn
+                var actor = eng.current;
+                v.reachShade.gameObject.SetActive(!u.dead && !ended && !auto && actor != null && actor.isHero && !actor.dead && !eng.CanTarget(actor, ActionKind.Attack, u));
             }
             bool weak = !u.isHero && eng.current != null && eng.current.isHero && ElementInfo.Beats(eng.current.element, u.element);
             v.weak.gameObject.SetActive(weak && !u.dead);
@@ -616,6 +656,15 @@ namespace Aetherweave
         void Select(BattleUnit u)
         {
             if (u.dead) return;
+            var actor = eng.current;
+            if (actor != null && actor.isHero && !actor.dead && !ended
+                && !eng.CanTarget(actor, ActionKind.Attack, u) && !eng.CanTarget(actor, ActionKind.Skill, u) && !eng.CanTarget(actor, ActionKind.Ultimate, u))
+            {
+                // a melee hero can't reach the back row while the enemy front row stands
+                AudioManager.I.Sfx("debuff");
+                GameRoot.I.Toast(actor.hero.ShortName + " fights up close: clear the front row first");
+                return;
+            }
             selected = u;
             AudioManager.I.Sfx("click");
             RefreshAll();
@@ -628,6 +677,14 @@ namespace Aetherweave
             var k = (ActionKind)kind;
             if (required >= 0 && kind != required && Tutorial.Active) { AudioManager.I.Sfx("debuff"); return; } // the lesson asks for one move
             if (!eng.CanUse(u, k)) { AudioManager.I.Sfx("debuff"); return; }
+            if (BattleEngine.SingleTarget(u, k) && (selected == null || !eng.CanTarget(u, k, selected)))
+            {
+                // the move can't reach the chosen enemy: it goes for the nearest one it can reach instead
+                var to = eng.DefaultTarget(u, k);
+                if (to != null && selected != null && !selected.dead) GameRoot.I.Toast("Out of reach: aiming at " + to.name);
+                selected = to;
+                RefreshAll();
+            }
             chosen = kind;
         }
 

@@ -28,6 +28,14 @@ namespace Aetherweave
         [Header("Battle")]
         public SkillData skill = new SkillData();
         public UltimateData ultimate = new UltimateData();
+        [Tooltip("Basic attack (and single-target moves): Melee only reaches the enemy front row while it stands; Ranged reaches anyone.")]
+        public AttackReach attackReach = AttackReach.Melee;
+        [Tooltip("Row behaviour of the basic attack (Pierce also hits the enemy behind the target).")]
+        public RowAttack attackRow = RowAttack.None;
+        [Tooltip("Row behaviour of the skill: Sweep (front row only), Pierce (target and the one behind) or Snipe (may aim at the back row).")]
+        public RowAttack skillRow = RowAttack.None;
+        [Tooltip("Row behaviour of the ultimate. For a hero boss this shapes the boss special too.")]
+        public RowAttack ultRow = RowAttack.None;
         public StatModifiers statModifiers = new StatModifiers();
 
         [Header("Personality")]

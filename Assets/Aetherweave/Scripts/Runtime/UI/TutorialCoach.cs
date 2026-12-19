@@ -128,7 +128,7 @@ namespace Aetherweave
                     Scene("tut_banners"),
                     Tap("nav_Heroes", "Let's put your new hero in the team. Open Heroes."),
                     Tap("herotab_1", "Build Team is where you choose your five."),
-                    Tap("team_auto", "Auto puts your five strongest heroes in the team."),
+                    Tap("team_auto", "Auto puts your five strongest heroes in the team, tough ones in the front row. Enemies hit the front row most, so pick a formation that suits your team."),
                     Say("That's your team. Tap heroes to swap them by hand, and hold a hero to see his details."),
                 }
             });

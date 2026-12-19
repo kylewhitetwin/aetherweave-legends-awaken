@@ -51,6 +51,8 @@ namespace Aetherweave
     {
         public string name = "";
         public List<string> members = new List<string>();
+        /// <summary>The preset's formation (Formation as a number: 0 Shield Wall, 1 Arrow Line).</summary>
+        public int formation;
     }
 
     [Serializable]
@@ -93,6 +95,8 @@ namespace Aetherweave
         public int gems, gold;
         public List<HeroSave> heroes = new List<HeroSave>();
         public List<string> team = new List<string>();
+        /// <summary>The team's formation (Formation as a number: 0 Shield Wall 3 front + 2 back, 1 Arrow Line 2 front + 3 back).</summary>
+        public int formation;
         public List<PitySave> pity = new List<PitySave>();
         public List<string> cleared = new List<string>();
         public List<string> readStories = new List<string>();

@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")/../.."
 B=Tools/sim/build; mkdir -p $B
-mcs -nowarn:0649,0414,0169,0219 -target:library -out:$B/rt.dll Tools/stubs/UnityEngine.cs $(find Assets/Aetherweave/Scripts/Runtime -name '*.cs')
+mcs -nowarn:0649,0414,0169,0219 -target:library -out:$B/rt.dll Tools/stubs/UnityEngine.cs Tools/stubs/Unity3D.cs $(find Assets/Aetherweave/Scripts/Runtime -name '*.cs')
 python3 Tools/sim/gen_sim.py $B/T5.cs
 mcs -nowarn:0649,0414,0169,0219,0162 -out:$B/t5.exe -r:$B/rt.dll $B/T5.cs
 mono $B/t5.exe

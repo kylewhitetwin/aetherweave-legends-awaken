@@ -387,8 +387,7 @@ namespace Aetherweave
             stage = ProtoMaps.StageFor(map, boss);
             if (stage == null && Game.DB.stages.Count > 0) stage = Game.DB.stages[Mathf.Min(3, Game.DB.stages.Count - 1)];
             mapMusic = ProtoMaps.Music(boss ? map.bossMusic : map.music, stage);
-            var team = new List<HeroEntry>();
-            foreach (var c in Game.Team()) team.Add(Game.Entry(c));
+            var team = Game.TeamEntries();
             if (stage == null || team.Count == 0)
             {
                 var t = UI.Text(root, stage == null ? "No stages found." : "Put at least one hero in your team first (Heroes > Build Team).", 32, UI.Ink, TextAnchor.MiddleCenter);
@@ -396,7 +395,7 @@ namespace Aetherweave
                 BackButton();
                 return;
             }
-            eng = new BattleEngine(stage, team, Cfg, System.Environment.TickCount);
+            eng = new BattleEngine(stage, team, Cfg, System.Environment.TickCount, Game.Formation);
             GameRoot.I.SetBackdrop(false);   // the 3D world shows through
             BuildWorld();
             BuildHud();
@@ -500,10 +499,19 @@ namespace Aetherweave
         void AddUnit(BattleUnit u, int index, int count)
         {
             var v = new View { unit = u, bobSeed = Random.value * 6f };
+            // battle rows: when a side has both, the front row stands nearer the middle and the back row behind it
+            var side = u.isHero ? eng.heroes : eng.enemies;
+            float rowShift = 0f;
+            if (side.Exists(o => o.backRow) && side.Exists(o => !o.backRow))
+            {
+                var row = side.FindAll(o => o.backRow == u.backRow);
+                index = row.IndexOf(u); count = row.Count;
+                rowShift = u.backRow ? 1.3f : -1.1f;   // away from / toward the middle
+            }
             // heroes on an arc in front of the camera, enemies on the far arc
             float spread = Mathf.Min(2.6f, 11f / Mathf.Max(1, count));
-            float x = (index - (count - 1) * 0.5f) * spread;
-            float z = u.isHero ? -4.6f + Mathf.Abs(x) * 0.18f : 4.6f - Mathf.Abs(x) * 0.18f;
+            float x = (index - (count - 1) * 0.5f) * spread + (u.backRow && rowShift != 0f ? spread * 0.5f : 0f);   // the back row sits between the front's gaps
+            float z = u.isHero ? -4.6f - rowShift + Mathf.Abs(x) * 0.18f : 4.6f + rowShift - Mathf.Abs(x) * 0.18f;
             v.home = new Vector3(x, 0, z);
             var pivot = new GameObject(u.name);
             pivot.transform.SetParent(world.transform, false);

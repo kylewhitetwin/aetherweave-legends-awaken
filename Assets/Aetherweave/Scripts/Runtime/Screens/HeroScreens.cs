@@ -952,37 +952,73 @@ namespace Aetherweave
                 UI.Size(t, kv.Value >= 2 ? 170 : 50, 50);
             }
 
-            var slots = Widgets.Row(content, 290, 20);
-            for (int i = 0; i < 5; i++)
+            // formation: Shield Wall (3 front + 2 back) or Arrow Line (2 front + 3 back), each with its own row bonus
+            var bcfg = Game.DB.battle;
+            var form = Widgets.Row(content, 64, 12);
+            var fl = UI.Text(form, "Formation", 26, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(fl, 170, 60);
+            UI.IconChip(form, null, Color.white, "Shield Wall · 3 front, 2 back", Game.Formation == Formation.ShieldWall, () => { Game.Formation = Formation.ShieldWall; Rebuild(); }, 380);
+            UI.IconChip(form, null, Color.white, "Arrow Line · 2 front, 3 back", Game.Formation == Formation.ArrowLine, () => { Game.Formation = Formation.ArrowLine; Rebuild(); }, 380);
+            var fd = UI.Text(form, Game.Formation == Formation.ShieldWall
+                ? "Front row takes " + Mathf.RoundToInt(bcfg.shieldWallFrontReduction * 100) + "% less damage."
+                : "Back row heals " + Mathf.RoundToInt(bcfg.arrowLineBackHealing * 100) + "% more.", 22, UI.Mute, TextAnchor.MiddleLeft);
+            UI.Size(fd, 520, 60);
+
+            // the team in two rows: the back row on the left, the front row on the right (nearest the enemy, as in battle)
+            int frontN = BattleConfig.FrontCount(Game.Formation);
+            var rows = Widgets.Row(content, 380, 28);
+            var order = new List<int>();
+            for (int i = frontN; i < 5; i++) order.Add(i);
+            for (int i = 0; i < frontN; i++) order.Add(i);
+            RectTransform group = null;
+            foreach (int i in order)
             {
+                bool front = i < frontN;
+                if (group == null || (i == frontN && !front) || i == 0)
+                {
+                    group = UI.Node(front ? "FrontRow" : "BackRow", rows);
+                    int count = front ? frontN : 5 - frontN;
+                    UI.Size(group, count * 216 + (count - 1) * 16, 380);
+                    UI.VLayout(group, 6);
+                    var gl = UI.Text(group, front ? "<b>Front row</b>  <size=18><color=#cbb99e>hit more often · melee reach</color></size>" : "<b>Back row</b>  <size=18><color=#cbb99e>hit less often</color></size>", 24, front ? UI.Gold : UI.Parchment, TextAnchor.MiddleLeft);
+                    UI.Size(gl, -1, 34);
+                    var line = UI.Node("Slots", group);
+                    UI.Size(line, -1, 336);
+                    UI.HLayout(line, 16);
+                    group = line;
+                }
                 int idx = i;
                 var id = Game.Save.team[i];
                 var c = string.IsNullOrEmpty(id) ? null : Game.DB.Character(id);
-                var holder = UI.Node("Slot" + i, slots);
-                UI.Size(holder, 216, 290);
+                var holder = UI.Node("Slot" + i, group);
+                UI.Size(holder, 216, 336);
+                var area = UI.Node("Card", holder);
+                UI.Place(area, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(216, 290));
                 if (c == null)
                 {
-                    var e = UI.Panel(holder, new Color(0, 0, 0, 0.3f));
+                    var e = UI.Panel(area, new Color(0, 0, 0, 0.3f));
                     UI.Fill(e.rectTransform);
                     var t = UI.Text(e.transform, "Empty", 28, UI.Mute, TextAnchor.MiddleCenter, true); UI.Fill(t.rectTransform);
                 }
                 else
                 {
                     var ch = c;
-                    var card = Widgets.HeroCard(holder, c, () => { Game.Save.team[idx] = ""; Game.Commit(); Rebuild(); });
-                    UI.Fill(holder.GetChild(0).GetComponent<RectTransform>());
+                    var card = Widgets.HeroCard(area, c, () => { Game.Save.team[idx] = ""; Game.Commit(); Rebuild(); });
+                    UI.Fill(area.GetChild(0).GetComponent<RectTransform>());
                     if (HeroExtras.IsLocked(c.id))
                     {
-                        var lt = UI.Tag(holder, "LOCKED", UI.Gold);
+                        var lt = UI.Tag(area, "LOCKED", UI.Gold);
                         var ltp = lt.transform.parent.GetComponent<RectTransform>();
                         ltp.GetComponent<LayoutElement>().ignoreLayout = true;
                         UI.Place(ltp, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, 0), new Vector2(110, 30));
                         ltp.GetComponent<Image>().color = new Color(0.091f, 0.076f, 0.064f, 0.9f);
                     }
                     LongPress.Add(card, () => OpenDetail(ch));
+                    // move to the other row (into its first empty slot, else swapping with its last hero)
+                    var mv = UI.Button(holder, front ? "Move to back" : "Move to front", () => { Game.MoveRow(idx); AudioManager.I.Sfx("click"); Rebuild(); }, BtnStyle.Dark, 18);
+                    UI.Place(mv.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(200, 40));
                 }
             }
-            var note = UI.Text(content, "Pick up to five heroes. Tap to add or remove; <b>hold</b> a hero to open their details. Two of one element gives those heroes +" + Mathf.RoundToInt(Game.DB.battle.resonance2 * 100) + "% ATK; three or more gives +" + Mathf.RoundToInt(Game.DB.battle.resonance3 * 100) + "%.", 22, UI.Mute);
+            var note = UI.Text(content, "Pick up to five heroes. Tap to add or remove; <b>hold</b> a hero to open their details. Enemies aim at the front row about " + Mathf.RoundToInt(bcfg.frontRowTargetChance * 100) + "% of the time, and melee attacks can only reach the enemy front row until it falls. Two of one element gives those heroes +" + Mathf.RoundToInt(Game.DB.battle.resonance2 * 100) + "% ATK; three or more gives +" + Mathf.RoundToInt(Game.DB.battle.resonance3 * 100) + "%.", 22, UI.Mute);
             UI.Size(note, -1, 60);
 
             // the search bar separates the team from the roster
