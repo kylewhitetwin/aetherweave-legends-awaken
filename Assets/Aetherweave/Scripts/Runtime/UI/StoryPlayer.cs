@@ -6,14 +6,25 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    /// <summary>Visual novel player for hero episodes and stage cutscenes.</summary>
+    /// <summary>Visual novel player for hero episodes and stage cutscenes.
+    /// The cast stands on a stage above the Sun Temple text box (Resources/UI/VN): they walk, run or leap in when they
+    /// first speak, show their feelings, and leave when they are done or the scene ends. Lines can direct this by hand
+    /// (StoryLine enter, exit, side, at, react; Stage lines move people without a line).</summary>
     public class StoryPlayer
     {
-        RectTransform root, box, choiceBox, top;
-        Image bg, plate, plateGlyph;
-        RectTransform sideRow;
-        RawImage art;
-        Text nameText, bodyText, indicator;
+        // the text box art is laid out from the approved 1600-wide mockup; K scales it to the 1920 canvas
+        const float K = 1.2f;
+        const float BoxH = 302f * K;
+        // the top of the box's gold fret band: the stage stands on it
+        const float BandTop = (302f - 42f) * K;
+        const float BustH = 640f, FullH = 700f, CardH = 720f;
+        static readonly Color Bone = new Color32(242, 230, 216, 255);
+        static readonly Color NarrationInk = new Color32(224, 212, 238, 255);
+
+        RectTransform root, box, choiceBox, top, stage, portraitHolder, sideRow, indicator, plate;
+        Image bg, curtain, emblemL, emblemR;
+        RawImage portrait;
+        Text nameText, bodyText;
         StoryScene scene;
         Action onFinish;
         CharacterData owner;
@@ -22,15 +33,16 @@ namespace Aetherweave
         bool advance, skipping, finished;
         Button skipBtn;
         int choice = -1;
-        Sprite currentArt;
         MusicTrack previous;
         AudioClip previousClip;
-        float talkBounce;
+        float quake;
         // the log of lines shown so far, and whether the text box is hidden (tap the screen to bring it back)
         readonly List<string> log = new List<string>();
         bool hidden;
 
         public bool IsOpen { get { return root != null; } }
+
+        static Sprite Vn(string name) { return Resources.Load<Sprite>("UI/VN/" + name); }
 
         public void Play(StoryScene s, Action onDone, int episodeIndex, CharacterData episodeOwner, string label = null)
         {
@@ -51,61 +63,17 @@ namespace Aetherweave
             bg = UI.Cover(root, scene.background != null ? scene.background : Game.DB.Background("ruins"), Color.white);
             var shade = UI.Image(root, Color.white, UI.White, "Shade");
             UI.Fill(shade.rectTransform);
-            var sg = shade.gameObject.AddComponent<UIGradient>(); sg.top = new Color(0, 0, 0, 0); sg.bottom = new Color(0.026f, 0.022f, 0.018f, 0.7f);
-            art = UI.FadedArt(root, null, Color.white);
-            UI.Place(art.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(980, 980));
-            art.color = new Color(1, 1, 1, 0);
+            var sg = shade.gameObject.AddComponent<UIGradient>(); sg.top = new Color(0, 0, 0, 0); sg.bottom = new Color(0.026f, 0.022f, 0.018f, 0.55f);
             UI.Hit(root, Advance);
-
-            // the obsidian dialogue tablet (system text), with a second carved band inside the gold trim
-            box = UI.Panel(root, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.96f)).rectTransform;
-            UI.Place(box, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(1500, 230));
-            UI.Outline(box.GetComponent<Image>(), UI.Gold, 2);
-            var band = UI.Image(box, new Color(UI.SandstoneDark.r, UI.SandstoneDark.g, UI.SandstoneDark.b, 0.7f), UI.TrimRounded, "Band");
-            UI.Fill(band.rectTransform, 8, 8, 8, 8);
-            band.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            UI.Click(box.GetComponent<Image>(), Advance, false);
-            // the speaker's red banner nameplate, with their element glyph on a medallion
-            plate = UI.Image(box, Color.white, UI.RoundedSmall, "Name");
-            var pg = plate.gameObject.AddComponent<UIGradient>(); pg.top = UI.BannerRed; pg.bottom = UI.BannerRedDeep;
-            UI.Trim(plate, UI.GoldBright);
-            UI.Place(plate.rectTransform, new Vector2(0, 1), new Vector2(0, 0.5f), new Vector2(60, 4), new Vector2(330, 58));
-            var medal = UI.Image(plate.transform, UI.Obsidian, UI.Circle, "Medallion");
-            UI.Place(medal.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 0), new Vector2(70, 70));
-            var medalRing = UI.Image(medal.transform, UI.Gold, UI.Ring, "Ring");
-            UI.Fill(medalRing.rectTransform);
-            plateGlyph = UI.Image(medal.transform, Color.white, UI.Circle, "Glyph");
-            plateGlyph.preserveAspect = true;
-            UI.Fill(plateGlyph.rectTransform, 12, 12, 12, 12);
-            nameText = UI.Text(plate.transform, "", 30, UI.Parchment, TextAnchor.MiddleCenter, true, FontStyle.Bold);
-            UI.Fill(nameText.rectTransform, 44, 0, 12, 0);
-            nameText.resizeTextForBestFit = true; nameText.resizeTextMinSize = 18; nameText.resizeTextMaxSize = UI.PhoneSize(30);
-            bodyText = UI.Text(box, "", 32, UI.Ink, TextAnchor.UpperLeft);
-            UI.Fill(bodyText.rectTransform, 44, 50, 44, 30);
-            // gold advance chevron (a drawn arrow, so it never depends on a font glyph)
-            indicator = UI.Text(box, "", 26, UI.Gold, TextAnchor.LowerRight);
-            UI.Place(indicator.rectTransform, new Vector2(1, 0), new Vector2(0.5f, 0.5f), new Vector2(-48, 34), new Vector2(40, 40));
-            if (UI.CtlAdvance != null)
-            {
-                var chev = UI.Image(indicator.transform, Color.white, UI.CtlAdvance, "Chevron"); chev.preserveAspect = true;
-                UI.Place(chev.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(40, 40));
-            }
-            else
-            {
-                var chev = UI.Image(indicator.transform, UI.GoldBright, UI.Triangle, "Chevron");
-                UI.Place(chev.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(24, 34));
-                chev.rectTransform.localEulerAngles = new Vector3(0, 0, -90);
-            }
-
-            // Log and Hide sit on the dialogue tablet's top edge, as stone tabs
-            sideRow = UI.Node("SideRow", box);
-            UI.Place(sideRow, new Vector2(1, 1), new Vector2(1, 0), new Vector2(-40, 6), new Vector2(330, 50));
-            UI.HLayout(sideRow, 10, 0, TextAnchor.LowerRight);
-            UI.Size(UI.Button(sideRow, "Log", ShowLog, BtnStyle.Dark, 20), 120, 46);
-            UI.Size(UI.Button(sideRow, "Hide text", () => SetHidden(true), BtnStyle.Dark, 20), 170, 46);
+            // the cast stands here, between the scene and the text box
+            stage = UI.Fill(UI.Node("Stage", root));
+            // a black curtain for scene cuts
+            curtain = UI.Image(root, new Color(0, 0, 0, 0), UI.White, "Curtain");
+            UI.Fill(curtain.rectTransform);
+            BuildBox();
 
             choiceBox = UI.Node("Choices", root);
-            UI.Place(choiceBox, new Vector2(0.5f, 0.58f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(900, 300));
+            UI.Place(choiceBox, new Vector2(0.5f, 0.6f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(900, 300));
             UI.VLayout(choiceBox, 16, 0, TextAnchor.MiddleCenter);
 
             top = UI.Node("Top", root);
@@ -125,6 +93,77 @@ namespace Aetherweave
             skipBtn = UI.Button(top, "Skip", () => SetSkip(!skipping), BtnStyle.Dark, 22);
             UI.Size(skipBtn, 140, 54);
             UI.Size(UI.Button(top, "Close", () => Close(true), BtnStyle.Dark, 22), 140, 54);
+        }
+
+        /// <summary>The Sun Temple text box (mockup V7): full width, the speaker's face in the gold frame on the left,
+        /// a red nameplate with their element at both ends, bone text, and Log / Hide text chips above the top edge.</summary>
+        void BuildBox()
+        {
+            var boxArt = Vn("vn_dialogue_box");
+            var boxImg = UI.Image(root, boxArt != null ? Color.white : new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.96f), boxArt, "Dialogue");
+            if (boxArt != null) { boxImg.type = Image.Type.Sliced; boxImg.pixelsPerUnitMultiplier = 1f / K; }
+            box = boxImg.rectTransform;
+            box.anchorMin = new Vector2(0, 0); box.anchorMax = new Vector2(1, 0); box.pivot = new Vector2(0.5f, 0);
+            box.sizeDelta = new Vector2(0, BoxH); box.anchoredPosition = Vector2.zero;
+            UI.Click(boxImg, Advance, false);
+
+            // the speaker's face, under the stepped gold frame
+            portraitHolder = UI.Node("Portrait", box);
+            UI.Place(portraitHolder, new Vector2(0, 1), new Vector2(0, 1), new Vector2(184 * K, -86 * K), new Vector2(200 * K, 194 * K));
+            var well = UI.Fill(UI.Node("Well", portraitHolder), 19 * K, 19 * K, 20 * K, 18 * K);
+            well.gameObject.AddComponent<RectMask2D>();
+            portrait = UI.Fill(UI.Node("Face", well)).gameObject.AddComponent<RawImage>();
+            portrait.raycastTarget = false;
+            var frameArt = Vn("vn_portrait_frame");
+            if (frameArt != null) UI.Fill(UI.Image(portraitHolder, Color.white, frameArt, "Frame").rectTransform);
+            else UI.Outline(UI.Image(portraitHolder, new Color(0, 0, 0, 0), UI.White, "Frame"), UI.Gold, 3);
+
+            // the red nameplate, an element emblem at each end (the right one mirrored)
+            var plateArt = Vn("vn_nameplate");
+            var plateImg = UI.Image(box, plateArt != null ? Color.white : UI.BannerRed, plateArt, "Nameplate");
+            plate = plateImg.rectTransform;
+            UI.Place(plate, new Vector2(0, 1), new Vector2(0, 1), new Vector2(98 * K, 2 * K), new Vector2(376 * K, 86 * K));
+            emblemL = UI.Image(plate, Color.white, null, "EmblemL"); emblemL.preserveAspect = true;
+            UI.Place(emblemL.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(50 * K, -45 * K), new Vector2(80 * K, 80 * K));
+            emblemR = UI.Image(plate, Color.white, null, "EmblemR"); emblemR.preserveAspect = true;
+            UI.Place(emblemR.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(324 * K, -45 * K), new Vector2(80 * K, 80 * K));
+            emblemR.rectTransform.localScale = new Vector3(-1, 1, 1);
+            nameText = UI.Text(plate, "", 40, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Place(nameText.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(188 * K, -45 * K), new Vector2(186 * K, 56 * K));
+            nameText.resizeTextForBestFit = true; nameText.resizeTextMinSize = 18; nameText.resizeTextMaxSize = 40;
+            var ns = nameText.gameObject.AddComponent<Shadow>(); ns.effectColor = new Color(0.1f, 0.02f, 0.01f, 0.8f); ns.effectDistance = new Vector2(2, -2);
+
+            // the spoken text, on the obsidian relief
+            bodyText = UI.Text(box, "", 32, Bone, TextAnchor.UpperLeft);
+            UI.Fill(bodyText.rectTransform, 408 * K, 126 * K, 210 * K, 22 * K);
+
+            // the gold double chevron: the line is done, tap for the next
+            indicator = UI.Node("Advance", box);
+            UI.Place(indicator, new Vector2(1, 0), new Vector2(0.5f, 0.5f), new Vector2(-417 * K, 50 * K), new Vector2(70, 70));
+            var chevArt = Vn("vn_advance_chevron") ?? UI.CtlAdvance;
+            var chev = UI.Image(indicator, chevArt != null ? Color.white : UI.GoldBright, chevArt ?? UI.Triangle, "Chevron");
+            chev.preserveAspect = true;
+            UI.Fill(chev.rectTransform);
+            if (chevArt == null) chev.rectTransform.localEulerAngles = new Vector3(0, 0, -90);
+
+            // Log and Hide text sit just above the box's top edge, as stone chips
+            sideRow = UI.Node("SideRow", box);
+            UI.Place(sideRow, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-207 * K, 15 * K), new Vector2(330, 56 * K));
+            UI.HLayout(sideRow, 18 * K, 0, TextAnchor.MiddleRight);
+            Chip("Log", 94 * K, ShowLog);
+            Chip("Hide text", 140 * K, () => SetHidden(true));
+        }
+
+        void Chip(string label, float width, Action onClick)
+        {
+            var art = Vn("vn_chip");
+            var img = UI.Image(sideRow, art != null ? Color.white : UI.Obsidian, art, label);
+            if (art != null) { img.type = Image.Type.Sliced; img.pixelsPerUnitMultiplier = 1f / K; }
+            UI.Size(img, width, 56 * K);
+            var t = UI.Text(img.transform, label.ToUpperInvariant(), 21, Bone, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Fill(t.rectTransform, 10, 4, 10, 4);
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 14; t.resizeTextMaxSize = 22;
+            UI.Click(img, onClick);
         }
 
         IEnumerator Run(string label)
@@ -147,8 +186,18 @@ namespace Aetherweave
             box.gameObject.SetActive(!hidden);
 
             var labels = new Dictionary<string, int>();
+            lastLine.Clear();
             for (int i = 0; i < scene.lines.Count; i++)
-                if (scene.lines[i].kind == StoryLineKind.Label && !string.IsNullOrEmpty(scene.lines[i].label)) labels[scene.lines[i].label] = i;
+            {
+                var l = scene.lines[i];
+                if (l.kind == StoryLineKind.Label && !string.IsNullOrEmpty(l.label)) labels[l.label] = i;
+                // the last line each character speaks: after it they are done, and walk off
+                if (l.kind == StoryLineKind.Say || l.kind == StoryLineKind.Choice || l.kind == StoryLineKind.Name)
+                {
+                    string key = CastKey(l);
+                    if (key != null) lastLine[key] = i;
+                }
+            }
 
             int guard = 0;
             for (int i = 0; i < scene.lines.Count && guard < 2000; i++, guard++)
@@ -158,13 +207,18 @@ namespace Aetherweave
                 {
                     case StoryLineKind.Say:
                     case StoryLineKind.Narrate:
+                        Dismiss(i);
                         yield return Show(line, line.text, line.kind == StoryLineKind.Narrate);
+                        AfterLine(line);
                         break;
                     case StoryLineKind.Background:
-                        if (line.background != null) SetBackground(line.background);
+                        if (line.background != null) yield return Cut(line.background, i == 0);
                         break;
                     case StoryLineKind.Sfx:
                         if (line.sfx != null) AudioManager.I.PlayClip(line.sfx);
+                        break;
+                    case StoryLineKind.Stage:
+                        yield return Direct(line);
                         break;
                     case StoryLineKind.Jump:
                         int target;
@@ -175,10 +229,12 @@ namespace Aetherweave
                         break;
                     case StoryLineKind.Name:
                         // the player names themselves: the name becomes the account name ({name} in later lines)
+                        Dismiss(i);
                         if (!string.IsNullOrEmpty(line.text)) yield return Show(line, line.text, false);
                         yield return AskName();
                         break;
                     case StoryLineKind.Choice:
+                        Dismiss(i);
                         if (!string.IsNullOrEmpty(line.text)) yield return Show(line, line.text, false);
                         yield return Choose(line);
                         if (choice >= 0 && choice < line.choices.Count)
@@ -202,6 +258,26 @@ namespace Aetherweave
             if (f != null) f.aspectRatio = s.rect.width / s.rect.height;
         }
 
+        /// <summary>A scene cut: fade to black, clear the stage, new place, fade back in.</summary>
+        IEnumerator Cut(Sprite s, bool first)
+        {
+            if (first || skipping || (cast.Count == 0 && bg.sprite == s)) { ClearStage(); SetBackground(s); yield break; }
+            yield return Curtain(0f, 1f, 0.28f);
+            ClearStage();
+            SetBackground(s);
+            yield return Curtain(1f, 0f, 0.34f);
+        }
+
+        IEnumerator Curtain(float from, float to, float seconds)
+        {
+            for (float t = 0; t < seconds && IsOpen; t += Time.unscaledDeltaTime)
+            {
+                curtain.color = new Color(0, 0, 0, Mathf.Lerp(from, to, t / seconds));
+                yield return null;
+            }
+            if (IsOpen) curtain.color = new Color(0, 0, 0, to);
+        }
+
         /// <summary>Puts the player's name into a line written with {name}.</summary>
         static string Personal(string text)
         {
@@ -214,9 +290,10 @@ namespace Aetherweave
         {
             text = Personal(text);
             string speaker = "";
-            Sprite portrait = currentArt;
-            Color tint = Color.white;
+            Sprite face = null;
+            bool faceCutout = false;
             float pitch = 1f;
+            Actor actor = null;
             if (!narration)
             {
                 if (line.speaker != null)
@@ -225,50 +302,42 @@ namespace Aetherweave
                     int cos = line.costume >= 0 ? line.costume : h != null ? h.costume : 0;
                     speaker = line.speaker.ShortName;
                     // the base outfit uses the expression busts; a costume keeps its own portrait
-                    var face = cos <= 0 ? line.speaker.Expression(line.emotion) : null;
-                    portrait = face != null ? face : line.speaker.GetPortrait(cos);
-                    tint = line.speaker.GetTint(cos);
+                    face = cos <= 0 ? line.speaker.Expression(line.emotion) : null;
+                    faceCutout = face != null;
+                    if (face == null) face = line.speaker.GetPortrait(cos);
                     pitch = line.speaker.voicePitch;
                 }
                 else if (line.enemySpeaker != null)
                 {
                     var en = line.enemySpeaker;
-                    speaker = en.displayName; portrait = en.portrait; tint = en.tint;
+                    speaker = en.displayName; face = en.portrait;
                     pitch = en.bossHero != null ? en.bossHero.voicePitch * 0.85f : 0.7f;
                 }
                 if (!string.IsNullOrEmpty(line.speakerNameOverride)) speaker = line.speakerNameOverride;
-            }
-            if (portrait != currentArt && portrait != null)
-            {
-                currentArt = portrait;
-                // keep the picture's own shape: square portraits stay square, upright busts stay upright
-                float aspect = portrait.rect.height > 0 ? portrait.rect.width / portrait.rect.height : 1f;
-                art.rectTransform.sizeDelta = new Vector2(980f * Mathf.Clamp(aspect, 0.5f, 1.5f), 980f);
-                art.texture = UI.Faded(portrait);
-                art.uvRect = new Rect(0, 0, 1, 1);
-                if (art.texture == portrait.texture)
+                // a named speaker who is not a hero or monster (Itzel, Balam...) shows only if their art is in Resources/Story/Cast
+                if (line.speaker == null && line.enemySpeaker == null && !string.IsNullOrEmpty(speaker))
                 {
-                    var tr = portrait.textureRect;
-                    art.uvRect = new Rect(tr.x / portrait.texture.width, tr.y / portrait.texture.height, tr.width / portrait.texture.width, tr.height / portrait.texture.height);
+                    face = NpcArt(NpcKey(speaker), line.emotion, false);
+                    faceCutout = face != null;
                 }
+                actor = Bring(line, speaker);
             }
-            // a named speaker who is not a hero or monster (Itzel, Balam...) has no portrait yet: show no one
-            bool unseen = !narration && line.speaker == null && line.enemySpeaker == null;
-            float a = currentArt != null && !unseen ? 1 : 0;
-            art.color = narration ? new Color(0.5f * tint.r, 0.5f * tint.g, 0.55f * tint.b, a) : new Color(tint.r, tint.g, tint.b, a);
-            if (!narration) talkBounce = 1f;
+            Spotlight(actor, narration);
+            SetPortrait(face, faceCutout);
             plate.gameObject.SetActive(!string.IsNullOrEmpty(speaker));
-            nameText.text = speaker;
-            // element glyph on the nameplate medallion
+            nameText.text = speaker.ToUpperInvariant();
+            // the speaker's element on both ends of the nameplate (named people without one keep the bare obsidian mounts)
             bool hasEl = !narration && (line.speaker != null || line.enemySpeaker != null);
             var el = line.speaker != null ? line.speaker.element : line.enemySpeaker != null ? line.enemySpeaker.element : Element.Ember;
-            var es = hasEl && Game.DB != null ? Game.DB.ElementIcon(el) : null;
-            plateGlyph.sprite = es != null ? es : UI.Circle;
-            plateGlyph.color = !hasEl ? new Color(0, 0, 0, 0) : es != null ? Color.white : ElementInfo.Color(el);
+            var es = hasEl ? Vn("vn_emblem_" + el.ToString().ToLowerInvariant()) : null;
+            if (es == null && hasEl && Game.DB != null) es = Game.DB.ElementIcon(el);
+            emblemL.sprite = es; emblemR.sprite = es;
+            emblemL.enabled = emblemR.enabled = es != null;
             UI.SetFontStyle(bodyText, false, narration ? FontStyle.Italic : FontStyle.Normal);
-            bodyText.color = narration ? (Color)new Color32(224, 212, 238, 255) : UI.Ink;
+            bodyText.color = narration ? NarrationInk : Bone;
             indicator.gameObject.SetActive(false);
             advance = false;
+            if (skipping) SnapStage();
             // heroes (and bosses based on them) babble in their own voice; monsters keep the text blip
             CharacterData voiced = null; float voiceMul = 1f;
             if (!narration && line.speaker != null) voiced = line.speaker;
@@ -293,6 +362,22 @@ namespace Aetherweave
             if (skipping) { yield return new WaitForSecondsRealtime(0.06f); yield break; }
             while (!advance && IsOpen) yield return null;
             advance = false;
+        }
+
+        /// <summary>The face in the text box: busts show head and shoulders (the top of the picture), square art whole.</summary>
+        void SetPortrait(Sprite s, bool cutout)
+        {
+            portrait.enabled = s != null;
+            if (s == null) return;
+            portrait.texture = s.texture;
+            var tr = s.textureRect;
+            float tw = s.texture.width, th = s.texture.height;
+            if (cutout && tr.height > tr.width)
+            {
+                float side = tr.width;
+                portrait.uvRect = new Rect(tr.x / tw, (tr.y + tr.height - side) / th, side / tw, side / th);
+            }
+            else portrait.uvRect = new Rect(tr.x / tw, tr.y / th, tr.width / tw, tr.height / th);
         }
 
         IEnumerator Choose(StoryLine line)
@@ -340,6 +425,13 @@ namespace Aetherweave
         IEnumerator Finish()
         {
             finished = true;
+            // the scene is over: everyone still on stage walks off
+            if (CountOnStage() > 0 && !skipping)
+            {
+                indicator.gameObject.SetActive(false);
+                foreach (var a in cast.ToArray()) if (!a.leaving) Exit(a, "walk", null);
+                for (float t = 0; t < 0.8f && IsOpen && cast.Count > 0; t += Time.unscaledDeltaTime) yield return null;
+            }
             bool rewarded = false;
             if (owner != null && episode >= 0)
             {
@@ -373,7 +465,7 @@ namespace Aetherweave
         void SetSkip(bool on)
         {
             skipping = on;
-            if (on) advance = true;
+            if (on) { advance = true; SnapStage(); }
             UI.SetStyle(skipBtn, on ? BtnStyle.Gold : BtnStyle.Dark);
         }
 
@@ -390,7 +482,7 @@ namespace Aetherweave
             return "<b><color=#ffc54a>" + speaker + "</color></b>\n" + text;
         }
 
-        /// <summary>Hides the text box, the top buttons and choices so the art can be seen; any tap brings them back.</summary>
+        /// <summary>Hides the text box, the top buttons and choices so the scene can be seen; any tap brings them back.</summary>
         void SetHidden(bool h)
         {
             if (root == null) return;
@@ -443,9 +535,20 @@ namespace Aetherweave
 
         public void Tick()
         {
-            if (art == null) return;
-            talkBounce = Mathf.MoveTowards(talkBounce, 0, Time.unscaledDeltaTime * 4f);
-            art.rectTransform.anchoredPosition = new Vector2(0, Mathf.Sin(talkBounce * Mathf.PI) * 10f + Mathf.Sin(Time.unscaledTime * 1.2f) * 4f);
+            if (root == null) return;
+            float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+            TickStage(dt);
+            if (indicator != null && indicator.gameObject.activeSelf)
+                indicator.anchoredPosition = new Vector2(-417 * K, 50 * K + Mathf.Abs(Mathf.Sin(Time.unscaledTime * 3.2f)) * 6f);
+            // a quake shakes the scene and the stage, not the text box
+            if (quake > 0)
+            {
+                quake = Mathf.Max(0, quake - dt);
+                float m = quake * 30f;
+                var off = new Vector2(Mathf.Sin(Time.unscaledTime * 61f) * m, Mathf.Cos(Time.unscaledTime * 53f) * m * 0.6f);
+                stage.anchoredPosition = off;
+                bg.rectTransform.anchoredPosition = off * 0.6f;
+            }
         }
 
         /// <summary>Closes the player. With callback true, runs the finish callback (stage intros then start the battle).</summary>
@@ -456,14 +559,566 @@ namespace Aetherweave
             if (routine != null && GameRoot.I != null) GameRoot.I.StopCoroutine(routine);
             routine = null;
             UnityEngine.Object.Destroy(root.gameObject);
-            root = null; art = null;
-            currentArt = null;
+            root = null;
+            cast.Clear();
             skipping = false;
+            quake = 0;
             var cb = onFinish;
             onFinish = null;
             if (previous != MusicTrack.None && GameRoot.I.CurrentId != ScreenId.Battle) AudioManager.I.Resume(previous, previousClip);
             finished = false;
             if (callback && cb != null) cb();
+        }
+
+        // =====================================================================================================
+        // The stage: who stands above the text box, how they come and go, and how they move while they talk.
+        // =====================================================================================================
+
+        enum Move { None, Walk, Run, Leap, Stride, Fade, Drop, Rise, Sink, Shift }
+
+        class Actor
+        {
+            public string key, npcName;
+            public CharacterData hero;
+            public EnemyData enemy;
+            public RectTransform rt;
+            public RawImage img;
+            public Sprite shown;
+            public Emotion emotion;
+            public bool cutout;           // a cut-out (bust or full body); otherwise card art with faded edges
+            public float h, baseY;        // art height on the canvas, and how high its bottom sits
+            public float order;           // left-to-right place among the cast
+            public bool pinned;           // stays until told to leave or the scene ends
+            public int spoke;             // when they last spoke (the oldest leaves when the stage is full)
+            // the current move
+            public Move move = Move.None;
+            public bool leaving;
+            public float t, dur, fromX, toX, x = 0.5f, dir;
+            // brightness (speaker bright, listeners dimmed) and the speaker's lift
+            public float bright = 1, brightTo = 1, focus, focusTo;
+            public float alpha = 1;
+            public float facing = 1;
+            // a movement on a line (hop, shake...)
+            public string react;
+            public float reactT = 1, reactDur = 1;
+            public float talk;
+            public float phase;
+        }
+
+        readonly List<Actor> cast = new List<Actor>();
+        readonly Dictionary<string, int> lastLine = new Dictionary<string, int>();
+        int clock;
+        const int MaxCast = 6;
+
+        static string NpcKey(string name) { return string.IsNullOrEmpty(name) ? null : name.Trim().ToLowerInvariant().Replace(' ', '_'); }
+
+        /// <summary>The stage key of a line's character: hero id, "enemy:" id, or "npc:" name (named people with art in Resources/Story/Cast).</summary>
+        static string CastKey(StoryLine l)
+        {
+            if (l.speaker != null) return l.speaker.id;
+            if (l.enemySpeaker != null) return "enemy:" + l.enemySpeaker.id;
+            if (!string.IsNullOrEmpty(l.speakerNameOverride)) return "npc:" + NpcKey(l.speakerNameOverride);
+            return null;
+        }
+
+        /// <summary>Art for a named person who is not a hero (Itzel, Balam...): Resources/Story/Cast/&lt;name&gt;_full.png stands on
+        /// stage; &lt;name&gt;_&lt;emotion&gt;.png (or &lt;name&gt;_neutral.png) is their bust. Null when there is none yet.</summary>
+        static Sprite NpcArt(string key, Emotion e, bool stageArt)
+        {
+            if (key == null) return null;
+            Sprite s = null;
+            if (stageArt) s = Resources.Load<Sprite>("Story/Cast/" + key + "_full");
+            if (s == null) s = Resources.Load<Sprite>("Story/Cast/" + key + "_" + e.ToString().ToLowerInvariant());
+            if (s == null && e != Emotion.Neutral) s = Resources.Load<Sprite>("Story/Cast/" + key + "_neutral");
+            return s;
+        }
+
+        int CountOnStage()
+        {
+            int n = 0;
+            foreach (var a in cast) if (!a.leaving) n++;
+            return n;
+        }
+
+        Actor Find(string key)
+        {
+            foreach (var a in cast) if (!a.leaving && a.key == key) return a;
+            return null;
+        }
+
+        float StageWidth { get { float w = stage != null ? stage.rect.width : 0; return w > 10 ? w : 1920f; } }
+        float StageHeight { get { float h = stage != null ? stage.rect.height : 0; return h > 10 ? h : 1080f; } }
+
+        /// <summary>The art a character stands on stage in: full body if there is one, else the emotion bust, else the card art.</summary>
+        bool StageArt(Actor a, Emotion e, int costume, out Sprite art, out bool full)
+        {
+            full = false; art = null;
+            if (a.hero != null)
+            {
+                if (costume <= 0)
+                {
+                    art = a.hero.FullBody(e);
+                    full = art != null;
+                    if (art == null) art = a.hero.Expression(e);
+                    if (art != null) return true;
+                }
+                art = a.hero.GetPortrait(costume);
+                return false;
+            }
+            if (a.enemy != null) { art = a.enemy.portrait; return false; }
+            if (a.npcName != null)
+            {
+                art = Resources.Load<Sprite>("Story/Cast/" + a.npcName + "_full");
+                full = art != null;
+                if (art == null) art = NpcArt(a.npcName, e, false);
+                return art != null;
+            }
+            return false;
+        }
+
+        void SetArt(Actor a, Emotion e, int costume)
+        {
+            Sprite art; bool full;
+            bool cut = StageArt(a, e, costume, out art, out full);
+            a.emotion = e;
+            if (art == null || art == a.shown) return;
+            a.shown = art; a.cutout = cut;
+            var tr = art.textureRect;
+            if (cut)
+            {
+                a.img.texture = art.texture;
+                a.img.uvRect = new Rect(tr.x / art.texture.width, tr.y / art.texture.height, tr.width / art.texture.width, tr.height / art.texture.height);
+            }
+            else
+            {
+                // card art fades at its edges (faded copies are their own texture)
+                a.img.texture = UI.Faded(art);
+                a.img.uvRect = a.img.texture == art.texture
+                    ? new Rect(tr.x / art.texture.width, tr.y / art.texture.height, tr.width / art.texture.width, tr.height / art.texture.height)
+                    : new Rect(0, 0, 1, 1);
+            }
+            // wide phones have a shorter canvas: the art shrinks to stay clear of the top bar
+            float room = StageHeight - BandTop - 120f;
+            a.h = Mathf.Min(full ? FullH : cut ? BustH : CardH, full ? room + 30f : cut ? room + 44f : room + 150f);
+            // busts and full bodies stand on the band (their cut bottom hidden behind it); cards sink lower so their fade does
+            a.baseY = full ? BandTop - 26 : cut ? BandTop - 44 : BandTop - 150;
+            float aspect = tr.height > 0 ? tr.width / tr.height : 1f;
+            a.rt.sizeDelta = new Vector2(a.h * Mathf.Clamp(aspect, 0.3f, 1.6f), a.h);
+        }
+
+        Actor Spawn(StoryLine line, string key)
+        {
+            var a = new Actor { key = key, hero = line.speaker, enemy = line.speaker == null ? line.enemySpeaker : null };
+            if (a.hero == null && a.enemy == null && key.StartsWith("npc:")) a.npcName = key.Substring(4);
+            a.rt = UI.Node("Actor " + key, stage);
+            a.rt.anchorMin = a.rt.anchorMax = new Vector2(0.5f, 0); a.rt.pivot = new Vector2(0.5f, 0);
+            a.img = a.rt.gameObject.AddComponent<RawImage>();
+            a.img.raycastTarget = false;
+            a.phase = UnityEngine.Random.value * 6f;
+            int cos = line.costume;
+            if (cos < 0 && a.hero != null) { var h = Game.Owned(a.hero.id); cos = h != null ? h.costume : 0; }
+            SetArt(a, line.emotion, cos);
+            if (a.shown == null) { UnityEngine.Object.Destroy(a.rt.gameObject); return null; }
+            return a;
+        }
+
+        static float PlaceOrder(string at)
+        {
+            switch ((at ?? "").ToLowerInvariant())
+            {
+                case "left": return -100;
+                case "centerleft": case "center-left": case "midleft": return -50;
+                case "center": case "centre": return 0;
+                case "centerright": case "center-right": case "midright": return 50;
+                case "right": return 100;
+            }
+            return float.NaN;
+        }
+
+        static Move ParseMove(string s, Move fallback)
+        {
+            switch ((s ?? "").Trim().ToLowerInvariant())
+            {
+                case "walk": return Move.Walk;
+                case "run": case "rush": case "dash": case "flee": return Move.Run;
+                case "leap": case "jump": return Move.Leap;
+                case "stride": case "march": return Move.Stride;
+                case "fade": case "appear": case "vanish": return Move.Fade;
+                case "drop": case "fall": return Move.Drop;
+                case "rise": return Move.Rise;
+                case "sink": return Move.Sink;
+            }
+            return fallback;
+        }
+
+        /// <summary>Brings a line's speaker onto the stage (if they have art), with its expression, and returns them.</summary>
+        Actor Bring(StoryLine line, string shownName)
+        {
+            string key = CastKey(line);
+            if (key == null) return null;
+            if (key.StartsWith("npc:") && NpcArt(key.Substring(4), line.emotion, true) == null) return null;
+            var a = Find(key);
+            int cos = line.costume;
+            if (a == null)
+            {
+                a = Enter(line, key, line.enter, line.side, line.at, false);
+                if (a == null) return null;
+            }
+            else
+            {
+                if (cos < 0 && a.hero != null) { var h = Game.Owned(a.hero.id); cos = h != null ? h.costume : 0; }
+                var before = a.emotion;
+                SetArt(a, line.emotion, cos);
+                // a change of feeling shows in how they move, unless the line directs it
+                if (string.IsNullOrEmpty(line.react) && before != line.emotion) React(a, AutoReact(line.emotion));
+            }
+            if (!string.IsNullOrEmpty(line.react)) React(a, line.react);
+            if (string.Equals(line.exit, "stay", StringComparison.OrdinalIgnoreCase)) a.pinned = true;
+            a.spoke = ++clock;
+            a.talk = 1f;
+            return a;
+        }
+
+        static string AutoReact(Emotion e)
+        {
+            switch (e)
+            {
+                case Emotion.Surprised: return "hop";
+                case Emotion.Angry: return "lunge";
+                case Emotion.Sad: return "slump";
+                case Emotion.Embarrassed: return "recoil";
+                case Emotion.Happy: return "bounce";
+            }
+            return null;
+        }
+
+        /// <summary>A character comes on stage: from the side they are nearest (or the one named), in the manner asked.</summary>
+        Actor Enter(StoryLine line, string key, string style, string side, string at, bool pinned)
+        {
+            var a = Spawn(line, key);
+            if (a == null) return null;
+            a.pinned = pinned;
+            // where they stand among the others
+            float place = PlaceOrder(at);
+            float min = 0, max = 0; int left = 0, right = 0, n = 0;
+            foreach (var o in cast) if (!o.leaving) { min = n == 0 ? o.order : Mathf.Min(min, o.order); max = n == 0 ? o.order : Mathf.Max(max, o.order); if (o.x < 0.5f) left++; else right++; n++; }
+            string s = (side ?? "").ToLowerInvariant();
+            bool fromLeft;
+            if (!float.IsNaN(place)) { a.order = place; fromLeft = s == "left" || (s != "right" && place < 0) || (s != "right" && place == 0 && left <= right); }
+            else if (s == "left") { a.order = n == 0 ? 0 : min - 10; fromLeft = true; }
+            else if (s == "right") { a.order = n == 0 ? 0 : max + 10; fromLeft = false; }
+            else if (n == 0) { a.order = 0; fromLeft = true; }
+            else if (left < right) { a.order = min - 10; fromLeft = true; }
+            else { a.order = max + 10; fromLeft = false; }
+            if (!float.IsNaN(place)) a.order += 0.01f * cast.Count;
+            cast.Add(a);
+            // the stage holds six: the one who spoke longest ago steps away
+            if (CountOnStage() > MaxCast)
+            {
+                Actor oldest = null;
+                foreach (var o in cast) if (!o.leaving && o != a && (oldest == null || o.spoke < oldest.spoke)) oldest = o;
+                if (oldest != null) Exit(oldest, "walk", null);
+            }
+            var slots = Layout();
+            float target = slots.ContainsKey(a) ? slots[a] : 0.5f;
+            float off = (a.rt.sizeDelta.x * 0.5f) / StageWidth + 0.03f;
+            a.move = ParseMove(style, Move.Walk);
+            a.leaving = false;
+            a.toX = target;
+            a.fromX = a.move == Move.Fade || a.move == Move.Drop || a.move == Move.Rise ? target : fromLeft ? -off : 1f + off;
+            a.x = a.fromX;
+            a.dir = Mathf.Sign(a.toX - a.fromX);
+            a.t = 0; a.dur = Duration(a.move, false);
+            a.bright = 0.5f; a.brightTo = 0.5f;
+            a.alpha = 0;
+            if (skipping) a.t = a.dur;
+            Apply(a);
+            return a;
+        }
+
+        /// <summary>A character leaves: toward the side they are nearer (or the one named), in the manner asked.</summary>
+        void Exit(Actor a, string style, string side)
+        {
+            if (a == null || a.leaving) return;
+            a.leaving = true;
+            a.move = ParseMove(style, Move.Walk);
+            string s = (side ?? "").ToLowerInvariant();
+            bool toLeft = s == "left" || (s != "right" && a.x < 0.5f);
+            float off = (a.rt.sizeDelta.x * 0.5f) / StageWidth + 0.03f;
+            a.fromX = a.x;
+            a.toX = a.move == Move.Fade || a.move == Move.Sink ? a.x : toLeft ? -off : 1f + off;
+            a.dir = Mathf.Sign(a.toX - a.fromX);
+            a.t = 0; a.dur = Duration(a.move, true);
+            if (skipping) a.t = a.dur;
+            Layout();
+        }
+
+        void ExitAll(string style)
+        {
+            foreach (var a in cast.ToArray()) if (!a.leaving) Exit(a, style, null);
+        }
+
+        void ClearStage()
+        {
+            foreach (var a in cast) if (a.rt != null) UnityEngine.Object.Destroy(a.rt.gameObject);
+            cast.Clear();
+        }
+
+        /// <summary>Places the cast left to right and moves anyone whose place changed.</summary>
+        Dictionary<Actor, float> Layout()
+        {
+            var stay = new List<Actor>();
+            foreach (var a in cast) if (!a.leaving) stay.Add(a);
+            stay.Sort((p, q) => p.order.CompareTo(q.order));
+            var slots = new Dictionary<Actor, float>();
+            int n = stay.Count;
+            for (int i = 0; i < n; i++)
+            {
+                float x;
+                if (n == 1) x = stay[0].order <= -100 ? 0.3f : stay[0].order <= -50 ? 0.4f : stay[0].order >= 100 ? 0.7f : stay[0].order >= 50 ? 0.6f : 0.5f;
+                else if (n == 2) x = i == 0 ? 0.3f : 0.7f;
+                else if (n == 3) x = 0.2f + 0.3f * i;
+                else if (n == 4) x = 0.14f + 0.24f * i;
+                else x = 0.12f + (0.76f / (n - 1)) * i;
+                var a = stay[i];
+                slots[a] = x;
+                if (a.move != Move.None && a.move != Move.Shift) { a.toX = x; a.dir = Mathf.Sign(a.toX - a.fromX); continue; }
+                if (Mathf.Abs(a.x - x) < 0.004f) continue;
+                a.move = Move.Shift; a.fromX = a.x; a.toX = x; a.dir = Mathf.Sign(x - a.x);
+                a.t = 0; a.dur = Duration(Move.Shift, false);
+                if (skipping) a.t = a.dur;
+            }
+            return slots;
+        }
+
+        static float Duration(Move m, bool exit)
+        {
+            switch (m)
+            {
+                case Move.Run: return exit ? 0.38f : 0.42f;
+                case Move.Leap: return 0.6f;
+                case Move.Stride: return exit ? 1.0f : 1.15f;
+                case Move.Fade: return exit ? 0.5f : 0.6f;
+                case Move.Drop: return 0.65f;
+                case Move.Rise: case Move.Sink: return 0.6f;
+                case Move.Shift: return 0.5f;
+                default: return exit ? 0.75f : 0.8f;
+            }
+        }
+
+        /// <summary>Who is lit: the speaker bright and lifted a touch, listeners at half light, everyone softer for narration.</summary>
+        void Spotlight(Actor speaker, bool narration)
+        {
+            foreach (var a in cast)
+            {
+                if (a.leaving) continue;
+                bool me = a == speaker;
+                a.brightTo = me ? 1f : narration ? 0.72f : 0.5f;
+                a.focusTo = me ? 1f : 0f;
+            }
+            if (speaker != null) speaker.rt.SetAsLastSibling();
+        }
+
+        void React(Actor a, string r)
+        {
+            if (a == null || string.IsNullOrEmpty(r)) return;
+            r = r.Trim().ToLowerInvariant();
+            if (r == "quake") { quake = 0.5f; return; }
+            a.react = r; a.reactT = 0;
+            switch (r)
+            {
+                case "hop": a.reactDur = 0.36f; break;
+                case "bounce": a.reactDur = 0.55f; break;
+                case "shake": a.reactDur = 0.45f; break;
+                case "lunge": a.reactDur = 0.42f; break;
+                case "recoil": a.reactDur = 0.38f; break;
+                case "slump": a.reactDur = 1.0f; break;
+                case "nod": a.reactDur = 0.45f; break;
+                case "turn": a.reactDur = 0.3f; break;
+                default: a.react = null; a.reactT = 1; break;
+            }
+        }
+
+        /// <summary>A Stage line: someone comes, goes or moves without speaking; with no one named, Exit clears the stage and quake shakes it.</summary>
+        IEnumerator Direct(StoryLine line)
+        {
+            string key = CastKey(line);
+            float wait = 0;
+            if (key == null)
+            {
+                if (!string.IsNullOrEmpty(line.exit)) { ExitAll(line.exit); wait = Duration(ParseMove(line.exit, Move.Walk), true); }
+                if (string.Equals(line.react, "quake", StringComparison.OrdinalIgnoreCase)) { quake = 0.6f; AudioManager.I.Sfx("hit"); wait = Mathf.Max(wait, 0.45f); }
+            }
+            else
+            {
+                var a = Find(key);
+                bool leave = !string.IsNullOrEmpty(line.exit) && !string.Equals(line.exit, "stay", StringComparison.OrdinalIgnoreCase);
+                if (a == null && !leave && (!key.StartsWith("npc:") || NpcArt(key.Substring(4), line.emotion, true) != null))
+                {
+                    // someone arriving without a word stays until told to go (or speaks their last line)
+                    a = Enter(line, key, line.enter, line.side, line.at, true);
+                    if (a != null) wait = a.dur;
+                }
+                else if (a != null)
+                {
+                    int cos = line.costume;
+                    if (cos < 0 && a.hero != null) { var h = Game.Owned(a.hero.id); cos = h != null ? h.costume : 0; }
+                    SetArt(a, line.emotion, cos);
+                    float place = PlaceOrder(line.at);
+                    if (!float.IsNaN(place)) { a.order = place; Layout(); wait = Duration(Move.Shift, false); }
+                }
+                if (a != null && !string.IsNullOrEmpty(line.react)) { React(a, line.react); wait = Mathf.Max(wait, a.reactDur); }
+                if (a != null && leave) { Exit(a, line.exit, line.side); wait = Mathf.Max(wait, a.dur); }
+            }
+            if (skipping) { SnapStage(); yield break; }
+            wait = Mathf.Min(wait, 0.7f);
+            for (float t = 0; t < wait && IsOpen; t += Time.unscaledDeltaTime) yield return null;
+        }
+
+        /// <summary>Before a line: anyone whose last line has passed walks off (unless they were told to stay).</summary>
+        void Dismiss(int index)
+        {
+            foreach (var a in cast.ToArray())
+            {
+                if (a.leaving || a.pinned) continue;
+                int last;
+                if (lastLine.TryGetValue(a.key, out last) && last < index) Exit(a, "walk", null);
+            }
+        }
+
+        /// <summary>After a line: the speaker leaves if the line says so.</summary>
+        void AfterLine(StoryLine line)
+        {
+            if (string.IsNullOrEmpty(line.exit) || string.Equals(line.exit, "stay", StringComparison.OrdinalIgnoreCase)) return;
+            string key = CastKey(line);
+            if (key != null) Exit(Find(key), line.exit, line.side);
+        }
+
+        /// <summary>Finishes every move at once (skipping).</summary>
+        void SnapStage()
+        {
+            foreach (var a in cast) { a.t = a.dur; a.reactT = 1; a.bright = a.brightTo; a.focus = a.focusTo; }
+            TickStage(0);
+        }
+
+        // a crowded stage (five or six) stands everyone a little smaller so faces stay clear
+        float crowd = 1f;
+
+        void TickStage(float dt)
+        {
+            int n = CountOnStage();
+            float want = n <= 4 ? 1f : n == 5 ? 0.9f : 0.82f;
+            crowd = dt <= 0 ? want : Mathf.MoveTowards(crowd, want, dt * 0.5f);
+            for (int i = cast.Count - 1; i >= 0; i--)
+            {
+                var a = cast[i];
+                if (a.rt == null) { cast.RemoveAt(i); continue; }
+                a.t += dt;
+                a.reactT += dt / Mathf.Max(0.01f, a.reactDur);
+                a.talk = Mathf.MoveTowards(a.talk, 0, dt * 4f);
+                a.bright = Mathf.MoveTowards(a.bright, a.brightTo, dt * 3f);
+                a.focus = Mathf.MoveTowards(a.focus, a.focusTo, dt * 4f);
+                if (a.move != Move.None && a.t >= a.dur)
+                {
+                    a.x = a.toX;
+                    if (a.leaving) { UnityEngine.Object.Destroy(a.rt.gameObject); cast.RemoveAt(i); continue; }
+                    a.move = Move.None;
+                }
+                Apply(a);
+            }
+        }
+
+        static float OutCubic(float t) { t = 1 - t; return 1 - t * t * t; }
+        static float InQuad(float t) { return t * t; }
+        static float OutQuad(float t) { return 1 - (1 - t) * (1 - t); }
+        static float InOut(float t) { return -(Mathf.Cos(Mathf.PI * t) - 1) * 0.5f; }
+        static float OutBounce(float t)
+        {
+            if (t < 1 / 2.75f) return 7.5625f * t * t;
+            if (t < 2 / 2.75f) { t -= 1.5f / 2.75f; return 7.5625f * t * t + 0.75f; }
+            if (t < 2.5f / 2.75f) { t -= 2.25f / 2.75f; return 7.5625f * t * t + 0.9375f; }
+            t -= 2.625f / 2.75f; return 7.5625f * t * t + 0.984375f;
+        }
+
+        /// <summary>Places one actor for this frame: their move, step bob, lean, reaction, breathing and light.</summary>
+        void Apply(Actor a)
+        {
+            float p = a.move == Move.None || a.dur <= 0 ? 1 : Mathf.Clamp01(a.t / a.dur);
+            float e = p, y = 0, alpha = 1, lean = 0, scale = 1, dx = 0;
+            bool exit = a.leaving;
+            float stepBob = 0, steps = 0;
+            switch (a.move)
+            {
+                case Move.Walk:
+                    e = exit ? InQuad(p) : OutCubic(p); stepBob = 10; steps = 3;
+                    alpha = exit ? Mathf.Clamp01((1 - p) * 5) : Mathf.Clamp01(p * 5);
+                    break;
+                case Move.Run:
+                    e = exit ? InQuad(p) : OutQuad(p); stepBob = 16; steps = 4; lean = 7 * Mathf.Sin(p * Mathf.PI);
+                    alpha = exit ? Mathf.Clamp01((1 - p) * 6) : Mathf.Clamp01(p * 6);
+                    break;
+                case Move.Leap:
+                    e = exit ? InQuad(p) : OutQuad(p); y = Mathf.Sin(p * Mathf.PI) * 150; lean = 4 * Mathf.Sin(p * Mathf.PI);
+                    if (!exit && p > 0.85f) scale = 1 - (1 - (p - 0.85f) / 0.15f) * 0.04f; // lands with a small squash
+                    alpha = exit ? Mathf.Clamp01((1 - p) * 5) : Mathf.Clamp01(p * 5);
+                    break;
+                case Move.Stride:
+                    e = InOut(p); stepBob = 4; steps = 2;
+                    alpha = exit ? 1 - Mathf.Clamp01((p - 0.5f) * 2) : Mathf.Clamp01(p * 2.5f);
+                    break;
+                case Move.Fade:
+                    e = 1; alpha = exit ? 1 - p : p; scale = exit ? 1 + 0.04f * p : 0.94f + 0.06f * OutCubic(p);
+                    break;
+                case Move.Drop:
+                    e = 1; y = (1 - OutBounce(p)) * 650; alpha = Mathf.Clamp01(p * 6);
+                    break;
+                case Move.Rise:
+                    e = 1; y = -(1 - OutCubic(p)) * 260; alpha = Mathf.Clamp01(p * 2);
+                    break;
+                case Move.Sink:
+                    e = 1; y = -InQuad(p) * 300; alpha = 1 - p;
+                    break;
+                case Move.Shift:
+                    e = InOut(p); stepBob = 5; steps = 2;
+                    break;
+            }
+            if (a.move != Move.None) a.x = Mathf.Lerp(a.fromX, a.toX, e);
+            if (steps > 0) y += Mathf.Abs(Mathf.Sin(p * Mathf.PI * steps)) * stepBob;
+            // reactions
+            float r = Mathf.Clamp01(a.reactT);
+            float inward = a.x < 0.5f ? 1 : -1;
+            float sx = 1;
+            if (a.react != null && r < 1)
+                switch (a.react)
+                {
+                    case "hop": y += Mathf.Sin(r * Mathf.PI) * 42; break;
+                    case "bounce": y += Mathf.Abs(Mathf.Sin(r * Mathf.PI * 2)) * 24; break;
+                    case "shake": dx += Mathf.Sin(r * Mathf.PI * 10) * 12 * (1 - r); break;
+                    case "lunge": dx += inward * 46 * Mathf.Sin(r * Mathf.PI); y += 6 * Mathf.Sin(r * Mathf.PI); break;
+                    case "recoil": dx -= inward * 34 * Mathf.Sin(r * Mathf.PI); y += 14 * Mathf.Sin(r * Mathf.PI); break;
+                    case "slump": y -= 18 * Mathf.Sin(r * Mathf.PI); break;
+                    case "nod": y -= 9 * Mathf.Abs(Mathf.Sin(r * Mathf.PI * 2)); break;
+                    case "turn":
+                    case "turned":
+                        // squeezes to a sliver and opens the other way
+                        sx = Mathf.Max(0.05f, Mathf.Abs(Mathf.Cos(r * Mathf.PI)));
+                        if (r >= 0.5f && a.react == "turn") { a.facing = -a.facing; a.react = "turned"; }
+                        break;
+                }
+            if (r >= 1 && a.react != null) a.react = null;
+            // the speaker's small lift as each line starts, and everyone breathing
+            y += Mathf.Sin(a.talk * Mathf.PI) * 8f + a.focus * 8f;
+            float breathe = 1 + Mathf.Sin(Time.unscaledTime * 1.6f + a.phase) * 0.006f;
+            scale *= (1 + a.focus * 0.03f) * crowd;
+            a.alpha = alpha;
+            a.rt.anchorMin = a.rt.anchorMax = new Vector2(a.x, 0);
+            a.rt.anchoredPosition = new Vector2(dx, a.baseY + y);
+            a.rt.localScale = new Vector3(scale * sx * a.facing, scale * breathe, 1);
+            a.rt.localEulerAngles = new Vector3(0, 0, -a.dir * lean);
+            float b = a.bright;
+            Color tint = a.hero != null ? a.hero.GetTint(0) : a.enemy != null ? a.enemy.tint : Color.white;
+            if (a.cutout) tint = Color.white;
+            a.img.color = new Color(tint.r * b, tint.g * b, tint.b * b, alpha);
         }
     }
 }

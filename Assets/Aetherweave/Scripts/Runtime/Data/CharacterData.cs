@@ -55,6 +55,18 @@ namespace Aetherweave
             return expressions[0];
         }
 
+        [Tooltip("Full-body story art by emotion, cut out on a transparent background (Art/FullBody/<id>.png, or <id>_<emotion>.png). When present it stands on the story stage in place of the bust.")]
+        public Sprite[] fullBody = new Sprite[0];
+
+        /// <summary>The full-body story art for an emotion, else the neutral one, else null.</summary>
+        public Sprite FullBody(Emotion e)
+        {
+            if (fullBody == null || fullBody.Length == 0) return null;
+            int i = (int)e;
+            if (i < fullBody.Length && fullBody[i] != null) return fullBody[i];
+            return fullBody[0];
+        }
+
         [Header("Gacha")]
         public bool inGachaPool = true;
         [Tooltip("Limited heroes only appear as the featured hero of a limited banner.")]
