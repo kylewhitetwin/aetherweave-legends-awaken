@@ -2,6 +2,7 @@
 
 A species silhouette in the hero's outfit colours over an element glow, with his name and "Art coming soon".
 Usage: python3 Tools/art/placeholder_portraits.py [id ...]   (default: every hero listed below)
+       python3 Tools/art/placeholder_portraits.py --weapons   (signature weapon icons, Art/Weapons/wpn_<id>.png)
 Writes Assets/Aetherweave/Art/Portraits/<id>.png. Replace the file with the real art later; nothing else changes.
 """
 import math, sys, os
@@ -93,6 +94,71 @@ def draw(hid):
     path = os.path.join(OUT, hid + ".png"); surf.write_to_png(path); print("wrote", os.path.relpath(path, ROOT))
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and "--weapons" not in sys.argv:
     for h in (sys.argv[1:] or HEROES):
         draw(h)
+
+
+# ---------- placeholder weapon icons (256x256, transparent) ----------
+# id: element, weapon shape, main colour, accent colour
+WEAPONS = {
+    "sig_corin":   ("ember",   "censer", "#b08d57", "#ff8a3d"),
+    "sig_kesh":    ("solar",   "darts",  "#6b6f78", "#d9a441"),
+    "sig_thane":   ("verdant", "shield", "#6b4f2e", "#5f8f3e"),
+    "sig_lumen":   ("arcane",  "lyre",   "#c9a64a", "#c9b8ff"),
+    "sig_garrick": ("ember",   "hammer", "#4a4a4f", "#ff6a3d"),
+}
+WOUT = os.path.join(ROOT, "Assets/Aetherweave/Art/Weapons")
+
+
+def draw_weapon(wid):
+    el, shape, main, acc = WEAPONS[wid]
+    S = 256
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, S, S)
+    ctx = cairo.Context(surf)
+    er, eg, eb = [c / 255 for c in ELEMENT[el]]
+    g = cairo.RadialGradient(S / 2, S / 2, 10, S / 2, S / 2, S * 0.48)
+    g.add_color_stop_rgba(0, er, eg, eb, 0.55); g.add_color_stop_rgba(1, er, eg, eb, 0)
+    ctx.set_source(g); ctx.paint()
+    m, a = hexrgb(main), hexrgb(acc)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    outline = lambda: (ctx.set_source_rgba(0.05, 0.04, 0.04, 0.85), ctx.set_line_width(6), ctx.stroke_preserve())
+    if shape == "shield":
+        ctx.move_to(128, 34); ctx.curve_to(170, 52, 200, 52, 206, 60); ctx.curve_to(206, 150, 170, 200, 128, 224)
+        ctx.curve_to(86, 200, 50, 150, 50, 60); ctx.curve_to(56, 52, 86, 52, 128, 34); ctx.close_path()
+        outline(); ctx.set_source_rgb(*m); ctx.fill()
+        ctx.set_source_rgb(*a)
+        for dx, dy in ((-24, -10), (20, 8), (-6, 40), (26, -34)):
+            ctx.save(); ctx.translate(128 + dx, 120 + dy); ctx.scale(14, 8); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+    elif shape == "hammer":
+        ctx.save(); ctx.translate(128, 128); ctx.rotate(-0.6)
+        ctx.rectangle(-9, -20, 18, 120); outline(); ctx.set_source_rgb(0.45, 0.3, 0.18); ctx.fill()
+        ctx.rectangle(-52, -78, 104, 58); outline(); ctx.set_source_rgb(*m); ctx.fill()
+        ctx.rectangle(-52, -78, 104, 10); ctx.set_source_rgb(*a); ctx.fill(); ctx.restore()
+    elif shape == "lyre":
+        ctx.move_to(78, 60); ctx.curve_to(50, 120, 80, 200, 128, 210); ctx.curve_to(176, 200, 206, 120, 178, 60)
+        ctx.set_line_width(22); ctx.set_source_rgba(0.05, 0.04, 0.04, 0.85); ctx.stroke_preserve(); ctx.set_line_width(14); ctx.set_source_rgb(*m); ctx.stroke()
+        ctx.move_to(70, 66); ctx.line_to(186, 66); ctx.set_line_width(12); ctx.stroke()
+        ctx.set_source_rgb(*a); ctx.set_line_width(3)
+        for x in (104, 120, 136, 152):
+            ctx.move_to(x, 70); ctx.line_to(x, 196); ctx.stroke()
+    elif shape == "censer":
+        ctx.move_to(128, 24); ctx.line_to(128, 92); ctx.set_line_width(5); ctx.set_source_rgb(*m); ctx.stroke()
+        ctx.arc(128, 150, 54, math.pi * 0.05, math.pi * 0.95); ctx.close_path()
+        outline(); ctx.set_source_rgb(*m); ctx.fill()
+        ctx.move_to(74, 150); ctx.curve_to(80, 96, 176, 96, 182, 150); ctx.close_path(); outline(); ctx.set_source_rgb(*[c * 0.8 for c in m]); ctx.fill()
+        ctx.set_source_rgb(*a)
+        for x, y, r in ((110, 128, 7), (140, 122, 6), (126, 106, 5), (150, 92, 4)):
+            ctx.arc(x, y, r, 0, 2 * math.pi); ctx.fill()
+    elif shape == "darts":
+        for ang in (-0.45, 0, 0.45):
+            ctx.save(); ctx.translate(128, 200); ctx.rotate(ang)
+            ctx.move_to(0, -170); ctx.line_to(9, -130); ctx.line_to(4, -130); ctx.line_to(4, -20); ctx.line_to(-4, -20); ctx.line_to(-4, -130); ctx.line_to(-9, -130); ctx.close_path()
+            outline(); ctx.set_source_rgb(*m); ctx.fill()
+            ctx.move_to(-10, -20); ctx.line_to(10, -20); ctx.line_to(0, 0); ctx.close_path(); ctx.set_source_rgb(*a); ctx.fill(); ctx.restore()
+    path = os.path.join(WOUT, "wpn_" + wid + ".png"); surf.write_to_png(path); print("wrote", os.path.relpath(path, ROOT))
+
+
+if __name__ == "__main__" and "--weapons" in sys.argv:
+    for w in WEAPONS:
+        draw_weapon(w)
