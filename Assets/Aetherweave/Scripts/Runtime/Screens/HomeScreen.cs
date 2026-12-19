@@ -353,8 +353,8 @@ namespace Aetherweave
         void BuildMenu()
         {
             BannerData featured = null;
-            foreach (var b in Game.DB.gacha.banners) if (b.enabled && b.limited) { featured = b; break; }
-            if (featured == null) foreach (var b in Game.DB.gacha.banners) if (b.enabled) { featured = b; break; }
+            foreach (var b in Game.DB.gacha.OpenBanners()) if (b.limited) { featured = b; break; }
+            if (featured == null) foreach (var b in Game.DB.gacha.OpenBanners()) { featured = b; break; }
 
             var card = UI.Panel(root);
             var crt = card.rectTransform;
