@@ -1,17 +1,19 @@
-"""Square hero portraits (768x768) built from a hero's neutral expression bust, for heroes without painted portraits.
+"""Square hero portraits (768x768) built from a hero's neutral expression bust: the menu portrait of every hero.
 
 The bust sits bottom-centre over a dark backdrop with the hero's element glow.
-Usage: python3 Tools/art/portraits_from_expressions.py garrick lumen ...
+Usage: python3 Tools/art/portraits_from_expressions.py [hero ids...]   (no ids = every hero with a bust)
 Reads Assets/Aetherweave/Art/Expressions/<id>_neutral.png, writes Assets/Aetherweave/Art/Portraits/<id>.png.
 """
-import os, sys
+import json, os, sys
 from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 EXP = os.path.join(ROOT, "Assets/Aetherweave/Art/Expressions")
 OUT = os.path.join(ROOT, "Assets/Aetherweave/Art/Portraits")
 ELEMENT = {"ember": (255, 106, 61), "verdant": (56, 211, 159), "tide": (61, 155, 255), "solar": (255, 201, 61), "arcane": (176, 107, 255)}
-HEROES = {"garrick": "ember", "lumen": "arcane", "thane": "verdant", "bram": "ember", "corin": "ember", "kesh": "solar"}
+CONTENT = os.path.join(ROOT, "Assets/Aetherweave/Content/default_content.json")
+HEROES = {h["id"]: h["element"].lower() for h in json.load(open(CONTENT, encoding="utf-8"))["characters"]
+          if os.path.exists(os.path.join(EXP, h["id"] + "_neutral.png"))}
 S = 768
 
 

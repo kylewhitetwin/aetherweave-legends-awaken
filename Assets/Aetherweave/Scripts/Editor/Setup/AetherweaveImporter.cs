@@ -17,7 +17,7 @@ namespace Aetherweave.EditorTools
 
         public static bool NeedsReadable(string path)
         {
-            return path.Contains("/Portraits/") || path.Contains("/Enemies/") || path.Contains("/Costumes/");
+            return path.Contains("/Portraits/") || path.Contains("/BattleArt/") || path.Contains("/Enemies/") || path.Contains("/Costumes/");
         }
 
         public static void ApplySettings(TextureImporter ti, string path)
