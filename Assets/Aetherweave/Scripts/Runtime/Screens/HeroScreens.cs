@@ -14,11 +14,15 @@ namespace Aetherweave
 
         public static bool Active { get { return rarityF > 0 || elementF >= 0 || persF >= 0; } }
 
-        /// <summary>The picked element and class in words, under the filters: picked ones in gold, "All" in grey.</summary>
+        // the main colour of each painted icon (sampled from Art/Icons el_*.png and pers_*.png), by enum order
+        static readonly string[] ElementHex = { "ea5d2e", "48ea2e", "2e9cea", "eaa02e", "b643ea" };                          // Ember, Verdant, Tide, Solar, Arcane
+        static readonly string[] ClassHex = { "ed374c", "ea9938", "a442ea", "ea972e", "ea3a2e", "ea9c2e", "48ea63", "eab464" };   // Cute, Cool, Edgy, Muscular, Suave, Princely, Honorable, Roguish
+
+        /// <summary>The picked element and class in words, under the filters, each in its icon's colour; "All" in grey.</summary>
         public static string Summary()
         {
-            string el = elementF >= 0 ? "<color=#ffc54a>" + ElementInfo.Name((Element)elementF) + "</color>" : "All elements";
-            string cl = persF >= 0 ? "<color=#ffc54a>" + ClassInfo.Name(ClassInfo.Of((Personality)persF)) + "</color>" : "All classes";
+            string el = elementF >= 0 ? "<b><color=#" + (elementF < ElementHex.Length ? ElementHex[elementF] : "ffc54a") + ">" + ElementInfo.Name((Element)elementF) + "</color></b>" : "All elements";
+            string cl = persF >= 0 ? "<b><color=#" + (persF < ClassHex.Length ? ClassHex[persF] : "ffc54a") + ">" + ClassInfo.Name(ClassInfo.Of((Personality)persF)) + "</color></b>" : "All classes";
             return el + "  ·  " + cl;
         }
 
