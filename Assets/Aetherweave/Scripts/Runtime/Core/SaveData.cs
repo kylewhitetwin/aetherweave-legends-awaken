@@ -8,6 +8,9 @@ namespace Aetherweave
     {
         public string id;
         public int level = 1, xp, awakening, bond, bondPoints, costume;
+        /// <summary>Star tier reached by ascension (0 = the hero's birth rarity). A 3-star at its max rank becomes 4 (then 5),
+        /// and its ascension rank (awakening) starts again at +0. See Ascension.Tier.</summary>
+        public int stars;
         public string weapon = "", relic = "";
         public string petDate = "";
         public int petCount;

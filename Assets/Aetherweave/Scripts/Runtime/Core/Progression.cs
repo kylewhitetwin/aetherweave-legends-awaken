@@ -31,29 +31,63 @@ namespace Aetherweave
         public static string GeneralName(int rarity) { return rarity >= 5 ? "Gold Totem" : rarity == 4 ? "Silver Totem" : "Bronze Totem"; }
         public static string HeroTotemName(CharacterData c) { return c.ShortName + " Totem"; }
 
-        public static int Max(CharacterData c) { return Cfg.MaxAscension(c.rarity); }
+        /// <summary>The hero's star tier: its birth rarity, raised by ascension (a 3-star at max rank becomes a 4-star, then a 5-star).</summary>
+        public static int Tier(CharacterData c)
+        {
+            var h = c != null ? Game.Owned(c.id) : null;
+            return c == null ? 3 : Mathf.Clamp(Mathf.Max(c.rarity, h != null ? h.stars : 0), c.rarity, 5);
+        }
 
-        /// <summary>Checks the next rank. Uses the hero's own Totems first, then general Totems of the same rarity.</summary>
+        /// <summary>True once a hero has climbed past its birth rarity.</summary>
+        public static bool Climbed(CharacterData c) { return c != null && Tier(c) > c.rarity; }
+
+        /// <summary>The max rank in the hero's current star tier.</summary>
+        public static int Max(CharacterData c) { return Cfg.MaxAscension(Tier(c)); }
+
+        /// <summary>Every rank climbed so far, across star tiers (for missions and records).</summary>
+        public static int TotalRanks(CharacterData c, HeroSave h)
+        {
+            if (c == null || h == null) return 0;
+            int tier = Mathf.Clamp(Mathf.Max(c.rarity, h.stars), c.rarity, 5), n = h.awakening;
+            for (int t = c.rarity; t < tier; t++) n += Cfg.MaxAscension(t);
+            return n;
+        }
+
+        /// <summary>Set by Ascend when the last rank of a tier turned the hero into the next star (the new tier), else 0.</summary>
+        public static int LastStarUp;
+
+        /// <summary>Checks the next rank. Uses the hero's own Totems first, then general Totems of the hero's current star tier.</summary>
         public static bool CanAscend(CharacterData c, out int cost, out string why)
         {
             why = null;
             var h = Game.Owned(c.id);
             cost = -1;
             if (h == null) { why = "Not recruited"; return false; }
-            cost = Cfg.AscCost(c.rarity, h.awakening);
+            int tier = Tier(c);
+            cost = Cfg.AscCost(tier, h.awakening);
             if (cost < 0) { why = "Max rank"; return false; }
-            if (Totems(c.id) + General(c.rarity) < cost) { why = "Need " + cost + " Totems"; return false; }
+            if (Totems(c.id) + General(tier) < cost) { why = "Need " + cost + " Totems"; return false; }
             return true;
         }
 
+        /// <summary>Buys the next rank. The last rank of a 3- or 4-star tier makes the hero the next star at +0 (LastStarUp).</summary>
         public static bool Ascend(CharacterData c)
         {
+            LastStarUp = 0;
             int cost; string why;
             if (!CanAscend(c, out cost, out why)) return false;
+            int tier = Tier(c);
             int own = Mathf.Min(cost, Totems(c.id));
             AddTotems(c.id, -own);
-            AddGeneral(c.rarity, -(cost - own));
-            Game.Owned(c.id).awakening++;
+            AddGeneral(tier, -(cost - own));
+            var h = Game.Owned(c.id);
+            h.awakening++;
+            if (tier < 5 && h.awakening >= Cfg.MaxAscension(tier))
+            {
+                h.stars = tier + 1;
+                h.awakening = 0;
+                LastStarUp = h.stars;
+            }
             Game.Commit();
             return true;
         }
@@ -71,10 +105,20 @@ namespace Aetherweave
             return UI.Gold;
         }
 
-        /// <summary>A 5-star at max rank gets the rainbow border.</summary>
+        /// <summary>Colour of a hero's star i: a hero climbed to 4 stars shows them in the 4-star colour (purple); otherwise
+        /// (birth tier, or climbed to 5 stars, which start gold) the stars step with rank as before.</summary>
+        public static Color StarColor(CharacterData c, int i)
+        {
+            var h = Game.Owned(c.id);
+            int tier = Tier(c), asc = h != null ? h.awakening : 0;
+            if (Climbed(c) && tier < 5) return UI.RarityColor(tier);
+            return StarColor(tier, asc, i);
+        }
+
+        /// <summary>A 5-star tier at max rank (born or climbed) gets the rainbow border.</summary>
         public static bool Rainbow(CharacterData c)
         {
-            if (c == null || c.rarity < 5) return false;
+            if (c == null || Tier(c) < 5) return false;
             var h = Game.Owned(c.id);
             return h != null && h.awakening >= Max(c);
         }
@@ -83,7 +127,7 @@ namespace Aetherweave
         public static string Duplicate(CharacterData c)
         {
             var h = Game.Owned(c.id);
-            if (h != null && h.awakening >= Max(c)) { Game.Save.gold += c.rarity * Cfg.overflowGoldPerStar; return "+" + (c.rarity * Cfg.overflowGoldPerStar).ToString("N0") + " gold"; }
+            if (h != null && Tier(c) >= 5 && h.awakening >= Max(c)) { Game.Save.gold += c.rarity * Cfg.overflowGoldPerStar; return "+" + (c.rarity * Cfg.overflowGoldPerStar).ToString("N0") + " gold"; }
             int n = Cfg.DupTotems(c.rarity);
             AddTotems(c.id, n);
             return "+" + n + " Totems";

@@ -199,18 +199,21 @@ namespace Aetherweave
         }
 
         /// <summary>Stats for a hero at given progression, without save data. Used by the game and the Battle Lab.</summary>
-        public static HeroStats BaseStats(CharacterData c, BattleConfig cfg, int level, int awakening, int bond)
+        /// <summary>Stats from level, ascension and bond. Base stats always follow the birth rarity; stars (0 = birth rarity)
+        /// is the tier reached by ascension, which sets what each rank is worth.</summary>
+        public static HeroStats BaseStats(CharacterData c, BattleConfig cfg, int level, int awakening, int bond, int stars = 0)
         {
             var r = cfg.Rarity(c.rarity);
             var m = cfg.RoleOf(c.Class);
-            float k = 1f + (level - 1) * cfg.growthPerLevel + awakening * cfg.awakeningBonus + bond * cfg.bondBonus;
+            float asc = cfg.AscensionBonus(c.rarity, Mathf.Max(c.rarity, stars), awakening);
+            float k = 1f + (level - 1) * cfg.growthPerLevel + asc + bond * cfg.bondBonus;
             var mod = c.statModifiers ?? new StatModifiers();
             return new HeroStats
             {
                 hp = Mathf.RoundToInt(r.hp * m.hp * mod.hp * k),
                 atk = Mathf.RoundToInt(r.atk * m.atk * mod.atk * k),
                 def = Mathf.RoundToInt(r.def * m.def * mod.def * k),
-                spd = m.speed + mod.speedBonus + awakening / 3
+                spd = m.speed + mod.speedBonus + Mathf.FloorToInt(asc * 20f + 0.001f)   // +5 SPD at the +25% top
             };
         }
 
@@ -218,7 +221,7 @@ namespace Aetherweave
         {
             var c = DB.Character(id);
             var o = Owned(id);
-            var s = BaseStats(c, DB.battle, o != null ? o.level : 1, o != null ? o.awakening : 0, o != null ? o.bond : 0);
+            var s = BaseStats(c, DB.battle, o != null ? o.level : 1, o != null ? o.awakening : 0, o != null ? o.bond : 0, o != null ? o.stars : 0);
             if (o == null) return s;
             var w = Weapons.Item(o.weapon);
             var wd = Weapons.Data(w);

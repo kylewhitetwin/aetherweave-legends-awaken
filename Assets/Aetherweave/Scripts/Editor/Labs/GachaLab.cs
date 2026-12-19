@@ -92,7 +92,7 @@ namespace Aetherweave.EditorTools
                 for (int i = 0; i < max; i++) total += Mathf.Max(0, cfg.AscCost(r, i));
                 var costs = r == 5 ? cfg.ascCost5 : r == 4 ? cfg.ascCost4 : cfg.ascCost3;
                 if (costs == null || costs.Length < max) EditorGUILayout.HelpBox(r + "-star costs list needs " + max + " entries.", MessageType.Error);
-                EditorGUILayout.LabelField(r + "-star: +" + max + " needs " + total + " Totems (about " + Mathf.CeilToInt(total / (float)Mathf.Max(1, cfg.DupTotems(r))) + " duplicates) for +" + (max * db.battle.awakeningBonus * 100).ToString("0.#") + "% stats");
+                EditorGUILayout.LabelField(r + "-star: +" + max + " needs " + total + " Totems (about " + Mathf.CeilToInt(total / (float)Mathf.Max(1, cfg.DupTotems(r))) + " duplicates) for +" + (db.battle.AscensionBonus(r, r, max) * 100).ToString("0.#") + "% stats; a full climb to 5 stars gives +" + (db.battle.AscensionBonus(r, 5, 15) * 100).ToString("0.#") + "%");
             }
             LabUtil.Header("Summon rebate (Moonglints)");
             foreach (var n in new[] { "rebate3", "rebate4", "rebate5", "moonglintsPerTicket", "moonglintsPerFang" })

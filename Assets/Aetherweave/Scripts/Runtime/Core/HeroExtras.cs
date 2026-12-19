@@ -102,8 +102,8 @@ namespace Aetherweave
         public static string NextLevelGain(CharacterData c, HeroSave h)
         {
             var cfg = Game.DB.battle;
-            var a = Game.BaseStats(c, cfg, h.level, h.awakening, h.bond);
-            var b = Game.BaseStats(c, cfg, h.level + 1, h.awakening, h.bond);
+            var a = Game.BaseStats(c, cfg, h.level, h.awakening, h.bond, h.stars);
+            var b = Game.BaseStats(c, cfg, h.level + 1, h.awakening, h.bond, h.stars);
             var parts = new List<string>();
             Add(parts, "HP", b.hp - a.hp);
             Add(parts, "ATK", b.atk - a.atk);

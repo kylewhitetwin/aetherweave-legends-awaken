@@ -23,8 +23,13 @@ var th=Game.Owned("tezca"); th.awakening=0; int before=Game.Stats("tezca").atk;
 S.totem5=10000; int steps=0; while(Ascension.Ascend(tz)) steps++;
 Check(th.awakening==15 && steps==15,"5-star ascends to +15 ("+th.awakening+")");
 Check(Ascension.Rainbow(tz),"+15 five-star gets the rainbow border");
-var pp=CH["pip"]; S.totem3=10000; while(Ascension.Ascend(pp)){} Check(Game.Owned("pip").awakening==9 && !Ascension.Rainbow(pp),"3-star stops at +9, no rainbow border");
-var kk=CH["kael"]; S.heroes.Add(new HeroSave{id="kael"}); S.totem4=10000; while(Ascension.Ascend(kk)){} Check(Game.Owned("kael").awakening==12 && !Ascension.Rainbow(kk),"4-star stops at +12, no rainbow border");
+var pp=CH["pip"]; Ascension.AddTotems("pip",-99999); S.totem3=10000; S.totem4=0; S.totem5=0; while(Ascension.Ascend(pp)){} Check(Game.Owned("pip").awakening==0 && Game.Owned("pip").stars==4 && Ascension.Tier(pp)==4 && !Ascension.Rainbow(pp),"3-star at +9 becomes a 4-star at +0 (then needs Silver Totems)");
+Check(Ascension.StarColor(pp,0)==UI.RarityColor(4),"a climbed 4-star shows purple stars");
+S.totem4=10000; while(Ascension.Ascend(pp)){} Check(Game.Owned("pip").stars==5 && Game.Owned("pip").awakening==0,"then at 4-star +12 it becomes a 5-star at +0");
+S.totem5=10000; while(Ascension.Ascend(pp)){} Check(Game.Owned("pip").awakening==15 && Ascension.Rainbow(pp) && Ascension.TotalRanks(pp,Game.Owned("pip"))==36,"a full climb ends at 5-star +15 (36 ranks) with the rainbow border");
+Check(Math.Abs(cfg.AscensionBonus(3,5,15)-0.25f)<0.002f && Math.Abs(cfg.AscensionBonus(4,5,15)-0.25f)<0.002f && Math.Abs(cfg.AscensionBonus(5,5,15)-0.25f)<0.002f,"every hero's ascension tops out at +25%");
+Check(cfg.AscStep(3,3)<cfg.AscStep(3,4) && cfg.AscStep(3,4)<cfg.AscStep(3,5) && cfg.AscStep(4,4)<cfg.AscStep(4,5),"rank steps grow on the way to 5 stars");
+var kk=CH["kael"]; S.heroes.Add(new HeroSave{id="kael"}); Ascension.AddTotems("kael",-99999); S.totem4=10000; S.totem5=0; while(Ascension.Ascend(kk)){} Check(Game.Owned("kael").stars==5 && Game.Owned("kael").awakening==0 && !Ascension.Rainbow(kk),"4-star at +12 becomes a 5-star at +0");
 int after=Game.Stats("tezca").atk; Check(after>before && after<before*1.3f,"ascension raises stats slightly ("+before+" -> "+after+")");
 Check(Ascension.StarColor(5,1,0)!=Ascension.StarColor(5,1,1) && Ascension.StarColor(5,0,0)==UI.Gold,"stars change colour one at a time");
 // weapon gacha

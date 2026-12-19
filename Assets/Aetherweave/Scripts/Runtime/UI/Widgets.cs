@@ -96,7 +96,7 @@ namespace Aetherweave
                     UI.Trim(ab, UI.GoldDeep);
                     if (painted) UI.Place(ab.rectTransform, new Vector2(FrameWindow.z, FrameWindow.y), new Vector2(1, 0), new Vector2(-4, 4), new Vector2(54, 26));
                     else UI.Place(ab.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-8, 8), new Vector2(54, 26));
-                    var at = UI.Text(ab.transform, "+" + owned.awakening, 17, Ascension.StarColor(c.rarity, owned.awakening, 0), TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                    var at = UI.Text(ab.transform, "+" + owned.awakening, 17, Ascension.StarColor(c, 0), TextAnchor.MiddleCenter, false, FontStyle.Bold);
                     UI.Fill(at.rectTransform);
                 }
             }
