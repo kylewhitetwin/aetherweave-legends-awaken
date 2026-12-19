@@ -5896,13 +5896,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A broad-shouldered wolf in metal armour comes running across the plaza, shield and sword in hand.",
+     "text": "A broad-shouldered wolf in metal armour comes running across the plaza, halberd in hand.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Young lord, it's a rare sight to see you out on the streets... Who is that with you?",
+     "text": "Young lord, it's a rare sight to see you out on the streets...",
      "choices": []
     },
     {
@@ -5920,7 +5920,19 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "You're not from the Canopy, so I'll tell you. Every boy here is handed a sword before he's handed a trade. My father sold cacao and kept a spear behind his counter. So did his father.",
+     "text": "Who is that with you?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "This is the Weaver. I'll explain later... he's new around here.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "You're not from Tonatitlan, so I'll tell you. Every boy here is handed a sword before he's handed a trade. My father sold cacao and kept a spear behind his counter. So did his father.",
      "choices": []
     },
     {
@@ -5932,7 +5944,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A Mossling lurches out from under the fruit cart. Hector's shield meets it with a dull thump, and it tumbles back across the stones.",
+     "text": "A Mossling lurches out from under the fruit cart. The haft of Hector's halberd meets it with a dull thump, and it tumbles back across the stones.",
      "choices": []
     },
     {
@@ -5980,7 +5992,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Reyn drops from the rooftop, rolls, and sends the last Mossling scrambling back toward the canal.",
+     "text": "Reyn leaps from the rooftop and lands hard, scraping up his leg, but he still sends the last Mossling scrambling back toward the canal.",
      "choices": []
     },
     {
@@ -5993,6 +6005,12 @@
      "kind": "Say",
      "speaker": "reyn",
      "text": "That was gently.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "...I could use a little healing, though.",
      "choices": []
     },
     {
