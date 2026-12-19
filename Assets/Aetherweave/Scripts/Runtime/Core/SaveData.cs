@@ -98,6 +98,8 @@ namespace Aetherweave
         public List<string> readStories = new List<string>();
         public List<string> seenIntros = new List<string>();
         public List<string> history = new List<string>();
+        /// <summary>Weapon ids from the Fangforge banner, newest first (up to 60). Shown in its Rates and history.</summary>
+        public List<string> weaponHistory = new List<string>();
         public string lastDaily = "", talkDate = "", companion = "";
         public int talkCount;
 

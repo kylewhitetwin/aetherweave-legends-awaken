@@ -236,6 +236,7 @@ namespace Aetherweave
             bool featured = w != null;
             if (w == null) w = Weapons.Roll(Game.Save.weaponPity, new System.Random(), out featured);
             list.Add(new Weapons.Result { weapon = w, featured = featured, label = Weapons.Grant(w) });
+            Weapons.Record(w);
             S.freeForgeDone = true;
             Game.Commit();
             return list;

@@ -149,6 +149,15 @@ namespace Aetherweave
 
         public class Result { public WeaponData weapon; public string label; public bool featured; }
 
+        /// <summary>Notes a weapon summon in the Fangforge history (newest first, kept to 60).</summary>
+        public static void Record(WeaponData w)
+        {
+            if (w == null) return;
+            if (Game.Save.weaponHistory == null) Game.Save.weaponHistory = new List<string>();
+            Game.Save.weaponHistory.Insert(0, w.id);
+            while (Game.Save.weaponHistory.Count > 60) Game.Save.weaponHistory.RemoveAt(Game.Save.weaponHistory.Count - 1);
+        }
+
         public static List<Result> Pull(int n)
         {
             var list = new List<Result>();
@@ -161,6 +170,7 @@ namespace Aetherweave
                 bool f;
                 var w = Roll(Game.Save.weaponPity, rng, out f);
                 list.Add(new Result { weapon = w, featured = f, label = Grant(w) });
+                Record(w);
             }
             Game.Save.forgeRebate += n * Cfg.forgeRebatePerPull;
             Game.Commit();
