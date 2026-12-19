@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Aetherweave
 {
-    public enum WeaponType { Claws, Blade, Greatsword, Axe, Hammer, Spear, Bow, Staff, Tome, Dagger, Shield, Fan, Lute, Cards, Gauntlets }
+    public enum WeaponType { Claws, Blade, Greatsword, Axe, Hammer, Spear, Bow, Staff, Tome, Dagger, Shield, Fan, Lute, Cards, Gauntlets, Scales }  // append only: saved as numbers
 
     /// <summary>A weapon from the weapon banner. Signature weapons can only be equipped by their owner.</summary>
     [CreateAssetMenu(menuName = "Aetherweave/Weapon", fileName = "Weapon")]
