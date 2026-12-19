@@ -5902,7 +5902,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Young lord. You should be in the temple. And who is that?",
+     "text": "Young lord, it's a rare sight to see you out on the streets... Who is that with you?",
      "choices": []
     },
     {
@@ -9349,33 +9349,33 @@
      "kind": "Say",
      "speaker": "",
      "name": "Ollin",
-     "text": "Young master! There you are! The whole palace has been... Oh. Oh my.",
+     "text": "Master Tezca! There you are! The whole palace has been... Oh. Oh my.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "Ollin, this is the Weaver, my guest. Can you make up the east room?",
+     "text": "Ollin, this is the Weaver, my guest. Can you make up the guest loft?",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
      "name": "Ollin",
-     "text": "The east room? It can be ready. It will be ready. Give me a moment, young master. Perhaps two.",
+     "text": "The guest loft? It can be ready. It will be ready. Give me a moment, master.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "Ollin has looked after me since I was born. He worries about everything.",
+     "text": "Ollin and I grew up together. He worries about everything.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
      "name": "Ollin",
-     "text": "I heard that, young master.",
+     "text": "I heard that, master.",
      "choices": []
     },
     {
@@ -9518,7 +9518,7 @@
     {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "Of course. It's been the longest day of my life, and I didn't even fall out of a wheel.",
+     "text": "Of course. You've been through more today than anyone should have to. Rest. You've earned it.",
      "choices": []
     },
     {
