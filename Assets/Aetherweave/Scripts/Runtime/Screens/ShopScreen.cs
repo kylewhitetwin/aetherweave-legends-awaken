@@ -333,6 +333,7 @@ namespace Aetherweave
             }
             buy.interactable = !soldOut && canAfford;
             if (soldOut) { var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.55f; }
+            else Relic.Shimmer(card.rectTransform, 0.16f, card.transform.GetSiblingIndex() * 0.6f);   // a faint light sweep, staggered across the grid
         }
 
         void Confirm(ShopItem item)
