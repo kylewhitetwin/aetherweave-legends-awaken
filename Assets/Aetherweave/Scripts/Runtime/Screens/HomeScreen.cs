@@ -103,10 +103,6 @@ namespace Aetherweave
             missionDot.gameObject.SetActive(mReady);
             anyDot |= mReady;
             buttons.Add(mb.GetComponent<RectTransform>());
-            // the Armory: forge duplicate weapons, meld extras (opens with the Fangforge)
-            var armory = RoundIcon(corner, "shop_armory", "Armory", () => GameRoot.I.Navigate(ScreenId.Armory));
-            Unlocks.Badge(armory, Feature.Weapons, 30);
-            buttons.Add(armory.GetComponent<RectTransform>());
             buttons.Add(RoundIcon(corner, "login", "Login", () => { if (Unlocks.Gate(Feature.Login)) ShowLogin(Game.Save.loginDay, false); }).GetComponent<RectTransform>());
             var mail = RoundIcon(corner, "mail", "Mail", MailUI.Show);
             if (MailSys.Waiting > 0) { Relic.GemDot(mail.transform); anyDot = true; }

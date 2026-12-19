@@ -251,8 +251,9 @@ namespace Aetherweave
             if (house.sprite == null) house.sprite = UI.Diamond;
             home.gameObject.AddComponent<PressedLook>();
             navButtons[ScreenId.Home] = home;
-            var navs = new[] { ScreenId.Campaign, ScreenId.Events, ScreenId.Summon, ScreenId.Heroes, ScreenId.Shop };
-            var icons = new[] { "nav_campaign", "nav_events", "nav_summon", "nav_heroes", "nav_shop" };
+            // the Armory joined the tabs once the currencies became one slim strip (owner, 18 Dec)
+            var navs = new[] { ScreenId.Campaign, ScreenId.Events, ScreenId.Summon, ScreenId.Heroes, ScreenId.Armory, ScreenId.Shop };
+            var icons = new[] { "nav_campaign", "nav_events", "nav_summon", "nav_heroes", "shop_armory", "nav_shop" };
             for (int n = 0; n < navs.Length; n++)
             {
                 var sid = navs[n];
@@ -260,8 +261,8 @@ namespace Aetherweave
                 // Events hangs as a red woven banner; Summon is the only aether (turquoise) tablet in the bar
                 var style = sid == ScreenId.Events ? BtnStyle.Banner : sid == ScreenId.Summon ? BtnStyle.Teal : BtnStyle.Ghost;
                 var b = UI.Button(row, sid.ToString(), () => NavTap(sid), style, phone ? 27 : 22);
-                // phones: big tabs that give way (down to 150 wide) on narrow screens rather than run off the edge
-                UI.Size(b, phone ? 200 : 170, phone ? 98 : 58).minWidth = phone ? 150 : 170;
+                // phones: big tabs that give way (down to 140 wide) on narrow screens rather than run off the edge
+                UI.Size(b, phone ? 200 : 170, phone ? 98 : 58).minWidth = phone ? 140 : 170;
                 var bt = b.GetComponentInChildren<Text>(true);
                 if (bt != null) { bt.resizeTextForBestFit = true; bt.resizeTextMinSize = 16; bt.resizeTextMaxSize = bt.fontSize; }
                 UI.IconLabel(b, Game.DB != null ? Game.DB.MenuIcon(icons[n]) : null, phone ? 60 : 40);
@@ -357,6 +358,7 @@ namespace Aetherweave
             if (navButtons.TryGetValue(ScreenId.Summon, out nb)) Unlocks.Badge(nb, Feature.Summon);
             if (navButtons.TryGetValue(ScreenId.Events, out nb)) Unlocks.Badge(nb, Feature.Events);
             if (navButtons.TryGetValue(ScreenId.Shop, out nb)) Unlocks.Badge(nb, Feature.Shop);
+            if (navButtons.TryGetValue(ScreenId.Armory, out nb)) Unlocks.Badge(nb, Feature.Weapons);
             var group = NavGroup(CurrentId);
             foreach (var kv in navButtons)
             {
