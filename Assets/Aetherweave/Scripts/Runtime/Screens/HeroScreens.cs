@@ -968,7 +968,7 @@ namespace Aetherweave
             UI.IconChip(form, null, Color.white, "Arrow Line · 2 front, 3 back", Game.Formation == Formation.ArrowLine, () => { Game.Formation = Formation.ArrowLine; Rebuild(); }, 380);
             var fd = UI.Text(form, Game.Formation == Formation.ShieldWall
                 ? "Front row takes " + Mathf.RoundToInt(bcfg.shieldWallFrontReduction * 100) + "% less damage."
-                : "Back row heals " + Mathf.RoundToInt(bcfg.arrowLineBackHealing * 100) + "% more.", 22, UI.Mute, TextAnchor.MiddleLeft);
+                : "Back row: +" + Mathf.RoundToInt(bcfg.arrowLineBackAtk * 100) + "% ATK and +" + Mathf.RoundToInt(bcfg.arrowLineBackHealing * 100) + "% healing.", 22, UI.Mute, TextAnchor.MiddleLeft);
             UI.Size(fd, 520, 60);
 
             // the team in two rows: the back row on the left, the front row on the right (nearest the enemy, as in battle)
