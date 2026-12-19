@@ -20,6 +20,7 @@ namespace Aetherweave
         int episode;
         Coroutine routine;
         bool advance, skipping, finished;
+        Button skipBtn;
         int choice = -1;
         Sprite currentArt;
         MusicTrack previous;
@@ -120,7 +121,9 @@ namespace Aetherweave
             tag.fontSize = UI.PhoneSize(22); tag.color = UI.Parchment;
             UI.Size(tag.transform.parent.GetComponent<Image>(), Mathf.Max(220, tag.text.Length * 12 + 48), 50);
             var spacer = UI.Node("Spacer", top); UI.Size(spacer, -1, -1, 1);
-            UI.Size(UI.Button(top, "Skip", () => { skipping = true; advance = true; }, BtnStyle.Dark, 22), 140, 54);
+            // Skip is a toggle: pressed (gold) while it fast-forwards, tap again to stop. Choices and the name box still wait.
+            skipBtn = UI.Button(top, "Skip", () => SetSkip(!skipping), BtnStyle.Dark, 22);
+            UI.Size(skipBtn, 140, 54);
             UI.Size(UI.Button(top, "Close", () => Close(true), BtnStyle.Dark, 22), 140, 54);
         }
 
@@ -173,12 +176,10 @@ namespace Aetherweave
                     case StoryLineKind.Name:
                         // the player names themselves: the name becomes the account name ({name} in later lines)
                         if (!string.IsNullOrEmpty(line.text)) yield return Show(line, line.text, false);
-                        skipping = false;
                         yield return AskName();
                         break;
                     case StoryLineKind.Choice:
                         if (!string.IsNullOrEmpty(line.text)) yield return Show(line, line.text, false);
-                        skipping = false;
                         yield return Choose(line);
                         if (choice >= 0 && choice < line.choices.Count)
                         {
@@ -362,6 +363,13 @@ namespace Aetherweave
                 while (!done && IsOpen) yield return null;
             }
             Close(true);
+        }
+
+        void SetSkip(bool on)
+        {
+            skipping = on;
+            if (on) advance = true;
+            UI.SetStyle(skipBtn, on ? BtnStyle.Gold : BtnStyle.Dark);
         }
 
         /// <summary>A tap on the scene: brings a hidden text box back, otherwise moves the story on.</summary>
