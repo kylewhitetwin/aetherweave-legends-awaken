@@ -565,7 +565,7 @@
   },
   {
    "id": "bram",
-   "name": "Bram Hornsby",
+   "name": "Bram Mudjaw",
    "title": "Arena Brawler",
    "rarity": 3,
    "element": "ember",
@@ -573,9 +573,9 @@
    "weapon": "Gauntlets",
    "personality": "Muscular",
    "quote": "Undefeated champion of the Pit, three summers running.",
-   "skillName": "Horn Bash",
+   "skillName": "Tail Slam",
    "skillType": "strike",
-   "ultName": "Stampede Fists",
+   "ultName": "Death Roll Fists",
    "ultType": "frenzy",
    "limited": false,
    "voicePitch": 0.532258064516129,
@@ -583,7 +583,7 @@
     "Three summers undefeated! Wanna make it four with me?",
     "Punch first, ask questions while they're down.",
     "Grab a towel, Weaver. We're training.",
-    "My horns are for show. My fists are for business."
+    "My scales are for show. My fists are for business."
    ],
    "outfit": "#7a1a1a",
    "outfit2": "#2a1a12",
@@ -12953,7 +12953,7 @@
   },
   {
    "id": "sig_bram",
-   "name": "Hornsby Knuckle Guards",
+   "name": "Mudjaw Knuckle Guards",
    "rarity": 3,
    "type": "Gauntlets",
    "atk": 32,

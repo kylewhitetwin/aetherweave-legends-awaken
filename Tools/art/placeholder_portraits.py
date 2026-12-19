@@ -21,6 +21,7 @@ HEROES = {
     "thane":   ("Thane Mossback",     "verdant", "#4f6b3a", "#8a6a45", "small",      "#6d6d6d"),
     "lumen":   ("Lumen Pell",         "arcane",  "#3b2f6b", "#c9b8ff", "round_big",  "#8a7f74"),
     "garrick": ("Garrick Cindermane", "ember",   "#8c2f1b", "#3a3a3a", "mane",       "#d08a3c"),
+    "bram":    ("Bram Mudjaw",        "ember",   "#7a1a1a", "#2a1a12", "croc",       "#4f7a3a"),
 }
 
 
@@ -54,10 +55,11 @@ def draw(hid):
         for i in range(14):
             a = i / 14 * 2 * math.pi
             ctx.arc(cx + math.cos(a) * hr * 1.05, hy + math.sin(a) * hr * 1.05, hr * 0.45, 0, 2 * math.pi); ctx.fill()
-    # ears
+    # ears (a crocodile has none)
     ctx.set_source_rgb(*fr)
-    spec = {"round_big": (0.75, 0.8, 0.55), "tall": (0.55, 1.25, 0.32), "tufted": (0.6, 1.05, 0.42), "small": (0.45, 0.45, 0.7), "mane": (0.45, 0.45, 0.75)}[ears]
+    spec = {"croc": (0, 0, 0), "round_big": (0.75, 0.8, 0.55), "tall": (0.55, 1.25, 0.32), "tufted": (0.6, 1.05, 0.42), "small": (0.45, 0.45, 0.7), "mane": (0.45, 0.45, 0.75)}[ears]
     for side in (-1, 1):
+        if ears == "croc": break
         ear(cx + side * hr * spec[2] * 1.15, hy - hr * 0.55, hr * spec[0], hr * spec[1], side * 0.35, ctx); ctx.fill()
     if ears == "tufted":  # caracal: black ear tufts
         ctx.set_source_rgb(0.1, 0.08, 0.07); ctx.set_line_width(S * 0.012)
@@ -76,13 +78,34 @@ def draw(hid):
     ctx.set_source_rgb(*fr)
     ctx.rectangle(cx - hr * 0.45, hy + hr * 0.6, hr * 0.9, hr * 0.9); ctx.fill()
     ctx.arc(cx, hy, hr, 0, 2 * math.pi); ctx.fill()
-    # muzzle (lighter) and nose
-    ctx.set_source_rgb(*[min(1, c * 1.35 + 0.12) for c in fr])
-    ctx.save(); ctx.translate(cx, hy + hr * 0.35); ctx.scale(hr * 0.55, hr * 0.42); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore(); ctx.fill()
-    ctx.set_source_rgb(0.12, 0.09, 0.08)
-    ctx.save(); ctx.translate(cx, hy + hr * 0.18); ctx.scale(hr * 0.14, hr * 0.1); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore(); ctx.fill()
-    for side in (-1, 1):
-        ctx.arc(cx + side * hr * 0.38, hy - hr * 0.12, hr * 0.09, 0, 2 * math.pi); ctx.fill()
+    if ears == "croc":
+        # long snout, eye bumps on top, a row of teeth and scale ridges on the head
+        ctx.set_source_rgb(*fr)
+        ctx.save(); ctx.translate(cx, hy + hr * 0.75); ctx.scale(hr * 0.5, hr * 0.95); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+        for side in (-1, 1):
+            ctx.arc(cx + side * hr * 0.42, hy - hr * 0.62, hr * 0.26, 0, 2 * math.pi); ctx.fill()
+        ctx.set_source_rgb(0.95, 0.75, 0.2)
+        for side in (-1, 1):
+            ctx.arc(cx + side * hr * 0.42, hy - hr * 0.62, hr * 0.13, 0, 2 * math.pi); ctx.fill()
+        ctx.set_source_rgb(0.08, 0.06, 0.05)
+        for side in (-1, 1):
+            ctx.rectangle(cx + side * hr * 0.42 - hr * 0.025, hy - hr * 0.72, hr * 0.05, hr * 0.2); ctx.fill()
+            ctx.arc(cx + side * hr * 0.14, hy + hr * 1.45, hr * 0.06, 0, 2 * math.pi); ctx.fill()
+        ctx.set_source_rgb(0.96, 0.94, 0.86)
+        for i in range(-3, 4):
+            x = cx + i * hr * 0.13; y = hy + hr * (0.75 + 0.6 * (1 - abs(i) / 4))
+            ctx.move_to(x - hr * 0.05, y); ctx.line_to(x, y + hr * 0.12); ctx.line_to(x + hr * 0.05, y); ctx.close_path(); ctx.fill()
+        ctx.set_source_rgb(*[c * 0.7 for c in fr])
+        for i in range(-2, 3):
+            ctx.arc(cx + i * hr * 0.22, hy - hr * 0.2, hr * 0.08, 0, 2 * math.pi); ctx.fill()
+    else:
+        # muzzle (lighter) and nose
+        ctx.set_source_rgb(*[min(1, c * 1.35 + 0.12) for c in fr])
+        ctx.save(); ctx.translate(cx, hy + hr * 0.35); ctx.scale(hr * 0.55, hr * 0.42); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+        ctx.set_source_rgb(0.12, 0.09, 0.08)
+        ctx.save(); ctx.translate(cx, hy + hr * 0.18); ctx.scale(hr * 0.14, hr * 0.1); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore(); ctx.fill()
+        for side in (-1, 1):
+            ctx.arc(cx + side * hr * 0.38, hy - hr * 0.12, hr * 0.09, 0, 2 * math.pi); ctx.fill()
     # name and label
     ctx.select_font_face(FONT, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
     for text, size, y, alpha in ((name, 46, S * 0.885, 1.0), ("ART COMING SOON", 24, S * 0.94, 0.75)):
