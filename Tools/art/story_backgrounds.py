@@ -6,6 +6,7 @@ Writes Assets/Aetherweave/Art/Backgrounds/bg_<key>.png at 1920x1080 for:
   council  the open-sky council chamber
   steps    the view from the temple steps over the city
   market   the market plaza
+  market_eve  the same plaza at evening, after the battle
   palace   the guest room in the palace at night
 
 Run from the repo root: python3 Tools/art/story_backgrounds.py
@@ -252,9 +253,13 @@ def bg_steps():
     save(s, "steps")
 
 
-def bg_market():
+def bg_market(evening=False):
     s, c = surface()
-    rect(c, 0, 0, W, H, vgrad(c, 0, 0, 0, H * 0.5, [(0, hexc('8fc4e4')), (1, hexc('f4e1b8'))]))
+    if evening:
+        rect(c, 0, 0, W, H, vgrad(c, 0, 0, 0, H * 0.5, [(0, hexc('3a2d5c')), (0.55, hexc('c4607a')), (1, hexc('f0a35a'))]))
+        glow(c, 1500, 470, 260, GOLD_L, 0.55)
+    else:
+        rect(c, 0, 0, W, H, vgrad(c, 0, 0, 0, H * 0.5, [(0, hexc('8fc4e4')), (1, hexc('f4e1b8'))]))
     stepped_pyramid(c, 960, 520, 520, 7, 40, SAND, RED)
     rnd = random.Random(5)
     for x in range(0, W, 140):  # houses ringing the plaza
@@ -286,7 +291,15 @@ def bg_market():
             c.set_source_rgba(*GOLD); c.fill()
     for x, y in [(300, 560), (1400, 540)]:
         smoke(c, x, y, rnd, 6)
-    save(s, "market")
+    if evening:
+        # dusk falls over everything, with lanterns lit along the stalls and houses
+        rect(c, 0, 0, W, H, vgrad(c, 0, 0, 0, H, [(0, (0.12, 0.06, 0.2, 0.25)), (1, (0.08, 0.04, 0.12, 0.55))]))
+        for x, y in [(130, 590), (440, 585), (1270, 590), (1570, 590), (700, 470), (1210, 470), (90, 430), (1820, 440)]:
+            glow(c, x, y, 90, GOLD_L, 0.55)
+            c.arc(x, y, 9, 0, math.tau); c.set_source_rgba(*GOLD_L); c.fill()
+        save(s, "market_eve")
+    else:
+        save(s, "market")
 
 
 def bg_palace():
@@ -331,4 +344,4 @@ def bg_palace():
 
 
 if __name__ == "__main__":
-    bg_void(); bg_sanctum(); bg_council(); bg_steps(); bg_market(); bg_palace()
+    bg_void(); bg_sanctum(); bg_council(); bg_steps(); bg_market(); bg_market(evening=True); bg_palace()
