@@ -43,9 +43,9 @@ namespace Aetherweave
             new MailDef
             {
                 id = "test-welcome-gems-1",
-                from = "Bartholomew",
+                from = "Tezca",
                 title = "A gift for the Weaver",
-                body = "Weaver,\n\nThe Arches feel less empty with you awake. The guild pooled what Aether it could spare so you can call new allies to our side.\n\nSpend it well, and come home safe.\n\nBartholomew",
+                body = "Weaver,\n\nI asked the temple treasury for a little Aether to help the wheel call new friends. Well, I asked after I took it. Itzel says that still counts.\n\nUse it well, and come back safe.\n\nTezca",
                 rewards = new List<MailReward> { new MailReward { kind = ShopItemKind.Gems, amount = 1000 } },
             },
             new MailDef

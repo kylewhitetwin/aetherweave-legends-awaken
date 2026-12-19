@@ -282,7 +282,7 @@ namespace Aetherweave
                     if (!eng.CanUse(u, ActionKind.Skill)) { coachStep++; CoachTurn(u); return; }
                     required = 1; coach.Hint("battle_skill", "Skills hit harder, then need a few turns to recharge: 3 to 5, by how strong they are. Tap Skill.", true); break;
                 case 2:
-                    u.energy = Cfg.ultimateCost; // Bartholomew lends his strength for the lesson
+                    u.energy = Cfg.ultimateCost; // Tezca lends his strength for the lesson
                     required = 2; coach.Hint("battle_ult", "I've lent " + u.hero.ShortName + " my strength: energy is full! An Ultimate is each hero's strongest move. Tap Ultimate.", true); break;
                 case 3: required = 3; coach.Hint("battle_defend", "Defend halves the damage this hero takes until his next turn, and builds energy. Tap Defend.", true); break;
                 case 4: coach.Hint(null, "Elements matter. An enemy marked WEAK takes 150% damage from this hero. Tap an enemy to target it, then pick any move. Hold anything for details.", false); break;
@@ -690,7 +690,7 @@ namespace Aetherweave
 
         void ToggleAuto()
         {
-            if (coachStep >= 0 && coachStep < 5 && Tutorial.Active) { GameRoot.I.Toast("Finish Bartholomew's lesson first"); return; }
+            if (coachStep >= 0 && coachStep < 5 && Tutorial.Active) { GameRoot.I.Toast("Finish Tezca's lesson first"); return; }
             if (coachStep >= 0) CoachDone(true);
             auto = !auto;
             SetStyle(autoBtn, auto);
@@ -1306,7 +1306,8 @@ namespace Aetherweave
                 }
                 Game.Commit();
                 AudioManager.I.Sfx("coin");
-                if (stage.outroScene != null)
+                // a stage's closing scene plays on the first clear only (replays skip it)
+                if (stage.outroScene != null && first)
                 {
                     bool done = false;
                     GameRoot.I.Story.Play(stage.outroScene, () => done = true, -1, null, "Stage " + stage.id);

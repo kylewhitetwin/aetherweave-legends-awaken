@@ -153,7 +153,7 @@ namespace Aetherweave
 
         // ---------- the beginner banner ----------
 
-        public const string BeginnerName = "Weaver's First Threads";
+        public const string BeginnerName = "The First Light";
 
         /// <summary>The beginner banner shows until its one ten-summon is used.</summary>
         public static bool BeginnerAvailable { get { return S != null && S.tutorialVersion >= 1 && !S.beginnerDone && Unlocks.Has(Feature.Summon); } }
@@ -204,7 +204,7 @@ namespace Aetherweave
                 Game.Save.summons++;
             }
             while (Game.Save.history.Count > 60) Game.Save.history.RemoveAt(Game.Save.history.Count - 1);
-            // the First Threads carry the team's experience: the new hero joins at the team's level
+            // the First Light carries the team's experience: the new hero joins at the team's level
             var h = Game.Owned(pick.id);
             if (h != null)
             {
