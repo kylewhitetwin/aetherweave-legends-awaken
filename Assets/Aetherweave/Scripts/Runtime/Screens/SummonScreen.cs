@@ -275,6 +275,8 @@ namespace Aetherweave
             ten.interactable = Game.Save.fangCrystals >= cfg.weaponCost * 10;
             string wnote = p.guaranteed && wf != null ? "<color=#ffc54a>Next 5-star is " + wf.displayName + "</color>" : "5-star " + (cfg.weaponRate5 * 100).ToString("0") + "% · 4-star " + (cfg.weaponRate4 * 100).ToString("0") + "%";
             GachaSequence.PityTablet(pr, "5-star pity", p.pity5, cfg.weaponHardPity, "4-star pity", p.pity4, cfg.weaponPity4, wnote, 460);
+            var wrates = UI.Button(pr, "Rates and history", ShowWeaponRates, BtnStyle.Dark, 22);
+            UI.Size(wrates, 260, 64); Fit(wrates);
             var rbRow = Widgets.Row(left, 60, 16);
             var holder = UI.Node("Rebate", rbRow); UI.Size(holder, 420, 14);
             var bar = Widgets.Bar(holder, Mathf.Clamp01(Game.Save.forgeRebate / (float)cfg.forgeRebatePerTicket), new Color32(255, 140, 80, 255), 14);
@@ -367,6 +369,35 @@ namespace Aetherweave
             }
             var hist = UI.Text(m, names.Count > 0 ? string.Join(", ", names.ToArray()) : "None yet", 22, UI.Mute, TextAnchor.UpperLeft);
             UI.Size(hist, -1, 160);
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 220, 60);
+        }
+
+        /// <summary>The Fangforge banner's odds and the last 30 weapons forged.</summary>
+        void ShowWeaponRates()
+        {
+            var cfg = Game.DB.gacha;
+            var m = GameRoot.I.Modal(900);
+            GameRoot.ModalTitle(m, "Rates · " + cfg.weaponBannerName);
+            string s = "5-star weapon: " + (cfg.weaponRate5 * 100).ToString("0.0") + "% (rising after forge " + cfg.weaponSoftPityStart + ", certain by " + cfg.weaponHardPity + ")\n" +
+                       "4-star weapon: " + (cfg.weaponRate4 * 100).ToString("0.0") + "% (certain every " + cfg.weaponPity4 + ")\n" +
+                       "3-star weapon: " + ((1 - cfg.weaponRate5 - cfg.weaponRate4) * 100).ToString("0.0") + "%";
+            if (cfg.weaponFeatured5 != null) s += "\nFeatured 5-star (" + cfg.weaponFeatured5.displayName + "): " + Mathf.RoundToInt(cfg.weaponFeatured5Chance * 100) + "% of 5-star results, then guaranteed";
+            if (cfg.weaponFeatured4.Count > 0) s += "\nFeatured 4-stars: 50% of 4-star results";
+            var t = UI.Text(m, s, 26, UI.Ink, TextAnchor.UpperLeft);
+            UI.Size(t, -1, 200);
+            var ht = UI.Text(m, "Recent forges", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Size(ht, -1, 40);
+            var names = new List<string>();
+            var hist = Game.Save.weaponHistory;
+            for (int i = 0; hist != null && i < hist.Count && i < 30; i++)
+            {
+                WeaponData w = null;
+                foreach (var d in Game.DB.weapons) if (d != null && d.id == hist[i]) { w = d; break; }
+                if (w != null) names.Add("<color=#" + ColorUtilityHex(UI.RarityColor(w.rarity)) + ">" + w.displayName + "</color>");
+            }
+            var ht2 = UI.Text(m, names.Count > 0 ? string.Join(", ", names.ToArray()) : "None yet. Forges from before this update aren't listed.", 22, UI.Mute, TextAnchor.UpperLeft);
+            UI.Size(ht2, -1, 160);
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 220, 60);
         }
