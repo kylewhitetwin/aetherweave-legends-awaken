@@ -224,7 +224,9 @@ namespace Aetherweave
                     var h = Game.Owned(line.speaker.id);
                     int cos = line.costume >= 0 ? line.costume : h != null ? h.costume : 0;
                     speaker = line.speaker.ShortName;
-                    portrait = line.speaker.GetPortrait(cos);
+                    // the base outfit uses the expression busts; a costume keeps its own portrait
+                    var face = cos <= 0 ? line.speaker.Expression(line.emotion) : null;
+                    portrait = face != null ? face : line.speaker.GetPortrait(cos);
                     tint = line.speaker.GetTint(cos);
                     pitch = line.speaker.voicePitch;
                 }
@@ -239,6 +241,9 @@ namespace Aetherweave
             if (portrait != currentArt && portrait != null)
             {
                 currentArt = portrait;
+                // keep the picture's own shape: square portraits stay square, upright busts stay upright
+                float aspect = portrait.rect.height > 0 ? portrait.rect.width / portrait.rect.height : 1f;
+                art.rectTransform.sizeDelta = new Vector2(980f * Mathf.Clamp(aspect, 0.5f, 1.5f), 980f);
                 art.texture = UI.Faded(portrait);
                 art.uvRect = new Rect(0, 0, 1, 1);
                 if (art.texture == portrait.texture)
