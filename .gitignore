@@ -43,3 +43,7 @@ Tools/voice/out/
 # Placeholder music the owner supplied (commercial tracks: never commit or ship)
 /Assets/Aetherweave/Resources/Music/shop.mp3
 /Assets/Aetherweave/Resources/Music/shop.mp3.meta
+/Assets/Aetherweave/Resources/Music/lodge.ogg
+/Assets/Aetherweave/Resources/Music/lodge.ogg.meta
+/Assets/Aetherweave/Resources/Music/summon.ogg
+/Assets/Aetherweave/Resources/Music/summon.ogg.meta

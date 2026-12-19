@@ -7,6 +7,7 @@ namespace Aetherweave
 {
     public class SummonScreen : GameScreen
     {
+        public override AudioClip MusicClip { get { return Game.DB.SummonMusic; } }
         static int bannerIndex;
         static bool weaponMode;
         /// <summary>Set before navigating here to open the Fangforge weapon banner.</summary>

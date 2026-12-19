@@ -9,6 +9,7 @@ namespace Aetherweave
     /// <summary>Pick a hero to visit at the lodge.</summary>
     public class InteractScreen : GameScreen
     {
+        public override AudioClip MusicClip { get { return Game.DB.LodgeMusic; } }
         public override void Build()
         {
             var bg = UI.Cover(root, InteractRoomScreen.Background(), new Color(0.35f, 0.3f, 0.32f, 1f));
@@ -38,6 +39,7 @@ namespace Aetherweave
     /// <summary>A cosy room with one hero. Tap them for daily hearts, give treats, read their stories.</summary>
     public class InteractRoomScreen : GameScreen
     {
+        public override AudioClip MusicClip { get { return Game.DB.LodgeMusic; } }
         readonly CharacterData c;
         RawImage art;
         RectTransform artRt;
