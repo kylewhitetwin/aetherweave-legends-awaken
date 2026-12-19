@@ -1371,7 +1371,7 @@
  "stages": [
   {
    "id": "1-1",
-   "name": "Ruined Approach",
+   "name": "Tonatitlan Market",
    "chapter": 0,
    "level": 1,
    "boss": false,
@@ -1390,7 +1390,7 @@
     }
    ],
    "intro": "stage_1-1",
-   "outro": ""
+   "outro": "stage_1-1_out"
   },
   {
    "id": "1-2",
@@ -5824,46 +5824,316 @@
    "id": "stage_1-1",
    "owner": "",
    "episode": -1,
-   "title": "The Last Weaver",
-   "background": "ruins",
+   "title": "Into the Market",
+   "background": "market",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Grey light falls through the broken arches. Something squelches in the rubble.",
+     "text": "The west stairs spill into the market. Overturned stalls, scattered maize, a fruit cart on its side. Somewhere, a child is crying.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "In the middle of the plaza a huge crocodile stands between the crowd and a heaving mass of moss, swinging an awning pole like a club.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Weaver. You are awake at last. The ruins are crawling with Mosslings.",
+     "speaker": "bram",
+     "text": "Come on, then! Three summers undefeated in the Pit, and you think a pile of salad scares me?",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "hildergrant",
-     "text": "Moss that walks. And here I thought this morning could not get stranger.",
+     "speaker": "reyn",
+     "text": "More coming up through the canal gardens. And bats, with wings like embers.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Good! I was getting bored.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Wait, wait, don't hurt them! That's a Mossling. They're shy! They live in the deep groves. They never come this close to people!",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Shy things bite when they're cornered, Pip. Hold still, auntie. This will sting.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Pip turns, sees who is coming down the stairs, and nearly drops his broom.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Tezca?! What are you doing down here? You're supposed to be up at the temple!",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "I'm supposed to be a lot of things today. Are you hurt?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Not me. Them. Look at them, Tezca. They're not angry. They're scared. They never come this far.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "I know. We'll get them home somehow.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At a cacao stall beside you, a broad-shouldered man in a merchant's apron sets down a sack of beans and pulls a battered shield and sword from under the counter.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Young lord. You should be in the temple. And who is that?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Hector! You're not on duty today.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "When the drums sound, nobody here is off duty.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He shrugs off the apron.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "You're not from the Canopy, so I'll tell you. Every boy here is handed a sword before he's handed a trade. My father sold cacao and kept a spear behind this counter. So did his father.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Gate warden most days, cacao seller on my rest days. A warrior any day the city needs one.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A Mossling lurches out from under the fruit cart. Hector's shield meets it with a dull thump, and it tumbles back across the stones.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Lord Hector! I brought my broom!",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Hector turns a second Mossling aside.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I'm not a lord, Pip. And stay behind me.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A Cinder Bat dives at Linden. Bram's pole swats it out of the air in a spray of sparks.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Hah! See? I keep saying the Pit is good training!",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "The Pit is where you get hit in the face for money, Bram.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Exactly!",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Reyn drops from the rooftop, rolls, and sends the last Mossling scrambling back toward the canal.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Gently! Gently!",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "That was gently.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "For a moment the plaza goes still. Smoke drifts between the stalls. Everyone is breathing hard.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "She's safe. They're carrying her up to the temple.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "So. The Chief's son brings a stranger in strange clothes into the market, on the day the city burns.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Everyone, this is the Weaver. I brought the Weaver here. Through the Sunwheel.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "The Sunwheel? You turned it? Tezca, your father is going to have your hide for a cloak.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "The Weaver. Like the murals.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "What murals?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "In the sanctum. I mended a priest's hand there once and couldn't stop staring at them. A wheel of light, and someone stepping out of it. Someone from beyond the world.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Heroes gathered behind the Weaver, from places no one had ever seen. The Weaver never carried a spear. The Weaver guided them: where to stand, when to strike, whom to protect.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "The priests say that's why the warriors in the carving never fell. They had someone to guide them.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Stories.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Says the scout who reads stories in footprints.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "We will talk about all of this later, young lord. But if he trusts you, Weaver, I'll follow your call. For now.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Then here's something real. Something is driving the animals out of the jungle. There's smoke beyond the trees, toward the coast.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "The coast. Where the ships are.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Um. Everyone? Look.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Up the canal stairs comes another wave: Mosslings packed shoulder to shoulder, and above them Cinder Bats with wings like embers.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Weaver, please. Drive them back toward the jungle. Don't let anyone hurt them more than we have to.",
      "choices": []
     },
     {
      "kind": "Choice",
-     "speaker": "bartholomew",
-     "text": "",
+     "speaker": "bram",
+     "text": "Well, Weaver? You heard the stories. Are you all right giving the orders?",
      "choices": [
       {
-       "text": "Where did they come from?",
-       "reply": "The Aether threads were stolen. Where they snapped, beasts twisted into monsters."
+       "text": "Ready. Follow my lead.",
+       "reply": "Ha! Now that's a Weaver!"
       },
       {
-       "text": "Let's clear them out.",
-       "reply": "Spoken like a commander. Stay behind my shield."
+       "text": "I'll try.",
+       "reply": "Trying's all anyone does the first time. We'll make it look good."
       }
      ]
     },
     {
      "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Mend the threads, and the wilds calm again. Begin here.",
+     "speaker": "tezca",
+     "text": "I'm right here. I'll tell you what I know. Together, Weaver.",
      "choices": []
     }
    ]
@@ -7606,52 +7876,763 @@
    "id": "tut_prologue",
    "owner": "",
    "episode": -1,
-   "title": "The Weaver Wakes",
-   "background": "ruins",
+   "title": "Pulled Through",
+   "background": "void",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Silence. Then a heartbeat. Then threads of light, humming in the dark.",
+     "text": "You were somewhere ordinary, doing something ordinary. Later, you will never quite remember what.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then a light that had no business being there. A wheel of carved gold turned beneath you, and everything you knew fell away.",
+     "choices": []
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "sanctum",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Heat. Stone. Drums far below, and the sweet smoke of copal.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You lie at the foot of a great stone wheel, its rings glowing. Across from you kneels someone young in jade and gold feathers, hands shaking.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Easy, Weaver. You have slept a long time. I am Bartholomew, and I have waited for you.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Every hero is tied to this world by an Aether thread. Someone has stolen them. Where the threads snapped, beasts twisted into monsters.",
+     "speaker": "tezca",
+     "text": "It worked. It worked? Oh no. It worked.",
      "choices": []
     },
     {
      "kind": "Choice",
-     "speaker": "bartholomew",
-     "text": "",
+     "speaker": "tezca",
+     "text": "You're not what I asked for. I asked for a hero. Are you a hero?",
      "choices": [
       {
-       "text": "Who am I?",
-       "reply": "The Last Weaver. You can mend threads, and call heroes along them."
+       "text": "I don't know.",
+       "reply": "Me neither. I've never met one."
       },
       {
-       "text": "What do I do?",
-       "reply": "Mend the threads, one stage at a time. Every stage you clear opens new paths."
+       "text": "(Stay silent.)",
+       "reply": "Right. Of course. You must be terrified. I would be."
       }
      ]
     },
     {
      "kind": "Say",
-     "speaker": "pip",
-     "text": "Hi! I'm Pip! We kept watch while you slept. Me, Bram, Hector, Linden and Reyn. Mostly I watched the snacks.",
+     "speaker": "tezca",
+     "text": "You're in the Sun Temple of Tonatitlan, the heart of the Jade Canopy. You came out of the Sunwheel, because I turned it. My father told me never to.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "These five answered your call before you even woke. Lead them. I will teach you as we go.",
+     "speaker": "tezca",
+     "text": "Ships came from across the sea, and all he wants is to wait and watch. I couldn't just wait.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Stone grinds on stone. Slowly, the wheel's rings turn by themselves, until they face you.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "It's never moved on its own. Not for the priests. Not for Father. Not for me.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Its glow spills across the sanctum walls, and a carved mural wakes out of the dark, wrapping the whole room.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A wheel of light. A small figure stepping out of it. Behind the figure, a line of warriors in strange armour, from strange lands.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Every child in the Canopy is brought here once to see these. The priests call that one the Weaver. Someone from beyond the world, whose hands could turn the wheel.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "And I just pulled one out of it.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The last panel has been chiselled away. Only broken stone remains where the story should end.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Nobody knows how the story ends. Or nobody will tell me. Father, maybe. He's the one who forbade the wheel.",
+     "choices": []
+    },
+    {
+     "kind": "Name",
+     "speaker": "tezca",
+     "text": "What do they call you, where you come from?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "{name}. I'll remember it. But if the walls are right, then here you are the Weaver.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Footsteps. Torchlight in the doorway. A line of priests in white and turquoise stops dead.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "Tezca. Step away from the wheel.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "High Priestess, I can explain.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "The wheel is lit. The wheel has turned. And there is a stranger in the sanctum.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She looks at you, then at the mural.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "Gods of the dawn.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "Come, both of you. The Grand Chief must hear this from me, before he hears it from the city.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "No.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "No?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "I won't stand in front of him so he can tell me what I already know. I'll tell him myself, when I've shown him it was worth it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "Worth it. You speak as if this were a wager you placed with your own coin.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Ships are sitting off our coast, Itzel! Everyone keeps saying wait. Someone had to do something.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "So you did what felt right. I don't doubt that it felt right. That is exactly what frightens me.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "Listen to me. When a farmer follows his heart, he risks his own field. When a prince follows his heart, he risks every field in the land.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "You do not get to be brave only for yourself, Tezca. Every choice you make is made for people who were never asked, and they will live with it long after your courage has cooled.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "That is the weight of the jade you wear. It does not come off when it becomes inconvenient.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Then maybe it should! I'm tired of being told that doing nothing is the wise choice!",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "Doing nothing was never the choice. Doing it together was.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "I'm not going.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "You are.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Neither of them moves. Neither of them looks away.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "Enough.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The priests drop to their knees. In the doorway stands a jaguar in red and gold, a jade-edged macuahuitl at his side, and the sanctum seems to shrink around him.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "His eyes go to the wheel, its rings still glowing. Then to his son. Then, for one long, cold moment, to you.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "Tell me I am wrong. Tell me the wheel lit itself.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Father...",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "The Sunwheel is forbidden. Not discouraged. Not unwise. Forbidden, by my word and by my father's before me. And you waited until the temple slept and turned it like a child's toy.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "It wasn't like that! The ships are still out there, and you keep saying we'll watch and wait, and I thought if I could bring help...",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "You thought.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "If you would only listen for once...",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "I am done listening for today. The council is gathering. You will both come. Now.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Yes, Father.",
+     "choices": []
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "council",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The council chamber stands open to the sky: jade pillars, red banners, and a ring of stone seats, every one of them filled.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam takes the seat at its head. He does not invite his son to sit.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "Speak plainly, all of you. My son has turned the Sunwheel. Tell me what it costs.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "The wheel does not wake alone, Grand Chief. When it was broken, long ago, its twenty day-sign shards were scattered. Each one has slept since.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "Turning the heart wakes them all. Every shard, wherever it lies, can summon again.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "All of them?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "All of them.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Yaotl",
+     "text": "And we know where some of them lie. One on the Coast. One in the Maizecrown Republic. In the hands of lords who already resent the tribute we take from them.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Ameyal",
+     "text": "And the ships did not come here by chance. If the invaders hold even one shard, this morning they were handed the power to call warriors of their own.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Yaotl",
+     "text": "Our neighbours are restless. A foreign army waits on our border. And today every one of them can summon.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "Nothing that comes through a shard can be foreseen. Not who, not when, not whose side they take.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Yaotl",
+     "text": "The young lord did not light one fire, Grand Chief. He lit twenty.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca's shoulders fold in. His hands are shaking again, and this time he cannot make them stop.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "I didn't... I only wanted help. I didn't know it would give it to them too.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "I thought if I could bring just one hero, we wouldn't have to be afraid anymore.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "His voice breaks on the last word. The chamber goes quiet.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "name": "Yaotl",
+     "text": "And you, stranger. You were there. Have you anything to say for him?",
+     "choices": [
+      {
+       "text": "He was trying to protect his people.",
+       "reply": "Good intentions have burned more cities than cruelty ever has, stranger.",
+       "jump": "defended"
+      },
+      {
+       "text": "(Stay silent.)",
+       "reply": "",
+       "jump": "silent"
+      }
+     ]
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "defended",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca looks up at you, surprised.",
+     "choices": []
+    },
+    {
+     "kind": "Jump",
+     "speaker": "",
+     "text": "",
+     "label": "council_on",
+     "choices": []
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "silent",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You hold your tongue. Tezca glances at you, then back at the floor.",
+     "choices": []
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "council_on",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam rises. For a moment he is the Grand Chief, and every eye follows him. Then he crosses the floor, kneels in front of his son, and is only a father.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "Look at me, little sun.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "You were frightened. So am I. I have been frightened since the first sail appeared. I have only had more years to learn to hide it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "You don't hide it. You just decide, and everyone does what you say. I can't choose what to eat for breakfast without someone telling me what a prince should do.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam lets out a tired breath, almost a laugh.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "Fifteen summers. You came of age this spring, and the very next moon, sails appeared on our shore.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "The day they came, I put the whole Canopy on your shoulders. Every lesson became \"the prince must.\" Every door became \"the prince cannot.\" I never asked whether you could carry it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "No one asked me either, at your age. I swore I would do better by you.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "I'm sorry. I'm so sorry.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He rests a hand on his son's head.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "I know. What is done is done. No one can unturn the wheel.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "But a fire that is lit can still be tended. If the shards are awake, they can be found, and held, and kept from the wrong hands.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "We will make this right, together. Stand tall, little sun. If you are going to carry this, carry it on your feet.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca wipes his eyes and stands. Balam rises with him, and the Grand Chief returns to his face.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "name": "Balam",
+     "text": "And you, stranger. My son pulled you into this. What are you?",
+     "choices": [
+      {
+       "text": "I don't know. I was just here.",
+       "reply": "An honest answer. Rarer in this chamber than you would think."
+      },
+      {
+       "text": "Your son says I'm the Weaver.",
+       "reply": "My son says a great many things."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "The wheel turned toward this one, Grand Chief. I saw it. It has not done that in any priest's lifetime. The walls...",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Yaotl",
+     "text": "The walls also have a missing panel, Priestess. Ask yourself why.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "Enough. Whatever the Weaver is, the Weaver stays where I can see...",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A conch horn sounds. Then another. Then drums from the lower city, fast and ragged.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A runner stumbles into the chamber, scratched and breathless.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Runner",
+     "text": "Grand Chief! Beasts in the lower city! Out of the jungle, dozens of them, through the canal gardens and into the market!",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Yaotl",
+     "text": "Beasts? The jungle keeps to itself. It always has.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Runner",
+     "text": "Not today. They're running like the forest is on fire behind them.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "Yaotl, the eastern gate, every spear you have. Itzel, open the temple to anyone who needs shelter.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "Tezca. Stay in the temple with the Weaver. Please. Today of all days, let me know where you are.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "But Father...",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "Inside.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "And he is gone in a sweep of red and gold, warriors falling in behind him.",
+     "choices": []
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "steps",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "From the temple steps the whole city spreads out below: terraces, canals, the bright roofs of the market. Smoke curls up from its stalls.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The warriors stream east, toward the gate. The market lies west. No one is going west.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "They're all going to the gate. But the beasts are already in the market, and there's no one there.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca",
+     "text": "He asked me to stay. He said please. He has never said please to me. What would you do?",
+     "choices": [
+      {
+       "text": "Stay.",
+       "reply": "I can't. Not when I can see them from here."
+      },
+      {
+       "text": "Your people need you.",
+       "reply": "Yes. They do."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "I won't make you follow me. You didn't choose any of this.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "But the walls showed the Weaver leading warriors. If that's what you are, I think I need you.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Down the west stairs. Quickly, before anyone stops us.",
      "choices": []
     }
    ]
@@ -7660,31 +8641,66 @@
    "id": "tut_summon",
    "owner": "",
    "episode": -1,
-   "title": "First Threads",
-   "background": "camp",
+   "title": "Turning the Wheel",
+   "background": "sanctum",
    "lines": [
     {
-     "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Two threads mended. Feel that? The Loom of the world remembers you.",
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The next morning, the sanctum. The Sunwheel still glows, its rings turned toward you as if it has been waiting.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "A Weaver can pull on a thread and call a hero across it. We call it summoning.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Take this spool of First Threads. Ten summons, and the tenth brings a hero you choose. Choose with care: he will fight beside you for a long time.",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "The Grand Chief has given his word. The wheel may turn again, but only in the Weaver's hands, and only within these walls.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "Ooh, a new friend! Pick someone fun! Or someone strong! Or someone fun AND strong!",
+     "text": "He said that? After everything?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "He said the shards are awake whether we like it or not. If our enemies can call warriors, the Canopy will not stand alone.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "Weaver, place your hands on the outer ring. The wheel reaches across worlds and times and calls whoever answers. We name that summoning.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "That's what I did. Badly. You'll do it properly.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "The temple has kept an offering for a day like this: the First Light. Ten summons. On the tenth, the wheel brings the hero you choose.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "Choose with care. He will fight beside you for a long time.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Someone strong. Someone who can stand beside Father's warriors. And maybe someone fun.",
      "choices": []
     }
    ]
@@ -7694,36 +8710,46 @@
    "owner": "",
    "episode": -1,
    "title": "The Open Banners",
-   "background": "camp",
+   "background": "sanctum",
    "lines": [
     {
      "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "The First Threads are spent. From now on you summon on the open banners.",
+     "speaker": "tezca",
+     "text": "They came. They actually came, and nothing went wrong.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "bartholomew",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "Nothing yet. From now on, you summon on the open banners.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Itzel",
      "text": "Each summon costs 100 Aether Gems or one Summon Ticket. Ten at once costs 1,000 gems.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Every summon is at least a 3-star. A 4-star comes at least every 10 summons, and a 5-star by summon 50 at the latest. We call that pity, and it carries over between visits.",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "Every summon is at least a 3-star. A 4-star comes at least every 10 summons, and a 5-star by summon 50. We call that pity: the wheel locks on, and it remembers between visits.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "A limited banner features one 5-star hero. When a 5-star comes, there is a 50% chance it is him. If it is not, the next 5-star surely will be.",
+     "speaker": "",
+     "name": "Itzel",
+     "text": "A limited banner features one 5-star hero. When a 5-star comes, there is a 50% chance it is him. If not, the next 5-star surely will be.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Every summon also leaves Moonglints behind. Trade them for tickets in the rebate exchange. Clearing stages for the first time pays gems, and so does logging in each day.",
+     "speaker": "tezca",
+     "text": "And every summon leaves Moonglints behind, little sparks from the wheel. Trade them for tickets in the rebate exchange. First clears and daily logins pay gems too.",
      "choices": []
     }
    ]
@@ -8270,6 +9296,246 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "By evening, the camp is covered in flour, the bread is lopsided, and Brannoc is smiling the way he did before the threads.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_1-1_out",
+   "owner": "",
+   "episode": -1,
+   "title": "A Room in the Palace",
+   "background": "market",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The last Mossling slips away down the canal stairs, back toward the trees. The market is quiet. Wrecked, but quiet.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "They're going home. Good.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He sits down hard on an overturned basket.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Well fought, all of you. Young lord, the streets are safe. Go home before your father finds the temple empty.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "He'll find out anyway. He always does. Come on, Weaver. You can't sleep in the market.",
+     "choices": []
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "palace",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Evening falls over Tonatitlan. Lanterns flicker along the palace terraces as Tezca leads you through halls of painted stone.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Ollin",
+     "text": "Young master! There you are! The whole palace has been... Oh. Oh my.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Ollin, this is the Weaver, my guest. Can you make up the east room?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Ollin",
+     "text": "The east room? It can be ready. It will be ready. Give me a moment, young master. Perhaps two.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Ollin has looked after me since I was born. He worries about everything.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Ollin",
+     "text": "I heard that, young master.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He bustles off. Before long, you are standing in a small, warm room: a woven mat, a jug of cool water, and a window full of stars over the canals.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "It's not much. But it's yours for as long as you need it.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He lingers in the doorway.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "I pulled you out of your world without asking. Whatever happens now, you're my responsibility. I promise you that.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "There has to be a reason the wheel chose you. I don't know it yet, but I want to find out.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "You must have so many questions. Ask me anything.",
+     "choices": []
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "ask",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca",
+     "text": "",
+     "choices": [
+      {
+       "text": "What is a Weaver?",
+       "reply": "The priests say a Weaver comes from beyond the world and can guide the Sunwheel and the heroes it calls. In the murals the Weaver never fights alone. Heroes gather around them. I used to stare at that wall for hours.",
+       "jump": "ask"
+      },
+      {
+       "text": "What is the Sunwheel?",
+       "reply": "The great stone in the sanctum. It counts days and years, but the priests say it counts worlds too. Turned the right way, it opens a door to another place, or another time. Long ago it was broken, and twenty shards were lost. Until today they were all asleep.",
+       "jump": "ask"
+      },
+      {
+       "text": "Why are you an animal?",
+       "reply": "An animal?",
+       "jump": "human"
+      },
+      {
+       "text": "Can I go home?",
+       "reply": "I don't know how. Not yet. But if that's what you want, I swear I'll find a way.",
+       "jump": "ask"
+      },
+      {
+       "text": "I'm tired. Let's talk tomorrow.",
+       "reply": ""
+      }
+     ]
+    },
+    {
+     "kind": "Jump",
+     "speaker": "",
+     "text": "",
+     "label": "night",
+     "choices": []
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "human",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "His face goes hot, and he tugs at his feathers.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Well, yes. Everyone is. Jaguars, axolotls, crocodiles... I thought you were one too. A strange one, without much fur.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'm kind of an animal. A human.",
+       "reply": "Hu-man?"
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He tries the word again, slowly.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Human. I've never heard of one. Then you might be the only human in the whole world.",
+     "choices": []
+    },
+    {
+     "kind": "Jump",
+     "speaker": "",
+     "text": "",
+     "label": "ask",
+     "choices": []
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "night",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Of course. It's been the longest day of my life, and I didn't even fall out of a wheel.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca",
+     "text": "Tomorrow we go back to the sanctum. Itzel will want to see you. Good night, Weaver. Sleep well.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The door slides shut. Outside, the canals whisper, and somewhere far off a drum keeps time with the stars.",
      "choices": []
     }
    ]

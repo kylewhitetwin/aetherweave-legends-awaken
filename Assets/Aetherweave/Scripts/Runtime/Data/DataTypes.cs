@@ -10,7 +10,7 @@ namespace Aetherweave
     public enum Personality { Cute, Cool, Edgy, Muscular, Suave, Princely, Honorable, Roguish }
     public enum SkillType { Strike, Blast, Hex, Pounce, Guard, Heal, Rally, Venom, Shock, Hinder, Riposte, Trick, Inspire }
     public enum UltimateType { Nova, Execute, Frenzy, Eclipse, Sanctuary, Bulwark, Plague, Storm, Stasis, Anthem, Gambit, Flourish }
-    public enum StoryLineKind { Say, Narrate, Choice, Background, Sfx, Label, Jump, End }
+    public enum StoryLineKind { Say, Narrate, Choice, Background, Sfx, Label, Jump, End, Name }
     public enum MusicTrack { None, Home, Battle, Story, Custom }
     public enum StatKind { HP, ATK, DEF, SPD }
     public enum MonsterTrait { None, Drain, Harden, Sunder, Weaken, TwinStrike, Enrage }

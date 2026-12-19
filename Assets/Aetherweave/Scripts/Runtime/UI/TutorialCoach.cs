@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace Aetherweave
 {
     /// <summary>
-    /// The tutorial on screen. Bartholomew's panel explains, a spotlight shows what to tap (taps elsewhere are
+    /// The tutorial on screen. Tezca's panel explains, a spotlight shows what to tap (taps elsewhere are
     /// blocked during a step), and story scenes carry the plot. Lessons start by themselves when their feature
     /// unlocks. UI code registers tap targets with Mark(key, button); game code reports events with Tutorial.Signal.
     /// </summary>
@@ -91,9 +91,9 @@ namespace Aetherweave
                 beats =
                 {
                     Scene("tut_prologue"),
-                    Tap("nav_Campaign", "The Campaign shows where the threads are torn. Open it."),
-                    Tap("stage_1-1", "Every stage you clear mends a thread and opens something new. Start with the first."),
-                    Tap("stage_battle", "Your five heroes are ready. Into battle!"),
+                    Tap("nav_Campaign", "Monsters are loose in Tonatitlan. Open the Campaign."),
+                    Tap("stage_1-1", "Every stage you clear pushes them back and opens something new. The market first!"),
+                    Tap("stage_battle", "Your five heroes are ready. I'm right behind you. Into battle!"),
                 }
             });
             // 2. after 1-1: levelling
@@ -105,10 +105,11 @@ namespace Aetherweave
                 {
                     Fanfare(Feature.LevelUp),
                     Act(() => { S.tonics += 6; S.gold += 2000; Game.Commit(); GameRoot.I.Toast("+6 Wild Tonics · +2,000 gold"); }),
+                    Say("The stallholders wouldn't let us leave without these. Six Wild Tonics and 2,000 gold, for saving the market."),
                     Tap("nav_Heroes", "Heroes grow stronger with every level. Open Heroes."),
-                    Tap("hero_pip", "Let's start with Pip."),
+                    Tap("hero_pip", "Pip fought with a broom. Let's start with him."),
                     Tap("hero_tonic", "A Wild Tonic gives 400 EXP. Use one on Pip. Train does the same for gold."),
-                    Say("Each level raises HP, ATK, DEF and SPD. Clearing a stage for the first time also gives double EXP. Share the other Tonics with the team whenever you like."),
+                    Say("Each level raises HP, ATK, DEF and SPD. The first clear of a stage gives double EXP. Share the other Tonics with the team whenever you like."),
                 }
             });
             // 3. after 1-2: the beginner banner, the open banners, then Build Team
@@ -123,7 +124,7 @@ namespace Aetherweave
                     Tap("nav_Summon", "Open Summon."),
                     Unless(Tap("beginner_choose", "First, choose the hero your tenth summon will bring."), () => Tutorial.Pick != null),
                     Unless(Wait("beginner_picked", null, null), () => Tutorial.Pick != null),
-                    Unless(Tap("beginner_pull", "Now summon! The First Threads are free."), () => !Tutorial.BeginnerAvailable),
+                    Unless(Tap("beginner_pull", "Now turn the wheel! The First Light is free."), () => !Tutorial.BeginnerAvailable),
                     Unless(Wait("beginner_done", null, null), () => !Tutorial.BeginnerAvailable && !GameRoot.I.OverlayOpen),
                     Scene("tut_banners"),
                     Tap("nav_Heroes", "Let's put your new hero in the team. Open Heroes."),
@@ -418,15 +419,15 @@ namespace Aetherweave
             var mask = UI.Image(ring.transform, Color.white, UI.Circle, "Mask");
             UI.Fill(mask.rectTransform, 4, 4, 4, 4);
             mask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
-            var bart = Game.DB != null ? Game.DB.Character("bartholomew") : null;
-            guide = UI.Image(mask.transform, Color.white, bart != null ? bart.portrait : null, "Guide");
+            var tezca = Game.DB != null ? Game.DB.Character("tezca") : null;
+            guide = UI.Image(mask.transform, Color.white, tezca != null ? tezca.portrait : null, "Guide");
             guide.preserveAspect = true;
             UI.Fill(guide.rectTransform, -10, -30, -10, 0);
             panelText = UI.Text(panel, "", 26, UI.Ink, TextAnchor.MiddleLeft);
             UI.Fill(panelText.rectTransform, 180, 16, 30, 16);
             nextBtn = UI.Button(panel, "Next", () => { if (lesson != null && beat < lesson.beats.Count && lesson.beats[beat].kind == Kind.Say) Next(); }, BtnStyle.Gold, 24);
             UI.Place(nextBtn.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-20, 16), new Vector2(150, 54));
-            skipBtn = UI.Button(panel, "Skip tutorial", () => GameRoot.I.Confirm("Skip the tutorial?", "Bartholomew stops guiding you. Features still open as you clear stages, your free summons stay, and the Weaver's Codex in Account explains everything.", "Skip", SkipAll), BtnStyle.Ghost, 18);
+            skipBtn = UI.Button(panel, "Skip tutorial", () => GameRoot.I.Confirm("Skip the tutorial?", "Tezca stops guiding you. Features still open as you clear stages, your free summons stay, and the Weaver's Codex in Account explains everything.", "Skip", SkipAll), BtnStyle.Ghost, 18);
             UI.Place(skipBtn.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-12, -10), new Vector2(170, 40));
             Hide();
         }
@@ -592,7 +593,7 @@ namespace Aetherweave
             var br = GameRoot.ButtonRow(m);
             if (Tutorial.Active && I != null) UI.Size(UI.Button(br, "Skip tutorial", () => { GameRoot.I.CloseModal(); I.SkipAll(); }, BtnStyle.Dark, 22), 240, 60);
             if (!Tutorial.Active && Game.Save.tutorialVersion >= 1 && Game.Save.tutorialSkipped && !Game.Save.allUnlocked)
-                UI.Size(UI.Button(br, "Turn guidance back on", () => { Game.Save.tutorialSkipped = false; Game.Commit(); GameRoot.I.CloseModal(); GameRoot.I.Toast("Bartholomew will guide you again"); }, BtnStyle.Dark, 22), 340, 60);
+                UI.Size(UI.Button(br, "Turn guidance back on", () => { Game.Save.tutorialSkipped = false; Game.Commit(); GameRoot.I.CloseModal(); GameRoot.I.Toast("Tezca will guide you again"); }, BtnStyle.Dark, 22), 340, 60);
             UI.Size(UI.Button(br, "Close", GameRoot.I.CloseModal, BtnStyle.Gold), 200, 60);
         }
 

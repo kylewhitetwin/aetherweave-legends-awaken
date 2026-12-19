@@ -49,7 +49,7 @@ namespace Aetherweave
             if (open) TutorialCoach.Mark("stage_" + s.id, UI.Click(card, () =>
             {
                 // during the tutorial, new features are shown before the next stage
-                if (TutorialCoach.I != null && TutorialCoach.I.Pending()) { GameRoot.I.Toast("Bartholomew has something new to show you first"); return; }
+                if (TutorialCoach.I != null && TutorialCoach.I.Pending()) { GameRoot.I.Toast("Tezca has something new to show you first"); return; }
                 Prepare(s);
             }));
         }

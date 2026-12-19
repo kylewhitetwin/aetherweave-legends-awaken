@@ -167,6 +167,12 @@ namespace Aetherweave
                     case StoryLineKind.End:
                         i = scene.lines.Count;
                         break;
+                    case StoryLineKind.Name:
+                        // the player names themselves: the name becomes the account name ({name} in later lines)
+                        if (!string.IsNullOrEmpty(line.text)) yield return Show(line, line.text, false);
+                        skipping = false;
+                        yield return AskName();
+                        break;
                     case StoryLineKind.Choice:
                         if (!string.IsNullOrEmpty(line.text)) yield return Show(line, line.text, false);
                         skipping = false;
@@ -192,8 +198,17 @@ namespace Aetherweave
             if (f != null) f.aspectRatio = s.rect.width / s.rect.height;
         }
 
+        /// <summary>Puts the player's name into a line written with {name}.</summary>
+        static string Personal(string text)
+        {
+            if (string.IsNullOrEmpty(text) || !text.Contains("{name}")) return text;
+            string n = Game.Save != null && !string.IsNullOrEmpty(Game.Save.playerName) ? Game.Save.playerName : "Weaver";
+            return text.Replace("{name}", n);
+        }
+
         IEnumerator Show(StoryLine line, string text, bool narration)
         {
+            text = Personal(text);
             string speaker = "";
             Sprite portrait = currentArt;
             Color tint = Color.white;
@@ -228,7 +243,9 @@ namespace Aetherweave
                     art.uvRect = new Rect(tr.x / portrait.texture.width, tr.y / portrait.texture.height, tr.width / portrait.texture.width, tr.height / portrait.texture.height);
                 }
             }
-            float a = currentArt != null ? 1 : 0;
+            // a named speaker who is not a hero or monster (Itzel, Balam...) has no portrait yet: show no one
+            bool unseen = !narration && line.speaker == null && line.enemySpeaker == null;
+            float a = currentArt != null && !unseen ? 1 : 0;
             art.color = narration ? new Color(0.5f * tint.r, 0.5f * tint.g, 0.55f * tint.b, a) : new Color(tint.r, tint.g, tint.b, a);
             if (!narration) talkBounce = 1f;
             plate.gameObject.SetActive(!string.IsNullOrEmpty(speaker));
@@ -277,11 +294,38 @@ namespace Aetherweave
             for (int i = 0; i < line.choices.Count; i++)
             {
                 int k = i;
-                var b = UI.Button(choiceBox, line.choices[i].text, () => { choice = k; log.Add("<color=#ffc54a>› " + line.choices[k].text + "</color>"); AudioManager.I.Sfx("heart"); }, BtnStyle.Dark, 30);
+                string label = Personal(line.choices[i].text);
+                var b = UI.Button(choiceBox, label, () => { choice = k; log.Add("<color=#ffc54a>› " + label + "</color>"); AudioManager.I.Sfx("heart"); }, BtnStyle.Dark, 30);
                 UI.Size(b, 900, 76);
             }
             while (choice < 0 && IsOpen) yield return null;
             if (IsOpen) UI.Clear(choiceBox);
+        }
+
+        /// <summary>A name box over the scene. Empty or cancelled keeps "Weaver".</summary>
+        IEnumerator AskName()
+        {
+            UI.Clear(choiceBox);
+            AudioManager.I.Sfx("choice");
+            var panel = UI.Panel(choiceBox, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.96f));
+            UI.Outline(panel, UI.Gold, 2);
+            UI.Size(panel, 900, 250);
+            UI.VLayout(panel, 14, 24, TextAnchor.MiddleCenter);
+            var head = UI.Text(panel.transform, "Your name", 26, UI.Gold, TextAnchor.MiddleCenter, true);
+            UI.Size(head, -1, 36);
+            string start = Game.Save != null && Game.Save.playerName != "Weaver" ? Game.Save.playerName : "";
+            var field = AccountScreen.TextField(panel.transform, start, "Weaver", 16);
+            bool done = false;
+            UI.Size(UI.Button(panel.transform, "That's me", () => done = true, BtnStyle.Gold, 28), 280, 68);
+            while (!done && IsOpen) yield return null;
+            if (!IsOpen) yield break;
+            string n = field.text != null ? field.text.Trim() : "";
+            if (n.Length == 0) n = "Weaver";
+            Game.Save.playerName = n;
+            Game.Commit();
+            log.Add("<color=#ffc54a>› " + n + "</color>");
+            AudioManager.I.Sfx("heart");
+            UI.Clear(choiceBox);
         }
 
         IEnumerator Finish()
@@ -377,7 +421,7 @@ namespace Aetherweave
         {
             if (hidden && k != KeyCode.Escape) { SetHidden(false); return; }
             if (k == KeyCode.Escape) Close(true);
-            else if (choice < 0 && choiceBox != null && choiceBox.childCount > 0) return;
+            else if (choiceBox != null && choiceBox.childCount > 0) return;
             else Advance();
         }
 
