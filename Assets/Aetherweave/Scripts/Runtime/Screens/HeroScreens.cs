@@ -14,6 +14,14 @@ namespace Aetherweave
 
         public static bool Active { get { return rarityF > 0 || elementF >= 0 || persF >= 0; } }
 
+        /// <summary>The picked element and class in words, under the filters: picked ones in gold, "All" in grey.</summary>
+        public static string Summary()
+        {
+            string el = elementF >= 0 ? "<color=#ffc54a>" + ElementInfo.Name((Element)elementF) + "</color>" : "All elements";
+            string cl = persF >= 0 ? "<color=#ffc54a>" + ClassInfo.Name(ClassInfo.Of((Personality)persF)) + "</color>" : "All classes";
+            return el + "  ·  " + cl;
+        }
+
         /// <summary>The filter panel. ownedToggle shows the "Owned only" chip (the Heroes list); Build Team lists owned heroes only.</summary>
         public static void Panel(Transform content, Action rebuild, bool ownedToggle, Func<CharacterData, bool> counted)
         {
@@ -122,7 +130,6 @@ namespace Aetherweave
         {
             var content = UI.Scroll(root, 14, 36);
             Widgets.HeroTabs(content, 0);
-            int owned = Game.Save.heroes.Count;
             HeroFilter.Panel(content, Rebuild, true, c => true);
 
             var list = new List<CharacterData>();
@@ -130,7 +137,7 @@ namespace Aetherweave
             list.Sort(HeroFilter.Compare);
             HeroDetailScreen.Browse = new List<string>();
             foreach (var c in list) HeroDetailScreen.Browse.Add(c.id);
-            var info = UI.Text(content, list.Count + " heroes" + (HeroFilter.Active || HeroFilter.ownedOnly ? " match these filters" : "") + "  ·  " + owned + " of " + Game.DB.characters.Count + " recruited", 22, UI.Mute);
+            var info = UI.Text(content, HeroFilter.Summary(), 22, UI.Mute);
             UI.Size(info, -1, 30);
             // big cards, as many across as the screen is wide (wide phones fit more)
             var grid = Widgets.GridOf(content, UI.Phone ? new Vector2(270, 360) : new Vector2(228, 304), list.Count, Mathf.Max(1800f, ScreenFit.Width - 100f));
@@ -962,7 +969,7 @@ namespace Aetherweave
             var owned = new List<CharacterData>();
             foreach (var oc in Game.OwnedCharacters()) if (HeroFilter.Match(oc, false)) owned.Add(oc);
             owned.Sort(HeroFilter.Compare); // favourites first, then the chosen sort
-            var info = UI.Text(content, owned.Count + " heroes" + (HeroFilter.Active ? " match these filters" : ""), 22, UI.Mute);
+            var info = UI.Text(content, HeroFilter.Summary(), 22, UI.Mute);
             UI.Size(info, -1, 30);
             var grid = Widgets.GridOf(content, new Vector2(200, 268), owned.Count, 1800);
             foreach (var c in owned)
