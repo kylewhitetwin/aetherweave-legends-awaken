@@ -23,8 +23,27 @@ namespace Aetherweave
         public static string Summary()
         {
             string el = elementF >= 0 ? "<b><color=#" + (elementF < ElementHex.Length ? ElementHex[elementF] : "ffc54a") + ">" + ElementInfo.Name((Element)elementF) + "</color></b>" : "All elements";
-            string cl = persF >= 0 ? "<b><color=#" + (persF < ClassHex.Length ? ClassHex[persF] : "ffc54a") + ">" + ClassInfo.Name(ClassInfo.Of((Personality)persF)) + "</color></b>" : "All classes";
+            string cl = "All classes";
+            if (persF >= 0)
+            {
+                var role = ClassInfo.Of((Personality)persF);
+                cl = role == Role.Specialist ? "<b>" + Rainbow(ClassInfo.Name(role)) + "</b>"   // the class that wields any weapon gets every colour
+                    : "<b><color=#" + (persF < ClassHex.Length ? ClassHex[persF] : "ffc54a") + ">" + ClassInfo.Name(role) + "</color></b>";
+            }
             return el + "  ·  " + cl;
+        }
+
+        /// <summary>Colours each letter along a rainbow, red to violet.</summary>
+        static string Rainbow(string text)
+        {
+            var sb = new System.Text.StringBuilder();
+            int n = Mathf.Max(1, text.Length - 1);
+            for (int i = 0; i < text.Length; i++)
+            {
+                var c = Color.HSVToRGB(0.83f * i / n, 0.6f, 1f);
+                sb.Append("<color=#").Append(SummonScreen.ColorUtilityHex(c)).Append('>').Append(text[i]).Append("</color>");
+            }
+            return sb.ToString();
         }
 
         /// <summary>The filter panel. ownedToggle shows the "Owned only" chip (the Heroes list); Build Team lists owned heroes only.</summary>
