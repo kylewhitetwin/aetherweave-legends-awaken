@@ -11820,6 +11820,126 @@
    "icon": "wpn_sig_ozric"
   },
   {
+   "id": "sig_corin",
+   "name": "Ashvale Ember Censer",
+   "rarity": 3,
+   "type": "Staff",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "Healing",
+     "value": 0.138
+    },
+    {
+     "kind": "HPPct",
+     "value": 0.066
+    }
+   ],
+   "owner": "corin",
+   "cls": "Healer",
+   "any": false,
+   "bestFor": "Best for Corin: bigger heals and a little more HP so the medic stays on his feet.",
+   "desc": "Corin's signature ember censer.",
+   "pool": true,
+   "icon": "wpn_sig_corin"
+  },
+  {
+   "id": "sig_kesh",
+   "name": "Sandmaw Stinger Darts",
+   "rarity": 3,
+   "type": "Dagger",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "StatusChance",
+     "value": 0.082
+    },
+    {
+     "kind": "SkillPower",
+     "value": 0.11
+    }
+   ],
+   "owner": "kesh",
+   "cls": "Afflictor",
+   "any": false,
+   "bestFor": "Best for Kesh: status chance and skill power so every dart leaves venom behind.",
+   "desc": "Kesh's signature stinger darts.",
+   "pool": true,
+   "icon": "wpn_sig_kesh"
+  },
+  {
+   "id": "sig_thane",
+   "name": "Mossback Barkheart Shield",
+   "rarity": 4,
+   "type": "Shield",
+   "atk": 42,
+   "mods": [
+    {
+     "kind": "HPPct",
+     "value": 0.135
+    },
+    {
+     "kind": "DamageReduction",
+     "value": 0.06
+    }
+   ],
+   "owner": "thane",
+   "cls": "Tank",
+   "any": false,
+   "bestFor": "Best for Thane: HP and damage reduction for a guard who never gives ground.",
+   "desc": "Thane's signature living-bark shield.",
+   "pool": true,
+   "icon": "wpn_sig_thane"
+  },
+  {
+   "id": "sig_lumen",
+   "name": "Pell Starstring Lyre",
+   "rarity": 4,
+   "type": "Lute",
+   "atk": 42,
+   "mods": [
+    {
+     "kind": "StartEnergy",
+     "value": 15.0
+    },
+    {
+     "kind": "UltPower",
+     "value": 0.15
+    }
+   ],
+   "owner": "lumen",
+   "cls": "Support",
+   "any": false,
+   "bestFor": "Best for Lumen: starting energy and ultimate power to open with his Constellation Overture.",
+   "desc": "Lumen's signature starlight lyre.",
+   "pool": true,
+   "icon": "wpn_sig_lumen"
+  },
+  {
+   "id": "sig_garrick",
+   "name": "Cindermane Forge Hammer",
+   "rarity": 4,
+   "type": "Hammer",
+   "atk": 42,
+   "mods": [
+    {
+     "kind": "ATKPct",
+     "value": 0.09
+    },
+    {
+     "kind": "DamageReduction",
+     "value": 0.06
+    }
+   ],
+   "owner": "garrick",
+   "cls": "Tank",
+   "any": false,
+   "bestFor": "Best for Garrick: ATK for his forge strike and damage reduction to hold the line.",
+   "desc": "Garrick's signature forge hammer.",
+   "pool": true,
+   "icon": "wpn_sig_garrick"
+  },
+  {
    "id": "g_oakheart",
    "name": "Oakheart Aegis",
    "rarity": 4,
