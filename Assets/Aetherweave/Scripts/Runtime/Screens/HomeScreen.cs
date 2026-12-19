@@ -67,24 +67,58 @@ namespace Aetherweave
 
         void BuildCorner()
         {
-            var bar = UI.Node("Corner", root);
-            // a column down the left edge, clear of the companion's speech bubble
-            bool path = WeaversPath.Available;
+            // a column down the left edge, clear of the companion's speech bubble; the arrow under it folds it away
+            var corner = UI.Node("Corner", root);
             float bw = UI.Phone ? 132 : 110, bh = UI.Phone ? 106 : 84;
-            UI.Place(bar, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(bw, (path ? 4 : 3) * bh + (path ? 3 : 2) * 14));
-            UI.VLayout(bar, 14);
-            if (path)
+            UI.Place(corner, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(bw, 10));
+            var buttons = new List<RectTransform>();
+            bool anyDot = false;
+            if (WeaversPath.Available)
             {
                 // the Weaver's Path: the 7-day beginner missions
-                var pb = RoundIcon(bar, "nav_campaign", "Path", WeaversPathUI.Show);
-                int ready = WeaversPath.Claimable();
-                if (ready > 0) Relic.GemDot(pb.transform); // something to claim: a red gem, not a number
+                var pb = RoundIcon(corner, "nav_campaign", "Path", WeaversPathUI.Show);
+                if (WeaversPath.Claimable() > 0) { Relic.GemDot(pb.transform); anyDot = true; } // something to claim: a red gem, not a number
+                buttons.Add(pb.GetComponent<RectTransform>());
             }
-            RoundIcon(bar, "background", "Backdrop", PickBackground);
-            RoundIcon(bar, "login", "Login", () => { if (Unlocks.Gate(Feature.Login)) ShowLogin(Game.Save.loginDay, false); });
-            var mail = RoundIcon(bar, "mail", "Mail", MailUI.Show);
-            int waiting = MailSys.Waiting;
-            if (waiting > 0) Relic.GemDot(mail.transform);
+            // Daily Missions: a dropdown beside the button (opens with the Events tab, at stage 1-6)
+            Button mb = null;
+            Image missionDot = null;
+            mb = RoundIcon(corner, "daily", "Missions", () =>
+            {
+                if (!Unlocks.Has(Feature.Events))
+                {
+                    AudioManager.I.Sfx("debuff");
+                    var r = Unlocks.Of(Feature.Events);
+                    GameRoot.I.Toast(r != null ? "Clear stage " + r.stage + " to unlock Daily Missions" : "Locked");
+                    return;
+                }
+                DailyMissionsUI.Show(mb.GetComponent<RectTransform>(), () =>
+                {
+                    if (missionDot != null) missionDot.gameObject.SetActive(DailyMissions.Claimable > 0);
+                });
+            });
+            Unlocks.Badge(mb, Feature.Events, 30);
+            missionDot = Relic.GemDot(mb.transform);
+            bool mReady = Unlocks.Has(Feature.Events) && DailyMissions.Claimable > 0;
+            missionDot.gameObject.SetActive(mReady);
+            anyDot |= mReady;
+            buttons.Add(mb.GetComponent<RectTransform>());
+            buttons.Add(RoundIcon(corner, "login", "Login", () => { if (Unlocks.Gate(Feature.Login)) ShowLogin(Game.Save.loginDay, false); }).GetComponent<RectTransform>());
+            var mail = RoundIcon(corner, "mail", "Mail", MailUI.Show);
+            if (MailSys.Waiting > 0) { Relic.GemDot(mail.transform); anyDot = true; }
+            buttons.Add(mail.GetComponent<RectTransform>());
+            buttons.Add(RoundIcon(corner, "background", "Backdrop", PickBackground).GetComponent<RectTransform>());
+
+            // the arrow: folds the column up into the top like a zip, and unzips it again
+            var arrow = UI.Button(corner, null, null, BtnStyle.Dark);
+            var art = arrow.GetComponent<RectTransform>();
+            var chev = UI.Image(arrow.transform, UI.Gold, UI.CtlNext != null ? UI.CtlNext : UI.Triangle, "Chevron");
+            chev.preserveAspect = true; chev.raycastTarget = false;
+            UI.Place(chev.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(30, 30));
+            var arrowDot = Relic.GemDot(arrow.transform, 18f);
+            var zip = corner.gameObject.AddComponent<CornerZip>();
+            zip.Setup(buttons, art, chev.rectTransform, arrowDot, anyDot, bw, bh, 14f);
+            arrow.onClick.AddListener(zip.Toggle);
         }
 
         static Button RoundIcon(Transform parent, string key, string label, Action onClick)
@@ -464,6 +498,90 @@ namespace Aetherweave
         public override void OnClose()
         {
             if (typing != null && GameRoot.I != null) GameRoot.I.StopCoroutine(typing);
+        }
+    }
+
+    /// <summary>
+    /// The home screen's left column, folding away into its top like a zip: closing, the buttons fold up one after another
+    /// from the bottom; opening, they unzip from the top down. Open or closed is a device setting (aw.home.corner).
+    /// Snaps without motion on Battery saver.
+    /// </summary>
+    public class CornerZip : MonoBehaviour
+    {
+        const string Key = "aw.home.corner";
+        const float Dur = 0.16f, Stagger = 0.05f;
+        List<RectTransform> items;
+        List<CanvasGroup> groups = new List<CanvasGroup>();
+        RectTransform arrow, chevron;
+        Image arrowDot;
+        bool anyDot, open;
+        float w, h, gap, t, total;
+        bool animating;
+
+        public void Setup(List<RectTransform> buttons, RectTransform arrowRt, RectTransform chevronRt, Image dot, bool dotInside, float width, float height, float spacing)
+        {
+            items = buttons; arrow = arrowRt; chevron = chevronRt; arrowDot = dot; anyDot = dotInside;
+            w = width; h = height; gap = spacing;
+            foreach (var b in items)
+            {
+                b.anchorMin = b.anchorMax = new Vector2(0, 1); b.pivot = new Vector2(0, 1);
+                b.sizeDelta = new Vector2(w, h);
+                var cg = b.gameObject.GetComponent<CanvasGroup>(); if (cg == null) cg = b.gameObject.AddComponent<CanvasGroup>();
+                groups.Add(cg);
+            }
+            arrow.anchorMin = arrow.anchorMax = new Vector2(0, 1); arrow.pivot = new Vector2(0.5f, 1);
+            arrow.sizeDelta = new Vector2(Mathf.Min(w, 84f), 40f);
+            total = Dur + Stagger * Mathf.Max(0, items.Count - 1);
+            open = PlayerPrefs.GetInt(Key, 1) == 1;
+            t = total;
+            Apply();
+        }
+
+        public void Toggle()
+        {
+            open = !open;
+            PlayerPrefs.SetInt(Key, open ? 1 : 0);
+            t = Settings.BatterySaver ? total : 0f;
+            animating = true;
+            Apply();
+        }
+
+        void Update()
+        {
+            if (!animating) return;
+            t += Time.unscaledDeltaTime;
+            if (t >= total) { t = total; animating = false; }
+            Apply();
+        }
+
+        /// <summary>How open button i is (0 folded, 1 open) at the current time.</summary>
+        float Openness(int i)
+        {
+            int n = items.Count;
+            // opening unzips top-down; closing folds bottom-up
+            float delay = open ? i * Stagger : (n - 1 - i) * Stagger;
+            float k = Mathf.Clamp01((t - delay) / Dur);
+            k = k * k * (3f - 2f * k);
+            return open ? k : 1f - k;
+        }
+
+        void Apply()
+        {
+            float y = 0f;
+            for (int i = 0; i < items.Count; i++)
+            {
+                float p = Openness(i);
+                var b = items[i];
+                b.anchoredPosition = new Vector2(0, -y);
+                b.localScale = new Vector3(1f, Mathf.Max(0.001f, p), 1f);
+                groups[i].alpha = p;
+                groups[i].blocksRaycasts = groups[i].interactable = p > 0.5f;
+                y += (h + gap) * p;
+            }
+            arrow.anchoredPosition = new Vector2(w * 0.5f, -y);
+            // the chevron points up to close, down to open
+            chevron.localEulerAngles = new Vector3(0, 0, open ? 90f : -90f);
+            if (arrowDot != null) arrowDot.gameObject.SetActive(anyDot && !open);
         }
     }
 }
