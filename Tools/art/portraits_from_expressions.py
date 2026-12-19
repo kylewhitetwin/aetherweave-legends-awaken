@@ -1,4 +1,5 @@
-"""Square hero portraits (768x768) built from a hero's neutral expression bust: the menu portrait of every hero.
+"""Square hero portraits (768x768) built from a hero's neutral expression bust.
+Superseded on 19 Dec by fullbody_import.py (portraits from the full-body art); kept for heroes that have only a bust.
 
 The bust sits bottom-centre over a dark backdrop with the hero's element glow.
 Usage: python3 Tools/art/portraits_from_expressions.py [hero ids...]   (no ids = every hero with a bust)

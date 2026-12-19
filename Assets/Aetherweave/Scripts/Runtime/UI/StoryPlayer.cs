@@ -17,7 +17,9 @@ namespace Aetherweave
         const float BoxH = 302f * K;
         // the top of the box's gold fret band: the stage stands on it
         const float BandTop = (302f - 42f) * K;
-        const float BustH = 640f, FullH = 700f, CardH = 720f;
+        const float BustH = 640f, CardH = 720f;
+        // the share of a full-body picture shown on stage, from the top: head to waist (plus what hides behind the band)
+        const float UpperShare = 0.6f;
         static readonly Color Bone = new Color32(242, 230, 216, 255);
         static readonly Color NarrationInk = new Color32(224, 212, 238, 255);
 
@@ -684,7 +686,16 @@ namespace Aetherweave
             if (art == null || art == a.shown) return;
             a.shown = art; a.cutout = cut;
             var tr = art.textureRect;
-            if (cut)
+            float shownH = tr.height;
+            if (full)
+            {
+                // full-body art shows its upper half on stage (head to waist, like the menu portraits);
+                // the cut edge sits behind the text box's gold band
+                shownH = tr.height * UpperShare;
+                a.img.texture = art.texture;
+                a.img.uvRect = new Rect(tr.x / art.texture.width, (tr.y + tr.height - shownH) / art.texture.height, tr.width / art.texture.width, shownH / art.texture.height);
+            }
+            else if (cut)
             {
                 a.img.texture = art.texture;
                 a.img.uvRect = new Rect(tr.x / art.texture.width, tr.y / art.texture.height, tr.width / art.texture.width, tr.height / art.texture.height);
@@ -699,10 +710,10 @@ namespace Aetherweave
             }
             // wide phones have a shorter canvas: the art shrinks to stay clear of the top bar
             float room = StageHeight - BandTop - 120f;
-            a.h = Mathf.Min(full ? FullH : cut ? BustH : CardH, full ? room + 30f : cut ? room + 44f : room + 150f);
-            // busts and full bodies stand on the band (their cut bottom hidden behind it); cards sink lower so their fade does
-            a.baseY = full ? BandTop - 26 : cut ? BandTop - 44 : BandTop - 150;
-            float aspect = tr.height > 0 ? tr.width / tr.height : 1f;
+            a.h = Mathf.Min(cut ? BustH : CardH, cut ? room + 44f : room + 150f);
+            // upper halves and busts stand on the band (their cut bottom hidden behind it); cards sink lower so their fade does
+            a.baseY = cut ? BandTop - 44 : BandTop - 150;
+            float aspect = shownH > 0 ? tr.width / shownH : 1f;
             a.rt.sizeDelta = new Vector2(a.h * Mathf.Clamp(aspect, 0.3f, 1.6f), a.h);
         }
 
