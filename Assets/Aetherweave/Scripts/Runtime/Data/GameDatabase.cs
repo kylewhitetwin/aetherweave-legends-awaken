@@ -87,11 +87,15 @@ namespace Aetherweave
         public AudioClip lodgeMusic;
         [Tooltip("The summon screen's music. Empty: Resources/Music/summon, else the home music.")]
         public AudioClip summonMusic;
-        AudioClip lodgeFallback, summonFallback;
+        [Tooltip("The campaign screen's music. Empty: Resources/Music/campaign, else the home music.")]
+        public AudioClip campaignMusic;
+        AudioClip lodgeFallback, summonFallback, campaignFallback;
         /// <summary>The lodge's music: the slot above, else Resources/Music/lodge (kept out of git), else null (home music).</summary>
         public AudioClip LodgeMusic { get { return ScreenMusic(lodgeMusic, ref lodgeFallback, "lodge"); } }
         /// <summary>The summon screen's music: the slot above, else Resources/Music/summon (kept out of git), else null (home music).</summary>
         public AudioClip SummonMusic { get { return ScreenMusic(summonMusic, ref summonFallback, "summon"); } }
+        /// <summary>The campaign screen's music: the slot above, else Resources/Music/campaign (kept out of git), else null (home music).</summary>
+        public AudioClip CampaignMusic { get { return ScreenMusic(campaignMusic, ref campaignFallback, "campaign"); } }
 
         static AudioClip ScreenMusic(AudioClip slot, ref AudioClip cache, string resource)
         {
