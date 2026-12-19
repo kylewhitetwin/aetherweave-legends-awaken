@@ -286,16 +286,22 @@ namespace Aetherweave
             var glow = UI.Image(card.transform, glowC, UI.Soft, "Glow");
             UI.Place(glow.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -95), new Vector2(260, 200));
             // the item medallion: an obsidian disc in a carved gold ring, rayed like a sun
-            var medal = Relic.Sun(card.transform, 184);
+            // the sun behind the item turns slowly and sits back at 70% opacity so the item reads first
+            var medal = Relic.Sun(card.transform, 184, 10f);
             medal.anchorMin = medal.anchorMax = new Vector2(0.5f, 1); medal.anchoredPosition = new Vector2(0, -95);
-            foreach (var im in medal.GetComponentsInChildren<Image>()) if (im.name == "Core" || im.name == "Shine") im.color = new Color(0, 0, 0, 0);
+            foreach (var im in medal.GetComponentsInChildren<Image>())
+            {
+                if (im.name == "Core" || im.name == "Shine") im.color = new Color(0, 0, 0, 0);
+                else { var mc = im.color; mc.a *= 0.7f; im.color = mc; }
+            }
+            if (medal.Find("Rays") != null) medal.Find("Rays").gameObject.AddComponent<RelicSpin>().degreesPerSecond = 10f; // drawn sun (no painted art)
             var disc = UI.Image(medal, UI.Obsidian, UI.Circle, "Face");
             UI.Place(disc.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(96, 96));
             var ring = UI.Image(disc.transform, gems ? (Color)new Color32(111, 195, 255, 255) : UI.GoldBright, UI.Ring, "Ring");
             UI.Fill(ring.rectTransform, -4, -4, -4, -4);
             var icon = UI.Image(card.transform, item.icon != null ? Color.white : UI.Gold, item.icon != null ? item.icon : UI.Diamond, "Icon");
             icon.preserveAspect = true;
-            UI.Place(icon.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -38), new Vector2(114, 114)); // inside the medallion
+            UI.Place(icon.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -21), new Vector2(148, 148)); // centred on the medallion, 30% larger than before
             if (item.amount > 1 || item.kind == ShopItemKind.Gems || item.kind == ShopItemKind.Gold)
             {
                 var amt = UI.Text(card.transform, Shop.Effect(item), 24, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold);
