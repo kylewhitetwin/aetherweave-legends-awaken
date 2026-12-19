@@ -498,8 +498,8 @@ namespace Aetherweave.EditorTools
                 }
                 ch.fullBody = anyBody ? bodies : new Sprite[0];
                 // the painted art fights on the battlefield; the menus show the portrait built from the bust (Art/BattleArt/<id>.png)
-                var battle = LoadSprite(Root + "/Art/BattleArt/" + ch.id + ".png");
-                if (battle != null) ch.battleSprite = battle;
+                var battleArt = LoadSprite(Root + "/Art/BattleArt/" + ch.id + ".png");
+                if (battleArt != null) ch.battleSprite = battleArt;
                 EditorUtility.SetDirty(ch);
             }
 
