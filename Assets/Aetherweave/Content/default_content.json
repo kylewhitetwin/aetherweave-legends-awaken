@@ -219,7 +219,7 @@
    "rarity": 4,
    "element": "ember",
    "role": "Vanguard",
-   "weapon": "Katana",
+   "weapon": "Rapier",
    "personality": "Suave",
    "quote": "Speaks in one-word answers and fights in one-cut duels.",
    "skillName": "Ember Draw",
@@ -3478,7 +3478,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Kael stands motionless before a falling leaf, katana sheathed."
+     "text": "Kael stands motionless before a falling leaf, rapier sheathed."
     },
     {
      "kind": "Say",
@@ -12709,7 +12709,7 @@
   },
   {
    "id": "sig_kael",
-   "name": "Emberclaw Katana",
+   "name": "Emberclaw Rapier",
    "rarity": 4,
    "type": "Blade",
    "atk": 46,
@@ -12726,8 +12726,8 @@
    "owner": "kael",
    "cls": "Vanguard",
    "any": false,
-   "bestFor": "Best for Kael: crit and speed keep his katana flashing before the enemy moves.",
-   "desc": "Kael's signature katana.",
+   "bestFor": "Best for Kael: crit and speed keep his rapier flashing before the enemy moves.",
+   "desc": "Kael's signature rapier.",
    "pool": true,
    "icon": "wpn_sig_kael"
   },
