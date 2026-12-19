@@ -16,7 +16,7 @@ ELEMENT = {"ember": (255, 106, 61), "verdant": (56, 211, 159), "tide": (61, 155,
 # id: name, element, outfit, outfit2, ear style, fur colour
 HEROES = {
     "corin":   ("Corin Ashvale",      "ember",   "#c8553d", "#f2e3c6", "round_big",  "#b4532a"),
-    "kesh":    ("Kesh Sandmaw",       "solar",   "#d9a441", "#3b2a1a", "tall",       "#c79a5b"),
+    "kesh":    ("Kesh Sandmaw",       "solar",   "#d9a441", "#3b2a1a", "tufted",     "#c48a4e"),
     "thane":   ("Thane Mossback",     "verdant", "#4f6b3a", "#8a6a45", "small",      "#6d6d6d"),
     "lumen":   ("Lumen Pell",         "arcane",  "#3b2f6b", "#c9b8ff", "round_big",  "#8a7f74"),
     "garrick": ("Garrick Cindermane", "ember",   "#8c2f1b", "#3a3a3a", "mane",       "#d08a3c"),
@@ -55,9 +55,15 @@ def draw(hid):
             ctx.arc(cx + math.cos(a) * hr * 1.05, hy + math.sin(a) * hr * 1.05, hr * 0.45, 0, 2 * math.pi); ctx.fill()
     # ears
     ctx.set_source_rgb(*fr)
-    spec = {"round_big": (0.75, 0.8, 0.55), "tall": (0.55, 1.25, 0.32), "small": (0.45, 0.45, 0.7), "mane": (0.45, 0.45, 0.75)}[ears]
+    spec = {"round_big": (0.75, 0.8, 0.55), "tall": (0.55, 1.25, 0.32), "tufted": (0.6, 1.05, 0.42), "small": (0.45, 0.45, 0.7), "mane": (0.45, 0.45, 0.75)}[ears]
     for side in (-1, 1):
         ear(cx + side * hr * spec[2] * 1.15, hy - hr * 0.55, hr * spec[0], hr * spec[1], side * 0.35, ctx); ctx.fill()
+    if ears == "tufted":  # caracal: black ear tufts
+        ctx.set_source_rgb(0.1, 0.08, 0.07); ctx.set_line_width(S * 0.012)
+        for side in (-1, 1):
+            bx = cx + side * hr * spec[2] * 1.15; by = hy - hr * 0.55
+            tx, ty = bx + math.sin(side * 0.35) * hr * spec[1], by - math.cos(side * 0.35) * hr * spec[1]
+            ctx.move_to(tx, ty); ctx.line_to(tx + side * hr * 0.12, ty - hr * 0.3); ctx.stroke()
     # shoulders and outfit
     ctx.set_source_rgb(*hexrgb(o1))
     ctx.move_to(S * 0.12, S); ctx.curve_to(S * 0.14, S * 0.66, S * 0.3, S * 0.56, cx, S * 0.56)
