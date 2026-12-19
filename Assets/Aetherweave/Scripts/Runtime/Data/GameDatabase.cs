@@ -83,6 +83,22 @@ namespace Aetherweave
             return s.chapter >= 0 && s.chapter < chapterBattleMusic.Count ? chapterBattleMusic[s.chapter] : null;
         }
         public AudioClip storyMusic;
+        [Tooltip("The lodge's music (Interact screens). Empty: Resources/Music/lodge, else the home music.")]
+        public AudioClip lodgeMusic;
+        [Tooltip("The summon screen's music. Empty: Resources/Music/summon, else the home music.")]
+        public AudioClip summonMusic;
+        AudioClip lodgeFallback, summonFallback;
+        /// <summary>The lodge's music: the slot above, else Resources/Music/lodge (kept out of git), else null (home music).</summary>
+        public AudioClip LodgeMusic { get { return ScreenMusic(lodgeMusic, ref lodgeFallback, "lodge"); } }
+        /// <summary>The summon screen's music: the slot above, else Resources/Music/summon (kept out of git), else null (home music).</summary>
+        public AudioClip SummonMusic { get { return ScreenMusic(summonMusic, ref summonFallback, "summon"); } }
+
+        static AudioClip ScreenMusic(AudioClip slot, ref AudioClip cache, string resource)
+        {
+            if (slot != null) return slot;
+            if (cache == null) cache = Resources.Load<AudioClip>("Music/" + resource);
+            return cache;
+        }
         public List<SoundEntry> sounds = new List<SoundEntry>();
 
         [Header("Companion and stories")]
