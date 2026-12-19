@@ -1,4 +1,8 @@
 using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Text;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEngine;
 
@@ -180,7 +184,17 @@ namespace Aetherweave.EditorTools
 
         void StatsTab()
         {
+            LabUtil.Header("Stat tweak (this hero only, on top of rarity and class)");
             Props("statModifiers");
+            EditorGUILayout.BeginHorizontal();
+            if (GUILayout.Button("Save tweak to content file", GUILayout.Width(200)))
+            {
+                string err = SaveModsToContent(selected);
+                EditorUtility.DisplayDialog("Character Lab", err ?? "Saved " + selected.displayName + "'s stat tweak to default_content.json. Content updates and the balance sims now use it.", "OK");
+            }
+            if (GUILayout.Button("Reset to 1x", GUILayout.Width(100))) { Undo.RecordObject(selected, "Reset stat tweak"); selected.statModifiers = new StatModifiers(); LabUtil.Dirty(selected); so.Update(); }
+            EditorGUILayout.EndHorizontal();
+            EditorGUILayout.HelpBox("hp/atk/def multiply (1 = no change, 1.1 = +10%); Speed Bonus adds SPD. The game uses the hero asset at once; press Save so the next content update and the balance sims (Tools/sim) keep the same numbers.", MessageType.None);
             LabUtil.Header("Preview");
             previewLevel = EditorGUILayout.IntSlider("Level", previewLevel, 1, db.battle.maxLevel);
             var s = Game.BaseStats(selected, db.battle, previewLevel, 0, 0);
@@ -196,6 +210,41 @@ namespace Aetherweave.EditorTools
                 GUI.Label(new Rect(r.xMax - 80, r.y, 80, 18), cs.Power.ToString());
             }
             EditorGUILayout.HelpBox("Global growth, role and rarity numbers live in the Battle Lab.", MessageType.None);
+        }
+
+        /// <summary>Writes this hero's stat tweak into default_content.json (hpMod, atkMod, defMod, spdMod after the hero's "id" line; 1x values are left out). Returns an error or null.</summary>
+        static string SaveModsToContent(CharacterData c)
+        {
+            const string path = "Assets/Aetherweave/Content/default_content.json";
+            if (!File.Exists(path)) return "Couldn't find " + path + ".";
+            string text = File.ReadAllText(path);
+            string nl = text.Contains("\r\n") ? "\r\n" : "\n";
+            int chars = text.IndexOf("\"characters\"");
+            int idAt = chars < 0 ? -1 : text.IndexOf("\"id\": \"" + c.id + "\"", chars);
+            if (idAt < 0) return c.id + " isn't in the content file's hero list, so there is nothing to save to.";
+            int start = text.LastIndexOf('{', idAt), end = -1, depth = 0;
+            for (int i = start; i < text.Length; i++)
+            {
+                char ch = text[i];
+                if (ch == '"') { for (i++; i < text.Length && text[i] != '"'; i++) if (text[i] == '\\') i++; continue; }
+                if (ch == '{') depth++;
+                else if (ch == '}' && --depth == 0) { end = i; break; }
+            }
+            if (start < 0 || end < 0) return "Couldn't read " + c.id + "'s entry in the content file.";
+            string obj = text.Substring(start, end - start + 1);
+            obj = Regex.Replace(obj, "[ \\t]*\"(hpMod|atkMod|defMod|spdMod)\": [^,\\r\\n]*,?\\r?\\n", "");
+            int lineEnd = obj.IndexOf('\n', obj.IndexOf("\"id\": \"" + c.id + "\"")) + 1;
+            int lineStart = obj.LastIndexOf('\n', obj.IndexOf("\"id\": \"" + c.id + "\"")) + 1;
+            string indent = Regex.Match(obj.Substring(lineStart), "^[ \\t]*").Value;
+            var m = c.statModifiers ?? new StatModifiers();
+            var add = new StringBuilder();
+            System.Action<string, float> f = (k, v) => { if (Mathf.Abs(v - 1f) > 0.0001f && v > 0f) add.Append(indent + "\"" + k + "\": " + v.ToString("0.###", CultureInfo.InvariantCulture) + "," + nl); };
+            f("hpMod", m.hp); f("atkMod", m.atk); f("defMod", m.def);
+            if (m.speedBonus != 0) add.Append(indent + "\"spdMod\": " + m.speedBonus + "," + nl);
+            obj = obj.Insert(lineEnd, add.ToString());
+            File.WriteAllText(path, text.Substring(0, start) + obj + text.Substring(end + 1));
+            AssetDatabase.ImportAsset(path);
+            return null;
         }
 
         void SkillsTab()

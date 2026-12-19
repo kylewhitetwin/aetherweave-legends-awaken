@@ -49,7 +49,7 @@ namespace Aetherweave.EditorTools
         /// <summary>The monochrome layer Android 13+ tints for themed icons (Unity 6.7 requires it on adaptive icons).</summary>
         public const string AppIconMonoPath = "Assets/Aetherweave/Art/AppIcon/app_icon_mono.png";
         /// <summary>The game version. Builds never go below it (Unity can keep an older value in memory).</summary>
-        public const string Version = "0.4";
+        public const string Version = "0.5";
 
         [MenuItem("Aetherweave/Android/Apply Android Settings", false, 200)]
         public static void ApplySettingsMenu()

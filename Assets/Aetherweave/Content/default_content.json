@@ -321,6 +321,9 @@
   },
   {
    "id": "lucien",
+   "hpMod": 1.1,
+   "atkMod": 1.1,
+   "defMod": 1.1,
    "name": "Sir Lucien Ashford",
    "title": "Knight of the White Rose",
    "rarity": 4,

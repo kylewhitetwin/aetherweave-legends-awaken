@@ -20,7 +20,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 21;
+        public const int ContentVersion = 22;
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -35,7 +35,7 @@ namespace Aetherweave.EditorTools
                 {
                     SessionState.SetBool("aw.updateAsked", true);
                     if (EditorUtility.DisplayDialog("Aetherweave content update",
-                        (db.contentVersion == 20 ? "This version rebalances battles for the new rows: chapter 2-3 campaign stages, the top floors of the Prism Spire and the last floors of the Wyrmroot Depths are a little harder" : db.contentVersion == 19 ? "This version changes the Arrow Line formation's back-row bonus to +6% ATK and +8% healing" : db.contentVersion == 18 ? "This version adds front and back rows to battles: two formations (Shield Wall and Arrow Line), enemies that mostly hit your front row, melee reach, and new sweep, pierce and snipe moves" : db.contentVersion == 17 ? "This version adds the \"previously in Aetherweave\" recap shown after a few days away" : db.contentVersion == 16 ? "This version adds the story-so-far recap and a free bonus story for each of the six bound heroes, opened by beating them in the campaign" : db.contentVersion == 15 ? "This version adds icons for battle status effects and bonus stories for the six bound heroes" : db.contentVersion == 14 ? "This version makes Interact hearts 15 a day shared by all heroes, with at most 5 from each hero" : "This version adds the new player tutorial and grows the campaign to five chapters (30 stages, new elite monsters, six bound heroes and the Moth Weaver)" + (db.contentVersion < 13 ? ". It also gives skills their own cooldowns (3 to 5 turns), makes a ten-summon cost 1,000 gems with every gem reward scaled to match, and renames Rowan to Linden" : "") + (db.contentVersion < 12 ? ". It also gives every shop counter its own keeper: Hildergrant (Daily Deals), Ishan (Summoning), Brannoc (Supplies), Marrek (Exchange) and Elden (Totem Hall)" : "") + (db.contentVersion < 11 ? ", gives the Jadeheart Golem and Quetzal their own art, renames Noct's violin to a bone lute and fixes pronouns so every playable character is male" : "") + (db.contentVersion < 6 ? ", and turns archetypes into classes (Guardian, Striker, Afflictor, Controller, Support, Healer, Duelist, Specialist) with new moves, poison, paralysis, slows and counters, class weapons, and rebalanced battles" : "") + (db.contentVersion < 5 ? ", plus the title screen, ascension and the Totem Hall, the Fangforge weapon banner, relics and the Wyrmroot Depths" : "") + (db.contentVersion < 4 ? ", plus two battle towers, move levels, the Ember element and a 5% 5-star rate" : "") + (db.contentVersion < 3 ? ", plus the Dawnfeather Festival event, stamina, the 5-Star Selector and the Account screen" : "") + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ", and makes Interact hearts 15 a day shared by all heroes (5 per hero at most)") + (db.contentVersion < 15 ? ". It also adds icons for battle status effects and bonus stories for the six bound heroes" : "") + (db.contentVersion < 18 ? ". It also adds front and back rows to battles" : "") + (db.contentVersion < 21 && db.contentVersion != 20 ? ". It also rebalances battles for the rows" : "") + ".\n\n" +
+                        (db.contentVersion == 21 ? "This version makes Sir Lucien sturdier and stronger so he can hold his own against campaign bosses" : db.contentVersion == 20 ? "This version rebalances battles for the new rows: chapter 2-3 campaign stages, the top floors of the Prism Spire and the last floors of the Wyrmroot Depths are a little harder" : db.contentVersion == 19 ? "This version changes the Arrow Line formation's back-row bonus to +6% ATK and +8% healing" : db.contentVersion == 18 ? "This version adds front and back rows to battles: two formations (Shield Wall and Arrow Line), enemies that mostly hit your front row, melee reach, and new sweep, pierce and snipe moves" : db.contentVersion == 17 ? "This version adds the \"previously in Aetherweave\" recap shown after a few days away" : db.contentVersion == 16 ? "This version adds the story-so-far recap and a free bonus story for each of the six bound heroes, opened by beating them in the campaign" : db.contentVersion == 15 ? "This version adds icons for battle status effects and bonus stories for the six bound heroes" : db.contentVersion == 14 ? "This version makes Interact hearts 15 a day shared by all heroes, with at most 5 from each hero" : "This version adds the new player tutorial and grows the campaign to five chapters (30 stages, new elite monsters, six bound heroes and the Moth Weaver)" + (db.contentVersion < 13 ? ". It also gives skills their own cooldowns (3 to 5 turns), makes a ten-summon cost 1,000 gems with every gem reward scaled to match, and renames Rowan to Linden" : "") + (db.contentVersion < 12 ? ". It also gives every shop counter its own keeper: Hildergrant (Daily Deals), Ishan (Summoning), Brannoc (Supplies), Marrek (Exchange) and Elden (Totem Hall)" : "") + (db.contentVersion < 11 ? ", gives the Jadeheart Golem and Quetzal their own art, renames Noct's violin to a bone lute and fixes pronouns so every playable character is male" : "") + (db.contentVersion < 6 ? ", and turns archetypes into classes (Guardian, Striker, Afflictor, Controller, Support, Healer, Duelist, Specialist) with new moves, poison, paralysis, slows and counters, class weapons, and rebalanced battles" : "") + (db.contentVersion < 5 ? ", plus the title screen, ascension and the Totem Hall, the Fangforge weapon banner, relics and the Wyrmroot Depths" : "") + (db.contentVersion < 4 ? ", plus two battle towers, move levels, the Ember element and a 5% 5-star rate" : "") + (db.contentVersion < 3 ? ", plus the Dawnfeather Festival event, stamina, the 5-Star Selector and the Account screen" : "") + (db.contentVersion < 2 ? ", plus monsters, hero bosses, the Defend shield, the Shop and the Interact room" : "") + ", and makes Interact hearts 15 a day shared by all heroes (5 per hero at most)") + (db.contentVersion < 15 ? ". It also adds icons for battle status effects and bonus stories for the six bound heroes" : "") + (db.contentVersion < 18 ? ". It also adds front and back rows to battles" : "") + (db.contentVersion < 21 && db.contentVersion != 20 ? ". It also rebalances battles for the rows" : "") + ".\n\n" +
                         "Update now? Monsters, stages, stage and event cutscenes, the shop, events, towers, weapons and the dungeon are rebuilt. Your heroes, hero stories and banners are kept; the pity and ascension settings are updated.",
                         "Update now", "Later"))
                         Update(true);
@@ -53,7 +53,7 @@ namespace Aetherweave.EditorTools
         [Serializable] public class JChoice { public string text, reply; }
         [Serializable] public class JLine { public string kind, speaker, text, name; public List<JChoice> choices = new List<JChoice>(); }
         [Serializable] public class JStory { public string id, owner, title, background; public int episode; public List<JLine> lines = new List<JLine>(); }
-        [Serializable] public class JChar { public string id, name, title, element, role, weapon, personality, quote, skillName, skillType, ultName, ultType, reach, attackRow, skillRow, ultRow; public int rarity; public bool limited; public float voicePitch; public List<string> tapLines = new List<string>(); }
+        [Serializable] public class JChar { public string id, name, title, element, role, weapon, personality, quote, skillName, skillType, ultName, ultType, reach, attackRow, skillRow, ultRow; public float hpMod, atkMod, defMod; public int spdMod; public int rarity; public bool limited; public float voicePitch; public List<string> tapLines = new List<string>(); }
         [Serializable] public class JEnemy { public string id, name, element, hero, trait, desc, art; public float[] tint; public float hpMul, atkMul, defMul = 1, traitChance, traitPower; public int speed, tier = 1; public bool boss, back; }
         [Serializable] public class JWave { public List<string> enemies = new List<string>(); }
         [Serializable] public class JStage { public string id, name, intro, outro; public int chapter, level; public float power; public bool boss; public List<JWave> waves = new List<JWave>(); }
@@ -128,6 +128,16 @@ namespace Aetherweave.EditorTools
             ch.attackRow = Parse(jc.attackRow, RowAttack.None);
             ch.skillRow = Parse(jc.skillRow, RowAttack.None);
             ch.ultRow = Parse(jc.ultRow, RowAttack.None);
+        }
+
+        /// <summary>A hero's own stat tweak on top of rarity and class (hpMod/atkMod/defMod multipliers, 0 = none; spdMod adds SPD).</summary>
+        static void ApplyMods(CharacterData ch, JChar jc)
+        {
+            ch.statModifiers = new StatModifiers
+            {
+                hp = jc.hpMod > 0 ? jc.hpMod : 1f, atk = jc.atkMod > 0 ? jc.atkMod : 1f, def = jc.defMod > 0 ? jc.defMod : 1f,
+                speedBonus = jc.spdMod
+            };
         }
 
         static T Parse<T>(string s, T fallback) where T : struct
@@ -225,6 +235,17 @@ namespace Aetherweave.EditorTools
                         if (ln.speakerNameOverride != null && ln.speakerNameOverride.Contains("Rowan")) { ln.speakerNameOverride = ln.speakerNameOverride.Replace("Rowan", "Linden"); changed = true; }
                     }
                     if (changed) EditorUtility.SetDirty(sc);
+                }
+            }
+            if (db.contentVersion < 22)
+            {
+                // per-hero stat tweaks from default_content.json (first one: Lucien's buff for campaign bosses)
+                foreach (var jc in c.characters)
+                {
+                    var ch = db.Character(jc.id);
+                    if (ch == null) continue;
+                    ApplyMods(ch, jc);
+                    EditorUtility.SetDirty(ch);
                 }
             }
             if (db.contentVersion < 20)
@@ -340,6 +361,7 @@ namespace Aetherweave.EditorTools
                     ch.skill = new SkillData { name = jc.skillName, type = Parse(jc.skillType, SkillType.Strike), effect = skillFx[ch.element] };
                     ch.ultimate = new UltimateData { name = jc.ultName, type = Parse(jc.ultType, UltimateType.Nova), effect = ultFx[ch.element] };
                     ApplyRows(ch, jc);
+                    ApplyMods(ch, jc);
                     ch.voicePitch = Mathf.Clamp(jc.voicePitch, 0.4f, 2f);
                     ch.tapLines = new List<string>(jc.tapLines);
                     ch.limited = jc.limited; ch.inGachaPool = true;
