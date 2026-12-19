@@ -92,25 +92,48 @@ namespace Aetherweave
             {
                 // trial battle: fight with the featured heroes before summoning
                 var tb = UI.Button(art.transform, "Trial battle" + (Trials.Done(b) ? "" : "\n<size=19>+" + Trials.FirstWinGems + " gems first win</size>"), () => Trials.Start(b), BtnStyle.Gold, 24);
-                UI.Place(tb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -16), new Vector2(240, 76));
+                // bottom-right, beside the rate-up column, so it never covers the banner art's own title and stars
+                var tbr = tb.GetComponent<RectTransform>();
+                tbr.anchorMin = tbr.anchorMax = new Vector2(1, 0); tbr.pivot = new Vector2(1, 0);
+                tbr.sizeDelta = new Vector2(250, 80); tbr.anchoredPosition = new Vector2(f4.Count > 0 ? -178 : -18, 18);
+                Fit(tb);
+                bn.rectTransform.offsetMax = new Vector2(-(f4.Count > 0 ? 446 : 286), bn.rectTransform.offsetMax.y);
+                bs.rectTransform.offsetMax = new Vector2(-(f4.Count > 0 ? 446 : 286), bs.rectTransform.offsetMax.y);
                 var tle = tb.gameObject.AddComponent<LayoutElement>(); tle.ignoreLayout = true;
             }
             GachaSequence.Shrine(art);
             var pr = Widgets.Row(left, 80, 18);
             var one = UI.Button(pr, "Summon ×1\n<size=20>" + PriceLabel(1) + "</size>", () => Pull(b, 1), BtnStyle.Dark, 28);
-            UI.Size(one, 260, 80);
+            UI.Size(one, 260, 80); Fit(one);
             one.interactable = Game.CanAffordPulls(1);
             var ten = UI.Button(pr, "Summon ×" + cfg.multiPullCount + "\n<size=20>" + PriceLabel(cfg.multiPullCount) + "</size>", () => Pull(b, cfg.multiPullCount), BtnStyle.Teal, 28); // aether: the summon
-            UI.Size(ten, 260, 80);
+            UI.Size(ten, 260, 80); Fit(ten);
             ten.interactable = Game.CanAffordPulls(cfg.multiPullCount);
             string note = b.featured5 == null ? "" : p.guaranteed ? "<color=#ffc54a>Next 5-star is " + b.featured5.displayName + "</color>" : Mathf.RoundToInt(b.featured5Chance * 100) + "% chance the next 5-star is featured";
             GachaSequence.PityTablet(pr, "5-star pity", p.pity5, cfg.hardPity, "4-star pity", p.pity4, cfg.pity4, note, 520);
             var rates = UI.Button(pr, "Rates and history", () => ShowRates(b), BtnStyle.Dark, 22);
-            UI.Size(rates, 240, 60);
+            UI.Size(rates, 260, 64); Fit(rates);
             var rb = Widgets.Row(left, 56, 16);
             var rbt = UI.Text(rb, "Moonglint rebate  <b>" + Game.Save.moonglints + "</b>   <size=19><color=#cbb99e>Every summon earns Moonglints (more for duplicates). Trade them for tickets and Fang Crystals.</color></size>", 22, UI.Ink);
-            UI.Size(rbt, 1000, 56);
-            UI.Size(UI.Button(rb, "Rebate exchange", ShowRebate, BtnStyle.Dark, 22), 240, 54);
+            UI.Size(rbt, 980, 56);
+            var rex = UI.Button(rb, "Rebate exchange", ShowRebate, BtnStyle.Dark, 22);
+            UI.Size(rex, 270, 56); Fit(rex);
+        }
+
+        /// <summary>Keeps a button's label inside its carved border: wider margins, and the text shrinks to fit.</summary>
+        internal static void Fit(Button b)
+        {
+            var t = b.GetComponentInChildren<Text>();
+            if (t == null) return;
+            UI.Fill(t.rectTransform, 18, 6, 18, 6);
+            FitText(t);
+        }
+
+        internal static void FitText(Text t)
+        {
+            t.resizeTextForBestFit = true;
+            t.resizeTextMinSize = 12;
+            t.resizeTextMaxSize = t.fontSize;
         }
 
         void BuildBannerList(List<BannerData> banners)
@@ -124,9 +147,9 @@ namespace Aetherweave
                 var bt = UI.Button(right, null, () => { beginnerMode = true; weaponMode = false; Rebuild(); }, beginnerMode ? BtnStyle.Gold : BtnStyle.Teal);
                 UI.Size(bt, -1, 120);
                 var bth = Widgets.PortraitBox(bt.transform, Tutorial.Pick != null ? Tutorial.Pick.portrait : Game.DB.keyArt, Color.white, "Thumb");
-                UI.Place(bth.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(170, 100));
+                UI.Place(bth.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(140, 92));
                 var btn = UI.Text(bt.transform, Tutorial.BeginnerName + "\n<size=18>Beginner · one free ten-summon</size>", 22, beginnerMode ? UI.DarkText : Color.white, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-                UI.Fill(btn.rectTransform, 194, 6, 10, 6);
+                UI.Fill(btn.rectTransform, 166, 12, 18, 12); FitText(btn);
             }
             for (int i = 0; i < banners.Count; i++)
             {
@@ -136,9 +159,9 @@ namespace Aetherweave
                 var tab = UI.Button(right, null, () => { bannerIndex = idx; weaponMode = false; beginnerMode = false; Rebuild(); }, sel ? BtnStyle.Gold : BtnStyle.Dark);
                 UI.Size(tab, -1, 120);
                 var th = Widgets.PortraitBox(tab.transform, bb.image, Color.white, "Thumb");
-                UI.Place(th.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(170, 100));
+                UI.Place(th.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(140, 92));
                 var tn = UI.Text(tab.transform, bb.name + "\n<size=18>" + bb.subtitle + "</size>", 22, sel ? UI.DarkText : UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-                UI.Fill(tn.rectTransform, 194, 6, 10, 6);
+                UI.Fill(tn.rectTransform, 166, 12, 18, 12); FitText(tn);
             }
             var cfg = Game.DB.gacha;
             var wl = UI.Text(right, "Weapons", 26, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(wl, -1, 36);
@@ -148,9 +171,9 @@ namespace Aetherweave
             Unlocks.Badge(wt, Feature.Weapons, 34);
             var wf = cfg.weaponFeatured5;
             var wth = Widgets.PortraitBox(wt.transform, cfg.weaponBannerArt != null ? cfg.weaponBannerArt : wf != null ? wf.icon : null, Color.white, "Thumb");
-            UI.Place(wth.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(170, 100));
+            UI.Place(wth.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(140, 92));
             var wn = UI.Text(wt.transform, cfg.weaponBannerName + "\n<size=18>" + (wf != null ? "Featured: " + wf.displayName : "Weapon summons") + "</size>", 22, weaponMode ? UI.DarkText : UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Fill(wn.rectTransform, 194, 6, 10, 6);
+            UI.Fill(wn.rectTransform, 166, 12, 18, 12); FitText(wn);
         }
 
         // ---------- rebate exchange ----------
@@ -245,11 +268,11 @@ namespace Aetherweave
             var pr = Widgets.Row(left, 80, 18);
             bool free = Tutorial.FreeForge;
             var one = UI.Button(pr, "Forge ×1\n<size=20>" + (free ? "Free" : cfg.weaponCost + " Fang Crystal") + "</size>", () => { if (Tutorial.FreeForge) FreeForge(); else PullWeapons(1); }, free ? BtnStyle.Free : BtnStyle.Dark, 28);
-            UI.Size(one, 260, 80);
+            UI.Size(one, 260, 80); Fit(one);
             one.interactable = free || Game.Save.fangCrystals >= cfg.weaponCost;
             TutorialCoach.Mark("forge_1", one);
             var ten = UI.Button(pr, "Forge ×10\n<size=20>" + cfg.weaponCost * 10 + " Fang Crystals</size>", () => PullWeapons(10), BtnStyle.Forge, 28); // ember, never aether
-            UI.Size(ten, 260, 80);
+            UI.Size(ten, 260, 80); Fit(ten);
             ten.interactable = Game.Save.fangCrystals >= cfg.weaponCost * 10;
             string wnote = p.guaranteed && wf != null ? "<color=#ffc54a>Next 5-star is " + wf.displayName + "</color>" : "5-star " + (cfg.weaponRate5 * 100).ToString("0") + "% · 4-star " + (cfg.weaponRate4 * 100).ToString("0") + "%";
             GachaSequence.PityTablet(pr, "5-star pity", p.pity5, cfg.weaponHardPity, "4-star pity", p.pity4, cfg.weaponPity4, wnote, 460);
@@ -259,7 +282,7 @@ namespace Aetherweave
             UI.Fill(bar.transform.parent.GetComponent<RectTransform>());
             var rt = UI.Text(rbRow, "Forge rebate <b>" + Game.Save.forgeRebate + " / " + cfg.forgeRebatePerTicket + "</b>  <size=19><color=#cbb99e>Each weapon summon adds " + cfg.forgeRebatePerPull + ".</color></size>", 22, UI.Ink); UI.Size(rt, 520, 60);
             var redeem = UI.Button(rbRow, "Redeem: Summon Ticket", () => { if (Weapons.RedeemRebate()) { AudioManager.I.Sfx("coin"); GameRoot.I.Toast("+1 Summon Ticket"); Rebuild(); } }, BtnStyle.Dark, 22);
-            UI.Size(redeem, 320, 56);
+            UI.Size(redeem, 320, 56); Fit(redeem);
             redeem.interactable = Game.Save.forgeRebate >= cfg.forgeRebatePerTicket;
         }
 
@@ -424,7 +447,7 @@ namespace Aetherweave
             tab.raycastTarget = false;
             UI.Size(tab, width, 80);
             UI.VLayout(tab, 2, 0);
-            var vl = tab.GetComponent<VerticalLayoutGroup>(); vl.padding = new RectOffset(18, 18, 6, 4);
+            var vl = tab.GetComponent<VerticalLayoutGroup>(); vl.padding = new RectOffset(32, 30, 8, 6);   // clear of the carved frame
             foreach (var row in new[] { new object[] { l5, v5, max5 }, new object[] { l4, v4, max4 } })
             {
                 var r = Widgets.Row(tab.transform, 22, 10);
@@ -435,7 +458,7 @@ namespace Aetherweave
                 var vt = UI.Text(r, "<b>" + row[1] + "</b>/" + row[2], 18, UI.Ink, TextAnchor.MiddleRight); UI.Size(vt, 70, 22);
             }
             var nt = UI.Text(tab.transform, note, 16, UI.Mute, TextAnchor.MiddleLeft);
-            UI.Size(nt, -1, 20);
+            UI.Size(nt, -1, 18);
             nt.resizeTextForBestFit = true; nt.resizeTextMinSize = 12; nt.resizeTextMaxSize = UI.PhoneSize(16);
         }
 
