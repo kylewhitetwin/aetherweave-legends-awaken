@@ -339,6 +339,7 @@ namespace Aetherweave
         public static InputField TextField(Transform parent, string value, string placeholder, int limit)
         {
             var bg = UI.Image(parent, new Color(0, 0, 0, 0.45f), UI.Rounded, "Field");
+            bg.raycastTarget = true; // images ignore clicks by default; the box must take them to get focus
             UI.Outline(bg, UI.Line, 2);
             UI.Size(bg, -1, 70);
             var text = UI.Text(bg.transform, "", 30, UI.Ink, TextAnchor.MiddleLeft);
