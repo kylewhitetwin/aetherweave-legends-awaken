@@ -43,6 +43,17 @@ namespace Aetherweave
         [Range(0.4f, 2f)] public float voicePitch = 1f;
         public List<string> tapLines = new List<string>();
         public List<StoryScene> episodes = new List<StoryScene>();
+        [Tooltip("Story busts by emotion: Neutral, Happy, Serious, Surprised, Angry, Sad, Embarrassed, Confused (Art/Expressions/<id>_<emotion>.png).")]
+        public Sprite[] expressions = new Sprite[0];
+
+        /// <summary>The story bust for an emotion, else the neutral one, else null (the portrait is used).</summary>
+        public Sprite Expression(Emotion e)
+        {
+            if (expressions == null || expressions.Length == 0) return null;
+            int i = (int)e;
+            if (i < expressions.Length && expressions[i] != null) return expressions[i];
+            return expressions[0];
+        }
 
         [Header("Gacha")]
         public bool inGachaPool = true;

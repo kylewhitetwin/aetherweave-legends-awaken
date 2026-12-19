@@ -182,6 +182,7 @@ namespace Aetherweave.EditorTools
                             EditorGUILayout.BeginHorizontal();
                             nameOverride = EditorGUILayout.TextField("Name shown", nameOverride);
                             if (l.speaker != null) costume = EditorGUILayout.IntSlider("Costume", costume, -1, l.speaker.CostumeCount - 1);
+                            if (l.speaker != null) l.emotion = (Emotion)EditorGUILayout.EnumPopup("Expression", l.emotion);
                             EditorGUILayout.EndHorizontal();
                         }
                         break;

@@ -11,6 +11,8 @@ namespace Aetherweave
     public enum SkillType { Strike, Blast, Hex, Pounce, Guard, Heal, Rally, Venom, Shock, Hinder, Riposte, Trick, Inspire }
     public enum UltimateType { Nova, Execute, Frenzy, Eclipse, Sanctuary, Bulwark, Plague, Storm, Stasis, Anthem, Gambit, Flourish }
     public enum StoryLineKind { Say, Narrate, Choice, Background, Sfx, Label, Jump, End, Name }
+    /// <summary>A hero's face in a story line (expression sheets, one sprite each). Append only.</summary>
+    public enum Emotion { Neutral, Happy, Serious, Surprised, Angry, Sad, Embarrassed, Confused }
     public enum MusicTrack { None, Home, Battle, Story, Custom }
     public enum StatKind { HP, ATK, DEF, SPD }
     public enum MonsterTrait { None, Drain, Harden, Sunder, Weaken, TwinStrike, Enrage }
@@ -298,6 +300,8 @@ namespace Aetherweave
         public AudioClip sfx;
         public string label;
         public int costume = -1;
+        [Tooltip("The speaker's expression (heroes with expression art).")]
+        public Emotion emotion = Emotion.Neutral;
         public List<StoryChoice> choices = new List<StoryChoice>();
     }
 

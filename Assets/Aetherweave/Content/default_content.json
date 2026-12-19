@@ -5843,31 +5843,36 @@
      "kind": "Say",
      "speaker": "bram",
      "text": "Come on, then! Three summers undefeated in the Pit, and you think a pile of salad scares me?",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Say",
      "speaker": "reyn",
      "text": "More coming up through the canal gardens. And bats, with wings like embers.",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "bram",
      "text": "Good! I was getting bored.",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Say",
      "speaker": "pip",
      "text": "Wait, wait, don't hurt them! That's a Mossling. They're shy! They live in the deep groves. They never come this close to people!",
-     "choices": []
+     "choices": [],
+     "emotion": "surprised"
     },
     {
      "kind": "Say",
      "speaker": "rowan",
      "text": "Shy things bite when they're cornered, Pip. Hold still, and I'll tend to your wounds.",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Narrate",
@@ -5879,19 +5884,22 @@
      "kind": "Say",
      "speaker": "pip",
      "text": "Tezca?! What are you doing down here? You're supposed to be up at the temple!",
-     "choices": []
+     "choices": [],
+     "emotion": "surprised"
     },
     {
      "kind": "Say",
      "speaker": "tezca",
      "text": "I'm supposed to be a lot of things today. Are you hurt?",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "pip",
      "text": "Not me. Them. Look at them, Tezca. They're not angry. They're scared. They never come this far.",
-     "choices": []
+     "choices": [],
+     "emotion": "sad"
     },
     {
      "kind": "Narrate",
@@ -5903,43 +5911,50 @@
      "kind": "Say",
      "speaker": "hector",
      "text": "Young lord, it's a rare sight to see you out on the streets...",
-     "choices": []
+     "choices": [],
+     "emotion": "surprised"
     },
     {
      "kind": "Say",
      "speaker": "tezca",
      "text": "Hector! I thought my father sent the soldiers to the east gate.",
-     "choices": []
+     "choices": [],
+     "emotion": "surprised"
     },
     {
      "kind": "Say",
      "speaker": "hector",
      "text": "He did. But I saw nobody going to the market to help, so I came running.",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "hector",
      "text": "Who is that with you?",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "tezca",
      "text": "This is the Weaver. I'll explain later... he's new around here.",
-     "choices": []
+     "choices": [],
+     "emotion": "embarrassed"
     },
     {
      "kind": "Say",
      "speaker": "hector",
      "text": "You're not from Tonatitlan, so I'll tell you. Every boy here is handed a sword before he's handed a trade. My father sold cacao and kept a spear behind his counter. So did his father.",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "hector",
      "text": "Gate warden most days, cacao seller on my rest days. A warrior any day the city needs one.",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Narrate",
@@ -5951,7 +5966,8 @@
      "kind": "Say",
      "speaker": "pip",
      "text": "Lord Hector! I brought my broom!",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Narrate",
@@ -5963,7 +5979,8 @@
      "kind": "Say",
      "speaker": "hector",
      "text": "I'm not a lord, Pip. And stay behind me.",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Narrate",
@@ -5975,19 +5992,22 @@
      "kind": "Say",
      "speaker": "bram",
      "text": "Hah! See? I keep saying the Pit is good training!",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Say",
      "speaker": "hector",
      "text": "The Pit is where you get hit in the face for money, Bram.",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "bram",
      "text": "Exactly!",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Narrate",
@@ -5999,7 +6019,8 @@
      "kind": "Say",
      "speaker": "pip",
      "text": "Gently! Gently!",
-     "choices": []
+     "choices": [],
+     "emotion": "surprised"
     },
     {
      "kind": "Say",
@@ -6011,7 +6032,8 @@
      "kind": "Say",
      "speaker": "reyn",
      "text": "...I could use a little healing, though.",
-     "choices": []
+     "choices": [],
+     "emotion": "embarrassed"
     },
     {
      "kind": "Narrate",
@@ -6023,37 +6045,43 @@
      "kind": "Say",
      "speaker": "rowan",
      "text": "Of course you could. Sit. Let me see that leg.",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Say",
      "speaker": "hector",
      "text": "So. The Chief's son brings a stranger in strange clothes into the market, on the day the city burns.",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "tezca",
      "text": "Everyone, this is the Weaver. I brought the Weaver here. Through the Sunwheel.",
-     "choices": []
+     "choices": [],
+     "emotion": "embarrassed"
     },
     {
      "kind": "Say",
      "speaker": "bram",
      "text": "The Sunwheel? You turned it? Tezca, your father is going to have your hide for a cloak.",
-     "choices": []
+     "choices": [],
+     "emotion": "surprised"
     },
     {
      "kind": "Say",
      "speaker": "rowan",
      "text": "The Weaver. Like the murals.",
-     "choices": []
+     "choices": [],
+     "emotion": "surprised"
     },
     {
      "kind": "Say",
      "speaker": "pip",
      "text": "What murals?",
-     "choices": []
+     "choices": [],
+     "emotion": "confused"
     },
     {
      "kind": "Say",
@@ -6065,49 +6093,57 @@
      "kind": "Say",
      "speaker": "rowan",
      "text": "Heroes gathered behind the Weaver, from places no one had ever seen. The Weaver never carried a spear. The Weaver guided them: where to stand, when to strike, whom to protect.",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "rowan",
      "text": "The priests say that's why the warriors in the carving never fell. They had someone to guide them.",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "reyn",
      "text": "Stories.",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "rowan",
      "text": "Says the scout who reads stories in footprints.",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Say",
      "speaker": "hector",
      "text": "We will talk about all of this later, young lord. But if he trusts you, Weaver, I'll follow your call. For now.",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "reyn",
      "text": "Then here's something real. Something is driving the animals out of the jungle. There's smoke beyond the trees, toward the coast.",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "hector",
      "text": "The coast. Where the ships are.",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "pip",
      "text": "Um. Everyone? Look.",
-     "choices": []
+     "choices": [],
+     "emotion": "surprised"
     },
     {
      "kind": "Narrate",
@@ -6119,7 +6155,8 @@
      "kind": "Say",
      "speaker": "pip",
      "text": "Weaver, please. Drive them back toward the jungle. Don't let anyone hurt them more than we have to.",
-     "choices": []
+     "choices": [],
+     "emotion": "sad"
     },
     {
      "kind": "Choice",
@@ -6134,13 +6171,15 @@
        "text": "I'll try.",
        "reply": "Trying's all anyone does the first time. We'll make it look good."
       }
-     ]
+     ],
+     "emotion": "happy"
     },
     {
      "kind": "Say",
      "speaker": "tezca",
      "text": "I'm right here. I'll tell you what I know. Together, Weaver.",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     }
    ]
   },
@@ -7920,7 +7959,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "It worked. It worked? Oh no. It worked.",
-     "choices": []
+     "choices": [],
+     "emotion": "surprised"
     },
     {
      "kind": "Choice",
@@ -7935,7 +7975,8 @@
        "text": "(Stay silent.)",
        "reply": "Right. Of course. You must be terrified. I would be."
       }
-     ]
+     ],
+     "emotion": "confused"
     },
     {
      "kind": "Say",
@@ -7947,7 +7988,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "Trouble came to our land on ships from across the sea. I couldn't just stand around. I had to do something!",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Narrate",
@@ -7959,7 +8001,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "It's never moved on its own. Not for the priests. Not for Father. Not for me.",
-     "choices": []
+     "choices": [],
+     "emotion": "surprised"
     },
     {
      "kind": "Narrate",
@@ -7977,13 +8020,15 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "Every child in the Canopy is brought here once to see these. The priests call that one the Weaver. Someone from beyond the world, whose hands could turn the wheel.",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "tezca",
      "text": "And I just pulled one out of it.",
-     "choices": []
+     "choices": [],
+     "emotion": "embarrassed"
     },
     {
      "kind": "Narrate",
@@ -7995,19 +8040,22 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "Nobody knows how the story ends. Or nobody will tell me. Father, maybe. He's the one who forbade the wheel.",
-     "choices": []
+     "choices": [],
+     "emotion": "sad"
     },
     {
      "kind": "Name",
      "speaker": "tezca",
      "text": "What do they call you? Do you have a name?",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Say",
      "speaker": "tezca",
      "text": "{name}. I'll remember it. But if the walls are right, then here you are the Weaver.",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Narrate",
@@ -8026,7 +8074,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "High Priestess, I can explain.",
-     "choices": []
+     "choices": [],
+     "emotion": "embarrassed"
     },
     {
      "kind": "Say",
@@ -8059,7 +8108,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "No.",
-     "choices": []
+     "choices": [],
+     "emotion": "angry"
     },
     {
      "kind": "Say",
@@ -8072,7 +8122,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "I won't stand in front of him so he can tell me what I already know. I'll tell him myself, when I've shown him it was worth it.",
-     "choices": []
+     "choices": [],
+     "emotion": "angry"
     },
     {
      "kind": "Say",
@@ -8085,7 +8136,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "Ships are sitting off our coast, Itzel! Everyone keeps saying wait. Someone had to do something.",
-     "choices": []
+     "choices": [],
+     "emotion": "angry"
     },
     {
      "kind": "Say",
@@ -8119,7 +8171,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "Then maybe it should! I'm tired of being told that doing nothing is the wise choice!",
-     "choices": []
+     "choices": [],
+     "emotion": "angry"
     },
     {
      "kind": "Say",
@@ -8132,7 +8185,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "I'm not going.",
-     "choices": []
+     "choices": [],
+     "emotion": "angry"
     },
     {
      "kind": "Say",
@@ -8177,7 +8231,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "Father...",
-     "choices": []
+     "choices": [],
+     "emotion": "surprised"
     },
     {
      "kind": "Say",
@@ -8190,7 +8245,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "It wasn't like that! I... um... I thought if I could bring some help...",
-     "choices": []
+     "choices": [],
+     "emotion": "embarrassed"
     },
     {
      "kind": "Say",
@@ -8203,7 +8259,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "If you would only listen for once...",
-     "choices": []
+     "choices": [],
+     "emotion": "angry"
     },
     {
      "kind": "Say",
@@ -8216,7 +8273,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "...What of the Weaver?",
-     "choices": []
+     "choices": [],
+     "emotion": "confused"
     },
     {
      "kind": "Say",
@@ -8269,7 +8327,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "All of them?",
-     "choices": []
+     "choices": [],
+     "emotion": "surprised"
     },
     {
      "kind": "Say",
@@ -8323,13 +8382,15 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "I didn't... I only wanted help. I didn't know it would give it to them too.",
-     "choices": []
+     "choices": [],
+     "emotion": "sad"
     },
     {
      "kind": "Say",
      "speaker": "tezca",
      "text": "I thought if I could bring just one hero, we wouldn't have to be afraid anymore.",
-     "choices": []
+     "choices": [],
+     "emotion": "sad"
     },
     {
      "kind": "Narrate",
@@ -8419,7 +8480,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "You decide, and everyone does what you say. I can't even choose what to eat for breakfast without someone telling me what a prince should do.",
-     "choices": []
+     "choices": [],
+     "emotion": "sad"
     },
     {
      "kind": "Narrate",
@@ -8452,7 +8514,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "I'm sorry. I'm so sorry.",
-     "choices": []
+     "choices": [],
+     "emotion": "sad"
     },
     {
      "kind": "Narrate",
@@ -8575,7 +8638,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "But Father...",
-     "choices": []
+     "choices": [],
+     "emotion": "sad"
     },
     {
      "kind": "Say",
@@ -8613,7 +8677,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "They're all going to the gate. But the beasts are already in the market. My father didn't order any soldiers to help them.",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Choice",
@@ -8628,25 +8693,29 @@
        "text": "Your people need you.",
        "reply": "Yes. They do."
       }
-     ]
+     ],
+     "emotion": "sad"
     },
     {
      "kind": "Say",
      "speaker": "tezca",
      "text": "I won't make you follow me. You didn't choose any of this.",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "tezca",
      "text": "But the walls showed the Weaver leading warriors. If that's what you are, I think I need you.",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "tezca",
      "text": "Down the west stairs. Quickly, before anyone stops us.",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     }
    ]
   },
@@ -8674,7 +8743,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "He said that? After everything?",
-     "choices": []
+     "choices": [],
+     "emotion": "surprised"
     },
     {
      "kind": "Say",
@@ -8694,7 +8764,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "That's what I did. Badly. You'll do it properly.",
-     "choices": []
+     "choices": [],
+     "emotion": "embarrassed"
     },
     {
      "kind": "Say",
@@ -8714,7 +8785,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "Someone strong. Someone who can stand beside Father's warriors. And maybe someone fun.",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     }
    ]
   },
@@ -8729,7 +8801,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "They came. They actually came, and nothing went wrong.",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Say",
@@ -8763,7 +8836,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "And every summon leaves Moonglints behind, little sparks from the wheel. Trade them for tickets in the rebate exchange. First clears and daily logins pay gems too.",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     }
    ]
   },
@@ -9330,7 +9404,8 @@
      "kind": "Say",
      "speaker": "pip",
      "text": "They're going home. Good.",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Narrate",
@@ -9342,13 +9417,15 @@
      "kind": "Say",
      "speaker": "hector",
      "text": "Well fought, all of you. Young lord, the streets are safe. Go home before your father finds the temple empty.",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Say",
      "speaker": "tezca",
      "text": "He'll find out anyway. He always does. Come on, Weaver. You can't sleep in the market.",
-     "choices": []
+     "choices": [],
+     "emotion": "embarrassed"
     },
     {
      "kind": "Background",
@@ -9374,7 +9451,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "Ollin, this is the Weaver, my guest. Can you make up the guest loft?",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Say",
@@ -9387,7 +9465,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "Ollin and I grew up together. He worries about everything.",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Say",
@@ -9406,7 +9485,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "It's not much. But it's yours for as long as you need it.",
-     "choices": []
+     "choices": [],
+     "emotion": "embarrassed"
     },
     {
      "kind": "Narrate",
@@ -9418,19 +9498,22 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "I pulled you out of your world without asking. Whatever happens now, you're my responsibility. I promise you that.",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "tezca",
      "text": "There has to be a reason the wheel chose you. I don't know it yet, but I want to find out.",
-     "choices": []
+     "choices": [],
+     "emotion": "serious"
     },
     {
      "kind": "Say",
      "speaker": "tezca",
      "text": "You must have so many questions. Ask me anything.",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Label",
@@ -9494,7 +9577,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "Well, yes. Everyone is. Jaguars, axolotls, crocodiles... I thought you were one too. A strange one, without much fur.",
-     "choices": []
+     "choices": [],
+     "emotion": "embarrassed"
     },
     {
      "kind": "Choice",
@@ -9505,7 +9589,8 @@
        "text": "I'm kind of an animal. A human.",
        "reply": "Hu-man?"
       }
-     ]
+     ],
+     "emotion": "confused"
     },
     {
      "kind": "Narrate",
@@ -9517,7 +9602,8 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "Human. I've never heard of one. Then you might be the only human in the whole world.",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Jump",
@@ -9537,13 +9623,15 @@
      "kind": "Say",
      "speaker": "tezca",
      "text": "Of course. You've been through more today than anyone should have to. Rest. You've earned it.",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Say",
      "speaker": "tezca",
      "text": "Tomorrow we go back to the sanctum. Itzel will want to see you. Good night, Weaver. Sleep well.",
-     "choices": []
+     "choices": [],
+     "emotion": "happy"
     },
     {
      "kind": "Narrate",
