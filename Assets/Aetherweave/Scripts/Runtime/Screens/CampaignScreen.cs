@@ -6,6 +6,8 @@ namespace Aetherweave
 {
     public class CampaignScreen : GameScreen
     {
+        public override AudioClip MusicClip { get { return Game.DB.CampaignMusic; } }
+
         public override void Build()
         {
             var content = UI.Scroll(root, 18, 36);
