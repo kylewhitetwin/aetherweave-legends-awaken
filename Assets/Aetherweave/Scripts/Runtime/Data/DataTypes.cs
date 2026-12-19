@@ -10,7 +10,7 @@ namespace Aetherweave
     public enum Personality { Cute, Cool, Edgy, Muscular, Suave, Princely, Honorable, Roguish }
     public enum SkillType { Strike, Blast, Hex, Pounce, Guard, Heal, Rally, Venom, Shock, Hinder, Riposte, Trick, Inspire }
     public enum UltimateType { Nova, Execute, Frenzy, Eclipse, Sanctuary, Bulwark, Plague, Storm, Stasis, Anthem, Gambit, Flourish }
-    public enum StoryLineKind { Say, Narrate, Choice, Background, Sfx, Label, Jump, End, Name }
+    public enum StoryLineKind { Say, Narrate, Choice, Background, Sfx, Label, Jump, End, Name, Stage }
     /// <summary>A hero's face in a story line (expression sheets, one sprite each). Append only.</summary>
     public enum Emotion { Neutral, Happy, Serious, Surprised, Angry, Sad, Embarrassed, Confused }
     public enum MusicTrack { None, Home, Battle, Story, Custom }
@@ -303,6 +303,17 @@ namespace Aetherweave
         [Tooltip("The speaker's expression (heroes with expression art).")]
         public Emotion emotion = Emotion.Neutral;
         public List<StoryChoice> choices = new List<StoryChoice>();
+        [Header("Staging")]
+        [Tooltip("How the speaker comes on stage if they are not there yet: walk, run, leap, stride, fade, drop, rise. Empty walks in.")]
+        public string enter;
+        [Tooltip("After this line the speaker leaves: walk, run, flee, leap, stride, fade, sink. \"stay\" keeps them on stage to the end of the scene.")]
+        public string exit;
+        [Tooltip("The side they come from or leave by: left or right. Empty picks the nearer side.")]
+        public string side;
+        [Tooltip("Where they stand: left, centerleft, center, centerright, right. Empty finds a place.")]
+        public string at;
+        [Tooltip("A movement on this line: hop, bounce, shake, lunge, recoil, slump, nod, turn. On a Stage line with no one named, quake shakes the scene.")]
+        public string react;
     }
 
     [Serializable]

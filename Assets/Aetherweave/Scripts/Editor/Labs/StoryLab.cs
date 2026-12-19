@@ -155,7 +155,7 @@ namespace Aetherweave.EditorTools
                 if (GUILayout.Button((i + 1).ToString(), EditorStyles.miniButton, GUILayout.Width(34))) { selectedLine = i; GUI.FocusControl(null); }
                 EditorGUI.BeginChangeCheck();
                 var kind = (StoryLineKind)EditorGUILayout.EnumPopup(l.kind, GUILayout.Width(100));
-                if (l.kind == StoryLineKind.Say || l.kind == StoryLineKind.Choice)
+                if (l.kind == StoryLineKind.Say || l.kind == StoryLineKind.Choice || l.kind == StoryLineKind.Stage)
                 {
                     var sp = (CharacterData)EditorGUILayout.ObjectField(l.speaker, typeof(CharacterData), false, GUILayout.MinWidth(120));
                     var en = l.speaker == null ? (EnemyData)EditorGUILayout.ObjectField(l.enemySpeaker, typeof(EnemyData), false, GUILayout.MinWidth(100)) : null;
@@ -184,7 +184,12 @@ namespace Aetherweave.EditorTools
                             if (l.speaker != null) costume = EditorGUILayout.IntSlider("Costume", costume, -1, l.speaker.CostumeCount - 1);
                             if (l.speaker != null) l.emotion = (Emotion)EditorGUILayout.EnumPopup("Expression", l.emotion);
                             EditorGUILayout.EndHorizontal();
+                            if (l.speaker != null || l.enemySpeaker != null) StagingGUI(l, false);
                         }
+                        break;
+                    case StoryLineKind.Stage:
+                        EditorGUILayout.LabelField(l.speaker == null && l.enemySpeaker == null ? "No one named: Exit clears the stage, React quake shakes the scene." : "Moves this character without a line.", EditorStyles.miniLabel);
+                        StagingGUI(l, true);
                         break;
                     case StoryLineKind.Background: bg = (Sprite)EditorGUILayout.ObjectField("Background", bg, typeof(Sprite), false); break;
                     case StoryLineKind.Sfx: sfx = (AudioClip)EditorGUILayout.ObjectField("Sound", sfx, typeof(AudioClip), false); break;
@@ -244,6 +249,41 @@ namespace Aetherweave.EditorTools
             }
             if (k == StoryLineKind.Label) l.label = "label" + (scene.lines.Count + 1);
             return l;
+        }
+
+        static readonly string[] EnterStyles = { "", "walk", "run", "leap", "stride", "fade", "drop", "rise" };
+        static readonly string[] ExitStyles = { "", "walk", "run", "flee", "leap", "stride", "fade", "sink", "stay" };
+        static readonly string[] Sides = { "", "left", "right" };
+        static readonly string[] Places = { "", "left", "centerleft", "center", "centerright", "right" };
+        static readonly string[] Reacts = { "", "hop", "bounce", "shake", "lunge", "recoil", "slump", "nod", "turn", "quake" };
+
+        static string Pick(string label, string value, string[] options)
+        {
+            int i = Mathf.Max(0, System.Array.IndexOf(options, value ?? ""));
+            int j = EditorGUILayout.Popup(label, i, options, GUILayout.MinWidth(60));
+            return options[j];
+        }
+
+        /// <summary>Entrance, exit, side, place and movement on the story stage (empty = automatic).</summary>
+        void StagingGUI(StoryLine l, bool stageLine)
+        {
+            EditorGUI.BeginChangeCheck();
+            EditorGUILayout.BeginHorizontal();
+            float lw = EditorGUIUtility.labelWidth;
+            EditorGUIUtility.labelWidth = 42;
+            string enter = Pick("Enter", l.enter, EnterStyles);
+            string exit = Pick("Exit", l.exit, ExitStyles);
+            string side = Pick("Side", l.side, Sides);
+            string at = Pick("At", l.at, Places);
+            string react = Pick("React", l.react, Reacts);
+            EditorGUIUtility.labelWidth = lw;
+            EditorGUILayout.EndHorizontal();
+            if (EditorGUI.EndChangeCheck())
+            {
+                Undo.RecordObject(scene, "Edit staging");
+                l.enter = enter; l.exit = exit; l.side = side; l.at = at; l.react = react;
+                LabUtil.Dirty(scene);
+            }
         }
 
         void ChoicesGUI(StoryLine l, List<string> labels)

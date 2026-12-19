@@ -5840,18 +5840,29 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "bram",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
      "kind": "Say",
      "speaker": "bram",
      "text": "Come on, then! Three summers undefeated in the Pit, and you think a pile of salad scares me?",
      "choices": [],
-     "emotion": "happy"
+     "emotion": "happy",
+     "exit": "stay"
     },
     {
      "kind": "Say",
      "speaker": "reyn",
      "text": "More coming up through the canal gardens. And bats, with wings like embers.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "serious",
+     "enter": "leap",
+     "from": "right",
+     "exit": "leap",
+     "to": "right"
     },
     {
      "kind": "Say",
@@ -5865,14 +5876,20 @@
      "speaker": "pip",
      "text": "Wait, wait, don't hurt them! That's a Mossling. They're shy! They live in the deep groves. They never come this close to people!",
      "choices": [],
-     "emotion": "surprised"
+     "emotion": "surprised",
+     "enter": "run",
+     "from": "left",
+     "exit": "stay"
     },
     {
      "kind": "Say",
      "speaker": "rowan",
      "text": "Shy things bite when they're cornered, Pip. Hold still, and I'll tend to your wounds.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "serious",
+     "enter": "walk",
+     "from": "left",
+     "exit": "stay"
     },
     {
      "kind": "Narrate",
@@ -5892,7 +5909,10 @@
      "speaker": "tezca",
      "text": "I'm supposed to be a lot of things today. Are you hurt?",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "serious",
+     "enter": "run",
+     "at": "left",
+     "exit": "stay"
     },
     {
      "kind": "Say",
@@ -5906,6 +5926,12 @@
      "speaker": "",
      "text": "A broad-shouldered wolf in metal armour comes running across the plaza, halberd in hand.",
      "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "hector",
+     "enter": "run",
+     "from": "right"
     },
     {
      "kind": "Say",
@@ -5963,6 +5989,11 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "hector",
+     "react": "lunge"
+    },
+    {
      "kind": "Say",
      "speaker": "pip",
      "text": "Lord Hector! I brought my broom!",
@@ -5989,6 +6020,11 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "bram",
+     "react": "lunge"
+    },
+    {
      "kind": "Say",
      "speaker": "bram",
      "text": "Hah! See? I keep saying the Pit is good training!",
@@ -6010,10 +6046,21 @@
      "emotion": "happy"
     },
     {
+     "kind": "Stage",
+     "speaker": "reyn",
+     "enter": "drop",
+     "at": "right"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Reyn leaps from the rooftop and lands hard, scraping up his leg, but he still sends the last Mossling scrambling back toward the canal.",
      "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "reyn",
+     "react": "recoil"
     },
     {
      "kind": "Say",
@@ -6150,6 +6197,10 @@
      "speaker": "",
      "text": "Up the canal stairs comes another wave: Mosslings packed shoulder to shoulder, and above them Cinder Bats with wings like embers.",
      "choices": []
+    },
+    {
+     "kind": "Stage",
+     "react": "quake"
     },
     {
      "kind": "Say",
@@ -7960,7 +8011,10 @@
      "speaker": "tezca",
      "text": "It worked. It worked? Oh no. It worked.",
      "choices": [],
-     "emotion": "surprised"
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "center",
+     "react": "recoil"
     },
     {
      "kind": "Choice",
@@ -8062,6 +8116,12 @@
      "speaker": "",
      "text": "Footsteps hurry toward the sanctum. A line of priests in white and turquoise bursts through the doorway, then freezes at the sight of the glowing wheel.",
      "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca",
+     "at": "left",
+     "react": "recoil"
     },
     {
      "kind": "Say",
@@ -8172,7 +8232,8 @@
      "speaker": "tezca",
      "text": "Then maybe it should! I'm tired of being told that doing nothing is the wise choice!",
      "choices": [],
-     "emotion": "angry"
+     "emotion": "angry",
+     "react": "shake"
     },
     {
      "kind": "Say",
@@ -8232,7 +8293,8 @@
      "speaker": "tezca",
      "text": "Father...",
      "choices": [],
-     "emotion": "surprised"
+     "emotion": "surprised",
+     "react": "recoil"
     },
     {
      "kind": "Say",
@@ -8291,6 +8353,12 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "tezca",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "The council chamber stands open to the sky: jade pillars, red banners, and a ring of stone seats, every one of them filled.",
@@ -8328,7 +8396,8 @@
      "speaker": "tezca",
      "text": "All of them?",
      "choices": [],
-     "emotion": "surprised"
+     "emotion": "surprised",
+     "react": "recoil"
     },
     {
      "kind": "Say",
@@ -8551,6 +8620,11 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "tezca",
+     "react": "nod"
+    },
+    {
      "kind": "Choice",
      "speaker": "",
      "name": "Balam",
@@ -8668,6 +8742,13 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "tezca",
+     "enter": "walk",
+     "from": "left",
+     "at": "center"
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "The warriors stream east, toward the gate. The market lies west. No one is going west.",
@@ -8715,7 +8796,9 @@
      "speaker": "tezca",
      "text": "Down the west stairs. Quickly, before anyone stops us.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "serious",
+     "exit": "run",
+     "to": "left"
     }
    ]
   },
@@ -8744,7 +8827,11 @@
      "speaker": "tezca",
      "text": "He said that? After everything?",
      "choices": [],
-     "emotion": "surprised"
+     "emotion": "surprised",
+     "enter": "walk",
+     "from": "left",
+     "at": "left",
+     "exit": "stay"
     },
     {
      "kind": "Say",
@@ -8802,7 +8889,11 @@
      "speaker": "tezca",
      "text": "They came. They actually came, and nothing went wrong.",
      "choices": [],
-     "emotion": "happy"
+     "emotion": "happy",
+     "enter": "walk",
+     "from": "left",
+     "at": "left",
+     "exit": "stay"
     },
     {
      "kind": "Say",
@@ -9401,6 +9492,24 @@
      "choices": []
     },
     {
+     "kind": "Stage",
+     "speaker": "tezca",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "pip",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "hector",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
      "kind": "Say",
      "speaker": "pip",
      "text": "They're going home. Good.",
@@ -9425,7 +9534,9 @@
      "speaker": "tezca",
      "text": "He'll find out anyway. He always does. Come on, Weaver. You can't sleep in the market.",
      "choices": [],
-     "emotion": "embarrassed"
+     "emotion": "embarrassed",
+     "exit": "walk",
+     "to": "left"
     },
     {
      "kind": "Background",
@@ -9439,6 +9550,13 @@
      "speaker": "",
      "text": "Evening falls over Tonatitlan. Lanterns flicker along the palace terraces as Tezca leads you through halls of painted stone.",
      "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca",
+     "enter": "walk",
+     "from": "left",
+     "at": "centerleft"
     },
     {
      "kind": "Say",
@@ -9631,7 +9749,9 @@
      "speaker": "tezca",
      "text": "Tomorrow we go back to the sanctum. Itzel will want to see you. Good night, Weaver. Sleep well.",
      "choices": [],
-     "emotion": "happy"
+     "emotion": "happy",
+     "exit": "walk",
+     "to": "right"
     },
     {
      "kind": "Narrate",
