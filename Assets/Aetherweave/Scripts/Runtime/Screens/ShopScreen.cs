@@ -286,13 +286,13 @@ namespace Aetherweave
             var glow = UI.Image(card.transform, glowC, UI.Soft, "Glow");
             UI.Place(glow.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -95), new Vector2(260, 200));
             // the item medallion: an obsidian disc in a carved gold ring, rayed like a sun
-            // the sun behind the item turns slowly and sits back at 70% opacity so the item reads first
+            // the sun behind the item turns slowly and sits back at 50% opacity so the item reads first
             var medal = Relic.Sun(card.transform, 184, 10f);
             medal.anchorMin = medal.anchorMax = new Vector2(0.5f, 1); medal.anchoredPosition = new Vector2(0, -95);
             foreach (var im in medal.GetComponentsInChildren<Image>())
             {
                 if (im.name == "Core" || im.name == "Shine") im.color = new Color(0, 0, 0, 0);
-                else { var mc = im.color; mc.a *= 0.7f; im.color = mc; }
+                else { var mc = im.color; mc.a *= 0.5f; im.color = mc; }
             }
             if (medal.Find("Rays") != null) medal.Find("Rays").gameObject.AddComponent<RelicSpin>().degreesPerSecond = 10f; // drawn sun (no painted art)
             var disc = UI.Image(medal, UI.Obsidian, UI.Circle, "Face");
