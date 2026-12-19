@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -35,6 +36,58 @@ namespace Aetherweave
         [Tooltip("Moonglints for one Summon Ticket in the rebate exchange.")]
         public int moonglintsPerTicket = 60;
         public int moonglintsPerFang = 40;
+
+        /// <summary>The clock banners close by (tests replace it).</summary>
+        public static Func<DateTime> Clock = () => DateTime.Now;
+
+        /// <summary>A limited banner whose end date has passed: hidden, and its featured hero is now standard.</summary>
+        public static bool Ended(BannerData b)
+        {
+            DateTime end;
+            return b != null && b.limited && !string.IsNullOrEmpty(b.endDate) && DateTime.TryParse(b.endDate, out end) && Clock() >= end.Date.AddDays(1);
+        }
+
+        /// <summary>Open banners, in order (ended limited banners are left out).</summary>
+        public List<BannerData> OpenBanners()
+        {
+            var l = new List<BannerData>();
+            foreach (var b in banners) if (b != null && b.enabled && !Ended(b)) l.Add(b);
+            return l;
+        }
+
+        /// <summary>In the standard summon pool: any pool hero that isn't limited, plus limited heroes whose featured banner has ended.</summary>
+        public bool InStandard(CharacterData c)
+        {
+            if (c == null || !c.inGachaPool) return false;
+            if (!c.limited) return true;
+            foreach (var b in banners) if (b != null && b.featured5 == c && Ended(b)) return true;
+            return false;
+        }
+
+        /// <summary>The standard banner's wishlist opens once the first featured hero has joined the standard banner (owner, 18 Dec).</summary>
+        public bool WishlistOpen
+        {
+            get { foreach (var b in banners) if (b != null && b.featured5 != null && Ended(b)) return true; return false; }
+        }
+
+        /// <summary>In the standard weapon pool: pool weapons, plus the signature weapon of a past featured hero.</summary>
+        public bool WeaponInPool(WeaponData w)
+        {
+            if (w == null) return false;
+            if (w.inGachaPool) return true;
+            return w.signatureOwner != null && w.signatureOwner.limited && InStandard(w.signatureOwner);
+        }
+
+        /// <summary>The Fangforge's featured 5-star while it's live: a past featured hero's weapon stops being featured when his banner ends.</summary>
+        public WeaponData WeaponRateUp5
+        {
+            get
+            {
+                var w = weaponFeatured5;
+                if (w != null && w.signatureOwner != null && w.signatureOwner.limited && InStandard(w.signatureOwner)) return null;
+                return w;
+            }
+        }
 
         [Header("Weapon banner")]
         public string weaponBannerName = "Fangforge Armory";

@@ -241,4 +241,16 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(boss.furyStacks==0 && !fe.Exists(x=>x.text=="Fury"),"no boss fury before round "+cfg.bossEnrageRound);
   lb.round=lb.waveStartRound+cfg.bossEnrageRound+cfg.bossEnrageEvery; fe=lb.EnemyAct(boss);
   Check(boss.furyStacks==2 && fe.Exists(x=>x.text=="Fury") && boss.buffs.FindAll(x=>x.stat==StatKind.ATK&&Math.Abs(x.value-cfg.bossEnrageAtk)<0.001f).Count>=2,"boss fury stacks +"+(int)(cfg.bossEnrageAtk*100)+"% ATK every "+cfg.bossEnrageEvery+" rounds"); }
+{ // limited banners end: the hero and his signature join the standard pools; the standard wishlist
+  CH["tezca"].limited=true; WP["sig_tezca"].inGachaPool=false;
+  var dawnB=new BannerData{id="dawntest",name="Dawn",limited=true,endDate="2027-01-20",featured5=CH["tezca"]}; db.gacha.banners.Add(dawnB);
+  GachaConfig.Clock=()=>new DateTime(2027,1,20,23,0,0);
+  Check(!GachaConfig.Ended(dawnB) && db.gacha.OpenBanners().Contains(dawnB) && !Gacha.Pool(db,5).Contains(CH["tezca"]) && !Weapons.Pool(5).Contains(WP["sig_tezca"]) && db.gacha.WeaponRateUp5==WP["sig_tezca"] && !db.gacha.WishlistOpen,"on its last day a limited banner is open and its hero and signature stay out of the standard pools");
+  GachaConfig.Clock=()=>new DateTime(2027,1,21,0,5,0);
+  Check(GachaConfig.Ended(dawnB) && !db.gacha.OpenBanners().Contains(dawnB) && Gacha.Pool(db,5).Contains(CH["tezca"]) && Weapons.Pool(5).Contains(WP["sig_tezca"]) && db.gacha.WeaponRateUp5==null && db.gacha.WishlistOpen,"the day after, the banner closes, Tezca joins the standard banner and his claws the weapon pool, and the wishlist opens");
+  var sb=new BannerData{id="stdwish",name="Standard"}; var wp=new PitySave{bannerId="stdwish",wish="tezca"}; var wr=new System.Random(9); int hits=0,n5=0,miss=0,maxMiss=0;
+  for(int k=0;k<600;k++){ wp.pity5=db.gacha.hardPity-1; var r=Gacha.Roll(db,sb,wp,wr); if(r.hero==null||r.hero.rarity!=5) continue; n5++; if(r.hero.id=="tezca"){hits++; miss=0;} else { miss++; maxMiss=Math.Max(maxMiss,miss);} }
+  Check(n5==600 && maxMiss<=1 && Math.Abs(hits*100/n5-67)<=5,"wishlist: 50/50, then guaranteed (wish "+(hits*100/n5)+"% of 5-stars, never two misses in a row)");
+  wp.wish="nobody"; Check(Gacha.WishHero(db,wp)==null,"an unknown wishlist pick is ignored");
+  db.gacha.banners.Remove(dawnB); GachaConfig.Clock=()=>DateTime.Now; CH["tezca"].limited=false; WP["sig_tezca"].inGachaPool=true; }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

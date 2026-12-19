@@ -151,7 +151,7 @@ namespace Aetherweave
         public static List<WeaponData> Pool(int rarity)
         {
             var l = new List<WeaponData>();
-            foreach (var w in Game.DB.weapons) if (w != null && w.inGachaPool && w.rarity == rarity) l.Add(w);
+            foreach (var w in Game.DB.weapons) if (w != null && w.rarity == rarity && Cfg.WeaponInPool(w)) l.Add(w);
             return l;
         }
 
@@ -166,8 +166,8 @@ namespace Aetherweave
             if (rarity == 5)
             {
                 p.pity5 = 0;
-                if (Cfg.weaponFeatured5 != null && (p.guaranteed || rng.NextDouble() < Cfg.weaponFeatured5Chance)) { w = Cfg.weaponFeatured5; featured = true; p.guaranteed = false; }
-                else { var pool = Pool(5); if (pool.Count > 0) w = pool[rng.Next(pool.Count)]; p.guaranteed = Cfg.weaponFeatured5 != null && w != Cfg.weaponFeatured5; if (w == Cfg.weaponFeatured5) featured = true; }
+                if (Cfg.WeaponRateUp5 != null && (p.guaranteed || rng.NextDouble() < Cfg.weaponFeatured5Chance)) { w = Cfg.WeaponRateUp5; featured = true; p.guaranteed = false; }
+                else { var pool = Pool(5); if (pool.Count > 0) w = pool[rng.Next(pool.Count)]; p.guaranteed = Cfg.WeaponRateUp5 != null && w != Cfg.WeaponRateUp5; if (w == Cfg.WeaponRateUp5) featured = true; }
                 if (w == null) rarity = 4;
             }
             if (rarity == 4 && w == null)

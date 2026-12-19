@@ -47,8 +47,8 @@ namespace Aetherweave
             if (Unlocks.Has(Feature.Events) && Game.DB.ActiveEvent != null && Account.Stamina >= Account.MaxStamina)
                 add("stamina", "Your stamina is full. Spend it on " + Game.DB.ActiveEvent.displayName + " before it goes to waste.", () => GameRoot.I.Navigate(ScreenId.Event, Game.DB.ActiveEvent));
 
-            foreach (var b in Game.DB.gacha.banners)
-                if (b != null && b.enabled && Unlocks.Has(Feature.Summon) && Trials.Has(b) && !Trials.Done(b))
+            foreach (var b in Game.DB.gacha.OpenBanners())
+                if (b != null && Unlocks.Has(Feature.Summon) && Trials.Has(b) && !Trials.Done(b))
                 {
                     add("trial", "Try the trial battle on " + b.name + ". It's free, and the first win pays " + Trials.FirstWinGems + " gems.", () => GameRoot.I.Navigate(ScreenId.Summon));
                     break;

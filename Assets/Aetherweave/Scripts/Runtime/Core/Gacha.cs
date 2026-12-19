@@ -28,7 +28,7 @@ namespace Aetherweave
         {
             var list = new List<CharacterData>();
             foreach (var c in db.characters)
-                if (c != null && c.rarity == rarity && c.inGachaPool && !c.limited) list.Add(c);
+                if (c != null && c.rarity == rarity && db.gacha.InStandard(c)) list.Add(c);
             return list;
         }
 
@@ -53,7 +53,21 @@ namespace Aetherweave
                     if (p.guaranteed || rng.NextDouble() < banner.featured5Chance) { res.hero = banner.featured5; res.featured = true; p.guaranteed = false; }
                     else { res.hero = Pick(Pool(db, 5), rng); p.guaranteed = true; }
                 }
-                else res.hero = Pick(Pool(db, 5), rng);
+                else
+                {
+                    // standard banner: a wishlisted 5-star works like a featured one (50/50, then guaranteed)
+                    var wish = WishHero(db, p);
+                    if (wish != null)
+                    {
+                        if (p.guaranteed || rng.NextDouble() < 0.5) { res.hero = wish; res.featured = true; p.guaranteed = false; }
+                        else
+                        {
+                            var others = Pool(db, 5); others.Remove(wish);
+                            res.hero = Pick(others, rng) ?? wish; res.featured = res.hero == wish; p.guaranteed = res.hero != wish;
+                        }
+                    }
+                    else res.hero = Pick(Pool(db, 5), rng);
+                }
                 if (res.hero == null) rarity = 4;
             }
             if (rarity == 4 && res.hero == null)
@@ -66,6 +80,14 @@ namespace Aetherweave
             }
             if (res.hero == null) res.hero = Pick(Pool(db, 3), rng);
             return res;
+        }
+
+        /// <summary>The standard banner's wishlisted 5-star, if it's still in the standard pool.</summary>
+        public static CharacterData WishHero(GameDatabase db, PitySave p)
+        {
+            if (p == null || string.IsNullOrEmpty(p.wish) || !db.gacha.WishlistOpen) return null;
+            var c = db.Character(p.wish);
+            return c != null && c.rarity == 5 && db.gacha.InStandard(c) ? c : null;
         }
 
         /// <summary>Adds a pulled hero to the save: new hero, or an awakening for a duplicate.</summary>

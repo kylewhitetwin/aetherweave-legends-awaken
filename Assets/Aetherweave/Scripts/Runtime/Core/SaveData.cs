@@ -89,6 +89,8 @@ namespace Aetherweave
         public string bannerId;
         public int pity5, pity4;
         public bool guaranteed;
+        /// <summary>Standard banner: the wishlisted 5-star's id (null = none). Each 5-star is 50% the wish; lose once and the next one is (`guaranteed`).</summary>
+        public string wish;
     }
 
     [Serializable]

@@ -315,6 +315,8 @@ namespace Aetherweave
         public string subtitle;
         public Sprite image;
         public bool limited;
+        [Tooltip("Limited banners only: the last day it runs (yyyy-MM-dd). The day after, it closes and its featured hero joins the standard banner (and his signature weapon the standard weapon pool).")]
+        public string endDate = "";
         public CharacterData featured5;
         public List<CharacterData> featured4 = new List<CharacterData>();
         [Range(0, 1)] public float featured5Chance = 0.5f;

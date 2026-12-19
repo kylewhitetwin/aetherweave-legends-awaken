@@ -8287,7 +8287,8 @@
     "kael",
     "lucien"
    ],
-   "limited": true
+   "limited": true,
+   "endDate": "2027-01-20"
   },
   {
    "id": "std",

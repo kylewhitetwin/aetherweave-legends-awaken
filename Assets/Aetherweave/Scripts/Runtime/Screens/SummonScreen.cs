@@ -16,7 +16,7 @@ namespace Aetherweave
         List<BannerData> Banners()
         {
             var l = new List<BannerData>();
-            foreach (var b in Game.DB.gacha.banners) if (b.enabled) l.Add(b);
+            l.AddRange(Game.DB.gacha.OpenBanners());
             return l;
         }
 
@@ -88,6 +88,37 @@ namespace Aetherweave
                     UI.Click(fr, () => { HeroDetailScreen.BackTo = ScreenId.Summon; GameRoot.I.Navigate(ScreenId.HeroDetail, ch); });
                 }
             }
+            if (!b.limited && b.featured5 == null && cfg.WishlistOpen)
+            {
+                // the standard banner's wishlist: pick one 5-star; each 5-star is 50% that hero, and if not, the next one is
+                var wish = Gacha.WishHero(Game.DB, p);
+                var col = UI.Image(art.transform, new Color(0.049f, 0.041f, 0.034f, 0.72f), UI.Rounded, "Wishlist");
+                var crt = col.rectTransform;
+                crt.anchorMin = new Vector2(1, 0.5f); crt.anchorMax = new Vector2(1, 0.5f); crt.pivot = new Vector2(1, 0.5f);
+                crt.sizeDelta = new Vector2(170, 236); crt.anchoredPosition = new Vector2(-14, 20);
+                UI.Outline(col, UI.RarityColor(5), 2);
+                var lbl = UI.Text(col.transform, "Wishlist", 20, UI.RarityColor(5), TextAnchor.UpperCenter, true, FontStyle.Bold);
+                UI.Place(lbl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(170, 26));
+                var fr = UI.Image(col.transform, UI.RarityColor(5), UI.Rounded, "Pick");
+                UI.Place(fr.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -40), new Vector2(130, 130));
+                if (wish != null)
+                {
+                    var pb = Widgets.PortraitBox(fr.transform, wish.portrait, Color.white);
+                    UI.Fill(pb.rectTransform, 3, 3, 3, 3);
+                }
+                else
+                {
+                    fr.color = new Color(UI.RarityColor(5).r, UI.RarityColor(5).g, UI.RarityColor(5).b, 0.35f);
+                    var plus = UI.Text(fr.transform, "+", 72, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                    UI.Fill(plus.rectTransform);
+                }
+                var nm = UI.Text(col.transform, wish != null ? wish.ShortName : "Choose a 5-star", 18, UI.Ink, TextAnchor.UpperCenter, true, FontStyle.Bold);
+                UI.Shadow(nm, 2);
+                UI.Place(nm.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -178), new Vector2(162, 50));
+                UI.Click(fr, () => ShowWishlist(b));
+                UI.Click(col, () => ShowWishlist(b));
+                f4.Add(null); // keeps the trial button and caption clear of the panel, like a rate-up column
+            }
             if (Trials.Has(b))
             {
                 // trial battle: fight with the featured heroes before summoning
@@ -109,7 +140,9 @@ namespace Aetherweave
             var ten = UI.Button(pr, "Summon ×" + cfg.multiPullCount + "\n<size=20>" + PriceLabel(cfg.multiPullCount) + "</size>", () => Pull(b, cfg.multiPullCount), BtnStyle.Teal, 28); // aether: the summon
             UI.Size(ten, 260, 80); Fit(ten);
             ten.interactable = Game.CanAffordPulls(cfg.multiPullCount);
-            string note = b.featured5 == null ? "" : p.guaranteed ? "<color=#ffc54a>Next 5-star is " + b.featured5.displayName + "</color>" : Mathf.RoundToInt(b.featured5Chance * 100) + "% chance the next 5-star is featured";
+            var wishNow = b.featured5 == null && !b.limited ? Gacha.WishHero(Game.DB, p) : null;
+            string note = wishNow != null ? (p.guaranteed ? "<color=#ffc54a>Next 5-star is " + wishNow.displayName + "</color>" : "50% chance the next 5-star is " + wishNow.ShortName)
+                        : b.featured5 == null ? (!b.limited && cfg.WishlistOpen ? "Tap Wishlist to choose a 5-star" : "") : p.guaranteed ? "<color=#ffc54a>Next 5-star is " + b.featured5.displayName + "</color>" : Mathf.RoundToInt(b.featured5Chance * 100) + "% chance the next 5-star is featured";
             GachaSequence.PityTablet(pr, "5-star pity", p.pity5, cfg.hardPity, "4-star pity", p.pity4, cfg.pity4, note, 520);
             var rates = UI.Button(pr, "Rates and history", () => ShowRates(b), BtnStyle.Dark, 22);
             UI.Size(rates, 260, 64); Fit(rates);
@@ -169,7 +202,7 @@ namespace Aetherweave
             UI.Size(wt, -1, 120);
             TutorialCoach.Mark("banner_forge", wt);
             Unlocks.Badge(wt, Feature.Weapons, 34);
-            var wf = cfg.weaponFeatured5;
+            var wf = cfg.WeaponRateUp5;
             var wth = Widgets.PortraitBox(wt.transform, cfg.weaponBannerArt != null ? cfg.weaponBannerArt : wf != null ? wf.icon : null, Color.white, "Thumb");
             UI.Place(wth.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(140, 92));
             var wn = UI.Text(wt.transform, cfg.weaponBannerName + "\n<size=18>" + (wf != null ? "Featured: " + wf.displayName : "Weapon summons") + "</size>", 22, weaponMode ? UI.DarkText : UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
@@ -222,7 +255,7 @@ namespace Aetherweave
             UI.Outline(art, new Color32(255, 120, 70, 255), 3);
             art.gameObject.AddComponent<Mask>();
             if (cfg.weaponBannerArt != null) { var ba = UI.Image(art.transform, Color.white, cfg.weaponBannerArt, "Art"); UI.Fill(ba.rectTransform); var fit = ba.gameObject.AddComponent<AspectRatioFitter>(); fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = 16f / 9f; }
-            var wf = cfg.weaponFeatured5;
+            var wf = cfg.WeaponRateUp5;
             if (wf != null)
             {
                 if (wf.signatureOwner != null)
@@ -347,6 +380,32 @@ namespace Aetherweave
             GameRoot.I.StartCoroutine(GachaSequence.PlayWeapons(results, () => PullWeapons(n), () => { OpenWeapons = true; GameRoot.I.Navigate(ScreenId.Summon); }));
         }
 
+        /// <summary>Choose the standard banner's wishlist 5-star (any hero in the standard 5-star pool).</summary>
+        void ShowWishlist(BannerData b)
+        {
+            var p = Game.Pity(b.id);
+            var m = GameRoot.I.Modal(1500);
+            GameRoot.ModalTitle(m, "Wishlist · " + b.name);
+            var info = UI.Text(m, "Pick one 5-star. Every 5-star from this banner has a 50% chance to be him; if it isn't, the next 5-star is. Changing your pick keeps that guarantee.", 24, UI.Mute, TextAnchor.UpperLeft);
+            UI.Size(info, -1, 70);
+            var pool = Gacha.Pool(Game.DB, 5);
+            pool.Sort((x, y) => string.CompareOrdinal(x.displayName, y.displayName));
+            var grid = UI.Node("Grid", m);
+            var gl = UI.Grid(grid, new Vector2(170, 222), new Vector2(14, 14));
+            gl.constraint = GridLayoutGroup.Constraint.FixedColumnCount; gl.constraintCount = 7;
+            gl.childAlignment = TextAnchor.UpperCenter;
+            UI.Size(grid, -1, ((pool.Count + 6) / 7) * 236);
+            foreach (var c in pool)
+            {
+                var hero = c;
+                Widgets.HeroCard(grid, c, () => { p.wish = hero.id; Game.Commit(); GameRoot.I.CloseModal(); Rebuild(); }, false, p.wish == c.id, false, false);
+            }
+            var row = GameRoot.ButtonRow(m);
+            if (!string.IsNullOrEmpty(p.wish))
+                UI.Size(UI.Button(row, "Clear wishlist", () => { p.wish = null; Game.Commit(); GameRoot.I.CloseModal(); Rebuild(); }, BtnStyle.Dark), 260, 60);
+            UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 220, 60);
+        }
+
         void ShowRates(BannerData b)
         {
             var cfg = Game.DB.gacha;
@@ -356,6 +415,7 @@ namespace Aetherweave
                        "4-star hero: " + (cfg.rate4 * 100).ToString("0.0") + "% (certain every " + cfg.pity4 + ")\n" +
                        "3-star hero: " + ((1 - cfg.baseRate5 - cfg.rate4) * 100).ToString("0.0") + "%";
             if (b.featured5 != null) s += "\nFeatured 5-star: " + Mathf.RoundToInt(b.featured5Chance * 100) + "%, then guaranteed";
+            else if (!b.limited && cfg.WishlistOpen) s += "\nWishlist 5-star: 50% of 5-star results, then guaranteed (choose one on the banner)";
             if (b.featured4.Count > 0) s += "\nFeatured 4-star: " + Mathf.RoundToInt(b.featured4Chance * 100) + "% of 4-star results";
             var t = UI.Text(m, s, 26, UI.Ink, TextAnchor.UpperLeft);
             UI.Size(t, -1, 200);
@@ -382,7 +442,7 @@ namespace Aetherweave
             string s = "5-star weapon: " + (cfg.weaponRate5 * 100).ToString("0.0") + "% (rising after forge " + cfg.weaponSoftPityStart + ", certain by " + cfg.weaponHardPity + ")\n" +
                        "4-star weapon: " + (cfg.weaponRate4 * 100).ToString("0.0") + "% (certain every " + cfg.weaponPity4 + ")\n" +
                        "3-star weapon: " + ((1 - cfg.weaponRate5 - cfg.weaponRate4) * 100).ToString("0.0") + "%";
-            if (cfg.weaponFeatured5 != null) s += "\nFeatured 5-star (" + cfg.weaponFeatured5.displayName + "): " + Mathf.RoundToInt(cfg.weaponFeatured5Chance * 100) + "% of 5-star results, then guaranteed";
+            if (cfg.WeaponRateUp5 != null) s += "\nFeatured 5-star (" + cfg.WeaponRateUp5.displayName + "): " + Mathf.RoundToInt(cfg.weaponFeatured5Chance * 100) + "% of 5-star results, then guaranteed";
             if (cfg.weaponFeatured4.Count > 0) s += "\nFeatured 4-stars: 50% of 4-star results";
             var t = UI.Text(m, s, 26, UI.Ink, TextAnchor.UpperLeft);
             UI.Size(t, -1, 200);
