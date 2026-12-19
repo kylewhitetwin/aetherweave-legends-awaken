@@ -23,7 +23,7 @@ public static class AssetDatabase{ public static void ImportAsset(string p){} pu
 public static class EditorUtility{ public static void SetDirty(Object o){} public static bool DisplayDialog(string t,string m,string ok,string cancel){return true;} public static bool DisplayDialog(string t,string m,string ok){return true;} public static void CopySerialized(Object a,Object b){} public static void RevealInFinder(string p){} }
 [AttributeUsage(AttributeTargets.Class)] public class InitializeOnLoadAttribute:Attribute{}
 [AttributeUsage(AttributeTargets.Method)] public class MenuItem:Attribute{ public MenuItem(string p){} public MenuItem(string p,bool v,int prio){} public MenuItem(string p,bool v){} }
-public static class SessionState{ public static bool GetBool(string k,bool d){return d;} public static void SetBool(string k,bool v){} }
+public static class SessionState{ public static bool GetBool(string k,bool d){return d;} public static void SetBool(string k,bool v){} public static int GetInt(string k,int d){return d;} public static void SetInt(string k,int v){} }
 public static class EditorApplication{ public delegate void CallbackFunction(); public static CallbackFunction delayCall; public static bool isPlayingOrWillChangePlaymode,isPlaying; public static double timeSinceStartup; }
 public class EditorBuildSettingsScene{ public EditorBuildSettingsScene(string p,bool e){} }
 public static class EditorBuildSettings{ public static EditorBuildSettingsScene[] scenes; }
