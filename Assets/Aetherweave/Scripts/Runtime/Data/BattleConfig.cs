@@ -433,7 +433,7 @@ namespace Aetherweave
                 case UltimateType.Frenzy: return frenzyHits + " rapid hits on random enemies for " + Pct(p) + " ATK each." + cost;
                 case UltimateType.Eclipse: return "All enemies take " + Pct(p) + " ATK and lose " + Pct(hexDefenseDown) + " DEF." + cost;
                 case UltimateType.Sanctuary: return "Heals every ally for " + Pct(p) + " max HP and shields " + Pct(sanctuaryShield) + "." + cost;
-                case UltimateType.Bulwark: return (u.strike > 0 ? "Charges one enemy for " + Pct(u.strike) + " ATK, then shields" : "Shields") + " every ally for " + Pct(p) + " of this hero's max HP and taunts." + cost;
+                case UltimateType.Bulwark: return (u.strike > 0 ? "Strikes one enemy for " + Pct(u.strike) + " ATK, then shields" : "Shields") + " every ally for " + Pct(p) + " of this hero's max HP and taunts." + cost;
                 case UltimateType.Plague: return "All enemies take " + Pct(p) + " ATK and are poisoned for " + poisonTurns + " turns." + cost;
                 case UltimateType.Storm: return "All enemies take " + Pct(p) + " ATK, with a " + Pct(stormParalyzeChance) + " chance each to be paralyzed for " + paralyzeTurns + " turns." + cost;
                 case UltimateType.Stasis: return "All enemies take " + Pct(p) + " ATK, lose " + Pct(slowAmount) + " SPD and are pushed to the back of the turn order." + cost;
