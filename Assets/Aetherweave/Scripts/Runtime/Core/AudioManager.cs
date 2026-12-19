@@ -52,7 +52,14 @@ namespace Aetherweave
             }
         }
 
-        float TargetMusic { get { return (SoundOn ? MusicVolume : 0f) * duck; } }
+        float TargetMusic { get { return (SoundOn ? MusicVolume : 0f) * duck * trackScale; } }
+        // the menu (home) music plays a little quieter than the rest; see GameDatabase.homeMusicVolume
+        float trackScale = 1f;
+        float ScaleFor(AudioClip clip)
+        {
+            var db = Game.DB;
+            return db != null && clip != null && clip == db.HomeMusic ? Mathf.Clamp01(db.homeMusicVolume) : 1f;
+        }
 
         /// <summary>Volume for cinematics, which carry their own music and effects.</summary>
         public float CinematicVolume { get { return SoundOn ? Mathf.Max(MusicVolume, SfxVolume) : 0f; } }
@@ -94,7 +101,7 @@ namespace Aetherweave
             if (db == null) return null;
             switch (t)
             {
-                case MusicTrack.Home: return db.homeMusic;
+                case MusicTrack.Home: return db.HomeMusic;
                 case MusicTrack.Battle: return db.battleMusic;
                 case MusicTrack.Story: return db.storyMusic;
             }
@@ -129,6 +136,7 @@ namespace Aetherweave
         IEnumerator Crossfade(AudioClip clip)
         {
             var from = musicA; var to = musicB;
+            trackScale = ScaleFor(clip);
             to.clip = clip; to.volume = 0;
             if (clip != null) to.Play();
             float t = 0, start = from.volume;

@@ -67,6 +67,8 @@ namespace Aetherweave
 
         [Header("Audio")]
         public AudioClip homeMusic;
+        [Tooltip("Volume of the home (main menu) music, as a share of the music volume. The menu plays a little quieter.")]
+        [Range(0f, 1f)] public float homeMusicVolume = 0.75f;
         [Tooltip("The Wild Bazaar's music. Empty: Resources/Music/shop, else the home music.")]
         public AudioClip shopMusic;
         public AudioClip battleMusic;
@@ -89,7 +91,17 @@ namespace Aetherweave
         public AudioClip summonMusic;
         [Tooltip("The campaign screen's music. Empty: Resources/Music/campaign, else the home music.")]
         public AudioClip campaignMusic;
-        AudioClip lodgeFallback, summonFallback, campaignFallback;
+        AudioClip lodgeFallback, summonFallback, campaignFallback, homeOverride;
+        bool homeLooked;
+        /// <summary>The home (main menu) music: Resources/Music/home when that file exists (the owner's track, kept out of git), else the slot above.</summary>
+        public AudioClip HomeMusic
+        {
+            get
+            {
+                if (!homeLooked) { homeOverride = Resources.Load<AudioClip>("Music/home"); homeLooked = true; }
+                return homeOverride != null ? homeOverride : homeMusic;
+            }
+        }
         /// <summary>The lodge's music: the slot above, else Resources/Music/lodge (kept out of git), else null (home music).</summary>
         public AudioClip LodgeMusic { get { return ScreenMusic(lodgeMusic, ref lodgeFallback, "lodge"); } }
         /// <summary>The summon screen's music: the slot above, else Resources/Music/summon (kept out of git), else null (home music).</summary>

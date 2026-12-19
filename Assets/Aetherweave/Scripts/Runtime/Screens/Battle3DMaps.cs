@@ -196,7 +196,7 @@ namespace Aetherweave
             if (k == "battle") return db.battleMusic;
             if (k == "boss") return db.bossMusic != null ? db.bossMusic : db.battleMusic;
             if (k == "story") return db.storyMusic;
-            if (k == "home") return db.homeMusic;
+            if (k == "home") return db.HomeMusic;
             if (k == "stage") return db.StageMusic(stage);
             if (k.StartsWith("chapter:"))
             {
