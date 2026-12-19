@@ -539,6 +539,8 @@ namespace Aetherweave
 
         public void Toggle()
         {
+            if (AudioManager.I != null) AudioManager.I.Sfx("click");
+            Haptics.Tick();
             open = !open;
             PlayerPrefs.SetInt(Key, open ? 1 : 0);
             t = Settings.BatterySaver ? total : 0f;

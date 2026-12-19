@@ -857,7 +857,7 @@ namespace Aetherweave
         public static float WielderMark(Transform parent, WeaponData d, float height, float rightInset = 4f, bool nameLabel = true)
         {
             if (d == null) return 0f;
-            if (d.IsSignature && d.signatureOwner != null)
+            if (d.IsSignature && d.signatureOwner != null && d.signatureOwner.portrait != null)   // no portrait yet: the class icon instead of a blank square
             {
                 var face = UI.FadedArt(parent, d.signatureOwner.portrait, Color.white);
                 UI.Place(face.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-rightInset, 0), new Vector2(height, height));
