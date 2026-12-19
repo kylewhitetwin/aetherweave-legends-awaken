@@ -5866,7 +5866,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "Shy things bite when they're cornered, Pip. Hold still, auntie. This will sting.",
+     "text": "Shy things bite when they're cornered, Pip. Hold still, and I'll tend to your wounds.",
      "choices": []
     },
     {
@@ -5894,15 +5894,9 @@
      "choices": []
     },
     {
-     "kind": "Say",
-     "speaker": "tezca",
-     "text": "I know. We'll get them home somehow.",
-     "choices": []
-    },
-    {
      "kind": "Narrate",
      "speaker": "",
-     "text": "At a cacao stall beside you, a broad-shouldered man in a merchant's apron sets down a sack of beans and pulls a battered shield and sword from under the counter.",
+     "text": "A broad-shouldered wolf in metal armour comes running across the plaza, shield and sword in hand.",
      "choices": []
     },
     {
@@ -5914,25 +5908,19 @@
     {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "Hector! You're not on duty today.",
+     "text": "Hector! I thought my father sent the soldiers to the east.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "When the drums sound, nobody here is off duty.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He shrugs off the apron.",
+     "text": "He did. But I saw nobody going to the market to help, so I came running.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "You're not from the Canopy, so I'll tell you. Every boy here is handed a sword before he's handed a trade. My father sold cacao and kept a spear behind this counter. So did his father.",
+     "text": "You're not from the Canopy, so I'll tell you. Every boy here is handed a sword before he's handed a trade. My father sold cacao and kept a spear behind his counter. So did his father.",
      "choices": []
     },
     {
@@ -7994,7 +7982,7 @@
     {
      "kind": "Name",
      "speaker": "tezca",
-     "text": "What do they call you, where you come from?",
+     "text": "What do they call you? Do you have a name?",
      "choices": []
     },
     {
@@ -8183,7 +8171,7 @@
     {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "It wasn't like that! The ships are still out there, and you keep saying we'll watch and wait, and I thought if I could bring help...",
+     "text": "It wasn't like that! I... um... I thought if I could bring some help...",
      "choices": []
     },
     {
@@ -8203,13 +8191,20 @@
      "kind": "Say",
      "speaker": "",
      "name": "Balam",
-     "text": "I am done listening for today. The council is gathering. You will both come. Now.",
+     "text": "I do not have time for this. The council is gathering. You will come. Now.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "Yes, Father.",
+     "text": "...What of the Weaver?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "You will be coming too. I need to sort out this situation, and it would be better if the council saw you.",
      "choices": []
     },
     {
@@ -8242,7 +8237,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "The wheel does not wake alone, Grand Chief. When it was broken, long ago, its twenty day-sign shards were scattered. Each one has slept since.",
+     "text": "The wheel does not wake alone, Grand Chief. When it was broken, long ago, its eight shards were scattered. Each one has slept since.",
      "choices": []
     },
     {
@@ -8290,14 +8285,14 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "Nothing that comes through a shard can be foreseen. Not who, not when, not whose side they take.",
+     "text": "Nothing that comes through a shard can be foreseen. Not who, not when, not whose side they take. It is just as the mural in the temple foretold.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
      "name": "Yaotl",
-     "text": "The young lord did not light one fire, Grand Chief. He lit twenty.",
+     "text": "The young lord did not light one fire, Grand Chief. He lit eight.",
      "choices": []
     },
     {
@@ -8392,20 +8387,20 @@
      "kind": "Say",
      "speaker": "",
      "name": "Balam",
-     "text": "Look at me, little sun.",
+     "text": "Look at me, rising sun.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
      "name": "Balam",
-     "text": "You were frightened. So am I. I have been frightened since the first sail appeared. I have only had more years to learn to hide it.",
+     "text": "You were frightened. So am I. I have been frightened since the first sail appeared.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "You don't hide it. You just decide, and everyone does what you say. I can't choose what to eat for breakfast without someone telling me what a prince should do.",
+     "text": "You decide, and everyone does what you say. I can't even choose what to eat for breakfast without someone telling me what a prince should do.",
      "choices": []
     },
     {
@@ -8465,7 +8460,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Balam",
-     "text": "We will make this right, together. Stand tall, little sun. If you are going to carry this, carry it on your feet.",
+     "text": "We will make this right, together. Stand tall, rising sun. If you are going to carry this, carry it on your feet.",
      "choices": []
     },
     {
@@ -8599,7 +8594,7 @@
     {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "They're all going to the gate. But the beasts are already in the market, and there's no one there.",
+     "text": "They're all going to the gate. But the beasts are already in the market. My father didn't order any soldiers to help them.",
      "choices": []
     },
     {
@@ -9438,7 +9433,7 @@
       },
       {
        "text": "What is the Sunwheel?",
-       "reply": "The great stone in the sanctum. It counts days and years, but the priests say it counts worlds too. Turned the right way, it opens a door to another place, or another time. Long ago it was broken, and twenty shards were lost. Until today they were all asleep.",
+       "reply": "The great stone in the sanctum. It counts days and years, but the priests say it counts worlds too. Turned the right way, it opens a door to another place, or another time. Long ago it was broken, and eight shards were lost. Until today they were all asleep.",
        "jump": "ask"
       },
       {
