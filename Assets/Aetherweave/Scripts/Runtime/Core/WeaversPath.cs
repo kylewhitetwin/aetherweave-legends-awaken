@@ -44,7 +44,7 @@ namespace Aetherweave
         static int MaxAscension()
         {
             int m = 0;
-            foreach (var h in S.heroes) m = Mathf.Max(m, h.awakening);
+            foreach (var h in S.heroes) m = Mathf.Max(m, Ascension.TotalRanks(Game.DB.Character(h.id), h));   // ranks across star tiers
             return m;
         }
 

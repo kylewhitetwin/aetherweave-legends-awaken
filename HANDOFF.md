@@ -51,7 +51,7 @@ Aetherweave: Legends Awaken is a turn-based furry fantasy gacha RPG (anthropomor
 - **Other:** `Core/MailSys.cs` + Mail Lab, `Core/Settings.cs` (settings, haptics, backup codes, notifications), `Core/Voice.cs`/`VoiceSynth.cs` (babble voices), `ShopConfig.keepers` (shop keepers), `UI/StoryPlayer` (log, hide text).
 
 ## Key balance decisions
-- Ascension +1.5% stats per rank (max +9/+12/+15 by rarity); duplicates give 10/20/40 Totems.
+- **Ascension climbs stars (18 Dec, owner-approved):** a 3-star at its max rank (+9) becomes a 4-star at +0, and a 4-star at +12 a 5-star at +0 (`HeroSave.stars`, `Ascension.Tier`, `Ascension.LastStarUp`). Ranks in a tier use that tier's cost table and general Totems (Bronze, then Silver, then Gold, all in the Totem Hall). Base stats stay the birth rarity's; the frame keeps the birth colour; stars show the tier (a climbed 4-star has purple stars; a climbed 5-star starts gold and steps like a born 5-star; rainbow border at 5-star +15 for anyone). Stat steps grow on the way up and every hero tops out at +25% (`BattleConfig.ascSteps3` 0.5/0.625/0.8667%, `ascSteps4` 0.75/1.0667%, `ascSteps5` 1.6667%; `AscensionBonus`); SPD +1 per 4% (+5 at the top). Existing ranks were kept (owner's choice), so already-ascended 3- and 4-stars lost some stats until they climb. The balance sims' profiles still count ascension at the birth tier only (no climbs). Duplicates give 10/20/40 Totems; overflow gold only at 5-star +15.
 - Character banner: 5% base 5★, soft pity from 40, hard pity 50, 50/50 featured. Weapon banner: 8% 5★, 25% 4★, hard pity 40.
 - Summon 100 gems, ten for 1,000; 500 gems daily with login.
 - Skill cooldowns follow strength (3/4/5 turns, cap 5, all ready at battle start); slower skills were made stronger to keep balance.

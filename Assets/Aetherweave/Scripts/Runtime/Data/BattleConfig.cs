@@ -169,8 +169,37 @@ namespace Aetherweave
             };
         }
         public float growthPerLevel = 0.07f;
-        [Tooltip("Stat bonus per ascension rank (+1 to +15).")]
+        [Tooltip("Old flat stat bonus per ascension rank. Ascension now uses the per-tier steps below; kept for older assets.")]
         public float awakeningBonus = 0.015f;
+        [Header("Ascension steps (% stats per rank, by birth rarity, then by star tier)")]
+        [Tooltip("A 3-star's ranks as a 3-star, 4-star and 5-star. 9, 12 and 15 ranks: 4.5% + 7.5% + 13% = 25%.")]
+        public float[] ascSteps3 = { 0.5f, 0.625f, 0.8667f };
+        [Tooltip("A 4-star's ranks as a 4-star, then as a 5-star. 12 and 15 ranks: 9% + 16% = 25%.")]
+        public float[] ascSteps4 = { 0.75f, 1.0667f };
+        [Tooltip("A 5-star's ranks. 15 ranks: 25%.")]
+        public float[] ascSteps5 = { 1.6667f };
+
+        /// <summary>Ranks in a star tier (3-star 9, 4-star 12, 5-star 15).</summary>
+        public static int RanksIn(int tier) { return Mathf.Clamp(tier, 3, 5) * 3; }
+
+        /// <summary>% stats one rank gives, for a hero born at this rarity while at this star tier.</summary>
+        public float AscStep(int birth, int tier)
+        {
+            birth = Mathf.Clamp(birth, 3, 5); tier = Mathf.Clamp(tier, birth, 5);
+            var t = birth == 3 ? ascSteps3 : birth == 4 ? ascSteps4 : ascSteps5;
+            int i = tier - birth;
+            return t != null && t.Length > 0 ? t[Mathf.Clamp(i, 0, t.Length - 1)] : awakeningBonus * 100f;
+        }
+
+        /// <summary>Total stat bonus from ascension (0.25 = +25%): every tier already climbed in full, plus the ranks in the current one.</summary>
+        public float AscensionBonus(int birth, int tier, int rank)
+        {
+            birth = Mathf.Clamp(birth, 3, 5); tier = Mathf.Clamp(tier, birth, 5);
+            float pct = 0f;
+            for (int t = birth; t < tier; t++) pct += RanksIn(t) * AscStep(birth, t);
+            pct += Mathf.Clamp(rank, 0, RanksIn(tier)) * AscStep(birth, tier);
+            return pct / 100f;
+        }
         public float bondBonus = 0.03f;
         public int maxLevel = 40;
         public int xpBase = 80;

@@ -20,12 +20,25 @@ namespace Aetherweave
 
     public static class AscensionUI
     {
-        /// <summary>Stars for a hero: each star steps gold, red, purple then rainbow with ascension rank.</summary>
+        /// <summary>Stars for a hero: as many as its star tier. At its birth rarity (or climbed to 5 stars) each star steps gold,
+        /// red, purple then rainbow with rank; a hero climbed to 4 stars shows them purple.</summary>
         public static RectTransform Stars(Transform parent, CharacterData c, float size)
         {
             var h = Game.Owned(c.id);
             int asc = h != null ? h.awakening : 0;
-            return Stars(parent, c.rarity, asc, size);
+            if (!Ascension.Climbed(c)) return Stars(parent, c.rarity, asc, size);
+            int tier = Ascension.Tier(c);
+            var row = UI.Node("Stars", parent);
+            UI.HLayout(row, 1);
+            for (int i = 0; i < tier; i++)
+            {
+                var s = UI.StarImage(row, Ascension.StarColor(c, i));
+                UI.Size(s, size, size);
+                int step = asc / tier + (i < asc % tier ? 1 : 0);
+                if (tier >= 5 && step >= 3) { var rc = s.gameObject.AddComponent<RainbowCycle>(); rc.graphic = s; rc.offset = i / (float)tier; rc.sat = 0.45f; }
+            }
+            UI.Size(row, tier * (size + 1), size);
+            return row;
         }
 
         public static RectTransform Stars(Transform parent, int rarity, int asc, float size)
