@@ -11,6 +11,42 @@ namespace Aetherweave
     {
         static bool Still { get { return Settings.BatterySaver; } }
 
+        static Sprite shimmerBand;
+        /// <summary>A soft vertical band: clear at the edges, brightest in the middle.</summary>
+        static Sprite ShimmerBand()
+        {
+            if (shimmerBand != null) return shimmerBand;
+            const int w = 64;
+            var tex = new Texture2D(w, 1, TextureFormat.RGBA32, false);
+            tex.wrapMode = TextureWrapMode.Clamp;
+            var px = new Color[w];
+            for (int i = 0; i < w; i++)
+            {
+                float x = (i + 0.5f) / w * 2f - 1f;
+                px[i] = new Color(1, 1, 1, Mathf.Exp(-x * x * 6f) * (1f - x * x));
+            }
+            tex.SetPixels(px); tex.Apply();
+            shimmerBand = Sprite.Create(tex, new Rect(0, 0, w, 1), new Vector2(0.5f, 0.5f));
+            return shimmerBand;
+        }
+
+        /// <summary>Adds a faint diagonal shimmer over a card. strength is the band's peak opacity; phase staggers cards.</summary>
+        public static void Shimmer(RectTransform card, float strength = 0.16f, float phase = 0f)
+        {
+            var clip = UI.Node("Shimmer", card);
+            UI.Fill(clip);
+            clip.gameObject.AddComponent<RectMask2D>();
+            var band = UI.Image(clip, new Color(1f, 0.94f, 0.78f, strength), ShimmerBand(), "Band");
+            band.raycastTarget = false;
+            var rt = band.rectTransform;
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(120, 1000);
+            rt.localEulerAngles = new Vector3(0, 0, -45f);   // the band lies across the sweep, top-right to bottom-left
+            band.enabled = false;
+            var sh = clip.gameObject.AddComponent<RelicShimmer>();
+            sh.band = band; sh.phase = phase;
+        }
+
         /// <summary>A sun-disc medallion: gold rays around a carved ring and a bright core. Spins slowly when spin != 0.</summary>
         public static RectTransform Sun(Transform parent, float size, float spin = 0f, Color? tint = null)
         {
@@ -131,6 +167,33 @@ namespace Aetherweave
     }
 
     /// <summary>Slow rotation for sun discs. Holds still on Battery saver.</summary>
+    /// <summary>
+    /// A faint band of warm light that sweeps a card from its top-left corner to its bottom-right, then rests.
+    /// Clipped to the card, never takes taps, and hides on Battery saver. Shop cards use it (Relic.Shimmer).
+    /// </summary>
+    public class RelicShimmer : MonoBehaviour
+    {
+        public float period = 4.5f;     // seconds from one pass to the next
+        public float sweep = 2f;        // seconds a pass takes
+        public float phase;             // stagger, so a grid of cards doesn't flash at once
+        public Image band;
+
+        void Update()
+        {
+            if (band == null) return;
+            float t = Mathf.Repeat(Time.unscaledTime + phase, period);
+            if (Settings.BatterySaver || t > sweep) { band.enabled = false; return; }
+            band.enabled = true;
+            var r = ((RectTransform)transform).rect;
+            float m = band.rectTransform.sizeDelta.x;   // run fully off both corners
+            var from = new Vector2(-r.width / 2 - m, r.height / 2 + m);
+            var to = new Vector2(r.width / 2 + m, -r.height / 2 - m);
+            float p = Mathf.SmoothStep(0f, 1f, t / sweep);
+            band.rectTransform.anchoredPosition = Vector2.Lerp(from, to, p);
+            band.rectTransform.sizeDelta = new Vector2(m, (r.width + r.height) * 1.2f);
+        }
+    }
+
     public class RelicSpin : MonoBehaviour
     {
         public float degreesPerSecond = 6f;
