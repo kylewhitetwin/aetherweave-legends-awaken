@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D }
+    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory }
 
     /// <summary>Base for every screen. Screens build their UI from code into <see cref="root"/>.</summary>
     public abstract class GameScreen
@@ -405,6 +405,7 @@ namespace Aetherweave
                 case ScreenId.Dungeon: current = new DungeonScreen(); break;
                 case ScreenId.Title: current = new TitleScreen(); break;
                 case ScreenId.Battle3D: current = new Battle3DScreen(); break;
+                case ScreenId.Armory: current = new ArmoryScreen(); break;
             }
             // keep the phone awake through battles (Auto can run a long time without a touch)
             Screen.sleepTimeout = id == ScreenId.Battle || id == ScreenId.Battle3D ? SleepTimeout.NeverSleep : SleepTimeout.SystemSetting;

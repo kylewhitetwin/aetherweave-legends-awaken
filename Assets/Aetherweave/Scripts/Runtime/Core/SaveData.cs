@@ -152,6 +152,8 @@ namespace Aetherweave
         public int totem3, totem4, totem5;
         public int fangCrystals, moonglints, forgeRebate;
         public List<WeaponItem> weapons = new List<WeaponItem>();
+        /// <summary>Armory: Forge Embers from melding weapons, and Temper Stones (stand-in duplicates) for 3-, 4- and 5-star weapons.</summary>
+        public int forgeEmbers, temper3, temper4, temper5;
         public List<RelicItem> relics = new List<RelicItem>();
         public int itemCounter = 1;
         public PitySave weaponPity = new PitySave { bannerId = "weapon" };

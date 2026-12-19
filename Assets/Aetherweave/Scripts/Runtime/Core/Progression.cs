@@ -185,10 +185,132 @@ namespace Aetherweave
         public static string Grant(WeaponData w)
         {
             if (w == null) return "";
-            foreach (var it in Game.Save.weapons)
-                if (it.id == w.id && it.asc < WeaponData.MaxAscension) { it.asc++; return "Ascended +" + it.asc; }
+            // duplicates stay as copies: the player forges them into a weapon in the Armory (owner, 18 Dec)
+            bool had = Copies(w.id).Count > 0;
             Game.Save.weapons.Add(new WeaponItem { uid = "w" + (Game.Save.itemCounter++), id = w.id });
-            return "New";
+            return had ? "Duplicate" : "New";
+        }
+
+        // ---------- Armory: forging and melding ----------
+
+        /// <summary>Every copy of a weapon the player owns.</summary>
+        public static List<WeaponItem> Copies(string id)
+        {
+            var l = new List<WeaponItem>();
+            foreach (var it in Game.Save.weapons) if (it.id == id) l.Add(it);
+            return l;
+        }
+
+        /// <summary>The copy to forge: the equipped one, else the highest +, else the first.</summary>
+        public static WeaponItem Best(string id)
+        {
+            WeaponItem best = null;
+            foreach (var it in Copies(id))
+            {
+                bool eq = EquippedBy(it.uid) != null, beq = best != null && EquippedBy(best.uid) != null;
+                if (best == null || (eq && !beq) || (eq == beq && it.asc > best.asc)) best = it;
+            }
+            return best;
+        }
+
+        /// <summary>A copy that can be fed or melded: not the one being forged, not equipped. Lowest + first.</summary>
+        public static WeaponItem Spare(string id, WeaponItem keep)
+        {
+            WeaponItem s = null;
+            foreach (var it in Copies(id))
+                if (it != keep && EquippedBy(it.uid) == null && (s == null || it.asc < s.asc)) s = it;
+            return s;
+        }
+
+        public static int Temper(int rarity) { var s = Game.Save; return rarity >= 5 ? s.temper5 : rarity == 4 ? s.temper4 : s.temper3; }
+        static void AddTemper(int rarity, int n) { var s = Game.Save; if (rarity >= 5) s.temper5 += n; else if (rarity == 4) s.temper4 += n; else s.temper3 += n; }
+
+        /// <summary>Feeds a copy into a weapon: +1, plus any + the copy carried (up to +5).</summary>
+        public static bool Forge(WeaponItem target, WeaponItem fodder)
+        {
+            if (target == null || fodder == null || target == fodder || target.id != fodder.id) return false;
+            if (target.asc >= WeaponData.MaxAscension || EquippedBy(fodder.uid) != null) return false;
+            target.asc = Mathf.Min(WeaponData.MaxAscension, target.asc + 1 + fodder.asc);
+            Game.Save.weapons.Remove(fodder);
+            Game.Commit();
+            return true;
+        }
+
+        /// <summary>Forges +1 with a Temper Stone of the weapon's rarity.</summary>
+        public static bool ForgeWithStone(WeaponItem target)
+        {
+            var d = Data(target);
+            if (d == null || target.asc >= WeaponData.MaxAscension || Temper(d.rarity) <= 0) return false;
+            AddTemper(d.rarity, -1);
+            target.asc++;
+            Game.Commit();
+            return true;
+        }
+
+        /// <summary>Forge Embers for melding a weapon (each + it carries counts as another copy).</summary>
+        public static int MeldValue(WeaponItem w)
+        {
+            var d = Data(w);
+            return d == null ? 0 : Cfg.MeldEmbers(d.rarity) * (1 + w.asc);
+        }
+
+        /// <summary>Melds a weapon into Forge Embers. Equipped weapons are never melded.</summary>
+        public static int Meld(WeaponItem w)
+        {
+            if (w == null || EquippedBy(w.uid) != null || !Game.Save.weapons.Contains(w)) return 0;
+            int e = MeldValue(w);
+            Game.Save.weapons.Remove(w);
+            Game.Save.forgeEmbers += e;
+            Game.Commit();
+            return e;
+        }
+
+        /// <summary>Copies beyond what each weapon still needs to reach +5 (its best copy plus enough copies to forge it to max are kept; equipped ones are always kept).</summary>
+        public static List<WeaponItem> Extras()
+        {
+            var l = new List<WeaponItem>();
+            var seen = new HashSet<string>();
+            foreach (var it in Game.Save.weapons)
+            {
+                if (!seen.Add(it.id)) continue;
+                var best = Best(it.id);
+                int keep = WeaponData.MaxAscension - best.asc;
+                var rest = Copies(it.id);
+                rest.Remove(best);
+                rest.Sort((a, b) => b.asc.CompareTo(a.asc)); // keep the highest copies for forging
+                foreach (var c in rest)
+                {
+                    if (EquippedBy(c.uid) != null) continue;
+                    if (keep > 0) { keep -= 1 + c.asc; continue; }
+                    l.Add(c);
+                }
+            }
+            return l;
+        }
+
+        /// <summary>Melds every extra copy; returns the embers gained.</summary>
+        public static int MeldAllExtras()
+        {
+            int e = 0;
+            foreach (var w in Extras()) { e += MeldValue(w); Game.Save.weapons.Remove(w); }
+            Game.Save.forgeEmbers += e;
+            Game.Commit();
+            return e;
+        }
+
+        public static bool BuyTemper(int rarity)
+        {
+            int cost = Cfg.TemperCost(rarity);
+            if (Game.Save.forgeEmbers < cost) return false;
+            Game.Save.forgeEmbers -= cost; AddTemper(rarity, 1); Game.Commit();
+            return true;
+        }
+
+        public static bool BuyFangCrystal()
+        {
+            if (Game.Save.forgeEmbers < Cfg.fangCrystalEmbers) return false;
+            Game.Save.forgeEmbers -= Cfg.fangCrystalEmbers; Game.Save.fangCrystals++; Game.Commit();
+            return true;
         }
 
         public class Result { public WeaponData weapon; public string label; public bool featured; }

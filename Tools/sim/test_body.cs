@@ -253,4 +253,25 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(n5==600 && maxMiss<=1 && Math.Abs(hits*100/n5-67)<=5,"wishlist: 50/50, then guaranteed (wish "+(hits*100/n5)+"% of 5-stars, never two misses in a row)");
   wp.wish="nobody"; Check(Gacha.WishHero(db,wp)==null,"an unknown wishlist pick is ignored");
   db.gacha.banners.Remove(dawnB); GachaConfig.Clock=()=>DateTime.Now; CH["tezca"].limited=false; WP["sig_tezca"].inGachaPool=true; }
+{ // the Armory: duplicates stay as copies, forging, Temper Stones, melding
+  var AS=Game.Save; AS.weapons.Clear(); AS.forgeEmbers=0; AS.temper3=AS.temper4=AS.temper5=0;
+  var wd=WP["g_wolfsteel"]; Weapons.Grant(wd); string l2=Weapons.Grant(wd);
+  Check(Weapons.Copies(wd.id).Count==2 && l2=="Duplicate" && AS.weapons[0].asc==0,"a duplicate weapon is kept as a copy, not forged automatically");
+  var best=Weapons.Best(wd.id); var sp=Weapons.Spare(wd.id,best);
+  Check(Weapons.Forge(best,sp) && best.asc==1 && Weapons.Copies(wd.id).Count==1,"forging a copy raises the weapon +1 and uses the copy");
+  var carry=new WeaponItem{uid="wcarry",id=wd.id,asc=2}; AS.weapons.Add(carry);
+  Check(Weapons.Forge(best,carry) && best.asc==4,"a copy's own + carries over (+1 + 2 + 1 = +4)");
+  AS.temper4=1; int wr4=wd.rarity; if(wr4==3) AS.temper3=1; else if(wr4==5) AS.temper5=1;
+  Check(Weapons.ForgeWithStone(best) && best.asc==WeaponData.MaxAscension && !Weapons.ForgeWithStone(best),"a Temper Stone forges +1 and nothing goes past +"+WeaponData.MaxAscension);
+  for(int k=0;k<3;k++) Weapons.Grant(wd);
+  var lone=WP["g_oakheart"]; Weapons.Grant(lone); Weapons.Grant(lone); Weapons.Grant(lone);
+  var ex=Weapons.Extras();
+  Check(ex.Count==3 && ex.TrueForAll(x=>x.id==wd.id),"extras are copies of a maxed weapon; a weapon still short of +5 keeps its copies ("+ex.Count+")");
+  var h0=AS.heroes[0]; var eqItem=Weapons.Copies(wd.id).Find(x=>x!=best); h0.weapon=eqItem.uid;
+  int gain=Weapons.MeldAllExtras();
+  Check(gain==2*db.gacha.MeldEmbers(wd.rarity) && AS.forgeEmbers==gain && Weapons.Copies(wd.id).Contains(eqItem) && Weapons.Copies(wd.id).Count==2,"meld all extras pays embers and never melds an equipped copy ("+gain+")");
+  h0.weapon="";
+  AS.forgeEmbers=db.gacha.TemperCost(3)+db.gacha.fangCrystalEmbers; int fc=AS.fangCrystals;
+  Check(Weapons.BuyTemper(3) && AS.temper3>=1 && Weapons.BuyFangCrystal() && AS.fangCrystals==fc+1 && AS.forgeEmbers==0 && !Weapons.BuyFangCrystal(),"the Armory shop sells Temper Stones and Fang Crystals for embers");
+  AS.weapons.Clear(); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");
