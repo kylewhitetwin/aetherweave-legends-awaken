@@ -183,7 +183,7 @@ namespace Aetherweave
             UI.Size(ht, 600, 64);
             var note = UI.Text(content, SectionNotes[(int)section], 24, UI.Mute);
             UI.Size(note, -1, 36);
-            var list = Shop.Section(section);
+            var list = Shop.Section(section).FindAll(i => !Shop.Hidden(i));   // used one-time items leave the store
             if (section == ShopSection.TotemHall) { TotemHall(content, list); return; }
             if (list.Count == 0)
             {

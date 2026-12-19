@@ -79,6 +79,12 @@ namespace Aetherweave
 
         public static bool CanAfford(ShopItem i) { return Wallet(i.currency) >= i.price; }
 
+        /// <summary>One-time selectors (the free Starlight Selector) leave the store once claimed and used.</summary>
+        public static bool Hidden(ShopItem i)
+        {
+            return i != null && i.kind == ShopItemKind.Selector && i.lifetimeLimit > 0 && Left(i) == 0 && Game.Save.selectors <= 0;
+        }
+
         public static bool CanBuy(ShopItem i) { return Left(i) != 0 && CanAfford(i); }
 
         /// <summary>Spends the price and grants the item. Returns a line describing what was received, or null.</summary>
