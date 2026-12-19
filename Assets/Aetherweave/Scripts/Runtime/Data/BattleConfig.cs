@@ -216,9 +216,19 @@ namespace Aetherweave
         public float enemyDefPerLevel = 6f;
         public int bossSpecialEvery = 3;
         public float bossSpecialPower = 0.85f;
+        [Tooltip("A Bulwark hero boss's special shields itself for this share of its max HP.")]
+        [Range(0, 1)] public float bossBulwarkShield = 0.12f;
         [Tooltip("Hero bosses play their ultimate cut-in when they use their special.")]
         public bool heroBossCutIn = true;
         [Range(0, 1)] public float enemyFocusWeakest = 0.6f;
+        [Tooltip("Bosses grow enraged once a fight drags on: from this round of the boss's wave (0 = never)...")]
+        public int bossEnrageRound = 40;
+        [Tooltip("...and again every this many rounds after it...")]
+        [Range(1, 20)] public int bossEnrageEvery = 5;
+        [Tooltip("...gaining this much ATK each time (stacks).")]
+        [Range(0, 1)] public float bossEnrageAtk = 0.10f;
+        [Tooltip("Most shield a unit can hold, as a share of its max HP (0 = no cap). New shields top up to the cap instead of stacking past it.")]
+        [Range(0, 3)] public float shieldCap = 0.5f;
 
         [Header("Rows and formations")]
         [Tooltip("Chance an enemy's single-target attack picks the hero front row (else the back row), after taunt.")]
@@ -423,7 +433,7 @@ namespace Aetherweave
                 case UltimateType.Frenzy: return frenzyHits + " rapid hits on random enemies for " + Pct(p) + " ATK each." + cost;
                 case UltimateType.Eclipse: return "All enemies take " + Pct(p) + " ATK and lose " + Pct(hexDefenseDown) + " DEF." + cost;
                 case UltimateType.Sanctuary: return "Heals every ally for " + Pct(p) + " max HP and shields " + Pct(sanctuaryShield) + "." + cost;
-                case UltimateType.Bulwark: return "Shields every ally for " + Pct(p) + " of this hero's max HP and taunts." + cost;
+                case UltimateType.Bulwark: return (u.strike > 0 ? "Charges one enemy for " + Pct(u.strike) + " ATK, then shields" : "Shields") + " every ally for " + Pct(p) + " of this hero's max HP and taunts." + cost;
                 case UltimateType.Plague: return "All enemies take " + Pct(p) + " ATK and are poisoned for " + poisonTurns + " turns." + cost;
                 case UltimateType.Storm: return "All enemies take " + Pct(p) + " ATK, with a " + Pct(stormParalyzeChance) + " chance each to be paralyzed for " + paralyzeTurns + " turns." + cost;
                 case UltimateType.Stasis: return "All enemies take " + Pct(p) + " ATK, lose " + Pct(slowAmount) + " SPD and are pushed to the back of the turn order." + cost;

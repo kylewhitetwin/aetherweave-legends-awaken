@@ -27,6 +27,8 @@ namespace Aetherweave
         public float energy, shield;
         public int cooldown, taunt, tauntStamp, turns, slot, costume;
         public bool dead, isBoss, defending, enraged;
+        /// <summary>Round-based boss enrage stacks gained so far (BattleConfig.bossEnrageRound).</summary>
+        public int furyStacks;
         /// <summary>Stands in the back row (heroes: by formation slot; enemies: EnemyData.backRow). See BattleEngine.FrontRow.</summary>
         public bool backRow;
         public float atkMul = 1f, skillMul = 1f, ultMul = 1f, critRate, critDamage, healing, damageReduction, statusChance;
@@ -132,6 +134,10 @@ namespace Aetherweave
         public readonly List<BattleUnit> enemies = new List<BattleUnit>();
         readonly List<BattleUnit> queue = new List<BattleUnit>();
         public int wave = -1, round, stamp, totalTurns;
+        /// <summary>The round the current wave began on (boss enrage counts rounds from here).</summary>
+        public int waveStartRound;
+        /// <summary>Rounds fought in the current wave so far.</summary>
+        public int WaveRound { get { return round - waveStartRound; } }
         public BattleUnit current;
         public bool over, won;
         int uidCounter;
@@ -306,9 +312,24 @@ namespace Aetherweave
             return d;
         }
 
+        /// <summary>Bosses enrage when a fight drags on: +bossEnrageAtk ATK at round bossEnrageRound of their wave and every bossEnrageEvery rounds after.</summary>
+        void BossFury(BattleUnit u, List<BattleEvent> ev)
+        {
+            if (!u.isBoss || u.dead || cfg.bossEnrageRound <= 0 || cfg.bossEnrageAtk <= 0) return;
+            int r = WaveRound;
+            int want = r < cfg.bossEnrageRound ? 0 : 1 + (r - cfg.bossEnrageRound) / Mathf.Max(1, cfg.bossEnrageEvery);
+            if (want <= u.furyStacks) return;
+            int add = want - u.furyStacks;
+            u.furyStacks = want;
+            for (int i = 0; i < add; i++) u.buffs.Add(new StatusEffect { stat = StatKind.ATK, value = cfg.bossEnrageAtk, turns = 9999, stamp = stamp });
+            ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Fury" });
+            ev.Add(new BattleEvent { type = BattleEventType.Buff, target = u, amount = Mathf.RoundToInt(cfg.bossEnrageAtk * add * 100), text = "ATK" });
+        }
+
         public List<BattleEvent> NextWave()
         {
             wave++;
+            waveStartRound = round;
             enemies.Clear();
             queue.Clear();
             var w = stage.waves[wave];
@@ -612,6 +633,14 @@ namespace Aetherweave
                     foreach (var a in Allies(u)) { Heal(u, a, a.maxHp * p, ev, ul.effect); AddShield(u, a, a.maxHp * cfg.sanctuaryShield, ev, ul.effect); }
                     break;
                 case UltimateType.Bulwark:
+                    if (ul.strike > 0)
+                    {
+                        // a lance charge: reaches and pierces like the hero's attack
+                        var keep = acting; acting = RowOf(u, ActionKind.Attack);
+                        var foe = t != null && !t.dead && !t.isHero && CanTarget(u, ActionKind.Attack, t) ? t : DefaultTarget(u, ActionKind.Attack);
+                        if (foe != null) { ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u, target = foe }); HitT(u, foe, ul.strike, ev, ul.effect); }
+                        acting = keep;
+                    }
                     u.taunt = cfg.buffTurns; u.tauntStamp = stamp;
                     ev.Add(new BattleEvent { type = BattleEventType.Taunt, source = u, target = u });
                     foreach (var a in Allies(u)) AddShield(u, a, u.maxHp * p, ev, ul.effect);
@@ -809,6 +838,7 @@ namespace Aetherweave
         public List<BattleEvent> EnemyAct(BattleUnit u)
         {
             var ev = new List<BattleEvent>();
+            BossFury(u, ev);
             if (u.poisonTurns > 0)
             {
                 u.poisonTurns--;
@@ -949,7 +979,7 @@ namespace Aetherweave
                     foreach (var h in hs) Hit(u, h, p * 0.5f, ev, fx);
                     break;
                 case UltimateType.Bulwark:
-                    AddShield(u, u, u.maxHp * 0.2f, ev, fx);
+                    AddShield(u, u, u.maxHp * cfg.bossBulwarkShield, ev, fx);
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
                     foreach (var h in hs) Hit(u, h, p * 0.6f, ev, fx);
                     break;
@@ -1054,6 +1084,7 @@ namespace Aetherweave
         void AddShield(BattleUnit src, BattleUnit t, float amount, List<BattleEvent> ev, BattleEffect fx)
         {
             int n = Mathf.RoundToInt(amount);
+            if (cfg.shieldCap > 0) n = Mathf.Max(0, Mathf.Min(n, Mathf.RoundToInt(t.maxHp * cfg.shieldCap - t.shield)));
             t.shield += n;
             ev.Add(new BattleEvent { type = BattleEventType.Shield, source = src, target = t, amount = n, effect = fx, element = src.element });
         }

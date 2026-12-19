@@ -324,6 +324,7 @@
    "hpMod": 1.1,
    "atkMod": 1.1,
    "defMod": 1.1,
+   "ultStrike": 3,
    "name": "Sir Lucien Ashford",
    "title": "Knight of the White Rose",
    "rarity": 4,
@@ -1498,7 +1499,7 @@
    "name": "Skyfall Cascade",
    "chapter": 1,
    "level": 19,
-   "power": 1.47,
+   "power": 1.56,
    "boss": false,
    "waves": [
     {
@@ -1523,7 +1524,7 @@
    "name": "The Descent Gate",
    "chapter": 1,
    "level": 20,
-   "power": 0.9,
+   "power": 1.1,
    "boss": true,
    "waves": [
     {
@@ -1729,7 +1730,7 @@
    "name": "Rootgate",
    "chapter": 3,
    "level": 32,
-   "power": 1.08,
+   "power": 1.22,
    "boss": false,
    "waves": [
     {
@@ -1754,7 +1755,7 @@
    "name": "Glowworm Market",
    "chapter": 3,
    "level": 34,
-   "power": 0.82,
+   "power": 0.95,
    "boss": false,
    "waves": [
     {
@@ -1786,7 +1787,7 @@
    "name": "Smuggler's Run",
    "chapter": 3,
    "level": 35,
-   "power": 1.23,
+   "power": 1.27,
    "boss": true,
    "waves": [
     {
@@ -1811,7 +1812,7 @@
    "name": "The Drowned Roots",
    "chapter": 3,
    "level": 37,
-   "power": 0.77,
+   "power": 0.95,
    "boss": false,
    "waves": [
     {
@@ -1844,7 +1845,7 @@
    "name": "Heartwood Vault",
    "chapter": 3,
    "level": 38,
-   "power": 0.7,
+   "power": 0.82,
    "boss": false,
    "waves": [
     {
@@ -1877,7 +1878,7 @@
    "name": "The Gambler's Wager",
    "chapter": 3,
    "level": 40,
-   "power": 0.9,
+   "power": 0.93,
    "boss": true,
    "waves": [
     {
@@ -1910,7 +1911,7 @@
    "name": "Moonlit Stair",
    "chapter": 4,
    "level": 42,
-   "power": 0.81,
+   "power": 0.98,
    "boss": false,
    "waves": [
     {
@@ -1936,7 +1937,7 @@
    "name": "Hall of Spools",
    "chapter": 4,
    "level": 44,
-   "power": 0.79,
+   "power": 0.92,
    "boss": false,
    "waves": [
     {
@@ -1968,7 +1969,7 @@
    "name": "The Mountain Bound",
    "chapter": 4,
    "level": 45,
-   "power": 0.56,
+   "power": 0.59,
    "boss": true,
    "waves": [
     {
@@ -1994,7 +1995,7 @@
    "name": "Moth Choir",
    "chapter": 4,
    "level": 47,
-   "power": 0.78,
+   "power": 0.9,
    "boss": false,
    "waves": [
     {
@@ -2027,7 +2028,7 @@
    "name": "Threadstorm",
    "chapter": 4,
    "level": 48,
-   "power": 0.55,
+   "power": 0.65,
    "boss": false,
    "waves": [
     {
@@ -2060,7 +2061,7 @@
    "name": "The Moth Weaver",
    "chapter": 4,
    "level": 50,
-   "power": 0.7,
+   "power": 0.73,
    "boss": true,
    "waves": [
     {
