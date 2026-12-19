@@ -21,7 +21,7 @@ SIG={
 'griff':("Hollowfang Chain Flail","flail","Hammer","Best for Griff: speed and skill power keep his flail swinging before the enemy moves."),
 'pip':("Clovertuft Lucky Blade","blade","Blade","Best for Pip: speed and skill power suit a nimble opener."),
 'toma':("Leafbell Glow Lantern","lantern","Staff","Best for Toma: stronger healing from a gentle light."),
-'bram':("Hornsby Knuckle Guards","gauntlets","Gauntlets","Best for Bram: crits make his close-range brawling count."),
+'bram':("Mudjaw Knuckle Guards","gauntlets","Gauntlets","Best for Bram: crits make his close-range brawling count."),
 'hector':("Vale Halberd","halberd","Spear","Best for Hector: HP and damage reduction for a steady Tide guard."),
 'reyn':("Dustwalker Longbow","bow","Bow","Best for Reyn: crits from range for a patient Verdant archer."),
 'finn':("Saltjaw Cutlass","cutlass","Blade","Best for Finn: crits make his swashbuckling strikes bite."),
