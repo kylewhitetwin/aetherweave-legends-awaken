@@ -230,38 +230,33 @@ namespace Aetherweave
                     var hero = UI.FadedArt(art.transform, wf.signatureOwner.portrait, Color.white);
                     UI.Place(hero.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(-40, -60), new Vector2(720, 720));
                 }
-                var glow = UI.Image(art.transform, new Color(1f, 0.55f, 0.25f, 0.45f), UI.Soft, "Glow");
-                UI.Place(glow.rectTransform, new Vector2(0.62f, 0.55f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(520, 520));
-                // a carved stone pedestal under the featured weapon
-                var ped = UI.Image(art.transform, UI.SandstoneDark, UI.Rounded, "Pedestal");
-                UI.Trim(ped, UI.Sandstone);
-                UI.Place(ped.rectTransform, new Vector2(0.62f, 0.55f), new Vector2(0.5f, 0.5f), new Vector2(0, -190), new Vector2(300, 46));
-                var pedTop = UI.Image(ped.transform, UI.Sandstone, UI.Pill, "Top");
-                UI.Place(pedTop.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0), new Vector2(0, -6), new Vector2(240, 18));
+                // the featured weapon sits in its own space between the hero and the right-hand panels
+                var glow = UI.Image(art.transform, new Color(1f, 0.55f, 0.25f, 0.4f), UI.Soft, "Glow");
+                UI.Place(glow.rectTransform, new Vector2(0.48f, 0.6f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(440, 440));
                 var wi = UI.Image(art.transform, Color.white, wf.icon, "Weapon"); wi.preserveAspect = true;
-                UI.Place(wi.rectTransform, new Vector2(0.62f, 0.55f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(380, 380));
-                wi.transform.localEulerAngles = new Vector3(0, 0, -12);
+                UI.Place(wi.rectTransform, new Vector2(0.48f, 0.6f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(330, 330));
                 var info = UI.Image(art.transform, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.9f), UI.Rounded, "Info");
                 UI.Trim(info, UI.GoldDeep);
-                UI.Place(info.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-20, 20), new Vector2(640, 220));
+                UI.Place(info.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-20, 20), new Vector2(560, 210));
                 var it = UI.Text(info.transform, "<size=20><color=#ffc54a>FEATURED 5★ SIGNATURE</color></size>\n<b>" + wf.displayName + "</b>\n<size=21>" + HeroDetailScreen.WeaponLine(wf, 0).Split('\n')[1] + "</size>\n<size=20><color=#ff9be0>" + (wf.signatureOwner != null ? "Only " + wf.signatureOwner.displayName + " can wield it." : "") + "</color> <color=#cbb99e><i>" + wf.bestFor + "</i></color></size>", 30, UI.Ink, TextAnchor.UpperLeft);
-                UI.Fill(it.rectTransform, 18, 12, 18, 12);
+                UI.Fill(it.rectTransform, 24, 14, 24, 14); FitText(it);
             }
             if (cfg.weaponFeatured4.Count > 0)
             {
                 var col = UI.Image(art.transform, new Color(0.049f, 0.041f, 0.034f, 0.75f), UI.Rounded, "RateUp4");
-                UI.Place(col.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -20), new Vector2(400, 60 + cfg.weaponFeatured4.Count * 74));
+                UI.Place(col.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -20), new Vector2(380, 54 + cfg.weaponFeatured4.Count * 58));
                 UI.Outline(col, UI.RarityColor(4), 2);
                 var lbl = UI.Text(col.transform, "Rate-up 4★ weapons", 20, UI.RarityColor(4), TextAnchor.UpperCenter, false, FontStyle.Bold);
-                UI.Place(lbl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(380, 28));
+                UI.Place(lbl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -12), new Vector2(360, 28));
                 for (int i = 0; i < cfg.weaponFeatured4.Count; i++)
                 {
                     var w = cfg.weaponFeatured4[i];
                     if (w == null) continue;
                     var ic = UI.Image(col.transform, Color.white, w.icon, "Icon"); ic.preserveAspect = true;
-                    UI.Place(ic.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(14, -46 - i * 74), new Vector2(62, 62));
-                    var nt = UI.Text(col.transform, w.displayName + "\n<size=16><color=#cbb99e>" + w.bestFor + "</color></size>", 19, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-                    UI.Place(nt.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(86, -46 - i * 74), new Vector2(300, 66));
+                    UI.Place(ic.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(20, -44 - i * 58), new Vector2(52, 52));
+                    var nt = UI.Text(col.transform, w.displayName + "\n<size=16><color=#cbb99e>" + w.WielderText + "</color></size>", 19, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                    UI.Place(nt.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(84, -44 - i * 58), new Vector2(276, 54));
+                    FitText(nt);
                 }
             }
             UI.TrimToFront(art);
@@ -281,7 +276,7 @@ namespace Aetherweave
             var bar = Widgets.Bar(holder, Mathf.Clamp01(Game.Save.forgeRebate / (float)cfg.forgeRebatePerTicket), new Color32(255, 140, 80, 255), 14);
             UI.Fill(bar.transform.parent.GetComponent<RectTransform>());
             var rt = UI.Text(rbRow, "Forge rebate <b>" + Game.Save.forgeRebate + " / " + cfg.forgeRebatePerTicket + "</b>  <size=19><color=#cbb99e>Each weapon summon adds " + cfg.forgeRebatePerPull + ".</color></size>", 22, UI.Ink); UI.Size(rt, 520, 60);
-            var redeem = UI.Button(rbRow, "Redeem: Summon Ticket", () => { if (Weapons.RedeemRebate()) { AudioManager.I.Sfx("coin"); GameRoot.I.Toast("+1 Summon Ticket"); Rebuild(); } }, BtnStyle.Dark, 22);
+            var redeem = UI.Button(rbRow, "Redeem a ticket", () => { if (Weapons.RedeemRebate()) { AudioManager.I.Sfx("coin"); GameRoot.I.Toast("+1 Summon Ticket"); Rebuild(); } }, BtnStyle.Dark, 22);
             UI.Size(redeem, 320, 56); Fit(redeem);
             redeem.interactable = Game.Save.forgeRebate >= cfg.forgeRebatePerTicket;
         }
