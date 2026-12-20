@@ -547,7 +547,7 @@ namespace Aetherweave
 
         /// <summary>The results chamber: a warm glow, a great sun disc turning behind the cards, the title with a small sun,
         /// and (for character summons) the aether thread running behind the cards. The forge burns ember instead.</summary>
-        /// <summary>A hero you didn't have yet: a warm glow breathes around his card and a gleam runs across it.</summary>
+        /// <summary>A hero you didn't have yet, or any 5-star: a warm glow breathes around his card and a gleam runs across it.</summary>
         static void NewGlow(RectTransform card)
         {
             var glow = UI.Image(card, new Color(1f, 0.84f, 0.42f, 0.85f), UI.Soft, "NewGlow");
@@ -716,7 +716,7 @@ namespace Aetherweave
                 if (r.hero == null) continue;
                 Widgets.HeroCard(grid, r.hero, null, false, false, r.isNew, false);
                 var cardT = grid.GetChild(grid.childCount - 1);
-                if (r.isNew) NewGlow((RectTransform)cardT);
+                if (r.isNew || r.hero.rarity >= 5) NewGlow((RectTransform)cardT); // new heroes, and every 5-star
                 if (!r.isNew && !string.IsNullOrEmpty(r.dupLabel))
                 {
                     // totem plaque: a small stepped obsidian plaque, clear of the element glyph
