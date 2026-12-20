@@ -109,6 +109,7 @@ namespace Aetherweave
             }
             if (sceneLight != null) sceneLight.intensity = sceneLightIntensity;
             if (pixelLights >= 0) QualitySettings.pixelLightCount = pixelLights;
+            QualitySettings.shadowResolution = shadowRes;
             QualitySettings.shadows = shadowQ; QualitySettings.shadowDistance = shadowDist; QualitySettings.shadowCascades = shadowCasc;
             RenderSettings.ambientLight = ambient;
             RenderSettings.fog = fog; RenderSettings.fogColor = fogColor; RenderSettings.fogMode = fogMode;
@@ -219,6 +220,7 @@ namespace Aetherweave
             sceneLight = Object.FindFirstObjectByType<Light>();
             if (sceneLight != null) { sceneLightIntensity = sceneLight.intensity; sceneLight.intensity = 0f; }
             pixelLights = QualitySettings.pixelLightCount;
+            shadowRes = QualitySettings.shadowResolution;
             shadowQ = QualitySettings.shadows; shadowDist = QualitySettings.shadowDistance; shadowCasc = QualitySettings.shadowCascades;
             ambient = RenderSettings.ambientLight;
             fog = RenderSettings.fog; fogColor = RenderSettings.fogColor; fogMode = RenderSettings.fogMode;
@@ -300,7 +302,7 @@ namespace Aetherweave
 
         Look look;
 
-        ShadowQuality shadowQ; float shadowDist; int shadowCasc;
+        ShadowQuality shadowQ; ShadowResolution shadowRes; float shadowDist; int shadowCasc;
 
         void BuildLight(Transform root)
         {
@@ -316,6 +318,8 @@ namespace Aetherweave
                 QualitySettings.shadows = Quality == 2 ? ShadowQuality.All : ShadowQuality.HardOnly;
                 QualitySettings.shadowDistance = Quality == 2 ? 70f : 40f;
                 QualitySettings.shadowCascades = Quality == 2 ? 2 : 1;
+                QualitySettings.shadowResolution = Quality == 2 ? ShadowResolution.VeryHigh : ShadowResolution.High;   // sharper edges, fewer jaggies
+                sun.shadowBias = 0.06f; sun.shadowNormalBias = 0.5f;
                 sun.shadows = Quality == 2 ? LightShadows.Soft : LightShadows.Hard;
                 sun.shadowStrength = tod == Tod.Night ? 0.45f : tod == Tod.Day ? 0.8f : 0.7f;
             }
@@ -449,6 +453,13 @@ namespace Aetherweave
             }
             var top = Piece("CrownTop", Meshes.Rock(3.2f, 81, 0.3f), mLeaves, yard);
             top.transform.position = new Vector3(13f, 8.4f, 9f);
+            // leafy fans round the crown's edge and on top, so it reads as leaves rather than one green lump
+            for (int i = 0; i < 12; i++)
+            {
+                float a = i * Mathf.PI * 2f / 12f + 0.2f, r = 3.6f + (i % 3) * 0.6f;
+                Plant(yard, new Vector3(13f + Mathf.Cos(a) * r, 5.2f + (i % 4) * 0.8f, 9f + Mathf.Sin(a) * r), 2.0f + (i % 2) * 0.5f, 200 + i);
+            }
+            for (int i = 0; i < 3; i++) Plant(yard, new Vector3(13f + (i - 1) * 1.6f, 9.6f, 9f + (i % 2) * 1.2f), 2.2f, 220 + i);
 
             // the training yard (south-west): a sand square, posts and a weapon rack
             Piece("Sand", Meshes.FlatQuad(10f, 8f), mSand, yard).transform.position = new Vector3(-12f, 0.02f, -11f);
@@ -936,7 +947,7 @@ namespace Aetherweave
             {
                 float h = half[i];
                 Block("Tier", i % 2 == 0 ? mStone : mPlaster, tem, -h, h, i * 4f, (i + 1) * 4f, TZ - h, TZ + h, 3f);
-                Block("TierBand", mRed, tem, -h - 0.1f, h + 0.1f, (i + 1) * 4f - 0.7f, (i + 1) * 4f, TZ - h - 0.1f, TZ + h + 0.1f, 2f, false);
+                Block("TierBand", mRed, tem, -h - 0.1f, h + 0.1f, (i + 1) * 4f - 0.7f, (i + 1) * 4f - 0.02f, TZ - h - 0.1f, TZ + h + 0.1f, 2f, false);   // top just under the ledge floor (level with it, the two flickered)
                 Block("TierFret", mFrieze, tem, -h - 0.06f, h + 0.06f, i * 4f + 2.5f, i * 4f + 3.25f, TZ - h - 0.06f, TZ + h + 0.06f, 0.75f, false);   // the fret runs round the upright panel, above the sloped base
             }
             // the grand stair up the north face: 64 steps of 0.25 m, 8 m wide, with carved serpent balustrades
@@ -950,7 +961,7 @@ namespace Aetherweave
             for (int side = -1; side <= 1; side += 2)
                 for (int i = 0; i < steps; i += 4)
                 {
-                    if (i == 12 || i == 28 || i == 44) continue;   // gaps where the stair meets a ledge (4, 8 and 12 m), so you can step off onto it
+                    if (i % 16 == 12 || (i % 16 == 0 && i > 0)) continue;   // 2.4 m gaps where the stair meets a ledge (4, 8 and 12 m), so you can step off onto it
                     float za = z0 - i * 0.3f;
                     Block("Balustrade", mStone, tem, side * 4f - 0.35f, side * 4f + 0.35f, 0f, (i + 4) * 0.25f + 0.8f, za - 1.2f, za, 1f);
                 }
