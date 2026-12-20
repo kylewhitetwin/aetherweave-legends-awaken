@@ -237,6 +237,7 @@ namespace Aetherweave
             BuildBoards(root);
             BuildEventDressing(root);
             BuildPlayer(root);
+            BuildSound();
             BuildStandees(root);
             PrepareHangouts();
             BuildLifeAmbient(root);
@@ -1773,6 +1774,7 @@ namespace Aetherweave
             UpdateHangouts();
             UpdateNear();
             UpdateMusic();
+            UpdateAmbience(dt);
             UpdateLife(dt);
             UpdateHud();
             UpdateTags();
@@ -1886,7 +1888,12 @@ namespace Aetherweave
             v.y = vy;
             body.Move(v * dt);
             float speed = new Vector2(v.x, v.z).magnitude;
-            if (body.isGrounded && speed > 0.2f) bobT += dt * speed * 2.2f;
+            if (body.isGrounded && speed > 0.2f)
+            {
+                float before = bobT;
+                bobT += dt * speed * 2.2f;
+                if (Mathf.Floor(before / Mathf.PI) != Mathf.Floor(bobT / Mathf.PI)) Footstep(run);   // one step per half bob
+            }
             bobAmt = Mathf.Lerp(bobAmt, body.isGrounded && speed > 0.2f ? 1f : 0f, dt * 8f);
             // never fall out of the world
             if (player.position.y < -8f) PlacePlayer(new Vector3(0, 0.1f, -6f), 0f);
@@ -2460,6 +2467,59 @@ namespace Aetherweave
         void MoveKnob(Vector2 v) { if (stickKnob != null) stickKnob.anchoredPosition = v * 70f; }
         void HideStick() { if (stickBase != null) stickBase.gameObject.SetActive(false); }
 
+        // ---------- footsteps and ambience ----------
+
+        AudioSource sfxSource, ambA, ambB;
+        AudioClip stepStone, stepWood;
+        string ambKey;
+        float ambFade = 1f;
+
+        void BuildSound()
+        {
+            stepStone = Resources.Load<AudioClip>("Audio/Lodge3D/step_stone");
+            stepWood = Resources.Load<AudioClip>("Audio/Lodge3D/step_wood");
+            sfxSource = world.AddComponent<AudioSource>(); sfxSource.playOnAwake = false;
+            ambA = world.AddComponent<AudioSource>(); ambA.loop = true; ambA.playOnAwake = false; ambA.volume = 0f;
+            ambB = world.AddComponent<AudioSource>(); ambB.loop = true; ambB.playOnAwake = false; ambB.volume = 0f;
+        }
+
+        /// <summary>Wood in your room and on the piers, stone everywhere else; each step a slightly different pitch.</summary>
+        void Footstep(bool run)
+        {
+            if (sfxSource == null) return;
+            var p = player.position;
+            bool wood = (p.y > Upper - 0.5f && p.z > 22.3f && p.z < 33f) || p.x > MX1 - 0.4f || (p.x > -33.2f && p.x < -30f && p.z > 2f && p.z < 6f);
+            var clip = wood ? stepWood : stepStone;
+            if (clip == null) return;
+            sfxSource.pitch = Random.Range(0.9f, 1.1f) * (run ? 1.08f : 1f);
+            sfxSource.PlayOneShot(clip, (run ? 0.42f : 0.32f) * AudioManager.I.SfxVolume);
+        }
+
+        /// <summary>Each district's ambience loops softly under the music and fades into the next as you cross:
+        /// market chatter, canal water, temple wind and chimes, the courtyard fountain (birds by day, crickets by night).</summary>
+        void UpdateAmbience(float dt)
+        {
+            if (ambA == null) return;
+            var p = player.position;
+            string key = p.z < -19.5f ? "amb_temple" : p.x > 20.4f ? "amb_market" : p.x < -20.4f ? "amb_canal" : (tod == Tod.Night ? "amb_courtyard_night" : "amb_courtyard_day");
+            if (riding != null) key = "amb_canal";
+            if (key != ambKey)
+            {
+                ambKey = key;
+                var clip = Resources.Load<AudioClip>("Audio/Lodge3D/" + key);
+                // the new loop starts on the quiet source and the two cross-fade
+                var tmp = ambA; ambA = ambB; ambB = tmp;
+                ambA.clip = clip; ambA.volume = 0f;
+                if (clip != null) ambA.Play();
+                ambFade = 0f;
+            }
+            ambFade = Mathf.Min(1f, ambFade + dt / 1.5f);
+            float full = 0.55f * AudioManager.I.SfxVolume;
+            ambA.volume = full * ambFade;
+            ambB.volume = full * (1f - ambFade);
+            if (ambFade >= 1f && ambB.isPlaying) ambB.Stop();
+        }
+
         string musicZone;
 
         /// <summary>Each district can have its own track: Resources/Music/city_palace, city_market, city_streets, city_temple
@@ -2603,8 +2663,7 @@ namespace Aetherweave
                 talkingTo.hop = 1f;
                 GameRoot.I.Toast("+" + Game.DB.interactBondPerTap + " bond with " + c.ShortName + (bondUp ? ". Bond rose to " + Game.Owned(c.id).bond + "! New stories may be open." : ""));
                 if (bondUp) AudioManager.I.Sfx("buff");
-                var lines = c.tapLines;
-                if (lines != null && lines.Count > 0) { lastLine = Random.Range(0, lines.Count); Say(lines[lastLine], Emotion.Happy); }
+                if (pool.Count > 0) { lastLine = Random.Range(0, pool.Count); Say(pool[lastLine].text, Emotion.Happy); }
             }
             else GameRoot.I.Toast(Game.HeartsLeftToday() <= 0 ? "All of today's hearts are given. Come back tomorrow!" : c.ShortName + " has had all his hearts today.");
             RefreshHeart();
@@ -2648,8 +2707,7 @@ namespace Aetherweave
             talkingTo.hop = 1f;
             GameRoot.I.Toast("+" + Shop.GiftBond(c.id, treat) + " bond with " + c.ShortName + (up ? ". Bond rose to " + Game.Owned(c.id).bond + "! New stories may be open." : ""));
             if (up) AudioManager.I.Sfx("buff");
-            var lines = c.tapLines;
-            Say(lines != null && lines.Count > 0 ? lines[Random.Range(0, lines.Count)] : "For me? Thank you!", Emotion.Happy);
+            Say(pool.Count > 0 ? pool[Random.Range(0, pool.Count)].text : "For me? Thank you!", Emotion.Happy);
             GameRoot.I.RefreshTopBar();
         }
 
@@ -2669,8 +2727,14 @@ namespace Aetherweave
             RefreshHeart();
             // open with one of his own lines (the time-of-day greetings are shared by every hero of a personality,
             // so several heroes said the same thing); the greeting is only a fallback for a hero with no lines
-            var own = s.c.tapLines;
-            if (own != null && own.Count > 0) { lastLine = Random.Range(0, own.Count); Say(own[lastLine], MoodOf(own[lastLine])); }
+            BuildPool(s);
+            if (pool.Count > 0)
+            {
+                // open with something about where he is (a place line), then mix in his own lines
+                int place = placeCount > 0 ? Random.Range(0, placeCount) : Random.Range(0, pool.Count);
+                lastLine = place;
+                Say(pool[place].text, pool[place].mood);
+            }
             else Say(Game.DB.Greeting(s.c.personality, DateTime.Now.Hour), Emotion.Happy);
         }
 
@@ -2687,16 +2751,27 @@ namespace Aetherweave
             }
             if (talkingTo == null) return;
             if (!lineDone) { lineDone = true; return; }   // the first tap finishes the line
-            var lines = talkingTo.c.tapLines;
-            if (lines == null || lines.Count == 0) { EndTalk(); return; }
+            if (pool.Count == 0) { EndTalk(); return; }
             int k;
-            do { k = Random.Range(0, lines.Count); } while (lines.Count > 1 && k == lastLine);
+            do { k = Random.Range(0, pool.Count); } while (pool.Count > 1 && k == lastLine);
             lastLine = k;
-            string line = lines[k];
-            Say(line, MoodOf(line));
+            Say(pool[k].text, pool[k].mood);
         }
 
-        /// <summary>A light guess at the line's feeling, for his face in the box.</summary>
+        // what he can say in this chat: his place lines (first, placeCount of them), then his own tap lines
+        readonly List<LodgeLines.Line> pool = new List<LodgeLines.Line>();
+        int placeCount;
+
+        void BuildPool(Standee s)
+        {
+            pool.Clear();
+            var place = LodgeLines.For(s.c.id, tod == Tod.Night);
+            if (place != null) pool.AddRange(place);
+            placeCount = pool.Count;
+            if (s.c.tapLines != null) foreach (var t in s.c.tapLines) pool.Add(new LodgeLines.Line(MoodOf(t), t));
+        }
+
+        /// <summary>A light guess at the line's feeling, for his face in the box (his own tap lines have no set expression).</summary>
         static Emotion MoodOf(string line)
         {
             if (string.IsNullOrEmpty(line)) return Emotion.Neutral;

@@ -160,7 +160,12 @@ The plot, cast and plans live in the Claude Doc **"Aetherweave story bible — n
 
     A hangout's members stand together when all of them are recruited. Walking within 4.5 m plays its short scene once per visit, alternating speakers in the text box. **Their lines are drafts awaiting the owner's approval.**
   - **Ambience:** samples were sent for approval (market, canal, temple, courtyard) and are not in the game yet.
-  - **Still waiting on the owner:** the location lines, footsteps, ambience, and approval of the hangout lines.
+- **Sound and lines, approved by the owner (19 Dec):**
+  - **Place lines:** `Screens/LodgeLines.cs` holds 2 day and 2 night lines per hero, each with its expression. A chat opens with one of them for the current time of day, then mixes in his tap lines. The shared personality greeting is now only a fallback.
+  - **Hangout lines:** approved as written.
+  - **Footsteps:** "stone soft" on stone, wood in your room and on the piers, at a random pitch with one step per half head-bob.
+  - **Ambience:** loops for the market, canal (also on canoe rides), temple, courtyard by day with birds and courtyard by night with crickets. Two AudioSources cross-fade over 1.5 s at the SFX volume.
+  - **Files:** `Resources/Audio/Lodge3D/*.wav`, made by `Tools/audio/lodge3d_sounds.py`.
 - **What:** a first-person 3D walk through Tonatitlan (the city in the owner's aerial art). It opens from a "3D Lodge (Beta)" button on the lodge panel (under Read stories) and unlocks with the 2D lodge at stage 1-6. You start next to the hero you opened it from.
 - **Look:** built in code, stylized low-poly, reusing the 3D battle prototype's pieces (`Meshes`, `ProtoTextures`, sky dome, mountain rings, fog, time of day). Nearby there are 3D chinampas and water. The far mountains and sky come from the owner's painted 360° panorama once he sends it; until then, the prototype's mountain rings. The temple has the golden Sunwheel room on top: a lookout whose 8 shard slots light with story progress. Your room is on the palace's upper floor, with a balcony facing the temple.
 - **Heroes:** recruited heroes appear as full-body standees that always face you, bob and breathe, and wander short paths. Each has a day spot and a night spot, following the real clock. The placement list was approved as proposed on 19 Dec, by district:

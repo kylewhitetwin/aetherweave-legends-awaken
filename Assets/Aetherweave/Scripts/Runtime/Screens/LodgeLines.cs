@@ -1,0 +1,127 @@
+using System.Collections.Generic;
+
+namespace Aetherweave
+{
+    /// <summary>
+    /// What each hero says in the 3D Lodge at his own spot: two lines by day and two by night, each with its expression.
+    /// Approved by the owner on 19 Dec 2026 (the "3D Lodge location lines" draft). Mixed in with his tap lines when you talk.
+    /// </summary>
+    public static class LodgeLines
+    {
+        public struct Line
+        {
+            public string text; public Emotion mood;
+            public Line(Emotion mood, string text) { this.mood = mood; this.text = text; }
+        }
+
+        static Line L(Emotion e, string t) { return new Line(e, t); }
+
+        /// <summary>His lines for the time of day (null if he has none).</summary>
+        public static Line[] For(string id, bool night)
+        {
+            Line[][] v;
+            return All.TryGetValue(id, out v) ? v[night ? 1 : 0] : null;
+        }
+
+        // id -> { day lines, night lines }
+        static readonly Dictionary<string, Line[][]> All = new Dictionary<string, Line[][]>
+        {
+            // ---------- the temple ----------
+            { "tezca", new[] {
+                new[] { L(Emotion.Happy, "Race you to the top! …Okay, maybe walk. These steps are taller than me."), L(Emotion.Happy, "Every sunrise, I'm the first one up here. The sun and me, we have a deal.") },
+                new[] { L(Emotion.Happy, "From up here the whole city looks like spilled embers. Pretty, huh?"), L(Emotion.Embarrassed, "I keep watch so the others can sleep. Don't tell them I yawn a lot.") } } },
+            { "bartholomew", new[] {
+                new[] { L(Emotion.Serious, "I made my oath before a ruined altar. This one still stands. I mean to keep it that way."), L(Emotion.Neutral, "Kneel if you wish, Weaver. Or don't. The gods here seem patient.") },
+                new[] { L(Emotion.Serious, "No one passes this door after dark without my leave."), L(Emotion.Serious, "Quiet nights are the dangerous ones. That's when people stop watching.") } } },
+            { "elden", new[] {
+                new[] { L(Emotion.Happy, "Third shelf, second row: the founding of Tonatitlan. I've annotated it. Twice."), L(Emotion.Serious, "Mind the scrolls on the left. They're older than the city walls.") },
+                new[] { L(Emotion.Happy, "The candle's half gone and I've found three new questions. A good night."), L(Emotion.Neutral, "Knowledge keeps. Sleep, however, does not. Off you go.") } } },
+            { "ishan", new[] {
+                new[] { L(Emotion.Surprised, "The wheel's rings line up with the stars. Somebody planned this very carefully."), L(Emotion.Confused, "Eight slots for eight shards. I've measured them. Twice. Mostly.") },
+                new[] { L(Emotion.Surprised, "There, the bright one low in the south. It wasn't there last week."), L(Emotion.Happy, "Lie back and look up. Getting lost is much harder when you know the sky.") } } },
+            { "noct", new[] {
+                new[] { L(Emotion.Neutral, "The chapel has the best echo in the city. Listen…"), L(Emotion.Serious, "A requiem is only sad if you play it too slowly.") },
+                new[] { L(Emotion.Neutral, "The steps are cold and the stars are listening. Perfect audience."), L(Emotion.Sad, "Sit, if you like. This one's for no one in particular.") } } },
+
+            // ---------- the palace ----------
+            { "aurelian", new[] {
+                new[] { L(Emotion.Neutral, "From here you can see every canal. My kingdom was water too, once."), L(Emotion.Serious, "A crown is heavy. A city that trusts you is heavier.") },
+                new[] { L(Emotion.Sad, "Empty thrones are honest. They don't pretend to be anything."), L(Emotion.Sad, "Sit with me a moment, Weaver. Princes get lonely too.") } } },
+            { "caelum", new[] {
+                new[] { L(Emotion.Happy, "Three diplomats, two dancers and one very confused guard. Good morning so far."), L(Emotion.Happy, "Smile, Weaver. The court notices who smiles.") },
+                new[] { L(Emotion.Happy, "Moonlight flatters everyone. Even you. Especially you."), L(Emotion.Happy, "Shall we pretend we're plotting something? It keeps the guards alert.") } } },
+            { "lucien", new[] {
+                new[] { L(Emotion.Happy, "Good day! *bows* And good day to you as well, sir pigeon."), L(Emotion.Serious, "A knight greets everyone who passes. Even the ones who don't greet back.") },
+                new[] { L(Emotion.Serious, "The White Rose keeps the gate till dawn. You may rest easy."), L(Emotion.Confused, "I've bowed to the moon twice now. It hasn't bowed back. Rude.") } } },
+            { "hector", new[] {
+                new[] { L(Emotion.Serious, "Name and reason. …Right, it's you. Go on, then."), L(Emotion.Neutral, "Nobody gets through this gate unless I know them. I know a lot of people now.") },
+                new[] { L(Emotion.Serious, "Night watch. Quiet so far. Let's keep it that way."), L(Emotion.Serious, "If you're wandering this late, at least take a lantern.") } } },
+            { "corin", new[] {
+                new[] { L(Emotion.Happy, "Sit, sit. Let me look at that. …Oh, you're fine. Sit anyway."), L(Emotion.Happy, "Twelve scrapes, two burns and one very dramatic splinter so far today.") },
+                new[] { L(Emotion.Neutral, "I keep a brazier lit in here. Hurt people come at odd hours."), L(Emotion.Serious, "You should be asleep. Doctor's orders. Well, medic's orders.") } } },
+            { "pip", new[] {
+                new[] { L(Emotion.Happy, "I polished it until I could see my whiskers! Do you think a knight would notice?"), L(Emotion.Happy, "One day I'll have my own armor. For now I'm practising on everyone else's.") },
+                new[] { L(Emotion.Confused, "Mm… five more minutes… the helmet's… not done…"), L(Emotion.Embarrassed, "Oh! I wasn't sleeping! I was… guarding. With my eyes closed.") } } },
+
+            // ---------- the courtyard ----------
+            { "rowan", new[] {
+                new[] { L(Emotion.Happy, "The marigolds say the morning's been good to them. They're very chatty today."), L(Emotion.Surprised, "Careful where you step. That's a new sprout. She's shy.") },
+                new[] { L(Emotion.Neutral, "The flowers close at night. I think they're listening to the water."), L(Emotion.Happy, "Everything grows a little in the dark. People too, I think.") } } },
+            { "thane", new[] {
+                new[] { L(Emotion.Neutral, "This tree was here before the palace. It'll be here after."), L(Emotion.Neutral, "Stand still a while. You learn more that way.") },
+                new[] { L(Emotion.Neutral, "Roots don't sleep. Neither do I, much."), L(Emotion.Serious, "Listen. The leaves are talking. Slowly.") } } },
+            { "lumen", new[] {
+                new[] { L(Emotion.Happy, "A crowd of six! My biggest audience before noon all week!"), L(Emotion.Embarrassed, "Request a song! Any song! …Not that one, I don't know that one.") },
+                new[] { L(Emotion.Happy, "The crickets keep perfect time. I'm just the harmony."), L(Emotion.Surprised, "Shh, they're about to start the second verse.") } } },
+            { "brannoc", new[] {
+                new[] { L(Emotion.Happy, "Honey bread in ten minutes. You'll smell it before you see it."), L(Emotion.Serious, "A shield holds a wall. Bread holds a family. Both matter.") },
+                new[] { L(Emotion.Happy, "The oven stays warm all night. So do I, sitting here."), L(Emotion.Happy, "Take a roll for later. Go on. I made too many on purpose.") } } },
+            { "durgan", new[] {
+                new[] { L(Emotion.Angry, "Bram! Again! I wasn't ready that time! HA!"), L(Emotion.Happy, "Want a go, Weaver? I'll go easy. Mostly.") },
+                new[] { L(Emotion.Happy, "Best of nine. Then best of nineteen."), L(Emotion.Happy, "Losing is just winning that hasn't happened yet!") } } },
+            { "bram", new[] {
+                new[] { L(Emotion.Happy, "Three summers champion. Durgan's trying to make it a fourth for me."), L(Emotion.Serious, "Keep your guard up. Don't watch the fists, watch the feet.") },
+                new[] { L(Emotion.Happy, "His arm's like an anvil. Mine's like two."), L(Emotion.Happy, "Put a gold coin on me. I'll split it with you.") } } },
+            { "garrick", new[] {
+                new[] { L(Emotion.Serious, "Loose stone here. Give me an hour and it'll outlast us both."), L(Emotion.Happy, "*hums* Walls listen when you hum to them. That's the trick.") },
+                new[] { L(Emotion.Neutral, "Forge stays hot till midnight. Good time to think."), L(Emotion.Happy, "Sparks are just tiny stars that forgot to leave.") } } },
+
+            // ---------- the market ----------
+            { "hildergrant", new[] {
+                new[] { L(Emotion.Happy, "Pick a card, Weaver. Any card. …No, not that one. Pick again."), L(Emotion.Happy, "The house always wins. Fortunately, I am the house.") },
+                new[] { L(Emotion.Serious, "Night games pay better. And cost more, of course."), L(Emotion.Happy, "Double or nothing? You look like a 'double' sort of person.") } } },
+            { "ozric", new[] {
+                new[] { L(Emotion.Happy, "Tea? It's only a tiny hex. You'll barely notice the hiccups."), L(Emotion.Happy, "Fen-mint, swamp-rose, a dash of curse. Bestseller.") },
+                new[] { L(Emotion.Serious, "Night brews are stronger. Sip slowly. Or don't. I'll watch."), L(Emotion.Neutral, "The bog says hello. It always says hello.") } } },
+            { "jasper", new[] {
+                new[] { L(Emotion.Embarrassed, "Three letters for the palace, one for you. …I may have read it. It's lovely."), L(Emotion.Happy, "Any letter, any time. Smaller fee if you don't ask questions.") },
+                new[] { L(Emotion.Happy, "Best view of every window in the city. For delivery purposes."), L(Emotion.Surprised, "Shh. Someone down there is writing a love letter. Riveting.") } } },
+            { "griff", new[] {
+                new[] { L(Emotion.Happy, "Drink's on you, Weaver! …What? I'm paid in coin, not generosity."), L(Emotion.Happy, "HA! Did you hear the one about the jaguar and the canoe? Neither did I.") },
+                new[] { L(Emotion.Happy, "Tavern's best after dark. Louder. Better stories. Worse decisions."), L(Emotion.Happy, "Pull up a stool. I'll tell you how I lost that tooth. Version three.") } } },
+            { "kesh", new[] {
+                new[] { L(Emotion.Angry, "That merchant's prices are criminal. I'd know."), L(Emotion.Neutral, "Looking for something? I can find it. Probably not in this stall, though.") },
+                new[] { L(Emotion.Happy, "Don't look up. …You looked up."), L(Emotion.Neutral, "Night market's quieter. Easier to hear the coins.") } } },
+            { "kael", new[] {
+                new[] { L(Emotion.Neutral, "Good steel."), L(Emotion.Serious, "Balance. Edge. Enough.") },
+                new[] { L(Emotion.Neutral, "Water's still."), L(Emotion.Neutral, "Stay. If you like.") } } },
+
+            // ---------- the streets and canals ----------
+            { "marrek", new[] {
+                new[] { L(Emotion.Happy, "Every boat here has a secret compartment. Some of them even know it."), L(Emotion.Happy, "Tide's coming in. Good tide for honest work. Or the other kind.") },
+                new[] { L(Emotion.Embarrassed, "This boat's empty. Definitely empty. Don't lift that sack."), L(Emotion.Neutral, "Night canals are the best roads in the city. Nobody watches the water.") } } },
+            { "finn", new[] {
+                new[] { L(Emotion.Happy, "The water's perfect! You coming in or what?"), L(Emotion.Happy, "Bet I can swim the whole canal before you walk it. Ready? Go!") },
+                new[] { L(Emotion.Happy, "*splash* Night swim! The fish are way friendlier now."), L(Emotion.Embarrassed, "Don't tell Hector I'm in here. He'll want my name and a reason.") } } },
+            { "reyn", new[] {
+                new[] { L(Emotion.Neutral, "From here I can see a sparrow land three streets over."), L(Emotion.Serious, "Wind from the east. Smells like the chinampas. Rain by evening.") },
+                new[] { L(Emotion.Neutral, "City lights blind you to the stars. Out on the dunes, the stars blind you."), L(Emotion.Serious, "I'll keep watch. Scouts don't sleep, we just blink slowly.") } } },
+            { "vesper", new[] {
+                new[] { L(Emotion.Neutral, "You found me. Most don't."), L(Emotion.Serious, "Walk on. I'm not here.") },
+                new[] { L(Emotion.Serious, "The dark is honest. It never pretends to be the day."), L(Emotion.Neutral, "Look away twice and I'm gone. Look away once and I'm curious.") } } },
+            { "toma", new[] {
+                new[] { L(Emotion.Happy, "This one's for the bridge. This one's for the stairs. This one's… for you!"), L(Emotion.Happy, "Every lantern I make has a little wish folded inside.") },
+                new[] { L(Emotion.Happy, "One more street and the whole city's glowing. Want to help?"), L(Emotion.Serious, "Nobody gets lost on my watch. Not while I've got matches.") } } },
+        };
+    }
+}
