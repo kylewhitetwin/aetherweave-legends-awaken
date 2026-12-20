@@ -547,6 +547,18 @@ namespace Aetherweave
 
         /// <summary>The results chamber: a warm glow, a great sun disc turning behind the cards, the title with a small sun,
         /// and (for character summons) the aether thread running behind the cards. The forge burns ember instead.</summary>
+        /// <summary>A hero you didn't have yet: a warm glow breathes around his card and a gleam runs across it.</summary>
+        static void NewGlow(RectTransform card)
+        {
+            var glow = UI.Image(card, new Color(1f, 0.84f, 0.42f, 0.85f), UI.Soft, "NewGlow");
+            glow.raycastTarget = false;
+            UI.Fill(glow.rectTransform, -70, -70, -70, -70);
+            glow.transform.SetAsFirstSibling();
+            var le = glow.gameObject.AddComponent<LayoutElement>(); le.ignoreLayout = true;
+            glow.gameObject.AddComponent<RelicPulse>();
+            Relic.Shimmer(card, 0.35f, 0.6f);
+        }
+
         static void Chamber(RectTransform o, string heading, bool forge = false)
         {
             var glow = UI.Image(o, forge ? new Color(1f, 0.45f, 0.15f, 0.32f) : new Color(1f, 0.72f, 0.3f, 0.22f), UI.Soft, "Glow");
@@ -689,12 +701,22 @@ namespace Aetherweave
             gl.constraint = GridLayoutGroup.Constraint.FixedColumnCount; gl.constraintCount = cols;
             gl.childAlignment = TextAnchor.MiddleCenter;
             UI.Place(grid, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 10), new Vector2(cols * 252, 660));
+            {
+                // the cards fill the room between the title and the buttons (up to 1.35×), on any screen shape
+                int rows = (results.Count + cols - 1) / cols;
+                var room = o.rect;
+                float s = Mathf.Min(1.35f, Mathf.Min((room.height - 330f) / (rows * 322f), (room.width - 120f) / (cols * 252f)));
+                if (s > 0.5f) grid.localScale = Vector3.one * s;
+                grid.anchoredPosition = new Vector2(0, 0);
+                grid.sizeDelta = new Vector2(cols * 252, rows * 322);
+            }
             var cards = new List<Transform>();
             foreach (var r in results)
             {
                 if (r.hero == null) continue;
                 Widgets.HeroCard(grid, r.hero, null, false, false, r.isNew, false);
                 var cardT = grid.GetChild(grid.childCount - 1);
+                if (r.isNew) NewGlow((RectTransform)cardT);
                 if (!r.isNew && !string.IsNullOrEmpty(r.dupLabel))
                 {
                     // totem plaque: a small stepped obsidian plaque, clear of the element glyph

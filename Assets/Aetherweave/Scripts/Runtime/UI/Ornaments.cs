@@ -330,6 +330,22 @@ namespace Aetherweave
         }
     }
 
+    /// <summary>A glow that breathes: its brightness and size swell and ease. Holds steady on Battery saver.</summary>
+    public class RelicPulse : MonoBehaviour
+    {
+        public float period = 1.6f;
+        Image img; Color baseColor;
+        void Start() { img = GetComponent<Image>(); if (img != null) baseColor = img.color; }
+        void Update()
+        {
+            if (img == null) return;
+            if (Settings.BatterySaver) { img.color = baseColor; transform.localScale = Vector3.one; return; }
+            float k = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * Mathf.PI * 2f / period);
+            img.color = new Color(baseColor.r, baseColor.g, baseColor.b, baseColor.a * Mathf.Lerp(0.55f, 1f, k));
+            transform.localScale = Vector3.one * Mathf.Lerp(0.97f, 1.05f, k);
+        }
+    }
+
     public class RelicSpin : MonoBehaviour
     {
         public float degreesPerSecond = 6f;
