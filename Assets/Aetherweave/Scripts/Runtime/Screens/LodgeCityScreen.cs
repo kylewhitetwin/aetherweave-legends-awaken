@@ -1247,6 +1247,18 @@ namespace Aetherweave
             // the temple's ledges and summit
             float[] half = { 28f, 23f, 18f, 13f };
             for (int i = 0; i < 4; i++) LedgeRing(half[i], (i + 1) * 4f, TZ, true);
+            // the grand stair's sides, closed all the way up (the balustrades' gaps at the ledges let you step off, and
+            // from a ledge there was no way back on): one wall each side for every 4 steps, 1.8 m above the steps
+            {
+                float sz0 = TZ + 13f + 64 * 0.3f + 0.3f;   // the stair's foot, as BuildTemple lays it
+                for (int i = 0; i <= 64; i += 4)
+                {
+                    float za = sz0 - i * 0.3f, top = Mathf.Min((i + 4) * 0.25f, TempleTop) + 1.8f;
+                    float len = Mathf.Min(4, 65 - i) * 0.3f;   // the last wall covers only the last step, not the top platform
+                    Barrier(-4.35f, -3.95f, 0f, top, za - len, za);
+                    Barrier(3.95f, 4.35f, 0f, top, za - len, za);
+                }
+            }
             // the temple plaza's edges (open where the causeway arrives)
             Barrier(-36.3f, -36f, 0f, 1.6f, -114f, -46f); Barrier(36f, 36.3f, 0f, 1.6f, -114f, -46f);
             Barrier(-36f, 36f, 0f, 1.6f, -114.3f, -114f);

@@ -697,25 +697,28 @@ namespace Aetherweave
         {
             var pr = HeroProfiles.Get(c.id);
             int bond = h != null ? h.bond : 0;
-            var top = ProfileCard(p, c.name);
-            ProfileLine(top, "Species", pr != null ? pr.species : "Unknown");
-            if (h == null) ProfileLock(top, "Recruit " + c.ShortName + " to learn more about him.");
+            // who he is at a glance: a strip of tags across the top
+            var strip = UI.Node("Identity", p);
+            UI.HLayout(strip, 10);
+            UI.Size(strip, -1, 50);
+            ProfileChip(strip, pr != null ? pr.species : "Unknown", false);
+            if (h == null) { ProfileChip(strip, "Recruit " + c.ShortName + " to learn more", true); if (pr == null) VoiceCard(p); return; }
             if (pr == null) { VoiceCard(p); return; }
+            if (bond >= 1) { ProfileChip(strip, "Age " + pr.age, false); ProfileChip(strip, pr.birthday, false); ProfileChip(strip, pr.homeland, false); }
+            else ProfileChip(strip, "More at Bond 1", true);
 
-            var basics = ProfileCard(p, "Basics");
+            // the cards in pairs, side by side
+            var row = ProfilePair(p);
+            var basics = ProfileCard(row, "Basics");
             if (bond >= 1)
             {
-                ProfileLine(basics, "Age", pr.age);
-                ProfileLine(basics, "Birthday", pr.birthday);
                 ProfileLine(basics, "Height", pr.height);
                 ProfileLine(basics, "Weight", pr.weight);
                 ProfileLine(basics, "Blood type", pr.blood);
-                ProfileLine(basics, "Homeland", pr.homeland);
                 ProfileLine(basics, "Origin", pr.origin);
             }
-            else ProfileLock(basics, "Unlocks at Bond 1");
-
-            var fav = ProfileCard(p, "Favourites");
+            else ProfileLock(basics, "Bond 1");
+            var fav = ProfileCard(row, "Favourites");
             if (bond >= 2)
             {
                 ProfileLine(fav, "Food", pr.food);
@@ -723,35 +726,33 @@ namespace Aetherweave
                 ProfileLine(fav, "Place", pr.place);
                 ProfileLine(fav, "Pastime", pr.pastime);
             }
-            else ProfileLock(fav, "Unlocks at Bond 2");
+            else ProfileLock(fav, "Bond 2");
 
-            var likes = ProfileCard(p, "Likes & Dislikes");
-            if (bond >= 3)
-            {
-                ProfileLine(likes, "Likes", pr.likes);
-                ProfileLine(likes, "Dislikes", pr.dislikes);
-            }
-            else ProfileLock(likes, "Unlocks at Bond 3");
+            row = ProfilePair(p);
+            var likes = ProfileCard(row, "Likes");
+            var dislikes = ProfileCard(row, "Dislikes");
+            if (bond >= 3) { ProfileText(likes, pr.likes, false); ProfileText(dislikes, pr.dislikes, false); }
+            else { ProfileLock(likes, "Bond 3"); ProfileLock(dislikes, "Bond 3"); }
 
-            var pers = ProfileCard(p, "Personality");
+            row = ProfilePair(p);
+            var pers = ProfileCard(row, "Personality");
             if (bond >= 4)
             {
                 ProfileLine(pers, "Temperament", pr.temperament);
                 ProfileLine(pers, "Fear", pr.fear);
             }
-            else ProfileLock(pers, "Unlocks at Bond 4");
-
-            var sec = ProfileCard(p, "Secret");
+            else ProfileLock(pers, "Bond 4");
+            var sec = ProfileCard(row, "Secret");
             if (bond >= 5) ProfileText(sec, pr.secret, true);
-            else ProfileLock(sec, "Unlocks at Bond 5");
+            else ProfileLock(sec, "Bond 5");
 
-            // the Weaver's journal: one entry each at bond 1, 3 and 5
+            // the Weaver's journal, full width: one entry each at bond 1, 3 and 5
             var jr = ProfileCard(p, "From the Weaver's journal");
             int[] need = { 1, 3, 5 };
             bool any = false;
             for (int i = 0; i < pr.journal.Length && i < need.Length; i++)
             {
-                if (bond < need[i]) { ProfileLock(jr, "Next entry unlocks at Bond " + need[i]); break; }
+                if (bond < need[i]) { ProfileLock(jr, "Next entry at Bond " + need[i]); break; }
                 ProfileText(jr, pr.journal[i], true); any = true;
             }
             if (!any && bond >= 1) ProfileLock(jr, "Nothing written yet");
@@ -759,26 +760,52 @@ namespace Aetherweave
             VoiceCard(p);
         }
 
-        /// <summary>His tap lines: tap one to hear it.</summary>
+        /// <summary>His tap lines, two to a row: tap one to hear it.</summary>
         void VoiceCard(RectTransform p)
         {
             if (c.tapLines == null || c.tapLines.Count == 0) return;
             var vc = ProfileCard(p, "Voice lines");
-            foreach (var line in c.tapLines)
+            RectTransform row = null;
+            for (int i = 0; i < c.tapLines.Count; i++)
             {
-                string l = line;
-                var b = UI.Button(vc, "\u201C" + l + "\u201D", () => { Voice.Speak(c, l); AudioManager.I.Sfx("click"); }, BtnStyle.Dark, 22);
-                UI.Size(b, -1, 58);
+                if (i % 2 == 0) { row = UI.Node("VoiceRow", vc); UI.HLayout(row, 10).childForceExpandHeight = true; }
+                string l = c.tapLines[i];
+                var b = UI.Button(row, "\u25B6  \u201C" + l + "\u201D", () => { Voice.Speak(c, l); AudioManager.I.Sfx("click"); }, BtnStyle.Dark, 21);
+                UI.Size(b, 0, 64, 1);
                 var bt = b.GetComponentInChildren<Text>();
-                if (bt != null) { bt.alignment = TextAnchor.MiddleLeft; bt.fontStyle = FontStyle.Italic; bt.resizeTextForBestFit = true; bt.resizeTextMinSize = 16; bt.resizeTextMaxSize = bt.fontSize; }
+                if (bt != null) { bt.alignment = TextAnchor.MiddleLeft; bt.fontStyle = FontStyle.Italic; bt.resizeTextForBestFit = true; bt.resizeTextMinSize = 14; bt.resizeTextMaxSize = bt.fontSize; }
             }
+            if (c.tapLines.Count % 2 == 1) UI.Size(UI.Node("Spacer", row), 0, 64, 1);   // an odd last line keeps half the width
+        }
+
+        /// <summary>A row holding two profile cards of equal width and equal height.</summary>
+        static RectTransform ProfilePair(RectTransform p)
+        {
+            var row = UI.Node("ProfilePair", p);
+            var l = UI.HLayout(row, 12);
+            l.childForceExpandHeight = true; l.childAlignment = TextAnchor.UpperLeft;
+            return row;
+        }
+
+        /// <summary>A small tag in the identity strip (dimmed with a lock for what's still hidden).</summary>
+        static void ProfileChip(RectTransform strip, string text, bool locked)
+        {
+            var chip = UI.Image(strip, locked ? new Color(0, 0, 0, 0.35f) : (Color)new Color32(52, 40, 30, 255), UI.Pill, "Tag");
+            UI.HLayout(chip, 6, 0, TextAnchor.MiddleCenter).padding = new RectOffset(18, 18, 6, 6);
+            if (locked && Game.DB != null && Game.DB.MenuIcon("lock") != null)
+            {
+                var lk = UI.Image(chip.transform, UI.Mute, Game.DB.MenuIcon("lock"), "Lock"); lk.preserveAspect = true; UI.Size(lk, 24, 24);
+            }
+            var t = UI.Text(chip.transform, text, 22, locked ? UI.Mute : UI.Ink, TextAnchor.MiddleCenter, false, locked ? FontStyle.Italic : FontStyle.Bold);
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
         }
 
         /// <summary>A profile card: a panel with a gold heading; lines stack inside it and it grows to fit.</summary>
         static RectTransform ProfileCard(RectTransform p, string title)
         {
             var card = UI.Panel(p);
-            UI.VLayout(card, 8, 28);
+            UI.VLayout(card, 8, 24);
+            if (p.name == "ProfilePair") UI.Size(card, 0, -1, 1);   // half of a pair
             var t = UI.Text(card.transform, title, 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(t, -1, 40);
             return card.rectTransform;
@@ -787,13 +814,18 @@ namespace Aetherweave
         /// <summary>"Label   value" on one line (wraps if long).</summary>
         static void ProfileLine(RectTransform card, string label, string value)
         {
-            var t = UI.Text(card, "<color=#e3b341>" + label + "</color>   " + value, 26, UI.Ink, TextAnchor.UpperLeft);
-            t.horizontalOverflow = HorizontalWrapMode.Wrap;
+            var row = UI.Node("Line", card);
+            UI.HLayout(row, 12, 0, TextAnchor.UpperLeft);
+            var l = UI.Text(row, label, 23, UI.Gold, TextAnchor.UpperLeft);
+            UI.Size(l, 150, -1);
+            var v = UI.Text(row, value, 24, UI.Ink, TextAnchor.UpperLeft);
+            v.horizontalOverflow = HorizontalWrapMode.Wrap;
+            UI.Size(v, 0, -1, 1);
         }
 
         static void ProfileText(RectTransform card, string text, bool italic)
         {
-            var t = UI.Text(card, text, 26, UI.Ink, TextAnchor.UpperLeft, false, italic ? FontStyle.Italic : FontStyle.Normal);
+            var t = UI.Text(card, text, 24, UI.Ink, TextAnchor.UpperLeft, false, italic ? FontStyle.Italic : FontStyle.Normal);
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
         }
 
@@ -803,7 +835,7 @@ namespace Aetherweave
             var lk = UI.Image(row, Color.white, Game.DB != null ? Game.DB.MenuIcon("lock") : null, "Lock"); lk.preserveAspect = true; UI.Size(lk, 36, 36);
             if (lk.sprite == null) lk.gameObject.SetActive(false);
             var t = UI.Text(row, text, 22, UI.Mute, TextAnchor.MiddleLeft, false, FontStyle.Italic);
-            UI.Size(t, 900, 40);
+            UI.Size(t, 0, 40, 1);
         }
 
         /// <summary>A line saying which stage opens a part of the hero page.</summary>
