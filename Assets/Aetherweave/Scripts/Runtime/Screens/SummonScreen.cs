@@ -44,9 +44,9 @@ namespace Aetherweave
             left.anchorMin = new Vector2(0, 0); left.anchorMax = new Vector2(1, 1);
             left.offsetMin = new Vector2(40, 30); left.offsetMax = new Vector2(-460, -30);
             UI.VLayout(left, 14);
-            Widgets.Header(left, "Summon", "Each summon costs " + cfg.costPerPull + " Aether Gems or one Summon Ticket (you have " + Game.Save.tickets + "). A 4-star or better every " + cfg.pity4 + " summons; a 5-star by summon " + cfg.hardPity + ".");
             var art = Widgets.PortraitBox(left, b.image, Color.white, "Banner");
-            UI.Size(art, -1, 690);
+            UI.Size(art, -1, 800); // 16:9 at the usual width; the banner takes the height the buttons leave
+            KeepTop(art);
             art.GetComponent<LayoutElement>().minHeight = 380; // the banner gives way first, so the buttons below always fit
             UI.Outline(art, UI.Gold, 3);
             var capBg = UI.Image(art.transform, Color.white, UI.White, "Caption");
@@ -151,6 +151,21 @@ namespace Aetherweave
             UI.Size(rbt, 980, 56);
             var rex = UI.Button(rb, "Rebate exchange", ShowRebate, BtnStyle.Dark, 22);
             UI.Size(rex, 270, 56); Fit(rex);
+            Footnote(left, "Each summon costs " + cfg.costPerPull + " Aether Gems or one Summon Ticket (you have " + Game.Save.tickets + "). A 4-star or better every " + cfg.pity4 + " summons; a 5-star by summon " + cfg.hardPity + ".");
+        }
+
+        /// <summary>When the banner box is wider than its picture, trim the bottom (rubble and feet), never the heads at the top.</summary>
+        static void KeepTop(Image box)
+        {
+            var a = box.transform.Find("Art") as RectTransform;
+            if (a != null) a.pivot = new Vector2(0.5f, 1f);
+        }
+
+        /// <summary>The small cost line at the foot of the summon screen (it used to sit under a title above the banner).</summary>
+        static void Footnote(RectTransform left, string text)
+        {
+            var t = UI.Text(left, text, 20, UI.Mute);
+            UI.Size(t, -1, 28); FitText(t);
         }
 
         /// <summary>Keeps a button's label inside its carved border: wider margins, and the text shrinks to fit.</summary>
@@ -175,6 +190,7 @@ namespace Aetherweave
             right.anchorMin = new Vector2(1, 0); right.anchorMax = new Vector2(1, 1); right.pivot = new Vector2(1, 0.5f);
             right.sizeDelta = new Vector2(400, -60); right.anchoredPosition = new Vector2(-30, 0);
             UI.VLayout(right, 14);
+            var title = UI.Text(right, "Summon", 46, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(title, -1, 60);
             if (Tutorial.BeginnerAvailable)
             {
                 var bt = UI.Button(right, null, () => { beginnerMode = true; weaponMode = false; Rebuild(); }, beginnerMode ? BtnStyle.Gold : BtnStyle.Teal);
@@ -248,9 +264,8 @@ namespace Aetherweave
             left.anchorMin = new Vector2(0, 0); left.anchorMax = new Vector2(1, 1);
             left.offsetMin = new Vector2(40, 30); left.offsetMax = new Vector2(-460, -30);
             UI.VLayout(left, 14);
-            Widgets.Header(left, cfg.weaponBannerName, "Weapon summons cost " + cfg.weaponCost + " Fang Crystal each (you have " + Game.Save.fangCrystals + "). Fang Crystals come from the daily login calendar, events and the rebate exchange.");
             var art = UI.Image(left, new Color32(24, 12, 10, 255), UI.Rounded, "Banner");
-            UI.Size(art, -1, 640);
+            UI.Size(art, -1, 800);
             art.GetComponent<LayoutElement>().minHeight = 380;
             UI.Outline(art, new Color32(255, 120, 70, 255), 3);
             art.gameObject.AddComponent<Mask>();
@@ -318,6 +333,7 @@ namespace Aetherweave
             var redeem = UI.Button(rbRow, "Redeem a ticket", () => { if (Weapons.RedeemRebate()) { AudioManager.I.Sfx("coin"); GameRoot.I.Toast("+1 Summon Ticket"); Rebuild(); } }, BtnStyle.Dark, 22);
             UI.Size(redeem, 320, 56); Fit(redeem);
             redeem.interactable = Game.Save.forgeRebate >= cfg.forgeRebatePerTicket;
+            Footnote(left, "<b>" + cfg.weaponBannerName + "</b>  Weapon summons cost " + cfg.weaponCost + " Fang Crystal each (you have " + Game.Save.fangCrystals + "). Fang Crystals come from the daily login calendar, events and the rebate exchange.");
         }
 
         /// <summary>The tutorial's free forging: the beginner 4-star's signature weapon.</summary>
@@ -339,9 +355,9 @@ namespace Aetherweave
             left.anchorMin = new Vector2(0, 0); left.anchorMax = new Vector2(1, 1);
             left.offsetMin = new Vector2(40, 30); left.offsetMax = new Vector2(-460, -30);
             UI.VLayout(left, 14);
-            Widgets.Header(left, "Summon", "Your first ten summons are free. There are no 5-stars on this banner: nine 3-stars, and the tenth is the 4-star you choose. It disappears once used.");
             var art = Widgets.PortraitBox(left, pick != null ? pick.portrait : Game.DB.keyArt, Color.white, "Banner");
-            UI.Size(art, -1, 640);
+            UI.Size(art, -1, 800);
+            KeepTop(art);
             art.GetComponent<LayoutElement>().minHeight = 360;
             UI.Outline(art, new Color32(92, 214, 214, 255), 3);
             var capBg = UI.Image(art.transform, Color.white, UI.White, "Caption");
@@ -371,6 +387,7 @@ namespace Aetherweave
             TutorialCoach.Mark("beginner_pull", pull);
             var note = UI.Text(pr, pick != null ? "No gems or tickets needed. Pity on the other banners isn't affected." : "Pick a hero first. You can't change the choice later.", 22, UI.Mute);
             UI.Size(note, 600, 80);
+            Footnote(left, "Your first ten summons are free. There are no 5-stars on this banner: nine 3-stars, and the tenth is the 4-star you choose. It disappears once used.");
         }
 
         void PullWeapons(int n)
