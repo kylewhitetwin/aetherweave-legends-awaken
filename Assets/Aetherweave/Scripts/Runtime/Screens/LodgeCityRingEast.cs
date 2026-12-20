@@ -96,6 +96,18 @@ namespace Aetherweave
             FieldLandingEast(st, 195f, 215f, -101f, -79f, -96f, -93f);
             Merge(st);
             NameRoom("The East Ring", WallX - 32f, WallX, REs0, REn1, -1.5f, 6f);
+            // a hopscotch grid chalked on the stair apron
+            var chalk = Lit(null, new Color(0.92f, 0.92f, 0.88f));
+            for (int k = 0; k < 7; k++)
+            {
+                bool pair = k == 2 || k == 4;
+                for (int j = 0; j < (pair ? 2 : 1); j++)
+                {
+                    var sq = Piece("Hopscotch", Meshes.FlatQuad(0.55f, 0.55f), chalk, s);
+                    sq.transform.position = sd.P(3.2f + (pair ? (j == 0 ? -0.3f : 0.3f) : 0f), -4.4f + k * 0.62f, 0.012f);
+                }
+            }
+            RingEastLooks(sd);
 
             RingCanoeOut(s, sd, 84f, 90f, new[] { new Vector3(193.2f, -1.45f, 90f), new Vector3(193.2f, -1.45f, 92f) }, new Vector3(196.6f, -1.2f, 93.5f), 90f, "To the north-east fields");
             RingCanoeOut(s, sd, -94f, -100f, new[] { new Vector3(193.2f, -1.45f, -100f), new Vector3(193.2f, -1.45f, -96f) }, new Vector3(196.6f, -1.2f, -94.5f), 90f, "To the south-east fields");
@@ -107,6 +119,23 @@ namespace Aetherweave
             var dn = AddDistrict("RingEastNorth", Rect.MinMaxRect(110f, -20f, WallX + 40f, REn1 + 30f), d => BuildRingEastInside(d, true));
             var ds = AddDistrict("RingEastSouth", Rect.MinMaxRect(110f, REs0 - 30f, WallX + 40f, -14f), d => BuildRingEastInside(d, false));
             dn.far = farN; ds.far = farS;
+        }
+
+        static bool InEastMarket(Vector3 p) { return p.x > 158f && p.x < 169.7f && p.z > REMarket.x && p.z < REMarket.y && p.y < 3f; }
+        static bool OnAurelianSteps(Vector3 p) { return p.x > 173.5f && p.x < 177f && p.z > 61f && p.z < 69f && p.y < 3f; }
+
+        /// <summary>The east ring's Look spots. Approved by the owner 20 Dec ("The east ring: lines for approval").</summary>
+        void RingEastLooks(RingSide sd)
+        {
+            LookAt("Look at the market stalls", sd.P(22.6f, 30f), "Dried fruit, spices, cloth and copper pots. Every price is a starting offer, and everyone knows it.");
+            LookAt("Look at the shrine", sd.P(16.2f, 34f), "Ehecatl, the wind, wears a beak-like mask in a blue niche. Ribbons tied to the shrine flutter even when the air is still.");
+            foreach (var h in RingEastHouses())
+                if (h.special == "court" && h.front.z > 60f) { LookAt("Look at the courtyard", sd.P(19f, h.front.z - 3f), "A low table in the middle of this yard holds a game board. Two old men have been playing the same game for a week."); break; }
+            LookAt("Look at the water steps", sd.P(7.2f, 62.4f), "Stone steps run down into the canal, worn smooth and green at the bottom. The water is cold and very clear here.");
+            LookAt("Look at the canoe lane", sd.P(26f, -26.2f), "The farm canoes glide under the humped bridges here, loaded with maize and flowers on their way in.");
+            LookAt("Look at the hopscotch", sd.P(2.4f, -1f), "A paved landing at the foot of the gate stair. Someone has chalked a hopscotch grid on it.");
+            LookAt("Look at the landing", new Vector3(199f, -1.2f, 88f), "A wooden jetty on the east fields. Beyond it the chinampas run in green stripes down to the lake.");
+            LookAt("Look at the landing", new Vector3(199f, -1.2f, -88f), "A wooden jetty on the east fields. Beyond it the chinampas run in green stripes down to the lake.");
         }
 
         /// <summary>A field you can walk on, its dock on the west side (the mirror of FieldLanding).</summary>

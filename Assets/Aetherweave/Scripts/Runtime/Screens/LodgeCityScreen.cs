@@ -3199,6 +3199,8 @@ namespace Aetherweave
                       : s.c.id == "garrick" && InGarrickForge(s.root.position) ? LodgeLines.GarrickForge
                       : s.c.id == "durgan" && InCarvingYard(s.root.position) ? LodgeLines.DurganYard
                       : s.c.id == "marrek" && InMarrekHome(s.root.position) ? LodgeLines.MarrekHome
+                      : s.c.id == "kesh" && InEastMarket(s.root.position) ? LodgeLines.KeshMarket
+                      : s.c.id == "aurelian" && OnAurelianSteps(s.root.position) ? LodgeLines.AurelianSteps
                       : s.c.id == "brannoc" && InBrannocBakery(s.root.position) ? LodgeLines.BrannocBakery
                       : s.c.id == "griff" && InGriffHome(s.root.position) ? LodgeLines.GriffHome
                       : s.c.id == "ishan" && OnStarPlatform(s.root.position) ? LodgeLines.IshanPlatform

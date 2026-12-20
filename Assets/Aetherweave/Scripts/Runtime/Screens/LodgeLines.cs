@@ -71,6 +71,20 @@ namespace Aetherweave
         };
 
         /// <summary>Ozric at home in the potters' quarter (evening). Approved by the owner 20 Dec.</summary>
+        // the east ring, approved by the owner 20 Dec ("The east ring: lines for approval")
+        public static readonly Line[] KeshMarket =
+        {
+            L(Emotion.Happy, "Never pay the first price. Never pay the second price either. The third price is where friendships begin."),
+            L(Emotion.Happy, "She wants six beans for the cloth. I offered three and a compliment. We're nearly there."),
+            L(Emotion.Neutral, "I don't need anything. That's the best time to shop. You can walk away."),
+        };
+        public static readonly Line[] AurelianSteps =
+        {
+            L(Emotion.Neutral, "At home the sea was always moving. The canal is calmer. I'm learning to like that."),
+            L(Emotion.Neutral, "Don't bow. Sit. The steps are cold, but the water's colder."),
+            L(Emotion.Serious, "Durgan says he can hold his breath longer than me. Durgan is wrong."),
+        };
+
         // the north ring, approved by the owner 20 Dec ("The north ring: lines for approval")
         public static readonly Line[] BrannocBakery =
         {

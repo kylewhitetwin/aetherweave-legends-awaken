@@ -1088,6 +1088,18 @@ namespace Aetherweave
 
             d["aurelian"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The east ring: lines for approval")
+                { "aurelian_steps", Sc("aurelian",
+                    "~Aurelian sits on the lowest dry step, his feet in the canal. He doesn't look up.",
+                    "N:Sit, Weaver. Please. Don't make a speech about it.",
+                    "~You sit. The stone is cool, and the water is colder.",
+                    "S:In the palace, everyone bowed. All day. I never once saw the top of anyone's head that I liked.",
+                    "H:Here, Griff calls me Fish. Durgan splashes me. Pip asked if crowns are itchy.",
+                    "?He swirls one foot in the water.|Are they?|Do you miss being a prince?",
+                    "1>E:Terribly. And heavy. And cold in winter. Don't tell anyone I said so.",
+                    "2>N:I miss the sea. Not the bowing. Never the bowing.",
+                    "~A fish rises near his toes. He holds very still, and smiles when it nibbles.",
+                    "H:Come back when it rains. The canal sounds almost like home then.") },
                 { "tavern", Sc("aurelian",
                     "~Aurelian takes off his crown at the tavern door and tucks it under his arm, as if it might embarrass him.",
                     "H:Good evening, Weaver. I'd like to eat somewhere nobody bows. Is this somewhere nobody bows?",
@@ -2330,6 +2342,18 @@ namespace Aetherweave
 
             d["kesh"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The east ring: lines for approval")
+                { "kesh_market", Sc("kesh",
+                    "~Lamps hang over the stalls. Kesh is waiting by the cloth seller, rubbing his hands together.",
+                    "H:Weaver. Tonight, you learn the oldest art in the world. Older than swords. Older than poetry.",
+                    "S:Rule one: look bored. Rule two: look more bored. Rule three: never fall in love with the cloth.",
+                    "?He nudges you toward a bolt of blue cloth. The seller, an old tortoise, names a price.|Offer half.|Just pay it.",
+                    "1>~The tortoise laughs, counters, and you meet in the middle. Kesh looks like he might cry with pride.",
+                    "2>~Kesh puts his face in his hands. The tortoise winks at you and adds a ribbon for free.",
+                    "N:At home, my father haggled for everything. Bread. Boats. My sister's wedding. He always said: the price isn't the point. The talking is.",
+                    "D:I didn't understand until I got here and had no one to talk to.",
+                    "~He takes your arm and steers you to the next stall.",
+                    "H:Again. You're getting better. Or the sellers are getting kinder. Either way.") },
                 { "tavern", Sc("kesh",
                     "~Kesh is already at the tavern, feet up on a chair, one of Griff's olives between two claws.",
                     "N:You're late. I ordered for you. You're paying.",

@@ -281,8 +281,8 @@ namespace Aetherweave
             LookAt("Look at the grove", sd.P(6.5f, 52f), "Rows of saplings in wicker collars, each tagged with a scrap of bark. Every tag has a name on it, and none of them are tree names.");
             LookAt("Look at the potted oak", sd.P(6.5f, 58.4f), "An oak in a great clay pot, far from any forest. Its leaves are the only ones in the city that turn red in autumn.");
             LookAt("Look at the quay walk", sd.P(6.5f, -120f), "A narrow stone walk along the family canal. Children fish from it with string and very little hope.");
-            LookAt("Look at the landing", new Vector3(-199f, 0f, 88f), "A wooden jetty at the edge of the west fields. Beyond it, rows of maize run all the way to the lake.");
-            LookAt("Look at the landing", new Vector3(-199f, 0f, -88f), "A wooden jetty at the edge of the west fields. Beyond it, rows of maize run all the way to the lake.");
+            LookAt("Look at the landing", new Vector3(-199f, -1.2f, 88f), "A wooden jetty at the edge of the west fields. Beyond it, rows of maize run all the way to the lake.");
+            LookAt("Look at the landing", new Vector3(-199f, -1.2f, -88f), "A wooden jetty at the edge of the west fields. Beyond it, rows of maize run all the way to the lake.");
         }
 
         /// <summary>The courtyard between a pair of homes: a garden plot, a laundry line, a grinding stone, a ball.</summary>

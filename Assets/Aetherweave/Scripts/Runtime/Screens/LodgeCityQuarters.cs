@@ -1201,6 +1201,12 @@ namespace Aetherweave
                 for (int k = 0; k < 3; k++) s.LBlock("ClothRoll", Lit(CityTex.Cloth(), k == 0 ? C(200, 60, 60) : k == 1 ? C(60, 120, 180) : C(220, 180, 60)), hs, -hw + t + 0.1f, -hw + t + 0.4f, 0.1f + k * 0.32f, 0.4f + k * 0.32f, 1.0f, 2.6f, 1f, false);
                 s.LBlock("ScaleBeam", s.mWood, hs, hw - t - 0.9f, hw - t - 0.3f, 1.1f, 1.14f, 1.2f, 1.24f, 1f, false);
                 s.LBlock("ScalePost", s.mWood, hs, hw - t - 0.62f, hw - t - 0.58f, 0f, 1.1f, 1.2f, 1.24f, 1f, false);
+                var note = s.Piece("Note", Meshes.FlatQuad(0.14f, 0.1f), Lit(PersonalTex.LedgerPage(4), Color.white), hs);   // DON'T TOUCH, GRIFF
+                note.transform.position = hs.TransformPoint(new Vector3(tx + 0.42f, 0.815f, d - t - 1.35f));
+                // approved 20 Dec ("The east ring: lines for approval")
+                s.LookAt("Look at the backgammon board", hs.TransformPoint(new Vector3(tx, 0f, d - t - 1.9f)), "A game left mid-move. A note beside it says DON'T TOUCH, GRIFF, underlined three times.");
+                s.LookAt("Look at the cloth", hs.TransformPoint(new Vector3(-hw + t + 1.2f, 0f, 1.8f)), "Rolls of cloth from the night market, each bought for far less than it was worth. He'll tell you exactly how much less.");
+                s.LookAt("Look at the teapot", hs.TransformPoint(new Vector3(tx + 1.2f, 0f, d - t - 1.2f)), "A brass teapot and three small glasses. The tea is mint, and there is more sugar in it than tea.");
             }
 
             public static void Aurelian(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
@@ -1214,6 +1220,10 @@ namespace Aetherweave
                 s.Round("WaterJug", Lit(CityTex.Plaster(), C(170, 110, 76)), hs, hs.TransformPoint(new Vector3(tx + 0.3f, 0.8f, d - t - 0.8f)), 0.11f, 0.3f, 10, 1f, false);
                 s.LBlock("CrownCloth", Lit(CityTex.Cloth(), C(120, 40, 140)), hs, hw - t - 0.9f, hw - t - 0.3f, 0f, 0.12f, d - t - 0.9f, d - t - 0.4f, 1f, false);
                 for (int k = 0; k < 4; k++) s.LBlock("RainChime", Lit(null, C(150, 190, 200)), hs, -0.3f + k * 0.2f, -0.27f + k * 0.2f, h - 1.0f - (k % 2) * 0.2f, h - 0.3f, 0.6f, 0.63f, 1f, false);
+                // approved 20 Dec ("The east ring: lines for approval")
+                s.LookAt("Look at the shells", hs.TransformPoint(new Vector3(-hw + t + 1.2f, 0f, 1.0f)), "Shells and sea glass in a row on the sill, from a shore a long way from here.");
+                s.LookAt("Look at the crown-cloth", hs.TransformPoint(new Vector3(hw - t - 1.2f, 0f, d - t - 1.4f)), "A folded cloth of royal purple. He keeps it, but he doesn't wear it.");
+                s.LookAt("Look at the rain chime", hs.TransformPoint(new Vector3(0f, 0f, 1.4f)), "Strips of blue glass that ring when the wind comes off the lake. He says it sounds like rain at sea.");
             }
 
             public static void Brannoc(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)

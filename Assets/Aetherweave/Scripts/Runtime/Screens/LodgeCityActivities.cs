@@ -80,6 +80,9 @@ namespace Aetherweave
             if (id == "brannoc" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-43f, 0f, 163.5f, 180f, 0.4f); return true; }
             if (id == "griff" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-15.4f, 0f, 164f, 90f, 0.4f); return true; }
             if (id == "ishan" && HeroCityHours.IsOut(id)) { sp = new SpotDef(148.6f, 2.4f, 164.8f, 0f, 0.3f); return true; }
+            // Kesh haggles at the east market in the evening; Aurelian sits on his water steps in the afternoon
+            if (id == "kesh" && HeroCityHours.IsOut(id)) { sp = new SpotDef(161f, 0f, 32f, 90f, 0.5f); return true; }
+            if (id == "aurelian" && HeroCityHours.IsOut(id)) { sp = new SpotDef(174.6f, 0f, 65f, 270f, 0.3f); return true; }
             // Elden teaches at the school in the morning (9:00 to 10:59); Thane tends his grove at dawn (5:00 to 6:59)
             if (id == "elden" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-167.9f, 0.4f, 11f, 90f, 0.3f); return true; }
             if (id == "thane" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-175.6f, 0f, 53f, 270f, 0.4f); return true; }
