@@ -62,6 +62,8 @@ namespace Aetherweave
             // the night garden with Linden, in his herb garden in the west fields (approved 20 Dec)
             new Outing { id = "linden_garden", name = "The night garden with Linden", place = "Linden's Herb Garden", bondNeeded = 3, nightOnly = true, you = new Vector3(-208.8f, 0f, -22.8f), youFace = 290f, him = new Vector3(-210.8f, 0f, -22.2f), hisFace = 20f },
             // the potters' quarter: tea at Ozric's (evening) and lantern-making at Toma's workshop (daylight), approved 20 Dec
+            new Outing { id = "kael_drills", name = "Drills with Kael", place = "Kael's Salle", bondNeeded = 3, dayOnly = true, you = new Vector3(163f, 0f, -67.2f), youFace = 0f, him = new Vector3(163f, 0f, -64.8f), hisFace = 180f },
+            new Outing { id = "noct_bells", name = "Evening bells with Noct", place = "Noct's Bell Tower", bondNeeded = 3, dayOnly = true, you = new Vector3(-66.8f, CityWallH, WallZS + 1.4f), youFace = 0f, him = new Vector3(-65.2f, CityWallH, WallZS + 1.4f), hisFace = 0f },
             new Outing { id = "hild_cards", name = "A hand of cards with Hildergrant", place = "Hildergrant's Parlour", bondNeeded = 3, dayOnly = true, you = new Vector3(163.5f, 0f, 3.1f), youFace = 0f, him = new Vector3(163.5f, 0f, 5.4f), hisFace = 180f },
             new Outing { id = "vesper_nook", name = "Under the bridge with Vesper", place = "Vesper's Nook", bondNeeded = 3, dayOnly = true, you = new Vector3(113.2f, -0.5f, WallZS + 8.45f), youFace = 0f, him = new Vector3(115.2f, -0.5f, WallZS + 8.45f), hisFace = 0f },
             new Outing { id = "lumen_stage", name = "An audience of one with Lumen", place = "Lumen's Stage", bondNeeded = 3, dayOnly = true, you = new Vector3(-77f, 0f, 162.6f), youFace = 0f, him = new Vector3(-77f, 0.6f, 165.5f), hisFace = 180f },
@@ -308,6 +310,7 @@ namespace Aetherweave
             if (inviteActive && inviteHero != null) RememberChoice(inviteHero, inviteOuting, ++choiceCount, pick);
             if (choiceRow != null) { Object.Destroy(choiceRow.gameObject); choiceRow = null; }
             AudioManager.I.Sfx("click");
+            if (inviteActive && inviteOuting == "noct_bells") RingBell(pick == 1 ? 0.45f : 1f);   // the rope in Noct's tower
             sceneIdx++;
             ShowSceneLine();
         }

@@ -1187,6 +1187,27 @@ namespace Aetherweave
                 s.LookAt("Look at the compass", hs.TransformPoint(new Vector3(tx, 0f, d - t - 2.2f)), "A brass compass, old and dented. The needle still points true. It was his father's, the only thing that came back from the wreck.");
             }
 
+            public static void Kael(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
+            {
+                // a long training floor: a scarred practice post, a rack of practice blades and one real sword apart, a mirror,
+                // a small orange tree with three oranges, a pot of strong coffee
+                s.LBlock("PracticePost", s.mWood, hs, -0.2f, 0.2f, 0f, 1.9f, d * 0.55f - 0.2f, d * 0.55f + 0.2f, 1f);
+                for (int k = 0; k < 6; k++) s.LBlock("Cut", Lit(null, C(200, 170, 120)), hs, -0.22f, 0.22f, 1.05f + k * 0.03f, 1.06f + k * 0.03f, d * 0.55f - 0.22f, d * 0.55f + 0.22f, 1f, false);
+                s.LBlock("BladeRack", s.mWood, hs, -hw + t + 0.1f, -hw + t + 0.35f, 0f, 1.6f, 1.2f, 4.2f, 1f);
+                for (int k = 0; k < 5; k++) s.LBlock("PracticeBlade", Lit(null, C(170, 170, 175)), hs, -hw + t + 0.38f, -hw + t + 0.42f, 0.3f, 1.5f, 1.5f + k * 0.5f, 1.54f + k * 0.5f, 1f, false);
+                s.LBlock("Sword", Lit(null, C(60, 40, 30)), hs, -hw + t + 0.05f, -hw + t + 0.1f, 1.0f, 2.0f, 5.0f, 5.1f, 1f, false);
+                s.LBlock("Mirror", Lit(null, C(190, 205, 215)), hs, hw - t - 0.08f, hw - t - 0.02f, 0.3f, 2.2f, 2.0f, 4.0f, 1f, false);
+                var pot = hs.TransformPoint(new Vector3(hw - t - 0.6f, 0f, d - t - 0.6f));
+                s.Round("OrangePot", Lit(CityTex.Plaster(), C(170, 110, 76)), hs, pot, 0.3f, 0.45f, 12, 1f);
+                var tree = s.Piece("OrangeTree", Meshes.Rock(0.55f, 2900, 0.3f), Lit(null, C(60, 120, 60)), hs); tree.transform.position = pot + new Vector3(0f, 1.3f, 0f);
+                for (int k = 0; k < 3; k++) { var o = s.Piece("Orange", Meshes.Rock(0.07f, 2905 + k, 0.1f), Lit(null, C(240, 140, 30)), hs); o.transform.position = pot + new Vector3(Mathf.Cos(k * 2.1f) * 0.45f, 1.2f + k * 0.1f, Mathf.Sin(k * 2.1f) * 0.45f); }
+                s.Round("CoffeePot", Lit(null, C(60, 50, 45)), hs, hs.TransformPoint(new Vector3(-hw + t + 0.6f, 0f, d - t - 0.5f)), 0.1f, 0.24f, 10, 1f, false);
+                // approved 20 Dec ("Kael and Noct: personal areas")
+                s.LookAt("Look at the practice post", hs.TransformPoint(new Vector3(0.9f, 0f, d * 0.55f)), "A wooden post scarred with a thousand small, neat cuts, all at the same height.");
+                s.LookAt("Look at the blades", hs.TransformPoint(new Vector3(-hw + t + 1.2f, 0f, 2.7f)), "Practice blades on a rack, oiled and in order. One real sword hangs apart from the others, sheathed.");
+                s.LookAt("Look at the orange tree", hs.TransformPoint(new Vector3(hw - t - 1.4f, 0f, d - t - 1.4f)), "A small orange tree in a pot, with exactly three oranges. He has named none of them. Probably.");
+            }
+
             public static void Hildergrant(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
             {
                 // a green-topped card table, two good chairs, lamps with coloured shades, a dice cup, a coat stand, spiced rum

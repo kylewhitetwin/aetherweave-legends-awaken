@@ -50,7 +50,8 @@ namespace Aetherweave
                 new[] { new Vector2(LTz0, LTz1), new Vector2(LSz0 + 6.8f, LSz0 + 8.4f) });   // Lucien's moon terrace and its stair
             WallSide(st, s, true, WallX, WallX + WallThick, WallZS - WallThick, WallZN + WallThick, 1, EastGates, wg, new Vector2(3.8f, 5.4f));
             WallSide(st, s, false, WallZN, WallZN + WallThick, -WallX, WallX, 1, NorthGates, wg, new Vector2(11.8f, 13.4f));
-            WallSide(st, s, false, WallZS - WallThick, WallZS, -WallX, WallX, -1, SouthGates, wg, new Vector2(11.8f, 13.4f));
+            WallSide(st, s, false, WallZS - WallThick, WallZS, -WallX, WallX, -1, SouthGates, wg, new Vector2(11.8f, 13.4f),
+                new[] { new Vector2(NTx0, NTx1), new Vector2(NSx0 + 6.8f, NSx0 + 8.4f) });   // Noct's bell tower and its stair
             // the stairs up, beside each gate, on the inside, each with a little landing joining it to its causeway
             WallStair(st, true, -WallX, -21f, -1);            // west: south of the gate (the canoe to Bram's yard runs north of the causeway)
             // (the west ring's garden strip is the stair's landing now, LodgeCityRing)

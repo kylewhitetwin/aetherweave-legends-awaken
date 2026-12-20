@@ -105,6 +105,20 @@ namespace Aetherweave
             { "kesh", new[] { "I'd call that a bargain.", "Hm. You drive a hard game.", "Won! And for a very fair price.", "You win. But I'll haggle for a rematch." } },
         };
 
+        // Kael and Noct, approved by the owner 20 Dec ("Kael and Noct: personal areas")
+        public static readonly Line[] KaelSalle =
+        {
+            L(Emotion.Neutral, "En garde. ...That was a greeting, not a challenge. Mostly."),
+            L(Emotion.Serious, "Footwork first. The blade only goes where the feet have already been."),
+            L(Emotion.Neutral, "Coffee's on the shelf. Strong. Don't add anything to it."),
+        };
+        public static readonly Line[] NoctTower =
+        {
+            L(Emotion.Neutral, "Ah. Company. Mind the stairs, they're older than they look."),
+            L(Emotion.Neutral, "At home there were a hundred bells. Here there's one. I'm learning to make it enough."),
+            L(Emotion.Neutral, "Listen. The city has a rhythm at dusk. Slower. Kinder. I'm trying to write it down."),
+        };
+
         // Hildergrant and Vesper, approved by the owner 20 Dec ("Hildergrant and Vesper: personal areas")
         public static readonly Line[] HildParlour =
         {

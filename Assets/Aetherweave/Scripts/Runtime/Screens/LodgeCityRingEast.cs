@@ -23,6 +23,8 @@ namespace Aetherweave
         static readonly Vector2[] REGateCanals = { new Vector2(-102.5f, -97.5f), new Vector2(87.5f, 92.5f) };
         static readonly Vector2 REMarket = new Vector2(26f, 42f), REKesh = new Vector2(16f, 24f), REAurelian = new Vector2(59.5f, 70.5f);
         static readonly Vector2 REApron = new Vector2(-6f, 6f);
+        static readonly Vector2 REKael = new Vector2(-72f, -60f);   // Kael's fencing salle, by the bridge into the stonemasons' quarter
+        static bool InKaelSalle(Vector3 p) { return p.x > WallX - 22f && p.x < WallX - 14f && p.z > REKael.x && p.z < REKael.y && p.y < 3f; }
         static readonly Vector2 REHild = new Vector2(-0.75f, 9.25f);   // Hildergrant's card parlour, just off the East Causeway
         static bool InHildParlour(Vector3 p) { return p.x > WallX - 22f && p.x < WallX - 14f && p.z > REHild.x && p.z < REHild.y && p.y < 3f; }   // the East gate's stair runs north along the wall from z -3
         static readonly Vector2[] REQuarterBridges = { new Vector2(-120f, -116f), new Vector2(-60f, -56f), new Vector2(70f, 74f), new Vector2(126f, 130f) };
@@ -178,7 +180,7 @@ namespace Aetherweave
                 float c0 = Mathf.Max(part.x, RECourtS), c1 = Mathf.Min(part.y, RECourtN);
                 var ccuts = new List<Vector2>();
                 foreach (var cl in RECrossLanes) ccuts.Add(new Vector2(cl - 2f, cl + 2f));
-                ccuts.Add(new Vector2(REKesh.x, REMarket.y)); ccuts.Add(new Vector2(-6f, 14.5f));
+                ccuts.Add(new Vector2(REKesh.x, REMarket.y)); ccuts.Add(new Vector2(-6f, 14.5f)); ccuts.Add(new Vector2(REKael.x - 0.5f, REKael.y + 0.5f));
                 foreach (var r in CutRuns(c0, c1, ccuts.ToArray()))
                 {
                     float v = r.x + 0.5f;
@@ -192,6 +194,7 @@ namespace Aetherweave
             }
             // Kesh's home beside the market, facing the lane; Aurelian's garden house by the wall, facing his water steps
             list.Add(MakeSlot(sd.P(22f, (REKesh.x + REKesh.y) * 0.5f), sd.YawFacing(true), REKesh.y - REKesh.x, 7f, 4.2f, 0, "kesh"));
+            list.Add(MakeSlot(sd.P(22f, (REKael.x + REKael.y) * 0.5f), sd.YawFacing(true), REKael.y - REKael.x, 8f, 4.6f, 0, "kael"));
             list.Add(MakeSlot(sd.P(22f, (REHild.x + REHild.y) * 0.5f), sd.YawFacing(true), REHild.y - REHild.x, 8f, 4.4f, 0, "hildergrant"));
             list.Add(MakeSlot(sd.P(5f, (REAurelian.x + REAurelian.y) * 0.5f), sd.YawFacing(true), REAurelian.y - REAurelian.x - 0.8f, 4.6f, 4.6f, 0, "aurelian"));
             return list;
@@ -211,7 +214,7 @@ namespace Aetherweave
             {
                 if ((h.front.z > -20f) != north) continue;
                 var wm = mats[n++ % mats.Length];
-                if (h.special == "kesh" || h.special == "aurelian" || h.special == "hildergrant") { HeroHome(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.special); continue; }
+                if (h.special == "kesh" || h.special == "aurelian" || h.special == "hildergrant" || h.special == "kael") { HeroHome(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.special); continue; }
                 House(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.seed, detail, true);
                 if (h.special == "court") Courtyard(st, sd, h.front.z - 3f, h.seed);
                 if (Quality >= 1 && h.special == "garden") RoofGarden(st, h);

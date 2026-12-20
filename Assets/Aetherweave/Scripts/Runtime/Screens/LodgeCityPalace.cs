@@ -1226,6 +1226,7 @@ namespace Aetherweave
             UpdateWaterGates(dt);
             UpdateBathSteam(dt);
             UpdateStageMusic(dt);
+            UpdateNoctBell();
             if (huitzi != null && huitzi.gameObject.activeInHierarchy)
             {
                 float t = Time.time;

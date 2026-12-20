@@ -43,6 +43,8 @@ namespace Aetherweave
             new Entry("caelum", 17, 19, "Caelum's Pavilion", "caelum_pavilion"),
             new Entry("hildergrant", 17, 20, "Hildergrant's Parlour", "hild_cards"),
             new Entry("vesper", 13, 15, "Vesper's Nook", "vesper_nook"),
+            new Entry("kael", 7, 9, "Kael's Salle", "kael_drills"),
+            new Entry("noct", 18, 20, "Noct's Bell Tower", "noct_bells"),
             new Entry("corin", 7, 10, "Corin's Clinic", "corin_bath"),
             new Entry("kesh", 18, 20, "The East Ring Market", "kesh_market"),
             new Entry("aurelian", 14, 16, "Aurelian's Water Steps", "aurelian_steps"),

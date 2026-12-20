@@ -299,6 +299,19 @@ namespace Aetherweave
 
             d["kael"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Kael and Noct: personal areas")
+                { "kael_drills", Sc("kael",
+                    "~Morning light falls across the floor. Kael moves through his drills in silence, each step exactly where the last one was.",
+                    "N:Weaver. You're early. Good. Take a practice blade. The light one.",
+                    "~He shows you a stance, then adjusts your elbow by an inch, without a word.",
+                    "N:In Seville, my maestro said: a duel is a conversation. Most people talk too much.",
+                    "N:I liked that. I've never been good at the other kind of conversation.",
+                    "?He lowers his blade and waits.|Again.|You're doing fine at this one.",
+                    "1>N:Good. Feet first. Then the blade. Then, eventually, the talking.",
+                    "2>~He looks at you for a long moment.",
+                    "2>H:...Thank you. That's kind. I'll try to deserve it.",
+                    "~He hangs the blades back on the rack, in order, and pours two cups of very strong coffee.",
+                    "N:Here. It's terrible. Drink it anyway. Same time tomorrow.") },
                 { "tavern", Sc("kael",
                     "~Kael takes the seat with his back to the wall and a clear view of the door. Habit.",
                     "N:Here.",
@@ -1435,6 +1448,20 @@ namespace Aetherweave
 
             d["noct"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Kael and Noct: personal areas")
+                { "noct_bells", Sc("noct",
+                    "~The last of the sun is leaving the window. Noct sits at his desk with a pen, not writing.",
+                    "N:Weaver. You came up all those stairs. Either you're kind or you're lost.",
+                    "S:In my city, the bells rang for the dead. Every hour, someone. I wrote their music.",
+                    "N:Here, I ring the bell for the evening. Just the evening. Nobody has to die for it.",
+                    "?He stands and puts the rope in your hands.|Ring it gently.|Ring it as loud as you can.",
+                    "1>~A soft, low note rolls out over the canals. He closes his eyes.",
+                    "1>N:...Yes. Like that.",
+                    "2>~The note crashes over the whole south ring. Birds explode off the roofs. He laughs, very quietly.",
+                    "2>H:Well. They'll know it's evening.",
+                    "~Down below, lamps start to come on, one by one, as if they'd been waiting for it.",
+                    "N:Sometimes I think the city needed a bell. Sometimes I think I needed a city.",
+                    "N:Go on down. Lumen will be tuning up soon, and he plays worse without an audience.") },
                 { "tavern", Sc("noct",
                     "~Noct drifts into the tavern with his bone lute slung across his back, and the room goes a little quieter.",
                     "N:Listen. Even a tavern has a melody. Cups, chairs, laughter. Mostly in the wrong key.",
