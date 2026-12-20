@@ -24,6 +24,19 @@ namespace Aetherweave
             public Vector3 you, him; public float youFace, hisFace;
         }
 
+        /// <summary>An outing's name, place and when it can happen, for the Profile tab.</summary>
+        public static bool OutingInfo(string id, out string name, out string place, out string when)
+        {
+            foreach (var o in Outings)
+                if (o.id == id)
+                {
+                    name = o.name; place = o.place;
+                    when = o.dawnOnly ? "At dawn (05:00 to 08:00)" : o.nightOnly ? "After dark (from 20:00)" : o.dayOnly ? "In daylight (05:00 to 20:00)" : "Any time";
+                    return true;
+                }
+            name = place = when = null; return false;
+        }
+
         static readonly Outing[] Outings =
         {
             new Outing { id = "tavern", name = "Share a meal at the tavern", place = "The Tavern", you = new Vector3(37f, 0f, 15.0f), youFace = 0f, him = new Vector3(37f, 0f, 17.6f), hisFace = 180f },

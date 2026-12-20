@@ -734,6 +734,29 @@ namespace Aetherweave
             if (bond >= 3) { ProfileText(likes, pr.likes, false); ProfileText(dislikes, pr.dislikes, false); }
             else { ProfileLock(likes, "Bond 3"); ProfileLock(dislikes, "Bond 3"); }
 
+            // where he goes in the city, and his invitation (owner's request, 20 Dec): from Bond 3
+            var city = ProfileCard(p, "In the city");
+            HeroCityHours.Entry ce;
+            if (bond < 3) ProfileLock(city, "Bond 3");
+            else if (!HeroCityHours.Get(c.id, out ce)) ProfileLock(city, "Coming soon");
+            else
+            {
+                if (HeroCityHours.IsOut(c.id))
+                {
+                    var now = UI.Text(city, "Out now at " + ce.place, 24, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+                    UI.Size(now, -1, 34);
+                }
+                ProfileLine(city, "Hours", HeroCityHours.Hours(ce));
+                ProfileLine(city, "Place", ce.place);
+                string oName, oPlace, oWhen;
+                if (LodgeCityScreen.OutingInfo(ce.outing, out oName, out oPlace, out oWhen))
+                {
+                    ProfileLine(city, "Invitation", oName);
+                    ProfileLine(city, "When", oWhen);
+                    ProfileLine(city, "Where", oPlace);
+                }
+            }
+
             row = ProfilePair(p);
             var pers = ProfileCard(row, "Personality");
             if (bond >= 4)
