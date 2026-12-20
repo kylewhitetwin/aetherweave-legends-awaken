@@ -17,6 +17,8 @@ namespace Aetherweave
         {
             var rooms = Holder(root, "Rooms");
             TavernRoom(rooms);
+            NameRoom("The Tavern", 34.3f, 43.3f, 14.3f, 23.3f);
+            NameRoom("Scroll Archive", -35.3f, -29.9f, -69.7f, -58.3f);
             ArchiveRoom(rooms);
             SunwheelExtras(rooms);
         }

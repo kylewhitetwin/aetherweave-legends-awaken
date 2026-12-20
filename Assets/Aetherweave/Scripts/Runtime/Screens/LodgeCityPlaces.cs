@@ -15,6 +15,11 @@ namespace Aetherweave
             ThroneHall(p);
             Gatehouse(p);
             BallCourt(p);
+            Bathhouse(p);
+            ChinampaTrip(p);
+            NameRoom("Throne Hall", -8.6f, 8.6f, 22.4f, 35.6f);
+            NameRoom("Ballgame Court", 31f, 34f, CourtZ0, CourtZ1);
+            NameRoom("Gatehouse Lookout", -11f, -5.4f, -51.2f, -46.8f, 5f, 10f);
         }
 
         // ---------- the throne hall: x -9..9, z 22..36 under your room ----------

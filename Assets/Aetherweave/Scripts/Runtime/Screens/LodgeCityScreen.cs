@@ -842,6 +842,7 @@ namespace Aetherweave
             if (Mathf.Abs(p.x) < 42f + pad && p.z < -30f + pad && p.z > -125f - pad) return true;
             if (Mathf.Abs(p.x) < 52f + pad && p.z > -36f - pad && p.z < 62f + pad) return true;
             if (Mathf.Abs(p.x) > 105f - pad) return true;   // the chinampas start at 105
+            if (p.x > 40f && p.z > -32f - pad && p.z < 8f + pad) return true;   // the canoe lane out to the fields
             float r = new Vector2(p.x, p.z).magnitude;
             return r < 46f || r > 100f;
         }
@@ -1407,7 +1408,8 @@ namespace Aetherweave
             // low walls round the water's edge, open at the canoe pier
             Block("EdgeS", mStoneDark, mk, MX0, MX1, 0f, 0.9f, MZ0, MZ0 + 0.4f, 1f);
             Block("EdgeN", mStoneDark, mk, MX0, MX1, 0f, 0.9f, MZ1 - 0.4f, MZ1, 1f);
-            Block("EdgeE1", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, MZ0, -1.6f, 1f);
+            Block("EdgeE1", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, MZ0, -21.6f, 1f);
+            Block("EdgeE1b", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, -18.4f, -1.6f, 1f);   // the gap is the chinampa pier
             Block("EdgeE2", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, 1.6f, MZ1, 1f);
             Block("Pier", mWood, mk, MX1 - 0.4f, 47.6f, -1.2f, 0f, -1.5f, 1.5f, 1f);
             for (int k = 0; k < 2; k++) Round("PierPost", mWood, mk, new Vector3(47.3f, -1.8f, k == 0 ? -1.3f : 1.3f), 0.15f, 2.6f, 8, 1f, false);
@@ -1511,7 +1513,10 @@ namespace Aetherweave
                 float len = 5f + (float)rng.NextDouble() * 3f, h = 4.5f + (float)rng.NextDouble() * 3f;
                 float z1 = Mathf.Min(z + len, SZ1 - 0.6f);
                 var wm = CityTex.Load("plaster_wall") != null ? Surface("plaster_wall", null, Color.white, 4f, Color.Lerp(walls[idx % walls.Length], Color.white, 0.6f)) : Lit(CityTex.Plaster(), walls[idx % walls.Length]);
-                House(houses, st, new Vector3(HouseFront, 0f, (z + z1) * 0.5f), -90f, z1 - z, HouseFront - (SX0 + 0.4f), h, wm, 500 + idx, Quality >= 1 ? 2 : 1, true, false);
+                // three of them are heroes' homes you can walk into: Toma's (first), Vesper's (by the alley), Kael's (facing his bridge)
+                string owner = idx == 0 ? "toma" : idx == 2 ? "vesper" : (z <= 14f && z1 >= 14f ? "kael" : null);
+                if (owner != null && Game.DB.Character(owner) != null) HeroHome(houses, st, new Vector3(HouseFront, 0f, (z + z1) * 0.5f), -90f, z1 - z, HouseFront - (SX0 + 0.4f), h, wm, owner);
+                else House(houses, st, new Vector3(HouseFront, 0f, (z + z1) * 0.5f), -90f, z1 - z, HouseFront - (SX0 + 0.4f), h, wm, 500 + idx, Quality >= 1 ? 2 : 1, true, false);
                 z = z1 + (idx == 1 ? 2.2f : 0.25f);   // the second gap is the alley
                 idx++;
             }
@@ -1611,7 +1616,12 @@ namespace Aetherweave
 
         // ---------- canoes ----------
 
-        class CanoeBoat { public Transform t; public bool atMarket; }
+        class CanoeBoat
+        {
+            public Transform t; public bool atMarket;   // atMarket: at the route's far end (dockB)
+            public Vector3[] route = Route; public Vector3 dockA = StreetsDock, dockB = MarketDock; public float yawA = 90f, yawB = 270f;
+            public string trip = "On the canals";
+        }
         readonly List<CanoeBoat> canoes = new List<CanoeBoat>();
 
         void Canoe(Transform root, Vector3 at, float yawDeg, bool atMarket)
@@ -1653,16 +1663,17 @@ namespace Aetherweave
             rideLeg = 0;
             body.enabled = false;
             moveFinger = -1; lookFinger = -1; HideStick();
-            ShowPlace("On the canals", "Tonatitlan");
+            ShowPlace(c.trip, "Tonatitlan");
         }
 
         void UpdateRide(float dt)
         {
             if (riding == null) return;
-            int n = Route.Length;
+            var route = riding.route;
+            int n = route.Length;
             int nextIdx = rideForward ? rideLeg + 1 : n - 2 - rideLeg;
             if (nextIdx < 0 || nextIdx >= n) { EndRide(); return; }
-            var target = Route[nextIdx];
+            var target = route[nextIdx];
             var pos = riding.t.position; pos.y = target.y;
             var to = target - pos;
             float step = 4.6f * dt;
@@ -1679,11 +1690,11 @@ namespace Aetherweave
             riding = null;
             if (c == null) return;
             c.atMarket = rideForward;
-            var end = rideForward ? Route[Route.Length - 1] : Route[0];
+            var end = rideForward ? c.route[c.route.Length - 1] : c.route[0];
             c.t.position = end;
             c.t.rotation = Quaternion.Euler(0, 0, 0);
-            if (rideForward) PlacePlayer(MarketDock + new Vector3(0, 0.05f, 0), 270f);
-            else PlacePlayer(StreetsDock + new Vector3(0, 0.05f, 0), 90f);
+            if (rideForward) PlacePlayer(c.dockB + new Vector3(0, 0.05f, 0), c.yawB);
+            else PlacePlayer(c.dockA + new Vector3(0, 0.05f, 0), c.yawA);
         }
 
 
@@ -2320,9 +2331,9 @@ namespace Aetherweave
             if (talkingTo != null || riding != null || scene != null) return;
             foreach (var cn in canoes)
             {
-                var dock = cn.atMarket ? MarketDock : StreetsDock;
+                var dock = cn.atMarket ? cn.dockB : cn.dockA;
                 var d = dock - player.position; d.y = 0;
-                if (Mathf.Abs(player.position.y) < 1f && d.magnitude < 2.6f) { dockCanoe = cn; return; }
+                if (Mathf.Abs(player.position.y - dock.y) < 1f && d.magnitude < 2.6f) { dockCanoe = cn; return; }
             }
             foreach (var b in boards)
             {
@@ -2768,6 +2779,8 @@ namespace Aetherweave
 
         string PlaceName(Vector3 p)
         {
+            var room = RoomName(p);
+            if (room != null) return room;
             if (p.z < -46f)
             {
                 if (p.y > TempleTop - 0.5f) return new Vector2(p.x, p.z - TZ).magnitude < 7.3f ? "Sunwheel Room" : "Temple Summit";
@@ -2796,7 +2809,7 @@ namespace Aetherweave
             if (talkText != null)
             {
                 string key = Application.isMobilePlatform ? "" : "  (E)";
-                if (dockCanoe != null) talkText.text = "Ride a canoe" + key;
+                if (dockCanoe != null) talkText.text = (dockCanoe.route == FarmRoute ? (dockCanoe.atMarket ? "Canoe back to the market" : "Canoe to the chinampa fields") : "Ride a canoe") + key;
                 else if (nearBoard != null) talkText.text = "Use the map board" + key;
                 else if (near != null) talkText.text = "Talk to " + near.c.ShortName + key;
                 else if (sitting != null) talkText.text = "Stand up" + key;
