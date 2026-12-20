@@ -234,6 +234,8 @@ namespace Aetherweave
             BuildRoom(root);
             BuildBeyond(root);
             BuildDecor(root);
+            BuildBoards(root);
+            BuildEventDressing(root);
             BuildPlayer(root);
             BuildStandees(root);
             BuildLifeAmbient(root);
@@ -327,8 +329,8 @@ namespace Aetherweave
             Wall(yard, -21.2f, -20f, -19.2f, 22f, true);
             Wall(yard, -21.2f, -5f, -19.2f, -18f, false);
             Wall(yard, 5f, 21.2f, -19.2f, -18f, false);
-            Block("Parapet", mStone, yard, -5f, 5f, 0f, 1.1f, -19.2f, -18.4f, 2f);
-            Block("ParapetCap", mFrieze, yard, -5.2f, 5.2f, 1.1f, 1.3f, -19.35f, -18.25f, 1f);
+            // the south gate stands open onto the causeway to the temple; a carved lintel spans it
+            Block("GateLintel", mFrieze, yard, -6.2f, 6.2f, 6.2f, 7.2f, -19.6f, -17.8f, 1f, false);
             // the gateposts either side, with braziers
             Block("GateL", mStone, yard, -6.2f, -5f, 0f, 7f, -19.6f, -17.8f, 2f);
             Block("GateR", mStone, yard, 5f, 6.2f, 0f, 7f, -19.6f, -17.8f, 2f);
@@ -626,43 +628,13 @@ namespace Aetherweave
             // water all around (the courtyard and the city stand on islands)
             var lake = Piece("Lake", Meshes.Disc(300f, 64, 6f, 4), mWater, far);
             lake.transform.position = new Vector3(0, -1.6f, 0);
-            // the island under the palace, and the causeway south to the temple
+            // the island under the palace (the courtyard floor sits on it)
             Block("Island", mStoneDark, far, -40f, 40f, -6f, -0.4f, -40f, 60f, 4f, false);
-            Block("Causeway", mStone, far, -6f, 6f, -6f, -0.6f, -110f, -40f, 3f, false);
-
-            // the great temple: five stepped tiers, a stair up the front and the golden Sunwheel room on top
-            var tz = -140f;
-            float tierH = 6f, baseW = 56f;
-            for (int i = 0; i < 5; i++)
-            {
-                float w = baseW - i * 9f;
-                Block("Tier", i % 2 == 0 ? mStone : mPlaster, far, -w / 2, w / 2, -1f + i * tierH, -1f + (i + 1) * tierH, tz - w / 2, tz + w / 2, 4f, false);
-                Block("TierBand", mRed, far, -w / 2 - 0.2f, w / 2 + 0.2f, -1f + (i + 1) * tierH - 0.8f, -1f + (i + 1) * tierH, tz - w / 2 - 0.2f, tz + w / 2 + 0.2f, 3f, false);
-            }
-            float topY = -1f + 5 * tierH;
-            // the stair on the north face, a long ramp of steps
-            for (int i = 0; i < 30; i++)
-            {
-                float y0 = -1f + i;
-                float z1 = tz + baseW / 2 + 2f - i * 0.66f;   // from the foot of the first tier up to the top platform
-                Block("TempleStep", mStoneDark, far, -4f, 4f, y0, y0 + 1f, z1 - 0.66f, z1, 1f, false);
-            }
-            // the Sunwheel room: a round drum of gold with the wheel's face turned toward the palace
-            var drum = Piece("SunwheelRoom", Meshes.Cylinder(8f, 7f, 40, 3f), mGold, far);
-            drum.transform.position = new Vector3(0, topY, tz);
-            var wheelMat = Lit(CityTex.Sunwheel(), Color.white);
-            wheelMat.mainTextureOffset = new Vector2(0.5f, 0.5f);   // the disc's UVs are centred on 0
-            var face = Piece("SunwheelFace", Meshes.Disc(7.4f, 48, 14.8f), wheelMat, far);
-            face.transform.position = new Vector3(0, topY + 3.6f, tz + 8.2f);
-            face.transform.rotation = Quaternion.Euler(90f, 0, 0);   // turned to face the palace (north)
-            var shine = Piece("SunwheelShine", Meshes.Quad(26f, 26f, 0.5f), Unlit(Soft, new Color(1f, 0.82f, 0.4f, tod == Tod.Night ? 0.45f : 0.3f), 2900), far);
-            shine.transform.position = new Vector3(0, topY + 3.6f, tz + 9f);
-            Torch(far, new Vector3(-9f, topY + 0.5f, tz + 9f), 30f, 2.5f);
-            Torch(far, new Vector3(9f, topY + 0.5f, tz + 9f), 30f, 2.5f);
+            BuildTemple(root);
 
             // smaller pyramids and a ring of houses on islands around the palace
-            Pyramid(far, new Vector3(-95f, -1f, -60f), 30f, 4);
-            Pyramid(far, new Vector3(100f, -1f, -75f), 34f, 4);
+            Pyramid(far, new Vector3(-105f, -1f, -70f), 30f, 4);
+            Pyramid(far, new Vector3(110f, -1f, -85f), 34f, 4);
             Pyramid(far, new Vector3(70f, -1f, 95f), 24f, 3);
             Pyramid(far, new Vector3(-80f, -1f, 105f), 22f, 3);
             var rng = new System.Random(11);
@@ -674,7 +646,7 @@ namespace Aetherweave
                 float a = (float)rng.NextDouble() * Mathf.PI * 2f;
                 float r = 46f + (float)rng.NextDouble() * 50f;
                 var p = new Vector3(Mathf.Cos(a) * r, 0, Mathf.Sin(a) * r);
-                if (Mathf.Abs(p.x) < 14f && p.z < -30f) continue;   // keep the view down the causeway to the temple clear
+                if (Mathf.Abs(p.x) < 42f && p.z < -30f && p.z > -125f) continue;   // keep the temple island and the causeway clear
                 float w = 4f + (float)rng.NextDouble() * 6f, d = 4f + (float)rng.NextDouble() * 6f, h = 3f + (float)rng.NextDouble() * 6f;
                 var mat = wallMats[rng.Next(walls.Length)];
                 Block("House", mat, far, p.x - w / 2, p.x + w / 2, -1.2f, h, p.z - d / 2, p.z + d / 2, 3f, false);
@@ -698,6 +670,143 @@ namespace Aetherweave
                                 tree.transform.position = new Vector3(x - 9f, 1.2f, z - 9f + t * 6f);
                             }
                     }
+        }
+
+
+        // ---------- the temple: south across the causeway; four tiers, a stair you can climb, the Sunwheel room on top ----------
+
+        const float TZ = -80f;           // the temple's centre
+        const float TempleTop = 16f;     // the top platform's height
+        readonly List<Renderer> shardLights = new List<Renderer>();
+
+        void BuildTemple(Transform root)
+        {
+            var tem = new GameObject("Temple").transform;
+            tem.SetParent(root, false);
+            // the causeway from the courtyard gate, with low walls either side, and the temple plaza
+            Block("Causeway", mStone, tem, -4.6f, 4.6f, -6f, 0f, -46f, -19f, 3f);
+            Block("CausewayWallW", mStoneDark, tem, -4.6f, -4.1f, 0f, 0.9f, -46f, -19.2f, 1f);
+            Block("CausewayWallE", mStoneDark, tem, 4.1f, 4.6f, 0f, 0.9f, -46f, -19.2f, 1f);
+            for (int i = 0; i < 4; i++) { float z = -24f - i * 6.5f; Torch(tem, new Vector3(-4.35f, 1.4f, z), 7f, 0.5f, 0f); Torch(tem, new Vector3(4.35f, 1.4f, z), 7f, 0.5f, 0f); }
+            Block("Plaza", mFloor, tem, -36f, 36f, -6f, 0f, -114f, -46f, 3f);
+            Block("PlazaEdge", mFrieze, tem, -36.2f, 36.2f, -0.3f, 0.05f, -46.3f, -46f, 1f, false);
+
+            // four stepped tiers, each 4 m high, with a red band; their ledges can be walked from the stair
+            float[] half = { 28f, 23f, 18f, 13f };
+            for (int i = 0; i < 4; i++)
+            {
+                float h = half[i];
+                Block("Tier", i % 2 == 0 ? mStone : mPlaster, tem, -h, h, i * 4f, (i + 1) * 4f, TZ - h, TZ + h, 3f);
+                Block("TierBand", mRed, tem, -h - 0.1f, h + 0.1f, (i + 1) * 4f - 0.7f, (i + 1) * 4f, TZ - h - 0.1f, TZ + h + 0.1f, 2f, false);
+                Block("TierFret", mFrieze, tem, -h - 0.12f, h + 0.12f, i * 4f + 0.4f, i * 4f + 1.4f, TZ + h, TZ + h + 0.12f, 1f, false);
+            }
+            // the grand stair up the north face: 64 steps of 0.25 m, 8 m wide, with carved serpent balustrades
+            const int steps = 64;
+            float z0 = TZ + 13f + steps * 0.3f;
+            for (int i = 0; i < steps; i++)
+            {
+                float za = z0 - i * 0.3f;
+                Block("TempleStep", mStoneDark, tem, -4f, 4f, 0f, (i + 1) * 0.25f, za - 0.3f, za, 1f);
+            }
+            for (int side = -1; side <= 1; side += 2)
+                for (int i = 0; i < steps; i += 4)
+                {
+                    if (i == 12 || i == 28 || i == 44) continue;   // gaps where the stair meets a ledge (4, 8 and 12 m), so you can step off onto it
+                    float za = z0 - i * 0.3f;
+                    Block("Balustrade", mStone, tem, side * 4f - 0.35f, side * 4f + 0.35f, 0f, (i + 4) * 0.25f + 0.8f, za - 1.2f, za, 1f);
+                }
+            // serpent heads at the foot of the stair (stylised: a carved block with a red tongue)
+            for (int side = -1; side <= 1; side += 2)
+            {
+                Block("SerpentHead", mStone, tem, side * 4f - 0.6f, side * 4f + 0.6f, 0f, 1.4f, z0, z0 + 1.6f, 1f);
+                Block("SerpentJaw", mFrieze, tem, side * 4f - 0.62f, side * 4f + 0.62f, 0.3f, 0.7f, z0 + 1.6f, z0 + 1.65f, 1f, false);
+                Block("SerpentTongue", mRed, tem, side * 4f - 0.15f, side * 4f + 0.15f, 0.05f, 0.15f, z0 + 1.6f, z0 + 2.1f, 1f, false);
+            }
+            Brazier(tem, new Vector3(-6.5f, 0f, z0 - 1f), 1.2f);
+            Brazier(tem, new Vector3(6.5f, 0f, z0 - 1f), 1.2f);
+
+            // a temple door at the foot (beside the stair), a small chapel on the first ledge, an archive niche on the second
+            Block("TempleDoor", mWood, tem, 7f, 10f, 0f, 3.2f, TZ + 27.95f, TZ + 28.05f, 1f, false);
+            Block("DoorLintel", mGold, tem, 6.8f, 10.2f, 3.2f, 3.5f, TZ + 27.9f, TZ + 28.1f, 1f, false);
+            Block("ChapelAltar", mStone, tem, 13f, 15f, 4f, 5f, TZ + 23.4f, TZ + 24.2f, 1f);
+            Torch(tem, new Vector3(13.4f, 5.2f, TZ + 23.8f), 6f, 0.4f, 4f);
+            Torch(tem, new Vector3(14.6f, 5.2f, TZ + 23.8f), 6f, 0.4f, 4f);
+            Block("ScrollTable", mWood, tem, -12f, -10.4f, 8f, 8.85f, TZ + 18.6f, TZ + 19.6f, 1f);
+            Block("ScrollRack", mWood, tem, -13.6f, -12.4f, 8f, 10.2f, TZ + 18.2f, TZ + 19.2f, 1f);
+            for (int k = 0; k < 6; k++) Block("Scroll", Lit(CityTex.Plaster(), C(236, 220, 180)), tem, -13.5f, -12.5f, 8.3f + k * 0.32f, 8.5f + k * 0.32f, TZ + 18.1f, TZ + 18.3f, 1f, false);
+
+            // the Sunwheel room: a round gold-walled room on the top platform, open to the north
+            float y = TempleTop;
+            Block("TopTiles", mTile, tem, -13f, 13f, y, y + 0.02f, TZ - 13f, TZ + 13f, 2f, false);
+            const int segs = 22;
+            for (int i = 0; i < segs; i++)
+            {
+                float a = i * Mathf.PI * 2f / segs;
+                float deg = a * Mathf.Rad2Deg;
+                if (Mathf.Abs(Mathf.DeltaAngle(deg, 90f)) < 22f) continue;   // the doorway faces north (toward the palace)
+                var at = new Vector3(Mathf.Cos(a) * 7.3f, y, TZ + Mathf.Sin(a) * 7.3f);
+                var seg = Piece("SunwheelWall", Meshes.Box(2.2f, 5.2f, 0.6f, 1f), mGold, tem);
+                seg.transform.position = at;
+                seg.transform.rotation = Quaternion.Euler(0, 90f - deg, 0);
+                var bc = seg.AddComponent<BoxCollider>(); bc.center = new Vector3(0, 2.6f, 0); bc.size = new Vector3(2.2f, 5.2f, 0.6f);
+                var band = Piece("WallFret", Meshes.Box(2.25f, 0.7f, 0.66f, 0.7f), mFrieze, tem);
+                band.transform.position = at + new Vector3(0, 4.2f, 0); band.transform.rotation = seg.transform.rotation;
+            }
+            // the wheel itself, standing at the back of the room, facing the door
+            var wheelMat = Lit(CityTex.Sunwheel(), Color.white);
+            wheelMat.mainTextureOffset = new Vector2(0.5f, 0.5f);
+            var wheelC = new Vector3(0, y + 3.4f, TZ - 5.6f);
+            var face = Piece("Sunwheel", Meshes.Disc(2.9f, 48, 5.8f), wheelMat, tem);
+            face.transform.position = wheelC;
+            face.transform.rotation = Quaternion.Euler(90f, 0, 0);
+            var rim = Piece("SunwheelRim", Meshes.Annulus(2.85f, 3.2f, 48, 1f), mGold, tem);
+            rim.transform.position = wheelC + new Vector3(0, 0, 0.02f); rim.transform.rotation = Quaternion.Euler(90f, 0, 0);
+            Block("WheelPlinth", mStone, tem, -1.6f, 1.6f, y, y + 0.6f, TZ - 6.4f, TZ - 4.8f, 1f);
+            var glow = Piece("SunwheelGlow", Meshes.Quad(11f, 11f, 0.5f), Unlit(Soft, new Color(1f, 0.82f, 0.4f, 0.3f), 2900), tem);
+            glow.transform.position = wheelC + new Vector3(0, 0, -0.2f);
+            // eight shard sockets round the wheel: lit for each chapter whose story you've finished
+            int lit = ShardsRestored();
+            for (int i = 0; i < 8; i++)
+            {
+                float a = Mathf.PI * 0.5f - i * Mathf.PI * 2f / 8f;
+                var at = wheelC + new Vector3(Mathf.Cos(a) * 3.9f, Mathf.Sin(a) * 3.9f, 0.1f);
+                var sock = Piece("ShardSocket", Meshes.Disc(0.42f, 16, 1f), Lit(null, C(60, 50, 44)), tem);
+                sock.transform.position = at; sock.transform.rotation = Quaternion.Euler(90f, 0, 0);
+                if (i < lit)
+                {
+                    var shard = Piece("Shard", Meshes.Quad(0.9f, 0.9f, 0.5f), Unlit(CityTex.Glint(), new Color(1f, 0.92f, 0.6f, 1f), 2994), tem);
+                    shard.transform.position = at + new Vector3(0, 0, 0.12f);
+                    var halo = Piece("ShardGlow", Meshes.Quad(1.8f, 1.8f, 0.5f), Unlit(Soft, new Color(1f, 0.8f, 0.4f, 0.6f), 2993), tem);
+                    halo.transform.position = at + new Vector3(0, 0, 0.1f);
+                    shardLights.Add(shard.GetComponent<MeshRenderer>());
+                }
+            }
+            Torch(tem, new Vector3(-5.2f, y + 1.4f, TZ - 2f), 9f, 0.5f, y);
+            Torch(tem, new Vector3(5.2f, y + 1.4f, TZ - 2f), 9f, 0.5f, y);
+            // Bartholomew's shrine on the platform, east of the room
+            Block("Shrine", mStone, tem, 10.2f, 11.8f, y, y + 1.1f, TZ + 3f, TZ + 5f, 1f);
+            Block("ShrineCloth", mRed, tem, 10.15f, 11.85f, y + 0.8f, y + 1.12f, TZ + 2.95f, TZ + 5.05f, 1f, false);
+            Torch(tem, new Vector3(11f, y + 1.4f, TZ + 4f), 6f, 0.4f, y);
+            // the far face of the big wheel, seen from the palace: a gold disc above the doorway
+            var outer = Piece("SunwheelOuter", Meshes.Disc(2.4f, 40, 4.8f), wheelMat, tem);
+            outer.transform.position = new Vector3(0, y + 6.6f, TZ + 7.4f); outer.transform.rotation = Quaternion.Euler(90f, 0, 0);
+            Block("CrownBand", mGold, tem, -3.2f, 3.2f, y + 5.2f, y + 9.2f, TZ + 6.9f, TZ + 7.3f, 1f, false);
+        }
+
+        /// <summary>Shards restored: one for each campaign chapter you've finished (all its stages cleared), at most eight.</summary>
+        static int ShardsRestored()
+        {
+            var byChapter = new Dictionary<int, bool>();
+            foreach (var st in Game.DB.stages)
+            {
+                if (st == null) continue;
+                bool done = Game.Save.cleared.Contains(st.id);
+                bool all;
+                byChapter[st.chapter] = byChapter.TryGetValue(st.chapter, out all) ? all && done : done;
+            }
+            int n = 0;
+            foreach (var kv in byChapter) if (kv.Value) n++;
+            return Mathf.Min(8, n);
         }
 
         void Pyramid(Transform root, Vector3 at, float baseW, int tiers)
@@ -823,6 +932,148 @@ namespace Aetherweave
             }
         }
         readonly List<Transform> swayFlags = new List<Transform>();
+
+
+        // ---------- map boards (fast travel) ----------
+
+        class Board { public Vector3 at; }
+        readonly List<Board> boards = new List<Board>();
+        Board nearBoard;
+
+        void BuildBoards(Transform root)
+        {
+            var bt = new GameObject("MapBoards").transform;
+            bt.SetParent(root, false);
+            MapBoard(bt, new Vector3(0f, 0f, 11.5f), 180f);     // in the courtyard, north of the fountain, facing the gate
+            MapBoard(bt, new Vector3(-13f, 0f, -48.5f), 0f);    // on the temple plaza, facing the causeway
+        }
+
+        void MapBoard(Transform root, Vector3 at, float yawDeg)
+        {
+            var rot = Quaternion.Euler(0, yawDeg, 0);
+            var holder = new GameObject("MapBoard").transform;
+            holder.SetParent(root, false);
+            holder.position = at; holder.rotation = rot;
+            for (int side = -1; side <= 1; side += 2)
+            {
+                var post = Piece("Post", Meshes.Box(0.18f, 2.3f, 0.18f, 1f), mWood, holder);
+                post.transform.localPosition = new Vector3(side * 1.3f, 0, 0);
+            }
+            var face = Piece("Board", Meshes.Box(2.6f, 1.6f, 0.12f, 1f), mWood, holder);
+            face.transform.localPosition = new Vector3(0, 0.6f, 0);
+            var paint = Lit(CityTex.MapBoard(), Color.white);
+            for (int k = 0; k < 2; k++)
+            {
+                var pic = Piece("Painting", Meshes.Quad(2.36f, 1.4f, 0.5f), paint, holder);
+                pic.transform.localPosition = new Vector3(0, 1.4f, k == 0 ? -0.07f : 0.07f);
+                pic.transform.localRotation = Quaternion.Euler(0, k == 0 ? 0f : 180f, 0);   // the same map on both sides, never mirrored
+            }
+            var roof = Piece("BoardRoof", Meshes.Box(3f, 0.12f, 0.6f, 1f), mRed, holder);
+            roof.transform.localPosition = new Vector3(0, 2.3f, 0);
+            var bc = holder.gameObject.AddComponent<BoxCollider>(); bc.center = new Vector3(0, 1.15f, 0); bc.size = new Vector3(2.9f, 2.3f, 0.4f);
+            boards.Add(new Board { at = at });
+        }
+
+        struct Dest { public string name; public Vector3 at; public float yaw; public bool open; }
+
+        void ShowTravel()
+        {
+            var dests = new List<Dest>
+            {
+                new Dest { name = "Your Room", at = new Vector3(0, Upper + 0.05f, 25.5f), yaw = 180f, open = true },
+                new Dest { name = "Palace Terrace", at = new Vector3(0, Upper + 0.05f, 19f), yaw = 180f, open = true },
+                new Dest { name = "Palace Courtyard", at = new Vector3(0, 0.05f, -8f), yaw = 0f, open = true },
+                new Dest { name = "Temple Plaza", at = new Vector3(0, 0.05f, -44f), yaw = 180f, open = true },
+                new Dest { name = "Sunwheel Room", at = new Vector3(0, TempleTop + 0.05f, TZ + 5f), yaw = 180f, open = true },
+                new Dest { name = "The Market (coming soon)", open = false },
+                new Dest { name = "Streets and Canals (coming soon)", open = false },
+            };
+            var m = GameRoot.I.Modal(760);
+            GameRoot.ModalTitle(m, "Map board");
+            GameRoot.ModalText(m, "Where to? You'll be there in a moment.", 22, UI.Mute);
+            foreach (var d in dests)
+            {
+                var dd = d;
+                var b = UI.Button(m, d.name, () => { GameRoot.I.CloseModal(); GameRoot.I.StartCoroutine(Travel(dd)); }, d.open ? BtnStyle.Dark : BtnStyle.Dark, 24);
+                UI.Size(b, -1, 62);
+                b.interactable = d.open;
+            }
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
+        }
+
+        Image fader;
+
+        IEnumerator Travel(Dest d)
+        {
+            if (fader == null)
+            {
+                fader = UI.Image(hud, new Color(0, 0, 0, 0), UI.White, "Fade");
+                UI.Fill(fader.rectTransform);
+                fader.raycastTarget = false;
+            }
+            fader.transform.SetAsLastSibling();
+            for (float t = 0; t < 1f; t += Time.unscaledDeltaTime / 0.35f) { if (fader == null) yield break; fader.color = new Color(0, 0, 0, t); yield return null; }
+            if (player == null) yield break;
+            PlacePlayer(d.at, d.yaw);
+            for (float t = 0; t < 1f; t += Time.unscaledDeltaTime / 0.45f) { if (fader == null) yield break; fader.color = new Color(0, 0, 0, 1f - t); yield return null; }
+            if (fader != null) fader.color = new Color(0, 0, 0, 0);
+        }
+
+        // ---------- events on the map: festival dressing, and the current summon on a sign at the temple ----------
+
+        void BuildEventDressing(Transform root)
+        {
+            var ev = new GameObject("EventDressing").transform;
+            ev.SetParent(root, false);
+            // the current summon: the featured banner's art on a framed sign on the temple plaza, facing the causeway
+            BannerData shown = null;
+            foreach (var b in Game.DB.gacha.OpenBanners()) { if (b.image == null) continue; if (shown == null || (b.limited && !shown.limited)) shown = b; }
+            if (shown != null)
+            {
+                var sign = new GameObject("SummonSign").transform;
+                sign.SetParent(ev, false);
+                sign.position = new Vector3(14f, 0, -48.5f);
+                for (int side = -1; side <= 1; side += 2) { var post = Piece("Post", Meshes.Box(0.25f, 5.8f, 0.25f, 1f), mGold, sign); post.transform.localPosition = new Vector3(side * 4.3f, 0, 0); }
+                var frame = Piece("Frame", Meshes.Box(8.8f, 5.1f, 0.15f, 1f), mRed, sign);
+                frame.transform.localPosition = new Vector3(0, 1.2f, -0.05f);
+                var artMat = Unlit(shown.image.texture, Dim(Color.white), 2470);
+                var art = Piece("Art", Meshes.Card(8.4f, 4.72f, shown.image, 0f, 0f), artMat, sign);
+                art.transform.localPosition = new Vector3(0, 1.39f, 0.12f);
+                art.transform.localRotation = Quaternion.Euler(0, 180f, 0);   // the face looks north, toward the causeway
+                var bc = sign.gameObject.AddComponent<BoxCollider>(); bc.center = new Vector3(0, 3.4f, 0); bc.size = new Vector3(9f, 6.8f, 0.4f);
+            }
+            // a festival: marigold arches over the gate, garlands on the courtyard walls, and the event's art on the palace
+            var fest = Game.DB.ActiveEvent;
+            if (fest == null) return;
+            var marigold = Unlit(Soft, Dim(C(255, 150, 30)), 2456);
+            var marigold2 = Unlit(Soft, Dim(C(255, 200, 60)), 2456);
+            for (int i = 0; i <= 24; i++)
+            {
+                float t = i / 24f, a = t * Mathf.PI;
+                var p = new Vector3(Mathf.Cos(a) * -5.6f, 2.2f + Mathf.Sin(a) * 4.6f, -19.7f);
+                var f = Piece("Marigold", Meshes.Quad(0.7f, 0.7f, 0.5f), i % 2 == 0 ? marigold : marigold2, ev);
+                f.transform.position = p;
+                var g = Piece("Marigold", Meshes.Quad(0.7f, 0.7f, 0.5f), i % 2 == 0 ? marigold2 : marigold, ev);
+                g.transform.position = p + new Vector3(0, 0, -26.4f);   // and one over the causeway's end at the plaza
+            }
+            for (int side = -1; side <= 1; side += 2)
+                for (int i = 0; i < 36; i++)
+                {
+                    float z = -17f + i * 1.05f;
+                    var f = Piece("Garland", Meshes.Quad(0.5f, 0.5f, 0.5f), i % 2 == 0 ? marigold : marigold2, ev);
+                    f.transform.position = new Vector3(side * 19.93f, 5.0f - Mathf.Abs(Mathf.Sin(i * 0.55f)) * 0.5f, z);
+                    f.transform.rotation = Quaternion.Euler(0, side > 0 ? -90f : 90f, 0);
+                }
+            if (fest.background != null)
+            {
+                // above your door, on the palace front, facing the courtyard
+                var art = Piece("FestivalArt", Meshes.Card(5.2f, 2.9f, fest.background, 0f, 0f), Unlit(fest.background.texture, Dim(Color.white), 2470), ev);
+                art.transform.position = new Vector3(0, 8.4f, 21.8f);
+                var frame = Piece("FestivalFrame", Meshes.Box(5.6f, 3.3f, 0.1f, 1f), mGold, ev);
+                frame.transform.position = new Vector3(0, 8.2f, 21.9f);
+            }
+        }
 
         // ---------- life: fireflies, birds, petals, and each hero's own touch ----------
 
@@ -1012,9 +1263,11 @@ namespace Aetherweave
             if (from != null) s = standees.Find(x => x.c == from);
             if (s != null)
             {
-                // stand on the open side of him: toward the terrace's middle up there, toward the open yard south of the fountain below
+                // stand on the open side of him: in front of him outside the courtyard (the temple, the causeway),
+                // toward the terrace's middle up there, toward the open yard south of the fountain below
                 var open = s.home.y > 1f ? new Vector3(0, s.home.y, 20f) : new Vector3(0, 0, -9f);
                 var dir = open - s.home; dir.y = 0;
+                if (s.home.z < -19f) dir = Quaternion.Euler(0, Spot(s.c.id, tod == Tod.Night).face, 0) * Vector3.forward;
                 if (dir.sqrMagnitude < 0.01f) dir = Vector3.back;
                 var at = s.home + dir.normalized * 2.6f + new Vector3(0, 0.05f, 0);
                 var look = s.home - at; look.y = 0;
@@ -1109,7 +1362,7 @@ namespace Aetherweave
                 if (Input.GetKey(KeyCode.LeftArrow)) turn -= 110f * dt;
                 if (moveInput.magnitude > 1f) moveInput = moveInput.normalized;
                 if (Input.GetKeyDown(KeyCode.Space)) Jump();
-                if (Input.GetKeyDown(KeyCode.E) && near != null) StartTalk(near);
+                if (Input.GetKeyDown(KeyCode.E)) { if (nearBoard != null) ShowTravel(); else if (near != null) StartTalk(near); }
             }
             else if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Return)) NextLine();
 
@@ -1181,8 +1434,23 @@ namespace Aetherweave
         /// temple heroes at the parapet looking out to the temple, market heroes at the market corner, street heroes
         /// along the west wall. "face" is the way he looks (degrees, 0 = north), "wander" how far he strays.
         /// </summary>
-        static SpotDef Spot(string id)
+        static SpotDef Spot(string id, bool night)
         {
+            if (night)
+                switch (id)
+                {
+                    case "tezca": return new SpotDef(-7f, TempleTop, -69f, 90f, 0.6f);        // keeping watch from the Sunwheel ledge
+                    case "bartholomew": return new SpotDef(8.5f, 0f, -50.3f, 0f, 0.3f);       // guarding the temple door
+                    case "ishan": return new SpotDef(8f, TempleTop, -70f, -90f, 0.5f);        // stargazing on the summit
+                    case "noct": return new SpotDef(5.5f, 0f, -49.5f, 0f, 0.6f);              // playing on the temple steps
+                    case "rowan": return new SpotDef(-4.8f, 0f, -1.5f, 90f, 0.6f);            // by the fountain
+                    case "lumen": return new SpotDef(-6.2f, 0f, 3f, -90f, 0.8f);              // playing to the crickets in the garden
+                    case "durgan": return new SpotDef(-7.2f, 0f, -15.2f, 90f, 0f);            // arm-wrestling by the torch
+                    case "bram": return new SpotDef(-5.8f, 0f, -15.2f, -90f, 0f);
+                    case "kael": return new SpotDef(2.6f, 0f, -34f, -90f, 0.2f);              // alone on the causeway, over still water
+                    case "toma": return new SpotDef(-2.4f, 0f, -27f, 90f, 1f);                // lighting the causeway lanterns
+                    case "finn": return new SpotDef(3f, 0f, -41f, -90f, 0.8f);                // by the water for a night swim
+                }
             switch (id)
             {
                 // courtyard
@@ -1200,12 +1468,12 @@ namespace Aetherweave
                 case "hector": return new SpotDef(18.6f, 0f, 16.6f, 180f, 0.4f);      // at the foot of the east stair
                 case "corin": return new SpotDef(-6f, 0f, 19.6f, 180f, 1f);           // under the colonnade
                 case "pip": return new SpotDef(6f, 0f, 19.6f, 180f, 1f);
-                // temple heroes wait at the parapet, looking out to the temple
-                case "tezca": return new SpotDef(-2.6f, 0f, -16.8f, 180f, 1.2f);
-                case "bartholomew": return new SpotDef(3.2f, 0f, -16.8f, 180f, 0.5f);
-                case "elden": return new SpotDef(-6.2f, 0f, -15.0f, 160f, 0.8f);
-                case "ishan": return new SpotDef(7.4f, 0f, -15.4f, 200f, 0.8f);
-                case "noct": return new SpotDef(0.4f, 0f, -14.6f, 180f, 1f);
+                // temple
+                case "tezca": return new SpotDef(-6f, 0f, -50.5f, 0f, 1.0f);                  // at the foot of the grand stair
+                case "bartholomew": return new SpotDef(9.5f, TempleTop, -76f, -90f, 0.3f);     // at the shrine on the summit
+                case "elden": return new SpotDef(-10f, 8f, -59.5f, 90f, 0.5f);                 // the archive niche on the second ledge
+                case "ishan": return new SpotDef(3f, TempleTop, -83f, 180f, 0.6f);             // in the Sunwheel room
+                case "noct": return new SpotDef(12f, 4f, -54.5f, -90f, 0.6f);                  // the little chapel on the first ledge
                 // market heroes at the market corner
                 case "hildergrant": return new SpotDef(14.8f, 0f, -15.4f, 90f, 0.8f);
                 case "ozric": return new SpotDef(14.8f, 0f, -11.2f, 90f, 0.6f);
@@ -1253,7 +1521,7 @@ namespace Aetherweave
                 if (c == null) continue;
                 var spr = c.FullBody(Emotion.Neutral) ?? c.GetPortrait(hs.costume);
                 if (spr == null) continue;
-                var sp = Spot(c.id);
+                var sp = Spot(c.id, tod == Tod.Night);
                 var s = new Standee { c = c, home = sp.at, target = sp.at, seed = Random.value * 10f, radius = sp.wander, wait = Random.Range(1f, 5f) };
                 var go = new GameObject(c.id);
                 go.transform.SetParent(root, false);
@@ -1321,8 +1589,13 @@ namespace Aetherweave
 
         void UpdateNear()
         {
-            near = null;
+            near = null; nearBoard = null;
             if (talkingTo != null) return;
+            foreach (var b in boards)
+            {
+                var d = b.at - player.position; d.y = 0;
+                if (Mathf.Abs(b.at.y - player.position.y) < 1.5f && d.magnitude < 3f) { nearBoard = b; return; }
+            }
             float best = 3.2f;
             var p = player.position;
             var fwd = Quaternion.Euler(0, yaw, 0) * Vector3.forward;
@@ -1418,7 +1691,7 @@ namespace Aetherweave
             // the Talk button (above Jump, when someone is close)
             talkHolder = UI.Node("TalkHolder", hud);
             UI.Place(talkHolder, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-30, 210), new Vector2(380, 84));
-            talkBtn = UI.Button(talkHolder, "Talk", () => { if (near != null) StartTalk(near); }, BtnStyle.Gold, 26);
+            talkBtn = UI.Button(talkHolder, "Talk", () => { if (nearBoard != null) ShowTravel(); else if (near != null) StartTalk(near); }, BtnStyle.Gold, 26);
             UI.Fill(talkBtn.GetComponent<RectTransform>());
             talkText = talkBtn.GetComponentInChildren<Text>();
             talkHolder.gameObject.SetActive(false);
@@ -1480,21 +1753,27 @@ namespace Aetherweave
 
         // ---------- the minimap and "Go to" ----------
 
-        RectTransform map, mapPlayer;
+        RectTransform map, mapPlayer, mapPalace, mapTemple;
         readonly Dictionary<Standee, Image> mapDots = new Dictionary<Standee, Image>();
         Standee goTarget;
         Transform goBeam;
         RectTransform guide; Text guideText; RectTransform guideArrow;
-        const float MapW = 210f, MapH = 268f, MapX0 = -22f, MapX1 = 22f, MapZ0 = -20f, MapZ1 = 36f;
+        const float MapW = 210f, MapH = 268f;
+        bool templeZone;
+        // the area each map shows: the palace and courtyard, or the causeway and the temple
+        float X0 { get { return templeZone ? -38f : -22f; } }
+        float X1 { get { return templeZone ? 38f : 22f; } }
+        float Z0 { get { return templeZone ? -116f : -20f; } }
+        float Z1 { get { return templeZone ? -18f : 36f; } }
 
         Vector2 MapPos(Vector3 w)
         {
-            return new Vector2((w.x - MapX0) / (MapX1 - MapX0) * MapW - MapW * 0.5f, (w.z - MapZ0) / (MapZ1 - MapZ0) * MapH - MapH * 0.5f);
+            return new Vector2((w.x - X0) / (X1 - X0) * MapW - MapW * 0.5f, (w.z - Z0) / (Z1 - Z0) * MapH - MapH * 0.5f);
         }
 
-        void MapRect(float x0, float x1, float z0, float z1, Color c)
+        void MapRect(RectTransform parent, float x0, float x1, float z0, float z1, Color c)
         {
-            var img = UI.Image(map, c, UI.White, "Shape");
+            var img = UI.Image(parent, c, UI.White, "Shape");
             img.raycastTarget = false;
             var a = MapPos(new Vector3(x0, 0, z0)); var b = MapPos(new Vector3(x1, 0, z1));
             img.rectTransform.anchorMin = img.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
@@ -1502,13 +1781,13 @@ namespace Aetherweave
             img.rectTransform.sizeDelta = new Vector2(Mathf.Abs(b.x - a.x), Mathf.Abs(b.y - a.y));
         }
 
-        void MapDisc(Vector3 at, float r, Color c)
+        void MapDisc(RectTransform parent, Vector3 at, float r, Color c)
         {
-            var img = UI.Image(map, c, UI.Circle, "Disc");
+            var img = UI.Image(parent, c, UI.Circle, "Disc");
             img.raycastTarget = false;
             img.rectTransform.anchorMin = img.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
             img.rectTransform.anchoredPosition = MapPos(at);
-            float px = r * 2f / (MapX1 - MapX0) * MapW;
+            float px = r * 2f / (X1 - X0) * MapW;
             img.rectTransform.sizeDelta = new Vector2(px, px);
         }
 
@@ -1520,17 +1799,34 @@ namespace Aetherweave
             UI.Outline(bg, UI.GoldDeep, 2);
             bg.raycastTarget = false;
             var stone = new Color(0.78f, 0.68f, 0.52f, 0.55f);
-            MapRect(-20f, 20f, -18f, 22f, new Color(0.55f, 0.48f, 0.38f, 0.5f));        // the courtyard
-            MapRect(-24f, 24f, 22f, 36f, new Color(0.42f, 0.34f, 0.28f, 0.85f));        // the palace
-            MapRect(-6f, 6f, 22.6f, 32.6f, new Color(0.62f, 0.44f, 0.3f, 0.9f));         // your room
-            MapRect(-10f, 10f, 16.5f, 22f, new Color(0.7f, 0.62f, 0.5f, 0.8f));          // the terrace
-            MapRect(-18f, -10f, 19f, 22f, stone); MapRect(10f, 18f, 19f, 22f, stone);    // the stairs
-            MapRect(-21.2f, -20f, -19.2f, 22f, stone); MapRect(20f, 21.2f, -19.2f, 22f, stone);
-            MapRect(-21.2f, -5f, -19.2f, -18f, stone); MapRect(5f, 21.2f, -19.2f, -18f, stone);
-            MapRect(-17f, -7f, 4f, 14.4f, new Color(0.35f, 0.55f, 0.3f, 0.7f));           // the garden
-            MapRect(-17f, -7f, -15f, -7f, new Color(0.85f, 0.75f, 0.5f, 0.6f));            // the training yard
-            MapDisc(Vector3.zero, 3.4f, new Color(0.35f, 0.7f, 0.75f, 0.9f));              // the fountain
-            MapDisc(new Vector3(13f, 0, 9f), 3f, new Color(0.3f, 0.55f, 0.28f, 0.9f));     // the great tree
+            var water = new Color(0.2f, 0.45f, 0.5f, 0.5f);
+
+            templeZone = false;
+            mapPalace = UI.Fill(UI.Node("PalaceMap", map));
+            MapRect(mapPalace, -20f, 20f, -18f, 22f, new Color(0.55f, 0.48f, 0.38f, 0.5f));        // the courtyard
+            MapRect(mapPalace, -24f, 24f, 22f, 36f, new Color(0.42f, 0.34f, 0.28f, 0.85f));        // the palace
+            MapRect(mapPalace, -6f, 6f, 22.6f, 32.6f, new Color(0.62f, 0.44f, 0.3f, 0.9f));         // your room
+            MapRect(mapPalace, -10f, 10f, 16.5f, 22f, new Color(0.7f, 0.62f, 0.5f, 0.8f));          // the terrace
+            MapRect(mapPalace, -18f, -10f, 19f, 22f, stone); MapRect(mapPalace, 10f, 18f, 19f, 22f, stone);
+            MapRect(mapPalace, -21.2f, -20f, -19.2f, 22f, stone); MapRect(mapPalace, 20f, 21.2f, -19.2f, 22f, stone);
+            MapRect(mapPalace, -21.2f, -5f, -19.2f, -18f, stone); MapRect(mapPalace, 5f, 21.2f, -19.2f, -18f, stone);
+            MapRect(mapPalace, -4.6f, 4.6f, -20f, -19.2f, stone);                                    // the gate, out to the causeway
+            MapRect(mapPalace, -17f, -7f, 4f, 14.4f, new Color(0.35f, 0.55f, 0.3f, 0.7f));           // the garden
+            MapRect(mapPalace, -17f, -7f, -15f, -7f, new Color(0.85f, 0.75f, 0.5f, 0.6f));            // the training yard
+            MapDisc(mapPalace, Vector3.zero, 3.4f, new Color(0.35f, 0.7f, 0.75f, 0.9f));              // the fountain
+            MapDisc(mapPalace, new Vector3(13f, 0, 9f), 3f, new Color(0.3f, 0.55f, 0.28f, 0.9f));     // the great tree
+
+            templeZone = true;
+            mapTemple = UI.Fill(UI.Node("TempleMap", map));
+            MapRect(mapTemple, -38f, 38f, -116f, -18f, water);
+            MapRect(mapTemple, -4.6f, 4.6f, -46f, -18f, stone);                                       // the causeway
+            MapRect(mapTemple, -36f, 36f, -114f, -46f, new Color(0.55f, 0.48f, 0.38f, 0.8f));         // the plaza
+            float[] half = { 28f, 23f, 18f, 13f };
+            for (int i = 0; i < 4; i++) MapRect(mapTemple, -half[i], half[i], TZ - half[i], TZ + half[i], new Color(0.62f + i * 0.06f, 0.52f + i * 0.05f, 0.4f, 0.9f));
+            MapRect(mapTemple, -4f, 4f, TZ + 13f, TZ + 32.2f, new Color(0.4f, 0.34f, 0.3f, 0.95f));   // the grand stair
+            MapDisc(mapTemple, new Vector3(0, 0, TZ), 7.3f, new Color(1f, 0.78f, 0.3f, 0.95f));       // the Sunwheel room
+            templeZone = false;
+
             foreach (var st in standees)
             {
                 var d = UI.Image(map, ElementInfo.Color(st.c.element), UI.Circle, "Dot");
@@ -1595,10 +1891,17 @@ namespace Aetherweave
 
         void UpdateMap()
         {
+            templeZone = player.position.z < -19.5f;
+            mapPalace.gameObject.SetActive(!templeZone);
+            mapTemple.gameObject.SetActive(templeZone);
             foreach (var kv in mapDots)
             {
                 if (kv.Key.root == null) continue;
-                kv.Value.rectTransform.anchoredPosition = MapPos(kv.Key.root.position);
+                var wp = kv.Key.root.position;
+                bool inZone = templeZone ? wp.z < -19.5f : wp.z >= -19.5f;
+                kv.Value.gameObject.SetActive(inZone || kv.Key == goTarget);
+                var mp = MapPos(wp);
+                kv.Value.rectTransform.anchoredPosition = new Vector2(Mathf.Clamp(mp.x, -MapW * 0.5f, MapW * 0.5f), Mathf.Clamp(mp.y, -MapH * 0.5f, MapH * 0.5f));
                 bool t = kv.Key == goTarget;
                 kv.Value.rectTransform.sizeDelta = t ? new Vector2(16, 16) : new Vector2(9, 9);
                 if (t) kv.Value.color = UI.GoldBright;
@@ -1654,6 +1957,12 @@ namespace Aetherweave
 
         string PlaceName(Vector3 p)
         {
+            if (p.z < -46f)
+            {
+                if (p.y > TempleTop - 0.5f) return new Vector2(p.x, p.z - TZ).magnitude < 7.3f ? "Sunwheel Room" : "Temple Summit";
+                return p.y > 1f ? "The Grand Stair" : "Temple Plaza";
+            }
+            if (p.z < -19.5f) return "Causeway";
             if (p.y > Upper - 0.5f && p.z > 22.3f) return "Your Room";
             if (p.y > Upper - 0.5f && p.z > 16f) return "Palace Terrace";
             if (p.z > 18.5f && Mathf.Abs(p.x) > 10f) return "Grand Stair";
@@ -1663,15 +1972,20 @@ namespace Aetherweave
         void UpdateHud()
         {
             string place = PlaceName(player.position);
-            if (place != currentPlace) ShowPlace(place, "Tonatitlan");
+            if (place != currentPlace) ShowPlace(place, place == "Sunwheel Room" ? ShardsRestored() + " of 8 shards restored" : "Tonatitlan");
             float age = Time.time - placeShown;
             placeGroup.alpha = age < 3f ? Mathf.Clamp01(age * 3f) : Mathf.Clamp01(1f - (age - 3f) / 0.8f);
             clockText.text = (tod == Tod.Dawn ? "Dawn" : tod == Tod.Day ? "Day" : tod == Tod.Dusk ? "Dusk" : "Night") + " · " + DateTime.Now.ToString("HH:mm");
 
             bool talking = talkingTo != null;
             controlsHolder.gameObject.SetActive(!talking);
-            talkHolder.gameObject.SetActive(!talking && near != null);
-            if (near != null && talkText != null) talkText.text = "Talk to " + near.c.ShortName + (Application.isMobilePlatform ? "" : "  (E)");
+            talkHolder.gameObject.SetActive(!talking && (near != null || nearBoard != null));
+            if (talkText != null)
+            {
+                string key = Application.isMobilePlatform ? "" : "  (E)";
+                if (nearBoard != null) talkText.text = "Use the map board" + key;
+                else if (near != null) talkText.text = "Talk to " + near.c.ShortName + key;
+            }
         }
 
         // =====================================================================
@@ -1721,12 +2035,13 @@ namespace Aetherweave
 
             // Hero page and Bye, just above the box's right end
             var row = UI.Node("TalkButtons", talkBox);
-            UI.Place(row, new Vector2(1, 1), new Vector2(1, 0), new Vector2(-200 * K, 10), new Vector2(720, 64));
+            UI.Place(row, new Vector2(1, 1), new Vector2(1, 0), new Vector2(-200 * K, 10), new Vector2(880, 64));
             UI.HLayout(row, 14, 0, TextAnchor.MiddleRight);
             UI.Size(UI.Button(row, "Hero page", () => { var c = talkingTo != null ? talkingTo.c : null; if (c != null) { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); } }, BtnStyle.Dark, 22), 210, 60);
             heartBtn = UI.Button(row, "Give a heart", GiveHeart, BtnStyle.Gold, 22);
             UI.Size(heartBtn, 250, 60);
             heartText = heartBtn.GetComponentInChildren<Text>();
+            UI.Size(UI.Button(row, "Gift", ShowGifts, BtnStyle.Dark, 22), 140, 60);
             UI.Size(UI.Button(row, "Bye", EndTalk, BtnStyle.Dark, 22), 150, 60);
 
             talkBox.gameObject.SetActive(false);
@@ -1761,6 +2076,49 @@ namespace Aetherweave
             }
             else GameRoot.I.Toast(Game.HeartsLeftToday() <= 0 ? "All of today's hearts are given. Come back tomorrow!" : c.ShortName + " has had all his hearts today.");
             RefreshHeart();
+        }
+
+        /// <summary>Gifts, as in the 2D lodge: a Honey Treat, or the gold gift.</summary>
+        void ShowGifts()
+        {
+            if (talkingTo == null) return;
+            var c = talkingTo.c;
+            var h = Game.Owned(c.id);
+            bool maxed = h == null || h.bond >= 5;
+            var m = GameRoot.I.Modal(760);
+            GameRoot.ModalTitle(m, "A gift for " + c.ShortName);
+            GameRoot.ModalText(m, maxed ? c.ShortName + "'s bond is already at its highest." : "Gifts raise his bond. Honey Treats come from the Shop.", 22, UI.Mute);
+            var treat = UI.Button(m, "Honey Treat  (you have " + Game.Save.treats + ")  ·  +" + Shop.GiftBond(c.id, true) + " bond", () => { GameRoot.I.CloseModal(); Gift(true); }, BtnStyle.Gold, 24);
+            UI.Size(treat, -1, 64); treat.interactable = !maxed && Game.Save.treats > 0;
+            var gold = UI.Button(m, "Gold gift  (" + Game.DB.giftCost.ToString("N0") + " gold)  ·  +" + Shop.GiftBond(c.id, false) + " bond", () => { GameRoot.I.CloseModal(); Gift(false); }, BtnStyle.Dark, 24);
+            UI.Size(gold, -1, 64); gold.interactable = !maxed && Game.Save.gold >= Game.DB.giftCost;
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
+        }
+
+        void Gift(bool treat)
+        {
+            if (talkingTo == null) return;
+            var c = talkingTo.c;
+            bool used, up;
+            if (treat) up = Shop.UseTreat(c.id, out used);
+            else
+            {
+                var h = Game.Owned(c.id);
+                used = h != null && h.bond < 5 && Game.Save.gold >= Game.DB.giftCost;
+                up = false;
+                if (used) { Game.Save.gold -= Game.DB.giftCost; up = Game.AddBond(c.id, Shop.GiftBond(c.id, false)); Game.Commit(); }
+            }
+            if (!used) return;
+            AudioManager.I.Sfx("heart");
+            for (int i = 0; i < 10; i++)
+                Spawn(mHeart, new Color(1f, 0.45f, 0.6f, 1f), talkingTo.root.position + new Vector3(Random.Range(-0.5f, 0.5f), talkingTo.height * 0.7f, Random.Range(-0.2f, 0.2f)), new Vector3(Random.Range(-0.8f, 0.8f), Random.Range(2.4f, 3.6f), Random.Range(-0.3f, 0.3f)), 0.34f, 1.5f, 3);
+            talkingTo.hop = 1f;
+            GameRoot.I.Toast("+" + Shop.GiftBond(c.id, treat) + " bond with " + c.ShortName + (up ? ". Bond rose to " + Game.Owned(c.id).bond + "! New stories may be open." : ""));
+            if (up) AudioManager.I.Sfx("buff");
+            var lines = c.tapLines;
+            Say(lines != null && lines.Count > 0 ? lines[Random.Range(0, lines.Count)] : "For me? Thank you!", Emotion.Happy);
+            GameRoot.I.RefreshTopBar();
         }
 
         void StartTalk(Standee s)
@@ -2106,6 +2464,35 @@ namespace Aetherweave
                 return new Color(0.72f + glint * 0.28f, 0.86f + glint * 0.14f, 0.92f + glint * 0.08f, 1f);
             });
             return water;
+        }
+
+        static Texture2D mapBoard;
+
+        /// <summary>The map board's painting: parchment, canals, the palace, the courtyard, the causeway and the temple.</summary>
+        public static Texture2D MapBoard()
+        {
+            if (mapBoard == null)
+            {
+                mapBoard = Make(128, (x, y) =>
+                {
+                    float u = x / 127f, v = y / 127f;
+                    var parch = new Color(0.9f, 0.82f, 0.64f) * (0.9f + N(x, y, 128, 6f, 4f) * 0.1f);
+                    var ink = new Color(0.36f, 0.24f, 0.16f);
+                    var water = new Color(0.45f, 0.66f, 0.68f);
+                    bool border = u < 0.04f || u > 0.96f || v < 0.06f || v > 0.94f;
+                    if (border) return ink;
+                    // the palace island at the top, the temple island at the bottom, the causeway between, water around
+                    bool palace = u > 0.3f && u < 0.7f && v > 0.62f && v < 0.9f;
+                    bool temple = u > 0.25f && u < 0.75f && v > 0.1f && v < 0.38f;
+                    bool causeway = u > 0.46f && u < 0.54f && v >= 0.38f && v <= 0.62f;
+                    if (temple) { float d = Mathf.Max(Mathf.Abs(u - 0.5f) / 0.25f, Mathf.Abs(v - 0.24f) / 0.14f); return Color.Lerp(new Color(0.85f, 0.62f, 0.28f), ink, Mathf.Repeat(d * 4f, 1f) < 0.15f ? 1f : 0f); }
+                    if (palace) return v > 0.82f ? new Color(0.6f, 0.2f, 0.16f) : Color.Lerp(parch, new Color(0.75f, 0.66f, 0.5f), 0.6f);
+                    if (causeway) return new Color(0.7f, 0.6f, 0.46f);
+                    return Color.Lerp(water, parch, 0.25f);
+                });
+                mapBoard.wrapMode = TextureWrapMode.Clamp;
+            }
+            return mapBoard;
         }
 
         /// <summary>The Sunwheel's face: concentric carved rings, rays and a bright centre, on gold.</summary>
