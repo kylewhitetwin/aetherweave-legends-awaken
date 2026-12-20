@@ -135,7 +135,7 @@ namespace Aetherweave
             s.root.position = o.him;
             PlacePlayer(o.you + new Vector3(0, 0.05f, 0), o.youFace);
             if (o.id == "canoe") { InviteBoat(true); body.enabled = false; seatedInBoat = true; }
-            pitch = 0f;
+            pitch = o.id == "canoe" ? 14f : 0f;   // in the canoe, look down a little so the boat shows
             ShowPlace(o.place, "With " + s.c.ShortName);
             yield return new WaitForSecondsRealtime(0.25f);
             yield return Fade(1f, 0f, 0.6f);

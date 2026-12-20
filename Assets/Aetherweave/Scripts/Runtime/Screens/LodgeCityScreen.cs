@@ -85,12 +85,11 @@ namespace Aetherweave
         GameObject portraitHolder, namePlate;
         bool seatedInBoat;
 
-        /// <summary>The portrait frame and nameplate show for a speaker and hide for narration; the line then starts further left.</summary>
+        /// <summary>The nameplate (and the face) show for a speaker and hide for narration. The empty frame itself is part of the box art.</summary>
         void ShowSpeakerFrame(bool on)
         {
             if (portraitHolder != null) portraitHolder.SetActive(on);
             if (namePlate != null) namePlate.SetActive(on);
-            if (bodyText != null) { var rt = bodyText.rectTransform; rt.offsetMin = new Vector2((on ? 408 : 150) * K, rt.offsetMin.y); }
         }
         Text nameText, bodyText;
         Image emblemL, emblemR;
