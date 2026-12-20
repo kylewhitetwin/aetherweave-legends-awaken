@@ -655,6 +655,8 @@ namespace Aetherweave
             ToggleRow(right, "Vibration", android ? "Buzz on hits, ultimates, 5-stars and taps." : "Works on Android phones.", Settings.Vibration, v => { Settings.Vibration = v; if (v) Haptics.Big(); });
             ToggleRow(right, "Notifications", android ? "Stamina full, new day, event ending." : "Works on Android phones.", Settings.Notifications, v => Settings.Notifications = v);
             // Save data is set apart: a red-trimmed tablet with a warning glyph
+            SettingsHeader(right, "Battle");
+            ToggleRow(right, "Ultimate videos", "5-star ultimates play their own video. Skip cuts it short.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
             var gap = UI.Node("Gap", right); UI.Size(gap, -1, 20);
             var save = UI.Panel(right, new Color(0.13f, 0.06f, 0.05f, 0.96f));
             UI.Trim(save, UI.BannerRed);

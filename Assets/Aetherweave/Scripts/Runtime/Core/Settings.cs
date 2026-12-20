@@ -16,7 +16,7 @@ namespace Aetherweave
     public static class Settings
     {
         const string P = "aw.set.";
-        static bool loaded, large, fps30, vibration = true, tapFx = true, notifications = true;
+        static bool loaded, large, fps30, vibration = true, tapFx = true, notifications = true, ultVideos = true;
 
         static void Load()
         {
@@ -27,6 +27,7 @@ namespace Aetherweave
             vibration = PlayerPrefs.GetInt(P + "vibration", 1) == 1;
             tapFx = PlayerPrefs.GetInt(P + "tapFx", 1) == 1;
             notifications = PlayerPrefs.GetInt(P + "notifications", 1) == 1;
+            ultVideos = PlayerPrefs.GetInt(P + "ultVideos", 1) == 1;
         }
 
         static void Set(string key, bool v) { PlayerPrefs.SetInt(P + key, v ? 1 : 0); PlayerPrefs.Save(); Apply(); }
@@ -37,6 +38,8 @@ namespace Aetherweave
         public static bool BatterySaver { get { Load(); return fps30; } set { Load(); fps30 = value; Set("fps30", value); } }
         public static bool Vibration { get { Load(); return vibration; } set { Load(); vibration = value; Set("vibration", value); } }
         public static bool TapEffect { get { Load(); return tapFx; } set { Load(); tapFx = value; Set("tapFx", value); } }
+        /// <summary>5-star ultimate videos in battle (off: the drawn cut-in plays instead).</summary>
+        public static bool UltimateVideos { get { Load(); return ultVideos; } set { Load(); ultVideos = value; Set("ultVideos", value); } }
         public static bool Notifications { get { Load(); return notifications; } set { Load(); notifications = value; Set("notifications", value); PhoneNotify.Init(); } }
 
         /// <summary>Pushes the settings into the running game.</summary>

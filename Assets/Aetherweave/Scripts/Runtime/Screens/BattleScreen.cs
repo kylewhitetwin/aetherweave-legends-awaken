@@ -101,6 +101,7 @@ namespace Aetherweave
             BuildHud();
             BuildDock();
             foreach (var u in eng.heroes) AddView(u);
+            PrepareUltimateVideos();
             loop = GameRoot.I.StartCoroutine(Loop());
         }
 
@@ -1168,6 +1169,14 @@ namespace Aetherweave
         IEnumerator CutIn(BattleUnit u, string ultName)
         {
             Haptics.Ultimate();
+            // a hero with an ultimate video plays it (its own music and voice line) in place of the drawn cut-in
+            UltimateCinematic video;
+            if (u != null && u.isHero && u.hero != null && ultVideos.TryGetValue(u.hero.id, out video) && video != null && !video.Failed)
+            {
+                bool played = false;
+                yield return PlayUltimateVideo(video, ok => played = ok);
+                if (played) yield break;
+            }
             if (u != null) Voice.Exclaim(u.isHero ? u.hero : u.enemy != null ? u.enemy.bossHero : null, VoiceMood.Cry, u.isHero ? 1f : 0.85f);
             if (u == null || !u.isHero || (u.hero != null && !u.hero.ultimate.playCutIn)) { AudioManager.I.Sfx("ult"); yield return Wait(0.3f); yield break; }
             yield return CutInArt(u.hero.GetBattleSprite(u.costume), u.hero.GetTint(u.costume), u.hero.displayName, ultName, u.element, u.hero.ultimate.effect, false);
@@ -1213,6 +1222,86 @@ namespace Aetherweave
                 yield return null;
             }
             Object.Destroy(o.gameObject);
+        }
+
+        // ---------- ultimate videos ----------
+
+        readonly Dictionary<string, UltimateCinematic> ultVideos = new Dictionary<string, UltimateCinematic>();
+
+        /// <summary>Loads the ultimate video of each hero on the team who has one, so it plays without a wait.</summary>
+        void PrepareUltimateVideos()
+        {
+            DisposeUltimateVideos();
+            if (!Settings.UltimateVideos) return;
+            foreach (var u in eng.heroes)
+            {
+                if (u == null || u.hero == null || ultVideos.ContainsKey(u.hero.id)) continue;
+                var c = UltimateCinematic.Prepare(u.hero.id);
+                if (c != null) ultVideos[u.hero.id] = c;
+            }
+        }
+
+        void DisposeUltimateVideos()
+        {
+            foreach (var c in ultVideos.Values) if (c != null) c.Dispose();
+            ultVideos.Clear();
+        }
+
+        /// <summary>Plays an ultimate video over the whole screen. Skip cuts it short. Reports false if the clip
+        /// could not start (the drawn cut-in plays instead).</summary>
+        IEnumerator PlayUltimateVideo(UltimateCinematic c, System.Action<bool> done)
+        {
+            float wait = 0;
+            while (!c.Ready && !c.Failed && wait < 1.5f) { wait += Time.unscaledDeltaTime; yield return null; }
+            if (!c.Ready || c.Failed) { done(false); yield break; }
+
+            AudioManager.I.Duck(0f, 0.25f);
+            var o = GameRoot.I.Overlay("UltimateVideo");
+            var black = CoverScreen.On(UI.Image(o, new Color(0, 0, 0, 0), UI.White, "Black"));
+            black.raycastTarget = true;
+            var vgo = new GameObject("Video", typeof(RectTransform));
+            vgo.transform.SetParent(o, false);
+            var raw = vgo.AddComponent<RawImage>();
+            raw.texture = c.texture;
+            raw.raycastTarget = false;
+            raw.color = new Color(1, 1, 1, 0);
+            CoverScreen.On(raw, c.Aspect);
+            bool skip = false;
+            var skipBtn = UI.Button(o, "Skip  ›", () => skip = true, BtnStyle.Dark, 24);
+            UI.Place((RectTransform)skipBtn.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-36, -30), new Vector2(170, 60));
+            var skipGroup = skipBtn.gameObject.AddComponent<CanvasGroup>();
+            skipGroup.alpha = 0; skipGroup.interactable = false;
+
+            c.Play();
+            float t = 0;
+            while (c.player != null && c.player.frame < 1 && !c.Failed && t < 1.5f) { t += Time.unscaledDeltaTime; yield return null; }
+
+            float shown = 0, safety = 0, len = c.Length;
+            while (!c.Ended && !skip && !c.Failed && safety < len + 3f && !ended)
+            {
+                float d = Time.unscaledDeltaTime;
+                if (Application.isFocused) safety += d;
+                shown += d;
+                // fade in from the battle, and out over the clip's last few frames
+                float vt = c.Time;
+                float a = Mathf.Clamp01(shown / 0.25f) * Mathf.Clamp01((len - vt) / 0.3f + 0.15f);
+                raw.color = new Color(1, 1, 1, a);
+                black.color = new Color(0, 0, 0, Mathf.Clamp01(shown / 0.25f) * 0.9f);
+                if (shown > 0.6f && skipGroup.alpha < 0.85f) { skipGroup.alpha = Mathf.Min(0.85f, skipGroup.alpha + d * 2f); skipGroup.interactable = true; }
+                yield return null;
+            }
+            skipGroup.alpha = 0; skipGroup.interactable = false;
+            float from = raw.color.a, vol = c.audio != null ? c.audio.volume : 0f;
+            yield return UI.TweenRoutine(skip ? 0.18f : 0.25f, k =>
+            {
+                if (raw != null) raw.color = new Color(1, 1, 1, from * (1 - k));
+                if (black != null) black.color = new Color(0, 0, 0, 0.9f * (1 - k));
+                if (c.audio != null) c.audio.volume = vol * (1 - k);
+            });
+            if (o != null) Object.Destroy(o.gameObject);
+            c.Rewind();
+            AudioManager.I.Duck(1f, 0.6f);
+            done(true);
         }
 
         // ---------- defend aura ----------
@@ -1521,6 +1610,7 @@ namespace Aetherweave
         {
             ended = true;
             if (loop != null && GameRoot.I != null) GameRoot.I.StopCoroutine(loop);
+            DisposeUltimateVideos();
         }
             // ---------- results (shared layout in ResultsUI) ----------
 
