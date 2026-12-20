@@ -23,16 +23,24 @@ namespace Aetherweave
 
         public static VideoClip Clip(string heroId) { return string.IsNullOrEmpty(heroId) ? null : Resources.Load<VideoClip>(Folder + "ult_" + heroId); }
 
+        /// <summary>A hero's summon intro (Resources/Cinematics/Summon/summon_&lt;hero id&gt;.mp4): 8 s, his voice line mixed in,
+        /// ending on a held pose. No text in the frames: the game draws his name card over the hold.</summary>
+        public static VideoClip IntroClip(string heroId) { return string.IsNullOrEmpty(heroId) ? null : Resources.Load<VideoClip>("Cinematics/Summon/summon_" + heroId); }
+
+        /// <summary>Starts loading this hero's summon intro. Null when he has none yet.</summary>
+        public static UltimateCinematic PrepareIntro(string heroId) { return Make(IntroClip(heroId), "SummonIntro_" + heroId); }
+
         /// <summary>Starts loading this hero's clip. Null when the hero has no ultimate video.</summary>
-        public static UltimateCinematic Prepare(string heroId)
+        public static UltimateCinematic Prepare(string heroId) { return Make(Clip(heroId), "UltimateCinematic_" + heroId); }
+
+        static UltimateCinematic Make(VideoClip clip, string heroId)
         {
-            var clip = Clip(heroId);
             if (clip == null) return null;
             var c = new UltimateCinematic();
             if (clip.length > 1) c.Length = (float)clip.length;
             int w = clip.width > 0 ? (int)clip.width : 1280, h = clip.height > 0 ? (int)clip.height : 720;
             c.Aspect = (float)w / h;
-            c.go = new GameObject("UltimateCinematic_" + heroId);
+            c.go = new GameObject(heroId);
             Object.DontDestroyOnLoad(c.go);
             c.texture = new RenderTexture(w, h, 0, RenderTextureFormat.ARGB32);
             c.texture.Create();
@@ -55,7 +63,7 @@ namespace Aetherweave
             vp.SetTargetAudioSource(0, c.audio);
             vp.prepareCompleted += s => c.Ready = true;
             vp.loopPointReached += s => c.Ended = true;
-            vp.errorReceived += (s, m) => { c.Failed = true; Debug.LogWarning("Ultimate cinematic " + heroId + ": " + m); };
+            vp.errorReceived += (s, m) => { c.Failed = true; Debug.LogWarning(heroId + ": " + m); };
             vp.Prepare();
             return c;
         }

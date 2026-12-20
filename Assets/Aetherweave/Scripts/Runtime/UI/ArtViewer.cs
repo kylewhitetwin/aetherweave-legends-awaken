@@ -17,7 +17,7 @@ namespace Aetherweave
         static int backdrop = 1;
 
         /// <summary>One entry in the picture menu.</summary>
-        class Pic { public string name; public Sprite sprite; public bool expressions, video, portrait, body; public int sheetOf; }
+        class Pic { public string name; public Sprite sprite; public bool expressions, video, intro, portrait, body; public int sheetOf; }
 
         /// <summary>Every picture the hero has, in menu order: full body, portrait, expressions, ultimate video, classic art,
         /// then any extra pictures in Resources/Gallery/&lt;hero id&gt;/ (reference sheets), named after their files.</summary>
@@ -28,6 +28,7 @@ namespace Aetherweave
             if (fb != null) l.Add(new Pic { name = "Full body", sprite = fb, body = true });
             l.Add(new Pic { name = "Portrait", portrait = true });
             if (c.expressions != null && c.expressions.Length > 0) l.Add(new Pic { name = "Expressions", expressions = true });
+            if (UltimateCinematic.IntroClip(c.id) != null) l.Add(new Pic { name = "Summon intro", video = true, intro = true });
             if (UltimateCinematic.Clip(c.id) != null) l.Add(new Pic { name = "Ultimate video", video = true });
             if (c.classicArt != null) l.Add(new Pic { name = "Classic art", sprite = c.classicArt });
             var extra = Resources.LoadAll<Sprite>("Gallery/" + c.id);
@@ -153,7 +154,7 @@ namespace Aetherweave
                     var item = UI.Button(menu, pics[i].name, () =>
                     {
                         GameRoot.I.CloseModal();
-                        if (pics[k].video) { GameRoot.I.StartCoroutine(PlayVideo(sheet, c)); return; }
+                        if (pics[k].video) { GameRoot.I.StartCoroutine(PlayVideo(sheet, c, pics[k].intro)); return; }
                         pi = k; applyPicture();
                     }, i == pi ? BtnStyle.Gold : BtnStyle.Dark, 22);
                     UI.Size(item, -1, 60);
@@ -267,9 +268,9 @@ namespace Aetherweave
         // ---------- ultimate video ----------
 
         /// <summary>Plays the hero's ultimate video over the viewer; Close (or the end of the clip) returns to the pictures.</summary>
-        static System.Collections.IEnumerator PlayVideo(RectTransform sheet, CharacterData c)
+        static System.Collections.IEnumerator PlayVideo(RectTransform sheet, CharacterData c, bool intro = false)
         {
-            var v = UltimateCinematic.Prepare(c.id);
+            var v = intro ? UltimateCinematic.PrepareIntro(c.id) : UltimateCinematic.Prepare(c.id);
             if (v == null) yield break;
             var o = UI.Fill(UI.Node("UltimateVideo", sheet));
             var black = CoverScreen.On(UI.Image(o, Color.black, UI.White, "Black"));
@@ -289,7 +290,7 @@ namespace Aetherweave
             if (o != null && v.Ready && !v.Failed && !stop)
             {
                 AudioManager.I.Duck(0f, 0.25f);
-                AudioManager.I.Sfx("whoosh");
+                if (!intro) AudioManager.I.Sfx("whoosh");
                 v.Play();
                 float shown = 0, safety = 0;
                 while (o != null && !stop && !v.Ended && !v.Failed && safety < v.Length + 3f)

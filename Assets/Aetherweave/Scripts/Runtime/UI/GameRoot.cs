@@ -662,6 +662,8 @@ namespace Aetherweave
             ToggleRow(left, "Large text", "Bigger text on every screen.", Settings.LargeText, v => Settings.LargeText = v);
             ToggleRow(left, "Battery saver", "Runs at 30 frames a second instead of 60.", Settings.BatterySaver, v => Settings.BatterySaver = v);
             ToggleRow(left, "Tap effect", "A gold ripple wherever you touch.", Settings.TapEffect, v => Settings.TapEffect = v);
+            SettingsHeader(left, "Summons");
+            CycleRow(left, "Summon intros", "Each hero's own cinematic when you summon him. Skip jumps to his name card.", new[] { "Always", "New heroes only", "Off" }, Settings.SummonIntros, v => Settings.SummonIntros = v);
 
             bool android = Application.platform == RuntimePlatform.Android;
             SettingsHeader(right, "Phone");
