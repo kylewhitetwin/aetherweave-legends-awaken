@@ -16,6 +16,15 @@ namespace Aetherweave
 
         static Line L(Emotion e, string t) { return new Line(e, t); }
 
+        /// <summary>Tezca's lines in his own room (evenings). DRAFT until the owner approves the "Tezca's room" doc.</summary>
+        public static readonly Line[] TezcaRoom =
+        {
+            L(Emotion.Embarrassed, "Weaver! Don't look at the floor. Or the bed. Or anywhere, really. Just look at me."),
+            L(Emotion.Neutral, "I'm practising a speech. For when I'm Grand Chief. So far I've got \"Hello.\" It's a strong start."),
+            L(Emotion.Happy, "She's called Huitzi. The hummingbird. She's faster than me, and she knows it."),
+            L(Emotion.Serious, "Father's rooms are right through that wall. Some nights I can hear him pacing. I don't think he sleeps much either."),
+        };
+
         /// <summary>His lines for the time of day (null if he has none).</summary>
         public static Line[] For(string id, bool night)
         {

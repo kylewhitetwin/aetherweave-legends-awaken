@@ -61,6 +61,9 @@ namespace Aetherweave
         /// the cast an afternoon spot somewhere else in the city.</summary>
         static SpotDef RoutineSpot(string id, bool night)
         {
+            // Tezca spends the evening (17:00 to 19:59) in his room, practising speeches at the mirror
+            int hour = DateTime.Now.Hour;
+            if (id == "tezca" && !night && hour >= 17 && hour < 20) return new SpotDef(27.4f, 0f, 87.6f, 250f, 0.5f);
             var sp = Spot(id, night);
             if (night || !Afternoon) return sp;
             int hash = 0;

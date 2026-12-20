@@ -3141,7 +3141,7 @@ namespace Aetherweave
         void BuildPool(Standee s)
         {
             pool.Clear();
-            var place = LodgeLines.For(s.c.id, tod == Tod.Night);
+            var place = s.c.id == "tezca" && InTezcaRoom(s.root.position) ? LodgeLines.TezcaRoom : LodgeLines.For(s.c.id, tod == Tod.Night);
             if (place != null) pool.AddRange(place);
             placeCount = pool.Count;
             if (s.c.tapLines != null) foreach (var t in s.c.tapLines) pool.Add(new LodgeLines.Line(MoodOf(t), t));
