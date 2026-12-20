@@ -93,6 +93,11 @@ namespace Aetherweave
                     }
                     LBlock("PaperStack", Lit(CityTex.Plaster(), C(244, 232, 205)), hs, tx - 0.4f, tx + 0.1f, 0.8f, 0.9f, d - t - 1.4f, d - t - 0.9f, 1f);
                     LBlock("Frames", mWood, hs, tx + 0.15f, tx + 0.5f, 0.8f, 1.15f, d - t - 1.35f, d - t - 1.0f, 1f);
+                    if (owner == "lanterns")
+                    {
+                        LookAt("Look at the lanterns", hs.TransformPoint(new Vector3(0f, 0f, d * 0.45f)), "Lanterns hung from every beam, half of them still unpainted. Each finished one has a little fox in the corner.");
+                        LookAt("Look at the paper and frames", hs.TransformPoint(new Vector3(tx - 0.2f, 0f, d - t - 2.2f)), "Stacks of bark paper and bundles of thin reed frames. There's glue on everything, the bench included.");
+                    }
                     break;
                 case "vesper":   // candles, a writing desk of letters, dark drapes
                     LBlock("Drape", Lit(CityTex.Cloth(), C(70, 40, 90)), hs, -hw + t + 0.02f, -hw + t + 0.06f, 0.6f, h - 0.35f, 2.9f, d - t - 2.4f, 1f);

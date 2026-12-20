@@ -63,6 +63,9 @@ namespace Aetherweave
         {
             // Tezca spends the evening (17:00 to 19:59) in his room, practising speeches at the mirror
             int hour = DateTime.Now.Hour;
+            // Ozric at home over his kettle in the evening (18:00 to 20:59); Toma in his lantern workshop in the morning (9:00 to 11:59)
+            if (id == "ozric" && hour >= 18 && hour < 21) return new SpotDef(-56.4f, 0f, -77.6f, 180f, 0.4f);
+            if (id == "toma" && hour >= 9 && hour < 12) return new SpotDef(-113.4f, 0f, -118.2f, 0f, 0.4f);
             // Linden waters his herb garden in the west fields early in the morning (5:00 to 7:59)
             if (id == "rowan" && hour >= 5 && hour < 8) return new SpotDef(-161.6f, 0f, -29f, 270f, 0.5f);
             // Hector closes up the gate at dusk (17:00 to 19:59) in his warden's room in the gatehouse

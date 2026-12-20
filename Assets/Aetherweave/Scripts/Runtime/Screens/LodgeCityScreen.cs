@@ -3164,7 +3164,9 @@ namespace Aetherweave
                       : s.c.id == "pip" && InPipLoft(s.root.position) ? LodgeLines.PipLoft
                       : s.c.id == "bram" && InBramYard(s.root.position) ? LodgeLines.BramYard
                       : s.c.id == "hector" && InHectorRoom(s.root.position) ? LodgeLines.HectorRoom
-                      : s.c.id == "rowan" && InLindenGarden(s.root.position) ? LodgeLines.LindenGarden : LodgeLines.For(s.c.id, tod == Tod.Night);
+                      : s.c.id == "rowan" && InLindenGarden(s.root.position) ? LodgeLines.LindenGarden
+                      : s.c.id == "ozric" && InOzricHome(s.root.position) ? LodgeLines.OzricHome
+                      : s.c.id == "toma" && InTomaWorkshop(s.root.position) ? LodgeLines.TomaWorkshop : LodgeLines.For(s.c.id, tod == Tod.Night);
             if (place != null) pool.AddRange(place);
             placeCount = pool.Count;
             if (s.c.tapLines != null) foreach (var t in s.c.tapLines) pool.Add(new LodgeLines.Line(MoodOf(t), t));

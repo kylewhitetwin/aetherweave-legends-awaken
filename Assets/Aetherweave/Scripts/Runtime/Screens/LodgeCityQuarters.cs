@@ -51,6 +51,10 @@ namespace Aetherweave
             return SWx1;
         }
 
+        // Ozric's home and Toma's workshop (fronts at z -82 facing south, and z -114 facing north; 7 m deep)
+        static bool InOzricHome(Vector3 p) { return p.x > -60.5f && p.x < -53.5f && p.z > -82f && p.z < -75f && p.y < 3f; }
+        static bool InTomaWorkshop(Vector3 p) { return p.x > -117.5f && p.x < -110.5f && p.z > -121f && p.z < -114f && p.y < 3f; }
+
         static bool SWIsStreetX(float x) { foreach (var s in SWStreetsX0) if (x >= s && x <= s + 4f) return true; return false; }
 
         void BuildQuarterSW(Transform root)
@@ -268,6 +272,9 @@ namespace Aetherweave
                 }
                 var lump = s.Piece("ClayLump", Meshes.Rock(0.25f, 801, 0.2f), wet, hs);
                 lump.transform.localPosition = new Vector3(-0.8f, 0.15f, d - t - 0.6f);
+                s.LookAt("Look at the wheel", hs.TransformPoint(new Vector3(0.6f, 0f, d * 0.45f - 1.3f)), "A heavy wooden wheel, still turning slowly, a pot half thrown on it. Whoever left it means to be right back.");
+                s.LookAt("Look at the kiln", hs.TransformPoint(new Vector3(hw - t - 1.0f, 0f, d - t - 2.4f)), "A clay kiln shaped like a beehive, warm from across the room. The pots inside glow orange at the mouth.");
+                s.LookAt("Look at the drying pots", hs.TransformPoint(new Vector3(-hw + t + 1.2f, 0f, d * 0.5f)), "Shelves of pots drying pale in the warm air, every one a little different. One has a thumbprint pressed into the rim on purpose.");
             }
 
             public static void Weaver(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t)
@@ -277,6 +284,9 @@ namespace Aetherweave
                 var cloth = s.Piece("LoomCloth", Meshes.Quad(1.8f, 1.3f, 0f), s.BannerCloth(), hs);
                 cloth.transform.localPosition = new Vector3(0f, 0.7f, d - t - 0.9f); cloth.transform.localRotation = Quaternion.Euler(-55f, 0f, 0f);
                 s.LBlock("LoomBar", s.mWood, hs, -1.0f, 1.0f, 0.2f, 0.28f, d - t - 1.7f, d - t - 1.62f, 1f);
+                s.LookAt("Look at the loom", hs.TransformPoint(new Vector3(0f, 0f, d - t - 2.4f)), "A backstrap loom tied to the wall, a half-woven cloth of red and gold stretched across it. The pattern is a row of little hummingbirds.");
+                s.LookAt("Look at the dye vats", hs.TransformPoint(new Vector3(hw - t - 1.5f, 0f, 2.1f)), "Three vats: red from cochineal, blue from indigo, yellow from marigolds. The weaver's paws are all three colours.");
+                s.LookAt("Look at the hanging cloth", hs.TransformPoint(new Vector3(-hw + t + 1.5f, 0f, 2.0f)), "Lengths of dyed cloth hung from the beams, swaying in the draught from the door.");
                 // dye vats along the right wall: red, indigo, yellow
                 Color[] dyes = { new Color(0.7f, 0.1f, 0.12f), new Color(0.15f, 0.2f, 0.55f), new Color(0.9f, 0.7f, 0.15f) };
                 for (int k = 0; k < 3; k++)
@@ -304,6 +314,9 @@ namespace Aetherweave
                 s.Round("Brew", Lit(null, C(90, 160, 80)), hs, pot + new Vector3(0f, 0.5f, 0f), 0.4f, 0.03f, 14, 1f, false);
                 var toad = s.Piece("Toad", Meshes.Rock(0.12f, 810, 0.15f), Lit(null, C(110, 130, 60)), hs);
                 toad.transform.localPosition = new Vector3(tx - 0.35f, 0.9f, d - t - 0.8f); toad.transform.localScale = new Vector3(1.2f, 0.7f, 1f);
+                s.LookAt("Look at the cauldron", hs.TransformPoint(new Vector3(0.4f, 0f, d * 0.45f - 1.2f)), "A black cauldron bubbling with something green. It smells of mint and, faintly, of a decision you'll regret.");
+                s.LookAt("Look at the toad", hs.TransformPoint(new Vector3(tx - 0.4f, 0f, d - t - 1.9f)), "Ozric's toad, the one that rides on his staff when it isn't asleep on the table. It looks at you as if it knows what you did.");
+                s.LookAt("Look at the tea jars", hs.TransformPoint(new Vector3(-hw + t + 1.1f, 0f, 1.6f)), "Jars of leaves and dried things, labelled in a script nobody else in Tonatitlan can read.");
                 for (int k = 0; k < 6; k++)
                 {
                     var herb = s.Piece("HangingHerb", Meshes.Rock(0.12f, 820 + k, 0.3f), Lit(null, k % 2 == 0 ? C(90, 110, 60) : C(120, 90, 60)), hs);
@@ -332,12 +345,15 @@ namespace Aetherweave
                 g.transform.position = sh + new Vector3(Mathf.Cos(a) * 1.5f, 0.42f, Mathf.Sin(a) * 1.5f);
             }
             Brazier(live, sh + new Vector3(2.4f, 0f, 1.6f), 1.0f);
+            LookAt("Look at the shrine", sh + new Vector3(2.4f, 0f, -1.4f), "A small stepped shrine to Xochiquetzal, keeper of flowers and weavers, ringed with marigolds. Someone has left a spindle and a fresh pot at her feet.");
+            LookAt("Look at the pyramid", new Vector3(-68f, 0f, -98f), "The quarter's own pyramid, three tiers of painted stone. On feast days the potters carry the first pot of the year up its steps.");
             // the well in the middle
             Round("WellRing", mStone, st, c, 1.0f, 0.75f, 20, 1f);
             Round("WellWater", Lit(null, C(20, 30, 34)), st, c + new Vector3(0f, 0.6f, 0f), 0.82f, 0.05f, 20, 1f, false);
             Block("WellPost", mWood, st, c.x - 1.1f, c.x - 0.95f, 0.75f, 2.2f, c.z - 0.08f, c.z + 0.08f, 1f, false);
             Block("WellPost", mWood, st, c.x + 0.95f, c.x + 1.1f, 0.75f, 2.2f, c.z - 0.08f, c.z + 0.08f, 1f, false);
             Block("WellBeam", mWood, st, c.x - 1.1f, c.x + 1.1f, 2.1f, 2.25f, c.z - 0.08f, c.z + 0.08f, 1f, false);
+            LookAt("Look at the well", c + new Vector3(1.6f, 0f, 1.2f), "A deep stone well with a wooden beam across it. The rope is worn smooth, and the water smells faintly of clay.");
             // marigold planters at the corners, benches along the north and south sides
             for (int k = 0; k < 4; k++)
             {

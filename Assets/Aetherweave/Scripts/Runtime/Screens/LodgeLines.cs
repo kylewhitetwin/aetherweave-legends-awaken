@@ -70,6 +70,24 @@ namespace Aetherweave
             L(Emotion.Embarrassed, "I talk to the seedlings. Lumen says it's normal. Lumen also talks to his drum, so."),
         };
 
+        /// <summary>Ozric at home in the potters' quarter (evening). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] OzricHome =
+        {
+            L(Emotion.Happy, "Ah, a guest! Sit, sit. Not on the toad. He bites when he's sat on, and frankly so would I."),
+            L(Emotion.Neutral, "The kettle's been on since the fen flooded. Three hundred years, give or take. It's very nearly ready."),
+            L(Emotion.Serious, "Don't open the jar with the knot on it. Or the one without. Actually, just admire them from there."),
+            L(Emotion.Sad, "Wren used to sweep in here every morning. I've left the broom where she kept it. Habit."),
+        };
+
+        /// <summary>Toma in his lantern workshop in the potters' quarter (morning). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] TomaWorkshop =
+        {
+            L(Emotion.Happy, "Morning, Weaver! Mind the paper, it's still drying. And the glue. And the other glue."),
+            L(Emotion.Neutral, "Every lantern in the market came through that door. Most of them came back through it too. Repairs."),
+            L(Emotion.Embarrassed, "I name them all. That one's Ember. That one's also Ember. I ran out of names in the spring."),
+            L(Emotion.Serious, "Hold it up to the light. See the little fox in the corner? That's how you know it's one of mine."),
+        };
+
         /// <summary>His lines for the time of day (null if he has none).</summary>
         public static Line[] For(string id, bool night)
         {
