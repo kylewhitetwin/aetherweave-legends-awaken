@@ -46,7 +46,8 @@ namespace Aetherweave
             waterGates.Clear();
             var wg = new Vector2[WaterGateAt.Length];
             for (int k = 0; k < wg.Length; k++) wg[k] = new Vector2(WaterGateAt[k] - WaterGateHalf, WaterGateAt[k] + WaterGateHalf);
-            WallSide(st, s, true, -WallX - WallThick, -WallX, WallZS - WallThick, WallZN + WallThick, -1, WestGates, wg, new Vector2(-29.4f, -27.8f));
+            WallSide(st, s, true, -WallX - WallThick, -WallX, WallZS - WallThick, WallZN + WallThick, -1, WestGates, wg, new Vector2(-29.4f, -27.8f),
+                new[] { new Vector2(LTz0, LTz1), new Vector2(LSz0 + 6.8f, LSz0 + 8.4f) });   // Lucien's moon terrace and its stair
             WallSide(st, s, true, WallX, WallX + WallThick, WallZS - WallThick, WallZN + WallThick, 1, EastGates, wg, new Vector2(3.8f, 5.4f));
             WallSide(st, s, false, WallZN, WallZN + WallThick, -WallX, WallX, 1, NorthGates, wg, new Vector2(11.8f, 13.4f));
             WallSide(st, s, false, WallZS - WallThick, WallZS, -WallX, WallX, -1, SouthGates, wg, new Vector2(11.8f, 13.4f));
@@ -78,7 +79,7 @@ namespace Aetherweave
 
         /// <summary>One wall: a run along z (alongZ) or x, solid between the gate openings, with a lintel over each
         /// opening so the walk goes on over it, merlons on the outside (outward -1 or +1), barriers on both top edges.</summary>
-        void WallSide(Transform st, Transform live, bool alongZ, float a0, float a1, float from, float to, int outward, Vector2[] gates, Vector2[] waters, Vector2 stairGap)
+        void WallSide(Transform st, Transform live, bool alongZ, float a0, float a1, float from, float to, int outward, Vector2[] gates, Vector2[] waters, Vector2 stairGap, Vector2[] moreGaps = null)
         {
             // a0..a1: the wall's thickness on the cross axis; from..to: its run
             var openings = new List<Vector2>(gates); openings.AddRange(waters);
@@ -127,7 +128,8 @@ namespace Aetherweave
             // barriers along both top edges (the inner one is open where a stair arrives; WallStair adds its own sides)
             float inner0 = outward < 0 ? a1 - 0.3f : a0, inner1 = outward < 0 ? a1 : a0 + 0.3f;
             WallBarrier(alongZ, outer0, outer1, from, to);
-            WallBarrier(alongZ, inner0, inner1, from, stairGap.x); WallBarrier(alongZ, inner0, inner1, stairGap.y, to);
+            var gaps = new List<Vector2> { stairGap }; if (moreGaps != null) gaps.AddRange(moreGaps);
+            foreach (var r in CutRuns(from, to, gaps.ToArray())) WallBarrier(alongZ, inner0, inner1, r.x, r.y);
         }
 
         void WallBlock(Transform st, bool alongZ, float a0, float a1, float b0, float b1, float y0, float y1, string name, Material m = null)

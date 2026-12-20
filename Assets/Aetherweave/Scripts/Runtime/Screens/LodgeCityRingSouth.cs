@@ -20,7 +20,8 @@ namespace Aetherweave
         const float RSCauseway0 = -2f, RSCauseway1 = 2f;
         static readonly float[] RSCrossLanes = { -130f, -84f, -32f, 60f, 100f, 136f };
         static readonly Vector2[] RSGateCanals = { new Vector2(-102.5f, -97.5f), new Vector2(87.5f, 92.5f) };
-        static readonly Vector2 RSMarket = new Vector2(-62f, -46f), RSCorin = new Vector2(-22f, -12f), RSBath = new Vector2(12f, 48f);
+        static readonly Vector2 RSMarket = new Vector2(-62f, -46f), RSCorin = new Vector2(-22f, -12f), RSBath = new Vector2(12f, 48f), RSBart = new Vector2(-45f, -36f);
+        static bool InBartWorkshop(Vector3 p) { return p.x > RSBart.x && p.x < RSBart.y && p.z > WallZS + 15f && p.z < WallZS + 22f && p.y < 3f; }
         static readonly Vector2 RSStairApron = new Vector2(RSCauseway1, 14f);   // the South gate's stair runs east along the wall from x 5
         static readonly Vector2[] RSQuarterBridges = { new Vector2(-112f, -108f), new Vector2(-80f, -76f), new Vector2(70f, 74f), new Vector2(126f, 130f) };
 
@@ -271,6 +272,8 @@ namespace Aetherweave
                     v += 15.5f;
                 }
             }
+            // Bartholomew's armourer's workshop, facing the lane (approved 20 Dec, "Bartholomew and Lucien: personal areas")
+            list.Add(MakeSlot(sd.P(22f, (RSBart.x + RSBart.y) * 0.5f), sd.YawFacing(true), RSBart.y - RSBart.x, 7f, 4.4f, 0, "bartholomew"));
             // Corin's clinic, facing the lane
             list.Add(MakeSlot(sd.P(22f, (RSCorin.x + RSCorin.y) * 0.5f), sd.YawFacing(true), RSCorin.y - RSCorin.x, 7f, 4.2f, 0, "corin"));
             return list;
@@ -290,7 +293,7 @@ namespace Aetherweave
             {
                 if ((h.front.x < 0f) != west) continue;
                 var wm = mats[n++ % mats.Length];
-                if (h.special == "corin") { HeroHome(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.special); continue; }
+                if (h.special == "corin" || h.special == "bartholomew") { HeroHome(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.special); continue; }
                 House(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.seed, detail, true);
                 if (h.special == "court") Courtyard(st, sd, h.front.x - 3f, h.seed);
                 if (Quality >= 1 && h.special == "garden") RoofGarden(st, h);

@@ -1187,6 +1187,33 @@ namespace Aetherweave
                 s.LookAt("Look at the compass", hs.TransformPoint(new Vector3(tx, 0f, d - t - 2.2f)), "A brass compass, old and dented. The needle still points true. It was his father's, the only thing that came back from the wreck.");
             }
 
+            public static void Bartholomew(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
+            {
+                // a long workbench with tools in a row, an anvil, a rack of armour with name cloths, a box of latches,
+                // Pip's stool with a wooden sword, a whetstone
+                s.LBlock("Workbench", s.mWood, hs, -hw + t + 0.1f, hw - t - 1.6f, 0.85f, 0.95f, d - t - 0.9f, d - t - 0.1f, 1f);
+                for (int k = 0; k < 6; k++) s.LBlock("Tool", s.mStoneDark, hs, -hw + t + 0.4f + k * 0.45f, -hw + t + 0.46f + k * 0.45f, 0.95f, 0.98f, d - t - 0.7f, d - t - 0.7f + 0.15f + k * 0.04f, 1f, false);
+                s.LBlock("AnvilStump", s.mWood, hs, -0.4f, 0.1f, 0f, 0.55f, 2.0f, 2.5f, 1f);
+                s.LBlock("Anvil", s.mStoneDark, hs, -0.5f, 0.2f, 0.55f, 0.8f, 2.1f, 2.4f, 1f);
+                s.LBlock("ArmourRack", s.mWood, hs, hw - t - 0.4f, hw - t - 0.1f, 0f, 1.9f, 1.0f, 4.6f, 1f);
+                Color[] tags = { C(200, 60, 60), C(60, 120, 180), C(230, 200, 90), C(90, 150, 80) };
+                for (int k = 0; k < 4; k++)
+                {
+                    var plate = s.Piece("Breastplate", Meshes.Rock(0.3f, 2600 + k, 0.1f), Lit(null, C(150, 150, 160)), hs);
+                    plate.transform.localPosition = new Vector3(hw - t - 0.55f, 1.25f, 1.4f + k * 0.85f); plate.transform.localScale = new Vector3(0.5f, 1.2f, 1f);
+                    s.LBlock("NameCloth", Lit(CityTex.Cloth(), tags[k]), hs, hw - t - 0.72f, hw - t - 0.68f, 1.5f, 1.75f, 1.3f + k * 0.85f, 1.42f + k * 0.85f, 1f, false);
+                }
+                s.LBlock("LatchBox", s.mWood, hs, -hw + t + 0.2f, -hw + t + 0.8f, 0f, 0.35f, 1.0f, 1.5f, 1f);
+                s.LBlock("PipStool", s.mWood, hs, 0.6f, 1.0f, 0f, 0.4f, 2.0f, 2.4f, 1f);
+                s.LBlock("WoodenSword", s.mWood, hs, 1.02f, 1.06f, 0f, 0.7f, 2.15f, 2.25f, 1f, false);
+                s.Round("Whetstone", s.mStoneDark, hs, hs.TransformPoint(new Vector3(hw - t - 2.0f, 0f, d - t - 0.5f)), 0.25f, 0.6f, 12, 1f);
+                // approved 20 Dec ("Bartholomew and Lucien: personal areas")
+                s.LookAt("Look at the workbench", hs.TransformPoint(new Vector3(-0.8f, 0f, d - t - 1.6f)), "Tools laid out in a straight row, largest to smallest. Nothing is out of place. Nothing would dare.");
+                s.LookAt("Look at the armour rack", hs.TransformPoint(new Vector3(hw - t - 1.4f, 0f, 3.2f)), "Breastplates and greaves from half the guard, each with a scrap of cloth tied on, naming its owner.");
+                s.LookAt("Look at the latches", hs.TransformPoint(new Vector3(-hw + t + 1.4f, 0f, 1.3f)), "A box of latches and hinges, oiled and sorted. Every loose door in the ring ends up here eventually.");
+                s.LookAt("Look at Pip's stool", hs.TransformPoint(new Vector3(0.8f, 0f, 1.4f)), "A small stool by the bench, worn smooth. A child's wooden sword leans against it.");
+            }
+
             public static void Corin(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
             {
                 // a second cot for patients, clean bandages folded on a shelf, yarrow drying from a beam, jars of salve, a basin

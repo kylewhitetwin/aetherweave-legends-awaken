@@ -128,6 +128,7 @@ namespace Aetherweave
             Merge(st);
             NameRoom("The West Ring", -WallX, -WallX + 32f, RWs0, RWn1, -1.5f, 6f);
             RingWestLooks(sd);
+            BuildMoonTerrace(s);
 
             // canoes: one at each water gate, out through the gate to a landing on the fields
             RingCanoe(s, sd, 84f, 90f, new Vector3(-193.6f, 0f, 93.5f), "To the north-west fields");
@@ -197,7 +198,7 @@ namespace Aetherweave
             foreach (var part in new[] { new Vector2(RWs0, RWs1), new Vector2(RWn0, RWn1) })
             {
                 // garden houses along the wall, fronts on the quay walk (not over the gate canals, the grove or the stair landing)
-                var gcuts = new List<Vector2>(RWGateCanals) { RWGrove, new Vector2(-31f, -18f), new Vector2(39.4f, 48f) };   // the West gate's stair; Thane's home
+                var gcuts = new List<Vector2>(RWGateCanals) { RWGrove, new Vector2(-31f, -18f), new Vector2(39.4f, 48f), new Vector2(LTz0 - 1f, LSz0 + 9.4f) };   // the West gate's stair; Thane's home; under Lucien's terrace and its stair
                 foreach (var r in CutRuns(part.x, part.y, gcuts.ToArray()))
                 {
                     float v = r.x + 0.4f;
@@ -257,6 +258,49 @@ namespace Aetherweave
             else BuildRingWestMarket(st, live, sd);
             PlaceCitizen(live, north ? "noblewoman_macaw" : "farmer_deer", sd.P(26f, north ? 80f : -100f), 4f);
             Merge(st);
+        }
+
+        // Lucien's moon terrace (approved 20 Dec, "Bartholomew and Lucien: personal areas"): built out from the top of the west
+        // wall over the north-west ring's garden strip, facing east over the city; its own stair runs up the wall just north
+        const float LTz0 = 118f, LTz1 = 126f, LTx1 = -WallX + 5.5f, LSz0 = 128f;
+        static bool OnMoonTerrace(Vector3 p) { return p.x > -WallX - 0.5f && p.x < LTx1 && p.z > LTz0 && p.z < LTz1 && p.y > CityWallH - 0.8f; }
+
+        void BuildMoonTerrace(Transform s)
+        {
+            var st = Holder(s, "MoonTerrace");
+            float y = CityWallH, x0 = -WallX, x1 = LTx1;
+            Block("TerraceFloor", mStone, st, x0, x1, y - 0.4f, y, LTz0, LTz1, 2f);
+            Block("TerraceEdge", mFrieze, st, x0, x1 + 0.05f, y - 0.4f, y - 0.1f, LTz0 - 0.05f, LTz1 + 0.05f, 0.6f, false);
+            foreach (float pz in new[] { LTz0 + 1f, LTz1 - 1f }) Block("TerracePillar", mStone, st, x1 - 0.9f, x1 - 0.3f, 0f, y - 0.4f, pz - 0.3f, pz + 0.3f, 1f);
+            // a low parapet on the three open sides
+            Block("Parapet", mStone, st, x1 - 0.3f, x1, y, y + 0.6f, LTz0, LTz1, 1f); Barrier(x1 - 0.3f, x1, y, y + 1.6f, LTz0, LTz1);
+            Block("Parapet", mStone, st, x0, x1, y, y + 0.6f, LTz0 - 0.3f, LTz0, 1f); Barrier(x0, x1, y, y + 1.6f, LTz0 - 0.3f, LTz0);
+            Block("Parapet", mStone, st, x0, x1, y, y + 0.6f, LTz1, LTz1 + 0.3f, 1f); Barrier(x0, x1, y, y + 1.6f, LTz1, LTz1 + 0.3f);
+            // white roses in pots along the parapet
+            var white = Lit(null, C(248, 246, 240)); var leaf = Lit(null, C(60, 110, 60)); var pot = Lit(CityTex.Plaster(), C(170, 110, 76));
+            for (int k = 0; k < 5; k++)
+            {
+                var at = new Vector3(x1 - 0.7f, y, LTz0 + 0.9f + k * 1.55f);
+                Round("RosePot", pot, st, at, 0.22f, 0.35f, 10, 1f, false);
+                var bush = Piece("RoseLeaves", Meshes.Rock(0.3f, 2500 + k, 0.3f), leaf, st); bush.transform.position = at + new Vector3(0f, 0.55f, 0f);
+                for (int j = 0; j < 3; j++) { var r = Piece("WhiteRose", Meshes.Rock(0.08f, 2510 + k * 3 + j, 0.2f), white, st); r.transform.position = at + new Vector3(Mathf.Sin(j * 2.1f) * 0.18f, 0.72f + j * 0.05f, Mathf.Cos(j * 2.1f) * 0.18f); }
+            }
+            // the kneeling stone, worn in two places, and two low lanterns
+            Block("KneelingStone", mStoneDark, st, x0 + 2.2f, x0 + 3.0f, y, y + 0.12f, (LTz0 + LTz1) * 0.5f - 0.5f, (LTz0 + LTz1) * 0.5f + 0.5f, 1f, false);
+            foreach (float lz in new[] { LTz0 + 0.6f, LTz1 - 0.6f })
+            {
+                Block("LanternPost", mWood, st, x0 + 0.6f, x0 + 0.75f, y, y + 1.1f, lz - 0.07f, lz + 0.07f, 1f, false);
+                Torch(st, new Vector3(x0 + 0.68f, y + 1.25f, lz), 6f, 0.45f, y);
+            }
+            // the stair up the inside of the wall, just north of the terrace
+            WallStair(st, true, -WallX, LSz0, 1);
+            NameRoom("Lucien's Moon Terrace", x0, x1, LTz0, LTz1, CityWallH - 1f, CityWallH + 4f);
+            // approved 20 Dec ("Bartholomew and Lucien: personal areas")
+            float mz = (LTz0 + LTz1) * 0.5f;
+            LookAt("Look at the white roses", new Vector3(x1 - 1.4f, y, LTz0 + 2.4f), "White roses in clay pots, pale as moonlight. Nobody else in the city grows them. He waters them by hand.");
+            LookAt("Look at the kneeling stone", new Vector3(x0 + 3.6f, y, mz), "A flat stone worn smooth in two places, just where knees would go. He kneels here by choice.");
+            LookAt("Look at the view", new Vector3(x1 - 1.4f, y, LTz1 - 2.2f), "The whole city spread out below: canals silver, roofs dark, the temple fires small and orange.");
+            LookAt("Look at the lanterns", new Vector3(x0 + 1.4f, y, LTz0 + 1.2f), "Two lanterns, lit at dusk. He keeps them low, so they don't outshine the moon.");
         }
 
         static bool InRingSchool(Vector3 p) { return p.x > -169f && p.x < -161f && p.z > 4f && p.z < 18f && p.y < 3f; }

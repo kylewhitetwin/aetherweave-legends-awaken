@@ -71,6 +71,20 @@ namespace Aetherweave
         };
 
         /// <summary>Ozric at home in the potters' quarter (evening). Approved by the owner 20 Dec.</summary>
+        // Bartholomew and Lucien, approved by the owner 20 Dec ("Bartholomew and Lucien: personal areas")
+        public static readonly Line[] BartWorkshop =
+        {
+            L(Emotion.Neutral, "A strap, a rivet, a little patience. Most broken things only want attention."),
+            L(Emotion.Happy, "Pip comes by after his lessons. He hands me the wrong tool every time. I use it anyway."),
+            L(Emotion.Serious, "If your door rattles, bring me the latch. A rattling door is a door that will fail you."),
+        };
+        public static readonly Line[] LucienTerrace =
+        {
+            L(Emotion.Happy, "Good evening, Weaver. And good evening to the moon, too."),
+            L(Emotion.Happy, "A cat climbed up here last night. It ignored me completely. I've never felt more welcome."),
+            L(Emotion.Neutral, "Every bow I make here, I make because I want to. That's new. I'm still getting used to it."),
+        };
+
         // bath visits, approved by the owner 20 Dec ("Bath visits: lines for approval")
         public static readonly System.Collections.Generic.Dictionary<string, Line[]> Bath = new System.Collections.Generic.Dictionary<string, Line[]>
         {

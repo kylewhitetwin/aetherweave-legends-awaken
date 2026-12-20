@@ -608,6 +608,19 @@ namespace Aetherweave
 
             d["bartholomew"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Bartholomew and Lucien: personal areas")
+                { "bart_workshop", Sc("bartholomew",
+                    "~The workshop smells of oil and leather. Bartholomew is bent over a dented breastplate, tapping it smooth.",
+                    "N:Weaver. Good. Hold this steady. Both hands. It won't bite.",
+                    "~You hold the plate. He works the dent out with small, patient strokes.",
+                    "S:This belonged to a young guard. He took a blow meant for a child at the market. The plate held.",
+                    "S:That's all armour is for. To hold, so someone else can stand.",
+                    "?He finishes and runs a thumb over the mended spot.|You're good at this.|Who mends your armour?",
+                    "1>N:I've had practice. Too much of it, for a while. Now I mend what I'm proud of.",
+                    "2>~He is quiet for a moment.",
+                    "2>N:No one, for a long time. Pip has started trying. He's very bad at it. I let him.",
+                    "~He sets the plate on the rack, ties on its scrap of cloth, and nods once.",
+                    "H:Thank you, Weaver. Come back when something of yours is broken. Or when nothing is.") },
                 { "tavern", Sc("bartholomew",
                     "~Bartholomew sets his shield against the wall within reach, then sits. Even off duty, he sits like a sentry.",
                     "N:A plain table and a hot meal. In my homeland we called this a knight's feast. We were not a fanciful people.",
@@ -1279,6 +1292,19 @@ namespace Aetherweave
 
             d["lucien"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Bartholomew and Lucien: personal areas")
+                { "lucien_terrace", Sc("lucien",
+                    "~The moon is full and low. Lucien stands at the parapet, very straight, looking up.",
+                    "H:You found the stair. Most people give up halfway. Come, there's room.",
+                    "~He turns to the moon and bows: slow, careful, from the heart.",
+                    "S:When Aldent held us, every bow was an order. I bowed to men I would have fought.",
+                    "N:Here, I bow to what I choose. The moon. The roses. A cat, sometimes, if it allows.",
+                    "?He glances at you.|Show me how.|Who taught you to bow?",
+                    "1>~He corrects your shoulders, then your chin, with great seriousness.",
+                    "1>N:Better. Now mean it. That's the hard part.",
+                    "2>N:My mother. She said a bow is a promise you make with your whole body.",
+                    "~You stand side by side for a while. The city is quiet below. A bell rings somewhere in the south.",
+                    "H:Thank you for climbing up, Weaver. The moon is good company. So are you.") },
                 { "tavern", Sc("lucien",
                     "~Sir Lucien bows to Griff, to the regulars, to the cat by the hearth, and finally to you.",
                     "H:My lady, my lord, my Weaver. A good evening to you. And to you, sir cat.",

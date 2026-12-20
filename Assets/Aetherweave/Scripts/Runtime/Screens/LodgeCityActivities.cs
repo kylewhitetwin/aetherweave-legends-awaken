@@ -83,6 +83,9 @@ namespace Aetherweave
             if (id == "brannoc" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-43f, 0f, 163.5f, 180f, 0.4f); return true; }
             if (id == "griff" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-15.4f, 0f, 164f, 90f, 0.4f); return true; }
             if (id == "ishan" && HeroCityHours.IsOut(id)) { sp = new SpotDef(148.6f, 2.4f, 164.8f, 0f, 0.3f); return true; }
+            // Bartholomew in his workshop in the quiet morning and the evening; Lucien on his moon terrace at night
+            if (id == "bartholomew" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-40.5f, 0f, -155.5f, 0f, 0.4f); return true; }
+            if (id == "lucien" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-178.4f, CityWallH, 122f, 90f, 0.3f); return true; }
             // Corin opens his clinic in the morning
             if (id == "corin" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-17f, 0f, -155.6f, 0f, 0.4f); return true; }
             // Kesh haggles at the east market in the evening; Aurelian sits on his water steps in the afternoon

@@ -3204,6 +3204,8 @@ namespace Aetherweave
                       : LodgeLines.Bath.ContainsKey(s.c.id) && BathingNow(s.c.id) && InGreatBathhouse(s.root.position) ? LodgeLines.Bath[s.c.id]
                       : s.c.id == "kesh" && InGreatBathhouse(s.root.position) ? LodgeLines.KeshBath
                       : s.c.id == "durgan" && InGreatBathhouse(s.root.position) ? LodgeLines.DurganBath
+                      : s.c.id == "bartholomew" && InBartWorkshop(s.root.position) ? LodgeLines.BartWorkshop
+                      : s.c.id == "lucien" && OnMoonTerrace(s.root.position) ? LodgeLines.LucienTerrace
                       : s.c.id == "corin" && InCorinClinic(s.root.position) ? LodgeLines.CorinClinic
                       : s.c.id == "kesh" && InEastMarket(s.root.position) ? LodgeLines.KeshMarket
                       : s.c.id == "aurelian" && OnAurelianSteps(s.root.position) ? LodgeLines.AurelianSteps
