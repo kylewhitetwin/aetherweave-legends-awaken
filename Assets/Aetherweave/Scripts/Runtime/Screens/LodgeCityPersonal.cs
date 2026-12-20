@@ -418,14 +418,15 @@ namespace Aetherweave
             Block("Causeway", mStoneDark, st, ShoreX - 0.5f, CwX1, -6f, -0.01f, CwZ0, CwZ1, 3f);
             Block("CausewayTop", mPaving, st, ShoreX - 0.5f, CwX1, -0.01f, 0f, CwZ0, CwZ1, 3f, false);
             // the south wall, open at Linden's garden and at the two bridges down into the potters' quarter
-            float[] cuts = { ShoreX, LGx0, LGx1, -182f, -180.5f, -128f, -124f, -104f, -100f, CwX1 };   // also open at the West gate's stair landing
+            // also open where the west ring's garden strip, quay walk and lane meet it
+            float[] cuts = { ShoreX, LGx0, LGx1, -182f, -174f, -158f, -154f, -128f, -124f, -104f, -100f, CwX1 };
             for (int k = 0; k + 1 < cuts.Length; k += 2)
             {
                 Block("CausewayWallS", mStone, st, cuts[k], cuts[k + 1], 0f, 0.5f, CwZ0, CwZ0 + 0.3f, 2f);
                 Barrier(cuts[k], cuts[k + 1], 0f, 1.6f, CwZ0 - 0.3f, CwZ0);
             }
             // the north wall, open at the canoe pier and at the two humped bridges up into the feather-workers' quarter
-            float[] cutsN = { ShoreX, -128f, -124f, -104f, -100f, -53.2f, -51.6f, CwX1 };
+            float[] cutsN = { ShoreX, -178f, -174f, -158f, -154f, -128f, -124f, -104f, -100f, -53.2f, -51.6f, CwX1 };   // and at the west ring's humped bridges
             for (int k = 0; k + 1 < cutsN.Length; k += 2)
             {
                 Block("CausewayWallN", mStone, st, cutsN[k], cutsN[k + 1], 0f, 0.5f, CwZ1 - 0.3f, CwZ1, 2f);

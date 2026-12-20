@@ -101,7 +101,7 @@ namespace Aetherweave
             // north edge: bridges up to the West Causeway at the two cross streets x -128 and -104
             QuayX(st, SWx0, -128f, SWz1, true); QuayX(st, -124f, -104f, SWz1, true);
             QuayX(st, SWx0, SWx1, SWz0, false);
-            QuayZ(st, SWx0, SWz0, SWz1, false);
+            foreach (var r in CutRuns(SWz0, SWz1, new[] { new Vector2(-114f, -110f), new Vector2(-58f, -54f) })) QuayZ(st, SWx0, r.x, r.y, false);   // open at the bridges from the west ring
             QuayX(st, SWReynX, SWx1, SWReynZ, true);   // facing Reyn's water
             QuayZ(st, SWReynX, SWReynZ, SWz1, true);
             // east edge facing the temple plaza: open at the two bridges (z -86..-82 and -114..-110)
@@ -336,7 +336,7 @@ namespace Aetherweave
             // quays: open at the two humped bridges down to the West Causeway (x -128 and -104)
             QuayX(st, NWx0, -128f, NWz0, false); QuayX(st, -124f, -104f, NWz0, false); QuayX(st, -100f, NWx1, NWz0, false);
             QuayX(st, NWx0, NWx1, NWz1, true);
-            QuayZ(st, NWx0, NWz0, NWz1, false);
+            foreach (var r in CutRuns(NWz0, NWz1, new[] { new Vector2(34f, 38f), new Vector2(118f, 122f) })) QuayZ(st, NWx0, r.x, r.y, false);   // open at the bridges from the west ring
             QuayZ(st, NWx1, NWz0, NWz1, true);
             for (int k = 0; k < 2; k++) HumpBridge(st, k == 0 ? -128f : -104f, CwZ1, NWz0);
             Merge(st);
@@ -1182,6 +1182,44 @@ namespace Aetherweave
                 s.LookAt("Look at the sea chest", hs.TransformPoint(new Vector3(hw - t - 0.85f, 0f, 2.3f)), "A battered sea chest with a brass band. It has two bottoms. Possibly three. Marrek won't say.");
                 s.LookAt("Look at the model boats", hs.TransformPoint(new Vector3(-hw + t + 1.1f, 0f, 1.6f)), "Tiny carved boats along the shelf, every one a ship he once sailed on. One is painted black and has no name.");
                 s.LookAt("Look at the compass", hs.TransformPoint(new Vector3(tx, 0f, d - t - 2.2f)), "A brass compass, old and dented. The needle still points true. It was his father's, the only thing that came back from the wreck.");
+            }
+
+            public static void Thane(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
+            {
+                // a bowl of acorns, seedlings in pots on the sill, an oakwarden's staff by the door, a bark map of the old grove
+                s.Round("AcornBowl", Lit(CityTex.Wood(), C(150, 110, 70)), hs, hs.TransformPoint(new Vector3(tx, 0.8f, d - t - 1.0f)), 0.18f, 0.08f, 12, 1f, false);
+                for (int k = 0; k < 6; k++)
+                {
+                    var acorn = s.Piece("Acorn", Meshes.Rock(0.035f, 1800 + k, 0.1f), Lit(null, C(130, 90, 50)), hs);
+                    acorn.transform.position = hs.TransformPoint(new Vector3(tx - 0.08f + (k % 3) * 0.08f, 0.9f, d - t - 1.04f + (k / 3) * 0.08f));
+                }
+                for (int k = 0; k < 4; k++)
+                {
+                    var at = hs.TransformPoint(new Vector3(-hw + t + 0.5f + k * 0.5f, 0.9f, 0.35f));
+                    s.Round("SeedlingPot", Lit(CityTex.Plaster(), C(170, 110, 76)), hs, at, 0.12f, 0.16f, 10, 1f, false);
+                    var sp = s.Piece("Seedling", Meshes.Rock(0.09f, 1810 + k, 0.3f), Lit(null, C(90, 150, 70)), hs); sp.transform.position = at + new Vector3(0f, 0.24f, 0f);
+                }
+                s.LBlock("Staff", Lit(CityTex.Wood(), C(110, 80, 50)), hs, hw - t - 0.35f, hw - t - 0.27f, 0f, 1.9f, 0.5f, 0.58f, 1f);
+                var map = s.Piece("BarkMap", Meshes.Quad(0.8f, 0.6f, 0f), Lit(CityTex.Wood(), C(150, 116, 80)), hs);
+                map.transform.localPosition = new Vector3(0f, 1.7f, d - t - 0.02f); map.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+            }
+
+            public static void Elden(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
+            {
+                // stacks of books and bark-paper folds, a copying desk with two open books side by side, ink, a lamp, slates
+                for (int k = 0; k < 5; k++)
+                    s.LBlock("BookStack", Lit(CityTex.Plaster(), k % 2 == 0 ? C(150, 90, 60) : C(120, 100, 70)), hs, -hw + t + 0.1f, -hw + t + 0.6f, 0f, 0.4f + k * 0.15f, 0.8f + k * 0.55f, 1.2f + k * 0.55f, 1f);
+                for (int pg = 0; pg < 2; pg++)
+                {
+                    var page = s.Piece("CopyPage", Meshes.FlatQuad(0.3f, 0.4f), Lit(PersonalTex.LedgerPage(pg), Color.white), hs);
+                    page.transform.position = hs.TransformPoint(new Vector3(tx - 0.35f + pg * 0.36f, 0.82f, d - t - 1.1f));
+                }
+                s.Round("InkPot", Lit(null, C(30, 30, 40)), hs, hs.TransformPoint(new Vector3(tx + 0.45f, 0.8f, d - t - 0.8f)), 0.05f, 0.07f, 8, 1f, false);
+                for (int k = 0; k < 4; k++)
+                {
+                    var slate = s.Piece("Slate", Meshes.Quad(0.4f, 0.3f, 0.15f), Lit(null, C(50, 54, 52)), hs);
+                    slate.transform.localPosition = new Vector3(hw - t - 0.1f, 0.3f, 1.0f + k * 0.35f); slate.transform.localRotation = Quaternion.Euler(0f, -90f, 8f);
+                }
             }
 
             public static void Ozric(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)

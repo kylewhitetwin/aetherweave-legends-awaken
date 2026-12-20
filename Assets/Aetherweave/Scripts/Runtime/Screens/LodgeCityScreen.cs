@@ -960,6 +960,7 @@ namespace Aetherweave
             BuildQuarterSE(root);
             BuildQuarterNE(root);
             BuildWallsAndGates(root);
+            BuildRingWest(root);
 
             // smaller pyramids and a ring of houses on islands around the palace
             // (the south-west pyramid is now the potters' quarter's own, LodgeCityQuarters)
@@ -1711,6 +1712,7 @@ namespace Aetherweave
             public Vector3[] route = Route; public Vector3 dockA = StreetsDock, dockB = MarketDock; public float yawA = 90f, yawB = 270f;
             public string trip = "On the canals";
             public float speed = 4.6f;
+            public float gateAt = float.NaN;   // a ring canoe: the water gate it passes through (it waits while that gate is shut)
         }
         readonly List<CanoeBoat> canoes = new List<CanoeBoat>();
 
@@ -2463,6 +2465,7 @@ namespace Aetherweave
         {
             if (photo) return;
             if (sitting != null && near == null) { StandUp(); return; }
+            if (dockCanoe != null && !float.IsNaN(dockCanoe.gateAt) && !WaterGateOpenNear(dockCanoe.route[2])) { GameRoot.I.Toast("The water gate is shut. Its winch is on the wall walk above it."); return; }
             if (dockCanoe != null) StartRide(dockCanoe);
             else if (nearBoard != null) ShowTravel();
             else if (near != null) StartTalk(near);

@@ -52,7 +52,7 @@ namespace Aetherweave
             WallSide(st, s, false, WallZS - WallThick, WallZS, -WallX, WallX, -1, SouthGates, wg, new Vector2(11.8f, 13.4f));
             // the stairs up, beside each gate, on the inside, each with a little landing joining it to its causeway
             WallStair(st, true, -WallX, -21f, -1);            // west: south of the gate (the canoe to Bram's yard runs north of the causeway)
-            Block("StairLink", mStoneDark, st, -WallX, -WallX + 1.5f, -6f, 0f, -21f, CwZ0, 2f); Barrier(-WallX + 1.5f, -WallX + 1.8f, 0f, 1.6f, -21f, CwZ0);
+            // (the west ring's garden strip is the stair's landing now, LodgeCityRing)
             WallStair(st, true, WallX, -3f, 1);              // east: north of the gate
             Block("StairLink", mStoneDark, st, WallX - 1.5f, WallX, -6f, 0f, EcZ1, -3f, 2f); Barrier(WallX - 1.8f, WallX - 1.5f, 0f, 1.6f, EcZ1, -3f);
             WallStair(st, false, WallZN, 5f, 1);             // north: east of the gate
@@ -203,6 +203,12 @@ namespace Aetherweave
             // the east side, open from gap0 to gap1 where a stair's landing joins it
             var runs = gap1 > gap0 ? new[] { new Vector2(z0, gap0), new Vector2(gap1, z1) } : new[] { new Vector2(z0, z1) };
             foreach (var r in runs) { if (r.y <= r.x) continue; Block("CausewayWall", mStone, st, x1 - 0.3f, x1, 0f, 0.5f, r.x, r.y, 2f); Barrier(x1, x1 + 0.3f, 0f, 1.6f, r.x, r.y); }
+        }
+
+        bool WaterGateOpenNear(Vector3 p)
+        {
+            foreach (var g in waterGates) if (g.grille != null && (new Vector2(g.grille.position.x - p.x, g.grille.position.z - p.z)).magnitude < 8f) return g.open;
+            return true;
         }
 
         /// <summary>The water gates rise by day and drop at night, unless you've worked a winch this visit.</summary>
