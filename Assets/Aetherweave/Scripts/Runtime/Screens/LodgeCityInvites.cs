@@ -31,7 +31,19 @@ namespace Aetherweave
             new Outing { id = "stars", name = "Stargazing from the gatehouse", place = "Gatehouse Lookout", nightOnly = true, you = new Vector3(-8.2f, 7f, -48.2f), youFace = 120f, him = new Vector3(-6.4f, 7f, -49.6f), hisFace = -60f },
             new Outing { id = "bath", name = "The bathhouse", place = "Bathhouse", bondNeeded = 3, you = new Vector3(-25.0f, 0f, -24.8f), youFace = 180f, him = new Vector3(-24.3f, 0f, -27.2f), hisFace = 0f },
             new Outing { id = "room", name = "Your room", place = "Your Room", bondNeeded = 5, you = new Vector3(0f, Upper, 24.6f), youFace = 0f, him = new Vector3(0f, Upper, 27.4f), hisFace = 180f },
+            // the younger heroes' own outings (bond 3), in place of the bathhouse
+            new Outing { id = "summit", name = "Sunrise on the temple summit", place = "Temple Summit", bondNeeded = 3, dayOnly = true, you = new Vector3(8f, TempleTop, -70.5f), youFace = 90f, him = new Vector3(10f, TempleTop, -71.6f), hisFace = -70f },
+            new Outing { id = "garden", name = "Planting in the garden", place = "Palace Courtyard", bondNeeded = 3, you = new Vector3(-12f, 0f, 2.6f), youFace = 0f, him = new Vector3(-10.6f, 0f, 3.1f), hisFace = -110f },
+            new Outing { id = "kites", name = "Kites on the causeway", place = "Causeway", bondNeeded = 3, dayOnly = true, you = new Vector3(-1.5f, 0f, -32f), youFace = 180f, him = new Vector3(1.2f, 0f, -33f), hisFace = -110f },
+            // and their favourite places (bond 5), in place of your room: one per hero
+            new Outing { id = "fav_tezca", name = "His favourite place", place = "The Sunwheel Ledge", bondNeeded = 5, you = new Vector3(-8.5f, TempleTop, -68.6f), youFace = 90f, him = new Vector3(-6.6f, TempleTop, -69.4f), hisFace = -90f },
+            new Outing { id = "fav_rowan", name = "His favourite place", place = "The Garden at Night", bondNeeded = 5, nightOnly = true, you = new Vector3(-14f, 0f, 6.9f), youFace = 90f, him = new Vector3(-12f, 0f, 7.0f), hisFace = -90f },
+            new Outing { id = "fav_pip", name = "His favourite place", place = "The Tavern Roof", bondNeeded = 5, you = new Vector3(37f, 5.65f, 18f), youFace = 270f, him = new Vector3(38.6f, 5.65f, 19.2f), hisFace = -110f },
         };
+
+        /// <summary>The younger heroes: never offered the bathhouse or your room, whatever scenes exist.</summary>
+        static readonly string[] Younger = { "tezca", "rowan", "pip" };
+        static bool IsYounger(string id) { return Array.IndexOf(Younger, id) >= 0; }
 
         static HangLine N(string text) { return new HangLine("", Emotion.Neutral, text); }   // narration
 
@@ -82,6 +94,7 @@ namespace Aetherweave
                 foreach (var o in Outings)
                 {
                     if (scenes == null || !scenes.ContainsKey(o.id)) continue;
+                    if ((o.id == "bath" || o.id == "room") && IsYounger(c.id)) continue;
                     string why = bond < o.bondNeeded ? "  (bond " + o.bondNeeded + ")" : o.nightOnly && !night ? "  (after dark)" : o.dayOnly && night ? "  (in daylight)" : "";
                     var oo = o;
                     var b = UI.Button(m, o.name + why, () => { GameRoot.I.CloseModal(); GameRoot.I.StartCoroutine(Go(s, oo, scenes[oo.id])); }, why == "" ? BtnStyle.Gold : BtnStyle.Dark, 24);

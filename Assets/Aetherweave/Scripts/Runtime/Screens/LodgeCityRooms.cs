@@ -37,7 +37,7 @@ namespace Aetherweave
             LBlock("WallS", mPlaster, s, x0 + t, x1 - t, 0f, h, z0, z0 + t, 3f, true);
             LBlock("WallN", mPlaster, s, x0 + t, x1 - t, 0f, h, z1 - t, z1, 3f, true);
             LBlock("Ceiling", mWood, s, x0 + t, x1 - t, h - 0.45f, h - 0.3f, z0 + t, z1 - t, 2f);
-            LBlock("Roof", mStone, s, x0 - 0.1f, x1 + 0.1f, h, h + 0.15f, z0 - 0.1f, z1 + 0.1f, 2f);
+            LBlock("Roof", mStone, s, x0 - 0.1f, x1 + 0.1f, h, h + 0.15f, z0 - 0.1f, z1 + 0.1f, 2f, true);   // solid: Pip's favourite place is up here
             // the red band round the outside, a strip on each face
             LBlock("Band", mRed, s, x0 - 0.05f, x0, 4.6f, h - 0.02f, z0 - 0.05f, z1 + 0.05f, 2f);
             LBlock("Band", mRed, s, x1, x1 + 0.05f, 4.6f, h - 0.02f, z0 - 0.05f, z1 + 0.05f, 2f);
