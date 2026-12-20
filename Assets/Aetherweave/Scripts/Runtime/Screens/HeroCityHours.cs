@@ -39,6 +39,8 @@ namespace Aetherweave
             new Entry("bartholomew", 6, 8, "Bartholomew's Workshop", "bart_workshop"),
             new Entry("bartholomew", 18, 20, "Bartholomew's Workshop", null),
             new Entry("lucien", 21, 23, "Lucien's Moon Terrace", "lucien_terrace"),
+            new Entry("lumen", 16, 18, "Lumen's Stage", "lumen_stage"),
+            new Entry("caelum", 17, 19, "Caelum's Pavilion", "caelum_pavilion"),
             new Entry("corin", 7, 10, "Corin's Clinic", "corin_bath"),
             new Entry("kesh", 18, 20, "The East Ring Market", "kesh_market"),
             new Entry("aurelian", 14, 16, "Aurelian's Water Steps", "aurelian_steps"),

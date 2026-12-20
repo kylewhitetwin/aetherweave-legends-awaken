@@ -1006,6 +1006,18 @@ namespace Aetherweave
 
             d["caelum"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Caelum and Lumen: personal areas")
+                { "caelum_pavilion", Sc("caelum",
+                    "~Lanterns are lit round the pavilion. Caelum is practising alone, light on his feet, ribbons stirring as he turns.",
+                    "H:Weaver! You've come for a lesson. Don't argue, it's written all over your face.",
+                    "N:Stand beside me. Watch my feet, not my face. Everyone watches my face.",
+                    "~He walks you through the steps of an old court dance: three steps, a turn, a bow. You copy him, mostly.",
+                    "S:At court, I danced to be seen. To be chosen. To stay out of trouble. Then my house fell, and nobody asked me to dance again.",
+                    "?He spins once, neat and quick, then looks at you.|Again, from the top.|Why keep dancing?",
+                    "1>H:Ha! A willing pupil. My favourite kind. Left foot. No, your other left.",
+                    "2>N:Because no one is watching now. Well. You are. But you're honest. That's different.",
+                    "~Somewhere nearby, Lumen starts to play. Caelum's whole face changes.",
+                    "H:Oh, he's playing the quick one. Come, Weaver. One more time, and this time, smile.") },
                 { "tavern", Sc("caelum",
                     "~Caelum holds the tavern door open for you with a small bow, as though it were a palace ballroom.",
                     "H:Weaver. You do know how to make an entrance. Every head in the room turned. Mostly toward me, but still.",
@@ -2012,6 +2024,19 @@ namespace Aetherweave
 
             d["lumen"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Caelum and Lumen: personal areas")
+                { "lumen_stage", Sc("lumen",
+                    "~The square is quiet for once. Lumen sits on the edge of his stage, tuning his lyre.",
+                    "H:Weaver! Perfect. I need an audience, and you're the best kind: you can't leave politely.",
+                    "~He leaps up, bows to the empty square, and plays something bright and quick.",
+                    "N:For years I sang other people's songs in other people's taverns. Then the Sunwheel took me, and I had no songs left at all.",
+                    "H:Now I'm writing one of my own. It's very long. It's mostly about here.",
+                    "?He stops mid-chord and looks at you.|Play me the best verse.|Put me in it.",
+                    "1>~He plays a slow, warm verse about a city on the water. It's lovely. He goes pink.",
+                    "1>E:Too much? It's too much.",
+                    "2>H:You're already in it. Verse twelve. You're very heroic. There's a rhyme with 'Weaver' I'm proud of.",
+                    "~A few people have drifted over to listen. He doesn't notice until they clap.",
+                    "H:An audience! Weaver, you brought me an audience. Same time tomorrow?") },
                 { "tavern", Sc("lumen",
                     "~Lumen bounds into the tavern with his lyre and climbs onto a chair before he's even sat down.",
                     "H:A crowd! A real one! Weaver, you brought me an audience!",

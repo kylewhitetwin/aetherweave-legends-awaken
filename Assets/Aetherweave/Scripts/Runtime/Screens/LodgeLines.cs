@@ -105,6 +105,20 @@ namespace Aetherweave
             { "kesh", new[] { "I'd call that a bargain.", "Hm. You drive a hard game.", "Won! And for a very fair price.", "You win. But I'll haggle for a rematch." } },
         };
 
+        // Caelum and Lumen, approved by the owner 20 Dec ("Caelum and Lumen: personal areas")
+        public static readonly Line[] LumenStage =
+        {
+            L(Emotion.Happy, "Ladies, gentlemen, and that one pigeon! Welcome to the show!"),
+            L(Emotion.Happy, "A stage of my own. After all those taverns, Weaver. A stage of my OWN."),
+            L(Emotion.Happy, "Caelum dances better when I play. I play better when he dances. It's very efficient."),
+        };
+        public static readonly Line[] CaelumPavilion =
+        {
+            L(Emotion.Neutral, "At court, every dance was a little war. Here, it's only a dance. I'd forgotten how lovely that is."),
+            L(Emotion.Happy, "Have you heard? No? Oh, sit down, you'll want to be sitting for this."),
+            L(Emotion.Happy, "Lumen plays a beat too fast when he's happy. I've learned to dance a beat too fast."),
+        };
+
         // Bartholomew and Lucien, approved by the owner 20 Dec ("Bartholomew and Lucien: personal areas")
         public static readonly Line[] BartWorkshop =
         {

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -22,6 +23,7 @@ namespace Aetherweave
         static readonly float[] RNCrossLanes = { -130f, -84f, -60f, 30f, 66f, 120f };
         static readonly Vector2[] RNGateCanals = { new Vector2(-102.5f, -97.5f), new Vector2(87.5f, 92.5f) };
         static readonly Vector2 RNMarket = new Vector2(-38f, -22f), RNBrannoc = new Vector2(-48f, -40f), RNGriff = new Vector2(-20f, -12f);
+        static readonly Vector2 RNStage = new Vector2(-82f, -62f);   // Lumen's stage (v -81..-73) and Caelum's pavilion (v -71..-63)
         static readonly Vector2 RNStar = new Vector2(140f, 156f), RNIshan = new Vector2(160.5f, 168.5f);
         static readonly Vector2 RNDock = new Vector2(88f, 108f);    // the Fishers' Dock comes up through the courtyards here
         static readonly Vector2[] RNQuarterBridges = { new Vector2(-112f, -108f), new Vector2(-72f, -68f), new Vector2(126f, 130f) };
@@ -217,7 +219,7 @@ namespace Aetherweave
             // courtyard compounds between the cross lanes
             var ccuts = new List<Vector2>();
             foreach (var cl in RNCrossLanes) ccuts.Add(new Vector2(cl - 2f, cl + 2f));
-            ccuts.Add(new Vector2(RNBrannoc.x, RNGriff.y)); ccuts.Add(new Vector2(RNCauseway0, RNCauseway1)); ccuts.Add(RNDock); ccuts.Add(RNStar);
+            ccuts.Add(new Vector2(RNBrannoc.x, RNGriff.y)); ccuts.Add(RNStage); ccuts.Add(new Vector2(RNCauseway0, RNCauseway1)); ccuts.Add(RNDock); ccuts.Add(RNStar);
             foreach (var r in CutRuns(RNc0, RNc1, ccuts.ToArray()))
             {
                 float v = r.x + 0.5f;
@@ -255,9 +257,78 @@ namespace Aetherweave
                 if (h.special == "court") Courtyard(st, sd, h.front.x - 3f, h.seed);
                 if (Quality >= 1 && h.special == "garden") RoofGarden(st, h);
             }
-            if (west) BuildRingNorthMarket(st, live, sd);
+            if (west) { BuildRingNorthMarket(st, live, sd); BuildStageAndPavilion(st, live, sd); }
             PlaceCitizen(live, west ? "farmer_deer" : "noblewoman_macaw", sd.P(26f, west ? -110f : 50f), 4f);
             Merge(st);
+        }
+
+        static bool OnLumenStage(Vector3 p) { return p.x > -81f && p.x < -73f && p.z > WallZN - 19f && p.z < WallZN - 13f; }
+        static bool InCaelumPavilion(Vector3 p) { return p.x > -71f && p.x < -63f && p.z > WallZN - 21f && p.z < WallZN - 13f && p.y < 3f; }
+
+        /// <summary>Lumen's little stage and Caelum's dance pavilion, side by side (approved 20 Dec, "Caelum and Lumen:
+        /// personal areas").</summary>
+        void BuildStageAndPavilion(Transform st, Transform live, RingSide sd)
+        {
+            // the stage: a raised platform with a painted road backdrop, two lanterns, a stool, his lyre, a hat for coins
+            RBlock(sd, "Stage", mWood, st, 13.5f, 18f, 0f, 0.6f, -80.5f, -73.5f, 2f);
+            RBlock(sd, "StageStep", mWood, st, 18f, 18.7f, 0f, 0.3f, -78.5f, -75.5f, 1f);
+            RBlock(sd, "BackdropPost", mWood, st, 13.5f, 13.7f, 0.6f, 3.9f, -80.5f, -80.3f, 1f);
+            RBlock(sd, "BackdropPost", mWood, st, 13.5f, 13.7f, 0.6f, 3.9f, -73.7f, -73.5f, 1f);
+            RBlock(sd, "Backdrop", Lit(CityTex.Cloth(), C(120, 160, 110)), st, 13.62f, 13.68f, 0.8f, 3.7f, -80.3f, -73.7f, 1f, false);
+            RBlock(sd, "BackdropRoad", Lit(null, C(220, 190, 140)), st, 13.69f, 13.72f, 1.2f, 1.6f, -79.6f, -74.4f, 1f, false);
+            for (int k = 0; k < 4; k++) RBlock(sd, "BackdropTavern", Lit(null, C(190, 110, 80)), st, 13.69f, 13.73f, 1.6f, 2.0f, -79.2f + k * 1.5f, -78.9f + k * 1.5f, 1f, false);
+            foreach (float lv in new[] { -80.1f, -73.9f })
+            {
+                RBlock(sd, "LanternPost", mWood, st, 17.6f, 17.75f, 0.6f, 1.9f, lv - 0.07f, lv + 0.07f, 1f, false);
+                Torch(st, sd.P(17.68f, lv, 2.05f), 6f, 0.45f, 0.6f);
+            }
+            var stool = sd.P(15.2f, -77f, 0.6f); Round("Stool", mWood, st, stool, 0.25f, 0.45f, 10, 1f, false);
+            var lyre = Piece("Lyre", Meshes.Rock(0.18f, 2700, 0.2f), Lit(CityTex.Wood(), C(200, 150, 80)), st); lyre.transform.position = stool + new Vector3(0.1f, 0.6f, 0f); lyre.transform.localScale = new Vector3(0.6f, 1.4f, 0.3f);
+            var hat = sd.P(17.6f, -76f, 0.6f); Round("Hat", Lit(null, C(70, 50, 40)), st, hat, 0.22f, 0.12f, 12, 1f, false);
+            // the pavilion: a round polished floor under a canopy on six posts hung with ribbons, a long mirror, a bench
+            var c = sd.P(17f, -67f);
+            Round("PavilionFloor", Lit(null, C(214, 206, 196)), st, c, 3.6f, 0.15f, 28, 1f);
+            Color[] rib = { C(220, 70, 80), C(240, 200, 80), C(80, 150, 210), C(140, 200, 110), C(200, 120, 200), C(250, 250, 245) };
+            for (int k = 0; k < 6; k++)
+            {
+                float a = k * Mathf.PI / 3f;
+                var p = c + new Vector3(Mathf.Cos(a) * 3.3f, 0.15f, Mathf.Sin(a) * 3.3f);
+                Block("PavilionPost", mWood, st, p.x - 0.1f, p.x + 0.1f, 0.15f, 3.3f, p.z - 0.1f, p.z + 0.1f, 1f);
+                var ribbon = Piece("Ribbon", Meshes.Box(0.08f, 1.4f, 0.02f, 1f), Lit(CityTex.Cloth(), rib[k]), live);
+                ribbon.transform.position = p + new Vector3(0f, 2.45f, 0f);
+                swayFlags.Add(ribbon.transform);
+            }
+            var canopy = Piece("Canopy", Meshes.Rock(4.0f, 2710, 0.02f), Lit(CityTex.Cloth(), C(245, 236, 220)), st);
+            canopy.transform.position = c + new Vector3(0f, 3.4f, 0f); canopy.transform.localScale = new Vector3(1f, 0.18f, 1f);
+            RBlock(sd, "Mirror", Lit(null, C(190, 205, 215)), st, 13.1f, 13.2f, 0.4f, 2.6f, -68.4f, -65.6f, 1f, false);
+            RBlock(sd, "MirrorFrame", Lit(null, C(214, 170, 70)), st, 13.0f, 13.1f, 0.3f, 2.7f, -68.6f, -65.4f, 1f);
+            RBlock(sd, "WatchersBench", mStone, st, 21.6f, 22.2f, 0f, 0.45f, -70.5f, -63.5f, 1f);
+            NameRoom("Lumen's Stage", -81f, -73f, WallZN - 19f, WallZN - 13f, -1.5f, 5f);
+            NameRoom("Caelum's Pavilion", -71f, -63f, WallZN - 21f, WallZN - 13f, -1.5f, 5f);
+            // approved 20 Dec ("Caelum and Lumen: personal areas")
+            LookAt("Look at the stage", sd.P(19.6f, -79.5f), "A small wooden stage, scuffed where one pair of feet has danced on it a great deal.");
+            LookAt("Look at the backdrop", sd.P(14.6f, -74.4f, 0.6f), "A painted cloth of a road winding over hills, with a tiny tavern at every bend.");
+            LookAt("Look at the hat", sd.P(19.4f, -76f), "An upturned hat holding three beans, a button and a note that says ENCORE.");
+            LookAt("Look at the dance floor", sd.P(18.4f, -68.4f, 0.15f), "Polished stone, worn into a faint circle by the same steps, again and again.");
+            LookAt("Look at the ribbons", sd.P(20.8f, -64.5f, 0.15f), "Ribbons of every colour on the canopy posts. They lift and turn whenever someone dances past.");
+            LookAt("Look at the mirror", sd.P(14.4f, -66f, 0.15f), "A long mirror in a gilt frame, the only gilt thing he kept. It is spotless.");
+        }
+
+        float stageNoteTimer;
+
+        /// <summary>In the hour they share (17:00 to 17:59), Lumen's playing fills the air with notes that drift over to the
+        /// pavilion where Caelum dances.</summary>
+        void UpdateStageMusic(float dt)
+        {
+            if (DateTime.Now.Hour != 17 || Settings.BatterySaver || mNote == null || player == null) return;
+            var l = Member("lumen"); var c = Member("caelum");
+            if (l == null || c == null || !OnLumenStage(l.root.position) || !InCaelumPavilion(c.root.position)) return;
+            if ((player.position - l.root.position).sqrMagnitude > 60f * 60f) return;
+            if ((stageNoteTimer -= dt) > 0f) return;
+            stageNoteTimer = 0.35f;
+            var from = l.root.position + new Vector3(0f, 1.8f, 0f);
+            var toward = (c.root.position - l.root.position); toward.y = 0f; toward = toward.normalized;
+            Spawn(mNote, new Color(1f, 0.85f, 0.4f, 1f), from, toward * 1.6f + new Vector3(0f, 0.35f, 0f), 0.3f, 5f, 1);
         }
 
         void BuildRingNorthMarket(Transform st, Transform live, RingSide sd)
