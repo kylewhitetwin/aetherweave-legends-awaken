@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using Object = UnityEngine.Object;
 
 namespace Aetherweave
 {
@@ -140,7 +141,7 @@ namespace Aetherweave
             // the scene
             inviteActive = true;
             scene = new List<HangLine>(lines);
-            sceneIdx = 0;
+            sceneIdx = 0; sceneBranch = 0; choosing = false;
             s.talking = true; s.hop = 1f;
             moveFinger = -1; lookFinger = -1; HideStick(); mouseLooking = false;
             talkBox.gameObject.SetActive(true);
@@ -166,6 +167,37 @@ namespace Aetherweave
             if (s != null) { s.home = s.target = inviteeHome; s.radius = inviteeRadius; s.root.position = inviteeHome; s.talking = false; }
             PlacePlayer(inviteReturn + new Vector3(0, 0.05f, 0), inviteReturnYaw);
             yield return Fade(1f, 0f, 0.5f);
+        }
+
+        // a choice in a scene: two answers; the scene then plays the lines of the one you picked
+        int sceneBranch;
+        bool choosing;
+        RectTransform choiceRow;
+
+        void ShowChoice(string[] options)
+        {
+            choosing = true;
+            if (choiceRow != null) Object.Destroy(choiceRow.gameObject);
+            choiceRow = UI.Node("Choice", talkBox);
+            UI.Place(choiceRow, new Vector2(0.5f, 1), new Vector2(0.5f, 0), new Vector2(0, 16), new Vector2(900, 70));
+            UI.HLayout(choiceRow, 24, 0, TextAnchor.MiddleCenter);
+            for (int i = 0; i < options.Length; i++)
+            {
+                int pick = i + 1;
+                var b = UI.Button(choiceRow, options[i], () => Choose(pick), i == 0 ? BtnStyle.Gold : BtnStyle.Dark, 26);
+                UI.Size(b, 400, 66);
+            }
+        }
+
+        void Choose(int pick)
+        {
+            if (!choosing) return;
+            choosing = false;
+            sceneBranch = pick;
+            if (choiceRow != null) { Object.Destroy(choiceRow.gameObject); choiceRow = null; }
+            AudioManager.I.Sfx("click");
+            sceneIdx++;
+            ShowSceneLine();
         }
 
         /// <summary>A narration line in the talk box: no name, no face.</summary>

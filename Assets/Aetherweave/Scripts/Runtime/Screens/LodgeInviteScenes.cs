@@ -5,7 +5,9 @@ namespace Aetherweave
     /// <summary>
     /// The invitation scenes. DRAFTS until the owner has gone over each hero's scenes with Claude and approved them:
     /// only heroes listed in ApprovedHeroes can be invited. Batch 1 (Tezca, Toma, Kael) approved 20 Dec 2026.
-    /// Each line: "~" narration, else a mood letter and a colon, then his words:
+    /// Each line: "~" narration, "?question|answer|answer" a choice, else a mood letter and a colon, then his words.
+    /// A line starting "1>" or "2>" plays only after that answer to the scene's choice.
+    /// Moods:
     /// H happy, N neutral, E embarrassed, S serious, U surprised, A angry, C confused.
     /// </summary>
     public partial class LodgeCityScreen
@@ -16,7 +18,16 @@ namespace Aetherweave
             for (int i = 0; i < lines.Length; i++)
             {
                 var l = lines[i];
-                if (l.StartsWith("~")) { list[i] = new HangLine("", Emotion.Neutral, l.Substring(1).Trim()); continue; }
+                int branch = 0;
+                if (l.Length > 2 && (l[0] == '1' || l[0] == '2') && l[1] == '>') { branch = l[0] - '0'; l = l.Substring(2); }
+                if (l.StartsWith("?"))
+                {
+                    // a choice: "?question|first answer|second answer"
+                    var parts = l.Substring(1).Split('|');
+                    list[i] = new HangLine("", Emotion.Neutral, parts[0].Trim()) { options = new[] { parts[1].Trim(), parts[2].Trim() }, branch = branch };
+                    continue;
+                }
+                if (l.StartsWith("~")) { list[i] = new HangLine("", Emotion.Neutral, l.Substring(1).Trim()) { branch = branch }; continue; }
                 Emotion m = Emotion.Neutral;
                 switch (l[0])
                 {
@@ -27,7 +38,7 @@ namespace Aetherweave
                     case 'A': m = Emotion.Angry; break;
                     case 'C': m = Emotion.Confused; break;
                 }
-                list[i] = new HangLine(who, m, l.Substring(2).Trim());
+                list[i] = new HangLine(who, m, l.Substring(2).Trim()) { branch = branch };
             }
             return list;
         }

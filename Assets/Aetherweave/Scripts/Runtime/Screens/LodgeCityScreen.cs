@@ -1700,7 +1700,7 @@ namespace Aetherweave
 
         // ---------- hero hangouts: two or three heroes together, and a short scene when you walk up ----------
 
-        class HangLine { public string who, text; public Emotion mood; public HangLine(string who, Emotion mood, string text) { this.who = who; this.mood = mood; this.text = text; } }
+        class HangLine { public string who, text; public Emotion mood; public int branch; public string[] options; public HangLine(string who, Emotion mood, string text) { this.who = who; this.mood = mood; this.text = text; } }   // branch: 0 always, 1/2 only after that answer; options: a choice
         class Hangout { public string id; public bool night; public string[] members; public Vector3[] at; public float[] face; public Vector3 centre; public HangLine[] lines; }
 
         // DRAFT lines, sent to the owner for approval (19 Dec); change them here
@@ -1775,7 +1775,11 @@ namespace Aetherweave
 
         void ShowSceneLine()
         {
+            // lines for the answer you didn't pick are skipped
+            while (sceneIdx < scene.Count && scene[sceneIdx].branch != 0 && scene[sceneIdx].branch != sceneBranch) sceneIdx++;
+            if (sceneIdx >= scene.Count) { EndTalk(); return; }
             var l = scene[sceneIdx];
+            if (l.options != null) { Narrate(l.text); ShowChoice(l.options); return; }
             if (string.IsNullOrEmpty(l.who)) { Narrate(l.text); return; }   // narration (invitation scenes)
             var who = Member(l.who);
             if (who == null) { EndTalk(); return; }
@@ -2987,6 +2991,7 @@ namespace Aetherweave
         {
             if (scene != null)
             {
+                if (choosing) return;   // waiting for an answer
                 if (!lineDone) { lineDone = true; return; }
                 sceneIdx++;
                 if (sceneIdx >= scene.Count) EndTalk(); else ShowSceneLine();
@@ -3072,6 +3077,8 @@ namespace Aetherweave
             if (scene != null) { foreach (var st in standees) st.talking = false; scene = null; }
             if (talkButtons != null) talkButtons.gameObject.SetActive(true);
             if (talkBox != null) talkBox.gameObject.SetActive(false);
+            if (choiceRow != null) { Object.Destroy(choiceRow.gameObject); choiceRow = null; }
+            choosing = false;
             if (inviteActive) { inviteActive = false; GameRoot.I.StartCoroutine(FinishInvite()); }
         }
     }
