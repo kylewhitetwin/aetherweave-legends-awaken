@@ -1,5 +1,5 @@
-# Battle art
+# Battle art (archive)
 
-The painted hero art used on the battlefield and in ultimate cut-ins (`CharacterData.battleSprite`), loaded on
-every content build and update from `<hero id>.png`. A hero without a file here fights with their menu portrait.
-Menu portraits (Art/Portraits) are built from the neutral expression bust by Tools/art/portraits_from_expressions.py.
+The old painted hero art. Battles used it as `CharacterData.battleSprite` from 19 Dec (content v41) until content v44,
+when battles switched to the menu portraits (head to waist, from the owner's full-body art). Nothing loads these files now,
+so they aren't in builds; they stay as a record of the earlier art. Some are out of date (Elden's glasses, Kael's katana).

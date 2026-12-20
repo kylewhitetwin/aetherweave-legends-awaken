@@ -35,12 +35,20 @@ namespace Aetherweave
         public static RectTransform Show(RectTransform parent, bool won, string headline, string stageLabel, List<Hero> party, List<Reward> rewards,
             List<string> notes, Btn left, Btn middle, Btn main, int stars = -1)
         {
-            var layer = UI.Node("Results", parent);
-            UI.Fill(layer);
-            layer.SetAsLastSibling();
-            var veil = UI.Image(layer, new Color(0.03f, 0.02f, 0.02f, 0.74f), UI.White, "Veil");
-            UI.Fill(veil.rectTransform); veil.raycastTarget = true;   // what's behind can't be tapped
-            Action close = () => { if (layer != null) UnityEngine.Object.Destroy(layer.gameObject); };
+            var screen = UI.Node("Results", parent);
+            UI.Fill(screen);
+            screen.SetAsLastSibling();
+            // a solid backdrop: the battle is over, so it's hidden completely (warm for a win, cooler grey for a loss)
+            var veil = CoverScreen.On(UI.Image(screen, Color.white, UI.White, "Backdrop"));
+            veil.raycastTarget = true;   // what's behind can't be tapped
+            var vg = veil.gameObject.AddComponent<UIGradient>();
+            vg.top = won ? (Color)new Color32(46, 30, 20, 255) : (Color)new Color32(30, 28, 32, 255);
+            vg.bottom = won ? (Color)new Color32(10, 8, 7, 255) : (Color)new Color32(9, 9, 11, 255);
+            // everything else is laid out on a 1920x1080 frame that shrinks to fit shorter or narrower screens
+            var layer = UI.Node("Frame", screen);
+            UI.Place(layer, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(DesignW, DesignH));
+            var fit = layer.gameObject.AddComponent<FitDesign>(); fit.width = DesignW; fit.height = DesignH;
+            Action close = () => { if (screen != null) UnityEngine.Object.Destroy(screen.gameObject); };
 
             // the banner: a sun crest over a red ribbon, the word in carved gold, the stage on an obsidian plaque
             var crest = Relic.Sun(layer, 170, 4f);
@@ -86,12 +94,13 @@ namespace Aetherweave
             UI.Fill(st.rectTransform, 16, 2, 16, 2);
             st.resizeTextForBestFit = true; st.resizeTextMinSize = 16; st.resizeTextMaxSize = 28; st.verticalOverflow = VerticalWrapMode.Truncate;
 
-            float y = -284, partyH = 340;
+            // the frame's vertical budget (1080): banner and plaque to 280, stars to 352, party, rewards, notes, buttons from 960
+            float y = -292, partyH = 300;
             if (stars >= 0)
             {
-                // the stage rating: three carved stars, lit for each one earned, popping in one by one
+                // the stage rating: three carved stars in their own row under the plaque, lit for each one earned, popping in one by one
                 var row = UI.Node("Stars", layer);
-                UI.Place(row, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -318), new Vector2(300, 84));
+                UI.Place(row, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -284), new Vector2(300, 70));
                 UI.HLayout(row, 10, 0, TextAnchor.MiddleCenter);
                 for (int i = 0; i < 3; i++)
                 {
@@ -99,7 +108,7 @@ namespace Aetherweave
                     var spr = on ? (UI.ResultStarOn != null ? UI.ResultStarOn : UI.StarFilled) : (UI.ResultStarOff != null ? UI.ResultStarOff : UI.StarEmpty);
                     var st2 = UI.Image(row, spr != null ? Color.white : (on ? UI.Gold : new Color(1, 1, 1, 0.25f)), spr != null ? spr : UI.Star, "Star");
                     st2.preserveAspect = true;
-                    float sz = i == 1 ? 84 : 70;
+                    float sz = i == 1 ? 70 : 58;
                     UI.Size(st2, sz, sz);
                     if (on)
                     {
@@ -108,22 +117,26 @@ namespace Aetherweave
                         UI.Tween(delay + 0.3f, k => { if (rt != null) { float t = Mathf.Clamp01((k * (delay + 0.3f) - delay) / 0.3f); rt.localScale = Vector3.one * (t <= 0 ? 0 : 1f + 0.25f * Mathf.Sin(t * Mathf.PI)); } });
                     }
                 }
-                y = -364; partyH = 316;
+                y = -360; partyH = 290;
             }
-            if (party != null && party.Count > 0) { PartyPanel(layer, party, y, partyH); y -= partyH + 12; }
-            if (rewards != null && rewards.Count > 0) { RewardsPanel(layer, rewards, y); y -= 228; }
+            if (party != null && party.Count > 0) { PartyPanel(layer, party, y, partyH); y -= partyH + 8; }
+            if (rewards != null && rewards.Count > 0) { RewardsPanel(layer, rewards, y); y -= RewardsH + 6; }
 
-            // a few notes (first clear, account level, unlocks; or the defeat advice)
+            // a few notes (stars, first clear, unlocks; or the defeat advice) in the space left above the buttons;
+            // more lines than fit shrink to fit rather than run under the buttons
             if (notes != null && notes.Count > 0)
             {
-                var nt = UI.Text(layer, string.Join("\n", notes.ToArray()), 21, UI.Parchment, TextAnchor.UpperCenter);
-                UI.Place(nt.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, y - 2), new Vector2(1300, Mathf.Max(30, notes.Count * 26 + 40)));
+                float bottom = -(DesignH - ButtonsTop) - 4;
+                var nt = UI.Text(layer, string.Join("\n", notes.ToArray()), 21, UI.Parchment, TextAnchor.MiddleCenter);
+                UI.Place(nt.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(1400, Mathf.Max(30f, y - bottom)));
+                nt.resizeTextForBestFit = true; nt.resizeTextMinSize = 14; nt.resizeTextMaxSize = 21;
+                nt.verticalOverflow = VerticalWrapMode.Truncate;
                 UI.Shadow(nt, 2);
             }
 
             // two dark tablets and the red main action
             var buttons = UI.Node("Buttons", layer);
-            UI.Place(buttons, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 22), new Vector2(1300, 98));
+            UI.Place(buttons, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 22), new Vector2(1300, ButtonsTop - 22));
             UI.HLayout(buttons, 40, 0, TextAnchor.MiddleCenter);
             if (left.Valid)
             {
@@ -154,11 +167,15 @@ namespace Aetherweave
             }
 
             // a short rise-in so the screen arrives rather than pops
-            var cg = layer.gameObject.AddComponent<CanvasGroup>();
+            var cg = screen.gameObject.AddComponent<CanvasGroup>();
             cg.alpha = 0f;
             UI.Tween(0.35f, k => { if (cg != null) { cg.alpha = k; layer.anchoredPosition = new Vector2(0, -30 * (1 - k)); } });
-            return layer;
+            return screen;
         }
+
+        const float DesignW = 1920f, DesignH = 1080f;
+        const float ButtonsTop = 120f;   // the buttons' row height from the bottom (22 margin + 98)
+        const float RewardsH = 206f;
 
         static void PartyPanel(RectTransform layer, List<Hero> party, float y, float h)
         {
@@ -193,13 +210,6 @@ namespace Aetherweave
                 nm.rectTransform.anchorMin = new Vector2(0.1f, 0.06f); nm.rectTransform.anchorMax = new Vector2(0.9f, 0.17f);
                 nm.rectTransform.offsetMin = nm.rectTransform.offsetMax = Vector2.zero;
                 nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 12; nm.resizeTextMaxSize = 22; nm.verticalOverflow = VerticalWrapMode.Truncate;
-                if (pr.levelUp || pr.bondUp)
-                {
-                    var up = UI.Tag(card.transform, pr.levelUp ? "LEVEL UP" : "BOND UP", pr.levelUp ? UI.JadeBright : UI.Pink);
-                    var upRt = (RectTransform)up.transform.parent;
-                    upRt.anchorMin = upRt.anchorMax = new Vector2(0.5f, 1); upRt.anchoredPosition = new Vector2(0, -2);
-                    upRt.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-                }
                 if (pr.fill >= 0)
                 {
                     var barHolder = UI.Node("Exp", cell);
@@ -208,26 +218,36 @@ namespace Aetherweave
                     UI.Fill((RectTransform)bar.transform.parent);
                 }
                 string lvl = pr.level > 0 ? "Lv " + pr.level + (pr.max ? "  ·  MAX" : "") + (pr.fill < 0 ? "  ·  guest" : "") : "";
+                // a level or bond gained shows on the level line (green or pink), clear of the hero's face
+                string up = pr.levelUp ? "<color=#35c48d>LEVEL UP</color>" : pr.bondUp ? "<color=#ff6a8a>BOND UP</color>" : "";
+                if (up.Length > 0) lvl = lvl.Length > 0 ? lvl + "  " + up : up;
                 var lv = UI.Text(cell, lvl, 20, UI.GoldLight, TextAnchor.MiddleCenter, false, FontStyle.Bold);
-                UI.Place(lv.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(190, 26));
+                UI.Place(lv.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(196, 26));
+                lv.resizeTextForBestFit = true; lv.resizeTextMinSize = 12; lv.resizeTextMaxSize = 20;
+                if (up.Length > 0)
+                {
+                    // a small pop once the screen has arrived
+                    var lrt = lv.rectTransform;
+                    UI.Tween(0.9f, t => { if (lrt != null) { float q = Mathf.Clamp01((t - 0.55f) / 0.45f); lrt.localScale = Vector3.one * (1f + 0.22f * Mathf.Sin(q * Mathf.PI)); } });
+                }
             }
         }
 
         static void RewardsPanel(RectTransform layer, List<Reward> rewards, float y)
         {
             var rp = UI.Panel(layer, new Color(0.07f, 0.058f, 0.049f, 0.94f));
-            UI.Place(rp.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(Mathf.Max(560, rewards.Count * 220 + 80), 220));
+            UI.Place(rp.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(Mathf.Max(560, rewards.Count * 220 + 80), RewardsH));
             SectionTitle(rp.transform, "Rewards");
             var row = UI.Node("Rewards", rp.transform);
-            UI.Fill(row, 30, 48, 30, 8);
+            UI.Fill(row, 30, 44, 30, 4);
             UI.HLayout(row, 30, 0, TextAnchor.MiddleCenter);
             foreach (var r in rewards)
             {
                 var cell = UI.Node(r.name, row);
-                UI.Size(cell, 190, 160);
+                UI.Size(cell, 190, 156);
                 var ringSprite = UI.RewardRing != null ? UI.RewardRing : UI.GlyphRing;
                 var ring = UI.Image(cell, ringSprite != null ? Color.white : UI.GoldDeep, ringSprite != null ? ringSprite : UI.Ring, "Ring");
-                UI.Place(ring.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(104, 104));
+                UI.Place(ring.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(98, 98));
                 var disc = UI.Image(ring.transform, new Color(0.05f, 0.04f, 0.035f, 0.9f), UI.Circle, "Disc");
                 UI.Fill(disc.rectTransform, 16, 16, 16, 16);
                 disc.transform.SetAsFirstSibling();
@@ -254,6 +274,23 @@ namespace Aetherweave
                 g.rectTransform.anchorMin = g.rectTransform.anchorMax = new Vector2(0.5f, 1);
                 g.rectTransform.sizeDelta = new Vector2(14, 14); g.rectTransform.anchoredPosition = new Vector2(side * (title.Length * 11 + 40), -30);
             }
+        }
+    }
+
+    /// <summary>Scales a fixed-size design frame (such as the 1920x1080 results layout) down to fit its parent, never up.</summary>
+    public class FitDesign : MonoBehaviour
+    {
+        public float width = 1920f, height = 1080f;
+
+        void LateUpdate()
+        {
+            var rt = transform as RectTransform;
+            var p = rt != null ? rt.parent as RectTransform : null;
+            if (p == null) return;
+            var r = p.rect;
+            if (r.width <= 1 || r.height <= 1) return;
+            float k = Mathf.Min(1f, Mathf.Min(r.width / width, r.height / height));
+            rt.localScale = new Vector3(k, k, 1);
         }
     }
 }
