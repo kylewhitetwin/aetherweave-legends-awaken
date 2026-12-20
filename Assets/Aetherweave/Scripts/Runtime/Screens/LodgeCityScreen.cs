@@ -929,6 +929,7 @@ namespace Aetherweave
             if (p.x < -48f && p.z > -21f - pad && p.z < -10f + pad) return true;   // the West Causeway and the canoe beside it
             if (p.x > -156f && p.x < -40f && p.z > -146f && p.z < -22f) return true;   // the potters' quarter
             if (p.x > -156f && p.x < -54f && p.z > -12f && p.z < 156f) return true;    // the feather-workers' quarter
+            if (p.x > 44f && p.x < 156f && p.z > -146f && p.z < -22f) return true;     // the stonemasons' quarter
             float r = new Vector2(p.x, p.z).magnitude;
             return r < 46f || r > 100f;
         }
@@ -955,10 +956,11 @@ namespace Aetherweave
             BuildLindenGarden(root);
             BuildQuarterSW(root);
             BuildQuarterNW(root);
+            BuildQuarterSE(root);
 
             // smaller pyramids and a ring of houses on islands around the palace
             // (the south-west pyramid is now the potters' quarter's own, LodgeCityQuarters)
-            Pyramid(far, new Vector3(110f, -1f, -85f), 34f, 4);
+            // (the south-east pyramid is now the stonemasons' quarter's own, LodgeCityQuarters)
             Pyramid(far, new Vector3(70f, -1f, 95f), 24f, 3);
             // (the north-west pyramid is now the feather-workers' quarter's own, LodgeCityQuarters)
             var rng = new System.Random(11);
@@ -1342,7 +1344,7 @@ namespace Aetherweave
             }
             // the temple plaza's edges (open where the causeway arrives)
             Barrier(-36.3f, -36f, 0f, 1.6f, -110f, -86f); Barrier(-36.3f, -36f, 0f, 1.6f, -82f, -46f);   // open at the two bridges to the potters' quarter
-            Barrier(36f, 36.3f, 0f, 1.6f, -114f, -46f);
+            Barrier(36f, 36.3f, 0f, 1.6f, -110f, -58f); Barrier(36f, 36.3f, 0f, 1.6f, -54f, -46f);   // open at the two bridges to the stonemasons' quarter
             Barrier(-36f, 36f, 0f, 1.6f, -114.3f, -114f);
             Barrier(-36f, -4.6f, 0f, 1.6f, -46f, -45.7f); Barrier(4.6f, 36f, 0f, 1.6f, -46f, -45.7f);
             // the strip of paving south of the courtyard wall, and the market's and the streets' edges beside it
@@ -1422,6 +1424,7 @@ namespace Aetherweave
                 new Dest { name = "Temple Plaza", at = new Vector3(0, 0.05f, -44f), yaw = 180f, open = true },
                 new Dest { name = "Sunwheel Room", at = new Vector3(0, TempleTop + 0.05f, TZ + 5f), yaw = 180f, open = true },
                 new Dest { name = "The Feather-workers' Quarter", at = new Vector3(-112f, 0.05f, 100f), yaw = 90f, open = true },
+                new Dest { name = "The Stonemasons' Quarter", at = new Vector3(88f, 0.05f, -92f), yaw = 90f, open = true },
                 new Dest { name = "The Potters' Quarter", at = new Vector3(-52.5f, 0.05f, -92f), yaw = 270f, open = true },
                 new Dest { name = "Linden's Herb Garden", at = new Vector3(-165.6f, 0.05f, -21f), yaw = 180f, open = true },
                 new Dest { name = "Bram's Training Yard", at = new Vector3(ShoreX - 4f, 0.05f, -16f), yaw = 270f, open = true },
@@ -1824,6 +1827,10 @@ namespace Aetherweave
             foreach (var h in Hangouts)
             {
                 if (h.night != night) continue;
+                // a hero in his own place at this hour (his personal area) skips the hangout
+                bool busy = false;
+                foreach (var m in h.members) { SpotDef ps; if (PersonalSpot(m, night, out ps)) { busy = true; break; } }
+                if (busy) continue;
                 bool all = true;
                 foreach (var m in h.members) if (standees.Find(x => x.c.id == m) == null) { all = false; break; }
                 if (!all) continue;

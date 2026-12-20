@@ -59,26 +59,35 @@ namespace Aetherweave
 
         /// <summary>Where a hero is right now: his day spot in the morning, his night spot after dark, and for half
         /// the cast an afternoon spot somewhere else in the city.</summary>
-        static SpotDef RoutineSpot(string id, bool night)
+        /// <summary>A hero's personal-area hours (his room, camp, loft, yard...). These win over hangouts and his usual spot.</summary>
+        static bool PersonalSpot(string id, bool night, out SpotDef sp)
         {
-            // Tezca spends the evening (17:00 to 19:59) in his room, practising speeches at the mirror
+            sp = default(SpotDef);
             int hour = DateTime.Now.Hour;
             // Jasper at home writing in the evening (19:00 to 20:59)
-            if (id == "jasper" && (hour == 19 || hour == 20)) return new SpotDef(-114.4f, 0f, 2.6f, 0f, 0.4f);
+            if (id == "jasper" && (hour == 19 || hour == 20)) { sp = new SpotDef(-114.4f, 0f, 2.6f, 0f, 0.4f ); return true; }
             // Ozric at home over his kettle in the evening (18:00 to 20:59); Toma in his lantern workshop in the morning (9:00 to 11:59)
-            if (id == "ozric" && hour >= 18 && hour < 21) return new SpotDef(-56.4f, 0f, -77.6f, 180f, 0.4f);
-            if (id == "toma" && hour >= 9 && hour < 12) return new SpotDef(-113.4f, 0f, -118.2f, 0f, 0.4f);
+            if (id == "ozric" && hour >= 18 && hour < 21) { sp = new SpotDef(-56.4f, 0f, -77.6f, 180f, 0.4f ); return true; }
+            if (id == "toma" && hour >= 9 && hour < 12) { sp = new SpotDef(-113.4f, 0f, -118.2f, 0f, 0.4f ); return true; }
             // Linden waters his herb garden in the west fields early in the morning (5:00 to 7:59)
-            if (id == "rowan" && hour >= 5 && hour < 8) return new SpotDef(-161.6f, 0f, -29f, 270f, 0.5f);
+            if (id == "rowan" && hour >= 5 && hour < 8) { sp = new SpotDef(-161.6f, 0f, -29f, 270f, 0.5f ); return true; }
             // Hector closes up the gate at dusk (17:00 to 19:59) in his warden's room in the gatehouse
-            if (id == "hector" && hour >= 17 && hour < 20) return new SpotDef(-9.6f, 0f, -49.6f, 90f, 0.4f);
+            if (id == "hector" && hour >= 17 && hour < 20) { sp = new SpotDef(-9.6f, 0f, -49.6f, 90f, 0.4f ); return true; }
             // Bram trains in his yard on the mainland at dawn (5:00 to 7:59)
-            if (id == "bram" && hour >= 5 && hour < 8) return new SpotDef(BramRing.x - 1f, 0f, BramRing.z, 90f, 0.6f);
+            if (id == "bram" && hour >= 5 && hour < 8) { sp = new SpotDef(BramRing.x - 1f, 0f, BramRing.z, 90f, 0.6f ); return true; }
             // Pip is in his loft at bedtime (20:00 to 21:59), finding reasons not to sleep
-            if (id == "pip" && (hour == 20 || hour == 21)) return new SpotDef(38.6f, LoftY, -35.6f, 200f, 0.4f);
+            if (id == "pip" && (hour == 20 || hour == 21)) { sp = new SpotDef(38.6f, LoftY, -35.6f, 200f, 0.4f ); return true; }
             // Reyn keeps watch from his island camp late at night (21:00 to 4:59)
-            if (id == "reyn" && night && (hour >= 21 || hour < 5)) return new SpotDef(ReynIsle.x + 1.5f, 0f, ReynIsle.z + 1.2f, 230f, 0.4f);
-            if (id == "tezca" && !night && hour >= 17 && hour < 20) return new SpotDef(27.4f, 0f, 87.6f, 250f, 0.5f);
+            if (id == "reyn" && night && (hour >= 21 || hour < 5)) { sp = new SpotDef(ReynIsle.x + 1.5f, 0f, ReynIsle.z + 1.2f, 230f, 0.4f ); return true; }
+            // Tezca spends the evening (17:00 to 19:59) in his room, practising speeches at the mirror
+            if (id == "tezca" && !night && hour >= 17 && hour < 20) { sp = new SpotDef(27.4f, 0f, 87.6f, 250f, 0.5f ); return true; }
+            return false;
+        }
+
+        static SpotDef RoutineSpot(string id, bool night)
+        {
+            SpotDef ps;
+            if (PersonalSpot(id, night, out ps)) return ps;
             var sp = Spot(id, night);
             if (night || !Afternoon) return sp;
             int hash = 0;

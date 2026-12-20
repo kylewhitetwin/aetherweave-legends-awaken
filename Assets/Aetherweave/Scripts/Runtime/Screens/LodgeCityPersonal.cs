@@ -202,7 +202,8 @@ namespace Aetherweave
             Block("StablePlatform", mStoneDark, st, 33.6f, 44f, -6f, 0f, -39.6f, MZ0, 3f);
             Block("StablePaving", mPaving, st, 33.6f, 44f, 0f, 0.01f, -39.6f, MZ0, 3f, false);
             Block("PlatformEdge", mStoneDark, st, 33.6f, 34f, 0f, 0.9f, -39.6f, MZ0, 1f);
-            Block("PlatformEdge", mStoneDark, st, 43.6f, 44f, 0f, 0.9f, -39.6f, MZ0, 1f);
+            Block("PlatformEdge", mStoneDark, st, 43.6f, 44f, 0f, 0.9f, -39.6f, -36f, 1f);   // open at z -36..-32 to the bridge into the stonemasons' quarter
+            Block("PlatformEdge", mStoneDark, st, 43.6f, 44f, 0f, 0.9f, -32f, MZ0, 1f);
             Block("PlatformEdge", mStoneDark, st, 33.6f, 44f, 0f, 0.9f, -39.6f, -39.2f, 1f);
 
             // the stable: plank walls on three sides, open in front between posts; the loft walls above; a straw gable roof
