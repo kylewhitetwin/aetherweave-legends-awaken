@@ -71,6 +71,40 @@ namespace Aetherweave
         };
 
         /// <summary>Ozric at home in the potters' quarter (evening). Approved by the owner 20 Dec.</summary>
+        // ball-court match lines, approved by the owner 20 Dec ("Ball court: match lines for approval"): he scores, you score, he wins, he loses
+        public static readonly Dictionary<string, string[]> Match = new Dictionary<string, string[]>
+        {
+            { "tezca", new[] { "A point for the prince! Er. For me.", "Good hip! I mean it. Well played.", "I won! Ollin will want to hear every second of this.", "You beat me fairly. A prince says so out loud." } },
+            { "hildergrant", new[] { "The odds were always in my favour.", "Ah. I may have misjudged the odds.", "Pay up, my friend. In bragging rights.", "Well played. I'll want a rematch, and better odds." } },
+            { "bartholomew", new[] { "Steady. Watch the ball, not my face.", "Good. That was a true hit.", "A fair match. Thank you for it.", "Well struck. I yield the court." } },
+            { "elden", new[] { "Ha! Angles, Weaver. It's all angles.", "Oh dear. My hip is older than my theory.", "Victory! I shall write it down. Twice.", "Excellent. I've learned a great deal, mostly about losing." } },
+            { "caelum", new[] { "Like a waltz. One, two, and point.", "Lovely footwork. I'm almost jealous.", "And the crowd adores me. As they should.", "Beaten with style. I'll allow it." } },
+            { "aurelian", new[] { "Too slow, Weaver.", "Hm. Lucky.", "Of course I won. Don't tell Durgan it was easy.", "...Again. We go again." } },
+            { "vesper", new[] { "You weren't watching. I was.", "Huh. Didn't see that coming.", "Quiet win. My favourite kind.", "You're better than you look. Good." } },
+            { "kael", new[] { "Too wide. Keep your hips square.", "Bien. That's how it's done.", "Good match. Supper's at ten, if you want a rematch first.", "Well played. I'll practise. You'll regret it." } },
+            { "brannoc", new[] { "Oops! Sorry. Not sorry. Point!", "Good one! Grandmother would cheer.", "I won! Honey bread for everyone!", "You won! Come here, that deserves a hug." } },
+            { "rowan", new[] { "Oh! It went where I wanted. That never happens.", "Nicely done. The ball likes you.", "I won? Thane will never believe it.", "That was fun. Can we just keep playing?" } },
+            { "marrek", new[] { "Mine. Put it in the ledger.", "Hm. A loss, on paper.", "Profit. Good game.", "Fair trade. I'll win it back." } },
+            { "lucien", new[] { "Forgive me. That was rather good.", "Splendid strike, Weaver!", "A gracious match. You honour the court.", "I bow to the better player." } },
+            { "noct", new[] { "Tempo. You lost the tempo.", "Hm. A nice phrase, that one.", "A quiet victory. Like a closing chord.", "You played well. I'll write you a piece about it." } },
+            { "ishan", new[] { "Ha! I calculated that. Mostly.", "Oh, I'd worked out the arc wrong.", "Physics wins again!", "Well played. I need better maths." } },
+            { "griff", new[] { "HA! Drinks are on you!", "Ow, my pride! Nice hit.", "Victory! The tavern's open, everyone's invited!", "Beaten fair! Next round's on me anyway!" } },
+            { "thane", new[] { "Slow and steady.", "Good. You moved like water.", "Hm. The old badger still has it.", "Well played. My hips aren't what they were." } },
+            { "lumen", new[] { "And the bard scores! Write that down!", "Ooh, a key change! Lovely hit!", "Victory! I feel a ballad coming on.", "Defeated! Tragic! Inspiring! Verse three!" } },
+            { "garrick", new[] { "Struck true. Like a hammer.", "Good. Clean.", "Good match. Honest work.", "Well forged. Well forged." } },
+            { "pip", new[] { "I GOT ONE! Did you see? Did you SEE?", "Aww. That was a good one though.", "I WON! I'm telling Sir Bartholomew!", "That's okay. Knights lose sometimes too. Right?" } },
+            { "toma", new[] { "Oh! A lucky bounce. I'll take it.", "Beautiful hit! Like a lantern going up.", "I won! We should have a festival.", "Well played! That deserves a feast." } },
+            { "bram", new[] { "Easy.", "Ha! Not bad, tiny.", "Of course I won. Tell Durgan.", "...Huh. Again. Now." } },
+            { "hector", new[] { "Point. Noted.", "Noted.", "Match recorded. My win.", "Match recorded. Your win. Well played." } },
+            { "reyn", new[] { "Watch the ball.", "Hm. Good eye.", "Done.", "You earned that." } },
+            { "finn", new[] { "Hehe. Gotcha.", "Hey! Okay, that was good.", "Ha! I win! Teeth and all!", "Fine. FINE. You're good. Again?" } },
+            { "jasper", new[] { "Saw it coming. I always do.", "Hm. Didn't read that one.", "I'll be writing about this win.", "Well played. Don't tell anyone." } },
+            { "ozric", new[] { "Three hundred years of practice. Well. Of something.", "Ah. My hips are mostly snake.", "Ha! The old snake wins!", "Hmph. Tea, then. Loser makes it." } },
+            { "corin", new[] { "Watch your knees. And, point.", "Good. Nobody's hurt. That's the main thing.", "I won? I... won. Huh.", "Good match. Now, does anything ache?" } },
+            { "durgan", new[] { "HA! Too strong!", "WHAT? No. Fine. Good hit.", "VICTORY! Someone tell Bram!", "...Best of five?" } },
+            { "kesh", new[] { "I'd call that a bargain.", "Hm. You drive a hard game.", "Won! And for a very fair price.", "You win. But I'll haggle for a rematch." } },
+        };
+
         // Bartholomew and Lucien, approved by the owner 20 Dec ("Bartholomew and Lucien: personal areas")
         public static readonly Line[] BartWorkshop =
         {

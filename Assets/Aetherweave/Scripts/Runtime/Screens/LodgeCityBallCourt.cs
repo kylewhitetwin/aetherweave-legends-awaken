@@ -156,6 +156,15 @@ namespace Aetherweave
             return opponent != null;
         }
 
+        /// <summary>His match line (0 he scores, 1 you score, 2 he wins, 3 he loses), shown with his name.</summary>
+        static string MatchLine(Standee who, int k)
+        {
+            string[] l;
+            if (who == null || !LodgeLines.Match.TryGetValue(who.c.id, out l)) return "";
+            who.hop = 0.8f;
+            return who.c.ShortName + ": \u201c" + l[k] + "\u201d ";
+        }
+
         static bool MatchHour() { int h = DateTime.Now.Hour; return h >= MatchFrom && h < MatchTo; }
 
         static bool MatchSpot(string id, out SpotDef sp)
@@ -325,8 +334,8 @@ namespace Aetherweave
                 return;
             }
             himPts++;
-            if (himPts >= 5) { FinishMatch(false, what + " " + rival.c.ShortName + " wins the match."); return; }
-            Serve(what + " Point to " + rival.c.ShortName + ".");
+            if (himPts >= 5) { FinishMatch(false, MatchLine(rival, 2) + rival.c.ShortName + " wins the match."); return; }
+            Serve(MatchLine(rival, 0));
         }
 
         void FinishMatch(bool youWon, string what)
@@ -403,8 +412,8 @@ namespace Aetherweave
                         {
                             youPts++;
                             AudioManager.I.Sfx("buff");
-                            if (youPts >= 5) { FinishMatch(true, "He misses! You win the match."); return; }
-                            Serve(rival.c.ShortName + " misses. Point to you.");
+                            if (youPts >= 5) { FinishMatch(true, MatchLine(rival, 3) + "You win the match."); return; }
+                            Serve(MatchLine(rival, 1));
                             return;
                         }
                     }
@@ -415,7 +424,7 @@ namespace Aetherweave
                     ball.position = Arc(fromP, toP, Mathf.Min(phaseT, 1f), 1.2f);
                     if (phaseT < 1f) return;
                     rallyScore += 10;
-                    if (rival != null) { youPts = 5; FinishMatch(true, "Through the stone ring! You win outright."); return; }
+                    if (rival != null) { youPts = 5; FinishMatch(true, "Through the stone ring! " + MatchLine(rival, 3)); return; }
                     bool best = rallyScore > BallBest; if (best) BallBest = rallyScore;
                     string end = "Through the stone ring! Score " + rallyScore + (best ? ". A new best!" : ".");
                     hits = 0; rallyScore = 0; Serve(end);
@@ -462,7 +471,8 @@ namespace Aetherweave
                 if (watchA >= 5 || watchB >= 5)
                 {
                     watchDone = true; watchBall.gameObject.SetActive(false);
-                    WatchText(sa, sb, (watchA >= 5 ? sa.c.ShortName : sb.c.ShortName) + " wins the match! The crowd roars.");
+                    var win = watchA >= 5 ? sa : sb; var lose = watchA >= 5 ? sb : sa;
+                    WatchText(sa, sb, win.c.ShortName + " wins! " + MatchLine(win, 2) + " " + MatchLine(lose, 3));
                     return;
                 }
                 WatchText(sa, sb, hitter.c.ShortName + " misses!");
