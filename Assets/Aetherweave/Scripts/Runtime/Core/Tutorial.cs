@@ -28,7 +28,7 @@ namespace Aetherweave
             new Rule { feature = Feature.Login, stage = "1-6", name = "Daily login", icon = "login", scene = "tut_camp", desc = "Log in each day for gems and Fang Crystals." },
             new Rule { feature = Feature.Interact, stage = "1-6", name = "Interact", icon = "nav_heroes", scene = "tut_camp", desc = "Visit heroes at the lodge (Heroes > Interact) to raise their bond." },
             new Rule { feature = Feature.Events, stage = "1-6", name = "Dawnfeather Festival", icon = "nav_events", scene = "tut_events", desc = "The festival is open under Events: limited-time stories with missions, a store and a mini-game." },
-            new Rule { feature = Feature.Ascend, stage = "2-2", name = "Ascension", icon = "shop_totems", scene = "tut_ascend", desc = "Spend Totems on a hero's Ascend tab to raise his rank." },
+            new Rule { feature = Feature.Ascend, stage = "1-5", name = "Ascension", icon = "shop_totems", scene = "tut_ascend", desc = "Spend Totems on a hero's Ascend tab to raise his rank." },
             new Rule { feature = Feature.Towers, stage = "2-4", name = "Starlit Ascent", icon = "nav_events", scene = "tut_towers", desc = "A battle tower under Events. Every fifth floor pays well." },
             new Rule { feature = Feature.Prism, stage = "3-3", name = "Prism Spire", icon = "nav_events", scene = "tut_prism", desc = "A tower where each floor allows only one element." },
             new Rule { feature = Feature.Presets, stage = "3-3", name = "Team presets", icon = "team", scene = "tut_prism", desc = "Save up to ten teams on Build Team and switch before any battle." },

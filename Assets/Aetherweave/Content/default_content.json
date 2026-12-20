@@ -9040,21 +9040,24 @@
    "lines": [
     {
      "kind": "Say",
-     "speaker": "bartholomew",
+     "speaker": "",
      "text": "Summoning a hero you already have is never wasted. The extra copy becomes Totems.",
-     "choices": []
+     "choices": [],
+     "name": "Itzel"
     },
     {
      "kind": "Say",
-     "speaker": "bartholomew",
+     "speaker": "",
      "text": "Spend Totems on a hero's Ascend tab to raise his rank. Each rank makes him stronger and turns one of his stars a new colour.",
-     "choices": []
+     "choices": [],
+     "name": "Itzel"
     },
     {
      "kind": "Say",
-     "speaker": "bartholomew",
+     "speaker": "",
      "text": "The Totem Hall in the Shop sells Totems for any hero of a rarity, if luck is slow.",
-     "choices": []
+     "choices": [],
+     "name": "Itzel"
     }
    ]
   },
