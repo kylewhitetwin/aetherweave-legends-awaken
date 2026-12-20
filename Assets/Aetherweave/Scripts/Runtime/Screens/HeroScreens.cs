@@ -737,16 +737,23 @@ namespace Aetherweave
             // where he goes in the city, and his invitation (owner's request, 20 Dec): from Bond 3
             var city = ProfileCard(p, "In the city");
             HeroCityHours.Entry ce;
+            LodgeCityScreen.BathVisit bath = default(LodgeCityScreen.BathVisit);
+            bool bathing = bond >= 3 && LodgeCityScreen.BathToday(c.id, out bath);
+            if (bond >= 3)
+            {
+                HeroCityHours.Entry cur;
+                string nowAt = LodgeCityScreen.BathingNow(c.id) ? "The Great Bathhouse" : HeroCityHours.Current(c.id, out cur) ? cur.place : null;
+                if (nowAt != null)
+                {
+                    var now = UI.Text(city, "Out now at " + nowAt, 24, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+                    UI.Size(now, -1, 34);
+                }
+                if (bathing) ProfileLine(city, "Bath today", bath.from.ToString("00") + ":00 to " + bath.to.ToString("00") + ":00 · The Great Bathhouse");
+            }
             if (bond < 3) ProfileLock(city, "Bond 3");
             else if (!HeroCityHours.Get(c.id, out ce)) ProfileLock(city, "Coming soon");
             else
             {
-                HeroCityHours.Entry cur;
-                if (HeroCityHours.Current(c.id, out cur))
-                {
-                    var now = UI.Text(city, "Out now at " + cur.place, 24, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold);
-                    UI.Size(now, -1, 34);
-                }
                 foreach (var e in HeroCityHours.AllFor(c.id))   // some heroes have two places (the bathhouse regulars)
                 {
                     ProfileLine(city, "Hours", HeroCityHours.Hours(e));

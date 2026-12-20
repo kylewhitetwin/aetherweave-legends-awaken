@@ -64,6 +64,7 @@ namespace Aetherweave
         static bool PersonalSpot(string id, bool night, out SpotDef sp)
         {
             sp = default(SpotDef);
+            if (BathSpot(id, out sp)) return true;   // his bath visit today (LodgeCityBaths)
             int hour = DateTime.Now.Hour;
             // Marrek at home in the morning (8:00 to 10:59); Finn fishing off the end of the dock (5:00 to 8:59)
             if (id == "marrek" && HeroCityHours.IsOut(id)) { sp = new SpotDef(76.6f, 0f, 125.4f, 180f, 0.4f); return true; }
