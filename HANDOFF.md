@@ -107,6 +107,27 @@ The plot, cast and plans live in the Claude Doc **"Aetherweave story bible — n
 - **Daily Missions** (`Core/DailyMissions.cs`; UI `UI/DailyMissionsUI.cs`, a dropdown from the Missions button in the home screen's left column, with its red gem there; moved out of Events on 18 Dec): log in, win `missionWins` battles, spend `missionStamina` stamina; `missionGems` each; resets at midnight. Progress is measured from the day's starting `battlesWon` / `staminaSpent`.
 - **Bond Gifts** (lodge only, Interact > Gifts): Honey Treat (`ShopConfig.treatBond`, +60) or the gold gift (`GameDatabase.giftCost` 600 / `giftBond` +35). No favourite gifts. Wild Tonics are EXP only.
 
+## 3D Lodge (Beta): plan agreed 19 Dec 2026 (not built yet)
+- **What:** a first-person 3D walk through Tonatitlan (the city in the owner's aerial art). It opens from a "3D Lodge (Beta)" button on the lodge panel (under Read stories) and unlocks with the 2D lodge at stage 1-6. You start next to the hero you opened it from.
+- **Look:** built in code, stylized low-poly, reusing the 3D battle prototype's pieces (`Meshes`, `ProtoTextures`, sky dome, mountain rings, fog, time of day). Nearby there are 3D chinampas and water. The far mountains and sky come from the owner's painted 360° panorama once he sends it; until then, the prototype's mountain rings. The temple has the golden Sunwheel room on top: a lookout whose 8 shard slots light with story progress. Your room is on the palace's upper floor, with a balcony facing the temple.
+- **Heroes:** recruited heroes appear as full-body standees that always face you, bob and breathe, and wander short paths. Each has a day spot and a night spot, following the real clock. The placement list was approved as proposed on 19 Dec, by district:
+  - temple: Tezca, Bartholomew, Elden, Ishan, Noct;
+  - palace: Aurelian, Caelum, Lucien, Hector, Corin, Pip;
+  - courtyard: Linden, Thane, Lumen, Brannoc, Durgan, Bram, Garrick;
+  - market: Hildergrant, Ozric, Jasper, Griff, Kesh, Kael;
+  - streets and canals: Marrek, Finn, Reyn, Vesper, Toma.
+
+  Heroes whose district isn't built yet wait in the courtyard. Talking opens the story text box with expressions. New lines are written per location, 2 per spot, and approved by the owner before they go in. Hearts and gifts work in 3D, sharing the daily count with the 2D lodge. A button opens the hero's page. Story NPCs join once their art exists, and silhouette crowds fill the market and streets.
+- **Controls:** on phone, a joystick plus drag to look; on PC, WASD and the mouse. There is a run toggle (Shift on PC) and jump (Space on PC). Head bob is off by default and can be turned on in Settings. It targets mid-range phones and up; Battery saver lowers effects.
+- **Sound:** generated district ambience (played to the owner first), footsteps, and the owner's music per district, kept on the PC only.
+- **Stages,** each checked by the owner's screenshots:
+  1. Walking, controls, your room and a courtyard, standees, Talk.
+  2. Palace and courtyard dressed, horizon, day and night.
+  3. The temple and the Sunwheel room.
+  4. Hearts, gifts and the location lines.
+  5. Streets, market, crowds and sound.
+  6. Extras: room décor, hero hangouts, photo mode, fast-travel map, canoe rides, event decorations.
+
 ## Battle Simulation Prototype (3D, separate from the real battles)
 - Home > bottom-right button > `ScreenId.Battle3D` (`Screens/Battle3DScreen.cs`). Nothing here touches `BattleScreen`.
 - A round temple arena built from code (procedural meshes in `Meshes`): stone floor with a sun medallion, carved wall, 12 pillars, braziers, red banners, sunset sky dome, two mountain rings, fog. Floor/wall use `Legacy Shaders/Diffuse` (always included); sky, cards and decals use `Sprites/Default`.
