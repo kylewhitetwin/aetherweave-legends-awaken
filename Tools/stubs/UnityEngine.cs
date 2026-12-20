@@ -56,6 +56,8 @@ public enum FontStyle{Normal,Bold,Italic,BoldAndItalic}
 public enum TextAnchor{UpperLeft,UpperCenter,UpperRight,MiddleLeft,MiddleCenter,MiddleRight,LowerLeft,LowerCenter,LowerRight}
 public enum HorizontalWrapMode{Wrap,Overflow}
 public enum VerticalWrapMode{Truncate,Overflow}
+public enum AudioClipLoadType{DecompressOnLoad,CompressedInMemory,Streaming}
+public enum AudioCompressionFormat{PCM,Vorbis,ADPCM,MP3,AAC}
 public class AudioClip:Object{ public static AudioClip Create(string n,int len,int ch,int freq,bool stream){return null;} public bool SetData(float[] d,int off){return true;}  public float length; public int frequency; }
 public class AudioSource:Behaviour{ public AudioClip clip; public float volume,pitch; public bool loop,playOnAwake,isPlaying; public void Play(){} public void Stop(){} public void PlayOneShot(AudioClip c,float v){} public void PlayOneShot(AudioClip c){} }
 public static class SystemInfo{ public static string deviceUniqueIdentifier=""; }

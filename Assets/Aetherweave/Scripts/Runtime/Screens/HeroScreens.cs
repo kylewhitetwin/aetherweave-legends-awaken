@@ -292,8 +292,7 @@ namespace Aetherweave
         System.Collections.IEnumerator TypeLine(string line)
         {
             sayText.text = "";
-            bool babble = AudioManager.I.VoicesOn;
-            if (babble) Voice.Speak(c, line);
+            bool babble = Voice.Speak(c, line);   // his recording, or the text blips
             for (int i = 1; i <= line.Length; i++)
             {
                 if (sayText == null) yield break;

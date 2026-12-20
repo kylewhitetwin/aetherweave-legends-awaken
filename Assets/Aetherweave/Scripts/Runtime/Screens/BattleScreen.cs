@@ -831,7 +831,7 @@ namespace Aetherweave
                         break;
                     case BattleEventType.SkillCast:
                         if (e.effect != null) AudioManager.I.PlayEffect(e.effect); else AudioManager.I.Sfx("skill");
-                        if (e.source != null) Voice.Exclaim(e.source.isHero ? e.source.hero : e.source.enemy != null ? e.source.enemy.bossHero : null, VoiceMood.Shout, e.source.isHero ? 1f : 0.85f);
+                        if (e.source != null) VoiceLines.Skill(e.source.isHero ? e.source.hero : e.source.enemy != null ? e.source.enemy.bossHero : null);   // his recorded skill line
                         if (sv != null) { Popup(sv, e.text, UI.GoldLight, 28); CastCharge(sv, col); }
                         yield return Wait(0.32f);
                         break;
@@ -876,6 +876,7 @@ namespace Aetherweave
                         Haptics.Hit(e.crit);
                         if (e.weak) AudioManager.I.Sfx("weak");
                         Hurt(tv);
+                        if (e.target != null && e.target.isHero && !e.target.dead) VoiceLines.Hit(e.target.hero);   // now and then, with a cooldown
                         Impact(tv, sv, col, e.crit, e.weak);
                         AudioManager.I.Sfx("impact", e.crit ? 0.85f : Random.Range(0.95f, 1.1f));
                         if (e.crit || (e.effect != null && e.effect.screenShake > 0.3f)) Shake(e.effect != null ? e.effect.screenShake : 0.4f);
@@ -905,6 +906,7 @@ namespace Aetherweave
                         if (tv != null) Popup(tv, "TAUNT", new Color32(255, 224, 138, 255), 26);
                         break;
                     case BattleEventType.Death:
+                        if (e.target != null && e.target.isHero) VoiceLines.KO(e.target.hero);
                         if (tv != null) Die(tv);
                         break;
                 }
@@ -1177,7 +1179,7 @@ namespace Aetherweave
                 yield return PlayUltimateVideo(video, ok => played = ok);
                 if (played) yield break;
             }
-            if (u != null) Voice.Exclaim(u.isHero ? u.hero : u.enemy != null ? u.enemy.bossHero : null, VoiceMood.Cry, u.isHero ? 1f : 0.85f);
+            // no voice here: the ultimate lines live in the ultimate videos only (owner, 20 Dec)
             if (u == null || !u.isHero || (u.hero != null && !u.hero.ultimate.playCutIn)) { AudioManager.I.Sfx("ult"); yield return Wait(0.3f); yield break; }
             yield return CutInArt(u.hero.GetBattleSprite(u.costume), u.hero.GetTint(u.costume), u.hero.displayName, ultName, u.element, u.hero.ultimate.effect, false);
         }
@@ -1361,7 +1363,7 @@ namespace Aetherweave
             if (won)
             {
                 var alive = eng.heroes.FindAll(h => h != null && !h.dead && h.hero != null);
-                if (alive.Count > 0) Voice.Exclaim(alive[Random.Range(0, alive.Count)].hero, VoiceMood.Happy);
+                if (alive.Count > 0) VoiceLines.Win(alive[Random.Range(0, alive.Count)].hero);
             }
             yield return new WaitForSecondsRealtime(1.4f);
             if (IsTrial) { EndTrial(won); yield break; }

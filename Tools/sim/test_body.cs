@@ -290,4 +290,17 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(Citizens.Family("rabbit").Count==4 && Citizens.Family("deer").Count==4 && Citizens.Family("xolo").Count==4 && Citizens.OfRole(CitizenRole.Soldier).Count==3,"three servant families of four and three soldiers");
   var seen=new HashSet<string>(); bool uniq=true; foreach(var ct in Citizens.All){ if(!seen.Add(ct.key)||!seen.Add("n:"+ct.name)) uniq=false; }
   Check(uniq && Citizens.Lines(Citizens.Get("soldier_puma"),false).Length>0,"citizen keys and names are unique and everyone has something to say"); }
+{ // recorded voice lines: 13 clips per hero, and the text that plays each one
+  int missing=0; foreach(var id in CH.Keys) foreach(var k in VoiceLines.Kinds) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/"+VoiceLines.Path(id,k)+".mp3")) missing++;
+  Check(CH.Count>=29 && missing==0 && VoiceLines.Kinds.Length==13,"every hero has his 13 recorded lines ("+CH.Count+" heroes, "+missing+" missing)");
+  var vh=ScriptableObject.CreateInstance<CharacterData>(); vh.id="elden"; vh.personality=Personality.Princely;
+  vh.tapLines=new List<string>{"a","b","Sixty years I've kept the Archive. The Archive, I suspect, keeps me.","d"};
+  db.greetings.Add(new PersonalityGreeting{personality=Personality.Cute,morning="Good morning, Weaver! I was up before the sun. Almost.",afternoon="x",evening="y",night="z"});
+  vh.greetings=new List<string>{"Good morning, Weaver. The Archive is quiet, the tea is not. Come.","A","E","N"};
+  var cu=ScriptableObject.CreateInstance<CharacterData>(); cu.id="tezca"; cu.personality=Personality.Cute;
+  Check(VoiceLines.KindFor(vh,"Sixty years I\u2019ve kept the Archive. The Archive, I suspect, keeps me.")=="tap3" && VoiceLines.KindFor(vh,"Good morning, Weaver. The Archive is quiet, the tea is not. Come.")=="morning" && VoiceLines.KindFor(vh,"N")=="night"
+    && VoiceLines.KindFor(cu,"Good morning, Weaver! I was up before the sun. Almost.")=="morning" && VoiceLines.KindFor(vh,"Some story line.")==null,"tap lines and greetings find their recordings; story lines have none");
+  Check(db.Greeting(vh,8).StartsWith("Good morning, Weaver. The Archive") && db.Greeting(vh,23)=="N" && db.Greeting(cu,8).StartsWith("Good morning, Weaver! I was"),"his own greetings win over his personality's");
+  var cz=ScriptableObject.CreateInstance<CharacterData>(); cz.id="citizen_soldier_puma";
+  Check(VoiceLines.IsCitizen(cz) && VoiceLines.KindFor(cz,"N")==null,"townsfolk have no recordings and keep the babble"); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

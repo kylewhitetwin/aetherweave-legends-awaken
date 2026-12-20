@@ -42,6 +42,8 @@ namespace Aetherweave
         [Tooltip("Pitch of the dialogue blip, 1 = default.")]
         [Range(0.4f, 2f)] public float voicePitch = 1f;
         public List<string> tapLines = new List<string>();
+        [Tooltip("His own time-of-day greetings (morning, afternoon, evening, night). Empty: his personality's shared set.")]
+        public List<string> greetings = new List<string>();
         public List<StoryScene> episodes = new List<StoryScene>();
         [Tooltip("Story busts by emotion: Neutral, Happy, Serious, Surprised, Angry, Sad, Embarrassed, Confused (Art/Expressions/<id>_<emotion>.png).")]
         public Sprite[] expressions = new Sprite[0];

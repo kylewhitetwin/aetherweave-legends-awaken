@@ -343,9 +343,9 @@ namespace Aetherweave
             CharacterData voiced = null; float voiceMul = 1f;
             if (!narration && line.speaker != null) voiced = line.speaker;
             else if (!narration && line.enemySpeaker != null && line.enemySpeaker.bossHero != null) { voiced = line.enemySpeaker.bossHero; voiceMul = 0.85f; }
-            if (!narration && voiced == null && line.speaker == null && line.enemySpeaker == null) voiced = Citizens.Voice(Citizens.ByName(speaker));   // townsfolk babble too
-            bool babble = voiced != null && !skipping && AudioManager.I.VoicesOn;
-            if (babble) Voice.Speak(voiced, text, VoiceMood.Talk, voiceMul);
+            // story and bond scenes have no recordings (owner, 20 Dec): a hero speaks only when the line is one of his
+            // recorded tap lines or greetings; everyone else, townsfolk included, gets the text blips
+            bool babble = voiced != null && !skipping && Voice.Speak(voiced, text, VoiceMood.Talk, voiceMul);
             if (!skipping)
             {
                 for (int i = 1; i <= text.Length; i++)

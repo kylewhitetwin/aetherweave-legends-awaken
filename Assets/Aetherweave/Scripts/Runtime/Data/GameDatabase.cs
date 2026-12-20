@@ -235,6 +235,25 @@ namespace Aetherweave
             return elementIcons != null && i < elementIcons.Length ? elementIcons[i] : null;
         }
 
+        /// <summary>His four greetings (morning, afternoon, evening, night): his own set if he has one, else his personality's.</summary>
+        public string[] Greetings(CharacterData c)
+        {
+            if (c == null) return null;
+            if (c.greetings != null && c.greetings.Count >= 4) return new[] { c.greetings[0], c.greetings[1], c.greetings[2], c.greetings[3] };
+            foreach (var g in greetings)
+                if (g.personality == c.personality) return new[] { g.morning, g.afternoon, g.evening, g.night };
+            return null;
+        }
+
+        /// <summary>His greeting for this hour (morning 5-12, afternoon 12-17, evening 17-21, night).</summary>
+        public string Greeting(CharacterData c, int hour)
+        {
+            var g = Greetings(c);
+            if (g == null) return "Hello, Weaver.";
+            int i = hour >= 5 && hour < 12 ? 0 : hour >= 12 && hour < 17 ? 1 : hour >= 17 && hour < 21 ? 2 : 3;
+            return g[i] ?? "Hello, Weaver.";
+        }
+
         public string Greeting(Personality p, int hour)
         {
             foreach (var g in greetings)

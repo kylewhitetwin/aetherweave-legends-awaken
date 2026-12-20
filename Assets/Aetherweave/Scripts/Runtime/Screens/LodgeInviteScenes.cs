@@ -2235,7 +2235,7 @@ namespace Aetherweave
                     "~Bram steps into the canoe and the whole thing sinks a hand's width lower.",
                     "U:Huh. It held. Respect to whoever built this.",
                     "~He paddles with short, powerful strokes. You fly across the lake faster than any canoe you've ridden in.",
-                    "H:Crocodiles are made for water! Well. Lazing in water. Paddling's a new trick.",
+                    "H:Alligators are made for water! Well. Lazing in water. Paddling's a new trick.",
                     "~Near the chinampas he stops paddling and lets the canoe drift, eyes half closed in the sun.",
                     "N:When I was a hatchling, I used to float here for hours. Just my eyes above the water. Watching the farmers.",
                     "N:Ma grew squash on that island. The third one. She'd throw me the bruised ones.",
@@ -2302,7 +2302,7 @@ namespace Aetherweave
                     "~He lies back on your floor, staring at the ceiling, arms behind his head.",
                     "N:Before the beasts came out of the jungle, before you, I thought the Pit was the most important thing I'd ever do.",
                     "S:Now I fight for the city. For the market, for Ma's squash, for Pip and Linden. For you. The belts were fun. But this means something.",
-                    "E:That's a lot of feelings for a crocodile. We're supposed to be cold-blooded.",
+                    "E:That's a lot of feelings for an alligator. We're supposed to be cold-blooded.",
                     "H:Three summers undefeated. Wanna make it a lifetime with me? Partners. You and me. Nobody beats that team.") },
             };
 

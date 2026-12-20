@@ -22,6 +22,24 @@ namespace Aetherweave.EditorTools
         /// <summary>The generic townsfolk (Full and Portraits), loaded at run time by Data/Citizens.cs.</summary>
         public const string CitizenRoot = "Assets/Aetherweave/Resources/Citizens";
 
+        /// <summary>The heroes' recorded voice lines (Voice/Lines/<hero>/<hero>_<kind>.mp3), loaded one at a time by Core/VoiceLines.cs.</summary>
+        public const string VoiceRoot = "Assets/Aetherweave/Resources/Voice";
+
+        void OnPreprocessAudio()
+        {
+            if (!assetPath.StartsWith(VoiceRoot)) return;
+            // short spoken lines: mono Vorbis, unpacked when loaded so they start at once, and only loaded when played
+            var ai = (AudioImporter)assetImporter;
+            ai.forceToMono = true;
+            ai.loadInBackground = false;
+            var s = ai.defaultSampleSettings;
+            s.loadType = AudioClipLoadType.DecompressOnLoad;
+            s.compressionFormat = AudioCompressionFormat.Vorbis;
+            s.quality = 0.6f;
+            s.preloadAudioData = false;
+            ai.defaultSampleSettings = s;
+        }
+
         void OnPreprocessTexture()
         {
             if (assetPath.StartsWith(CityTexRoot))

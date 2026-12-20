@@ -128,8 +128,14 @@
    "tapLines": [
     "Ah. You've interrupted chapter nine. I'll forgive you.",
     "Did you know moss grows faster near Aether ley lines? Fascinating.",
-    "My spectacles are not decorative, before you ask.",
+    "Sixty years I've kept the Archive. The Archive, I suspect, keeps me.",
     "Healing is mostly paying attention. And a little magic."
+   ],
+   "greetings": [
+    "Good morning, Weaver. The Archive is quiet, the tea is not. Come.",
+    "Good afternoon. Mind the stacks — knowledge topples.",
+    "Evening, Weaver. The lamps are lit and the old books are gossiping.",
+    "Still reading, Weaver? Then I'll keep the lamp trimmed."
    ],
    "outfit": "#1f4a34",
    "outfit2": "#e9e1cc",
@@ -355,6 +361,12 @@
     "Big shield, bigger hugs. Ask anyone.",
     "The mountain doesn't rush. Neither do I."
    ],
+   "greetings": [
+    "Oh — morning, Weaver. I made too much bread again. Help.",
+    "Afternoon. Um. The bench by the wall is shady, if you want it.",
+    "Evening, Weaver. I kept the stew warm. Just in case.",
+    "Night, Weaver. I'll be by the door. Nothing gets past. Sleep easy."
+   ],
    "outfit": "#3c5a2c",
    "outfit2": "#5a3a22",
    "reach": "Melee",
@@ -394,6 +406,12 @@
     "I patched up your cloak. It had a sad little tear.",
     "Deep breath, Weaver. In... and out. Better?",
     "Flowers grow back. People need a little more help."
+   ],
+   "greetings": [
+    "Morning, Weaver! The daisies opened early — I told them you were coming.",
+    "Afternoon! I saved you the soft grass by the stream.",
+    "Evening, Weaver. The glade goes quiet now. It's my favourite sound.",
+    "Sleepy, Weaver? I'll hum until the fireflies take over."
    ],
    "outfit": "#e8e0c8",
    "outfit2": "#4a8a4a",
@@ -582,6 +600,12 @@
     "Somebody's gonna get hurt today. Hopefully not us. Heh.",
     "Laughing scares enemies more than swords do."
    ],
+   "greetings": [
+    "Morning! Ha — who needs sleep? Not us!",
+    "Sun's too bright. Stand in my shade.",
+    "Finally. The good hours are coming.",
+    "Night suits you, Weaver. Don't let it go to your head."
+   ],
    "outfit": "#3a2420",
    "outfit2": "#8a2a1a",
    "reach": "Melee",
@@ -765,7 +789,7 @@
     "The lantern's lit. You'll always find your way back.",
     "I made tea. Too much tea. Please help.",
     "Little lights add up, you know.",
-    "Tanuki magic is mostly snacks and good intentions."
+    "Grandma says a warm hearth beats a full purse. She's right."
    ],
    "outfit": "#c87a2a",
    "outfit2": "#5a3a2a",
@@ -800,7 +824,7 @@
    "tapLines": [
     "Three summers undefeated! Wanna make it four with me?",
     "Punch first, ask questions while they're down.",
-    "Grab a towel, Weaver. We're training.",
+    "Training time, Weaver. Hope you stretched.",
     "My scales are for show. My fists are for business."
    ],
    "outfit": "#7a1a1a",
@@ -1026,6 +1050,12 @@
     "Bram again? He collects bruises like trophies.",
     "You've a tired look, Weaver. Tea's on the hearth.",
     "Nobody leaves my tent worse than they came in."
+   ],
+   "greetings": [
+    "Morning, Weaver. Breakfast first — that's a prescription.",
+    "Afternoon. Sit a moment; you've a tired look again.",
+    "Evening, Weaver. Hearth's lit, kettle's on. Doctor's orders: rest.",
+    "Up late again? Fine — tea, then bed. In that order."
    ],
    "outfit": "#c8553d",
    "outfit2": "#f2e3c6",
@@ -6138,7 +6168,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the middle of the plaza a huge crocodile stands between the crowd and a heaving mass of moss, swinging an awning pole like a club.",
+     "text": "In the middle of the plaza a huge alligator stands between the crowd and a heaving mass of moss, swinging an awning pole like a club.",
      "choices": []
     },
     {

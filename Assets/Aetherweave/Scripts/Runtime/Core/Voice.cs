@@ -42,25 +42,29 @@ namespace Aetherweave
             return p;
         }
 
-        /// <summary>Babble for a line of dialogue, about as long as it takes the text to type out.</summary>
-        public static void Speak(CharacterData c, string text, VoiceMood mood = VoiceMood.Talk, float pitchMul = 1f)
+        /// <summary>
+        /// A line of dialogue. Heroes speak only their recorded lines (Core/VoiceLines.cs: tap lines and greetings); any other
+        /// hero line stays silent so the caller shows the text blips. Townsfolk babble, about as long as the text takes to type.
+        /// True when something is playing.
+        /// </summary>
+        public static bool Speak(CharacterData c, string text, VoiceMood mood = VoiceMood.Talk, float pitchMul = 1f)
         {
-            if (c == null || AudioManager.I == null || !AudioManager.I.VoicesOn) return;
+            if (c == null || AudioManager.I == null || !AudioManager.I.VoicesOn) return false;
+            if (!VoiceLines.IsCitizen(c)) return VoiceLines.PlayText(c, text);
             var p = Profile(c, pitchMul);
             int chars = string.IsNullOrEmpty(text) ? 12 : StripTags(text).Length;
             float seconds = Mathf.Clamp(chars * 0.023f, 0.35f, 3.2f); // the typewriter speed
             int syl = Mathf.Clamp(Mathf.RoundToInt(seconds * p.speed), 2, 22);
             int seed = string.IsNullOrEmpty(text) ? Random.Range(0, 9999) : Hash(text);
             Play(c.id, p, syl, seed, mood, pitchMul);
+            return true;
         }
 
-        /// <summary>A short exclamation: skills (Shout), ultimates (Cry), victory (Happy), getting hurt (Hurt).</summary>
-        public static void Exclaim(CharacterData c, VoiceMood mood, float pitchMul = 1f)
+        /// <summary>Babble on its own, for townsfolk; heroes use their recordings.</summary>
+        public static void Babble(CharacterData c, VoiceMood mood, int syllables, int seed, float pitchMul = 1f)
         {
             if (c == null || AudioManager.I == null || !AudioManager.I.VoicesOn) return;
-            var p = Profile(c, pitchMul);
-            int syl = mood == VoiceMood.Cry ? Random.Range(3, 5) : mood == VoiceMood.Hurt ? 1 : Random.Range(2, 4);
-            Play(c.id, p, syl, Random.Range(0, 6), mood, pitchMul);
+            Play(c.id, Profile(c, pitchMul), syllables, seed, mood, pitchMul);
         }
 
         public static void Stop() { if (AudioManager.I != null) AudioManager.I.StopVoice(); }
@@ -103,7 +107,7 @@ namespace Aetherweave
             }
         }
 
-        static string StripTags(string s)
+        public static string StripTags(string s)
         {
             if (s.IndexOf('<') < 0) return s;
             var sb = new System.Text.StringBuilder();

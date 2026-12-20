@@ -701,6 +701,7 @@ namespace Aetherweave
 
             // each hero's own intro, one after another (a 5-star with no intro gets the still splash); Back skips the rest
             bool first = true;
+            spoken.Clear();
             foreach (var r in results)
             {
                 if (r.hero == null || skipAllIntros) continue;
@@ -711,7 +712,7 @@ namespace Aetherweave
                     nextIntro = idx + 1 < intros.Count ? UltimateCinematic.PrepareIntro(intros[idx + 1].hero.id) : null;
                     var played = new bool[1];
                     if (cur != null) { yield return Intro(o, r, cur, first ? whiteOut : null, played); cur.Dispose(); }
-                    if (played[0]) { if (first) { whiteOut = null; first = false; } continue; }
+                    if (played[0]) { spoken.Add(r.hero.id); if (first) { whiteOut = null; first = false; } continue; }
                 }
                 if (r.hero.rarity < 5) continue;
                 UI.Clear(o);
@@ -777,6 +778,7 @@ namespace Aetherweave
                 UI.Tween(0.3f, k => { if (c != null) c.localScale = new Vector3(UI.EaseOutBack(k), 1, 1); });
                 yield return new WaitForSecondsRealtime(0.09f);
             }
+            ResultsVoice(results);
             Busy = false;
             var row = UI.Node("Buttons", o);
             UI.HLayout(row, 20, 0, TextAnchor.MiddleCenter);
@@ -926,6 +928,20 @@ namespace Aetherweave
         }
 
         static bool skipAllIntros;
+        /// <summary>Heroes whose summon line was heard in this pull (in his intro video or on his splash).</summary>
+        static readonly HashSet<string> spoken = new HashSet<string>();
+
+        /// <summary>On the results, the best hero not yet heard says his summon line (new heroes first, then rarity).</summary>
+        static void ResultsVoice(List<PullResult> results)
+        {
+            PullResult best = null;
+            foreach (var r in results)
+            {
+                if (r == null || r.hero == null || spoken.Contains(r.hero.id) || !VoiceLines.Has(r.hero, "summon")) continue;
+                if (best == null || (r.isNew && !best.isNew) || (r.isNew == best.isNew && r.hero.rarity > best.hero.rarity)) best = r;
+            }
+            if (best != null) VoiceLines.Play(best.hero, "summon");
+        }
 
         /// <summary>
         /// A hero's summon intro, full screen: his own 8 s cinematic (voice line in the clip), and over its last pose his
@@ -1068,7 +1084,7 @@ namespace Aetherweave
             UI.Tag(tags, r.isNew ? "New hero" : "Duplicate · " + r.dupLabel, r.isNew ? UI.Red : UI.Gold);
             var q = UI.Text(txt, "“" + c.quote + "”", 30, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Italic); UI.Size(q, -1, 140);
             AudioManager.I.Sfx("reveal5"); Haptics.Big();
-            Voice.Speak(c, c.quote, VoiceMood.Happy);
+            if (VoiceLines.Play(c, "summon")) spoken.Add(c.id);   // his recorded summon line (an intro video has it built in)
             var start = art.rectTransform.anchoredPosition;
             UI.Tween(0.7f, k => { if (art != null) { art.rectTransform.anchoredPosition = start + new Vector2(-300 * (1 - UI.EaseOut(k)), 0); art.color = new Color(1, 1, 1, k); } });
             tapped = false;
