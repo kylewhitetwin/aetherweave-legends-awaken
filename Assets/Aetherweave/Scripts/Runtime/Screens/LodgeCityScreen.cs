@@ -1962,7 +1962,7 @@ namespace Aetherweave
                 // toward the terrace's middle up there, toward the open yard south of the fountain below
                 var open = s.home.y > 1f ? new Vector3(0, s.home.y, 20f) : new Vector3(0, 0, -9f);
                 var dir = open - s.home; dir.y = 0;
-                if (s.home.z < -19f || Mathf.Abs(s.home.x) > 21.2f) dir = Quaternion.Euler(0, Spot(s.c.id, tod == Tod.Night).face, 0) * Vector3.forward;
+                if (s.home.z < -19f || Mathf.Abs(s.home.x) > 21.2f) dir = Quaternion.Euler(0, RoutineSpot(s.c.id, tod == Tod.Night).face, 0) * Vector3.forward;
                 if (dir.sqrMagnitude < 0.01f) dir = Vector3.back;
                 var at = s.home + dir.normalized * 2.6f + new Vector3(0, 0.05f, 0);
                 var look = s.home - at; look.y = 0;
@@ -1983,6 +1983,9 @@ namespace Aetherweave
             UpdateStandees(dt);
             UpdateHangouts();
             UpdateNear();
+            UpdateNearAct();
+            UpdateFishing(dt);
+            UpdateRoutines();
             // UpdateMusic();   // off for now: turn back on with the owner's city_* tracks
             UpdateAmbience(dt);
             UpdateLife(dt);
@@ -2089,6 +2092,7 @@ namespace Aetherweave
         void Move(float dt)
         {
             if (photo) { PhotoFly(dt); return; }
+            if (sitting != null) { if (moveInput.sqrMagnitude > 0.25f) StandUp(); else { UpdateSit(dt); return; } }
             if (!body.enabled) return;
             bool run = running || Shift;
             var fwd = Quaternion.Euler(0, yaw, 0) * Vector3.forward;
@@ -2114,6 +2118,7 @@ namespace Aetherweave
         {
             var eye = player.position + new Vector3(0, Eye, 0);
             if (Settings.HeadBob) eye += new Vector3(0, Mathf.Sin(bobT * 2f) * 0.045f * bobAmt, 0) + Quaternion.Euler(0, yaw, 0) * new Vector3(Mathf.Cos(bobT) * 0.03f * bobAmt, 0, 0);
+            if (sitting != null) eye = sitting.at + new Vector3(0, 0.75f, 0);   // seated
             eye += photoOffset;   // photo mode floats the camera free
             Quaternion want = Quaternion.Euler(pitch, yaw, 0);
             var facing = talkingTo ?? (scene != null ? speaking : null);
@@ -2230,7 +2235,7 @@ namespace Aetherweave
                 if (c == null) continue;
                 var spr = c.FullBody(Emotion.Neutral) ?? c.GetPortrait(hs.costume);
                 if (spr == null) continue;
-                var sp = Spot(c.id, tod == Tod.Night);
+                var sp = RoutineSpot(c.id, tod == Tod.Night);
                 var s = new Standee { c = c, home = sp.at, target = sp.at, seed = Random.value * 10f, radius = sp.wander, wait = Random.Range(1f, 5f) };
                 var go = new GameObject(c.id);
                 go.transform.SetParent(root, false);
@@ -2300,9 +2305,11 @@ namespace Aetherweave
         void Interact()
         {
             if (photo) return;
+            if (sitting != null && near == null) { StandUp(); return; }
             if (dockCanoe != null) StartRide(dockCanoe);
             else if (nearBoard != null) ShowTravel();
             else if (near != null) StartTalk(near);
+            else if (nearAct != null) nearAct.use();
         }
 
         void UpdateNear()
@@ -2430,6 +2437,7 @@ namespace Aetherweave
             BuildTalkBox();
             BuildTags();
             BuildPhotoUi();
+            BuildActivities();
             BuildMap();
         }
 
@@ -2781,13 +2789,15 @@ namespace Aetherweave
 
             bool talking = talkingTo != null || scene != null;
             controlsHolder.gameObject.SetActive(!talking && riding == null);
-            talkHolder.gameObject.SetActive(!talking && riding == null && (near != null || nearBoard != null || dockCanoe != null));
+            talkHolder.gameObject.SetActive(!talking && riding == null && fishing == FishState.Off && (near != null || nearBoard != null || dockCanoe != null || nearAct != null || sitting != null));
             if (talkText != null)
             {
                 string key = Application.isMobilePlatform ? "" : "  (E)";
                 if (dockCanoe != null) talkText.text = "Ride a canoe" + key;
                 else if (nearBoard != null) talkText.text = "Use the map board" + key;
                 else if (near != null) talkText.text = "Talk to " + near.c.ShortName + key;
+                else if (sitting != null) talkText.text = "Stand up" + key;
+                else if (nearAct != null) talkText.text = nearAct.label + key;
             }
         }
 
@@ -2896,6 +2906,7 @@ namespace Aetherweave
             UI.Size(treat, -1, 64); treat.interactable = !maxed && Game.Save.treats > 0;
             var gold = UI.Button(m, "Gold gift  (" + Game.DB.giftCost.ToString("N0") + " gold)  ·  +" + Shop.GiftBond(c.id, false) + " bond", () => { GameRoot.I.CloseModal(); Gift(false); }, BtnStyle.Dark, 24);
             UI.Size(gold, -1, 64); gold.interactable = !maxed && Game.Save.gold >= Game.DB.giftCost;
+            AddFishGifts(m, c, maxed);
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
         }

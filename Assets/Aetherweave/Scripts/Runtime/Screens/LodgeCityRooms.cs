@@ -63,7 +63,9 @@ namespace Aetherweave
                 for (int k = 0; k < 3; k++)
                 {
                     float a = k * 2.1f + i;
-                    Round("Stool", mWood, s, tables[i] + new Vector3(Mathf.Cos(a) * 1.25f, 0f, Mathf.Sin(a) * 1.25f), 0.24f, 0.48f, 10, 1f);
+                    var sp = tables[i] + new Vector3(Mathf.Cos(a) * 1.25f, 0f, Mathf.Sin(a) * 1.25f);
+                    Round("Stool", mWood, s, sp, 0.24f, 0.48f, 10, 1f);
+                    AddSeat(sp + new Vector3(0, 0.48f, 0), Quaternion.LookRotation(tables[i] - sp).eulerAngles.y);
                 }
                 Round("Cup", Lit(CityTex.Plaster(), C(190, 120, 80)), s, tables[i] + new Vector3(0.2f, 0.8f, 0.1f), 0.08f, 0.16f, 8, 1f, false);
             }
@@ -111,6 +113,8 @@ namespace Aetherweave
             LBlock("ReadingTable", mWood, s, -33.4f, -31.8f, 0f, 0.85f, -67f, -61.5f, 1f, true);
             LBlock("Bench", mWood, s, -34.3f, -33.8f, 0f, 0.48f, -66.5f, -62f, 1f, true);
             LBlock("Bench", mWood, s, -31.4f, -30.9f, 0f, 0.48f, -66.5f, -62f, 1f, true);
+            AddSeat(new Vector3(-34.05f, 0.48f, -65.2f), 90f); AddSeat(new Vector3(-34.05f, 0.48f, -63.2f), 90f);
+            AddSeat(new Vector3(-31.15f, 0.48f, -65.2f), -90f); AddSeat(new Vector3(-31.15f, 0.48f, -63.2f), -90f);
             for (int k = 0; k < 3; k++)
             {
                 var sc = Piece("OpenScroll", Meshes.FlatQuad(0.9f, 0.5f), Lit(CityTex.Plaster(), C(240, 226, 190)), s);
@@ -136,6 +140,7 @@ namespace Aetherweave
                 var b = Piece("Bench", Meshes.Box(2.2f, 0.45f, 0.6f, 1f), mStone, s);
                 b.transform.position = new Vector3(Mathf.Cos(a) * 6.3f, y, TZ + Mathf.Sin(a) * 6.3f);
                 b.transform.rotation = Quaternion.Euler(0, -deg - 90f, 0);   // lies along the wall
+                AddSeat(b.transform.position + new Vector3(0, 0.45f, 0), Quaternion.LookRotation(new Vector3(0, 0, TZ) - new Vector3(b.transform.position.x, 0, b.transform.position.z)).eulerAngles.y);
             }
             // offering bowls on little pedestals before the wheel
             for (int k = -1; k <= 1; k++)
