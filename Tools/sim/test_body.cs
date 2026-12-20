@@ -43,7 +43,8 @@ Check(sig!=null,"featured Tezca signature was forged");
 if(sig!=null){ var hb=CH["hector"]; Check(!Weapons.Equip(hb,sig),"signature weapon refuses other classes"); var sameClass=default(CharacterData); foreach(var ch in CH.Values) if(ch!=null && ch.id!="tezca" && ch.Class==CH["tezca"].Class) sameClass=ch; Check(sameClass!=null && !Weapons.Data(sig).CanEquip(sameClass) && !Weapons.Data(sig).CanEquip(CH["jasper"]),"signature refuses another hero of the same class ("+(sameClass!=null?sameClass.id:"none")+") and Specialists"); int a0=Game.Stats("tezca").atk; Check(Weapons.Equip(tz,sig) && Game.Stats("tezca").atk>a0,"signature equips on Tezca and adds ATK"); Check(ModInfo.Summary(Game.Mods("tezca")).Length>0,"signature effects apply ("+ModInfo.Summary(Game.Mods("tezca"))+")"); }
 bool anyNonPool=false; foreach(var w in S.weapons){ var d=Weapons.Data(w); if(d==null) anyNonPool=true; } Check(!anyNonPool,"all forged weapons resolve");
 // shop totems
-S.gems=10000; Check(Shop.BuyHeroTotems(CH["reyn"],5) && Ascension.Totems("reyn")>=5,"Totem Hall sells hero Totems");
+cfg.GetType(); var gc=db.gacha; Check(gc.AscCost(3,0)==10 && gc.AscCost(5,14)==10 && gc.AscCost(3,9)==-1 && gc.DupTotems(3)==10 && gc.DupTotems(5)==10,"every rank costs 10 and every duplicate gives 10");
+{ int t0=Ascension.Totems("reyn"); if(Game.Owned("reyn")==null) S.heroes.Add(new HeroSave{id="reyn"}); Gacha.Grant(new PullResult{hero=CH["reyn"]}); Check(Ascension.Totems("reyn")==t0+10,"a duplicate gives one rank of his own Totems"); }
 // dungeon
 S.team.Clear(); foreach(var id in new[]{"tezca","kael","pip","rowan","hector"}) S.team.Add(id);
 foreach(var id in new[]{"tezca","kael","pip","rowan","hector"}){ var h=Game.Owned(id); if(h==null){h=new HeroSave{id=id}; S.heroes.Add(h);} h.level=40; h.atkLv=h.skillLv=h.ultLv=10; }

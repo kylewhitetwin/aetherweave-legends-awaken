@@ -226,6 +226,13 @@ The plot, cast and plans live in the Claude Doc **"Aetherweave story bible — n
 - **Layout (20 Dec, owner-approved mockup):** a strip of tags across the top (species; age, birthday and homeland from bond 1), then cards in side-by-side pairs of equal height (`ProfilePair`): Basics (height, weight, blood type, origin) + Favourites, Likes + Dislikes, Personality + Secret; the journal full width; voice lines as play buttons two to a row. Lines are a gold label column and a value column (`ProfileLine`).
 - New heroes need an entry in `HeroProfiles.All` (the tab falls back to name, species "Unknown" and voice lines).
 
+## Totems simplified (20 Dec 2026, owner-approved)
+
+- **Every rank costs 10 Totems** (`GachaConfig.rankCost`), every hero, every rank; **every duplicate gives 10 of his own Totems** (`dupTotems`): one duplicate = one rank. The old `ascCost3/4/5` and `dupTotems3/4/5` stay in the asset unused.
+- Bronze, Silver and Gold Totems (names and art unchanged; the owner tried Blue/Purple and went back) still work for any hero of that star tier. Totem Hall (content v53): each color as 10 for 100 gems (5 a day) or 1 for 300 gold (10 a day). A hero's own Totems are no longer sold (only duplicates give them); the Hall says so.
+- Saves keep their ranks and all Totems. A 3-star's full climb to 5-star +15 is 36 ranks = 360 Totems (was 409).
+- Elden's Totem Hall keeper line "Hero Totems are shelved by name, ten of each a day." was dropped (no longer true).
+
 ## 5-Star Choice Letter (20 Dec 2026, owner-approved)
 
 - Every 300 summons on the standard banner (any non-limited hero banner; `GachaConfig.choiceLetterEvery`, 0 turns it off) a mail "5-Star Choice Letter" arrives with a 5-Star Selector (`Game.CountPull`, called per summon from `SummonScreen.Pull`). Repeats at 600, 900 and so on. Counted in `PitySave.pulls`, which starts at 0 for every save (no record of earlier pulls). Limited banners don't count.

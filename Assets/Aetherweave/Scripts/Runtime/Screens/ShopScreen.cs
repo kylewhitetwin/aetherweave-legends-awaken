@@ -32,7 +32,7 @@ namespace Aetherweave
             "Summon Tickets pay for character summons in place of gems. Fang Crystals pay for the Fangforge weapon banner.",
             "Tonics level heroes, treats raise bond, scrolls and tomes level moves.",
             "Trade gold and gems.",
-            "Totems ascend heroes. Gold, Silver and Bronze Totems work for any hero of that rarity; a hero's own Totem works only for them.",
+            "Totems ascend heroes: every rank costs 10. Bronze, Silver and Gold Totems work for any 3-, 4- or 5-star hero; a duplicate gives 10 of his own.",
         };
         Text bubble;
 
@@ -203,56 +203,9 @@ namespace Aetherweave
                 grid.GetComponent<GridLayoutGroup>().childAlignment = TextAnchor.UpperLeft;   // lines up with the heading and the hero totems
                 foreach (var item in list) Card(grid, item);
             }
-            var ht = UI.Text(content, "Hero Totems", 36, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(ht, -1, 54);
-            var nt = UI.Text(content, "Each recruited hero's own Totem. Up to " + Shop.HeroTotemDaily + " per hero each day.", 22, UI.Mute);
+            // a hero's own Totems come only from his duplicates (10 each, one rank); the Hall sells the colored ones
+            var nt = UI.Text(content, "Every rank costs 10 Totems. A duplicate summon gives 10 of that hero's own Totems: one rank.", 22, UI.Mute);
             UI.Size(nt, -1, 34);
-            var heroes = new List<CharacterData>();
-            foreach (var c in Game.DB.characters) if (c != null && Game.Owned(c.id) != null) heroes.Add(c);
-            heroes.Sort((a, b) => a.rarity != b.rarity ? b.rarity.CompareTo(a.rarity) : string.Compare(a.displayName, b.displayName, StringComparison.Ordinal));
-            // as many hero totems across as the screen fits (7 on a wide phone, 5 on 16:9)
-            int cols = Mathf.Max(5, Mathf.FloorToInt((ScreenFit.Width - 530f + 16f) / (250f + 16f)));
-            var hg = Widgets.GridCols(content, new Vector2(250, 360), heroes.Count, cols);
-            foreach (var c in heroes) HeroTotemCard(hg, c);
-        }
-
-        void HeroTotemCard(Transform parent, CharacterData c)
-        {
-            var card = UI.Image(parent, UI.Panel1, UI.Rounded, "Totem_" + c.id);
-            AscensionUI.Border(card, c, 2);
-            Widgets.RarityFrame(card, c.rarity, false);
-            var pb = Widgets.PortraitBox(card.transform, c.GetPortrait(0), c.GetTint(0));
-            UI.Place(pb.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(150, 150));
-            if (Game.DB.totemIcon != null)
-            {
-                var ti = UI.Image(card.transform, UI.RarityColor(c.rarity), Game.DB.totemIcon, "Totem"); ti.preserveAspect = true;
-                UI.Place(ti.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(78, -110), new Vector2(64, 64));
-            }
-            var st = AscensionUI.Stars(card.transform, c, 18);
-            UI.Place(st, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -168), new Vector2(c.rarity * 19, 18));
-            var h = Game.Owned(c.id);
-            int cost; string why;
-            Ascension.CanAscend(c, out cost, out why);
-            var t = UI.Text(card.transform, "<b>" + c.ShortName + "</b> <color=#ffc54a>+" + h.awakening + "</color>\n<size=18><color=#cbb99e>Owned " + Ascension.Totems(c.id) + (cost > 0 ? " · next rank " + cost : " · max rank") + "</color></size>", 22, UI.Ink, TextAnchor.UpperCenter);
-            UI.Place(t.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -194), new Vector2(240, 64));
-            int left = Shop.HeroTotemLeft(c);
-            int price = Shop.HeroTotemPrice(c);
-            var sk = UI.Text(card.transform, left + " / " + Shop.HeroTotemDaily + " left today", 17, left == 0 ? UI.Red : UI.Mute, TextAnchor.MiddleCenter);
-            UI.Place(sk.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 112), new Vector2(240, 22));
-            var row = UI.Node("Buy", card.transform);
-            UI.Place(row, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 14), new Vector2(240, 92));
-            UI.VLayout(row, 6);
-            for (int k = 0; k < 2; k++)
-            {
-                int n = k == 0 ? 1 : Mathf.Min(5, Mathf.Max(1, left));
-                var b = UI.Button(row, "×" + n + " · " + (price * n) + " gems", () =>
-                {
-                    if (!Shop.BuyHeroTotems(c, n)) { GameRoot.I.Toast("Can't buy that right now"); return; }
-                    AudioManager.I.Sfx("coin"); GameRoot.I.Toast("+" + n + " " + Ascension.HeroTotemName(c)); Rebuild();
-                }, k == 0 ? BtnStyle.Dark : BtnStyle.Gold, 20);
-                UI.Size(b, -1, 42);
-                b.interactable = left >= n && Game.Save.gems >= price * n && (k == 0 || n > 1);
-            }
         }
 
         void Card(Transform parent, ShopItem item)

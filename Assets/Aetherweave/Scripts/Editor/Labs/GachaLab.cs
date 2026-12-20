@@ -78,8 +78,8 @@ namespace Aetherweave.EditorTools
 
         void AscensionGUI(GachaConfig cfg)
         {
-            EditorGUILayout.HelpBox("Duplicates give a hero's own Totems; Gold, Silver and Bronze Totems work for any hero of that rarity. Each rank costs the Totems below. 3-star heroes stop at +9, 4-star at +12, 5-star at +15. Stars turn gold → red → purple → rainbow, one star per rank; a +15 five-star gets the rainbow border.", MessageType.None);
-            foreach (var n in new[] { "ascCost3", "ascCost4", "ascCost5", "dupTotems3", "dupTotems4", "dupTotems5" })
+            EditorGUILayout.HelpBox("Every rank costs Rank Cost Totems and every duplicate gives Dup Totems of the hero's own (one rank each by default); Gold, Silver and Bronze Totems work for any hero of that rarity. 3-star heroes stop at +9, 4-star at +12, 5-star at +15. Stars turn gold → red → purple → rainbow, one star per rank; a +15 five-star gets the rainbow border.", MessageType.None);
+            foreach (var n in new[] { "rankCost", "dupTotems" })
                 EditorGUILayout.PropertyField(so.FindProperty(n), true);
             var bso = new SerializedObject(db.battle);
             bso.Update();
@@ -90,8 +90,6 @@ namespace Aetherweave.EditorTools
             {
                 int total = 0, max = cfg.MaxAscension(r);
                 for (int i = 0; i < max; i++) total += Mathf.Max(0, cfg.AscCost(r, i));
-                var costs = r == 5 ? cfg.ascCost5 : r == 4 ? cfg.ascCost4 : cfg.ascCost3;
-                if (costs == null || costs.Length < max) EditorGUILayout.HelpBox(r + "-star costs list needs " + max + " entries.", MessageType.Error);
                 EditorGUILayout.LabelField(r + "-star: +" + max + " needs " + total + " Totems (about " + Mathf.CeilToInt(total / (float)Mathf.Max(1, cfg.DupTotems(r))) + " duplicates) for +" + (db.battle.AscensionBonus(r, r, max) * 100).ToString("0.#") + "% stats; a full climb to 5 stars gives +" + (db.battle.AscensionBonus(r, 5, 15) * 100).ToString("0.#") + "%");
             }
             LabUtil.Header("Summon rebate (Moonglints)");

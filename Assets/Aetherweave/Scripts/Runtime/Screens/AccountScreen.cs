@@ -443,7 +443,7 @@ namespace Aetherweave
                     UI.Click(row, () => { HeroDetailScreen.StartTab = 1; HeroDetailScreen.BackTo = ScreenId.Account; GameRoot.I.Navigate(ScreenId.HeroDetail, c); });
                     var tc = t.count;
                     UI.Hold(row, () => GameRoot.I.Info(c.ShortName + " Totem", c.GetPortrait(0), Color.white,
-                        "<color=#cbb99e>You have</color> <b>" + tc + "</b>\n\n<color=#e3b341><b>What it does</b></color>\nAscends " + c.ShortName + ". Each rank adds about 1.5% to all stats, up to +" + (c.rarity >= 5 ? 15 : c.rarity == 4 ? 12 : 9) + ". Tap the card to open " + c.ShortName + "'s Ascension tab.\n\n<color=#e3b341><b>How to get it</b></color>\nSummoning " + c.ShortName + " again, or the Totem Hall in the Shop."));
+                        "<color=#cbb99e>You have</color> <b>" + tc + "</b>\n\n<color=#e3b341><b>What it does</b></color>\nAscends " + c.ShortName + ". Each rank adds about 1.5% to all stats, up to +" + (c.rarity >= 5 ? 15 : c.rarity == 4 ? 12 : 9) + ". Tap the card to open " + c.ShortName + "'s Ascension tab.\n\n<color=#e3b341><b>How to get it</b></color>\nSummoning " + c.ShortName + " again: each duplicate gives " + Game.DB.gacha.DupTotems(c.rarity) + ", one rank. The Totem Hall sells " + Ascension.GeneralName(c.rarity) + "s, which work the same."));
                     var pb = Widgets.PortraitBox(row.transform, c.GetPortrait(0), c.GetTint(0));
                     UI.Place(pb.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(74, 74));
                     var tx = UI.Text(row.transform, "<b>" + c.ShortName + " Totem</b>\n<color=#ffc54a>×" + t.count + "</color>", 22, UI.Ink);
