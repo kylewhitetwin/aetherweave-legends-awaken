@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f909f6cca7bd4a6abc4d9a9bf0bce61d, type: 3}
+  m_Name: RenderRefs
+  m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.RenderRefs
+  lit: {fileID: 2100000, guid: 1cb93e075a11a8e40a5eda8962c3c530, type: 2}
+  litBump: {fileID: 2100000, guid: 73be465a1690c7e49bd4496ca37306a5, type: 2}
+  litEmit: {fileID: 2100000, guid: 328916d5c2f482d45b1bd0d082795752, type: 2}
+  water: {fileID: 2100000, guid: 621cdf275c59324448e1e57fe9eaa325, type: 2}
+  reflect: {fileID: 2100000, guid: 2444ee78fb6fae7438aaea60f68ad8d4, type: 2}
+  ssao: {fileID: -5123001965670880931, guid: 9b1d5a521e54d6d41b4d0f8eaeee2682, type: 2}
