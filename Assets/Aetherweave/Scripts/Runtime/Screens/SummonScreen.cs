@@ -632,13 +632,14 @@ namespace Aetherweave
             Busy = true;
             var o = GameRoot.I.Overlay("Gacha");
 
-            // the heroes who get their own summon intro (by the Summon intros setting), in pull order; the first one
+            // the heroes who get their own summon intro (by the Summon intros setting), in pull order; duplicates
+            // replay theirs only for 5-stars (owner, 20 Dec: no videos for 4- and 3-star dupes); the first one
             // starts loading now, behind the summon video, so it follows the white flash without a wait
             var intros = new List<PullResult>();
             int introMode = Settings.SummonIntros;
             if (introMode != 2)
                 foreach (var r in results)
-                    if (r.hero != null && (introMode == 0 || r.isNew) && !intros.Contains(r) && UltimateCinematic.IntroClip(r.hero.id) != null) intros.Add(r);
+                    if (r.hero != null && (r.isNew || (introMode == 0 && r.hero.rarity >= 5)) && !intros.Contains(r) && UltimateCinematic.IntroClip(r.hero.id) != null) intros.Add(r);
             UltimateCinematic nextIntro = intros.Count > 0 ? UltimateCinematic.PrepareIntro(intros[0].hero.id) : null;
             skipAllIntros = false;
 
