@@ -23,7 +23,10 @@ namespace Aetherweave
         // Step 5 (east): the east wall came in 42 m (x 182 to 140): the strip x 108..150 of the old plan was cut out of the
         // fishers' and stonemasons' quarters and the north and south rings; everything east of it moved 42 m west.
         const float EastCut = 42f;
-        const float WallX = 182f - EastCut, WallZN = 182f - NorthCut, WallZS = -174f, WallThick = 4f, CityWallH = 7f;
+        // Step 6 (south): the south wall came in 28 m (z -174 to -146): the quarters' bottom row of blocks (z -142..-114) was
+        // cut out; everything south of it moved 28 m north. 28: the temple plaza reaches z -114.
+        const float SouthCut = 28f;
+        const float WallX = 182f - EastCut, WallZN = 182f - NorthCut, WallZS = -174f + SouthCut, WallThick = 4f, CityWallH = 7f;
         const float EcZ0 = -10f, EcZ1 = -6f;              // the East Causeway's width (z)
         const float FarmLaneZ = -20f;                     // the farm canoe's lane, through the water gate south of it
         const float FieldX0 = 195f - EastCut;                       // the chinampa fields start here now, just outside the walls

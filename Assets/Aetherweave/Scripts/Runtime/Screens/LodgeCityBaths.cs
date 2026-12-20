@@ -24,12 +24,12 @@ namespace Aetherweave
         // places round the pool for bathers (the regulars have their own: Kesh at x 26 and Durgan at x 34 on the front rim)
         static readonly SpotDef[] BathSpots =
         {
-            new SpotDef(23.0f, 0.6f, -152.6f, 180f, 0.2f),
-            new SpotDef(37.0f, 0.6f, -152.6f, 180f, 0.2f),
-            new SpotDef(25.5f, 0.6f, -159.2f, 0f, 0.2f),
-            new SpotDef(34.5f, 0.6f, -159.2f, 0f, 0.2f),
-            new SpotDef(22.4f, 0.6f, -156.0f, 90f, 0.2f),
-            new SpotDef(37.6f, 0.6f, -156.0f, 270f, 0.2f),
+            new SpotDef(23.0f, 0.6f, -152.6f + SouthCut, 180f, 0.2f),
+            new SpotDef(37.0f, 0.6f, -152.6f + SouthCut, 180f, 0.2f),
+            new SpotDef(25.5f, 0.6f, -159.2f + SouthCut, 0f, 0.2f),
+            new SpotDef(34.5f, 0.6f, -159.2f + SouthCut, 0f, 0.2f),
+            new SpotDef(22.4f, 0.6f, -156.0f + SouthCut, 90f, 0.2f),
+            new SpotDef(37.6f, 0.6f, -156.0f + SouthCut, 270f, 0.2f),
         };
 
         /// <summary>Today's bath visits, drawn from the date and the heroes you have.</summary>

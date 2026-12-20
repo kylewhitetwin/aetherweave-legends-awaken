@@ -18,8 +18,8 @@ namespace Aetherweave
         // the stretches of the east band (v = z): south of the canoe lane, the short stretch between it and the causeway,
         // and north of the causeway
         const float REs0 = WallZS, REs1 = -24f, REm0 = -16f, REm1 = -10f, REn0 = -6f, REn1 = WallZN;
-        const float RECourtS = -142f, RECourtN = 150f - NorthCut;
-        static readonly float[] RECrossLanes = { -130f, -82f, -40f, 52f, 110f };
+        const float RECourtS = -142f + SouthCut, RECourtN = 150f - NorthCut;
+        static readonly float[] RECrossLanes = { -82f, -40f, 52f, 110f };
         static readonly Vector2[] REGateCanals = { new Vector2(-102.5f, -97.5f), new Vector2(87.5f, 92.5f) };
         static readonly Vector2 REMarket = new Vector2(26f, 42f), REKesh = new Vector2(16f, 24f), REAurelian = new Vector2(59.5f, 70.5f);
         static readonly Vector2 REApron = new Vector2(-6f, 6f);
@@ -27,7 +27,7 @@ namespace Aetherweave
         static bool InKaelSalle(Vector3 p) { return p.x > WallX - 22f && p.x < WallX - 14f && p.z > REKael.x && p.z < REKael.y && p.y < 3f; }
         static readonly Vector2 REHild = new Vector2(-0.75f, 9.25f);   // Hildergrant's card parlour, just off the East Causeway
         static bool InHildParlour(Vector3 p) { return p.x > WallX - 22f && p.x < WallX - 14f && p.z > REHild.x && p.z < REHild.y && p.y < 3f; }   // the East gate's stair runs north along the wall from z -3
-        static readonly Vector2[] REQuarterBridges = { new Vector2(-120f, -116f), new Vector2(-60f, -56f), new Vector2(70f, 74f), new Vector2(98f, 102f) };   // (step 4: the fishers' bridge moved south with their quarter)
+        static readonly Vector2[] REQuarterBridges = { new Vector2(-114f, -110f), new Vector2(-60f, -56f), new Vector2(70f, 74f), new Vector2(98f, 102f) };   // (step 4: the fishers' bridge moved south with their quarter)
 
         void BuildRingEast(Transform root)
         {

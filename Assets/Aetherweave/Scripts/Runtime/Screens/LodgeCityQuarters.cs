@@ -25,11 +25,11 @@ namespace Aetherweave
             new Band(-40f, -30f, Strip.HousesN), new Band(-44f, -40f, Strip.Canal), new Band(-54f, -44f, Strip.HousesS), new Band(-58f, -54f, Strip.Street),
             new Band(-68f, -58f, Strip.HousesN), new Band(-72f, -68f, Strip.Canal), new Band(-82f, -72f, Strip.HousesS), new Band(-86f, -82f, Strip.Street),
             new Band(-96f, -86f, Strip.HousesN), new Band(-100f, -96f, Strip.Canal), new Band(-110f, -100f, Strip.HousesS), new Band(-114f, -110f, Strip.Street),
-            new Band(-124f, -114f, Strip.HousesN), new Band(-128f, -124f, Strip.Canal), new Band(-138f, -128f, Strip.HousesS), new Band(-142f, -138f, Strip.Street),
+            // (step 6: the bottom row of blocks, z -142..-114, was cut)
         };
         // columns, west to east: cross streets (they bridge the canals) and the house segments between them
         static readonly float[] SWStreetsX0 = { -108f, -90f, -70f, -48f };   // each street is 4 m wide (step 3 of "A tighter city": the west 42 m cut away)
-        const float SWx0 = -108f, SWx1 = -44f, SWz0 = -142f, SWz1 = -26f;
+        const float SWx0 = -108f, SWx1 = -44f, SWz0 = -142f + SouthCut, SWz1 = -26f;
         const float SWReynX = -86f, SWReynZ = -72f;         // east of x -86 (was -100, before the quarter lost its west strip) and north of z -72 stays open water round Reyn's islet
         static readonly Rect SWPyramid = Rect.MinMaxRect(-100f, -110f, -70f, -86f);   // the quarter's pyramid on its platform
         static readonly Rect SWPlaza = Rect.MinMaxRect(-66f, -110f, -48f, -86f);      // the plaza and its shrine
@@ -54,7 +54,7 @@ namespace Aetherweave
         // Ozric's home and Toma's workshop (fronts at z -82 facing south, and z -114 facing north; 7 m deep)
         static bool InOzricHome(Vector3 p) { return p.x > -60.5f && p.x < -53.5f && p.z > -82f && p.z < -75f && p.y < 3f; }
         static bool InJasperHome(Vector3 p) { return p.x > -100.5f && p.x < -93.5f && p.z > -1f && p.z < 6f && p.y < 3f; }
-        static bool InTomaWorkshop(Vector3 p) { return p.x > -100.5f && p.x < -93.5f && p.z > -121f && p.z < -114f && p.y < 3f; }
+        static bool InTomaWorkshop(Vector3 p) { return p.x > -100.5f && p.x < -93.5f && p.z > -37f && p.z < -30f && p.y < 3f; }
 
         static bool SWIsStreetX(float x) { foreach (var s in SWStreetsX0) if (x >= s && x <= s + 4f) return true; return false; }
 
@@ -166,7 +166,7 @@ namespace Aetherweave
             (3, -97f, 8f, "potter"),     // the potter's, on the south side of the first canal block, facing the street at z -54
             (5, -97f, 8f, "weaver"),     // the weaver's, facing north onto that street
             (7, -57f, 7f, "ozric"),       // Ozric's home, facing the street at z -82, by the plaza
-            (13, -97f, 7f, "lanterns"),  // Toma's paper-lantern workshop, facing north onto the street at z -114
+            (1, -97f, 7f, "lanterns"),  // Toma's paper-lantern workshop, facing north onto the street at z -114
         };
 
         List<HouseSlot> swHouses;
@@ -633,8 +633,8 @@ namespace Aetherweave
             if (seQ != null) return seQ;
             seQ = new GridQuarter
             {
-                x0 = 50f, x1 = 150f - EastCut, z1 = -26f, z0 = -142f,
-                bands = GridBands(-26f, 4),
+                x0 = 50f, x1 = 150f - EastCut, z1 = -26f, z0 = -142f + SouthCut,
+                bands = GridBands(-26f, 3),
                 streetsX = new[] { 50f, 74f, 98f },
                 cuts = new[] { Rect.MinMaxRect(50f, -110f, 98f, -86f) },
                 special = new[]

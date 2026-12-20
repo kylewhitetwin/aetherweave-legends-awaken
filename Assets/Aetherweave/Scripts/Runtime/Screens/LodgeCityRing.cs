@@ -59,9 +59,9 @@ namespace Aetherweave
 
         // the stretches of the west band (v = z): south of the West Causeway and north of it (Bram's canoe lane runs
         // along z -12.8, so the north stretch starts at -8 and is reached by humped bridges)
-        const float RWs0 = -174f, RWs1 = -18.25f, RWn0 = -8f, RWn1 = WallZN;
-        const float RWCourtS = -142f, RWCourtN = 150f - NorthCut;          // the courtyards and lane stop here; the corners are the north and south sides'
-        static readonly float[] RWCrossLanes = { -130f, -82f, -40f, 30f, 66f };
+        const float RWs0 = WallZS, RWs1 = -18.25f, RWn0 = -8f, RWn1 = WallZN;
+        const float RWCourtS = -142f + SouthCut, RWCourtN = 150f - NorthCut;          // the courtyards and lane stop here; the corners are the north and south sides'
+        static readonly float[] RWCrossLanes = { -82f, -40f, 30f, 66f };
         static readonly Vector2[] RWGateCanals = { new Vector2(-102.5f, -97.5f), new Vector2(87.5f, 92.5f) };
         static readonly Vector2 RWSchool = new Vector2(-6f, 18f), RWMarket = new Vector2(-64f, -44f), RWGrove = new Vector2(48f, 60f);
         static readonly Vector2[] RWQuarterBridges = { new Vector2(-114f, -110f), new Vector2(-58f, -54f), new Vector2(34f, 38f), new Vector2(118f, 122f) };
