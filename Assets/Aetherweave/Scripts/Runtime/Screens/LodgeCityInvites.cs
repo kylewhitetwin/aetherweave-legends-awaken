@@ -27,7 +27,7 @@ namespace Aetherweave
         static readonly Outing[] Outings =
         {
             new Outing { id = "tavern", name = "Share a meal at the tavern", place = "The Tavern", you = new Vector3(37f, 0f, 15.0f), youFace = 0f, him = new Vector3(37f, 0f, 17.6f), hisFace = 180f },
-            new Outing { id = "canoe", name = "Canoe out to the chinampa fields", place = "Chinampa Fields", you = new Vector3(108f, -1.2f, 2f), youFace = 90f, him = new Vector3(110.2f, -1.2f, 2.3f), hisFace = -90f },
+            new Outing { id = "canoe", name = "Canoe out to the chinampa fields", place = "Chinampa Fields", you = new Vector3(100.7f, -1.45f, 0.2f), youFace = 90f, him = new Vector3(102.6f, -1.45f, 0.2f), hisFace = -90f },   // both in a canoe off the fields' landing (InviteBoat)
             new Outing { id = "ball", name = "A friendly ballgame", place = "Ballgame Court", dayOnly = true, you = new Vector3(32.5f, 0f, -77.6f), youFace = 180f, him = new Vector3(32.5f, 0f, -80.4f), hisFace = 0f },
             new Outing { id = "stars", name = "Stargazing from the gatehouse", place = "Gatehouse Lookout", nightOnly = true, you = new Vector3(-8.2f, 7f, -48.2f), youFace = 120f, him = new Vector3(-6.4f, 7f, -49.6f), hisFace = -60f },
             new Outing { id = "bath", name = "The bathhouse", place = "Bathhouse", bondNeeded = 3, you = new Vector3(-25.0f, 0f, -24.8f), youFace = 180f, him = new Vector3(-24.3f, 0f, -27.2f), hisFace = 0f },
@@ -134,6 +134,7 @@ namespace Aetherweave
             s.home = s.target = o.him; s.radius = 0f;
             s.root.position = o.him;
             PlacePlayer(o.you + new Vector3(0, 0.05f, 0), o.youFace);
+            if (o.id == "canoe") { InviteBoat(true); body.enabled = false; seatedInBoat = true; }
             pitch = 0f;
             ShowPlace(o.place, "With " + s.c.ShortName);
             yield return new WaitForSecondsRealtime(0.25f);
@@ -165,9 +166,40 @@ namespace Aetherweave
             yield return new WaitForSecondsRealtime(0.6f);
             yield return Fade(0f, 1f, 0.5f);
             if (player == null) yield break;
+            seatedInBoat = false; InviteBoat(false);
             if (s != null) { s.home = s.target = inviteeHome; s.radius = inviteeRadius; s.root.position = inviteeHome; s.talking = false; }
             PlacePlayer(inviteReturn + new Vector3(0, 0.05f, 0), inviteReturnYaw);
             yield return Fade(1f, 0f, 0.5f);
+        }
+
+        GameObject inviteBoat;
+
+        /// <summary>The canoe you and he sit in for the canoe outing, on the water off the chinampa fields' landing.</summary>
+        void InviteBoat(bool show)
+        {
+            if (!show) { if (inviteBoat != null) inviteBoat.SetActive(false); return; }
+            if (inviteBoat == null)
+            {
+                var holder = new GameObject("InviteCanoe").transform;
+                holder.SetParent(world.transform, false);
+                holder.position = new Vector3(101.65f, -1.45f, 0.2f); holder.rotation = Quaternion.Euler(0, 90f, 0);
+                var wood = Lit(CityTex.Wood(), C(150, 96, 60));
+                var hull = Piece("Hull", Meshes.Box(1.0f, 0.42f, 3.8f, 1f), wood, holder);
+                hull.transform.localPosition = new Vector3(0, -0.2f, 0);
+                for (int e = -1; e <= 1; e += 2)
+                {
+                    var tip = Piece("Tip", Meshes.Pyramid(1.0f, 0.9f), wood, holder);
+                    tip.transform.localPosition = new Vector3(0, 0.02f, e * 1.9f);
+                    tip.transform.localRotation = Quaternion.Euler(e * 90f, 0, 0);
+                    tip.transform.localScale = new Vector3(1f, 1f, 0.45f);
+                }
+                var band = Piece("Band", Meshes.Box(1.05f, 0.08f, 3.82f, 1f), mRed, holder);
+                band.transform.localPosition = new Vector3(0, 0.12f, 0);
+                var paddle = Piece("Paddle", Meshes.Box(0.08f, 0.06f, 1.6f, 1f), mWood, holder);
+                paddle.transform.localPosition = new Vector3(0.62f, 0.14f, 0.7f); paddle.transform.localRotation = Quaternion.Euler(0, 12f, -20f);
+                inviteBoat = holder.gameObject;
+            }
+            inviteBoat.SetActive(true);
         }
 
         // a choice in a scene: two answers; the scene then plays the lines of the one you picked
@@ -231,6 +263,7 @@ namespace Aetherweave
         void Narrate(string text)
         {
             speaking = null;
+            ShowSpeakerFrame(false);
             nameText.text = "";
             emblemL.enabled = emblemR.enabled = false;
             face.enabled = false;

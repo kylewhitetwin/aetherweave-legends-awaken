@@ -82,6 +82,16 @@ namespace Aetherweave
         // the talk box
         RectTransform talkBox;
         RawImage face;
+        GameObject portraitHolder, namePlate;
+        bool seatedInBoat;
+
+        /// <summary>The portrait frame and nameplate show for a speaker and hide for narration; the line then starts further left.</summary>
+        void ShowSpeakerFrame(bool on)
+        {
+            if (portraitHolder != null) portraitHolder.SetActive(on);
+            if (namePlate != null) namePlate.SetActive(on);
+            if (bodyText != null) { var rt = bodyText.rectTransform; rt.offsetMin = new Vector2((on ? 408 : 150) * K, rt.offsetMin.y); }
+        }
         Text nameText, bodyText;
         Image emblemL, emblemR;
         Coroutine typing;
@@ -1994,7 +2004,9 @@ namespace Aetherweave
             if (world == null || player == null) return;
             float dt = Mathf.Min(Time.deltaTime, 0.05f);
             ReadInput(dt);
-            if (riding != null) { moveInput = Vector2.zero; UpdateRide(dt); } else Move(dt);
+            if (riding != null) { moveInput = Vector2.zero; UpdateRide(dt); }
+            else if (seatedInBoat) moveInput = Vector2.zero;   // an invitation canoe trip: sitting still in the boat
+            else Move(dt);
             UpdateWalkers(dt);
             UpdateCamera(dt);
             UpdateStandees(dt);
@@ -2843,6 +2855,7 @@ namespace Aetherweave
             UI.Click(boxImg, NextLine, false);
 
             var holder = UI.Node("Portrait", talkBox);
+            portraitHolder = holder.gameObject;
             UI.Place(holder, new Vector2(0, 1), new Vector2(0, 1), new Vector2(184 * K, -86 * K), new Vector2(200 * K, 194 * K));
             var well = UI.Fill(UI.Node("Well", holder), 19 * K, 19 * K, 20 * K, 18 * K);
             well.gameObject.AddComponent<RectMask2D>();
@@ -2853,6 +2866,7 @@ namespace Aetherweave
 
             var plateArt = Vn("vn_nameplate");
             var plate = UI.Image(talkBox, plateArt != null ? Color.white : UI.BannerRed, plateArt, "Nameplate").rectTransform;
+            namePlate = plate.gameObject;
             UI.Place(plate, new Vector2(0, 1), new Vector2(0, 1), new Vector2(98 * K, 2 * K), new Vector2(376 * K, 86 * K));
             emblemL = UI.Image(plate, Color.white, null, "EmblemL"); emblemL.preserveAspect = true;
             UI.Place(emblemL.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(50 * K, -45 * K), new Vector2(80 * K, 80 * K));
@@ -3035,6 +3049,7 @@ namespace Aetherweave
         void SayAs(Standee who, string text, Emotion mood)
         {
             speaking = who;
+            ShowSpeakerFrame(true);
             var c = who.c;
             nameText.text = c.ShortName.ToUpperInvariant();
             var es = Vn("vn_emblem_" + c.element.ToString().ToLowerInvariant());
