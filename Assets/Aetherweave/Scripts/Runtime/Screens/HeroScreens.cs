@@ -477,7 +477,7 @@ namespace Aetherweave
             b.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             var rt = b.GetComponent<RectTransform>();
             rt.anchorMin = rt.anchorMax = new Vector2(1, 0.5f); rt.pivot = new Vector2(1, 0.5f);
-            rt.anchoredPosition = new Vector2(-6, 14); rt.sizeDelta = new Vector2(110, 110);
+            rt.anchoredPosition = new Vector2(-130, 14); rt.sizeDelta = new Vector2(110, 110); // midway between the tabs and the panel edge
             var house = UI.Image(b.transform, UI.Gold, Game.DB != null ? Game.DB.MenuIcon("home") : null, "House");
             house.preserveAspect = true; house.raycastTarget = false;
             UI.Place(house.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(66, 66));
