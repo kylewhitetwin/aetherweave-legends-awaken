@@ -275,6 +275,10 @@ namespace Aetherweave
             UI.Outline(art, new Color32(255, 120, 70, 255), 3);
             art.gameObject.AddComponent<Mask>();
             if (cfg.weaponBannerArt != null) { var ba = UI.Image(art.transform, Color.white, cfg.weaponBannerArt, "Art"); UI.Fill(ba.rectTransform); var fit = ba.gameObject.AddComponent<AspectRatioFitter>(); fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = 16f / 9f; }
+            var wcap = UI.Image(art.transform, Color.white, UI.White, "Caption");
+            wcap.rectTransform.anchorMin = new Vector2(0, 0); wcap.rectTransform.anchorMax = new Vector2(1, 0); wcap.rectTransform.pivot = new Vector2(0.5f, 0);
+            wcap.rectTransform.sizeDelta = new Vector2(0, 120);
+            var wcg = wcap.gameObject.AddComponent<UIGradient>(); wcg.top = new Color(0.049f, 0.041f, 0.034f, 0f); wcg.bottom = new Color(0.049f, 0.041f, 0.034f, 0.92f);
             var wf = cfg.WeaponRateUp5;
             if (wf != null)
             {
@@ -317,6 +321,12 @@ namespace Aetherweave
                 }
             }
             UI.TrimToFront(art);
+            wcap.transform.SetAsLastSibling();
+            var wbn = UI.Text(wcap.transform, cfg.weaponBannerName, 40, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold);
+            UI.Fill(wbn.rectTransform, 24, 0, wf != null ? 600 : 24, 50);
+            var wbs = UI.Text(wcap.transform, "Weapon banner", 26, UI.Gold, TextAnchor.LowerLeft, true, FontStyle.Italic);
+            UI.Fill(wbs.rectTransform, 24, 70, wf != null ? 600 : 24, 14);
+            if (wf != null) { var inf = art.transform.Find("Info"); if (inf != null) inf.SetAsLastSibling(); }
             var pr = Widgets.Row(left, 80, 18);
             bool free = Tutorial.FreeForge;
             var one = UI.Button(pr, "Forge ×1\n<size=20>" + (free ? "Free" : cfg.weaponCost + " Fang Crystal") + "</size>", () => { if (Tutorial.FreeForge) FreeForge(); else PullWeapons(1); }, free ? BtnStyle.Free : BtnStyle.Dark, 28);
@@ -327,18 +337,25 @@ namespace Aetherweave
             UI.Size(ten, 260, 80); Fit(ten);
             ten.interactable = Game.Save.fangCrystals >= cfg.weaponCost * 10;
             string wnote = p.guaranteed && wf != null ? "<color=#ffc54a>Next 5-star is " + wf.displayName + "</color>" : "5-star " + (cfg.weaponRate5 * 100).ToString("0") + "% · 4-star " + (cfg.weaponRate4 * 100).ToString("0") + "%";
-            GachaSequence.PityTablet(pr, "5-star pity", p.pity5, cfg.weaponHardPity, "4-star pity", p.pity4, cfg.weaponPity4, wnote, 460);
+            GachaSequence.PityTablet(pr, "5-star pity", p.pity5, cfg.weaponHardPity, "4-star pity", p.pity4, cfg.weaponPity4, wnote, 520); // same width as the hero banners, so Rates and history lines up
             var wrates = UI.Button(pr, "Rates and history", ShowWeaponRates, BtnStyle.Dark, 22);
             UI.Size(wrates, 260, 64); Fit(wrates);
-            var rbRow = Widgets.Row(left, 60, 16);
-            var holder = UI.Node("Rebate", rbRow); UI.Size(holder, 420, 14);
-            var bar = Widgets.Bar(holder, Mathf.Clamp01(Game.Save.forgeRebate / (float)cfg.forgeRebatePerTicket), new Color32(255, 140, 80, 255), 14);
+            // the foot, as on the hero banners: rebate and cost lines on the left, Redeem a ticket under Rates and history
+            var rbRow = Widgets.Row(left, 62, 18);
+            var notes = UI.Node("Notes", rbRow);
+            UI.VLayout(notes, 2, 0, TextAnchor.MiddleLeft);
+            UI.Size(notes, 260 + 18 + 260 + 18 + 520, 62);
+            var rline = UI.Node("Rebate", notes); UI.HLayout(rline, 12); UI.Size(rline, -1, 30);
+            var holder = UI.Node("Bar", rline); UI.Size(holder, 220, 12);
+            var bar = Widgets.Bar(holder, Mathf.Clamp01(Game.Save.forgeRebate / (float)cfg.forgeRebatePerTicket), new Color32(255, 140, 80, 255), 12);
             UI.Fill(bar.transform.parent.GetComponent<RectTransform>());
-            var rt = UI.Text(rbRow, "Forge rebate <b>" + Game.Save.forgeRebate + " / " + cfg.forgeRebatePerTicket + "</b>  <size=19><color=#cbb99e>Each weapon summon adds " + cfg.forgeRebatePerPull + ".</color></size>", 22, UI.Ink); UI.Size(rt, 520, 60);
+            var rt = UI.Text(rline, "Forge rebate  <b>" + Game.Save.forgeRebate + " / " + cfg.forgeRebatePerTicket + "</b>   <size=19><color=#cbb99e>Each weapon summon adds " + cfg.forgeRebatePerPull + ". A full bar trades for a Summon Ticket.</color></size>", 22, UI.Ink);
+            UI.Size(rt, 844, 30); FitText(rt);
+            var cost = UI.Text(notes, "Weapon summons cost " + cfg.weaponCost + " Fang Crystal each (you have " + Game.Save.fangCrystals + "). Fang Crystals come from the daily login calendar, events and the rebate exchange.", 20, UI.Mute);
+            UI.Size(cost, -1, 28); FitText(cost);
             var redeem = UI.Button(rbRow, "Redeem a ticket", () => { if (Weapons.RedeemRebate()) { AudioManager.I.Sfx("coin"); GameRoot.I.Toast("+1 Summon Ticket"); Rebuild(); } }, BtnStyle.Dark, 22);
-            UI.Size(redeem, 320, 56); Fit(redeem);
+            UI.Size(redeem, 260, 56); Fit(redeem);
             redeem.interactable = Game.Save.forgeRebate >= cfg.forgeRebatePerTicket;
-            Footnote(left, "<b>" + cfg.weaponBannerName + "</b>  Weapon summons cost " + cfg.weaponCost + " Fang Crystal each (you have " + Game.Save.fangCrystals + "). Fang Crystals come from the daily login calendar, events and the rebate exchange.");
         }
 
         /// <summary>The tutorial's free forging: the beginner 4-star's signature weapon.</summary>
