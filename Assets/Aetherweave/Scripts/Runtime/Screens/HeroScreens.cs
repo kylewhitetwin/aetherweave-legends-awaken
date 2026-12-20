@@ -433,6 +433,8 @@ namespace Aetherweave
                 card.sizeDelta = new Vector2(cornerW, 300);
                 UI.VLayout(card, 4);
                 StatsBlock(card, Game.Owned(c.id), true);
+                // display only: it overlaps the right end of the tab row, so it must not catch taps meant for the tabs
+                var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.blocksRaycasts = false; cg.interactable = false;
             }
             ShowTab();
         }
@@ -452,7 +454,7 @@ namespace Aetherweave
             for (int i = 0; i < TabNames.Length; i++)
             {
                 int k = i;
-                UI.Size(UI.Button(tabsRow, TabNames[i], () => { if (tab == k) return; tab = k; ShowTab(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 22), i == 3 ? 200 : 136, 52);
+                UI.Size(UI.Button(tabsRow, TabNames[i], () => { if (tab == k) return; tab = k; ShowTab(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 22), i == 3 ? 196 : 148, 52);
             }
             var h = Game.Owned(c.id);
             if (h != null) LodgeButton();
@@ -778,7 +780,7 @@ namespace Aetherweave
         static RectTransform ProfileCard(RectTransform p, string title)
         {
             var card = UI.Panel(p);
-            UI.VLayout(card, 6, 20);
+            UI.VLayout(card, 8, 28);
             var t = UI.Text(card.transform, title, 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(t, -1, 40);
             return card.rectTransform;
@@ -787,13 +789,13 @@ namespace Aetherweave
         /// <summary>"Label   value" on one line (wraps if long).</summary>
         static void ProfileLine(RectTransform card, string label, string value)
         {
-            var t = UI.Text(card, "<color=#e3b341>" + label + "</color>   " + value, 24, UI.Ink, TextAnchor.UpperLeft);
+            var t = UI.Text(card, "<color=#e3b341>" + label + "</color>   " + value, 26, UI.Ink, TextAnchor.UpperLeft);
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
         }
 
         static void ProfileText(RectTransform card, string text, bool italic)
         {
-            var t = UI.Text(card, text, 24, UI.Ink, TextAnchor.UpperLeft, false, italic ? FontStyle.Italic : FontStyle.Normal);
+            var t = UI.Text(card, text, 26, UI.Ink, TextAnchor.UpperLeft, false, italic ? FontStyle.Italic : FontStyle.Normal);
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
         }
 
