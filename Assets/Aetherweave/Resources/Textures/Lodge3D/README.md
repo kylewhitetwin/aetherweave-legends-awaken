@@ -20,4 +20,4 @@ grass_chinampa (now repeats every 12 m on the chinampas).
 
 ## Batch 3 (installed 19 Dec 2026)
 tex_pano_day / tex_pano_night (both code mountain rings hidden while a panorama is present),
-tex_window, tex_books, tex_foliage_frond, and the fixed tex_gold_leaf. Still to come: tex_window_night.
+tex_window, tex_books, tex_foliage_frond, and the fixed tex_gold_leaf. tex_window_night added the same day.
