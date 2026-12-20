@@ -97,6 +97,24 @@ namespace Aetherweave
             L(Emotion.Serious, "The feather-workers pin their orders to their doors. I read them all. Professional habit. I never tell."),
         };
 
+        /// <summary>Garrick at his forge in the stonemasons' quarter (late evening). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] GarrickForge =
+        {
+            L(Emotion.Happy, "Weaver! Come in, it's warm. Mind the sparks. They're just tiny stars that forgot to leave."),
+            L(Emotion.Neutral, "Masons' chisels tonight. Forty of them. Nobody ever died of a chisel. I like that about them."),
+            L(Emotion.Serious, "Thirty years I made blades. Now I make nails and hinges and chisels. My hands are happier."),
+            L(Emotion.Embarrassed, "I hum to the iron. It doesn't care. I do it anyway. The walls taught me."),
+        };
+
+        /// <summary>Durgan in the Carving Yard (afternoon). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] DurganYard =
+        {
+            L(Emotion.Happy, "Weaver! Grab the other end. ...That was a joke. Don't grab the other end. It's two tons."),
+            L(Emotion.Neutral, "Masons are like a war-band. Nobody talks much, everybody lifts, and you eat together after."),
+            L(Emotion.Serious, "Every wall in this city was lifted by someone. I like knowing I'm one of them now."),
+            L(Emotion.Angry, "Bram says I lift with my back. I lift with my GLORY. ...And a little with my back."),
+        };
+
         /// <summary>His lines for the time of day (null if he has none).</summary>
         public static Line[] For(string id, bool night)
         {

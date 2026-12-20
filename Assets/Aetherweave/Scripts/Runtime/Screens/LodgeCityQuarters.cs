@@ -649,6 +649,7 @@ namespace Aetherweave
         }
 
         static bool InSEQuarter(Vector3 p) { var q = SEQ(); return p.x > q.x0 - 1f && p.x < q.x1 + 1f && p.z > q.z0 - 1f && p.z < q.z1 + 1f; }
+        static bool InGarrickForge(Vector3 p) { return p.x > 60.5f && p.x < 67.5f && p.z > -37f && p.z < -30f && p.y < 3f; }
         static bool InCarvingYard(Vector3 p) { return p.x > 83f && p.x < 93f && p.z > -54f && p.z < -47f; }
 
         void BuildQuarterSE(Transform root)
@@ -730,6 +731,9 @@ namespace Aetherweave
             for (int k = 0; k < 4; k++) LBlock("ScaffoldPole", mWood, y, -hw + 1f + k * 2.4f, -hw + 1.12f + k * 2.4f, 0f, 3.4f, h.d - 1.2f, h.d - 1.08f, 1f);
             LBlock("ScaffoldPlank", mWood, y, -hw + 0.9f, hw - 0.9f, 2.2f, 2.3f, h.d - 1.4f, h.d - 0.9f, 1f);
             LBlock("ChiselBench", mWood, y, 2.0f, 3.6f, 0f, 0.8f, 1.2f, 1.8f, 1f, true);
+            LookAt("Look at the stone head", y.TransformPoint(new Vector3(-0.6f, 0f, 2.0f)), "A great block of stone with a face just starting to come out of one side: a brow, a nose, one eye. It already looks annoyed.");
+            LookAt("Look at the blocks", y.TransformPoint(new Vector3(1.9f, 0f, 3.6f)), "Squared blocks stacked and waiting, each with a chalk mark for the wall it's meant for. One just says: NOT YET.");
+            LookAt("Look at the scaffold", y.TransformPoint(new Vector3(-hw + 2.0f, 0f, h.d - 2.2f)), "Poles lashed together along the back wall, with planks across. A mason's lunch hangs from the top in a cloth, out of reach of dogs.");
             NameRoom("The Carving Yard", Mathf.Min(h.a.x, h.b.x), Mathf.Max(h.a.x, h.b.x), Mathf.Min(h.a.z, h.b.z), Mathf.Max(h.a.z, h.b.z));
         }
 
@@ -756,6 +760,8 @@ namespace Aetherweave
                 rock.transform.localPosition = new Vector3(-1.6f + (k % 3) * 0.6f, 0.25f + (k / 3) * 0.35f, 2.0f);
             }
             Torch(live, y.TransformPoint(new Vector3(hw - 0.6f, 2.0f, 0.6f)), 7f, 0.25f, 0f);
+            LookAt("Look at the kiln", y.TransformPoint(new Vector3(1.4f, 0f, 2.2f)), "A round stone kiln, roaring. Limestone goes in, and lime comes out to make the mortar that holds the whole city together.");
+            LookAt("Look at the lime sacks", y.TransformPoint(new Vector3(-hw + 1.7f, 0f, h.d - 2.2f)), "Sacks of white lime, stacked neatly. Everything within ten paces is faintly white, including the builder's eyebrows.");
             NameRoom("The Lime Kiln", Mathf.Min(h.a.x, h.b.x), Mathf.Max(h.a.x, h.b.x), Mathf.Min(h.a.z, h.b.z), Mathf.Max(h.a.z, h.b.z));
         }
 
@@ -777,6 +783,9 @@ namespace Aetherweave
             Block("ScaffoldPlank", mWood, st, sh.x - 1.7f, sh.x + 1.7f, 2.4f, 2.5f, sh.z - 1.7f, sh.z - 1.3f, 1f, false);
             Block("ScaffoldPlank", mWood, st, sh.x - 1.7f, sh.x + 1.7f, 2.4f, 2.5f, sh.z + 1.3f, sh.z + 1.7f, 1f, false);
             Brazier(live, sh + new Vector3(2.8f, 0f, 2.4f), 1.0f);
+            LookAt("Look at the statue", sh + new Vector3(2.9f, 0f, -2.0f), "A statue of Tlaltecuhtli, the earth, from whom every stone is cut. Only the top half is finished. The masons say they're taking their time. The masons have been saying that for nine years.");
+            LookAt("Look at the trough", c + new Vector3(0f, 0f, 1.4f), "A long stone trough of clean water. Every mason in the quarter washes the dust off here at noon, all at once, and complains about the cold.");
+            LookAt("Look at the pyramid", new Vector3(99.5f, 0f, -98f), "The quarter's own pyramid, every block cut and set by these streets' great-grandparents. Their marks are still scratched into the bottom row.");
             // a stone water trough for the masons, stacked blocks at the corners, benches made of offcuts, the map board
             LBlock("Trough", mStone, st, c.x - 1.6f, c.x + 1.6f, 0f, 0.7f, c.z - 0.6f, c.z + 0.6f, 1f, true);
             var water = Piece("TroughWater", Meshes.FlatQuad(3.0f, 1.0f), mPool, st);
@@ -941,6 +950,9 @@ namespace Aetherweave
                 s.LBlock("Anvil", Lit(null, C(70, 72, 78)), hs, -0.15f, 0.6f, 0.5f, 0.78f, d * 0.5f - 0.15f, d * 0.5f + 0.15f, 1f, true);
                 s.LBlock("ToolRack", s.mWood, hs, -hw + t, -hw + t + 0.1f, 1.2f, 1.3f, 1.0f, d - t - 1.0f, 1f);
                 for (int k = 0; k < 5; k++) s.LBlock("Tool", Lit(null, C(90, 92, 98)), hs, -hw + t + 0.1f, -hw + t + 0.14f, 0.6f, 1.25f, 1.3f + k * 0.5f, 1.36f + k * 0.5f, 1f);
+                s.LookAt("Look at the hearth", hs.TransformPoint(new Vector3(hw - t - 0.9f, 0f, d - t - 2.4f)), "A stone hearth banked with coals that never quite go out. Garrick says a forge left cold forgets what it's for.");
+                s.LookAt("Look at the anvil", hs.TransformPoint(new Vector3(0.2f, 0f, d * 0.5f - 1.2f)), "A dark anvil on an oak stump, its face worn smooth as a pond. There's a dent on one corner from the day he learned to stop showing off.");
+                s.LookAt("Look at the tools", hs.TransformPoint(new Vector3(-hw + t + 1.1f, 0f, 2.6f)), "Tongs, hammers and punches hung in order of size. Not one weapon among them.");
             }
 
             public static void Ozric(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)

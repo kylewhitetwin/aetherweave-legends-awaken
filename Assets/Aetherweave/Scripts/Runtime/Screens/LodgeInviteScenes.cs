@@ -775,6 +775,23 @@ namespace Aetherweave
 
             d["durgan"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The stonemasons' quarter" doc); the choice is just a moment
+                { "durgan_yard", Sc("durgan",
+                    "~The Carving Yard is loud with chisels. Durgan is in the middle of it, shirtless and white with dust, carrying a block on his shoulder like a sack of maize.",
+                    "H:WEAVER! Perfect! The masons need one more back and I've already used mine twice.",
+                    "~He drops the block onto the stack with a thud that shakes the scaffold. Somebody up top yells at him. He waves cheerfully.",
+                    "N:My war-band used to build cairns. When we lost someone, every one of us carried a stone to the pile. Biggest stone you could manage.",
+                    "D:When the fever took them, there was no one left to carry. Just me. I built seven cairns that winter. It took me until spring.",
+                    "~He picks up a small square stone from the ground and turns it in his paws. Someone has scratched a mark into it: a little mug.",
+                    "S:The masons let me put a stone into every new wall. One for each of them. This is Ragna's. She'd hate how small it is.",
+                    "?He holds out two stones. \"Help me carry hers. Which one?\"|The small one, with the mug.|The biggest one you can lift.",
+                    "1>~You carry the little stone to the wall. He fits it into the gap himself, very carefully.",
+                    "1>N:Small, but in the right place. ...She'd say that was the point. She always got the last word.",
+                    "2>~You strain and lift a block that's far too big, and stagger three steps. Durgan roars laughing and catches the other end.",
+                    "2>H:THAT'S how Ragna carried! Together, then. On three. She'd love this.",
+                    "~The masons mortar the stone in. One of them taps it twice with a chisel handle, the way they do for luck.",
+                    "N:Six more. I'll get them all into walls. Then this whole city's holding them up.",
+                    "~When you leave, Durgan is back under a block, singing something loud and wrong, and the masons are pretending to hate it.") },
                 { "tavern", Sc("durgan",
                     "~Durgan kicks the tavern door open, laughing, and the whole room cheers like it's been waiting for him.",
                     "H:GRIFF! Two roasts! The big ones! The Weaver's eating with me today!",
@@ -1973,6 +1990,24 @@ namespace Aetherweave
 
             d["garrick"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The stonemasons' quarter" doc); the choice is just a moment
+                { "garrick_forge", Sc("garrick",
+                    "~The forge glows orange in the dark street. Garrick looks up from the anvil and grins, hammer still in his paw.",
+                    "H:You're just in time. Last chisel of the night. You're going to finish it.",
+                    "~He hands you the hammer. It's heavier than it looks. He stands behind you and guides your arm, slow, the way you'd teach a cub.",
+                    "N:Not hard. Even. Let the hammer fall. Iron listens to rhythm, not to muscle.",
+                    "~You strike. Sparks jump. You strike again, and he starts humming under his breath, keeping time.",
+                    "S:The first thing I ever made here was a hinge. For a widow's door on the potters' street. She cried when it didn't squeak.",
+                    "D:Back home I made blades. Good ones. I never once saw what they did. I didn't let myself.",
+                    "N:A chisel, I know exactly what it does. It makes a wall. A face in stone. A step someone climbs every morning.",
+                    "?He takes your arm away from the iron. \"One last blow. How do you want to finish it?\"|Hard, so it holds.|Gently, so it's true.",
+                    "1>~You bring the hammer down hard. The anvil rings like a bell.",
+                    "1>H:Ha! That one will outlast us both. Good. Some things should.",
+                    "2>~You tap it once, carefully. The edge settles perfectly straight.",
+                    "2>S:True. That's the better word. A wall's only as straight as the chisel that cut it.",
+                    "~He quenches the chisel in the trough. It hisses, and steam curls up between you.",
+                    "N:I'll give this one to the masons tomorrow. I won't tell them who finished it. I'll just watch them use it.",
+                    "~When you leave, he's banking the coals for the night, still humming.") },
                 { "tavern", Sc("garrick",
                     "~Garrick arrives still wearing his forge apron, soot on his muzzle, humming.",
                     "H:Sorry. Came straight from the anvil. The steel wasn't finished talking.",
