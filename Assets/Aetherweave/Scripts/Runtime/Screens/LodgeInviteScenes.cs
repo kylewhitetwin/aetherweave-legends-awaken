@@ -1795,6 +1795,83 @@ namespace Aetherweave
                     "H:Anything else in here squeaks, you tell me. That's a promise. That one I'll keep forever.") },
             };
 
+            d["reyn"] = new Dictionary<string, HangLine[]>
+            {
+                { "tavern", Sc("reyn",
+                    "~Reyn chooses the table by the window, where he can see the street. He sets his bow against the wall within reach.",
+                    "N:Tracks. Fresh ones. Stay sharp. ...Kidding. It's just Griff's dog. Again.",
+                    "~Griff brings two plates of roast rabbit. Reyn eats slowly, watching the window between bites.",
+                    "N:Scouts eat in shifts. One eats, one watches. Old habit. You eat. I'll watch.",
+                    "~After a while, you notice he's stopped watching the window. He's watching you, a little puzzled.",
+                    "C:You eat like nobody's going to take it from you. Must be nice.",
+                    "S:Where I grew up, at the edge of the dry country, a meal was something you finished fast. Before the wind took it or something bigger did.",
+                    "~He looks down at his plate, then deliberately slows down.",
+                    "N:The desert teaches patience. The forest teaches humility. Apparently taverns teach you to chew.",
+                    "H:Thanks, Weaver. Good food. Good company. No sand in either. Same time next week.") },
+                { "canoe", Sc("reyn",
+                    "~Reyn sits in the front of the canoe, bow across his knees, reading the water like a page.",
+                    "N:Wind from the east. Smells like the chinampas. Rain by evening.",
+                    "~He points out things you'd never have seen: a heron's footprints in the mud, a fish rising, a reed bent the wrong way.",
+                    "N:Something passed through here this morning. A canoe. Heavy. Two people, one of them limping.",
+                    "~He's right. You pass the canoe a minute later, two farmers in it, one with a bandaged foot.",
+                    "H:Told you.",
+                    "~The chinampa fields rise ahead. He goes quiet, scanning the treeline beyond the lake.",
+                    "S:I found an arrowhead in the canal gardens, after the market. Iron. Foreign. Somebody drove those beasts out of the jungle at us.",
+                    "N:I keep looking at the far shore, waiting to see who. That's what a scout does. Waits. Watches.",
+                    "~Then he lets out a breath and lowers the bow.",
+                    "H:Not today, though. Today I'm just in a canoe with you. Even scouts get a day off.") },
+                { "ball", Sc("reyn",
+                    "~Reyn walks the length of the court twice, studying the ring, the slope and the wind.",
+                    "N:An arrow is just a question you already know the answer to. Same with a ball, probably.",
+                    "~He bumps the ball off his hip. It arcs perfectly, clean through the stone ring, first try.",
+                    "~He doesn't react. He just looks at you, very slightly smug.",
+                    "N:Wind was in my favour.",
+                    "~Your turn. You miss. He walks over and wets a finger, holding it up.",
+                    "N:You're throwing into the wind. Wait for the gust to drop. Feel it on your face. Now.",
+                    "~You wait. You throw. It clips the ring.",
+                    "H:There. You listened to the wind instead of fighting it. That's all tracking is, really. Listening.",
+                    "H:You'd make a decent scout. Terrible at sitting still. But decent.") },
+                { "stars", Sc("reyn",
+                    "~Reyn is up on the lookout before you, lying flat on the stone, staring straight up.",
+                    "N:City lights blind you to the stars. Out on the dunes, the stars blind you.",
+                    "~He points without looking, naming them one by one, as if greeting old friends.",
+                    "N:That's the Hunter. That's the Waterskin. That one's the Lost Goat. My father named that one. Nobody else calls it that.",
+                    "S:He was a scout too. He walked out into the dry country one season to track a raiding party. The stars brought everyone else home. Not him.",
+                    "~He's quiet for a while.",
+                    "N:I still look for his tracks sometimes. Out there. Even now. Stupid, I know.",
+                    "N:Scouts don't sleep, we just blink slowly. I think I've been blinking slowly since I was a boy.",
+                    "~He turns his head and looks at you.",
+                    "H:But up here with you, I don't feel like I'm waiting for anyone to come back. Feels like everyone's already home.") },
+                { "bath", Sc("reyn",
+                    "~Reyn tests the water with one hand, frowning, as if it might be a trap.",
+                    "N:In the dry country, this much water in one place would be a festival. People would travel days to see it.",
+                    "~He gets in slowly, then lets out a long, startled sigh.",
+                    "U:...Oh. That's very good. Why didn't anyone tell me?",
+                    "~He leans back against the rim, and for the first time since you've known him, he closes his eyes completely.",
+                    "N:I don't do that. Close both eyes. Scouts keep one open. Always.",
+                    "S:When I was small, I came back from my first hunt and found our camp gone. Raiders. Everyone scattered. I was the one keeping watch that night. I'd fallen asleep.",
+                    "S:I never closed both eyes again. Not once. Not in twenty years.",
+                    "~The steam drifts between you. He keeps his eyes shut.",
+                    "N:But you're here. You'll keep watch. I know you will. So I can close them. Just for a while.",
+                    "H:Wake me if the bathhouse is attacked by raiders. Or if Durgan cannonballs in. Same thing.") },
+                { "room", Sc("reyn",
+                    "~Reyn knocks on your window, not your door. He's on the terrace outside, bow on his back.",
+                    "N:Habit. Always check the second way in first.",
+                    "~He climbs in and looks around your room the way he reads a trail: every corner, every shadow.",
+                    "N:Good room. Two exits. Clear sight lines. I approve.",
+                    "~He takes something from his quiver: a single arrow, fletched with bright red feathers.",
+                    "N:Red fletching. My father's. The last arrow in his quiver when they found it, out in the dry country.",
+                    "S:Scouts in my family each carry one red arrow. You never shoot it. It means: I'll always find my way back to you.",
+                    "S:I've carried his for twenty years. I never had anyone to give my own to. Never had anyone I'd come back for.",
+                    "~He takes out a second red arrow, newer, the feathers bright, and holds it out to you.",
+                    "N:This one's mine. I'm giving it to you.",
+                    "S:I've tracked raiders and beasts and sparrows across bare stone. I've never once tracked my way home. I didn't have one.",
+                    "N:Now I do. It's wherever you are, Weaver.",
+                    "~He sets the arrow in your hands and closes your fingers over the red feathers.",
+                    "E:That's more words than I've said in a month. Scouts don't talk much. We just point.",
+                    "H:So, pointing: you. That's home. I'll always find it.") },
+            };
+
             // only the heroes the owner has approved go into the game
             var approved = new HashSet<string>(ApprovedHeroes);
             foreach (var id in new List<string>(d.Keys)) if (!approved.Contains(id)) d.Remove(id);
@@ -1820,6 +1897,6 @@ namespace Aetherweave
 
         /// <summary>Heroes whose invitation scenes the owner has approved.</summary>
         /// (A plain list, not a static field read in an initializer: those run in no fixed order across files.)
-        static string[] ApprovedHeroes { get { return new[] { "tezca", "toma", "kael", "rowan", "pip", "bartholomew", "elden", "durgan", "hildergrant", "caelum", "aurelian", "vesper", "lucien", "noct", "ishan", "griff", "marrek", "brannoc", "thane", "lumen", "garrick" }; } }   // batches 1 to 7, approved 20 Dec 2026
+        static string[] ApprovedHeroes { get { return new[] { "tezca", "toma", "kael", "rowan", "pip", "bartholomew", "elden", "durgan", "hildergrant", "caelum", "aurelian", "vesper", "lucien", "noct", "ishan", "griff", "marrek", "brannoc", "thane", "lumen", "garrick", "reyn" }; } }   // batches 1 to 7, approved 20 Dec 2026
     }
 }
