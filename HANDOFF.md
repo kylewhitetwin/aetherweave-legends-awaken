@@ -172,6 +172,13 @@ The plot, cast and plans live in the Claude Doc **"Aetherweave story bible — n
   - **Sunwheel:** the wheel sits higher (centre 4.9 m above the summit floor) so all 8 sockets show; the room's walls are 8.4 m.
   - **Streets:** the west bank is wider (to x -50), with house fronts at x -43.5, a street's width from the bridge steps.
   - **Room portraits:** your Account favourites (up to 5: three over the desk, two over the bed). With none chosen, the three heroes with the highest bond.
+  - **Detail pass (19 Dec, not yet seen in Unity):** the screen is now `partial` over several files.
+    - `LodgeCityHouses.cs`: `House()` (base course, framed door and windows, beams, fret cornice, parapet with red coping and merlons, upper storeys, side stairs, roof canopies and pots). Detail 0/1/2 comes from `Settings.LodgeQuality` (Settings > 3D Lodge > Graphics quality, Low/Medium/High, default Medium). Streets and the outer ring (clusters on paved islets) use it; static parts are merged with `StaticBatchingUtility`.
+    - `LodgeCityDetail.cs`: temple sloped tier bases (`Meshes.Frustum`), mouldings, twin shrines; palace pilasters, beams, planters; canal quays, water stairs, mooring posts, moored canoes (not boardable), reeds, arched bridges; market mats, baskets, shelves.
+    - `LodgeCityLife.cs`: sun shadows by quality (saved and restored on leave), lake ripple layer, torch shimmer on the water, causeway cypresses, drifting canoes (hidden while you ride).
+    - `LodgeCityPhoto.cs`: photo mode (Photo button top-left; free camera within 10 m, filters, Take photo saves to `persistentDataPath/Photos`).
+    - `LodgeCityRooms.cs`: walk-in tavern (counter split, Griff's spot moved to z 16.3), scroll archive on the temple plaza's north-west corner, Sunwheel room benches, offering bowls and floor sun.
+    - Waiting on the owner: lore-only hidden finds (notes need approval), Gold décor for your room in the Shop (items and prices), which hero's home to open.
   - **Music:** off in the 3D Lodge for now (`Music = None`; `UpdateMusic` commented out) until the owner adds the `city_*` tracks. The ambience still plays.
 - **Textures (spec answered 19 Dec):**
   - **Loading:** the artist's tileable PNGs go in `Resources/Textures/Lodge3D/tex_<surface>.png`. `CityTex.Load` picks them up at run time and `Surface()` shows them in their own colours, rescaling the city's 3 m repeats (1 m for wood and trim) to the spec's tile sizes. A missing file falls back to the code-made texture.
