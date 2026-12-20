@@ -29,6 +29,7 @@ namespace Aetherweave
             notifications = PlayerPrefs.GetInt(P + "notifications", 1) == 1;
             ultVideos = PlayerPrefs.GetInt(P + "ultVideos", 1) == 1;
             headBob = PlayerPrefs.GetInt(P + "headBob", 0) == 1;
+            lodgeQuality = Mathf.Clamp(PlayerPrefs.GetInt(P + "lodgeQuality", 1), 0, 2);
         }
 
         static void Set(string key, bool v) { PlayerPrefs.SetInt(P + key, v ? 1 : 0); PlayerPrefs.Save(); Apply(); }
@@ -42,6 +43,9 @@ namespace Aetherweave
         /// <summary>Ultimate videos in battle, one per hero (off: the drawn cut-in plays instead).</summary>
         public static bool UltimateVideos { get { Load(); return ultVideos; } set { Load(); ultVideos = value; Set("ultVideos", value); } }
         /// <summary>3D Lodge: the view bobs a little as you walk (off by default, for comfort).</summary>
+        /// <summary>3D Lodge graphics: 0 Low, 1 Medium (default), 2 High. Sets building detail, shadows and how much life the city has.</summary>
+        public static int LodgeQuality { get { Load(); return lodgeQuality; } set { Load(); lodgeQuality = Mathf.Clamp(value, 0, 2); PlayerPrefs.SetInt(P + "lodgeQuality", lodgeQuality); PlayerPrefs.Save(); } }
+        static int lodgeQuality = 1;
         public static bool HeadBob { get { Load(); return headBob; } set { Load(); headBob = value; Set("headBob", value); } }
         public static bool Notifications { get { Load(); return notifications; } set { Load(); notifications = value; Set("notifications", value); PhoneNotify.Init(); } }
 

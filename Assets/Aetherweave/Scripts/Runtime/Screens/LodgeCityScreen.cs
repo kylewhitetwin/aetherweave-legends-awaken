@@ -20,7 +20,7 @@ namespace Aetherweave
     /// Phone: left thumb moves (a joystick appears where it lands), right thumb drags to look; a Run button.
     /// PC: WASD or arrows, drag with the mouse to look, Shift runs, Space jumps, E talks, Esc leaves.
     /// </summary>
-    public class LodgeCityScreen : GameScreen
+    public partial class LodgeCityScreen : GameScreen
     {
         public override bool ShowTopBar { get { return false; } }
         // music is off in the 3D Lodge for now (the owner is adding district tracks); the ambience plays on its own
@@ -809,6 +809,16 @@ namespace Aetherweave
 
         // ---------- beyond the walls: canals, the temple, the city, chinampas ----------
 
+        /// <summary>True where the outer ring must stay clear: the temple island and causeway, the districts and the canoe route, the farm fields.</summary>
+        static bool Blocked(Vector3 p, float pad)
+        {
+            if (Mathf.Abs(p.x) < 42f + pad && p.z < -30f + pad && p.z > -125f - pad) return true;
+            if (Mathf.Abs(p.x) < 52f + pad && p.z > -36f - pad && p.z < 62f + pad) return true;
+            if (Mathf.Abs(p.x) > 105f - pad) return true;   // the chinampas start at 105
+            float r = new Vector2(p.x, p.z).magnitude;
+            return r < 46f || r > 100f;
+        }
+
         void BuildBeyond(Transform root)
         {
             var far = new GameObject("Beyond").transform;
@@ -832,19 +842,38 @@ namespace Aetherweave
             var wallMats = new Material[walls.Length];
             var plasterTex = CityTex.Load("plaster_wall");
             for (int i = 0; i < walls.Length; i++) wallMats[i] = plasterTex != null ? Surface("plaster_wall", null, Color.white, 4f, Color.Lerp(walls[i], Color.white, 0.6f)) : Lit(CityTex.Plaster(), walls[i]);   // shared, to keep draw calls down
-            for (int i = 0; i < 90; i++)
+            // houses in little clusters round shared yards, fronts turned to the lake's middle
+            var ring = new GameObject("RingHouses").transform;
+            ring.SetParent(far, false);
+            Vector2[] slots = { new Vector2(-7f, 0f), new Vector2(0f, -1f), new Vector2(7f, 0.5f), new Vector2(-4f, 9.5f), new Vector2(4.5f, 9f) };
+            int clusters = Quality == 0 ? 14 : Quality == 1 ? 20 : 24, made = 0;
+            for (int tries = 0; tries < 400 && made < clusters; tries++)
             {
                 float a = (float)rng.NextDouble() * Mathf.PI * 2f;
-                float r = 46f + (float)rng.NextDouble() * 50f;
-                var p = new Vector3(Mathf.Cos(a) * r, 0, Mathf.Sin(a) * r);
-                if (Mathf.Abs(p.x) < 42f && p.z < -30f && p.z > -125f) continue;   // keep the temple island and the causeway clear
-                if (Mathf.Abs(p.x) < 52f && p.z > -36f && p.z < 62f) continue;    // and the districts and the canoe route round the palace
-                float w = 4f + (float)rng.NextDouble() * 6f, d = 4f + (float)rng.NextDouble() * 6f, h = 3f + (float)rng.NextDouble() * 6f;
-                var mat = wallMats[rng.Next(walls.Length)];
-                Block("House", mat, far, p.x - w / 2, p.x + w / 2, -1.2f, h, p.z - d / 2, p.z + d / 2, 3f, false);
-                Block("Roofline", mRed, far, p.x - w / 2 - 0.1f, p.x + w / 2 + 0.1f, h - 0.5f, h + 0.08f, p.z - d / 2 - 0.1f, p.z + d / 2 + 0.1f, 2f, false);   // cap sits just above the walls' top (same height flickered)
-                if (rng.NextDouble() < 0.25) Block("Pennant", mRed, far, p.x - 0.1f, p.x + 0.1f, h, h + 2.5f, p.z - 0.1f, p.z + 0.1f, 1f, false);
+                float r = 52f + (float)rng.NextDouble() * 40f;
+                var c = new Vector3(Mathf.Cos(a) * r, -1.2f, Mathf.Sin(a) * r);
+                if (Blocked(c, 9f)) continue;
+                float yaw = Mathf.Atan2(c.x, c.z) * Mathf.Rad2Deg;   // fronts face the middle of the lake
+                var rot = Quaternion.Euler(0, yaw, 0);
+                int n = 3 + rng.Next(3), placed = 0;
+                for (int k = 0; k < slots.Length && placed < n; k++)
+                {
+                    var p = c + rot * new Vector3(slots[k].x, 0f, slots[k].y);
+                    if (Blocked(p, 4f)) continue;
+                    float w = 4f + (float)rng.NextDouble() * 2.4f, d = 4.5f + (float)rng.NextDouble() * 3.5f, h = 3.2f + (float)rng.NextDouble() * 4f;
+                    House(ring, far, p, yaw, w, d, h, wallMats[rng.Next(walls.Length)], 900 + made * 7 + k, Quality == 2 ? 2 : Quality == 1 ? 1 : 0, false, k >= 2);   // only the right-hand houses have room for a side stair
+                    placed++;
+                }
+                if (placed == 0) continue;
+                made++;
+                // the cluster's islet: a paved yard with a stone kerb, and a potted plant in the middle up close
+                var yard = new GameObject("Yard").transform;
+                yard.SetParent(ring, false); yard.position = c; yard.rotation = rot;
+                LBlock("Islet", mStone, yard, -11.5f, 11.5f, -0.9f, -0.02f, -5.2f, 18.5f, 3f);
+                LBlock("YardPaving", mPaving, yard, -11.2f, 11.2f, -0.02f, 0f, -4.9f, 18.2f, 3f);
+                if (Quality == 2) Pot(far, c + rot * new Vector3(0f, 0f, 5.2f), 300 + made);
             }
+            Merge(ring);
             // chinampas: long green fields between canals, to the east and west, with rows of trees
             var field = Surface("grass_chinampa", ProtoTextures.Grass(), new Color(0.5f, 0.8f, 0.42f), 12f);   // the plot mosaic wants a big repeat (artist: 8-16 m)
             var crop = Surface("grass_chinampa", ProtoTextures.Grass(), new Color(0.72f, 0.86f, 0.4f), 12f, new Color(0.9f, 0.95f, 0.75f));
@@ -1449,27 +1478,18 @@ namespace Aetherweave
             Color[] walls = { C(236, 214, 180), C(214, 176, 140), C(226, 196, 160), C(200, 150, 120) };
             float z = SZ0 + 0.6f;
             int idx = 0;
+            var houses = new GameObject("StreetHouses").transform;
+            houses.SetParent(st, false);
             while (z < SZ1 - 4f)
             {
                 float len = 5f + (float)rng.NextDouble() * 3f, h = 4.5f + (float)rng.NextDouble() * 3f;
                 float z1 = Mathf.Min(z + len, SZ1 - 0.6f);
                 var wm = CityTex.Load("plaster_wall") != null ? Surface("plaster_wall", null, Color.white, 4f, Color.Lerp(walls[idx % walls.Length], Color.white, 0.6f)) : Lit(CityTex.Plaster(), walls[idx % walls.Length]);
-                Block("House", wm, st, SX0 + 0.4f, HouseFront, 0f, h, z, z1, 3f);
-                Block("Roofline", mRed, st, SX0 + 0.3f, HouseFront + 0.1f, h - 0.5f, h + 0.08f, z - 0.05f, z1 + 0.05f, 2f, false);
-                Door(st, new Vector3(HouseFront + 0.03f, 0f, (z + z1) * 0.5f), 1.2f, 2.3f, -90f, HouseFront - 0.05f, HouseFront + 0.02f, (z + z1) * 0.5f - 0.6f, (z + z1) * 0.5f + 0.6f);
-                var winTex = CityTex.Load(tod == Tod.Night ? "window_night" : "window") ?? CityTex.Load("window");
-                if (winTex != null)
-                    for (int w = 0; w < 2; w++)
-                    {
-                        var win = Piece("Window", Meshes.Quad(1.1f, 1.3f, 0f), tod == Tod.Night ? Unlit(winTex, Color.white, 2000) : Lit(winTex, Color.white), st);
-                        win.transform.position = new Vector3(HouseFront + 0.03f, 2.6f, z + 1.2f + w * (z1 - z - 2.4f));
-                        win.transform.rotation = Quaternion.Euler(0, -90, 0);
-                    }
-                else
-                for (int w = 0; w < 2; w++) Block("Window", Lit(null, tod == Tod.Night ? C(255, 190, 110) : C(40, 30, 26)), st, HouseFront - 0.05f, HouseFront + 0.02f, 2.8f, 3.6f, z + 0.8f + w * (z1 - z - 2.4f), z + 1.6f + w * (z1 - z - 2.4f), 1f, false);
+                House(houses, st, new Vector3(HouseFront, 0f, (z + z1) * 0.5f), -90f, z1 - z, HouseFront - (SX0 + 0.4f), h, wm, 500 + idx, Quality >= 1 ? 2 : 1, true, false);
                 z = z1 + (idx == 1 ? 2.2f : 0.25f);   // the second gap is the alley
                 idx++;
             }
+            Merge(houses);
             // Toma's lantern shop on the east bank: a booth hung with lanterns
             Block("LanternBooth", mWood, st, -26f, -23f, 0f, 1.0f, -21.5f, -18.5f, 1f);
             Block("LanternRoof", mRed, st, -26.2f, -22.8f, 2.6f, 2.75f, -21.7f, -18.3f, 1f, false);

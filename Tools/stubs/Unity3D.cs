@@ -29,3 +29,5 @@ public class CharacterController:Collider{ public float height, radius, stepOffs
     public class TextAsset:Object{ public string text; }
     public static class Mathf3DExt{}
 }
+
+namespace UnityEngine{ public static class StaticBatchingUtility{ public static void Combine(GameObject root){} } }

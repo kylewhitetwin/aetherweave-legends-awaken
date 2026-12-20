@@ -674,6 +674,7 @@ namespace Aetherweave
             SettingsHeader(right, "Testing");
             ToggleRow(right, "Test mode", "Unlimited gems, gold, tickets, Fang Crystals, Forge Embers, scrolls, tomes, tonics and lodge hearts. Unticking puts your real amounts back. Removed in the final game.", TestMode.On, v => { TestMode.Set(v); RefreshTopBar(); });
             SettingsHeader(right, "3D Lodge");
+            CycleRow(right, "Graphics quality", "Building detail, shadows and city life in the 3D Lodge. Lower it if your phone runs warm or slow.", new[] { "Low", "Medium", "High" }, Settings.LodgeQuality, v => Settings.LodgeQuality = v);
             ToggleRow(right, "Head bob", "The view bobs gently as you walk in the 3D Lodge.", Settings.HeadBob, v => Settings.HeadBob = v);
             var gap = UI.Node("Gap", right); UI.Size(gap, -1, 20);
             var save = UI.Panel(right, new Color(0.13f, 0.06f, 0.05f, 0.96f));
@@ -726,6 +727,25 @@ namespace Aetherweave
             var r = UI.Image(d.transform, UI.Gold, UI.Ring, "Ring"); UI.Fill(r.rectTransform);
             Relic.Sun(d.transform, size * 0.62f);
             return d.rectTransform;
+        }
+
+        /// <summary>A setting with a few named levels: tapping the button steps to the next one.</summary>
+        static void CycleRow(Transform parent, string label, string sub, string[] names, int value, Action<int> set)
+        {
+            var row = UI.Node(label, parent);
+            UI.Size(row, -1, 72);
+            var t = UI.Text(row, label + "\n<size=18><color=#cbb99e>" + sub + "</color></size>", 26, UI.Ink, TextAnchor.MiddleLeft);
+            UI.Fill(t.rectTransform, 0, 0, 170, 0);
+            int cur = Mathf.Clamp(value, 0, names.Length - 1);
+            Button b = null;
+            b = UI.Button(row, names[cur], () =>
+            {
+                cur = (cur + 1) % names.Length;
+                set(cur);
+                var lbl = b.GetComponentsInChildren<Text>(true);
+                if (lbl.Length > 0) lbl[0].text = names[cur];
+            }, BtnStyle.Gold, 24);
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(150, 58));
         }
 
         static void ToggleRow(Transform parent, string label, string sub, bool value, Action<bool> set)
