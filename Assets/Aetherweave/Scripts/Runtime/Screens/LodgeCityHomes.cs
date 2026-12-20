@@ -18,9 +18,12 @@ namespace Aetherweave
         /// <summary>The name of the room you're in, if any (checked before the district names).</summary>
         string RoomName(Vector3 p)
         {
+            // the smallest named area you're in wins (a workshop inside a quarter, a camp inside its lagoon)
+            NamedRoom best = null;
             foreach (var r in namedRooms)
-                if (p.y > r.y0 && p.y < r.y1 && r.area.Contains(new Vector2(p.x, p.z))) return r.name;
-            if (p.x > 100f) return "Chinampa Fields";
+                if (p.y > r.y0 && p.y < r.y1 && r.area.Contains(new Vector2(p.x, p.z)) && (best == null || r.area.width * r.area.height < best.area.width * best.area.height)) best = r;
+            if (best != null) return best.name;
+            if (p.x > 150f) return "Chinampa Fields";
             return null;
         }
 
@@ -55,10 +58,13 @@ namespace Aetherweave
             LBlock("Lintel", mWood, hs, -0.95f, 0.95f, 2.42f, 2.68f, -0.2f, 0.02f, 1f);
             if (w > 3.6f) { WindowFrame(hs, -hw + 0.95f, 2.3f); WindowFrame(hs, hw - 0.95f, 2.3f); }
             // inside: bed at the back left, table at the back right, a shelf, a rug, a lamp
+            bool workshop = owner == "potter" || owner == "weaver" || owner == "lanterns";
             float bx = -hw + t + 1.0f;
+            if (!workshop) {
             LBlock("Bed", mWood, hs, bx - 0.8f, bx + 0.8f, 0f, 0.45f, d - t - 2.2f, d - t - 0.1f, 1f, true);
             LBlock("Blanket", mCloth, hs, bx - 0.78f, bx + 0.78f, 0.45f, 0.55f, d - t - 1.7f, d - t - 0.12f, 1f);
             LBlock("Pillow", Lit(CityTex.Plaster(), C(240, 228, 206)), hs, bx - 0.55f, bx + 0.55f, 0.45f, 0.62f, d - t - 2.15f, d - t - 1.75f, 1f);
+            }
             float tx = hw - t - 1.0f;
             LBlock("Table", mWood, hs, tx - 0.6f, tx + 0.6f, 0f, 0.8f, d - t - 1.6f, d - t - 0.6f, 1f, true);
             Round("Stool", mWood, hs, hs.TransformPoint(new Vector3(tx - 0.2f, 0f, d - t - 2.0f)), 0.22f, 0.46f, 10, 1f);
@@ -69,6 +75,16 @@ namespace Aetherweave
             // the owner's own things
             switch (owner)
             {
+                case "potter":   // a wheel, a kiln in the back corner, shelves of drying pots, a lump of clay
+                    QuarterProps.Potter(this, hs, hw, d, t);
+                    break;
+                case "weaver":   // a backstrap loom, dye vats, lengths of cloth hung from the beams
+                    QuarterProps.Weaver(this, hs, hw, d, h, t);
+                    break;
+                case "ozric":   // a kettle on the boil, jars of leaves and worse, a toad who has seen things
+                    QuarterProps.Ozric(this, hs, hw, d, h, t, tx);
+                    break;
+                case "lanterns":   // Toma's workshop: lanterns everywhere, frames and paper on the table
                 case "toma":   // a lantern maker: frames and paper on the table, lanterns hung from the beams
                     for (int k = 0; k < 4; k++)
                     {
@@ -100,7 +116,8 @@ namespace Aetherweave
             // its name, for the place title when you step in
             var c0 = hs.TransformPoint(new Vector3(-hw, 0f, 0f)); var c1 = hs.TransformPoint(new Vector3(hw, 0f, d));
             var who = Game.DB.Character(owner);
-            NameRoom((who != null ? who.ShortName : owner) + "'s Home", Mathf.Min(c0.x, c1.x) + 0.2f, Mathf.Max(c0.x, c1.x) - 0.2f, Mathf.Min(c0.z, c1.z) + 0.2f, Mathf.Max(c0.z, c1.z) - 0.2f);
+            string roomName = owner == "potter" ? "The Potter's Workshop" : owner == "weaver" ? "The Weaver's Workshop" : owner == "lanterns" ? "Toma's Lantern Workshop" : (who != null ? who.ShortName : owner) + "'s Home";
+            NameRoom(roomName, Mathf.Min(c0.x, c1.x) + 0.2f, Mathf.Max(c0.x, c1.x) - 0.2f, Mathf.Min(c0.z, c1.z) + 0.2f, Mathf.Max(c0.z, c1.z) - 0.2f);
         }
 
         // ---------- the bathhouse: east bank, x -28.6..-22, z -29.2..-23, door on the north-west ----------
@@ -147,10 +164,10 @@ namespace Aetherweave
 
         // ---------- the chinampa trip: a pier on the market's east edge, a canoe out to the fields ----------
 
-        static readonly Vector3 FarmPier = new Vector3(45.6f, 0f, -20f), FarmLanding = new Vector3(106.6f, -1.2f, 0f);
+        static readonly Vector3 FarmPier = new Vector3(45.6f, 0f, -20f), FarmLanding = new Vector3(156.6f, -1.2f, 0f);
         static readonly Vector3[] FarmRoute =
         {
-            new Vector3(46.4f, -1.45f, -21.6f), new Vector3(62f, -1.45f, -16f), new Vector3(84f, -1.45f, -6f), new Vector3(103.6f, -1.45f, -0.6f)
+            new Vector3(46.4f, -1.45f, -21.6f), new Vector3(62f, -1.45f, -16f), new Vector3(84f, -1.45f, -6f), new Vector3(120f, -1.45f, -3f), new Vector3(153.6f, -1.45f, -0.6f)
         };
 
         void ChinampaTrip(Transform root)
@@ -165,25 +182,25 @@ namespace Aetherweave
             var boat = canoes[canoes.Count - 1];
             boat.route = FarmRoute; boat.dockA = FarmPier; boat.dockB = FarmLanding; boat.yawA = 90f; boat.yawB = 270f; boat.trip = "To the chinampa fields";
             // the landing field (row 3, column 0 of the east fields: x 105..125, z -11..11) can be walked on
-            Barrier(105f, 125f, -1.8f, -1.2f, -11f, 11f);
-            Barrier(104.7f, 105f, -1.2f, 0.4f, -11f, -1.4f); Barrier(104.7f, 105f, -1.2f, 0.4f, 1.4f, 11f);
-            Barrier(125f, 125.3f, -1.2f, 0.4f, -11f, 11f);
-            Barrier(105f, 125f, -1.2f, 0.4f, -11.3f, -11f); Barrier(105f, 125f, -1.2f, 0.4f, 11f, 11.3f);
-            Block("FarmDock", mWood, s, 103.2f, 105.6f, -1.5f, -1.15f, -1.4f, 1.4f, 1f);
+            Barrier(155f, 175f, -1.8f, -1.2f, -11f, 11f);
+            Barrier(154.7f, 155f, -1.2f, 0.4f, -11f, -1.4f); Barrier(154.7f, 155f, -1.2f, 0.4f, 1.4f, 11f);
+            Barrier(175f, 175.3f, -1.2f, 0.4f, -11f, 11f);
+            Barrier(155f, 175f, -1.2f, 0.4f, -11.3f, -11f); Barrier(155f, 175f, -1.2f, 0.4f, 11f, 11.3f);
+            Block("FarmDock", mWood, s, 153.2f, 155.6f, -1.5f, -1.15f, -1.4f, 1.4f, 1f);
             // a farmer's hut, rows of flowers, a little field shrine
-            LBlock("Hut", mPlaster, s, 115f, 119f, -1.2f, 1.6f, 6f, 9.5f, 2f, true);
-            LBlock("HutRoof", mStraw ?? mWood, s, 114.6f, 119.4f, 1.6f, 2.2f, 5.6f, 9.9f, 1.5f);
-            LBlock("HutDoor", Lit(null, C(26, 18, 14)), s, 116.4f, 117.6f, -1.2f, 0.8f, 5.97f, 6.0f, 1f);
+            LBlock("Hut", mPlaster, s, 165f, 169f, -1.2f, 1.6f, 6f, 9.5f, 2f, true);
+            LBlock("HutRoof", mStraw ?? mWood, s, 164.6f, 169.4f, 1.6f, 2.2f, 5.6f, 9.9f, 1.5f);
+            LBlock("HutDoor", Lit(null, C(26, 18, 14)), s, 166.4f, 167.6f, -1.2f, 0.8f, 5.97f, 6.0f, 1f);
             for (int row = 0; row < 4; row++)
                 for (int k = 0; k < 7; k++)
-                    Flowers(s, new Vector3(108.5f + k * 2.2f, -1.2f, -8.5f + row * 1.6f), 900 + row * 10 + k);
-            LBlock("ShrineBase", mStone, s, 121.4f, 122.6f, -1.2f, -0.2f, -1.6f, -0.4f, 1f, true);
-            LBlock("ShrineTop", mJade ?? mStone, s, 121.5f, 122.5f, -0.2f, 0.6f, -1.5f, -0.5f, 1f, true);
-            Brazier(s, new Vector3(110f, -1.2f, 4f), 1.0f);
-            AddSeat(new Vector3(112.5f, -0.75f, 5.2f), 0f);
-            LBlock("Bench", mWood, s, 111.5f, 113.5f, -1.2f, -0.75f, 5f, 5.4f, 1f, true);
+                    Flowers(s, new Vector3(158.5f + k * 2.2f, -1.2f, -8.5f + row * 1.6f), 900 + row * 10 + k);
+            LBlock("ShrineBase", mStone, s, 171.4f, 172.6f, -1.2f, -0.2f, -1.6f, -0.4f, 1f, true);
+            LBlock("ShrineTop", mJade ?? mStone, s, 171.5f, 172.5f, -0.2f, 0.6f, -1.5f, -0.5f, 1f, true);
+            Brazier(s, new Vector3(160f, -1.2f, 4f), 1.0f);
+            AddSeat(new Vector3(162.5f, -0.75f, 5.2f), 0f);
+            LBlock("Bench", mWood, s, 161.5f, 163.5f, -1.2f, -0.75f, 5f, 5.4f, 1f, true);
             // the farmer working his field
-            PlaceCitizen(s, "farmer_deer", new Vector3(114f, -1.2f, -3f), 2f);
+            PlaceCitizen(s, "farmer_deer", new Vector3(164f, -1.2f, -3f), 2f);
         }
     }
 }

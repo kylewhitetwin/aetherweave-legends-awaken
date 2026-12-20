@@ -924,9 +924,10 @@ namespace Aetherweave
             if (Mathf.Abs(p.x) < 62f + pad && p.z > 28f - pad && p.z < 118f + pad) return true;   // the palace precinct and the canoe route round it
             if ((new Vector2(p.x, p.z) - new Vector2(ReynIsle.x, ReynIsle.z)).magnitude < 24f + pad) return true;   // Reyn's islet
             if (p.x < -30f && p.x > -62f && p.z < -16f && p.z > -46f) return true;                                  // and his canoe's way out
-            if (Mathf.Abs(p.x) > 105f - pad) return true;   // the chinampas start at 105
+            if (Mathf.Abs(p.x) > 155f - pad) return true;   // the chinampas start at 155 (moved out 20 Dec for the city quarters)
             if (p.x > 40f && p.z > -32f - pad && p.z < 8f + pad) return true;   // the canoe lane out to the fields
             if (p.x < -48f && p.z > -21f - pad && p.z < -10f + pad) return true;   // the West Causeway and the canoe beside it
+            if (p.x > -156f && p.x < -40f && p.z > -146f && p.z < -22f) return true;   // the potters' quarter
             float r = new Vector2(p.x, p.z).magnitude;
             return r < 46f || r > 100f;
         }
@@ -951,9 +952,10 @@ namespace Aetherweave
             BuildPipLoft(root);
             BuildBramYard(root);
             BuildLindenGarden(root);
+            BuildQuarterSW(root);
 
             // smaller pyramids and a ring of houses on islands around the palace
-            Pyramid(far, new Vector3(-105f, -1f, -70f), 30f, 4);
+            // (the south-west pyramid is now the potters' quarter's own, LodgeCityQuarters)
             Pyramid(far, new Vector3(110f, -1f, -85f), 34f, 4);
             Pyramid(far, new Vector3(70f, -1f, 95f), 24f, 3);
             Pyramid(far, new Vector3(-80f, -1f, 105f), 22f, 3);
@@ -1001,7 +1003,7 @@ namespace Aetherweave
                 for (int row = 0; row < 7; row++)
                     for (int col = 0; col < 5; col++)
                     {
-                        float x = side * (115f + col * 26f);
+                        float x = side * (165f + col * 26f);
                         float z = -90f + row * 30f;
                         if (side < 0 && row == 2 && col == 0) continue;   // Linden's herb garden stands here (LodgeCityPersonal)
                         Block("Chinampa", (row + col) % 3 == 0 ? crop : field, far, x - 10f, x + 10f, -1.8f, -1.2f, z - 11f, z + 11f, 4f, false);
@@ -1337,7 +1339,8 @@ namespace Aetherweave
                 }
             }
             // the temple plaza's edges (open where the causeway arrives)
-            Barrier(-36.3f, -36f, 0f, 1.6f, -114f, -46f); Barrier(36f, 36.3f, 0f, 1.6f, -114f, -46f);
+            Barrier(-36.3f, -36f, 0f, 1.6f, -110f, -86f); Barrier(-36.3f, -36f, 0f, 1.6f, -82f, -46f);   // open at the two bridges to the potters' quarter
+            Barrier(36f, 36.3f, 0f, 1.6f, -114f, -46f);
             Barrier(-36f, 36f, 0f, 1.6f, -114.3f, -114f);
             Barrier(-36f, -4.6f, 0f, 1.6f, -46f, -45.7f); Barrier(4.6f, 36f, 0f, 1.6f, -46f, -45.7f);
             // the strip of paving south of the courtyard wall, and the market's and the streets' edges beside it
@@ -1416,7 +1419,8 @@ namespace Aetherweave
                 new Dest { name = "Royal Gardens", at = new Vector3(0, 0.05f, 86f), yaw = 0f, open = true },
                 new Dest { name = "Temple Plaza", at = new Vector3(0, 0.05f, -44f), yaw = 180f, open = true },
                 new Dest { name = "Sunwheel Room", at = new Vector3(0, TempleTop + 0.05f, TZ + 5f), yaw = 180f, open = true },
-                new Dest { name = "Linden's Herb Garden", at = new Vector3(-115.6f, 0.05f, -21f), yaw = 180f, open = true },
+                new Dest { name = "The Potters' Quarter", at = new Vector3(-52.5f, 0.05f, -92f), yaw = 270f, open = true },
+                new Dest { name = "Linden's Herb Garden", at = new Vector3(-165.6f, 0.05f, -21f), yaw = 180f, open = true },
                 new Dest { name = "Bram's Training Yard", at = new Vector3(ShoreX - 4f, 0.05f, -16f), yaw = 270f, open = true },
                 new Dest { name = "The Market (coming soon)", open = false },
                 new Dest { name = "Streets and Canals (coming soon)", open = false },

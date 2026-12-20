@@ -34,18 +34,20 @@ namespace Aetherweave
             public Transform root;
             public bool built, shown;
             public Action<Transform> build;
+            public Transform far;                // optional low-detail stand-in, shown while the district is hidden
             public readonly List<Light> lights = new List<Light>();
         }
         readonly List<District> districts = new List<District>();
         float districtTimer;
 
-        void AddDistrict(string name, Rect near, Action<Transform> build)
+        District AddDistrict(string name, Rect near, Action<Transform> build)
         {
             var d = new District { name = name, near = near, build = build };
             d.root = new GameObject("District_" + name).transform;
             d.root.SetParent(world.transform, false);
             d.root.gameObject.SetActive(false);
             districts.Add(d);
+            return d;
         }
 
         /// <summary>Shows the districts you're near (building them the first time) and hides the rest.</summary>
@@ -70,6 +72,7 @@ namespace Aetherweave
                 if (want == d.shown && d.built) continue;
                 d.shown = want;
                 d.root.gameObject.SetActive(want);
+                if (d.far != null) d.far.gameObject.SetActive(!want);
             }
         }
 
