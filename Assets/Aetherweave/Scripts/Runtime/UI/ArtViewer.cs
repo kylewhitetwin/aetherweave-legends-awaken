@@ -57,7 +57,7 @@ namespace Aetherweave
 
             // the stage catches gestures; the art sits inside it
             var stage = UI.Image(sheet, new Color(0, 0, 0, 0), UI.White, "Stage");
-            UI.Fill(stage.rectTransform);
+            UI.Fill(stage.rectTransform, 0, 40, 0, 140); // the art stops just above the button row, so the buttons never cover it
             stage.raycastTarget = true;
             var art = UI.Image(stage.transform, c.GetTint(unlocked[ci]), c.GetPortrait(unlocked[ci]), "Art");
             art.preserveAspect = true;
@@ -129,7 +129,8 @@ namespace Aetherweave
                 art.color = c.GetTint(cos);
                 // fit the picture's own shape inside the screen (tall full bodies use the height, wide sheets the width)
                 float aspect = spr != null && spr.rect.height > 0 ? spr.rect.width / spr.rect.height : 1f;
-                float fh = 1000f, fw = fh * aspect;
+                float room = stage.rectTransform.rect.height;
+                float fh = room > 300f ? Mathf.Min(1000f, room) : 900f, fw = fh * aspect;
                 if (fw > 1800f) { fw = 1800f; fh = fw / aspect; }
                 art.rectTransform.sizeDelta = new Vector2(fw, fh);
                 zoom.ResetView();
@@ -213,7 +214,21 @@ namespace Aetherweave
             }
 
             var hint = UI.Text(chrome, UI.ByDevice("Pinch to zoom · drag to move · double-tap to zoom · tap to hide controls", "Scroll to zoom · drag to move · double-click to zoom · click to hide controls"), 20, UI.Mute, TextAnchor.MiddleCenter);
-            UI.Place(hint.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 124), new Vector2(1200, 26));
+            // in the empty corner under the name and stars, never over the art; it fades once read
+            hint.alignment = TextAnchor.MiddleLeft;
+            UI.Place(hint.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(42, -194), new Vector2(560, 60));
+            hint.horizontalOverflow = HorizontalWrapMode.Wrap;
+            hint.raycastTarget = false;
+            GameRoot.I.StartCoroutine(FadeHint(hint));
+        }
+
+        /// <summary>The gesture hint shows for a few seconds when the viewer opens, then fades away.</summary>
+        static System.Collections.IEnumerator FadeHint(Text hint)
+        {
+            yield return new WaitForSecondsRealtime(4f);
+            var cg = hint != null ? hint.gameObject.AddComponent<CanvasGroup>() : null;
+            for (float t = 0; t < 1f && hint != null; t += Time.unscaledDeltaTime / 0.8f) { cg.alpha = 1f - t; yield return null; }
+            if (hint != null) hint.gameObject.SetActive(false);
         }
 
         // ---------- ultimate video ----------
