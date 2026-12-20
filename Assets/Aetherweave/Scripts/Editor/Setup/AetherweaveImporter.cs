@@ -13,6 +13,9 @@ namespace Aetherweave.EditorTools
         /// <summary>Tileable textures for the 3D Lodge's city (tex_*.png), loaded at run time; they replace the code-made ones.</summary>
         public const string CityTexRoot = "Assets/Aetherweave/Resources/Textures/Lodge3D";
 
+        /// <summary>Story art for named people who are not heroes (Itzel, Balam...), loaded as sprites while a scene plays.</summary>
+        public const string CastRoot = "Assets/Aetherweave/Resources/Story/Cast";
+
         void OnPreprocessTexture()
         {
             if (assetPath.StartsWith(CityTexRoot))
@@ -29,7 +32,7 @@ namespace Aetherweave.EditorTools
                 ct.textureCompression = TextureImporterCompression.Compressed;
                 return;
             }
-            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot)) return;
+            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot)) return;
             var ti = (TextureImporter)assetImporter;
             ApplySettings(ti, assetPath);
         }

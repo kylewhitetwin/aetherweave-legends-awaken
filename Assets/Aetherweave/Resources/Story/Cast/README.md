@@ -2,5 +2,25 @@
 
 `<name>_full.png` stands on the story stage; `<name>_<emotion>.png` (neutral, happy, serious, surprised,
 angry, sad, embarrassed, confused) is the bust in the text box. `<name>` is the speaker's name in lower case,
-spaces as underscores (itzel, balam, ollin, yaotl, ameyal, runner). No update is needed: the game loads them
-while a scene plays. Without a file the person speaks from off stage.
+spaces as underscores. No update is needed: the game loads them while a scene plays. Without a file the person
+speaks from off stage.
+
+In now (owner-approved NPC package, 20 Dec 2026; imported by `Tools/art/npc_cast_import.py`):
+
+| Key | Who | Art |
+| --- | --- | --- |
+| balam | Balam, Grand Chief (future 5-star hero) | full + 8 busts |
+| itzel | High Priestess Itzel, snowy egret | full + 8 busts |
+| yaotl | War Chief Yaotl, harpy eagle | full + 8 busts |
+| ameyal | Elder Ameyal, tapir | full + 8 busts |
+| ollin | Ollin, axolotl servant | full + 8 busts |
+| aldent | Lord Aldent, the bull (write the speaker as "Aldent") | full + 8 busts |
+| neli | Neli, the interpreter, mockingbird | full + 8 busts |
+| priest | Temple priest, spoonbill | full + neutral |
+| coralgate_lord | Lord of Coralgate, sea turtle (speaker "Coralgate Lord" until named) | full + neutral |
+| runner | The prologue's runner: Tavi Fleetfoot before he joins | full + neutral |
+| stallholder | The stage 1-1 stallholder: Renzo Maiz before he joins | full + neutral |
+
+The runner and stallholder are heroes appearing as civilians (owner's decision): keep this art for those
+scenes, and don't backport it onto their hero art. Ironshod enemy art waits in `Art/Enemies/` (raider_captain,
+raider_boar, raider_ram, raider_badger, warhound_tracker) for the Chapter I enemy entries.
