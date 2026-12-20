@@ -1272,6 +1272,8 @@ namespace Aetherweave
             var skipGroup = skipBtn.gameObject.AddComponent<CanvasGroup>();
             skipGroup.alpha = 0; skipGroup.interactable = false;
 
+            // a rising whoosh pulls the screen into the video; most clips open quietly, so it fills that first moment
+            AudioManager.I.Sfx("whoosh");
             c.Play();
             float t = 0;
             while (c.player != null && c.player.frame < 1 && !c.Failed && t < 1.5f) { t += Time.unscaledDeltaTime; yield return null; }
