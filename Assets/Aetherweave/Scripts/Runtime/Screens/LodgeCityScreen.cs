@@ -537,6 +537,7 @@ namespace Aetherweave
                 var g = Piece("Goods", Meshes.Rock(0.28f, 120 + i * 5 + k, 0.2f), Lit(null, goods[(i + k) % goods.Length]), root);
                 g.transform.position = at + new Vector3(-0.6f, 1.12f, -1f + k);
             }
+            StallDetail(root, at, i);
         }
 
         Material bannerMat;
@@ -831,6 +832,7 @@ namespace Aetherweave
             BuildTemple(root);
             BuildMarket(root);
             BuildStreets(root);
+            BuildDetail(root);
 
             // smaller pyramids and a ring of houses on islands around the palace
             Pyramid(far, new Vector3(-105f, -1f, -70f), 30f, 4);
@@ -919,7 +921,7 @@ namespace Aetherweave
                 float h = half[i];
                 Block("Tier", i % 2 == 0 ? mStone : mPlaster, tem, -h, h, i * 4f, (i + 1) * 4f, TZ - h, TZ + h, 3f);
                 Block("TierBand", mRed, tem, -h - 0.1f, h + 0.1f, (i + 1) * 4f - 0.7f, (i + 1) * 4f, TZ - h - 0.1f, TZ + h + 0.1f, 2f, false);
-                Block("TierFret", mFrieze, tem, -h - 0.12f, h + 0.12f, i * 4f + 0.4f, i * 4f + 1.4f, TZ + h, TZ + h + 0.12f, 1f, false);
+                Block("TierFret", mFrieze, tem, -h - 0.06f, h + 0.06f, i * 4f + 2.5f, i * 4f + 3.25f, TZ - h - 0.06f, TZ + h + 0.06f, 0.75f, false);   // the fret runs round the upright panel, above the sloped base
             }
             // the grand stair up the north face: 64 steps of 0.25 m, 8 m wide, with carved serpent balustrades
             const int steps = 64;
