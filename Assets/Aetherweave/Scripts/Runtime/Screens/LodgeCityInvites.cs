@@ -37,7 +37,7 @@ namespace Aetherweave
             new Outing { id = "garden", name = "Planting in the garden", place = "Palace Courtyard", bondNeeded = 3, you = new Vector3(-12f, 0f, 2.6f), youFace = 0f, him = new Vector3(-10.6f, 0f, 3.1f), hisFace = -110f },
             new Outing { id = "kites", name = "Kites on the causeway", place = "Causeway", bondNeeded = 3, dayOnly = true, you = new Vector3(-1.5f, 0f, -32f), youFace = 180f, him = new Vector3(1.2f, 0f, -33f), hisFace = -110f },
             // and their favourite places (bond 5), in place of your room: one per hero
-            // Tezca's own room in the royal wing (DRAFT scene: offered in test mode only until the owner approves it)
+            // a hero's own room or personal area (owner, 20 Dec: every hero will get one; Tezca's is first, approved 20 Dec)
             new Outing { id = "tezca_room", name = "Visit Tezca's room", place = "Tezca's Room", bondNeeded = 3, you = new Vector3(26.2f, 0f, 90.0f), youFace = 90f, him = new Vector3(28.4f, 0f, 89.6f), hisFace = -80f },
             new Outing { id = "fav_tezca", name = "His favourite place", place = "The Sunwheel Ledge", bondNeeded = 5, you = new Vector3(-8.5f, TempleTop, -68.6f), youFace = 90f, him = new Vector3(-6.6f, TempleTop, -69.4f), hisFace = -90f },
             new Outing { id = "fav_rowan", name = "His favourite place", place = "The Garden at Night", bondNeeded = 5, nightOnly = true, you = new Vector3(-14f, 0f, 6.9f), youFace = 90f, him = new Vector3(-12f, 0f, 7.0f), hisFace = -90f },
@@ -97,7 +97,6 @@ namespace Aetherweave
                 foreach (var o in Outings)
                 {
                     if (scenes == null || !scenes.ContainsKey(o.id)) continue;
-                    if (o.id == "tezca_room" && !TestMode.On) continue;   // TEST MODE (remove before release): draft scene, awaiting the owner's approval
                     if ((o.id == "bath" || o.id == "room") && IsYounger(c.id)) continue;
                     string need = StoryNeed(c.id, o.id);
                     string why = need != null && !Game.Save.cleared.Contains(need) ? "  (after stage " + need + ")"

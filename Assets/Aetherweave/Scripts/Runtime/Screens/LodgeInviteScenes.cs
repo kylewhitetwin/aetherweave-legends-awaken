@@ -115,7 +115,7 @@ namespace Aetherweave
                     "N:Father used to bring me up here when I was little. Before the council, before the wheel. Just us and the sun.",
                     "S:He doesn't come anymore. So it was nice. Having someone to show it to again.",
                     "H:Same time tomorrow? I'll bring four cakes. I'll only eat one on the way. Two.") },
-                // DRAFT (20 Dec): in the "Tezca's room: lines and scene for approval" doc; offered in test mode only until approved
+                // his own room (approved 20 Dec; the "Tezca's room: lines and scene for approval" doc)
                 { "tezca_room", Sc("tezca",
                     "~Tezca opens the door before you can knock twice. He's wearing the jaguar cloak. Most of it is on the floor behind him.",
                     "E:Weaver! You came. I was, um. Tidying.",

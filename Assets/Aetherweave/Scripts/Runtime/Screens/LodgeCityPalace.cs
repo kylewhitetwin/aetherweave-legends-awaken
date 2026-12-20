@@ -820,8 +820,7 @@ namespace Aetherweave
             }
         }
 
-        // ---------- Tezca's room: grand but messy (owner-approved contents, 20 Dec; lines are DRAFTS until approved
-        // in the "Tezca's room: lines and scene for approval" doc) ----------
+        // ---------- Tezca's room: grand but messy (contents and lines approved by the owner, 20 Dec) ----------
 
         Transform huitzi; Vector3 huitziHome;
 
