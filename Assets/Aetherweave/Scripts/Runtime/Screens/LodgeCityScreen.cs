@@ -1019,6 +1019,7 @@ namespace Aetherweave
                         float x = side * (205f + col * 26f);   // outside the city walls (moved out 20 Dec)
                         float z = -90f + row * 30f;
                         if (side < 0 && row == 2 && col == 0) continue;   // Linden's herb garden stands here (LodgeCityPersonal)
+                        if (side < 0 && col >= 2) continue;               // the mainland's shore is at x -252 now (20 Dec): two columns fit west
                         Block("Chinampa", (row + col) % 3 == 0 ? crop : field, far, x - 10f, x + 10f, -1.8f, -1.2f, z - 11f, z + 11f, 4f, false);
                         if ((row + col) % 2 == 0)
                             for (int t = 0; t < 4; t++)

@@ -14,7 +14,7 @@ namespace Aetherweave
     /// </summary>
     public partial class LodgeCityScreen
     {
-        static readonly Vector3 MtnMain = new Vector3(-800f, -10f, 40f);      // the main mountain's foot centre
+        static readonly Vector3 MtnMain = new Vector3(-800f + WestIn, -10f, 40f);      // the main mountain's foot centre
         const float MtnR = 230f, MtnH = 260f, MtnP = 1.6f;                     // its radius, height and profile
         const float SanctY = 150f;                                              // the sanctuary's shelf height
         const float ShelfR0 = 122f, ShelfR1 = 160f;                             // the shelf, built out from the slope (radii from the axis)
@@ -86,13 +86,13 @@ namespace Aetherweave
             var rockHi = Lit(null, C(132, 130, 118));
             var grass = Lit(null, C(92, 132, 72));
             // the ground beyond the mainland's end, so nothing shows through under the mountains
-            Block("FarGround", mGrass, st, -1120f, -830f, -6f, 0f, -420f, 420f, 20f, false);
+            Block("FarGround", mGrass, st, -1120f + WestIn, -830f + WestIn, -6f, 0f, -620f, 620f, 20f, false);
             // the mountains: the main one, the tall spire behind, two shoulders
             Piece("MainMountain", MountainMesh(MtnR, MtnH, MtnP, 31, 1f), rock, st).transform.position = MtnMain;
-            Piece("Spire", MountainMesh(95f, 390f, 1.15f, 37, 0.8f), rockHi, st).transform.position = new Vector3(-905f, -10f, 120f);
-            Piece("ShoulderS", MountainMesh(170f, 150f, 1.8f, 41, 1.2f), rock, st).transform.position = new Vector3(-760f, -10f, -170f);
-            Piece("ShoulderN", MountainMesh(150f, 130f, 1.8f, 43, 1.2f), grass, st).transform.position = new Vector3(-770f, -10f, 250f);
-            Piece("FarRange", MountainMesh(260f, 200f, 1.4f, 47, 1f), rockHi, st).transform.position = new Vector3(-1000f, -10f, -60f);
+            Piece("Spire", MountainMesh(95f, 390f, 1.15f, 37, 0.8f), rockHi, st).transform.position = new Vector3(-905f + WestIn, -10f, 120f);
+            Piece("ShoulderS", MountainMesh(170f, 150f, 1.8f, 41, 1.2f), rock, st).transform.position = new Vector3(-760f + WestIn, -10f, -170f);
+            Piece("ShoulderN", MountainMesh(150f, 130f, 1.8f, 43, 1.2f), grass, st).transform.position = new Vector3(-770f + WestIn, -10f, 250f);
+            Piece("FarRange", MountainMesh(260f, 200f, 1.4f, 47, 1f), rockHi, st).transform.position = new Vector3(-1000f + WestIn, -10f, -60f);
             if (Quality >= 1) BuildMountainSanctuary(s, st);
             Merge(st);
             BuildMountainLights(s);

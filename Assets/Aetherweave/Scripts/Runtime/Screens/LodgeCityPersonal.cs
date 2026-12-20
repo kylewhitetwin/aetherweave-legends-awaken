@@ -374,11 +374,14 @@ namespace Aetherweave
         // reached by the West Causeway from the back of Vesper's alley, by canoe beside it, or by the map board.
         // Training gear only; Bram trains there at dawn, 5:00 to 7:59. Lines approved 20 Dec. ----------
 
-        const float ShoreX = -478f, CwZ0 = -18.25f, CwZ1 = -14.25f, CwX1 = -50.3f;   // the causeway: x ShoreX..CwX1, z CwZ0..CwZ1
-        const float YX0 = -530f, YZ0 = -34f, YZ1 = 14f;                               // the yard's walkable ground: x YX0..ShoreX
-        static readonly Vector3 BramRing = new Vector3(-502f, 0f, -8f);
-        static readonly Vector3[] BramRoute = { new Vector3(-54.4f, -1.45f, -12.8f), new Vector3(-120f, -1.45f, -12.8f), new Vector3(-475.4f, -1.45f, -12.8f) };
-        static readonly Vector3 BramPier = new Vector3(-52.4f, 0f, -13.0f), BramJetty = new Vector3(-476.4f, 0f, -11.2f);
+        // "A tighter city" (owner's plan, 20 Dec): the shore came in from x -478 to -252, about 70 m past the west wall, and
+        // everything beyond it (the mainland, the hills, the mountain and the far range) came in by the same WestIn.
+        const float WestIn = 226f;
+        const float ShoreX = -478f + WestIn, CwZ0 = -18.25f, CwZ1 = -14.25f, CwX1 = -50.3f;   // the causeway: x ShoreX..CwX1, z CwZ0..CwZ1
+        const float YX0 = ShoreX - 52f, YZ0 = -34f, YZ1 = 14f;                               // the yard's walkable ground: x YX0..ShoreX
+        static readonly Vector3 BramRing = new Vector3(ShoreX - 24f, 0f, -8f);
+        static readonly Vector3[] BramRoute = { new Vector3(-54.4f, -1.45f, -12.8f), new Vector3(-120f, -1.45f, -12.8f), new Vector3(ShoreX + 2.6f, -1.45f, -12.8f) };
+        static readonly Vector3 BramPier = new Vector3(-52.4f, 0f, -13.0f), BramJetty = new Vector3(ShoreX + 1.6f, 0f, -11.2f);
 
         static bool InBramYard(Vector3 p) { return p.x > YX0 - 1f && p.x < ShoreX + 1f && p.z > YZ0 - 1f && p.z < YZ1 + 1f && p.y > -1f; }
 
@@ -388,15 +391,15 @@ namespace Aetherweave
             var s = Holder(root, "Mainland");
             var st = Holder(s, "MainlandStatic");
             // the mainland: grass running back toward the mountains, a sand beach, a shelf under the shallows
-            Block("Mainland", mGrass, st, -830f, ShoreX - 14f, -6f, 0f, -330f, 300f, 12f);
-            Block("Beach", mSand, st, ShoreX - 14f, ShoreX, -6f, 0.02f, -330f, 300f, 6f);
-            Block("Shelf", mSand, st, ShoreX, ShoreX + 6f, -6f, -2.15f, -330f, 300f, 6f, false);
+            Block("Mainland", mGrass, st, -830f + WestIn, ShoreX - 14f, -6f, 0f, -560f, 520f, 12f);   // longer north and south now it's closer
+            Block("Beach", mSand, st, ShoreX - 14f, ShoreX, -6f, 0.02f, -560f, 520f, 6f);
+            Block("Shelf", mSand, st, ShoreX, ShoreX + 6f, -6f, -2.15f, -560f, 520f, 6f, false);
             var rng = new System.Random(81);
             for (int k = 0; k < 14; k++)   // low hills rolling back from the beach
             {
                 var hill = Piece("Hill", Meshes.Rock(30f + (float)rng.NextDouble() * 40f, 500 + k, 0.15f), mGrass, st);
                 float z = -300f + k * 44f + (float)rng.NextDouble() * 20f;
-                hill.transform.position = new Vector3(-600f - (float)rng.NextDouble() * 160f, -14f, z);
+                hill.transform.position = new Vector3(-600f + WestIn - (float)rng.NextDouble() * 160f, -14f, z);
                 hill.transform.localScale = new Vector3(1.6f, 0.45f, 1.2f);
             }
             for (int k = 0; k < 70; k++)   // trees along the shore and behind the yard, none on the yard or the beach
@@ -494,12 +497,12 @@ namespace Aetherweave
             for (int k = 0; k < 5; k++)
             {
                 float r = 0.16f + k * 0.09f;
-                var at = new Vector3(-509f + k * 1.25f, r * 0.7f, -16.4f);
+                var at = new Vector3(ShoreX - 31f + k * 1.25f, r * 0.7f, -16.4f);
                 var w = Piece(k == 4 ? "Boulder" : "Weight", Meshes.Rock(r, 540 + k, 0.12f), mStoneDark, s);
                 w.transform.position = at; w.transform.localScale = new Vector3(1f, 0.8f, 1f);
                 LBlock("Handle", rope, s, at.x - 0.03f, at.x + 0.03f, at.y + r * 0.6f, at.y + r * 0.6f + 0.12f, at.z - r * 0.5f, at.z + r * 0.5f, 1f);
             }
-            LookAt("Look at the stone weights", new Vector3(-506.5f, 0f, -14.8f), "River stones with rope handles, from \"heavy\" to \"why\". The biggest has a name scratched into it: BOULDER.");
+            LookAt("Look at the stone weights", new Vector3(ShoreX - 28.5f, 0f, -14.8f), "River stones with rope handles, from \"heavy\" to \"why\". The biggest has a name scratched into it: BOULDER.");
 
             // the sparring dummy, more patch than matting, with a surprised charcoal face
             var dm = R + new Vector3(-3.4f, 0f, 3.2f);
@@ -521,7 +524,7 @@ namespace Aetherweave
             LookAt("Look at the sparring dummy", dm + new Vector3(1.0f, 0f, -0.6f), "A post wrapped in reed matting and more patches than matting. Someone has drawn a face on it in charcoal. It looks surprised.");
 
             // the hand wraps, drying on a line between two posts
-            var w0 = new Vector3(-513f, 0f, -3.5f);
+            var w0 = new Vector3(ShoreX - 35f, 0f, -3.5f);
             Round("LinePost", mWood, s, w0, 0.07f, 1.8f, 8, 1f);
             Round("LinePost", mWood, s, w0 + new Vector3(0f, 0f, 4f), 0.07f, 1.8f, 8, 1f);
             LBlock("Line", rope, s, w0.x - 0.015f, w0.x + 0.015f, 1.72f, 1.75f, w0.z, w0.z + 4f, 1f);
