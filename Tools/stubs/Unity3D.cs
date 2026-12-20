@@ -17,7 +17,8 @@ public struct Ray{ public Vector3 origin, direction; }
 public struct RaycastHit{ public Collider collider; public Vector3 point; }
 public class Collider:Component{}
 public class BoxCollider:Collider{ public Vector3 center, size; }
-public static class Physics{ public static bool Raycast(Ray r,out RaycastHit h,float d){h=new RaycastHit();return false;} }
+public enum QueryTriggerInteraction{UseGlobal,Ignore,Collide}
+public static class Physics{ public static bool Raycast(Ray r,out RaycastHit h,float d){h=new RaycastHit();return false;} public static bool Raycast(Vector3 o,Vector3 d,out RaycastHit h,float m,int l,QueryTriggerInteraction q){h=new RaycastHit();return false;} public static bool Linecast(Vector3 a,Vector3 b,out RaycastHit h,int l,QueryTriggerInteraction q){h=new RaycastHit();return false;} public static bool CheckCapsule(Vector3 a,Vector3 b,float r,int l,QueryTriggerInteraction q){return false;} public static void SyncTransforms(){} }
 public class CapsuleCollider:Collider{ public Vector3 center; public float radius, height; public int direction; }
 public class MeshCollider:Collider{ public Mesh sharedMesh; public bool convex; }
 [Flags] public enum CollisionFlags{None=0,Sides=1,Above=2,Below=4}

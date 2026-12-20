@@ -37,9 +37,9 @@ namespace Aetherweave
                 list.Sort((a, b) => string.Compare(a.name, b.name, System.StringComparison.OrdinalIgnoreCase));
                 foreach (var g in list) if (g != null) l.Add(new Pic { name = g.name.Replace('_', ' '), sprite = g });
             }
-            // each costume's reference sheet (viewable before the costume is his), loaded when picked
+            // the reference sheet of each costume he owns, loaded when picked
             for (int i = 1; i < c.CostumeCount; i++)
-                if (c.Costume(i).hasSheet) l.Add(new Pic { name = c.CostumeName(i) + " sheet", sheetOf = i });
+                if (c.Costume(i).hasSheet && Game.Owned(c.id) != null && Game.CostumeOpen(c, i)) l.Add(new Pic { name = c.CostumeName(i) + " sheet", sheetOf = i });
             return l;
         }
 

@@ -471,27 +471,25 @@ namespace Aetherweave
         }
 
         /// <summary>
-        /// The lodge: a square house button at the right end of the tab row, on every tab, with today's hearts left
-        /// in its corner (grey at 0). Taking him to the lodge is the same as the old "Visit ... at the lodge" bar.
+        /// The lodge: a house button at the end of the tab row (in the row, after Profile, so it never covers a tab),
+        /// on every tab, with today's hearts left in its corner (grey at 0). Taking him to the lodge is the same as the
+        /// old "Visit ... at the lodge" bar.
         /// </summary>
         void LodgeButton()
         {
             var b = UI.Button(tabsRow, null, () => GameRoot.I.Navigate(ScreenId.InteractRoom, c), BtnStyle.Dark);
-            b.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            var rt = b.GetComponent<RectTransform>();
-            rt.anchorMin = rt.anchorMax = new Vector2(1, 0.5f); rt.pivot = new Vector2(1, 0.5f);
-            rt.anchoredPosition = new Vector2(-130, 14); rt.sizeDelta = new Vector2(110, 110); // midway between the tabs and the panel edge
+            UI.Size(b, 76, 56);
             var house = UI.Image(b.transform, UI.Gold, Game.DB != null ? Game.DB.MenuIcon("home") : null, "House");
             house.preserveAspect = true; house.raycastTarget = false;
-            UI.Place(house.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(66, 66));
+            UI.Place(house.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-4, 0), new Vector2(42, 42));
             if (house.sprite == null) house.sprite = UI.Diamond;
             b.gameObject.AddComponent<PressedLook>();
             // today's hearts left, on a small heart in the top-right corner
             int left = Game.PetsLeft(c.id);
             var heart = UI.Image(b.transform, left > 0 ? new Color(1f, 0.42f, 0.55f, 1f) : new Color(0.5f, 0.47f, 0.45f, 1f), UI.Heart, "Hearts");
             heart.raycastTarget = false;
-            UI.Place(heart.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-10, -10), new Vector2(44, 40));
-            var n = UI.Text(heart.transform, left.ToString(), 22, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            UI.Place(heart.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-8, -6), new Vector2(32, 29));
+            var n = UI.Text(heart.transform, left.ToString(), 17, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             UI.Shadow(n, 2);
             UI.Fill(n.rectTransform, 0, 2, 0, 0);
         }
@@ -1120,8 +1118,23 @@ namespace Aetherweave
                 var ck = c.Costume(i);
                 if (ck != null && ck.hasSheet)
                 {
-                    var vs = UI.Button(card.transform, "View sheet", () => ArtViewer.ShowSheet(c, k), BtnStyle.Dark, 20);
-                    UI.Place(vs.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 10), new Vector2(200, 52));
+                    // the reference sheet opens with the costume: locked costumes show the button locked
+                    var vs = UI.Button(card.transform, open ? "View sheet" : "   Sheet locked", () =>
+                    {
+                        if (open) ArtViewer.ShowSheet(c, k);
+                        else GameRoot.I.Toast("The sheet opens with the costume");
+                    }, BtnStyle.Dark, 20);
+                    UI.Place(vs.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 10), new Vector2(210, 52));
+                    if (!open)
+                    {
+                        vs.GetComponentsInChildren<Text>(true)[0].color = UI.Mute;
+                        if (UI.LockIcon != null)
+                        {
+                            var sl = UI.Image(vs.transform, UI.Mute, UI.LockIcon, "Lock");
+                            sl.raycastTarget = false;
+                            UI.Place(sl.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(30, 0), new Vector2(26, 26));
+                        }
+                    }
                 }
                 if (open) UI.Click(card, () => { if (wearing == k) return; h.costume = k; Game.Commit(); AudioManager.I.Sfx("heart"); Rebuild(); });
                 else UI.Click(card, () => GameRoot.I.Toast(h == null ? "Recruit " + c.ShortName + " first" : c.CostumeName(k) + " unlocks in a future event"));

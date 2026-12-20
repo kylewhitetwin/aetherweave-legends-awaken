@@ -965,13 +965,15 @@ namespace Aetherweave
                 Block("TierBand", mRed, tem, -h - 0.1f, h + 0.1f, (i + 1) * 4f - 0.7f, (i + 1) * 4f - 0.02f, TZ - h - 0.1f, TZ + h + 0.1f, 2f, false);   // top just under the ledge floor (level with it, the two flickered)
                 Block("TierFret", mFrieze, tem, -h - 0.06f, h + 0.06f, i * 4f + 2.5f, i * 4f + 3.25f, TZ - h - 0.06f, TZ + h + 0.06f, 0.75f, false);   // the fret runs round the upright panel, above the sloped base
             }
-            // the grand stair up the north face: 64 steps of 0.25 m, 8 m wide, with carved serpent balustrades
+            // the grand stair up the north face: 65 steps of 0.25 m (the last level with the top), 8 m wide, with carved serpent
+            // balustrades. It starts 0.3 m further out than the tiers' 0.3 m rhythm would put it, so each step meets a ledge
+            // at the ledge's own height (it used to reach the first ledge 0.5 m short, more than you can step up)
             const int steps = 64;
-            float z0 = TZ + 13f + steps * 0.3f;
-            for (int i = 0; i < steps; i++)
+            float z0 = TZ + 13f + steps * 0.3f + 0.3f;
+            for (int i = 0; i <= steps; i++)
             {
                 float za = z0 - i * 0.3f;
-                Block("TempleStep", mStoneDark, tem, -4f, 4f, 0f, (i + 1) * 0.25f, za - 0.3f, za, 1f);
+                Block("TempleStep", mStoneDark, tem, -4f, 4f, 0f, Mathf.Min((i + 1) * 0.25f, TempleTop), za - 0.3f, za, 1f);
             }
             for (int side = -1; side <= 1; side += 2)
                 for (int i = 0; i < steps; i += 4)
@@ -1215,6 +1217,13 @@ namespace Aetherweave
 
         void Barrier(float x0, float x1, float y0, float y1, float z0, float z1)
         {
+            // one holder per visit, inside the world (so leaving the Lodge takes every barrier with it). Some places add
+            // their barriers before BuildBarriers runs; they used to land loose in the scene and stay there after leaving.
+            if (barriers == null || world == null || !barriers.IsChildOf(world.transform))
+            {
+                barriers = new GameObject("Barriers").transform;
+                barriers.SetParent(world.transform, false);
+            }
             var go = new GameObject("Barrier");
             go.transform.SetParent(barriers, false);
             go.transform.position = new Vector3((x0 + x1) * 0.5f, (y0 + y1) * 0.5f, (z0 + z1) * 0.5f);
@@ -1235,8 +1244,6 @@ namespace Aetherweave
 
         void BuildBarriers(Transform root)
         {
-            barriers = new GameObject("Barriers").transform;
-            barriers.SetParent(root, false);
             // the temple's ledges and summit
             float[] half = { 28f, 23f, 18f, 13f };
             for (int i = 0; i < 4; i++) LedgeRing(half[i], (i + 1) * 4f, TZ, true);
@@ -1981,6 +1988,39 @@ namespace Aetherweave
             UpdateCamera(0f);
         }
 
+        /// <summary>Where to stand to greet a hero: 2.6 m out on his open side if that's clear, else the nearest clear spot round him
+        /// (ground under you at his level, room to stand, nothing solid between you and him), so you never start behind a
+        /// counter or inside a stall.</summary>
+        Vector3 ArriveSpot(Standee s, Vector3 dir)
+        {
+            dir.y = 0; dir = dir.normalized;
+            var first = s.home + dir * 2.6f + new Vector3(0, 0.05f, 0);
+            bool was = body.enabled;
+            body.enabled = false;   // the player's own collider mustn't count
+            Physics.SyncTransforms();
+            var chest = s.home + Vector3.up * 1.3f;
+            Vector3 found = first;
+            bool ok = false;
+            foreach (float d in new[] { 2.6f, 3.4f, 4.2f })
+            {
+                for (int k = 0; k < 8 && !ok; k++)
+                {
+                    float turn = (k % 2 == 0 ? 1f : -1f) * ((k + 1) / 2) * 45f;
+                    var at = s.home + Quaternion.Euler(0, turn, 0) * dir * d;
+                    RaycastHit hit;
+                    if (!Physics.Raycast(at + Vector3.up * 2.5f, Vector3.down, out hit, 6f, ~0, QueryTriggerInteraction.Ignore)) continue;
+                    if (Mathf.Abs(hit.point.y - s.home.y) > 0.6f) continue;   // a drop, a ledge or the water
+                    at.y = hit.point.y + 0.05f;
+                    if (Physics.CheckCapsule(at + Vector3.up * 0.45f, at + Vector3.up * 1.75f, 0.35f, ~0, QueryTriggerInteraction.Ignore)) continue;
+                    if (Physics.Linecast(at + Vector3.up * Eye, chest, out hit, ~0, QueryTriggerInteraction.Ignore) && !hit.collider.transform.IsChildOf(s.root)) continue;
+                    found = at; ok = true;
+                }
+                if (ok) break;
+            }
+            body.enabled = was;
+            return found;
+        }
+
         /// <summary>Starts next to the hero you came from (looking at him), else on the terrace outside your room.</summary>
         void Arrive()
         {
@@ -1994,7 +2034,7 @@ namespace Aetherweave
                 var dir = open - s.home; dir.y = 0;
                 if (s.home.z < -19f || Mathf.Abs(s.home.x) > 21.2f) dir = Quaternion.Euler(0, RoutineSpot(s.c.id, tod == Tod.Night).face, 0) * Vector3.forward;
                 if (dir.sqrMagnitude < 0.01f) dir = Vector3.back;
-                var at = s.home + dir.normalized * 2.6f + new Vector3(0, 0.05f, 0);
+                var at = ArriveSpot(s, dir);
                 var look = s.home - at; look.y = 0;
                 PlacePlayer(at, Quaternion.LookRotation(look).eulerAngles.y);
             }
