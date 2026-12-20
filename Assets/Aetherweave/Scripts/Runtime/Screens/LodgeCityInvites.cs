@@ -140,6 +140,7 @@ namespace Aetherweave
             yield return Fade(1f, 0f, 0.6f);
             // the scene
             inviteActive = true;
+            inviteHero = s.c.id; inviteOuting = o.id; choiceCount = 0;
             scene = new List<HangLine>(lines);
             sceneIdx = 0; sceneBranch = 0; choosing = false;
             s.talking = true; s.hop = 1f;
@@ -170,6 +171,31 @@ namespace Aetherweave
         }
 
         // a choice in a scene: two answers; the scene then plays the lines of the one you picked
+        string inviteHero, inviteOuting;
+        int choiceCount;
+
+        /// <summary>Saves an invitation choice so later lines and scenes can refer to it.</summary>
+        static void RememberChoice(string hero, string outing, int n, int pick)
+        {
+            var list = Game.Save.sceneChoices;
+            if (list == null) list = Game.Save.sceneChoices = new List<string>();
+            string key = hero + "/" + outing + "/" + n + "=";
+            list.RemoveAll(e => e.StartsWith(key));
+            list.Add(key + pick);
+            Game.Commit();
+        }
+
+        /// <summary>The answer you gave to choice n (from 1) of a hero's invitation scene: 1 or 2, or 0 if you haven't made it yet.
+        /// E.g. SceneChoice("hector", "room") is 1 for "For the city", 2 for "For all of you".</summary>
+        public static int SceneChoice(string hero, string outing, int n = 1)
+        {
+            var list = Game.Save != null ? Game.Save.sceneChoices : null;
+            if (list == null) return 0;
+            string key = hero + "/" + outing + "/" + n + "=";
+            foreach (var e in list) if (e.StartsWith(key)) { int v; return int.TryParse(e.Substring(key.Length), out v) ? v : 0; }
+            return 0;
+        }
+
         int sceneBranch;
         bool choosing;
         RectTransform choiceRow;
@@ -194,6 +220,7 @@ namespace Aetherweave
             if (!choosing) return;
             choosing = false;
             sceneBranch = pick;
+            if (inviteActive && inviteHero != null) RememberChoice(inviteHero, inviteOuting, ++choiceCount, pick);
             if (choiceRow != null) { Object.Destroy(choiceRow.gameObject); choiceRow = null; }
             AudioManager.I.Sfx("click");
             sceneIdx++;
