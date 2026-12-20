@@ -343,6 +343,7 @@ namespace Aetherweave
             CharacterData voiced = null; float voiceMul = 1f;
             if (!narration && line.speaker != null) voiced = line.speaker;
             else if (!narration && line.enemySpeaker != null && line.enemySpeaker.bossHero != null) { voiced = line.enemySpeaker.bossHero; voiceMul = 0.85f; }
+            if (!narration && voiced == null && line.speaker == null && line.enemySpeaker == null) voiced = Citizens.Voice(Citizens.ByName(speaker));   // townsfolk babble too
             bool babble = voiced != null && !skipping && AudioManager.I.VoicesOn;
             if (babble) Voice.Speak(voiced, text, VoiceMood.Talk, voiceMul);
             if (!skipping)
@@ -631,6 +632,12 @@ namespace Aetherweave
             if (stageArt) s = Resources.Load<Sprite>("Story/Cast/" + key + "_full");
             if (s == null) s = Resources.Load<Sprite>("Story/Cast/" + key + "_" + e.ToString().ToLowerInvariant());
             if (s == null && e != Emotion.Neutral) s = Resources.Load<Sprite>("Story/Cast/" + key + "_neutral");
+            // a generic townsperson ("Puma Soldier", "Rabbit Servant Girl"...): their full body on the stage, their portrait in the box
+            if (s == null)
+            {
+                var ct = Citizens.ByName(key);
+                if (ct != null) s = stageArt ? Citizens.Full(ct.key) : Citizens.Portrait(ct.key);
+            }
             return s;
         }
 

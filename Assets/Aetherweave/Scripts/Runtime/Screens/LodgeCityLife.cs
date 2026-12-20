@@ -60,8 +60,12 @@ namespace Aetherweave
                 Canoe(r, Route[0], 0f, false);
                 var boat = canoes[canoes.Count - 1].t;
                 canoes.RemoveAt(canoes.Count - 1);   // not for boarding
-                var fig = Piece("Paddler", Meshes.Quad(0.7f, 1.3f, 0f), Unlit(CityTex.Figure(k + 1), Dim(C(40, 34, 44)), 2958), boat);
-                fig.transform.localPosition = new Vector3(0f, 0.2f, -0.4f);
+                // a fisherman paddling (the otter, then the cormorant), cut out like the townsfolk; not for talking
+                var ft = Citizens.Get(k == 0 ? "fisherman_otter" : "fisherman_cormorant");
+                var fs = Citizens.Full(ft.key);
+                float fh = ft.height * 0.75f, fw = fs != null && fs.rect.height > 0 ? fh * fs.rect.width / fs.rect.height : 0.7f;
+                var fig = Piece("Paddler", Meshes.Card(fw, fh, fs, 0f, 0f), CitizenMat(ft, fs), boat);
+                fig.transform.localPosition = new Vector3(0f, 0.05f, -0.4f);
                 fig.transform.localRotation = Quaternion.Euler(0, 90f, 0);
                 drifters.Add(new Drifter { t = boat, s = routeLength * (0.3f + 0.4f * k), speed = 1.1f + 0.3f * k, dir = k == 0 ? 1f : -1f });
             }

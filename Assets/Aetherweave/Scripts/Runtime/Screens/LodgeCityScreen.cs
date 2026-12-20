@@ -127,7 +127,7 @@ namespace Aetherweave
 
         public override void OnKey(KeyCode k)
         {
-            if (k == KeyCode.Escape) { if (photo) ExitPhoto(); else if (talkingTo != null) EndTalk(); else Leave(); }
+            if (k == KeyCode.Escape) { if (photo) ExitPhoto(); else if (talkingTo != null || talkCitizen != null) EndTalk(); else Leave(); }
         }
 
         void Leave()
@@ -217,6 +217,7 @@ namespace Aetherweave
 
         void BuildWorld()
         {
+            walkers.Clear(); citizenMats.Clear(); citizenRoot = null; nearCitizen = null; talkCitizen = null;
             world = new GameObject("Tonatitlan3D");
             cam = Camera.main;
             if (cam == null) { var cg = new GameObject("City Camera"); cg.transform.SetParent(world.transform, false); cam = cg.AddComponent<Camera>(); }
@@ -273,6 +274,7 @@ namespace Aetherweave
             BuildPlayer(root);
             BuildSound();
             BuildStandees(root);
+            BuildCitizens(root);
             PrepareHangouts();
             BuildLifeAmbient(root);
             BuildRealism(root);
@@ -1473,7 +1475,6 @@ namespace Aetherweave
             Brazier(mk, new Vector3(23f, 0f, -2.6f), 1.2f);
             Brazier(mk, new Vector3(42.6f, 0f, -3f), 1.2f);
             Brazier(mk, new Vector3(42.6f, 0f, 3f), 1.2f);
-            Crowd(mk, MX0 + 1.2f, MX1 - 1.2f, MZ0 + 1.2f, MZ1 - 1.2f, 20, 11);
             Canoe(mk, new Vector3(46.4f, -1.45f, 2.6f), 0f, true);
         }
 
@@ -1575,8 +1576,6 @@ namespace Aetherweave
             CordOfFlags(st, new Vector3(-37f, 5.4f, -4f), new Vector3(-29f, 5.4f, -4f), 2);
             CordOfFlags(st, new Vector3(-37f, 5.4f, 22f), new Vector3(-29f, 5.4f, 22f), 4);
             for (int k = 0; k < 4; k++) Brazier(st, new Vector3(-28.8f, 0f, -24f + k * 14f), 1.2f);
-            Crowd(st, -29.2f, -22.4f, SZ0 + 1.2f, SZ1 - 1.2f, 8, 23);
-            Crowd(st, HouseFront + 1f, -38.8f, SZ0 + 1.2f, SZ1 - 1.2f, 6, 31);
         }
 
         void CanalRail(Transform root, float x0, float x1, float[] gaps)
@@ -1600,49 +1599,6 @@ namespace Aetherweave
                 float top = (k + 1) * 0.25f;
                 Block("BridgeStepE", mStone, root, -30f + (4 - k) * 0.5f, -30f + (5 - k) * 0.5f, 0f, top, zc - 1.3f, zc + 1.3f, 1f);
                 Block("BridgeStepW", mStone, root, -36f - (5 - k) * 0.5f, -36f - (4 - k) * 0.5f, 0f, top, zc - 1.3f, zc + 1.3f, 1f);
-            }
-        }
-
-        // ---------- crowds: dark silhouettes that stroll about (no collisions, no talk) ----------
-
-        class Walker { public Transform t, card; public Vector3 target; public float wait, speed, seed; public float x0, x1, z0, z1; }
-        readonly List<Walker> walkers = new List<Walker>();
-
-        void Crowd(Transform root, float x0, float x1, float z0, float z1, int count, int seed)
-        {
-            if (Settings.BatterySaver) count /= 2;
-            var rng = new System.Random(seed);
-            for (int i = 0; i < count; i++)
-            {
-                var w = new Walker { x0 = x0, x1 = x1, z0 = z0, z1 = z1, speed = 0.6f + (float)rng.NextDouble() * 0.5f, seed = (float)rng.NextDouble() * 10f };
-                var at = new Vector3(Mathf.Lerp(x0, x1, (float)rng.NextDouble()), 0, Mathf.Lerp(z0, z1, (float)rng.NextDouble()));
-                w.t = new GameObject("Townsfolk").transform; w.t.SetParent(root, false); w.t.position = at;
-                w.target = at; w.wait = (float)rng.NextDouble() * 4f;
-                float hgt = 1.6f + (float)rng.NextDouble() * 0.45f;
-                var tint = tod == Tod.Night ? new Color(0.05f, 0.05f, 0.08f, 0.85f) : new Color(0.16f, 0.12f, 0.12f, 0.78f);
-                var card = Piece("Figure", Meshes.Quad(hgt * 0.55f, hgt, 0f), Unlit(CityTex.Figure(rng.Next(4)), tint, 2958), w.t);
-                w.card = card.transform;
-                walkers.Add(w);
-            }
-        }
-
-        void UpdateWalkers(float dt)
-        {
-            var cp = cam.transform.position;
-            float t = Time.time;
-            foreach (var w in walkers)
-            {
-                var to = w.target - w.t.position; to.y = 0;
-                bool moving = to.magnitude > 0.1f;
-                if (moving) w.t.position += to.normalized * Mathf.Min(to.magnitude, w.speed * dt);
-                else if ((w.wait -= dt) <= 0f)
-                {
-                    w.target = new Vector3(Random.Range(w.x0, w.x1), 0, Random.Range(w.z0, w.z1));
-                    w.wait = Random.Range(1.5f, 6f);
-                }
-                var d = cp - w.t.position; d.y = 0;
-                if (d.sqrMagnitude > 0.001f) w.card.rotation = Quaternion.LookRotation(-d);
-                w.card.localPosition = new Vector3(0, moving ? Mathf.Abs(Mathf.Sin(t * 6f + w.seed)) * 0.05f : 0f, 0);
             }
         }
 
@@ -1785,7 +1741,7 @@ namespace Aetherweave
 
         void UpdateHangouts()
         {
-            if (scene != null || talkingTo != null || riding != null) return;
+            if (scene != null || talkingTo != null || talkCitizen != null || riding != null) return;
             foreach (var h in activeHangouts)
             {
                 if (hangoutsPlayed.Contains(h.id)) continue;
@@ -2085,7 +2041,7 @@ namespace Aetherweave
             moveInput = Vector2.zero;
             float turn = 0f, tilt = 0f;
             if (GameRoot.I.ModalOpen) { moveFinger = -1; lookFinger = -1; HideStick(); mouseLooking = false; return; }   // the Go to list is open
-            bool talking = talkingTo != null || scene != null;
+            bool talking = talkingTo != null || talkCitizen != null || scene != null;
 
             // touch: a joystick for the left thumb, look-drag for the right
             for (int i = 0; i < Input.touchCount; i++)
@@ -2395,13 +2351,14 @@ namespace Aetherweave
             if (dockCanoe != null) StartRide(dockCanoe);
             else if (nearBoard != null) ShowTravel();
             else if (near != null) StartTalk(near);
+            else if (nearCitizen != null) StartCitizenTalk(nearCitizen);
             else if (nearAct != null) nearAct.use();
         }
 
         void UpdateNear()
         {
-            near = null; nearBoard = null; dockCanoe = null;
-            if (talkingTo != null || riding != null || scene != null) return;
+            near = null; nearBoard = null; dockCanoe = null; nearCitizen = null;
+            if (talkingTo != null || talkCitizen != null || riding != null || scene != null) return;
             foreach (var cn in canoes)
             {
                 var dock = cn.atMarket ? cn.dockB : cn.dockA;
@@ -2426,6 +2383,7 @@ namespace Aetherweave
                 if (dist > 1.2f && Vector3.Dot(fwd, d.normalized) < 0.3f) continue;   // roughly in front of you
                 best = dist; near = s;
             }
+            if (near == null) nearCitizen = NearestCitizen(p, fwd);
         }
 
         void UpdateLife(float dt)
@@ -2557,7 +2515,7 @@ namespace Aetherweave
                 float dist = Vector3.Distance(head, cam.transform.position);
                 var sp = cam.WorldToScreenPoint(head);
                 bool target = st == goTarget;
-                bool show = talkingTo == null && sp.z > 0f && (dist < 9f || target);
+                bool show = talkingTo == null && talkCitizen == null && sp.z > 0f && (dist < 9f || target);
                 t.gameObject.SetActive(show);
                 if (!show) continue;
                 Vector2 local;
@@ -2876,15 +2834,16 @@ namespace Aetherweave
             placeGroup.alpha = age < 3f ? Mathf.Clamp01(age * 3f) : Mathf.Clamp01(1f - (age - 3f) / 0.8f);
             clockText.text = (tod == Tod.Dawn ? "Dawn" : tod == Tod.Day ? "Day" : tod == Tod.Dusk ? "Dusk" : "Night") + " · " + DateTime.Now.ToString("HH:mm");
 
-            bool talking = talkingTo != null || scene != null;
+            bool talking = talkingTo != null || talkCitizen != null || scene != null;
             controlsHolder.gameObject.SetActive(!talking && riding == null);
-            talkHolder.gameObject.SetActive(!talking && riding == null && fishing == FishState.Off && (near != null || nearBoard != null || dockCanoe != null || nearAct != null || sitting != null));
+            talkHolder.gameObject.SetActive(!talking && riding == null && fishing == FishState.Off && (near != null || nearBoard != null || dockCanoe != null || nearCitizen != null || nearAct != null || sitting != null));
             if (talkText != null)
             {
                 string key = Application.isMobilePlatform ? "" : "  (E)";
                 if (dockCanoe != null) talkText.text = (dockCanoe.route == FarmRoute ? (dockCanoe.atMarket ? "Canoe back to the market" : "Canoe to the chinampa fields") : "Ride a canoe") + key;
                 else if (nearBoard != null) talkText.text = "Use the map board" + key;
                 else if (near != null) talkText.text = "Talk to " + near.c.ShortName + key;
+                else if (nearCitizen != null) talkText.text = "Talk to the " + nearCitizen.type.name + key;
                 else if (sitting != null) talkText.text = "Stand up" + key;
                 else if (nearAct != null) talkText.text = nearAct.label + key;
             }
@@ -3059,6 +3018,7 @@ namespace Aetherweave
 
         void NextLine()
         {
+            if (talkCitizen != null) { NextCitizenLine(); return; }
             if (scene != null)
             {
                 if (choosing) return;   // waiting for an answer
@@ -3132,7 +3092,7 @@ namespace Aetherweave
             if (speaking != null) Voice.Speak(speaking.c, text, VoiceMood.Talk);
             for (int i = 1; i <= text.Length; i++)
             {
-                if (lineDone || (talkingTo == null && scene == null)) break;
+                if (lineDone || (talkingTo == null && talkCitizen == null && scene == null)) break;
                 bodyText.text = text.Substring(0, i);
                 yield return new WaitForSecondsRealtime(0.024f);
             }
@@ -3145,6 +3105,7 @@ namespace Aetherweave
             if (typing != null) GameRoot.I.StopCoroutine(typing);
             if (talkingTo != null) talkingTo.talking = false;
             talkingTo = null;
+            EndCitizenTalk();
             if (scene != null) { foreach (var st in standees) st.talking = false; scene = null; }
             if (talkButtons != null) talkButtons.gameObject.SetActive(true);
             if (talkBox != null) talkBox.gameObject.SetActive(false);

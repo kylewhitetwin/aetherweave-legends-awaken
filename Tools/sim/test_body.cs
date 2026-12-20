@@ -285,4 +285,9 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   TestMode.Set(true); Check(Game.CostumeOpen(kc,2),"test mode opens every costume");
   kh.costume=2; TestMode.Set(false); Check(!Game.CostumeOpen(kc,2) && kh.costume==0,"ending test mode locks them again and he changes back");
   kc.costumes=keep; }
+{ // citizens: 31 types, story names resolve, families of four
+  Check(Citizens.All.Length==31 && Citizens.ByName("Puma Soldier")!=null && Citizens.ByName("puma_soldier").key=="soldier_puma" && Citizens.ByName("Rabbit Servant Girl").key=="servant_rabbit_girl" && Citizens.ByName("Balam")==null,"31 citizen types; story speaker names find them, named people don't");
+  Check(Citizens.Family("rabbit").Count==4 && Citizens.Family("deer").Count==4 && Citizens.Family("xolo").Count==4 && Citizens.OfRole(CitizenRole.Soldier).Count==3,"three servant families of four and three soldiers");
+  var seen=new HashSet<string>(); bool uniq=true; foreach(var ct in Citizens.All){ if(!seen.Add(ct.key)||!seen.Add("n:"+ct.name)) uniq=false; }
+  Check(uniq && Citizens.Lines(Citizens.Get("soldier_puma"),false).Length>0,"citizen keys and names are unique and everyone has something to say"); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

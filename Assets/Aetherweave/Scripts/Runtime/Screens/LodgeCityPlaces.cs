@@ -98,13 +98,8 @@ namespace Aetherweave
             LBlock("Landing", mStoneDark, s, x0 - 1.2f, x0, 0f, h, z0, z0 + 1.9f, 2f, true);
             LBlock("LandingWall", mStone, s, x0 - 1.35f, x0 - 1.2f, h, h + 1.1f, z0, z0 + 1.9f, 1f, true);
             LBlock("LandingWall", mStone, s, x0 - 1.35f, x0, h, h + 1.1f, z0 + 1.9f, z0 + 2.05f, 1f, true);
-            // two guards at the door (silhouettes)
-            for (int k = 0; k < 2; k++)
-            {
-                var g = Piece("Guard", Meshes.Quad(0.9f, 1.9f, 0f), Unlit(CityTex.Figure(k + 2), Dim(C(46, 38, 48)), 2958), s);
-                g.transform.position = new Vector3(-8.6f + k * 2.2f, 0f, z1 + 0.6f);
-                g.transform.rotation = Quaternion.Euler(0, 180f, 0);
-            }
+            // two guards at the door: a puma and a coyote soldier
+            for (int k = 0; k < 2; k++) PlaceCitizen(s, k == 0 ? "soldier_puma" : "soldier_coyote", new Vector3(-8.6f + k * 2.2f, 0f, z1 + 0.6f), 0.3f);
         }
 
         // ---------- the ballgame court: the plaza's east strip, x 29.4..35.6, z -100..-72 ----------

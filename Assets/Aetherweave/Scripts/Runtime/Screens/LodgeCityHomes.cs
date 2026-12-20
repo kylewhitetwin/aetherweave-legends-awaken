@@ -182,9 +182,8 @@ namespace Aetherweave
             Brazier(s, new Vector3(110f, -1.2f, 4f), 1.0f);
             AddSeat(new Vector3(112.5f, -0.75f, 5.2f), 0f);
             LBlock("Bench", mWood, s, 111.5f, 113.5f, -1.2f, -0.75f, 5f, 5.4f, 1f, true);
-            var farmer = Piece("Farmer", Meshes.Quad(0.9f, 1.8f, 0f), Unlit(CityTex.Figure(1), Dim(C(46, 38, 48)), 2958), s);
-            farmer.transform.position = new Vector3(114f, -1.2f, -3f);
-            farmer.transform.rotation = Quaternion.Euler(0, 210f, 0);
+            // the farmer working his field
+            PlaceCitizen(s, "farmer_deer", new Vector3(114f, -1.2f, -3f), 2f);
         }
     }
 }

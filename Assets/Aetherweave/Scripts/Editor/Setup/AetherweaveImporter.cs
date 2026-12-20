@@ -19,6 +19,9 @@ namespace Aetherweave.EditorTools
         /// <summary>Costume art, loaded at run time by CharacterData: Portraits (menus, battle), Full (cut-out full body), Sheets (reference sheets).</summary>
         public const string CostumeRoot = "Assets/Aetherweave/Resources/Costumes";
 
+        /// <summary>The generic townsfolk (Full and Portraits), loaded at run time by Data/Citizens.cs.</summary>
+        public const string CitizenRoot = "Assets/Aetherweave/Resources/Citizens";
+
         void OnPreprocessTexture()
         {
             if (assetPath.StartsWith(CityTexRoot))
@@ -35,7 +38,7 @@ namespace Aetherweave.EditorTools
                 ct.textureCompression = TextureImporterCompression.Compressed;
                 return;
             }
-            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(CostumeRoot)) return;
+            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(CostumeRoot) && !assetPath.StartsWith(CitizenRoot)) return;
             var ti = (TextureImporter)assetImporter;
             ApplySettings(ti, assetPath);
         }
@@ -67,7 +70,7 @@ namespace Aetherweave.EditorTools
                 ti.textureCompression = TextureImporterCompression.Uncompressed;
                 ti.maxTextureSize = 1024;
             }
-            else ti.maxTextureSize = path.StartsWith(GalleryRoot) ? 4096 : 2048;   // reference sheets keep their detail
+            else ti.maxTextureSize = path.StartsWith(GalleryRoot) ? 4096 : path.StartsWith(CitizenRoot) ? 1024 : 2048;   // reference sheets keep their detail
         }
 
         /// <summary>Makes any sprite usable as a faded portrait (Read/Write on, uncompressed). Used by the Character Lab.</summary>
