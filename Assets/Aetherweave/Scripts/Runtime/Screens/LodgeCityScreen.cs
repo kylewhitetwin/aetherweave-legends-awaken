@@ -801,8 +801,8 @@ namespace Aetherweave
             {
                 var c = Game.DB.Character(hs.id);
                 if (c == null) continue;
-                for (int k = 0; k < c.costumes.Count && looks.Count < 3; k++)
-                    if (hs.bond >= c.costumes[k].bondRequired) looks.Add(new KeyValuePair<CharacterData, int>(c, k + 1));
+                for (int k = 1; k < c.CostumeCount && looks.Count < 3; k++)
+                    if (Game.CostumeOpen(c, k)) looks.Add(new KeyValuePair<CharacterData, int>(c, k));
             }
             for (int i = 0; i < 3; i++)
             {
@@ -810,11 +810,16 @@ namespace Aetherweave
                 var hanger = Piece("Hanger", Meshes.Box(0.7f, 0.05f, 0.05f, 1f), mWood, room);
                 hanger.transform.position = new Vector3(x, y + 1.9f, 27.17f);
                 if (i >= looks.Count) continue;
-                var spr = looks[i].Key.GetPortrait(looks[i].Value);
+                // the costume itself hangs there: its full-body art at its own shape, hanging from the hanger
+                var lc = looks[i].Key; int li = looks[i].Value;
+                var body = lc.Body(li);
+                bool full = body != null && lc.Costume(li).idFull != null;
+                var spr = full ? body : lc.GetPortrait(li);
                 if (spr == null) continue;
-                var cm = Unlit(spr.texture, Dim(looks[i].Key.GetTint(looks[i].Value)), 2466);
-                var card = Piece("Costume", Meshes.Card(0.85f, 1.1f, spr, 0f, 0f), cm, room);
-                card.transform.position = new Vector3(x, y + 0.78f, 27.1f);
+                float ch = full ? 1.75f : 1.1f, cw = full ? ch * spr.rect.width / Mathf.Max(1f, spr.rect.height) : 0.85f;
+                var cm = Unlit(spr.texture, Dim(full ? Color.white : lc.GetTint(li)), 2466);
+                var card = Piece("Costume", Meshes.Card(cw, ch, spr, 0f, 0f), cm, room);
+                card.transform.position = new Vector3(x, y + 1.88f - ch, 27.1f);
             }
 
             // portraits of your favourite heroes (or those you're closest to) over the desk, in gold frames
@@ -2261,7 +2266,8 @@ namespace Aetherweave
             {
                 var c = Game.DB.Character(hs.id);
                 if (c == null) continue;
-                var spr = c.FullBody(Emotion.Neutral) ?? c.GetPortrait(hs.costume);
+                int wear = Game.Wearing(c, hs);
+                var spr = c.Body(wear) ?? c.GetPortrait(wear);   // he wears the costume chosen on his Costumes tab
                 if (spr == null) continue;
                 var sp = RoutineSpot(c.id, tod == Tod.Night);
                 var s = new Standee { c = c, home = sp.at, target = sp.at, seed = Random.value * 10f, radius = sp.wander, wait = Random.Range(1f, 5f) };
@@ -2273,7 +2279,7 @@ namespace Aetherweave
                 float hgt = 2.1f * Scale(c.id);
                 float aspect = spr.rect.height > 0 ? spr.rect.width / spr.rect.height : 0.5f;
                 float w = hgt * aspect;
-                if (c.FullBody(Emotion.Neutral) == null) { hgt = 1.6f; w = 1.6f; }   // a square portrait while full art is missing
+                if (c.Body(wear) == null) { hgt = 1.6f; w = 1.6f; }   // a square portrait while full art is missing
                 s.height = hgt;
                 var card = new GameObject("Card");
                 card.transform.SetParent(go.transform, false);

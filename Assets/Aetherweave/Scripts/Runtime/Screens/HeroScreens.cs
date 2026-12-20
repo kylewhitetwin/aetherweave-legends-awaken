@@ -1088,22 +1088,43 @@ namespace Aetherweave
 
         void CostumeTab(RectTransform p, HeroSave h)
         {
-            var note = UI.Text(p, "Costumes unlock with bond. Add new outfits and art in Aetherweave > Labs > Character Lab.", 22, UI.Mute);
+            var note = UI.Text(p, TestMode.On ? "Test mode: every costume is open to try. Costumes change his look only."
+                : "New costumes come from events. Costumes change his look only.", 22, UI.Mute);
             UI.Size(note, -1, 40);
-            var grid = Widgets.GridOf(p, new Vector2(240, 300), c.CostumeCount, 1100);
+            var grid = Widgets.GridOf(p, new Vector2(250, 476), c.CostumeCount, 1100);
+            int wearing = Game.Wearing(c, h);
             for (int i = 0; i < c.CostumeCount; i++)
             {
                 int k = i;
-                string name = i == 0 ? "Default" : c.costumes[i - 1].name;
-                int req = i == 0 ? 0 : c.costumes[i - 1].bondRequired;
-                bool open = h != null && h.bond >= req;
+                bool open = h != null && Game.CostumeOpen(c, i), on = h != null && wearing == i;
                 var card = UI.Image(grid, new Color32(33, 27, 23, 255), UI.Rounded, "Costume");
-                UI.Outline(card, h != null && h.costume == i ? Color.white : UI.Line, h != null && h.costume == i ? 4 : 2);
-                var art = Widgets.PortraitBox(card.transform, c.GetPortrait(i), open ? c.GetTint(i) : c.GetTint(i) * new Color(0.35f, 0.35f, 0.35f, 1));
-                UI.Place(art.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -6), new Vector2(228, 228));
-                var t = UI.Text(card.transform, "<b>" + name + "</b>\n<size=18>" + (req == 0 ? "Owned" : "Bond " + req) + "</size>", 22, open ? UI.Ink : UI.Mute, TextAnchor.MiddleCenter);
-                UI.Place(t.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 6), new Vector2(230, 60));
-                if (open) UI.Click(card, () => { h.costume = k; Game.Commit(); AudioManager.I.Sfx("heart"); Rebuild(); });
+                UI.Outline(card, on ? UI.GoldLight : UI.Line, on ? 4 : 2);
+                // the full-body art on his element glow; dimmed with a lock until it's his
+                var glow = UI.Image(card.transform, ElementInfo.Color(c.element) * new Color(1, 1, 1, open ? 0.35f : 0.12f), UI.Soft, "Glow");
+                glow.raycastTarget = false;
+                UI.Place(glow.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -176), new Vector2(260, 300));
+                var body = c.Body(i);
+                var art = UI.Image(card.transform, open ? c.GetTint(i) : new Color(0.26f, 0.25f, 0.3f, 1f), body ?? c.GetPortrait(i), "Art");
+                art.preserveAspect = true;
+                art.raycastTarget = false;
+                UI.Place(art.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(230, 330));
+                if (!open && UI.LockIcon != null)
+                {
+                    var lk = UI.Image(card.transform, Color.white, UI.LockIcon, "Lock");
+                    lk.raycastTarget = false;
+                    UI.Place(lk.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -176), new Vector2(72, 72));
+                }
+                string status = !open ? "<color=#9a8f86>Locked · future event</color>" : on ? "<color=#e3b341>Wearing</color>" : "Tap to wear";
+                var t = UI.Text(card.transform, "<b>" + c.CostumeName(i) + "</b>\n<size=19>" + status + "</size>", 21, open ? UI.Ink : UI.Mute, TextAnchor.MiddleCenter, true);
+                UI.Place(t.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 66), new Vector2(240, 66));
+                var ck = c.Costume(i);
+                if (ck != null && ck.hasSheet)
+                {
+                    var vs = UI.Button(card.transform, "View sheet", () => ArtViewer.ShowSheet(c, k), BtnStyle.Dark, 20);
+                    UI.Place(vs.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 10), new Vector2(200, 52));
+                }
+                if (open) UI.Click(card, () => { if (wearing == k) return; h.costume = k; Game.Commit(); AudioManager.I.Sfx("heart"); Rebuild(); });
+                else UI.Click(card, () => GameRoot.I.Toast(h == null ? "Recruit " + c.ShortName + " first" : c.CostumeName(k) + " unlocks in a future event"));
             }
         }
     }

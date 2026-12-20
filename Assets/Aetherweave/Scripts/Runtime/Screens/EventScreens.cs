@@ -443,7 +443,8 @@ namespace Aetherweave
         {
             var m = GameRoot.I.Modal(760);
             GameRoot.ModalTitle(m, it.displayName);
-            if (it.icon != null) { var ic = UI.Image(m, Color.white, it.icon, "Icon"); ic.preserveAspect = true; UI.Size(ic, 140, 140); }
+            var art = Shop.Icon(it);
+            if (art != null) { var ic = UI.Image(m, Color.white, art, "Icon"); ic.preserveAspect = true; UI.Size(ic, it.kind == ShopItemKind.Costume ? 220 : 140, it.kind == ShopItemKind.Costume ? 220 : 140); }
             GameRoot.ModalText(m, it.description, 24, UI.Mute);
             GameRoot.ModalText(m, "Exchange for <b>" + it.price.ToString("N0") + " " + e.currencyName + "s</b>?  You have " + EventSys.Currency(e).ToString("N0") + ".", 26);
             var row = GameRoot.ButtonRow(m);

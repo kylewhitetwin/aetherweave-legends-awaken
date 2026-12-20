@@ -77,25 +77,61 @@ namespace Aetherweave
 
         public int CostumeCount { get { return 1 + costumes.Count; } }
 
-        public Sprite GetPortrait(int costume)
+        /// <summary>Costume 1..n (0 is the default outfit, which has no entry).</summary>
+        public CostumeData Costume(int costume) { return costume > 0 && costume <= costumes.Count ? costumes[costume - 1] : null; }
+
+        public string CostumeName(int costume) { var k = Costume(costume); return k == null ? "Default" : k.name; }
+
+        /// <summary>The owned-costume key, "hero id/costume id" (a hand-made costume without an id uses its name).</summary>
+        public string CostumeKey(int costume)
         {
-            if (costume > 0 && costume <= costumes.Count && costumes[costume - 1].portrait != null)
-                return costumes[costume - 1].portrait;
-            return portrait;
+            var k = Costume(costume);
+            return k == null ? null : id + "/" + (string.IsNullOrEmpty(k.id) ? k.name : k.id);
         }
+
+        /// <summary>Loads a costume's portrait and full body from Resources/Costumes the first time they're needed
+        /// (they stay out of memory until a menu shows them).</summary>
+        CostumeData CostumeArt(int costume)
+        {
+            var k = Costume(costume);
+            if (k == null || k.artLoaded) return k;
+            k.artLoaded = true;
+            if (!string.IsNullOrEmpty(k.id))
+            {
+                k.idPortrait = Resources.Load<Sprite>("Costumes/Portraits/" + id + "_" + k.id);
+                k.idFull = Resources.Load<Sprite>("Costumes/Full/" + id + "_" + k.id);
+            }
+            return k;
+        }
+
+        Sprite CostumePortrait(int costume)
+        {
+            var k = CostumeArt(costume);
+            return k == null ? null : k.portrait != null ? k.portrait : k.idPortrait;
+        }
+
+        public Sprite GetPortrait(int costume) { return CostumePortrait(costume) ?? portrait; }
 
         public Color GetTint(int costume)
         {
-            if (costume > 0 && costume <= costumes.Count && costumes[costume - 1].portrait == null)
-                return costumes[costume - 1].tint;
-            return Color.white;
+            var k = Costume(costume);
+            return k != null && CostumePortrait(costume) == null ? k.tint : Color.white;
         }
 
-        public Sprite GetBattleSprite(int costume)
+        public Sprite GetBattleSprite(int costume) { return CostumePortrait(costume) ?? (battleSprite != null ? battleSprite : portrait); }
+
+        /// <summary>The full-body art in a costume (cut out, transparent); the default outfit's neutral full body for 0 or a costume without one.</summary>
+        public Sprite Body(int costume)
         {
-            if (costume > 0 && costume <= costumes.Count && costumes[costume - 1].portrait != null)
-                return costumes[costume - 1].portrait;
-            return battleSprite != null ? battleSprite : portrait;
+            var k = CostumeArt(costume);
+            return k != null && k.idFull != null ? k.idFull : FullBody(Emotion.Neutral);
+        }
+
+        /// <summary>A costume's reference sheet (Resources/Costumes/Sheets), or null. Loaded each time: sheets are big.</summary>
+        public Sprite CostumeSheet(int costume)
+        {
+            var k = Costume(costume);
+            return k == null || !k.hasSheet || string.IsNullOrEmpty(k.id) ? null : Resources.Load<Sprite>("Costumes/Sheets/" + id + "_" + k.id);
         }
 
         public string ShortName

@@ -300,8 +300,7 @@ namespace Aetherweave
             {
                 if (line.speaker != null)
                 {
-                    var h = Game.Owned(line.speaker.id);
-                    int cos = line.costume >= 0 ? line.costume : h != null ? h.costume : 0;
+                    int cos = Mathf.Max(0, line.costume);   // story scenes show his default outfit unless the line names a costume
                     speaker = line.speaker.ShortName;
                     // the base outfit uses the expression busts; a costume keeps its own portrait
                     face = cos <= 0 ? line.speaker.Expression(line.emotion) : null;
@@ -727,7 +726,7 @@ namespace Aetherweave
             a.img.raycastTarget = false;
             a.phase = UnityEngine.Random.value * 6f;
             int cos = line.costume;
-            if (cos < 0 && a.hero != null) { var h = Game.Owned(a.hero.id); cos = h != null ? h.costume : 0; }
+            if (cos < 0) cos = 0;   // the default outfit in story scenes (a line can still name a costume)
             SetArt(a, line.emotion, cos);
             if (a.shown == null) { UnityEngine.Object.Destroy(a.rt.gameObject); return null; }
             return a;
@@ -777,7 +776,7 @@ namespace Aetherweave
             }
             else
             {
-                if (cos < 0 && a.hero != null) { var h = Game.Owned(a.hero.id); cos = h != null ? h.costume : 0; }
+                if (cos < 0) cos = 0;   // the default outfit in story scenes (a line can still name a costume)
                 var before = a.emotion;
                 SetArt(a, line.emotion, cos);
                 // a change of feeling shows in how they move, unless the line directs it
@@ -973,7 +972,7 @@ namespace Aetherweave
                 else if (a != null)
                 {
                     int cos = line.costume;
-                    if (cos < 0 && a.hero != null) { var h = Game.Owned(a.hero.id); cos = h != null ? h.costume : 0; }
+                    if (cos < 0) cos = 0;   // the default outfit in story scenes (a line can still name a costume)
                     SetArt(a, line.emotion, cos);
                     float place = PlaceOrder(line.at);
                     if (!float.IsNaN(place)) { a.order = place; Layout(); wait = Duration(Move.Shift, false); }

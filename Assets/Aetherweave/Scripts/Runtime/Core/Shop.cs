@@ -133,7 +133,20 @@ namespace Aetherweave
                 case ShopItemKind.SummonTicket: s.tickets += i.amount; return "+" + i.amount + " Summon Ticket" + (i.amount > 1 ? "s" : "");
                 case ShopItemKind.XpTonic: s.tonics += i.amount; return "+" + i.amount + " Wild Tonic" + (i.amount > 1 ? "s" : "");
                 case ShopItemKind.BondTreat: s.treats += i.amount; return "+" + i.amount + " Honey Treat" + (i.amount > 1 ? "s" : "");
+                case ShopItemKind.Costume: return Game.GrantCostume(i.costume);
             }
+            return null;
+        }
+
+        /// <summary>The item's icon; a costume without one shows the costume's portrait.</summary>
+        public static Sprite Icon(ShopItem i)
+        {
+            if (i == null) return null;
+            if (i.icon != null || i.kind != ShopItemKind.Costume || string.IsNullOrEmpty(i.costume) || Game.DB == null) return i.icon;
+            int slash = i.costume.IndexOf('/');
+            var c = slash > 0 ? Game.DB.Character(i.costume.Substring(0, slash)) : null;
+            if (c == null) return null;
+            for (int k = 1; k < c.CostumeCount; k++) if (c.CostumeKey(k) == i.costume) return c.GetPortrait(k);
             return null;
         }
 
@@ -142,6 +155,7 @@ namespace Aetherweave
         public static string Effect(ShopItem i)
         {
             if (i.kind == ShopItemKind.Selector) return "Choose a 5-star";
+            if (i.kind == ShopItemKind.Costume) return "Costume";
             switch (i.kind)
             {
                 case ShopItemKind.Gems: return "×" + i.amount.ToString("N0") + " gems";

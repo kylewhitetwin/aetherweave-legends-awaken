@@ -163,7 +163,7 @@ namespace Aetherweave.EditorTools
                 AetherweaveImporter.MakePortraitReady(selected.battleSprite);
             }
             LabUtil.Header("Costumes");
-            EditorGUILayout.LabelField("Costume 0 is the default portrait. Each costume unlocks at a bond level.", EditorStyles.miniLabel);
+            EditorGUILayout.LabelField("Costume 0 is the default portrait. Costumes are owned through event rewards (test mode opens them all); art in Resources/Costumes by id.", EditorStyles.miniLabel);
             EditorGUILayout.BeginHorizontal();
             for (int i = 0; i < selected.CostumeCount; i++)
             {

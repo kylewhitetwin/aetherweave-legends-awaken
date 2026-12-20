@@ -193,6 +193,7 @@ namespace Aetherweave
                 case ShopItemKind.Selector4: return amount + " 4-Star Selector";
                 case ShopItemKind.FangCrystal: return amount + " Fang Crystal" + (amount > 1 ? "s" : "");
                 case ShopItemKind.Moonglint: return amount + " Moonglints";
+                case ShopItemKind.Costume: return "A costume";
                 case ShopItemKind.Totem3: return amount + " Bronze Totem" + (amount > 1 ? "s" : "");
                 case ShopItemKind.Totem4: return amount + " Silver Totem" + (amount > 1 ? "s" : "");
                 case ShopItemKind.Totem5: return amount + " Gold Totem" + (amount > 1 ? "s" : "");

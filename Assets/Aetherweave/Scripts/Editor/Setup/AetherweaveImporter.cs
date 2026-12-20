@@ -13,6 +13,9 @@ namespace Aetherweave.EditorTools
         /// <summary>Tileable textures for the 3D Lodge's city (tex_*.png), loaded at run time; they replace the code-made ones.</summary>
         public const string CityTexRoot = "Assets/Aetherweave/Resources/Textures/Lodge3D";
 
+        /// <summary>Costume art, loaded at run time by CharacterData: Portraits (menus, battle), Full (cut-out full body), Sheets (reference sheets).</summary>
+        public const string CostumeRoot = "Assets/Aetherweave/Resources/Costumes";
+
         void OnPreprocessTexture()
         {
             if (assetPath.StartsWith(CityTexRoot))
@@ -29,13 +32,14 @@ namespace Aetherweave.EditorTools
                 ct.textureCompression = TextureImporterCompression.Compressed;
                 return;
             }
-            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot)) return;
+            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CostumeRoot)) return;
             var ti = (TextureImporter)assetImporter;
             ApplySettings(ti, assetPath);
         }
 
         public static bool NeedsReadable(string path)
         {
+            if (path.Contains("/Costumes/Full/") || path.Contains("/Costumes/Sheets/")) return false;   // big pictures stay compressed
             return path.Contains("/Portraits/") || path.Contains("/BattleArt/") || path.Contains("/Enemies/") || path.Contains("/Costumes/");
         }
 

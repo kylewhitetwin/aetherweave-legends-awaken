@@ -274,4 +274,15 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   AS.forgeEmbers=db.gacha.TemperCost(3)+db.gacha.fangCrystalEmbers; int fc=AS.fangCrystals;
   Check(Weapons.BuyTemper(3) && AS.temper3>=1 && Weapons.BuyFangCrystal() && AS.fangCrystals==fc+1 && AS.forgeEmbers==0 && !Weapons.BuyFangCrystal(),"the Armory shop sells Temper Stones and Fang Crystals for embers");
   AS.weapons.Clear(); }
+{ // costumes: locked until owned (event rewards), test mode opens them all and locks them again when it ends
+  var CS=Game.Save; var kc=CH["kael"]; var keep=kc.costumes;
+  kc.costumes=new List<CostumeData>{ new CostumeData{id="ronin-ashwalker",name="Ronin Ashwalker"}, new CostumeData{id="aztec-ember-duelist",name="Aztec Ember Duelist"} };
+  if(Game.Owned("kael")==null) CS.heroes.Add(new HeroSave{id="kael"}); var kh=Game.Owned("kael"); CS.costumesOwned.Clear();
+  Check(Game.CostumeOpen(kc,0) && !Game.CostumeOpen(kc,1) && kc.CostumeKey(1)=="kael/ronin-ashwalker","the default outfit is open; a new costume is locked");
+  string got=Shop.Grant(new ShopItem{kind=ShopItemKind.Costume,costume="kael/ronin-ashwalker"},null);
+  Check(got!=null && got.Contains("Ronin Ashwalker") && Game.CostumeOpen(kc,1) && !Game.CostumeOpen(kc,2) && Shop.Grant(new ShopItem{kind=ShopItemKind.Costume,costume="kael/nope"},null)==null,"an event reward gives one costume (an unknown one gives nothing)");
+  kh.costume=1; CS.costumesOwned.Clear(); Check(Game.Wearing(kc,kh)==0 && Game.FixCostumes() && kh.costume==0,"a costume he no longer owns goes back to the default outfit");
+  TestMode.Set(true); Check(Game.CostumeOpen(kc,2),"test mode opens every costume");
+  kh.costume=2; TestMode.Set(false); Check(!Game.CostumeOpen(kc,2) && kh.costume==0,"ending test mode locks them again and he changes back");
+  kc.costumes=keep; }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

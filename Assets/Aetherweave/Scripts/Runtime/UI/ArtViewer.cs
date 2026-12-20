@@ -17,7 +17,7 @@ namespace Aetherweave
         static int backdrop = 1;
 
         /// <summary>One entry in the picture menu.</summary>
-        class Pic { public string name; public Sprite sprite; public bool expressions, video, portrait; }
+        class Pic { public string name; public Sprite sprite; public bool expressions, video, portrait, body; public int sheetOf; }
 
         /// <summary>Every picture the hero has, in menu order: full body, portrait, expressions, ultimate video, classic art,
         /// then any extra pictures in Resources/Gallery/&lt;hero id&gt;/ (reference sheets), named after their files.</summary>
@@ -25,7 +25,7 @@ namespace Aetherweave
         {
             var l = new List<Pic>();
             var fb = c.FullBody(Emotion.Neutral);
-            if (fb != null) l.Add(new Pic { name = "Full body", sprite = fb });
+            if (fb != null) l.Add(new Pic { name = "Full body", sprite = fb, body = true });
             l.Add(new Pic { name = "Portrait", portrait = true });
             if (c.expressions != null && c.expressions.Length > 0) l.Add(new Pic { name = "Expressions", expressions = true });
             if (UltimateCinematic.Clip(c.id) != null) l.Add(new Pic { name = "Ultimate video", video = true });
@@ -37,6 +37,9 @@ namespace Aetherweave
                 list.Sort((a, b) => string.Compare(a.name, b.name, System.StringComparison.OrdinalIgnoreCase));
                 foreach (var g in list) if (g != null) l.Add(new Pic { name = g.name.Replace('_', ' '), sprite = g });
             }
+            // each costume's reference sheet (viewable before the costume is his), loaded when picked
+            for (int i = 1; i < c.CostumeCount; i++)
+                if (c.Costume(i).hasSheet) l.Add(new Pic { name = c.CostumeName(i) + " sheet", sheetOf = i });
             return l;
         }
 
@@ -45,7 +48,7 @@ namespace Aetherweave
             var h = Game.Owned(c.id);
             var unlocked = new List<int> { 0 };
             for (int i = 1; i < c.CostumeCount; i++)
-                if (h != null && h.bond >= c.costumes[i - 1].bondRequired) unlocked.Add(i);
+                if (h != null && Game.CostumeOpen(c, i)) unlocked.Add(i);
             int ci = Mathf.Max(0, unlocked.IndexOf(costume));
 
             var sheet = GameRoot.I.Sheet(Color.black);
@@ -123,10 +126,10 @@ namespace Aetherweave
             {
                 int cos = unlocked[ci];
                 var pic = pics[Mathf.Clamp(pi, 0, pics.Count - 1)];
-                Sprite spr = pic.portrait ? c.GetPortrait(cos) : pic.expressions ? c.Expression(emotions[ei]) : pic.sprite;
+                Sprite spr = pic.portrait ? c.GetPortrait(cos) : pic.body ? c.Body(cos) : pic.sheetOf > 0 ? c.CostumeSheet(pic.sheetOf) : pic.expressions ? c.Expression(emotions[ei]) : pic.sprite;
                 if (spr == null) spr = c.GetPortrait(cos);
                 art.sprite = spr;
-                art.color = c.GetTint(cos);
+                art.color = pic.sheetOf > 0 || pic.body ? Color.white : c.GetTint(cos);
                 // fit the picture's own shape inside the screen (tall full bodies use the height, wide sheets the width)
                 float aspect = spr != null && spr.rect.height > 0 ? spr.rect.width / spr.rect.height : 1f;
                 float room = stage.rectTransform.rect.height;
@@ -137,7 +140,7 @@ namespace Aetherweave
                 exprRow.gameObject.SetActive(pic.expressions);
                 if (exprLabel != null) exprLabel.text = emotions[ei].ToString();
                 picText.text = pic.name;
-                if (outfitLabel != null) outfitLabel.text = cos == 0 ? "Default outfit" : c.costumes[cos - 1].name;
+                if (outfitLabel != null) outfitLabel.text = cos == 0 ? "Default outfit" : c.CostumeName(cos);
             };
             System.Action applyOutfit = () => applyPicture();
             picBtn.onClick.AddListener(() =>
@@ -220,6 +223,36 @@ namespace Aetherweave
             hint.horizontalOverflow = HorizontalWrapMode.Wrap;
             hint.raycastTarget = false;
             GameRoot.I.StartCoroutine(FadeHint(hint));
+        }
+
+        /// <summary>A costume's reference sheet on its own: pinch or scroll to zoom, drag to move, Close shuts it.</summary>
+        public static void ShowSheet(CharacterData c, int costume)
+        {
+            var spr = c.CostumeSheet(costume);
+            if (spr == null) { GameRoot.I.Toast("No reference sheet for this costume"); return; }
+            AudioManager.I.Sfx("click");
+            var sheet = GameRoot.I.Sheet(Color.black);
+            var bg = UI.Image(sheet, new Color32(10, 6, 18, 255), UI.White, "Dark");
+            UI.Fill(bg.rectTransform);
+            var stage = UI.Image(sheet, new Color(0, 0, 0, 0), UI.White, "Stage");
+            UI.Fill(stage.rectTransform, 0, 130, 0, 30);
+            stage.raycastTarget = true;
+            var art = UI.Image(stage.transform, Color.white, spr, "Sheet");
+            art.preserveAspect = true;
+            art.raycastTarget = false;
+            float aspect = spr.rect.height > 0 ? spr.rect.width / spr.rect.height : 1.5f;
+            float fw = 1800f, fh = fw / aspect;
+            if (fh > 880f) { fh = 880f; fw = fh * aspect; }
+            UI.Place(art.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(fw, fh));
+            var zoom = stage.gameObject.AddComponent<ZoomPan>();
+            zoom.target = art.rectTransform;
+            var chrome = UI.Fill(UI.Node("Controls", sheet));
+            zoom.chrome = chrome.gameObject.AddComponent<CanvasGroup>();
+            var name = UI.Text(chrome, "<b>" + c.CostumeName(costume) + "</b>\n<size=26><color=#e3b341><i>" + c.displayName + " · reference sheet</i></color></size>", 40, UI.Ink, TextAnchor.UpperLeft, true);
+            UI.Shadow(name, 3);
+            UI.Place(name.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -24), new Vector2(1200, 110));
+            var close = UI.Button(chrome, "Close", GameRoot.I.CloseModal, BtnStyle.Dark, 26);
+            UI.Place(close.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-30, -26), new Vector2(160, 72));
         }
 
         /// <summary>The gesture hint shows for a few seconds when the viewer opens, then fades away.</summary>
