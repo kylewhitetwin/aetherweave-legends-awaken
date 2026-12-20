@@ -335,7 +335,7 @@ namespace Aetherweave
             Barrier(-100.2f, -79.8f, 0f, 3f, 95.8f, 116.2f);
             // quays: open at the two humped bridges down to the West Causeway (x -128 and -104)
             QuayX(st, NWx0, -128f, NWz0, false); QuayX(st, -124f, -104f, NWz0, false); QuayX(st, -100f, NWx1, NWz0, false);
-            QuayX(st, NWx0, NWx1, NWz1, true);
+            foreach (var r in CutRuns(NWx0, NWx1, RNQuarterBridges)) QuayX(st, r.x, r.y, NWz1, true);   // open at the bridges from the north ring
             foreach (var r in CutRuns(NWz0, NWz1, new[] { new Vector2(34f, 38f), new Vector2(118f, 122f) })) QuayZ(st, NWx0, r.x, r.y, false);   // open at the bridges from the west ring
             QuayZ(st, NWx1, NWz0, NWz1, true);
             for (int k = 0; k < 2; k++) HumpBridge(st, k == 0 ? -128f : -104f, CwZ1, NWz0);
@@ -849,7 +849,8 @@ namespace Aetherweave
             Pyramid(st, new Vector3(76f, 0f, 106f), 20f, 3);
             Barrier(65.8f, 86.2f, 0f, 3f, 95.8f, 116.2f);
             // quays: the north one open where the dock runs out, the west one open at the humped bridge from the market
-            QuayX(st, q.x0, NEDockX0, q.z1, true); QuayX(st, NEDockX1, q.x1, q.z1, true);
+            QuayX(st, q.x0, NEDockX0, q.z1, true);
+            foreach (var r in CutRuns(NEDockX1, q.x1, RNQuarterBridges)) QuayX(st, r.x, r.y, q.z1, true);   // open at the bridge from the north ring
             QuayX(st, q.x0, q.x1, q.z0, false);
             QuayZ(st, q.x1, q.z0, q.z1, true);
             QuayZ(st, q.x0, 10f, q.z1, false);   // (the south street band z 6..10 is where the bridge lands)
@@ -863,7 +864,9 @@ namespace Aetherweave
                     float x = z < NEDockZ1 - 6f ? (side == 0 ? NEDockX0 + 0.2f : NEDockX1 - 0.2f) : (side == 0 ? NEDockX0 - 1.8f : NEDockX1 + 1.8f);
                     Round("DockPost", mWood, st, new Vector3(x, -2.4f, z), 0.14f, 3.0f, 8, 1f, false);
                 }
-            Barrier(NEDockX0 - 0.3f, NEDockX0, 0f, 1.6f, q.z1, NEDockZ1 - 6f); Barrier(NEDockX1, NEDockX1 + 0.3f, 0f, 1.6f, q.z1, NEDockZ1 - 6f);
+            // the north ring's lane crosses the dock at z 154..158
+            Barrier(NEDockX0 - 0.3f, NEDockX0, 0f, 1.6f, q.z1, WallZN - 28f); Barrier(NEDockX1, NEDockX1 + 0.3f, 0f, 1.6f, q.z1, WallZN - 28f);
+            Barrier(NEDockX0 - 0.3f, NEDockX0, 0f, 1.6f, WallZN - 24f, NEDockZ1 - 6f); Barrier(NEDockX1, NEDockX1 + 0.3f, 0f, 1.6f, WallZN - 24f, NEDockZ1 - 6f);
             Barrier(NEDockX0 - 2.3f, NEDockX0 - 2f, 0f, 1.6f, NEDockZ1 - 6f, NEDockZ1); Barrier(NEDockX1 + 2f, NEDockX1 + 2.3f, 0f, 1.6f, NEDockZ1 - 6f, NEDockZ1);
             Barrier(NEDockX0 - 2f, NEDockX1 + 2f, 0f, 1.6f, NEDockZ1, NEDockZ1 + 0.3f);
             Barrier(NEDockX0 - 2f, NEDockX0, 0f, 1.6f, NEDockZ1 - 6.3f, NEDockZ1 - 6f); Barrier(NEDockX1, NEDockX1 + 2f, 0f, 1.6f, NEDockZ1 - 6.3f, NEDockZ1 - 6f);
@@ -1182,6 +1185,52 @@ namespace Aetherweave
                 s.LookAt("Look at the sea chest", hs.TransformPoint(new Vector3(hw - t - 0.85f, 0f, 2.3f)), "A battered sea chest with a brass band. It has two bottoms. Possibly three. Marrek won't say.");
                 s.LookAt("Look at the model boats", hs.TransformPoint(new Vector3(-hw + t + 1.1f, 0f, 1.6f)), "Tiny carved boats along the shelf, every one a ship he once sailed on. One is painted black and has no name.");
                 s.LookAt("Look at the compass", hs.TransformPoint(new Vector3(tx, 0f, d - t - 2.2f)), "A brass compass, old and dented. The needle still points true. It was his father's, the only thing that came back from the wreck.");
+            }
+
+            public static void Brannoc(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
+            {
+                // a domed bread oven in the back corner, loaves cooling on a rack, flour sacks, his grandmother's recipes on a peg
+                var oven = hs.TransformPoint(new Vector3(hw - t - 1.1f, 0f, d - t - 1.1f));
+                s.Round("OvenBase", s.mStoneDark, hs, oven, 0.95f, 0.7f, 14, 1f);
+                var dome = s.Piece("OvenDome", Meshes.Rock(0.95f, 1950, 0.05f), Lit(CityTex.Plaster(), C(190, 120, 80)), hs);
+                dome.transform.position = oven + new Vector3(0f, 0.75f, 0f); dome.transform.localScale = new Vector3(1f, 0.8f, 1f);
+                var glow = s.Piece("OvenMouth", Meshes.Quad(0.5f, 0.35f, 0f), Lit(null, new Color(1f, 0.55f, 0.2f)), hs);
+                glow.transform.localPosition = new Vector3(hw - t - 1.1f, 0.95f, d - t - 2.06f); glow.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+                s.LBlock("BreadRack", s.mWood, hs, -hw + t + 0.1f, -hw + t + 0.6f, 0f, 1.6f, 1.0f, 2.6f, 1f);
+                for (int k = 0; k < 8; k++)
+                {
+                    var loaf = s.Piece("Loaf", Meshes.Rock(0.13f, 1960 + k, 0.15f), Lit(null, C(200, 140, 70)), hs);
+                    loaf.transform.localPosition = new Vector3(-hw + t + 0.35f, 0.62f + (k / 4) * 0.5f, 1.2f + (k % 4) * 0.4f); loaf.transform.localScale = new Vector3(1f, 0.6f, 1.5f);
+                }
+                for (int k = 0; k < 3; k++) s.LBlock("FlourSack", Lit(CityTex.Cloth(), C(225, 215, 190)), hs, -hw + t + 0.2f + k * 0.55f, -hw + t + 0.65f + k * 0.55f, 0f, 0.7f, d - t - 0.7f, d - t - 0.2f, 1f, false);
+                var recipe = s.Piece("Recipes", Meshes.Quad(0.35f, 0.45f, 0f), Lit(PersonalTex.LedgerPage(3), Color.white), hs);
+                recipe.transform.localPosition = new Vector3(0.4f, 1.55f, d - t - 0.02f); recipe.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+            }
+
+            public static void Griff(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
+            {
+                // barrels along one wall (one with a tap), a stew pot on a brazier, mugs hung on pegs, old mercenary gear
+                for (int k = 0; k < 3; k++) s.Round("Barrel", Lit(CityTex.Wood(), C(130, 90, 56)), hs, hs.TransformPoint(new Vector3(-hw + t + 0.5f, 0f, 1.0f + k * 0.95f)), 0.4f, 0.9f, 12, 1f);
+                s.Round("Brazier", s.mStoneDark, hs, hs.TransformPoint(new Vector3(hw - t - 0.9f, 0f, d - t - 1.0f)), 0.35f, 0.5f, 10, 1f);
+                s.Round("StewPot", Lit(null, C(50, 46, 44)), hs, hs.TransformPoint(new Vector3(hw - t - 0.9f, 0.5f, d - t - 1.0f)), 0.3f, 0.35f, 12, 1f, false);
+                for (int k = 0; k < 5; k++) s.Round("Mug", Lit(CityTex.Plaster(), C(170, 110, 76)), hs, hs.TransformPoint(new Vector3(-0.9f + k * 0.4f, 1.5f, d - t - 0.12f)), 0.07f, 0.14f, 8, 1f, false);
+                var shield = s.Piece("OldShield", Meshes.Rock(0.4f, 1975, 0.02f), Lit(CityTex.Wood(), C(120, 80, 50)), hs);
+                shield.transform.localPosition = new Vector3(hw - t - 0.06f, 1.7f, 1.6f); shield.transform.localScale = new Vector3(0.15f, 1f, 1f);
+            }
+
+            public static void Ishan(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
+            {
+                // stick charts and star charts on the walls, a cup of cold tea, a pastry half eaten, a coil of rope and a paddle
+                for (int k = 0; k < 2; k++)
+                {
+                    var chart = s.Piece("StarChart", Meshes.Quad(0.7f, 0.5f, 0f), Lit(null, C(30, 40, 70)), hs);
+                    chart.transform.localPosition = new Vector3(-0.9f + k * 1.4f, 1.7f, d - t - 0.02f); chart.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+                }
+                for (int k = 0; k < 4; k++) s.LBlock("ChartStick", s.mWood, hs, -hw + t + 0.02f, -hw + t + 0.06f, 1.2f + k * 0.15f, 1.23f + k * 0.15f, 1.0f, 2.2f, 1f, false);
+                s.Round("TeaCup", Lit(CityTex.Plaster(), C(170, 110, 76)), hs, hs.TransformPoint(new Vector3(tx + 0.3f, 0.8f, d - t - 0.9f)), 0.06f, 0.09f, 8, 1f, false);
+                var pastry = s.Piece("Pastry", Meshes.Rock(0.08f, 1970, 0.2f), Lit(null, C(210, 160, 90)), hs);
+                pastry.transform.position = hs.TransformPoint(new Vector3(tx - 0.2f, 0.82f, d - t - 0.9f));
+                s.LBlock("Paddle", s.mWood, hs, hw - t - 0.3f, hw - t - 0.22f, 0f, 1.7f, 0.5f, 0.66f, 1f);
             }
 
             public static void Thane(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)

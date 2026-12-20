@@ -56,7 +56,7 @@ namespace Aetherweave
             WallStair(st, true, WallX, -3f, 1);              // east: north of the gate
             Block("StairLink", mStoneDark, st, WallX - 1.5f, WallX, -6f, 0f, EcZ1, -3f, 2f); Barrier(WallX - 1.8f, WallX - 1.5f, 0f, 1.6f, EcZ1, -3f);
             WallStair(st, false, WallZN, 5f, 1);             // north: east of the gate
-            Block("StairLink", mStoneDark, st, 2f, 5f, -6f, 0f, WallZN - 1.5f, WallZN, 2f); Barrier(2f, 5f, 0f, 1.6f, WallZN - 1.8f, WallZN - 1.5f);
+            // (the north ring's stair apron is the north stair's landing now, LodgeCityRingNorth)
             WallStair(st, false, WallZS, 5f, 1);             // south: east of the gate
             Block("StairLink", mStoneDark, st, 2f, 5f, -6f, 0f, WallZS, WallZS + 1.5f, 2f); Barrier(2f, 5f, 0f, 1.6f, WallZS + 1.5f, WallZS + 1.8f);
             // the warden's post on the wall top over the West gate: a table, the ledger, a stool
@@ -173,7 +173,10 @@ namespace Aetherweave
             for (int i = 0; i < 4; i++) Block("NorthGateStep", mStone, st, -4.2f, 4.2f, -0.4f, TerraceY - (i + 1) * 0.3f, PZ1 + 0.6f + i * 0.6f, PZ1 + 1.2f + i * 0.6f, 1f);
             CausewayZ(st, -2f, 2f, PZ1 + 3f, 109f);
             HumpBridge(st, -2f, 109f, 115f);
-            CausewayZ(st, -2f, 2f, 115f, WallZN + WallThick, WallZN - 1.5f, WallZN);
+            // open where the north ring's courtyards and lane (z 154..170) and quay walk (174..177) meet it, and on the east
+            // where the stair apron runs up to the wall
+            CausewayZ(st, -2f, 2f, 115f, WallZN + WallThick, new[] { new Vector2(WallZN - 28f, WallZN - 12f), new Vector2(WallZN - 8f, WallZN - 5f) },
+                new[] { new Vector2(WallZN - 28f, WallZN - 12f), new Vector2(WallZN - 8f, WallZN) });
             Landing(st, -2.8f, 2.8f, WallZN + WallThick, WallZN + WallThick + 6f, true);
             // South: from the temple plaza's south edge to the South gate
             CausewayZ(st, -2f, 2f, WallZS - WallThick, -114f, WallZS, WallZS + 1.5f);
@@ -192,6 +195,15 @@ namespace Aetherweave
             NameRoom("The North Causeway", -2.5f, 2.5f, PZ1 + 0.6f, WallZN, -1.5f, 4f);
             NameRoom("The South Causeway", -2.5f, 2.5f, WallZS, -114f, -1.5f, 4f);
             NameRoom("The East Causeway", MX1, WallX, EcZ0 - 0.5f, EcZ1 + 0.5f, -1.5f, 4f);
+        }
+
+        /// <summary>A causeway along z whose side walls are open at the given ranges (west side, east side).</summary>
+        void CausewayZ(Transform st, float x0, float x1, float z0, float z1, Vector2[] westCuts, Vector2[] eastCuts)
+        {
+            Block("Causeway", mStoneDark, st, x0, x1, -6f, -0.01f, z0, z1, 3f);
+            Block("CausewayTop", mPaving, st, x0, x1, -0.01f, 0f, z0, z1, 3f, false);
+            foreach (var r in CutRuns(z0, z1, westCuts)) { Block("CausewayWall", mStone, st, x0, x0 + 0.3f, 0f, 0.5f, r.x, r.y, 2f); Barrier(x0 - 0.3f, x0, 0f, 1.6f, r.x, r.y); }
+            foreach (var r in CutRuns(z0, z1, eastCuts)) { Block("CausewayWall", mStone, st, x1 - 0.3f, x1, 0f, 0.5f, r.x, r.y, 2f); Barrier(x1, x1 + 0.3f, 0f, 1.6f, r.x, r.y); }
         }
 
         void CausewayZ(Transform st, float x0, float x1, float z0, float z1, float gap0 = 0f, float gap1 = 0f)

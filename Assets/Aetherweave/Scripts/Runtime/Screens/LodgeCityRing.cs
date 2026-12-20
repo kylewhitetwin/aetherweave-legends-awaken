@@ -93,7 +93,8 @@ namespace Aetherweave
                 // barriers: the quay walk's canal edge and the courtyards' canal edge, open at the cross lanes' footbridges
                 var laneCuts = new List<Vector2>();
                 foreach (var cl in RWCrossLanes) if (cl > v0 && cl < v1) laneCuts.Add(new Vector2(cl - 2f, cl + 2f));
-                foreach (var r in CutRuns(v0, v1, RWGateCanals)) foreach (var q in CutRuns(r.x, r.y, laneCuts.ToArray())) RBarrier(sd, 7.7f, 8f, q.x, q.y);
+                // (the north stretch's quay edge stops at z 174, where the north ring's strip runs over the end of this canal)
+                foreach (var r in CutRuns(v0, Mathf.Min(v1, WallZN - 8f), RWGateCanals)) foreach (var q in CutRuns(r.x, r.y, laneCuts.ToArray())) RBarrier(sd, 7.7f, 8f, q.x, q.y);
                 foreach (var q in CutRuns(c0, c1, laneCuts.ToArray())) RBarrier(sd, 12f, 12.3f, q.x, q.y);
                 foreach (var q in CutRuns(c0, c1, RWQuarterBridges)) RBarrier(sd, 27.7f, 28f, q.x, q.y);
                 // the cross lanes' footbridges over the family canal
