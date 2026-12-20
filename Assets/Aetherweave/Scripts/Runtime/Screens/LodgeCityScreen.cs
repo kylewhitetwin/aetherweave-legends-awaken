@@ -176,7 +176,7 @@ namespace Aetherweave
         GameObject Block(string name, Material mat, Transform parent, float x0, float x1, float y0, float y1, float z0, float z1, float uv = 2f, bool solid = true)
         {
             float w = x1 - x0, h = y1 - y0, d = z1 - z0;
-            var go = Piece(name, Meshes.Box(w, h, d, uv), mat, parent);
+            var go = Piece(name, BoxMesh(w, h, d, uv), mat, parent);
             go.transform.position = new Vector3((x0 + x1) * 0.5f, y0, (z0 + z1) * 0.5f);
             if (solid)
             {

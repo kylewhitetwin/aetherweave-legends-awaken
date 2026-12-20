@@ -96,8 +96,9 @@ namespace Aetherweave
 
         void BuildPalaceGrounds(Transform root)
         {
-            districts.Clear(); cageBirds.Clear(); glowMat = null;
+            districts.Clear(); cageBirds.Clear(); fish.Clear(); smokers.Clear(); glowMat = null; huitzi = null;
             PalaceMaterials();
+            blockBevel = PalaceBevel;
             var shell = Holder(root, "PalaceShell");
             var statics = Holder(shell, "ShellStatic");
 
@@ -124,7 +125,9 @@ namespace Aetherweave
             AudienceHallShell(statics);
             CouncilShell(statics);
             RoyalWingShell(statics);
+            PalaceDressing(statics, shell);
             Merge(statics);
+            blockBevel = 0f;
 
             // everything inside is one district, shown when you're near the precinct or in the palace front
             AddDistrict("Palace", Rect.MinMaxRect(PX0 - 30f, 14f, PX1 + 30f, PZ1 + 30f), BuildPalaceInside);
@@ -344,6 +347,7 @@ namespace Aetherweave
 
         void BuildPalaceInside(Transform d)
         {
+            blockBevel = PalaceBevel;
             var statics = Holder(d, "PalaceStatic");
             AudienceHallInside(statics, d);
             InnerCourt(statics, d);
@@ -354,6 +358,8 @@ namespace Aetherweave
             Gardens(statics, d);
             TezcaRoom(statics, d);
             Merge(statics);
+            blockBevel = 0f;
+            PalaceLife(d);
         }
 
         // ---------- the audience hall inside ----------
@@ -957,6 +963,206 @@ namespace Aetherweave
         }
 
         // =====================================================================
+        // dressing on the shell: glowing windows, carved reliefs, tower banners (owner-approved, 20 Dec)
+        // =====================================================================
+
+        const float PalaceBevel = 0.035f;
+
+        /// <summary>While above 0 (the palace is being built), Block and LBlock make boxes with softened edges.</summary>
+        float blockBevel;
+
+        /// <summary>A plain box, or a bevelled one while blockBevel is set and the box is big enough to take it.</summary>
+        Mesh BoxMesh(float w, float h, float d, float uv)
+        {
+            if (blockBevel > 0f && Mathf.Min(w, Mathf.Min(h, d)) > blockBevel * 4f) return Meshes.BevelBox(w, h, d, blockBevel, uv);
+            return Meshes.Box(w, h, d, uv);
+        }
+
+        void PalaceDressing(Transform s, Transform live)
+        {
+            var reliefTex = PalaceTex.Relief();
+            var relief = RenderKit.Lit(reliefTex, C(206, 190, 166), 0.12f);
+            RenderKit.Bump(relief, RenderKit.NormalFrom(reliefTex, 5f), 1.6f);
+            var glow = GlowMat();
+            foreach (var c in new[] { new Vector3(PX0, 0f, PZ1), new Vector3(PX1, 0f, PZ1), new Vector3(PX0, 0f, PZ0), new Vector3(PX1, 0f, PZ0) })
+            {
+                bool lookout = c.x < 0f && c.z > 50f;
+                float top = lookout ? 9f : 12f;
+                const float h = 3f, o = 0.06f;
+                // a carved band and two lit windows on every face; banners on the two faces turned to the precinct
+                Block("TowerRelief", relief, s, c.x - h - o, c.x + h + o, 3.2f, 5f, c.z - h - o, c.z + h + o, 2.2f, false);
+                for (int f = 0; f < 4; f++)
+                {
+                    var n = f == 0 ? Vector3.right : f == 1 ? Vector3.left : f == 2 ? Vector3.forward : Vector3.back;
+                    var side = new Vector3(n.z, 0f, n.x);
+                    for (int k = 0; k < (lookout ? 1 : 2); k++)
+                    {
+                        var at = c + n * (h + 0.04f) + new Vector3(0f, k == 0 ? 6.2f : 9.4f, 0f);
+                        Block("TowerWindow", glow, s, at.x - Mathf.Abs(side.x) * 0.35f - Mathf.Abs(n.x) * 0.03f, at.x + Mathf.Abs(side.x) * 0.35f + Mathf.Abs(n.x) * 0.03f,
+                            at.y, at.y + 1.2f, at.z - Mathf.Abs(side.z) * 0.35f - Mathf.Abs(n.z) * 0.03f, at.z + Mathf.Abs(side.z) * 0.35f + Mathf.Abs(n.z) * 0.03f, 1f, false);
+                    }
+                    bool inward = (n.x != 0f && Mathf.Sign(n.x) != Mathf.Sign(c.x)) || (n.z != 0f && (n.z > 0f) == (c.z < 70f));
+                    if (inward && !(lookout && n.z < 0f)) TowerBanner(live, c + n * (h + 0.08f) + side * 1.8f + new Vector3(0f, top - 1.5f, 0f), n);   // beside the windows
+                }
+            }
+            // the audience hall: lit windows on its outside, and a carved band along both long walls
+            for (int side = -1; side <= 1; side += 2)
+            {
+                float x = side * (AHx + 0.04f);
+                for (int k = 0; k < 4; k++)
+                {
+                    float z = AHz0 + 3f + k * 4.2f;
+                    Block("HallWindowOut", glow, s, Mathf.Min(x, x + side * 0.03f), Mathf.Max(x, x + side * 0.03f), 5.4f, 6.4f, z - 0.4f, z + 0.4f, 1f, false);
+                }
+                Block("HallRelief", relief, s, side < 0 ? -AHx - 0.07f : AHx, side < 0 ? -AHx : AHx + 0.07f, 2.4f, 4.0f, AHz0 + 1f, AHz1 - 1f, 2.2f, false);
+            }
+            // the north gate's jambs, carved
+            foreach (var jx in new[] { -4.8f, 4.8f })
+                Block("GateRelief", relief, s, jx - 0.66f, jx + 0.66f, 1.6f, 4.6f, PZ1 - 1.17f, PZ1 + 1.17f, 1.6f, false);
+            // the royal wing: Balam's windows on the south face (Tezca's window is the open one), and a carved panel by his door
+            for (int k = 0; k < 3; k++)
+            {
+                float x = 36f + k * 3.6f;
+                Block("RoyalWindow", glow, s, x - 0.5f, x + 0.5f, 3.2f, 4.6f, 83.92f, 83.96f, 1f, false);
+            }
+            Block("RoyalRelief", relief, s, 23.86f, 23.92f, 1.4f, 3.0f, 84.6f, 88.0f, 2.2f, false);
+            // the council drum: four small lit windows
+            for (int k = 0; k < 4; k++)
+            {
+                float a = 0.8f + k * 1.55f;
+                var dir = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
+                RotBlock("CouncilWindow", glow, s, CouncilC + dir * (CouncilR + 0.03f), 90f - a * Mathf.Rad2Deg, 0.6f, 3.4f, 4.4f, 0.04f, false);
+            }
+        }
+
+        /// <summary>A banner hanging from a tower face, swaying in the wind.</summary>
+        void TowerBanner(Transform live, Vector3 top, Vector3 normal)
+        {
+            var holder = new GameObject("TowerBanner").transform;
+            holder.SetParent(live, false);
+            holder.position = top;
+            holder.rotation = Quaternion.LookRotation(-normal);
+            var b = Piece("Banner", Meshes.Quad(1.5f, 4f, 1f), BannerCloth(), holder);
+            b.transform.localPosition = Vector3.zero;
+            swayFlags.Add(b.transform);
+        }
+
+        // =====================================================================
+        // palace life (owner-approved, 20 Dec): guards at posts day and night (torches after dark); by day servants
+        // in the kitchens and sweeping the galleries, a gardener, a noble couple by the pool; fish in the pools,
+        // fireflies in the gardens after dark, smoke from the kitchen ovens by day
+        // =====================================================================
+
+        class Fish { public Transform t; public Vector3 c; public float rx, rz, speed, phase; }
+        readonly List<Fish> fish = new List<Fish>();
+        readonly List<Vector3> smokers = new List<Vector3>();
+        float smokeTimer;
+
+        void PalaceLife(Transform live)
+        {
+            bool night = tod == Tod.Night;
+            int q = Mathf.Clamp(Quality, 0, 2);
+            var rng = new System.Random(20261221);
+            var soldiers = Citizens.OfRole(CitizenRole.Soldier);
+            // guards: the hall doors and Lord Balam's door always; the north gate from Medium; the lookout on High
+            var posts = new List<Vector3> { new Vector3(-8.6f, 0f, AHz0 + 1.4f), new Vector3(8.6f, 0f, AHz0 + 1.4f),
+                                            new Vector3(22.7f, TerraceY, 94.2f), new Vector3(22.7f, TerraceY, 99.8f) };
+            if (q >= 1) { posts.Add(new Vector3(-3f, TerraceY, PZ1 - 1.8f)); posts.Add(new Vector3(3f, TerraceY, PZ1 - 1.8f)); }
+            if (q >= 2) posts.Add(new Vector3(PX0 - 1f, 9f, PZ1 + 0.5f));
+            for (int i = 0; i < posts.Count; i++)
+            {
+                var w = PalaceCitizen(live, soldiers[i % soldiers.Count], posts[i], rng);
+                w.radius = posts[i].y > 5f ? 0.8f : 0.25f;
+                if (night || tod == Tod.Dusk) Torch(live, posts[i] + new Vector3(posts[i].x > 0f ? -0.7f : 0.7f, 1.7f, 0.4f), 6f, 0.35f, posts[i].y);
+            }
+            if (!night)
+            {
+                // the kitchens: the rabbit family carries food from the stores to the ovens and the well; a xolo cook by the ovens
+                var route = new[] { new Vector3(-37.2f, 0f, 44f), new Vector3(-30f, 0f, 43.5f), new Vector3(-24f, 0f, 46f), new Vector3(-19.5f, 0f, 42f) };
+                var members = Citizens.Family("rabbit");
+                Walker lead = null, prev = null;
+                for (int i = 0; i < members.Count && i < (q == 0 ? 2 : 4); i++)
+                {
+                    var w = PalaceCitizen(live, members[i], route[0] + new Vector3(0f, 0f, -i * 0.9f), rng);
+                    if (lead == null) { lead = w; w.route = route; w.leg = 1; w.speed = 0.7f; }
+                    else { w.leader = prev; w.lag = members[i].child ? 0.8f : 1.0f; w.side = (i % 2 == 0 ? 1f : -1f) * 0.45f; }
+                    prev = w;
+                }
+                var cook = PalaceCitizen(live, Citizens.Get("servant_xolo_woman"), new Vector3(-27.5f, 0f, 46f), rng);
+                cook.radius = 1.6f;
+                // a deer servant sweeping round the galleries
+                var sweeper = PalaceCitizen(live, Citizens.Get("servant_deer_man"), new Vector3(-22f, 0f, 57f), rng);
+                sweeper.route = new[] { new Vector3(-22f, 0f, 57f), new Vector3(-22f, 0f, 82f), new Vector3(22f, 0f, 82f), new Vector3(22f, 0f, 57f) };
+                sweeper.leg = 1; sweeper.speed = 0.45f;
+                // the gardener among the beds on the lawn
+                var gardener = PalaceCitizen(live, Citizens.Get("farmer_deer"), new Vector3(-36f, 0f, 88f), rng);
+                gardener.x0 = -43f; gardener.x1 = -28.5f; gardener.z0 = 84.8f; gardener.z1 = 91.6f; gardener.y = 0f; gardener.radius = -1f; gardener.speed = 0.4f;
+                // the macaw nobles strolling along the west side of the pool, she a step behind him
+                if (q >= 1)
+                {
+                    var lord = PalaceCitizen(live, Citizens.Get("nobleman_macaw"), new Vector3(-12f, 0f, 64f), rng);
+                    lord.x0 = -15.4f; lord.x1 = -12f; lord.z0 = 60f; lord.z1 = 75f; lord.y = 0f; lord.radius = -1f; lord.speed = 0.4f;
+                    var lady = PalaceCitizen(live, Citizens.Get("noblewoman_macaw"), new Vector3(-13f, 0f, 64f), rng);
+                    lady.leader = lord; lady.lag = 1.1f; lady.side = 0.6f; lady.y = 0f;
+                }
+                // smoke from the two bread ovens
+                smokers.Add(new Vector3(-30f, 1.6f, PZ0 + 4f)); smokers.Add(new Vector3(-25f, 1.6f, PZ0 + 4f));
+            }
+            // fish: orange, white and gold, circling under the surface of the court pool and the two garden pools
+            var fishCols = new[] { new Color(1f, 0.5f, 0.15f, 0.95f), new Color(1f, 0.95f, 0.88f, 0.95f), new Color(1f, 0.78f, 0.25f, 0.95f) };
+            var pools = new[] { new Vector4(0f, 67.5f, 7.6f, 5.2f), new Vector4(-19f, 89.6f, 6f, 2.4f), new Vector4(13f, 88f, 5f, 1.8f) };
+            int perPool = q == 0 ? 2 : q == 1 ? 4 : 6;
+            for (int p = 0; p < pools.Length; p++)
+                for (int i = 0; i < (p == 0 ? perPool : perPool / 2 + 1); i++)
+                {
+                    var f = Piece("Fish", Meshes.FlatQuad(0.32f, 0.12f), Unlit(Soft, fishCols[(p + i) % fishCols.Length], 2450), live);
+                    fish.Add(new Fish { t = f.transform, c = new Vector3(pools[p].x, p == 0 ? 0.22f : 0.18f, pools[p].y), rx = pools[p].z * (0.4f + 0.55f * (float)rng.NextDouble()),
+                                        rz = pools[p].w * (0.4f + 0.55f * (float)rng.NextDouble()), speed = (0.15f + 0.2f * (float)rng.NextDouble()) * (i % 2 == 0 ? 1f : -1f), phase = (float)rng.NextDouble() * 6.3f });
+                }
+            // fireflies over the gardens at dusk and after dark
+            if ((tod == Tod.Dusk || night) && !Settings.BatterySaver && mGlint != null)
+                for (int i = 0; i < (q == 0 ? 8 : 20); i++)
+                {
+                    var m = NewMote(mGlint, new Color(0.85f, 1f, 0.45f, 1f), 0.2f, 0);
+                    m.p = new Vector3(Random.Range(-42f, 20f), Random.Range(0.6f, 2.8f), Random.Range(85f, 92f));
+                    if (Random.value < 0.4f) m.p = new Vector3(Random.Range(-42f, 20f), TerraceY + Random.Range(0.6f, 2.6f), Random.Range(94f, 102f));
+                    m.seed = Random.value * 100f; m.life = 1e9f;
+                    fireflies.Add(m);
+                }
+        }
+
+        /// <summary>A townsperson who belongs to the palace district (hidden with it when you're far away).</summary>
+        Walker PalaceCitizen(Transform live, Citizens.Type type, Vector3 at, System.Random rng)
+        {
+            if (citizenRoot == null) { citizenRoot = new GameObject("Citizens").transform; citizenRoot.SetParent(world.transform, false); }
+            var w = AddCitizen(type, at, rng);
+            w.t.SetParent(live, true);
+            return w;
+        }
+
+        /// <summary>Fish swimming and oven smoke rising (called from UpdatePalace).</summary>
+        void UpdatePalaceLife(float dt)
+        {
+            float t = Time.time;
+            foreach (var f in fish)
+            {
+                if (f.t == null || !f.t.gameObject.activeInHierarchy) continue;
+                float a = f.phase + t * f.speed;
+                float wob = Mathf.Sin(t * 0.7f + f.phase * 3f) * 0.15f;
+                f.t.position = f.c + new Vector3(Mathf.Cos(a) * f.rx * (1f + wob), 0f, Mathf.Sin(a) * f.rz * (1f - wob));
+                var dir = new Vector3(-Mathf.Sin(a) * f.rx, 0f, Mathf.Cos(a) * f.rz) * Mathf.Sign(f.speed);
+                if (dir.sqrMagnitude > 0.0001f) f.t.rotation = Quaternion.LookRotation(dir) * Quaternion.Euler(0f, 90f + Mathf.Sin(t * 6f + f.phase) * 12f, 0f);
+            }
+            if (smokers.Count == 0 || Settings.BatterySaver || mSoftAdd == null || player == null) return;
+            if ((player.position - smokers[0]).sqrMagnitude > 70f * 70f) return;
+            if ((smokeTimer -= dt) > 0f) return;
+            smokeTimer = Random.Range(0.9f, 1.6f);
+            foreach (var at in smokers)
+                Spawn(mSoftAdd, new Color(0.78f, 0.75f, 0.72f, 0.3f), at + new Vector3(Random.Range(-0.2f, 0.2f), 0f, Random.Range(-0.2f, 0.2f)),
+                      new Vector3(Random.Range(0.05f, 0.25f), 0.7f, Random.Range(-0.1f, 0.1f)), 1.0f, 4.5f, 1);
+        }
+
+        // =====================================================================
         // little helpers
         // =====================================================================
 
@@ -1012,6 +1218,7 @@ namespace Aetherweave
         void UpdatePalace(float dt)
         {
             if (lookCard != null && lookCard.gameObject.activeSelf && Time.unscaledTime > lookUntil) lookCard.gameObject.SetActive(false);
+            UpdatePalaceLife(dt);
             if (huitzi != null && huitzi.gameObject.activeInHierarchy)
             {
                 float t = Time.time;
@@ -1034,12 +1241,67 @@ namespace Aetherweave
         }
     }
 
+    public static partial class Meshes
+    {
+        /// <summary>A box like Box (base at y 0, no bottom) with its top and upright edges cut back by b, so the edges
+        /// catch the light instead of ending in a hard line. Faces keep Box's UV scheme.</summary>
+        public static Mesh BevelBox(float w, float h, float d, float b, float uvScale)
+        {
+            var bl = new Builder();
+            float hw = w * 0.5f, hd = d * 0.5f;
+            // the four sides: from the ground to h - b, inset b at the corners
+            for (int f = 0; f < 4; f++)
+            {
+                var n = f == 0 ? Vector3.forward : f == 1 ? Vector3.back : f == 2 ? Vector3.right : Vector3.left;
+                var side = new Vector3(n.z, 0f, -n.x);
+                float half = n.x != 0f ? hd : hw, off = n.x != 0f ? hw : hd;
+                var c = n * off;
+                int a0 = bl.V(c - side * (half - b), n, new Vector2(b / uvScale, 0f), Color.white);
+                int a1 = bl.V(c - side * (half - b) + Vector3.up * (h - b), n, new Vector2(b / uvScale, (h - b) / uvScale), Color.white);
+                int a2 = bl.V(c + side * (half - b) + Vector3.up * (h - b), n, new Vector2((2f * half - b) / uvScale, (h - b) / uvScale), Color.white);
+                int a3 = bl.V(c + side * (half - b), n, new Vector2((2f * half - b) / uvScale, 0f), Color.white);
+                bl.Quad(a0, a1, a2, a3);
+                // the slope from this side up onto the top
+                var sn = (n + Vector3.up).normalized;
+                int t0 = bl.V(c - side * (half - b) + Vector3.up * (h - b), sn, new Vector2(b / uvScale, (h - b) / uvScale), Color.white);
+                int t1 = bl.V(c - n * b - side * (half - b) + Vector3.up * h, sn, new Vector2(b / uvScale, h / uvScale), Color.white);
+                int t2 = bl.V(c - n * b + side * (half - b) + Vector3.up * h, sn, new Vector2((2f * half - b) / uvScale, h / uvScale), Color.white);
+                int t3 = bl.V(c + side * (half - b) + Vector3.up * (h - b), sn, new Vector2((2f * half - b) / uvScale, (h - b) / uvScale), Color.white);
+                bl.Quad(t0, t1, t2, t3);
+            }
+            // the four upright corners, cut at 45 degrees, and their little top triangles
+            for (int k = 0; k < 4; k++)
+            {
+                float sx = k == 0 || k == 3 ? 1f : -1f, sz = k < 2 ? 1f : -1f;
+                var cn = new Vector3(sx, 0f, sz).normalized;
+                var p0 = new Vector3(sx * hw, 0f, sz * (hd - b)); var p1 = new Vector3(sx * (hw - b), 0f, sz * hd);
+                int c0 = bl.V(p0, cn, new Vector2(0f, 0f), Color.white);
+                int c1 = bl.V(p0 + Vector3.up * (h - b), cn, new Vector2(0f, (h - b) / uvScale), Color.white);
+                int c2 = bl.V(p1 + Vector3.up * (h - b), cn, new Vector2(b * 1.41f / uvScale, (h - b) / uvScale), Color.white);
+                int c3 = bl.V(p1, cn, new Vector2(b * 1.41f / uvScale, 0f), Color.white);
+                bl.Quad(c0, c1, c2, c3);
+                var tn = new Vector3(sx, 1f, sz).normalized;
+                int q0 = bl.V(p0 + Vector3.up * (h - b), tn, Vector2.zero, Color.white);
+                int q1 = bl.V(p1 + Vector3.up * (h - b), tn, new Vector2(b / uvScale, 0f), Color.white);
+                int q2 = bl.V(new Vector3(sx * (hw - b), h, sz * (hd - b)), tn, new Vector2(0f, b / uvScale), Color.white);
+                bl.Tri(q0, q1, q2);
+            }
+            // the top, inset b all round
+            int u0 = bl.V(new Vector3(-hw + b, h, -hd + b), Vector3.up, new Vector2(0f, 0f), Color.white);
+            int u1 = bl.V(new Vector3(-hw + b, h, hd - b), Vector3.up, new Vector2(0f, (d - 2f * b) / uvScale), Color.white);
+            int u2 = bl.V(new Vector3(hw - b, h, hd - b), Vector3.up, new Vector2((w - 2f * b) / uvScale, (d - 2f * b) / uvScale), Color.white);
+            int u3 = bl.V(new Vector3(hw - b, h, -hd + b), Vector3.up, new Vector2((w - 2f * b) / uvScale, 0f), Color.white);
+            bl.Quad(u0, u1, u2, u3);
+            return bl.Build();
+        }
+    }
+
     /// <summary>Code-made textures for the palace (placeholders until the artist's tex_* versions exist):
     /// painted murals in the city's colours, a chiselled-away panel, painted beams, a lattice and a map.</summary>
     public static class PalaceTex
     {
         static readonly Dictionary<int, Texture2D> murals = new Dictionary<int, Texture2D>();
-        static Texture2D beam, lattice, map, jaguar, target, sketch;
+        static Texture2D beam, lattice, map, jaguar, target, sketch, relief;
 
         static Color32 Px(Color c) { return c; }
 
@@ -1280,6 +1542,35 @@ namespace Aetherweave
             sketch = new Texture2D(W, H, TextureFormat.RGBA32, true);
             sketch.SetPixels32(px); sketch.Apply(true);
             return sketch;
+        }
+
+        /// <summary>Carved stone: a band of stepped-fret spirals (xicalcoliuhqui) cut into the face; grooves dark, faces light,
+        /// so the code-made normal map reads as relief. The artist's tex_stone_relief replaces it.</summary>
+        public static Texture2D Relief()
+        {
+            if (relief != null) return relief;
+            relief = Art("stone_relief");
+            if (relief != null) return relief;
+            const int S = 256;
+            var px = new Color32[S * S];
+            for (int y = 0; y < S; y++)
+                for (int x = 0; x < S; x++)
+                {
+                    float n = Mathf.PerlinNoise(x * 0.07f, y * 0.07f) * 0.12f;
+                    int cx = x % 128, cy = y % 128;
+                    bool flip = (x / 128) % 2 == 1;
+                    if (flip) cx = 127 - cx;
+                    // a square spiral stepping inwards: grooves 6 px wide every 16 px, opened on one side to make the step
+                    int ring = Mathf.Min(Mathf.Min(cx, 127 - cx), Mathf.Min(cy, 127 - cy));
+                    bool groove = (ring % 16) < 5 && !(cy > 64 && cx > 56 && cx < 72 && ring > 8);
+                    bool border = y % 128 < 6 || y % 128 > 121;
+                    float v = groove || border ? 0.38f : 0.82f;
+                    v += n;
+                    px[y * S + x] = new Color(v, v * 0.97f, v * 0.92f, 1f);
+                }
+            relief = new Texture2D(S, S, TextureFormat.RGBA32, true);
+            relief.SetPixels32(px); relief.wrapMode = TextureWrapMode.Repeat; relief.anisoLevel = 4; relief.Apply(true);
+            return relief;
         }
 
         /// <summary>The council's map: blue sea to the east, green canopy, brown highlands, a gold sun for the capital.</summary>
