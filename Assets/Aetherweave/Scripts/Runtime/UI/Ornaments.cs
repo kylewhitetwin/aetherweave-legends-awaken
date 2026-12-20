@@ -13,7 +13,7 @@ namespace Aetherweave
 
         static Sprite shimmerBand;
         /// <summary>A soft vertical band: clear at the edges, brightest in the middle.</summary>
-        static Sprite ShimmerBand()
+        internal static Sprite ShimmerBand()
         {
             if (shimmerBand != null) return shimmerBand;
             const int w = 64;
@@ -191,6 +191,56 @@ namespace Aetherweave
             float p = Mathf.SmoothStep(0f, 1f, t / sweep);
             band.rectTransform.anchoredPosition = Vector2.Lerp(from, to, p);
             band.rectTransform.sizeDelta = new Vector2(m, (r.width + r.height) * 1.2f);
+        }
+    }
+
+    /// <summary>
+    /// A featured item that floats: a slow bob with a slight tilt, its glow breathing underneath, and a gleam of light
+    /// that runs across the item's own shape every few seconds. Holds still on Battery saver.
+    /// </summary>
+    public class RelicFloat : MonoBehaviour
+    {
+        public float rise = 14f;        // how far it bobs up and down
+        public float period = 3.4f;     // seconds per bob
+        public Image glow;
+        Color glowColor;
+        Vector2 home;
+        bool ready;
+
+        void Start() { home = ((RectTransform)transform).anchoredPosition; if (glow != null) glowColor = glow.color; ready = true; }
+
+        void Update()
+        {
+            if (!ready) return;
+            var rt = (RectTransform)transform;
+            if (Settings.BatterySaver) { rt.anchoredPosition = home; rt.localEulerAngles = Vector3.zero; if (glow != null) { glow.color = glowColor; glow.transform.localScale = Vector3.one; } return; }
+            float w = Time.unscaledTime * Mathf.PI * 2f / period;
+            rt.anchoredPosition = home + new Vector2(0, Mathf.Sin(w) * rise);
+            rt.localEulerAngles = new Vector3(0, 0, Mathf.Sin(w * 0.5f + 0.8f) * 2.2f);
+            if (glow != null)
+            {
+                float k = 0.5f + 0.5f * Mathf.Sin(w);   // brightest at the top of the bob
+                glow.color = new Color(glowColor.r, glowColor.g, glowColor.b, glowColor.a * Mathf.Lerp(0.7f, 1.25f, k));
+                glow.transform.localScale = Vector3.one * Mathf.Lerp(0.94f, 1.06f, k);
+            }
+        }
+
+        /// <summary>Makes an item image float and gleam. The gleam is clipped to the item's own outline.</summary>
+        public static void On(Image item, Image glow)
+        {
+            var f = item.gameObject.AddComponent<RelicFloat>();
+            f.glow = glow;
+            var m = item.gameObject.AddComponent<Mask>();
+            m.showMaskGraphic = true;
+            var band = UI.Image(item.transform, new Color(1f, 0.96f, 0.82f, 0.6f), Relic.ShimmerBand(), "Gleam");
+            band.raycastTarget = false;
+            var brt = band.rectTransform;
+            brt.anchorMin = brt.anchorMax = new Vector2(0.5f, 0.5f);
+            brt.sizeDelta = new Vector2(70, 1000);
+            brt.localEulerAngles = new Vector3(0, 0, -45f);
+            band.enabled = false;
+            var sh = item.gameObject.AddComponent<RelicShimmer>();
+            sh.band = band; sh.period = 3.6f; sh.sweep = 1.1f;
         }
     }
 

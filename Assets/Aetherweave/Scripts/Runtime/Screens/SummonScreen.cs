@@ -292,6 +292,7 @@ namespace Aetherweave
                 UI.Place(glow.rectTransform, new Vector2(0.48f, 0.6f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(440, 440));
                 var wi = UI.Image(art.transform, Color.white, wf.icon, "Weapon"); wi.preserveAspect = true;
                 UI.Place(wi.rectTransform, new Vector2(0.48f, 0.6f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(330, 330));
+                RelicFloat.On(wi, glow); // it floats, its glow breathes, and a gleam runs across it
                 var info = UI.Image(art.transform, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.9f), UI.Rounded, "Info");
                 UI.Trim(info, UI.GoldDeep);
                 UI.Place(info.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-20, 20), new Vector2(560, 210));
