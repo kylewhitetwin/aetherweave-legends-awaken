@@ -118,7 +118,7 @@ namespace Aetherweave
 
         public override void OnKey(KeyCode k)
         {
-            if (k == KeyCode.Escape) { if (talkingTo != null) EndTalk(); else Leave(); }
+            if (k == KeyCode.Escape) { if (photo) ExitPhoto(); else if (talkingTo != null) EndTalk(); else Leave(); }
         }
 
         void Leave()
@@ -848,6 +848,7 @@ namespace Aetherweave
             BuildMarket(root);
             BuildStreets(root);
             BuildDetail(root);
+            BuildRooms(root);
 
             // smaller pyramids and a ring of houses on islands around the palace
             Pyramid(far, new Vector3(-105f, -1f, -70f), 30f, 4);
@@ -1411,11 +1412,7 @@ namespace Aetherweave
             Round("DiceTable", mWood, mk, new Vector3(27f, 0f, -24f), 0.95f, 0.85f, 16, 1f);
             for (int k = 0; k < 3; k++) { float a = k * 2.1f + 0.5f; Round("Stool", mWood, mk, new Vector3(27f + Mathf.Cos(a) * 1.7f, 0f, -24f + Mathf.Sin(a) * 1.7f), 0.3f, 0.5f, 10, 1f); }
             for (int k = 0; k < 4; k++) { var cd = Piece("Card", Meshes.FlatQuad(0.22f, 0.32f), Unlit(CityTex.Card(), Dim(Color.white), 2450), mk); cd.transform.position = new Vector3(26.6f + k * 0.25f, 0.87f, -24.1f + (k % 2) * 0.2f); cd.transform.rotation = Quaternion.Euler(0, k * 23f, 0); }
-            // the tavern (Griff): a building on the north-east corner, a counter outside under an awning, barrels
-            Block("Tavern", mPlaster, mk, 34f, MX1 - 0.4f, 0f, 5.5f, 14f, MZ1 - 0.4f, 3f);
-            Block("TavernBand", mRed, mk, 33.95f, MX1 - 0.4f, 4.6f, 5.5f, 13.95f, MZ1 - 0.4f, 2f, false);
-            Door(mk, new Vector3(33.89f, 0f, 18.5f), 1.8f, 2.6f, 90f, 33.9f, 34f, 17.6f, 19.4f);
-            Block("Counter", mWood, mk, 32f, 33f, 0f, 1.1f, 15.2f, 21.8f, 1f);
+            // the tavern (Griff): its walk-in building and split counter are in LodgeCityRooms; the awning and barrels stay here
             var aw = Piece("TavernAwning", Meshes.Box(2.6f, 0.08f, 7.4f, 1f), Lit(CityTex.Stripes(1), Color.white), mk);
             aw.transform.position = new Vector3(32.8f, 3.1f, 18.5f); aw.transform.rotation = Quaternion.Euler(0, 0, 14f);
             for (int k = 0; k < 3; k++) Round("Barrel", mWood, mk, new Vector3(35f, 0f, 12.8f - k * 1.1f), 0.45f, 1.0f, 12, 1f);
@@ -2080,6 +2077,7 @@ namespace Aetherweave
 
         void Move(float dt)
         {
+            if (photo) { PhotoFly(dt); return; }
             if (!body.enabled) return;
             bool run = running || Shift;
             var fwd = Quaternion.Euler(0, yaw, 0) * Vector3.forward;
@@ -2105,6 +2103,7 @@ namespace Aetherweave
         {
             var eye = player.position + new Vector3(0, Eye, 0);
             if (Settings.HeadBob) eye += new Vector3(0, Mathf.Sin(bobT * 2f) * 0.045f * bobAmt, 0) + Quaternion.Euler(0, yaw, 0) * new Vector3(Mathf.Cos(bobT) * 0.03f * bobAmt, 0, 0);
+            eye += photoOffset;   // photo mode floats the camera free
             Quaternion want = Quaternion.Euler(pitch, yaw, 0);
             var facing = talkingTo ?? (scene != null ? speaking : null);
             if (facing != null)
@@ -2176,7 +2175,7 @@ namespace Aetherweave
                 // the market
                 case "hildergrant": return new SpotDef(27f, 0f, -22.3f, 180f, 0.4f);     // at the dice table
                 case "ozric": return new SpotDef(31f, 0f, -12f, -90f, 0.3f);             // behind his tea-and-hex stall
-                case "griff": return new SpotDef(31f, 0f, 18.5f, -90f, 0.5f);            // leaning on the tavern counter
+                case "griff": return new SpotDef(31f, 0f, 16.3f, -90f, 0.5f);            // leaning on the tavern counter
                 case "jasper": return new SpotDef(27.6f, 0f, 20f, 90f, 0.6f);            // at the courier post
                 case "kesh": return new SpotDef(34f, 0f, -4f, 180f, 3f);                 // working the crowd
                 case "kael": return new SpotDef(39f, 0f, -12f, -90f, 0.2f);              // at the blade-seller's stall
@@ -2289,6 +2288,7 @@ namespace Aetherweave
         /// <summary>The one action button: ride a canoe, use a map board, or talk to whoever is close.</summary>
         void Interact()
         {
+            if (photo) return;
             if (dockCanoe != null) StartRide(dockCanoe);
             else if (nearBoard != null) ShowTravel();
             else if (near != null) StartTalk(near);
@@ -2418,6 +2418,7 @@ namespace Aetherweave
 
             BuildTalkBox();
             BuildTags();
+            BuildPhotoUi();
             BuildMap();
         }
 
@@ -2689,7 +2690,7 @@ namespace Aetherweave
         {
             if (sfxSource == null) return;
             var p = player.position;
-            bool wood = (p.y > Upper - 0.5f && p.z > 22.3f && p.z < 33f) || p.x > MX1 - 0.4f || (p.x > -33.2f && p.x < -30f && p.z > 2f && p.z < 6f);
+            bool wood = (p.y > Upper - 0.5f && p.z > 22.3f && p.z < 33f) || p.x > MX1 - 0.4f || (p.x > 34.3f && p.x < 43.3f && p.z > 14.3f && p.z < 23.3f) || (p.x > -33.2f && p.x < -30f && p.z > 2f && p.z < 6f);
             var clip = wood ? stepWood : stepStone;
             if (clip == null) return;
             sfxSource.pitch = Random.Range(0.9f, 1.1f) * (run ? 1.08f : 1f);
