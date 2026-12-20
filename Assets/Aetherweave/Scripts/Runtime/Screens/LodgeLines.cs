@@ -52,6 +52,15 @@ namespace Aetherweave
             L(Emotion.Neutral, "Every morning I tell myself I'll stop and watch the sun come up over the water. Then I punch something instead."),
         };
 
+        /// <summary>Hector's lines in his warden's room (dusk). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] HectorRoom =
+        {
+            L(Emotion.Serious, "Gate closes at sundown. Every night for a hundred and twelve years. Tonight too."),
+            L(Emotion.Neutral, "Three arrivals today, two departures, and one goat I am choosing not to write down."),
+            L(Emotion.Happy, "You can sit if you like. The stool's for the warden. Tonight the warden says it's yours."),
+            L(Emotion.Embarrassed, "The cup? Junior canoe. Age twelve. I don't mention it. ...Unless asked. You didn't ask. I'll stop."),
+        };
+
         /// <summary>His lines for the time of day (null if he has none).</summary>
         public static Line[] For(string id, bool night)
         {

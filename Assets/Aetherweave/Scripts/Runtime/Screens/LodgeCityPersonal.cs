@@ -548,6 +548,77 @@ namespace Aetherweave
             Merge(s);
         }
 
+        // ---------- Hector's warden's room (owner's choices, 20 Dec): the gatehouse's ground floor, made bigger for it
+        // (LodgeCityPlaces.Gatehouse). The ledger, his family's warden gear, his canoe-cup keepsakes and his watch
+        // comforts. He's there at dusk, 17:00 to 19:59, closing up the gate. Lines approved 20 Dec. ----------
+
+        static bool InHectorRoom(Vector3 p) { return p.x > GHx0 && p.x < GHx1 && p.z > GHz0 && p.z < GHz1 && p.y < GHRoomH - 0.5f; }
+
+        void BuildHectorRoom(Transform root)
+        {
+            var s = Holder(root, "HectorRoom");
+            float ix0 = GHx0 + 0.3f, ix1 = GHx1 - 0.3f, iz0 = GHz0 + 0.3f, iz1 = GHz1 - 0.3f;
+            var bronze = RenderKit.Lit(null, C(176, 130, 70), 0.6f, 0.8f);
+            var copper = RenderKit.Lit(null, C(214, 130, 84), 0.85f, 0.9f);
+            var clay = Lit(CityTex.Plaster(), C(170, 100, 70));
+            var wool = Lit(CityTex.Cloth(), C(46, 50, 64));
+            // the desk against the south wall: the ledger open on it, the chocolate pot and two cups
+            LBlock("Desk", mWood, s, -11.4f, -8.6f, 0f, 0.8f, iz0, iz0 + 0.8f, 1f, true);
+            LBlock("Bench", mWood, s, -10.8f, -9.2f, 0f, 0.45f, iz0 + 1.05f, iz0 + 1.45f, 1f, true);
+            for (int pg = 0; pg < 2; pg++)
+            {
+                var page = Piece("LedgerPage", Meshes.FlatQuad(0.34f, 0.46f), Lit(PersonalTex.LedgerPage(pg), Color.white), s);
+                page.transform.position = new Vector3(-10.35f + pg * 0.35f, 0.83f, iz0 + 0.45f);
+                page.transform.rotation = Quaternion.Euler(0f, 0f, pg == 0 ? 4f : -4f);
+            }
+            LBlock("LedgerSpine", Lit(null, C(90, 50, 30)), s, -10.2f, -10.15f, 0.8f, 0.86f, iz0 + 0.2f, iz0 + 0.7f, 1f);
+            LookAt("Look at the gate ledger", new Vector3(-10.2f, 0f, iz0 + 1.8f), "The gate ledger, open to today. A hundred and twelve years of names, three hands, one rule: never lie in the book. Today's page has three arrivals and one goat.");
+            Round("ChocolatePot", clay, s, new Vector3(-9.1f, 0.8f, iz0 + 0.4f), 0.12f, 0.24f, 10, 1f, false);
+            for (int c = 0; c < 2; c++) Round("Cup", clay, s, new Vector3(-8.85f, 0.8f, iz0 + 0.2f + c * 0.32f), 0.05f, 0.09f, 8, 1f, false);
+            LookAt("Look at the chocolate pot", new Vector3(-8.6f, 0f, iz0 + 1.6f), "A clay pot of chocolate, cold for hours. There's a second cup beside it. There's always a second cup.");
+            Torch(s, new Vector3(-12.6f, 2.5f, iz0 + 0.2f), 7f, 0.25f, 0f);
+
+            // over the door: his grandfather's spear; beside it the ring of gate keys on a hook
+            LBlock("Spear", mWood, s, ix1 - 0.12f, ix1 - 0.06f, 2.75f, 2.81f, GHDoorZ0 - 1.1f, GHDoorZ1 + 1.1f, 1f);
+            LBlock("SpearHead", Lit(null, C(24, 22, 28)), s, ix1 - 0.13f, ix1 - 0.05f, 2.72f, 2.84f, GHDoorZ1 + 1.1f, GHDoorZ1 + 1.45f, 1f);
+            LookAt("Look at the spear", new Vector3(ix1 - 1.3f, 0f, (GHDoorZ0 + GHDoorZ1) * 0.5f), "His grandfather's spear, the obsidian edge long dulled. The shaft is worn smooth in two places, exactly where two generations of hands held it.");
+            LBlock("KeyHook", mWood, s, ix1 - 0.1f, ix1, 1.55f, 1.6f, GHDoorZ0 - 0.7f, GHDoorZ0 - 0.62f, 1f);
+            var ring = Piece("KeyRing", Meshes.Rock(0.07f, 600, 0.02f), bronze, s);
+            ring.transform.position = new Vector3(ix1 - 0.06f, 1.47f, GHDoorZ0 - 0.66f); ring.transform.localScale = new Vector3(0.3f, 1f, 1f);
+            for (int k = 0; k < 5; k++)
+            {
+                var key = Piece("Key", Meshes.Box(0.02f, 0.2f, 0.03f, 1f), bronze, s);
+                key.transform.position = new Vector3(ix1 - 0.07f, 1.32f, GHDoorZ0 - 0.74f + k * 0.04f); key.transform.rotation = Quaternion.Euler(-12f + k * 6f, 0f, 0f);
+            }
+            LookAt("Look at the gate keys", new Vector3(ix1 - 1.1f, 0f, GHDoorZ0 - 0.9f), "A ring of heavy bronze keys. Most open gates that were torn down before Hector was born. He oils them every month anyway.");
+
+            // the cloak on its peg by the west wall
+            LBlock("Peg", mWood, s, ix0, ix0 + 0.15f, 2.05f, 2.1f, -49.05f, -48.95f, 1f);
+            var cloak = Piece("Cloak", Meshes.Quad(0.8f, 1.4f, -0.7f), wool, s);
+            cloak.transform.position = new Vector3(ix0 + 0.08f, 2.1f, -49f); cloak.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
+            LBlock("CloakCollar", mGold, s, ix0 + 0.06f, ix0 + 0.12f, 1.98f, 2.08f, -49.38f, -48.62f, 1f);
+            LookAt("Look at the cloak", new Vector3(ix0 + 1.1f, 0f, -49f), "Dark wool with the city's sun stitched at the collar. It was his father's. It's a little too long for him, so he stands very straight.");
+
+            // the north wall: the shelf with the cup, the cracked paddle, the race map; the stool and blanket by the slit
+            LBlock("Shelf", mWood, s, -14.2f, -12.6f, 1.45f, 1.5f, iz1 - 0.3f, iz1, 1f);
+            var cup = Round("CanoeCup", copper, s, new Vector3(-13.3f, 1.5f, iz1 - 0.15f), 0.08f, 0.16f, 12, 1f, false);
+            cup.transform.rotation = Quaternion.Euler(0f, 17f, 0f);
+            LookAt("Look at the canoe cup", new Vector3(-13.3f, 0f, iz1 - 1.2f), "A small copper cup, dented and polished bright: Junior Canoe Cup, H. Vale, age twelve. It's the only thing in the room not set square to the wall.");
+            var paddle = new GameObject("CrackedPaddle").transform; paddle.SetParent(s, false);
+            paddle.position = new Vector3(-15.4f, 1.6f, iz1 - 0.05f); paddle.rotation = Quaternion.Euler(0f, 0f, -20f);
+            var shaft = Piece("Shaft", Meshes.Box(0.05f, 1.0f, 0.04f, 1f), mWood, paddle); shaft.transform.localPosition = new Vector3(0f, 0f, 0f);
+            var blade = Piece("Blade", Meshes.Box(0.18f, 0.4f, 0.03f, 1f), mWood, paddle); blade.transform.localPosition = new Vector3(0f, -0.45f, 0f);
+            var twine = Piece("Twine", Meshes.Box(0.2f, 0.04f, 0.04f, 1f), Lit(CityTex.Cloth(), C(200, 180, 130)), paddle); twine.transform.localPosition = new Vector3(0f, -0.36f, 0f);
+            LookAt("Look at the paddle", new Vector3(-15.2f, 0f, iz1 - 1.2f), "A child's paddle with a crack down the blade, bound with twine. He finished the race on it.");
+            var map = Piece("RaceMap", Meshes.Quad(0.7f, 0.5f, 0f), Unlit(PersonalTex.RaceMap(), Dim(Color.white), 2002), s);
+            map.transform.position = new Vector3(-11.6f, 1.75f, iz1 - 0.02f); map.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+            LookAt("Look at the race map", new Vector3(-11.6f, 0f, iz1 - 1.2f), "The canal course, drawn in a careful child's hand. One corner says GO WIDE HERE, underlined three times.");
+            Round("Stool", mWood, s, new Vector3(-7.12f, 0f, iz1 - 0.55f), 0.22f, 0.45f, 10, 1f);
+            LBlock("Blanket", Lit(CityTex.Cloth(), C(150, 60, 48)), s, -7.38f, -6.86f, 0.45f, 0.53f, iz1 - 0.8f, iz1 - 0.3f, 1f);
+            LookAt("Look out of the window", new Vector3(-7.12f, 0f, iz1 - 1.3f), "A three-legged stool by the arrow slit, a folded blanket on it. From here you can see the whole causeway.");
+            Merge(s);
+        }
+
         /// <summary>An invisible wall turned yaw degrees: w wide, d deep, from y0 to y1, centred at "at".</summary>
         void RotBarrier(Vector3 at, float yaw, float w, float y0, float y1, float d)
         {
@@ -585,6 +656,36 @@ namespace Aetherweave
             var t = new Texture2D(W, W, TextureFormat.RGBA32, true);
             t.SetPixels32(px); t.wrapMode = TextureWrapMode.Clamp; t.Apply(true);
             return t;
+        }
+
+        /// <summary>A page of the gate ledger: a date line, then rows of square, careful writing in two columns.</summary>
+        public static Texture2D LedgerPage(int side)
+        {
+            var a = CityTex.Load("hector_ledger"); if (a != null) return a;
+            return Paper(68, 92, 60 + side, (x, y, c) =>
+            {
+                int row = (92 - y - 8) / 6, ry = (92 - y - 8) % 6;
+                if (row < 0 || row > 12 || ry < 2 || ry > 3) return c;
+                bool col1 = x > 5 && x < 38 && Mathf.PerlinNoise(x * 0.45f, row * 2.3f + side * 7f) > 0.4f;
+                bool col2 = x > 42 && x < 64 && Mathf.PerlinNoise(x * 0.45f + 9f, row * 2.3f + side * 7f) > 0.45f;
+                if (side == 1 && row > 7) return c;   // today's page isn't full yet
+                return col1 || col2 ? new Color(0.18f, 0.14f, 0.12f) : c;
+            });
+        }
+
+        /// <summary>Hector's childhood race map: a blue canal course with corners, one marked in red.</summary>
+        public static Texture2D RaceMap()
+        {
+            var a = CityTex.Load("hector_race_map"); if (a != null) return a;
+            return Paper(112, 80, 61, (x, y, c) =>
+            {
+                float cx = 56f + Mathf.Sin(y * 0.09f) * 26f;
+                if (Mathf.Abs(x - cx) < 3f && y > 8 && y < 72) c = new Color(0.35f, 0.55f, 0.8f);
+                float d = (new Vector2(x, y) - new Vector2(56f + Mathf.Sin(52 * 0.09f) * 26f + 9f, 52)).magnitude;
+                if (d > 5f && d < 6.5f) c = new Color(0.8f, 0.15f, 0.1f);
+                if (y > 22 && y < 24 && x > 70 && x < 100) c = new Color(0.8f, 0.15f, 0.1f);
+                return c;
+            });
         }
 
         /// <summary>Pip's nightly list: rows of wobbly glyph-names, each followed by a long run of ticks.</summary>

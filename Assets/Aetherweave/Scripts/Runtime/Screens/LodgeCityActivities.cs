@@ -50,7 +50,7 @@ namespace Aetherweave
             new Vector3(4.6f, 0f, 1.2f), new Vector3(-4.6f, 0f, -1.4f), new Vector3(9f, 0f, -10f), new Vector3(-9.5f, 0f, -12.5f),
             new Vector3(34.5f, 0f, -17f), new Vector3(34.5f, 0f, 4.5f), new Vector3(26f, 0f, 1f),
             new Vector3(-26f, 0f, -6f), new Vector3(-25f, 0f, 9f), new Vector3(-26.5f, 0f, 20f),
-            new Vector3(-12f, 0f, -50f), new Vector3(12f, 0f, -50.5f), new Vector3(2.2f, 0f, -31f),
+            new Vector3(-20.5f, 0f, -50.5f), new Vector3(12f, 0f, -50.5f), new Vector3(2.2f, 0f, -31f),
             new Vector3(38.4f, 0f, 17.4f), new Vector3(-32.6f, 0f, -60.6f), new Vector3(-2.5f, 0f, -38f),
             new Vector3(32.5f, 0f, -80f), new Vector3(32.5f, 0f, -91f), new Vector3(-4.5f, 0f, 29f), new Vector3(4.5f, 0f, 30.5f)
         };
@@ -63,6 +63,8 @@ namespace Aetherweave
         {
             // Tezca spends the evening (17:00 to 19:59) in his room, practising speeches at the mirror
             int hour = DateTime.Now.Hour;
+            // Hector closes up the gate at dusk (17:00 to 19:59) in his warden's room in the gatehouse
+            if (id == "hector" && hour >= 17 && hour < 20) return new SpotDef(-9.6f, 0f, -49.6f, 90f, 0.4f);
             // Bram trains in his yard on the mainland at dawn (5:00 to 7:59)
             if (id == "bram" && hour >= 5 && hour < 8) return new SpotDef(BramRing.x - 1f, 0f, BramRing.z, 90f, 0.6f);
             // Pip is in his loft at bedtime (20:00 to 21:59), finding reasons not to sleep

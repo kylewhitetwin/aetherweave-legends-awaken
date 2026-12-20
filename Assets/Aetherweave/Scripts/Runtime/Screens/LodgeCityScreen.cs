@@ -1369,7 +1369,7 @@ namespace Aetherweave
             var bt = new GameObject("MapBoards").transform;
             bt.SetParent(root, false);
             MapBoard(bt, new Vector3(0f, 0f, 11.5f), 180f);     // in the courtyard, north of the fountain, facing the gate
-            MapBoard(bt, new Vector3(-13f, 0f, -48.5f), 0f);    // on the temple plaza, facing the causeway
+            MapBoard(bt, new Vector3(13f, 0f, -48.5f), 0f);     // on the temple plaza, facing the causeway (moved east of it when the gatehouse grew, 20 Dec)
         }
 
         void MapBoard(Transform root, Vector3 at, float yawDeg)
@@ -3155,7 +3155,8 @@ namespace Aetherweave
             var place = s.c.id == "tezca" && InTezcaRoom(s.root.position) ? LodgeLines.TezcaRoom
                       : s.c.id == "reyn" && InReynCamp(s.root.position) ? LodgeLines.ReynCamp
                       : s.c.id == "pip" && InPipLoft(s.root.position) ? LodgeLines.PipLoft
-                      : s.c.id == "bram" && InBramYard(s.root.position) ? LodgeLines.BramYard : LodgeLines.For(s.c.id, tod == Tod.Night);
+                      : s.c.id == "bram" && InBramYard(s.root.position) ? LodgeLines.BramYard
+                      : s.c.id == "hector" && InHectorRoom(s.root.position) ? LodgeLines.HectorRoom : LodgeLines.For(s.c.id, tod == Tod.Night);
             if (place != null) pool.AddRange(place);
             placeCount = pool.Count;
             if (s.c.tapLines != null) foreach (var t in s.c.tapLines) pool.Add(new LodgeLines.Line(MoodOf(t), t));

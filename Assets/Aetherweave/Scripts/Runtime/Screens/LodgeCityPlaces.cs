@@ -19,7 +19,8 @@ namespace Aetherweave
             ChinampaTrip(p);
             NameRoom("Throne Hall", -8.6f, 8.6f, 22.4f, 35.6f);
             NameRoom("Ballgame Court", 31f, 34f, CourtZ0, CourtZ1);
-            NameRoom("Gatehouse Lookout", -11f, -5.4f, -51.2f, -46.8f, 5f, 10f);
+            NameRoom("Gatehouse Lookout", GHx0 - 1.3f, GHx1, GHz0, GHz1, 5f, 10f);
+            NameRoom("Hector's Warden Room", GHx0, GHx1, GHz0, GHz1, -1f, GHRoomH);
         }
 
         // ---------- the throne hall: x -9..9, z 22..36 under your room ----------
@@ -81,34 +82,48 @@ namespace Aetherweave
 
         // ---------- the gatehouse: a tower west of where the causeway meets the plaza, with a stair to its lookout ----------
 
+        const float GHx0 = -16.6f, GHx1 = -5.4f, GHz0 = -52f, GHz1 = -46.8f, GHRoomH = 3.4f, GHDoorZ0 = -50.0f, GHDoorZ1 = -48.8f;
+
         void Gatehouse(Transform root)
         {
             var s = Holder(root, "Gatehouse");
-            const float x0 = -9.6f, x1 = -5.4f, z0 = -51f, z1 = -46.8f, h = 7f;
-            LBlock("Tower", mStone, s, x0, x1, 0f, h, z0, z1, 3f, true);
+            // made bigger for Hector's warden's room (owner, 20 Dec): it grows west, the stair now climbs along the
+            // north edge from the west, and the door is on the east face, toward the causeway
+            const float x0 = GHx0, x1 = GHx1, z0 = GHz0, z1 = GHz1, h = 7f;
+            LBlock("TowerN", mStone, s, x0, -7.3f, 0f, h, z1 - 0.3f, z1, 3f, true);
+            LBlock("TowerN", mStone, s, -6.95f, x1, 0f, h, z1 - 0.3f, z1, 3f, true);
+            LBlock("TowerSlitSill", mStone, s, -7.3f, -6.95f, 0f, 1.2f, z1 - 0.3f, z1, 1f, true);
+            LBlock("TowerSlitHead", mStone, s, -7.3f, -6.95f, 2.2f, h, z1 - 0.3f, z1, 1f, true);
+            LBlock("TowerS", mStone, s, x0, x1, 0f, h, z0, z0 + 0.3f, 3f, true);
+            LBlock("TowerW", mStone, s, x0, x0 + 0.3f, 0f, h, z0, z1, 3f, true);
+            LBlock("TowerE", mStone, s, x1 - 0.3f, x1, 0f, h, z0, GHDoorZ0, 3f, true);
+            LBlock("TowerE", mStone, s, x1 - 0.3f, x1, 0f, h, GHDoorZ1, z1, 3f, true);
+            LBlock("TowerE", mStone, s, x1 - 0.3f, x1, 2.4f, h, GHDoorZ0, GHDoorZ1, 1f, true);
+            LBlock("TowerUpper", mStone, s, x0 + 0.3f, x1 - 0.3f, GHRoomH, h, z0 + 0.3f, z1 - 0.3f, 3f, true);
+            LBlock("RoomFloor", mWood, s, x0 + 0.3f, x1 - 0.3f, 0f, 0.02f, z0 + 0.3f, z1 - 0.3f, 2f);
             LBlock("TowerFret", mFrieze, s, x0 - 0.04f, x1 + 0.04f, h - 0.9f, h - 0.2f, z0 - 0.04f, z1 + 0.04f, 0.7f);
             LBlock("TowerSlab", mStone, s, x0 - 0.15f, x1 + 0.15f, h - 0.02f, h, z0 - 0.15f, z1 + 0.15f, 2f);
-            // the lookout's walls, open on the west by the south corner where the stair arrives
+            // the lookout's walls, open on the west by the north corner where the stair arrives
             LBlock("Parapet", mStone, s, x0 - 0.15f, x1 + 0.15f, h, h + 1.1f, z0 - 0.15f, z0 + 0.1f, 2f, true);
             LBlock("Parapet", mStone, s, x1 - 0.1f, x1 + 0.15f, h, h + 1.1f, z0 - 0.15f, z1 + 0.15f, 2f, true);
             LBlock("Parapet", mStone, s, x0 - 0.15f, x1 + 0.15f, h, h + 1.1f, z1 - 0.1f, z1 + 0.15f, 2f, true);
-            LBlock("Parapet", mStone, s, x0 - 0.15f, x0 + 0.1f, h, h + 1.1f, z0 + 1.9f, z1 + 0.15f, 2f, true);
+            LBlock("Parapet", mStone, s, x0 - 0.15f, x0 + 0.1f, h, h + 1.1f, z0 - 0.15f, z1 - 1.9f, 2f, true);
             for (float x = x0 + 0.2f; x < x1; x += 0.8f)
                 LBlock("Merlon", mStone, s, x - 0.2f, x + 0.2f, h + 1.1f, h + 1.5f, z1 - 0.1f, z1 + 0.15f, 1f);
-            LBlock("Door", Lit(null, C(26, 18, 14)), s, -8f, -7f, 0f, 2.4f, z1 + 0.01f, z1 + 0.05f, 1f);
-            LBlock("DoorLintel", mWood, s, -8.3f, -6.7f, 2.4f, 2.65f, z1, z1 + 0.2f, 1f);
+            LBlock("DoorLintel", mWood, s, x1, x1 + 0.2f, 2.4f, 2.65f, GHDoorZ0 - 0.3f, GHDoorZ1 + 0.3f, 1f);
             Torch(s, new Vector3(-5.6f, 2.8f, z1 + 0.25f), 6f, 0.3f, 0f);
             Banner(s, new Vector3(-7.5f, 6.4f, z1 + 0.17f), 180f);
-            // the stair up the west side, rising south to north to a landing beside the lookout's opening
+            // the stair along the north edge, rising west to east to a landing beside the lookout's opening
             const int steps = 28; const float rise = 0.25f, run = 0.3f;
-            float zs = z0 - steps * run;
+            float xs = x0 - 1.2f - steps * run;
             for (int i = 0; i < steps; i++)
-                LBlock("TowerStep", mStoneDark, s, x0 - 1.2f, x0, 0f, (i + 1) * rise, zs + i * run, zs + (i + 1) * run, 1f, true);
-            LBlock("Landing", mStoneDark, s, x0 - 1.2f, x0, 0f, h, z0, z0 + 1.9f, 2f, true);
-            LBlock("LandingWall", mStone, s, x0 - 1.35f, x0 - 1.2f, h, h + 1.1f, z0, z0 + 1.9f, 1f, true);
-            LBlock("LandingWall", mStone, s, x0 - 1.35f, x0, h, h + 1.1f, z0 + 1.9f, z0 + 2.05f, 1f, true);
-            // two guards at the door: a puma and a coyote soldier
-            for (int k = 0; k < 2; k++) PlaceCitizen(s, k == 0 ? "soldier_puma" : "soldier_coyote", new Vector3(-8.6f + k * 2.2f, 0f, z1 + 0.6f), 0.3f);
+                LBlock("TowerStep", mStoneDark, s, xs + i * run, xs + (i + 1) * run, 0f, (i + 1) * rise, z1 - 1.2f, z1, 1f, true);
+            LBlock("Landing", mStoneDark, s, x0 - 1.2f, x0, 0f, h, z1 - 1.9f, z1, 2f, true);
+            LBlock("LandingWall", mStone, s, x0 - 1.2f, x0, h, h + 1.1f, z1 - 0.15f, z1, 1f, true);
+            LBlock("LandingWall", mStone, s, x0 - 1.2f, x0, h, h + 1.1f, z1 - 2.05f, z1 - 1.9f, 1f, true);
+            // two guards either side of the door: a puma and a coyote soldier
+            for (int k = 0; k < 2; k++) PlaceCitizen(s, k == 0 ? "soldier_puma" : "soldier_coyote", new Vector3(x1 + 0.6f, 0f, k == 0 ? GHDoorZ0 - 0.7f : GHDoorZ1 + 0.7f), 0.3f);
+            BuildHectorRoom(s);
         }
 
         // ---------- the ballgame court: the plaza's east strip, x 29.4..35.6, z -100..-72 ----------
