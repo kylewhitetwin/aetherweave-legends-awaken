@@ -548,7 +548,7 @@ namespace Aetherweave
         /// <summary>The results chamber: a warm glow, a great sun disc turning behind the cards, the title with a small sun,
         /// and (for character summons) the aether thread running behind the cards. The forge burns ember instead.</summary>
         /// <summary>A hero you didn't have yet, or any 5-star: a warm glow breathes around his card and a gleam runs across it.</summary>
-        static void NewGlow(RectTransform card)
+        static void NewGlow(RectTransform card, bool sparkle)
         {
             var glow = UI.Image(card, new Color(1f, 0.84f, 0.42f, 0.85f), UI.Soft, "NewGlow");
             glow.raycastTarget = false;
@@ -557,6 +557,16 @@ namespace Aetherweave
             var le = glow.gameObject.AddComponent<LayoutElement>(); le.ignoreLayout = true;
             glow.gameObject.AddComponent<RelicPulse>();
             Relic.Shimmer(card, 0.35f, 0.6f);
+            var sh = card.GetComponentInChildren<RelicShimmer>();
+            if (sh != null) { sh.period = 2.8f; sh.sweep = 1.2f; sh.phase = Random.value * 2.8f; } // a gleam every few seconds, cards out of step
+            if (sparkle)
+            {
+                var sp = UI.Node("Sparkles", card);
+                UI.Fill(sp);
+                sp.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                var tw = sp.gameObject.AddComponent<RelicSparkles>();
+                tw.count = 9; tw.radius = 150f;
+            }
         }
 
         static void Chamber(RectTransform o, string heading, bool forge = false)
@@ -716,7 +726,7 @@ namespace Aetherweave
                 if (r.hero == null) continue;
                 Widgets.HeroCard(grid, r.hero, null, false, false, r.isNew, false);
                 var cardT = grid.GetChild(grid.childCount - 1);
-                if (r.isNew || r.hero.rarity >= 5) NewGlow((RectTransform)cardT); // new heroes, and every 5-star
+                if (r.isNew || r.hero.rarity >= 5) NewGlow((RectTransform)cardT, r.isNew); // new heroes, and every 5-star; new ones sparkle
                 if (!r.isNew && !string.IsNullOrEmpty(r.dupLabel))
                 {
                     // totem plaque: a small stepped obsidian plaque, clear of the element glyph
