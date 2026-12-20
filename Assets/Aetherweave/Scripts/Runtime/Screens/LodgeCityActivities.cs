@@ -72,7 +72,7 @@ namespace Aetherweave
             if (id == "finn" && HeroCityHours.IsOut(id)) { sp = new SpotDef(99.5f, 0f, 162.6f - NorthCut, 0f, 0.2f); return true; }
             // Garrick at his forge late in the evening (20:00 to 22:59); Durgan lifting stones in the Carving Yard (13:00 to 15:59)
             if (id == "garrick" && HeroCityHours.IsOut(id)) { sp = new SpotDef(63.0f, 0f, -33.4f, 90f, 0.4f); return true; }
-            if (id == "durgan" && HeroCityHours.IsOutAt(id, "The Great Bathhouse")) { sp = new SpotDef(34f, 0.6f, -152.4f + SouthCut, 180f, 0.6f); return true; }   // cannonballs at the Great Bathhouse
+            if (id == "durgan" && HeroCityHours.IsOutAt(id, "The Great Bathhouse")) { sp = new SpotDef(34f, BathFloorY, -126.6f, 180f, 0.6f); return true; }   // cannonballs at the Great Bathhouse
             if (id == "durgan" && HeroCityHours.IsOutAt(id, "The Carving Yard")) { sp = new SpotDef(89.5f, 0f, -50.5f, 0f, 1.0f); return true; }
             // Jasper at home writing in the evening (19:00 to 20:59)
             if (id == "jasper" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-97.4f, 0f, 2.6f, 0f, 0.4f ); return true; }
@@ -98,7 +98,7 @@ namespace Aetherweave
             // Corin opens his clinic in the morning
             if (id == "corin" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-17f, 0f, -155.6f + SouthCut, 0f, 0.4f); return true; }
             // Kesh haggles at the east market in the evening; Aurelian sits on his water steps in the afternoon
-            if (id == "kesh" && HeroCityHours.IsOutAt(id, "The Great Bathhouse")) { sp = new SpotDef(26f, 0.6f, -152.4f + SouthCut, 180f, 0.3f); return true; }   // a soak before the market
+            if (id == "kesh" && HeroCityHours.IsOutAt(id, "The Great Bathhouse")) { sp = new SpotDef(26f, BathFloorY, -126.6f, 180f, 0.3f); return true; }   // a soak before the market
             if (id == "kesh" && HeroCityHours.IsOutAt(id, "The East Ring Market")) { sp = new SpotDef(161f - EastCut, 0f, 32f, 90f, 0.5f); return true; }
             if (id == "aurelian" && HeroCityHours.IsOut(id)) { sp = new SpotDef(174.6f - EastCut, 0f, 65f, 270f, 0.3f); return true; }
             // Elden teaches at the school in the morning (9:00 to 10:59); Thane tends his grove at dawn (5:00 to 6:59)

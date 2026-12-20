@@ -21,15 +21,16 @@ namespace Aetherweave
         static Dictionary<string, BathVisit> bathDay;
         static int bathDayKey = -1, bathRosterCount = -1;
 
-        // places round the pool for bathers (the regulars have their own: Kesh at x 26 and Durgan at x 34 on the front rim)
+        // places in the pool for bathers, standing waist-deep on its floor (owner, 20 Dec: in the water, not round it); the
+        // regulars have their own (Kesh at x 26 and Durgan at x 34, also in the water). The pool: x 23.8..36.2, z -130.2..-125.6.
         static readonly SpotDef[] BathSpots =
         {
-            new SpotDef(23.0f, 0.6f, -152.6f + SouthCut, 180f, 0.2f),
-            new SpotDef(37.0f, 0.6f, -152.6f + SouthCut, 180f, 0.2f),
-            new SpotDef(25.5f, 0.6f, -159.2f + SouthCut, 0f, 0.2f),
-            new SpotDef(34.5f, 0.6f, -159.2f + SouthCut, 0f, 0.2f),
-            new SpotDef(22.4f, 0.6f, -156.0f + SouthCut, 90f, 0.2f),
-            new SpotDef(37.6f, 0.6f, -156.0f + SouthCut, 270f, 0.2f),
+            new SpotDef(28.0f, BathFloorY, -126.6f, 180f, 0.2f),
+            new SpotDef(32.0f, BathFloorY, -126.6f, 180f, 0.2f),
+            new SpotDef(27.0f, BathFloorY, -129.2f, 0f, 0.2f),
+            new SpotDef(33.0f, BathFloorY, -129.2f, 0f, 0.2f),
+            new SpotDef(30.0f, BathFloorY, -127.9f, 90f, 0.2f),
+            new SpotDef(34.2f, BathFloorY, -127.9f, 270f, 0.2f),
         };
 
         /// <summary>Today's bath visits, drawn from the date and the heroes you have.</summary>
