@@ -439,7 +439,7 @@ namespace Aetherweave
 
         RectTransform tabsRow, body;
         float cornerW = 580;
-        static readonly string[] TabNames = { "Stats", "Ascend", "Skills", "Bond & Stories", "Costumes" };
+        static readonly string[] TabNames = { "Stats", "Ascend", "Skills", "Bond & Stories", "Costumes", "Profile" };
 
         /// <summary>Redraws only the tab buttons and the tab's content, so the art (and its idle motion) carries on.</summary>
         void ShowTab()
@@ -452,7 +452,7 @@ namespace Aetherweave
             for (int i = 0; i < TabNames.Length; i++)
             {
                 int k = i;
-                UI.Size(UI.Button(tabsRow, TabNames[i], () => { if (tab == k) return; tab = k; ShowTab(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 22), i == 3 ? 220 : 160, 52);
+                UI.Size(UI.Button(tabsRow, TabNames[i], () => { if (tab == k) return; tab = k; ShowTab(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 22), i == 3 ? 200 : 136, 52);
             }
             var h = Game.Owned(c.id);
             if (h != null) LodgeButton();
@@ -464,6 +464,7 @@ namespace Aetherweave
                 case 2: SkillsTab(content); break;
                 case 3: BondTab(content, h); break;
                 case 4: CostumeTab(content, h); break;
+                case 5: ProfileTab(content, h); break;
             }
         }
 
@@ -687,6 +688,122 @@ namespace Aetherweave
                     UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(200, 60));
                 }
             }
+        }
+
+        // ---------- Profile tab (owner-approved 20 Dec 2026) ----------
+        // Name, species and voice lines always show; the rest opens with bond (see HeroProfiles).
+
+        void ProfileTab(RectTransform p, HeroSave h)
+        {
+            var pr = HeroProfiles.Get(c.id);
+            int bond = h != null ? h.bond : 0;
+            var top = ProfileCard(p, c.name);
+            ProfileLine(top, "Species", pr != null ? pr.species : "Unknown");
+            if (h == null) ProfileLock(top, "Recruit " + c.ShortName + " to learn more about him.");
+            if (pr == null) { VoiceCard(p); return; }
+
+            var basics = ProfileCard(p, "Basics");
+            if (bond >= 1)
+            {
+                ProfileLine(basics, "Age", pr.age);
+                ProfileLine(basics, "Birthday", pr.birthday);
+                ProfileLine(basics, "Height", pr.height);
+                ProfileLine(basics, "Weight", pr.weight);
+                ProfileLine(basics, "Blood type", pr.blood);
+                ProfileLine(basics, "Homeland", pr.homeland);
+                ProfileLine(basics, "Origin", pr.origin);
+            }
+            else ProfileLock(basics, "Unlocks at Bond 1");
+
+            var fav = ProfileCard(p, "Favourites");
+            if (bond >= 2)
+            {
+                ProfileLine(fav, "Food", pr.food);
+                ProfileLine(fav, "Drink", pr.drink);
+                ProfileLine(fav, "Place", pr.place);
+                ProfileLine(fav, "Pastime", pr.pastime);
+            }
+            else ProfileLock(fav, "Unlocks at Bond 2");
+
+            var likes = ProfileCard(p, "Likes & Dislikes");
+            if (bond >= 3)
+            {
+                ProfileLine(likes, "Likes", pr.likes);
+                ProfileLine(likes, "Dislikes", pr.dislikes);
+            }
+            else ProfileLock(likes, "Unlocks at Bond 3");
+
+            var pers = ProfileCard(p, "Personality");
+            if (bond >= 4)
+            {
+                ProfileLine(pers, "Temperament", pr.temperament);
+                ProfileLine(pers, "Fear", pr.fear);
+            }
+            else ProfileLock(pers, "Unlocks at Bond 4");
+
+            var sec = ProfileCard(p, "Secret");
+            if (bond >= 5) ProfileText(sec, pr.secret, true);
+            else ProfileLock(sec, "Unlocks at Bond 5");
+
+            // the Weaver's journal: one entry each at bond 1, 3 and 5
+            var jr = ProfileCard(p, "From the Weaver's journal");
+            int[] need = { 1, 3, 5 };
+            bool any = false;
+            for (int i = 0; i < pr.journal.Length && i < need.Length; i++)
+            {
+                if (bond < need[i]) { ProfileLock(jr, "Next entry unlocks at Bond " + need[i]); break; }
+                ProfileText(jr, pr.journal[i], true); any = true;
+            }
+            if (!any && bond >= 1) ProfileLock(jr, "Nothing written yet");
+
+            VoiceCard(p);
+        }
+
+        /// <summary>His tap lines: tap one to hear it.</summary>
+        void VoiceCard(RectTransform p)
+        {
+            if (c.tapLines == null || c.tapLines.Count == 0) return;
+            var vc = ProfileCard(p, "Voice lines");
+            foreach (var line in c.tapLines)
+            {
+                string l = line;
+                var b = UI.Button(vc, "\u201C" + l + "\u201D", () => { Voice.Speak(c, l); AudioManager.I.Sfx("click"); }, BtnStyle.Dark, 22);
+                UI.Size(b, -1, 58);
+                var bt = b.GetComponentInChildren<Text>();
+                if (bt != null) { bt.alignment = TextAnchor.MiddleLeft; bt.fontStyle = FontStyle.Italic; bt.resizeTextForBestFit = true; bt.resizeTextMinSize = 16; bt.resizeTextMaxSize = bt.fontSize; }
+            }
+        }
+
+        /// <summary>A profile card: a panel with a gold heading; lines stack inside it and it grows to fit.</summary>
+        static RectTransform ProfileCard(RectTransform p, string title)
+        {
+            var card = UI.Panel(p);
+            UI.VLayout(card, 6, 20);
+            var t = UI.Text(card.transform, title, 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Size(t, -1, 40);
+            return card.rectTransform;
+        }
+
+        /// <summary>"Label   value" on one line (wraps if long).</summary>
+        static void ProfileLine(RectTransform card, string label, string value)
+        {
+            var t = UI.Text(card, "<color=#e3b341>" + label + "</color>   " + value, 24, UI.Ink, TextAnchor.UpperLeft);
+            t.horizontalOverflow = HorizontalWrapMode.Wrap;
+        }
+
+        static void ProfileText(RectTransform card, string text, bool italic)
+        {
+            var t = UI.Text(card, text, 24, UI.Ink, TextAnchor.UpperLeft, false, italic ? FontStyle.Italic : FontStyle.Normal);
+            t.horizontalOverflow = HorizontalWrapMode.Wrap;
+        }
+
+        static void ProfileLock(RectTransform card, string text)
+        {
+            var row = Widgets.Row(card, 44, 10);
+            var lk = UI.Image(row, Color.white, Game.DB != null ? Game.DB.MenuIcon("lock") : null, "Lock"); lk.preserveAspect = true; UI.Size(lk, 36, 36);
+            if (lk.sprite == null) lk.gameObject.SetActive(false);
+            var t = UI.Text(row, text, 22, UI.Mute, TextAnchor.MiddleLeft, false, FontStyle.Italic);
+            UI.Size(t, 900, 40);
         }
 
         /// <summary>A line saying which stage opens a part of the hero page.</summary>
