@@ -61,6 +61,15 @@ namespace Aetherweave
             L(Emotion.Embarrassed, "The cup? Junior canoe. Age twelve. I don't mention it. ...Unless asked. You didn't ask. I'll stop."),
         };
 
+        /// <summary>Linden's lines in his herb garden (early morning). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] LindenGarden =
+        {
+            L(Emotion.Happy, "Good morning, Weaver! The marigolds were asking about you. Well. I was asking about you. They agreed."),
+            L(Emotion.Neutral, "Water before the sun gets high. Afterward it just runs off and the roots stay thirsty."),
+            L(Emotion.Serious, "Mind the basket, please. Someone in there is very small and very cross."),
+            L(Emotion.Embarrassed, "I talk to the seedlings. Lumen says it's normal. Lumen also talks to his drum, so."),
+        };
+
         /// <summary>His lines for the time of day (null if he has none).</summary>
         public static Line[] For(string id, bool night)
         {

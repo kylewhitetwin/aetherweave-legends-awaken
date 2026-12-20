@@ -950,6 +950,7 @@ namespace Aetherweave
             BuildReynCamp(root);
             BuildPipLoft(root);
             BuildBramYard(root);
+            BuildLindenGarden(root);
 
             // smaller pyramids and a ring of houses on islands around the palace
             Pyramid(far, new Vector3(-105f, -1f, -70f), 30f, 4);
@@ -1002,6 +1003,7 @@ namespace Aetherweave
                     {
                         float x = side * (115f + col * 26f);
                         float z = -90f + row * 30f;
+                        if (side < 0 && row == 2 && col == 0) continue;   // Linden's herb garden stands here (LodgeCityPersonal)
                         Block("Chinampa", (row + col) % 3 == 0 ? crop : field, far, x - 10f, x + 10f, -1.8f, -1.2f, z - 11f, z + 11f, 4f, false);
                         if ((row + col) % 2 == 0)
                             for (int t = 0; t < 4; t++)
@@ -1414,6 +1416,7 @@ namespace Aetherweave
                 new Dest { name = "Royal Gardens", at = new Vector3(0, 0.05f, 86f), yaw = 0f, open = true },
                 new Dest { name = "Temple Plaza", at = new Vector3(0, 0.05f, -44f), yaw = 180f, open = true },
                 new Dest { name = "Sunwheel Room", at = new Vector3(0, TempleTop + 0.05f, TZ + 5f), yaw = 180f, open = true },
+                new Dest { name = "Linden's Herb Garden", at = new Vector3(-115.6f, 0.05f, -21f), yaw = 180f, open = true },
                 new Dest { name = "Bram's Training Yard", at = new Vector3(ShoreX - 4f, 0.05f, -16f), yaw = 270f, open = true },
                 new Dest { name = "The Market (coming soon)", open = false },
                 new Dest { name = "Streets and Canals (coming soon)", open = false },
@@ -3156,7 +3159,8 @@ namespace Aetherweave
                       : s.c.id == "reyn" && InReynCamp(s.root.position) ? LodgeLines.ReynCamp
                       : s.c.id == "pip" && InPipLoft(s.root.position) ? LodgeLines.PipLoft
                       : s.c.id == "bram" && InBramYard(s.root.position) ? LodgeLines.BramYard
-                      : s.c.id == "hector" && InHectorRoom(s.root.position) ? LodgeLines.HectorRoom : LodgeLines.For(s.c.id, tod == Tod.Night);
+                      : s.c.id == "hector" && InHectorRoom(s.root.position) ? LodgeLines.HectorRoom
+                      : s.c.id == "rowan" && InLindenGarden(s.root.position) ? LodgeLines.LindenGarden : LodgeLines.For(s.c.id, tod == Tod.Night);
             if (place != null) pool.AddRange(place);
             placeCount = pool.Count;
             if (s.c.tapLines != null) foreach (var t in s.c.tapLines) pool.Add(new LodgeLines.Line(MoodOf(t), t));

@@ -416,10 +416,12 @@ namespace Aetherweave
             // the West Causeway: from the back of Vesper's alley (the west bank's barrier is open there) to the beach
             Block("Causeway", mStoneDark, st, ShoreX - 0.5f, CwX1, -6f, -0.01f, CwZ0, CwZ1, 3f);
             Block("CausewayTop", mPaving, st, ShoreX - 0.5f, CwX1, -0.01f, 0f, CwZ0, CwZ1, 3f, false);
-            Block("CausewayWallS", mStone, st, ShoreX, CwX1, 0f, 0.5f, CwZ0, CwZ0 + 0.3f, 2f);
+            Block("CausewayWallS", mStone, st, ShoreX, LGx0, 0f, 0.5f, CwZ0, CwZ0 + 0.3f, 2f);   // open at Linden's garden
+            Block("CausewayWallS", mStone, st, LGx1, CwX1, 0f, 0.5f, CwZ0, CwZ0 + 0.3f, 2f);
             Block("CausewayWallN", mStone, st, ShoreX, -53.2f, 0f, 0.5f, CwZ1 - 0.3f, CwZ1, 2f);
             Block("CausewayWallN", mStone, st, -51.6f, CwX1, 0f, 0.5f, CwZ1 - 0.3f, CwZ1, 2f);
-            Barrier(ShoreX, CwX1, 0f, 1.6f, CwZ0 - 0.3f, CwZ0);
+            Barrier(ShoreX, LGx0, 0f, 1.6f, CwZ0 - 0.3f, CwZ0);
+            Barrier(LGx1, CwX1, 0f, 1.6f, CwZ0 - 0.3f, CwZ0);
             Barrier(ShoreX, -53.2f, 0f, 1.6f, CwZ1, CwZ1 + 0.3f);
             Barrier(-51.6f, CwX1, 0f, 1.6f, CwZ1, CwZ1 + 0.3f);
             for (float x = -82f; x > ShoreX + 10f; x -= 32f)
@@ -616,6 +618,139 @@ namespace Aetherweave
             Round("Stool", mWood, s, new Vector3(-7.12f, 0f, iz1 - 0.55f), 0.22f, 0.45f, 10, 1f);
             LBlock("Blanket", Lit(CityTex.Cloth(), C(150, 60, 48)), s, -7.38f, -6.86f, 0.45f, 0.53f, iz1 - 0.8f, iz1 - 0.3f, 1f);
             LookAt("Look out of the window", new Vector3(-7.12f, 0f, iz1 - 1.3f), "A three-legged stool by the arrow slit, a folded blanket on it. From here you can see the whole causeway.");
+            Merge(s);
+        }
+
+        // ---------- Linden's herb garden (owner's choices, 20 Dec): his own raised chinampa plot in the west fields,
+        // beside the West Causeway (entered through a gap in its south wall). Herb beds, a reed drying hut with his
+        // mother's mortar, remedy jars and seeds from home, the night-blooming bed, a fledgling and a three-legged
+        // lizard. He's there 5:00 to 7:59. Lines approved 20 Dec. ----------
+
+        const float LGx0 = -116.6f, LGx1 = -114.6f;                                    // the gap in the causeway's south wall
+        const float LPx0 = -125f, LPx1 = -105f, LPz0 = -41f, LPz1 = CwZ0;               // the plot
+
+        static bool InLindenGarden(Vector3 p) { return p.x > LPx0 && p.x < LPx1 && p.z > LPz0 && p.z < LPz1 && p.y > -1f; }
+
+        void BuildLindenGarden(Transform root)
+        {
+            var s = Holder(root, "LindenGardenShell");
+            Block("LindenPlot", mDirt ?? mSand, s, LPx0, LPx1, -6f, 0f, LPz0, LPz1, 4f);
+            Block("PlotEdge", mWood, s, LPx0, LPx1, -0.4f, 0.12f, LPz0, LPz0 + 0.25f, 2f, false);
+            Block("PlotEdge", mWood, s, LPx0, LPx0 + 0.25f, -0.4f, 0.12f, LPz0, LPz1, 2f, false);
+            Block("PlotEdge", mWood, s, LPx1 - 0.25f, LPx1, -0.4f, 0.12f, LPz0, LPz1, 2f, false);
+            Barrier(LPx0 - 0.3f, LPx0, 0f, 1.6f, LPz0, LPz1); Barrier(LPx1, LPx1 + 0.3f, 0f, 1.6f, LPz0, LPz1); Barrier(LPx0, LPx1, 0f, 1.6f, LPz0 - 0.3f, LPz0);
+            NameRoom("Linden's Herb Garden", LPx0, LPx1, LPz0, LPz1, -1.5f, 4f);
+            AddDistrict("LindenGarden", Rect.MinMaxRect(LPx0 - 50f, LPz0 - 45f, LPx1 + 50f, LPz1 + 45f), BuildLindenGardenInside);
+        }
+
+        void BuildLindenGardenInside(Transform d)
+        {
+            var s = Holder(d, "LindenGardenStatic");
+            var reed = mReed ?? mStraw ?? mWood;
+            var leaf = Lit(null, C(70, 130, 60));
+            var marigold = Lit(null, C(240, 150, 40));
+            var clay = Lit(CityTex.Plaster(), C(176, 110, 76));
+            var cotton = Lit(CityTex.Cloth(), C(238, 234, 224));
+            bool night = tod == Tod.Night || tod == Tod.Dusk;
+            // a path of flat stones from the causeway gap down the middle
+            for (int k = 0; k < 8; k++) { float z = LPz1 - 1f - k * 2.1f; Block("PathStone", mPaving, s, -116.5f, -114.7f, 0f, 0.04f, z - 0.8f, z + 0.8f, 1f, false); }
+            // the herb beds: four raised rows on the east side, herbs and marigolds, a marker at each row's end
+            for (int r = 0; r < 4; r++)
+            {
+                float x = -112.6f + r * 1.9f;
+                Block("HerbBed", mDirt ?? mWood, s, x - 0.55f, x + 0.55f, 0f, 0.22f, -38.5f, -21.5f, 2f, false);
+                for (int k = 0; k < 11; k++)
+                {
+                    bool m = (r == 2);
+                    var plant = Piece(m ? "Marigold" : "Herb", Meshes.Rock(m ? 0.22f : 0.28f, 610 + r * 20 + k, 0.35f), m ? marigold : leaf, s);
+                    plant.transform.position = new Vector3(x, 0.32f, -37.6f + k * 1.5f);
+                }
+                Block("RowMarker", mWood, s, x - 0.06f, x + 0.06f, 0f, 0.6f, -21.4f, -21.3f, 1f, false);
+                Block("MarkerBoard", Lit(CityTex.Wood(), C(220, 200, 160)), s, x - 0.18f, x + 0.18f, 0.42f, 0.6f, -21.42f, -21.36f, 1f, false);
+            }
+            LookAt("Look at the herb beds", new Vector3(-113.6f, 0f, -26f), "Rows of herbs in black lake soil: mint, epazote, marigold, feverfew. Every row has a little wooden marker in careful letters.");
+
+            // the night-blooming bed along the causeway wall: buds by day, white stars after dark
+            Block("NightBed", mDirt ?? mWood, s, -123.6f, -117.6f, 0f, 0.22f, -20.6f, -18.6f, 2f, false);
+            var white = Unlit(null, new Color(1f, 0.98f, 0.92f, 1f), 2455);
+            for (int k = 0; k < 14; k++)
+            {
+                var at = new Vector3(-123.2f + (k % 7) * 0.85f, 0.38f, -20.1f + (k / 7) * 0.95f);
+                var stem = Piece("Stem", Meshes.Rock(0.16f, 640 + k, 0.3f), leaf, s); stem.transform.position = at + new Vector3(0f, -0.08f, 0f);
+                if (night)
+                {
+                    var star = Piece("NightFlower", Meshes.FlatQuad(0.34f, 0.34f), white, s);
+                    star.transform.position = at + new Vector3(0f, 0.1f, 0f); star.transform.rotation = Quaternion.Euler(0f, k * 23f, 0f);
+                }
+                else { var bud = Piece("Bud", Meshes.Rock(0.07f, 660 + k, 0.1f), Lit(null, C(190, 210, 160)), s); bud.transform.position = at + new Vector3(0f, 0.12f, 0f); }
+            }
+            LookAt("Look at the night flowers", new Vector3(-120.6f, 0f, -21.8f), night ? "The buds have opened into white stars, the whole bed of them, and the garden smells like honey." : "A bed of tight green buds. After dark they open into white stars, and the whole garden smells like honey.");
+
+            // the drying hut at the back, open to the east: herbs hanging from the roof, the bench, the shelf
+            float hx0 = -124.4f, hx1 = -118.6f, hz0 = -40.4f, hz1 = -34.4f;
+            Block("HutW", reed, s, hx0, hx0 + 0.2f, 0f, 2.6f, hz0, hz1, 1.5f);
+            Block("HutS", reed, s, hx0, hx1, 0f, 2.6f, hz0, hz0 + 0.2f, 1.5f);
+            Block("HutN", reed, s, hx0, hx1, 0f, 2.6f, hz1 - 0.2f, hz1, 1.5f);
+            Round("HutPost", mWood, s, new Vector3(hx1 - 0.1f, 0f, hz0 + 0.1f), 0.08f, 2.6f, 8, 1f);
+            Round("HutPost", mWood, s, new Vector3(hx1 - 0.1f, 0f, hz1 - 0.1f), 0.08f, 2.6f, 8, 1f);
+            Block("HutRoof", mStraw ?? reed, s, hx0 - 0.3f, hx1 + 0.4f, 2.6f, 2.8f, hz0 - 0.3f, hz1 + 0.3f, 1.5f, false);
+            for (int k = 0; k < 10; k++)
+            {
+                float x = hx0 + 0.8f + (k % 5) * 1.0f, z = hz0 + 1.4f + (k / 5) * 2.8f;
+                Block("String", Lit(null, C(150, 130, 100)), s, x - 0.01f, x + 0.01f, 2.0f, 2.6f, z - 0.01f, z + 0.01f, 1f, false);
+                var bundle = Piece("HerbBundle", Meshes.Rock(0.16f, 680 + k, 0.3f), Lit(null, k % 3 == 0 ? C(120, 110, 60) : C(90, 120, 70)), s);
+                bundle.transform.position = new Vector3(x, 1.85f, z); bundle.transform.localScale = new Vector3(0.8f, 1.6f, 0.8f);
+            }
+            LookAt("Look at the drying hut", new Vector3(hx1 + 1.4f, 0f, -37.4f), "A reed hut hung with bundles of drying herbs, upside down like sleeping bats. It smells green and a little like pepper.");
+            LBlock("Workbench", mWood, s, hx0 + 0.25f, hx0 + 1.0f, 0f, 0.85f, -39.6f, -37.2f, 1f, true);
+            Round("Mortar", mStoneDark, s, new Vector3(hx0 + 0.62f, 0.85f, -38.9f), 0.16f, 0.16f, 12, 1f, false);
+            var pestle = Piece("Pestle", Meshes.Box(0.05f, 0.26f, 0.05f, 1f), mStone, s);
+            pestle.transform.position = new Vector3(hx0 + 0.66f, 1.05f, -38.9f); pestle.transform.rotation = Quaternion.Euler(0f, 0f, 22f);
+            LookAt("Look at the mortar and pestle", new Vector3(hx0 + 1.9f, 0f, -38.9f), "A stone mortar worn into a smooth bowl, and a pestle with a fawn's hoofprint scratched into the handle. It was his mother's.");
+            LBlock("Shelf", mWood, s, hx0 + 0.2f, hx0 + 0.5f, 1.3f, 1.35f, -36.9f, -35.0f, 1f);
+            float[] jar = { 0.08f, 0.09f, 0.08f, 0.14f };
+            for (int k = 0; k < 4; k++) Round("RemedyJar", clay, s, new Vector3(hx0 + 0.35f, 1.35f, -36.7f + k * 0.42f), jar[k], jar[k] * 2.4f, 10, 1f, false);
+            LookAt("Look at the remedy jars", new Vector3(hx0 + 1.6f, 0f, -36.2f), "Clay jars, each one labelled: FEVER. COUGH. BEE STINGS. BRAM. The last one is the biggest.");
+            LBlock("SeedShelf", mWood, s, hx0 + 0.2f, hx0 + 0.5f, 0.75f, 0.8f, -36.9f, -35.0f, 1f);
+            var glass = RenderKit.Lit(null, C(200, 214, 200), 0.85f);
+            for (int k = 0; k < 5; k++)
+            {
+                Round("SeedJar", glass, s, new Vector3(hx0 + 0.35f, 0.8f, -36.75f + k * 0.37f), 0.06f, 0.14f, 8, 1f, false);
+                Round("Wax", Lit(null, C(190, 60, 40)), s, new Vector3(hx0 + 0.35f, 0.94f, -36.75f + k * 0.37f), 0.062f, 0.02f, 8, 1f, false);
+            }
+            LookAt("Look at the seeds from home", new Vector3(hx0 + 1.6f, 0f, -35.4f), "Small jars of seed from his family's field at the forest edge, each sealed with wax. One jar is almost empty.");
+            Round("BandageBasket", Lit(CityTex.Wood(), C(200, 160, 100)), s, new Vector3(hx0 + 1.5f, 0f, -39.6f), 0.3f, 0.3f, 12, 1f, false);
+            for (int k = 0; k < 5; k++)
+            {
+                var roll = Piece("Bandage", Meshes.Cylinder(0.07f, 0.12f, 10, 1f), cotton, s);
+                roll.transform.position = new Vector3(hx0 + 1.4f + (k % 3) * 0.1f, 0.3f + (k / 3) * 0.08f, -39.7f + (k % 2) * 0.12f);
+            }
+            LookAt("Look at the bandages", new Vector3(hx0 + 2.4f, 0f, -39.4f), "Neat rolls of boiled cotton, far more than one small healer could need. He makes more whenever he's worried.");
+
+            // the fledgling in its moss basket on a stool by the hut, and the three-legged lizard on its warm stone
+            Round("BasketStool", mWood, s, new Vector3(-117.4f, 0f, -33.4f), 0.22f, 0.5f, 10, 1f);
+            Round("MossBasket", Lit(CityTex.Wood(), C(190, 150, 90)), s, new Vector3(-117.4f, 0.5f, -33.4f), 0.24f, 0.14f, 12, 1f, false);
+            Round("Moss", Lit(null, C(80, 120, 60)), s, new Vector3(-117.4f, 0.6f, -33.4f), 0.2f, 0.03f, 12, 1f, false);
+            var bird = new GameObject("Fledgling").transform; bird.SetParent(s, false); bird.position = new Vector3(-117.4f, 0.7f, -33.4f);
+            var bb = Piece("Body", Meshes.Rock(0.08f, 700, 0.05f), Lit(null, C(140, 110, 80)), bird); bb.transform.localScale = new Vector3(0.9f, 0.9f, 1.2f);
+            LBlock("Splint", cotton, bird, 0.06f, 0.08f, -0.02f, 0.03f, -0.07f, 0.07f, 1f);
+            var bh = new GameObject("Head").transform; bh.SetParent(bird, false); bh.localPosition = new Vector3(0f, 0.08f, 0.06f);
+            Piece("Head", Meshes.Rock(0.05f, 701, 0.03f), Lit(null, C(150, 120, 90)), bh);
+            LBlock("Beak", Lit(null, C(230, 190, 60)), bh, -0.012f, 0.012f, -0.01f, 0.01f, 0.04f, 0.08f, 1f);
+            critters.Add(new Critter { t = bh, home = bh.localPosition, phase = 1.1f, hen = false });
+            LookAt("Look at the fledgling", new Vector3(-116.2f, 0f, -33.4f), "A fledgling in a basket of moss, one wing bound in a tiny splint. It opens its beak at you like you owe it breakfast.");
+            var stone = new Vector3(-108.4f, 0f, -39.4f);
+            Round("WarmStone", mStone, s, stone, 0.5f, 0.12f, 12, 1f, false);
+            var liz = new GameObject("Lizard").transform; liz.SetParent(s, false); liz.position = stone + new Vector3(0f, 0.16f, 0f); liz.rotation = Quaternion.Euler(0f, 40f, 0f);
+            var green = Lit(null, C(110, 150, 70));
+            LBlock("LizardBody", green, liz, -0.05f, 0.05f, 0f, 0.05f, -0.14f, 0.14f, 1f);
+            LBlock("LizardTail", green, liz, -0.02f, 0.02f, 0f, 0.03f, -0.36f, -0.14f, 1f);
+            var lh = new GameObject("LizardHead").transform; lh.SetParent(liz, false); lh.localPosition = new Vector3(0f, 0.02f, 0.16f);
+            LBlock("Head", green, lh, -0.04f, 0.04f, -0.02f, 0.03f, 0f, 0.08f, 1f);
+            for (int l = 0; l < 3; l++) LBlock("Leg", green, liz, l == 1 ? 0.05f : -0.08f, l == 1 ? 0.08f : -0.05f, -0.02f, 0.01f, l == 2 ? -0.1f : 0.08f, l == 2 ? -0.06f : 0.12f, 1f);
+            critters.Add(new Critter { t = lh, home = lh.localPosition, phase = 2.7f, hen = false });
+            LookAt("Look at the lizard", stone + new Vector3(1.1f, 0f, 0.4f), "A lizard sunning itself on a warm stone. It has three legs and doesn't seem to have noticed.");
+            Torch(s, new Vector3(hx1 + 0.1f, 2.2f, hz1 - 0.2f), 7f, 0.25f, 0f);
             Merge(s);
         }
 

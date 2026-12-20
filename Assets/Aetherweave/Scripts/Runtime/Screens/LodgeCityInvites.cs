@@ -46,6 +46,8 @@ namespace Aetherweave
             new Outing { id = "bram_yard", name = "Dawn training at Bram's yard", place = "Bram's Training Yard", bondNeeded = 3, dawnOnly = true, you = new Vector3(BramRing.x + 1.4f, 0f, BramRing.z), youFace = 270f, him = new Vector3(BramRing.x - 1.2f, 0f, BramRing.z), hisFace = 90f },
             // night watch on the gatehouse lookout with Hector (approved 20 Dec)
             new Outing { id = "hector_watch", name = "Night watch with Hector", place = "Gatehouse Lookout", bondNeeded = 3, nightOnly = true, you = new Vector3(-8.2f, 7f, -48.2f), youFace = 120f, him = new Vector3(-6.4f, 7f, -49.6f), hisFace = -60f },
+            // the night garden with Linden, in his herb garden in the west fields (approved 20 Dec)
+            new Outing { id = "linden_garden", name = "The night garden with Linden", place = "Linden's Herb Garden", bondNeeded = 3, nightOnly = true, you = new Vector3(-118.8f, 0f, -22.8f), youFace = 290f, him = new Vector3(-120.8f, 0f, -22.2f), hisFace = 20f },
             new Outing { id = "pip_loft", name = "Bedtime at Pip's loft", place = "Pip's Loft", bondNeeded = 3, nightOnly = true, you = new Vector3(39.4f, LoftY, -36.2f), youFace = 235f, him = new Vector3(37.4f, LoftY, -37.2f), hisFace = 55f },
             new Outing { id = "fav_tezca", name = "His favourite place", place = "The Sunwheel Ledge", bondNeeded = 5, you = new Vector3(-8.5f, TempleTop, -68.6f), youFace = 90f, him = new Vector3(-6.6f, TempleTop, -69.4f), hisFace = -90f },
             new Outing { id = "fav_rowan", name = "His favourite place", place = "The Garden at Night", bondNeeded = 5, nightOnly = true, you = new Vector3(-14f, 0f, 6.9f), youFace = 90f, him = new Vector3(-12f, 0f, 7.0f), hisFace = -90f },
