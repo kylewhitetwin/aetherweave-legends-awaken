@@ -54,7 +54,7 @@ namespace Aetherweave
             WallStair(st, true, -WallX, -21f, -1);            // west: south of the gate (the canoe to Bram's yard runs north of the causeway)
             // (the west ring's garden strip is the stair's landing now, LodgeCityRing)
             WallStair(st, true, WallX, -3f, 1);              // east: north of the gate
-            Block("StairLink", mStoneDark, st, WallX - 1.5f, WallX, -6f, 0f, EcZ1, -3f, 2f); Barrier(WallX - 1.8f, WallX - 1.5f, 0f, 1.6f, EcZ1, -3f);
+            Block("StairLink", mStoneDark, st, WallX - 1.5f, WallX, -6f, 0f, EcZ1, -3f, 2f);   // (the east ring's stair apron runs up beside it)
             WallStair(st, false, WallZN, 5f, 1);             // north: east of the gate
             // (the north ring's stair apron is the north stair's landing now, LodgeCityRingNorth)
             WallStair(st, false, WallZS, 5f, 1);             // south: east of the gate
@@ -184,10 +184,12 @@ namespace Aetherweave
             // East: from the market's east edge to the East gate, then steps down onto the first field
             Block("EastCauseway", mStoneDark, st, MX1, WallX + WallThick + 4f, -6f, -0.01f, EcZ0, EcZ1, 3f);
             Block("EastCausewayTop", mPaving, st, MX1, WallX + WallThick + 4f, -0.01f, 0f, EcZ0, EcZ1, 3f, false);
-            Block("EastCausewayWall", mStone, st, MX1, WallX + WallThick + 4f, 0f, 0.5f, EcZ0, EcZ0 + 0.3f, 2f);
-            Block("EastCausewayWall", mStone, st, MX1, WallX - 1.5f, 0f, 0.5f, EcZ1 - 0.3f, EcZ1, 2f);   // open at the east stair's landing
-            Block("EastCausewayWall", mStone, st, WallX, WallX + WallThick + 4f, 0f, 0.5f, EcZ1 - 0.3f, EcZ1, 2f);
-            Barrier(MX1, WallX + WallThick + 4f, 0f, 1.6f, EcZ0 - 0.3f, EcZ0); Barrier(MX1, WallX - 1.5f, 0f, 1.6f, EcZ1, EcZ1 + 0.3f); Barrier(WallX, WallX + WallThick + 4f, 0f, 1.6f, EcZ1, EcZ1 + 0.3f);
+            // its walls are open where the east ring's lane and courtyards (x 154..170) and quay walk (174..177) meet it, and on
+            // the north where the stair apron runs up to the wall
+            foreach (var r in CutRuns(MX1, WallX + WallThick + 4f, new[] { new Vector2(154f, 170f), new Vector2(174f, 177f) }))
+            { Block("EastCausewayWall", mStone, st, r.x, r.y, 0f, 0.5f, EcZ0, EcZ0 + 0.3f, 2f); Barrier(r.x, r.y, 0f, 1.6f, EcZ0 - 0.3f, EcZ0); }
+            foreach (var r in CutRuns(MX1, WallX + WallThick + 4f, new[] { new Vector2(154f, 170f), new Vector2(174f, WallX) }))
+            { Block("EastCausewayWall", mStone, st, r.x, r.y, 0f, 0.5f, EcZ1 - 0.3f, EcZ1, 2f); Barrier(r.x, r.y, 0f, 1.6f, EcZ1, EcZ1 + 0.3f); }
             float fx = WallX + WallThick + 4f;   // 190: the steps run down to the field's edge at 195
             for (int i = 0; i < 4; i++) Block("FieldStep", mStone, st, fx + i * 1.25f, fx + (i + 1) * 1.25f, -1.6f, -(i + 1) * 0.3f, EcZ0, EcZ1, 1f);
             Barrier(fx, FieldX0, -1.6f, 0.6f, EcZ0 - 0.3f, EcZ0); Barrier(fx, FieldX0, -1.6f, 0.6f, EcZ1, EcZ1 + 0.3f);

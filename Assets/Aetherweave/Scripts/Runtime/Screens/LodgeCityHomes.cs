@@ -93,6 +93,12 @@ namespace Aetherweave
                 case "marrek":   // a sea chest, carved boats, a map of the lake, his father's compass
                     QuarterProps.Marrek(this, hs, hw, d, h, t, tx);
                     break;
+                case "kesh":   // backgammon mid-game, a teapot, cloth from the night market, a scale
+                    QuarterProps.Kesh(this, hs, hw, d, h, t, tx);
+                    break;
+                case "aurelian":   // shells and sea glass, a jug of cold water, the crown-cloth he won't wear, a rain chime
+                    QuarterProps.Aurelian(this, hs, hw, d, h, t, tx);
+                    break;
                 case "brannoc":   // his bakery: the oven, loaves on a rack, flour sacks, his grandmother's recipes
                     QuarterProps.Brannoc(this, hs, hw, d, h, t, tx);
                     break;

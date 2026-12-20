@@ -665,7 +665,7 @@ namespace Aetherweave
             // quays: open on the west at the bridge from Pip's stable (z -36..-32) and the two from the temple plaza
             QuayX(st, q.x0, q.x1, q.z1, true);
             QuayX(st, q.x0, q.x1, q.z0, false);
-            QuayZ(st, q.x1, q.z0, q.z1, true);
+            foreach (var r in CutRuns(q.z0, q.z1, REQuarterBridges)) QuayZ(st, q.x1, r.x, r.y, true);   // open at the bridges from the east ring
             QuayZ(st, q.x0, q.z0, -114f, false); QuayZ(st, q.x0, -110f, -58f, false); QuayZ(st, q.x0, -54f, -36f, false); QuayZ(st, q.x0, -32f, q.z1, false);
             for (int k = 0; k < 2; k++)
             {
@@ -852,7 +852,7 @@ namespace Aetherweave
             QuayX(st, q.x0, NEDockX0, q.z1, true);
             foreach (var r in CutRuns(NEDockX1, q.x1, RNQuarterBridges)) QuayX(st, r.x, r.y, q.z1, true);   // open at the bridge from the north ring
             QuayX(st, q.x0, q.x1, q.z0, false);
-            QuayZ(st, q.x1, q.z0, q.z1, true);
+            foreach (var r in CutRuns(q.z0, q.z1, REQuarterBridges)) QuayZ(st, q.x1, r.x, r.y, true);   // open at the bridges from the east ring
             QuayZ(st, q.x0, 10f, q.z1, false);   // (the south street band z 6..10 is where the bridge lands)
             HumpBridgeX(st, MX1, q.x0, 6f);
             // the dock: planks out into the lake on posts, a wider platform at the end for the shrine
@@ -1185,6 +1185,35 @@ namespace Aetherweave
                 s.LookAt("Look at the sea chest", hs.TransformPoint(new Vector3(hw - t - 0.85f, 0f, 2.3f)), "A battered sea chest with a brass band. It has two bottoms. Possibly three. Marrek won't say.");
                 s.LookAt("Look at the model boats", hs.TransformPoint(new Vector3(-hw + t + 1.1f, 0f, 1.6f)), "Tiny carved boats along the shelf, every one a ship he once sailed on. One is painted black and has no name.");
                 s.LookAt("Look at the compass", hs.TransformPoint(new Vector3(tx, 0f, d - t - 2.2f)), "A brass compass, old and dented. The needle still points true. It was his father's, the only thing that came back from the wreck.");
+            }
+
+            public static void Kesh(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
+            {
+                // a backgammon board mid-game, a teapot and small glasses, rolls of cloth and a scale from the night market
+                var board = s.Piece("Backgammon", Meshes.FlatQuad(0.6f, 0.45f), Lit(CityTex.Wood(), C(170, 120, 70)), hs);
+                board.transform.position = hs.TransformPoint(new Vector3(tx, 0.81f, d - t - 1.1f));
+                for (int k = 0; k < 10; k++)
+                {
+                    var piece = s.Piece("Checker", Meshes.Rock(0.03f, 1990 + k, 0.05f), Lit(null, k % 2 == 0 ? C(240, 235, 220) : C(40, 30, 30)), hs);
+                    piece.transform.position = hs.TransformPoint(new Vector3(tx - 0.25f + (k % 5) * 0.12f, 0.83f, d - t - 1.25f + (k / 5) * 0.3f));
+                }
+                s.Round("Teapot", Lit(null, C(190, 160, 90)), hs, hs.TransformPoint(new Vector3(tx + 0.45f, 0.8f, d - t - 0.8f)), 0.1f, 0.18f, 10, 1f, false);
+                for (int k = 0; k < 3; k++) s.LBlock("ClothRoll", Lit(CityTex.Cloth(), k == 0 ? C(200, 60, 60) : k == 1 ? C(60, 120, 180) : C(220, 180, 60)), hs, -hw + t + 0.1f, -hw + t + 0.4f, 0.1f + k * 0.32f, 0.4f + k * 0.32f, 1.0f, 2.6f, 1f, false);
+                s.LBlock("ScaleBeam", s.mWood, hs, hw - t - 0.9f, hw - t - 0.3f, 1.1f, 1.14f, 1.2f, 1.24f, 1f, false);
+                s.LBlock("ScalePost", s.mWood, hs, hw - t - 0.62f, hw - t - 0.58f, 0f, 1.1f, 1.2f, 1.24f, 1f, false);
+            }
+
+            public static void Aurelian(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
+            {
+                // shells and sea glass on the sill, a jug of plain cold water, a folded crown-cloth he won't wear, a rain chime
+                for (int k = 0; k < 6; k++)
+                {
+                    var sh = s.Piece("Shell", Meshes.Rock(0.05f, 2000 + k, 0.3f), Lit(null, k % 2 == 0 ? C(240, 220, 210) : C(120, 200, 190)), hs);
+                    sh.transform.localPosition = new Vector3(-hw + t + 0.5f + k * 0.3f, 1.0f, 0.3f);
+                }
+                s.Round("WaterJug", Lit(CityTex.Plaster(), C(170, 110, 76)), hs, hs.TransformPoint(new Vector3(tx + 0.3f, 0.8f, d - t - 0.8f)), 0.11f, 0.3f, 10, 1f, false);
+                s.LBlock("CrownCloth", Lit(CityTex.Cloth(), C(120, 40, 140)), hs, hw - t - 0.9f, hw - t - 0.3f, 0f, 0.12f, d - t - 0.9f, d - t - 0.4f, 1f, false);
+                for (int k = 0; k < 4; k++) s.LBlock("RainChime", Lit(null, C(150, 190, 200)), hs, -0.3f + k * 0.2f, -0.27f + k * 0.2f, h - 1.0f - (k % 2) * 0.2f, h - 0.3f, 0.6f, 0.63f, 1f, false);
             }
 
             public static void Brannoc(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)

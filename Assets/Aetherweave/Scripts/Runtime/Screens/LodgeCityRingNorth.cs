@@ -70,8 +70,8 @@ namespace Aetherweave
                     // round the dock's courtyard gap: the courtyards' ends and the lane's edge either side of the dock
                     RBarrier(sd, 12f, 24f, RNDock.x - 0.3f, RNDock.x); RBarrier(sd, 12f, 24f, RNDock.y, RNDock.y + 0.3f);
                     RBarrier(sd, 23.7f, 24f, RNDock.x, NEDockX0 - 2f); RBarrier(sd, 23.7f, 24f, NEDockX1 + 2f, RNDock.y);
-                    // the east ends, until the east side joins them
-                    RBarrier(sd, 0f, 8f, v1, v1 + 0.3f); RBarrier(sd, 12f, 28f, c1, c1 + 0.3f);
+                    // the courtyards' east end (the strip and the lane run on into the east side's)
+                    RBarrier(sd, 12f, 24f, c1, c1 + 0.3f);
                 }
                 // the cross lanes' footbridges over the family canal
                 foreach (var cl in RNCrossLanes)
