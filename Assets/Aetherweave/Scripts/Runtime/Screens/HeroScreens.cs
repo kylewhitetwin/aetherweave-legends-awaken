@@ -338,9 +338,16 @@ namespace Aetherweave
             }
             var st = AscensionUI.Stars(frame.transform, c, 38);
             UI.Place(st, new Vector2(0, 0), new Vector2(0, 0), new Vector2(22, 20), new Vector2(c.rarity * 39, 38));
-            // art viewer: tap the art, or the button
+            // tap the art: he says his next line (the bubble below) with a little bounce; View art opens the art viewer
             int cos = own ? h.costume : 0;
-            UI.Click(art, () => ArtViewer.Show(c, cos));
+            UI.Click(art, () =>
+            {
+                if (c.tapLines == null || c.tapLines.Count == 0) return;
+                AudioManager.I.Sfx("click");
+                NextLine();
+                var at = art != null ? art.transform : null;
+                UI.Tween(0.28f, k => { if (at != null) { float b = 1f + 0.05f * Mathf.Sin(k * Mathf.PI); at.localScale = new Vector3(b, b, 1); } });
+            }, false);
             var view = UI.Button(frame.transform, "View art", () => ArtViewer.Show(c, cos), BtnStyle.Dark, 20);
             UI.Place(view.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-14, 16), new Vector2(150, 48));
             // previous / next hero in the list you came from
