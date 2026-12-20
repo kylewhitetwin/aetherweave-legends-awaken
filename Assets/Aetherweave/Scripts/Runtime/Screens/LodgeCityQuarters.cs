@@ -806,6 +806,188 @@ namespace Aetherweave
             MapBoard(live, new Vector3(96f, 0f, -92f), 270f);
         }
 
+        // =====================================================================
+        // the fishers' and boatbuilders' quarter (north-east, x 60..150, z 6..150), built 20 Dec
+        // =====================================================================
+
+        static readonly Rect NEPlaza = Rect.MinMaxRect(88f, 122f, 108f, 146f);       // the dock plaza, open to the lake on the north
+        static readonly Rect NEPyramid = Rect.MinMaxRect(64f, 94f, 88f, 118f);       // the old north-east landmark on its platform
+        const float NEDockX0 = 94f, NEDockX1 = 102f, NEDockZ1 = 164f;                // the dock out into the lake, the shrine at its end
+        static GridQuarter neQ;
+        static GridQuarter NEQ()
+        {
+            if (neQ != null) return neQ;
+            neQ = new GridQuarter
+            {
+                x0 = 60f, x1 = 150f, z1 = 150f, z0 = 6f,
+                bands = GridBands(150f, 5),
+                streetsX = new[] { 60f, 84f, 108f, 132f, 146f },
+                cuts = new[] { NEPlaza, NEPyramid },
+                special = new[]
+                {
+                    new QSpecial(146f, 74f, 10f, "boatshed"),   // the boatbuilder's shed, open to the north quay
+                    new QSpecial(146f, 122f, 8f, "nets"),       // the net-mender's, on the north quay
+                    new QSpecial(122f, 76f, 7f, "marrek"),      // Marrek's home, facing the street at z 118..122
+                },
+                seed = 2039, hMin = 3.0f, hVar = 2.4f,
+            };
+            return neQ;
+        }
+
+        static bool InMarrekHome(Vector3 p) { return p.x > 72.5f && p.x < 79.5f && p.z > 122f && p.z < 129f && p.y < 3f; }
+        static bool InNetMenders(Vector3 p) { return p.x > 118f && p.x < 126f && p.z > 139f && p.z < 146f && p.y < 3f; }
+        static bool OnFishersDock(Vector3 p) { return p.x > NEDockX0 - 2f && p.x < NEDockX1 + 2f && p.z > 150f && p.z < NEDockZ1 + 1f; }
+
+        void BuildQuarterNE(Transform root)
+        {
+            var q = NEQ();
+            var s = Holder(root, "FishersQuarterShell");
+            var st = Holder(s, "FishersQuarterGround");
+            GridGround(st, q);
+            Block("PlazaFloor", mPaving, st, NEPlaza.xMin, NEPlaza.xMax, -6f, 0f, NEPlaza.yMin, NEPlaza.yMax, 3f);
+            Block("PyramidPlatform", mStone, st, NEPyramid.xMin, NEPyramid.xMax, -6f, 0f, NEPyramid.yMin, NEPyramid.yMax, 3f);
+            Pyramid(st, new Vector3(76f, 0f, 106f), 20f, 3);
+            Barrier(65.8f, 86.2f, 0f, 3f, 95.8f, 116.2f);
+            // quays: the north one open where the dock runs out, the west one open at the humped bridge from the market
+            QuayX(st, q.x0, NEDockX0, q.z1, true); QuayX(st, NEDockX1, q.x1, q.z1, true);
+            QuayX(st, q.x0, q.x1, q.z0, false);
+            QuayZ(st, q.x1, q.z0, q.z1, true);
+            QuayZ(st, q.x0, 10f, q.z1, false);   // (the south street band z 6..10 is where the bridge lands)
+            HumpBridgeX(st, MX1, q.x0, 6f);
+            // the dock: planks out into the lake on posts, a wider platform at the end for the shrine
+            Block("Dock", mWood, st, NEDockX0, NEDockX1, -0.4f, 0f, q.z1, NEDockZ1 - 6f, 1f);
+            Block("DockEnd", mWood, st, NEDockX0 - 2f, NEDockX1 + 2f, -0.4f, 0f, NEDockZ1 - 6f, NEDockZ1, 1f);
+            for (float z = q.z1 + 2f; z < NEDockZ1; z += 3f)
+                for (int side = 0; side < 2; side++)
+                {
+                    float x = z < NEDockZ1 - 6f ? (side == 0 ? NEDockX0 + 0.2f : NEDockX1 - 0.2f) : (side == 0 ? NEDockX0 - 1.8f : NEDockX1 + 1.8f);
+                    Round("DockPost", mWood, st, new Vector3(x, -2.4f, z), 0.14f, 3.0f, 8, 1f, false);
+                }
+            Barrier(NEDockX0 - 0.3f, NEDockX0, 0f, 1.6f, q.z1, NEDockZ1 - 6f); Barrier(NEDockX1, NEDockX1 + 0.3f, 0f, 1.6f, q.z1, NEDockZ1 - 6f);
+            Barrier(NEDockX0 - 2.3f, NEDockX0 - 2f, 0f, 1.6f, NEDockZ1 - 6f, NEDockZ1); Barrier(NEDockX1 + 2f, NEDockX1 + 2.3f, 0f, 1.6f, NEDockZ1 - 6f, NEDockZ1);
+            Barrier(NEDockX0 - 2f, NEDockX1 + 2f, 0f, 1.6f, NEDockZ1, NEDockZ1 + 0.3f);
+            Barrier(NEDockX0 - 2f, NEDockX0, 0f, 1.6f, NEDockZ1 - 6.3f, NEDockZ1 - 6f); Barrier(NEDockX1, NEDockX1 + 2f, 0f, 1.6f, NEDockZ1 - 6.3f, NEDockZ1 - 6f);
+            Merge(st);
+            NameRoom("The Fishers' Quarter", q.x0, q.x1, q.z0, q.z1, -1.5f, 12f);
+            NameRoom("The Fishers' Dock", NEDockX0 - 2f, NEDockX1 + 2f, q.z1, NEDockZ1, -1.5f, 6f);
+            var far = GridFar(s, q, "FishersQuarterFar", C(214, 196, 168));
+            var d = AddDistrict("FishersQuarter", Rect.MinMaxRect(q.x0 - 30f, q.z0 - 20f, q.x1 + 40f, NEDockZ1 + 30f), BuildQuarterNEInside);
+            d.far = far;
+        }
+
+        /// <summary>A footbridge along x from x0 to x1 (4 m wide from z0) that humps over a canoe route.</summary>
+        void HumpBridgeX(Transform st, float x0, float x1, float z0)
+        {
+            float len = x1 - x0, run = Mathf.Min(1.8f, len * 0.3f), stepD = run / 6f, top = 1.2f;
+            Block("BridgeFoot", mStone, st, x0, x0 + 0.1f, -0.4f, 0.05f, z0, z0 + 4f, 1f);
+            for (int i = 0; i < 6; i++)
+            {
+                float y = (i + 1) * top / 6f;
+                Block("HumpStep", mStone, st, x0 + i * stepD, x0 + (i + 1) * stepD, y - 0.25f, y, z0, z0 + 4f, 1f);
+                Block("HumpStep", mStone, st, x1 - (i + 1) * stepD, x1 - i * stepD, y - 0.25f, y, z0, z0 + 4f, 1f);
+            }
+            Block("HumpTop", mStone, st, x0 + run, x1 - run, 0.8f, top, z0, z0 + 4f, 1f);
+            Block("HumpRail", mStone, st, x0 + run, x1 - run, top, top + 0.6f, z0, z0 + 0.3f, 1f);
+            Block("HumpRail", mStone, st, x0 + run, x1 - run, top, top + 0.6f, z0 + 3.7f, z0 + 4f, 1f);
+            Barrier(x0, x1, 0f, top + 1.6f, z0 - 0.3f, z0); Barrier(x0, x1, 0f, top + 1.6f, z0 + 4f, z0 + 4.3f);
+        }
+
+        void BuildQuarterNEInside(Transform d)
+        {
+            var q = NEQ();
+            var st = Holder(d, "FishersQuarterStatic");
+            var live = Holder(d, "FishersQuarterLive");
+            // weathered waterside houses: pale blue-grey, driftwood, faded ochre
+            Color[] walls = { C(196, 206, 210), C(214, 200, 176), C(206, 214, 204), C(226, 206, 170), C(190, 186, 176) };
+            var plaster = CityTex.Load("plaster_wall");
+            var mats = new Material[walls.Length];
+            for (int i = 0; i < walls.Length; i++) mats[i] = plaster != null ? Surface("plaster_wall", null, Color.white, 4f, Color.Lerp(walls[i], Color.white, 0.55f)) : Lit(CityTex.Plaster(), walls[i]);
+            int detail = Quality >= 1 ? 1 : 0, n = 0;
+            foreach (var h in GridHouses(q))
+            {
+                var wm = mats[n++ % mats.Length];
+                if (h.special == "boatshed") { BoatShed(st, live, h); continue; }
+                if (h.special != null) { HeroHome(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.special); continue; }
+                House(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.seed, detail, true);
+            }
+            BuildNEPlaza(st, live);
+            PlaceCitizen(live, "fisherman_otter", new Vector3(98f, 0f, 156f), 2f);
+            PlaceCitizen(live, "fisherman_cormorant", new Vector3(92f, 0f, 140f), 3f);
+            PlaceCitizen(live, "merchant_armadillo", new Vector3(120f, 0f, 64f), 3f);
+            Merge(st);
+        }
+
+        /// <summary>The boatbuilder's shed: a roof on posts over a log being hollowed into a canoe, adzes, shavings.</summary>
+        void BoatShed(Transform st, Transform live, HouseSlot h)
+        {
+            var y = new GameObject("BoatShed").transform; y.SetParent(st, false); y.position = h.front; y.rotation = Quaternion.Euler(0f, h.yaw, 0f);
+            float hw = h.w * 0.5f;
+            LBlock("ShedBack", mWood, y, -hw, hw, 0f, 3.2f, h.d - 0.3f, h.d, 1.5f, true);
+            LBlock("ShedSide", mWood, y, -hw, -hw + 0.3f, 0f, 3.2f, 1.5f, h.d, 1.5f, true);
+            LBlock("ShedSide", mWood, y, hw - 0.3f, hw, 0f, 3.2f, 1.5f, h.d, 1.5f, true);
+            for (int k = 0; k < 2; k++) LBlock("ShedPost", mWood, y, (k == 0 ? -hw : hw - 0.25f), (k == 0 ? -hw + 0.25f : hw), 0f, 3.2f, 0f, 0.25f, 1f, true);
+            LBlock("ShedRoof", mStraw ?? mWood, y, -hw - 0.3f, hw + 0.3f, 3.2f, 3.45f, -0.4f, h.d + 0.3f, 1.5f);
+            LBlock("ShedFloor", mWood, y, -hw + 0.3f, hw - 0.3f, 0f, 0.03f, 0f, h.d - 0.3f, 2f);
+            // the log on trestles, half of it hollowed into a canoe
+            for (int k = 0; k < 2; k++) LBlock("Trestle", mWood, y, -2.6f + k * 4.6f, -2.3f + k * 4.6f, 0f, 0.6f, 2.6f, 4.4f, 1f, true);
+            var log = Piece("Log", Meshes.Cylinder(0.55f, 6.4f, 14, 1f), Lit(CityTex.Wood(), C(140, 96, 60)), y);
+            log.transform.localPosition = new Vector3(-3.2f, 1.15f, 3.5f); log.transform.localRotation = Quaternion.Euler(0f, 0f, -90f);
+            LBlock("Hollow", Lit(CityTex.Wood(), C(190, 150, 100)), y, -0.4f, 3.0f, 1.55f, 1.72f, 3.15f, 3.85f, 1f);
+            for (int k = 0; k < 8; k++)
+            {
+                var sh = Piece("Shaving", Meshes.Rock(0.08f, 1100 + k, 0.4f), Lit(CityTex.Wood(), C(214, 180, 130)), y);
+                sh.transform.localPosition = new Vector3(-2f + k * 0.55f, 0.05f, 2.4f + (k % 3) * 0.6f);
+            }
+            for (int k = 0; k < 3; k++) LBlock("Adze", mWood, y, hw - 0.5f, hw - 0.42f, 1.0f + k * 0.4f, 1.3f + k * 0.4f, h.d - 0.6f, h.d - 0.35f, 1f);
+            NameRoom("The Boatbuilder's Shed", Mathf.Min(h.a.x, h.b.x), Mathf.Max(h.a.x, h.b.x), Mathf.Min(h.a.z, h.b.z), Mathf.Max(h.a.z, h.b.z));
+        }
+
+        void BuildNEPlaza(Transform st, Transform live)
+        {
+            var c = new Vector3(98f, 0f, 134f);
+            var jade = mJade ?? Lit(null, C(60, 150, 110));
+            // the lake shrine at the end of the dock: a jade figure on a stepped base, offerings of fish and flowers
+            var sh = new Vector3(98f, 0f, NEDockZ1 - 2.6f);
+            LBlock("ShrineStep", mStone, st, sh.x - 1.6f, sh.x + 1.6f, 0f, 0.3f, sh.z - 1.6f, sh.z + 1.6f, 1f, true);
+            LBlock("ShrineStep", mStone, st, sh.x - 1.1f, sh.x + 1.1f, 0.3f, 0.6f, sh.z - 1.1f, sh.z + 1.1f, 1f, true);
+            var fig = Piece("LakeFigure", Meshes.Rock(0.55f, 1110, 0.08f), jade, st);
+            fig.transform.position = sh + new Vector3(0f, 1.3f, 0f); fig.transform.localScale = new Vector3(0.8f, 1.5f, 0.8f);
+            var head = Piece("LakeFigureHead", Meshes.Rock(0.32f, 1111, 0.06f), jade, st);
+            head.transform.position = sh + new Vector3(0f, 2.3f, 0f);
+            for (int k = 0; k < 5; k++)
+            {
+                var fish = Piece("OfferingFish", Meshes.Rock(0.12f, 1120 + k, 0.1f), Lit(null, C(150, 170, 180)), st);
+                fish.transform.position = sh + new Vector3(-0.8f + k * 0.4f, 0.65f, -1.0f); fish.transform.localScale = new Vector3(0.6f, 0.4f, 1.6f);
+                var fl = Piece("OfferingFlower", Meshes.Rock(0.1f, 1130 + k, 0.3f), Lit(null, C(240, 150, 40)), st);
+                fl.transform.position = sh + new Vector3(-0.8f + k * 0.4f, 0.65f, 1.0f);
+            }
+            Brazier(live, sh + new Vector3(-2.4f, 0f, -1.2f), 1.0f);
+            // the plaza: nets drying on frames, a fish-cleaning table, a water jar, benches, the map board
+            for (int k = 0; k < 3; k++)
+            {
+                float x = NEPlaza.xMin + 3f + k * 6f;
+                Block("NetFramePost", mWood, st, x - 0.08f, x + 0.08f, 0f, 2.4f, 140f, 140.16f, 1f, false);
+                Block("NetFramePost", mWood, st, x + 3.4f, x + 3.56f, 0f, 2.4f, 140f, 140.16f, 1f, false);
+                var net = Piece("DryingNet", Meshes.Quad(3.4f, 2.0f, 1.2f), Lit(CityTex.Cloth(), C(120, 110, 90)), st);
+                net.transform.position = new Vector3(x + 1.74f, 0.2f, 140.08f);
+            }
+            LBlock("CleaningTable", mWood, st, c.x - 1.6f, c.x + 1.6f, 0f, 0.85f, c.z - 0.6f, c.z + 0.6f, 1f, true);
+            for (int k = 0; k < 3; k++)
+            {
+                var fish = Piece("Fish", Meshes.Rock(0.12f, 1140 + k, 0.1f), Lit(null, C(150, 170, 180)), st);
+                fish.transform.position = c + new Vector3(-0.8f + k * 0.7f, 0.9f, 0f); fish.transform.localScale = new Vector3(0.6f, 0.4f, 1.6f);
+            }
+            Round("WaterJar", Lit(CityTex.Plaster(), C(176, 110, 76)), st, c + new Vector3(3f, 0f, 1f), 0.4f, 0.8f, 12, 1f);
+            for (int k = 0; k < 2; k++)
+            {
+                float z = k == 0 ? NEPlaza.yMin + 1.2f : 128f;
+                LBlock("Bench", mWood, st, 94f, 98f, 0f, 0.45f, z - 0.25f, z + 0.25f, 1f, true);
+                AddSeat(new Vector3(96f, 0.45f, z), k == 0 ? 0f : 180f);
+            }
+            NameRoom("The Dock Plaza", NEPlaza.xMin, NEPlaza.xMax, NEPlaza.yMin, NEPlaza.yMax, -1.5f, 6f);
+            MapBoard(live, new Vector3(104f, 0f, 144f), 0f);
+        }
+
         // ---------- the walk-in buildings' own things (called from HeroHome; local space, front at z 0, back at d) ----------
 
         static class QuarterProps
@@ -953,6 +1135,41 @@ namespace Aetherweave
                 s.LookAt("Look at the hearth", hs.TransformPoint(new Vector3(hw - t - 0.9f, 0f, d - t - 2.4f)), "A stone hearth banked with coals that never quite go out. Garrick says a forge left cold forgets what it's for.");
                 s.LookAt("Look at the anvil", hs.TransformPoint(new Vector3(0.2f, 0f, d * 0.5f - 1.2f)), "A dark anvil on an oak stump, its face worn smooth as a pond. There's a dent on one corner from the day he learned to stop showing off.");
                 s.LookAt("Look at the tools", hs.TransformPoint(new Vector3(-hw + t + 1.1f, 0f, 2.6f)), "Tongs, hammers and punches hung in order of size. Not one weapon among them.");
+            }
+
+            public static void Nets(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t)
+            {
+                // nets heaped and hung everywhere, floats on strings, a bench with a half-mended net across it
+                for (int k = 0; k < 3; k++)
+                {
+                    var net = s.Piece("HungNet", Meshes.Quad(1.4f, 2.2f, -1.1f), Lit(CityTex.Cloth(), C(120, 110, 90)), hs);
+                    net.transform.localPosition = new Vector3(-hw + t + 0.8f + k * 1.5f, h - 0.4f, d - t - 0.15f);
+                }
+                var heap = s.Piece("NetHeap", Meshes.Rock(0.7f, 1150, 0.3f), Lit(CityTex.Cloth(), C(130, 118, 96)), hs);
+                heap.transform.localPosition = new Vector3(hw - t - 1.0f, 0.25f, 1.6f); heap.transform.localScale = new Vector3(1.3f, 0.5f, 1.1f);
+                s.LBlock("MendingBench", s.mWood, hs, -1.2f, 1.2f, 0f, 0.6f, d * 0.5f - 0.3f, d * 0.5f + 0.3f, 1f, true);
+                var half = s.Piece("HalfMended", Meshes.FlatQuad(2.2f, 1.0f), Lit(CityTex.Cloth(), C(140, 126, 100)), hs);
+                half.transform.localPosition = new Vector3(0f, 0.62f, d * 0.5f);
+                for (int k = 0; k < 6; k++)
+                {
+                    var fl = s.Piece("Float", Meshes.Rock(0.08f, 1160 + k, 0.05f), Lit(CityTex.Wood(), C(200, 160, 100)), hs);
+                    fl.transform.localPosition = new Vector3(-hw + t + 0.5f, 1.2f + k * 0.2f, 1.0f);
+                }
+            }
+
+            public static void Marrek(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
+            {
+                // a sea chest, little carved boats on the shelf, a map of the lake, his father's brass compass on the table
+                s.LBlock("SeaChest", Lit(CityTex.Wood(), C(110, 76, 50)), hs, hw - t - 1.4f, hw - t - 0.3f, 0f, 0.55f, 0.8f, 1.5f, 1f, true);
+                s.LBlock("ChestBand", Lit(null, C(150, 120, 70)), hs, hw - t - 1.42f, hw - t - 0.28f, 0.3f, 0.36f, 0.78f, 1.52f, 1f);
+                for (int k = 0; k < 4; k++)
+                {
+                    var boat = s.Piece("ModelBoat", Meshes.Box(0.08f, 0.06f, 0.3f, 1f), Lit(CityTex.Wood(), C(160, 110, 70)), hs);
+                    boat.transform.localPosition = new Vector3(-hw + t + 0.18f, 1.34f, 1.0f + k * 0.4f);
+                }
+                var map = s.Piece("LakeMap", Meshes.Quad(0.9f, 0.6f, 0f), Lit(CityTex.Plaster(), C(226, 214, 186)), hs);
+                map.transform.localPosition = new Vector3(0f, 1.7f, d - t - 0.02f); map.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+                s.Round("Compass", Lit(null, C(190, 150, 70)), hs, hs.TransformPoint(new Vector3(tx, 0.8f, d - t - 1.1f)), 0.09f, 0.04f, 14, 1f, false);
             }
 
             public static void Ozric(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)

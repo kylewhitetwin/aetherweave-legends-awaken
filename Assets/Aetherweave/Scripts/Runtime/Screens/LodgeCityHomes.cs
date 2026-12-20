@@ -58,7 +58,7 @@ namespace Aetherweave
             LBlock("Lintel", mWood, hs, -0.95f, 0.95f, 2.42f, 2.68f, -0.2f, 0.02f, 1f);
             if (w > 3.6f) { WindowFrame(hs, -hw + 0.95f, 2.3f); WindowFrame(hs, hw - 0.95f, 2.3f); }
             // inside: bed at the back left, table at the back right, a shelf, a rug, a lamp
-            bool workshop = owner == "potter" || owner == "weaver" || owner == "lanterns" || owner == "feathers" || owner == "jeweller" || owner == "garrick";
+            bool workshop = owner == "potter" || owner == "weaver" || owner == "lanterns" || owner == "feathers" || owner == "jeweller" || owner == "garrick" || owner == "nets";
             float bx = -hw + t + 1.0f;
             if (!workshop) {
             LBlock("Bed", mWood, hs, bx - 0.8f, bx + 0.8f, 0f, 0.45f, d - t - 2.2f, d - t - 0.1f, 1f, true);
@@ -86,6 +86,12 @@ namespace Aetherweave
                     break;
                 case "jeweller":   // a little furnace, jade and gold on the bench, a banded chest
                     QuarterProps.Jeweller(this, hs, hw, d, h, t);
+                    break;
+                case "nets":   // the net-mender's: nets hung and heaped, floats on a string, a half-mended net on the bench
+                    QuarterProps.Nets(this, hs, hw, d, h, t);
+                    break;
+                case "marrek":   // a sea chest, carved boats, a map of the lake, his father's compass
+                    QuarterProps.Marrek(this, hs, hw, d, h, t, tx);
                     break;
                 case "garrick":   // his forge: the hearth, bellows, an anvil on a stump, tools on the wall
                     QuarterProps.Garrick(this, hs, hw, d, h, t);
@@ -133,7 +139,7 @@ namespace Aetherweave
             // its name, for the place title when you step in
             var c0 = hs.TransformPoint(new Vector3(-hw, 0f, 0f)); var c1 = hs.TransformPoint(new Vector3(hw, 0f, d));
             var who = Game.DB.Character(owner);
-            string roomName = owner == "potter" ? "The Potter's Workshop" : owner == "weaver" ? "The Weaver's Workshop" : owner == "lanterns" ? "Toma's Lantern Workshop" : owner == "feathers" ? "The Feather-worker's" : owner == "jeweller" ? "The Jeweller's" : owner == "garrick" ? "Garrick's Forge" : (who != null ? who.ShortName : owner) + "'s Home";
+            string roomName = owner == "potter" ? "The Potter's Workshop" : owner == "weaver" ? "The Weaver's Workshop" : owner == "lanterns" ? "Toma's Lantern Workshop" : owner == "feathers" ? "The Feather-worker's" : owner == "jeweller" ? "The Jeweller's" : owner == "garrick" ? "Garrick's Forge" : owner == "nets" ? "The Net-mender's" : (who != null ? who.ShortName : owner) + "'s Home";
             NameRoom(roomName, Mathf.Min(c0.x, c1.x) + 0.2f, Mathf.Max(c0.x, c1.x) - 0.2f, Mathf.Min(c0.z, c1.z) + 0.2f, Mathf.Max(c0.z, c1.z) - 0.2f);
         }
 
