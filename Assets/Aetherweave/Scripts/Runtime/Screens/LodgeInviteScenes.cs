@@ -2500,6 +2500,7 @@ namespace Aetherweave
                 case "griff/bath": case "griff/room": return "3-3";
                 case "marrek/bath": case "marrek/room": return "4-3";
                 case "brannoc/bath": case "brannoc/room": return "5-3";
+                case "reyn/canoe": case "reyn/room": return "1-2";
             }
             return null;
         }
