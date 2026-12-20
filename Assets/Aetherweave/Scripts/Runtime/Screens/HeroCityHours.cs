@@ -36,6 +36,7 @@ namespace Aetherweave
             new Entry("brannoc", 5, 7, "Brannoc's Bakery", "brannoc_bakery"),
             new Entry("griff", 15, 17, "Griff's Home", "griff_stew"),
             new Entry("ishan", 21, 23, "The Star Platform", "ishan_platform"),
+            new Entry("corin", 7, 10, "Corin's Clinic", "corin_bath"),
             new Entry("kesh", 18, 20, "The East Ring Market", "kesh_market"),
             new Entry("aurelian", 14, 16, "Aurelian's Water Steps", "aurelian_steps"),
         };

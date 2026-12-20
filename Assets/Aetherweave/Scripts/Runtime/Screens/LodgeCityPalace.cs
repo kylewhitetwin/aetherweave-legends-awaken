@@ -99,7 +99,7 @@ namespace Aetherweave
 
         void BuildPalaceGrounds(Transform root)
         {
-            districts.Clear(); cageBirds.Clear(); fish.Clear(); smokers.Clear(); glowMat = null; huitzi = null;
+            districts.Clear(); cageBirds.Clear(); fish.Clear(); smokers.Clear(); bathSteam.Clear(); glowMat = null; huitzi = null;
             PalaceMaterials();
             blockBevel = PalaceBevel;
             var shell = Holder(root, "PalaceShell");
@@ -1224,6 +1224,7 @@ namespace Aetherweave
             UpdatePalaceLife(dt);
             UpdateCritters(dt);
             UpdateWaterGates(dt);
+            UpdateBathSteam(dt);
             if (huitzi != null && huitzi.gameObject.activeInHierarchy)
             {
                 float t = Time.time;

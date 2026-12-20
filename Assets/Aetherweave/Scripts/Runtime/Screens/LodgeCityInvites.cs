@@ -62,6 +62,7 @@ namespace Aetherweave
             // the night garden with Linden, in his herb garden in the west fields (approved 20 Dec)
             new Outing { id = "linden_garden", name = "The night garden with Linden", place = "Linden's Herb Garden", bondNeeded = 3, nightOnly = true, you = new Vector3(-208.8f, 0f, -22.8f), youFace = 290f, him = new Vector3(-210.8f, 0f, -22.2f), hisFace = 20f },
             // the potters' quarter: tea at Ozric's (evening) and lantern-making at Toma's workshop (daylight), approved 20 Dec
+            new Outing { id = "corin_bath", name = "Doctor's orders with Corin", place = "The Great Bathhouse", bondNeeded = 3, dayOnly = true, you = new Vector3(28.8f, 0.6f, -152.4f), youFace = 180f, him = new Vector3(31.2f, 0.6f, -152.4f), hisFace = 180f },
             new Outing { id = "kesh_market", name = "A haggling lesson with Kesh", place = "The East Ring Market", bondNeeded = 3, nightOnly = true, you = new Vector3(161f, 0f, 30.8f), youFace = 0f, him = new Vector3(161f, 0f, 33.2f), hisFace = 180f },
             new Outing { id = "aurelian_steps", name = "Cold water with Aurelian", place = "Aurelian's Water Steps", bondNeeded = 3, dayOnly = true, you = new Vector3(174.8f, 0f, 63.9f), youFace = 270f, him = new Vector3(174.8f, 0f, 66.1f), hisFace = 270f },
             new Outing { id = "brannoc_bakery", name = "The first loaves with Brannoc", place = "Brannoc's Bakery", bondNeeded = 3, dawnOnly = true, you = new Vector3(-44.8f, 0f, 163.2f), youFace = 90f, him = new Vector3(-42.8f, 0f, 163.2f), hisFace = 270f },

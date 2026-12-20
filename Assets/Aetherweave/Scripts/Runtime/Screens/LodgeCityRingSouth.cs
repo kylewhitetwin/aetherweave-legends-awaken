@@ -83,6 +83,16 @@ namespace Aetherweave
             BuildGreatBathhouse(st, s, sd);
             Merge(st);
             NameRoom("The South Ring", -WallX, WallX, WallZS, WallZS + 32f, -1.5f, 6f);
+            // pigeons waiting on the stair apron
+            for (int k = 0; k < 5; k++)
+            {
+                var bird = new GameObject("Pigeon").transform; bird.SetParent(s, false);
+                var home = sd.P(2.2f + (k % 3) * 0.9f, 6f + k * 1.1f, 0f); bird.position = home;
+                var body = Piece("Body", Meshes.Rock(0.13f, 2300 + k, 0.1f), Lit(null, C(140, 140, 150)), bird); body.transform.localPosition = new Vector3(0f, 0.13f, 0f); body.transform.localScale = new Vector3(0.8f, 0.8f, 1.2f);
+                var head = Piece("Head", Meshes.Rock(0.06f, 2310 + k, 0.1f), Lit(null, C(90, 110, 120)), bird); head.transform.localPosition = new Vector3(0f, 0.24f, 0.12f);
+                critters.Add(new Critter { t = bird, home = home, phase = k * 1.3f, hen = true });
+            }
+            RingSouthLooks(sd);
 
             float lz = WallZS - WallThick - 3.5f;
             RingCanoeOut(s, sd, -94f, -100f, new[] { new Vector3(-100f, -1.45f, lz), new Vector3(-4.6f, -1.45f, lz) }, new Vector3(-1.6f, 0f, lz), 90f, "To the South Landing");
@@ -95,6 +105,41 @@ namespace Aetherweave
             var dw = AddDistrict("RingSouthWest", Rect.MinMaxRect(-WallX - 20f, WallZS - 30f, 0f, WallZS + 60f), d => BuildRingSouthInside(d, true));
             var de = AddDistrict("RingSouthEast", Rect.MinMaxRect(0f, WallZS - 30f, WallX + 20f, WallZS + 60f), d => BuildRingSouthInside(d, false));
             dw.far = farW; de.far = farE;
+        }
+
+        static bool InCorinClinic(Vector3 p) { return p.x > RSCorin.x && p.x < RSCorin.y && p.z > WallZS + 15f && p.z < WallZS + 22f && p.y < 3f; }
+
+        // steam from the Great Bathhouse's doorways and smoke from its sweat-bath domes
+        readonly List<Vector3> bathSteam = new List<Vector3>();
+        float bathSteamTimer;
+
+        void UpdateBathSteam(float dt)
+        {
+            if (bathSteam.Count == 0 || Settings.BatterySaver || mSoftAdd == null || player == null) return;
+            if ((player.position - bathSteam[0]).sqrMagnitude > 90f * 90f) return;
+            if ((bathSteamTimer -= dt) > 0f) return;
+            bathSteamTimer = Random.Range(0.8f, 1.4f);
+            foreach (var at in bathSteam)
+                Spawn(mSoftAdd, new Color(0.9f, 0.9f, 0.92f, 0.28f), at + new Vector3(Random.Range(-0.3f, 0.3f), 0f, Random.Range(-0.3f, 0.3f)),
+                      new Vector3(Random.Range(-0.1f, 0.1f), 0.6f, Random.Range(-0.1f, 0.1f)), 1.1f, 4f, 1);
+        }
+
+        /// <summary>The south ring's Look spots. Approved by the owner 20 Dec ("The south ring: lines for approval").</summary>
+        void RingSouthLooks(RingSide sd)
+        {
+            float vm = (RSBath.x + RSBath.y) * 0.5f;
+            LookAt("Look at the porch", sd.P(24.6f, vm), "Two great white pillars hold up a lintel of gold fretwork. The banners above them ripple like water.");
+            LookAt("Look at the halls", sd.P(24.6f, RSBath.x + 5f), "Tall white halls, cool inside even at noon. Steam drifts out of the dark doorways, smelling of copal and herbs.");
+            LookAt("Look at the domes", sd.P(24.6f, RSBath.y - 5f), "Round sweat baths sit on the roofs like loaves. A thread of smoke rises from each one.");
+            LookAt("Look at the pool", sd.P(21.6f, vm - 4f, 0.6f), "A raised pool of clear turquoise water. Bathers sit along the rim with their feet in, talking about nothing.");
+            LookAt("Look at the waterfall", sd.P(14.6f, vm + 2.2f, 0.6f), "Water pours from a golden spout into a stone channel, and from there into the pool. The sound fills the whole court.");
+            LookAt("Look at the shrine", sd.P(15f, vm - 2.8f, 0.6f), "Temazcalteci, grandmother of the sweat baths, watches over the court. People thank her on their way out, pink and sleepy.");
+            LookAt("Look at the market stalls", sd.P(22.6f, -50f), "Herbs, honey, clay cups and bathing cloths. Business is best just after the bathhouse opens.");
+            LookAt("Look at the shrine", sd.P(16.2f, (RSMarket.x + RSMarket.y) * 0.5f), "Patecatl, lord of healing herbs, holds a sprig of greenery in a red niche. Corin leaves him a little yarrow every week.");
+            foreach (var h in RingSouthHouses())
+                if (h.special == "court" && h.front.x > 60f) { LookAt("Look at the courtyard", sd.P(19f, h.front.x - 3f), "A young family's yard: a cradle in the shade, a dog asleep in the sun, and a grandmother keeping an eye on both."); break; }
+            LookAt("Look at the clinic door", sd.P(23.2f, (RSCorin.x + RSCorin.y) * 0.5f - 2.5f), "A clean cloth hangs over the door, and a sign says KNOCK. Underneath, in smaller letters: OR JUST COME IN.");
+            LookAt("Look at the pigeons", sd.P(4.2f, 11.5f), "A paved landing at the foot of the gate stair. Pigeons wait here for anyone carrying bread.");
         }
 
         static bool InGreatBathhouse(Vector3 p) { return p.x > RSBath.x && p.x < RSBath.y && p.z > WallZS + 12f && p.z < WallZS + 24f; }
@@ -120,6 +165,7 @@ namespace Aetherweave
                 RBlock(sd, "BathCornice", mStone, st, 12.7f, 22.9f, hallH - 0.2f, hallH + 0.15f, hv.x - 0.3f, hv.y + 0.3f, 2f, false);
                 // a great doorway on the lane, dark inside, under a stepped lintel
                 RBlock(sd, "BathDoor", Lit(null, C(30, 24, 20)), st, 22.6f, 22.68f, 0.6f, 4.2f, (hv.x + hv.y) * 0.5f - 1.2f, (hv.x + hv.y) * 0.5f + 1.2f, 1f, false);
+                bathSteam.Add(sd.P(23f, (hv.x + hv.y) * 0.5f, 3.6f));
                 RBlock(sd, "BathLintel", gold, st, 22.6f, 23f, 4.4f, 4.8f, (hv.x + hv.y) * 0.5f - 1.6f, (hv.x + hv.y) * 0.5f + 1.6f, 1f, false);
                 // two sweat-bath domes (temazcalli) on the roof, with a little smoke-hole each
                 for (int k = 0; k < 2; k++)
@@ -128,6 +174,7 @@ namespace Aetherweave
                     var dome = Piece("Temazcal", Meshes.Rock(1.9f, 2100 + k + (int)hv.x, 0.04f), stuccoW, st);
                     dome.transform.position = c; dome.transform.localScale = new Vector3(1f, 0.75f, 1f);
                     Round("SmokeHole", mStoneDark, st, c + new Vector3(0f, 1.35f, 0f), 0.25f, 0.3f, 10, 1f, false);
+                    bathSteam.Add(c + new Vector3(0f, 1.7f, 0f));
                 }
             }
             // the court: a back wall with a waterfall spout and the shrine, colonnades along front and back, the raised pool

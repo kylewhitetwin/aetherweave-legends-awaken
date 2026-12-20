@@ -71,6 +71,14 @@ namespace Aetherweave
         };
 
         /// <summary>Ozric at home in the potters' quarter (evening). Approved by the owner 20 Dec.</summary>
+        // the south ring, approved by the owner 20 Dec ("The south ring: lines for approval")
+        public static readonly Line[] CorinClinic =
+        {
+            L(Emotion.Serious, "Sit. Show me. No, the other hand. The one you're hiding."),
+            L(Emotion.Neutral, "Bram was here at dawn. Again. I've started keeping a cot with his name on it."),
+            L(Emotion.Serious, "Wash your hands before you touch anything. Yes, even if you're the Weaver."),
+        };
+
         // the east ring, approved by the owner 20 Dec ("The east ring: lines for approval")
         public static readonly Line[] KeshMarket =
         {

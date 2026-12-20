@@ -1200,6 +1200,14 @@ namespace Aetherweave
                 }
                 for (int k = 0; k < 4; k++) s.Round("SalveJar", Lit(CityTex.Plaster(), C(170, 110, 76)), hs, hs.TransformPoint(new Vector3(tx - 0.3f + k * 0.2f, 0.8f, d - t - 0.7f)), 0.06f, 0.12f, 8, 1f, false);
                 s.Round("Basin", Lit(CityTex.Plaster(), C(200, 190, 170)), hs, hs.TransformPoint(new Vector3(-hw + t + 0.6f, 0f, d - t - 0.7f)), 0.35f, 0.8f, 12, 1f);
+                var bear = s.Piece("CarvedBear", Meshes.Rock(0.08f, 2320, 0.15f), Lit(CityTex.Wood(), C(150, 100, 60)), hs);   // on the cot's pillow
+                bear.transform.localPosition = new Vector3(hw - t - 0.55f, 0.6f, 2.6f);
+                s.LBlock("KnockSign", Lit(PersonalTex.LedgerPage(5), Color.white), hs, 0.9f, 1.5f, 1.5f, 1.9f, -0.05f, 0f, 1f, false);   // KNOCK. OR JUST COME IN.
+                // approved 20 Dec ("The south ring: lines for approval")
+                s.LookAt("Look at the cot", hs.TransformPoint(new Vector3(hw - t - 1.6f, 0f, 2.0f)), "A narrow cot with a clean blanket folded at the foot. A small carved bear sits on the pillow.");
+                s.LookAt("Look at the bandages", hs.TransformPoint(new Vector3(-hw + t + 1.2f, 0f, 1.8f)), "Bandages, boiled and folded into perfect squares. Every stack is exactly the same height.");
+                s.LookAt("Look at the yarrow", hs.TransformPoint(new Vector3(0f, 0f, d * 0.5f)), "Bunches of yarrow and chamomile hang drying from the beam. The whole room smells of hay and honey.");
+                s.LookAt("Look at the basin", hs.TransformPoint(new Vector3(-hw + t + 1.3f, 0f, d - t - 1.2f)), "A basin of clean water and a cake of soap, right by the door. Nobody gets past it unwashed.");
             }
 
             public static void Kesh(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)

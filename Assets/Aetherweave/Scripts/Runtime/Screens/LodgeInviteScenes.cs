@@ -3038,6 +3038,19 @@ namespace Aetherweave
 
             d["corin"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The south ring: lines for approval")
+                { "corin_bath", Sc("corin",
+                    "~Corin sits stiffly on the pool's rim, still in his apron, a roll of bandages in one hand.",
+                    "N:I'm here. You asked. I don't see why. Nobody's hurt.",
+                    "~You take the bandages away from him. He looks at his empty hand as if it belongs to someone else.",
+                    "S:At the palace, the healers never rested. If you sat down, someone died. That's what they told us.",
+                    "?I'm starting to think they were wrong. About a lot of things.|How are you, Corin?|Feet in the water. Doctor's orders.",
+                    "1>~He opens his mouth, then shuts it. Nobody has asked him that in a long time.",
+                    "1>H:...Tired. Good. Both. Thank you for asking.",
+                    "2>N:You're not a doctor.",
+                    "2>~He takes his boots off anyway, and sighs as his feet go in.",
+                    "~The waterfall hums. Bathers drift past. For a while, he doesn't say anything at all.",
+                    "E:Don't tell Bram I was here. He'll want to come and get hurt in the pool.") },
                 { "tavern", Sc("corin",
                     "~Corin arrives with his medic's satchel and immediately inspects your hands.",
                     "H:Sit, sit. Let me look at that. ...Oh, you're fine. Sit anyway.",
