@@ -18,6 +18,10 @@ public struct RaycastHit{ public Collider collider; public Vector3 point; }
 public class Collider:Component{}
 public class BoxCollider:Collider{ public Vector3 center, size; }
 public static class Physics{ public static bool Raycast(Ray r,out RaycastHit h,float d){h=new RaycastHit();return false;} }
+public class CapsuleCollider:Collider{ public Vector3 center; public float radius, height; public int direction; }
+public class MeshCollider:Collider{ public Mesh sharedMesh; public bool convex; }
+[Flags] public enum CollisionFlags{None=0,Sides=1,Above=2,Below=4}
+public class CharacterController:Collider{ public float height, radius, stepOffset, slopeLimit, skinWidth; public Vector3 center; public bool isGrounded; public bool enabled; public CollisionFlags Move(Vector3 m){return CollisionFlags.None;} }
     public static class QualitySettings { public static int pixelLightCount = 4; }
     public struct Matrix4x4{ public float m00,m01,m02,m03,m10,m11,m12,m13,m20,m21,m22,m23,m30,m31,m32,m33; public static Matrix4x4 identity{get{return new Matrix4x4();}} public static Matrix4x4 operator*(Matrix4x4 a,Matrix4x4 b){return a;} public Vector3 MultiplyPoint(Vector3 p){return p;} public Vector3 MultiplyVector(Vector3 p){return p;} }
     public static class GL{ public static bool invertCulling; }

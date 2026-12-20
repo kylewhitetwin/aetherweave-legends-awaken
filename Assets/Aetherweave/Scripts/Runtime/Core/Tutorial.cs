@@ -73,7 +73,7 @@ namespace Aetherweave
             {
                 case ScreenId.Summon: return Feature.Summon;
                 case ScreenId.Team: return Feature.BuildTeam;
-                case ScreenId.Interact: case ScreenId.InteractRoom: return Feature.Interact;
+                case ScreenId.Interact: case ScreenId.InteractRoom: case ScreenId.Lodge3D: return Feature.Interact;
                 case ScreenId.Shop: return Feature.Shop;
                 case ScreenId.Events: return Feature.Events; // the tab opens with the festival (1-6); its tower cards stay locked until 2-4
                 case ScreenId.Event: return Feature.Events;

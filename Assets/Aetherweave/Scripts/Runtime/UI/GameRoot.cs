@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory }
+    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D }
 
     /// <summary>Base for every screen. Screens build their UI from code into <see cref="root"/>.</summary>
     public abstract class GameScreen
@@ -425,6 +425,7 @@ namespace Aetherweave
                 case ScreenId.Title: current = new TitleScreen(); break;
                 case ScreenId.Battle3D: current = new Battle3DScreen(); break;
                 case ScreenId.Armory: current = new ArmoryScreen(); break;
+                case ScreenId.Lodge3D: current = new LodgeCityScreen(arg as CharacterData); break;
             }
             // keep the phone awake through battles (Auto can run a long time without a touch)
             Screen.sleepTimeout = id == ScreenId.Battle || id == ScreenId.Battle3D ? SleepTimeout.NeverSleep : SleepTimeout.SystemSetting;
@@ -657,6 +658,8 @@ namespace Aetherweave
             // Save data is set apart: a red-trimmed tablet with a warning glyph
             SettingsHeader(right, "Battle");
             ToggleRow(right, "Ultimate videos", "5-star ultimates play their own video. Skip cuts it short.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
+            SettingsHeader(right, "3D Lodge");
+            ToggleRow(right, "Head bob", "The view bobs gently as you walk in the 3D Lodge.", Settings.HeadBob, v => Settings.HeadBob = v);
             var gap = UI.Node("Gap", right); UI.Size(gap, -1, 20);
             var save = UI.Panel(right, new Color(0.13f, 0.06f, 0.05f, 0.96f));
             UI.Trim(save, UI.BannerRed);
@@ -859,6 +862,7 @@ namespace Aetherweave
             switch (CurrentId)
             {
                 case ScreenId.Battle:
+                case ScreenId.Lodge3D:   // Esc ends a talk first, then leaves (LodgeCityScreen.OnKey)
                     return false;
                 case ScreenId.Title:
                 case ScreenId.Home:

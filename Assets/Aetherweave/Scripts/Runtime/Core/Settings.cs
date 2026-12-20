@@ -16,7 +16,7 @@ namespace Aetherweave
     public static class Settings
     {
         const string P = "aw.set.";
-        static bool loaded, large, fps30, vibration = true, tapFx = true, notifications = true, ultVideos = true;
+        static bool loaded, large, fps30, vibration = true, tapFx = true, notifications = true, ultVideos = true, headBob;
 
         static void Load()
         {
@@ -28,6 +28,7 @@ namespace Aetherweave
             tapFx = PlayerPrefs.GetInt(P + "tapFx", 1) == 1;
             notifications = PlayerPrefs.GetInt(P + "notifications", 1) == 1;
             ultVideos = PlayerPrefs.GetInt(P + "ultVideos", 1) == 1;
+            headBob = PlayerPrefs.GetInt(P + "headBob", 0) == 1;
         }
 
         static void Set(string key, bool v) { PlayerPrefs.SetInt(P + key, v ? 1 : 0); PlayerPrefs.Save(); Apply(); }
@@ -40,6 +41,8 @@ namespace Aetherweave
         public static bool TapEffect { get { Load(); return tapFx; } set { Load(); tapFx = value; Set("tapFx", value); } }
         /// <summary>5-star ultimate videos in battle (off: the drawn cut-in plays instead).</summary>
         public static bool UltimateVideos { get { Load(); return ultVideos; } set { Load(); ultVideos = value; Set("ultVideos", value); } }
+        /// <summary>3D Lodge: the view bobs a little as you walk (off by default, for comfort).</summary>
+        public static bool HeadBob { get { Load(); return headBob; } set { Load(); headBob = value; Set("headBob", value); } }
         public static bool Notifications { get { Load(); return notifications; } set { Load(); notifications = value; Set("notifications", value); PhoneNotify.Init(); } }
 
         /// <summary>Pushes the settings into the running game.</summary>

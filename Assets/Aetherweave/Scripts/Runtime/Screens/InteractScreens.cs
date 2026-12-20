@@ -137,6 +137,9 @@ namespace Aetherweave
             int unread = Game.Unread(c);
             var sb = UI.Button(panel.transform, unread > 0 ? "Read stories  (" + unread + " new)" : "Stories", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }, BtnStyle.Dark, 24);
             UI.Size(sb, -1, 60);
+            // the 3D Lodge (beta): walk the palace of Tonatitlan, starting next to this hero
+            var city = UI.Button(panel.transform, "3D Lodge (Beta)", () => GameRoot.I.Navigate(ScreenId.Lodge3D, c), BtnStyle.Gold, 24);
+            UI.Size(city, -1, 60);
         }
 
         void RefreshHearts()
