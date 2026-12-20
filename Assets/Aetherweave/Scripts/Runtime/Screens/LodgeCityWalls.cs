@@ -14,6 +14,9 @@ namespace Aetherweave
     /// </summary>
     public partial class LodgeCityScreen
     {
+        // "A tighter city" (20 Dec): the west wall came in 42 m (x -182 to -140); the strip x -150..-108 of the old plan was cut
+        // out (filler houses), everything west of it moved 42 m east. WallX is the east wall; WallXW the west.
+        const float WestCut = 42f, WallXW = 182f - WestCut;
         const float WallX = 182f, WallZN = 182f, WallZS = -174f, WallThick = 4f, CityWallH = 7f;
         const float EcZ0 = -10f, EcZ1 = -6f;              // the East Causeway's width (z)
         const float FarmLaneZ = -20f;                     // the farm canoe's lane, through the water gate south of it
@@ -34,8 +37,8 @@ namespace Aetherweave
         static bool OnCityWall(Vector3 p)
         {
             if (p.y < CityWallH - 0.5f) return false;
-            float ax = Mathf.Abs(p.x);
-            return (ax > WallX - 0.2f && ax < WallX + WallThick + 0.2f) || (p.z > WallZN - 0.2f && p.z < WallZN + WallThick + 0.2f) || (p.z < WallZS + 0.2f && p.z > WallZS - WallThick - 0.2f);
+            float ax = Mathf.Abs(p.x), wx = p.x < 0f ? WallXW : WallX;
+            return (ax > wx - 0.2f && ax < wx + WallThick + 0.2f) || (p.z > WallZN - 0.2f && p.z < WallZN + WallThick + 0.2f) || (p.z < WallZS + 0.2f && p.z > WallZS - WallThick - 0.2f);
         }
 
         void BuildWallsAndGates(Transform root)
@@ -46,14 +49,14 @@ namespace Aetherweave
             waterGates.Clear();
             var wg = new Vector2[WaterGateAt.Length];
             for (int k = 0; k < wg.Length; k++) wg[k] = new Vector2(WaterGateAt[k] - WaterGateHalf, WaterGateAt[k] + WaterGateHalf);
-            WallSide(st, s, true, -WallX - WallThick, -WallX, WallZS - WallThick, WallZN + WallThick, -1, WestGates, wg, new Vector2(-29.4f, -27.8f),
+            WallSide(st, s, true, -WallXW - WallThick, -WallXW, WallZS - WallThick, WallZN + WallThick, -1, WestGates, wg, new Vector2(-29.4f, -27.8f),
                 new[] { new Vector2(LTz0, LTz1), new Vector2(LSz0 + 6.8f, LSz0 + 8.4f) });   // Lucien's moon terrace and its stair
             WallSide(st, s, true, WallX, WallX + WallThick, WallZS - WallThick, WallZN + WallThick, 1, EastGates, wg, new Vector2(3.8f, 5.4f));
-            WallSide(st, s, false, WallZN, WallZN + WallThick, -WallX, WallX, 1, NorthGates, wg, new Vector2(11.8f, 13.4f));
-            WallSide(st, s, false, WallZS - WallThick, WallZS, -WallX, WallX, -1, SouthGates, wg, new Vector2(11.8f, 13.4f),
+            WallSide(st, s, false, WallZN, WallZN + WallThick, -WallXW, WallX, 1, NorthGates, wg, new Vector2(11.8f, 13.4f));
+            WallSide(st, s, false, WallZS - WallThick, WallZS, -WallXW, WallX, -1, SouthGates, wg, new Vector2(11.8f, 13.4f),
                 new[] { new Vector2(NTx0, NTx1), new Vector2(NSx0 + 6.8f, NSx0 + 8.4f) });   // Noct's bell tower and its stair
             // the stairs up, beside each gate, on the inside, each with a little landing joining it to its causeway
-            WallStair(st, true, -WallX, -21f, -1);            // west: south of the gate (the canoe to Bram's yard runs north of the causeway)
+            WallStair(st, true, -WallXW, -21f, -1);            // west: south of the gate (the canoe to Bram's yard runs north of the causeway)
             // (the west ring's garden strip is the stair's landing now, LodgeCityRing)
             WallStair(st, true, WallX, -3f, 1);              // east: north of the gate
             Block("StairLink", mStoneDark, st, WallX - 1.5f, WallX, -6f, 0f, EcZ1, -3f, 2f);   // (the east ring's stair apron runs up beside it)
@@ -62,18 +65,18 @@ namespace Aetherweave
             WallStair(st, false, WallZS, 5f, 1);             // south: east of the gate
             // (the south ring's stair apron is the south stair's landing now, LodgeCityRingSouth)
             // the warden's post on the wall top over the West gate: a table, the ledger, a stool
-            LBlock("WardenTable", mWood, st, -WallX - 3.2f, -WallX - 1.6f, CityWallH, CityWallH + 0.8f, -16.6f, -15.4f, 1f, true);
+            LBlock("WardenTable", mWood, st, -WallXW - 3.2f, -WallXW - 1.6f, CityWallH, CityWallH + 0.8f, -16.6f, -15.4f, 1f, true);
             var book = Piece("WestLedger", Meshes.FlatQuad(0.5f, 0.36f), Lit(PersonalTex.LedgerPage(1), Color.white), st);
-            book.transform.position = new Vector3(-WallX - 2.4f, CityWallH + 0.82f, -16f);
-            Round("WardenStool", mWood, st, new Vector3(-WallX - 2.4f, CityWallH, -17.4f), 0.22f, 0.45f, 10, 1f);
-            foreach (var g in new[] { new Vector3(-WallX + 0.6f, 3.4f, -19.6f), new Vector3(WallX - 0.6f, 3.4f, -23.6f), new Vector3(3.6f, 3.4f, WallZN - 0.6f), new Vector3(3.6f, 3.4f, WallZS + 0.6f) })
+            book.transform.position = new Vector3(-WallXW - 2.4f, CityWallH + 0.82f, -16f);
+            Round("WardenStool", mWood, st, new Vector3(-WallXW - 2.4f, CityWallH, -17.4f), 0.22f, 0.45f, 10, 1f);
+            foreach (var g in new[] { new Vector3(-WallXW + 0.6f, 3.4f, -19.6f), new Vector3(WallX - 0.6f, 3.4f, -23.6f), new Vector3(3.6f, 3.4f, WallZN - 0.6f), new Vector3(3.6f, 3.4f, WallZS + 0.6f) })
                 Torch(s, g, 9f, 0.4f, 0f);
             Merge(st);
-            NameRoom("The West Gate", -WallX - WallThick - 1f, -WallX + 2f, -19.5f, -10.5f, -1.5f, 6.5f);
+            NameRoom("The West Gate", -WallXW - WallThick - 1f, -WallXW + 2f, -19.5f, -10.5f, -1.5f, 6.5f);
             NameRoom("The East Gate", WallX - 2f, WallX + WallThick + 1f, -23.5f, -4.5f, -1.5f, 6.5f);
             NameRoom("The North Gate", -3.5f, 3.5f, WallZN - 2f, WallZN + WallThick + 1f, -1.5f, 6.5f);
             NameRoom("The South Gate", -3.5f, 3.5f, WallZS - WallThick - 1f, WallZS + 2f, -1.5f, 6.5f);
-            NameRoom("The City Walls", -WallX - WallThick - 1f, WallX + WallThick + 1f, WallZS - WallThick - 1f, WallZN + WallThick + 1f, CityWallH - 0.5f, CityWallH + 4f);
+            NameRoom("The City Walls", -WallXW - WallThick - 1f, WallX + WallThick + 1f, WallZS - WallThick - 1f, WallZN + WallThick + 1f, CityWallH - 0.5f, CityWallH + 4f);
 
             BuildNewCauseways(s);
         }

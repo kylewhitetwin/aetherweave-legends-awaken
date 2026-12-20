@@ -28,9 +28,9 @@ namespace Aetherweave
             new Band(-124f, -114f, Strip.HousesN), new Band(-128f, -124f, Strip.Canal), new Band(-138f, -128f, Strip.HousesS), new Band(-142f, -138f, Strip.Street),
         };
         // columns, west to east: cross streets (they bridge the canals) and the house segments between them
-        static readonly float[] SWStreetsX0 = { -150f, -128f, -104f, -70f, -48f };   // each street is 4 m wide
-        const float SWx0 = -150f, SWx1 = -44f, SWz0 = -142f, SWz1 = -26f;
-        const float SWReynX = -100f, SWReynZ = -72f;        // east of x -100 and north of z -72 stays open water round Reyn's islet
+        static readonly float[] SWStreetsX0 = { -108f, -90f, -70f, -48f };   // each street is 4 m wide (step 3 of "A tighter city": the west 42 m cut away)
+        const float SWx0 = -108f, SWx1 = -44f, SWz0 = -142f, SWz1 = -26f;
+        const float SWReynX = -86f, SWReynZ = -72f;         // east of x -86 (was -100, before the quarter lost its west strip) and north of z -72 stays open water round Reyn's islet
         static readonly Rect SWPyramid = Rect.MinMaxRect(-100f, -110f, -70f, -86f);   // the quarter's pyramid on its platform
         static readonly Rect SWPlaza = Rect.MinMaxRect(-66f, -110f, -48f, -86f);      // the plaza and its shrine
 
@@ -53,8 +53,8 @@ namespace Aetherweave
 
         // Ozric's home and Toma's workshop (fronts at z -82 facing south, and z -114 facing north; 7 m deep)
         static bool InOzricHome(Vector3 p) { return p.x > -60.5f && p.x < -53.5f && p.z > -82f && p.z < -75f && p.y < 3f; }
-        static bool InJasperHome(Vector3 p) { return p.x > -117.5f && p.x < -110.5f && p.z > -1f && p.z < 6f && p.y < 3f; }
-        static bool InTomaWorkshop(Vector3 p) { return p.x > -117.5f && p.x < -110.5f && p.z > -121f && p.z < -114f && p.y < 3f; }
+        static bool InJasperHome(Vector3 p) { return p.x > -100.5f && p.x < -93.5f && p.z > -1f && p.z < 6f && p.y < 3f; }
+        static bool InTomaWorkshop(Vector3 p) { return p.x > -100.5f && p.x < -93.5f && p.z > -121f && p.z < -114f && p.y < 3f; }
 
         static bool SWIsStreetX(float x) { foreach (var s in SWStreetsX0) if (x >= s && x <= s + 4f) return true; return false; }
 
@@ -98,8 +98,8 @@ namespace Aetherweave
             Barrier(-96.2f, -73.8f, 0f, 3f, -109.2f, -86.8f);   // the pyramid's tiers have no collider of their own
 
             // quays round the outside, open at the bridges
-            // north edge: bridges up to the West Causeway at the two cross streets x -128 and -104
-            QuayX(st, SWx0, -128f, SWz1, true); QuayX(st, -124f, -104f, SWz1, true);
+            // north edge: bridges up to the West Causeway at the two cross streets x -108 and -90
+            QuayX(st, -104f, -90f, SWz1, true);
             foreach (var r in CutRuns(SWx0, SWx1, RSQuarterBridges)) QuayX(st, r.x, r.y, SWz0, false);   // open at the bridges from the south ring
             foreach (var r in CutRuns(SWz0, SWz1, new[] { new Vector2(-114f, -110f), new Vector2(-58f, -54f) })) QuayZ(st, SWx0, r.x, r.y, false);   // open at the bridges from the west ring
             QuayX(st, SWReynX, SWx1, SWReynZ, true);   // facing Reyn's water
@@ -116,7 +116,7 @@ namespace Aetherweave
             }
             for (int k = 0; k < 2; k++)
             {
-                float x0 = k == 0 ? -128f : -104f;
+                float x0 = k == 0 ? -108f : -90f;
                 Block("CausewayBridge", mStone, st, x0, x0 + 4f, -6f, 0f, SWz1, CwZ0, 2f);
                 Block("CausewayBridgeRail", mStone, st, x0, x0 + 0.3f, 0f, 0.6f, SWz1, CwZ0, 1f);
                 Block("CausewayBridgeRail", mStone, st, x0 + 3.7f, x0 + 4f, 0f, 0.6f, SWz1, CwZ0, 1f);
@@ -163,10 +163,10 @@ namespace Aetherweave
         // the walk-in buildings: (band index, x centre, kind)
         static readonly (int band, float x, float w, string kind)[] SWSpecial =
         {
-            (3, -114f, 8f, "potter"),     // the potter's, on the south side of the first canal block, facing the street at z -54
-            (5, -137f, 8f, "weaver"),     // the weaver's, facing north onto that street
+            (3, -97f, 8f, "potter"),     // the potter's, on the south side of the first canal block, facing the street at z -54
+            (5, -97f, 8f, "weaver"),     // the weaver's, facing north onto that street
             (7, -57f, 7f, "ozric"),       // Ozric's home, facing the street at z -82, by the plaza
-            (13, -114f, 7f, "lanterns"),  // Toma's paper-lantern workshop, facing north onto the street at z -114
+            (13, -97f, 7f, "lanterns"),  // Toma's paper-lantern workshop, facing north onto the street at z -114
         };
 
         List<HouseSlot> swHouses;
@@ -241,9 +241,9 @@ namespace Aetherweave
             }
             BuildSWPlaza(st, live);
             // a few people about, no crowds
-            PlaceCitizen(live, "merchant_armadillo", new Vector3(-112f, 0f, -56f), 3f);
+            PlaceCitizen(live, "merchant_armadillo", new Vector3(-97f, 0f, -56f), 3f);
             PlaceCitizen(live, "farmer_deer", new Vector3(-58f, 0f, -96f), 3f);
-            PlaceCitizen(live, "noblewoman_macaw", new Vector3(-136f, 0f, -84f), 4f);
+            PlaceCitizen(live, "noblewoman_macaw", new Vector3(-102f, 0f, -84f), 4f);
             Merge(st);
         }
 
@@ -251,10 +251,10 @@ namespace Aetherweave
         // the feather-workers' and jewellers' quarter (north-west, x -150..-58, z -8..150), built 20 Dec
         // =====================================================================
 
-        const float NWx0 = -150f, NWx1 = -58f, NWz0 = -8f, NWz1 = 150f;
-        static readonly float[] NWStreetsX0 = { -150f, -128f, -104f, -80f, -62f };
-        static readonly Rect NWPlaza = Rect.MinMaxRect(-124f, 94f, -104f, 118f);       // the feathered-serpent shrine and its fountain
-        static readonly Rect NWPyramid = Rect.MinMaxRect(-104f, 94f, -76f, 118f);      // the pyramid platform (with the streets either side)
+        const float NWx0 = -108f, NWx1 = -58f, NWz0 = -8f, NWz1 = 150f;
+        static readonly float[] NWStreetsX0 = { -108f, -86f, -62f };   // step 3 of "A tighter city": the west 42 m cut away
+        static readonly Rect NWPlaza = Rect.MinMaxRect(-104f, 94f, -86f, 118f);        // the feathered-serpent shrine and its fountain
+        static readonly Rect NWPyramid = Rect.MinMaxRect(-86f, 94f, -58f, 118f);       // the pyramid platform (with the streets either side)
         static Band[] nwBands;
 
         static Band[] NWBands()
@@ -293,9 +293,9 @@ namespace Aetherweave
         // walk-in buildings: (front z, x centre, width, kind)
         static readonly (float frontZ, float x, float w, string kind)[] NWSpecial =
         {
-            (38f, -137f, 8f, "feathers"),   // the feather-worker's, facing the street at z 34..38
+            (38f, -97f, 8f, "feathers"),   // the feather-worker's, facing the street at z 34..38
             (62f, -90f, 8f, "jeweller"),    // the jeweller's, facing the street at z 62..66
-            (6f, -114f, 7f, "jasper"),      // Jasper's home, near the bridges from the causeway, facing the street at z 6..10
+            (6f, -97f, 7f, "jasper"),      // Jasper's home, near the bridges from the causeway, facing the street at z 6..10
         };
 
         void BuildQuarterNW(Transform root)
@@ -331,14 +331,14 @@ namespace Aetherweave
             var paint = Lit(CityTex.Plaster(), C(214, 70, 56));
             Block("PlazaFloor", mPaving, st, NWPlaza.xMin, NWPlaza.xMax, -6f, 0f, NWPlaza.yMin, NWPlaza.yMax, 3f);
             Block("PyramidPlatform", mStone, st, NWPyramid.xMin, NWPyramid.xMax, -6f, 0f, NWPyramid.yMin, NWPyramid.yMax, 3f);
-            Pyramid(st, new Vector3(-90f, 0f, 106f), 20f, 3);
-            Barrier(-100.2f, -79.8f, 0f, 3f, 95.8f, 116.2f);
-            // quays: open at the two humped bridges down to the West Causeway (x -128 and -104)
-            QuayX(st, NWx0, -128f, NWz0, false); QuayX(st, -124f, -104f, NWz0, false); QuayX(st, -100f, NWx1, NWz0, false);
+            Pyramid(st, new Vector3(-72f, 0f, 106f), 20f, 3);
+            Barrier(-82.2f, -61.8f, 0f, 3f, 95.8f, 116.2f);
+            // quays: open at the two humped bridges down to the West Causeway (x -108 and -86)
+            QuayX(st, -104f, -86f, NWz0, false); QuayX(st, -82f, NWx1, NWz0, false);
             foreach (var r in CutRuns(NWx0, NWx1, RNQuarterBridges)) QuayX(st, r.x, r.y, NWz1, true);   // open at the bridges from the north ring
             foreach (var r in CutRuns(NWz0, NWz1, new[] { new Vector2(34f, 38f), new Vector2(118f, 122f) })) QuayZ(st, NWx0, r.x, r.y, false);   // open at the bridges from the west ring
             QuayZ(st, NWx1, NWz0, NWz1, true);
-            for (int k = 0; k < 2; k++) HumpBridge(st, k == 0 ? -128f : -104f, CwZ1, NWz0);
+            for (int k = 0; k < 2; k++) HumpBridge(st, k == 0 ? -108f : -86f, CwZ1, NWz0);
             Merge(st);
             NameRoom("The Feather-workers' Quarter", NWx0, NWx1, NWz0, NWz1, -1.5f, 12f);
 
@@ -434,20 +434,20 @@ namespace Aetherweave
                 House(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.seed, detail, true);
             }
             BuildNWPlaza(st, live);
-            PlaceCitizen(live, "nobleman_macaw", new Vector3(-114f, 0f, 36f), 4f);
+            PlaceCitizen(live, "nobleman_macaw", new Vector3(-97f, 0f, 36f), 4f);
             PlaceCitizen(live, "noblewoman_macaw", new Vector3(-92f, 0f, 64f), 4f);
-            PlaceCitizen(live, "merchant_armadillo", new Vector3(-138f, 0f, 120f), 3f);
+            PlaceCitizen(live, "merchant_armadillo", new Vector3(-100f, 0f, 120f), 3f);
             Merge(st);
         }
 
         void BuildNWPlaza(Transform st, Transform live)
         {
-            var c = new Vector3(-114f, 0f, 106f);
+            var c = new Vector3(-95f, 0f, 106f);
             var jade = mJade ?? Lit(null, C(60, 150, 110));
             var red = Lit(CityTex.Plaster(), C(200, 50, 40));
             Color[] plume = { new Color(0.1f, 0.6f, 0.45f, 1f), new Color(0.9f, 0.75f, 0.2f, 1f), new Color(0.8f, 0.2f, 0.15f, 1f), new Color(0.2f, 0.45f, 0.8f, 1f) };
             // the shrine on the plaza's west side: a painted platform, the feathered serpent's head rising from it, plumes all round
-            var sh = new Vector3(-120f, 0f, 106f);
+            var sh = new Vector3(-100.5f, 0f, 106f);
             LBlock("ShrineBase", red, st, sh.x - 2f, sh.x + 2f, 0f, 0.5f, sh.z - 2f, sh.z + 2f, 1f, true);
             LBlock("ShrineBand", jade, st, sh.x - 2.05f, sh.x + 2.05f, 0.3f, 0.45f, sh.z - 2.05f, sh.z + 2.05f, 1f);
             for (int k = 0; k < 5; k++)   // the serpent's body coiling up
@@ -466,7 +466,7 @@ namespace Aetherweave
             }
             Brazier(live, sh + new Vector3(2.6f, 0f, 2.2f), 1.0f);
             LookAt("Look at the shrine", sh + new Vector3(2.8f, 0f, -2.0f), "The feathered serpent, Quetzalcoatl, coils up out of a painted shrine, a ruff of green, gold and red plumes round his head. Children leave him their brightest feathers.");
-            LookAt("Look at the pyramid", new Vector3(-102f, 0f, 106f), "The quarter's own pyramid, three tiers of dark stone with a red shrine on top. On feast days the feather-workers dress it in plumes.");
+            LookAt("Look at the pyramid", new Vector3(-84f, 0f, 106f), "The quarter's own pyramid, three tiers of dark stone with a red shrine on top. On feast days the feather-workers dress it in plumes.");
             // the fountain in the middle: a round basin, still water, a jade spout
             Round("FountainBasin", mStone, st, c, 2.2f, 0.6f, 28, 1f);
             var water = Piece("FountainWater", Meshes.Disc(2.0f, 28, 1f), mPool, st);
@@ -487,11 +487,11 @@ namespace Aetherweave
             for (int k = 0; k < 2; k++)
             {
                 float z = k == 0 ? NWPlaza.yMin + 1.2f : NWPlaza.yMax - 1.2f;
-                LBlock("Bench", mWood, st, -112f, -108f, 0f, 0.45f, z - 0.25f, z + 0.25f, 1f, true);
-                AddSeat(new Vector3(-110f, 0.45f, z), k == 0 ? 0f : 180f);
+                LBlock("Bench", mWood, st, -93f, -89f, 0f, 0.45f, z - 0.25f, z + 0.25f, 1f, true);
+                AddSeat(new Vector3(-91f, 0.45f, z), k == 0 ? 0f : 180f);
             }
             NameRoom("Plaza of the Feathered Serpent", NWPlaza.xMin, NWPlaza.xMax, NWPlaza.yMin, NWPlaza.yMax, -1.5f, 6f);
-            MapBoard(live, new Vector3(-106f, 0f, 100f), 90f);
+            MapBoard(live, new Vector3(-102.5f, 0f, 100f), 90f);
         }
 
         // =====================================================================

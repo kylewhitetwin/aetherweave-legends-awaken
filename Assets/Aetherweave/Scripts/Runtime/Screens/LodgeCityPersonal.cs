@@ -376,7 +376,7 @@ namespace Aetherweave
 
         // "A tighter city" (owner's plan, 20 Dec): the shore came in from x -478 to -252, about 70 m past the west wall, and
         // everything beyond it (the mainland, the hills, the mountain and the far range) came in by the same WestIn.
-        const float WestIn = 226f;
+        const float WestIn = 226f + WestCut;   // and 42 more when the west wall came in (step 3)
         const float ShoreX = -478f + WestIn, CwZ0 = -18.25f, CwZ1 = -14.25f, CwX1 = -50.3f;   // the causeway: x ShoreX..CwX1, z CwZ0..CwZ1
         const float YX0 = ShoreX - 52f, YZ0 = -34f, YZ1 = 14f;                               // the yard's walkable ground: x YX0..ShoreX
         static readonly Vector3 BramRing = new Vector3(ShoreX - 24f, 0f, -8f);
@@ -422,14 +422,14 @@ namespace Aetherweave
             Block("CausewayTop", mPaving, st, ShoreX - 0.5f, CwX1, -0.01f, 0f, CwZ0, CwZ1, 3f, false);
             // the south wall, open at Linden's garden and at the two bridges down into the potters' quarter
             // also open where the west ring's garden strip, quay walk and lane meet it
-            float[] cuts = { ShoreX, LGx0, LGx1, -182f, -174f, -158f, -154f, -128f, -124f, -104f, -100f, CwX1 };
+            float[] cuts = { ShoreX, LGx0, LGx1, -140f, -132f, -116f, -112f, -108f, -104f, -90f, -86f, CwX1 };   // (step 3: the potters' bridges at x -108 and -90)
             for (int k = 0; k + 1 < cuts.Length; k += 2)
             {
                 Block("CausewayWallS", mStone, st, cuts[k], cuts[k + 1], 0f, 0.5f, CwZ0, CwZ0 + 0.3f, 2f);
                 Barrier(cuts[k], cuts[k + 1], 0f, 1.6f, CwZ0 - 0.3f, CwZ0);
             }
             // the north wall, open at the canoe pier and at the two humped bridges up into the feather-workers' quarter
-            float[] cutsN = { ShoreX, -178f, -174f, -158f, -154f, -128f, -124f, -104f, -100f, -53.2f, -51.6f, CwX1 };   // and at the west ring's humped bridges
+            float[] cutsN = { ShoreX, -136f, -132f, -116f, -112f, -108f, -104f, -86f, -82f, -53.2f, -51.6f, CwX1 };   // (step 3: the feather-workers' humps at x -108 and -86)   // and at the west ring's humped bridges
             for (int k = 0; k + 1 < cutsN.Length; k += 2)
             {
                 Block("CausewayWallN", mStone, st, cutsN[k], cutsN[k + 1], 0f, 0.5f, CwZ1 - 0.3f, CwZ1, 2f);
@@ -637,8 +637,8 @@ namespace Aetherweave
         // mother's mortar, remedy jars and seeds from home, the night-blooming bed, a fledgling and a three-legged
         // lizard. He's there 5:00 to 7:59. Lines approved 20 Dec. ----------
 
-        const float LGx0 = -206.6f, LGx1 = -204.6f;                                    // the gap in the causeway's south wall
-        const float LPx0 = -215f, LPx1 = -195f, LPz0 = -41f, LPz1 = CwZ0;               // the plot
+        const float LGx0 = -206.6f + WestCut, LGx1 = -204.6f + WestCut;                                    // the gap in the causeway's south wall
+        const float LPx0 = -215f + WestCut, LPx1 = -195f + WestCut, LPz0 = -41f, LPz1 = CwZ0;               // the plot
 
         static bool InLindenGarden(Vector3 p) { return p.x > LPx0 && p.x < LPx1 && p.z > LPz0 && p.z < LPz1 && p.y > -1f; }
 
@@ -664,11 +664,11 @@ namespace Aetherweave
             var cotton = Lit(CityTex.Cloth(), C(238, 234, 224));
             bool night = tod == Tod.Night || tod == Tod.Dusk;
             // a path of flat stones from the causeway gap down the middle
-            for (int k = 0; k < 8; k++) { float z = LPz1 - 1f - k * 2.1f; Block("PathStone", mPaving, s, -206.5f, -204.7f, 0f, 0.04f, z - 0.8f, z + 0.8f, 1f, false); }
+            for (int k = 0; k < 8; k++) { float z = LPz1 - 1f - k * 2.1f; Block("PathStone", mPaving, s, -206.5f + WestCut, -204.7f + WestCut, 0f, 0.04f, z - 0.8f, z + 0.8f, 1f, false); }
             // the herb beds: four raised rows on the east side, herbs and marigolds, a marker at each row's end
             for (int r = 0; r < 4; r++)
             {
-                float x = -202.6f + r * 1.9f;
+                float x = -202.6f + WestCut + r * 1.9f;
                 Block("HerbBed", mDirt ?? mWood, s, x - 0.55f, x + 0.55f, 0f, 0.22f, -38.5f, -21.5f, 2f, false);
                 for (int k = 0; k < 11; k++)
                 {
@@ -679,14 +679,14 @@ namespace Aetherweave
                 Block("RowMarker", mWood, s, x - 0.06f, x + 0.06f, 0f, 0.6f, -21.4f, -21.3f, 1f, false);
                 Block("MarkerBoard", Lit(CityTex.Wood(), C(220, 200, 160)), s, x - 0.18f, x + 0.18f, 0.42f, 0.6f, -21.42f, -21.36f, 1f, false);
             }
-            LookAt("Look at the herb beds", new Vector3(-203.6f, 0f, -26f), "Rows of herbs in black lake soil: mint, epazote, marigold, feverfew. Every row has a little wooden marker in careful letters.");
+            LookAt("Look at the herb beds", new Vector3(-203.6f + WestCut, 0f, -26f), "Rows of herbs in black lake soil: mint, epazote, marigold, feverfew. Every row has a little wooden marker in careful letters.");
 
             // the night-blooming bed along the causeway wall: buds by day, white stars after dark
-            Block("NightBed", mDirt ?? mWood, s, -213.6f, -207.6f, 0f, 0.22f, -20.6f, -18.6f, 2f, false);
+            Block("NightBed", mDirt ?? mWood, s, -213.6f + WestCut, -207.6f + WestCut, 0f, 0.22f, -20.6f, -18.6f, 2f, false);
             var white = Unlit(null, new Color(1f, 0.98f, 0.92f, 1f), 2455);
             for (int k = 0; k < 14; k++)
             {
-                var at = new Vector3(-213.2f + (k % 7) * 0.85f, 0.38f, -20.1f + (k / 7) * 0.95f);
+                var at = new Vector3(-213.2f + WestCut + (k % 7) * 0.85f, 0.38f, -20.1f + (k / 7) * 0.95f);
                 var stem = Piece("Stem", Meshes.Rock(0.16f, 640 + k, 0.3f), leaf, s); stem.transform.position = at + new Vector3(0f, -0.08f, 0f);
                 if (night)
                 {
@@ -695,10 +695,10 @@ namespace Aetherweave
                 }
                 else { var bud = Piece("Bud", Meshes.Rock(0.07f, 660 + k, 0.1f), Lit(null, C(190, 210, 160)), s); bud.transform.position = at + new Vector3(0f, 0.12f, 0f); }
             }
-            LookAt("Look at the night flowers", new Vector3(-210.6f, 0f, -21.8f), night ? "The buds have opened into white stars, the whole bed of them, and the garden smells like honey." : "A bed of tight green buds. After dark they open into white stars, and the whole garden smells like honey.");
+            LookAt("Look at the night flowers", new Vector3(-210.6f + WestCut, 0f, -21.8f), night ? "The buds have opened into white stars, the whole bed of them, and the garden smells like honey." : "A bed of tight green buds. After dark they open into white stars, and the whole garden smells like honey.");
 
             // the drying hut at the back, open to the east: herbs hanging from the roof, the bench, the shelf
-            float hx0 = -214.4f, hx1 = -208.6f, hz0 = -40.4f, hz1 = -34.4f;
+            float hx0 = -214.4f + WestCut, hx1 = -208.6f + WestCut, hz0 = -40.4f, hz1 = -34.4f;
             Block("HutW", reed, s, hx0, hx0 + 0.2f, 0f, 2.6f, hz0, hz1, 1.5f);
             Block("HutS", reed, s, hx0, hx1, 0f, 2.6f, hz0, hz0 + 0.2f, 1.5f);
             Block("HutN", reed, s, hx0, hx1, 0f, 2.6f, hz1 - 0.2f, hz1, 1.5f);
@@ -739,18 +739,18 @@ namespace Aetherweave
             LookAt("Look at the bandages", new Vector3(hx0 + 2.4f, 0f, -39.4f), "Neat rolls of boiled cotton, far more than one small healer could need. He makes more whenever he's worried.");
 
             // the fledgling in its moss basket on a stool by the hut, and the three-legged lizard on its warm stone
-            Round("BasketStool", mWood, s, new Vector3(-207.4f, 0f, -33.4f), 0.22f, 0.5f, 10, 1f);
-            Round("MossBasket", Lit(CityTex.Wood(), C(190, 150, 90)), s, new Vector3(-207.4f, 0.5f, -33.4f), 0.24f, 0.14f, 12, 1f, false);
-            Round("Moss", Lit(null, C(80, 120, 60)), s, new Vector3(-207.4f, 0.6f, -33.4f), 0.2f, 0.03f, 12, 1f, false);
-            var bird = new GameObject("Fledgling").transform; bird.SetParent(s, false); bird.position = new Vector3(-207.4f, 0.7f, -33.4f);
+            Round("BasketStool", mWood, s, new Vector3(-207.4f + WestCut, 0f, -33.4f), 0.22f, 0.5f, 10, 1f);
+            Round("MossBasket", Lit(CityTex.Wood(), C(190, 150, 90)), s, new Vector3(-207.4f + WestCut, 0.5f, -33.4f), 0.24f, 0.14f, 12, 1f, false);
+            Round("Moss", Lit(null, C(80, 120, 60)), s, new Vector3(-207.4f + WestCut, 0.6f, -33.4f), 0.2f, 0.03f, 12, 1f, false);
+            var bird = new GameObject("Fledgling").transform; bird.SetParent(s, false); bird.position = new Vector3(-207.4f + WestCut, 0.7f, -33.4f);
             var bb = Piece("Body", Meshes.Rock(0.08f, 700, 0.05f), Lit(null, C(140, 110, 80)), bird); bb.transform.localScale = new Vector3(0.9f, 0.9f, 1.2f);
             LBlock("Splint", cotton, bird, 0.06f, 0.08f, -0.02f, 0.03f, -0.07f, 0.07f, 1f);
             var bh = new GameObject("Head").transform; bh.SetParent(bird, false); bh.localPosition = new Vector3(0f, 0.08f, 0.06f);
             Piece("Head", Meshes.Rock(0.05f, 701, 0.03f), Lit(null, C(150, 120, 90)), bh);
             LBlock("Beak", Lit(null, C(230, 190, 60)), bh, -0.012f, 0.012f, -0.01f, 0.01f, 0.04f, 0.08f, 1f);
             critters.Add(new Critter { t = bh, home = bh.localPosition, phase = 1.1f, hen = false });
-            LookAt("Look at the fledgling", new Vector3(-206.2f, 0f, -33.4f), "A fledgling in a basket of moss, one wing bound in a tiny splint. It opens its beak at you like you owe it breakfast.");
-            var stone = new Vector3(-198.4f, 0f, -39.4f);
+            LookAt("Look at the fledgling", new Vector3(-206.2f + WestCut, 0f, -33.4f), "A fledgling in a basket of moss, one wing bound in a tiny splint. It opens its beak at you like you owe it breakfast.");
+            var stone = new Vector3(-198.4f + WestCut, 0f, -39.4f);
             Round("WarmStone", mStone, s, stone, 0.5f, 0.12f, 12, 1f, false);
             var liz = new GameObject("Lizard").transform; liz.SetParent(s, false); liz.position = stone + new Vector3(0f, 0.16f, 0f); liz.rotation = Quaternion.Euler(0f, 40f, 0f);
             var green = Lit(null, C(110, 150, 70));

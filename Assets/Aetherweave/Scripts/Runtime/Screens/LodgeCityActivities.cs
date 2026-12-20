@@ -75,17 +75,17 @@ namespace Aetherweave
             if (id == "durgan" && HeroCityHours.IsOutAt(id, "The Great Bathhouse")) { sp = new SpotDef(34f, 0.6f, -152.4f, 180f, 0.6f); return true; }   // cannonballs at the Great Bathhouse
             if (id == "durgan" && HeroCityHours.IsOutAt(id, "The Carving Yard")) { sp = new SpotDef(89.5f, 0f, -50.5f, 0f, 1.0f); return true; }
             // Jasper at home writing in the evening (19:00 to 20:59)
-            if (id == "jasper" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-114.4f, 0f, 2.6f, 0f, 0.4f ); return true; }
+            if (id == "jasper" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-97.4f, 0f, 2.6f, 0f, 0.4f ); return true; }
             // Ozric at home over his kettle in the evening (18:00 to 20:59); Toma in his lantern workshop in the morning (9:00 to 11:59)
             if (id == "ozric" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-56.4f, 0f, -77.6f, 180f, 0.4f ); return true; }
-            if (id == "toma" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-113.4f, 0f, -118.2f, 0f, 0.4f ); return true; }
+            if (id == "toma" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-96.4f, 0f, -118.2f, 0f, 0.4f ); return true; }
             // Brannoc bakes at dawn (5:00 to 6:59); Griff cooks his stew at home (15:00 to 16:59); Ishan on his star platform (21:00 to 22:59)
             if (id == "brannoc" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-43f, 0f, 163.5f, 180f, 0.4f); return true; }
             if (id == "griff" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-15.4f, 0f, 164f, 90f, 0.4f); return true; }
             if (id == "ishan" && HeroCityHours.IsOut(id)) { sp = new SpotDef(148.6f, 2.4f, 164.8f, 0f, 0.3f); return true; }
             // Bartholomew in his workshop in the quiet morning and the evening; Lucien on his moon terrace at night
             if (id == "bartholomew" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-40.5f, 0f, -155.5f, 0f, 0.4f); return true; }
-            if (id == "lucien" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-178.4f, CityWallH, 122f, 90f, 0.3f); return true; }
+            if (id == "lucien" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-178.4f + WestCut, CityWallH, 122f, 90f, 0.3f); return true; }
             // Lumen on his stage in the late afternoon; Caelum dancing in his pavilion into the evening (they share 17:00)
             if (id == "lumen" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-77f, 0.6f, 166.5f, 180f, 0.6f); return true; }
             if (id == "caelum" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-67f, 0.15f, 165f, 180f, 1.6f); return true; }
@@ -102,10 +102,10 @@ namespace Aetherweave
             if (id == "kesh" && HeroCityHours.IsOutAt(id, "The East Ring Market")) { sp = new SpotDef(161f, 0f, 32f, 90f, 0.5f); return true; }
             if (id == "aurelian" && HeroCityHours.IsOut(id)) { sp = new SpotDef(174.6f, 0f, 65f, 270f, 0.3f); return true; }
             // Elden teaches at the school in the morning (9:00 to 10:59); Thane tends his grove at dawn (5:00 to 6:59)
-            if (id == "elden" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-167.9f, 0.4f, 11f, 90f, 0.3f); return true; }
-            if (id == "thane" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-175.6f, 0f, 53f, 270f, 0.4f); return true; }
+            if (id == "elden" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-167.9f + WestCut, 0.4f, 11f, 90f, 0.3f); return true; }
+            if (id == "thane" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-175.6f + WestCut, 0f, 53f, 270f, 0.4f); return true; }
             // Linden waters his herb garden in the west fields early in the morning (5:00 to 7:59)
-            if (id == "rowan" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-201.6f, 0f, -29f, 270f, 0.5f ); return true; }
+            if (id == "rowan" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-201.6f + WestCut, 0f, -29f, 270f, 0.5f ); return true; }
             // Hector closes up the gate at dusk (17:00 to 19:59) in his warden's room in the gatehouse
             if (id == "hector" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-9.6f, 0f, -49.6f, 90f, 0.4f ); return true; }
             // Bram trains in his yard on the mainland at dawn (5:00 to 7:59)

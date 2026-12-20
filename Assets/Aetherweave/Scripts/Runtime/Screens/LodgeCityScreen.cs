@@ -1016,7 +1016,8 @@ namespace Aetherweave
                 for (int row = 0; row < 7; row++)
                     for (int col = 0; col < 5; col++)
                     {
-                        float x = side * (205f + col * 26f);   // outside the city walls (moved out 20 Dec)
+                        if (side < 0 && col >= 1) continue;               // the west wall and shore came in (step 3): one column fits west
+                        float x = side * (205f + col * 26f) + (side < 0 ? WestCut : 0f);   // outside the city walls (moved out 20 Dec; the west in again 42 m)
                         float z = -90f + row * 30f;
                         if (side < 0 && row == 2 && col == 0) continue;   // Linden's herb garden stands here (LodgeCityPersonal)
                         if (side < 0 && col >= 2) continue;               // the mainland's shore is at x -252 now (20 Dec): two columns fit west
@@ -1452,12 +1453,12 @@ namespace Aetherweave
                 new Dest { name = "Royal Gardens", at = new Vector3(0, 0.05f, 86f), yaw = 0f, open = true },
                 new Dest { name = "Temple Plaza", at = new Vector3(0, 0.05f, -44f), yaw = 180f, open = true },
                 new Dest { name = "Sunwheel Room", at = new Vector3(0, TempleTop + 0.05f, TZ + 5f), yaw = 180f, open = true },
-                new Dest { name = "The Feather-workers' Quarter", at = new Vector3(-112f, 0.05f, 100f), yaw = 90f, open = true },
+                new Dest { name = "The Feather-workers' Quarter", at = new Vector3(-99.5f, 0.05f, 100f), yaw = 90f, open = true },
                 new Dest { name = "The Stonemasons' Quarter", at = new Vector3(88f, 0.05f, -92f), yaw = 90f, open = true },
-                new Dest { name = "The West Gate", at = new Vector3(-176f, 0.05f, -16.25f), yaw = 270f, open = true },
+                new Dest { name = "The West Gate", at = new Vector3(-176f + WestCut, 0.05f, -16.25f), yaw = 270f, open = true },
                 new Dest { name = "The Fishers' Quarter", at = new Vector3(98f, 0.05f, 148f), yaw = 0f, open = true },
                 new Dest { name = "The Potters' Quarter", at = new Vector3(-52.5f, 0.05f, -92f), yaw = 270f, open = true },
-                new Dest { name = "Linden's Herb Garden", at = new Vector3(-205.6f, 0.05f, -21f), yaw = 180f, open = true },
+                new Dest { name = "Linden's Herb Garden", at = new Vector3(-205.6f + WestCut, 0.05f, -21f), yaw = 180f, open = true },
                 new Dest { name = "Bram's Training Yard", at = new Vector3(ShoreX - 4f, 0.05f, -16f), yaw = 270f, open = true },
                 RingDest("The West Ring Market", RingWest, (RWMarket.x + RWMarket.y) * 0.5f),
                 RingDest("The School", RingWest, 11f),
@@ -1848,7 +1849,7 @@ namespace Aetherweave
                                 new HangLine("durgan", Emotion.Surprised, "The ring moved!"), new HangLine("bram", Emotion.Happy, "...Best of five?"), new HangLine("durgan", Emotion.Happy, "HA! Best of five!") } },
             // the feather-workers' plaza after dark (approved 20 Dec)
             new Hangout { id = "plaza_music", night = true, members = new[] { "lumen", "noct" },
-                at = new[] { new Vector3(-109.2f, 0f, 101.4f), new Vector3(-107.4f, 0f, 102.2f) }, face = new[] { 60f, 240f }, centre = new Vector3(-108.3f, 0f, 101.8f),
+                at = new[] { new Vector3(-98.2f, 0f, 101.4f), new Vector3(-96.4f, 0f, 102.2f) }, face = new[] { 60f, 240f }, centre = new Vector3(-97.3f, 0f, 101.8f),
                 lines = new[] { new HangLine("lumen", Emotion.Happy, "Noct! Play the bright one again. The one that sounds like morning."), new HangLine("noct", Emotion.Neutral, "It's evening, Lumen."),
                                 new HangLine("lumen", Emotion.Happy, "Then it'll be a surprise for the evening."), new HangLine("noct", Emotion.Embarrassed, "...Fine. Once. And you're not allowed to sing over it."),
                                 new HangLine("lumen", Emotion.Happy, "I would never. ...I'll hum.") } },
