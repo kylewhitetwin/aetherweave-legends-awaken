@@ -46,6 +46,7 @@ namespace Aetherweave
         public StoryPlayer Story { get; private set; }
         readonly Stack<GameObject> modals = new Stack<GameObject>();
         Text gemsText, goldText;
+        RectTransform testBadge;   // TEST MODE (remove before release)
         readonly Dictionary<ScreenId, Button> navButtons = new Dictionary<ScreenId, Button>();
         Image heroesDot, interactDot, avatar;   // Daily Missions' red dot is on the home screen's Missions button
         Text staminaText, playerText;
@@ -353,6 +354,17 @@ namespace Aetherweave
             avatar.sprite = comp != null ? comp.portrait : null;
             avatar.color = comp != null ? Color.white : Color.clear;
             goldText.text = Game.Save.gold.ToString("N0");
+            // TEST MODE (remove before release): a red badge just under the top bar while it's on
+            if (testBadge == null && topBar != null)
+            {
+                var tb = UI.Image(topBar, new Color(0.78f, 0.12f, 0.1f, 0.95f), UI.Pill, "TestBadge");
+                testBadge = tb.rectTransform;
+                UI.Place(testBadge, new Vector2(0.5f, 0), new Vector2(0.5f, 1), new Vector2(0, -6), new Vector2(220, 36));
+                tb.raycastTarget = false;
+                var tt = UI.Text(tb.transform, "TEST MODE", 20, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                UI.Fill(tt.rectTransform); tt.raycastTarget = false;
+            }
+            if (testBadge != null) testBadge.gameObject.SetActive(TestMode.On);
             // tabs that open later in the campaign wear a lock
             Button nb;
             if (navButtons.TryGetValue(ScreenId.Summon, out nb)) Unlocks.Badge(nb, Feature.Summon);
@@ -658,6 +670,9 @@ namespace Aetherweave
             // Save data is set apart: a red-trimmed tablet with a warning glyph
             SettingsHeader(right, "Battle");
             ToggleRow(right, "Ultimate videos", "5-star ultimates play their own video. Skip cuts it short.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
+            // TEST MODE (remove before release)
+            SettingsHeader(right, "Testing");
+            ToggleRow(right, "Test mode", "Unlimited gems, gold, tickets, Fang Crystals, Forge Embers, scrolls, tomes, tonics and lodge hearts. Unticking puts your real amounts back. Removed in the final game.", TestMode.On, v => { TestMode.Set(v); RefreshTopBar(); });
             SettingsHeader(right, "3D Lodge");
             ToggleRow(right, "Head bob", "The view bobs gently as you walk in the 3D Lodge.", Settings.HeadBob, v => Settings.HeadBob = v);
             var gap = UI.Node("Gap", right); UI.Size(gap, -1, 20);
@@ -882,6 +897,7 @@ namespace Aetherweave
 
         void Update()
         {
+            TestMode.TopUp();   // TEST MODE (remove before release)
             if (current != null) current.Update();
             staminaTick -= Time.unscaledDeltaTime;
             if (staminaTick <= 0 && staminaText != null && Game.Save != null)

@@ -415,6 +415,7 @@ namespace Aetherweave
         /// <summary>Hearts left today in the shared pool (every hero together).</summary>
         public static int HeartsLeftToday()
         {
+            if (TestMode.On) return DB.interactDailyTotal;   // TEST MODE (remove before release): no daily limit
             int used = Save.heartDay == Today ? Save.heartsToday : 0;
             return Mathf.Max(0, DB.interactDailyTotal - used);
         }
@@ -424,6 +425,7 @@ namespace Aetherweave
         {
             var h = Owned(id);
             if (h == null) return 0;
+            if (TestMode.On) return DB.interactTapsPerDay;   // TEST MODE (remove before release)
             int own = h.petDate != Today ? DB.interactTapsPerDay : Mathf.Max(0, DB.interactTapsPerDay - h.petCount);
             return Mathf.Min(own, HeartsLeftToday());
         }
