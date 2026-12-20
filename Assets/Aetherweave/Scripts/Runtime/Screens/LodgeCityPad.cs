@@ -29,7 +29,7 @@ namespace Aetherweave
             get
             {
                 return "Left stick move · right stick look · " + Pad.Name('A') + " talk · " + Pad.Name('B') + " close · "
-                       + Pad.Name('X') + " invite · " + Pad.Name('Y') + " map board · stick click run · Start leave";
+                       + Pad.Name('X') + " invite · " + Pad.Name('Y') + " fast travel · stick click run · Start leave";
             }
         }
 
@@ -102,7 +102,7 @@ namespace Aetherweave
                 Interact();
                 if (talkingTo == who && CanInvite(who)) ShowInvites();
             }
-            else if (Pad.Y && free) ShowTravel();
+            else if (Pad.Y && CanFastTravel) ShowTravel();
             else if (Pad.Start) GameRoot.I.BackAction();
         }
 

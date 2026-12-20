@@ -1381,6 +1381,10 @@ namespace Aetherweave
         class Board { public Vector3 at; }
         readonly List<Board> boards = new List<Board>();
         Board nearBoard;
+        GameObject fastTravelBtn;
+
+        /// <summary>Not from a canoe, the ball game, fishing, photo mode or a seat.</summary>
+        bool CanFastTravel { get { return riding == null && !seatedInBoat && !ballGame && fishing == FishState.Off && !photo && sitting == null; } }
 
         void BuildBoards(Transform root)
         {
@@ -1388,6 +1392,21 @@ namespace Aetherweave
             bt.SetParent(root, false);
             MapBoard(bt, new Vector3(0f, 0f, 11.5f), 180f);     // in the courtyard, north of the fountain, facing the gate
             MapBoard(bt, new Vector3(13f, 0f, -48.5f), 0f);     // on the temple plaza, facing the causeway (moved east of it when the gatehouse grew, 20 Dec)
+            // one in each ring market (owner's plan, 20 Dec, "A tighter city"): at the market's near end, side-on to the lane
+            // so it clears the first stall; placed by RingSide, so it moves with the ring when the ring is pulled in
+            RingBoard(bt, RingWest, RWMarket.x); RingBoard(bt, RingNorth, RNMarket.x);
+            RingBoard(bt, RingEast, REMarket.x); RingBoard(bt, RingSouth, RSMarket.x);
+        }
+
+        void RingBoard(Transform root, RingSide sd, float marketV0)
+        {
+            MapBoard(root, sd.P(17f, marketV0 + 0.9f), sd.alongZ ? 0f : 90f);   // its face runs across the band (along u)
+        }
+
+        /// <summary>Standing in a ring side's lane (u 26) at v, facing the band's buildings (toward the wall).</summary>
+        static Dest RingDest(string name, RingSide sd, float v)
+        {
+            return new Dest { name = name, at = sd.P(26f, v, 0.05f), yaw = sd.YawFacing(false), open = true };
         }
 
         void MapBoard(Transform root, Vector3 at, float yawDeg)
@@ -1439,18 +1458,31 @@ namespace Aetherweave
                 new Dest { name = "The Potters' Quarter", at = new Vector3(-52.5f, 0.05f, -92f), yaw = 270f, open = true },
                 new Dest { name = "Linden's Herb Garden", at = new Vector3(-205.6f, 0.05f, -21f), yaw = 180f, open = true },
                 new Dest { name = "Bram's Training Yard", at = new Vector3(ShoreX - 4f, 0.05f, -16f), yaw = 270f, open = true },
+                RingDest("The West Ring Market", RingWest, (RWMarket.x + RWMarket.y) * 0.5f),
+                RingDest("The School", RingWest, 11f),
+                RingDest("The North Ring Market", RingNorth, (RNMarket.x + RNMarket.y) * 0.5f),
+                RingDest("The East Ring Market", RingEast, (REMarket.x + REMarket.y) * 0.5f),
+                RingDest("The South Ring Market", RingSouth, (RSMarket.x + RSMarket.y) * 0.5f),
+                RingDest("The Great Bathhouse", RingSouth, (RSBath.x + RSBath.y) * 0.5f),
                 new Dest { name = "The Market (coming soon)", open = false },
                 new Dest { name = "Streets and Canals (coming soon)", open = false },
             };
-            var m = GameRoot.I.Modal(760);
-            GameRoot.ModalTitle(m, "Map board");
+            dests.RemoveAll(d => !d.open);   // the "coming soon" entries are covered by the ring markets now
+            var m = GameRoot.I.Modal(1400);
+            GameRoot.ModalTitle(m, "Fast travel");
             GameRoot.ModalText(m, "Where to? You'll be there in a moment.", 22, UI.Mute);
+            // three columns, so the longer list (with the ring hubs) fits on a phone's screen
+            var grid = UI.Node("Places", m);
+            var gl = UI.Grid(grid, new Vector2(420, 60), new Vector2(14, 12));
+            gl.constraint = GridLayoutGroup.Constraint.FixedColumnCount; gl.constraintCount = 3;
+            gl.childAlignment = TextAnchor.UpperCenter;
+            UI.Size(grid, -1, ((dests.Count + 2) / 3) * 72);
             foreach (var d in dests)
             {
                 var dd = d;
-                var b = UI.Button(m, d.name, () => { GameRoot.I.CloseModal(); GameRoot.I.StartCoroutine(Travel(dd)); }, d.open ? BtnStyle.Dark : BtnStyle.Dark, 24);
-                UI.Size(b, -1, 62);
-                b.interactable = d.open;
+                var b = UI.Button(grid, d.name, () => { GameRoot.I.CloseModal(); GameRoot.I.StartCoroutine(Travel(dd)); }, BtnStyle.Dark, 22);
+                var bt = b.GetComponentInChildren<Text>();
+                if (bt != null) { bt.resizeTextForBestFit = true; bt.resizeTextMinSize = 16; bt.resizeTextMaxSize = 22; }
             }
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
@@ -2776,6 +2808,10 @@ namespace Aetherweave
             // "Go to" under the map
             var go = UI.Button(hud, "Go to…", ShowGoTo, BtnStyle.Dark, 22);
             UI.Place(go.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -86 - MapH - 26), new Vector2(MapW + 16, 56));
+            // fast travel from anywhere: the map boards' list (owner's plan, 20 Dec)
+            var ft = UI.Button(hud, "Fast travel", ShowTravel, BtnStyle.Dark, 22);
+            UI.Place(ft.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -86 - MapH - 26 - 64), new Vector2(MapW + 16, 56));
+            fastTravelBtn = ft.gameObject;
 
             // the guide: an arrow and a name under the place title, while you're heading somewhere
             guide = UI.Node("Guide", hud);
@@ -2984,7 +3020,8 @@ namespace Aetherweave
             clockText.text = (tod == Tod.Dawn ? "Dawn" : tod == Tod.Day ? "Day" : tod == Tod.Dusk ? "Dusk" : "Night") + " · " + DateTime.Now.ToString("HH:mm");
 
             bool talking = talkingTo != null || talkCitizen != null || scene != null;
-            controlsHolder.gameObject.SetActive(!talking && riding == null && !Pad.Active);   // the on-screen Run button hides while a controller is in use
+            controlsHolder.gameObject.SetActive(!talking && riding == null && !Pad.Active);
+            if (fastTravelBtn != null) fastTravelBtn.SetActive(!talking && CanFastTravel);   // the on-screen Run button hides while a controller is in use
             UpdatePadPrompts();
             talkHolder.gameObject.SetActive(!talking && riding == null && fishing == FishState.Off && (near != null || nearBoard != null || dockCanoe != null || nearCitizen != null || nearAct != null || sitting != null));
             if (talkText != null)
