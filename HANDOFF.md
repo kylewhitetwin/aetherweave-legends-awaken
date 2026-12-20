@@ -143,7 +143,24 @@ The plot, cast and plans live in the Claude Doc **"Aetherweave story bible — n
   - **Minimap:** two zones, the palace and the temple, switching at z -19.5.
   - **Gifts in the chat:** Honey Treat or gold gift, the same rules as the 2D lodge (`Shop.UseTreat`, `GiftBond`).
   - **Events on the map:** a sign on the temple plaza shows the open banner's art, preferring a limited banner. While an event is active, marigold arches stand at the gate and plaza, garlands hang on the courtyard walls, and the event art goes above your door.
-  - **Still to build:** your room's trophies and décor, hero hangouts, the market and streets with crowds and district sound, canoes, and the location lines (waiting on approval).
+- **Districts, room, hangouts, canoes (19 Dec, the owner's items 4, 6, 8 and 9):**
+  - **Gates:** the courtyard's east wall opens at z -8..-4 onto **the Market** (x 21..44, z -30..24). It has six stalls (Ozric's tea and hex, Kael's blades), Hildergrant's dice table, the tavern with Griff at its counter, Jasper's courier post, flag cords, braziers, a canoe pier, and 20 silhouette townsfolk who stroll about with no collisions. The west wall opens at z -6..-2 onto **the Streets and Canals**. A canal runs at x -36..-30 with two arched bridges (decks at 1.25 m, so canoes pass under). The east bank has Toma's lantern shop, Reyn's lookout (2.5 m, with steps), braziers and the canal pier. The west bank has houses, with Vesper's alley in the second gap. Townsfolk walk both banks.
+  - **Canoes:** walk to either pier and press "Ride a canoe". The ride goes up the canal, round the north of the palace and down the east side to the other pier (`Route`, 4.6 m/s), and you can look around while riding. Each canoe stays where its ride ended.
+  - **Minimap:** the palace map now shows both districts, the water and the bridges, drawn at the same scale both ways.
+  - **Music:** each zone (palace, market, streets, temple) plays `Resources/Music/city_<zone>` if present (git-ignored placeholders), and the lodge music otherwise.
+  - **Your room (`RoomKeepsakes`):**
+    - six trophy plinths along the front wall, each with the face of a campaign boss you've beaten, latest first;
+    - a costume rack showing up to 3 costumes you've unlocked;
+    - three gold-framed portraits over the desk: your favourites first, then the heroes with the highest bond.
+  - **Hangouts (`Hangouts`):**
+    - Linden and Lumen in the garden, by day;
+    - Durgan and Bram sparring, by day;
+    - Hildergrant, Griff and Marrek at the tavern, by night;
+    - Ishan and Elden stargazing on the summit, by night.
+
+    A hangout's members stand together when all of them are recruited. Walking within 4.5 m plays its short scene once per visit, alternating speakers in the text box. **Their lines are drafts awaiting the owner's approval.**
+  - **Ambience:** samples were sent for approval (market, canal, temple, courtyard) and are not in the game yet.
+  - **Still waiting on the owner:** the location lines, footsteps, ambience, and approval of the hangout lines.
 - **What:** a first-person 3D walk through Tonatitlan (the city in the owner's aerial art). It opens from a "3D Lodge (Beta)" button on the lodge panel (under Read stories) and unlocks with the 2D lodge at stage 1-6. You start next to the hero you opened it from.
 - **Look:** built in code, stylized low-poly, reusing the 3D battle prototype's pieces (`Meshes`, `ProtoTextures`, sky dome, mountain rings, fog, time of day). Nearby there are 3D chinampas and water. The far mountains and sky come from the owner's painted 360° panorama once he sends it; until then, the prototype's mountain rings. The temple has the golden Sunwheel room on top: a lookout whose 8 shard slots light with story progress. Your room is on the palace's upper floor, with a balcony facing the temple.
 - **Heroes:** recruited heroes appear as full-body standees that always face you, bob and breathe, and wander short paths. Each has a day spot and a night spot, following the real clock. The placement list was approved as proposed on 19 Dec, by district:

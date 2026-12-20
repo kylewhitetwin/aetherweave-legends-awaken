@@ -238,6 +238,7 @@ namespace Aetherweave
             BuildEventDressing(root);
             BuildPlayer(root);
             BuildStandees(root);
+            PrepareHangouts();
             BuildLifeAmbient(root);
         }
 
@@ -325,8 +326,13 @@ namespace Aetherweave
             Piece("FountainRing", Meshes.Annulus(4.2f, 5.4f, 40, 2f), mTile, yard).transform.position = new Vector3(0, 0.01f, 0);
 
             // walls: east, west, and the south wall with a parapet in the middle looking out to the temple
-            Wall(yard, 20f, 21.2f, -19.2f, 22f, true);
-            Wall(yard, -21.2f, -20f, -19.2f, 22f, true);
+            // the east wall opens onto the market (z -8..-4), the west wall onto the streets and canals (z -6..-2)
+            Wall(yard, 20f, 21.2f, -19.2f, EastGate0, true);
+            Wall(yard, 20f, 21.2f, EastGate1, 22f, true);
+            Wall(yard, -21.2f, -20f, -19.2f, WestGate0, true);
+            Wall(yard, -21.2f, -20f, WestGate1, 22f, true);
+            SideGate(yard, 20.6f, EastGate0, EastGate1);
+            SideGate(yard, -20.6f, WestGate0, WestGate1);
             Wall(yard, -21.2f, -5f, -19.2f, -18f, false);
             Wall(yard, 5f, 21.2f, -19.2f, -18f, false);
             // the south gate stands open onto the causeway to the temple; a carved lintel spans it
@@ -395,19 +401,18 @@ namespace Aetherweave
             Torch(yard, new Vector3(16.4f, 1.0f, -1.5f), 6f, 0.5f, 0f);
             Block("Bench", mWood, yard, 15.5f, 16.2f, 0f, 0.5f, 1.2f, 4.2f, 1f);
 
-            // a market corner (south-east) until the market itself is built: three stalls with striped awnings
-            for (int i = 0; i < 3; i++)
-            {
-                float z = -15.5f + i * 4.2f;
-                Stall(yard, new Vector3(17.2f, 0, z), i);
-            }
+            // the south-east corner: a fruit cart and benches (the market itself is out through the east gate)
+            Block("Cart", mWood, yard, 16.2f, 18.6f, 0.5f, 1.3f, -15.8f, -14.4f, 1f);
+            Round("Wheel", mWood, yard, new Vector3(17.4f, 0f, -14.2f), 0.5f, 0.1f, 12, 1f, false);
+            for (int k = 0; k < 4; k++) { var fr = Piece("Fruit", Meshes.Rock(0.3f, 400 + k, 0.2f), Lit(null, k % 2 == 0 ? C(230, 120, 50) : C(240, 200, 70)), yard); fr.transform.position = new Vector3(16.6f + k * 0.55f, 1.4f, -15.1f); }
+            Block("Bench", mWood, yard, 16.4f, 17.1f, 0f, 0.5f, -11.5f, -9f, 1f);
 
             // banners and torches along the walls
             for (int i = 0; i < 4; i++)
             {
                 float z = -12f + i * 8f;
-                Banner(yard, new Vector3(19.9f, 5.2f, z), -90f);
-                Banner(yard, new Vector3(-19.9f, 5.2f, z), 90f);
+                if (!InGate(1, z)) Banner(yard, new Vector3(19.9f, 5.2f, z), -90f);
+                if (!InGate(-1, z)) Banner(yard, new Vector3(-19.9f, 5.2f, z), 90f);
             }
             Brazier(yard, new Vector3(-8f, 0f, -16.5f), 1.2f);
             Brazier(yard, new Vector3(8f, 0f, -16.5f), 1.2f);
@@ -421,6 +426,18 @@ namespace Aetherweave
                 var bench = Block("Seat", mStone, yard, at.x - 1.1f, at.x + 1.1f, 0f, 0.5f, at.z - 0.35f, at.z + 0.35f, 1f);
                 bench.transform.rotation = Quaternion.Euler(0, -a * Mathf.Rad2Deg + 90f, 0);
             }
+        }
+
+        const float EastGate0 = -8f, EastGate1 = -4f, WestGate0 = -6f, WestGate1 = -2f;
+        static bool InGate(float side, float z) { return side > 0 ? z > EastGate0 - 0.8f && z < EastGate1 + 0.8f : z > WestGate0 - 0.8f && z < WestGate1 + 0.8f; }
+
+        void SideGate(Transform root, float x, float z0, float z1)
+        {
+            Block("GatePost", mStone, root, x - 0.8f, x + 0.8f, 0f, 7f, z0 - 1f, z0, 2f);
+            Block("GatePost", mStone, root, x - 0.8f, x + 0.8f, 0f, 7f, z1, z1 + 1f, 2f);
+            Block("GateLintel", mFrieze, root, x - 0.8f, x + 0.8f, 6f, 7f, z0 - 1f, z1 + 1f, 1f, false);
+            Brazier(root, new Vector3(x, 7f, z0 - 0.5f), 0f);
+            Brazier(root, new Vector3(x, 7f, z1 + 0.5f), 0f);
         }
 
         void Wall(Transform root, float x0, float x1, float z0, float z1, bool side)
@@ -617,6 +634,85 @@ namespace Aetherweave
             Block("LoomTop", mWood, room, -5.8f, -5.4f, y + 1.8f, y + 2f, 23.6f, 25.8f, 1f, false);
             var weave = Piece("Weave", Meshes.Quad(2f, 1.4f, 0f), Lit(CityTex.Cloth(), new Color(0.75f, 0.85f, 1f)), room);
             weave.transform.position = new Vector3(-5.55f, y + 0.4f, 24.7f); weave.transform.rotation = Quaternion.Euler(0, 90, 0);
+            RoomKeepsakes(room, y);
+        }
+
+
+        /// <summary>
+        /// Your room fills up as you play: a trophy for each campaign boss you've beaten (along the front wall, either side
+        /// of the door), the costumes you've unlocked on a rack, and portraits of your favourite heroes over the desk.
+        /// </summary>
+        void RoomKeepsakes(Transform room, float y)
+        {
+            // boss trophies: a stone pedestal, a gold base and the boss's face on a little plaque, up to six
+            var bosses = new List<EnemyData>();
+            foreach (var st in Game.DB.stages)
+            {
+                if (st == null || !st.isBoss || !Game.Save.cleared.Contains(st.id)) continue;
+                EnemyData boss = null;
+                foreach (var w in st.waves) foreach (var e in w.enemies) if (e != null && (e.isBoss || boss == null)) boss = e;
+                if (boss != null && boss.portrait != null && !bosses.Contains(boss)) bosses.Add(boss);
+            }
+            float[] tx = { -5.1f, -3.8f, -2.5f, 2.5f, 3.8f, 5.1f };
+            for (int i = 0; i < tx.Length; i++)
+            {
+                Block("TrophyPlinth", mStone, room, tx[i] - 0.35f, tx[i] + 0.35f, y, y + 0.95f, 22.7f, 23.4f, 1f);
+                if (i >= bosses.Count) continue;
+                var b = bosses[bosses.Count - 1 - i];   // the latest first
+                Block("TrophyBase", mGold, room, tx[i] - 0.3f, tx[i] + 0.3f, y + 0.95f, y + 1.05f, 22.8f, 23.3f, 1f, false);
+                var mat = Unlit(b.portrait.texture, new Color(b.tint.r * 0.95f, b.tint.g * 0.95f, b.tint.b * 0.95f, 1f), 2465);
+                var face = Piece("TrophyFace", Meshes.Card(0.58f, 0.58f, b.portrait, 0f, 0f), mat, room);
+                face.transform.position = new Vector3(tx[i], y + 1.08f, 23.05f);
+                face.transform.rotation = Quaternion.Euler(0, 180f, 0);   // facing into the room
+                var frame = Piece("TrophyFrame", Meshes.Box(0.7f, 0.7f, 0.05f, 1f), mGold, room);
+                frame.transform.position = new Vector3(tx[i], y + 1.02f, 23.12f);
+            }
+
+            // the costume rack: a bar on two posts between the shelf and the desk, with the costumes you've unlocked
+            Block("RackPost", mWood, room, 2.1f, 2.25f, y, y + 2.1f, 27.1f, 27.25f, 1f);
+            Block("RackPost", mWood, room, 5.35f, 5.5f, y, y + 2.1f, 27.1f, 27.25f, 1f);
+            Block("RackBar", mGold, room, 2.1f, 5.5f, y + 2.0f, y + 2.08f, 27.12f, 27.22f, 1f, false);
+            var looks = new List<KeyValuePair<CharacterData, int>>();
+            foreach (var hs in Game.Save.heroes)
+            {
+                var c = Game.DB.Character(hs.id);
+                if (c == null) continue;
+                for (int k = 0; k < c.costumes.Count && looks.Count < 3; k++)
+                    if (hs.bond >= c.costumes[k].bondRequired) looks.Add(new KeyValuePair<CharacterData, int>(c, k + 1));
+            }
+            for (int i = 0; i < 3; i++)
+            {
+                float x = 2.8f + i * 1.05f;
+                var hanger = Piece("Hanger", Meshes.Box(0.7f, 0.05f, 0.05f, 1f), mWood, room);
+                hanger.transform.position = new Vector3(x, y + 1.9f, 27.17f);
+                if (i >= looks.Count) continue;
+                var spr = looks[i].Key.GetPortrait(looks[i].Value);
+                if (spr == null) continue;
+                var cm = Unlit(spr.texture, Dim(looks[i].Key.GetTint(looks[i].Value)), 2466);
+                var card = Piece("Costume", Meshes.Card(0.85f, 1.1f, spr, 0f, 0f), cm, room);
+                card.transform.position = new Vector3(x, y + 0.78f, 27.1f);
+            }
+
+            // portraits of your favourite heroes (or those you're closest to) over the desk, in gold frames
+            var picks = new List<CharacterData>();
+            foreach (var id in Game.Save.favorites) { var c = Game.DB.Character(id); if (c != null && Game.Owned(id) != null && picks.Count < 3) picks.Add(c); }
+            if (picks.Count < 3)
+            {
+                var rest = new List<HeroSave>(Game.Save.heroes);
+                rest.Sort((a, b) => b.bond.CompareTo(a.bond));
+                foreach (var hs in rest) { var c = Game.DB.Character(hs.id); if (c != null && !picks.Contains(c) && picks.Count < 3) picks.Add(c); }
+            }
+            for (int i = 0; i < picks.Count; i++)
+            {
+                float x = 1.7f + i * 1.65f;
+                var frame = Piece("PortraitFrame", Meshes.Box(1.4f, 1.4f, 0.06f, 1f), mGold, room);
+                frame.transform.position = new Vector3(x, y + 2.2f, 32.55f);
+                var spr = picks[i].portrait;
+                if (spr == null) continue;
+                var pm = Unlit(spr.texture, Dim(Color.white), 2466);
+                var pic = Piece("Portrait", Meshes.Card(1.2f, 1.2f, spr, 0f, 0f), pm, room);
+                pic.transform.position = new Vector3(x, y + 2.3f, 32.5f);
+            }
         }
 
         // ---------- beyond the walls: canals, the temple, the city, chinampas ----------
@@ -629,8 +725,10 @@ namespace Aetherweave
             var lake = Piece("Lake", Meshes.Disc(300f, 64, 6f, 4), mWater, far);
             lake.transform.position = new Vector3(0, -1.6f, 0);
             // the island under the palace (the courtyard floor sits on it)
-            Block("Island", mStoneDark, far, -40f, 40f, -6f, -0.4f, -40f, 60f, 4f, false);
+            Block("Island", mStoneDark, far, -24f, 24f, -6f, -0.4f, -24f, 38f, 4f, false);
             BuildTemple(root);
+            BuildMarket(root);
+            BuildStreets(root);
 
             // smaller pyramids and a ring of houses on islands around the palace
             Pyramid(far, new Vector3(-105f, -1f, -70f), 30f, 4);
@@ -647,6 +745,7 @@ namespace Aetherweave
                 float r = 46f + (float)rng.NextDouble() * 50f;
                 var p = new Vector3(Mathf.Cos(a) * r, 0, Mathf.Sin(a) * r);
                 if (Mathf.Abs(p.x) < 42f && p.z < -30f && p.z > -125f) continue;   // keep the temple island and the causeway clear
+                if (Mathf.Abs(p.x) < 52f && p.z > -36f && p.z < 62f) continue;    // and the districts and the canoe route round the palace
                 float w = 4f + (float)rng.NextDouble() * 6f, d = 4f + (float)rng.NextDouble() * 6f, h = 3f + (float)rng.NextDouble() * 6f;
                 var mat = wallMats[rng.Next(walls.Length)];
                 Block("House", mat, far, p.x - w / 2, p.x + w / 2, -1.2f, h, p.z - d / 2, p.z + d / 2, 3f, false);
@@ -913,7 +1012,7 @@ namespace Aetherweave
             // pots of plants: round the fountain, at the foot of the stairs, on the terrace and in your room
             var pots = new[] { new Vector3(-4.8f, 0, -4.8f), new Vector3(4.8f, 0, -4.8f), new Vector3(-4.8f, 0, 4.8f), new Vector3(4.8f, 0, 4.8f),
                                new Vector3(-17.4f, 0, 18.2f), new Vector3(17.4f, 0, 18.2f), new Vector3(-7f, Upper, 21.3f), new Vector3(7f, Upper, 21.3f),
-                               new Vector3(-9.2f, Upper, 17.2f), new Vector3(9.2f, Upper, 17.2f), new Vector3(2.6f, Upper, 31.8f), new Vector3(-2.6f, Upper, 23.2f),
+                               new Vector3(-9.2f, Upper, 17.2f), new Vector3(9.2f, Upper, 17.2f), new Vector3(2.6f, Upper, 31.8f), new Vector3(-1.9f, Upper, 31.8f),
                                new Vector3(-19.2f, 0, -16.8f), new Vector3(19.2f, 0, 13f) };
             for (int i = 0; i < pots.Length; i++) Pot(deco, pots[i], 200 + i);
 
@@ -925,6 +1024,7 @@ namespace Aetherweave
                 if (i % 2 == 0) continue;
                 for (int side = -1; side <= 1; side += 2)
                 {
+                    if (InGate(side, z + (side > 0 ? 1.2f : 0f))) continue;
                     var v = Piece("Vine", Meshes.Quad(1.2f, 3.4f, 1f), vineMat, deco);
                     v.transform.position = new Vector3(side * 19.95f, 6.2f, z + (side > 0 ? 1.2f : 0f));
                     v.transform.rotation = Quaternion.Euler(0, side > 0 ? -90f : 90f, 0);
@@ -1061,6 +1161,7 @@ namespace Aetherweave
                 for (int i = 0; i < 36; i++)
                 {
                     float z = -17f + i * 1.05f;
+                    if (InGate(side, z)) continue;
                     var f = Piece("Garland", Meshes.Quad(0.5f, 0.5f, 0.5f), i % 2 == 0 ? marigold : marigold2, ev);
                     f.transform.position = new Vector3(side * 19.93f, 5.0f - Mathf.Abs(Mathf.Sin(i * 0.55f)) * 0.5f, z);
                     f.transform.rotation = Quaternion.Euler(0, side > 0 ? -90f : 90f, 0);
@@ -1073,6 +1174,389 @@ namespace Aetherweave
                 var frame = Piece("FestivalFrame", Meshes.Box(5.6f, 3.3f, 0.1f, 1f), mGold, ev);
                 frame.transform.position = new Vector3(0, 8.2f, 21.9f);
             }
+        }
+
+
+        // ---------- the market (east of the courtyard): stalls, the tavern, the courier post, the dice table ----------
+
+        const float MX0 = 21.2f, MX1 = 44f, MZ0 = -30f, MZ1 = 24f;   // the market's ground
+        const float SX0 = -44f, SX1 = -21.2f, SZ0 = -30f, SZ1 = 30f; // the streets' ground (the canal runs x -36..-30)
+        static readonly Vector3 MarketDock = new Vector3(45.6f, 0f, 0f), StreetsDock = new Vector3(-31.4f, 0f, 4f);
+
+        void BuildMarket(Transform root)
+        {
+            var mk = new GameObject("Market").transform;
+            mk.SetParent(root, false);
+            Block("MarketFloor", mFloor, mk, 20f, MX1, -6f, 0f, MZ0, MZ1, 3f);
+            // low walls round the water's edge, open at the canoe pier
+            Block("EdgeS", mStoneDark, mk, MX0, MX1, 0f, 0.9f, MZ0, MZ0 + 0.4f, 1f);
+            Block("EdgeN", mStoneDark, mk, MX0, MX1, 0f, 0.9f, MZ1 - 0.4f, MZ1, 1f);
+            Block("EdgeE1", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, MZ0, -1.6f, 1f);
+            Block("EdgeE2", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, 1.6f, MZ1, 1f);
+            Block("Pier", mWood, mk, MX1 - 0.4f, 47.6f, -1.2f, 0f, -1.5f, 1.5f, 1f);
+            for (int k = 0; k < 2; k++) Round("PierPost", mWood, mk, new Vector3(47.3f, -1.8f, k == 0 ? -1.3f : 1.3f), 0.15f, 2.6f, 8, 1f, false);
+            // stalls in two rows either side of the lane from the gate to the pier
+            float[] xs = { 30f, 38f };
+            float[] zs = { -22f, -12f, 10f };
+            int n = 0;
+            foreach (var x in xs) foreach (var z in zs) Stall(mk, new Vector3(x, 0, z), n++);
+            // Kael's blade stall: a rack of blades behind the counter
+            for (int k = 0; k < 5; k++) Block("Blade", Lit(null, C(190, 196, 206)), mk, 38.6f, 38.7f, 1.0f, 2.2f, -13.2f + k * 0.55f, -13.1f + k * 0.55f, 1f, false);
+            // Ozric's pot, steaming on his counter
+            Round("TeaPot", Lit(null, C(70, 90, 60)), mk, new Vector3(29.2f, 1.0f, -11.4f), 0.35f, 0.45f, 12, 1f, false);
+            // the dice table (Hildergrant) with stools and cards
+            Round("DiceTable", mWood, mk, new Vector3(27f, 0f, -24f), 0.95f, 0.85f, 16, 1f);
+            for (int k = 0; k < 3; k++) { float a = k * 2.1f + 0.5f; Round("Stool", mWood, mk, new Vector3(27f + Mathf.Cos(a) * 1.7f, 0f, -24f + Mathf.Sin(a) * 1.7f), 0.3f, 0.5f, 10, 1f); }
+            for (int k = 0; k < 4; k++) { var cd = Piece("Card", Meshes.FlatQuad(0.22f, 0.32f), Unlit(CityTex.Card(), Dim(Color.white), 2450), mk); cd.transform.position = new Vector3(26.6f + k * 0.25f, 0.87f, -24.1f + (k % 2) * 0.2f); cd.transform.rotation = Quaternion.Euler(0, k * 23f, 0); }
+            // the tavern (Griff): a building on the north-east corner, a counter outside under an awning, barrels
+            Block("Tavern", mPlaster, mk, 34f, MX1 - 0.4f, 0f, 5.5f, 14f, MZ1 - 0.4f, 3f);
+            Block("TavernBand", mRed, mk, 33.95f, MX1 - 0.4f, 4.6f, 5.5f, 13.95f, MZ1 - 0.4f, 2f, false);
+            Block("TavernDoor", mWood, mk, 33.9f, 34f, 0f, 2.6f, 17.6f, 19.4f, 1f, false);
+            Block("Counter", mWood, mk, 32f, 33f, 0f, 1.1f, 15.2f, 21.8f, 1f);
+            var aw = Piece("TavernAwning", Meshes.Box(2.6f, 0.08f, 7.4f, 1f), Lit(CityTex.Stripes(1), Color.white), mk);
+            aw.transform.position = new Vector3(32.8f, 3.1f, 18.5f); aw.transform.rotation = Quaternion.Euler(0, 0, 14f);
+            for (int k = 0; k < 3; k++) Round("Barrel", mWood, mk, new Vector3(35f, 0f, 12.8f - k * 1.1f), 0.45f, 1.0f, 12, 1f);
+            Torch(mk, new Vector3(33.6f, 2.6f, 16f), 7f, 0.4f, 0f);
+            // the courier post (Jasper): a booth of pigeonholes
+            Block("PostBooth", mWood, mk, 24f, 26.5f, 0f, 2.4f, 18f, 22f, 1f);
+            for (int r = 0; r < 3; r++) for (int k = 0; k < 5; k++) Block("Hole", Lit(null, C(40, 28, 20)), mk, 26.5f, 26.55f, 0.9f + r * 0.45f, 1.2f + r * 0.45f, 18.4f + k * 0.7f, 18.9f + k * 0.7f, 1f, false);
+            for (int k = 0; k < 4; k++) { var lt = Piece("Letter", Meshes.Quad(0.3f, 0.2f, 0.5f), Unlit(null, Dim(C(240, 230, 205)), 2450), mk); lt.transform.position = new Vector3(26.6f, 1.07f + (k % 3) * 0.45f, 18.65f + k * 1.4f); lt.transform.rotation = Quaternion.Euler(0, -90, 0); }
+            // strings of lanterns and flags over the market
+            CordOfFlags(mk, new Vector3(MX0 + 0.5f, 6f, -16f), new Vector3(MX1 - 0.5f, 6f, -16f), 1);
+            CordOfFlags(mk, new Vector3(MX0 + 0.5f, 6f, 4f), new Vector3(MX1 - 0.5f, 6f, 4f), 3);
+            Brazier(mk, new Vector3(23f, 0f, -2.6f), 1.2f);
+            Brazier(mk, new Vector3(42.6f, 0f, -3f), 1.2f);
+            Brazier(mk, new Vector3(42.6f, 0f, 3f), 1.2f);
+            Crowd(mk, MX0 + 1.2f, MX1 - 1.2f, MZ0 + 1.2f, MZ1 - 1.2f, 20, 11);
+            Canoe(mk, new Vector3(46.4f, -1.45f, 2.6f), 0f, true);
+        }
+
+        /// <summary>A sagging cord of papel picado between two points, with lanterns that glow after dark.</summary>
+        void CordOfFlags(Transform root, Vector3 a, Vector3 b, int colourShift)
+        {
+            Color[] flagCols = { C(232, 62, 110), C(255, 176, 40), C(40, 170, 190), C(130, 70, 200), C(90, 190, 80), C(240, 110, 40) };
+            var cord = Lit(null, C(90, 70, 50));
+            int n = Mathf.Max(6, Mathf.RoundToInt(Vector3.Distance(a, b) / 1.3f));
+            for (int i = 0; i <= n; i++)
+            {
+                float t = i / (float)n;
+                var p = Vector3.Lerp(a, b, t) - new Vector3(0, Mathf.Sin(t * Mathf.PI) * 1.2f, 0);
+                if (i < n)
+                {
+                    float t2 = (i + 1) / (float)n;
+                    var p2 = Vector3.Lerp(a, b, t2) - new Vector3(0, Mathf.Sin(t2 * Mathf.PI) * 1.2f, 0);
+                    var seg = Piece("Cord", Meshes.Box(0.04f, 0.04f, Vector3.Distance(p, p2), 1f), cord, root);
+                    seg.transform.position = (p + p2) * 0.5f - new Vector3(0, 0.02f, 0);
+                    seg.transform.rotation = Quaternion.LookRotation(p2 - p);
+                }
+                if (i % 3 == 1)
+                {
+                    var c = flagCols[(i / 3 + colourShift) % flagCols.Length];
+                    var flag = Piece("Flag", Meshes.Quad(0.85f, 0.95f, 1f), Unlit(CityTex.Picado(), new Color(c.r * Shade, c.g * Shade, c.b * Shade, 0.95f), 2460), root);
+                    flag.transform.position = p;
+                    flag.transform.rotation = Quaternion.LookRotation(Vector3.Cross(b - a, Vector3.up));
+                    swayFlags.Add(flag.transform);
+                }
+                else if (i % 6 == 3 && tod != Tod.Day)
+                {
+                    var lan = Piece("Lantern", Meshes.Quad(0.45f, 0.45f, 1f), Unlit(Soft, new Color(1f, 0.7f, 0.35f, 0.95f), 2992), root);
+                    lan.transform.position = p - new Vector3(0, 0.05f, 0);
+                    flames.Add(lan.transform);
+                }
+            }
+        }
+
+        // ---------- the streets and canals (west of the courtyard) ----------
+
+        void BuildStreets(Transform root)
+        {
+            var st = new GameObject("Streets").transform;
+            st.SetParent(root, false);
+            // the two banks either side of the canal (x -36..-30); the canal is the lake's water showing through
+            Block("EastBank", mFloor, st, -30f, -20f, -6f, 0f, SZ0, SZ1, 3f);
+            Block("WestBank", mFloor, st, SX0, -36f, -6f, 0f, SZ0, SZ1, 3f);
+            Block("BankEdgeS", mStoneDark, st, -30f, -21.2f, 0f, 0.9f, SZ0, SZ0 + 0.4f, 1f);
+            Block("BankEdgeN", mStoneDark, st, -30f, -21.2f, 0f, 0.9f, SZ1 - 0.4f, SZ1, 1f);
+            Block("WBankEdgeS", mStoneDark, st, SX0, -36f, 0f, 0.9f, SZ0, SZ0 + 0.4f, 1f);
+            Block("WBankEdgeN", mStoneDark, st, SX0, -36f, 0f, 0.9f, SZ1 - 0.4f, SZ1, 1f);
+            // canal-side railings, open at the bridges and the pier
+            CanalRail(st, -30.35f, -30f, new[] { -14f, -10f, 2f, 6f, 12f, 16f });
+            CanalRail(st, -36f, -35.65f, new[] { -14f, -10f, 12f, 16f, 99f, 99f });
+            Bridge(st, -12f);
+            Bridge(st, 14f);   // Kael's bridge at night
+            // the canoe pier on the east bank
+            Block("Pier", mWood, st, -33.2f, -30f, -1.2f, 0f, 2f, 6f, 1f);
+            Canoe(st, new Vector3(-34.6f, -1.45f, 4f), 0f, false);
+            // houses along the west bank, with doors and dark windows, and an alley between two of them (Vesper's)
+            var rng = new System.Random(5);
+            Color[] walls = { C(236, 214, 180), C(214, 176, 140), C(226, 196, 160), C(200, 150, 120) };
+            float z = SZ0 + 0.6f;
+            int idx = 0;
+            while (z < SZ1 - 4f)
+            {
+                float len = 5f + (float)rng.NextDouble() * 3f, h = 4.5f + (float)rng.NextDouble() * 3f;
+                float z1 = Mathf.Min(z + len, SZ1 - 0.6f);
+                var wm = Lit(CityTex.Plaster(), walls[idx % walls.Length]);
+                Block("House", wm, st, SX0 + 0.4f, -39f, 0f, h, z, z1, 3f);
+                Block("Roofline", mRed, st, SX0 + 0.3f, -38.9f, h - 0.5f, h, z - 0.05f, z1 + 0.05f, 2f, false);
+                Block("Door", mWood, st, -39.05f, -38.98f, 0f, 2.3f, (z + z1) * 0.5f - 0.6f, (z + z1) * 0.5f + 0.6f, 1f, false);
+                for (int w = 0; w < 2; w++) Block("Window", Lit(null, tod == Tod.Night ? C(255, 190, 110) : C(40, 30, 26)), st, -39.05f, -38.98f, 2.8f, 3.6f, z + 0.8f + w * (z1 - z - 2.4f), z + 1.6f + w * (z1 - z - 2.4f), 1f, false);
+                z = z1 + (idx == 1 ? 2.2f : 0.25f);   // the second gap is the alley
+                idx++;
+            }
+            // Toma's lantern shop on the east bank: a booth hung with lanterns
+            Block("LanternBooth", mWood, st, -26f, -23f, 0f, 1.0f, -21.5f, -18.5f, 1f);
+            Block("LanternRoof", mRed, st, -26.2f, -22.8f, 2.6f, 2.75f, -21.7f, -18.3f, 1f, false);
+            for (int k = 0; k < 2; k++) Block("Pole", mWood, st, -26.1f, -25.9f, 0f, 2.6f, k == 0 ? -21.6f : -18.6f, k == 0 ? -21.4f : -18.4f, 1f);
+            Color[] lanCols = { C(255, 120, 60), C(255, 200, 80), C(240, 80, 100), C(120, 200, 255) };
+            for (int k = 0; k < 6; k++)
+            {
+                var lan = Piece("ShopLantern", Meshes.Quad(0.5f, 0.6f, 1f), Unlit(Soft, new Color(lanCols[k % 4].r, lanCols[k % 4].g, lanCols[k % 4].b, tod == Tod.Day ? 0.75f : 1f), 2991), st);
+                lan.transform.position = new Vector3(-24.5f, 2.4f, -21.2f + k * 0.55f);
+                flames.Add(lan.transform);
+            }
+            // Reyn's lookout: a stone platform 2.5 m up, reached by steps from the south
+            Block("Lookout", mStone, st, -27.5f, -24.5f, 0f, 2.5f, 22.5f, 25.5f, 2f);
+            for (int k = 0; k < 10; k++) Block("LookoutStep", mStoneDark, st, -27f, -25f, 0f, (k + 1) * 0.25f, 18.5f + k * 0.4f, 18.9f + k * 0.4f, 1f);
+            Block("LookoutRailN", mStone, st, -27.5f, -24.5f, 2.5f, 3.4f, 25.2f, 25.5f, 1f);
+            Block("LookoutRailW", mStone, st, -27.5f, -27.2f, 2.5f, 3.4f, 22.5f, 25.5f, 1f);
+            Block("LookoutRailE", mStone, st, -24.8f, -24.5f, 2.5f, 3.4f, 22.5f, 25.5f, 1f);
+            Torch(st, new Vector3(-24.7f, 3.6f, 25.3f), 7f, 0.4f, 2.5f);
+            // lanterns over the canal, torches along the banks
+            CordOfFlags(st, new Vector3(-37f, 5.4f, -4f), new Vector3(-29f, 5.4f, -4f), 2);
+            CordOfFlags(st, new Vector3(-37f, 5.4f, 22f), new Vector3(-29f, 5.4f, 22f), 4);
+            for (int k = 0; k < 4; k++) Brazier(st, new Vector3(-28.8f, 0f, -24f + k * 14f), 1.2f);
+            Crowd(st, -29.2f, -22.4f, SZ0 + 1.2f, SZ1 - 1.2f, 8, 23);
+            Crowd(st, SX0 + 6f, -36.8f, SZ0 + 1.2f, SZ1 - 1.2f, 6, 31);
+        }
+
+        void CanalRail(Transform root, float x0, float x1, float[] gaps)
+        {
+            // a run of low wall along z SZ0..SZ1, broken at each gap (pairs of z values)
+            var cuts = new List<float> { SZ0 + 0.4f };
+            for (int i = 0; i + 1 < gaps.Length; i += 2) { if (gaps[i] > 90f) continue; cuts.Add(gaps[i]); cuts.Add(gaps[i + 1]); }
+            cuts.Add(SZ1 - 0.4f);
+            cuts.Sort();
+            for (int i = 0; i + 1 < cuts.Count; i += 2) if (cuts[i + 1] - cuts[i] > 0.2f) Block("CanalRail", mStoneDark, root, x0, x1, 0f, 0.9f, cuts[i], cuts[i + 1], 1f);
+        }
+
+        /// <summary>An arched footbridge over the canal at z: a deck 1.25 m up (canoes pass under it), four steps on each bank.</summary>
+        void Bridge(Transform root, float zc)
+        {
+            Block("BridgeDeck", mStone, root, -36f, -30f, 0.95f, 1.25f, zc - 1.5f, zc + 1.5f, 1f);
+            Block("BridgeRailN", mFrieze, root, -36f, -30f, 1.25f, 2f, zc + 1.3f, zc + 1.5f, 1f);
+            Block("BridgeRailS", mFrieze, root, -36f, -30f, 1.25f, 2f, zc - 1.5f, zc - 1.3f, 1f);
+            for (int k = 0; k < 5; k++)
+            {
+                float top = (k + 1) * 0.25f;
+                Block("BridgeStepE", mStone, root, -30f + (4 - k) * 0.5f, -30f + (5 - k) * 0.5f, 0f, top, zc - 1.3f, zc + 1.3f, 1f);
+                Block("BridgeStepW", mStone, root, -36f - (5 - k) * 0.5f, -36f - (4 - k) * 0.5f, 0f, top, zc - 1.3f, zc + 1.3f, 1f);
+            }
+        }
+
+        // ---------- crowds: dark silhouettes that stroll about (no collisions, no talk) ----------
+
+        class Walker { public Transform t, card; public Vector3 target; public float wait, speed, seed; public float x0, x1, z0, z1; }
+        readonly List<Walker> walkers = new List<Walker>();
+
+        void Crowd(Transform root, float x0, float x1, float z0, float z1, int count, int seed)
+        {
+            if (Settings.BatterySaver) count /= 2;
+            var rng = new System.Random(seed);
+            for (int i = 0; i < count; i++)
+            {
+                var w = new Walker { x0 = x0, x1 = x1, z0 = z0, z1 = z1, speed = 0.6f + (float)rng.NextDouble() * 0.5f, seed = (float)rng.NextDouble() * 10f };
+                var at = new Vector3(Mathf.Lerp(x0, x1, (float)rng.NextDouble()), 0, Mathf.Lerp(z0, z1, (float)rng.NextDouble()));
+                w.t = new GameObject("Townsfolk").transform; w.t.SetParent(root, false); w.t.position = at;
+                w.target = at; w.wait = (float)rng.NextDouble() * 4f;
+                float hgt = 1.6f + (float)rng.NextDouble() * 0.45f;
+                var tint = tod == Tod.Night ? new Color(0.05f, 0.05f, 0.08f, 0.85f) : new Color(0.16f, 0.12f, 0.12f, 0.78f);
+                var card = Piece("Figure", Meshes.Quad(hgt * 0.55f, hgt, 0f), Unlit(CityTex.Figure(rng.Next(4)), tint, 2958), w.t);
+                w.card = card.transform;
+                walkers.Add(w);
+            }
+        }
+
+        void UpdateWalkers(float dt)
+        {
+            var cp = cam.transform.position;
+            float t = Time.time;
+            foreach (var w in walkers)
+            {
+                var to = w.target - w.t.position; to.y = 0;
+                bool moving = to.magnitude > 0.1f;
+                if (moving) w.t.position += to.normalized * Mathf.Min(to.magnitude, w.speed * dt);
+                else if ((w.wait -= dt) <= 0f)
+                {
+                    w.target = new Vector3(Random.Range(w.x0, w.x1), 0, Random.Range(w.z0, w.z1));
+                    w.wait = Random.Range(1.5f, 6f);
+                }
+                var d = cp - w.t.position; d.y = 0;
+                if (d.sqrMagnitude > 0.001f) w.card.rotation = Quaternion.LookRotation(-d);
+                w.card.localPosition = new Vector3(0, moving ? Mathf.Abs(Mathf.Sin(t * 6f + w.seed)) * 0.05f : 0f, 0);
+            }
+        }
+
+        // ---------- canoes ----------
+
+        class CanoeBoat { public Transform t; public bool atMarket; }
+        readonly List<CanoeBoat> canoes = new List<CanoeBoat>();
+
+        void Canoe(Transform root, Vector3 at, float yawDeg, bool atMarket)
+        {
+            var holder = new GameObject("Canoe").transform;
+            holder.SetParent(root, false);
+            holder.position = at; holder.rotation = Quaternion.Euler(0, yawDeg, 0);
+            var hull = Piece("Hull", Meshes.Box(0.95f, 0.42f, 3.4f, 1f), Lit(CityTex.Wood(), C(150, 96, 60)), holder);
+            hull.transform.localPosition = new Vector3(0, -0.2f, 0);
+            for (int e = -1; e <= 1; e += 2)
+            {
+                var tip = Piece("Tip", Meshes.Pyramid(0.95f, 0.9f), Lit(CityTex.Wood(), C(150, 96, 60)), holder);
+                tip.transform.localPosition = new Vector3(0, 0.02f, e * 1.7f);
+                tip.transform.localRotation = Quaternion.Euler(e * 90f, 0, 0);
+                tip.transform.localScale = new Vector3(1f, 1f, 0.45f);
+            }
+            var band = Piece("Band", Meshes.Box(1.0f, 0.08f, 3.42f, 1f), mRed, holder);
+            band.transform.localPosition = new Vector3(0, 0.12f, 0);
+            var seat = Piece("Seat", Meshes.Box(0.8f, 0.05f, 0.4f, 1f), mWood, holder);
+            seat.transform.localPosition = new Vector3(0, 0.05f, 0);
+            canoes.Add(new CanoeBoat { t = holder, atMarket = atMarket });
+        }
+
+        // the route between the streets' pier and the market's pier: up the canal, round the north of the palace, down the east side
+        static readonly Vector3[] Route =
+        {
+            new Vector3(-34.6f, -1.45f, 4f), new Vector3(-33f, -1.45f, 26f), new Vector3(-30f, -1.45f, 42f), new Vector3(-14f, -1.45f, 46f),
+            new Vector3(14f, -1.45f, 46f), new Vector3(36f, -1.45f, 44f), new Vector3(47.5f, -1.45f, 34f), new Vector3(48f, -1.45f, 10f), new Vector3(46.4f, -1.45f, 2.6f)
+        };
+
+        CanoeBoat riding, dockCanoe;
+        int rideLeg; bool rideForward;
+        Vector3 nearDock; bool atDock;
+
+        void StartRide(CanoeBoat c)
+        {
+            riding = c;
+            rideForward = !c.atMarket;
+            rideLeg = 0;
+            body.enabled = false;
+            moveFinger = -1; lookFinger = -1; HideStick();
+            ShowPlace("On the canals", "Tonatitlan");
+        }
+
+        void UpdateRide(float dt)
+        {
+            if (riding == null) return;
+            int n = Route.Length;
+            int nextIdx = rideForward ? rideLeg + 1 : n - 2 - rideLeg;
+            if (nextIdx < 0 || nextIdx >= n) { EndRide(); return; }
+            var target = Route[nextIdx];
+            var pos = riding.t.position; pos.y = target.y;
+            var to = target - pos;
+            float step = 4.6f * dt;
+            if (to.magnitude <= step) { riding.t.position = target; rideLeg++; if (rideLeg >= n - 1) EndRide(); return; }
+            var dir = to.normalized;
+            riding.t.position = pos + dir * step + new Vector3(0, Mathf.Sin(Time.time * 2.2f) * 0.04f, 0);
+            riding.t.rotation = Quaternion.Slerp(riding.t.rotation, Quaternion.LookRotation(dir), Mathf.Clamp01(dt * 2.5f));
+            player.position = riding.t.position + new Vector3(0, 0.1f - Eye + 1.05f, 0);   // the camera sits in the canoe
+        }
+
+        void EndRide()
+        {
+            var c = riding;
+            riding = null;
+            if (c == null) return;
+            c.atMarket = rideForward;
+            var end = rideForward ? Route[Route.Length - 1] : Route[0];
+            c.t.position = end;
+            c.t.rotation = Quaternion.Euler(0, 0, 0);
+            if (rideForward) PlacePlayer(MarketDock + new Vector3(0, 0.05f, 0), 270f);
+            else PlacePlayer(StreetsDock + new Vector3(0, 0.05f, 0), 90f);
+        }
+
+
+        // ---------- hero hangouts: two or three heroes together, and a short scene when you walk up ----------
+
+        class HangLine { public string who, text; public Emotion mood; public HangLine(string who, Emotion mood, string text) { this.who = who; this.mood = mood; this.text = text; } }
+        class Hangout { public string id; public bool night; public string[] members; public Vector3[] at; public float[] face; public Vector3 centre; public HangLine[] lines; }
+
+        // DRAFT lines, sent to the owner for approval (19 Dec); change them here
+        static readonly Hangout[] Hangouts =
+        {
+            new Hangout { id = "garden", night = false, members = new[] { "rowan", "lumen" },
+                at = new[] { new Vector3(-12f, 0f, 2.8f), new Vector3(-10.2f, 0f, 2.3f) }, face = new[] { 90f, -90f }, centre = new Vector3(-11.1f, 0f, 2.5f),
+                lines = new[] { new HangLine("lumen", Emotion.Happy, "Linden, what key do your flowers sing in?"), new HangLine("rowan", Emotion.Neutral, "Mostly G. The marigolds go a little sharp when they're happy."),
+                                new HangLine("lumen", Emotion.Surprised, "Sharp! That explains so much."), new HangLine("rowan", Emotion.Happy, "Play them something soft. They've had a busy morning.") } },
+            new Hangout { id = "spar", night = false, members = new[] { "durgan", "bram" },
+                at = new[] { new Vector3(-13.6f, 0f, -11f), new Vector3(-10.4f, 0f, -11f) }, face = new[] { 90f, -90f }, centre = new Vector3(-12f, 0f, -11f),
+                lines = new[] { new HangLine("durgan", Emotion.Angry, "Weaver! Tell Bram that one didn't count!"), new HangLine("bram", Emotion.Neutral, "It counted. Your foot left the ring."),
+                                new HangLine("durgan", Emotion.Surprised, "The ring moved!"), new HangLine("bram", Emotion.Happy, "...Best of five?"), new HangLine("durgan", Emotion.Happy, "HA! Best of five!") } },
+            new Hangout { id = "tavern", night = true, members = new[] { "hildergrant", "griff", "marrek" },
+                at = new[] { new Vector3(30.6f, 0f, 17f), new Vector3(31f, 0f, 18.5f), new Vector3(30.6f, 0f, 20f) }, face = new[] { -60f, -90f, -120f }, centre = new Vector3(29.6f, 0f, 18.5f),
+                lines = new[] { new HangLine("hildergrant", Emotion.Happy, "Gentlemen. One more hand, and the pot is all yours."), new HangLine("griff", Emotion.Happy, "HA! You said that three hands ago!"),
+                                new HangLine("marrek", Emotion.Confused, "I've seen this deck before. It had fewer aces."), new HangLine("hildergrant", Emotion.Happy, "Then it's a lucky deck. Shall we?") } },
+            new Hangout { id = "stars", night = true, members = new[] { "ishan", "elden" },
+                at = new[] { new Vector3(8f, TempleTop, -70f), new Vector3(8f, TempleTop, -71.8f) }, face = new[] { -90f, -90f }, centre = new Vector3(7f, TempleTop, -70.9f),
+                lines = new[] { new HangLine("ishan", Emotion.Surprised, "That one, Elden. It wasn't there last week."), new HangLine("elden", Emotion.Serious, "There's a record of it. A star that comes back every forty years."),
+                                new HangLine("ishan", Emotion.Happy, "Forty years. Then we're lucky to see it."), new HangLine("elden", Emotion.Neutral, "We're lucky to see many things. Write it down.") } },
+        };
+
+        readonly List<Hangout> activeHangouts = new List<Hangout>();
+        readonly HashSet<string> hangoutsPlayed = new HashSet<string>();
+        List<HangLine> scene;
+        int sceneIdx;
+
+        /// <summary>The hangouts that happen now: the right time of day and every member recruited. Their members stand together.</summary>
+        void PrepareHangouts()
+        {
+            bool night = tod == Tod.Night;
+            foreach (var h in Hangouts)
+            {
+                if (h.night != night) continue;
+                bool all = true;
+                foreach (var m in h.members) if (standees.Find(x => x.c.id == m) == null) { all = false; break; }
+                if (!all) continue;
+                for (int i = 0; i < h.members.Length; i++)
+                {
+                    var st = standees.Find(x => x.c.id == h.members[i]);
+                    st.home = h.at[i]; st.target = h.at[i]; st.radius = 0f;
+                    st.root.position = h.at[i];
+                }
+                activeHangouts.Add(h);
+            }
+        }
+
+        Standee Member(string id) { return standees.Find(x => x.c.id == id); }
+
+        void UpdateHangouts()
+        {
+            if (scene != null || talkingTo != null || riding != null) return;
+            foreach (var h in activeHangouts)
+            {
+                if (hangoutsPlayed.Contains(h.id)) continue;
+                var d = h.centre - player.position;
+                if (Mathf.Abs(d.y) > 1.5f) continue;
+                d.y = 0;
+                if (d.magnitude > 4.5f) continue;
+                hangoutsPlayed.Add(h.id);
+                scene = new List<HangLine>(h.lines);
+                sceneIdx = 0;
+                foreach (var m in h.members) { var st = Member(m); if (st != null) { st.hop = 1f; st.talking = true; } }
+                moveFinger = -1; lookFinger = -1; HideStick(); mouseLooking = false;
+                talkBox.gameObject.SetActive(true);
+                if (talkButtons != null) talkButtons.gameObject.SetActive(false);
+                ShowSceneLine();
+                return;
+            }
+        }
+
+        void ShowSceneLine()
+        {
+            var l = scene[sceneIdx];
+            var who = Member(l.who);
+            if (who == null) { EndTalk(); return; }
+            who.hop = 0.6f;
+            SayAs(who, l.text, l.mood);
         }
 
         // ---------- life: fireflies, birds, petals, and each hero's own touch ----------
@@ -1267,7 +1751,7 @@ namespace Aetherweave
                 // toward the terrace's middle up there, toward the open yard south of the fountain below
                 var open = s.home.y > 1f ? new Vector3(0, s.home.y, 20f) : new Vector3(0, 0, -9f);
                 var dir = open - s.home; dir.y = 0;
-                if (s.home.z < -19f) dir = Quaternion.Euler(0, Spot(s.c.id, tod == Tod.Night).face, 0) * Vector3.forward;
+                if (s.home.z < -19f || Mathf.Abs(s.home.x) > 21.2f) dir = Quaternion.Euler(0, Spot(s.c.id, tod == Tod.Night).face, 0) * Vector3.forward;
                 if (dir.sqrMagnitude < 0.01f) dir = Vector3.back;
                 var at = s.home + dir.normalized * 2.6f + new Vector3(0, 0.05f, 0);
                 var look = s.home - at; look.y = 0;
@@ -1282,10 +1766,13 @@ namespace Aetherweave
             if (world == null || player == null) return;
             float dt = Mathf.Min(Time.deltaTime, 0.05f);
             ReadInput(dt);
-            Move(dt);
+            if (riding != null) { moveInput = Vector2.zero; UpdateRide(dt); } else Move(dt);
+            UpdateWalkers(dt);
             UpdateCamera(dt);
             UpdateStandees(dt);
+            UpdateHangouts();
             UpdateNear();
+            UpdateMusic();
             UpdateLife(dt);
             UpdateHud();
             UpdateTags();
@@ -1297,7 +1784,7 @@ namespace Aetherweave
             moveInput = Vector2.zero;
             float turn = 0f, tilt = 0f;
             if (GameRoot.I.ModalOpen) { moveFinger = -1; lookFinger = -1; HideStick(); mouseLooking = false; return; }   // the Go to list is open
-            bool talking = talkingTo != null;
+            bool talking = talkingTo != null || scene != null;
 
             // touch: a joystick for the left thumb, look-drag for the right
             for (int i = 0; i < Input.touchCount; i++)
@@ -1362,7 +1849,7 @@ namespace Aetherweave
                 if (Input.GetKey(KeyCode.LeftArrow)) turn -= 110f * dt;
                 if (moveInput.magnitude > 1f) moveInput = moveInput.normalized;
                 if (Input.GetKeyDown(KeyCode.Space)) Jump();
-                if (Input.GetKeyDown(KeyCode.E)) { if (nearBoard != null) ShowTravel(); else if (near != null) StartTalk(near); }
+                if (Input.GetKeyDown(KeyCode.E)) Interact();
             }
             else if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Return)) NextLine();
 
@@ -1410,10 +1897,11 @@ namespace Aetherweave
             var eye = player.position + new Vector3(0, Eye, 0);
             if (Settings.HeadBob) eye += new Vector3(0, Mathf.Sin(bobT * 2f) * 0.045f * bobAmt, 0) + Quaternion.Euler(0, yaw, 0) * new Vector3(Mathf.Cos(bobT) * 0.03f * bobAmt, 0, 0);
             Quaternion want = Quaternion.Euler(pitch, yaw, 0);
-            if (talkingTo != null)
+            var facing = talkingTo ?? (scene != null ? speaking : null);
+            if (facing != null)
             {
                 // ease the view toward his face while he talks
-                var faceAt = talkingTo.root.position + new Vector3(0, talkingTo.height * 0.78f, 0);
+                var faceAt = facing.root.position + new Vector3(0, facing.height * 0.78f, 0);
                 var look = Quaternion.LookRotation(faceAt - eye);
                 want = Quaternion.Slerp(cam.transform.rotation, look, Mathf.Clamp01(dt * 4f));
                 var e = want.eulerAngles; yaw = e.y; pitch = e.x > 180f ? e.x - 360f : e.x;
@@ -1447,9 +1935,11 @@ namespace Aetherweave
                     case "lumen": return new SpotDef(-6.2f, 0f, 3f, -90f, 0.8f);              // playing to the crickets in the garden
                     case "durgan": return new SpotDef(-7.2f, 0f, -15.2f, 90f, 0f);            // arm-wrestling by the torch
                     case "bram": return new SpotDef(-5.8f, 0f, -15.2f, -90f, 0f);
-                    case "kael": return new SpotDef(2.6f, 0f, -34f, -90f, 0.2f);              // alone on the causeway, over still water
+                    case "kael": return new SpotDef(-33f, 1.25f, 14f, 90f, 0.1f);             // alone on the canal bridge, over still water
+                    case "marrek": return new SpotDef(-31.6f, 0f, 5.4f, 90f, 0.3f);           // by a "quiet" boat at the pier
+                    case "kesh": return new SpotDef(42f, 0f, -27f, 90f, 0.2f);                // a shadowy corner of the market
                     case "toma": return new SpotDef(-2.4f, 0f, -27f, 90f, 1f);                // lighting the causeway lanterns
-                    case "finn": return new SpotDef(3f, 0f, -41f, -90f, 0.8f);                // by the water for a night swim
+                    case "finn": return new SpotDef(-29f, 0f, -6f, 90f, 0.6f);                // at the canal's edge for a night swim
                 }
             switch (id)
             {
@@ -1474,19 +1964,19 @@ namespace Aetherweave
                 case "elden": return new SpotDef(-10f, 8f, -59.5f, 90f, 0.5f);                 // the archive niche on the second ledge
                 case "ishan": return new SpotDef(3f, TempleTop, -83f, 180f, 0.6f);             // in the Sunwheel room
                 case "noct": return new SpotDef(12f, 4f, -54.5f, -90f, 0.6f);                  // the little chapel on the first ledge
-                // market heroes at the market corner
-                case "hildergrant": return new SpotDef(14.8f, 0f, -15.4f, 90f, 0.8f);
-                case "ozric": return new SpotDef(14.8f, 0f, -11.2f, 90f, 0.6f);
-                case "griff": return new SpotDef(14.8f, 0f, -7.0f, 90f, 0.8f);
-                case "jasper": return new SpotDef(11.6f, 0f, -12.8f, 120f, 1.2f);
-                case "kesh": return new SpotDef(11.8f, 0f, -8.6f, 60f, 1.4f);
-                case "kael": return new SpotDef(9.2f, 0f, -15.8f, 150f, 0.3f);
-                // street heroes along the west wall
-                case "marrek": return new SpotDef(-17.6f, 0f, -4.5f, 90f, 1f);
-                case "finn": return new SpotDef(-16.4f, 0f, -2f, 90f, 1.2f);
-                case "reyn": return new SpotDef(-17.8f, 0f, 0.6f, 60f, 0.8f);
-                case "vesper": return new SpotDef(-18.8f, 0f, 14.6f, 120f, 0.3f);
-                case "toma": return new SpotDef(-15.2f, 0f, -6.4f, 60f, 1f);
+                // the market
+                case "hildergrant": return new SpotDef(27f, 0f, -22.3f, 180f, 0.4f);     // at the dice table
+                case "ozric": return new SpotDef(31f, 0f, -12f, -90f, 0.3f);             // behind his tea-and-hex stall
+                case "griff": return new SpotDef(31f, 0f, 18.5f, -90f, 0.5f);            // leaning on the tavern counter
+                case "jasper": return new SpotDef(27.6f, 0f, 20f, 90f, 0.6f);            // at the courier post
+                case "kesh": return new SpotDef(34f, 0f, -4f, 180f, 3f);                 // working the crowd
+                case "kael": return new SpotDef(39f, 0f, -12f, -90f, 0.2f);              // at the blade-seller's stall
+                // the streets and canals
+                case "marrek": return new SpotDef(-28.6f, 0f, 6.8f, 90f, 0.6f);          // at the canal pier
+                case "finn": return new SpotDef(-31.2f, 0f, 3f, 90f, 0.6f);              // on the pier
+                case "reyn": return new SpotDef(-26f, 2.5f, 24f, 180f, 0.4f);            // up on the lookout
+                case "vesper": return new SpotDef(-40.6f, 0f, -18.6f, 90f, 0.2f);        // in the alley
+                case "toma": return new SpotDef(-27.2f, 0f, -20f, 90f, 0.6f);            // at his lantern shop
             }
             // anyone new: a free place around the fountain
             int h = Mathf.Abs(id.GetHashCode()) % 12;
@@ -1587,10 +2077,24 @@ namespace Aetherweave
             }
         }
 
+        /// <summary>The one action button: ride a canoe, use a map board, or talk to whoever is close.</summary>
+        void Interact()
+        {
+            if (dockCanoe != null) StartRide(dockCanoe);
+            else if (nearBoard != null) ShowTravel();
+            else if (near != null) StartTalk(near);
+        }
+
         void UpdateNear()
         {
-            near = null; nearBoard = null;
-            if (talkingTo != null) return;
+            near = null; nearBoard = null; dockCanoe = null;
+            if (talkingTo != null || riding != null || scene != null) return;
+            foreach (var cn in canoes)
+            {
+                var dock = cn.atMarket ? MarketDock : StreetsDock;
+                var d = dock - player.position; d.y = 0;
+                if (Mathf.Abs(player.position.y) < 1f && d.magnitude < 2.6f) { dockCanoe = cn; return; }
+            }
             foreach (var b in boards)
             {
                 var d = b.at - player.position; d.y = 0;
@@ -1691,7 +2195,7 @@ namespace Aetherweave
             // the Talk button (above Jump, when someone is close)
             talkHolder = UI.Node("TalkHolder", hud);
             UI.Place(talkHolder, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-30, 210), new Vector2(380, 84));
-            talkBtn = UI.Button(talkHolder, "Talk", () => { if (nearBoard != null) ShowTravel(); else if (near != null) StartTalk(near); }, BtnStyle.Gold, 26);
+            talkBtn = UI.Button(talkHolder, "Talk", Interact, BtnStyle.Gold, 26);
             UI.Fill(talkBtn.GetComponent<RectTransform>());
             talkText = talkBtn.GetComponentInChildren<Text>();
             talkHolder.gameObject.SetActive(false);
@@ -1761,14 +2265,16 @@ namespace Aetherweave
         const float MapW = 210f, MapH = 268f;
         bool templeZone;
         // the area each map shows: the palace and courtyard, or the causeway and the temple
-        float X0 { get { return templeZone ? -38f : -22f; } }
-        float X1 { get { return templeZone ? 38f : 22f; } }
-        float Z0 { get { return templeZone ? -116f : -20f; } }
-        float Z1 { get { return templeZone ? -18f : 36f; } }
+        float X0 { get { return templeZone ? -38f : -46f; } }
+        float X1 { get { return templeZone ? 38f : 49f; } }
+        float Z0 { get { return templeZone ? -116f : -32f; } }
+        float Z1 { get { return templeZone ? -18f : 38f; } }
+        float MapScale { get { return Mathf.Min(MapW / (X1 - X0), MapH / (Z1 - Z0)); } }   // same scale both ways, centred
 
         Vector2 MapPos(Vector3 w)
         {
-            return new Vector2((w.x - X0) / (X1 - X0) * MapW - MapW * 0.5f, (w.z - Z0) / (Z1 - Z0) * MapH - MapH * 0.5f);
+            float k = MapScale;
+            return new Vector2((w.x - (X0 + X1) * 0.5f) * k, (w.z - (Z0 + Z1) * 0.5f) * k);
         }
 
         void MapRect(RectTransform parent, float x0, float x1, float z0, float z1, Color c)
@@ -1787,7 +2293,7 @@ namespace Aetherweave
             img.raycastTarget = false;
             img.rectTransform.anchorMin = img.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
             img.rectTransform.anchoredPosition = MapPos(at);
-            float px = r * 2f / (X1 - X0) * MapW;
+            float px = r * 2f * MapScale;
             img.rectTransform.sizeDelta = new Vector2(px, px);
         }
 
@@ -1798,17 +2304,24 @@ namespace Aetherweave
             UI.Place(map, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -86), new Vector2(MapW + 16, MapH + 16));
             UI.Outline(bg, UI.GoldDeep, 2);
             bg.raycastTarget = false;
-            var stone = new Color(0.78f, 0.68f, 0.52f, 0.55f);
+            var stone = new Color(0.78f, 0.68f, 0.52f, 0.85f);
             var water = new Color(0.2f, 0.45f, 0.5f, 0.5f);
 
             templeZone = false;
             mapPalace = UI.Fill(UI.Node("PalaceMap", map));
+            MapRect(mapPalace, X0, X1, Z0, Z1, water);
+            MapRect(mapPalace, 20f, MX1, MZ0, MZ1, new Color(0.62f, 0.5f, 0.36f, 0.75f));           // the market
+            MapRect(mapPalace, -30f, -20f, SZ0, SZ1, new Color(0.6f, 0.52f, 0.4f, 0.75f));          // the streets (east bank)
+            MapRect(mapPalace, SX0, -36f, SZ0, SZ1, new Color(0.5f, 0.42f, 0.34f, 0.75f));          // the houses (west bank)
+            MapRect(mapPalace, -36f, -30f, -13.5f, -10.5f, stone); MapRect(mapPalace, -36f, -30f, 12.5f, 15.5f, stone);   // bridges
+            MapRect(mapPalace, -24f, 24f, -22f, 38f, new Color(0.5f, 0.44f, 0.36f, 0.6f));          // the palace island
             MapRect(mapPalace, -20f, 20f, -18f, 22f, new Color(0.55f, 0.48f, 0.38f, 0.5f));        // the courtyard
             MapRect(mapPalace, -24f, 24f, 22f, 36f, new Color(0.42f, 0.34f, 0.28f, 0.85f));        // the palace
             MapRect(mapPalace, -6f, 6f, 22.6f, 32.6f, new Color(0.62f, 0.44f, 0.3f, 0.9f));         // your room
             MapRect(mapPalace, -10f, 10f, 16.5f, 22f, new Color(0.7f, 0.62f, 0.5f, 0.8f));          // the terrace
             MapRect(mapPalace, -18f, -10f, 19f, 22f, stone); MapRect(mapPalace, 10f, 18f, 19f, 22f, stone);
-            MapRect(mapPalace, -21.2f, -20f, -19.2f, 22f, stone); MapRect(mapPalace, 20f, 21.2f, -19.2f, 22f, stone);
+            MapRect(mapPalace, -21.2f, -20f, -19.2f, WestGate0, stone); MapRect(mapPalace, -21.2f, -20f, WestGate1, 22f, stone);
+            MapRect(mapPalace, 20f, 21.2f, -19.2f, EastGate0, stone); MapRect(mapPalace, 20f, 21.2f, EastGate1, 22f, stone);
             MapRect(mapPalace, -21.2f, -5f, -19.2f, -18f, stone); MapRect(mapPalace, 5f, 21.2f, -19.2f, -18f, stone);
             MapRect(mapPalace, -4.6f, 4.6f, -20f, -19.2f, stone);                                    // the gate, out to the causeway
             MapRect(mapPalace, -17f, -7f, 4f, 14.4f, new Color(0.35f, 0.55f, 0.3f, 0.7f));           // the garden
@@ -1947,6 +2460,20 @@ namespace Aetherweave
         void MoveKnob(Vector2 v) { if (stickKnob != null) stickKnob.anchoredPosition = v * 70f; }
         void HideStick() { if (stickBase != null) stickBase.gameObject.SetActive(false); }
 
+        string musicZone;
+
+        /// <summary>Each district can have its own track: Resources/Music/city_palace, city_market, city_streets, city_temple
+        /// (the owner's placeholders, kept out of git). Without one, the lodge music plays.</summary>
+        void UpdateMusic()
+        {
+            var p = player.position;
+            string zone = p.z < -19.5f ? "temple" : p.x > 20.4f ? "market" : p.x < -20.4f ? "streets" : "palace";
+            if (zone == musicZone) return;
+            musicZone = zone;
+            var clip = Resources.Load<AudioClip>("Music/city_" + zone) ?? Game.DB.LodgeMusic;
+            if (clip != null && AudioManager.I.CurrentClip != clip) AudioManager.I.PlayMusicClip(clip);
+        }
+
         void ShowPlace(string place, string sub)
         {
             currentPlace = place;
@@ -1963,6 +2490,8 @@ namespace Aetherweave
                 return p.y > 1f ? "The Grand Stair" : "Temple Plaza";
             }
             if (p.z < -19.5f) return "Causeway";
+            if (p.x > 20.4f) return p.x > MX1 ? "Market Pier" : "The Market";
+            if (p.x < -20.4f) return p.x < -30f && p.x > -36f ? "Canal Bridge" : "Streets and Canals";
             if (p.y > Upper - 0.5f && p.z > 22.3f) return "Your Room";
             if (p.y > Upper - 0.5f && p.z > 16f) return "Palace Terrace";
             if (p.z > 18.5f && Mathf.Abs(p.x) > 10f) return "Grand Stair";
@@ -1977,13 +2506,14 @@ namespace Aetherweave
             placeGroup.alpha = age < 3f ? Mathf.Clamp01(age * 3f) : Mathf.Clamp01(1f - (age - 3f) / 0.8f);
             clockText.text = (tod == Tod.Dawn ? "Dawn" : tod == Tod.Day ? "Day" : tod == Tod.Dusk ? "Dusk" : "Night") + " · " + DateTime.Now.ToString("HH:mm");
 
-            bool talking = talkingTo != null;
-            controlsHolder.gameObject.SetActive(!talking);
-            talkHolder.gameObject.SetActive(!talking && (near != null || nearBoard != null));
+            bool talking = talkingTo != null || scene != null;
+            controlsHolder.gameObject.SetActive(!talking && riding == null);
+            talkHolder.gameObject.SetActive(!talking && riding == null && (near != null || nearBoard != null || dockCanoe != null));
             if (talkText != null)
             {
                 string key = Application.isMobilePlatform ? "" : "  (E)";
-                if (nearBoard != null) talkText.text = "Use the map board" + key;
+                if (dockCanoe != null) talkText.text = "Ride a canoe" + key;
+                else if (nearBoard != null) talkText.text = "Use the map board" + key;
                 else if (near != null) talkText.text = "Talk to " + near.c.ShortName + key;
             }
         }
@@ -2035,6 +2565,7 @@ namespace Aetherweave
 
             // Hero page and Bye, just above the box's right end
             var row = UI.Node("TalkButtons", talkBox);
+            talkButtons = row;
             UI.Place(row, new Vector2(1, 1), new Vector2(1, 0), new Vector2(-200 * K, 10), new Vector2(880, 64));
             UI.HLayout(row, 14, 0, TextAnchor.MiddleRight);
             UI.Size(UI.Button(row, "Hero page", () => { var c = talkingTo != null ? talkingTo.c : null; if (c != null) { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); } }, BtnStyle.Dark, 22), 210, 60);
@@ -2048,6 +2579,7 @@ namespace Aetherweave
         }
 
         Button heartBtn; Text heartText;
+        RectTransform talkButtons;
 
         void RefreshHeart()
         {
@@ -2138,8 +2670,17 @@ namespace Aetherweave
             Say(Game.DB.Greeting(s.c.personality, DateTime.Now.Hour), Emotion.Happy);
         }
 
+        Standee speaking;   // whoever says the line in the box (the hero you talk to, or one of a hangout)
+
         void NextLine()
         {
+            if (scene != null)
+            {
+                if (!lineDone) { lineDone = true; return; }
+                sceneIdx++;
+                if (sceneIdx >= scene.Count) EndTalk(); else ShowSceneLine();
+                return;
+            }
             if (talkingTo == null) return;
             if (!lineDone) { lineDone = true; return; }   // the first tap finishes the line
             var lines = talkingTo.c.tapLines;
@@ -2162,9 +2703,16 @@ namespace Aetherweave
             return Emotion.Neutral;
         }
 
-        void Say(string text, Emotion mood)
+        void Say(string text, Emotion mood) { SayAs(talkingTo, text, mood); }
+
+        void SayAs(Standee who, string text, Emotion mood)
         {
-            var c = talkingTo.c;
+            speaking = who;
+            var c = who.c;
+            nameText.text = c.ShortName.ToUpperInvariant();
+            var es = Vn("vn_emblem_" + c.element.ToString().ToLowerInvariant());
+            emblemL.sprite = es; emblemR.sprite = es;
+            emblemL.enabled = emblemR.enabled = es != null;
             var spr = c.Expression(mood) ?? c.GetPortrait(Game.Owned(c.id) != null ? Game.Owned(c.id).costume : 0);
             if (spr != null)
             {
@@ -2183,10 +2731,10 @@ namespace Aetherweave
         {
             lineDone = false;
             bodyText.text = "";
-            if (talkingTo != null) Voice.Speak(talkingTo.c, text, VoiceMood.Talk);
+            if (speaking != null) Voice.Speak(speaking.c, text, VoiceMood.Talk);
             for (int i = 1; i <= text.Length; i++)
             {
-                if (lineDone || talkingTo == null) break;
+                if (lineDone || (talkingTo == null && scene == null)) break;
                 bodyText.text = text.Substring(0, i);
                 yield return new WaitForSecondsRealtime(0.024f);
             }
@@ -2199,6 +2747,8 @@ namespace Aetherweave
             if (typing != null) GameRoot.I.StopCoroutine(typing);
             if (talkingTo != null) talkingTo.talking = false;
             talkingTo = null;
+            if (scene != null) { foreach (var st in standees) st.talking = false; scene = null; }
+            if (talkButtons != null) talkButtons.gameObject.SetActive(true);
             if (talkBox != null) talkBox.gameObject.SetActive(false);
         }
     }
@@ -2464,6 +3014,29 @@ namespace Aetherweave
                 return new Color(0.72f + glint * 0.28f, 0.86f + glint * 0.14f, 0.92f + glint * 0.08f, 1f);
             });
             return water;
+        }
+
+        static readonly Texture2D[] figures = new Texture2D[4];
+
+        /// <summary>A townsperson's silhouette (four kinds: robed, with a basket on the head, with a staff, a child), white on clear; tinted dark.</summary>
+        public static Texture2D Figure(int kind)
+        {
+            kind = Mathf.Abs(kind) % 4;
+            if (figures[kind] == null) figures[kind] = MakeA(64, (x, y) =>
+            {
+                float u = (x - 31.5f) / 32f, v = y / 63f;                 // u -1..1 across, v 0 at the feet
+                float headY = kind == 3 ? 0.62f : 0.84f, headR = kind == 3 ? 0.11f : 0.08f;
+                float dx = u * 0.55f, dy = v - headY;
+                bool head = dx * dx + dy * dy < headR * headR;
+                float top = headY - headR * 1.2f;
+                // a robe that widens to the feet
+                float half = Mathf.Lerp(0.42f, 0.2f, Mathf.Clamp01(v / Mathf.Max(0.01f, top)));
+                bool robe = v < top && Mathf.Abs(u) < half * (kind == 3 ? 1.1f : 1f);
+                bool basket = kind == 1 && v > headY + 0.05f && v < headY + 0.15f && Mathf.Abs(u) < 0.32f;
+                bool staff = kind == 2 && u > 0.5f && u < 0.56f && v < 0.95f;
+                return new Color(1, 1, 1, head || robe || basket || staff ? 1f : 0f);
+            });
+            return figures[kind];
         }
 
         static Texture2D mapBoard;
