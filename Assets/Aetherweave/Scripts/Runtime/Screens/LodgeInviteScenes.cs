@@ -2681,6 +2681,23 @@ namespace Aetherweave
 
             d["jasper"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The feather-workers' quarter" doc); the choice is just a moment
+                { "jasper_home", Sc("jasper",
+                    "~Jasper's home is lit by a single lamp. Letters hang along the string across the room like little flags, turning in the draught.",
+                    "H:You came! Sit. Mind the string. Tonight I need help, and you're the only one who won't read over my shoulder. ...Much.",
+                    "~He pulls one letter down and smooths it out on the table. The ink is old. The address is a name you don't know.",
+                    "N:This one's to my mother. I wrote it the week I got here. I've rewritten it eleven times.",
+                    "S:I left home at fourteen. I took a new name off a feather seller's sign. Jasper Quill. I thought it sounded like someone who'd be fine.",
+                    "D:She doesn't know where I am. She doesn't know the name I answer to. I carry everyone's letters home, and I've never carried mine.",
+                    "~He turns the quill in his paws, very carefully not looking at you.",
+                    "?\"Should I send it?\"|Send it.|Write it once more, then send it.",
+                    "1>U:Just like that? ...Just like that. Couriers always say the hard part is the walk, not the letter.",
+                    "1>N:All right. Tomorrow's first delivery is mine.",
+                    "2>H:Once more. Properly. With my real name at the bottom. She'll want to know it's really me.",
+                    "2>~He takes a fresh sheet and starts writing. You watch the name take shape, letter by letter. It isn't Jasper.",
+                    "N:You know the strangest part? I'm scared she'll write back. And I'm scared she won't.",
+                    "H:That's how you know it's a real letter, I suppose. Both at once.",
+                    "~When you leave, the string is one letter shorter, and the lamp is still burning.") },
                 { "tavern", Sc("jasper",
                     "~Jasper arrives with his satchel stuffed with letters and drops into the seat across from you with a flourish.",
                     "H:Letter for you! ...Well, it was for someone. Close enough.",

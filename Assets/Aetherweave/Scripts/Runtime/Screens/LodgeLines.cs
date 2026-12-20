@@ -67,7 +67,7 @@ namespace Aetherweave
             L(Emotion.Happy, "Good morning, Weaver! The marigolds were asking about you. Well. I was asking about you. They agreed."),
             L(Emotion.Neutral, "Water before the sun gets high. Afterward it just runs off and the roots stay thirsty."),
             L(Emotion.Serious, "Mind the basket, please. Someone in there is very small and very cross."),
-            L(Emotion.Embarrassed, "I talk to the seedlings. Lumen says it's normal. Lumen also talks to his drum, so."),
+            L(Emotion.Embarrassed, "I talk to the seedlings. Lumen says it's normal. Lumen also talks to his lyre, so."),
         };
 
         /// <summary>Ozric at home in the potters' quarter (evening). Approved by the owner 20 Dec.</summary>
@@ -86,6 +86,15 @@ namespace Aetherweave
             L(Emotion.Neutral, "Every lantern in the market came through that door. Most of them came back through it too. Repairs."),
             L(Emotion.Embarrassed, "I name them all. That one's Ember. That one's also Ember. I ran out of names in the spring."),
             L(Emotion.Serious, "Hold it up to the light. See the little fox in the corner? That's how you know it's one of mine."),
+        };
+
+        /// <summary>Jasper at home in the feather-workers' quarter (evening). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] JasperHome =
+        {
+            L(Emotion.Happy, "Weaver! Come in, come in. Mind the string. And the letters on it. And the string."),
+            L(Emotion.Neutral, "Every one of these is a letter I wrote and haven't sent. Yet. Some letters need to sit a while."),
+            L(Emotion.Embarrassed, "The hat? Courier's hat. It's ugly. It's also seen every street in Tonatitlan, so it gets to stay."),
+            L(Emotion.Serious, "The feather-workers pin their orders to their doors. I read them all. Professional habit. I never tell."),
         };
 
         /// <summary>His lines for the time of day (null if he has none).</summary>

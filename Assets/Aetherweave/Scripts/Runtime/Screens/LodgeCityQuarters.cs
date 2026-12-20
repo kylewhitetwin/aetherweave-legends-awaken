@@ -53,6 +53,7 @@ namespace Aetherweave
 
         // Ozric's home and Toma's workshop (fronts at z -82 facing south, and z -114 facing north; 7 m deep)
         static bool InOzricHome(Vector3 p) { return p.x > -60.5f && p.x < -53.5f && p.z > -82f && p.z < -75f && p.y < 3f; }
+        static bool InJasperHome(Vector3 p) { return p.x > -117.5f && p.x < -110.5f && p.z > -1f && p.z < 6f && p.y < 3f; }
         static bool InTomaWorkshop(Vector3 p) { return p.x > -117.5f && p.x < -110.5f && p.z > -121f && p.z < -114f && p.y < 3f; }
 
         static bool SWIsStreetX(float x) { foreach (var s in SWStreetsX0) if (x >= s && x <= s + 4f) return true; return false; }
@@ -464,11 +465,14 @@ namespace Aetherweave
                 f.transform.rotation = Quaternion.Euler(0f, 90f, a * Mathf.Rad2Deg);
             }
             Brazier(live, sh + new Vector3(2.6f, 0f, 2.2f), 1.0f);
+            LookAt("Look at the shrine", sh + new Vector3(2.8f, 0f, -2.0f), "The feathered serpent, Quetzalcoatl, coils up out of a painted shrine, a ruff of green, gold and red plumes round his head. Children leave him their brightest feathers.");
+            LookAt("Look at the pyramid", new Vector3(-102f, 0f, 106f), "The quarter's own pyramid, three tiers of dark stone with a red shrine on top. On feast days the feather-workers dress it in plumes.");
             // the fountain in the middle: a round basin, still water, a jade spout
             Round("FountainBasin", mStone, st, c, 2.2f, 0.6f, 28, 1f);
             var water = Piece("FountainWater", Meshes.Disc(2.0f, 28, 1f), mPool, st);
             water.transform.position = c + new Vector3(0f, 0.5f, 0f);
             Round("FountainSpout", jade, st, c, 0.3f, 1.6f, 12, 1f);
+            LookAt("Look at the fountain", c + new Vector3(0f, 0f, -2.9f), "A round fountain with a jade spout. Coins glint on the bottom, and one very lost hummingbird feather floats on top.");
             // planters of bright flowers, benches, the map board, banners of feathers
             for (int k = 0; k < 4; k++)
             {
@@ -572,6 +576,8 @@ namespace Aetherweave
                     fe.transform.position = stand + new Vector3(0f, 1.38f, 0f); fe.transform.rotation = hs.rotation * Quaternion.Euler(0f, 0f, (k - 4) * 14f);
                 }
                 s.LBlock("Worktable", s.mWood, hs, hw - t - 1.4f, hw - t - 0.2f, 0f, 0.8f, d - t - 2.2f, d - t - 0.6f, 1f, true);
+                s.LookAt("Look at the plume baskets", hs.TransformPoint(new Vector3(-hw + t + 1.4f, 0f, 2.6f)), "Baskets of feathers sorted by colour: quetzal green, macaw red, parrot gold, a little heap of precious blue. Nobody is allowed to sneeze in here.");
+                s.LookAt("Look at the headdress", hs.TransformPoint(new Vector3(0.5f, 0f, d * 0.5f - 1.2f)), "A headdress half made, green plumes on a gold band, taller than you are. One side is finished. The other is still a charcoal sketch on the stand.");
             }
 
             public static void Jeweller(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t)
@@ -590,6 +596,9 @@ namespace Aetherweave
                 }
                 s.LBlock("Chest", Lit(CityTex.Wood(), C(110, 70, 40)), hs, -0.5f, 0.5f, 0f, 0.55f, d - t - 0.7f, d - t - 0.1f, 1f, true);
                 s.LBlock("ChestBand", s.mGold, hs, -0.52f, 0.52f, 0.3f, 0.36f, d - t - 0.72f, d - t - 0.08f, 1f);
+                s.LookAt("Look at the furnace", hs.TransformPoint(new Vector3(hw - t - 1.0f, 0f, d - t - 2.1f)), "A little clay furnace, hot enough to melt gold. The jeweller keeps a pot of beans warming beside it, which is either clever or a fire hazard.");
+                s.LookAt("Look at the jade and gold", hs.TransformPoint(new Vector3(-hw + t + 1.8f, 0f, d * 0.5f)), "Pieces of jade and scraps of gold laid out on the bench, each with a tiny note of who it's for. One note just says: THE CHIEF. DON'T DROP IT.");
+                s.LookAt("Look at the chest", hs.TransformPoint(new Vector3(0f, 0f, d - t - 1.6f)), "A heavy chest banded in gold, with three locks. The jeweller says it's empty. The jeweller is lying.");
             }
 
             public static void Jasper(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
@@ -610,6 +619,9 @@ namespace Aetherweave
                 }
                 var hat = s.Piece("WideHat", Meshes.Cylinder(0.32f, 0.06f, 16, 1f), Lit(CityTex.Cloth(), C(60, 50, 44)), hs);
                 hat.transform.localPosition = new Vector3(hw - t - 0.3f, 1.75f, 0.6f);
+                s.LookAt("Look at the quills", hs.TransformPoint(new Vector3(tx - 0.3f, 0f, d - t - 2.2f)), "A jar of quills, white and green, every nib cut a little differently. An ink smudge on the table where he rests his paw.");
+                s.LookAt("Look at the letters", hs.TransformPoint(new Vector3(0f, 0f, 2.2f)), "Letters pinned along a string across the room. Every one is addressed, and not one has been sent.");
+                s.LookAt("Look at the hat", hs.TransformPoint(new Vector3(hw - t - 1.2f, 0f, 1.0f)), "A wide-brimmed courier's hat on its peg by the door, rain-stained and patched. It's seen every street in the city.");
             }
 
             public static void Ozric(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)

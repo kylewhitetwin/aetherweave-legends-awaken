@@ -51,6 +51,8 @@ namespace Aetherweave
             // the potters' quarter: tea at Ozric's (evening) and lantern-making at Toma's workshop (daylight), approved 20 Dec
             new Outing { id = "ozric_home", name = "Tea at Ozric's", place = "Ozric's Home", bondNeeded = 3, nightOnly = true, you = new Vector3(-58.2f, 0f, -79.2f), youFace = 60f, him = new Vector3(-56.0f, 0f, -78.0f), hisFace = 240f },
             new Outing { id = "toma_workshop", name = "Lantern-making with Toma", place = "Toma's Lantern Workshop", bondNeeded = 3, dayOnly = true, you = new Vector3(-114.8f, 0f, -117.0f), youFace = 150f, him = new Vector3(-113.2f, 0f, -118.2f), hisFace = 330f },
+            // letters with Jasper at his home in the feather-workers' quarter (evening, approved 20 Dec)
+            new Outing { id = "jasper_home", name = "Letters with Jasper", place = "Jasper's Home", bondNeeded = 3, nightOnly = true, you = new Vector3(-113.4f, 0f, 3.6f), youFace = 200f, him = new Vector3(-114.6f, 0f, 2.4f), hisFace = 20f },
             new Outing { id = "pip_loft", name = "Bedtime at Pip's loft", place = "Pip's Loft", bondNeeded = 3, nightOnly = true, you = new Vector3(39.4f, LoftY, -36.2f), youFace = 235f, him = new Vector3(37.4f, LoftY, -37.2f), hisFace = 55f },
             new Outing { id = "fav_tezca", name = "His favourite place", place = "The Sunwheel Ledge", bondNeeded = 5, you = new Vector3(-8.5f, TempleTop, -68.6f), youFace = 90f, him = new Vector3(-6.6f, TempleTop, -69.4f), hisFace = -90f },
             new Outing { id = "fav_rowan", name = "His favourite place", place = "The Garden at Night", bondNeeded = 5, nightOnly = true, you = new Vector3(-14f, 0f, 6.9f), youFace = 90f, him = new Vector3(-12f, 0f, 7.0f), hisFace = -90f },

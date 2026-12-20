@@ -1796,6 +1796,12 @@ namespace Aetherweave
                 at = new[] { new Vector3(-13.6f, 0f, -11f), new Vector3(-10.4f, 0f, -11f) }, face = new[] { 90f, -90f }, centre = new Vector3(-12f, 0f, -11f),
                 lines = new[] { new HangLine("durgan", Emotion.Angry, "Weaver! Tell Bram that one didn't count!"), new HangLine("bram", Emotion.Neutral, "It counted. Your foot left the ring."),
                                 new HangLine("durgan", Emotion.Surprised, "The ring moved!"), new HangLine("bram", Emotion.Happy, "...Best of five?"), new HangLine("durgan", Emotion.Happy, "HA! Best of five!") } },
+            // the feather-workers' plaza after dark (approved 20 Dec)
+            new Hangout { id = "plaza_music", night = true, members = new[] { "lumen", "noct" },
+                at = new[] { new Vector3(-109.2f, 0f, 101.4f), new Vector3(-107.4f, 0f, 102.2f) }, face = new[] { 60f, 240f }, centre = new Vector3(-108.3f, 0f, 101.8f),
+                lines = new[] { new HangLine("lumen", Emotion.Happy, "Noct! Play the bright one again. The one that sounds like morning."), new HangLine("noct", Emotion.Neutral, "It's evening, Lumen."),
+                                new HangLine("lumen", Emotion.Happy, "Then it'll be a surprise for the evening."), new HangLine("noct", Emotion.Embarrassed, "...Fine. Once. And you're not allowed to sing over it."),
+                                new HangLine("lumen", Emotion.Happy, "I would never. ...I'll hum.") } },
             new Hangout { id = "tavern", night = true, members = new[] { "hildergrant", "griff", "marrek" },
                 at = new[] { new Vector3(30.6f, 0f, 17f), new Vector3(31f, 0f, 18.5f), new Vector3(30.6f, 0f, 20f) }, face = new[] { -60f, -90f, -120f }, centre = new Vector3(29.6f, 0f, 18.5f),
                 lines = new[] { new HangLine("hildergrant", Emotion.Happy, "Gentlemen. One more hand, and the pot is all yours."), new HangLine("griff", Emotion.Happy, "HA! You said that three hands ago!"),
@@ -3169,7 +3175,8 @@ namespace Aetherweave
                       : s.c.id == "hector" && InHectorRoom(s.root.position) ? LodgeLines.HectorRoom
                       : s.c.id == "rowan" && InLindenGarden(s.root.position) ? LodgeLines.LindenGarden
                       : s.c.id == "ozric" && InOzricHome(s.root.position) ? LodgeLines.OzricHome
-                      : s.c.id == "toma" && InTomaWorkshop(s.root.position) ? LodgeLines.TomaWorkshop : LodgeLines.For(s.c.id, tod == Tod.Night);
+                      : s.c.id == "toma" && InTomaWorkshop(s.root.position) ? LodgeLines.TomaWorkshop
+                      : s.c.id == "jasper" && InJasperHome(s.root.position) ? LodgeLines.JasperHome : LodgeLines.For(s.c.id, tod == Tod.Night);
             if (place != null) pool.AddRange(place);
             placeCount = pool.Count;
             if (s.c.tapLines != null) foreach (var t in s.c.tapLines) pool.Add(new LodgeLines.Line(MoodOf(t), t));
