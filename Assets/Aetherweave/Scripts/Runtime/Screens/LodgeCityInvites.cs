@@ -95,7 +95,9 @@ namespace Aetherweave
                 {
                     if (scenes == null || !scenes.ContainsKey(o.id)) continue;
                     if ((o.id == "bath" || o.id == "room") && IsYounger(c.id)) continue;
-                    string why = bond < o.bondNeeded ? "  (bond " + o.bondNeeded + ")" : o.nightOnly && !night ? "  (after dark)" : o.dayOnly && night ? "  (in daylight)" : "";
+                    string need = StoryNeed(c.id, o.id);
+                    string why = need != null && !Game.Save.cleared.Contains(need) ? "  (after stage " + need + ")"
+                        : bond < o.bondNeeded ? "  (bond " + o.bondNeeded + ")" : o.nightOnly && !night ? "  (after dark)" : o.dayOnly && night ? "  (in daylight)" : "";
                     var oo = o;
                     var b = UI.Button(m, o.name + why, () => { GameRoot.I.CloseModal(); GameRoot.I.StartCoroutine(Go(s, oo, scenes[oo.id])); }, why == "" ? BtnStyle.Gold : BtnStyle.Dark, 24);
                     UI.Size(b, -1, 62); b.interactable = why == "";

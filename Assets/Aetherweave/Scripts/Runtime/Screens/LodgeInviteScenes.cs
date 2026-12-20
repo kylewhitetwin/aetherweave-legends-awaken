@@ -535,6 +535,18 @@ namespace Aetherweave
             return d;
         }
 
+        /// <summary>The story stage a scene waits for: scenes that speak of being bound and freed open only once
+        /// that stage is cleared (Bartholomew is freed at 1-6, Hildergrant at 4-6). Null: no wait.</summary>
+        static string StoryNeed(string hero, string outing)
+        {
+            switch (hero + "/" + outing)
+            {
+                case "bartholomew/stars": case "bartholomew/bath": case "bartholomew/room": return "1-6";
+                case "hildergrant/room": return "4-6";
+            }
+            return null;
+        }
+
         /// <summary>Heroes whose invitation scenes the owner has approved.</summary>
         /// (A plain list, not a static field read in an initializer: those run in no fixed order across files.)
         static string[] ApprovedHeroes { get { return new[] { "tezca", "toma", "kael", "rowan", "pip", "bartholomew" }; } }   // batch 1 and 2, approved 20 Dec 2026
