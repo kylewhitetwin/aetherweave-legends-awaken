@@ -1256,7 +1256,7 @@ namespace Aetherweave
         }
 
         /// <summary>The story stage a scene waits for: scenes that speak of being bound and freed open only once
-        /// that stage is cleared (Bartholomew 1-6, Lucien 2-6, Ishan 3-6, Hildergrant 4-6). Null: no wait.</summary>
+        /// that stage is cleared (Bartholomew 1-6, Lucien 2-6, Griff 3-3, Ishan 3-6, Marrek 4-3, Hildergrant 4-6, Brannoc 5-3). Null: no wait.</summary>
         static string StoryNeed(string hero, string outing)
         {
             switch (hero + "/" + outing)
@@ -1265,6 +1265,9 @@ namespace Aetherweave
                 case "hildergrant/room": return "4-6";
                 case "lucien/bath": case "lucien/room": return "2-6";
                 case "ishan/bath": case "ishan/room": return "3-6";
+                case "griff/bath": case "griff/room": return "3-3";
+                case "marrek/bath": case "marrek/room": return "4-3";
+                case "brannoc/bath": case "brannoc/room": return "5-3";
             }
             return null;
         }
