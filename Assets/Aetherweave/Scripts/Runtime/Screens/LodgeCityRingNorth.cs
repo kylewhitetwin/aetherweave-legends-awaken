@@ -248,10 +248,12 @@ namespace Aetherweave
             var mats = new Material[walls.Length];
             for (int i = 0; i < walls.Length; i++) mats[i] = plaster != null ? Surface("plaster_wall", null, Color.white, 4f, Color.Lerp(walls[i], Color.white, 0.55f)) : Lit(CityTex.Plaster(), walls[i]);
             int detail = Quality >= 1 ? 1 : 0, n = 0;
+            var town = TownRooms(RingNorthHouses(), RingNorth.P(18f, (RNMarket.x + RNMarket.y) * 0.5f), "town_cacao", "town_drummer");   // two enterable townsfolk houses by the market
             foreach (var h in RingNorthHouses())
             {
                 if ((h.front.x < 0f) != west) continue;
                 var wm = mats[n++ % mats.Length];
+                string townKind; if (town.TryGetValue(h.seed, out townKind)) { TownRoom(st, live, h, wm, townKind); continue; }
                 if (h.special == "brannoc" || h.special == "griff" || h.special == "ishan") { HeroHome(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.special); continue; }
                 House(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.seed, detail, true);
                 if (h.special == "court") Courtyard(st, sd, h.front.x - 3f, h.seed);

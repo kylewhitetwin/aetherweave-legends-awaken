@@ -25,6 +25,7 @@ namespace Aetherweave
             public Vector3[] route; public int leg; public bool back;   // a servant's errand, walked there and back
             public Walker leader; public float lag, side;              // family members follow the one in front
             public bool talking;
+            public string title, nightLine; public string[] dayLines;   // a town room's keeper (LodgeCityTownRooms)
         }
         readonly List<Walker> walkers = new List<Walker>();
         readonly Dictionary<string, Material> citizenMats = new Dictionary<string, Material>();
@@ -170,11 +171,14 @@ namespace Aetherweave
         }
 
         /// <summary>A citizen that stands in one place (guards, the farmer), for the places that build their own.</summary>
-        void PlaceCitizen(Transform parent, string key, Vector3 at, float radius)
+        void PlaceCitizen(Transform parent, string key, Vector3 at, float radius) { PlaceCitizenW(parent, key, at, radius); }
+
+        Walker PlaceCitizenW(Transform parent, string key, Vector3 at, float radius)
         {
             if (citizenRoot == null) { citizenRoot = new GameObject("Citizens").transform; citizenRoot.SetParent(world.transform, false); }
             var w = AddCitizen(Citizens.Get(key), at, new System.Random(key.GetHashCode() ^ (int)(at.x * 31f)));
-            w.radius = radius;
+            if (w != null) w.radius = radius;
+            return w;
         }
 
         void UpdateWalkers(float dt)
@@ -269,7 +273,7 @@ namespace Aetherweave
             moveFinger = -1; lookFinger = -1; HideStick(); mouseLooking = false;
             speaking = null;
             ShowSpeakerFrame(true);
-            nameText.text = w.type.name.ToUpperInvariant();
+            nameText.text = (w.title ?? w.type.name).ToUpperInvariant();
             emblemL.enabled = emblemR.enabled = false;
             var spr = Citizens.Portrait(w.type.key);
             if (spr != null)
@@ -291,8 +295,12 @@ namespace Aetherweave
             }
             citizenButtons.gameObject.SetActive(true);
             talkBox.gameObject.SetActive(true);
-            citizenLines = Citizens.Lines(w.type, tod == Tod.Night);
-            citizenLine = Random.Range(0, citizenLines.Length);
+            if (w.dayLines != null) { citizenLines = tod == Tod.Night ? new[] { w.nightLine } : w.dayLines; citizenLine = 0; }   // a town room's keeper
+            else
+            {
+                citizenLines = Citizens.Lines(w.type, tod == Tod.Night);
+                citizenLine = Random.Range(0, citizenLines.Length);
+            }
             CitizenSay(citizenLines[citizenLine]);
         }
 
