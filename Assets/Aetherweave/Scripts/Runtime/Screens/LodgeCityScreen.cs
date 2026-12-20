@@ -922,6 +922,8 @@ namespace Aetherweave
             if (Mathf.Abs(p.x) < 42f + pad && p.z < -30f + pad && p.z > -125f - pad) return true;
             if (Mathf.Abs(p.x) < 52f + pad && p.z > -36f - pad && p.z < 62f + pad) return true;
             if (Mathf.Abs(p.x) < 62f + pad && p.z > 28f - pad && p.z < 118f + pad) return true;   // the palace precinct and the canoe route round it
+            if ((new Vector2(p.x, p.z) - new Vector2(ReynIsle.x, ReynIsle.z)).magnitude < 24f + pad) return true;   // Reyn's islet
+            if (p.x < -30f && p.x > -62f && p.z < -16f && p.z > -46f) return true;                                  // and his canoe's way out
             if (Mathf.Abs(p.x) > 105f - pad) return true;   // the chinampas start at 105
             if (p.x > 40f && p.z > -32f - pad && p.z < 8f + pad) return true;   // the canoe lane out to the fields
             float r = new Vector2(p.x, p.z).magnitude;
@@ -944,6 +946,7 @@ namespace Aetherweave
             BuildRooms(root);
             BuildPlaces(root);
             BuildPalaceGrounds(root);
+            BuildReynCamp(root);
 
             // smaller pyramids and a ring of houses on islands around the palace
             Pyramid(far, new Vector3(-105f, -1f, -70f), 30f, 4);
@@ -2789,7 +2792,8 @@ namespace Aetherweave
                 kv.Value.rectTransform.sizeDelta = t ? new Vector2(16, 16) : new Vector2(9, 9);
                 if (t) kv.Value.color = UI.GoldBright;
             }
-            mapPlayer.anchoredPosition = MapPos(player.position);
+            var me = MapPos(player.position);
+            mapPlayer.anchoredPosition = new Vector2(Mathf.Clamp(me.x, -MapW * 0.5f, MapW * 0.5f), Mathf.Clamp(me.y, -MapH * 0.5f, MapH * 0.5f));   // out on the lake: at the map's edge
             mapPlayer.localEulerAngles = new Vector3(0, 0, 90f - yaw);   // the triangle points along your view
             if (goTarget != null)
             {
@@ -3141,7 +3145,8 @@ namespace Aetherweave
         void BuildPool(Standee s)
         {
             pool.Clear();
-            var place = s.c.id == "tezca" && InTezcaRoom(s.root.position) ? LodgeLines.TezcaRoom : LodgeLines.For(s.c.id, tod == Tod.Night);
+            var place = s.c.id == "tezca" && InTezcaRoom(s.root.position) ? LodgeLines.TezcaRoom
+                      : s.c.id == "reyn" && InReynCamp(s.root.position) ? LodgeLines.ReynCamp : LodgeLines.For(s.c.id, tod == Tod.Night);
             if (place != null) pool.AddRange(place);
             placeCount = pool.Count;
             if (s.c.tapLines != null) foreach (var t in s.c.tapLines) pool.Add(new LodgeLines.Line(MoodOf(t), t));

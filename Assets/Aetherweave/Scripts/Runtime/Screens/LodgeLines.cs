@@ -25,6 +25,15 @@ namespace Aetherweave
             L(Emotion.Serious, "Father's rooms are right through that wall. Some nights I can hear him pacing. I don't think he sleeps much either."),
         };
 
+        /// <summary>Reyn's lines at his island camp (late at night). DRAFT until the owner approves the "Reyn's island camp" doc.</summary>
+        public static readonly Line[] ReynCamp =
+        {
+            L(Emotion.Surprised, "You found it. Not many would. Nobody else has."),
+            L(Emotion.Neutral, "No city lights out here. I can see every star. I can see every canoe coming, too."),
+            L(Emotion.Serious, "I sleep better out here. Well. I sleep. That's better than before."),
+            L(Emotion.Happy, "Sit by the fire if you like. Keep your voice down. The lake carries sound."),
+        };
+
         /// <summary>His lines for the time of day (null if he has none).</summary>
         public static Line[] For(string id, bool night)
         {
