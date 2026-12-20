@@ -2667,7 +2667,11 @@ namespace Aetherweave
             talkBox.gameObject.SetActive(true);
             lastLine = -1;
             RefreshHeart();
-            Say(Game.DB.Greeting(s.c.personality, DateTime.Now.Hour), Emotion.Happy);
+            // open with one of his own lines (the time-of-day greetings are shared by every hero of a personality,
+            // so several heroes said the same thing); the greeting is only a fallback for a hero with no lines
+            var own = s.c.tapLines;
+            if (own != null && own.Count > 0) { lastLine = Random.Range(0, own.Count); Say(own[lastLine], MoodOf(own[lastLine])); }
+            else Say(Game.DB.Greeting(s.c.personality, DateTime.Now.Hour), Emotion.Happy);
         }
 
         Standee speaking;   // whoever says the line in the box (the hero you talk to, or one of a hangout)
