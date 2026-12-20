@@ -7,13 +7,38 @@ namespace Aetherweave
 {
     /// <summary>
     /// Full-screen art viewer for a hero (the "model viewer" of gacha games): pinch or scroll to zoom,
-    /// drag to move, double-tap to zoom in or out, tap to hide the controls. Switch unlocked outfits,
+    /// drag to move, double-tap to zoom in or out, tap to hide the controls. A picture menu switches between the
+    /// full body, portrait, expressions, ultimate video, classic art and any reference sheets. Switch unlocked outfits,
     /// change the backdrop, and hear the hero say a line. Back or Close shuts it.
     /// </summary>
     public static class ArtViewer
     {
         static readonly string[] BackdropNames = { "Dark", "Element glow", "Home backdrop" };
         static int backdrop = 1;
+
+        /// <summary>One entry in the picture menu.</summary>
+        class Pic { public string name; public Sprite sprite; public bool expressions, video, portrait; }
+
+        /// <summary>Every picture the hero has, in menu order: full body, portrait, expressions, ultimate video, classic art,
+        /// then any extra pictures in Resources/Gallery/&lt;hero id&gt;/ (reference sheets), named after their files.</summary>
+        static List<Pic> Pictures(CharacterData c)
+        {
+            var l = new List<Pic>();
+            var fb = c.FullBody(Emotion.Neutral);
+            if (fb != null) l.Add(new Pic { name = "Full body", sprite = fb });
+            l.Add(new Pic { name = "Portrait", portrait = true });
+            if (c.expressions != null && c.expressions.Length > 0) l.Add(new Pic { name = "Expressions", expressions = true });
+            if (UltimateCinematic.Clip(c.id) != null) l.Add(new Pic { name = "Ultimate video", video = true });
+            if (c.classicArt != null) l.Add(new Pic { name = "Classic art", sprite = c.classicArt });
+            var extra = Resources.LoadAll<Sprite>("Gallery/" + c.id);
+            if (extra != null && extra.Length > 0)
+            {
+                var list = new List<Sprite>(extra);
+                list.Sort((a, b) => string.Compare(a.name, b.name, System.StringComparison.OrdinalIgnoreCase));
+                foreach (var g in list) if (g != null) l.Add(new Pic { name = g.name.Replace('_', ' '), sprite = g });
+            }
+            return l;
+        }
 
         public static void Show(CharacterData c, int costume)
         {
@@ -40,6 +65,8 @@ namespace Aetherweave
             UI.Place(art.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(960, 960));
             var zoom = stage.gameObject.AddComponent<ZoomPan>();
             zoom.target = art.rectTransform;
+            var pics = Pictures(c);
+            int pi = 0, ei = 0;
 
             // controls (tap the art to hide them)
             var chrome = UI.Fill(UI.Node("Controls", sheet));
@@ -65,14 +92,69 @@ namespace Aetherweave
             UI.Place(bar, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 30), new Vector2(1500, 90));
             UI.HLayout(bar, 14, 0, TextAnchor.MiddleCenter);
 
+            // the expression flipper (only for Expressions), centred at the top
+            var exprRow = UI.Node("Expressions", chrome);
+            UI.Place(exprRow, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -30), new Vector2(520, 72));
+            UI.HLayout(exprRow, 12, 0, TextAnchor.MiddleCenter);
+            Text exprLabel = null;
+            System.Action applyPicture = null;
+            var emotions = (Emotion[])System.Enum.GetValues(typeof(Emotion));
+            UI.Size(UI.Button(exprRow, "‹", () => { ei = (ei + emotions.Length - 1) % emotions.Length; applyPicture(); }, BtnStyle.Dark, 36), 70, 70);
+            var el = UI.Image(exprRow, new Color(0, 0, 0, 0.45f), UI.Pill, "Emotion");
+            UI.Size(el, 300, 70);
+            exprLabel = UI.Text(el.transform, "", 26, UI.Ink, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Fill(exprLabel.rectTransform, 10, 0, 10, 0);
+            UI.Size(UI.Button(exprRow, "›", () => { ei = (ei + 1) % emotions.Length; applyPicture(); }, BtnStyle.Dark, 36), 70, 70);
+
+            // the picture menu: a button showing the current picture, opening a list of them all
+            var picBtn = UI.Button(chrome, "Full body", null, BtnStyle.Dark, 24);
+            var picRt = picBtn.GetComponent<RectTransform>();
+            UI.Place(picRt, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-30, -112), new Vector2(380, 72));
+            var picText = picBtn.GetComponentsInChildren<Text>(true)[0];
+            picText.alignment = TextAnchor.MiddleLeft;
+            picText.rectTransform.offsetMin = new Vector2(24, picText.rectTransform.offsetMin.y);
+            var caret = UI.Image(picBtn.transform, UI.GoldLight, UI.Triangle, "Caret");
+            caret.raycastTarget = false;
+            UI.Place(caret.rectTransform, new Vector2(1, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-34, 0), new Vector2(22, 26));
+            caret.rectTransform.localEulerAngles = new Vector3(0, 0, -90);   // points down
+
             Text outfitLabel = null;
-            System.Action applyOutfit = () =>
+            applyPicture = () =>
             {
                 int cos = unlocked[ci];
-                art.sprite = c.GetPortrait(cos);
+                var pic = pics[Mathf.Clamp(pi, 0, pics.Count - 1)];
+                Sprite spr = pic.portrait ? c.GetPortrait(cos) : pic.expressions ? c.Expression(emotions[ei]) : pic.sprite;
+                if (spr == null) spr = c.GetPortrait(cos);
+                art.sprite = spr;
                 art.color = c.GetTint(cos);
+                // fit the picture's own shape inside the screen (tall full bodies use the height, wide sheets the width)
+                float aspect = spr != null && spr.rect.height > 0 ? spr.rect.width / spr.rect.height : 1f;
+                float fh = 1000f, fw = fh * aspect;
+                if (fw > 1800f) { fw = 1800f; fh = fw / aspect; }
+                art.rectTransform.sizeDelta = new Vector2(fw, fh);
+                zoom.ResetView();
+                exprRow.gameObject.SetActive(pic.expressions);
+                if (exprLabel != null) exprLabel.text = emotions[ei].ToString();
+                picText.text = pic.name;
                 if (outfitLabel != null) outfitLabel.text = cos == 0 ? "Default outfit" : c.costumes[cos - 1].name;
             };
+            System.Action applyOutfit = () => applyPicture();
+            picBtn.onClick.AddListener(() =>
+            {
+                AudioManager.I.Sfx("click");
+                var menu = GameRoot.I.Dropdown(picRt, 380);
+                for (int i = 0; i < pics.Count; i++)
+                {
+                    int k = i;
+                    var item = UI.Button(menu, pics[i].name, () =>
+                    {
+                        GameRoot.I.CloseModal();
+                        if (pics[k].video) { GameRoot.I.StartCoroutine(PlayVideo(sheet, c)); return; }
+                        pi = k; applyPicture();
+                    }, i == pi ? BtnStyle.Gold : BtnStyle.Dark, 22);
+                    UI.Size(item, -1, 60);
+                }
+            });
             if (unlocked.Count > 1)
             {
                 UI.Size(UI.Button(bar, "‹", () => { ci = (ci + unlocked.Count - 1) % unlocked.Count; applyOutfit(); }, BtnStyle.Dark, 36), 70, 70);
@@ -83,6 +165,8 @@ namespace Aetherweave
                 UI.Size(UI.Button(bar, "›", () => { ci = (ci + 1) % unlocked.Count; applyOutfit(); }, BtnStyle.Dark, 36), 70, 70);
                 applyOutfit();
             }
+
+            if (unlocked.Count <= 1) applyPicture();
 
             Button bgBtn = null;
             System.Action applyBackdrop = () =>
@@ -130,6 +214,49 @@ namespace Aetherweave
 
             var hint = UI.Text(chrome, UI.ByDevice("Pinch to zoom · drag to move · double-tap to zoom · tap to hide controls", "Scroll to zoom · drag to move · double-click to zoom · click to hide controls"), 20, UI.Mute, TextAnchor.MiddleCenter);
             UI.Place(hint.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 124), new Vector2(1200, 26));
+        }
+
+        // ---------- ultimate video ----------
+
+        /// <summary>Plays the hero's ultimate video over the viewer; Close (or the end of the clip) returns to the pictures.</summary>
+        static System.Collections.IEnumerator PlayVideo(RectTransform sheet, CharacterData c)
+        {
+            var v = UltimateCinematic.Prepare(c.id);
+            if (v == null) yield break;
+            var o = UI.Fill(UI.Node("UltimateVideo", sheet));
+            var black = CoverScreen.On(UI.Image(o, Color.black, UI.White, "Black"));
+            black.raycastTarget = true;
+            var vgo = new GameObject("Video", typeof(RectTransform));
+            vgo.transform.SetParent(o, false);
+            var raw = vgo.AddComponent<RawImage>();
+            raw.texture = v.texture;
+            raw.raycastTarget = false;
+            raw.color = new Color(1, 1, 1, 0);
+            CoverScreen.On(raw, v.Aspect);
+            bool stop = false;
+            var close = UI.Button(o, "Close video", () => stop = true, BtnStyle.Dark, 24);
+            UI.Place(close.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-36, -30), new Vector2(220, 64));
+            float wait = 0;
+            while (!v.Ready && !v.Failed && wait < 3f && o != null && !stop) { wait += Time.unscaledDeltaTime; yield return null; }
+            if (o != null && v.Ready && !v.Failed && !stop)
+            {
+                AudioManager.I.Duck(0f, 0.25f);
+                AudioManager.I.Sfx("whoosh");
+                v.Play();
+                float shown = 0, safety = 0;
+                while (o != null && !stop && !v.Ended && !v.Failed && safety < v.Length + 3f)
+                {
+                    float d = Time.unscaledDeltaTime;
+                    if (Application.isFocused) safety += d;
+                    shown += d;
+                    raw.color = new Color(1, 1, 1, Mathf.Clamp01(shown / 0.25f));
+                    yield return null;
+                }
+                AudioManager.I.Duck(1f, 0.6f);
+            }
+            else if (o != null && !stop) GameRoot.I.Toast("The video couldn't play");
+            v.Dispose();
+            if (o != null) Object.Destroy(o.gameObject);
         }
 
         // ---------- photo mode ----------

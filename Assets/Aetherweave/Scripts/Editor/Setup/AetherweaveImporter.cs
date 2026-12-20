@@ -7,10 +7,12 @@ namespace Aetherweave.EditorTools
     public class AetherweaveImporter : AssetPostprocessor
     {
         public const string ArtRoot = "Assets/Aetherweave/Art";
+        /// <summary>Reference sheets and other extra pictures for the art viewer, one folder per hero (loaded at run time, no update needed).</summary>
+        public const string GalleryRoot = "Assets/Aetherweave/Resources/Gallery";
 
         void OnPreprocessTexture()
         {
-            if (!assetPath.StartsWith(ArtRoot)) return;
+            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot)) return;
             var ti = (TextureImporter)assetImporter;
             ApplySettings(ti, assetPath);
         }
@@ -41,7 +43,7 @@ namespace Aetherweave.EditorTools
                 ti.textureCompression = TextureImporterCompression.Uncompressed;
                 ti.maxTextureSize = 1024;
             }
-            else ti.maxTextureSize = 2048;
+            else ti.maxTextureSize = path.StartsWith(GalleryRoot) ? 4096 : 2048;   // reference sheets keep their detail
         }
 
         /// <summary>Makes any sprite usable as a faded portrait (Read/Write on, uncompressed). Used by the Character Lab.</summary>

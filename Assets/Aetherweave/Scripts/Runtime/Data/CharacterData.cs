@@ -55,6 +55,9 @@ namespace Aetherweave
             return expressions[0];
         }
 
+        [Tooltip("The hero's earlier painted art (Art/BattleArt/<id>.png), shown as \"Classic art\" in the art viewer.")]
+        public Sprite classicArt;
+
         [Tooltip("Full-body story art by emotion, cut out on a transparent background (Art/FullBody/<id>.png, or <id>_<emotion>.png). When present it stands on the story stage in place of the bust.")]
         public Sprite[] fullBody = new Sprite[0];
 
