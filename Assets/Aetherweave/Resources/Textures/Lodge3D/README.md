@@ -13,7 +13,11 @@ grass_chinampa (now repeats every 12 m on the chinampas).
 ## Optional slots the game already looks for (drop in by name)
 | File | Format | Where |
 |---|---|---|
-| pano_day.png / pano_night.png | RGBA 4096×1024 (4:1), sky transparent, wraps left↔right seamlessly, horizon about 10% up from the bottom | Mountain ring around the whole lake; replaces the code peaks. Day serves dawn/dusk too (tinted). One alone serves all times. |
+| tex_pano_day.png / tex_pano_night.png (delivered as pano_*, renamed on install) | RGBA 4096×1024 (4:1), sky transparent, wraps left↔right seamlessly, horizon about 10% up from the bottom | Mountain ring around the whole lake; replaces the code peaks. Day serves dawn/dusk too (tinted). One alone serves all times. |
 | window.png / window_night.png | 512×512 (or 512×640), non-tiling | Street-house windows; night version is drawn unlit (glows) |
 | books.png | 512×256, tiles left↔right | Bookshelf rows in your room |
 | foliage_frond.png | RGBA 512, leaves on transparency | Every plant (crossed fans); replaces the code-made fronds |
+
+## Batch 3 (installed 19 Dec 2026)
+tex_pano_day / tex_pano_night (both code mountain rings hidden while a panorama is present),
+tex_window, tex_books, tex_foliage_frond, and the fixed tex_gold_leaf. Still to come: tex_window_night.

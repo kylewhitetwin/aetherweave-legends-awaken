@@ -25,7 +25,7 @@ namespace Aetherweave.EditorTools
                 ct.wrapMode = assetPath.Contains("_medallion") || assetPath.Contains("_door_") ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
                 ct.filterMode = FilterMode.Bilinear;
                 ct.anisoLevel = 4;
-                ct.maxTextureSize = assetPath.Contains("/pano_") ? 4096 : 1024;   // the mountain panoramas wrap the whole horizon
+                ct.maxTextureSize = assetPath.Contains("_pano_") ? 4096 : 1024;   // the mountain panoramas wrap the whole horizon
                 ct.textureCompression = TextureImporterCompression.Compressed;
                 return;
             }

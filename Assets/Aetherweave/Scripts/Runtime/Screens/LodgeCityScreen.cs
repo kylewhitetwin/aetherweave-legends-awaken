@@ -335,7 +335,8 @@ namespace Aetherweave
             // two rings of green peaks, hazier the farther they are (the painted panorama replaces the far ring later)
             Color haze = look.fog;
             // the painted panorama (pano_day / pano_night: a transparent-sky mountain band) replaces the far ring when delivered
-            if (!Panorama(root, look.fog))
+            // (both code rings go: the near one would stand in front of the painting at almost its height)
+            if (Panorama(root, look.fog)) return;
             Piece("FarPeaks", Meshes.Ridge(360f, 96, 40f, 120f, 31, Color.Lerp(C(70, 110, 96), haze, 0.55f), Color.Lerp(C(96, 140, 110), haze, 0.5f), Color.Lerp(C(150, 176, 150), haze, 0.45f), 0.15f, false, -20f), Unlit(null, Color.white, 1003), root);
             Piece("NearPeaks", Meshes.Ridge(280f, 96, 26f, 92f, 37, Color.Lerp(C(40, 84, 60), haze, 0.35f), Color.Lerp(C(56, 112, 70), haze, 0.3f), Color.Lerp(C(110, 150, 104), haze, 0.25f), 0.1f, false, -20f), Unlit(null, Color.white, 1004), root);
         }
