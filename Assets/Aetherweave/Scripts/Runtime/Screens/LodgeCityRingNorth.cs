@@ -18,15 +18,15 @@ namespace Aetherweave
 
         // the north band, v = x. Garden strip, quay walk and family canal run corner to corner (they join the west side's at
         // x -174; the east side will join them at 174); the courtyards and the ring lane run -158..158.
-        const float RNg0 = -174f + WestCut, RNg1 = 170f, RNc0 = -158f + WestCut, RNc1 = 158f;
+        const float RNg0 = -174f + WestCut, RNg1 = 170f - EastCut, RNc0 = -158f + WestCut, RNc1 = 158f - EastCut;
         const float RNCauseway0 = -2f, RNCauseway1 = 2f;
-        static readonly float[] RNCrossLanes = { -84f, -60f, 30f, 66f, 120f };
+        static readonly float[] RNCrossLanes = { -84f, -60f, 30f, 66f };
         static readonly Vector2[] RNGateCanals = { new Vector2(-102.5f, -97.5f), new Vector2(87.5f, 92.5f) };
         static readonly Vector2 RNMarket = new Vector2(-38f, -22f), RNBrannoc = new Vector2(-48f, -40f), RNGriff = new Vector2(-20f, -12f);
         static readonly Vector2 RNStage = new Vector2(-82f, -62f);   // Lumen's stage (v -81..-73) and Caelum's pavilion (v -71..-63)
-        static readonly Vector2 RNStar = new Vector2(140f, 156f), RNIshan = new Vector2(160.5f, 168.5f);
+        static readonly Vector2 RNStar = new Vector2(70f, 86f), RNIshan = new Vector2(54f, 62f);   // (step 5: moved west of the dock; were v 140..156 and 160.5..168.5)
         static readonly Vector2 RNDock = new Vector2(88f, 108f);    // the Fishers' Dock comes up through the courtyards here
-        static readonly Vector2[] RNQuarterBridges = { new Vector2(-108f, -104f), new Vector2(-72f, -68f), new Vector2(126f, 130f) };
+        static readonly Vector2[] RNQuarterBridges = { new Vector2(-108f, -104f), new Vector2(-72f, -68f), new Vector2(60f, 64f) };   // (step 5: the fishers' bridge lands on their west street)
         static readonly Vector2 RNStairApron = new Vector2(RNCauseway1, 14f);   // the North gate's stair runs east along the wall from x 5
 
         static bool InRingNorth(Vector3 p) { return p.z > WallZN - 32f && p.z < WallZN + 0.5f && p.x > -WallXW && p.x < WallX; }

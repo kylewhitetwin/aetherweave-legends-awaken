@@ -925,7 +925,7 @@ namespace Aetherweave
             if (Mathf.Abs(p.x) < 62f + pad && p.z > 28f - pad && p.z < 118f + pad) return true;   // the palace precinct and the canoe route round it
             if ((new Vector2(p.x, p.z) - new Vector2(ReynIsle.x, ReynIsle.z)).magnitude < 24f + pad) return true;   // Reyn's islet
             if (p.x < -30f && p.x > -62f && p.z < -16f && p.z > -46f) return true;                                  // and his canoe's way out
-            if (Mathf.Abs(p.x) > 195f - pad) return true;   // the chinampas start at 195, beyond the city walls (20 Dec)
+            if (Mathf.Abs(p.x) > 153f - pad) return true;   // the chinampas start at 153 (195 before the walls came in), beyond the city walls (20 Dec)
             if (p.x > 40f && p.z > -32f - pad && p.z < 8f + pad) return true;   // the canoe lane out to the fields
             if (p.x < -48f && p.z > -21f - pad && p.z < -10f + pad) return true;   // the West Causeway and the canoe beside it
             if (p.x > -156f && p.x < -40f && p.z > -146f && p.z < -22f) return true;   // the potters' quarter
@@ -1017,7 +1017,7 @@ namespace Aetherweave
                     for (int col = 0; col < 5; col++)
                     {
                         if (side < 0 && col >= 1) continue;               // the west wall and shore came in (step 3): one column fits west
-                        float x = side * (205f + col * 26f) + (side < 0 ? WestCut : 0f);   // outside the city walls (moved out 20 Dec; the west in again 42 m)
+                        float x = side * (205f + col * 26f) + (side < 0 ? WestCut : -EastCut);   // outside the city walls (moved out 20 Dec; the west in again 42 m)
                         float z = -90f + row * 30f;
                         if (side < 0 && row == 2 && col == 0) continue;   // Linden's herb garden stands here (LodgeCityPersonal)
                         if (side < 0 && col >= 2) continue;               // the mainland's shore is at x -252 now (20 Dec): two columns fit west

@@ -626,22 +626,22 @@ namespace Aetherweave
         // =====================================================================
 
         static readonly Rect SEPlaza = Rect.MinMaxRect(78f, -110f, 98f, -86f);       // the shrine with its half-carved statue
-        static readonly Rect SEPyramid = Rect.MinMaxRect(98f, -110f, 126f, -86f);    // the old south-east landmark, rebuilt on its platform
+        static readonly Rect SEPyramid = Rect.MinMaxRect(50f, -110f, 78f, -86f);     // (step 5: moved to the plaza's west side; the east strip was cut)    // the old south-east landmark, rebuilt on its platform
         static GridQuarter seQ;
         static GridQuarter SEQ()
         {
             if (seQ != null) return seQ;
             seQ = new GridQuarter
             {
-                x0 = 50f, x1 = 150f, z1 = -26f, z0 = -142f,
+                x0 = 50f, x1 = 150f - EastCut, z1 = -26f, z0 = -142f,
                 bands = GridBands(-26f, 4),
-                streetsX = new[] { 50f, 74f, 98f, 122f, 146f },
-                cuts = new[] { Rect.MinMaxRect(78f, -110f, 126f, -86f) },
+                streetsX = new[] { 50f, 74f, 98f },
+                cuts = new[] { Rect.MinMaxRect(50f, -110f, 98f, -86f) },
                 special = new[]
                 {
                     new QSpecial(-30f, 64f, 8f, "garrick"),     // Garrick's workshop, by the bridge from Pip's stable, facing the north quay street
                     new QSpecial(-54f, 88f, 10f, "carving"),    // the carving yard (open), facing the street at z -58..-54
-                    new QSpecial(-58f, 112f, 9f, "limekiln"),   // the builder's lime kiln (open), facing the same street from the south
+                    new QSpecial(-58f, 88f, 9f, "limekiln"),    // the builder's lime kiln (open), facing the same street from the south, across from the yard (step 5)
                 },
                 seed = 2035, hMin = 3.2f, hVar = 2.6f,
             };
@@ -660,8 +660,8 @@ namespace Aetherweave
             GridGround(st, q);
             Block("PlazaFloor", mPaving, st, SEPlaza.xMin, SEPlaza.xMax, -6f, 0f, SEPlaza.yMin, SEPlaza.yMax, 3f);
             Block("PyramidPlatform", mStone, st, SEPyramid.xMin, SEPyramid.xMax, -6f, 0f, SEPyramid.yMin, SEPyramid.yMax, 3f);
-            Pyramid(st, new Vector3(112f, 0f, -98f), 22f, 3);
-            Barrier(100.8f, 123.2f, 0f, 3f, -109.2f, -86.8f);
+            Pyramid(st, new Vector3(64f, 0f, -98f), 22f, 3);
+            Barrier(52.8f, 75.2f, 0f, 3f, -109.2f, -86.8f);
             // quays: open on the west at the bridge from Pip's stable (z -36..-32) and the two from the temple plaza
             QuayX(st, q.x0, q.x1, q.z1, true);
             foreach (var r in CutRuns(q.x0, q.x1, RSQuarterBridges)) QuayX(st, r.x, r.y, q.z0, false);   // open at the bridges from the south ring
@@ -706,7 +706,7 @@ namespace Aetherweave
                 House(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.seed, detail, true);
             }
             BuildSEPlaza(st, live);
-            PlaceCitizen(live, "merchant_armadillo", new Vector3(110f, 0f, -56f), 3f);
+            PlaceCitizen(live, "merchant_armadillo", new Vector3(100f, 0f, -56f), 3f);
             PlaceCitizen(live, "farmer_deer", new Vector3(62f, 0f, -84f), 3f);
             Merge(st);
         }
@@ -811,7 +811,7 @@ namespace Aetherweave
         // =====================================================================
 
         static readonly Rect NEPlaza = Rect.MinMaxRect(88f, 94f, 108f, 118f);        // (step 4: one block south, beside the pyramid)       // the dock plaza, open to the lake on the north
-        static readonly Rect NEPyramid = Rect.MinMaxRect(64f, 94f, 88f, 118f);       // the old north-east landmark on its platform
+        static readonly Rect NEPyramid = Rect.MinMaxRect(64f, 66f, 88f, 90f);         // (step 5: one block south, to free the north quay for the boatshed and net-mender)       // the old north-east landmark on its platform
         const float NEDockX0 = 94f, NEDockX1 = 102f, NEDockZ1 = 164f - NorthCut;                // the dock out into the lake, the shrine at its end
         static GridQuarter neQ;
         static GridQuarter NEQ()
@@ -819,23 +819,23 @@ namespace Aetherweave
             if (neQ != null) return neQ;
             neQ = new GridQuarter
             {
-                x0 = 60f, x1 = 150f, z1 = 150f - NorthCut, z0 = 6f,
+                x0 = 60f, x1 = 150f - EastCut, z1 = 150f - NorthCut, z0 = 6f,
                 bands = GridBands(150f - NorthCut, 4),
-                streetsX = new[] { 60f, 84f, 108f, 132f, 146f },
+                streetsX = new[] { 60f, 84f },
                 cuts = new[] { NEPlaza, NEPyramid },
                 special = new[]
                 {
-                    new QSpecial(118f, 127f, 10f, "boatshed"),  // the boatbuilder's shed, open to the north quay (step 4: moved with the quay)
-                    new QSpecial(118f, 117f, 8f, "nets"),       // the net-mender's, on the north quay
-                    new QSpecial(94f, 120f, 7f, "marrek"),      // Marrek's home, facing the street at z 90..94 (was by the pyramid's old north side)
+                    new QSpecial(118f, 69f, 10f, "boatshed"),   // the boatbuilder's shed, open to the north quay (steps 4 and 5: moved with the quay)
+                    new QSpecial(118f, 79f, 8f, "nets"),        // the net-mender's, on the north quay
+                    new QSpecial(94f, 74f, 7f, "marrek"),       // Marrek's home, facing the street at z 90..94
                 },
                 seed = 2039, hMin = 3.0f, hVar = 2.4f,
             };
             return neQ;
         }
 
-        static bool InMarrekHome(Vector3 p) { return p.x > 116.5f && p.x < 123.5f && p.z > 94f && p.z < 101f && p.y < 3f; }
-        static bool InNetMenders(Vector3 p) { return p.x > 113f && p.x < 121f && p.z > 111f && p.z < 118f && p.y < 3f; }
+        static bool InMarrekHome(Vector3 p) { return p.x > 70.5f && p.x < 77.5f && p.z > 94f && p.z < 101f && p.y < 3f; }
+        static bool InNetMenders(Vector3 p) { return p.x > 75f && p.x < 83f && p.z > 111f && p.z < 118f && p.y < 3f; }
         static bool OnFishersDock(Vector3 p) { return p.x > NEDockX0 - 2f && p.x < NEDockX1 + 2f && p.z > 150f - NorthCut && p.z < NEDockZ1 + 1f; }
 
         void BuildQuarterNE(Transform root)
@@ -846,8 +846,8 @@ namespace Aetherweave
             GridGround(st, q);
             Block("PlazaFloor", mPaving, st, NEPlaza.xMin, NEPlaza.xMax, -6f, 0f, NEPlaza.yMin, NEPlaza.yMax, 3f);
             Block("PyramidPlatform", mStone, st, NEPyramid.xMin, NEPyramid.xMax, -6f, 0f, NEPyramid.yMin, NEPyramid.yMax, 3f);
-            Pyramid(st, new Vector3(76f, 0f, 106f), 20f, 3);
-            Barrier(65.8f, 86.2f, 0f, 3f, 95.8f, 116.2f);
+            Pyramid(st, new Vector3(76f, 0f, 78f), 20f, 3);
+            Barrier(65.8f, 86.2f, 0f, 3f, 67.8f, 88.2f);
             // quays: the north one open where the dock runs out, the west one open at the humped bridge from the market
             QuayX(st, q.x0, NEDockX0, q.z1, true);
             foreach (var r in CutRuns(NEDockX1, q.x1, RNQuarterBridges)) QuayX(st, r.x, r.y, q.z1, true);   // open at the bridge from the north ring
@@ -916,7 +916,7 @@ namespace Aetherweave
             BuildNEPlaza(st, live);
             PlaceCitizen(live, "fisherman_otter", new Vector3(98f, 0f, 128f), 2f);
             PlaceCitizen(live, "fisherman_cormorant", new Vector3(92f, 0f, 112f), 3f);
-            PlaceCitizen(live, "merchant_armadillo", new Vector3(120f, 0f, 64f), 3f);
+            PlaceCitizen(live, "merchant_armadillo", new Vector3(98f, 0f, 64f), 3f);
             Merge(st);
         }
 
@@ -969,7 +969,7 @@ namespace Aetherweave
             Brazier(live, sh + new Vector3(-2.4f, 0f, -1.2f), 1.0f);
             LookAt("Look at the lake shrine", new Vector3(98f, 0f, 131.2f), "Chalchiuhtlicue, she of the jade skirt, keeper of lakes and rivers. Every fisher leaves her the first fish of the morning, and the gulls take it by the second.");
             LookAt("Look at the dock", new Vector3(98f, 0f, 125f), "Planks worn silver by feet and weather. Initials are carved into nearly every post, some so old the letters have gone soft.");
-            LookAt("Look at the pyramid", new Vector3(87f, 0f, 106f), "The quarter's own pyramid, its steps green with lake damp. On the first day of the fishing season the whole quarter climbs it at dawn to watch the boats go out.");
+            LookAt("Look at the pyramid", new Vector3(87f, 0f, 78f), "The quarter's own pyramid, its steps green with lake damp. On the first day of the fishing season the whole quarter climbs it at dawn to watch the boats go out.");
             // the plaza: nets drying on frames, a fish-cleaning table, a water jar, benches, the map board
             for (int k = 0; k < 3; k++)
             {

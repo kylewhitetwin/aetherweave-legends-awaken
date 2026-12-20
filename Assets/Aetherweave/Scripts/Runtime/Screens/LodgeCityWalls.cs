@@ -20,10 +20,13 @@ namespace Aetherweave
         // Step 4 (north): the north wall came in 28 m (z 182 to 154): one row of the quarters' house blocks (z 122..150) was cut
         // out; everything north of it moved 28 m south. 28, not 42: the palace precinct reaches z 118.
         const float NorthCut = 28f;
-        const float WallX = 182f, WallZN = 182f - NorthCut, WallZS = -174f, WallThick = 4f, CityWallH = 7f;
+        // Step 5 (east): the east wall came in 42 m (x 182 to 140): the strip x 108..150 of the old plan was cut out of the
+        // fishers' and stonemasons' quarters and the north and south rings; everything east of it moved 42 m west.
+        const float EastCut = 42f;
+        const float WallX = 182f - EastCut, WallZN = 182f - NorthCut, WallZS = -174f, WallThick = 4f, CityWallH = 7f;
         const float EcZ0 = -10f, EcZ1 = -6f;              // the East Causeway's width (z)
         const float FarmLaneZ = -20f;                     // the farm canoe's lane, through the water gate south of it
-        const float FieldX0 = 195f;                       // the chinampa fields start here now, just outside the walls
+        const float FieldX0 = 195f - EastCut;                       // the chinampa fields start here now, just outside the walls
 
         // gate openings along each wall: (from, to) on the wall's own axis
         static readonly Vector2[] WestGates = { new Vector2(-19f, -11f) };       // the West Causeway and the canoe beside it
@@ -198,9 +201,9 @@ namespace Aetherweave
             Block("EastCausewayTop", mPaving, st, MX1, WallX + WallThick + 4f, -0.01f, 0f, EcZ0, EcZ1, 3f, false);
             // its walls are open where the east ring's lane and courtyards (x 154..170) and quay walk (174..177) meet it, and on
             // the north where the stair apron runs up to the wall
-            foreach (var r in CutRuns(MX1, WallX + WallThick + 4f, new[] { new Vector2(154f, 170f), new Vector2(174f, 177f) }))
+            foreach (var r in CutRuns(MX1, WallX + WallThick + 4f, new[] { new Vector2(WallX - 28f, WallX - 12f), new Vector2(WallX - 8f, WallX - 5f) }))
             { Block("EastCausewayWall", mStone, st, r.x, r.y, 0f, 0.5f, EcZ0, EcZ0 + 0.3f, 2f); Barrier(r.x, r.y, 0f, 1.6f, EcZ0 - 0.3f, EcZ0); }
-            foreach (var r in CutRuns(MX1, WallX + WallThick + 4f, new[] { new Vector2(154f, 170f), new Vector2(174f, WallX) }))
+            foreach (var r in CutRuns(MX1, WallX + WallThick + 4f, new[] { new Vector2(WallX - 28f, WallX - 12f), new Vector2(WallX - 8f, WallX) }))
             { Block("EastCausewayWall", mStone, st, r.x, r.y, 0f, 0.5f, EcZ1 - 0.3f, EcZ1, 2f); Barrier(r.x, r.y, 0f, 1.6f, EcZ1, EcZ1 + 0.3f); }
             float fx = WallX + WallThick + 4f;   // 190: the steps run down to the field's edge at 195
             for (int i = 0; i < 4; i++) Block("FieldStep", mStone, st, fx + i * 1.25f, fx + (i + 1) * 1.25f, -1.6f, -(i + 1) * 0.3f, EcZ0, EcZ1, 1f);

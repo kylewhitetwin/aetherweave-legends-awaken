@@ -18,16 +18,16 @@ namespace Aetherweave
     {
         static readonly RingSide RingSouth = new RingSide { alongZ = false, face = WallZS, inward = 1 };
 
-        const float RSg0 = -174f + WestCut, RSg1 = 174f, RSc0 = -158f + WestCut, RSc1 = 158f;
+        const float RSg0 = -174f + WestCut, RSg1 = 174f - EastCut, RSc0 = -158f + WestCut, RSc1 = 158f - EastCut;
         const float RSCauseway0 = -2f, RSCauseway1 = 2f;
-        static readonly float[] RSCrossLanes = { -84f, -32f, 60f, 100f, 136f };
+        static readonly float[] RSCrossLanes = { -84f, -32f, 60f, 100f };
         static readonly Vector2[] RSGateCanals = { new Vector2(-102.5f, -97.5f), new Vector2(87.5f, 92.5f) };
         static readonly Vector2 RSMarket = new Vector2(-62f, -46f), RSCorin = new Vector2(-22f, -12f), RSBath = new Vector2(12f, 48f), RSBart = new Vector2(-45f, -36f);
         static bool InBartWorkshop(Vector3 p) { return p.x > RSBart.x && p.x < RSBart.y && p.z > WallZS + 15f && p.z < WallZS + 22f && p.y < 3f; }
         static readonly Vector2 RSStairApron = new Vector2(RSCauseway1, 14f);   // the South gate's stair runs east along the wall from x 5
-        static readonly Vector2 RSArch = new Vector2(111f, 117f), RSLedge = new Vector2(104f, 122f);   // Vesper's arch and the ledge beneath it
+        static readonly Vector2 RSArch = new Vector2(70f, 76f), RSLedge = new Vector2(64f, 82f);   // (step 5: 41 m west; were 111..117 and 104..122)   // Vesper's arch and the ledge beneath it
         static bool UnderVesperArch(Vector3 p) { return p.x > RSLedge.x && p.x < RSLedge.y && p.z > WallZS + 7.5f && p.z < WallZS + 9.2f && p.y < 0.3f; }
-        static readonly Vector2[] RSQuarterBridges = { new Vector2(-108f, -104f), new Vector2(-80f, -76f), new Vector2(70f, 74f), new Vector2(126f, 130f) };
+        static readonly Vector2[] RSQuarterBridges = { new Vector2(-108f, -104f), new Vector2(-80f, -76f), new Vector2(70f, 74f), new Vector2(98f, 102f) };   // (step 5: the masons' second bridge lands on their street at x 98)
 
         void BuildRingSouth(Transform root)
         {
@@ -56,7 +56,7 @@ namespace Aetherweave
                 var quayCuts = new List<Vector2>(laneCuts) { new Vector2(RSLedge.x, RSLedge.x + 2f) };   // the steps down to Vesper's ledge
                 foreach (var r in CutRuns(v0, v1, RSGateCanals)) foreach (var q in CutRuns(r.x, r.y, quayCuts.ToArray())) RBarrier(sd, 7.7f, 8f, q.x, q.y);
                 foreach (var q in CutRuns(c0, c1, laneCuts.ToArray())) RBarrier(sd, 12f, 12.3f, q.x, q.y);
-                foreach (var q in CutRuns(west ? -154f + WestCut : c0, west ? c1 : 154f, RSQuarterBridges)) RBarrier(sd, 27.7f, 28f, q.x, q.y);
+                foreach (var q in CutRuns(west ? -154f + WestCut : c0, west ? c1 : 154f - EastCut, RSQuarterBridges)) RBarrier(sd, 27.7f, 28f, q.x, q.y);
                 foreach (var cl in RSCrossLanes)
                 {
                     if (cl <= v0 || cl >= v1) continue;
@@ -70,11 +70,11 @@ namespace Aetherweave
             // east lanes run on south over the ends of this side's ring canal to meet this lane
             for (int side = -1; side <= 1; side += 2)
             {
-                float l0 = side < 0 ? -158f + WestCut : 154f, l1 = l0 + 4f;
+                float l0 = side < 0 ? -158f + WestCut : 154f - EastCut, l1 = l0 + 4f;
                 Block("RingLane", mPaving, st, l0, l1, -6f, 0f, WallZS + 24f, WallZS + 32f, 3f);
-                float outer = side < 0 ? -158.3f + WestCut : 158f;
+                float outer = side < 0 ? -158.3f + WestCut : 158f - EastCut;
                 Barrier(outer, outer + 0.3f, 0f, 1.6f, WallZS + 12f, WallZS + 32f);                        // the lane link's outer side and this side's courtyards' end
-                float inner = side < 0 ? -154f + WestCut : 153.7f;
+                float inner = side < 0 ? -154f + WestCut : 153.7f - EastCut;
                 Barrier(inner, inner + 0.3f, 0f, 1.6f, WallZS + 28f, WallZS + 32f);                        // the ring canal's end
             }
             Barrier(-170f + WestCut, -158f + WestCut, 0f, 1.6f, WallZS + 31.7f, WallZS + 32f);                                 // the west courtyards' south end
