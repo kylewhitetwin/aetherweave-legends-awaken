@@ -27,7 +27,7 @@ namespace Aetherweave
         void UpdateNearAct()
         {
             nearAct = null;
-            if (sitting != null || fishing != FishState.Off) return;
+            if (sitting != null || fishing != FishState.Off || ballGame) return;
             if (talkingTo != null || riding != null || scene != null || near != null || nearBoard != null || dockCanoe != null) return;
             float best = float.MaxValue;
             var p = player.position;
@@ -51,7 +51,8 @@ namespace Aetherweave
             new Vector3(34.5f, 0f, -17f), new Vector3(34.5f, 0f, 4.5f), new Vector3(26f, 0f, 1f),
             new Vector3(-26f, 0f, -6f), new Vector3(-25f, 0f, 9f), new Vector3(-26.5f, 0f, 20f),
             new Vector3(-12f, 0f, -50f), new Vector3(12f, 0f, -50.5f), new Vector3(2.2f, 0f, -31f),
-            new Vector3(38.4f, 0f, 17.4f), new Vector3(-32.6f, 0f, -60.6f), new Vector3(-2.5f, 0f, -38f)
+            new Vector3(38.4f, 0f, 17.4f), new Vector3(-32.6f, 0f, -60.6f), new Vector3(-2.5f, 0f, -38f),
+            new Vector3(32.5f, 0f, -80f), new Vector3(32.5f, 0f, -91f), new Vector3(-4.5f, 0f, 29f), new Vector3(4.5f, 0f, 30.5f)
         };
 
         static bool Afternoon { get { int h = DateTime.Now.Hour; return h >= 12 && h < 17; } }

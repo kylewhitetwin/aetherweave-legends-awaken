@@ -645,7 +645,8 @@ namespace Aetherweave
             var pal = new GameObject("Palace").transform;
             pal.SetParent(root, false);
             // the ground floor mass and the upper floor either side of your room
-            Block("GroundFloor", mStone, pal, -24f, 24f, 0f, Upper, 22f, 36f, 3f);
+            Block("GroundFloorW", mStone, pal, -24f, -9f, 0f, Upper, 22f, 36f, 3f);   // the middle is the throne hall (LodgeCityPlaces)
+            Block("GroundFloorE", mStone, pal, 9f, 24f, 0f, Upper, 22f, 36f, 3f);
             Block("UpperWest", mPlaster, pal, -24f, -6.6f, Upper, 12f, 22f, 36f, 3f);
             Block("UpperEast", mPlaster, pal, 6.6f, 24f, Upper, 12f, 22f, 36f, 3f);
             Block("UpperBack", mPlaster, pal, -6.6f, 6.6f, Upper, 12f, 32.6f, 36f, 3f);
@@ -669,7 +670,6 @@ namespace Aetherweave
             Banner(pal, new Vector3(-14f, 10.4f, 21.9f), 180f);
             Banner(pal, new Vector3(14f, 10.4f, 21.9f), 180f);
             // ground floor: a colonnade under the terrace and a great door (closed, carved)
-            Door(pal, new Vector3(0f, 0f, 21.84f), 4.4f, 4.2f, 0f, -2.2f, 2.2f, 21.85f, 22f);
             Block("DoorGold", mGold, pal, -2.4f, 2.4f, 4.2f, 4.5f, 21.8f, 22f, 1f, false);
 
             // the terrace: a slab on columns, a balustrade along the front
@@ -860,6 +860,7 @@ namespace Aetherweave
             BuildStreets(root);
             BuildDetail(root);
             BuildRooms(root);
+            BuildPlaces(root);
 
             // smaller pyramids and a ring of houses on islands around the palace
             Pyramid(far, new Vector3(-105f, -1f, -70f), 30f, 4);
@@ -1985,6 +1986,7 @@ namespace Aetherweave
             UpdateNear();
             UpdateNearAct();
             UpdateFishing(dt);
+            UpdateBall(dt);
             UpdateRoutines();
             // UpdateMusic();   // off for now: turn back on with the owner's city_* tracks
             UpdateAmbience(dt);
@@ -2438,6 +2440,7 @@ namespace Aetherweave
             BuildTags();
             BuildPhotoUi();
             BuildActivities();
+            BuildBallUi();
             BuildMap();
         }
 
