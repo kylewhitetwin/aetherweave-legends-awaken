@@ -195,6 +195,24 @@ namespace Aetherweave
 
             d["toma"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The potters' quarter" doc); the choice is just a moment
+                { "toma_workshop", Sc("toma",
+                    "~Toma's workshop is bright with morning light through a hundred paper lanterns. He's already at the bench with two empty frames.",
+                    "H:You came! Good. Today you're making one. Don't argue, I've already cut your paper.",
+                    "~He shows you how to bend the reed into a ring, tie it with thread, and stretch the bark paper over it without tearing.",
+                    "N:Gently. Paper remembers every crease. Like people. So don't crease it unless you mean it.",
+                    "~Your first try tears. So does your second. Toma pretends not to notice and hands you a third sheet.",
+                    "E:My grandmother made me do forty before she'd let me sell one. Forty! I cried at twelve. Then I cried again the day it finally worked.",
+                    "~The third one holds. He claps so hard the hanging lanterns sway.",
+                    "H:There! Now it needs a mark. Every lantern-maker has one. Mine's the little fox. Grandmother's was a willow leaf.",
+                    "N:She said a mark isn't a signature. It's a promise. Wherever this light goes, someone made it on purpose.",
+                    "?He holds out a brush. \"What will yours be?\"|A little sun.|A little fox, like yours.",
+                    "1>~You paint a small round sun with uneven rays. Toma studies it very seriously.",
+                    "1>H:A sun. For the Sunwheel. And for the light. ...That's a good mark. That's a very good mark.",
+                    "2>~You paint a little fox in the corner. It's wobbly, and its tail is enormous. Toma goes very quiet.",
+                    "2>E:That's... my fox. You put my fox on yours. ...I'm not crying. It's the glue fumes.",
+                    "N:I'll hang it by the door. Then everyone who comes in sees yours first.",
+                    "~When you leave, there's a new lantern by the door, and he's already telling a customer you made it.") },
                 { "tavern", Sc("toma",
                     "~Toma arrives with a lantern under one arm and a cloth bundle under the other.",
                     "H:I brought dumplings. I know it's a tavern. I know they have food. I panicked.",
@@ -2737,6 +2755,24 @@ namespace Aetherweave
 
             d["ozric"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The potters' quarter" doc); the choice is just a moment
+                { "ozric_home", Sc("ozric",
+                    "~Ozric's door is open. Inside it smells of mint, smoke and something you decide not to ask about. The kettle is finally whistling.",
+                    "H:Perfect timing. Three hundred years and it boils the moment you arrive. The kettle likes you.",
+                    "~He pours two cups. The tea is green-gold and smells like rain on reeds.",
+                    "S:Before you ask: no hex. I checked twice. Well. Once and a half.",
+                    "~The toad climbs onto the table and settles between your cups like a chaperone.",
+                    "N:This is fen-mint. The last of what I brought through. It grew outside my door, back when my door was in a marsh and not beside a canal.",
+                    "N:Wren used to pick it. Badly. Roots and all. I'd shout. She'd say \"the roots are where the flavour hides.\" She was right, the brat.",
+                    "~He turns his cup slowly, watching the leaves settle.",
+                    "D:Some nights I brew her a cup too. Out of habit. Then I drink it myself so it doesn't go to waste.",
+                    "?He nudges the toad toward you. \"Well? What's the verdict on the tea?\"|It's wonderful.|It tastes like a swamp.",
+                    "1>H:Of course it is. I made it. ...Thank you. That means more than I'll say out loud.",
+                    "1>E:Don't tell the toad I said that. He thinks he's my favourite.",
+                    "2>~He stares at you. Then he laughs, a real hissing laugh, so hard the toad falls off the table.",
+                    "2>H:It DOES. That's exactly what Wren said, the first time. Word for word. Oh, you two would have been insufferable together.",
+                    "N:Next time, bring a pot from the potter's. We'll start a new batch: your roots, my patience.",
+                    "~When you leave, the window glows green, and there's a second cup drying on the sill beside the first.") },
                 { "tavern", Sc("ozric",
                     "~Ozric is already at the corner table with his own teapot. He doesn't look up when you sit down.",
                     "N:Griff said you'd invited me. I came for the stew. Not the company.",
