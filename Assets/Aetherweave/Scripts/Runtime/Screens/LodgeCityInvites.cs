@@ -37,7 +37,7 @@ namespace Aetherweave
 
         /// <summary>The approved scenes: hero id, then outing id, then the lines (narration has no speaker).
         /// Empty until the owner approves each batch; a hero with no scenes can't be invited yet.</summary>
-        static readonly Dictionary<string, Dictionary<string, HangLine[]>> InviteScenes = new Dictionary<string, Dictionary<string, HangLine[]>>();
+        static readonly Dictionary<string, Dictionary<string, HangLine[]>> InviteScenes = BuildInviteScenes();   // LodgeInviteScenes.cs
 
         static string InviteKey { get { return "aw.lodge3d.invite." + DateTime.Now.ToString("yyyyMMdd"); } }
         static bool InvitedToday { get { return PlayerPrefs.HasKey(InviteKey); } }
