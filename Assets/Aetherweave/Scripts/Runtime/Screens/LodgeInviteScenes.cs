@@ -908,6 +908,20 @@ namespace Aetherweave
 
             d["hildergrant"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Hildergrant and Vesper: personal areas")
+                { "hild_cards", Sc("hildergrant",
+                    "~The lamps are lit, though it's still light out. Hildergrant is shuffling with one hand, very fast, for no one.",
+                    "H:Weaver! A guest. Sit. No stakes today; just the pleasure of watching you lose.",
+                    "~He deals. He explains the rules once, quickly, and then again, slowly, smiling the whole time.",
+                    "N:In the port towns, cards were how you learned who people were. Who bluffs. Who panics. Who stays.",
+                    "S:Aldent was very good at cards. That should have warned me.",
+                    "?He lays down a hand and waits for yours.|Bluff.|Show him your cards honestly.",
+                    "1>~He studies you, then laughs.",
+                    "1>H:Oh, that's adorable. You blinked twice. Fold, Weaver, fold.",
+                    "2>~He looks at your cards, then at you, and for once doesn't say anything clever.",
+                    "2>N:...You'd be a terrible gambler. Don't ever change.",
+                    "~He gathers the cards and taps them square. One card he keeps aside and never deals.",
+                    "H:Same time tomorrow? I'll let you win. Once. Maybe.") },
                 { "tavern", Sc("hildergrant",
                     "~Hildergrant is already at the best table when you arrive, shuffling a deck one-handed.",
                     "H:Weaver! There you are, looking like a winning hand as always. I took the liberty of ordering. The fish is good tonight. I know because I bet Griff it wouldn't be.",
@@ -1212,6 +1226,19 @@ namespace Aetherweave
 
             d["vesper"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Hildergrant and Vesper: personal areas")
+                { "vesper_nook", Sc("vesper",
+                    "~The arch throws cool shade over the ledge. Vesper sits with his back to the stone, a lock open in his lap.",
+                    "S:...You're here on purpose. That's new. Sit, if you like.",
+                    "~You sit. He goes on working, tiny tools moving fast and sure.",
+                    "N:In the House, being seen meant trouble. Being heard meant worse. So I learned to be neither.",
+                    "N:Here, people keep finding me. Pip. Bartholomew. You. I don't know what to do with it.",
+                    "?The lock clicks open. He holds it out to you.|Show me how.|Whose lock is it?",
+                    "1>~He shows you once, very slowly. Then again. You almost get it.",
+                    "1>N:Not bad. Don't tell anyone I taught you.",
+                    "2>N:The baker's. It stuck. He'll find it fixed in the morning and think he did it himself. That's the best kind of fix.",
+                    "~A canoe slides past on the canal. Vesper goes very still until it's gone.",
+                    "E:...Thanks for coming down. It's nice. Being found.") },
                 { "tavern", Sc("vesper",
                     "~You don't see Vesper arrive. One moment the corner table is empty; the next, he's in it, back to the wall.",
                     "N:...You found me. Not many do. Sit. Not there. The light catches you there.",

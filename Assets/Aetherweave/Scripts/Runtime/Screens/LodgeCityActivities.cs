@@ -89,6 +89,9 @@ namespace Aetherweave
             // Lumen on his stage in the late afternoon; Caelum dancing in his pavilion into the evening (they share 17:00)
             if (id == "lumen" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-77f, 0.6f, 166.5f, 180f, 0.6f); return true; }
             if (id == "caelum" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-67f, 0.15f, 165f, 180f, 1.6f); return true; }
+            // Hildergrant at cards in his parlour after the market closes; Vesper hiding from the midday sun under his arch
+            if (id == "hildergrant" && HeroCityHours.IsOut(id)) { sp = new SpotDef(164.4f, 0f, 4.25f, 90f, 0.4f); return true; }
+            if (id == "vesper" && HeroCityHours.IsOut(id)) { sp = new SpotDef(114.6f, -0.5f, WallZS + 8.45f, 0f, 0.2f); return true; }
             // Corin opens his clinic in the morning
             if (id == "corin" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-17f, 0f, -155.6f, 0f, 0.4f); return true; }
             // Kesh haggles at the east market in the evening; Aurelian sits on his water steps in the afternoon

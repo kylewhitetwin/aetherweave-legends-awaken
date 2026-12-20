@@ -1187,6 +1187,31 @@ namespace Aetherweave
                 s.LookAt("Look at the compass", hs.TransformPoint(new Vector3(tx, 0f, d - t - 2.2f)), "A brass compass, old and dented. The needle still points true. It was his father's, the only thing that came back from the wreck.");
             }
 
+            public static void Hildergrant(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
+            {
+                // a green-topped card table, two good chairs, lamps with coloured shades, a dice cup, a coat stand, spiced rum
+                var tc = new Vector3(0f, 0f, d * 0.5f + 0.4f);
+                s.LBlock("CardTable", s.mWood, hs, tc.x - 0.9f, tc.x + 0.9f, 0f, 0.74f, tc.z - 0.6f, tc.z + 0.6f, 1f);
+                s.LBlock("GreenCloth", Lit(CityTex.Cloth(), C(40, 110, 60)), hs, tc.x - 0.85f, tc.x + 0.85f, 0.74f, 0.76f, tc.z - 0.55f, tc.z + 0.55f, 1f, false);
+                for (int k = 0; k < 2; k++) s.LBlock("Chair", Lit(CityTex.Wood(), C(110, 60, 40)), hs, tc.x - 0.3f, tc.x + 0.3f, 0f, 0.95f, k == 0 ? tc.z - 1.3f : tc.z + 0.8f, k == 0 ? tc.z - 0.8f : tc.z + 1.3f, 1f);
+                for (int k = 0; k < 5; k++) s.LBlock("Card", Lit(null, k == 2 ? C(200, 60, 40) : C(245, 240, 230)), hs, tc.x - 0.4f + k * 0.18f, tc.x - 0.28f + k * 0.18f, 0.76f, 0.77f, tc.z - 0.1f, tc.z + 0.08f, 1f, false);
+                s.Round("DiceCup", Lit(CityTex.Wood(), C(90, 60, 40)), hs, hs.TransformPoint(new Vector3(tc.x + 0.6f, 0.76f, tc.z + 0.3f)), 0.07f, 0.14f, 10, 1f, false);
+                Color[] shades = { C(220, 120, 60), C(120, 160, 220) };
+                for (int k = 0; k < 2; k++)
+                {
+                    var lp = hs.TransformPoint(new Vector3(k == 0 ? -hw + t + 0.5f : hw - t - 0.5f, 0f, d - t - 0.6f));
+                    s.Round("LampStand", s.mWood, hs, lp, 0.05f, 1.5f, 8, 1f, false);
+                    var shade = s.Piece("LampShade", Meshes.Rock(0.22f, 2820 + k, 0.05f), Unlit(null, shades[k], 2990), hs); shade.transform.position = lp + new Vector3(0f, 1.6f, 0f);
+                }
+                s.LBlock("CoatStand", s.mWood, hs, hw - t - 0.55f, hw - t - 0.45f, 0f, 1.8f, 0.6f, 0.7f, 1f, false);
+                s.LBlock("FineCoat", Lit(CityTex.Cloth(), C(30, 50, 110)), hs, hw - t - 0.7f, hw - t - 0.3f, 0.7f, 1.6f, 0.45f, 0.85f, 1f, false);
+                s.Round("RumBottle", Lit(null, C(120, 70, 30)), hs, hs.TransformPoint(new Vector3(-hw + t + 0.5f, 0f, 1.0f)), 0.08f, 0.32f, 8, 1f, false);
+                // approved 20 Dec ("Hildergrant and Vesper: personal areas")
+                s.LookAt("Look at the card table", hs.TransformPoint(new Vector3(tc.x - 1.4f, 0f, tc.z)), "Green cloth, worn pale at one seat. His. The house always sits with its back to the wall.");
+                s.LookAt("Look at the fine coat", hs.TransformPoint(new Vector3(hw - t - 1.2f, 0f, 1.2f)), "A coat of deep blue with silver buttons, brushed to within an inch of its life.");
+                s.LookAt("Look at the dice cup", hs.TransformPoint(new Vector3(tc.x + 1.4f, 0f, tc.z + 0.3f)), "A leather dice cup and three dice. Two are honest. He won't say which.");
+            }
+
             public static void Bartholomew(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
             {
                 // a long workbench with tools in a row, an anvil, a rack of armour with name cloths, a box of latches,

@@ -105,6 +105,20 @@ namespace Aetherweave
             { "kesh", new[] { "I'd call that a bargain.", "Hm. You drive a hard game.", "Won! And for a very fair price.", "You win. But I'll haggle for a rematch." } },
         };
 
+        // Hildergrant and Vesper, approved by the owner 20 Dec ("Hildergrant and Vesper: personal areas")
+        public static readonly Line[] HildParlour =
+        {
+            L(Emotion.Happy, "Sit, sit. The first hand is free. The second is where the fun begins."),
+            L(Emotion.Happy, "Everyone has a tell, Weaver. Yours is that you're honest. Terrible for cards. Lovely otherwise."),
+            L(Emotion.Happy, "I love this hour. The market's closed, the pockets are full, and nobody's tired yet."),
+        };
+        public static readonly Line[] VesperNook =
+        {
+            L(Emotion.Surprised, "You found me. Hm. Most people walk right over."),
+            L(Emotion.Neutral, "Too bright out there. Sit. Mind the edge."),
+            L(Emotion.Embarrassed, "Pip waved at me from the bridge this morning. I didn't wave back. ...I waved a little."),
+        };
+
         // Caelum and Lumen, approved by the owner 20 Dec ("Caelum and Lumen: personal areas")
         public static readonly Line[] LumenStage =
         {
