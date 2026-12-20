@@ -1119,7 +1119,7 @@ namespace Aetherweave
                 if (ck != null && ck.hasSheet)
                 {
                     // the reference sheet opens with the costume: locked costumes show the button locked
-                    var vs = UI.Button(card.transform, open ? "View sheet" : "   Sheet locked", () =>
+                    var vs = UI.Button(card.transform, open ? "View sheet" : "Sheet locked", () =>
                     {
                         if (open) ArtViewer.ShowSheet(c, k);
                         else GameRoot.I.Toast("The sheet opens with the costume");
@@ -1127,12 +1127,15 @@ namespace Aetherweave
                     UI.Place(vs.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 10), new Vector2(210, 52));
                     if (!open)
                     {
-                        vs.GetComponentsInChildren<Text>(true)[0].color = UI.Mute;
+                        var vt = vs.GetComponentsInChildren<Text>(true)[0];
+                        vt.color = UI.Mute;
                         if (UI.LockIcon != null)
                         {
+                            // the lock on the left, the words moved right of it
+                            vt.rectTransform.offsetMin = new Vector2(vt.rectTransform.offsetMin.x + 34, vt.rectTransform.offsetMin.y);
                             var sl = UI.Image(vs.transform, UI.Mute, UI.LockIcon, "Lock");
                             sl.raycastTarget = false;
-                            UI.Place(sl.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(30, 0), new Vector2(26, 26));
+                            UI.Place(sl.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(26, 0), new Vector2(22, 22));
                         }
                     }
                 }
