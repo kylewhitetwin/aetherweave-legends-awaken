@@ -12,6 +12,41 @@ namespace Aetherweave
     /// </summary>
     public partial class LodgeCityScreen
     {
+        /// <summary>Bram's dawn-training scene; extra (if given) goes in after his sixth line.</summary>
+        static string[] BramYard(string extra = null)
+        {
+            var l = new List<string>
+            {
+                "~The lake is grey and still. Bram is already in the sand ring, punching the dummy so hard it hums.",
+                "H:You came! Nobody comes at dawn. Durgan says dawn is a rumour.",
+                "~He tosses you the little practice club from the rack.",
+                "S:Right. Feet wide. Wider. Guard up. No, your other up.",
+                "~He drills you through block and step, over and over, until the sun clears the water. Every time you get it right, he whoops like you've won a title.",
+                "H:Look at that form! Did you see that? Nobody saw that. I'll tell everyone.",
+                "~You both drop onto the sand by the cold pool, steaming. He stretches out his arms, and the low sun lights up a whole map of old scars.",
+                "N:Every one of these has a story. Want them? ...You're getting them.",
+                "H:This one's my first fight. Kid from the reed boats. He bit me. Biting's not allowed. I still think about it.",
+                "E:This one's Ma. Squash knife. I was stealing squash. She says it taught me patience. It taught me to steal faster.",
+                "N:These three are the Pit. Three summers, three scars. One a summer, like rings in a tree.",
+                "~He stops. There's one more, long and ragged, across his left shoulder. He covers it with his hand.",
+                "N:That one... later.",
+                "?He picks up the practice club. \"One more round before breakfast?\"|Ask about the scar.|One more round.",
+                "1>~You don't pick up the club. You just look at his shoulder.",
+                "1>U:You really don't let anything go, do you?",
+                "2>~You take one more round. He goes easy on you, and you both know it, and neither of you says so.",
+                "2>~When it's done, he sits back down and rests his hand on his shoulder for a long while.",
+                "S:The market. The day the beasts came. A tapir came through the stalls, mad with fear, straight at Pip.",
+                "S:I got in the way. It hit me instead of him. Pip doesn't know. Don't tell him. He'd make it his fault.",
+                "N:That's why I train out here at dawn. Nobody watches. Nobody sees the arm doesn't go all the way up.",
+                "~He rolls the shoulder, slowly, and winces.",
+                "H:But you saw. And you didn't make a face. That's good. That's a good corner-man face.",
+                "~The sun is fully up now. Behind you, the city's breakfast fires are starting.",
+                "H:Same time tomorrow? I'll go easy on you. I won't. But I'll say I did.",
+            };
+            if (extra != null) l.Insert(6, extra);
+            return l.ToArray();
+        }
+
         static HangLine[] Sc(string who, params string[] lines)
         {
             var list = new HangLine[lines.Length];
@@ -2281,6 +2316,11 @@ namespace Aetherweave
 
             d["bram"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Bram's training yard" doc). The #1 and #2 versions add one line for his
+                // title-bout choice in the room scene (fight / retire); approved the same day
+                { "bram_yard", Sc("bram", BramYard()) },
+                { "bram_yard#1", Sc("bram", BramYard("S:The Tidebreaker fights left-handed. So from now on, so do you. Come at me from the left. Don't be gentle.")) },
+                { "bram_yard#2", Sc("bram", BramYard("N:No more title bouts. Now I train for the city. Every block you learn is one more wall between the beasts and the market.")) },
                 { "tavern", Sc("bram",
                     "~Bram drags two benches together so he fits, and orders \"one of everything\" before you've sat down.",
                     "H:Fighters eat! Three summers undefeated, and every one of them built on Griff's pork.",

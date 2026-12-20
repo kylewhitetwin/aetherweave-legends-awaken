@@ -63,6 +63,8 @@ namespace Aetherweave
         {
             // Tezca spends the evening (17:00 to 19:59) in his room, practising speeches at the mirror
             int hour = DateTime.Now.Hour;
+            // Bram trains in his yard on the mainland at dawn (5:00 to 7:59)
+            if (id == "bram" && hour >= 5 && hour < 8) return new SpotDef(BramRing.x - 1f, 0f, BramRing.z, 90f, 0.6f);
             // Pip is in his loft at bedtime (20:00 to 21:59), finding reasons not to sleep
             if (id == "pip" && (hour == 20 || hour == 21)) return new SpotDef(38.6f, LoftY, -35.6f, 200f, 0.4f);
             // Reyn keeps watch from his island camp late at night (21:00 to 4:59)

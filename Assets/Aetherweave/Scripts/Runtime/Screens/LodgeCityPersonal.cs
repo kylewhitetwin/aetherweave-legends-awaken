@@ -369,6 +369,185 @@ namespace Aetherweave
             }
         }
 
+        // ---------- Bram's training yard (owner's choices, 20 Dec): on the mainland shore about 480 m west of the city,
+        // reached by the West Causeway from the back of Vesper's alley, by canoe beside it, or by the map board.
+        // Training gear only; Bram trains there at dawn, 5:00 to 7:59. Lines approved 20 Dec. ----------
+
+        const float ShoreX = -478f, CwZ0 = -18.25f, CwZ1 = -14.25f, CwX1 = -50.3f;   // the causeway: x ShoreX..CwX1, z CwZ0..CwZ1
+        const float YX0 = -530f, YZ0 = -34f, YZ1 = 14f;                               // the yard's walkable ground: x YX0..ShoreX
+        static readonly Vector3 BramRing = new Vector3(-502f, 0f, -8f);
+        static readonly Vector3[] BramRoute = { new Vector3(-54.4f, -1.45f, -12.8f), new Vector3(-120f, -1.45f, -12.8f), new Vector3(-475.4f, -1.45f, -12.8f) };
+        static readonly Vector3 BramPier = new Vector3(-52.4f, 0f, -13.0f), BramJetty = new Vector3(-476.4f, 0f, -11.2f);
+
+        static bool InBramYard(Vector3 p) { return p.x > YX0 - 1f && p.x < ShoreX + 1f && p.z > YZ0 - 1f && p.z < YZ1 + 1f && p.y > -1f; }
+
+        /// <summary>The mainland shore, the causeway, the piers and the canoe (always built); the yard is a district.</summary>
+        void BuildBramYard(Transform root)
+        {
+            var s = Holder(root, "Mainland");
+            var st = Holder(s, "MainlandStatic");
+            // the mainland: grass running back toward the mountains, a sand beach, a shelf under the shallows
+            Block("Mainland", mGrass, st, -830f, ShoreX - 14f, -6f, 0f, -330f, 300f, 12f);
+            Block("Beach", mSand, st, ShoreX - 14f, ShoreX, -6f, 0.02f, -330f, 300f, 6f);
+            Block("Shelf", mSand, st, ShoreX, ShoreX + 6f, -6f, -2.15f, -330f, 300f, 6f, false);
+            var rng = new System.Random(81);
+            for (int k = 0; k < 14; k++)   // low hills rolling back from the beach
+            {
+                var hill = Piece("Hill", Meshes.Rock(30f + (float)rng.NextDouble() * 40f, 500 + k, 0.15f), mGrass, st);
+                float z = -300f + k * 44f + (float)rng.NextDouble() * 20f;
+                hill.transform.position = new Vector3(-600f - (float)rng.NextDouble() * 160f, -14f, z);
+                hill.transform.localScale = new Vector3(1.6f, 0.45f, 1.2f);
+            }
+            for (int k = 0; k < 70; k++)   // trees along the shore and behind the yard, none on the yard or the beach
+            {
+                float x = ShoreX - 18f - (float)rng.NextDouble() * 110f, z = -260f + (float)rng.NextDouble() * 520f;
+                if (x > YX0 - 6f && z > YZ0 - 6f && z < YZ1 + 6f) continue;
+                var tree = Piece("Tree", Meshes.Rock(1.8f + (float)rng.NextDouble() * 1.4f, 520 + k, 0.3f), mLeaves, st);
+                tree.transform.position = new Vector3(x, 1.6f, z);
+                Block("Trunk", mBark ?? mWood, st, x - 0.18f, x + 0.18f, 0f, 1.6f, z - 0.18f, z + 0.18f, 1f, false);
+            }
+            for (int k = 0; k < 8; k++)   // reeds along the waterline
+            {
+                float z = -60f + k * 13f;
+                if (z > CwZ0 - 4f && z < -9f) continue;
+                Reeds(st, new Vector3(ShoreX + 1.2f, -1.6f, z), 90 + k);
+            }
+
+            // the West Causeway: from the back of Vesper's alley (the west bank's barrier is open there) to the beach
+            Block("Causeway", mStoneDark, st, ShoreX - 0.5f, CwX1, -6f, -0.01f, CwZ0, CwZ1, 3f);
+            Block("CausewayTop", mPaving, st, ShoreX - 0.5f, CwX1, -0.01f, 0f, CwZ0, CwZ1, 3f, false);
+            Block("CausewayWallS", mStone, st, ShoreX, CwX1, 0f, 0.5f, CwZ0, CwZ0 + 0.3f, 2f);
+            Block("CausewayWallN", mStone, st, ShoreX, -53.2f, 0f, 0.5f, CwZ1 - 0.3f, CwZ1, 2f);
+            Block("CausewayWallN", mStone, st, -51.6f, CwX1, 0f, 0.5f, CwZ1 - 0.3f, CwZ1, 2f);
+            Barrier(ShoreX, CwX1, 0f, 1.6f, CwZ0 - 0.3f, CwZ0);
+            Barrier(ShoreX, -53.2f, 0f, 1.6f, CwZ1, CwZ1 + 0.3f);
+            Barrier(-51.6f, CwX1, 0f, 1.6f, CwZ1, CwZ1 + 0.3f);
+            for (float x = -82f; x > ShoreX + 10f; x -= 32f)
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    float z = side < 0 ? CwZ0 + 0.15f : CwZ1 - 0.15f;
+                    Block("CausewayPost", mStone, st, x - 0.25f, x + 0.25f, 0f, 1.5f, z - 0.25f, z + 0.25f, 1f);
+                    Block("PostCap", mRed, st, x - 0.3f, x + 0.3f, 1.5f, 1.62f, z - 0.3f, z + 0.3f, 1f, false);
+                }
+            // the canoe pier on the causeway's north side, by the city, and its jetty on the mainland
+            Block("BramPier", mWood, st, -53.2f, -51.6f, -1.2f, 0f, CwZ1, -12.0f, 1f);
+            Barrier(-53.5f, -53.2f, 0f, 1.6f, CwZ1, -11.7f); Barrier(-51.6f, -51.3f, 0f, 1.6f, CwZ1, -11.7f); Barrier(-53.5f, -51.3f, 0f, 1.6f, -12.0f, -11.7f);
+            Block("BramJetty", mWood, st, ShoreX - 0.5f, ShoreX + 3.4f, -1.2f, 0f, -11.9f, -10.5f, 1f);
+            Barrier(ShoreX, ShoreX + 3.4f, 0f, 1.6f, -12.2f, -11.9f); Barrier(ShoreX, ShoreX + 3.4f, 0f, 1.6f, -10.5f, -10.2f); Barrier(ShoreX + 3.4f, ShoreX + 3.7f, 0f, 1.6f, -12.2f, -10.2f);
+            for (int k = 0; k < 2; k++) Round("JettyPost", mWood, st, new Vector3(ShoreX + 1.2f + k * 2f, -2f, -10.4f), 0.11f, 2.3f, 8, 1f, false);
+            Canoe(s, BramRoute[0], 270f, false);
+            var boat = canoes[canoes.Count - 1];
+            boat.route = BramRoute; boat.dockA = BramPier; boat.dockB = BramJetty; boat.yawA = 270f; boat.yawB = 270f; boat.trip = "To the mainland"; boat.speed = 9f;
+
+            // the yard's edges: the shore (open at the causeway and the jetty) and invisible walls behind the trees
+            Barrier(ShoreX, ShoreX + 0.3f, 0f, 1.6f, YZ0, CwZ0);
+            Barrier(ShoreX, ShoreX + 0.3f, 0f, 1.6f, CwZ1, -11.9f);
+            Barrier(ShoreX, ShoreX + 0.3f, 0f, 1.6f, -10.5f, YZ1);
+            Barrier(YX0 - 0.3f, YX0, 0f, 1.6f, YZ0, YZ1);
+            Barrier(YX0, ShoreX, 0f, 1.6f, YZ0 - 0.3f, YZ0);
+            Barrier(YX0, ShoreX, 0f, 1.6f, YZ1, YZ1 + 0.3f);
+            Merge(st);
+            NameRoom("The West Causeway", ShoreX, CwX1, CwZ0 - 0.5f, CwZ1 + 2.5f, -1.5f, 4f);
+            NameRoom("Bram's Training Yard", YX0, ShoreX + 4f, YZ0, YZ1, -1.5f, 5f);
+            AddDistrict("BramYard", Rect.MinMaxRect(YX0 - 60f, YZ0 - 60f, ShoreX + 70f, YZ1 + 60f), BuildBramYardInside);
+        }
+
+        void BuildBramYardInside(Transform d)
+        {
+            var s = Holder(d, "BramYardStatic");
+            var R = BramRing;
+            var rope = Lit(CityTex.Cloth(), C(200, 170, 120));
+            var cotton = Lit(CityTex.Cloth(), C(236, 230, 214));
+            // a path of flat stones from the causeway's end to the ring
+            for (int k = 0; k < 9; k++)
+            {
+                float x = ShoreX - 2f - k * 2.3f, z = -16f + k * 0.9f;
+                Block("PathStone", mPaving, s, x - 0.9f, x + 0.9f, 0f, 0.04f, z - 0.8f, z + 0.8f, 1f, false);
+            }
+            // the sand ring, roped off between eight posts
+            var ring = Piece("SandRing", Meshes.Cylinder(5.2f, 0.06f, 40, 3f), mSand, s);
+            ring.transform.position = R + new Vector3(0f, 0.01f, 0f);
+            for (int k = 0; k < 8; k++)
+            {
+                float a = k * Mathf.PI / 4f, b = (k + 1) * Mathf.PI / 4f;
+                var p = R + new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * 5.5f;
+                var q = R + new Vector3(Mathf.Cos(b), 0f, Mathf.Sin(b)) * 5.5f;
+                Round("RingPost", mWood, s, p, 0.1f, 1.2f, 8, 1f);
+                if (k == 0) continue;   // the gap on the east side, toward the causeway
+                var mid = (p + q) * 0.5f;
+                RotBlock("Rope", rope, s, mid, Mathf.Atan2(q.x - p.x, q.z - p.z) * Mathf.Rad2Deg - 90f, (q - p).magnitude, 0.95f, 1.0f, 0.04f, false);
+                RotBlock("Rope", rope, s, mid, Mathf.Atan2(q.x - p.x, q.z - p.z) * Mathf.Rad2Deg - 90f, (q - p).magnitude, 0.55f, 0.6f, 0.04f, false);
+            }
+            LookAt("Look at the sand ring", R + new Vector3(4.2f, 0f, 1.2f), "A ring of packed sand, raked smooth every morning. At one edge there's a deep groove where Bram always plants his heel to start.");
+
+            // the stone weights, smallest to BOULDER
+            for (int k = 0; k < 5; k++)
+            {
+                float r = 0.16f + k * 0.09f;
+                var at = new Vector3(-509f + k * 1.25f, r * 0.7f, -16.4f);
+                var w = Piece(k == 4 ? "Boulder" : "Weight", Meshes.Rock(r, 540 + k, 0.12f), mStoneDark, s);
+                w.transform.position = at; w.transform.localScale = new Vector3(1f, 0.8f, 1f);
+                LBlock("Handle", rope, s, at.x - 0.03f, at.x + 0.03f, at.y + r * 0.6f, at.y + r * 0.6f + 0.12f, at.z - r * 0.5f, at.z + r * 0.5f, 1f);
+            }
+            LookAt("Look at the stone weights", new Vector3(-506.5f, 0f, -14.8f), "River stones with rope handles, from \"heavy\" to \"why\". The biggest has a name scratched into it: BOULDER.");
+
+            // the sparring dummy, more patch than matting, with a surprised charcoal face
+            var dm = R + new Vector3(-3.4f, 0f, 3.2f);
+            Round("DummyPost", mWood, s, dm, 0.12f, 1.9f, 8, 1f);
+            var body = Piece("DummyBody", Meshes.Cylinder(0.32f, 1.0f, 12, 1f), Lit(CityTex.Cloth(), C(170, 150, 104)), s);
+            body.transform.position = dm + new Vector3(0f, 0.65f, 0f);
+            var head = Piece("DummyHead", Meshes.Rock(0.24f, 550, 0.05f), Lit(CityTex.Cloth(), C(176, 156, 110)), s);
+            head.transform.position = dm + new Vector3(0f, 1.95f, 0f);
+            var face = Piece("DummyFace", Meshes.Quad(0.3f, 0.3f, 0f), Unlit(PersonalTex.DummyFace(), Dim(Color.white), 2454), s);
+            face.transform.position = dm + new Vector3(0.26f, 1.95f, -0.24f); face.transform.rotation = Quaternion.Euler(0f, -45f, 0f);
+            for (int e = -1; e <= 1; e += 2) LBlock("DummyArm", mWood, s, dm.x - 0.06f, dm.x + 0.06f, 1.35f, 1.47f, dm.z + e * 0.3f - 0.32f, dm.z + e * 0.3f + 0.32f, 1f);
+            for (int k = 0; k < 3; k++)
+            {
+                var patch = Piece("Patch", Meshes.Quad(0.22f, 0.18f, 0f), Lit(CityTex.Cloth(), k == 1 ? C(150, 60, 50) : C(110, 120, 90)), s);
+                float a = (60f + k * 70f) * Mathf.Deg2Rad;
+                patch.transform.position = dm + new Vector3(Mathf.Cos(a) * 0.33f, 0.5f + k * 0.28f, Mathf.Sin(a) * 0.33f);
+                patch.transform.rotation = Quaternion.Euler(0f, 90f - a * Mathf.Rad2Deg, 0f);
+            }
+            LookAt("Look at the sparring dummy", dm + new Vector3(1.0f, 0f, -0.6f), "A post wrapped in reed matting and more patches than matting. Someone has drawn a face on it in charcoal. It looks surprised.");
+
+            // the hand wraps, drying on a line between two posts
+            var w0 = new Vector3(-513f, 0f, -3.5f);
+            Round("LinePost", mWood, s, w0, 0.07f, 1.8f, 8, 1f);
+            Round("LinePost", mWood, s, w0 + new Vector3(0f, 0f, 4f), 0.07f, 1.8f, 8, 1f);
+            LBlock("Line", rope, s, w0.x - 0.015f, w0.x + 0.015f, 1.72f, 1.75f, w0.z, w0.z + 4f, 1f);
+            for (int k = 0; k < 6; k++)
+            {
+                var wrap = Piece("Wrap", Meshes.Quad(k < 2 ? 0.18f : 0.11f, 0.9f, -0.45f), cotton, s);
+                wrap.transform.position = w0 + new Vector3(0f, 1.72f, 0.5f + k * 0.6f); wrap.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
+                swayFlags.Add(wrap.transform);
+            }
+            LookAt("Look at the hand wraps", w0 + new Vector3(1.2f, 0f, 2f), "Long cotton wraps drying in the lake breeze. The ones for his left hand are wound twice as thick.");
+
+            // the cold plunge pool: lake water walled in with stones just off the beach, south of the causeway
+            float px0 = ShoreX + 0.3f, px1 = ShoreX + 5.3f, pz0 = -27f, pz1 = -22f;
+            Block("PoolWall", mStone, s, px0, px1, -2.4f, 0.3f, pz0, pz0 + 0.4f, 1f);
+            Block("PoolWall", mStone, s, px0, px1, -2.4f, 0.3f, pz1 - 0.4f, pz1, 1f);
+            Block("PoolWall", mStone, s, px1 - 0.4f, px1, -2.4f, 0.3f, pz0, pz1, 1f);
+            Block("PoolStep", mStone, s, ShoreX - 0.4f, px0 + 0.6f, -0.6f, 0f, -25.3f, -23.7f, 1f, false);
+            LookAt("Look at the cold pool", new Vector3(ShoreX - 1.4f, 0f, -24.5f), "Lake water walled in with stones, cold enough to stand your whiskers up. Bram gets in every morning and swears it's warm.");
+
+            // the rack of blunted practice clubs, beside the pool, one far too small for Bram
+            var rk = new Vector3(ShoreX - 4f, 0f, -29.5f);
+            Block("RackPost", mWood, s, rk.x - 0.08f, rk.x + 0.08f, 0f, 1.3f, rk.z - 1.3f, rk.z - 1.14f, 1f);
+            Block("RackPost", mWood, s, rk.x - 0.08f, rk.x + 0.08f, 0f, 1.3f, rk.z + 1.14f, rk.z + 1.3f, 1f);
+            Block("RackBar", mWood, s, rk.x - 0.06f, rk.x + 0.06f, 1.12f, 1.22f, rk.z - 1.3f, rk.z + 1.3f, 1f, false);
+            for (int k = 0; k < 5; k++)
+            {
+                bool small = k == 4;
+                var club = Piece(small ? "SmallClub" : "PracticeClub", Meshes.Box(0.1f, small ? 0.7f : 1.15f, 0.05f, 1f), Lit(CityTex.Wood(), C(170, 130, 90)), s);
+                club.transform.position = rk + new Vector3(0.18f, small ? 0.36f : 0.58f, -0.9f + k * 0.45f);
+                club.transform.rotation = Quaternion.Euler(0f, 0f, -10f);
+            }
+            LookAt("Look at the practice clubs", rk + new Vector3(1.2f, 0f, 0f), "Wooden practice blades with the edges blunted to stubs. One is far too small for Bram. It's for visitors. It's for you.");
+            Brazier(s, R + new Vector3(5.6f, 0f, -5.6f), 1.2f);
+            Merge(s);
+        }
+
         /// <summary>An invisible wall turned yaw degrees: w wide, d deep, from y0 to y1, centred at "at".</summary>
         void RotBarrier(Vector3 at, float yaw, float w, float y0, float y1, float d)
         {
@@ -390,6 +569,23 @@ namespace Aetherweave
     public static class PersonalTex
     {
         static Texture2D starChart, trackingWall;
+
+        /// <summary>The sparring dummy's charcoal face: two round eyes and a little round mouth, on a clear background.</summary>
+        public static Texture2D DummyFace()
+        {
+            const int W = 48;
+            var px = new Color32[W * W];
+            for (int y = 0; y < W; y++)
+                for (int x = 0; x < W; x++)
+                {
+                    float e1 = (new Vector2(x, y) - new Vector2(16, 30)).magnitude, e2 = (new Vector2(x, y) - new Vector2(32, 30)).magnitude, m = (new Vector2(x, y) - new Vector2(24, 15)).magnitude;
+                    bool ink = e1 < 3.2f || e2 < 3.2f || (m > 3.2f && m < 5.2f) || (y > 37 && y < 40 && (Mathf.Abs(x - 16) < 4 || Mathf.Abs(x - 32) < 4));
+                    px[y * W + x] = ink ? new Color(0.12f, 0.1f, 0.09f, 0.9f) : new Color(1f, 1f, 1f, 0f);
+                }
+            var t = new Texture2D(W, W, TextureFormat.RGBA32, true);
+            t.SetPixels32(px); t.wrapMode = TextureWrapMode.Clamp; t.Apply(true);
+            return t;
+        }
 
         /// <summary>Pip's nightly list: rows of wobbly glyph-names, each followed by a long run of ticks.</summary>
         public static Texture2D NightList()

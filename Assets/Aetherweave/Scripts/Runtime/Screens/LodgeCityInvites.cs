@@ -20,7 +20,7 @@ namespace Aetherweave
 
         class Outing
         {
-            public string id, name, place; public int bondNeeded; public bool dayOnly, nightOnly;
+            public string id, name, place; public int bondNeeded; public bool dayOnly, nightOnly, dawnOnly;
             public Vector3 you, him; public float youFace, hisFace;
         }
 
@@ -42,6 +42,8 @@ namespace Aetherweave
             // Reyn's island camp, after dark (approved 20 Dec)
             new Outing { id = "reyn_camp", name = "A night at Reyn's camp", place = "Reyn's Camp", bondNeeded = 3, nightOnly = true, you = new Vector3(-73.4f, 0f, -38.6f), youFace = 120f, him = new Vector3(-70.8f, 0f, -39.2f), hisFace = -70f },
             // Pip's stable loft, at bedtime (approved 20 Dec)
+            // Bram's training yard on the mainland, at dawn (approved 20 Dec)
+            new Outing { id = "bram_yard", name = "Dawn training at Bram's yard", place = "Bram's Training Yard", bondNeeded = 3, dawnOnly = true, you = new Vector3(BramRing.x + 1.4f, 0f, BramRing.z), youFace = 270f, him = new Vector3(BramRing.x - 1.2f, 0f, BramRing.z), hisFace = 90f },
             new Outing { id = "pip_loft", name = "Bedtime at Pip's loft", place = "Pip's Loft", bondNeeded = 3, nightOnly = true, you = new Vector3(39.4f, LoftY, -36.2f), youFace = 235f, him = new Vector3(37.4f, LoftY, -37.2f), hisFace = 55f },
             new Outing { id = "fav_tezca", name = "His favourite place", place = "The Sunwheel Ledge", bondNeeded = 5, you = new Vector3(-8.5f, TempleTop, -68.6f), youFace = 90f, him = new Vector3(-6.6f, TempleTop, -69.4f), hisFace = -90f },
             new Outing { id = "fav_rowan", name = "His favourite place", place = "The Garden at Night", bondNeeded = 5, nightOnly = true, you = new Vector3(-14f, 0f, 6.9f), youFace = 90f, him = new Vector3(-12f, 0f, 7.0f), hisFace = -90f },
@@ -104,9 +106,12 @@ namespace Aetherweave
                     if ((o.id == "bath" || o.id == "room") && IsYounger(c.id)) continue;
                     string need = StoryNeed(c.id, o.id);
                     string why = need != null && !Game.Save.cleared.Contains(need) ? "  (after stage " + need + ")"
-                        : bond < o.bondNeeded ? "  (bond " + o.bondNeeded + ")" : o.nightOnly && !night ? "  (after dark)" : o.dayOnly && night ? "  (in daylight)" : "";
+                        : bond < o.bondNeeded ? "  (bond " + o.bondNeeded + ")" : o.nightOnly && !night ? "  (after dark)" : o.dayOnly && night ? "  (in daylight)" : o.dawnOnly && tod != Tod.Dawn ? "  (at dawn)" : "";
                     var oo = o;
-                    var b = UI.Button(m, o.name + why, () => { GameRoot.I.CloseModal(); GameRoot.I.StartCoroutine(Go(s, oo, scenes[oo.id])); }, why == "" ? BtnStyle.Gold : BtnStyle.Dark, 24);
+                    var lines = scenes[o.id];
+                    // Bram's yard: one line depends on his title-bout choice in his room scene (approved 20 Dec)
+                    if (o.id == "bram_yard") { HangLine[] v; if (scenes.TryGetValue("bram_yard#" + SceneChoice("bram", "room"), out v)) lines = v; }
+                    var b = UI.Button(m, o.name + why, () => { GameRoot.I.CloseModal(); GameRoot.I.StartCoroutine(Go(s, oo, lines)); }, why == "" ? BtnStyle.Gold : BtnStyle.Dark, 24);
                     UI.Size(b, -1, 62); b.interactable = why == "";
                 }
             }

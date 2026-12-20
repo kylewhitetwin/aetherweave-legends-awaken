@@ -43,6 +43,15 @@ namespace Aetherweave
             L(Emotion.Sad, "The rain sounds different on this roof. At home it went tap tap. Here it goes plip."),
         };
 
+        /// <summary>Bram's lines in his training yard (dawn). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] BramYard =
+        {
+            L(Emotion.Happy, "Weaver! You're up! Good. The lake's still asleep. Best time to hit things."),
+            L(Emotion.Serious, "Feet wide. Guard up. Breathe. Nobody remembers the punch. They remember who was still standing."),
+            L(Emotion.Embarrassed, "The cold pool? Lovely. Warm as a bath. ...Don't check."),
+            L(Emotion.Neutral, "Every morning I tell myself I'll stop and watch the sun come up over the water. Then I punch something instead."),
+        };
+
         /// <summary>His lines for the time of day (null if he has none).</summary>
         public static Line[] For(string id, bool night)
         {

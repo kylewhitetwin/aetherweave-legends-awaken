@@ -237,7 +237,7 @@ namespace Aetherweave
             camClear = cam.clearFlags; camBg = cam.backgroundColor; camOrtho = cam.orthographic;
             cam.orthographic = false;
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.fieldOfView = 64f; cam.nearClipPlane = 0.08f; cam.farClipPlane = 1500f;   // the lake reaches ~820 m out, the sky 1150 m
+            cam.fieldOfView = 64f; cam.nearClipPlane = 0.08f; cam.farClipPlane = 2300f;   // the lake reaches ~820 m out, the sky 1150 m; from Bram's yard (~500 m west) the far side of the sky is ~1650 m away
             renderState = RenderKit.SceneState.Capture(cam);
             sceneLight = Object.FindFirstObjectByType<Light>();
             if (sceneLight != null) { sceneLightIntensity = sceneLight.intensity; sceneLight.intensity = 0f; }
@@ -926,6 +926,7 @@ namespace Aetherweave
             if (p.x < -30f && p.x > -62f && p.z < -16f && p.z > -46f) return true;                                  // and his canoe's way out
             if (Mathf.Abs(p.x) > 105f - pad) return true;   // the chinampas start at 105
             if (p.x > 40f && p.z > -32f - pad && p.z < 8f + pad) return true;   // the canoe lane out to the fields
+            if (p.x < -48f && p.z > -21f - pad && p.z < -10f + pad) return true;   // the West Causeway and the canoe beside it
             float r = new Vector2(p.x, p.z).magnitude;
             return r < 46f || r > 100f;
         }
@@ -948,6 +949,7 @@ namespace Aetherweave
             BuildPalaceGrounds(root);
             BuildReynCamp(root);
             BuildPipLoft(root);
+            BuildBramYard(root);
 
             // smaller pyramids and a ring of houses on islands around the palace
             Pyramid(far, new Vector3(-105f, -1f, -70f), 30f, 4);
@@ -1340,7 +1342,8 @@ namespace Aetherweave
             Barrier(-20f, -4.6f, 0f, 1.6f, -22.3f, -22f); Barrier(4.6f, 20f, 0f, 1.6f, -22.3f, -22f);
             Barrier(19.7f, 20f, 0f, 1.6f, MZ0, -22f);
             Barrier(-20f, -19.7f, 0f, 1.6f, SZ0, -22f);
-            Barrier(SX0 - 0.3f, SX0, 0f, 1.6f, SZ0, SZ1);                        // behind the west bank's houses
+            Barrier(SX0 - 0.3f, SX0, 0f, 1.6f, SZ0, -17.35f);                    // behind the west bank's houses,
+            Barrier(SX0 - 0.3f, SX0, 0f, 1.6f, -15.15f, SZ1);                    // open at Vesper's alley onto the West Causeway
             // the piers: open only where you walk on from the bank
             Barrier(MX1 - 0.4f, 47.6f, 0f, 1.6f, -1.8f, -1.5f); Barrier(MX1 - 0.4f, 47.6f, 0f, 1.6f, 1.5f, 1.8f); Barrier(47.6f, 47.9f, 0f, 1.6f, -1.8f, 1.8f);
             Barrier(-33.2f, -30f, 0f, 1.6f, 1.7f, 2f); Barrier(-33.2f, -30f, 0f, 1.6f, 6f, 6.3f); Barrier(-33.5f, -33.2f, 0f, 1.6f, 1.7f, 6.3f);
@@ -1411,6 +1414,7 @@ namespace Aetherweave
                 new Dest { name = "Royal Gardens", at = new Vector3(0, 0.05f, 86f), yaw = 0f, open = true },
                 new Dest { name = "Temple Plaza", at = new Vector3(0, 0.05f, -44f), yaw = 180f, open = true },
                 new Dest { name = "Sunwheel Room", at = new Vector3(0, TempleTop + 0.05f, TZ + 5f), yaw = 180f, open = true },
+                new Dest { name = "Bram's Training Yard", at = new Vector3(ShoreX - 4f, 0.05f, -16f), yaw = 270f, open = true },
                 new Dest { name = "The Market (coming soon)", open = false },
                 new Dest { name = "Streets and Canals (coming soon)", open = false },
             };
@@ -1686,6 +1690,7 @@ namespace Aetherweave
             public Transform t; public bool atMarket;   // atMarket: at the route's far end (dockB)
             public Vector3[] route = Route; public Vector3 dockA = StreetsDock, dockB = MarketDock; public float yawA = 90f, yawB = 270f;
             public string trip = "On the canals";
+            public float speed = 4.6f;
         }
         readonly List<CanoeBoat> canoes = new List<CanoeBoat>();
 
@@ -1743,7 +1748,7 @@ namespace Aetherweave
             var target = route[nextIdx];
             var pos = riding.t.position; pos.y = target.y;
             var to = target - pos;
-            float step = 4.6f * dt;
+            float step = riding.speed * dt;
             if (to.magnitude <= step) { riding.t.position = target; rideLeg++; if (rideLeg >= n - 1) EndRide(); return; }
             var dir = to.normalized;
             riding.t.position = pos + dir * step + new Vector3(0, Mathf.Sin(Time.time * 2.2f) * 0.04f, 0);
@@ -3149,7 +3154,8 @@ namespace Aetherweave
             pool.Clear();
             var place = s.c.id == "tezca" && InTezcaRoom(s.root.position) ? LodgeLines.TezcaRoom
                       : s.c.id == "reyn" && InReynCamp(s.root.position) ? LodgeLines.ReynCamp
-                      : s.c.id == "pip" && InPipLoft(s.root.position) ? LodgeLines.PipLoft : LodgeLines.For(s.c.id, tod == Tod.Night);
+                      : s.c.id == "pip" && InPipLoft(s.root.position) ? LodgeLines.PipLoft
+                      : s.c.id == "bram" && InBramYard(s.root.position) ? LodgeLines.BramYard : LodgeLines.For(s.c.id, tod == Tod.Night);
             if (place != null) pool.AddRange(place);
             placeCount = pool.Count;
             if (s.c.tapLines != null) foreach (var t in s.c.tapLines) pool.Add(new LodgeLines.Line(MoodOf(t), t));
