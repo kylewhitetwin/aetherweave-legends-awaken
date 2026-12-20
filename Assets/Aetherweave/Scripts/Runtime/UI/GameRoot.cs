@@ -669,7 +669,7 @@ namespace Aetherweave
             ToggleRow(right, "Notifications", android ? "Stamina full, new day, event ending." : "Works on Android phones.", Settings.Notifications, v => Settings.Notifications = v);
             // Save data is set apart: a red-trimmed tablet with a warning glyph
             SettingsHeader(right, "Battle");
-            ToggleRow(right, "Ultimate videos", "5-star ultimates play their own video. Skip cuts it short.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
+            ToggleRow(right, "Ultimate videos", "Every hero's ultimate plays its own video. Skip cuts it short.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
             // TEST MODE (remove before release)
             SettingsHeader(right, "Testing");
             ToggleRow(right, "Test mode", "Unlimited gems, gold, tickets, Fang Crystals, Forge Embers, scrolls, tomes, tonics and lodge hearts. Unticking puts your real amounts back. Removed in the final game.", TestMode.On, v => { TestMode.Set(v); RefreshTopBar(); });

@@ -39,7 +39,7 @@ namespace Aetherweave
         public static bool BatterySaver { get { Load(); return fps30; } set { Load(); fps30 = value; Set("fps30", value); } }
         public static bool Vibration { get { Load(); return vibration; } set { Load(); vibration = value; Set("vibration", value); } }
         public static bool TapEffect { get { Load(); return tapFx; } set { Load(); tapFx = value; Set("tapFx", value); } }
-        /// <summary>5-star ultimate videos in battle (off: the drawn cut-in plays instead).</summary>
+        /// <summary>Ultimate videos in battle, one per hero (off: the drawn cut-in plays instead).</summary>
         public static bool UltimateVideos { get { Load(); return ultVideos; } set { Load(); ultVideos = value; Set("ultVideos", value); } }
         /// <summary>3D Lodge: the view bobs a little as you walk (off by default, for comfort).</summary>
         public static bool HeadBob { get { Load(); return headBob; } set { Load(); headBob = value; Set("headBob", value); } }
