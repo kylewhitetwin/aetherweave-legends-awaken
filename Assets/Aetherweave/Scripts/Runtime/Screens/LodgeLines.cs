@@ -71,6 +71,38 @@ namespace Aetherweave
         };
 
         /// <summary>Ozric at home in the potters' quarter (evening). Approved by the owner 20 Dec.</summary>
+        // bath visits, approved by the owner 20 Dec ("Bath visits: lines for approval")
+        public static readonly System.Collections.Generic.Dictionary<string, Line[]> Bath = new System.Collections.Generic.Dictionary<string, Line[]>
+        {
+            { "tezca", new[] { L(Emotion.Happy, "A prince should be clean for his people. Also, I raced Pip here and I'm very sweaty."), L(Emotion.Embarrassed, "Don't tell anyone, but this is the only place I'm allowed to slouch.") } },
+            { "hildergrant", new[] { L(Emotion.Happy, "The water's warm, the company's fine, and nobody here can see my cards."), L(Emotion.Serious, "I left my good coat with the attendant. If it's gone, I'm robbing the bathhouse.") } },
+            { "bartholomew", new[] { L(Emotion.Neutral, "Armour's off for an hour. My shoulders don't know what to do with themselves."), L(Emotion.Serious, "Pip asked if knights bathe. Of course we do. A knight smells of honour, not horse.") } },
+            { "elden", new[] { L(Emotion.Happy, "I've brought a book. Yes, to the bath. The steam only curls the pages a little."), L(Emotion.Neutral, "Hot water clears the mind. Mine has many questions in it today.") } },
+            { "caelum", new[] { L(Emotion.Happy, "At court we had perfumed baths. This is better. No one's listening at the door."), L(Emotion.Neutral, "Mind the robe, Weaver. It's silk. Probably.") } },
+            { "aurelian", new[] { L(Emotion.Surprised, "Warm water. Strange. The sea was never warm."), L(Emotion.Happy, "Durgan isn't here, so I win the breath-holding by default.") } },
+            { "vesper", new[] { L(Emotion.Neutral, "I check the doors here too. Old habit. They're very good doors."), L(Emotion.Neutral, "Steam's like a shadow you can sit in. I don't hate it.") } },
+            { "kael", new[] { L(Emotion.Neutral, "Hot bath, cold water after. In Seville we'd call that a good afternoon."), L(Emotion.Serious, "Quiet, please. I'm practising doing nothing.") } },
+            { "brannoc", new[] { L(Emotion.Happy, "Flour gets everywhere. Everywhere, Weaver. The bath gets it all back out."), L(Emotion.Happy, "I brought honey bread for the attendants. They let me stay longer now.") } },
+            { "rowan", new[] { L(Emotion.Happy, "I bring the bathhouse chamomile. They put it in the steam. Everyone gets sleepy."), L(Emotion.Neutral, "Thane taught me: warm roots grow better. I think that's true of people too.") } },
+            { "marrek", new[] { L(Emotion.Neutral, "Clean fur, clean ledger. Same feeling."), L(Emotion.Happy, "The attendant tried to charge me twice. I respect her.") } },
+            { "lucien", new[] { L(Emotion.Embarrassed, "I bowed to the attendant. She bowed back. We may be here a while."), L(Emotion.Serious, "A knight keeps clean in body and in heart. The body is the easy part.") } },
+            { "noct", new[] { L(Emotion.Embarrassed, "The echo in here is lovely. I'm trying not to sing. I'm failing."), L(Emotion.Neutral, "Warm water in winter. Even a minor key sounds kinder.") } },
+            { "ishan", new[] { L(Emotion.Embarrassed, "I came for a quick wash and stayed an hour. I got lost in the steam."), L(Emotion.Surprised, "The ceiling dome is almost like a sky. Almost.") } },
+            { "griff", new[] { L(Emotion.Happy, "Wash off the tavern, then go back to the tavern. That's the circle of life."), L(Emotion.Happy, "Kesh says I talk too much in the bath. Kesh can bathe somewhere quieter.") } },
+            { "thane", new[] { L(Emotion.Neutral, "Old bones like warm water. So do young ones. They just won't admit it."), L(Emotion.Neutral, "I'll sit here a while. The willows can wait an hour.") } },
+            { "lumen", new[] { L(Emotion.Surprised, "The acoustics! Weaver, listen. AHHH. Did you hear that? Magnificent."), L(Emotion.Happy, "Second verse: the Great Bathhouse. It rhymes with 'mouse'. I'm working on it.") } },
+            { "garrick", new[] { L(Emotion.Neutral, "Forge soot comes off in the third rinse. Not before."), L(Emotion.Serious, "Good steel and a good bath. Both take heat and patience.") } },
+            { "pip", new[] { L(Emotion.Confused, "Sir Bartholomew says I have to wash behind my ears. I don't know where that is."), L(Emotion.Embarrassed, "I'm a sea monster! RAWR. ...Sorry. Sorry, sir.") } },
+            { "toma", new[] { L(Emotion.Happy, "I want to paint a lantern for the bathhouse. Something with fish on it, for the steam to swim through."), L(Emotion.Happy, "At home we bathed before festivals. Every day here feels a little like a festival.") } },
+            { "bram", new[] { L(Emotion.Happy, "Watch this. Eyes only. ...You can't see me, can you?"), L(Emotion.Serious, "Durgan's splash was small. Mine was bigger. The attendants agree.") } },
+            { "hector", new[] { L(Emotion.Neutral, "An hour off the gate. The ledger can wait. Just this once."), L(Emotion.Serious, "I note the names of everyone who comes in. Out of habit. You're the fourth today.") } },
+            { "reyn", new[] { L(Emotion.Neutral, "Too many people. Too much steam. ...It's nice, though."), L(Emotion.Serious, "I'll take the corner. I like to see the door.") } },
+            { "finn", new[] { L(Emotion.Surprised, "Fresh water's soft. Weird. I like it."), L(Emotion.Embarrassed, "I'm not allowed to race in the pool anymore. Long story. Mostly splashing.") } },
+            { "jasper", new[] { L(Emotion.Neutral, "Bathhouses hear everything. I'm only listening. Professionally."), L(Emotion.Embarrassed, "The mask comes off for the bath. Don't look. ...Fine, you can look.") } },
+            { "ozric", new[] { L(Emotion.Happy, "Warm and damp. Finally, a room that understands me."), L(Emotion.Neutral, "Three hundred years and still nobody's built a bath for snakes. This one will do.") } },
+            { "corin", new[] { L(Emotion.Confused, "I'm here because you said doctor's orders. I'm the doctor. This is very confusing."), L(Emotion.Serious, "Ten minutes more. Then I'm checking everyone's toes for blisters.") } },
+        };
+
         // the Great Bathhouse's regulars, approved by the owner 20 Dec ("The Great Bathhouse: regulars")
         public static readonly Line[] KeshBath =
         {
