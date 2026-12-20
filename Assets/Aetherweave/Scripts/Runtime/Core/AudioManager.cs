@@ -22,7 +22,9 @@ namespace Aetherweave
         public bool SoundOn { get { return PlayerPrefs.GetInt("aw.sound", 1) == 1; } set { PlayerPrefs.SetInt("aw.sound", value ? 1 : 0); Apply(); } }
         /// <summary>Hero babble voices (Settings > Voices). 0 turns them off and brings back the old text blips.</summary>
         public float VoiceVolume { get { return PlayerPrefs.GetFloat("aw.voice", 0.8f); } set { PlayerPrefs.SetFloat("aw.voice", value); } }
-        public bool VoicesOn { get { return SoundOn && VoiceVolume > 0.01f; } }
+        /// <summary>Settings > Voices on/off switch, separate from the volume so turning voices back on keeps the old level.</summary>
+        public bool VoicesEnabled { get { return PlayerPrefs.GetInt("aw.voices.on", 1) == 1; } set { PlayerPrefs.SetInt("aw.voices.on", value ? 1 : 0); if (!value) StopVoice(); } }
+        public bool VoicesOn { get { return SoundOn && VoicesEnabled && VoiceVolume > 0.01f; } }
         AudioSource voice;
 
         public void PlayVoice(AudioClip clip, float volume = 1f)

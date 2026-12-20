@@ -649,8 +649,14 @@ namespace Aetherweave
             ToggleRow(left, "Sound", "Mutes all music and effects when off.", a.SoundOn, v => a.SoundOn = v);
             SliderRow(left, "Music", a.MusicVolume, v => a.MusicVolume = v);
             SliderRow(left, "Effects", a.SfxVolume, v => { a.SfxVolume = v; a.Sfx("click"); });
+            ToggleRow(left, "Hero voices", "Heroes speak their lines. Off brings back the quiet text blips.", a.VoicesEnabled, v =>
+            {
+                a.VoicesEnabled = v;
+                var who = Account.AvatarHero();
+                if (v && who != null) Voice.Speak(who, "Like this, Weaver?", VoiceMood.Happy);
+            });
             float lastVoice = 0;
-            SliderRow(left, "Voices", a.VoiceVolume, v =>
+            SliderRow(left, "Voice volume", a.VoiceVolume, v =>
             {
                 a.VoiceVolume = v;
                 if (Time.unscaledTime - lastVoice < 0.6f) return; // a sample now and then while dragging
