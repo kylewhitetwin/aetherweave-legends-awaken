@@ -71,7 +71,7 @@ namespace Aetherweave
             public CharacterData c;
             public Transform root, card;
             public Vector3 home, target;
-            public float seed, wait, radius, height;
+            public float seed, wait, radius, height, hop;
             public bool talking;
         }
         readonly List<Standee> standees = new List<Standee>();
@@ -233,8 +233,10 @@ namespace Aetherweave
             BuildPalace(root);
             BuildRoom(root);
             BuildBeyond(root);
+            BuildDecor(root);
             BuildPlayer(root);
             BuildStandees(root);
+            BuildLifeAmbient(root);
         }
 
         struct Look { public Color zenith, horizon, fog, ambient, sun, glow; public float sunInt, sunPitch, sunYaw, torch; }
@@ -255,12 +257,13 @@ namespace Aetherweave
                     l.sun = C(255, 240, 214); l.sunInt = 0.95f; l.sunPitch = 52f; l.sunYaw = 150f; l.glow = C(255, 248, 220); l.torch = 0.35f;
                     break;
                 case Tod.Dusk:
-                    l.zenith = C(48, 56, 112); l.horizon = C(246, 156, 92); l.fog = C(222, 150, 110); l.ambient = C(124, 98, 92);
-                    l.sun = C(255, 196, 140); l.sunInt = 1.0f; l.sunPitch = 12f; l.sunYaw = 200f; l.glow = C(255, 206, 130); l.torch = 1.3f;
+                    l.zenith = C(48, 56, 112); l.horizon = C(246, 156, 92); l.fog = C(200, 134, 104); l.ambient = C(100, 80, 82);
+                    l.sun = C(255, 190, 132); l.sunInt = 0.85f; l.sunPitch = 10f; l.sunYaw = 200f; l.glow = C(255, 206, 130); l.torch = 1.4f;
                     break;
                 default:
-                    l.zenith = C(10, 14, 38); l.horizon = C(40, 50, 92); l.fog = C(30, 36, 70); l.ambient = C(54, 60, 96);
-                    l.sun = C(160, 184, 255); l.sunInt = 0.42f; l.sunPitch = 36f; l.sunYaw = 30f; l.glow = C(210, 224, 255); l.torch = 2.0f;
+                    // night: dim blue moonlight, dark stone, and warm pools of light around the torches
+                    l.zenith = C(8, 12, 34); l.horizon = C(30, 40, 78); l.fog = C(18, 24, 50); l.ambient = C(26, 30, 56);
+                    l.sun = C(140, 166, 240); l.sunInt = 0.22f; l.sunPitch = 40f; l.sunYaw = 30f; l.glow = C(210, 224, 255); l.torch = 1.9f;
                     break;
             }
             return l;
@@ -279,12 +282,12 @@ namespace Aetherweave
             var fillGo = new GameObject("Fill");
             fillGo.transform.SetParent(root, false);
             var fill = fillGo.AddComponent<Light>();
-            fill.type = LightType.Directional; fill.color = Color.Lerp(look.zenith, Color.white, 0.4f); fill.intensity = 0.3f;
+            fill.type = LightType.Directional; fill.color = Color.Lerp(look.zenith, Color.white, 0.4f); fill.intensity = tod == Tod.Night ? 0.08f : 0.3f;
             fillGo.transform.rotation = Quaternion.Euler(30f, look.sunYaw + 180f, 0f);
             RenderSettings.ambientLight = look.ambient;
             RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Linear;
             RenderSettings.fogColor = look.fog;
-            RenderSettings.fogStartDistance = tod == Tod.Night ? 40f : 70f; RenderSettings.fogEndDistance = tod == Tod.Night ? 230f : 330f;
+            RenderSettings.fogStartDistance = tod == Tod.Night ? 30f : 70f; RenderSettings.fogEndDistance = tod == Tod.Night ? 200f : 330f;
             cam.backgroundColor = look.horizon;
             QualitySettings.pixelLightCount = Mathf.Max(pixelLights, Settings.BatterySaver ? 3 : 8);
         }
@@ -301,7 +304,7 @@ namespace Aetherweave
             {
                 var disc = Piece("MoonDisc", Meshes.Quad(16f, 16f, 0.5f), Unlit(UI.Circle != null ? UI.Circle.texture : null, C(236, 240, 255), 1002), root);
                 disc.transform.position = glowPos * 0.98f; disc.transform.rotation = Quaternion.LookRotation(glowPos);
-                Piece("Stars", Meshes.Stars(400f, 600, 5), Unlit(Soft, Color.white, 1001), root);
+                Piece("Stars", Meshes.Stars(400f, 900, 5), Unlit(Soft, Color.white, 1001), root);
             }
             // two rings of green peaks, hazier the farther they are (the painted panorama replaces the far ring later)
             Color haze = look.fog;
@@ -354,11 +357,7 @@ namespace Aetherweave
                 for (int k = 0; k < 6; k++)
                 {
                     var p = new Vector3(-16f + k * 1.6f + Random.Range(-0.3f, 0.3f), 0.5f, z0 + 1.2f + Random.Range(-0.5f, 0.5f));
-                    if (k % 2 == 0)
-                    {
-                        var shrub = Piece("Shrub", Meshes.Rock(0.55f, 40 + i * 7 + k, 0.25f), mLeaves, yard);
-                        shrub.transform.position = p + new Vector3(0, 0.3f, 0);
-                    }
+                    if (k % 2 == 0) Plant(yard, p, 1.1f + (k % 3) * 0.2f, 40 + i * 7 + k);
                     else Flowers(yard, p, k + i * 3);
                 }
             }
@@ -391,7 +390,7 @@ namespace Aetherweave
             var oc = oven.AddComponent<BoxCollider>(); oc.center = Vector3.zero; oc.size = new Vector3(3f, 3f, 3f);
             var mouth = Piece("OvenGlow", Meshes.Quad(1.1f, 0.8f, 0f), Unlit(Soft, new Color(1f, 0.55f, 0.2f, 0.9f), 2990), yard);
             mouth.transform.position = new Vector3(16.6f, 0.3f, -1.5f); mouth.transform.rotation = Quaternion.Euler(0, 90, 0);
-            Torch(yard, new Vector3(16.4f, 1.0f, -1.5f), 6f, 0.7f);
+            Torch(yard, new Vector3(16.4f, 1.0f, -1.5f), 6f, 0.5f, 0f);
             Block("Bench", mWood, yard, 15.5f, 16.2f, 0f, 0.5f, 1.2f, 4.2f, 1f);
 
             // a market corner (south-east) until the market itself is built: three stalls with striped awnings
@@ -444,12 +443,11 @@ namespace Aetherweave
             var col = cols[seed % cols.Length];
             for (int i = 0; i < 2; i++)
             {
-                var f = Piece("Flowers", Meshes.Quad(0.9f, 0.6f, 0f), Unlit(Soft, col, 2400), root);
-                f.transform.position = at;
+                var f = Piece("Flowers", Meshes.Quad(0.9f, 0.6f, 0f), Unlit(Soft, Dim(col), 2400), root);
+                f.transform.position = at + new Vector3(0, 0.25f, 0);
                 f.transform.rotation = Quaternion.Euler(0, i * 90f + seed * 17f, 0);
             }
-            var leaf = Piece("Leaf", Meshes.Rock(0.35f, 90 + seed, 0.3f), mLeaves, root);
-            leaf.transform.position = at + new Vector3(0, 0.05f, 0);
+            Plant(root, at, 0.7f, 90 + seed);
         }
 
         void Stall(Transform root, Vector3 at, int i)
@@ -479,19 +477,32 @@ namespace Aetherweave
         void Brazier(Transform root, Vector3 at, float postH)
         {
             if (postH > 0f) Block("BrazierPost", mStoneDark, root, at.x - 0.28f, at.x + 0.28f, at.y, at.y + postH, at.z - 0.28f, at.z + 0.28f, 1f);
-            Block("Bowl", mGold, root, at.x - 0.45f, at.x + 0.45f, at.y + postH, at.y + postH + 0.3f, at.z - 0.45f, at.z + 0.45f, 1f, false);
-            Torch(root, at + new Vector3(0, postH + 0.3f, 0), 9f, 1f);
+            // a round bowl, wider at the rim
+            var bowl = Piece("Bowl", Meshes.Cone(0.3f, 0.5f, 0.34f, 14, 7, true), mGold, root);
+            bowl.transform.position = at + new Vector3(0, postH, 0);
+            var coals = Piece("Coals", Meshes.Disc(0.44f, 14, 1f), Unlit(Soft, new Color(1f, 0.45f, 0.15f, 0.9f), 2980), root);
+            coals.transform.position = at + new Vector3(0, postH + 0.3f, 0);
+            Torch(root, at + new Vector3(0, postH + 0.32f, 0), 9f, 0.8f, at.y);
         }
 
         /// <summary>A flame (a soft quad that faces you and flickers) with a warm point light.</summary>
-        void Torch(Transform root, Vector3 top, float range, float size)
+        void Torch(Transform root, Vector3 top, float range, float size, float ground = float.NaN)
         {
-            var flame = Piece("Flame", Meshes.Quad(1.0f * size, 1.4f * size, 0f), Unlit(Soft, new Color(1f, 0.62f, 0.22f, 0.95f), 2990), root);
+            // a small flame with a bright core, a faint halo close around it, and (after dark) a warm pool on the ground
+            var flame = Piece("Flame", Meshes.Quad(0.6f * size, 0.95f * size, 0f), Unlit(Soft, new Color(1f, 0.6f, 0.2f, 0.95f), 2990), root);
             flame.transform.position = top;
             flames.Add(flame.transform);
-            var halo = Piece("Halo", Meshes.Quad(3f * size, 3f * size, 0.5f), Unlit(Soft, new Color(1f, 0.55f, 0.2f, tod == Tod.Day ? 0.14f : 0.32f), 2989), root);
-            halo.transform.position = top + new Vector3(0, 0.5f * size, 0);
+            var core = Piece("Core", Meshes.Quad(0.28f * size, 0.45f * size, 0f), Unlit(Soft, new Color(1f, 0.92f, 0.6f, 1f), 2991), root);
+            core.transform.position = top + new Vector3(0, 0.05f, 0);
+            flames.Add(core.transform);
+            var halo = Piece("Halo", Meshes.Quad(1.3f * size, 1.3f * size, 0.5f), Unlit(Soft, new Color(1f, 0.55f, 0.2f, tod == Tod.Day ? 0.06f : 0.16f), 2989), root);
+            halo.transform.position = top + new Vector3(0, 0.35f * size, 0);
             flames.Add(halo.transform);
+            if (!float.IsNaN(ground) && tod != Tod.Day)
+            {
+                var pool = Piece("LightPool", Meshes.FlatQuad(range * 0.9f), Unlit(Soft, new Color(1f, 0.6f, 0.25f, tod == Tod.Night ? 0.22f : 0.12f), 2002), root);
+                pool.transform.position = new Vector3(top.x, ground + 0.02f, top.z);
+            }
             var lg = new GameObject("TorchLight");
             lg.transform.SetParent(root, false);
             lg.transform.position = top + new Vector3(0, 0.6f, 0);
@@ -548,8 +559,8 @@ namespace Aetherweave
             Block("RailCap", mGold, pal, -10.1f, 10.1f, Upper + 1.05f, Upper + 1.15f, 16.45f, 16.9f, 1f, false);
             Block("RailW", mStone, pal, -10f, -9.65f, Upper, Upper + 1.05f, 16.5f, 19f, 1f);
             Block("RailE", mStone, pal, 9.65f, 10f, Upper, Upper + 1.05f, 16.5f, 19f, 1f);
-            Torch(pal, new Vector3(-9.8f, Upper + 1.3f, 16.7f), 8f, 0.6f);
-            Torch(pal, new Vector3(9.8f, Upper + 1.3f, 16.7f), 8f, 0.6f);
+            Torch(pal, new Vector3(-9.8f, Upper + 1.3f, 16.7f), 8f, 0.6f, Upper);
+            Torch(pal, new Vector3(9.8f, Upper + 1.3f, 16.7f), 8f, 0.6f, Upper);
 
             // the grand stairs: from the courtyard at x ±18 up to the terrace's ends at x ±10, along the facade
             for (int side = -1; side <= 1; side += 2)
@@ -701,6 +712,276 @@ namespace Aetherweave
             Block("Shrine", mRed, root, at.x - tw / 2, at.x + tw / 2, at.y + tiers * h, at.y + tiers * h + 4f, at.z - tw / 2, at.z + tw / 2, 2f, false);
         }
 
+
+        // ---------- plants, decorations ----------
+
+        /// <summary>How bright unlit things (plants, flags, standees) should be: they don't take the scene's light, so night dims them by hand.</summary>
+        float Shade { get { return tod == Tod.Night ? 0.42f : tod == Tod.Dusk ? 0.8f : tod == Tod.Dawn ? 0.9f : 1f; } }
+
+        Material matFrond;
+
+        Color Dim(Color c) { float k = Shade; return new Color(c.r * k, c.g * k, c.b * k, c.a); }
+
+        /// <summary>A leafy plant: three crossed fans of leaves (they sway a little, see UpdateLife).</summary>
+        void Plant(Transform root, Vector3 at, float size, int seed)
+        {
+            if (matFrond == null) matFrond = Unlit(CityTex.Frond(), new Color(Shade, Shade, Shade, 1f), 2450);
+            var holder = new GameObject("Plant").transform;
+            holder.SetParent(root, false);
+            holder.position = at;
+            holder.rotation = Quaternion.Euler(0, seed * 37f, 0);
+            for (int i = 0; i < 3; i++)
+            {
+                var q = Piece("Fan", Meshes.Quad(1.4f * size, 1.4f * size, 0f), matFrond, holder);
+                q.transform.localRotation = Quaternion.Euler(0, i * 60f, 0);
+            }
+            swayers.Add(holder);
+        }
+        readonly List<Transform> swayers = new List<Transform>();
+
+        /// <summary>A terracotta pot with a plant (and sometimes flowers).</summary>
+        void Pot(Transform root, Vector3 at, int seed)
+        {
+            var pot = Piece("Pot", Meshes.Cone(0.32f, 0.45f, 0.6f, 14, seed, true), Lit(CityTex.Plaster(), C(196, 104, 70)), root);
+            pot.transform.position = at;
+            var mc = pot.AddComponent<BoxCollider>(); mc.center = new Vector3(0, 0.3f, 0); mc.size = new Vector3(0.8f, 0.6f, 0.8f);
+            Plant(root, at + new Vector3(0, 0.55f, 0), 0.75f, seed);
+            if (seed % 2 == 0) Flowers(root, at + new Vector3(0, 0.75f, 0), seed);
+        }
+
+        void BuildDecor(Transform root)
+        {
+            var deco = new GameObject("Decor").transform;
+            deco.SetParent(root, false);
+
+            // papel picado: strings of cut-paper flags across the courtyard, with lanterns that glow after dark
+            Color[] flagCols = { C(232, 62, 110), C(255, 176, 40), C(40, 170, 190), C(130, 70, 200), C(90, 190, 80), C(240, 110, 40) };
+            var flagMats = new Material[flagCols.Length];
+            for (int i = 0; i < flagCols.Length; i++) flagMats[i] = Unlit(CityTex.Picado(), new Color(flagCols[i].r * Shade, flagCols[i].g * Shade, flagCols[i].b * Shade, 0.95f), 2460);
+            var cord = Lit(null, C(90, 70, 50));
+            float[] rows = { -10f, -2f, 6f };
+            for (int r = 0; r < rows.Length; r++)
+            {
+                float z = rows[r];
+                int n = 30;
+                for (int i = 0; i <= n; i++)
+                {
+                    float t = i / (float)n;
+                    float x = Mathf.Lerp(-19.8f, 19.8f, t);
+                    float y = 6.6f - Mathf.Sin(t * Mathf.PI) * 1.4f;     // the cord sags in the middle
+                    if (i < n)
+                    {
+                        float x2 = Mathf.Lerp(-19.8f, 19.8f, (i + 1) / (float)n), y2 = 6.6f - Mathf.Sin((i + 1) / (float)n * Mathf.PI) * 1.4f;
+                        var seg = Piece("Cord", Meshes.Box(0.04f, 0.04f, Mathf.Sqrt((x2 - x) * (x2 - x) + (y2 - y) * (y2 - y)), 1f), cord, deco);
+                        seg.transform.position = new Vector3((x + x2) * 0.5f, (y + y2) * 0.5f - 0.02f, z);
+                        seg.transform.rotation = Quaternion.LookRotation(new Vector3(x2 - x, y2 - y, 0));
+                    }
+                    if (i % 3 == 1)
+                    {
+                        var flag = Piece("Flag", Meshes.Quad(0.85f, 0.95f, 1f), flagMats[(i / 3 + r) % flagMats.Length], deco);
+                        flag.transform.position = new Vector3(x, y, z);
+                        swayFlags.Add(flag.transform);
+                    }
+                    else if (i % 6 == 3 && tod != Tod.Day)
+                    {
+                        var lan = Piece("Lantern", Meshes.Quad(0.45f, 0.45f, 1f), Unlit(Soft, new Color(1f, 0.7f, 0.35f, 0.95f), 2992), deco);
+                        lan.transform.position = new Vector3(x, y - 0.05f, z);
+                        flames.Add(lan.transform);
+                    }
+                }
+            }
+
+            // a flower garland along the terrace rail
+            Color[] blooms = { C(255, 150, 60), C(255, 210, 80), C(240, 90, 120) };
+            for (int i = 0; i < 40; i++)
+            {
+                float x = -9.8f + i * 0.5f;
+                var b = Piece("Bloom", Meshes.Quad(0.42f, 0.42f, 0.5f), Unlit(Soft, Dim(blooms[i % 3]), 2455), deco);
+                b.transform.position = new Vector3(x, Upper + 0.95f - Mathf.Abs(Mathf.Sin(i * 0.8f)) * 0.25f, 16.4f);
+                b.transform.rotation = Quaternion.Euler(0, 180, 0);
+            }
+
+            // pots of plants: round the fountain, at the foot of the stairs, on the terrace and in your room
+            var pots = new[] { new Vector3(-4.8f, 0, -4.8f), new Vector3(4.8f, 0, -4.8f), new Vector3(-4.8f, 0, 4.8f), new Vector3(4.8f, 0, 4.8f),
+                               new Vector3(-17.4f, 0, 18.2f), new Vector3(17.4f, 0, 18.2f), new Vector3(-7f, Upper, 21.3f), new Vector3(7f, Upper, 21.3f),
+                               new Vector3(-9.2f, Upper, 17.2f), new Vector3(9.2f, Upper, 17.2f), new Vector3(2.6f, Upper, 31.8f), new Vector3(-2.6f, Upper, 23.2f),
+                               new Vector3(-19.2f, 0, -16.8f), new Vector3(19.2f, 0, 13f) };
+            for (int i = 0; i < pots.Length; i++) Pot(deco, pots[i], 200 + i);
+
+            // vines hanging from the courtyard walls
+            var vineMat = Unlit(CityTex.Vine(), new Color(Shade, Shade, Shade, 1f), 2440);
+            for (int i = 0; i < 12; i++)
+            {
+                float z = -16f + i * 3.1f;
+                if (i % 2 == 0) continue;
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    var v = Piece("Vine", Meshes.Quad(1.2f, 3.4f, 1f), vineMat, deco);
+                    v.transform.position = new Vector3(side * 19.95f, 6.2f, z + (side > 0 ? 1.2f : 0f));
+                    v.transform.rotation = Quaternion.Euler(0, side > 0 ? -90f : 90f, 0);
+                }
+            }
+        }
+        readonly List<Transform> swayFlags = new List<Transform>();
+
+        // ---------- life: fireflies, birds, petals, and each hero's own touch ----------
+
+        class Mote { public Transform t; public Renderer r; public Vector3 p, v; public float age, life, size, spin, seed; public Color c; public int kind; }
+        readonly List<Mote> motes = new List<Mote>();
+        readonly List<Mote> fireflies = new List<Mote>();
+        class Bird { public Transform root, l, r; public float radius, height, speed, angle, flap; }
+        readonly List<Bird> birds = new List<Bird>();
+        float petalTimer;
+        Transform lifeRoot;
+        readonly Dictionary<Standee, float> emitTimers = new Dictionary<Standee, float>();
+        Material mSoftAdd, mNote, mGlint, mCard, mHeart;
+
+        void BuildLifeAmbient(Transform root)
+        {
+            lifeRoot = new GameObject("Life").transform;
+            lifeRoot.SetParent(root, false);
+            mSoftAdd = Unlit(Soft, Color.white, 2995);
+            mNote = Unlit(CityTex.Note(), Color.white, 2996);
+            mGlint = Unlit(CityTex.Glint(), Color.white, 2996);
+            mCard = Unlit(CityTex.Card(), Color.white, 2996);
+            mHeart = Unlit(UI.Heart != null ? UI.Heart.texture : null, Color.white, 2997);
+            if (Settings.BatterySaver) return;
+            // fireflies at dusk and night: around the garden, the tree and the fountain
+            if (tod == Tod.Dusk || tod == Tod.Night)
+            {
+                var areas = new[] { new Vector3(-12f, 0, 9f), new Vector3(13f, 0, 9f), new Vector3(0, 0, 0), new Vector3(-12f, 0, -11f) };
+                for (int i = 0; i < 40; i++)
+                {
+                    var a = areas[i % areas.Length];
+                    var m = NewMote(mGlint, new Color(0.85f, 1f, 0.45f, 1f), 0.22f, 0);
+                    m.p = a + new Vector3(Random.Range(-5f, 5f), Random.Range(0.6f, 3.2f), Random.Range(-4f, 4f));
+                    m.seed = Random.value * 100f; m.life = 1e9f;
+                    fireflies.Add(m);
+                }
+            }
+            // birds by day: a few dark shapes wheeling high over the city
+            if (tod == Tod.Day || tod == Tod.Dawn)
+            {
+                var bm = Lit(null, C(40, 34, 40));
+                for (int i = 0; i < 7; i++)
+                {
+                    var b = new Bird { radius = Random.Range(30f, 70f), height = Random.Range(22f, 40f), speed = Random.Range(0.12f, 0.22f) * (i % 2 == 0 ? 1 : -1), angle = Random.value * 6.3f, flap = Random.value * 6f };
+                    b.root = new GameObject("Bird").transform; b.root.SetParent(lifeRoot, false);
+                    b.l = Piece("WingL", Meshes.Wing(-1), bm, b.root).transform;
+                    b.r = Piece("WingR", Meshes.Wing(1), bm, b.root).transform;
+                    b.root.localScale = Vector3.one * 0.9f;
+                    birds.Add(b);
+                }
+            }
+        }
+
+        Mote NewMote(Material mat, Color c, float size, int kind)
+        {
+            var go = Piece("Mote", Meshes.Quad(1f, 1f, 0.5f), mat, lifeRoot);
+            var m = new Mote { t = go.transform, r = go.GetComponent<MeshRenderer>(), c = c, size = size, kind = kind };
+            m.r.material.color = c;   // each mote has its own copy (it fades on its own)
+            return m;
+        }
+
+        /// <summary>A short-lived particle: kind 1 rises (smoke, notes, bubbles), 2 falls and sways (petals), 3 bursts (sparks, hearts).</summary>
+        void Spawn(Material mat, Color c, Vector3 at, Vector3 vel, float size, float life, int kind)
+        {
+            if (Settings.BatterySaver || motes.Count > 160) return;
+            var m = NewMote(mat, c, size, kind);
+            m.p = at; m.v = vel; m.life = life; m.spin = Random.Range(-90f, 90f); m.seed = Random.value * 10f;
+            motes.Add(m);
+        }
+
+        /// <summary>What a hero does at his spot, made visible: smoke from Brannoc's oven, notes from Lumen and Noct, sparks at Garrick's wall...</summary>
+        void HeroTouch(Standee s, float dt)
+        {
+            float rate; Material mat; Color col; Vector3 off, vel; float size, life; int kind;
+            var p = s.root.position;
+            switch (s.c.id)
+            {
+                case "brannoc": rate = 0.35f; mat = mSoftAdd; col = new Color(0.75f, 0.72f, 0.7f, 0.35f); off = new Vector3(2.6f, 3.0f, 0); vel = new Vector3(0.1f, 0.8f, 0); size = 1.1f; life = 4f; kind = 1; break;   // the oven chimney
+                case "lumen": rate = 0.9f; mat = mNote; col = new Color(1f, 0.85f, 0.4f, 1f); off = new Vector3(0, s.height * 0.75f, 0); vel = new Vector3(0, 0.6f, 0); size = 0.32f; life = 2.6f; kind = 1; break;
+                case "noct": rate = 1.2f; mat = mNote; col = new Color(0.75f, 0.55f, 1f, 1f); off = new Vector3(0, s.height * 0.7f, 0); vel = new Vector3(0, 0.45f, 0); size = 0.3f; life = 3f; kind = 1; break;
+                case "garrick": rate = 0.6f; mat = mGlint; col = new Color(1f, 0.6f, 0.2f, 1f); off = new Vector3(-0.6f, 1.1f, 0); vel = new Vector3(0, 1.6f, 0); size = 0.16f; life = 0.8f; kind = 3; break;
+                case "ishan": rate = 0.8f; mat = mGlint; col = new Color(0.7f, 0.85f, 1f, 1f); off = new Vector3(0, s.height * 0.9f, 0); vel = Vector3.zero; size = 0.2f; life = 1.4f; kind = 4; break;
+                case "rowan": rate = 0.7f; mat = mSoftAdd; col = new Color(1f, 0.75f, 0.85f, 0.9f); off = new Vector3(0, s.height * 0.8f, 0); vel = new Vector3(0, -0.2f, 0); size = 0.14f; life = 3f; kind = 2; break;
+                case "ozric": rate = 0.8f; mat = mSoftAdd; col = new Color(0.55f, 0.95f, 0.5f, 0.7f); off = new Vector3(0.4f, 0.9f, 0); vel = new Vector3(0, 0.5f, 0); size = 0.16f; life = 2.2f; kind = 1; break;
+                case "hildergrant": rate = 1.6f; mat = mCard; col = Color.white; off = new Vector3(0, s.height * 0.7f, 0); vel = new Vector3(0, 0.9f, 0); size = 0.32f; life = 1.6f; kind = 3; break;
+                case "durgan": case "bram": rate = 1.4f; mat = mSoftAdd; col = new Color(0.85f, 0.75f, 0.6f, 0.35f); off = new Vector3(0, 0.15f, 0); vel = new Vector3(0, 0.3f, 0); size = 0.8f; life = 1.4f; kind = 1; break;   // dust from the sparring
+                case "vesper": rate = 1.6f; mat = mSoftAdd; col = new Color(0.35f, 0.2f, 0.5f, 0.45f); off = new Vector3(0, 0.6f, 0); vel = new Vector3(0, 0.2f, 0); size = 0.7f; life = 2f; kind = 1; break;
+                case "toma": rate = tod == Tod.Day ? 0f : 0.5f; mat = mSoftAdd; col = new Color(1f, 0.75f, 0.35f, 0.6f); off = new Vector3(0.3f, s.height * 0.55f, 0); vel = new Vector3(0, 0.25f, 0); size = 0.25f; life = 1.6f; kind = 1; break;
+                default: return;
+            }
+            if (rate <= 0f) return;
+            float t;
+            emitTimers.TryGetValue(s, out t);
+            t -= dt;
+            if (t <= 0f)
+            {
+                t = 1f / rate * Random.Range(0.7f, 1.3f);
+                var jitter = new Vector3(Random.Range(-0.3f, 0.3f), 0, Random.Range(-0.3f, 0.3f));
+                var v = vel + new Vector3(Random.Range(-0.25f, 0.25f), Random.Range(-0.1f, 0.2f), Random.Range(-0.25f, 0.25f));
+                if (kind == 3) v += new Vector3(Random.Range(-0.8f, 0.8f), 0, Random.Range(-0.8f, 0.8f));
+                if (kind == 4) { jitter = new Vector3(Random.Range(-0.8f, 0.8f), Random.Range(-0.3f, 0.5f), Random.Range(-0.8f, 0.8f)); }
+                Spawn(mat, col, p + off + jitter, v, size, life, kind);
+            }
+            emitTimers[s] = t;
+        }
+
+        void UpdateMotes(float dt)
+        {
+            var cp = cam.transform.position;
+            float time = Time.time;
+            // fireflies drift and blink
+            foreach (var m in fireflies)
+            {
+                var wob = new Vector3(Mathf.PerlinNoise(m.seed, time * 0.3f) - 0.5f, Mathf.PerlinNoise(m.seed + 5f, time * 0.25f) - 0.5f, Mathf.PerlinNoise(m.seed + 9f, time * 0.3f) - 0.5f);
+                m.t.position = m.p + wob * 2.4f;
+                float blink = Mathf.Clamp01(Mathf.Sin(time * 1.7f + m.seed * 3f) * 1.4f);
+                var c = m.c; c.a = blink; m.r.material.color = c;
+                m.t.localScale = Vector3.one * m.size * (0.6f + blink * 0.6f);
+                m.t.rotation = Quaternion.LookRotation(m.t.position - cp);
+            }
+            // particles
+            for (int i = motes.Count - 1; i >= 0; i--)
+            {
+                var m = motes[i];
+                m.age += dt;
+                float k = m.age / m.life;
+                if (k >= 1f || m.t == null) { if (m.t != null) Object.Destroy(m.t.gameObject); motes.RemoveAt(i); continue; }
+                if (m.kind == 2) { m.v.y = -0.35f; m.p += (m.v + new Vector3(Mathf.Sin(time * 2f + m.seed) * 0.4f, 0, Mathf.Cos(time * 1.6f + m.seed) * 0.3f)) * dt; }
+                else if (m.kind == 3) { m.v.y -= 2.5f * dt; m.p += m.v * dt; }
+                else m.p += m.v * dt;
+                m.t.position = m.p;
+                m.t.rotation = Quaternion.LookRotation(m.p - cp) * Quaternion.Euler(0, 0, m.spin * m.age);
+                float grow = m.kind == 1 && m.c.a < 0.5f ? 1f + k * 1.4f : 1f;   // smoke and dust spread as they rise
+                m.t.localScale = Vector3.one * m.size * grow * (m.kind == 4 ? Mathf.Sin(k * Mathf.PI) : 1f);
+                var c = m.c; c.a = m.c.a * (k < 0.15f ? k / 0.15f : 1f - Mathf.Max(0f, k - 0.6f) / 0.4f); m.r.material.color = c;
+            }
+            // petals drift down from the great tree and the garden by day
+            if (tod != Tod.Night && !Settings.BatterySaver && (petalTimer -= dt) <= 0f)
+            {
+                petalTimer = 0.25f;
+                bool tree = Random.value < 0.6f;
+                var at = tree ? new Vector3(13f + Random.Range(-4f, 4f), 7.5f, 9f + Random.Range(-4f, 4f)) : new Vector3(Random.Range(-16f, -7f), 3f, Random.Range(4f, 14f));
+                var col = Random.value < 0.5f ? new Color(1f, 0.78f, 0.86f, 0.95f) : new Color(1f, 0.95f, 0.8f, 0.95f);
+                if (tree && Random.value < 0.4f) col = new Color(0.55f, 0.8f, 0.35f, 0.95f);   // a leaf now and then
+                Spawn(mSoftAdd, col, at, Vector3.zero, 0.16f, 9f, 2);
+            }
+            // birds wheel and flap
+            foreach (var b in birds)
+            {
+                b.angle += b.speed * dt;
+                b.flap += dt * 9f;
+                var pos = new Vector3(Mathf.Cos(b.angle) * b.radius, b.height + Mathf.Sin(b.angle * 3f) * 2f, Mathf.Sin(b.angle) * b.radius - 20f);
+                var tangent = new Vector3(-Mathf.Sin(b.angle), 0, Mathf.Cos(b.angle)) * Mathf.Sign(b.speed);
+                b.root.position = pos;
+                b.root.rotation = Quaternion.LookRotation(tangent);
+                float f = Mathf.Sin(b.flap) * 30f;
+                b.l.localRotation = Quaternion.Euler(0, 0, f); b.r.localRotation = Quaternion.Euler(0, 0, -f);
+            }
+        }
+
         // =====================================================================
         // the player
         // =====================================================================
@@ -754,12 +1035,15 @@ namespace Aetherweave
             UpdateNear();
             UpdateLife(dt);
             UpdateHud();
+            UpdateTags();
+            UpdateMap();
         }
 
         void ReadInput(float dt)
         {
             moveInput = Vector2.zero;
             float turn = 0f, tilt = 0f;
+            if (GameRoot.I.ModalOpen) { moveFinger = -1; lookFinger = -1; HideStick(); mouseLooking = false; return; }   // the Go to list is open
             bool talking = talkingTo != null;
 
             // touch: a joystick for the left thumb, look-drag for the right
@@ -986,6 +1270,8 @@ namespace Aetherweave
                 s.card = card.transform;
                 var artMat = new Material(UnlitShader);
                 artMat.mainTexture = spr.texture;
+                float lit = Mathf.Lerp(Shade, 1f, 0.45f);   // a little dimmer after dark, but still easy to see
+                artMat.color = new Color(lit, lit, lit, 1f);
                 artMat.renderQueue = 2960;
                 Piece("Art", Meshes.Card(w, hgt, spr, 0f, 0f), artMat, card.transform);
                 var sh = Piece("Shadow", Meshes.FlatQuad(w * 0.9f + 0.5f, 0.9f), matShadow, go.transform);
@@ -1027,7 +1313,9 @@ namespace Aetherweave
                 bool walking = (s.target - s.root.position).sqrMagnitude > 0.01f && !s.talking;
                 float breath = 1f + Mathf.Sin(t * 1.9f) * 0.012f;
                 s.card.localScale = new Vector3(1f, Settings.BatterySaver ? 1f : breath, 1f);
-                s.card.localPosition = new Vector3(0, walking ? Mathf.Abs(Mathf.Sin(t * 7f)) * 0.06f : 0f, 0);
+                float hopY = 0f;
+                if (s.hop > 0f) { s.hop = Mathf.Max(0f, s.hop - dt * 2.4f); hopY = Mathf.Sin((1f - s.hop) * Mathf.PI) * 0.35f; }
+                s.card.localPosition = new Vector3(0, (walking ? Mathf.Abs(Mathf.Sin(t * 7f)) * 0.06f : 0f) + hopY, 0);
             }
         }
 
@@ -1068,6 +1356,14 @@ namespace Aetherweave
                     if (torches[i] != null) torches[i].intensity = look.torch * (0.88f + Mathf.PerlinNoise(t * 3f, i * 3.1f) * 0.24f);
             // the water drifts
             foreach (var m in waters) m.mainTextureOffset = new Vector2(t * 0.012f, t * 0.008f);
+            if (!Settings.BatterySaver)
+            {
+                // plants and paper flags stir in the breeze
+                for (int i = 0; i < swayers.Count; i++) if (swayers[i] != null) swayers[i].localScale = new Vector3(1f, 1f + Mathf.Sin(t * 1.3f + i) * 0.025f, 1f);
+                for (int i = 0; i < swayFlags.Count; i++) if (swayFlags[i] != null) swayFlags[i].localRotation = Quaternion.Euler(Mathf.Sin(t * 2.1f + i * 0.7f) * 14f, 0, 0);
+                foreach (var st in standees) if (st.root != null && (st.root.position - cp).sqrMagnitude < 900f) HeroTouch(st, dt);
+            }
+            if (lifeRoot != null) UpdateMotes(dt);
         }
 
         // =====================================================================
@@ -1136,6 +1432,188 @@ namespace Aetherweave
             }
 
             BuildTalkBox();
+            BuildTags();
+            BuildMap();
+        }
+
+        // ---------- name tags over heroes ----------
+
+        readonly Dictionary<Standee, Text> tags = new Dictionary<Standee, Text>();
+
+        void BuildTags()
+        {
+            var holder = UI.Node("Tags", hud);
+            holder.SetAsFirstSibling();   // under the buttons and the text box
+            foreach (var st in standees)
+            {
+                var t = UI.Text(holder, st.c.ShortName, 26, UI.GoldLight, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                t.rectTransform.anchorMin = t.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+                t.rectTransform.sizeDelta = new Vector2(320, 40);
+                t.raycastTarget = false;
+                UI.Shadow(t, 3);
+                tags[st] = t;
+            }
+        }
+
+        void UpdateTags()
+        {
+            foreach (var kv in tags)
+            {
+                var st = kv.Key; var t = kv.Value;
+                if (st.root == null || t == null) continue;
+                var head = st.root.position + new Vector3(0, st.height + 0.3f, 0);
+                float dist = Vector3.Distance(head, cam.transform.position);
+                var sp = cam.WorldToScreenPoint(head);
+                bool target = st == goTarget;
+                bool show = talkingTo == null && sp.z > 0f && (dist < 9f || target);
+                t.gameObject.SetActive(show);
+                if (!show) continue;
+                Vector2 local;
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(hud, new Vector2(sp.x, sp.y), null, out local);
+                t.rectTransform.anchoredPosition = local;
+                float a = target ? 1f : Mathf.Clamp01((9f - dist) / 3f);
+                var c = target ? UI.GoldBright : (st == near ? Color.white : UI.GoldLight);
+                t.color = new Color(c.r, c.g, c.b, a);
+                t.fontSize = target || st == near ? 30 : 24;
+            }
+        }
+
+        // ---------- the minimap and "Go to" ----------
+
+        RectTransform map, mapPlayer;
+        readonly Dictionary<Standee, Image> mapDots = new Dictionary<Standee, Image>();
+        Standee goTarget;
+        Transform goBeam;
+        RectTransform guide; Text guideText; RectTransform guideArrow;
+        const float MapW = 210f, MapH = 268f, MapX0 = -22f, MapX1 = 22f, MapZ0 = -20f, MapZ1 = 36f;
+
+        Vector2 MapPos(Vector3 w)
+        {
+            return new Vector2((w.x - MapX0) / (MapX1 - MapX0) * MapW - MapW * 0.5f, (w.z - MapZ0) / (MapZ1 - MapZ0) * MapH - MapH * 0.5f);
+        }
+
+        void MapRect(float x0, float x1, float z0, float z1, Color c)
+        {
+            var img = UI.Image(map, c, UI.White, "Shape");
+            img.raycastTarget = false;
+            var a = MapPos(new Vector3(x0, 0, z0)); var b = MapPos(new Vector3(x1, 0, z1));
+            img.rectTransform.anchorMin = img.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+            img.rectTransform.anchoredPosition = (a + b) * 0.5f;
+            img.rectTransform.sizeDelta = new Vector2(Mathf.Abs(b.x - a.x), Mathf.Abs(b.y - a.y));
+        }
+
+        void MapDisc(Vector3 at, float r, Color c)
+        {
+            var img = UI.Image(map, c, UI.Circle, "Disc");
+            img.raycastTarget = false;
+            img.rectTransform.anchorMin = img.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+            img.rectTransform.anchoredPosition = MapPos(at);
+            float px = r * 2f / (MapX1 - MapX0) * MapW;
+            img.rectTransform.sizeDelta = new Vector2(px, px);
+        }
+
+        void BuildMap()
+        {
+            var bg = UI.Image(hud, new Color(0.06f, 0.045f, 0.035f, 0.72f), UI.RoundedSmall, "Map");
+            map = bg.rectTransform;
+            UI.Place(map, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -86), new Vector2(MapW + 16, MapH + 16));
+            UI.Outline(bg, UI.GoldDeep, 2);
+            bg.raycastTarget = false;
+            var stone = new Color(0.78f, 0.68f, 0.52f, 0.55f);
+            MapRect(-20f, 20f, -18f, 22f, new Color(0.55f, 0.48f, 0.38f, 0.5f));        // the courtyard
+            MapRect(-24f, 24f, 22f, 36f, new Color(0.42f, 0.34f, 0.28f, 0.85f));        // the palace
+            MapRect(-6f, 6f, 22.6f, 32.6f, new Color(0.62f, 0.44f, 0.3f, 0.9f));         // your room
+            MapRect(-10f, 10f, 16.5f, 22f, new Color(0.7f, 0.62f, 0.5f, 0.8f));          // the terrace
+            MapRect(-18f, -10f, 19f, 22f, stone); MapRect(10f, 18f, 19f, 22f, stone);    // the stairs
+            MapRect(-21.2f, -20f, -19.2f, 22f, stone); MapRect(20f, 21.2f, -19.2f, 22f, stone);
+            MapRect(-21.2f, -5f, -19.2f, -18f, stone); MapRect(5f, 21.2f, -19.2f, -18f, stone);
+            MapRect(-17f, -7f, 4f, 14.4f, new Color(0.35f, 0.55f, 0.3f, 0.7f));           // the garden
+            MapRect(-17f, -7f, -15f, -7f, new Color(0.85f, 0.75f, 0.5f, 0.6f));            // the training yard
+            MapDisc(Vector3.zero, 3.4f, new Color(0.35f, 0.7f, 0.75f, 0.9f));              // the fountain
+            MapDisc(new Vector3(13f, 0, 9f), 3f, new Color(0.3f, 0.55f, 0.28f, 0.9f));     // the great tree
+            foreach (var st in standees)
+            {
+                var d = UI.Image(map, ElementInfo.Color(st.c.element), UI.Circle, "Dot");
+                d.raycastTarget = false;
+                d.rectTransform.anchorMin = d.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+                d.rectTransform.sizeDelta = new Vector2(9, 9);
+                mapDots[st] = d;
+            }
+            var me = UI.Image(map, Color.white, UI.Triangle, "You");
+            me.raycastTarget = false;
+            mapPlayer = me.rectTransform;
+            mapPlayer.anchorMin = mapPlayer.anchorMax = new Vector2(0.5f, 0.5f);
+            mapPlayer.sizeDelta = new Vector2(18, 14);
+
+            // "Go to" under the map
+            var go = UI.Button(hud, "Go to…", ShowGoTo, BtnStyle.Dark, 22);
+            UI.Place(go.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -86 - MapH - 26), new Vector2(MapW + 16, 56));
+
+            // the guide: an arrow and a name under the place title, while you're heading somewhere
+            guide = UI.Node("Guide", hud);
+            UI.Place(guide, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -140), new Vector2(420, 80));
+            var arrow = UI.Image(guide, UI.GoldBright, UI.Triangle, "Arrow");
+            arrow.raycastTarget = false;
+            guideArrow = arrow.rectTransform;
+            UI.Place(guideArrow, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(40, 0), new Vector2(44, 34));
+            guideText = UI.Text(guide, "", 26, UI.GoldLight, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Fill(guideText.rectTransform, 80, 0, 0, 0); UI.Shadow(guideText, 2); guideText.raycastTarget = false;
+            guide.gameObject.SetActive(false);
+        }
+
+        void ShowGoTo()
+        {
+            var m = GameRoot.I.Modal(1400);
+            GameRoot.ModalTitle(m, "Go to");
+            var grid = UI.Node("Grid", m);
+            var gl = UI.Grid(grid, new Vector2(150, 196), new Vector2(12, 12));
+            gl.constraint = GridLayoutGroup.Constraint.FixedColumnCount; gl.constraintCount = 8;
+            gl.childAlignment = TextAnchor.UpperCenter;
+            UI.Size(grid, -1, ((standees.Count + 7) / 8) * 208);
+            foreach (var st in standees)
+            {
+                var pick = st;
+                Widgets.HeroCard(grid, st.c, () => { GameRoot.I.CloseModal(); SetGoTo(pick); }, false, pick == goTarget, false, false);
+            }
+            var row = GameRoot.ButtonRow(m);
+            if (goTarget != null) UI.Size(UI.Button(row, "Stop guiding", () => { GameRoot.I.CloseModal(); SetGoTo(null); }, BtnStyle.Dark), 240, 60);
+            UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
+        }
+
+        void SetGoTo(Standee st)
+        {
+            if (goBeam != null) { flames.Remove(goBeam); Object.Destroy(goBeam.gameObject); goBeam = null; }
+            goTarget = st;
+            guide.gameObject.SetActive(st != null);
+            if (st == null) return;
+            // a column of soft gold light over him, so he's easy to spot from afar
+            var beam = Piece("GuideBeam", Meshes.Quad(1.4f, 9f, 0f), Unlit(Soft, new Color(1f, 0.85f, 0.45f, 0.4f), 2993), st.root);
+            beam.transform.localPosition = new Vector3(0, st.height * 0.6f, 0);
+            goBeam = beam.transform;
+            flames.Add(goBeam);
+        }
+
+        void UpdateMap()
+        {
+            foreach (var kv in mapDots)
+            {
+                if (kv.Key.root == null) continue;
+                kv.Value.rectTransform.anchoredPosition = MapPos(kv.Key.root.position);
+                bool t = kv.Key == goTarget;
+                kv.Value.rectTransform.sizeDelta = t ? new Vector2(16, 16) : new Vector2(9, 9);
+                if (t) kv.Value.color = UI.GoldBright;
+            }
+            mapPlayer.anchoredPosition = MapPos(player.position);
+            mapPlayer.localEulerAngles = new Vector3(0, 0, 90f - yaw);   // the triangle points along your view
+            if (goTarget != null)
+            {
+                var d = goTarget.root.position - player.position; d.y = 0;
+                float dist = d.magnitude;
+                if (dist < 3f) { SetGoTo(null); return; }   // you've arrived
+                float ang = Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg - yaw;   // relative to where you're looking
+                guideArrow.localEulerAngles = new Vector3(0, 0, 90f - ang);
+                guideText.text = goTarget.c.ShortName + "  ·  " + Mathf.RoundToInt(dist) + " m";
+            }
         }
 
         Image RoundButton(RectTransform parent, string label, Vector2 pos, float size, Action onTap)
@@ -1243,18 +1721,54 @@ namespace Aetherweave
 
             // Hero page and Bye, just above the box's right end
             var row = UI.Node("TalkButtons", talkBox);
-            UI.Place(row, new Vector2(1, 1), new Vector2(1, 0), new Vector2(-200 * K, 10), new Vector2(460, 64));
+            UI.Place(row, new Vector2(1, 1), new Vector2(1, 0), new Vector2(-200 * K, 10), new Vector2(720, 64));
             UI.HLayout(row, 14, 0, TextAnchor.MiddleRight);
             UI.Size(UI.Button(row, "Hero page", () => { var c = talkingTo != null ? talkingTo.c : null; if (c != null) { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); } }, BtnStyle.Dark, 22), 210, 60);
+            heartBtn = UI.Button(row, "Give a heart", GiveHeart, BtnStyle.Gold, 22);
+            UI.Size(heartBtn, 250, 60);
+            heartText = heartBtn.GetComponentInChildren<Text>();
             UI.Size(UI.Button(row, "Bye", EndTalk, BtnStyle.Dark, 22), 150, 60);
 
             talkBox.gameObject.SetActive(false);
+        }
+
+        Button heartBtn; Text heartText;
+
+        void RefreshHeart()
+        {
+            if (talkingTo == null || heartText == null) return;
+            int left = Game.PetsLeft(talkingTo.c.id);
+            heartText.text = left > 0 ? "Give a heart (" + left + ")" : "No hearts left today";
+            heartBtn.interactable = left > 0;
+        }
+
+        /// <summary>Today's heart, given here like in the 2D lodge: hearts float up from him and he answers happily.</summary>
+        void GiveHeart()
+        {
+            if (talkingTo == null) return;
+            var c = talkingTo.c;
+            bool bondUp;
+            if (Game.Pet(c.id, out bondUp))
+            {
+                AudioManager.I.Sfx("heart");
+                for (int i = 0; i < 7; i++)
+                    Spawn(mHeart, new Color(1f, 0.45f, 0.6f, 1f), talkingTo.root.position + new Vector3(Random.Range(-0.4f, 0.4f), talkingTo.height * 0.7f, Random.Range(-0.2f, 0.2f)), new Vector3(Random.Range(-0.6f, 0.6f), Random.Range(2.2f, 3.2f), Random.Range(-0.3f, 0.3f)), 0.3f, 1.4f, 3);
+                talkingTo.hop = 1f;
+                GameRoot.I.Toast("+" + Game.DB.interactBondPerTap + " bond with " + c.ShortName + (bondUp ? ". Bond rose to " + Game.Owned(c.id).bond + "! New stories may be open." : ""));
+                if (bondUp) AudioManager.I.Sfx("buff");
+                var lines = c.tapLines;
+                if (lines != null && lines.Count > 0) { lastLine = Random.Range(0, lines.Count); Say(lines[lastLine], Emotion.Happy); }
+            }
+            else GameRoot.I.Toast(Game.HeartsLeftToday() <= 0 ? "All of today's hearts are given. Come back tomorrow!" : c.ShortName + " has had all his hearts today.");
+            RefreshHeart();
         }
 
         void StartTalk(Standee s)
         {
             if (s == null) return;
             talkingTo = s; s.talking = true;
+            s.hop = 1f;   // he hops, glad to see you (he already faces you)
+            s.target = s.root.position;
             moveFinger = -1; lookFinger = -1; HideStick(); mouseLooking = false;
             nameText.text = s.c.ShortName.ToUpperInvariant();
             var es = Vn("vn_emblem_" + s.c.element.ToString().ToLowerInvariant());
@@ -1262,6 +1776,7 @@ namespace Aetherweave
             emblemL.enabled = emblemR.enabled = es != null;
             talkBox.gameObject.SetActive(true);
             lastLine = -1;
+            RefreshHeart();
             Say(Game.DB.Greeting(s.c.personality, DateTime.Now.Hour), Emotion.Happy);
         }
 
@@ -1362,6 +1877,128 @@ namespace Aetherweave
         }
 
         static Color Grey(float v) { return new Color(v, v, v, 1f); }
+
+        static Texture2D MakeA(int size, Func<int, int, Color> f)
+        {
+            var t = new Texture2D(size, size, TextureFormat.RGBA32, true);
+            var px = new Color32[size * size];
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++) px[y * size + x] = f(x, y);
+            t.SetPixels32(px);
+            t.wrapMode = TextureWrapMode.Clamp;
+            t.filterMode = FilterMode.Bilinear;
+            t.Apply(true);
+            return t;
+        }
+
+        static Texture2D frond, vine, picado, note, glint, card;
+
+        /// <summary>A fan of long leaves rising from the bottom centre (plants are three of these crossed).</summary>
+        public static Texture2D Frond()
+        {
+            if (frond == null) frond = MakeA(128, (x, y) =>
+            {
+                float u = (x - 63.5f) / 64f, v = y / 127f;
+                float best = 0f, shade = 0f;
+                for (int i = 0; i < 7; i++)
+                {
+                    float ang = (i - 3) * 0.4f;                       // each leaf leans out a little more
+                    float lx = u * Mathf.Cos(ang) - (v - 0.02f) * Mathf.Sin(ang), ly = u * Mathf.Sin(ang) + (v - 0.02f) * Mathf.Cos(ang);
+                    float len = 0.78f + (i % 3) * 0.08f;
+                    if (ly < 0f || ly > len) continue;
+                    float bend = Mathf.Sin(ly / len * Mathf.PI) * 0.06f * Mathf.Sign(ang + 0.001f);
+                    float w = 0.085f * Mathf.Sin(Mathf.Clamp01(ly / len) * Mathf.PI);
+                    float d = Mathf.Abs(lx - bend);
+                    if (d < w) { float a = Mathf.Clamp01((w - d) / 0.02f); if (a > best) { best = a; shade = 0.75f + 0.25f * (1f - d / w) - (d < 0.006f ? 0.2f : 0f); } }
+                }
+                return new Color(0.32f * shade, 0.62f * shade, 0.26f * shade, best);
+            });
+            return frond;
+        }
+
+        /// <summary>A hanging vine: a wavy stem with leaves, from the top edge down.</summary>
+        public static Texture2D Vine()
+        {
+            if (vine == null) vine = MakeA(64, (x, y) =>
+            {
+                float v = 1f - y / 63f;                                  // 0 at the top
+                float cx = 32f + Mathf.Sin(v * 9f) * 6f;
+                float d = Mathf.Abs(x - cx);
+                float a = d < 1.6f ? 1f : 0f;
+                // leaves every so often, alternating sides
+                for (int i = 0; i < 6; i++)
+                {
+                    float ly = (i + 0.5f) / 6f, side = i % 2 == 0 ? 1f : -1f;
+                    float lx = 32f + Mathf.Sin(ly * 9f) * 6f + side * 6f;
+                    float dx = (x - lx) / 6f, dy = (v - ly) * 63f / 4f;
+                    if (dx * dx + dy * dy < 1f) a = 1f;
+                }
+                return new Color(0.28f, 0.55f, 0.24f, a * (v < 0.95f ? 1f : (1f - v) * 20f));
+            });
+            return vine;
+        }
+
+        /// <summary>Papel picado: a cut-paper flag (white; tinted per flag) with a scalloped edge and cut-out flowers.</summary>
+        public static Texture2D Picado()
+        {
+            if (picado == null) picado = MakeA(64, (x, y) =>
+            {
+                float u = x / 63f, v = y / 63f;                           // v 0 at the bottom
+                // scalloped bottom edge
+                float edge = 0.08f + Mathf.Abs(Mathf.Sin(u * Mathf.PI * 4f)) * 0.08f;
+                if (v < edge || u < 0.04f || u > 0.96f) return new Color(1, 1, 1, 0);
+                // cut-outs: a flower in the middle, diamonds around
+                float fx = u - 0.5f, fy = v - 0.55f;
+                float r = Mathf.Sqrt(fx * fx + fy * fy), ang = Mathf.Atan2(fy, fx);
+                bool petal = r < 0.2f + 0.06f * Mathf.Cos(ang * 6f) && r > 0.07f;
+                bool dia = Mathf.Abs(Mathf.Repeat(u * 4f, 1f) - 0.5f) + Mathf.Abs(v - 0.88f) * 4f < 0.25f;
+                bool dot = r < 0.035f;
+                return new Color(1, 1, 1, petal || dia || dot ? 0f : 1f);
+            });
+            return picado;
+        }
+
+        /// <summary>A music note: a round head, a stem and a flag.</summary>
+        public static Texture2D Note()
+        {
+            if (note == null) note = MakeA(64, (x, y) =>
+            {
+                float hx = (x - 24f) / 12f, hy = (y - 16f) / 9f;
+                bool head = hx * hx + hy * hy < 1f;
+                bool stem = x >= 33 && x <= 37 && y >= 16 && y <= 56;
+                bool flag = y >= 40 && y <= 56 && x >= 35 && x <= 35 + (56 - y) * 0.9f + 4;
+                return new Color(1, 1, 1, head || stem || flag ? 1f : 0f);
+            });
+            return note;
+        }
+
+        /// <summary>A four-pointed glint (stars, sparks, fireflies up close).</summary>
+        public static Texture2D Glint()
+        {
+            if (glint == null) glint = MakeA(64, (x, y) =>
+            {
+                float u = (x + 0.5f) / 64f * 2f - 1f, v = (y + 0.5f) / 64f * 2f - 1f;
+                float au = Mathf.Abs(u), av = Mathf.Abs(v);
+                float ray = Mathf.Max(Mathf.Clamp01(1f - av / Mathf.Max(0.001f, 0.16f * (1f - au))) * (1f - au),
+                                      Mathf.Clamp01(1f - au / Mathf.Max(0.001f, 0.16f * (1f - av))) * (1f - av));
+                float core = Mathf.Clamp01(1f - Mathf.Sqrt(u * u + v * v) / 0.35f);
+                return new Color(1, 1, 1, Mathf.Clamp01(ray + core * core));
+            });
+            return glint;
+        }
+
+        /// <summary>A playing card: cream face, red border and a diamond pip.</summary>
+        public static Texture2D Card()
+        {
+            if (card == null) card = MakeA(64, (x, y) =>
+            {
+                if (x < 12 || x > 51 || y < 4 || y > 59) return new Color(0, 0, 0, 0);
+                bool border = x < 15 || x > 48 || y < 7 || y > 56;
+                bool pip = Mathf.Abs(x - 31.5f) / 9f + Mathf.Abs(y - 31.5f) / 13f < 1f;
+                return border || pip ? new Color(0.75f, 0.12f, 0.12f, 1f) : new Color(0.97f, 0.93f, 0.84f, 1f);
+            });
+            return card;
+        }
 
         /// <summary>Rough cut stone in courses of blocks.</summary>
         public static Texture2D Stone()
