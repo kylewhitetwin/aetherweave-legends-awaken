@@ -109,6 +109,7 @@ namespace Aetherweave
             }
             if (sceneLight != null) sceneLight.intensity = sceneLightIntensity;
             if (pixelLights >= 0) QualitySettings.pixelLightCount = pixelLights;
+            QualitySettings.shadows = shadowQ; QualitySettings.shadowDistance = shadowDist; QualitySettings.shadowCascades = shadowCasc;
             RenderSettings.ambientLight = ambient;
             RenderSettings.fog = fog; RenderSettings.fogColor = fogColor; RenderSettings.fogMode = fogMode;
             RenderSettings.fogStartDistance = fogStart; RenderSettings.fogEndDistance = fogEnd;
@@ -218,6 +219,7 @@ namespace Aetherweave
             sceneLight = Object.FindFirstObjectByType<Light>();
             if (sceneLight != null) { sceneLightIntensity = sceneLight.intensity; sceneLight.intensity = 0f; }
             pixelLights = QualitySettings.pixelLightCount;
+            shadowQ = QualitySettings.shadows; shadowDist = QualitySettings.shadowDistance; shadowCasc = QualitySettings.shadowCascades;
             ambient = RenderSettings.ambientLight;
             fog = RenderSettings.fog; fogColor = RenderSettings.fogColor; fogMode = RenderSettings.fogMode;
             fogStart = RenderSettings.fogStartDistance; fogEnd = RenderSettings.fogEndDistance;
@@ -263,6 +265,7 @@ namespace Aetherweave
             BuildStandees(root);
             PrepareHangouts();
             BuildLifeAmbient(root);
+            BuildRealism(root);
         }
 
         struct Look { public Color zenith, horizon, fog, ambient, sun, glow; public float sunInt, sunPitch, sunYaw, torch; }
@@ -297,6 +300,8 @@ namespace Aetherweave
 
         Look look;
 
+        ShadowQuality shadowQ; float shadowDist; int shadowCasc;
+
         void BuildLight(Transform root)
         {
             look = LookNow();
@@ -305,6 +310,16 @@ namespace Aetherweave
             var sun = sunGo.AddComponent<Light>();
             sun.type = LightType.Directional; sun.color = look.sun; sun.intensity = look.sunInt;
             sunGo.transform.rotation = Quaternion.Euler(look.sunPitch, look.sunYaw, 0f);
+            // real shadows from the sun (or a faint moon), by Graphics quality: none on Low, hard and near on Medium, soft and far on High
+            if (Quality >= 1 && !Settings.BatterySaver)
+            {
+                QualitySettings.shadows = Quality == 2 ? ShadowQuality.All : ShadowQuality.HardOnly;
+                QualitySettings.shadowDistance = Quality == 2 ? 70f : 40f;
+                QualitySettings.shadowCascades = Quality == 2 ? 2 : 1;
+                sun.shadows = Quality == 2 ? LightShadows.Soft : LightShadows.Hard;
+                sun.shadowStrength = tod == Tod.Night ? 0.45f : tod == Tod.Day ? 0.8f : 0.7f;
+            }
+            else QualitySettings.shadows = ShadowQuality.Disable;
             var fillGo = new GameObject("Fill");
             fillGo.transform.SetParent(root, false);
             var fill = fillGo.AddComponent<Light>();
@@ -1963,6 +1978,7 @@ namespace Aetherweave
             // UpdateMusic();   // off for now: turn back on with the owner's city_* tracks
             UpdateAmbience(dt);
             UpdateLife(dt);
+            UpdateRealism(dt);
             UpdateHud();
             UpdateTags();
             UpdateMap();
