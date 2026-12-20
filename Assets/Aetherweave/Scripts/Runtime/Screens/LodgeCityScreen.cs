@@ -122,8 +122,15 @@ namespace Aetherweave
             RenderSettings.ambientLight = ambient;
             RenderSettings.fog = fog; RenderSettings.fogColor = fogColor; RenderSettings.fogMode = fogMode;
             RenderSettings.fogStartDistance = fogStart; RenderSettings.fogEndDistance = fogEnd;
+            if (renderState != null) { renderState.Restore(); renderState = null; }
+            if (postProfile != null) { Object.Destroy(postProfile); postProfile = null; }
+            if (skyCube != null) { Object.Destroy(skyCube); skyCube = null; }
             if (GameRoot.I != null) GameRoot.I.SetBackdrop(true);
         }
+
+        RenderKit.SceneState renderState;
+        ScriptableObject postProfile;
+        Cubemap skyCube;
 
         public override void OnKey(KeyCode k)
         {
@@ -140,26 +147,21 @@ namespace Aetherweave
         // materials and pieces
         // =====================================================================
 
-        static Shader LitShader { get { var s = Shader.Find("Legacy Shaders/Diffuse"); return s != null ? s : Shader.Find("Sprites/Default"); } }
-        static Shader UnlitShader { get { return Shader.Find("Sprites/Default"); } }
+        static Shader UnlitShader { get { return RenderKit.SpriteShader; } }
         static Texture Soft { get { return UI.Soft != null ? UI.Soft.texture : null; } }
 
-        static Material Lit(Texture tex, Color c)
+        /// <summary>A lit surface (URP Lit under URP, Legacy Diffuse otherwise; see RenderKit).</summary>
+        static Material Lit(Texture tex, Color c) { return RenderKit.Lit(tex, c); }
+
+        /// <summary>A lit natural surface with relief from its own texture (URP) and a little sheen.</summary>
+        static Material Rough(Texture2D tex, Color c, float smooth, float bump)
         {
-            var m = new Material(LitShader);
-            m.color = c;
-            if (tex != null) { m.mainTexture = tex; tex.wrapMode = TextureWrapMode.Repeat; }
+            var m = RenderKit.Lit(tex, c, smooth);
+            RenderKit.Bump(m, RenderKit.NormalFrom(tex, 2.5f), bump);
             return m;
         }
 
-        static Material Unlit(Texture tex, Color c, int queue)
-        {
-            var m = new Material(UnlitShader);
-            m.color = c;
-            if (tex != null) m.mainTexture = tex;
-            m.renderQueue = queue;
-            return m;
-        }
+        static Material Unlit(Texture tex, Color c, int queue) { return RenderKit.Unlit(tex, c, queue); }
 
         GameObject Piece(string name, Mesh mesh, Material mat, Transform parent)
         {
@@ -174,7 +176,7 @@ namespace Aetherweave
         GameObject Block(string name, Material mat, Transform parent, float x0, float x1, float y0, float y1, float z0, float z1, float uv = 2f, bool solid = true)
         {
             float w = x1 - x0, h = y1 - y0, d = z1 - z0;
-            var go = Piece(name, Meshes.Box(w, h, d, uv), mat, parent);
+            var go = Piece(name, BoxMesh(w, h, d, uv), mat, parent);
             go.transform.position = new Vector3((x0 + x1) * 0.5f, y0, (z0 + z1) * 0.5f);
             if (solid)
             {
@@ -202,11 +204,17 @@ namespace Aetherweave
 
         /// <summary>A lit surface: the artist's tex_<name> if present (shown in its own colours, tint used only as a gentle
         /// variation, tiled tileMetres per repeat), otherwise the code-made texture tinted to the palette.</summary>
-        static Material Surface(string name, Texture fallback, Color tint, float tileMetres, Color? texTint = null)
+        static Material Surface(string name, Texture fallback, Color tint, float tileMetres, Color? texTint = null, float smooth = 0.12f, float metal = 0f, float bump = 1f)
         {
             var tex = CityTex.Load(name);
-            if (tex == null) return Lit(fallback, tint);
-            var m = Lit(tex, texTint ?? Color.white);
+            if (tex == null)
+            {
+                var f = RenderKit.Lit(fallback, tint, smooth, metal);
+                RenderKit.Bump(f, RenderKit.NormalFrom(fallback as Texture2D, 2.5f), bump);
+                return f;
+            }
+            var m = RenderKit.Lit(tex, texTint ?? Color.white, smooth, metal);
+            RenderKit.Bump(m, CityTex.LoadNormal(name), bump);
             // the city's boxes map one repeat to 3 m on most surfaces (1 m on wood and trim): rescale to the spec's tile size
             float built = name == "wood_planks" || name == "fret_trim" ? 1f : 3f;
             m.mainTextureScale = new Vector2(built / tileMetres, built / tileMetres);
@@ -214,6 +222,10 @@ namespace Aetherweave
         }
 
         Material mStone, mStoneDark, mFloor, mPlaster, mFrieze, mRed, mGold, mWood, mDirt, mSand, mLeaves, mBark, mGrass, mWater, mCloth, mTile;
+        /// <summary>Still water for the fountain and pools (the lake's own material when URP is off).</summary>
+        Material mPool;
+        /// <summary>True when the water is URP's animated shader (then the extra ripple layer isn't needed).</summary>
+        bool urpWater;
 
         void BuildWorld()
         {
@@ -225,7 +237,8 @@ namespace Aetherweave
             camClear = cam.clearFlags; camBg = cam.backgroundColor; camOrtho = cam.orthographic;
             cam.orthographic = false;
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.fieldOfView = 64f; cam.nearClipPlane = 0.06f; cam.farClipPlane = 520f;
+            cam.fieldOfView = 64f; cam.nearClipPlane = 0.08f; cam.farClipPlane = 2300f;   // the lake reaches ~820 m out, the sky 1150 m; from Bram's yard (~500 m west) the far side of the sky is ~1650 m away
+            renderState = RenderKit.SceneState.Capture(cam);
             sceneLight = Object.FindFirstObjectByType<Light>();
             if (sceneLight != null) { sceneLightIntensity = sceneLight.intensity; sceneLight.intensity = 0f; }
             pixelLights = QualitySettings.pixelLightCount;
@@ -240,24 +253,38 @@ namespace Aetherweave
 
             // each surface takes the artist's texture from Resources/Textures/Lodge3D/tex_<name>.png when it's there
             // (in its own colours, tiled at the spec's size), else the code-made texture tinted to the palette
-            mStone = Surface("stone_block_wall", CityTex.Stone(), new Color(0.92f, 0.82f, 0.68f), 4f);
-            mStoneDark = Surface("temple_stone_dark", CityTex.Stone(), new Color(0.62f, 0.54f, 0.46f), 4f);
-            mFloor = Surface("plaza_stone", CityTex.Flagstone(), new Color(0.9f, 0.8f, 0.66f), 4f);
-            mPaving = Surface("stone_paving", CityTex.Flagstone(), new Color(0.9f, 0.8f, 0.66f), 4f);
-            mTile = Surface("plaza_stone", CityTex.Flagstone(), new Color(0.78f, 0.6f, 0.46f), 4f, new Color(0.86f, 0.74f, 0.64f));
-            mPlaster = Surface("plaster_wall", CityTex.Plaster(), new Color(0.96f, 0.88f, 0.74f), 4f);
-            mFrieze = Surface("fret_trim", CityTex.Fret(), new Color(0.95f, 0.85f, 0.7f), 1f);
-            mRed = Surface("roof_red", CityTex.Plaster(), new Color(0.66f, 0.16f, 0.12f), 4f);
-            mGold = Surface("gold_leaf", CityTex.Plaster(), new Color(1f, 0.78f, 0.3f), 2f);
-            mWood = Surface("wood_planks", CityTex.Wood(), new Color(0.72f, 0.5f, 0.34f), 2f);
-            mCloth = Surface("banner_fabric_red", CityTex.Cloth(), Color.white, 2f);
-            mDirt = Lit(ProtoTextures.Dirt(), new Color(0.7f, 0.56f, 0.42f));
-            mSand = Lit(ProtoTextures.Sand(), new Color(0.95f, 0.85f, 0.68f));
-            mLeaves = Lit(ProtoTextures.Leaves(), new Color(0.55f, 0.85f, 0.5f));
-            mBark = Lit(ProtoTextures.Bark(), new Color(0.6f, 0.46f, 0.36f));
-            mGrass = Lit(ProtoTextures.Grass(), new Color(0.62f, 0.86f, 0.5f));
+            // URP: each surface also gets a sheen (smoothness), relief (a normal map) and gold its metal
+            mStone = Surface("stone_block_wall", CityTex.Stone(), new Color(0.92f, 0.82f, 0.68f), 4f, null, 0.12f, 0f, 1.1f);
+            mStoneDark = Surface("temple_stone_dark", CityTex.Stone(), new Color(0.62f, 0.54f, 0.46f), 4f, null, 0.1f, 0f, 1.2f);
+            mFloor = Surface("plaza_stone", CityTex.Flagstone(), new Color(0.9f, 0.8f, 0.66f), 4f, null, 0.22f, 0f, 0.9f);
+            mPaving = Surface("stone_paving", CityTex.Flagstone(), new Color(0.9f, 0.8f, 0.66f), 4f, null, 0.18f, 0f, 1f);
+            mTile = Surface("plaza_stone", CityTex.Flagstone(), new Color(0.78f, 0.6f, 0.46f), 4f, new Color(0.86f, 0.74f, 0.64f), 0.26f, 0f, 0.8f);
+            mPlaster = Surface("plaster_wall", CityTex.Plaster(), new Color(0.96f, 0.88f, 0.74f), 4f, null, 0.06f, 0f, 0.6f);
+            mFrieze = Surface("fret_trim", CityTex.Fret(), new Color(0.95f, 0.85f, 0.7f), 1f, null, 0.1f, 0f, 1.4f);
+            mRed = Surface("roof_red", CityTex.Plaster(), new Color(0.66f, 0.16f, 0.12f), 4f, null, 0.24f, 0f, 0.7f);
+            mGold = Surface("gold_leaf", CityTex.Plaster(), new Color(1f, 0.78f, 0.3f), 2f, null, 0.62f, 0.85f, 0.5f);
+            mWood = Surface("wood_planks", CityTex.Wood(), new Color(0.72f, 0.5f, 0.34f), 2f, null, 0.2f, 0f, 1.2f);
+            mCloth = Surface("banner_fabric_red", CityTex.Cloth(), Color.white, 2f, null, 0.03f, 0f, 0.5f);
+            mDirt = Rough(ProtoTextures.Dirt(), new Color(0.7f, 0.56f, 0.42f), 0.04f, 1.2f);
+            mSand = Rough(ProtoTextures.Sand(), new Color(0.95f, 0.85f, 0.68f), 0.06f, 0.8f);
+            mLeaves = Rough(ProtoTextures.Leaves(), new Color(0.55f, 0.85f, 0.5f), 0.32f, 1f);
+            mBark = Rough(ProtoTextures.Bark(), new Color(0.6f, 0.46f, 0.36f), 0.08f, 1.5f);
+            mGrass = Rough(ProtoTextures.Grass(), new Color(0.62f, 0.86f, 0.5f), 0.1f, 0.9f);
             var lakeTex = CityTex.Load("water_lake");
-            mWater = Unlit(lakeTex ?? CityTex.Water(), lakeTex != null ? new Color(Shade, Shade, Shade, 0.94f) : Dim(new Color(0.32f, 0.72f, 0.72f, 0.92f)), 2500);   // unlit, so dimmed by hand after dark
+            // URP: the animated water (flowing ripples, reflections, foam, depth); otherwise the painted tile, drifting
+            mWater = RenderKit.Water(lakeTex ?? CityTex.Water(), C(62, 168, 160), C(12, 70, 88), new Vector2(0.05f, 0.16f), 7f, 0f, Settings.BatterySaver ? 0 : Quality);
+            urpWater = mWater != null;
+            if (urpWater)
+            {
+                mWater.SetFloat("_PatternStrength", lakeTex != null ? 0.32f : 0.14f);
+                mPool = RenderKit.Water(lakeTex ?? CityTex.Water(), C(84, 186, 178), C(30, 104, 118), new Vector2(0.02f, 0.03f), 1.6f, 0.55f, Settings.BatterySaver ? 0 : Quality);
+                mPool.SetFloat("_DepthFade", 0.9f); mPool.SetFloat("_FoamDist", 0.12f); mPool.SetFloat("_PatternStrength", 0.18f);
+            }
+            else
+            {
+                mWater = Unlit(lakeTex ?? CityTex.Water(), lakeTex != null ? new Color(Shade, Shade, Shade, 0.94f) : Dim(new Color(0.32f, 0.72f, 0.72f, 0.92f)), 2500);   // unlit, so dimmed by hand after dark
+                mPool = mWater;
+            }
             waters.Add(mWater);
 
             var root = world.transform;
@@ -322,18 +349,10 @@ namespace Aetherweave
             var sun = sunGo.AddComponent<Light>();
             sun.type = LightType.Directional; sun.color = look.sun; sun.intensity = look.sunInt;
             sunGo.transform.rotation = Quaternion.Euler(look.sunPitch, look.sunYaw, 0f);
-            // real shadows from the sun (or a faint moon), by Graphics quality: none on Low, hard and near on Medium, soft and far on High
-            if (Quality >= 1 && !Settings.BatterySaver)
-            {
-                QualitySettings.shadows = Quality == 2 ? ShadowQuality.All : ShadowQuality.HardOnly;
-                QualitySettings.shadowDistance = Quality == 2 ? 70f : 40f;
-                QualitySettings.shadowCascades = Quality == 2 ? 2 : 1;
-                QualitySettings.shadowResolution = Quality == 2 ? ShadowResolution.VeryHigh : ShadowResolution.High;   // sharper edges, fewer jaggies
-                sun.shadowBias = 0.06f; sun.shadowNormalBias = 0.5f;
-                sun.shadows = Quality == 2 ? LightShadows.Soft : LightShadows.Hard;
-                sun.shadowStrength = tod == Tod.Night ? 0.45f : tod == Tod.Day ? 0.8f : 0.7f;
-            }
-            else QualitySettings.shadows = ShadowQuality.Disable;
+            // real shadows from the sun (or a faint moon), by Graphics quality: none on Low, hard and near on Medium,
+            // soft and far on High (URP: up to 90 m in 4 cascades)
+            RenderKit.SunShadows(sun, Quality, Settings.BatterySaver, tod == Tod.Night ? 0.45f : tod == Tod.Day ? 0.8f : 0.7f);
+            if (RenderKit.Urp) sun.intensity = look.sunInt * (tod == Tod.Night ? 1.1f : 1.18f);   // a touch brighter for the tonemapper
             var fillGo = new GameObject("Fill");
             fillGo.transform.SetParent(root, false);
             var fill = fillGo.AddComponent<Light>();
@@ -342,32 +361,78 @@ namespace Aetherweave
             RenderSettings.ambientLight = look.ambient;
             RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Linear;
             RenderSettings.fogColor = look.fog;
-            RenderSettings.fogStartDistance = tod == Tod.Night ? 30f : 70f; RenderSettings.fogEndDistance = tod == Tod.Night ? 200f : 330f;
+            RenderSettings.fogStartDistance = tod == Tod.Night ? 50f : 120f; RenderSettings.fogEndDistance = tod == Tod.Night ? 480f : 950f;   // the bigger world (Dec 20)
             cam.backgroundColor = look.horizon;
             QualitySettings.pixelLightCount = Mathf.Max(pixelLights, Settings.BatterySaver ? 3 : 8);
+            if (RenderKit.Urp)
+            {
+                // sky-blue light from above, the warm stone bouncing light up from below, and the sky (with the sun's
+                // glow) reflected in polished stone, gold and the water
+                var sky = Color.Lerp(look.ambient, look.zenith, 0.4f) * 1.15f;
+                var ground = Color.Lerp(look.ambient, C(150, 110, 80), tod == Tod.Night ? 0.1f : 0.35f) * 0.7f;
+                RenderKit.SetAmbient(sky, look.ambient, ground);
+                var toSun = -(Quaternion.Euler(look.sunPitch, look.sunYaw, 0f) * Vector3.forward);
+                skyCube = RenderKit.SkyCube(look.zenith, look.horizon, Color.Lerp(look.fog, C(70, 60, 50), 0.5f), toSun, look.glow * (tod == Tod.Night ? 0.35f : 1f));
+                RenderKit.SetReflection(skyCube, tod == Tod.Night ? 0.6f : 1f);
+            }
+            int fx = Settings.BatterySaver ? 0 : Quality;
+            RenderKit.CameraFX(cam, fx, true);
+            postProfile = RenderKit.PostFX(root, GradeNow(), fx);
+        }
+
+        /// <summary>The colour grade for the time of day (URP post-processing): golden and warm at dawn and dusk,
+        /// clear by day, cool with glowing torches at night.</summary>
+        RenderKit.Grade GradeNow()
+        {
+            var g = new RenderKit.Grade();
+            switch (tod)
+            {
+                case Tod.Dawn:
+                    g.exposure = 0.12f; g.temperature = 9f; g.tint = 2f; g.saturation = 10f; g.contrast = 10f;
+                    g.splitHighlights = new Color(0.62f, 0.52f, 0.44f); g.splitShadows = new Color(0.44f, 0.46f, 0.6f);
+                    g.bloom = 0.7f; g.bloomThreshold = 0.9f; g.vignette = 0.24f;
+                    break;
+                case Tod.Day:
+                    g.exposure = 0.1f; g.temperature = 4f; g.saturation = 10f; g.contrast = 12f;
+                    g.splitHighlights = new Color(0.56f, 0.52f, 0.46f); g.splitShadows = new Color(0.46f, 0.49f, 0.56f);
+                    g.bloom = 0.45f; g.bloomThreshold = 1f; g.vignette = 0.18f;
+                    break;
+                case Tod.Dusk:
+                    // golden hour
+                    g.exposure = 0.15f; g.temperature = 15f; g.tint = 3f; g.saturation = 14f; g.contrast = 14f;
+                    g.splitHighlights = new Color(0.7f, 0.52f, 0.36f); g.splitShadows = new Color(0.4f, 0.42f, 0.62f); g.splitBalance = -10f;
+                    g.bloom = 0.85f; g.bloomThreshold = 0.85f; g.vignette = 0.28f;
+                    break;
+                default:
+                    g.exposure = 0.05f; g.temperature = -8f; g.saturation = -4f; g.contrast = 8f;
+                    g.splitHighlights = new Color(0.62f, 0.5f, 0.38f); g.splitShadows = new Color(0.38f, 0.44f, 0.64f);
+                    g.bloom = 1.1f; g.bloomThreshold = 0.78f; g.vignette = 0.32f;
+                    break;
+            }
+            return g;
         }
 
         void BuildSky(Transform root)
         {
-            Piece("Sky", Meshes.Dome(420f, 40, 14, look.zenith, look.horizon), Unlit(null, Color.white, 1000), root);
+            Piece("Sky", Meshes.Dome(1150f, 40, 14, look.zenith, look.horizon), Unlit(null, Color.white, 1000), root);
             var dir = Quaternion.Euler(look.sunPitch, look.sunYaw, 0f) * Vector3.forward;
-            var glowPos = -dir * 380f;
-            if (glowPos.y < 20f) glowPos.y = 20f;
-            var g = Piece("SunGlow", Meshes.Quad(tod == Tod.Day ? 60f : 110f, tod == Tod.Day ? 60f : 110f, 0.5f), Unlit(Soft, new Color(look.glow.r, look.glow.g, look.glow.b, 0.85f), 1001), root);
+            var glowPos = -dir * 1050f;
+            if (glowPos.y < 55f) glowPos.y = 55f;
+            var g = Piece("SunGlow", Meshes.Quad(tod == Tod.Day ? 165f : 300f, tod == Tod.Day ? 165f : 300f, 0.5f), Unlit(Soft, new Color(look.glow.r, look.glow.g, look.glow.b, 0.85f), 1001), root);
             g.transform.position = glowPos; g.transform.rotation = Quaternion.LookRotation(glowPos);
             if (tod == Tod.Night)
             {
-                var disc = Piece("MoonDisc", Meshes.Quad(16f, 16f, 0.5f), Unlit(UI.Circle != null ? UI.Circle.texture : null, C(236, 240, 255), 1002), root);
+                var disc = Piece("MoonDisc", Meshes.Quad(44f, 44f, 0.5f), Unlit(UI.Circle != null ? UI.Circle.texture : null, C(236, 240, 255), 1002), root);
                 disc.transform.position = glowPos * 0.98f; disc.transform.rotation = Quaternion.LookRotation(glowPos);
-                Piece("Stars", Meshes.Stars(400f, 900, 5), Unlit(Soft, Color.white, 1001), root);
+                Piece("Stars", Meshes.Stars(1100f, 900, 5), Unlit(Soft, Color.white, 1001), root);
             }
             // two rings of green peaks, hazier the farther they are (the painted panorama replaces the far ring later)
             Color haze = look.fog;
             // the painted panorama (pano_day / pano_night: a transparent-sky mountain band) replaces the far ring when delivered
             // (both code rings go: the near one would stand in front of the painting at almost its height)
             if (Panorama(root, look.fog)) return;
-            Piece("FarPeaks", Meshes.Ridge(360f, 96, 40f, 120f, 31, Color.Lerp(C(70, 110, 96), haze, 0.55f), Color.Lerp(C(96, 140, 110), haze, 0.5f), Color.Lerp(C(150, 176, 150), haze, 0.45f), 0.15f, false, -20f), Unlit(null, Color.white, 1003), root);
-            Piece("NearPeaks", Meshes.Ridge(280f, 96, 26f, 92f, 37, Color.Lerp(C(40, 84, 60), haze, 0.35f), Color.Lerp(C(56, 112, 70), haze, 0.3f), Color.Lerp(C(110, 150, 104), haze, 0.25f), 0.1f, false, -20f), Unlit(null, Color.white, 1004), root);
+            Piece("FarPeaks", Meshes.Ridge(990f, 128, 110f, 330f, 31, Color.Lerp(C(70, 110, 96), haze, 0.55f), Color.Lerp(C(96, 140, 110), haze, 0.5f), Color.Lerp(C(150, 176, 150), haze, 0.45f), 0.15f, false, -55f), Unlit(null, Color.white, 1003), root);
+            Piece("NearPeaks", Meshes.Ridge(770f, 128, 72f, 253f, 37, Color.Lerp(C(40, 84, 60), haze, 0.35f), Color.Lerp(C(56, 112, 70), haze, 0.3f), Color.Lerp(C(110, 150, 104), haze, 0.25f), 0.1f, false, -55f), Unlit(null, Color.white, 1004), root);
         }
 
         /// <summary>The painted mountain ring: an RGBA band wrapped once around the horizon on the inside of a cylinder,
@@ -377,7 +442,7 @@ namespace Aetherweave
         {
             var tex = tod == Tod.Night ? (CityTex.Load("pano_night") ?? CityTex.Load("pano_day")) : (CityTex.Load("pano_day") ?? CityTex.Load("pano_night"));
             if (tex == null) return false;
-            const float R = 380f, Bottom = -20f, H = 190f;   // a 4:1 band 2πR around: 380 m out, 190 m tall
+            const float R = 1050f, Bottom = -55f, H = 525f;   // a 4:1 band 2πR around: 380 m out, 190 m tall
             const int Seg = 96;
             var v = new List<Vector3>(); var uv = new List<Vector2>(); var tri = new List<int>();
             for (int i = 0; i <= Seg; i++)
@@ -428,11 +493,11 @@ namespace Aetherweave
             // the fountain: a round basin, water, a column and a bowl that spills
             Round("Basin", mStone, yard, Vector3.zero, 3.4f, 0.75f, 32, 1.5f);
             Round("BasinLip", mFrieze, yard, new Vector3(0, 0.75f, 0), 3.5f, 0.12f, 32, 1f, false);
-            var water = Piece("Water", Meshes.Disc(3.05f, 32, 2f), mWater, yard);
+            var water = Piece("Water", Meshes.Disc(3.05f, 32, 2f), mPool, yard);
             water.transform.position = new Vector3(0, 0.66f, 0);
             Round("Column", mStone, yard, new Vector3(0, 0.6f, 0), 0.45f, 2.2f, 16, 1f);
             Round("Bowl", mGold, yard, new Vector3(0, 2.75f, 0), 1.15f, 0.28f, 24, 1f, false);
-            var spill = Piece("Spill", Meshes.Disc(1.0f, 24, 2f), mWater, yard);
+            var spill = Piece("Spill", Meshes.Disc(1.0f, 24, 2f), mPool, yard);
             spill.transform.position = new Vector3(0, 3.04f, 0);
             var mist = Piece("Mist", Meshes.Quad(3.4f, 2.6f, 0f), Unlit(Soft, new Color(0.8f, 0.95f, 1f, 0.22f), 2950), yard);
             mist.transform.position = new Vector3(0, 0.7f, 0);
@@ -856,8 +921,16 @@ namespace Aetherweave
         {
             if (Mathf.Abs(p.x) < 42f + pad && p.z < -30f + pad && p.z > -125f - pad) return true;
             if (Mathf.Abs(p.x) < 52f + pad && p.z > -36f - pad && p.z < 62f + pad) return true;
-            if (Mathf.Abs(p.x) > 105f - pad) return true;   // the chinampas start at 105
+            if (Mathf.Abs(p.x) < 62f + pad && p.z > 28f - pad && p.z < 118f + pad) return true;   // the palace precinct and the canoe route round it
+            if ((new Vector2(p.x, p.z) - new Vector2(ReynIsle.x, ReynIsle.z)).magnitude < 24f + pad) return true;   // Reyn's islet
+            if (p.x < -30f && p.x > -62f && p.z < -16f && p.z > -46f) return true;                                  // and his canoe's way out
+            if (Mathf.Abs(p.x) > 195f - pad) return true;   // the chinampas start at 195, beyond the city walls (20 Dec)
             if (p.x > 40f && p.z > -32f - pad && p.z < 8f + pad) return true;   // the canoe lane out to the fields
+            if (p.x < -48f && p.z > -21f - pad && p.z < -10f + pad) return true;   // the West Causeway and the canoe beside it
+            if (p.x > -156f && p.x < -40f && p.z > -146f && p.z < -22f) return true;   // the potters' quarter
+            if (p.x > -156f && p.x < -54f && p.z > -12f && p.z < 156f) return true;    // the feather-workers' quarter
+            if (p.x > 44f && p.x < 156f && p.z > -146f && p.z < -22f) return true;     // the stonemasons' quarter
+            if (p.x > 56f && p.x < 156f && p.z > 2f && p.z < 170f) return true;        // the fishers' quarter and its dock
             float r = new Vector2(p.x, p.z).magnitude;
             return r < 46f || r > 100f;
         }
@@ -867,7 +940,7 @@ namespace Aetherweave
             var far = new GameObject("Beyond").transform;
             far.SetParent(root, false);
             // water all around (the courtyard and the city stand on islands)
-            var lake = Piece("Lake", Meshes.Disc(300f, 64, 6f, 4), mWater, far);
+            var lake = Piece("Lake", Meshes.Disc(820f, 128, 6f, 10), mWater, far);
             lake.transform.position = new Vector3(0, -1.6f, 0);
             // the island under the palace (the courtyard floor sits on it)
             Block("Island", mStoneDark, far, -24f, 24f, -6f, -0.4f, -24f, 38f, 4f, false);
@@ -877,12 +950,26 @@ namespace Aetherweave
             BuildDetail(root);
             BuildRooms(root);
             BuildPlaces(root);
+            BuildPalaceGrounds(root);
+            BuildReynCamp(root);
+            BuildPipLoft(root);
+            BuildBramYard(root);
+            BuildLindenGarden(root);
+            BuildQuarterSW(root);
+            BuildQuarterNW(root);
+            BuildQuarterSE(root);
+            BuildQuarterNE(root);
+            BuildWallsAndGates(root);
+            BuildRingWest(root);
+            BuildRingNorth(root);
+            BuildRingEast(root);
+            BuildRingSouth(root);
 
             // smaller pyramids and a ring of houses on islands around the palace
-            Pyramid(far, new Vector3(-105f, -1f, -70f), 30f, 4);
-            Pyramid(far, new Vector3(110f, -1f, -85f), 34f, 4);
-            Pyramid(far, new Vector3(70f, -1f, 95f), 24f, 3);
-            Pyramid(far, new Vector3(-80f, -1f, 105f), 22f, 3);
+            // (the south-west pyramid is now the potters' quarter's own, LodgeCityQuarters)
+            // (the south-east pyramid is now the stonemasons' quarter's own, LodgeCityQuarters)
+            // (the north-east pyramid is now the fishers' quarter's own, LodgeCityQuarters)
+            // (the north-west pyramid is now the feather-workers' quarter's own, LodgeCityQuarters)
             var rng = new System.Random(11);
             Color[] walls = { C(236, 214, 180), C(226, 196, 160), C(214, 180, 146), C(240, 222, 196) };
             var wallMats = new Material[walls.Length];
@@ -927,8 +1014,9 @@ namespace Aetherweave
                 for (int row = 0; row < 7; row++)
                     for (int col = 0; col < 5; col++)
                     {
-                        float x = side * (115f + col * 26f);
+                        float x = side * (205f + col * 26f);   // outside the city walls (moved out 20 Dec)
                         float z = -90f + row * 30f;
+                        if (side < 0 && row == 2 && col == 0) continue;   // Linden's herb garden stands here (LodgeCityPersonal)
                         Block("Chinampa", (row + col) % 3 == 0 ? crop : field, far, x - 10f, x + 10f, -1.8f, -1.2f, z - 11f, z + 11f, 4f, false);
                         if ((row + col) % 2 == 0)
                             for (int t = 0; t < 4; t++)
@@ -1262,14 +1350,16 @@ namespace Aetherweave
                 }
             }
             // the temple plaza's edges (open where the causeway arrives)
-            Barrier(-36.3f, -36f, 0f, 1.6f, -114f, -46f); Barrier(36f, 36.3f, 0f, 1.6f, -114f, -46f);
-            Barrier(-36f, 36f, 0f, 1.6f, -114.3f, -114f);
+            Barrier(-36.3f, -36f, 0f, 1.6f, -110f, -86f); Barrier(-36.3f, -36f, 0f, 1.6f, -82f, -46f);   // open at the two bridges to the potters' quarter
+            Barrier(36f, 36.3f, 0f, 1.6f, -110f, GCz0); Barrier(36f, 36.3f, 0f, 1.6f, GCz1, -58f); Barrier(36f, 36.3f, 0f, 1.6f, -54f, -46f);   // open at the two bridges to the stonemasons' quarter and where the Great Ball Court runs out over the water
+            Barrier(-36f, -2f, 0f, 1.6f, -114.3f, -114f); Barrier(2f, 36f, 0f, 1.6f, -114.3f, -114f);   // open at the South Causeway
             Barrier(-36f, -4.6f, 0f, 1.6f, -46f, -45.7f); Barrier(4.6f, 36f, 0f, 1.6f, -46f, -45.7f);
             // the strip of paving south of the courtyard wall, and the market's and the streets' edges beside it
             Barrier(-20f, -4.6f, 0f, 1.6f, -22.3f, -22f); Barrier(4.6f, 20f, 0f, 1.6f, -22.3f, -22f);
             Barrier(19.7f, 20f, 0f, 1.6f, MZ0, -22f);
             Barrier(-20f, -19.7f, 0f, 1.6f, SZ0, -22f);
-            Barrier(SX0 - 0.3f, SX0, 0f, 1.6f, SZ0, SZ1);                        // behind the west bank's houses
+            Barrier(SX0 - 0.3f, SX0, 0f, 1.6f, SZ0, -17.35f);                    // behind the west bank's houses,
+            Barrier(SX0 - 0.3f, SX0, 0f, 1.6f, -15.15f, SZ1);                    // open at Vesper's alley onto the West Causeway
             // the piers: open only where you walk on from the bank
             Barrier(MX1 - 0.4f, 47.6f, 0f, 1.6f, -1.8f, -1.5f); Barrier(MX1 - 0.4f, 47.6f, 0f, 1.6f, 1.5f, 1.8f); Barrier(47.6f, 47.9f, 0f, 1.6f, -1.8f, 1.8f);
             Barrier(-33.2f, -30f, 0f, 1.6f, 1.7f, 2f); Barrier(-33.2f, -30f, 0f, 1.6f, 6f, 6.3f); Barrier(-33.5f, -33.2f, 0f, 1.6f, 1.7f, 6.3f);
@@ -1295,7 +1385,7 @@ namespace Aetherweave
             var bt = new GameObject("MapBoards").transform;
             bt.SetParent(root, false);
             MapBoard(bt, new Vector3(0f, 0f, 11.5f), 180f);     // in the courtyard, north of the fountain, facing the gate
-            MapBoard(bt, new Vector3(-13f, 0f, -48.5f), 0f);    // on the temple plaza, facing the causeway
+            MapBoard(bt, new Vector3(13f, 0f, -48.5f), 0f);     // on the temple plaza, facing the causeway (moved east of it when the gatehouse grew, 20 Dec)
         }
 
         void MapBoard(Transform root, Vector3 at, float yawDeg)
@@ -1333,8 +1423,20 @@ namespace Aetherweave
                 new Dest { name = "Your Room", at = new Vector3(0, Upper + 0.05f, 25.5f), yaw = 180f, open = true },
                 new Dest { name = "Palace Terrace", at = new Vector3(0, Upper + 0.05f, 19f), yaw = 180f, open = true },
                 new Dest { name = "Palace Courtyard", at = new Vector3(0, 0.05f, -8f), yaw = 0f, open = true },
+                new Dest { name = "Grand Audience Hall", at = new Vector3(0, 0.05f, 52f), yaw = 180f, open = true },
+                new Dest { name = "Inner Court", at = new Vector3(0, 0.05f, 57.5f), yaw = 0f, open = true },
+                new Dest { name = "Council Chamber", at = new Vector3(-29f, 0.05f, 69.5f), yaw = 270f, open = true },
+                new Dest { name = "House of Birds", at = new Vector3(22f, 0.05f, 68.5f), yaw = 90f, open = true },
+                new Dest { name = "Royal Gardens", at = new Vector3(0, 0.05f, 86f), yaw = 0f, open = true },
                 new Dest { name = "Temple Plaza", at = new Vector3(0, 0.05f, -44f), yaw = 180f, open = true },
                 new Dest { name = "Sunwheel Room", at = new Vector3(0, TempleTop + 0.05f, TZ + 5f), yaw = 180f, open = true },
+                new Dest { name = "The Feather-workers' Quarter", at = new Vector3(-112f, 0.05f, 100f), yaw = 90f, open = true },
+                new Dest { name = "The Stonemasons' Quarter", at = new Vector3(88f, 0.05f, -92f), yaw = 90f, open = true },
+                new Dest { name = "The West Gate", at = new Vector3(-176f, 0.05f, -16.25f), yaw = 270f, open = true },
+                new Dest { name = "The Fishers' Quarter", at = new Vector3(98f, 0.05f, 148f), yaw = 0f, open = true },
+                new Dest { name = "The Potters' Quarter", at = new Vector3(-52.5f, 0.05f, -92f), yaw = 270f, open = true },
+                new Dest { name = "Linden's Herb Garden", at = new Vector3(-205.6f, 0.05f, -21f), yaw = 180f, open = true },
+                new Dest { name = "Bram's Training Yard", at = new Vector3(ShoreX - 4f, 0.05f, -16f), yaw = 270f, open = true },
                 new Dest { name = "The Market (coming soon)", open = false },
                 new Dest { name = "Streets and Canals (coming soon)", open = false },
             };
@@ -1440,11 +1542,14 @@ namespace Aetherweave
             mk.SetParent(root, false);
             Block("MarketFloor", mPaving, mk, 20f, MX1, -6f, 0f, MZ0, MZ1, 3f);
             // low walls round the water's edge, open at the canoe pier
-            Block("EdgeS", mStoneDark, mk, MX0, MX1, 0f, 0.9f, MZ0, MZ0 + 0.4f, 1f);
+            Block("EdgeS", mStoneDark, mk, MX0, 37.4f, 0f, 0.9f, MZ0, MZ0 + 0.4f, 1f);   // the gap at x 37.4..39.6 leads to Pip's stable (LodgeCityPersonal)
+            Block("EdgeS", mStoneDark, mk, 39.6f, MX1, 0f, 0.9f, MZ0, MZ0 + 0.4f, 1f);
             Block("EdgeN", mStoneDark, mk, MX0, MX1, 0f, 0.9f, MZ1 - 0.4f, MZ1, 1f);
             Block("EdgeE1", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, MZ0, -21.6f, 1f);
-            Block("EdgeE1b", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, -18.4f, -1.6f, 1f);   // the gap is the chinampa pier
-            Block("EdgeE2", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, 1.6f, MZ1, 1f);
+            Block("EdgeE1b", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, -18.4f, -10f, 1f);   // the gap below is the chinampa pier,
+            Block("EdgeE1b", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, -6f, -1.6f, 1f);     // and z -10..-6 the East Causeway
+            Block("EdgeE2", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, 1.6f, 6f, 1f);    // open at z 6..10: the humped bridge to the fishers' quarter
+            Block("EdgeE2", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, 10f, MZ1, 1f);
             Block("Pier", mWood, mk, MX1 - 0.4f, 47.6f, -1.2f, 0f, -1.5f, 1.5f, 1f);
             for (int k = 0; k < 2; k++) Round("PierPost", mWood, mk, new Vector3(47.3f, -1.8f, k == 0 ? -1.3f : 1.3f), 0.15f, 2.6f, 8, 1f, false);
             // stalls in two rows either side of the lane from the gate to the pier
@@ -1609,6 +1714,8 @@ namespace Aetherweave
             public Transform t; public bool atMarket;   // atMarket: at the route's far end (dockB)
             public Vector3[] route = Route; public Vector3 dockA = StreetsDock, dockB = MarketDock; public float yawA = 90f, yawB = 270f;
             public string trip = "On the canals";
+            public float speed = 4.6f;
+            public float gateAt = float.NaN;   // a ring canoe: the water gate it passes through (it waits while that gate is shut)
         }
         readonly List<CanoeBoat> canoes = new List<CanoeBoat>();
 
@@ -1636,8 +1743,10 @@ namespace Aetherweave
         // the route between the streets' pier and the market's pier: up the canal, round the north of the palace, down the east side
         static readonly Vector3[] Route =
         {
-            new Vector3(-34.6f, -1.45f, 4f), new Vector3(-33f, -1.45f, 26f), new Vector3(-30f, -1.45f, 42f), new Vector3(-14f, -1.45f, 46f),
-            new Vector3(14f, -1.45f, 46f), new Vector3(36f, -1.45f, 44f), new Vector3(47.5f, -1.45f, 34f), new Vector3(48f, -1.45f, 10f), new Vector3(46.4f, -1.45f, 2.6f)
+            // up the west canal, round the palace precinct's walls (Dec 20), and down to the market pier
+            new Vector3(-34.6f, -1.45f, 4f), new Vector3(-33f, -1.45f, 26f), new Vector3(-42f, -1.45f, 31f), new Vector3(-53f, -1.45f, 42f),
+            new Vector3(-54f, -1.45f, 100f), new Vector3(-42f, -1.45f, 112f), new Vector3(42f, -1.45f, 112f), new Vector3(54f, -1.45f, 100f),
+            new Vector3(54f, -1.45f, 40f), new Vector3(50f, -1.45f, 26f), new Vector3(48f, -1.45f, 10f), new Vector3(46.4f, -1.45f, 2.6f)
         };
 
         CanoeBoat riding, dockCanoe;
@@ -1664,7 +1773,7 @@ namespace Aetherweave
             var target = route[nextIdx];
             var pos = riding.t.position; pos.y = target.y;
             var to = target - pos;
-            float step = 4.6f * dt;
+            float step = riding.speed * dt;
             if (to.magnitude <= step) { riding.t.position = target; rideLeg++; if (rideLeg >= n - 1) EndRide(); return; }
             var dir = to.normalized;
             riding.t.position = pos + dir * step + new Vector3(0, Mathf.Sin(Time.time * 2.2f) * 0.04f, 0);
@@ -1702,6 +1811,12 @@ namespace Aetherweave
                 at = new[] { new Vector3(-13.6f, 0f, -11f), new Vector3(-10.4f, 0f, -11f) }, face = new[] { 90f, -90f }, centre = new Vector3(-12f, 0f, -11f),
                 lines = new[] { new HangLine("durgan", Emotion.Angry, "Weaver! Tell Bram that one didn't count!"), new HangLine("bram", Emotion.Neutral, "It counted. Your foot left the ring."),
                                 new HangLine("durgan", Emotion.Surprised, "The ring moved!"), new HangLine("bram", Emotion.Happy, "...Best of five?"), new HangLine("durgan", Emotion.Happy, "HA! Best of five!") } },
+            // the feather-workers' plaza after dark (approved 20 Dec)
+            new Hangout { id = "plaza_music", night = true, members = new[] { "lumen", "noct" },
+                at = new[] { new Vector3(-109.2f, 0f, 101.4f), new Vector3(-107.4f, 0f, 102.2f) }, face = new[] { 60f, 240f }, centre = new Vector3(-108.3f, 0f, 101.8f),
+                lines = new[] { new HangLine("lumen", Emotion.Happy, "Noct! Play the bright one again. The one that sounds like morning."), new HangLine("noct", Emotion.Neutral, "It's evening, Lumen."),
+                                new HangLine("lumen", Emotion.Happy, "Then it'll be a surprise for the evening."), new HangLine("noct", Emotion.Embarrassed, "...Fine. Once. And you're not allowed to sing over it."),
+                                new HangLine("lumen", Emotion.Happy, "I would never. ...I'll hum.") } },
             new Hangout { id = "tavern", night = true, members = new[] { "hildergrant", "griff", "marrek" },
                 at = new[] { new Vector3(30.6f, 0f, 17f), new Vector3(31f, 0f, 18.5f), new Vector3(30.6f, 0f, 20f) }, face = new[] { -60f, -90f, -120f }, centre = new Vector3(29.6f, 0f, 18.5f),
                 lines = new[] { new HangLine("hildergrant", Emotion.Happy, "Gentlemen. One more hand, and the pot is all yours."), new HangLine("griff", Emotion.Happy, "HA! You said that three hands ago!"),
@@ -1724,6 +1839,10 @@ namespace Aetherweave
             foreach (var h in Hangouts)
             {
                 if (h.night != night) continue;
+                // a hero in his own place at this hour (his personal area) skips the hangout
+                bool busy = false;
+                foreach (var m in h.members) { SpotDef ps; if (PersonalSpot(m, night, out ps)) { busy = true; break; } }
+                if (busy) continue;
                 bool all = true;
                 foreach (var m in h.members) if (standees.Find(x => x.c.id == m) == null) { all = false; break; }
                 if (!all) continue;
@@ -1954,6 +2073,7 @@ namespace Aetherweave
             body.enabled = true;
             yaw = faceYaw; pitch = 4f; vy = 0f;
             UpdateCamera(0f);
+            UpdateDistricts(0f, true);
         }
 
         /// <summary>Where to stand to greet a hero: 2.6 m out on his open side if that's clear, else the nearest clear spot round him
@@ -2348,6 +2468,7 @@ namespace Aetherweave
         {
             if (photo) return;
             if (sitting != null && near == null) { StandUp(); return; }
+            if (dockCanoe != null && !float.IsNaN(dockCanoe.gateAt) && !WaterGateOpenNear(dockCanoe.route[2])) { GameRoot.I.Toast("The water gate is shut. Its winch is on the wall walk above it."); return; }
             if (dockCanoe != null) StartRide(dockCanoe);
             else if (nearBoard != null) ShowTravel();
             else if (near != null) StartTalk(near);
@@ -2412,6 +2533,8 @@ namespace Aetherweave
                 foreach (var st in standees) if (st.root != null && (st.root.position - cp).sqrMagnitude < 900f) HeroTouch(st, dt);
             }
             if (lifeRoot != null) UpdateMotes(dt);
+            UpdateDistricts(dt, false);
+            UpdatePalace(dt);
         }
 
         // =====================================================================
@@ -2530,18 +2653,20 @@ namespace Aetherweave
 
         // ---------- the minimap and "Go to" ----------
 
-        RectTransform map, mapPlayer, mapPalace, mapTemple;
+        RectTransform map, mapPlayer, mapPalace, mapTemple, mapPrecinct;
         readonly Dictionary<Standee, Image> mapDots = new Dictionary<Standee, Image>();
         Standee goTarget;
         Transform goBeam;
         RectTransform guide; Text guideText; RectTransform guideArrow;
         const float MapW = 210f, MapH = 268f;
-        bool templeZone;
-        // the area each map shows: the palace and courtyard, or the causeway and the temple
-        float X0 { get { return templeZone ? -38f : -52f; } }
-        float X1 { get { return templeZone ? 38f : 49f; } }
-        float Z0 { get { return templeZone ? -116f : -32f; } }
-        float Z1 { get { return templeZone ? -18f : 38f; } }
+        /// <summary>Which map shows: 0 the palace front and courtyard, 1 the causeway and the temple, 2 the palace precinct.</summary>
+        int mapZone;
+        static int ZoneOf(Vector3 p) { return p.z < -19.5f ? 1 : p.z > 36.2f ? 2 : 0; }
+        // the area each map shows
+        float X0 { get { return mapZone == 1 ? -38f : mapZone == 2 ? -50f : -52f; } }
+        float X1 { get { return mapZone == 1 ? 38f : mapZone == 2 ? 50f : 49f; } }
+        float Z0 { get { return mapZone == 1 ? -116f : mapZone == 2 ? 32f : -32f; } }
+        float Z1 { get { return mapZone == 1 ? -18f : mapZone == 2 ? 108f : 38f; } }
         float MapScale { get { return Mathf.Min(MapW / (X1 - X0), MapH / (Z1 - Z0)); } }   // same scale both ways, centred
 
         Vector2 MapPos(Vector3 w)
@@ -2580,7 +2705,7 @@ namespace Aetherweave
             var stone = new Color(0.78f, 0.68f, 0.52f, 0.85f);
             var water = new Color(0.2f, 0.45f, 0.5f, 0.5f);
 
-            templeZone = false;
+            mapZone = 0;
             mapPalace = UI.Fill(UI.Node("PalaceMap", map));
             MapRect(mapPalace, X0, X1, Z0, Z1, water);
             MapRect(mapPalace, 20f, MX1, MZ0, MZ1, new Color(0.62f, 0.5f, 0.36f, 0.75f));           // the market
@@ -2602,16 +2727,34 @@ namespace Aetherweave
             MapDisc(mapPalace, Vector3.zero, 3.4f, new Color(0.35f, 0.7f, 0.75f, 0.9f));              // the fountain
             MapDisc(mapPalace, new Vector3(13f, 0, 9f), 3f, new Color(0.3f, 0.55f, 0.28f, 0.9f));     // the great tree
 
-            templeZone = true;
+            mapZone = 1;
             mapTemple = UI.Fill(UI.Node("TempleMap", map));
             MapRect(mapTemple, -38f, 38f, -116f, -18f, water);
             MapRect(mapTemple, -4.6f, 4.6f, -46f, -18f, stone);                                       // the causeway
             MapRect(mapTemple, -36f, 36f, -114f, -46f, new Color(0.55f, 0.48f, 0.38f, 0.8f));         // the plaza
+            MapRect(mapTemple, GCx0, GCx1, GCz0, GCz1, new Color(0.85f, 0.78f, 0.66f, 0.9f));         // the Great Ball Court
             float[] half = { 28f, 23f, 18f, 13f };
             for (int i = 0; i < 4; i++) MapRect(mapTemple, -half[i], half[i], TZ - half[i], TZ + half[i], new Color(0.62f + i * 0.06f, 0.52f + i * 0.05f, 0.4f, 0.9f));
             MapRect(mapTemple, -4f, 4f, TZ + 13f, TZ + 32.2f, new Color(0.4f, 0.34f, 0.3f, 0.95f));   // the grand stair
             MapDisc(mapTemple, new Vector3(0, 0, TZ), 7.3f, new Color(1f, 0.78f, 0.3f, 0.95f));       // the Sunwheel room
-            templeZone = false;
+
+            mapZone = 2;
+            mapPrecinct = UI.Fill(UI.Node("PrecinctMap", map));
+            var dark = new Color(0.42f, 0.34f, 0.28f, 0.9f);
+            MapRect(mapPrecinct, -50f, 50f, 32f, 108f, water);
+            MapRect(mapPrecinct, PX0, PX1, PZ0, PZ1, new Color(0.55f, 0.48f, 0.38f, 0.6f));             // the precinct
+            MapRect(mapPrecinct, -24f, 24f, 32f, 36f, dark);                                            // the palace front
+            MapRect(mapPrecinct, -AHx, AHx, AHz0, AHz1, dark);                                          // the audience hall
+            MapRect(mapPrecinct, -20f, 20f, 55f, 80f, new Color(0.7f, 0.62f, 0.5f, 0.8f));              // the inner court
+            MapRect(mapPrecinct, -9f, 9f, 61f, 74f, new Color(0.35f, 0.7f, 0.75f, 0.9f));               // its pool
+            MapRect(mapPrecinct, -24f, -20f, 55f, 84f, stone); MapRect(mapPrecinct, 20f, 24f, 55f, 84f, stone); MapRect(mapPrecinct, -24f, 24f, 80f, 84f, stone);
+            MapDisc(mapPrecinct, CouncilC, CouncilR, dark);                                             // the council chamber
+            MapRect(mapPrecinct, 24f, PX1, 56f, 83f, new Color(0.35f, 0.55f, 0.3f, 0.75f));             // the house of birds
+            MapRect(mapPrecinct, PX0, 24f, 84f, PZ1, new Color(0.35f, 0.58f, 0.3f, 0.75f));             // the gardens
+            MapRect(mapPrecinct, -26f, -12f, 85.5f, 91.5f, new Color(0.35f, 0.7f, 0.75f, 0.9f)); MapRect(mapPrecinct, 7f, 19f, 85.5f, 90.5f, new Color(0.35f, 0.7f, 0.75f, 0.9f));
+            MapRect(mapPrecinct, 24f, PX1, 84f, PZ1, dark);                                             // the royal wing
+            MapRect(mapPrecinct, PX0 - 1f, PX1 + 1f, PZ1 - 0.6f, PZ1 + 0.6f, stone); MapRect(mapPrecinct, PX0 - 0.6f, PX0 + 0.6f, PZ0, PZ1, stone); MapRect(mapPrecinct, PX1 - 0.6f, PX1 + 0.6f, PZ0, PZ1, stone);
+            mapZone = 0;
 
             foreach (var st in standees)
             {
@@ -2677,14 +2820,15 @@ namespace Aetherweave
 
         void UpdateMap()
         {
-            templeZone = player.position.z < -19.5f;
-            mapPalace.gameObject.SetActive(!templeZone);
-            mapTemple.gameObject.SetActive(templeZone);
+            mapZone = ZoneOf(player.position);
+            mapPalace.gameObject.SetActive(mapZone == 0);
+            mapTemple.gameObject.SetActive(mapZone == 1);
+            mapPrecinct.gameObject.SetActive(mapZone == 2);
             foreach (var kv in mapDots)
             {
                 if (kv.Key.root == null) continue;
                 var wp = kv.Key.root.position;
-                bool inZone = templeZone ? wp.z < -19.5f : wp.z >= -19.5f;
+                bool inZone = ZoneOf(wp) == mapZone;
                 kv.Value.gameObject.SetActive(inZone || kv.Key == goTarget);
                 var mp = MapPos(wp);
                 kv.Value.rectTransform.anchoredPosition = new Vector2(Mathf.Clamp(mp.x, -MapW * 0.5f, MapW * 0.5f), Mathf.Clamp(mp.y, -MapH * 0.5f, MapH * 0.5f));
@@ -2692,7 +2836,8 @@ namespace Aetherweave
                 kv.Value.rectTransform.sizeDelta = t ? new Vector2(16, 16) : new Vector2(9, 9);
                 if (t) kv.Value.color = UI.GoldBright;
             }
-            mapPlayer.anchoredPosition = MapPos(player.position);
+            var me = MapPos(player.position);
+            mapPlayer.anchoredPosition = new Vector2(Mathf.Clamp(me.x, -MapW * 0.5f, MapW * 0.5f), Mathf.Clamp(me.y, -MapH * 0.5f, MapH * 0.5f));   // out on the lake: at the map's edge
             mapPlayer.localEulerAngles = new Vector3(0, 0, 90f - yaw);   // the triangle points along your view
             if (goTarget != null)
             {
@@ -2818,6 +2963,7 @@ namespace Aetherweave
                 return p.y > 1f ? "The Grand Stair" : "Temple Plaza";
             }
             if (p.z < -19.5f) return "Causeway";
+            if (p.z > 36.2f) return "Palace Precinct";
             if (p.x > 20.4f) return p.x > MX1 ? "Market Pier" : "The Market";
             if (p.x < -20.4f) return p.x < -30f && p.x > -36f ? "Canal Bridge" : "Streets and Canals";
             if (p.y > Upper - 0.5f && p.z > 22.3f) return "Your Room";
@@ -3043,7 +3189,38 @@ namespace Aetherweave
         void BuildPool(Standee s)
         {
             pool.Clear();
-            var place = LodgeLines.For(s.c.id, tod == Tod.Night);
+            var place = s.c.id == "tezca" && InTezcaRoom(s.root.position) ? LodgeLines.TezcaRoom
+                      : s.c.id == "reyn" && InReynCamp(s.root.position) ? LodgeLines.ReynCamp
+                      : s.c.id == "pip" && InPipLoft(s.root.position) ? LodgeLines.PipLoft
+                      : s.c.id == "bram" && InBramYard(s.root.position) ? LodgeLines.BramYard
+                      : s.c.id == "hector" && InHectorRoom(s.root.position) ? LodgeLines.HectorRoom
+                      : s.c.id == "rowan" && InLindenGarden(s.root.position) ? LodgeLines.LindenGarden
+                      : s.c.id == "ozric" && InOzricHome(s.root.position) ? LodgeLines.OzricHome
+                      : s.c.id == "toma" && InTomaWorkshop(s.root.position) ? LodgeLines.TomaWorkshop
+                      : s.c.id == "jasper" && InJasperHome(s.root.position) ? LodgeLines.JasperHome
+                      : s.c.id == "garrick" && InGarrickForge(s.root.position) ? LodgeLines.GarrickForge
+                      : s.c.id == "durgan" && InCarvingYard(s.root.position) ? LodgeLines.DurganYard
+                      : s.c.id == "marrek" && InMarrekHome(s.root.position) ? LodgeLines.MarrekHome
+                      : LodgeLines.Bath.ContainsKey(s.c.id) && BathingNow(s.c.id) && InGreatBathhouse(s.root.position) ? LodgeLines.Bath[s.c.id]
+                      : s.c.id == "kesh" && InGreatBathhouse(s.root.position) ? LodgeLines.KeshBath
+                      : s.c.id == "durgan" && InGreatBathhouse(s.root.position) ? LodgeLines.DurganBath
+                      : s.c.id == "kael" && InKaelSalle(s.root.position) ? LodgeLines.KaelSalle
+                      : s.c.id == "noct" && InNoctTower(s.root.position) ? LodgeLines.NoctTower
+                      : s.c.id == "hildergrant" && InHildParlour(s.root.position) ? LodgeLines.HildParlour
+                      : s.c.id == "vesper" && UnderVesperArch(s.root.position) ? LodgeLines.VesperNook
+                      : s.c.id == "lumen" && OnLumenStage(s.root.position) ? LodgeLines.LumenStage
+                      : s.c.id == "caelum" && InCaelumPavilion(s.root.position) ? LodgeLines.CaelumPavilion
+                      : s.c.id == "bartholomew" && InBartWorkshop(s.root.position) ? LodgeLines.BartWorkshop
+                      : s.c.id == "lucien" && OnMoonTerrace(s.root.position) ? LodgeLines.LucienTerrace
+                      : s.c.id == "corin" && InCorinClinic(s.root.position) ? LodgeLines.CorinClinic
+                      : s.c.id == "kesh" && InEastMarket(s.root.position) ? LodgeLines.KeshMarket
+                      : s.c.id == "aurelian" && OnAurelianSteps(s.root.position) ? LodgeLines.AurelianSteps
+                      : s.c.id == "brannoc" && InBrannocBakery(s.root.position) ? LodgeLines.BrannocBakery
+                      : s.c.id == "griff" && InGriffHome(s.root.position) ? LodgeLines.GriffHome
+                      : s.c.id == "ishan" && OnStarPlatform(s.root.position) ? LodgeLines.IshanPlatform
+                      : s.c.id == "elden" && InRingSchool(s.root.position) ? LodgeLines.EldenSchool
+                      : s.c.id == "thane" && InThaneGrove(s.root.position) ? LodgeLines.ThaneGrove
+                      : s.c.id == "finn" && OnFishersDock(s.root.position) ? LodgeLines.FinnDock : LodgeLines.For(s.c.id, tod == Tod.Night);
             if (place != null) pool.AddRange(place);
             placeCount = pool.Count;
             if (s.c.tapLines != null) foreach (var t in s.c.tapLines) pool.Add(new LodgeLines.Line(MoodOf(t), t));
@@ -3151,6 +3328,18 @@ namespace Aetherweave
         static Color Grey(float v) { return new Color(v, v, v, 1f); }
 
         static readonly Dictionary<string, Texture2D> loaded = new Dictionary<string, Texture2D>();
+
+        static readonly Dictionary<string, Texture2D> loadedNormals = new Dictionary<string, Texture2D>();
+
+        /// <summary>The normal map Aetherweave > Graphics made from tex_&lt;name&gt; (Resources/Textures/Lodge3D/nrm_&lt;name&gt;.png), or null.</summary>
+        public static Texture2D LoadNormal(string name)
+        {
+            Texture2D t;
+            if (loadedNormals.TryGetValue(name, out t)) return t;
+            t = Resources.Load<Texture2D>("Textures/Lodge3D/nrm_" + name);
+            loadedNormals[name] = t;
+            return t;
+        }
 
         /// <summary>The artist's texture Resources/Textures/Lodge3D/tex_<name>.png, or null while it hasn't been delivered.</summary>
         public static Texture2D Load(string name)

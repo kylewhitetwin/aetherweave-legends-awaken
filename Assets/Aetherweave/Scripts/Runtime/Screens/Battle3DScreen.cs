@@ -371,6 +371,7 @@ namespace Aetherweave
         float slowMo;                       // a critical hit slows everything for a moment
         // lighting borrowed from the quality settings (given back on close)
         int pixelLights = -1;
+        RenderKit.SceneState renderState;
         readonly List<Light> braziers = new List<Light>();
         // the cinematic bars and dimming during close-ups
         RectTransform barTop, barBottom; Image dimmer; CanvasGroup overheadGroup;
@@ -420,6 +421,7 @@ namespace Aetherweave
             if (sceneLight != null) sceneLight.intensity = sceneLightIntensity;
             if (pixelLights >= 0) QualitySettings.pixelLightCount = pixelLights;
             RenderSettings.ambientLight = ambient;
+            if (renderState != null) { renderState.Restore(); renderState = null; }
             RenderSettings.fog = fog; RenderSettings.fogColor = fogColor; RenderSettings.fogMode = fogMode;
             RenderSettings.fogStartDistance = fogStart; RenderSettings.fogEndDistance = fogEnd;
             if (GameRoot.I != null) GameRoot.I.SetBackdrop(true);
@@ -429,25 +431,11 @@ namespace Aetherweave
         // world
         // =====================================================================
 
-        static Shader LitShader { get { var s = Shader.Find("Legacy Shaders/Diffuse"); return s != null ? s : Shader.Find("Sprites/Default"); } }
-        static Shader UnlitShader { get { return Shader.Find("Sprites/Default"); } }
+        static Shader UnlitShader { get { return RenderKit.SpriteShader; } }
 
-        static Material Lit(Sprite sprite, Color c)
-        {
-            var m = new Material(LitShader);
-            m.color = c;
-            if (sprite != null) { m.mainTexture = sprite.texture; sprite.texture.wrapMode = TextureWrapMode.Repeat; }
-            return m;
-        }
+        static Material Lit(Sprite sprite, Color c) { return RenderKit.Lit(sprite != null ? sprite.texture : null, c); }
 
-        static Material Unlit(Texture tex, Color c, int queue)
-        {
-            var m = new Material(UnlitShader);
-            m.color = c;
-            if (tex != null) m.mainTexture = tex;
-            m.renderQueue = queue;
-            return m;
-        }
+        static Material Unlit(Texture tex, Color c, int queue) { return RenderKit.Unlit(tex, c, queue); }
 
         GameObject Piece(string name, Mesh mesh, Material mat, Transform parent)
         {
@@ -473,6 +461,8 @@ namespace Aetherweave
             // the scene's own light is dimmed while the arena is up; the arena brings its own sun or moon
             sceneLight = Object.FindFirstObjectByType<Light>();
             if (sceneLight != null) { sceneLightIntensity = sceneLight.intensity; sceneLight.intensity = 0f; }
+            renderState = RenderKit.SceneState.Capture(cam);
+            RenderKit.CameraFX(cam, ProtoSettings.Quality, false);
             pixelLights = QualitySettings.pixelLightCount;
             ambient = RenderSettings.ambientLight;
             fog = RenderSettings.fog; fogColor = RenderSettings.fogColor; fogMode = RenderSettings.fogMode;

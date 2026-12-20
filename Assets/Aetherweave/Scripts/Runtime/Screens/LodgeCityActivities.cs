@@ -50,17 +50,79 @@ namespace Aetherweave
             new Vector3(4.6f, 0f, 1.2f), new Vector3(-4.6f, 0f, -1.4f), new Vector3(9f, 0f, -10f), new Vector3(-9.5f, 0f, -12.5f),
             new Vector3(34.5f, 0f, -17f), new Vector3(34.5f, 0f, 4.5f), new Vector3(26f, 0f, 1f),
             new Vector3(-26f, 0f, -6f), new Vector3(-25f, 0f, 9f), new Vector3(-26.5f, 0f, 20f),
-            new Vector3(-12f, 0f, -50f), new Vector3(12f, 0f, -50.5f), new Vector3(2.2f, 0f, -31f),
+            new Vector3(-20.5f, 0f, -50.5f), new Vector3(12f, 0f, -50.5f), new Vector3(2.2f, 0f, -31f),
             new Vector3(38.4f, 0f, 17.4f), new Vector3(-32.6f, 0f, -60.6f), new Vector3(-2.5f, 0f, -38f),
-            new Vector3(32.5f, 0f, -80f), new Vector3(32.5f, 0f, -91f), new Vector3(-4.5f, 0f, 29f), new Vector3(4.5f, 0f, 30.5f)
+            new Vector3(37f, 0.03f, -100f), new Vector3(41f, 0.03f, -64f), new Vector3(-4.5f, 0f, 29f), new Vector3(4.5f, 0f, 30.5f)
         };
 
         static bool Afternoon { get { int h = DateTime.Now.Hour; return h >= 12 && h < 17; } }
 
         /// <summary>Where a hero is right now: his day spot in the morning, his night spot after dark, and for half
         /// the cast an afternoon spot somewhere else in the city.</summary>
+        /// <summary>A hero's personal-area hours (his room, camp, loft, yard...). These win over hangouts and his usual spot.
+        /// The hours themselves are in HeroCityHours (the Profile tab shows them).</summary>
+        static bool PersonalSpot(string id, bool night, out SpotDef sp)
+        {
+            sp = default(SpotDef);
+            if (MatchSpot(id, out sp)) return true;   // today's match at the Great Ball Court
+            if (BathSpot(id, out sp)) return true;   // his bath visit today (LodgeCityBaths)
+            int hour = DateTime.Now.Hour;
+            // Marrek at home in the morning (8:00 to 10:59); Finn fishing off the end of the dock (5:00 to 8:59)
+            if (id == "marrek" && HeroCityHours.IsOut(id)) { sp = new SpotDef(76.6f, 0f, 125.4f, 180f, 0.4f); return true; }
+            if (id == "finn" && HeroCityHours.IsOut(id)) { sp = new SpotDef(99.5f, 0f, 162.6f, 0f, 0.2f); return true; }
+            // Garrick at his forge late in the evening (20:00 to 22:59); Durgan lifting stones in the Carving Yard (13:00 to 15:59)
+            if (id == "garrick" && HeroCityHours.IsOut(id)) { sp = new SpotDef(63.0f, 0f, -33.4f, 90f, 0.4f); return true; }
+            if (id == "durgan" && HeroCityHours.IsOutAt(id, "The Great Bathhouse")) { sp = new SpotDef(34f, 0.6f, -152.4f, 180f, 0.6f); return true; }   // cannonballs at the Great Bathhouse
+            if (id == "durgan" && HeroCityHours.IsOutAt(id, "The Carving Yard")) { sp = new SpotDef(89.5f, 0f, -50.5f, 0f, 1.0f); return true; }
+            // Jasper at home writing in the evening (19:00 to 20:59)
+            if (id == "jasper" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-114.4f, 0f, 2.6f, 0f, 0.4f ); return true; }
+            // Ozric at home over his kettle in the evening (18:00 to 20:59); Toma in his lantern workshop in the morning (9:00 to 11:59)
+            if (id == "ozric" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-56.4f, 0f, -77.6f, 180f, 0.4f ); return true; }
+            if (id == "toma" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-113.4f, 0f, -118.2f, 0f, 0.4f ); return true; }
+            // Brannoc bakes at dawn (5:00 to 6:59); Griff cooks his stew at home (15:00 to 16:59); Ishan on his star platform (21:00 to 22:59)
+            if (id == "brannoc" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-43f, 0f, 163.5f, 180f, 0.4f); return true; }
+            if (id == "griff" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-15.4f, 0f, 164f, 90f, 0.4f); return true; }
+            if (id == "ishan" && HeroCityHours.IsOut(id)) { sp = new SpotDef(148.6f, 2.4f, 164.8f, 0f, 0.3f); return true; }
+            // Bartholomew in his workshop in the quiet morning and the evening; Lucien on his moon terrace at night
+            if (id == "bartholomew" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-40.5f, 0f, -155.5f, 0f, 0.4f); return true; }
+            if (id == "lucien" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-178.4f, CityWallH, 122f, 90f, 0.3f); return true; }
+            // Lumen on his stage in the late afternoon; Caelum dancing in his pavilion into the evening (they share 17:00)
+            if (id == "lumen" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-77f, 0.6f, 166.5f, 180f, 0.6f); return true; }
+            if (id == "caelum" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-67f, 0.15f, 165f, 180f, 1.6f); return true; }
+            // Hildergrant at cards in his parlour after the market closes; Vesper hiding from the midday sun under his arch
+            if (id == "hildergrant" && HeroCityHours.IsOut(id)) { sp = new SpotDef(164.4f, 0f, 4.25f, 90f, 0.4f); return true; }
+            if (id == "vesper" && HeroCityHours.IsOut(id)) { sp = new SpotDef(114.6f, -0.5f, WallZS + 8.45f, 0f, 0.2f); return true; }
+            // Kael's morning drills in his salle; Noct in his bell tower at dusk
+            if (id == "kael" && HeroCityHours.IsOut(id)) { sp = new SpotDef(164f, 0f, -66f, 90f, 0.8f); return true; }
+            if (id == "noct" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-67f, CityWallH, WallZS + 1.6f, 0f, 0.3f); return true; }
+            // Corin opens his clinic in the morning
+            if (id == "corin" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-17f, 0f, -155.6f, 0f, 0.4f); return true; }
+            // Kesh haggles at the east market in the evening; Aurelian sits on his water steps in the afternoon
+            if (id == "kesh" && HeroCityHours.IsOutAt(id, "The Great Bathhouse")) { sp = new SpotDef(26f, 0.6f, -152.4f, 180f, 0.3f); return true; }   // a soak before the market
+            if (id == "kesh" && HeroCityHours.IsOutAt(id, "The East Ring Market")) { sp = new SpotDef(161f, 0f, 32f, 90f, 0.5f); return true; }
+            if (id == "aurelian" && HeroCityHours.IsOut(id)) { sp = new SpotDef(174.6f, 0f, 65f, 270f, 0.3f); return true; }
+            // Elden teaches at the school in the morning (9:00 to 10:59); Thane tends his grove at dawn (5:00 to 6:59)
+            if (id == "elden" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-167.9f, 0.4f, 11f, 90f, 0.3f); return true; }
+            if (id == "thane" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-175.6f, 0f, 53f, 270f, 0.4f); return true; }
+            // Linden waters his herb garden in the west fields early in the morning (5:00 to 7:59)
+            if (id == "rowan" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-201.6f, 0f, -29f, 270f, 0.5f ); return true; }
+            // Hector closes up the gate at dusk (17:00 to 19:59) in his warden's room in the gatehouse
+            if (id == "hector" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-9.6f, 0f, -49.6f, 90f, 0.4f ); return true; }
+            // Bram trains in his yard on the mainland at dawn (5:00 to 7:59)
+            if (id == "bram" && HeroCityHours.IsOut(id)) { sp = new SpotDef(BramRing.x - 1f, 0f, BramRing.z, 90f, 0.6f ); return true; }
+            // Pip is in his loft at bedtime (20:00 to 21:59), finding reasons not to sleep
+            if (id == "pip" && HeroCityHours.IsOut(id)) { sp = new SpotDef(38.6f, LoftY, -35.6f, 200f, 0.4f ); return true; }
+            // Reyn keeps watch from his island camp late at night (21:00 to 4:59)
+            if (id == "reyn" && night && HeroCityHours.IsOut(id)) { sp = new SpotDef(ReynIsle.x + 1.5f, 0f, ReynIsle.z + 1.2f, 230f, 0.4f ); return true; }
+            // Tezca spends the evening (17:00 to 19:59) in his room, practising speeches at the mirror
+            if (id == "tezca" && !night && HeroCityHours.IsOut(id)) { sp = new SpotDef(27.4f, 0f, 87.6f, 250f, 0.5f ); return true; }
+            return false;
+        }
+
         static SpotDef RoutineSpot(string id, bool night)
         {
+            SpotDef ps;
+            if (PersonalSpot(id, night, out ps)) return ps;
             var sp = Spot(id, night);
             if (night || !Afternoon) return sp;
             int hash = 0;

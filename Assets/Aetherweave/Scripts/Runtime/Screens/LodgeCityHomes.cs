@@ -18,9 +18,12 @@ namespace Aetherweave
         /// <summary>The name of the room you're in, if any (checked before the district names).</summary>
         string RoomName(Vector3 p)
         {
+            // the smallest named area you're in wins (a workshop inside a quarter, a camp inside its lagoon)
+            NamedRoom best = null;
             foreach (var r in namedRooms)
-                if (p.y > r.y0 && p.y < r.y1 && r.area.Contains(new Vector2(p.x, p.z))) return r.name;
-            if (p.x > 100f) return "Chinampa Fields";
+                if (p.y > r.y0 && p.y < r.y1 && r.area.Contains(new Vector2(p.x, p.z)) && (best == null || r.area.width * r.area.height < best.area.width * best.area.height)) best = r;
+            if (best != null) return best.name;
+            if (p.x > 190f) return "Chinampa Fields";
             return null;
         }
 
@@ -55,10 +58,13 @@ namespace Aetherweave
             LBlock("Lintel", mWood, hs, -0.95f, 0.95f, 2.42f, 2.68f, -0.2f, 0.02f, 1f);
             if (w > 3.6f) { WindowFrame(hs, -hw + 0.95f, 2.3f); WindowFrame(hs, hw - 0.95f, 2.3f); }
             // inside: bed at the back left, table at the back right, a shelf, a rug, a lamp
+            bool workshop = owner == "potter" || owner == "weaver" || owner == "lanterns" || owner == "feathers" || owner == "jeweller" || owner == "garrick" || owner == "nets" || owner == "bartholomew" || owner == "hildergrant" || owner == "kael";
             float bx = -hw + t + 1.0f;
+            if (!workshop) {
             LBlock("Bed", mWood, hs, bx - 0.8f, bx + 0.8f, 0f, 0.45f, d - t - 2.2f, d - t - 0.1f, 1f, true);
             LBlock("Blanket", mCloth, hs, bx - 0.78f, bx + 0.78f, 0.45f, 0.55f, d - t - 1.7f, d - t - 0.12f, 1f);
             LBlock("Pillow", Lit(CityTex.Plaster(), C(240, 228, 206)), hs, bx - 0.55f, bx + 0.55f, 0.45f, 0.62f, d - t - 2.15f, d - t - 1.75f, 1f);
+            }
             float tx = hw - t - 1.0f;
             LBlock("Table", mWood, hs, tx - 0.6f, tx + 0.6f, 0f, 0.8f, d - t - 1.6f, d - t - 0.6f, 1f, true);
             Round("Stool", mWood, hs, hs.TransformPoint(new Vector3(tx - 0.2f, 0f, d - t - 2.0f)), 0.22f, 0.46f, 10, 1f);
@@ -69,6 +75,67 @@ namespace Aetherweave
             // the owner's own things
             switch (owner)
             {
+                case "potter":   // a wheel, a kiln in the back corner, shelves of drying pots, a lump of clay
+                    QuarterProps.Potter(this, hs, hw, d, t);
+                    break;
+                case "weaver":   // a backstrap loom, dye vats, lengths of cloth hung from the beams
+                    QuarterProps.Weaver(this, hs, hw, d, h, t);
+                    break;
+                case "feathers":   // baskets of plumes by colour, a half-made headdress, the worktable
+                    QuarterProps.Feathers(this, hs, hw, d, h, t);
+                    break;
+                case "jeweller":   // a little furnace, jade and gold on the bench, a banded chest
+                    QuarterProps.Jeweller(this, hs, hw, d, h, t);
+                    break;
+                case "nets":   // the net-mender's: nets hung and heaped, floats on a string, a half-mended net on the bench
+                    QuarterProps.Nets(this, hs, hw, d, h, t);
+                    break;
+                case "marrek":   // a sea chest, carved boats, a map of the lake, his father's compass
+                    QuarterProps.Marrek(this, hs, hw, d, h, t, tx);
+                    break;
+                case "kael":   // his fencing salle
+                    QuarterProps.Kael(this, hs, hw, d, h, t, tx);
+                    break;
+                case "hildergrant":   // his card parlour
+                    QuarterProps.Hildergrant(this, hs, hw, d, h, t, tx);
+                    break;
+                case "bartholomew":   // his armourer's workshop
+                    QuarterProps.Bartholomew(this, hs, hw, d, h, t, tx);
+                    break;
+                case "corin":   // his clinic: a cot for patients, bandages, yarrow drying, salves, a wash basin
+                    QuarterProps.Corin(this, hs, hw, d, h, t, tx);
+                    break;
+                case "kesh":   // backgammon mid-game, a teapot, cloth from the night market, a scale
+                    QuarterProps.Kesh(this, hs, hw, d, h, t, tx);
+                    break;
+                case "aurelian":   // shells and sea glass, a jug of cold water, the crown-cloth he won't wear, a rain chime
+                    QuarterProps.Aurelian(this, hs, hw, d, h, t, tx);
+                    break;
+                case "brannoc":   // his bakery: the oven, loaves on a rack, flour sacks, his grandmother's recipes
+                    QuarterProps.Brannoc(this, hs, hw, d, h, t, tx);
+                    break;
+                case "griff":   // barrels, a stew pot, mugs, his old shield
+                    QuarterProps.Griff(this, hs, hw, d, h, t, tx);
+                    break;
+                case "ishan":   // star charts, stick charts, cold tea, a pastry, a paddle
+                    QuarterProps.Ishan(this, hs, hw, d, h, t, tx);
+                    break;
+                case "thane":   // acorns, seedlings on the sill, his oakwarden's staff, a bark map of the old grove
+                    QuarterProps.Thane(this, hs, hw, d, h, t, tx);
+                    break;
+                case "elden":   // books and slates, a copying desk, ink
+                    QuarterProps.Elden(this, hs, hw, d, h, t, tx);
+                    break;
+                case "garrick":   // his forge: the hearth, bellows, an anvil on a stump, tools on the wall
+                    QuarterProps.Garrick(this, hs, hw, d, h, t);
+                    break;
+                case "jasper":   // quills, ink, stacks of paper, letters on a string, a wide hat by the door
+                    QuarterProps.Jasper(this, hs, hw, d, h, t, tx);
+                    break;
+                case "ozric":   // a kettle on the boil, jars of leaves and worse, a toad who has seen things
+                    QuarterProps.Ozric(this, hs, hw, d, h, t, tx);
+                    break;
+                case "lanterns":   // Toma's workshop: lanterns everywhere, frames and paper on the table
                 case "toma":   // a lantern maker: frames and paper on the table, lanterns hung from the beams
                     for (int k = 0; k < 4; k++)
                     {
@@ -77,6 +144,11 @@ namespace Aetherweave
                     }
                     LBlock("PaperStack", Lit(CityTex.Plaster(), C(244, 232, 205)), hs, tx - 0.4f, tx + 0.1f, 0.8f, 0.9f, d - t - 1.4f, d - t - 0.9f, 1f);
                     LBlock("Frames", mWood, hs, tx + 0.15f, tx + 0.5f, 0.8f, 1.15f, d - t - 1.35f, d - t - 1.0f, 1f);
+                    if (owner == "lanterns")
+                    {
+                        LookAt("Look at the lanterns", hs.TransformPoint(new Vector3(0f, 0f, d * 0.45f)), "Lanterns hung from every beam, half of them still unpainted. Each finished one has a little fox in the corner.");
+                        LookAt("Look at the paper and frames", hs.TransformPoint(new Vector3(tx - 0.2f, 0f, d - t - 2.2f)), "Stacks of bark paper and bundles of thin reed frames. There's glue on everything, the bench included.");
+                    }
                     break;
                 case "vesper":   // candles, a writing desk of letters, dark drapes
                     LBlock("Drape", Lit(CityTex.Cloth(), C(70, 40, 90)), hs, -hw + t + 0.02f, -hw + t + 0.06f, 0.6f, h - 0.35f, 2.9f, d - t - 2.4f, 1f);
@@ -100,7 +172,8 @@ namespace Aetherweave
             // its name, for the place title when you step in
             var c0 = hs.TransformPoint(new Vector3(-hw, 0f, 0f)); var c1 = hs.TransformPoint(new Vector3(hw, 0f, d));
             var who = Game.DB.Character(owner);
-            NameRoom((who != null ? who.ShortName : owner) + "'s Home", Mathf.Min(c0.x, c1.x) + 0.2f, Mathf.Max(c0.x, c1.x) - 0.2f, Mathf.Min(c0.z, c1.z) + 0.2f, Mathf.Max(c0.z, c1.z) - 0.2f);
+            string roomName = owner == "potter" ? "The Potter's Workshop" : owner == "weaver" ? "The Weaver's Workshop" : owner == "lanterns" ? "Toma's Lantern Workshop" : owner == "feathers" ? "The Feather-worker's" : owner == "jeweller" ? "The Jeweller's" : owner == "garrick" ? "Garrick's Forge" : owner == "nets" ? "The Net-mender's" : owner == "brannoc" ? "Brannoc's Bakery" : owner == "corin" ? "Corin's Clinic" : owner == "bartholomew" ? "Bartholomew's Workshop" : owner == "hildergrant" ? "Hildergrant's Parlour" : owner == "kael" ? "Kael's Salle" : (who != null ? who.ShortName : owner) + "'s Home";
+            NameRoom(roomName, Mathf.Min(c0.x, c1.x) + 0.2f, Mathf.Max(c0.x, c1.x) - 0.2f, Mathf.Min(c0.z, c1.z) + 0.2f, Mathf.Max(c0.z, c1.z) - 0.2f);
         }
 
         // ---------- the bathhouse: east bank, x -28.6..-22, z -29.2..-23, door on the north-west ----------
@@ -123,7 +196,7 @@ namespace Aetherweave
             LBlock("Floor", mTile, s, x0 + t, x1 - t, 0f, 0.03f, z0 + t, z1 - t, 2f);
             // a stone pool with warm water, and the steam rising off it
             LBlock("PoolRim", mStone, s, -26.4f, -22.6f, 0f, 0.55f, -28.6f, -25.6f, 1f, true);
-            var water = Piece("PoolWater", Meshes.FlatQuad(3.5f, 2.7f), mWater, s);
+            var water = Piece("PoolWater", Meshes.FlatQuad(3.5f, 2.7f), mPool, s);
             water.transform.position = new Vector3(-24.5f, 0.5f, -27.1f);
             for (int k = 0; k < 3; k++)
             {
@@ -147,10 +220,11 @@ namespace Aetherweave
 
         // ---------- the chinampa trip: a pier on the market's east edge, a canoe out to the fields ----------
 
-        static readonly Vector3 FarmPier = new Vector3(45.6f, 0f, -20f), FarmLanding = new Vector3(106.6f, -1.2f, 0f);
+        static readonly Vector3 FarmPier = new Vector3(45.6f, 0f, -20f), FarmLanding = new Vector3(201f, -1.2f, -9.6f);   // on the first field, by its dock on the south side (20 Dec)
         static readonly Vector3[] FarmRoute =
         {
-            new Vector3(46.4f, -1.45f, -21.6f), new Vector3(62f, -1.45f, -16f), new Vector3(84f, -1.45f, -6f), new Vector3(103.6f, -1.45f, -0.6f)
+            // along the lane south of the East Causeway, out through the East gate's water gate, round to the field's dock
+            new Vector3(46.4f, -1.45f, -21.6f), new Vector3(56f, -1.45f, -20f), new Vector3(186f, -1.45f, -20f), new Vector3(199f, -1.45f, -17.5f), new Vector3(201f, -1.45f, -14.6f)
         };
 
         void ChinampaTrip(Transform root)
@@ -165,25 +239,25 @@ namespace Aetherweave
             var boat = canoes[canoes.Count - 1];
             boat.route = FarmRoute; boat.dockA = FarmPier; boat.dockB = FarmLanding; boat.yawA = 90f; boat.yawB = 270f; boat.trip = "To the chinampa fields";
             // the landing field (row 3, column 0 of the east fields: x 105..125, z -11..11) can be walked on
-            Barrier(105f, 125f, -1.8f, -1.2f, -11f, 11f);
-            Barrier(104.7f, 105f, -1.2f, 0.4f, -11f, -1.4f); Barrier(104.7f, 105f, -1.2f, 0.4f, 1.4f, 11f);
-            Barrier(125f, 125.3f, -1.2f, 0.4f, -11f, 11f);
-            Barrier(105f, 125f, -1.2f, 0.4f, -11.3f, -11f); Barrier(105f, 125f, -1.2f, 0.4f, 11f, 11.3f);
-            Block("FarmDock", mWood, s, 103.2f, 105.6f, -1.5f, -1.15f, -1.4f, 1.4f, 1f);
+            Barrier(195f, 215f, -1.8f, -1.2f, -11f, 11f);
+            Barrier(194.7f, 195f, -1.2f, 0.4f, -11f, -10f); Barrier(194.7f, 195f, -1.2f, 0.4f, -6f, 11f);   // open where the East Causeway's steps come down
+            Barrier(215f, 215.3f, -1.2f, 0.4f, -11f, 11f);
+            Barrier(195f, 199f, -1.2f, 0.4f, -11.3f, -11f); Barrier(203f, 215f, -1.2f, 0.4f, -11.3f, -11f); Barrier(195f, 215f, -1.2f, 0.4f, 11f, 11.3f);   // open at the dock
+            Block("FarmDock", mWood, s, 199f, 203f, -1.5f, -1.15f, -13.8f, -10.6f, 1f);
             // a farmer's hut, rows of flowers, a little field shrine
-            LBlock("Hut", mPlaster, s, 115f, 119f, -1.2f, 1.6f, 6f, 9.5f, 2f, true);
-            LBlock("HutRoof", mStraw ?? mWood, s, 114.6f, 119.4f, 1.6f, 2.2f, 5.6f, 9.9f, 1.5f);
-            LBlock("HutDoor", Lit(null, C(26, 18, 14)), s, 116.4f, 117.6f, -1.2f, 0.8f, 5.97f, 6.0f, 1f);
+            LBlock("Hut", mPlaster, s, 205f, 209f, -1.2f, 1.6f, 6f, 9.5f, 2f, true);
+            LBlock("HutRoof", mStraw ?? mWood, s, 204.6f, 209.4f, 1.6f, 2.2f, 5.6f, 9.9f, 1.5f);
+            LBlock("HutDoor", Lit(null, C(26, 18, 14)), s, 206.4f, 207.6f, -1.2f, 0.8f, 5.97f, 6.0f, 1f);
             for (int row = 0; row < 4; row++)
                 for (int k = 0; k < 7; k++)
-                    Flowers(s, new Vector3(108.5f + k * 2.2f, -1.2f, -8.5f + row * 1.6f), 900 + row * 10 + k);
-            LBlock("ShrineBase", mStone, s, 121.4f, 122.6f, -1.2f, -0.2f, -1.6f, -0.4f, 1f, true);
-            LBlock("ShrineTop", mJade ?? mStone, s, 121.5f, 122.5f, -0.2f, 0.6f, -1.5f, -0.5f, 1f, true);
-            Brazier(s, new Vector3(110f, -1.2f, 4f), 1.0f);
-            AddSeat(new Vector3(112.5f, -0.75f, 5.2f), 0f);
-            LBlock("Bench", mWood, s, 111.5f, 113.5f, -1.2f, -0.75f, 5f, 5.4f, 1f, true);
+                    Flowers(s, new Vector3(198.5f + k * 2.2f, -1.2f, -8.5f + row * 1.6f), 900 + row * 10 + k);
+            LBlock("ShrineBase", mStone, s, 211.4f, 212.6f, -1.2f, -0.2f, -1.6f, -0.4f, 1f, true);
+            LBlock("ShrineTop", mJade ?? mStone, s, 211.5f, 212.5f, -0.2f, 0.6f, -1.5f, -0.5f, 1f, true);
+            Brazier(s, new Vector3(200f, -1.2f, 4f), 1.0f);
+            AddSeat(new Vector3(202.5f, -0.75f, 5.2f), 0f);
+            LBlock("Bench", mWood, s, 201.5f, 203.5f, -1.2f, -0.75f, 5f, 5.4f, 1f, true);
             // the farmer working his field
-            PlaceCitizen(s, "farmer_deer", new Vector3(114f, -1.2f, -3f), 2f);
+            PlaceCitizen(s, "farmer_deer", new Vector3(204f, -1.2f, -3f), 2f);
         }
     }
 }

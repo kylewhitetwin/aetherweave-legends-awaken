@@ -186,6 +186,7 @@ namespace Aetherweave
             fillLight.type = LightType.Directional; fillLight.color = look.fill; fillLight.intensity = look.fillInt;
             fillGo.transform.rotation = Quaternion.Euler(30f, look.sunYaw + 180f, 0f);
             RenderSettings.ambientLight = look.ambient;
+            if (RenderKit.Urp) RenderKit.SetAmbient(look.ambient * 1.1f, look.ambient, look.ambient * 0.75f);   // URP reads the ambient probe
             RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Linear;
             RenderSettings.fogColor = look.fog;
             RenderSettings.fogStartDistance = look.fogStart; RenderSettings.fogEndDistance = look.fogEnd;
@@ -236,10 +237,7 @@ namespace Aetherweave
 
         Material LitTex(Texture tex, Color c)
         {
-            var m = new Material(LitShader);
-            m.color = c;
-            if (tex != null) { m.mainTexture = tex; tex.wrapMode = TextureWrapMode.Repeat; }
-            return m;
+            return RenderKit.Lit(tex, c);
         }
 
         /// <summary>A brazier (or lantern) with a flickering flame and a warm point light.</summary>
@@ -284,7 +282,7 @@ namespace Aetherweave
             Material m = null;
             if (ProtoSettings.Quality > 0 && ReflectShader != null && (map == null || map.reflections))
             {
-                m = new Material(ReflectShader);
+                m = RenderKit.Ready && RenderKit.Refs.reflect != null ? new Material(RenderKit.Refs.reflect) : new Material(ReflectShader);
                 m.color = c;
                 if (tex != null) { m.mainTexture = tex; tex.wrapMode = TextureWrapMode.Repeat; }
                 m.SetFloat("_Strength", strength);
@@ -882,7 +880,7 @@ namespace Aetherweave
         {
             get
             {
-                if (!reflectLooked) { reflectLooked = true; reflectShader = Shader.Find("Aetherweave/PlanarReflection"); }
+                if (!reflectLooked) { reflectLooked = true; reflectShader = Shader.Find(RenderKit.Urp ? "Aetherweave/PlanarReflectionURP" : "Aetherweave/PlanarReflection"); }
                 return reflectShader != null && reflectShader.isSupported ? reflectShader : null;
             }
         }
@@ -950,7 +948,7 @@ namespace Aetherweave
             var e = cam.transform.eulerAngles;
             reflCam.transform.eulerAngles = new Vector3(-e.x, e.y, e.z);
             GL.invertCulling = true;
-            reflCam.Render();
+            RenderKit.RenderTo(reflCam, reflRT);
             GL.invertCulling = false;
         }
     }

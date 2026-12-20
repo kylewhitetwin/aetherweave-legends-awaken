@@ -24,9 +24,9 @@ namespace Aetherweave
             var lakeTex = CityTex.Load("water_lake") ?? CityTex.Water();
             rippleMat = Unlit(lakeTex, new Color(Shade, Shade, Shade, Quality == 0 ? 0f : 0.28f), 2501);
             rippleMat.mainTextureScale = new Vector2(1.7f, 1.7f);
-            if (Quality >= 1)
+            if (Quality >= 1 && !urpWater)   // URP's water makes its own ripples
             {
-                var rip = Piece("LakeRipple", Meshes.Disc(300f, 64, 6f, 4), rippleMat, r);
+                var rip = Piece("LakeRipple", Meshes.Disc(820f, 128, 6f, 10), rippleMat, r);
                 rip.transform.position = new Vector3(0, -1.585f, 0);
             }
 

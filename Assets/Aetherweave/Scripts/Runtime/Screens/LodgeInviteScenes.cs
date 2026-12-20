@@ -12,6 +12,41 @@ namespace Aetherweave
     /// </summary>
     public partial class LodgeCityScreen
     {
+        /// <summary>Bram's dawn-training scene; extra (if given) goes in after his sixth line.</summary>
+        static string[] BramYard(string extra = null)
+        {
+            var l = new List<string>
+            {
+                "~The lake is grey and still. Bram is already in the sand ring, punching the dummy so hard it hums.",
+                "H:You came! Nobody comes at dawn. Durgan says dawn is a rumour.",
+                "~He tosses you the little practice club from the rack.",
+                "S:Right. Feet wide. Wider. Guard up. No, your other up.",
+                "~He drills you through block and step, over and over, until the sun clears the water. Every time you get it right, he whoops like you've won a title.",
+                "H:Look at that form! Did you see that? Nobody saw that. I'll tell everyone.",
+                "~You both drop onto the sand by the cold pool, steaming. He stretches out his arms, and the low sun lights up a whole map of old scars.",
+                "N:Every one of these has a story. Want them? ...You're getting them.",
+                "H:This one's my first fight. Kid from the reed boats. He bit me. Biting's not allowed. I still think about it.",
+                "E:This one's Ma. Squash knife. I was stealing squash. She says it taught me patience. It taught me to steal faster.",
+                "N:These three are the Pit. Three summers, three scars. One a summer, like rings in a tree.",
+                "~He stops. There's one more, long and ragged, across his left shoulder. He covers it with his hand.",
+                "N:That one... later.",
+                "?He picks up the practice club. \"One more round before breakfast?\"|Ask about the scar.|One more round.",
+                "1>~You don't pick up the club. You just look at his shoulder.",
+                "1>U:You really don't let anything go, do you?",
+                "2>~You take one more round. He goes easy on you, and you both know it, and neither of you says so.",
+                "2>~When it's done, he sits back down and rests his hand on his shoulder for a long while.",
+                "S:The market. The day the beasts came. A tapir came through the stalls, mad with fear, straight at Pip.",
+                "S:I got in the way. It hit me instead of him. Pip doesn't know. Don't tell him. He'd make it his fault.",
+                "N:That's why I train out here at dawn. Nobody watches. Nobody sees the arm doesn't go all the way up.",
+                "~He rolls the shoulder, slowly, and winces.",
+                "H:But you saw. And you didn't make a face. That's good. That's a good corner-man face.",
+                "~The sun is fully up now. Behind you, the city's breakfast fires are starting.",
+                "H:Same time tomorrow? I'll go easy on you. I won't. But I'll say I did.",
+            };
+            if (extra != null) l.Insert(6, extra);
+            return l.ToArray();
+        }
+
         static HangLine[] Sc(string who, params string[] lines)
         {
             var list = new HangLine[lines.Length];
@@ -115,6 +150,32 @@ namespace Aetherweave
                     "N:Father used to bring me up here when I was little. Before the council, before the wheel. Just us and the sun.",
                     "S:He doesn't come anymore. So it was nice. Having someone to show it to again.",
                     "H:Same time tomorrow? I'll bring four cakes. I'll only eat one on the way. Two.") },
+                // his own room (approved 20 Dec; the "Tezca's room: lines and scene for approval" doc)
+                { "tezca_room", Sc("tezca",
+                    "~Tezca opens the door before you can knock twice. He's wearing the jaguar cloak. Most of it is on the floor behind him.",
+                    "E:Weaver! You came. I was, um. Tidying.",
+                    "~He kicks a sandal under the bed. It skids straight out the other side.",
+                    "H:Okay, I wasn't tidying. But I was thinking about tidying. That's the first step.",
+                    "H:Sit anywhere. Not there. That's where the tamale was. Is. Sorry.",
+                    "~The hummingbird zips to the front of her cage and hovers, staring at you.",
+                    "H:That's Huitzi. She's deciding if she likes you. ...She does. She only does the hover for people she likes.",
+                    "~He shrugs off the cloak and folds it carefully, the way you'd fold a flag.",
+                    "N:This was Father's. He wore it the day he became Grand Chief. When I was little I used to hide inside it at feasts.",
+                    "S:One day it's supposed to fit me. I keep checking. It doesn't yet.",
+                    "~He crosses to the mirror and squares his shoulders.",
+                    "S:People of Tonatitlan. I, Tezca, rising sun of the Jade Canopy, stand before you to... to...",
+                    "E:I always get stuck there. What does a ruler say after \"stand before you\"? Father always knows.",
+                    "~He sits on the edge of the bed and pulls a crumpled sheet from the desk drawer.",
+                    "D:I write him a letter every night. Saying sorry for the wheel. I never get past the first line.",
+                    "N:Because I'm not sorry you came. I'm sorry I went behind his back. Those are different, and I don't know how to say both.",
+                    "?He turns the letter over in his hands. \"What should I do?\"|Give him the letter.|Tell him yourself.",
+                    "1>S:Just... give it to him. Unfinished. So he knows I tried.",
+                    "1>N:You're right. If I wait till it's perfect, I'll be Father's age before he reads it.",
+                    "2>U:Out loud? To his face? With his eyebrows doing the thing?",
+                    "2>S:...Yes. You're right. A letter is just me hiding behind a piece of paper. I've done enough hiding.",
+                    "~He smooths the letter flat and tucks it under the sun medallion, where he'll see it in the morning.",
+                    "H:Thanks, Weaver. You always make the scary thing sound possible.",
+                    "H:Next time you visit, I'll have the floor cleared. Probably. Some of it.") },
                 { "fav_tezca", Sc("tezca",
                     "~Tezca leads you round the back of the summit to a narrow ledge just below the Sunwheel room. You'd never have known it was there.",
                     "H:This is it. My place. Not many people know about it. Ollin does. And now you.",
@@ -134,6 +195,24 @@ namespace Aetherweave
 
             d["toma"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The potters' quarter" doc); the choice is just a moment
+                { "toma_workshop", Sc("toma",
+                    "~Toma's workshop is bright with morning light through a hundred paper lanterns. He's already at the bench with two empty frames.",
+                    "H:You came! Good. Today you're making one. Don't argue, I've already cut your paper.",
+                    "~He shows you how to bend the reed into a ring, tie it with thread, and stretch the bark paper over it without tearing.",
+                    "N:Gently. Paper remembers every crease. Like people. So don't crease it unless you mean it.",
+                    "~Your first try tears. So does your second. Toma pretends not to notice and hands you a third sheet.",
+                    "E:My grandmother made me do forty before she'd let me sell one. Forty! I cried at twelve. Then I cried again the day it finally worked.",
+                    "~The third one holds. He claps so hard the hanging lanterns sway.",
+                    "H:There! Now it needs a mark. Every lantern-maker has one. Mine's the little fox. Grandmother's was a willow leaf.",
+                    "N:She said a mark isn't a signature. It's a promise. Wherever this light goes, someone made it on purpose.",
+                    "?He holds out a brush. \"What will yours be?\"|A little sun.|A little fox, like yours.",
+                    "1>~You paint a small round sun with uneven rays. Toma studies it very seriously.",
+                    "1>H:A sun. For the Sunwheel. And for the light. ...That's a good mark. That's a very good mark.",
+                    "2>~You paint a little fox in the corner. It's wobbly, and its tail is enormous. Toma goes very quiet.",
+                    "2>E:That's... my fox. You put my fox on yours. ...I'm not crying. It's the glue fumes.",
+                    "N:I'll hang it by the door. Then everyone who comes in sees yours first.",
+                    "~When you leave, there's a new lantern by the door, and he's already telling a customer you made it.") },
                 { "tavern", Sc("toma",
                     "~Toma arrives with a lantern under one arm and a cloth bundle under the other.",
                     "H:I brought dumplings. I know it's a tavern. I know they have food. I panicked.",
@@ -220,6 +299,19 @@ namespace Aetherweave
 
             d["kael"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Kael and Noct: personal areas")
+                { "kael_drills", Sc("kael",
+                    "~Morning light falls across the floor. Kael moves through his drills in silence, each step exactly where the last one was.",
+                    "N:Weaver. You're early. Good. Take a practice blade. The light one.",
+                    "~He shows you a stance, then adjusts your elbow by an inch, without a word.",
+                    "N:In Seville, my maestro said: a duel is a conversation. Most people talk too much.",
+                    "N:I liked that. I've never been good at the other kind of conversation.",
+                    "?He lowers his blade and waits.|Again.|You're doing fine at this one.",
+                    "1>N:Good. Feet first. Then the blade. Then, eventually, the talking.",
+                    "2>~He looks at you for a long moment.",
+                    "2>H:...Thank you. That's kind. I'll try to deserve it.",
+                    "~He hangs the blades back on the rack, in order, and pours two cups of very strong coffee.",
+                    "N:Here. It's terrible. Drink it anyway. Same time tomorrow.") },
                 { "tavern", Sc("kael",
                     "~Kael takes the seat with his back to the wall and a clear view of the door. Habit.",
                     "N:Here.",
@@ -329,6 +421,29 @@ namespace Aetherweave
 
             d["rowan"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Linden's herb garden" doc): the porter died; his family is gone; the choice changes nothing later
+                { "linden_garden", Sc("rowan",
+                    "~The garden is dark and cool. Linden is kneeling by the night bed with a little lamp, the fledgling's basket in his lap.",
+                    "H:You came! Good. They're about to open. And someone needs a new splint, and I need four hands.",
+                    "~He shows you how to hold the fledgling: one hand under, one loosely over. It's warm, and furious, and weighs almost nothing.",
+                    "N:Gently. Not too tight. Bones need a hug, not a fist.",
+                    "~He unwinds the old splint, sets two fresh reeds along the wing and binds them with a strip of cotton, humming the whole time. The bird stops struggling to listen.",
+                    "H:There. Three more days and you can try flying. Not before. I mean it.",
+                    "~Beside you, the first bud on the night bed loosens, then opens all at once into a white star. Then another. Then the whole bed, one after another, like someone lighting lamps.",
+                    "N:My mother grew these by our door. She said they open at night for the ones who can't sleep.",
+                    "~He watches them for a long time. His ears go down.",
+                    "S:Weaver... at the market, when the beasts came. I bandaged eleven people. I counted.",
+                    "D:There was a twelfth. A porter. I couldn't stop the bleeding. I wasn't strong enough. I'm not strong enough for what's coming.",
+                    "~The fledgling shifts in your hands and settles.",
+                    "?He looks at you, eyes bright in the lamplight. \"What if I can't save everyone?\"|You can't. Nobody can.|You saved eleven.",
+                    "1>N:...No. Nobody can. Not even Corin. Not even my mother.",
+                    "1>S:Then I'll save the ones I can. And I'll remember the ones I couldn't. That's what she did.",
+                    "2>U:Eleven. ...I never counted them that way. I only counted the one.",
+                    "2>H:Eleven people went home. ...Okay. I'll count it that way tomorrow too.",
+                    "N:A healer doesn't need to be strong. Just steady. Just there. I said that once. I think I need to hear it more than say it.",
+                    "~He takes the fledgling back and tucks it into its moss. It's already asleep.",
+                    "H:Come back tomorrow? The splint needs checking. And the flowers do this every night. They never get tired of it.",
+                    "~When you leave, he's still kneeling by the white flowers with his lamp, whispering something to them you're not meant to hear.") },
                 { "tavern", Sc("rowan",
                     "~Linden arrives with a sprig of mint tucked behind one ear and a little clay pot in his hands.",
                     "H:I hope Griff won't mind. The basil on the windowsill looked lonely, so I brought it a friend.",
@@ -404,6 +519,33 @@ namespace Aetherweave
 
             d["pip"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Pip's stable loft" doc; "mope" changed to "cry", the dragon made Quetzalcoatl and the tower answer dropped: one path)
+                { "pip_loft", Sc("pip",
+                    "~Pip's head pops out of the hay before you reach the top of the stair. He's already in his nightshirt, with his helmet on.",
+                    "H:Weaver! Tick. You're home. Everyone's home. I checked twice.",
+                    "E:The helmet's for safety. In case of... ceilings.",
+                    "~He pats the hay beside him. A goat bleats downstairs, offended by something.",
+                    "~On the shelf by the bed sits a little wooden rabbit, burnt black down one side. He sees you looking.",
+                    "N:That's from home. My village. Up in the hills. It was on our door. My father carved it.",
+                    "D:When the beasts came, everything burned. Sir Bartholomew found me in the ditch by the road. That's all I brought. Just the rabbit.",
+                    "D:Sometimes I can't remember what the door looked like. Only the rabbit. Is that bad?",
+                    "~He picks up the jar of soil and turns it over in his paws.",
+                    "N:Hill soil's darker than lake soil. Smells different too. I smell it when I can't sleep. ...Don't tell Kesh.",
+                    "~His ears droop. Then he sits up straight and shoves the jar back on the shelf.",
+                    "A:No. Knights don't cry. Knights do STORIES.",
+                    "~He grabs the picture book and flips straight to the worn-out page.",
+                    "H:Okay. There's Quetzalcoatl, and a knight, and a tower, and the knight wins. That's the whole story. It's the best story.",
+                    "~He holds up the wooden sword and points it at you.",
+                    "H:You be Quetzalcoatl. I'm the knight. Obviously.",
+                    "~You flap your arms like great feathered wings and stomp across the hay. Downstairs, every hen panics at once.",
+                    "H:RAAAH! I mean, halt, mighty Quetzalcoatl! Sir Pip, defender of... the loft!",
+                    "~He bonks you on the nose with the wooden sword, very gently, and you collapse dramatically into the hay.",
+                    "H:The knight wins! He always wins. Even when he's small. ESPECIALLY when he's small.",
+                    "~He flops back into the hay, out of breath and grinning.",
+                    "N:Bartholomew told me about the Quetzalcoatl. He seems scary, but I think he is good. Like a knight. And knights make the best stories.",
+                    "E:You were a terrible Quetzalcoatl. But that's fine. It's the best story anyway.",
+                    "~By the time you climb down the stair, he's asleep with the book on his chest and the helmet still on.",
+                    "~On the beam above him, tonight's tick beside your name has been drawn extra big.") },
                 { "tavern", Sc("pip",
                     "~Pip arrives in full armor, helmet under his arm, and sits up very straight.",
                     "H:Knights eat at taverns all the time in the stories! I wanted to practise.",
@@ -479,6 +621,19 @@ namespace Aetherweave
 
             d["bartholomew"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Bartholomew and Lucien: personal areas")
+                { "bart_workshop", Sc("bartholomew",
+                    "~The workshop smells of oil and leather. Bartholomew is bent over a dented breastplate, tapping it smooth.",
+                    "N:Weaver. Good. Hold this steady. Both hands. It won't bite.",
+                    "~You hold the plate. He works the dent out with small, patient strokes.",
+                    "S:This belonged to a young guard. He took a blow meant for a child at the market. The plate held.",
+                    "S:That's all armour is for. To hold, so someone else can stand.",
+                    "?He finishes and runs a thumb over the mended spot.|You're good at this.|Who mends your armour?",
+                    "1>N:I've had practice. Too much of it, for a while. Now I mend what I'm proud of.",
+                    "2>~He is quiet for a moment.",
+                    "2>N:No one, for a long time. Pip has started trying. He's very bad at it. I let him.",
+                    "~He sets the plate on the rack, ties on its scrap of cloth, and nods once.",
+                    "H:Thank you, Weaver. Come back when something of yours is broken. Or when nothing is.") },
                 { "tavern", Sc("bartholomew",
                     "~Bartholomew sets his shield against the wall within reach, then sits. Even off duty, he sits like a sentry.",
                     "N:A plain table and a hot meal. In my homeland we called this a knight's feast. We were not a fanciful people.",
@@ -558,6 +713,18 @@ namespace Aetherweave
 
             d["elden"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The west ring: lines for approval")
+                { "elden_school", Sc("elden",
+                    "~The school is empty. Elden sits on a child's mat with a stack of slates, his knees nearly at his chin.",
+                    "H:Weaver. Good. I have forty slates and one pair of eyes, and the eyes are sixty-eight.",
+                    "~He hands you half the stack and a stub of chalk.",
+                    "S:A tick for right. A dot for wrong. Never a cross. A cross tells a child to stop.",
+                    "?You mark in silence for a while. One slate has a drawing of the Sunwheel, with you standing in it.|This one drew me.|This one got every sum right.",
+                    "1>H:Ah. Tlaco. She draws everyone. I came out as a very worried owl.",
+                    "2>H:Ah. Tlaco. She'll be marking these herself within the year.",
+                    "~He turns the slate over in his hands.",
+                    "D:She reminds me of the girl I sent home from the Archive. I can't fix that. But I can open the door to this one.",
+                    "H:Thank you, Weaver. Same time next week? I'll bring more chalk.") },
                 { "tavern", Sc("elden",
                     "~Elden arrives with a book under his arm and reads the menu board as though it were a manuscript.",
                     "N:\"Fish of the day.\" Which day? Which fish? Griff's record-keeping is a scandal.",
@@ -646,6 +813,23 @@ namespace Aetherweave
 
             d["durgan"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The stonemasons' quarter" doc); the choice is just a moment
+                { "durgan_yard", Sc("durgan",
+                    "~The Carving Yard is loud with chisels. Durgan is in the middle of it, shirtless and white with dust, carrying a block on his shoulder like a sack of maize.",
+                    "H:WEAVER! Perfect! The masons need one more back and I've already used mine twice.",
+                    "~He drops the block onto the stack with a thud that shakes the scaffold. Somebody up top yells at him. He waves cheerfully.",
+                    "N:My war-band used to build cairns. When we lost someone, every one of us carried a stone to the pile. Biggest stone you could manage.",
+                    "D:When the fever took them, there was no one left to carry. Just me. I built seven cairns that winter. It took me until spring.",
+                    "~He picks up a small square stone from the ground and turns it in his paws. Someone has scratched a mark into it: a little mug.",
+                    "S:The masons let me put a stone into every new wall. One for each of them. This is Ragna's. She'd hate how small it is.",
+                    "?He holds out two stones. \"Help me carry hers. Which one?\"|The small one, with the mug.|The biggest one you can lift.",
+                    "1>~You carry the little stone to the wall. He fits it into the gap himself, very carefully.",
+                    "1>N:Small, but in the right place. ...She'd say that was the point. She always got the last word.",
+                    "2>~You strain and lift a block that's far too big, and stagger three steps. Durgan roars laughing and catches the other end.",
+                    "2>H:THAT'S how Ragna carried! Together, then. On three. She'd love this.",
+                    "~The masons mortar the stone in. One of them taps it twice with a chisel handle, the way they do for luck.",
+                    "N:Six more. I'll get them all into walls. Then this whole city's holding them up.",
+                    "~When you leave, Durgan is back under a block, singing something loud and wrong, and the masons are pretending to hate it.") },
                 { "tavern", Sc("durgan",
                     "~Durgan kicks the tavern door open, laughing, and the whole room cheers like it's been waiting for him.",
                     "H:GRIFF! Two roasts! The big ones! The Weaver's eating with me today!",
@@ -737,6 +921,20 @@ namespace Aetherweave
 
             d["hildergrant"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Hildergrant and Vesper: personal areas")
+                { "hild_cards", Sc("hildergrant",
+                    "~The lamps are lit, though it's still light out. Hildergrant is shuffling with one hand, very fast, for no one.",
+                    "H:Weaver! A guest. Sit. No stakes today; just the pleasure of watching you lose.",
+                    "~He deals. He explains the rules once, quickly, and then again, slowly, smiling the whole time.",
+                    "N:In the port towns, cards were how you learned who people were. Who bluffs. Who panics. Who stays.",
+                    "S:Aldent was very good at cards. That should have warned me.",
+                    "?He lays down a hand and waits for yours.|Bluff.|Show him your cards honestly.",
+                    "1>~He studies you, then laughs.",
+                    "1>H:Oh, that's adorable. You blinked twice. Fold, Weaver, fold.",
+                    "2>~He looks at your cards, then at you, and for once doesn't say anything clever.",
+                    "2>N:...You'd be a terrible gambler. Don't ever change.",
+                    "~He gathers the cards and taps them square. One card he keeps aside and never deals.",
+                    "H:Same time tomorrow? I'll let you win. Once. Maybe.") },
                 { "tavern", Sc("hildergrant",
                     "~Hildergrant is already at the best table when you arrive, shuffling a deck one-handed.",
                     "H:Weaver! There you are, looking like a winning hand as always. I took the liberty of ordering. The fish is good tonight. I know because I bet Griff it wouldn't be.",
@@ -835,6 +1033,18 @@ namespace Aetherweave
 
             d["caelum"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Caelum and Lumen: personal areas")
+                { "caelum_pavilion", Sc("caelum",
+                    "~Lanterns are lit round the pavilion. Caelum is practising alone, light on his feet, ribbons stirring as he turns.",
+                    "H:Weaver! You've come for a lesson. Don't argue, it's written all over your face.",
+                    "N:Stand beside me. Watch my feet, not my face. Everyone watches my face.",
+                    "~He walks you through the steps of an old court dance: three steps, a turn, a bow. You copy him, mostly.",
+                    "S:At court, I danced to be seen. To be chosen. To stay out of trouble. Then my house fell, and nobody asked me to dance again.",
+                    "?He spins once, neat and quick, then looks at you.|Again, from the top.|Why keep dancing?",
+                    "1>H:Ha! A willing pupil. My favourite kind. Left foot. No, your other left.",
+                    "2>N:Because no one is watching now. Well. You are. But you're honest. That's different.",
+                    "~Somewhere nearby, Lumen starts to play. Caelum's whole face changes.",
+                    "H:Oh, he's playing the quick one. Come, Weaver. One more time, and this time, smile.") },
                 { "tavern", Sc("caelum",
                     "~Caelum holds the tavern door open for you with a small bow, as though it were a palace ballroom.",
                     "H:Weaver. You do know how to make an entrance. Every head in the room turned. Mostly toward me, but still.",
@@ -930,6 +1140,18 @@ namespace Aetherweave
 
             d["aurelian"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The east ring: lines for approval")
+                { "aurelian_steps", Sc("aurelian",
+                    "~Aurelian sits on the lowest dry step, his feet in the canal. He doesn't look up.",
+                    "N:Sit, Weaver. Please. Don't make a speech about it.",
+                    "~You sit. The stone is cool, and the water is colder.",
+                    "S:In the palace, everyone bowed. All day. I never once saw the top of anyone's head that I liked.",
+                    "H:Here, Griff calls me Fish. Durgan splashes me. Pip asked if crowns are itchy.",
+                    "?He swirls one foot in the water.|Are they?|Do you miss being a prince?",
+                    "1>E:Terribly. And heavy. And cold in winter. Don't tell anyone I said so.",
+                    "2>N:I miss the sea. Not the bowing. Never the bowing.",
+                    "~A fish rises near his toes. He holds very still, and smiles when it nibbles.",
+                    "H:Come back when it rains. The canal sounds almost like home then.") },
                 { "tavern", Sc("aurelian",
                     "~Aurelian takes off his crown at the tavern door and tucks it under his arm, as if it might embarrass him.",
                     "H:Good evening, Weaver. I'd like to eat somewhere nobody bows. Is this somewhere nobody bows?",
@@ -1017,6 +1239,19 @@ namespace Aetherweave
 
             d["vesper"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Hildergrant and Vesper: personal areas")
+                { "vesper_nook", Sc("vesper",
+                    "~The arch throws cool shade over the ledge. Vesper sits with his back to the stone, a lock open in his lap.",
+                    "S:...You're here on purpose. That's new. Sit, if you like.",
+                    "~You sit. He goes on working, tiny tools moving fast and sure.",
+                    "N:In the House, being seen meant trouble. Being heard meant worse. So I learned to be neither.",
+                    "N:Here, people keep finding me. Pip. Bartholomew. You. I don't know what to do with it.",
+                    "?The lock clicks open. He holds it out to you.|Show me how.|Whose lock is it?",
+                    "1>~He shows you once, very slowly. Then again. You almost get it.",
+                    "1>N:Not bad. Don't tell anyone I taught you.",
+                    "2>N:The baker's. It stuck. He'll find it fixed in the morning and think he did it himself. That's the best kind of fix.",
+                    "~A canoe slides past on the canal. Vesper goes very still until it's gone.",
+                    "E:...Thanks for coming down. It's nice. Being found.") },
                 { "tavern", Sc("vesper",
                     "~You don't see Vesper arrive. One moment the corner table is empty; the next, he's in it, back to the wall.",
                     "N:...You found me. Not many do. Sit. Not there. The light catches you there.",
@@ -1109,6 +1344,19 @@ namespace Aetherweave
 
             d["lucien"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Bartholomew and Lucien: personal areas")
+                { "lucien_terrace", Sc("lucien",
+                    "~The moon is full and low. Lucien stands at the parapet, very straight, looking up.",
+                    "H:You found the stair. Most people give up halfway. Come, there's room.",
+                    "~He turns to the moon and bows: slow, careful, from the heart.",
+                    "S:When Aldent held us, every bow was an order. I bowed to men I would have fought.",
+                    "N:Here, I bow to what I choose. The moon. The roses. A cat, sometimes, if it allows.",
+                    "?He glances at you.|Show me how.|Who taught you to bow?",
+                    "1>~He corrects your shoulders, then your chin, with great seriousness.",
+                    "1>N:Better. Now mean it. That's the hard part.",
+                    "2>N:My mother. She said a bow is a promise you make with your whole body.",
+                    "~You stand side by side for a while. The city is quiet below. A bell rings somewhere in the south.",
+                    "H:Thank you for climbing up, Weaver. The moon is good company. So are you.") },
                 { "tavern", Sc("lucien",
                     "~Sir Lucien bows to Griff, to the regulars, to the cat by the hearth, and finally to you.",
                     "H:My lady, my lord, my Weaver. A good evening to you. And to you, sir cat.",
@@ -1200,6 +1448,20 @@ namespace Aetherweave
 
             d["noct"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Kael and Noct: personal areas")
+                { "noct_bells", Sc("noct",
+                    "~The last of the sun is leaving the window. Noct sits at his desk with a pen, not writing.",
+                    "N:Weaver. You came up all those stairs. Either you're kind or you're lost.",
+                    "S:In my city, the bells rang for the dead. Every hour, someone. I wrote their music.",
+                    "N:Here, I ring the bell for the evening. Just the evening. Nobody has to die for it.",
+                    "?He stands and puts the rope in your hands.|Ring it gently.|Ring it as loud as you can.",
+                    "1>~A soft, low note rolls out over the canals. He closes his eyes.",
+                    "1>N:...Yes. Like that.",
+                    "2>~The note crashes over the whole south ring. Birds explode off the roofs. He laughs, very quietly.",
+                    "2>H:Well. They'll know it's evening.",
+                    "~Down below, lamps start to come on, one by one, as if they'd been waiting for it.",
+                    "N:Sometimes I think the city needed a bell. Sometimes I think I needed a city.",
+                    "N:Go on down. Lumen will be tuning up soon, and he plays worse without an audience.") },
                 { "tavern", Sc("noct",
                     "~Noct drifts into the tavern with his bone lute slung across his back, and the room goes a little quieter.",
                     "N:Listen. Even a tavern has a melody. Cups, chairs, laughter. Mostly in the wrong key.",
@@ -1276,6 +1538,18 @@ namespace Aetherweave
 
             d["ishan"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The north ring: lines for approval")
+                { "ishan_platform", Sc("ishan",
+                    "~The city lamps are low. Ishan lies on the top of the platform, arms behind his head.",
+                    "H:Weaver. Lie down. No, facing that way. North. Mostly north.",
+                    "~You lie beside him on the cool stone. The sky is enormous.",
+                    "N:My people crossed oceans with no land in sight. Just stars, waves, and a lot of arguing.",
+                    "E:I was the worst navigator in my family. Always lost. So I learned the sky twice as hard.",
+                    "?He points up.|Show me how to find north.|Show me your favourite star.",
+                    "1>H:Those two, there. Follow the line. See? Now you'll never be lost. Well. Less lost.",
+                    "2>N:That one. Low and red. It rises on the longest night, my birthday. I used to think it rose just for me.",
+                    "~A shooting star crosses the sky. He doesn't mention it. He just smiles.",
+                    "H:Thank you for coming up. It's better with someone to point at things for.") },
                 { "tavern", Sc("ishan",
                     "~Ishan arrives late, an astrolabe in one hand and a half-eaten pastry in the other.",
                     "E:Apologies. I took a shortcut. The shortcut took a shortcut. I've been to the market twice.",
@@ -1365,6 +1639,18 @@ namespace Aetherweave
 
             d["griff"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The north ring: lines for approval")
+                { "griff_stew", Sc("griff",
+                    "~Griff's door is propped open with a barrel. Steam rolls out, and so does his voice, mid-story.",
+                    "H:...and that's how I lost the second tooth. Weaver! Perfect. Stir this. Don't stop.",
+                    "~He hands you a wooden spoon the length of your arm.",
+                    "N:In the camps, there was never enough. So we pooled it. One carrot from you, one bean from me. Stew for twenty.",
+                    "H:Best food I ever ate. Worst company. Then the company got better, and I got the recipe wrong on purpose so we'd keep making it.",
+                    "?He tips in a handful of something red.|What was that?|Should I be worried?",
+                    "1>H:A secret. Also chilli. Mostly chilli.",
+                    "2>H:Always. That's how you know it's good stew.",
+                    "~He ladles two bowls and sits on the step beside you. The neighbours' kids drift over. He feeds them too.",
+                    "N:A full pot and a full doorway. That's a rich man, Weaver. Don't let anyone tell you different.") },
                 { "tavern", Sc("griff",
                     "~For once, Griff isn't behind the counter. He's sitting at his own best table with his boots up, and someone else is pouring.",
                     "H:Heh-heh! Look at this. A night off! In my own tavern! The staff are terrified.",
@@ -1456,6 +1742,23 @@ namespace Aetherweave
 
             d["marrek"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The fishers' quarter" doc); the choice is just a moment
+                { "marrek_home", Sc("marrek",
+                    "~Marrek's table is covered in drawings: hulls, sails, a mast, all in careful pencil. He's chewing the end of a stick of charcoal.",
+                    "H:Weaver! Good. I need a witness. I'm building a boat. A real one. An honest one.",
+                    "N:The boatbuilder down the street says he'll help me hollow the hull, if I do the sanding. All of the sanding. Forever, apparently.",
+                    "~He taps the drawing. It's a small, broad fishing canoe. Nothing like the sleek black boat on his shelf.",
+                    "S:Twenty years I sailed boats built to be fast and hard to see. This one's built to be slow and easy to find. That's the point.",
+                    "~He picks up his father's compass and turns it over in his paws.",
+                    "D:My father sank with a hold full of things he shouldn't have been carrying. The compass floated. He didn't.",
+                    "N:I want a boat he'd have laughed at. Too honest to make money. Just nets and early mornings.",
+                    "?He holds out the charcoal. \"It needs a name. You choose.\"|The Honest Mistake.|Name it after his father.",
+                    "1>~He stares at you, then laughs so hard he has to sit on the sea chest.",
+                    "1>H:The Honest Mistake. Oh, that's perfect. That's exactly what it is. I'm painting it on the side in letters a mile high.",
+                    "2>~He goes very still. Then he writes a name at the top of the drawing, slowly. You don't know it. He does.",
+                    "2>S:He'd hate it. A clean boat with his name on it. ...Good. Let him have one thing that floats.",
+                    "N:You'll come out on her first trip. That's not a question. Someone has to watch me be legal.",
+                    "~When you leave, he's already sanding a practice board on the step, whistling, completely out of tune.") },
                 { "tavern", Sc("marrek",
                     "~Marrek slides into the seat across from you with a grin and a suspiciously heavy coat.",
                     "H:Weaver! Rule one of smuggling: always smile. Rule two: always sit near the back door.",
@@ -1569,6 +1872,19 @@ namespace Aetherweave
 
             d["brannoc"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The north ring: lines for approval")
+                { "brannoc_bakery", Sc("brannoc",
+                    "~The street is still dark, but the bakery glows. Brannoc is up to his elbows in dough.",
+                    "H:Weaver! You came. Wash your hands. No, more. Grandmother would check.",
+                    "~He slaps a lump of dough in front of you. It is roughly the size of your head.",
+                    "N:Push with the heel of your hand. Fold. Turn. Again. It likes a rhythm.",
+                    "~You knead. He hums a low tune from the mountains, slightly off key.",
+                    "?He shapes your lump next to his. Yours is lopsided.|Mine looks terrible.|Mine has character.",
+                    "1>H:Mine looked like a rock my first year. Grandmother ate it anyway. Said it was the best rock she ever had.",
+                    "2>H:Ha! That's what Grandmother said about me.",
+                    "~The loaves go into the oven. The whole room fills with honey and smoke.",
+                    "N:When the bell rings, the neighbours come. Yours goes to the first child in line. That's the rule.",
+                    "H:Thank you for helping. It's good to bake for more than one.") },
                 { "tavern", Sc("brannoc",
                     "~Brannoc ducks into the tavern carrying a covered basket that smells of warm honey.",
                     "H:Fresh honey bread! Careful, it's hot. I asked Griff if I could bring it. He said yes before I finished asking.",
@@ -1660,6 +1976,18 @@ namespace Aetherweave
 
             d["thane"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The west ring: lines for approval")
+                { "thane_grove", Sc("thane",
+                    "~Mist sits low over the grove. Thane kneels by a fresh hole, a sapling in his huge hands.",
+                    "N:You came. Hold this. Gently. Like it's asleep.",
+                    "~He packs the earth round the roots with his palms, slow and sure.",
+                    "N:Every tree here has a name. Old friends from the grove that burned.",
+                    "N:This one doesn't have one yet.",
+                    "?He looks at you and waits.|Name it after someone you lost.|Name it after this city.",
+                    "1>D:Mm. Then it's Fen, for my apprentice. He liked to climb. He'd have liked this one.",
+                    "2>H:Mm. Tonatitlan, then. First tree here that isn't a memory.",
+                    "~He ties a bark tag round the trunk and sits back on his heels.",
+                    "N:Come back in ten years. It'll give you shade. I'll still be here.") },
                 { "tavern", Sc("thane",
                     "~Thane takes a long time to sit down. He settles into his chair the way an old tree settles into the ground.",
                     "N:Slow down, Weaver. Even oaks take their time. Supper isn't going anywhere.",
@@ -1750,6 +2078,19 @@ namespace Aetherweave
 
             d["lumen"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Caelum and Lumen: personal areas")
+                { "lumen_stage", Sc("lumen",
+                    "~The square is quiet for once. Lumen sits on the edge of his stage, tuning his lyre.",
+                    "H:Weaver! Perfect. I need an audience, and you're the best kind: you can't leave politely.",
+                    "~He leaps up, bows to the empty square, and plays something bright and quick.",
+                    "N:For years I sang other people's songs in other people's taverns. Then the Sunwheel took me, and I had no songs left at all.",
+                    "H:Now I'm writing one of my own. It's very long. It's mostly about here.",
+                    "?He stops mid-chord and looks at you.|Play me the best verse.|Put me in it.",
+                    "1>~He plays a slow, warm verse about a city on the water. It's lovely. He goes pink.",
+                    "1>E:Too much? It's too much.",
+                    "2>H:You're already in it. Verse twelve. You're very heroic. There's a rhyme with 'Weaver' I'm proud of.",
+                    "~A few people have drifted over to listen. He doesn't notice until they clap.",
+                    "H:An audience! Weaver, you brought me an audience. Same time tomorrow?") },
                 { "tavern", Sc("lumen",
                     "~Lumen bounds into the tavern with his lyre and climbs onto a chair before he's even sat down.",
                     "H:A crowd! A real one! Weaver, you brought me an audience!",
@@ -1844,6 +2185,24 @@ namespace Aetherweave
 
             d["garrick"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The stonemasons' quarter" doc); the choice is just a moment
+                { "garrick_forge", Sc("garrick",
+                    "~The forge glows orange in the dark street. Garrick looks up from the anvil and grins, hammer still in his paw.",
+                    "H:You're just in time. Last chisel of the night. You're going to finish it.",
+                    "~He hands you the hammer. It's heavier than it looks. He stands behind you and guides your arm, slow, the way you'd teach a cub.",
+                    "N:Not hard. Even. Let the hammer fall. Iron listens to rhythm, not to muscle.",
+                    "~You strike. Sparks jump. You strike again, and he starts humming under his breath, keeping time.",
+                    "S:The first thing I ever made here was a hinge. For a widow's door on the potters' street. She cried when it didn't squeak.",
+                    "D:Back home I made blades. Good ones. I never once saw what they did. I didn't let myself.",
+                    "N:A chisel, I know exactly what it does. It makes a wall. A face in stone. A step someone climbs every morning.",
+                    "?He takes your arm away from the iron. \"One last blow. How do you want to finish it?\"|Hard, so it holds.|Gently, so it's true.",
+                    "1>~You bring the hammer down hard. The anvil rings like a bell.",
+                    "1>H:Ha! That one will outlast us both. Good. Some things should.",
+                    "2>~You tap it once, carefully. The edge settles perfectly straight.",
+                    "2>S:True. That's the better word. A wall's only as straight as the chisel that cut it.",
+                    "~He quenches the chisel in the trough. It hisses, and steam curls up between you.",
+                    "N:I'll give this one to the masons tomorrow. I won't tell them who finished it. I'll just watch them use it.",
+                    "~When you leave, he's banking the coals for the night, still humming.") },
                 { "tavern", Sc("garrick",
                     "~Garrick arrives still wearing his forge apron, soot on his muzzle, humming.",
                     "H:Sorry. Came straight from the anvil. The steel wasn't finished talking.",
@@ -1955,6 +2314,33 @@ namespace Aetherweave
 
             d["reyn"] = new Dictionary<string, HangLine[]>
             {
+                // his island camp (approved 20 Dec; the "Reyn's island camp: lines and scene for approval" doc)
+                { "reyn_camp", Sc("reyn",
+                    "~The canoe bumps against the little jetty. Reyn is already standing at the end of it, as if he heard you leave the city.",
+                    "N:You paddle loud. Good. Means you weren't trying to sneak up on me.",
+                    "~He leads you to the fire and pushes a water jar into your hands before you can sit down.",
+                    "N:Drink. Always drink first. Then talk.",
+                    "~The fire is small. Out here, past the city's glow, the sky is thick with stars.",
+                    "N:I came out here my first week. The palace was too loud. Too many doors. Too many people deciding things in the next room.",
+                    "S:Here there's one way in. The jetty. I can see it from the bedroll.",
+                    "~He nods at the jar of sand on the crate.",
+                    "N:That's from the last camp my father and I made together. I scooped it up the morning he left. I was going to give it back to him.",
+                    "D:Never got the chance. So I keep it closed. Feels like if I open it, it's just sand.",
+                    "~He looks at the tracking wall, all its red cords running to the same empty space.",
+                    "S:Every night I add something. A print. A rumour. And every night it still points at nothing.",
+                    "N:My father would have found them by now. Alone. In the dark. That's how he did everything.",
+                    "C:That's how he died, too. I keep forgetting that part. On purpose, I think.",
+                    "~He feeds a stick to the fire and watches it catch.",
+                    "N:Scouts sleep in turns. One sleeps, one watches. I've always taken both turns.",
+                    "?He glances at the bedroll, then at you. \"So. Who takes the first watch?\"|I'll keep watch. Sleep.|Let's both stay up.",
+                    "1>U:...You mean it.",
+                    "1>N:Wake me if a canoe comes. Or a fish jumps. Or anything. ...No. Don't. Only canoes.",
+                    "1>~He lies down on the bedroll. For a while he watches you watching the lake. Then, slowly, both his eyes close.",
+                    "2>H:Both of us. Nobody's ever offered that. Two scouts, one fire.",
+                    "2>N:Fine. You watch the jetty. I'll watch the sky. Tell me if you see the Goat move.",
+                    "2>~You sit side by side until the stars wheel over. He names every one of them, twice.",
+                    "~Before dawn the fire is down to embers.",
+                    "H:Thanks, Weaver. Come back any night. Bring water. ...Bring yourself. That's the main thing.") },
                 { "tavern", Sc("reyn",
                     "~Reyn chooses the table by the window, where he can see the street. He sets his bow against the wall within reach.",
                     "N:Tracks. Fresh ones. Stay sharp. ...Kidding. It's just Griff's dog. Again.",
@@ -2061,6 +2447,18 @@ namespace Aetherweave
 
             d["kesh"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The east ring: lines for approval")
+                { "kesh_market", Sc("kesh",
+                    "~Lamps hang over the stalls. Kesh is waiting by the cloth seller, rubbing his hands together.",
+                    "H:Weaver. Tonight, you learn the oldest art in the world. Older than swords. Older than poetry.",
+                    "S:Rule one: look bored. Rule two: look more bored. Rule three: never fall in love with the cloth.",
+                    "?He nudges you toward a bolt of blue cloth. The seller, an old tortoise, names a price.|Offer half.|Just pay it.",
+                    "1>~The tortoise laughs, counters, and you meet in the middle. Kesh looks like he might cry with pride.",
+                    "2>~Kesh puts his face in his hands. The tortoise winks at you and adds a ribbon for free.",
+                    "N:At home, my father haggled for everything. Bread. Boats. My sister's wedding. He always said: the price isn't the point. The talking is.",
+                    "D:I didn't understand until I got here and had no one to talk to.",
+                    "~He takes your arm and steers you to the next stall.",
+                    "H:Again. You're getting better. Or the sellers are getting kinder. Either way.") },
                 { "tavern", Sc("kesh",
                     "~Kesh is already at the tavern, feet up on a chair, one of Griff's olives between two claws.",
                     "N:You're late. I ordered for you. You're paying.",
@@ -2201,6 +2599,11 @@ namespace Aetherweave
 
             d["bram"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Bram's training yard" doc). The #1 and #2 versions add one line for his
+                // title-bout choice in the room scene (fight / retire); approved the same day
+                { "bram_yard", Sc("bram", BramYard()) },
+                { "bram_yard#1", Sc("bram", BramYard("S:The Tidebreaker fights left-handed. So from now on, so do you. Come at me from the left. Don't be gentle.")) },
+                { "bram_yard#2", Sc("bram", BramYard("N:No more title bouts. Now I train for the city. Every block you learn is one more wall between the beasts and the market.")) },
                 { "tavern", Sc("bram",
                     "~Bram drags two benches together so he fits, and orders \"one of everything\" before you've sat down.",
                     "H:Fighters eat! Three summers undefeated, and every one of them built on Griff's pork.",
@@ -2308,6 +2711,30 @@ namespace Aetherweave
 
             d["hector"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("Hector's warden's room" doc); the choice changes nothing later
+                { "hector_watch", Sc("hector",
+                    "~The lookout is dark except for the brazier on the plaza below. Hector is already up there in his father's cloak, the cold pot of chocolate on the parapet with two cups.",
+                    "S:Weaver. You came up. Good. The first hour's the longest.",
+                    "~He pours you a cup. It's cold. He doesn't apologise for it.",
+                    "N:My father kept this watch thirty years. Same tower, same stool, same pot. He said chocolate tastes better cold. I think he just never remembered to drink it.",
+                    "H:He'd stand right where you are and tell me the name of every star. Half of them he made up. I found out at nineteen. I was furious.",
+                    "~Below, the causeway runs off into the dark, a line of torches back toward the palace.",
+                    "N:You can see everything from here. Who comes in, who goes out. When the boats are late. When something's wrong.",
+                    "~He goes quiet. His paw rests flat on the parapet stone.",
+                    "S:The ledger says the last outsiders who came with an army took the old west gate in two days. My grandfather wrote that down. Two days.",
+                    "S:The Ironshod Company has more than an army. They have iron. Our gates are wood and stone and a hundred and twelve years of good manners.",
+                    "D:I know these walls better than anyone alive. That's how I know they won't hold. Not against that.",
+                    "~He doesn't look at you. He looks at the dark.",
+                    "U:A warden isn't supposed to say that. A warden's supposed to say \"not on my watch\".",
+                    "?He turns his cup in his paws. \"Do you think I'm a coward for saying it?\"|A coward wouldn't stand up here.|You said it to me. That's what matters.",
+                    "1>S:...No. I suppose he wouldn't. He'd be in bed with the shutters shut.",
+                    "1>H:Then I'm just a warden who can count. My father could count too. He just never said it out loud.",
+                    "2>N:To you. Yes. I haven't said it to anyone else. Not Balam. Not the guards. Not even the ledger.",
+                    "2>E:Don't tell the ledger.",
+                    "N:So the walls won't hold. Then the people behind them have to. That's the job now. Not the gate. Them.",
+                    "~He finishes his cold chocolate in one long swallow and grimaces.",
+                    "H:Disgusting. My father was lying about that too.",
+                    "~You stay until the moon is high, mostly not talking. When you finally go down the stair, he's still up there, very straight, watching the dark for both of you.") },
                 { "tavern", Sc("hector",
                     "~Hector stops at the tavern door and looks at you gravely.",
                     "S:Name and reason.",
@@ -2413,6 +2840,23 @@ namespace Aetherweave
 
             d["finn"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The fishers' quarter" doc); the choice is just a moment
+                { "finn_dock", Sc("finn",
+                    "~The lake is pale and still. Finn sits at the very end of the dock, feet over the water, a line out, a bucket beside him.",
+                    "H:You came! Sit. Quiet, though. The fish here are shy. Unlike me.",
+                    "~You sit. For a while neither of you says anything. A heron lands on a post, considers you both, and leaves.",
+                    "N:On the reef we fished with spears and noise. Here you just wait. I hated it at first. Now it's the only quiet hour I've got.",
+                    "~The line jerks. He hauls in a silver fish, flapping, and holds it up, delighted.",
+                    "H:First one! That one's not mine. Watch.",
+                    "~He walks it to the shrine and lays it at the jade figure's feet, carefully, the way the old fishers do.",
+                    "S:The lady from the flower stall told me her son used to fish off this dock. Every morning. Before the lake took him.",
+                    "D:I took the one thing she had left of him. I gave it back. It doesn't feel like enough. So I do this too.",
+                    "?He sits back down beside you. \"Do you think it counts? Doing it for someone who'll never know?\"|It counts.|She'd know.",
+                    "1>N:...Yeah. Okay. It counts. Even if it's just to me.",
+                    "1>H:And to the gulls. They're very grateful. They're eating it right now.",
+                    "2>U:She would? ...She would. She notices everything. She noticed me.",
+                    "2>E:Maybe I'll tell her. Someday. When I'm brave enough. Or when you make me.",
+                    "~The sun comes up over the fields. Finn casts again and catches nothing for an hour, and doesn't seem to mind at all.") },
                 { "tavern", Sc("finn",
                     "~Finn kicks the tavern door open with a grin, dripping canal water on Griff's clean floor.",
                     "H:Weaver! You actually came! Griff, two fish platters, and make mine raw!",
@@ -2496,6 +2940,23 @@ namespace Aetherweave
 
             d["jasper"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The feather-workers' quarter" doc); the choice is just a moment
+                { "jasper_home", Sc("jasper",
+                    "~Jasper's home is lit by a single lamp. Letters hang along the string across the room like little flags, turning in the draught.",
+                    "H:You came! Sit. Mind the string. Tonight I need help, and you're the only one who won't read over my shoulder. ...Much.",
+                    "~He pulls one letter down and smooths it out on the table. The ink is old. The address is a name you don't know.",
+                    "N:This one's to my mother. I wrote it the week I got here. I've rewritten it eleven times.",
+                    "S:I left home at fourteen. I took a new name off a feather seller's sign. Jasper Quill. I thought it sounded like someone who'd be fine.",
+                    "D:She doesn't know where I am. She doesn't know the name I answer to. I carry everyone's letters home, and I've never carried mine.",
+                    "~He turns the quill in his paws, very carefully not looking at you.",
+                    "?\"Should I send it?\"|Send it.|Write it once more, then send it.",
+                    "1>U:Just like that? ...Just like that. Couriers always say the hard part is the walk, not the letter.",
+                    "1>N:All right. Tomorrow's first delivery is mine.",
+                    "2>H:Once more. Properly. With my real name at the bottom. She'll want to know it's really me.",
+                    "2>~He takes a fresh sheet and starts writing. You watch the name take shape, letter by letter. It isn't Jasper.",
+                    "N:You know the strangest part? I'm scared she'll write back. And I'm scared she won't.",
+                    "H:That's how you know it's a real letter, I suppose. Both at once.",
+                    "~When you leave, the string is one letter shorter, and the lamp is still burning.") },
                 { "tavern", Sc("jasper",
                     "~Jasper arrives with his satchel stuffed with letters and drops into the seat across from you with a flourish.",
                     "H:Letter for you! ...Well, it was for someone. Close enough.",
@@ -2570,6 +3031,24 @@ namespace Aetherweave
 
             d["ozric"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The potters' quarter" doc); the choice is just a moment
+                { "ozric_home", Sc("ozric",
+                    "~Ozric's door is open. Inside it smells of mint, smoke and something you decide not to ask about. The kettle is finally whistling.",
+                    "H:Perfect timing. Three hundred years and it boils the moment you arrive. The kettle likes you.",
+                    "~He pours two cups. The tea is green-gold and smells like rain on reeds.",
+                    "S:Before you ask: no hex. I checked twice. Well. Once and a half.",
+                    "~The toad climbs onto the table and settles between your cups like a chaperone.",
+                    "N:This is fen-mint. The last of what I brought through. It grew outside my door, back when my door was in a marsh and not beside a canal.",
+                    "N:Wren used to pick it. Badly. Roots and all. I'd shout. She'd say \"the roots are where the flavour hides.\" She was right, the brat.",
+                    "~He turns his cup slowly, watching the leaves settle.",
+                    "D:Some nights I brew her a cup too. Out of habit. Then I drink it myself so it doesn't go to waste.",
+                    "?He nudges the toad toward you. \"Well? What's the verdict on the tea?\"|It's wonderful.|It tastes like a swamp.",
+                    "1>H:Of course it is. I made it. ...Thank you. That means more than I'll say out loud.",
+                    "1>E:Don't tell the toad I said that. He thinks he's my favourite.",
+                    "2>~He stares at you. Then he laughs, a real hissing laugh, so hard the toad falls off the table.",
+                    "2>H:It DOES. That's exactly what Wren said, the first time. Word for word. Oh, you two would have been insufferable together.",
+                    "N:Next time, bring a pot from the potter's. We'll start a new batch: your roots, my patience.",
+                    "~When you leave, the window glows green, and there's a second cup drying on the sill beside the first.") },
                 { "tavern", Sc("ozric",
                     "~Ozric is already at the corner table with his own teapot. He doesn't look up when you sit down.",
                     "N:Griff said you'd invited me. I came for the stew. Not the company.",
@@ -2664,6 +3143,19 @@ namespace Aetherweave
 
             d["corin"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The south ring: lines for approval")
+                { "corin_bath", Sc("corin",
+                    "~Corin sits stiffly on the pool's rim, still in his apron, a roll of bandages in one hand.",
+                    "N:I'm here. You asked. I don't see why. Nobody's hurt.",
+                    "~You take the bandages away from him. He looks at his empty hand as if it belongs to someone else.",
+                    "S:At the palace, the healers never rested. If you sat down, someone died. That's what they told us.",
+                    "?I'm starting to think they were wrong. About a lot of things.|How are you, Corin?|Feet in the water. Doctor's orders.",
+                    "1>~He opens his mouth, then shuts it. Nobody has asked him that in a long time.",
+                    "1>H:...Tired. Good. Both. Thank you for asking.",
+                    "2>N:You're not a doctor.",
+                    "2>~He takes his boots off anyway, and sighs as his feet go in.",
+                    "~The waterfall hums. Bathers drift past. For a while, he doesn't say anything at all.",
+                    "E:Don't tell Bram I was here. He'll want to come and get hurt in the pool.") },
                 { "tavern", Sc("corin",
                     "~Corin arrives with his medic's satchel and immediately inspects your hands.",
                     "H:Sit, sit. Let me look at that. ...Oh, you're fine. Sit anyway.",

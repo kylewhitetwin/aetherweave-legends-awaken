@@ -20,15 +20,28 @@ namespace Aetherweave
 
         class Outing
         {
-            public string id, name, place; public int bondNeeded; public bool dayOnly, nightOnly;
+            public string id, name, place; public int bondNeeded; public bool dayOnly, nightOnly, dawnOnly;
             public Vector3 you, him; public float youFace, hisFace;
+        }
+
+        /// <summary>An outing's name, place and when it can happen, for the Profile tab.</summary>
+        public static bool OutingInfo(string id, out string name, out string place, out string when)
+        {
+            foreach (var o in Outings)
+                if (o.id == id)
+                {
+                    name = o.name; place = o.place;
+                    when = o.dawnOnly ? "At dawn (05:00 to 08:00)" : o.nightOnly ? "After dark (from 20:00)" : o.dayOnly ? "In daylight (05:00 to 20:00)" : "Any time";
+                    return true;
+                }
+            name = place = when = null; return false;
         }
 
         static readonly Outing[] Outings =
         {
             new Outing { id = "tavern", name = "Share a meal at the tavern", place = "The Tavern", you = new Vector3(37f, 0f, 15.0f), youFace = 0f, him = new Vector3(37f, 0f, 17.6f), hisFace = 180f },
-            new Outing { id = "canoe", name = "Canoe out to the chinampa fields", place = "Chinampa Fields", you = new Vector3(100.7f, -1.45f, 0.2f), youFace = 90f, him = new Vector3(102.6f, -1.45f, 0.2f), hisFace = -90f },   // both in a canoe off the fields' landing (InviteBoat)
-            new Outing { id = "ball", name = "A friendly ballgame", place = "Ballgame Court", dayOnly = true, you = new Vector3(32.5f, 0f, -77.6f), youFace = 180f, him = new Vector3(32.5f, 0f, -80.4f), hisFace = 0f },
+            new Outing { id = "canoe", name = "Canoe out to the chinampa fields", place = "Chinampa Fields", you = new Vector3(200.05f, -1.45f, -16.2f), youFace = 90f, him = new Vector3(201.95f, -1.45f, -16.2f), hisFace = -90f },   // both in a canoe off the fields' landing (InviteBoat)
+            new Outing { id = "ball", name = "A friendly ballgame", place = "The Great Ball Court", dayOnly = true, you = new Vector3(39f, 0.03f, -80.6f), youFace = 180f, him = new Vector3(39f, 0.03f, -83.4f), hisFace = 0f },
             new Outing { id = "stars", name = "Stargazing from the gatehouse", place = "Gatehouse Lookout", nightOnly = true, you = new Vector3(-8.2f, 7f, -48.2f), youFace = 120f, him = new Vector3(-6.4f, 7f, -49.6f), hisFace = -60f },
             new Outing { id = "bath", name = "The bathhouse", place = "Bathhouse", bondNeeded = 3, you = new Vector3(-25.0f, 0f, -24.8f), youFace = 180f, him = new Vector3(-24.3f, 0f, -27.2f), hisFace = 0f },
             new Outing { id = "room", name = "Your room", place = "Your Room", bondNeeded = 5, you = new Vector3(0f, Upper, 24.6f), youFace = 0f, him = new Vector3(0f, Upper, 27.4f), hisFace = 180f },
@@ -37,6 +50,45 @@ namespace Aetherweave
             new Outing { id = "garden", name = "Planting in the garden", place = "Palace Courtyard", bondNeeded = 3, you = new Vector3(-12f, 0f, 2.6f), youFace = 0f, him = new Vector3(-10.6f, 0f, 3.1f), hisFace = -110f },
             new Outing { id = "kites", name = "Kites on the causeway", place = "Causeway", bondNeeded = 3, dayOnly = true, you = new Vector3(-1.5f, 0f, -32f), youFace = 180f, him = new Vector3(1.2f, 0f, -33f), hisFace = -110f },
             // and their favourite places (bond 5), in place of your room: one per hero
+            // a hero's own room or personal area (owner, 20 Dec: every hero will get one; Tezca's is first, approved 20 Dec)
+            new Outing { id = "tezca_room", name = "Visit Tezca's room", place = "Tezca's Room", bondNeeded = 3, you = new Vector3(26.2f, 0f, 90.0f), youFace = 90f, him = new Vector3(28.4f, 0f, 89.6f), hisFace = -80f },
+            // Reyn's island camp, after dark (approved 20 Dec)
+            new Outing { id = "reyn_camp", name = "A night at Reyn's camp", place = "Reyn's Camp", bondNeeded = 3, nightOnly = true, you = new Vector3(-73.4f, 0f, -38.6f), youFace = 120f, him = new Vector3(-70.8f, 0f, -39.2f), hisFace = -70f },
+            // Pip's stable loft, at bedtime (approved 20 Dec)
+            // Bram's training yard on the mainland, at dawn (approved 20 Dec)
+            new Outing { id = "bram_yard", name = "Dawn training at Bram's yard", place = "Bram's Training Yard", bondNeeded = 3, dawnOnly = true, you = new Vector3(BramRing.x + 1.4f, 0f, BramRing.z), youFace = 270f, him = new Vector3(BramRing.x - 1.2f, 0f, BramRing.z), hisFace = 90f },
+            // night watch on the gatehouse lookout with Hector (approved 20 Dec)
+            new Outing { id = "hector_watch", name = "Night watch with Hector", place = "Gatehouse Lookout", bondNeeded = 3, nightOnly = true, you = new Vector3(-8.2f, 7f, -48.2f), youFace = 120f, him = new Vector3(-6.4f, 7f, -49.6f), hisFace = -60f },
+            // the night garden with Linden, in his herb garden in the west fields (approved 20 Dec)
+            new Outing { id = "linden_garden", name = "The night garden with Linden", place = "Linden's Herb Garden", bondNeeded = 3, nightOnly = true, you = new Vector3(-208.8f, 0f, -22.8f), youFace = 290f, him = new Vector3(-210.8f, 0f, -22.2f), hisFace = 20f },
+            // the potters' quarter: tea at Ozric's (evening) and lantern-making at Toma's workshop (daylight), approved 20 Dec
+            new Outing { id = "kael_drills", name = "Drills with Kael", place = "Kael's Salle", bondNeeded = 3, dayOnly = true, you = new Vector3(163f, 0f, -67.2f), youFace = 0f, him = new Vector3(163f, 0f, -64.8f), hisFace = 180f },
+            new Outing { id = "noct_bells", name = "Evening bells with Noct", place = "Noct's Bell Tower", bondNeeded = 3, dayOnly = true, you = new Vector3(-66.8f, CityWallH, WallZS + 1.4f), youFace = 0f, him = new Vector3(-65.2f, CityWallH, WallZS + 1.4f), hisFace = 0f },
+            new Outing { id = "hild_cards", name = "A hand of cards with Hildergrant", place = "Hildergrant's Parlour", bondNeeded = 3, dayOnly = true, you = new Vector3(163.5f, 0f, 3.1f), youFace = 0f, him = new Vector3(163.5f, 0f, 5.4f), hisFace = 180f },
+            new Outing { id = "vesper_nook", name = "Under the bridge with Vesper", place = "Vesper's Nook", bondNeeded = 3, dayOnly = true, you = new Vector3(113.2f, -0.5f, WallZS + 8.45f), youFace = 0f, him = new Vector3(115.2f, -0.5f, WallZS + 8.45f), hisFace = 0f },
+            new Outing { id = "lumen_stage", name = "An audience of one with Lumen", place = "Lumen's Stage", bondNeeded = 3, dayOnly = true, you = new Vector3(-77f, 0f, 162.6f), youFace = 0f, him = new Vector3(-77f, 0.6f, 165.5f), hisFace = 180f },
+            new Outing { id = "caelum_pavilion", name = "A dance lesson with Caelum", place = "Caelum's Pavilion", bondNeeded = 3, dayOnly = true, you = new Vector3(-68.2f, 0.15f, 165f), youFace = 180f, him = new Vector3(-66.2f, 0.15f, 165f), hisFace = 180f },
+            new Outing { id = "bart_workshop", name = "Mending with Bartholomew", place = "Bartholomew's Workshop", bondNeeded = 3, dayOnly = true, you = new Vector3(-41.5f, 0f, -155.2f), youFace = 90f, him = new Vector3(-39.5f, 0f, -155.2f), hisFace = 270f },
+            new Outing { id = "lucien_terrace", name = "Under the moon with Lucien", place = "Lucien's Moon Terrace", bondNeeded = 3, nightOnly = true, you = new Vector3(-178.6f, CityWallH, 121f), youFace = 90f, him = new Vector3(-178.6f, CityWallH, 123f), hisFace = 90f },
+            new Outing { id = "corin_bath", name = "Doctor's orders with Corin", place = "The Great Bathhouse", bondNeeded = 3, dayOnly = true, you = new Vector3(28.8f, 0.6f, -152.4f), youFace = 180f, him = new Vector3(31.2f, 0.6f, -152.4f), hisFace = 180f },
+            new Outing { id = "kesh_market", name = "A haggling lesson with Kesh", place = "The East Ring Market", bondNeeded = 3, nightOnly = true, you = new Vector3(161f, 0f, 30.8f), youFace = 0f, him = new Vector3(161f, 0f, 33.2f), hisFace = 180f },
+            new Outing { id = "aurelian_steps", name = "Cold water with Aurelian", place = "Aurelian's Water Steps", bondNeeded = 3, dayOnly = true, you = new Vector3(174.8f, 0f, 63.9f), youFace = 270f, him = new Vector3(174.8f, 0f, 66.1f), hisFace = 270f },
+            new Outing { id = "brannoc_bakery", name = "The first loaves with Brannoc", place = "Brannoc's Bakery", bondNeeded = 3, dawnOnly = true, you = new Vector3(-44.8f, 0f, 163.2f), youFace = 90f, him = new Vector3(-42.8f, 0f, 163.2f), hisFace = 270f },
+            new Outing { id = "griff_stew", name = "Stew day at Griff's", place = "Griff's Home", bondNeeded = 3, dayOnly = true, you = new Vector3(-16.8f, 0f, 163f), youFace = 90f, him = new Vector3(-14.8f, 0f, 163f), hisFace = 270f },
+            new Outing { id = "ishan_platform", name = "Finding the way with Ishan", place = "The Star Platform", bondNeeded = 3, nightOnly = true, you = new Vector3(147.2f, 2.4f, 164.6f), youFace = 0f, him = new Vector3(148.8f, 2.4f, 164.6f), hisFace = 0f },
+            new Outing { id = "elden_school", name = "Marking slates with Elden", place = "The School", bondNeeded = 3, dayOnly = true, you = new Vector3(-165.5f, 0f, 9.8f), youFace = 0f, him = new Vector3(-165.5f, 0f, 12.2f), hisFace = 180f },
+            new Outing { id = "thane_grove", name = "Planting with Thane", place = "Thane's Grove", bondNeeded = 3, dawnOnly = true, you = new Vector3(-175.6f, 0f, 51f), youFace = 0f, him = new Vector3(-175.6f, 0f, 53.4f), hisFace = 180f },
+            new Outing { id = "ozric_home", name = "Tea at Ozric's", place = "Ozric's Home", bondNeeded = 3, nightOnly = true, you = new Vector3(-58.2f, 0f, -79.2f), youFace = 60f, him = new Vector3(-56.0f, 0f, -78.0f), hisFace = 240f },
+            new Outing { id = "toma_workshop", name = "Lantern-making with Toma", place = "Toma's Lantern Workshop", bondNeeded = 3, dayOnly = true, you = new Vector3(-114.8f, 0f, -117.0f), youFace = 150f, him = new Vector3(-113.2f, 0f, -118.2f), hisFace = 330f },
+            // letters with Jasper at his home in the feather-workers' quarter (evening, approved 20 Dec)
+            new Outing { id = "jasper_home", name = "Letters with Jasper", place = "Jasper's Home", bondNeeded = 3, nightOnly = true, you = new Vector3(-113.4f, 0f, 3.6f), youFace = 200f, him = new Vector3(-114.6f, 0f, 2.4f), hisFace = 20f },
+            // the stonemasons' quarter: at Garrick's forge (after dark) and in the Carving Yard with Durgan (daylight), approved 20 Dec
+            new Outing { id = "garrick_forge", name = "At the forge with Garrick", place = "Garrick's Forge", bondNeeded = 3, nightOnly = true, you = new Vector3(64.8f, 0f, -32.4f), youFace = 200f, him = new Vector3(63.4f, 0f, -33.6f), hisFace = 30f },
+            new Outing { id = "durgan_yard", name = "Stones with Durgan", place = "The Carving Yard", bondNeeded = 3, dayOnly = true, you = new Vector3(88.6f, 0f, -52.6f), youFace = 20f, him = new Vector3(89.6f, 0f, -50.8f), hisFace = 200f },
+            // the fishers' quarter: Marrek's boat plans (daylight) and dawn on the dock with Finn, approved 20 Dec
+            new Outing { id = "marrek_home", name = "A boat of his own", place = "Marrek's Home", bondNeeded = 3, dayOnly = true, you = new Vector3(75.2f, 0f, 124.8f), youFace = 90f, him = new Vector3(77.0f, 0f, 125.6f), hisFace = 250f },
+            new Outing { id = "finn_dock", name = "Dawn on the dock with Finn", place = "The Fishers' Dock", bondNeeded = 3, dawnOnly = true, you = new Vector3(97.6f, 0f, 162.4f), youFace = 60f, him = new Vector3(99.4f, 0f, 162.8f), hisFace = 300f },
+            new Outing { id = "pip_loft", name = "Bedtime at Pip's loft", place = "Pip's Loft", bondNeeded = 3, nightOnly = true, you = new Vector3(39.4f, LoftY, -36.2f), youFace = 235f, him = new Vector3(37.4f, LoftY, -37.2f), hisFace = 55f },
             new Outing { id = "fav_tezca", name = "His favourite place", place = "The Sunwheel Ledge", bondNeeded = 5, you = new Vector3(-8.5f, TempleTop, -68.6f), youFace = 90f, him = new Vector3(-6.6f, TempleTop, -69.4f), hisFace = -90f },
             new Outing { id = "fav_rowan", name = "His favourite place", place = "The Garden at Night", bondNeeded = 5, nightOnly = true, you = new Vector3(-14f, 0f, 6.9f), youFace = 90f, him = new Vector3(-12f, 0f, 7.0f), hisFace = -90f },
             new Outing { id = "fav_pip", name = "His favourite place", place = "The Tavern Roof", bondNeeded = 5, you = new Vector3(37f, 5.65f, 18f), youFace = 270f, him = new Vector3(38.6f, 5.65f, 19.2f), hisFace = -110f },
@@ -98,9 +150,12 @@ namespace Aetherweave
                     if ((o.id == "bath" || o.id == "room") && IsYounger(c.id)) continue;
                     string need = StoryNeed(c.id, o.id);
                     string why = need != null && !Game.Save.cleared.Contains(need) ? "  (after stage " + need + ")"
-                        : bond < o.bondNeeded ? "  (bond " + o.bondNeeded + ")" : o.nightOnly && !night ? "  (after dark)" : o.dayOnly && night ? "  (in daylight)" : "";
+                        : bond < o.bondNeeded ? "  (bond " + o.bondNeeded + ")" : o.nightOnly && !night ? "  (after dark)" : o.dayOnly && night ? "  (in daylight)" : o.dawnOnly && tod != Tod.Dawn ? "  (at dawn)" : "";
                     var oo = o;
-                    var b = UI.Button(m, o.name + why, () => { GameRoot.I.CloseModal(); GameRoot.I.StartCoroutine(Go(s, oo, scenes[oo.id])); }, why == "" ? BtnStyle.Gold : BtnStyle.Dark, 24);
+                    var lines = scenes[o.id];
+                    // Bram's yard: one line depends on his title-bout choice in his room scene (approved 20 Dec)
+                    if (o.id == "bram_yard") { HangLine[] v; if (scenes.TryGetValue("bram_yard#" + SceneChoice("bram", "room"), out v)) lines = v; }
+                    var b = UI.Button(m, o.name + why, () => { GameRoot.I.CloseModal(); GameRoot.I.StartCoroutine(Go(s, oo, lines)); }, why == "" ? BtnStyle.Gold : BtnStyle.Dark, 24);
                     UI.Size(b, -1, 62); b.interactable = why == "";
                 }
             }
@@ -182,7 +237,7 @@ namespace Aetherweave
             {
                 var holder = new GameObject("InviteCanoe").transform;
                 holder.SetParent(world.transform, false);
-                holder.position = new Vector3(101.65f, -1.45f, 0.2f); holder.rotation = Quaternion.Euler(0, 90f, 0);
+                holder.position = new Vector3(201f, -1.45f, -16.2f); holder.rotation = Quaternion.Euler(0, 90f, 0);
                 var wood = Lit(CityTex.Wood(), C(150, 96, 60));
                 var hull = Piece("Hull", Meshes.Box(1.0f, 0.42f, 3.8f, 1f), wood, holder);
                 hull.transform.localPosition = new Vector3(0, -0.2f, 0);
@@ -255,6 +310,7 @@ namespace Aetherweave
             if (inviteActive && inviteHero != null) RememberChoice(inviteHero, inviteOuting, ++choiceCount, pick);
             if (choiceRow != null) { Object.Destroy(choiceRow.gameObject); choiceRow = null; }
             AudioManager.I.Sfx("click");
+            if (inviteActive && inviteOuting == "noct_bells") RingBell(pick == 1 ? 0.45f : 1f);   // the rope in Noct's tower
             sceneIdx++;
             ShowSceneLine();
         }

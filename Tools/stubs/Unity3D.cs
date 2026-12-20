@@ -3,8 +3,8 @@ using System;
 using System.Collections.Generic;
 namespace UnityEngine.Rendering { public enum IndexFormat { UInt16, UInt32 } }
 namespace UnityEngine {
-public class Material:Object{ public Material(Shader s){} public Material(Material m){} public Color color; public Texture mainTexture; public int renderQueue; public Vector2 mainTextureScale, mainTextureOffset; public void SetFloat(string n,float v){} public void SetColor(string n,Color c){} public void SetTexture(string n,Texture t){} }
-public class Shader:Object{ public static Shader Find(string n){return null;} public bool isSupported; }
+public class Material:Object{ public Shader shader; public void SetVector(string n,Vector4 v){} public void EnableKeyword(string k){} public MaterialGlobalIlluminationFlags globalIlluminationFlags;  public Material(Shader s){} public Material(Material m){} public Color color; public Texture mainTexture; public int renderQueue; public Vector2 mainTextureScale, mainTextureOffset; public void SetFloat(string n,float v){} public void SetColor(string n,Color c){} public void SetTexture(string n,Texture t){} }
+public class Shader:Object{ public static void SetGlobalTexture(string n,Texture t){}  public static Shader Find(string n){return null;} public bool isSupported; }
 public class Mesh:Object{ public Rendering.IndexFormat indexFormat; public void SetVertices(List<Vector3> v){} public void SetNormals(List<Vector3> v){} public void SetUVs(int c,List<Vector2> v){} public void SetColors(List<Color> v){} public void SetTriangles(List<int> t,int s){} public void RecalculateBounds(){} }
 public class MeshFilter:Component{ public Mesh sharedMesh, mesh; }
 public class Renderer:Component{ public Material material, sharedMaterial; public bool enabled; }
@@ -12,7 +12,7 @@ public class MeshRenderer:Renderer{}
 public enum LightType{Spot,Directional,Point}
 public enum LightShadows{None,Hard,Soft} public enum ShadowQuality{Disable,HardOnly,All} public enum ShadowResolution{Low,Medium,High,VeryHigh} public class Light:Behaviour{ public LightType type; public Color color; public float intensity; public float range = 10f; public LightShadows shadows; public float shadowStrength = 1f; public float shadowBias, shadowNormalBias; }
 public enum FogMode{Linear=1,Exponential,ExponentialSquared}
-public static class RenderSettings{ public static Color ambientLight, fogColor; public static bool fog; public static FogMode fogMode; public static float fogStartDistance, fogEndDistance; }
+public static class RenderSettings{ public static UnityEngine.Rendering.AmbientMode ambientMode; public static Color ambientSkyColor, ambientEquatorColor, ambientGroundColor; public static UnityEngine.Rendering.SphericalHarmonicsL2 ambientProbe; public static UnityEngine.Rendering.DefaultReflectionMode defaultReflectionMode; public static Texture customReflectionTexture; public static float reflectionIntensity;  public static Color ambientLight, fogColor; public static bool fog; public static FogMode fogMode; public static float fogStartDistance, fogEndDistance; }
 public struct Ray{ public Vector3 origin, direction; }
 public struct RaycastHit{ public Collider collider; public Vector3 point; }
 public class Collider:Component{}
@@ -23,7 +23,7 @@ public class CapsuleCollider:Collider{ public Vector3 center; public float radiu
 public class MeshCollider:Collider{ public Mesh sharedMesh; public bool convex; }
 [Flags] public enum CollisionFlags{None=0,Sides=1,Above=2,Below=4}
 public class CharacterController:Collider{ public float height, radius, stepOffset, slopeLimit, skinWidth; public Vector3 center; public bool isGrounded; public bool enabled; public CollisionFlags Move(Vector3 m){return CollisionFlags.None;} }
-    public static class QualitySettings { public static int pixelLightCount = 4; public static ShadowQuality shadows; public static float shadowDistance; public static int shadowCascades; public static ShadowResolution shadowResolution; }
+    public static class QualitySettings { public static int GetQualityLevel(){return 0;} public static void SetQualityLevel(int i,bool b){} public static string[] names; public static UnityEngine.Rendering.RenderPipelineAsset renderPipeline;  public static int pixelLightCount = 4; public static ShadowQuality shadows; public static float shadowDistance; public static int shadowCascades; public static ShadowResolution shadowResolution; }
     public struct Matrix4x4{ public float m00,m01,m02,m03,m10,m11,m12,m13,m20,m21,m22,m23,m30,m31,m32,m33; public static Matrix4x4 identity{get{return new Matrix4x4();}} public static Matrix4x4 operator*(Matrix4x4 a,Matrix4x4 b){return a;} public Vector3 MultiplyPoint(Vector3 p){return p;} public Vector3 MultiplyVector(Vector3 p){return p;} }
     public static class GL{ public static bool invertCulling; }
     public static class ColorUtility{ public static string ToHtmlStringRGB(Color c){return "";} public static bool TryParseHtmlString(string s,out Color c){c=new Color();return false;} }

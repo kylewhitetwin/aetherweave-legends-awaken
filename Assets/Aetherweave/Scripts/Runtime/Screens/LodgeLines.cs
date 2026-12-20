@@ -16,6 +16,315 @@ namespace Aetherweave
 
         static Line L(Emotion e, string t) { return new Line(e, t); }
 
+        /// <summary>Tezca's lines in his own room (evenings). Approved 20 Dec 2026.</summary>
+        public static readonly Line[] TezcaRoom =
+        {
+            L(Emotion.Embarrassed, "Weaver! Don't look at the floor. Or the bed. Or anywhere, really. Just look at me."),
+            L(Emotion.Neutral, "I'm practising a speech. For when I'm Grand Chief. So far I've got \"Hello.\" It's a strong start."),
+            L(Emotion.Happy, "She's called Huitzi. The hummingbird. She's faster than me, and she knows it."),
+            L(Emotion.Serious, "Father's rooms are right through that wall. Some nights I can hear him pacing. I don't think he sleeps much either."),
+        };
+
+        /// <summary>Reyn's lines at his island camp (late at night). Approved 20 Dec 2026.</summary>
+        public static readonly Line[] ReynCamp =
+        {
+            L(Emotion.Surprised, "You found it. Not many would. Nobody else has."),
+            L(Emotion.Neutral, "No city lights out here. I can see every star. I can see every canoe coming, too."),
+            L(Emotion.Serious, "I sleep better out here. Well. I sleep. That's better than before."),
+            L(Emotion.Happy, "Sit by the fire if you like. Keep your voice down. The lake carries sound."),
+        };
+
+        /// <summary>Pip's lines in his stable loft (bedtime). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] PipLoft =
+        {
+            L(Emotion.Happy, "Weaver! You came back! ...Hang on. Tick. There. Now you're officially home."),
+            L(Emotion.Embarrassed, "I'm not going to bed. I'm resting my eyes while standing up. Knights do it all the time."),
+            L(Emotion.Neutral, "The hens are asleep. The goats are pretending. I can always tell."),
+            L(Emotion.Sad, "The rain sounds different on this roof. At home it went tap tap. Here it goes plip."),
+        };
+
+        /// <summary>Bram's lines in his training yard (dawn). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] BramYard =
+        {
+            L(Emotion.Happy, "Weaver! You're up! Good. The lake's still asleep. Best time to hit things."),
+            L(Emotion.Serious, "Feet wide. Guard up. Breathe. Nobody remembers the punch. They remember who was still standing."),
+            L(Emotion.Embarrassed, "The cold pool? Lovely. Warm as a bath. ...Don't check."),
+            L(Emotion.Neutral, "Every morning I tell myself I'll stop and watch the sun come up over the water. Then I punch something instead."),
+        };
+
+        /// <summary>Hector's lines in his warden's room (dusk). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] HectorRoom =
+        {
+            L(Emotion.Serious, "Gate closes at sundown. Every night for a hundred and twelve years. Tonight too."),
+            L(Emotion.Neutral, "Three arrivals today, two departures, and one goat I am choosing not to write down."),
+            L(Emotion.Happy, "You can sit if you like. The stool's for the warden. Tonight the warden says it's yours."),
+            L(Emotion.Embarrassed, "The cup? Junior canoe. Age twelve. I don't mention it. ...Unless asked. You didn't ask. I'll stop."),
+        };
+
+        /// <summary>Linden's lines in his herb garden (early morning). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] LindenGarden =
+        {
+            L(Emotion.Happy, "Good morning, Weaver! The marigolds were asking about you. Well. I was asking about you. They agreed."),
+            L(Emotion.Neutral, "Water before the sun gets high. Afterward it just runs off and the roots stay thirsty."),
+            L(Emotion.Serious, "Mind the basket, please. Someone in there is very small and very cross."),
+            L(Emotion.Embarrassed, "I talk to the seedlings. Lumen says it's normal. Lumen also talks to his lyre, so."),
+        };
+
+        /// <summary>Ozric at home in the potters' quarter (evening). Approved by the owner 20 Dec.</summary>
+        // ball-court match lines, approved by the owner 20 Dec ("Ball court: match lines for approval"): he scores, you score, he wins, he loses
+        public static readonly Dictionary<string, string[]> Match = new Dictionary<string, string[]>
+        {
+            { "tezca", new[] { "A point for the prince! Er. For me.", "Good hip! I mean it. Well played.", "I won! Ollin will want to hear every second of this.", "You beat me fairly. A prince says so out loud." } },
+            { "hildergrant", new[] { "The odds were always in my favour.", "Ah. I may have misjudged the odds.", "Pay up, my friend. In bragging rights.", "Well played. I'll want a rematch, and better odds." } },
+            { "bartholomew", new[] { "Steady. Watch the ball, not my face.", "Good. That was a true hit.", "A fair match. Thank you for it.", "Well struck. I yield the court." } },
+            { "elden", new[] { "Ha! Angles, Weaver. It's all angles.", "Oh dear. My hip is older than my theory.", "Victory! I shall write it down. Twice.", "Excellent. I've learned a great deal, mostly about losing." } },
+            { "caelum", new[] { "Like a waltz. One, two, and point.", "Lovely footwork. I'm almost jealous.", "And the crowd adores me. As they should.", "Beaten with style. I'll allow it." } },
+            { "aurelian", new[] { "Too slow, Weaver.", "Hm. Lucky.", "Of course I won. Don't tell Durgan it was easy.", "...Again. We go again." } },
+            { "vesper", new[] { "You weren't watching. I was.", "Huh. Didn't see that coming.", "Quiet win. My favourite kind.", "You're better than you look. Good." } },
+            { "kael", new[] { "Too wide. Keep your hips square.", "Bien. That's how it's done.", "Good match. Supper's at ten, if you want a rematch first.", "Well played. I'll practise. You'll regret it." } },
+            { "brannoc", new[] { "Oops! Sorry. Not sorry. Point!", "Good one! Grandmother would cheer.", "I won! Honey bread for everyone!", "You won! Come here, that deserves a hug." } },
+            { "rowan", new[] { "Oh! It went where I wanted. That never happens.", "Nicely done. The ball likes you.", "I won? Thane will never believe it.", "That was fun. Can we just keep playing?" } },
+            { "marrek", new[] { "Mine. Put it in the ledger.", "Hm. A loss, on paper.", "Profit. Good game.", "Fair trade. I'll win it back." } },
+            { "lucien", new[] { "Forgive me. That was rather good.", "Splendid strike, Weaver!", "A gracious match. You honour the court.", "I bow to the better player." } },
+            { "noct", new[] { "Tempo. You lost the tempo.", "Hm. A nice phrase, that one.", "A quiet victory. Like a closing chord.", "You played well. I'll write you a piece about it." } },
+            { "ishan", new[] { "Ha! I calculated that. Mostly.", "Oh, I'd worked out the arc wrong.", "Physics wins again!", "Well played. I need better maths." } },
+            { "griff", new[] { "HA! Drinks are on you!", "Ow, my pride! Nice hit.", "Victory! The tavern's open, everyone's invited!", "Beaten fair! Next round's on me anyway!" } },
+            { "thane", new[] { "Slow and steady.", "Good. You moved like water.", "Hm. The old badger still has it.", "Well played. My hips aren't what they were." } },
+            { "lumen", new[] { "And the bard scores! Write that down!", "Ooh, a key change! Lovely hit!", "Victory! I feel a ballad coming on.", "Defeated! Tragic! Inspiring! Verse three!" } },
+            { "garrick", new[] { "Struck true. Like a hammer.", "Good. Clean.", "Good match. Honest work.", "Well forged. Well forged." } },
+            { "pip", new[] { "I GOT ONE! Did you see? Did you SEE?", "Aww. That was a good one though.", "I WON! I'm telling Sir Bartholomew!", "That's okay. Knights lose sometimes too. Right?" } },
+            { "toma", new[] { "Oh! A lucky bounce. I'll take it.", "Beautiful hit! Like a lantern going up.", "I won! We should have a festival.", "Well played! That deserves a feast." } },
+            { "bram", new[] { "Easy.", "Ha! Not bad, tiny.", "Of course I won. Tell Durgan.", "...Huh. Again. Now." } },
+            { "hector", new[] { "Point. Noted.", "Noted.", "Match recorded. My win.", "Match recorded. Your win. Well played." } },
+            { "reyn", new[] { "Watch the ball.", "Hm. Good eye.", "Done.", "You earned that." } },
+            { "finn", new[] { "Hehe. Gotcha.", "Hey! Okay, that was good.", "Ha! I win! Teeth and all!", "Fine. FINE. You're good. Again?" } },
+            { "jasper", new[] { "Saw it coming. I always do.", "Hm. Didn't read that one.", "I'll be writing about this win.", "Well played. Don't tell anyone." } },
+            { "ozric", new[] { "Three hundred years of practice. Well. Of something.", "Ah. My hips are mostly snake.", "Ha! The old snake wins!", "Hmph. Tea, then. Loser makes it." } },
+            { "corin", new[] { "Watch your knees. And, point.", "Good. Nobody's hurt. That's the main thing.", "I won? I... won. Huh.", "Good match. Now, does anything ache?" } },
+            { "durgan", new[] { "HA! Too strong!", "WHAT? No. Fine. Good hit.", "VICTORY! Someone tell Bram!", "...Best of five?" } },
+            { "kesh", new[] { "I'd call that a bargain.", "Hm. You drive a hard game.", "Won! And for a very fair price.", "You win. But I'll haggle for a rematch." } },
+        };
+
+        // Kael and Noct, approved by the owner 20 Dec ("Kael and Noct: personal areas")
+        public static readonly Line[] KaelSalle =
+        {
+            L(Emotion.Neutral, "En garde. ...That was a greeting, not a challenge. Mostly."),
+            L(Emotion.Serious, "Footwork first. The blade only goes where the feet have already been."),
+            L(Emotion.Neutral, "Coffee's on the shelf. Strong. Don't add anything to it."),
+        };
+        public static readonly Line[] NoctTower =
+        {
+            L(Emotion.Neutral, "Ah. Company. Mind the stairs, they're older than they look."),
+            L(Emotion.Neutral, "At home there were a hundred bells. Here there's one. I'm learning to make it enough."),
+            L(Emotion.Neutral, "Listen. The city has a rhythm at dusk. Slower. Kinder. I'm trying to write it down."),
+        };
+
+        // Hildergrant and Vesper, approved by the owner 20 Dec ("Hildergrant and Vesper: personal areas")
+        public static readonly Line[] HildParlour =
+        {
+            L(Emotion.Happy, "Sit, sit. The first hand is free. The second is where the fun begins."),
+            L(Emotion.Happy, "Everyone has a tell, Weaver. Yours is that you're honest. Terrible for cards. Lovely otherwise."),
+            L(Emotion.Happy, "I love this hour. The market's closed, the pockets are full, and nobody's tired yet."),
+        };
+        public static readonly Line[] VesperNook =
+        {
+            L(Emotion.Surprised, "You found me. Hm. Most people walk right over."),
+            L(Emotion.Neutral, "Too bright out there. Sit. Mind the edge."),
+            L(Emotion.Embarrassed, "Pip waved at me from the bridge this morning. I didn't wave back. ...I waved a little."),
+        };
+
+        // Caelum and Lumen, approved by the owner 20 Dec ("Caelum and Lumen: personal areas")
+        public static readonly Line[] LumenStage =
+        {
+            L(Emotion.Happy, "Ladies, gentlemen, and that one pigeon! Welcome to the show!"),
+            L(Emotion.Happy, "A stage of my own. After all those taverns, Weaver. A stage of my OWN."),
+            L(Emotion.Happy, "Caelum dances better when I play. I play better when he dances. It's very efficient."),
+        };
+        public static readonly Line[] CaelumPavilion =
+        {
+            L(Emotion.Neutral, "At court, every dance was a little war. Here, it's only a dance. I'd forgotten how lovely that is."),
+            L(Emotion.Happy, "Have you heard? No? Oh, sit down, you'll want to be sitting for this."),
+            L(Emotion.Happy, "Lumen plays a beat too fast when he's happy. I've learned to dance a beat too fast."),
+        };
+
+        // Bartholomew and Lucien, approved by the owner 20 Dec ("Bartholomew and Lucien: personal areas")
+        public static readonly Line[] BartWorkshop =
+        {
+            L(Emotion.Neutral, "A strap, a rivet, a little patience. Most broken things only want attention."),
+            L(Emotion.Happy, "Pip comes by after his lessons. He hands me the wrong tool every time. I use it anyway."),
+            L(Emotion.Serious, "If your door rattles, bring me the latch. A rattling door is a door that will fail you."),
+        };
+        public static readonly Line[] LucienTerrace =
+        {
+            L(Emotion.Happy, "Good evening, Weaver. And good evening to the moon, too."),
+            L(Emotion.Happy, "A cat climbed up here last night. It ignored me completely. I've never felt more welcome."),
+            L(Emotion.Neutral, "Every bow I make here, I make because I want to. That's new. I'm still getting used to it."),
+        };
+
+        // bath visits, approved by the owner 20 Dec ("Bath visits: lines for approval")
+        public static readonly System.Collections.Generic.Dictionary<string, Line[]> Bath = new System.Collections.Generic.Dictionary<string, Line[]>
+        {
+            { "tezca", new[] { L(Emotion.Happy, "A prince should be clean for his people. Also, I raced Pip here and I'm very sweaty."), L(Emotion.Embarrassed, "Don't tell anyone, but this is the only place I'm allowed to slouch.") } },
+            { "hildergrant", new[] { L(Emotion.Happy, "The water's warm, the company's fine, and nobody here can see my cards."), L(Emotion.Serious, "I left my good coat with the attendant. If it's gone, I'm robbing the bathhouse.") } },
+            { "bartholomew", new[] { L(Emotion.Neutral, "Armour's off for an hour. My shoulders don't know what to do with themselves."), L(Emotion.Serious, "Pip asked if knights bathe. Of course we do. A knight smells of honour, not horse.") } },
+            { "elden", new[] { L(Emotion.Happy, "I've brought a book. Yes, to the bath. The steam only curls the pages a little."), L(Emotion.Neutral, "Hot water clears the mind. Mine has many questions in it today.") } },
+            { "caelum", new[] { L(Emotion.Happy, "At court we had perfumed baths. This is better. No one's listening at the door."), L(Emotion.Neutral, "Mind the robe, Weaver. It's silk. Probably.") } },
+            { "aurelian", new[] { L(Emotion.Surprised, "Warm water. Strange. The sea was never warm."), L(Emotion.Happy, "Durgan isn't here, so I win the breath-holding by default.") } },
+            { "vesper", new[] { L(Emotion.Neutral, "I check the doors here too. Old habit. They're very good doors."), L(Emotion.Neutral, "Steam's like a shadow you can sit in. I don't hate it.") } },
+            { "kael", new[] { L(Emotion.Neutral, "Hot bath, cold water after. In Seville we'd call that a good afternoon."), L(Emotion.Serious, "Quiet, please. I'm practising doing nothing.") } },
+            { "brannoc", new[] { L(Emotion.Happy, "Flour gets everywhere. Everywhere, Weaver. The bath gets it all back out."), L(Emotion.Happy, "I brought honey bread for the attendants. They let me stay longer now.") } },
+            { "rowan", new[] { L(Emotion.Happy, "I bring the bathhouse chamomile. They put it in the steam. Everyone gets sleepy."), L(Emotion.Neutral, "Thane taught me: warm roots grow better. I think that's true of people too.") } },
+            { "marrek", new[] { L(Emotion.Neutral, "Clean fur, clean ledger. Same feeling."), L(Emotion.Happy, "The attendant tried to charge me twice. I respect her.") } },
+            { "lucien", new[] { L(Emotion.Embarrassed, "I bowed to the attendant. She bowed back. We may be here a while."), L(Emotion.Serious, "A knight keeps clean in body and in heart. The body is the easy part.") } },
+            { "noct", new[] { L(Emotion.Embarrassed, "The echo in here is lovely. I'm trying not to sing. I'm failing."), L(Emotion.Neutral, "Warm water in winter. Even a minor key sounds kinder.") } },
+            { "ishan", new[] { L(Emotion.Embarrassed, "I came for a quick wash and stayed an hour. I got lost in the steam."), L(Emotion.Surprised, "The ceiling dome is almost like a sky. Almost.") } },
+            { "griff", new[] { L(Emotion.Happy, "Wash off the tavern, then go back to the tavern. That's the circle of life."), L(Emotion.Happy, "Kesh says I talk too much in the bath. Kesh can bathe somewhere quieter.") } },
+            { "thane", new[] { L(Emotion.Neutral, "Old bones like warm water. So do young ones. They just won't admit it."), L(Emotion.Neutral, "I'll sit here a while. The willows can wait an hour.") } },
+            { "lumen", new[] { L(Emotion.Surprised, "The acoustics! Weaver, listen. AHHH. Did you hear that? Magnificent."), L(Emotion.Happy, "Second verse: the Great Bathhouse. It rhymes with 'mouse'. I'm working on it.") } },
+            { "garrick", new[] { L(Emotion.Neutral, "Forge soot comes off in the third rinse. Not before."), L(Emotion.Serious, "Good steel and a good bath. Both take heat and patience.") } },
+            { "pip", new[] { L(Emotion.Confused, "Sir Bartholomew says I have to wash behind my ears. I don't know where that is."), L(Emotion.Embarrassed, "I'm a sea monster! RAWR. ...Sorry. Sorry, sir.") } },
+            { "toma", new[] { L(Emotion.Happy, "I want to paint a lantern for the bathhouse. Something with fish on it, for the steam to swim through."), L(Emotion.Happy, "At home we bathed before festivals. Every day here feels a little like a festival.") } },
+            { "bram", new[] { L(Emotion.Happy, "Watch this. Eyes only. ...You can't see me, can you?"), L(Emotion.Serious, "Durgan's splash was small. Mine was bigger. The attendants agree.") } },
+            { "hector", new[] { L(Emotion.Neutral, "An hour off the gate. The ledger can wait. Just this once."), L(Emotion.Serious, "I note the names of everyone who comes in. Out of habit. You're the fourth today.") } },
+            { "reyn", new[] { L(Emotion.Neutral, "Too many people. Too much steam. ...It's nice, though."), L(Emotion.Serious, "I'll take the corner. I like to see the door.") } },
+            { "finn", new[] { L(Emotion.Surprised, "Fresh water's soft. Weird. I like it."), L(Emotion.Embarrassed, "I'm not allowed to race in the pool anymore. Long story. Mostly splashing.") } },
+            { "jasper", new[] { L(Emotion.Neutral, "Bathhouses hear everything. I'm only listening. Professionally."), L(Emotion.Embarrassed, "The mask comes off for the bath. Don't look. ...Fine, you can look.") } },
+            { "ozric", new[] { L(Emotion.Happy, "Warm and damp. Finally, a room that understands me."), L(Emotion.Neutral, "Three hundred years and still nobody's built a bath for snakes. This one will do.") } },
+            { "corin", new[] { L(Emotion.Confused, "I'm here because you said doctor's orders. I'm the doctor. This is very confusing."), L(Emotion.Serious, "Ten minutes more. Then I'm checking everyone's toes for blisters.") } },
+        };
+
+        // the Great Bathhouse's regulars, approved by the owner 20 Dec ("The Great Bathhouse: regulars")
+        public static readonly Line[] KeshBath =
+        {
+            L(Emotion.Happy, "Hot water, then the market. A soft heart, then a hard bargain. That's the order."),
+            L(Emotion.Happy, "I got the attendant down to half price. She says it's always half price. I'm choosing not to hear that."),
+            L(Emotion.Neutral, "Sit. You look like someone who has never once been warm enough."),
+        };
+        public static readonly Line[] DurganBath =
+        {
+            L(Emotion.Happy, "Stand back, Weaver. No, further. FURTHER."),
+            L(Emotion.Happy, "The attendants have a rule now. One cannonball a day. It's called the Durgan rule. I'm very proud."),
+            L(Emotion.Angry, "Bram says he made a bigger splash. Bram is a liar and a small splash."),
+        };
+
+        // the south ring, approved by the owner 20 Dec ("The south ring: lines for approval")
+        public static readonly Line[] CorinClinic =
+        {
+            L(Emotion.Serious, "Sit. Show me. No, the other hand. The one you're hiding."),
+            L(Emotion.Neutral, "Bram was here at dawn. Again. I've started keeping a cot with his name on it."),
+            L(Emotion.Serious, "Wash your hands before you touch anything. Yes, even if you're the Weaver."),
+        };
+
+        // the east ring, approved by the owner 20 Dec ("The east ring: lines for approval")
+        public static readonly Line[] KeshMarket =
+        {
+            L(Emotion.Happy, "Never pay the first price. Never pay the second price either. The third price is where friendships begin."),
+            L(Emotion.Happy, "She wants six beans for the cloth. I offered three and a compliment. We're nearly there."),
+            L(Emotion.Neutral, "I don't need anything. That's the best time to shop. You can walk away."),
+        };
+        public static readonly Line[] AurelianSteps =
+        {
+            L(Emotion.Neutral, "At home the sea was always moving. The canal is calmer. I'm learning to like that."),
+            L(Emotion.Neutral, "Don't bow. Sit. The steps are cold, but the water's colder."),
+            L(Emotion.Serious, "Durgan says he can hold his breath longer than me. Durgan is wrong."),
+        };
+
+        // the north ring, approved by the owner 20 Dec ("The north ring: lines for approval")
+        public static readonly Line[] BrannocBakery =
+        {
+            L(Emotion.Happy, "First loaves are always for the neighbours. Second are for the Lodge. Third are for me."),
+            L(Emotion.Happy, "Grandmother said: knead it like it owes you money, then thank it. I still do both."),
+            L(Emotion.Serious, "Mind the oven, Weaver. It bites. Like her."),
+        };
+        public static readonly Line[] GriffHome =
+        {
+            L(Emotion.Happy, "Stew's been going since noon. It's not ready. It's never ready. That's the secret."),
+            L(Emotion.Happy, "A wild dog never eats alone. If you're here, you're having a bowl."),
+            L(Emotion.Neutral, "No, you can't see the recipe. There isn't one. I just keep adding things."),
+        };
+        public static readonly Line[] IshanPlatform =
+        {
+            L(Emotion.Happy, "There. Three stars in a row, then turn left. That's how my people found home."),
+            L(Emotion.Confused, "I built the stones from memory. I'm fairly sure they're right. Mostly sure."),
+            L(Emotion.Happy, "Lie back. The sky does all the work up here."),
+        };
+
+        // the west ring, approved by the owner 20 Dec ("The west ring: lines for approval")
+        public static readonly Line[] EldenSchool =
+        {
+            L(Emotion.Happy, "Today, the stars. Tomorrow, fractions. The children prefer the stars. So do I, frankly."),
+            L(Emotion.Happy, "Brannoc sits at the back and copies out his letters with his tongue between his teeth. He's improving."),
+            L(Emotion.Neutral, "No seals here, Weaver. No doors. Anyone who walks in gets a slate."),
+        };
+        public static readonly Line[] ThaneGrove =
+        {
+            L(Emotion.Sad, "Each one's named for someone from the old grove. Bad trade, a sapling for a friend. Still, it's a start."),
+            L(Emotion.Neutral, "Oaks don't care for cities. This one's coming round."),
+            L(Emotion.Neutral, "Quiet, please. Mornings are when they drink."),
+        };
+
+        public static readonly Line[] OzricHome =
+        {
+            L(Emotion.Happy, "Ah, a guest! Sit, sit. Not on the toad. He bites when he's sat on, and frankly so would I."),
+            L(Emotion.Neutral, "The kettle's been on since the fen flooded. Three hundred years, give or take. It's very nearly ready."),
+            L(Emotion.Serious, "Don't open the jar with the knot on it. Or the one without. Actually, just admire them from there."),
+            L(Emotion.Sad, "Wren used to sweep in here every morning. I've left the broom where she kept it. Habit."),
+        };
+
+        /// <summary>Toma in his lantern workshop in the potters' quarter (morning). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] TomaWorkshop =
+        {
+            L(Emotion.Happy, "Morning, Weaver! Mind the paper, it's still drying. And the glue. And the other glue."),
+            L(Emotion.Neutral, "Every lantern in the market came through that door. Most of them came back through it too. Repairs."),
+            L(Emotion.Embarrassed, "I name them all. That one's Ember. That one's also Ember. I ran out of names in the spring."),
+            L(Emotion.Serious, "Hold it up to the light. See the little fox in the corner? That's how you know it's one of mine."),
+        };
+
+        /// <summary>Jasper at home in the feather-workers' quarter (evening). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] JasperHome =
+        {
+            L(Emotion.Happy, "Weaver! Come in, come in. Mind the string. And the letters on it. And the string."),
+            L(Emotion.Neutral, "Every one of these is a letter I wrote and haven't sent. Yet. Some letters need to sit a while."),
+            L(Emotion.Embarrassed, "The hat? Courier's hat. It's ugly. It's also seen every street in Tonatitlan, so it gets to stay."),
+            L(Emotion.Serious, "The feather-workers pin their orders to their doors. I read them all. Professional habit. I never tell."),
+        };
+
+        /// <summary>Garrick at his forge in the stonemasons' quarter (late evening). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] GarrickForge =
+        {
+            L(Emotion.Happy, "Weaver! Come in, it's warm. Mind the sparks. They're just tiny stars that forgot to leave."),
+            L(Emotion.Neutral, "Masons' chisels tonight. Forty of them. Nobody ever died of a chisel. I like that about them."),
+            L(Emotion.Serious, "Thirty years I made blades. Now I make nails and hinges and chisels. My hands are happier."),
+            L(Emotion.Embarrassed, "I hum to the iron. It doesn't care. I do it anyway. The walls taught me."),
+        };
+
+        /// <summary>Durgan in the Carving Yard (afternoon). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] DurganYard =
+        {
+            L(Emotion.Happy, "Weaver! Grab the other end. ...That was a joke. Don't grab the other end. It's two tons."),
+            L(Emotion.Neutral, "Masons are like a war-band. Nobody talks much, everybody lifts, and you eat together after."),
+            L(Emotion.Serious, "Every wall in this city was lifted by someone. I like knowing I'm one of them now."),
+            L(Emotion.Angry, "Bram says I lift with my back. I lift with my GLORY. ...And a little with my back."),
+        };
+
+        /// <summary>Marrek at home in the fishers' quarter (morning). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] MarrekHome =
+        {
+            L(Emotion.Happy, "Weaver! Through the front door, even. Look at us both, being honest."),
+            L(Emotion.Neutral, "Every boat on that shelf, I sailed on. Most of them sank. Not my fault. Mostly."),
+            L(Emotion.Serious, "The compass was my father's. It points north. He didn't, much. ...Still miss him."),
+            L(Emotion.Embarrassed, "I'm thinking of building a boat. A legal one. With papers and everything. Don't laugh."),
+        };
+
+        /// <summary>Finn fishing off the fishers' dock (dawn and early morning). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] FinnDock =
+        {
+            L(Emotion.Happy, "Weaver! Sit, sit. Mind the bucket. That's breakfast. And lunch, if he keeps biting."),
+            L(Emotion.Neutral, "Lake fish are lazy. Reef fish fight. I miss the fight. Don't miss anything else about the reef."),
+            L(Emotion.Serious, "The old fishers leave their first catch at the shrine. I do it too now. Feels right."),
+            L(Emotion.Embarrassed, "Don't tell anyone a shark fishes. It's embarrassing for everybody."),
+        };
+
         /// <summary>His lines for the time of day (null if he has none).</summary>
         public static Line[] For(string id, bool night)
         {

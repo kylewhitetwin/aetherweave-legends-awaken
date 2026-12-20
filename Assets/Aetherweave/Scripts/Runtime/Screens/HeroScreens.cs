@@ -740,6 +740,49 @@ namespace Aetherweave
             if (bond >= 3) { ProfileText(likes, pr.likes, false); ProfileText(dislikes, pr.dislikes, false); }
             else { ProfileLock(likes, "Bond 3"); ProfileLock(dislikes, "Bond 3"); }
 
+            // where he goes in the city, and his invitation (owner's request, 20 Dec): from Bond 3
+            var city = ProfileCard(p, "In the city");
+            HeroCityHours.Entry ce;
+            LodgeCityScreen.BathVisit bath = default(LodgeCityScreen.BathVisit);
+            bool bathing = bond >= 3 && LodgeCityScreen.BathToday(c.id, out bath);
+            if (bond >= 3)
+            {
+                HeroCityHours.Entry cur;
+                string mr;
+                int hr = DateTime.Now.Hour;
+                string nowAt = LodgeCityScreen.MatchFor(c.id, out mr) && hr >= LodgeCityScreen.MatchFrom && hr < LodgeCityScreen.MatchTo ? "The Great Ball Court"
+                             : LodgeCityScreen.BathingNow(c.id) ? "The Great Bathhouse" : HeroCityHours.Current(c.id, out cur) ? cur.place : null;
+                if (nowAt != null)
+                {
+                    var now = UI.Text(city, "Out now at " + nowAt, 24, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+                    UI.Size(now, -1, 34);
+                }
+                string rivalId;
+                if (LodgeCityScreen.MatchFor(c.id, out rivalId))
+                {
+                    var rc = Game.DB != null ? Game.DB.Character(rivalId) : null;
+                    ProfileLine(city, "Match today", LodgeCityScreen.MatchFrom.ToString("00") + ":00 to " + LodgeCityScreen.MatchTo.ToString("00") + ":00 · vs " + (rc != null ? rc.ShortName : rivalId) + " · The Great Ball Court");
+                }
+                if (bathing) ProfileLine(city, "Bath today", bath.from.ToString("00") + ":00 to " + bath.to.ToString("00") + ":00 · The Great Bathhouse");
+            }
+            if (bond < 3) ProfileLock(city, "Bond 3");
+            else if (!HeroCityHours.Get(c.id, out ce)) ProfileLock(city, "Coming soon");
+            else
+            {
+                foreach (var e in HeroCityHours.AllFor(c.id))   // some heroes have two places (the bathhouse regulars)
+                {
+                    ProfileLine(city, "Hours", HeroCityHours.Hours(e));
+                    ProfileLine(city, "Place", e.place);
+                }
+                string oName, oPlace, oWhen;
+                if (LodgeCityScreen.OutingInfo(ce.outing, out oName, out oPlace, out oWhen))
+                {
+                    ProfileLine(city, "Invitation", oName);
+                    ProfileLine(city, "When", oWhen);
+                    ProfileLine(city, "Where", oPlace);
+                }
+            }
+
             row = ProfilePair(p);
             var pers = ProfileCard(row, "Personality");
             if (bond >= 4)
