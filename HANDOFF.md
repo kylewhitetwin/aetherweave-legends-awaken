@@ -166,6 +166,13 @@ The plot, cast and plans live in the Claude Doc **"Aetherweave story bible — n
   - **Footsteps:** "stone soft" on stone, wood in your room and on the piers, at a random pitch with one step per half head-bob.
   - **Ambience:** loops for the market, canal (also on canoe rides), temple, courtyard by day with birds and courtyard by night with crickets. Two AudioSources cross-fade over 1.5 s at the SFX volume.
   - **Files:** `Resources/Audio/Lodge3D/*.wav`, made by `Tools/audio/lodge3d_sounds.py`.
+- **Owner's fixes (19 Dec, late):**
+  - **No jumping:** the button and Space are gone; Run stays.
+  - **Barriers:** invisible walls (`BuildBarriers`) ring each temple ledge and the summit (open where the stair meets them), the plaza's edges, the paving south of the courtyard, the market's and streets' open sides, both piers, the lookout's corners and the bridge steps.
+  - **Sunwheel:** the wheel sits higher (centre 4.9 m above the summit floor) so all 8 sockets show; the room's walls are 8.4 m.
+  - **Streets:** the west bank is wider (to x -50), with house fronts at x -43.5, a street's width from the bridge steps.
+  - **Room portraits:** your Account favourites (up to 5: three over the desk, two over the bed). With none chosen, the three heroes with the highest bond.
+  - **Music:** off in the 3D Lodge for now (`Music = None`; `UpdateMusic` commented out) until the owner adds the `city_*` tracks. The ambience still plays.
 - **What:** a first-person 3D walk through Tonatitlan (the city in the owner's aerial art). It opens from a "3D Lodge (Beta)" button on the lodge panel (under Read stories) and unlocks with the 2D lodge at stage 1-6. You start next to the hero you opened it from.
 - **Look:** built in code, stylized low-poly, reusing the 3D battle prototype's pieces (`Meshes`, `ProtoTextures`, sky dome, mountain rings, fog, time of day). Nearby there are 3D chinampas and water. The far mountains and sky come from the owner's painted 360° panorama once he sends it; until then, the prototype's mountain rings. The temple has the golden Sunwheel room on top: a lookout whose 8 shard slots light with story progress. Your room is on the palace's upper floor, with a balcony facing the temple.
 - **Heroes:** recruited heroes appear as full-body standees that always face you, bob and breathe, and wander short paths. Each has a day spot and a night spot, following the real clock. The placement list was approved as proposed on 19 Dec, by district:
