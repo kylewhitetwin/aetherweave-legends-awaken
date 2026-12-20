@@ -85,7 +85,7 @@ namespace Aetherweave
                     var nm = UI.Text(col.transform, ch.ShortName, 18, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
                     UI.Shadow(nm, 2);
                     UI.Place(nm.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -180 - i * 152), new Vector2(146, 26));
-                    UI.Click(fr, () => { HeroDetailScreen.BackTo = ScreenId.Summon; GameRoot.I.Navigate(ScreenId.HeroDetail, ch); });
+                    UI.Click(fr, () => HeroDetailScreen.OpenIfRecruited(ch, ScreenId.Summon));
                 }
             }
             if (!b.limited && b.featured5 == null && cfg.WishlistOpen)

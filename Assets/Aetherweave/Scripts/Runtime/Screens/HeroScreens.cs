@@ -189,7 +189,7 @@ namespace Aetherweave
             foreach (var c in list)
             {
                 var ch = c;
-                var card = Widgets.HeroCard(grid, c, () => GameRoot.I.Navigate(ScreenId.HeroDetail, ch), Game.Owned(c.id) == null);
+                var card = Widgets.HeroCard(grid, c, () => HeroDetailScreen.OpenIfRecruited(ch), Game.Owned(c.id) == null);
                 TutorialCoach.Mark("hero_" + c.id, card);
                 if (card != null)
                 {
@@ -226,7 +226,22 @@ namespace Aetherweave
             if (back == ScreenId.Team) { foreach (var oc in Game.OwnedCharacters()) l.Add(oc.id); }
             else if (Browse != null && Browse.Contains(c.id)) l.AddRange(Browse);
             else foreach (var ac in Game.DB.characters) if (ac != null) l.Add(ac.id);
+            // the arrows only step between recruited heroes
+            l.RemoveAll(id => id != c.id && Game.Owned(id) == null);
             return l;
+        }
+
+        /// <summary>Opens a hero's page if he's recruited; otherwise says how to get him. Unrecruited heroes have no page.</summary>
+        public static void OpenIfRecruited(CharacterData ch, ScreenId backTo = ScreenId.Heroes)
+        {
+            if (ch == null) return;
+            if (Game.Owned(ch.id) == null)
+            {
+                GameRoot.I.Toast(ch.ShortName + " isn't recruited yet. Summon him on the banners.");
+                return;
+            }
+            BackTo = backTo;
+            GameRoot.I.Navigate(ScreenId.HeroDetail, ch);
         }
 
         void Open(CharacterData other)
