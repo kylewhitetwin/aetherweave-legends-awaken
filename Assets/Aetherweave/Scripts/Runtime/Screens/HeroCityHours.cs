@@ -39,6 +39,9 @@ namespace Aetherweave
             new Entry("corin", 7, 10, "Corin's Clinic", "corin_bath"),
             new Entry("kesh", 18, 20, "The East Ring Market", "kesh_market"),
             new Entry("aurelian", 14, 16, "Aurelian's Water Steps", "aurelian_steps"),
+            // the Great Bathhouse's regulars (approved 20 Dec, "The Great Bathhouse: regulars"): second entries, no outing
+            new Entry("kesh", 16, 18, "The Great Bathhouse", null),
+            new Entry("durgan", 11, 13, "The Great Bathhouse", null),
         };
 
         public static bool Get(string id, out Entry e)
@@ -47,11 +50,35 @@ namespace Aetherweave
             e = default(Entry); return false;
         }
 
+        /// <summary>All of a hero's entries (some have two places), in list order.</summary>
+        public static System.Collections.Generic.List<Entry> AllFor(string id)
+        {
+            var l = new System.Collections.Generic.List<Entry>();
+            foreach (var x in All) if (x.id == id) l.Add(x);
+            return l;
+        }
+
+        /// <summary>Is he in his hours at this place right now?</summary>
+        public static bool IsOutAt(string id, string place)
+        {
+            int hour = DateTime.Now.Hour;
+            foreach (var x in All) if (x.id == id && x.place == place && InHours(x, hour)) return true;
+            return false;
+        }
+
+        /// <summary>The entry he's in right now, if any.</summary>
+        public static bool Current(string id, out Entry e)
+        {
+            int hour = DateTime.Now.Hour;
+            foreach (var x in All) if (x.id == id && InHours(x, hour)) { e = x; return true; }
+            e = default(Entry); return false;
+        }
+
         /// <summary>Is the hour inside his personal hours?</summary>
         public static bool InHours(Entry e, int hour) { return e.from <= e.to ? hour >= e.from && hour < e.to : hour >= e.from || hour < e.to; }
 
         /// <summary>Is he in his personal hours right now?</summary>
-        public static bool IsOut(string id) { Entry e; return Get(id, out e) && InHours(e, DateTime.Now.Hour); }
+        public static bool IsOut(string id) { Entry e; return Current(id, out e); }
 
         /// <summary>"05:00 to 07:00".</summary>
         public static string Hours(Entry e) { return e.from.ToString("00") + ":00 to " + e.to.ToString("00") + ":00"; }

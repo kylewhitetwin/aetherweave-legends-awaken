@@ -71,6 +71,20 @@ namespace Aetherweave
         };
 
         /// <summary>Ozric at home in the potters' quarter (evening). Approved by the owner 20 Dec.</summary>
+        // the Great Bathhouse's regulars, approved by the owner 20 Dec ("The Great Bathhouse: regulars")
+        public static readonly Line[] KeshBath =
+        {
+            L(Emotion.Happy, "Hot water, then the market. A soft heart, then a hard bargain. That's the order."),
+            L(Emotion.Happy, "I got the attendant down to half price. She says it's always half price. I'm choosing not to hear that."),
+            L(Emotion.Neutral, "Sit. You look like someone who has never once been warm enough."),
+        };
+        public static readonly Line[] DurganBath =
+        {
+            L(Emotion.Happy, "Stand back, Weaver. No, further. FURTHER."),
+            L(Emotion.Happy, "The attendants have a rule now. One cannonball a day. It's called the Durgan rule. I'm very proud."),
+            L(Emotion.Angry, "Bram says he made a bigger splash. Bram is a liar and a small splash."),
+        };
+
         // the south ring, approved by the owner 20 Dec ("The south ring: lines for approval")
         public static readonly Line[] CorinClinic =
         {

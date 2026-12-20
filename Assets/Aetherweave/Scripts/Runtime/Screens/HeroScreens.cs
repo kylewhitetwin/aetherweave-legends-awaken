@@ -741,13 +741,17 @@ namespace Aetherweave
             else if (!HeroCityHours.Get(c.id, out ce)) ProfileLock(city, "Coming soon");
             else
             {
-                if (HeroCityHours.IsOut(c.id))
+                HeroCityHours.Entry cur;
+                if (HeroCityHours.Current(c.id, out cur))
                 {
-                    var now = UI.Text(city, "Out now at " + ce.place, 24, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+                    var now = UI.Text(city, "Out now at " + cur.place, 24, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold);
                     UI.Size(now, -1, 34);
                 }
-                ProfileLine(city, "Hours", HeroCityHours.Hours(ce));
-                ProfileLine(city, "Place", ce.place);
+                foreach (var e in HeroCityHours.AllFor(c.id))   // some heroes have two places (the bathhouse regulars)
+                {
+                    ProfileLine(city, "Hours", HeroCityHours.Hours(e));
+                    ProfileLine(city, "Place", e.place);
+                }
                 string oName, oPlace, oWhen;
                 if (LodgeCityScreen.OutingInfo(ce.outing, out oName, out oPlace, out oWhen))
                 {
