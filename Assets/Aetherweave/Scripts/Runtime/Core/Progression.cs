@@ -105,7 +105,7 @@ namespace Aetherweave
             return UI.Gold;
         }
 
-        /// <summary>Colour of a hero's star i: a hero climbed to 4 stars shows them in the 4-star colour (purple); otherwise
+        /// <summary>Colour of a hero's star i: a hero climbed to 4 stars shows them in the 4-star colour (silver); otherwise
         /// (birth tier, or climbed to 5 stars, which start gold) the stars step with rank as before.</summary>
         public static Color StarColor(CharacterData c, int i)
         {

@@ -43,7 +43,8 @@ Check(sig!=null,"featured Tezca signature was forged");
 if(sig!=null){ var hb=CH["hector"]; Check(!Weapons.Equip(hb,sig),"signature weapon refuses other classes"); var sameClass=default(CharacterData); foreach(var ch in CH.Values) if(ch!=null && ch.id!="tezca" && ch.Class==CH["tezca"].Class) sameClass=ch; Check(sameClass!=null && !Weapons.Data(sig).CanEquip(sameClass) && !Weapons.Data(sig).CanEquip(CH["jasper"]),"signature refuses another hero of the same class ("+(sameClass!=null?sameClass.id:"none")+") and Specialists"); int a0=Game.Stats("tezca").atk; Check(Weapons.Equip(tz,sig) && Game.Stats("tezca").atk>a0,"signature equips on Tezca and adds ATK"); Check(ModInfo.Summary(Game.Mods("tezca")).Length>0,"signature effects apply ("+ModInfo.Summary(Game.Mods("tezca"))+")"); }
 bool anyNonPool=false; foreach(var w in S.weapons){ var d=Weapons.Data(w); if(d==null) anyNonPool=true; } Check(!anyNonPool,"all forged weapons resolve");
 // shop totems
-S.gems=10000; Check(Shop.BuyHeroTotems(CH["reyn"],5) && Ascension.Totems("reyn")>=5,"Totem Hall sells hero Totems");
+cfg.GetType(); var gc=db.gacha; Check(gc.AscCost(3,0)==10 && gc.AscCost(5,14)==10 && gc.AscCost(3,9)==-1 && gc.DupTotems(3)==10 && gc.DupTotems(5)==10,"every rank costs 10 and every duplicate gives 10");
+{ int t0=Ascension.Totems("reyn"); if(Game.Owned("reyn")==null) S.heroes.Add(new HeroSave{id="reyn"}); Gacha.Grant(new PullResult{hero=CH["reyn"]}); Check(Ascension.Totems("reyn")==t0+10,"a duplicate gives one rank of his own Totems"); }
 // dungeon
 S.team.Clear(); foreach(var id in new[]{"tezca","kael","pip","rowan","hector"}) S.team.Add(id);
 foreach(var id in new[]{"tezca","kael","pip","rowan","hector"}){ var h=Game.Owned(id); if(h==null){h=new HeroSave{id=id}; S.heroes.Add(h);} h.level=40; h.atkLv=h.skillLv=h.ultLv=10; }
@@ -290,4 +291,28 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(Citizens.Family("rabbit").Count==4 && Citizens.Family("deer").Count==4 && Citizens.Family("xolo").Count==4 && Citizens.OfRole(CitizenRole.Soldier).Count==3,"three servant families of four and three soldiers");
   var seen=new HashSet<string>(); bool uniq=true; foreach(var ct in Citizens.All){ if(!seen.Add(ct.key)||!seen.Add("n:"+ct.name)) uniq=false; }
   Check(uniq && Citizens.Lines(Citizens.Get("soldier_puma"),false).Length>0,"citizen keys and names are unique and everyone has something to say"); }
+{ // recorded voice lines: 13 clips per hero, and the text that plays each one
+  int missing=0; foreach(var id in CH.Keys) foreach(var k in VoiceLines.Kinds) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/"+VoiceLines.Path(id,k)+".mp3")) missing++;
+  Check(CH.Count>=29 && missing==0 && VoiceLines.Kinds.Length==13,"every hero has his 13 recorded lines ("+CH.Count+" heroes, "+missing+" missing)");
+  var vh=ScriptableObject.CreateInstance<CharacterData>(); vh.id="elden"; vh.personality=Personality.Princely;
+  vh.tapLines=new List<string>{"a","b","Sixty years I've kept the Archive. The Archive, I suspect, keeps me.","d"};
+  db.greetings.Add(new PersonalityGreeting{personality=Personality.Cute,morning="Good morning, Weaver! I was up before the sun. Almost.",afternoon="x",evening="y",night="z"});
+  vh.greetings=new List<string>{"Good morning, Weaver. The Archive is quiet, the tea is not. Come.","A","E","N"};
+  var cu=ScriptableObject.CreateInstance<CharacterData>(); cu.id="tezca"; cu.personality=Personality.Cute;
+  Check(VoiceLines.KindFor(vh,"Sixty years I\u2019ve kept the Archive. The Archive, I suspect, keeps me.")=="tap3" && VoiceLines.KindFor(vh,"Good morning, Weaver. The Archive is quiet, the tea is not. Come.")=="morning" && VoiceLines.KindFor(vh,"N")=="night"
+    && VoiceLines.KindFor(cu,"Good morning, Weaver! I was up before the sun. Almost.")=="morning" && VoiceLines.KindFor(vh,"Some story line.")==null,"tap lines and greetings find their recordings; story lines have none");
+  Check(db.Greeting(vh,8).StartsWith("Good morning, Weaver. The Archive") && db.Greeting(vh,23)=="N" && db.Greeting(cu,8).StartsWith("Good morning, Weaver! I was"),"his own greetings win over his personality's");
+  var cz=ScriptableObject.CreateInstance<CharacterData>(); cz.id="citizen_soldier_puma";
+  Check(VoiceLines.IsCitizen(cz) && VoiceLines.KindFor(cz,"N")==null,"townsfolk have no recordings and keep the babble"); }
+{ // 5-Star Choice Letter: every 300 standard summons mails a 5-Star Selector; limited banners don't count
+  var LS=Game.Save; LS.mail.Clear(); int sel=LS.selectors;
+  var stdB=new BannerData{id="std_letter",name="Aetherweave Chronicle",limited=false}; var limB=new BannerData{id="lim_letter",name="Limited",limited=true};
+  var lp=Game.Pity(stdB.id); var limP=Game.Pity(limB.id); int sent=0;
+  for(int i=0;i<299;i++) if(Game.CountPull(stdB,lp)) sent++;
+  for(int i=0;i<400;i++) Game.CountPull(limB,limP);
+  Check(sent==0 && LS.mail.Count==0 && limP.pulls==0,"no letter before 300, and limited summons don't count");
+  bool got300=Game.CountPull(stdB,lp); for(int i=0;i<300;i++) if(Game.CountPull(stdB,lp)) sent++;
+  Check(got300 && sent==1 && lp.pulls==600 && LS.mail.Count==2 && LS.mail[0].rewards[0].kind==ShopItemKind.Selector,"letters at 300 and 600, each with a 5-Star Selector");
+  MailSys.Claim(LS.mail[0]); Check(LS.selectors==sel+1,"claiming the letter gives the Selector");
+  LS.mail.Clear(); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

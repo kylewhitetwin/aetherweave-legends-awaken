@@ -3157,7 +3157,7 @@ namespace Aetherweave
                 lastLine = place;
                 Say(pool[place].text, pool[place].mood);
             }
-            else Say(Game.DB.Greeting(s.c.personality, DateTime.Now.Hour), Emotion.Happy);
+            else Say(Game.DB.Greeting(s.c, DateTime.Now.Hour), Emotion.Happy);
         }
 
         Standee speaking;   // whoever says the line in the box (the hero you talk to, or one of a hangout)
@@ -3266,11 +3266,13 @@ namespace Aetherweave
         {
             lineDone = false;
             bodyText.text = "";
-            if (speaking != null) Voice.Speak(speaking.c, text, VoiceMood.Talk);
+            // his recorded line when it is one; otherwise the text blips
+            bool voiced = speaking != null && Voice.Speak(speaking.c, text, VoiceMood.Talk);
             for (int i = 1; i <= text.Length; i++)
             {
                 if (lineDone || (talkingTo == null && talkCitizen == null && scene == null)) break;
                 bodyText.text = text.Substring(0, i);
+                if (speaking != null && !voiced && i % 3 == 0 && AudioManager.I != null) AudioManager.I.Sfx("blip", speaking.c.voicePitch);
                 yield return new WaitForSecondsRealtime(0.024f);
             }
             if (bodyText != null) bodyText.text = text;

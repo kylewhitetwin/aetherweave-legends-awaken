@@ -18,30 +18,7 @@ namespace Aetherweave
             s.purchases.Clear();
         }
 
-        // ---------- Totem Hall: each hero's own Totems ----------
-        public const int HeroTotemDaily = 10;
-
-        public static int HeroTotemPrice(CharacterData c) { return c.rarity >= 5 ? 120 : c.rarity == 4 ? 60 : 30; }
-
-        public static int HeroTotemLeft(CharacterData c)
-        {
-            return Mathf.Max(0, HeroTotemDaily - Bought("totem_" + c.id));
-        }
-
-        public static bool BuyHeroTotems(CharacterData c, int n)
-        {
-            Daily();
-            int cost = HeroTotemPrice(c) * n;
-            if (n <= 0 || HeroTotemLeft(c) < n || Game.Save.gems < cost) return false;
-            Game.Save.gems -= cost;
-            PurchaseCount pc = null;
-            foreach (var x in Game.Save.purchases) if (x.id == "totem_" + c.id) pc = x;
-            if (pc == null) { pc = new PurchaseCount { id = "totem_" + c.id }; Game.Save.purchases.Add(pc); }
-            pc.count += n;
-            Ascension.AddTotems(c.id, n);
-            Game.Commit();
-            return true;
-        }
+        // Totem Hall: a hero's own Totems are no longer sold (owner, 20 Dec); they come from duplicates, 10 each.
 
         public static List<ShopItem> Section(ShopSection sec)
         {

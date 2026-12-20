@@ -20,9 +20,11 @@ namespace Aetherweave
         public float MusicVolume { get { return PlayerPrefs.GetFloat("aw.music", 0.6f); } set { PlayerPrefs.SetFloat("aw.music", value); Apply(); } }
         public float SfxVolume { get { return PlayerPrefs.GetFloat("aw.sfx", 0.8f); } set { PlayerPrefs.SetFloat("aw.sfx", value); } }
         public bool SoundOn { get { return PlayerPrefs.GetInt("aw.sound", 1) == 1; } set { PlayerPrefs.SetInt("aw.sound", value ? 1 : 0); Apply(); } }
-        /// <summary>Hero babble voices (Settings > Voices). 0 turns them off and brings back the old text blips.</summary>
+        /// <summary>Voice volume (Settings > Voice volume): heroes' recorded lines and townsfolk babble. 0 turns them off like the switch.</summary>
         public float VoiceVolume { get { return PlayerPrefs.GetFloat("aw.voice", 0.8f); } set { PlayerPrefs.SetFloat("aw.voice", value); } }
-        public bool VoicesOn { get { return SoundOn && VoiceVolume > 0.01f; } }
+        /// <summary>Settings > Voices on/off switch, separate from the volume so turning voices back on keeps the old level.</summary>
+        public bool VoicesEnabled { get { return PlayerPrefs.GetInt("aw.voices.on", 1) == 1; } set { PlayerPrefs.SetInt("aw.voices.on", value ? 1 : 0); if (!value) StopVoice(); } }
+        public bool VoicesOn { get { return SoundOn && VoicesEnabled && VoiceVolume > 0.01f; } }
         AudioSource voice;
 
         public void PlayVoice(AudioClip clip, float volume = 1f)
@@ -33,6 +35,8 @@ namespace Aetherweave
             voice.volume = VoiceVolume * volume;
             voice.Play();
         }
+
+        public bool VoicePlaying { get { return voice != null && voice.isPlaying; } }
 
         public void StopVoice() { if (voice != null) voice.Stop(); }
 

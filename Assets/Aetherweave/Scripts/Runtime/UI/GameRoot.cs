@@ -649,19 +649,27 @@ namespace Aetherweave
             ToggleRow(left, "Sound", "Mutes all music and effects when off.", a.SoundOn, v => a.SoundOn = v);
             SliderRow(left, "Music", a.MusicVolume, v => a.MusicVolume = v);
             SliderRow(left, "Effects", a.SfxVolume, v => { a.SfxVolume = v; a.Sfx("click"); });
+            ToggleRow(left, "Hero voices", "Heroes speak their recorded lines. Off brings back the quiet text blips.", a.VoicesEnabled, v =>
+            {
+                a.VoicesEnabled = v;
+                var who = Account.AvatarHero();
+                if (v && who != null) VoiceLines.Play(who, "tap1");
+            });
             float lastVoice = 0;
-            SliderRow(left, "Voices", a.VoiceVolume, v =>
+            SliderRow(left, "Voice volume", a.VoiceVolume, v =>
             {
                 a.VoiceVolume = v;
                 if (Time.unscaledTime - lastVoice < 0.6f) return; // a sample now and then while dragging
                 lastVoice = Time.unscaledTime;
                 var who = Account.AvatarHero();
-                if (who != null) Voice.Speak(who, "Like this, Weaver?", VoiceMood.Happy);
+                if (who != null) VoiceLines.Play(who, "tap1");
             });
             SettingsHeader(left, "Display");
             ToggleRow(left, "Large text", "Bigger text on every screen.", Settings.LargeText, v => Settings.LargeText = v);
             ToggleRow(left, "Battery saver", "Runs at 30 frames a second instead of 60.", Settings.BatterySaver, v => Settings.BatterySaver = v);
             ToggleRow(left, "Tap effect", "A gold ripple wherever you touch.", Settings.TapEffect, v => Settings.TapEffect = v);
+            SettingsHeader(left, "Summons");
+            CycleRow(left, "Summon intros", "Each hero's own cinematic when you summon him (4- and 3-star repeats skip it). Skip jumps to his name card.", new[] { "Always", "New heroes only", "Off" }, Settings.SummonIntros, v => Settings.SummonIntros = v);
 
             bool android = Application.platform == RuntimePlatform.Android;
             SettingsHeader(right, "Phone");

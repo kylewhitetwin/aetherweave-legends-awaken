@@ -308,7 +308,7 @@ namespace Aetherweave
                 sn.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             }
 
-            Say(c, db().Greeting(c.personality, DateTime.Now.Hour));
+            Say(c, db().Greeting(c, DateTime.Now.Hour));
             tipAt = Time.unscaledTime + 5f; // after the greeting, a suggestion
         }
 
@@ -474,8 +474,7 @@ namespace Aetherweave
         IEnumerator Type(CharacterData c, string line)
         {
             bubbleText.text = "";
-            bool babble = AudioManager.I.VoicesOn;
-            if (babble) Voice.Speak(c, line);
+            bool babble = Voice.Speak(c, line);   // his recording, or the text blips
             for (int i = 1; i <= line.Length; i++)
             {
                 if (bubbleText == null) yield break;

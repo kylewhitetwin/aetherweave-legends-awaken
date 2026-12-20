@@ -153,7 +153,8 @@ namespace Aetherweave
             UI.Size(notes, 260 + 18 + 260 + 18 + 520, 62); // Summon ×1, ×10 and the pity tablet above, so the button lands under Rates
             var rbt = UI.Text(notes, "Moonglint rebate  <b>" + Game.Save.moonglints + "</b>   <size=19><color=#cbb99e>Every summon earns Moonglints (more for duplicates). Trade them for tickets and Fang Crystals.</color></size>", 22, UI.Ink);
             UI.Size(rbt, -1, 30); FitText(rbt);
-            var cost = UI.Text(notes, "Each summon costs " + cfg.costPerPull + " Aether Gems or one Summon Ticket (you have " + Game.Save.tickets + "). A 4-star or better every " + cfg.pity4 + " summons; a 5-star by summon " + cfg.hardPity + ".", 20, UI.Mute);
+            var cost = UI.Text(notes, "Each summon costs " + cfg.costPerPull + " Aether Gems or one Summon Ticket (you have " + Game.Save.tickets + "). A 4-star or better every " + cfg.pity4 + " summons; a 5-star by summon " + cfg.hardPity + "." +
+                (!b.limited && cfg.choiceLetterEvery > 0 ? "  <color=#ffc54a>5-Star Choice Letter " + (p.pulls % cfg.choiceLetterEvery) + " / " + cfg.choiceLetterEvery + "</color>" : ""), 20, UI.Mute);
             UI.Size(cost, -1, 28); FitText(cost);
             var rex = UI.Button(rb, "Rebate exchange", ShowRebate, BtnStyle.Dark, 22);
             UI.Size(rex, 260, 56); Fit(rex);
@@ -456,6 +457,7 @@ namespace Aetherweave
                        "3-star hero: " + ((1 - cfg.baseRate5 - cfg.rate4) * 100).ToString("0.0") + "%";
             if (b.featured5 != null) s += "\nFeatured 5-star: " + Mathf.RoundToInt(b.featured5Chance * 100) + "%, then guaranteed";
             else if (!b.limited && cfg.WishlistOpen) s += "\nWishlist 5-star: 50% of 5-star results, then guaranteed (choose one on the banner)";
+            if (!b.limited && cfg.choiceLetterEvery > 0) s += "\nEvery " + cfg.choiceLetterEvery + " summons here: a 5-Star Choice Letter in Mail (choose any standard 5-star)";
             if (b.featured4.Count > 0) s += "\nFeatured 4-star: " + Mathf.RoundToInt(b.featured4Chance * 100) + "% of 4-star results";
             var t = UI.Text(m, s, 26, UI.Ink, TextAnchor.UpperLeft);
             UI.Size(t, -1, 200);
@@ -519,13 +521,16 @@ namespace Aetherweave
             var rng = new System.Random();
             var results = new List<PullResult>();
             var p = Game.Pity(b.id);
+            int letters = 0;
             for (int i = 0; i < n; i++)
             {
                 var r = Gacha.Roll(Game.DB, b, p, rng);
                 Gacha.Grant(r);
                 results.Add(r);
                 if (r.hero != null) { Game.Save.history.Insert(0, r.hero.id); Game.Save.summons++; }
+                if (Game.CountPull(b, p)) letters++;
             }
+            if (letters > 0) GameRoot.I.Toast("A 5-Star Choice Letter arrived in your Mail!");
             while (Game.Save.history.Count > 60) Game.Save.history.RemoveAt(Game.Save.history.Count - 1);
             Game.Commit();
             GameRoot.I.StartCoroutine(GachaSequence.Play(results, () => Pull(b, n), () => GameRoot.I.Navigate(ScreenId.Summon)));
@@ -632,6 +637,17 @@ namespace Aetherweave
             Busy = true;
             var o = GameRoot.I.Overlay("Gacha");
 
+            // the heroes who get their own summon intro (by the Summon intros setting), in pull order; duplicates
+            // replay theirs only for 5-stars (owner, 20 Dec: no videos for 4- and 3-star dupes); the first one
+            // starts loading now, behind the summon video, so it follows the white flash without a wait
+            var intros = new List<PullResult>();
+            int introMode = Settings.SummonIntros;
+            if (introMode != 2)
+                foreach (var r in results)
+                    if (r.hero != null && (r.isNew || (introMode == 0 && r.hero.rarity >= 5)) && !intros.Contains(r) && UltimateCinematic.IntroClip(r.hero.id) != null) intros.Add(r);
+            UltimateCinematic nextIntro = intros.Count > 0 ? UltimateCinematic.PrepareIntro(intros[0].hero.id) : null;
+            skipAllIntros = false;
+
             // straight into the video for the pull's best rarity: the screen dips to black while it loads
             RectTransform whiteOut = null;
             var cine = SummonCinematic.Prepare(top);
@@ -689,16 +705,30 @@ namespace Aetherweave
                 yield return UI.TweenRoutine(0.5f, k => { flash.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(400, 3600, k); flash.color = new Color(gc.r, gc.g, gc.b, 1 - k * 0.6f); });
             }
 
+            // each hero's own intro, one after another (a 5-star with no intro gets the still splash); Back skips the rest
             bool first = true;
+            spoken.Clear();
             foreach (var r in results)
             {
-                if (r.hero == null || r.hero.rarity < 5) continue;
+                if (r.hero == null || skipAllIntros) continue;
+                int idx = intros.IndexOf(r);
+                if (idx >= 0)
+                {
+                    var cur = nextIntro;
+                    nextIntro = idx + 1 < intros.Count ? UltimateCinematic.PrepareIntro(intros[idx + 1].hero.id) : null;
+                    var played = new bool[1];
+                    if (cur != null) { yield return Intro(o, r, cur, first ? whiteOut : null, played); cur.Dispose(); }
+                    if (played[0]) { spoken.Add(r.hero.id); if (first) { whiteOut = null; first = false; } continue; }
+                }
+                if (r.hero.rarity < 5) continue;
                 UI.Clear(o);
                 var splash = Splash(o, r);
                 splash.MoveNext(); // builds the splash under the white
                 if (first) { FadeWhite(whiteOut); whiteOut = null; first = false; }
                 while (splash.MoveNext()) yield return splash.Current;
             }
+            if (nextIntro != null) nextIntro.Dispose();
+            if (intros.Count > 0) AudioManager.I.Duck(1f, 1f);
 
             UI.Clear(o);
             var bg2 = UI.Image(o, new Color32(12, 10, 9, 255), UI.White, "Bg");
@@ -754,6 +784,7 @@ namespace Aetherweave
                 UI.Tween(0.3f, k => { if (c != null) c.localScale = new Vector3(UI.EaseOutBack(k), 1, 1); });
                 yield return new WaitForSecondsRealtime(0.09f);
             }
+            ResultsVoice(results);
             Busy = false;
             var row = UI.Node("Buttons", o);
             UI.HLayout(row, 20, 0, TextAnchor.MiddleCenter);
@@ -902,6 +933,129 @@ namespace Aetherweave
             whiteOut[0] = hold;
         }
 
+        static bool skipAllIntros;
+        /// <summary>Heroes whose summon line was heard in this pull (in his intro video or on his splash).</summary>
+        static readonly HashSet<string> spoken = new HashSet<string>();
+
+        /// <summary>On the results, the best hero not yet heard says his summon line (new heroes first, then rarity).</summary>
+        static void ResultsVoice(List<PullResult> results)
+        {
+            PullResult best = null;
+            foreach (var r in results)
+            {
+                if (r == null || r.hero == null || spoken.Contains(r.hero.id) || !VoiceLines.Has(r.hero, "summon")) continue;
+                if (best == null || (r.isNew && !best.isNew) || (r.isNew == best.isNew && r.hero.rarity > best.hero.rarity)) best = r;
+            }
+            if (best != null) VoiceLines.Play(best.hero, "summon");
+        }
+
+        /// <summary>
+        /// A hero's summon intro, full screen: his own 8 s cinematic (voice line in the clip), and over its last pose his
+        /// name card, drawn here because the clip has no text: stars, name, title, element, class, personality, and New
+        /// or the Totems a duplicate gives. The last frame holds until a tap. Skip jumps to the pose and the card; Back
+        /// skips every intro left. played[0] is false if the clip never started (the caller shows the still splash).
+        /// </summary>
+        static IEnumerator Intro(RectTransform o, PullResult r, UltimateCinematic v, RectTransform whiteOut, bool[] played)
+        {
+            var c = r.hero;
+            float wait = 0;
+            while (!v.Ready && !v.Failed && wait < 2.5f) { wait += Time.unscaledDeltaTime; yield return null; }
+            if (!v.Ready || v.Failed) yield break;
+
+            UI.Clear(o);
+            AudioManager.I.Duck(0f, 0.3f);
+            var black = CoverScreen.On(UI.Image(o, Color.black, UI.White, "Black"));
+            black.raycastTarget = true;
+            var vgo = new GameObject("Video", typeof(RectTransform));
+            vgo.transform.SetParent(o, false);
+            var raw = vgo.AddComponent<RawImage>();
+            raw.texture = v.texture;
+            raw.raycastTarget = false;
+            raw.color = new Color(1, 1, 1, 0);
+            CoverScreen.On(raw, v.Aspect);
+
+            // the name card, bottom left over a soft dark band, hidden until the pose
+            var cardLayer = UI.Fill(UI.Node("NameCardLayer", o));
+            var cardGroup = cardLayer.gameObject.AddComponent<CanvasGroup>();
+            cardGroup.alpha = 0; cardGroup.blocksRaycasts = false;
+            var shade = UI.Image(cardLayer, Color.white, UI.White, "Shade");
+            shade.raycastTarget = false;
+            UI.Place(shade.rectTransform, new Vector2(0, 0), new Vector2(0, 0), Vector2.zero, new Vector2(0, 460));
+            shade.rectTransform.anchorMax = new Vector2(1, 0);
+            var g = shade.gameObject.AddComponent<UIGradient>(); g.top = new Color(0, 0, 0, 0); g.bottom = new Color(0, 0, 0, 0.78f);
+            var card = UI.Node("NameCard", cardLayer);
+            UI.Place(card, new Vector2(0, 0), new Vector2(0, 0), new Vector2(90, 60), new Vector2(1150, 330));
+            UI.VLayout(card, 4, 0, TextAnchor.LowerLeft);
+            UI.Stars(card, c.rarity, 40);
+            var name = UI.Text(card, c.displayName, 84, Color.white, TextAnchor.LowerLeft, true, FontStyle.Bold);
+            UI.Size(name, -1, 104);
+            name.resizeTextForBestFit = true; name.resizeTextMaxSize = 84; name.resizeTextMinSize = 44;
+            UI.Shadow(name, 4);
+            var title = UI.Text(card, c.title, 36, UI.Gold, TextAnchor.LowerLeft, true, FontStyle.Italic);
+            UI.Size(title, -1, 48);
+            UI.Shadow(title, 3);
+            var tags = Widgets.Row(card, 44, 10);
+            UI.Tag(tags, ElementInfo.Name(c.element)); UI.Tag(tags, ClassInfo.Name(c.Class)); UI.Tag(tags, c.personality.ToString());
+            UI.Tag(tags, r.isNew ? "New hero" : "Duplicate · " + r.dupLabel, r.isNew ? UI.Red : UI.Gold);
+            var cardStart = card.anchoredPosition;
+
+            bool skip = false;
+            backPressed = false;
+            var skipBtn = UI.Button(o, "Skip  ›", () => skip = true, BtnStyle.Dark, 24);
+            UI.Place((RectTransform)skipBtn.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-36, -30), new Vector2(170, 60));
+            var skipGroup = skipBtn.gameObject.AddComponent<CanvasGroup>();
+            skipGroup.alpha = 0; skipGroup.interactable = false;
+
+            v.Play();
+            wait = 0;
+            while (v.player != null && v.player.frame < 1 && !v.Failed && wait < 1.5f) { wait += Time.unscaledDeltaTime; yield return null; }
+            played[0] = true;
+            if (whiteOut != null) FadeWhite(whiteOut);
+
+            float len = v.Length, hold = len - 1.6f, shown = 0, safety = 0;
+            bool cardShown = false, jumped = false;
+            System.Action showCard = () =>
+            {
+                if (cardShown) return;
+                cardShown = true;
+                skipGroup.alpha = 0; skipGroup.interactable = false;
+                if (c.rarity >= 5) Haptics.Big(); else if (c.rarity == 4) Haptics.Ultimate(); else Haptics.Tick();
+                UI.Tween(0.5f, k =>
+                {
+                    if (cardGroup == null) return;
+                    cardGroup.alpha = k;
+                    card.anchoredPosition = cardStart + new Vector2(-80f * (1 - UI.EaseOut(k)), 0);
+                });
+            };
+            while (!v.Failed && safety < len + 4f)
+            {
+                if (backPressed) { skipAllIntros = true; break; }
+                float d = Time.unscaledDeltaTime;
+                if (Application.isFocused) safety += d;
+                shown += d;
+                float vt = v.Time;
+                raw.color = new Color(1, 1, 1, Mathf.Clamp01(shown / 0.3f));
+                if (!cardShown && shown > 0.9f && skipGroup.alpha < SkipAlpha) { skipGroup.alpha = Mathf.Min(SkipAlpha, skipGroup.alpha + d * 1.5f); skipGroup.interactable = true; }
+                if (skip && !jumped) { jumped = true; if (v.player != null && vt < hold) v.player.time = hold; }
+                if (vt >= hold || jumped) showCard();
+                // stop a hair before the end so the last pose stays on screen
+                if (v.Ended || vt >= len - 0.06f) { if (v.player != null) v.player.Pause(); break; }
+                yield return null;
+            }
+            if (!skipAllIntros)
+            {
+                showCard();
+                // the pose and the card hold until a tap (or a few seconds)
+                tapped = false;
+                UI.Hit(o, () => tapped = true);
+                float t = 0;
+                while (!tapped && !backPressed && t < 8f) { t += Time.unscaledDeltaTime; yield return null; }
+                if (backPressed) skipAllIntros = true;
+            }
+            float vol = v.audio != null ? v.audio.volume : 0;
+            yield return UI.TweenRoutine(0.2f, k => { if (v.audio != null) v.audio.volume = vol * (1 - k); if (raw != null) raw.color = new Color(1 - k, 1 - k, 1 - k, 1); });
+        }
+
         /// <summary>Fades out and removes the white layer left by the cinematic.</summary>
         static void FadeWhite(RectTransform hold)
         {
@@ -936,7 +1090,7 @@ namespace Aetherweave
             UI.Tag(tags, r.isNew ? "New hero" : "Duplicate · " + r.dupLabel, r.isNew ? UI.Red : UI.Gold);
             var q = UI.Text(txt, "“" + c.quote + "”", 30, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Italic); UI.Size(q, -1, 140);
             AudioManager.I.Sfx("reveal5"); Haptics.Big();
-            Voice.Speak(c, c.quote, VoiceMood.Happy);
+            if (VoiceLines.Play(c, "summon")) spoken.Add(c.id);   // his recorded summon line (an intro video has it built in)
             var start = art.rectTransform.anchoredPosition;
             UI.Tween(0.7f, k => { if (art != null) { art.rectTransform.anchoredPosition = start + new Vector2(-300 * (1 - UI.EaseOut(k)), 0); art.color = new Color(1, 1, 1, k); } });
             tapped = false;

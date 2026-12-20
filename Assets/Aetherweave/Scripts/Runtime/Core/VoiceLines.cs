@@ -1,0 +1,87 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Aetherweave
+{
+    /// <summary>
+    /// The heroes' recorded voice lines (owner's pack, 20 Dec): Resources/Voice/Lines/&lt;hero id&gt;/&lt;hero id&gt;_&lt;kind&gt;.mp3,
+    /// kinds tap1-tap4, morning, afternoon, evening, night, summon, skill, hit, ko, win (13 per hero, no ultimate lines:
+    /// each ultimate video carries its own voice). A line of text plays its recording when it is one of the hero's tap lines
+    /// or greetings; any other hero line is silent and shows the text blips. Clips load the first time they play.
+    /// </summary>
+    public static class VoiceLines
+    {
+        public static readonly string[] Kinds = { "tap1", "tap2", "tap3", "tap4", "morning", "afternoon", "evening", "night", "summon", "skill", "hit", "ko", "win" };
+        static readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
+        static readonly Dictionary<string, float> lastHit = new Dictionary<string, float>();
+
+        public static string Path(string heroId, string kind) { return "Voice/Lines/" + heroId + "/" + heroId + "_" + kind; }
+
+        /// <summary>Townsfolk voices (Citizens.Voice) have no recordings and keep the babble voice.</summary>
+        public static bool IsCitizen(CharacterData c) { return c != null && c.id != null && c.id.StartsWith("citizen_"); }
+
+        public static AudioClip Clip(CharacterData c, string kind)
+        {
+            if (c == null || string.IsNullOrEmpty(c.id) || string.IsNullOrEmpty(kind) || IsCitizen(c)) return null;
+            string key = c.id + "_" + kind;
+            AudioClip clip;
+            if (!clips.TryGetValue(key, out clip))
+            {
+                clip = Resources.Load<AudioClip>(Path(c.id, kind));
+                clips[key] = clip;   // a missing clip is remembered too, so it isn't looked up again
+            }
+            return clip;
+        }
+
+        public static bool Has(CharacterData c, string kind) { return Clip(c, kind) != null; }
+
+        /// <summary>Plays one of his lines by kind. False when voices are off or he has no such recording.</summary>
+        public static bool Play(CharacterData c, string kind)
+        {
+            if (AudioManager.I == null || !AudioManager.I.VoicesOn) return false;
+            var clip = Clip(c, kind);
+            if (clip == null) return false;
+            AudioManager.I.PlayVoice(clip);
+            return true;
+        }
+
+        /// <summary>Which recording says this text: one of his tap lines or his greetings. Null when none does.</summary>
+        public static string KindFor(CharacterData c, string text)
+        {
+            if (c == null || string.IsNullOrEmpty(text) || IsCitizen(c)) return null;
+            string t = Norm(text);
+            if (c.tapLines != null)
+                for (int i = 0; i < c.tapLines.Count && i < 4; i++)
+                    if (Norm(c.tapLines[i]) == t) return "tap" + (i + 1);
+            var g = Game.DB != null ? Game.DB.Greetings(c) : null;
+            if (g != null)
+                for (int i = 0; i < 4; i++)
+                    if (g[i] != null && Norm(g[i]) == t) return Kinds[4 + i];
+            return null;
+        }
+
+        /// <summary>Plays the recording of this line of text, if he has one.</summary>
+        public static bool PlayText(CharacterData c, string text) { return Play(c, KindFor(c, text)); }
+
+        // ---- battle: skill every time, hits about one in three with a cooldown, knockouts and victory every time ----
+
+        public static void Skill(CharacterData c) { Play(c, "skill"); }
+        public static void KO(CharacterData c) { Play(c, "ko"); }
+        public static void Win(CharacterData c) { Play(c, "win"); }
+
+        public static void Hit(CharacterData c)
+        {
+            if (c == null || AudioManager.I == null || AudioManager.I.VoicePlaying) return;   // never cuts off another line
+            float last;
+            if (lastHit.TryGetValue(c.id, out last) && Time.unscaledTime - last < 4f) return;
+            if (Random.value > 0.34f) return;
+            if (Play(c, "hit")) lastHit[c.id] = Time.unscaledTime;
+        }
+
+        static string Norm(string s)
+        {
+            s = Voice.StripTags(s).Replace('\u2019', '\'').Replace('\u2018', '\'').Replace('\u201C', '"').Replace('\u201D', '"').Replace("\u2026", "...");
+            return s.Trim();
+        }
+    }
+}

@@ -619,6 +619,29 @@ namespace Aetherweave
             return prev != null && Save.cleared.Contains(prev.id);
         }
 
+        /// <summary>
+        /// Counts one summon on a banner. On the standard banner every GachaConfig.choiceLetterEvery-th summon (300, 600...)
+        /// mails a 5-Star Choice Letter with a 5-Star Selector (choose any standard 5-star; one you own counts as a duplicate).
+        /// True when a letter was sent.
+        /// </summary>
+        public static bool CountPull(BannerData b, PitySave p)
+        {
+            if (b == null || p == null || b.limited) return false;
+            int every = DB != null && DB.gacha != null ? DB.gacha.choiceLetterEvery : 300;
+            if (every <= 0) return false;
+            p.pulls++;
+            if (p.pulls % every != 0) return false;
+            MailSys.Send(new MailDef
+            {
+                id = "choice-letter-" + b.id + "-" + p.pulls,
+                from = "The Summoning Circle",
+                title = "5-Star Choice Letter",
+                body = "Your " + p.pulls.ToString("N0") + "th summon on " + b.name + ". Claim this letter for a 5-Star Selector, then choose any standard 5-star hero in Account > Inventory. A hero you already have counts as a duplicate.",
+                rewards = new List<MailReward> { new MailReward { kind = ShopItemKind.Selector, amount = 1 } }
+            });
+            return true;
+        }
+
         public static PitySave Pity(string bannerId)
         {
             foreach (var p in Save.pity) if (p.bannerId == bannerId) return p;

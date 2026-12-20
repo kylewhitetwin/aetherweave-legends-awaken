@@ -93,7 +93,7 @@ namespace Aetherweave
             UI.Place(heartNote.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(800, 36));
 
             BuildPanel(h);
-            Say(Game.DB.Greeting(c.personality, DateTime.Now.Hour));
+            Say(Game.DB.Greeting(c, DateTime.Now.Hour));
             RefreshHearts();
         }
 
@@ -290,8 +290,7 @@ namespace Aetherweave
         IEnumerator Type(string line)
         {
             bubbleText.text = "";
-            bool babble = AudioManager.I.VoicesOn;
-            if (babble) Voice.Speak(c, line, VoiceMood.Happy);
+            bool babble = Voice.Speak(c, line, VoiceMood.Happy);   // his recording, or the text blips
             for (int i = 1; i <= line.Length; i++)
             {
                 if (bubbleText == null) yield break;
