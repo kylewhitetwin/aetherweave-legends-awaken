@@ -280,7 +280,7 @@ namespace Aetherweave
             var bookL = Piece("BookPage", Meshes.FlatQuad(0.22f, 0.3f), Unlit(PersonalTex.DragonPage(), Dim(Color.white), 2452), st);
             bookL.transform.position = new Vector3(36.5f, y + 0.36f, -37.3f); bookL.transform.rotation = Quaternion.Euler(0f, 20f, 0f);
             LookAt("Look at the bed", new Vector3(37.6f, y, -36.6f), "A nest of hay with a patched blanket on top, shaped exactly like a curled-up rabbit. There's a dent where his helmet goes at night.");
-            LookAt("Look at the dragon book", new Vector3(37.1f, y, -37.6f), "A picture book of dragons, worn soft at the corners. It's open at the page where the knight wins. That page is worn softest of all.");
+            LookAt("Look at the picture book", new Vector3(37.1f, y, -37.6f), "A picture book about Quetzalcoatl, the feathered serpent, worn soft at the corners. It's open at the page where the knight wins. That page is worn softest of all.");
             var list = Piece("NightlyList", Meshes.Quad(0.8f, 1.0f, 0f), Unlit(PersonalTex.NightList(), Dim(Color.white), 2002), st);
             list.transform.position = new Vector3(35.6f, y + 0.85f, SBz0 + 0.22f);
             LookAt("Look at the list", new Vector3(35.6f, y, -37.9f + 1.0f), "Every name in the lodge in wobbly glyphs, each with a column of ticks. One tick per night, for every single one who came back. Yours is the longest column.");
@@ -423,13 +423,13 @@ namespace Aetherweave
             });
         }
 
-        /// <summary>A page of the dragon book: a red dragon and a little knight, in bright picture-book colours.</summary>
+        /// <summary>A page of the picture book: Quetzalcoatl, the green feathered serpent, and a little knight, in bright picture-book colours.</summary>
         public static Texture2D DragonPage()
         {
             var a = CityTex.Load("pip_dragon_page"); if (a != null) return a;
             return Paper(64, 88, 53, (x, y, c) =>
             {
-                if ((new Vector2(x, y) - new Vector2(40, 56)).sqrMagnitude < 160) c = new Color(0.8f, 0.2f, 0.15f);
+                if ((new Vector2(x, y) - new Vector2(40, 56)).sqrMagnitude < 160) c = new Color(0.15f, 0.6f, 0.45f);
                 if (x > 14 && x < 20 && y > 12 && y < 34) c = new Color(0.6f, 0.62f, 0.68f);
                 if (x > 18 && x < 30 && Mathf.Abs(y - 30) < 1.2f) c = new Color(0.8f, 0.8f, 0.82f);
                 return c;
