@@ -71,6 +71,20 @@ namespace Aetherweave
         };
 
         /// <summary>Ozric at home in the potters' quarter (evening). Approved by the owner 20 Dec.</summary>
+        // the west ring, approved by the owner 20 Dec ("The west ring: lines for approval")
+        public static readonly Line[] EldenSchool =
+        {
+            L(Emotion.Happy, "Today, the stars. Tomorrow, fractions. The children prefer the stars. So do I, frankly."),
+            L(Emotion.Happy, "Brannoc sits at the back and copies out his letters with his tongue between his teeth. He's improving."),
+            L(Emotion.Neutral, "No seals here, Weaver. No doors. Anyone who walks in gets a slate."),
+        };
+        public static readonly Line[] ThaneGrove =
+        {
+            L(Emotion.Sad, "Each one's named for someone from the old grove. Bad trade, a sapling for a friend. Still, it's a start."),
+            L(Emotion.Neutral, "Oaks don't care for cities. This one's coming round."),
+            L(Emotion.Neutral, "Quiet, please. Mornings are when they drink."),
+        };
+
         public static readonly Line[] OzricHome =
         {
             L(Emotion.Happy, "Ah, a guest! Sit, sit. Not on the toad. He bites when he's sat on, and frankly so would I."),

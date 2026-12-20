@@ -49,6 +49,8 @@ namespace Aetherweave
             // the night garden with Linden, in his herb garden in the west fields (approved 20 Dec)
             new Outing { id = "linden_garden", name = "The night garden with Linden", place = "Linden's Herb Garden", bondNeeded = 3, nightOnly = true, you = new Vector3(-208.8f, 0f, -22.8f), youFace = 290f, him = new Vector3(-210.8f, 0f, -22.2f), hisFace = 20f },
             // the potters' quarter: tea at Ozric's (evening) and lantern-making at Toma's workshop (daylight), approved 20 Dec
+            new Outing { id = "elden_school", name = "Marking slates with Elden", place = "The School", bondNeeded = 3, dayOnly = true, you = new Vector3(-165.5f, 0f, 9.8f), youFace = 0f, him = new Vector3(-165.5f, 0f, 12.2f), hisFace = 180f },
+            new Outing { id = "thane_grove", name = "Planting with Thane", place = "Thane's Grove", bondNeeded = 3, dawnOnly = true, you = new Vector3(-175.6f, 0f, 51f), youFace = 0f, him = new Vector3(-175.6f, 0f, 53.4f), hisFace = 180f },
             new Outing { id = "ozric_home", name = "Tea at Ozric's", place = "Ozric's Home", bondNeeded = 3, nightOnly = true, you = new Vector3(-58.2f, 0f, -79.2f), youFace = 60f, him = new Vector3(-56.0f, 0f, -78.0f), hisFace = 240f },
             new Outing { id = "toma_workshop", name = "Lantern-making with Toma", place = "Toma's Lantern Workshop", bondNeeded = 3, dayOnly = true, you = new Vector3(-114.8f, 0f, -117.0f), youFace = 150f, him = new Vector3(-113.2f, 0f, -118.2f), hisFace = 330f },
             // letters with Jasper at his home in the feather-workers' quarter (evening, approved 20 Dec)

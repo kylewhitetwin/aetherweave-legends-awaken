@@ -1202,6 +1202,11 @@ namespace Aetherweave
                 s.LBlock("Staff", Lit(CityTex.Wood(), C(110, 80, 50)), hs, hw - t - 0.35f, hw - t - 0.27f, 0f, 1.9f, 0.5f, 0.58f, 1f);
                 var map = s.Piece("BarkMap", Meshes.Quad(0.8f, 0.6f, 0f), Lit(CityTex.Wood(), C(150, 116, 80)), hs);
                 map.transform.localPosition = new Vector3(0f, 1.7f, d - t - 0.02f); map.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+                // approved 20 Dec ("The west ring: lines for approval")
+                s.LookAt("Look at the acorns", hs.TransformPoint(new Vector3(tx, 0f, d - t - 1.7f)), "A bowl of acorns, sorted by size. A few have been planted in a pot, just in case.");
+                s.LookAt("Look at the seedlings", hs.TransformPoint(new Vector3(-hw + t + 1.2f, 0f, 1.2f)), "Seedlings in a row along the sill, turned every morning so they grow straight.");
+                s.LookAt("Look at the staff", hs.TransformPoint(new Vector3(hw - t - 0.9f, 0f, 1.0f)), "An oakwarden's staff of black oak. The grip is worn smooth by fifty years of one hand.");
+                s.LookAt("Look at the bark map", hs.TransformPoint(new Vector3(-0.8f, 0f, d - t - 1.0f)), "A map of the old grove scratched into bark. One corner is charred. He hasn't trimmed it off.");
             }
 
             public static void Elden(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
@@ -1220,6 +1225,10 @@ namespace Aetherweave
                     var slate = s.Piece("Slate", Meshes.Quad(0.4f, 0.3f, 0.15f), Lit(null, C(50, 54, 52)), hs);
                     slate.transform.localPosition = new Vector3(hw - t - 0.1f, 0.3f, 1.0f + k * 0.35f); slate.transform.localRotation = Quaternion.Euler(0f, -90f, 8f);
                 }
+                // approved 20 Dec ("The west ring: lines for approval")
+                s.LookAt("Look at the books", hs.TransformPoint(new Vector3(-hw + t + 1.3f, 0f, 2.6f)), "Books stacked waist-high along one wall. Not one of them has a lock or a seal.");
+                s.LookAt("Look at the copying desk", hs.TransformPoint(new Vector3(tx, 0f, d - t - 1.8f)), "Two books lie open side by side: an old one, and a new copy in Elden's tiny hand. The copy has pictures in the margins for children.");
+                s.LookAt("Look at the slates", hs.TransformPoint(new Vector3(hw - t - 1.0f, 0f, 1.5f)), "A row of slates waiting to be marked. One just says THANK YOU in enormous letters.");
             }
 
             public static void Ozric(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)

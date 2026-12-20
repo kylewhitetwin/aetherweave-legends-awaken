@@ -126,6 +126,7 @@ namespace Aetherweave
             FieldLanding(st, -215f, -195f, -101f, -79f, -96f, -93f);
             Merge(st);
             NameRoom("The West Ring", -WallX, -WallX + 32f, RWs0, RWn1, -1.5f, 6f);
+            RingWestLooks(sd);
 
             // canoes: one at each water gate, out through the gate to a landing on the fields
             RingCanoe(s, sd, 84f, 90f, new Vector3(-193.6f, 0f, 93.5f), "To the north-west fields");
@@ -255,6 +256,32 @@ namespace Aetherweave
             else BuildRingWestMarket(st, live, sd);
             PlaceCitizen(live, north ? "noblewoman_macaw" : "farmer_deer", sd.P(26f, north ? 80f : -100f), 4f);
             Merge(st);
+        }
+
+        static bool InRingSchool(Vector3 p) { return p.x > -169f && p.x < -161f && p.z > 4f && p.z < 18f && p.y < 3f; }
+        static bool InThaneGrove(Vector3 p) { return p.x > -182f && p.x < -173.5f && p.z > 46f && p.z < 61f && p.y < 3f; }
+
+        /// <summary>The west ring's Look spots. Approved by the owner 20 Dec ("The west ring: lines for approval").</summary>
+        void RingWestLooks(RingSide sd)
+        {
+            LookAt("Look at the school", sd.P(19.4f, 9f), "A long low hall with its doors thrown open. Rows of reed mats, a wall of slates, and a smell of chalk and ink.");
+            LookAt("Look at the slates", sd.P(15.2f, 13f), "Sums, sums, a very good owl, more sums. Someone has written ELDEN IS AN OWL in the corner, and someone else has corrected the spelling.");
+            LookAt("Look at the school yard", sd.P(22f, -1.2f), "A beaten-earth yard with a ball court chalked on it. The lines have been redrawn so many times they glow.");
+            Vector3 court = Vector3.zero, roof = Vector3.zero; bool hasCourt = false, hasRoof = false;
+            foreach (var h in RingWestHouses())
+            {
+                if (!hasCourt && h.special == "court" && h.front.z > 60f) { court = sd.P(19f, h.front.z - 3f); hasCourt = true; }
+                if (!hasRoof && h.special == null && h.front.x < -WallX + 6f && h.front.z > 100f) { roof = h.front + new Vector3(1.6f, 0f, 0f); hasRoof = true; }
+            }
+            if (hasCourt) LookAt("Look at the courtyard", court, "Two homes share one yard: a garden plot, a grinding stone, and a line of washing that snaps in the wind.");
+            if (hasRoof) LookAt("Look at the roof garden", roof, "Squash vines spill off the roof and down the wall. Somebody's lunch is growing up there.");
+            LookAt("Look at the market stalls", sd.P(22.6f, -58f), "Maize cakes, salt, peppers, thread and pots: the little things a street needs, and none of the shouting of the big market.");
+            LookAt("Look at the shrine", sd.P(16.2f, -54f), "Chicomecoatl, keeper of the maize and the household, sits in a niche of painted clay. Families leave her the first cob of each harvest.");
+            LookAt("Look at the grove", sd.P(6.5f, 52f), "Rows of saplings in wicker collars, each tagged with a scrap of bark. Every tag has a name on it, and none of them are tree names.");
+            LookAt("Look at the potted oak", sd.P(6.5f, 58.4f), "An oak in a great clay pot, far from any forest. Its leaves are the only ones in the city that turn red in autumn.");
+            LookAt("Look at the quay walk", sd.P(6.5f, -120f), "A narrow stone walk along the family canal. Children fish from it with string and very little hope.");
+            LookAt("Look at the landing", new Vector3(-199f, 0f, 88f), "A wooden jetty at the edge of the west fields. Beyond it, rows of maize run all the way to the lake.");
+            LookAt("Look at the landing", new Vector3(-199f, 0f, -88f), "A wooden jetty at the edge of the west fields. Beyond it, rows of maize run all the way to the lake.");
         }
 
         /// <summary>The courtyard between a pair of homes: a garden plot, a laundry line, a grinding stone, a ball.</summary>

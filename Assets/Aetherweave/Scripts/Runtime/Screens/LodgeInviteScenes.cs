@@ -687,6 +687,18 @@ namespace Aetherweave
 
             d["elden"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The west ring: lines for approval")
+                { "elden_school", Sc("elden",
+                    "~The school is empty. Elden sits on a child's mat with a stack of slates, his knees nearly at his chin.",
+                    "H:Weaver. Good. I have forty slates and one pair of eyes, and the eyes are sixty-eight.",
+                    "~He hands you half the stack and a stub of chalk.",
+                    "S:A tick for right. A dot for wrong. Never a cross. A cross tells a child to stop.",
+                    "?You mark in silence for a while. One slate has a drawing of the Sunwheel, with you standing in it.|This one drew me.|This one got every sum right.",
+                    "1>H:Ah. Tlaco. She draws everyone. I came out as a very worried owl.",
+                    "2>H:Ah. Tlaco. She'll be marking these herself within the year.",
+                    "~He turns the slate over in his hands.",
+                    "D:She reminds me of the girl I sent home from the Archive. I can't fix that. But I can open the door to this one.",
+                    "H:Thank you, Weaver. Same time next week? I'll bring more chalk.") },
                 { "tavern", Sc("elden",
                     "~Elden arrives with a book under his arm and reads the menu board as though it were a manuscript.",
                     "N:\"Fish of the day.\" Which day? Which fish? Griff's record-keeping is a scandal.",
@@ -1823,6 +1835,18 @@ namespace Aetherweave
 
             d["thane"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The west ring: lines for approval")
+                { "thane_grove", Sc("thane",
+                    "~Mist sits low over the grove. Thane kneels by a fresh hole, a sapling in his huge hands.",
+                    "N:You came. Hold this. Gently. Like it's asleep.",
+                    "~He packs the earth round the roots with his palms, slow and sure.",
+                    "N:Every tree here has a name. Old friends from the grove that burned.",
+                    "N:This one doesn't have one yet.",
+                    "?He looks at you and waits.|Name it after someone you lost.|Name it after this city.",
+                    "1>D:Mm. Then it's Fen, for my apprentice. He liked to climb. He'd have liked this one.",
+                    "2>H:Mm. Tonatitlan, then. First tree here that isn't a memory.",
+                    "~He ties a bark tag round the trunk and sits back on his heels.",
+                    "N:Come back in ten years. It'll give you shade. I'll still be here.") },
                 { "tavern", Sc("thane",
                     "~Thane takes a long time to sit down. He settles into his chair the way an old tree settles into the ground.",
                     "N:Slow down, Weaver. Even oaks take their time. Supper isn't going anywhere.",

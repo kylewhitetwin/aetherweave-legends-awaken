@@ -3197,6 +3197,8 @@ namespace Aetherweave
                       : s.c.id == "garrick" && InGarrickForge(s.root.position) ? LodgeLines.GarrickForge
                       : s.c.id == "durgan" && InCarvingYard(s.root.position) ? LodgeLines.DurganYard
                       : s.c.id == "marrek" && InMarrekHome(s.root.position) ? LodgeLines.MarrekHome
+                      : s.c.id == "elden" && InRingSchool(s.root.position) ? LodgeLines.EldenSchool
+                      : s.c.id == "thane" && InThaneGrove(s.root.position) ? LodgeLines.ThaneGrove
                       : s.c.id == "finn" && OnFishersDock(s.root.position) ? LodgeLines.FinnDock : LodgeLines.For(s.c.id, tod == Tod.Night);
             if (place != null) pool.AddRange(place);
             placeCount = pool.Count;
