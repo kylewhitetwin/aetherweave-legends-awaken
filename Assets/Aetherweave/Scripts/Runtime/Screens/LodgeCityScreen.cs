@@ -768,7 +768,8 @@ namespace Aetherweave
                 var t = Input.GetTouch(i);
                 if (t.phase == TouchPhase.Began)
                 {
-                    if (talking || OverUi(t.fingerId)) continue;
+                    if (OverUi(t.fingerId)) continue;
+                    if (talking) { EndTalk(); talking = false; continue; }   // a tap outside the text box ends the chat
                     if (t.position.x < Screen.width * 0.42f && moveFinger < 0) { moveFinger = t.fingerId; moveOrigin = t.position; ShowStick(t.position); }
                     else if (lookFinger < 0) { lookFinger = t.fingerId; lookLast = t.position; }
                 }
@@ -801,6 +802,7 @@ namespace Aetherweave
             if (Input.touchCount == 0)
             {
                 bool down = Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1);
+                if (down && talking && !OverUi(-1)) { EndTalk(); talking = false; down = false; }   // a click outside the text box ends the chat
                 if (down && !talking && !OverUi(-1)) { mouseLooking = true; mouseLast = Input.mousePosition; }
                 if (mouseLooking && (Input.GetMouseButton(0) || Input.GetMouseButton(1)))
                 {
@@ -1120,7 +1122,7 @@ namespace Aetherweave
             // the Talk button (above Jump, when someone is close)
             talkHolder = UI.Node("TalkHolder", hud);
             UI.Place(talkHolder, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-30, 210), new Vector2(380, 84));
-            talkBtn = UI.Button(talkHolder, "", () => { if (near != null) StartTalk(near); }, BtnStyle.Gold, 26);
+            talkBtn = UI.Button(talkHolder, "Talk", () => { if (near != null) StartTalk(near); }, BtnStyle.Gold, 26);
             UI.Fill(talkBtn.GetComponent<RectTransform>());
             talkText = talkBtn.GetComponentInChildren<Text>();
             talkHolder.gameObject.SetActive(false);
