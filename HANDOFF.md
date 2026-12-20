@@ -228,6 +228,7 @@ The plot, cast and plans live in the Claude Doc **"Aetherweave story bible — n
 
 ## Rarity colours (20 Dec 2026, owner-approved)
 
+- Card frames (owner's art update, 20 Dec): `card_frame_3` is bronze, `card_frame_4` silver, `card_frame_5` gold (Resources/UI/Relic, through Tools/art/import_painted_ui.py).
 - `UI.RarityColor`: 5-star gold, **4-star bright cool silver** (`UI.Silver4`), **3-star warm copper bronze** (`UI.Bronze3`); they were amethyst and star-blue. Frames, stars, names, tags and summon glows follow. The rank star colours (gold, red, purple, rainbow) are unchanged: they show rank, not rarity.
 
 ## Totems simplified (20 Dec 2026, owner-approved)
