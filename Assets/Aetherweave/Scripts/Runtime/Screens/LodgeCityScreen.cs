@@ -842,7 +842,7 @@ namespace Aetherweave
                 float w = 4f + (float)rng.NextDouble() * 6f, d = 4f + (float)rng.NextDouble() * 6f, h = 3f + (float)rng.NextDouble() * 6f;
                 var mat = wallMats[rng.Next(walls.Length)];
                 Block("House", mat, far, p.x - w / 2, p.x + w / 2, -1.2f, h, p.z - d / 2, p.z + d / 2, 3f, false);
-                Block("Roofline", mRed, far, p.x - w / 2 - 0.1f, p.x + w / 2 + 0.1f, h - 0.5f, h, p.z - d / 2 - 0.1f, p.z + d / 2 + 0.1f, 2f, false);
+                Block("Roofline", mRed, far, p.x - w / 2 - 0.1f, p.x + w / 2 + 0.1f, h - 0.5f, h + 0.08f, p.z - d / 2 - 0.1f, p.z + d / 2 + 0.1f, 2f, false);   // cap sits just above the walls' top (same height flickered)
                 if (rng.NextDouble() < 0.25) Block("Pennant", mRed, far, p.x - 0.1f, p.x + 0.1f, h, h + 2.5f, p.z - 0.1f, p.z + 0.1f, 1f, false);
             }
             // chinampas: long green fields between canals, to the east and west, with rows of trees
@@ -1455,7 +1455,7 @@ namespace Aetherweave
                 float z1 = Mathf.Min(z + len, SZ1 - 0.6f);
                 var wm = CityTex.Load("plaster_wall") != null ? Surface("plaster_wall", null, Color.white, 4f, Color.Lerp(walls[idx % walls.Length], Color.white, 0.6f)) : Lit(CityTex.Plaster(), walls[idx % walls.Length]);
                 Block("House", wm, st, SX0 + 0.4f, HouseFront, 0f, h, z, z1, 3f);
-                Block("Roofline", mRed, st, SX0 + 0.3f, HouseFront + 0.1f, h - 0.5f, h, z - 0.05f, z1 + 0.05f, 2f, false);
+                Block("Roofline", mRed, st, SX0 + 0.3f, HouseFront + 0.1f, h - 0.5f, h + 0.08f, z - 0.05f, z1 + 0.05f, 2f, false);
                 Door(st, new Vector3(HouseFront + 0.03f, 0f, (z + z1) * 0.5f), 1.2f, 2.3f, -90f, HouseFront - 0.05f, HouseFront + 0.02f, (z + z1) * 0.5f - 0.6f, (z + z1) * 0.5f + 0.6f);
                 var winTex = CityTex.Load(tod == Tod.Night ? "window_night" : "window") ?? CityTex.Load("window");
                 if (winTex != null)
