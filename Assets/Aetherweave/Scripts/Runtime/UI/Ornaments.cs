@@ -241,6 +241,92 @@ namespace Aetherweave
             band.enabled = false;
             var sh = item.gameObject.AddComponent<RelicShimmer>();
             sh.band = band; sh.period = 3.6f; sh.sweep = 1.1f;
+            // sparkles twinkle around it, in front of the glow and behind nothing; they ride along with the bob
+            var sp = UI.Node("Sparkles", item.transform.parent);
+            var irt = item.rectTransform;
+            sp.anchorMin = irt.anchorMin; sp.anchorMax = irt.anchorMax; sp.pivot = irt.pivot;
+            sp.anchoredPosition = irt.anchoredPosition; sp.sizeDelta = irt.sizeDelta;
+            sp.SetSiblingIndex(item.transform.GetSiblingIndex() + 1);
+            var tw = sp.gameObject.AddComponent<RelicSparkles>();
+            tw.follow = irt;
+        }
+    }
+
+    /// <summary>Little stars that wink in and out around a featured item, drifting up as they fade. Hidden on Battery saver.</summary>
+    public class RelicSparkles : MonoBehaviour
+    {
+        public RectTransform follow;
+        public int count = 12;
+        public float radius = 200f;
+        Image[] stars; Vector2[] at; float[] born, life, size;
+        Vector2 offset;
+
+        void Start()
+        {
+            if (follow != null) offset = ((RectTransform)transform).anchoredPosition - follow.anchoredPosition;
+            stars = new Image[count]; at = new Vector2[count]; born = new float[count]; life = new float[count]; size = new float[count];
+            for (int i = 0; i < count; i++)
+            {
+                stars[i] = UI.Image(transform, Color.white, Glint(), "Spark");
+                stars[i].raycastTarget = false;
+                stars[i].rectTransform.sizeDelta = Vector2.one * 40f;
+                Respawn(i, Time.unscaledTime - Random.value * 1.8f);
+            }
+        }
+
+        static Sprite glint;
+        /// <summary>A four-pointed glint: two thin crossing rays with a soft bright core.</summary>
+        static Sprite Glint()
+        {
+            if (glint != null) return glint;
+            const int n = 64;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false);
+            var px = new Color[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float u = (x + 0.5f) / n * 2f - 1f, v = (y + 0.5f) / n * 2f - 1f;
+                    float au = Mathf.Abs(u), av = Mathf.Abs(v);
+                    float ray = Mathf.Max(Mathf.Clamp01(1f - av / Mathf.Max(0.001f, 0.16f * (1f - au))) * (1f - au),
+                                          Mathf.Clamp01(1f - au / Mathf.Max(0.001f, 0.16f * (1f - av))) * (1f - av));
+                    float core = Mathf.Clamp01(1f - Mathf.Sqrt(u * u + v * v) / 0.35f);
+                    float a = Mathf.Clamp01(ray + core * core);
+                    px[y * n + x] = new Color(1f, 1f, 1f, a);
+                }
+            tex.SetPixels(px); tex.Apply();
+            glint = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f));
+            return glint;
+        }
+
+        void Respawn(int i, float now)
+        {
+            var d = Random.insideUnitCircle;
+            at[i] = new Vector2(d.x * radius, d.y * radius * 0.85f);
+            born[i] = now; life[i] = Random.Range(1.1f, 2.0f); size[i] = Random.Range(14f, 34f);
+            // mostly warm gold-white, now and then an ember orange
+            stars[i].color = Random.value < 0.75f ? new Color(1f, 0.95f, 0.75f, 1f) : new Color(1f, 0.62f, 0.3f, 1f);
+        }
+
+        void Update()
+        {
+            if (stars == null) return;
+            var rt = (RectTransform)transform;
+            if (follow != null) { rt.anchoredPosition = follow.anchoredPosition + offset; }
+            bool off = Settings.BatterySaver;
+            float now = Time.unscaledTime;
+            for (int i = 0; i < stars.Length; i++)
+            {
+                if (off) { stars[i].enabled = false; continue; }
+                float t = (now - born[i]) / life[i];
+                if (t >= 1f) { Respawn(i, now); t = 0f; }
+                stars[i].enabled = true;
+                float k = Mathf.Sin(t * Mathf.PI);              // grows in, winks out
+                var srt = stars[i].rectTransform;
+                srt.anchoredPosition = at[i] + new Vector2(0, t * 26f);
+                srt.localScale = Vector3.one * (k * size[i] / 40f);
+                srt.localEulerAngles = new Vector3(0, 0, t * 45f);
+                var c = stars[i].color; c.a = k; stars[i].color = c;
+            }
         }
     }
 
