@@ -251,7 +251,7 @@ namespace Aetherweave
         // the feather-workers' and jewellers' quarter (north-west, x -150..-58, z -8..150), built 20 Dec
         // =====================================================================
 
-        const float NWx0 = -108f, NWx1 = -58f, NWz0 = -8f, NWz1 = 150f;
+        const float NWx0 = -108f, NWx1 = -58f, NWz0 = -8f, NWz1 = 150f - NorthCut;   // step 4: the top row of blocks cut
         static readonly float[] NWStreetsX0 = { -108f, -86f, -62f };   // step 3 of "A tighter city": the west 42 m cut away
         static readonly Rect NWPlaza = Rect.MinMaxRect(-104f, 94f, -86f, 118f);        // the feathered-serpent shrine and its fountain
         static readonly Rect NWPyramid = Rect.MinMaxRect(-86f, 94f, -58f, 118f);       // the pyramid platform (with the streets either side)
@@ -265,7 +265,7 @@ namespace Aetherweave
             var l = new List<Band>();
             float z = NWz1;
             l.Add(new Band(z - 4f, z, Strip.Street)); z -= 4f;
-            for (int k = 0; k < 5; k++)
+            for (int k = 0; k < 4; k++)   // five before step 4
             {
                 l.Add(new Band(z - 10f, z, Strip.HousesN)); z -= 10f;
                 l.Add(new Band(z - 4f, z, Strip.Canal)); z -= 4f;
@@ -810,33 +810,33 @@ namespace Aetherweave
         // the fishers' and boatbuilders' quarter (north-east, x 60..150, z 6..150), built 20 Dec
         // =====================================================================
 
-        static readonly Rect NEPlaza = Rect.MinMaxRect(88f, 122f, 108f, 146f);       // the dock plaza, open to the lake on the north
+        static readonly Rect NEPlaza = Rect.MinMaxRect(88f, 94f, 108f, 118f);        // (step 4: one block south, beside the pyramid)       // the dock plaza, open to the lake on the north
         static readonly Rect NEPyramid = Rect.MinMaxRect(64f, 94f, 88f, 118f);       // the old north-east landmark on its platform
-        const float NEDockX0 = 94f, NEDockX1 = 102f, NEDockZ1 = 164f;                // the dock out into the lake, the shrine at its end
+        const float NEDockX0 = 94f, NEDockX1 = 102f, NEDockZ1 = 164f - NorthCut;                // the dock out into the lake, the shrine at its end
         static GridQuarter neQ;
         static GridQuarter NEQ()
         {
             if (neQ != null) return neQ;
             neQ = new GridQuarter
             {
-                x0 = 60f, x1 = 150f, z1 = 150f, z0 = 6f,
-                bands = GridBands(150f, 5),
+                x0 = 60f, x1 = 150f, z1 = 150f - NorthCut, z0 = 6f,
+                bands = GridBands(150f - NorthCut, 4),
                 streetsX = new[] { 60f, 84f, 108f, 132f, 146f },
                 cuts = new[] { NEPlaza, NEPyramid },
                 special = new[]
                 {
-                    new QSpecial(146f, 74f, 10f, "boatshed"),   // the boatbuilder's shed, open to the north quay
-                    new QSpecial(146f, 122f, 8f, "nets"),       // the net-mender's, on the north quay
-                    new QSpecial(122f, 76f, 7f, "marrek"),      // Marrek's home, facing the street at z 118..122
+                    new QSpecial(118f, 127f, 10f, "boatshed"),  // the boatbuilder's shed, open to the north quay (step 4: moved with the quay)
+                    new QSpecial(118f, 117f, 8f, "nets"),       // the net-mender's, on the north quay
+                    new QSpecial(94f, 120f, 7f, "marrek"),      // Marrek's home, facing the street at z 90..94 (was by the pyramid's old north side)
                 },
                 seed = 2039, hMin = 3.0f, hVar = 2.4f,
             };
             return neQ;
         }
 
-        static bool InMarrekHome(Vector3 p) { return p.x > 72.5f && p.x < 79.5f && p.z > 122f && p.z < 129f && p.y < 3f; }
-        static bool InNetMenders(Vector3 p) { return p.x > 118f && p.x < 126f && p.z > 139f && p.z < 146f && p.y < 3f; }
-        static bool OnFishersDock(Vector3 p) { return p.x > NEDockX0 - 2f && p.x < NEDockX1 + 2f && p.z > 150f && p.z < NEDockZ1 + 1f; }
+        static bool InMarrekHome(Vector3 p) { return p.x > 116.5f && p.x < 123.5f && p.z > 94f && p.z < 101f && p.y < 3f; }
+        static bool InNetMenders(Vector3 p) { return p.x > 113f && p.x < 121f && p.z > 111f && p.z < 118f && p.y < 3f; }
+        static bool OnFishersDock(Vector3 p) { return p.x > NEDockX0 - 2f && p.x < NEDockX1 + 2f && p.z > 150f - NorthCut && p.z < NEDockZ1 + 1f; }
 
         void BuildQuarterNE(Transform root)
         {
@@ -914,8 +914,8 @@ namespace Aetherweave
                 House(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.seed, detail, true);
             }
             BuildNEPlaza(st, live);
-            PlaceCitizen(live, "fisherman_otter", new Vector3(98f, 0f, 156f), 2f);
-            PlaceCitizen(live, "fisherman_cormorant", new Vector3(92f, 0f, 140f), 3f);
+            PlaceCitizen(live, "fisherman_otter", new Vector3(98f, 0f, 128f), 2f);
+            PlaceCitizen(live, "fisherman_cormorant", new Vector3(92f, 0f, 112f), 3f);
             PlaceCitizen(live, "merchant_armadillo", new Vector3(120f, 0f, 64f), 3f);
             Merge(st);
         }
@@ -949,7 +949,7 @@ namespace Aetherweave
 
         void BuildNEPlaza(Transform st, Transform live)
         {
-            var c = new Vector3(98f, 0f, 134f);
+            var c = new Vector3(98f, 0f, 106f);
             var jade = mJade ?? Lit(null, C(60, 150, 110));
             // the lake shrine at the end of the dock: a jade figure on a stepped base, offerings of fish and flowers
             var sh = new Vector3(98f, 0f, NEDockZ1 - 2.6f);
@@ -967,20 +967,20 @@ namespace Aetherweave
                 fl.transform.position = sh + new Vector3(-0.8f + k * 0.4f, 0.65f, 1.0f);
             }
             Brazier(live, sh + new Vector3(-2.4f, 0f, -1.2f), 1.0f);
-            LookAt("Look at the lake shrine", new Vector3(98f, 0f, 159.2f), "Chalchiuhtlicue, she of the jade skirt, keeper of lakes and rivers. Every fisher leaves her the first fish of the morning, and the gulls take it by the second.");
-            LookAt("Look at the dock", new Vector3(98f, 0f, 153f), "Planks worn silver by feet and weather. Initials are carved into nearly every post, some so old the letters have gone soft.");
+            LookAt("Look at the lake shrine", new Vector3(98f, 0f, 131.2f), "Chalchiuhtlicue, she of the jade skirt, keeper of lakes and rivers. Every fisher leaves her the first fish of the morning, and the gulls take it by the second.");
+            LookAt("Look at the dock", new Vector3(98f, 0f, 125f), "Planks worn silver by feet and weather. Initials are carved into nearly every post, some so old the letters have gone soft.");
             LookAt("Look at the pyramid", new Vector3(87f, 0f, 106f), "The quarter's own pyramid, its steps green with lake damp. On the first day of the fishing season the whole quarter climbs it at dawn to watch the boats go out.");
             // the plaza: nets drying on frames, a fish-cleaning table, a water jar, benches, the map board
             for (int k = 0; k < 3; k++)
             {
                 float x = NEPlaza.xMin + 3f + k * 6f;
-                Block("NetFramePost", mWood, st, x - 0.08f, x + 0.08f, 0f, 2.4f, 140f, 140.16f, 1f, false);
-                Block("NetFramePost", mWood, st, x + 3.4f, x + 3.56f, 0f, 2.4f, 140f, 140.16f, 1f, false);
+                Block("NetFramePost", mWood, st, x - 0.08f, x + 0.08f, 0f, 2.4f, 112f, 112.16f, 1f, false);
+                Block("NetFramePost", mWood, st, x + 3.4f, x + 3.56f, 0f, 2.4f, 112f, 112.16f, 1f, false);
                 var net = Piece("DryingNet", Meshes.Quad(3.4f, 2.0f, 1.2f), Lit(CityTex.Cloth(), C(120, 110, 90)), st);
-                net.transform.position = new Vector3(x + 1.74f, 0.2f, 140.08f);
+                net.transform.position = new Vector3(x + 1.74f, 0.2f, 112.08f);
             }
             LBlock("CleaningTable", mWood, st, c.x - 1.6f, c.x + 1.6f, 0f, 0.85f, c.z - 0.6f, c.z + 0.6f, 1f, true);
-            LookAt("Look at the drying nets", new Vector3(101f, 0f, 138.4f), "Nets stretched on frames to dry in the wind off the lake, smelling of weed and sunlight.");
+            LookAt("Look at the drying nets", new Vector3(101f, 0f, 110.4f), "Nets stretched on frames to dry in the wind off the lake, smelling of weed and sunlight.");
             LookAt("Look at the cleaning table", c + new Vector3(0f, 0f, -1.4f), "A long table scarred by a thousand knives. The gulls on the roof opposite watch it like a lesson.");
             for (int k = 0; k < 3; k++)
             {
@@ -990,12 +990,12 @@ namespace Aetherweave
             Round("WaterJar", Lit(CityTex.Plaster(), C(176, 110, 76)), st, c + new Vector3(3f, 0f, 1f), 0.4f, 0.8f, 12, 1f);
             for (int k = 0; k < 2; k++)
             {
-                float z = k == 0 ? NEPlaza.yMin + 1.2f : 128f;
+                float z = k == 0 ? NEPlaza.yMin + 1.2f : 100f;
                 LBlock("Bench", mWood, st, 94f, 98f, 0f, 0.45f, z - 0.25f, z + 0.25f, 1f, true);
                 AddSeat(new Vector3(96f, 0.45f, z), k == 0 ? 0f : 180f);
             }
             NameRoom("The Dock Plaza", NEPlaza.xMin, NEPlaza.xMax, NEPlaza.yMin, NEPlaza.yMax, -1.5f, 6f);
-            MapBoard(live, new Vector3(104f, 0f, 144f), 0f);
+            MapBoard(live, new Vector3(104f, 0f, 116f), 0f);
         }
 
         // ---------- the walk-in buildings' own things (called from HeroHome; local space, front at z 0, back at d) ----------

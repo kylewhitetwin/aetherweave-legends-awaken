@@ -59,9 +59,9 @@ namespace Aetherweave
 
         // the stretches of the west band (v = z): south of the West Causeway and north of it (Bram's canoe lane runs
         // along z -12.8, so the north stretch starts at -8 and is reached by humped bridges)
-        const float RWs0 = -174f, RWs1 = -18.25f, RWn0 = -8f, RWn1 = 182f;
-        const float RWCourtS = -142f, RWCourtN = 150f;          // the courtyards and lane stop here; the corners are the north and south sides'
-        static readonly float[] RWCrossLanes = { -130f, -82f, -40f, 30f, 66f, 126f };
+        const float RWs0 = -174f, RWs1 = -18.25f, RWn0 = -8f, RWn1 = WallZN;
+        const float RWCourtS = -142f, RWCourtN = 150f - NorthCut;          // the courtyards and lane stop here; the corners are the north and south sides'
+        static readonly float[] RWCrossLanes = { -130f, -82f, -40f, 30f, 66f };
         static readonly Vector2[] RWGateCanals = { new Vector2(-102.5f, -97.5f), new Vector2(87.5f, 92.5f) };
         static readonly Vector2 RWSchool = new Vector2(-6f, 18f), RWMarket = new Vector2(-64f, -44f), RWGrove = new Vector2(48f, 60f);
         static readonly Vector2[] RWQuarterBridges = { new Vector2(-114f, -110f), new Vector2(-58f, -54f), new Vector2(34f, 38f), new Vector2(118f, 122f) };
@@ -262,7 +262,8 @@ namespace Aetherweave
 
         // Lucien's moon terrace (approved 20 Dec, "Bartholomew and Lucien: personal areas"): built out from the top of the west
         // wall over the north-west ring's garden strip, facing east over the city; its own stair runs up the wall just north
-        const float LTz0 = 118f, LTz1 = 126f, LTx1 = -WallXW + 5.5f, LSz0 = 128f;
+        const float LTz0 = 104f, LTz1 = 112f,   // (step 4: 14 m south, clear of the new north corner)
+                     LTx1 = -WallXW + 5.5f, LSz0 = 114f;
         static bool OnMoonTerrace(Vector3 p) { return p.x > -WallXW - 0.5f && p.x < LTx1 && p.z > LTz0 && p.z < LTz1 && p.y > CityWallH - 0.8f; }
 
         void BuildMoonTerrace(Transform s)

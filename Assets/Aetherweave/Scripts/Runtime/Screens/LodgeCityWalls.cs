@@ -17,7 +17,10 @@ namespace Aetherweave
         // "A tighter city" (20 Dec): the west wall came in 42 m (x -182 to -140); the strip x -150..-108 of the old plan was cut
         // out (filler houses), everything west of it moved 42 m east. WallX is the east wall; WallXW the west.
         const float WestCut = 42f, WallXW = 182f - WestCut;
-        const float WallX = 182f, WallZN = 182f, WallZS = -174f, WallThick = 4f, CityWallH = 7f;
+        // Step 4 (north): the north wall came in 28 m (z 182 to 154): one row of the quarters' house blocks (z 122..150) was cut
+        // out; everything north of it moved 28 m south. 28, not 42: the palace precinct reaches z 118.
+        const float NorthCut = 28f;
+        const float WallX = 182f, WallZN = 182f - NorthCut, WallZS = -174f, WallThick = 4f, CityWallH = 7f;
         const float EcZ0 = -10f, EcZ1 = -6f;              // the East Causeway's width (z)
         const float FarmLaneZ = -20f;                     // the farm canoe's lane, through the water gate south of it
         const float FieldX0 = 195f;                       // the chinampa fields start here now, just outside the walls

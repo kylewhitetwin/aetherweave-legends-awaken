@@ -1456,7 +1456,7 @@ namespace Aetherweave
                 new Dest { name = "The Feather-workers' Quarter", at = new Vector3(-99.5f, 0.05f, 100f), yaw = 90f, open = true },
                 new Dest { name = "The Stonemasons' Quarter", at = new Vector3(88f, 0.05f, -92f), yaw = 90f, open = true },
                 new Dest { name = "The West Gate", at = new Vector3(-176f + WestCut, 0.05f, -16.25f), yaw = 270f, open = true },
-                new Dest { name = "The Fishers' Quarter", at = new Vector3(98f, 0.05f, 148f), yaw = 0f, open = true },
+                new Dest { name = "The Fishers' Quarter", at = new Vector3(98f, 0.05f, 120f), yaw = 0f, open = true },
                 new Dest { name = "The Potters' Quarter", at = new Vector3(-52.5f, 0.05f, -92f), yaw = 270f, open = true },
                 new Dest { name = "Linden's Herb Garden", at = new Vector3(-205.6f + WestCut, 0.05f, -21f), yaw = 180f, open = true },
                 new Dest { name = "Bram's Training Yard", at = new Vector3(ShoreX - 4f, 0.05f, -16f), yaw = 270f, open = true },
