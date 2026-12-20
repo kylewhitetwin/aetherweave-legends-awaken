@@ -474,6 +474,19 @@ namespace Aetherweave
 
         public bool ModalOpen { get { return modals.Count > 0; } }
 
+        /// <summary>The topmost modal's root, or null (a controller's cursor moves over its buttons).</summary>
+        public Transform TopModal { get { if (modals.Count == 0) return null; var m = modals.Peek(); return m != null ? m.transform : null; } }
+
+        /// <summary>The Back action, as the Escape key does it: a controller's B on a modal, or its Start button.</summary>
+        public void BackAction()
+        {
+            if (Story != null && Story.IsOpen) { Story.OnKey(KeyCode.Escape); return; }
+            if (GachaSequence.Busy && OverlayOpen) { GachaSequence.Back(); return; }
+            if (ModalOpen) { if (current == null || !current.LockModals) CloseModal(); return; }
+            if (Back()) return;
+            if (current != null) current.OnKey(KeyCode.Escape);
+        }
+
         /// <summary>A full-screen overlay (story scene, summon animation) is showing.</summary>
         public bool OverlayOpen { get { return overlayLayer != null && overlayLayer.childCount > 0; } }
 
@@ -925,6 +938,12 @@ namespace Aetherweave
 
         void Update()
         {
+            Pad.Poll();   // game controllers (read once a frame; the city uses them)
+            if (Story != null && Story.IsOpen && Pad.Connected)
+            {
+                if (Pad.A) Story.OnKey(KeyCode.Space);
+                else if (Pad.B) Story.OnKey(KeyCode.Escape);
+            }
             TestMode.TopUp();   // TEST MODE (remove before release)
             if (current != null) current.Update();
             staminaTick -= Time.unscaledDeltaTime;

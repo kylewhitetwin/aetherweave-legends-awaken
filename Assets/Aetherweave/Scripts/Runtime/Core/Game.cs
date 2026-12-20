@@ -449,6 +449,7 @@ namespace Aetherweave
             if (h.bondPoints < 100) return false;
             h.bondPoints -= 100;
             h.bond++;
+            Pad.BondUp();   // a gentle pulse on a controller in use
             return true;
         }
 

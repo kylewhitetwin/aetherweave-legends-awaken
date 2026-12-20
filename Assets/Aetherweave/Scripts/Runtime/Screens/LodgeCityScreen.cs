@@ -106,6 +106,7 @@ namespace Aetherweave
 
         public override void OnClose()
         {
+            Pad.StopRumble();
             if (typing != null && GameRoot.I != null) GameRoot.I.StopCoroutine(typing);
             if (world != null) Object.Destroy(world);
             world = null;
@@ -2161,6 +2162,7 @@ namespace Aetherweave
         {
             moveInput = Vector2.zero;
             float turn = 0f, tilt = 0f;
+            PadMenus();   // a controller's d-pad, A and B on whatever list or panel is open
             if (GameRoot.I.ModalOpen) { moveFinger = -1; lookFinger = -1; HideStick(); mouseLooking = false; return; }   // the Go to list is open
             bool talking = talkingTo != null || talkCitizen != null || scene != null;
 
@@ -2230,6 +2232,8 @@ namespace Aetherweave
             }
             else if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Return)) NextLine();
 
+            PadPlay(dt, talking, ref turn, ref tilt);   // a controller's sticks and buttons
+
             if (!talking)
             {
                 yaw += turn;
@@ -2237,7 +2241,7 @@ namespace Aetherweave
             }
         }
 
-        bool Shift { get { return Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift); } }
+        bool Shift { get { return Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) || Pad.Run; } }
 
         static bool OverUi(int finger)
         {
@@ -2594,13 +2598,11 @@ namespace Aetherweave
             talkText = talkBtn.GetComponentInChildren<Text>();
             talkHolder.gameObject.SetActive(false);
 
-            // the keyboard hint (PC only)
-            if (!Application.isMobilePlatform)
-            {
-                var hint = UI.Text(hud, "WASD move · drag to look · Shift run · E talk · Esc leave", 19, UI.Mute, TextAnchor.LowerLeft);
-                UI.Place(hint.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 22), new Vector2(900, 28));
-                UI.Shadow(hint, 2); hint.raycastTarget = false;
-            }
+            // the keyboard hint (PC only), or the controller's when a pad is in use
+            keysHint = UI.Text(hud, KeyboardHint, 19, UI.Mute, TextAnchor.LowerLeft);
+            UI.Place(keysHint.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 22), new Vector2(1100, 28));
+            UI.Shadow(keysHint, 2); keysHint.raycastTarget = false;
+            keysHint.gameObject.SetActive(!Application.isMobilePlatform);
 
             BuildTalkBox();
             BuildTags();
@@ -2982,11 +2984,12 @@ namespace Aetherweave
             clockText.text = (tod == Tod.Dawn ? "Dawn" : tod == Tod.Day ? "Day" : tod == Tod.Dusk ? "Dusk" : "Night") + " · " + DateTime.Now.ToString("HH:mm");
 
             bool talking = talkingTo != null || talkCitizen != null || scene != null;
-            controlsHolder.gameObject.SetActive(!talking && riding == null);
+            controlsHolder.gameObject.SetActive(!talking && riding == null && !Pad.Active);   // the on-screen Run button hides while a controller is in use
+            UpdatePadPrompts();
             talkHolder.gameObject.SetActive(!talking && riding == null && fishing == FishState.Off && (near != null || nearBoard != null || dockCanoe != null || nearCitizen != null || nearAct != null || sitting != null));
             if (talkText != null)
             {
-                string key = Application.isMobilePlatform ? "" : "  (E)";
+                string key = Pad.Key("E", 'A');
                 if (dockCanoe != null) talkText.text = (dockCanoe.route == FarmRoute ? (dockCanoe.atMarket ? "Canoe back to the market" : "Canoe to the chinampa fields") : "Ride a canoe") + key;
                 else if (nearBoard != null) talkText.text = "Use the map board" + key;
                 else if (near != null) talkText.text = "Talk to " + near.c.ShortName + key;
