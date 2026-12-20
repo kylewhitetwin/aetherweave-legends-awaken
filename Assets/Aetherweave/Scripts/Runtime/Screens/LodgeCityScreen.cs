@@ -237,7 +237,7 @@ namespace Aetherweave
             camClear = cam.clearFlags; camBg = cam.backgroundColor; camOrtho = cam.orthographic;
             cam.orthographic = false;
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.fieldOfView = 64f; cam.nearClipPlane = 0.06f; cam.farClipPlane = 520f;
+            cam.fieldOfView = 64f; cam.nearClipPlane = 0.08f; cam.farClipPlane = 1500f;   // the lake reaches ~820 m out, the sky 1150 m
             renderState = RenderKit.SceneState.Capture(cam);
             sceneLight = Object.FindFirstObjectByType<Light>();
             if (sceneLight != null) { sceneLightIntensity = sceneLight.intensity; sceneLight.intensity = 0f; }
@@ -361,7 +361,7 @@ namespace Aetherweave
             RenderSettings.ambientLight = look.ambient;
             RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Linear;
             RenderSettings.fogColor = look.fog;
-            RenderSettings.fogStartDistance = tod == Tod.Night ? 30f : 70f; RenderSettings.fogEndDistance = tod == Tod.Night ? 200f : 330f;
+            RenderSettings.fogStartDistance = tod == Tod.Night ? 50f : 120f; RenderSettings.fogEndDistance = tod == Tod.Night ? 480f : 950f;   // the bigger world (Dec 20)
             cam.backgroundColor = look.horizon;
             QualitySettings.pixelLightCount = Mathf.Max(pixelLights, Settings.BatterySaver ? 3 : 8);
             if (RenderKit.Urp)
@@ -414,25 +414,25 @@ namespace Aetherweave
 
         void BuildSky(Transform root)
         {
-            Piece("Sky", Meshes.Dome(420f, 40, 14, look.zenith, look.horizon), Unlit(null, Color.white, 1000), root);
+            Piece("Sky", Meshes.Dome(1150f, 40, 14, look.zenith, look.horizon), Unlit(null, Color.white, 1000), root);
             var dir = Quaternion.Euler(look.sunPitch, look.sunYaw, 0f) * Vector3.forward;
-            var glowPos = -dir * 380f;
-            if (glowPos.y < 20f) glowPos.y = 20f;
-            var g = Piece("SunGlow", Meshes.Quad(tod == Tod.Day ? 60f : 110f, tod == Tod.Day ? 60f : 110f, 0.5f), Unlit(Soft, new Color(look.glow.r, look.glow.g, look.glow.b, 0.85f), 1001), root);
+            var glowPos = -dir * 1050f;
+            if (glowPos.y < 55f) glowPos.y = 55f;
+            var g = Piece("SunGlow", Meshes.Quad(tod == Tod.Day ? 165f : 300f, tod == Tod.Day ? 165f : 300f, 0.5f), Unlit(Soft, new Color(look.glow.r, look.glow.g, look.glow.b, 0.85f), 1001), root);
             g.transform.position = glowPos; g.transform.rotation = Quaternion.LookRotation(glowPos);
             if (tod == Tod.Night)
             {
-                var disc = Piece("MoonDisc", Meshes.Quad(16f, 16f, 0.5f), Unlit(UI.Circle != null ? UI.Circle.texture : null, C(236, 240, 255), 1002), root);
+                var disc = Piece("MoonDisc", Meshes.Quad(44f, 44f, 0.5f), Unlit(UI.Circle != null ? UI.Circle.texture : null, C(236, 240, 255), 1002), root);
                 disc.transform.position = glowPos * 0.98f; disc.transform.rotation = Quaternion.LookRotation(glowPos);
-                Piece("Stars", Meshes.Stars(400f, 900, 5), Unlit(Soft, Color.white, 1001), root);
+                Piece("Stars", Meshes.Stars(1100f, 900, 5), Unlit(Soft, Color.white, 1001), root);
             }
             // two rings of green peaks, hazier the farther they are (the painted panorama replaces the far ring later)
             Color haze = look.fog;
             // the painted panorama (pano_day / pano_night: a transparent-sky mountain band) replaces the far ring when delivered
             // (both code rings go: the near one would stand in front of the painting at almost its height)
             if (Panorama(root, look.fog)) return;
-            Piece("FarPeaks", Meshes.Ridge(360f, 96, 40f, 120f, 31, Color.Lerp(C(70, 110, 96), haze, 0.55f), Color.Lerp(C(96, 140, 110), haze, 0.5f), Color.Lerp(C(150, 176, 150), haze, 0.45f), 0.15f, false, -20f), Unlit(null, Color.white, 1003), root);
-            Piece("NearPeaks", Meshes.Ridge(280f, 96, 26f, 92f, 37, Color.Lerp(C(40, 84, 60), haze, 0.35f), Color.Lerp(C(56, 112, 70), haze, 0.3f), Color.Lerp(C(110, 150, 104), haze, 0.25f), 0.1f, false, -20f), Unlit(null, Color.white, 1004), root);
+            Piece("FarPeaks", Meshes.Ridge(990f, 128, 110f, 330f, 31, Color.Lerp(C(70, 110, 96), haze, 0.55f), Color.Lerp(C(96, 140, 110), haze, 0.5f), Color.Lerp(C(150, 176, 150), haze, 0.45f), 0.15f, false, -55f), Unlit(null, Color.white, 1003), root);
+            Piece("NearPeaks", Meshes.Ridge(770f, 128, 72f, 253f, 37, Color.Lerp(C(40, 84, 60), haze, 0.35f), Color.Lerp(C(56, 112, 70), haze, 0.3f), Color.Lerp(C(110, 150, 104), haze, 0.25f), 0.1f, false, -55f), Unlit(null, Color.white, 1004), root);
         }
 
         /// <summary>The painted mountain ring: an RGBA band wrapped once around the horizon on the inside of a cylinder,
@@ -442,7 +442,7 @@ namespace Aetherweave
         {
             var tex = tod == Tod.Night ? (CityTex.Load("pano_night") ?? CityTex.Load("pano_day")) : (CityTex.Load("pano_day") ?? CityTex.Load("pano_night"));
             if (tex == null) return false;
-            const float R = 380f, Bottom = -20f, H = 190f;   // a 4:1 band 2πR around: 380 m out, 190 m tall
+            const float R = 1050f, Bottom = -55f, H = 525f;   // a 4:1 band 2πR around: 380 m out, 190 m tall
             const int Seg = 96;
             var v = new List<Vector3>(); var uv = new List<Vector2>(); var tri = new List<int>();
             for (int i = 0; i <= Seg; i++)
@@ -921,6 +921,7 @@ namespace Aetherweave
         {
             if (Mathf.Abs(p.x) < 42f + pad && p.z < -30f + pad && p.z > -125f - pad) return true;
             if (Mathf.Abs(p.x) < 52f + pad && p.z > -36f - pad && p.z < 62f + pad) return true;
+            if (Mathf.Abs(p.x) < 62f + pad && p.z > 28f - pad && p.z < 118f + pad) return true;   // the palace precinct and the canoe route round it
             if (Mathf.Abs(p.x) > 105f - pad) return true;   // the chinampas start at 105
             if (p.x > 40f && p.z > -32f - pad && p.z < 8f + pad) return true;   // the canoe lane out to the fields
             float r = new Vector2(p.x, p.z).magnitude;
@@ -932,7 +933,7 @@ namespace Aetherweave
             var far = new GameObject("Beyond").transform;
             far.SetParent(root, false);
             // water all around (the courtyard and the city stand on islands)
-            var lake = Piece("Lake", Meshes.Disc(300f, 64, 6f, 4), mWater, far);
+            var lake = Piece("Lake", Meshes.Disc(820f, 128, 6f, 10), mWater, far);
             lake.transform.position = new Vector3(0, -1.6f, 0);
             // the island under the palace (the courtyard floor sits on it)
             Block("Island", mStoneDark, far, -24f, 24f, -6f, -0.4f, -24f, 38f, 4f, false);
@@ -942,6 +943,7 @@ namespace Aetherweave
             BuildDetail(root);
             BuildRooms(root);
             BuildPlaces(root);
+            BuildPalaceGrounds(root);
 
             // smaller pyramids and a ring of houses on islands around the palace
             Pyramid(far, new Vector3(-105f, -1f, -70f), 30f, 4);
@@ -1398,6 +1400,11 @@ namespace Aetherweave
                 new Dest { name = "Your Room", at = new Vector3(0, Upper + 0.05f, 25.5f), yaw = 180f, open = true },
                 new Dest { name = "Palace Terrace", at = new Vector3(0, Upper + 0.05f, 19f), yaw = 180f, open = true },
                 new Dest { name = "Palace Courtyard", at = new Vector3(0, 0.05f, -8f), yaw = 0f, open = true },
+                new Dest { name = "Grand Audience Hall", at = new Vector3(0, 0.05f, 52f), yaw = 180f, open = true },
+                new Dest { name = "Inner Court", at = new Vector3(0, 0.05f, 57.5f), yaw = 0f, open = true },
+                new Dest { name = "Council Chamber", at = new Vector3(-29f, 0.05f, 69.5f), yaw = 270f, open = true },
+                new Dest { name = "House of Birds", at = new Vector3(22f, 0.05f, 68.5f), yaw = 90f, open = true },
+                new Dest { name = "Royal Gardens", at = new Vector3(0, 0.05f, 86f), yaw = 0f, open = true },
                 new Dest { name = "Temple Plaza", at = new Vector3(0, 0.05f, -44f), yaw = 180f, open = true },
                 new Dest { name = "Sunwheel Room", at = new Vector3(0, TempleTop + 0.05f, TZ + 5f), yaw = 180f, open = true },
                 new Dest { name = "The Market (coming soon)", open = false },
@@ -1701,8 +1708,10 @@ namespace Aetherweave
         // the route between the streets' pier and the market's pier: up the canal, round the north of the palace, down the east side
         static readonly Vector3[] Route =
         {
-            new Vector3(-34.6f, -1.45f, 4f), new Vector3(-33f, -1.45f, 26f), new Vector3(-30f, -1.45f, 42f), new Vector3(-14f, -1.45f, 46f),
-            new Vector3(14f, -1.45f, 46f), new Vector3(36f, -1.45f, 44f), new Vector3(47.5f, -1.45f, 34f), new Vector3(48f, -1.45f, 10f), new Vector3(46.4f, -1.45f, 2.6f)
+            // up the west canal, round the palace precinct's walls (Dec 20), and down to the market pier
+            new Vector3(-34.6f, -1.45f, 4f), new Vector3(-33f, -1.45f, 26f), new Vector3(-42f, -1.45f, 31f), new Vector3(-53f, -1.45f, 42f),
+            new Vector3(-54f, -1.45f, 100f), new Vector3(-42f, -1.45f, 112f), new Vector3(42f, -1.45f, 112f), new Vector3(54f, -1.45f, 100f),
+            new Vector3(54f, -1.45f, 40f), new Vector3(50f, -1.45f, 26f), new Vector3(48f, -1.45f, 10f), new Vector3(46.4f, -1.45f, 2.6f)
         };
 
         CanoeBoat riding, dockCanoe;
@@ -2019,6 +2028,7 @@ namespace Aetherweave
             body.enabled = true;
             yaw = faceYaw; pitch = 4f; vy = 0f;
             UpdateCamera(0f);
+            UpdateDistricts(0f, true);
         }
 
         /// <summary>Where to stand to greet a hero: 2.6 m out on his open side if that's clear, else the nearest clear spot round him
@@ -2477,6 +2487,8 @@ namespace Aetherweave
                 foreach (var st in standees) if (st.root != null && (st.root.position - cp).sqrMagnitude < 900f) HeroTouch(st, dt);
             }
             if (lifeRoot != null) UpdateMotes(dt);
+            UpdateDistricts(dt, false);
+            UpdatePalace(dt);
         }
 
         // =====================================================================
@@ -2595,18 +2607,20 @@ namespace Aetherweave
 
         // ---------- the minimap and "Go to" ----------
 
-        RectTransform map, mapPlayer, mapPalace, mapTemple;
+        RectTransform map, mapPlayer, mapPalace, mapTemple, mapPrecinct;
         readonly Dictionary<Standee, Image> mapDots = new Dictionary<Standee, Image>();
         Standee goTarget;
         Transform goBeam;
         RectTransform guide; Text guideText; RectTransform guideArrow;
         const float MapW = 210f, MapH = 268f;
-        bool templeZone;
-        // the area each map shows: the palace and courtyard, or the causeway and the temple
-        float X0 { get { return templeZone ? -38f : -52f; } }
-        float X1 { get { return templeZone ? 38f : 49f; } }
-        float Z0 { get { return templeZone ? -116f : -32f; } }
-        float Z1 { get { return templeZone ? -18f : 38f; } }
+        /// <summary>Which map shows: 0 the palace front and courtyard, 1 the causeway and the temple, 2 the palace precinct.</summary>
+        int mapZone;
+        static int ZoneOf(Vector3 p) { return p.z < -19.5f ? 1 : p.z > 36.2f ? 2 : 0; }
+        // the area each map shows
+        float X0 { get { return mapZone == 1 ? -38f : mapZone == 2 ? -50f : -52f; } }
+        float X1 { get { return mapZone == 1 ? 38f : mapZone == 2 ? 50f : 49f; } }
+        float Z0 { get { return mapZone == 1 ? -116f : mapZone == 2 ? 32f : -32f; } }
+        float Z1 { get { return mapZone == 1 ? -18f : mapZone == 2 ? 108f : 38f; } }
         float MapScale { get { return Mathf.Min(MapW / (X1 - X0), MapH / (Z1 - Z0)); } }   // same scale both ways, centred
 
         Vector2 MapPos(Vector3 w)
@@ -2645,7 +2659,7 @@ namespace Aetherweave
             var stone = new Color(0.78f, 0.68f, 0.52f, 0.85f);
             var water = new Color(0.2f, 0.45f, 0.5f, 0.5f);
 
-            templeZone = false;
+            mapZone = 0;
             mapPalace = UI.Fill(UI.Node("PalaceMap", map));
             MapRect(mapPalace, X0, X1, Z0, Z1, water);
             MapRect(mapPalace, 20f, MX1, MZ0, MZ1, new Color(0.62f, 0.5f, 0.36f, 0.75f));           // the market
@@ -2667,7 +2681,7 @@ namespace Aetherweave
             MapDisc(mapPalace, Vector3.zero, 3.4f, new Color(0.35f, 0.7f, 0.75f, 0.9f));              // the fountain
             MapDisc(mapPalace, new Vector3(13f, 0, 9f), 3f, new Color(0.3f, 0.55f, 0.28f, 0.9f));     // the great tree
 
-            templeZone = true;
+            mapZone = 1;
             mapTemple = UI.Fill(UI.Node("TempleMap", map));
             MapRect(mapTemple, -38f, 38f, -116f, -18f, water);
             MapRect(mapTemple, -4.6f, 4.6f, -46f, -18f, stone);                                       // the causeway
@@ -2676,7 +2690,24 @@ namespace Aetherweave
             for (int i = 0; i < 4; i++) MapRect(mapTemple, -half[i], half[i], TZ - half[i], TZ + half[i], new Color(0.62f + i * 0.06f, 0.52f + i * 0.05f, 0.4f, 0.9f));
             MapRect(mapTemple, -4f, 4f, TZ + 13f, TZ + 32.2f, new Color(0.4f, 0.34f, 0.3f, 0.95f));   // the grand stair
             MapDisc(mapTemple, new Vector3(0, 0, TZ), 7.3f, new Color(1f, 0.78f, 0.3f, 0.95f));       // the Sunwheel room
-            templeZone = false;
+
+            mapZone = 2;
+            mapPrecinct = UI.Fill(UI.Node("PrecinctMap", map));
+            var dark = new Color(0.42f, 0.34f, 0.28f, 0.9f);
+            MapRect(mapPrecinct, -50f, 50f, 32f, 108f, water);
+            MapRect(mapPrecinct, PX0, PX1, PZ0, PZ1, new Color(0.55f, 0.48f, 0.38f, 0.6f));             // the precinct
+            MapRect(mapPrecinct, -24f, 24f, 32f, 36f, dark);                                            // the palace front
+            MapRect(mapPrecinct, -AHx, AHx, AHz0, AHz1, dark);                                          // the audience hall
+            MapRect(mapPrecinct, -20f, 20f, 55f, 80f, new Color(0.7f, 0.62f, 0.5f, 0.8f));              // the inner court
+            MapRect(mapPrecinct, -9f, 9f, 61f, 74f, new Color(0.35f, 0.7f, 0.75f, 0.9f));               // its pool
+            MapRect(mapPrecinct, -24f, -20f, 55f, 84f, stone); MapRect(mapPrecinct, 20f, 24f, 55f, 84f, stone); MapRect(mapPrecinct, -24f, 24f, 80f, 84f, stone);
+            MapDisc(mapPrecinct, CouncilC, CouncilR, dark);                                             // the council chamber
+            MapRect(mapPrecinct, 24f, PX1, 56f, 83f, new Color(0.35f, 0.55f, 0.3f, 0.75f));             // the house of birds
+            MapRect(mapPrecinct, PX0, 24f, 84f, PZ1, new Color(0.35f, 0.58f, 0.3f, 0.75f));             // the gardens
+            MapRect(mapPrecinct, -26f, -12f, 85.5f, 91.5f, new Color(0.35f, 0.7f, 0.75f, 0.9f)); MapRect(mapPrecinct, 7f, 19f, 85.5f, 90.5f, new Color(0.35f, 0.7f, 0.75f, 0.9f));
+            MapRect(mapPrecinct, 24f, PX1, 84f, PZ1, dark);                                             // the royal wing
+            MapRect(mapPrecinct, PX0 - 1f, PX1 + 1f, PZ1 - 0.6f, PZ1 + 0.6f, stone); MapRect(mapPrecinct, PX0 - 0.6f, PX0 + 0.6f, PZ0, PZ1, stone); MapRect(mapPrecinct, PX1 - 0.6f, PX1 + 0.6f, PZ0, PZ1, stone);
+            mapZone = 0;
 
             foreach (var st in standees)
             {
@@ -2742,14 +2773,15 @@ namespace Aetherweave
 
         void UpdateMap()
         {
-            templeZone = player.position.z < -19.5f;
-            mapPalace.gameObject.SetActive(!templeZone);
-            mapTemple.gameObject.SetActive(templeZone);
+            mapZone = ZoneOf(player.position);
+            mapPalace.gameObject.SetActive(mapZone == 0);
+            mapTemple.gameObject.SetActive(mapZone == 1);
+            mapPrecinct.gameObject.SetActive(mapZone == 2);
             foreach (var kv in mapDots)
             {
                 if (kv.Key.root == null) continue;
                 var wp = kv.Key.root.position;
-                bool inZone = templeZone ? wp.z < -19.5f : wp.z >= -19.5f;
+                bool inZone = ZoneOf(wp) == mapZone;
                 kv.Value.gameObject.SetActive(inZone || kv.Key == goTarget);
                 var mp = MapPos(wp);
                 kv.Value.rectTransform.anchoredPosition = new Vector2(Mathf.Clamp(mp.x, -MapW * 0.5f, MapW * 0.5f), Mathf.Clamp(mp.y, -MapH * 0.5f, MapH * 0.5f));
@@ -2883,6 +2915,7 @@ namespace Aetherweave
                 return p.y > 1f ? "The Grand Stair" : "Temple Plaza";
             }
             if (p.z < -19.5f) return "Causeway";
+            if (p.z > 36.2f) return "Palace Precinct";
             if (p.x > 20.4f) return p.x > MX1 ? "Market Pier" : "The Market";
             if (p.x < -20.4f) return p.x < -30f && p.x > -36f ? "Canal Bridge" : "Streets and Canals";
             if (p.y > Upper - 0.5f && p.z > 22.3f) return "Your Room";

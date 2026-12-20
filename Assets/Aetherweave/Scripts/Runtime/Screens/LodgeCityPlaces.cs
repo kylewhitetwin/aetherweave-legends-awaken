@@ -35,9 +35,18 @@ namespace Aetherweave
             LBlock("HallFront", mStone, s, x0, -2.2f, 0f, h, z0, z0 + 0.4f, 3f, true);
             LBlock("HallFront", mStone, s, 2.2f, x1, 0f, h, z0, z0 + 0.4f, 3f, true);
             LBlock("HallFront", mStone, s, -2.2f, 2.2f, 4.2f, h, z0, z0 + 0.4f, 3f, true);
-            LBlock("HallBack", mPlaster, s, x0, x1, 0f, h, z1 - 0.4f, z1, 3f, true);
+            // the back wall, with two doorways (x ±5.6..7.6) through to the Grand Audience Hall (LodgeCityPalace)
+            LBlock("HallBack", mPlaster, s, x0, -7.6f, 0f, h, z1 - 0.4f, z1, 3f, true);
+            LBlock("HallBack", mPlaster, s, -5.6f, 5.6f, 0f, h, z1 - 0.4f, z1, 3f, true);
+            LBlock("HallBack", mPlaster, s, 7.6f, x1, 0f, h, z1 - 0.4f, z1, 3f, true);
+            LBlock("HallBack", mPlaster, s, -7.6f, -5.6f, 3.2f, h, z1 - 0.4f, z1, 3f, true);
+            LBlock("HallBack", mPlaster, s, 5.6f, 7.6f, 3.2f, h, z1 - 0.4f, z1, 3f, true);
+            LBlock("BackDoorFrame", mGold, s, -7.8f, -5.4f, 3.2f, 3.4f, z1 - 0.45f, z1 + 0.05f, 1f);
+            LBlock("BackDoorFrame", mGold, s, 5.4f, 7.8f, 3.2f, 3.4f, z1 - 0.45f, z1 + 0.05f, 1f);
             LBlock("HallFloor", mTile, s, x0 + 0.4f, x1 - 0.4f, 0f, 0.03f, z0 + 0.4f, z1 - 0.4f, 2f);
-            LBlock("HallWainscot", mFrieze, s, x0 + 0.38f, x1 - 0.38f, 0.03f, 0.7f, z1 - 0.44f, z1 - 0.4f, 0.67f);
+            LBlock("HallWainscot", mFrieze, s, x0 + 0.38f, -7.6f, 0.03f, 0.7f, z1 - 0.44f, z1 - 0.4f, 0.67f);
+            LBlock("HallWainscot", mFrieze, s, -5.6f, 5.6f, 0.03f, 0.7f, z1 - 0.44f, z1 - 0.4f, 0.67f);
+            LBlock("HallWainscot", mFrieze, s, 7.6f, x1 - 0.38f, 0.03f, 0.7f, z1 - 0.44f, z1 - 0.4f, 0.67f);
             // two rows of columns
             for (int side = -1; side <= 1; side += 2)
                 for (int k = 0; k < 3; k++)
