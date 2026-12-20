@@ -939,6 +939,8 @@ namespace Aetherweave
                 sh.transform.localPosition = new Vector3(-2f + k * 0.55f, 0.05f, 2.4f + (k % 3) * 0.6f);
             }
             for (int k = 0; k < 3; k++) LBlock("Adze", mWood, y, hw - 0.5f, hw - 0.42f, 1.0f + k * 0.4f, 1.3f + k * 0.4f, h.d - 0.6f, h.d - 0.35f, 1f);
+            LookAt("Look at the log", y.TransformPoint(new Vector3(0f, 0f, 1.6f)), "A whole cypress trunk being hollowed into a canoe, one careful scoop at a time. The finished end is smooth as a bowl.");
+            LookAt("Look at the adzes", y.TransformPoint(new Vector3(hw - 1.4f, 0f, h.d - 1.4f)), "Curls of pale shavings everywhere, and a row of adzes on the wall, each handle worn to the builder's grip.");
             NameRoom("The Boatbuilder's Shed", Mathf.Min(h.a.x, h.b.x), Mathf.Max(h.a.x, h.b.x), Mathf.Min(h.a.z, h.b.z), Mathf.Max(h.a.z, h.b.z));
         }
 
@@ -962,6 +964,9 @@ namespace Aetherweave
                 fl.transform.position = sh + new Vector3(-0.8f + k * 0.4f, 0.65f, 1.0f);
             }
             Brazier(live, sh + new Vector3(-2.4f, 0f, -1.2f), 1.0f);
+            LookAt("Look at the lake shrine", new Vector3(98f, 0f, 159.2f), "Chalchiuhtlicue, she of the jade skirt, keeper of lakes and rivers. Every fisher leaves her the first fish of the morning, and the gulls take it by the second.");
+            LookAt("Look at the dock", new Vector3(98f, 0f, 153f), "Planks worn silver by feet and weather. Initials are carved into nearly every post, some so old the letters have gone soft.");
+            LookAt("Look at the pyramid", new Vector3(87f, 0f, 106f), "The quarter's own pyramid, its steps green with lake damp. On the first day of the fishing season the whole quarter climbs it at dawn to watch the boats go out.");
             // the plaza: nets drying on frames, a fish-cleaning table, a water jar, benches, the map board
             for (int k = 0; k < 3; k++)
             {
@@ -972,6 +977,8 @@ namespace Aetherweave
                 net.transform.position = new Vector3(x + 1.74f, 0.2f, 140.08f);
             }
             LBlock("CleaningTable", mWood, st, c.x - 1.6f, c.x + 1.6f, 0f, 0.85f, c.z - 0.6f, c.z + 0.6f, 1f, true);
+            LookAt("Look at the drying nets", new Vector3(101f, 0f, 138.4f), "Nets stretched on frames to dry in the wind off the lake, smelling of weed and sunlight.");
+            LookAt("Look at the cleaning table", c + new Vector3(0f, 0f, -1.4f), "A long table scarred by a thousand knives. The gulls on the roof opposite watch it like a lesson.");
             for (int k = 0; k < 3; k++)
             {
                 var fish = Piece("Fish", Meshes.Rock(0.12f, 1140 + k, 0.1f), Lit(null, C(150, 170, 180)), st);
@@ -1155,6 +1162,8 @@ namespace Aetherweave
                     var fl = s.Piece("Float", Meshes.Rock(0.08f, 1160 + k, 0.05f), Lit(CityTex.Wood(), C(200, 160, 100)), hs);
                     fl.transform.localPosition = new Vector3(-hw + t + 0.5f, 1.2f + k * 0.2f, 1.0f);
                 }
+                s.LookAt("Look at the nets", hs.TransformPoint(new Vector3(0f, 0f, d - t - 1.4f)), "Nets hung from every beam and heaped in the corners. The half-mended one on the bench has a hole shaped exactly like a very large, very annoyed fish.");
+                s.LookAt("Look at the floats", hs.TransformPoint(new Vector3(-hw + t + 1.3f, 0f, 1.0f)), "Wooden floats on a string, each carved with a family's mark, so a lost net finds its way home.");
             }
 
             public static void Marrek(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
@@ -1170,6 +1179,9 @@ namespace Aetherweave
                 var map = s.Piece("LakeMap", Meshes.Quad(0.9f, 0.6f, 0f), Lit(CityTex.Plaster(), C(226, 214, 186)), hs);
                 map.transform.localPosition = new Vector3(0f, 1.7f, d - t - 0.02f); map.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
                 s.Round("Compass", Lit(null, C(190, 150, 70)), hs, hs.TransformPoint(new Vector3(tx, 0.8f, d - t - 1.1f)), 0.09f, 0.04f, 14, 1f, false);
+                s.LookAt("Look at the sea chest", hs.TransformPoint(new Vector3(hw - t - 0.85f, 0f, 2.3f)), "A battered sea chest with a brass band. It has two bottoms. Possibly three. Marrek won't say.");
+                s.LookAt("Look at the model boats", hs.TransformPoint(new Vector3(-hw + t + 1.1f, 0f, 1.6f)), "Tiny carved boats along the shelf, every one a ship he once sailed on. One is painted black and has no name.");
+                s.LookAt("Look at the compass", hs.TransformPoint(new Vector3(tx, 0f, d - t - 2.2f)), "A brass compass, old and dented. The needle still points true. It was his father's, the only thing that came back from the wreck.");
             }
 
             public static void Ozric(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)

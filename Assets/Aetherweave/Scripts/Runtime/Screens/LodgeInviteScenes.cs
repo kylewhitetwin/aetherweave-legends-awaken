@@ -1602,6 +1602,23 @@ namespace Aetherweave
 
             d["marrek"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The fishers' quarter" doc); the choice is just a moment
+                { "marrek_home", Sc("marrek",
+                    "~Marrek's table is covered in drawings: hulls, sails, a mast, all in careful pencil. He's chewing the end of a stick of charcoal.",
+                    "H:Weaver! Good. I need a witness. I'm building a boat. A real one. An honest one.",
+                    "N:The boatbuilder down the street says he'll help me hollow the hull, if I do the sanding. All of the sanding. Forever, apparently.",
+                    "~He taps the drawing. It's a small, broad fishing canoe. Nothing like the sleek black boat on his shelf.",
+                    "S:Twenty years I sailed boats built to be fast and hard to see. This one's built to be slow and easy to find. That's the point.",
+                    "~He picks up his father's compass and turns it over in his paws.",
+                    "D:My father sank with a hold full of things he shouldn't have been carrying. The compass floated. He didn't.",
+                    "N:I want a boat he'd have laughed at. Too honest to make money. Just nets and early mornings.",
+                    "?He holds out the charcoal. \"It needs a name. You choose.\"|The Honest Mistake.|Name it after his father.",
+                    "1>~He stares at you, then laughs so hard he has to sit on the sea chest.",
+                    "1>H:The Honest Mistake. Oh, that's perfect. That's exactly what it is. I'm painting it on the side in letters a mile high.",
+                    "2>~He goes very still. Then he writes a name at the top of the drawing, slowly. You don't know it. He does.",
+                    "2>S:He'd hate it. A clean boat with his name on it. ...Good. Let him have one thing that floats.",
+                    "N:You'll come out on her first trip. That's not a question. Someone has to watch me be legal.",
+                    "~When you leave, he's already sanding a practice board on the step, whistling, completely out of tune.") },
                 { "tavern", Sc("marrek",
                     "~Marrek slides into the seat across from you with a grin and a suspiciously heavy coat.",
                     "H:Weaver! Rule one of smuggling: always smile. Rule two: always sit near the back door.",
@@ -2633,6 +2650,23 @@ namespace Aetherweave
 
             d["finn"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The fishers' quarter" doc); the choice is just a moment
+                { "finn_dock", Sc("finn",
+                    "~The lake is pale and still. Finn sits at the very end of the dock, feet over the water, a line out, a bucket beside him.",
+                    "H:You came! Sit. Quiet, though. The fish here are shy. Unlike me.",
+                    "~You sit. For a while neither of you says anything. A heron lands on a post, considers you both, and leaves.",
+                    "N:On the reef we fished with spears and noise. Here you just wait. I hated it at first. Now it's the only quiet hour I've got.",
+                    "~The line jerks. He hauls in a silver fish, flapping, and holds it up, delighted.",
+                    "H:First one! That one's not mine. Watch.",
+                    "~He walks it to the shrine and lays it at the jade figure's feet, carefully, the way the old fishers do.",
+                    "S:The lady from the flower stall told me her son used to fish off this dock. Every morning. Before the lake took him.",
+                    "D:I took the one thing she had left of him. I gave it back. It doesn't feel like enough. So I do this too.",
+                    "?He sits back down beside you. \"Do you think it counts? Doing it for someone who'll never know?\"|It counts.|She'd know.",
+                    "1>N:...Yeah. Okay. It counts. Even if it's just to me.",
+                    "1>H:And to the gulls. They're very grateful. They're eating it right now.",
+                    "2>U:She would? ...She would. She notices everything. She noticed me.",
+                    "2>E:Maybe I'll tell her. Someday. When I'm brave enough. Or when you make me.",
+                    "~The sun comes up over the fields. Finn casts again and catches nothing for an hour, and doesn't seem to mind at all.") },
                 { "tavern", Sc("finn",
                     "~Finn kicks the tavern door open with a grin, dripping canal water on Griff's clean floor.",
                     "H:Weaver! You actually came! Griff, two fish platters, and make mine raw!",

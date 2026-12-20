@@ -64,6 +64,9 @@ namespace Aetherweave
         {
             sp = default(SpotDef);
             int hour = DateTime.Now.Hour;
+            // Marrek at home in the morning (8:00 to 10:59); Finn fishing off the end of the dock (5:00 to 8:59)
+            if (id == "marrek" && hour >= 8 && hour < 11) { sp = new SpotDef(76.6f, 0f, 125.4f, 180f, 0.4f); return true; }
+            if (id == "finn" && hour >= 5 && hour < 9) { sp = new SpotDef(99.5f, 0f, 162.6f, 0f, 0.2f); return true; }
             // Garrick at his forge late in the evening (20:00 to 22:59); Durgan lifting stones in the Carving Yard (13:00 to 15:59)
             if (id == "garrick" && hour >= 20 && hour < 23) { sp = new SpotDef(63.0f, 0f, -33.4f, 90f, 0.4f); return true; }
             if (id == "durgan" && hour >= 13 && hour < 16) { sp = new SpotDef(89.5f, 0f, -50.5f, 0f, 1.0f); return true; }

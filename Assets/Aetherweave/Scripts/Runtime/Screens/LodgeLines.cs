@@ -115,6 +115,24 @@ namespace Aetherweave
             L(Emotion.Angry, "Bram says I lift with my back. I lift with my GLORY. ...And a little with my back."),
         };
 
+        /// <summary>Marrek at home in the fishers' quarter (morning). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] MarrekHome =
+        {
+            L(Emotion.Happy, "Weaver! Through the front door, even. Look at us both, being honest."),
+            L(Emotion.Neutral, "Every boat on that shelf, I sailed on. Most of them sank. Not my fault. Mostly."),
+            L(Emotion.Serious, "The compass was my father's. It points north. He didn't, much. ...Still miss him."),
+            L(Emotion.Embarrassed, "I'm thinking of building a boat. A legal one. With papers and everything. Don't laugh."),
+        };
+
+        /// <summary>Finn fishing off the fishers' dock (dawn and early morning). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] FinnDock =
+        {
+            L(Emotion.Happy, "Weaver! Sit, sit. Mind the bucket. That's breakfast. And lunch, if he keeps biting."),
+            L(Emotion.Neutral, "Lake fish are lazy. Reef fish fight. I miss the fight. Don't miss anything else about the reef."),
+            L(Emotion.Serious, "The old fishers leave their first catch at the shrine. I do it too now. Feels right."),
+            L(Emotion.Embarrassed, "Don't tell anyone a shark fishes. It's embarrassing for everybody."),
+        };
+
         /// <summary>His lines for the time of day (null if he has none).</summary>
         public static Line[] For(string id, bool night)
         {
