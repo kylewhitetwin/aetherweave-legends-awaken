@@ -123,7 +123,7 @@ namespace Aetherweave
             LBlock("Floor", mTile, s, x0 + t, x1 - t, 0f, 0.03f, z0 + t, z1 - t, 2f);
             // a stone pool with warm water, and the steam rising off it
             LBlock("PoolRim", mStone, s, -26.4f, -22.6f, 0f, 0.55f, -28.6f, -25.6f, 1f, true);
-            var water = Piece("PoolWater", Meshes.FlatQuad(3.5f, 2.7f), mWater, s);
+            var water = Piece("PoolWater", Meshes.FlatQuad(3.5f, 2.7f), mPool, s);
             water.transform.position = new Vector3(-24.5f, 0.5f, -27.1f);
             for (int k = 0; k < 3; k++)
             {

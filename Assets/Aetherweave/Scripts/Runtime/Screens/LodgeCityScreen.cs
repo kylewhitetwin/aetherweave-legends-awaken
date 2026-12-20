@@ -122,8 +122,15 @@ namespace Aetherweave
             RenderSettings.ambientLight = ambient;
             RenderSettings.fog = fog; RenderSettings.fogColor = fogColor; RenderSettings.fogMode = fogMode;
             RenderSettings.fogStartDistance = fogStart; RenderSettings.fogEndDistance = fogEnd;
+            if (renderState != null) { renderState.Restore(); renderState = null; }
+            if (postProfile != null) { Object.Destroy(postProfile); postProfile = null; }
+            if (skyCube != null) { Object.Destroy(skyCube); skyCube = null; }
             if (GameRoot.I != null) GameRoot.I.SetBackdrop(true);
         }
+
+        RenderKit.SceneState renderState;
+        ScriptableObject postProfile;
+        Cubemap skyCube;
 
         public override void OnKey(KeyCode k)
         {
@@ -140,26 +147,21 @@ namespace Aetherweave
         // materials and pieces
         // =====================================================================
 
-        static Shader LitShader { get { var s = Shader.Find("Legacy Shaders/Diffuse"); return s != null ? s : Shader.Find("Sprites/Default"); } }
-        static Shader UnlitShader { get { return Shader.Find("Sprites/Default"); } }
+        static Shader UnlitShader { get { return RenderKit.SpriteShader; } }
         static Texture Soft { get { return UI.Soft != null ? UI.Soft.texture : null; } }
 
-        static Material Lit(Texture tex, Color c)
+        /// <summary>A lit surface (URP Lit under URP, Legacy Diffuse otherwise; see RenderKit).</summary>
+        static Material Lit(Texture tex, Color c) { return RenderKit.Lit(tex, c); }
+
+        /// <summary>A lit natural surface with relief from its own texture (URP) and a little sheen.</summary>
+        static Material Rough(Texture2D tex, Color c, float smooth, float bump)
         {
-            var m = new Material(LitShader);
-            m.color = c;
-            if (tex != null) { m.mainTexture = tex; tex.wrapMode = TextureWrapMode.Repeat; }
+            var m = RenderKit.Lit(tex, c, smooth);
+            RenderKit.Bump(m, RenderKit.NormalFrom(tex, 2.5f), bump);
             return m;
         }
 
-        static Material Unlit(Texture tex, Color c, int queue)
-        {
-            var m = new Material(UnlitShader);
-            m.color = c;
-            if (tex != null) m.mainTexture = tex;
-            m.renderQueue = queue;
-            return m;
-        }
+        static Material Unlit(Texture tex, Color c, int queue) { return RenderKit.Unlit(tex, c, queue); }
 
         GameObject Piece(string name, Mesh mesh, Material mat, Transform parent)
         {
@@ -202,11 +204,17 @@ namespace Aetherweave
 
         /// <summary>A lit surface: the artist's tex_<name> if present (shown in its own colours, tint used only as a gentle
         /// variation, tiled tileMetres per repeat), otherwise the code-made texture tinted to the palette.</summary>
-        static Material Surface(string name, Texture fallback, Color tint, float tileMetres, Color? texTint = null)
+        static Material Surface(string name, Texture fallback, Color tint, float tileMetres, Color? texTint = null, float smooth = 0.12f, float metal = 0f, float bump = 1f)
         {
             var tex = CityTex.Load(name);
-            if (tex == null) return Lit(fallback, tint);
-            var m = Lit(tex, texTint ?? Color.white);
+            if (tex == null)
+            {
+                var f = RenderKit.Lit(fallback, tint, smooth, metal);
+                RenderKit.Bump(f, RenderKit.NormalFrom(fallback as Texture2D, 2.5f), bump);
+                return f;
+            }
+            var m = RenderKit.Lit(tex, texTint ?? Color.white, smooth, metal);
+            RenderKit.Bump(m, CityTex.LoadNormal(name), bump);
             // the city's boxes map one repeat to 3 m on most surfaces (1 m on wood and trim): rescale to the spec's tile size
             float built = name == "wood_planks" || name == "fret_trim" ? 1f : 3f;
             m.mainTextureScale = new Vector2(built / tileMetres, built / tileMetres);
@@ -214,6 +222,10 @@ namespace Aetherweave
         }
 
         Material mStone, mStoneDark, mFloor, mPlaster, mFrieze, mRed, mGold, mWood, mDirt, mSand, mLeaves, mBark, mGrass, mWater, mCloth, mTile;
+        /// <summary>Still water for the fountain and pools (the lake's own material when URP is off).</summary>
+        Material mPool;
+        /// <summary>True when the water is URP's animated shader (then the extra ripple layer isn't needed).</summary>
+        bool urpWater;
 
         void BuildWorld()
         {
@@ -226,6 +238,7 @@ namespace Aetherweave
             cam.orthographic = false;
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.fieldOfView = 64f; cam.nearClipPlane = 0.06f; cam.farClipPlane = 520f;
+            renderState = RenderKit.SceneState.Capture(cam);
             sceneLight = Object.FindFirstObjectByType<Light>();
             if (sceneLight != null) { sceneLightIntensity = sceneLight.intensity; sceneLight.intensity = 0f; }
             pixelLights = QualitySettings.pixelLightCount;
@@ -240,24 +253,38 @@ namespace Aetherweave
 
             // each surface takes the artist's texture from Resources/Textures/Lodge3D/tex_<name>.png when it's there
             // (in its own colours, tiled at the spec's size), else the code-made texture tinted to the palette
-            mStone = Surface("stone_block_wall", CityTex.Stone(), new Color(0.92f, 0.82f, 0.68f), 4f);
-            mStoneDark = Surface("temple_stone_dark", CityTex.Stone(), new Color(0.62f, 0.54f, 0.46f), 4f);
-            mFloor = Surface("plaza_stone", CityTex.Flagstone(), new Color(0.9f, 0.8f, 0.66f), 4f);
-            mPaving = Surface("stone_paving", CityTex.Flagstone(), new Color(0.9f, 0.8f, 0.66f), 4f);
-            mTile = Surface("plaza_stone", CityTex.Flagstone(), new Color(0.78f, 0.6f, 0.46f), 4f, new Color(0.86f, 0.74f, 0.64f));
-            mPlaster = Surface("plaster_wall", CityTex.Plaster(), new Color(0.96f, 0.88f, 0.74f), 4f);
-            mFrieze = Surface("fret_trim", CityTex.Fret(), new Color(0.95f, 0.85f, 0.7f), 1f);
-            mRed = Surface("roof_red", CityTex.Plaster(), new Color(0.66f, 0.16f, 0.12f), 4f);
-            mGold = Surface("gold_leaf", CityTex.Plaster(), new Color(1f, 0.78f, 0.3f), 2f);
-            mWood = Surface("wood_planks", CityTex.Wood(), new Color(0.72f, 0.5f, 0.34f), 2f);
-            mCloth = Surface("banner_fabric_red", CityTex.Cloth(), Color.white, 2f);
-            mDirt = Lit(ProtoTextures.Dirt(), new Color(0.7f, 0.56f, 0.42f));
-            mSand = Lit(ProtoTextures.Sand(), new Color(0.95f, 0.85f, 0.68f));
-            mLeaves = Lit(ProtoTextures.Leaves(), new Color(0.55f, 0.85f, 0.5f));
-            mBark = Lit(ProtoTextures.Bark(), new Color(0.6f, 0.46f, 0.36f));
-            mGrass = Lit(ProtoTextures.Grass(), new Color(0.62f, 0.86f, 0.5f));
+            // URP: each surface also gets a sheen (smoothness), relief (a normal map) and gold its metal
+            mStone = Surface("stone_block_wall", CityTex.Stone(), new Color(0.92f, 0.82f, 0.68f), 4f, null, 0.12f, 0f, 1.1f);
+            mStoneDark = Surface("temple_stone_dark", CityTex.Stone(), new Color(0.62f, 0.54f, 0.46f), 4f, null, 0.1f, 0f, 1.2f);
+            mFloor = Surface("plaza_stone", CityTex.Flagstone(), new Color(0.9f, 0.8f, 0.66f), 4f, null, 0.22f, 0f, 0.9f);
+            mPaving = Surface("stone_paving", CityTex.Flagstone(), new Color(0.9f, 0.8f, 0.66f), 4f, null, 0.18f, 0f, 1f);
+            mTile = Surface("plaza_stone", CityTex.Flagstone(), new Color(0.78f, 0.6f, 0.46f), 4f, new Color(0.86f, 0.74f, 0.64f), 0.26f, 0f, 0.8f);
+            mPlaster = Surface("plaster_wall", CityTex.Plaster(), new Color(0.96f, 0.88f, 0.74f), 4f, null, 0.06f, 0f, 0.6f);
+            mFrieze = Surface("fret_trim", CityTex.Fret(), new Color(0.95f, 0.85f, 0.7f), 1f, null, 0.1f, 0f, 1.4f);
+            mRed = Surface("roof_red", CityTex.Plaster(), new Color(0.66f, 0.16f, 0.12f), 4f, null, 0.24f, 0f, 0.7f);
+            mGold = Surface("gold_leaf", CityTex.Plaster(), new Color(1f, 0.78f, 0.3f), 2f, null, 0.62f, 0.85f, 0.5f);
+            mWood = Surface("wood_planks", CityTex.Wood(), new Color(0.72f, 0.5f, 0.34f), 2f, null, 0.2f, 0f, 1.2f);
+            mCloth = Surface("banner_fabric_red", CityTex.Cloth(), Color.white, 2f, null, 0.03f, 0f, 0.5f);
+            mDirt = Rough(ProtoTextures.Dirt(), new Color(0.7f, 0.56f, 0.42f), 0.04f, 1.2f);
+            mSand = Rough(ProtoTextures.Sand(), new Color(0.95f, 0.85f, 0.68f), 0.06f, 0.8f);
+            mLeaves = Rough(ProtoTextures.Leaves(), new Color(0.55f, 0.85f, 0.5f), 0.32f, 1f);
+            mBark = Rough(ProtoTextures.Bark(), new Color(0.6f, 0.46f, 0.36f), 0.08f, 1.5f);
+            mGrass = Rough(ProtoTextures.Grass(), new Color(0.62f, 0.86f, 0.5f), 0.1f, 0.9f);
             var lakeTex = CityTex.Load("water_lake");
-            mWater = Unlit(lakeTex ?? CityTex.Water(), lakeTex != null ? new Color(Shade, Shade, Shade, 0.94f) : Dim(new Color(0.32f, 0.72f, 0.72f, 0.92f)), 2500);   // unlit, so dimmed by hand after dark
+            // URP: the animated water (flowing ripples, reflections, foam, depth); otherwise the painted tile, drifting
+            mWater = RenderKit.Water(lakeTex ?? CityTex.Water(), C(62, 168, 160), C(12, 70, 88), new Vector2(0.05f, 0.16f), 7f, 0f, Settings.BatterySaver ? 0 : Quality);
+            urpWater = mWater != null;
+            if (urpWater)
+            {
+                mWater.SetFloat("_PatternStrength", lakeTex != null ? 0.32f : 0.14f);
+                mPool = RenderKit.Water(lakeTex ?? CityTex.Water(), C(84, 186, 178), C(30, 104, 118), new Vector2(0.02f, 0.03f), 1.6f, 0.55f, Settings.BatterySaver ? 0 : Quality);
+                mPool.SetFloat("_DepthFade", 0.9f); mPool.SetFloat("_FoamDist", 0.12f); mPool.SetFloat("_PatternStrength", 0.18f);
+            }
+            else
+            {
+                mWater = Unlit(lakeTex ?? CityTex.Water(), lakeTex != null ? new Color(Shade, Shade, Shade, 0.94f) : Dim(new Color(0.32f, 0.72f, 0.72f, 0.92f)), 2500);   // unlit, so dimmed by hand after dark
+                mPool = mWater;
+            }
             waters.Add(mWater);
 
             var root = world.transform;
@@ -322,18 +349,10 @@ namespace Aetherweave
             var sun = sunGo.AddComponent<Light>();
             sun.type = LightType.Directional; sun.color = look.sun; sun.intensity = look.sunInt;
             sunGo.transform.rotation = Quaternion.Euler(look.sunPitch, look.sunYaw, 0f);
-            // real shadows from the sun (or a faint moon), by Graphics quality: none on Low, hard and near on Medium, soft and far on High
-            if (Quality >= 1 && !Settings.BatterySaver)
-            {
-                QualitySettings.shadows = Quality == 2 ? ShadowQuality.All : ShadowQuality.HardOnly;
-                QualitySettings.shadowDistance = Quality == 2 ? 70f : 40f;
-                QualitySettings.shadowCascades = Quality == 2 ? 2 : 1;
-                QualitySettings.shadowResolution = Quality == 2 ? ShadowResolution.VeryHigh : ShadowResolution.High;   // sharper edges, fewer jaggies
-                sun.shadowBias = 0.06f; sun.shadowNormalBias = 0.5f;
-                sun.shadows = Quality == 2 ? LightShadows.Soft : LightShadows.Hard;
-                sun.shadowStrength = tod == Tod.Night ? 0.45f : tod == Tod.Day ? 0.8f : 0.7f;
-            }
-            else QualitySettings.shadows = ShadowQuality.Disable;
+            // real shadows from the sun (or a faint moon), by Graphics quality: none on Low, hard and near on Medium,
+            // soft and far on High (URP: up to 90 m in 4 cascades)
+            RenderKit.SunShadows(sun, Quality, Settings.BatterySaver, tod == Tod.Night ? 0.45f : tod == Tod.Day ? 0.8f : 0.7f);
+            if (RenderKit.Urp) sun.intensity = look.sunInt * (tod == Tod.Night ? 1.1f : 1.18f);   // a touch brighter for the tonemapper
             var fillGo = new GameObject("Fill");
             fillGo.transform.SetParent(root, false);
             var fill = fillGo.AddComponent<Light>();
@@ -345,6 +364,52 @@ namespace Aetherweave
             RenderSettings.fogStartDistance = tod == Tod.Night ? 30f : 70f; RenderSettings.fogEndDistance = tod == Tod.Night ? 200f : 330f;
             cam.backgroundColor = look.horizon;
             QualitySettings.pixelLightCount = Mathf.Max(pixelLights, Settings.BatterySaver ? 3 : 8);
+            if (RenderKit.Urp)
+            {
+                // sky-blue light from above, the warm stone bouncing light up from below, and the sky (with the sun's
+                // glow) reflected in polished stone, gold and the water
+                var sky = Color.Lerp(look.ambient, look.zenith, 0.4f) * 1.15f;
+                var ground = Color.Lerp(look.ambient, C(150, 110, 80), tod == Tod.Night ? 0.1f : 0.35f) * 0.7f;
+                RenderKit.SetAmbient(sky, look.ambient, ground);
+                var toSun = -(Quaternion.Euler(look.sunPitch, look.sunYaw, 0f) * Vector3.forward);
+                skyCube = RenderKit.SkyCube(look.zenith, look.horizon, Color.Lerp(look.fog, C(70, 60, 50), 0.5f), toSun, look.glow * (tod == Tod.Night ? 0.35f : 1f));
+                RenderKit.SetReflection(skyCube, tod == Tod.Night ? 0.6f : 1f);
+            }
+            int fx = Settings.BatterySaver ? 0 : Quality;
+            RenderKit.CameraFX(cam, fx, true);
+            postProfile = RenderKit.PostFX(root, GradeNow(), fx);
+        }
+
+        /// <summary>The colour grade for the time of day (URP post-processing): golden and warm at dawn and dusk,
+        /// clear by day, cool with glowing torches at night.</summary>
+        RenderKit.Grade GradeNow()
+        {
+            var g = new RenderKit.Grade();
+            switch (tod)
+            {
+                case Tod.Dawn:
+                    g.exposure = 0.12f; g.temperature = 9f; g.tint = 2f; g.saturation = 10f; g.contrast = 10f;
+                    g.splitHighlights = new Color(0.62f, 0.52f, 0.44f); g.splitShadows = new Color(0.44f, 0.46f, 0.6f);
+                    g.bloom = 0.7f; g.bloomThreshold = 0.9f; g.vignette = 0.24f;
+                    break;
+                case Tod.Day:
+                    g.exposure = 0.1f; g.temperature = 4f; g.saturation = 10f; g.contrast = 12f;
+                    g.splitHighlights = new Color(0.56f, 0.52f, 0.46f); g.splitShadows = new Color(0.46f, 0.49f, 0.56f);
+                    g.bloom = 0.45f; g.bloomThreshold = 1f; g.vignette = 0.18f;
+                    break;
+                case Tod.Dusk:
+                    // golden hour
+                    g.exposure = 0.15f; g.temperature = 15f; g.tint = 3f; g.saturation = 14f; g.contrast = 14f;
+                    g.splitHighlights = new Color(0.7f, 0.52f, 0.36f); g.splitShadows = new Color(0.4f, 0.42f, 0.62f); g.splitBalance = -10f;
+                    g.bloom = 0.85f; g.bloomThreshold = 0.85f; g.vignette = 0.28f;
+                    break;
+                default:
+                    g.exposure = 0.05f; g.temperature = -8f; g.saturation = -4f; g.contrast = 8f;
+                    g.splitHighlights = new Color(0.62f, 0.5f, 0.38f); g.splitShadows = new Color(0.38f, 0.44f, 0.64f);
+                    g.bloom = 1.1f; g.bloomThreshold = 0.78f; g.vignette = 0.32f;
+                    break;
+            }
+            return g;
         }
 
         void BuildSky(Transform root)
@@ -428,11 +493,11 @@ namespace Aetherweave
             // the fountain: a round basin, water, a column and a bowl that spills
             Round("Basin", mStone, yard, Vector3.zero, 3.4f, 0.75f, 32, 1.5f);
             Round("BasinLip", mFrieze, yard, new Vector3(0, 0.75f, 0), 3.5f, 0.12f, 32, 1f, false);
-            var water = Piece("Water", Meshes.Disc(3.05f, 32, 2f), mWater, yard);
+            var water = Piece("Water", Meshes.Disc(3.05f, 32, 2f), mPool, yard);
             water.transform.position = new Vector3(0, 0.66f, 0);
             Round("Column", mStone, yard, new Vector3(0, 0.6f, 0), 0.45f, 2.2f, 16, 1f);
             Round("Bowl", mGold, yard, new Vector3(0, 2.75f, 0), 1.15f, 0.28f, 24, 1f, false);
-            var spill = Piece("Spill", Meshes.Disc(1.0f, 24, 2f), mWater, yard);
+            var spill = Piece("Spill", Meshes.Disc(1.0f, 24, 2f), mPool, yard);
             spill.transform.position = new Vector3(0, 3.04f, 0);
             var mist = Piece("Mist", Meshes.Quad(3.4f, 2.6f, 0f), Unlit(Soft, new Color(0.8f, 0.95f, 1f, 0.22f), 2950), yard);
             mist.transform.position = new Vector3(0, 0.7f, 0);
@@ -3149,6 +3214,18 @@ namespace Aetherweave
         static Color Grey(float v) { return new Color(v, v, v, 1f); }
 
         static readonly Dictionary<string, Texture2D> loaded = new Dictionary<string, Texture2D>();
+
+        static readonly Dictionary<string, Texture2D> loadedNormals = new Dictionary<string, Texture2D>();
+
+        /// <summary>The normal map Aetherweave > Graphics made from tex_&lt;name&gt; (Resources/Textures/Lodge3D/nrm_&lt;name&gt;.png), or null.</summary>
+        public static Texture2D LoadNormal(string name)
+        {
+            Texture2D t;
+            if (loadedNormals.TryGetValue(name, out t)) return t;
+            t = Resources.Load<Texture2D>("Textures/Lodge3D/nrm_" + name);
+            loadedNormals[name] = t;
+            return t;
+        }
 
         /// <summary>The artist's texture Resources/Textures/Lodge3D/tex_<name>.png, or null while it hasn't been delivered.</summary>
         public static Texture2D Load(string name)
