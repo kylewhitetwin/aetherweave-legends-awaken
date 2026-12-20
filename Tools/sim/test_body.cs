@@ -303,4 +303,15 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(db.Greeting(vh,8).StartsWith("Good morning, Weaver. The Archive") && db.Greeting(vh,23)=="N" && db.Greeting(cu,8).StartsWith("Good morning, Weaver! I was"),"his own greetings win over his personality's");
   var cz=ScriptableObject.CreateInstance<CharacterData>(); cz.id="citizen_soldier_puma";
   Check(VoiceLines.IsCitizen(cz) && VoiceLines.KindFor(cz,"N")==null,"townsfolk have no recordings and keep the babble"); }
+{ // 5-Star Choice Letter: every 300 standard summons mails a 5-Star Selector; limited banners don't count
+  var LS=Game.Save; LS.mail.Clear(); int sel=LS.selectors;
+  var stdB=new BannerData{id="std_letter",name="Aetherweave Chronicle",limited=false}; var limB=new BannerData{id="lim_letter",name="Limited",limited=true};
+  var lp=Game.Pity(stdB.id); var limP=Game.Pity(limB.id); int sent=0;
+  for(int i=0;i<299;i++) if(Game.CountPull(stdB,lp)) sent++;
+  for(int i=0;i<400;i++) Game.CountPull(limB,limP);
+  Check(sent==0 && LS.mail.Count==0 && limP.pulls==0,"no letter before 300, and limited summons don't count");
+  bool got300=Game.CountPull(stdB,lp); for(int i=0;i<300;i++) if(Game.CountPull(stdB,lp)) sent++;
+  Check(got300 && sent==1 && lp.pulls==600 && LS.mail.Count==2 && LS.mail[0].rewards[0].kind==ShopItemKind.Selector,"letters at 300 and 600, each with a 5-Star Selector");
+  MailSys.Claim(LS.mail[0]); Check(LS.selectors==sel+1,"claiming the letter gives the Selector");
+  LS.mail.Clear(); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

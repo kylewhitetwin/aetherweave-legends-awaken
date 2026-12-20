@@ -153,7 +153,8 @@ namespace Aetherweave
             UI.Size(notes, 260 + 18 + 260 + 18 + 520, 62); // Summon ×1, ×10 and the pity tablet above, so the button lands under Rates
             var rbt = UI.Text(notes, "Moonglint rebate  <b>" + Game.Save.moonglints + "</b>   <size=19><color=#cbb99e>Every summon earns Moonglints (more for duplicates). Trade them for tickets and Fang Crystals.</color></size>", 22, UI.Ink);
             UI.Size(rbt, -1, 30); FitText(rbt);
-            var cost = UI.Text(notes, "Each summon costs " + cfg.costPerPull + " Aether Gems or one Summon Ticket (you have " + Game.Save.tickets + "). A 4-star or better every " + cfg.pity4 + " summons; a 5-star by summon " + cfg.hardPity + ".", 20, UI.Mute);
+            var cost = UI.Text(notes, "Each summon costs " + cfg.costPerPull + " Aether Gems or one Summon Ticket (you have " + Game.Save.tickets + "). A 4-star or better every " + cfg.pity4 + " summons; a 5-star by summon " + cfg.hardPity + "." +
+                (!b.limited && cfg.choiceLetterEvery > 0 ? "  <color=#ffc54a>5-Star Choice Letter " + (p.pulls % cfg.choiceLetterEvery) + " / " + cfg.choiceLetterEvery + "</color>" : ""), 20, UI.Mute);
             UI.Size(cost, -1, 28); FitText(cost);
             var rex = UI.Button(rb, "Rebate exchange", ShowRebate, BtnStyle.Dark, 22);
             UI.Size(rex, 260, 56); Fit(rex);
@@ -456,6 +457,7 @@ namespace Aetherweave
                        "3-star hero: " + ((1 - cfg.baseRate5 - cfg.rate4) * 100).ToString("0.0") + "%";
             if (b.featured5 != null) s += "\nFeatured 5-star: " + Mathf.RoundToInt(b.featured5Chance * 100) + "%, then guaranteed";
             else if (!b.limited && cfg.WishlistOpen) s += "\nWishlist 5-star: 50% of 5-star results, then guaranteed (choose one on the banner)";
+            if (!b.limited && cfg.choiceLetterEvery > 0) s += "\nEvery " + cfg.choiceLetterEvery + " summons here: a 5-Star Choice Letter in Mail (choose any standard 5-star)";
             if (b.featured4.Count > 0) s += "\nFeatured 4-star: " + Mathf.RoundToInt(b.featured4Chance * 100) + "% of 4-star results";
             var t = UI.Text(m, s, 26, UI.Ink, TextAnchor.UpperLeft);
             UI.Size(t, -1, 200);
@@ -519,13 +521,16 @@ namespace Aetherweave
             var rng = new System.Random();
             var results = new List<PullResult>();
             var p = Game.Pity(b.id);
+            int letters = 0;
             for (int i = 0; i < n; i++)
             {
                 var r = Gacha.Roll(Game.DB, b, p, rng);
                 Gacha.Grant(r);
                 results.Add(r);
                 if (r.hero != null) { Game.Save.history.Insert(0, r.hero.id); Game.Save.summons++; }
+                if (Game.CountPull(b, p)) letters++;
             }
+            if (letters > 0) GameRoot.I.Toast("A 5-Star Choice Letter arrived in your Mail!");
             while (Game.Save.history.Count > 60) Game.Save.history.RemoveAt(Game.Save.history.Count - 1);
             Game.Commit();
             GameRoot.I.StartCoroutine(GachaSequence.Play(results, () => Pull(b, n), () => GameRoot.I.Navigate(ScreenId.Summon)));

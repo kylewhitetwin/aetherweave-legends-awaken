@@ -21,6 +21,8 @@ namespace Aetherweave
         [Tooltip("A 4-star or better is guaranteed every this many pulls.")]
         public int pity4 = 10;
         [Header("Duplicates")]
+        [Tooltip("Standard banner: every this many summons, a 5-Star Choice Letter (a 5-Star Selector) arrives in Mail.")]
+        public int choiceLetterEvery = 300;
         public int maxAwakening = 6;
         public int overflowGoldPerStar = 1000;
         [Header("Ascension (duplicates and Totems)")]

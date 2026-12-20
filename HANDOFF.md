@@ -226,6 +226,12 @@ The plot, cast and plans live in the Claude Doc **"Aetherweave story bible — n
 - **Layout (20 Dec, owner-approved mockup):** a strip of tags across the top (species; age, birthday and homeland from bond 1), then cards in side-by-side pairs of equal height (`ProfilePair`): Basics (height, weight, blood type, origin) + Favourites, Likes + Dislikes, Personality + Secret; the journal full width; voice lines as play buttons two to a row. Lines are a gold label column and a value column (`ProfileLine`).
 - New heroes need an entry in `HeroProfiles.All` (the tab falls back to name, species "Unknown" and voice lines).
 
+## 5-Star Choice Letter (20 Dec 2026, owner-approved)
+
+- Every 300 summons on the standard banner (any non-limited hero banner; `GachaConfig.choiceLetterEvery`, 0 turns it off) a mail "5-Star Choice Letter" arrives with a 5-Star Selector (`Game.CountPull`, called per summon from `SummonScreen.Pull`). Repeats at 600, 900 and so on. Counted in `PitySave.pulls`, which starts at 0 for every save (no record of earlier pulls). Limited banners don't count.
+- The Selector is the existing one (Account > Inventory, any standard 5-star; one you own counts as a duplicate through `Gacha.Grant`).
+- The banner's cost line shows "5-Star Choice Letter n / 300"; Rates explains it. The mail wording is functional placeholder text: the owner may reword it.
+
 ## Recorded hero voice lines (20 Dec 2026, owner-approved plan)
 
 - **Clips:** the owner's pack, 377 MP3s (29 heroes × 13, ElevenLabs eleven_v3; casting in the pack's CASTING.md): `Resources/Voice/Lines/<hero id>/<hero id>_<kind>.mp3`, kinds `tap1`-`tap4`, `morning`, `afternoon`, `evening`, `night`, `summon`, `skill`, `hit`, `ko`, `win`. Linden is `rowan`. **No `_ult` lines on purpose:** each ultimate video carries the ultimate's voice; the drawn cut-in (videos off) is silent. Import rule (`AetherweaveImporter.VoiceRoot`): mono Vorbis 0.6, decompress on load, not preloaded. `VoiceLines.Clip` loads each clip the first time.

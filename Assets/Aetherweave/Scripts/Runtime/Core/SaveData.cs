@@ -91,6 +91,8 @@ namespace Aetherweave
         public bool guaranteed;
         /// <summary>Standard banner: the wishlisted 5-star's id (null = none). Each 5-star is 50% the wish; lose once and the next one is (`guaranteed`).</summary>
         public string wish;
+        /// <summary>Standard banner: summons made here since the choice letter began (20 Dec); every 300th brings a 5-Star Choice Letter.</summary>
+        public int pulls;
     }
 
     [Serializable]
