@@ -146,12 +146,17 @@ namespace Aetherweave
             GachaSequence.PityTablet(pr, "5-star pity", p.pity5, cfg.hardPity, "4-star pity", p.pity4, cfg.pity4, note, 520);
             var rates = UI.Button(pr, "Rates and history", () => ShowRates(b), BtnStyle.Dark, 22);
             UI.Size(rates, 260, 64); Fit(rates);
-            var rb = Widgets.Row(left, 56, 16);
-            var rbt = UI.Text(rb, "Moonglint rebate  <b>" + Game.Save.moonglints + "</b>   <size=19><color=#cbb99e>Every summon earns Moonglints (more for duplicates). Trade them for tickets and Fang Crystals.</color></size>", 22, UI.Ink);
-            UI.Size(rbt, 980, 56);
+            // the foot: the rebate and cost lines stacked on the left, Rebate exchange under Rates and history
+            var rb = Widgets.Row(left, 62, 18);
+            var notes = UI.Node("Notes", rb);
+            UI.VLayout(notes, 2, 0, TextAnchor.MiddleLeft);
+            UI.Size(notes, 260 + 18 + 260 + 18 + 520, 62); // Summon ×1, ×10 and the pity tablet above, so the button lands under Rates
+            var rbt = UI.Text(notes, "Moonglint rebate  <b>" + Game.Save.moonglints + "</b>   <size=19><color=#cbb99e>Every summon earns Moonglints (more for duplicates). Trade them for tickets and Fang Crystals.</color></size>", 22, UI.Ink);
+            UI.Size(rbt, -1, 30); FitText(rbt);
+            var cost = UI.Text(notes, "Each summon costs " + cfg.costPerPull + " Aether Gems or one Summon Ticket (you have " + Game.Save.tickets + "). A 4-star or better every " + cfg.pity4 + " summons; a 5-star by summon " + cfg.hardPity + ".", 20, UI.Mute);
+            UI.Size(cost, -1, 28); FitText(cost);
             var rex = UI.Button(rb, "Rebate exchange", ShowRebate, BtnStyle.Dark, 22);
-            UI.Size(rex, 270, 56); Fit(rex);
-            Footnote(left, "Each summon costs " + cfg.costPerPull + " Aether Gems or one Summon Ticket (you have " + Game.Save.tickets + "). A 4-star or better every " + cfg.pity4 + " summons; a 5-star by summon " + cfg.hardPity + ".");
+            UI.Size(rex, 260, 56); Fit(rex);
         }
 
         /// <summary>When the banner box is wider than its picture, trim the bottom (rubble and feet), never the heads at the top.</summary>
