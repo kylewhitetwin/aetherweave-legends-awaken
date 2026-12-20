@@ -144,7 +144,7 @@ namespace Aetherweave
             }
         }
 
-        /// <summary>A carved rarity frame: an inner band inside the outer trim. 3-star blue-grey stone, 4-star amethyst,
+        /// <summary>A carved rarity frame: an inner band inside the outer trim. 3-star bronze, 4-star silver,
         /// 5-star gold; not-recruited heroes are dark carvings.</summary>
         public static void RarityFrame(Image card, int rarity, bool locked)
         {

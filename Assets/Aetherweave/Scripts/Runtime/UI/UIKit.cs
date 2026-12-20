@@ -47,8 +47,10 @@ namespace Aetherweave
         public static readonly Color BannerRedDeep = new Color32(124, 20, 27, 255);
         public static readonly Color Parchment = new Color32(242, 230, 216, 255);  // primary text, spoken text panels
         public static readonly Color ParchmentDim = new Color32(203, 185, 158, 255);
-        public static readonly Color Amethyst = new Color32(139, 61, 255, 255);    // 4-star
-        public static readonly Color StarBlue = new Color32(74, 127, 165, 255);    // 3-star
+        public static readonly Color Amethyst = new Color32(139, 61, 255, 255);    // the old 4-star colour (no longer the rarity colour)
+        public static readonly Color StarBlue = new Color32(74, 127, 165, 255);    // the old 3-star colour (no longer the rarity colour)
+        public static readonly Color Silver4 = new Color32(212, 220, 232, 255);   // 4-star: bright cool silver
+        public static readonly Color Bronze3 = new Color32(214, 138, 82, 255);    // 3-star: warm copper bronze
         public static readonly Color Ember = new Color32(255, 122, 47, 255);       // weapon forge
         public static readonly Color Disabled = new Color32(90, 83, 76, 255);
 
@@ -106,8 +108,8 @@ namespace Aetherweave
 
         public static Color RarityColor(int r)
         {
-            // lifted a touch from the kit's amethyst and star-blue so stars and names stay readable on obsidian
-            return r >= 5 ? Gold : r == 4 ? (Color)new Color32(164, 104, 255, 255) : (Color)new Color32(110, 160, 200, 255);
+            // 5-star gold, 4-star bright cool silver, 3-star warm copper bronze (owner, 20 Dec; was amethyst and star-blue)
+            return r >= 5 ? Gold : r == 4 ? Silver4 : Bronze3;
         }
 
         public static void Init()

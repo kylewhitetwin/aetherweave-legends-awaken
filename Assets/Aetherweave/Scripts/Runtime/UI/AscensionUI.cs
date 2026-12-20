@@ -21,7 +21,7 @@ namespace Aetherweave
     public static class AscensionUI
     {
         /// <summary>Stars for a hero: as many as its star tier. At its birth rarity (or climbed to 5 stars) each star steps gold,
-        /// red, purple then rainbow with rank; a hero climbed to 4 stars shows them purple.</summary>
+        /// red, purple then rainbow with rank; a hero climbed to 4 stars shows them silver.</summary>
         public static RectTransform Stars(Transform parent, CharacterData c, float size)
         {
             var h = Game.Owned(c.id);

@@ -226,6 +226,10 @@ The plot, cast and plans live in the Claude Doc **"Aetherweave story bible — n
 - **Layout (20 Dec, owner-approved mockup):** a strip of tags across the top (species; age, birthday and homeland from bond 1), then cards in side-by-side pairs of equal height (`ProfilePair`): Basics (height, weight, blood type, origin) + Favourites, Likes + Dislikes, Personality + Secret; the journal full width; voice lines as play buttons two to a row. Lines are a gold label column and a value column (`ProfileLine`).
 - New heroes need an entry in `HeroProfiles.All` (the tab falls back to name, species "Unknown" and voice lines).
 
+## Rarity colours (20 Dec 2026, owner-approved)
+
+- `UI.RarityColor`: 5-star gold, **4-star bright cool silver** (`UI.Silver4`), **3-star warm copper bronze** (`UI.Bronze3`); they were amethyst and star-blue. Frames, stars, names, tags and summon glows follow. The rank star colours (gold, red, purple, rainbow) are unchanged: they show rank, not rarity.
+
 ## Totems simplified (20 Dec 2026, owner-approved)
 
 - **Every rank costs 10 Totems** (`GachaConfig.rankCost`), every hero, every rank; **every duplicate gives 10 of his own Totems** (`dupTotems`): one duplicate = one rank. The old `ascCost3/4/5` and `dupTotems3/4/5` stay in the asset unused.
