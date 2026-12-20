@@ -15,7 +15,9 @@ namespace Aetherweave
 
         public override void Build()
         {
-            UI.Cover(root, Game.DB.keyArt, new Color(0.34f, 0.281f, 0.237f, 1f));
+            // the armory's own forge hall; dimmed a little so the panels read, but the fire still glows
+            var forge = Resources.Load<Sprite>("Backdrops/armory");
+            UI.Cover(root, forge != null ? forge : Game.DB.keyArt, forge != null ? new Color(0.62f, 0.58f, 0.55f, 1f) : new Color(0.34f, 0.281f, 0.237f, 1f));
             var s = Game.Save;
             var cfg = Game.DB.gacha;
 
