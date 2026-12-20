@@ -93,6 +93,9 @@ namespace Aetherweave
                 case "marrek":   // a sea chest, carved boats, a map of the lake, his father's compass
                     QuarterProps.Marrek(this, hs, hw, d, h, t, tx);
                     break;
+                case "corin":   // his clinic: a cot for patients, bandages, yarrow drying, salves, a wash basin
+                    QuarterProps.Corin(this, hs, hw, d, h, t, tx);
+                    break;
                 case "kesh":   // backgammon mid-game, a teapot, cloth from the night market, a scale
                     QuarterProps.Kesh(this, hs, hw, d, h, t, tx);
                     break;
@@ -160,7 +163,7 @@ namespace Aetherweave
             // its name, for the place title when you step in
             var c0 = hs.TransformPoint(new Vector3(-hw, 0f, 0f)); var c1 = hs.TransformPoint(new Vector3(hw, 0f, d));
             var who = Game.DB.Character(owner);
-            string roomName = owner == "potter" ? "The Potter's Workshop" : owner == "weaver" ? "The Weaver's Workshop" : owner == "lanterns" ? "Toma's Lantern Workshop" : owner == "feathers" ? "The Feather-worker's" : owner == "jeweller" ? "The Jeweller's" : owner == "garrick" ? "Garrick's Forge" : owner == "nets" ? "The Net-mender's" : owner == "brannoc" ? "Brannoc's Bakery" : (who != null ? who.ShortName : owner) + "'s Home";
+            string roomName = owner == "potter" ? "The Potter's Workshop" : owner == "weaver" ? "The Weaver's Workshop" : owner == "lanterns" ? "Toma's Lantern Workshop" : owner == "feathers" ? "The Feather-worker's" : owner == "jeweller" ? "The Jeweller's" : owner == "garrick" ? "Garrick's Forge" : owner == "nets" ? "The Net-mender's" : owner == "brannoc" ? "Brannoc's Bakery" : owner == "corin" ? "Corin's Clinic" : (who != null ? who.ShortName : owner) + "'s Home";
             NameRoom(roomName, Mathf.Min(c0.x, c1.x) + 0.2f, Mathf.Max(c0.x, c1.x) - 0.2f, Mathf.Min(c0.z, c1.z) + 0.2f, Mathf.Max(c0.z, c1.z) - 0.2f);
         }
 

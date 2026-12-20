@@ -963,6 +963,7 @@ namespace Aetherweave
             BuildRingWest(root);
             BuildRingNorth(root);
             BuildRingEast(root);
+            BuildRingSouth(root);
 
             // smaller pyramids and a ring of houses on islands around the palace
             // (the south-west pyramid is now the potters' quarter's own, LodgeCityQuarters)

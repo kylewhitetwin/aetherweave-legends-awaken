@@ -48,14 +48,14 @@ namespace Aetherweave
                 RBlock(sd, "CanalKerb", mStoneDark, st, 12f, 12.3f, 0f, 0.3f, c0, c1, 1f);
                 // barriers: the quay walk's canal edge (it stops at z 174, where the north ring's strip runs over the end of
                 // this canal), the courtyards' canal edge, the lane's edge
-                foreach (var r in CutRuns(v0, Mathf.Min(v1, WallZN - 8f), REGateCanals)) foreach (var q in CutRuns(r.x, r.y, laneCuts.ToArray())) RBarrier(sd, 7.7f, 8f, q.x, q.y);
+                foreach (var r in CutRuns(Mathf.Max(v0, WallZS + 8f), Mathf.Min(v1, WallZN - 8f), REGateCanals)) foreach (var q in CutRuns(r.x, r.y, laneCuts.ToArray())) RBarrier(sd, 7.7f, 8f, q.x, q.y);
                 foreach (var q in CutRuns(c0, c1, laneCuts.ToArray())) RBarrier(sd, 12f, 12.3f, q.x, q.y);
                 foreach (var q in CutRuns(c0, c1, REQuarterBridges)) RBarrier(sd, 27.7f, 28f, q.x, q.y);
                 // ends: the garden strip and the courtyards stop at the canoe lane (the quay walk and the lane hump over it);
                 // the courtyards stop at their own ends too
                 if (v1 == REs1 || v1 == REm1) { RBarrier(sd, 0f, 5f, v1 - 0.3f, v1); RBarrier(sd, 12f, 24f, v1 - 0.3f, v1); }
                 if (v0 == REm0) { RBarrier(sd, 0f, 5f, v0, v0 + 0.3f); RBarrier(sd, 12f, 24f, v0, v0 + 0.3f); }
-                if (v0 == REs0) RBarrier(sd, 12f, 28f, RECourtS - 0.3f, RECourtS);
+                if (v0 == REs0) RBarrier(sd, 12f, 24f, RECourtS - 0.3f, RECourtS);   // (the lane runs on into the south side's)
                 if (v1 == REn1) RBarrier(sd, 12f, 24f, RECourtN, RECourtN + 0.3f);
                 foreach (var cl in RECrossLanes)
                 {

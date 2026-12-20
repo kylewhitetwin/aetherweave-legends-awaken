@@ -100,7 +100,7 @@ namespace Aetherweave
             // quays round the outside, open at the bridges
             // north edge: bridges up to the West Causeway at the two cross streets x -128 and -104
             QuayX(st, SWx0, -128f, SWz1, true); QuayX(st, -124f, -104f, SWz1, true);
-            QuayX(st, SWx0, SWx1, SWz0, false);
+            foreach (var r in CutRuns(SWx0, SWx1, RSQuarterBridges)) QuayX(st, r.x, r.y, SWz0, false);   // open at the bridges from the south ring
             foreach (var r in CutRuns(SWz0, SWz1, new[] { new Vector2(-114f, -110f), new Vector2(-58f, -54f) })) QuayZ(st, SWx0, r.x, r.y, false);   // open at the bridges from the west ring
             QuayX(st, SWReynX, SWx1, SWReynZ, true);   // facing Reyn's water
             QuayZ(st, SWReynX, SWReynZ, SWz1, true);
@@ -664,7 +664,7 @@ namespace Aetherweave
             Barrier(100.8f, 123.2f, 0f, 3f, -109.2f, -86.8f);
             // quays: open on the west at the bridge from Pip's stable (z -36..-32) and the two from the temple plaza
             QuayX(st, q.x0, q.x1, q.z1, true);
-            QuayX(st, q.x0, q.x1, q.z0, false);
+            foreach (var r in CutRuns(q.x0, q.x1, RSQuarterBridges)) QuayX(st, r.x, r.y, q.z0, false);   // open at the bridges from the south ring
             foreach (var r in CutRuns(q.z0, q.z1, REQuarterBridges)) QuayZ(st, q.x1, r.x, r.y, true);   // open at the bridges from the east ring
             QuayZ(st, q.x0, q.z0, -114f, false); QuayZ(st, q.x0, -110f, -58f, false); QuayZ(st, q.x0, -54f, -36f, false); QuayZ(st, q.x0, -32f, q.z1, false);
             for (int k = 0; k < 2; k++)
@@ -1185,6 +1185,21 @@ namespace Aetherweave
                 s.LookAt("Look at the sea chest", hs.TransformPoint(new Vector3(hw - t - 0.85f, 0f, 2.3f)), "A battered sea chest with a brass band. It has two bottoms. Possibly three. Marrek won't say.");
                 s.LookAt("Look at the model boats", hs.TransformPoint(new Vector3(-hw + t + 1.1f, 0f, 1.6f)), "Tiny carved boats along the shelf, every one a ship he once sailed on. One is painted black and has no name.");
                 s.LookAt("Look at the compass", hs.TransformPoint(new Vector3(tx, 0f, d - t - 2.2f)), "A brass compass, old and dented. The needle still points true. It was his father's, the only thing that came back from the wreck.");
+            }
+
+            public static void Corin(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
+            {
+                // a second cot for patients, clean bandages folded on a shelf, yarrow drying from a beam, jars of salve, a basin
+                s.LBlock("PatientCot", Lit(CityTex.Cloth(), C(230, 226, 214)), hs, hw - t - 1.0f, hw - t - 0.1f, 0f, 0.5f, 1.0f, 2.9f, 1f);
+                s.LBlock("BandageShelf", s.mWood, hs, -hw + t + 0.05f, -hw + t + 0.45f, 1.3f, 1.36f, 1.0f, 2.4f, 1f, false);
+                for (int k = 0; k < 4; k++) s.LBlock("Bandages", Lit(CityTex.Cloth(), C(245, 244, 238)), hs, -hw + t + 0.1f, -hw + t + 0.4f, 1.36f, 1.5f, 1.1f + k * 0.32f, 1.36f + k * 0.32f, 1f, false);
+                for (int k = 0; k < 5; k++)
+                {
+                    var bunch = s.Piece("Yarrow", Meshes.Rock(0.12f, 2200 + k, 0.4f), Lit(null, k % 2 == 0 ? C(240, 236, 200) : C(150, 170, 110)), hs);
+                    bunch.transform.localPosition = new Vector3(-1.2f + k * 0.6f, h - 0.75f, d * 0.5f);
+                }
+                for (int k = 0; k < 4; k++) s.Round("SalveJar", Lit(CityTex.Plaster(), C(170, 110, 76)), hs, hs.TransformPoint(new Vector3(tx - 0.3f + k * 0.2f, 0.8f, d - t - 0.7f)), 0.06f, 0.12f, 8, 1f, false);
+                s.Round("Basin", Lit(CityTex.Plaster(), C(200, 190, 170)), hs, hs.TransformPoint(new Vector3(-hw + t + 0.6f, 0f, d - t - 0.7f)), 0.35f, 0.8f, 12, 1f);
             }
 
             public static void Kesh(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)

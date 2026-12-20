@@ -58,7 +58,7 @@ namespace Aetherweave
             WallStair(st, false, WallZN, 5f, 1);             // north: east of the gate
             // (the north ring's stair apron is the north stair's landing now, LodgeCityRingNorth)
             WallStair(st, false, WallZS, 5f, 1);             // south: east of the gate
-            Block("StairLink", mStoneDark, st, 2f, 5f, -6f, 0f, WallZS, WallZS + 1.5f, 2f); Barrier(2f, 5f, 0f, 1.6f, WallZS + 1.5f, WallZS + 1.8f);
+            // (the south ring's stair apron is the south stair's landing now, LodgeCityRingSouth)
             // the warden's post on the wall top over the West gate: a table, the ledger, a stool
             LBlock("WardenTable", mWood, st, -WallX - 3.2f, -WallX - 1.6f, CityWallH, CityWallH + 0.8f, -16.6f, -15.4f, 1f, true);
             var book = Piece("WestLedger", Meshes.FlatQuad(0.5f, 0.36f), Lit(PersonalTex.LedgerPage(1), Color.white), st);
@@ -179,7 +179,10 @@ namespace Aetherweave
                 new[] { new Vector2(WallZN - 28f, WallZN - 12f), new Vector2(WallZN - 8f, WallZN) });
             Landing(st, -2.8f, 2.8f, WallZN + WallThick, WallZN + WallThick + 6f, true);
             // South: from the temple plaza's south edge to the South gate
-            CausewayZ(st, -2f, 2f, WallZS - WallThick, -114f, WallZS, WallZS + 1.5f);
+            // open where the south ring's quay walk (z -169..-166) and courtyards and lane (-162..-146) meet it, and on the east
+            // where the stair apron runs up to the wall
+            CausewayZ(st, -2f, 2f, WallZS - WallThick, -114f, new[] { new Vector2(WallZS + 5f, WallZS + 8f), new Vector2(WallZS + 12f, WallZS + 28f) },
+                new[] { new Vector2(WallZS, WallZS + 8f), new Vector2(WallZS + 12f, WallZS + 28f) });
             Landing(st, -2.8f, 2.8f, WallZS - WallThick - 6f, WallZS - WallThick, false);
             // East: from the market's east edge to the East gate, then steps down onto the first field
             Block("EastCauseway", mStoneDark, st, MX1, WallX + WallThick + 4f, -6f, -0.01f, EcZ0, EcZ1, 3f);

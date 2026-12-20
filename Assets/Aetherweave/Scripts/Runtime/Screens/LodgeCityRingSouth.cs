@@ -1,0 +1,272 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Aetherweave
+{
+    /// <summary>
+    /// The residential ring, south side (owner's plan, 20 Dec; step 5, the last). The same band as the west
+    /// (LodgeCityRing), along the inside of the south wall: z = -174 + u, v = x. The South Causeway (x -2..2) splits it;
+    /// its walls are open where the band meets it. West of the causeway: the south market and its shrine, and Corin's
+    /// clinic. East of it: the Great Bathhouse, the city's one grand bathhouse (owner: "one large majestic and beautiful
+    /// bathhouse as one of the larger landmarks of the city"): two tall halls with sweat-bath domes either side of an
+    /// open court with a raised pool, behind a pillared porch on the lane. Canoes from the two water gates go out to the
+    /// South Landing.
+    /// </summary>
+    public partial class LodgeCityScreen
+    {
+        static readonly RingSide RingSouth = new RingSide { alongZ = false, face = WallZS, inward = 1 };
+
+        const float RSg0 = -174f, RSg1 = 174f, RSc0 = -158f, RSc1 = 158f;
+        const float RSCauseway0 = -2f, RSCauseway1 = 2f;
+        static readonly float[] RSCrossLanes = { -130f, -84f, -32f, 60f, 100f, 136f };
+        static readonly Vector2[] RSGateCanals = { new Vector2(-102.5f, -97.5f), new Vector2(87.5f, 92.5f) };
+        static readonly Vector2 RSMarket = new Vector2(-62f, -46f), RSCorin = new Vector2(-22f, -12f), RSBath = new Vector2(12f, 48f);
+        static readonly Vector2 RSStairApron = new Vector2(RSCauseway1, 14f);   // the South gate's stair runs east along the wall from x 5
+        static readonly Vector2[] RSQuarterBridges = { new Vector2(-112f, -108f), new Vector2(-80f, -76f), new Vector2(70f, 74f), new Vector2(126f, 130f) };
+
+        void BuildRingSouth(Transform root)
+        {
+            var sd = RingSouth;
+            var s = Holder(root, "RingSouthShell");
+            var st = Holder(s, "RingSouthGround");
+            var laneCuts = new List<Vector2>();
+            foreach (var cl in RSCrossLanes) laneCuts.Add(new Vector2(cl - 2f, cl + 2f));
+            foreach (var part in new[] { new Vector2(RSg0, RSCauseway0), new Vector2(RSCauseway1, RSg1) })
+            {
+                float v0 = part.x, v1 = part.y;
+                bool west = v1 < 0f;
+                foreach (var r in CutRuns(v0, v1, RSGateCanals))
+                {
+                    float g0 = west ? r.x : Mathf.Max(r.x, RSStairApron.y);
+                    if (g0 < r.y) RBlock(sd, "GardenStrip", mDirt ?? mPaving, st, 0f, 5f, -6f, 0f, g0, r.y, 3f);
+                    RBlock(sd, "QuayWalk", mPaving, st, 5f, 8f, -6f, 0f, r.x, r.y, 3f);
+                    RBlock(sd, "QuayKerb", mStoneDark, st, 7.7f, 8f, 0f, 0.3f, r.x, r.y, 1f);
+                }
+                if (!west) RBlock(sd, "StairApron", mPaving, st, 0f, 5f, -6f, 0f, RSStairApron.x, RSStairApron.y, 3f);
+                float c0 = west ? RSc0 : RSCauseway1, c1 = west ? RSCauseway0 : RSc1;
+                RBlock(sd, "CourtyardGround", mPaving, st, 12f, 24f, -6f, 0f, c0, c1, 3f);
+                RBlock(sd, "CanalKerb", mStoneDark, st, 12f, 12.3f, 0f, 0.3f, c0, c1, 1f);
+                RBlock(sd, "RingLane", mPaving, st, 24f, 28f, -6f, 0f, c0, c1, 3f);
+                RBlock(sd, "LaneKerb", mStoneDark, st, 27.7f, 28f, 0f, 0.3f, c0, c1, 1f);
+                foreach (var r in CutRuns(v0, v1, RSGateCanals)) foreach (var q in CutRuns(r.x, r.y, laneCuts.ToArray())) RBarrier(sd, 7.7f, 8f, q.x, q.y);
+                foreach (var q in CutRuns(c0, c1, laneCuts.ToArray())) RBarrier(sd, 12f, 12.3f, q.x, q.y);
+                foreach (var q in CutRuns(west ? -154f : c0, west ? c1 : 154f, RSQuarterBridges)) RBarrier(sd, 27.7f, 28f, q.x, q.y);
+                foreach (var cl in RSCrossLanes)
+                {
+                    if (cl <= v0 || cl >= v1) continue;
+                    RBlock(sd, "Footbridge", mWood, st, 8f, 12f, -0.35f, 0f, cl - 2f, cl + 2f, 1f);
+                    RBlock(sd, "FootbridgeRail", mWood, st, 8f, 12f, 0f, 0.7f, cl - 2f, cl - 1.8f, 1f);
+                    RBlock(sd, "FootbridgeRail", mWood, st, 8f, 12f, 0f, 0.7f, cl + 1.8f, cl + 2f, 1f);
+                    RBarrier(sd, 8f, 12f, cl - 2.3f, cl - 2f); RBarrier(sd, 8f, 12f, cl + 2f, cl + 2.3f);
+                }
+            }
+            // the corners: the strip runs over the ends of the west and east family canals (to x -174 and 174); the west and
+            // east lanes run on south over the ends of this side's ring canal to meet this lane
+            for (int side = -1; side <= 1; side += 2)
+            {
+                float l0 = side < 0 ? -158f : 154f, l1 = l0 + 4f;
+                Block("RingLane", mPaving, st, l0, l1, -6f, 0f, WallZS + 24f, WallZS + 32f, 3f);
+                float outer = side < 0 ? -158.3f : 158f;
+                Barrier(outer, outer + 0.3f, 0f, 1.6f, WallZS + 12f, WallZS + 32f);                        // the lane link's outer side and this side's courtyards' end
+                float inner = side < 0 ? -154f : 153.7f;
+                Barrier(inner, inner + 0.3f, 0f, 1.6f, WallZS + 28f, WallZS + 32f);                        // the ring canal's end
+            }
+            Barrier(-170f, -158f, 0f, 1.6f, WallZS + 31.7f, WallZS + 32f);                                 // the west courtyards' south end
+            foreach (var g in RSGateCanals) { var a = sd.R(4f, 8f, g.x, g.y); HumpBridgeX(st, g.x, g.y, a.yMin); }
+            foreach (var b in RSQuarterBridges)
+            {
+                RBlock(sd, "RingBridge", mStone, st, 28f, 32f, -6f, 0f, b.x, b.y, 2f);
+                RBlock(sd, "RingBridgeRail", mStone, st, 28f, 32f, 0f, 0.6f, b.x, b.x + 0.3f, 1f);
+                RBlock(sd, "RingBridgeRail", mStone, st, 28f, 32f, 0f, 0.6f, b.y - 0.3f, b.y, 1f);
+                RBarrier(sd, 28f, 32f, b.x - 0.3f, b.x); RBarrier(sd, 28f, 32f, b.y, b.y + 0.3f);
+            }
+            BuildGreatBathhouse(st, s, sd);
+            Merge(st);
+            NameRoom("The South Ring", -WallX, WallX, WallZS, WallZS + 32f, -1.5f, 6f);
+
+            float lz = WallZS - WallThick - 3.5f;
+            RingCanoeOut(s, sd, -94f, -100f, new[] { new Vector3(-100f, -1.45f, lz), new Vector3(-4.6f, -1.45f, lz) }, new Vector3(-1.6f, 0f, lz), 90f, "To the South Landing");
+            RingCanoeOut(s, sd, 84f, 90f, new[] { new Vector3(90f, -1.45f, lz), new Vector3(4.6f, -1.45f, lz) }, new Vector3(1.6f, 0f, lz), 270f, "To the South Landing");
+
+            var farMat = Lit(CityTex.Plaster(), C(222, 200, 170));
+            var farW = Holder(s, "RingSouthFarW"); var farE = Holder(s, "RingSouthFarE");
+            foreach (var h in RingSouthHouses()) Block("FarHouse", farMat, h.front.x < 0f ? farW : farE, Mathf.Min(h.a.x, h.b.x), Mathf.Max(h.a.x, h.b.x), 0f, h.h, Mathf.Min(h.a.z, h.b.z), Mathf.Max(h.a.z, h.b.z), 3f, false);
+            Merge(farW); Merge(farE);
+            var dw = AddDistrict("RingSouthWest", Rect.MinMaxRect(-WallX - 20f, WallZS - 30f, 0f, WallZS + 60f), d => BuildRingSouthInside(d, true));
+            var de = AddDistrict("RingSouthEast", Rect.MinMaxRect(0f, WallZS - 30f, WallX + 20f, WallZS + 60f), d => BuildRingSouthInside(d, false));
+            dw.far = farW; de.far = farE;
+        }
+
+        static bool InGreatBathhouse(Vector3 p) { return p.x > RSBath.x && p.x < RSBath.y && p.z > WallZS + 12f && p.z < WallZS + 24f; }
+
+        /// <summary>The Great Bathhouse: a low platform with a stair from the lane; a pillared porch; two tall halls with
+        /// sweat-bath domes on their roofs; between them an open court round a raised pool, with a shrine at its back.</summary>
+        void BuildGreatBathhouse(Transform st, Transform s, RingSide sd)
+        {
+            float v0 = RSBath.x, v1 = RSBath.y, vm = (v0 + v1) * 0.5f;
+            const float hallH = 6.5f;
+            var stuccoW = Lit(CityTex.Plaster(), C(246, 238, 222));
+            var turquoise = Lit(null, C(64, 170, 170));
+            var gold = Lit(null, C(214, 170, 70));
+            // the platform, and a stair up from the lane all along its front
+            RBlock(sd, "BathPlatform", mStone, st, 12.3f, 23.2f, 0f, 0.6f, v0, v1, 2f);
+            RBlock(sd, "BathStep", mStone, st, 23.2f, 24f, 0f, 0.3f, v0 + 2f, v1 - 2f, 1f);
+            // the two halls (west and east of the court): tall stucco walls, a turquoise band, a gold-fret frieze, a cornice
+            foreach (var hv in new[] { new Vector2(v0 + 0.5f, v0 + 9.5f), new Vector2(v1 - 9.5f, v1 - 0.5f) })
+            {
+                RBlock(sd, "BathHall", stuccoW, st, 13f, 22.6f, 0.6f, hallH, hv.x, hv.y, 3f);
+                RBlock(sd, "BathBand", turquoise, st, 12.95f, 22.65f, 2.2f, 2.6f, hv.x - 0.05f, hv.y + 0.05f, 1f, false);
+                RBlock(sd, "BathFrieze", mFrieze, st, 12.9f, 22.7f, hallH - 1.1f, hallH - 0.2f, hv.x - 0.1f, hv.y + 0.1f, 0.7f, false);
+                RBlock(sd, "BathCornice", mStone, st, 12.7f, 22.9f, hallH - 0.2f, hallH + 0.15f, hv.x - 0.3f, hv.y + 0.3f, 2f, false);
+                // a great doorway on the lane, dark inside, under a stepped lintel
+                RBlock(sd, "BathDoor", Lit(null, C(30, 24, 20)), st, 22.6f, 22.68f, 0.6f, 4.2f, (hv.x + hv.y) * 0.5f - 1.2f, (hv.x + hv.y) * 0.5f + 1.2f, 1f, false);
+                RBlock(sd, "BathLintel", gold, st, 22.6f, 23f, 4.4f, 4.8f, (hv.x + hv.y) * 0.5f - 1.6f, (hv.x + hv.y) * 0.5f + 1.6f, 1f, false);
+                // two sweat-bath domes (temazcalli) on the roof, with a little smoke-hole each
+                for (int k = 0; k < 2; k++)
+                {
+                    var c = sd.P(15.5f + k * 4.6f, (hv.x + hv.y) * 0.5f, hallH + 0.15f);
+                    var dome = Piece("Temazcal", Meshes.Rock(1.9f, 2100 + k + (int)hv.x, 0.04f), stuccoW, st);
+                    dome.transform.position = c; dome.transform.localScale = new Vector3(1f, 0.75f, 1f);
+                    Round("SmokeHole", mStoneDark, st, c + new Vector3(0f, 1.35f, 0f), 0.25f, 0.3f, 10, 1f, false);
+                }
+            }
+            // the court: a back wall with a waterfall spout and the shrine, colonnades along front and back, the raised pool
+            RBlock(sd, "BathBackWall", stuccoW, st, 12.3f, 13f, 0.6f, 4.6f, v0 + 9.5f, v1 - 9.5f, 3f);
+            RBlock(sd, "BathBackFrieze", mFrieze, st, 12.98f, 13.05f, 3.7f, 4.5f, v0 + 9.5f, v1 - 9.5f, 0.7f, false);
+            for (int k = 0; k < 6; k++)
+            {
+                float v = v0 + 11f + k * ((v1 - v0 - 22f) / 5f);
+                foreach (float u in new[] { 14.2f, 22.2f })
+                {
+                    if (u > 20f && Mathf.Abs(v - vm) < 3f) continue;   // the porch's gap
+                    var p = sd.P(u, v, 0.6f);
+                    Round("BathColumn", stuccoW, st, p, 0.3f, 4.2f, 14, 1f);
+                    Round("BathCapital", gold, st, p + new Vector3(0f, 4.2f, 0f), 0.42f, 0.25f, 14, 1f, false);
+                }
+            }
+            // colonnade roofs (front and back), open over the pool
+            RBlock(sd, "ColonnadeRoof", mStone, st, 13f, 15f, 5.05f, 5.35f, v0 + 9.5f, v1 - 9.5f, 2f, false);
+            RBlock(sd, "ColonnadeRoof", mStone, st, 21.4f, 23f, 5.05f, 5.35f, v0 + 9.5f, v1 - 9.5f, 2f, false);
+            // the porch: two great pillars and a gold-fret lintel over the middle of the front, with banners
+            foreach (float pv in new[] { vm - 3f, vm + 3f })
+            {
+                var p = sd.P(23f, pv, 0.6f);
+                Round("PorchPillar", stuccoW, st, p, 0.45f, 6.2f, 16, 1f);
+                Round("PorchCapital", gold, st, p + new Vector3(0f, 6.2f, 0f), 0.6f, 0.3f, 16, 1f, false);
+                var banner = Piece("BathBanner", Meshes.Box(0.9f, 2.6f, 0.05f, 1f), Lit(CityTex.Cloth(), C(40, 150, 160)), s);
+                banner.transform.position = p + new Vector3(0f, 4.4f, 0.5f);
+                swayFlags.Add(banner.transform);
+            }
+            RBlock(sd, "PorchLintel", mFrieze, st, 22.6f, 23.4f, 6.5f, 7.3f, vm - 3.6f, vm + 3.6f, 0.7f, false);
+            RBlock(sd, "PorchCrest", gold, st, 22.7f, 23.3f, 7.3f, 7.6f, vm - 2.4f, vm + 2.4f, 1f, false);
+            // the raised pool: a stone rim and turquoise water, with a barrier round it
+            float pu0 = 15.8f, pu1 = 20.4f, pv0 = v0 + 11.8f, pv1 = v1 - 11.8f;
+            RBlock(sd, "PoolRim", mStone, st, pu0 - 0.4f, pu1 + 0.4f, 0.6f, 1.15f, pv0 - 0.4f, pv0, 1f);
+            RBlock(sd, "PoolRim", mStone, st, pu0 - 0.4f, pu1 + 0.4f, 0.6f, 1.15f, pv1, pv1 + 0.4f, 1f);
+            RBlock(sd, "PoolRim", mStone, st, pu0 - 0.4f, pu0, 0.6f, 1.15f, pv0, pv1, 1f);
+            RBlock(sd, "PoolRim", mStone, st, pu1, pu1 + 0.4f, 0.6f, 1.15f, pv0, pv1, 1f);
+            var pr = sd.R(pu0, pu1, pv0, pv1);
+            var water = Piece("PoolWater", Meshes.FlatQuad(pr.width, pr.height), mWater, st);
+            water.transform.position = new Vector3(pr.center.x, 1.0f, pr.center.y);
+            Barrier(pr.xMin - 0.4f, pr.xMax + 0.4f, 0f, 2f, pr.yMin - 0.4f, pr.yMax + 0.4f);
+            // the waterfall from the back wall into the pool
+            var spout = sd.P(13.1f, vm, 3.2f);
+            Block("Spout", gold, st, spout.x - 0.3f, spout.x + 0.3f, 3.1f, 3.4f, spout.z, spout.z + 0.5f, 1f, false);
+            RBlock(sd, "Waterfall", mWater, st, 13.05f, 13.2f, 0.9f, 3.1f, vm - 0.25f, vm + 0.25f, 1f, false);
+            RBlock(sd, "Channel", mStone, st, 13f, pu0 - 0.4f, 0.6f, 0.9f, vm - 0.4f, vm + 0.4f, 1f, false);
+            // the shrine in the court, by the back wall
+            var sh = sd.P(13.6f, vm - 2.8f, 0.6f);
+            Block("ShrineBase", mStone, st, sh.x - 0.7f, sh.x + 0.7f, 0.6f, 1.1f, sh.z - 0.5f, sh.z + 0.5f, 1f);
+            Block("ShrineNiche", turquoise, st, sh.x - 0.5f, sh.x + 0.5f, 1.1f, 2.4f, sh.z - 0.4f, sh.z + 0.4f, 1f);
+            var fig = Piece("ShrineFigure", Meshes.Rock(0.22f, 1760, 0.1f), Lit(CityTex.Plaster(), C(220, 190, 160)), st);
+            fig.transform.position = sh + new Vector3(0f, 1.7f, 0.42f);
+            // benches in the colonnades
+            foreach (float u in new[] { 13.6f, 21.3f })
+                RBlock(sd, "BathBench", mStone, st, u - 0.3f, u + 0.3f, 0.6f, 1.05f, v0 + 11f, vm - 3.5f, 1f);
+            var r = sd.R(12.3f, 24f, v0, v1);
+            NameRoom("The Great Bathhouse", r.xMin, r.xMax, r.yMin, r.yMax, -1.5f, 8f);
+        }
+
+        // ---------- the south side's houses ----------
+
+        List<HouseSlot> ringSouthHouses;
+
+        List<HouseSlot> RingSouthHouses()
+        {
+            if (ringSouthHouses != null) return ringSouthHouses;
+            var sd = RingSouth;
+            var list = ringSouthHouses = new List<HouseSlot>();
+            var rng = new System.Random(2046);
+            foreach (var part in new[] { new Vector2(RSg0, RSCauseway0), new Vector2(RSStairApron.y, RSg1) })
+            {
+                foreach (var r in CutRuns(part.x, part.y, RSGateCanals))
+                {
+                    float v = r.x + 0.4f;
+                    while (v < r.y - 4f)
+                    {
+                        float w = 6f + (float)rng.NextDouble() * 3f, vb = Mathf.Min(v + w, r.y - 0.4f);
+                        if (vb - v < 4f) break;
+                        list.Add(MakeSlot(sd.P(5f, (v + vb) * 0.5f), sd.YawFacing(true), vb - v, 4.6f, 3.6f + (float)rng.NextDouble() * 1.6f, 8000 + list.Count, "garden"));
+                        v = vb + 0.6f;
+                    }
+                }
+            }
+            var ccuts = new List<Vector2>();
+            foreach (var cl in RSCrossLanes) ccuts.Add(new Vector2(cl - 2f, cl + 2f));
+            ccuts.Add(RSMarket); ccuts.Add(RSCorin); ccuts.Add(RSBath); ccuts.Add(new Vector2(RSCauseway0, RSCauseway1));
+            foreach (var r in CutRuns(RSc0, RSc1, ccuts.ToArray()))
+            {
+                float v = r.x + 0.5f;
+                while (r.y - v >= 15f)
+                {
+                    list.Add(MakeSlot(sd.P(18f, v + 4.5f), sd.YawAlong(true), 10f, 4.5f, 3.4f + (float)rng.NextDouble() * 1.4f, 8000 + list.Count, null));
+                    list.Add(MakeSlot(sd.P(18f, v + 10.5f), sd.YawAlong(false), 10f, 4.5f, 3.4f + (float)rng.NextDouble() * 1.4f, 8000 + list.Count, "court"));
+                    v += 15.5f;
+                }
+            }
+            // Corin's clinic, facing the lane
+            list.Add(MakeSlot(sd.P(22f, (RSCorin.x + RSCorin.y) * 0.5f), sd.YawFacing(true), RSCorin.y - RSCorin.x, 7f, 4.2f, 0, "corin"));
+            return list;
+        }
+
+        void BuildRingSouthInside(Transform d, bool west)
+        {
+            var sd = RingSouth;
+            var st = Holder(d, west ? "RingSouthWestStatic" : "RingSouthEastStatic");
+            var live = Holder(d, west ? "RingSouthWestLive" : "RingSouthEastLive");
+            Color[] walls = { C(238, 222, 196), C(224, 200, 168), C(232, 214, 186), C(214, 190, 160), C(240, 230, 210) };
+            var plaster = CityTex.Load("plaster_wall");
+            var mats = new Material[walls.Length];
+            for (int i = 0; i < walls.Length; i++) mats[i] = plaster != null ? Surface("plaster_wall", null, Color.white, 4f, Color.Lerp(walls[i], Color.white, 0.55f)) : Lit(CityTex.Plaster(), walls[i]);
+            int detail = Quality >= 1 ? 1 : 0, n = 0;
+            foreach (var h in RingSouthHouses())
+            {
+                if ((h.front.x < 0f) != west) continue;
+                var wm = mats[n++ % mats.Length];
+                if (h.special == "corin") { HeroHome(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.special); continue; }
+                House(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.seed, detail, true);
+                if (h.special == "court") Courtyard(st, sd, h.front.x - 3f, h.seed);
+                if (Quality >= 1 && h.special == "garden") RoofGarden(st, h);
+            }
+            if (west) BuildRingSouthMarket(st, live, sd);
+            else { PlaceCitizen(live, "noblewoman_macaw", sd.P(22f, RSBath.x + 6f, 0.6f), 2f); PlaceCitizen(live, "farmer_deer", sd.P(26f, 70f), 4f); }
+            if (west) PlaceCitizen(live, "farmer_deer", sd.P(26f, -110f), 4f);
+            Merge(st);
+        }
+
+        void BuildRingSouthMarket(Transform st, Transform live, RingSide sd)
+        {
+            RBlock(sd, "MarketSquare", mPaving, st, 12.3f, 24f, 0f, 0.02f, RSMarket.x, RSMarket.y, 3f, false);
+            for (int k = 0; k < 3; k++) Stall(st, sd.P(19.5f, RSMarket.x + 3f + k * 5f), 70 + k);
+            var sh = sd.P(14f, (RSMarket.x + RSMarket.y) * 0.5f);
+            Block("ShrineBase", mStone, st, sh.x - 0.9f, sh.x + 0.9f, 0f, 0.6f, sh.z - 0.9f, sh.z + 0.9f, 1f);
+            Block("ShrineNiche", mRed, st, sh.x - 0.6f, sh.x + 0.6f, 0.6f, 2.0f, sh.z - 0.6f, sh.z + 0.6f, 1f);
+            var fig = Piece("ShrineFigure", Meshes.Rock(0.22f, 1770, 0.1f), Lit(CityTex.Plaster(), C(120, 170, 90)), st);
+            fig.transform.position = sh + new Vector3(0f, 1.1f, 0.62f);
+            for (int k = 0; k < 4; k++) { var f = Piece("Marigold", Meshes.Rock(0.12f, 1780 + k, 0.3f), Lit(null, C(240, 150, 40)), st); f.transform.position = sh + new Vector3(-0.6f + k * 0.4f, 0.65f, 1.0f); }
+            var r = sd.R(12.3f, 24f, RSMarket.x, RSMarket.y);
+            NameRoom("The South Ring Market", r.xMin, r.xMax, r.yMin, r.yMax, -1.5f, 6f);
+            PlaceCitizen(live, "merchant_armadillo", sd.P(21.5f, RSMarket.x + 8f), 1.5f);
+        }
+    }
+}
