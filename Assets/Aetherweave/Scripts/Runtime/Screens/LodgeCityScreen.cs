@@ -188,6 +188,21 @@ namespace Aetherweave
         // the world
         // =====================================================================
 
+        Material mPaving;
+
+        /// <summary>A lit surface: the artist's tex_<name> if present (shown in its own colours, tint used only as a gentle
+        /// variation, tiled tileMetres per repeat), otherwise the code-made texture tinted to the palette.</summary>
+        static Material Surface(string name, Texture fallback, Color tint, float tileMetres, Color? texTint = null)
+        {
+            var tex = CityTex.Load(name);
+            if (tex == null) return Lit(fallback, tint);
+            var m = Lit(tex, texTint ?? Color.white);
+            // the city's boxes map one repeat to 3 m on most surfaces (1 m on wood and trim): rescale to the spec's tile size
+            float built = name == "wood_planks" || name == "fret_trim" ? 1f : 3f;
+            m.mainTextureScale = new Vector2(built / tileMetres, built / tileMetres);
+            return m;
+        }
+
         Material mStone, mStoneDark, mFloor, mPlaster, mFrieze, mRed, mGold, mWood, mDirt, mSand, mLeaves, mBark, mGrass, mWater, mCloth, mTile;
 
         void BuildWorld()
@@ -210,22 +225,26 @@ namespace Aetherweave
             int hour = DateTime.Now.Hour;
             tod = hour >= 5 && hour < 8 ? Tod.Dawn : hour >= 8 && hour < 17 ? Tod.Day : hour >= 17 && hour < 20 ? Tod.Dusk : Tod.Night;
 
-            mStone = Lit(CityTex.Stone(), new Color(0.92f, 0.82f, 0.68f));
-            mStoneDark = Lit(CityTex.Stone(), new Color(0.62f, 0.54f, 0.46f));
-            mFloor = Lit(CityTex.Flagstone(), new Color(0.9f, 0.8f, 0.66f));
-            mTile = Lit(CityTex.Flagstone(), new Color(0.78f, 0.6f, 0.46f));
-            mPlaster = Lit(CityTex.Plaster(), new Color(0.96f, 0.88f, 0.74f));
-            mFrieze = Lit(CityTex.Fret(), new Color(0.95f, 0.85f, 0.7f));
-            mRed = Lit(CityTex.Plaster(), new Color(0.66f, 0.16f, 0.12f));
-            mGold = Lit(CityTex.Plaster(), new Color(1f, 0.78f, 0.3f));
-            mWood = Lit(CityTex.Wood(), new Color(0.72f, 0.5f, 0.34f));
-            mCloth = Lit(CityTex.Cloth(), Color.white);
+            // each surface takes the artist's texture from Resources/Textures/Lodge3D/tex_<name>.png when it's there
+            // (in its own colours, tiled at the spec's size), else the code-made texture tinted to the palette
+            mStone = Surface("stone_block_wall", CityTex.Stone(), new Color(0.92f, 0.82f, 0.68f), 4f);
+            mStoneDark = Surface("temple_stone_dark", CityTex.Stone(), new Color(0.62f, 0.54f, 0.46f), 4f);
+            mFloor = Surface("plaza_stone", CityTex.Flagstone(), new Color(0.9f, 0.8f, 0.66f), 4f);
+            mPaving = Surface("stone_paving", CityTex.Flagstone(), new Color(0.9f, 0.8f, 0.66f), 4f);
+            mTile = Surface("plaza_stone", CityTex.Flagstone(), new Color(0.78f, 0.6f, 0.46f), 4f, new Color(0.86f, 0.74f, 0.64f));
+            mPlaster = Surface("plaster_wall", CityTex.Plaster(), new Color(0.96f, 0.88f, 0.74f), 4f);
+            mFrieze = Surface("fret_trim", CityTex.Fret(), new Color(0.95f, 0.85f, 0.7f), 1f);
+            mRed = Surface("roof_red", CityTex.Plaster(), new Color(0.66f, 0.16f, 0.12f), 4f);
+            mGold = Surface("gold_leaf", CityTex.Plaster(), new Color(1f, 0.78f, 0.3f), 2f);
+            mWood = Surface("wood_planks", CityTex.Wood(), new Color(0.72f, 0.5f, 0.34f), 2f);
+            mCloth = Surface("banner_fabric_red", CityTex.Cloth(), Color.white, 2f);
             mDirt = Lit(ProtoTextures.Dirt(), new Color(0.7f, 0.56f, 0.42f));
             mSand = Lit(ProtoTextures.Sand(), new Color(0.95f, 0.85f, 0.68f));
             mLeaves = Lit(ProtoTextures.Leaves(), new Color(0.55f, 0.85f, 0.5f));
             mBark = Lit(ProtoTextures.Bark(), new Color(0.6f, 0.46f, 0.36f));
             mGrass = Lit(ProtoTextures.Grass(), new Color(0.62f, 0.86f, 0.5f));
-            mWater = Unlit(CityTex.Water(), new Color(0.32f, 0.72f, 0.72f, 0.92f), 2500);
+            var lakeTex = CityTex.Load("water_lake");
+            mWater = Unlit(lakeTex ?? CityTex.Water(), lakeTex != null ? new Color(Shade, Shade, Shade, 0.94f) : Dim(new Color(0.32f, 0.72f, 0.72f, 0.92f)), 2500);   // unlit, so dimmed by hand after dark
             waters.Add(mWater);
 
             var root = world.transform;
@@ -477,7 +496,8 @@ namespace Aetherweave
         {
             Block("Counter", mWood, root, at.x - 1.4f, at.x + 0.2f, 0f, 1.0f, at.z - 1.6f, at.z + 1.6f, 1f);
             for (int k = 0; k < 2; k++) Block("Pole", mWood, root, at.x - 1.5f, at.x - 1.3f, 0f, 2.6f, at.z + (k == 0 ? -1.7f : 1.5f), at.z + (k == 0 ? -1.5f : 1.7f), 1f);
-            var aw = Piece("Awning", Meshes.Box(2.4f, 0.08f, 3.6f, 1f), Lit(CityTex.Stripes(i), Color.white), root);
+            var awTex = CityTex.Load("awning_striped");
+            var aw = Piece("Awning", Meshes.Box(2.4f, 0.08f, 3.6f, 1f), Lit(awTex ?? CityTex.Stripes(i), awTex != null && i % 3 != 0 ? (i % 3 == 1 ? new Color(0.75f, 0.95f, 1f) : new Color(1f, 0.9f, 0.7f)) : Color.white), root);
             aw.transform.position = at + new Vector3(-0.6f, 2.6f, 0);
             aw.transform.rotation = Quaternion.Euler(0, 0, -12f);
             // goods on the counter: little piles of colour
@@ -745,7 +765,8 @@ namespace Aetherweave
             var rng = new System.Random(11);
             Color[] walls = { C(236, 214, 180), C(226, 196, 160), C(214, 180, 146), C(240, 222, 196) };
             var wallMats = new Material[walls.Length];
-            for (int i = 0; i < walls.Length; i++) wallMats[i] = Lit(CityTex.Plaster(), walls[i]);   // shared, to keep draw calls down
+            var plasterTex = CityTex.Load("plaster_wall");
+            for (int i = 0; i < walls.Length; i++) wallMats[i] = plasterTex != null ? Surface("plaster_wall", null, Color.white, 4f, Color.Lerp(walls[i], Color.white, 0.6f)) : Lit(CityTex.Plaster(), walls[i]);   // shared, to keep draw calls down
             for (int i = 0; i < 90; i++)
             {
                 float a = (float)rng.NextDouble() * Mathf.PI * 2f;
@@ -760,8 +781,8 @@ namespace Aetherweave
                 if (rng.NextDouble() < 0.25) Block("Pennant", mRed, far, p.x - 0.1f, p.x + 0.1f, h, h + 2.5f, p.z - 0.1f, p.z + 0.1f, 1f, false);
             }
             // chinampas: long green fields between canals, to the east and west, with rows of trees
-            var field = Lit(ProtoTextures.Grass(), new Color(0.5f, 0.8f, 0.42f));
-            var crop = Lit(ProtoTextures.Grass(), new Color(0.72f, 0.86f, 0.4f));
+            var field = Surface("grass_chinampa", ProtoTextures.Grass(), new Color(0.5f, 0.8f, 0.42f), 4f);
+            var crop = Surface("grass_chinampa", ProtoTextures.Grass(), new Color(0.72f, 0.86f, 0.4f), 4f, new Color(0.9f, 0.95f, 0.75f));
             for (int side = -1; side <= 1; side += 2)
                 for (int row = 0; row < 7; row++)
                     for (int col = 0; col < 5; col++)
@@ -790,11 +811,11 @@ namespace Aetherweave
             var tem = new GameObject("Temple").transform;
             tem.SetParent(root, false);
             // the causeway from the courtyard gate, with low walls either side, and the temple plaza
-            Block("Causeway", mStone, tem, -4.6f, 4.6f, -6f, 0f, -46f, -19f, 3f);
+            Block("Causeway", mPaving, tem, -4.6f, 4.6f, -6f, 0f, -46f, -19f, 3f);
             Block("CausewayWallW", mStoneDark, tem, -4.6f, -4.1f, 0f, 0.9f, -46f, -19.2f, 1f);
             Block("CausewayWallE", mStoneDark, tem, 4.1f, 4.6f, 0f, 0.9f, -46f, -19.2f, 1f);
             for (int i = 0; i < 4; i++) { float z = -24f - i * 6.5f; Torch(tem, new Vector3(-4.35f, 1.4f, z), 7f, 0.5f, 0f); Torch(tem, new Vector3(4.35f, 1.4f, z), 7f, 0.5f, 0f); }
-            Block("Plaza", mFloor, tem, -36f, 36f, -6f, 0f, -114f, -46f, 3f);
+            Block("Plaza", mPaving, tem, -36f, 36f, -6f, 0f, -114f, -46f, 3f);
             Block("PlazaEdge", mFrieze, tem, -36.2f, 36.2f, -0.3f, 0.05f, -46.3f, -46f, 1f, false);
 
             // four stepped tiers, each 4 m high, with a red band; their ledges can be walked from the stair
@@ -921,7 +942,7 @@ namespace Aetherweave
             for (int i = 0; i < tiers; i++)
             {
                 float w = baseW - i * (baseW / (tiers + 1));
-                Block("Tier", i % 2 == 0 ? mStone : mPlaster, root, at.x - w / 2, at.x + w / 2, at.y + i * h, at.y + (i + 1) * h, at.z - w / 2, at.z + w / 2, 4f, false);
+                Block("Tier", mStoneDark, root, at.x - w / 2, at.x + w / 2, at.y + i * h, at.y + (i + 1) * h, at.z - w / 2, at.z + w / 2, 3f, false);
             }
             float tw = baseW / (tiers + 1) * 0.9f;
             Block("Shrine", mRed, root, at.x - tw / 2, at.x + tw / 2, at.y + tiers * h, at.y + tiers * h + 4f, at.z - tw / 2, at.z + tw / 2, 2f, false);
@@ -1250,7 +1271,7 @@ namespace Aetherweave
         {
             var mk = new GameObject("Market").transform;
             mk.SetParent(root, false);
-            Block("MarketFloor", mFloor, mk, 20f, MX1, -6f, 0f, MZ0, MZ1, 3f);
+            Block("MarketFloor", mPaving, mk, 20f, MX1, -6f, 0f, MZ0, MZ1, 3f);
             // low walls round the water's edge, open at the canoe pier
             Block("EdgeS", mStoneDark, mk, MX0, MX1, 0f, 0.9f, MZ0, MZ0 + 0.4f, 1f);
             Block("EdgeN", mStoneDark, mk, MX0, MX1, 0f, 0.9f, MZ1 - 0.4f, MZ1, 1f);
@@ -1336,8 +1357,8 @@ namespace Aetherweave
             var st = new GameObject("Streets").transform;
             st.SetParent(root, false);
             // the two banks either side of the canal (x -36..-30); the canal is the lake's water showing through
-            Block("EastBank", mFloor, st, -30f, -20f, -6f, 0f, SZ0, SZ1, 3f);
-            Block("WestBank", mFloor, st, SX0, -36f, -6f, 0f, SZ0, SZ1, 3f);
+            Block("EastBank", mPaving, st, -30f, -20f, -6f, 0f, SZ0, SZ1, 3f);
+            Block("WestBank", mPaving, st, SX0, -36f, -6f, 0f, SZ0, SZ1, 3f);
             Block("BankEdgeS", mStoneDark, st, -30f, -21.2f, 0f, 0.9f, SZ0, SZ0 + 0.4f, 1f);
             Block("BankEdgeN", mStoneDark, st, -30f, -21.2f, 0f, 0.9f, SZ1 - 0.4f, SZ1, 1f);
             Block("WBankEdgeS", mStoneDark, st, SX0, -36f, 0f, 0.9f, SZ0, SZ0 + 0.4f, 1f);
@@ -1359,7 +1380,7 @@ namespace Aetherweave
             {
                 float len = 5f + (float)rng.NextDouble() * 3f, h = 4.5f + (float)rng.NextDouble() * 3f;
                 float z1 = Mathf.Min(z + len, SZ1 - 0.6f);
-                var wm = Lit(CityTex.Plaster(), walls[idx % walls.Length]);
+                var wm = CityTex.Load("plaster_wall") != null ? Surface("plaster_wall", null, Color.white, 4f, Color.Lerp(walls[idx % walls.Length], Color.white, 0.6f)) : Lit(CityTex.Plaster(), walls[idx % walls.Length]);
                 Block("House", wm, st, SX0 + 0.4f, HouseFront, 0f, h, z, z1, 3f);
                 Block("Roofline", mRed, st, SX0 + 0.3f, HouseFront + 0.1f, h - 0.5f, h, z - 0.05f, z1 + 0.05f, 2f, false);
                 Block("Door", mWood, st, HouseFront - 0.05f, HouseFront + 0.02f, 0f, 2.3f, (z + z1) * 0.5f - 0.6f, (z + z1) * 0.5f + 0.6f, 1f, false);
@@ -2924,6 +2945,18 @@ namespace Aetherweave
         }
 
         static Color Grey(float v) { return new Color(v, v, v, 1f); }
+
+        static readonly Dictionary<string, Texture2D> loaded = new Dictionary<string, Texture2D>();
+
+        /// <summary>The artist's texture Resources/Textures/Lodge3D/tex_<name>.png, or null while it hasn't been delivered.</summary>
+        public static Texture2D Load(string name)
+        {
+            Texture2D t;
+            if (loaded.TryGetValue(name, out t)) return t;
+            t = Resources.Load<Texture2D>("Textures/Lodge3D/tex_" + name);
+            loaded[name] = t;
+            return t;
+        }
 
         static Texture2D MakeA(int size, Func<int, int, Color> f)
         {

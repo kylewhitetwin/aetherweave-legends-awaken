@@ -10,8 +10,25 @@ namespace Aetherweave.EditorTools
         /// <summary>Reference sheets and other extra pictures for the art viewer, one folder per hero (loaded at run time, no update needed).</summary>
         public const string GalleryRoot = "Assets/Aetherweave/Resources/Gallery";
 
+        /// <summary>Tileable textures for the 3D Lodge's city (tex_*.png), loaded at run time; they replace the code-made ones.</summary>
+        public const string CityTexRoot = "Assets/Aetherweave/Resources/Textures/Lodge3D";
+
         void OnPreprocessTexture()
         {
+            if (assetPath.StartsWith(CityTexRoot))
+            {
+                // plain colour textures that repeat: sRGB, mipmaps, anisotropic for floors seen at a low angle
+                var ct = (TextureImporter)assetImporter;
+                ct.textureType = TextureImporterType.Default;
+                ct.sRGBTexture = true;
+                ct.mipmapEnabled = true;
+                ct.wrapMode = assetPath.Contains("_medallion") || assetPath.Contains("_door_") ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
+                ct.filterMode = FilterMode.Bilinear;
+                ct.anisoLevel = 4;
+                ct.maxTextureSize = 1024;
+                ct.textureCompression = TextureImporterCompression.Compressed;
+                return;
+            }
             if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot)) return;
             var ti = (TextureImporter)assetImporter;
             ApplySettings(ti, assetPath);

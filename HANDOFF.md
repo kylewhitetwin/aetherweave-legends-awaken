@@ -173,6 +173,13 @@ The plot, cast and plans live in the Claude Doc **"Aetherweave story bible — n
   - **Streets:** the west bank is wider (to x -50), with house fronts at x -43.5, a street's width from the bridge steps.
   - **Room portraits:** your Account favourites (up to 5: three over the desk, two over the bed). With none chosen, the three heroes with the highest bond.
   - **Music:** off in the 3D Lodge for now (`Music = None`; `UpdateMusic` commented out) until the owner adds the `city_*` tracks. The ambience still plays.
+- **Textures (spec answered 19 Dec):**
+  - **Loading:** the artist's tileable PNGs go in `Resources/Textures/Lodge3D/tex_<surface>.png`. `CityTex.Load` picks them up at run time and `Surface()` shows them in their own colours, rescaling the city's 3 m repeats (1 m for wood and trim) to the spec's tile sizes. A missing file falls back to the code-made texture.
+  - **Import:** `AetherweaveImporter` sets Default, sRGB, mipmaps, Repeat (Clamp for `_medallion` and `_door_`), aniso 4, max 1024.
+  - **Batch 1 names:** `stone_paving` (causeway, temple plaza, market, banks), `plaza_stone` (courtyard; tinted for the fountain ring and terrace), `stone_block_wall`, `temple_stone_dark` (now also the distant pyramids), `plaster_wall` (houses lightly tinted), `roof_red`, `wood_planks`, `water_lake`.
+  - **Batch 2 names:** `fret_trim` (opaque), `gold_leaf`, `banner_fabric_red`, `awning_striped`, `grass_chinampa`.
+  - **Water:** dimmed by hand at night, since it's unlit.
+  - **Pipeline:** built-in render pipeline, Legacy Diffuse, albedo only. The mountains stay untextured (vertex colour).
 - **What:** a first-person 3D walk through Tonatitlan (the city in the owner's aerial art). It opens from a "3D Lodge (Beta)" button on the lodge panel (under Read stories) and unlocks with the 2D lodge at stage 1-6. You start next to the hero you opened it from.
 - **Look:** built in code, stylized low-poly, reusing the 3D battle prototype's pieces (`Meshes`, `ProtoTextures`, sky dome, mountain rings, fog, time of day). Nearby there are 3D chinampas and water. The far mountains and sky come from the owner's painted 360° panorama once he sends it; until then, the prototype's mountain rings. The temple has the golden Sunwheel room on top: a lookout whose 8 shard slots light with story progress. Your room is on the palace's upper floor, with a balcony facing the temple.
 - **Heroes:** recruited heroes appear as full-body standees that always face you, bob and breathe, and wander short paths. Each has a day spot and a night spot, following the real clock. The placement list was approved as proposed on 19 Dec, by district:
