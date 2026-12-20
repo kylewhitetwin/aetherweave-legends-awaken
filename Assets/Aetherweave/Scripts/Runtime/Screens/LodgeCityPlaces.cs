@@ -5,8 +5,7 @@ using Random = UnityEngine.Random;
 namespace Aetherweave
 {
     /// <summary>More places in the 3D Lodge: the palace throne hall behind the great door, a gatehouse tower with a
-    /// lookout where the causeway meets the temple plaza, and a ballgame court on the plaza's east side with a
-    /// throwing game (ten balls a round; get one through a stone ring).</summary>
+    /// lookout where the causeway meets the temple plaza. (The ball court is in LodgeCityBallCourt.)</summary>
     public partial class LodgeCityScreen
     {
         void BuildPlaces(Transform root)
@@ -14,11 +13,11 @@ namespace Aetherweave
             var p = Holder(root, "Places");
             ThroneHall(p);
             Gatehouse(p);
-            BallCourt(p);
+            GreatCourt(p);
             Bathhouse(p);
             ChinampaTrip(p);
             NameRoom("Throne Hall", -8.6f, 8.6f, 22.4f, 35.6f);
-            NameRoom("Ballgame Court", 31f, 34f, CourtZ0, CourtZ1);
+            NameRoom("The Great Ball Court", GCx0, GCx1, GCz0, GCz1, -1.5f, 7f);
             NameRoom("Gatehouse Lookout", GHx0 - 1.3f, GHx1, GHz0, GHz1, 5f, 10f);
             NameRoom("Hector's Warden Room", GHx0, GHx1, GHz0, GHz1, -1f, GHRoomH);
         }
@@ -126,127 +125,5 @@ namespace Aetherweave
             BuildHectorRoom(s);
         }
 
-        // ---------- the ballgame court: the plaza's east strip, x 29.4..35.6, z -100..-72 ----------
-
-        const float CourtZ0 = -100f, CourtZ1 = -72f, RingZ = -86f, RingY = 3.1f, RingR = 0.42f;
-        static readonly float[] RingX = { 31.05f, 33.95f };
-
-        void BallCourt(Transform root)
-        {
-            var s = Holder(root, "BallCourt");
-            // sloped benches and upright walls either side of a 3 m alley
-            for (int side = 0; side < 2; side++)
-            {
-                float xa = side == 0 ? 29.4f : 34f, xb = side == 0 ? 31f : 35.6f;
-                float inner = side == 0 ? xb : xa;
-                LBlock("CourtWall", mPlaster, s, xa, xb, 0f, 4.2f, CourtZ0, CourtZ1, 3f, true);
-                LBlock("CourtBench", mStone, s, side == 0 ? inner : inner - 0.6f, side == 0 ? inner + 0.6f : inner, 0f, 0.7f, CourtZ0, CourtZ1, 2f, true);
-                LBlock("CourtBand", mRed, s, xa - 0.03f, xb + 0.03f, 3.7f, 4.2f, CourtZ0 - 0.03f, CourtZ1 + 0.03f, 2f);
-                LBlock("CourtFret", mFrieze, s, xa - 0.04f, xb + 0.04f, 1.4f, 2.0f, CourtZ0 - 0.04f, CourtZ1 + 0.04f, 0.6f);
-                // the stone ring, standing out from the wall's face
-                var ring = Piece("Ring", Meshes.Annulus(RingR, RingR + 0.28f, 24, 1f), mStoneDark, s);
-                ring.transform.position = new Vector3(RingX[side] + (side == 0 ? 0.08f : -0.08f), RingY, RingZ);
-                ring.transform.rotation = Quaternion.Euler(0, 0, 90f);
-            }
-            LBlock("CourtFloor", mPlaster, s, 31f, 34f, 0f, 0.03f, CourtZ0, CourtZ1, 3f);
-            LBlock("CourtLine", mRed, s, 31f, 34f, 0.03f, 0.05f, RingZ - 0.1f, RingZ + 0.1f, 1f);
-            for (int k = 0; k < 2; k++) Brazier(s, new Vector3(32.5f + (k == 0 ? -1.1f : 1.1f), 0f, CourtZ1 + 1.4f), 1.0f);
-            AddAct("Play the ballgame", new Vector3(32.5f, 0f, -75f), 2.2f, StartBall);
-        }
-
-        // the throwing game
-        bool ballGame;
-        int ballsLeft, ballScore;
-        Transform ball;
-        Vector3 ballVel; bool ballFlying;
-        RectTransform ballPanel; Text ballText;
-
-        static int BallBest { get { return PlayerPrefs.GetInt("aw.lodge3d.ballBest", 0); } set { PlayerPrefs.SetInt("aw.lodge3d.ballBest", value); PlayerPrefs.Save(); } }
-
-        void BuildBallUi()
-        {
-            ballPanel = UI.Node("BallGame", hud);
-            UI.Place(ballPanel, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 30), new Vector2(900, 150));
-            var bg = UI.Panel(ballPanel, new Color(0.08f, 0.05f, 0.04f, 0.88f));
-            UI.Fill(bg.rectTransform); UI.Trim(bg, UI.Gold);
-            ballText = UI.Text(ballPanel, "", 26, UI.Ink, TextAnchor.UpperCenter);
-            UI.Fill(ballText.rectTransform, 20, 12, 20, 80);
-            var throwB = UI.Button(ballPanel, "Throw", ThrowBall, BtnStyle.Gold, 26);
-            UI.Place(throwB.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 14), new Vector2(240, 62));
-            var stop = UI.Button(ballPanel, "Stop", EndBall, BtnStyle.Dark, 22);
-            UI.Place(stop.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-150, 14), new Vector2(220, 58));
-            ballPanel.gameObject.SetActive(false);
-        }
-
-        void StartBall()
-        {
-            if (ball == null)
-            {
-                var b = Piece("Ball", Meshes.Rock(0.16f, 7, 0.02f), Lit(null, C(40, 30, 26)), world.transform);
-                ball = b.transform;
-            }
-            ball.gameObject.SetActive(false);
-            ballGame = true; ballsLeft = 10; ballScore = 0; ballFlying = false;
-            ballPanel.gameObject.SetActive(true);
-            BallText("Aim at a stone ring and throw. Ten balls.");
-        }
-
-        void BallText(string lead) { ballText.text = lead + "\nRings " + ballScore + "   ·   Balls left " + ballsLeft + "   ·   Best " + BallBest; }
-
-        void EndBall()
-        {
-            ballGame = false; ballFlying = false;
-            if (ball != null) ball.gameObject.SetActive(false);
-            if (ballPanel != null) ballPanel.gameObject.SetActive(false);
-        }
-
-        void ThrowBall()
-        {
-            if (!ballGame || ballFlying || ballsLeft <= 0) return;
-            ballsLeft--;
-            var look = cam.transform.rotation;
-            ball.position = cam.transform.position + look * new Vector3(0.25f, -0.25f, 0.6f);
-            ballVel = look * Vector3.forward * 13f + Vector3.up * 2.2f;
-            ball.gameObject.SetActive(true);
-            ballFlying = true;
-            AudioManager.I.Sfx("click");
-        }
-
-        void UpdateBall(float dt)
-        {
-            if (!ballGame) return;
-            if (moveInput.sqrMagnitude > 0.25f && !ballFlying && (player.position - new Vector3(32.5f, 0f, -75f)).magnitude > 6f) { EndBall(); return; }
-            if (!ballFlying) return;
-            var before = ball.position;
-            ballVel += Vector3.up * -9.8f * dt;
-            var after = before + ballVel * dt;
-            // through a ring: crossing a ring's plane close enough to its middle
-            foreach (var rx in RingX)
-                if ((before.x - rx) * (after.x - rx) <= 0f && Mathf.Abs(after.x - before.x) > 1e-4f)
-                {
-                    float t = (rx - before.x) / (after.x - before.x);
-                    var hit = Vector3.Lerp(before, after, t);
-                    var off = new Vector2(hit.y - RingY, hit.z - RingZ);
-                    if (off.magnitude < RingR) { ballScore++; AudioManager.I.Sfx("buff"); LandBall("Through the ring!"); return; }
-                    LandBall("It struck the wall."); return;
-                }
-            ball.position = after;
-            ball.rotation = Quaternion.Euler(400f * dt, 0f, 0f) * ball.rotation;
-            if (after.y < 0.15f || (after - player.position).magnitude > 40f) LandBall("Missed.");
-        }
-
-        void LandBall(string what)
-        {
-            ballFlying = false;
-            ball.gameObject.SetActive(false);
-            if (ballsLeft <= 0)
-            {
-                bool best = ballScore > BallBest;
-                if (best) BallBest = ballScore;
-                BallText(what + " Round over: " + ballScore + " ring" + (ballScore == 1 ? "" : "s") + (best ? ". A new best!" : "."));
-                ballsLeft = 10; ballScore = 0;
-            }
-            else BallText(what);
-        }
     }
 }

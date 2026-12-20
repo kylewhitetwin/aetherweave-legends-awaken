@@ -1351,7 +1351,7 @@ namespace Aetherweave
             }
             // the temple plaza's edges (open where the causeway arrives)
             Barrier(-36.3f, -36f, 0f, 1.6f, -110f, -86f); Barrier(-36.3f, -36f, 0f, 1.6f, -82f, -46f);   // open at the two bridges to the potters' quarter
-            Barrier(36f, 36.3f, 0f, 1.6f, -110f, -58f); Barrier(36f, 36.3f, 0f, 1.6f, -54f, -46f);   // open at the two bridges to the stonemasons' quarter
+            Barrier(36f, 36.3f, 0f, 1.6f, -110f, GCz0); Barrier(36f, 36.3f, 0f, 1.6f, GCz1, -58f); Barrier(36f, 36.3f, 0f, 1.6f, -54f, -46f);   // open at the two bridges to the stonemasons' quarter and where the Great Ball Court runs out over the water
             Barrier(-36f, -2f, 0f, 1.6f, -114.3f, -114f); Barrier(2f, 36f, 0f, 1.6f, -114.3f, -114f);   // open at the South Causeway
             Barrier(-36f, -4.6f, 0f, 1.6f, -46f, -45.7f); Barrier(4.6f, 36f, 0f, 1.6f, -46f, -45.7f);
             // the strip of paving south of the courtyard wall, and the market's and the streets' edges beside it
@@ -2732,6 +2732,7 @@ namespace Aetherweave
             MapRect(mapTemple, -38f, 38f, -116f, -18f, water);
             MapRect(mapTemple, -4.6f, 4.6f, -46f, -18f, stone);                                       // the causeway
             MapRect(mapTemple, -36f, 36f, -114f, -46f, new Color(0.55f, 0.48f, 0.38f, 0.8f));         // the plaza
+            MapRect(mapTemple, GCx0, GCx1, GCz0, GCz1, new Color(0.85f, 0.78f, 0.66f, 0.9f));         // the Great Ball Court
             float[] half = { 28f, 23f, 18f, 13f };
             for (int i = 0; i < 4; i++) MapRect(mapTemple, -half[i], half[i], TZ - half[i], TZ + half[i], new Color(0.62f + i * 0.06f, 0.52f + i * 0.05f, 0.4f, 0.9f));
             MapRect(mapTemple, -4f, 4f, TZ + 13f, TZ + 32.2f, new Color(0.4f, 0.34f, 0.3f, 0.95f));   // the grand stair

@@ -60,8 +60,10 @@ namespace Aetherweave
                 foreach (var m in hg.members) if (!roster.Contains(m)) { all = false; break; }
                 if (all) foreach (var m in hg.members) hangoutBusy.Add(m);
             }
+            string ma, mb; MatchToday(out ma, out mb);   // today's ball-court match comes first
             foreach (var id in roster)
             {
+                bool inMatch = id == ma || id == mb;
                 double roll = rng.NextDouble(); int len = rng.NextDouble() < 0.5 ? 1 : 2; int pick = rng.Next(1000);
                 if (roll >= BathChance || hangoutBusy.Contains(id)) continue;
                 bool regular = false;
@@ -78,6 +80,7 @@ namespace Aetherweave
                         {
                             if (count[h] >= BathMax) ok = false;
                             foreach (var e in own) if (HeroCityHours.InHours(e, h)) ok = false;
+                            if (inMatch && h >= MatchFrom && h < MatchTo) ok = false;
                         }
                         if (ok) starts.Add(s);
                     }

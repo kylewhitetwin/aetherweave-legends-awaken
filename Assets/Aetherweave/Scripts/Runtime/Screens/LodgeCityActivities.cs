@@ -52,7 +52,7 @@ namespace Aetherweave
             new Vector3(-26f, 0f, -6f), new Vector3(-25f, 0f, 9f), new Vector3(-26.5f, 0f, 20f),
             new Vector3(-20.5f, 0f, -50.5f), new Vector3(12f, 0f, -50.5f), new Vector3(2.2f, 0f, -31f),
             new Vector3(38.4f, 0f, 17.4f), new Vector3(-32.6f, 0f, -60.6f), new Vector3(-2.5f, 0f, -38f),
-            new Vector3(32.5f, 0f, -80f), new Vector3(32.5f, 0f, -91f), new Vector3(-4.5f, 0f, 29f), new Vector3(4.5f, 0f, 30.5f)
+            new Vector3(37f, 0.03f, -100f), new Vector3(41f, 0.03f, -64f), new Vector3(-4.5f, 0f, 29f), new Vector3(4.5f, 0f, 30.5f)
         };
 
         static bool Afternoon { get { int h = DateTime.Now.Hour; return h >= 12 && h < 17; } }
@@ -64,6 +64,7 @@ namespace Aetherweave
         static bool PersonalSpot(string id, bool night, out SpotDef sp)
         {
             sp = default(SpotDef);
+            if (MatchSpot(id, out sp)) return true;   // today's match at the Great Ball Court
             if (BathSpot(id, out sp)) return true;   // his bath visit today (LodgeCityBaths)
             int hour = DateTime.Now.Hour;
             // Marrek at home in the morning (8:00 to 10:59); Finn fishing off the end of the dock (5:00 to 8:59)

@@ -742,11 +742,20 @@ namespace Aetherweave
             if (bond >= 3)
             {
                 HeroCityHours.Entry cur;
-                string nowAt = LodgeCityScreen.BathingNow(c.id) ? "The Great Bathhouse" : HeroCityHours.Current(c.id, out cur) ? cur.place : null;
+                string mr;
+                int hr = DateTime.Now.Hour;
+                string nowAt = LodgeCityScreen.MatchFor(c.id, out mr) && hr >= LodgeCityScreen.MatchFrom && hr < LodgeCityScreen.MatchTo ? "The Great Ball Court"
+                             : LodgeCityScreen.BathingNow(c.id) ? "The Great Bathhouse" : HeroCityHours.Current(c.id, out cur) ? cur.place : null;
                 if (nowAt != null)
                 {
                     var now = UI.Text(city, "Out now at " + nowAt, 24, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold);
                     UI.Size(now, -1, 34);
+                }
+                string rivalId;
+                if (LodgeCityScreen.MatchFor(c.id, out rivalId))
+                {
+                    var rc = Game.DB != null ? Game.DB.Character(rivalId) : null;
+                    ProfileLine(city, "Match today", LodgeCityScreen.MatchFrom.ToString("00") + ":00 to " + LodgeCityScreen.MatchTo.ToString("00") + ":00 · vs " + (rc != null ? rc.ShortName : rivalId) + " · The Great Ball Court");
                 }
                 if (bathing) ProfileLine(city, "Bath today", bath.from.ToString("00") + ":00 to " + bath.to.ToString("00") + ":00 · The Great Bathhouse");
             }
