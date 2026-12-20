@@ -1776,6 +1776,7 @@ namespace Aetherweave
         void ShowSceneLine()
         {
             var l = scene[sceneIdx];
+            if (string.IsNullOrEmpty(l.who)) { Narrate(l.text); return; }   // narration (invitation scenes)
             var who = Member(l.who);
             if (who == null) { EndTalk(); return; }
             who.hop = 0.6f;
@@ -2865,7 +2866,7 @@ namespace Aetherweave
             // Hero page and Bye, just above the box's right end
             var row = UI.Node("TalkButtons", talkBox);
             talkButtons = row;
-            UI.Place(row, new Vector2(1, 1), new Vector2(1, 0), new Vector2(-200 * K, 10), new Vector2(880, 64));
+            UI.Place(row, new Vector2(1, 1), new Vector2(1, 0), new Vector2(-200 * K, 10), new Vector2(1050, 64));
             UI.HLayout(row, 14, 0, TextAnchor.MiddleRight);
             UI.Size(UI.Button(row, "Hero page", () => { var c = talkingTo != null ? talkingTo.c : null; if (c != null) { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); } }, BtnStyle.Dark, 22), 210, 60);
             heartBtn = UI.Button(row, "Give a heart", GiveHeart, BtnStyle.Gold, 22);
@@ -2873,6 +2874,7 @@ namespace Aetherweave
             heartText = heartBtn.GetComponentInChildren<Text>();
             UI.Size(UI.Button(row, "Gift", ShowGifts, BtnStyle.Dark, 22), 140, 60);
             UI.Size(UI.Button(row, "Bye", EndTalk, BtnStyle.Dark, 22), 150, 60);
+            AddInviteButton(row);
 
             talkBox.gameObject.SetActive(false);
         }
@@ -2886,6 +2888,7 @@ namespace Aetherweave
             int left = Game.PetsLeft(talkingTo.c.id);
             heartText.text = left > 0 ? "Give a heart (" + left + ")" : "No hearts left today";
             heartBtn.interactable = left > 0;
+            RefreshInvite();
         }
 
         /// <summary>Today's heart, given here like in the 2D lodge: hearts float up from him and he answers happily.</summary>
@@ -3069,6 +3072,7 @@ namespace Aetherweave
             if (scene != null) { foreach (var st in standees) st.talking = false; scene = null; }
             if (talkButtons != null) talkButtons.gameObject.SetActive(true);
             if (talkBox != null) talkBox.gameObject.SetActive(false);
+            if (inviteActive) { inviteActive = false; GameRoot.I.StartCoroutine(FinishInvite()); }
         }
     }
 

@@ -1,0 +1,167 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aetherweave
+{
+    /// <summary>
+    /// Invitations: once a day you can invite one hero to spend time with you. Each place has its own scene for
+    /// each hero (8 to 15 lines, mostly him, with short narration). The screen fades to the place, the scene plays,
+    /// he gains bond, and it fades back. A hero can be invited only once his scenes are written and approved
+    /// (InviteScenes below). The bathhouse needs bond 3 and your room bond 5; stargazing is after dark, the
+    /// ballgame in daylight.
+    /// </summary>
+    public partial class LodgeCityScreen
+    {
+        const int InviteBond = 90;
+
+        class Outing
+        {
+            public string id, name, place; public int bondNeeded; public bool dayOnly, nightOnly;
+            public Vector3 you, him; public float youFace, hisFace;
+        }
+
+        static readonly Outing[] Outings =
+        {
+            new Outing { id = "tavern", name = "Share a meal at the tavern", place = "The Tavern", you = new Vector3(37f, 0f, 15.0f), youFace = 0f, him = new Vector3(37f, 0f, 17.6f), hisFace = 180f },
+            new Outing { id = "canoe", name = "Canoe out to the chinampa fields", place = "Chinampa Fields", you = new Vector3(108f, -1.2f, 2f), youFace = 90f, him = new Vector3(110.2f, -1.2f, 2.3f), hisFace = -90f },
+            new Outing { id = "ball", name = "A friendly ballgame", place = "Ballgame Court", dayOnly = true, you = new Vector3(32.5f, 0f, -77.6f), youFace = 180f, him = new Vector3(32.5f, 0f, -80.4f), hisFace = 0f },
+            new Outing { id = "stars", name = "Stargazing from the gatehouse", place = "Gatehouse Lookout", nightOnly = true, you = new Vector3(-8.2f, 7f, -48.2f), youFace = 120f, him = new Vector3(-6.4f, 7f, -49.6f), hisFace = -60f },
+            new Outing { id = "bath", name = "The bathhouse", place = "Bathhouse", bondNeeded = 3, you = new Vector3(-25.0f, 0f, -24.8f), youFace = 180f, him = new Vector3(-24.3f, 0f, -27.2f), hisFace = 0f },
+            new Outing { id = "room", name = "Your room", place = "Your Room", bondNeeded = 5, you = new Vector3(0f, Upper, 24.6f), youFace = 0f, him = new Vector3(0f, Upper, 27.4f), hisFace = 180f },
+        };
+
+        static HangLine N(string text) { return new HangLine("", Emotion.Neutral, text); }   // narration
+
+        /// <summary>The approved scenes: hero id, then outing id, then the lines (narration has no speaker).
+        /// Empty until the owner approves each batch; a hero with no scenes can't be invited yet.</summary>
+        static readonly Dictionary<string, Dictionary<string, HangLine[]>> InviteScenes = new Dictionary<string, Dictionary<string, HangLine[]>>();
+
+        static string InviteKey { get { return "aw.lodge3d.invite." + DateTime.Now.ToString("yyyyMMdd"); } }
+        static bool InvitedToday { get { return PlayerPrefs.HasKey(InviteKey); } }
+
+        Button inviteBtn;
+        bool inviteActive;
+        Standee invitee; Vector3 inviteeHome; float inviteeRadius; Vector3 inviteReturn; float inviteReturnYaw;
+
+        bool CanInvite(Standee s) { return s != null && InviteScenes.ContainsKey(s.c.id) && Game.Owned(s.c.id) != null; }
+
+        void AddInviteButton(RectTransform row)
+        {
+            inviteBtn = UI.Button(row, "Invite", ShowInvites, BtnStyle.Gold, 22);
+            UI.Size(inviteBtn, 150, 60);
+            inviteBtn.transform.SetSiblingIndex(1);
+        }
+
+        void RefreshInvite()
+        {
+            if (inviteBtn == null) return;
+            inviteBtn.gameObject.SetActive(CanInvite(talkingTo));
+        }
+
+        void ShowInvites()
+        {
+            if (talkingTo == null) return;
+            var s = talkingTo;
+            var c = s.c;
+            var m = GameRoot.I.Modal(780);
+            GameRoot.ModalTitle(m, "Invite " + c.ShortName);
+            if (InvitedToday)
+            {
+                GameRoot.ModalText(m, "You've already spent time with someone today. Invite a hero again tomorrow.", 22, UI.Mute);
+            }
+            else
+            {
+                GameRoot.ModalText(m, "Once a day, spend time with one hero. +" + InviteBond + " bond.", 22, UI.Mute);
+                int bond = Game.Owned(c.id) != null ? Game.Owned(c.id).bond : 0;
+                bool night = tod == Tod.Night || tod == Tod.Dusk;
+                Dictionary<string, HangLine[]> scenes;
+                InviteScenes.TryGetValue(c.id, out scenes);
+                foreach (var o in Outings)
+                {
+                    if (scenes == null || !scenes.ContainsKey(o.id)) continue;
+                    string why = bond < o.bondNeeded ? "  (bond " + o.bondNeeded + ")" : o.nightOnly && !night ? "  (after dark)" : o.dayOnly && night ? "  (in daylight)" : "";
+                    var oo = o;
+                    var b = UI.Button(m, o.name + why, () => { GameRoot.I.CloseModal(); GameRoot.I.StartCoroutine(Go(s, oo, scenes[oo.id])); }, why == "" ? BtnStyle.Gold : BtnStyle.Dark, 24);
+                    UI.Size(b, -1, 62); b.interactable = why == "";
+                }
+            }
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
+        }
+
+        IEnumerator Fade(float from, float to, float secs)
+        {
+            if (fader == null)
+            {
+                fader = UI.Image(hud, new Color(0, 0, 0, 0), UI.White, "Fade");
+                UI.Fill(fader.rectTransform);
+                fader.raycastTarget = false;
+            }
+            fader.transform.SetAsLastSibling();
+            for (float t = 0; t < 1f; t += Time.unscaledDeltaTime / secs) { if (fader == null) yield break; fader.color = new Color(0, 0, 0, Mathf.Lerp(from, to, t)); yield return null; }
+            if (fader != null) fader.color = new Color(0, 0, 0, to);
+        }
+
+        IEnumerator Go(Standee s, Outing o, HangLine[] lines)
+        {
+            if (InvitedToday || s == null) yield break;
+            EndTalk();
+            PlayerPrefs.SetString(InviteKey, s.c.id); PlayerPrefs.Save();
+            inviteReturn = player.position; inviteReturnYaw = yaw;
+            yield return Fade(0f, 1f, 0.45f);
+            if (player == null) yield break;
+            // both of you to the place
+            invitee = s; inviteeHome = s.home; inviteeRadius = s.radius;
+            s.home = s.target = o.him; s.radius = 0f;
+            s.root.position = o.him;
+            PlacePlayer(o.you + new Vector3(0, 0.05f, 0), o.youFace);
+            pitch = 0f;
+            ShowPlace(o.place, "With " + s.c.ShortName);
+            yield return new WaitForSecondsRealtime(0.25f);
+            yield return Fade(1f, 0f, 0.6f);
+            // the scene
+            inviteActive = true;
+            scene = new List<HangLine>(lines);
+            sceneIdx = 0;
+            s.talking = true; s.hop = 1f;
+            moveFinger = -1; lookFinger = -1; HideStick(); mouseLooking = false;
+            talkBox.gameObject.SetActive(true);
+            if (talkButtons != null) talkButtons.gameObject.SetActive(false);
+            ShowSceneLine();
+        }
+
+        /// <summary>Called when the invitation's scene ends: bond, then back to where you were.</summary>
+        IEnumerator FinishInvite()
+        {
+            var s = invitee;
+            invitee = null;
+            if (s != null)
+            {
+                bool up = Game.AddBond(s.c.id, InviteBond);
+                Game.Commit();
+                AudioManager.I.Sfx(up ? "buff" : "heart");
+                GameRoot.I.Toast("+" + InviteBond + " bond with " + s.c.ShortName + (up ? ". Bond rose to " + Game.Owned(s.c.id).bond + "! New stories may be open." : ""));
+            }
+            yield return new WaitForSecondsRealtime(0.6f);
+            yield return Fade(0f, 1f, 0.5f);
+            if (player == null) yield break;
+            if (s != null) { s.home = s.target = inviteeHome; s.radius = inviteeRadius; s.root.position = inviteeHome; s.talking = false; }
+            PlacePlayer(inviteReturn + new Vector3(0, 0.05f, 0), inviteReturnYaw);
+            yield return Fade(1f, 0f, 0.5f);
+        }
+
+        /// <summary>A narration line in the talk box: no name, no face.</summary>
+        void Narrate(string text)
+        {
+            speaking = null;
+            nameText.text = "";
+            emblemL.enabled = emblemR.enabled = false;
+            face.enabled = false;
+            if (typing != null) GameRoot.I.StopCoroutine(typing);
+            typing = GameRoot.I.StartCoroutine(Type(text));
+        }
+    }
+}
