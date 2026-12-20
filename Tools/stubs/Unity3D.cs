@@ -31,4 +31,3 @@ public class CharacterController:Collider{ public float height, radius, stepOffs
 }
 
 namespace UnityEngine{ public static class StaticBatchingUtility{ public static void Combine(GameObject root){} } }
-namespace UnityEngine{ public static class ScreenCapture{ public static void CaptureScreenshot(string p){} } }

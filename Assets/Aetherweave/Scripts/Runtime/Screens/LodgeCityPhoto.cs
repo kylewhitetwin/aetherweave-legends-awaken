@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.UI;
+using Object = UnityEngine.Object;
 
 namespace Aetherweave
 {
@@ -106,8 +107,12 @@ namespace Aetherweave
             string name = "lodge_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".png";
             string dir = Path.Combine(Application.persistentDataPath, "Photos");
             try { Directory.CreateDirectory(dir); } catch (Exception) { }
-            // on phones the path is taken as relative to the game's own folder
-            ScreenCapture.CaptureScreenshot(Application.isMobilePlatform ? "Photos/" + name : Path.Combine(dir, name));
+            // read the finished frame and write it out (the Screen Capture module is off in this project)
+            var shot = new Texture2D(Screen.width, Screen.height, TextureFormat.RGB24, false);
+            shot.ReadPixels(new Rect(0, 0, Screen.width, Screen.height), 0, 0);
+            shot.Apply();
+            try { File.WriteAllBytes(Path.Combine(dir, name), shot.EncodeToPNG()); } catch (Exception e) { Debug.LogWarning("Photo not saved: " + e.Message); }
+            Object.Destroy(shot);
             yield return null;
             AudioManager.I.Sfx("click");
             float t = 0f;
