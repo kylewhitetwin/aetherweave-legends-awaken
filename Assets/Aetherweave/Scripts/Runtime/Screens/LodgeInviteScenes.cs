@@ -3,7 +3,8 @@ using System.Collections.Generic;
 namespace Aetherweave
 {
     /// <summary>
-    /// The invitation scenes, as approved by the owner (batch 1: Tezca, Toma, Kael, 19 Dec 2026).
+    /// The invitation scenes. DRAFTS until the owner has gone over each hero's scenes with Claude and approved them:
+    /// only heroes listed in Approved can be invited (batch 1: Tezca, Toma, Kael, drafted 19 Dec 2026, under review).
     /// Each line: "~" narration, else a mood letter and a colon, then his words:
     /// H happy, N neutral, E embarrassed, S serious, U surprised, A angry, C confused.
     /// </summary>
@@ -254,7 +255,14 @@ namespace Aetherweave
                     "N:That's all. Don't make it a thing.") },
             };
 
+            // only the heroes the owner has approved go into the game
+            var approved = new HashSet<string>(ApprovedHeroes);
+            foreach (var id in new List<string>(d.Keys)) if (!approved.Contains(id)) d.Remove(id);
             return d;
         }
+
+        /// <summary>Heroes whose invitation scenes the owner has approved.</summary>
+        /// (A plain list, not a static field read in an initializer: those run in no fixed order across files.)
+        static string[] ApprovedHeroes { get { return new string[0]; } }
     }
 }
