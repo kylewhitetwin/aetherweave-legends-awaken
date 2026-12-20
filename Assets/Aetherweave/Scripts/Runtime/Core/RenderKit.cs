@@ -320,13 +320,13 @@ namespace Aetherweave
 #endif
             if (on)
             {
-                QualitySettings.shadows = quality >= 2 ? ShadowQuality.All : ShadowQuality.HardOnly;
+                QualitySettings.shadows = quality >= 2 ? UnityEngine.ShadowQuality.All : UnityEngine.ShadowQuality.HardOnly;
                 QualitySettings.shadowDistance = quality >= 2 ? 70f : 40f;
                 QualitySettings.shadowCascades = quality >= 2 ? 2 : 1;
-                QualitySettings.shadowResolution = quality >= 2 ? ShadowResolution.VeryHigh : ShadowResolution.High;
+                QualitySettings.shadowResolution = quality >= 2 ? UnityEngine.ShadowResolution.VeryHigh : UnityEngine.ShadowResolution.High;
                 if (sun != null) { sun.shadowBias = 0.06f; sun.shadowNormalBias = 0.5f; }
             }
-            else QualitySettings.shadows = ShadowQuality.Disable;
+            else QualitySettings.shadows = UnityEngine.ShadowQuality.Disable;
         }
 
         /// <summary>Turns on the camera's URP extras for a 3D screen: post-processing, anti-aliasing, and the depth
@@ -424,7 +424,7 @@ namespace Aetherweave
             AmbientMode ambientMode; Color ambientLight, sky, equator, ground; SphericalHarmonicsL2 probe;
             DefaultReflectionMode reflMode; Texture reflTex; float reflIntensity;
             bool fog; Color fogColor; FogMode fogMode; float fogStart, fogEnd;
-            int pixelLights; ShadowQuality shadows; ShadowResolution shadowRes; float shadowDist; int shadowCasc;
+            int pixelLights; UnityEngine.ShadowQuality shadows; UnityEngine.ShadowResolution shadowRes; float shadowDist; int shadowCasc;
             Camera cam; bool hdr;
 #if AW_URP
             bool urpSaved; float urpShadowDist; int urpCasc;

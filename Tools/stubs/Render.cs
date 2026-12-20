@@ -21,6 +21,7 @@ public class Volume:MonoBehaviour{ public bool isGlobal; public float priority, 
 #if AW_URP
 namespace UnityEngine.Rendering.Universal {
 public enum SoftShadowQuality{UsePipelineSettings,Low,Medium,High}
+public enum ShadowQuality{Disabled,HardShadows,SoftShadows} public enum ShadowResolution{_256=256}
 public enum AntialiasingMode{None,FastApproximateAntialiasing,SubpixelMorphologicalAntiAliasing,TemporalAntiAliasing}
 public enum AntialiasingQuality{Low,Medium,High}
 public enum CameraOverrideOption{Off,On,UsePipelineSettings}
