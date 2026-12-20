@@ -1434,6 +1434,18 @@ namespace Aetherweave
 
             d["ishan"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The north ring: lines for approval")
+                { "ishan_platform", Sc("ishan",
+                    "~The city lamps are low. Ishan lies on the top of the platform, arms behind his head.",
+                    "H:Weaver. Lie down. No, facing that way. North. Mostly north.",
+                    "~You lie beside him on the cool stone. The sky is enormous.",
+                    "N:My people crossed oceans with no land in sight. Just stars, waves, and a lot of arguing.",
+                    "E:I was the worst navigator in my family. Always lost. So I learned the sky twice as hard.",
+                    "?He points up.|Show me how to find north.|Show me your favourite star.",
+                    "1>H:Those two, there. Follow the line. See? Now you'll never be lost. Well. Less lost.",
+                    "2>N:That one. Low and red. It rises on the longest night, my birthday. I used to think it rose just for me.",
+                    "~A shooting star crosses the sky. He doesn't mention it. He just smiles.",
+                    "H:Thank you for coming up. It's better with someone to point at things for.") },
                 { "tavern", Sc("ishan",
                     "~Ishan arrives late, an astrolabe in one hand and a half-eaten pastry in the other.",
                     "E:Apologies. I took a shortcut. The shortcut took a shortcut. I've been to the market twice.",
@@ -1523,6 +1535,18 @@ namespace Aetherweave
 
             d["griff"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The north ring: lines for approval")
+                { "griff_stew", Sc("griff",
+                    "~Griff's door is propped open with a barrel. Steam rolls out, and so does his voice, mid-story.",
+                    "H:...and that's how I lost the second tooth. Weaver! Perfect. Stir this. Don't stop.",
+                    "~He hands you a wooden spoon the length of your arm.",
+                    "N:In the camps, there was never enough. So we pooled it. One carrot from you, one bean from me. Stew for twenty.",
+                    "H:Best food I ever ate. Worst company. Then the company got better, and I got the recipe wrong on purpose so we'd keep making it.",
+                    "?He tips in a handful of something red.|What was that?|Should I be worried?",
+                    "1>H:A secret. Also chilli. Mostly chilli.",
+                    "2>H:Always. That's how you know it's good stew.",
+                    "~He ladles two bowls and sits on the step beside you. The neighbours' kids drift over. He feeds them too.",
+                    "N:A full pot and a full doorway. That's a rich man, Weaver. Don't let anyone tell you different.") },
                 { "tavern", Sc("griff",
                     "~For once, Griff isn't behind the counter. He's sitting at his own best table with his boots up, and someone else is pouring.",
                     "H:Heh-heh! Look at this. A night off! In my own tavern! The staff are terrified.",
@@ -1744,6 +1768,19 @@ namespace Aetherweave
 
             d["brannoc"] = new Dictionary<string, HangLine[]>
             {
+                // Approved by the owner 20 Dec ("The north ring: lines for approval")
+                { "brannoc_bakery", Sc("brannoc",
+                    "~The street is still dark, but the bakery glows. Brannoc is up to his elbows in dough.",
+                    "H:Weaver! You came. Wash your hands. No, more. Grandmother would check.",
+                    "~He slaps a lump of dough in front of you. It is roughly the size of your head.",
+                    "N:Push with the heel of your hand. Fold. Turn. Again. It likes a rhythm.",
+                    "~You knead. He hums a low tune from the mountains, slightly off key.",
+                    "?He shapes your lump next to his. Yours is lopsided.|Mine looks terrible.|Mine has character.",
+                    "1>H:Mine looked like a rock my first year. Grandmother ate it anyway. Said it was the best rock she ever had.",
+                    "2>H:Ha! That's what Grandmother said about me.",
+                    "~The loaves go into the oven. The whole room fills with honey and smoke.",
+                    "N:When the bell rings, the neighbours come. Yours goes to the first child in line. That's the rule.",
+                    "H:Thank you for helping. It's good to bake for more than one.") },
                 { "tavern", Sc("brannoc",
                     "~Brannoc ducks into the tavern carrying a covered basket that smells of warm honey.",
                     "H:Fresh honey bread! Careful, it's hot. I asked Griff if I could bring it. He said yes before I finished asking.",

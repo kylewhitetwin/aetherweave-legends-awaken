@@ -3198,6 +3198,9 @@ namespace Aetherweave
                       : s.c.id == "garrick" && InGarrickForge(s.root.position) ? LodgeLines.GarrickForge
                       : s.c.id == "durgan" && InCarvingYard(s.root.position) ? LodgeLines.DurganYard
                       : s.c.id == "marrek" && InMarrekHome(s.root.position) ? LodgeLines.MarrekHome
+                      : s.c.id == "brannoc" && InBrannocBakery(s.root.position) ? LodgeLines.BrannocBakery
+                      : s.c.id == "griff" && InGriffHome(s.root.position) ? LodgeLines.GriffHome
+                      : s.c.id == "ishan" && OnStarPlatform(s.root.position) ? LodgeLines.IshanPlatform
                       : s.c.id == "elden" && InRingSchool(s.root.position) ? LodgeLines.EldenSchool
                       : s.c.id == "thane" && InThaneGrove(s.root.position) ? LodgeLines.ThaneGrove
                       : s.c.id == "finn" && OnFishersDock(s.root.position) ? LodgeLines.FinnDock : LodgeLines.For(s.c.id, tod == Tod.Night);

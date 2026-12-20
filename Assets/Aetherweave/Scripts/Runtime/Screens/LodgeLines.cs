@@ -71,6 +71,26 @@ namespace Aetherweave
         };
 
         /// <summary>Ozric at home in the potters' quarter (evening). Approved by the owner 20 Dec.</summary>
+        // the north ring, approved by the owner 20 Dec ("The north ring: lines for approval")
+        public static readonly Line[] BrannocBakery =
+        {
+            L(Emotion.Happy, "First loaves are always for the neighbours. Second are for the Lodge. Third are for me."),
+            L(Emotion.Happy, "Grandmother said: knead it like it owes you money, then thank it. I still do both."),
+            L(Emotion.Serious, "Mind the oven, Weaver. It bites. Like her."),
+        };
+        public static readonly Line[] GriffHome =
+        {
+            L(Emotion.Happy, "Stew's been going since noon. It's not ready. It's never ready. That's the secret."),
+            L(Emotion.Happy, "A wild dog never eats alone. If you're here, you're having a bowl."),
+            L(Emotion.Neutral, "No, you can't see the recipe. There isn't one. I just keep adding things."),
+        };
+        public static readonly Line[] IshanPlatform =
+        {
+            L(Emotion.Happy, "There. Three stars in a row, then turn left. That's how my people found home."),
+            L(Emotion.Confused, "I built the stones from memory. I'm fairly sure they're right. Mostly sure."),
+            L(Emotion.Happy, "Lie back. The sky does all the work up here."),
+        };
+
         // the west ring, approved by the owner 20 Dec ("The west ring: lines for approval")
         public static readonly Line[] EldenSchool =
         {

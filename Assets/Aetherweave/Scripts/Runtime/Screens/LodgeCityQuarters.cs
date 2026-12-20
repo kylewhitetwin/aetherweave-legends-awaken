@@ -1201,10 +1201,19 @@ namespace Aetherweave
                 {
                     var loaf = s.Piece("Loaf", Meshes.Rock(0.13f, 1960 + k, 0.15f), Lit(null, C(200, 140, 70)), hs);
                     loaf.transform.localPosition = new Vector3(-hw + t + 0.35f, 0.62f + (k / 4) * 0.5f, 1.2f + (k % 4) * 0.4f); loaf.transform.localScale = new Vector3(1f, 0.6f, 1.5f);
+                    for (int toe = 0; toe < 4; toe++)   // the bear-paw score: a pad and three toes
+                    {
+                        var dot = s.Piece("PawScore", Meshes.Rock(toe == 0 ? 0.035f : 0.02f, 1980 + toe, 0.1f), Lit(null, C(120, 70, 30)), hs);
+                        dot.transform.localPosition = loaf.transform.localPosition + new Vector3(toe == 0 ? 0f : (toe - 2) * 0.04f, 0.075f, toe == 0 ? -0.03f : 0.05f);
+                    }
                 }
                 for (int k = 0; k < 3; k++) s.LBlock("FlourSack", Lit(CityTex.Cloth(), C(225, 215, 190)), hs, -hw + t + 0.2f + k * 0.55f, -hw + t + 0.65f + k * 0.55f, 0f, 0.7f, d - t - 0.7f, d - t - 0.2f, 1f, false);
                 var recipe = s.Piece("Recipes", Meshes.Quad(0.35f, 0.45f, 0f), Lit(PersonalTex.LedgerPage(3), Color.white), hs);
                 recipe.transform.localPosition = new Vector3(0.4f, 1.55f, d - t - 0.02f); recipe.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+                // approved 20 Dec ("The north ring: lines for approval")
+                s.LookAt("Look at the oven", hs.TransformPoint(new Vector3(hw - t - 1.1f, 0f, d - t - 2.5f)), "A domed clay oven, glowing at the mouth. The bricks round the door are black from years of bread.");
+                s.LookAt("Look at the loaves", hs.TransformPoint(new Vector3(-hw + t + 1.2f, 0f, 1.9f)), "Loaves cooling on a rack, each scored with a little bear paw.");
+                s.LookAt("Look at the recipes", hs.TransformPoint(new Vector3(0.4f, 0f, d - t - 1.0f)), "His grandmother's recipes, written large and stained with honey. One just says MORE BUTTER.");
             }
 
             public static void Griff(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
@@ -1216,6 +1225,12 @@ namespace Aetherweave
                 for (int k = 0; k < 5; k++) s.Round("Mug", Lit(CityTex.Plaster(), C(170, 110, 76)), hs, hs.TransformPoint(new Vector3(-0.9f + k * 0.4f, 1.5f, d - t - 0.12f)), 0.07f, 0.14f, 8, 1f, false);
                 var shield = s.Piece("OldShield", Meshes.Rock(0.4f, 1975, 0.02f), Lit(CityTex.Wood(), C(120, 80, 50)), hs);
                 shield.transform.localPosition = new Vector3(hw - t - 0.06f, 1.7f, 1.6f); shield.transform.localScale = new Vector3(0.15f, 1f, 1f);
+                var dog = s.Piece("ChildsDrawing", Meshes.Quad(0.32f, 0.24f, 0f), Lit(PersonalTex.HomeDrawing(), Color.white), hs);   // a child's drawing of a dog where the badge was
+                dog.transform.localPosition = new Vector3(hw - t - 0.13f, 1.72f, 1.6f); dog.transform.localRotation = Quaternion.Euler(0f, -90f, 0f);
+                // approved 20 Dec ("The north ring: lines for approval")
+                s.LookAt("Look at the barrels", hs.TransformPoint(new Vector3(-hw + t + 1.4f, 0f, 2.0f)), "Three barrels, chalked BEST, BETTER and DON'T. The tap is on DON'T.");
+                s.LookAt("Look at the stew pot", hs.TransformPoint(new Vector3(hw - t - 0.9f, 0f, d - t - 2.0f)), "A black pot bubbling on a brazier. It smells of chilli, beans and something he won't name.");
+                s.LookAt("Look at the shield", hs.TransformPoint(new Vector3(hw - t - 1.0f, 0f, 1.6f)), "A battered mercenary's shield, scraped clean of its old badge. A child's drawing of a dog is stuck where the badge used to be.");
             }
 
             public static void Ishan(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
@@ -1231,6 +1246,10 @@ namespace Aetherweave
                 var pastry = s.Piece("Pastry", Meshes.Rock(0.08f, 1970, 0.2f), Lit(null, C(210, 160, 90)), hs);
                 pastry.transform.position = hs.TransformPoint(new Vector3(tx - 0.2f, 0.82f, d - t - 0.9f));
                 s.LBlock("Paddle", s.mWood, hs, hw - t - 0.3f, hw - t - 0.22f, 0f, 1.7f, 0.5f, 0.66f, 1f);
+                // approved 20 Dec ("The north ring: lines for approval")
+                s.LookAt("Look at the star charts", hs.TransformPoint(new Vector3(-0.2f, 0f, d - t - 1.0f)), "Charts of the night sky, in his own hand. Every one has a little fox drawn in the corner, pointing the right way.");
+                s.LookAt("Look at the stick chart", hs.TransformPoint(new Vector3(-hw + t + 0.9f, 0f, 1.6f)), "Sticks and shells lashed into a grid: a sea map from his people. The shells are islands. The curves are waves.");
+                s.LookAt("Look at the tea", hs.TransformPoint(new Vector3(tx + 0.6f, 0f, d - t - 1.7f)), "A cup of tea, long cold. He forgot it while counting stars, as usual.");
             }
 
             public static void Thane(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)

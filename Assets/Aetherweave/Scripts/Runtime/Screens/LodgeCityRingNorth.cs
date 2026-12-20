@@ -102,6 +102,7 @@ namespace Aetherweave
             BuildStarPlatform(st, sd);
             Merge(st);
             NameRoom("The North Ring", -WallX, WallX, WallZN - 32f, WallZN, -1.5f, 6f);
+            RingNorthLooks(sd);
 
             // canoes: one at each water gate, out through it and round to the North Landing
             RingCanoeOut(s, sd, -94f, -100f, new[] { new Vector3(-100f, -1.45f, WallZN + WallThick + 3.5f), new Vector3(-4.6f, -1.45f, WallZN + WallThick + 3.5f) },
@@ -116,6 +117,28 @@ namespace Aetherweave
             var dw = AddDistrict("RingNorthWest", Rect.MinMaxRect(-WallX - 20f, WallZN - 60f, 0f, WallZN + 30f), d => BuildRingNorthInside(d, true));
             var de = AddDistrict("RingNorthEast", Rect.MinMaxRect(0f, WallZN - 60f, WallX + 20f, WallZN + 30f), d => BuildRingNorthInside(d, false));
             dw.far = farW; de.far = farE;
+        }
+
+        static bool InBrannocBakery(Vector3 p) { return p.x > RNBrannoc.x && p.x < RNBrannoc.y && p.z > WallZN - 22f && p.z < WallZN - 15f && p.y < 3f; }
+        static bool InGriffHome(Vector3 p) { return p.x > RNGriff.x && p.x < RNGriff.y && p.z > WallZN - 22f && p.z < WallZN - 15f && p.y < 3f; }
+        static bool OnStarPlatform(Vector3 p) { return p.x > RNStar.x && p.x < RNStar.y && p.z > WallZN - 23f && p.z < WallZN - 13f; }
+
+        /// <summary>The north ring's Look spots. Approved by the owner 20 Dec ("The north ring: lines for approval").</summary>
+        void RingNorthLooks(RingSide sd)
+        {
+            LookAt("Look at the market stalls", sd.P(22.6f, -28f), "Beans, chillies, salt fish and string: the north side's shopping, done by people who all know each other's names.");
+            LookAt("Look at the shrine", sd.P(16.2f, -30f), "Tonatiuh, the sun, burns gold in a red niche. People pass it on their way to work and touch the step for a good day.");
+            LookAt("Look at the bakery", sd.P(23.2f, -46.5f), "The smell of honey bread reaches halfway down the lane. A queue forms before the door even opens.");
+            foreach (var h in RingNorthHouses())
+                if (h.special == "court" && h.front.x > -150f && h.front.x < -90f) { LookAt("Look at the courtyard", sd.P(19f, h.front.x - 3f), "Two grandmothers share this yard and its gossip. The grinding stone is worn into a deep smooth dip."); break; }
+            LookAt("Look at the steps", sd.P(26f, -3.2f), "The causeway wall stops here, and a few worn steps lead down into the neighbourhood.");
+            LookAt("Look at the star platform", sd.P(24.6f, RNStar.x + 3f), "Three tiers of dark stone, built to lift you a little nearer the sky. The top is swept clean every evening.");
+            float sc = (RNStar.x + RNStar.y) * 0.5f;
+            LookAt("Look at the sighting stones", sd.P(19.2f, sc + 1.2f, 2.4f), "Eight standing stones ring the top. Line two of them up with a star, and you know which way you're facing.");
+            LookAt("Look at the star disc", sd.P(17.6f, sc - 1.2f, 2.4f), "A disc of blue stone set with gold flecks: the sky over the city on the night it was founded.");
+            LookAt("Look at the dock", sd.P(26f, NEDockX0 - 2.5f), "The ring lane runs right over the Fishers' Dock. Everyone stops to look at the catch, whether they mean to or not.");
+            LookAt("Look at the canoe", sd.P(6.5f, -91.5f), "A canoe waits by the water gate. Its paddle is worn smooth where a hundred hands have held it.");
+            LookAt("Look at the canoe", sd.P(6.5f, 86.5f), "A canoe waits by the water gate. Its paddle is worn smooth where a hundred hands have held it.");
         }
 
         /// <summary>A canoe moored in the family canal at v; it rides along the canal to the water gate at gateV, out through

@@ -75,6 +75,10 @@ namespace Aetherweave
             // Ozric at home over his kettle in the evening (18:00 to 20:59); Toma in his lantern workshop in the morning (9:00 to 11:59)
             if (id == "ozric" && hour >= 18 && hour < 21) { sp = new SpotDef(-56.4f, 0f, -77.6f, 180f, 0.4f ); return true; }
             if (id == "toma" && hour >= 9 && hour < 12) { sp = new SpotDef(-113.4f, 0f, -118.2f, 0f, 0.4f ); return true; }
+            // Brannoc bakes at dawn (5:00 to 6:59); Griff cooks his stew at home (15:00 to 16:59); Ishan on his star platform (21:00 to 22:59)
+            if (id == "brannoc" && hour >= 5 && hour < 7) { sp = new SpotDef(-43f, 0f, 163.5f, 180f, 0.4f); return true; }
+            if (id == "griff" && hour >= 15 && hour < 17) { sp = new SpotDef(-15.4f, 0f, 164f, 90f, 0.4f); return true; }
+            if (id == "ishan" && hour >= 21 && hour < 23) { sp = new SpotDef(148.6f, 2.4f, 164.8f, 0f, 0.3f); return true; }
             // Elden teaches at the school in the morning (9:00 to 10:59); Thane tends his grove at dawn (5:00 to 6:59)
             if (id == "elden" && hour >= 9 && hour < 11) { sp = new SpotDef(-167.9f, 0.4f, 11f, 90f, 0.3f); return true; }
             if (id == "thane" && hour >= 5 && hour < 7) { sp = new SpotDef(-175.6f, 0f, 53f, 270f, 0.4f); return true; }
