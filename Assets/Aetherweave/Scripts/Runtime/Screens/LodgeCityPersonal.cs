@@ -11,7 +11,7 @@ namespace Aetherweave
     /// canoe from a pier by the west canal's water stair. A windbreak, a lean-to with a bedroll, a low fire with five
     /// water jars round it, a jar of dry-country sand, his father's bow and waterskin, a star chart with the Lost Goat
     /// circled, a tracking wall of arrowheads and footprint casts joined with red cord, and a scout's workbench. Reyn is
-    /// there late at night (21:00 to 4:59). Lines are DRAFTS until the owner approves the "Reyn's island camp" doc.
+    /// there late at night (21:00 to 4:59). Lines approved by the owner, 20 Dec.
     /// </summary>
     public partial class LodgeCityScreen
     {

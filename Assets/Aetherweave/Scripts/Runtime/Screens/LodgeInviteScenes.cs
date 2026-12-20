@@ -1981,7 +1981,7 @@ namespace Aetherweave
 
             d["reyn"] = new Dictionary<string, HangLine[]>
             {
-                // DRAFT (20 Dec): in the "Reyn's island camp: lines and scene for approval" doc; test mode only until approved
+                // his island camp (approved 20 Dec; the "Reyn's island camp: lines and scene for approval" doc)
                 { "reyn_camp", Sc("reyn",
                     "~The canoe bumps against the little jetty. Reyn is already standing at the end of it, as if he heard you leave the city.",
                     "N:You paddle loud. Good. Means you weren't trying to sneak up on me.",
