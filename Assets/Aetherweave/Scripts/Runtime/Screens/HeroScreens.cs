@@ -455,6 +455,7 @@ namespace Aetherweave
                 UI.Size(UI.Button(tabsRow, TabNames[i], () => { if (tab == k) return; tab = k; ShowTab(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 22), i == 3 ? 220 : 160, 52);
             }
             var h = Game.Owned(c.id);
+            if (h != null) LodgeButton();
             var content = UI.Scroll(body, 12, 4);
             switch (tab)
             {
@@ -464,6 +465,32 @@ namespace Aetherweave
                 case 3: BondTab(content, h); break;
                 case 4: CostumeTab(content, h); break;
             }
+        }
+
+        /// <summary>
+        /// The lodge: a square house button at the right end of the tab row, on every tab, with today's hearts left
+        /// in its corner (grey at 0). Taking him to the lodge is the same as the old "Visit ... at the lodge" bar.
+        /// </summary>
+        void LodgeButton()
+        {
+            var b = UI.Button(tabsRow, null, () => GameRoot.I.Navigate(ScreenId.InteractRoom, c), BtnStyle.Dark);
+            b.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            var rt = b.GetComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = new Vector2(1, 0.5f); rt.pivot = new Vector2(1, 0.5f);
+            rt.anchoredPosition = new Vector2(-6, 14); rt.sizeDelta = new Vector2(110, 110);
+            var house = UI.Image(b.transform, UI.Gold, Game.DB != null ? Game.DB.MenuIcon("home") : null, "House");
+            house.preserveAspect = true; house.raycastTarget = false;
+            UI.Place(house.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(66, 66));
+            if (house.sprite == null) house.sprite = UI.Diamond;
+            b.gameObject.AddComponent<PressedLook>();
+            // today's hearts left, on a small heart in the top-right corner
+            int left = Game.PetsLeft(c.id);
+            var heart = UI.Image(b.transform, left > 0 ? new Color(1f, 0.42f, 0.55f, 1f) : new Color(0.5f, 0.47f, 0.45f, 1f), UI.Heart, "Hearts");
+            heart.raycastTarget = false;
+            UI.Place(heart.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-10, -10), new Vector2(44, 40));
+            var n = UI.Text(heart.transform, left.ToString(), 22, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            UI.Shadow(n, 2);
+            UI.Fill(n.rectTransform, 0, 2, 0, 0);
         }
 
         /// <summary>Level, EXP, the four stats and ascension: in the top-right corner, or at the head of every tab.</summary>
@@ -659,11 +686,6 @@ namespace Aetherweave
                     var b = UI.Button(card.transform, read ? "Replay" : "Read", () => GameRoot.I.Story.Play(ep, () => GameRoot.I.RefreshScreen(), idx, c), read ? BtnStyle.Dark : BtnStyle.Gold, 24);
                     UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(200, 60));
                 }
-            }
-            if (h != null)
-            {
-                var visit = UI.Button(p, "Visit " + c.ShortName + " at the lodge  (" + Game.PetsLeft(c.id) + " hearts left today)", () => GameRoot.I.Navigate(ScreenId.InteractRoom, c), BtnStyle.Dark, 22);
-                UI.Size(visit, -1, 58);
             }
         }
 
