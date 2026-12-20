@@ -58,7 +58,7 @@ namespace Aetherweave
             LBlock("Lintel", mWood, hs, -0.95f, 0.95f, 2.42f, 2.68f, -0.2f, 0.02f, 1f);
             if (w > 3.6f) { WindowFrame(hs, -hw + 0.95f, 2.3f); WindowFrame(hs, hw - 0.95f, 2.3f); }
             // inside: bed at the back left, table at the back right, a shelf, a rug, a lamp
-            bool workshop = owner == "potter" || owner == "weaver" || owner == "lanterns";
+            bool workshop = owner == "potter" || owner == "weaver" || owner == "lanterns" || owner == "feathers" || owner == "jeweller";
             float bx = -hw + t + 1.0f;
             if (!workshop) {
             LBlock("Bed", mWood, hs, bx - 0.8f, bx + 0.8f, 0f, 0.45f, d - t - 2.2f, d - t - 0.1f, 1f, true);
@@ -80,6 +80,15 @@ namespace Aetherweave
                     break;
                 case "weaver":   // a backstrap loom, dye vats, lengths of cloth hung from the beams
                     QuarterProps.Weaver(this, hs, hw, d, h, t);
+                    break;
+                case "feathers":   // baskets of plumes by colour, a half-made headdress, the worktable
+                    QuarterProps.Feathers(this, hs, hw, d, h, t);
+                    break;
+                case "jeweller":   // a little furnace, jade and gold on the bench, a banded chest
+                    QuarterProps.Jeweller(this, hs, hw, d, h, t);
+                    break;
+                case "jasper":   // quills, ink, stacks of paper, letters on a string, a wide hat by the door
+                    QuarterProps.Jasper(this, hs, hw, d, h, t, tx);
                     break;
                 case "ozric":   // a kettle on the boil, jars of leaves and worse, a toad who has seen things
                     QuarterProps.Ozric(this, hs, hw, d, h, t, tx);
@@ -121,7 +130,7 @@ namespace Aetherweave
             // its name, for the place title when you step in
             var c0 = hs.TransformPoint(new Vector3(-hw, 0f, 0f)); var c1 = hs.TransformPoint(new Vector3(hw, 0f, d));
             var who = Game.DB.Character(owner);
-            string roomName = owner == "potter" ? "The Potter's Workshop" : owner == "weaver" ? "The Weaver's Workshop" : owner == "lanterns" ? "Toma's Lantern Workshop" : (who != null ? who.ShortName : owner) + "'s Home";
+            string roomName = owner == "potter" ? "The Potter's Workshop" : owner == "weaver" ? "The Weaver's Workshop" : owner == "lanterns" ? "Toma's Lantern Workshop" : owner == "feathers" ? "The Feather-worker's" : owner == "jeweller" ? "The Jeweller's" : (who != null ? who.ShortName : owner) + "'s Home";
             NameRoom(roomName, Mathf.Min(c0.x, c1.x) + 0.2f, Mathf.Max(c0.x, c1.x) - 0.2f, Mathf.Min(c0.z, c1.z) + 0.2f, Mathf.Max(c0.z, c1.z) - 0.2f);
         }
 

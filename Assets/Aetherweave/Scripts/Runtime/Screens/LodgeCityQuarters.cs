@@ -94,6 +94,7 @@ namespace Aetherweave
             Block("PlazaFloorX", mPaving, st, -70f, -66f, -6f, 0f, SWPlaza.yMin, SWPlaza.yMax, 3f);
             Block("PlazaFloorE", mPaving, st, -48f, SWx1, -6f, 0f, SWPlaza.yMin, SWPlaza.yMax, 3f);
             Pyramid(st, new Vector3(-85f, 0f, -98f), 22f, 3);
+            Barrier(-96.2f, -73.8f, 0f, 3f, -109.2f, -86.8f);   // the pyramid's tiers have no collider of their own
 
             // quays round the outside, open at the bridges
             // north edge: bridges up to the West Causeway at the two cross streets x -128 and -104
@@ -245,6 +246,250 @@ namespace Aetherweave
             Merge(st);
         }
 
+        // =====================================================================
+        // the feather-workers' and jewellers' quarter (north-west, x -150..-58, z -8..150), built 20 Dec
+        // =====================================================================
+
+        const float NWx0 = -150f, NWx1 = -58f, NWz0 = -8f, NWz1 = 150f;
+        static readonly float[] NWStreetsX0 = { -150f, -128f, -104f, -80f, -62f };
+        static readonly Rect NWPlaza = Rect.MinMaxRect(-124f, 94f, -104f, 118f);       // the feathered-serpent shrine and its fountain
+        static readonly Rect NWPyramid = Rect.MinMaxRect(-104f, 94f, -76f, 118f);      // the pyramid platform (with the streets either side)
+        static Band[] nwBands;
+
+        static Band[] NWBands()
+        {
+            if (nwBands != null) return nwBands;
+            // north to south: a quay street, then (houses facing north, canal, houses facing south, street) five times, then
+            // houses facing north and the south quay street along the canoe lane
+            var l = new List<Band>();
+            float z = NWz1;
+            l.Add(new Band(z - 4f, z, Strip.Street)); z -= 4f;
+            for (int k = 0; k < 5; k++)
+            {
+                l.Add(new Band(z - 10f, z, Strip.HousesN)); z -= 10f;
+                l.Add(new Band(z - 4f, z, Strip.Canal)); z -= 4f;
+                l.Add(new Band(z - 10f, z, Strip.HousesS)); z -= 10f;
+                l.Add(new Band(z - 4f, z, Strip.Street)); z -= 4f;
+            }
+            l.Add(new Band(z - 10f, z, Strip.HousesN)); z -= 10f;
+            l.Add(new Band(NWz0, z, Strip.Street));
+            nwBands = l.ToArray();
+            return nwBands;
+        }
+
+        static bool InNWQuarter(Vector3 p) { return p.x > NWx0 - 1f && p.x < NWx1 + 1f && p.z > NWz0 - 1f && p.z < NWz1 + 1f; }
+
+        // the x-ranges of a band that are its own ground: the plaza and pyramid take a run out of the middle bands
+        static List<Vector2> NWRuns(Band b)
+        {
+            var runs = new List<Vector2>();
+            bool cut = b.z0 >= NWPlaza.yMin - 0.01f && b.z1 <= NWPlaza.yMax + 0.01f;
+            if (cut) { runs.Add(new Vector2(NWx0, NWPlaza.xMin)); runs.Add(new Vector2(NWPyramid.xMax, NWx1)); }
+            else runs.Add(new Vector2(NWx0, NWx1));
+            return runs;
+        }
+
+        // walk-in buildings: (front z, x centre, width, kind)
+        static readonly (float frontZ, float x, float w, string kind)[] NWSpecial =
+        {
+            (38f, -137f, 8f, "feathers"),   // the feather-worker's, facing the street at z 34..38
+            (62f, -90f, 8f, "jeweller"),    // the jeweller's, facing the street at z 62..66
+            (6f, -114f, 7f, "jasper"),      // Jasper's home, near the bridges from the causeway, facing the street at z 6..10
+        };
+
+        void BuildQuarterNW(Transform root)
+        {
+            var s = Holder(root, "FeatherQuarterShell");
+            var st = Holder(s, "FeatherQuarterGround");
+            var bands = NWBands();
+            foreach (var b in bands)
+            {
+                if (b.kind == Strip.Canal) continue;
+                foreach (var r in NWRuns(b)) Block("QuarterGround", b.kind == Strip.Street ? mPaving : (mDirt ?? mPaving), st, r.x, r.y, -6f, 0f, b.z0, b.z1, 3f);
+            }
+            foreach (var b in bands)
+            {
+                if (b.kind != Strip.Canal) continue;
+                foreach (var r in NWRuns(b))
+                {
+                    float x = r.x;
+                    foreach (var sx in NWStreetsX0)
+                    {
+                        if (sx < r.x - 0.01f || sx + 4f > r.y + 0.01f) continue;
+                        if (sx > x + 0.1f) CanalRun(st, mStoneDark, x, sx, b.z0, b.z1);
+                        Block("CanalBridge", mWood, st, sx, sx + 4f, -0.35f, 0f, b.z0, b.z1, 1f);
+                        Block("BridgeRail", mStone, st, sx, sx + 0.3f, 0f, 0.6f, b.z0, b.z1, 1f);
+                        Block("BridgeRail", mStone, st, sx + 3.7f, sx + 4f, 0f, 0.6f, b.z0, b.z1, 1f);
+                        Barrier(sx - 0.3f, sx, 0f, 1.6f, b.z0, b.z1); Barrier(sx + 4f, sx + 4.3f, 0f, 1.6f, b.z0, b.z1);
+                        x = sx + 4f;
+                    }
+                    if (r.y > x + 0.1f) CanalRun(st, mStoneDark, x, r.y, b.z0, b.z1);
+                }
+            }
+            // the plaza and the pyramid platform, and the pyramid itself (the old north-west landmark)
+            var paint = Lit(CityTex.Plaster(), C(214, 70, 56));
+            Block("PlazaFloor", mPaving, st, NWPlaza.xMin, NWPlaza.xMax, -6f, 0f, NWPlaza.yMin, NWPlaza.yMax, 3f);
+            Block("PyramidPlatform", mStone, st, NWPyramid.xMin, NWPyramid.xMax, -6f, 0f, NWPyramid.yMin, NWPyramid.yMax, 3f);
+            Pyramid(st, new Vector3(-90f, 0f, 106f), 20f, 3);
+            Barrier(-100.2f, -79.8f, 0f, 3f, 95.8f, 116.2f);
+            // quays: open at the two humped bridges down to the West Causeway (x -128 and -104)
+            QuayX(st, NWx0, -128f, NWz0, false); QuayX(st, -124f, -104f, NWz0, false); QuayX(st, -100f, NWx1, NWz0, false);
+            QuayX(st, NWx0, NWx1, NWz1, true);
+            QuayZ(st, NWx0, NWz0, NWz1, false);
+            QuayZ(st, NWx1, NWz0, NWz1, true);
+            for (int k = 0; k < 2; k++) HumpBridge(st, k == 0 ? -128f : -104f, CwZ1, NWz0);
+            Merge(st);
+            NameRoom("The Feather-workers' Quarter", NWx0, NWx1, NWz0, NWz1, -1.5f, 12f);
+
+            var far = Holder(s, "FeatherQuarterFar");
+            var farMat = Lit(CityTex.Plaster(), C(226, 190, 150));
+            foreach (var h in NWHouses()) Block("FarHouse", farMat, far, Mathf.Min(h.a.x, h.b.x), Mathf.Max(h.a.x, h.b.x), 0f, h.h, Mathf.Min(h.a.z, h.b.z), Mathf.Max(h.a.z, h.b.z), 3f, false);
+            Merge(far);
+            var d = AddDistrict("FeatherQuarter", Rect.MinMaxRect(NWx0 - 40f, NWz0 - 24f, -30f, NWz1 + 40f), BuildQuarterNWInside);
+            d.far = far;
+        }
+
+        /// <summary>A footbridge along z from z0 up to z1 that humps over a canoe lane: six steps up, a flat top, six down.</summary>
+        void HumpBridge(Transform st, float x0, float z0, float z1)
+        {
+            float len = z1 - z0, run = Mathf.Min(1.8f, len * 0.3f), stepD = run / 6f, top = 1.2f;
+            for (int i = 0; i < 6; i++)
+            {
+                float y = (i + 1) * top / 6f;
+                // thin slabs, so a canoe's rider passes underneath without the camera going through stone
+                Block("HumpStep", mStone, st, x0, x0 + 4f, y - 0.25f, y, z0 + i * stepD, z0 + (i + 1) * stepD, 1f);
+                Block("HumpStep", mStone, st, x0, x0 + 4f, y - 0.25f, y, z1 - (i + 1) * stepD, z1 - i * stepD, 1f);
+            }
+            Block("HumpTop", mStone, st, x0, x0 + 4f, 0.8f, top, z0 + run, z1 - run, 1f);
+            for (int side = 0; side < 2; side++)
+            {
+                float xa = side == 0 ? x0 : x0 + 3.7f;
+                Block("HumpRail", mStone, st, xa, xa + 0.3f, top, top + 0.6f, z0 + run, z1 - run, 1f);
+                Barrier(side == 0 ? x0 - 0.3f : x0 + 4f, side == 0 ? x0 : x0 + 4.3f, 0f, top + 1.6f, z0, z1);
+            }
+        }
+
+        List<HouseSlot> nwHouses;
+
+        List<HouseSlot> NWHouses()
+        {
+            if (nwHouses != null) return nwHouses;
+            nwHouses = new List<HouseSlot>();
+            var rng = new System.Random(2031);
+            foreach (var b in NWBands())
+            {
+                if (b.kind != Strip.HousesN && b.kind != Strip.HousesS) continue;
+                bool north = b.kind == Strip.HousesN;
+                float frontZ = north ? b.z1 : b.z0, yaw = north ? 180f : 0f;
+                foreach (var run in NWRuns(b))
+                {
+                    // the house segments of this run, between the cross streets
+                    var segs = new List<Vector2>();
+                    float x = run.x;
+                    foreach (var sx in NWStreetsX0) { if (sx < run.x - 0.01f || sx >= run.y) continue; if (sx > x + 0.1f) segs.Add(new Vector2(x, sx)); x = sx + 4f; }
+                    if (run.y > x + 0.1f) segs.Add(new Vector2(x, run.y));
+                    foreach (var seg in segs)
+                    {
+                        float xa = seg.x + 0.4f;
+                        while (xa < seg.y - 3.6f)
+                        {
+                            int spi = System.Array.FindIndex(NWSpecial, q => Mathf.Abs(q.frontZ - frontZ) < 0.01f && q.x - q.w * 0.5f >= seg.x && q.x + q.w * 0.5f <= seg.y && xa >= q.x - q.w * 0.5f - 4.2f && xa <= q.x + q.w * 0.5f);
+                            if (spi >= 0)
+                            {
+                                var sp = NWSpecial[spi];
+                                if (!nwHouses.Exists(q => q.special == sp.kind)) nwHouses.Add(MakeSlot(new Vector3(sp.x, 0f, frontZ), yaw, sp.w, 7f, 4.4f, 0, sp.kind));
+                                xa = sp.x + sp.w * 0.5f + 0.5f;
+                                continue;
+                            }
+                            float w = 5.5f + (float)rng.NextDouble() * 3f, h = 4.2f + (float)rng.NextDouble() * 3.4f;   // the richest streets: a little wider and taller
+                            float xb = Mathf.Min(xa + w, seg.y - 0.4f);
+                            foreach (var q in NWSpecial) if (Mathf.Abs(q.frontZ - frontZ) < 0.01f && q.x - q.w * 0.5f > xa && q.x - q.w * 0.5f - 0.5f < xb) xb = q.x - q.w * 0.5f - 0.5f;
+                            float cx = (xa + xb) * 0.5f, cz = (b.z0 + b.z1) * 0.5f;
+                            if (xb - xa > 3.6f && !NWPlaza.Contains(new Vector2(cx, cz)) && !NWPyramid.Contains(new Vector2(cx, cz)))
+                                nwHouses.Add(MakeSlot(new Vector3(cx, 0f, frontZ), yaw, xb - xa, 7f, h, 4000 + nwHouses.Count, null));
+                            xa = xb + 0.5f;
+                        }
+                    }
+                }
+            }
+            return nwHouses;
+        }
+
+        void BuildQuarterNWInside(Transform d)
+        {
+            var st = Holder(d, "FeatherQuarterStatic");
+            var live = Holder(d, "FeatherQuarterLive");
+            // brighter, richer plaster than the potters': ochre, rose, jade-white, saffron
+            Color[] walls = { C(240, 200, 150), C(230, 170, 150), C(210, 226, 200), C(246, 214, 140), C(236, 226, 206) };
+            var plaster = CityTex.Load("plaster_wall");
+            var mats = new Material[walls.Length];
+            for (int i = 0; i < walls.Length; i++) mats[i] = plaster != null ? Surface("plaster_wall", null, Color.white, 4f, Color.Lerp(walls[i], Color.white, 0.5f)) : Lit(CityTex.Plaster(), walls[i]);
+            int detail = Quality >= 1 ? 2 : 1;
+            int n = 0;
+            foreach (var h in NWHouses())
+            {
+                var wm = mats[n++ % mats.Length];
+                if (h.special != null) { HeroHome(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.special); continue; }
+                House(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.seed, detail, true);
+            }
+            BuildNWPlaza(st, live);
+            PlaceCitizen(live, "nobleman_macaw", new Vector3(-114f, 0f, 36f), 4f);
+            PlaceCitizen(live, "noblewoman_macaw", new Vector3(-92f, 0f, 64f), 4f);
+            PlaceCitizen(live, "merchant_armadillo", new Vector3(-138f, 0f, 120f), 3f);
+            Merge(st);
+        }
+
+        void BuildNWPlaza(Transform st, Transform live)
+        {
+            var c = new Vector3(-114f, 0f, 106f);
+            var jade = mJade ?? Lit(null, C(60, 150, 110));
+            var red = Lit(CityTex.Plaster(), C(200, 50, 40));
+            Color[] plume = { new Color(0.1f, 0.6f, 0.45f, 1f), new Color(0.9f, 0.75f, 0.2f, 1f), new Color(0.8f, 0.2f, 0.15f, 1f), new Color(0.2f, 0.45f, 0.8f, 1f) };
+            // the shrine on the plaza's west side: a painted platform, the feathered serpent's head rising from it, plumes all round
+            var sh = new Vector3(-120f, 0f, 106f);
+            LBlock("ShrineBase", red, st, sh.x - 2f, sh.x + 2f, 0f, 0.5f, sh.z - 2f, sh.z + 2f, 1f, true);
+            LBlock("ShrineBand", jade, st, sh.x - 2.05f, sh.x + 2.05f, 0.3f, 0.45f, sh.z - 2.05f, sh.z + 2.05f, 1f);
+            for (int k = 0; k < 5; k++)   // the serpent's body coiling up
+            {
+                var coil = Piece("SerpentCoil", Meshes.Rock(0.5f - k * 0.05f, 900 + k, 0.08f), jade, st);
+                coil.transform.position = sh + new Vector3(Mathf.Cos(k * 1.3f) * 0.5f, 0.8f + k * 0.42f, Mathf.Sin(k * 1.3f) * 0.5f);
+            }
+            var head = Piece("SerpentHead", Meshes.Rock(0.55f, 910, 0.1f), jade, st);
+            head.transform.position = sh + new Vector3(0.4f, 3.0f, 0f); head.transform.localScale = new Vector3(1.4f, 0.9f, 1f);
+            for (int k = 0; k < 12; k++)   // the ruff of feathers round its head
+            {
+                float a = k * Mathf.PI * 2f / 12f;
+                var f = Piece("Plume", Meshes.Quad(0.22f, 0.9f, 0.45f), Lit(null, plume[k % 4]), st);
+                f.transform.position = sh + new Vector3(0.1f, 3.0f, 0f);
+                f.transform.rotation = Quaternion.Euler(0f, 90f, a * Mathf.Rad2Deg);
+            }
+            Brazier(live, sh + new Vector3(2.6f, 0f, 2.2f), 1.0f);
+            // the fountain in the middle: a round basin, still water, a jade spout
+            Round("FountainBasin", mStone, st, c, 2.2f, 0.6f, 28, 1f);
+            var water = Piece("FountainWater", Meshes.Disc(2.0f, 28, 1f), mPool, st);
+            water.transform.position = c + new Vector3(0f, 0.5f, 0f);
+            Round("FountainSpout", jade, st, c, 0.3f, 1.6f, 12, 1f);
+            // planters of bright flowers, benches, the map board, banners of feathers
+            for (int k = 0; k < 4; k++)
+            {
+                var p = new Vector3(k % 2 == 0 ? NWPlaza.xMin + 1.6f : NWPlaza.xMax - 1.6f, 0f, k < 2 ? NWPlaza.yMin + 1.6f : NWPlaza.yMax - 1.6f);
+                LBlock("Planter", red, st, p.x - 0.8f, p.x + 0.8f, 0f, 0.55f, p.z - 0.8f, p.z + 0.8f, 1f, true);
+                for (int f = 0; f < 4; f++)
+                {
+                    var fl = Piece("Flower", Meshes.Rock(0.2f, 920 + k * 4 + f, 0.3f), Lit(null, plume[(k + f) % 4]), st);
+                    fl.transform.position = p + new Vector3((f % 2 - 0.5f) * 0.7f, 0.68f, (f / 2 - 0.5f) * 0.7f);
+                }
+            }
+            for (int k = 0; k < 2; k++)
+            {
+                float z = k == 0 ? NWPlaza.yMin + 1.2f : NWPlaza.yMax - 1.2f;
+                LBlock("Bench", mWood, st, -112f, -108f, 0f, 0.45f, z - 0.25f, z + 0.25f, 1f, true);
+                AddSeat(new Vector3(-110f, 0.45f, z), k == 0 ? 0f : 180f);
+            }
+            NameRoom("Plaza of the Feathered Serpent", NWPlaza.xMin, NWPlaza.xMax, NWPlaza.yMin, NWPlaza.yMax, -1.5f, 6f);
+            MapBoard(live, new Vector3(-106f, 0f, 100f), 90f);
+        }
+
         // ---------- the walk-in buildings' own things (called from HeroHome; local space, front at z 0, back at d) ----------
 
         static class QuarterProps
@@ -301,6 +546,70 @@ namespace Aetherweave
                     var hang = s.Piece("HangingCloth", Meshes.Quad(0.6f, 1.4f, -0.7f), Lit(CityTex.Cloth(), dyes[k]), hs);
                     hang.transform.localPosition = new Vector3(-hw + t + 0.7f + k * 0.8f, h - 0.4f, 1.2f);
                 }
+            }
+
+            public static void Feathers(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t)
+            {
+                Color[] plume = { new Color(0.1f, 0.6f, 0.45f, 1f), new Color(0.9f, 0.75f, 0.2f, 1f), new Color(0.8f, 0.2f, 0.15f, 1f), new Color(0.2f, 0.45f, 0.8f, 1f) };
+                // baskets of plumes sorted by colour along the left wall
+                for (int k = 0; k < 4; k++)
+                {
+                    var at = hs.TransformPoint(new Vector3(-hw + t + 0.45f, 0f, 1.0f + k * 1.2f));
+                    s.Round("PlumeBasket", Lit(CityTex.Wood(), C(190, 150, 90)), hs, at, 0.35f, 0.4f, 12, 1f, false);
+                    for (int f = 0; f < 5; f++)
+                    {
+                        var fe = s.Piece("Plume", Meshes.Quad(0.12f, 0.6f, 0.3f), Lit(null, plume[k]), hs);
+                        fe.transform.position = at + new Vector3(0f, 0.35f, 0f); fe.transform.rotation = hs.rotation * Quaternion.Euler(0f, f * 36f, (f - 2) * 9f);
+                    }
+                }
+                // the half-made headdress on a stand in the middle
+                var stand = hs.TransformPoint(new Vector3(0.5f, 0f, d * 0.5f));
+                s.Round("HeaddressStand", s.mWood, hs, stand, 0.08f, 1.3f, 8, 1f);
+                s.Round("HeaddressBand", s.mGold, hs, stand + new Vector3(0f, 1.3f, 0f), 0.22f, 0.1f, 14, 1f, false);
+                for (int k = 0; k < 9; k++)
+                {
+                    var fe = s.Piece("HeaddressPlume", Meshes.Quad(0.14f, 0.8f, 0.4f), Lit(null, plume[k % 3 == 0 ? 0 : k % 3 == 1 ? 1 : 2]), hs);
+                    fe.transform.position = stand + new Vector3(0f, 1.38f, 0f); fe.transform.rotation = hs.rotation * Quaternion.Euler(0f, 0f, (k - 4) * 14f);
+                }
+                s.LBlock("Worktable", s.mWood, hs, hw - t - 1.4f, hw - t - 0.2f, 0f, 0.8f, d - t - 2.2f, d - t - 0.6f, 1f, true);
+            }
+
+            public static void Jeweller(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t)
+            {
+                var jade = s.mJade ?? Lit(null, C(60, 150, 110));
+                // a little clay furnace with a glowing mouth, a bench with jade pieces and gold, a locked chest
+                var furnace = s.Piece("Furnace", Meshes.Rock(0.6f, 930, 0.05f), Lit(CityTex.Plaster(), C(140, 86, 60)), hs);
+                furnace.transform.localPosition = new Vector3(hw - t - 0.8f, 0.45f, d - t - 0.8f);
+                var glow = s.Piece("FurnaceMouth", Meshes.Quad(0.3f, 0.22f, 0f), Unlit(null, new Color(1f, 0.6f, 0.2f, 1f), 2003), hs);
+                glow.transform.localPosition = new Vector3(hw - t - 0.8f, 0.3f, d - t - 1.42f); glow.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+                s.LBlock("JewelBench", s.mWood, hs, -hw + t + 0.2f, -hw + t + 1.0f, 0f, 0.8f, 1.0f, d - t - 0.6f, 1f, true);
+                for (int k = 0; k < 7; k++)
+                {
+                    var piece = s.Piece(k % 2 == 0 ? "Jade" : "Gold", Meshes.Rock(0.05f + (k % 3) * 0.02f, 940 + k, 0.2f), k % 2 == 0 ? jade : s.mGold, hs);
+                    piece.transform.localPosition = new Vector3(-hw + t + 0.6f, 0.84f, 1.3f + k * 0.5f);
+                }
+                s.LBlock("Chest", Lit(CityTex.Wood(), C(110, 70, 40)), hs, -0.5f, 0.5f, 0f, 0.55f, d - t - 0.7f, d - t - 0.1f, 1f, true);
+                s.LBlock("ChestBand", s.mGold, hs, -0.52f, 0.52f, 0.3f, 0.36f, d - t - 0.72f, d - t - 0.08f, 1f);
+            }
+
+            public static void Jasper(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
+            {
+                // a writer's home: quills in a jar, ink, stacks of paper, a row of letters on a string, a hat and cloak by the door
+                s.Round("QuillJar", Lit(CityTex.Plaster(), C(170, 120, 80)), hs, hs.TransformPoint(new Vector3(tx - 0.3f, 0.8f, d - t - 1.0f)), 0.07f, 0.14f, 8, 1f, false);
+                for (int k = 0; k < 4; k++)
+                {
+                    var q = s.Piece("Quill", Meshes.Quad(0.05f, 0.4f, 0.2f), Lit(null, k % 2 == 0 ? C(240, 236, 226) : C(60, 120, 100)), hs);
+                    q.transform.position = hs.TransformPoint(new Vector3(tx - 0.3f, 0.9f, d - t - 1.0f)); q.transform.rotation = hs.rotation * Quaternion.Euler(0f, k * 45f, (k - 1.5f) * 10f);
+                }
+                s.LBlock("PaperStack", Lit(CityTex.Plaster(), C(244, 232, 205)), hs, tx + 0.05f, tx + 0.45f, 0.8f, 0.95f, d - t - 1.4f, d - t - 0.9f, 1f);
+                s.LBlock("String", Lit(null, C(150, 130, 100)), hs, -hw + t + 0.3f, hw - t - 0.3f, h - 1.0f, h - 0.98f, 1.2f, 1.22f, 1f);
+                for (int k = 0; k < 6; k++)
+                {
+                    var lt = s.Piece("PinnedLetter", Meshes.Quad(0.22f, 0.3f, -0.15f), Lit(CityTex.Plaster(), C(240, 230, 205)), hs);
+                    lt.transform.localPosition = new Vector3(-hw + t + 0.6f + k * (2f * hw - 2f * t - 1.2f) / 5f, h - 1.0f, 1.21f);
+                }
+                var hat = s.Piece("WideHat", Meshes.Cylinder(0.32f, 0.06f, 16, 1f), Lit(CityTex.Cloth(), C(60, 50, 44)), hs);
+                hat.transform.localPosition = new Vector3(hw - t - 0.3f, 1.75f, 0.6f);
             }
 
             public static void Ozric(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)

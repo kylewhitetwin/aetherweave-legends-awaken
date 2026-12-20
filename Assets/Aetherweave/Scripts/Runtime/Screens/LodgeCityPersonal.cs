@@ -423,10 +423,13 @@ namespace Aetherweave
                 Block("CausewayWallS", mStone, st, cuts[k], cuts[k + 1], 0f, 0.5f, CwZ0, CwZ0 + 0.3f, 2f);
                 Barrier(cuts[k], cuts[k + 1], 0f, 1.6f, CwZ0 - 0.3f, CwZ0);
             }
-            Block("CausewayWallN", mStone, st, ShoreX, -53.2f, 0f, 0.5f, CwZ1 - 0.3f, CwZ1, 2f);
-            Block("CausewayWallN", mStone, st, -51.6f, CwX1, 0f, 0.5f, CwZ1 - 0.3f, CwZ1, 2f);
-            Barrier(ShoreX, -53.2f, 0f, 1.6f, CwZ1, CwZ1 + 0.3f);
-            Barrier(-51.6f, CwX1, 0f, 1.6f, CwZ1, CwZ1 + 0.3f);
+            // the north wall, open at the canoe pier and at the two humped bridges up into the feather-workers' quarter
+            float[] cutsN = { ShoreX, -128f, -124f, -104f, -100f, -53.2f, -51.6f, CwX1 };
+            for (int k = 0; k + 1 < cutsN.Length; k += 2)
+            {
+                Block("CausewayWallN", mStone, st, cutsN[k], cutsN[k + 1], 0f, 0.5f, CwZ1 - 0.3f, CwZ1, 2f);
+                Barrier(cutsN[k], cutsN[k + 1], 0f, 1.6f, CwZ1, CwZ1 + 0.3f);
+            }
             for (float x = -82f; x > ShoreX + 10f; x -= 32f)
                 for (int side = -1; side <= 1; side += 2)
                 {
