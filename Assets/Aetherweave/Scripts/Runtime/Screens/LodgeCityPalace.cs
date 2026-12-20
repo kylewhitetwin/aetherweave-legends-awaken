@@ -982,7 +982,7 @@ namespace Aetherweave
         {
             var reliefTex = PalaceTex.Relief();
             var relief = RenderKit.Lit(reliefTex, C(206, 190, 166), 0.12f);
-            RenderKit.Bump(relief, RenderKit.NormalFrom(reliefTex, 5f), 1.6f);
+            RenderKit.Bump(relief, CityTex.LoadNormal("stone_relief") ?? RenderKit.NormalFrom(reliefTex, 5f), 1.6f);   // the artist's version gets its normal map from the Graphics menu
             var glow = GlowMat();
             foreach (var c in new[] { new Vector3(PX0, 0f, PZ1), new Vector3(PX1, 0f, PZ1), new Vector3(PX0, 0f, PZ0), new Vector3(PX1, 0f, PZ0) })
             {

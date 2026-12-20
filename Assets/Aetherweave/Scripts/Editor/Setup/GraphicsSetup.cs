@@ -341,6 +341,10 @@ namespace Aetherweave.EditorTools
         }
 #endif
 
+        /// <summary>The lodge surfaces that take a normal map (LodgeCityScreen.Surface's names, and the palace's carved stone).</summary>
+        static readonly string[] NormalMapped = { "stone_block_wall", "temple_stone_dark", "plaza_stone", "stone_paving", "plaster_wall", "fret_trim",
+                                                   "roof_red", "gold_leaf", "wood_planks", "banner_fabric_red", "door_wood_carved", "grass_chinampa", "stone_relief" };
+
         /// <summary>Makes nrm_&lt;name&gt;.png (a normal map from the picture's brightness, wrapping at the edges) for every
         /// tex_&lt;name&gt;.png in the 3D Lodge's texture folder. Existing ones are kept unless redo.</summary>
         static int MakeLodgeNormals(bool redo)
@@ -350,7 +354,7 @@ namespace Aetherweave.EditorTools
             foreach (var file in Directory.GetFiles(LodgeTextures, "tex_*.png"))
             {
                 string name = Path.GetFileNameWithoutExtension(file).Substring(4);
-                if (name.StartsWith("pano_") || name.StartsWith("water") || name.StartsWith("foliage")) continue;   // no relief on these
+                if (System.Array.IndexOf(NormalMapped, name) < 0) continue;   // only surfaces that use one (each adds to the build)
                 string outPath = LodgeTextures + "/nrm_" + name + ".png";
                 if (!redo && File.Exists(outPath)) continue;
                 var src = new Texture2D(2, 2, TextureFormat.RGBA32, false);
