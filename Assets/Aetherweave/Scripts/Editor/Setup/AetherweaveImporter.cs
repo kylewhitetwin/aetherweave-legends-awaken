@@ -16,6 +16,9 @@ namespace Aetherweave.EditorTools
         /// <summary>Story art for named people who are not heroes (Itzel, Balam...), loaded as sprites while a scene plays.</summary>
         public const string CastRoot = "Assets/Aetherweave/Resources/Story/Cast";
 
+        /// <summary>Costume art, loaded at run time by CharacterData: Portraits (menus, battle), Full (cut-out full body), Sheets (reference sheets).</summary>
+        public const string CostumeRoot = "Assets/Aetherweave/Resources/Costumes";
+
         void OnPreprocessTexture()
         {
             if (assetPath.StartsWith(CityTexRoot))
@@ -32,13 +35,14 @@ namespace Aetherweave.EditorTools
                 ct.textureCompression = TextureImporterCompression.Compressed;
                 return;
             }
-            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot)) return;
+            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(CostumeRoot)) return;
             var ti = (TextureImporter)assetImporter;
             ApplySettings(ti, assetPath);
         }
 
         public static bool NeedsReadable(string path)
         {
+            if (path.Contains("/Costumes/Full/") || path.Contains("/Costumes/Sheets/")) return false;   // big pictures stay compressed
             return path.Contains("/Portraits/") || path.Contains("/BattleArt/") || path.Contains("/Enemies/") || path.Contains("/Costumes/");
         }
 

@@ -84,7 +84,49 @@ namespace Aetherweave
                 foreach (var r in Unlocks.Rules) if (!Save.unlockSeen.Contains(r.feature.ToString())) Save.unlockSeen.Add(r.feature.ToString());
                 changed = true;
             }
+            if (FixCostumes()) changed = true;
             if (changed) Commit();
+        }
+
+        // ---------- costumes ----------
+
+        /// <summary>Whether a hero's costume can be worn: the default outfit always; others once owned (event rewards), or all of them in test mode.</summary>
+        public static bool CostumeOpen(CharacterData c, int costume)
+        {
+            if (costume == 0) return true;
+            if (c == null || c.Costume(costume) == null) return false;
+            if (TestMode.On) return true;
+            return Save != null && Save.costumesOwned != null && Save.costumesOwned.Contains(c.CostumeKey(costume));
+        }
+
+        /// <summary>The costume a hero wears, or 0 if what's saved isn't open (test mode ended, art removed).</summary>
+        public static int Wearing(CharacterData c, HeroSave h) { return h != null && CostumeOpen(c, h.costume) ? h.costume : 0; }
+
+        /// <summary>Puts heroes back in their default outfit when the saved costume isn't open. Returns true if any changed.</summary>
+        public static bool FixCostumes()
+        {
+            if (Save == null || DB == null) return false;
+            bool changed = false;
+            foreach (var h in Save.heroes)
+                if (h.costume != 0 && !CostumeOpen(DB.Character(h.id), h.costume)) { h.costume = 0; changed = true; }
+            return changed;
+        }
+
+        /// <summary>Gives a costume ("hero id/costume id"). Returns its reward text, or null if there is no such costume.</summary>
+        public static string GrantCostume(string key)
+        {
+            if (string.IsNullOrEmpty(key) || Save == null) return null;
+            int slash = key.IndexOf('/');
+            var c = slash > 0 ? DB.Character(key.Substring(0, slash)) : null;
+            if (c == null) return null;
+            for (int i = 1; i < c.CostumeCount; i++)
+            {
+                if (c.CostumeKey(i) != key) continue;
+                if (Save.costumesOwned == null) Save.costumesOwned = new List<string>();
+                if (!Save.costumesOwned.Contains(key)) Save.costumesOwned.Add(key);
+                return "New costume: " + c.CostumeName(i) + " for " + c.ShortName;
+            }
+            return null;
         }
 
         /// <summary>Replaces the whole save (restoring a backup), then reloads it so migrations run.</summary>

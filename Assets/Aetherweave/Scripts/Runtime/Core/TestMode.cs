@@ -48,6 +48,7 @@ namespace Aetherweave
                 PlayerPrefs.SetInt(Key, 0);
                 PlayerPrefs.DeleteKey(BackupKey);
                 PlayerPrefs.Save();
+                Game.FixCostumes();   // costumes test mode opened lock again
                 Game.Commit();
             }
         }

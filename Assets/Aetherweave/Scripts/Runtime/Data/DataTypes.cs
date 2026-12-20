@@ -28,7 +28,7 @@ namespace Aetherweave
     // Armory, Gear and AwakeningShard are retired and unused. They stay as placeholders because assets store these enums as numbers:
     // removing them would renumber every value after them.
     public enum ShopSection { Deals, Armory, Summoning, Supplies, Exchange, TotemHall }
-    public enum ShopItemKind { Gems, Gold, SummonTicket, Gear, XpTonic, BondTreat, AwakeningShard, Selector, StaminaDrink, EventCurrency, SkillScroll, ElderTome, FangCrystal, Totem3, Totem4, Totem5, Moonglint, Selector4 }
+    public enum ShopItemKind { Gems, Gold, SummonTicket, Gear, XpTonic, BondTreat, AwakeningShard, Selector, StaminaDrink, EventCurrency, SkillScroll, ElderTome, FangCrystal, Totem3, Totem4, Totem5, Moonglint, Selector4, Costume }
     public enum TowerRule { None, MaxRarity, SingleElement }
     public enum MoveKind { Attack, Skill, Ultimate }
     public enum EventMissionKind { Battle, Story, Trial }
@@ -262,14 +262,21 @@ namespace Aetherweave
         [TextArea(2, 4)] public string description;
     }
 
+    /// <summary>An alternate outfit. Costumes are owned through event rewards (SaveData.costumesOwned, "hero id/costume id");
+    /// test mode opens them all. Looks only: no stat changes.</summary>
     [Serializable]
     public class CostumeData
     {
+        [Tooltip("The art key: Resources/Costumes/Portraits, Full and Sheets hold <hero id>_<this id>. Also the owned-costume key. Empty for a hand-made costume (its name is the key).")]
+        public string id;
         public string name = "New Costume";
-        [Tooltip("Full replacement art. Leave empty to recolour the default portrait with the tint.")]
+        [Tooltip("Hand-made replacement portrait. Leave empty to use the art from the id, or (with no id art) to recolour the default portrait with the tint.")]
         public Sprite portrait;
         public Color tint = Color.white;
-        public int bondRequired = 3;
+        [Tooltip("Set by content updates: the costume has a reference sheet in Resources/Costumes/Sheets.")]
+        public bool hasSheet;
+        [NonSerialized] public bool artLoaded;
+        [NonSerialized] public Sprite idPortrait, idFull;
     }
 
     [Serializable]

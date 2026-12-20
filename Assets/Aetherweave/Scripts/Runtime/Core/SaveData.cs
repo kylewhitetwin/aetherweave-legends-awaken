@@ -107,6 +107,8 @@ namespace Aetherweave
         public List<string> readStories = new List<string>();
         /// <summary>3D Lodge invitation choices, "hero/outing/n=answer" (n counts the choices in that scene from 1; answer 1 or 2). The latest play of a scene wins.</summary>
         public List<string> sceneChoices = new List<string>();
+        /// <summary>Costumes the player owns, "hero id/costume id" (given by event rewards).</summary>
+        public List<string> costumesOwned = new List<string>();
         public List<string> seenIntros = new List<string>();
         public List<string> history = new List<string>();
         /// <summary>Weapon ids from the Fangforge banner, newest first (up to 60). Shown in its Rates and history.</summary>

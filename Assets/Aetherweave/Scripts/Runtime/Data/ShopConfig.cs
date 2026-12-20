@@ -23,6 +23,8 @@ namespace Aetherweave
         public int lifetimeLimit;
         public Sprite icon;
         public bool enabled = true;
+        [Tooltip("Costume items only: the costume to give, \"hero id/costume id\" (e.g. kael/ronin-ashwalker). Give it a Lifetime Limit of 1.")]
+        public string costume;
     }
 
     /// <summary>Who runs one shop counter (section), with their own greeting and thank-you lines.</summary>

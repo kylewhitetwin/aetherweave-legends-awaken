@@ -334,7 +334,7 @@ namespace Aetherweave.EditorTools
         void StoreGUI()
         {
             var arr = so.FindProperty("store");
-            EditorGUILayout.HelpBox("Prices are in " + ev.currencyName + "s. Lifetime Limit is the limit for the whole event (0 = no limit). Kind decides what the item gives; Gear uses the gear fields.", MessageType.None);
+            EditorGUILayout.HelpBox("Prices are in " + ev.currencyName + "s. Lifetime Limit is the limit for the whole event (0 = no limit). Kind decides what the item gives; Gear uses the gear fields; Costume gives the costume named in Costume (hero id/costume id, e.g. kael/ronin-ashwalker) and shows its portrait when there is no icon.", MessageType.None);
             EditorGUILayout.BeginHorizontal();
             EditorGUILayout.BeginVertical(GUILayout.Width(300));
             listScroll = EditorGUILayout.BeginScrollView(listScroll);

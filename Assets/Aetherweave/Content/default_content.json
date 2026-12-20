@@ -24,7 +24,17 @@
    ],
    "outfit": "#b81f2c",
    "outfit2": "#86121e",
-   "reach": "Melee"
+   "reach": "Melee",
+   "costumes": [
+    {
+     "id": "eclipse-herald",
+     "name": "Eclipse Herald"
+    },
+    {
+     "id": "sun-festival-dancer",
+     "name": "Sun Festival Dancer"
+    }
+   ]
   },
   {
    "id": "hildergrant",
@@ -51,7 +61,17 @@
    "outfit": "#2b1e1a",
    "outfit2": "#9e1d22",
    "reach": "Ranged",
-   "skillRow": "Snipe"
+   "skillRow": "Snipe",
+   "costumes": [
+    {
+     "id": "fortune-teller-mystic",
+     "name": "Fortune Teller Mystic"
+    },
+    {
+     "id": "western-cowboy",
+     "name": "Western Cowboy"
+    }
+   ]
   },
   {
    "id": "bartholomew",
@@ -77,7 +97,17 @@
    ],
    "outfit": "#1f2f6b",
    "outfit2": "#16224f",
-   "reach": "Melee"
+   "reach": "Melee",
+   "costumes": [
+    {
+     "id": "aztec-thorn-emperor",
+     "name": "Aztec Thorn Emperor"
+    },
+    {
+     "id": "winter-briar-king",
+     "name": "Winter Briar King"
+    }
+   ]
   },
   {
    "id": "elden",
@@ -103,7 +133,17 @@
    ],
    "outfit": "#1f4a34",
    "outfit2": "#e9e1cc",
-   "reach": "Ranged"
+   "reach": "Ranged",
+   "costumes": [
+    {
+     "id": "chinese-physician",
+     "name": "Chinese Physician"
+    },
+    {
+     "id": "sun-festival-healer",
+     "name": "Sun Festival Healer"
+    }
+   ]
   },
   {
    "id": "durgan",
@@ -131,7 +171,17 @@
    "outfit2": "#6b4a2a",
    "reach": "Melee",
    "skillRow": "Sweep",
-   "ultRow": "Sweep"
+   "ultRow": "Sweep",
+   "costumes": [
+    {
+     "id": "aztec-usurper",
+     "name": "Aztec Usurper"
+    },
+    {
+     "id": "pirate-marauder",
+     "name": "Pirate Marauder"
+    }
+   ]
   },
   {
    "id": "caelum",
@@ -157,7 +207,21 @@
    ],
    "outfit": "#2a1838",
    "outfit2": "#6a2fa8",
-   "reach": "Melee"
+   "reach": "Melee",
+   "costumes": [
+    {
+     "id": "spanish-matador",
+     "name": "Spanish Matador"
+    },
+    {
+     "id": "sun-festival-dancer",
+     "name": "Sun Festival Dancer"
+    },
+    {
+     "id": "winter-waltz-sovereign",
+     "name": "Winter Waltz Sovereign"
+    }
+   ]
   },
   {
    "id": "aurelian",
@@ -183,7 +247,17 @@
    ],
    "outfit": "#f2f4fa",
    "outfit2": "#2a6ab8",
-   "reach": "Melee"
+   "reach": "Melee",
+   "costumes": [
+    {
+     "id": "aztec-sea-emperor",
+     "name": "Aztec Sea Emperor"
+    },
+    {
+     "id": "pirate-king",
+     "name": "Pirate King"
+    }
+   ]
   },
   {
    "id": "vesper",
@@ -210,7 +284,17 @@
    "outfit": "#141018",
    "outfit2": "#3a1858",
    "reach": "Melee",
-   "skillRow": "Snipe"
+   "skillRow": "Snipe",
+   "costumes": [
+    {
+     "id": "aztec-eclipse-priest",
+     "name": "Aztec Eclipse Priest"
+    },
+    {
+     "id": "winter-eclipse-sovereign",
+     "name": "Winter Eclipse Sovereign"
+    }
+   ]
   },
   {
    "id": "kael",
@@ -237,7 +321,17 @@
    "outfit": "#1e1e28",
    "outfit2": "#a8281e",
    "reach": "Melee",
-   "ultRow": "Sweep"
+   "ultRow": "Sweep",
+   "costumes": [
+    {
+     "id": "aztec-ember-duelist",
+     "name": "Aztec Ember Duelist"
+    },
+    {
+     "id": "ronin-ashwalker",
+     "name": "Ronin Ashwalker"
+    }
+   ]
   },
   {
    "id": "brannoc",
@@ -263,7 +357,21 @@
    ],
    "outfit": "#3c5a2c",
    "outfit2": "#5a3a22",
-   "reach": "Melee"
+   "reach": "Melee",
+   "costumes": [
+    {
+     "id": "quarry-mason",
+     "name": "Quarry Mason"
+    },
+    {
+     "id": "spanish-siege-captain",
+     "name": "Spanish Siege Captain"
+    },
+    {
+     "id": "temple-door-keeper",
+     "name": "Temple Door Keeper"
+    }
+   ]
   },
   {
    "id": "rowan",
@@ -289,7 +397,17 @@
    ],
    "outfit": "#e8e0c8",
    "outfit2": "#4a8a4a",
-   "reach": "Ranged"
+   "reach": "Ranged",
+   "costumes": [
+    {
+     "id": "blacksmiths-apprentice",
+     "name": "Blacksmith's Apprentice"
+    },
+    {
+     "id": "cherry-blossom-monk",
+     "name": "Cherry Blossom Monk"
+    }
+   ]
   },
   {
    "id": "marrek",
@@ -317,7 +435,17 @@
    "outfit2": "#c8a050",
    "reach": "Melee",
    "attackRow": "Pierce",
-   "skillRow": "Pierce"
+   "skillRow": "Pierce",
+   "costumes": [
+    {
+     "id": "lantern-boatman",
+     "name": "Lantern Boatman"
+    },
+    {
+     "id": "tide-admiral",
+     "name": "Tide Admiral"
+    }
+   ]
   },
   {
    "id": "lucien",
@@ -348,7 +476,17 @@
    "outfit": "#e8e4dc",
    "outfit2": "#b02a3a",
    "reach": "Melee",
-   "attackRow": "Pierce"
+   "attackRow": "Pierce",
+   "costumes": [
+    {
+     "id": "aztec-dawn-lancer",
+     "name": "Aztec Dawn Lancer"
+    },
+    {
+     "id": "spanish-lancer",
+     "name": "Spanish Lancer"
+    }
+   ]
   },
   {
    "id": "noct",
@@ -374,7 +512,17 @@
    ],
    "outfit": "#160f20",
    "outfit2": "#5a1430",
-   "reach": "Ranged"
+   "reach": "Ranged",
+   "costumes": [
+    {
+     "id": "aztec-warrior-bard",
+     "name": "Aztec Warrior Bard"
+    },
+    {
+     "id": "sun-festival-mourner",
+     "name": "Sun Festival Mourner"
+    }
+   ]
   },
   {
    "id": "ishan",
@@ -400,7 +548,17 @@
    ],
    "outfit": "#1a3a6a",
    "outfit2": "#d8e4f4",
-   "reach": "Ranged"
+   "reach": "Ranged",
+   "costumes": [
+    {
+     "id": "chinese-astronomer",
+     "name": "Chinese Astronomer"
+    },
+    {
+     "id": "pirate-navigator",
+     "name": "Pirate Navigator"
+    }
+   ]
   },
   {
    "id": "griff",
@@ -426,7 +584,17 @@
    ],
    "outfit": "#3a2420",
    "outfit2": "#8a2a1a",
-   "reach": "Melee"
+   "reach": "Melee",
+   "costumes": [
+    {
+     "id": "aztec-blood-priest",
+     "name": "Aztec Blood Priest"
+    },
+    {
+     "id": "punk-riot",
+     "name": "Punk Riot"
+    }
+   ]
   },
   {
    "id": "thane",
@@ -454,7 +622,17 @@
    "outfit2": "#8a6a45",
    "reach": "Melee",
    "hpMod": 1.08,
-   "ultStrike": 2.0
+   "ultStrike": 2.0,
+   "costumes": [
+    {
+     "id": "sun-temple-elder",
+     "name": "Sun Temple Elder"
+    },
+    {
+     "id": "winter-warden",
+     "name": "Winter Warden"
+    }
+   ]
   },
   {
    "id": "lumen",
@@ -480,7 +658,17 @@
    ],
    "outfit": "#3b2f6b",
    "outfit2": "#c9b8ff",
-   "reach": "Ranged"
+   "reach": "Ranged",
+   "costumes": [
+    {
+     "id": "comet-herald",
+     "name": "Comet Herald"
+    },
+    {
+     "id": "royal-court-minstrel",
+     "name": "Royal Court Minstrel"
+    }
+   ]
   },
   {
    "id": "garrick",
@@ -509,7 +697,17 @@
    "reach": "Melee",
    "attackRow": "Sweep",
    "atkMod": 1.08,
-   "ultStrike": 2.0
+   "ultStrike": 2.0,
+   "costumes": [
+    {
+     "id": "arena-pit-champion",
+     "name": "Arena Pit Champion"
+    },
+    {
+     "id": "molten-forge-lord",
+     "name": "Molten Forge Lord"
+    }
+   ]
   },
   {
    "id": "pip",
@@ -535,7 +733,17 @@
    ],
    "outfit": "#3a7a4a",
    "outfit2": "#c8a050",
-   "reach": "Melee"
+   "reach": "Melee",
+   "costumes": [
+    {
+     "id": "aztec-temple-guard",
+     "name": "Aztec Temple Guard"
+    },
+    {
+     "id": "pirate-cabin-mouse",
+     "name": "Pirate Cabin Mouse"
+    }
+   ]
   },
   {
    "id": "toma",
@@ -561,7 +769,17 @@
    ],
    "outfit": "#c87a2a",
    "outfit2": "#5a3a2a",
-   "reach": "Ranged"
+   "reach": "Ranged",
+   "costumes": [
+    {
+     "id": "aztec-sun-priest",
+     "name": "Aztec Sun Priest"
+    },
+    {
+     "id": "winter-lantern-bearer",
+     "name": "Winter Lantern Bearer"
+    }
+   ]
   },
   {
    "id": "bram",
@@ -588,7 +806,21 @@
    "outfit": "#7a1a1a",
    "outfit2": "#2a1a12",
    "reach": "Melee",
-   "ultRow": "Sweep"
+   "ultRow": "Sweep",
+   "costumes": [
+    {
+     "id": "pirate-brawler",
+     "name": "Pirate Brawler"
+    },
+    {
+     "id": "spanish-pit-fighter",
+     "name": "Spanish Pit Fighter"
+    },
+    {
+     "id": "aztec-pit-champion",
+     "name": "Aztec Pit Champion"
+    }
+   ]
   },
   {
    "id": "hector",
@@ -615,7 +847,17 @@
    "outfit": "#2a3a5a",
    "outfit2": "#1a2440",
    "reach": "Melee",
-   "attackRow": "Pierce"
+   "attackRow": "Pierce",
+   "costumes": [
+    {
+     "id": "conquistador-captain",
+     "name": "Conquistador Captain"
+    },
+    {
+     "id": "desert-caravan-guard",
+     "name": "Desert Caravan Guard"
+    }
+   ]
   },
   {
    "id": "reyn",
@@ -642,7 +884,17 @@
    "outfit": "#6a5a3a",
    "outfit2": "#3a5a3a",
    "reach": "Ranged",
-   "skillRow": "Pierce"
+   "skillRow": "Pierce",
+   "costumes": [
+    {
+     "id": "mirage-dancer",
+     "name": "Mirage Dancer"
+    },
+    {
+     "id": "night-hunter",
+     "name": "Night Hunter"
+    }
+   ]
   },
   {
    "id": "finn",
@@ -668,7 +920,17 @@
    ],
    "outfit": "#1a2a3a",
    "outfit2": "#2a6a8a",
-   "reach": "Melee"
+   "reach": "Melee",
+   "costumes": [
+    {
+     "id": "aztec-tide-warrior",
+     "name": "Aztec Tide Warrior"
+    },
+    {
+     "id": "pirate-captain",
+     "name": "Pirate Captain"
+    }
+   ]
   },
   {
    "id": "jasper",
@@ -695,7 +957,17 @@
    "outfit": "#3a2a4a",
    "outfit2": "#6a3a8a",
    "reach": "Ranged",
-   "skillRow": "Snipe"
+   "skillRow": "Snipe",
+   "costumes": [
+    {
+     "id": "aztec-temple-runner",
+     "name": "Aztec Temple Runner"
+    },
+    {
+     "id": "desert-courier",
+     "name": "Desert Courier"
+    }
+   ]
   },
   {
    "id": "ozric",
@@ -721,7 +993,17 @@
    ],
    "outfit": "#3a2a4a",
    "outfit2": "#5a3a7a",
-   "reach": "Ranged"
+   "reach": "Ranged",
+   "costumes": [
+    {
+     "id": "ancient-chinese",
+     "name": "Ancient Chinese"
+    },
+    {
+     "id": "conquistador-merchant",
+     "name": "Conquistador Merchant"
+    }
+   ]
   },
   {
    "id": "corin",
@@ -747,7 +1029,17 @@
    ],
    "outfit": "#c8553d",
    "outfit2": "#f2e3c6",
-   "reach": "Ranged"
+   "reach": "Ranged",
+   "costumes": [
+    {
+     "id": "plague-doctor",
+     "name": "Plague Doctor"
+    },
+    {
+     "id": "sun-festival-medic",
+     "name": "Sun Festival Medic"
+    }
+   ]
   },
   {
    "id": "kesh",
@@ -774,7 +1066,17 @@
    "outfit": "#d9a441",
    "outfit2": "#3b2a1a",
    "reach": "Ranged",
-   "skillRow": "Snipe"
+   "skillRow": "Snipe",
+   "costumes": [
+    {
+     "id": "brave-knight",
+     "name": "Brave Knight"
+    },
+    {
+     "id": "vampire",
+     "name": "Vampire"
+    }
+   ]
   }
  ],
  "enemies": [
