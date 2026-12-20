@@ -113,9 +113,9 @@ The plot, cast and plans live in the Claude Doc **"Aetherweave story bible — n
 - **Bond Gifts** (lodge only, Interact > Gifts): Honey Treat (`ShopConfig.treatBond`, +60) or the gold gift (`GameDatabase.giftCost` 600 / `giftBond` +35). No favourite gifts. Wild Tonics are EXP only.
 
 ## Test mode (development only, REMOVE before release)
-- Settings > Testing > Test mode (`Core/TestMode.cs`). While on, it keeps Aether Gems, Gold, Summon Tickets, Fang Crystals, Forge Embers, Skill Scrolls, Skill Tomes and Wild Tonics at 999,999: `GameRoot.Update` calls `TestMode.TopUp` every frame. Lodge hearts have no daily limit (`Game.HeartsLeftToday`/`PetsLeft`).
+- Settings > Testing > Test mode (`Core/TestMode.cs`). While on, it keeps Aether Gems, Gold, Summon Tickets, Fang Crystals, Forge Embers, Skill Scrolls, Skill Tomes and Wild Tonics at 999,999: `GameRoot.Update` calls `TestMode.TopUp` every frame. Lodge hearts have no daily limit (`Game.HeartsLeftToday`/`PetsLeft`), and 3D Lodge invitations have no once-a-day limit (`LodgeCityInvites.InvitedToday`).
 - Turning it on backs up the real amounts in PlayerPrefs (`aw.test.backup`); turning it off restores them. A red TEST MODE badge shows under the top bar.
-- To remove it, delete `TestMode.cs` and every line marked `TEST MODE (remove before release)` in `GameRoot.cs` and `Game.cs`.
+- To remove it, delete `TestMode.cs` and every line marked `TEST MODE (remove before release)` in `GameRoot.cs`, `Game.cs` and `LodgeCityInvites.cs`.
 
 ## 3D Lodge (Beta): plan agreed 19 Dec 2026, stage 1 built
 - **Stage 1, built 19 Dec and not yet seen in Unity:** `Screens/LodgeCityScreen.cs` (`ScreenId.Lodge3D`, gated by `Feature.Interact`), opened by the gold "3D Lodge (Beta)" button on the lodge panel (`InteractRoomScreen`).

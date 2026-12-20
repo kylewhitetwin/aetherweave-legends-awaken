@@ -53,7 +53,7 @@ namespace Aetherweave
         static readonly Dictionary<string, Dictionary<string, HangLine[]>> InviteScenes = BuildInviteScenes();   // LodgeInviteScenes.cs
 
         static string InviteKey { get { return "aw.lodge3d.invite." + DateTime.Now.ToString("yyyyMMdd"); } }
-        static bool InvitedToday { get { return PlayerPrefs.HasKey(InviteKey); } }
+        static bool InvitedToday { get { return !TestMode.On && PlayerPrefs.HasKey(InviteKey); } }   // TEST MODE (remove before release): no daily invitation limit
 
         Button inviteBtn;
         bool inviteActive;
