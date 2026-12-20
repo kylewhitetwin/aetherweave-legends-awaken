@@ -175,9 +175,9 @@ namespace Aetherweave
             Block("GateLintel", mStone, s, -5.4f, 5.4f, 5.2f, WallH + 1.5f, PZ1 - 1.1f, PZ1 + 1.1f, 2f);
             Block("GateFret", mFrieze, s, -5.45f, 5.45f, 6.2f, 7.0f, PZ1 - 1.15f, PZ1 + 1.15f, 0.7f, false);
             Block("GateSun", mGold, s, -0.7f, 0.7f, 7.1f, 8.3f, PZ1 - 1.2f, PZ1 - 1.1f, 1f, false);
-            Block("GateDoors", mDarkDoor, s, -4.2f, 4.2f, 0f, 5.2f, PZ1 - 0.2f, PZ1 + 0.2f, 1.5f);
-            Block("GateBand", mGold, s, -4.2f, 4.2f, 2.4f, 2.6f, PZ1 - 0.28f, PZ1 - 0.2f, 1f, false);
-            AddAct("Look at the north gate", new Vector3(0f, TerraceY, PZ1 - 2f), 2.6f, () => GameRoot.I.Toast("The north gate opens onto the city streets. Coming in a later update."));
+            // the doors stand open now (20 Dec): the North Causeway runs out to the city's North gate
+            Block("GateDoor", mDarkDoor, s, -4.2f, -3.9f, TerraceY, TerraceY + 5f, PZ1 - 4.4f, PZ1 - 0.6f, 1.5f);
+            Block("GateDoor", mDarkDoor, s, 3.9f, 4.2f, TerraceY, TerraceY + 5f, PZ1 - 4.4f, PZ1 - 0.6f, 1.5f);
         }
 
         /// <summary>A square corner tower, 6 m across and 12 m tall; the climbable one has a lookout at 9 m.</summary>
@@ -1223,6 +1223,7 @@ namespace Aetherweave
             if (lookCard != null && lookCard.gameObject.activeSelf && Time.unscaledTime > lookUntil) lookCard.gameObject.SetActive(false);
             UpdatePalaceLife(dt);
             UpdateCritters(dt);
+            UpdateWaterGates(dt);
             if (huitzi != null && huitzi.gameObject.activeInHierarchy)
             {
                 float t = Time.time;

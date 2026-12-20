@@ -76,7 +76,7 @@ namespace Aetherweave
             if (id == "ozric" && hour >= 18 && hour < 21) { sp = new SpotDef(-56.4f, 0f, -77.6f, 180f, 0.4f ); return true; }
             if (id == "toma" && hour >= 9 && hour < 12) { sp = new SpotDef(-113.4f, 0f, -118.2f, 0f, 0.4f ); return true; }
             // Linden waters his herb garden in the west fields early in the morning (5:00 to 7:59)
-            if (id == "rowan" && hour >= 5 && hour < 8) { sp = new SpotDef(-161.6f, 0f, -29f, 270f, 0.5f ); return true; }
+            if (id == "rowan" && hour >= 5 && hour < 8) { sp = new SpotDef(-201.6f, 0f, -29f, 270f, 0.5f ); return true; }
             // Hector closes up the gate at dusk (17:00 to 19:59) in his warden's room in the gatehouse
             if (id == "hector" && hour >= 17 && hour < 20) { sp = new SpotDef(-9.6f, 0f, -49.6f, 90f, 0.4f ); return true; }
             // Bram trains in his yard on the mainland at dawn (5:00 to 7:59)

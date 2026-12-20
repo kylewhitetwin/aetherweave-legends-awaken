@@ -924,7 +924,7 @@ namespace Aetherweave
             if (Mathf.Abs(p.x) < 62f + pad && p.z > 28f - pad && p.z < 118f + pad) return true;   // the palace precinct and the canoe route round it
             if ((new Vector2(p.x, p.z) - new Vector2(ReynIsle.x, ReynIsle.z)).magnitude < 24f + pad) return true;   // Reyn's islet
             if (p.x < -30f && p.x > -62f && p.z < -16f && p.z > -46f) return true;                                  // and his canoe's way out
-            if (Mathf.Abs(p.x) > 155f - pad) return true;   // the chinampas start at 155 (moved out 20 Dec for the city quarters)
+            if (Mathf.Abs(p.x) > 195f - pad) return true;   // the chinampas start at 195, beyond the city walls (20 Dec)
             if (p.x > 40f && p.z > -32f - pad && p.z < 8f + pad) return true;   // the canoe lane out to the fields
             if (p.x < -48f && p.z > -21f - pad && p.z < -10f + pad) return true;   // the West Causeway and the canoe beside it
             if (p.x > -156f && p.x < -40f && p.z > -146f && p.z < -22f) return true;   // the potters' quarter
@@ -959,6 +959,7 @@ namespace Aetherweave
             BuildQuarterNW(root);
             BuildQuarterSE(root);
             BuildQuarterNE(root);
+            BuildWallsAndGates(root);
 
             // smaller pyramids and a ring of houses on islands around the palace
             // (the south-west pyramid is now the potters' quarter's own, LodgeCityQuarters)
@@ -1009,7 +1010,7 @@ namespace Aetherweave
                 for (int row = 0; row < 7; row++)
                     for (int col = 0; col < 5; col++)
                     {
-                        float x = side * (165f + col * 26f);
+                        float x = side * (205f + col * 26f);   // outside the city walls (moved out 20 Dec)
                         float z = -90f + row * 30f;
                         if (side < 0 && row == 2 && col == 0) continue;   // Linden's herb garden stands here (LodgeCityPersonal)
                         Block("Chinampa", (row + col) % 3 == 0 ? crop : field, far, x - 10f, x + 10f, -1.8f, -1.2f, z - 11f, z + 11f, 4f, false);
@@ -1347,7 +1348,7 @@ namespace Aetherweave
             // the temple plaza's edges (open where the causeway arrives)
             Barrier(-36.3f, -36f, 0f, 1.6f, -110f, -86f); Barrier(-36.3f, -36f, 0f, 1.6f, -82f, -46f);   // open at the two bridges to the potters' quarter
             Barrier(36f, 36.3f, 0f, 1.6f, -110f, -58f); Barrier(36f, 36.3f, 0f, 1.6f, -54f, -46f);   // open at the two bridges to the stonemasons' quarter
-            Barrier(-36f, 36f, 0f, 1.6f, -114.3f, -114f);
+            Barrier(-36f, -2f, 0f, 1.6f, -114.3f, -114f); Barrier(2f, 36f, 0f, 1.6f, -114.3f, -114f);   // open at the South Causeway
             Barrier(-36f, -4.6f, 0f, 1.6f, -46f, -45.7f); Barrier(4.6f, 36f, 0f, 1.6f, -46f, -45.7f);
             // the strip of paving south of the courtyard wall, and the market's and the streets' edges beside it
             Barrier(-20f, -4.6f, 0f, 1.6f, -22.3f, -22f); Barrier(4.6f, 20f, 0f, 1.6f, -22.3f, -22f);
@@ -1427,9 +1428,10 @@ namespace Aetherweave
                 new Dest { name = "Sunwheel Room", at = new Vector3(0, TempleTop + 0.05f, TZ + 5f), yaw = 180f, open = true },
                 new Dest { name = "The Feather-workers' Quarter", at = new Vector3(-112f, 0.05f, 100f), yaw = 90f, open = true },
                 new Dest { name = "The Stonemasons' Quarter", at = new Vector3(88f, 0.05f, -92f), yaw = 90f, open = true },
+                new Dest { name = "The West Gate", at = new Vector3(-176f, 0.05f, -16.25f), yaw = 270f, open = true },
                 new Dest { name = "The Fishers' Quarter", at = new Vector3(98f, 0.05f, 148f), yaw = 0f, open = true },
                 new Dest { name = "The Potters' Quarter", at = new Vector3(-52.5f, 0.05f, -92f), yaw = 270f, open = true },
-                new Dest { name = "Linden's Herb Garden", at = new Vector3(-165.6f, 0.05f, -21f), yaw = 180f, open = true },
+                new Dest { name = "Linden's Herb Garden", at = new Vector3(-205.6f, 0.05f, -21f), yaw = 180f, open = true },
                 new Dest { name = "Bram's Training Yard", at = new Vector3(ShoreX - 4f, 0.05f, -16f), yaw = 270f, open = true },
                 new Dest { name = "The Market (coming soon)", open = false },
                 new Dest { name = "Streets and Canals (coming soon)", open = false },
@@ -1540,7 +1542,8 @@ namespace Aetherweave
             Block("EdgeS", mStoneDark, mk, 39.6f, MX1, 0f, 0.9f, MZ0, MZ0 + 0.4f, 1f);
             Block("EdgeN", mStoneDark, mk, MX0, MX1, 0f, 0.9f, MZ1 - 0.4f, MZ1, 1f);
             Block("EdgeE1", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, MZ0, -21.6f, 1f);
-            Block("EdgeE1b", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, -18.4f, -1.6f, 1f);   // the gap is the chinampa pier
+            Block("EdgeE1b", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, -18.4f, -10f, 1f);   // the gap below is the chinampa pier,
+            Block("EdgeE1b", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, -6f, -1.6f, 1f);     // and z -10..-6 the East Causeway
             Block("EdgeE2", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, 1.6f, 6f, 1f);    // open at z 6..10: the humped bridge to the fishers' quarter
             Block("EdgeE2", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, 10f, MZ1, 1f);
             Block("Pier", mWood, mk, MX1 - 0.4f, 47.6f, -1.2f, 0f, -1.5f, 1.5f, 1f);

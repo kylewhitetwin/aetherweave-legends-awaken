@@ -27,7 +27,7 @@ namespace Aetherweave
         static readonly Outing[] Outings =
         {
             new Outing { id = "tavern", name = "Share a meal at the tavern", place = "The Tavern", you = new Vector3(37f, 0f, 15.0f), youFace = 0f, him = new Vector3(37f, 0f, 17.6f), hisFace = 180f },
-            new Outing { id = "canoe", name = "Canoe out to the chinampa fields", place = "Chinampa Fields", you = new Vector3(150.7f, -1.45f, 0.2f), youFace = 90f, him = new Vector3(152.6f, -1.45f, 0.2f), hisFace = -90f },   // both in a canoe off the fields' landing (InviteBoat)
+            new Outing { id = "canoe", name = "Canoe out to the chinampa fields", place = "Chinampa Fields", you = new Vector3(200.05f, -1.45f, -16.2f), youFace = 90f, him = new Vector3(201.95f, -1.45f, -16.2f), hisFace = -90f },   // both in a canoe off the fields' landing (InviteBoat)
             new Outing { id = "ball", name = "A friendly ballgame", place = "Ballgame Court", dayOnly = true, you = new Vector3(32.5f, 0f, -77.6f), youFace = 180f, him = new Vector3(32.5f, 0f, -80.4f), hisFace = 0f },
             new Outing { id = "stars", name = "Stargazing from the gatehouse", place = "Gatehouse Lookout", nightOnly = true, you = new Vector3(-8.2f, 7f, -48.2f), youFace = 120f, him = new Vector3(-6.4f, 7f, -49.6f), hisFace = -60f },
             new Outing { id = "bath", name = "The bathhouse", place = "Bathhouse", bondNeeded = 3, you = new Vector3(-25.0f, 0f, -24.8f), youFace = 180f, him = new Vector3(-24.3f, 0f, -27.2f), hisFace = 0f },
@@ -47,7 +47,7 @@ namespace Aetherweave
             // night watch on the gatehouse lookout with Hector (approved 20 Dec)
             new Outing { id = "hector_watch", name = "Night watch with Hector", place = "Gatehouse Lookout", bondNeeded = 3, nightOnly = true, you = new Vector3(-8.2f, 7f, -48.2f), youFace = 120f, him = new Vector3(-6.4f, 7f, -49.6f), hisFace = -60f },
             // the night garden with Linden, in his herb garden in the west fields (approved 20 Dec)
-            new Outing { id = "linden_garden", name = "The night garden with Linden", place = "Linden's Herb Garden", bondNeeded = 3, nightOnly = true, you = new Vector3(-168.8f, 0f, -22.8f), youFace = 290f, him = new Vector3(-170.8f, 0f, -22.2f), hisFace = 20f },
+            new Outing { id = "linden_garden", name = "The night garden with Linden", place = "Linden's Herb Garden", bondNeeded = 3, nightOnly = true, you = new Vector3(-208.8f, 0f, -22.8f), youFace = 290f, him = new Vector3(-210.8f, 0f, -22.2f), hisFace = 20f },
             // the potters' quarter: tea at Ozric's (evening) and lantern-making at Toma's workshop (daylight), approved 20 Dec
             new Outing { id = "ozric_home", name = "Tea at Ozric's", place = "Ozric's Home", bondNeeded = 3, nightOnly = true, you = new Vector3(-58.2f, 0f, -79.2f), youFace = 60f, him = new Vector3(-56.0f, 0f, -78.0f), hisFace = 240f },
             new Outing { id = "toma_workshop", name = "Lantern-making with Toma", place = "Toma's Lantern Workshop", bondNeeded = 3, dayOnly = true, you = new Vector3(-114.8f, 0f, -117.0f), youFace = 150f, him = new Vector3(-113.2f, 0f, -118.2f), hisFace = 330f },
@@ -208,7 +208,7 @@ namespace Aetherweave
             {
                 var holder = new GameObject("InviteCanoe").transform;
                 holder.SetParent(world.transform, false);
-                holder.position = new Vector3(151.65f, -1.45f, 0.2f); holder.rotation = Quaternion.Euler(0, 90f, 0);
+                holder.position = new Vector3(201f, -1.45f, -16.2f); holder.rotation = Quaternion.Euler(0, 90f, 0);
                 var wood = Lit(CityTex.Wood(), C(150, 96, 60));
                 var hull = Piece("Hull", Meshes.Box(1.0f, 0.42f, 3.8f, 1f), wood, holder);
                 hull.transform.localPosition = new Vector3(0, -0.2f, 0);

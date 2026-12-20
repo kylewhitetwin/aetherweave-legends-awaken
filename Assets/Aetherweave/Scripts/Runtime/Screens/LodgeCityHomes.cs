@@ -23,7 +23,7 @@ namespace Aetherweave
             foreach (var r in namedRooms)
                 if (p.y > r.y0 && p.y < r.y1 && r.area.Contains(new Vector2(p.x, p.z)) && (best == null || r.area.width * r.area.height < best.area.width * best.area.height)) best = r;
             if (best != null) return best.name;
-            if (p.x > 150f) return "Chinampa Fields";
+            if (p.x > 190f) return "Chinampa Fields";
             return null;
         }
 
@@ -187,10 +187,11 @@ namespace Aetherweave
 
         // ---------- the chinampa trip: a pier on the market's east edge, a canoe out to the fields ----------
 
-        static readonly Vector3 FarmPier = new Vector3(45.6f, 0f, -20f), FarmLanding = new Vector3(156.6f, -1.2f, 0f);
+        static readonly Vector3 FarmPier = new Vector3(45.6f, 0f, -20f), FarmLanding = new Vector3(201f, -1.2f, -9.6f);   // on the first field, by its dock on the south side (20 Dec)
         static readonly Vector3[] FarmRoute =
         {
-            new Vector3(46.4f, -1.45f, -21.6f), new Vector3(62f, -1.45f, -16f), new Vector3(84f, -1.45f, -6f), new Vector3(120f, -1.45f, -3f), new Vector3(153.6f, -1.45f, -0.6f)
+            // along the lane south of the East Causeway, out through the East gate's water gate, round to the field's dock
+            new Vector3(46.4f, -1.45f, -21.6f), new Vector3(56f, -1.45f, -20f), new Vector3(186f, -1.45f, -20f), new Vector3(199f, -1.45f, -17.5f), new Vector3(201f, -1.45f, -14.6f)
         };
 
         void ChinampaTrip(Transform root)
@@ -205,25 +206,25 @@ namespace Aetherweave
             var boat = canoes[canoes.Count - 1];
             boat.route = FarmRoute; boat.dockA = FarmPier; boat.dockB = FarmLanding; boat.yawA = 90f; boat.yawB = 270f; boat.trip = "To the chinampa fields";
             // the landing field (row 3, column 0 of the east fields: x 105..125, z -11..11) can be walked on
-            Barrier(155f, 175f, -1.8f, -1.2f, -11f, 11f);
-            Barrier(154.7f, 155f, -1.2f, 0.4f, -11f, -1.4f); Barrier(154.7f, 155f, -1.2f, 0.4f, 1.4f, 11f);
-            Barrier(175f, 175.3f, -1.2f, 0.4f, -11f, 11f);
-            Barrier(155f, 175f, -1.2f, 0.4f, -11.3f, -11f); Barrier(155f, 175f, -1.2f, 0.4f, 11f, 11.3f);
-            Block("FarmDock", mWood, s, 153.2f, 155.6f, -1.5f, -1.15f, -1.4f, 1.4f, 1f);
+            Barrier(195f, 215f, -1.8f, -1.2f, -11f, 11f);
+            Barrier(194.7f, 195f, -1.2f, 0.4f, -11f, -10f); Barrier(194.7f, 195f, -1.2f, 0.4f, -6f, 11f);   // open where the East Causeway's steps come down
+            Barrier(215f, 215.3f, -1.2f, 0.4f, -11f, 11f);
+            Barrier(195f, 199f, -1.2f, 0.4f, -11.3f, -11f); Barrier(203f, 215f, -1.2f, 0.4f, -11.3f, -11f); Barrier(195f, 215f, -1.2f, 0.4f, 11f, 11.3f);   // open at the dock
+            Block("FarmDock", mWood, s, 199f, 203f, -1.5f, -1.15f, -13.8f, -10.6f, 1f);
             // a farmer's hut, rows of flowers, a little field shrine
-            LBlock("Hut", mPlaster, s, 165f, 169f, -1.2f, 1.6f, 6f, 9.5f, 2f, true);
-            LBlock("HutRoof", mStraw ?? mWood, s, 164.6f, 169.4f, 1.6f, 2.2f, 5.6f, 9.9f, 1.5f);
-            LBlock("HutDoor", Lit(null, C(26, 18, 14)), s, 166.4f, 167.6f, -1.2f, 0.8f, 5.97f, 6.0f, 1f);
+            LBlock("Hut", mPlaster, s, 205f, 209f, -1.2f, 1.6f, 6f, 9.5f, 2f, true);
+            LBlock("HutRoof", mStraw ?? mWood, s, 204.6f, 209.4f, 1.6f, 2.2f, 5.6f, 9.9f, 1.5f);
+            LBlock("HutDoor", Lit(null, C(26, 18, 14)), s, 206.4f, 207.6f, -1.2f, 0.8f, 5.97f, 6.0f, 1f);
             for (int row = 0; row < 4; row++)
                 for (int k = 0; k < 7; k++)
-                    Flowers(s, new Vector3(158.5f + k * 2.2f, -1.2f, -8.5f + row * 1.6f), 900 + row * 10 + k);
-            LBlock("ShrineBase", mStone, s, 171.4f, 172.6f, -1.2f, -0.2f, -1.6f, -0.4f, 1f, true);
-            LBlock("ShrineTop", mJade ?? mStone, s, 171.5f, 172.5f, -0.2f, 0.6f, -1.5f, -0.5f, 1f, true);
-            Brazier(s, new Vector3(160f, -1.2f, 4f), 1.0f);
-            AddSeat(new Vector3(162.5f, -0.75f, 5.2f), 0f);
-            LBlock("Bench", mWood, s, 161.5f, 163.5f, -1.2f, -0.75f, 5f, 5.4f, 1f, true);
+                    Flowers(s, new Vector3(198.5f + k * 2.2f, -1.2f, -8.5f + row * 1.6f), 900 + row * 10 + k);
+            LBlock("ShrineBase", mStone, s, 211.4f, 212.6f, -1.2f, -0.2f, -1.6f, -0.4f, 1f, true);
+            LBlock("ShrineTop", mJade ?? mStone, s, 211.5f, 212.5f, -0.2f, 0.6f, -1.5f, -0.5f, 1f, true);
+            Brazier(s, new Vector3(200f, -1.2f, 4f), 1.0f);
+            AddSeat(new Vector3(202.5f, -0.75f, 5.2f), 0f);
+            LBlock("Bench", mWood, s, 201.5f, 203.5f, -1.2f, -0.75f, 5f, 5.4f, 1f, true);
             // the farmer working his field
-            PlaceCitizen(s, "farmer_deer", new Vector3(164f, -1.2f, -3f), 2f);
+            PlaceCitizen(s, "farmer_deer", new Vector3(204f, -1.2f, -3f), 2f);
         }
     }
 }
