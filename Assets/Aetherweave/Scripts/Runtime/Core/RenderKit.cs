@@ -115,7 +115,7 @@ namespace Aetherweave
         // code-made textures
         // =====================================================================
 
-        static readonly Dictionary<int, Texture2D> normals = new Dictionary<int, Texture2D>();
+        static readonly Dictionary<Texture2D, Texture2D> normals = new Dictionary<Texture2D, Texture2D>();
 
         /// <summary>A normal map from a texture's brightness (bright = raised), for code-made textures that are
         /// readable. Cached per texture. Returns null if the texture can't be read.</summary>
@@ -123,7 +123,7 @@ namespace Aetherweave
         {
             if (src == null || !src.isReadable) return null;
             Texture2D n;
-            if (normals.TryGetValue(src.GetInstanceID(), out n) && n != null) return n;
+            if (normals.TryGetValue(src, out n) && n != null) return n;
             int w = src.width, h = src.height;
             var px = src.GetPixels32();
             if (px == null || px.Length < w * h) return null;
@@ -145,7 +145,7 @@ namespace Aetherweave
             n.filterMode = FilterMode.Trilinear;
             n.anisoLevel = 4;
             n.Apply(true, true);
-            normals[src.GetInstanceID()] = n;
+            normals[src] = n;
             return n;
         }
 
