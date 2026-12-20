@@ -3,3 +3,17 @@
 Drop the artist's tileable PNGs here as `tex_<surface>.png`. The 3D Lodge loads them at run time (no content update) and falls back to its code-made textures for any that are missing. Import settings come from `AetherweaveImporter`: Default type, sRGB, mipmaps, Repeat (Clamp for `_medallion` and `_door_`), Bilinear, aniso 4, max 1024.
 
 The names it looks for are `stone_paving`, `plaza_stone`, `stone_block_wall`, `temple_stone_dark`, `plaster_wall`, `roof_red`, `wood_planks`, `water_lake`, `fret_trim`, `banner_fabric_red`, `awning_striped`, `gold_leaf` and `grass_chinampa`. See the texture spec answers in HANDOFF.md.
+
+## Batch 2 (installed 19 Dec 2026)
+fret_trim, gold_leaf, awning_striped, banner_fabric_red (banners, rug, blanket),
+door_wood_carved (palace, temple, tavern and street doors, 0–1 on a flat panel),
+plaza_medallion (two sun discs on the temple plaza, either side of the stair),
+grass_chinampa (now repeats every 12 m on the chinampas).
+
+## Optional slots the game already looks for (drop in by name)
+| File | Format | Where |
+|---|---|---|
+| pano_day.png / pano_night.png | RGBA 4096×1024 (4:1), sky transparent, wraps left↔right seamlessly, horizon about 10% up from the bottom | Mountain ring around the whole lake; replaces the code peaks. Day serves dawn/dusk too (tinted). One alone serves all times. |
+| window.png / window_night.png | 512×512 (or 512×640), non-tiling | Street-house windows; night version is drawn unlit (glows) |
+| books.png | 512×256, tiles left↔right | Bookshelf rows in your room |
+| foliage_frond.png | RGBA 512, leaves on transparency | Every plant (crossed fans); replaces the code-made fronds |

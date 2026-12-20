@@ -334,8 +334,37 @@ namespace Aetherweave
             }
             // two rings of green peaks, hazier the farther they are (the painted panorama replaces the far ring later)
             Color haze = look.fog;
+            // the painted panorama (pano_day / pano_night: a transparent-sky mountain band) replaces the far ring when delivered
+            if (!Panorama(root, look.fog))
             Piece("FarPeaks", Meshes.Ridge(360f, 96, 40f, 120f, 31, Color.Lerp(C(70, 110, 96), haze, 0.55f), Color.Lerp(C(96, 140, 110), haze, 0.5f), Color.Lerp(C(150, 176, 150), haze, 0.45f), 0.15f, false, -20f), Unlit(null, Color.white, 1003), root);
             Piece("NearPeaks", Meshes.Ridge(280f, 96, 26f, 92f, 37, Color.Lerp(C(40, 84, 60), haze, 0.35f), Color.Lerp(C(56, 112, 70), haze, 0.3f), Color.Lerp(C(110, 150, 104), haze, 0.25f), 0.1f, false, -20f), Unlit(null, Color.white, 1004), root);
+        }
+
+        /// <summary>The painted mountain ring: an RGBA band wrapped once around the horizon on the inside of a cylinder,
+        /// sky transparent so the game's own sky and day-night show through. pano_day serves dawn, day and dusk
+        /// (tinted by the light), pano_night the night; with only one delivered it serves all four. False when none.</summary>
+        bool Panorama(Transform root, Color fog)
+        {
+            var tex = tod == Tod.Night ? (CityTex.Load("pano_night") ?? CityTex.Load("pano_day")) : (CityTex.Load("pano_day") ?? CityTex.Load("pano_night"));
+            if (tex == null) return false;
+            const float R = 380f, Bottom = -20f, H = 190f;   // a 4:1 band 2πR around: 380 m out, 190 m tall
+            const int Seg = 96;
+            var v = new List<Vector3>(); var uv = new List<Vector2>(); var tri = new List<int>();
+            for (int i = 0; i <= Seg; i++)
+            {
+                float a = i / (float)Seg * Mathf.PI * 2f;
+                var d = new Vector3(Mathf.Sin(a), 0f, Mathf.Cos(a));
+                v.Add(d * R + Vector3.up * Bottom); v.Add(d * R + Vector3.up * (Bottom + H));
+                uv.Add(new Vector2(i / (float)Seg, 0.003f)); uv.Add(new Vector2(i / (float)Seg, 0.997f));
+                if (i < Seg) { int b = i * 2; tri.Add(b); tri.Add(b + 1); tri.Add(b + 2); tri.Add(b + 2); tri.Add(b + 1); tri.Add(b + 3);
+                               tri.Add(b); tri.Add(b + 2); tri.Add(b + 1); tri.Add(b + 2); tri.Add(b + 3); tri.Add(b + 1); }   // both sides
+            }
+            var mesh = new Mesh();
+            mesh.SetVertices(v); mesh.SetUVs(0, uv); mesh.SetTriangles(tri, 0); mesh.RecalculateBounds();
+            Color tint = tod == Tod.Day || tod == Tod.Night ? Color.white : Color.Lerp(Color.white, fog, 0.35f);
+            tex.wrapMode = TextureWrapMode.Repeat;
+            Piece("Panorama", mesh, Unlit(tex, tint, 1003), root);
+            return true;
         }
 
         // ---------- the courtyard: x -20..20, z -18..17, ground at y 0 ----------
@@ -509,9 +538,34 @@ namespace Aetherweave
             }
         }
 
+        Material bannerMat;
+
+        /// <summary>The banners' cloth: the artist's woven fabric (one repeat across, 2.5 down the banner's length), else the code-made chevrons.</summary>
+        Material BannerCloth()
+        {
+            if (bannerMat != null) return bannerMat;
+            var t = CityTex.Load("banner_fabric_red");
+            bannerMat = Lit(t ?? CityTex.Cloth(), Color.white);
+            if (t != null) bannerMat.mainTextureScale = new Vector2(1f, 2.5f);
+            return bannerMat;
+        }
+
+        /// <summary>A door you can't open, painted with the carved door (0–1 on one flat panel) when it's delivered,
+        /// else a plain wooden slab. faceYaw turns the panel's face outward (0 faces -z).</summary>
+        void Door(Transform root, Vector3 centreBottom, float w, float h, float faceYaw, float x0, float x1, float z0, float z1)
+        {
+            var t = CityTex.Load("door_wood_carved");
+            if (t == null) { Block("Door", mWood, root, x0, x1, centreBottom.y, centreBottom.y + h, z0, z1, 1f, false); return; }
+            if (doorMat == null) doorMat = Lit(t, Color.white);
+            var d = Piece("Door", Meshes.Quad(w, h, 0f), doorMat, root);
+            d.transform.position = centreBottom;
+            d.transform.rotation = Quaternion.Euler(0, faceYaw, 0);
+        }
+        Material doorMat;
+
         void Banner(Transform root, Vector3 at, float yawDeg)
         {
-            var b = Piece("Banner", Meshes.Quad(1.4f, 3.6f, 1f), Lit(CityTex.Cloth(), Color.white), root);
+            var b = Piece("Banner", Meshes.Quad(1.4f, 3.6f, 1f), BannerCloth(), root);
             b.transform.position = at; b.transform.rotation = Quaternion.Euler(0, yawDeg, 0);
             var rod = Piece("Rod", Meshes.Box(1.7f, 0.1f, 0.1f, 1f), mGold, root);
             rod.transform.position = at; rod.transform.rotation = Quaternion.Euler(0, yawDeg, 0);
@@ -572,7 +626,7 @@ namespace Aetherweave
             Block("FrontR", mPlaster, pal, 1.4f, 6.6f, Upper, 12f, 22f, 22.6f, 2f);
             Block("Lintel", mPlaster, pal, -1.4f, 1.4f, Upper + 3.2f, 12f, 22f, 22.6f, 2f);
             Block("DoorFrame", mGold, pal, -1.6f, 1.6f, Upper + 3.2f, Upper + 3.5f, 21.9f, 22.05f, 1f, false);
-            Block("RoomRoof", mStone, pal, -6.6f, 6.6f, 11.4f, 12f, 22f, 36f, 3f);
+            Block("RoomRoof", mWood, pal, -6.6f, 6.6f, 11.4f, 12f, 22f, 36f, 3f);   // seen from inside: a wooden ceiling
             // bands of carved fret and red along the facade, stepped crenellations on the roof
             Block("FretBand", mFrieze, pal, -24.05f, 24.05f, Upper - 1.0f, Upper, 21.94f, 22.0f, 1f, false);
             Block("RedBand", mRed, pal, -24.05f, 24.05f, 10.6f, 11.4f, 21.94f, 22.0f, 2f, false);
@@ -587,7 +641,7 @@ namespace Aetherweave
             Banner(pal, new Vector3(-14f, 10.4f, 21.9f), 180f);
             Banner(pal, new Vector3(14f, 10.4f, 21.9f), 180f);
             // ground floor: a colonnade under the terrace and a great door (closed, carved)
-            Block("GreatDoor", mWood, pal, -2.2f, 2.2f, 0f, 4.2f, 21.85f, 22f, 1f, false);
+            Door(pal, new Vector3(0f, 0f, 21.84f), 4.4f, 4.2f, 0f, -2.2f, 2.2f, 21.85f, 22f);
             Block("DoorGold", mGold, pal, -2.4f, 2.4f, 4.2f, 4.5f, 21.8f, 22f, 1f, false);
 
             // the terrace: a slab on columns, a balustrade along the front
@@ -634,10 +688,10 @@ namespace Aetherweave
             float y = Upper;
             Block("RoomFloor", Lit(CityTex.Wood(), new Color(0.78f, 0.56f, 0.38f)), room, -6f, 6f, y, y + 0.03f, 22.6f, 32.6f, 2f, false);
             // a red rug, the bed, a chest, a desk with a candle, a shelf of books, a wall hanging and a lantern
-            var rug = Piece("Rug", Meshes.FlatQuad(5f, 4f), Lit(CityTex.Cloth(), Color.white), room);
+            var rug = Piece("Rug", Meshes.FlatQuad(5f, 4f), CityTex.Load("banner_fabric_red") != null ? mCloth : Lit(CityTex.Cloth(), Color.white), room);
             rug.transform.position = new Vector3(0, y + 0.05f, 26.6f);
             Block("BedFrame", mWood, room, -5.8f, -3.2f, y, y + 0.55f, 28.4f, 32.4f, 1f);
-            Block("Blanket", Lit(CityTex.Cloth(), new Color(0.9f, 0.9f, 0.9f)), room, -5.7f, -3.3f, y + 0.55f, y + 0.75f, 28.5f, 31.4f, 1f, false);
+            Block("Blanket", CityTex.Load("banner_fabric_red") != null ? mCloth : Lit(CityTex.Cloth(), new Color(0.9f, 0.9f, 0.9f)), room, -5.7f, -3.3f, y + 0.55f, y + 0.75f, 28.5f, 31.4f, 1f, false);
             Block("Pillow", Lit(CityTex.Plaster(), new Color(0.98f, 0.94f, 0.86f)), room, -5.5f, -3.5f, y + 0.55f, y + 0.85f, 31.5f, 32.2f, 1f, false);
             Block("Headboard", mGold, room, -5.9f, -3.1f, y, y + 1.6f, 32.4f, 32.6f, 1f, false);
             Block("Chest", mWood, room, -5.2f, -3.8f, y, y + 0.7f, 27.3f, 28.2f, 1f);
@@ -648,6 +702,16 @@ namespace Aetherweave
             Torch(room, new Vector3(5.3f, y + 1.0f, 30.9f), 7f, 0.35f);
             Block("Shelf", mWood, room, 5.6f, 6f, y + 0.2f, y + 2.6f, 24f, 27.6f, 1f);
             Color[] spines = { C(150, 40, 40), C(40, 90, 120), C(200, 150, 60), C(60, 110, 60), C(110, 60, 130) };
+            var books = CityTex.Load("books");
+            if (books != null)
+                for (int r = 0; r < 3; r++)
+                {
+                    var row = Piece("Books", Meshes.Quad(3.4f, 0.6f, 0f), Lit(books, Color.white), room);
+                    row.transform.position = new Vector3(5.58f, y + 0.27f + r * 0.8f, 25.8f);
+                    row.transform.rotation = Quaternion.Euler(0, 90, 0);
+                    row.GetComponent<Renderer>().material.mainTextureScale = new Vector2(2f, 1f);   // the shelf row tile repeats along
+                }
+            else
             for (int r = 0; r < 3; r++)
                 for (int k = 0; k < 7; k++)
                     Block("Spine", Lit(null, spines[(r * 3 + k) % spines.Length]), room, 5.3f, 5.6f, y + 0.3f + r * 0.8f, y + 0.85f + r * 0.8f - (k % 3) * 0.05f, 24.2f + k * 0.48f, 24.6f + k * 0.48f, 1f, false);
@@ -781,8 +845,8 @@ namespace Aetherweave
                 if (rng.NextDouble() < 0.25) Block("Pennant", mRed, far, p.x - 0.1f, p.x + 0.1f, h, h + 2.5f, p.z - 0.1f, p.z + 0.1f, 1f, false);
             }
             // chinampas: long green fields between canals, to the east and west, with rows of trees
-            var field = Surface("grass_chinampa", ProtoTextures.Grass(), new Color(0.5f, 0.8f, 0.42f), 4f);
-            var crop = Surface("grass_chinampa", ProtoTextures.Grass(), new Color(0.72f, 0.86f, 0.4f), 4f, new Color(0.9f, 0.95f, 0.75f));
+            var field = Surface("grass_chinampa", ProtoTextures.Grass(), new Color(0.5f, 0.8f, 0.42f), 12f);   // the plot mosaic wants a big repeat (artist: 8-16 m)
+            var crop = Surface("grass_chinampa", ProtoTextures.Grass(), new Color(0.72f, 0.86f, 0.4f), 12f, new Color(0.9f, 0.95f, 0.75f));
             for (int side = -1; side <= 1; side += 2)
                 for (int row = 0; row < 7; row++)
                     for (int col = 0; col < 5; col++)
@@ -851,9 +915,17 @@ namespace Aetherweave
             }
             Brazier(tem, new Vector3(-6.5f, 0f, z0 - 1f), 1.2f);
             Brazier(tem, new Vector3(6.5f, 0f, z0 - 1f), 1.2f);
+            // sun medallions set into the plaza either side of the stair (the strip in front is narrow, so one each side)
+            var medal = CityTex.Load("plaza_medallion");
+            if (medal != null)
+                for (int side = -1; side <= 1; side += 2)
+                {
+                    var md = Piece("Medallion", Meshes.FlatQuad(5.2f), Unlit(medal, Dim(Color.white), 2001), tem);
+                    md.transform.position = new Vector3(side * 22f, 0.02f, -49f);
+                }
 
             // a temple door at the foot (beside the stair), a small chapel on the first ledge, an archive niche on the second
-            Block("TempleDoor", mWood, tem, 7f, 10f, 0f, 3.2f, TZ + 27.95f, TZ + 28.05f, 1f, false);
+            Door(tem, new Vector3(8.5f, 0f, TZ + 28.06f), 3f, 3.2f, 180f, 7f, 10f, TZ + 27.95f, TZ + 28.05f);
             Block("DoorLintel", mGold, tem, 6.8f, 10.2f, 3.2f, 3.5f, TZ + 27.9f, TZ + 28.1f, 1f, false);
             Block("ChapelAltar", mStone, tem, 13f, 15f, 4f, 5f, TZ + 23.4f, TZ + 24.2f, 1f);
             Torch(tem, new Vector3(13.4f, 5.2f, TZ + 23.8f), 6f, 0.4f, 4f);
@@ -961,7 +1033,7 @@ namespace Aetherweave
         /// <summary>A leafy plant: three crossed fans of leaves (they sway a little, see UpdateLife).</summary>
         void Plant(Transform root, Vector3 at, float size, int seed)
         {
-            if (matFrond == null) matFrond = Unlit(CityTex.Frond(), new Color(Shade, Shade, Shade, 1f), 2450);
+            if (matFrond == null) matFrond = Unlit(CityTex.Load("foliage_frond") ?? CityTex.Frond(), new Color(Shade, Shade, Shade, 1f), 2450);
             var holder = new GameObject("Plant").transform;
             holder.SetParent(root, false);
             holder.position = at;
@@ -1295,7 +1367,7 @@ namespace Aetherweave
             // the tavern (Griff): a building on the north-east corner, a counter outside under an awning, barrels
             Block("Tavern", mPlaster, mk, 34f, MX1 - 0.4f, 0f, 5.5f, 14f, MZ1 - 0.4f, 3f);
             Block("TavernBand", mRed, mk, 33.95f, MX1 - 0.4f, 4.6f, 5.5f, 13.95f, MZ1 - 0.4f, 2f, false);
-            Block("TavernDoor", mWood, mk, 33.9f, 34f, 0f, 2.6f, 17.6f, 19.4f, 1f, false);
+            Door(mk, new Vector3(33.89f, 0f, 18.5f), 1.8f, 2.6f, 90f, 33.9f, 34f, 17.6f, 19.4f);
             Block("Counter", mWood, mk, 32f, 33f, 0f, 1.1f, 15.2f, 21.8f, 1f);
             var aw = Piece("TavernAwning", Meshes.Box(2.6f, 0.08f, 7.4f, 1f), Lit(CityTex.Stripes(1), Color.white), mk);
             aw.transform.position = new Vector3(32.8f, 3.1f, 18.5f); aw.transform.rotation = Quaternion.Euler(0, 0, 14f);
@@ -1383,7 +1455,16 @@ namespace Aetherweave
                 var wm = CityTex.Load("plaster_wall") != null ? Surface("plaster_wall", null, Color.white, 4f, Color.Lerp(walls[idx % walls.Length], Color.white, 0.6f)) : Lit(CityTex.Plaster(), walls[idx % walls.Length]);
                 Block("House", wm, st, SX0 + 0.4f, HouseFront, 0f, h, z, z1, 3f);
                 Block("Roofline", mRed, st, SX0 + 0.3f, HouseFront + 0.1f, h - 0.5f, h, z - 0.05f, z1 + 0.05f, 2f, false);
-                Block("Door", mWood, st, HouseFront - 0.05f, HouseFront + 0.02f, 0f, 2.3f, (z + z1) * 0.5f - 0.6f, (z + z1) * 0.5f + 0.6f, 1f, false);
+                Door(st, new Vector3(HouseFront + 0.03f, 0f, (z + z1) * 0.5f), 1.2f, 2.3f, -90f, HouseFront - 0.05f, HouseFront + 0.02f, (z + z1) * 0.5f - 0.6f, (z + z1) * 0.5f + 0.6f);
+                var winTex = CityTex.Load(tod == Tod.Night ? "window_night" : "window") ?? CityTex.Load("window");
+                if (winTex != null)
+                    for (int w = 0; w < 2; w++)
+                    {
+                        var win = Piece("Window", Meshes.Quad(1.1f, 1.3f, 0f), tod == Tod.Night ? Unlit(winTex, Color.white, 2000) : Lit(winTex, Color.white), st);
+                        win.transform.position = new Vector3(HouseFront + 0.03f, 2.6f, z + 1.2f + w * (z1 - z - 2.4f));
+                        win.transform.rotation = Quaternion.Euler(0, -90, 0);
+                    }
+                else
                 for (int w = 0; w < 2; w++) Block("Window", Lit(null, tod == Tod.Night ? C(255, 190, 110) : C(40, 30, 26)), st, HouseFront - 0.05f, HouseFront + 0.02f, 2.8f, 3.6f, z + 0.8f + w * (z1 - z - 2.4f), z + 1.6f + w * (z1 - z - 2.4f), 1f, false);
                 z = z1 + (idx == 1 ? 2.2f : 0.25f);   // the second gap is the alley
                 idx++;
