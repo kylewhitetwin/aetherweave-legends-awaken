@@ -85,10 +85,9 @@ namespace Aetherweave
         GameObject portraitHolder, namePlate;
         bool seatedInBoat;
 
-        /// <summary>The nameplate (and the face) show for a speaker and hide for narration. The empty frame itself is part of the box art.</summary>
+        /// <summary>The nameplate shows for a speaker and hides for narration (the frame then holds the sun medallion; see Narrate).</summary>
         void ShowSpeakerFrame(bool on)
         {
-            if (portraitHolder != null) portraitHolder.SetActive(on);
             if (namePlate != null) namePlate.SetActive(on);
         }
         Text nameText, bodyText;

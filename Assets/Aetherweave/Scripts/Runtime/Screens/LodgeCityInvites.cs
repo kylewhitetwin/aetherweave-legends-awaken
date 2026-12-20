@@ -266,7 +266,15 @@ namespace Aetherweave
             ShowSpeakerFrame(false);
             nameText.text = "";
             emblemL.enabled = emblemR.enabled = false;
-            face.enabled = false;
+            // narration: the portrait frame holds the sun medallion instead of a face
+            var sun = UI.SunMedallion;
+            if (sun != null)
+            {
+                face.texture = sun.texture;
+                var tr = sun.textureRect; float tw = sun.texture.width, th = sun.texture.height;
+                face.uvRect = new Rect(tr.x / tw, tr.y / th, tr.width / tw, tr.height / th);
+            }
+            face.enabled = sun != null;
             if (typing != null) GameRoot.I.StopCoroutine(typing);
             typing = GameRoot.I.StartCoroutine(Type(text));
         }
