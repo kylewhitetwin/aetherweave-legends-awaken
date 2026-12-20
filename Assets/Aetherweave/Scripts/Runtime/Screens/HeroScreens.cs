@@ -19,6 +19,27 @@ namespace Aetherweave
         // Striker (Muscular) is brown and Healer (Princely) white by the owner's choice, so the gold icons read apart
         static readonly string[] ClassHex = { "ed374c", "ea9938", "a442ea", "c08850", "ea3a2e", "f4f1ea", "48ea63", "eab464" };   // Cute, Cool, Edgy, Muscular, Suave, Princely, Honorable, Roguish
 
+        static Color Hex(string h)
+        {
+            int v = Convert.ToInt32(h, 16);
+            return new Color32((byte)(v >> 16), (byte)(v >> 8), (byte)v, 255);
+        }
+
+        /// <summary>An element's colour (its icon's), for text such as the hero page's chips.</summary>
+        public static Color ElementColor(Element e) { int i = (int)e; return i < ElementHex.Length ? Hex(ElementHex[i]) : UI.Gold; }
+
+        /// <summary>A class's colour (its icon's, by the archetype that gives the class).</summary>
+        public static Color ClassColor(Personality p) { int i = (int)p; return i < ClassHex.Length ? Hex(ClassHex[i]) : UI.Gold; }
+
+        /// <summary>A class name in its colour as rich text; the Specialist, who wields any weapon, gets every colour.</summary>
+        public static string ClassMarkup(Personality p)
+        {
+            var role = ClassInfo.Of(p);
+            int i = (int)p;
+            return role == Role.Specialist ? Rainbow(ClassInfo.Name(role))
+                : "<color=#" + (i < ClassHex.Length ? ClassHex[i] : "ffc54a") + ">" + ClassInfo.Name(role) + "</color>";
+        }
+
         /// <summary>The picked element and class in words, under the filters, each in its icon's colour; "All" in grey.</summary>
         public static string Summary()
         {
@@ -375,7 +396,11 @@ namespace Aetherweave
                 UI.Place(li.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(36, 36));
             }
             var tags = Widgets.Row(head, 38, 10);
-            UI.Tag(tags, ElementInfo.Name(c.element)); UI.Tag(tags, ClassInfo.Name(c.Class)); UI.Tag(tags, c.weapon);
+            // element and class in their icons' colours, as in the hero search bar
+            UI.Tag(tags, ElementInfo.Name(c.element), HeroFilter.ElementColor(c.element));
+            var classTag = UI.Tag(tags, ClassInfo.Name(c.Class), HeroFilter.ClassColor(c.personality));
+            if (c.Class == Role.Specialist) classTag.text = HeroFilter.ClassMarkup(c.personality);
+            UI.Tag(tags, c.weapon);
             if (tight) tags = Widgets.Row(head, 38, 10);
             UI.PersonalityIcon(tags, c.personality, 36); UI.Tag(tags, c.personality + " · " + PersonalityInfo.Describe(c.personality));
             if (own) UI.Tag(tags, "Power " + Game.Power(c.id).ToString("N0")); else UI.Tag(tags, "Not recruited", UI.Red);
