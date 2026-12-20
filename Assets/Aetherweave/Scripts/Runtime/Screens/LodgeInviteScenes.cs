@@ -453,7 +453,7 @@ namespace Aetherweave
                     "~He bonks you on the nose with the wooden sword, very gently, and you collapse dramatically into the hay.",
                     "H:The knight wins! He always wins. Even when he's small. ESPECIALLY when he's small.",
                     "~He flops back into the hay, out of breath and grinning.",
-                    "N:At home, Mum told the Quetzalcoatl story every night. I didn't know anyone here knew how.",
+                    "N:Bartholomew told me about the Quetzalcoatl. He seems scary, but I think he is good. Like a knight. And knights make the best stories.",
                     "E:You didn't, really. You were a terrible Quetzalcoatl. But that's fine. It's the best story anyway.",
                     "~By the time you climb down the stair, he's asleep with the book on his chest and the helmet still on.",
                     "~On the beam above him, tonight's tick beside your name has been drawn extra big.") },
