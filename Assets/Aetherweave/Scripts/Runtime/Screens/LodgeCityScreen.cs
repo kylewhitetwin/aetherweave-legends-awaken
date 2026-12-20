@@ -947,6 +947,7 @@ namespace Aetherweave
             BuildPlaces(root);
             BuildPalaceGrounds(root);
             BuildReynCamp(root);
+            BuildPipLoft(root);
 
             // smaller pyramids and a ring of houses on islands around the palace
             Pyramid(far, new Vector3(-105f, -1f, -70f), 30f, 4);
@@ -1515,7 +1516,8 @@ namespace Aetherweave
             mk.SetParent(root, false);
             Block("MarketFloor", mPaving, mk, 20f, MX1, -6f, 0f, MZ0, MZ1, 3f);
             // low walls round the water's edge, open at the canoe pier
-            Block("EdgeS", mStoneDark, mk, MX0, MX1, 0f, 0.9f, MZ0, MZ0 + 0.4f, 1f);
+            Block("EdgeS", mStoneDark, mk, MX0, 37.4f, 0f, 0.9f, MZ0, MZ0 + 0.4f, 1f);   // the gap at x 37.4..39.6 leads to Pip's stable (LodgeCityPersonal)
+            Block("EdgeS", mStoneDark, mk, 39.6f, MX1, 0f, 0.9f, MZ0, MZ0 + 0.4f, 1f);
             Block("EdgeN", mStoneDark, mk, MX0, MX1, 0f, 0.9f, MZ1 - 0.4f, MZ1, 1f);
             Block("EdgeE1", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, MZ0, -21.6f, 1f);
             Block("EdgeE1b", mStoneDark, mk, MX1 - 0.4f, MX1, 0f, 0.9f, -18.4f, -1.6f, 1f);   // the gap is the chinampa pier
@@ -3146,7 +3148,8 @@ namespace Aetherweave
         {
             pool.Clear();
             var place = s.c.id == "tezca" && InTezcaRoom(s.root.position) ? LodgeLines.TezcaRoom
-                      : s.c.id == "reyn" && InReynCamp(s.root.position) ? LodgeLines.ReynCamp : LodgeLines.For(s.c.id, tod == Tod.Night);
+                      : s.c.id == "reyn" && InReynCamp(s.root.position) ? LodgeLines.ReynCamp
+                      : s.c.id == "pip" && InPipLoft(s.root.position) ? LodgeLines.PipLoft : LodgeLines.For(s.c.id, tod == Tod.Night);
             if (place != null) pool.AddRange(place);
             placeCount = pool.Count;
             if (s.c.tapLines != null) foreach (var t in s.c.tapLines) pool.Add(new LodgeLines.Line(MoodOf(t), t));

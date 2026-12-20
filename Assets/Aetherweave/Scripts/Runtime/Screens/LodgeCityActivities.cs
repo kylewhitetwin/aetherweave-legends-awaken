@@ -63,6 +63,8 @@ namespace Aetherweave
         {
             // Tezca spends the evening (17:00 to 19:59) in his room, practising speeches at the mirror
             int hour = DateTime.Now.Hour;
+            // Pip is in his loft at bedtime (20:00 to 21:59), finding reasons not to sleep
+            if (id == "pip" && (hour == 20 || hour == 21)) return new SpotDef(38.6f, LoftY, -35.6f, 200f, 0.4f);
             // Reyn keeps watch from his island camp late at night (21:00 to 4:59)
             if (id == "reyn" && night && (hour >= 21 || hour < 5)) return new SpotDef(ReynIsle.x + 1.5f, 0f, ReynIsle.z + 1.2f, 230f, 0.4f);
             if (id == "tezca" && !night && hour >= 17 && hour < 20) return new SpotDef(27.4f, 0f, 87.6f, 250f, 0.5f);

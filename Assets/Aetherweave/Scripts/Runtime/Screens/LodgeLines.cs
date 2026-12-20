@@ -34,6 +34,15 @@ namespace Aetherweave
             L(Emotion.Happy, "Sit by the fire if you like. Keep your voice down. The lake carries sound."),
         };
 
+        /// <summary>Pip's lines in his stable loft (bedtime). Approved by the owner 20 Dec.</summary>
+        public static readonly Line[] PipLoft =
+        {
+            L(Emotion.Happy, "Weaver! You came back! ...Hang on. Tick. There. Now you're officially home."),
+            L(Emotion.Embarrassed, "I'm not going to bed. I'm resting my eyes while standing up. Knights do it all the time."),
+            L(Emotion.Neutral, "The hens are asleep. The goats are pretending. I can always tell."),
+            L(Emotion.Sad, "The rain sounds different on this roof. At home it went tap tap. Here it goes plip."),
+        };
+
         /// <summary>His lines for the time of day (null if he has none).</summary>
         public static Line[] For(string id, bool night)
         {

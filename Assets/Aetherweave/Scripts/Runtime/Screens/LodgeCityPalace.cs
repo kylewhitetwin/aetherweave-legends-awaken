@@ -1219,6 +1219,7 @@ namespace Aetherweave
         {
             if (lookCard != null && lookCard.gameObject.activeSelf && Time.unscaledTime > lookUntil) lookCard.gameObject.SetActive(false);
             UpdatePalaceLife(dt);
+            UpdateCritters(dt);
             if (huitzi != null && huitzi.gameObject.activeInHierarchy)
             {
                 float t = Time.time;

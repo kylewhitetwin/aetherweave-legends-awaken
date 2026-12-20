@@ -183,6 +183,192 @@ namespace Aetherweave
             Merge(s);
         }
 
+        // ---------- Pip's stable loft (owner's choices, 20 Dec): a small stable on a platform south of the market, two goats
+        // and four hens downstairs, Pip's hayloft up a narrow stair. Lines approved by the owner 20 Dec. Pip is there at bedtime, 20:00 to 21:59. ----------
+
+        const float SBx0 = 34.4f, SBx1 = 43.2f, SBz0 = -38.8f, SBz1 = -32f, LoftY = 2.65f;
+        class Critter { public Transform t; public Vector3 home; public float phase; public bool hen; }
+        readonly List<Critter> critters = new List<Critter>();
+
+        static bool InPipLoft(Vector3 p) { return p.x > SBx0 && p.x < SBx1 && p.z > SBz0 && p.z < SBz1 && p.y > LoftY - 0.6f; }
+
+        void BuildPipLoft(Transform root)
+        {
+            critters.Clear();
+            var s = Holder(root, "PipStable");
+            var st = Holder(s, "PipStatic");
+            var straw = mStraw ?? mWood;
+            // the platform south of the market, low walls round it (the market's south wall has a gap at x 37.4..39.6)
+            Block("StablePlatform", mStoneDark, st, 33.6f, 44f, -6f, 0f, -39.6f, MZ0, 3f);
+            Block("StablePaving", mPaving, st, 33.6f, 44f, 0f, 0.01f, -39.6f, MZ0, 3f, false);
+            Block("PlatformEdge", mStoneDark, st, 33.6f, 34f, 0f, 0.9f, -39.6f, MZ0, 1f);
+            Block("PlatformEdge", mStoneDark, st, 43.6f, 44f, 0f, 0.9f, -39.6f, MZ0, 1f);
+            Block("PlatformEdge", mStoneDark, st, 33.6f, 44f, 0f, 0.9f, -39.6f, -39.2f, 1f);
+
+            // the stable: plank walls on three sides, open in front between posts; the loft walls above; a straw gable roof
+            Block("StableW", mWood, st, SBx0, SBx0 + 0.2f, 0f, 4.6f, SBz0, SBz1, 1.5f);
+            Block("StableE", mWood, st, SBx1 - 0.2f, SBx1, 0f, 4.6f, SBz0, SBz1, 1.5f);
+            Block("StableS", mWood, st, SBx0, SBx1, 0f, 4.6f, SBz0, SBz0 + 0.2f, 1.5f);
+            for (int k = 0; k < 4; k++)
+            {
+                float x = SBx0 + 0.25f + k * (SBx1 - SBx0 - 0.5f) / 3f;
+                Block("StablePost", mWood, st, x - 0.12f, x + 0.12f, 0f, LoftY, SBz1 - 0.25f, SBz1, 1f);
+            }
+            // the loft floor (with the stair's hole on the east side) and the loft's front wall with its window
+            Block("LoftFloor", mWood, st, SBx0, 41.9f, LoftY - 0.15f, LoftY, SBz0, SBz1, 1.5f);
+            Block("LoftFloorE", mWood, st, 41.9f, SBx1, LoftY - 0.15f, LoftY, SBz0, -36.4f, 1.5f);
+            Block("LoftFront", mWood, st, SBx0, 37f, LoftY, 4.6f, SBz1 - 0.2f, SBz1, 1.5f);
+            Block("LoftFront", mWood, st, 40f, SBx1, LoftY, 4.6f, SBz1 - 0.2f, SBz1, 1.5f);
+            Block("LoftFront", mWood, st, 37f, 40f, LoftY, 3.3f, SBz1 - 0.2f, SBz1, 1.5f);
+            Block("LoftFront", mWood, st, 37f, 40f, 4.3f, 4.6f, SBz1 - 0.2f, SBz1, 1.5f);
+            Block("Windowsill", mWood, st, 37f, 40f, 3.25f, 3.32f, SBz1 - 0.35f, SBz1 + 0.05f, 1f, false);
+            Barrier(41.8f, 41.9f, LoftY, LoftY + 1.4f, -36.4f, SBz1);   // the loft's edge beside the stair hole
+            float ridge = 6.1f, mid = (SBz0 + SBz1) * 0.5f;
+            for (int side = -1; side <= 1; side += 2)
+            {
+                var roofSlab = Piece("StableRoof", Meshes.Box(SBx1 - SBx0 + 0.6f, 0.18f, 4.3f, 2f), straw, st);
+                roofSlab.transform.position = new Vector3((SBx0 + SBx1) * 0.5f, 5.3f, mid + side * 1.7f);
+                roofSlab.transform.rotation = Quaternion.Euler(side * -32f, 0f, 0f);
+            }
+            Block("RoofRidge", mWood, st, SBx0 - 0.3f, SBx1 + 0.3f, ridge - 0.1f, ridge + 0.1f, mid - 0.12f, mid + 0.12f, 1f, false);
+            // the gable ends: stepped plank triangles
+            for (int k = 0; k < 4; k++)
+            {
+                float hw = 3.2f - k * 0.8f;
+                Block("Gable", mWood, st, SBx0, SBx0 + 0.2f, 4.6f + k * 0.38f, 4.98f + k * 0.38f, mid - hw, mid + hw, 1f, false);
+                Block("Gable", mWood, st, SBx1 - 0.2f, SBx1, 4.6f + k * 0.38f, 4.98f + k * 0.38f, mid - hw, mid + hw, 1f, false);
+            }
+            // the stair up the inside of the east wall, from the front (north) to the loft at the back
+            for (int i = 0; i < 10; i++)
+            {
+                float za = -32.4f - i * 0.4f;
+                Block("StableStep", mWood, st, 41.9f, 43.0f, 0f, (i + 1) * LoftY / 10f, za - 0.4f, za, 1f);
+            }
+            Barrier(41.75f, 41.9f, 0f, 3.4f, -36.4f, -32.4f);   // the stair's open side
+
+            // downstairs: the goat pen (west) and the hen coop (east)
+            var fence = Lit(CityTex.Wood(), C(150, 110, 70));
+            Block("PenFence", fence, st, SBx0 + 0.2f, 38.6f, 0f, 0.9f, -34.2f, -34.05f, 1f);
+            Block("PenFence", fence, st, 38.45f, 38.6f, 0f, 0.9f, SBz0 + 0.2f, -34.05f, 1f);
+            LBlock("PenHay", straw, st, SBx0 + 0.3f, 36.4f, 0f, 0.35f, SBz0 + 0.3f, -37.4f, 1f);
+            LBlock("Coop", mWood, st, 39.2f, 41.4f, 0f, 1.2f, SBz0 + 0.25f, -37.2f, 1f, true);
+            LBlock("CoopRoof", mRed, st, 39.1f, 41.5f, 1.2f, 1.32f, SBz0 + 0.2f, -37.1f, 1f);
+            LBlock("CoopDoor", Lit(null, C(30, 20, 16)), st, 39.9f, 40.6f, 0f, 0.55f, -37.22f, -37.18f, 1f);
+            var white = Lit(null, C(236, 230, 220)); var brown = Lit(null, C(150, 100, 62)); var dark = Lit(null, C(40, 32, 28));
+            for (int g = 0; g < 2; g++) Goat(s, new Vector3(35.6f + g * 1.7f, 0f, -36.2f + g * 0.6f), g == 0 ? white : brown, dark, g);
+            var comb = Lit(null, C(200, 40, 30)); var hen = Lit(null, C(190, 130, 70)); var henW = Lit(null, C(240, 236, 226));
+            for (int h = 0; h < 4; h++)
+            {
+                var t = new GameObject("Hen").transform; t.SetParent(s, false);
+                var home = new Vector3(39.4f + h * 0.55f, 0f, -36.6f + (h % 2) * 0.9f);
+                t.position = home;
+                var body = Piece("HenBody", Meshes.Rock(0.16f, 400 + h, 0.1f), h % 2 == 0 ? hen : henW, t);
+                body.transform.localPosition = new Vector3(0f, 0.2f, 0f); body.transform.localScale = new Vector3(0.8f, 0.9f, 1.2f);
+                var head = Piece("HenHead", Meshes.Rock(0.07f, 410 + h, 0.05f), h % 2 == 0 ? hen : henW, t);
+                head.transform.localPosition = new Vector3(0f, 0.38f, 0.14f);
+                LBlock("Comb", comb, t, -0.012f, 0.012f, 0.43f, 0.48f, 0.1f, 0.18f, 1f);
+                critters.Add(new Critter { t = t, home = home, phase = h * 1.7f, hen = true });
+            }
+            LookAt("Look at the goats and hens", new Vector3(38.9f, 0f, -33.3f), "Two goats who look at you like you owe them something, and four hens who have clearly never laid an egg where they were supposed to.");
+
+            // the loft: Pip's hay nest, the list, the drawing, the shelf of home things, the armor, kites, buttons, book, rolls
+            float y = LoftY;
+            var nest = Piece("HayNest", Meshes.Rock(1.0f, 420, 0.2f), straw, st);
+            nest.transform.position = new Vector3(35.9f, y - 0.05f, -37.7f); nest.transform.localScale = new Vector3(1.4f, 0.35f, 1.0f);
+            var blanket = Piece("Blanket", Meshes.FlatQuad(1.3f, 1.0f), Lit(CityTex.Cloth(), C(90, 130, 170)), st);
+            blanket.transform.position = new Vector3(36.0f, y + 0.33f, -37.6f); blanket.transform.rotation = Quaternion.Euler(0f, 12f, 4f);
+            var bookL = Piece("BookPage", Meshes.FlatQuad(0.22f, 0.3f), Unlit(PersonalTex.DragonPage(), Dim(Color.white), 2452), st);
+            bookL.transform.position = new Vector3(36.5f, y + 0.36f, -37.3f); bookL.transform.rotation = Quaternion.Euler(0f, 20f, 0f);
+            LookAt("Look at the bed", new Vector3(37.6f, y, -36.6f), "A nest of hay with a patched blanket on top, shaped exactly like a curled-up rabbit. There's a dent where his helmet goes at night.");
+            LookAt("Look at the dragon book", new Vector3(37.1f, y, -37.6f), "A picture book of dragons, worn soft at the corners. It's open at the page where the knight wins. That page is worn softest of all.");
+            var list = Piece("NightlyList", Meshes.Quad(0.8f, 1.0f, 0f), Unlit(PersonalTex.NightList(), Dim(Color.white), 2002), st);
+            list.transform.position = new Vector3(35.6f, y + 0.85f, SBz0 + 0.22f);
+            LookAt("Look at the list", new Vector3(35.6f, y, -37.9f + 1.0f), "Every name in the lodge in wobbly glyphs, each with a column of ticks. One tick per night, for every single one who came back. Yours is the longest column.");
+            var drawing = Piece("HomeDrawing", Meshes.Quad(0.7f, 0.5f, 0f), Unlit(PersonalTex.HomeDrawing(), Dim(Color.white), 2002), st);
+            drawing.transform.position = new Vector3(36.6f, y + 1.1f, SBz0 + 0.22f);
+            LookAt("Look at the drawing", new Vector3(36.8f, y, -37.0f), "Crayon hills, a crooked house, a round sun, and a lot of rabbits. Someone has added a tall knight standing beside the house.");
+            Block("Shelf", mWood, st, SBx0 + 0.2f, SBx0 + 0.55f, y + 0.75f, y + 0.81f, -36.6f, -35.2f, 1f, false);
+            var carving = Piece("CharredRabbit", Meshes.Rock(0.09f, 430, 0.15f), Lit(null, C(45, 34, 28)), st);
+            carving.transform.position = new Vector3(SBx0 + 0.38f, y + 0.9f, -36.2f); carving.transform.localScale = new Vector3(0.8f, 1.3f, 0.8f);
+            for (int e = -1; e <= 1; e += 2) LBlock("Ear", Lit(null, C(60, 44, 34)), st, SBx0 + 0.36f + e * 0.03f - 0.012f, SBx0 + 0.36f + e * 0.03f + 0.012f, y + 0.98f, y + 1.1f, -36.21f, -36.19f, 1f);
+            Round("SoilJar", Lit(CityTex.Plaster(), C(170, 120, 80)), st, new Vector3(SBx0 + 0.38f, y + 0.81f, -35.6f), 0.1f, 0.2f, 10, 1f, false);
+            Round("JarCloth", Lit(CityTex.Cloth(), C(220, 210, 190)), st, new Vector3(SBx0 + 0.38f, y + 1.01f, -35.6f), 0.11f, 0.02f, 10, 1f, false);
+            LookAt("Look at the carving", new Vector3(SBx0 + 1.3f, y, -36.4f), "A little wooden rabbit, blackened on one side. It's the only thing he brought out of his village. He keeps it facing the window.");
+            LookAt("Look at the jar of soil", new Vector3(SBx0 + 1.3f, y, -35.2f), "Dark hill-country soil in a jar with a cloth tied over the top. Pressed on the cloth, a thumbprint.");
+            // Bartholomew's armor on its stand by the window, left half polished, right half not; Pip's helmet and sword
+            var stand = new Vector3(35.6f, y, -32.8f);
+            Round("ArmorPost", mWood, st, stand, 0.06f, 1.4f, 8, 1f, false);
+            var shiny = RenderKit.Lit(null, C(210, 214, 220), 0.85f, 0.9f);
+            var dull = RenderKit.Lit(null, C(150, 150, 150), 0.25f, 0.6f);
+            LBlock("BreastplateL", shiny, st, stand.x - 0.3f, stand.x, y + 0.9f, y + 1.5f, stand.z - 0.15f, stand.z + 0.15f, 1f);
+            LBlock("BreastplateR", dull, st, stand.x, stand.x + 0.3f, y + 0.9f, y + 1.5f, stand.z - 0.15f, stand.z + 0.15f, 1f);
+            var helm = Piece("PipHelmet", Meshes.Rock(0.24f, 440, 0.02f), dull, st);
+            helm.transform.position = new Vector3(stand.x + 0.5f, y + 0.25f, stand.z); helm.transform.localScale = new Vector3(1f, 0.85f, 1f);
+            var sword = Piece("WoodenSword", Meshes.Box(0.06f, 0.9f, 0.02f, 1f), Lit(CityTex.Wood(), C(190, 150, 100)), st);
+            sword.transform.position = new Vector3(stand.x - 0.55f, y, stand.z + 0.05f); sword.transform.rotation = Quaternion.Euler(0f, 0f, -12f);
+            LookAt("Look at the armor", new Vector3(stand.x + 0.2f, y, stand.z - 1.1f), "Sir Bartholomew's armor, the left half polished to a mirror and the right half not yet. A rag hangs off the gauntlet, waiting.");
+            LookAt("Look at the helmet and sword", new Vector3(stand.x - 0.6f, y, stand.z - 1.6f), "A helmet three sizes too big, stuffed with straw so it stays on, and a wooden sword with \"SIR PIP\" scratched along the blade.");
+            // buttons on the sill, kites from the rafters, the honey rolls behind the hay
+            Round("ButtonJar", RenderKit.Lit(null, C(200, 220, 225), 0.9f), st, new Vector3(38.6f, 3.32f, -32.2f), 0.09f, 0.16f, 10, 1f, false);
+            LookAt("Look at the jar of buttons", new Vector3(38.6f, y, -33.0f), "Buttons of shell, bone, copper and one real gold one, sorted by shininess. The gold one has its own little cloth.");
+            Color[] kiteCols = { new Color(0.85f, 0.25f, 0.2f, 1f), new Color(0.95f, 0.8f, 0.3f, 1f), new Color(0.3f, 0.6f, 0.75f, 1f) };
+            for (int k = 0; k < 3; k++)
+            {
+                var holder = new GameObject("KiteHang").transform; holder.SetParent(s, false);
+                holder.position = new Vector3(36.4f + k * 1.6f, 4.75f, -35.6f + (k % 2) * 0.8f);
+                var kite = Piece(k == 1 ? "SirFlaps" : "Kite", Meshes.Quad(0.8f, 0.9f, 1f), Unlit(PersonalTex.Kite(k == 1), Dim(kiteCols[k]), 2453), holder);
+                swayFlags.Add(kite.transform);
+            }
+            LookAt("Look at the kites", new Vector3(38.2f, y, -35.2f), "Paper kites hang from the rafters like sleeping bats. The lopsided eagle in the middle has a name stitched on its tail: Sir Flaps.");
+            Round("RollBasket", Lit(CityTex.Wood(), C(200, 160, 100)), st, new Vector3(37.6f, y, -38.3f), 0.26f, 0.22f, 10, 1f, false);
+            for (int k = 0; k < 4; k++)
+            {
+                var roll = Piece("HoneyRoll", Meshes.Rock(0.07f, 450 + k, 0.1f), Lit(null, C(210, 160, 80)), st);
+                roll.transform.position = new Vector3(37.5f + (k % 2) * 0.14f, y + 0.25f, -38.35f + (k / 2) * 0.12f);
+            }
+            LookAt("Look at the honey rolls", new Vector3(38.6f, y, -37.9f), "A basket of Brannoc's honey rolls, hidden behind the hay. You can see it from the stair. Everyone can see it from the stair.");
+            Torch(s, new Vector3(40.6f, y + 1.2f, -38.5f), 6f, 0.22f);
+            Merge(st);
+            NameRoom("Pip's Loft", SBx0, SBx1, SBz0, SBz1, LoftY - 0.6f, 5f);
+            NameRoom("The Stable", SBx0, SBx1, SBz0, SBz1, -1f, LoftY - 0.6f);
+        }
+
+        void Goat(Transform root, Vector3 at, Material coat, Material dark, int seed)
+        {
+            var t = new GameObject("Goat").transform; t.SetParent(root, false);
+            t.position = at; t.rotation = Quaternion.Euler(0f, 70f + seed * 140f, 0f);
+            var body = Piece("GoatBody", Meshes.Rock(0.4f, 460 + seed, 0.1f), coat, t);
+            body.transform.localPosition = new Vector3(0f, 0.62f, 0f); body.transform.localScale = new Vector3(0.75f, 0.8f, 1.4f);
+            for (int l = 0; l < 4; l++)
+                LBlock("GoatLeg", dark, t, (l % 2 == 0 ? -0.15f : 0.11f), (l % 2 == 0 ? -0.11f : 0.15f), 0f, 0.42f, (l < 2 ? 0.28f : -0.32f), (l < 2 ? 0.32f : -0.28f), 1f);
+            var head = new GameObject("GoatHead").transform; head.SetParent(t, false); head.localPosition = new Vector3(0f, 0.85f, 0.52f);
+            var hd = Piece("Head", Meshes.Rock(0.17f, 470 + seed, 0.05f), coat, head);
+            hd.transform.localScale = new Vector3(0.8f, 0.9f, 1.3f);
+            for (int e = -1; e <= 1; e += 2)
+            {
+                var horn = Piece("Horn", Meshes.Box(0.03f, 0.16f, 0.03f, 1f), dark, head);
+                horn.transform.localPosition = new Vector3(e * 0.06f, 0.12f, -0.04f); horn.transform.localRotation = Quaternion.Euler(-30f, 0f, 0f);
+            }
+            critters.Add(new Critter { t = head, home = head.localPosition, phase = seed * 2.3f, hen = false });
+        }
+
+        /// <summary>Hens pecking and goats chewing (called from UpdatePalace).</summary>
+        void UpdateCritters(float dt)
+        {
+            float t = Time.time;
+            foreach (var c in critters)
+            {
+                if (c.t == null) continue;
+                if (c.hen)
+                {
+                    float peck = Mathf.Max(0f, Mathf.Sin(t * 3.1f + c.phase * 3f)) ;
+                    c.t.position = c.home + new Vector3(Mathf.Sin(t * 0.3f + c.phase) * 0.25f, 0f, Mathf.Cos(t * 0.23f + c.phase) * 0.2f);
+                    c.t.rotation = Quaternion.Euler(peck * 35f, Mathf.Sin(t * 0.3f + c.phase) * 90f, 0f);
+                }
+                else c.t.localRotation = Quaternion.Euler(Mathf.Sin(t * 1.4f + c.phase) * 8f + 6f, Mathf.Sin(t * 0.4f + c.phase) * 20f, 0f);
+            }
+        }
+
         /// <summary>An invisible wall turned yaw degrees: w wide, d deep, from y0 to y1, centred at "at".</summary>
         void RotBarrier(Vector3 at, float yaw, float w, float y0, float y1, float d)
         {
@@ -204,6 +390,86 @@ namespace Aetherweave
     public static class PersonalTex
     {
         static Texture2D starChart, trackingWall;
+
+        /// <summary>Pip's nightly list: rows of wobbly glyph-names, each followed by a long run of ticks.</summary>
+        public static Texture2D NightList()
+        {
+            var a = CityTex.Load("pip_night_list"); if (a != null) return a;
+            return Paper(96, 120, 51, (x, y, c) =>
+            {
+                int row = (y - 8) / 10, ry = (y - 8) % 10;
+                if (row < 0 || row > 10 || ry < 3 || ry > 6) return c;
+                if (x > 8 && x < 30 && Mathf.PerlinNoise(x * 0.5f, row * 3.1f) > 0.45f) return new Color(0.2f, 0.16f, 0.13f);
+                int len = 30 + (row * 17) % 50 + (row == 5 ? 20 : 0);
+                if (x > 34 && x < 34 + len && (x - 34) % 4 < 2) return new Color(0.2f, 0.3f, 0.6f);
+                return c;
+            });
+        }
+
+        /// <summary>Pip's crayon drawing of home: green hills, a crooked house, a big sun, little rabbits, a tall knight.</summary>
+        public static Texture2D HomeDrawing()
+        {
+            var a = CityTex.Load("pip_home_drawing"); if (a != null) return a;
+            return Paper(112, 80, 52, (x, y, c) =>
+            {
+                float hill = 28f + Mathf.Sin(x * 0.07f) * 8f;
+                if (y < hill) c = new Color(0.4f, 0.7f, 0.3f);
+                if (x > 40 && x < 62 && y >= hill - 2 && y < hill + 16) c = new Color(0.75f, 0.5f, 0.3f);
+                if (y >= hill + 16 && y < hill + 26 && Mathf.Abs(x - 51 + (y - hill - 16) * 0.2f) < 26 - (y - hill - 16) * 2.2f) c = new Color(0.7f, 0.2f, 0.15f);
+                if ((new Vector2(x, y) - new Vector2(92, 64)).sqrMagnitude < 90) c = new Color(1f, 0.82f, 0.2f);
+                if (x > 70 && x < 74 && y > hill && y < hill + 34) c = new Color(0.55f, 0.58f, 0.62f);
+                foreach (var r in new[] { 14, 24, 30, 82 }) if ((new Vector2(x, y) - new Vector2(r, hill + 3)).sqrMagnitude < 9) c = new Color(0.95f, 0.92f, 0.88f);
+                return c;
+            });
+        }
+
+        /// <summary>A page of the dragon book: a red dragon and a little knight, in bright picture-book colours.</summary>
+        public static Texture2D DragonPage()
+        {
+            var a = CityTex.Load("pip_dragon_page"); if (a != null) return a;
+            return Paper(64, 88, 53, (x, y, c) =>
+            {
+                if ((new Vector2(x, y) - new Vector2(40, 56)).sqrMagnitude < 160) c = new Color(0.8f, 0.2f, 0.15f);
+                if (x > 14 && x < 20 && y > 12 && y < 34) c = new Color(0.6f, 0.62f, 0.68f);
+                if (x > 18 && x < 30 && Mathf.Abs(y - 30) < 1.2f) c = new Color(0.8f, 0.8f, 0.82f);
+                return c;
+            });
+        }
+
+        /// <summary>A paper kite shape (the colour comes from the material); Sir Flaps is lopsided with a tail.</summary>
+        public static Texture2D Kite(bool sirFlaps)
+        {
+            const int W = 64, H = 72;
+            var px = new Color32[W * H];
+            for (int y = 0; y < H; y++)
+                for (int x = 0; x < W; x++)
+                {
+                    float dx = Mathf.Abs(x - 32f) * (sirFlaps && x < 32 ? 1.3f : 1f), dy = y - 44f;
+                    bool body = dx / 28f + Mathf.Abs(dy) / (dy > 0 ? 26f : 40f) < 1f;
+                    bool tail = sirFlaps && Mathf.Abs(x - 32 - Mathf.Sin(y * 0.4f) * 3f) < 1.2f && y < 8;
+                    bool spar = body && (Mathf.Abs(x - 32) < 1 || Mathf.Abs(y - 44) < 1);
+                    px[y * W + x] = body || tail ? (spar ? new Color(0.35f, 0.25f, 0.15f, 1f) : new Color(1f, 1f, 1f, 1f)) : new Color(1f, 1f, 1f, 0f);
+                }
+            var t = new Texture2D(W, H, TextureFormat.RGBA32, true);
+            t.SetPixels32(px); t.wrapMode = TextureWrapMode.Clamp; t.Apply(true);
+            return t;
+        }
+
+        static Texture2D Paper(int w, int h, int seed, System.Func<int, int, Color, Color> ink)
+        {
+            var px = new Color32[w * h];
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    float n = Mathf.PerlinNoise(x * 0.1f + seed, y * 0.1f) * 0.08f;
+                    var c = ink(x, y, new Color(0.93f - n, 0.88f - n, 0.76f - n));
+                    c.a = 1f;
+                    px[y * w + x] = c;
+                }
+            var t = new Texture2D(w, h, TextureFormat.RGBA32, true);
+            t.SetPixels32(px); t.wrapMode = TextureWrapMode.Clamp; t.Apply(true);
+            return t;
+        }
 
         /// <summary>A dark hide with stars pricked through, a few joined, one group circled in charcoal (the Lost Goat).</summary>
         public static Texture2D StarChart()
