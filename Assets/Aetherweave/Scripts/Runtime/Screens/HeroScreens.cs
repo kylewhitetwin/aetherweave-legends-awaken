@@ -722,21 +722,22 @@ namespace Aetherweave
         {
             var pr = HeroProfiles.Get(c.id);
             int bond = h != null ? h.bond : 0;
-            // who he is at a glance: a strip of tags across the top
-            var strip = UI.Node("Identity", p);
-            UI.HLayout(strip, 10);
-            UI.Size(strip, -1, 50);
-            ProfileChip(strip, pr != null ? pr.species : "Unknown", false);
-            if (h == null) { ProfileChip(strip, "Recruit " + c.ShortName + " to learn more", true); if (pr == null) VoiceCard(p); return; }
-            if (pr == null) { VoiceCard(p); return; }
-            if (bond >= 1) { ProfileChip(strip, "Age " + pr.age, false); ProfileChip(strip, pr.birthday, false); ProfileChip(strip, pr.homeland, false); }
-            else ProfileChip(strip, "More at Bond 1", true);
-
-            // the cards in pairs, side by side
+            // the cards in pairs, side by side; species, age, birthday and homeland are back in Basics (owner, 20 Dec)
             var row = ProfilePair(p);
             var basics = ProfileCard(row, "Basics");
+            ProfileLine(basics, "Species", pr != null ? pr.species : "Unknown");
+            if (h == null)
+            {
+                ProfileLock(basics, "Recruit " + c.ShortName + " to learn more");
+                UI.Size(UI.Node("Spacer", row), 0, -1, 1);   // Basics keeps half the width
+                VoiceCard(p); return;
+            }
+            if (pr == null) { UI.Size(UI.Node("Spacer", row), 0, -1, 1); VoiceCard(p); return; }
             if (bond >= 1)
             {
+                ProfileLine(basics, "Age", pr.age);
+                ProfileLine(basics, "Birthday", pr.birthday);
+                ProfileLine(basics, "Homeland", pr.homeland);
                 ProfileLine(basics, "Height", pr.height);
                 ProfileLine(basics, "Weight", pr.weight);
                 ProfileLine(basics, "Blood type", pr.blood);
@@ -788,17 +789,14 @@ namespace Aetherweave
             else if (!HeroCityHours.Get(c.id, out ce)) ProfileLock(city, "Coming soon");
             else
             {
+                // compact (owner, 20 Dec): two facts to a row
                 foreach (var e in HeroCityHours.AllFor(c.id))   // some heroes have two places (the bathhouse regulars)
-                {
-                    ProfileLine(city, "Hours", HeroCityHours.Hours(e));
-                    ProfileLine(city, "Place", e.place);
-                }
+                    ProfileLines2(city, "Hours", HeroCityHours.Hours(e), "Place", e.place);
                 string oName, oPlace, oWhen;
                 if (LodgeCityScreen.OutingInfo(ce.outing, out oName, out oPlace, out oWhen))
                 {
-                    ProfileLine(city, "Invitation", oName);
-                    ProfileLine(city, "When", oWhen);
-                    ProfileLine(city, "Where", oPlace);
+                    ProfileLines2(city, "Invitation", oName, "When", oWhen);
+                    ProfileLines2(city, "Where", oPlace, null, null);
                 }
             }
 
@@ -855,19 +853,6 @@ namespace Aetherweave
             return row;
         }
 
-        /// <summary>A small tag in the identity strip (dimmed with a lock for what's still hidden).</summary>
-        static void ProfileChip(RectTransform strip, string text, bool locked)
-        {
-            var chip = UI.Image(strip, locked ? new Color(0, 0, 0, 0.35f) : (Color)new Color32(52, 40, 30, 255), UI.Pill, "Tag");
-            UI.HLayout(chip, 6, 0, TextAnchor.MiddleCenter).padding = new RectOffset(18, 18, 6, 6);
-            if (locked && Game.DB != null && Game.DB.MenuIcon("lock") != null)
-            {
-                var lk = UI.Image(chip.transform, UI.Mute, Game.DB.MenuIcon("lock"), "Lock"); lk.preserveAspect = true; UI.Size(lk, 24, 24);
-            }
-            var t = UI.Text(chip.transform, text, 22, locked ? UI.Mute : UI.Ink, TextAnchor.MiddleCenter, false, locked ? FontStyle.Italic : FontStyle.Bold);
-            t.horizontalOverflow = HorizontalWrapMode.Overflow;
-        }
-
         /// <summary>A profile card: a panel with a gold heading; lines stack inside it and it grows to fit.</summary>
         static RectTransform ProfileCard(RectTransform p, string title)
         {
@@ -877,6 +862,27 @@ namespace Aetherweave
             var t = UI.Text(card.transform, title, 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(t, -1, 40);
             return card.rectTransform;
+        }
+
+        /// <summary>Two "label value" facts side by side, each half the card (the second may be left empty).</summary>
+        static void ProfileLines2(RectTransform card, string l1, string v1, string l2, string v2)
+        {
+            var row = UI.Node("Lines2", card);
+            var hl = UI.HLayout(row, 16, 0, TextAnchor.UpperLeft);
+            hl.childForceExpandWidth = true;
+            for (int i = 0; i < 2; i++)
+            {
+                string lb = i == 0 ? l1 : l2, va = i == 0 ? v1 : v2;
+                var half = UI.Node("Half", row);
+                UI.Size(half, 0, -1, 1);
+                if (lb == null) continue;
+                UI.HLayout(half, 10, 0, TextAnchor.UpperLeft);
+                var l = UI.Text(half, lb, 22, UI.Gold, TextAnchor.UpperLeft);
+                UI.Size(l, 118, -1);
+                var v = UI.Text(half, va, 22, UI.Ink, TextAnchor.UpperLeft);
+                v.horizontalOverflow = HorizontalWrapMode.Wrap;
+                UI.Size(v, 0, -1, 1);
+            }
         }
 
         /// <summary>"Label   value" on one line (wraps if long).</summary>
