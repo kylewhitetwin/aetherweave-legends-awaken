@@ -526,9 +526,12 @@ namespace Aetherweave
             var s = Game.Stats(c.id);
             if (h != null)
             {
-                var lv = UI.Text(p, "Level " + h.level + " / " + cfg.maxLevel + "    <color=#cbb99e><size=22>" + h.xp + " / " + cfg.XpNeed(h.level) + " EXP</size></color>", 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                // at max level: MAX and a full rainbow bar (the leftover EXP stays saved for a higher cap later)
+                bool maxLv = h.level >= cfg.maxLevel;
+                var lv = UI.Text(p, "Level " + h.level + " / " + cfg.maxLevel + "    " + (maxLv ? "<color=#ffc54a><size=24>MAX</size></color>" : "<color=#cbb99e><size=22>" + h.xp + " / " + cfg.XpNeed(h.level) + " EXP</size></color>"), 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
                 UI.Size(lv, -1, compact ? 40 : 44);
-                Widgets.Bar(p, h.xp / (float)cfg.XpNeed(h.level), UI.Gold, 14); // EXP is gold
+                if (maxLv) Widgets.RainbowBar(p, 14);
+                else Widgets.Bar(p, h.xp / (float)cfg.XpNeed(h.level), UI.Gold, 14); // EXP is gold
             }
             // bars (owner, 20 Dec): measured against the game's real ceiling for that stat; gold is what his level gives,
             // the stat's own colour is what ascension, bond and gear add on top. HP is a number only, with "+X from gear".
@@ -568,6 +571,7 @@ namespace Aetherweave
                 var note = UI.Text(row, h.level < cfg.maxLevel ? "Next level: " + HeroExtras.NextLevelGain(c, h) : "Max level reached.", 22, UI.Ink);
                 UI.Size(note, 700, 60);
                 var items = Widgets.Row(p, 64, 16);
+                bool atMax = h.level >= cfg.maxLevel;
                 var tonic = UI.Button(items, "Use Wild Tonic  (" + Game.Save.tonics + ")", () =>
                 {
                     int before = h.level;
@@ -579,7 +583,14 @@ namespace Aetherweave
                 UI.Size(tonic, 300, 60);
                 tonic.interactable = Game.Save.tonics > 0 && h.level < cfg.maxLevel && Game.DB.shop != null;
                 TutorialCoach.Mark("hero_tonic", tonic);
-                if (h.level < cfg.maxLevel && Game.DB.shop != null)
+                if (atMax)
+                {
+                    // locked like Train at max level, and dimmed so it reads as locked
+                    var tcg = tonic.gameObject.AddComponent<CanvasGroup>(); tcg.alpha = 0.45f;
+                    var tn = UI.Text(items, "Max level reached.", 22, UI.Mute);
+                    UI.Size(tn, 560, 60);
+                }
+                else if (Game.DB.shop != null)
                 {
                     var tn = UI.Text(items, "+" + Game.DB.shop.tonicXp + " EXP each · " + Mathf.Max(0, cfg.XpNeed(h.level) - h.xp) + " EXP to the next level", 22, UI.Mute);
                     UI.Size(tn, 560, 60);

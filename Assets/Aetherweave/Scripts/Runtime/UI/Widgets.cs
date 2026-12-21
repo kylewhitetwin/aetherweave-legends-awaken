@@ -177,6 +177,28 @@ namespace Aetherweave
             return fill;
         }
 
+        static Texture2D rainbowTex;
+        /// <summary>A full bar of slowly drifting rainbow colours: a hero at max level (owner, 20 Dec).</summary>
+        public static Image RainbowBar(Transform parent, float height)
+        {
+            var fill = Bar(parent, 1f, Color.white, height);
+            if (rainbowTex == null)
+            {
+                rainbowTex = new Texture2D(128, 1, TextureFormat.RGBA32, false);
+                var px = new Color[128];
+                for (int i = 0; i < 128; i++) px[i] = Color.HSVToRGB(i / 128f, 0.62f, 1f);
+                rainbowTex.SetPixels(px); rainbowTex.Apply();
+                rainbowTex.wrapMode = TextureWrapMode.Repeat; rainbowTex.filterMode = FilterMode.Bilinear;
+            }
+            var ri = new GameObject("Rainbow", typeof(RectTransform)).AddComponent<RawImage>();
+            ri.transform.SetParent(fill.transform, false);
+            ri.texture = rainbowTex; ri.raycastTarget = false;
+            ri.uvRect = new Rect(0, 0, 1, 1);
+            UI.Fill(ri.rectTransform, 0, 0, 0, 0);
+            ri.gameObject.AddComponent<RainbowDrift>().img = ri;
+            return fill;
+        }
+
         public static Text Header(Transform parent, string title, string sub)
         {
             var t = UI.Text(parent, title, 46, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
@@ -385,5 +407,12 @@ namespace Aetherweave
             UI.Size(g, -1, Mathf.Max(0, rows * (cell.y + 16) - 16));
             return g;
         }
+    }
+
+    /// <summary>Scrolls a rainbow bar's colours slowly sideways.</summary>
+    public class RainbowDrift : MonoBehaviour
+    {
+        public RawImage img;
+        void Update() { if (img != null) { var r = img.uvRect; r.x = (Time.unscaledTime * 0.05f) % 1f; img.uvRect = r; } }
     }
 }
