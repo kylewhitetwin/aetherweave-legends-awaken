@@ -367,6 +367,13 @@ namespace Aetherweave
             {
                 var rot = Quaternion.Euler(0f, h.yaw, 0f);
                 NatureSucculent(st, new Vector3(c.x, h.h + 0.14f, c.z) + rot * new Vector3(Mathf.Min(1.4f, h.w * 0.3f), 0f, 0f), h.seed + 2, 2);
+                // squash: broad leaves leaning out over the front parapet, as if the vines spill off the roof
+                for (int k = 0; k < 2; k++)
+                {
+                    var at = new Vector3(c.x, h.h + 0.14f, c.z) + rot * new Vector3((k == 0 ? -1f : 0.2f) * Mathf.Min(1.4f, h.w * 0.3f), 0f, -h.d * 0.5f + 0.4f);
+                    var sq = PlaceNature("Plant_1_Big", st, at, 0f, 1f);
+                    if (sq != null) sq.rotation = rot * Quaternion.Euler(-35f, 0f, 0f) * Quaternion.Euler(0f, (h.seed + k) * 47f, 0f);
+                }
                 return;
             }
             for (int k = 0; k < 3; k++)
