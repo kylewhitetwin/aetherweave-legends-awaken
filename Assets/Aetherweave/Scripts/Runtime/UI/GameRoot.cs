@@ -653,23 +653,45 @@ namespace Aetherweave
             bool largeBefore = Settings.LargeText;
             var m = Modal(1500);
             ModalTitle(m, "Settings");
-            var cols = UI.Node("Columns", m);
-            UI.HLayout(cols, 40, 0, TextAnchor.UpperCenter);
-            var left = UI.Node("Left", cols); UI.VLayout(left, 10); UI.Size(left, 690, -1); UI.FitHeight(left);
-            var right = UI.Node("Right", cols); UI.VLayout(right, 10); UI.Size(right, 690, -1); UI.FitHeight(right);
+            // owner, 20 Dec: the panel grew taller than the screen and its buttons went out of reach. Now a fixed close X in
+            // the title bar, tabs down the left, and one short page at a time, so the panel always fits.
+            Action close = () =>
+            {
+                CloseModal();
+                if (Settings.LargeText != largeBefore) RefreshScreen();
+            };
+            var x = UI.Button(m, "X", () => close(), BtnStyle.Dark, 30);
+            x.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            UI.Place((RectTransform)x.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-28, -28), new Vector2(74, 74));
 
-            SettingsHeader(left, "Sound");
-            ToggleRow(left, "Sound", "Mutes all music and effects when off.", a.SoundOn, v => a.SoundOn = v);
-            SliderRow(left, "Music", a.MusicVolume, v => a.MusicVolume = v);
-            SliderRow(left, "Effects", a.SfxVolume, v => { a.SfxVolume = v; a.Sfx("click"); });
-            ToggleRow(left, "Hero voices", "Heroes speak their recorded lines. Off brings back the quiet text blips.", a.VoicesEnabled, v =>
+            const float pageH = 700f;
+            var body = UI.Node("Body", m);
+            UI.HLayout(body, 30, 0, TextAnchor.UpperLeft);
+            UI.Size(body, -1, pageH);
+            var tabs = UI.Node("Tabs", body); UI.VLayout(tabs, 12); UI.Size(tabs, 300, pageH);
+            var pagesNode = UI.Node("Pages", body); UI.Size(pagesNode, 1090, pageH);
+            string[] names = { "Sound", "Display", "Game", "3D Lodge", "Save data" };
+            var pages = new RectTransform[names.Length];
+            for (int i = 0; i < names.Length; i++)
+            {
+                pages[i] = UI.Fill(UI.Node(names[i], pagesNode));
+                UI.VLayout(pages[i], 10, 0, TextAnchor.UpperLeft);
+            }
+
+            // Sound
+            var pg = pages[0];
+            SettingsHeader(pg, "Sound");
+            ToggleRow(pg, "Sound", "Mutes all music and effects when off.", a.SoundOn, v => a.SoundOn = v);
+            SliderRow(pg, "Music", a.MusicVolume, v => a.MusicVolume = v);
+            SliderRow(pg, "Effects", a.SfxVolume, v => { a.SfxVolume = v; a.Sfx("click"); });
+            ToggleRow(pg, "Hero voices", "Heroes speak their recorded lines. Off brings back the quiet text blips.", a.VoicesEnabled, v =>
             {
                 a.VoicesEnabled = v;
                 var who = Account.AvatarHero();
                 if (v && who != null) VoiceLines.Play(who, "tap1");
             });
             float lastVoice = 0;
-            SliderRow(left, "Voice volume", a.VoiceVolume, v =>
+            SliderRow(pg, "Voice volume", a.VoiceVolume, v =>
             {
                 a.VoiceVolume = v;
                 if (Time.unscaledTime - lastVoice < 0.6f) return; // a sample now and then while dragging
@@ -677,28 +699,37 @@ namespace Aetherweave
                 var who = Account.AvatarHero();
                 if (who != null) VoiceLines.Play(who, "tap1");
             });
-            SettingsHeader(left, "Display");
-            ToggleRow(left, "Large text", "Bigger text on every screen.", Settings.LargeText, v => Settings.LargeText = v);
-            ToggleRow(left, "Battery saver", "Runs at 30 frames a second instead of 60.", Settings.BatterySaver, v => Settings.BatterySaver = v);
-            ToggleRow(left, "Tap effect", "A gold ripple wherever you touch.", Settings.TapEffect, v => Settings.TapEffect = v);
-            SettingsHeader(left, "Summons");
-            CycleRow(left, "Summon intros", "Each hero's own cinematic when you summon him (4- and 3-star repeats skip it). Skip jumps to his name card.", new[] { "Always", "New heroes only", "Off" }, Settings.SummonIntros, v => Settings.SummonIntros = v);
 
+            // Display
+            pg = pages[1];
+            SettingsHeader(pg, "Display");
+            ToggleRow(pg, "Large text", "Bigger text on every screen.", Settings.LargeText, v => Settings.LargeText = v);
+            ToggleRow(pg, "Battery saver", "Runs at 30 frames a second instead of 60.", Settings.BatterySaver, v => Settings.BatterySaver = v);
+            ToggleRow(pg, "Tap effect", "A gold ripple wherever you touch.", Settings.TapEffect, v => Settings.TapEffect = v);
+
+            // Game: summons, battle, phone and (for now) testing
+            pg = pages[2];
             bool android = Application.platform == RuntimePlatform.Android;
-            SettingsHeader(right, "Phone");
-            ToggleRow(right, "Vibration", android ? "Buzz on hits, ultimates, 5-stars and taps." : "Works on Android phones.", Settings.Vibration, v => { Settings.Vibration = v; if (v) Haptics.Big(); });
-            ToggleRow(right, "Notifications", android ? "Stamina full, new day, event ending." : "Works on Android phones.", Settings.Notifications, v => Settings.Notifications = v);
-            // Save data is set apart: a red-trimmed tablet with a warning glyph
-            SettingsHeader(right, "Battle");
-            ToggleRow(right, "Ultimate videos", "Every hero's ultimate plays its own video. Skip cuts it short.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
+            SettingsHeader(pg, "Summons");
+            CycleRow(pg, "Summon intros", "Each hero's own cinematic when you summon him (4- and 3-star repeats skip it). Skip jumps to his name card.", new[] { "Always", "New heroes only", "Off" }, Settings.SummonIntros, v => Settings.SummonIntros = v);
+            SettingsHeader(pg, "Battle");
+            ToggleRow(pg, "Ultimate videos", "Every hero's ultimate plays its own video. Skip cuts it short.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
+            SettingsHeader(pg, "Phone");
+            ToggleRow(pg, "Vibration", android ? "Buzz on hits, ultimates, 5-stars and taps." : "Works on Android phones.", Settings.Vibration, v => { Settings.Vibration = v; if (v) Haptics.Big(); });
+            ToggleRow(pg, "Notifications", android ? "Stamina full, new day, event ending." : "Works on Android phones.", Settings.Notifications, v => Settings.Notifications = v);
             // TEST MODE (remove before release)
-            SettingsHeader(right, "Testing");
-            ToggleRow(right, "Test mode", "Unlimited gems, gold, tickets, Fang Crystals, Forge Embers, scrolls, tomes, tonics and lodge hearts. Unticking puts your real amounts back. Removed in the final game.", TestMode.On, v => { TestMode.Set(v); RefreshTopBar(); });
-            SettingsHeader(right, "3D Lodge");
-            CycleRow(right, "Graphics quality", "Building detail, shadows and city life in the 3D Lodge. Lower it if your phone runs warm or slow.", new[] { "Low", "Medium", "High" }, Settings.LodgeQuality, v => Settings.LodgeQuality = v);
-            ToggleRow(right, "Head bob", "The view bobs gently as you walk in the 3D Lodge.", Settings.HeadBob, v => Settings.HeadBob = v);
-            var gap = UI.Node("Gap", right); UI.Size(gap, -1, 20);
-            var save = UI.Panel(right, new Color(0.13f, 0.06f, 0.05f, 0.96f));
+            SettingsHeader(pg, "Testing");
+            ToggleRow(pg, "Test mode", "Unlimited gems, gold, tickets, Fang Crystals, Forge Embers, scrolls, tomes, tonics and lodge hearts. Unticking puts your real amounts back. Removed in the final game.", TestMode.On, v => { TestMode.Set(v); RefreshTopBar(); });
+
+            // 3D Lodge
+            pg = pages[3];
+            SettingsHeader(pg, "3D Lodge");
+            CycleRow(pg, "Graphics quality", "Building detail, shadows and city life in the 3D Lodge. Lower it if your phone runs warm or slow.", new[] { "Low", "Medium", "High" }, Settings.LodgeQuality, v => Settings.LodgeQuality = v);
+            ToggleRow(pg, "Head bob", "The view bobs gently as you walk in the 3D Lodge.", Settings.HeadBob, v => Settings.HeadBob = v);
+
+            // Save data: set apart, a red-trimmed tablet with a warning glyph
+            pg = pages[4];
+            var save = UI.Panel(pg, new Color(0.13f, 0.06f, 0.05f, 0.96f));
             UI.Trim(save, UI.BannerRed);
             save.raycastTarget = false;
             var sv = UI.VLayout(save, 10, 0); sv.padding = new RectOffset(22, 22, 12, 18);
@@ -712,17 +743,25 @@ namespace Aetherweave
             var warn = UI.Image(irow, UI.BannerRed, UI.Diamond, "Warning"); UI.Size(warn, 44, 44);
             var bang = UI.Text(warn.transform, "!", 30, UI.Parchment, TextAnchor.MiddleCenter, true, FontStyle.Bold); UI.Fill(bang.rectTransform);
             var info = UI.Text(irow, "Progress is saved on this device only. Uninstalling the game or clearing its data erases it. Make a backup code and keep it somewhere safe, like a notes app or an email to yourself.", 20, UI.Ink, TextAnchor.MiddleLeft);
-            UI.Size(info, 560, 104);
+            UI.Size(info, 900, 104);
             var brow = UI.Node("Backup", save.transform); UI.HLayout(brow, 14, 0); UI.Size(brow, -1, 70);
             UI.Size(UI.Button(brow, "Back up progress", () => { CloseModal(); MakeBackup(); }, BtnStyle.Gold, 24), 300, 66);
             UI.Size(UI.Button(brow, "Restore from backup", () => { CloseModal(); RestoreBackup(); }, BtnStyle.Dark, 24), 300, 66);
 
-            var row = ButtonRow(m);
-            UI.Size(UI.Button(row, "Done", () =>
+            // the tabs: the open one in gold; it opens on Sound every time
+            Action<int> show = null;
+            show = sel =>
             {
-                CloseModal();
-                if (Settings.LargeText != largeBefore) RefreshScreen();
-            }, BtnStyle.Gold), 240, 64);
+                for (int i = 0; i < pages.Length; i++) pages[i].gameObject.SetActive(i == sel);
+                for (int i = tabs.childCount - 1; i >= 0; i--) { var c = tabs.GetChild(i).gameObject; c.SetActive(false); Destroy(c); }
+                for (int i = 0; i < names.Length; i++)
+                {
+                    int k = i;
+                    var style = i == sel ? BtnStyle.Gold : BtnStyle.Dark;
+                    UI.Size(UI.Button(tabs, names[i], () => { if (k != sel) { AudioManager.I.Sfx("click"); show(k); } }, style, 26), 300, 76);
+                }
+            };
+            show(0);
         }
 
         /// <summary>A section heading: a carved glyph medallion, the title and a gold rule beneath.</summary>
