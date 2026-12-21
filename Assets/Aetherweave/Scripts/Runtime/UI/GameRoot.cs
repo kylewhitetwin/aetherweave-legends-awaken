@@ -725,7 +725,7 @@ namespace Aetherweave
             ToggleRow(pg, "Notifications", android ? "Stamina full, new day, event ending." : "Works on Android phones.", Settings.Notifications, v => Settings.Notifications = v);
             // TEST MODE (remove before release)
             SettingsHeader(pg, "Testing");
-            ToggleRow(pg, "Test mode", "Unlimited gems, gold, tickets, Fang Crystals, Forge Embers, scrolls, tomes, tonics and lodge hearts, and everything unlocked at once: features, campaign stages, event missions, tower floors, bond stories and frames. Unticking puts your real amounts and locks back. Removed in the final game.", TestMode.On, v =>
+            ToggleRow(pg, "Test mode", "Unlimited gems, gold, tickets, Fang Crystals, Forge Embers, scrolls, tomes, tonics and lodge hearts, every hero recruited, and everything unlocked at once: features, campaign stages, event missions, tower floors, bond stories and frames. Unticking puts your real amounts, heroes and locks back. Removed in the final game.", TestMode.On, v =>
             {
                 TestMode.Set(v);
                 // the screen behind the settings shows its locks at once (the 3D screens and battles pick it up when next opened)

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Aetherweave
@@ -12,7 +13,7 @@ namespace Aetherweave
     public static class TestMode
     {
         public const int Full = 999999;
-        const string Key = "aw.test.on", BackupKey = "aw.test.backup";
+        const string Key = "aw.test.on", BackupKey = "aw.test.backup", HeroesKey = "aw.test.heroes";
 
         public static bool On { get { return PlayerPrefs.GetInt(Key, 0) == 1; } }
 
@@ -45,6 +46,7 @@ namespace Aetherweave
                     for (int i = 0; i < 8; i++) int.TryParse(parts[i], out v[i]);
                     Write(s, v);
                 }
+                RemoveLentHeroes(s);
                 PlayerPrefs.SetInt(Key, 0);
                 PlayerPrefs.DeleteKey(BackupKey);
                 PlayerPrefs.Save();
@@ -58,12 +60,42 @@ namespace Aetherweave
         {
             var s = Game.Save;
             if (s == null || !On) return;
+            bool changed = LendHeroes(s);
             var v = Read(s);
-            bool changed = false;
             for (int i = 0; i < v.Length; i++) if (v[i] < Full) { v[i] = Full; changed = true; }
             if (!changed) return;
             Write(s, v);
             Game.Commit();
+        }
+
+        /// <summary>Test mode recruits every hero you don't have (owner, 21 Dec). The ones it adds are remembered, so
+        /// unticking takes back only those (and drops them from the team and presets). True if any were added.</summary>
+        static bool LendHeroes(SaveData s)
+        {
+            if (Game.DB == null || s.heroes.Count >= Game.DB.characters.Count) return false;
+            var lent = new List<string>(PlayerPrefs.GetString(HeroesKey, "").Split(new[] { ',' }, System.StringSplitOptions.RemoveEmptyEntries));
+            bool added = false;
+            foreach (var c in Game.DB.characters)
+            {
+                if (c == null || Game.Owned(c.id) != null) continue;
+                s.heroes.Add(new HeroSave { id = c.id });
+                if (!lent.Contains(c.id)) lent.Add(c.id);
+                added = true;
+            }
+            if (added) { PlayerPrefs.SetString(HeroesKey, string.Join(",", lent.ToArray())); PlayerPrefs.Save(); }
+            return added;
+        }
+
+        static void RemoveLentHeroes(SaveData s)
+        {
+            var lent = PlayerPrefs.GetString(HeroesKey, "").Split(new[] { ',' }, System.StringSplitOptions.RemoveEmptyEntries);
+            foreach (var id in lent)
+            {
+                s.heroes.RemoveAll(h => h != null && h.id == id);
+                s.team.Remove(id);
+                foreach (var p in s.presets) if (p != null) p.members.Remove(id);
+            }
+            PlayerPrefs.DeleteKey(HeroesKey);
         }
     }
 }
