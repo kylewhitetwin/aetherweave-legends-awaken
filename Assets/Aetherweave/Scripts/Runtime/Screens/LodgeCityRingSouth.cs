@@ -357,7 +357,7 @@ namespace Aetherweave
             RBlock(sd, "PorchCrest", gold, st, 22.7f, 23.3f, 7.3f, 7.6f, vm - 2.4f, vm + 2.4f, 1f, false);
             // the sunken pool (owner, 20 Dec: open to bathers): a tiled floor 1 m below the deck, waist-deep water, a low lip
             // along the long sides, and steps down at both ends (0.25 m each, under the walker's step height)
-            RBlock(sd, "PoolFloor", turquoise, st, pu0, pu1, -6f, BathFloorY, pv0, pv1, 1f);
+            RBlock(sd, "PoolFloor", Surface("pool_tile", null, C(64, 170, 170), 2f), st, pu0, pu1, -6f, BathFloorY, pv0, pv1, 3f);   // painted turquoise tiles (owner's pick T3, 20 Dec)
             RBlock(sd, "PoolLip", mStone, st, pu0 - 0.4f, pu0, 0.6f, 0.75f, pv0, pv1, 1f);
             RBlock(sd, "PoolLip", mStone, st, pu1, pu1 + 0.4f, 0.6f, 0.75f, pv0, pv1, 1f);
             for (int k = 0; k < 3; k++)
