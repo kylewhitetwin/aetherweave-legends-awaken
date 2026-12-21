@@ -196,6 +196,7 @@ namespace Aetherweave
                     float ps = UI.Phone ? 44 : 36;
                     var pi = UI.PersonalityIcon(card.transform, c.personality, ps);
                     pi.raycastTarget = false;
+                    if (Game.Owned(c.id) == null) pi.color = new Color(pi.color.r * 0.38f, pi.color.g * 0.36f, pi.color.b * 0.34f, pi.color.a);   // darkened like the card until he's recruited
                     // inside the painted frame's window (bottom left), or above the drawn nameplate
                     if (UI.CardFrame(c.rarity) != null)
                         UI.Place(pi.rectTransform, new Vector2(Widgets.FrameWindow.x, Widgets.FrameWindow.y), new Vector2(0, 0), new Vector2(6, 6), new Vector2(ps, ps));
@@ -322,14 +323,31 @@ namespace Aetherweave
             }, BtnStyle.Dark, 22);
             UI.Place(backBtn.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -24), new Vector2(220, 52));
 
-            var frame = UI.Image(root, new Color32(33, 27, 23, 255), UI.Rounded, "Frame");
-            UI.Place(frame.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -96), new Vector2(620, 620));
-            AscensionUI.Border(frame, c, 4);
-            Widgets.RarityFrame(frame, c.rarity, !own);
+            // every hero shows his painted card frame (3:4, centred in the same slot; owner, 20 Dec): bronze, silver or gold
+            // by birth rarity (gold with a soft shine), the max-ascension frame with its shine and glints once fully
+            // ascended, darkened while not recruited. "framed": a painted frame is used.
+            bool fullyMaxed = own && UI.CardFrameMax != null && Ascension.FullyMaxed(c);
+            var painted = fullyMaxed ? UI.CardFrameMax : UI.CardFrame(c.rarity);
+            bool framed = painted != null;
+            var frame = UI.Image(root, framed ? new Color(0, 0, 0, 0) : (Color)new Color32(33, 27, 23, 255), UI.Rounded, "Frame");
+            if (framed) UI.Place(frame.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40 + 77.5f, -96), new Vector2(465, 620));
+            else UI.Place(frame.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -96), new Vector2(620, 620));
+            if (!framed) { AscensionUI.Border(frame, c, 4); Widgets.RarityFrame(frame, c.rarity, !own); }
             var art = Widgets.PortraitBox(frame.transform, c.GetPortrait(own ? h.costume : 0), c.GetTint(own ? h.costume : 0));
-            UI.Fill(art.rectTransform, 10, 10, 10, 10);
-            // the shrine: sun medallions on the top corners with red tassel banners hanging beneath
-            foreach (var side in new[] { 0f, 1f })
+            if (framed)
+            {
+                var wdw = Widgets.FrameWindow;
+                art.rectTransform.anchorMin = new Vector2(wdw.x, wdw.y); art.rectTransform.anchorMax = new Vector2(wdw.z, wdw.w);
+                art.rectTransform.offsetMin = art.rectTransform.offsetMax = Vector2.zero;
+                var mf = UI.Image(frame.transform, own ? Color.white : new Color(0.42f, 0.4f, 0.38f, 1f), painted, "CardFrame");
+                mf.raycastTarget = false;
+                UI.Fill(mf.rectTransform, 0, 0, 0, 0);
+                if (fullyMaxed) MaxFrameFX.Attach(mf);
+                else if (own && c.rarity >= 5) MaxFrameFX.AttachGold(mf);
+            }
+            else UI.Fill(art.rectTransform, 10, 10, 10, 10);
+            // the shrine (only without a painted frame): sun medallions on the top corners with red tassel banners hanging beneath
+            if (!framed) foreach (var side in new[] { 0f, 1f })
             {
                 float x = side < 0.5f ? 20f : -20f;
                 Relic.Pennant(frame.transform, new Vector2(side, 1), new Vector2(x, -30), new Vector2(38, 170));
@@ -337,7 +355,8 @@ namespace Aetherweave
                 sn.anchorMin = sn.anchorMax = new Vector2(side, 1); sn.anchoredPosition = new Vector2(x, -18);
             }
             var st = AscensionUI.Stars(frame.transform, c, 38);
-            UI.Place(st, new Vector2(0, 0), new Vector2(0, 0), new Vector2(22, 20), new Vector2(c.rarity * 39, 38));
+            if (framed) UI.Place(st, new Vector2(0.5f, 0.13f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(Mathf.Max(c.rarity, Ascension.Tier(c)) * 39, 38));   // centred on the nameplate, above its gem
+            else UI.Place(st, new Vector2(0, 0), new Vector2(0, 0), new Vector2(22, 20), new Vector2(c.rarity * 39, 38));
             // tap the art: he says his next line (the bubble below) with a little bounce; View art opens the art viewer
             int cos = own ? h.costume : 0;
             UI.Click(art, () =>
@@ -349,7 +368,8 @@ namespace Aetherweave
                 UI.Tween(0.28f, k => { if (at != null) { float b = 1f + 0.05f * Mathf.Sin(k * Mathf.PI); at.localScale = new Vector3(b, b, 1); } });
             }, false);
             var view = UI.Button(frame.transform, "View art", () => ArtViewer.Show(c, cos), BtnStyle.Dark, 20);
-            UI.Place(view.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-14, 16), new Vector2(150, 48));
+            if (framed) UI.Place(view.GetComponent<RectTransform>(), new Vector2(Widgets.FrameWindow.z, Widgets.FrameWindow.y), new Vector2(1, 0), new Vector2(-8, 8), new Vector2(150, 48));   // inside the window, clear of the nameplate
+            else UI.Place(view.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-14, 16), new Vector2(150, 48));
             // previous / next hero in the list you came from
             // idle motion on the art (the inner image breathes inside the frame mask)
             if (art.transform.childCount > 0) art.transform.GetChild(0).gameObject.AddComponent<IdleBreath>();
@@ -509,14 +529,22 @@ namespace Aetherweave
             var s = Game.Stats(c.id);
             if (h != null)
             {
-                var lv = UI.Text(p, "Level " + h.level + " / " + cfg.maxLevel + "    <color=#cbb99e><size=22>" + h.xp + " / " + cfg.XpNeed(h.level) + " EXP</size></color>", 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                // at max level: MAX and a full rainbow bar (the leftover EXP stays saved for a higher cap later)
+                bool maxLv = h.level >= cfg.maxLevel;
+                var lv = UI.Text(p, "Level " + h.level + " / " + cfg.maxLevel + "    " + (maxLv ? "<color=#ffc54a><size=24>MAX</size></color>" : "<color=#cbb99e><size=22>" + h.xp + " / " + cfg.XpNeed(h.level) + " EXP</size></color>"), 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
                 UI.Size(lv, -1, compact ? 40 : 44);
-                Widgets.Bar(p, h.xp / (float)cfg.XpNeed(h.level), UI.Gold, 14); // EXP is gold
+                if (maxLv) Widgets.RainbowBar(p, 14);
+                else Widgets.Bar(p, h.xp / (float)cfg.XpNeed(h.level), UI.Gold, 14); // EXP is gold
             }
-            StatRow(p, "HP", s.hp, 3200, compact);
-            StatRow(p, "ATK", s.atk, 420, compact);
-            StatRow(p, "DEF", s.def, 260, compact);
-            StatRow(p, "SPD", s.spd, 140, compact);
+            // bars (owner, 20 Dec): measured against the game's real ceiling for that stat; gold is what his level gives,
+            // the stat's own colour is what ascension, bond and gear add on top. HP is a number only, with "+X from gear".
+            int lvl = h != null ? h.level : 1;
+            var lvOnly = Game.BaseStats(c, cfg, lvl, 0, 0, 0);
+            var noGear = h != null ? Game.BaseStats(c, cfg, h.level, h.awakening, h.bond, h.stars) : lvOnly;
+            StatRow(p, "HP", s.hp, 0, 0, Color.clear, compact, s.hp - noGear.hp);
+            StatRow(p, "ATK", s.atk, lvOnly.atk, StatCeiling(1), new Color32(222, 74, 58, 255), compact);
+            StatRow(p, "DEF", s.def, lvOnly.def, StatCeiling(2), new Color32(70, 140, 230, 255), compact);
+            StatRow(p, "SPD", s.spd, lvOnly.spd, StatCeiling(3), new Color32(86, 196, 104, 255), compact, 0, StatCeiling(4));
         }
 
         void StatsTab(RectTransform p, HeroSave h)
@@ -546,6 +574,7 @@ namespace Aetherweave
                 var note = UI.Text(row, h.level < cfg.maxLevel ? "Next level: " + HeroExtras.NextLevelGain(c, h) : "Max level reached.", 22, UI.Ink);
                 UI.Size(note, 700, 60);
                 var items = Widgets.Row(p, 64, 16);
+                bool atMax = h.level >= cfg.maxLevel;
                 var tonic = UI.Button(items, "Use Wild Tonic  (" + Game.Save.tonics + ")", () =>
                 {
                     int before = h.level;
@@ -557,7 +586,14 @@ namespace Aetherweave
                 UI.Size(tonic, 300, 60);
                 tonic.interactable = Game.Save.tonics > 0 && h.level < cfg.maxLevel && Game.DB.shop != null;
                 TutorialCoach.Mark("hero_tonic", tonic);
-                if (h.level < cfg.maxLevel && Game.DB.shop != null)
+                if (atMax)
+                {
+                    // locked like Train at max level, and dimmed so it reads as locked
+                    var tcg = tonic.gameObject.AddComponent<CanvasGroup>(); tcg.alpha = 0.45f;
+                    var tn = UI.Text(items, "Max level reached.", 22, UI.Mute);
+                    UI.Size(tn, 560, 60);
+                }
+                else if (Game.DB.shop != null)
                 {
                     var tn = UI.Text(items, "+" + Game.DB.shop.tonicXp + " EXP each · " + Mathf.Max(0, cfg.XpNeed(h.level) - h.xp) + " EXP to the next level", 22, UI.Mute);
                     UI.Size(tn, 560, 60);
@@ -571,15 +607,59 @@ namespace Aetherweave
             }
         }
 
-        static void StatRow(Transform p, string label, int value, int max, bool compact = false)
+        static int[] statCeil;
+        /// <summary>
+        /// The top of the stat bars (1 ATK, 2 DEF, 3 SPD): the best any hero reaches at max level, full ascension (5-star tier,
+        /// last rank) and max bond, plus room for gear (+20%, SPD +8), rounded up. Worked out once from the roster.
+        /// </summary>
+        public static int StatCeiling(int stat)
+        {
+            if (statCeil == null)
+            {
+                var cfg = Game.DB.battle;
+                int top = Game.DB.gacha != null ? Game.DB.gacha.MaxAscension(5) : 15;
+                int a = 1, d = 1, sp = 1, slow = 999;
+                foreach (var ch in Game.DB.characters)
+                {
+                    if (ch == null) continue;
+                    var m = Game.BaseStats(ch, cfg, cfg.maxLevel, top, 5, 5);
+                    a = Mathf.Max(a, m.atk); d = Mathf.Max(d, m.def); sp = Mathf.Max(sp, m.spd);
+                    slow = Mathf.Min(slow, Game.BaseStats(ch, cfg, 1, 0, 0, 0).spd);
+                }
+                // index 4: where the SPD bar starts (speeds sit close together, so it starts just under the slowest hero)
+                statCeil = new[] { 0, Mathf.CeilToInt(a * 1.2f / 50f) * 50, Mathf.CeilToInt(d * 1.2f / 50f) * 50, Mathf.CeilToInt((sp + 8) / 10f) * 10,
+                                   Mathf.Max(0, Mathf.FloorToInt((slow - 10) / 10f) * 10) };
+            }
+            return statCeil[Mathf.Clamp(stat, 0, 4)];
+        }
+
+        /// <summary>A stat row: icon, name, the bar (gold to his level's value, then lapColor to his full value, against
+        /// ceiling) and the number. ceiling 0 = no bar (HP), with "+gear from gear" beside the number when gear is above 0.</summary>
+        static void StatRow(Transform p, string label, int value, int baseValue, int ceiling, Color lapColor, bool compact = false, int gear = 0, int floor = 0)
         {
             var row = Widgets.Row(p, compact ? 40 : 34, compact ? 10 : 14);
             var icon = label == "HP" ? UI.StatHp : label == "ATK" ? UI.StatAtk : label == "DEF" ? UI.StatDef : label == "SPD" ? UI.StatSpd : null;
             if (icon != null) { var ic = UI.Image(row, Color.white, icon, "Icon"); ic.preserveAspect = true; UI.Size(ic, 34, 34); }
             var l = UI.Text(row, label, 24, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold); UI.Size(l, 80, 34);
             var holder = UI.Node("BarHolder", row); UI.Size(holder, compact ? 100 : 300, 14, 1);   // the bar stretches across the panel; the number sits at the right edge
-            var bar = Widgets.Bar(holder, value / (float)max, UI.Gold, 14);
-            UI.Fill(bar.transform.parent.GetComponent<RectTransform>());
+            if (ceiling > 0)
+            {
+                // the full value in the stat's colour underneath, his level's share in gold on top
+                float span = Mathf.Max(1f, ceiling - floor);
+                var lap = Widgets.Bar(holder, (value - floor) / span, lapColor, 14);
+                UI.Fill(lap.transform.parent.GetComponent<RectTransform>());
+                var gold = UI.Image(lap.transform.parent, UI.Gold, UI.White, "Base");
+                gold.type = Image.Type.Filled; gold.fillMethod = Image.FillMethod.Horizontal;
+                gold.fillAmount = Mathf.Clamp01((Mathf.Min(baseValue, value) - floor) / span);
+                gold.raycastTarget = false;
+                var shade = gold.gameObject.AddComponent<UIGradient>(); shade.top = Color.white; shade.bottom = new Color(0.7f, 0.7f, 0.7f, 1f);
+                UI.Fill(gold.rectTransform, 4, 3, 4, 3);
+            }
+            else if (gear > 0)
+            {
+                var g = UI.Text(holder, "+" + gear + " from gear", 20, UI.Mute, TextAnchor.MiddleRight, false, FontStyle.Italic);
+                UI.Fill(g.rectTransform, 0, -10, 0, -10);
+            }
             var v = UI.Text(row, value.ToString(), 26, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold); UI.Size(v, compact ? 76 : 100, 34);
             var gap = UI.Node("Gap", row); UI.Size(gap, 6, 34);
         }
@@ -705,21 +785,22 @@ namespace Aetherweave
         {
             var pr = HeroProfiles.Get(c.id);
             int bond = h != null ? h.bond : 0;
-            // who he is at a glance: a strip of tags across the top
-            var strip = UI.Node("Identity", p);
-            UI.HLayout(strip, 10);
-            UI.Size(strip, -1, 50);
-            ProfileChip(strip, pr != null ? pr.species : "Unknown", false);
-            if (h == null) { ProfileChip(strip, "Recruit " + c.ShortName + " to learn more", true); if (pr == null) VoiceCard(p); return; }
-            if (pr == null) { VoiceCard(p); return; }
-            if (bond >= 1) { ProfileChip(strip, "Age " + pr.age, false); ProfileChip(strip, pr.birthday, false); ProfileChip(strip, pr.homeland, false); }
-            else ProfileChip(strip, "More at Bond 1", true);
-
-            // the cards in pairs, side by side
+            // the cards in pairs, side by side; species, age, birthday and homeland are back in Basics (owner, 20 Dec)
             var row = ProfilePair(p);
             var basics = ProfileCard(row, "Basics");
+            ProfileLine(basics, "Species", pr != null ? pr.species : "Unknown");
+            if (h == null)
+            {
+                ProfileLock(basics, "Recruit " + c.ShortName + " to learn more");
+                UI.Size(UI.Node("Spacer", row), 0, -1, 1);   // Basics keeps half the width
+                VoiceCard(p); return;
+            }
+            if (pr == null) { UI.Size(UI.Node("Spacer", row), 0, -1, 1); VoiceCard(p); return; }
             if (bond >= 1)
             {
+                ProfileLine(basics, "Age", pr.age);
+                ProfileLine(basics, "Birthday", pr.birthday);
+                ProfileLine(basics, "Homeland", pr.homeland);
                 ProfileLine(basics, "Height", pr.height);
                 ProfileLine(basics, "Weight", pr.weight);
                 ProfileLine(basics, "Blood type", pr.blood);
@@ -771,17 +852,14 @@ namespace Aetherweave
             else if (!HeroCityHours.Get(c.id, out ce)) ProfileLock(city, "Coming soon");
             else
             {
+                // compact (owner, 20 Dec): two facts to a row
                 foreach (var e in HeroCityHours.AllFor(c.id))   // some heroes have two places (the bathhouse regulars)
-                {
-                    ProfileLine(city, "Hours", HeroCityHours.Hours(e));
-                    ProfileLine(city, "Place", e.place);
-                }
+                    ProfileLines2(city, "Hours", HeroCityHours.Hours(e), "Place", e.place);
                 string oName, oPlace, oWhen;
                 if (LodgeCityScreen.OutingInfo(ce.outing, out oName, out oPlace, out oWhen))
                 {
-                    ProfileLine(city, "Invitation", oName);
-                    ProfileLine(city, "When", oWhen);
-                    ProfileLine(city, "Where", oPlace);
+                    ProfileLines2(city, "Invitation", oName, "When", oWhen);
+                    ProfileLines2(city, "Where", oPlace, null, null);
                 }
             }
 
@@ -838,19 +916,6 @@ namespace Aetherweave
             return row;
         }
 
-        /// <summary>A small tag in the identity strip (dimmed with a lock for what's still hidden).</summary>
-        static void ProfileChip(RectTransform strip, string text, bool locked)
-        {
-            var chip = UI.Image(strip, locked ? new Color(0, 0, 0, 0.35f) : (Color)new Color32(52, 40, 30, 255), UI.Pill, "Tag");
-            UI.HLayout(chip, 6, 0, TextAnchor.MiddleCenter).padding = new RectOffset(18, 18, 6, 6);
-            if (locked && Game.DB != null && Game.DB.MenuIcon("lock") != null)
-            {
-                var lk = UI.Image(chip.transform, UI.Mute, Game.DB.MenuIcon("lock"), "Lock"); lk.preserveAspect = true; UI.Size(lk, 24, 24);
-            }
-            var t = UI.Text(chip.transform, text, 22, locked ? UI.Mute : UI.Ink, TextAnchor.MiddleCenter, false, locked ? FontStyle.Italic : FontStyle.Bold);
-            t.horizontalOverflow = HorizontalWrapMode.Overflow;
-        }
-
         /// <summary>A profile card: a panel with a gold heading; lines stack inside it and it grows to fit.</summary>
         static RectTransform ProfileCard(RectTransform p, string title)
         {
@@ -860,6 +925,27 @@ namespace Aetherweave
             var t = UI.Text(card.transform, title, 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(t, -1, 40);
             return card.rectTransform;
+        }
+
+        /// <summary>Two "label value" facts side by side, each half the card (the second may be left empty).</summary>
+        static void ProfileLines2(RectTransform card, string l1, string v1, string l2, string v2)
+        {
+            var row = UI.Node("Lines2", card);
+            var hl = UI.HLayout(row, 16, 0, TextAnchor.UpperLeft);
+            hl.childForceExpandWidth = true;
+            for (int i = 0; i < 2; i++)
+            {
+                string lb = i == 0 ? l1 : l2, va = i == 0 ? v1 : v2;
+                var half = UI.Node("Half", row);
+                UI.Size(half, 0, -1, 1);
+                if (lb == null) continue;
+                UI.HLayout(half, 10, 0, TextAnchor.UpperLeft);
+                var l = UI.Text(half, lb, 22, UI.Gold, TextAnchor.UpperLeft);
+                UI.Size(l, 118, -1);
+                var v = UI.Text(half, va, 22, UI.Ink, TextAnchor.UpperLeft);
+                v.horizontalOverflow = HorizontalWrapMode.Wrap;
+                UI.Size(v, 0, -1, 1);
+            }
         }
 
         /// <summary>"Label   value" on one line (wraps if long).</summary>
@@ -1254,23 +1340,39 @@ namespace Aetherweave
             UI.Size(autoB, 130, 52);
             TutorialCoach.Mark("team_auto", autoB);
             UI.Size(UI.Button(syn.transform, "Clear", () => { for (int i = 0; i < Game.Save.team.Count; i++) Game.Save.team[i] = ""; Game.Commit(); Rebuild(); }, BtnStyle.Dark, 22), 110, 52);
+            // the element bonuses sit together so the tutorial can point at them
+            RectTransform elems = null;
+            if (res.Count > 0)
+            {
+                float ew = 0;
+                foreach (var kv in res) ew += 36 + (kv.Value >= 2 ? 170 : 50) + 28;
+                elems = UI.Node("Elements", syn.transform);
+                UI.Size(elems, ew - 14, 56);
+                UI.HLayout(elems, 14);
+                TutorialCoach.Mark("team_elements", elems);
+            }
             foreach (var kv in res)
             {
-                UI.ElementIcon(syn.transform, kv.Key, 36);
-                var t = UI.Text(syn.transform, "×" + kv.Value + (kv.Value >= 3 ? "  +" + Mathf.RoundToInt(Game.DB.battle.resonance3 * 100) + "% ATK" : kv.Value == 2 ? "  +" + Mathf.RoundToInt(Game.DB.battle.resonance2 * 100) + "% ATK" : ""), 24, UI.Ink);
+                UI.ElementIcon(elems, kv.Key, 36);
+                var t = UI.Text(elems, "×" + kv.Value + (kv.Value >= 3 ? "  +" + Mathf.RoundToInt(Game.DB.battle.resonance3 * 100) + "% ATK" : kv.Value == 2 ? "  +" + Mathf.RoundToInt(Game.DB.battle.resonance2 * 100) + "% ATK" : ""), 24, UI.Ink);
                 UI.Size(t, kv.Value >= 2 ? 170 : 50, 50);
             }
 
             // formation: Shield Wall (3 front + 2 back) or Arrow Line (2 front + 3 back), each with its own row bonus
             var bcfg = Game.DB.battle;
             var form = Widgets.Row(content, 64, 12);
+            TutorialCoach.Mark("team_formation", form);
             var fl = UI.Text(form, "Formation", 26, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(fl, 170, 60);
             UI.IconChip(form, null, Color.white, "Shield Wall · 3 front, 2 back", Game.Formation == Formation.ShieldWall, () => { Game.Formation = Formation.ShieldWall; Rebuild(); }, 380);
             UI.IconChip(form, null, Color.white, "Arrow Line · 2 front, 3 back", Game.Formation == Formation.ArrowLine, () => { Game.Formation = Formation.ArrowLine; Rebuild(); }, 380);
             var fd = UI.Text(form, Game.Formation == Formation.ShieldWall
                 ? "Front row takes " + Mathf.RoundToInt(bcfg.shieldWallFrontReduction * 100) + "% less damage."
                 : "Back row: +" + Mathf.RoundToInt(bcfg.arrowLineBackAtk * 100) + "% ATK and +" + Mathf.RoundToInt(bcfg.arrowLineBackHealing * 100) + "% healing.", 22, UI.Mute, TextAnchor.MiddleLeft);
-            UI.Size(fd, 520, 60);
+            UI.Size(fd, 440, 60);
+            // "?" opens the Weaver's Codex at Teams (how rows, formations and elements work)
+            var help = UI.Button(form, "?", () => TutorialCoach.ShowCodex("Teams"), BtnStyle.Dark, 26);
+            UI.Size(help, 56, 52);
+            TutorialCoach.Mark("team_help", help);
 
             // the team in two rows: the back row on the left, the front row on the right (nearest the enemy, as in battle)
             int frontN = BattleConfig.FrontCount(Game.Formation);
@@ -1285,6 +1387,7 @@ namespace Aetherweave
                 if (group == null || (i == frontN && !front) || i == 0)
                 {
                     group = UI.Node(front ? "FrontRow" : "BackRow", rows);
+                    if (front) TutorialCoach.Mark("team_front", group);
                     int count = front ? frontN : 5 - frontN;
                     UI.Size(group, count * 216 + (count - 1) * 16, 380);
                     UI.VLayout(group, 6);
@@ -1327,8 +1430,6 @@ namespace Aetherweave
                     UI.Place(mv.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(200, 40));
                 }
             }
-            var note = UI.Text(content, "Pick up to five heroes. Tap to add or remove; <b>hold</b> a hero to open their details. Enemies aim at the front row about " + Mathf.RoundToInt(bcfg.frontRowTargetChance * 100) + "% of the time, and melee attacks can only reach the enemy front row until it falls. Two of one element gives those heroes +" + Mathf.RoundToInt(Game.DB.battle.resonance2 * 100) + "% ATK; three or more gives +" + Mathf.RoundToInt(Game.DB.battle.resonance3 * 100) + "%.", 22, UI.Mute);
-            UI.Size(note, -1, 60);
 
             // the search bar separates the team from the roster
             var sep = UI.Image(content, UI.Line, UI.White, "Separator");

@@ -23,7 +23,7 @@ namespace Aetherweave.EditorTools
             return new MailDef
             {
                 id = "mail-" + System.DateTime.Now.ToString("yyyyMMdd-HHmm"),
-                from = "Aetherweave",
+                from = "Sunweaver",
                 title = "A gift",
                 body = "Thank you for playing, Weaver.",
                 rewards = new List<MailReward> { new MailReward { kind = ShopItemKind.Gems, amount = 1000 } },

@@ -50,7 +50,7 @@ namespace Aetherweave
         public static bool Ended(BannerData b)
         {
             DateTime end;
-            return b != null && b.limited && !string.IsNullOrEmpty(b.endDate) && DateTime.TryParse(b.endDate, out end) && Clock() >= end.Date.AddDays(1);
+            return b != null && b.limited && !string.IsNullOrEmpty(b.endDate) && DateTime.TryParse(b.endDate, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out end) && Clock() >= end.Date.AddDays(1);
         }
 
         /// <summary>Open banners, in order (ended limited banners are left out).</summary>

@@ -133,7 +133,7 @@ namespace Aetherweave
         {
             get
             {
-                if (string.IsNullOrEmpty(S.created)) { S.created = DateTime.Now.ToString("yyyy-MM-dd"); Game.Commit(); }
+                if (string.IsNullOrEmpty(S.created)) { S.created = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture); Game.Commit(); }
                 uint h = 2166136261;
                 foreach (char ch in S.created + SystemInfo.deviceUniqueIdentifier) { h ^= ch; h *= 16777619; }
                 return (h % 900000000 + 100000000).ToString();

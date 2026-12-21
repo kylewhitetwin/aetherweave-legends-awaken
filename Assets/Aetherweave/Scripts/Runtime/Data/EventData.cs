@@ -84,7 +84,7 @@ namespace Aetherweave
             get
             {
                 DateTime end;
-                if (string.IsNullOrEmpty(endDate) || !DateTime.TryParse(endDate, out end)) return -1;
+                if (string.IsNullOrEmpty(endDate) || !DateTime.TryParse(endDate, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out end)) return -1;
                 return Mathf.Max(0, (int)Math.Ceiling((end.Date.AddDays(1) - DateTime.Now).TotalDays));
             }
         }

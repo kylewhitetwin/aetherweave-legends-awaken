@@ -104,7 +104,7 @@ namespace Aetherweave
         /// Empty until the owner approves each batch; a hero with no scenes can't be invited yet.</summary>
         static readonly Dictionary<string, Dictionary<string, HangLine[]>> InviteScenes = BuildInviteScenes();   // LodgeInviteScenes.cs
 
-        static string InviteKey { get { return "aw.lodge3d.invite." + DateTime.Now.ToString("yyyyMMdd"); } }
+        static string InviteKey { get { return "aw.lodge3d.invite." + DateTime.Now.ToString("yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture); } }
         static bool InvitedToday { get { return !TestMode.On && PlayerPrefs.HasKey(InviteKey); } }   // TEST MODE (remove before release): no daily invitation limit
 
         Button inviteBtn;

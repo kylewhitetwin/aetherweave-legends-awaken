@@ -94,6 +94,15 @@ namespace Aetherweave
         public static Sprite SunMedallion, GlyphRing, SkillRim, SkillRimReady, BannerArt, SettingsIcon;
         public static Sprite[] CardFrames = new Sprite[3];
         /// <summary>The painted card frame for a rarity, or null.</summary>
+        /// <summary>Max ascension (5-star tier, last rank): its own frame, the shine mask without the nameplate, the glint and the shine band.</summary>
+        public static Sprite CardFrameMax, CardFrameMaxFx, CardFrame5Fx, Sparkle, ShineBand;
+        /// <summary>The hero's card frame: the max-ascension frame once he is fully ascended, else his birth rarity's frame.</summary>
+        public static Sprite CardFrameFor(CharacterData c)
+        {
+            if (c == null) return null;
+            if (CardFrameMax != null && Ascension.FullyMaxed(c)) return CardFrameMax;
+            return CardFrame(c.rarity);
+        }
         public static Sprite CardFrame(int rarity) { int i = Mathf.Clamp(rarity - 3, 0, 2); return CardFrames != null && i < CardFrames.Length ? CardFrames[i] : null; }
         /// <summary>Sprites drawn Tiled (their stone repeats instead of stretching).</summary>
         static readonly HashSet<Sprite> tiledSprites = new HashSet<Sprite>();
@@ -157,6 +166,8 @@ namespace Aetherweave
             BannerArt = Slot("banner_red", null);
             SettingsIcon = Slot("nav_settings", null);
             CardFrames = new[] { Slot("card_frame_3", null), Slot("card_frame_4", null), Slot("card_frame_5", null) };
+            CardFrameMax = Slot("card_frame_max", null); CardFrameMaxFx = Slot("card_frame_max_fx", null); CardFrame5Fx = Slot("card_frame_5_fx", null);
+            Sparkle = Slot("sparkle", null); ShineBand = Slot("shine_band", null);
             WallTile = Slot("temple_wall", null, true);
             GemIcon = Slot("cur_gem", null); GoldIcon = Slot("cur_gold", null); StaminaIcon = Slot("cur_stamina", null);
             StarFilled = Slot("sym_star_filled", null); StarEmpty = Slot("sym_star_empty", null);

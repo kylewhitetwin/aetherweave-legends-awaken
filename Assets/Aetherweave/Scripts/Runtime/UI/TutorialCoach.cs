@@ -37,13 +37,15 @@ namespace Aetherweave
 
         // ---------- lessons ----------
 
-        enum Kind { Tap, Say, Scene, Signal, Act, Fanfare }
+        enum Kind { Tap, Say, Scene, Signal, Act, Fanfare, Show }
 
         class Beat
         {
             public Kind kind;
             public string key, text, signal, scene;
             public Action act;
+            /// <summary>Text worked out when the step shows (for numbers read from the game's settings).</summary>
+            public Func<string> textFn;
             public Feature feature;
             /// <summary>Skips the step when its goal is already met (the player got ahead of the lesson).</summary>
             public Func<bool> skip;
@@ -59,6 +61,8 @@ namespace Aetherweave
 
         static Beat Tap(string key, string text) { return new Beat { kind = Kind.Tap, key = key, text = text }; }
         static Beat Say(string text) { return new Beat { kind = Kind.Say, text = text }; }
+        /// <summary>Points at a part of the screen while the guide talks; a tap anywhere (or Next) moves on.</summary>
+        static Beat Show(string key, Func<string> text) { return new Beat { kind = Kind.Show, key = key, textFn = text }; }
         static Beat Scene(string id) { return new Beat { kind = Kind.Scene, scene = id }; }
         static Beat Wait(string signal, string key, string text) { return new Beat { kind = Kind.Signal, signal = signal, key = key, text = text }; }
         static Beat Act(Action a) { return new Beat { kind = Kind.Act, act = a }; }
@@ -129,7 +133,11 @@ namespace Aetherweave
                     Scene("tut_banners"),
                     Tap("nav_Heroes", "Let's put your new hero in the team. Open Heroes."),
                     Tap("herotab_1", "Build Team is where you choose your five."),
-                    Tap("team_auto", "Auto puts your five strongest heroes in the team, tough ones in the front row. Enemies hit the front row most, so pick a formation that suits your team."),
+                    Tap("team_auto", "Auto puts your five strongest heroes in the team."),
+                    Show("team_front", () => "Enemies aim at your front row about " + Pct(Game.DB.battle.frontRowTargetChance) + " of the time, and melee attacks can't reach the back row until the front falls. Put your toughest heroes here."),
+                    Show("team_formation", () => "Shield Wall puts three in front, and they take less damage. Arrow Line puts three in back, and the back row hits and heals harder."),
+                    Show("team_elements", () => "Two heroes of one element get +" + Pct(Game.DB.battle.resonance2) + " ATK; three or more get +" + Pct(Game.DB.battle.resonance3) + "."),
+                    Show("team_help", () => "Forget any of this? Tap here, and the Weaver's Codex has it all."),
                     Say("That's your team. Tap heroes to swap them by hand, and hold a hero to see his details."),
                 }
             });
@@ -201,8 +209,11 @@ namespace Aetherweave
             if (b.kind == Kind.Tap && b.key == key) Next();
         }
 
+        float beatStart;
+
         void Next()
         {
+            beatStart = Time.unscaledTime;
             beat++;
             sceneStarted = false;
             fanfareShown = false;
@@ -279,9 +290,20 @@ namespace Aetherweave
                 case Kind.Say:
                     Draw(null, b.text, true);
                     return;
+                case Kind.Show:
+                {
+                    var t = Find(b.key);
+                    if (t == null) { Next(); return; } // nothing to point at (an empty team): skip the step
+                    if (GameRoot.I.Blocked(t)) { Hide(); return; }
+                    Draw(t, b.textFn != null ? b.textFn() : b.text, true);
+                    shield.raycastTarget = true; // the spotlit part only shows; it can't be pressed during this step
+                    if (Time.unscaledTime - beatStart > 0.5f && (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return))) Next();
+                    return;
+                }
                 case Kind.Tap:
                 case Kind.Signal:
                 {
+                    shield.raycastTarget = false;
                     var t = Find(b.key);
                     if (b.kind == Kind.Signal && t == null)
                     {
@@ -376,6 +398,7 @@ namespace Aetherweave
         // ---------- drawing ----------
 
         RectTransform layer, spot, panel, pointer;
+        Image shield;
         Image[] dims;
         Text panelText;
         Button nextBtn, skipBtn;
@@ -393,6 +416,9 @@ namespace Aetherweave
             }
             spot = UI.Node("Spot", layer);
             spot.anchorMin = spot.anchorMax = new Vector2(0.5f, 0.5f); spot.pivot = new Vector2(0.5f, 0.5f);
+            shield = UI.Image(spot, Color.clear, UI.White, "Shield");
+            UI.Fill(shield.rectTransform);
+            shield.raycastTarget = false;
             foreach (var side in new[] { "T", "B", "L", "R" })
             {
                 var e = UI.Image(spot, UI.Gold, UI.White, "Edge" + side);
@@ -425,7 +451,7 @@ namespace Aetherweave
             UI.Fill(guide.rectTransform, -10, -30, -10, 0);
             panelText = UI.Text(panel, "", 26, UI.Ink, TextAnchor.MiddleLeft);
             UI.Fill(panelText.rectTransform, 180, 16, 30, 16);
-            nextBtn = UI.Button(panel, "Next", () => { if (lesson != null && beat < lesson.beats.Count && lesson.beats[beat].kind == Kind.Say) Next(); }, BtnStyle.Gold, 24);
+            nextBtn = UI.Button(panel, "Next", () => { if (lesson != null && beat < lesson.beats.Count && (lesson.beats[beat].kind == Kind.Say || lesson.beats[beat].kind == Kind.Show) && Time.unscaledTime - beatStart > 0.3f) Next(); }, BtnStyle.Gold, 24);
             UI.Place(nextBtn.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-20, 16), new Vector2(150, 54));
             skipBtn = UI.Button(panel, "Skip tutorial", () => GameRoot.I.Confirm("Skip the tutorial?", "Tezca stops guiding you. Features still open as you clear stages, your free summons stay, and the Weaver's Codex in Account explains everything.", "Skip", SkipAll), BtnStyle.Ghost, 18);
             UI.Place(skipBtn.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-12, -10), new Vector2(170, 40));
@@ -468,7 +494,7 @@ namespace Aetherweave
                 bool fromAbove = hole.yMax + 110 < half.y;
                 pointer.localEulerAngles = new Vector3(0, 0, fromAbove ? 0 : 180);
                 pointer.anchoredPosition = new Vector2(hole.center.x, fromAbove ? hole.yMax + 56 + bob : hole.yMin - 56 - bob);
-                foreach (var g in spot.GetComponentsInChildren<Image>()) g.color = new Color(UI.Gold.r, UI.Gold.g, UI.Gold.b, 0.6f + 0.4f * Mathf.Sin(Time.unscaledTime * 5f));
+                foreach (var g in spot.GetComponentsInChildren<Image>()) if (g != shield) g.color = new Color(UI.Gold.r, UI.Gold.g, UI.Gold.b, 0.6f + 0.4f * Mathf.Sin(Time.unscaledTime * 5f));
             }
             ShowPanel(text, withNext, target != null ? hole : (Rect?)null, half);
         }
@@ -565,6 +591,18 @@ namespace Aetherweave
 
         // ---------- the Weaver's Codex ----------
 
+        static string Pct(float f) { return Mathf.RoundToInt(f * 100) + "%"; }
+
+        /// <summary>How teams work, with the numbers from the battle settings.</summary>
+        static string TeamsText()
+        {
+            var b = Game.DB.battle;
+            return "Bring up to five heroes into battle. On the team screen, tap a hero to add or remove him, or hold to open his page. "
+                + "Enemies aim at your front row about " + Pct(b.frontRowTargetChance) + " of the time. Melee attacks can't reach the back row until the front row falls, and that goes for both sides. "
+                + "Shield Wall puts three heroes in front, and the front row takes less damage. Arrow Line puts three in back, and the back row hits and heals harder. "
+                + "Two heroes of one element get +" + Pct(b.resonance2) + " ATK; three or more get +" + Pct(b.resonance3) + ".";
+        }
+
         static readonly string[][] Basics =
         {
             new[] { "Battle", "Heroes act in speed order. Attack builds energy; Skills hit harder but wait 3 to 5 turns; Ultimates need full energy; Defend halves damage until the hero's next turn. Tap an enemy to target it, and hold anything for details." },
@@ -576,14 +614,28 @@ namespace Aetherweave
             new[] { "Levels", "Wild Tonics give 400 EXP; Train spends gold for a level. Heroes go up to level 40." },
         };
 
-        public static void ShowCodex()
+        public static void ShowCodex() { ShowCodex(null); }
+
+        /// <summary>Opens the Codex; with a section title (such as "Teams"), that section comes first and is highlighted.</summary>
+        public static void ShowCodex(string first)
         {
             var m = GameRoot.I.Modal(1400);
             GameRoot.ModalTitle(m, "Weaver's Codex");
             var box = UI.Node("Entries", m);
             UI.Size(box, -1, 640);
             var content = UI.Scroll(box, 10, 8);
-            foreach (var e in Basics) Entry(content, e[0], e[1], null);
+            var basics = new List<string[]>();
+            for (int i = 0; i < Basics.Length; i++)
+            {
+                basics.Add(Basics[i]);
+                if (Basics[i][0] == "Elements") basics.Add(new[] { "Teams", TeamsText() });
+            }
+            if (first != null)
+            {
+                int at = basics.FindIndex(e => e[0] == first);
+                if (at > 0) { var e = basics[at]; basics.RemoveAt(at); basics.Insert(0, e); }
+            }
+            foreach (var e in basics) Entry(content, e[0], e[1], null, e[0] == first);
             foreach (var r in Unlocks.Rules)
             {
                 if (r.feature == Feature.Summon || r.feature == Feature.Weapons || r.feature == Feature.LevelUp) continue; // covered above
@@ -597,10 +649,11 @@ namespace Aetherweave
             UI.Size(UI.Button(br, "Close", GameRoot.I.CloseModal, BtnStyle.Gold), 200, 60);
         }
 
-        static void Entry(Transform content, string title, string body, string scene)
+        static void Entry(Transform content, string title, string body, string scene, bool lit = false)
         {
             var p = UI.Panel(content);
-            UI.Size(p, -1, 150);
+            UI.Size(p, -1, body.Length > 300 ? 210 : 150);
+            if (lit) UI.Outline(p, UI.Gold, 3);
             var t = UI.Text(p.transform, "<b>" + title + "</b>\n<size=21><color=#e8dccb>" + body + "</color></size>", 28, UI.Gold, TextAnchor.UpperLeft, true);
             UI.Fill(t.rectTransform, 20, 12, scene != null ? 220 : 20, 10);
             if (scene != null)

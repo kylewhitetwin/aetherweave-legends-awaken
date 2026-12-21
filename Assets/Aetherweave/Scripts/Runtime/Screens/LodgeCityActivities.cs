@@ -419,7 +419,7 @@ namespace Aetherweave
         }
 
         const int DiceRollsPerDay = 10;
-        static string DiceDayKey { get { return "aw.lodge3d.dice." + DateTime.Now.ToString("yyyyMMdd"); } }
+        static string DiceDayKey { get { return "aw.lodge3d.dice." + DateTime.Now.ToString("yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture); } }
         static int DiceRollsLeft { get { return DiceRollsPerDay - PlayerPrefs.GetInt(DiceDayKey, 0); } }
 
         void ShowDice(string result = null)

@@ -71,7 +71,7 @@ namespace Aetherweave
 
         public override void OnClose()
         {
-            if (world != null) Object.Destroy(world);
+            if (world != null) { world.SetActive(false); Object.Destroy(world); }   // hidden at once: Destroy waits for the frame end, and a 3D screen opened in the same frame looks up the scene light
             world = null;
             if (post != null) Object.Destroy(post);
             if (cam != null)

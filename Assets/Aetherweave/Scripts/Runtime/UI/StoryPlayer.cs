@@ -592,6 +592,9 @@ namespace Aetherweave
             public Sprite shown;
             public Emotion emotion;
             public bool cutout;           // a cut-out (bust or full body); otherwise card art with faded edges
+            public bool shownFull;        // the shown art is a full body (its upper half is on stage)
+            public int costume;           // the outfit he's shown in (side profiles only for the default outfit)
+            public int side;              // 0 front; -1 / 1 his side profile facing left / right while he walks in or out
             public float h, baseY;        // art height on the canvas, and how high its bottom sits
             public float order;           // left-to-right place among the cast
             public bool pinned;           // stays until told to leave or the scene ends
@@ -694,7 +697,14 @@ namespace Aetherweave
             bool cut = StageArt(a, e, costume, out art, out full);
             a.emotion = e;
             if (art == null || art == a.shown) return;
-            a.shown = art; a.cutout = cut;
+            a.shown = art; a.cutout = cut; a.shownFull = full; a.costume = costume;
+            if (a.side != 0) return;   // walking in profile: the new front art shows when he stops
+            ShowArt(a, art, full, cut);
+        }
+
+        /// <summary>Puts a picture on an actor: the upper half of a full body, a cut-out bust, or card art with faded edges.</summary>
+        void ShowArt(Actor a, Sprite art, bool full, bool cut)
+        {
             var tr = art.textureRect;
             float shownH = tr.height;
             if (full)
@@ -1045,8 +1055,30 @@ namespace Aetherweave
                     if (a.leaving) { UnityEngine.Object.Destroy(a.rt.gameObject); cast.RemoveAt(i); continue; }
                     a.move = Move.None;
                 }
+                Profile(a);
                 Apply(a);
             }
+        }
+
+        /// <summary>
+        /// Walking (or running, striding, leaping) in or out, a hero shows his side profile facing the way he goes, then turns to
+        /// his front art when he stops (owner, 21 Dec). Default outfit only, and only where his front art is a full body.
+        /// </summary>
+        void Profile(Actor a)
+        {
+            int want = 0;
+            bool travel = a.move == Move.Walk || a.move == Move.Run || a.move == Move.Stride || a.move == Move.Leap;
+            if (travel && a.hero != null && a.costume <= 0 && a.shownFull && Mathf.Abs(a.toX - a.fromX) > 0.05f && a.t < a.dur)
+                want = a.toX > a.fromX ? 1 : -1;
+            if (want == a.side) return;
+            if (want != 0)
+            {
+                var sp = SideArt.Get(a.hero, false, want > 0);
+                if (sp == null) return;
+                ShowArt(a, sp, true, true);
+            }
+            else if (a.shown != null) ShowArt(a, a.shown, a.shownFull, a.cutout);
+            a.side = want;
         }
 
         static float OutCubic(float t) { t = 1 - t; return 1 - t * t * t; }
@@ -1134,7 +1166,7 @@ namespace Aetherweave
             a.alpha = alpha;
             a.rt.anchorMin = a.rt.anchorMax = new Vector2(a.x, 0);
             a.rt.anchoredPosition = new Vector2(dx, a.baseY + y);
-            a.rt.localScale = new Vector3(scale * sx * a.facing, scale * breathe, 1);
+            a.rt.localScale = new Vector3(scale * sx * (a.side != 0 ? 1f : a.facing), scale * breathe, 1);   // a side profile already faces his way
             a.rt.localEulerAngles = new Vector3(0, 0, -a.dir * lean);
             float b = a.bright;
             Color tint = a.hero != null ? a.hero.GetTint(0) : a.enemy != null ? a.enemy.tint : Color.white;

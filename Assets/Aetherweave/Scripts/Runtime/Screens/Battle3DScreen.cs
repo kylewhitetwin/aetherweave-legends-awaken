@@ -17,6 +17,8 @@ namespace Aetherweave
     public partial class Battle3DScreen : GameScreen
     {
         public override bool ShowTopBar { get { return false; } }
+        /// <summary>A 3D screen keeps itself up to date: a redraw (RefreshScreen) would build a second world over the first.</summary>
+        public override void Rebuild() { }
         public override MusicTrack Music { get { return MusicTrack.Battle; } }
 
         const float ArenaRadius = 13f, WallRadius = 15f, WallHeight = 5f;
@@ -410,7 +412,7 @@ namespace Aetherweave
             DropReflection();
             StopHum();
             if (loop != null && GameRoot.I != null) GameRoot.I.StopCoroutine(loop);
-            if (world != null) Object.Destroy(world);
+            if (world != null) { world.SetActive(false); Object.Destroy(world); }   // hidden at once: Destroy waits for the frame end, and a 3D screen opened in the same frame looks up the scene light
             world = null;
             if (cam != null)
             {
@@ -541,7 +543,7 @@ namespace Aetherweave
             artMat.renderQueue = 3000;
             if (art != null) artMat.mainTexture = art.texture;
             artMat.color = u.Tint;
-            Sprite frame = u.isHero && u.hero != null ? UI.CardFrame(u.hero.rarity) : null;
+            Sprite frame = u.isHero && u.hero != null ? UI.CardFrameFor(u.hero) : null;   // the max frame shows plain in battle (no shine)
             if (frame != null)
             {
                 var wdw = Widgets.FrameWindow;   // the frame's portrait window

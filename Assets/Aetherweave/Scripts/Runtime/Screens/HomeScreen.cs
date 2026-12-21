@@ -326,11 +326,11 @@ namespace Aetherweave
             return true;
         }
 
-        /// <summary>"Previously in Aetherweave": the story so far, after a few days away. The login reward follows.</summary>
+        /// <summary>"Previously, in the Sunweaver's tale": the story so far, after a few days away. The login reward follows.</summary>
         static void ShowRecap(int loginDay)
         {
             var m = GameRoot.I.Modal(1300);
-            GameRoot.ModalTitle(m, "Previously in Aetherweave");
+            GameRoot.ModalTitle(m, "Previously, in the Sunweaver's tale");
             GameRoot.ModalText(m, CompanionTips.RecapTitle(), 26, UI.Gold);
             GameRoot.ModalText(m, CompanionTips.RecapText(), 28);
             var waiting = CompanionTips.All();

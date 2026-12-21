@@ -26,7 +26,7 @@ namespace Aetherweave
             return mask;
         }
 
-        public static Button HeroCard(Transform parent, CharacterData c, Action onClick, bool locked = false, bool selected = false, bool isNew = false, bool showLevel = true)
+        public static Button HeroCard(Transform parent, CharacterData c, Action onClick, bool locked = false, bool selected = false, bool isNew = false, bool showLevel = true, bool bigStars = false)
         {
             var root = UI.Image(parent, UI.Panel1, UI.Rounded, "Card_" + c.id);
             root.raycastTarget = true;
@@ -35,7 +35,8 @@ namespace Aetherweave
             int costume = owned != null ? owned.costume : 0;
             var pb = PortraitBox(root.transform, c.GetPortrait(costume), locked ? new Color(0.25f, 0.25f, 0.25f) : c.GetTint(costume));
             // a painted rarity frame (3/4/5-star) carries its own portrait window, nameplate and crest
-            var painted = UI.CardFrame(c.rarity);
+            bool maxed = !locked && owned != null && Ascension.FullyMaxed(c);
+            var painted = maxed ? UI.CardFrameFor(c) : UI.CardFrame(c.rarity);
             if (painted != null)
             {
                 pb.rectTransform.anchorMin = new Vector2(FrameWindow.x, FrameWindow.y); pb.rectTransform.anchorMax = new Vector2(FrameWindow.z, FrameWindow.w);
@@ -43,7 +44,9 @@ namespace Aetherweave
                 var frame = UI.Image(root.transform, locked ? new Color(0.42f, 0.4f, 0.38f, 1f) : Color.white, painted, "PaintedFrame");
                 UI.Fill(frame.rectTransform, -2, -2, -2, -2);
                 frame.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-                CardBadges(root, c, owned, locked, selected, isNew, showLevel, true);
+                if (maxed && painted == UI.CardFrameMax) MaxFrameFX.Attach(frame);   // shine and glints
+                else if (!locked && painted == UI.CardFrame(5) && c.rarity >= 5) MaxFrameFX.AttachGold(frame);   // 5-star gold: a softer shine
+                CardBadges(root, c, owned, locked, selected, isNew, showLevel, true, bigStars);
                 return onClick != null ? UI.Click(root, onClick) : null;
             }
             pb.rectTransform.anchorMin = new Vector2(0, 1); pb.rectTransform.anchorMax = new Vector2(1, 1); pb.rectTransform.pivot = new Vector2(0.5f, 1);
@@ -62,9 +65,99 @@ namespace Aetherweave
                 var crest = Relic.Sun(root.transform, 40);
                 crest.anchorMin = crest.anchorMax = new Vector2(0.5f, 1f); crest.anchoredPosition = new Vector2(0, -2);
             }
-            CardBadges(root, c, owned, locked, selected, isNew, showLevel, false);
+            CardBadges(root, c, owned, locked, selected, isNew, showLevel, false, bigStars);
             RarityFrame(root, c.rarity, locked); // laid over the portrait's edge, like a frame
             return onClick != null ? UI.Click(root, onClick) : null;
+        }
+
+        /// <summary>Where the big result-card stars sit (anchor height on the card, just above the nameplate).</summary>
+        const float StarsY = 0.222f;
+
+        static void OutlineStars(RectTransform stars)
+        {
+            foreach (var g in stars.GetComponentsInChildren<Graphic>())
+            {
+                var o = g.gameObject.AddComponent<Outline>();
+                o.effectColor = new Color(0.04f, 0.03f, 0.02f, 0.95f);
+                o.effectDistance = new Vector2(1.5f, -1.5f);
+            }
+        }
+
+        /// <summary>
+        /// A weapon on a summon or forge results screen, built like a hero card (owner, 21 Dec): the painted rarity frame,
+        /// the weapon on a glow of its rarity colour, a one-line tag (whose signature, or what kind), big stars, the name on the
+        /// nameplate, and a plaque on top ("New", or "+1 Copy" for a duplicate, which waits in the Armory to be forged in).
+        /// </summary>
+        public static Image WeaponResultCard(Transform parent, WeaponData w, string label)
+        {
+            var root = UI.Image(parent, UI.Panel1, UI.Rounded, "Weapon_" + w.id);
+            var col = UI.RarityColor(w.rarity);
+            var painted = UI.CardFrame(w.rarity);
+            var win = UI.Image(root.transform, new Color(0.075f, 0.06f, 0.048f, 1f), UI.White, "Window");
+            if (painted != null)
+            {
+                win.rectTransform.anchorMin = new Vector2(FrameWindow.x, FrameWindow.y); win.rectTransform.anchorMax = new Vector2(FrameWindow.z, FrameWindow.w);
+                win.rectTransform.offsetMin = win.rectTransform.offsetMax = Vector2.zero;
+            }
+            else UI.Fill(win.rectTransform, 4, 4, 4, 4);
+            var glow = UI.Image(win.transform, new Color(col.r, col.g, col.b, 0.5f), UI.Soft, "Glow");
+            glow.rectTransform.anchorMin = new Vector2(-0.1f, 0.12f); glow.rectTransform.anchorMax = new Vector2(1.1f, 1.02f);
+            glow.rectTransform.offsetMin = glow.rectTransform.offsetMax = Vector2.zero;
+            glow.raycastTarget = false;
+            if (w.signatureOwner != null)
+            {
+                // a signature weapon: a faint sun turning slowly behind it, and a soft gold breath (owner, 21 Dec)
+                var sun = Relic.Sun(win.transform, 210, 7f);
+                sun.anchorMin = sun.anchorMax = new Vector2(0.5f, 0.62f);
+                sun.anchoredPosition = Vector2.zero;
+                foreach (var im in sun.GetComponentsInChildren<Image>()) { im.color = new Color(im.color.r, im.color.g, im.color.b, im.color.a * 0.2f); im.raycastTarget = false; }
+                var breath = UI.Image(win.transform, new Color(1f, 0.85f, 0.45f, 0.38f), UI.Soft, "SignatureGlow");
+                breath.raycastTarget = false;
+                breath.rectTransform.anchorMin = new Vector2(0.05f, 0.3f); breath.rectTransform.anchorMax = new Vector2(0.95f, 0.95f);
+                breath.rectTransform.offsetMin = breath.rectTransform.offsetMax = Vector2.zero;
+                breath.gameObject.AddComponent<RelicPulse>().period = 2.6f;
+            }
+            var ic = UI.Image(win.transform, Color.white, w.icon, "Icon");
+            ic.preserveAspect = true; ic.raycastTarget = false;
+            ic.rectTransform.anchorMin = new Vector2(0.12f, 0.3f); ic.rectTransform.anchorMax = new Vector2(0.88f, 0.94f);
+            ic.rectTransform.offsetMin = ic.rectTransform.offsetMax = Vector2.zero;
+            UI.Shadow(ic, 6);
+            // one short line: whose signature it is, or what kind of weapon
+            string tag = w.signatureOwner != null ? w.signatureOwner.ShortName + "'s signature" : w.anyClass ? "Any class" : ClassInfo.Name(w.forClass) + " weapon";
+            var tp = UI.Image(win.transform, new Color(0.055f, 0.04f, 0.03f, 0.88f), UI.Pill, "Tag");
+            UI.Trim(tp, col);
+            tp.rectTransform.anchorMin = new Vector2(0.08f, 0.14f); tp.rectTransform.anchorMax = new Vector2(0.92f, 0.225f);
+            tp.rectTransform.offsetMin = tp.rectTransform.offsetMax = Vector2.zero;
+            var tt = UI.Text(tp.transform, tag, 15, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            UI.Fill(tt.rectTransform, 8, 1, 8, 1);
+            tt.resizeTextForBestFit = true; tt.resizeTextMinSize = 10; tt.resizeTextMaxSize = 15;
+            if (painted != null)
+            {
+                var frame = UI.Image(root.transform, Color.white, painted, "PaintedFrame");
+                UI.Fill(frame.rectTransform, -2, -2, -2, -2);
+                frame.raycastTarget = false;
+                frame.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            }
+            else UI.Outline(root, col, 3);
+            var st = UI.Stars(root.transform, w.rarity, 22, col);
+            UI.Place(st, new Vector2(0.5f, StarsY), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(w.rarity * 23, 22));
+            OutlineStars(st);
+            var name = UI.Text(root.transform, w.displayName, 20, UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            name.rectTransform.anchorMin = new Vector2(0.13f, 0.108f); name.rectTransform.anchorMax = new Vector2(0.87f, 0.168f);
+            name.rectTransform.offsetMin = name.rectTransform.offsetMax = Vector2.zero;
+            name.resizeTextForBestFit = true; name.resizeTextMinSize = 11; name.resizeTextMaxSize = 20;
+            name.verticalOverflow = VerticalWrapMode.Truncate;
+            UI.Shadow(name, 2);
+            if (!string.IsNullOrEmpty(label))
+            {
+                bool fresh = label == "New";
+                var pl = UI.Image(root.transform, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.92f), UI.Pill, "Plaque");
+                UI.Trim(pl, UI.GoldDeep);
+                UI.Place(pl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(150, 32));
+                var pt = UI.Text(pl.transform, fresh ? "New" : label == "Duplicate" ? "+1 Copy" : label, 17, fresh ? UI.Green : UI.GoldLight, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                UI.Fill(pt.rectTransform);
+            }
+            return root;
         }
 
         /// <summary>The painted card frames' portrait window, as anchors (minX, minY, maxX, maxY) of the card.</summary>
@@ -72,7 +165,7 @@ namespace Aetherweave
 
         /// <summary>Element, favourite, level, rank, story gem, NEW ribbon, name, stars and selection on a hero card.
         /// On a painted frame they sit inside its window and on its nameplate.</summary>
-        static void CardBadges(Image root, CharacterData c, HeroSave owned, bool locked, bool selected, bool isNew, bool showLevel, bool painted)
+        static void CardBadges(Image root, CharacterData c, HeroSave owned, bool locked, bool selected, bool isNew, bool showLevel, bool painted, bool bigStars = false)
         {
             float ix = painted ? 16 : 8, iy = painted ? 20 : 8;   // inset from the corners (inside the painted window)
             var el = UI.ElementIcon(root.transform, c.element, 36);
@@ -125,9 +218,15 @@ namespace Aetherweave
             name.resizeTextForBestFit = true; name.resizeTextMinSize = 11; name.resizeTextMaxSize = 20; name.horizontalOverflow = HorizontalWrapMode.Wrap;
             name.verticalOverflow = VerticalWrapMode.Truncate; // lets best fit shrink a long name onto one line instead of wrapping over the stars
             UI.Shadow(name, 2);
-            float ss = painted ? 13 : 16;
+            float ss = painted ? (bigStars ? 22 : 13) : 16;
             var stars = AscensionUI.Stars(root.transform, c, ss);
-            if (painted) UI.Place(stars, new Vector2(0.5f, 0.082f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(c.rarity * (ss + 1), ss));
+            if (painted && bigStars)
+            {
+                // summon results: big outlined stars just above the nameplate, readable on any art (owner, 21 Dec)
+                UI.Place(stars, new Vector2(0.5f, StarsY), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(c.rarity * (ss + 1), ss));
+                OutlineStars(stars);
+            }
+            else if (painted) UI.Place(stars, new Vector2(0.5f, 0.082f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(c.rarity * (ss + 1), ss));
             else UI.Place(stars, new Vector2(0, 0), new Vector2(0, 0), new Vector2(10, 8), new Vector2(c.rarity * 17, 16));
             if (locked)
             {
@@ -171,6 +270,28 @@ namespace Aetherweave
             var shade = fill.gameObject.AddComponent<UIGradient>(); shade.top = Color.white; shade.bottom = new Color(0.7f, 0.7f, 0.7f, 1f);
             UI.Fill(fill.rectTransform, 4, 3, 4, 3);
             UI.Size(bg, -1, height);
+            return fill;
+        }
+
+        static Texture2D rainbowTex;
+        /// <summary>A full bar of slowly drifting rainbow colours: a hero at max level (owner, 20 Dec).</summary>
+        public static Image RainbowBar(Transform parent, float height)
+        {
+            var fill = Bar(parent, 1f, Color.white, height);
+            if (rainbowTex == null)
+            {
+                rainbowTex = new Texture2D(128, 1, TextureFormat.RGBA32, false);
+                var px = new Color[128];
+                for (int i = 0; i < 128; i++) px[i] = Color.HSVToRGB(i / 128f, 0.62f, 1f);
+                rainbowTex.SetPixels(px); rainbowTex.Apply();
+                rainbowTex.wrapMode = TextureWrapMode.Repeat; rainbowTex.filterMode = FilterMode.Bilinear;
+            }
+            var ri = new GameObject("Rainbow", typeof(RectTransform)).AddComponent<RawImage>();
+            ri.transform.SetParent(fill.transform, false);
+            ri.texture = rainbowTex; ri.raycastTarget = false;
+            ri.uvRect = new Rect(0, 0, 1, 1);
+            UI.Fill(ri.rectTransform, 0, 0, 0, 0);
+            ri.gameObject.AddComponent<RainbowDrift>().img = ri;
             return fill;
         }
 
@@ -382,5 +503,12 @@ namespace Aetherweave
             UI.Size(g, -1, Mathf.Max(0, rows * (cell.y + 16) - 16));
             return g;
         }
+    }
+
+    /// <summary>Scrolls a rainbow bar's colours slowly sideways.</summary>
+    public class RainbowDrift : MonoBehaviour
+    {
+        public RawImage img;
+        void Update() { if (img != null) { var r = img.uvRect; r.x = (Time.unscaledTime * 0.05f) % 1f; img.uvRect = r; } }
     }
 }

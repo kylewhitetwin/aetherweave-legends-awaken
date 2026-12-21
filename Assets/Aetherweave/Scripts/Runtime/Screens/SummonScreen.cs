@@ -85,25 +85,29 @@ namespace Aetherweave
                 var col = UI.Image(art.transform, new Color(0.049f, 0.041f, 0.034f, 0.72f), UI.Rounded, "RateUp");
                 var crt = col.rectTransform;
                 crt.anchorMin = new Vector2(1, 0.5f); crt.anchorMax = new Vector2(1, 0.5f); crt.pivot = new Vector2(1, 0.5f);
-                float h = 56 + f4.Count * 152;
-                crt.sizeDelta = new Vector2(150, h); crt.anchoredPosition = new Vector2(-14, 20);
+                // bigger portraits (owner, 21 Dec); four or more fall back to the smaller size so they still fit
+                bool big = f4.Count <= 3;
+                float pw = big ? 152 : 120, step = big ? 186 : 152, cw = big ? 188 : 150;
+                float h = 60 + f4.Count * step;
+                crt.sizeDelta = new Vector2(cw, h); crt.anchoredPosition = new Vector2(-14, big ? 6 : 20);
                 UI.Outline(col, UI.RarityColor(4), 2);
-                var lbl = UI.Text(col.transform, "Rate-up", 20, UI.RarityColor(4), TextAnchor.UpperCenter, true, FontStyle.Bold);
-                UI.Place(lbl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(150, 26));
-                var st = UI.Stars(col.transform, 4, 16, UI.RarityColor(4));
-                UI.Place(st, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -34), new Vector2(68, 16));
+                var lbl = UI.Text(col.transform, "Rate-up", big ? 24 : 20, UI.RarityColor(4), TextAnchor.UpperCenter, true, FontStyle.Bold);
+                UI.Place(lbl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(cw, 28));
+                var st = UI.Stars(col.transform, 4, big ? 18 : 16, UI.RarityColor(4));
+                UI.Place(st, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -36), new Vector2(big ? 76 : 68, big ? 18 : 16));
                 for (int i = 0; i < f4.Count; i++)
                 {
                     var ch = f4[i];
                     var fr = UI.Image(col.transform, UI.RarityColor(4), UI.Rounded, ch.id);
-                    UI.Place(fr.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -58 - i * 152), new Vector2(120, 120));
+                    UI.Place(fr.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -60 - i * step), new Vector2(pw, pw));
                     var pb = Widgets.PortraitBox(fr.transform, ch.portrait, Color.white);
                     UI.Fill(pb.rectTransform, 3, 3, 3, 3);
-                    var ei = UI.ElementIcon(fr.transform, ch.element, 28);
-                    UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), new Vector2(28, 28));
-                    var nm = UI.Text(col.transform, ch.ShortName, 18, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
+                    float es = big ? 34 : 28;
+                    var ei = UI.ElementIcon(fr.transform, ch.element, es);
+                    UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), new Vector2(es, es));
+                    var nm = UI.Text(col.transform, ch.ShortName, big ? 22 : 18, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
                     UI.Shadow(nm, 2);
-                    UI.Place(nm.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -180 - i * 152), new Vector2(146, 26));
+                    UI.Place(nm.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -60 - pw - 4 - i * step), new Vector2(cw - 4, 28));
                     UI.Click(fr, () => HeroDetailScreen.OpenIfRecruited(ch, ScreenId.Summon));
                 }
             }
@@ -145,7 +149,7 @@ namespace Aetherweave
                 // bottom-right, beside the rate-up column, so it never covers the banner art's own title and stars
                 var tbr = tb.GetComponent<RectTransform>();
                 tbr.anchorMin = tbr.anchorMax = new Vector2(1, 0); tbr.pivot = new Vector2(1, 0);
-                tbr.sizeDelta = new Vector2(250, 80); tbr.anchoredPosition = new Vector2(f4.Count > 0 ? -178 : -18, 18);
+                tbr.sizeDelta = new Vector2(250, 80); tbr.anchoredPosition = new Vector2(f4.Count > 0 ? (f4.Count <= 3 ? -216 : -178) : -18, 18);
                 Fit(tb);
                 bn.rectTransform.offsetMax = new Vector2(-(f4.Count > 0 ? 446 : 286), bn.rectTransform.offsetMax.y);
                 bs.rectTransform.offsetMax = new Vector2(-(f4.Count > 0 ? 446 : 286), bs.rectTransform.offsetMax.y);
@@ -573,6 +577,118 @@ namespace Aetherweave
         /// <summary>The results chamber: a warm glow, a great sun disc turning behind the cards, the title with a small sun,
         /// and (for character summons) the aether thread running behind the cards. The forge burns ember instead.</summary>
         /// <summary>A hero you didn't have yet, or any 5-star: a warm glow breathes around his card and a gleam runs across it.</summary>
+        /// <summary>
+        /// Turns one result card over (owner, 21 Dec: slower). A 4-star gets a shorter, silver version. A 5-star holds a beat first, its spot glowing, then lands
+        /// with a punch: a gold flash, a ring and a glyph wheel bursting out from it, the cards shaking, and a heavy buzz.
+        /// </summary>
+        static IEnumerator RevealCard(RectTransform o, RectTransform grid, Transform c, int rarity)
+        {
+            if (c == null) yield break;
+            if (rarity < 4)
+            {
+                AudioManager.I.Sfx("flip");
+                UI.Tween(0.42f, k => { if (c != null) c.localScale = new Vector3(UI.EaseOutBack(k), 1, 1); });
+                yield return new WaitForSecondsRealtime(0.22f);
+                yield break;
+            }
+            if (rarity == 4)
+            {
+                // in between (owner, 21 Dec): a short silver glow, a slower turn with a small swell, a light ring, a light buzz
+                var sc = UI.Silver4;
+                float w4 = ((RectTransform)c).rect.width * grid.localScale.x;
+                var g4 = UI.Image(o, new Color(sc.r, sc.g, sc.b, 0f), UI.Soft, "Gather4");
+                g4.raycastTarget = false;
+                g4.rectTransform.position = c.position;
+                yield return UI.TweenRoutine(0.3f, k =>
+                {
+                    if (g4 == null) return;
+                    g4.color = new Color(sc.r, sc.g, sc.b, 0.55f * k);
+                    g4.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(w4 * 0.6f, w4 * 1.4f, k);
+                });
+                AudioManager.I.Sfx("reveal4");
+                Haptics.Ultimate();
+                UI.Tween(0.55f, k => { if (c != null) c.localScale = new Vector3(UI.EaseOutBack(k), 1, 1) * Mathf.Lerp(1.1f, 1f, k); });
+                var r4 = UI.Image(o, new Color(sc.r, sc.g, sc.b, 0.8f), UI.Ring, "Ring4");
+                r4.raycastTarget = false;
+                r4.rectTransform.position = c.position;
+                yield return UI.TweenRoutine(0.5f, k =>
+                {
+                    if (r4 != null) { r4.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(w4, w4 * 2.2f, Mathf.Sqrt(k)); r4.color = new Color(sc.r, sc.g, sc.b, 0.8f * (1 - k)); }
+                    if (g4 != null) g4.color = new Color(sc.r, sc.g, sc.b, 0.55f * (1 - k));
+                });
+                if (r4 != null) Object.Destroy(r4.gameObject);
+                if (g4 != null) Object.Destroy(g4.gameObject);
+                yield return new WaitForSecondsRealtime(0.08f);
+                yield break;
+            }
+            // the pause: a gold glow gathers where the card will turn
+            var gather = UI.Image(o, new Color(1f, 0.8f, 0.35f, 0f), UI.Soft, "Gather");
+            gather.raycastTarget = false;
+            gather.rectTransform.position = c.position;
+            float cardW = ((RectTransform)c).rect.width * grid.localScale.x;
+            yield return UI.TweenRoutine(0.7f, k =>
+            {
+                if (gather == null) return;
+                gather.color = new Color(1f, 0.8f, 0.35f, 0.75f * k);
+                gather.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(cardW * 0.6f, cardW * 1.8f, k);
+            });
+            // the turn: quick, overshooting past full size and settling
+            AudioManager.I.Sfx("impact");
+            AudioManager.I.Sfx("reveal5");
+            Haptics.Big();
+            UI.Tween(0.28f, k => { if (c != null) c.localScale = new Vector3(UI.EaseOutBack(k), 1, 1) * Mathf.Lerp(1.25f, 1f, k); });
+            // flash
+            var flash = UI.Image(o, new Color(1f, 0.93f, 0.72f, 0.6f), UI.White, "Flash");
+            flash.raycastTarget = false;
+            UI.Fill(flash.rectTransform);
+            // ring and glyph wheel bursting out from the card
+            var ring = UI.Image(o, new Color(1f, 0.82f, 0.4f, 0.95f), UI.Ring, "Burst");
+            ring.raycastTarget = false;
+            ring.rectTransform.position = c.position;
+            Image wheel = null;
+            if (UI.GlyphRing != null)
+            {
+                wheel = UI.Image(o, new Color(1f, 0.86f, 0.5f, 0.8f), UI.GlyphRing, "Wheel");
+                wheel.raycastTarget = false; wheel.preserveAspect = true;
+                wheel.rectTransform.position = c.position;
+            }
+            var basePos = grid.anchoredPosition;
+            var cardPos = c.localPosition;
+            yield return UI.TweenRoutine(0.7f, k =>
+            {
+                // the card itself rattles and rocks a little as it lands, settling by the end (owner, 21 Dec)
+                if (c != null)
+                {
+                    float ca = 7f * (1 - k);
+                    c.localPosition = cardPos + new Vector3(Random.Range(-ca, ca), Random.Range(-ca, ca), 0);
+                    c.localEulerAngles = new Vector3(0, 0, Mathf.Sin(k * 46f) * 4f * (1 - k));
+                }
+                if (flash != null) flash.color = new Color(1f, 0.93f, 0.72f, 0.6f * (1 - k) * (1 - k));
+                if (ring != null)
+                {
+                    ring.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(cardW, cardW * 4f, Mathf.Sqrt(k));
+                    ring.color = new Color(1f, 0.82f, 0.4f, 0.95f * (1 - k));
+                }
+                if (wheel != null)
+                {
+                    wheel.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(cardW * 0.8f, cardW * 2.6f, Mathf.Sqrt(k));
+                    wheel.rectTransform.localEulerAngles = new Vector3(0, 0, -90f * k);
+                    wheel.color = new Color(1f, 0.86f, 0.5f, 0.8f * (1 - k));
+                }
+                if (gather != null) gather.color = new Color(1f, 0.8f, 0.35f, 0.75f * (1 - k));
+                // the shake fades out over the first half
+                float amp = 16f * Mathf.Max(0f, 1f - k * 2f);
+                if (grid != null) grid.anchoredPosition = basePos + new Vector2(Random.Range(-amp, amp), Random.Range(-amp, amp));
+            });
+            if (grid != null) grid.anchoredPosition = basePos;
+            if (c != null) { c.localPosition = cardPos; c.localEulerAngles = Vector3.zero; }
+            if (flash != null) Object.Destroy(flash.gameObject);
+            if (ring != null) Object.Destroy(ring.gameObject);
+            if (wheel != null) Object.Destroy(wheel.gameObject);
+            if (gather != null) Object.Destroy(gather.gameObject);
+            yield return new WaitForSecondsRealtime(0.25f);
+        }
+
         static void NewGlow(RectTransform card, bool sparkle)
         {
             var glow = UI.Image(card, new Color(1f, 0.84f, 0.42f, 0.85f), UI.Soft, "NewGlow");
@@ -776,20 +892,9 @@ namespace Aetherweave
             {
                 if (r.weapon != null)
                 {
-                    // a weapon from a banner that mixes them in: its icon, stars, name and who it's for
+                    // a weapon from a banner that mixes them in: built like a hero card (painted frame, tag, big stars, plaque)
                     var w = r.weapon;
-                    var wc = UI.Image(grid, UI.Panel1, UI.Rounded, "W");
-                    UI.Outline(wc, UI.RarityColor(w.rarity), 3);
-                    var gw = UI.Image(wc.transform, UI.RarityColor(w.rarity) * new Color(1, 1, 1, 0.3f), UI.Soft, "Glow");
-                    UI.Place(gw.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -95), new Vector2(220, 200));
-                    var wic = UI.Image(wc.transform, Color.white, w.icon, "Icon"); wic.preserveAspect = true;
-                    UI.Place(wic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -14), new Vector2(160, 160));
-                    var wst = UI.Stars(wc.transform, w.rarity, 20, UI.RarityColor(w.rarity));
-                    UI.Place(wst, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -180), new Vector2(w.rarity * 21, 20));
-                    var wnt = UI.Text(wc.transform, "<b>" + w.displayName + "</b>\n<size=15><color=#cbb99e>Weapon · " + (w.signatureOwner != null ? "Signature · " + w.signatureOwner.ShortName : w.bestFor) + "</color></size>", 19, UI.Ink, TextAnchor.UpperCenter, true);
-                    UI.Place(wnt.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -206), new Vector2(220, 58));
-                    var wtag = UI.Text(wc.transform, r.weaponLabel, 17, r.weaponLabel == "New" ? UI.Green : UI.GoldLight, TextAnchor.LowerCenter, false, FontStyle.Bold);
-                    UI.Fill(wtag.rectTransform, 4, 4, 4, 8);
+                    Widgets.WeaponResultCard(grid, w, r.weaponLabel);
                     var wt = grid.GetChild(grid.childCount - 1);
                     if (r.weaponLabel == "New") NewGlow((RectTransform)wt, true);
                     wt.localScale = new Vector3(0, 1, 1);
@@ -798,7 +903,7 @@ namespace Aetherweave
                 }
                 if (r.hero == null) continue;
                 cardRarity.Add(r.hero.rarity);
-                Widgets.HeroCard(grid, r.hero, null, false, false, r.isNew, false);
+                Widgets.HeroCard(grid, r.hero, null, false, false, r.isNew, false, true);
                 var cardT = grid.GetChild(grid.childCount - 1);
                 if (r.isNew || r.hero.rarity >= 5) NewGlow((RectTransform)cardT, r.isNew); // new heroes, and every 5-star; new ones sparkle
                 if (!r.isNew && !string.IsNullOrEmpty(r.dupLabel))
@@ -821,13 +926,7 @@ namespace Aetherweave
                 yield return new WaitForSecondsRealtime(0.25f);
             }
             for (int i = 0; i < cards.Count; i++)
-            {
-                var c = cards[i];
-                int rr = cardRarity[i];
-                AudioManager.I.Sfx(rr > 3 ? "reveal" + rr : "flip");
-                UI.Tween(0.3f, k => { if (c != null) c.localScale = new Vector3(UI.EaseOutBack(k), 1, 1); });
-                yield return new WaitForSecondsRealtime(0.09f);
-            }
+                yield return RevealCard(o, grid, cards[i], cardRarity[i]);
             ResultsVoice(results);
             Busy = false;
             var row = UI.Node("Buttons", o);
@@ -866,31 +965,27 @@ namespace Aetherweave
             Chamber(o, "Forge results", true);
             int cols = results.Count >= 5 ? 5 : results.Count;
             var grid = UI.Node("Grid", o);
-            var gl = UI.Grid(grid, new Vector2(300, 320), new Vector2(20, 20));
+            // same card shape as hero results: the painted 3:4 frames (owner, 21 Dec)
+            var gl = UI.Grid(grid, new Vector2(230, 300), new Vector2(22, 22));
             gl.constraint = GridLayoutGroup.Constraint.FixedColumnCount; gl.constraintCount = cols;
             gl.childAlignment = TextAnchor.MiddleCenter;
-            UI.Place(grid, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 10), new Vector2(cols * 320, 680));
+            UI.Place(grid, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 10), new Vector2(cols * 252, 660));
+            {
+                int rows = (results.Count + cols - 1) / cols;
+                var room = o.rect;
+                float s = Mathf.Min(1.35f, Mathf.Min((room.height - 330f) / (rows * 322f), (room.width - 120f) / (cols * 252f)));
+                if (s > 0.5f) grid.localScale = Vector3.one * s;
+                grid.sizeDelta = new Vector2(cols * 252, rows * 322);
+            }
             foreach (var r in results)
             {
                 if (r.weapon == null) continue;
                 var w = r.weapon;
-                var card = UI.Image(grid, UI.Panel1, UI.Rounded, "W");
-                UI.Outline(card, UI.RarityColor(w.rarity), w.rarity >= 5 ? 4 : 2);
-                var gw = UI.Image(card.transform, UI.RarityColor(w.rarity) * new Color(1, 1, 1, 0.35f), UI.Soft, "Glow");
-                UI.Place(gw.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -100), new Vector2(260, 220));
-                var ic = UI.Image(card.transform, Color.white, w.icon, "Icon"); ic.preserveAspect = true;
-                UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -16), new Vector2(170, 170));
-                var st = UI.Stars(card.transform, w.rarity, 22, UI.RarityColor(w.rarity));
-                UI.Place(st, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -192), new Vector2(w.rarity * 23, 22));
-                var nt = UI.Text(card.transform, "<b>" + w.displayName + "</b>\n<size=17><color=#cbb99e>" + (w.signatureOwner != null ? "Signature · " + w.signatureOwner.ShortName : w.bestFor) + "</color></size>", 21, UI.Ink, TextAnchor.UpperCenter, true);
-                UI.Place(nt.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -222), new Vector2(286, 60));
-                var tag = UI.Text(card.transform, r.label, 18, r.label == "New" ? UI.Green : UI.GoldLight, TextAnchor.LowerCenter, false, FontStyle.Bold);
-                UI.Fill(tag.rectTransform, 4, 4, 4, 10);
+                var card = Widgets.WeaponResultCard(grid, w, r.label);
+                if (r.label == "New") NewGlow(card.rectTransform, true);
                 card.transform.localScale = new Vector3(0, 1, 1);
-                var tr = card.transform;
-                AudioManager.I.Sfx(w.rarity > 3 ? "reveal" + w.rarity : "flip");
-                UI.Tween(0.3f, k => { if (tr != null) tr.localScale = new Vector3(UI.EaseOutBack(k), 1, 1); });
-                yield return new WaitForSecondsRealtime(0.09f);
+                Canvas.ForceUpdateCanvases();
+                yield return RevealCard(o, grid, card.transform, w.rarity);
             }
             var row = UI.Node("Buttons", o);
             UI.HLayout(row, 20, 0, TextAnchor.MiddleCenter);

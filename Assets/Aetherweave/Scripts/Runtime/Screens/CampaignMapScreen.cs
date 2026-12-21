@@ -18,6 +18,10 @@ namespace Aetherweave
         public override bool ShowTopBar { get { return false; } }
         public override AudioClip MusicClip { get { return Game.DB.CampaignMusic; } }
 
+        /// <summary>A redraw (a stamina refill, mail and so on call RefreshScreen) would build a second room over the
+        /// first; the war room keeps itself up to date, so nothing to do.</summary>
+        public override void Rebuild() { }
+
         static bool unrolledThisSession;   // the full unroll once a session, then the quick one
 
         // the parchment, in world units: it lies on the table top (y 0) centred on the origin, the long side along x
@@ -59,7 +63,7 @@ namespace Aetherweave
 
         public override void OnClose()
         {
-            if (world != null) Object.Destroy(world);
+            if (world != null) { world.SetActive(false); Object.Destroy(world); }   // hidden at once: Destroy waits for the frame end, and a 3D screen opened in the same frame looks up the scene light
             world = null;
             if (revealTex != null && revealPhase != 5) Object.Destroy(revealTex);   // left before the reveal finished: it plays again next time
             if (post != null) Object.Destroy(post);

@@ -17,6 +17,9 @@ namespace Aetherweave
     {
         /// <summary>True while the card covers the screen. The 3D screens hold their openings (unroll, descent) till it lifts.</summary>
         public static bool Covering { get; private set; }
+        /// <summary>True from the card's start until the screen behind it is built: other navigation waits for that
+        /// (after it, a screen may move on at once, e.g. back out if it can't open).</summary>
+        public static bool BeforeBuild { get; private set; }
 
         public static bool For(ScreenId id)
         {
@@ -70,7 +73,7 @@ namespace Aetherweave
         /// fills the bar and fades out. The card stays at least a moment, so it never just flickers.</summary>
         public static IEnumerator Run(RectTransform layer, ScreenId id, object arg, System.Action build)
         {
-            Covering = true;
+            Covering = true; BeforeBuild = true;
             var look = LookFor(id, arg);
             var root = UI.Fill(UI.Node("Loading", layer));
             var group = root.gameObject.AddComponent<CanvasGroup>();
@@ -143,6 +146,7 @@ namespace Aetherweave
             yield return null;   // drawn in full before the build (the frozen moment)
             try { build(); }
             catch (System.Exception e) { Debug.LogException(e); }
+            BeforeBuild = false;
             set(0.82f);
             yield return null;
             // stay up at least 1.2 s in all (with the fade in), filling to the end

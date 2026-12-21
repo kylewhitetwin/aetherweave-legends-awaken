@@ -41,6 +41,13 @@ namespace Aetherweave
         /// <summary>True once a hero has climbed past its birth rarity.</summary>
         public static bool Climbed(CharacterData c) { return c != null && Tier(c) > c.rarity; }
 
+        /// <summary>Fully ascended: an owned hero at the 5-star tier and its last rank (born 5-star or climbed there).</summary>
+        public static bool FullyMaxed(CharacterData c)
+        {
+            var h = c != null ? Game.Owned(c.id) : null;
+            return h != null && Tier(c) >= 5 && h.awakening >= Cfg.MaxAscension(5);
+        }
+
         /// <summary>The max rank in the hero's current star tier.</summary>
         public static int Max(CharacterData c) { return Cfg.MaxAscension(Tier(c)); }
 
