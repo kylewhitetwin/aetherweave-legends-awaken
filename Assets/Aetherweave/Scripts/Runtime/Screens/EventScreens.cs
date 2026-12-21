@@ -232,6 +232,9 @@ namespace Aetherweave
             right.anchorMin = new Vector2(0, 0); right.anchorMax = new Vector2(1, 1);
             right.offsetMin = new Vector2(480, 0); right.offsetMax = Vector2.zero;
             var content = UI.Scroll(right, 12, 6);
+            // owner, 21 Dec: the patolli board, moved here from the Campaign as the event's map (beta)
+            var mapRow = Widgets.Row(content, 76, 18);
+            UI.Size(UI.Button(mapRow, "Event map beta", () => GameRoot.I.Navigate(ScreenId.CampaignBoard3D, e), BtnStyle.Gold, 26), 360, 70);
             var normal = new List<EventMission>();
             var trials = new List<EventMission>();
             foreach (var m in e.missions) if (m != null) (m.kind == EventMissionKind.Trial ? trials : normal).Add(m);

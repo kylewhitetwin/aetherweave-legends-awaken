@@ -301,7 +301,7 @@ namespace Aetherweave
         /// </summary>
         public bool Pending()
         {
-            if (!Tutorial.Active || Game.Save == null) return false;
+            if (!Tutorial.Active || Game.Save == null || TestMode.On) return false;   // test mode: nothing waits for a lesson
             // a lesson pointing at a stage card (the prologue's 1-1) is what the stage tap is for
             if (lesson != null) return !(beat < lesson.beats.Count && lesson.beats[beat].kind == Kind.Tap && lesson.beats[beat].key != null && lesson.beats[beat].key.StartsWith("stage_"));
             foreach (var ls in Lessons()) if (!Tutorial.Done(ls.id) && ls.ready()) return true;

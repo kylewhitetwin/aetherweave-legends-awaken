@@ -533,7 +533,7 @@ namespace Aetherweave
         public static bool EpisodeUnlocked(CharacterData c, int i)
         {
             var h = Owned(c.id);
-            return h != null && i < c.episodes.Count && c.episodes[i] != null && h.bond >= EpisodeRequirement(i);
+            return h != null && i < c.episodes.Count && c.episodes[i] != null && (TestMode.On || h.bond >= EpisodeRequirement(i));   // test mode: every bond story of an owned hero
         }
 
         public static int Unread(CharacterData c)

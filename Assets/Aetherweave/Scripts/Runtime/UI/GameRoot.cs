@@ -396,7 +396,7 @@ namespace Aetherweave
             switch (id)
             {
                 case ScreenId.HeroDetail: case ScreenId.Team: case ScreenId.Interact: case ScreenId.InteractRoom: return ScreenId.Heroes;
-                case ScreenId.Event: case ScreenId.Tower: case ScreenId.Dungeon: return ScreenId.Events;
+                case ScreenId.Event: case ScreenId.Tower: case ScreenId.Dungeon: case ScreenId.CampaignBoard3D: return ScreenId.Events;
                 default: return id;
             }
         }
@@ -443,7 +443,7 @@ namespace Aetherweave
                 case ScreenId.Armory: current = new ArmoryScreen(); break;
                 case ScreenId.Lodge3D: current = new LodgeCityScreen(arg as CharacterData); break;
                 case ScreenId.CampaignMap3D: current = new CampaignMapScreen(); break;
-                case ScreenId.CampaignBoard3D: current = new PatolliScreen(); break;
+                case ScreenId.CampaignBoard3D: current = new PatolliScreen((EventData)arg ?? Game.DB.ActiveEvent); break;
             }
             // keep the phone awake through battles (Auto can run a long time without a touch)
             Screen.sleepTimeout = id == ScreenId.Battle || id == ScreenId.Battle3D ? SleepTimeout.NeverSleep : SleepTimeout.SystemSetting;
@@ -725,7 +725,13 @@ namespace Aetherweave
             ToggleRow(pg, "Notifications", android ? "Stamina full, new day, event ending." : "Works on Android phones.", Settings.Notifications, v => Settings.Notifications = v);
             // TEST MODE (remove before release)
             SettingsHeader(pg, "Testing");
-            ToggleRow(pg, "Test mode", "Unlimited gems, gold, tickets, Fang Crystals, Forge Embers, scrolls, tomes, tonics and lodge hearts, and every campaign stage open. Unticking puts your real amounts back. Removed in the final game.", TestMode.On, v => { TestMode.Set(v); RefreshTopBar(); });
+            ToggleRow(pg, "Test mode", "Unlimited gems, gold, tickets, Fang Crystals, Forge Embers, scrolls, tomes, tonics and lodge hearts, and everything unlocked at once: features, campaign stages, event missions, tower floors, bond stories and frames. Unticking puts your real amounts and locks back. Removed in the final game.", TestMode.On, v =>
+            {
+                TestMode.Set(v);
+                // the screen behind the settings shows its locks at once (the 3D screens and battles pick it up when next opened)
+                var id = CurrentId;
+                if (id != ScreenId.Battle && id != ScreenId.Battle3D && id != ScreenId.Lodge3D && id != ScreenId.CampaignMap3D && id != ScreenId.CampaignBoard3D) RefreshScreen(); else RefreshTopBar();
+            });
 
             // 3D Lodge
             pg = pages[3];
@@ -978,7 +984,7 @@ namespace Aetherweave
                 case ScreenId.Tower:
                 case ScreenId.Dungeon: Navigate(ScreenId.Events); return true;
                 case ScreenId.CampaignMap3D: CampaignMapScreen.LeaveToCampaign(); return true;
-                case ScreenId.CampaignBoard3D: CampaignMapScreen.LeaveToCampaign(); return true;
+                case ScreenId.CampaignBoard3D: { var pb = current as PatolliScreen; Navigate(ScreenId.Event, pb != null ? pb.Event : null); return true; }
                 default: Navigate(ScreenId.Home); return true;
             }
         }

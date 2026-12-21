@@ -21,6 +21,11 @@ namespace Aetherweave
 
         static bool openedThisSession;   // the full descent once a session, then a quick one
 
+        /// <summary>The event this map belongs to (owner, 21 Dec: moved from the Campaign to the event's missions as
+        /// "Event map beta"; it still shows the campaign stages until its event plan is agreed).</summary>
+        public readonly EventData Event;
+        public PatolliScreen(EventData e) { Event = e; }
+
         const float Sq = 0.9f;           // one painted square, in world units
         const float MatSize = 14.8f;     // the mat is square, centred on the origin
         const float MatTop = 0.03f;      // the mat's top face
@@ -108,9 +113,9 @@ namespace Aetherweave
 
         void BuildHud()
         {
-            var back = UI.Button(root, "‹ Campaign", CampaignMapScreen.LeaveToCampaign, BtnStyle.Dark, 26);
+            var back = UI.Button(root, "‹ Event", () => { CampaignScreen.Return3D = ScreenId.Campaign; GameRoot.I.Navigate(ScreenId.Event, Event); }, BtnStyle.Dark, 26);
             UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(230, 70));
-            var title = UI.Text(root, "Patolli Board  ·  3D beta 2", 30, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            var title = UI.Text(root, "Event Map  ·  beta", 30, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Place(title.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -22), new Vector2(760, 60));
             UI.Shadow(title, 2);
             skipBtn = UI.Button(root, "Skip ›", () => { intro = introLen; }, BtnStyle.Dark, 26);

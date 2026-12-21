@@ -22,7 +22,7 @@ namespace Aetherweave
         public static bool Unlocked(EventData e, EventMission m)
         {
             int i = e.missions.IndexOf(m);
-            if (i <= 0) return true;
+            if (i <= 0 || TestMode.On) return true;
             return Cleared(e, e.missions[i - 1]);
         }
 

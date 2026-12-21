@@ -45,7 +45,7 @@ namespace Aetherweave
         public static bool Has(Feature f)
         {
             var s = Game.Save;
-            if (s == null || s.allUnlocked) return true;
+            if (s == null || s.allUnlocked || TestMode.On) return true;   // test mode opens every feature at once
             var r = Of(f);
             if (r == null || Game.DB == null || Game.DB.Stage(r.stage) == null) return true;
             return s.cleared.Contains(r.stage);
@@ -88,6 +88,7 @@ namespace Aetherweave
         public static List<Rule> Unseen()
         {
             var l = new List<Rule>();
+            if (TestMode.On) return l;   // test mode: no "new feature" announcements holding things up
             foreach (var r in Rules) if (Has(r.feature) && !Game.Save.unlockSeen.Contains(r.feature.ToString())) l.Add(r);
             return l;
         }

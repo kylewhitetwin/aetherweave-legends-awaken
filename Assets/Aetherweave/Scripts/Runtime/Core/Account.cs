@@ -165,6 +165,7 @@ namespace Aetherweave
         public static bool FrameUnlocked(int i, out string how)
         {
             how = null;
+            if (TestMode.On) return i >= 0 && i < FrameNames.Length;
             if (i == 5)
             {
                 foreach (var t in Titles()) if (t.name == "Dawn Herald" && !t.unlocked) { how = "Clear the Trial of the Sun"; return false; }
