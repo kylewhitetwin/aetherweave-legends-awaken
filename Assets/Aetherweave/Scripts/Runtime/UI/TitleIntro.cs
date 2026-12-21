@@ -210,8 +210,8 @@ namespace Aetherweave
                 glint.color = new Color(1f, 0.97f, 0.85f, g > 0f && g < 1f ? 0.9f * Mathf.Sin(g * Mathf.PI) : 0f);
             }
 
-            // sound: a low rumble as the stone wakes, a click per ring, the beam's rush, a chime as the name lights
-            Sound(0, t, 0.25f, "charge", 0.6f);
+            // sound: a click per ring, the beam's rush, a chime as the name lights (the long low rumble was removed, owner 21 Dec)
+            if (soundStep == 0) soundStep = 1;
             Sound(1, t, 0.4f, "click", 0.55f);
             Sound(2, t, 0.57f, "click", 0.6f);
             Sound(3, t, 0.74f, "click", 0.66f);
