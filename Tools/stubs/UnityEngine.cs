@@ -66,7 +66,7 @@ public class Camera:Behaviour{ public bool allowHDR;  public static Camera main;
 public enum CameraClearFlags{Skybox=1,SolidColor=2,Depth=3,Nothing=4}
 public class AudioListener:Behaviour{}
 public enum RenderMode{ScreenSpaceOverlay,ScreenSpaceCamera,WorldSpace}
-public sealed class Canvas:Behaviour{ public RenderMode renderMode; public Canvas rootCanvas; public int sortingOrder; public bool overrideSorting; public bool pixelPerfect; }
+public sealed class Canvas:Behaviour{ public static void ForceUpdateCanvases(){} public RenderMode renderMode; public Canvas rootCanvas; public int sortingOrder; public bool overrideSorting; public bool pixelPerfect; }
 public sealed class CanvasGroup:Behaviour{ public float alpha; public bool interactable,blocksRaycasts; }
 public class AnimationCurve{ public static AnimationCurve EaseInOut(float a,float b,float c,float d){return null;} public float Evaluate(float t){return t;} }
 [AttributeUsage(AttributeTargets.Field)] public class HeaderAttribute:Attribute{public HeaderAttribute(string h){}}

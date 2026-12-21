@@ -104,6 +104,19 @@ namespace Aetherweave
             glow.rectTransform.anchorMin = new Vector2(-0.1f, 0.12f); glow.rectTransform.anchorMax = new Vector2(1.1f, 1.02f);
             glow.rectTransform.offsetMin = glow.rectTransform.offsetMax = Vector2.zero;
             glow.raycastTarget = false;
+            if (w.signatureOwner != null)
+            {
+                // a signature weapon: a faint sun turning slowly behind it, and a soft gold breath (owner, 21 Dec)
+                var sun = Relic.Sun(win.transform, 210, 7f);
+                sun.anchorMin = sun.anchorMax = new Vector2(0.5f, 0.62f);
+                sun.anchoredPosition = Vector2.zero;
+                foreach (var im in sun.GetComponentsInChildren<Image>()) { im.color = new Color(im.color.r, im.color.g, im.color.b, im.color.a * 0.2f); im.raycastTarget = false; }
+                var breath = UI.Image(win.transform, new Color(1f, 0.85f, 0.45f, 0.38f), UI.Soft, "SignatureGlow");
+                breath.raycastTarget = false;
+                breath.rectTransform.anchorMin = new Vector2(0.05f, 0.3f); breath.rectTransform.anchorMax = new Vector2(0.95f, 0.95f);
+                breath.rectTransform.offsetMin = breath.rectTransform.offsetMax = Vector2.zero;
+                breath.gameObject.AddComponent<RelicPulse>().period = 2.6f;
+            }
             var ic = UI.Image(win.transform, Color.white, w.icon, "Icon");
             ic.preserveAspect = true; ic.raycastTarget = false;
             ic.rectTransform.anchorMin = new Vector2(0.12f, 0.3f); ic.rectTransform.anchorMax = new Vector2(0.88f, 0.94f);

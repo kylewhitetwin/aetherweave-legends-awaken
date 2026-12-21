@@ -557,6 +557,79 @@ namespace Aetherweave
         /// <summary>The results chamber: a warm glow, a great sun disc turning behind the cards, the title with a small sun,
         /// and (for character summons) the aether thread running behind the cards. The forge burns ember instead.</summary>
         /// <summary>A hero you didn't have yet, or any 5-star: a warm glow breathes around his card and a gleam runs across it.</summary>
+        /// <summary>
+        /// Turns one result card over (owner, 21 Dec: slower). A 5-star holds a beat first, its spot glowing, then lands
+        /// with a punch: a gold flash, a ring and a glyph wheel bursting out from it, the cards shaking, and a heavy buzz.
+        /// </summary>
+        static IEnumerator RevealCard(RectTransform o, RectTransform grid, Transform c, int rarity)
+        {
+            if (c == null) yield break;
+            if (rarity < 5)
+            {
+                AudioManager.I.Sfx(rarity > 3 ? "reveal" + rarity : "flip");
+                UI.Tween(0.42f, k => { if (c != null) c.localScale = new Vector3(UI.EaseOutBack(k), 1, 1); });
+                yield return new WaitForSecondsRealtime(0.22f);
+                yield break;
+            }
+            // the pause: a gold glow gathers where the card will turn
+            var gather = UI.Image(o, new Color(1f, 0.8f, 0.35f, 0f), UI.Soft, "Gather");
+            gather.raycastTarget = false;
+            gather.rectTransform.position = c.position;
+            float cardW = ((RectTransform)c).rect.width * grid.localScale.x;
+            yield return UI.TweenRoutine(0.7f, k =>
+            {
+                if (gather == null) return;
+                gather.color = new Color(1f, 0.8f, 0.35f, 0.75f * k);
+                gather.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(cardW * 0.6f, cardW * 1.8f, k);
+            });
+            // the turn: quick, overshooting past full size and settling
+            AudioManager.I.Sfx("impact");
+            AudioManager.I.Sfx("reveal5");
+            Haptics.Big();
+            UI.Tween(0.28f, k => { if (c != null) c.localScale = new Vector3(UI.EaseOutBack(k), 1, 1) * Mathf.Lerp(1.25f, 1f, k); });
+            // flash
+            var flash = UI.Image(o, new Color(1f, 0.93f, 0.72f, 0.6f), UI.White, "Flash");
+            flash.raycastTarget = false;
+            UI.Fill(flash.rectTransform);
+            // ring and glyph wheel bursting out from the card
+            var ring = UI.Image(o, new Color(1f, 0.82f, 0.4f, 0.95f), UI.Ring, "Burst");
+            ring.raycastTarget = false;
+            ring.rectTransform.position = c.position;
+            Image wheel = null;
+            if (UI.GlyphRing != null)
+            {
+                wheel = UI.Image(o, new Color(1f, 0.86f, 0.5f, 0.8f), UI.GlyphRing, "Wheel");
+                wheel.raycastTarget = false; wheel.preserveAspect = true;
+                wheel.rectTransform.position = c.position;
+            }
+            var basePos = grid.anchoredPosition;
+            yield return UI.TweenRoutine(0.7f, k =>
+            {
+                if (flash != null) flash.color = new Color(1f, 0.93f, 0.72f, 0.6f * (1 - k) * (1 - k));
+                if (ring != null)
+                {
+                    ring.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(cardW, cardW * 4f, Mathf.Sqrt(k));
+                    ring.color = new Color(1f, 0.82f, 0.4f, 0.95f * (1 - k));
+                }
+                if (wheel != null)
+                {
+                    wheel.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(cardW * 0.8f, cardW * 2.6f, Mathf.Sqrt(k));
+                    wheel.rectTransform.localEulerAngles = new Vector3(0, 0, -90f * k);
+                    wheel.color = new Color(1f, 0.86f, 0.5f, 0.8f * (1 - k));
+                }
+                if (gather != null) gather.color = new Color(1f, 0.8f, 0.35f, 0.75f * (1 - k));
+                // the shake fades out over the first half
+                float amp = 16f * Mathf.Max(0f, 1f - k * 2f);
+                if (grid != null) grid.anchoredPosition = basePos + new Vector2(Random.Range(-amp, amp), Random.Range(-amp, amp));
+            });
+            if (grid != null) grid.anchoredPosition = basePos;
+            if (flash != null) Object.Destroy(flash.gameObject);
+            if (ring != null) Object.Destroy(ring.gameObject);
+            if (wheel != null) Object.Destroy(wheel.gameObject);
+            if (gather != null) Object.Destroy(gather.gameObject);
+            yield return new WaitForSecondsRealtime(0.25f);
+        }
+
         static void NewGlow(RectTransform card, bool sparkle)
         {
             var glow = UI.Image(card, new Color(1f, 0.84f, 0.42f, 0.85f), UI.Soft, "NewGlow");
@@ -781,13 +854,7 @@ namespace Aetherweave
                 yield return new WaitForSecondsRealtime(0.25f);
             }
             for (int i = 0; i < cards.Count; i++)
-            {
-                var c = cards[i];
-                var hero = results[i].hero;
-                AudioManager.I.Sfx(hero.rarity > 3 ? "reveal" + hero.rarity : "flip");
-                UI.Tween(0.3f, k => { if (c != null) c.localScale = new Vector3(UI.EaseOutBack(k), 1, 1); });
-                yield return new WaitForSecondsRealtime(0.09f);
-            }
+                yield return RevealCard(o, grid, cards[i], results[i].hero.rarity);
             ResultsVoice(results);
             Busy = false;
             var row = UI.Node("Buttons", o);
@@ -845,10 +912,8 @@ namespace Aetherweave
                 var card = Widgets.WeaponResultCard(grid, w, r.label);
                 if (r.label == "New") NewGlow(card.rectTransform, true);
                 card.transform.localScale = new Vector3(0, 1, 1);
-                var tr = card.transform;
-                AudioManager.I.Sfx(w.rarity > 3 ? "reveal" + w.rarity : "flip");
-                UI.Tween(0.3f, k => { if (tr != null) tr.localScale = new Vector3(UI.EaseOutBack(k), 1, 1); });
-                yield return new WaitForSecondsRealtime(0.09f);
+                Canvas.ForceUpdateCanvases();
+                yield return RevealCard(o, grid, card.transform, w.rarity);
             }
             var row = UI.Node("Buttons", o);
             UI.HLayout(row, 20, 0, TextAnchor.MiddleCenter);
