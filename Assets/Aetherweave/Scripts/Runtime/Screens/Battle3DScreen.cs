@@ -1123,6 +1123,7 @@ namespace Aetherweave
         public override void Update()
         {
             if (world == null || cam == null) return;
+            if (LoadingScreen.Covering) return;   // its opening waits for the loading card to lift
             HandleInput();
             UpdateCamera();
             float time = Time.unscaledTime, realDt = Time.unscaledDeltaTime;

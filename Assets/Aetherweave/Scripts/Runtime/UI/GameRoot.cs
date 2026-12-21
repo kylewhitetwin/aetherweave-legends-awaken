@@ -40,7 +40,7 @@ namespace Aetherweave
         /// <summary>Battle Map Lab: "mapId|0" or "mapId|1" (boss) opens the 3D prototype on that map.</summary>
         public const string PreviewMapKey = "aw.preview.map3d";
 
-        RectTransform canvasRoot, screenLayer, topBar, overlayLayer, modalLayer, toastLayer;
+        RectTransform canvasRoot, screenLayer, topBar, overlayLayer, modalLayer, toastLayer, loadLayer;
         GameScreen current;
         public ScreenId CurrentId { get; private set; }
         public StoryPlayer Story { get; private set; }
@@ -193,6 +193,7 @@ namespace Aetherweave
             overlayLayer = UI.Fill(UI.Node("Overlays", canvasRoot));
             modalLayer = UI.Fill(UI.Node("Modals", canvasRoot));
             toastLayer = UI.Fill(UI.Node("Toasts", canvasRoot));
+            loadLayer = UI.Fill(UI.Node("Loading", canvasRoot));   // the loading card covers everything, top bar too
             // the tutorial's spotlight and guide sit above everything except tap ripples
             go.AddComponent<TutorialCoach>().Build(canvasRoot);
 
@@ -440,8 +441,11 @@ namespace Aetherweave
             Navigate(id);
         }
 
+        bool loadingNow;   // set while the loading card's build runs (that Navigate goes straight through)
+
         public void Navigate(ScreenId id, object arg = null)
         {
+            if (LoadingScreen.Covering && !loadingNow) return;   // a second tap while the card is up
             // a battle started from a 3D map comes back to it (CampaignScreen.Return3D, in place of the screen the
             // battle would go back to, Return3DFor: the Campaign, or the event); going anywhere but a battle or that map ends that
             if (CampaignScreen.Return3D != ScreenId.Campaign && id == CampaignScreen.Return3DFor) id = CampaignScreen.Return3D;
@@ -449,6 +453,13 @@ namespace Aetherweave
             // features open as the campaign goes on: a locked screen says which stage opens it
             var need = Unlocks.ForScreen(id, arg);
             if (need.HasValue && !Unlocks.Has(need.Value)) { Unlocks.Gate(need.Value); return; }
+            // the 3D screens build behind a loading card (LoadingScreen), so the old screen doesn't sit frozen
+            if (!loadingNow && LoadingScreen.For(id) && !LoadingScreen.Covering)
+            {
+                var lid = id; var larg = arg;
+                StartCoroutine(LoadingScreen.Run(loadLayer, id, arg, () => { loadingNow = true; try { Navigate(lid, larg); } finally { loadingNow = false; } }));
+                return;
+            }
             if (current != null) current.OnClose();
             UI.Clear(screenLayer);
             CloseAllModals();

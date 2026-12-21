@@ -2228,6 +2228,7 @@ namespace Aetherweave
         public override void Update()
         {
             if (world == null || player == null) return;
+            if (LoadingScreen.Covering) return;   // its opening waits for the loading card to lift
             float dt = Mathf.Min(Time.deltaTime, 0.05f);
             ReadInput(dt);
             if (riding != null) { moveInput = Vector2.zero; UpdateRide(dt); }

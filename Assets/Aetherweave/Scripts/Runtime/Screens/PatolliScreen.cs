@@ -136,6 +136,7 @@ namespace Aetherweave
         public override void Update()
         {
             if (world == null) return;
+            if (LoadingScreen.Covering) return;   // its opening waits for the loading card to lift
             float dt = Time.unscaledDeltaTime;
             if (introducing)
             {
