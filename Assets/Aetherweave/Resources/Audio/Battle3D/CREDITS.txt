@@ -1,0 +1,17 @@
+3D battle sounds, cut from the Sonniss GDC 2026 Game Audio Bundle (royalty-free, commercial use; see ArtDrops licence PDF).
+wx_rain: InMotionAudio - Back Garden Storm (StormAmbience13)
+wx_thunder: Jake Fielding - Interior Wind Rain and Storms (Interior Thunder Rumble 01)
+wx_wind, wx_ash, amb_jungle: Epic Stock Media - Synthesized Nature Loops and Sounds
+el_ember: Epic Stock Media - Elemental Mutation Whooshes and Impacts
+el_verdant, el_tide: 344 Audio - Elemental Palette Designed Vol. 1
+el_solar: Epic Stock Media - Fantasy Game 2
+el_arcane: Alexander Kopeikin - Emotion and Magic
+amb_torches: Ivo Vicic - Campfire - Bonfire FX
+amb_meadow: Just Sound Effects - Highlands of Norway
+amb_market: Sonik Sound Library - Spanish Wallas
+amb_water: Epic Stock Media - Public Spaces - Storms Lakes Parks and Rural Nature Exteriors
+amb_duskwood, amb_loom: Epic Stock Media - Strange Game Ambient Loops 3
+impact_thud: Federico Soler - Effective Trailer Booms Vol. 2 (011)
+impact_crack: Alexander Kopeikin - 100 kHz Designed Ice
+boss_roar: Epic Stock Media - Halloween Game (Werewolf Growl 06)
+boss_braam: Jake Fielding - Cinematic Horn Braams (Huge-32)
