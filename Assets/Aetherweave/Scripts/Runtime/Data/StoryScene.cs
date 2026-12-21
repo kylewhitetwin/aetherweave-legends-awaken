@@ -13,5 +13,7 @@ namespace Aetherweave
         [Tooltip("For hero episodes: the hero this belongs to.")]
         public CharacterData owner;
         public List<StoryLine> lines = new List<StoryLine>();
+        [Tooltip("Two short lines shown when the player skips this scene, so nobody loses the thread. Empty: skip as before.")]
+        [TextArea(2, 3)] public string summary = "";
     }
 }

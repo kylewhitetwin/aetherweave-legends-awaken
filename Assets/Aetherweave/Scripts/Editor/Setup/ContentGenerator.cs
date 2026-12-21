@@ -52,7 +52,7 @@ namespace Aetherweave.EditorTools
         // ---------- JSON shape ----------
         [Serializable] public class JChoice { public string text, reply, jump; }
         [Serializable] public class JLine { public string kind, speaker, text, name, label, bg, emotion, enter, exit, from, to, at, react; public List<JChoice> choices = new List<JChoice>(); }
-        [Serializable] public class JStory { public string id, owner, title, background; public int episode; public List<JLine> lines = new List<JLine>(); }
+        [Serializable] public class JStory { public string id, owner, title, background, summary; public int episode; public List<JLine> lines = new List<JLine>(); }
         [Serializable] public class JChar { public string id, name, title, element, role, weapon, personality, quote, skillName, skillType, ultName, ultType, reach, attackRow, skillRow, ultRow; public float hpMod, atkMod, defMod, ultStrike; public int spdMod; public int rarity; public bool limited; public float voicePitch; public List<string> tapLines = new List<string>(); public List<string> greetings = new List<string>(); public List<JCostume> costumes = new List<JCostume>(); }
         [Serializable] public class JCostume { public string id, name; }
         [Serializable] public class JEnemy { public string id, name, element, hero, trait, desc, art; public float[] tint; public float hpMul, atkMul, defMul = 1, traitChance, traitPower; public int speed, tier = 1; public bool boss, back; }
@@ -546,7 +546,7 @@ namespace Aetherweave.EditorTools
                 bool episode = js.episode >= 0;
                 if (episode && !full) continue;
                 var s = Asset<StoryScene>(Data + "/Stories/" + (episode ? "Episodes/" : js.id.StartsWith("ev_") ? "Events/" : "Stages/") + js.id + ".asset");
-                s.id = js.id; s.title = js.title; s.music = MusicTrack.Story;
+                s.id = js.id; s.title = js.title; s.music = MusicTrack.Story; s.summary = js.summary ?? "";
                 s.background = db.Background(js.background);
                 s.owner = episode ? db.Character(js.owner) : null;
                 s.lines = new List<StoryLine>();
