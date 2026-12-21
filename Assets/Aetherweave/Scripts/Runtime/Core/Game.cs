@@ -616,6 +616,7 @@ namespace Aetherweave
         public static bool IsStageOpen(int index)
         {
             if (index <= 0) return true;
+            if (TestMode.On) return true;   // owner, 21 Dec: test mode opens every campaign stage (clears and stars stay real)
             var prev = DB.stages[index - 1];
             return prev != null && Save.cleared.Contains(prev.id);
         }
