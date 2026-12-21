@@ -379,7 +379,7 @@ namespace Aetherweave
             if (talkingTo == null || FishCount(f.id) <= 0) return;
             var c = talkingTo.c;
             var h = Game.Owned(c.id);
-            if (h == null || h.bond >= 5) return;
+            if (h == null || h.bond >= Game.MaxBond) return;
             PlayerPrefs.SetInt(FishKey(f.id), FishCount(f.id) - 1); PlayerPrefs.Save();
             bool up = Game.AddBond(c.id, f.bond);
             Game.Commit();

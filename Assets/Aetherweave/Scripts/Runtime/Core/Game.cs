@@ -254,7 +254,7 @@ namespace Aetherweave
             var r = cfg.Rarity(c.rarity);
             var m = cfg.RoleOf(c.Class);
             float asc = cfg.AscensionBonus(c.rarity, Mathf.Max(c.rarity, stars), awakening);
-            float k = 1f + (level - 1) * cfg.growthPerLevel + asc + bond * cfg.bondBonus;
+            float k = 1f + (level - 1) * cfg.growthPerLevel + asc + BondStatBonus(bond, cfg);
             var mod = c.statModifiers ?? new StatModifiers();
             return new HeroStats
             {
@@ -446,17 +446,31 @@ namespace Aetherweave
             return 0;
         }
 
+        /// <summary>Owner, 21 Dec: bond goes to 10 (it was 5). Levels 1-5 keep their 100 points each; 6-10 take longer.</summary>
+        public const int MaxBond = 10;
+        static readonly int[] bondNeed = { 100, 100, 100, 100, 100, 150, 200, 250, 300, 350 };
+        /// <summary>Points from bond level <paramref name="level"/> to the next.</summary>
+        public static int BondNeed(int level) { return bondNeed[Mathf.Clamp(level, 0, bondNeed.Length - 1)]; }
+        public static bool BondMaxed(HeroSave h) { return h != null && h.bond >= MaxBond; }
+
+        /// <summary>The stat bonus from bond: 3% a level up to Bond 5 (as before), nothing more for 6-9, and a final
+        /// bond10Bonus at Bond 10 (owner, 21 Dec: a small stat bonus at Bond 10).</summary>
+        public static float BondStatBonus(int bond, BattleConfig cfg)
+        {
+            return Mathf.Min(bond, 5) * cfg.bondBonus + (bond >= MaxBond ? cfg.bond10Bonus : 0f);
+        }
+
         /// <summary>Adds bond points. Returns true if the bond level rose.</summary>
         public static bool AddBond(string id, int points)
         {
             var h = Owned(id);
-            if (h == null || h.bond >= 5) return false;
+            if (h == null || h.bond >= MaxBond) return false;
             h.bondPoints += points;
-            if (h.bondPoints < 100) return false;
-            h.bondPoints -= 100;
-            h.bond++;
-            Pad.BondUp();   // a gentle pulse on a controller in use
-            return true;
+            bool up = false;
+            while (h.bond < MaxBond && h.bondPoints >= BondNeed(h.bond)) { h.bondPoints -= BondNeed(h.bond); h.bond++; up = true; }
+            if (h.bond >= MaxBond) h.bondPoints = 0;
+            if (up) Pad.BondUp();   // a gentle pulse on a controller in use
+            return up;
         }
 
         // ---------- interact ----------
@@ -528,10 +542,13 @@ namespace Aetherweave
             return true;
         }
 
+        /// <summary>Bond needed for each bond story (owner, 21 Dec: six stories, the finale at Bond 10).</summary>
+        public static readonly int[] EpisodeBonds = { 0, 2, 4, 6, 8, 10 };
         public static int EpisodeRequirement(int i)
         {
             var r = DB.episodeBondRequirements;
-            return r != null && i < r.Length ? r[i] : i * 2;
+            if (r == null || r.Length < EpisodeBonds.Length) r = EpisodeBonds;   // a database saved before Bond 10 still has { 0, 2, 4 }
+            return i < r.Length ? r[i] : i * 2;
         }
 
         public static string EpisodeKey(CharacterData c, int i) { return c.id + "#" + i; }

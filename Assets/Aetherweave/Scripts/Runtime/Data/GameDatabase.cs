@@ -119,7 +119,7 @@ namespace Aetherweave
 
         [Header("Companion and stories")]
         public List<PersonalityGreeting> greetings = new List<PersonalityGreeting>();
-        public int[] episodeBondRequirements = { 0, 2, 4 };
+        public int[] episodeBondRequirements = { 0, 2, 4, 6, 8, 10 };   // owner, 21 Dec: six bond stories, the last (the finale) at Bond 10
         public int storyFirstReadGems = 30;
         public int storyBondReward = 20;
         public int talkBond = 4;

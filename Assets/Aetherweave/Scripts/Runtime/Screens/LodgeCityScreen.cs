@@ -3256,7 +3256,7 @@ namespace Aetherweave
             if (talkingTo == null) return;
             var c = talkingTo.c;
             var h = Game.Owned(c.id);
-            bool maxed = h == null || h.bond >= 5;
+            bool maxed = h == null || h.bond >= Game.MaxBond;
             var m = GameRoot.I.Modal(760);
             GameRoot.ModalTitle(m, "A gift for " + c.ShortName);
             GameRoot.ModalText(m, maxed ? c.ShortName + "'s bond is already at its highest." : "Gifts raise his bond. Honey Treats come from the Shop.", 22, UI.Mute);
@@ -3278,7 +3278,7 @@ namespace Aetherweave
             else
             {
                 var h = Game.Owned(c.id);
-                used = h != null && h.bond < 5 && Game.Save.gold >= Game.DB.giftCost;
+                used = h != null && h.bond < Game.MaxBond && Game.Save.gold >= Game.DB.giftCost;
                 up = false;
                 if (used) { Game.Save.gold -= Game.DB.giftCost; up = Game.AddBond(c.id, Shop.GiftBond(c.id, false)); Game.Commit(); }
             }

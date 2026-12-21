@@ -348,6 +348,13 @@ Test mode (owner): unlocks everything at once: Unlocks.Has, no unlock announceme
   - *Garrick's arc:* Balam keeps the forges on peacetime work (pots, hoes) "so the people stay calm" and stays behind the palace's three walls; Garrick is angry, wants to arm the city, and in his room scene restarts the forges on weapons against those orders. Back home, a duke's war over a river; the duke hanged the smiths' guildmaster and took Garrick's father's forge. Heroes who now see Balam as hiding: Garrick (openly). Keep Balam's chapter portrayal in mind.
   - *Hector's arc:* he doubted following a 15-year-old prince and a foreigner; his ledger first called the Weaver "Foreigner", now "Of Tonatitlan".
 
+## Bond to 10 (owner, 21 Dec 2026)
+- `Game.MaxBond` = 10; points per level 100 x5, then 150/200/250/300/350 (`Game.BondNeed`). Stats: 3% a level to Bond 5 (as before), none for 6-9, `BattleConfig.bond10Bonus` (3%) at Bond 10 (`Game.BondStatBonus`).
+- Six bond stories at Bond 0/2/4/6/8/10 (`Game.EpisodeBonds`; an older database's {0,2,4} is ignored). Heroes have 3 written (5 heroes have none: Thane, Lumen, Garrick, Corin, Kesh); the hero page shows the missing slots as "coming in an update".
+- Bond 10: the finale story, a title "<Hero>'s Sworn Friend" (Account.Titles), the stat bonus, and a gold heart crest on his hero cards (`Widgets.CardBadges`).
+- Owner's milestone picks (voice lines, Lodge hangouts, room items) placed at 3 voice lines, 5 hangout, 7 room item, 9 voice lines (Claude's placement, owner to confirm); shown on the hero page's Bond track (`HeroScreens.BondTrack`). Content for them comes later. Which heroes get their new stories first: owner will decide later.
+- Events: owner picked hero birthdays and seasonal bond scenes, and asked for more ideas; birthdays already exist in `HeroProfiles` (Durgan's is 21 Dec). Not built yet.
+
 ## Opening work (owner's checklist, 21 Dec 2026)
 - **Coached first fight in 3D:** `Battle3DScreen.Use3D` no longer sends stage 1-1's lesson to 2D; the 3D battle runs the same lesson (`CoachTurn`/`CoachDone`/`ToggleAuto` in `Battle3DSpells.cs`, buttons marked `battle_attack/skill/ult/defend/auto`). The 2D battle keeps its own copy for players with 3D off.
 - **Story player:** Auto chip (lines move on after a reading pause that grows with the line and waits for a voice to finish; `Settings.StoryAuto`) and a text speed chip (Slow/Normal/Fast/Instant; `Settings.StorySpeed`), both remembered. `StoryScene.summary` (JSON `summary`): when set, Skip first shows it with Keep reading / Skip.

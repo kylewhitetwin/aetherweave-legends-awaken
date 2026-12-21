@@ -348,4 +348,17 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   int rounds=0; while(!tb.over && rounds<60){ foreach(var t in new List<TUnit>(tb.Side(tb.playerPhase))) { tb.AutoTurn(t); if(tb.over) break; } if(!tb.over) tb.EndPhase(); rounds=tb.round; }
   Check(tb.over,"tactics: an auto-played fight ends ("+(tb.won?"heroes won":"heroes lost")+" in "+tb.round+" rounds)");
 }
+{ // bond to 10 (owner, 21 Dec)
+  if(Game.Owned("pip")==null) S.heroes.Add(new HeroSave{id="pip"});
+  var hp=Game.Owned("pip"); hp.bond=0; hp.bondPoints=0;
+  Game.AddBond("pip",500); Check(hp.bond==5,"bond: 500 points reach Bond 5 ("+hp.bond+")");
+  int at5=Game.Stats("pip").atk;
+  Game.AddBond("pip",150+200+250+300); Check(hp.bond==9,"bond: 6-9 take 150/200/250/300 ("+hp.bond+")");
+  int at9=Game.Stats("pip").atk; Check(at9==at5,"bond: no stats from 6 to 9");
+  Game.AddBond("pip",350); Check(hp.bond==10 && Game.BondMaxed(hp),"bond: 350 more reaches Bond 10");
+  Check(Game.Stats("pip").atk>at9,"bond: Bond 10 adds its stat bonus");
+  Check(!Game.AddBond("pip",999) && hp.bond==10,"bond: stops at 10");
+  bool title=false; foreach(var t in Account.Titles()) if(t.name.EndsWith("Sworn Friend")&&t.unlocked) title=true; Check(title,"bond: Bond 10 gives a Sworn Friend title");
+  hp.bond=0; hp.bondPoints=0;
+}
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

@@ -147,9 +147,9 @@ namespace Aetherweave
             var h = Game.Owned(c.id);
             if (h == null || heartsRow == null) return;
             UI.Clear(heartsRow);
-            UI.Hearts(heartsRow, h.bond, 5, 36);
-            bondFill.fillAmount = h.bond >= 5 ? 1 : h.bondPoints / 100f;
-            bondText.text = h.bond >= 5 ? "Max bond. " + c.ShortName + " trusts you completely." : h.bondPoints + " / 100 to Bond " + (h.bond + 1);
+            UI.Hearts(heartsRow, h.bond, Game.MaxBond, 26);
+            bondFill.fillAmount = h.bond >= Game.MaxBond ? 1 : h.bondPoints / (float)Game.BondNeed(h.bond);
+            bondText.text = h.bond >= Game.MaxBond ? "Bond 10. " + c.ShortName + " trusts you completely." : h.bondPoints + " / " + Game.BondNeed(h.bond) + " to Bond " + (h.bond + 1);
             // take the old bar out at once (Destroy waits for the end of the frame)
             for (int i = poolHolder.childCount - 1; i >= 0; i--) { var old = poolHolder.GetChild(i).gameObject; old.SetActive(false); old.transform.SetParent(null, false); UnityEngine.Object.Destroy(old); }
             Widgets.HeartPool(poolHolder, 56);
@@ -209,7 +209,7 @@ namespace Aetherweave
             var row = Widgets.Row(parent, 130, 14);
             GiftTile(row, Gift.Treat);
             GiftTile(row, Gift.Gold);
-            bool maxed = h.bond >= 5, can = CanGive(pick);
+            bool maxed = h.bond >= Game.MaxBond, can = CanGive(pick);
             string label = maxed ? "Max bond" : can ? "Give Gift" : pick == Gift.Gold ? "Not enough gold" : "Get Honey Treats in the Shop";
             var give = UI.Button(parent, label, () =>
             {
@@ -243,7 +243,7 @@ namespace Aetherweave
             else
             {
                 var h = Game.Owned(c.id);
-                used = h != null && h.bond < 5 && Game.Save.gold >= Game.DB.giftCost;
+                used = h != null && h.bond < Game.MaxBond && Game.Save.gold >= Game.DB.giftCost;
                 up = false;
                 if (used) { Game.Save.gold -= Game.DB.giftCost; up = Game.AddBond(c.id, Shop.GiftBond(c.id, false)); Game.Commit(); }
             }

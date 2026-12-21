@@ -746,15 +746,46 @@ namespace Aetherweave
             }
         }
 
+        /// <summary>Owner, 21 Dec (Bond to 10): what each bond level opens, ticked off as he reaches it.</summary>
+        static readonly string[] bondRewards =
+        {
+            "His Basics on the Profile",
+            "Favourites  ·  Bond story 2",
+            "Likes and dislikes, his day in the city  ·  New voice lines",
+            "Personality  ·  Bond story 3",
+            "His secret  ·  A Lodge hangout",
+            "Bond story 4",
+            "An item for his Lodge room",
+            "Bond story 5",
+            "New voice lines",
+            "The finale story  ·  A title  ·  +3% stats  ·  A gold bond crest on his cards",
+        };
+
+        void BondTrack(RectTransform p, int bond)
+        {
+            var card = UI.Panel(p);
+            var vl = card.gameObject.AddComponent<VerticalLayoutGroup>(); vl.padding = new RectOffset(20, 20, 14, 14); vl.spacing = 4; vl.childControlHeight = true; vl.childControlWidth = true; vl.childForceExpandHeight = false;
+            card.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            for (int i = 0; i < bondRewards.Length; i++)
+            {
+                bool got = bond >= i + 1;
+                var t = UI.Text(card.transform, (got ? "<color=#7fe09a>✓</color> " : "    ") + "<b>Bond " + (i + 1) + "</b>   " + bondRewards[i], 22, got ? UI.Ink : UI.Mute, TextAnchor.MiddleLeft);
+                t.gameObject.AddComponent<LayoutElement>().preferredHeight = 34;
+            }
+            var foot = UI.Text(card.transform, "New voice lines, hangouts and room items arrive with updates.", 19, UI.Mute, TextAnchor.MiddleLeft);
+            foot.gameObject.AddComponent<LayoutElement>().preferredHeight = 30;
+        }
+
         void BondTab(RectTransform p, HeroSave h)
         {
             int bond = h != null ? h.bond : 0;
             var row = Widgets.Row(p, 44, 18);
-            UI.Hearts(row, bond, 5, 34);
-            var bt = UI.Text(row, "Bond " + bond + " / 5" + (h != null && bond < 5 ? "   <size=22><color=#cbb99e>" + h.bondPoints + "/100 to next</color></size>" : ""), 28, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            UI.Hearts(row, bond, Game.MaxBond, 26);
+            var bt = UI.Text(row, "Bond " + bond + " / " + Game.MaxBond + (h != null && bond < Game.MaxBond ? "   <size=22><color=#cbb99e>" + h.bondPoints + "/" + Game.BondNeed(bond) + " to next</color></size>" : ""), 28, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UI.Size(bt, 600, 44);
-            var note = UI.Text(p, "Bond grows when " + c.ShortName + " fights in your team, when you chat on the home screen, or with gifts. Each level adds " + Mathf.RoundToInt(Game.DB.battle.bondBonus * 100) + "% to all stats and opens new story episodes.", 22, UI.Mute, TextAnchor.UpperLeft);
+            var note = UI.Text(p, "Bond grows when " + c.ShortName + " fights in your team, when you chat on the home screen, or with gifts. Bonds 1-5 add " + Mathf.RoundToInt(Game.DB.battle.bondBonus * 100) + "% to all stats each, and Bond 10 adds " + Mathf.RoundToInt(Game.DB.battle.bond10Bonus * 100) + "% more.", 22, UI.Mute, TextAnchor.UpperLeft);
             UI.Size(note, -1, 64);
+            BondTrack(p, bond);
             BonusCard(p);
             for (int i = 0; i < c.episodes.Count; i++)
             {
@@ -775,6 +806,16 @@ namespace Aetherweave
                     var b = UI.Button(card.transform, read ? "Replay" : "Read", () => GameRoot.I.Story.Play(ep, () => GameRoot.I.RefreshScreen(), idx, c), read ? BtnStyle.Dark : BtnStyle.Gold, 24);
                     UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(200, 60));
                 }
+            }
+            // the stories still to be written: their slots show where they will open
+            var reqs = Game.EpisodeBonds;
+            for (int i = c.episodes.Count; i < reqs.Length; i++)
+            {
+                var card = UI.Panel(p);
+                UI.Size(card, -1, 84);
+                var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.45f;
+                var t = UI.Text(card.transform, (i + 1) + "    " + (i == reqs.Length - 1 ? "The finale" : "Bond story " + (i + 1)) + "   <size=21><color=#cbb99e>Bond " + reqs[i] + "  ·  coming in an update</color></size>", 28, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                UI.Fill(t.rectTransform, 24, 8, 20, 8);
             }
         }
 

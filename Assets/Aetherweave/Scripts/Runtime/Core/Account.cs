@@ -204,12 +204,12 @@ namespace Aetherweave
                 if (c == null) continue;
                 owned++;
                 if (c.rarity == 5) fives++;
-                if (h.bond >= 5) maxBond++;
+                if (h.bond >= Game.MaxBond) maxBond++;
             }
             var ev = DB.ActiveEvent;
             bool herald = false;
             if (ev != null && ev.missions.Count > 0) herald = EventSys.Cleared(ev, ev.missions[ev.missions.Count - 1]);
-            return new List<TitleInfo>
+            var list = new List<TitleInfo>
             {
                 new TitleInfo { name = "Last Weaver", how = "Where every story starts.", unlocked = true },
                 new TitleInfo { name = "Threadbreaker", how = "Clear the whole campaign.", unlocked = DB.stages.Count > 0 && S.cleared.Contains(DB.stages[DB.stages.Count - 1].id) },
@@ -218,8 +218,17 @@ namespace Aetherweave
                 new TitleInfo { name = "Starcaller", how = "Own three 5-star heroes.", unlocked = fives >= 3 },
                 new TitleInfo { name = "Kindred Soul", how = "Reach max bond with a hero.", unlocked = maxBond >= 1 },
                 new TitleInfo { name = "Veteran", how = "Win 100 battles.", unlocked = S.battlesWon >= 100 },
-                new TitleInfo { name = "Skybreaker", how = "Clear floor 25 of a battle tower.", unlocked = BestTowerFloor() >= 25 },
             };
+            // owner, 21 Dec: Bond 10 with a hero gives a title of his own
+            foreach (var h in S.heroes)
+            {
+                var c = DB.Character(h.id);
+                if (c == null || h.bond < Game.MaxBond) continue;
+                list.Add(new TitleInfo { name = c.ShortName + "'s Sworn Friend", how = "Reach Bond 10 with " + c.ShortName + ".", unlocked = true });
+            }
+            list.Add(new TitleInfo { name = "Skybreaker", how = "Clear floor 25 of a battle tower.", unlocked = BestTowerFloor() >= 25 });
+            return list;
+
         }
 
         /// <summary>Redeems a code. Returns a message for the player.</summary>

@@ -201,6 +201,8 @@ namespace Aetherweave
             return pct / 100f;
         }
         public float bondBonus = 0.03f;
+        [Tooltip("Extra stats at Bond 10 (bond stops adding stats after Bond 5 until then).")]
+        public float bond10Bonus = 0.03f;
         public int maxLevel = 40;
         public int xpBase = 80;
         public int xpPerLevel = 40;

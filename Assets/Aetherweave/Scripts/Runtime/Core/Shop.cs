@@ -157,7 +157,7 @@ namespace Aetherweave
         {
             used = false;
             var h = Game.Owned(heroId);
-            if (h == null || Game.Save.treats <= 0 || h.bond >= 5) return false;
+            if (h == null || Game.Save.treats <= 0 || h.bond >= Game.MaxBond) return false;
             Game.Save.treats--;
             used = true;
             bool up = Game.AddBond(heroId, GiftBond(heroId, true));

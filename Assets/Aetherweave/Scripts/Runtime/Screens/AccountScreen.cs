@@ -669,7 +669,7 @@ namespace Aetherweave
                 if (c == null) continue;
                 owned++; totalBond += h.bond;
                 if (c.rarity == 5) fives++;
-                if (h.bond >= 5) maxBond++;
+                if (h.bond >= Game.MaxBond) maxBond++;
             }
             int read = 0, episodes = 0;
             foreach (var c in db.characters) if (c != null) for (int i = 0; i < c.episodes.Count; i++) { episodes++; if (s.readStories.Contains(Game.EpisodeKey(c, i))) read++; }
