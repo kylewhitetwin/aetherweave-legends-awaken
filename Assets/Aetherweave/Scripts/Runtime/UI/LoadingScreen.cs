@@ -131,15 +131,22 @@ namespace Aetherweave
                 pct.text = Mathf.RoundToInt(k * 100f) + "%";
             };
             float shown = Time.realtimeSinceStartup;
-            // fill partway while it draws (two frames), then build the screen behind it (the frozen moment)
-            set(0.12f); yield return null;
-            set(0.3f); yield return null;
+            // owner, 21 Dec: fade in over the old screen (it popped in too abruptly), the bar starting to fill
+            group.alpha = 0f;
+            for (float f = 0f; f < 1f; f += Time.unscaledDeltaTime / 0.35f)
+            {
+                float e = f * f * (3f - 2f * f);
+                group.alpha = e; set(0.3f * e);
+                yield return null;
+            }
+            group.alpha = 1f; set(0.3f);
+            yield return null;   // drawn in full before the build (the frozen moment)
             try { build(); }
             catch (System.Exception e) { Debug.LogException(e); }
             set(0.82f);
             yield return null;
-            // stay up at least 0.9 s in all, filling to the end
-            float from = 0.82f, t = 0f, rest = Mathf.Max(0.25f, 0.9f - (Time.realtimeSinceStartup - shown));
+            // stay up at least 1.2 s in all (with the fade in), filling to the end
+            float from = 0.82f, t = 0f, rest = Mathf.Max(0.25f, 1.2f - (Time.realtimeSinceStartup - shown));
             while (t < rest) { t += Time.unscaledDeltaTime; set(Mathf.Lerp(from, 1f, t / rest)); yield return null; }
             set(1f);
             Covering = false;
