@@ -16,7 +16,7 @@ namespace Aetherweave
 
         public override void Build()
         {
-            var bg = UI.Cover(root, Game.DB.keyArt, new Color(0.34f, 0.281f, 0.237f, 1f));
+            var bg = UI.Cover(root, HomeScreen.HomeBackground(), new Color(0.34f, 0.281f, 0.237f, 1f));   // owner screenshot: the key art's printed names read as broken UI behind the tabs; now your Home backdrop, dimmed
             var tabsCol = UI.Node("Tabs", root);
             UI.Place(tabsCol, new Vector2(0, 1), new Vector2(0, 1), new Vector2(30, -30), new Vector2(300, 600));
             UI.VLayout(tabsCol, 12);
@@ -64,11 +64,11 @@ namespace Aetherweave
             var fill = Widgets.Bar(barHolder, lvl >= Game.DB.maxAccountLevel ? 1 : into / (float)need, UI.Gold, 12);
             UI.Fill(fill.transform.parent.GetComponent<RectTransform>());
             var how = UI.Text(left, "Account EXP comes from spending stamina and winning campaign battles. Each level raises max stamina by " + Game.DB.staminaPerLevel + " and fills it.", 19, UI.Mute);
-            UI.Size(how, -1, 50);
+            UI.Size(how, -1, 60);   // two full lines (the second was cut)
 
             var right = UI.Panel(row);
             UI.Size(right, 520, 920);
-            UI.VLayout(right, 6, 18);
+            UI.VLayout(right, 4, 16);
             Customize(right.transform);
 
             var th = UI.Text(content, "Titles", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
@@ -230,21 +230,21 @@ namespace Aetherweave
             UI.Size(h, -1, 42);
 
             Section(p, "Avatar");
-            var ar = Widgets.Row(p, 56, 10);
+            var ar = Widgets.Row(p, 48, 10);
             var av = Account.AvatarHero();
             var al = UI.Text(ar, av != null ? av.displayName : "None", 22, UI.Ink);
-            UI.Size(al, 300, 56);
-            UI.Size(UI.Button(ar, "Change", () => PickHero("Choose your avatar", c => { Game.Save.avatar = c.id; Game.Commit(); }), BtnStyle.Dark, 20), 150, 52);
+            UI.Size(al, 300, 48);
+            UI.Size(UI.Button(ar, "Change", () => PickHero("Choose your avatar", c => { Game.Save.avatar = c.id; Game.Commit(); }), BtnStyle.Dark, 20), 150, 48);
 
             Section(p, "Avatar frame  ·  " + Account.FrameNames[Mathf.Clamp(s.frame, 0, Account.FrameNames.Length - 1)]);
-            var fr = Widgets.Row(p, 56, 8);
+            var fr = Widgets.Row(p, 48, 8);
             for (int i = 0; i < Account.FrameColors.Length; i++)
             {
                 int k = i;
                 string how;
                 bool ok = Account.FrameUnlocked(i, out how);
                 var sw = UI.Image(fr, ok ? Account.FrameColors[i] : new Color(0.46f, 0.38f, 0.32f, 1f), i >= 5 ? UI.Star : UI.Circle, "Frame" + i);
-                UI.Size(sw, 52, 52);
+                UI.Size(sw, 46, 46);
                 if (s.frame == i) UI.Outline(sw, Color.white, 3);
                 UI.Click(sw, () => { if (!ok) { GameRoot.I.Toast("Locked: " + how); return; } Game.Save.frame = k; Game.Commit(); Rebuild(); });
             }
@@ -252,7 +252,7 @@ namespace Aetherweave
             Section(p, "Card background");
             var keys = new List<string> { "keyart" };
             foreach (var b in Game.DB.backgrounds) if (b != null && b.sprite != null) keys.Add(b.key);
-            var bg = Widgets.GridCols(p, new Vector2(88, 50), keys.Count, 5, 8);
+            var bg = Widgets.GridCols(p, new Vector2(74, 42), keys.Count, 6, 6);
             foreach (var k in keys)
             {
                 string kk = k;
@@ -263,24 +263,24 @@ namespace Aetherweave
             }
 
             Section(p, "Accent colour");
-            var ac = Widgets.Row(p, 48, 10);
+            var ac = Widgets.Row(p, 44, 10);
             for (int i = 0; i < Account.AccentColors.Length; i++)
             {
                 int k = i;
                 var sw = UI.Image(ac, Account.AccentColors[i], UI.Rounded, "Accent" + i);
-                UI.Size(sw, 60, 44);
+                UI.Size(sw, 60, 40);
                 if (s.accent == i) UI.Outline(sw, Color.white, 3);
                 UI.Click(sw, () => { Game.Save.accent = k; Game.Commit(); Rebuild(); });
             }
 
             Section(p, "Signature");
-            var sr = Widgets.Row(p, 70, 8);
+            var sr = Widgets.Row(p, 58, 8);
             var field = TextField(sr, s.signature, "Say something...", 60);
-            UI.Size(field, 340, 64);
-            UI.Size(UI.Button(sr, "Save", () => { Game.Save.signature = field.text.Trim(); Game.Commit(); Rebuild(); }, BtnStyle.Gold, 20), 120, 60);
+            UI.Size(field, 340, 56);
+            UI.Size(UI.Button(sr, "Save", () => { Game.Save.signature = field.text.Trim(); Game.Commit(); Rebuild(); }, BtnStyle.Gold, 20), 120, 54);
 
             Section(p, "Birthday");
-            var br = Widgets.Row(p, 52, 6);
+            var br = Widgets.Row(p, 48, 6);
             int bm = 0, bd = 0;
             if (!string.IsNullOrEmpty(s.birthday)) { var parts = s.birthday.Split('-'); if (parts.Length == 2) { int.TryParse(parts[0], out bm); int.TryParse(parts[1], out bd); } }
             if (bm < 1) { bm = 1; bd = 1; }
@@ -297,10 +297,10 @@ namespace Aetherweave
             UI.Size(UI.Button(br, "›", () => set(bm + 1, bd), BtnStyle.Dark, 24), 44, 48);
             UI.Size(UI.Button(br, "−", () => set(bm, bd - 1), BtnStyle.Dark, 24), 44, 48);
             UI.Size(UI.Button(br, "+", () => set(bm, bd + 1), BtnStyle.Dark, 24), 44, 48);
-            UI.Size(UI.Button(br, "Clear", () => { Game.Save.birthday = ""; Game.Commit(); Rebuild(); }, BtnStyle.Ghost, 18), 80, 48);
+            UI.Size(UI.Button(br, "Clear", () => { Game.Save.birthday = ""; Game.Commit(); Rebuild(); }, BtnStyle.Ghost, 18), 104, 48);   // 80 broke it into "Clea / r"
 
             Section(p, "Show on my card");
-            var tg = Widgets.Row(p, 50, 8);
+            var tg = Widgets.Row(p, 46, 8);
             Toggle(tg, "Birthday", s.showBirthday, v => Game.Save.showBirthday = v);
             Toggle(tg, "Records", s.showRecords, v => Game.Save.showRecords = v);
             Toggle(tg, "Favourites", s.showFavorites, v => Game.Save.showFavorites = v);
@@ -311,7 +311,7 @@ namespace Aetherweave
         static void Section(Transform p, string label)
         {
             var t = UI.Text(p, label, 20, UI.GoldLight, TextAnchor.LowerLeft, false, FontStyle.Bold);
-            UI.Size(t, -1, 28);
+            UI.Size(t, -1, 25);
         }
 
         void Toggle(Transform row, string label, bool on, Action<bool> set)
