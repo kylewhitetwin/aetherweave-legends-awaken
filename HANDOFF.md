@@ -280,7 +280,7 @@ The plot, cast and plans live in the Claude Doc **"Aetherweave story bible — n
 - The key art's painted "Aetherweave / Legends Awaken" logo (top left) was painted out; a new logo can go in `GameDatabase.titleLogo`.
 - **Kept on purpose:** the code namespace, `Assets/Aetherweave` folders, the `Aetherweave >` editor menus, the save key, the company name and the Android package ID `com.aetherweave.legendsawaken` (changing it would make phones treat it as a new app). The repo name is unchanged.
 - **Editor saves:** Unity keeps Editor/PC PlayerPrefs under company + product name, so the rename starts a fresh save in the Editor (renaming back restores the old one). Phone saves are keyed by the package ID and are kept.
-- The world in the story is still called Aetherweave in three lines (chapter recap "Aetherweave is at peace", "Previously in Aetherweave", the "A new day in Aetherweave" notification): waiting for the owner.
+- The three lines that named the world Aetherweave were reworded (owner-approved, content v55): the last chapter recap ends "For now, the world's threads hold, and your heroes are free.", the recap title is "Previously, in the Sunweaver's tale", and the daily notification is "A new dawn in Tonatitlan".
 
 ## Max ascension frame (20 Dec 2026, owner-approved)
 
