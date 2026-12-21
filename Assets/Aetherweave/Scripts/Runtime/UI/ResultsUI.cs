@@ -193,7 +193,7 @@ namespace Aetherweave
                 var card = UI.Image(cell, new Color32(33, 27, 23, 255), UI.RoundedSmall, "Card");
                 UI.Place(card.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(166 * k, 218 * k));
                 var art = Widgets.PortraitBox(card.transform, pr.c.GetPortrait(pr.costume), pr.c.GetTint(pr.costume));
-                var frame = UI.CardFrame(pr.c.rarity);
+                var frame = UI.CardFrameFor(pr.c);
                 if (frame != null)
                 {
                     var w = Widgets.FrameWindow;
@@ -201,6 +201,7 @@ namespace Aetherweave
                     art.rectTransform.offsetMin = art.rectTransform.offsetMax = Vector2.zero;
                     var fi = UI.Image(card.transform, Color.white, frame, "Frame");
                     UI.Fill(fi.rectTransform, -2, -2, -2, -2);
+                    if (frame == UI.CardFrameMax) MaxFrameFX.Attach(fi);
                     card.color = new Color(0, 0, 0, 0);
                 }
                 else UI.Fill(art.rectTransform, 6, 6, 6, 6);

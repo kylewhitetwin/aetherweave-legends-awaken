@@ -541,7 +541,7 @@ namespace Aetherweave
             artMat.renderQueue = 3000;
             if (art != null) artMat.mainTexture = art.texture;
             artMat.color = u.Tint;
-            Sprite frame = u.isHero && u.hero != null ? UI.CardFrame(u.hero.rarity) : null;
+            Sprite frame = u.isHero && u.hero != null ? UI.CardFrameFor(u.hero) : null;   // the max frame shows plain in battle (no shine)
             if (frame != null)
             {
                 var wdw = Widgets.FrameWindow;   // the frame's portrait window

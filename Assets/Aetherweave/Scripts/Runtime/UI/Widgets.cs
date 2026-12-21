@@ -35,7 +35,8 @@ namespace Aetherweave
             int costume = owned != null ? owned.costume : 0;
             var pb = PortraitBox(root.transform, c.GetPortrait(costume), locked ? new Color(0.25f, 0.25f, 0.25f) : c.GetTint(costume));
             // a painted rarity frame (3/4/5-star) carries its own portrait window, nameplate and crest
-            var painted = UI.CardFrame(c.rarity);
+            bool maxed = !locked && owned != null && Ascension.FullyMaxed(c);
+            var painted = maxed ? UI.CardFrameFor(c) : UI.CardFrame(c.rarity);
             if (painted != null)
             {
                 pb.rectTransform.anchorMin = new Vector2(FrameWindow.x, FrameWindow.y); pb.rectTransform.anchorMax = new Vector2(FrameWindow.z, FrameWindow.w);
@@ -43,6 +44,7 @@ namespace Aetherweave
                 var frame = UI.Image(root.transform, locked ? new Color(0.42f, 0.4f, 0.38f, 1f) : Color.white, painted, "PaintedFrame");
                 UI.Fill(frame.rectTransform, -2, -2, -2, -2);
                 frame.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                if (maxed && painted == UI.CardFrameMax) MaxFrameFX.Attach(frame);   // shine and glints
                 CardBadges(root, c, owned, locked, selected, isNew, showLevel, true);
                 return onClick != null ? UI.Click(root, onClick) : null;
             }

@@ -272,6 +272,11 @@ The plot, cast and plans live in the Claude Doc **"Aetherweave story bible — n
 - **Layout (20 Dec, owner-approved mockup):** a strip of tags across the top (species; age, birthday and homeland from bond 1), then cards in side-by-side pairs of equal height (`ProfilePair`): Basics (height, weight, blood type, origin) + Favourites, Likes + Dislikes, Personality + Secret; the journal full width; voice lines as play buttons two to a row. Lines are a gold label column and a value column (`ProfileLine`).
 - New heroes need an entry in `HeroProfiles.All` (the tab falls back to name, species "Unknown" and voice lines).
 
+## Max ascension frame (20 Dec 2026, owner-approved)
+
+- `Resources/UI/Relic/card_frame_max.png` (owner's art; the pasted sun's grey box and side seams cleaned and blended) replaces a hero's card frame once `Ascension.FullyMaxed` (owned, 5-star tier, last rank; born 5-star or climbed). `UI.CardFrameFor(c)` picks it; other heroes keep their birth-rarity frame (owner: frames don't follow a climbed tier).
+- `UI/MaxFrameFX.cs`: a warm white-gold shine sweeps the frame every 4.2 s (0.9 s), masked by `card_frame_max_fx.png` (the frame with the nameplate cut out: no shine or glints on the dark nameplate), and glints (`sparkle.png`) twinkle at 10 fixed border spots, the bottom-left one in the corner. On hero cards (lists, pickers) and the battle results; in 3D battle the max frame shows plain.
+
 ## Rarity colours (20 Dec 2026, owner-approved)
 
 - Card frames (owner's art update, 20 Dec): `card_frame_3` is bronze, `card_frame_4` silver, `card_frame_5` gold (Resources/UI/Relic, through Tools/art/import_painted_ui.py).

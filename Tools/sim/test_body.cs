@@ -315,4 +315,11 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(got300 && sent==1 && lp.pulls==600 && LS.mail.Count==2 && LS.mail[0].rewards[0].kind==ShopItemKind.Selector,"letters at 300 and 600, each with a 5-Star Selector");
   MailSys.Claim(LS.mail[0]); Check(LS.selectors==sel+1,"claiming the letter gives the Selector");
   LS.mail.Clear(); }
+{ // max ascension frame: only an owned hero at the 5-star tier and its last rank
+  var mh=Game.Owned("reyn"); if(mh==null){ mh=new HeroSave{id="reyn"}; S.heroes.Add(mh);} int os=mh.stars, oa=mh.awakening;
+  mh.stars=5; mh.awakening=db.gacha.MaxAscension(5)-1; bool mxBefore=Ascension.FullyMaxed(CH["reyn"]);
+  mh.awakening=db.gacha.MaxAscension(5); bool mxAfter=Ascension.FullyMaxed(CH["reyn"]);
+  mh.stars=4; bool tier4=Ascension.FullyMaxed(CH["reyn"]) && CH["reyn"].rarity<5;
+  Check(!mxBefore && mxAfter && !tier4,"the max frame is for fully ascended 5-star-tier heroes only");
+  mh.stars=os; mh.awakening=oa; }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");
