@@ -263,7 +263,7 @@ namespace Aetherweave
                 var style = sid == ScreenId.Events ? BtnStyle.Banner : sid == ScreenId.Summon ? BtnStyle.Teal : BtnStyle.Ghost;
                 var b = UI.Button(row, sid.ToString(), () => NavTap(sid), style, NavLabelSize);
                 // the label sits under the icon (owner, 21 Dec): narrower tabs, one label size for all six
-                UI.Size(b, phone ? 140 : 104, phone ? 98 : 58).minWidth = phone ? 120 : 96;
+                UI.Size(b, phone ? 156 : 116, phone ? 98 : 58).minWidth = phone ? 130 : 104;
                 StackLabel(b, Game.DB != null ? Game.DB.MenuIcon(icons[n]) : null, phone);
                 b.gameObject.AddComponent<PressedLook>();
                 navButtons[sid] = b;
@@ -405,7 +405,7 @@ namespace Aetherweave
             if (Mathf.Abs(le.minWidth - w) > 0.5f) le.minWidth = w;
         }
 
-        static int NavLabelSize { get { return UI.Phone ? 20 : 15; } }
+        static int NavLabelSize { get { return UI.Phone ? 25 : 18; } }
 
         /// <summary>A top-bar tab with its icon on top and its label underneath.</summary>
         static void StackLabel(Button b, Sprite icon, bool phone)
@@ -414,13 +414,13 @@ namespace Aetherweave
             var ic = UI.Image(b.transform, Color.white, icon, "Icon");
             ic.preserveAspect = true; ic.raycastTarget = false;
             if (icon == null) ic.color = Color.clear;
-            float isz = phone ? 52 : 28;
-            UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, phone ? -10 : -5), new Vector2(isz, isz));
+            float isz = phone ? 48 : 26;
+            UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, phone ? -8 : -4), new Vector2(isz, isz));
             if (t == null) return;
             t.alignment = TextAnchor.MiddleCenter;
             var rt = t.rectTransform;
             rt.anchorMin = new Vector2(0, 0); rt.anchorMax = new Vector2(1, 0); rt.pivot = new Vector2(0.5f, 0);
-            rt.offsetMin = new Vector2(6, phone ? 6 : 3); rt.offsetMax = new Vector2(-6, (phone ? 6 : 3) + (phone ? 28 : 20));
+            rt.offsetMin = new Vector2(4, phone ? 5 : 2); rt.offsetMax = new Vector2(-4, (phone ? 5 : 2) + (phone ? 34 : 24));
             t.horizontalOverflow = HorizontalWrapMode.Overflow; t.verticalOverflow = VerticalWrapMode.Overflow;
             t.resizeTextForBestFit = false;
             t.fontSize = NavLabelSize;
