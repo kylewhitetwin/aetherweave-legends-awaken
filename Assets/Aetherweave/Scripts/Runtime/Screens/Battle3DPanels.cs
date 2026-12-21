@@ -360,8 +360,16 @@ namespace Aetherweave
             GameRoot.SettingsHeader(left, "Arena");
             var where = UI.Text(left, (map != null ? map.name : ProtoSettings.ArenaName(arena)) + "  ·  " + timeOfDay, 26, UI.Ink, TextAnchor.MiddleLeft);
             UI.Size(where, -1, 44);
-            UI.Size(UI.Button(left, "Change arena", ShowArenaPicker, BtnStyle.Gold, 26), 320, 66);
+            if (!Real) UI.Size(UI.Button(left, "Change arena", ShowArenaPicker, BtnStyle.Gold, 26), 320, 66);   // a real fight keeps its chapter's arena
             GameRoot.SettingsHeader(left, "Battle");
+            if (Real)
+            {
+                var rt = UI.Button(left, "Retreat", () => { GameRoot.I.CloseAllModals(); if (!outcome.StoryOpeningBattle) outcome.AskRetreat(); }, BtnStyle.Dark, 24);
+                UI.Size(rt, 260, 62);
+                rt.interactable = !outcome.StoryOpeningBattle;
+            }
+            else
+            {
             var stageNote = UI.Text(left, "Fight (changing it starts a new fight)", 20, UI.Mute, TextAnchor.MiddleLeft);
             UI.Size(stageNote, -1, 30);
             Segmented(left, new[] { "Normal fight", "Boss fight" }, ProtoSettings.Stage, 290, k =>
@@ -371,6 +379,7 @@ namespace Aetherweave
                 GameRoot.I.CloseAllModals();
                 GameRoot.I.Navigate(ScreenId.Battle3D);
             });
+            }
             var speedNote = UI.Text(left, "Battle speed (the ×2 button doubles it again)", 20, UI.Mute, TextAnchor.MiddleLeft);
             UI.Size(speedNote, -1, 30);
             float sp = ProtoSettings.BattleSpeed;

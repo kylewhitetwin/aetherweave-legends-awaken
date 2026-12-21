@@ -559,7 +559,7 @@ namespace Aetherweave
             var need = Unlocks.ForScreen(id, arg);
             if (need.HasValue && !Unlocks.Has(need.Value)) { Unlocks.Gate(need.Value); return; }
             // the 3D screens build behind a loading card (LoadingScreen), so the old screen doesn't sit frozen
-            if (!loadingNow && LoadingScreen.For(id) && !LoadingScreen.BeforeBuild)
+            if (!loadingNow && LoadingScreen.For(id, arg) && !LoadingScreen.BeforeBuild)
             {
                 var lid = id; var larg = arg;
                 StartCoroutine(LoadingScreen.Run(loadLayer, id, arg, () => { loadingNow = true; try { Navigate(lid, larg); } finally { loadingNow = false; } }));
@@ -577,7 +577,13 @@ namespace Aetherweave
                 case ScreenId.Heroes: current = new HeroesScreen(); break;
                 case ScreenId.HeroDetail: current = new HeroDetailScreen((CharacterData)arg); break;
                 case ScreenId.Team: current = new TeamScreen(); break;
-                case ScreenId.Battle: current = arg is BattleRequest ? new BattleScreen((BattleRequest)arg) : new BattleScreen((StageData)arg); break;
+                case ScreenId.Battle:
+                {
+                    // owner, 21 Dec: real fights in 3D unless Settings > Battle view is 2D (BattleRequest from a stage too)
+                    var req = arg as BattleRequest ?? new BattleRequest { stage = arg as StageData };
+                    current = Battle3DScreen.Use3D(req) ? (GameScreen)new Battle3DScreen(req) : new BattleScreen(req);
+                    break;
+                }
                 case ScreenId.Events: current = new EventsScreen(); break;
                 case ScreenId.Event: current = new EventScreen((EventData)arg ?? Game.DB.ActiveEvent); break;
                 case ScreenId.Account: current = new AccountScreen(); break;
@@ -867,6 +873,7 @@ namespace Aetherweave
             SettingsHeader(pg, "Summons");
             CycleRow(pg, "Summon intros", "Each hero's own cinematic when you summon him (4- and 3-star repeats skip it). Skip jumps to his name card.", new[] { "Always", "New heroes only", "Off" }, Settings.SummonIntros, v => Settings.SummonIntros = v);
             SettingsHeader(pg, "Battle");
+            ToggleRow(pg, "3D battles", "Fights take place in a 3D arena with the heroes on cards. Off: the 2D battle screen (lighter on older phones).", Settings.Battle3D, v => Settings.Battle3D = v);
             ToggleRow(pg, "Ultimate videos", "Each hero's ultimate video plays the first time he uses it in a mission. Skip cuts it short.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
             SettingsHeader(pg, "Phone");
             ToggleRow(pg, "Vibration", android ? "Buzz on hits, ultimates, 5-stars and taps." : "Works on Android phones.", Settings.Vibration, v => { Settings.Vibration = v; if (v) Haptics.Big(); });

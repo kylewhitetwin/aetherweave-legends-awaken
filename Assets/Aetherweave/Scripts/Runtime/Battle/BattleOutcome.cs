@@ -42,6 +42,9 @@ namespace Aetherweave
         }
         public Formation Formation { get { return IsTrial ? Formation.ShieldWall : Game.Formation; } }
 
+        /// <summary>The tutorial's coached first fight (its lessons point at the 2D battle's buttons).</summary>
+        public bool NeedsCoach { get { return !IsEvent && !IsTower && !IsDungeon && !IsTrial && stage != null && stage.id == "1-1" && Tutorial.Active && !Tutorial.Done("battle"); } }
+
         /// <summary>The opening market battle of the tutorial: no retreating from it.</summary>
         public bool StoryOpeningBattle { get { return !IsEvent && !IsTower && !IsDungeon && !IsTrial && stage != null && stage.id == "1-1" && Tutorial.Active && !Game.Save.cleared.Contains("1-1"); } }
 

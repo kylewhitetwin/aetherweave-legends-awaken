@@ -165,9 +165,9 @@ namespace Aetherweave
         {
             if (env != null) Object.Destroy(env);
             flames.Clear(); braziers.Clear(); drifters.Clear(); flocks.Clear(); reflective.Clear(); emberSources.Clear(); shafts.Clear(); bobbers.Clear();
-            map = ProtoMaps.Current;
+            map = realMap != null ? realMap : ProtoMaps.Current;   // a real fight uses its chapter's map, as the map file sets it
             arena = map.Arena;
-            timeOfDay = ProtoSettings.TimeOverride >= 0 ? (ProtoTime)ProtoSettings.TimeOverride : map.Time;
+            timeOfDay = realMap == null && ProtoSettings.TimeOverride >= 0 ? (ProtoTime)ProtoSettings.TimeOverride : map.Time;
             look = LookFor(arena, timeOfDay);
             ApplyMapLook();
             env = new GameObject("Environment");

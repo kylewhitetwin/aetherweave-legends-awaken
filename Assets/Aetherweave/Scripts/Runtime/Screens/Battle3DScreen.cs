@@ -16,6 +16,51 @@ namespace Aetherweave
     /// </summary>
     public partial class Battle3DScreen : GameScreen
     {
+        // owner, 21 Dec: real fights (campaign, events, towers, Depths, trials) run here too, unless Settings > Battle
+        // view is 2D. A real fight has an outcome (rewards, results, Leave/Retry, shared with the 2D BattleScreen), its
+        // chapter's map, and the ultimate videos; the prototype (Home's button) has none of these.
+        readonly BattleOutcome outcome;
+        UltimateShow ults;
+        ProtoMap realMap;
+        bool Real { get { return outcome != null; } }
+        public Battle3DScreen() { }
+        public Battle3DScreen(BattleRequest r) { outcome = new BattleOutcome(r); }
+
+        /// <summary>Escape and Android's Back: a real fight asks to retreat (none in the tutorial's opening battle);
+        /// the prototype goes Home. 1-4 pick the moves.</summary>
+        public override void OnKey(KeyCode k)
+        {
+            if (k == KeyCode.Escape)
+            {
+                if (ended) return;
+                if (!Real) GameRoot.I.Navigate(ScreenId.Home);
+                else if (!outcome.StoryOpeningBattle) outcome.AskRetreat();
+                return;
+            }
+            if (k == KeyCode.Alpha1) Choose(0);
+            if (k == KeyCode.Alpha2) Choose(1);
+            if (k == KeyCode.Alpha3) Choose(2);
+            if (k == KeyCode.Alpha4) Choose(3);
+        }
+
+        /// <summary>The map a real fight takes place on: its chapter's (owner's pick), the Root Hollow for the Depths,
+        /// the summit for towers, the jungle temple for events, the Sun Temple for banner trials.</summary>
+        static ProtoMap MapFor(BattleOutcome o)
+        {
+            ProtoMaps.Reload();
+            string id = o.IsTrial ? "temple" : o.IsDungeon ? "ch4" : o.IsTower ? "summit" : o.IsEvent ? "jungle"
+                      : o.Stage != null && o.Stage.chapter >= 0 && o.Stage.chapter < 5 ? "ch" + (o.Stage.chapter + 1) : "temple";
+            var m = ProtoMaps.Get(id);
+            return m ?? ProtoMaps.Current;
+        }
+
+        /// <summary>Real fights use the 3D battle unless Settings > Battle view is 2D, or it's the tutorial's coached
+        /// first fight (its lessons point at the 2D battle's buttons).</summary>
+        public static bool Use3D(BattleRequest r)
+        {
+            if (!Settings.Battle3D || r == null || r.stage == null) return false;
+            return !new BattleOutcome(r).NeedsCoach;
+        }
         public override bool ShowTopBar { get { return false; } }
         /// <summary>A 3D screen keeps itself up to date: a redraw (RefreshScreen) would build a second world over the first.</summary>
         public override void Rebuild() { }
@@ -383,14 +428,25 @@ namespace Aetherweave
 
         public override void Build()
         {
-            // the battle map (Resources/Battle3D/battle_maps.json) sets the monsters, music and scenery
-            ProtoMaps.Reload();
-            map = ProtoMaps.Current;
-            bool boss = ProtoSettings.Stage == 1;
-            stage = ProtoMaps.StageFor(map, boss);
-            if (stage == null && Game.DB.stages.Count > 0) stage = Game.DB.stages[Mathf.Min(3, Game.DB.stages.Count - 1)];
-            mapMusic = ProtoMaps.Music(boss ? map.bossMusic : map.music, stage);
-            var team = Game.TeamEntries();
+            List<HeroEntry> team;
+            if (Real)
+            {
+                realMap = map = MapFor(outcome);
+                stage = outcome.Stage;
+                mapMusic = outcome.MusicClip;
+                team = outcome.Team();
+            }
+            else
+            {
+                // the battle map (Resources/Battle3D/battle_maps.json) sets the monsters, music and scenery
+                ProtoMaps.Reload();
+                map = ProtoMaps.Current;
+                bool boss = ProtoSettings.Stage == 1;
+                stage = ProtoMaps.StageFor(map, boss);
+                if (stage == null && Game.DB.stages.Count > 0) stage = Game.DB.stages[Mathf.Min(3, Game.DB.stages.Count - 1)];
+                mapMusic = ProtoMaps.Music(boss ? map.bossMusic : map.music, stage);
+                team = Game.TeamEntries();
+            }
             if (stage == null || team.Count == 0)
             {
                 var t = UI.Text(root, stage == null ? "No stages found." : "Put at least one hero in your team first (Heroes > Build Team).", 32, UI.Ink, TextAnchor.MiddleCenter);
@@ -398,7 +454,13 @@ namespace Aetherweave
                 BackButton();
                 return;
             }
-            eng = new BattleEngine(stage, team, Cfg, System.Environment.TickCount, Game.Formation);
+            eng = new BattleEngine(stage, team, Cfg, System.Environment.TickCount, Real ? outcome.Formation : Game.Formation);
+            ults = new UltimateShow(() => Speed, () => ended);
+            if (Real)
+            {
+                outcome.eng = eng; outcome.root = root;
+                ults.Prepare(eng.heroes, outcome.StageLabel);
+            }
             GameRoot.I.SetBackdrop(false);   // the 3D world shows through
             BuildWorld();
             BuildHud();
@@ -409,6 +471,7 @@ namespace Aetherweave
         public override void OnClose()
         {
             ended = true;
+            if (ults != null) ults.Dispose();
             DropReflection();
             StopHum();
             if (loop != null && GameRoot.I != null) GameRoot.I.StopCoroutine(loop);
@@ -656,6 +719,16 @@ namespace Aetherweave
 
         void BackButton()
         {
+            if (Real)
+            {
+                // a real fight: Retreat asks first (the Depths end the run; event stamina isn't returned); none in the
+                // tutorial's opening battle
+                if (outcome.StoryOpeningBattle) return;
+                var rb = UI.Button(root, "Retreat", () => { if (!ended) outcome.AskRetreat(); }, BtnStyle.Dark, 24);
+                if (UI.CtlRetreat != null) UI.IconLabel(rb, UI.CtlRetreat, 30);
+                UI.Place(rb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(200, 70));
+                return;
+            }
             var back = UI.Button(root, "‹ Home", () => GameRoot.I.Navigate(ScreenId.Home), BtnStyle.Dark, 26);
             UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(200, 70));
         }
@@ -828,7 +901,8 @@ namespace Aetherweave
         {
             if (eng == null) return;
             pvDirty = true;
-            titleText.text = "Prototype  ·  " + stage.id + " " + stage.displayName + "  ·  " + (map != null ? map.name : ProtoSettings.ArenaName(arena)) + "  ·  Wave " + (eng.wave + 1) + "/" + eng.WaveCount + "  ·  Turn " + Mathf.Max(1, eng.round);
+            if (Real) titleText.text = outcome.StageLabel + "  ·  Wave " + (eng.wave + 1) + "/" + eng.WaveCount + "  ·  Turn " + Mathf.Max(1, eng.round);
+            else titleText.text = "Prototype  ·  " + stage.id + " " + stage.displayName + "  ·  " + (map != null ? map.name : ProtoSettings.ArenaName(arena)) + "  ·  Wave " + (eng.wave + 1) + "/" + eng.WaveCount + "  ·  Turn " + Mathf.Max(1, eng.round);
             foreach (var kv in views)
             {
                 var u = kv.Key; var v = kv.Value;
@@ -953,6 +1027,11 @@ namespace Aetherweave
                     case BattleEventType.SkillCast:
                     case BattleEventType.UltimateCast:
                     case BattleEventType.BossSpecial:
+                        // first the cut-in: his ultimate video the first time this mission, then the quick drawn one;
+                        // a hero boss's own cut-in (as in the 2D battle)
+                        if (e.type == BattleEventType.UltimateCast && e.source != null && e.source.isHero) yield return ults.Hero(popups, e.source, e.text);
+                        else if (e.type == BattleEventType.BossSpecial && e.source != null && e.source.enemy != null && e.source.enemy.bossHero != null && Cfg.heroBossCutIn)
+                            yield return ults.Art(popups, e.source.Art, e.source.Tint, e.source.name, e.text, e.source.element, e.source.enemy.bossHero.ultimate.effect, true);
                         bool ult = e.type == BattleEventType.UltimateCast;
                         comboCount = 0;
                         Banner(string.IsNullOrEmpty(e.text) ? (ult ? "Ultimate" : "Skill") : e.text, ult ? (Color)new Color32(255, 214, 100, 255) : e.type == BattleEventType.BossSpecial ? (Color)new Color32(255, 120, 100, 255) : UI.GoldLight);
@@ -1043,8 +1122,15 @@ namespace Aetherweave
                 foreach (var kv in views)
                     if (kv.Key.isHero && !kv.Key.dead) { kv.Value.lift = 0.001f; CastAura(kv.Value, new Color(1f, 0.82f, 0.35f, 1f)); }
             }
+            if (won && Real)
+            {
+                UltimateShow.MissionWon();
+                var alive = eng.heroes.FindAll(h => h != null && !h.dead && h.hero != null);
+                if (alive.Count > 0) VoiceLines.Win(alive[Random.Range(0, alive.Count)].hero);
+            }
             float t = 0;
             while (t < (won ? 3.0f : 1.4f)) { t += Time.unscaledDeltaTime; yield return null; }
+            if (Real) { yield return outcome.Finish(won); yield break; }   // the real rewards and results (shared with the 2D battle)
             var notes = new List<string>
             {
                 "This is the Battle Simulation Prototype: the same rules as real battles, in a 3D arena with cards standing in for 3D models.",

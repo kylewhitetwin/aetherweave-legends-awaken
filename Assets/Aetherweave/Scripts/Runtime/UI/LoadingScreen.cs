@@ -21,8 +21,9 @@ namespace Aetherweave
         /// (after it, a screen may move on at once, e.g. back out if it can't open).</summary>
         public static bool BeforeBuild { get; private set; }
 
-        public static bool For(ScreenId id)
+        public static bool For(ScreenId id, object arg = null)
         {
+            if (id == ScreenId.Battle) return Battle3DScreen.Use3D(arg as BattleRequest ?? new BattleRequest { stage = arg as StageData });
             return id == ScreenId.Lodge3D || id == ScreenId.CampaignMap3D || id == ScreenId.CampaignBoard3D || id == ScreenId.Battle3D;
         }
 
@@ -63,6 +64,13 @@ namespace Aetherweave
                 {
                     var ev = (arg as EventData) ?? db.ActiveEvent;
                     return new Look { art = ev != null && ev.background != null ? ev.background : db.Background("festival"), hero = ev != null && ev.featuredHero != null ? ev.featuredHero : lead, title = ev != null ? ev.displayName : "Event", sub = "Event map  ·  beta" };
+                }
+                case ScreenId.Battle:
+                {
+                    var req = arg as BattleRequest ?? new BattleRequest { stage = arg as StageData };
+                    var o = new BattleOutcome(req);
+                    var s = o.Stage;
+                    return new Look { art = s != null && s.background != null ? s.background : db.Background("dusk"), hero = team.Count > 0 ? team[Random.Range(0, team.Count)] : lead, title = s != null && !o.IsEvent && !o.IsTower && !o.IsDungeon && !o.IsTrial ? s.displayName : o.StageLabel, sub = s != null && !o.IsEvent && !o.IsTower && !o.IsDungeon && !o.IsTrial ? "Stage " + s.id : "Into battle" };
                 }
                 default:
                     return new Look { art = db.Background("dusk"), hero = team.Count > 0 ? team[Random.Range(0, team.Count)] : lead, title = "Into Battle", sub = "Battle simulation  ·  prototype" };
