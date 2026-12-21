@@ -69,7 +69,7 @@ namespace Aetherweave
         }
 
         /// <summary>Places a nature model, scaled to the given height, turned by yaw. Returns null if the model is missing.</summary>
-        Transform PlaceNature(string name, Transform parent, Vector3 at, float yaw, float height)
+        Transform PlaceNature(string name, Transform parent, Vector3 at, float yaw, float height, float maxWidth = 0f)
         {
             var prefab = NatureModel(name);
             if (prefab == null) return null;
@@ -78,15 +78,21 @@ namespace Aetherweave
             var t = g.transform;
             t.position = at; t.rotation = Quaternion.Euler(0f, yaw, 0f); t.localScale = Vector3.one;
             var rs = g.GetComponentsInChildren<Renderer>(true);
-            float top = 0f;
+            float top = 0f, wide = 0f;
             foreach (var r in rs)
             {
                 var mats = r.sharedMaterials;
                 for (int i = 0; i < mats.Length; i++) mats[i] = NatureMat(mats[i]);
                 r.sharedMaterials = mats;
                 top = Mathf.Max(top, r.bounds.max.y - at.y);
+                wide = Mathf.Max(wide, Mathf.Max(r.bounds.extents.x, r.bounds.extents.z) * 2f);
             }
-            if (top > 0.01f) t.localScale = Vector3.one * (height / top);
+            if (top > 0.01f)
+            {
+                float k = height / top;
+                if (maxWidth > 0f && wide * k > maxWidth) k = maxWidth / wide;   // low, spreading plants: keep them from growing huge sideways
+                t.localScale = Vector3.one * k;
+            }
             return t;
         }
 

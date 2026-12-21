@@ -1247,7 +1247,7 @@ namespace Aetherweave
             holder.position = at;
             holder.rotation = Quaternion.Euler(0, seed * 37f, 0);
             // a stylized plant model when the nature pack is in (it sways the same way), else three crossed fans
-            if (PlaceNature(NaturePlants[Mathf.Abs(seed) % NaturePlants.Length], holder, at, seed * 37f, 1.1f * size) != null) { swayers.Add(holder); return; }
+            if (PlaceNature(NaturePlants[Mathf.Abs(seed) % NaturePlants.Length], holder, at, seed * 37f, 0.9f * size, 1.1f * size) != null)   // owner: the big flat plants were too big { swayers.Add(holder); return; }
             for (int i = 0; i < 3; i++)
             {
                 var q = Piece("Fan", Meshes.Quad(1.4f * size, 1.4f * size, 0f), matFrond, holder);

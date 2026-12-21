@@ -779,8 +779,8 @@ namespace Aetherweave
             AddSeat(new Vector3(pv.x + 0.7f, pv.y + 0.7f, pv.z + 1.65f), 180f);
 
             // hedges, flower beds and fruit trees
-            LBlock("Hedge", mHedge, s, gx0 + 1f, -5.6f, 0f, 0.9f, GardenZ0 + 0.6f, GardenZ0 + 1.3f, 2f, true);
-            LBlock("Hedge", mHedge, s, 5.6f, gx1 - 1f, 0f, 0.9f, GardenZ0 + 0.6f, GardenZ0 + 1.3f, 2f, true);
+            LBlock("Hedge", mHedge, s, gx0 + 1f, -5.6f, 0f, 0.9f, GardenZ0 + 0.6f, GardenZ0 + 1.3f, 2f, false);   // no collider: the owner walks through it
+            LBlock("Hedge", mHedge, s, 5.6f, gx1 - 1f, 0f, 0.9f, GardenZ0 + 0.6f, GardenZ0 + 1.3f, 2f, false);
             var bloom = new[] { C(230, 80, 90), C(250, 190, 60), C(240, 140, 50), C(200, 90, 180) };
             for (int k = 0; k < 14; k++)
             {
@@ -796,7 +796,7 @@ namespace Aetherweave
                     f.transform.position = bed + new Vector3(-1f + j * 0.5f, 0.3f, (j % 2) * 0.3f - 0.15f);
                 }
             }
-            var trees = new[] { new Vector3(-40f, 0f, 88f), new Vector3(-32f, 0f, 87.5f), new Vector3(-8.5f, 0f, 88.5f), new Vector3(21.5f, 0f, 88f),
+            var trees = new[] { new Vector3(-40f, 0f, 88f), new Vector3(-32f, 0f, 87.5f), new Vector3(21.5f, 0f, 88f),   // the one at the gate (-8.5, 88.5) removed, owner 20 Dec
                                 new Vector3(-10f, TerraceY, 102.6f), new Vector3(2f, TerraceY, 102.6f), new Vector3(20.5f, TerraceY, 100f) };
             for (int k = 0; k < trees.Length; k++)
             {
