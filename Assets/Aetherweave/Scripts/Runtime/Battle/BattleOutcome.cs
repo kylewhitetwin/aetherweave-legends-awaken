@@ -1,0 +1,321 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Aetherweave
+{
+    /// <summary>
+    /// What a real battle is for and what happens when it ends: the campaign stage, event mission, tower floor, Depths
+    /// floor or banner trial; its label and music; Leave and Retry; and the end (rewards, stars, first clears, the closing
+    /// scene, the results screen and its buttons). Shared by the 2D battle (BattleScreen) and the 3D battle
+    /// (Battle3DScreen), so both pay out the same way. Moved out of BattleScreen on 21 Dec when real fights went 3D.
+    /// </summary>
+    public class BattleOutcome
+    {
+        readonly StageData stage;
+        readonly EventData ev;
+        readonly EventMission mission;
+        readonly TowerData tower;
+        readonly int floor;
+        readonly DungeonData dungeon;
+        readonly BannerData trial;
+        public BattleEngine eng;
+        public RectTransform root;   // where the results screen goes
+        BattleConfig Cfg { get { return Game.DB.battle; } }
+
+        public BattleOutcome(BattleRequest r) { stage = r.stage; ev = r.ev; mission = r.mission; tower = r.tower; floor = r.floor; dungeon = r.dungeon; trial = r.trial; }
+
+        public StageData Stage { get { return stage; } }
+        public bool IsTrial { get { return trial != null; } }
+        public bool IsEvent { get { return ev != null && mission != null; } }
+        public bool IsTower { get { return tower != null; } }
+        public bool IsDungeon { get { return dungeon != null; } }
+        public string StageLabel { get { return IsTrial ? "Trial battle · " + trial.name : IsDungeon ? dungeon.displayName + " · Floor " + (floor + 1) + " / " + dungeon.floors.Count : IsTower ? tower.displayName + " · Floor " + (floor + 1) : IsEvent ? ev.displayName + " · " + mission.displayName : stage.id + " · " + stage.displayName; } }
+        public AudioClip MusicClip { get { return IsTrial ? Game.DB.bossMusic : IsDungeon ? dungeon.music : IsTower ? tower.music : IsEvent ? ev.music : Game.DB.StageMusic(stage); } }
+
+        /// <summary>The fighters: a trial's guests, the Depths' run, or your team.</summary>
+        public List<HeroEntry> Team()
+        {
+            if (IsTrial) return Trials.Entries(trial);
+            if (IsDungeon) return DungeonSys.Entries();
+            return Game.TeamEntries();
+        }
+        public Formation Formation { get { return IsTrial ? Formation.ShieldWall : Game.Formation; } }
+
+        /// <summary>The opening market battle of the tutorial: no retreating from it.</summary>
+        public bool StoryOpeningBattle { get { return !IsEvent && !IsTower && !IsDungeon && !IsTrial && stage != null && stage.id == "1-1" && Tutorial.Active && !Game.Save.cleared.Contains("1-1"); } }
+
+        public void Leave()
+        {
+            if (IsTrial) GameRoot.I.Navigate(ScreenId.Summon);
+            else if (IsDungeon) GameRoot.I.Navigate(ScreenId.Dungeon);
+            else if (IsTower) GameRoot.I.Navigate(ScreenId.Tower, tower);
+            else if (IsEvent) { EventScreen.StartTab = 0; GameRoot.I.Navigate(ScreenId.Event, ev); }
+            else GameRoot.I.Navigate(ScreenId.Campaign);
+        }
+
+        public void Retry()
+        {
+            if (IsTrial) { Trials.Start(trial); return; }
+            if (IsDungeon) { DungeonSys.Fight(); return; }
+            if (IsTower) { TowerSys.Start(tower, floor); return; }
+            if (IsEvent) { EventSys.Start(ev, mission); return; }
+            GameRoot.I.Navigate(ScreenId.Battle, stage);
+        }
+
+        /// <summary>The retreat question (the Depths end the run; event stamina isn't returned).</summary>
+        public void AskRetreat()
+        {
+            if (IsDungeon) GameRoot.I.Confirm("Retreat?", "This ends today's run. You keep the relic for the floors already cleared.", "End run", () => { DungeonSys.Lose(eng.heroes); Leave(); }, "Keep fighting");
+            else GameRoot.I.Confirm("Retreat?", "You will leave this battle without rewards" + (IsEvent && !IsTower ? " and the stamina is not returned." : "."), "Retreat", Leave, "Keep fighting");
+        }
+
+        /// <summary>After the Victory/Defeat banner: rewards, the closing scene and the results screen.</summary>
+        public IEnumerator Finish(bool won)
+        {
+            if (IsTrial) { EndTrial(won); yield break; }
+            if (IsDungeon) { EndDungeon(won); yield break; }
+            if (won && IsTower) { EndTower(); yield break; }
+            if (!won && IsTower) { TowerDefeat(); yield break; }
+            if (won && IsEvent) { yield return EndEvent(); yield break; }
+            if (!won && IsEvent) { EventDefeat(); yield break; }
+            if (won)
+            {
+                var cfg = Cfg;
+                Game.Save.battlesWon++;
+                int levelsUp = Account.AddXp(20 + stage.level * 2);
+                bool first = !Game.Save.cleared.Contains(stage.id);
+                if (first) Game.Save.cleared.Add(stage.id);
+                int gems = first ? cfg.firstClearGems : Game.RepeatGems();
+                // the stage rating: 1 star for the win, 1 if no hero was knocked out, 1 for a quick win
+                bool noFalls = eng.heroes.TrueForAll(u => u == null || !u.dead);
+                int turnLimit = Mathf.Max(1, cfg.starTurnsPerWave) * Mathf.Max(1, eng.WaveCount);
+                bool quick = eng.round <= turnLimit;
+                int stars = 1 + (noFalls ? 1 : 0) + (quick ? 1 : 0);
+                int bestBefore = Game.SetStars(stage.id, stars);
+                int starGems = stars >= 3 && bestBefore < 3 ? cfg.threeStarGems : 0;
+                gems += starGems;
+                int gold = cfg.goldBase + stage.level * cfg.goldPerLevel;
+                int xp = cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel;
+                if (first) xp = Mathf.RoundToInt(xp * Mathf.Max(1f, cfg.firstClearXpMultiplier));
+                Game.Save.gems += gems; Game.Save.gold += gold;
+                var levelled = new List<string>();
+                var bonds = new List<string>();
+                foreach (var hu in eng.heroes)
+                {
+                    var h = Game.Owned(hu.hero.id);
+                    if (h == null) continue;
+                    int before = h.level;
+                    Game.AddXp(h, xp);
+                    if (h.level > before) levelled.Add(hu.hero.ShortName);
+                    if (Game.AddBond(hu.hero.id, cfg.bondPerBattle)) bonds.Add(hu.hero.ShortName);
+                }
+                Game.Commit();
+                AudioManager.I.Sfx("coin");
+                // a stage's closing scene plays on the first clear only (replays skip it)
+                if (stage.outroScene != null && first)
+                {
+                    bool done = false;
+                    GameRoot.I.Story.Play(stage.outroScene, () => done = true, -1, null, "Stage " + stage.id);
+                    while (!done && GameRoot.I.Story.IsOpen) yield return null;
+                }
+                // the results layer: banner, party EXP, rewards, then Home / Retry / Next
+                var rewards = new List<ResultsUI.Reward>();
+                if (gems > 0)
+                {
+                    var gr = new ResultsUI.Reward(UI.GemIcon, new Color32(122, 216, 255, 255), "×" + gems, "Aether Gems");
+                    if (starGems > 0) gr.tag = "+" + starGems + " first 3★";   // owner, 20 Dec: was a line of small print
+                    rewards.Add(gr);
+                }
+                rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Gold"));
+                rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
+                rewards.Add(new ResultsUI.Reward(UI.HeartFilled, UI.Pink, "+" + cfg.bondPerBattle, "Bond each"));
+                rewards.Add(new ResultsUI.Reward(null, new Color32(111, 211, 198, 255), "+" + (20 + stage.level * 2), "Account EXP"));
+                var notes = new List<string>();
+                int gemsLeft = Game.RepeatGemsLeft();
+                // owner, 20 Dec: the star conditions sit under the stars, "First clear!" is a tag on the stage plaque, the
+                // first-3-stars gems a tag on the gems, Account EXP a reward; only what's left stays as a (bigger) note
+                var starLabels = new[] { "Win", "No KO", "In " + turnLimit + " turns" };
+                if (stars > bestBefore && bestBefore > 0) notes.Add("<color=#35c48d>New best!</color>");
+                if (!first && gemsLeft >= 0) notes.Add(gems == 0 ? "Daily repeat gems used up" : gemsLeft + " gem repeats left today");
+                if (levelsUp > 0) notes.Add("<color=#35c48d>Account level " + Account.Level + "! Stamina refilled</color>");
+                if (first) foreach (var bs in Game.DB.bonusStories)
+                    if (bs != null && bs.stage == stage.id && bs.hero != null && bs.story != null)
+                        notes.Add("<color=#ffc54a>Bonus story unlocked: " + bs.hero.ShortName + " · " + bs.story.title + "</color>");
+                // during the tutorial, a clear that unlocks something sends you to see it before the next stage
+                var opened = new List<string>();
+                if (Tutorial.Active) foreach (var r in Unlocks.Rules) if (r.stage == stage.id && !Game.Save.unlockSeen.Contains(r.feature.ToString())) opened.Add(r.name);
+                // (what's new is the main button's second line now, not a note)
+                int idx = Game.DB.stages.IndexOf(stage);
+                ResultsUI.Btn nextBtn;
+                if (opened.Count > 0) { nextBtn = new ResultsUI.Btn("See what's new", () => GameRoot.I.Navigate(ScreenId.Campaign)); nextBtn.caption = "New: " + string.Join(", ", opened.ToArray()); }
+                else if (idx >= 0 && idx + 1 < Game.DB.stages.Count)
+                {
+                    var next = Game.DB.stages[idx + 1];
+                    nextBtn = new ResultsUI.Btn("Next", () => CampaignScreen.StartStage(next, next.introScene != null && !Game.Save.seenIntros.Contains(next.id)));
+                }
+                else nextBtn = new ResultsUI.Btn("Campaign", () => GameRoot.I.Navigate(ScreenId.Campaign));
+                ShowResults(true, stage.id + "  ·  " + stage.displayName, Party(levelled, bonds), rewards, notes,
+                    new ResultsUI.Btn("Home", () => GameRoot.I.Navigate(ScreenId.Home)), new ResultsUI.Btn("Retry", Retry), nextBtn, null, stars, starLabels, first ? "First clear!" : null);
+            }
+            else
+            {
+                var notes = new List<string> { "Train your heroes, equip gear, or summon new allies, then try again. Elemental advantage deals " + Mathf.RoundToInt(Cfg.advantageMultiplier * 100) + "% damage." };
+                ShowResults(false, stage.id + "  ·  " + stage.displayName, Party(null, null), null, notes,
+                    new ResultsUI.Btn("Campaign", () => GameRoot.I.Navigate(ScreenId.Campaign)), new ResultsUI.Btn("Team", () => GameRoot.I.Navigate(ScreenId.Team)),
+                    new ResultsUI.Btn("Retry", () => GameRoot.I.Navigate(ScreenId.Battle, stage)));
+            }
+        }
+
+        /// <summary>Hero EXP, bond, gold and a chance of gear, shared by campaign and event wins.</summary>
+        void HeroRewards(out int gold, out int xp, List<string> levelled, List<string> bonds)
+        {
+            var cfg = Cfg;
+            gold = cfg.goldBase + stage.level * cfg.goldPerLevel;
+            xp = cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel;
+            Game.Save.gold += gold;
+            foreach (var hu in eng.heroes)
+            {
+                var h = Game.Owned(hu.hero.id);
+                if (h == null) continue;
+                int before = h.level;
+                Game.AddXp(h, xp);
+                if (h.level > before) levelled.Add(hu.hero.ShortName);
+                if (Game.AddBond(hu.hero.id, cfg.bondPerBattle)) bonds.Add(hu.hero.ShortName);
+            }
+        }
+
+        IEnumerator EndEvent()
+        {
+            Game.Save.battlesWon++;
+            var lines = EventSys.Win(ev, mission);
+            int gold, xp;
+            var levelled = new List<string>();
+            var bonds = new List<string>();
+            HeroRewards(out gold, out xp, levelled, bonds);
+            Game.Commit();
+            AudioManager.I.Sfx("coin");
+            if (stage.outroScene != null && !Game.Save.seenIntros.Contains("evout:" + ev.id + ":" + mission.id))
+            {
+                Game.Save.seenIntros.Add("evout:" + ev.id + ":" + mission.id); Game.Commit();
+                bool done = false;
+                GameRoot.I.Story.Play(stage.outroScene, () => done = true, -1, null, ev.displayName);
+                while (!done && GameRoot.I.Story.IsOpen) yield return null;
+            }
+            var rewards = new List<ResultsUI.Reward>();
+            rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Gold"));
+            rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
+            var notes = new List<string>(lines);   // the event's own rewards, in its own words
+            notes.Add("Stamina " + Account.Stamina + " / " + Account.MaxStamina);
+            var next = EventSys.Next(ev, mission);
+            ResultsUI.Btn nextBtn = next != null
+                ? new ResultsUI.Btn(next.kind == EventMissionKind.Story ? "Next: story" : "Next  (" + EventSys.Cost(next) + ")", () => EventSys.Start(ev, next))
+                : new ResultsUI.Btn("Event", Leave);
+            ShowResults(true, StageLabel, Party(levelled, bonds), rewards, notes,
+                new ResultsUI.Btn("Event", Leave), new ResultsUI.Btn("Again  (" + EventSys.Cost(mission) + ")", Retry), nextBtn,
+                mission.kind == EventMissionKind.Trial ? "Trial cleared" : "Victory");
+        }
+
+        void EndTrial(bool won)
+        {
+            int gems = Trials.Finish(trial, won);
+            if (won) AudioManager.I.Sfx("coin");
+            var names = new List<string>();
+            foreach (var c in Trials.Team(trial)) if (Trials.IsGuest(trial, c)) names.Add(c.ShortName);
+            var notes = new List<string> { "You fought with " + string.Join(", ", names.ToArray()) + " at level " + Trials.Level + "." };
+            var rewards = new List<ResultsUI.Reward>();
+            if (gems > 0) { rewards.Add(new ResultsUI.Reward(UI.GemIcon, new Color32(122, 216, 255, 255), "×" + gems, "Aether Gems")); notes.Add("<color=#ffc54a>First trial win!</color>"); }
+            else if (won) notes.Add("The first-win gems for this trial were already claimed.");
+            else notes.Add("Trials give no other rewards and cost nothing, so try again any time.");
+            ShowResults(won, trial.name, Party(null, null), rewards, notes,
+                default(ResultsUI.Btn), new ResultsUI.Btn("Try again", Retry), new ResultsUI.Btn("Summon", Leave), won ? "Trial won" : "Trial over");
+        }
+
+        void EndTower()
+        {
+            Game.Save.battlesWon++;
+            var lines = TowerSys.Win(tower, floor);
+            int gold, xp;
+            var levelled = new List<string>();
+            var bonds = new List<string>();
+            HeroRewards(out gold, out xp, levelled, bonds);
+            Game.Commit();
+            AudioManager.I.Sfx("coin");
+            var rewards = new List<ResultsUI.Reward>();
+            rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Gold"));
+            rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
+            var notes = new List<string>(lines);   // the tower's own floor rewards
+            int next = floor + 1;
+            // Next floor when it can be fought; otherwise back to the tower (with Team, if the team is the problem)
+            ResultsUI.Btn left = default(ResultsUI.Btn), main = new ResultsUI.Btn("Tower", Leave);
+            if (next < tower.floors.Count)
+            {
+                string why = TowerSys.TeamProblem(tower, next);
+                if (why != null) { notes.Add("<color=#ff9a8a>Floor " + (next + 1) + ": " + why + "</color>"); left = new ResultsUI.Btn("Team", () => GameRoot.I.Navigate(ScreenId.Team)); }
+                else { left = new ResultsUI.Btn("Tower", Leave); main = new ResultsUI.Btn("Next floor", () => TowerSys.Start(tower, next)); }
+            }
+            ShowResults(true, tower.displayName + "  ·  Floor " + (floor + 1), Party(levelled, bonds), rewards, notes,
+                left, default(ResultsUI.Btn), main, "Floor " + (floor + 1) + " cleared");
+        }
+
+        void EndDungeon(bool won)
+        {
+            if (won) Game.Save.battlesWon++;
+            bool goOn = won ? DungeonSys.Win(eng.heroes) : false;
+            if (!won) DungeonSys.Lose(eng.heroes);
+            if (goOn) { DungeonScreen.ShowBlessings(true); return; }
+            DungeonScreen.ShowResult();
+        }
+
+        void TowerDefeat()
+        {
+            var notes = new List<string> { "Later floors expect well-trained heroes: high levels, ascension, weapons, relics and levelled moves (Hero > Skills)." };
+            ShowResults(false, tower.displayName + "  ·  Floor " + (floor + 1), Party(null, null), null, notes,
+                new ResultsUI.Btn("Tower", Leave), new ResultsUI.Btn("Team", () => GameRoot.I.Navigate(ScreenId.Team)), new ResultsUI.Btn("Retry", Retry));
+        }
+
+        void EventDefeat()
+        {
+            var notes = new List<string> { mission.kind == EventMissionKind.Trial
+                ? "Trials are meant to be hard. Level your heroes, ascend them with Totems, equip weapons and relics, and bring elemental advantage."
+                : "Train your heroes or change your team, then try again." };
+            ShowResults(false, StageLabel, Party(null, null), null, notes,
+                new ResultsUI.Btn("Event", Leave), new ResultsUI.Btn("Team", () => GameRoot.I.Navigate(ScreenId.Team)),
+                new ResultsUI.Btn("Retry  (" + EventSys.Cost(mission) + ")", Retry));
+        }
+
+            // ---------- results (shared layout in ResultsUI) ----------
+
+        List<ResultsUI.Hero> Party(List<string> levelled, List<string> bonds)
+        {
+            var list = new List<ResultsUI.Hero>();
+            var cfg = Cfg;
+            foreach (var hu in eng.heroes)
+            {
+                if (hu == null || hu.hero == null) continue;
+                var h = Game.Owned(hu.hero.id);
+                if (h == null)
+                {
+                    // a guest (trials): shown at its battle level, without an EXP bar
+                    list.Add(new ResultsUI.Hero { c = hu.hero, costume = hu.costume, level = IsTrial ? Trials.Level : 0, fill = -1f });
+                    continue;
+                }
+                bool cap = h.level >= cfg.maxLevel;
+                list.Add(new ResultsUI.Hero
+                {
+                    c = hu.hero, costume = h.costume, level = h.level, max = cap,
+                    fill = cap ? 1f : h.xp / (float)Mathf.Max(1, cfg.XpNeed(h.level)),
+                    levelUp = levelled != null && levelled.Contains(hu.hero.ShortName),
+                    bondUp = bonds != null && bonds.Contains(hu.hero.ShortName)
+                });
+            }
+            return list;
+        }
+
+        void ShowResults(bool won, string stageLabel, List<ResultsUI.Hero> party, List<ResultsUI.Reward> rewards, List<string> notes,
+            ResultsUI.Btn left, ResultsUI.Btn middle, ResultsUI.Btn main, string headline = null, int stars = -1, string[] starLabels = null, string stageTag = null)
+        {
+            ResultsUI.Show(root, won, headline, stageLabel, party, rewards, notes, left, middle, main, stars, starLabels, stageTag);
+        }
+    }
+}

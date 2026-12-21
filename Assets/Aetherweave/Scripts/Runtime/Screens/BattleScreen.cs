@@ -47,39 +47,23 @@ namespace Aetherweave
         readonly EventData ev;
         readonly EventMission mission;
 
-        public BattleScreen(StageData s) { stage = s; }
+        readonly BattleOutcome outcome;
+        UltimateShow ults;
+        public BattleScreen(StageData s) { stage = s; outcome = new BattleOutcome(new BattleRequest { stage = s }); }
         readonly TowerData tower;
         readonly int floor;
 
         readonly DungeonData dungeon;
 
-        public BattleScreen(BattleRequest r) { stage = r.stage; ev = r.ev; mission = r.mission; tower = r.tower; floor = r.floor; dungeon = r.dungeon; trial = r.trial; }
+        public BattleScreen(BattleRequest r) { stage = r.stage; ev = r.ev; mission = r.mission; tower = r.tower; floor = r.floor; dungeon = r.dungeon; trial = r.trial; outcome = new BattleOutcome(r); }
         readonly BannerData trial;
-        bool IsTrial { get { return trial != null; } }
-
-        bool IsEvent { get { return ev != null && mission != null; } }
-        bool IsTower { get { return tower != null; } }
-        bool IsDungeon { get { return dungeon != null; } }
-        string StageLabel { get { return IsTrial ? "Trial battle · " + trial.name : IsDungeon ? dungeon.displayName + " · Floor " + (floor + 1) + " / " + dungeon.floors.Count : IsTower ? tower.displayName + " · Floor " + (floor + 1) : IsEvent ? ev.displayName + " · " + mission.displayName : stage.id + " · " + stage.displayName; } }
-        public override AudioClip MusicClip { get { return IsTrial ? Game.DB.bossMusic : IsDungeon ? dungeon.music : IsTower ? tower.music : IsEvent ? ev.music : Game.DB.StageMusic(stage); } }
-
-        void Leave()
-        {
-            if (IsTrial) GameRoot.I.Navigate(ScreenId.Summon);
-            else if (IsDungeon) GameRoot.I.Navigate(ScreenId.Dungeon);
-            else if (IsTower) GameRoot.I.Navigate(ScreenId.Tower, tower);
-            else if (IsEvent) { EventScreen.StartTab = 0; GameRoot.I.Navigate(ScreenId.Event, ev); }
-            else GameRoot.I.Navigate(ScreenId.Campaign);
-        }
-
-        void Retry()
-        {
-            if (IsTrial) { Trials.Start(trial); return; }
-            if (IsDungeon) { DungeonSys.Fight(); return; }
-            if (IsTower) { TowerSys.Start(tower, floor); return; }
-            if (IsEvent) { EventSys.Start(ev, mission); return; }
-            GameRoot.I.Navigate(ScreenId.Battle, stage);
-        }
+        bool IsTrial { get { return outcome.IsTrial; } }
+        bool IsEvent { get { return outcome.IsEvent; } }
+        bool IsTower { get { return outcome.IsTower; } }
+        bool IsDungeon { get { return outcome.IsDungeon; } }
+        string StageLabel { get { return outcome.StageLabel; } }
+        public override AudioClip MusicClip { get { return outcome.MusicClip; } }
+        void Leave() { outcome.Leave(); }
         public override bool ShowTopBar { get { return false; } }
         public override MusicTrack Music { get { return MusicTrack.Battle; } }
         BattleConfig Cfg { get { return Game.DB.battle; } }
@@ -92,6 +76,8 @@ namespace Aetherweave
             else if (IsDungeon) team = DungeonSys.Entries();
             else team = Game.TeamEntries();
             eng = new BattleEngine(stage, team, Cfg, System.Environment.TickCount, IsTrial ? Formation.ShieldWall : Game.Formation);
+            outcome.eng = eng; outcome.root = root;
+            ults = new UltimateShow(() => Speed, () => ended);
             Sprite bgSprite = stage.background != null ? stage.background : Game.DB.Background(stage.chapter == 0 ? "ruins" : "sky");
             UI.Cover(root, bgSprite, Color.white);
 
@@ -1168,157 +1154,11 @@ namespace Aetherweave
             }, () => { if (t != null) Object.Destroy(t.gameObject); });
         }
 
-        IEnumerator CutIn(BattleUnit u, string ultName)
-        {
-            Haptics.Ultimate();
-            // a hero with an ultimate video plays it (its own music and voice line) in place of the drawn cut-in
-            UltimateCinematic video;
-            if (u != null && u.isHero && u.hero != null && ultVideos.TryGetValue(u.hero.id, out video) && video != null && !video.Failed)
-            {
-                bool played = false;
-                yield return PlayUltimateVideo(video, ok => played = ok);
-                if (played)
-                {
-                    // shown once this mission (Skip counts): later ultimates use the drawn cut-in, and the clip is freed
-                    ultShown.Add(u.hero.id);
-                    video.Dispose(); ultVideos.Remove(u.hero.id);
-                    yield break;
-                }
-            }
-            // no voice here: the ultimate lines live in the ultimate videos only (owner, 20 Dec)
-            if (u == null || !u.isHero || (u.hero != null && !u.hero.ultimate.playCutIn)) { AudioManager.I.Sfx("ult"); yield return Wait(0.3f); yield break; }
-            yield return CutInArt(u.hero.GetBattleSprite(u.costume), u.hero.GetTint(u.costume), u.hero.displayName, ultName, u.element, u.hero.ultimate.effect, false);
-        }
-
-        /// <summary>Full-screen ultimate cut-in. Enemy cut-ins come from the right with a darker band.</summary>
-        IEnumerator CutInArt(Sprite artSprite, Color tint, string whoName, string ultName, Element element, BattleEffect effect, bool enemy)
-        {
-            if (effect != null) AudioManager.I.PlayEffect(effect);
-            AudioManager.I.Sfx(enemy ? "boss" : "ult");
-            var o = UI.Fill(UI.Node("CutIn", fx));
-            var dim = UI.Image(o, new Color(0, 0, 0, 0.55f), UI.White, "Dim"); UI.Fill(dim.rectTransform);
-            var band = UI.Image(o, Color.white, UI.White, "Band");
-            var g = band.gameObject.AddComponent<UIGradient>(); g.top = enemy ? Color.Lerp(ElementInfo.Color(element), new Color32(120, 20, 40, 255), 0.5f) : ElementInfo.Color(element); g.bottom = new Color32(14, 12, 10, 255);
-            UI.Place(band.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(2600, 520));
-            band.rectTransform.localEulerAngles = new Vector3(0, 0, enemy ? -7 : 7);
-            for (int i = 0; i < 14; i++)
-            {
-                var line = UI.Image(band.transform, new Color(1, 1, 1, 0.16f), UI.White, "Speed");
-                UI.Place(line.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(i * 190, Random.Range(-220f, 220f)), new Vector2(Random.Range(120f, 340f), 4));
-            }
-            var art = UI.FadedArt(o, artSprite, tint);
-            UI.Place(art.rectTransform, new Vector2(enemy ? 0.7f : 0.3f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(900, 900));
-            var who = UI.Text(o, whoName, 34, Color.white, enemy ? TextAnchor.MiddleLeft : TextAnchor.MiddleRight, true);
-            UI.Place(who.rectTransform, new Vector2(enemy ? 0.07f : 0.93f, 0.56f), new Vector2(enemy ? 0 : 1, 0.5f), Vector2.zero, new Vector2(1100, 50));
-            var nm = UI.Text(o, ultName, 92, enemy ? new Color32(255, 150, 140, 255) : new Color32(255, 226, 140, 255), enemy ? TextAnchor.MiddleLeft : TextAnchor.MiddleRight, true, FontStyle.BoldAndItalic);
-            UI.Outline(nm, new Color(0, 0, 0, 0.8f), 3);
-            UI.Place(nm.rectTransform, new Vector2(enemy ? 0.07f : 0.93f, 0.46f), new Vector2(enemy ? 0 : 1, 0.5f), Vector2.zero, new Vector2(1300, 120));
-            float dir = enemy ? -1 : 1;
-            var cg = o.gameObject.AddComponent<CanvasGroup>();
-            cg.blocksRaycasts = false;
-            float dur = Cfg.ultimateCutInSeconds / Speed, t = 0;
-            while (t < dur)
-            {
-                t += Time.unscaledDeltaTime;
-                float k = Mathf.Clamp01(t / dur);
-                float inK = UI.EaseOut(Mathf.Clamp01(k * 4));
-                art.rectTransform.anchoredPosition = new Vector2(dir * (Mathf.Lerp(-700, 0, inK) + k * 60), 0);
-                band.rectTransform.localScale = new Vector3(1, Mathf.Clamp01(k * 6), 1);
-                nm.rectTransform.anchoredPosition = new Vector2(dir * Mathf.Lerp(400, 0, UI.EaseOut(Mathf.Clamp01(k * 3 - 0.3f))), 0);
-                cg.alpha = k > 0.85f ? 1 - (k - 0.85f) / 0.15f : 1;
-                foreach (Transform s in band.transform) s.localPosition += new Vector3(-dir * 3000 * Time.unscaledDeltaTime, 0, 0);
-                yield return null;
-            }
-            Object.Destroy(o.gameObject);
-        }
-
-        // ---------- ultimate videos ----------
-
-        readonly Dictionary<string, UltimateCinematic> ultVideos = new Dictionary<string, UltimateCinematic>();
-        // owner, 21 Dec: each hero's video plays only the first time he uses his ultimate in a mission; after that, the
-        // quick drawn cut-in. Retrying the same mission (after a loss) doesn't bring the videos back; winning it, or
-        // starting a different one, does. Static, so it outlives the screen being rebuilt for a Retry.
-        static readonly HashSet<string> ultShown = new HashSet<string>();
-        static string ultShownMission;
-
-        /// <summary>Loads the ultimate video of each hero on the team who has one, so it plays without a wait.</summary>
-        void PrepareUltimateVideos()
-        {
-            DisposeUltimateVideos();
-            if (ultShownMission != StageLabel) { ultShown.Clear(); ultShownMission = StageLabel; }   // a different mission: everyone's videos again
-            if (!Settings.UltimateVideos) return;
-            foreach (var u in eng.heroes)
-            {
-                if (u == null || u.hero == null || ultVideos.ContainsKey(u.hero.id) || ultShown.Contains(u.hero.id)) continue;   // already shown this mission: not even loaded
-                var c = UltimateCinematic.Prepare(u.hero.id);
-                if (c != null) ultVideos[u.hero.id] = c;
-            }
-        }
-
-        void DisposeUltimateVideos()
-        {
-            foreach (var c in ultVideos.Values) if (c != null) c.Dispose();
-            ultVideos.Clear();
-        }
-
-        /// <summary>Plays an ultimate video over the whole screen. Skip cuts it short. Reports false if the clip
-        /// could not start (the drawn cut-in plays instead).</summary>
-        IEnumerator PlayUltimateVideo(UltimateCinematic c, System.Action<bool> done)
-        {
-            float wait = 0;
-            while (!c.Ready && !c.Failed && wait < 1.5f) { wait += Time.unscaledDeltaTime; yield return null; }
-            if (!c.Ready || c.Failed) { done(false); yield break; }
-
-            AudioManager.I.Duck(0f, 0.25f);
-            var o = GameRoot.I.Overlay("UltimateVideo");
-            var black = CoverScreen.On(UI.Image(o, new Color(0, 0, 0, 0), UI.White, "Black"));
-            black.raycastTarget = true;
-            var vgo = new GameObject("Video", typeof(RectTransform));
-            vgo.transform.SetParent(o, false);
-            var raw = vgo.AddComponent<RawImage>();
-            raw.texture = c.texture;
-            raw.raycastTarget = false;
-            raw.color = new Color(1, 1, 1, 0);
-            CoverScreen.On(raw, c.Aspect);
-            bool skip = false;
-            var skipBtn = UI.Button(o, "Skip  ›", () => skip = true, BtnStyle.Dark, 24);
-            UI.Place((RectTransform)skipBtn.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-36, -30), new Vector2(170, 60));
-            var skipGroup = skipBtn.gameObject.AddComponent<CanvasGroup>();
-            skipGroup.alpha = 0; skipGroup.interactable = false;
-
-            // a rising whoosh pulls the screen into the video; most clips open quietly, so it fills that first moment
-            AudioManager.I.Sfx("whoosh");
-            c.Play();
-            float t = 0;
-            while (c.player != null && c.player.frame < 1 && !c.Failed && t < 1.5f) { t += Time.unscaledDeltaTime; yield return null; }
-
-            float shown = 0, safety = 0, len = c.Length;
-            while (!c.Ended && !skip && !c.Failed && safety < len + 3f && !ended)
-            {
-                float d = Time.unscaledDeltaTime;
-                if (Application.isFocused) safety += d;
-                shown += d;
-                // fade in from the battle, and out over the clip's last few frames
-                float vt = c.Time;
-                float a = Mathf.Clamp01(shown / 0.25f) * Mathf.Clamp01((len - vt) / 0.3f + 0.15f);
-                raw.color = new Color(1, 1, 1, a);
-                black.color = new Color(0, 0, 0, Mathf.Clamp01(shown / 0.25f) * 0.9f);
-                if (shown > 0.6f && skipGroup.alpha < 0.85f) { skipGroup.alpha = Mathf.Min(0.85f, skipGroup.alpha + d * 2f); skipGroup.interactable = true; }
-                yield return null;
-            }
-            skipGroup.alpha = 0; skipGroup.interactable = false;
-            float from = raw.color.a, vol = c.audio != null ? c.audio.volume : 0f;
-            yield return UI.TweenRoutine(skip ? 0.18f : 0.25f, k =>
-            {
-                if (raw != null) raw.color = new Color(1, 1, 1, from * (1 - k));
-                if (black != null) black.color = new Color(0, 0, 0, 0.9f * (1 - k));
-                if (c.audio != null) c.audio.volume = vol * (1 - k);
-            });
-            if (o != null) Object.Destroy(o.gameObject);
-            c.Rewind();
-            AudioManager.I.Duck(1f, 0.6f);
-            done(true);
-        }
+        // ultimate cut-ins and videos: shared with the 3D battle (UltimateShow)
+        IEnumerator CutIn(BattleUnit u, string ultName) { return ults.Hero(fx, u, ultName); }
+        IEnumerator CutInArt(Sprite artSprite, Color tint, string whoName, string ultName, Element element, BattleEffect effect, bool enemy) { return ults.Art(fx, artSprite, tint, whoName, ultName, element, effect, enemy); }
+        void PrepareUltimateVideos() { ults.Prepare(eng.heroes, StageLabel); }
+        void DisposeUltimateVideos() { ults.Dispose(); }
 
         // ---------- defend aura ----------
 
@@ -1371,7 +1211,7 @@ namespace Aetherweave
             ended = true;
             SetActionsVisible(false);
             Banner(won ? "Victory" : "Defeat", false);
-            if (won) ultShownMission = null;   // mission over: the next one (even this stage again) shows the videos again
+            if (won) UltimateShow.MissionWon();   // mission over: the next one (even this stage again) shows the videos again
             AudioManager.I.Sfx(won ? "victory" : "defeat");
             if (won)
             {
@@ -1379,215 +1219,7 @@ namespace Aetherweave
                 if (alive.Count > 0) VoiceLines.Win(alive[Random.Range(0, alive.Count)].hero);
             }
             yield return new WaitForSecondsRealtime(1.4f);
-            if (IsTrial) { EndTrial(won); yield break; }
-            if (IsDungeon) { EndDungeon(won); yield break; }
-            if (won && IsTower) { EndTower(); yield break; }
-            if (!won && IsTower) { TowerDefeat(); yield break; }
-            if (won && IsEvent) { yield return EndEvent(); yield break; }
-            if (!won && IsEvent) { EventDefeat(); yield break; }
-            if (won)
-            {
-                var cfg = Cfg;
-                Game.Save.battlesWon++;
-                int levelsUp = Account.AddXp(20 + stage.level * 2);
-                bool first = !Game.Save.cleared.Contains(stage.id);
-                if (first) Game.Save.cleared.Add(stage.id);
-                int gems = first ? cfg.firstClearGems : Game.RepeatGems();
-                // the stage rating: 1 star for the win, 1 if no hero was knocked out, 1 for a quick win
-                bool noFalls = eng.heroes.TrueForAll(u => u == null || !u.dead);
-                int turnLimit = Mathf.Max(1, cfg.starTurnsPerWave) * Mathf.Max(1, eng.WaveCount);
-                bool quick = eng.round <= turnLimit;
-                int stars = 1 + (noFalls ? 1 : 0) + (quick ? 1 : 0);
-                int bestBefore = Game.SetStars(stage.id, stars);
-                int starGems = stars >= 3 && bestBefore < 3 ? cfg.threeStarGems : 0;
-                gems += starGems;
-                int gold = cfg.goldBase + stage.level * cfg.goldPerLevel;
-                int xp = cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel;
-                if (first) xp = Mathf.RoundToInt(xp * Mathf.Max(1f, cfg.firstClearXpMultiplier));
-                Game.Save.gems += gems; Game.Save.gold += gold;
-                var levelled = new List<string>();
-                var bonds = new List<string>();
-                foreach (var hu in eng.heroes)
-                {
-                    var h = Game.Owned(hu.hero.id);
-                    if (h == null) continue;
-                    int before = h.level;
-                    Game.AddXp(h, xp);
-                    if (h.level > before) levelled.Add(hu.hero.ShortName);
-                    if (Game.AddBond(hu.hero.id, cfg.bondPerBattle)) bonds.Add(hu.hero.ShortName);
-                }
-                Game.Commit();
-                AudioManager.I.Sfx("coin");
-                // a stage's closing scene plays on the first clear only (replays skip it)
-                if (stage.outroScene != null && first)
-                {
-                    bool done = false;
-                    GameRoot.I.Story.Play(stage.outroScene, () => done = true, -1, null, "Stage " + stage.id);
-                    while (!done && GameRoot.I.Story.IsOpen) yield return null;
-                }
-                // the results layer: banner, party EXP, rewards, then Home / Retry / Next
-                var rewards = new List<ResultsUI.Reward>();
-                if (gems > 0)
-                {
-                    var gr = new ResultsUI.Reward(UI.GemIcon, new Color32(122, 216, 255, 255), "×" + gems, "Aether Gems");
-                    if (starGems > 0) gr.tag = "+" + starGems + " first 3★";   // owner, 20 Dec: was a line of small print
-                    rewards.Add(gr);
-                }
-                rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Gold"));
-                rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
-                rewards.Add(new ResultsUI.Reward(UI.HeartFilled, UI.Pink, "+" + cfg.bondPerBattle, "Bond each"));
-                rewards.Add(new ResultsUI.Reward(null, new Color32(111, 211, 198, 255), "+" + (20 + stage.level * 2), "Account EXP"));
-                var notes = new List<string>();
-                int gemsLeft = Game.RepeatGemsLeft();
-                // owner, 20 Dec: the star conditions sit under the stars, "First clear!" is a tag on the stage plaque, the
-                // first-3-stars gems a tag on the gems, Account EXP a reward; only what's left stays as a (bigger) note
-                var starLabels = new[] { "Win", "No KO", "In " + turnLimit + " turns" };
-                if (stars > bestBefore && bestBefore > 0) notes.Add("<color=#35c48d>New best!</color>");
-                if (!first && gemsLeft >= 0) notes.Add(gems == 0 ? "Daily repeat gems used up" : gemsLeft + " gem repeats left today");
-                if (levelsUp > 0) notes.Add("<color=#35c48d>Account level " + Account.Level + "! Stamina refilled</color>");
-                if (first) foreach (var bs in Game.DB.bonusStories)
-                    if (bs != null && bs.stage == stage.id && bs.hero != null && bs.story != null)
-                        notes.Add("<color=#ffc54a>Bonus story unlocked: " + bs.hero.ShortName + " · " + bs.story.title + "</color>");
-                // during the tutorial, a clear that unlocks something sends you to see it before the next stage
-                var opened = new List<string>();
-                if (Tutorial.Active) foreach (var r in Unlocks.Rules) if (r.stage == stage.id && !Game.Save.unlockSeen.Contains(r.feature.ToString())) opened.Add(r.name);
-                // (what's new is the main button's second line now, not a note)
-                int idx = Game.DB.stages.IndexOf(stage);
-                ResultsUI.Btn nextBtn;
-                if (opened.Count > 0) { nextBtn = new ResultsUI.Btn("See what's new", () => GameRoot.I.Navigate(ScreenId.Campaign)); nextBtn.caption = "New: " + string.Join(", ", opened.ToArray()); }
-                else if (idx >= 0 && idx + 1 < Game.DB.stages.Count)
-                {
-                    var next = Game.DB.stages[idx + 1];
-                    nextBtn = new ResultsUI.Btn("Next", () => CampaignScreen.StartStage(next, next.introScene != null && !Game.Save.seenIntros.Contains(next.id)));
-                }
-                else nextBtn = new ResultsUI.Btn("Campaign", () => GameRoot.I.Navigate(ScreenId.Campaign));
-                ShowResults(true, stage.id + "  ·  " + stage.displayName, Party(levelled, bonds), rewards, notes,
-                    new ResultsUI.Btn("Home", () => GameRoot.I.Navigate(ScreenId.Home)), new ResultsUI.Btn("Retry", Retry), nextBtn, null, stars, starLabels, first ? "First clear!" : null);
-            }
-            else
-            {
-                var notes = new List<string> { "Train your heroes, equip gear, or summon new allies, then try again. Elemental advantage deals " + Mathf.RoundToInt(Cfg.advantageMultiplier * 100) + "% damage." };
-                ShowResults(false, stage.id + "  ·  " + stage.displayName, Party(null, null), null, notes,
-                    new ResultsUI.Btn("Campaign", () => GameRoot.I.Navigate(ScreenId.Campaign)), new ResultsUI.Btn("Team", () => GameRoot.I.Navigate(ScreenId.Team)),
-                    new ResultsUI.Btn("Retry", () => GameRoot.I.Navigate(ScreenId.Battle, stage)));
-            }
-        }
-
-        /// <summary>Hero EXP, bond, gold and a chance of gear, shared by campaign and event wins.</summary>
-        void HeroRewards(out int gold, out int xp, List<string> levelled, List<string> bonds)
-        {
-            var cfg = Cfg;
-            gold = cfg.goldBase + stage.level * cfg.goldPerLevel;
-            xp = cfg.xpRewardBase + stage.level * cfg.xpRewardPerLevel;
-            Game.Save.gold += gold;
-            foreach (var hu in eng.heroes)
-            {
-                var h = Game.Owned(hu.hero.id);
-                if (h == null) continue;
-                int before = h.level;
-                Game.AddXp(h, xp);
-                if (h.level > before) levelled.Add(hu.hero.ShortName);
-                if (Game.AddBond(hu.hero.id, cfg.bondPerBattle)) bonds.Add(hu.hero.ShortName);
-            }
-        }
-
-        IEnumerator EndEvent()
-        {
-            Game.Save.battlesWon++;
-            var lines = EventSys.Win(ev, mission);
-            int gold, xp;
-            var levelled = new List<string>();
-            var bonds = new List<string>();
-            HeroRewards(out gold, out xp, levelled, bonds);
-            Game.Commit();
-            AudioManager.I.Sfx("coin");
-            if (stage.outroScene != null && !Game.Save.seenIntros.Contains("evout:" + ev.id + ":" + mission.id))
-            {
-                Game.Save.seenIntros.Add("evout:" + ev.id + ":" + mission.id); Game.Commit();
-                bool done = false;
-                GameRoot.I.Story.Play(stage.outroScene, () => done = true, -1, null, ev.displayName);
-                while (!done && GameRoot.I.Story.IsOpen) yield return null;
-            }
-            var rewards = new List<ResultsUI.Reward>();
-            rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Gold"));
-            rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
-            var notes = new List<string>(lines);   // the event's own rewards, in its own words
-            notes.Add("Stamina " + Account.Stamina + " / " + Account.MaxStamina);
-            var next = EventSys.Next(ev, mission);
-            ResultsUI.Btn nextBtn = next != null
-                ? new ResultsUI.Btn(next.kind == EventMissionKind.Story ? "Next: story" : "Next  (" + EventSys.Cost(next) + ")", () => EventSys.Start(ev, next))
-                : new ResultsUI.Btn("Event", Leave);
-            ShowResults(true, StageLabel, Party(levelled, bonds), rewards, notes,
-                new ResultsUI.Btn("Event", Leave), new ResultsUI.Btn("Again  (" + EventSys.Cost(mission) + ")", Retry), nextBtn,
-                mission.kind == EventMissionKind.Trial ? "Trial cleared" : "Victory");
-        }
-
-        void EndTrial(bool won)
-        {
-            int gems = Trials.Finish(trial, won);
-            if (won) AudioManager.I.Sfx("coin");
-            var names = new List<string>();
-            foreach (var c in Trials.Team(trial)) if (Trials.IsGuest(trial, c)) names.Add(c.ShortName);
-            var notes = new List<string> { "You fought with " + string.Join(", ", names.ToArray()) + " at level " + Trials.Level + "." };
-            var rewards = new List<ResultsUI.Reward>();
-            if (gems > 0) { rewards.Add(new ResultsUI.Reward(UI.GemIcon, new Color32(122, 216, 255, 255), "×" + gems, "Aether Gems")); notes.Add("<color=#ffc54a>First trial win!</color>"); }
-            else if (won) notes.Add("The first-win gems for this trial were already claimed.");
-            else notes.Add("Trials give no other rewards and cost nothing, so try again any time.");
-            ShowResults(won, trial.name, Party(null, null), rewards, notes,
-                default(ResultsUI.Btn), new ResultsUI.Btn("Try again", Retry), new ResultsUI.Btn("Summon", Leave), won ? "Trial won" : "Trial over");
-        }
-
-        void EndTower()
-        {
-            Game.Save.battlesWon++;
-            var lines = TowerSys.Win(tower, floor);
-            int gold, xp;
-            var levelled = new List<string>();
-            var bonds = new List<string>();
-            HeroRewards(out gold, out xp, levelled, bonds);
-            Game.Commit();
-            AudioManager.I.Sfx("coin");
-            var rewards = new List<ResultsUI.Reward>();
-            rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Gold"));
-            rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
-            var notes = new List<string>(lines);   // the tower's own floor rewards
-            int next = floor + 1;
-            // Next floor when it can be fought; otherwise back to the tower (with Team, if the team is the problem)
-            ResultsUI.Btn left = default(ResultsUI.Btn), main = new ResultsUI.Btn("Tower", Leave);
-            if (next < tower.floors.Count)
-            {
-                string why = TowerSys.TeamProblem(tower, next);
-                if (why != null) { notes.Add("<color=#ff9a8a>Floor " + (next + 1) + ": " + why + "</color>"); left = new ResultsUI.Btn("Team", () => GameRoot.I.Navigate(ScreenId.Team)); }
-                else { left = new ResultsUI.Btn("Tower", Leave); main = new ResultsUI.Btn("Next floor", () => TowerSys.Start(tower, next)); }
-            }
-            ShowResults(true, tower.displayName + "  ·  Floor " + (floor + 1), Party(levelled, bonds), rewards, notes,
-                left, default(ResultsUI.Btn), main, "Floor " + (floor + 1) + " cleared");
-        }
-
-        void EndDungeon(bool won)
-        {
-            if (won) Game.Save.battlesWon++;
-            bool goOn = won ? DungeonSys.Win(eng.heroes) : false;
-            if (!won) DungeonSys.Lose(eng.heroes);
-            if (goOn) { DungeonScreen.ShowBlessings(true); return; }
-            DungeonScreen.ShowResult();
-        }
-
-        void TowerDefeat()
-        {
-            var notes = new List<string> { "Later floors expect well-trained heroes: high levels, ascension, weapons, relics and levelled moves (Hero > Skills)." };
-            ShowResults(false, tower.displayName + "  ·  Floor " + (floor + 1), Party(null, null), null, notes,
-                new ResultsUI.Btn("Tower", Leave), new ResultsUI.Btn("Team", () => GameRoot.I.Navigate(ScreenId.Team)), new ResultsUI.Btn("Retry", Retry));
-        }
-
-        void EventDefeat()
-        {
-            var notes = new List<string> { mission.kind == EventMissionKind.Trial
-                ? "Trials are meant to be hard. Level your heroes, ascend them with Totems, equip weapons and relics, and bring elemental advantage."
-                : "Train your heroes or change your team, then try again." };
-            ShowResults(false, StageLabel, Party(null, null), null, notes,
-                new ResultsUI.Btn("Event", Leave), new ResultsUI.Btn("Team", () => GameRoot.I.Navigate(ScreenId.Team)),
-                new ResultsUI.Btn("Retry  (" + EventSys.Cost(mission) + ")", Retry));
+            yield return outcome.Finish(won);   // rewards and results (shared with the 3D battle)
         }
 
         public override void Update()
@@ -1635,39 +1267,6 @@ namespace Aetherweave
             ended = true;
             if (loop != null && GameRoot.I != null) GameRoot.I.StopCoroutine(loop);
             DisposeUltimateVideos();
-        }
-            // ---------- results (shared layout in ResultsUI) ----------
-
-        List<ResultsUI.Hero> Party(List<string> levelled, List<string> bonds)
-        {
-            var list = new List<ResultsUI.Hero>();
-            var cfg = Cfg;
-            foreach (var hu in eng.heroes)
-            {
-                if (hu == null || hu.hero == null) continue;
-                var h = Game.Owned(hu.hero.id);
-                if (h == null)
-                {
-                    // a guest (trials): shown at its battle level, without an EXP bar
-                    list.Add(new ResultsUI.Hero { c = hu.hero, costume = hu.costume, level = IsTrial ? Trials.Level : 0, fill = -1f });
-                    continue;
-                }
-                bool cap = h.level >= cfg.maxLevel;
-                list.Add(new ResultsUI.Hero
-                {
-                    c = hu.hero, costume = h.costume, level = h.level, max = cap,
-                    fill = cap ? 1f : h.xp / (float)Mathf.Max(1, cfg.XpNeed(h.level)),
-                    levelUp = levelled != null && levelled.Contains(hu.hero.ShortName),
-                    bondUp = bonds != null && bonds.Contains(hu.hero.ShortName)
-                });
-            }
-            return list;
-        }
-
-        void ShowResults(bool won, string stageLabel, List<ResultsUI.Hero> party, List<ResultsUI.Reward> rewards, List<string> notes,
-            ResultsUI.Btn left, ResultsUI.Btn middle, ResultsUI.Btn main, string headline = null, int stars = -1, string[] starLabels = null, string stageTag = null)
-        {
-            ResultsUI.Show(root, won, headline, stageLabel, party, rewards, notes, left, middle, main, stars, starLabels, stageTag);
         }
     }
 }
