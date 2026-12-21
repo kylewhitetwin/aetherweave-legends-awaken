@@ -60,7 +60,7 @@ namespace Aetherweave
 
         public static bool playIntro = true;
 
-        static void Prepare(StageData s)
+        public static void Prepare(StageData s)   // also the war room's stage card
         {
             var m = GameRoot.I.Modal(1300);
             GameRoot.ModalTitle(m, s.id + " · " + s.displayName);

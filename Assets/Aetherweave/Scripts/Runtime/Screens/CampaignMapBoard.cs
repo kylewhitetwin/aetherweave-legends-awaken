@@ -1,0 +1,407 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aetherweave
+{
+    /// <summary>
+    /// War room, step 3: the board. Each campaign stage is a carved stone hex standing on the map along a winding
+    /// path (six per chapter, the sixth a boss in obsidian); small stepping stones lead from one to the next.
+    /// Cleared stages are inlaid with gold, the next one glows jade, ones not yet open are dark. Tezca is a carved
+    /// jade game piece floating over his hex with a slow bob. Tap a hex: he hops there one hex at a time (a little
+    /// arc, a click and a puff of dust on each landing), and the stage card opens (the same card as the Campaign
+    /// screen: enemies, power, intro, Battle).
+    /// </summary>
+    public partial class CampaignMapScreen
+    {
+        // the path through each chapter's region, six stops (u, v); each is nudged onto solid land when built
+        static readonly Vector2[][] ChapterPath =
+        {
+            new[] { new Vector2(0.27f, 0.635f), new Vector2(0.21f, 0.62f), new Vector2(0.15f, 0.675f), new Vector2(0.16f, 0.755f), new Vector2(0.23f, 0.785f), new Vector2(0.31f, 0.765f) },
+            new[] { new Vector2(0.75f, 0.52f), new Vector2(0.80f, 0.62f), new Vector2(0.77f, 0.75f), new Vector2(0.84f, 0.71f), new Vector2(0.92f, 0.66f), new Vector2(0.87f, 0.56f) },
+            new[] { new Vector2(0.45f, 0.555f), new Vector2(0.52f, 0.52f), new Vector2(0.60f, 0.55f), new Vector2(0.64f, 0.63f), new Vector2(0.58f, 0.45f), new Vector2(0.555f, 0.385f) },
+            new[] { new Vector2(0.60f, 0.335f), new Vector2(0.64f, 0.27f), new Vector2(0.69f, 0.23f), new Vector2(0.745f, 0.225f), new Vector2(0.765f, 0.275f), new Vector2(0.72f, 0.32f) },
+            new[] { new Vector2(0.82f, 0.205f), new Vector2(0.85f, 0.18f), new Vector2(0.875f, 0.165f), new Vector2(0.905f, 0.15f), new Vector2(0.93f, 0.135f), new Vector2(0.955f, 0.125f) },
+        };
+
+        class Hex
+        {
+            public int index; public StageData s;
+            public Vector3 top;                // the centre of its top face
+            public Transform t;
+            public Material inlay;
+            public bool open, cleared, next;
+            public int stars, chapter;
+            public RectTransform label;
+            public CanvasGroup labelGroup;
+        }
+        readonly List<Hex> hexes = new List<Hex>();
+        Hex HexFor(int index) { foreach (var h in hexes) if (h.index == index) return h; return null; }
+
+        static int tokenAt = -1;               // the stage index Tezca stands on (kept for the session)
+        Transform token;
+        float tokenShown;                      // 0..1: drops in once the land has risen
+        readonly List<int> hops = new List<int>();
+        float hopT; Vector3 hopFrom; int openAfterHops = -1; float openDelay;
+        float squash;
+        RectTransform labelLayer;
+
+        // ---------------------------------------------------------------------
+        // building the board
+        // ---------------------------------------------------------------------
+
+        void BuildBoard()
+        {
+            labelLayer = UI.Fill(UI.Node("HexLabels", root));
+            labelLayer.SetAsFirstSibling();   // under the buttons
+            var stone = RenderKit.Lit(Tex("stone_block_wall"), new Color32(168, 156, 136, 255), 0.22f);
+            RenderKit.Bump(stone, Nrm("stone_block_wall"), 0.6f);
+            var obsidian = RenderKit.Lit(null, new Color32(26, 22, 28, 255), 0.85f);
+            var pebble = RenderKit.Lit(null, new Color32(150, 138, 118, 255), 0.2f);
+            var st = Game.DB.stages;
+            var perChapter = new int[ChapterPath.Length];
+            int nextIndex = -1;
+            for (int i = 0; i < st.Count; i++)
+            {
+                var s = st[i];
+                if (s == null || s.chapter < 0 || s.chapter >= ChapterPath.Length) continue;
+                int k = perChapter[s.chapter]++;
+                if (!chapterOpen[s.chapter] || k >= ChapterPath[s.chapter].Length) continue;
+                var uv = SnapToLand(ChapterPath[s.chapter][k], s.chapter);
+                var h = new Hex { index = i, s = s, chapter = s.chapter, open = Game.IsStageOpen(i), cleared = Game.Save.cleared.Contains(s.id), stars = Game.Stars(s.id) };
+                if (h.open && !h.cleared && nextIndex < 0) { h.next = true; nextIndex = i; }
+                var parent = ChapterGroup(s.chapter);
+                // stand level on the highest ground under the hex; a skirt below hides into any slope
+                float top = 0f;
+                for (int c = 0; c < 7; c++)
+                {
+                    float a = c * Mathf.PI / 3f; float r = c == 6 ? 0f : 0.2f;
+                    float cu = uv.x + Mathf.Cos(a) * r / MapW, cv = uv.y + Mathf.Sin(a) * r / MapH;
+                    top = Mathf.Max(top, Height(cu, cv, Land(cu, cv)));
+                }
+                h.top = new Vector3((uv.x - 0.5f) * MapW, 0.009f + top + 0.07f, (uv.y - 0.5f) * MapH);
+                var go = new GameObject("Hex " + s.id); go.transform.SetParent(parent, false); go.transform.position = new Vector3(h.top.x, 0f, h.top.z);
+                h.t = go.transform;
+                bool boss = s.isBoss;
+                var body = Piece("Body", HexPrism(0.22f, -0.3f, h.top.y, 0.02f), boss ? obsidian : stone, h.t);
+                body.transform.localPosition = Vector3.zero;
+                h.inlay = RenderKit.Lit(null, Color.white, 0.6f, 0.4f);
+                var inl = Piece("Inlay", HexPrism(0.15f, h.top.y - 0.01f, h.top.y + 0.012f, 0.008f), h.inlay, h.t);
+                inl.transform.localPosition = Vector3.zero;
+                PaintHex(h);
+                hexes.Add(h);
+                h.label = MakeLabel(h);
+            }
+            // stepping stones between neighbouring hexes on the map
+            for (int i = 0; i + 1 < hexes.Count; i++)
+            {
+                var a = hexes[i]; var b = hexes[i + 1];
+                var parent = ChapterGroup(b.chapter);
+                for (int k = 1; k <= 3; k++)
+                {
+                    float t = k / 4f;
+                    var p = Vector3.Lerp(a.top, b.top, t);
+                    float pu = p.x / MapW + 0.5f, pv = p.z / MapH + 0.5f;
+                    float f = Land(pu, pv);
+                    var stoneGo = Piece("Step", Meshes.Cylinder(0.045f, 0.03f, 8, 1f), pebble, parent);
+                    stoneGo.transform.position = new Vector3(p.x, 0.009f + (f > 0f ? Height(pu, pv, f) : 0f), p.z);
+                }
+            }
+            if (tokenAt < 0 || HexFor(tokenAt) == null || !HexFor(tokenAt).open) tokenAt = nextIndex >= 0 ? nextIndex : (hexes.Count > 0 ? LastOpen() : -1);
+            BuildToken();
+        }
+
+        int LastOpen() { int best = -1; foreach (var h in hexes) if (h.open) best = h.index; return best; }
+
+        Transform ChapterGroup(int chapter)
+        {
+            foreach (var g in groups) if (g.chapter == chapter) return g.t;
+            return world.transform;
+        }
+
+        /// <summary>A point near the one asked for that is on solid land in the same chapter (the coast is noisy).</summary>
+        static Vector2 SnapToLand(Vector2 want, int chapter)
+        {
+            float m;
+            if (Land(want.x, want.y) >= 0.018f) return want;
+            for (int ring = 1; ring <= 14; ring++)
+                for (int k = 0; k < 12; k++)
+                {
+                    float a = k * Mathf.PI / 6f, r = ring * 0.006f;
+                    var p = want + new Vector2(Mathf.Cos(a) * r / Aspect, Mathf.Sin(a) * r);
+                    if (Land(p.x, p.y) >= 0.018f && Region(p.x, p.y, out m) == chapter) return p;
+                }
+            return want;
+        }
+
+        /// <summary>The colours of a hex: gold inlay once cleared, a jade glow on the next one, dark stone if not open yet; bosses' inlay is red.</summary>
+        void PaintHex(Hex h)
+        {
+            if (h.cleared) { h.inlay.color = new Color32(214, 168, 72, 255); RenderKit.Emit(h.inlay, new Color(0.25f, 0.18f, 0.05f)); }
+            else if (h.next) { h.inlay.color = new Color32(70, 200, 150, 255); RenderKit.Emit(h.inlay, new Color(0.1f, 0.5f, 0.35f)); }
+            else if (h.open) { h.inlay.color = new Color32(120, 170, 150, 255); }
+            else h.inlay.color = new Color32(60, 54, 50, 255);
+            if (h.s.isBoss && !h.cleared) { h.inlay.color = h.open ? new Color32(214, 70, 56, 255) : new Color32(90, 36, 32, 255); if (h.open) RenderKit.Emit(h.inlay, new Color(0.45f, 0.08f, 0.05f)); }
+        }
+
+        /// <summary>A hexagonal prism, flat on top, with a small bevel round the top edge (the carved stone look).</summary>
+        static Mesh HexPrism(float r, float y0, float y1, float bevel)
+        {
+            var v = new List<Vector3>(); var n = new List<Vector3>(); var t = new List<int>();
+            var ring = new Vector3[6]; var inner = new Vector3[6];
+            for (int i = 0; i < 6; i++)
+            {
+                float a = i * Mathf.PI / 3f + Mathf.PI / 6f;
+                ring[i] = new Vector3(Mathf.Cos(a) * r, 0f, Mathf.Sin(a) * r);
+                inner[i] = ring[i] * ((r - bevel) / r);
+            }
+            for (int i = 0; i < 6; i++)
+            {
+                int j = (i + 1) % 6;
+                // side wall
+                var nrm = ((ring[i] + ring[j]) * 0.5f).normalized;
+                int b = v.Count;
+                v.Add(ring[i] + Vector3.up * y0); v.Add(ring[j] + Vector3.up * y0); v.Add(ring[j] + Vector3.up * (y1 - bevel)); v.Add(ring[i] + Vector3.up * (y1 - bevel));
+                for (int k = 0; k < 4; k++) n.Add(nrm);
+                t.Add(b); t.Add(b + 2); t.Add(b + 1); t.Add(b); t.Add(b + 3); t.Add(b + 2);
+                // bevel
+                var bn = (nrm + Vector3.up).normalized;
+                b = v.Count;
+                v.Add(ring[i] + Vector3.up * (y1 - bevel)); v.Add(ring[j] + Vector3.up * (y1 - bevel)); v.Add(inner[j] + Vector3.up * y1); v.Add(inner[i] + Vector3.up * y1);
+                for (int k = 0; k < 4; k++) n.Add(bn);
+                t.Add(b); t.Add(b + 2); t.Add(b + 1); t.Add(b); t.Add(b + 3); t.Add(b + 2);
+            }
+            int c = v.Count; v.Add(Vector3.up * y1); n.Add(Vector3.up);
+            for (int i = 0; i < 6; i++) { v.Add(inner[i] + Vector3.up * y1); n.Add(Vector3.up); }
+            for (int i = 0; i < 6; i++) { t.Add(c); t.Add(c + 1 + (i + 1) % 6); t.Add(c + 1 + i); }
+            var m = new Mesh { name = "Hex" };
+            m.SetVertices(v); m.SetNormals(n); m.SetTriangles(t, 0); m.RecalculateBounds();
+            return m;
+        }
+
+        /// <summary>A small plaque over the hex: the stage number, and its stars once cleared.</summary>
+        RectTransform MakeLabel(Hex h)
+        {
+            var plate = UI.Image(labelLayer, new Color(0.08f, 0.06f, 0.05f, 0.82f), UI.Pill, "Label " + h.s.id);
+            plate.raycastTarget = false;
+            var rt = plate.rectTransform; rt.sizeDelta = new Vector2(h.s.isBoss ? 150 : h.cleared ? 120 : 92, h.cleared ? 62 : 40);
+            var txt = UI.Text(plate.transform, h.s.id + (h.s.isBoss ? "  Boss" : ""), 24, h.open ? (h.next ? (Color)new Color32(120, 236, 190, 255) : UI.Gold) : UI.Mute, TextAnchor.UpperCenter, true, FontStyle.Bold);
+            UI.Fill(txt.rectTransform, 4, 4, 4, 0); txt.raycastTarget = false;
+            if (h.cleared)
+            {
+                string stars = "";
+                for (int i = 0; i < 3; i++) stars += i < h.stars ? "<color=#ffc54a>★</color>" : "<color=#5a4a3a>★</color>";
+                var st = UI.Text(plate.transform, stars, 22, UI.Gold, TextAnchor.LowerCenter);
+                UI.Fill(st.rectTransform, 2, 0, 2, 4); st.raycastTarget = false;
+            }
+            h.labelGroup = plate.gameObject.AddComponent<CanvasGroup>();
+            h.labelGroup.blocksRaycasts = false;
+            return rt;
+        }
+
+        // ---------------------------------------------------------------------
+        // Tezca, the jade game piece
+        // ---------------------------------------------------------------------
+
+        void BuildToken()
+        {
+            if (tokenAt < 0) return;
+            var jade = RenderKit.Lit(null, new Color32(46, 164, 122, 255), 0.88f);
+            RenderKit.Emit(jade, new Color(0.02f, 0.08f, 0.05f));
+            var gold = RenderKit.Lit(null, new Color32(218, 170, 74, 255), 0.7f, 0.9f);
+            token = new GameObject("TezcaPiece").transform;
+            token.SetParent(world.transform, false);
+            var body = new GameObject("Body").transform; body.SetParent(token, false);
+            P(body, "Base", Meshes.Cylinder(0.14f, 0.035f, 24, 1f), gold, 0f);
+            P(body, "Plinth", Meshes.Cylinder(0.115f, 0.03f, 24, 1f), jade, 0.035f);
+            P(body, "Robe", Meshes.Cylinder(0.085f, 0.2f, 16, 1f), jade, 0.065f);
+            P(body, "Sash", Meshes.Cylinder(0.075f, 0.02f, 16, 1f), gold, 0.2f);
+            P(body, "Torso", Meshes.Cylinder(0.068f, 0.1f, 14, 1f), jade, 0.22f);
+            var head = P(body, "Head", Meshes.Blob(0.062f, 14, 21), jade, 0.37f);
+            head.localScale = new Vector3(1f, 1.05f, 1.1f);
+            foreach (var sx in new[] { -1f, 1f })
+            {
+                var ear = P(body, "Ear", Meshes.Pyramid(0.035f, 0.05f), jade, 0.405f);
+                ear.localPosition = new Vector3(sx * 0.045f, 0.405f, -0.01f); ear.localRotation = Quaternion.Euler(0f, 0f, -sx * 18f);
+            }
+            // the feathered crest: a fan of gold blades behind the head
+            for (int i = -2; i <= 2; i++)
+            {
+                var f = P(body, "Feather", Meshes.BevelBox(0.018f, 0.13f, 0.01f, 0.004f, 1f), gold, 0.39f);
+                f.localPosition = new Vector3(0f, 0.39f, -0.045f); f.localRotation = Quaternion.Euler(-12f, 0f, i * 20f);
+            }
+            // a round shield on his left arm, a spear in his right hand
+            var shield = P(body, "Shield", Meshes.Cylinder(0.06f, 0.014f, 18, 1f), gold, 0.23f);
+            shield.localPosition = new Vector3(-0.085f, 0.24f, 0.03f); shield.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            var boss = P(body, "ShieldBoss", Meshes.Cylinder(0.035f, 0.018f, 14, 1f), jade, 0.23f);
+            boss.localPosition = new Vector3(-0.095f, 0.24f, 0.03f); boss.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            var spear = P(body, "Spear", Meshes.Cylinder(0.008f, 0.5f, 6, 1f), gold, 0.06f);
+            spear.localPosition = new Vector3(0.09f, 0.06f, 0.02f);
+            var tip = P(body, "SpearTip", Meshes.Pyramid(0.03f, 0.06f), jade, 0.56f);
+            tip.localPosition = new Vector3(0.09f, 0.55f, 0.02f);
+            token.localScale = Vector3.one * 1.15f;
+            var h = HexFor(tokenAt);
+            token.position = h != null ? h.top + Vector3.up * 0.14f : Vector3.zero;
+            token.gameObject.SetActive(false);
+            tokenShown = 0f;
+        }
+
+        Transform P(Transform parent, string name, Mesh mesh, Material mat, float y)
+        {
+            var go = Piece(name, mesh, mat, parent);
+            go.transform.localPosition = new Vector3(0f, y, 0f);
+            return go.transform;
+        }
+
+        // ---------------------------------------------------------------------
+        // every frame: the token, its hops, the labels, the glow of the next hex
+        // ---------------------------------------------------------------------
+
+        void UpdateBoard(float dt, bool risen)
+        {
+            float time = Time.unscaledTime;
+            // the next stage's inlay breathes
+            foreach (var h in hexes)
+                if (h.next && h.inlay != null) RenderKit.Emit(h.inlay, new Color(0.1f, 0.5f, 0.35f) * (0.6f + 0.6f * Mathf.Sin(time * 2.4f)));
+
+            if (token != null && tokenAt >= 0)
+            {
+                // the piece drops onto the board once the land is up
+                if (risen && tokenShown < 1f)
+                {
+                    if (!token.gameObject.activeSelf) { token.gameObject.SetActive(true); }
+                    tokenShown = Mathf.Min(1f, tokenShown + dt * 2.2f);
+                    if (tokenShown >= 1f) Landing(HexFor(tokenAt));
+                }
+                var cur = HexFor(tokenAt);
+                if (hops.Count > 0)
+                {
+                    var to = HexFor(hops[0]);
+                    hopT += dt / 0.34f;
+                    float k = Mathf.Clamp01(hopT);
+                    var p = Vector3.Lerp(hopFrom, to.top + Vector3.up * 0.14f, k) + Vector3.up * Mathf.Sin(k * Mathf.PI) * 0.38f;
+                    token.position = p;
+                    var dir = to.top - hopFrom; dir.y = 0f;
+                    if (dir.sqrMagnitude > 0.0001f) token.rotation = Quaternion.Slerp(token.rotation, Quaternion.LookRotation(dir), dt * 12f);
+                    if (k >= 1f)
+                    {
+                        tokenAt = hops[0]; hops.RemoveAt(0);
+                        Landing(to);
+                        hopFrom = token.position; hopT = 0f;
+                        if (hops.Count == 0 && openAfterHops >= 0) openDelay = 0.3f;
+                    }
+                    FollowToken(dt);
+                }
+                else if (cur != null)
+                {
+                    // floating over his hex: a slow bob, a gentle turn toward the camera
+                    float drop = 1f - tokenShown;
+                    float bob = Mathf.Sin(time * 2.1f) * 0.028f;
+                    token.position = cur.top + Vector3.up * (0.14f + bob + drop * drop * 1.6f);
+                    var face = cam.transform.position - token.position; face.y = 0f;
+                    if (face.sqrMagnitude > 0.001f) token.rotation = Quaternion.Slerp(token.rotation, Quaternion.LookRotation(face) * Quaternion.Euler(0f, Mathf.Sin(time * 0.7f) * 14f, 0f), dt * 2f);
+                }
+                // a squash on landing, springing back
+                squash = Mathf.MoveTowards(squash, 0f, dt * 4f);
+                float sq = Mathf.Sin(squash * Mathf.PI) * 0.18f;
+                token.localScale = new Vector3(1.15f * (1f + sq), 1.15f * (1f - sq), 1.15f * (1f + sq));
+                if (openDelay > 0f && (openDelay -= dt) <= 0f && openAfterHops >= 0)
+                {
+                    int idx = openAfterHops; openAfterHops = -1;
+                    CampaignScreen.Prepare(Game.DB.stages[idx]);
+                }
+            }
+            PlaceLabels(risen);
+            UpdatePuffs(dt);
+        }
+
+        /// <summary>A landing: a click, a squash and a puff of dust round the hex.</summary>
+        void Landing(Hex h)
+        {
+            if (h == null) return;
+            squash = 1f;
+            AudioManager.I.Sfx("click");
+            Puff(h.top + Vector3.up * 0.01f);
+            Pad.Rumble(0.15f, 0.1f, 0.06f);
+        }
+
+        void FollowToken(float dt)
+        {
+            look = Vector3.Lerp(look, new Vector3(token.position.x, 0f, token.position.z - 0.3f), dt * 2.5f);
+        }
+
+        /// <summary>A tap on the map: the nearest hex under the finger. Open: Tezca hops there (his own hex opens its card);
+        /// not open yet: says which stage comes first.</summary>
+        void TapAt(Vector2 screen)
+        {
+            if (hops.Count > 0 || tokenShown < 1f) return;
+            Hex best = null; float bestD = Screen.height * 0.07f;
+            foreach (var h in hexes)
+            {
+                var sp = cam.WorldToScreenPoint(h.top);
+                if (sp.z <= 0f) continue;
+                float d = (new Vector2(sp.x, sp.y) - screen).magnitude;
+                if (d < bestD) { bestD = d; best = h; }
+            }
+            if (best == null) return;
+            if (!best.open)
+            {
+                var prev = best.index > 0 ? Game.DB.stages[best.index - 1] : null;
+                GameRoot.I.Toast(prev != null ? "Clear " + prev.id + " first" : "Not open yet");
+                AudioManager.I.Sfx("debuff");
+                return;
+            }
+            if (best.index == tokenAt) { AudioManager.I.Sfx("choice"); CampaignScreen.Prepare(best.s); return; }
+            // hop along the path, stage by stage, through the open hexes between
+            hops.Clear();
+            int step = best.index > tokenAt ? 1 : -1;
+            for (int i = tokenAt + step; ; i += step)
+            {
+                var h = HexFor(i);
+                if (h != null && h.open) hops.Add(i);
+                if (i == best.index) break;
+            }
+            hopFrom = token.position; hopT = 0f;
+            openAfterHops = best.index;
+        }
+
+        void PlaceLabels(bool risen)
+        {
+            if (labelLayer == null) return;
+            foreach (var h in hexes)
+            {
+                if (h.label == null) continue;
+                var sp = cam.WorldToScreenPoint(h.top + Vector3.up * 0.02f);
+                bool show = risen && sp.z > 0f && h.t.gameObject.activeInHierarchy;
+                h.labelGroup.alpha = Mathf.MoveTowards(h.labelGroup.alpha, show ? 1f : 0f, Time.unscaledDeltaTime * 3f);
+                Vector2 local;
+                if (sp.z > 0f && RectTransformUtility.ScreenPointToLocalPointInRectangle(labelLayer, new Vector2(sp.x, sp.y), null, out local))
+                    h.label.anchoredPosition = local + new Vector2(0f, -46f);   // just below the hex
+            }
+        }
+
+        // dust puffs: a soft ring that spreads and fades
+        class Puff_ { public Transform t; public Material m; public float age; }
+        readonly List<Puff_> puffs = new List<Puff_>();
+
+        void Puff(Vector3 at)
+        {
+            var m = RenderKit.Unlit(UI.Soft != null ? UI.Soft.texture : null, new Color(0.85f, 0.78f, 0.64f, 0.6f), 3001);
+            var go = Piece("Puff", Meshes.FlatQuad(0.5f), m, world.transform);
+            go.transform.position = at;
+            puffs.Add(new Puff_ { t = go.transform, m = m, age = 0f });
+        }
+
+        void UpdatePuffs(float dt)
+        {
+            for (int i = puffs.Count - 1; i >= 0; i--)
+            {
+                var p = puffs[i];
+                p.age += dt / 0.45f;
+                if (p.age >= 1f) { Object.Destroy(p.t.gameObject); puffs.RemoveAt(i); continue; }
+                p.t.localScale = Vector3.one * (0.6f + p.age * 1.4f);
+                var c = p.m.color; c.a = 0.6f * (1f - p.age); p.m.color = c;
+            }
+        }
+    }
+}

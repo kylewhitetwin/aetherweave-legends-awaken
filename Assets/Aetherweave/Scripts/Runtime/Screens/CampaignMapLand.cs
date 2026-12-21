@@ -118,7 +118,7 @@ namespace Aetherweave
         readonly List<Vector3> lv = new List<Vector3>();
         readonly List<Vector3> ln = new List<Vector3>();
 
-        class Group { public Transform t; public float x; public float k; }
+        class Group { public Transform t; public float x; public float k; public int chapter; }
         readonly List<Group> groups = new List<Group>();   // each chapter's miniatures, popping up together
 
         void BuildLand()
@@ -231,7 +231,7 @@ namespace Aetherweave
                 if (!chapterOpen[c]) continue;
                 var g = new GameObject("Chapter" + (c + 1)).transform;
                 g.SetParent(world.transform, false);
-                groups.Add(new Group { t = g, x = (RegionAt[c].x - 0.5f) * MapW });
+                groups.Add(new Group { t = g, x = (RegionAt[c].x - 0.5f) * MapW, chapter = c });
                 switch (c)
                 {
                     case 0:

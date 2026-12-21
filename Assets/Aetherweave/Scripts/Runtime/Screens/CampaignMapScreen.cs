@@ -40,7 +40,7 @@ namespace Aetherweave
         Vector3 look = new Vector3(0f, 0f, 0.2f);
         float dist = 13.5f;
         const float Pitch = 62f, MinDist = 5f, MaxDist = 15f;
-        bool dragging; Vector2 dragLast; float pinchLast;
+        bool dragging; Vector2 dragLast, dragStart; float pinchLast, dragStartTime;
 
         public override void Build()
         {
@@ -101,6 +101,7 @@ namespace Aetherweave
             BuildRoom();
             BuildParchment();
             BuildLand();
+            BuildBoard();
             UpdateCamera(0f);
         }
 
@@ -122,6 +123,7 @@ namespace Aetherweave
             {
                 unrollLen = 2.8f; unrollTime = 0f; unrolling = true; ApplyUnroll(0f);
                 foreach (var g in groups) g.k = 0f;
+                tokenShown = 0f; if (token != null) token.gameObject.SetActive(false); hops.Clear(); openAfterHops = -1;
                 landWave = contactR; ApplyLand(landWave);
                 skipBtn.gameObject.SetActive(true); AudioManager.I.Sfx("open");
             }, BtnStyle.Dark, 22);
@@ -161,6 +163,7 @@ namespace Aetherweave
             }
             AnimateRoom(dt);
             AnimateMap(Time.unscaledTime);
+            UpdateBoard(dt, !unrolling && landWave >= MapW * 0.5f + 3.4f);
         }
 
         /// <summary>The camera's path: low over the table edge by the rolled parchment, rising and swinging above
@@ -184,6 +187,7 @@ namespace Aetherweave
         void ReadInput(float dt)
         {
             var es = EventSystem.current;
+            if (GameRoot.I.ModalOpen) { dragging = false; return; }   // the stage card is up
             if (Input.touchCount >= 2)
             {
                 var a = Input.GetTouch(0); var b = Input.GetTouch(1);
@@ -198,7 +202,7 @@ namespace Aetherweave
             if (Input.GetMouseButtonDown(0))
             {
                 bool overUi = es != null && (Input.touchCount > 0 ? es.IsPointerOverGameObject(Input.GetTouch(0).fingerId) : es.IsPointerOverGameObject());
-                dragging = !overUi; dragLast = p;
+                dragging = !overUi; dragLast = p; dragStart = p; dragStartTime = Time.unscaledTime;
             }
             if (dragging && down)
             {
@@ -208,6 +212,8 @@ namespace Aetherweave
                 look -= new Vector3(dlt.x, 0f, dlt.y * 1.15f);
                 dragLast = p;
             }
+            // a short touch that hardly moved is a tap on the map
+            if (Input.GetMouseButtonUp(0) && dragging && (p - dragStart).magnitude < Screen.height * 0.02f && Time.unscaledTime - dragStartTime < 0.45f) TapAt(p);
             if (!down) dragging = false;
             float wheel = Input.mouseScrollDelta.y;
             if (Mathf.Abs(wheel) > 0.01f) dist = Mathf.Clamp(dist * (1f - wheel * 0.1f), MinDist, MaxDist);
