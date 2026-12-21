@@ -59,7 +59,8 @@ namespace Aetherweave
             foreach (var bl in Blobs) f = Mathf.Max(f, bl.z - (p - new Vector2(bl.x * Aspect, bl.y)).magnitude);
             foreach (var il in Isles) f = Mathf.Max(f, il.z - (p - new Vector2(il.x * Aspect, il.y)).magnitude);
             // a ragged coast: two octaves of noise, more on the big shapes than you'd notice on the isles
-            f += (Mathf.PerlinNoise(u * 7f + 3.1f, v * 7f + 1.7f) - 0.5f) * 0.05f + (Mathf.PerlinNoise(u * 19f + 8.2f, v * 19f + 4.4f) - 0.5f) * 0.02f;
+            f += (Mathf.PerlinNoise(u * 7f + 3.1f, v * 7f + 1.7f) - 0.5f) * 0.07f + (Mathf.PerlinNoise(u * 19f + 8.2f, v * 19f + 4.4f) - 0.5f) * 0.035f
+               + (Mathf.PerlinNoise(u * 47f + 1.9f, v * 47f + 6.3f) - 0.5f) * 0.016f;   // three octaves: bays, coves and a ragged edge
             // the lake, with the island city in it
             var lk = new Vector2((u - LakeAt.x) * Aspect / LakeRX, (v - LakeAt.y) / LakeRY);
             float lake = (1f - lk.magnitude) * Mathf.Min(LakeRX, LakeRY);
@@ -111,7 +112,7 @@ namespace Aetherweave
                     foreach (var s in stains)
                     {
                         float d = new Vector2((u - s.x) * Aspect, v - s.y).magnitude / s.z;
-                        if (d < 1.1f) { float k = (Mathf.Exp(-Mathf.Pow((d - 1f) / 0.05f, 2f)) * 0.12f + (d < 1f ? 0.04f : 0f)) * s.w; r *= 1f - k * 0.6f; g *= 1f - k * 0.75f; b *= 1f - k; }
+                        if (d < 1.1f) { float k = (Mathf.Exp(-Mathf.Pow((d - 1f) / 0.05f, 2f)) * 0.06f + (d < 1f ? 0.03f : 0f)) * s.w; r *= 1f - k * 0.6f; g *= 1f - k * 0.75f; b *= 1f - k; }
                     }
                     // the land: a faint green-brown wash, its coast inked, a band of hatching inside it, ripples offshore
                     float gx = u * GW - 0.5f, gy = v * GH - 0.5f;
@@ -122,9 +123,23 @@ namespace Aetherweave
                     float dPx = f * pxPerV;   // signed distance to the shore, in pixels (the field is close to a distance)
                     float ink = 0f;
                     float scale = W / 1024f;   // line widths grow with the texture so they look the same
-                    if (f > 0f) { r *= 0.95f; g *= 0.955f; b *= 0.88f; }
+                    // the lake is water inside the land: a wash, no sea ripples
+                    bool inLake = new Vector2((u - LakeAt.x) * Aspect / LakeRX, (v - LakeAt.y) / LakeRY).sqrMagnitude < 1.3f;
+                    if (f > 0f)
+                    {
+                        // land: a warm green-ochre wash, lighter on the rises, so it stands clear of the sea
+                        float hill = Mathf.PerlinNoise(u * 11f + 2f, v * 11f + 9f);
+                        r *= 0.9f + hill * 0.06f; g *= 0.95f + hill * 0.04f; b *= 0.74f + hill * 0.04f;
+                    }
+                    else
+                    {
+                        // sea and lake: a faint blue-green wash, strongest along the shore
+                        float near = Mathf.Clamp01(1f + dPx / (34f * scale));
+                        float k = (inLake ? 0.55f : 0.18f + near * 0.3f);
+                        r *= 1f - 0.16f * k; g *= 1f - 0.04f * k; b *= 1f + 0.02f * k;
+                    }
                     ink = Mathf.Max(ink, 1f - Mathf.Clamp01((Mathf.Abs(dPx) - 0.9f * scale) / (0.9f * scale)));
-                    if (f < 0f)
+                    if (f < 0f && !inLake)
                     {
                         for (int k = 1; k <= 4; k++)
                         {
@@ -309,7 +324,7 @@ namespace Aetherweave
             // a dim key light from above the far side: soft shadows under the roll, the props and (later) the token
             var kg = new GameObject("Key"); kg.transform.SetParent(t, false);
             key = kg.AddComponent<Light>(); key.type = LightType.Directional;
-            key.color = new Color32(255, 214, 170, 255); key.intensity = 0.55f;
+            key.color = new Color32(255, 222, 184, 255); key.intensity = 0.95f;
             kg.transform.rotation = Quaternion.Euler(58f, -28f, 0f);
             RenderKit.SunShadows(key, quality, Settings.BatterySaver, 0.75f);
 

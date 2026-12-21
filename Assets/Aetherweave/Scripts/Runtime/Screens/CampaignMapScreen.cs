@@ -90,12 +90,12 @@ namespace Aetherweave
             renderState = RenderKit.SceneState.Capture(cam);
             RenderKit.CameraFX(cam, quality, false);
             // a dark room: warm candle light on the table, the walls lost in shadow
-            RenderKit.SetAmbient(new Color32(58, 44, 34, 255), new Color32(40, 28, 20, 255), new Color32(16, 11, 8, 255));
+            RenderKit.SetAmbient(new Color32(82, 64, 50, 255), new Color32(56, 42, 32, 255), new Color32(20, 14, 10, 255));   // owner screenshot: the map read too dark
             RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Linear;
             RenderSettings.fogColor = new Color32(14, 10, 8, 255);
             RenderSettings.fogStartDistance = 18f; RenderSettings.fogEndDistance = 40f;
             QualitySettings.pixelLightCount = quality >= 2 ? 6 : quality == 1 ? 4 : 2;
-            post = RenderKit.PostFX(world.transform, new RenderKit.Grade { exposure = 0.15f, contrast = 14f, saturation = 4f, temperature = 12f, bloom = 0.7f, bloomThreshold = 0.9f, vignette = 0.34f }, quality);
+            post = RenderKit.PostFX(world.transform, new RenderKit.Grade { exposure = 0.35f, contrast = 14f, saturation = 4f, temperature = 12f, bloom = 0.7f, bloomThreshold = 0.9f, vignette = 0.34f }, quality);
 
             BuildRoom();
             BuildParchment();
