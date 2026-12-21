@@ -408,7 +408,7 @@ namespace Aetherweave
                 if (x > YX0 - 6f && z > YZ0 - 6f && z < YZ1 + 6f) continue;
                 float th = 5f + (float)rng.NextDouble() * 3f;
                 // stylized models when present (pines further back, toward the mountain), else the code-made tree
-                if (NatureTree(st, new Vector3(x, 0f, z), 520 + k, x < ShoreX - 60f ? th * 1.4f : th, x < ShoreX - 60f)) continue;
+                if (NatureTree(st, new Vector3(x, 0f, z), 520 + k, x < ShoreX - 60f ? th * 1.4f : x > ShoreX - 40f ? th * 1.2f : th, x < ShoreX - 60f, x > ShoreX - 40f)) continue;   // palms along the beach
                 var tree = Piece("Tree", Meshes.Rock(1.8f + (float)rng.NextDouble() * 1.4f, 520 + k, 0.3f), mLeaves, st);
                 tree.transform.position = new Vector3(x, 1.6f, z);
                 Block("Trunk", mBark ?? mWood, st, x - 0.18f, x + 0.18f, 0f, 1.6f, z - 0.18f, z + 0.18f, 1f, false);

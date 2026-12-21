@@ -17,6 +17,7 @@ namespace Aetherweave
 
         static readonly string[] NatureTrees = { "CommonTree_1", "CommonTree_2", "CommonTree_3", "CommonTree_4", "CommonTree_5" };
         static readonly string[] NaturePines = { "Pine_1", "Pine_2", "Pine_3", "Pine_4", "Pine_5" };
+        static readonly string[] NaturePalms = { "ExoticPalmDefalt", "ExoticPalmCurve", "ExoticPalmYoung", "ExoticPalmOld" };   // OpenGameArt "Exotic palms lowpoly style", CC0
         static readonly string[] NaturePlants = { "Plant_1_Big", "Plant_7_Big", "Fern_1", "Bush_Common_Flowers", "Bush_Common" };
 
         static GameObject NatureModel(string name)
@@ -78,9 +79,9 @@ namespace Aetherweave
         }
 
         /// <summary>A stylized tree (broadleaf by default, pine for the far hills), or false if the models aren't there.</summary>
-        bool NatureTree(Transform parent, Vector3 at, int seed, float height, bool pine = false)
+        bool NatureTree(Transform parent, Vector3 at, int seed, float height, bool pine = false, bool palm = false)
         {
-            var list = pine ? NaturePines : NatureTrees;
+            var list = palm ? NaturePalms : pine ? NaturePines : NatureTrees;
             return PlaceNature(list[Mathf.Abs(seed) % list.Length], parent, at, (seed * 47) % 360, height) != null;
         }
     }

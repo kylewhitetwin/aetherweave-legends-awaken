@@ -413,9 +413,46 @@ namespace Aetherweave
             return g;
         }
 
+        /// <summary>A sky dome with an equirectangular upper half mapped on: u round the horizon, v from the horizon (0) to
+        /// the zenith (1), plus a skirt below the horizon at v 0. Seen from inside.</summary>
+        static Mesh SkyDomeUV(float r, int seg, int rings)
+        {
+            var v = new List<Vector3>(); var n = new List<Vector3>(); var uv = new List<Vector2>(); var tri = new List<int>();
+            for (int j = 0; j <= rings; j++)
+            {
+                float t = j / (float)rings, el = t * Mathf.PI * 0.5f;
+                for (int i = 0; i <= seg; i++)
+                {
+                    float a = i * Mathf.PI * 2f / seg;
+                    var p = new Vector3(Mathf.Cos(a) * Mathf.Cos(el), Mathf.Sin(el), Mathf.Sin(a) * Mathf.Cos(el)) * r + new Vector3(0f, -8f, 0f);
+                    v.Add(p); n.Add(-p.normalized); uv.Add(new Vector2(1f - i / (float)seg, t));
+                }
+            }
+            int row = seg + 1, sk = v.Count;
+            for (int i = 0; i <= seg; i++)
+            {
+                float a = i * Mathf.PI * 2f / seg;
+                v.Add(new Vector3(Mathf.Cos(a) * r, -60f, Mathf.Sin(a) * r)); n.Add(Vector3.up); uv.Add(new Vector2(1f - i / (float)seg, 0f));
+            }
+            for (int j = 0; j < rings; j++)
+                for (int i = 0; i < seg; i++)
+                {
+                    int a0 = j * row + i, a1 = (j + 1) * row + i, a2 = (j + 1) * row + i + 1, a3 = j * row + i + 1;
+                    tri.Add(a0); tri.Add(a1); tri.Add(a2); tri.Add(a0); tri.Add(a2); tri.Add(a3);
+                }
+            for (int i = 0; i < seg; i++) { int a0 = sk + i, a1 = i, a2 = i + 1, a3 = sk + i + 1; tri.Add(a0); tri.Add(a1); tri.Add(a2); tri.Add(a0); tri.Add(a2); tri.Add(a3); }
+            var m = new Mesh { name = "SkyDome" };
+            m.SetVertices(v); m.SetNormals(n); m.SetUVs(0, uv); m.SetTriangles(tri, 0); m.RecalculateBounds();
+            return m;
+        }
+
         void BuildSky(Transform root)
         {
-            Piece("Sky", Meshes.Dome(1150f, 40, 14, look.zenith, look.horizon), Unlit(null, Color.white, 1000), root);
+            // a painted sky (owner's art pass, 20 Dec: the hand-painted skybox pack's upper halves, one per time of day) when
+            // present, else the code gradient
+            var skyTex = CityTex.Load(tod == Tod.Night ? "sky_pano_night" : tod == Tod.Dawn ? "sky_pano_dawn" : tod == Tod.Dusk ? "sky_pano_dusk" : "sky_pano_day");
+            if (skyTex != null) { skyTex.wrapMode = TextureWrapMode.Repeat; Piece("Sky", SkyDomeUV(1150f, 64, 16), Unlit(skyTex, Color.white, 1000), root); }
+            else Piece("Sky", Meshes.Dome(1150f, 40, 14, look.zenith, look.horizon), Unlit(null, Color.white, 1000), root);
             var dir = Quaternion.Euler(look.sunPitch, look.sunYaw, 0f) * Vector3.forward;
             var glowPos = -dir * 1050f;
             if (glowPos.y < 55f) glowPos.y = 55f;
@@ -425,7 +462,7 @@ namespace Aetherweave
             {
                 var disc = Piece("MoonDisc", Meshes.Quad(44f, 44f, 0.5f), Unlit(UI.Circle != null ? UI.Circle.texture : null, C(236, 240, 255), 1002), root);
                 disc.transform.position = glowPos * 0.98f; disc.transform.rotation = Quaternion.LookRotation(glowPos);
-                Piece("Stars", Meshes.Stars(1100f, 900, 5), Unlit(Soft, Color.white, 1001), root);
+                if (skyTex == null) Piece("Stars", Meshes.Stars(1100f, 900, 5), Unlit(Soft, Color.white, 1001), root);   // the painted night sky has its own
             }
             // two rings of green peaks, hazier the farther they are (the painted panorama replaces the far ring later)
             Color haze = look.fog;

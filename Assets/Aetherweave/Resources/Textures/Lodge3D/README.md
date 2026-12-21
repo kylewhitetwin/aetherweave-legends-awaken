@@ -27,3 +27,10 @@ From the Lynocs stylized texture pack (CC0, itch.io): tex/nrm_stone_block_wall =
 tex/nrm_stone_paving = Cobble Stone 6, and the new tex/nrm_pool_tile = Tiles 3 (the bathhouse pool floor). The carved
 temple_stone_dark and plaza_stone stay as they were (owner: keep the Aztec carvings on the landmarks). Don't run
 Aetherweave > Graphics > Make Lodge Normal Maps over these: their normal maps come from the pack.
+
+## Stylized pass 3 (installed 20 Dec 2026, owner's picks)
+tex/nrm_plaster_wall = Lynocs Indoor Walls 4 (smooth cream; houses still tint it), tex/nrm_wood_planks = Lynocs Wood
+Planks 3, tex/nrm_grass_chinampa = Game Buffs Grass_37, tex/nrm_roof_red = the new plaster multiplied to a painted red
+(it covers red-painted plaster: shrines, trims), tex_water_lake = Lynocs Water 4. The sky: tex_sky_pano_day / _dawn /
+_dusk / _night are the upper halves of the Free Stylized Hand-Painted Skybox's Cloudy03, Dawn_Cloudy, Sunset_Cloudy and
+Midnight_Stars, 4096x1024, wrapped on the sky dome (`SkyDomeUV`); without them the code gradient returns.

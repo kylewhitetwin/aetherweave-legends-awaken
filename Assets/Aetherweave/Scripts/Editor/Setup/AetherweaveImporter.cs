@@ -52,7 +52,7 @@ namespace Aetherweave.EditorTools
 
         void OnPreprocessTexture()
         {
-            if (assetPath.StartsWith(NatureRoot)) { var nt = (TextureImporter)assetImporter; nt.maxTextureSize = 1024; return; }   // the pack's 4K barks, kept phone-sized
+            if (assetPath.StartsWith(NatureRoot)) { var nt = (TextureImporter)assetImporter; nt.maxTextureSize = 1024; if (assetPath.Contains("TextureMap")) { nt.filterMode = FilterMode.Point; nt.mipmapEnabled = false; } return; }   // the palms' colour palette stays crisp   // the pack's 4K barks, kept phone-sized
             if (assetPath.StartsWith(CityTexRoot))
             {
                 // plain colour textures that repeat: sRGB, mipmaps, anisotropic for floors seen at a low angle
