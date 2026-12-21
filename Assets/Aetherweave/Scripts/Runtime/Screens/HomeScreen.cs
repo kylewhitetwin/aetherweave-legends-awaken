@@ -266,12 +266,12 @@ namespace Aetherweave
 
             companionArt = UI.FadedArt(area, c.GetPortrait(h.costume), c.GetTint(h.costume));
             companionRt = companionArt.rectTransform;
-            UI.Place(companionRt, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 110), new Vector2(760, 760));
+            UI.Place(companionRt, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 70), new Vector2(760, 760));   // owner screenshot: 40 lower, clear of the bubble
             UI.Click(companionArt, Tap, false);
 
             var cream = new Color32(255, 248, 234, 220);   // a little see-through, so the backdrop shows faintly
             var bubble = UI.Image(area, cream, UI.ParchmentTablet, "Bubble");
-            UI.Place(bubble.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -24), new Vector2(760, 150));
+            UI.Place(bubble.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(760, 136));
             // no drop shadow: it would show through the see-through parchment as a grey cast
             UI.Tail(bubble, cream, false);
             UI.Trim(bubble, UI.Sandstone);
@@ -558,7 +558,7 @@ namespace Aetherweave
             float t = Time.unscaledTime;
             hop = Mathf.MoveTowards(hop, 0, Time.unscaledDeltaTime * 2.4f);
             float jump = Mathf.Sin(hop * Mathf.PI) * 26f;
-            companionRt.anchoredPosition = new Vector2(0, 110 + Mathf.Sin(t * 1.4f) * 6f + jump);
+            companionRt.anchoredPosition = new Vector2(0, 70 + Mathf.Sin(t * 1.4f) * 6f + jump);
             if (tipAt > 0 && t > tipAt && !GameRoot.I.ModalOpen) { tipAt = -1; ShowTip(); }
         }
 

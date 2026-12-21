@@ -301,13 +301,13 @@ namespace Aetherweave
             gemsText = Segment(strip.transform, UI.GemIcon, UI.Aether, out gemSeg);
             var gBtn = gemSeg.gameObject.AddComponent<Button>();
             gBtn.transition = Selectable.Transition.None;
-            gBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
+            gBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (Game.Save.gems > 99999) Toast("Aether Gems  " + Game.Save.gems.ToString("N0")); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
             Divider(strip.transform);
             RectTransform goldSeg;
             goldText = Segment(strip.transform, UI.GoldIcon, UI.Gold, out goldSeg);
             var gdBtn = goldSeg.gameObject.AddComponent<Button>();
             gdBtn.transition = Selectable.Transition.None;
-            gdBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
+            gdBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (Game.Save.gold > 99999) Toast("Gold  " + Game.Save.gold.ToString("N0")); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
             // settings (sound lives inside): a drawn gear, in the old sound button's spot
             var gear = UI.Button(row, null, ShowSettings, BtnStyle.Dark);
             UI.Size(gear, phone ? 98 : 58, phone ? 98 : 58);
@@ -344,24 +344,56 @@ namespace Aetherweave
             UI.Size(line, 2, UI.Phone ? 40 : 26);
         }
 
+        /// <summary>Owner screenshot: big amounts ran out of the top bar. Up to 99,999 in full; then 123.4K, 1.2M (tap for the full amount).</summary>
+        public static string Short(int n)
+        {
+            if (n <= 99999) return n.ToString("N0");
+            if (n < 1000000) return (Mathf.Floor(n / 100f) / 10f).ToString("0.0") + "K";
+            return (Mathf.Floor(n / 100000f) / 10f).ToString("0.0") + "M";
+        }
+
+        /// <summary>Owner screenshot: "Campaign" broke into "Campaig / n" (best fit shrinks text only to fit the height,
+        /// so a long word wraps). Each tab's label now stays on one line, made smaller until it fits the tab's width.</summary>
+        bool navFitted;
+        void FitNavLabels()
+        {
+            bool all = navButtons.Count > 0;
+            foreach (var kv in navButtons)
+            {
+                if (kv.Key == ScreenId.Account || kv.Key == ScreenId.Home || kv.Value == null) continue;
+                var bt = kv.Value.GetComponentInChildren<Text>(true);
+                if (bt == null) continue;
+                float w = bt.rectTransform.rect.width;
+                if (w < 20f) { all = false; continue; }   // not laid out yet
+                bt.resizeTextForBestFit = false;
+                bt.horizontalOverflow = HorizontalWrapMode.Overflow;
+                int max = UI.Phone ? 27 : 22;
+                bt.fontSize = max;
+                while (bt.fontSize > 14 && bt.preferredWidth > w) bt.fontSize--;
+            }
+            navFitted = all;
+        }
+
         public void RefreshTopBar()
         {
             if (Game.Save == null || gemsText == null) return;
-            gemsText.text = Game.Save.gems.ToString("N0");
+            gemsText.text = Short(Game.Save.gems);
             staminaText.text = Account.Stamina + "/" + Account.MaxStamina;
             playerText.text = Game.Save.playerName + "\n<size=" + (UI.Phone ? 21 : 17) + "><color=#e3b341>Lv " + Account.Level + "</color></size>";
             var comp = Account.AvatarHero();
             avatar.sprite = comp != null ? comp.portrait : null;
             avatar.color = comp != null ? Color.white : Color.clear;
-            goldText.text = Game.Save.gold.ToString("N0");
+            goldText.text = Short(Game.Save.gold);
+            FitNavLabels();
             // TEST MODE (remove before release): a red badge just under the top bar while it's on
             if (testBadge == null && topBar != null)
             {
                 var tb = UI.Image(topBar, new Color(0.78f, 0.12f, 0.1f, 0.95f), UI.Pill, "TestBadge");
                 testBadge = tb.rectTransform;
-                UI.Place(testBadge, new Vector2(0.5f, 0), new Vector2(0.5f, 1), new Vector2(0, -6), new Vector2(220, 36));
+                // owner screenshot: in the middle it covered the home speech bubble; now a small tag under the player plate
+                UI.Place(testBadge, new Vector2(0, 0), new Vector2(0, 0.5f), new Vector2(34, 0), new Vector2(150, 28));
                 tb.raycastTarget = false;
-                var tt = UI.Text(tb.transform, "TEST MODE", 20, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                var tt = UI.Text(tb.transform, "TEST MODE", 16, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
                 UI.Fill(tt.rectTransform); tt.raycastTarget = false;
             }
             if (testBadge != null) testBadge.gameObject.SetActive(TestMode.On);
@@ -998,6 +1030,7 @@ namespace Aetherweave
                 else if (Pad.B) Story.OnKey(KeyCode.Escape);
             }
             TestMode.TopUp();   // TEST MODE (remove before release)
+            if (!navFitted) FitNavLabels();   // once the top bar has its size
             if (current != null) current.Update();
             staminaTick -= Time.unscaledDeltaTime;
             if (staminaTick <= 0 && staminaText != null && Game.Save != null)
