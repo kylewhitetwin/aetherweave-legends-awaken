@@ -268,12 +268,12 @@ namespace Aetherweave
             {
                 var b = new Bean();
                 var root = new GameObject("Bean"); root.transform.SetParent(world.transform, false);
-                var body = Piece("BeanBody", Meshes.Blob(0.1f, 14, 30 + i), beanMat, root.transform);   // owner screenshot: they read as specks
+                var body = Piece("BeanBody", Meshes.Blob(0.2f, 16, 30 + i), beanMat, root.transform);   // owner: twice as big, then twice again
                 body.transform.localScale = new Vector3(1f, 0.55f, 1.6f);
-                var dot = Piece("BeanDot", Meshes.Disc(0.04f, 14, 1f), dotMat, root.transform);
-                dot.transform.localPosition = new Vector3(0f, 0.056f, 0f);
+                var dot = Piece("BeanDot", Meshes.Disc(0.08f, 16, 1f), dotMat, root.transform);
+                dot.transform.localPosition = new Vector3(0f, 0.111f, 0f);
                 b.t = root.transform;
-                b.t.position = rest + new Vector3(((float)rng.NextDouble() - 0.5f) * 0.8f, MatTop + 0.054f, ((float)rng.NextDouble() - 0.5f) * 0.8f);
+                b.t.position = rest + new Vector3(((float)rng.NextDouble() - 0.5f) * 1.4f, MatTop + 0.11f, ((float)rng.NextDouble() - 0.5f) * 1.4f);
                 b.t.rotation = Quaternion.Euler(0f, (float)rng.NextDouble() * 360f, rng.Next(2) == 0 ? 0f : 180f);
                 beans.Add(b);
             }
@@ -288,7 +288,7 @@ namespace Aetherweave
         static Vector3 BeanSpot(Vector3 p)
         {
             float sx = p.x < 0f ? -1f : 1f, sz = p.z < 0f ? -1f : 1f;
-            return new Vector3(sx * Mathf.Clamp(Mathf.Abs(p.x), 2.3f, 6f), 0f, sz * Mathf.Clamp(Mathf.Abs(p.z), 2.3f, 6f));
+            return new Vector3(sx * Mathf.Clamp(Mathf.Abs(p.x), 2.7f, 5.6f), 0f, sz * Mathf.Clamp(Mathf.Abs(p.z), 2.7f, 5.6f));
         }
 
         /// <summary>Throw the beans: as many show their dot as the squares he will move (five at most).</summary>
@@ -303,8 +303,8 @@ namespace Aetherweave
             {
                 var b = beans[i];
                 b.from = b.t.position; b.rotFrom = b.t.rotation;
-                var off = Random.insideUnitCircle * 0.7f;
-                b.to = spot + new Vector3(off.x, MatTop + 0.054f, off.y);
+                var off = Random.insideUnitCircle * 1.0f;
+                b.to = spot + new Vector3(off.x, MatTop + 0.11f, off.y);
                 bool dot = order[i] < marked;
                 b.rotTo = Quaternion.Euler(0f, Random.Range(0f, 360f), dot ? 0f : 180f);
                 b.axis = Random.onUnitSphere; b.spin = Random.Range(540f, 1080f);
