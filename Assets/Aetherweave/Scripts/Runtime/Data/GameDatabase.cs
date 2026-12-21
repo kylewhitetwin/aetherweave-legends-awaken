@@ -71,7 +71,18 @@ namespace Aetherweave
         [Range(0f, 1f)] public float homeMusicVolume = 0.75f;
         [Tooltip("The Wild Bazaar's music. Empty: Resources/Music/shop, else the home music.")]
         public AudioClip shopMusic;
+        [Tooltip("Battle music. Resources/Music/battle (the owner's track, kept out of git) plays instead when it's there.")]
         public AudioClip battleMusic;
+        AudioClip battleOverride; bool battleLooked;
+        /// <summary>The battle music: Resources/Music/battle if present (overrides the slot, like the home music), else the Battle Music slot.</summary>
+        public AudioClip BattleMusic
+        {
+            get
+            {
+                if (!battleLooked) { battleOverride = Resources.Load<AudioClip>("Music/battle"); battleLooked = true; }
+                return battleOverride != null ? battleOverride : battleMusic;
+            }
+        }
         [Tooltip("Campaign battle music by chapter (an empty slot uses Battle Music).")]
         public List<AudioClip> chapterBattleMusic = new List<AudioClip>();
         [Tooltip("Music for campaign boss stages and trial battles.")]
@@ -82,7 +93,8 @@ namespace Aetherweave
         {
             if (s == null) return null;
             if (s.isBoss && bossMusic != null) return bossMusic;
-            return s.chapter >= 0 && s.chapter < chapterBattleMusic.Count ? chapterBattleMusic[s.chapter] : null;
+            var c = s.chapter >= 0 && s.chapter < chapterBattleMusic.Count ? chapterBattleMusic[s.chapter] : null;
+            return c == null || c == battleMusic ? BattleMusic : c; // a chapter slot left on the default uses the (overridable) battle music
         }
         public AudioClip storyMusic;
         [Tooltip("The lodge's music (Interact screens). Empty: Resources/Music/lodge, else the home music.")]

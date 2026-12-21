@@ -193,8 +193,8 @@ namespace Aetherweave
             if (db == null || string.IsNullOrEmpty(key)) return null;
             key = key.Trim();
             string k = key.ToLowerInvariant();
-            if (k == "battle") return db.battleMusic;
-            if (k == "boss") return db.bossMusic != null ? db.bossMusic : db.battleMusic;
+            if (k == "battle") return db.BattleMusic;
+            if (k == "boss") return db.bossMusic != null ? db.bossMusic : db.BattleMusic;
             if (k == "story") return db.storyMusic;
             if (k == "home") return db.HomeMusic;
             if (k == "stage") return db.StageMusic(stage);
@@ -202,7 +202,7 @@ namespace Aetherweave
             {
                 int n;
                 if (int.TryParse(k.Substring(8), out n) && n >= 1 && n <= db.chapterBattleMusic.Count && db.chapterBattleMusic[n - 1] != null) return db.chapterBattleMusic[n - 1];
-                return db.battleMusic;
+                return db.BattleMusic;
             }
             if (k.StartsWith("res:"))
             {

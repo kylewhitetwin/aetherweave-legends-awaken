@@ -106,7 +106,7 @@ namespace Aetherweave
             switch (t)
             {
                 case MusicTrack.Home: return db.HomeMusic;
-                case MusicTrack.Battle: return db.battleMusic;
+                case MusicTrack.Battle: return db.BattleMusic;
                 case MusicTrack.Story: return db.storyMusic;
             }
             return null;
