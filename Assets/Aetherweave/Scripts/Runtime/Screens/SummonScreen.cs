@@ -558,17 +558,47 @@ namespace Aetherweave
         /// and (for character summons) the aether thread running behind the cards. The forge burns ember instead.</summary>
         /// <summary>A hero you didn't have yet, or any 5-star: a warm glow breathes around his card and a gleam runs across it.</summary>
         /// <summary>
-        /// Turns one result card over (owner, 21 Dec: slower). A 5-star holds a beat first, its spot glowing, then lands
+        /// Turns one result card over (owner, 21 Dec: slower). A 4-star gets a shorter, silver version. A 5-star holds a beat first, its spot glowing, then lands
         /// with a punch: a gold flash, a ring and a glyph wheel bursting out from it, the cards shaking, and a heavy buzz.
         /// </summary>
         static IEnumerator RevealCard(RectTransform o, RectTransform grid, Transform c, int rarity)
         {
             if (c == null) yield break;
-            if (rarity < 5)
+            if (rarity < 4)
             {
-                AudioManager.I.Sfx(rarity > 3 ? "reveal" + rarity : "flip");
+                AudioManager.I.Sfx("flip");
                 UI.Tween(0.42f, k => { if (c != null) c.localScale = new Vector3(UI.EaseOutBack(k), 1, 1); });
                 yield return new WaitForSecondsRealtime(0.22f);
+                yield break;
+            }
+            if (rarity == 4)
+            {
+                // in between (owner, 21 Dec): a short silver glow, a slower turn with a small swell, a light ring, a light buzz
+                var sc = UI.Silver4;
+                float w4 = ((RectTransform)c).rect.width * grid.localScale.x;
+                var g4 = UI.Image(o, new Color(sc.r, sc.g, sc.b, 0f), UI.Soft, "Gather4");
+                g4.raycastTarget = false;
+                g4.rectTransform.position = c.position;
+                yield return UI.TweenRoutine(0.3f, k =>
+                {
+                    if (g4 == null) return;
+                    g4.color = new Color(sc.r, sc.g, sc.b, 0.55f * k);
+                    g4.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(w4 * 0.6f, w4 * 1.4f, k);
+                });
+                AudioManager.I.Sfx("reveal4");
+                Haptics.Ultimate();
+                UI.Tween(0.55f, k => { if (c != null) c.localScale = new Vector3(UI.EaseOutBack(k), 1, 1) * Mathf.Lerp(1.1f, 1f, k); });
+                var r4 = UI.Image(o, new Color(sc.r, sc.g, sc.b, 0.8f), UI.Ring, "Ring4");
+                r4.raycastTarget = false;
+                r4.rectTransform.position = c.position;
+                yield return UI.TweenRoutine(0.5f, k =>
+                {
+                    if (r4 != null) { r4.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(w4, w4 * 2.2f, Mathf.Sqrt(k)); r4.color = new Color(sc.r, sc.g, sc.b, 0.8f * (1 - k)); }
+                    if (g4 != null) g4.color = new Color(sc.r, sc.g, sc.b, 0.55f * (1 - k));
+                });
+                if (r4 != null) Object.Destroy(r4.gameObject);
+                if (g4 != null) Object.Destroy(g4.gameObject);
+                yield return new WaitForSecondsRealtime(0.08f);
                 yield break;
             }
             // the pause: a gold glow gathers where the card will turn
