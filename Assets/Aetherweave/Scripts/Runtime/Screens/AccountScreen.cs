@@ -54,7 +54,7 @@ namespace Aetherweave
             var quick = Widgets.Row(left, 62, 12);
             UI.Size(UI.Button(quick, "Rename", Rename, BtnStyle.Dark, 22), 170, 58);
             UI.Size(UI.Button(quick, "Copy player ID", () => { GUIUtility.systemCopyBuffer = Account.PlayerId; GameRoot.I.Toast("Player ID " + Account.PlayerId + " copied"); }, BtnStyle.Dark, 22), 230, 58);
-            UI.Size(UI.Button(quick, "Home companion", () => GameRoot.I.Navigate(ScreenId.Interact), BtnStyle.Dark, 22), 230, 58);
+            // (owner, 21 Dec: no Home companion button here; it is chosen on Home)
             UI.Size(UI.Button(quick, "Weaver's Codex", TutorialCoach.ShowCodex, BtnStyle.Gold, 22), 240, 58);
             int lvl, into, need;
             Account.Progress(out lvl, out into, out need);
