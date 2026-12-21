@@ -1177,7 +1177,13 @@ namespace Aetherweave
             {
                 bool played = false;
                 yield return PlayUltimateVideo(video, ok => played = ok);
-                if (played) yield break;
+                if (played)
+                {
+                    // shown once this mission (Skip counts): later ultimates use the drawn cut-in, and the clip is freed
+                    ultShown.Add(u.hero.id);
+                    video.Dispose(); ultVideos.Remove(u.hero.id);
+                    yield break;
+                }
             }
             // no voice here: the ultimate lines live in the ultimate videos only (owner, 20 Dec)
             if (u == null || !u.isHero || (u.hero != null && !u.hero.ultimate.playCutIn)) { AudioManager.I.Sfx("ult"); yield return Wait(0.3f); yield break; }
@@ -1229,15 +1235,21 @@ namespace Aetherweave
         // ---------- ultimate videos ----------
 
         readonly Dictionary<string, UltimateCinematic> ultVideos = new Dictionary<string, UltimateCinematic>();
+        // owner, 21 Dec: each hero's video plays only the first time he uses his ultimate in a mission; after that, the
+        // quick drawn cut-in. Retrying the same mission (after a loss) doesn't bring the videos back; winning it, or
+        // starting a different one, does. Static, so it outlives the screen being rebuilt for a Retry.
+        static readonly HashSet<string> ultShown = new HashSet<string>();
+        static string ultShownMission;
 
         /// <summary>Loads the ultimate video of each hero on the team who has one, so it plays without a wait.</summary>
         void PrepareUltimateVideos()
         {
             DisposeUltimateVideos();
+            if (ultShownMission != StageLabel) { ultShown.Clear(); ultShownMission = StageLabel; }   // a different mission: everyone's videos again
             if (!Settings.UltimateVideos) return;
             foreach (var u in eng.heroes)
             {
-                if (u == null || u.hero == null || ultVideos.ContainsKey(u.hero.id)) continue;
+                if (u == null || u.hero == null || ultVideos.ContainsKey(u.hero.id) || ultShown.Contains(u.hero.id)) continue;   // already shown this mission: not even loaded
                 var c = UltimateCinematic.Prepare(u.hero.id);
                 if (c != null) ultVideos[u.hero.id] = c;
             }
@@ -1359,6 +1371,7 @@ namespace Aetherweave
             ended = true;
             SetActionsVisible(false);
             Banner(won ? "Victory" : "Defeat", false);
+            if (won) ultShownMission = null;   // mission over: the next one (even this stage again) shows the videos again
             AudioManager.I.Sfx(won ? "victory" : "defeat");
             if (won)
             {

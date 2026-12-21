@@ -713,7 +713,7 @@ namespace Aetherweave
             SettingsHeader(pg, "Summons");
             CycleRow(pg, "Summon intros", "Each hero's own cinematic when you summon him (4- and 3-star repeats skip it). Skip jumps to his name card.", new[] { "Always", "New heroes only", "Off" }, Settings.SummonIntros, v => Settings.SummonIntros = v);
             SettingsHeader(pg, "Battle");
-            ToggleRow(pg, "Ultimate videos", "Every hero's ultimate plays its own video. Skip cuts it short.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
+            ToggleRow(pg, "Ultimate videos", "Each hero's ultimate video plays the first time he uses it in a mission. Skip cuts it short.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
             SettingsHeader(pg, "Phone");
             ToggleRow(pg, "Vibration", android ? "Buzz on hits, ultimates, 5-stars and taps." : "Works on Android phones.", Settings.Vibration, v => { Settings.Vibration = v; if (v) Haptics.Big(); });
             ToggleRow(pg, "Notifications", android ? "Stamina full, new day, event ending." : "Works on Android phones.", Settings.Notifications, v => Settings.Notifications = v);
