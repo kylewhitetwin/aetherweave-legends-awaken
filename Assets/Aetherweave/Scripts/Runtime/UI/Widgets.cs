@@ -45,6 +45,7 @@ namespace Aetherweave
                 UI.Fill(frame.rectTransform, -2, -2, -2, -2);
                 frame.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
                 if (maxed && painted == UI.CardFrameMax) MaxFrameFX.Attach(frame);   // shine and glints
+                else if (!locked && painted == UI.CardFrame(5) && c.rarity >= 5) MaxFrameFX.AttachGold(frame);   // 5-star gold: a softer shine
                 CardBadges(root, c, owned, locked, selected, isNew, showLevel, true);
                 return onClick != null ? UI.Click(root, onClick) : null;
             }

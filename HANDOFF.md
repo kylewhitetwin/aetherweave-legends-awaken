@@ -275,6 +275,8 @@ The plot, cast and plans live in the Claude Doc **"Aetherweave story bible — n
 ## Max ascension frame (20 Dec 2026, owner-approved)
 
 - `Resources/UI/Relic/card_frame_max.png` (owner's art; the pasted sun's grey box and side seams cleaned and blended) replaces a hero's card frame once `Ascension.FullyMaxed` (owned, 5-star tier, last rank; born 5-star or climbed). `UI.CardFrameFor(c)` picks it; other heroes keep their birth-rarity frame (owner: frames don't follow a climbed tier).
+- Hero page: every hero shows his painted card frame (3:4, centred in the old 620 slot; no pennants; stars on the nameplate; View art inside the window): birth-rarity bronze/silver/gold, the max frame once fully ascended, darkened while not recruited.
+- 5-star gold frames get a softer shine (`MaxFrameFX.AttachGold`, masked by `card_frame_5_fx.png`, no glints) on cards, results and the hero page; 3- and 4-star frames don't shine.
 - `UI/MaxFrameFX.cs`: a warm white-gold shine sweeps the frame every 4.2 s (0.9 s), masked by `card_frame_max_fx.png` (the frame with the nameplate cut out: no shine or glints on the dark nameplate), and glints (`sparkle.png`) twinkle at 10 fixed border spots, the bottom-left one in the corner. On hero cards (lists, pickers), the battle results and the hero page (the portrait becomes the 3:4 max frame centred in its slot, no pennants, stars on the nameplate, View art inside the window); in 3D battle the max frame shows plain.
 
 ## Rarity colours (20 Dec 2026, owner-approved)

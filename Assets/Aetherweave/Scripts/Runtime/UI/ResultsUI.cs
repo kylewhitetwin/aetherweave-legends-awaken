@@ -201,7 +201,7 @@ namespace Aetherweave
                     art.rectTransform.offsetMin = art.rectTransform.offsetMax = Vector2.zero;
                     var fi = UI.Image(card.transform, Color.white, frame, "Frame");
                     UI.Fill(fi.rectTransform, -2, -2, -2, -2);
-                    if (frame == UI.CardFrameMax) MaxFrameFX.Attach(fi);
+                    if (frame == UI.CardFrameMax) MaxFrameFX.Attach(fi); else if (pr.c.rarity >= 5) MaxFrameFX.AttachGold(fi);
                     card.color = new Color(0, 0, 0, 0);
                 }
                 else UI.Fill(art.rectTransform, 6, 6, 6, 6);

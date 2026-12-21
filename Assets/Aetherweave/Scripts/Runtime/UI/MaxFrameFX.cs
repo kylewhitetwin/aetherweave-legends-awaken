@@ -8,6 +8,7 @@ namespace Aetherweave
     /// frame every few seconds, and small four-point glints twinkle at fixed spots on the border, two or three at a time.
     /// Neither touches the portrait or the dark nameplate: the shine is masked by card_frame_max_fx (the frame with the
     /// nameplate cut out) and the glint spots all sit on the border. Not used in battle (the frame shows there plain).
+    /// The 5-star gold frame gets a softer shine of its own and no glints (owner, 20 Dec): AttachGold.
     /// </summary>
     public class MaxFrameFX : MonoBehaviour
     {
@@ -25,20 +26,33 @@ namespace Aetherweave
         Image bandImg;
         Image[] glints;
         float[] next;
-        float offset;
+        float offset, shineAlpha = 0.55f;
+        bool withGlints = true;
+        Sprite maskSprite;
 
         /// <summary>Adds the effect over a painted max frame image (the frame fills the card).</summary>
         public static void Attach(Image frame)
         {
             if (frame == null || UI.CardFrameMaxFx == null || frame.GetComponent<MaxFrameFX>() != null) return;
-            frame.gameObject.AddComponent<MaxFrameFX>().Build();
+            var fx = frame.gameObject.AddComponent<MaxFrameFX>();
+            fx.maskSprite = UI.CardFrameMaxFx;
+            fx.Build();
+        }
+
+        /// <summary>The 5-star gold frame: a softer shine, no glints.</summary>
+        public static void AttachGold(Image frame)
+        {
+            if (frame == null || UI.CardFrame5Fx == null || frame.GetComponent<MaxFrameFX>() != null) return;
+            var fx = frame.gameObject.AddComponent<MaxFrameFX>();
+            fx.maskSprite = UI.CardFrame5Fx; fx.shineAlpha = 0.28f; fx.withGlints = false;
+            fx.Build();
         }
 
         void Build()
         {
             offset = Random.Range(0f, ShineEvery);
             // the shine: a rotated soft band inside a mask shaped like the frame (nameplate cut out)
-            var mask = UI.Image(transform, Color.white, UI.CardFrameMaxFx, "ShineMask");
+            var mask = UI.Image(transform, Color.white, maskSprite, "ShineMask");
             mask.raycastTarget = false;
             UI.Fill(mask.rectTransform, 0, 0, 0, 0);
             mask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
@@ -48,9 +62,9 @@ namespace Aetherweave
             band.anchorMin = band.anchorMax = new Vector2(0.5f, 0.5f);
             band.localRotation = Quaternion.Euler(0, 0, -28f);
             // the glints, over the frame (not masked: they may sparkle a touch past its edge)
-            glints = new Image[Spots.Length];
-            next = new float[Spots.Length];
-            for (int i = 0; i < Spots.Length; i++)
+            glints = new Image[withGlints ? Spots.Length : 0];
+            next = new float[glints.Length];
+            for (int i = 0; i < glints.Length; i++)
             {
                 var g = UI.Image(transform, new Color(Warm.r, Warm.g, Warm.b, 0f), UI.Sparkle, "Glint");
                 g.raycastTarget = false;
@@ -73,7 +87,7 @@ namespace Aetherweave
                 float k = c / ShineTime;
                 band.sizeDelta = new Vector2(size.x * 0.24f, (size.x + size.y) * 1.2f);
                 band.anchoredPosition = Vector2.Lerp(new Vector2(-size.x * 0.85f, -size.y * 0.35f), new Vector2(size.x * 0.85f, size.y * 0.35f), k);
-                bandImg.color = new Color(Warm.r, Warm.g, Warm.b, 0.55f * Mathf.Sin(k * Mathf.PI));
+                bandImg.color = new Color(Warm.r, Warm.g, Warm.b, shineAlpha * Mathf.Sin(k * Mathf.PI));
             }
             else if (bandImg.color.a > 0f) bandImg.color = new Color(Warm.r, Warm.g, Warm.b, 0f);
 
