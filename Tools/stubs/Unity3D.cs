@@ -5,7 +5,7 @@ namespace UnityEngine.Rendering { public enum IndexFormat { UInt16, UInt32 } }
 namespace UnityEngine {
 public class Material:Object{ public void SetOverrideTag(string k,string v){} public Shader shader; public void SetVector(string n,Vector4 v){} public void EnableKeyword(string k){} public MaterialGlobalIlluminationFlags globalIlluminationFlags;  public Material(Shader s){} public Material(Material m){} public Color color; public Texture mainTexture; public int renderQueue; public Vector2 mainTextureScale, mainTextureOffset; public void SetFloat(string n,float v){} public void SetColor(string n,Color c){} public void SetTexture(string n,Texture t){} }
 public class Shader:Object{ public static void SetGlobalTexture(string n,Texture t){}  public static Shader Find(string n){return null;} public bool isSupported; }
-public class Mesh:Object{ public Rendering.IndexFormat indexFormat; public void SetVertices(List<Vector3> v){} public void SetNormals(List<Vector3> v){} public void SetUVs(int c,List<Vector2> v){} public void SetColors(List<Color> v){} public void SetTriangles(List<int> t,int s){} public void RecalculateBounds(){} }
+public class Mesh:Object{ public Rendering.IndexFormat indexFormat; public int subMeshCount; public void MarkDynamic(){} public void SetVertices(List<Vector3> v){} public void SetNormals(List<Vector3> v){} public void SetUVs(int c,List<Vector2> v){} public void SetColors(List<Color> v){} public void SetTriangles(List<int> t,int s){} public void RecalculateBounds(){} }
 public class MeshFilter:Component{ public Mesh sharedMesh, mesh; }
 public class Renderer:Component{ public Material material, sharedMaterial; public Material[] sharedMaterials; public Bounds bounds; public bool enabled; }
 public class MeshRenderer:Renderer{}

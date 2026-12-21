@@ -12,6 +12,10 @@ namespace Aetherweave
         {
             var content = UI.Scroll(root, 18, 36);
             int power = Game.TeamPower();
+            // owner, 21 Dec: the 3D mission select, built beside this one. Beta 1: the war room map; beta 2: the patolli board (next)
+            var betas = Widgets.Row(content, 76, 18);
+            UI.Size(UI.Button(betas, "Campaign menu 3D beta", () => GameRoot.I.Navigate(ScreenId.CampaignMap3D), BtnStyle.Gold, 26), 420, 70);
+            UI.Size(UI.Button(betas, "Campaign menu 3D beta 2", () => GameRoot.I.Toast("Beta 2, the patolli board, comes after the war room"), BtnStyle.Dark, 26), 420, 70);
             Widgets.Header(content, "Campaign", "Team power " + power.ToString("N0") + ". First clears award " + Game.DB.battle.firstClearGems + " Aether Gems and double hero EXP, and can unlock new features.");
             var stages = Game.DB.stages;
             int chapters = 0;
