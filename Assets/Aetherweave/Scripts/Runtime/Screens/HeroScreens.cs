@@ -349,7 +349,7 @@ namespace Aetherweave
                 sn.anchorMin = sn.anchorMax = new Vector2(side, 1); sn.anchoredPosition = new Vector2(x, -18);
             }
             var st = AscensionUI.Stars(frame.transform, c, 38);
-            if (maxed) UI.Place(st, new Vector2(0.5f, 0.1f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(5 * 39, 38));   // on the nameplate
+            if (maxed) UI.Place(st, new Vector2(0.5f, 0.13f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(5 * 39, 38));   // centred on the nameplate, above its gem
             else UI.Place(st, new Vector2(0, 0), new Vector2(0, 0), new Vector2(22, 20), new Vector2(c.rarity * 39, 38));
             // tap the art: he says his next line (the bubble below) with a little bounce; View art opens the art viewer
             int cos = own ? h.costume : 0;
