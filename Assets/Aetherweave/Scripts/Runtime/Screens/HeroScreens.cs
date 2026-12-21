@@ -322,14 +322,26 @@ namespace Aetherweave
             }, BtnStyle.Dark, 22);
             UI.Place(backBtn.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -24), new Vector2(220, 52));
 
-            var frame = UI.Image(root, new Color32(33, 27, 23, 255), UI.Rounded, "Frame");
-            UI.Place(frame.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -96), new Vector2(620, 620));
-            AscensionUI.Border(frame, c, 4);
-            Widgets.RarityFrame(frame, c.rarity, !own);
+            // a fully ascended hero shows the max-ascension card frame (3:4, centred in the same slot) with its shine and glints
+            bool maxed = own && UI.CardFrameMax != null && Ascension.FullyMaxed(c);
+            var frame = UI.Image(root, maxed ? new Color(0, 0, 0, 0) : (Color)new Color32(33, 27, 23, 255), UI.Rounded, "Frame");
+            if (maxed) UI.Place(frame.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40 + 77.5f, -96), new Vector2(465, 620));
+            else UI.Place(frame.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -96), new Vector2(620, 620));
+            if (!maxed) { AscensionUI.Border(frame, c, 4); Widgets.RarityFrame(frame, c.rarity, !own); }
             var art = Widgets.PortraitBox(frame.transform, c.GetPortrait(own ? h.costume : 0), c.GetTint(own ? h.costume : 0));
-            UI.Fill(art.rectTransform, 10, 10, 10, 10);
-            // the shrine: sun medallions on the top corners with red tassel banners hanging beneath
-            foreach (var side in new[] { 0f, 1f })
+            if (maxed)
+            {
+                var wdw = Widgets.FrameWindow;
+                art.rectTransform.anchorMin = new Vector2(wdw.x, wdw.y); art.rectTransform.anchorMax = new Vector2(wdw.z, wdw.w);
+                art.rectTransform.offsetMin = art.rectTransform.offsetMax = Vector2.zero;
+                var mf = UI.Image(frame.transform, Color.white, UI.CardFrameMax, "MaxFrame");
+                mf.raycastTarget = false;
+                UI.Fill(mf.rectTransform, 0, 0, 0, 0);
+                MaxFrameFX.Attach(mf);
+            }
+            else UI.Fill(art.rectTransform, 10, 10, 10, 10);
+            // the shrine: sun medallions on the top corners with red tassel banners hanging beneath (the max frame has its own sun)
+            if (!maxed) foreach (var side in new[] { 0f, 1f })
             {
                 float x = side < 0.5f ? 20f : -20f;
                 Relic.Pennant(frame.transform, new Vector2(side, 1), new Vector2(x, -30), new Vector2(38, 170));
@@ -337,7 +349,8 @@ namespace Aetherweave
                 sn.anchorMin = sn.anchorMax = new Vector2(side, 1); sn.anchoredPosition = new Vector2(x, -18);
             }
             var st = AscensionUI.Stars(frame.transform, c, 38);
-            UI.Place(st, new Vector2(0, 0), new Vector2(0, 0), new Vector2(22, 20), new Vector2(c.rarity * 39, 38));
+            if (maxed) UI.Place(st, new Vector2(0.5f, 0.1f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(5 * 39, 38));   // on the nameplate
+            else UI.Place(st, new Vector2(0, 0), new Vector2(0, 0), new Vector2(22, 20), new Vector2(c.rarity * 39, 38));
             // tap the art: he says his next line (the bubble below) with a little bounce; View art opens the art viewer
             int cos = own ? h.costume : 0;
             UI.Click(art, () =>
@@ -349,7 +362,8 @@ namespace Aetherweave
                 UI.Tween(0.28f, k => { if (at != null) { float b = 1f + 0.05f * Mathf.Sin(k * Mathf.PI); at.localScale = new Vector3(b, b, 1); } });
             }, false);
             var view = UI.Button(frame.transform, "View art", () => ArtViewer.Show(c, cos), BtnStyle.Dark, 20);
-            UI.Place(view.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-14, 16), new Vector2(150, 48));
+            if (maxed) UI.Place(view.GetComponent<RectTransform>(), new Vector2(Widgets.FrameWindow.z, Widgets.FrameWindow.y), new Vector2(1, 0), new Vector2(-8, 8), new Vector2(150, 48));   // inside the window, clear of the nameplate
+            else UI.Place(view.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-14, 16), new Vector2(150, 48));
             // previous / next hero in the list you came from
             // idle motion on the art (the inner image breathes inside the frame mask)
             if (art.transform.childCount > 0) art.transform.GetChild(0).gameObject.AddComponent<IdleBreath>();
