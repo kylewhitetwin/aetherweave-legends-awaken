@@ -115,6 +115,7 @@ namespace Aetherweave
         Mesh landMesh;
         int landW, landH;
         float[] landHeight;              // full height per vertex
+        int[] landRegion;                // the chapter each vertex belongs to (a newly reached one rises on its own)
         readonly List<Vector3> lv = new List<Vector3>();
         readonly List<Vector3> ln = new List<Vector3>();
 
@@ -127,6 +128,7 @@ namespace Aetherweave
             landH = Mathf.RoundToInt(landW / Aspect);
             int W = landW + 1, H = landH + 1;
             landHeight = new float[W * H];
+            landRegion = new int[W * H];
             var fs = new float[W * H];
             var uvs = new List<Vector2>();
             for (int j = 0; j < H; j++)
@@ -136,6 +138,7 @@ namespace Aetherweave
                     float f = Land(u, v);
                     fs[j * W + i] = f;
                     landHeight[j * W + i] = Height(u, v, f);
+                    float mg; landRegion[j * W + i] = Region(u, v, out mg);
                     lv.Add(new Vector3((u - 0.5f) * MapW, 0f, (v - 0.5f) * MapH));
                     ln.Add(Vector3.up);
                     uvs.Add(new Vector2(u, v));
@@ -188,7 +191,8 @@ namespace Aetherweave
                 {
                     int idx = j * W + i;
                     var p = lv[idx];
-                    p.y = x > R - 0.12f ? -0.06f : 0.009f + landHeight[idx] * (k + bounce * (landHeight[idx] > 0.05f ? 1f : 0f));
+                    float rk = Revealing(landRegion[idx]) ? Mathf.SmoothStep(0f, 1f, revealRise) * (1f + Mathf.Sin(revealRise * Mathf.PI) * 0.08f) : 1f;
+                    p.y = x > R - 0.12f ? -0.06f : 0.009f + landHeight[idx] * rk * (k + bounce * (landHeight[idx] > 0.05f ? 1f : 0f));
                     lv[idx] = p;
                 }
             }
@@ -198,6 +202,7 @@ namespace Aetherweave
             foreach (var g in groups)
             {
                 float k = Mathf.Clamp01((R - g.x - 0.9f) / 0.9f);
+                if (Revealing(g.chapter)) k = Mathf.Clamp01((revealRise - 0.45f) / 0.55f);   // a new chapter's miniatures pop once its land is up
                 float s = k <= 0f ? 0f : k >= 1f ? 1f : 1f + Mathf.Sin(k * Mathf.PI) * 0.18f;
                 if (g.k <= 0f && k > 0f) AudioManager.I.Sfx("flip");   // a papery pop as each chapter stands up
                 g.k = k;

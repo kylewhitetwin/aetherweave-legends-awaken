@@ -85,7 +85,24 @@ namespace Aetherweave
         static Texture2D ParchmentTexture(int quality)
         {
             if (parchTex != null && parchQuality == quality && parchMask == OpenMask()) return parchTex;   // again only when the quality or the reached chapters change
-            int W = quality >= 2 ? 1792 : quality == 1 ? 1408 : 1024, H = Mathf.RoundToInt(W / Aspect);   // painted once a run (about a second on a phone at High)
+            int W, H;
+            var px = PaintParchment(quality, out W, out H);
+            if (parchTex != null) Object.Destroy(parchTex);
+            parchTex = new Texture2D(W, H, TextureFormat.RGBA32, true);
+            parchTex.SetPixels32(px);
+            parchTex.Apply(true, true);   // mipmaps, then let the CPU copy go
+            parchTex.wrapMode = TextureWrapMode.Clamp;
+            parchTex.anisoLevel = quality >= 1 ? 4 : 1;
+            parchQuality = quality; parchMask = OpenMask();
+            return parchTex;
+        }
+
+        static int PaintSize(int quality) { return quality >= 2 ? 1792 : quality == 1 ? 1408 : 1024; }
+
+        /// <summary>Paints the map for the chapters now reached (chapterOpen): about a second on a phone at High.</summary>
+        static Color32[] PaintParchment(int quality, out int W, out int H)
+        {
+            W = PaintSize(quality); H = Mathf.RoundToInt(W / Aspect);
             // the land on a coarse grid; its shore distance in texture pixels comes from the field and its slope
             int GW = 320, GH = Mathf.RoundToInt(GW / Aspect);
             var field = new float[GW * GH];
@@ -184,14 +201,7 @@ namespace Aetherweave
                     px[y * W + x] = new Color32((byte)Mathf.Clamp(r, 0, 255), (byte)Mathf.Clamp(g, 0, 255), (byte)Mathf.Clamp(b, 0, 255), 255);
                 }
             }
-            if (parchTex != null) Object.Destroy(parchTex);
-            parchTex = new Texture2D(W, H, TextureFormat.RGBA32, true);
-            parchTex.SetPixels32(px);
-            parchTex.Apply(true, true);   // mipmaps, then let the CPU copy go
-            parchTex.wrapMode = TextureWrapMode.Clamp;
-            parchTex.anisoLevel = quality >= 1 ? 4 : 1;
-            parchQuality = quality; parchMask = OpenMask();
-            return parchTex;
+            return px;
         }
 
         /// <summary>The back of the paper: plain aged parchment, no ink (it shows on the outside of the roll).</summary>
@@ -261,7 +271,7 @@ namespace Aetherweave
             go.transform.SetParent(world.transform, false);
             go.AddComponent<MeshFilter>().sharedMesh = parchMesh;
             var mr = go.AddComponent<MeshRenderer>();
-            var mFront = RenderKit.Lit(ParchmentTexture(quality), Color.white, 0.16f);
+            var mFront = RenderKit.Lit(revealTex != null && revealPhase > 0 ? revealTex : ParchmentTexture(quality), Color.white, 0.16f);
             mapMaterial = mFront;   // the land's relief wears the same paper
             mFront.mainTexture.wrapMode = TextureWrapMode.Clamp;
             var mBack = RenderKit.Lit(ParchmentBack(), new Color(0.95f, 0.92f, 0.86f), 0.1f);

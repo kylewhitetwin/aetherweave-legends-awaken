@@ -61,6 +61,7 @@ namespace Aetherweave
         {
             if (world != null) Object.Destroy(world);
             world = null;
+            if (revealTex != null && revealPhase != 5) Object.Destroy(revealTex);   // left before the reveal finished: it plays again next time
             if (post != null) Object.Destroy(post);
             if (cam != null)
             {
@@ -98,6 +99,7 @@ namespace Aetherweave
             post = RenderKit.PostFX(world.transform, new RenderKit.Grade { exposure = 0.35f, contrast = 14f, saturation = 4f, temperature = 12f, bloom = 0.7f, bloomThreshold = 0.9f, vignette = 0.34f }, quality);
 
             ReadProgress();   // which chapters are drawn and raised
+            PrepareReveal();  // any chapter reached since the last visit inks itself in
             BuildRoom();
             BuildParchment();
             BuildLand();
@@ -111,7 +113,7 @@ namespace Aetherweave
 
         void BuildHud()
         {
-            var back = UI.Button(root, "‹ Campaign", () => GameRoot.I.Navigate(ScreenId.Campaign), BtnStyle.Dark, 26);
+            var back = UI.Button(root, "‹ Campaign", LeaveToCampaign, BtnStyle.Dark, 26);
             UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(230, 70));
             var title = UI.Text(root, "War Room  ·  3D beta", 30, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Place(title.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -22), new Vector2(700, 60));
@@ -128,6 +130,18 @@ namespace Aetherweave
                 skipBtn.gameObject.SetActive(true); AudioManager.I.Sfx("open");
             }, BtnStyle.Dark, 22);
             UI.Place(again.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 24), new Vector2(220, 60));
+            if (TestMode.On)
+            {
+                // testing only: forget the furthest chapter reached, so it inks itself in again
+                var ink = UI.Button(root, "Test: ink in", () =>
+                {
+                    int open = OpenMask(), top = 0;
+                    for (int c = 0; c < chapterOpen.Length; c++) if (chapterOpen[c]) top = c;
+                    PlayerPrefs.SetInt(SeenKey, open & ~(1 << top)); PlayerPrefs.Save();
+                    GameRoot.I.Navigate(ScreenId.CampaignMap3D);
+                }, BtnStyle.Dark, 22);
+                UI.Place(ink.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-260, 24), new Vector2(200, 60));
+            }
         }
 
         // =====================================================================
@@ -158,12 +172,13 @@ namespace Aetherweave
             {
                 // the land keeps rising for a moment after the paper lies flat, out to the far edge
                 if (landWave < MapW * 0.5f + 3.4f) { landWave += dt * 6f; ApplyLand(landWave); }
-                ReadInput(dt);
+                // a newly reached chapter inks itself in (it has the camera meanwhile)
+                if (!UpdateReveal(dt, landWave >= MapW * 0.5f + 3.4f)) ReadInput(dt);
                 UpdateCamera(1f);
             }
             AnimateRoom(dt);
             AnimateMap(Time.unscaledTime);
-            UpdateBoard(dt, !unrolling && landWave >= MapW * 0.5f + 3.4f);
+            UpdateBoard(dt, !unrolling && landWave >= MapW * 0.5f + 3.4f && (revealPhase == 0 || revealPhase == 5));   // the piece and labels wait for any reveal
         }
 
         /// <summary>The camera's path: low over the table edge by the rolled parchment, rising and swinging above

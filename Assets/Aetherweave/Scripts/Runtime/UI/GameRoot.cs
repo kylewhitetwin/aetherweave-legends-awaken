@@ -410,6 +410,10 @@ namespace Aetherweave
 
         public void Navigate(ScreenId id, object arg = null)
         {
+            // a battle started from the war room comes back to it (CampaignMapScreen.returnToMap); going anywhere
+            // but a battle or the war room ends that
+            if (id == ScreenId.Campaign && CampaignMapScreen.returnToMap) id = ScreenId.CampaignMap3D;
+            else if (id != ScreenId.Battle && id != ScreenId.CampaignMap3D) CampaignMapScreen.returnToMap = false;
             // features open as the campaign goes on: a locked screen says which stage opens it
             var need = Unlocks.ForScreen(id, arg);
             if (need.HasValue && !Unlocks.Has(need.Value)) { Unlocks.Gate(need.Value); return; }
@@ -972,7 +976,7 @@ namespace Aetherweave
                 case ScreenId.Event:
                 case ScreenId.Tower:
                 case ScreenId.Dungeon: Navigate(ScreenId.Events); return true;
-                case ScreenId.CampaignMap3D: Navigate(ScreenId.Campaign); return true;
+                case ScreenId.CampaignMap3D: CampaignMapScreen.LeaveToCampaign(); return true;
                 default: Navigate(ScreenId.Home); return true;
             }
         }
