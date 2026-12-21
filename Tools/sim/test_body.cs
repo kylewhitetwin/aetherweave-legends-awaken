@@ -322,4 +322,10 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   mh.stars=4; bool tier4=Ascension.FullyMaxed(CH["reyn"]) && CH["reyn"].rarity<5;
   Check(!mxBefore && mxAfter && !tier4,"the max frame is for fully ascended 5-star-tier heroes only");
   mh.stars=os; mh.awakening=oa; }
+{ // stat bars: the ceiling is above any hero at max level without gear, and a level-40 hero isn't full
+  int ca=HeroDetailScreen.StatCeiling(1), cd=HeroDetailScreen.StatCeiling(2), cs=HeroDetailScreen.StatCeiling(3);
+  Console.WriteLine("stat ceilings ATK "+ca+" DEF "+cd+" SPD "+cs+" (from "+HeroDetailScreen.StatCeiling(4)+")");
+  int ma=0, md=0; foreach(var ch in db.characters){ var m=Game.BaseStats(ch,db.battle,db.battle.maxLevel,0,0,0); ma=Math.Max(ma,m.atk); md=Math.Max(md,m.def); }
+  Console.WriteLine("best level-40 no ascension ATK "+ma+" DEF "+md);
+  Check(ca>ma && cd>md && cs>0,"stat bars have room above a level-40 hero"); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

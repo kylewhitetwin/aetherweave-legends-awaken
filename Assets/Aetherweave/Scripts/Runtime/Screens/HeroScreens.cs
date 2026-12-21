@@ -530,10 +530,15 @@ namespace Aetherweave
                 UI.Size(lv, -1, compact ? 40 : 44);
                 Widgets.Bar(p, h.xp / (float)cfg.XpNeed(h.level), UI.Gold, 14); // EXP is gold
             }
-            StatRow(p, "HP", s.hp, 3200, compact);
-            StatRow(p, "ATK", s.atk, 420, compact);
-            StatRow(p, "DEF", s.def, 260, compact);
-            StatRow(p, "SPD", s.spd, 140, compact);
+            // bars (owner, 20 Dec): measured against the game's real ceiling for that stat; gold is what his level gives,
+            // the stat's own colour is what ascension, bond and gear add on top. HP is a number only, with "+X from gear".
+            int lvl = h != null ? h.level : 1;
+            var lvOnly = Game.BaseStats(c, cfg, lvl, 0, 0, 0);
+            var noGear = h != null ? Game.BaseStats(c, cfg, h.level, h.awakening, h.bond, h.stars) : lvOnly;
+            StatRow(p, "HP", s.hp, 0, 0, Color.clear, compact, s.hp - noGear.hp);
+            StatRow(p, "ATK", s.atk, lvOnly.atk, StatCeiling(1), new Color32(222, 74, 58, 255), compact);
+            StatRow(p, "DEF", s.def, lvOnly.def, StatCeiling(2), new Color32(70, 140, 230, 255), compact);
+            StatRow(p, "SPD", s.spd, lvOnly.spd, StatCeiling(3), new Color32(86, 196, 104, 255), compact, 0, StatCeiling(4));
         }
 
         void StatsTab(RectTransform p, HeroSave h)
@@ -588,15 +593,59 @@ namespace Aetherweave
             }
         }
 
-        static void StatRow(Transform p, string label, int value, int max, bool compact = false)
+        static int[] statCeil;
+        /// <summary>
+        /// The top of the stat bars (1 ATK, 2 DEF, 3 SPD): the best any hero reaches at max level, full ascension (5-star tier,
+        /// last rank) and max bond, plus room for gear (+20%, SPD +8), rounded up. Worked out once from the roster.
+        /// </summary>
+        public static int StatCeiling(int stat)
+        {
+            if (statCeil == null)
+            {
+                var cfg = Game.DB.battle;
+                int top = Game.DB.gacha != null ? Game.DB.gacha.MaxAscension(5) : 15;
+                int a = 1, d = 1, sp = 1, slow = 999;
+                foreach (var ch in Game.DB.characters)
+                {
+                    if (ch == null) continue;
+                    var m = Game.BaseStats(ch, cfg, cfg.maxLevel, top, 5, 5);
+                    a = Mathf.Max(a, m.atk); d = Mathf.Max(d, m.def); sp = Mathf.Max(sp, m.spd);
+                    slow = Mathf.Min(slow, Game.BaseStats(ch, cfg, 1, 0, 0, 0).spd);
+                }
+                // index 4: where the SPD bar starts (speeds sit close together, so it starts just under the slowest hero)
+                statCeil = new[] { 0, Mathf.CeilToInt(a * 1.2f / 50f) * 50, Mathf.CeilToInt(d * 1.2f / 50f) * 50, Mathf.CeilToInt((sp + 8) / 10f) * 10,
+                                   Mathf.Max(0, Mathf.FloorToInt((slow - 10) / 10f) * 10) };
+            }
+            return statCeil[Mathf.Clamp(stat, 0, 4)];
+        }
+
+        /// <summary>A stat row: icon, name, the bar (gold to his level's value, then lapColor to his full value, against
+        /// ceiling) and the number. ceiling 0 = no bar (HP), with "+gear from gear" beside the number when gear is above 0.</summary>
+        static void StatRow(Transform p, string label, int value, int baseValue, int ceiling, Color lapColor, bool compact = false, int gear = 0, int floor = 0)
         {
             var row = Widgets.Row(p, compact ? 40 : 34, compact ? 10 : 14);
             var icon = label == "HP" ? UI.StatHp : label == "ATK" ? UI.StatAtk : label == "DEF" ? UI.StatDef : label == "SPD" ? UI.StatSpd : null;
             if (icon != null) { var ic = UI.Image(row, Color.white, icon, "Icon"); ic.preserveAspect = true; UI.Size(ic, 34, 34); }
             var l = UI.Text(row, label, 24, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold); UI.Size(l, 80, 34);
             var holder = UI.Node("BarHolder", row); UI.Size(holder, compact ? 100 : 300, 14, 1);   // the bar stretches across the panel; the number sits at the right edge
-            var bar = Widgets.Bar(holder, value / (float)max, UI.Gold, 14);
-            UI.Fill(bar.transform.parent.GetComponent<RectTransform>());
+            if (ceiling > 0)
+            {
+                // the full value in the stat's colour underneath, his level's share in gold on top
+                float span = Mathf.Max(1f, ceiling - floor);
+                var lap = Widgets.Bar(holder, (value - floor) / span, lapColor, 14);
+                UI.Fill(lap.transform.parent.GetComponent<RectTransform>());
+                var gold = UI.Image(lap.transform.parent, UI.Gold, UI.White, "Base");
+                gold.type = Image.Type.Filled; gold.fillMethod = Image.FillMethod.Horizontal;
+                gold.fillAmount = Mathf.Clamp01((Mathf.Min(baseValue, value) - floor) / span);
+                gold.raycastTarget = false;
+                var shade = gold.gameObject.AddComponent<UIGradient>(); shade.top = Color.white; shade.bottom = new Color(0.7f, 0.7f, 0.7f, 1f);
+                UI.Fill(gold.rectTransform, 4, 3, 4, 3);
+            }
+            else if (gear > 0)
+            {
+                var g = UI.Text(holder, "+" + gear + " from gear", 20, UI.Mute, TextAnchor.MiddleRight, false, FontStyle.Italic);
+                UI.Fill(g.rectTransform, 0, -10, 0, -10);
+            }
             var v = UI.Text(row, value.ToString(), 26, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold); UI.Size(v, compact ? 76 : 100, 34);
             var gap = UI.Node("Gap", row); UI.Size(gap, 6, 34);
         }
