@@ -54,8 +54,7 @@ namespace Aetherweave
         {
             labelLayer = UI.Fill(UI.Node("HexLabels", root));
             labelLayer.SetAsFirstSibling();   // under the buttons
-            var stone = RenderKit.Lit(Tex("stone_block_wall"), new Color32(168, 156, 136, 255), 0.22f);
-            RenderKit.Bump(stone, Nrm("stone_block_wall"), 0.6f);
+            var stone = RenderKit.Lit(null, new Color32(190, 180, 160, 255), 0.3f);   // pale carved limestone (the wall texture read orange)
             var obsidian = RenderKit.Lit(null, new Color32(26, 22, 28, 255), 0.85f);
             var pebble = RenderKit.Lit(null, new Color32(150, 138, 118, 255), 0.2f);
             var st = Game.DB.stages;
@@ -72,14 +71,16 @@ namespace Aetherweave
                 if (h.open && !h.cleared && nextIndex < 0) { h.next = true; nextIndex = i; }
                 var parent = ChapterGroup(s.chapter);
                 // stand level on the highest ground under the hex; a skirt below hides into any slope
+                // owner screenshot: on slopes they stood up like towers. Now at the ground's average under the hex,
+                // a low tile; the skirt below still hides into the slope
                 float top = 0f;
                 for (int c = 0; c < 7; c++)
                 {
                     float a = c * Mathf.PI / 3f; float r = c == 6 ? 0f : 0.2f;
                     float cu = uv.x + Mathf.Cos(a) * r / MapW, cv = uv.y + Mathf.Sin(a) * r / MapH;
-                    top = Mathf.Max(top, Height(cu, cv, Land(cu, cv)));
+                    top += Height(cu, cv, Land(cu, cv)) / 7f;
                 }
-                h.top = new Vector3((uv.x - 0.5f) * MapW, 0.009f + top + 0.07f, (uv.y - 0.5f) * MapH);
+                h.top = new Vector3((uv.x - 0.5f) * MapW, 0.009f + top + 0.045f, (uv.y - 0.5f) * MapH);
                 var go = new GameObject("Hex " + s.id); go.transform.SetParent(parent, false); go.transform.position = new Vector3(h.top.x, 0f, h.top.z);
                 h.t = go.transform;
                 bool boss = s.isBoss;
@@ -140,7 +141,7 @@ namespace Aetherweave
             if (h.cleared) { h.inlay.color = new Color32(214, 168, 72, 255); RenderKit.Emit(h.inlay, new Color(0.25f, 0.18f, 0.05f)); }
             else if (h.next) { h.inlay.color = new Color32(70, 200, 150, 255); RenderKit.Emit(h.inlay, new Color(0.1f, 0.5f, 0.35f)); }
             else if (h.open) { h.inlay.color = new Color32(120, 170, 150, 255); }
-            else h.inlay.color = new Color32(60, 54, 50, 255);
+            else h.inlay.color = new Color32(104, 98, 90, 255);   // slate, not a black hole
             if (h.s.isBoss && !h.cleared) { h.inlay.color = h.open ? new Color32(214, 70, 56, 255) : new Color32(90, 36, 32, 255); if (h.open) RenderKit.Emit(h.inlay, new Color(0.45f, 0.08f, 0.05f)); }
         }
 
@@ -212,34 +213,40 @@ namespace Aetherweave
             token = new GameObject("TezcaPiece").transform;
             token.SetParent(world.transform, false);
             var body = new GameObject("Body").transform; body.SetParent(token, false);
-            P(body, "Base", Meshes.Cylinder(0.14f, 0.035f, 24, 1f), gold, 0f);
-            P(body, "Plinth", Meshes.Cylinder(0.115f, 0.03f, 24, 1f), jade, 0.035f);
-            P(body, "Robe", Meshes.Cylinder(0.085f, 0.2f, 16, 1f), jade, 0.065f);
-            P(body, "Sash", Meshes.Cylinder(0.075f, 0.02f, 16, 1f), gold, 0.2f);
-            P(body, "Torso", Meshes.Cylinder(0.068f, 0.1f, 14, 1f), jade, 0.22f);
-            var head = P(body, "Head", Meshes.Blob(0.062f, 14, 21), jade, 0.37f);
+            // a slim standing figure (owner screenshot: the robe read as a bell): base, legs, belted tunic, arms, head
+            P(body, "Base", Meshes.Cylinder(0.13f, 0.035f, 24, 1f), gold, 0f);
+            P(body, "Plinth", Meshes.Cylinder(0.105f, 0.025f, 24, 1f), jade, 0.035f);
+            foreach (var sx in new[] { -1f, 1f })
+            {
+                var leg = P(body, "Leg", Meshes.Cylinder(0.022f, 0.13f, 8, 1f), jade, 0.06f); leg.localPosition = new Vector3(sx * 0.03f, 0.06f, 0f);
+                var arm = P(body, "Arm", Meshes.Cylinder(0.018f, 0.12f, 8, 1f), jade, 0.2f); arm.localPosition = new Vector3(sx * 0.068f, 0.3f, 0f);
+                arm.localRotation = Quaternion.Euler(0f, 0f, 180f + sx * 14f);   // hanging down from the shoulder
+            }
+            P(body, "Tunic", Meshes.Cylinder(0.06f, 0.12f, 14, 1f), jade, 0.18f);
+            P(body, "Belt", Meshes.Cylinder(0.058f, 0.02f, 14, 1f), gold, 0.19f);
+            P(body, "Chest", Meshes.Cylinder(0.055f, 0.07f, 14, 1f), jade, 0.28f);
+            P(body, "Collar", Meshes.Cylinder(0.05f, 0.015f, 14, 1f), gold, 0.345f);
+            var head = P(body, "Head", Meshes.Blob(0.05f, 14, 21), jade, 0.4f);
             head.localScale = new Vector3(1f, 1.05f, 1.1f);
             foreach (var sx in new[] { -1f, 1f })
             {
-                var ear = P(body, "Ear", Meshes.Pyramid(0.035f, 0.05f), jade, 0.405f);
-                ear.localPosition = new Vector3(sx * 0.045f, 0.405f, -0.01f); ear.localRotation = Quaternion.Euler(0f, 0f, -sx * 18f);
+                var ear = P(body, "Ear", Meshes.Pyramid(0.03f, 0.045f), jade, 0.43f);
+                ear.localPosition = new Vector3(sx * 0.038f, 0.43f, -0.01f); ear.localRotation = Quaternion.Euler(0f, 0f, -sx * 18f);
             }
-            // the feathered crest: a fan of gold blades behind the head
             for (int i = -2; i <= 2; i++)
             {
-                var f = P(body, "Feather", Meshes.BevelBox(0.018f, 0.13f, 0.01f, 0.004f, 1f), gold, 0.39f);
-                f.localPosition = new Vector3(0f, 0.39f, -0.045f); f.localRotation = Quaternion.Euler(-12f, 0f, i * 20f);
+                var f = P(body, "Feather", Meshes.BevelBox(0.016f, 0.12f, 0.01f, 0.004f, 1f), gold, 0.41f);
+                f.localPosition = new Vector3(0f, 0.41f, -0.04f); f.localRotation = Quaternion.Euler(-12f, 0f, i * 20f);
             }
-            // a round shield on his left arm, a spear in his right hand
-            var shield = P(body, "Shield", Meshes.Cylinder(0.06f, 0.014f, 18, 1f), gold, 0.23f);
-            shield.localPosition = new Vector3(-0.085f, 0.24f, 0.03f); shield.localRotation = Quaternion.Euler(0f, 0f, 90f);
-            var boss = P(body, "ShieldBoss", Meshes.Cylinder(0.035f, 0.018f, 14, 1f), jade, 0.23f);
-            boss.localPosition = new Vector3(-0.095f, 0.24f, 0.03f); boss.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            var shield = P(body, "Shield", Meshes.Cylinder(0.055f, 0.014f, 18, 1f), gold, 0.25f);
+            shield.localPosition = new Vector3(-0.085f, 0.26f, 0.03f); shield.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            var boss = P(body, "ShieldBoss", Meshes.Cylinder(0.032f, 0.018f, 14, 1f), jade, 0.25f);
+            boss.localPosition = new Vector3(-0.095f, 0.26f, 0.03f); boss.localRotation = Quaternion.Euler(0f, 0f, 90f);
             var spear = P(body, "Spear", Meshes.Cylinder(0.008f, 0.5f, 6, 1f), gold, 0.06f);
             spear.localPosition = new Vector3(0.09f, 0.06f, 0.02f);
             var tip = P(body, "SpearTip", Meshes.Pyramid(0.03f, 0.06f), jade, 0.56f);
             tip.localPosition = new Vector3(0.09f, 0.55f, 0.02f);
-            token.localScale = Vector3.one * 1.15f;
+            token.localScale = Vector3.one * 1.0f;
             var h = HexFor(tokenAt);
             token.position = h != null ? h.top + Vector3.up * 0.14f : Vector3.zero;
             token.gameObject.SetActive(false);
@@ -304,7 +311,7 @@ namespace Aetherweave
                 // a squash on landing, springing back
                 squash = Mathf.MoveTowards(squash, 0f, dt * 4f);
                 float sq = Mathf.Sin(squash * Mathf.PI) * 0.18f;
-                token.localScale = new Vector3(1.15f * (1f + sq), 1.15f * (1f - sq), 1.15f * (1f + sq));
+                token.localScale = new Vector3(1f + sq, 1f - sq, 1f + sq);
                 if (openDelay > 0f && (openDelay -= dt) <= 0f && openAfterHops >= 0)
                 {
                     int idx = openAfterHops; openAfterHops = -1;

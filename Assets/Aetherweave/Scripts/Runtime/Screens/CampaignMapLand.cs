@@ -280,6 +280,11 @@ namespace Aetherweave
                 Mini("PyramidTier", Meshes.Box(w, 0.06f, w, 1f), stone, g, new Vector3(c.x, y + i * 0.06f, c.z));
             }
             Mini("Shrine", Meshes.Box(0.07f, 0.06f, 0.07f, 1f), red, g, new Vector3(c.x, y + 0.24f, c.z));
+            // the lake's water, under the shore's edge (owner screenshot: bare paper there read as a raised disc)
+            var water = RenderKit.Lit(null, new Color32(70, 128, 132, 255), 0.92f);
+            var lake = Piece("LakeWater", Meshes.Disc(1f, 40, 1f), water, world.transform);
+            lake.transform.position = new Vector3(c.x, 0.0065f, c.z);
+            lake.transform.localScale = new Vector3(LakeRX * MapH * 1.12f, 1f, LakeRY * MapH * 1.12f);
             Mini("Crest", Meshes.Pyramid(0.06f, 0.05f), gold, g, new Vector3(c.x, y + 0.3f, c.z));
             var rng = new System.Random(11);
             for (int i = 0; i < 14; i++)
