@@ -32,7 +32,7 @@ namespace Aetherweave
         int quality;
 
         // the unroll: 0 = rolled up at the left edge, 1 = flat
-        float unroll, unrollTime, unrollLen;
+        float unroll, unrollTime, unrollLen, landWave;
         bool unrolling;
         Button skipBtn;
 
@@ -53,7 +53,7 @@ namespace Aetherweave
             unrollLen = unrolledThisSession ? 0.55f : 2.8f;
             unrolledThisSession = true;
             unroll = 0f; unrollTime = 0f; unrolling = true;
-            ApplyUnroll(0f);
+            ApplyUnroll(0f); landWave = contactR; ApplyLand(landWave);
             AudioManager.I.Sfx("open");
         }
 
@@ -97,8 +97,10 @@ namespace Aetherweave
             QualitySettings.pixelLightCount = quality >= 2 ? 6 : quality == 1 ? 4 : 2;
             post = RenderKit.PostFX(world.transform, new RenderKit.Grade { exposure = 0.35f, contrast = 14f, saturation = 4f, temperature = 12f, bloom = 0.7f, bloomThreshold = 0.9f, vignette = 0.34f }, quality);
 
+            ReadProgress();   // which chapters are drawn and raised
             BuildRoom();
             BuildParchment();
+            BuildLand();
             UpdateCamera(0f);
         }
 
@@ -119,6 +121,8 @@ namespace Aetherweave
             var again = UI.Button(root, "Unroll again", () =>
             {
                 unrollLen = 2.8f; unrollTime = 0f; unrolling = true; ApplyUnroll(0f);
+                foreach (var g in groups) g.k = 0f;
+                landWave = contactR; ApplyLand(landWave);
                 skipBtn.gameObject.SetActive(true); AudioManager.I.Sfx("open");
             }, BtnStyle.Dark, 22);
             UI.Place(again.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 24), new Vector2(220, 60));
@@ -139,6 +143,7 @@ namespace Aetherweave
                 // eases out like a heavy roll losing speed; the last stretch settles
                 float e = 1f - Mathf.Pow(1f - k, 2.6f);
                 ApplyUnroll(e);
+                landWave = contactR; ApplyLand(landWave);
                 UpdateCamera(e);
                 if (k >= 1f)
                 {
@@ -149,10 +154,13 @@ namespace Aetherweave
             }
             else
             {
+                // the land keeps rising for a moment after the paper lies flat, out to the far edge
+                if (landWave < MapW * 0.5f + 3.4f) { landWave += dt * 6f; ApplyLand(landWave); }
                 ReadInput(dt);
                 UpdateCamera(1f);
             }
             AnimateRoom(dt);
+            AnimateMap(Time.unscaledTime);
         }
 
         /// <summary>The camera's path: low over the table edge by the rolled parchment, rising and swinging above

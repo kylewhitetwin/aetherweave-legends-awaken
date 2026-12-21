@@ -77,13 +77,14 @@ namespace Aetherweave
         // ---------------------------------------------------------------------
 
         static Texture2D parchTex, parchBack;
-        static int parchQuality = -1;
+        static int parchQuality = -1, parchMask = -1;
+        Material mapMaterial;
 
         static readonly Color32 Ink = new Color32(58, 36, 22, 255);
 
         static Texture2D ParchmentTexture(int quality)
         {
-            if (parchTex != null && parchQuality == quality) return parchTex;
+            if (parchTex != null && parchQuality == quality && parchMask == OpenMask()) return parchTex;   // again only when the quality or the reached chapters change
             int W = quality >= 2 ? 1792 : quality == 1 ? 1408 : 1024, H = Mathf.RoundToInt(W / Aspect);   // painted once a run (about a second on a phone at High)
             // the land on a coarse grid; its shore distance in texture pixels comes from the field and its slope
             int GW = 320, GH = Mathf.RoundToInt(GW / Aspect);
@@ -114,6 +115,7 @@ namespace Aetherweave
                         float d = new Vector2((u - s.x) * Aspect, v - s.y).magnitude / s.z;
                         if (d < 1.1f) { float k = (Mathf.Exp(-Mathf.Pow((d - 1f) / 0.05f, 2f)) * 0.06f + (d < 1f ? 0.03f : 0f)) * s.w; r *= 1f - k * 0.6f; g *= 1f - k * 0.75f; b *= 1f - k; }
                     }
+                    float pr = r, pg = g, pb = b;   // the bare paper, for chapters not yet reached
                     // the land: a faint green-brown wash, its coast inked, a band of hatching inside it, ripples offshore
                     float gx = u * GW - 0.5f, gy = v * GH - 0.5f;
                     int ix = Mathf.Clamp((int)gx, 0, GW - 2), iy = Mathf.Clamp((int)gy, 0, GH - 2);
@@ -154,6 +156,11 @@ namespace Aetherweave
                         float h = Mathf.Repeat((x + y) / (4.2f * scale), 1f);
                         ink = Mathf.Max(ink, (h < 0.22f ? 0.35f : 0f) * (1f - dPx / (9f * scale)));
                     }
+                    // chapters not yet reached: bare paper, no land drawn (it inks itself in once you get there)
+                    if (ink > 0f) { r = Mathf.Lerp(r, Ink.r, ink); g = Mathf.Lerp(g, Ink.g, ink); b = Mathf.Lerp(b, Ink.b, ink); }
+                    float blank = Blank(u, v);
+                    if (blank > 0f) { r = Mathf.Lerp(r, pr, blank); g = Mathf.Lerp(g, pg, blank); b = Mathf.Lerp(b, pb, blank); }
+                    ink = 0f;
                     // the compass rose in the western sea: two rings and an eight-pointed star
                     var rp = new Vector2((u - rose.x) * Aspect, v - rose.y);
                     float rr = rp.magnitude / roseR;
@@ -183,7 +190,7 @@ namespace Aetherweave
             parchTex.Apply(true, true);   // mipmaps, then let the CPU copy go
             parchTex.wrapMode = TextureWrapMode.Clamp;
             parchTex.anisoLevel = quality >= 1 ? 4 : 1;
-            parchQuality = quality;
+            parchQuality = quality; parchMask = OpenMask();
             return parchTex;
         }
 
@@ -214,6 +221,7 @@ namespace Aetherweave
         const int NX = 140, NY = 36;
         const float PaperT = 0.0045f, CoreR = 0.07f;   // paper thickness and the roll's empty core
         Mesh parchMesh;
+        float contactR;
         readonly List<Vector3> pv = new List<Vector3>();
         readonly List<Vector3> pn = new List<Vector3>();
 
@@ -254,6 +262,7 @@ namespace Aetherweave
             go.AddComponent<MeshFilter>().sharedMesh = parchMesh;
             var mr = go.AddComponent<MeshRenderer>();
             var mFront = RenderKit.Lit(ParchmentTexture(quality), Color.white, 0.16f);
+            mapMaterial = mFront;   // the land's relief wears the same paper
             mFront.mainTexture.wrapMode = TextureWrapMode.Clamp;
             var mBack = RenderKit.Lit(ParchmentBack(), new Color(0.95f, 0.92f, 0.86f), 0.1f);
             mr.sharedMaterials = new[] { mFront, mBack };
@@ -267,6 +276,7 @@ namespace Aetherweave
             if (parchMesh == null) return;
             float x0 = -MapW * 0.5f;
             float R = x0 + Mathf.Clamp01(open) * MapW;           // the contact line
+            contactR = R;
             float left = MapW * (1f - Mathf.Clamp01(open));       // paper still in the roll
             float k = PaperT / Mathf.PI;
             float rOut = Mathf.Sqrt(CoreR * CoreR + k * left);
