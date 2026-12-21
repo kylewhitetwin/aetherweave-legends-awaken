@@ -220,6 +220,7 @@ namespace Aetherweave
                 House(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.seed, detail, true);
                 if (h.special == "court") Courtyard(st, sd, h.front.z - 3f, h.seed);
                 if (Quality >= 1 && h.special == "garden") RoofGarden(st, h);
+                if (h.special == "garden") QuayGreens(st, h);
             }
             if (north) BuildRingEastMarket(st, live, sd);
             PlaceCitizen(live, north ? "noblewoman_macaw" : "farmer_deer", sd.P(26f, north ? 100f : -70f), 4f);

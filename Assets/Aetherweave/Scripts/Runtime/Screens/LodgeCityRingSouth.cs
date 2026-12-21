@@ -451,6 +451,7 @@ namespace Aetherweave
                 House(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.seed, detail, true);
                 if (h.special == "court") Courtyard(st, sd, h.front.x - 3f, h.seed);
                 if (Quality >= 1 && h.special == "garden") RoofGarden(st, h);
+                if (h.special == "garden") QuayGreens(st, h);
             }
             if (west) BuildRingSouthMarket(st, live, sd);
             else

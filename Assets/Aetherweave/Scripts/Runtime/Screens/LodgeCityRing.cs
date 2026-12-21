@@ -255,6 +255,7 @@ namespace Aetherweave
                 House(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.seed, detail, true);
                 if (h.special == "court") Courtyard(st, sd, h.front.z - 3f, h.seed);
                 if (Quality >= 1 && h.front.x < -WallXW + 6f) RoofGarden(st, h);
+                if (h.front.x < -WallXW + 6f) QuayGreens(st, h);
             }
             if (north) { BuildRingSchool(st, live, sd); BuildThaneGrove(st, sd); }
             else BuildRingWestMarket(st, live, sd);
@@ -352,12 +353,22 @@ namespace Aetherweave
             Block("GrindingStone", mStoneDark, st, metate.x - 0.4f, metate.x + 0.4f, 0f, 0.3f, metate.z - 0.25f, metate.z + 0.25f, 1f, false);
             var ball = Piece("Ball", Meshes.Rock(0.14f, 1300 + seed, 0.02f), Lit(null, C(60, 50, 44)), st);
             ball.transform.position = sd.P(20f, vc + 1.6f, 0.14f);
+            // a nopal by the plot and an agave by the grinding stone (the nature models; nothing if they're missing)
+            NatureSucculent(st, sd.P(13.6f, vc + 2.7f), seed, 0);
+            NatureSucculent(st, sd.P(22.6f, vc - 1.8f), seed + 1, seed % 2 == 0 ? 2 : 1);
         }
 
         void RoofGarden(Transform st, HouseSlot h)
         {
             var leaf = Lit(null, C(90, 150, 70));
             var c = (h.a + h.b) * 0.5f;
+            // potted nopal and agave on the roof when the models are in, else the old leafy lumps
+            if (NatureSucculent(st, new Vector3(c.x, h.h + 0.14f, c.z), h.seed, 0))
+            {
+                var rot = Quaternion.Euler(0f, h.yaw, 0f);
+                NatureSucculent(st, new Vector3(c.x, h.h + 0.14f, c.z) + rot * new Vector3(Mathf.Min(1.4f, h.w * 0.3f), 0f, 0f), h.seed + 2, 2);
+                return;
+            }
             for (int k = 0; k < 3; k++)
             {
                 var p = Piece("RoofPlant", Meshes.Rock(0.4f, 1400 + h.seed + k, 0.3f), leaf, st);
