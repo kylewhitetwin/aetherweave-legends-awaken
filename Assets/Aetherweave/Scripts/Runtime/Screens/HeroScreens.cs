@@ -196,6 +196,7 @@ namespace Aetherweave
                     float ps = UI.Phone ? 44 : 36;
                     var pi = UI.PersonalityIcon(card.transform, c.personality, ps);
                     pi.raycastTarget = false;
+                    if (Game.Owned(c.id) == null) pi.color = new Color(pi.color.r * 0.38f, pi.color.g * 0.36f, pi.color.b * 0.34f, pi.color.a);   // darkened like the card until he's recruited
                     // inside the painted frame's window (bottom left), or above the drawn nameplate
                     if (UI.CardFrame(c.rarity) != null)
                         UI.Place(pi.rectTransform, new Vector2(Widgets.FrameWindow.x, Widgets.FrameWindow.y), new Vector2(0, 0), new Vector2(6, 6), new Vector2(ps, ps));
