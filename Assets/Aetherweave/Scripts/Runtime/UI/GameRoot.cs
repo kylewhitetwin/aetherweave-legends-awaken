@@ -424,6 +424,11 @@ namespace Aetherweave
             t.horizontalOverflow = HorizontalWrapMode.Overflow; t.verticalOverflow = VerticalWrapMode.Overflow;
             t.resizeTextForBestFit = false;
             t.fontSize = NavLabelSize;
+            // light lettering with a black outline on every tab, so it reads on red, teal and dark alike (owner, 21 Dec)
+            t.color = UI.Parchment;
+            var o = t.gameObject.AddComponent<Outline>();
+            o.effectColor = new Color(0, 0, 0, 0.95f);
+            o.effectDistance = phone ? new Vector2(2, -2) : new Vector2(1.5f, -1.5f);
         }
 
         static void Divider(Transform strip)
