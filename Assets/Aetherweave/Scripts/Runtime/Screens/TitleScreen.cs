@@ -9,7 +9,7 @@ namespace Aetherweave
     {
         public override bool ShowTopBar { get { return false; } }
         public override MusicTrack Music { get { return MusicTrack.Home; } }
-        public override AudioClip MusicClip { get { return Game.DB.titleMusic; } }
+        public override AudioClip MusicClip { get { return Game.DB.TitleMusic; } }
 
         RectTransform logo, art;
         Text prompt;

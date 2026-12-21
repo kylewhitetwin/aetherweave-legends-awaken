@@ -23,6 +23,16 @@ namespace Aetherweave
         public Sprite titleBackground;
         public string titleSubtitle = "Threads of Dawn";
         public AudioClip titleMusic;
+        AudioClip titleOverride; bool titleLooked;
+        /// <summary>The title screen's music: Resources/Music/title if present (the owner's track, kept out of git; overrides the slot), else the Title Music slot.</summary>
+        public AudioClip TitleMusic
+        {
+            get
+            {
+                if (!titleLooked) { titleOverride = Resources.Load<AudioClip>("Music/title"); titleLooked = true; }
+                return titleOverride != null ? titleOverride : titleMusic;
+            }
+        }
         public string gameSubtitle = "Threads of Dawn";
         public List<CharacterData> characters = new List<CharacterData>();
         public List<EnemyData> enemies = new List<EnemyData>();
