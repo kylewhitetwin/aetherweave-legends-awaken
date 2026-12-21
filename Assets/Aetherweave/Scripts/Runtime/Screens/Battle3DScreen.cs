@@ -116,6 +116,7 @@ namespace Aetherweave
             public Renderer mark;           // preview: a ring on the floor under everyone the action touches
             public Renderer glint;          // idle life: a glint that sweeps across the card now and then
             public float glintNext, glintT = -1f, cardW;
+            public Renderer rimR;           // the soft element-coloured rim behind the card
         }
 
         // ---------- effects: auras and the Ultimate close-up ----------
@@ -185,6 +186,50 @@ namespace Aetherweave
                     f.t.position = start + new Vector3(0, rise * kk, 0);
                     f.t.rotation = Quaternion.LookRotation(f.t.position - cam.transform.position);
                     var c = f.r.material.color; c.a = kk <= 0 ? 0 : 1f - kk; f.r.material.color = c;
+                } });
+            }
+        }
+
+        /// <summary>A shield or guard: a pale bubble swells around the card and a ring settles on the floor.</summary>
+        void Ward(View v, Color col)
+        {
+            if (v == null || world == null) return;
+            float sc = v.unit.isBoss ? 1.45f : 1f;
+            var bub = Glow("Ward", new Color(col.r, col.g, col.b, 0.7f), 3.4f * sc, 3.8f * sc, 2999, v.card);
+            bub.transform.localPosition = new Vector3(0, 1.15f * sc, -0.25f);
+            effects.Add(new Fx { t = bub.transform, r = bub, life = 0.9f, step = (f, k) =>
+            {
+                float s = k < 0.3f ? 0.6f + k / 0.3f * 0.5f : 1.1f - (k - 0.3f) * 0.15f; f.t.localScale = new Vector3(s, s, 1);
+                var c = f.r.material.color; c.a = 0.7f * (k < 0.3f ? 1f : 1f - (k - 0.3f) / 0.7f); f.r.material.color = c;
+            } });
+            var ring = Piece("WardRing", Meshes.Annulus(1.2f * sc, 1.42f * sc, 48, 1f), Unlit(null, new Color(col.r, col.g, col.b, 0.85f), 2006), world.transform);
+            ring.transform.position = v.pivot.position + new Vector3(0, 0.07f, 0);
+            var rr = ring.GetComponent<MeshRenderer>();
+            effects.Add(new Fx { t = ring.transform, r = rr, life = 0.8f, step = (f, k) =>
+            {
+                float s = 1.5f - 0.5f * Mathf.Min(1f, k * 2.5f); f.t.localScale = new Vector3(s, 1, s);
+                var c = f.r.material.color; c.a = 0.85f * (1f - k); f.r.material.color = c;
+            } });
+            FlashLight(Chest(v), col, 1.2f, 5f, 0.5f);
+        }
+
+        /// <summary>A buff (motes rise) or a debuff (motes sink), in green or red.</summary>
+        void Motes(View v, Color col, bool up)
+        {
+            if (v == null || world == null) return;
+            var at = v.pivot.position;
+            for (int i = 0; i < 8; i++)
+            {
+                var m = Glow("Mote", col, 0.32f, 0.32f, 2999, world.transform);
+                float a = i * Mathf.PI * 2f / 8f + Random.value * 0.5f, rad = 0.7f + Random.value * 0.6f, delay = Random.value * 0.3f;
+                var p0 = at + new Vector3(Mathf.Cos(a) * rad, up ? 0.2f : 2.8f, Mathf.Sin(a) * rad);
+                var d = new Vector3(0, up ? 2.6f : -2.4f, 0);
+                effects.Add(new Fx { t = m.transform, r = m, life = 0.9f, step = (f, k) =>
+                {
+                    float kk = Mathf.Clamp01((k - delay) / (1f - delay));
+                    f.t.position = p0 + d * kk;
+                    f.t.rotation = Quaternion.LookRotation(f.t.position - cam.transform.position);
+                    var c = f.r.material.color; c.a = kk <= 0f ? 0f : Mathf.Sin(kk * Mathf.PI); f.r.material.color = c;
                 } });
             }
         }
@@ -472,6 +517,7 @@ namespace Aetherweave
         {
             ended = true;
             if (ults != null) ults.Dispose();
+            if (post != null) Object.Destroy(post);
             DropReflection();
             StopHum();
             if (loop != null && GameRoot.I != null) GameRoot.I.StopCoroutine(loop);
@@ -498,7 +544,7 @@ namespace Aetherweave
 
         static Shader UnlitShader { get { return RenderKit.SpriteShader; } }
 
-        static Material Lit(Sprite sprite, Color c) { return RenderKit.Lit(sprite != null ? sprite.texture : null, c); }
+        static Material Lit(Sprite sprite, Color c) { return Surface(sprite != null ? sprite.texture : null, c); }
 
         static Material Unlit(Texture tex, Color c, int queue) { return RenderKit.Unlit(tex, c, queue); }
 
@@ -653,6 +699,14 @@ namespace Aetherweave
                 var em = Piece("Emblem", Meshes.Card(0.5f, 0.5f, es, -0.25f, 0f), Unlit(es.texture, Color.white, 3004), world.transform);
                 v.emblem = em.transform;
             }
+            // owner, 21 Dec (card polish): a lit slab behind the card gives it thickness and an edge that catches the
+            // sun and torches (gold for heroes, dark iron for enemies), and a faint element-coloured rim glows behind it
+            var slab = Piece("Slab", Meshes.Box(w + 0.12f, h + 0.12f, 0.1f, 1f),
+                u.isHero ? Battle3DScreen.Metal(new Color32(196, 150, 70, 255)) : Battle3DScreen.Metal(new Color32(70, 52, 52, 255)), card.transform);
+            slab.transform.localPosition = new Vector3(0, -0.06f, 0.12f);
+            var ec = ElementInfo.Color(u.element);
+            v.rimR = Glow("Rim", new Color(ec.r, ec.g, ec.b, 0.32f), w * 1.5f, h * 1.32f, 2994, card.transform);
+            v.rimR.transform.localPosition = new Vector3(0, h * 0.5f, 0.3f);
             AddCardLife(v, w, h);
             // a box to tap (target an enemy)
             var col = card.AddComponent<BoxCollider>();
@@ -1076,16 +1130,19 @@ namespace Aetherweave
                         break;
                     case BattleEventType.Shield:
                         if (tv == null) break;
+                        Ward(tv, new Color(0.55f, 0.82f, 1f, 1f));
                         Popup(tv, "Shield " + e.amount, new Color32(191, 228, 255, 255), 28); AudioManager.I.Sfx("shield"); RefreshHud();
                         yield return Wait(0.06f);
                         break;
                     case BattleEventType.Buff:
                         if (tv == null) break;
+                        Motes(tv, e.amount > 0 ? new Color(0.5f, 1f, 0.65f, 1f) : new Color(1f, 0.45f, 0.4f, 1f), e.amount > 0);
                         Popup(tv, e.text + (e.amount > 0 ? " up" : " down"), e.amount > 0 ? new Color32(126, 224, 160, 255) : new Color32(255, 140, 120, 255), 24);
                         AudioManager.I.Sfx(e.amount > 0 ? "buff" : "debuff"); RefreshHud();
                         break;
                     case BattleEventType.Defend:
                         if (tv == null) break;
+                        Ward(tv, new Color(0.75f, 0.88f, 1f, 1f));
                         Popup(tv, "Defend  +" + e.amount + " energy", new Color32(191, 228, 255, 255), 26); AudioManager.I.Sfx("shield"); RefreshHud();
                         yield return Wait(0.3f);
                         break;

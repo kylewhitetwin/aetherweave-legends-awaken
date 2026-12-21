@@ -340,7 +340,7 @@ namespace Aetherweave
             Piece("Ruins", Meshes.Ridge(43f, 96, 3f, 9f, 41, Tone(C(120, 112, 104)), Tone(C(150, 140, 128)), Tone(C(170, 160, 146)), 0.1f, true), Unlit(null, Color.white, 1004), root);
             Piece("FarHills", Meshes.Ridge(90f, 72, 6f, 18f, 43, Tone(C(70, 76, 80)), Tone(C(100, 100, 104)), Tone(C(130, 126, 128)), 0.7f, false), Unlit(null, Color.white, 1003), root);
             Bushes(root, 14, 15f, 19f, 71, C(80, 120, 64));
-            var bronze = Lit(null, C(120, 86, 50));
+            var bronze = Metal(C(120, 86, 50));
             for (int i = 0; i < 4; i++)
             {
                 float a = i * Mathf.PI / 2f;
@@ -363,7 +363,7 @@ namespace Aetherweave
             var under = Piece("Underside", Meshes.Cone(16f, 1.5f, 22f, 24, 31), LitTex(ProtoTextures.Rock(), C(150, 130, 116)), root);
             under.transform.position = new Vector3(0, -0.05f, 0);
             // a brass rail around the edge
-            var brass = Lit(null, C(196, 150, 70));
+            var brass = Metal(C(196, 150, 70));
             Piece("Rail", Meshes.Wall(15.6f, 0.12f, 64, 1f, 1), brass, root).transform.position = new Vector3(0, 1.1f, 0);
             for (int i = 0; i < 24; i++)
             {
@@ -579,7 +579,7 @@ namespace Aetherweave
             Ground(root, ProtoTextures.Rock(), C(70, 64, 92), 40f, 5f, -1.2f);
             // giant spools stand around the floor
             var wood = LitTex(ProtoTextures.Bark(), C(110, 84, 110));
-            var silver = Lit(null, C(190, 196, 220));
+            var silver = Metal(C(190, 196, 220));
             var tops = new List<Vector3>();
             for (int i = 0; i < 8; i++)
             {
@@ -624,7 +624,7 @@ namespace Aetherweave
                 bobbers.Add(new Bobber { t = ring.transform, home = ring.transform.position, spin = 8f + k * 6f });
             }
             Piece("FarHills", Meshes.Ridge(90f, 72, 6f, 16f, 97, Tone(C(40, 34, 70)), Tone(C(60, 50, 96)), Tone(C(90, 76, 130)), 0.6f, false), Unlit(null, Color.white, 1003), root);
-            var silverMat = Lit(null, C(170, 176, 200));
+            var silverMat = Metal(C(170, 176, 200));
             for (int i = 0; i < 4; i++)
             {
                 float a = i * Mathf.PI / 2f;

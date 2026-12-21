@@ -317,6 +317,11 @@ namespace Aetherweave
 
         void UpdateCardLife(View v, float time, float dt)
         {
+            if (v.rimR != null)
+            {
+                if (v.unit.dead) v.rimR.gameObject.SetActive(false);
+                else { var rc = v.rimR.material.color; rc.a = 0.24f + 0.1f * Mathf.Sin(time * 1.7f + v.bobSeed); v.rimR.material.color = rc; }
+            }
             if (v.glint == null) return;
             if (v.unit.dead) { v.glint.gameObject.SetActive(false); return; }
             v.glintNext -= dt;
