@@ -344,6 +344,8 @@ namespace Aetherweave
         [Range(0, 1)] public float featured5Chance = 0.5f;
         [Range(0, 1)] public float featured4Chance = 0.5f;
         public bool enabled = true;
+        [Tooltip("Test (owner, 21 Dec): 3- and 4-star results are half heroes, half weapons; a 4-star weapon makes the next 4-star a hero. 5-stars stay heroes.")]
+        public bool mixWeapons;
     }
 
     [Serializable]

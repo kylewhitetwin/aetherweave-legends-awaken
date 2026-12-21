@@ -315,4 +315,20 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(got300 && sent==1 && lp.pulls==600 && LS.mail.Count==2 && LS.mail[0].rewards[0].kind==ShopItemKind.Selector,"letters at 300 and 600, each with a 5-Star Selector");
   MailSys.Claim(LS.mail[0]); Check(LS.selectors==sel+1,"claiming the letter gives the Selector");
   LS.mail.Clear(); }
+// the test banner that mixes in weapons (owner, 21 Dec)
+{
+  var mb=new BannerData{ id="mix", name="Mix", featured5=banner.featured5, featured4=banner.featured4, mixWeapons=true, limited=true };
+  var mp=new PitySave{ bannerId="mix" }; var mr=new System.Random(9);
+  int w3=0,h3=0,w4=0,h4=0,five=0,fiveW=0,twoW=0; bool lastW4=false;
+  for(int k=0;k<20000;k++){ var r=Gacha.Roll(db,mb,mp,mr); int rar=r.hero!=null?r.hero.rarity:r.weapon!=null?r.weapon.rarity:0;
+    if(rar==5){ five++; if(r.weapon!=null) fiveW++; }
+    else if(rar==4){ if(r.weapon!=null){ w4++; if(lastW4) twoW++; lastW4=true; } else { h4++; lastW4=false; } }
+    else if(rar==3){ if(r.weapon!=null) w3++; else h3++; } }
+  Check(fiveW==0 && five>0,"weapon mix: 5-stars stay heroes ("+five+")");
+  Check(twoW==0,"weapon mix: never two 4-star weapons in a row");
+  Check(w4>0 && h4>w4,"weapon mix: 4-stars split, heroes ahead ("+h4+" heroes, "+w4+" weapons)");
+  float s3=w3/(float)(w3+h3); Check(s3>0.45f && s3<0.55f,"weapon mix: about half the 3-stars are weapons ("+(s3*100).ToString("0")+"%)");
+  var g=Gacha.Roll(db,mb,mp,mr); for(int k=0;k<50 && g.weapon==null;k++) g=Gacha.Roll(db,mb,mp,mr);
+  if(g.weapon!=null){ Gacha.Grant(g); Check(!string.IsNullOrEmpty(g.weaponLabel),"weapon mix: a weapon result is granted ("+g.weaponLabel+")"); }
+}
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");
