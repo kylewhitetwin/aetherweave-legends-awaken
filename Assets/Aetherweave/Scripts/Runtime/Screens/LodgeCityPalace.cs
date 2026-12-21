@@ -477,10 +477,11 @@ namespace Aetherweave
             LBlock("GalleryBack", mPlaster, s, back0, back1, 0f, h, d1, z1, 3f, true);
             LBlock("GalleryBack", mPlaster, s, back0, back1, 3.4f, h, d0, d1, 3f, true);
             LBlock("GalleryDoorFrame", mGold, s, back0 - 0.05f, back1 + 0.05f, 3.4f, 3.6f, d0 - 0.2f, d1 + 0.2f, 1f);
-            LBlock("GalleryDado", mRedPaint, s, west ? back1 : back0 - 0.03f, west ? back1 + 0.03f : back0, 0f, 0.9f, z0, z1, 2f);
+            LBlock("GalleryDado", mRedPaint, s, west ? back1 : back0 - 0.03f, west ? back1 + 0.03f : back0, 0f, 0.9f, z0, d0, 2f);   // broken at the doorway
+            LBlock("GalleryDado", mRedPaint, s, west ? back1 : back0 - 0.03f, west ? back1 + 0.03f : back0, 0f, 0.9f, d1, z1, 2f);
             LBlock("GalleryFloor", mTile, s, Mathf.Min(x0, x1), Mathf.Max(x0, x1), 0.01f, 0.05f, z0, z1, 2f);
             LBlock("GalleryRoof", mStoneDark, s, Mathf.Min(x0, x1) - (west ? 0.2f : 0f), Mathf.Max(x0, x1) + (west ? 0f : 0.2f), h, h + 0.4f, z0, z1, 3f, true);
-            LBlock("GalleryBeam", mBeam, s, Mathf.Min(x0, x1), Mathf.Max(x0, x1), h - 0.3f, h, z0, z1, 2f);
+            LBlock("GalleryBeam", mBeam, s, west ? back1 : x0, west ? x1 : back0, h - 0.3f, h, z0, z1, 2f);   // stops at the back wall
             LBlock("GalleryEave", mRedPaint, s, west ? edge - 0.05f : edge - 0.25f, west ? edge + 0.25f : edge + 0.05f, h, h + 0.55f, z0, z1, 2f);
             for (float z = z0 + 1.6f; z < z1 - 1f; z += 3.6f)
             {
@@ -489,14 +490,14 @@ namespace Aetherweave
                 LBlock("GalleryCap", mGold, s, at.x - 0.36f, at.x + 0.36f, h - 0.55f, h - 0.3f, z - 0.36f, z + 0.36f, 1f);
             }
             // murals on the back wall; the fourth one on the west side has been chiselled away
-            float face = west ? back1 + 0.03f : back0 - 0.03f;
+            float face = west ? back1 + 0.05f : back0 - 0.05f;   // just off the dado
             int idx = 0;
             for (float z = z0 + 3f; z < z1 - 2f; z += 4.6f, idx++)
             {
                 if (z > d0 - 1.8f && z < d1 + 1.8f) continue;
                 bool chiselled = west && idx == 3;
                 var m = Piece(chiselled ? "ChiselledMural" : "Mural", Meshes.Quad(3.4f, 2.2f, 0f), Unlit(PalaceTex.Mural(idx + (west ? 0 : 20), chiselled), Dim(Color.white), 2001), s);
-                m.transform.position = new Vector3(face, 1.3f, z);
+                m.transform.position = new Vector3(face, 2.0f, z);
                 m.transform.rotation = Quaternion.Euler(0, west ? -90f : 90f, 0);
                 if (chiselled)
                     AddAct("Look at the mural", new Vector3(edge - (west ? 1.2f : -1.2f), 0f, z), 2.2f,
@@ -514,10 +515,11 @@ namespace Aetherweave
             LBlock("GalleryBackN", mPlaster, s, 2f, 24f, 0f, h, z1 - 0.4f, z1, 3f, true);
             LBlock("GalleryBackN", mPlaster, s, -2f, 2f, 3.4f, h, z1 - 0.4f, z1, 3f, true);
             LBlock("GalleryDoorFrame", mGold, s, -2.2f, 2.2f, 3.4f, 3.6f, z1 - 0.45f, z1 + 0.05f, 1f);
-            LBlock("GalleryDadoN", mRedPaint, s, -20f, 20f, 0f, 0.9f, z1 - 0.43f, z1 - 0.4f, 2f);
+            LBlock("GalleryDadoN", mRedPaint, s, -20f, -2f, 0f, 0.9f, z1 - 0.43f, z1 - 0.4f, 2f);   // broken at the garden doorway (it ran across it)
+            LBlock("GalleryDadoN", mRedPaint, s, 2f, 20f, 0f, 0.9f, z1 - 0.43f, z1 - 0.4f, 2f);
             LBlock("GalleryFloorN", mTile, s, -20f, 20f, 0.01f, 0.05f, z0, z1, 2f);
             LBlock("GalleryRoofN", mStoneDark, s, -24f, 24f, h, h + 0.4f, z0 - 0.2f, z1, 3f, true);
-            LBlock("GalleryBeamN", mBeam, s, -20f, 20f, h - 0.3f, h, z0, z1, 2f);
+            LBlock("GalleryBeamN", mBeam, s, -20f, 20f, h - 0.3f, h, z0, z1 - 0.4f, 2f);   // stops at the back wall (its end showed through the wall's garden face)
             LBlock("GalleryEaveN", mRedPaint, s, -24f, 24f, h, h + 0.55f, z0 - 0.25f, z0 + 0.05f, 2f);
             for (float x = -18f; x <= 18.1f; x += 3.6f)
             {
@@ -531,7 +533,7 @@ namespace Aetherweave
                 float x = -18f + k * 7.2f;
                 if (Mathf.Abs(x) < 3f) continue;
                 var m = Piece("Mural", Meshes.Quad(3.4f, 2.2f, 0f), Unlit(PalaceTex.Mural(40 + k, false), Dim(Color.white), 2001), s);
-                m.transform.position = new Vector3(x, 1.3f, z1 - 0.43f);
+                m.transform.position = new Vector3(x, 2.0f, z1 - 0.45f);   // above the dado and just off the wall (they flickered together)
             }
         }
 
@@ -796,8 +798,8 @@ namespace Aetherweave
                     f.transform.position = bed + new Vector3(-1f + j * 0.5f, 0.3f, (j % 2) * 0.3f - 0.15f);
                 }
             }
-            var trees = new[] { new Vector3(-40f, 0f, 88f), new Vector3(-32f, 0f, 87.5f), new Vector3(21.5f, 0f, 88f),   // the one at the gate (-8.5, 88.5) removed, owner 20 Dec
-                                new Vector3(-10f, TerraceY, 102.6f), new Vector3(2f, TerraceY, 102.6f), new Vector3(20.5f, TerraceY, 100f) };
+            var trees = new[] { new Vector3(-40f, 0f, 88f), new Vector3(-32f, 0f, 87.5f), new Vector3(-8.5f, 0f, 88.5f), new Vector3(21.5f, 0f, 88f),
+                                new Vector3(-10f, TerraceY, 102.6f), new Vector3(20.5f, TerraceY, 100f) };   // the one in the North Gate (2, 102.6) removed, owner 20 Dec
             for (int k = 0; k < trees.Length; k++)
             {
                 var t = trees[k];
