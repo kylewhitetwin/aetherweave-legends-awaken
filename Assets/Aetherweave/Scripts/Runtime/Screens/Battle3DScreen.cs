@@ -1102,7 +1102,7 @@ namespace Aetherweave
             // the new enemies rise out of the floor in a burst of dust while the camera sweeps across them
             foreach (var en in eng.enemies)
                 if (views.ContainsKey(en)) { var ev = views[en]; ev.rise = 0f; ev.pivot.position = ev.home + new Vector3(0, -2.8f, 0); DustBurst(ev.home); }
-            focusPoint = new Vector3(0, 1.4f, 4.6f); focusPitch = 20f; focusDist = 8f; sweepT = 0f;
+            focusPoint = new Vector3(0, 1.4f, 4.6f); focusPitch = 20f; focusDist = 8f; if (!Settings.ReduceMotion) sweepT = 0f;
             selected = eng.DefaultTarget(null);
             RefreshHud();
             BattleUnit boss = null;
@@ -1169,12 +1169,13 @@ namespace Aetherweave
                         if (e.crit || e.weak || (ultLanding && !ultCracked)) { Impact(tv, hitCol, ultLanding && !ultCracked); if (ultLanding) ultCracked = true; }
                         comboCount++;
                         if (comboCount >= 2) Combo(comboCount);
-                        if (e.crit) slowMo = 0.22f;   // a beat of slow motion on a critical hit
+                        if (e.crit && !Settings.ReduceMotion) slowMo = 0.22f;   // a beat of slow motion on a critical hit
                         Popup(tv, e.amount + (e.crit ? "!" : "") + (e.guarded ? "  GUARD" : ""), e.crit ? new Color32(255, 208, 74, 255) : e.guarded ? new Color32(191, 228, 255, 255) : (Color32)Color.white, e.crit ? 50 : 36, 0f, true, e.crit);
                         if (e.weak) Popup(tv, "WEAK", Color.Lerp(hitCol, Color.white, 0.25f), 30, 0.6f);
                         AudioManager.I.Sfx(e.crit ? "crit" : "hit");
                         if (e.source != null) PlayElementHit(e.source.element, e.crit || e.weak);
                         if (e.weak) AudioManager.I.Sfx("weak");
+                        if (NeedsBossPhase(tv.unit)) { RefreshHud(); yield return BossPhase(tv); }
                         if (e.crit) shake = 0.35f;
                         Haptics.Hit(e.crit);
                         RefreshHud();
@@ -1469,7 +1470,7 @@ namespace Aetherweave
             UltimateCameraMove();
             pitch = Mathf.Clamp(pitch, 8f, 62f);
             dist = Mathf.Clamp(dist, 8f, 22f);
-            float s = shake > 0 ? shake : 0;
+            float s = shake > 0 ? shake * (Settings.ReduceMotion ? 0.25f : 1f) : 0;
             if (shake > 0) shake = Mathf.Max(0, shake - Time.unscaledDeltaTime * 1.5f);
             if (victoryT >= 0f)
             {

@@ -23,6 +23,7 @@ namespace Aetherweave
             if (tv == null || world == null) return;
             var at = Chest(tv);
             float sc = (tv.unit.isBoss ? 1.45f : 1f) * (big ? 1.3f : 1f);
+            PlaySoundOnce(ElementSound(el), big ? 0.6f : 0.45f);
             switch (el)
             {
                 case Element.Ember: Flames(tv.pivot.position, sc, big ? 9 : 6); break;
@@ -39,6 +40,7 @@ namespace Aetherweave
             if (sv == null || world == null) return;
             float sc = sv.unit.isBoss ? 1.2f : 0.85f;
             var at = Chest(sv);
+            PlaySoundOnce(ElementSound(sv.unit.element), 0.35f);
             switch (sv.unit.element)
             {
                 case Element.Ember: Flames(sv.pivot.position, sc, 5); break;
@@ -275,8 +277,10 @@ namespace Aetherweave
         void Impact(View tv, Color col, bool huge)
         {
             if (tv == null || popups == null) return;
-            hitStop = huge ? 0.11f : 0.07f;
-            zoomKick = Mathf.Max(zoomKick, huge ? 1f : 0.6f);
+            bool calm = Settings.ReduceMotion;
+            PlaySoundOnce("impact_thud", huge ? 0.8f : 0.55f);
+            PlaySoundOnce("impact_crack", huge ? 0.5f : 0.35f);
+            if (!calm) { hitStop = huge ? 0.11f : 0.07f; zoomKick = Mathf.Max(zoomKick, huge ? 1f : 0.6f); }
             if (impactFlash == null)
             {
                 impactFlash = UI.Image(popups, Color.white, null, "ImpactFlash");
@@ -284,10 +288,11 @@ namespace Aetherweave
                 impactFlash.raycastTarget = false;
             }
             impactFlash.transform.SetAsLastSibling();
-            impactFlash.color = new Color(1f, 1f, 1f, huge ? 0.55f : 0.35f);
+            impactFlash.color = new Color(1f, 1f, 1f, calm ? 0f : huge ? 0.55f : 0.35f);
             Vector2 p;
             if (!ScreenToLocal(Chest(tv), out p)) return;
-            var crack = UI.Image(popups, Color.Lerp(col, Color.white, 0.6f), Crack(), "Crack");
+            var cc = Color.Lerp(col, Color.white, 0.6f); if (calm) cc.a = 0.35f;
+            var crack = UI.Image(popups, cc, Crack(), "Crack");
             crack.raycastTarget = false;
             var rt = crack.rectTransform;
             rt.anchoredPosition = p; rt.sizeDelta = new Vector2(huge ? 620f : 440f, huge ? 620f : 440f);
@@ -301,7 +306,7 @@ namespace Aetherweave
             while (t < 1f && img != null)
             {
                 t += Time.unscaledDeltaTime / 0.5f;
-                var c = img.color; c.a = t < 0.3f ? 1f : 1f - (t - 0.3f) / 0.7f; img.color = c;
+                var c = img.color; c.a = (Settings.ReduceMotion ? 0.35f : 1f) * (t < 0.3f ? 1f : 1f - (t - 0.3f) / 0.7f); img.color = c;
                 img.rectTransform.localScale = Vector3.one * (1f + t * 0.08f);
                 yield return null;
             }
@@ -341,7 +346,7 @@ namespace Aetherweave
         /// <summary>The Ultimate close-up's slow orbit and push-in (0..1 through the 1.25 s close-up).</summary>
         void UltimateCameraMove()
         {
-            if (focusOn == null) return;
+            if (focusOn == null || Settings.ReduceMotion) return;
             float k = Mathf.Clamp01((Time.unscaledTime - focusStart) / 1.25f);
             float e = k * k * (3f - 2f * k);
             focusYaw = focusBaseYaw + Mathf.Lerp(-16f, 16f, e);

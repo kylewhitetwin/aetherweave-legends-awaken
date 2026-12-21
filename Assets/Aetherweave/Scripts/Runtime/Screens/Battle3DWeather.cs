@@ -102,6 +102,7 @@ namespace Aetherweave
                 }
             }
             for (int i = 0; i < drops.Count; i++) Respawn(drops[i], true);
+            BuildSounds(root);
         }
 
         Drop NewDrop(Transform root, string name, Texture tex, Color c, float w, float h, float speed)
@@ -224,6 +225,7 @@ namespace Aetherweave
         void UpdateAtmosphere(float dt, float time)
         {
             if (cam == null) return;
+            UpdateSounds();
             var camPos = cam.transform.position;
             // swaying plants and banners
             float gust = wind * (0.75f + 0.25f * Mathf.Sin(time * 0.37f));

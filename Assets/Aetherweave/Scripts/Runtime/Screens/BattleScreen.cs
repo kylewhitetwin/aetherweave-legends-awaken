@@ -1129,6 +1129,7 @@ namespace Aetherweave
 
         void Shake(float amount)
         {
+            if (Settings.ReduceMotion) amount *= 0.25f;
             shakeAmount = Mathf.Max(shakeAmount, 24 * amount);
             shakeTime = 0.35f;
         }
@@ -1137,7 +1138,8 @@ namespace Aetherweave
         {
             var f = UI.Image(fx, Color.white, UI.White, "Flash");
             UI.Fill(f.rectTransform);
-            UI.Tween(0.4f, k => { if (f != null) f.color = new Color(1, 1, 1, 0.85f * (1 - k)); }, () => { if (f != null) Object.Destroy(f.gameObject); });
+            float peak = Settings.ReduceMotion ? 0.15f : 0.85f;
+            UI.Tween(0.4f, k => { if (f != null) f.color = new Color(1, 1, 1, peak * (1 - k)); }, () => { if (f != null) Object.Destroy(f.gameObject); });
         }
 
         void Banner(string text, bool small)

@@ -873,6 +873,7 @@ namespace Aetherweave
             SettingsHeader(pg, "Summons");
             CycleRow(pg, "Summon intros", "Each hero's own cinematic when you summon him (4- and 3-star repeats skip it). Skip jumps to his name card.", new[] { "Always", "New heroes only", "Off" }, Settings.SummonIntros, v => Settings.SummonIntros = v);
             SettingsHeader(pg, "Battle");
+            ToggleRow(pg, "Reduce motion", "Softer battles: no white flashes, faint screen cracks, little shaking, steady camera and no hit freezes.", Settings.ReduceMotion, v => Settings.ReduceMotion = v);
             ToggleRow(pg, "3D battles", "Fights take place in a 3D arena with the heroes on cards. Off: the 2D battle screen (lighter on older phones).", Settings.Battle3D, v => Settings.Battle3D = v);
             ToggleRow(pg, "Ultimate videos", "Each hero's ultimate video plays the first time he uses it in a mission. Skip cuts it short.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
             SettingsHeader(pg, "Phone");
