@@ -230,7 +230,7 @@ namespace Aetherweave
 
         void BuildWorld()
         {
-            walkers.Clear(); citizenMats.Clear(); citizenRoot = null; nearCitizen = null; talkCitizen = null;
+            walkers.Clear(); citizenMats.Clear(); citizenRoot = null; nearCitizen = null; talkCitizen = null; folk.Clear(); folkDoors = null;
             world = new GameObject("Tonatitlan3D");
             cam = Camera.main;
             if (cam == null) { var cg = new GameObject("City Camera"); cg.transform.SetParent(world.transform, false); cam = cg.AddComponent<Camera>(); }
@@ -521,7 +521,7 @@ namespace Aetherweave
             Wall(yard, -21.2f, -5f, -19.2f, -18f, false);
             Wall(yard, 5f, 21.2f, -19.2f, -18f, false);
             // the south gate stands open onto the causeway to the temple; a carved lintel spans it
-            Block("GateLintel", mFrieze, yard, -6.2f, 6.2f, 6.2f, 7.2f, -19.6f, -17.8f, 1f, false);
+            Block("GateLintel", mFrieze, yard, -6.25f, 6.25f, 6.2f, 7.2f, -19.65f, -17.75f, 1f, false);   // a hair proud of the gateposts (their faces flickered together)
             // the gateposts either side, with braziers
             Block("GateL", mStone, yard, -6.2f, -5f, 0f, 7f, -19.6f, -17.8f, 2f);
             Block("GateR", mStone, yard, 5f, 6.2f, 0f, 7f, -19.6f, -17.8f, 2f);
@@ -1081,7 +1081,7 @@ namespace Aetherweave
             var tem = new GameObject("Temple").transform;
             tem.SetParent(root, false);
             // the causeway from the courtyard gate, with low walls either side, and the temple plaza
-            Block("Causeway", mPaving, tem, -4.6f, 4.6f, -6f, 0f, -46f, -19f, 3f);
+            Block("Causeway", mPaving, tem, -4.6f, 4.6f, -6f, 0f, -46f, -22f, 3f);   // stops where the courtyard floor starts (the two flickered under the south gate)
             Block("CausewayWallW", mStoneDark, tem, -4.6f, -4.1f, 0f, 0.9f, -46f, -19.2f, 1f);
             Block("CausewayWallE", mStoneDark, tem, 4.1f, 4.6f, 0f, 0.9f, -46f, -19.2f, 1f);
             for (int i = 0; i < 4; i++) { float z = -24f - i * 6.5f; Torch(tem, new Vector3(-4.35f, 1.4f, z), 7f, 0.5f, 0f); Torch(tem, new Vector3(4.35f, 1.4f, z), 7f, 0.5f, 0f); }

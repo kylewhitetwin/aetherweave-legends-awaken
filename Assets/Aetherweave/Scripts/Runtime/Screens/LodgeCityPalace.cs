@@ -67,6 +67,7 @@ namespace Aetherweave
                     d.root.gameObject.SetActive(true);
                     int before = torches.Count;
                     d.build(d.root);
+                    SpawnDistrictFolk(d);   // its townsfolk (LodgeCityFolk)
                     for (int i = before; i < torches.Count; i++) d.lights.Add(torches[i]);
                 }
                 if (want == d.shown && d.built) continue;

@@ -14,7 +14,7 @@ public enum LightShadows{None,Hard,Soft} public enum ShadowQuality{Disable,HardO
 public enum FogMode{Linear=1,Exponential,ExponentialSquared}
 public static class RenderSettings{ public static UnityEngine.Rendering.AmbientMode ambientMode; public static Color ambientSkyColor, ambientEquatorColor, ambientGroundColor; public static UnityEngine.Rendering.SphericalHarmonicsL2 ambientProbe; public static UnityEngine.Rendering.DefaultReflectionMode defaultReflectionMode; public static Texture customReflectionTexture; public static float reflectionIntensity;  public static Color ambientLight, fogColor; public static bool fog; public static FogMode fogMode; public static float fogStartDistance, fogEndDistance; }
 public struct Ray{ public Vector3 origin, direction; }
-public struct RaycastHit{ public Collider collider; public Vector3 point; }
+public struct RaycastHit{ public Collider collider; public Vector3 point; public Vector3 normal; public Transform transform; }
 public class Collider:Component{}
 public class BoxCollider:Collider{ public Vector3 center, size; }
 public enum QueryTriggerInteraction{UseGlobal,Ignore,Collide}
