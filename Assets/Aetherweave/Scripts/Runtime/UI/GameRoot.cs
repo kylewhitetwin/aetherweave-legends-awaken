@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D, CampaignMap3D, CampaignBoard3D }
+    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D, CampaignMap3D, CampaignBoard3D, Tactics }
 
     /// <summary>Base for every screen. Screens build their UI from code into <see cref="root"/>.</summary>
     public abstract class GameScreen
@@ -597,6 +597,7 @@ namespace Aetherweave
                 case ScreenId.Armory: current = new ArmoryScreen(); break;
                 case ScreenId.Lodge3D: current = new LodgeCityScreen(arg as CharacterData); break;
                 case ScreenId.CampaignMap3D: current = new CampaignMapScreen(); break;
+                case ScreenId.Tactics: current = new TacticsScreen(); break;
                 case ScreenId.CampaignBoard3D: current = new PatolliScreen((EventData)arg ?? Game.DB.ActiveEvent); break;
             }
             // keep the phone awake through battles (Auto can run a long time without a touch)
@@ -886,7 +887,7 @@ namespace Aetherweave
                 TestMode.Set(v);
                 // the screen behind the settings shows its locks at once (the 3D screens and battles pick it up when next opened)
                 var id = CurrentId;
-                if (id != ScreenId.Battle && id != ScreenId.Battle3D && id != ScreenId.Lodge3D && id != ScreenId.CampaignMap3D && id != ScreenId.CampaignBoard3D) RefreshScreen(); else RefreshTopBar();
+                if (id != ScreenId.Battle && id != ScreenId.Battle3D && id != ScreenId.Lodge3D && id != ScreenId.CampaignMap3D && id != ScreenId.CampaignBoard3D && id != ScreenId.Tactics) RefreshScreen(); else RefreshTopBar();
             });
 
             // 3D Lodge
@@ -1141,6 +1142,7 @@ namespace Aetherweave
                 case ScreenId.Tower:
                 case ScreenId.Dungeon: Navigate(ScreenId.Events); return true;
                 case ScreenId.CampaignMap3D: CampaignMapScreen.LeaveToCampaign(); return true;
+                case ScreenId.Tactics: TacticsScreen.Leave(); return true;
                 case ScreenId.CampaignBoard3D: { var pb = current as PatolliScreen; CampaignScreen.Return3D = ScreenId.Campaign; Navigate(ScreenId.Event, pb != null ? pb.Event : null); return true; }
                 default: Navigate(ScreenId.Home); return true;
             }

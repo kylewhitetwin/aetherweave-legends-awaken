@@ -331,4 +331,21 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   var g=Gacha.Roll(db,mb,mp,mr); for(int k=0;k<50 && g.weapon==null;k++) g=Gacha.Roll(db,mb,mp,mr);
   if(g.weapon!=null){ Gacha.Grant(g); Check(!string.IsNullOrEmpty(g.weaponLabel),"weapon mix: a weapon result is granted ("+g.weaponLabel+")"); }
 }
+{ // tactics prototype (owner, 21 Dec)
+  var st=new StageData(); st.level=12; st.waves=new List<EnemyWave>();
+  for(int w=0;w<2;w++){ var wave=new EnemyWave(); wave.enemies.Add(EN["thornboar"]); wave.enemies.Add(EN["sungolem"]); wave.enemies.Add(EN["thornboar"]); wave.enemies.Add(EN["sungolem"]); st.waves.Add(wave); }
+  var team=new List<HeroEntry>(); foreach(var id in new[]{"pip","bram","hector","rowan","reyn"}) team.Add(Game.Entry(CH[id]));
+  var tb=new TacticsBoard(cfg,5); tb.LayoutArches();
+  var he=new BattleEngine(st,team,cfg,1); int[] hx={4,6,3,8,5}; for(int i=0;i<he.heroes.Count;i++) tb.Add(he.heroes[i],hx[i],1);
+  int[] ex={2,9,5,7,1,10,4,6}; int[] ey={7,7,8,8,8,8,9,9}; int n=0;
+  for(int w=0;w<2;w++){ he.NextWave(); foreach(var u in he.enemies){ tb.Add(u,ex[n],ey[n]); n++; } }
+  bool okReach=true, okCost=true;
+  foreach(var t in tb.units){ var r=tb.Reach(t); foreach(var kv in r){ if(tb.tiles[kv.Key.x,kv.Key.y]==TTile.Ruin) okReach=false; if(kv.Value>t.move) okCost=false; var o=tb.At(kv.Key.x,kv.Key.y); if(o!=null&&o!=t) okReach=false; } }
+  Check(okReach && okCost,"tactics: reachable tiles avoid ruins, occupied tiles and stay within move");
+  var h0=tb.units[0]; var foe=tb.units[5];
+  int open=tb.Damage(h0,foe,TAction.Attack,h0.x,h0.y); var fx=foe.x; var fy=foe.y; var keep=tb.tiles[fx,fy]; tb.tiles[fx,fy]=TTile.Ivy; int cover=tb.Damage(h0,foe,TAction.Attack,h0.x,h0.y); tb.tiles[fx,fy]=keep;
+  Check(cover<open,"tactics: ivy gives cover ("+open+" -> "+cover+")");
+  int rounds=0; while(!tb.over && rounds<60){ foreach(var t in new List<TUnit>(tb.Side(tb.playerPhase))) { tb.AutoTurn(t); if(tb.over) break; } if(!tb.over) tb.EndPhase(); rounds=tb.round; }
+  Check(tb.over,"tactics: an auto-played fight ends ("+(tb.won?"heroes won":"heroes lost")+" in "+tb.round+" rounds)");
+}
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

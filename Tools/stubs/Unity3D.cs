@@ -34,3 +34,14 @@ public class CharacterController:Collider{ public float height, radius, stepOffs
 namespace UnityEngine{ public static class StaticBatchingUtility{ public static void Combine(GameObject root){} } }
 
 namespace UnityEngine{ public struct Bounds{ public Vector3 center,size,min,max,extents; } }
+namespace UnityEngine {
+public struct Vector2Int : System.IEquatable<Vector2Int> {
+  public int x, y;
+  public Vector2Int(int x, int y) { this.x = x; this.y = y; }
+  public bool Equals(Vector2Int o) { return x == o.x && y == o.y; }
+  public override bool Equals(object o) { return o is Vector2Int && Equals((Vector2Int)o); }
+  public override int GetHashCode() { return x * 73856093 ^ y * 19349663; }
+  public static bool operator ==(Vector2Int a, Vector2Int b) { return a.x == b.x && a.y == b.y; }
+  public static bool operator !=(Vector2Int a, Vector2Int b) { return !(a == b); }
+}
+}

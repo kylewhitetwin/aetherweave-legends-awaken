@@ -16,6 +16,8 @@ namespace Aetherweave
             // the event's missions as "Event map beta".)
             var betas = Widgets.Row(content, 76, 18);
             UI.Size(UI.Button(betas, "Campaign menu 3D beta", () => GameRoot.I.Navigate(ScreenId.CampaignMap3D), BtnStyle.Gold, 26), 420, 70);
+            // owner, 21 Dec: the Fire Emblem-style tactics prototype (one map)
+            UI.Size(UI.Button(betas, "Tactics (Beta)", () => GameRoot.I.Navigate(ScreenId.Tactics), BtnStyle.Gold, 26), 300, 70);
             Widgets.Header(content, "Campaign", "Team power " + power.ToString("N0") + ". First clears award " + Game.DB.battle.firstClearGems + " Aether Gems and double hero EXP, and can unlock new features.");
             var stages = Game.DB.stages;
             int chapters = 0;

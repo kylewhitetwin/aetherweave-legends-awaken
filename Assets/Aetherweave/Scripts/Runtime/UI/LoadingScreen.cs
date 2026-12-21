@@ -24,7 +24,7 @@ namespace Aetherweave
         public static bool For(ScreenId id, object arg = null)
         {
             if (id == ScreenId.Battle) return Battle3DScreen.Use3D(arg as BattleRequest ?? new BattleRequest { stage = arg as StageData });
-            return id == ScreenId.Lodge3D || id == ScreenId.CampaignMap3D || id == ScreenId.CampaignBoard3D || id == ScreenId.Battle3D;
+            return id == ScreenId.Lodge3D || id == ScreenId.CampaignMap3D || id == ScreenId.CampaignBoard3D || id == ScreenId.Battle3D || id == ScreenId.Tactics;
         }
 
         static readonly string[] Tips =
@@ -60,6 +60,8 @@ namespace Aetherweave
                     return new Look { art = db.Background("market"), hero = (arg as CharacterData) ?? Game.Companion(), title = "Tonatitlan", sub = "Entering the 3D Lodge" };
                 case ScreenId.CampaignMap3D:
                     return new Look { art = db.Background("council"), hero = lead, title = "The War Room", sub = "Campaign  ·  3D beta" };
+                case ScreenId.Tactics:
+                    return new Look { art = db.Background("dusk"), hero = lead, title = "The Shattered Arches", sub = "Tactics  ·  beta" };
                 case ScreenId.CampaignBoard3D:
                 {
                     var ev = (arg as EventData) ?? db.ActiveEvent;
