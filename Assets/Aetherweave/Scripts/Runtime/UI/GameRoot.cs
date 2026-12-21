@@ -204,7 +204,7 @@ namespace Aetherweave
         // ---------- top bar ----------
 
         /// <summary>The top bar's height: taller on phones, for thumb-sized tabs.</summary>
-        public static float BarH { get { return UI.Phone ? 124 : 96; } }
+        public static float BarH { get { return UI.Phone ? 148 : 112; } }
 
         void BuildTopBar()
         {
@@ -228,8 +228,8 @@ namespace Aetherweave
             UI.HLayout(row, 10, 0, TextAnchor.MiddleLeft);
             // account chip: companion avatar, player name and level
             var chip = UI.Button(row, null, () => NavTap(ScreenId.Account), BtnStyle.Dark);
-            UI.Size(chip, phone ? 260 : 230, phone ? 98 : 70).minWidth = phone ? 200 : 230;
-            float rs = phone ? 76 : 56;
+            UI.Size(chip, phone ? 300 : 250, phone ? 122 : 80).minWidth = phone ? 230 : 250;
+            float rs = phone ? 96 : 64;
             var ring = UI.Image(chip.transform, UI.Gold, UI.Circle, "Ring");
             UI.Place(ring.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(rs, rs));
             var avMask = UI.Image(ring.transform, Color.white, UI.Circle, "Mask");
@@ -238,17 +238,17 @@ namespace Aetherweave
             avatar = UI.Image(avMask.transform, Color.white, null, "Avatar");
             avatar.preserveAspect = true;
             UI.Fill(avatar.rectTransform, -4, -10, -4, 2);
-            playerText = UI.Text(chip.transform, "", phone ? 24 : 21, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            playerText = UI.Text(chip.transform, "", phone ? 29 : 23, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UI.Fill(playerText.rectTransform, rs + 18, 6, 8, 6);
             playerText.resizeTextForBestFit = true; playerText.resizeTextMinSize = 14; playerText.resizeTextMaxSize = playerText.fontSize;
             navButtons[ScreenId.Account] = chip;
             chip.gameObject.AddComponent<PressedLook>();
             // Home: a drawn house next to the account chip, styled like the settings gear
             var home = UI.Button(row, null, () => NavTap(ScreenId.Home), BtnStyle.Dark);
-            UI.Size(home, phone ? 98 : 58, phone ? 98 : 58);
+            UI.Size(home, phone ? 122 : 70, phone ? 122 : 70);
             var house = UI.Image(home.transform, UI.Gold, Game.DB != null ? Game.DB.MenuIcon("home") : null, "House");
             house.preserveAspect = true; house.raycastTarget = false;
-            UI.Place(house.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(phone ? 66 : 36, phone ? 66 : 36));
+            UI.Place(house.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(phone ? 82 : 44, phone ? 82 : 44));
             if (house.sprite == null) house.sprite = UI.Diamond;
             home.gameObject.AddComponent<PressedLook>();
             navButtons[ScreenId.Home] = home;
@@ -263,7 +263,7 @@ namespace Aetherweave
                 var style = sid == ScreenId.Events ? BtnStyle.Banner : sid == ScreenId.Summon ? BtnStyle.Teal : BtnStyle.Ghost;
                 var b = UI.Button(row, sid.ToString(), () => NavTap(sid), style, NavLabelSize);
                 // the label sits under the icon (owner, 21 Dec): narrower tabs, one label size for all six
-                UI.Size(b, phone ? 156 : 116, phone ? 98 : 58).minWidth = phone ? 130 : 104;
+                UI.Size(b, phone ? 156 : 116, phone ? 122 : 70).minWidth = phone ? 130 : 104;
                 StackLabel(b, Game.DB != null ? Game.DB.MenuIcon(icons[n]) : null, phone);
                 b.gameObject.AddComponent<PressedLook>();
                 navButtons[sid] = b;
@@ -281,7 +281,7 @@ namespace Aetherweave
             // currencies: one slim strip (stamina | gems | gold) instead of three wide counters (owner, 18 Dec)
             var strip = UI.Image(row, UI.Panel1, UI.Pill, "Currencies");
             UI.Trim(strip, UI.Sandstone);
-            UI.Size(strip, -1, phone ? 70 : 44);
+            UI.Size(strip, -1, phone ? 90 : 54);
             var shl = strip.gameObject.AddComponent<HorizontalLayoutGroup>();
             shl.padding = new RectOffset(phone ? 12 : 10, phone ? 16 : 12, 0, 0);
             shl.spacing = phone ? 10 : 8;
@@ -298,7 +298,7 @@ namespace Aetherweave
             // the stamina number carries a small second line (Full, or the time to the next point)
             staminaText.verticalOverflow = VerticalWrapMode.Overflow;
             staminaText.lineSpacing = 0.8f;
-            staminaText.fontSize = phone ? 24 : 18;
+            staminaText.fontSize = phone ? 29 : 21;
             Divider(strip.transform);
             RectTransform gemSeg;
             gemsText = Segment(strip.transform, UI.GemIcon, UI.Aether, out gemSeg);
@@ -315,13 +315,13 @@ namespace Aetherweave
             LongPress.Add(goldSeg, () => CurrencyTip(goldSeg, "Gold · " + Game.Save.gold.ToString("N0")));
             // settings (sound lives inside): a drawn gear, in the old sound button's spot
             var gear = UI.Button(row, null, ShowSettings, BtnStyle.Dark);
-            UI.Size(gear, phone ? 98 : 58, phone ? 98 : 58);
+            UI.Size(gear, phone ? 122 : 70, phone ? 122 : 70);
             if (UI.SettingsIcon != null)
             {
                 var gi = UI.Image(gear.transform, Color.white, UI.SettingsIcon, "Gear"); gi.preserveAspect = true;
-                UI.Place(gi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(phone ? 72 : 42, phone ? 72 : 42));
+                UI.Place(gi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(phone ? 90 : 52, phone ? 90 : 52));
             }
-            else UI.Gear(gear.transform, phone ? 60 : 36, UI.Gold);
+            else UI.Gear(gear.transform, phone ? 74 : 44, UI.Gold);
         }
 
         /// <summary>One currency in the top bar's slim strip: its painted mark and the number, sized to fit.</summary>
@@ -333,11 +333,11 @@ namespace Aetherweave
             hl.spacing = phone ? 6 : 4; hl.childAlignment = TextAnchor.MiddleLeft;
             hl.childControlWidth = true; hl.childControlHeight = true; hl.childForceExpandWidth = false; hl.childForceExpandHeight = false;
             var segImg = seg.gameObject.AddComponent<Image>(); segImg.color = Color.clear; // a tap target across the whole segment
-            float ds = phone ? 40 : 30;
+            float ds = phone ? 50 : 36;
             var d = UI.Image(seg, icon != null ? Color.white : dot, icon != null ? icon : UI.Diamond, "Icon");
             d.preserveAspect = true; d.raycastTarget = false;
             UI.Size(d, ds, ds);
-            var t = UI.Text(seg, "0", phone ? 26 : 20, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            var t = UI.Text(seg, "0", phone ? 31 : 23, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             t.horizontalOverflow = HorizontalWrapMode.Overflow; t.raycastTarget = false;
             t.gameObject.AddComponent<LayoutElement>();
             return t;
@@ -348,7 +348,7 @@ namespace Aetherweave
         {
             int s = Account.SecondsToNext;
             string sub = s <= 0 ? "<color=#78dc8c>Full</color>" : "<color=#cbb99e>next " + (s / 60) + ":" + (s % 60).ToString("00") + "</color>";
-            return Account.Stamina + "/" + Account.MaxStamina + "\n<size=" + (UI.Phone ? 17 : 12) + ">" + sub + "</size>";
+            return Account.Stamina + "/" + Account.MaxStamina + "\n<size=" + (UI.Phone ? 20 : 14) + ">" + sub + "</size>";
         }
 
         static string Duration(int sec)
@@ -405,7 +405,7 @@ namespace Aetherweave
             if (Mathf.Abs(le.minWidth - w) > 0.5f) le.minWidth = w;
         }
 
-        static int NavLabelSize { get { return UI.Phone ? 25 : 18; } }
+        static int NavLabelSize { get { return UI.Phone ? 28 : 19; } }
 
         /// <summary>A top-bar tab with its icon on top and its label underneath.</summary>
         static void StackLabel(Button b, Sprite icon, bool phone)
@@ -414,13 +414,13 @@ namespace Aetherweave
             var ic = UI.Image(b.transform, Color.white, icon, "Icon");
             ic.preserveAspect = true; ic.raycastTarget = false;
             if (icon == null) ic.color = Color.clear;
-            float isz = phone ? 48 : 26;
+            float isz = phone ? 60 : 32;
             UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, phone ? -8 : -4), new Vector2(isz, isz));
             if (t == null) return;
             t.alignment = TextAnchor.MiddleCenter;
             var rt = t.rectTransform;
             rt.anchorMin = new Vector2(0, 0); rt.anchorMax = new Vector2(1, 0); rt.pivot = new Vector2(0.5f, 0);
-            rt.offsetMin = new Vector2(4, phone ? 5 : 2); rt.offsetMax = new Vector2(-4, (phone ? 5 : 2) + (phone ? 34 : 24));
+            rt.offsetMin = new Vector2(4, phone ? 6 : 3); rt.offsetMax = new Vector2(-4, (phone ? 6 : 3) + (phone ? 38 : 26));
             t.horizontalOverflow = HorizontalWrapMode.Overflow; t.verticalOverflow = VerticalWrapMode.Overflow;
             t.resizeTextForBestFit = false;
             t.fontSize = NavLabelSize;
@@ -435,7 +435,7 @@ namespace Aetherweave
         {
             var line = UI.Image(strip, new Color(UI.Sandstone.r, UI.Sandstone.g, UI.Sandstone.b, 0.45f), null, "Divider");
             line.raycastTarget = false;
-            UI.Size(line, 2, UI.Phone ? 40 : 26);
+            UI.Size(line, 2, UI.Phone ? 52 : 32);
         }
 
         public void RefreshTopBar()
