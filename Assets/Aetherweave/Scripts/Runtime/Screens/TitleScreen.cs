@@ -33,6 +33,7 @@ namespace Aetherweave
             var bg = UI.Cover(root, backdrop != null ? backdrop : db.keyArt, painted != null ? Color.white : backdrop != null ? new Color(0.9f, 0.86f, 0.8f, 1f) : new Color(0.82f, 0.74f, 0.64f, 1f));
             art = bg.rectTransform;
             paintedTitle = painted != null;
+            if (paintedTitle) TitleFX.Attach(bg);   // sun pulse, the thread's light, corner sparks, platform shimmer
             var shade = UI.Image(root, Color.white, UI.White, "Shade");
             UI.Fill(shade.rectTransform);
             var g = shade.gameObject.AddComponent<UIGradient>();
@@ -46,9 +47,9 @@ namespace Aetherweave
                 Relic.Pennant(root, new Vector2(1, 1), new Vector2(-110, 0), new Vector2(120, 520));
             }
 
-            // embers
+            // embers (the painted title has its own sparks)
             var rng = new System.Random(7);
-            for (int i = 0; i < 40; i++)
+            for (int i = 0; i < (paintedTitle ? 0 : 40); i++)
             {
                 var m = UI.Image(root, new Color(1f, 0.75f, 0.35f, 0.6f), UI.Soft, "Mote");
                 m.raycastTarget = false;
