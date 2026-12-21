@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D, CampaignMap3D }
+    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D, CampaignMap3D, CampaignBoard3D }
 
     /// <summary>Base for every screen. Screens build their UI from code into <see cref="root"/>.</summary>
     public abstract class GameScreen
@@ -410,10 +410,10 @@ namespace Aetherweave
 
         public void Navigate(ScreenId id, object arg = null)
         {
-            // a battle started from the war room comes back to it (CampaignMapScreen.returnToMap); going anywhere
-            // but a battle or the war room ends that
-            if (id == ScreenId.Campaign && CampaignMapScreen.returnToMap) id = ScreenId.CampaignMap3D;
-            else if (id != ScreenId.Battle && id != ScreenId.CampaignMap3D) CampaignMapScreen.returnToMap = false;
+            // a battle started from a 3D campaign screen comes back to it (CampaignScreen.Return3D); going anywhere
+            // but a battle or that screen ends that
+            if (id == ScreenId.Campaign && CampaignScreen.Return3D != ScreenId.Campaign) id = CampaignScreen.Return3D;
+            else if (id != ScreenId.Battle && id != CampaignScreen.Return3D) CampaignScreen.Return3D = ScreenId.Campaign;
             // features open as the campaign goes on: a locked screen says which stage opens it
             var need = Unlocks.ForScreen(id, arg);
             if (need.HasValue && !Unlocks.Has(need.Value)) { Unlocks.Gate(need.Value); return; }
@@ -443,6 +443,7 @@ namespace Aetherweave
                 case ScreenId.Armory: current = new ArmoryScreen(); break;
                 case ScreenId.Lodge3D: current = new LodgeCityScreen(arg as CharacterData); break;
                 case ScreenId.CampaignMap3D: current = new CampaignMapScreen(); break;
+                case ScreenId.CampaignBoard3D: current = new PatolliScreen(); break;
             }
             // keep the phone awake through battles (Auto can run a long time without a touch)
             Screen.sleepTimeout = id == ScreenId.Battle || id == ScreenId.Battle3D ? SleepTimeout.NeverSleep : SleepTimeout.SystemSetting;
@@ -977,6 +978,7 @@ namespace Aetherweave
                 case ScreenId.Tower:
                 case ScreenId.Dungeon: Navigate(ScreenId.Events); return true;
                 case ScreenId.CampaignMap3D: CampaignMapScreen.LeaveToCampaign(); return true;
+                case ScreenId.CampaignBoard3D: CampaignMapScreen.LeaveToCampaign(); return true;
                 default: Navigate(ScreenId.Home); return true;
             }
         }

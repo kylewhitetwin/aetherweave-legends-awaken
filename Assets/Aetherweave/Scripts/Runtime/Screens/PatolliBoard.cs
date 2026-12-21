@@ -1,0 +1,482 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aetherweave
+{
+    /// <summary>
+    /// Beta 2, the board itself. The track runs: chapter I out along the south arm (five squares, the boss on the
+    /// rounded tip), back down its other lane, chapter II out along the east arm, and so round the cross to chapter IV
+    /// in the west; then up the stepped pyramid in the centre for the last chapter (four corners, a terrace, the top).
+    /// Each stage has a clay tile on its square: gold once cleared, jade glowing for the next, pale if open, slate if
+    /// not; bosses red. Tap a tile: the five beans are thrown (they show the number of squares he will move, up to
+    /// five), then Tezca hops square by square along the track, and the stage card opens.
+    /// </summary>
+    public partial class PatolliScreen
+    {
+        // the centre pyramid: three tiers (half widths in squares, tops above the mat)
+        const float T1Half = 0.96f, T2Half = 0.6f, T3Half = 0.22f;
+        const float T1Top = MatTop + 0.13f, T2Top = MatTop + 0.27f, T3Top = MatTop + 0.45f;
+        const float TileH = 0.035f;
+
+        class Node { public Vector3 pos; public int stage = -1; }
+        class Tile
+        {
+            public int index; public StageData s; public int node;
+            public Transform t; public Material mat;
+            public bool open, cleared, next;
+            public int stars, chapter, order;
+            public RectTransform label; public CanvasGroup labelGroup;
+        }
+        readonly List<Node> track = new List<Node>();
+        readonly List<Tile> tiles = new List<Tile>();
+        Tile TileFor(int index) { foreach (var t in tiles) if (t.index == index) return t; return null; }
+
+        static int tokenAt = -1;          // the stage Tezca stands on (kept for the session)
+        Transform token;
+        int tokenNode = -1;
+        float tokenShown;
+        readonly List<int> hops = new List<int>();   // track nodes still to hop to
+        float hopT, hopLen = 0.34f; Vector3 hopFrom;
+        int openAfterHops = -1; float openDelay, squash;
+        RectTransform labelLayer;
+        readonly List<RectTransform> chapterLabels = new List<RectTransform>();
+        readonly List<Vector3> chapterLabelAt = new List<Vector3>();
+
+        bool Busy { get { return beanT >= 0f || hops.Count > 0 || openAfterHops >= 0; } }
+
+        static Vector3 ArmDir(int arm)
+        {
+            switch (arm) { case 0: return Vector3.back; case 1: return Vector3.right; case 2: return Vector3.forward; default: return Vector3.left; }
+        }
+        /// <summary>Across the arm, toward the next arm round the cross (the side of its way back).</summary>
+        static Vector3 ArmSide(int arm) { var d = ArmDir(arm); return new Vector3(-d.z, 0f, d.x); }
+        static Vector3 ArmSquare(int arm, int k, int lane) { return ArmDir(arm) * (Sq * (1.5f + k)) + ArmSide(arm) * (0.5f * Sq * lane); }
+
+        // ---------------------------------------------------------------------
+        // building the board
+        // ---------------------------------------------------------------------
+
+        void BuildBoard()
+        {
+            labelLayer = UI.Fill(UI.Node("TileLabels", root));
+            labelLayer.SetAsFirstSibling();
+            BuildTrack();
+            BuildPyramid();
+
+            var st = Game.DB.stages;
+            var perChapter = new int[5];
+            int nextIndex = -1, order = 0;
+            var stageNodes = new List<int>[5];
+            for (int c = 0; c < 5; c++) stageNodes[c] = new List<int>();
+            for (int n = 0; n < track.Count; n++) if (track[n].stage >= 0) stageNodes[track[n].stage / 10].Add(n);
+            var used = new bool[track.Count];
+            for (int i = 0; i < st.Count; i++)
+            {
+                var s = st[i];
+                if (s == null || s.chapter < 0 || s.chapter >= 5) continue;
+                int k = perChapter[s.chapter]++;
+                if (k >= stageNodes[s.chapter].Count) continue;
+                int node = stageNodes[s.chapter][k];
+                track[node].stage = i;   // from here on, the node holds the real stage index
+                used[node] = true;
+                var tl = new Tile { index = i, s = s, node = node, chapter = s.chapter, order = order++, open = Game.IsStageOpen(i), cleared = Game.Save.cleared.Contains(s.id), stars = Game.Stars(s.id) };
+                if (tl.open && !tl.cleared && nextIndex < 0) { tl.next = true; nextIndex = i; }
+                BuildTile(tl);
+                tiles.Add(tl);
+                tl.label = MakeLabel(tl);
+            }
+            // nodes whose chapter has fewer stages than squares are just squares
+            for (int n = 0; n < track.Count; n++) if (!used[n]) track[n].stage = -1;
+            BuildChapterLabels();
+            if (tokenAt < 0 || TileFor(tokenAt) == null || !TileFor(tokenAt).open) tokenAt = nextIndex >= 0 ? nextIndex : LastOpen();
+            var at = TileFor(tokenAt);
+            tokenNode = at != null ? at.node : -1;
+            if (tokenNode >= 0)
+            {
+                token = JadeTezca.Build(world.transform);
+                token.position = track[tokenNode].pos + Vector3.up * 0.12f;
+                token.gameObject.SetActive(false);
+            }
+            BuildBeans();
+        }
+
+        int LastOpen() { int best = -1; foreach (var t in tiles) if (t.open) best = t.index; return best; }
+
+        /// <summary>The track, in order. Stage squares are marked chapter*10 + k for now (BuildBoard swaps in the
+        /// stage indices); the way back down each arm is plain squares he hops across.</summary>
+        void BuildTrack()
+        {
+            float y = MatTop + TileH;
+            for (int arm = 0; arm < 4; arm++)
+            {
+                for (int k = 0; k < 5; k++) track.Add(new Node { pos = ArmSquare(arm, k, -1) + Vector3.up * y, stage = arm * 10 + k });
+                track.Add(new Node { pos = ArmDir(arm) * (Sq * 6.42f) + Vector3.up * y, stage = arm * 10 + 5 });
+                for (int k = 4; k >= 0; k--) track.Add(new Node { pos = ArmSquare(arm, k, 1) + Vector3.up * (MatTop + 0.004f) });
+            }
+            // the centre: the four corners of the lowest tier (from the south-west, round), the terrace, the top
+            float c = Sq * (T1Half + T2Half) * 0.5f;
+            var corners = new[] { new Vector3(-c, 0f, -c), new Vector3(c, 0f, -c), new Vector3(c, 0f, c), new Vector3(-c, 0f, c) };
+            for (int k = 0; k < 4; k++) track.Add(new Node { pos = corners[k] + Vector3.up * (T1Top + TileH), stage = 40 + k });
+            track.Add(new Node { pos = new Vector3(0f, T2Top + TileH, -Sq * (T2Half + T3Half) * 0.5f), stage = 44 });
+            track.Add(new Node { pos = new Vector3(0f, T3Top + TileH, 0f), stage = 45 });
+        }
+
+        void BuildPyramid()
+        {
+            var stone = RenderKit.Lit(Tex("temple_stone_dark"), new Color32(150, 132, 116, 255), 0.2f);
+            RenderKit.Bump(stone, Nrm("temple_stone_dark"), 0.8f);
+            var trim = RenderKit.Lit(null, new Color32(150, 40, 28, 255), 0.25f);
+            var tiers = new[] { new Vector3(T1Half, MatTop, T1Top), new Vector3(T2Half, T1Top, T2Top), new Vector3(T3Half, T2Top, T3Top) };
+            foreach (var tr in tiers)
+            {
+                float w = Sq * tr.x * 2f, h = tr.z - tr.y;
+                var g = Piece("Tier", Meshes.BevelBox(w, h, w, 0.015f, 0.6f), stone, world.transform);
+                g.transform.position = new Vector3(0f, tr.y, 0f);
+                // a painted red band just under each tier's top edge
+                var band = Piece("TierBand", Meshes.Box(w + 0.006f, h * 0.22f, w + 0.006f, 1f), trim, world.transform);
+                band.transform.position = new Vector3(0f, tr.y + h * 0.58f, 0f);
+            }
+        }
+
+        void BuildTile(Tile tl)
+        {
+            var nd = track[tl.node];
+            var go = new GameObject("Tile " + tl.s.id); go.transform.SetParent(world.transform, false);
+            go.transform.position = nd.pos - Vector3.up * TileH;
+            tl.t = go.transform;
+            tl.mat = RenderKit.Lit(null, Color.white, 0.5f, 0.2f);
+            bool centre = tl.chapter == 4;
+            bool tip = tl.s.isBoss && !centre;
+            Mesh m = tip ? Meshes.Cylinder(Sq * 0.46f, TileH, 28, 1f)
+                   : centre ? (tl.s.isBoss ? Meshes.Cylinder(Sq * 0.17f, TileH, 22, 1f) : Meshes.BevelBox(Sq * 0.3f, TileH, Sq * 0.3f, 0.01f, 1f))
+                   : Meshes.BevelBox(Sq * 0.64f, TileH, Sq * 0.64f, 0.012f, 1f);
+            Piece("Clay", m, tl.mat, tl.t);
+            PaintTile(tl);
+            tl.t.localScale = new Vector3(1f, 0.001f, 1f);   // they rise as the camera comes down
+        }
+
+        /// <summary>The colours of a tile: gold once cleared, jade glowing for the next, pale clay if open, slate if not; bosses red.</summary>
+        void PaintTile(Tile t)
+        {
+            if (t.cleared) { t.mat.color = new Color32(214, 168, 72, 255); RenderKit.Emit(t.mat, new Color(0.25f, 0.18f, 0.05f)); }
+            else if (t.next) { t.mat.color = new Color32(70, 200, 150, 255); RenderKit.Emit(t.mat, new Color(0.1f, 0.5f, 0.35f)); }
+            else if (t.open) t.mat.color = new Color32(214, 196, 160, 255);
+            else t.mat.color = new Color32(104, 98, 90, 255);
+            if (t.s.isBoss && !t.cleared) { t.mat.color = t.open ? new Color32(214, 70, 56, 255) : new Color32(90, 36, 32, 255); if (t.open) RenderKit.Emit(t.mat, new Color(0.45f, 0.08f, 0.05f)); }
+        }
+
+        RectTransform MakeLabel(Tile t)
+        {
+            var plate = UI.Image(labelLayer, new Color(0.08f, 0.06f, 0.05f, 0.82f), UI.Pill, "Label " + t.s.id);
+            plate.raycastTarget = false;
+            var rt = plate.rectTransform; rt.sizeDelta = new Vector2(t.s.isBoss ? 150 : t.cleared ? 120 : 92, t.cleared ? 62 : 40);
+            var txt = UI.Text(plate.transform, t.s.id + (t.s.isBoss ? "  Boss" : ""), 24, t.open ? (t.next ? (Color)new Color32(120, 236, 190, 255) : UI.Gold) : UI.Mute, TextAnchor.UpperCenter, true, FontStyle.Bold);
+            UI.Fill(txt.rectTransform, 4, 4, 4, 0); txt.raycastTarget = false;
+            if (t.cleared)
+            {
+                string stars = "";
+                for (int i = 0; i < 3; i++) stars += i < t.stars ? "<color=#ffc54a>★</color>" : "<color=#5a4a3a>★</color>";
+                var sl = UI.Text(plate.transform, stars, 22, UI.Gold, TextAnchor.LowerCenter);
+                UI.Fill(sl.rectTransform, 2, 0, 2, 4); sl.raycastTarget = false;
+            }
+            t.labelGroup = plate.gameObject.AddComponent<CanvasGroup>();
+            t.labelGroup.blocksRaycasts = false; t.labelGroup.alpha = 0f;
+            return rt;
+        }
+
+        /// <summary>Each chapter's name beside its arm (the last one above the pyramid); dim until reached.</summary>
+        void BuildChapterLabels()
+        {
+            for (int c = 0; c < 5; c++)
+            {
+                bool reached = false;
+                foreach (var t in tiles) if (t.chapter == c && t.open) reached = true;
+                string name = Game.DB.ChapterName(c);
+                var txt = UI.Text(labelLayer, name, 24, reached ? UI.Gold : UI.Mute, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                txt.raycastTarget = false; UI.Shadow(txt, 2);
+                txt.rectTransform.sizeDelta = new Vector2(520, 40);
+                var g = txt.gameObject.AddComponent<CanvasGroup>(); g.alpha = 0f; g.blocksRaycasts = false;
+                chapterLabels.Add(txt.rectTransform);
+                chapterLabelAt.Add(c < 4 ? ArmDir(c) * (Sq * 3.5f) + ArmSide(c) * (Sq * 2.3f) : new Vector3(0f, T3Top + 0.9f, 0f));
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // the beans: five black beans with a white dot on one side
+        // ---------------------------------------------------------------------
+
+        class Bean { public Transform t; public Vector3 from, to; public Quaternion rotFrom, rotTo; public Vector3 axis; public float spin, delay; }
+        readonly List<Bean> beans = new List<Bean>();
+        float beanT = -1f;
+        int beanMoves;
+        bool beanSound;
+        Text countText; CanvasGroup countGroup; float countShow; Vector3 countAt;
+        AudioClip beanClip;
+
+        void BuildBeans()
+        {
+            var beanMat = RenderKit.Lit(null, new Color32(46, 26, 20, 255), 0.78f);
+            var dotMat = RenderKit.Lit(null, new Color32(240, 232, 214, 255), 0.4f);
+            var rest = BeanSpot(token != null ? token.position : Vector3.zero);
+            var rng = new System.Random(5);
+            for (int i = 0; i < 5; i++)
+            {
+                var b = new Bean();
+                var root = new GameObject("Bean"); root.transform.SetParent(world.transform, false);
+                var body = Piece("BeanBody", Meshes.Blob(0.05f, 12, 30 + i), beanMat, root.transform);
+                body.transform.localScale = new Vector3(1f, 0.55f, 1.6f);
+                var dot = Piece("BeanDot", Meshes.Disc(0.02f, 12, 1f), dotMat, root.transform);
+                dot.transform.localPosition = new Vector3(0f, 0.0285f, 0f);
+                b.t = root.transform;
+                b.t.position = rest + new Vector3(((float)rng.NextDouble() - 0.5f) * 0.8f, MatTop + 0.027f, ((float)rng.NextDouble() - 0.5f) * 0.8f);
+                b.t.rotation = Quaternion.Euler(0f, (float)rng.NextDouble() * 360f, rng.Next(2) == 0 ? 0f : 180f);
+                beans.Add(b);
+            }
+            countText = UI.Text(labelLayer, "", 44, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            countText.raycastTarget = false; UI.Shadow(countText, 3);
+            countText.rectTransform.sizeDelta = new Vector2(320, 70);
+            countGroup = countText.gameObject.AddComponent<CanvasGroup>(); countGroup.alpha = 0f; countGroup.blocksRaycasts = false;
+            beanClip = Resources.Load<AudioClip>("Audio/Board/sfx_beans");
+        }
+
+        /// <summary>Where the beans land: off the board, in the empty corner of the cross nearest the piece.</summary>
+        static Vector3 BeanSpot(Vector3 p)
+        {
+            float sx = p.x < 0f ? -1f : 1f, sz = p.z < 0f ? -1f : 1f;
+            return new Vector3(sx * Mathf.Clamp(Mathf.Abs(p.x), 2.3f, 6f), 0f, sz * Mathf.Clamp(Mathf.Abs(p.z), 2.3f, 6f));
+        }
+
+        /// <summary>Throw the beans: as many show their dot as the squares he will move (five at most).</summary>
+        void ThrowBeans(int moves)
+        {
+            beanMoves = moves;
+            int marked = Mathf.Min(5, moves);
+            var spot = BeanSpot(token.position);
+            var order = new List<int> { 0, 1, 2, 3, 4 };
+            for (int i = 4; i > 0; i--) { int j = Random.Range(0, i + 1); int x = order[i]; order[i] = order[j]; order[j] = x; }
+            for (int i = 0; i < beans.Count; i++)
+            {
+                var b = beans[i];
+                b.from = b.t.position; b.rotFrom = b.t.rotation;
+                var off = Random.insideUnitCircle * 0.5f;
+                b.to = spot + new Vector3(off.x, MatTop + 0.027f, off.y);
+                bool dot = order[i] < marked;
+                b.rotTo = Quaternion.Euler(0f, Random.Range(0f, 360f), dot ? 0f : 180f);
+                b.axis = Random.onUnitSphere; b.spin = Random.Range(540f, 1080f);
+                b.delay = i * 0.05f;
+            }
+            countAt = spot;
+            beanT = 0f; beanSound = false;
+            AudioManager.I.Sfx("whoosh", 1.3f);
+        }
+
+        /// <summary>The beans in the air: a high arc, two small bounces, the spin dying away onto the chosen face.</summary>
+        void UpdateBeans(float dt)
+        {
+            if (beanT < 0f) return;
+            beanT += dt;
+            const float Fly = 0.95f;
+            foreach (var b in beans)
+            {
+                float k = Mathf.Clamp01((beanT - b.delay) / Fly);
+                float h = k < 0.62f ? 0.85f * (k / 0.62f) : 0.85f + 0.15f * Mathf.SmoothStep(0f, 1f, (k - 0.62f) / 0.38f);
+                var p = Vector3.Lerp(b.from, b.to, h);
+                if (k < 0.62f) p.y = Mathf.Lerp(b.from.y, b.to.y, k / 0.62f) + Mathf.Sin(Mathf.PI * k / 0.62f) * 1.3f;
+                else if (k < 0.84f) p.y = b.to.y + Mathf.Sin(Mathf.PI * (k - 0.62f) / 0.22f) * 0.14f;
+                else p.y = b.to.y + Mathf.Sin(Mathf.PI * (k - 0.84f) / 0.16f) * 0.04f;
+                b.t.position = p;
+                float sp = b.spin * (1f - k) * (1f - k);
+                b.t.rotation = Quaternion.AngleAxis(sp, b.axis) * (k < 0.3f ? Quaternion.Slerp(b.rotFrom, b.rotTo, k / 0.3f) : b.rotTo);
+            }
+            if (!beanSound && beanT > Fly * 0.58f)
+            {
+                beanSound = true;
+                if (beanClip != null) AudioManager.I.PlayClip(beanClip, 0.9f); else AudioManager.I.Sfx("click");
+            }
+            float done = Fly + 0.2f + 0.15f;
+            if (beanT >= done && countShow <= 0f)
+            {
+                countText.text = beanMoves == 1 ? "1 square" : beanMoves + " squares";
+                countShow = 1.5f;
+                AudioManager.I.Sfx("blip");
+            }
+            if (beanT >= done + 0.45f)
+            {
+                beanT = -1f;
+                hopFrom = token.position; hopT = 0f;
+                hopLen = Mathf.Lerp(0.34f, 0.2f, Mathf.InverseLerp(4f, 14f, hops.Count));
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // every frame: the tiles rising, the piece, its hops, the labels
+        // ---------------------------------------------------------------------
+
+        void UpdateBoard(float dt, float open)
+        {
+            float time = Time.unscaledTime;
+            // the tiles rise one after another as the camera comes down
+            foreach (var t in tiles)
+            {
+                float k = Mathf.Clamp01((open - 0.35f) * 2.2f - t.order * 0.012f);
+                float pop = k < 1f ? Mathf.SmoothStep(0f, 1f, k) * (1f + Mathf.Sin(k * Mathf.PI) * 0.4f) : 1f;
+                t.t.localScale = new Vector3(1f, Mathf.Max(0.001f, pop), 1f);
+                if (t.next) RenderKit.Emit(t.mat, new Color(0.1f, 0.5f, 0.35f) * (0.6f + 0.6f * Mathf.Sin(time * 2.4f)));
+            }
+            bool settled = open >= 1f;
+
+            if (token != null && tokenNode >= 0)
+            {
+                if (settled && tokenShown < 1f)
+                {
+                    if (!token.gameObject.activeSelf) token.gameObject.SetActive(true);
+                    tokenShown = Mathf.Min(1f, tokenShown + dt * 2.2f);
+                    if (tokenShown >= 1f) Landing(tokenNode, true);
+                }
+                UpdateBeans(dt);
+                if (hops.Count > 0 && beanT < 0f)
+                {
+                    var to = track[hops[0]].pos + Vector3.up * 0.12f;
+                    hopT += dt / hopLen;
+                    float k = Mathf.Clamp01(hopT);
+                    float arc = 0.3f + Mathf.Max(0f, to.y - hopFrom.y) * 1.2f;
+                    token.position = Vector3.Lerp(hopFrom, to, k) + Vector3.up * Mathf.Sin(k * Mathf.PI) * arc;
+                    var dir = to - hopFrom; dir.y = 0f;
+                    if (dir.sqrMagnitude > 0.0001f) token.rotation = Quaternion.Slerp(token.rotation, Quaternion.LookRotation(dir), dt * 12f);
+                    if (k >= 1f)
+                    {
+                        tokenNode = hops[0]; hops.RemoveAt(0);
+                        if (track[tokenNode].stage >= 0) tokenAt = track[tokenNode].stage;
+                        Landing(tokenNode, track[tokenNode].stage >= 0);
+                        hopFrom = token.position; hopT = 0f;
+                        if (hops.Count == 0 && openAfterHops >= 0) openDelay = 0.3f;
+                    }
+                    look = Vector3.Lerp(look, new Vector3(token.position.x, 0f, token.position.z - 0.3f), dt * 2.5f);
+                }
+                else if (hops.Count == 0)
+                {
+                    float drop = 1f - tokenShown;
+                    float bob = Mathf.Sin(time * 2.1f) * 0.028f;
+                    token.position = track[tokenNode].pos + Vector3.up * (0.12f + bob + drop * drop * 1.6f);
+                    var face = cam.transform.position - token.position; face.y = 0f;
+                    if (face.sqrMagnitude > 0.001f) token.rotation = Quaternion.Slerp(token.rotation, Quaternion.LookRotation(face) * Quaternion.Euler(0f, Mathf.Sin(time * 0.7f) * 14f, 0f), dt * 2f);
+                }
+                squash = Mathf.MoveTowards(squash, 0f, dt * 4f);
+                float sq = Mathf.Sin(squash * Mathf.PI) * 0.18f;
+                token.localScale = new Vector3(1f + sq, 1f - sq, 1f + sq);
+                if (openDelay > 0f && (openDelay -= dt) <= 0f && openAfterHops >= 0)
+                {
+                    int idx = openAfterHops; openAfterHops = -1;
+                    OpenStage(Game.DB.stages[idx]);
+                }
+            }
+            PlaceLabels(settled);
+            UpdatePuffs(dt);
+        }
+
+        void OpenStage(StageData s)
+        {
+            CampaignScreen.Return3D = ScreenId.CampaignBoard3D;   // after the battle, back here
+            CampaignScreen.Prepare(s);
+        }
+
+        /// <summary>A landing: a click (softer on the plain squares of the way back), a squash, a puff on stage squares.</summary>
+        void Landing(int node, bool stage)
+        {
+            squash = stage ? 1f : 0.5f;
+            AudioManager.I.Sfx("click", stage ? 1f : 1.2f);
+            if (stage) { Puff(track[node].pos + Vector3.up * 0.005f); Pad.Rumble(0.15f, 0.1f, 0.06f); }
+        }
+
+        /// <summary>A tap: the nearest tile under the finger. Open: the beans fly and Tezca hops there along the track
+        /// (his own tile opens its card); not open yet: says which stage comes first.</summary>
+        void TapAt(Vector2 screen)
+        {
+            if (Busy || tokenShown < 1f || token == null) return;
+            Tile best = null; float bestD = Screen.height * 0.07f;
+            foreach (var t in tiles)
+            {
+                var sp = cam.WorldToScreenPoint(track[t.node].pos);
+                if (sp.z <= 0f) continue;
+                float d = (new Vector2(sp.x, sp.y) - screen).magnitude;
+                if (d < bestD) { bestD = d; best = t; }
+            }
+            if (best == null) return;
+            if (!best.open)
+            {
+                var prev = best.index > 0 ? Game.DB.stages[best.index - 1] : null;
+                GameRoot.I.Toast(prev != null ? "Clear " + prev.id + " first" : "Not open yet");
+                AudioManager.I.Sfx("debuff");
+                return;
+            }
+            if (best.node == tokenNode) { AudioManager.I.Sfx("choice"); OpenStage(best.s); return; }
+            hops.Clear();
+            int step = best.node > tokenNode ? 1 : -1;
+            for (int n = tokenNode + step; ; n += step)
+            {
+                hops.Add(n);
+                if (n == best.node) break;
+            }
+            openAfterHops = best.index;
+            ThrowBeans(hops.Count);
+        }
+
+        void PlaceLabels(bool settled)
+        {
+            if (labelLayer == null) return;
+            float fade = Time.unscaledDeltaTime * 3f;
+            Vector2 local;
+            foreach (var t in tiles)
+            {
+                var sp = cam.WorldToScreenPoint(track[t.node].pos);
+                t.labelGroup.alpha = Mathf.MoveTowards(t.labelGroup.alpha, settled && sp.z > 0f ? 1f : 0f, fade);
+                if (sp.z > 0f && RectTransformUtility.ScreenPointToLocalPointInRectangle(labelLayer, new Vector2(sp.x, sp.y), null, out local))
+                    t.label.anchoredPosition = local + new Vector2(0f, -40f);
+            }
+            for (int c = 0; c < chapterLabels.Count; c++)
+            {
+                var sp = cam.WorldToScreenPoint(chapterLabelAt[c]);
+                var g = chapterLabels[c].GetComponent<CanvasGroup>();
+                g.alpha = Mathf.MoveTowards(g.alpha, settled && sp.z > 0f ? 1f : 0f, fade);
+                if (sp.z > 0f && RectTransformUtility.ScreenPointToLocalPointInRectangle(labelLayer, new Vector2(sp.x, sp.y), null, out local))
+                    chapterLabels[c].anchoredPosition = local;
+            }
+            if (countShow > 0f)
+            {
+                countShow -= Time.unscaledDeltaTime;
+                var sp = cam.WorldToScreenPoint(countAt + Vector3.up * 0.3f);
+                if (sp.z > 0f && RectTransformUtility.ScreenPointToLocalPointInRectangle(labelLayer, new Vector2(sp.x, sp.y), null, out local))
+                    countText.rectTransform.anchoredPosition = local + new Vector2(0f, 40f);
+                countGroup.alpha = Mathf.Clamp01(countShow / 0.4f);
+                float pop = Mathf.Clamp01((1.5f - countShow) / 0.15f);
+                countText.rectTransform.localScale = Vector3.one * (0.6f + 0.4f * pop);
+            }
+            else countGroup.alpha = 0f;
+        }
+
+        // dust puffs, as in the war room
+        class Puff_ { public Transform t; public Material m; public float age; }
+        readonly List<Puff_> puffs = new List<Puff_>();
+
+        void Puff(Vector3 at)
+        {
+            var m = RenderKit.Unlit(UI.Soft != null ? UI.Soft.texture : null, new Color(0.85f, 0.76f, 0.58f, 0.55f), 3001);
+            var go = Piece("Puff", Meshes.FlatQuad(0.5f), m, world.transform);
+            go.transform.position = at;
+            puffs.Add(new Puff_ { t = go.transform, m = m, age = 0f });
+        }
+
+        void UpdatePuffs(float dt)
+        {
+            for (int i = puffs.Count - 1; i >= 0; i--)
+            {
+                var p = puffs[i];
+                p.age += dt / 0.45f;
+                if (p.age >= 1f) { Object.Destroy(p.t.gameObject); puffs.RemoveAt(i); continue; }
+                p.t.localScale = Vector3.one * (0.6f + p.age * 1.4f);
+                var c = p.m.color; c.a = 0.55f * (1f - p.age); p.m.color = c;
+            }
+        }
+    }
+}

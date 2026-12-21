@@ -15,13 +15,10 @@ namespace Aetherweave
     {
         const string SeenKey = "aw_war_seen";
 
-        /// <summary>Set when a stage is started from the war room; the game's "back to the Campaign" then comes here.
-        /// Cleared when you leave the war room yourself or go anywhere but a battle.</summary>
-        public static bool returnToMap;
-
+        /// <summary>Leaving by its own back button: the battles' "back to the Campaign" goes to the Campaign again.</summary>
         public static void LeaveToCampaign()
         {
-            returnToMap = false;
+            CampaignScreen.Return3D = ScreenId.Campaign;
             GameRoot.I.Navigate(ScreenId.Campaign);
         }
 
