@@ -309,7 +309,7 @@ namespace Aetherweave
             }
 
             Say(c, db().Greeting(c, DateTime.Now.Hour));
-            tipAt = Time.unscaledTime + 5f; // after the greeting, a suggestion
+            tipAt = Time.unscaledTime + 7f; // after the greeting, a suggestion (7 s: owner, 20 Dec, two seconds longer)
         }
 
         /// <summary>The companion suggests something useful (tips rotate each time).</summary>
