@@ -17,7 +17,7 @@ namespace Aetherweave
         static int backdrop = 1;
 
         /// <summary>One entry in the picture menu.</summary>
-        class Pic { public string name; public Sprite sprite; public bool expressions, video, intro, portrait, body; public int sheetOf; }
+        class Pic { public string name; public Sprite sprite; public bool expressions, sides, video, intro, portrait, body; public int sheetOf; }
 
         /// <summary>Every picture the hero has, in menu order: full body, portrait, expressions, ultimate video, classic art,
         /// then any extra pictures in Resources/Gallery/&lt;hero id&gt;/ (reference sheets), named after their files.</summary>
@@ -28,6 +28,7 @@ namespace Aetherweave
             if (fb != null) l.Add(new Pic { name = "Full body", sprite = fb, body = true });
             l.Add(new Pic { name = "Portrait", portrait = true });
             if (c.expressions != null && c.expressions.Length > 0) l.Add(new Pic { name = "Expressions", expressions = true });
+            if (SideArt.Get(c, false, false) != null) l.Add(new Pic { name = "Side profiles", sides = true });   // four views, the arrows step through them
             if (UltimateCinematic.IntroClip(c.id) != null) l.Add(new Pic { name = "Summon intro", video = true, intro = true });
             if (UltimateCinematic.Clip(c.id) != null) l.Add(new Pic { name = "Ultimate video", video = true });
             if (c.classicArt != null) l.Add(new Pic { name = "Classic art", sprite = c.classicArt });
@@ -103,12 +104,16 @@ namespace Aetherweave
             Text exprLabel = null;
             System.Action applyPicture = null;
             var emotions = (Emotion[])System.Enum.GetValues(typeof(Emotion));
-            UI.Size(UI.Button(exprRow, "‹", () => { ei = (ei + emotions.Length - 1) % emotions.Length; applyPicture(); }, BtnStyle.Dark, 36), 70, 70);
+            // the same arrows step through the side profiles when those are shown
+            string[] sideNames = { "Full body · facing left", "Full body · facing right", "Bust · facing left", "Bust · facing right" };
+            int si = 0;
+            System.Func<bool> onSides = () => pics[Mathf.Clamp(pi, 0, pics.Count - 1)].sides;
+            UI.Size(UI.Button(exprRow, "‹", () => { if (onSides()) si = (si + 3) % 4; else ei = (ei + emotions.Length - 1) % emotions.Length; applyPicture(); }, BtnStyle.Dark, 36), 70, 70);
             var el = UI.Image(exprRow, new Color(0, 0, 0, 0.45f), UI.Pill, "Emotion");
             UI.Size(el, 300, 70);
             exprLabel = UI.Text(el.transform, "", 26, UI.Ink, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Fill(exprLabel.rectTransform, 10, 0, 10, 0);
-            UI.Size(UI.Button(exprRow, "›", () => { ei = (ei + 1) % emotions.Length; applyPicture(); }, BtnStyle.Dark, 36), 70, 70);
+            UI.Size(UI.Button(exprRow, "›", () => { if (onSides()) si = (si + 1) % 4; else ei = (ei + 1) % emotions.Length; applyPicture(); }, BtnStyle.Dark, 36), 70, 70);
 
             // the picture menu: a button showing the current picture, opening a list of them all
             var picBtn = UI.Button(chrome, "Full body", null, BtnStyle.Dark, 24);
@@ -127,10 +132,10 @@ namespace Aetherweave
             {
                 int cos = unlocked[ci];
                 var pic = pics[Mathf.Clamp(pi, 0, pics.Count - 1)];
-                Sprite spr = pic.portrait ? c.GetPortrait(cos) : pic.body ? c.Body(cos) : pic.sheetOf > 0 ? c.CostumeSheet(pic.sheetOf) : pic.expressions ? c.Expression(emotions[ei]) : pic.sprite;
+                Sprite spr = pic.portrait ? c.GetPortrait(cos) : pic.body ? c.Body(cos) : pic.sheetOf > 0 ? c.CostumeSheet(pic.sheetOf) : pic.expressions ? c.Expression(emotions[ei]) : pic.sides ? SideArt.Get(c, si >= 2, si % 2 == 1) : pic.sprite;
                 if (spr == null) spr = c.GetPortrait(cos);
                 art.sprite = spr;
-                art.color = pic.sheetOf > 0 || pic.body ? Color.white : c.GetTint(cos);
+                art.color = pic.sheetOf > 0 || pic.body || pic.sides ? Color.white : c.GetTint(cos);
                 // fit the picture's own shape inside the screen (tall full bodies use the height, wide sheets the width)
                 float aspect = spr != null && spr.rect.height > 0 ? spr.rect.width / spr.rect.height : 1f;
                 float room = stage.rectTransform.rect.height;
@@ -138,8 +143,10 @@ namespace Aetherweave
                 if (fw > 1800f) { fw = 1800f; fh = fw / aspect; }
                 art.rectTransform.sizeDelta = new Vector2(fw, fh);
                 zoom.ResetView();
-                exprRow.gameObject.SetActive(pic.expressions);
-                if (exprLabel != null) exprLabel.text = emotions[ei].ToString();
+                exprRow.gameObject.SetActive(pic.expressions || pic.sides);
+                exprRow.sizeDelta = new Vector2(pic.sides ? 620 : 520, 72);
+                if (exprLabel != null) exprLabel.text = pic.sides ? sideNames[si] : emotions[ei].ToString();
+                if (el != null) UI.Size(el, pic.sides ? 400 : 300, 70);
                 picText.text = pic.name;
                 if (outfitLabel != null) outfitLabel.text = cos == 0 ? "Default outfit" : c.CostumeName(cos);
             };

@@ -274,6 +274,14 @@ The plot, cast and plans live in the Claude Doc **"Aetherweave story bible — n
 - **Max level (20 Dec, owner-approved):** the EXP line shows MAX and a full, slowly drifting rainbow bar (`Widgets.RainbowBar`); the leftover EXP stays in the save for a future higher cap. Use Wild Tonic is locked and dimmed with "Max level reached." (it already refused at max).
 - New heroes need an entry in `HeroProfiles.All` (the tab falls back to name, species "Unknown" and voice lines).
 
+## Side profiles (21 Dec 2026, owner-approved)
+
+- The owner's pack (29 sheets, 2x2 on white) is cut by `Tools/art/side_import.py` (splits each sheet at its real gaps, cuts out the white, keeps only the main figure, so a foot or tail that crosses into the next cell is dropped) into `Resources/Sides/<hero id>_{full,bust}_{l,r}.png` ("l" faces the screen's left). Linden is `rowan`. `Data/SideArt.cs` loads them on first use; `SideArt.ForOutfit` gives none in a costume (they show the default outfit). Importer: max 1024, compressed.
+- **3D Lodge:** a wandering hero shows his side profile while he walks across your view (facing the way he goes), his front art when he stops, talks or walks toward or away from you (`SetFacing`; the side cards are made the first time he walks).
+- **Story scenes:** walking, running, striding or leaping in or out, a hero's upper half shows his side profile facing the way he goes, then he turns to his front art where he stops (`StoryPlayer.Profile`; default outfit and full-body art only).
+- **Art viewer:** a "Side profiles" page; the arrows step through full body and bust, facing left and right.
+- Owner-approved quirks in the art, not errors: Noct's ear chain shows in both facings; Pip's right-facing views have no breastplate; Reyn's bracer reads on the near arm both ways.
+
 ## The name: Sunweaver: Threads of Dawn (20 Dec 2026, owner's decision)
 
 - Player-facing: `GameDatabase.gameTitle` "Sunweaver", `titleSubtitle`/`gameSubtitle` "Threads of Dawn" (title screen lettering), `PlayerSettings.productName` and `AndroidBuild.ProductName` "Sunweaver" (the app name on the phone; APK file `Sunweaver-<version>.apk`), the standard banner "Sunweaver Chronicle", the gift code SUNWEAVER (was AETHERWEAVE), README and doc headings. Content v54 sets the titles and renames the standard banner in existing projects.

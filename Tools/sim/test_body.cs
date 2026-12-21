@@ -328,4 +328,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   int ma=0, md=0; foreach(var ch in db.characters){ var m=Game.BaseStats(ch,db.battle,db.battle.maxLevel,0,0,0); ma=Math.Max(ma,m.atk); md=Math.Max(md,m.def); }
   Console.WriteLine("best level-40 no ascension ATK "+ma+" DEF "+md);
   Check(ca>ma && cd>md && cs>0,"stat bars have room above a level-40 hero"); }
+{ // side profiles: four views for every hero
+  int miss=0; foreach(var id in CH.Keys) foreach(var k in new[]{"full_l","full_r","bust_l","bust_r"}) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/Sides/"+id+"_"+k+".png")) miss++;
+  Check(miss==0,"every hero has his four side profiles ("+miss+" missing)"); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

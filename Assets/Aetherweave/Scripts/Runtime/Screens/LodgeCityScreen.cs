@@ -75,6 +75,11 @@ namespace Aetherweave
             public Vector3 home, target;
             public float seed, wait, radius, height, hop;
             public bool talking;
+            // side profiles while he walks (default outfit only): the front art and the two sides, made the first time he walks
+            public int wear, face;             // face: 0 front, -1 facing screen-left, 1 facing screen-right
+            public float faceHold;
+            public GameObject front, sideL, sideR;
+            public bool sidesTried;
         }
         readonly List<Standee> standees = new List<Standee>();
         Standee near, talkingTo;
@@ -2417,7 +2422,8 @@ namespace Aetherweave
                 float lit = Mathf.Lerp(Shade, 1f, 0.45f);   // a little dimmer after dark, but still easy to see
                 artMat.color = new Color(lit, lit, lit, 1f);
                 artMat.renderQueue = 2960;
-                Piece("Art", Meshes.Card(w, hgt, spr, 0f, 0f), artMat, card.transform);
+                s.front = Piece("Art", Meshes.Card(w, hgt, spr, 0f, 0f), artMat, card.transform);
+                s.wear = wear;
                 var sh = Piece("Shadow", Meshes.FlatQuad(w * 0.9f + 0.5f, 0.9f), matShadow, go.transform);
                 sh.transform.localPosition = new Vector3(0, 0.03f, 0);
                 // you can't walk through him
@@ -2455,12 +2461,61 @@ namespace Aetherweave
                 // breathe and bob a little (more while walking)
                 float t = Time.time + s.seed;
                 bool walking = (s.target - s.root.position).sqrMagnitude > 0.01f && !s.talking;
+                // walking across your view he shows his side profile, facing the way he goes; standing, his front
+                int want = 0;
+                if (walking && s.radius > 0f)
+                {
+                    var mv = s.target - s.root.position; mv.y = 0;
+                    var right = cam.transform.right; right.y = 0;
+                    float side = Vector3.Dot(mv.normalized, right.normalized);
+                    if (Mathf.Abs(side) > 0.4f) want = side > 0f ? 1 : -1;
+                    else if (s.face != 0 && Mathf.Abs(side) > 0.2f) want = s.face;   // a little hysteresis
+                }
+                if (want != s.face)
+                {
+                    s.faceHold += dt;
+                    if (want != 0 || s.faceHold > 0.15f) { SetFacing(s, want); s.faceHold = 0f; }
+                }
+                else s.faceHold = 0f;
                 float breath = 1f + Mathf.Sin(t * 1.9f) * 0.012f;
                 s.card.localScale = new Vector3(1f, Settings.BatterySaver ? 1f : breath, 1f);
                 float hopY = 0f;
                 if (s.hop > 0f) { s.hop = Mathf.Max(0f, s.hop - dt * 2.4f); hopY = Mathf.Sin((1f - s.hop) * Mathf.PI) * 0.35f; }
                 s.card.localPosition = new Vector3(0, (walking ? Mathf.Abs(Mathf.Sin(t * 7f)) * 0.06f : 0f) + hopY, 0);
             }
+        }
+
+        /// <summary>Shows his front art or a side profile (made the first time it's needed; default outfit only).</summary>
+        void SetFacing(Standee s, int face)
+        {
+            if (face != 0 && !s.sidesTried)
+            {
+                s.sidesTried = true;
+                s.sideL = SidePiece(s, false);
+                s.sideR = SidePiece(s, true);
+            }
+            if (face < 0 && s.sideL == null) face = 0;
+            if (face > 0 && s.sideR == null) face = 0;
+            s.face = face;
+            if (s.front != null) s.front.SetActive(face == 0);
+            if (s.sideL != null) s.sideL.SetActive(face < 0);
+            if (s.sideR != null) s.sideR.SetActive(face > 0);
+        }
+
+        GameObject SidePiece(Standee s, bool right)
+        {
+            var spr = SideArt.ForOutfit(s.c, s.wear, false, right);
+            if (spr == null || s.card == null) return null;
+            float hgt = s.height;
+            float aspect = spr.rect.height > 0 ? spr.rect.width / spr.rect.height : 0.5f;
+            var mat = new Material(UnlitShader);
+            mat.mainTexture = spr.texture;
+            float lit = Mathf.Lerp(Shade, 1f, 0.45f);
+            mat.color = new Color(lit, lit, lit, 1f);
+            mat.renderQueue = 2960;
+            var go = Piece(right ? "SideR" : "SideL", Meshes.Card(hgt * aspect, hgt, spr, 0f, 0f), mat, s.card);
+            go.SetActive(false);
+            return go;
         }
 
         /// <summary>The one action button: ride a canoe, use a map board, or talk to whoever is close.</summary>
