@@ -285,8 +285,8 @@ namespace Aetherweave
             UI.Trim(strip, UI.Sandstone);
             UI.Size(strip, -1, phone ? 70 : 44);
             var shl = strip.gameObject.AddComponent<HorizontalLayoutGroup>();
-            shl.padding = new RectOffset(phone ? 14 : 10, phone ? 18 : 14, 0, 0);
-            shl.spacing = phone ? 14 : 10;
+            shl.padding = new RectOffset(phone ? 12 : 10, phone ? 16 : 12, 0, 0);
+            shl.spacing = phone ? 10 : 8;
             shl.childAlignment = TextAnchor.MiddleCenter;
             shl.childControlWidth = true; shl.childControlHeight = true;
             shl.childForceExpandWidth = false; shl.childForceExpandHeight = false;
@@ -335,12 +335,13 @@ namespace Aetherweave
             hl.spacing = phone ? 6 : 4; hl.childAlignment = TextAnchor.MiddleLeft;
             hl.childControlWidth = true; hl.childControlHeight = true; hl.childForceExpandWidth = false; hl.childForceExpandHeight = false;
             var segImg = seg.gameObject.AddComponent<Image>(); segImg.color = Color.clear; // a tap target across the whole segment
-            float ds = phone ? 44 : 32;
+            float ds = phone ? 40 : 30;
             var d = UI.Image(seg, icon != null ? Color.white : dot, icon != null ? icon : UI.Diamond, "Icon");
             d.preserveAspect = true; d.raycastTarget = false;
             UI.Size(d, ds, ds);
             var t = UI.Text(seg, "0", phone ? 26 : 20, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             t.horizontalOverflow = HorizontalWrapMode.Overflow; t.raycastTarget = false;
+            t.gameObject.AddComponent<LayoutElement>();
             return t;
         }
 
@@ -396,6 +397,16 @@ namespace Aetherweave
             currencyTip = null;
         }
 
+        /// <summary>A strip number can't be squeezed narrower than its text (the bar shrinks something else instead).</summary>
+        static void Pin(Text t)
+        {
+            if (t == null) return;
+            var le = t.GetComponent<LayoutElement>();
+            if (le == null) return;
+            float w = (float)System.Math.Ceiling(t.preferredWidth);
+            if (Mathf.Abs(le.minWidth - w) > 0.5f) le.minWidth = w;
+        }
+
         static void Divider(Transform strip)
         {
             var line = UI.Image(strip, new Color(UI.Sandstone.r, UI.Sandstone.g, UI.Sandstone.b, 0.45f), null, "Divider");
@@ -408,11 +419,13 @@ namespace Aetherweave
             if (Game.Save == null || gemsText == null) return;
             gemsText.text = Game.Save.gems.ToString("N0");
             staminaText.text = StaminaLabel();
+            Pin(staminaText);
             playerText.text = Game.Save.playerName + "\n<size=" + (UI.Phone ? 21 : 17) + "><color=#e3b341>Lv " + Account.Level + "</color></size>";
             var comp = Account.AvatarHero();
             avatar.sprite = comp != null ? comp.portrait : null;
             avatar.color = comp != null ? Color.white : Color.clear;
             goldText.text = Game.Save.gold.ToString("N0");
+            Pin(gemsText); Pin(goldText);
             // TEST MODE (remove before release): a red badge just under the top bar while it's on
             if (testBadge == null && topBar != null)
             {
@@ -992,6 +1005,7 @@ namespace Aetherweave
                 staminaTick = 1f;
                 int before = Game.Save.stamina;
                 staminaText.text = StaminaLabel();
+                Pin(staminaText);
                 if (Game.Save.stamina != before) Game.Commit();
             }
             if (Story != null) Story.Tick();
