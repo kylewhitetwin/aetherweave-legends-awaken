@@ -287,7 +287,7 @@ namespace Aetherweave
             UI.Click(bubble, () => { if (tip != null && tip.go != null) { AudioManager.I.Sfx("click"); tip.go(); } }, false);
 
             var plate = UI.Panel(area);
-            UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(860, 84));
+            UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(960, 84));   // owner screenshot: at 860 the Change button ran over the right edge
             UI.HLayout(plate, 18, 14, TextAnchor.MiddleCenter);
             var ei = UI.ElementIcon(plate.transform, c.element, 40);
             var nm = UI.Text(plate.transform, c.displayName, 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
