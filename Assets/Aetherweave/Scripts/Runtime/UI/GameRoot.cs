@@ -286,7 +286,7 @@ namespace Aetherweave
             UI.Size(strip, -1, phone ? 70 : 44);
             var shl = strip.gameObject.AddComponent<HorizontalLayoutGroup>();
             shl.padding = new RectOffset(phone ? 14 : 10, phone ? 18 : 14, 0, 0);
-            shl.spacing = phone ? 8 : 6;
+            shl.spacing = phone ? 14 : 10;
             shl.childAlignment = TextAnchor.MiddleCenter;
             shl.childControlWidth = true; shl.childControlHeight = true;
             shl.childForceExpandWidth = false; shl.childForceExpandHeight = false;
@@ -296,18 +296,25 @@ namespace Aetherweave
             stBtn.transition = Selectable.Transition.None;
             stBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); StaminaUI.ShowDropdown(stSeg); });
             if (phone) UI.TouchPad(stSeg, 6);
+            LongPress.Add(stSeg, () => CurrencyTip(stSeg, "Stamina · " + Account.Stamina + "/" + Account.MaxStamina + (Account.SecondsToFull > 0 ? " · full in " + Duration(Account.SecondsToFull) : " · full")));
+            // the stamina number carries a small second line (Full, or the time to the next point)
+            staminaText.verticalOverflow = VerticalWrapMode.Overflow;
+            staminaText.lineSpacing = 0.8f;
+            staminaText.fontSize = phone ? 24 : 18;
             Divider(strip.transform);
             RectTransform gemSeg;
             gemsText = Segment(strip.transform, UI.GemIcon, UI.Aether, out gemSeg);
             var gBtn = gemSeg.gameObject.AddComponent<Button>();
             gBtn.transition = Selectable.Transition.None;
             gBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
+            LongPress.Add(gemSeg, () => CurrencyTip(gemSeg, "Aether Gems · " + Game.Save.gems.ToString("N0")));
             Divider(strip.transform);
             RectTransform goldSeg;
             goldText = Segment(strip.transform, UI.GoldIcon, UI.Gold, out goldSeg);
             var gdBtn = goldSeg.gameObject.AddComponent<Button>();
             gdBtn.transition = Selectable.Transition.None;
             gdBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
+            LongPress.Add(goldSeg, () => CurrencyTip(goldSeg, "Gold · " + Game.Save.gold.ToString("N0")));
             // settings (sound lives inside): a drawn gear, in the old sound button's spot
             var gear = UI.Button(row, null, ShowSettings, BtnStyle.Dark);
             UI.Size(gear, phone ? 98 : 58, phone ? 98 : 58);
@@ -337,6 +344,58 @@ namespace Aetherweave
             return t;
         }
 
+        /// <summary>The stamina counter: the number, then a small line with Full or the time to the next point.</summary>
+        static string StaminaLabel()
+        {
+            int s = Account.SecondsToNext;
+            string sub = s <= 0 ? "<color=#78dc8c>Full</color>" : "<color=#cbb99e>next " + (s / 60) + ":" + (s % 60).ToString("00") + "</color>";
+            return Account.Stamina + "/" + Account.MaxStamina + "\n<size=" + (UI.Phone ? 17 : 12) + ">" + sub + "</size>";
+        }
+
+        static string Duration(int sec)
+        {
+            return sec >= 3600 ? (sec / 3600) + "h " + ((sec / 60) % 60) + "m" : (sec / 60) + "m " + (sec % 60).ToString("00") + "s";
+        }
+
+        RectTransform currencyTip;
+        Coroutine currencyTipFade;
+
+        /// <summary>Holding a currency shows its name and exact amount just under it for a moment.</summary>
+        void CurrencyTip(RectTransform seg, string text)
+        {
+            AudioManager.I.Sfx("click");
+            if (currencyTip != null) Destroy(currencyTip.gameObject);
+            if (currencyTipFade != null) StopCoroutine(currencyTipFade);
+            bool phone = UI.Phone;
+            var bg = UI.Image(topBar, new Color(0.157f, 0.122f, 0.086f, 0.97f), UI.Pill, "CurrencyTip");
+            UI.Trim(bg, UI.Gold);
+            bg.raycastTarget = false;
+            currencyTip = bg.rectTransform;
+            var t = UI.Text(currencyTip, text, phone ? 24 : 18, UI.Ink, TextAnchor.MiddleCenter);
+            t.raycastTarget = false; t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            UI.Fill(t.rectTransform, 18, 4, 18, 4);
+            currencyTip.anchorMin = currencyTip.anchorMax = new Vector2(0.5f, 0.5f);
+            currencyTip.pivot = new Vector2(0.5f, 1f);
+            currencyTip.sizeDelta = new Vector2(t.preferredWidth + 40, phone ? 48 : 34);
+            var c = new Vector3[4];
+            seg.GetWorldCorners(c);
+            currencyTip.position = (c[0] + c[3]) * 0.5f;
+            currencyTip.anchoredPosition += new Vector2(0, phone ? -14 : -10);
+            // keep it on screen at the right edge
+            var pc = new Vector3[4]; topBar.GetWorldCorners(pc);
+            var mine = new Vector3[4]; currencyTip.GetWorldCorners(mine);
+            if (mine[3].x > pc[3].x) currencyTip.position += new Vector3(pc[3].x - mine[3].x - 8, 0, 0);
+            currencyTip.SetAsLastSibling();
+            currencyTipFade = StartCoroutine(HideCurrencyTip());
+        }
+
+        System.Collections.IEnumerator HideCurrencyTip()
+        {
+            yield return new WaitForSecondsRealtime(2.2f);
+            if (currencyTip != null) Destroy(currencyTip.gameObject);
+            currencyTip = null;
+        }
+
         static void Divider(Transform strip)
         {
             var line = UI.Image(strip, new Color(UI.Sandstone.r, UI.Sandstone.g, UI.Sandstone.b, 0.45f), null, "Divider");
@@ -348,7 +407,7 @@ namespace Aetherweave
         {
             if (Game.Save == null || gemsText == null) return;
             gemsText.text = Game.Save.gems.ToString("N0");
-            staminaText.text = Account.Stamina + "/" + Account.MaxStamina;
+            staminaText.text = StaminaLabel();
             playerText.text = Game.Save.playerName + "\n<size=" + (UI.Phone ? 21 : 17) + "><color=#e3b341>Lv " + Account.Level + "</color></size>";
             var comp = Account.AvatarHero();
             avatar.sprite = comp != null ? comp.portrait : null;
@@ -932,7 +991,7 @@ namespace Aetherweave
             {
                 staminaTick = 1f;
                 int before = Game.Save.stamina;
-                staminaText.text = Account.Stamina + "/" + Account.MaxStamina;
+                staminaText.text = StaminaLabel();
                 if (Game.Save.stamina != before) Game.Commit();
             }
             if (Story != null) Story.Tick();
