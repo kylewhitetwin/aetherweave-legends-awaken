@@ -271,7 +271,7 @@ namespace Aetherweave
                 if (openDelay > 0f && (openDelay -= dt) <= 0f && openAfterHops >= 0)
                 {
                     int idx = openAfterHops; openAfterHops = -1;
-                    CampaignScreen.Return3D = ScreenId.CampaignMap3D;   // after the battle, back here
+                    CampaignScreen.ReturnTo(ScreenId.CampaignMap3D, ScreenId.Campaign);   // after the battle, back here
                     CampaignScreen.Prepare(Game.DB.stages[idx]);
                 }
             }
@@ -315,7 +315,7 @@ namespace Aetherweave
                 AudioManager.I.Sfx("debuff");
                 return;
             }
-            if (best.index == tokenAt) { AudioManager.I.Sfx("choice"); CampaignScreen.Return3D = ScreenId.CampaignMap3D; CampaignScreen.Prepare(best.s); return; }
+            if (best.index == tokenAt) { AudioManager.I.Sfx("choice"); CampaignScreen.ReturnTo(ScreenId.CampaignMap3D, ScreenId.Campaign); CampaignScreen.Prepare(best.s); return; }
             // hop along the path, stage by stage, through the open hexes between
             hops.Clear();
             int step = best.index > tokenAt ? 1 : -1;

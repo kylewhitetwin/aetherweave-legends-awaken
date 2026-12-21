@@ -23,7 +23,7 @@ namespace Aetherweave
         public virtual bool LockModals { get { return false; } }
         public virtual void OnClose() { }
         public virtual void Update() { }
-        public void Rebuild() { UI.Clear(root); Build(); }
+        public virtual void Rebuild() { UI.Clear(root); Build(); }
     }
 
     /// <summary>
@@ -410,9 +410,9 @@ namespace Aetherweave
 
         public void Navigate(ScreenId id, object arg = null)
         {
-            // a battle started from a 3D campaign screen comes back to it (CampaignScreen.Return3D); going anywhere
-            // but a battle or that screen ends that
-            if (id == ScreenId.Campaign && CampaignScreen.Return3D != ScreenId.Campaign) id = CampaignScreen.Return3D;
+            // a battle started from a 3D map comes back to it (CampaignScreen.Return3D, in place of the screen the
+            // battle would go back to, Return3DFor: the Campaign, or the event); going anywhere but a battle or that map ends that
+            if (CampaignScreen.Return3D != ScreenId.Campaign && id == CampaignScreen.Return3DFor) id = CampaignScreen.Return3D;
             else if (id != ScreenId.Battle && id != CampaignScreen.Return3D) CampaignScreen.Return3D = ScreenId.Campaign;
             // features open as the campaign goes on: a locked screen says which stage opens it
             var need = Unlocks.ForScreen(id, arg);
@@ -984,7 +984,7 @@ namespace Aetherweave
                 case ScreenId.Tower:
                 case ScreenId.Dungeon: Navigate(ScreenId.Events); return true;
                 case ScreenId.CampaignMap3D: CampaignMapScreen.LeaveToCampaign(); return true;
-                case ScreenId.CampaignBoard3D: { var pb = current as PatolliScreen; Navigate(ScreenId.Event, pb != null ? pb.Event : null); return true; }
+                case ScreenId.CampaignBoard3D: { var pb = current as PatolliScreen; CampaignScreen.Return3D = ScreenId.Campaign; Navigate(ScreenId.Event, pb != null ? pb.Event : null); return true; }
                 default: Navigate(ScreenId.Home); return true;
             }
         }

@@ -62,7 +62,10 @@ namespace Aetherweave
 
         /// <summary>Set when a stage is started from a 3D campaign screen (the war room or the patolli board); the game's
         /// "back to the Campaign" then goes back there. Cleared on leaving it yourself or going anywhere but a battle.</summary>
-        public static ScreenId Return3D = ScreenId.Campaign;
+        public static ScreenId Return3D = ScreenId.Campaign, Return3DFor = ScreenId.Campaign;
+
+        /// <summary>From now until you go elsewhere, the game's way back to <paramref name="from"/> leads to <paramref name="map"/>.</summary>
+        public static void ReturnTo(ScreenId map, ScreenId from) { Return3D = map; Return3DFor = from; }
 
         public static void Prepare(StageData s)   // also the war room's stage card
         {

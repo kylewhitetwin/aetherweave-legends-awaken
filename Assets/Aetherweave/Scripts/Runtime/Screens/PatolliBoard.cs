@@ -5,12 +5,12 @@ using UnityEngine.UI;
 namespace Aetherweave
 {
     /// <summary>
-    /// Beta 2, the board itself. The track runs: chapter I out along the south arm (five squares, the boss on the
-    /// rounded tip), back down its other lane, chapter II out along the east arm, and so round the cross to chapter IV
-    /// in the west; then up the stepped pyramid in the centre for the last chapter (four corners, a terrace, the top).
-    /// Each stage has a clay tile on its square: gold once cleared, jade glowing for the next, pale if open, slate if
-    /// not; bosses red. Tap a tile: the five beans are thrown (they show the number of squares he will move, up to
-    /// five), then Tezca hops square by square along the track, and the stage card opens.
+    /// The event map's board (owner, 21 Dec: the patolli board became the event's map). The festival's missions are
+    /// laid round the cross: each act (a story, then its battles) runs out along arms I-III with a Trial on the rounded
+    /// tip; arm IV is the festival grounds (the event store, the mini-game); the shrine on the centre pyramid shows the
+    /// event's progress. Tap a square: the beans are thrown (the number of squares he will move, up to five), Tezca
+    /// hops there along the track, and the square opens: a mission's card (the event screen's own), the store or
+    /// the mini-game. After a battle the game comes back here.
     /// </summary>
     public partial class PatolliScreen
     {
@@ -19,20 +19,23 @@ namespace Aetherweave
         const float T1Top = MatTop + 0.13f, T2Top = MatTop + 0.27f, T3Top = MatTop + 0.45f;
         const float TileH = 0.035f;
 
-        class Node { public Vector3 pos; public int stage = -1; }
+        class Node { public Vector3 pos; public int stage = -1; }   // stage: the tile on this square (-1: none)
+        enum Spot { Mission, Store, Game, Shrine }
         class Tile
         {
-            public int index; public StageData s; public int node;
+            public Spot kind; public EventMission m; public int node;
             public Transform t; public Material mat;
-            public bool open, cleared, next;
-            public int stars, chapter, order;
+            public bool open, cleared, next, trial, story;
+            public int number, order;
+            public string title;
             public RectTransform label; public CanvasGroup labelGroup;
         }
         readonly List<Node> track = new List<Node>();
         readonly List<Tile> tiles = new List<Tile>();
-        Tile TileFor(int index) { foreach (var t in tiles) if (t.index == index) return t; return null; }
+        Tile TileAt(int node) { foreach (var t in tiles) if (t.node == node) return t; return null; }
 
-        static int tokenAt = -1;          // the stage Tezca stands on (kept for the session)
+        static int tokenAt = -1;          // the square Tezca stands on (kept for the session, per event)
+        static string tokenEvent;
         Transform token;
         int tokenNode = -1;
         float tokenShown;
@@ -64,35 +67,40 @@ namespace Aetherweave
             labelLayer.SetAsFirstSibling();
             BuildTrack();
             BuildPyramid();
+            foreach (var nd in track) nd.stage = -1;
+            if (Event == null) { GameRoot.I.Toast("No event is running"); return; }
 
-            var st = Game.DB.stages;
-            var perChapter = new int[5];
-            int nextIndex = -1, order = 0;
-            var stageNodes = new List<int>[5];
-            for (int c = 0; c < 5; c++) stageNodes[c] = new List<int>();
-            for (int n = 0; n < track.Count; n++) if (track[n].stage >= 0) stageNodes[track[n].stage / 10].Add(n);
-            var used = new bool[track.Count];
-            for (int i = 0; i < st.Count; i++)
+            // the acts: each story starts one; its battles follow. The trials go on the tips.
+            var acts = new List<List<EventMission>>();
+            var trials = new List<EventMission>();
+            foreach (var m in Event.missions)
             {
-                var s = st[i];
-                if (s == null || s.chapter < 0 || s.chapter >= 5) continue;
-                int k = perChapter[s.chapter]++;
-                if (k >= stageNodes[s.chapter].Count) continue;
-                int node = stageNodes[s.chapter][k];
-                track[node].stage = i;   // from here on, the node holds the real stage index
-                used[node] = true;
-                var tl = new Tile { index = i, s = s, node = node, chapter = s.chapter, order = order++, open = Game.IsStageOpen(i), cleared = Game.Save.cleared.Contains(s.id), stars = Game.Stars(s.id) };
-                if (tl.open && !tl.cleared && nextIndex < 0) { tl.next = true; nextIndex = i; }
-                BuildTile(tl);
-                tiles.Add(tl);
-                tl.label = MakeLabel(tl);
+                if (m == null) continue;
+                if (m.kind == EventMissionKind.Trial) { trials.Add(m); continue; }
+                if (acts.Count == 0 || (m.kind == EventMissionKind.Story && acts[acts.Count - 1].Count > 0) || acts[acts.Count - 1].Count >= 5) acts.Add(new List<EventMission>());
+                acts[acts.Count - 1].Add(m);
             }
-            // nodes whose chapter has fewer stages than squares are just squares
-            for (int n = 0; n < track.Count; n++) if (!used[n]) track[n].stage = -1;
-            BuildChapterLabels();
-            if (tokenAt < 0 || TileFor(tokenAt) == null || !TileFor(tokenAt).open) tokenAt = nextIndex >= 0 ? nextIndex : LastOpen();
-            var at = TileFor(tokenAt);
-            tokenNode = at != null ? at.node : -1;
+            EventMission next = null;
+            foreach (var m in Event.missions) if (m != null && EventSys.Unlocked(Event, m) && !EventSys.Cleared(Event, m)) { next = m; break; }
+            int battleNo = 0, order = 0;
+            var numbers = new Dictionary<EventMission, int>();
+            foreach (var m in Event.missions) if (m != null && m.kind == EventMissionKind.Battle) numbers[m] = ++battleNo;
+            for (int a = 0; a < 3 && a < acts.Count; a++)
+                for (int k = 0; k < acts[a].Count && k < 5; k++) AddMission(acts[a][k], a * 11 + k, next, numbers, ref order);
+            for (int a = 0; a < 3 && a < trials.Count; a++) AddMission(trials[a], a * 11 + 5, next, numbers, ref order);
+            if (acts.Count > 3 || trials.Count > 3) Debug.LogWarning("Event map: only three acts and three trials fit; the rest are on the mission list");
+            // arm IV, the festival grounds: the store and the mini-game; the shrine on the pyramid's top
+            if (Event.store != null && Event.store.Count > 0) AddSpot(Spot.Store, "Event Store", 33, ref order);
+            AddSpot(Spot.Game, string.IsNullOrEmpty(Event.miniGameName) ? "Mini-game" : Event.miniGameName, 34, ref order);
+            AddSpot(Spot.Shrine, "Festival Shrine", track.Count - 1, ref order);
+            foreach (var t in tiles) { BuildTile(t); t.label = MakeLabel(t); }
+            BuildChapterLabels(acts);
+
+            // Tezca: where he was in this event, else on the next mission
+            if (tokenEvent != Event.id || tokenAt < 0 || tokenAt >= track.Count) { tokenAt = -1; tokenEvent = Event.id; }
+            if (tokenAt < 0) { foreach (var t in tiles) if (t.next) tokenAt = t.node; }
+            if (tokenAt < 0 && tiles.Count > 0) tokenAt = tiles[0].node;
+            tokenNode = tokenAt;
             if (tokenNode >= 0)
             {
                 token = JadeTezca.Build(world.transform);
@@ -102,10 +110,28 @@ namespace Aetherweave
             BuildBeans();
         }
 
-        int LastOpen() { int best = -1; foreach (var t in tiles) if (t.open) best = t.index; return best; }
+        void AddMission(EventMission m, int node, EventMission next, Dictionary<EventMission, int> numbers, ref int order)
+        {
+            int n; numbers.TryGetValue(m, out n);
+            var t = new Tile
+            {
+                kind = Spot.Mission, m = m, node = node, order = order++, number = n,
+                open = EventSys.Unlocked(Event, m), cleared = EventSys.Cleared(Event, m), next = m == next,
+                trial = m.kind == EventMissionKind.Trial, story = m.kind == EventMissionKind.Story,
+            };
+            t.title = t.trial || t.story ? m.displayName : "Mission " + n;
+            track[node].stage = tiles.Count;
+            tiles.Add(t);
+        }
 
-        /// <summary>The track, in order. Stage squares are marked chapter*10 + k for now (BuildBoard swaps in the
-        /// stage indices); the way back down each arm is plain squares he hops across.</summary>
+        void AddSpot(Spot kind, string title, int node, ref int order)
+        {
+            track[node].stage = tiles.Count;
+            tiles.Add(new Tile { kind = kind, node = node, order = order++, open = true, title = title });
+        }
+
+        /// <summary>The track, in order: for each arm (11 squares) five out along one lane, the rounded tip, five back
+        /// along the other; then the pyramid's four corners, its terrace and its top. BuildBoard puts the tiles on it.</summary>
         void BuildTrack()
         {
             float y = MatTop + TileH;
@@ -143,12 +169,11 @@ namespace Aetherweave
         void BuildTile(Tile tl)
         {
             var nd = track[tl.node];
-            var go = new GameObject("Tile " + tl.s.id); go.transform.SetParent(world.transform, false);
+            var go = new GameObject("Tile " + tl.title); go.transform.SetParent(world.transform, false);
             go.transform.position = nd.pos - Vector3.up * TileH;
             tl.t = go.transform;
             tl.mat = RenderKit.Lit(null, Color.white, 0.5f, 0.2f);
-            // the shape follows the square, not the stage: a round tile on an arm's rounded tip and on the pyramid's
-            // top, a small square on the pyramid, a square on the arms (owner screenshot: bosses mid-arm were domes)
+            // the shape follows the square: round on an arm's tip and the pyramid's top, small on the pyramid, square on the arms
             bool tip = tl.node < 44 && tl.node % 11 == 5, top = tl.node == track.Count - 1, centre = tl.node >= 44;
             Mesh m = tip ? Meshes.Cylinder(Sq * 0.46f, TileH, 28, 1f)
                    : top ? Meshes.Cylinder(Sq * 0.17f, TileH, 22, 1f)
@@ -159,50 +184,64 @@ namespace Aetherweave
             tl.t.localScale = new Vector3(1f, 0.001f, 1f);   // they rise as the camera comes down
         }
 
-        /// <summary>The colours of a tile: gold once cleared, jade glowing for the next, pale clay if open, slate if not; bosses red.</summary>
+        /// <summary>A tile's colour: gold once cleared, jade glowing for the next, rose for a story, pale clay if open,
+        /// slate if locked; trials red. The store is turquoise, the mini-game marigold, the shrine gold.</summary>
         void PaintTile(Tile t)
         {
+            switch (t.kind)
+            {
+                case Spot.Store: t.mat.color = new Color32(40, 168, 170, 255); RenderKit.Emit(t.mat, new Color(0.03f, 0.14f, 0.14f)); return;
+                case Spot.Game: t.mat.color = new Color32(244, 156, 46, 255); RenderKit.Emit(t.mat, new Color(0.16f, 0.08f, 0.01f)); return;
+                case Spot.Shrine: t.mat.color = new Color32(226, 180, 80, 255); RenderKit.Emit(t.mat, new Color(0.22f, 0.15f, 0.04f)); return;
+            }
             if (t.cleared) { t.mat.color = new Color32(214, 168, 72, 255); RenderKit.Emit(t.mat, new Color(0.25f, 0.18f, 0.05f)); }
             else if (t.next) { t.mat.color = new Color32(70, 200, 150, 255); RenderKit.Emit(t.mat, new Color(0.1f, 0.5f, 0.35f)); }
-            else if (t.open) t.mat.color = new Color32(214, 196, 160, 255);
-            else t.mat.color = new Color32(104, 98, 90, 255);
-            if (t.s.isBoss && !t.cleared) { t.mat.color = t.open ? new Color32(214, 70, 56, 255) : new Color32(90, 36, 32, 255); if (t.open) RenderKit.Emit(t.mat, new Color(0.16f, 0.03f, 0.02f)); }   // a faint glow: brighter bloomed into red blobs
+            else if (!t.open) t.mat.color = new Color32(104, 98, 90, 255);
+            else if (t.story) t.mat.color = new Color32(226, 150, 182, 255);
+            else t.mat.color = new Color32(214, 196, 160, 255);
+            if (t.trial && !t.cleared) { t.mat.color = t.open ? new Color32(214, 70, 56, 255) : new Color32(90, 36, 32, 255); if (t.open) RenderKit.Emit(t.mat, new Color(0.16f, 0.03f, 0.02f)); }
         }
 
         RectTransform MakeLabel(Tile t)
         {
-            var plate = UI.Image(labelLayer, new Color(0.08f, 0.06f, 0.05f, 0.82f), UI.Pill, "Label " + t.s.id);
+            var plate = UI.Image(labelLayer, new Color(0.08f, 0.06f, 0.05f, 0.82f), UI.Pill, "Label " + t.title);
             plate.raycastTarget = false;
-            var rt = plate.rectTransform; rt.sizeDelta = new Vector2(t.s.isBoss ? 150 : t.cleared ? 120 : 92, t.cleared ? 62 : 40);
-            var txt = UI.Text(plate.transform, t.s.id + (t.s.isBoss ? "  Boss" : ""), 24, t.open ? (t.next ? (Color)new Color32(120, 236, 190, 255) : UI.Gold) : UI.Mute, TextAnchor.UpperCenter, true, FontStyle.Bold);
+            var rt = plate.rectTransform;
+            rt.sizeDelta = new Vector2(Mathf.Max(92f, 34f + t.title.Length * 13f), t.cleared ? 62 : 40);
+            Color c = !t.open ? UI.Mute : t.next ? (Color)new Color32(120, 236, 190, 255) : t.kind == Spot.Store ? (Color)new Color32(120, 220, 220, 255)
+                    : t.story ? (Color)new Color32(255, 170, 200, 255) : t.trial ? (Color)new Color32(255, 140, 120, 255) : UI.Gold;
+            var txt = UI.Text(plate.transform, t.title, 24, c, TextAnchor.UpperCenter, true, FontStyle.Bold);
             UI.Fill(txt.rectTransform, 4, 4, 4, 0); txt.raycastTarget = false;
             if (t.cleared)
             {
-                string stars = "";
-                for (int i = 0; i < 3; i++) stars += i < t.stars ? "<color=#ffc54a>★</color>" : "<color=#5a4a3a>★</color>";
-                var sl = UI.Text(plate.transform, stars, 22, UI.Gold, TextAnchor.LowerCenter);
-                UI.Fill(sl.rectTransform, 2, 0, 2, 4); sl.raycastTarget = false;
+                var sl = UI.Text(plate.transform, "Cleared", 19, UI.Green, TextAnchor.LowerCenter, false, FontStyle.Bold);
+                UI.Fill(sl.rectTransform, 2, 0, 2, 5); sl.raycastTarget = false;
             }
             t.labelGroup = plate.gameObject.AddComponent<CanvasGroup>();
             t.labelGroup.blocksRaycasts = false; t.labelGroup.alpha = 0f;
             return rt;
         }
 
-        /// <summary>Each chapter's name beside its arm (the last one above the pyramid); dim until reached.</summary>
-        void BuildChapterLabels()
+        /// <summary>Each act's name beside the tip of its arm, "Festival grounds" by arm IV, the event's name in front of the pyramid.</summary>
+        void BuildChapterLabels(List<List<EventMission>> acts)
         {
+            string[] roman = { "I", "II", "III" };
             for (int c = 0; c < 5; c++)
             {
-                bool reached = false;
-                foreach (var t in tiles) if (t.chapter == c && t.open) reached = true;
-                string name = Game.DB.ChapterName(c);
+                string name; bool reached = true;
+                if (c < 3)
+                {
+                    if (c >= acts.Count) continue;
+                    var first = acts[c][0];
+                    name = "Act " + roman[c] + "  ·  " + (first.kind == EventMissionKind.Story ? first.displayName : "Missions");
+                    reached = EventSys.Unlocked(Event, first);
+                }
+                else name = c == 3 ? "Festival grounds" : Event.displayName;
                 var txt = UI.Text(labelLayer, name, 24, reached ? UI.Gold : UI.Mute, TextAnchor.MiddleCenter, true, FontStyle.Bold);
                 txt.raycastTarget = false; UI.Shadow(txt, 2);
                 txt.rectTransform.sizeDelta = new Vector2(520, 40);
                 var g = txt.gameObject.AddComponent<CanvasGroup>(); g.alpha = 0f; g.blocksRaycasts = false;
                 chapterLabels.Add(txt.rectTransform);
-                // beside the arm's tip, on its way-back side (owner screenshot: mid-arm they read as the next arm's);
-                // the last one in front of the pyramid
                 chapterLabelAt.Add(c < 4 ? ArmDir(c) * (Sq * 5.6f) + ArmSide(c) * (Sq * 2.4f) : new Vector3(0f, MatTop, -Sq * 1.25f));
             }
         }
@@ -352,7 +391,7 @@ namespace Aetherweave
                     if (k >= 1f)
                     {
                         tokenNode = hops[0]; hops.RemoveAt(0);
-                        if (track[tokenNode].stage >= 0) tokenAt = track[tokenNode].stage;
+                        if (track[tokenNode].stage >= 0) tokenAt = tokenNode;
                         Landing(tokenNode, track[tokenNode].stage >= 0);
                         hopFrom = token.position; hopT = 0f;
                         if (hops.Count == 0 && openAfterHops >= 0) openDelay = 0.3f;
@@ -372,18 +411,41 @@ namespace Aetherweave
                 token.localScale = new Vector3(1f + sq, 1f - sq, 1f + sq);
                 if (openDelay > 0f && (openDelay -= dt) <= 0f && openAfterHops >= 0)
                 {
-                    int idx = openAfterHops; openAfterHops = -1;
-                    OpenStage(Game.DB.stages[idx]);
+                    int node = openAfterHops; openAfterHops = -1;
+                    OpenSpot(TileAt(node));
                 }
             }
             PlaceLabels(settled);
             UpdatePuffs(dt);
         }
 
-        void OpenStage(StageData s)
+        /// <summary>What a square does: a mission opens the event's mission card (after its battle the game comes back
+        /// here); the store and the mini-game open those tabs of the event; the shrine shows the event's progress.</summary>
+        void OpenSpot(Tile t)
         {
-            CampaignScreen.Return3D = ScreenId.CampaignBoard3D;   // after the battle, back here
-            CampaignScreen.Prepare(s);
+            if (t == null) return;
+            switch (t.kind)
+            {
+                case Spot.Mission:
+                    CampaignScreen.ReturnTo(ScreenId.CampaignBoard3D, ScreenId.Event);
+                    EventScreen.ShowMission(Event, t.m, null);
+                    return;
+                case Spot.Store:
+                case Spot.Game:
+                    CampaignScreen.Return3D = ScreenId.Campaign;
+                    EventScreen.StartTab = t.kind == Spot.Store ? 1 : 2;
+                    GameRoot.I.Navigate(ScreenId.Event, Event);
+                    return;
+                default:
+                    var md = GameRoot.I.Modal(860);
+                    GameRoot.ModalTitle(md, Event.displayName);
+                    if (!string.IsNullOrEmpty(Event.subtitle)) GameRoot.ModalText(md, Event.subtitle, 24, UI.Mute);
+                    GameRoot.ModalText(md, "Missions cleared  <b>" + EventSys.ClearedCount(Event) + " / " + Event.missions.Count + "</b>\n" + Event.currencyName + "s  <b>" + EventSys.Currency(Event).ToString("N0") + "</b>" + (string.IsNullOrEmpty(Event.endDate) ? "" : "\nEnds " + Event.endDate), 28);
+                    var row = GameRoot.ButtonRow(md);
+                    UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 220, 64);
+                    AudioManager.I.Sfx("choice");
+                    return;
+            }
         }
 
         /// <summary>A landing: a click (softer on the plain squares of the way back), a squash, a puff on stage squares.</summary>
@@ -410,12 +472,11 @@ namespace Aetherweave
             if (best == null) return;
             if (!best.open)
             {
-                var prev = best.index > 0 ? Game.DB.stages[best.index - 1] : null;
-                GameRoot.I.Toast(prev != null ? "Clear " + prev.id + " first" : "Not open yet");
+                GameRoot.I.Toast(best.trial ? "Clear every mission before the trials" : "Clear the previous mission first");
                 AudioManager.I.Sfx("debuff");
                 return;
             }
-            if (best.node == tokenNode) { AudioManager.I.Sfx("choice"); OpenStage(best.s); return; }
+            if (best.node == tokenNode) { AudioManager.I.Sfx("choice"); OpenSpot(best); return; }
             hops.Clear();
             int step = best.node > tokenNode ? 1 : -1;
             for (int n = tokenNode + step; ; n += step)
@@ -423,7 +484,7 @@ namespace Aetherweave
                 hops.Add(n);
                 if (n == best.node) break;
             }
-            openAfterHops = best.index;
+            openAfterHops = best.node;
             ThrowBeans(hops.Count);
         }
 
@@ -448,7 +509,7 @@ namespace Aetherweave
                     else if (t.node >= 44) { var d = local - mid; off = d.sqrMagnitude > 1f ? d.normalized * 58f + new Vector2(0f, -8f) : off; }
                     t.label.anchoredPosition = local + off;
                 }
-                int pri = t.index == tokenAt ? 0 : t.next ? 1 : t.s.isBoss ? 2 : 3;
+                int pri = t.node == tokenAt ? 0 : t.next ? 1 : t.kind != Spot.Mission || t.trial ? 2 : 3;
                 declutter.Add(t.label, t.labelGroup, vis, pri * 1000 + t.order);
             }
             for (int c = 0; c < chapterLabels.Count; c++)

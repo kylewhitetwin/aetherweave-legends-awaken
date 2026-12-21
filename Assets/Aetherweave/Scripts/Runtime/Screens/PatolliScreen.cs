@@ -6,7 +6,9 @@ using UnityEngine.UI;
 namespace Aetherweave
 {
     /// <summary>
-    /// Campaign menu 3D beta 2 (owner, 21 Dec 2026): the patolli board. A woven reed mat on a stone floor, lit by two
+    /// The event map (beta), first built as Campaign menu 3D beta 2 (owner, 21 Dec 2026): the patolli board. Owner,
+    /// later that day: it fits an event better, so it moved to the event's Story tab as "Event map beta" (beside the
+    /// mission list), dressed for the festival (papel picado, lanterns, feathers, festival colours in the paint). A woven reed mat on a stone floor, lit by two
     /// braziers, with the cross-shaped board of patolli painted on it in red ochre and black. Owner's choices: the
     /// painted reed mat; chapters I-IV each own an arm of the cross (five squares out along one lane, the boss on the
     /// rounded tip, the other lane the way back) and the last chapter is the stepped pyramid in the centre; the same
@@ -25,6 +27,10 @@ namespace Aetherweave
         /// "Event map beta"; it still shows the campaign stages until its event plan is agreed).</summary>
         public readonly EventData Event;
         public PatolliScreen(EventData e) { Event = e; }
+
+        /// <summary>Redrawing a 3D screen means opening it again (so the old room is cleaned up first), e.g. after a
+        /// story mission played over it.</summary>
+        public override void Rebuild() { GameRoot.I.Navigate(ScreenId.CampaignBoard3D, Event); }
 
         const float Sq = 0.9f;           // one painted square, in world units
         const float MatSize = 14.8f;     // the mat is square, centred on the origin
@@ -104,6 +110,7 @@ namespace Aetherweave
             post = RenderKit.PostFX(world.transform, new RenderKit.Grade { exposure = 0.32f, contrast = 14f, saturation = 6f, temperature = 14f, bloom = 0.8f, bloomThreshold = 0.9f, vignette = 0.38f }, quality);
 
             BuildRoom();
+            BuildFestival();
             BuildBoard();
         }
 
@@ -147,6 +154,7 @@ namespace Aetherweave
                 UpdateCamera(1f);
             }
             AnimateRoom();
+            AnimateFestival();
             UpdateBoard(dt, introducing ? Mathf.Clamp01(intro / introLen) : 1f);
         }
 
@@ -297,6 +305,138 @@ namespace Aetherweave
             }
         }
 
+        // =====================================================================
+        // the festival dressing: papel picado on strings round three sides, paper lanterns, feathers on the mat
+        // =====================================================================
+
+        class Flag { public Transform t; public float seed; }
+        readonly List<Flag> flags = new List<Flag>();
+        readonly List<Transform> lanterns = new List<Transform>();
+        static Texture2D picadoTex;
+
+        void BuildFestival()
+        {
+            var t = world.transform;
+            if (picadoTex == null) picadoTex = PicadoTexture();
+            Color[] cols = { new Color32(232, 44, 120, 255), new Color32(36, 178, 186, 255), new Color32(250, 170, 40, 255), new Color32(132, 70, 200, 255), new Color32(90, 200, 90, 255), new Color32(240, 80, 60, 255) };
+            var mats = new Material[cols.Length];
+            for (int i = 0; i < cols.Length; i++) mats[i] = RenderKit.Unlit(picadoTex, cols[i], 3000);
+            var wood = RenderKit.Lit(Tex("wood_planks"), new Color32(110, 76, 50, 255), 0.2f);
+            var cord = RenderKit.Lit(null, new Color32(60, 44, 32, 255), 0.1f);
+            // posts at the corners beyond the mat; strings along the far side and both sides, sagging between
+            float px = 8.6f, pzN = 8.2f, pzS = -8.0f, top = 2.6f;
+            var posts = new[] { new Vector3(-px, 0f, pzN), new Vector3(px, 0f, pzN), new Vector3(-px, 0f, pzS), new Vector3(px, 0f, pzS) };
+            foreach (var p in posts) { var g = Piece("Post", Meshes.Cylinder(0.09f, top + 0.15f, 10, 1f), wood, t); g.transform.position = p; }
+            var runs = new[] { new[] { posts[0], posts[1] }, new[] { posts[0], posts[2] }, new[] { posts[1], posts[3] } };
+            int n = 0;
+            foreach (var run in runs)
+            {
+                var a = run[0] + Vector3.up * top; var b = run[1] + Vector3.up * top;
+                float len = (b - a).magnitude;
+                int count = Mathf.RoundToInt(len / 0.62f);
+                var along = (b - a).normalized;
+                // the string: short straight pieces following the sag
+                Vector3 prev = a;
+                for (int i = 1; i <= 16; i++)
+                {
+                    float k = i / 16f;
+                    var p = Vector3.Lerp(a, b, k) + Vector3.down * Mathf.Sin(k * Mathf.PI) * 0.55f;
+                    var seg = Piece("Cord", Meshes.Cylinder(0.012f, (p - prev).magnitude, 5, 1f), cord, t);
+                    seg.transform.position = prev; seg.transform.rotation = Quaternion.FromToRotation(Vector3.up, (p - prev).normalized);
+                    prev = p;
+                }
+                for (int i = 1; i < count; i++)
+                {
+                    float k = i / (float)count;
+                    var p = Vector3.Lerp(a, b, k) + Vector3.down * Mathf.Sin(k * Mathf.PI) * 0.55f;
+                    var holder = new GameObject("Flag"); holder.transform.SetParent(t, false);
+                    holder.transform.position = p;
+                    // flags hang facing into the room (the camera sees their faces at its angle)
+                    holder.transform.rotation = Quaternion.LookRotation(Vector3.Cross(along, Vector3.up));
+                    var f = Piece("Picado", Meshes.Quad(0.5f, 0.62f, 1f), mats[n++ % mats.Length], holder.transform);
+                    f.transform.localPosition = Vector3.zero;
+                    flags.Add(new Flag { t = holder.transform, seed = n * 1.37f });
+                }
+            }
+            // paper lanterns hanging at the far corners and over the sides
+            var paper = RenderKit.Lit(null, new Color32(250, 150, 60, 255), 0.2f);
+            RenderKit.Emit(paper, new Color(0.9f, 0.42f, 0.12f));
+            var paper2 = RenderKit.Lit(null, new Color32(230, 60, 110, 255), 0.2f);
+            RenderKit.Emit(paper2, new Color(0.8f, 0.16f, 0.32f));
+            var spots = new[] { new Vector3(-px, 1.6f, pzN), new Vector3(px, 1.6f, pzN), new Vector3(-px, 1.6f, 0.2f), new Vector3(px, 1.6f, 0.2f), new Vector3(0f, 1.45f, pzN) };
+            for (int i = 0; i < spots.Length; i++)
+            {
+                var holder = new GameObject("Lantern"); holder.transform.SetParent(t, false); holder.transform.position = spots[i] + Vector3.up * 0.9f;
+                var body = Piece("Paper", Meshes.Blob(0.32f, 16, 50 + i), i % 2 == 0 ? paper : paper2, holder.transform);
+                body.transform.localPosition = Vector3.down * 0.9f; body.transform.localScale = new Vector3(1f, 1.25f, 1f);
+                var capTop = Piece("Cap", Meshes.Cylinder(0.14f, 0.06f, 12, 1f), cord, holder.transform); capTop.transform.localPosition = Vector3.down * 0.55f;
+                var hang = Piece("Cord", Meshes.Cylinder(0.01f, 0.5f, 5, 1f), cord, holder.transform); hang.transform.localPosition = Vector3.down * 0.5f;
+                lanterns.Add(holder.transform);
+            }
+            // quetzal feathers dropped on the mat's empty corners
+            var rng = new System.Random(17);
+            Color[] fc = { new Color32(40, 170, 110, 255), new Color32(30, 120, 150, 255), new Color32(220, 60, 60, 255), new Color32(236, 190, 70, 255) };
+            for (int i = 0; i < 18; i++)
+            {
+                float x = ((float)rng.NextDouble() * 2f - 1f) * 6.4f, z = ((float)rng.NextDouble() * 2f - 1f) * 6.4f;
+                if (Mathf.Abs(x) < Sq * 1.8f || Mathf.Abs(z) < Sq * 1.8f) continue;
+                var fm = RenderKit.Lit(null, fc[i % fc.Length], 0.45f);
+                float flen = 0.7f + (float)rng.NextDouble() * 0.4f;
+                var fe = Piece("Feather", Meshes.Disc(0.08f, 14, 1f), fm, t);
+                fe.transform.position = new Vector3(x, MatTop + 0.004f + i * 0.0003f, z);
+                fe.transform.rotation = Quaternion.Euler(0f, (float)rng.NextDouble() * 360f, 0f);
+                fe.transform.localScale = new Vector3(1f, 1f, flen / 0.16f);
+                var shaft = Piece("Shaft", Meshes.FlatQuad(0.012f, flen * 1.08f), cord, fe.transform);
+                shaft.transform.localPosition = Vector3.up * 0.002f; shaft.transform.localScale = new Vector3(1f, 1f, 0.16f / flen);
+            }
+        }
+
+        /// <summary>A sheet of papel picado: white tissue with a cut pattern (a border of holes, a flower in the
+        /// middle, diamonds round it), alpha 0 where it is cut. Tinted per flag.</summary>
+        static Texture2D PicadoTexture()
+        {
+            const int W = 80, H = 100;
+            var px = new Color32[W * H];
+            for (int y = 0; y < H; y++)
+                for (int x = 0; x < W; x++)
+                {
+                    float u = (x + 0.5f) / W, v = (y + 0.5f) / H;
+                    bool cut = false;
+                    // scalloped bottom edge
+                    if (v < 0.08f && Mathf.Abs(Mathf.Repeat(u * 6f, 1f) - 0.5f) > Mathf.Sqrt(Mathf.Max(0f, v / 0.08f)) * 0.5f) cut = true;
+                    // a row of small holes along the top and bottom borders
+                    float bu = Mathf.Repeat(u * 7f, 1f) - 0.5f;
+                    if ((Mathf.Abs(v - 0.9f) < 0.03f || Mathf.Abs(v - 0.15f) < 0.03f) && Mathf.Abs(bu) < 0.18f) cut = true;
+                    // the flower: petals round a centre
+                    float cx = u - 0.5f, cy = (v - 0.52f) * 1.25f;
+                    float r = Mathf.Sqrt(cx * cx + cy * cy), ang = Mathf.Atan2(cy, cx);
+                    float petal = 0.2f + 0.08f * Mathf.Cos(ang * 6f);
+                    if (r < petal && r > 0.07f && Mathf.Cos(ang * 6f) > 0.15f) cut = true;
+                    if (r < 0.04f) cut = true;
+                    // diamonds in the corners of the middle panel
+                    foreach (var d in new[] { new Vector2(0.16f, 0.3f), new Vector2(0.84f, 0.3f), new Vector2(0.16f, 0.74f), new Vector2(0.84f, 0.74f) })
+                        if (Mathf.Abs(u - d.x) * 1.4f + Mathf.Abs(v - d.y) < 0.06f) cut = true;
+                    px[y * W + x] = cut ? new Color32(255, 255, 255, 0) : new Color32(255, 255, 255, 235);
+                }
+            var tex = new Texture2D(W, H, TextureFormat.RGBA32, true) { name = "PapelPicado", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            tex.SetPixels32(px);
+            tex.Apply(true, true);
+            return tex;
+        }
+
+        void AnimateFestival()
+        {
+            float time = Time.unscaledTime;
+            for (int i = 0; i < flags.Count; i++)
+            {
+                var f = flags[i];
+                float sway = Mathf.Sin(time * 1.7f + f.seed) * 9f + Mathf.Sin(time * 3.9f + f.seed * 2f) * 3f;
+                if (f.t.childCount > 0) f.t.GetChild(0).localRotation = Quaternion.Euler(sway, 0f, 0f);
+            }
+            for (int i = 0; i < lanterns.Count; i++)
+                lanterns[i].localRotation = Quaternion.Euler(Mathf.Sin(time * 1.1f + i) * 3f, 0f, Mathf.Cos(time * 0.9f + i * 1.7f) * 3f);
+        }
+
         /// <summary>The fires flicker and face the camera; their light and coals breathe with them.</summary>
         void AnimateRoom()
         {
@@ -320,9 +460,11 @@ namespace Aetherweave
         // the mat: woven reed (a diagonal twill, like a petate) with the board painted on it
         // =====================================================================
 
-        static readonly Color PaintRed = new Color32(150, 40, 28, 255);
+        // the festival's colours: magenta lines, marigold on the mission lane, turquoise triangles, black details
+        static readonly Color PaintRed = new Color32(178, 34, 90, 255);
         static readonly Color PaintBlack = new Color32(32, 24, 20, 255);
-        static readonly Color PaintOchre = new Color32(200, 140, 56, 255);
+        static readonly Color PaintOchre = new Color32(240, 160, 44, 255);
+        static readonly Color PaintTeal = new Color32(24, 128, 134, 255);
 
         static Texture2D MatTexture(int q)
         {
@@ -407,7 +549,7 @@ namespace Aetherweave
             {
                 float along = ax > az ? z : x;
                 float d = new Vector2(fe - 0.58f, Mathf.Repeat(along, 0.42f) - 0.21f).magnitude;
-                if (d < 0.07f) { paint = PaintBlack; alpha = Line(d, 0.045f, pix); return; }
+                if (d < 0.07f) { paint = Mathf.Repeat(along, 0.84f) < 0.42f ? PaintTeal : PaintOchre; alpha = Line(d, 0.045f, pix); return; }
             }
             if (ax <= Sq && az <= Sq)
             {
@@ -445,7 +587,7 @@ namespace Aetherweave
                 if (k == 1 || k == 3)
                 {
                     float tu = (u - 0.18f) / 0.64f, tv = v - 0.5f;
-                    if (tu >= 0f && tu <= 1f && Mathf.Abs(tv) <= 0.3f * (1f - tu)) { paint = PaintBlack; alpha = 0.85f; }
+                    if (tu >= 0f && tu <= 1f && Mathf.Abs(tv) <= 0.3f * (1f - tu)) { paint = PaintTeal; alpha = 0.85f; }
                     return;
                 }
                 if (k == 2)
