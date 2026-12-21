@@ -17,6 +17,9 @@ namespace Aetherweave
         readonly List<Vector3> moteData = new List<Vector3>();
         float started, leaving = -1f;
         bool paintedTitle;
+        TitleIntro intro;
+        CanvasGroup tabletGroup;
+        bool IntroPlaying { get { return intro != null && !intro.Done; } }
 
         public override void Build()
         {
@@ -33,7 +36,12 @@ namespace Aetherweave
             var bg = UI.Cover(root, backdrop != null ? backdrop : db.keyArt, painted != null ? Color.white : backdrop != null ? new Color(0.9f, 0.86f, 0.8f, 1f) : new Color(0.82f, 0.74f, 0.64f, 1f));
             art = bg.rectTransform;
             paintedTitle = painted != null;
-            if (paintedTitle) TitleFX.Attach(bg);   // sun pulse, the thread's light, corner sparks, platform shimmer
+            if (paintedTitle)
+            {
+                var fx = TitleFX.Attach(bg);   // sun pulse, the glint on the gold, corner sparks, platform shimmer
+                // the first time this launch: "The Sunwheel Turns" opening (a tap skips it)
+                if (!TitleIntro.Shown) intro = TitleIntro.Play(bg, fx);
+            }
             var shade = UI.Image(root, Color.white, UI.White, "Shade");
             UI.Fill(shade.rectTransform);
             var g = shade.gameObject.AddComponent<UIGradient>();
@@ -93,6 +101,7 @@ namespace Aetherweave
 
             // "Tap to begin" on an obsidian tablet, crowned by a small sun
             var tablet = Relic.Tablet(root, new Vector2(560, 110));
+            tabletGroup = tablet.gameObject.AddComponent<CanvasGroup>();   // hidden while the opening plays
             UI.Place(tablet.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(0, paintedTitle ? 150 : 200), new Vector2(560, 110));   // lower under the painted title, clear of its subtitle
             var crown = Relic.Sun(tablet.transform, 64, 10f);
             crown.anchorMin = crown.anchorMax = new Vector2(0.5f, 1f); crown.anchoredPosition = new Vector2(0, 6);
@@ -113,6 +122,7 @@ namespace Aetherweave
 
         void Begin()
         {
+            if (IntroPlaying) { intro.Skip(); return; }   // the first tap finishes the opening
             if (leaving >= 0) return;
             leaving = Time.unscaledTime;
             AudioManager.I.Sfx("reveal5");
@@ -124,11 +134,13 @@ namespace Aetherweave
         {
             if (logo == null) return;
             float t = Time.unscaledTime;
-            float intro = Mathf.Clamp01((t - started) / 1.2f);
-            float e = 1 - Mathf.Pow(1 - intro, 3);
+            float introK = Mathf.Clamp01((t - started) / 1.2f);
+            float e = 1 - Mathf.Pow(1 - introK, 3);
             logo.localScale = Vector3.one * (0.85f + 0.15f * e + Mathf.Sin(t * 1.2f) * 0.008f);
             art.localScale = Vector3.one * (paintedTitle ? 1.02f + Mathf.Sin(t * 0.15f) * 0.01f : 1.06f + Mathf.Sin(t * 0.15f) * 0.03f);
-            if (prompt != null) prompt.color = new Color(UI.Parchment.r, UI.Parchment.g, UI.Parchment.b, intro * (0.55f + 0.45f * Mathf.Abs(Mathf.Sin(t * 1.8f))));
+            float shown = intro == null ? 1f : intro.Finish;
+            if (tabletGroup != null) tabletGroup.alpha = shown;
+            if (prompt != null) prompt.color = new Color(UI.Parchment.r, UI.Parchment.g, UI.Parchment.b, introK * shown * (0.55f + 0.45f * Mathf.Abs(Mathf.Sin(t * 1.8f))));
             for (int i = 0; i < motes.Count; i++)
             {
                 var d = moteData[i];

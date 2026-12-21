@@ -34,10 +34,14 @@ namespace Aetherweave
         System.Random rng = new System.Random(11);
 
         /// <summary>Adds the animation over the painted title image (art fills its own rect).</summary>
-        public static void Attach(Image art)
+        public static TitleFX Attach(Image art)
         {
-            if (art == null || art.GetComponent<TitleFX>() != null) return;
-            art.gameObject.AddComponent<TitleFX>().Build();
+            if (art == null) return null;
+            var have = art.GetComponent<TitleFX>();
+            if (have != null) return have;
+            var fx = art.gameObject.AddComponent<TitleFX>();
+            fx.Build();
+            return fx;
         }
 
         float R(float a, float b) { return a + (float)rng.NextDouble() * (b - a); }
