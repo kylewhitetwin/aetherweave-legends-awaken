@@ -1114,6 +1114,25 @@ namespace Aetherweave
                     float za = z0 - i * 0.3f;
                     Block("Balustrade", mStone, tem, side * 4f - 0.35f, side * 4f + 0.35f, 0f, (i + 4) * 0.25f + 0.8f, za - 1.2f, za, 1f);
                 }
+            // side steps in each gap (owner, 20 Dec: walking off the stair onto a ledge, you couldn't get back on). The ledge meets
+            // the stair only at its front corner; beside the rest of the gap the stair stands up to 1 m above the ledge. So each
+            // of those steps gets small steps down its side to the ledge, 0.25 m each, and you can climb back on anywhere in the gap
+            for (int g = 12; g < steps; g += 16)
+            {
+                float L = (g / 16 + 1) * 4f;
+                int iL = Mathf.RoundToInt(L / 0.25f) - 1;
+                for (int i = iL + 1; i < g + 8; i++)
+                {
+                    float za = z0 - i * 0.3f, H = (i + 1) * 0.25f;
+                    int n = Mathf.RoundToInt((H - L) / 0.25f);
+                    for (int side = -1; side <= 1; side += 2)
+                        for (int k = 1; k < n; k++)
+                        {
+                            float xa = 4f + (k - 1) * 0.4f, xb = 4f + k * 0.4f;
+                            Block("TempleSideStep", mStoneDark, tem, side > 0 ? xa : -xb, side > 0 ? xb : -xa, L - 0.1f, H - k * 0.25f, za - 0.3f, za, 1f);
+                        }
+                }
+            }
             // serpent heads at the foot of the stair (stylised: a carved block with a red tongue)
             for (int side = -1; side <= 1; side += 2)
             {
