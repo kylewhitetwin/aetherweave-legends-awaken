@@ -66,25 +66,29 @@ namespace Aetherweave
                 var col = UI.Image(art.transform, new Color(0.049f, 0.041f, 0.034f, 0.72f), UI.Rounded, "RateUp");
                 var crt = col.rectTransform;
                 crt.anchorMin = new Vector2(1, 0.5f); crt.anchorMax = new Vector2(1, 0.5f); crt.pivot = new Vector2(1, 0.5f);
-                float h = 56 + f4.Count * 152;
-                crt.sizeDelta = new Vector2(150, h); crt.anchoredPosition = new Vector2(-14, 20);
+                // bigger portraits (owner, 21 Dec); four or more fall back to the smaller size so they still fit
+                bool big = f4.Count <= 3;
+                float pw = big ? 152 : 120, step = big ? 186 : 152, cw = big ? 188 : 150;
+                float h = 60 + f4.Count * step;
+                crt.sizeDelta = new Vector2(cw, h); crt.anchoredPosition = new Vector2(-14, big ? 6 : 20);
                 UI.Outline(col, UI.RarityColor(4), 2);
-                var lbl = UI.Text(col.transform, "Rate-up", 20, UI.RarityColor(4), TextAnchor.UpperCenter, true, FontStyle.Bold);
-                UI.Place(lbl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(150, 26));
-                var st = UI.Stars(col.transform, 4, 16, UI.RarityColor(4));
-                UI.Place(st, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -34), new Vector2(68, 16));
+                var lbl = UI.Text(col.transform, "Rate-up", big ? 24 : 20, UI.RarityColor(4), TextAnchor.UpperCenter, true, FontStyle.Bold);
+                UI.Place(lbl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(cw, 28));
+                var st = UI.Stars(col.transform, 4, big ? 18 : 16, UI.RarityColor(4));
+                UI.Place(st, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -36), new Vector2(big ? 76 : 68, big ? 18 : 16));
                 for (int i = 0; i < f4.Count; i++)
                 {
                     var ch = f4[i];
                     var fr = UI.Image(col.transform, UI.RarityColor(4), UI.Rounded, ch.id);
-                    UI.Place(fr.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -58 - i * 152), new Vector2(120, 120));
+                    UI.Place(fr.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -60 - i * step), new Vector2(pw, pw));
                     var pb = Widgets.PortraitBox(fr.transform, ch.portrait, Color.white);
                     UI.Fill(pb.rectTransform, 3, 3, 3, 3);
-                    var ei = UI.ElementIcon(fr.transform, ch.element, 28);
-                    UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), new Vector2(28, 28));
-                    var nm = UI.Text(col.transform, ch.ShortName, 18, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
+                    float es = big ? 34 : 28;
+                    var ei = UI.ElementIcon(fr.transform, ch.element, es);
+                    UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), new Vector2(es, es));
+                    var nm = UI.Text(col.transform, ch.ShortName, big ? 22 : 18, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
                     UI.Shadow(nm, 2);
-                    UI.Place(nm.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -180 - i * 152), new Vector2(146, 26));
+                    UI.Place(nm.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -60 - pw - 4 - i * step), new Vector2(cw - 4, 28));
                     UI.Click(fr, () => HeroDetailScreen.OpenIfRecruited(ch, ScreenId.Summon));
                 }
             }
@@ -126,7 +130,7 @@ namespace Aetherweave
                 // bottom-right, beside the rate-up column, so it never covers the banner art's own title and stars
                 var tbr = tb.GetComponent<RectTransform>();
                 tbr.anchorMin = tbr.anchorMax = new Vector2(1, 0); tbr.pivot = new Vector2(1, 0);
-                tbr.sizeDelta = new Vector2(250, 80); tbr.anchoredPosition = new Vector2(f4.Count > 0 ? -178 : -18, 18);
+                tbr.sizeDelta = new Vector2(250, 80); tbr.anchoredPosition = new Vector2(f4.Count > 0 ? (f4.Count <= 3 ? -216 : -178) : -18, 18);
                 Fit(tb);
                 bn.rectTransform.offsetMax = new Vector2(-(f4.Count > 0 ? 446 : 286), bn.rectTransform.offsetMax.y);
                 bs.rectTransform.offsetMax = new Vector2(-(f4.Count > 0 ? 446 : 286), bs.rectTransform.offsetMax.y);
