@@ -1025,6 +1025,7 @@ namespace Aetherweave
                         if ((row + col) % 2 == 0)
                             for (int t = 0; t < 4; t++)
                             {
+                                if (NatureTree(far, new Vector3(x - 9f, -1.2f, z - 9f + t * 6f), 300 + row * 9 + col + t, 4.2f)) continue;
                                 var tree = Piece("Tree", Meshes.Rock(1.8f, 300 + row * 9 + col + t, 0.3f), mLeaves, far);
                                 tree.transform.position = new Vector3(x - 9f, 1.2f, z - 9f + t * 6f);
                             }
@@ -1208,6 +1209,8 @@ namespace Aetherweave
             holder.SetParent(root, false);
             holder.position = at;
             holder.rotation = Quaternion.Euler(0, seed * 37f, 0);
+            // a stylized plant model when the nature pack is in (it sways the same way), else three crossed fans
+            if (PlaceNature(NaturePlants[Mathf.Abs(seed) % NaturePlants.Length], holder, at, seed * 37f, 1.1f * size) != null) { swayers.Add(holder); return; }
             for (int i = 0; i < 3; i++)
             {
                 var q = Piece("Fan", Meshes.Quad(1.4f * size, 1.4f * size, 0f), matFrond, holder);

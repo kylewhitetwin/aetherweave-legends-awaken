@@ -17,6 +17,7 @@ public class AssetImporter:Object{ public static AssetImporter GetAtPath(string 
 public enum TextureImporterType{Default=0,NormalMap=1,Sprite=8}
 public enum SpriteImportMode{None,Single,Multiple}
 public enum TextureImporterCompression{Uncompressed,Compressed,CompressedHQ,CompressedLQ}
+public class ModelImporter:AssetImporter{ public bool isReadable, importAnimation, importCameras, importLights; }
 public class TextureImporter:AssetImporter{ public bool sRGBTexture; public int anisoLevel; public TextureWrapMode wrapMode; public FilterMode filterMode; public TextureImporterType textureType; public SpriteImportMode spriteImportMode; public bool mipmapEnabled,alphaIsTransparency,isReadable; public TextureImporterCompression textureCompression; public int maxTextureSize; }
 public struct AudioImporterSampleSettings{ public UnityEngine.AudioClipLoadType loadType; public UnityEngine.AudioCompressionFormat compressionFormat; public float quality; public bool preloadAudioData; }
 public class AudioImporter:AssetImporter{ public bool forceToMono, loadInBackground; public AudioImporterSampleSettings defaultSampleSettings; }

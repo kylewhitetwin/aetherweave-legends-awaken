@@ -40,8 +40,19 @@ namespace Aetherweave.EditorTools
             ai.defaultSampleSettings = s;
         }
 
+        // the stylized nature models (Quaternius MegaKit, owner's art pass 20 Dec): readable meshes, so the city's static
+        // batching can combine them; no animation, cameras or lights
+        const string NatureRoot = "Assets/Aetherweave/Resources/Models/Nature/";
+        void OnPreprocessModel()
+        {
+            if (!assetPath.StartsWith(NatureRoot)) return;
+            var mi = (ModelImporter)assetImporter;
+            mi.isReadable = true; mi.importAnimation = false; mi.importCameras = false; mi.importLights = false;
+        }
+
         void OnPreprocessTexture()
         {
+            if (assetPath.StartsWith(NatureRoot)) { var nt = (TextureImporter)assetImporter; nt.maxTextureSize = 1024; return; }   // the pack's 4K barks, kept phone-sized
             if (assetPath.StartsWith(CityTexRoot))
             {
                 // plain colour textures that repeat: sRGB, mipmaps, anisotropic for floors seen at a low angle
