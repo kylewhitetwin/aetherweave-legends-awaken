@@ -69,7 +69,7 @@ namespace Aetherweave
         // the relief
         // ---------------------------------------------------------------------
 
-        static readonly Vector2 VolcanoAt = new Vector2(0.37f, 0.645f);
+        static readonly Vector2 VolcanoAt = new Vector2(0.33f, 0.60f);   // well inside chapter I, so its far side isn't cut by the blank
 
         /// <summary>Height of the land in world units at a point (0 at sea, in the lake and in blank regions).</summary>
         static float Height(float u, float v, float f)
@@ -103,7 +103,9 @@ namespace Aetherweave
                 float dc = new Vector2((u - LakeAt.x) * Aspect, v - LakeAt.y).magnitude;
                 if (dc < CityR * 1.2f) h = 0.035f;
             }
-            return h * (1f - Blank(u, v));
+            // unreached chapters stay flat paper: no relief past the middle of the fade (no ghost bumps on the blank)
+            float bl = Blank(u, v);
+            return h * Mathf.Clamp01(1f - bl * 2f);
         }
 
         // ---------------------------------------------------------------------
@@ -234,7 +236,7 @@ namespace Aetherweave
                 {
                     case 0:
                         Tonatitlan(g, stone, plaster, red, gold);
-                        ShatteredArch(g, stone, 0.43f, 0.60f, 25f);
+                        ShatteredArch(g, stone, 0.33f, 0.78f, 25f);
                         ShatteredArch(g, stone, 0.17f, 0.78f, -40f);
                         Forest(g, 0, 28, new Color32(78, 110, 58, 255));
                         break;

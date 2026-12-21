@@ -131,7 +131,7 @@ namespace Aetherweave
                     {
                         // land: a warm green-ochre wash, lighter on the rises, so it stands clear of the sea
                         float hill = Mathf.PerlinNoise(u * 11f + 2f, v * 11f + 9f);
-                        r *= 0.9f + hill * 0.06f; g *= 0.95f + hill * 0.04f; b *= 0.74f + hill * 0.04f;
+                        r *= 0.84f + hill * 0.06f; g *= 0.93f + hill * 0.04f; b *= 0.72f + hill * 0.04f;   // olive, less yellow
                     }
                     else
                     {
@@ -150,7 +150,7 @@ namespace Aetherweave
                             ink = Mathf.Max(ink, (1f - Mathf.Clamp01((w - 0.35f * scale) / (0.7f * scale))) * (0.55f / k));
                         }
                     }
-                    else if (dPx < 9f * scale)
+                    else if (f > 0f && dPx < 9f * scale)   // (not in the lake: that hatched it all over)
                     {
                         // shore hatching: short diagonal strokes just inside the coast
                         float h = Mathf.Repeat((x + y) / (4.2f * scale), 1f);
