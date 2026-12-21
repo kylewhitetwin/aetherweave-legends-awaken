@@ -1,4 +1,4 @@
-# Aetherweave: Legends Awaken (Unity) · v0.6 New story, the 3D Lodge and costumes
+# Sunweaver: Threads of Dawn (Unity) · v0.6 New story, the 3D Lodge and costumes
 
 > **Picking this up in a new session?** Read [HANDOFF.md](HANDOFF.md) first, then [Tools/README.md](Tools/README.md).
 

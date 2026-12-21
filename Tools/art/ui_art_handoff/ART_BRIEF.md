@@ -1,4 +1,4 @@
-# Aetherweave: Legends Awaken · UI art brief (Sun Temple Relic)
+# Sunweaver: Threads of Dawn · UI art brief (Sun Temple Relic)
 
 **For the image generator.** Please paint the user-interface pieces listed below for a mobile fantasy game. The game
 already has a working layout; these images replace the plain placeholder textures in it (see `current_placeholders/`).

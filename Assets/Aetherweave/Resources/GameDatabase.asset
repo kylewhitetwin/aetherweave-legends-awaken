@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 707aa043340813840885a78fc643dd3b, type: 3}
   m_Name: GameDatabase
   m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.GameDatabase
-  gameTitle: Aetherweave
-  gameSubtitle: Legends Awaken
+  gameTitle: Sunweaver
+  gameSubtitle: Threads of Dawn
   characters:
   - {fileID: 11400000, guid: c16503c82c8f99e49bee9353f9f9af97, type: 2}
   - {fileID: 11400000, guid: 15c5c61fc8512614988a15be93183dcc, type: 2}

@@ -38,7 +38,7 @@ namespace Aetherweave.EditorTools
 
         public const string PackageId = "com.aetherweave.legendsawaken";
         public const string CompanyName = "Aetherweave";
-        public const string ProductName = "Aetherweave";
+        public const string ProductName = "Sunweaver";   // the app name on the phone (owner, 20 Dec); the package ID stays so installs update
         const string ScenePath = "Assets/Aetherweave/Scenes/Main.unity";
         const string OutputFolder = "Builds/Android";
         /// <summary>The launcher icon: the featured hero's face (Tools/art/draw_icons.py makes it).</summary>
@@ -193,7 +193,7 @@ namespace Aetherweave.EditorTools
         {
             ApplySettings();
             Directory.CreateDirectory(OutputFolder);
-            string path = OutputFolder + "/Aetherweave-" + PlayerSettings.bundleVersion + ".apk";
+            string path = OutputFolder + "/Sunweaver-" + PlayerSettings.bundleVersion + ".apk";
             var options = new BuildPlayerOptions
             {
                 scenes = new[] { ScenePath },

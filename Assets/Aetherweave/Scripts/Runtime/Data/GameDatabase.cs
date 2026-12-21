@@ -17,13 +17,13 @@ namespace Aetherweave
     {
         [Tooltip("Mail delivered once to every save (edit in Aetherweave > Labs > Mail Lab).")]
         public List<MailDef> mail = new List<MailDef>();
-        public string gameTitle = "Aetherweave";
+        public string gameTitle = "Sunweaver";
         [Tooltip("Title screen: logo art (optional), subtitle and background music.")]
         public Sprite titleLogo;
         public Sprite titleBackground;
-        public string titleSubtitle = "Legends Awaken";
+        public string titleSubtitle = "Threads of Dawn";
         public AudioClip titleMusic;
-        public string gameSubtitle = "Legends Awaken";
+        public string gameSubtitle = "Threads of Dawn";
         public List<CharacterData> characters = new List<CharacterData>();
         public List<EnemyData> enemies = new List<EnemyData>();
         public List<StageData> stages = new List<StageData>();

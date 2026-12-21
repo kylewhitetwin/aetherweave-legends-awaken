@@ -1,4 +1,4 @@
-# Aetherweave: Legends Awaken — what's still left
+# Sunweaver: Threads of Dawn — what's still left
 
 Written 18 Dec 2026, after version 0.4 and art packs 1–5. Unity 6 (6000.7.0f1), UGUI, Android, landscape, 1920×1080 layout.
 Style: **Sun Temple Relic** (carved sandstone, obsidian tablets, temple gold, jade inlays, red woven banners, turquoise aether only for summoning).

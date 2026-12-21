@@ -10114,7 +10114,7 @@
   },
   {
    "id": "std",
-   "name": "Aetherweave Chronicle",
+   "name": "Sunweaver Chronicle",
    "subtitle": "Standard · Permanent",
    "image": "banner_standard",
    "featured5": "",
@@ -10996,7 +10996,7 @@
  ],
  "redeemCodes": [
   {
-   "code": "AETHERWEAVE",
+   "code": "SUNWEAVER",
    "kind": "Gems",
    "amount": 200
   },

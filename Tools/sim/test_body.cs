@@ -306,7 +306,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(VoiceLines.IsCitizen(cz) && VoiceLines.KindFor(cz,"N")==null,"townsfolk have no recordings and keep the babble"); }
 { // 5-Star Choice Letter: every 300 standard summons mails a 5-Star Selector; limited banners don't count
   var LS=Game.Save; LS.mail.Clear(); int sel=LS.selectors;
-  var stdB=new BannerData{id="std_letter",name="Aetherweave Chronicle",limited=false}; var limB=new BannerData{id="lim_letter",name="Limited",limited=true};
+  var stdB=new BannerData{id="std_letter",name="Sunweaver Chronicle",limited=false}; var limB=new BannerData{id="lim_letter",name="Limited",limited=true};
   var lp=Game.Pity(stdB.id); var limP=Game.Pity(limB.id); int sent=0;
   for(int i=0;i<299;i++) if(Game.CountPull(stdB,lp)) sent++;
   for(int i=0;i<400;i++) Game.CountPull(limB,limP);
