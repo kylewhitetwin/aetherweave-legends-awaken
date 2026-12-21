@@ -183,6 +183,8 @@ namespace Aetherweave
                    : centre ? Meshes.BevelBox(Sq * 0.3f, TileH, Sq * 0.3f, 0.01f, 1f)
                    : Meshes.BevelBox(Sq * 0.64f, TileH, Sq * 0.64f, 0.012f, 1f);
             Piece("Clay", m, tl.mat, tl.t);
+            // a flat face on the round ones (the cylinder's soft edge shading made them look like domes)
+            if (tip || top) { var face = Piece("Face", Meshes.Disc(tip ? Sq * 0.44f : Sq * 0.16f, 28, 1f), tl.mat, tl.t); face.transform.localPosition = Vector3.up * (TileH + 0.0015f); }
             PaintTile(tl);
             tl.t.localScale = new Vector3(1f, 0.001f, 1f);   // they rise as the camera comes down
         }
@@ -503,7 +505,8 @@ namespace Aetherweave
                 if (sp.z > 0f && RectTransformUtility.ScreenPointToLocalPointInRectangle(labelLayer, new Vector2(sp.x, sp.y), null, out local))
                 {
                     var off = new Vector2(0f, -40f);
-                    if (t.node == track.Count - 1) off = new Vector2(0f, 46f);
+                    if (t.node == track.Count - 1) off = new Vector2(0f, -40f);   // the shrine: below (above, it hid act III's story)
+                    else if (t.node < 44 && t.node % 11 == 5 && (t.node / 11) % 2 == 1) off = new Vector2(0f, -84f);   // side tips: clear of the last mission's label
                     else if (t.node >= 44) { var d = local - mid; off = d.sqrMagnitude > 1f ? d.normalized * 58f + new Vector2(0f, -8f) : off; }
                     t.label.anchoredPosition = local + off;
                 }
