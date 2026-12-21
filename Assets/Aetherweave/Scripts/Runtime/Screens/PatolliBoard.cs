@@ -90,8 +90,9 @@ namespace Aetherweave
             for (int a = 0; a < 3 && a < trials.Count; a++) AddMission(trials[a], a * 11 + 5, next, numbers, ref order);
             if (acts.Count > 3 || trials.Count > 3) Debug.LogWarning("Event map: only three acts and three trials fit; the rest are on the mission list");
             // arm IV, the festival grounds: the store and the mini-game; the shrine on the pyramid's top
-            if (Event.store != null && Event.store.Count > 0) AddSpot(Spot.Store, "Event Store", 33, ref order);
-            AddSpot(Spot.Game, string.IsNullOrEmpty(Event.miniGameName) ? "Mini-game" : Event.miniGameName, 34, ref order);
+            // (three squares apart, so their labels have room)
+            if (Event.store != null && Event.store.Count > 0) AddSpot(Spot.Store, "Store", 33, ref order);
+            AddSpot(Spot.Game, string.IsNullOrEmpty(Event.miniGameName) ? "Mini-game" : Event.miniGameName, 36, ref order);
             AddSpot(Spot.Shrine, "Festival Shrine", track.Count - 1, ref order);
             foreach (var t in tiles) { BuildTile(t); t.label = MakeLabel(t); }
             BuildChapterLabels(acts);
@@ -119,7 +120,9 @@ namespace Aetherweave
                 open = EventSys.Unlocked(Event, m), cleared = EventSys.Cleared(Event, m), next = m == next,
                 trial = m.kind == EventMissionKind.Trial, story = m.kind == EventMissionKind.Story,
             };
-            t.title = t.trial || t.story ? m.displayName : "Mission " + n;
+            // owner screenshot: on the side arms the long labels hid each other. Battles show their number, stories
+            // "Story" (the act's name stands beside the arm); trials keep their names on the roomy tips
+            t.title = t.trial ? m.displayName : t.story ? "Story" : n.ToString();
             track[node].stage = tiles.Count;
             tiles.Add(t);
         }
@@ -151,7 +154,7 @@ namespace Aetherweave
 
         void BuildPyramid()
         {
-            var stone = RenderKit.Lit(Tex("temple_stone_dark"), new Color32(150, 132, 116, 255), 0.2f);
+            var stone = RenderKit.Lit(Tex("temple_stone_dark"), new Color32(206, 186, 160, 255), 0.2f);   // lighter: it read as a dark hole from above
             RenderKit.Bump(stone, Nrm("temple_stone_dark"), 0.8f);
             var trim = RenderKit.Lit(null, new Color32(150, 40, 28, 255), 0.25f);
             var tiers = new[] { new Vector3(T1Half, MatTop, T1Top), new Vector3(T2Half, T1Top, T2Top), new Vector3(T3Half, T2Top, T3Top) };
@@ -172,7 +175,7 @@ namespace Aetherweave
             var go = new GameObject("Tile " + tl.title); go.transform.SetParent(world.transform, false);
             go.transform.position = nd.pos - Vector3.up * TileH;
             tl.t = go.transform;
-            tl.mat = RenderKit.Lit(null, Color.white, 0.5f, 0.2f);
+            tl.mat = RenderKit.Lit(null, Color.white, 0.22f, 0.05f);   // matte clay (glossy, the round ones read as red domes)
             // the shape follows the square: round on an arm's tip and the pyramid's top, small on the pyramid, square on the arms
             bool tip = tl.node < 44 && tl.node % 11 == 5, top = tl.node == track.Count - 1, centre = tl.node >= 44;
             Mesh m = tip ? Meshes.Cylinder(Sq * 0.46f, TileH, 28, 1f)
@@ -199,7 +202,7 @@ namespace Aetherweave
             else if (!t.open) t.mat.color = new Color32(104, 98, 90, 255);
             else if (t.story) t.mat.color = new Color32(226, 150, 182, 255);
             else t.mat.color = new Color32(214, 196, 160, 255);
-            if (t.trial && !t.cleared) { t.mat.color = t.open ? new Color32(214, 70, 56, 255) : new Color32(90, 36, 32, 255); if (t.open) RenderKit.Emit(t.mat, new Color(0.16f, 0.03f, 0.02f)); }
+            if (t.trial && !t.cleared) { t.mat.color = t.open ? new Color32(214, 70, 56, 255) : new Color32(90, 36, 32, 255); }
         }
 
         RectTransform MakeLabel(Tile t)
@@ -207,16 +210,11 @@ namespace Aetherweave
             var plate = UI.Image(labelLayer, new Color(0.08f, 0.06f, 0.05f, 0.82f), UI.Pill, "Label " + t.title);
             plate.raycastTarget = false;
             var rt = plate.rectTransform;
-            rt.sizeDelta = new Vector2(Mathf.Max(92f, 34f + t.title.Length * 13f), t.cleared ? 62 : 40);
-            Color c = !t.open ? UI.Mute : t.next ? (Color)new Color32(120, 236, 190, 255) : t.kind == Spot.Store ? (Color)new Color32(120, 220, 220, 255)
+            rt.sizeDelta = new Vector2(Mathf.Max(48f, 30f + t.title.Length * 13f), 40);
+            Color c = t.cleared ? UI.Green : !t.open ? UI.Mute : t.next ? (Color)new Color32(120, 236, 190, 255) : t.kind == Spot.Store ? (Color)new Color32(120, 220, 220, 255)
                     : t.story ? (Color)new Color32(255, 170, 200, 255) : t.trial ? (Color)new Color32(255, 140, 120, 255) : UI.Gold;
             var txt = UI.Text(plate.transform, t.title, 24, c, TextAnchor.UpperCenter, true, FontStyle.Bold);
-            UI.Fill(txt.rectTransform, 4, 4, 4, 0); txt.raycastTarget = false;
-            if (t.cleared)
-            {
-                var sl = UI.Text(plate.transform, "Cleared", 19, UI.Green, TextAnchor.LowerCenter, false, FontStyle.Bold);
-                UI.Fill(sl.rectTransform, 2, 0, 2, 5); sl.raycastTarget = false;
-            }
+            UI.Fill(txt.rectTransform, 4, 4, 4, 0); txt.raycastTarget = false;   // cleared ones read green
             t.labelGroup = plate.gameObject.AddComponent<CanvasGroup>();
             t.labelGroup.blocksRaycasts = false; t.labelGroup.alpha = 0f;
             return rt;
@@ -239,7 +237,7 @@ namespace Aetherweave
                 else name = c == 3 ? "Festival grounds" : Event.displayName;
                 var txt = UI.Text(labelLayer, name, 24, reached ? UI.Gold : UI.Mute, TextAnchor.MiddleCenter, true, FontStyle.Bold);
                 txt.raycastTarget = false; UI.Shadow(txt, 2);
-                txt.rectTransform.sizeDelta = new Vector2(520, 40);
+                txt.rectTransform.sizeDelta = new Vector2(30f + name.Length * 14f, 40);   // its own width, not a wide box that crowds out the others
                 var g = txt.gameObject.AddComponent<CanvasGroup>(); g.alpha = 0f; g.blocksRaycasts = false;
                 chapterLabels.Add(txt.rectTransform);
                 chapterLabelAt.Add(c < 4 ? ArmDir(c) * (Sq * 5.6f) + ArmSide(c) * (Sq * 2.4f) : new Vector3(0f, MatTop, -Sq * 1.25f));
@@ -268,12 +266,12 @@ namespace Aetherweave
             {
                 var b = new Bean();
                 var root = new GameObject("Bean"); root.transform.SetParent(world.transform, false);
-                var body = Piece("BeanBody", Meshes.Blob(0.05f, 12, 30 + i), beanMat, root.transform);
+                var body = Piece("BeanBody", Meshes.Blob(0.1f, 14, 30 + i), beanMat, root.transform);   // owner screenshot: they read as specks
                 body.transform.localScale = new Vector3(1f, 0.55f, 1.6f);
-                var dot = Piece("BeanDot", Meshes.Disc(0.02f, 12, 1f), dotMat, root.transform);
-                dot.transform.localPosition = new Vector3(0f, 0.0285f, 0f);
+                var dot = Piece("BeanDot", Meshes.Disc(0.04f, 14, 1f), dotMat, root.transform);
+                dot.transform.localPosition = new Vector3(0f, 0.056f, 0f);
                 b.t = root.transform;
-                b.t.position = rest + new Vector3(((float)rng.NextDouble() - 0.5f) * 0.8f, MatTop + 0.027f, ((float)rng.NextDouble() - 0.5f) * 0.8f);
+                b.t.position = rest + new Vector3(((float)rng.NextDouble() - 0.5f) * 0.8f, MatTop + 0.054f, ((float)rng.NextDouble() - 0.5f) * 0.8f);
                 b.t.rotation = Quaternion.Euler(0f, (float)rng.NextDouble() * 360f, rng.Next(2) == 0 ? 0f : 180f);
                 beans.Add(b);
             }
@@ -303,8 +301,8 @@ namespace Aetherweave
             {
                 var b = beans[i];
                 b.from = b.t.position; b.rotFrom = b.t.rotation;
-                var off = Random.insideUnitCircle * 0.5f;
-                b.to = spot + new Vector3(off.x, MatTop + 0.027f, off.y);
+                var off = Random.insideUnitCircle * 0.7f;
+                b.to = spot + new Vector3(off.x, MatTop + 0.054f, off.y);
                 bool dot = order[i] < marked;
                 b.rotTo = Quaternion.Euler(0f, Random.Range(0f, 360f), dot ? 0f : 180f);
                 b.axis = Random.onUnitSphere; b.spin = Random.Range(540f, 1080f);
