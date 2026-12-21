@@ -22,18 +22,20 @@ namespace Aetherweave
         public struct Reward
         {
             public Sprite icon; public Color tint; public string amount, name;
-            public Reward(Sprite icon, Color tint, string amount, string name) { this.icon = icon; this.tint = tint; this.amount = amount; this.name = name; }
+            public string tag;   // a small gold tag on the ring's corner ("+20 first 3★"), or null
+            public Reward(Sprite icon, Color tint, string amount, string name) { this.icon = icon; this.tint = tint; this.amount = amount; this.name = name; this.tag = null; }
         }
 
         public struct Btn
         {
             public string label; public Action onClick;
-            public Btn(string label, Action onClick) { this.label = label; this.onClick = onClick; }
+            public string caption;   // a second, smaller line on the button ("New: Level up"), or null
+            public Btn(string label, Action onClick) { this.label = label; this.onClick = onClick; this.caption = null; }
             public bool Valid { get { return !string.IsNullOrEmpty(label) && onClick != null; } }
         }
 
         public static RectTransform Show(RectTransform parent, bool won, string headline, string stageLabel, List<Hero> party, List<Reward> rewards,
-            List<string> notes, Btn left, Btn middle, Btn main, int stars = -1)
+            List<string> notes, Btn left, Btn middle, Btn main, int stars = -1, string[] starLabels = null, string stageTag = null)
         {
             var screen = UI.Node("Results", parent);
             UI.Fill(screen);
@@ -93,23 +95,48 @@ namespace Aetherweave
             var st = UI.Text(plaque.transform, stageLabel ?? "", 28, UI.Parchment, TextAnchor.MiddleCenter, true, FontStyle.Normal);
             UI.Fill(st.rectTransform, 16, 2, 16, 2);
             st.resizeTextForBestFit = true; st.resizeTextMinSize = 16; st.resizeTextMaxSize = 28; st.verticalOverflow = VerticalWrapMode.Truncate;
+            if (!string.IsNullOrEmpty(stageTag))
+            {
+                // owner, 20 Dec: "First clear!" as a stamped tag on the plaque's corner, not a line of small print
+                var tagImg = UI.Image(plaque.transform, UI.Jade, UI.RoundedSmall, "Tag");
+                UI.Place(tagImg.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-30, 0), new Vector2(190, 44));
+                UI.Trim(tagImg, UI.Gold);
+                tagImg.rectTransform.localEulerAngles = new Vector3(0, 0, -7);
+                var tt = UI.Text(tagImg.transform, stageTag, 26, UI.Parchment, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                UI.Fill(tt.rectTransform, 8, 2, 8, 2);
+                tt.resizeTextForBestFit = true; tt.resizeTextMinSize = 18; tt.resizeTextMaxSize = 26;
+                UI.Shadow(tt, 2);
+                var trt = tagImg.rectTransform;
+                UI.Tween(0.7f, k => { if (trt != null) { float q = Mathf.Clamp01((k - 0.5f) / 0.5f); trt.localScale = Vector3.one * (q <= 0 ? 0 : 1f + 0.3f * Mathf.Sin(q * Mathf.PI)); } });
+            }
 
             // the frame's vertical budget (1080): banner and plaque to 280, stars to 352, party, rewards, notes, buttons from 960
             float y = -292, partyH = 300;
             if (stars >= 0)
             {
                 // the stage rating: three carved stars in their own row under the plaque, lit for each one earned, popping in one by one
+                // owner, 20 Dec: each star has its condition under it, at a size you can read on a phone; a missed one is dimmed
+                bool labelled = starLabels != null && starLabels.Length >= 3;
                 var row = UI.Node("Stars", layer);
-                UI.Place(row, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -284), new Vector2(300, 70));
-                UI.HLayout(row, 10, 0, TextAnchor.MiddleCenter);
+                UI.Place(row, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -282), new Vector2(labelled ? 660 : 300, labelled ? 104 : 70));
+                UI.HLayout(row, labelled ? 0 : 10, 0, TextAnchor.UpperCenter);
                 for (int i = 0; i < 3; i++)
                 {
                     bool on = i < stars;
+                    var col = UI.Node("Star" + i, row);
+                    UI.Size(col, labelled ? 220 : (i == 1 ? 70 : 58), labelled ? 104 : 70);
                     var spr = on ? (UI.ResultStarOn != null ? UI.ResultStarOn : UI.StarFilled) : (UI.ResultStarOff != null ? UI.ResultStarOff : UI.StarEmpty);
-                    var st2 = UI.Image(row, spr != null ? Color.white : (on ? UI.Gold : new Color(1, 1, 1, 0.25f)), spr != null ? spr : UI.Star, "Star");
+                    var st2 = UI.Image(col, spr != null ? Color.white : (on ? UI.Gold : new Color(1, 1, 1, 0.25f)), spr != null ? spr : UI.Star, "Star");
                     st2.preserveAspect = true;
                     float sz = i == 1 ? 70 : 58;
-                    UI.Size(st2, sz, sz);
+                    UI.Place(st2.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -35), new Vector2(sz, sz));
+                    if (labelled)
+                    {
+                        var lab = UI.Text(col, starLabels[i], 26, on ? UI.Parchment : new Color(0.55f, 0.48f, 0.42f, 1f), TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                        UI.Place(lab.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(220, 32));
+                        lab.resizeTextForBestFit = true; lab.resizeTextMinSize = 20; lab.resizeTextMaxSize = 26;
+                        UI.Shadow(lab, 2);
+                    }
                     if (on)
                     {
                         var rt = st2.rectTransform; float delay = 0.35f + i * 0.22f;
@@ -117,6 +144,7 @@ namespace Aetherweave
                         UI.Tween(delay + 0.3f, k => { if (rt != null) { float t = Mathf.Clamp01((k * (delay + 0.3f) - delay) / 0.3f); rt.localScale = Vector3.one * (t <= 0 ? 0 : 1f + 0.25f * Mathf.Sin(t * Mathf.PI)); } });
                     }
                 }
+                if (labelled) { y = -392; partyH = 270; } else
                 y = -360; partyH = 290;
             }
             if (party != null && party.Count > 0) { PartyPanel(layer, party, y, partyH); y -= partyH + 8; }
@@ -127,9 +155,9 @@ namespace Aetherweave
             if (notes != null && notes.Count > 0)
             {
                 float bottom = -(DesignH - ButtonsTop) - 4;
-                var nt = UI.Text(layer, string.Join("\n", notes.ToArray()), 21, UI.Parchment, TextAnchor.MiddleCenter);
+                var nt = UI.Text(layer, string.Join("\n", notes.ToArray()), 26, UI.Parchment, TextAnchor.MiddleCenter);   // 26 (was 21): readable on a phone
                 UI.Place(nt.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(1400, Mathf.Max(30f, y - bottom)));
-                nt.resizeTextForBestFit = true; nt.resizeTextMinSize = 14; nt.resizeTextMaxSize = 21;
+                nt.resizeTextForBestFit = true; nt.resizeTextMinSize = 18; nt.resizeTextMaxSize = 26;
                 nt.verticalOverflow = VerticalWrapMode.Truncate;
                 UI.Shadow(nt, 2);
             }
@@ -159,6 +187,15 @@ namespace Aetherweave
                 UI.Size(nb, Mathf.Max(380, main.label.Length * 22 + 140), 98);
                 var nt = nb.GetComponentInChildren<Text>(true);
                 if (nt != null) { nt.resizeTextForBestFit = true; nt.resizeTextMinSize = 22; nt.resizeTextMaxSize = nt.fontSize; nt.rectTransform.offsetMax = new Vector2(-70, nt.rectTransform.offsetMax.y); }
+                if (nt != null && !string.IsNullOrEmpty(main.caption))
+                {
+                    // a second line under the label (what's new), the label nudged up to make room
+                    nt.rectTransform.offsetMin = new Vector2(nt.rectTransform.offsetMin.x, 30);
+                    var cap = UI.Text(nb.transform, main.caption, 24, UI.Parchment, TextAnchor.MiddleCenter);
+                    UI.Place(cap.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(0, 8), new Vector2(0, 30));
+                    cap.rectTransform.anchorMax = new Vector2(1, 0); cap.rectTransform.offsetMin = new Vector2(20, 6); cap.rectTransform.offsetMax = new Vector2(-70, 36);
+                    cap.resizeTextForBestFit = true; cap.resizeTextMinSize = 18; cap.resizeTextMaxSize = 24; cap.raycastTarget = false;
+                }
                 if (UI.CtlNext != null)
                 {
                     var arrow = UI.Image(nb.transform, Color.white, UI.CtlNext, "Arrow"); arrow.preserveAspect = true; arrow.raycastTarget = false;
@@ -254,12 +291,21 @@ namespace Aetherweave
                 var ic = UI.Image(ring.transform, r.icon != null ? Color.white : r.tint, r.icon != null ? r.icon : UI.Diamond, "Icon");
                 ic.preserveAspect = true;
                 UI.Fill(ic.rectTransform, 24, 24, 24, 24);
+                if (!string.IsNullOrEmpty(r.tag))
+                {
+                    // a small gold tag on the ring's corner (the first-3-stars bonus is part of the gems shown)
+                    var tg = UI.Image(cell, UI.Gold, UI.RoundedSmall, "Tag");
+                    UI.Place(tg.rectTransform, new Vector2(0.5f, 1), new Vector2(0f, 0.5f), new Vector2(18, -6), new Vector2(170, 36));
+                    var tgt = UI.Text(tg.transform, r.tag, 22, new Color32(42, 26, 8, 255), TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                    UI.Fill(tgt.rectTransform, 6, 1, 6, 1);
+                    tgt.resizeTextForBestFit = true; tgt.resizeTextMinSize = 16; tgt.resizeTextMaxSize = 22;
+                }
                 var amt = UI.Text(cell, r.amount, 28, UI.Ink, TextAnchor.MiddleCenter, true, FontStyle.Bold);
                 UI.Place(amt.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 26), new Vector2(190, 34));
                 amt.resizeTextForBestFit = true; amt.resizeTextMinSize = 14; amt.resizeTextMaxSize = 28;
-                var nm = UI.Text(cell, r.name, 19, UI.Mute, TextAnchor.MiddleCenter);
+                var nm = UI.Text(cell, r.name, 22, UI.Mute, TextAnchor.MiddleCenter);
                 UI.Place(nm.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(190, 26));
-                nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 12; nm.resizeTextMaxSize = 19;
+                nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 16; nm.resizeTextMaxSize = 22;
             }
         }
 

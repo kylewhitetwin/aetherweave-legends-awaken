@@ -1414,27 +1414,34 @@ namespace Aetherweave
                 }
                 // the results layer: banner, party EXP, rewards, then Home / Retry / Next
                 var rewards = new List<ResultsUI.Reward>();
-                if (gems > 0) rewards.Add(new ResultsUI.Reward(UI.GemIcon, new Color32(122, 216, 255, 255), "×" + gems, "Aether Gems"));
+                if (gems > 0)
+                {
+                    var gr = new ResultsUI.Reward(UI.GemIcon, new Color32(122, 216, 255, 255), "×" + gems, "Aether Gems");
+                    if (starGems > 0) gr.tag = "+" + starGems + " first 3★";   // owner, 20 Dec: was a line of small print
+                    rewards.Add(gr);
+                }
                 rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Gold"));
                 rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
                 rewards.Add(new ResultsUI.Reward(UI.HeartFilled, UI.Pink, "+" + cfg.bondPerBattle, "Bond each"));
+                rewards.Add(new ResultsUI.Reward(null, new Color32(111, 211, 198, 255), "+" + (20 + stage.level * 2), "Account EXP"));
                 var notes = new List<string>();
                 int gemsLeft = Game.RepeatGemsLeft();
-                notes.Add("<color=#ffc54a>★</color> Win    " + (noFalls ? "<color=#ffc54a>★</color>" : "<color=#6a5a4a>★</color>") + " No hero knocked out    " + (quick ? "<color=#ffc54a>★</color>" : "<color=#6a5a4a>★</color>") + " Win within " + turnLimit + " turns" + (stars > bestBefore && bestBefore > 0 ? "   <color=#35c48d>New best!</color>" : ""));
-                if (starGems > 0) notes.Add("<color=#ffc54a>First 3 stars: +" + starGems + " Aether Gems</color>");
-                if (first) notes.Add("<color=#ffc54a>First clear!</color>");
-                else if (gemsLeft >= 0) notes.Add(gems == 0 ? "Daily repeat gems used up" : gemsLeft + " gem repeats left today");
-                notes.Add("Account EXP +" + (20 + stage.level * 2) + (levelsUp > 0 ? "  <color=#35c48d>Account level " + Account.Level + "! Stamina refilled</color>" : ""));
+                // owner, 20 Dec: the star conditions sit under the stars, "First clear!" is a tag on the stage plaque, the
+                // first-3-stars gems a tag on the gems, Account EXP a reward; only what's left stays as a (bigger) note
+                var starLabels = new[] { "Win", "No KO", "In " + turnLimit + " turns" };
+                if (stars > bestBefore && bestBefore > 0) notes.Add("<color=#35c48d>New best!</color>");
+                if (!first && gemsLeft >= 0) notes.Add(gems == 0 ? "Daily repeat gems used up" : gemsLeft + " gem repeats left today");
+                if (levelsUp > 0) notes.Add("<color=#35c48d>Account level " + Account.Level + "! Stamina refilled</color>");
                 if (first) foreach (var bs in Game.DB.bonusStories)
                     if (bs != null && bs.stage == stage.id && bs.hero != null && bs.story != null)
                         notes.Add("<color=#ffc54a>Bonus story unlocked: " + bs.hero.ShortName + " · " + bs.story.title + "</color>");
                 // during the tutorial, a clear that unlocks something sends you to see it before the next stage
                 var opened = new List<string>();
                 if (Tutorial.Active) foreach (var r in Unlocks.Rules) if (r.stage == stage.id && !Game.Save.unlockSeen.Contains(r.feature.ToString())) opened.Add(r.name);
-                if (opened.Count > 0) notes.Add("<color=#ffc54a>New: " + string.Join(", ", opened.ToArray()) + ". Try it out before the next stage.</color>");
+                // (what's new is the main button's second line now, not a note)
                 int idx = Game.DB.stages.IndexOf(stage);
                 ResultsUI.Btn nextBtn;
-                if (opened.Count > 0) nextBtn = new ResultsUI.Btn("See what's new", () => GameRoot.I.Navigate(ScreenId.Campaign));
+                if (opened.Count > 0) { nextBtn = new ResultsUI.Btn("See what's new", () => GameRoot.I.Navigate(ScreenId.Campaign)); nextBtn.caption = "New: " + string.Join(", ", opened.ToArray()); }
                 else if (idx >= 0 && idx + 1 < Game.DB.stages.Count)
                 {
                     var next = Game.DB.stages[idx + 1];
@@ -1442,7 +1449,7 @@ namespace Aetherweave
                 }
                 else nextBtn = new ResultsUI.Btn("Campaign", () => GameRoot.I.Navigate(ScreenId.Campaign));
                 ShowResults(true, stage.id + "  ·  " + stage.displayName, Party(levelled, bonds), rewards, notes,
-                    new ResultsUI.Btn("Home", () => GameRoot.I.Navigate(ScreenId.Home)), new ResultsUI.Btn("Retry", Retry), nextBtn, null, stars);
+                    new ResultsUI.Btn("Home", () => GameRoot.I.Navigate(ScreenId.Home)), new ResultsUI.Btn("Retry", Retry), nextBtn, null, stars, starLabels, first ? "First clear!" : null);
             }
             else
             {
@@ -1645,9 +1652,9 @@ namespace Aetherweave
         }
 
         void ShowResults(bool won, string stageLabel, List<ResultsUI.Hero> party, List<ResultsUI.Reward> rewards, List<string> notes,
-            ResultsUI.Btn left, ResultsUI.Btn middle, ResultsUI.Btn main, string headline = null, int stars = -1)
+            ResultsUI.Btn left, ResultsUI.Btn middle, ResultsUI.Btn main, string headline = null, int stars = -1, string[] starLabels = null, string stageTag = null)
         {
-            ResultsUI.Show(root, won, headline, stageLabel, party, rewards, notes, left, middle, main, stars);
+            ResultsUI.Show(root, won, headline, stageLabel, party, rewards, notes, left, middle, main, stars, starLabels, stageTag);
         }
     }
 }
