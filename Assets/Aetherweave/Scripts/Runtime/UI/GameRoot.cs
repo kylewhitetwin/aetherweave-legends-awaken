@@ -891,7 +891,8 @@ namespace Aetherweave
             // 3D Lodge
             pg = pages[3];
             SettingsHeader(pg, "3D Lodge");
-            CycleRow(pg, "Graphics quality", "Building detail, shadows and city life in the 3D Lodge. Lower it if your phone runs warm or slow.", new[] { "Low", "Medium", "High" }, Settings.LodgeQuality, v => Settings.LodgeQuality = v);
+            CycleRow(pg, "Graphics quality", "Building detail, shadows and city life in the 3D Lodge. Lower it if your phone runs warm or slow.", new[] { "Auto", "Low", "Medium", "High" }, Settings.AutoQuality ? 0 : Settings.LodgeQuality + 1,
+                v => { if (v == 0) Settings.AutoQuality = true; else Settings.LodgeQuality = v - 1; });
             ToggleRow(pg, "Head bob", "The view bobs gently as you walk in the 3D Lodge.", Settings.HeadBob, v => Settings.HeadBob = v);
 
             // Save data: set apart, a red-trimmed tablet with a warning glyph

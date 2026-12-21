@@ -48,6 +48,8 @@ namespace Aetherweave
         public float enemyPower;
         /// <summary>"" keeps the arena's own; or embers, sand, leaves, fireflies, petals, wind, snow, motes, glowworms, sparkles, none.</summary>
         public string particles = "";
+        /// <summary>"" keeps the arena's own; or rain, snow, fog, ash, none.</summary>
+        public string weather = "";
         public bool reflections = true;
         /// <summary>Optional colour overrides as hex ("#2a3468"); "" keeps the arena's own.</summary>
         public string skyTop = "", skyHorizon = "", fogColor = "";

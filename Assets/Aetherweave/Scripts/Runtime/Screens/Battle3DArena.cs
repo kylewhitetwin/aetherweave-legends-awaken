@@ -21,7 +21,7 @@ namespace Aetherweave
         /// <summary>Camera turn speed, 0.5 to 2.</summary>
         public static float Sensitivity { get { return Mathf.Clamp(PlayerPrefs.GetFloat("aw.proto.sens", 1f), 0.5f, 2f); } set { PlayerPrefs.SetFloat("aw.proto.sens", value); } }
         /// <summary>0 = Low (no reflections, few particles), 1 = Medium, 2 = High.</summary>
-        public static int Quality { get { return Mathf.Clamp(PlayerPrefs.GetInt("aw.proto.quality", Application.isMobilePlatform ? 1 : 2), 0, 2); } set { PlayerPrefs.SetInt("aw.proto.quality", value); } }
+        public static int Quality { get { return Settings.AutoQuality ? DeviceTier.Level : Mathf.Clamp(PlayerPrefs.GetInt("aw.proto.quality", Application.isMobilePlatform ? 1 : 2), 0, 2); } set { PlayerPrefs.SetInt("aw.proto.quality", value); Settings.AutoQuality = false; } }
         /// <summary>Battle speed: 1, 1.5 or 2 (the ×2 button doubles it again).</summary>
         public static float BattleSpeed { get { return Mathf.Clamp(PlayerPrefs.GetFloat("aw.proto.speed", 1f), 1f, 2f); } set { PlayerPrefs.SetFloat("aw.proto.speed", value); } }
 
@@ -221,6 +221,7 @@ namespace Aetherweave
             }
             ApplyMapLife();
             BuildLife(root);
+            BuildAtmosphere(root);
             SetupReflection();
         }
 
@@ -319,7 +320,15 @@ namespace Aetherweave
         GameObject ReflectiveFloor(string name, Mesh mesh, Texture tex, Color c, float strength, float ripple, Color deep, Transform root)
         {
             Material m = null;
-            if (ProtoSettings.Quality > 0 && ReflectShader != null && (map == null || map.reflections))
+            // owner, 21 Dec: pools, ponds and moats (ripple > 0) use the 3D Lodge's flowing water; polished floors keep the mirror
+            if (ripple > 0f)
+            {
+                bool night = timeOfDay == ProtoTime.Night;
+                var shallow = Color.Lerp(c, new Color(0.3f, 0.62f, 0.62f), 0.5f) * (night ? 0.6f : 1f);
+                var deepC = new Color(deep.r, deep.g, deep.b, 1f) * (night ? 0.7f : 1f);
+                m = RenderKit.Water(tex, new Color(shallow.r, shallow.g, shallow.b, 1f), deepC, new Vector2(0.02f, 0.035f), 2.2f, 0.6f, Settings.BatterySaver ? 0 : ProtoSettings.Quality);
+            }
+            if (m == null && ProtoSettings.Quality > 0 && ReflectShader != null && (map == null || map.reflections))
             {
                 m = RenderKit.Ready && RenderKit.Refs.reflect != null ? new Material(RenderKit.Refs.reflect) : new Material(ReflectShader);
                 m.color = c;
@@ -329,7 +338,7 @@ namespace Aetherweave
                 m.SetColor("_Deep", deep);
                 reflective.Add(m);
             }
-            else m = LitTex(tex, Color.Lerp(c, new Color(deep.r, deep.g, deep.b, 1f), deep.a));
+            else if (m == null) m = LitTex(tex, Color.Lerp(c, new Color(deep.r, deep.g, deep.b, 1f), deep.a));
             var go = Piece(name, mesh, m, root);
             go.layer = WaterLayer;
             return go;
@@ -842,6 +851,7 @@ namespace Aetherweave
         void UpdateEnvironment(float dt, float time)
         {
             UpdateBobbers(time);
+            UpdateAtmosphere(dt, time);
             foreach (var l in braziers)
                 if (l != null)
                 {

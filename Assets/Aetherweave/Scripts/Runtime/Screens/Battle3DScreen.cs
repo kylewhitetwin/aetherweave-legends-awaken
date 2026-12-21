@@ -117,6 +117,9 @@ namespace Aetherweave
             public Renderer glint;          // idle life: a glint that sweeps across the card now and then
             public float glintNext, glintT = -1f, cardW;
             public Renderer rimR;           // the soft element-coloured rim behind the card
+            public Mesh artMesh;            // parallax: the portrait's UVs slide a little behind the frame window
+            public int rarity;              // heroes: 3/4/5 (the frame's shimmer); 0 for enemies
+            public Color rimBase;
         }
 
         // ---------- effects: auras and the Ultimate close-up ----------
@@ -232,6 +235,48 @@ namespace Aetherweave
                     var c = f.r.material.color; c.a = kk <= 0f ? 0f : Mathf.Sin(kk * Mathf.PI); f.r.material.color = c;
                 } });
             }
+        }
+
+        bool RealShadows { get { return ProtoSettings.Quality >= 1 && !Settings.BatterySaver; } }
+
+        /// <summary>How a card is lit: a base for the time of day plus every torch and spell flash nearby
+        /// (their colour, fading with distance). Capped so cards never wash out.</summary>
+        Color CardLight(View v)
+        {
+            float b = timeOfDay == ProtoTime.Noon ? 1f : timeOfDay == ProtoTime.Dusk ? 0.93f : 0.82f;
+            Color c = new Color(b, b, b, 1f);
+            var p = v.pivot.position + new Vector3(0, 1.2f, 0);
+            foreach (var l in braziers) AddLight(ref c, l, p, 0.28f);
+            foreach (var f in effects) if (f.light != null) AddLight(ref c, f.light, p, 0.22f);
+            return new Color(Mathf.Min(c.r, 1f), Mathf.Min(c.g, 1f), Mathf.Min(c.b, 1f), 1f);
+        }
+
+        static void AddLight(ref Color c, Light l, Vector3 p, float k)
+        {
+            if (l == null || !l.isActiveAndEnabled || l.intensity <= 0f) return;
+            float d = Vector3.Distance(l.transform.position, p);
+            if (d >= l.range) return;
+            float f = 1f - d / l.range; f *= f * l.intensity * k;
+            // warm light lifts its own colour more than the others
+            c.r += l.color.r * f; c.g += l.color.g * f; c.b += l.color.b * f;
+        }
+
+        static readonly Vector2[] uvTmp = new Vector2[4];
+        /// <summary>The portrait sits a little "behind" the frame: as the card sways or the camera moves, it slides
+        /// slightly inside the window, like looking into a box.</summary>
+        void Parallax(View v)
+        {
+            if (v.artMesh == null || cam == null) return;
+            var local = v.card.InverseTransformDirection(cam.transform.position - v.card.position).normalized;
+            const float zoom = 0.93f, depth = 0.05f;
+            var r = v.artUV;
+            float cw = r.width * zoom, ch = r.height * zoom;
+            float cx = r.x + r.width * 0.5f + Mathf.Clamp(-local.x, -1f, 1f) * depth * r.width;
+            float cy = r.y + r.height * 0.5f + Mathf.Clamp(-(local.y - 0.35f), -1f, 1f) * depth * r.height;
+            cx = Mathf.Clamp(cx, r.x + cw * 0.5f, r.xMax - cw * 0.5f); cy = Mathf.Clamp(cy, r.y + ch * 0.5f, r.yMax - ch * 0.5f);
+            float u0 = cx - cw * 0.5f, u1 = cx + cw * 0.5f, v0 = cy - ch * 0.5f, v1 = cy + ch * 0.5f;
+            uvTmp[0] = new Vector2(u0, v0); uvTmp[1] = new Vector2(u0, v1); uvTmp[2] = new Vector2(u1, v1); uvTmp[3] = new Vector2(u1, v0);
+            v.artMesh.uv = uvTmp;
         }
 
         /// <summary>A short-lived point light: rises fast, then fades.</summary>
@@ -442,6 +487,7 @@ namespace Aetherweave
             // outside of the line so no neighbour stands in the way
             float outward = v.pivot.position.x >= 0 ? 1f : -1f;
             focusYaw = v.unit.isHero ? 180f + 15f * outward : -15f * outward;
+            focusBaseYaw = focusYaw; focusBaseDist = focusDist; focusStart = Time.unscaledTime;
         }
         readonly Dictionary<BattleUnit, View> views = new Dictionary<BattleUnit, View>();
         BattleUnit selected;
@@ -459,7 +505,7 @@ namespace Aetherweave
         bool auto, fast, ended, waiting;
         int chosen = -1;
         Coroutine loop;
-        float Speed { get { return ProtoSettings.BattleSpeed * (fast ? Mathf.Max(1f, Cfg.fastSpeed) : 1f) * (slowMo > 0 ? 0.3f : 1f); } }
+        float Speed { get { return ProtoSettings.BattleSpeed * (fast ? Mathf.Max(1f, Cfg.fastSpeed) : 1f) * (slowMo > 0 ? 0.3f : 1f) * (hitStop > 0 ? 0.03f : 1f); } }
         float slowMo;                       // a critical hit slows everything for a moment
         // lighting borrowed from the quality settings (given back on close)
         int pixelLights = -1;
@@ -621,7 +667,7 @@ namespace Aetherweave
             float scale = u.isBoss ? 1.45f : 1f;
 
             // the ground: a glowing pedestal for heroes, a red glow for enemies, and a soft shadow
-            var sh = Piece("Shadow", Meshes.FlatQuad(2.4f * scale), Unlit(UI.Soft != null ? UI.Soft.texture : null, new Color(0, 0, 0, 0.55f), 2003), v.pivot);
+            var sh = Piece("Shadow", Meshes.FlatQuad(2.4f * scale), Unlit(UI.Soft != null ? UI.Soft.texture : null, new Color(0, 0, 0, RealShadows ? 0.3f : 0.55f), 2003), v.pivot);
             sh.transform.localPosition = new Vector3(0, 0.03f, 0);
             if (u.isHero && UI.Pedestal != null)
             {
@@ -660,6 +706,7 @@ namespace Aetherweave
                 v.artUV = Meshes.CardUV(v.artW, v.artH, art);
                 var artGo = Piece("Art", Meshes.Card(v.artW, v.artH, art, v.artY0, v.artX), artMat, card.transform);
                 v.art = artGo.GetComponent<MeshRenderer>();
+                v.artMesh = artGo.GetComponent<MeshFilter>().mesh;
                 // same queue as the art: cards sort by distance, so the frame sits a little toward the camera
                 var frGo = Piece("Frame", Meshes.Card(w, h, frame, 0f, 0f), Unlit(frame.texture, Color.white, 3000), card.transform);
                 frGo.transform.localPosition = new Vector3(0, 0, -0.1f);
@@ -673,6 +720,7 @@ namespace Aetherweave
                 v.artW = w; v.artH = h; v.artY0 = 0f; v.artX = 0f; v.artUV = Meshes.CardUV(w, h, art);
                 var artGo = Piece("Art", Meshes.Card(w, h, art, 0f, 0f), artMat, card.transform);
                 v.art = artGo.GetComponent<MeshRenderer>();
+                v.artMesh = artGo.GetComponent<MeshFilter>().mesh;
             }
             if (u.isHero)
             {
@@ -704,8 +752,12 @@ namespace Aetherweave
             var slab = Piece("Slab", Meshes.Box(w + 0.12f, h + 0.12f, 0.1f, 1f),
                 u.isHero ? Battle3DScreen.Metal(new Color32(196, 150, 70, 255)) : Battle3DScreen.Metal(new Color32(70, 52, 52, 255)), card.transform);
             slab.transform.localPosition = new Vector3(0, -0.06f, 0.12f);
+            slab.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;   // the card's real shadow
             var ec = ElementInfo.Color(u.element);
-            v.rimR = Glow("Rim", new Color(ec.r, ec.g, ec.b, 0.32f), w * 1.5f, h * 1.32f, 2994, card.transform);
+            v.rarity = u.isHero && u.hero != null ? u.hero.rarity : 0;
+            // 5-star: the rim leans gold; 4-star: a soft violet
+            v.rimBase = v.rarity >= 5 ? Color.Lerp(ec, new Color(1f, 0.82f, 0.35f), 0.55f) : v.rarity == 4 ? Color.Lerp(ec, new Color(0.75f, 0.5f, 1f), 0.45f) : ec;
+            v.rimR = Glow("Rim", new Color(v.rimBase.r, v.rimBase.g, v.rimBase.b, 0.32f), w * 1.5f, h * 1.32f, 2994, card.transform);
             v.rimR.transform.localPosition = new Vector3(0, h * 0.5f, 0.3f);
             AddCardLife(v, w, h);
             // a box to tap (target an enemy)
@@ -1063,6 +1115,7 @@ namespace Aetherweave
 
         IEnumerator Play(List<BattleEvent> events)
         {
+            ultLanding = false; bool ultCracked = false;
             foreach (var e in events)
             {
                 View sv = e.source != null && views.ContainsKey(e.source) ? views[e.source] : null;
@@ -1088,6 +1141,8 @@ namespace Aetherweave
                             yield return ults.Art(popups, e.source.Art, e.source.Tint, e.source.name, e.text, e.source.element, e.source.enemy.bossHero.ultimate.effect, true);
                         bool ult = e.type == BattleEventType.UltimateCast;
                         comboCount = 0;
+                        ElementCast(sv);
+                        if (ult || e.type == BattleEventType.BossSpecial) ultLanding = true;
                         Banner(string.IsNullOrEmpty(e.text) ? (ult ? "Ultimate" : "Skill") : e.text, ult ? (Color)new Color32(255, 214, 100, 255) : e.type == BattleEventType.BossSpecial ? (Color)new Color32(255, 120, 100, 255) : UI.GoldLight);
                         AudioManager.I.Sfx(ult ? "ult" : "skill");
                         bool boss = e.type == BattleEventType.BossSpecial;
@@ -1108,7 +1163,10 @@ namespace Aetherweave
                         tv.hurt = 1f;
                         var hitCol = e.source != null ? ElementInfo.Color(e.source.element) : Color.white;
                         HitBurst(tv, hitCol, e.crit || e.weak);
-                        if (e.source != null && !IsRanged(e.source)) Slash(tv, hitCol, e.crit);
+                        if (e.source != null) ElementHit(tv, e.source.element, e.crit || e.weak || ultLanding);
+                        if (e.source != null && !IsRanged(e.source)) { Slash(tv, hitCol, e.crit); SwingTrail(tv, hitCol, e.crit || ultLanding); }
+                        // impact frames: critical and weak-point hits, and the first blow of an Ultimate
+                        if (e.crit || e.weak || (ultLanding && !ultCracked)) { Impact(tv, hitCol, ultLanding && !ultCracked); if (ultLanding) ultCracked = true; }
                         comboCount++;
                         if (comboCount >= 2) Combo(comboCount);
                         if (e.crit) slowMo = 0.22f;   // a beat of slow motion on a critical hit
@@ -1273,6 +1331,7 @@ namespace Aetherweave
             UpdateCamera();
             float time = Time.unscaledTime, realDt = Time.unscaledDeltaTime;
             float dt = Paused ? 0f : realDt;   // an open panel holds the battle still
+            UpdateImpact(realDt);
             foreach (var f in flames)
             {
                 // flames always face the camera and flicker
@@ -1381,8 +1440,12 @@ namespace Aetherweave
                     if (to2.sqrMagnitude > 0.001f) v.card.rotation = Quaternion.LookRotation(to2) * Quaternion.Euler(-80f * v.die, 0, 0);
                     tint.a = 1f - v.die * 0.85f;
                 }
+                // torch-lit: the card takes the colour of nearby fires and spell flashes
+                var lit = CardLight(v);
+                tint = new Color(tint.r * lit.r, tint.g * lit.g, tint.b * lit.b, tint.a);
                 if (v.art != null) v.art.material.color = tint;
-                if (v.frame != null && v.die >= 0) { var fc = v.frame.material.color; fc.a = 1f - v.die * 0.85f; v.frame.material.color = fc; }
+                if (v.frame != null) { var fc = new Color(lit.r, lit.g, lit.b, v.die >= 0 ? 1f - v.die * 0.85f : 1f); v.frame.material.color = fc; }
+                if (v.die < 0) Parallax(v);
                 // the overhead follows the card's top
                 if (v.hud != null && v.hud.gameObject.activeSelf)
                 {
@@ -1403,6 +1466,7 @@ namespace Aetherweave
         void UpdateCamera()
         {
             if (cam == null) return;
+            UltimateCameraMove();
             pitch = Mathf.Clamp(pitch, 8f, 62f);
             dist = Mathf.Clamp(dist, 8f, 22f);
             float s = shake > 0 ? shake : 0;
@@ -1422,7 +1486,7 @@ namespace Aetherweave
             }
             focusBlend = Mathf.MoveTowards(focusBlend, FocusActive ? 1f : 0f, Time.unscaledDeltaTime * (FocusActive ? 2.4f : 1.6f));
             float e = focusBlend * focusBlend * (3f - 2f * focusBlend);   // smooth in and out
-            float y = Mathf.LerpAngle(yaw, focusYaw, e), pi = Mathf.Lerp(pitch, focusPitch, e), di = Mathf.Lerp(dist, focusDist, e);
+            float y = Mathf.LerpAngle(yaw, focusYaw, e), pi = Mathf.Lerp(pitch, focusPitch, e), di = Mathf.Lerp(dist, focusDist, e) - zoomKick * 1.6f;
             // the cinematic bars and dimming follow the close-up (not the wave sweep)
             if (barTop != null)
             {

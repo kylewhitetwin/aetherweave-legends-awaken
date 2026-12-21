@@ -320,12 +320,20 @@ namespace Aetherweave
             if (v.rimR != null)
             {
                 if (v.unit.dead) v.rimR.gameObject.SetActive(false);
-                else { var rc = v.rimR.material.color; rc.a = 0.24f + 0.1f * Mathf.Sin(time * 1.7f + v.bobSeed); v.rimR.material.color = rc; }
+                else
+                {
+                    // animated rarity: 5-star rims shimmer brighter and faster, 4-star breathe, others glow softly
+                    float a = v.rarity >= 5 ? 0.3f + 0.16f * Mathf.Sin(time * 3.1f + v.bobSeed) + 0.06f * Mathf.Sin(time * 7.3f)
+                            : v.rarity == 4 ? 0.27f + 0.12f * Mathf.Sin(time * 2.2f + v.bobSeed)
+                            : 0.24f + 0.1f * Mathf.Sin(time * 1.7f + v.bobSeed);
+                    v.rimR.material.color = new Color(v.rimBase.r, v.rimBase.g, v.rimBase.b, a);
+                    if (v.rarity >= 5) { float s = 1f + 0.04f * Mathf.Sin(time * 3.1f + v.bobSeed); v.rimR.transform.localScale = new Vector3(s, s, 1f); }
+                }
             }
             if (v.glint == null) return;
             if (v.unit.dead) { v.glint.gameObject.SetActive(false); return; }
             v.glintNext -= dt;
-            if (v.glintNext <= 0f) { v.glintT = 0f; v.glintNext = Random.Range(4f, 8f); }
+            if (v.glintNext <= 0f) { v.glintT = 0f; v.glintNext = v.rarity >= 5 ? Random.Range(1.8f, 3.2f) : v.rarity == 4 ? Random.Range(3f, 5.5f) : Random.Range(4f, 8f); }
             if (v.glintT >= 0f)
             {
                 v.glintT += dt / 0.7f;
@@ -394,13 +402,15 @@ namespace Aetherweave
             GameRoot.SliderRow(right, "Turn speed", (ProtoSettings.Sensitivity - 0.5f) / 1.5f, v => ProtoSettings.Sensitivity = 0.5f + v * 1.5f);
             UI.Size(UI.Button(right, "Reset camera", ResetCamera, BtnStyle.Dark, 24), 280, 62);
             GameRoot.SettingsHeader(right, "Graphics");
-            var qNote = UI.Text(right, "Low turns off reflections and most of the background life, for smoother play on older phones.", 20, UI.Mute, TextAnchor.MiddleLeft);
+            var qNote = UI.Text(right, "Auto picks for your phone. Low turns off shadows, reflections and most of the background life.", 20, UI.Mute, TextAnchor.MiddleLeft);
             UI.Size(qNote, -1, 56);
-            Segmented(right, new[] { "Low", "Medium", "High" }, ProtoSettings.Quality, 190, k =>
+            Segmented(right, new[] { "Auto", "Low", "Med", "High" }, Settings.AutoQuality ? 0 : ProtoSettings.Quality + 1, 145, k =>
             {
-                if (k == ProtoSettings.Quality) return;
-                ProtoSettings.Quality = k;
+                if (k == 0) { if (Settings.AutoQuality) return; Settings.AutoQuality = true; }
+                else { if (!Settings.AutoQuality && k - 1 == ProtoSettings.Quality) return; ProtoSettings.Quality = k - 1; }
+                RenderKit.CameraFX(cam, ProtoSettings.Quality, false);
                 BuildEnvironment();
+                GameRoot.I.CloseAllModals(); ShowPause();
             });
 
             var row = GameRoot.ButtonRow(m);

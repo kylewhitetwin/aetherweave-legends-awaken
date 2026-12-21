@@ -8,6 +8,7 @@
     "stage / bossStage: the campaign stage id the fight comes from (level, power, waves). Menu > Battle picks the normal or the boss fight.",
     "waves / bossWaves: optional; when filled they replace the stage's waves. Each wave lists monster ids (see Content/default_content.json > enemies).",
     "level / enemyPower: 0 keeps the stage's own. particles: '' keeps the arena's own, or embers, sand, leaves, fireflies, petals, wind, snow, motes, glowworms, sparkles, none.",
+    "weather: '' keeps the arena's own (jungle rain, summit snow, Duskwood fog, Loom of Night ash, Shattered Arches fog except at noon), or rain, snow, fog, ash, none. A painted sky panorama in Resources/Battle3D/Skies/<map id or arena> replaces the painted cloud band.",
     "reflections: false turns off the mirror floors and water on this map. skyTop / skyHorizon / fogColor: '' or a hex colour like #2a3468.",
     "fogStart / fogEnd / sunIntensity / torchIntensity: 0 keeps the arena's own. camera: the starting view (yaw, pitch 8-62, distance 8-22).",
     "startMap: the map used until one is picked in the menu."

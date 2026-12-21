@@ -31,6 +31,7 @@ namespace Aetherweave
             battle3D = PlayerPrefs.GetInt(P + "battle3D", 1) == 1;
             headBob = PlayerPrefs.GetInt(P + "headBob", 0) == 1;
             lodgeQuality = Mathf.Clamp(PlayerPrefs.GetInt(P + "lodgeQuality", 1), 0, 2);
+            autoQuality = PlayerPrefs.GetInt(P + "autoQuality", 1) == 1;
             summonIntros = Mathf.Clamp(PlayerPrefs.GetInt(P + "summonIntros", 0), 0, 2);
         }
 
@@ -48,7 +49,10 @@ namespace Aetherweave
         public static bool Battle3D { get { Load(); return battle3D; } set { Load(); battle3D = value; Set("battle3D", value); } }
         /// <summary>3D Lodge: the view bobs a little as you walk (off by default, for comfort).</summary>
         /// <summary>3D Lodge graphics: 0 Low, 1 Medium (default), 2 High. Sets building detail, shadows and how much life the city has.</summary>
-        public static int LodgeQuality { get { Load(); return lodgeQuality; } set { Load(); lodgeQuality = Mathf.Clamp(value, 0, 2); PlayerPrefs.SetInt(P + "lodgeQuality", lodgeQuality); PlayerPrefs.Save(); } }
+        public static int LodgeQuality { get { Load(); return autoQuality ? DeviceTier.Level : lodgeQuality; } set { Load(); lodgeQuality = Mathf.Clamp(value, 0, 2); PlayerPrefs.SetInt(P + "lodgeQuality", lodgeQuality); AutoQuality = false; } }
+        /// <summary>On (the default): the 3D Lodge, war room, event map and 3D battles use DeviceTier.Level. Off once a level is picked by hand.</summary>
+        public static bool AutoQuality { get { Load(); return autoQuality; } set { Load(); autoQuality = value; PlayerPrefs.SetInt(P + "autoQuality", value ? 1 : 0); PlayerPrefs.Save(); } }
+        static bool autoQuality = true;
         static int lodgeQuality = 1;
         /// <summary>Summon intros: 0 Always (default), 1 New heroes only, 2 Off (5-stars get the still splash instead).</summary>
         public static int SummonIntros { get { Load(); return summonIntros; } set { Load(); summonIntros = Mathf.Clamp(value, 0, 2); PlayerPrefs.SetInt(P + "summonIntros", summonIntros); PlayerPrefs.Save(); } }
