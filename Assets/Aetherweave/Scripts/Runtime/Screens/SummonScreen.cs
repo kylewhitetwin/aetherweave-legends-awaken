@@ -633,8 +633,16 @@ namespace Aetherweave
                 wheel.rectTransform.position = c.position;
             }
             var basePos = grid.anchoredPosition;
+            var cardPos = c.localPosition;
             yield return UI.TweenRoutine(0.7f, k =>
             {
+                // the card itself rattles and rocks a little as it lands, settling by the end (owner, 21 Dec)
+                if (c != null)
+                {
+                    float ca = 7f * (1 - k);
+                    c.localPosition = cardPos + new Vector3(Random.Range(-ca, ca), Random.Range(-ca, ca), 0);
+                    c.localEulerAngles = new Vector3(0, 0, Mathf.Sin(k * 46f) * 4f * (1 - k));
+                }
                 if (flash != null) flash.color = new Color(1f, 0.93f, 0.72f, 0.6f * (1 - k) * (1 - k));
                 if (ring != null)
                 {
@@ -653,6 +661,7 @@ namespace Aetherweave
                 if (grid != null) grid.anchoredPosition = basePos + new Vector2(Random.Range(-amp, amp), Random.Range(-amp, amp));
             });
             if (grid != null) grid.anchoredPosition = basePos;
+            if (c != null) { c.localPosition = cardPos; c.localEulerAngles = Vector3.zero; }
             if (flash != null) Object.Destroy(flash.gameObject);
             if (ring != null) Object.Destroy(ring.gameObject);
             if (wheel != null) Object.Destroy(wheel.gameObject);
