@@ -1338,23 +1338,39 @@ namespace Aetherweave
             UI.Size(autoB, 130, 52);
             TutorialCoach.Mark("team_auto", autoB);
             UI.Size(UI.Button(syn.transform, "Clear", () => { for (int i = 0; i < Game.Save.team.Count; i++) Game.Save.team[i] = ""; Game.Commit(); Rebuild(); }, BtnStyle.Dark, 22), 110, 52);
+            // the element bonuses sit together so the tutorial can point at them
+            RectTransform elems = null;
+            if (res.Count > 0)
+            {
+                float ew = 0;
+                foreach (var kv in res) ew += 36 + (kv.Value >= 2 ? 170 : 50) + 28;
+                elems = UI.Node("Elements", syn.transform);
+                UI.Size(elems, ew - 14, 56);
+                UI.HLayout(elems, 14);
+                TutorialCoach.Mark("team_elements", elems);
+            }
             foreach (var kv in res)
             {
-                UI.ElementIcon(syn.transform, kv.Key, 36);
-                var t = UI.Text(syn.transform, "×" + kv.Value + (kv.Value >= 3 ? "  +" + Mathf.RoundToInt(Game.DB.battle.resonance3 * 100) + "% ATK" : kv.Value == 2 ? "  +" + Mathf.RoundToInt(Game.DB.battle.resonance2 * 100) + "% ATK" : ""), 24, UI.Ink);
+                UI.ElementIcon(elems, kv.Key, 36);
+                var t = UI.Text(elems, "×" + kv.Value + (kv.Value >= 3 ? "  +" + Mathf.RoundToInt(Game.DB.battle.resonance3 * 100) + "% ATK" : kv.Value == 2 ? "  +" + Mathf.RoundToInt(Game.DB.battle.resonance2 * 100) + "% ATK" : ""), 24, UI.Ink);
                 UI.Size(t, kv.Value >= 2 ? 170 : 50, 50);
             }
 
             // formation: Shield Wall (3 front + 2 back) or Arrow Line (2 front + 3 back), each with its own row bonus
             var bcfg = Game.DB.battle;
             var form = Widgets.Row(content, 64, 12);
+            TutorialCoach.Mark("team_formation", form);
             var fl = UI.Text(form, "Formation", 26, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(fl, 170, 60);
             UI.IconChip(form, null, Color.white, "Shield Wall · 3 front, 2 back", Game.Formation == Formation.ShieldWall, () => { Game.Formation = Formation.ShieldWall; Rebuild(); }, 380);
             UI.IconChip(form, null, Color.white, "Arrow Line · 2 front, 3 back", Game.Formation == Formation.ArrowLine, () => { Game.Formation = Formation.ArrowLine; Rebuild(); }, 380);
             var fd = UI.Text(form, Game.Formation == Formation.ShieldWall
                 ? "Front row takes " + Mathf.RoundToInt(bcfg.shieldWallFrontReduction * 100) + "% less damage."
                 : "Back row: +" + Mathf.RoundToInt(bcfg.arrowLineBackAtk * 100) + "% ATK and +" + Mathf.RoundToInt(bcfg.arrowLineBackHealing * 100) + "% healing.", 22, UI.Mute, TextAnchor.MiddleLeft);
-            UI.Size(fd, 520, 60);
+            UI.Size(fd, 440, 60);
+            // "?" opens the Weaver's Codex at Teams (how rows, formations and elements work)
+            var help = UI.Button(form, "?", () => TutorialCoach.ShowCodex("Teams"), BtnStyle.Dark, 26);
+            UI.Size(help, 56, 52);
+            TutorialCoach.Mark("team_help", help);
 
             // the team in two rows: the back row on the left, the front row on the right (nearest the enemy, as in battle)
             int frontN = BattleConfig.FrontCount(Game.Formation);
@@ -1369,6 +1385,7 @@ namespace Aetherweave
                 if (group == null || (i == frontN && !front) || i == 0)
                 {
                     group = UI.Node(front ? "FrontRow" : "BackRow", rows);
+                    if (front) TutorialCoach.Mark("team_front", group);
                     int count = front ? frontN : 5 - frontN;
                     UI.Size(group, count * 216 + (count - 1) * 16, 380);
                     UI.VLayout(group, 6);
@@ -1411,8 +1428,6 @@ namespace Aetherweave
                     UI.Place(mv.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(200, 40));
                 }
             }
-            var note = UI.Text(content, "Pick up to five heroes. Tap to add or remove; <b>hold</b> a hero to open their details. Enemies aim at the front row about " + Mathf.RoundToInt(bcfg.frontRowTargetChance * 100) + "% of the time, and melee attacks can only reach the enemy front row until it falls. Two of one element gives those heroes +" + Mathf.RoundToInt(Game.DB.battle.resonance2 * 100) + "% ATK; three or more gives +" + Mathf.RoundToInt(Game.DB.battle.resonance3 * 100) + "%.", 22, UI.Mute);
-            UI.Size(note, -1, 60);
 
             // the search bar separates the team from the roster
             var sep = UI.Image(content, UI.Line, UI.White, "Separator");
