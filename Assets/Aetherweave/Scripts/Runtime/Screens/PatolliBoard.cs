@@ -42,6 +42,7 @@ namespace Aetherweave
         RectTransform labelLayer;
         readonly List<RectTransform> chapterLabels = new List<RectTransform>();
         readonly List<Vector3> chapterLabelAt = new List<Vector3>();
+        readonly LabelDeclutter declutter = new LabelDeclutter();
 
         bool Busy { get { return beanT >= 0f || hops.Count > 0 || openAfterHops >= 0; } }
 
@@ -146,10 +147,12 @@ namespace Aetherweave
             go.transform.position = nd.pos - Vector3.up * TileH;
             tl.t = go.transform;
             tl.mat = RenderKit.Lit(null, Color.white, 0.5f, 0.2f);
-            bool centre = tl.chapter == 4;
-            bool tip = tl.s.isBoss && !centre;
+            // the shape follows the square, not the stage: a round tile on an arm's rounded tip and on the pyramid's
+            // top, a small square on the pyramid, a square on the arms (owner screenshot: bosses mid-arm were domes)
+            bool tip = tl.node < 44 && tl.node % 11 == 5, top = tl.node == track.Count - 1, centre = tl.node >= 44;
             Mesh m = tip ? Meshes.Cylinder(Sq * 0.46f, TileH, 28, 1f)
-                   : centre ? (tl.s.isBoss ? Meshes.Cylinder(Sq * 0.17f, TileH, 22, 1f) : Meshes.BevelBox(Sq * 0.3f, TileH, Sq * 0.3f, 0.01f, 1f))
+                   : top ? Meshes.Cylinder(Sq * 0.17f, TileH, 22, 1f)
+                   : centre ? Meshes.BevelBox(Sq * 0.3f, TileH, Sq * 0.3f, 0.01f, 1f)
                    : Meshes.BevelBox(Sq * 0.64f, TileH, Sq * 0.64f, 0.012f, 1f);
             Piece("Clay", m, tl.mat, tl.t);
             PaintTile(tl);
@@ -163,7 +166,7 @@ namespace Aetherweave
             else if (t.next) { t.mat.color = new Color32(70, 200, 150, 255); RenderKit.Emit(t.mat, new Color(0.1f, 0.5f, 0.35f)); }
             else if (t.open) t.mat.color = new Color32(214, 196, 160, 255);
             else t.mat.color = new Color32(104, 98, 90, 255);
-            if (t.s.isBoss && !t.cleared) { t.mat.color = t.open ? new Color32(214, 70, 56, 255) : new Color32(90, 36, 32, 255); if (t.open) RenderKit.Emit(t.mat, new Color(0.45f, 0.08f, 0.05f)); }
+            if (t.s.isBoss && !t.cleared) { t.mat.color = t.open ? new Color32(214, 70, 56, 255) : new Color32(90, 36, 32, 255); if (t.open) RenderKit.Emit(t.mat, new Color(0.16f, 0.03f, 0.02f)); }   // a faint glow: brighter bloomed into red blobs
         }
 
         RectTransform MakeLabel(Tile t)
@@ -198,7 +201,9 @@ namespace Aetherweave
                 txt.rectTransform.sizeDelta = new Vector2(520, 40);
                 var g = txt.gameObject.AddComponent<CanvasGroup>(); g.alpha = 0f; g.blocksRaycasts = false;
                 chapterLabels.Add(txt.rectTransform);
-                chapterLabelAt.Add(c < 4 ? ArmDir(c) * (Sq * 3.5f) + ArmSide(c) * (Sq * 2.3f) : new Vector3(0f, T3Top + 0.9f, 0f));
+                // beside the arm's tip, on its way-back side (owner screenshot: mid-arm they read as the next arm's);
+                // the last one in front of the pyramid
+                chapterLabelAt.Add(c < 4 ? ArmDir(c) * (Sq * 5.6f) + ArmSide(c) * (Sq * 2.4f) : new Vector3(0f, MatTop, -Sq * 1.25f));
             }
         }
 
@@ -427,21 +432,33 @@ namespace Aetherweave
             if (labelLayer == null) return;
             float fade = Time.unscaledDeltaTime * 3f;
             Vector2 local;
+            // the pyramid's labels spread outward from its middle, each toward its own corner
+            Vector2 mid = Vector2.zero;
+            var csp = cam.WorldToScreenPoint(new Vector3(0f, T2Top, 0f));
+            if (csp.z > 0f) RectTransformUtility.ScreenPointToLocalPointInRectangle(labelLayer, new Vector2(csp.x, csp.y), null, out mid);
+            declutter.Clear();
             foreach (var t in tiles)
             {
                 var sp = cam.WorldToScreenPoint(track[t.node].pos);
-                t.labelGroup.alpha = Mathf.MoveTowards(t.labelGroup.alpha, settled && sp.z > 0f ? 1f : 0f, fade);
+                bool vis = settled && sp.z > 0f;
                 if (sp.z > 0f && RectTransformUtility.ScreenPointToLocalPointInRectangle(labelLayer, new Vector2(sp.x, sp.y), null, out local))
-                    t.label.anchoredPosition = local + new Vector2(0f, -40f);
+                {
+                    var off = new Vector2(0f, -40f);
+                    if (t.node == track.Count - 1) off = new Vector2(0f, 46f);
+                    else if (t.node >= 44) { var d = local - mid; off = d.sqrMagnitude > 1f ? d.normalized * 58f + new Vector2(0f, -8f) : off; }
+                    t.label.anchoredPosition = local + off;
+                }
+                int pri = t.index == tokenAt ? 0 : t.next ? 1 : t.s.isBoss ? 2 : 3;
+                declutter.Add(t.label, t.labelGroup, vis, pri * 1000 + t.order);
             }
             for (int c = 0; c < chapterLabels.Count; c++)
             {
                 var sp = cam.WorldToScreenPoint(chapterLabelAt[c]);
-                var g = chapterLabels[c].GetComponent<CanvasGroup>();
-                g.alpha = Mathf.MoveTowards(g.alpha, settled && sp.z > 0f ? 1f : 0f, fade);
                 if (sp.z > 0f && RectTransformUtility.ScreenPointToLocalPointInRectangle(labelLayer, new Vector2(sp.x, sp.y), null, out local))
                     chapterLabels[c].anchoredPosition = local;
+                declutter.Add(chapterLabels[c], chapterLabels[c].GetComponent<CanvasGroup>(), settled && sp.z > 0f, 5000 + c);
             }
+            declutter.Apply(fade);
             if (countShow > 0f)
             {
                 countShow -= Time.unscaledDeltaTime;

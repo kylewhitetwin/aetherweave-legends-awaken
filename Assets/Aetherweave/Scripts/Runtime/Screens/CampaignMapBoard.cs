@@ -45,6 +45,7 @@ namespace Aetherweave
         float hopT; Vector3 hopFrom; int openAfterHops = -1; float openDelay;
         float squash;
         RectTransform labelLayer;
+        readonly LabelDeclutter declutter = new LabelDeclutter();
 
         // ---------------------------------------------------------------------
         // building the board
@@ -331,16 +332,23 @@ namespace Aetherweave
         void PlaceLabels(bool risen)
         {
             if (labelLayer == null) return;
+            declutter.Clear();
+            int order = 0;
             foreach (var h in hexes)
             {
+                order++;
                 if (h.label == null) continue;
                 var sp = cam.WorldToScreenPoint(h.top + Vector3.up * 0.02f);
                 bool show = risen && sp.z > 0f && h.t.gameObject.activeInHierarchy;
-                h.labelGroup.alpha = Mathf.MoveTowards(h.labelGroup.alpha, show ? 1f : 0f, Time.unscaledDeltaTime * 3f);
                 Vector2 local;
                 if (sp.z > 0f && RectTransformUtility.ScreenPointToLocalPointInRectangle(labelLayer, new Vector2(sp.x, sp.y), null, out local))
                     h.label.anchoredPosition = local + new Vector2(0f, -46f);   // just below the hex
+                // owner screenshot: crowded labels piled up; where they would overlap, the less important ones wait
+                // until you zoom in (Tezca's stage, then the next one, then bosses come first)
+                int pri = h.index == tokenAt ? 0 : h.next ? 1 : h.s.isBoss ? 2 : 3;
+                declutter.Add(h.label, h.labelGroup, show, pri * 1000 + order);
             }
+            declutter.Apply(Time.unscaledDeltaTime * 3f);
         }
 
         // dust puffs: a soft ring that spreads and fades
