@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Aetherweave
 {
     /// <summary>Features that open as the campaign goes on. Saves from before the tutorial have every feature open.</summary>
-    public enum Feature { LevelUp, Summon, BuildTeam, Weapons, Skills, Shop, Login, Interact, Ascend, Towers, Events, Prism, Presets, Depths }
+    public enum Feature { LevelUp, Summon, BuildTeam, Weapons, Skills, Shop, Login, Interact, Ascend, Towers, Events, Prism, Presets, Depths, Farm }   // Farm: Chinampa Fields (append-only)
 
     /// <summary>Which campaign stage opens which feature, and the gates the UI checks.</summary>
     public static class Unlocks
@@ -25,6 +25,7 @@ namespace Aetherweave
             new Rule { feature = Feature.Weapons, stage = "1-3", name = "Fangforge and weapons", icon = "shop_armory", scene = "tut_forge", desc = "Forge weapons with Fang Crystals in Summon, and equip them on the Stats tab." },
             new Rule { feature = Feature.Skills, stage = "1-4", name = "Move levels", icon = "ev_story", scene = "tut_skills", desc = "Level Attack, Skill and Ultimate with Wildlore Scrolls on the hero page's Skills tab." },
             new Rule { feature = Feature.Shop, stage = "1-3", name = "Market", icon = "nav_shop", desc = "Tickets, Atole and seeds, scrolls, Totems and daily deals." }, // 1-3 with the farm (owner, 22 Dec); its camp scene stays with 1-6
+            new Rule { feature = Feature.Farm, stage = "1-3", name = "Chinampa Fields", icon = "shop_supplies", desc = "Grow crops with your heroes and cook dishes that level them." },   // the Home button (owner, 22 Dec)
             new Rule { feature = Feature.Login, stage = "1-6", name = "Daily login", icon = "login", scene = "tut_camp", desc = "Log in each day for gems and Fang Crystals." },
             new Rule { feature = Feature.Interact, stage = "1-6", name = "Interact", icon = "nav_heroes", scene = "tut_camp", desc = "Visit heroes at the lodge (Heroes > Interact) to raise their bond." },
             new Rule { feature = Feature.Events, stage = "1-6", name = "Dawnfeather Festival", icon = "nav_events", scene = "tut_events", desc = "The festival is open under Events: limited-time stories with missions, a store and a mini-game." },

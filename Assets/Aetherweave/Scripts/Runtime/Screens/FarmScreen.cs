@@ -92,7 +92,7 @@ namespace Aetherweave
 
             BuildScene(night);
             BuildHud();
-            if (!Game.Save.farmSeen) { Game.Save.farmSeen = true; Game.Commit(); Intro(); }
+            if (!Game.Save.farmSeen) { Game.Save.farmSeen = true; Farm.GiveSeedBag(10); Game.Commit(); Intro(); }   // the starter seeds come with the farm (owner, 22 Dec)
             var jasper = Farm.DailySeed();
             if (jasper != null) GameRoot.I.Toast(jasper);
         }
@@ -430,7 +430,7 @@ namespace Aetherweave
         {
             var m = GameRoot.I.Modal(960);
             GameRoot.ModalTitle(m, "Chinampa Fields");
-            GameRoot.ModalText(m, "Your own floating gardens. Plant seeds, put a hero on each plot to tend it, and come back when the crops are ready: they grow even while the game is closed.\n\nEach hero has a specialty for his own plot and a helper ability for his neighbours or the whole farm. Cook the harvest into dishes in the palace kitchen (3D Lodge): dishes give heroes EXP and bond.", 22, UI.Ink);
+            GameRoot.ModalText(m, "Your own floating gardens. Plant seeds, put a hero on each plot to tend it, and come back when the crops are ready: they grow even while the game is closed.\n\nEach hero has a specialty for his own plot and a helper ability for his neighbours or the whole farm. Cook the harvest into dishes in the Kitchen: dishes give heroes EXP and bond.\n\nThe stallholders sent 10 seeds to start you off.", 22, UI.Ink);
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Let's grow", GameRoot.I.CloseModal, BtnStyle.Gold), 240, 60);
         }

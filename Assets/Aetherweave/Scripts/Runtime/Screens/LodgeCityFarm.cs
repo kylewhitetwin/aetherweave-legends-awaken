@@ -22,32 +22,58 @@ namespace Aetherweave
         /// <summary>Bed i's centre on the landing field: one row of ten along the old flower rows.</summary>
         static Vector3 BedPos(int i) { return new Vector3(FarmLanding.x - 3.6f + i * 1.85f, -1.2f, FarmLanding.z + 3.6f); }
 
+        Transform farmCrops;   // the crops in the beds, rebuilt every minute while you're in the Lodge
+        float farmCropsAt;
+        Material farmStem;
+        readonly System.Collections.Generic.Dictionary<string, Material> farmFruit = new System.Collections.Generic.Dictionary<string, Material>();
+
         void BuildFarmPlots(Transform s)
         {
             var mud = Lit(null, C(92, 70, 46));
             var soil = Lit(null, C(58, 42, 28));
             var grass = Lit(null, C(98, 150, 76));
             var sunSoil = Lit(null, C(190, 140, 60));
-            var stem = Lit(null, C(76, 140, 60));
+            farmStem = Lit(null, C(76, 140, 60));
             for (int i = 0; i < Farm.PlotSlots; i++)
             {
                 var c = BedPos(i);
                 bool open = Farm.Unlocked(i);
                 LBlock("Bed", mud, s, c.x - 0.78f, c.x + 0.78f, -1.2f, -0.95f, c.z - 1.5f, c.z + 1.5f, 1f, true);
                 LBlock("BedTop", open ? (i == Farm.SunPlot ? sunSoil : soil) : grass, s, c.x - 0.7f, c.x + 0.7f, -0.95f, -0.92f, c.z - 1.42f, c.z + 1.42f, 1f);
+            }
+            farmCrops = new GameObject("FarmCrops").transform;
+            farmCrops.SetParent(s, false);
+            BuildFarmCrops();
+        }
+
+        /// <summary>The crops in the beds at their stage right now.</summary>
+        void BuildFarmCrops()
+        {
+            if (farmCrops == null) return;
+            for (int k = farmCrops.childCount - 1; k >= 0; k--) UnityEngine.Object.Destroy(farmCrops.GetChild(k).gameObject);
+            farmCropsAt = Time.time;
+            for (int i = 0; i < Farm.PlotSlots; i++)
+            {
+                var c = BedPos(i);
                 var p = Farm.Plot(i);
                 var crop = Farm.Crop(p.crop);
-                if (!open || crop == null) continue;
+                if (!Farm.Unlocked(i) || crop == null) continue;
                 float prog = Farm.Ready(i) ? 1f : Farm.Progress(i);
                 float h = Mathf.Lerp(0.15f, crop.id == "maize" || crop.id == "tule" || crop.id == "cacao" ? 1.4f : 0.7f, prog);
-                var fruit = Lit(null, crop.color);
+                Material fruit;
+                if (!farmFruit.TryGetValue(crop.id, out fruit)) farmFruit[crop.id] = fruit = Lit(null, crop.color);
                 for (int k = 0; k < 4; k++)
                 {
                     var at = new Vector3(c.x + (k % 2 == 0 ? -0.35f : 0.35f), -0.92f, c.z - 0.9f + (k / 2) * 1.6f);
-                    Round("Crop", stem, s, at, 0.05f, h, 5, 1f, false);
-                    if (prog > 0.7f) Round("Fruit", fruit, s, at + new Vector3(0f, h * 0.8f, 0f), 0.09f, 0.16f, 6, 1f, false);
+                    Round("Crop", farmStem, farmCrops, at, 0.05f, h, 5, 1f, false);
+                    if (prog > 0.7f) Round("Fruit", fruit, farmCrops, at + new Vector3(0f, h * 0.8f, 0f), 0.09f, 0.16f, 6, 1f, false);
                 }
             }
+        }
+
+        void UpdateFarmBeds()
+        {
+            if (farmCrops != null && Time.time - farmCropsAt >= 60f) BuildFarmCrops();
         }
 
         void BuildFarmActs()

@@ -574,7 +574,7 @@ namespace Aetherweave
                 var items = Widgets.Row(p, 64, 16);
                 bool atMax = h.level >= cfg.maxLevel;
                 int dishes = FarmUI.DishCount();
-                var tonic = UI.Button(items, "Feed a dish  (" + dishes + ")", () => FarmUI.Feed(h, Rebuild), BtnStyle.Dark, 22);   // dishes replaced Wild Tonics
+                var tonic = UI.Button(items, "Feed a dish  (" + dishes + ")", () => { if (Tutorial.Active && !Tutorial.Done("levelup") && FarmUI.FeedAtole(h)) Rebuild(); else FarmUI.Feed(h, Rebuild); }, BtnStyle.Dark, 22);   // the levelup lesson: one Atole, no picker   // dishes replaced Wild Tonics
                 UI.Size(tonic, 300, 60);
                 tonic.interactable = dishes > 0;
                 TutorialCoach.Mark("hero_tonic", tonic);
@@ -592,7 +592,7 @@ namespace Aetherweave
                 }
                 if (dishes == 0)
                 {
-                    var sh = UI.Button(items, "Shop", () => GameRoot.I.Navigate(ScreenId.Shop), BtnStyle.Ghost, 22);
+                    var sh = UI.Button(items, "Market", () => GameRoot.I.Navigate(ScreenId.Shop), BtnStyle.Ghost, 22);
                     if (!Unlocks.Has(Feature.Shop)) sh.gameObject.SetActive(false);
                     UI.Size(sh, 120, 60);
                 }

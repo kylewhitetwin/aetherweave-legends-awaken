@@ -155,6 +155,21 @@ namespace Aetherweave
             return n;
         }
 
+        /// <summary>Feeds one Atole straight away (the tutorial's levelup step). False when there's none.</summary>
+        public static bool FeedAtole(HeroSave h)
+        {
+            var c = h != null ? Game.DB.Character(h.id) : null;
+            var d = Farm.Dish("atole");
+            if (c == null || d == null || Farm.Count(Farm.DishId(d.id)) <= 0) return false;
+            int before = h.level;
+            var res = Farm.Feed(h, d);
+            if (res == null) return false;
+            AudioManager.I.Sfx("buff");
+            GameRoot.I.Toast(res + (h.level > before ? "\n" + c.ShortName + " reached level " + h.level + "!" : ""));
+            GameRoot.I.RefreshTopBar();
+            return true;
+        }
+
         public static void Feed(HeroSave h, Action after)
         {
             var c = h != null ? Game.DB.Character(h.id) : null;
@@ -189,7 +204,7 @@ namespace Aetherweave
                 }, isFav ? BtnStyle.Gold : BtnStyle.Dark, 22);
                 UI.Size(b, -1, 62);
             }
-            if (shown == 0) GameRoot.ModalText(m, "You have no dishes. Grow crops in the Chinampa Fields and cook them in the palace kitchen (3D Lodge).", 22, UI.Ink);
+            if (shown == 0) GameRoot.ModalText(m, "You have no dishes. Grow crops in the Chinampa Fields and cook them in the Kitchen.", 22, UI.Ink);
             Close(m);
         }
     }
