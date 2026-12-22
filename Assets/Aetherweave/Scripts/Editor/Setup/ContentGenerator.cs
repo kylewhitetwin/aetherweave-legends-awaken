@@ -20,7 +20,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 66;   // 60 and 61 are taken by the other session's work on the PC (22 Dec)
+        public const int ContentVersion = 67;   // 60 and 61 are taken by the other session's work on the PC (22 Dec)
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -363,6 +363,18 @@ namespace Aetherweave.EditorTools
                 UnityEngine.Object.DestroyImmediate(fresh);
                 EditorUtility.SetDirty(battle);
             }
+            if (db.contentVersion < 67)
+            {
+                // personality subclasses (owner, 22 Dec 2026): class and personality are set separately; each hero takes his new personality
+                foreach (var jc in c.characters)
+                {
+                    var ch = db.Character(jc.id);
+                    if (ch == null) continue;
+                    ch.role = Parse(jc.role, ch.role);
+                    ch.personality = ParsePersonality(jc.personality);
+                    EditorUtility.SetDirty(ch);
+                }
+            }
             if (db.contentVersion < 66)
             {
                 // the standard banner is "Sunweaver Chronicle: Dawn Breaks" (owner, 22 Dec)
@@ -484,7 +496,7 @@ namespace Aetherweave.EditorTools
                     var ch = db.Character(jc.id);
                     if (ch == null) continue;
                     ch.personality = Parse(jc.personality, ch.personality);
-                    ch.role = ch.Class;
+                    ch.role = ClassInfo.Of(ch.personality);   // before 22 Dec 2026 the class followed the personality
                     ch.skill.name = jc.skillName; ch.skill.type = Parse(jc.skillType, SkillType.Strike); ch.skill.power = -1f; ch.skill.cooldown = -1; ch.skill.description = "";
                     ch.ultimate.name = jc.ultName; ch.ultimate.type = Parse(jc.ultType, UltimateType.Nova); ch.ultimate.power = -1f; ch.ultimate.description = "";
                     EditorUtility.SetDirty(ch);
@@ -559,7 +571,7 @@ namespace Aetherweave.EditorTools
                     var ch = Asset<CharacterData>(CharPath(jc.id));
                     ch.id = jc.id; ch.displayName = jc.name; ch.title = jc.title; ch.rarity = jc.rarity;
                     ch.element = Parse(jc.element, Element.Ember); ch.weapon = jc.weapon;
-                    ch.personality = ParsePersonality(jc.personality); ch.quote = jc.quote; ch.role = ch.Class;
+                    ch.personality = ParsePersonality(jc.personality); ch.quote = jc.quote; ch.role = Parse(jc.role, ClassInfo.Of(ch.personality));
                     ch.formOf = jc.formOf ?? ""; ch.formLabel = jc.formLabel ?? ""; ch.formOrder = jc.formOrder; ch.adult = jc.adult; ch.unreleased = jc.unreleased;   // shifts: forms sharing one card
                     ch.portrait = LoadSprite(ArtDir(jc.id) + "/Portraits/" + jc.id + ".png");
                     ch.skill = new SkillData { name = jc.skillName, type = Parse(jc.skillType, SkillType.Strike), effect = skillFx[ch.element] };

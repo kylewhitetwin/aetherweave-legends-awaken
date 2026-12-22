@@ -130,8 +130,8 @@ namespace Aetherweave.EditorTools
             switch (tab)
             {
                 case 0:
-                    Props("id", "displayName", "title", "rarity", "element", "weapon", "personality", "quote");
-                    if (selected.role != selected.Class) { selected.role = selected.Class; LabUtil.Dirty(selected); }
+                    Props("id", "displayName", "title", "rarity", "element", "role", "personality", "weapon", "quote");
+                    EditorGUILayout.HelpBox(db != null && db.battle != null ? db.battle.DescribeSubclass(selected) : "Role is his class (main kit); personality is his subclass.", MessageType.None);
                     EditorGUILayout.HelpBox("Class: " + ClassInfo.Name(selected.Class) + " (set by the archetype). " + ClassInfo.Passive(selected.Class) + "\nGive them a matching skill and ultimate on the Skills tab: Guardian Guard/Bulwark, Striker Strike or Blast/Execute or Frenzy, Afflictor Venom or Shock/Plague or Storm, Controller Hinder/Stasis, Support Inspire, Rally or Pounce/Anthem, Healer Heal/Sanctuary, Duelist Riposte/Flourish, Specialist Trick/Gambit.", MessageType.None);
                     break;
                 case 1: ArtTab(); break;

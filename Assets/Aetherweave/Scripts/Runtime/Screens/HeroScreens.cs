@@ -115,7 +115,7 @@ namespace Aetherweave
                 string name = ClassInfo.Name(ClassInfo.Of(pe));
                 // a class without a picture keeps its name on the chip
                 var b = UI.IconChip(r2, icon, Color.white, icon != null ? null : name, persF == pi, () => { persF = persF == pi ? -1 : pi; rebuild(); }, icon != null ? sq : 150);
-                NameOnHold(b, name + " · " + Count(c => c.personality == pp && counted(c)) + " heroes");
+                NameOnHold(b, name + " · " + Count(c => ClassInfo.Archetype(c.Class) == pp && counted(c)) + " heroes");
             }
         }
 
@@ -164,7 +164,7 @@ namespace Aetherweave
             if (useOwned && ownedOnly && Game.Owned(c.id) == null) return false;
             if (rarityF > 0 && c.rarity != rarityF) return false;
             if (elementF >= 0 && (int)c.element != elementF) return false;
-            if (persF >= 0 && (int)c.personality != persF) return false;
+            if (persF >= 0 && (int)ClassInfo.Archetype(c.Class) != persF) return false;   // the class filter (icons are drawn per class)
             return true;
         }
     }
@@ -194,7 +194,7 @@ namespace Aetherweave
                 if (card != null)
                 {
                     float ps = UI.Phone ? 44 : 36;
-                    var pi = UI.PersonalityIcon(card.transform, c.personality, ps);
+                    var pi = UI.PersonalityIcon(card.transform, ClassInfo.Archetype(c.Class), ps);   // his class icon
                     pi.raycastTarget = false;
                     if (Game.Owned(c.id) == null) pi.color = new Color(pi.color.r * 0.38f, pi.color.g * 0.36f, pi.color.b * 0.34f, pi.color.a);   // darkened like the card until he's recruited
                     // inside the painted frame's window (bottom left), or above the drawn nameplate
@@ -484,8 +484,8 @@ namespace Aetherweave
             var tags = Widgets.Row(head, 38, 10);
             // element and class in their icons' colours, as in the hero search bar
             UI.Tag(tags, ElementInfo.Name(c.element), HeroFilter.ElementColor(c.element));
-            var classTag = UI.Tag(tags, ClassInfo.Name(c.Class), HeroFilter.ClassColor(c.personality));
-            if (c.Class == Role.Specialist) classTag.text = HeroFilter.ClassMarkup(c.personality);
+            var classTag = UI.Tag(tags, ClassInfo.Name(c.Class), HeroFilter.ClassColor(ClassInfo.Archetype(c.Class)));
+            if (c.Class == Role.Specialist) classTag.text = HeroFilter.ClassMarkup(ClassInfo.Archetype(c.Class));
             UI.Tag(tags, c.weapon);
             if (tight) tags = Widgets.Row(head, 38, 10);
             UI.PersonalityIcon(tags, c.personality, 36); UI.Tag(tags, c.personality + " · " + PersonalityInfo.Describe(c.personality));
@@ -706,9 +706,14 @@ namespace Aetherweave
             var cfg = Game.DB.battle;
             var h = Game.Owned(c.id);
             var cls = Widgets.Row(p, 64, 12);
-            UI.PersonalityIcon(cls, c.personality, 52);
-            var ct = UI.Text(cls, "<color=#ffc54a><b>" + ClassInfo.Name(c.Class) + "</b></color>  <size=19><color=#cbb99e>(" + c.personality + " archetype)</color></size>\n<size=20>" + ClassInfo.Passive(c.Class) + "</size>", 24, UI.Ink);
+            UI.PersonalityIcon(cls, ClassInfo.Archetype(c.Class), 52);
+            var ct = UI.Text(cls, "<color=#" + ColorUtility.ToHtmlStringRGB(UI.GoldBright) + "><b>" + ClassInfo.Name(c.Class) + "</b></color>\n<size=20>" + ClassInfo.Passive(c.Class) + "</size>", 24, UI.Ink);
             UI.Size(ct, 1050, 64);
+            // his personality is his subclass: a small effect borrowed from its class, or a stronger class passive when it matches
+            var sub = Widgets.Row(p, 56, 12);
+            UI.PersonalityIcon(sub, c.personality, 44);
+            var st = UI.Text(sub, "<b>" + c.personality + "</b>  <size=19><color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">" + PersonalityInfo.Describe(c.personality) + "</color></size>\n<size=20>" + cfg.DescribeSubclass(c) + "</size>", 22, UI.Ink);
+            UI.Size(st, 1050, 56);
             MoveCard(p, h, MoveKind.Attack, "Basic", "Attack", "Basic strike for " + Mathf.RoundToInt(100 * cfg.MoveMultiplier(MoveKind.Attack, h != null ? h.atkLv : 1)) + "% ATK. Builds " + cfg.energyOnAttack + " energy.", UI.Mute);
             MoveCard(p, h, MoveKind.Skill, "Skill", c.skill.name, cfg.DescribeSkill(c.skill), ElementInfo.Color(c.element));
             MoveCard(p, h, MoveKind.Ultimate, "Ultimate", c.ultimate.name, cfg.DescribeUltimate(c.ultimate), UI.RarityColor(5));

@@ -145,6 +145,46 @@ namespace Aetherweave
         public float duelistCritEnergy = 8f;
         public float specialistPower = 0.12f;
 
+        [Header("Subclasses (owner, 22 Dec 2026): a hero's personality lends a small effect")]
+        [Tooltip("A pure hero (personality matches class): class passive this much stronger.")]
+        public float pureBonus = 0.25f;
+        [Tooltip("Cheerful: party starting energy (once per team).")]
+        public float subCheerfulEnergy = 5f;
+        [Tooltip("Stoic: chance per hit to slow the target.")]
+        [Range(0, 1)] public float subStoicSlow = 0.1f;
+        [Tooltip("Brooding: chance per hit to poison.")]
+        [Range(0, 1)] public float subBroodingPoison = 0.07f;
+        [Tooltip("Fierce: extra damage.")]
+        public float subFierceDamage = 0.04f;
+        [Tooltip("Suave: extra crit rate.")]
+        public float subSuaveCrit = 0.04f;
+        [Tooltip("Gracious: after his action, heals the most injured ally for this share of their max HP.")]
+        public float subGraciousHeal = 0.03f;
+        [Tooltip("Honorable: less damage taken.")]
+        public float subHonorableGuard = 0.05f;
+        [Tooltip("Roguish: extra skill and ultimate power.")]
+        public float subRoguishPower = 0.05f;
+
+        /// <summary>The hero's subclass line: his personality's small effect, or his pure bonus.</summary>
+        public string DescribeSubclass(CharacterData c)
+        {
+            if (c == null) return "";
+            if (ClassInfo.Of(c.personality) == c.Class) return "Pure " + ClassInfo.Name(c.Class) + ": his " + c.personality + " personality makes his class passive " + Mathf.RoundToInt(pureBonus * 100) + "% stronger.";
+            string e;
+            switch (c.personality)
+            {
+                case Personality.Cheerful: e = "the party starts each battle with +" + subCheerfulEnergy + " energy (once per team)"; break;
+                case Personality.Stoic: e = "his hits have a " + Mathf.RoundToInt(subStoicSlow * 100) + "% chance to slow"; break;
+                case Personality.Brooding: e = "his hits have a " + Mathf.RoundToInt(subBroodingPoison * 100) + "% chance to poison"; break;
+                case Personality.Fierce: e = "deals " + Mathf.RoundToInt(subFierceDamage * 100) + "% more damage"; break;
+                case Personality.Suave: e = "+" + Mathf.RoundToInt(subSuaveCrit * 100) + "% crit rate"; break;
+                case Personality.Gracious: e = "after his action, heals the most injured ally for " + Mathf.RoundToInt(subGraciousHeal * 100) + "% of their max HP"; break;
+                case Personality.Honorable: e = "takes " + Mathf.RoundToInt(subHonorableGuard * 100) + "% less damage"; break;
+                default: e = "+" + Mathf.RoundToInt(subRoguishPower * 100) + "% skill and ultimate power"; break;
+            }
+            return "Subclass " + c.personality + " (" + ClassInfo.Name(ClassInfo.Of(c.personality)) + "): " + e + ".";
+        }
+
         [Header("Ultimate defaults")]
         public float novaPower = 2.6f;
         public float executePower = 4.8f;
