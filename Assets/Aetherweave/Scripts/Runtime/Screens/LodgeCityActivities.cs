@@ -63,6 +63,7 @@ namespace Aetherweave
         /// The hours themselves are in HeroCityHours (the Profile tab shows them).</summary>
         static bool PersonalSpot(string id, bool night, out SpotDef sp)
         {
+            id = Game.Card(id);
             sp = default(SpotDef);
             if (MatchSpot(id, out sp)) return true;   // today's match at the Great Ball Court
             if (BathSpot(id, out sp)) return true;   // his bath visit today (LodgeCityBaths)
@@ -121,6 +122,7 @@ namespace Aetherweave
 
         static SpotDef RoutineSpot(string id, bool night)
         {
+            id = Game.Card(id);
             SpotDef ps;
             if (PersonalSpot(id, night, out ps)) return ps;
             var sp = Spot(id, night);

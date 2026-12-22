@@ -28,6 +28,8 @@ namespace Aetherweave
             if (!clips.TryGetValue(key, out clip))
             {
                 clip = Resources.Load<AudioClip>(Path(c.id, kind));
+                // a young form without recordings of his own speaks with his card's voice (the prince: Tezca's clips)
+                if (clip == null && !string.IsNullOrEmpty(c.formOf) && !c.adult) clip = Resources.Load<AudioClip>(Path(c.formOf, kind));
                 clips[key] = clip;   // a missing clip is remembered too, so it isn't looked up again
             }
             return clip;

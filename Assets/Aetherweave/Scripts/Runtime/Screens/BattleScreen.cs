@@ -90,6 +90,7 @@ namespace Aetherweave
             var team = new List<HeroEntry>();
             if (IsTrial) team = Trials.Entries(trial);
             else if (IsDungeon) team = DungeonSys.Entries();
+            else if (ev == null && tower == null) team = Game.StageEntries(stage);   // campaign: with the stage's guests (1-1)
             else team = Game.TeamEntries();
             eng = new BattleEngine(stage, team, Cfg, System.Environment.TickCount, IsTrial ? Formation.ShieldWall : Game.Formation);
             Sprite bgSprite = stage.background != null ? stage.background : Game.DB.Background(stage.chapter == 0 ? "ruins" : "sky");
@@ -1650,7 +1651,7 @@ namespace Aetherweave
                 if (h == null)
                 {
                     // a guest (trials): shown at its battle level, without an EXP bar
-                    list.Add(new ResultsUI.Hero { c = hu.hero, costume = hu.costume, level = IsTrial ? Trials.Level : 0, fill = -1f });
+                    list.Add(new ResultsUI.Hero { c = hu.hero, costume = hu.costume, level = IsTrial ? Trials.Level : Game.GuestLevel(), fill = -1f });
                     continue;
                 }
                 bool cap = h.level >= cfg.maxLevel;

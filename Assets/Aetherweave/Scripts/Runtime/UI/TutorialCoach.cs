@@ -97,7 +97,7 @@ namespace Aetherweave
                     Scene("tut_prologue"),
                     Tap("nav_Campaign", "Monsters are loose in Tonatitlan. Open the Campaign."),
                     Tap("stage_1-1", "Every stage you clear pushes them back and opens something new. The market first!"),
-                    Tap("stage_battle", "Your five heroes are ready. I'm right behind you. Into battle!"),
+                    Tap("stage_battle", "Bram and Hector are fighting with us today. I'm right behind you. Into battle!"),
                 }
             });
             // 2. after 1-1: levelling
@@ -158,12 +158,12 @@ namespace Aetherweave
                     Tap("hero_" + (Tutorial.Pick != null ? Tutorial.Pick.id : ""), "Open " + PickName() + "."),
                     Tap("equip_weapon", "Tap the weapon slot on the Stats tab."),
                     Unless(Wait("equip_signature", null, "Pick the weapon marked ★ Signature. The green numbers show what it adds."), () => Tutorial.Pick != null && HasEquipped(Tutorial.Pick.id, true)),
-                    Act(GiveBramABlade),
-                    Say("Brannoc sent a Striker's blade for Bram too. A signature fits only its own hero, but a class weapon fits any hero of that class."),
+                    Act(GiveLindenAStaff),
+                    Say("Brannoc sent a Healer's staff for Linden too. A signature fits only its own hero, but a class weapon fits any hero of that class."),
                     Tap("nav_Heroes", "Back to Heroes."),
-                    Tap("hero_bram", "Open Bram."),
+                    Tap("hero_rowan", "Open Linden."),
                     Tap("equip_weapon", "Tap his weapon slot."),
-                    Unless(Wait("equip_class", null, "Pick the blade marked Class fit."), () => HasEquipped("bram", false)),
+                    Unless(Wait("equip_class", null, "Pick the staff marked Class fit."), () => HasEquipped("rowan", false)),
                     Say("The right weapon for the right hero: signatures for their owner, class weapons for the class. You can always open the Weaver's Codex in Account to read this again."),
                 }
             });
@@ -172,10 +172,10 @@ namespace Aetherweave
 
         static string PickName() { var p = Tutorial.Pick; return p != null ? p.ShortName : "your hero"; }
 
-        static void GiveBramABlade()
+        static void GiveLindenAStaff()
         {
-            var bram = Game.DB.Character("bram");
-            var w = Tutorial.ClassWeaponFor(bram);
+            var linden = Game.DB.Character("rowan");
+            var w = Tutorial.ClassWeaponFor(linden);
             if (w == null) return;
             bool owned = false;
             foreach (var it in Game.Save.weapons) if (it.id == w.id) owned = true;
@@ -445,7 +445,7 @@ namespace Aetherweave
             var mask = UI.Image(ring.transform, Color.white, UI.Circle, "Mask");
             UI.Fill(mask.rectTransform, 4, 4, 4, 4);
             mask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
-            var tezca = Game.DB != null ? Game.DB.Character("tezca") : null;
+            var tezca = Game.DB != null ? (Game.DB.Character(Game.PrinceId) ?? Game.DB.Character("tezca")) : null;   // the young prince guides (his everyday outfit)
             guide = UI.Image(mask.transform, Color.white, tezca != null ? tezca.portrait : null, "Guide");
             guide.preserveAspect = true;
             UI.Fill(guide.rectTransform, -10, -30, -10, 0);

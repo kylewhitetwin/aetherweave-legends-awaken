@@ -328,7 +328,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(uniq && Citizens.Lines(Citizens.Get("soldier_puma"),false).Length>0,"citizen keys and names are unique and everyone has something to say"); }
 { // recorded voice lines: 13 clips per hero, and the text that plays each one
   var awaiting=new HashSet<string>{"kemmet"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
-  int missing=0; foreach(var id in CH.Keys) if(!awaiting.Contains(id)) foreach(var k in VoiceLines.Kinds) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/"+VoiceLines.Path(id,k)+".mp3")) missing++;
+  int missing=0; foreach(var id in CH.Keys) if(!awaiting.Contains(id) && (string.IsNullOrEmpty(CH[id].formOf) || CH[id].adult)) foreach(var k in VoiceLines.Kinds) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/"+VoiceLines.Path(id,k)+".mp3")) missing++;
   Check(CH.Count>=29 && missing==0 && VoiceLines.Kinds.Length==13,"every hero has his 13 recorded lines ("+CH.Count+" heroes, "+missing+" missing; awaiting recording: "+string.Join(", ",awaiting)+")");
   var vh=ScriptableObject.CreateInstance<CharacterData>(); vh.id="elden"; vh.personality=Personality.Princely;
   vh.tapLines=new List<string>{"a","b","Sixty years I've kept the Archive. The Archive, I suspect, keeps me.","d"};
@@ -592,5 +592,30 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   ya.bond=5; ya.bondPoints=0; yb.bond=5; Check(!Game.AddBond("zz_form_young",100) && ya.bond==5,"the young form stops at Bond 5");
   Check(Game.AddBond("zz_form_adult",100) && yb.bond==6 && ya.bond==6 && Game.BondCap("zz_form_adult")==10,"the adult form goes on to Bond 10, and the bond stays shared");
   S2.team[0]=""; S2.heroes.RemoveAll(x=>x.id.StartsWith("zz_form")); S2.formPicks.Clear(); db.characters.Remove(fa); db.characters.Remove(fb);
+}
+// ---------- shifts step 2: the prince and the new start ----------
+{
+  var oldStart=new List<CharacterData>(db.startingHeroes); var oldSave=Game.Save;
+  db.startingHeroes.Clear(); foreach(var id in new[]{"tezca_prince","pip","rowan"}) db.startingHeroes.Add(CH[id]);
+  var ns=Game.NewSave(); typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{ns});
+  Check(ns.heroes.Count==3 && ns.team[0]=="tezca_prince" && ns.team[1]=="pip" && ns.team[2]=="" && ns.team[3]=="rowan","a new save starts with the prince and Pip in front and Linden at the back");
+  Check(Game.Card("tezca_prince")=="tezca" && Game.Card("pip")=="pip" && Game.ActiveForm("tezca")==CH["tezca_prince"],"the prince is Tezca's card, shown as the prince");
+  var s11=new StageData{id="1-1",level=1}; var g=Game.StageGuests(s11);
+  Check(g.Count==2 && g[0].id=="hector" && g[1].id=="bram","Hector and Bram are guests in 1-1");
+  Check(Game.StageGuests(new StageData{id="1-2",level=2}).Count==0,"no guests after 1-1");
+  Game.Owned("pip").level=4; var en=Game.StageEntries(s11);
+  Check(en.Count==5 && en.TrueForAll(x=>x.slot>=0) && en.Exists(x=>x.character.id=="hector" && Game.Owned("hector")==null),"1-1 fights with five: your three and the two guests, rows set by class");
+  Check(Game.GuestLevel()==4 && en.Find(x=>x.character.id=="bram").stats.hp==Game.BaseStats(CH["bram"],cfg,4,0,0).hp,"guests fight at the team's highest level");
+  var eng11=new BattleEngine(s11,en,cfg,7,Formation.ShieldWall); var hct=eng11.heroes.Find(x=>x.hero.id=="hector"); var lin=eng11.heroes.Find(x=>x.hero.id=="rowan");
+  Check(hct!=null && !hct.backRow && lin!=null && lin.backRow,"Hector stands in front, Linden at the back");
+  // an older save gains the prince, keeping Tezca's bond, and still shows the Sunfeather he owns
+  var os2=Game.NewSave(); os2.heroes.Clear(); os2.heroes.Add(new HeroSave{id="tezca",bond=3,bondPoints=20}); os2.heroes.Add(new HeroSave{id="pip"});
+  typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{os2});
+  typeof(Game).GetMethod("AfterLoad",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic).Invoke(null,null);
+  var pr=Game.Owned("tezca_prince");
+  Check(pr!=null && pr.bond==3 && pr.bondPoints==20,"an older save gains the prince with Tezca's bond");
+  Check(Game.ActiveForm("tezca")==CH["tezca"],"and keeps showing the Sunfeather he already had");
+  Check(Game.StageGuests(s11).Count==2 && Game.StageEntries(s11).Count<=5,"1-1 still has room rules with an older team");
+  db.startingHeroes.Clear(); db.startingHeroes.AddRange(oldStart); typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{oldSave});
 }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

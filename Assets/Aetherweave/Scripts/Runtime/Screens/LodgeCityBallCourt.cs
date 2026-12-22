@@ -107,7 +107,7 @@ namespace Aetherweave
             { "griff", 0.72f }, { "reyn", 0.72f }, { "vesper", 0.72f }, { "bartholomew", 0.66f }, { "lucien", 0.66f }, { "garrick", 0.62f },
             { "kesh", 0.58f }, { "hector", 0.6f }, { "corin", 0.45f }, { "pip", 0.35f }, { "ozric", 0.35f }, { "elden", 0.3f },
         };
-        static float Skill(string id) { float v; return BallSkill.TryGetValue(id, out v) ? v : 0.5f; }
+        static float Skill(string id) { float v; return BallSkill.TryGetValue(id, out v) || BallSkill.TryGetValue(Game.Card(id), out v) ? v : 0.5f; }
 
         /// <summary>Today's afternoon match between two free heroes (the same all day), if two are free.</summary>
         public static bool MatchToday(out string a, out string b)
@@ -160,7 +160,7 @@ namespace Aetherweave
         static string MatchLine(Standee who, int k)
         {
             string[] l;
-            if (who == null || !LodgeLines.Match.TryGetValue(who.c.id, out l)) return "";
+            if (who == null || !LodgeLines.Match.TryGetValue(Game.Card(who.c.id), out l)) return "";
             who.hop = 0.8f;
             return who.c.ShortName + ": \u201c" + l[k] + "\u201d ";
         }

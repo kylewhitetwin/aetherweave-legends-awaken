@@ -1,6 +1,32 @@
 {
  "characters": [
   {
+   "id": "tezca_prince",
+   "name": "Tezca",
+   "title": "Rising Sun",
+   "rarity": 3,
+   "element": "solar",
+   "role": "Support",
+   "weapon": "Obsidian Claws",
+   "personality": "Cute",
+   "quote": "Heir to Tonatitlan, with one orange feather and far too much courage.",
+   "skillName": "Sunrise Pounce",
+   "skillType": "pounce",
+   "ultName": "Morning Rally",
+   "ultType": "anthem",
+   "limited": false,
+   "voicePitch": 1.4516129032258065,
+   "tapLines": [],
+   "outfit": "#b81f2c",
+   "outfit2": "#86121e",
+   "reach": "Melee",
+   "costumes": [],
+   "formOf": "tezca",
+   "formLabel": "Prince",
+   "formOrder": 0,
+   "noSummon": true
+  },
+  {
    "id": "tezca",
    "name": "Tezca",
    "title": "Sunfeather of the Jade Canopy",
@@ -36,7 +62,9 @@
     }
    ],
    "ultCleanse": true,
-   "ultWard": true
+   "ultWard": true,
+   "formLabel": "Sunfeather",
+   "formOrder": 1
   },
   {
    "id": "hildergrant",
@@ -1790,14 +1818,14 @@
     },
     {
      "enemies": [
-      "cinderbat",
       "mossling",
       "cinderbat"
      ]
     }
    ],
    "intro": "stage_1-2",
-   "outro": ""
+   "outro": "",
+   "power": 0.75
   },
   {
    "id": "1-3",
@@ -1814,14 +1842,14 @@
     },
     {
      "enemies": [
-      "mossling",
       "boss_elden",
       "cinderbat"
      ]
     }
    ],
    "intro": "stage_1-3",
-   "outro": "stage_1-3_after"
+   "outro": "stage_1-3_after",
+   "power": 0.8
   },
   {
    "id": "1-4",
@@ -6289,7 +6317,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "I'm supposed to be a lot of things today. Are you hurt?",
      "choices": [],
      "emotion": "serious",
@@ -6325,7 +6353,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Hector! I thought my father sent the soldiers to the east gate.",
      "choices": [],
      "emotion": "surprised"
@@ -6346,7 +6374,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "This is the Weaver. I'll explain later... he's new around here.",
      "choices": [],
      "emotion": "embarrassed"
@@ -6487,7 +6515,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Everyone, this is the Weaver. I brought the Weaver here. Through the Sunwheel.",
      "choices": [],
      "emotion": "embarrassed"
@@ -6610,7 +6638,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "I'm right here. I'll tell you what I know. Together, Weaver.",
      "choices": [],
      "emotion": "happy"
@@ -6632,7 +6660,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Cinder Bats! They're chewing the banners! Those are VERY old banners!",
      "choices": []
     },
@@ -6644,7 +6672,7 @@
     },
     {
      "kind": "Choice",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "",
      "choices": [
       {
@@ -6686,7 +6714,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Elden? Your eyes are all... threaded. That isn't you!",
      "choices": []
     },
@@ -6812,7 +6840,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Then I'll hold my breath! ...For how long?",
      "choices": []
     },
@@ -7589,7 +7617,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Lanterns! Is it a festival? ...Why do I feel like it isn't a festival.",
      "choices": []
     },
@@ -8084,7 +8112,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Is it just me, or is the moon... watching us?",
      "choices": []
     },
@@ -8391,7 +8419,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "It worked. It worked? Oh no. It worked.",
      "choices": [],
      "emotion": "surprised",
@@ -8401,7 +8429,7 @@
     },
     {
      "kind": "Choice",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "You're not what I asked for. I asked for a hero. Are you a hero?",
      "choices": [
       {
@@ -8417,13 +8445,13 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "You're in the Sun Temple of Tonatitlan, the heart of the Jade Canopy. You came out of the Sunwheel, because I turned it. My father told me never to.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Trouble came to our land on ships from across the sea. I couldn't just stand around. I had to do something!",
      "choices": [],
      "emotion": "serious"
@@ -8436,7 +8464,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "It's never moved on its own. Not for the priests. Not for Father. Not for me.",
      "choices": [],
      "emotion": "surprised"
@@ -8455,14 +8483,14 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Every child in the Canopy is brought here once to see these. The priests call that one the Weaver. Someone from beyond the world, whose hands could turn the wheel.",
      "choices": [],
      "emotion": "serious"
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "And I just pulled one out of it.",
      "choices": [],
      "emotion": "embarrassed"
@@ -8475,21 +8503,21 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Nobody knows how the story ends. Or nobody will tell me. Father, maybe. He's the one who forbade the wheel.",
      "choices": [],
      "emotion": "sad"
     },
     {
      "kind": "Name",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "What do they call you? Do you have a name?",
      "choices": [],
      "emotion": "happy"
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "{name}. I'll remember it. But if the walls are right, then here you are the Weaver.",
      "choices": [],
      "emotion": "happy"
@@ -8502,7 +8530,7 @@
     },
     {
      "kind": "Stage",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "at": "left",
      "react": "recoil"
     },
@@ -8515,7 +8543,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "High Priestess, I can explain.",
      "choices": [],
      "emotion": "embarrassed"
@@ -8549,7 +8577,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "No.",
      "choices": [],
      "emotion": "angry"
@@ -8563,7 +8591,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "I won't stand in front of him so he can tell me what I already know. I'll tell him myself, when I've shown him it was worth it.",
      "choices": [],
      "emotion": "angry"
@@ -8577,7 +8605,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Ships are sitting off our coast, Itzel! Everyone keeps saying wait. Someone had to do something.",
      "choices": [],
      "emotion": "angry"
@@ -8612,7 +8640,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Then maybe it should! I'm tired of being told that doing nothing is the wise choice!",
      "choices": [],
      "emotion": "angry",
@@ -8627,7 +8655,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "I'm not going.",
      "choices": [],
      "emotion": "angry"
@@ -8673,7 +8701,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Father...",
      "choices": [],
      "emotion": "surprised",
@@ -8688,7 +8716,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "It wasn't like that! I... um... I thought if I could bring some help...",
      "choices": [],
      "emotion": "embarrassed"
@@ -8702,7 +8730,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "If you would only listen for once...",
      "choices": [],
      "emotion": "angry"
@@ -8716,7 +8744,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "...What of the Weaver?",
      "choices": [],
      "emotion": "confused"
@@ -8737,7 +8765,7 @@
     },
     {
      "kind": "Stage",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "enter": "fade",
      "at": "left"
     },
@@ -8776,7 +8804,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "All of them?",
      "choices": [],
      "emotion": "surprised",
@@ -8832,14 +8860,14 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "I didn't... I only wanted help. I didn't know it would give it to them too.",
      "choices": [],
      "emotion": "sad"
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "I thought if I could bring just one hero, we wouldn't have to be afraid anymore.",
      "choices": [],
      "emotion": "sad"
@@ -8930,7 +8958,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "You decide, and everyone does what you say. I can't even choose what to eat for breakfast without someone telling me what a prince should do.",
      "choices": [],
      "emotion": "sad"
@@ -8964,7 +8992,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "I'm sorry. I'm so sorry.",
      "choices": [],
      "emotion": "sad"
@@ -9004,7 +9032,7 @@
     },
     {
      "kind": "Stage",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "react": "nod"
     },
     {
@@ -9093,7 +9121,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "But Father...",
      "choices": [],
      "emotion": "sad"
@@ -9126,7 +9154,7 @@
     },
     {
      "kind": "Stage",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "enter": "walk",
      "from": "left",
      "at": "center"
@@ -9139,14 +9167,14 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "They're all going to the gate. But the beasts are already in the market. My father didn't order any soldiers to help them.",
      "choices": [],
      "emotion": "serious"
     },
     {
      "kind": "Choice",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "He asked me to stay. He said please. He has never said please to me. What would you do?",
      "choices": [
       {
@@ -9162,21 +9190,21 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "I won't make you follow me. You didn't choose any of this.",
      "choices": [],
      "emotion": "serious"
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "But the walls showed the Weaver leading warriors. If that's what you are, I think I need you.",
      "choices": [],
      "emotion": "serious"
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Down the west stairs. Quickly, before anyone stops us.",
      "choices": [],
      "emotion": "serious",
@@ -9207,7 +9235,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "He said that? After everything?",
      "choices": [],
      "emotion": "surprised",
@@ -9232,7 +9260,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "That's what I did. Badly. You'll do it properly.",
      "choices": [],
      "emotion": "embarrassed"
@@ -9253,7 +9281,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Someone strong. Someone who can stand beside Father's warriors. And maybe someone fun.",
      "choices": [],
      "emotion": "happy"
@@ -9269,7 +9297,7 @@
    "lines": [
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "They came. They actually came, and nothing went wrong.",
      "choices": [],
      "emotion": "happy",
@@ -9308,7 +9336,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "And every summon leaves Moonglints behind, little sparks from the wheel. Trade them for tickets in the rebate exchange. First clears and daily logins pay gems too.",
      "choices": [],
      "emotion": "happy"
@@ -9474,7 +9502,7 @@
    "lines": [
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "WEAVER! The festival is open! There are lanterns and missions and a store and a mini-game!",
      "choices": []
     },
@@ -9879,7 +9907,7 @@
     },
     {
      "kind": "Stage",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "enter": "fade",
      "at": "left"
     },
@@ -9917,7 +9945,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "He'll find out anyway. He always does. Come on, Weaver. You can't sleep in the market.",
      "choices": [],
      "emotion": "embarrassed",
@@ -9939,7 +9967,7 @@
     },
     {
      "kind": "Stage",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "enter": "walk",
      "from": "left",
      "at": "centerleft"
@@ -9953,7 +9981,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Ollin, this is the Weaver, my guest. Can you make up the guest loft?",
      "choices": [],
      "emotion": "happy"
@@ -9967,7 +9995,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Ollin and I grew up together. He worries about everything.",
      "choices": [],
      "emotion": "happy"
@@ -9987,7 +10015,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "It's not much. But it's yours for as long as you need it.",
      "choices": [],
      "emotion": "embarrassed"
@@ -10000,21 +10028,21 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "I pulled you out of your world without asking. Whatever happens now, you're my responsibility. I promise you that.",
      "choices": [],
      "emotion": "serious"
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "There has to be a reason the wheel chose you. I don't know it yet, but I want to find out.",
      "choices": [],
      "emotion": "serious"
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "You must have so many questions. Ask me anything.",
      "choices": [],
      "emotion": "happy"
@@ -10028,7 +10056,7 @@
     },
     {
      "kind": "Choice",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "",
      "choices": [
       {
@@ -10079,14 +10107,14 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Well, yes. Everyone is. Jaguars, axolotls, crocodiles... I thought you were one too. A strange one, without much fur.",
      "choices": [],
      "emotion": "embarrassed"
     },
     {
      "kind": "Choice",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "",
      "choices": [
       {
@@ -10104,7 +10132,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Human. I've never heard of one. Then you might be the only human in the whole world.",
      "choices": [],
      "emotion": "happy"
@@ -10125,14 +10153,14 @@
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Of course. You've been through more today than anyone should have to. Rest. You've earned it.",
      "choices": [],
      "emotion": "happy"
     },
     {
      "kind": "Say",
-     "speaker": "tezca",
+     "speaker": "tezca_prince",
      "text": "Tomorrow we go back to the sanctum. Itzel will want to see you. Good night, Weaver. Sleep well.",
      "choices": [],
      "emotion": "happy",
