@@ -9,6 +9,7 @@ namespace Aetherweave
     /// 2 = his passive, 3 = his Ultimate upgrade. The hooks are small calls from BattleEngine.cs; the rules live here.
     /// Batch 1: the nine 5-stars (Tezca, Hildergrant, Bartholomew, Elden, Durgan, Caelum, Aurelian, Vesper, Kemmet).
     /// Batch 2: the eleven 4-stars (Kael, Brannoc, Linden, Marrek, Lucien, Noct, Ishan, Griff, Thane, Lumen, Garrick).
+    /// Batch 3: the ten 3-stars (Pip, Toma, Bram, Hector, Reyn, Finn, Jasper, Ozric, Corin, Kesh).
     /// </summary>
     public partial class BattleEngine
     {
@@ -153,7 +154,18 @@ namespace Aetherweave
                 if (other != null) { ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = other, text = "Chain" }); Hit(u, other, cfg.SkillPower(u.hero.skill) * u.skillMul * 0.5f, ev, u.hero.skill.effect); }
             }
             if (M(u, "lumen", 1)) foreach (var a in Allies(u)) AddBuff(a, StatKind.DEF, 0.1f, ev, cfg.rallyTurns);
-            if (M(u, "garrick", 1)) AddBuff(u, StatKind.DEF, 0.2f, ev, 99);   // lasts while the shield holds (removed when it breaks)
+            if (M(u, "garrick", 1)) AddBuff(u, StatKind.DEF, 0.2f, ev, 99);
+            // batch 3
+            if (M(u, "pip", 1)) { foreach (var a in Allies(u)) GainEnergy(a, 5f); AddShield(u, u, u.maxHp * 0.1f, ev, u.hero.skill.effect); }
+            if (M(u, "bram", 1) && hit0 != null && !hit0.dead) PushBack(hit0);
+            if (M(u, "reyn", 1) && hit0 != null && !hit0.dead) AddBuff(hit0, StatKind.DEF, -0.15f, ev);
+            if (M(u, "finn", 1) && hit0 != null && !hit0.dead && hit0.poisonTurns <= 0) { Poison(u, hit0, ev); hit0.poisonTurns = 2; }
+            if (M(u, "jasper", 1)) foreach (var a in Allies(u)) GainEnergy(a, 10f);
+            if (M(u, "jasper", 2)) u.cooldown = Mathf.Max(1, u.cooldown - 1);   // Special Delivery
+            if (M(u, "ozric", 1) && hit0 != null && !hit0.dead) { Poison(u, hit0, ev); hit0.poisonTurns = 2; }
+            if (M(u, "ozric", 2)) Linger(u);
+            if (M(u, "corin", 2)) Tally(u);
+            if (M(u, "kesh", 1) && hit0 != null && !hit0.dead) AddBuff(hit0, StatKind.SPD, -0.1f, ev);   // lasts while the shield holds (removed when it breaks)
             if (M(u, "tezca_prince", 1))
             {
                 // Sunrise Pounce: the next ally to act gets +10% SPD for 2 turns
@@ -190,7 +202,7 @@ namespace Aetherweave
             var first = hitLog.Count > 0 ? hitLog[0] : null;
             if (M(u, "kael", 3) && first != null && !first.dead) while (first.burnStacks < 3) { int b0 = first.burnStacks; Burn(u, first, ev); if (first.burnStacks == b0) break; }
             if (M(u, "brannoc", 3) && first != null && !first.dead) Paralyze(u, first, ev, 1);
-            if (M(u, "rowan", 3)) CleanseWard(u, true, false, ev);
+            if (M(u, "rowan", 3) || M(u, "corin", 3)) LiftSeals(u, ev);   // Linden's Bloom, Corin's Kindled Mercy
             if (M(u, "marrek", 3))
                 foreach (var f in Foes(u)) { if (queue.Remove(f)) queue.Add(f); else f.delayNext = true; }   // every enemy's turn pushed back
             if (M(u, "lucien", 3) && first != null && !first.dead) { if (queue.Remove(first)) queue.Add(first); else first.delayNext = true; }
@@ -199,6 +211,12 @@ namespace Aetherweave
             if (M(u, "thane", 3)) foreach (var a in Allies(u)) { a.hotShare = 0.1f; a.hotTurns = 2; a.hotSource = u; }
             if (M(u, "lumen", 3)) foreach (var a in Allies(u)) if (a != u) GainEnergy(a, 10f);
             foreach (var l in heroes) if (l != u && !l.dead && u.isHero && M(l, "lumen", 2)) { GainEnergy(l, 15f); Pop(l, MilestoneBook.Of("lumen").passive, ev); }
+            if (M(u, "hector", 3)) u.taunt += 1;                                   // Warden's Bastion: 1 turn longer
+            if (M(u, "reyn", 3)) foreach (var f in Foes(u)) AddBuff(f, StatKind.ATK, -0.15f, ev, 2);
+            if (M(u, "jasper", 3)) foreach (var a in Allies(u)) { Count("guard", a, 1, true); }   // the party takes 15% less damage for 1 turn
+            if (M(u, "ozric", 3)) { foreach (var f in Foes(u)) AddBuff(f, StatKind.DEF, -0.2f, ev, 2); }
+            if (M(u, "ozric", 2)) Linger(u);
+            if (M(u, "corin", 2)) Tally(u);
             if (M(u, "garrick", 3))
             {
                 float gp = cfg.UltimatePower(u.hero.ultimate) * u.ultMul;
@@ -211,8 +229,55 @@ namespace Aetherweave
         // ---------- numbers the moves read ----------
 
         /// <summary>Extra Frenzy, Flourish hits; longer Anthem boosts; Kemmet's wider judgment.</summary>
-        int MsExtraHits(BattleUnit u) { int n = M(u, "durgan", 3) ? 2 : M(u, "caelum", 3) ? 1 : 0; PxExtraHits(u, ref n); return n; }
-        int MsAnthemTurns(BattleUnit u) { return M(u, "tezca", 3) || M(u, "lumen", 3) ? 1 : 0; }
+        int MsExtraHits(BattleUnit u) { int n = M(u, "durgan", 3) ? 2 : M(u, "caelum", 3) || M(u, "finn", 3) ? 1 : 0; PxExtraHits(u, ref n); return n; }
+        int MsAnthemTurns(BattleUnit u) { return M(u, "tezca", 3) || M(u, "lumen", 3) || M(u, "pip", 3) ? 1 : 0; }
+        float MsAnthemHeal(BattleUnit u) { return M(u, "toma", 3) ? 0.2f : 0.1f; }    // Festival of Lights heals 20%
+        bool MsSameTarget(BattleUnit u) { return M(u, "bram", 3); }                   // Death Roll Fists
+        float MsPoisonPower(BattleUnit src) { return M(src, "kesh", 3) && ultCaster == src ? 1.3f : 1f; }   // Sandsea Blight
+
+        /// <summary>Healing multipliers: Corin's Hearthglow on the hurt, Corin's tally.</summary>
+        float MsHealMul(BattleUnit src, BattleUnit t)
+        {
+            if (src == null) return 1f;
+            float m = 1f;
+            if (M(src, "corin", 1) && skillCaster == src && t.HpRatio < 0.5f) m *= 1.1f;
+            if (M(src, "corin", 2)) m *= 1f + 0.02f * Get("tally", src);
+            return m;
+        }
+
+        /// <summary>A critical hit: Finn's All Teeth.</summary>
+        void MsCrit(BattleUnit a, List<BattleEvent> ev) { if (M(a, "finn", 2)) GainEnergy(a, 5f); }
+
+        /// <summary>Who is using a Skill right now (Corin's Hearthglow, Toma's Lantern Glow).</summary>
+        BattleUnit skillCaster;
+
+        // small per-battle counters: Bram's defeats, Corin's tally, the party guard from Jasper's ultimate
+        readonly Dictionary<string, int> counts = new Dictionary<string, int>();
+        int Get(string tag, BattleUnit u) { int n; return counts.TryGetValue(tag + "#" + (u.isHero ? "h" : "e") + (u.isHero ? heroes : enemies).IndexOf(u), out n) ? n : 0; }
+        void Count(string tag, BattleUnit u, int n, bool set = false) { string k = tag + "#" + (u.isHero ? "h" : "e") + (u.isHero ? heroes : enemies).IndexOf(u); counts[k] = set ? n : Get(tag, u) + n; }
+
+        void Tally(BattleUnit u) { if (Get("tally", u) < 10) Count("tally", u, 1); }   // +2% healing per heal, up to 20%
+
+        /// <summary>Ozric's Teacup Hexes: the debuffs he just put on enemies last 1 turn longer.</summary>
+        void Linger(BattleUnit u)
+        {
+            foreach (var f in hitLog)
+            {
+                if (f.dead) continue;
+                foreach (var b in f.buffs) if (b.value < 0 && b.stamp == stamp) b.turns++;
+                if (f.sealLeft > 0) f.sealLeft++;
+                if (f.poisoner == u && f.poisonTurns > 0) f.poisonTurns++;
+            }
+        }
+
+        /// <summary>A unit's next turn goes to the end of the round.</summary>
+        void PushBack(BattleUnit f) { if (queue.Remove(f)) queue.Add(f); else f.delayNext = true; }
+
+        void LiftSeals(BattleUnit u, List<BattleEvent> ev)
+        {
+            foreach (var a in Allies(u))
+                if (a.sealLeft > 0 || a.ultSealed > 0) { a.sealLeft = 0; a.ultSealed = 0; ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = a, text = "Seal lifted" }); }
+        }
         float MsStrikeBonus(BattleUnit u) { return M(u, "lucien", 3) ? 1f : 0f; }      // Charge of the Dawn Lance: +100% ATK
         bool MsCounterCrit(BattleUnit u) { return M(u, "kael", 1); }                   // Ember Draw's counter always crits
 
@@ -233,7 +298,13 @@ namespace Aetherweave
         /// <summary>An enemy falls: Griff's Paid in Coin.</summary>
         void MsOnKill(BattleUnit a, BattleUnit t, List<BattleEvent> ev)
         {
-            if (t.isHero) return;
+            if (t.isHero)
+            {
+                // Pip's Just in Case: when an ally falls, +20% ATK and 20 energy
+                foreach (var p in heroes) if (!p.dead && p != t && M(p, "pip", 2)) { AddBuff(p, StatKind.ATK, 0.2f, ev, 99); GainEnergy(p, 20f); Pop(p, MilestoneBook.Of("pip").passive, ev); }
+                return;
+            }
+            if (a != null && a.isHero && M(a, "bram", 2) && Get("undefeated", a) < 3) { Count("undefeated", a, 1); Pop(a, MilestoneBook.Of("bram").passive + " +" + (10 * Get("undefeated", a)) + "%", ev); }
             foreach (var g in heroes) if (!g.dead && M(g, "griff", 2)) { GainEnergy(g, 25f); Pop(g, MilestoneBook.Of("griff").passive, ev); }
         }
         float MsJudgeBelow(BattleUnit u, float baseBelow) { return M(u, "kemmet", 3) ? Mathf.Max(baseBelow, 0.65f) : baseBelow; }
@@ -253,6 +324,12 @@ namespace Aetherweave
             if (!t.isHero && (t.sealLeft > 0 || t.paralyzed > 0) && heroes.Exists(k => !k.dead && M(k, "noct", 1))) m *= 1.15f;   // Noct's Dirge: sealed or paralyzed enemies
             if (M(a, "noct", 2) && t.HpRatio < 0.3f) m *= 1.25f;               // Requiem in Advance
             if (M(a, "griff", 3) && ultCaster == a && t.paralyzed > 0) m *= 1.2f;   // Cackling Carnage on the paralyzed
+            if (t.isHero && t.HpRatio < 0.3f && heroes.Exists(k => !k.dead && M(k, "toma", 2))) m *= 0.85f;   // Lights the Way Home
+            if (t.isHero && t.backRow && heroes.Exists(k => !k.dead && k.taunt > 0 && M(k, "hector", 1))) m *= 0.85f;   // Hector holds the gate
+            if (M(a, "reyn", 2) && t.Slowed) m *= 1.2f;                         // Tracker
+            if (M(a, "kesh", 2) && t.backRow) m *= 1.15f;                       // Never as Far Away
+            if (t.isHero && Get("guard", t) > 0) m *= 0.85f;                    // Smoke and Mirrors
+            if (a.isHero) m *= 1f + 0.1f * Get("undefeated", a);                // Bram's Undefeated
             PxDamage(a, t, ref m);
             return m;
         }
@@ -308,6 +385,14 @@ namespace Aetherweave
                 var br = heroes.Find(h => !h.dead && M(h, "brannoc", 2));
                 if (br != null && onceDone.Add("honey")) { Heal(br, t, t.maxHp * 0.2f, ev, null); Pop(br, MilestoneBook.Of("brannoc").passive, ev); }
             }
+            if (t.isHero && !a.isHero && !a.dead && M(t, "hector", 2) && onceDone.Add("hector#" + heroes.IndexOf(t)))
+            {
+                // A Name and a Reason: the first enemy to hit him each battle is slowed for 2 turns
+                AddBuff(a, StatKind.SPD, -cfg.slowAmount, ev, 2);
+                PushBack(a);
+                ev.Add(new BattleEvent { type = BattleEventType.Trait, source = t, target = a, text = "Slowed" });
+                Pop(t, MilestoneBook.Of("hector").passive, ev);
+            }
             if (t.isHero && t.shield <= 0 && M(t, "garrick", 1)) t.buffs.RemoveAll(b => b.stat == StatKind.DEF && b.turns >= 90);   // the shield broke
             PxAfterHit(a, t, hpBefore, ev);
         }
@@ -324,6 +409,7 @@ namespace Aetherweave
         {
             if (u.markTurns > 0 && u.markStamp != stamp) u.markTurns--;
             if (u.thornsTurns > 0 && u.thornsStamp != stamp) u.thornsTurns--;
+            if (u.isHero && Get("guard", u) > 0) Count("guard", u, -1);
             PxEndTurn(u);
         }
 
