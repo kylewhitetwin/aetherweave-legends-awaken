@@ -53,7 +53,7 @@ namespace Aetherweave.EditorTools
         [Serializable] public class JChoice { public string text, reply, jump; }
         [Serializable] public class JLine { public string kind, speaker, text, name, label, bg, emotion, enter, exit, from, to, at, react; public List<JChoice> choices = new List<JChoice>(); }
         [Serializable] public class JStory { public string id, owner, title, background; public int episode; public List<JLine> lines = new List<JLine>(); }
-        [Serializable] public class JChar { public string id, name, title, element, role, weapon, personality, quote, skillName, skillType, ultName, ultType, reach, attackRow, skillRow, ultRow; public float hpMod, atkMod, defMod, ultStrike, skillSeal, sealEnergy, skillBurn, ultBurn, ultJudge, ultJudgeBonus; public bool skillSealOnly, skillCleanse, skillWard, ultCleanse, ultWard; public int spdMod, ultSeal; public int rarity; public bool limited; public float voicePitch; public List<string> tapLines = new List<string>(); public List<string> greetings = new List<string>(); public List<JCostume> costumes = new List<JCostume>(); }
+        [Serializable] public class JChar { public string formOf, formLabel; public int formOrder; public bool adult; public string id, name, title, element, role, weapon, personality, quote, skillName, skillType, ultName, ultType, reach, attackRow, skillRow, ultRow; public float hpMod, atkMod, defMod, ultStrike, skillSeal, sealEnergy, skillBurn, ultBurn, ultJudge, ultJudgeBonus; public bool skillSealOnly, skillCleanse, skillWard, ultCleanse, ultWard; public int spdMod, ultSeal; public int rarity; public bool limited; public float voicePitch; public List<string> tapLines = new List<string>(); public List<string> greetings = new List<string>(); public List<JCostume> costumes = new List<JCostume>(); }
         [Serializable] public class JCostume { public string id, name; }
         [Serializable] public class JEnemy { public string id, name, element, hero, trait, desc, art; public float[] tint; public float hpMul, atkMul, defMul = 1, traitChance, traitPower; public int speed, tier = 1; public bool boss, back, ultSeal; }
         [Serializable] public class JWave { public List<string> enemies = new List<string>(); }
@@ -502,6 +502,7 @@ namespace Aetherweave.EditorTools
                     ch.id = jc.id; ch.displayName = jc.name; ch.title = jc.title; ch.rarity = jc.rarity;
                     ch.element = Parse(jc.element, Element.Ember); ch.weapon = jc.weapon;
                     ch.personality = Parse(jc.personality, Personality.Cool); ch.quote = jc.quote; ch.role = ch.Class;
+                    ch.formOf = jc.formOf ?? ""; ch.formLabel = jc.formLabel ?? ""; ch.formOrder = jc.formOrder; ch.adult = jc.adult;   // shifts: forms sharing one card
                     ch.portrait = LoadSprite(Root + "/Art/Portraits/" + jc.id + ".png");
                     ch.skill = new SkillData { name = jc.skillName, type = Parse(jc.skillType, SkillType.Strike), effect = skillFx[ch.element] };
                     ch.ultimate = new UltimateData { name = jc.ultName, type = Parse(jc.ultType, UltimateType.Nova), effect = ultFx[ch.element] };

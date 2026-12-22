@@ -20,6 +20,13 @@ namespace Aetherweave
         public void SetMoveLevel(MoveKind k, int v) { if (k == MoveKind.Attack) atkLv = v; else if (k == MoveKind.Skill) skillLv = v; else ultLv = v; }
     }
 
+    /// <summary>The form a hero with several forms (shifts) shows as: his card, and the form chosen on it.</summary>
+    [Serializable]
+    public class FormPick
+    {
+        public string card, form;
+    }
+
     [Serializable]
     public class WeaponItem
     {
@@ -155,6 +162,8 @@ namespace Aetherweave
 
         // ascension, weapons, relics, rebates, login
         public List<PurchaseCount> totems = new List<PurchaseCount>();
+        /// <summary>Shifts: the form each multi-form hero shows as (see Game.ActiveForm).</summary>
+        public List<FormPick> formPicks = new List<FormPick>();
         public int totem3, totem4, totem5;
         public int spare3, spare4, spare5;   // of those, Totems from duplicates of fully ascended heroes: the Totem Hall trades these
         public int fangCrystals, moonglints, forgeRebate;

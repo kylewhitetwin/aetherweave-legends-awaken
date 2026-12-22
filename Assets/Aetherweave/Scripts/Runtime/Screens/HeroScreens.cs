@@ -139,7 +139,7 @@ namespace Aetherweave
         static int Count(Func<CharacterData, bool> f)
         {
             int n = 0;
-            foreach (var c in Game.DB.characters) if (c != null && f(c)) n++;
+            foreach (var c in Game.DB.characters) if (c != null && Game.CardFace(c) && f(c)) n++;
             return n;
         }
 
@@ -178,7 +178,7 @@ namespace Aetherweave
             HeroFilter.Panel(content, Rebuild, true, c => true);
 
             var list = new List<CharacterData>();
-            foreach (var c in Game.DB.characters) if (c != null && HeroFilter.Match(c, true)) list.Add(c);
+            foreach (var c in Game.DB.characters) if (c != null && Game.CardFace(c) && HeroFilter.Match(c, true)) list.Add(c);   // one card per hero (shifts)
             list.Sort(HeroFilter.Compare);
             HeroDetailScreen.Browse = new List<string>();
             foreach (var c in list) HeroDetailScreen.Browse.Add(c.id);
@@ -225,8 +225,18 @@ namespace Aetherweave
         {
             var l = new List<string>();
             if (back == ScreenId.Team) { foreach (var oc in Game.OwnedCharacters()) l.Add(oc.id); }
-            else if (Browse != null && Browse.Contains(c.id)) l.AddRange(Browse);
+            else if (Browse != null && Browse.Exists(b => { var bc = Game.DB.Character(b); return bc != null && bc.FormGroup == c.FormGroup; })) l.AddRange(Browse);
             else foreach (var ac in Game.DB.characters) if (ac != null) l.Add(ac.id);
+            // shifts: one stop per card, as the form he shows now (this page's form stands in for its card)
+            for (int i = 0; i < l.Count; i++)
+            {
+                var lc = Game.DB.Character(l[i]);
+                if (lc == null) continue;
+                if (lc.FormGroup == c.FormGroup) l[i] = c.id;
+                else { var af = Game.ActiveForm(lc.FormGroup); if (af != null) l[i] = af.id; }
+            }
+            var seen = new HashSet<string>();
+            l.RemoveAll(id => !seen.Add(id));
             // the arrows only step between recruited heroes
             l.RemoveAll(id => id != c.id && Game.Owned(id) == null);
             return l;
@@ -309,6 +319,28 @@ namespace Aetherweave
             base.OnClose();
         }
 
+        void FormSwitch()
+        {
+            var forms = Game.OwnedForms(c.FormGroup);
+            if (forms.Count < 2) return;
+            float w = Mathf.Min(150f, 600f / forms.Count);
+            float x0 = 350f - w * forms.Count / 2f;
+            for (int i = 0; i < forms.Count; i++)
+            {
+                var f = forms[i];
+                bool on = f == c;
+                string label = !string.IsNullOrEmpty(f.formLabel) ? f.formLabel : f.ShortName;
+                var b = UI.Button(root, label, () =>
+                {
+                    if (f == c) return;
+                    Game.SetForm(f);
+                    AudioManager.I.Sfx("click");
+                    Open(f);
+                }, on ? BtnStyle.Gold : BtnStyle.Dark, 20);
+                UI.Place(b.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(x0 + i * w + 2, -104), new Vector2(w - 4, 44));
+            }
+        }
+
         public HeroDetailScreen(CharacterData c) { this.c = c; tab = StartTab; StartTab = 0; back = BackTo; BackTo = ScreenId.Heroes; }
 
         public override void Build()
@@ -370,6 +402,9 @@ namespace Aetherweave
             var view = UI.Button(frame.transform, "View art", () => ArtViewer.Show(c, cos), BtnStyle.Dark, 20);
             if (framed) UI.Place(view.GetComponent<RectTransform>(), new Vector2(Widgets.FrameWindow.z, Widgets.FrameWindow.y), new Vector2(1, 0), new Vector2(-8, 8), new Vector2(150, 48));   // inside the window, clear of the nameplate
             else UI.Place(view.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-14, 16), new Vector2(150, 48));
+            // shifts: a hero with several owned forms switches between them here (one card, one bond); the chosen
+            // form is the one on teams, in the hero list and walking the Lodge
+            if (own) FormSwitch();
             // previous / next hero in the list you came from
             // idle motion on the art (the inner image breathes inside the frame mask)
             if (art.transform.childCount > 0) art.transform.GetChild(0).gameObject.AddComponent<IdleBreath>();
