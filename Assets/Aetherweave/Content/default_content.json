@@ -1121,6 +1121,42 @@
      "name": "Vampire"
     }
    ]
+  },
+  {
+   "id": "kemmet",
+   "name": "Kemmet Lastlight",
+   "title": "Judge of the Final Hour",
+   "rarity": 5,
+   "element": "arcane",
+   "role": "Controller",
+   "weapon": "Scales of the Last Hour",
+   "personality": "Cool",
+   "quote": "Weighs every heart, forgives most of them, and remembers all of them.",
+   "skillName": "Sentence of Silence",
+   "skillType": "hinder",
+   "ultName": "Weighing of the Heart",
+   "ultType": "stasis",
+   "limited": true,
+   "voicePitch": 0.78,
+   "tapLines": [
+    "Your heart is light today, Weaver. Good. Keep it that way.",
+    "I judge souls, not people. You can relax.",
+    "The feather on my scale? A reminder. Everything weighs less than you fear.",
+    "A thousand years of night shifts. This is my first holiday."
+   ],
+   "greetings": [
+    "Morning already? The Hall has no mornings. I could get used to them.",
+    "Good afternoon, Weaver. The sun is very loud here. I approve, quietly.",
+    "Evening. My hour is coming. Sit with me while the light goes.",
+    "It's late, Weaver. I keep the last hour; you keep the first. Sleep."
+   ],
+   "outfit": "#0d0d12",
+   "outfit2": "#5b2a86",
+   "reach": "Ranged",
+   "skillRow": "Snipe",
+   "costumes": [],
+   "ultJudge": 0.5,
+   "ultJudgeBonus": 0.5
   }
  ],
  "enemies": [
@@ -10128,6 +10164,22 @@
    "endDate": "2027-01-20"
   },
   {
+   "id": "weighing",
+   "name": "The Night of the Weighing",
+   "subtitle": "Limited · Kemmet rate-up",
+   "image": "banner_kemmet",
+   "featured5": "kemmet",
+   "featured4": [
+    "noct",
+    "ishan",
+    "lumen"
+   ],
+   "limited": true,
+   "startDate": "2027-01-21",
+   "endDate": "2027-02-17",
+   "weapon": "sig_kemmet"
+  },
+  {
    "id": "std",
    "name": "Sunweaver Chronicle",
    "subtitle": "Standard · Permanent",
@@ -14160,6 +14212,30 @@
    "desc": "A 3-star weapon for the Specialist class.",
    "pool": true,
    "icon": "wpn_g_hatchet"
+  },
+  {
+   "id": "sig_kemmet",
+   "name": "Scales of the Last Hour",
+   "rarity": 5,
+   "type": "Staff",
+   "atk": 60,
+   "mods": [
+    {
+     "kind": "SPD",
+     "value": 6.0
+    },
+    {
+     "kind": "UltPower",
+     "value": 0.2
+    }
+   ],
+   "owner": "kemmet",
+   "cls": "Controller",
+   "any": false,
+   "bestFor": "Best for Kemmet: speed so his slows land first, and ultimate power for a heavier Weighing of the Heart.",
+   "desc": "Kemmet's signature scales: a red glass heart on one pan, a white feather on the other.",
+   "pool": false,
+   "icon": "wpn_sig_kemmet"
   }
  ],
  "weaponBanner": {

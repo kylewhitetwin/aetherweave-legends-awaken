@@ -254,6 +254,16 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   for(int k=0;k<600;k++){ wp.pity5=db.gacha.hardPity-1; var r=Gacha.Roll(db,sb,wp,wr); if(r.hero==null||r.hero.rarity!=5) continue; n5++; if(r.hero.id=="tezca"){hits++; miss=0;} else { miss++; maxMiss=Math.Max(maxMiss,miss);} }
   Check(n5==600 && maxMiss<=1 && Math.Abs(hits*100/n5-67)<=5,"wishlist: 50/50, then guaranteed (wish "+(hits*100/n5)+"% of 5-stars, never two misses in a row)");
   wp.wish="nobody"; Check(Gacha.WishHero(db,wp)==null,"an unknown wishlist pick is ignored");
+  // a banner with a start date stays hidden until then, and its featured weapon takes the Fangforge while it runs (Kemmet, 21 Jan 2027)
+  CH["kemmet"].limited=true; WP["sig_kemmet"].inGachaPool=false;
+  var kemB=new BannerData{id="weightest",name="Weighing",limited=true,startDate="2027-01-21",endDate="2027-02-17",featured5=CH["kemmet"],featuredWeapon=WP["sig_kemmet"]}; db.gacha.banners.Add(kemB);
+  GachaConfig.Clock=()=>new DateTime(2027,1,20,23,0,0);
+  Check(GachaConfig.Upcoming(kemB) && !db.gacha.OpenBanners().Contains(kemB) && db.gacha.WeaponRateUp5==WP["sig_tezca"] && !Gacha.Pool(db,5).Contains(CH["kemmet"]),"before its start date Kemmet's banner is hidden and the Fangforge still features Tezca's claws");
+  GachaConfig.Clock=()=>new DateTime(2027,1,21,0,5,0);
+  Check(db.gacha.OpenBanners().Contains(kemB) && db.gacha.WeaponRateUp5==WP["sig_kemmet"] && !Gacha.Pool(db,5).Contains(CH["kemmet"]) && !Weapons.Pool(5).Contains(WP["sig_kemmet"]),"on 21 Jan it opens and the Fangforge features the Scales of the Last Hour");
+  GachaConfig.Clock=()=>new DateTime(2027,2,18,0,5,0);
+  Check(!db.gacha.OpenBanners().Contains(kemB) && Gacha.Pool(db,5).Contains(CH["kemmet"]) && db.gacha.WeaponRateUp5==null,"after 17 Feb it closes and Kemmet joins the standard banner");
+  db.gacha.banners.Remove(kemB); CH["kemmet"].limited=false; WP["sig_kemmet"].inGachaPool=true;
   db.gacha.banners.Remove(dawnB); GachaConfig.Clock=()=>DateTime.Now; CH["tezca"].limited=false; WP["sig_tezca"].inGachaPool=true; }
 { // the Armory: duplicates stay as copies, forging, Temper Stones, melding
   var AS=Game.Save; AS.weapons.Clear(); AS.forgeEmbers=0; AS.temper3=AS.temper4=AS.temper5=0;
@@ -293,8 +303,9 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   var seen=new HashSet<string>(); bool uniq=true; foreach(var ct in Citizens.All){ if(!seen.Add(ct.key)||!seen.Add("n:"+ct.name)) uniq=false; }
   Check(uniq && Citizens.Lines(Citizens.Get("soldier_puma"),false).Length>0,"citizen keys and names are unique and everyone has something to say"); }
 { // recorded voice lines: 13 clips per hero, and the text that plays each one
-  int missing=0; foreach(var id in CH.Keys) foreach(var k in VoiceLines.Kinds) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/"+VoiceLines.Path(id,k)+".mp3")) missing++;
-  Check(CH.Count>=29 && missing==0 && VoiceLines.Kinds.Length==13,"every hero has his 13 recorded lines ("+CH.Count+" heroes, "+missing+" missing)");
+  var awaiting=new HashSet<string>{"kemmet"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
+  int missing=0; foreach(var id in CH.Keys) if(!awaiting.Contains(id)) foreach(var k in VoiceLines.Kinds) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/"+VoiceLines.Path(id,k)+".mp3")) missing++;
+  Check(CH.Count>=29 && missing==0 && VoiceLines.Kinds.Length==13,"every hero has his 13 recorded lines ("+CH.Count+" heroes, "+missing+" missing; awaiting recording: "+string.Join(", ",awaiting)+")");
   var vh=ScriptableObject.CreateInstance<CharacterData>(); vh.id="elden"; vh.personality=Personality.Princely;
   vh.tapLines=new List<string>{"a","b","Sixty years I've kept the Archive. The Archive, I suspect, keeps me.","d"};
   db.greetings.Add(new PersonalityGreeting{personality=Personality.Cute,morning="Good morning, Weaver! I was up before the sun. Almost.",afternoon="x",evening="y",night="z"});
@@ -417,5 +428,17 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var d2=Fight3(new[]{"hector"},new[]{"cinderbat"},8); var bat2=d2.enemies[0]; bat2.hp=bat2.maxHp*0.3f; bat2.burnStacks=1; bat2.burnTurns=3; bat2.burnDmg=0.0001f; float before2=bat2.hp; d2.EnemyAct(bat2); float healHot=bat2.hp-before2;
   Check(healCold>0 && healHot<healCold*0.6f,"a burning Cinder Bat drains about half as much ("+(int)healHot+" vs "+(int)healCold+")");
   Check(cfg.DescribeSkill(CH["durgan"].skill).Contains("Burn") && cfg.DescribeUltimate(CH["hildergrant"].ultimate).Contains("Burn"),"Durgan's and Hildergrant's texts mention Burn");
+}
+// Kemmet's judgment (owner-kept twist): his Stasis ultimate hits judged enemies (under half HP) harder and paralyzes them
+{ Func<int,BattleEngine> KF=(sd)=>{ var st=new StageData(); st.level=25; st.waves=new List<EnemyWave>(); var wv=new EnemyWave(); wv.enemies.Add(EN["sungolem"]); wv.enemies.Add(EN["sungolem"]); st.waves.Add(wv);
+    var tm=new List<HeroEntry>{ new HeroEntry{character=CH["kemmet"],stats=Game.BaseStats(CH["kemmet"],cfg,30,0,0),slot=0} }; var eg=new BattleEngine(st,tm,cfg,sd); eg.NextWave(); return eg; };
+  float dLow=0, dHigh=0; bool judgedOk=true;
+  for(int k=0;k<30;k++){ var kb=KF(70+k); var lo=kb.enemies[0]; var hi=kb.enemies[1]; lo.hp=lo.maxHp*0.45f; hi.hp=hi.maxHp; float l0=lo.hp, h0=hi.hp;
+    var km=kb.heroes[0]; km.energy=cfg.ultimateCost; var kev=kb.HeroAct(km,ActionKind.Ultimate,null);
+    dLow+=l0-lo.hp; dHigh+=h0-hi.hp;
+    if(!(kev.Exists(x=>x.text=="Judged"&&x.target==lo) && !kev.Exists(x=>x.text=="Judged"&&x.target==hi) && (lo.dead||lo.paralyzed>=cfg.judgeParalyzeTurns) && hi.paralyzed==0)) judgedOk=false; }
+  Check(judgedOk,"Weighing of the Heart judges and paralyzes only the enemy under half HP");
+  Check(dLow>dHigh*1.35f,"judged enemies take about +50% ("+(int)(dLow/30)+" vs "+(int)(dHigh/30)+" a cast)");
+  Check(cfg.DescribeUltimate(CH["kemmet"].ultimate).Contains("judged"),"Kemmet's ultimate text explains the judgment");
 }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

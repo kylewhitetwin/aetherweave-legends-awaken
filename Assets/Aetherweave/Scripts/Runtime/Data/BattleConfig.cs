@@ -99,6 +99,8 @@ namespace Aetherweave
         public float poisonPower = 0.6f;
         public int poisonTurns = 3;
         public int paralyzeTurns = 2;
+        [Tooltip("Turns of paralysis on an enemy judged by a Stasis ultimate (Kemmet).")]
+        public int judgeParalyzeTurns = 1;
         [Header("Seal (owner, 21 Dec)")]
         [Tooltip("Turns a seal lasts, counted in the sealed unit's own turns. Re-sealing refreshes it, it doesn't stack.")]
         public int sealTurns = 2;
@@ -465,11 +467,18 @@ namespace Aetherweave
             return "";
         }
 
+        /// <summary>Kemmet's judgment on a Stasis ultimate.</summary>
+        public string JudgeText(UltimateData u)
+        {
+            if (u == null || u.judgeBelow <= 0f || u.type != UltimateType.Stasis) return "";
+            return " Enemies under " + Pct(u.judgeBelow) + " HP are judged: " + (u.judgeBonus > 0 ? "+" + Pct(u.judgeBonus) + " damage from it, and " : "") + "paralyzed for " + judgeParalyzeTurns + (judgeParalyzeTurns == 1 ? " turn." : " turns.");
+        }
+
         public string DescribeUltimate(UltimateData u)
         {
             if (!string.IsNullOrEmpty(u.description)) return u.description;
             string b = DescribeUltimateBase(u);
-            string seal = (u.sealTurns > 0 ? " Seals every enemy hit for " + u.sealTurns + (u.sealTurns == 1 ? " turn." : " turns.") : "") + Extras(u.cleanse, u.ward) + BurnText(u.burn);
+            string seal = (u.sealTurns > 0 ? " Seals every enemy hit for " + u.sealTurns + (u.sealTurns == 1 ? " turn." : " turns.") : "") + Extras(u.cleanse, u.ward) + BurnText(u.burn) + JudgeText(u);
             if (seal == "") return b;
             int at = b.LastIndexOf(" Needs ");
             return at >= 0 ? b.Substring(0, at) + seal + b.Substring(at) : b + seal;
