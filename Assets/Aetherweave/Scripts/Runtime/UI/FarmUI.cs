@@ -48,8 +48,9 @@ namespace Aetherweave
                 var dd = d;
                 var row = Widgets.Row(m, 66, 14);
                 int can = Farm.CanCook(d);
+                Pic(row, Farm.DishArt(d), 62);
                 var t = UI.Text(row, "<b>" + d.name + "</b>  (" + Farm.Count(Farm.DishId(d.id)) + ")\n<size=18>" + Ingredients(d) + "  →  " + Effect(d) + "</size>", 22, UI.Ink, TextAnchor.MiddleLeft);
-                UI.Size(t, 700, 66);
+                UI.Size(t, 640, 66);
                 int n = Mathf.Min(can, Farm.CookBatch);
                 var b = UI.Button(row, n > 1 ? "Cook ×" + n : "Cook", () =>
                 {
@@ -100,7 +101,8 @@ namespace Aetherweave
                 shown++;
                 var cc = c;
                 var row = Widgets.Row(parent, 60, 14);
-                UI.Size(UI.Text(row, "<b>" + c.name + "</b>  ×" + have + "  ·  " + Farm.SellPrice(c) + " gold each", 22, ink, TextAnchor.MiddleLeft), 620, 60);
+                Pic(row, Farm.CropArt(c), 56);
+                UI.Size(UI.Text(row, "<b>" + c.name + "</b>  ×" + have + "  ·  " + Farm.SellPrice(c) + " gold each", 22, ink, TextAnchor.MiddleLeft), 560, 60);
                 UI.Size(UI.Button(row, "Sell 1", () => Sell(cc, 1, refresh), BtnStyle.Dark, 22), 160, 56);
                 UI.Size(UI.Button(row, "Sell all", () => Sell(cc, have, refresh), BtnStyle.Gold, 22), 180, 56);
             }
@@ -118,7 +120,8 @@ namespace Aetherweave
                 bool sale = Farm.SeedOnSale(c);
                 int price = Farm.SeedPrice(c);
                 string label = "<b>" + c.name + " seed</b>  (" + Farm.Count(Farm.SeedId(c.id)) + ")  ·  " + (sale ? price + " gold" : "from account level " + c.seedLevel);
-                UI.Size(UI.Text(row, label, 22, sale ? ink : UI.Mute, TextAnchor.MiddleLeft), 620, 60);
+                Pic(row, Farm.CropArt(c), 56);
+                UI.Size(UI.Text(row, label, 22, sale ? ink : UI.Mute, TextAnchor.MiddleLeft), 560, 60);
                 foreach (int n in new[] { 1, 5 })
                 {
                     int count = n;
@@ -147,6 +150,15 @@ namespace Aetherweave
         }
 
         // ---------- feeding a hero ----------
+
+        /// <summary>A small picture at the start of a row (nothing when the art isn't there).</summary>
+        public static void Pic(RectTransform row, Sprite s, float size)
+        {
+            if (s == null) return;
+            var im = UI.Image(row, Color.white, s, "Pic");
+            im.preserveAspect = true; im.raycastTarget = false;
+            UI.Size(im, size, size);
+        }
 
         public static int DishCount()
         {
@@ -203,6 +215,7 @@ namespace Aetherweave
                     if (after != null) after();
                 }, isFav ? BtnStyle.Gold : BtnStyle.Dark, 22);
                 UI.Size(b, -1, 62);
+                UI.IconLabel(b, Farm.DishArt(d), 54);
             }
             if (shown == 0) GameRoot.ModalText(m, "You have no dishes. Grow crops in the Chinampa Fields and cook them in the Kitchen.", 22, UI.Ink);
             Close(m);

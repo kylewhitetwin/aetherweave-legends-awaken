@@ -313,6 +313,18 @@ namespace Aetherweave
         // items
         // =====================================================================
 
+        static readonly Dictionary<string, Sprite> art = new Dictionary<string, Sprite>();
+        /// <summary>Farm art from Resources/Farm (crop_maize, dish_atole, seed_bag, seed_rare, ui_farm...), or null.</summary>
+        public static Sprite Art(string key)
+        {
+            if (string.IsNullOrEmpty(key)) return null;
+            Sprite sp;
+            if (!art.TryGetValue(key, out sp)) art[key] = sp = Resources.Load<Sprite>("Farm/" + key);
+            return sp;
+        }
+        public static Sprite CropArt(CropDef c) { return c != null ? Art("crop_" + c.id) : null; }
+        public static Sprite DishArt(DishDef d) { return d != null ? Art("dish_" + d.id) : null; }
+
         public static int Count(string id) { foreach (var p in S.farmItems) if (p.id == id) return p.count; return 0; }
         public static void Add(string id, int n)
         {

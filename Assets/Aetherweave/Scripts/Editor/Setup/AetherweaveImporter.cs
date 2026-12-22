@@ -22,6 +22,9 @@ namespace Aetherweave.EditorTools
         /// <summary>The generic townsfolk (Full and Portraits), loaded at run time by Data/Citizens.cs.</summary>
         public const string CitizenRoot = "Assets/Aetherweave/Resources/Citizens";
 
+        /// <summary>Chinampa Fields art (crop_, dish_, seed_ icons and ui_farm, 256 px), loaded at run time by Farm.Art.</summary>
+        public const string FarmRoot = "Assets/Aetherweave/Resources/Farm";
+
         /// <summary>The heroes' recorded voice lines (Voice/Lines/<hero>/<hero>_<kind>.mp3), loaded one at a time by Core/VoiceLines.cs.</summary>
         /// <summary>The heroes' side profiles (Resources/Sides/&lt;hero&gt;_{full,bust}_{l,r}.png; Tools/art/side_import.py).</summary>
         public const string SideRoot = "Assets/Aetherweave/Resources/Sides";
@@ -122,7 +125,7 @@ namespace Aetherweave.EditorTools
                 mt.textureCompression = TextureImporterCompression.Compressed;
                 return;
             }
-            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(CostumeRoot) && !assetPath.StartsWith(CitizenRoot) && !assetPath.StartsWith(SideRoot)) return;
+            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(CostumeRoot) && !assetPath.StartsWith(CitizenRoot) && !assetPath.StartsWith(SideRoot) && !assetPath.StartsWith(FarmRoot)) return;
             var ti = (TextureImporter)assetImporter;
             ApplySettings(ti, assetPath);
         }
@@ -154,7 +157,7 @@ namespace Aetherweave.EditorTools
                 ti.textureCompression = TextureImporterCompression.Uncompressed;
                 ti.maxTextureSize = 1024;
             }
-            else ti.maxTextureSize = path.StartsWith(GalleryRoot) ? 4096 : path.StartsWith(CitizenRoot) || path.StartsWith(SideRoot) ? 1024 : 2048;   // reference sheets keep their detail
+            else ti.maxTextureSize = path.StartsWith(FarmRoot) ? 256 : path.StartsWith(GalleryRoot) ? 4096 : path.StartsWith(CitizenRoot) || path.StartsWith(SideRoot) ? 1024 : 2048;   // reference sheets keep their detail
         }
 
         /// <summary>Makes any sprite usable as a faded portrait (Read/Write on, uncompressed). Used by the Character Lab.</summary>

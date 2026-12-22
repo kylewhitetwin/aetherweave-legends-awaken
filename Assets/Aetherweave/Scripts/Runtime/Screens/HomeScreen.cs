@@ -92,6 +92,8 @@ namespace Aetherweave
             UI.Place(b.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 24), new Vector2(UI.Phone ? 420 : 380, h));   // bottom left: the right-hand stack would reach the menu card
             var t = b.GetComponentInChildren<Text>(true);
             if (t != null) { t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = t.fontSize; }
+            var farmArt = Farm.Art("ui_farm");
+            if (farmArt != null) UI.IconLabel(b, farmArt, h - 10);   // the painted raft, like the sun crest on the buttons opposite
         }
 
         void BuildCorner()

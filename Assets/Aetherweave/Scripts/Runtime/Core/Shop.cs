@@ -121,6 +121,12 @@ namespace Aetherweave
         public static Sprite Icon(ShopItem i)
         {
             if (i == null) return null;
+            switch (i.kind)   // the farm's painted icons (Resources/Farm) over the content's old tonic art
+            {
+                case ShopItemKind.XpTonic: { var a = Farm.Art("dish_atole"); if (a != null) return a; break; }
+                case ShopItemKind.FarmSeeds: { var a = Farm.Art("seed_bag"); if (a != null) return a; break; }
+                case ShopItemKind.RareSeeds: { var a = Farm.Art("seed_rare"); if (a != null) return a; break; }
+            }
             if (i.icon != null || i.kind != ShopItemKind.Costume || string.IsNullOrEmpty(i.costume) || Game.DB == null) return i.icon;
             int slash = i.costume.IndexOf('/');
             var c = slash > 0 ? Game.DB.Character(i.costume.Substring(0, slash)) : null;
