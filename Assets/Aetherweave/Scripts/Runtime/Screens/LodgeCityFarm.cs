@@ -14,12 +14,13 @@ namespace Aetherweave
     {
         /// <summary>Where the next Lodge visit starts (set when you come back from the farm view); used once.</summary>
         public static Vector3? ArriveAt;
-        public static readonly Vector3 FarmArrival = new Vector3(205f, -1.15f, -10.1f);
+        /// <summary>The field's south edge by the farm's dock, wherever the fields sit (from the canoe's landing).</summary>
+        public static Vector3 FarmArrival { get { return FarmLanding + new Vector3(4f, 0.05f, -0.5f); } }
 
         public static float HeroScale(string id) { return Scale(id); }
 
         /// <summary>Bed i's centre on the landing field: one row of ten along the old flower rows.</summary>
-        static Vector3 BedPos(int i) { return new Vector3(197.4f + i * 1.85f, -1.2f, -6f); }
+        static Vector3 BedPos(int i) { return new Vector3(FarmLanding.x - 3.6f + i * 1.85f, -1.2f, FarmLanding.z + 3.6f); }
 
         void BuildFarmPlots(Transform s)
         {
@@ -51,7 +52,7 @@ namespace Aetherweave
 
         void BuildFarmActs()
         {
-            AddAct("Tend your plots", new Vector3(206f, -1.2f, -8.4f), 4.2f, () => GameRoot.I.Navigate(ScreenId.Farm, "lodge"));
+            AddAct("Tend your plots", FarmLanding + new Vector3(5f, 0f, 1.2f), 4.2f, () => GameRoot.I.Navigate(ScreenId.Farm, "lodge"));
             AddAct("Cook in the kitchen", new Vector3(-27.5f, 0f, 42.6f), 2.6f, FarmUI.Kitchen);
             AddAct("Tianguis: sell crops, buy seeds", new Vector3(39.9f, 0f, -12f), 1.8f, () => FarmUI.Tianguis(false));
         }
