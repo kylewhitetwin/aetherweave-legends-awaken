@@ -92,6 +92,9 @@ namespace Aetherweave
                 (d.rarity == 3 ? "\n<size=19><color=#" + Hex(UI.Mute) + ">3-star weapons max out at +" + WeaponData.MaxAscension + " and stay 3-star.</color></size>" : ""), 24, UI.Ink, TextAnchor.UpperLeft);
             UI.Fill(info.rectTransform, 250, 26, 26, 150);
             info.resizeTextForBestFit = true; info.resizeTextMinSize = 15; info.resizeTextMaxSize = info.fontSize;
+            int curAsc = best.asc;
+            HeroInfoPopups.TapArea(info, () => HeroInfoPopups.ShowWeaponEffects(d, curAsc)); // tap: what each effect does
+            HeroInfoPopups.TapArea(ic, () => HeroInfoPopups.ShowWeaponEffects(d, curAsc));
 
             var row = UI.Node("Buttons", panel.transform);
             UI.Place(row, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 22), new Vector2(780, 110));

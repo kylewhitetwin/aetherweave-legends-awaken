@@ -93,6 +93,7 @@ namespace Aetherweave
                     UI.Place(fr.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -60 - i * step), new Vector2(pw, pw));
                     var pb = Widgets.PortraitBox(fr.transform, ch.portrait, Color.white);
                     UI.Fill(pb.rectTransform, 3, 3, 3, 3);
+                    HeroInfoPopups.TapArea(fr, () => HeroInfoPopups.ShowHero(ch)); // tap: class, personality and moves
                     float es = big ? 34 : 28;
                     var ei = UI.ElementIcon(fr.transform, ch.element, es);
                     UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), new Vector2(es, es));

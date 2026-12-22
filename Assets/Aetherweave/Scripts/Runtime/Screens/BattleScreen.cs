@@ -386,6 +386,11 @@ namespace Aetherweave
             sb.Append("\n\nHP <b>" + Mathf.CeilToInt(u.hp).ToString("N0") + " / " + Mathf.CeilToInt(u.maxHp).ToString("N0") + "</b>" + (u.shield > 0 ? "  ·  shield " + Mathf.CeilToInt(u.shield) : ""));
             sb.Append("\nATK " + Mathf.RoundToInt(u.Stat(StatKind.ATK)) + "  ·  DEF " + Mathf.RoundToInt(u.Stat(StatKind.DEF)) + "  ·  SPD " + Mathf.RoundToInt(u.Stat(StatKind.SPD)));
             if (u.isHero) sb.Append("\n\n<color=#e3b341><b>Class passive</b></color>\n" + ClassInfo.Passive(u.cls));
+            else if (u.enemy != null)
+            {
+                if (u.enemy.trait != MonsterTrait.None) sb.Append("\n\n<color=#e3b341><b>Trait</b></color>\n" + EnemyData.TraitText(u.enemy.trait, u.enemy.traitChance, u.enemy.traitPower));
+                if (u.isBoss) sb.Append("\n\n<color=#e3b341><b>Special · " + u.enemy.SpecialName + "</b></color>\nEvery " + Cfg.bossSpecialEvery + " turns.");
+            }
             var st = new System.Text.StringBuilder();
             if (u.taunt > 0) st.Append("\n<color=#ffe08a>Taunt</color>: enemies usually attack this fighter.");
             if (u.defending) st.Append("\n<color=#bfe4ff>Guard</color>: takes " + Mathf.RoundToInt(Cfg.defendDamageReduction * 100) + "% less damage until its next turn.");

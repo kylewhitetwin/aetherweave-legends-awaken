@@ -1447,9 +1447,12 @@ namespace Aetherweave
             }
             foreach (var kv in res)
             {
-                UI.ElementIcon(elems, kv.Key, 36);
+                var eic = UI.ElementIcon(elems, kv.Key, 36);
+                var ek = kv.Key; int en = kv.Value;
+                HeroInfoPopups.TapArea(eic, () => HeroInfoPopups.ShowTeamElement(ek, en));
                 var t = UI.Text(elems, "×" + kv.Value + (kv.Value >= 3 ? "  +" + Mathf.RoundToInt(Game.DB.battle.resonance3 * 100) + "% ATK" : kv.Value == 2 ? "  +" + Mathf.RoundToInt(Game.DB.battle.resonance2 * 100) + "% ATK" : ""), 24, UI.Ink);
                 UI.Size(t, kv.Value >= 2 ? 170 : 50, 50);
+                HeroInfoPopups.TapArea(t, () => HeroInfoPopups.ShowTeamElement(ek, en));
             }
 
             // formation: Shield Wall (3 front + 2 back) or Arrow Line (2 front + 3 back), each with its own row bonus
@@ -1463,6 +1466,8 @@ namespace Aetherweave
                 ? "Front row takes " + Mathf.RoundToInt(bcfg.shieldWallFrontReduction * 100) + "% less damage."
                 : "Back row: +" + Mathf.RoundToInt(bcfg.arrowLineBackAtk * 100) + "% ATK and +" + Mathf.RoundToInt(bcfg.arrowLineBackHealing * 100) + "% healing.", 22, UI.Mute, TextAnchor.MiddleLeft);
             UI.Size(fd, 440, 60);
+            var curForm = Game.Formation;
+            HeroInfoPopups.TapArea(fd, () => HeroInfoPopups.ShowFormation(curForm)); // tap the bonus line: the formation's card
             // "?" opens the Weaver's Codex at Teams (how rows, formations and elements work)
             var help = UI.Button(form, "?", () => TutorialCoach.ShowCodex("Teams"), BtnStyle.Dark, 26);
             UI.Size(help, 56, 52);

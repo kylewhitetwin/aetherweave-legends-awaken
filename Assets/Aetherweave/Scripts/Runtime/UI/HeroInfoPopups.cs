@@ -80,9 +80,9 @@ namespace Aetherweave
         public static void TapArea(Component c, Action onTap)
         {
             if (c == null) return;
-            var img = c.GetComponent<Image>();
-            if (img == null) { img = c.gameObject.AddComponent<Image>(); img.color = new Color(0, 0, 0, 0); }
-            img.raycastTarget = true;
+            var g = c.GetComponent<Graphic>(); // a Text or Image already catches taps; one GameObject can't hold two Graphics
+            if (g == null) { var img = c.gameObject.AddComponent<Image>(); img.color = new Color(0, 0, 0, 0); g = img; }
+            g.raycastTarget = true;
             var b = c.gameObject.AddComponent<Button>();
             b.transition = Selectable.Transition.None;
             b.onClick.AddListener(() => { if (onTap != null) onTap(); });
@@ -190,6 +190,121 @@ namespace Aetherweave
             Show("Reach", UI.GoldBright, "Rows and range", box, "Enemies stand in a front row and a back row.");
         }
 
+        // ---------- other screens (owner, 22 Dec: "all six") ----------
+
+        /// <summary>A hero at a glance (summon banners): class, personality, skill and ultimate.</summary>
+        public static void ShowHero(CharacterData c)
+        {
+            if (c == null) return;
+            var cfg = Game.DB.battle;
+            string sub = c.rarity + "-star " + ElementInfo.Name(c.element) + " " + ClassInfo.Name(c.Class) + " · " + c.personality;
+            string box = "<b>Skill · " + c.skill.name + "</b>\n<size=21>" + cfg.DescribeSkill(c.skill) + "</size>\n<b>Ultimate · " + c.ultimate.name + "</b>\n<size=21>" + cfg.DescribeUltimate(c.ultimate) + "</size>";
+            Show(c.displayName, UI.RarityColor(c.rarity), sub, box, ClassInfo.Passive(c.Class) + " " + cfg.DescribeSubclass(c), 300);
+        }
+
+        /// <summary>An enemy before or during a fight: what beats it, its trait, a boss's special.</summary>
+        public static void ShowEnemy(EnemyData e)
+        {
+            if (e == null) return;
+            var cfg = Game.DB.battle;
+            var weak = new List<string>();
+            foreach (Element a in Enum.GetValues(typeof(Element))) if (ElementInfo.Beats(a, e.element)) weak.Add(ElementInfo.Name(a));
+            string box = "<b>Weak to:</b> " + (weak.Count > 0 ? string.Join(", ", weak.ToArray()) + " (x" + cfg.advantageMultiplier.ToString("0.##") + " damage)" : "nothing") +
+                         "\n<b>Trait:</b> " + (e.trait != MonsterTrait.None ? EnemyData.TraitText(e.trait, e.traitChance, e.traitPower) : "none");
+            if (e.isBoss) box += "\n<b>Special · " + e.SpecialName + ":</b> every " + cfg.bossSpecialEvery + " turns." + (e.ultSeal ? " Once, below half HP, it seals the Ultimate of your hero with the most energy." : "");
+            Show(e.displayName, e.isBoss ? (Color)new Color32(255, 138, 120, 255) : ElementInfo.Color(e.element), (e.isBoss ? "Boss · " : "") + ElementInfo.Name(e.element), box,
+                 string.IsNullOrEmpty(e.description) ? "Seal a monster to switch off its trait and special for a while." : e.description, e.isBoss ? 190 : 132);
+        }
+
+        /// <summary>A formation's rows and their bonuses (Build Team).</summary>
+        public static void ShowFormation(Formation f)
+        {
+            var cfg = Game.DB.battle;
+            int front = BattleConfig.FrontCount(f);
+            var bonus = new List<string>();
+            if (f == Formation.ShieldWall) bonus.Add("Front row takes " + Mathf.RoundToInt(cfg.shieldWallFrontReduction * 100) + "% less damage");
+            else
+            {
+                if (cfg.arrowLineBackAtk > 0) bonus.Add("+" + Mathf.RoundToInt(cfg.arrowLineBackAtk * 100) + "% ATK");
+                if (cfg.arrowLineBackHealing > 0) bonus.Add("+" + Mathf.RoundToInt(cfg.arrowLineBackHealing * 100) + "% healing");
+                if (cfg.arrowLineBackSkillPower > 0) bonus.Add("+" + Mathf.RoundToInt(cfg.arrowLineBackSkillPower * 100) + "% skill and ultimate power");
+                if (cfg.arrowLineBackStartEnergy > 0) bonus.Add("+" + cfg.arrowLineBackStartEnergy + " starting energy");
+                if (cfg.arrowLineBackSpd > 0) bonus.Add("+" + cfg.arrowLineBackSpd + " SPD");
+                if (cfg.arrowLineBackCrit > 0) bonus.Add("+" + Mathf.RoundToInt(cfg.arrowLineBackCrit * 100) + "% crit rate");
+                if (bonus.Count > 0) bonus[0] = "Back row: " + bonus[0];
+            }
+            string box = "<b>" + front + " front, " + (5 - front) + " back</b>\n" + string.Join(", ", bonus.ToArray()) + ".";
+            Show(f == Formation.ShieldWall ? "Shield Wall" : "Arrow Line", UI.GoldBright, "Formation", box,
+                 "Melee attacks hit the front row first; the back row is safer. Put Guardians in front and healers and casters behind.");
+        }
+
+        /// <summary>An element in your team: how many share it and the bonus it gives.</summary>
+        public static void ShowTeamElement(Element e, int count)
+        {
+            var cfg = Game.DB.battle;
+            float b = count >= 3 ? cfg.resonance3 : count == 2 ? cfg.resonance2 : 0f;
+            string box = "<b>" + count + " " + ElementInfo.Name(e) + (count == 1 ? " hero" : " heroes") + "</b>\n" + (b > 0 ? "They each get +" + Mathf.RoundToInt(b * 100) + "% ATK." : "No bonus yet: a second one gives +" + Mathf.RoundToInt(cfg.resonance2 * 100) + "% ATK.");
+            Show(ElementInfo.Name(e), ElementInfo.Color(e), "Team element bonus", box,
+                 "2 heroes of one element: +" + Mathf.RoundToInt(cfg.resonance2 * 100) + "% ATK each; 3 or more: +" + Mathf.RoundToInt(cfg.resonance3 * 100) + "%. Pick elements that beat the stage's enemies, too.");
+        }
+
+        /// <summary>A currency in the top bar: what it's for and where it comes from.</summary>
+        public static void ShowCurrency(string which)
+        {
+            string title, box, foot;
+            switch (which)
+            {
+                case "stamina":
+                    title = "Stamina";
+                    box = "<b>" + Account.Stamina + " / " + Account.MaxStamina + "</b>" + (Account.SecondsToFull > 0 ? "  ·  full in " + Mathf.CeilToInt(Account.SecondsToFull / 60f) + " min" : "  ·  full") + "\nCampaign and event battles cost stamina.";
+                    foot = "It refills by itself, 1 point every " + Game.DB.staminaRegenMinutes.ToString("0.#") + " minutes. Tap the stamina counter for more ways to refill it.";
+                    break;
+                case "gems":
+                    title = "Aether Gems";
+                    box = "<b>" + Game.Save.gems.ToString("N0") + "</b>\nSpent on hero summons and in the Shop.";
+                    foot = "Earned from first clears and stars in the campaign, story chapters, daily missions, the daily login, trials and events.";
+                    break;
+                default:
+                    title = "Gold";
+                    box = "<b>" + Game.Save.gold.ToString("N0") + "</b>\nSpent on leveling attacks, skills and ultimates, and in the Shop.";
+                    foot = "Earned from every battle you win.";
+                    break;
+            }
+            Show(title, UI.GoldBright, "Currency", box, foot);
+        }
+
+        /// <summary>What each of a weapon's effects does (the Armory).</summary>
+        public static void ShowWeaponEffects(WeaponData d, int asc)
+        {
+            if (d == null) return;
+            var lines = new List<string>();
+            lines.Add("<b>ATK +" + d.Atk(asc) + "</b>  <size=20>added to the wielder's attack</size>");
+            foreach (var m in d.mods) lines.Add("<b>" + ModInfo.Text(m.kind, m.value * d.Scale(asc)) + "</b>  <size=20>" + ModMeaning(m.kind) + "</size>");
+            Show(d.displayName, UI.RarityColor(d.rarity), d.rarity + "-star weapon · +" + asc, string.Join("\n", lines.ToArray()),
+                 (d.IsSignature ? "A signature weapon: only its own hero can wield it." : d.WielderText + ".") + " Forging raises every number.", 40 + 44 * lines.Count);
+        }
+
+        /// <summary>One effect kind in plain words.</summary>
+        public static string ModMeaning(ModKind k)
+        {
+            switch (k)
+            {
+                case ModKind.HPPct: return "more max HP";
+                case ModKind.ATKPct: return "hits harder";
+                case ModKind.DEFPct: return "takes less from every hit";
+                case ModKind.SPD: return "acts earlier in each round";
+                case ModKind.CritRate: return "more hits become critical hits";
+                case ModKind.CritDamage: return "critical hits hit harder";
+                case ModKind.StartEnergy: return "starts each battle closer to his ultimate";
+                case ModKind.SkillPower: return "his skill hits (or heals) harder";
+                case ModKind.UltPower: return "his ultimate hits (or heals) harder";
+                case ModKind.Healing: return "his heals restore more";
+                case ModKind.DamageReduction: return "takes less damage from everything";
+                case ModKind.StatusChance: return "his statuses land more often and poison hits harder";
+            }
+            return "";
+        }
+
         static string Cap(string s) { return string.IsNullOrEmpty(s) ? s : char.ToUpperInvariant(s[0]) + s.Substring(1); }
 
         /// <summary>What each class does, in a few words.</summary>
@@ -209,7 +324,10 @@ namespace Aetherweave
             return "";
         }
 
-        static void Show(string title, Color titleColor, string subtitle, string box, string foot)
+        /// <summary>The shared pop-up card: title, subtitle, a boxed answer and a footnote (other screens use it too).</summary>
+        public static void Card(string title, Color titleColor, string subtitle, string box, string foot, float boxHeight = 132) { Show(title, titleColor, subtitle, box, foot, boxHeight); }
+
+        static void Show(string title, Color titleColor, string subtitle, string box, string foot, float boxHeight = 132)
         {
             var m = GameRoot.I.Modal(760);
             // tapping outside the card closes it too
@@ -220,7 +338,7 @@ namespace Aetherweave
             var sub = UI.Text(m, subtitle, 24, UI.Mute, TextAnchor.MiddleCenter, false, FontStyle.Italic);
             UI.Size(sub, -1, 34);
             var panel = UI.Panel(m, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.6f));
-            UI.Size(panel, -1, 132);
+            UI.Size(panel, -1, boxHeight);
             var bt = UI.Text(panel.transform, box, 24, UI.Ink, TextAnchor.MiddleLeft);
             UI.Fill(bt.rectTransform, 20, 10, 20, 10);
             var f = UI.Text(m, foot, 21, UI.Mute, TextAnchor.UpperLeft);

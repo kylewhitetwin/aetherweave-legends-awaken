@@ -295,7 +295,7 @@ namespace Aetherweave
             stBtn.transition = Selectable.Transition.None;
             stBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); StaminaUI.ShowDropdown(stSeg); });
             if (phone) UI.TouchPad(stSeg, 6);
-            LongPress.Add(stSeg, () => CurrencyTip(stSeg, "Stamina · " + Account.Stamina + "/" + Account.MaxStamina + (Account.SecondsToFull > 0 ? " · full in " + Duration(Account.SecondsToFull) : " · full")));
+            LongPress.Add(stSeg, () => HeroInfoPopups.ShowCurrency("stamina")); // hold: what stamina is for (owner, 22 Dec)
             // the stamina number carries a small second line (Full, or the time to the next point)
             staminaText.verticalOverflow = VerticalWrapMode.Overflow;
             staminaText.lineSpacing = 0.8f;
@@ -306,14 +306,14 @@ namespace Aetherweave
             var gBtn = gemSeg.gameObject.AddComponent<Button>();
             gBtn.transition = Selectable.Transition.None;
             gBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
-            LongPress.Add(gemSeg, () => CurrencyTip(gemSeg, "Aether Gems · " + Game.Save.gems.ToString("N0")));
+            LongPress.Add(gemSeg, () => HeroInfoPopups.ShowCurrency("gems"));
             Divider(strip.transform);
             RectTransform goldSeg;
             goldText = Segment(strip.transform, UI.GoldIcon, UI.Gold, out goldSeg);
             var gdBtn = goldSeg.gameObject.AddComponent<Button>();
             gdBtn.transition = Selectable.Transition.None;
             gdBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
-            LongPress.Add(goldSeg, () => CurrencyTip(goldSeg, "Gold · " + Game.Save.gold.ToString("N0")));
+            LongPress.Add(goldSeg, () => HeroInfoPopups.ShowCurrency("gold"));
             // settings (sound lives inside): a drawn gear, in the old sound button's spot
             var gear = UI.Button(row, null, ShowSettings, BtnStyle.Dark);
             UI.Size(gear, phone ? 122 : 70, phone ? 122 : 70);

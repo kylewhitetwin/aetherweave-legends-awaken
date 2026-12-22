@@ -78,6 +78,8 @@ namespace Aetherweave
                     UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), new Vector2(26, 26));
                     var nt = UI.Text(cell, (e.isBoss ? "<color=#ff8a7a>BOSS</color> " : "") + e.displayName, 16, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
                     UI.Place(nt.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(e.isBoss ? 150 : 116, 40));
+                    var en = e;
+                    HeroInfoPopups.TapArea(fr, () => HeroInfoPopups.ShowEnemy(en)); // tap: its weakness, trait and special
                 }
             // your team's power against the stage's recommended power: green when ready, amber when close, red when under
             int tp = Game.TeamPower(), rp = s.RecommendedPower;
