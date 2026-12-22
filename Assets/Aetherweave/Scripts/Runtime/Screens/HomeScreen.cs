@@ -85,7 +85,7 @@ namespace Aetherweave
         /// <summary>Bottom left: Chinampa Fields (the farm view), with the harvests ready.</summary>
         void FarmButton()
         {
-            if (!Unlocks.Has(Feature.Interact)) return;   // the farm opens with the lodge
+            if (!Unlocks.Has(Feature.Weapons)) return;   // the farm opens at stage 1-3, with the Fangforge (owner, 22 Dec)
             int ready = Farm.ReadyCount();
             var b = UI.Button(root, ready > 0 ? "Chinampa Fields  ·  " + ready + " ready" : "Chinampa Fields", () => GameRoot.I.Navigate(ScreenId.Farm), ready > 0 ? BtnStyle.Gold : BtnStyle.Dark, 24);
             float h = UI.Phone ? 84 : 72;

@@ -262,7 +262,7 @@ namespace Aetherweave
                 // phones get taller, thumb-sized tabs; the bar is 96 tall either way
                 // Events hangs as a red woven banner; Summon is the only aether (turquoise) tablet in the bar
                 var style = sid == ScreenId.Events ? BtnStyle.Banner : sid == ScreenId.Summon ? BtnStyle.Teal : BtnStyle.Ghost;
-                var b = UI.Button(row, sid.ToString(), () => NavTap(sid), style, NavLabelSize);
+                var b = UI.Button(row, sid == ScreenId.Shop ? "Market" : sid.ToString(), () => NavTap(sid), style, NavLabelSize);   // the Shop tab reads Market (owner, 22 Dec)
                 // the label sits under the icon (owner, 21 Dec): narrower tabs, one label size for all six
                 UI.Size(b, phone ? 156 : 116, phone ? 122 : 70).minWidth = phone ? 130 : 104;
                 StackLabel(b, Game.DB != null ? Game.DB.MenuIcon(icons[n]) : null, phone);

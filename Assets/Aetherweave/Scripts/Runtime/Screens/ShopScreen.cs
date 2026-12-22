@@ -22,9 +22,9 @@ namespace Aetherweave
         static ShopSection section = ShopSection.Deals;
         /// <summary>Set before navigating here to open a section.</summary>
         public static ShopSection StartSection = (ShopSection)(-1);
-        static readonly ShopSection[] Order = { ShopSection.Deals, ShopSection.Summoning, ShopSection.TotemHall, ShopSection.Supplies, ShopSection.Exchange };
-        static readonly string[] SectionNames = { "Daily Deals", "Armory", "Summoning", "Supplies", "Exchange", "Totem Hall" };
-        static readonly string[] SectionIcons = { "shop_deals", "shop_armory", "shop_summoning", "shop_supplies", "shop_exchange", "shop_totems" };
+        static readonly ShopSection[] Order = { ShopSection.Deals, ShopSection.Summoning, ShopSection.TotemHall, ShopSection.Supplies, ShopSection.Exchange, ShopSection.Tianguis };
+        static readonly string[] SectionNames = { "Daily Deals", "Armory", "Summoning", "Supplies", "Exchange", "Totem Hall", "Tianguis" };
+        static readonly string[] SectionIcons = { "shop_deals", "shop_armory", "shop_summoning", "shop_supplies", "shop_exchange", "shop_totems", "shop_supplies" };
         static readonly string[] SectionNotes =
         {
             "Limited offers that reset every day at midnight.",
@@ -33,6 +33,7 @@ namespace Aetherweave
             "Atole levels heroes, seeds grow more in the Chinampa Fields, treats raise bond, scrolls and tomes level moves.",
             "Trade gold and gems.",
             "Totems ascend heroes: every rank costs 10. Bronze, Silver and Gold Totems work for any 3-, 4- or 5-star hero; a duplicate gives 10 of his own.",
+            "Sell what the Chinampa Fields grow, and buy everyday seeds.",
         };
         Text bubble;
 
@@ -167,7 +168,7 @@ namespace Aetherweave
             {
                 var sec = sec0;
                 var b = UI.Button(tabs, SectionNames[(int)sec], () => { if (section == sec) return; section = sec; Rebuild(); }, sec == section ? BtnStyle.Gold : BtnStyle.Dark, 24);
-                UI.Size(b, 250, 60);
+                UI.Size(b, 220, 60);   // six tabs since the Tianguis joined
                 UI.IconLabel(b, Game.DB.MenuIcon(SectionIcons[(int)sec]), 44);
                 if (sec == ShopSection.Deals && HasFreeDeal())
                 {
@@ -185,6 +186,14 @@ namespace Aetherweave
             UI.Size(note, -1, 36);
             var list = Shop.Section(section).FindAll(i => !Shop.Hidden(i));   // used one-time items leave the store
             if (section == ShopSection.TotemHall) { TotemHall(content, list); return; }
+            if (section == ShopSection.Tianguis)
+            {
+                UI.Size(UI.Text(content, "Sell crops", 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold), -1, 48);
+                FarmUI.SellRows(content, Color.white, Rebuild);
+                UI.Size(UI.Text(content, "Buy seeds", 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold), -1, 48);
+                FarmUI.BuySeedRows(content, Color.white, Rebuild);
+                return;
+            }
             if (list.Count == 0)
             {
                 var e = UI.Text(content, "Nothing on sale here. Add items in Aetherweave > Labs > Shop Lab.", 26, UI.Mute);

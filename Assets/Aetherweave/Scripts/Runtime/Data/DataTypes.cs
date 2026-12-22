@@ -27,7 +27,7 @@ namespace Aetherweave
     public enum AuraShape { Bubble, Ring, Hexagon }
     // Armory, Gear and AwakeningShard are retired and unused. They stay as placeholders because assets store these enums as numbers:
     // removing them would renumber every value after them.
-    public enum ShopSection { Deals, Armory, Summoning, Supplies, Exchange, TotemHall }
+    public enum ShopSection { Deals, Armory, Summoning, Supplies, Exchange, TotemHall, Tianguis }   // Tianguis: sell crops, buy seeds (append-only)
     public enum ShopItemKind { Gems, Gold, SummonTicket, Gear, XpTonic, BondTreat, AwakeningShard, Selector, StaminaDrink, EventCurrency, SkillScroll, ElderTome, FangCrystal, Totem3, Totem4, Totem5, Moonglint, Selector4, Costume, FarmSeeds, RareSeeds }   // XpTonic now gives Atole (Chinampa Fields, 22 Dec)
     public enum TowerRule { None, MaxRarity, SingleElement }
     public enum MoveKind { Attack, Skill, Ultimate }
