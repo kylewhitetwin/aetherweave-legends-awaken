@@ -332,9 +332,9 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(CH.Count>=29 && missing==0 && VoiceLines.Kinds.Length==13,"every hero has his 13 recorded lines ("+CH.Count+" heroes, "+missing+" missing; awaiting recording: "+string.Join(", ",awaiting)+")");
   var vh=ScriptableObject.CreateInstance<CharacterData>(); vh.id="elden"; vh.personality=Personality.Gracious;
   vh.tapLines=new List<string>{"a","b","Sixty years I've kept the Archive. The Archive, I suspect, keeps me.","d"};
-  db.greetings.Add(new PersonalityGreeting{personality=Personality.Cute,morning="Good morning, Weaver! I was up before the sun. Almost.",afternoon="x",evening="y",night="z"});
+  db.greetings.Add(new PersonalityGreeting{personality=Personality.Cheerful,morning="Good morning, Weaver! I was up before the sun. Almost.",afternoon="x",evening="y",night="z"});
   vh.greetings=new List<string>{"Good morning, Weaver. The Archive is quiet, the tea is not. Come.","A","E","N"};
-  var cu=ScriptableObject.CreateInstance<CharacterData>(); cu.id="tezca"; cu.personality=Personality.Cute;
+  var cu=ScriptableObject.CreateInstance<CharacterData>(); cu.id="tezca"; cu.personality=Personality.Cheerful;
   Check(VoiceLines.KindFor(vh,"Sixty years I\u2019ve kept the Archive. The Archive, I suspect, keeps me.")=="tap3" && VoiceLines.KindFor(vh,"Good morning, Weaver. The Archive is quiet, the tea is not. Come.")=="morning" && VoiceLines.KindFor(vh,"N")=="night"
     && VoiceLines.KindFor(cu,"Good morning, Weaver! I was up before the sun. Almost.")=="morning" && VoiceLines.KindFor(vh,"Some story line.")==null,"tap lines and greetings find their recordings; story lines have none");
   Check(db.Greeting(vh,8).StartsWith("Good morning, Weaver. The Archive") && db.Greeting(vh,23)=="N" && db.Greeting(cu,8).StartsWith("Good morning, Weaver! I was"),"his own greetings win over his personality's");

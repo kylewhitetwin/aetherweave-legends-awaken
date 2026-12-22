@@ -7,7 +7,7 @@ namespace Aetherweave
     public enum Element { Ember, Verdant, Tide, Solar, Arcane }
     /// <summary>Hero classes. Each archetype (Personality) is one class; see ClassInfo. DPS shows as Striker, Tank as Guardian, Vanguard as Duelist.</summary>
     public enum Role { DPS, Tank, Support, Healer, Vanguard, Afflictor, Controller, Specialist }
-    public enum Personality { Cute, Cool, Edgy, Muscular, Suave, Gracious, Honorable, Roguish }
+    public enum Personality { Cheerful, Cool, Brooding, Muscular, Suave, Gracious, Honorable, Roguish }
     public enum SkillType { Strike, Blast, Hex, Pounce, Guard, Heal, Rally, Venom, Shock, Hinder, Riposte, Trick, Inspire }
     public enum UltimateType { Nova, Execute, Frenzy, Eclipse, Sanctuary, Bulwark, Plague, Storm, Stasis, Anthem, Gambit, Flourish }
     public enum StoryLineKind { Say, Narrate, Choice, Background, Sfx, Label, Jump, End, Name, Stage }
@@ -58,9 +58,9 @@ namespace Aetherweave
             {
                 case Personality.Honorable: return Role.Tank;
                 case Personality.Muscular: return Role.DPS;
-                case Personality.Edgy: return Role.Afflictor;
+                case Personality.Brooding: return Role.Afflictor;
                 case Personality.Cool: return Role.Controller;
-                case Personality.Cute: return Role.Support;
+                case Personality.Cheerful: return Role.Support;
                 case Personality.Gracious: return Role.Healer;
                 case Personality.Suave: return Role.Vanguard;
                 case Personality.Roguish: return Role.Specialist;
@@ -191,9 +191,9 @@ namespace Aetherweave
         {
             switch (p)
             {
-                case Personality.Cute: return "Cheerful and earnest";
+                case Personality.Cheerful: return "Bright and earnest";
                 case Personality.Cool: return "Calm and collected";
-                case Personality.Edgy: return "Sharp and defiant";
+                case Personality.Brooding: return "Dark and defiant";
                 case Personality.Muscular: return "Strong and proud";
                 case Personality.Suave: return "Charming and smooth";
                 case Personality.Gracious: return "Noble and kind";

@@ -79,9 +79,9 @@ The whole interface is restyled to the approved **Style 1: Sun Temple Relic** de
   | --- | --- | --- | --- |
   | Honorable | **Guardian** | Tank: taunts (enemies follow the taunt 55% of the time) and shields the party, takes 8% less damage | Bartholomew, Sir Lucien, Hector |
   | Muscular | **Striker** | Attack: big single hits and cleaves, +10% damage | Durgan, Brannoc, Bram |
-  | Edgy | **Afflictor** | Status: poison (damage each turn) and paralysis (foes lose turns); attacks may poison | Vesper, Noct, Griff |
+  | Brooding | **Afflictor** | Status: poison (damage each turn) and paralysis (foes lose turns); attacks may poison | Vesper, Noct, Griff |
   | Cool | **Controller** | Slows: foes lose speed, get pushed back in the turn order and hit softer; +30% damage to slowed foes | Ishan, Reyn, Ozric |
-  | Cute | **Support** | Buffs: party ATK, SPD and DEF, energy, +15 starting energy for the party | Tezca, Pip, Toma |
+  | Cheerful | **Support** | Buffs: party ATK, SPD and DEF, energy, +15 starting energy for the party | Tezca, Pip, Toma |
   | Gracious | **Healer** | Heals and shields the party, +30% healing, heals cleanse debuffs, overhealing becomes a shield (up to 20% max HP) | Aurelian, Elden, Linden |
   | Suave | **Duelist** | Fast crits and counterattacks, +12% crit rate, crits restore energy | Caelum, Kael, Finn |
   | Roguish | **Specialist** | Flexible: skills adapt to the fight (heal, execute, poison or break DEF), +12% skill and ultimate power, sturdier stats, and can use any class's weapons | Hildergrant, Marrek, Jasper |
@@ -104,7 +104,7 @@ The whole interface is restyled to the approved **Style 1: Sun Temple Relic** de
 - **Battle towers** (Events tab, no stamina, 25 floors each, first-clear rewards of gold, Wildlore Scrolls, Elder Tomes, gems and tickets; Starlit Ascent also gives Bronze and Silver Totems and Prism Spire gives Fang Crystals every five floors): **Starlit Ascent** allows only 3- and 4-star heroes; **Prism Spire** allows a single element that changes every floor. The Challenge button stays disabled until your team meets the floor's rule. The first half suits a trained team; the upper floors expect level 40 heroes with high ascension, upgraded weapons, relics and levelled moves, and floor 25 a nearly maxed team.
 - **Move levels:** Attack, Skill and Ultimate level from 1 to 10 on the hero's Skills tab (+5%, +6% and +8% power per level). Levels 2-5 cost gold and Wildlore Scrolls; 6-10 cost gold and Elder Tomes. Both come from the towers.
 - **Profile card:** avatar, avatar frame (two unlock through the event and towers), card background, accent colour, signature, birthday, up to 5 favourite heroes, what to show on the card, titles, and copying your player ID.
-- **Elements and archetypes:** Ember (formerly Fire), Verdant, Tide, Solar and Arcane; each archetype (Cute, Cool, Edgy, Muscular, Suave, Gracious, Honorable, Roguish) has its own icon. The Heroes tab filters by rarity, element and archetype together, sorts by rarity, power, level or name, and can show owned heroes only.
+- **Elements and archetypes:** Ember (formerly Fire), Verdant, Tide, Solar and Arcane; each archetype (Cheerful, Cool, Brooding, Muscular, Suave, Gracious, Honorable, Roguish) has its own icon. The Heroes tab filters by rarity, element and archetype together, sorts by rarity, power, level or name, and can show owned heroes only.
 - **Music:** each event and tower has its own theme.
 - **5-Star Selector:** free once in the Shop's Daily Deals. Pick any 5-star from the standard banner; one you already own gets duplicate Totems instead.
 - **Shop (Wild Bazaar):** Daily Deals (a free treat each day), **Summoning** (tickets, and up to 3 Fang Crystals a day), the **Totem Hall** (Bronze, Silver and Gold Totems, and every recruited hero's own Totems for gems, 10 per hero a day), **Supplies** (Wild Tonic for EXP, Honey Treat for bond, stamina drinks), and gold and gem **Exchange**. Weapons are no longer sold or dropped by missions. Hildergrant runs the stall.
