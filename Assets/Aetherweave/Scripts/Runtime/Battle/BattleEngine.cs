@@ -35,6 +35,9 @@ namespace Aetherweave
         public float atkMul = 1f, skillMul = 1f, ultMul = 1f, critRate, critDamage, healing, damageReduction, statusChance;
         /// <summary>Hero class (heroes only).</summary>
         public Role cls;
+        /// <summary>His personality, which is his subclass (owner, 22 Dec 2026); pure = it matches his class.</summary>
+        public Personality sub;
+        public bool pure;
         // status effects (heroes inflict these on enemies)
         public float poison;
         public int poisonTurns, paralyzed;
@@ -194,7 +197,7 @@ namespace Aetherweave
                     def = h.stats.def, spd = h.stats.spd, energy = Mathf.Min(cfg.ultimateCost, (h.energyStart >= 0 ? h.energyStart : cfg.startEnergy) + h.mods.startEnergy), slot = i, costume = h.costume,
                     atkMul = cfg.MoveMultiplier(MoveKind.Attack, h.atkLv), skillMul = cfg.MoveMultiplier(MoveKind.Skill, h.skillLv) * (1 + h.mods.skillPower), ultMul = cfg.MoveMultiplier(MoveKind.Ultimate, h.ultLv) * (1 + h.mods.ultPower),
                     critRate = h.mods.critRate, critDamage = h.mods.critDamage, healing = h.mods.healing, damageReduction = Mathf.Min(0.6f, h.mods.damageReduction),
-                    statusChance = h.mods.statusChance, cls = h.character.Class, milestones = h.milestones,
+                    statusChance = h.mods.statusChance, cls = h.character.Class, sub = h.character.personality, pure = ClassInfo.Of(h.character.personality) == h.character.Class, milestones = h.milestones,
                     backRow = (h.slot >= 0 ? h.slot : i) >= BattleConfig.FrontCount(formation)
                 });
             }
@@ -212,17 +215,27 @@ namespace Aetherweave
                     u.atk *= 1f + cfg.arrowLineBackAtk;
                 }
             }
-            // class passives
-            bool supported = false;
+            // class passives (a pure hero's are stronger: his personality matches his class)
+            bool supported = false, cheered = false;
             foreach (var u in heroes)
             {
+                float pu = Pure(u);
                 switch (u.cls)
                 {
-                    case Role.Tank: u.damageReduction = Mathf.Min(0.6f, u.damageReduction + cfg.guardianDamageTaken); break;
-                    case Role.Healer: u.healing += cfg.healerHealing; break;
-                    case Role.Vanguard: u.critRate += cfg.duelistCrit; break;
-                    case Role.Specialist: u.skillMul *= 1 + cfg.specialistPower; u.ultMul *= 1 + cfg.specialistPower; break;
-                    case Role.Support: if (!supported) { supported = true; foreach (var a in heroes) a.energy = Mathf.Min(cfg.ultimateCost, a.energy + cfg.supportStartEnergy); } break;
+                    case Role.Tank: u.damageReduction = Mathf.Min(0.6f, u.damageReduction + cfg.guardianDamageTaken * pu); break;
+                    case Role.Healer: u.healing += cfg.healerHealing * pu; break;
+                    case Role.Vanguard: u.critRate += cfg.duelistCrit * pu; break;
+                    case Role.Specialist: u.skillMul *= 1 + cfg.specialistPower * pu; u.ultMul *= 1 + cfg.specialistPower * pu; break;
+                    case Role.Support: if (!supported) { supported = true; foreach (var a in heroes) a.energy = Mathf.Min(cfg.ultimateCost, a.energy + cfg.supportStartEnergy * pu); } break;
+                }
+                // subclass: a mixed hero's personality lends him a small taste of its class
+                if (u.pure) continue;
+                switch (u.sub)
+                {
+                    case Personality.Honorable: u.damageReduction = Mathf.Min(0.6f, u.damageReduction + cfg.subHonorableGuard); break;
+                    case Personality.Suave: u.critRate += cfg.subSuaveCrit; break;
+                    case Personality.Roguish: u.skillMul *= 1 + cfg.subRoguishPower; u.ultMul *= 1 + cfg.subRoguishPower; break;
+                    case Personality.Cheerful: if (!cheered) { cheered = true; foreach (var a in heroes) a.energy = Mathf.Min(cfg.ultimateCost, a.energy + cfg.subCheerfulEnergy); } break;
                 }
             }
         }
@@ -543,9 +556,22 @@ namespace Aetherweave
                     ev.Add(new BattleEvent { type = BattleEventType.Defend, source = u, target = u, amount = Mathf.RoundToInt(cfg.energyOnDefend), effect = cfg.defendEffect, element = u.element });
                     break;
             }
+            // Gracious subclass: after his action he tends the most injured ally
+            if (Sub(u, Personality.Gracious) && !u.dead)
+            {
+                BattleUnit low = null;
+                foreach (var a in Allies(u)) if (!a.dead && a.hp < a.maxHp && (low == null || a.HpRatio < low.HpRatio)) low = a;
+                if (low != null) Heal(u, low, low.maxHp * cfg.subGraciousHeal, ev, null);
+            }
             acting = RowAttack.None;
             return ev;
         }
+
+        /// <summary>A pure hero's class passive multiplier (his personality matches his class).</summary>
+        float Pure(BattleUnit u) { return u != null && u.isHero && u.pure ? 1f + cfg.pureBonus : 1f; }
+
+        /// <summary>A mixed hero whose personality (subclass) is p.</summary>
+        static bool Sub(BattleUnit u, Personality p) { return u != null && u.isHero && !u.pure && u.sub == p; }
 
         void DoSkill(BattleUnit u, SkillData s, BattleUnit t, List<BattleEvent> ev)
         {
@@ -909,8 +935,9 @@ namespace Aetherweave
         void PreviewHit(ActionPreview pv, BattleUnit a, BattleUnit t, float mult, bool crit)
         {
             if (t == null || t.dead) return;
-            if (a.isHero && a.cls == Role.DPS) mult *= 1 + cfg.strikerDamage;
-            if (a.isHero && a.cls == Role.Controller && t.Slowed) mult *= 1 + cfg.controllerVsSlowed;
+            if (a.isHero && a.cls == Role.DPS) mult *= 1 + cfg.strikerDamage * Pure(a);
+            if (a.isHero && a.cls == Role.Controller && t.Slowed) mult *= 1 + cfg.controllerVsSlowed * Pure(a);
+            if (Sub(a, Personality.Fierce)) mult *= 1 + cfg.subFierceDamage;
             mult *= MsDamage(a, t);
             bool weak = ElementInfo.Beats(a.element, t.element);
             bool res = !weak && ElementInfo.Resists(a.element, t.element);
@@ -1195,8 +1222,9 @@ namespace Aetherweave
         {
             if (t == null || t.dead) return 0;
             if (logging && a.isHero && !t.isHero) { if (!hitLog.Contains(t)) hitLog.Add(t); hitAll.Add(t); }
-            if (a.isHero && a.cls == Role.DPS) mult *= 1 + cfg.strikerDamage;
-            if (a.isHero && a.cls == Role.Controller && t.Slowed) mult *= 1 + cfg.controllerVsSlowed;
+            if (a.isHero && a.cls == Role.DPS) mult *= 1 + cfg.strikerDamage * Pure(a);
+            if (a.isHero && a.cls == Role.Controller && t.Slowed) mult *= 1 + cfg.controllerVsSlowed * Pure(a);
+            if (Sub(a, Personality.Fierce)) mult *= 1 + cfg.subFierceDamage;
             if (!a.isHero && a.Slowed) mult *= 1 - cfg.slowDamageDown;
             mult *= MsDamage(a, t);
             bool weak = ElementInfo.Beats(a.element, t.element);
@@ -1233,7 +1261,9 @@ namespace Aetherweave
                 ev.Add(new BattleEvent { type = BattleEventType.Buff, target = t, amount = Mathf.RoundToInt(t.enemy.traitPower * 100), text = "ATK" });
             }
             if (!t.dead) MsAfterHit(a, t, hpBefore, ev);
-            if (!t.dead && a.isHero && a.cls == Role.Afflictor && t.poisonTurns <= 0 && rng.NextDouble() < cfg.afflictorPoisonChance + a.statusChance) Poison(a, t, ev);
+            if (!t.dead && a.isHero && a.cls == Role.Afflictor && t.poisonTurns <= 0 && rng.NextDouble() < cfg.afflictorPoisonChance * Pure(a) + a.statusChance) Poison(a, t, ev);
+            if (!t.dead && Sub(a, Personality.Brooding) && t.poisonTurns <= 0 && rng.NextDouble() < cfg.subBroodingPoison + a.statusChance) Poison(a, t, ev);
+            if (!t.dead && Sub(a, Personality.Stoic) && rng.NextDouble() < cfg.subStoicSlow) Slow(t, ev);
             if (!t.dead && t.isHero && t.counter && !a.isHero && !a.dead)
             {
                 if (!t.counterAll) t.counter = false;   // a counterAll stance keeps answering until his next turn

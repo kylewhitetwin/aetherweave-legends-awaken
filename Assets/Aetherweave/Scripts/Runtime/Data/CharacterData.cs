@@ -11,11 +11,13 @@ namespace Aetherweave
         public string title = "Title";
         [Range(3, 5)] public int rarity = 3;
         public Element element;
+        [Tooltip("His class: his main kit and class passive.")]
         public Role role;
         public string weapon = "Sword";
+        [Tooltip("His personality: voice, greetings and his subclass (a small effect borrowed from its class; pure when it matches his class).")]
         public Personality personality;
-        /// <summary>The hero's class, set by their archetype.</summary>
-        public Role Class { get { return ClassInfo.Of(personality); } }
+        /// <summary>The hero's class (main kit). Set on its own since 22 Dec 2026; his personality is his subclass.</summary>
+        public Role Class { get { return role; } }
         [TextArea(2, 4)] public string quote;
 
         [Header("Art")]

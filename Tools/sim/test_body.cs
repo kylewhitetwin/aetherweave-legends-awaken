@@ -236,7 +236,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   int nBack=0,nAll=0; for(int k=0;k<1500;k++){ var bb=Rows(new[]{"kael","finn","durgan","bram","pip"},Formation.ShieldWall,100+k); var en=bb.enemies.Find(e=>e.enemy.id=="thornboar"); foreach(var x in bb.EnemyAct(en)) if(x.type==BattleEventType.Damage&&x.target!=null&&x.target.isHero){ nAll++; if(x.target.backRow) nBack++; break; } }
   Check(nAll>0 && Math.Abs(nBack*100/nAll-35)<=5,"enemies aim at the back row about 35% of the time ("+(nAll>0?nBack*100/nAll:0)+"%)");
   var sw=Rows(new[]{"bartholomew","kael","finn","elden","rowan"},Formation.ShieldWall,11); var bart=sw.heroes.Find(h=>h.hero.id=="bartholomew");
-  Check(Math.Abs(bart.damageReduction-(cfg.guardianDamageTaken+cfg.shieldWallFrontReduction))<0.001f,"Shield Wall: the front row takes "+(int)(cfg.shieldWallFrontReduction*100)+"% less damage");
+  Check(Math.Abs(bart.damageReduction-(cfg.guardianDamageTaken*(1+cfg.pureBonus)+cfg.shieldWallFrontReduction))<0.001f,"Shield Wall: the front row takes "+(int)(cfg.shieldWallFrontReduction*100)+"% less damage");
   var al=Rows(new[]{"bartholomew","kael","finn","elden","rowan"},Formation.ArrowLine,11); var eld=al.heroes.Find(h=>h.hero.id=="elden"); var fin=al.heroes.Find(h=>h.hero.id=="finn");
   Check(eld.backRow && fin.backRow && Math.Abs(eld.healing-(cfg.healerHealing+cfg.arrowLineBackHealing))<0.001f,"Arrow Line: slots 3-5 back, and the back row heals "+(int)(cfg.arrowLineBackHealing*100)+"% more");
   var swF=sw.heroes.Find(h=>h.hero.id=="finn"); Check(Math.Abs(fin.atk-swF.atk*(1+cfg.arrowLineBackAtk))<1f,"Arrow Line: the back row has +"+(int)(cfg.arrowLineBackAtk*100)+"% ATK");
@@ -769,5 +769,21 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var own=Account.Titles().Find(x=>x.name=="Pack Leader"); Check(own!=null,"titles list loads with forms owned");
   int cards=0; var seen=new HashSet<string>(); foreach(var h in ts.heroes) if(seen.Add(Game.Card(h.id))) cards++; Check(cards==2,"the prince and the Sunfeather count as one hero");
   typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{oldS});
+}
+// personality subclasses (owner, 22 Dec 2026): class and personality are separate; a mixed hero borrows a small effect, a pure one gets a stronger class passive
+{ Func<string[],BattleEngine> SB=(ids)=>{ var st=new StageData(); st.level=20; st.waves=new List<EnemyWave>(); var wv=new EnemyWave(); wv.enemies.Add(EN["sungolem"]); st.waves.Add(wv);
+    var tm=new List<HeroEntry>(); for(int i=0;i<ids.Length;i++) tm.Add(new HeroEntry{character=CH[ids[i]],stats=Game.BaseStats(CH[ids[i]],cfg,30,0,0),slot=i}); var eg=new BattleEngine(st,tm,cfg,5); eg.NextWave(); return eg; };
+  Check(CH["lucien"].Class==Role.Tank && CH["lucien"].personality==Personality.Suave && CH["toma"].Class==Role.Support && CH["toma"].personality==Personality.Gracious,"class and personality are set separately (Lucien: Guardian, Suave; Toma: Support, Gracious)");
+  var sb=SB(new[]{"bartholomew","lucien","hector","pip"});
+  var bar=sb.heroes.Find(h=>h.hero.id=="bartholomew"); var luc=sb.heroes.Find(h=>h.hero.id=="lucien"); var pipU=sb.heroes.Find(h=>h.hero.id=="pip");
+  float fw=cfg.shieldWallFrontReduction;   // the default Shield Wall formation guards the front row too
+  Check(bar.pure && Math.Abs(bar.damageReduction-fw-cfg.guardianDamageTaken*(1+cfg.pureBonus))<0.001f,"pure Bartholomew (Honorable Guardian): his guard is 25% stronger");
+  Check(!luc.pure && Math.Abs(luc.damageReduction-fw-cfg.guardianDamageTaken)<0.001f && Math.Abs(luc.critRate-cfg.subSuaveCrit)<0.001f,"mixed Lucien (Suave Guardian): normal guard plus a little crit");
+  Check(Math.Abs(pipU.damageReduction-cfg.subHonorableGuard)<0.001f,"Honorable Pip (a Support) takes 5% less damage");
+  var e1=SB(new[]{"garrick","rowan","ishan"}); var e0=SB(new[]{"bartholomew","aurelian","reyn"});
+  Check(Math.Abs(e1.heroes[0].energy-e0.heroes[0].energy-cfg.subCheerfulEnergy)<0.01f,"three Cheerful heroes give the party +"+cfg.subCheerfulEnergy+" energy once, not three times");
+  var gb=SB(new[]{"toma","bram"}); var bramU=gb.heroes[1]; bramU.hp=bramU.maxHp*0.5f; float hb=bramU.hp; var gev=gb.HeroAct(gb.heroes[0],ActionKind.Defend,null);
+  Check(bramU.hp>hb && gev.Exists(x=>x.type==BattleEventType.Heal&&x.target==bramU),"Gracious Toma tends the most injured ally after his action");
+  Check(cfg.DescribeSubclass(CH["aurelian"]).StartsWith("Pure Healer") && cfg.DescribeSubclass(CH["kemmet"]).Contains("most injured ally"),"the hero page explains each subclass");
 }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");
