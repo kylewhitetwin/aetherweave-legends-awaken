@@ -38,12 +38,15 @@ def find_sources(folder):
     return found
 
 
+STEEL = False   # --steel: the art has pale grey metal (blades, armour) and no painted floor, so key only true white
+
+
 def key_white(rgb):
     """Flood-fill the pale, low-chroma border region; soft alpha at its edge; un-premultiply against white."""
     a = rgb.astype(np.float32)
     H, W = a.shape[:2]
     mn, mx = a.min(-1), a.max(-1)
-    pale = ((mn > 232) | ((mn > 170) & (mx - mn < 22))).astype(np.uint8)
+    pale = (((mn > 238) & (mx - mn < 16)) if STEEL else ((mn > 232) | ((mn > 170) & (mx - mn < 22)))).astype(np.uint8)
     mask = np.zeros((H + 2, W + 2), np.uint8)
     for seed in [(0, 0), (W - 1, 0), (0, H - 1), (W - 1, H - 1), (W // 2, 0), (0, H // 2), (W - 1, H // 2), (W // 2, H - 1)]:
         if pale[seed[1], seed[0]] == 1: cv2.floodFill(pale, mask, seed, 2)
@@ -59,7 +62,7 @@ def key_white(rgb):
     # a painted floor shadow: light warm/cool grey that joins the white background, only in the lower part of the
     # figure (it lies on the ground), so headdresses and pale hair up top are never touched
     ys = np.nonzero(~bg)[0]
-    if len(ys):
+    if len(ys) and not STEEL:
         top, bot = ys.min(), ys.max()
         cut = int(top + 0.5 * (bot - top))
         loose = (mn > 140) & (mx - mn < 32); loose[:cut] = False
@@ -101,7 +104,22 @@ def drop_ground(rgba):
     return out
 
 
-def load_pose(path):
+def peel_white_floor(rgba):
+    """--steel sets: a lying pose can still sit on a pale painted patch. Peel only near-white, low-chroma pixels that
+    reach the outside, so grey steel (darker than the patch) stays."""
+    c = rgba[..., :3].astype(np.int16); mn, mx = c.min(-1), c.max(-1)
+    out_ = rgba[..., 3] <= 8
+    mean = c.mean(-1)
+    pale = (mean > 236) & (mx - mn < 32)
+    ys = np.nonzero(~out_)[0]
+    if len(ys): pale[: int(ys.min() + 0.45 * (ys.max() - ys.min()))] = False   # only the lower part, where the patch lies
+    n, lab = cv2.connectedComponents((out_ | pale).astype(np.uint8), connectivity=4)
+    keep = np.unique(lab[out_]); reach = np.isin(lab, keep[keep > 0]) & pale & ~out_
+    out = rgba.copy(); out[reach] = 0
+    return out
+
+
+def load_pose(path, lying=False):
     im = Image.open(path)
     if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):
         arr = np.array(im.convert("RGBA"))
@@ -113,6 +131,7 @@ def load_pose(path):
         rgba = key_white(np.array(im.convert("RGB")))
     if rgba.shape[0] != CANVAS or rgba.shape[1] != CANVAS:
         rgba = np.array(Image.fromarray(rgba).resize((CANVAS, CANVAS), Image.LANCZOS))
+    if STEEL: return peel_white_floor(rgba) if lying else rgba
     return drop_ground(rgba)
 
 
@@ -188,10 +207,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("folder"); ap.add_argument("set_id")
     ap.add_argument("--name"); ap.add_argument("--hero")
-    ap.add_argument("--fx", default="embers", choices=["embers", "sparkle"])
+    ap.add_argument("--fx", default="embers", choices=["embers", "sparkle", "clover"])
     ap.add_argument("--ranged", action="store_true")
-    ap.add_argument("--ultfx", default="none", choices=["cardring", "sunburst", "none"])
+    ap.add_argument("--ultfx", default="none", choices=["cardring", "sunburst", "clover", "none"])
+    ap.add_argument("--steel", action="store_true", help="pale grey metal in the art and no painted floor: key only true white")
     a = ap.parse_args()
+    global STEEL; STEEL = a.steel
     src = find_sources(a.folder)
     if "idle" not in src: sys.exit("no idle pose found in " + a.folder)
     out = os.path.join(OUT_ROOT, a.set_id); os.makedirs(out, exist_ok=True)
@@ -202,7 +223,7 @@ def main():
     poses = []
     for pid in POSES:
         if pid not in src: continue
-        rgba = load_pose(src[pid])
+        rgba = load_pose(src[pid], lying=(pid == "downed"))
         Image.fromarray(rgba).save(os.path.join(out, pid + ".png"))
         p = measure(pid, rgba)
         for k, v in ovr.get(pid, {}).items(): p[k] = v

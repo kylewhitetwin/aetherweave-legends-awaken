@@ -22,9 +22,9 @@ namespace Aetherweave
     {
         public string name, hero;
         public string kind = "poses";   // drawn key poses that swap at the big moments
-        public string fx = "embers";    // what rises from the hands: "embers" (fire claws) or "sparkle" (gold, e.g. cards)
+        public string fx = "embers";    // what rises from the hands: "embers" (fire claws), "sparkle" (gold, e.g. cards) or "clover" (green luck)
         public bool ranged;             // attacks from where he stands (a lunge and a throw) instead of dashing in
-        public string ultfx = "none";   // what the game draws for the Ultimate: "cardring" (orbiting cards), "sunburst" or "none"
+        public string ultfx = "none";   // what the game draws for the Ultimate: "cardring" (orbiting cards), "sunburst", "clover" or "none"
         public int canvas = 1024;
         public float heightPx = 900, heightM = 1.4f;
         public SpritePoseJson[] poses;
@@ -116,6 +116,7 @@ namespace Aetherweave
         Clip Get(string id) { foreach (var c in clips) if (c.id == id) return c; return null; }
         float S(string id) { var c = Get(id); return c == null ? float.MaxValue / 4 : c.start; }   // a missing clip's events never fire
         bool Has(string pose) { return poses.ContainsKey(pose); }
+        Color FxCol { get { return set.fx == "sparkle" ? UI.GoldBright : set.fx == "clover" ? UI.JadeBright : UI.Ember; } }
         /// <summary>The first of these poses the set has (idle as the last resort).</summary>
         string P(params string[] ids) { foreach (var id in ids) if (poses.ContainsKey(id)) return id; return "idle"; }
 
@@ -658,7 +659,7 @@ namespace Aetherweave
                 ghostMr[i].gameObject.SetActive(on);
                 if (!on) continue;
                 string gid = ghostIds[gi];
-                var gc = set.fx == "sparkle" ? UI.GoldBright : UI.Ember;
+                var gc = FxCol;
                 ghostMat[i].mainTexture = tex[gid];
                 if (fxShader) { ghostMat[i].SetColor("_Flash", new Color(gc.r, gc.g, gc.b, 1f)); ghostMat[i].color = new Color(1, 1, 1, 0.3f - 0.08f * i); }
                 else ghostMat[i].color = new Color(gc.r, gc.g, gc.b, 0.18f - 0.05f * i);
@@ -706,11 +707,12 @@ namespace Aetherweave
                         for (int n = 0; n < (c.pose == "skill" || c.pose == "ultimate" || c.pose == "skill_windup" ? 3 : 1); n++)
                         {
                             var w = SpriteToWorld(pp, body, new Vector2(pp.claws[i] + Rand(-28, 28), pp.claws[i + 1] + Rand(-28, 28)));
-                            if (set.fx == "sparkle")
+                            if (set.fx == "sparkle" || set.fx == "clover")
                             {
                                 if (rng.NextDouble() < 0.45) continue;
                                 bool star = rng.NextDouble() < 0.18;
-                                parts.Add(new Particle { pos = w, vel = new Vector3(Rand(-0.08f, 0.08f), Rand(0.04f, 0.18f), 0), life = Rand(0.4f, 0.8f), size = star ? Rand(0.06f, 0.1f) : Rand(0.02f, 0.04f), col = Color.Lerp(UI.GoldBright, UI.Parchment, Rand(0, 0.6f)), front = true, star = star, grav = 0.05f });
+                                var pc = set.fx == "clover" ? Color.Lerp(UI.JadeBright, star ? UI.GoldBright : UI.Green, Rand(0, 0.5f)) : Color.Lerp(UI.GoldBright, UI.Parchment, Rand(0, 0.6f));
+                                parts.Add(new Particle { pos = w, vel = new Vector3(Rand(-0.08f, 0.08f), Rand(0.04f, 0.18f), 0), life = Rand(0.4f, 0.8f), size = star ? Rand(0.06f, 0.1f) : Rand(0.02f, 0.04f), col = pc, front = true, star = star, grav = 0.05f });
                             }
                             else Spawn(w, new Vector3(Rand(-0.07f, 0.07f), Rand(0.2f, 0.42f), 0), Rand(0.25f, 0.55f), Rand(0.03f, 0.055f), Color.Lerp(UI.Ember, UI.GoldBright, Rand(0, 0.5f)), true, 0.28f);
                         }
@@ -721,10 +723,11 @@ namespace Aetherweave
             {
                 // the glow builds through the wind-up and blooms at the peak
                 float k = SS(cu / (isUlt ? 0.55f : 0.4f)) * (1 - SS((cu - (isUlt ? 2.0f : 1.7f)) / 0.4f)) * (isUlt ? 1.35f : 1f);
-                var gcol = set.fx == "sparkle" ? UI.GoldBright : UI.Ember;
+                var gcol = FxCol;
                 fxBack.Quad(pos + new Vector3(0, 0.7f, 0.05f), isUlt ? 3.0f : 2.2f, new Color(gcol.r, gcol.g * 0.9f, gcol.b * 0.6f, 0.55f * k), cam);
                 if (isUlt && set.ultfx == "cardring") CardRing(pos, cu);
                 if (isUlt && set.ultfx == "sunburst") Sunburst(pos, cu);
+                if (isUlt && set.ultfx == "clover") CloverBurst(pos, cu);
             }
             if (cid == "stunned")
                 for (int i = 0; i < 3; i++)
@@ -815,7 +818,7 @@ namespace Aetherweave
             {
                 foeHitTau = tau; shake = 14; punch = 0.07f; screenFlash = 0.16f;
                 var at = Stage(FoeX - 20, 160);
-                Burst(at, 60, 2.0f, set.fx == "sparkle" ? UI.GoldBright : UI.Ember, 0.2f, 0.55f, 0.025f, 0.05f);
+                Burst(at, 60, 2.0f, FxCol, 0.2f, 0.55f, 0.025f, 0.05f);
                 Burst(at, 20, 0.9f, UI.GoldBright, 0.15f, 0.35f, 0.04f, 0.07f);
                 rings.Add(new Ring { at = at, t0 = clock, col = UI.GoldBright, r1 = 0.7f });
                 Pop(Stage(FoeX + 10, 300), "2,431", UI.GoldBright, true);
@@ -859,7 +862,7 @@ namespace Aetherweave
             {
                 punch = 0.05f; shake = 5; screenFlash = 0.12f;
                 rings.Add(new Ring { at = Stage(HomeX, 150), t0 = clock, col = UI.GoldBright, r1 = 1.2f });
-                Burst(Stage(HomeX, 160), 70, 1.4f, set.fx == "sparkle" ? UI.GoldBright : UI.Ember, 0.5f, 1.1f, 0.025f, 0.05f, -0.2f);
+                Burst(Stage(HomeX, 160), 70, 1.4f, FxCol, 0.5f, 1.1f, 0.025f, 0.05f, -0.2f);
                 Snd("skill");
             }
             if (Once("ultcharge", tau, u0 + 0.02f)) Snd("charge");
@@ -868,7 +871,7 @@ namespace Aetherweave
                 punch = 0.08f; shake = 10; screenFlash = 0.22f;
                 rings.Add(new Ring { at = Stage(HomeX, 160), t0 = clock, col = UI.GoldBright, r1 = 1.8f });
                 rings.Add(new Ring { at = Stage(HomeX, 160), t0 = clock + 0.12f, col = UI.Parchment, r1 = 1.2f });
-                Burst(Stage(HomeX, 170), 120, 1.9f, set.fx == "sparkle" ? UI.GoldBright : UI.Ember, 0.6f, 1.3f, 0.025f, 0.06f, -0.2f);
+                Burst(Stage(HomeX, 170), 120, 1.9f, FxCol, 0.6f, 1.3f, 0.025f, 0.06f, -0.2f);
                 Snd("ult");
             }
             if (Once("stun", tau, S("stunned"))) { foeJabTau = tau - 0.12f; shake = 7; Burst(Stage(HomeX + 40, 170), 18, 1.0f, UI.Amethyst, 0.2f, 0.45f, 0.025f, 0.05f); Pop(Stage(HomeX, 340), "STUNNED", UI.Amethyst, false, 34); Snd("debuff"); }
@@ -905,6 +908,25 @@ namespace Aetherweave
                 (off.z > 0 ? cardsBack : cardsFront).Card(centre + off, 0.16f * Mathf.Max(0.25f, flip), 0.24f, a * Mathf.Rad2Deg * 0.4f + 15f * Mathf.Sin(u * 5 + i), col, cam);
                 if (rng.NextDouble() < 0.25) parts.Add(new Particle { pos = centre + off, vel = Vector3.zero, life = 0.35f, size = Rand(0.02f, 0.035f), col = UI.GoldBright, front = off.z <= 0, grav = 0f });
             }
+        }
+
+        /// <summary>Pip's Ultimate: a four-leaf clover of light opening behind him, turning slowly, shedding green motes.</summary>
+        void CloverBurst(Vector3 heroPos, float u)
+        {
+            float k = SS((u - 0.35f) / 0.3f) * (1 - SS((u - 2.05f) / 0.4f));
+            if (k <= 0) return;
+            var centre = heroPos + new Vector3(0, 0.85f, 0.08f);
+            float spin = u * 0.7f, size = L(0.4f, 1f, EOut((u - 0.35f) / 0.4f));
+            fxBack.Quad(centre, 2.0f * size, new Color(UI.Jade.r, UI.Jade.g, UI.Jade.b, 0.35f * k), cam);
+            for (int i = 0; i < 4; i++)
+            {
+                // each leaf is a heart: two lobes side by side along the leaf's direction
+                float a = spin + i * Mathf.PI / 2; var dir = new Vector3(Mathf.Cos(a), Mathf.Sin(a), 0); var side = new Vector3(-dir.y, dir.x, 0);
+                for (int j = -1; j <= 1; j += 2)
+                    fxBack.Quad(centre + (dir * 0.42f + side * 0.13f * j) * size, 0.5f * size, new Color(UI.JadeBright.r, UI.JadeBright.g, UI.JadeBright.b, 0.75f * k), cam);
+            }
+            fxBack.Quad(centre, 0.45f * size, new Color(UI.GoldBright.r, UI.GoldBright.g, UI.GoldBright.b, 0.8f * k), cam);
+            if (rng.NextDouble() < 0.5) parts.Add(new Particle { pos = centre + new Vector3(Rand(-0.6f, 0.6f), Rand(-0.6f, 0.6f), 0) * size, vel = new Vector3(Rand(-0.1f, 0.1f), Rand(0.1f, 0.3f), 0), life = Rand(0.5f, 0.9f), size = Rand(0.025f, 0.05f), col = UI.JadeBright, front = rng.NextDouble() < 0.4, grav = 0f });
         }
 
         /// <summary>Tezca's Ultimate: a sun disc rising behind him with slowly turning rays.</summary>
