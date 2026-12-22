@@ -199,10 +199,6 @@ namespace Aetherweave
         public List<string> mailDelivered = new List<string>();
         public List<string> liked = new List<string>();   // favourite heroes (sort first)
         public List<string> locked = new List<string>();  // heroes Auto team keeps in place
-        // 3rd Person Mode: the sun coins picked up (by position), the total last counted, the one-time prize
-        public List<string> tpCoins = new List<string>();
-        public int tpTotal;
-        public bool tpPrize;
         // Chinampa Fields (Farm.cs): the plots, seeds/crops/dishes ("seed:maize", "crop:maize", "dish:atole"),
         // tending bond given today per hero, Jasper's daily seed, stamina items used today (drinks and Chileatole)
         public List<FarmPlot> farmPlots = new List<FarmPlot>();
