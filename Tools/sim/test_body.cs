@@ -583,7 +583,8 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var ya=Game.AddHero("zz_form_young"); ya.bond=3; ya.bondPoints=40;
   var yb=Game.AddHero("zz_form_adult");
   Check(yb.bond==3 && yb.bondPoints==40,"a new form starts with the bond his card already has");
-  Check(Game.OwnedForms("zz_form_young").Count==2 && Game.ActiveForm("zz_form_young")==fb,"two forms owned: the card shows the higher rarity form first");
+  Check(Game.OwnedForms("zz_form_young").Count==2 && Game.ActiveForm("zz_form_young")==fa,"a new form joins without changing the form the card shows");
+  S2.formPicks.Clear(); Check(Game.ActiveForm("zz_form_young")==fb,"with no choice saved, the card shows the higher rarity form");
   Check(Game.OwnedCharacters().Count==nBefore+1,"the hero list has one entry for the card");
   int act=0; foreach(var hh in Game.ActiveHeroes()) if(hh.id.StartsWith("zz_form")) act++; Check(act==1,"the Lodge, farm and ball court see him once");
   S2.team[0]="zz_form_adult"; Game.SetForm(fa); Check(S2.team[0]=="zz_form_young" && Game.ActiveForm("zz_form_young")==fa && Game.CardFace(fa) && !Game.CardFace(fb),"switching forms on the hero page swaps him on the team");

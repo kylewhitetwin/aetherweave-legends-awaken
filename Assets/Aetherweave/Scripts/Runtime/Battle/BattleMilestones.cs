@@ -102,7 +102,7 @@ namespace Aetherweave
                     Pop(u, MilestoneBook.Of("lucien").passive, ev);
                 }
                 // Garrick: Tempered Stand's +20% DEF ends when his shield breaks
-                if (u.shield <= 0) u.buffs.RemoveAll(b => b.stat == StatKind.DEF && b.turns >= 90);
+                if (u.shield <= 0) u.buffs.RemoveAll(b => b.stat == StatKind.DEF && b.turns >= 900);
             }
             PxTurnStart(u, ev);
         }
@@ -393,7 +393,7 @@ namespace Aetherweave
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = t, target = a, text = "Slowed" });
                 Pop(t, MilestoneBook.Of("hector").passive, ev);
             }
-            if (t.isHero && t.shield <= 0 && M(t, "garrick", 1)) t.buffs.RemoveAll(b => b.stat == StatKind.DEF && b.turns >= 90);   // the shield broke
+            if (t.isHero && t.shield <= 0 && M(t, "garrick", 1)) t.buffs.RemoveAll(b => b.stat == StatKind.DEF && b.turns >= 900);   // the shield broke
             PxAfterHit(a, t, hpBefore, ev);
         }
 
