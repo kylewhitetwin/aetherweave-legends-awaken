@@ -56,7 +56,7 @@ public static class EditorGUILayout{ public static int IntField(string l,int v,p
  public static Enum EnumPopup(Enum v,params GUILayoutOption[] o){return v;} public static int IntField(int v,params GUILayoutOption[] o){return v;}
 }
 public static class EditorGUI{ public static void DrawRect(Rect r,Color c){} public static void BeginDisabledGroup(bool d){} public static void EndDisabledGroup(){} public static void BeginChangeCheck(){} public static bool EndChangeCheck(){return false;} public static int indentLevel; }
-public static class EditorGUIUtility{ public static void PingObject(Object o){} public static float labelWidth; }
+public static class EditorGUIUtility{ public static string systemCopyBuffer;  public static void PingObject(Object o){} public static float labelWidth; }
 public static class Selection{ public static Object activeObject; public static GameObject activeGameObject; }
 public static class Undo{ public static void RecordObject(Object o,string n){} }
 public static class Handles{ public static Color color; public static void DrawSolidDisc(Vector3 c,Vector3 n,float r){} public static void DrawAAConvexPolygon(params Vector3[] p){} public static void DrawAAPolyLine(float w,params Vector3[] p){} public static void DrawWireDisc(Vector3 c,Vector3 n,float r,float t){} }

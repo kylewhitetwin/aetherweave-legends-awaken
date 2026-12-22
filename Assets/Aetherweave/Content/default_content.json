@@ -24,7 +24,13 @@
    "formOf": "tezca",
    "formLabel": "Prince",
    "formOrder": 0,
-   "noSummon": true
+   "noSummon": true,
+   "greetings": [
+    "Good morning, Weaver! I was up before the sun. Almost.",
+    "Afternoon snack time! Did you bring anything?",
+    "The sky's going all orange. Sit with me?",
+    "You're up late too? Let's whisper so nobody hears."
+   ]
   },
   {
    "id": "tezca",
@@ -64,7 +70,13 @@
    "ultCleanse": true,
    "ultWard": true,
    "formLabel": "Sunfeather",
-   "formOrder": 1
+   "formOrder": 1,
+   "greetings": [
+    "Good morning, Weaver! I was up before the sun. Almost.",
+    "Afternoon snack time! Did you bring anything?",
+    "The sky's going all orange. Sit with me?",
+    "You're up late too? Let's whisper so nobody hears."
+   ]
   },
   {
    "id": "hildergrant",
@@ -219,7 +231,13 @@
      "name": "Pirate Marauder"
     }
    ],
-   "skillBurn": 0.35
+   "skillBurn": 0.35,
+   "greetings": [
+    "MORNING! Stretches, then breakfast, then more stretches!",
+    "Perfect weather for hauling boulders. Join me!",
+    "Long day? Sit. I'll rub the knots out of your shoulders.",
+    "Still awake? Good. Midnight snack run, you and me."
+   ]
   },
   {
    "id": "caelum",
@@ -333,7 +351,13 @@
      "name": "Winter Eclipse Sovereign"
     }
    ],
-   "ultSeal": 1
+   "ultSeal": 1,
+   "greetings": [
+    "Morning already? Ugh. Fine.",
+    "Sun's too bright. Stand in my shade.",
+    "Finally. The good hours are coming.",
+    "Night suits you, Weaver. Don't let it go to your head."
+   ]
   },
   {
    "id": "kael",
@@ -371,7 +395,13 @@
      "name": "Ronin Ashwalker"
     }
    ],
-   "ultBurn": 0.35
+   "ultBurn": 0.35,
+   "greetings": [
+    "Good morning. The light is flattering you again.",
+    "An afternoon stroll, perhaps? I know a quiet terrace.",
+    "Evening suits you. Shall I find us some wine?",
+    "Ah, the night owl returns. I was hoping you would."
+   ]
   },
   {
    "id": "brannoc",
@@ -497,6 +527,12 @@
      "id": "tide-admiral",
      "name": "Tide Admiral"
     }
+   ],
+   "greetings": [
+    "Morning, sunshine. Lucky you, finding me awake.",
+    "Afternoon. Fancy a little wager to pass the time?",
+    "Evening's when the good games start.",
+    "Couldn't sleep without seeing me? I'm flattered."
    ]
   },
   {
@@ -538,6 +574,12 @@
      "id": "spanish-lancer",
      "name": "Spanish Lancer"
     }
+   ],
+   "greetings": [
+    "Good morning. I stood the dawn watch. All is well.",
+    "Good afternoon. Your orders, Weaver?",
+    "The day's duty is done. You did well.",
+    "Sleep. I will keep watch until dawn."
    ]
   },
   {
@@ -612,6 +654,12 @@
      "id": "pirate-navigator",
      "name": "Pirate Navigator"
     }
+   ],
+   "greetings": [
+    "Morning. You're early.",
+    "Afternoon. Nothing to report.",
+    "Evening. The air's calmer now.",
+    "Can't sleep either? ...Stay a while, then."
    ]
   },
   {
@@ -692,6 +740,12 @@
      "id": "winter-warden",
      "name": "Winter Warden"
     }
+   ],
+   "greetings": [
+    "Good morning. I stood the dawn watch. All is well.",
+    "Good afternoon. Your orders, Weaver?",
+    "The day's duty is done. You did well.",
+    "Sleep. I will keep watch until dawn."
    ]
   },
   {
@@ -728,6 +782,12 @@
      "id": "royal-court-minstrel",
      "name": "Royal Court Minstrel"
     }
+   ],
+   "greetings": [
+    "Good morning, Weaver! I was up before the sun. Almost.",
+    "Afternoon snack time! Did you bring anything?",
+    "The sky's going all orange. Sit with me?",
+    "You're up late too? Let's whisper so nobody hears."
    ]
   },
   {
@@ -768,7 +828,13 @@
      "name": "Molten Forge Lord"
     }
    ],
-   "ultBurn": 1
+   "ultBurn": 1,
+   "greetings": [
+    "Good morning. I stood the dawn watch. All is well.",
+    "Good afternoon. Your orders, Weaver?",
+    "The day's duty is done. You did well.",
+    "Sleep. I will keep watch until dawn."
+   ]
   },
   {
    "id": "pip",
@@ -804,6 +870,12 @@
      "id": "pirate-cabin-mouse",
      "name": "Pirate Cabin Mouse"
     }
+   ],
+   "greetings": [
+    "Good morning, Weaver! I was up before the sun. Almost.",
+    "Afternoon snack time! Did you bring anything?",
+    "The sky's going all orange. Sit with me?",
+    "You're up late too? Let's whisper so nobody hears."
    ]
   },
   {
@@ -841,7 +913,13 @@
      "name": "Winter Lantern Bearer"
     }
    ],
-   "skillCleanse": true
+   "skillCleanse": true,
+   "greetings": [
+    "Good morning, Weaver! I was up before the sun. Almost.",
+    "Afternoon snack time! Did you bring anything?",
+    "The sky's going all orange. Sit with me?",
+    "You're up late too? Let's whisper so nobody hears."
+   ]
   },
   {
    "id": "bram",
@@ -919,6 +997,12 @@
      "id": "desert-caravan-guard",
      "name": "Desert Caravan Guard"
     }
+   ],
+   "greetings": [
+    "Good morning. I stood the dawn watch. All is well.",
+    "Good afternoon. Your orders, Weaver?",
+    "The day's duty is done. You did well.",
+    "Sleep. I will keep watch until dawn."
    ]
   },
   {
@@ -992,6 +1076,12 @@
      "id": "pirate-captain",
      "name": "Pirate Captain"
     }
+   ],
+   "greetings": [
+    "Good morning. The light is flattering you again.",
+    "An afternoon stroll, perhaps? I know a quiet terrace.",
+    "Evening suits you. Shall I find us some wine?",
+    "Ah, the night owl returns. I was hoping you would."
    ]
   },
   {
@@ -1031,7 +1121,13 @@
     }
    ],
    "skillSeal": 1,
-   "sealEnergy": 15
+   "sealEnergy": 15,
+   "greetings": [
+    "Morning, sunshine. Lucky you, finding me awake.",
+    "Afternoon. Fancy a little wager to pass the time?",
+    "Evening's when the good games start.",
+    "Couldn't sleep without seeing me? I'm flattered."
+   ]
   },
   {
    "id": "ozric",
@@ -1068,7 +1164,13 @@
      "name": "Conquistador Merchant"
     }
    ],
-   "skillSeal": 0.4
+   "skillSeal": 0.4,
+   "greetings": [
+    "Morning. You're early.",
+    "Afternoon. Nothing to report.",
+    "Evening. The air's calmer now.",
+    "Can't sleep either? ...Stay a while, then."
+   ]
   },
   {
    "id": "corin",
@@ -1148,6 +1250,12 @@
      "id": "vampire",
      "name": "Vampire"
     }
+   ],
+   "greetings": [
+    "Morning already? Ugh. Fine.",
+    "Sun's too bright. Stand in my shade.",
+    "Finally. The good hours are coming.",
+    "Night suits you, Weaver. Don't let it go to your head."
    ]
   },
   {

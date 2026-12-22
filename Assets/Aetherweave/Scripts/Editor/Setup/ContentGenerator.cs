@@ -20,7 +20,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 67;   // 60 and 61 are taken by the other session's work on the PC (22 Dec)
+        public const int ContentVersion = 68;   // 68 greetings match the recordings; 67 personality subclasses; 60 and 61 are taken by the other session's work on the PC (22 Dec)
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -63,6 +63,7 @@ namespace Aetherweave.EditorTools
                 { 64, "Hero forms stay in step with the content file, and the prince gets his Ascension milestones." },
                 { 66, "The standard banner is renamed Sunweaver Chronicle: Dawn Breaks." },
                 { 67, "Class and personality are separate: each hero takes his new personality (Cheerful, Stoic, Brooding, Fierce, Suave, Gracious, Honorable, Roguish)." },
+                { 68, "Heroes whose personality changed keep the greetings they recorded, so the words match the voice." },
             };
             var lines = new List<string>();
             foreach (var kv in notes) if (kv.Key > from && kv.Key <= ContentVersion) lines.Insert(0, "• " + kv.Value);
@@ -529,8 +530,8 @@ namespace Aetherweave.EditorTools
                 {
                     var ch = db.Character(jc.id);
                     if (ch == null) continue;
-                    ch.personality = Parse(jc.personality, ch.personality);
-                    ch.role = ClassInfo.Of(ch.personality);   // before 22 Dec 2026 the class followed the personality
+                    ch.personality = ParsePersonality(jc.personality);
+                    ch.role = Parse(jc.role, ClassInfo.Of(ch.personality));   // the class is its own field now (22 Dec 2026); it no longer follows the personality
                     ch.skill.name = jc.skillName; ch.skill.type = Parse(jc.skillType, SkillType.Strike); ch.skill.power = -1f; ch.skill.cooldown = -1; ch.skill.description = "";
                     ch.ultimate.name = jc.ultName; ch.ultimate.type = Parse(jc.ultType, UltimateType.Nova); ch.ultimate.power = -1f; ch.ultimate.description = "";
                     EditorUtility.SetDirty(ch);

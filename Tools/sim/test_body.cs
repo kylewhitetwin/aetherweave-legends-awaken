@@ -386,6 +386,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var h=b.heroes[1]; h.dead=false; h.hp=h.maxHp; Seal(b,h); Check(!b.CanUse(h,ActionKind.Skill),"a sealed hero can't use his Skill");
   h.cooldown=0; for(int i=0;i<cfg.sealTurns;i++){ h.sealStamp=-1; b.EndTurn(h); }
   Check(h.sealLeft==0 && h.sealImmune==cfg.sealImmuneTurns && b.CanUse(h,ActionKind.Skill),"the seal wears off after "+cfg.sealTurns+" of his turns, then "+cfg.sealImmuneTurns+" turn of immunity");
+  noct.dead=false; noct.hp=noct.maxHp; // the 40 golem turns above can kill him when enemies hit harder
   noct.cooldown=0; b.enemies[0].sealLeft=0; b.enemies[0].sealImmune=1; var ev2=b.HeroAct(noct,ActionKind.Skill,b.enemies[0]);
   Check(b.enemies[0].sealLeft==0 && Has(ev2,"Seal resisted"),"a unit just out of a seal resists the next one");
   // bosses take half (at least 1); Vesper's Total Eclipse seals every enemy for 1 turn
