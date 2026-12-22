@@ -786,4 +786,8 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(bramU.hp>hb && gev.Exists(x=>x.type==BattleEventType.Heal&&x.target==bramU),"Gracious Toma tends the most injured ally after his action");
   Check(cfg.DescribeSubclass(CH["aurelian"]).StartsWith("Pure Healer") && cfg.DescribeSubclass(CH["kemmet"]).Contains("most injured ally"),"the hero page explains each subclass");
 }
+// hero page pop-ups (owner, 22 Dec): each move card shows a chip for every status its text mentions
+{ var kd=cfg.DescribeUltimate(CH["kemmet"].ultimate); var ks=HeroInfoPopups.StatusesIn(kd);
+  Check(ks.Contains("Slow") && ks.Contains("Judged") && ks.Contains("Paralyze"),"Kemmet's ultimate card offers Slow, Paralyze and Judged ("+string.Join(", ",ks.ToArray())+")");
+  Check(!HeroInfoPopups.StatusesIn("Hits toward the enemy").Contains("Ward") && HeroInfoPopups.StatusesIn("Grants a Ward to allies").Contains("Ward"),"'toward' is not a Ward"); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

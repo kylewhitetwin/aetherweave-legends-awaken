@@ -490,12 +490,13 @@ namespace Aetherweave
             var classTag = UI.Tag(tags, ClassInfo.Name(c.Class), HeroFilter.ClassColor(ClassInfo.Archetype(c.Class)));
             if (c.Class == Role.Specialist) classTag.text = HeroFilter.ClassMarkup(ClassInfo.Archetype(c.Class));
             HeroInfoPopups.Tappable(classTag, ClassInfo.Name(c.Class), () => HeroInfoPopups.ShowClass(hc));
-            UI.Tag(tags, c.weapon);
+            HeroInfoPopups.Tappable(UI.Tag(tags, c.weapon), c.weapon, () => HeroInfoPopups.ShowWeapon(hc, Game.Owned(hc.id)));
             if (tight) tags = Widgets.Row(head, 38, 10);
             UI.PersonalityIcon(tags, c.personality, 36);
             string persLabel = c.personality + " · " + PersonalityInfo.Describe(c.personality);
             HeroInfoPopups.Tappable(UI.Tag(tags, persLabel), persLabel, () => HeroInfoPopups.ShowPersonality(hc));
-            if (own) UI.Tag(tags, "Power " + Game.Power(c.id).ToString("N0")); else UI.Tag(tags, "Not recruited", UI.Red);
+            if (own) { string pl = "Power " + Game.Power(c.id).ToString("N0"); HeroInfoPopups.Tappable(UI.Tag(tags, pl), pl, () => HeroInfoPopups.ShowPower(hc, Game.Owned(hc.id))); }
+            else UI.Tag(tags, "Not recruited", UI.Red);
             var q = UI.Text(head, "“" + c.quote + "”", 28, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Italic);
             UI.Size(q, -1, 46);
             q.resizeTextForBestFit = true; q.resizeTextMinSize = 18; q.resizeTextMaxSize = q.fontSize; q.verticalOverflow = VerticalWrapMode.Truncate;
@@ -590,10 +591,12 @@ namespace Aetherweave
             int lvl = h != null ? h.level : 1;
             var lvOnly = Game.BaseStats(c, cfg, lvl, 0, 0, 0);
             var noGear = h != null ? Game.BaseStats(c, cfg, h.level, h.awakening, h.bond, h.stars) : lvOnly;
-            StatRow(p, "HP", s.hp, 0, 0, Color.clear, compact, s.hp - noGear.hp);
-            StatRow(p, "ATK", s.atk, lvOnly.atk, StatCeiling(1), new Color32(222, 74, 58, 255), compact);
-            StatRow(p, "DEF", s.def, lvOnly.def, StatCeiling(2), new Color32(70, 140, 230, 255), compact);
-            StatRow(p, "SPD", s.spd, lvOnly.spd, StatCeiling(3), new Color32(86, 196, 104, 255), compact, 0, StatCeiling(4));
+            // each stat row opens a pop-up: what the stat does and where his number comes from (owner, 22 Dec)
+            var hc = c;
+            HeroInfoPopups.TapArea(StatRow(p, "HP", s.hp, 0, 0, Color.clear, compact, s.hp - noGear.hp), () => HeroInfoPopups.ShowStat(hc, "HP", s.hp, lvOnly.hp, noGear.hp, lvl));
+            HeroInfoPopups.TapArea(StatRow(p, "ATK", s.atk, lvOnly.atk, StatCeiling(1), new Color32(222, 74, 58, 255), compact), () => HeroInfoPopups.ShowStat(hc, "ATK", s.atk, lvOnly.atk, noGear.atk, lvl));
+            HeroInfoPopups.TapArea(StatRow(p, "DEF", s.def, lvOnly.def, StatCeiling(2), new Color32(70, 140, 230, 255), compact), () => HeroInfoPopups.ShowStat(hc, "DEF", s.def, lvOnly.def, noGear.def, lvl));
+            HeroInfoPopups.TapArea(StatRow(p, "SPD", s.spd, lvOnly.spd, StatCeiling(3), new Color32(86, 196, 104, 255), compact, 0, StatCeiling(4)), () => HeroInfoPopups.ShowStat(hc, "SPD", s.spd, lvOnly.spd, noGear.spd, lvl));
         }
 
         void StatsTab(RectTransform p, HeroSave h)
@@ -678,7 +681,7 @@ namespace Aetherweave
 
         /// <summary>A stat row: icon, name, the bar (gold to his level's value, then lapColor to his full value, against
         /// ceiling) and the number. ceiling 0 = no bar (HP), with "+gear from gear" beside the number when gear is above 0.</summary>
-        static void StatRow(Transform p, string label, int value, int baseValue, int ceiling, Color lapColor, bool compact = false, int gear = 0, int floor = 0)
+        static RectTransform StatRow(Transform p, string label, int value, int baseValue, int ceiling, Color lapColor, bool compact = false, int gear = 0, int floor = 0)
         {
             var row = Widgets.Row(p, compact ? 40 : 34, compact ? 10 : 14);
             var icon = label == "HP" ? UI.StatHp : label == "ATK" ? UI.StatAtk : label == "DEF" ? UI.StatDef : label == "SPD" ? UI.StatSpd : null;
@@ -705,6 +708,7 @@ namespace Aetherweave
             }
             var v = UI.Text(row, value.ToString(), 26, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold); UI.Size(v, compact ? 76 : 100, 34);
             var gap = UI.Node("Gap", row); UI.Size(gap, 6, 34);
+            return row;
         }
 
         void SkillsTab(RectTransform p)
@@ -731,7 +735,12 @@ namespace Aetherweave
             int lv = h != null ? h.MoveLevel(k) : 1;
             float mul = cfg.MoveMultiplier(k, lv);
             var card = UI.Panel(p);
-            UI.Size(card, -1, 150);
+            // tappable chips under the text: reach and rows, then each status the move mentions (owner, 22 Dec)
+            var row = k == MoveKind.Attack ? c.attackRow : k == MoveKind.Skill ? c.skillRow : c.ultRow;
+            var statuses = HeroInfoPopups.StatusesIn(desc);
+            bool reachChip = k == MoveKind.Attack || row != RowAttack.None;
+            bool chips = reachChip || statuses.Count > 0;
+            UI.Size(card, -1, chips ? 190 : 150);
             var ic = UI.Image(card.transform, accent, UI.Circle, "Icon");
             UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(20, 0), new Vector2(72, 72));
             var lt = UI.Text(ic.transform, lv.ToString(), 32, UI.DarkText, TextAnchor.MiddleCenter, true, FontStyle.Bold);
@@ -739,7 +748,22 @@ namespace Aetherweave
             var kt = UI.Text(card.transform, kind + "  ·  Level " + lv + " / " + cfg.moveMaxLevel + (lv > 1 ? "  <color=#35c48d>(+" + Mathf.RoundToInt((mul - 1) * 100) + "% power)</color>" : ""), 20, UI.Mute);
             UI.Fill(kt.rectTransform, 112, 12, 380, 110);
             var n = UI.Text(card.transform, name, 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Fill(n.rectTransform, 112, 36, 380, 72);
-            var d = UI.Text(card.transform, desc + (k != MoveKind.Attack && lv > 1 ? "  <color=#35c48d>Power ×" + mul.ToString("0.00") + " from level.</color>" : ""), 21, UI.Ink, TextAnchor.UpperLeft); UI.Fill(d.rectTransform, 112, 78, 380, 6);
+            var d = UI.Text(card.transform, desc + (k != MoveKind.Attack && lv > 1 ? "  <color=#35c48d>Power ×" + mul.ToString("0.00") + " from level.</color>" : ""), 21, UI.Ink, TextAnchor.UpperLeft); UI.Fill(d.rectTransform, 112, 78, 380, chips ? 46 : 6);
+            if (chips)
+            {
+                var cr = UI.Node("Chips", card.transform);
+                cr.anchorMin = new Vector2(0, 0); cr.anchorMax = new Vector2(1, 0); cr.pivot = new Vector2(0, 0);
+                cr.offsetMin = new Vector2(112, 8); cr.offsetMax = new Vector2(-380, 42);
+                UI.HLayout(cr, 8);
+                var hc = c;
+                if (reachChip)
+                {
+                    string rl = (k == MoveKind.Attack ? c.attackReach.ToString() : "") + (row != RowAttack.None ? (k == MoveKind.Attack ? " · " : "") + row : "");
+                    var reach = c.attackReach; var rw = row;
+                    HeroInfoPopups.Tappable(UI.Tag(cr, rl), rl, () => HeroInfoPopups.ShowReach(reach, rw));
+                }
+                foreach (var st in statuses) { var sn = st; HeroInfoPopups.Tappable(UI.Tag(cr, sn, UI.Mute), sn, () => HeroInfoPopups.ShowStatus(sn)); }
+            }
             if (h == null) return;
             var box = UI.Node("Level", card.transform);
             UI.Place(box, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-16, 0), new Vector2(350, 130));
