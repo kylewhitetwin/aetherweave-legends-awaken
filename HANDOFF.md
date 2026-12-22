@@ -280,6 +280,11 @@ The plot, cast and plans live in the Claude Doc **"Aetherweave story bible — n
   5. Streets, market, crowds and sound.
   6. Extras: room décor, hero hangouts, photo mode, fast-travel map, canoe rides, event decorations.
 
+## Ascension and bond multiply (21 Dec 2026, owner's answers)
+- `Game.BaseStats`: k = (1 + (level-1) x growth) x (1 + Ascension) x (1 + bond x 3%). Before, the three were added, so at level 40 (x3.73) full Ascension's +25% came out as about +7% and bond 5's +15% as about +4%. Now they are what the Ascend and Bond tabs say. Tezca at 40 with full Ascension: 6,364 HP / 695 ATK / 392 DEF (was 5,433 / 593 / 334; none 5,091 / 556 / 313).
+- Owner's choices: full Ascension stays +25% (Claude's pick, see below) and the same for every rarity (a 3-star who climbs to 5 ends at +25% too); the duplicate plaque stays "+10 Totems". **Enemies not retuned yet (owner: balance later)**, so fully ascended and bonded teams are stronger than before. Still to talk about: milestone unlocks at certain ranks (which ranks, what kinds) and what duplicates give after full Ascension (owner wants something other than gold).
+- Why +25%: other gachas keep duplicate stat gains modest (Fire Emblem Heroes' 10 merges about +20-25%, Epic Seven's imprints 12-24% to one stat) and put the excitement in ability upgrades; this gacha is generous, so most players will max their favourites, and a big gap would only push enemy numbers up. The milestones will carry the rest.
+
 ## Summon results: tap to speed up, voice fade (21 Dec 2026, owner-approved)
 - While the result cards turn (heroes and weapons), an invisible layer over the screen says "Tap to speed up": the first tap makes the rest turn 3x faster (`SummonScreen.revealSpeed`, every duration in `RevealCard` goes through `D()`; a 5-star keeps a shorter pause and impact), the second ("Tap again to show all") turns every card left at once (`RevealRest`: one flip, plus the 5-star impact or 4-star chime if one is among them). The buttons appear after, as before.
 - Done and Summon again fade the hero's summon line out over 0.35 s (`AudioManager.FadeVoice`; a new `PlayVoice` cancels a fade).
