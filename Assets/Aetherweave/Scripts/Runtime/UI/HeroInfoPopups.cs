@@ -248,31 +248,6 @@ namespace Aetherweave
                  "2 heroes of one element: +" + Mathf.RoundToInt(cfg.resonance2 * 100) + "% ATK each; 3 or more: +" + Mathf.RoundToInt(cfg.resonance3 * 100) + "%. Pick elements that beat the stage's enemies, too.");
         }
 
-        /// <summary>A currency in the top bar: what it's for and where it comes from.</summary>
-        public static void ShowCurrency(string which)
-        {
-            string title, box, foot;
-            switch (which)
-            {
-                case "stamina":
-                    title = "Stamina";
-                    box = "<b>" + Account.Stamina + " / " + Account.MaxStamina + "</b>" + (Account.SecondsToFull > 0 ? "  ·  full in " + Mathf.CeilToInt(Account.SecondsToFull / 60f) + " min" : "  ·  full") + "\nCampaign and event battles cost stamina.";
-                    foot = "It refills by itself, 1 point every " + Game.DB.staminaRegenMinutes.ToString("0.#") + " minutes. Tap the stamina counter for more ways to refill it.";
-                    break;
-                case "gems":
-                    title = "Aether Gems";
-                    box = "<b>" + Game.Save.gems.ToString("N0") + "</b>\nSpent on hero summons and in the Shop.";
-                    foot = "Earned from first clears and stars in the campaign, story chapters, daily missions, the daily login, trials and events.";
-                    break;
-                default:
-                    title = "Gold";
-                    box = "<b>" + Game.Save.gold.ToString("N0") + "</b>\nSpent on leveling attacks, skills and ultimates, and in the Shop.";
-                    foot = "Earned from every battle you win.";
-                    break;
-            }
-            Show(title, UI.GoldBright, "Currency", box, foot);
-        }
-
         /// <summary>What each of a weapon's effects does (the Armory).</summary>
         public static void ShowWeaponEffects(WeaponData d, int asc)
         {

@@ -206,6 +206,7 @@ namespace Aetherweave
             UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(58, 58));
             var ct = UI.Text(chip.transform, EventSys.Currency(e).ToString("N0") + " <size=20>" + e.currencyName + "s</size>", 32, UI.Ink, TextAnchor.MiddleRight, false, FontStyle.Bold);
             UI.Fill(ct.rectTransform, 74, 0, 22, 0);
+            UI.Hold(chip, () => ItemInfo.Show(ShopItemKind.EventCurrency, EventSys.Currency(e))); // hold: what it buys, where it comes from
             var stam = UI.Button(head, "Stamina " + Account.Stamina + " / " + Account.MaxStamina + "  +", () => StaminaUI.ShowRefill(), BtnStyle.Dark, 22);
             UI.Place(stam.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(0, -86), new Vector2(360, 54));
         }
@@ -352,6 +353,8 @@ namespace Aetherweave
                         UI.Place(fr.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(sz, sz));
                         var pb = Widgets.PortraitBox(fr.transform, en.portrait, en.tint);
                         UI.Fill(pb.rectTransform, 3, 3, 3, 3);
+                        var tapEn = en;
+                        HeroInfoPopups.TapArea(fr, () => HeroInfoPopups.ShowEnemy(tapEn)); // tap: weakness, trait, special
                         var ei = UI.ElementIcon(fr.transform, en.element, 26);
                         UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), new Vector2(26, 26));
                         var nt = UI.Text(cell, (en.isBoss ? "<color=#ff8a7a>BOSS</color> " : "") + en.displayName, 16, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);

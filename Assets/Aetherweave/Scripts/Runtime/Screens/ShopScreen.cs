@@ -182,6 +182,8 @@ namespace Aetherweave
             var head = Widgets.Row(content, 64, 16);
             var ht = UI.Text(head, SectionNames[(int)section], 44, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(ht, 600, 64);
+            var hh = UI.Text(head, UI.ByDevice("Hold an item for details", "Hold the mouse on an item for details"), 20, UI.Mute, TextAnchor.MiddleLeft); // like the inventory
+            UI.Size(hh, 520, 64);
             var note = UI.Text(content, SectionNotes[(int)section], 24, UI.Mute);
             UI.Size(note, -1, 36);
             var list = Shop.Section(section).FindAll(i => !Shop.Hidden(i));   // used one-time items leave the store
@@ -269,6 +271,7 @@ namespace Aetherweave
                 : item.kind == ShopItemKind.Totem5 ? UI.RarityColor(5) : item.kind == ShopItemKind.Totem4 ? UI.RarityColor(4) : item.kind == ShopItemKind.Totem3 ? UI.RarityColor(3) : UI.Sandstone;
             if (soldOut) rim = UI.Disabled;
             var card = UI.Image(parent, UI.Panel1, UI.Rounded, "Item_" + item.id);
+            UI.Hold(card, () => ItemInfo.ShowShopItem(item)); // hold: full text, how many you have, what it's for (owner, 22 Dec)
             UI.Outline(card, rim, 2);
             var band = UI.Image(card.transform, new Color(rim.r * 0.55f, rim.g * 0.55f, rim.b * 0.55f, 1f), UI.TrimRounded, "Band");
             UI.Fill(band.rectTransform, 5, 5, 5, 5);

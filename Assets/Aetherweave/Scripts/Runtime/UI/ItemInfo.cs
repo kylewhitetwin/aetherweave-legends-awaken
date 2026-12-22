@@ -100,6 +100,43 @@ namespace Aetherweave
             return "<color=#e3b341><b>What it does</b></color>\n" + does + (get != "" ? "\n\n<color=#e3b341><b>How to get it</b></color>\n" + get : "");
         }
 
+        /// <summary>How many the player holds, or -1 where a count means nothing (seeds, costumes, outside an event).</summary>
+        public static int Owned(ShopItemKind k)
+        {
+            var s = Game.Save;
+            switch (k)
+            {
+                case ShopItemKind.Gems: return s.gems;
+                case ShopItemKind.Gold: return s.gold;
+                case ShopItemKind.SummonTicket: return s.tickets;
+                case ShopItemKind.Selector: return s.selectors;
+                case ShopItemKind.Selector4: return s.selectors4;
+                case ShopItemKind.StaminaDrink: return s.staminaDrinks;
+                case ShopItemKind.XpTonic: return Farm.Count(Farm.DishId("atole"));
+                case ShopItemKind.BondTreat: return s.treats;
+                case ShopItemKind.SkillScroll: return s.scrolls;
+                case ShopItemKind.ElderTome: return s.tomes;
+                case ShopItemKind.Totem3: return s.totem3;
+                case ShopItemKind.Totem4: return s.totem4;
+                case ShopItemKind.Totem5: return s.totem5;
+                case ShopItemKind.FangCrystal: return s.fangCrystals;
+                case ShopItemKind.Moonglint: return s.moonglints;
+                case ShopItemKind.EventCurrency: { var ev = Game.DB.ActiveEvent; return ev != null ? EventSys.Save(ev).currency : -1; }
+            }
+            return -1;
+        }
+
+        /// <summary>A shop card's details (hold the card): the full description, then the item's own entry.</summary>
+        public static void ShowShopItem(ShopItem item)
+        {
+            if (item == null) return;
+            int owned = Owned(item.kind);
+            string body = (owned >= 0 ? "<color=#cbb99e>You have</color> <b>" + owned.ToString("N0") + "</b>\n\n" : "") +
+                          (string.IsNullOrEmpty(item.description) ? "" : item.description + "\n\n") +
+                          (item.kind == ShopItemKind.Costume ? "<color=#e3b341><b>What it does</b></color>\nChanges his look only. Pick it on his Costumes tab." : Describe(item.kind));
+            GameRoot.I.Info(item.displayName, Shop.Icon(item), Color.white, body);
+        }
+
         public static void Show(ShopItemKind k, int owned = -1)
         {
             string body = (owned >= 0 ? "<color=#cbb99e>You have</color> <b>" + owned.ToString("N0") + "</b>\n\n" : "") + Describe(k);

@@ -108,7 +108,14 @@ namespace Aetherweave
             foreach (var x in st.blessings) { int n; counts.TryGetValue(x, out n); counts[x] = n + 1; }
             var parts = new List<string>();
             foreach (var kv in counts) parts.Add(DungeonSys.Describe((Blessing)kv.Key).Split('|')[0] + (kv.Value > 1 ? " ×" + kv.Value : ""));
-            var bt = UI.Text(body, parts.Count > 0 ? string.Join("  ·  ", parts.ToArray()) : "None yet.", 23, UI.Ink); UI.Size(bt, -1, 40);
+            var bt = UI.Text(body, parts.Count > 0 ? string.Join("  ·  ", parts.ToArray()) + "  ›" : "None yet.", 23, UI.Ink); UI.Size(bt, -1, 40);
+            if (counts.Count > 0)
+            {
+                // tap: what each blessing does (owner, 22 Dec)
+                var lines = new List<string>();
+                foreach (var kv in counts) { var d2 = DungeonSys.Describe((Blessing)kv.Key).Split('|'); lines.Add("<b>" + d2[0] + (kv.Value > 1 ? " ×" + kv.Value : "") + "</b>  <size=20>" + (d2.Length > 1 ? d2[1] : "") + "</size>"); }
+                HeroInfoPopups.TapArea(bt, () => HeroInfoPopups.Card("Blessings", UI.GoldBright, "This run", string.Join("\n", lines.ToArray()), "They last until the run ends. A blessing taken twice stacks.", 40 + 44 * lines.Count));
+            }
 
             if (st.finished)
             {

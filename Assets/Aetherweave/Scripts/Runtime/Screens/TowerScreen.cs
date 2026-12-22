@@ -132,6 +132,8 @@ namespace Aetherweave
                         UI.Place(fr.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(sz, sz));
                         var pb = Widgets.PortraitBox(fr.transform, en.portrait, en.tint);
                         UI.Fill(pb.rectTransform, 3, 3, 3, 3);
+                        var tapEn = en;
+                        HeroInfoPopups.TapArea(fr, () => HeroInfoPopups.ShowEnemy(tapEn)); // tap: weakness, trait, special
                         var ei = UI.ElementIcon(fr.transform, en.element, 26);
                         UI.Place(ei.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(4, -4), new Vector2(26, 26));
                         var nt = UI.Text(cell, en.displayName, 16, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
