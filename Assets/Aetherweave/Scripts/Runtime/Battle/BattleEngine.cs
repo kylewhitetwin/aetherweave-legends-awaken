@@ -685,7 +685,14 @@ namespace Aetherweave
                     foreach (var f in Spread(u, ActionKind.Ultimate)) { Hit(u, f, p, ev, ul.effect); if (!f.dead && rng.NextDouble() < cfg.stormParalyzeChance + u.statusChance) Paralyze(u, f, ev); }
                     break;
                 case UltimateType.Stasis:
-                    foreach (var f in Spread(u, ActionKind.Ultimate)) { Hit(u, f, p, ev, ul.effect); if (!f.dead) Slow(f, ev); }
+                    foreach (var f in Spread(u, ActionKind.Ultimate))
+                    {
+                        // Kemmet's judgment: a heart heavier than the feather (under half HP) takes more and is paralyzed
+                        bool judged = ul.judgeBelow > 0f && f.HpRatio < ul.judgeBelow;
+                        if (judged) ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = f, text = "Judged" });
+                        Hit(u, f, judged ? p * (1f + ul.judgeBonus) : p, ev, ul.effect);
+                        if (!f.dead) { Slow(f, ev); if (judged) Paralyze(u, f, ev, cfg.judgeParalyzeTurns); }
+                    }
                     break;
                 case UltimateType.Anthem:
                     foreach (var a in Allies(u))
@@ -1186,10 +1193,13 @@ namespace Aetherweave
             ev.Add(new BattleEvent { type = BattleEventType.Trait, source = src, target = t, text = "Poisoned" });
         }
 
-        void Paralyze(BattleUnit src, BattleUnit t, List<BattleEvent> ev)
+        void Paralyze(BattleUnit src, BattleUnit t, List<BattleEvent> ev) { Paralyze(src, t, ev, cfg.paralyzeTurns); }
+
+        /// <summary>Paralyzes an enemy for some turns; a longer paralysis already on it is kept.</summary>
+        void Paralyze(BattleUnit src, BattleUnit t, List<BattleEvent> ev, int turns)
         {
             if (t == null || t.dead || t.isHero) return;
-            t.paralyzed = cfg.paralyzeTurns + (src.statusChance >= 0.15f ? 1 : 0);
+            t.paralyzed = Mathf.Max(t.paralyzed, turns + (src.statusChance >= 0.15f ? 1 : 0));
             ev.Add(new BattleEvent { type = BattleEventType.Trait, source = src, target = t, text = "Paralyzed" });
         }
 

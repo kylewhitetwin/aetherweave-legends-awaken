@@ -279,6 +279,10 @@ namespace Aetherweave
         public bool ward;
         [Tooltip("Chance (0-1) per hit to add a Burn stack.")]
         [Range(0f, 1f)] public float burn;
+        [Tooltip("Stasis only: enemies under this share of max HP are judged: they take judgeBonus more damage from it and are paralyzed (0 = no judgment; Kemmet 0.5).")]
+        [Range(0f, 1f)] public float judgeBelow;
+        [Tooltip("Extra damage on judged enemies (0.5 = +50%).")]
+        public float judgeBonus;
         public BattleEffect effect;
         public bool playCutIn = true;
         [TextArea(2, 4)] public string description;
@@ -361,6 +365,10 @@ namespace Aetherweave
         public bool limited;
         [Tooltip("Limited banners only: the last day it runs (yyyy-MM-dd). The day after, it closes and its featured hero joins the standard banner (and his signature weapon the standard weapon pool).")]
         public string endDate = "";
+        [Tooltip("Optional: the first day it opens (yyyy-MM-dd). Before then it's hidden.")]
+        public string startDate = "";
+        [Tooltip("Optional: the Fangforge features this weapon while the banner is open (its hero's signature weapon).")]
+        public WeaponData featuredWeapon;
         public CharacterData featured5;
         public List<CharacterData> featured4 = new List<CharacterData>();
         [Range(0, 1)] public float featured5Chance = 0.5f;

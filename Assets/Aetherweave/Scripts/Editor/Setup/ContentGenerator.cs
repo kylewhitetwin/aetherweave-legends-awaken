@@ -20,7 +20,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 57;
+        public const int ContentVersion = 58;
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -53,7 +53,7 @@ namespace Aetherweave.EditorTools
         [Serializable] public class JChoice { public string text, reply, jump; }
         [Serializable] public class JLine { public string kind, speaker, text, name, label, bg, emotion, enter, exit, from, to, at, react; public List<JChoice> choices = new List<JChoice>(); }
         [Serializable] public class JStory { public string id, owner, title, background; public int episode; public List<JLine> lines = new List<JLine>(); }
-        [Serializable] public class JChar { public string id, name, title, element, role, weapon, personality, quote, skillName, skillType, ultName, ultType, reach, attackRow, skillRow, ultRow; public float hpMod, atkMod, defMod, ultStrike, skillSeal, sealEnergy, skillBurn, ultBurn; public bool skillSealOnly, skillCleanse, skillWard, ultCleanse, ultWard; public int spdMod, ultSeal; public int rarity; public bool limited; public float voicePitch; public List<string> tapLines = new List<string>(); public List<string> greetings = new List<string>(); public List<JCostume> costumes = new List<JCostume>(); }
+        [Serializable] public class JChar { public string id, name, title, element, role, weapon, personality, quote, skillName, skillType, ultName, ultType, reach, attackRow, skillRow, ultRow; public float hpMod, atkMod, defMod, ultStrike, skillSeal, sealEnergy, skillBurn, ultBurn, ultJudge, ultJudgeBonus; public bool skillSealOnly, skillCleanse, skillWard, ultCleanse, ultWard; public int spdMod, ultSeal; public int rarity; public bool limited; public float voicePitch; public List<string> tapLines = new List<string>(); public List<string> greetings = new List<string>(); public List<JCostume> costumes = new List<JCostume>(); }
         [Serializable] public class JCostume { public string id, name; }
         [Serializable] public class JEnemy { public string id, name, element, hero, trait, desc, art; public float[] tint; public float hpMul, atkMul, defMul = 1, traitChance, traitPower; public int speed, tier = 1; public bool boss, back, ultSeal; }
         [Serializable] public class JWave { public List<string> enemies = new List<string>(); }
@@ -68,7 +68,7 @@ namespace Aetherweave.EditorTools
         [Serializable] public class JCode { public string code, kind; public int amount; }
         [Serializable] public class JShop { public int tonicXp = 400, treatBond = 60; public List<JShopItem> items = new List<JShopItem>(); }
         [Serializable] public class JGreet { public string personality, morning, afternoon, evening, night; }
-        [Serializable] public class JBanner { public string id, name, subtitle, image, featured5, endDate; public List<string> featured4 = new List<string>(); public bool limited; }
+        [Serializable] public class JBanner { public string id, name, subtitle, image, featured5, endDate, startDate, weapon; public List<string> featured4 = new List<string>(); public bool limited; }
         [Serializable] public class JContent { public List<JChar> characters; public List<JEnemy> enemies; public List<JStage> stages; public List<string> chapters; public List<JGreet> greetings; public List<JStory> stories; public List<JBanner> banners; public JShop shop; public List<JEvent> events; public List<JCode> redeemCodes; public List<JTower> towers; public List<JWeapon> weapons; public JWeaponBanner weaponBanner; public JDungeon dungeon; public List<JBonus> bonusStories; public List<string> recaps; }
         [Serializable] public class JBonus { public string hero, stage, story; }
         [Serializable] public class JMod { public string kind; public float value; }
@@ -149,6 +149,8 @@ namespace Aetherweave.EditorTools
             // burn (owner, 21 Dec): Durgan's Ironhide Cleave, Kael's Thousand Ash Petals, Garrick's Forgeheart charge, Hildergrant's All-In Inferno
             if (ch.skill != null) ch.skill.burn = Mathf.Clamp01(jc.skillBurn);
             if (ch.ultimate != null) ch.ultimate.burn = Mathf.Clamp01(jc.ultBurn);
+            // judgment (Kemmet, owner-kept twist): his Stasis ultimate judges enemies under half HP
+            if (ch.ultimate != null) { ch.ultimate.judgeBelow = Mathf.Clamp01(jc.ultJudge); ch.ultimate.judgeBonus = Mathf.Max(0f, jc.ultJudgeBonus); }
         }
 
         static T Parse<T>(string s, T fallback) where T : struct
@@ -176,6 +178,7 @@ namespace Aetherweave.EditorTools
             var gacha = Asset<GachaConfig>(Data + "/GachaConfig.asset");
             var shop = Asset<ShopConfig>(Data + "/ShopConfig.asset");
             db.battle = battle; db.gacha = gacha; db.shop = shop;
+            int fromVersion = db.contentVersion;
 
             // backgrounds, icons, key art, audio
             db.backgrounds.Clear();
@@ -261,6 +264,21 @@ namespace Aetherweave.EditorTools
                 var jr = c.characters.Find(x => x.id == "reyn");
                 var reyn = db.Character("reyn");
                 if (jr != null && reyn != null && reyn.ultimate != null) { reyn.ultimate.name = jr.ultName; EditorUtility.SetDirty(reyn); }
+            }
+            if (db.contentVersion < 58)
+            {
+                // Kemmet Lastlight (owner, 21 Dec): his judgment (his banner goes in below, once he exists)
+                foreach (var jc in c.characters)
+                {
+                    var ch = db.Character(jc.id);
+                    if (ch == null) continue;
+                    ApplyMods(ch, jc);
+                    EditorUtility.SetDirty(ch);
+                }
+                var freshJ = ScriptableObject.CreateInstance<BattleConfig>();
+                battle.judgeParalyzeTurns = freshJ.judgeParalyzeTurns;
+                UnityEngine.Object.DestroyImmediate(freshJ);
+                EditorUtility.SetDirty(battle);
             }
             if (db.contentVersion < 57)
             {
@@ -663,10 +681,7 @@ namespace Aetherweave.EditorTools
                 gacha.banners.Clear();
                 foreach (var jb in c.banners)
                 {
-                    var b = new BannerData { id = jb.id, name = jb.name, subtitle = jb.subtitle, limited = jb.limited, endDate = jb.endDate ?? "", image = LoadSprite(Root + "/Art/KeyArt/" + jb.image + ".jpg") };
-                    if (!string.IsNullOrEmpty(jb.featured5)) b.featured5 = db.Character(jb.featured5);
-                    foreach (var f in jb.featured4) { var fc = db.Character(f); if (fc != null) b.featured4.Add(fc); }
-                    gacha.banners.Add(b);
+                    gacha.banners.Add(MakeBanner(jb, db));
                 }
 
                 db.startingHeroes.Clear();
@@ -677,6 +692,19 @@ namespace Aetherweave.EditorTools
             BuildEvents(c, db);
             BuildTowers(c, db);
             BuildWeapons(c, db, gacha);
+            if (!full && fromVersion < 58)
+            {
+                // Kemmet's banner, The Night of the Weighing (opens 21 Jan 2027), before the standard banner
+                foreach (var jb in c.banners)
+                    if (jb.id == "weighing" && !gacha.banners.Exists(x => x != null && x.id == jb.id))
+                    {
+                        int at = gacha.banners.FindIndex(x => x != null && x.id == "std");
+                        var nb = MakeBanner(jb, db);
+                        if (at >= 0) gacha.banners.Insert(at, nb); else gacha.banners.Add(nb);
+                    }
+            }
+            // banners' featured weapons exist only once the weapons are built
+            foreach (var jb in c.banners) { var gb = gacha.banners.Find(x => x != null && x.id == jb.id); if (gb != null && !string.IsNullOrEmpty(jb.weapon)) gb.featuredWeapon = db.Weapon(jb.weapon); }
             BuildDungeon(c, db);
             if (c.redeemCodes != null)
             {
@@ -887,6 +915,14 @@ namespace Aetherweave.EditorTools
                 }
                 EditorUtility.SetDirty(st);
             }
+        }
+
+        static BannerData MakeBanner(JBanner jb, GameDatabase db)
+        {
+            var b = new BannerData { id = jb.id, name = jb.name, subtitle = jb.subtitle, limited = jb.limited, endDate = jb.endDate ?? "", startDate = jb.startDate ?? "", image = LoadSprite(Root + "/Art/KeyArt/" + jb.image + ".jpg") };
+            if (!string.IsNullOrEmpty(jb.featured5)) b.featured5 = db.Character(jb.featured5);
+            foreach (var f in jb.featured4) { var fc = db.Character(f); if (fc != null) b.featured4.Add(fc); }
+            return b;
         }
 
         static void BuildWeapons(JContent c, GameDatabase db, GachaConfig gacha)

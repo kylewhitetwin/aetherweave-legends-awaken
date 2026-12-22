@@ -50,14 +50,21 @@ namespace Aetherweave
         public static bool Ended(BannerData b)
         {
             DateTime end;
-            return b != null && b.limited && !string.IsNullOrEmpty(b.endDate) && DateTime.TryParse(b.endDate, out end) && Clock() >= end.Date.AddDays(1);
+            return b != null && b.limited && !string.IsNullOrEmpty(b.endDate) && DateTime.TryParse(b.endDate, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out end) && Clock() >= end.Date.AddDays(1);
         }
 
-        /// <summary>Open banners, in order (ended limited banners are left out).</summary>
+        /// <summary>A banner with a start date still ahead: hidden until that day.</summary>
+        public static bool Upcoming(BannerData b)
+        {
+            DateTime start;
+            return b != null && !string.IsNullOrEmpty(b.startDate) && DateTime.TryParse(b.startDate, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out start) && Clock() < start.Date;
+        }
+
+        /// <summary>Open banners, in order (upcoming and ended limited banners are left out).</summary>
         public List<BannerData> OpenBanners()
         {
             var l = new List<BannerData>();
-            foreach (var b in banners) if (b != null && b.enabled && !Ended(b)) l.Add(b);
+            foreach (var b in banners) if (b != null && b.enabled && !Ended(b) && !Upcoming(b)) l.Add(b);
             return l;
         }
 
@@ -89,6 +96,8 @@ namespace Aetherweave
         {
             get
             {
+                // an open limited banner with its own featured weapon (Kemmet's Scales from 21 Jan) takes the Fangforge's spotlight
+                foreach (var b in banners) if (b != null && b.enabled && b.limited && b.featuredWeapon != null && !Ended(b) && !Upcoming(b)) return b.featuredWeapon;
                 var w = weaponFeatured5;
                 if (w != null && w.signatureOwner != null && w.signatureOwner.limited && InStandard(w.signatureOwner)) return null;
                 return w;
