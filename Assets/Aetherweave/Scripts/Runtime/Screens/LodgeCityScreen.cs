@@ -2172,6 +2172,7 @@ namespace Aetherweave
             UpdateHud();
             UpdateTags();
             UpdateMap();
+            UpdateFarmBeds();   // the crops in the Lodge beds keep growing while you watch
         }
 
         void ReadInput(float dt)

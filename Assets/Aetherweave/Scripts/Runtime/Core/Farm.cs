@@ -405,7 +405,23 @@ namespace Aetherweave
             if (!Unlocked(i)) return;
             for (int j = 0; j < PlotSlots; j++) if (Plot(j).tender == heroId && heroId != null) Plot(j).tender = "";
             Plot(i).tender = heroId ?? "";
+            Retime();
             Game.Commit();
+        }
+
+        /// <summary>After the crew changes: every growing crop keeps the growth it has and finishes the rest at the new crew's speed.</summary>
+        public static void Retime()
+        {
+            var now = DateTime.UtcNow;
+            for (int i = 0; i < PlotSlots; i++)
+            {
+                var p = Plot(i);
+                var c = Crop(p.crop);
+                if (c == null || !Unlocked(i) || Ready(i) || p.readyAt <= p.plantedAt) continue;
+                double prog = Math.Max(0.0, Math.Min(0.999, (double)(now.Ticks - p.plantedAt) / (p.readyAt - p.plantedAt)));
+                p.readyAt = ReadyTicks(c, (float)((1.0 - prog) * Hours(i, c)), now);
+                p.plantedAt = now.Ticks - (long)((p.readyAt - now.Ticks) * prog / (1.0 - prog));   // the growth bar stays where it was
+            }
         }
 
         public class Haul
@@ -529,6 +545,7 @@ namespace Aetherweave
                 Plot(i).tender = best ?? "";
                 free.Remove(best);
             }
+            Retime();
             Game.Commit();
         }
 

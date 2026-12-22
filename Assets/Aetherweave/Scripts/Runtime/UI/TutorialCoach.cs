@@ -108,11 +108,11 @@ namespace Aetherweave
                 beats =
                 {
                     Fanfare(Feature.LevelUp),
-                    Act(() => { Farm.Add(Farm.DishId("atole"), 6); Farm.GiveSeedBag(10); S.gold += 2000; Game.Commit(); GameRoot.I.Toast("+6 Atole · +10 seeds · +2,000 gold"); }),
-                    Say("The stallholders wouldn't let us leave without these. Six cups of Atole, a bag of seeds and 2,000 gold, for saving the market."),
+                    Act(() => { Farm.Add(Farm.DishId("atole"), 6); S.gold += 2000; Game.Commit(); GameRoot.I.Toast("+6 Atole · +2,000 gold"); }),   // the seeds come with the farm (first visit)
+                    Say("The stallholders wouldn't let us leave without these. Six cups of Atole and 2,000 gold, for saving the market."),
                     Tap("nav_Heroes", "Heroes grow stronger with every level. Open Heroes."),
                     Tap("hero_pip", "Pip fought with a broom. Let's start with him."),
-                    Tap("hero_tonic", "A cup of Atole gives 400 EXP. Tap here, then pick Atole to feed Pip. Train does the same for gold."),
+                    Tap("hero_tonic", "A cup of Atole gives 400 EXP. Use one on Pip. Train does the same for gold."),
                     Say("Each level raises HP, ATK, DEF and SPD. The first clear of a stage gives double EXP. Share the other Atole with the team whenever you like."),
                 }
             });

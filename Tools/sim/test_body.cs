@@ -488,6 +488,13 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   int perRound=0; for(int i=0;i<6;i++){ var cr=Farm.Crop(i%3==0?"maize":i%3==1?"beans":"squash"); perRound+=Farm.Yield(i,cr); }
   float expDay=rounds*perRound/6f*2500f/1f; Console.WriteLine("farm EXP a day with 6 plots (milpa, 3 checks): about "+(int)expDay);
   Check(expDay>20000 && expDay<70000,"the farm gives about one hero a day at 6 plots (20k-70k EXP)");
+  // a crew change re-times growing crops: the growth so far stays, the rest goes at the new speed
+  for(int i=0;i<Farm.PlotSlots;i++){ Farm.Plot(i).tender=""; Farm.Plot(i).crop=""; }
+  Farm.Add("seed:maize",1); Farm.Plant(0,"maize"); var rp=Farm.Plot(0); long nowT=DateTime.UtcNow.Ticks;
+  rp.plantedAt=nowT-TimeSpan.TicksPerHour; rp.readyAt=nowT+TimeSpan.TicksPerHour; long before0=rp.readyAt;
+  string fast=null; foreach(var hs in FS.heroes) if(fast==null && Farm.Speed(0,maize,0,hs.id)>0) fast=hs.id;
+  Farm.Assign(0,fast); float sp=Farm.Speed(0,maize);
+  Check(sp>0 && rp.readyAt<before0 && Math.Abs(Farm.Progress(0)-0.5f)<0.02f,"a tender put on a growing crop speeds up the rest of it ("+sp+", "+Farm.Progress(0)+", "+new TimeSpan(rp.readyAt-nowT).TotalMinutes.ToString("0")+" min left)");
   for(int i=0;i<Farm.PlotSlots;i++){ Farm.Plot(i).tender=""; Farm.Plot(i).crop=""; } FS.accountXp=0;
 }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");
