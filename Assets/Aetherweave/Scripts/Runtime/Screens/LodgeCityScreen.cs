@@ -29,6 +29,9 @@ namespace Aetherweave
 
         readonly CharacterData from;   // the hero whose lodge page opened this (you start next to him)
         public LodgeCityScreen(CharacterData from) { this.from = from; }
+        /// <summary>3rd Person Mode (Home): the same city, empty, explored as Tezca's 3D model (LodgeCityThirdPerson.cs).</summary>
+        public LodgeCityScreen(CharacterData from, bool thirdPerson) { this.from = from; tp = thirdPerson; }
+        readonly bool tp;
 
         // the world and what it borrowed from the scene (given back on close)
         GameObject world;
@@ -112,6 +115,7 @@ namespace Aetherweave
         public override void OnClose()
         {
             if (typing != null && GameRoot.I != null) GameRoot.I.StopCoroutine(typing);
+            if (tp) TpClose();
             if (world != null) Object.Destroy(world);
             world = null;
             if (cam != null)
@@ -144,6 +148,7 @@ namespace Aetherweave
 
         void Leave()
         {
+            if (tp) { GameRoot.I.Navigate(ScreenId.Home); return; }
             if (from != null && Game.Owned(from.id) != null) GameRoot.I.Navigate(ScreenId.InteractRoom, from);
             else GameRoot.I.Navigate(ScreenId.Interact);
         }
@@ -300,14 +305,18 @@ namespace Aetherweave
             BuildRoom(root);
             BuildBeyond(root);
             BuildDecor(root);
-            BuildBoards(root);
+            if (!tp) BuildBoards(root);
             BuildBarriers(root);
             BuildEventDressing(root);
             BuildPlayer(root);
+            if (tp) BuildTezca(root);
             BuildSound();
-            BuildStandees(root);
-            BuildCitizens(root);
-            PrepareHangouts();
+            if (!tp)
+            {
+                BuildStandees(root);
+                BuildCitizens(root);
+                PrepareHangouts();
+            }
             BuildLifeAmbient(root);
             BuildRealism(root);
         }
@@ -1935,7 +1944,7 @@ namespace Aetherweave
                 }
             }
             // birds by day: a few dark shapes wheeling high over the city
-            if (tod == Tod.Day || tod == Tod.Dawn)
+            if (!tp && (tod == Tod.Day || tod == Tod.Dawn))   // none in 3rd Person Mode (an empty city)
             {
                 var bm = Lit(null, C(40, 34, 40));
                 for (int i = 0; i < 7; i++)
@@ -2117,6 +2126,7 @@ namespace Aetherweave
         /// <summary>Starts next to the hero you came from (looking at him), else on the terrace outside your room.</summary>
         void Arrive()
         {
+            if (tp) { TpArrive(); return; }
             Standee s = null;
             if (from != null) s = standees.Find(x => x.c == from);
             if (s != null)
@@ -2139,6 +2149,7 @@ namespace Aetherweave
         {
             if (world == null || player == null) return;
             float dt = Mathf.Min(Time.deltaTime, 0.05f);
+            if (tp) { TpUpdate(dt); return; }
             ReadInput(dt);
             if (riding != null) { moveInput = Vector2.zero; UpdateRide(dt); }
             else if (seatedInBoat) moveInput = Vector2.zero;   // an invitation canoe trip: sitting still in the boat
@@ -2598,6 +2609,7 @@ namespace Aetherweave
 
         void BuildHud()
         {
+            if (tp) { TpBuildHud(); return; }
             hud = UI.Fill(UI.Node("Hud", root));
 
             // top-left: back to the 2D lodge

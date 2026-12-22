@@ -199,5 +199,9 @@ namespace Aetherweave
         public List<string> mailDelivered = new List<string>();
         public List<string> liked = new List<string>();   // favourite heroes (sort first)
         public List<string> locked = new List<string>();  // heroes Auto team keeps in place
+        // 3rd Person Mode: the sun coins picked up (by position), the total last counted, the one-time prize
+        public List<string> tpCoins = new List<string>();
+        public int tpTotal;
+        public bool tpPrize;
     }
 }
