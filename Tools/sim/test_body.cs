@@ -486,8 +486,8 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   // EXP a day: 6 plots of the three sisters (one tender each), checked at 8:00, 14:00 and 20:00, cooked into Milpa Stew
   float sq=Farm.Crop("squash").hours, gaps=0; int rounds=0; foreach(var g in new[]{6f,6f,12f}) { if(g>=sq) rounds++; }
   int perRound=0; for(int i=0;i<6;i++){ var cr=Farm.Crop(i%3==0?"maize":i%3==1?"beans":"squash"); perRound+=Farm.Yield(i,cr); }
-  float expDay=rounds*perRound/6f*2500f/1f; Console.WriteLine("farm EXP a day with 6 plots (milpa, 3 checks): about "+(int)expDay);
-  Check(expDay>20000 && expDay<70000,"the farm gives about one hero a day at 6 plots (20k-70k EXP)");
+  float expDay=rounds*perRound/6f*Farm.Dish("milpa").exp; Console.WriteLine("farm EXP a day with 6 plots (milpa, 3 checks): about "+(int)expDay);
+  Check(expDay>35000 && expDay<45000,"perfect play at 6 plots gives about 40k EXP a day ("+(int)expDay+")");
   // a crew change re-times growing crops: the growth so far stays, the rest goes at the new speed
   for(int i=0;i<Farm.PlotSlots;i++){ Farm.Plot(i).tender=""; Farm.Plot(i).crop=""; }
   Farm.Add("seed:maize",1); Farm.Plant(0,"maize"); var rp=Farm.Plot(0); long nowT=DateTime.UtcNow.Ticks;
