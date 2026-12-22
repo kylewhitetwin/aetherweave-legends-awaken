@@ -204,7 +204,7 @@ namespace Aetherweave
                 if (c == null) continue;
                 owned++;
                 if (c.rarity == 5) fives++;
-                if (h.bond >= 5) maxBond++;
+                if (h.bond >= Game.BondCap(h.id)) maxBond++;
             }
             var ev = DB.ActiveEvent;
             bool herald = false;

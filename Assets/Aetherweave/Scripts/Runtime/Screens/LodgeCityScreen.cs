@@ -869,7 +869,7 @@ namespace Aetherweave
             Block("RackPost", mWood, room, 5.35f, 5.5f, y, y + 2.1f, 27.1f, 27.25f, 1f);
             Block("RackBar", mGold, room, 2.1f, 5.5f, y + 2.0f, y + 2.08f, 27.12f, 27.22f, 1f, false);
             var looks = new List<KeyValuePair<CharacterData, int>>();
-            foreach (var hs in Game.Save.heroes)
+            foreach (var hs in Game.ActiveHeroes())   // one per card (shifts)
             {
                 var c = Game.DB.Character(hs.id);
                 if (c == null) continue;
@@ -900,7 +900,7 @@ namespace Aetherweave
             foreach (var id in Game.Save.favorites) { if (string.IsNullOrEmpty(id)) continue; var c = Game.DB.Character(id); if (c != null && Game.Owned(id) != null && !picks.Contains(c) && picks.Count < 5) picks.Add(c); }
             if (picks.Count == 0)
             {
-                var rest = new List<HeroSave>(Game.Save.heroes);
+                var rest = new List<HeroSave>(Game.ActiveHeroes());
                 rest.Sort((a, b) => b.bond != a.bond ? b.bond.CompareTo(a.bond) : b.bondPoints.CompareTo(a.bondPoints));
                 foreach (var hs in rest) { var c = Game.DB.Character(hs.id); if (c != null && picks.Count < 3) picks.Add(c); }
             }
@@ -2398,7 +2398,7 @@ namespace Aetherweave
         void BuildStandees(Transform root)
         {
             matShadow = Unlit(Soft, new Color(0, 0, 0, 0.5f), 2003);
-            foreach (var hs in Game.Save.heroes)
+            foreach (var hs in Game.ActiveHeroes())   // one per card (shifts)
             {
                 var c = Game.DB.Character(hs.id);
                 if (c == null) continue;

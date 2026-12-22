@@ -543,7 +543,7 @@ namespace Aetherweave
         {
             for (int i = 0; i < PlotSlots; i++) if (Unlocked(i)) Plot(i).tender = "";
             var free = new List<string>();
-            foreach (var h in S.heroes) if (Game.DB.Character(h.id) != null) free.Add(h.id);
+            foreach (var h in Game.ActiveHeroes()) if (Game.DB.Character(h.id) != null) free.Add(h.id);   // one per card (shifts)
             for (int i = 0; i < PlotSlots; i++)
             {
                 if (!Unlocked(i) || free.Count == 0) continue;
@@ -654,14 +654,14 @@ namespace Aetherweave
                 Game.Commit();
                 return "+" + d.stamina + " stamina." + (fav ? " " + name + "'s favourite!" : "");
             }
-            if (d.exp > 0 && h.level >= Game.DB.battle.maxLevel && h.bond >= 5) return null;
-            if (d.gift && h.bond >= 5) return null;
+            if (d.exp > 0 && h.level >= Game.DB.battle.maxLevel && h.bond >= Game.BondCap(h.id)) return null;
+            if (d.gift && h.bond >= Game.BondCap(h.id)) return null;
             Add(DishId(d.id), -1);
             var parts = new List<string>();
             if (d.exp > 0 && h.level < Game.DB.battle.maxLevel) { Game.AddXp(h, d.exp); parts.Add("+" + d.exp.ToString("N0") + " EXP"); }
             int bond = d.gift ? Shop.GiftBond(h.id, true) / 2 : d.bond;
             if (fav) bond *= 2;
-            if (bond > 0 && h.bond < 5)
+            if (bond > 0 && h.bond < Game.BondCap(h.id))
             {
                 bool up = Game.AddBond(h.id, bond);
                 parts.Add("+" + bond + " bond" + (up ? " (bond " + h.bond + "!)" : ""));

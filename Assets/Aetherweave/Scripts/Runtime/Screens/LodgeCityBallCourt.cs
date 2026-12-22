@@ -115,7 +115,7 @@ namespace Aetherweave
             var now = DateTime.Now;
             int key = now.Year * 1000 + now.DayOfYear;
             var roster = new List<string>();
-            if (Game.Save != null && Game.Save.heroes != null) foreach (var h in Game.Save.heroes) if (!roster.Contains(h.id)) roster.Add(h.id);
+            if (Game.Save != null && Game.Save.heroes != null) foreach (var h in Game.ActiveHeroes()) if (!roster.Contains(h.id)) roster.Add(h.id);
             if (key != matchKey || roster.Count != matchRosterCount)
             {
                 matchKey = key; matchRosterCount = roster.Count; matchA = matchB = null;

@@ -62,6 +62,8 @@ namespace Aetherweave
         static void AfterLoad()
         {
             bool changed = false;
+            if (Save.formPicks == null) Save.formPicks = new List<FormPick>();
+            NormalizeForms();
             if (Save.economy < EconomyVersion)
             {
                 Save.gems = Mathf.RoundToInt(Save.gems * 0.625f);
@@ -160,16 +162,132 @@ namespace Aetherweave
             return null;
         }
 
+        /// <summary>One entry per hero card: a hero with several forms (shifts) shows only his active form.</summary>
         public static List<CharacterData> OwnedCharacters()
         {
             var list = new List<CharacterData>();
             foreach (var h in Save.heroes)
             {
                 var c = DB.Character(h.id);
-                if (c != null) list.Add(c);
+                if (c != null && ActiveForm(c.FormGroup) == c) list.Add(c);
             }
             list.Sort((a, b) => b.rarity != a.rarity ? b.rarity - a.rarity : Power(b.id) - Power(a.id));
             return list;
+        }
+
+        // ---------- forms (shifts: a hero's young and adult selves share one card) ----------
+
+        /// <summary>Whether this hero stands for his card in a list of every hero (the Heroes grid): the owned form he
+        /// shows as, or, with no form owned, his main form. Ordinary heroes always do.</summary>
+        public static bool CardFace(CharacterData c)
+        {
+            if (c == null) return false;
+            var af = ActiveForm(c.FormGroup);
+            return af != null ? af == c : string.IsNullOrEmpty(c.formOf);
+        }
+
+        /// <summary>Every form of a card in switch order (one entry for an ordinary hero).</summary>
+        public static List<CharacterData> FormsOf(string card)
+        {
+            var l = new List<CharacterData>();
+            if (DB == null || string.IsNullOrEmpty(card)) return l;
+            foreach (var c in DB.characters) if (c != null && c.FormGroup == card) l.Add(c);
+            l.Sort((a, b) => a.formOrder != b.formOrder ? a.formOrder - b.formOrder : (a.id == card ? -1 : b.id == card ? 1 : string.CompareOrdinal(a.id, b.id)));
+            return l;
+        }
+
+        /// <summary>The forms of a card the player owns, in switch order.</summary>
+        public static List<CharacterData> OwnedForms(string card)
+        {
+            var l = FormsOf(card);
+            l.RemoveAll(c => Owned(c.id) == null);
+            return l;
+        }
+
+        /// <summary>The form a card shows as: the one picked on the hero page, else the owned form of highest rarity.
+        /// Null when no form is owned.</summary>
+        public static CharacterData ActiveForm(string card)
+        {
+            var owned = OwnedForms(card);
+            if (owned.Count == 0) return null;
+            if (owned.Count == 1) return owned[0];
+            if (Save.formPicks != null)
+                foreach (var p in Save.formPicks)
+                    if (p.card == card) { var c = owned.Find(x => x.id == p.form); if (c != null) return c; }
+            var best = owned[0];
+            foreach (var c in owned) if (c.rarity > best.rarity) best = c;
+            return best;
+        }
+
+        /// <summary>Switches a card to another owned form; teams and presets follow. Returns false if he doesn't own it.</summary>
+        public static bool SetForm(CharacterData form)
+        {
+            if (form == null || Owned(form.id) == null) return false;
+            string card = form.FormGroup;
+            if (Save.formPicks == null) Save.formPicks = new List<FormPick>();
+            var p = Save.formPicks.Find(x => x.card == card);
+            if (p == null) Save.formPicks.Add(p = new FormPick { card = card });
+            p.form = form.id;
+            SwapForm(Save.team, card, form.id);
+            if (Save.presets != null) foreach (var pr in Save.presets) if (pr != null) SwapForm(pr.members, card, form.id);
+            Commit();
+            return true;
+        }
+
+        /// <summary>Teams and presets hold each card once, as the form he shows now (a second form of one card is dropped).</summary>
+        public static void NormalizeForms()
+        {
+            Fix(Save.team);
+            if (Save.presets != null) foreach (var pr in Save.presets) if (pr != null) Fix(pr.members);
+        }
+
+        static void Fix(List<string> members)
+        {
+            if (members == null) return;
+            var cards = new HashSet<string>();
+            for (int i = 0; i < members.Count; i++)
+            {
+                var c = string.IsNullOrEmpty(members[i]) ? null : DB.Character(members[i]);
+                if (c == null) continue;
+                if (!cards.Add(c.FormGroup)) { members[i] = ""; continue; }
+                var af = ActiveForm(c.FormGroup);
+                if (af != null && af != c) members[i] = af.id;
+            }
+        }
+
+        static void SwapForm(List<string> members, string card, string form)
+        {
+            if (members == null) return;
+            for (int i = 0; i < members.Count; i++)
+            {
+                var c = string.IsNullOrEmpty(members[i]) ? null : DB.Character(members[i]);
+                if (c != null && c.FormGroup == card) members[i] = form;
+            }
+        }
+
+        /// <summary>The heroes as the world sees them (the 3D Lodge, the farm, the ball court): one HeroSave per card, its active form.</summary>
+        public static List<HeroSave> ActiveHeroes()
+        {
+            var l = new List<HeroSave>();
+            foreach (var h in Save.heroes)
+            {
+                var c = DB.Character(h.id);
+                if (c == null || ActiveForm(c.FormGroup) == c) l.Add(h);
+            }
+            return l;
+        }
+
+        /// <summary>Adds a newly recruited hero; a new form starts with the bond its card already has.</summary>
+        public static HeroSave AddHero(string id)
+        {
+            var h = Owned(id);
+            if (h != null) return h;
+            h = new HeroSave { id = id };
+            var c = DB.Character(id);
+            if (c != null)
+                foreach (var f in OwnedForms(c.FormGroup)) { var o = Owned(f.id); if (o != null && (o.bond > h.bond || (o.bond == h.bond && o.bondPoints > h.bondPoints))) { h.bond = o.bond; h.bondPoints = o.bondPoints; } }
+            Save.heroes.Add(h);
+            return h;
         }
 
         /// <summary>The team's formation: Shield Wall (3 front + 2 back) or Arrow Line (2 front + 3 back).</summary>
@@ -445,15 +563,21 @@ namespace Aetherweave
         }
 
         /// <summary>Adds bond points. Returns true if the bond level rose.</summary>
+        /// <summary>The highest bond a hero can reach as this form: 5, or 10 for an adult form (shifts; stories 6-10).</summary>
+        public static int BondCap(string id) { var c = DB != null ? DB.Character(id) : null; return c != null && c.adult ? 10 : 5; }
+
         public static bool AddBond(string id, int points)
         {
             var h = Owned(id);
-            if (h == null || h.bond >= 5) return false;
+            if (h == null || h.bond >= BondCap(id)) return false;
             h.bondPoints += points;
-            if (h.bondPoints < 100) return false;
-            h.bondPoints -= 100;
-            h.bond++;
-            return true;
+            bool up = false;
+            if (h.bondPoints >= 100) { h.bondPoints -= 100; h.bond++; up = true; }
+            if (h.bond >= BondCap(id)) h.bondPoints = 0;
+            // one bond per card: every form of the hero shares it
+            var c = DB.Character(id);
+            if (c != null) foreach (var f in OwnedForms(c.FormGroup)) { var o = Owned(f.id); if (o != null && o != h) { o.bond = h.bond; o.bondPoints = h.bondPoints; } }
+            return up;
         }
 
         // ---------- interact ----------

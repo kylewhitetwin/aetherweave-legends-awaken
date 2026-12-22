@@ -500,7 +500,7 @@ namespace Aetherweave
             UI.Size(holder, -1, 640);
             var content = UI.Scroll(holder, 8, 4);
             var list = new List<KeyValuePair<CharacterData, float>>();
-            foreach (var hs in Game.Save.heroes)
+            foreach (var hs in Game.ActiveHeroes())
             {
                 var c = Game.DB.Character(hs.id);
                 if (c == null) continue;

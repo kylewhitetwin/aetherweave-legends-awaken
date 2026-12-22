@@ -96,7 +96,7 @@ namespace Aetherweave
             if (r.hero == null) return;
             var h = Game.Owned(r.hero.id);
             Game.Save.moonglints += Game.DB.gacha.Rebate(r.hero.rarity) * (h == null ? 1 : 2);
-            if (h == null) { Game.Save.heroes.Add(new HeroSave { id = r.hero.id }); r.isNew = true; return; }
+            if (h == null) { Game.AddHero(r.hero.id); r.isNew = true; return; }   // a new form shares its card's bond
             r.dupLabel = Ascension.Duplicate(r.hero);
         }
 

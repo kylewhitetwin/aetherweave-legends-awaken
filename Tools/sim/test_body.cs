@@ -573,4 +573,24 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var e9b=Ms(new[]{"kemmet"},2,9); var jt2=e9b.enemies[2]; jt2.maxHp=1e6f; jt2.hp=0.6e6f; H(e9b,"kemmet").energy=cfg.ultimateCost; var ju2=e9b.HeroAct(H(e9b,"kemmet"),ActionKind.Ultimate,null); Check(!ju2.Exists(x=>x.text=="Judged"&&x.target==jt2),"below full Ascension the line stays at 50%");
   Check(MilestoneBook.Of("kemmet")!=null && MilestoneBook.Of("pip")==null,"the milestone book has the 5-stars (later batches add the rest)");
 }
+// ---------- shifts: forms of one hero share a card and a bond ----------
+{
+  var S2=Game.Save; int nBefore=Game.OwnedCharacters().Count;
+  var fa=ScriptableObject.CreateInstance<CharacterData>(); fa.id="zz_form_young"; fa.displayName="Young"; fa.rarity=4; fa.formLabel="Young";
+  var fb=ScriptableObject.CreateInstance<CharacterData>(); fb.id="zz_form_adult"; fb.displayName="Adult"; fb.rarity=5; fb.formOf="zz_form_young"; fb.formLabel="Adult"; fb.formOrder=1; fb.adult=true;
+  db.characters.Add(fa); db.characters.Add(fb);
+  Check(Game.CardFace(fa) && !Game.CardFace(fb),"with no form owned, the Heroes grid shows his main form only");
+  var ya=Game.AddHero("zz_form_young"); ya.bond=3; ya.bondPoints=40;
+  var yb=Game.AddHero("zz_form_adult");
+  Check(yb.bond==3 && yb.bondPoints==40,"a new form starts with the bond his card already has");
+  Check(Game.OwnedForms("zz_form_young").Count==2 && Game.ActiveForm("zz_form_young")==fb,"two forms owned: the card shows the higher rarity form first");
+  Check(Game.OwnedCharacters().Count==nBefore+1,"the hero list has one entry for the card");
+  int act=0; foreach(var hh in Game.ActiveHeroes()) if(hh.id.StartsWith("zz_form")) act++; Check(act==1,"the Lodge, farm and ball court see him once");
+  S2.team[0]="zz_form_adult"; Game.SetForm(fa); Check(S2.team[0]=="zz_form_young" && Game.ActiveForm("zz_form_young")==fa && Game.CardFace(fa) && !Game.CardFace(fb),"switching forms on the hero page swaps him on the team");
+  S2.team[1]="zz_form_adult"; Game.NormalizeForms(); Check(S2.team[0]=="zz_form_young" && S2.team[1]=="","a team never holds two forms of one hero");
+  Game.AddBond("zz_form_young",70); Check(ya.bond==4 && yb.bond==4 && yb.bondPoints==ya.bondPoints,"bond grows on the card: every form shares it");
+  ya.bond=5; ya.bondPoints=0; yb.bond=5; Check(!Game.AddBond("zz_form_young",100) && ya.bond==5,"the young form stops at Bond 5");
+  Check(Game.AddBond("zz_form_adult",100) && yb.bond==6 && ya.bond==6 && Game.BondCap("zz_form_adult")==10,"the adult form goes on to Bond 10, and the bond stays shared");
+  S2.team[0]=""; S2.heroes.RemoveAll(x=>x.id.StartsWith("zz_form")); S2.formPicks.Clear(); db.characters.Remove(fa); db.characters.Remove(fb);
+}
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");
