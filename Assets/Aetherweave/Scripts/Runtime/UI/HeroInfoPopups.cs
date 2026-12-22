@@ -76,6 +76,120 @@ namespace Aetherweave
             Show(p.ToString(), UI.GoldBright, PersonalityInfo.Describe(p), box, foot);
         }
 
+        /// <summary>Makes any part of the page tappable (a stat row, a chip) without changing its look.</summary>
+        public static void TapArea(Component c, Action onTap)
+        {
+            if (c == null) return;
+            var img = c.GetComponent<Image>();
+            if (img == null) { img = c.gameObject.AddComponent<Image>(); img.color = new Color(0, 0, 0, 0); }
+            img.raycastTarget = true;
+            var b = c.gameObject.AddComponent<Button>();
+            b.transition = Selectable.Transition.None;
+            b.onClick.AddListener(() => { if (onTap != null) onTap(); });
+        }
+
+        // ---------- stats, Power, weapon (owner, 22 Dec) ----------
+
+        /// <summary>One stat: what it does, and where his number comes from.</summary>
+        public static void ShowStat(CharacterData c, string stat, int total, int fromLevel, int withoutGear, int level)
+        {
+            string what;
+            switch (stat)
+            {
+                case "HP": what = "His health. At 0 he is knocked out for the rest of the battle unless a revive brings him back."; break;
+                case "ATK": what = "How hard his attacks, skills and ultimates hit. The poison and burn he puts on enemies grow with it too."; break;
+                case "DEF": what = "Lowers the damage he takes from every hit."; break;
+                default: what = "Decides who acts first in each round. Slows lower it, and some buffs raise it."; break;
+            }
+            int gear = total - withoutGear, rest = withoutGear - fromLevel;
+            string box = stat == "HP"
+                ? "<b>Total " + total + "</b>" + (gear > 0 ? "\nGear adds " + gear + "." : "")
+                : "<b>Total " + total + "</b>\nLevel " + level + ": " + fromLevel + "\nAscension, stars and bond: +" + Mathf.Max(0, rest) + (gear != 0 ? "\nGear: " + (gear > 0 ? "+" : "") + gear : "");
+            Show(stat, UI.GoldBright, StatName(stat), box, what + " The gold part of the bar is what his level gives; the coloured part is what he earned on top.");
+        }
+
+        static string StatName(string stat)
+        {
+            switch (stat) { case "HP": return "Health"; case "ATK": return "Attack"; case "DEF": return "Defense"; default: return "Speed"; }
+        }
+
+        /// <summary>His Power: what it is made of and how to raise it.</summary>
+        public static void ShowPower(CharacterData c, HeroSave h)
+        {
+            var s = Game.Stats(c.id);
+            int moves = h != null ? h.atkLv + h.skillLv + h.ultLv - 3 : 0;
+            string box = "<b>Power " + Game.Power(c.id).ToString("N0") + "</b>\nFrom his stats: " + s.Power.ToString("N0") + "\nMove levels: +" + (moves * 2) + "% (" + moves + " levels above 1)";
+            Show("Power", UI.GoldBright, "A quick measure of his strength", box,
+                "Power grows with every stat (ATK and SPD count most) and with his attack, skill and ultimate levels. Raise it fastest with levels, Ascension, gear and move levels.");
+        }
+
+        /// <summary>His weapon: the signature made for him and what else he can wield.</summary>
+        public static void ShowWeapon(CharacterData c, HeroSave h)
+        {
+            WeaponData sig = null;
+            foreach (var w in Game.DB.weapons) if (w != null && w.signatureOwner == c) { sig = w; break; }
+            var eq = h != null ? Weapons.Data(Weapons.Item(h.weapon)) : null;
+            string box = "<b>Signature weapon:</b> " + (sig != null ? sig.displayName + " (" + sig.rarity + "-star" + (Weapons.Best(sig.id) != null ? ", owned" : ", not owned yet") + ")" : "none yet") +
+                         "\n<b>Equipped:</b> " + (eq != null ? eq.displayName : h != null ? "nothing" : "recruit him first");
+            string foot = (c.Class == Role.Specialist ? "As a Specialist he can wield any class's weapon." : "Any " + ClassInfo.Name(c.Class) + " weapon fits him.") +
+                          " A signature fits only its own hero. Weapons come from the Fangforge banners in Summon.";
+            Show(c.weapon, UI.GoldBright, "His weapon", box, foot);
+        }
+
+        // ---------- move cards: status words and reach (owner, 22 Dec) ----------
+
+        static readonly string[] StatusKeys = { "poison", "paraly", "slow", "seal", "burn", "ward", "cleanse", "judged", "shield", "taunt" };
+        static readonly string[] StatusNames = { "Poison", "Paralyze", "Slow", "Seal", "Burn", "Ward", "Cleanse", "Judged", "Shield", "Taunt" };
+
+        /// <summary>The status words a move's text mentions, in a fixed order.</summary>
+        public static List<string> StatusesIn(string text)
+        {
+            var l = new List<string>();
+            if (string.IsNullOrEmpty(text)) return l;
+            string t = text.ToLowerInvariant();
+            for (int i = 0; i < StatusKeys.Length; i++)
+                if (t.Contains(StatusKeys[i]) && !(StatusKeys[i] == "ward" && !System.Text.RegularExpressions.Regex.IsMatch(t, @"\bwards?\b")) && !l.Contains(StatusNames[i])) l.Add(StatusNames[i]);
+            // "lose ... SPD and are pushed to the back" is a slow too (Stasis)
+            if (!l.Contains("Slow") && t.Contains("spd") && t.Contains("pushed to the back")) l.Insert(Mathf.Min(l.Count, 2), "Slow");
+            return l;
+        }
+
+        /// <summary>The glossary card for one status.</summary>
+        public static void ShowStatus(string name)
+        {
+            var cfg = Game.DB.battle;
+            string box, foot = "";
+            switch (name)
+            {
+                case "Poison": box = "Deals " + Mathf.RoundToInt(cfg.poisonPower * 100) + "% of the poisoner's ATK at the start of each of the target's turns, for " + cfg.poisonTurns + " turns."; foot = "Reduced by DEF like a hit, and never crits. A stronger poison replaces a weaker one."; break;
+                case "Paralyze": box = "For " + cfg.paralyzeTurns + " turns, each of the enemy's turns has a " + Mathf.RoundToInt(cfg.paralyzeSkip * 100) + "% chance to be lost."; foot = "Bosses resist: " + Mathf.RoundToInt(cfg.bossParalyzeSkip * 100) + "% chance instead."; break;
+                case "Slow": box = "Cuts SPD by " + Mathf.RoundToInt(cfg.slowAmount * 100) + "% and damage by " + Mathf.RoundToInt(cfg.slowDamageDown * 100) + "% for " + cfg.buffTurns + " turns, and pushes the target to the back of the round."; foot = "Controllers deal extra damage to slowed foes."; break;
+                case "Seal": box = "Locks the target's skill and ultimate for " + cfg.sealTurns + " of its own turns."; foot = "Re-sealing refreshes it instead of stacking. Bosses shake it off in half the time, and after a seal ends the target can't be sealed again for " + cfg.sealImmuneTurns + " turn."; break;
+                case "Burn": box = "Each stack deals " + Mathf.RoundToInt(cfg.burnPower * 100) + "% of the burner's ATK at the start of the target's turn, up to " + cfg.burnMaxStacks + " stacks, for " + cfg.burnTurns + " turns."; foot = "A burning unit gets " + Mathf.RoundToInt(cfg.burnHealCut * 100) + "% less healing. Each new stack resets the timer."; break;
+                case "Ward": box = "Blocks the next debuff that would land on the hero, or fades after " + cfg.wardTurns + " of his turns."; foot = "Wards stop seals, stat cuts and burns."; break;
+                case "Cleanse": box = "Removes one debuff from each ally: an ultimate seal first, then a seal, then the worst stat cut."; foot = "Healers also clear debuffs whenever they heal."; break;
+                case "Judged": box = "Kemmet's ultimate judges enemies under " + Mathf.RoundToInt(50) + "% HP: they take extra damage from it and are paralyzed for " + cfg.judgeParalyzeTurns + " turn."; break;
+                case "Shield": box = "Absorbs damage before HP is lost."; foot = "A unit's shield is capped at " + Mathf.RoundToInt(cfg.shieldCap * 100) + "% of its max HP."; break;
+                default: box = "Forces enemies to attack the taunting hero."; foot = "Lasts " + cfg.buffTurns + " turns."; break;
+            }
+            Show(name, UI.GoldBright, "Status", box, foot);
+        }
+
+        /// <summary>Reach (melee or ranged) and how a move uses the enemy rows.</summary>
+        public static void ShowReach(AttackReach reach, RowAttack row)
+        {
+            string box = reach == AttackReach.Melee
+                ? "<b>Melee</b>\nHis basic attack hits the front row. The back row is in reach once the front row falls."
+                : "<b>Ranged</b>\nHis basic attack can hit either row.";
+            switch (row)
+            {
+                case RowAttack.Sweep: box += "\n<b>Sweep:</b> every enemy it hits comes from the front row."; break;
+                case RowAttack.Pierce: box += "\n<b>Pierce:</b> the hit also strikes the enemy behind its target."; break;
+                case RowAttack.Snipe: box += "\n<b>Snipe:</b> may aim at the back row, and auto prefers it (healers and casters stand there)."; break;
+            }
+            Show("Reach", UI.GoldBright, "Rows and range", box, "Enemies stand in a front row and a back row.");
+        }
+
         static string Cap(string s) { return string.IsNullOrEmpty(s) ? s : char.ToUpperInvariant(s[0]) + s.Substring(1); }
 
         /// <summary>What each class does, in a few words.</summary>

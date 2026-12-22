@@ -335,6 +335,7 @@ The plot, cast and plans live in the Claude Doc **"Aetherweave story bible — n
 - **Screens:** hero cards, the class filter and the class tag use the class icon (`ClassInfo.Archetype(c.Class)`); the Skills tab shows the class passive, then the personality row with the subclass line.
 - **Sims:** starter and 5-star teams clear stages about 0.3-0.4 levels sooner on average (max 2.7 on one stage); avg win 54.1 -> 54.8% and 72.2 -> 73.0%.
 - **Explaining pop-ups (owner, 22 Dec):** on the hero page the element, class and personality tags carry a small › and open a pop-up (`Runtime/UI/HeroInfoPopups.cs`): element strengths, weaknesses and the team bonus; class blurb, passive and whether he is pure; personality blurb and its subclass effect (or the pure bonus). Close or tap outside to close.
+- **More pop-ups (owner, 22 Dec, "do it all"):** stat rows (what the stat does; level / Ascension, stars and bond / gear breakdown), the Power tag (stats and move levels), the weapon tag (signature, owned, equipped, what fits), and chips on each move card: reach and row use, plus a glossary chip for every status the text names (Poison, Paralyze, Slow, Seal, Burn, Ward, Cleanse, Judged, Shield, Taunt; `HeroInfoPopups.StatusesIn`). Locked Ascension milestones already show their text and opening rank, so they got no pop-up.
 - **Owner rule:** there is no pure Cheerful Support yet; the next new Support hero is a pure Cheerful one. New heroes pick class and personality separately.
 
 ## Unreleased art: Assets/Aetherweave/Private (PC only)
