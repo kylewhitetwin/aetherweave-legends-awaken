@@ -367,8 +367,6 @@ namespace Aetherweave
         public string endDate = "";
         [Tooltip("Optional: the first day it opens (yyyy-MM-dd). Before then it's hidden.")]
         public string startDate = "";
-        [Tooltip("Optional: the Fangforge features this weapon while the banner is open (its hero's signature weapon).")]
-        public WeaponData featuredWeapon;
         public CharacterData featured5;
         public List<CharacterData> featured4 = new List<CharacterData>();
         [Range(0, 1)] public float featured5Chance = 0.5f;

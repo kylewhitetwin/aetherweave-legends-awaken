@@ -162,9 +162,16 @@ namespace Aetherweave
             return l;
         }
 
-        public static WeaponData Roll(PitySave p, System.Random rng, out bool featured)
+        /// <summary>The weapon banner pulls go to when none is named: the first open one.</summary>
+        public static WeaponBannerData DefaultBanner { get { var l = Cfg.OpenWeaponBanners(); return l.Count > 0 ? l[0] : null; } }
+
+        public static WeaponData Roll(PitySave p, System.Random rng, out bool featured) { return Roll(DefaultBanner, p, rng, out featured); }
+
+        public static WeaponData Roll(WeaponBannerData b, PitySave p, System.Random rng, out bool featured)
         {
             featured = false;
+            var up5 = Cfg.Featured5(b);
+            var up4 = b != null && b.featured4 != null ? b.featured4 : new List<WeaponData>();
             p.pity5++; p.pity4++;
             double r = rng.NextDouble();
             float p5 = Cfg.WeaponRate5At(p.pity5);
@@ -173,14 +180,15 @@ namespace Aetherweave
             if (rarity == 5)
             {
                 p.pity5 = 0;
-                if (Cfg.WeaponRateUp5 != null && (p.guaranteed || rng.NextDouble() < Cfg.weaponFeatured5Chance)) { w = Cfg.WeaponRateUp5; featured = true; p.guaranteed = false; }
-                else { var pool = Pool(5); if (pool.Count > 0) w = pool[rng.Next(pool.Count)]; p.guaranteed = Cfg.WeaponRateUp5 != null && w != Cfg.WeaponRateUp5; if (w == Cfg.WeaponRateUp5) featured = true; }
+                // the guarantee only moves on a banner with a featured 5-star: the standard Fangforge never spends or wipes it
+                if (up5 != null && (p.guaranteed || rng.NextDouble() < Cfg.weaponFeatured5Chance)) { w = up5; featured = true; p.guaranteed = false; }
+                else { var pool = Pool(5); if (pool.Count > 0) w = pool[rng.Next(pool.Count)]; if (up5 != null) p.guaranteed = w != up5; if (up5 != null && w == up5) featured = true; }
                 if (w == null) rarity = 4;
             }
             if (rarity == 4 && w == null)
             {
                 p.pity4 = 0;
-                if (Cfg.weaponFeatured4.Count > 0 && rng.NextDouble() < 0.5) { w = Cfg.weaponFeatured4[rng.Next(Cfg.weaponFeatured4.Count)]; featured = true; }
+                if (up4.Count > 0 && rng.NextDouble() < 0.5) { w = up4[rng.Next(up4.Count)]; featured = true; }
                 else { var pool = Pool(4); if (pool.Count > 0) w = pool[rng.Next(pool.Count)]; }
                 if (w == null) rarity = 3;
             }
@@ -331,7 +339,9 @@ namespace Aetherweave
             while (Game.Save.weaponHistory.Count > 60) Game.Save.weaponHistory.RemoveAt(Game.Save.weaponHistory.Count - 1);
         }
 
-        public static List<Result> Pull(int n)
+        public static List<Result> Pull(int n) { return Pull(DefaultBanner, n); }
+
+        public static List<Result> Pull(WeaponBannerData b, int n)
         {
             var list = new List<Result>();
             int cost = n * Cfg.weaponCost;
@@ -341,7 +351,7 @@ namespace Aetherweave
             for (int i = 0; i < n; i++)
             {
                 bool f;
-                var w = Roll(Game.Save.weaponPity, rng, out f);
+                var w = Roll(b, Game.Save.weaponPity, rng, out f);
                 list.Add(new Result { weapon = w, featured = f, label = Grant(w) });
                 Record(w);
             }

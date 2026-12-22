@@ -20,7 +20,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 58;
+        public const int ContentVersion = 59;
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -68,12 +68,12 @@ namespace Aetherweave.EditorTools
         [Serializable] public class JCode { public string code, kind; public int amount; }
         [Serializable] public class JShop { public int tonicXp = 400, treatBond = 60; public List<JShopItem> items = new List<JShopItem>(); }
         [Serializable] public class JGreet { public string personality, morning, afternoon, evening, night; }
-        [Serializable] public class JBanner { public string id, name, subtitle, image, featured5, endDate, startDate, weapon; public List<string> featured4 = new List<string>(); public bool limited; }
-        [Serializable] public class JContent { public List<JChar> characters; public List<JEnemy> enemies; public List<JStage> stages; public List<string> chapters; public List<JGreet> greetings; public List<JStory> stories; public List<JBanner> banners; public JShop shop; public List<JEvent> events; public List<JCode> redeemCodes; public List<JTower> towers; public List<JWeapon> weapons; public JWeaponBanner weaponBanner; public JDungeon dungeon; public List<JBonus> bonusStories; public List<string> recaps; }
+        [Serializable] public class JBanner { public string id, name, subtitle, image, featured5, endDate, startDate; public List<string> featured4 = new List<string>(); public bool limited; }
+        [Serializable] public class JContent { public List<JChar> characters; public List<JEnemy> enemies; public List<JStage> stages; public List<string> chapters; public List<JGreet> greetings; public List<JStory> stories; public List<JBanner> banners; public JShop shop; public List<JEvent> events; public List<JCode> redeemCodes; public List<JTower> towers; public List<JWeapon> weapons; public JWeaponBanner weaponBanner; public List<JWeaponBanner> weaponBanners; public JDungeon dungeon; public List<JBonus> bonusStories; public List<string> recaps; }
         [Serializable] public class JBonus { public string hero, stage, story; }
         [Serializable] public class JMod { public string kind; public float value; }
         [Serializable] public class JWeapon { public string id, name, type, owner, bestFor, desc, icon, cls; public bool any; public int rarity = 3, atk = 30; public bool pool = true; public List<JMod> mods = new List<JMod>(); }
-        [Serializable] public class JWeaponBanner { public string name, featured5; public List<string> featured4 = new List<string>(); }
+        [Serializable] public class JWeaponBanner { public string id, name, subtitle, image, featured5, startDate, endDate; public bool limited; public List<string> featured4 = new List<string>(); }
         [Serializable] public class JDFloor { public int level, tierMin = 1, tierMax = 3, waves = 2, enemies = 3; public string boss; }
         [Serializable] public class JDungeon { public string id, name, subtitle, desc, background, music; public float[] accent; public List<string> pool = new List<string>(); public List<JDFloor> floors = new List<JDFloor>(); }
 
@@ -703,8 +703,6 @@ namespace Aetherweave.EditorTools
                         if (at >= 0) gacha.banners.Insert(at, nb); else gacha.banners.Add(nb);
                     }
             }
-            // banners' featured weapons exist only once the weapons are built
-            foreach (var jb in c.banners) { var gb = gacha.banners.Find(x => x != null && x.id == jb.id); if (gb != null && !string.IsNullOrEmpty(jb.weapon)) gb.featuredWeapon = db.Weapon(jb.weapon); }
             BuildDungeon(c, db);
             if (c.redeemCodes != null)
             {
@@ -952,6 +950,21 @@ namespace Aetherweave.EditorTools
                 gacha.weaponFeatured4 = new List<WeaponData>();
                 foreach (var id in c.weaponBanner.featured4) { var w = db.Weapon(id); if (w != null) gacha.weaponFeatured4.Add(w); }
             }
+            // weapon banners (owner, 21 Dec): the standard Fangforge and each featured hero's signature banner, with dates
+            if (c.weaponBanners != null && c.weaponBanners.Count > 0)
+            {
+                gacha.weaponBanners = new List<WeaponBannerData>();
+                foreach (var jw in c.weaponBanners) gacha.weaponBanners.Add(MakeWeaponBanner(jw, db));
+            }
+        }
+
+        public static WeaponBannerData MakeWeaponBanner(JWeaponBanner jw, GameDatabase db)
+        {
+            var b = new WeaponBannerData { id = jw.id, name = jw.name, subtitle = jw.subtitle ?? "", limited = jw.limited, startDate = jw.startDate ?? "", endDate = jw.endDate ?? "",
+                featured5 = string.IsNullOrEmpty(jw.featured5) ? null : db.Weapon(jw.featured5),
+                art = string.IsNullOrEmpty(jw.image) ? null : LoadSprite(Root + "/Art/KeyArt/" + jw.image + ".jpg") };
+            if (jw.featured4 != null) foreach (var id in jw.featured4) { var w = db.Weapon(id); if (w != null) b.featured4.Add(w); }
+            return b;
         }
 
         static void BuildDungeon(JContent c, GameDatabase db)

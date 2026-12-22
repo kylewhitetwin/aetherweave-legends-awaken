@@ -99,8 +99,11 @@ namespace Aetherweave.EditorTools
 
         void WeaponBannerGUI(GachaConfig cfg)
         {
-            EditorGUILayout.HelpBox("The Fangforge weapon banner uses Fang Crystals and has its own pity. Rates are higher than the hero banners. The featured 5-star is usually a signature weapon that only its hero can equip.", MessageType.None);
-            foreach (var n in new[] { "weaponBannerName", "weaponBannerArt", "weaponCost", "weaponRate5", "weaponRate4", "weaponSoftPityStart", "weaponSoftPityStep", "weaponHardPity", "weaponPity4", "weaponFeatured5Chance", "weaponFeatured5", "weaponFeatured4", "forgeRebatePerPull", "forgeRebatePerTicket" })
+            EditorGUILayout.HelpBox("Weapon banners use Fang Crystals and share one pity. The standard Fangforge has no featured 5-star; each featured hero gets a limited signature banner with his dates (start and end, yyyy-MM-dd). Rates are higher than the hero banners. Content updates rebuild this list from the content file: edit it in the Banner Lab tab to keep changes.", MessageType.None);
+            EditorGUILayout.PropertyField(so.FindProperty("weaponBanners"), true);
+            foreach (var b in cfg.weaponBanners) if (b != null) EditorGUILayout.LabelField("  " + b.name, GachaConfig.Ended(b) ? "ended" : GachaConfig.Upcoming(b) ? "opens " + b.startDate : "open now" + (b.limited ? " until " + b.endDate : ""));
+            LabUtil.Header("Shared settings");
+            foreach (var n in new[] { "weaponCost", "weaponRate5", "weaponRate4", "weaponSoftPityStart", "weaponSoftPityStep", "weaponHardPity", "weaponPity4", "weaponFeatured5Chance", "forgeRebatePerPull", "forgeRebatePerTicket" })
                 EditorGUILayout.PropertyField(so.FindProperty(n), true);
             if (cfg.weaponRate5 + cfg.weaponRate4 > 1f) EditorGUILayout.HelpBox("5-star and 4-star rates add up to more than 100%.", MessageType.Error);
             float survive = 1f, expected = 0f;

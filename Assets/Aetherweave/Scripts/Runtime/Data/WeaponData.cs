@@ -5,6 +5,31 @@ namespace Aetherweave
 {
     public enum WeaponType { Claws, Blade, Greatsword, Axe, Hammer, Spear, Bow, Staff, Tome, Dagger, Shield, Fan, Lute, Cards, Gauntlets }
 
+    /// <summary>
+    /// A weapon banner (owner, 21 Dec): the permanent standard Fangforge (no featured 5-star) and a limited signature
+    /// banner for each featured hero, running with his hero banner. All weapon banners share one pity
+    /// (Save.weaponPity); a lost 50/50 on a signature banner carries its guarantee to the next one.
+    /// </summary>
+    [System.Serializable]
+    public class WeaponBannerData
+    {
+        public string id = "forge";
+        public string name = "Weapon Banner";
+        public string subtitle = "";
+        [Tooltip("Optional 16:9 art behind the banner. Without it the banner shows the featured hero and weapon.")]
+        public Sprite art;
+        public bool enabled = true;
+        [Tooltip("Limited banners close the day after their end date.")]
+        public bool limited;
+        [Tooltip("Optional: the first day it opens (yyyy-MM-dd). Before then it's hidden.")]
+        public string startDate = "";
+        [Tooltip("Limited only: the last day it runs (yyyy-MM-dd).")]
+        public string endDate = "";
+        [Tooltip("The featured 5-star (a signature weapon), or none for the standard banner.")]
+        public WeaponData featured5;
+        public List<WeaponData> featured4 = new List<WeaponData>();
+    }
+
     /// <summary>A weapon from the weapon banner. Signature weapons can only be equipped by their owner.</summary>
     [CreateAssetMenu(menuName = "Aetherweave/Weapon", fileName = "Weapon")]
     public class WeaponData : ScriptableObject

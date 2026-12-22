@@ -54,10 +54,48 @@ namespace Aetherweave
         }
 
         /// <summary>A banner with a start date still ahead: hidden until that day.</summary>
-        public static bool Upcoming(BannerData b)
+        public static bool Upcoming(BannerData b) { return b != null && Before(b.startDate); }
+
+        /// <summary>True while today is before the given date (yyyy-MM-dd); false for no date.</summary>
+        public static bool Before(string date)
         {
             DateTime start;
-            return b != null && !string.IsNullOrEmpty(b.startDate) && DateTime.TryParse(b.startDate, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out start) && Clock() < start.Date;
+            return !string.IsNullOrEmpty(date) && DateTime.TryParse(date, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out start) && Clock() < start.Date;
+        }
+
+        /// <summary>True from the day after the given date (yyyy-MM-dd); false for no date.</summary>
+        public static bool After(string date)
+        {
+            DateTime end;
+            return !string.IsNullOrEmpty(date) && DateTime.TryParse(date, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out end) && Clock() >= end.Date.AddDays(1);
+        }
+
+        public static bool Ended(WeaponBannerData b) { return b != null && b.limited && After(b.endDate); }
+        public static bool Upcoming(WeaponBannerData b) { return b != null && Before(b.startDate); }
+
+        /// <summary>Open weapon banners, in order. With no list (an old project) the single Fangforge from the old fields.</summary>
+        public List<WeaponBannerData> OpenWeaponBanners()
+        {
+            var l = new List<WeaponBannerData>();
+            if (weaponBanners == null || weaponBanners.Count == 0)
+            {
+                if (legacyForge == null) legacyForge = new WeaponBannerData { id = "fangforge", name = weaponBannerName, art = weaponBannerArt };
+                legacyForge.name = weaponBannerName; legacyForge.art = weaponBannerArt; legacyForge.featured5 = weaponFeatured5; legacyForge.featured4 = weaponFeatured4;
+                l.Add(legacyForge);
+                return l;
+            }
+            foreach (var b in weaponBanners) if (b != null && b.enabled && !Ended(b) && !Upcoming(b)) l.Add(b);
+            return l;
+        }
+        [NonSerialized] WeaponBannerData legacyForge;
+
+        /// <summary>A weapon banner's featured 5-star, or null: none set, or its hero's banner has ended and the weapon is standard now.</summary>
+        public WeaponData Featured5(WeaponBannerData b)
+        {
+            if (b == null || b.featured5 == null) return null;
+            var w = b.featured5;
+            if (w.signatureOwner != null && w.signatureOwner.limited && InStandard(w.signatureOwner)) return null;
+            return w;
         }
 
         /// <summary>Open banners, in order (upcoming and ended limited banners are left out).</summary>
@@ -91,20 +129,26 @@ namespace Aetherweave
             return w.signatureOwner != null && w.signatureOwner.limited && InStandard(w.signatureOwner);
         }
 
-        /// <summary>The Fangforge's featured 5-star while it's live: a past featured hero's weapon stops being featured when his banner ends.</summary>
+        /// <summary>The featured 5-star weapon on the first open weapon banner that has one (null if none).</summary>
         public WeaponData WeaponRateUp5
         {
             get
             {
-                // an open limited banner with its own featured weapon (Kemmet's Scales from 21 Jan) takes the Fangforge's spotlight
-                foreach (var b in banners) if (b != null && b.enabled && b.limited && b.featuredWeapon != null && !Ended(b) && !Upcoming(b)) return b.featuredWeapon;
+                if (weaponBanners != null && weaponBanners.Count > 0)
+                {
+                    foreach (var b in OpenWeaponBanners()) { var f = Featured5(b); if (f != null) return f; }
+                    return null;
+                }
                 var w = weaponFeatured5;
                 if (w != null && w.signatureOwner != null && w.signatureOwner.limited && InStandard(w.signatureOwner)) return null;
                 return w;
             }
         }
 
-        [Header("Weapon banner")]
+        [Header("Weapon banners")]
+        [Tooltip("Every weapon banner: the standard Fangforge and the signature banners, with their dates. Rates, cost and pity below are shared.")]
+        public List<WeaponBannerData> weaponBanners = new List<WeaponBannerData>();
+        [Tooltip("Old single-banner settings: used only while the list above is empty.")]
         public string weaponBannerName = "Fangforge Armory";
         public Sprite weaponBannerArt;
         [Tooltip("Fang Crystals per weapon summon.")]

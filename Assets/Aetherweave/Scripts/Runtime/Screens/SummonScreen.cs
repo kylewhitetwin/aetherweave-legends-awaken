@@ -10,6 +10,16 @@ namespace Aetherweave
         public override AudioClip MusicClip { get { return Game.DB.SummonMusic; } }
         static int bannerIndex;
         static bool weaponMode;
+        static int weaponIndex;
+
+        /// <summary>The weapon banner on show: one of the open ones (standard Fangforge or a hero's signature banner).</summary>
+        static WeaponBannerData CurrentForge()
+        {
+            var l = Game.DB.gacha.OpenWeaponBanners();
+            if (l.Count == 0) return null;
+            weaponIndex = Mathf.Clamp(weaponIndex, 0, l.Count - 1);
+            return l[weaponIndex];
+        }
         /// <summary>Set before navigating here to open the Fangforge weapon banner.</summary>
         public static bool OpenWeapons;
 
@@ -224,15 +234,23 @@ namespace Aetherweave
             }
             var cfg = Game.DB.gacha;
             var wl = UI.Text(right, "Weapons", 26, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(wl, -1, 36);
-            var wt = UI.Button(right, null, () => { if (!Unlocks.Gate(Feature.Weapons)) return; weaponMode = true; beginnerMode = false; Rebuild(); }, weaponMode ? BtnStyle.Gold : BtnStyle.Dark);
-            UI.Size(wt, -1, 120);
-            TutorialCoach.Mark("banner_forge", wt);
-            Unlocks.Badge(wt, Feature.Weapons, 34);
-            var wf = cfg.WeaponRateUp5;
-            var wth = Widgets.PortraitBox(wt.transform, cfg.weaponBannerArt != null ? cfg.weaponBannerArt : wf != null ? wf.icon : null, Color.white, "Thumb");
-            UI.Place(wth.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(140, 92));
-            var wn = UI.Text(wt.transform, cfg.weaponBannerName + "\n<size=18>" + (wf != null ? "Featured: " + wf.displayName : "Weapon summons") + "</size>", 22, weaponMode ? UI.DarkText : UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Fill(wn.rectTransform, 166, 12, 18, 12); FitText(wn);
+            var forges = cfg.OpenWeaponBanners();
+            for (int i = 0; i < forges.Count; i++)
+            {
+                int fi = i;
+                var fb = forges[i];
+                bool fsel = weaponMode && !beginnerMode && i == Mathf.Clamp(weaponIndex, 0, forges.Count - 1);
+                var wt = UI.Button(right, null, () => { if (!Unlocks.Gate(Feature.Weapons)) return; weaponIndex = fi; weaponMode = true; beginnerMode = false; Rebuild(); }, fsel ? BtnStyle.Gold : BtnStyle.Dark);
+                UI.Size(wt, -1, 120);
+                if (i == 0) TutorialCoach.Mark("banner_forge", wt);
+                Unlocks.Badge(wt, Feature.Weapons, 34);
+                var wf = cfg.Featured5(fb);
+                var wth = Widgets.PortraitBox(wt.transform, fb.art != null ? fb.art : wf != null ? wf.icon : null, Color.white, "Thumb");
+                UI.Place(wth.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 0), new Vector2(140, 92));
+                string sub = !string.IsNullOrEmpty(fb.subtitle) ? fb.subtitle : wf != null ? "Featured: " + wf.displayName : "Weapon summons";
+                var wn = UI.Text(wt.transform, fb.name + "\n<size=18>" + sub + "</size>", 22, fsel ? UI.DarkText : UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                UI.Fill(wn.rectTransform, 166, 12, 18, 12); FitText(wn);
+            }
         }
 
         // ---------- rebate exchange ----------
@@ -270,6 +288,8 @@ namespace Aetherweave
         {
             var cfg = Game.DB.gacha;
             var p = Game.Save.weaponPity;
+            var wb = CurrentForge();
+            if (wb == null) { var none = UI.Text(root, "No weapon banner is open. Add one in Aetherweave > Labs > Gacha Lab.", 30, UI.Mute, TextAnchor.MiddleCenter); UI.Fill(none.rectTransform); return; }
             var left = UI.Node("Left", root);
             left.anchorMin = new Vector2(0, 0); left.anchorMax = new Vector2(1, 1);
             left.offsetMin = new Vector2(40, 30); left.offsetMax = new Vector2(-460, -30);
@@ -279,12 +299,12 @@ namespace Aetherweave
             art.GetComponent<LayoutElement>().minHeight = 380;
             UI.Outline(art, new Color32(255, 120, 70, 255), 3);
             art.gameObject.AddComponent<Mask>();
-            if (cfg.weaponBannerArt != null) { var ba = UI.Image(art.transform, Color.white, cfg.weaponBannerArt, "Art"); UI.Fill(ba.rectTransform); var fit = ba.gameObject.AddComponent<AspectRatioFitter>(); fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = 16f / 9f; }
+            if (wb.art != null) { var ba = UI.Image(art.transform, Color.white, wb.art, "Art"); UI.Fill(ba.rectTransform); var fit = ba.gameObject.AddComponent<AspectRatioFitter>(); fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = 16f / 9f; }
             var wcap = UI.Image(art.transform, Color.white, UI.White, "Caption");
             wcap.rectTransform.anchorMin = new Vector2(0, 0); wcap.rectTransform.anchorMax = new Vector2(1, 0); wcap.rectTransform.pivot = new Vector2(0.5f, 0);
             wcap.rectTransform.sizeDelta = new Vector2(0, 120);
             var wcg = wcap.gameObject.AddComponent<UIGradient>(); wcg.top = new Color(0.049f, 0.041f, 0.034f, 0f); wcg.bottom = new Color(0.049f, 0.041f, 0.034f, 0.92f);
-            var wf = cfg.WeaponRateUp5;
+            var wf = cfg.Featured5(wb);
             if (wf != null)
             {
                 if (wf.signatureOwner != null)
@@ -304,16 +324,16 @@ namespace Aetherweave
                 var it = UI.Text(info.transform, "<size=20><color=#ffc54a>FEATURED 5★ SIGNATURE</color></size>\n<b>" + wf.displayName + "</b>\n<size=21>" + HeroDetailScreen.WeaponLine(wf, 0).Split('\n')[1] + "</size>\n<size=20><color=#ff9be0>" + (wf.signatureOwner != null ? "Only " + wf.signatureOwner.displayName + " can wield it." : "") + "</color> <color=#cbb99e><i>" + wf.bestFor + "</i></color></size>", 30, UI.Ink, TextAnchor.UpperLeft);
                 UI.Fill(it.rectTransform, 24, 14, 24, 14); FitText(it);
             }
-            if (cfg.weaponFeatured4.Count > 0)
+            if (wb.featured4.Count > 0)
             {
                 var col = UI.Image(art.transform, new Color(0.049f, 0.041f, 0.034f, 0.75f), UI.Rounded, "RateUp4");
-                UI.Place(col.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -20), new Vector2(380, 54 + cfg.weaponFeatured4.Count * 58));
+                UI.Place(col.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -20), new Vector2(380, 54 + wb.featured4.Count * 58));
                 UI.Outline(col, UI.RarityColor(4), 2);
                 var lbl = UI.Text(col.transform, "Rate-up 4★ weapons", 20, UI.RarityColor(4), TextAnchor.UpperCenter, false, FontStyle.Bold);
                 UI.Place(lbl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -12), new Vector2(360, 28));
-                for (int i = 0; i < cfg.weaponFeatured4.Count; i++)
+                for (int i = 0; i < wb.featured4.Count; i++)
                 {
-                    var w = cfg.weaponFeatured4[i];
+                    var w = wb.featured4[i];
                     if (w == null) continue;
                     var ic = UI.Image(col.transform, Color.white, w.icon, "Icon"); ic.preserveAspect = true;
                     UI.Place(ic.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(20, -44 - i * 58), new Vector2(52, 52));
@@ -328,9 +348,9 @@ namespace Aetherweave
             }
             UI.TrimToFront(art);
             wcap.transform.SetAsLastSibling();
-            var wbn = UI.Text(wcap.transform, cfg.weaponBannerName, 40, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold);
+            var wbn = UI.Text(wcap.transform, wb.name, 40, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold);
             UI.Fill(wbn.rectTransform, 24, 0, wf != null ? 600 : 24, 50);
-            var wbs = UI.Text(wcap.transform, "Weapon banner", 26, UI.Gold, TextAnchor.LowerLeft, true, FontStyle.Italic);
+            var wbs = UI.Text(wcap.transform, string.IsNullOrEmpty(wb.subtitle) ? "Weapon banner" : wb.subtitle, 26, UI.Gold, TextAnchor.LowerLeft, true, FontStyle.Italic);
             UI.Fill(wbs.rectTransform, 24, 70, wf != null ? 600 : 24, 14);
             if (wf != null) { var inf = art.transform.Find("Info"); if (inf != null) inf.SetAsLastSibling(); }
             var pr = Widgets.Row(left, 80, 18);
@@ -420,7 +440,7 @@ namespace Aetherweave
 
         void PullWeapons(int n)
         {
-            var results = Weapons.Pull(n);
+            var results = Weapons.Pull(CurrentForge(), n);
             if (results.Count == 0) { GameRoot.I.Toast("Not enough Fang Crystals"); return; }
             GameRoot.I.StartCoroutine(GachaSequence.PlayWeapons(results, () => PullWeapons(n), () => { OpenWeapons = true; GameRoot.I.Navigate(ScreenId.Summon); }));
         }
@@ -483,15 +503,19 @@ namespace Aetherweave
         void ShowWeaponRates()
         {
             var cfg = Game.DB.gacha;
+            var wb = CurrentForge();
+            var up5 = cfg.Featured5(wb);
             var m = GameRoot.I.Modal(900);
-            GameRoot.ModalTitle(m, "Rates · " + cfg.weaponBannerName);
+            GameRoot.ModalTitle(m, "Rates · " + (wb != null ? wb.name : "Weapons"));
             string s = "5-star weapon: " + (cfg.weaponRate5 * 100).ToString("0.0") + "% (rising after forge " + cfg.weaponSoftPityStart + ", certain by " + cfg.weaponHardPity + ")\n" +
                        "4-star weapon: " + (cfg.weaponRate4 * 100).ToString("0.0") + "% (certain every " + cfg.weaponPity4 + ")\n" +
                        "3-star weapon: " + ((1 - cfg.weaponRate5 - cfg.weaponRate4) * 100).ToString("0.0") + "%";
-            if (cfg.WeaponRateUp5 != null) s += "\nFeatured 5-star (" + cfg.WeaponRateUp5.displayName + "): " + Mathf.RoundToInt(cfg.weaponFeatured5Chance * 100) + "% of 5-star results, then guaranteed";
-            if (cfg.weaponFeatured4.Count > 0) s += "\nFeatured 4-stars: 50% of 4-star results";
+            if (up5 != null) s += "\nFeatured 5-star (" + up5.displayName + "): " + Mathf.RoundToInt(cfg.weaponFeatured5Chance * 100) + "% of 5-star results, then guaranteed";
+            if (wb != null && wb.featured4.Count > 0) s += "\nFeatured 4-stars: 50% of 4-star results";
+            s += "\nAll weapon banners share one pity. A lost 50/50 on a signature banner makes the next 5-star on a signature banner its featured weapon.";
+            if (wb != null && wb.limited && !string.IsNullOrEmpty(wb.endDate)) s += "\nOpen until " + wb.endDate + ".";
             var t = UI.Text(m, s, 26, UI.Ink, TextAnchor.UpperLeft);
-            UI.Size(t, -1, 200);
+            UI.Size(t, -1, 300);
             var ht = UI.Text(m, "Recent forges", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(ht, -1, 40);
             var names = new List<string>();
