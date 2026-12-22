@@ -61,7 +61,7 @@ namespace Aetherweave
         [Tooltip("Fang Crystals for each day of the 7-day login calendar.")]
         public int[] loginFangs = { 2, 2, 3, 2, 2, 3, 5 };
         public int loginDay7Gems = 200;
-        [Tooltip("Icons for each archetype, in Personality order: Cute, Cool, Edgy, Muscular, Suave, Princely, Honorable, Roguish.")]
+        [Tooltip("Icons for each archetype, in Personality order: Cute, Cool, Edgy, Muscular, Suave, Gracious, Honorable, Roguish.")]
         public Sprite[] personalityIcons = new Sprite[0];
         [Tooltip("Icons for the move-level items.")]
         public Sprite scrollIcon, tomeIcon;

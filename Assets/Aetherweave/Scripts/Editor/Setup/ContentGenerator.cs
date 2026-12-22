@@ -192,6 +192,12 @@ namespace Aetherweave.EditorTools
             if (ch.ultimate != null) { ch.ultimate.judgeBelow = Mathf.Clamp01(jc.ultJudge); ch.ultimate.judgeBonus = Mathf.Max(0f, jc.ultJudgeBonus); }
         }
 
+        /// <summary>A personality from the content file; the old name Princely (renamed Gracious, 22 Dec 2026) still reads.</summary>
+        static Personality ParsePersonality(string s)
+        {
+            return string.Equals(s, "Princely", StringComparison.OrdinalIgnoreCase) ? Personality.Gracious : Parse(s, Personality.Cool);
+        }
+
         static T Parse<T>(string s, T fallback) where T : struct
         {
             try { return (T)Enum.Parse(typeof(T), s, true); } catch (Exception) { return fallback; }
@@ -231,7 +237,8 @@ namespace Aetherweave.EditorTools
             db.keyArt = LoadSprite(Root + "/Art/KeyArt/keyart.jpg");
             var pers = (Personality[])Enum.GetValues(typeof(Personality));
             db.personalityIcons = new Sprite[pers.Length];
-            foreach (var p in pers) db.personalityIcons[(int)p] = LoadSprite(Root + "/Art/Icons/pers_" + p.ToString().ToLowerInvariant() + ".png");
+            // Gracious was named Princely until 22 Dec 2026; its icon files keep the old name
+            foreach (var p in pers) db.personalityIcons[(int)p] = LoadSprite(Root + "/Art/Icons/pers_" + (p == Personality.Gracious ? "princely" : p.ToString().ToLowerInvariant()) + ".png");
             db.scrollIcon = LoadSprite(Root + "/Art/Items/item_scroll.png");
             db.tomeIcon = LoadSprite(Root + "/Art/Items/item_tome.png");
             db.menuIcons = new List<NamedSprite>();
@@ -547,7 +554,7 @@ namespace Aetherweave.EditorTools
                     var ch = Asset<CharacterData>(CharPath(jc.id));
                     ch.id = jc.id; ch.displayName = jc.name; ch.title = jc.title; ch.rarity = jc.rarity;
                     ch.element = Parse(jc.element, Element.Ember); ch.weapon = jc.weapon;
-                    ch.personality = Parse(jc.personality, Personality.Cool); ch.quote = jc.quote; ch.role = ch.Class;
+                    ch.personality = ParsePersonality(jc.personality); ch.quote = jc.quote; ch.role = ch.Class;
                     ch.formOf = jc.formOf ?? ""; ch.formLabel = jc.formLabel ?? ""; ch.formOrder = jc.formOrder; ch.adult = jc.adult; ch.unreleased = jc.unreleased;   // shifts: forms sharing one card
                     ch.portrait = LoadSprite(ArtDir(jc.id) + "/Portraits/" + jc.id + ".png");
                     ch.skill = new SkillData { name = jc.skillName, type = Parse(jc.skillType, SkillType.Strike), effect = skillFx[ch.element] };
@@ -736,7 +743,7 @@ namespace Aetherweave.EditorTools
             {
                 db.greetings.Clear();
                 foreach (var g in c.greetings)
-                    db.greetings.Add(new PersonalityGreeting { personality = Parse(g.personality, Personality.Cool), morning = g.morning, afternoon = g.afternoon, evening = g.evening, night = g.night });
+                    db.greetings.Add(new PersonalityGreeting { personality = ParsePersonality(g.personality), morning = g.morning, afternoon = g.afternoon, evening = g.evening, night = g.night });
 
                 gacha.banners.Clear();
                 foreach (var jb in c.banners)
