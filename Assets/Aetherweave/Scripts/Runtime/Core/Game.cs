@@ -241,14 +241,16 @@ namespace Aetherweave
         }
 
         /// <summary>Stats for a hero at given progression, without save data. Used by the game and the Battle Lab.</summary>
-        /// <summary>Stats from level, ascension and bond. Base stats always follow the birth rarity; stars (0 = birth rarity)
+        /// <summary>Stats from level, ascension and bond (multiplied together). Base stats always follow the birth rarity; stars (0 = birth rarity)
         /// is the tier reached by ascension, which sets what each rank is worth.</summary>
         public static HeroStats BaseStats(CharacterData c, BattleConfig cfg, int level, int awakening, int bond, int stars = 0)
         {
             var r = cfg.Rarity(c.rarity);
             var m = cfg.RoleOf(c.Class);
             float asc = cfg.AscensionBonus(c.rarity, Mathf.Max(c.rarity, stars), awakening);
-            float k = 1f + (level - 1) * cfg.growthPerLevel + asc + bond * cfg.bondBonus;
+            // level growth, Ascension and bond multiply (owner, 21 Dec): +25% at full Ascension and +3% a bond level
+            // are real at any level (added together, the level-40 growth hid them: +25% came out as about +7%)
+            float k = (1f + (level - 1) * cfg.growthPerLevel) * (1f + asc) * (1f + bond * cfg.bondBonus);
             var mod = c.statModifiers ?? new StatModifiers();
             return new HeroStats
             {
