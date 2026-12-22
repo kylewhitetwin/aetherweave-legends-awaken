@@ -942,6 +942,7 @@ namespace Aetherweave
                 {
                     u.dead = true; u.shield = 0;
                     ev.Add(new BattleEvent { type = BattleEventType.Death, target = u });
+                    MsOnKill(u.burner, u, ev);
                     return ev;
                 }
             }
@@ -958,6 +959,7 @@ namespace Aetherweave
                 {
                     u.dead = true; u.shield = 0;
                     ev.Add(new BattleEvent { type = BattleEventType.Death, target = u });
+                    MsOnKill(u.poisoner, u, ev);
                     return ev;
                 }
             }

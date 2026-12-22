@@ -197,15 +197,17 @@ namespace Aetherweave
 
         public static List<TitleInfo> Titles()
         {
-            int owned = 0, fives = 0, maxBond = 0;
+            // counted per hero card: a hero's forms are one hero
+            var cards = new HashSet<string>(); var fiveCards = new HashSet<string>(); var maxCards = new HashSet<string>();
             foreach (var h in S.heroes)
             {
                 var c = DB.Character(h.id);
                 if (c == null) continue;
-                owned++;
-                if (c.rarity == 5) fives++;
-                if (h.bond >= Game.BondCap(h.id)) maxBond++;
+                cards.Add(c.FormGroup);
+                if (c.rarity == 5) fiveCards.Add(c.FormGroup);
+                if (h.bond >= 5) maxCards.Add(c.FormGroup);   // Bond 5 is the top for every hero until the older forms' stories
             }
+            int owned = cards.Count, fives = fiveCards.Count, maxBond = maxCards.Count;
             var ev = DB.ActiveEvent;
             bool herald = false;
             if (ev != null && ev.missions.Count > 0) herald = EventSys.Cleared(ev, ev.missions[ev.missions.Count - 1]);
