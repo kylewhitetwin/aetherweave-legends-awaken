@@ -105,7 +105,7 @@ public static class EditorPrefs{ public static bool GetBool(string k,bool d){ret
 public static class Menu{ public static void SetChecked(string p,bool c){} }
 }
 
-namespace UnityEditor{ public static class PrefabUtility{ public static UnityEngine.Object InstantiatePrefab(UnityEngine.Object o){return null;} } }
+namespace UnityEditor{ public static class PrefabUtility{ public static UnityEngine.Object InstantiatePrefab(UnityEngine.Object o){return null;} public static UnityEngine.GameObject SaveAsPrefabAsset(UnityEngine.GameObject g,string p){return g;} } }
 
 namespace UnityEditor.Animations{
 using UnityEngine;
