@@ -524,7 +524,9 @@ namespace Aetherweave
                     hitLog.Clear(); hitAll.Clear(); logging = true;
                     float dealtBefore = u.damageDealt;
                     PxBeforeUltimate(u, ev);
+                    ultCaster = u;
                     DoUltimate(u, c.ultimate, target, ev);
+                    ultCaster = null;
                     u.ultDamage = u.damageDealt - dealtBefore;
                     logging = false;
                     if (c.ultimate.sealTurns > 0) foreach (var t in hitLog) if (!t.dead) Seal(u, t, c.ultimate.sealTurns, ev);
@@ -692,7 +694,7 @@ namespace Aetherweave
                         // a lance charge: reaches and pierces like the hero's attack
                         var keep = acting; acting = RowOf(u, ActionKind.Attack);
                         var foe = t != null && !t.dead && !t.isHero && CanTarget(u, ActionKind.Attack, t) ? t : DefaultTarget(u, ActionKind.Attack);
-                        if (foe != null) { ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u, target = foe }); HitT(u, foe, ul.strike, ev, ul.effect); }
+                        if (foe != null) { ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u, target = foe }); HitT(u, foe, ul.strike + MsStrikeBonus(u), ev, ul.effect); }
                         acting = keep;
                     }
                     u.taunt = cfg.buffTurns; u.tauntStamp = stamp;
@@ -1166,6 +1168,7 @@ namespace Aetherweave
         bool Seal(BattleUnit src, BattleUnit t, int turns, List<BattleEvent> ev)
         {
             if (t == null || t.dead || turns <= 0) return false;
+            if (MsImmune(t, ev)) return false;
             if (Warded(src, t, ev)) return false;
             if (t.sealImmune > 0 && t.sealLeft <= 0)
             {
@@ -1210,6 +1213,7 @@ namespace Aetherweave
             {
                 t.dead = true; t.shield = 0; t.defending = false;
                 ev.Add(new BattleEvent { type = BattleEventType.Death, target = t });
+                MsOnKill(a, t, ev);
             }
             else if (!t.isHero && t.enemy != null && t.enemy.trait == MonsterTrait.Enrage && !t.enraged && t.HpRatio < 0.5f)
             {
@@ -1225,7 +1229,7 @@ namespace Aetherweave
                 if (!t.counterAll) t.counter = false;   // a counterAll stance keeps answering until his next turn
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = t, target = t, text = "Counter!" });
                 ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = t });
-                Hit(t, a, cfg.counterPower * t.atkMul, ev, null);
+                Hit(t, a, cfg.counterPower * t.atkMul, ev, null, MsCounterCrit(t));
                 MsAfterCounter(t, a, ev);
             }
             return dmg;
@@ -1289,7 +1293,7 @@ namespace Aetherweave
 
         void AddBuff(BattleUnit t, StatKind k, float v, List<BattleEvent> ev, int turns = -1)
         {
-            if (v < 0 && Warded(t, t, ev)) return;
+            if (v < 0 && (MsImmune(t, ev) || Warded(t, t, ev))) return;
             t.buffs.Add(new StatusEffect { stat = k, value = v, turns = turns > 0 ? turns : cfg.buffTurns, stamp = stamp });
             ev.Add(new BattleEvent { type = BattleEventType.Buff, target = t, amount = Mathf.RoundToInt(v * 100), text = k.ToString() });
         }

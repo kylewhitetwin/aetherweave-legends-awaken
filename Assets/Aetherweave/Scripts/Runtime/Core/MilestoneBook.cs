@@ -18,6 +18,51 @@ namespace Aetherweave
 
         static readonly Dictionary<string, Entry> book = new Dictionary<string, Entry>
         {
+            // batch 2: the 4-stars (rank 6, turning 5-star, full Ascension)
+            { "kael", new Entry { passive = "One Cut", text = new[] {
+                "Ember Draw's counter always crits.",
+                "+20% damage against bosses and lone enemies.",
+                "Thousand Ash Petals always leaves his chosen target at 3 Burn stacks." } } },
+            { "brannoc", new Entry { passive = "Honey Bread", text = new[] {
+                "Stonehide Slam gives him a shield worth 10% of his max HP.",
+                "Once a battle, the first ally to drop below 30% HP is healed 20%.",
+                "Mountain's Fall paralyzes the target for 1 turn if it survives." } } },
+            { "rowan", new Entry { passive = "The Flowers Talk Back", text = new[] {
+                "Glade Song also gives the back row 10 energy.",
+                "Allies in his row heal 4% max HP each turn.",
+                "Bloom of the First Spring also clears every ally's debuffs." } } },
+            { "marrek", new Entry { passive = "Hidden Cargo", text = new[] {
+                "Harpoon Hook steals the target's shield, or one buff if it has no shield.",
+                "Marrek starts every battle with 30 energy.",
+                "Maelstrom Heist also pushes every enemy's turn back." } } },
+            { "lucien", new Entry { passive = "A Bow Before the Charge", text = new[] {
+                "White Rose Vow also gives the back row +15% ATK for 2 turns.",
+                "On his first turn he taunts and gains +20% DEF for 2 turns.",
+                "Charge of the Dawn Lance strikes 100% ATK harder and pushes the target's turn back." } } },
+            { "noct", new Entry { passive = "Requiem in Advance", text = new[] {
+                "Sealed or paralyzed enemies take 15% more damage from everyone (once, even if both apply).",
+                "+25% damage to enemies below 30% HP.",
+                "Midnight Requiem also Seals each enemy it fails to paralyze, for 1 turn." } } },
+            { "ishan", new Entry { passive = "Never Lost", text = new[] {
+                "Starchart also gives the next ally to act 20 energy.",
+                "The party starts every battle with +5 SPD.",
+                "Polaris Alignment also gives the party +10% SPD for 2 turns." } } },
+            { "griff", new Entry { passive = "Paid in Coin", text = new[] {
+                "Chain Rush bounces to a second enemy for half damage.",
+                "Each enemy that falls gives him 25 energy.",
+                "Cackling Carnage hits paralyzed enemies 20% harder." } } },
+            { "thane", new Entry { passive = "Roots Go Deep", text = new[] {
+                "Rootbound Stance heals him 10% max HP each turn while he taunts.",
+                "He can't be sealed and his stats can't be lowered.",
+                "Oakwarden's Grove also heals the party 10% max HP on each of the next 2 turns." } } },
+            { "lumen", new Entry { passive = "The Crickets Clap Loudest", text = new[] {
+                "Verse of the Wandering Stars also gives +10% DEF.",
+                "Each ally Ultimate gives Lumen 15 energy.",
+                "Constellation Overture lasts 1 turn longer and gives 10 more energy." } } },
+            { "garrick", new Entry { passive = "Builds the Walls", text = new[] {
+                "Tempered Stand also gives him +20% DEF while the shield holds.",
+                "The front row starts every battle with a shield worth 10% of their max HP.",
+                "Forgeheart Bulwark's shields are 20% bigger, and the front row gets +15% DEF for 2 turns." } } },
             { "tezca_prince", new Entry { passive = "Before Breakfast", text = new[] {
                 "Sunrise Pounce also gives the next ally to act +10% SPD for 2 turns.",
                 "The team starts every battle with 10 energy.",
