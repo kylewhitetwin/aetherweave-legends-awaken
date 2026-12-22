@@ -132,6 +132,8 @@ namespace Aetherweave
             if (u.paralyzed > 0) l.Add("<color=#ffe066>Paralyzed</color>");
             if (u.sealLeft > 0) l.Add("<color=" + "#" + ColorUtility.ToHtmlStringRGB(UI.Amethyst) + ">Sealed</color> (" + u.sealLeft + "t)");
             if (u.ultSealed > 0) l.Add("<color=" + "#" + ColorUtility.ToHtmlStringRGB(UI.Amethyst) + ">Ultimate sealed</color> (" + u.ultSealed + "t)");
+            if (u.wardTurns > 0) l.Add("<color=" + "#" + ColorUtility.ToHtmlStringRGB(UI.GoldBright) + ">Ward</color> (" + u.wardTurns + "t)");
+            if (u.Burning) l.Add("<color=" + "#" + ColorUtility.ToHtmlStringRGB(UI.Ember) + ">Burning x" + u.burnStacks + "</color> (" + u.burnTurns + "t)");
             if (u.taunt > 0) l.Add("<color=#ffe08a>Taunting</color> (" + u.taunt + "t)");
             if (u.defending) l.Add("<color=#bfe4ff>Defending</color>");
             if (u.counter) l.Add("<color=#ffd060>Counter stance</color>");

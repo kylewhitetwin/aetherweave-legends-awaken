@@ -42,6 +42,13 @@ namespace Aetherweave
         public int sealLeft, ultSealed, sealImmune, sealStamp;
         /// <summary>A boss has used its once-per-fight ultimate seal.</summary>
         public bool ultSealUsed;
+        /// <summary>Ward: blocks the next debuff on this unit; wardTurns is how long it lasts (own turns).</summary>
+        public int wardTurns, wardStamp;
+        /// <summary>Burn: stacks (up to BattleConfig.burnMaxStacks) of fire damage each turn; a burning unit heals less.</summary>
+        public int burnStacks, burnTurns;
+        public float burnDmg;
+        public BattleUnit burner;
+        public bool Burning { get { return burnStacks > 0 && burnTurns > 0; } }
         public BattleUnit poisoner;
         /// <summary>Duelist counter stance: answers the next enemy hit before their next turn.</summary>
         public bool counter;
@@ -402,6 +409,7 @@ namespace Aetherweave
                 if (u.sealLeft > 0 && --u.sealLeft == 0) u.sealImmune = cfg.sealImmuneTurns;
                 if (u.ultSealed > 0) u.ultSealed--;
             }
+            if (u.wardTurns > 0 && u.wardStamp != stamp) u.wardTurns--;
         }
 
         public bool CanUse(BattleUnit u, ActionKind k)
@@ -486,19 +494,23 @@ namespace Aetherweave
                     GainEnergy(u, cfg.energyOnAttack);
                     break;
                 case ActionKind.Skill:
-                    hitLog.Clear(); logging = true;
+                    hitLog.Clear(); hitAll.Clear(); logging = true;
                     DoSkill(u, c.skill, target, ev);
                     logging = false;
                     if (c.skill.seal > 0f)
                         foreach (var t in hitLog)
                             if (!t.dead && rng.NextDouble() < c.skill.seal + u.statusChance && Seal(u, t, cfg.sealTurns, ev) && c.skill.sealEnergy > 0)
                                 GainEnergy(u, c.skill.sealEnergy);
+                    CleanseWard(u, c.skill.cleanse, c.skill.ward, ev);
+                    if (c.skill.burn > 0f) foreach (var t in hitAll) if (!t.dead && rng.NextDouble() < c.skill.burn) Burn(u, t, ev);
                     break;
                 case ActionKind.Ultimate:
-                    hitLog.Clear(); logging = true;
+                    hitLog.Clear(); hitAll.Clear(); logging = true;
                     DoUltimate(u, c.ultimate, target, ev);
                     logging = false;
                     if (c.ultimate.sealTurns > 0) foreach (var t in hitLog) if (!t.dead) Seal(u, t, c.ultimate.sealTurns, ev);
+                    CleanseWard(u, c.ultimate.cleanse, c.ultimate.ward, ev);
+                    if (c.ultimate.burn > 0f) foreach (var t in hitAll) if (!t.dead && rng.NextDouble() < c.ultimate.burn) Burn(u, t, ev);
                     break;
                 case ActionKind.Defend:
                     u.defending = true;
@@ -860,6 +872,22 @@ namespace Aetherweave
         {
             var ev = new List<BattleEvent>();
             BossFury(u, ev);
+            if (u.Burning)
+            {
+                u.burnTurns--;
+                int bd = Mathf.Max(1, Mathf.RoundToInt(u.burnDmg * u.burnStacks * cfg.defenseConstant / (cfg.defenseConstant + u.Stat(StatKind.DEF))));
+                u.hp = Mathf.Max(0, u.hp - bd);
+                if (u.burner != null) u.burner.damageDealt += bd;
+                ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Burn" });
+                ev.Add(new BattleEvent { type = BattleEventType.Damage, source = u.burner, target = u, amount = bd, element = Element.Ember });
+                if (u.burnTurns == 0) { u.burnStacks = 0; u.burnDmg = 0; }
+                if (u.hp <= 0)
+                {
+                    u.dead = true; u.shield = 0;
+                    ev.Add(new BattleEvent { type = BattleEventType.Death, target = u });
+                    return ev;
+                }
+            }
             if (u.poisonTurns > 0)
             {
                 u.poisonTurns--;
@@ -896,7 +924,8 @@ namespace Aetherweave
             {
                 BattleUnit most = null;
                 foreach (var h in hs) if (most == null || h.energy > most.energy) most = h;
-                if (most != null)
+                if (most != null && Warded(u, most, ev)) u.ultSealUsed = true;
+                else if (most != null)
                 {
                     u.ultSealUsed = true;
                     most.ultSealed = Mathf.Max(most.ultSealed, cfg.ultSealTurns);
@@ -1032,13 +1061,63 @@ namespace Aetherweave
 
         // the enemies a hero's skill or ultimate hits, for its seal
         readonly List<BattleUnit> hitLog = new List<BattleUnit>();
+        readonly List<BattleUnit> hitAll = new List<BattleUnit>();   // every hit, repeats included (a stack of Burn per hit)
         bool logging;
 
         /// <summary>Seals a unit for some of its own turns: a hero can't use his Skill; an enemy loses its trait and boss special.
         /// Refreshes rather than stacks; bosses take half (at least 1); a unit just out of a seal is briefly immune.</summary>
+        /// <summary>A Ward blocks the debuff about to land on t (and is used up).</summary>
+        bool Warded(BattleUnit src, BattleUnit t, List<BattleEvent> ev)
+        {
+            if (t == null || t.wardTurns <= 0) return false;
+            t.wardTurns = 0;
+            ev.Add(new BattleEvent { type = BattleEventType.Trait, source = src, target = t, text = "Warded" });
+            return true;
+        }
+
+        /// <summary>Cleanse removes one debuff from each ally (ultimate seal, then seal, then the strongest stat cut); Ward guards each against the next.</summary>
+        void CleanseWard(BattleUnit u, bool cleanse, bool ward, List<BattleEvent> ev)
+        {
+            if (!cleanse && !ward) return;
+            foreach (var a in Allies(u))
+            {
+                if (cleanse)
+                {
+                    bool did = true;
+                    if (a.ultSealed > 0) a.ultSealed = 0;
+                    else if (a.sealLeft > 0) a.sealLeft = 0;
+                    else
+                    {
+                        StatusEffect worst = null;
+                        foreach (var b in a.buffs) if (b.value < 0 && (worst == null || b.value < worst.value)) worst = b;
+                        if (worst != null) a.buffs.Remove(worst); else did = false;
+                    }
+                    if (did) ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = a, text = "Cleansed" });
+                }
+                if (ward)
+                {
+                    a.wardTurns = cfg.wardTurns; a.wardStamp = stamp;
+                    ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = a, text = "Ward" });
+                }
+            }
+        }
+
+        /// <summary>Adds a Burn stack (to BattleConfig.burnMaxStacks) and resets its turns; the strongest burner's ATK sets the damage.</summary>
+        void Burn(BattleUnit src, BattleUnit t, List<BattleEvent> ev)
+        {
+            if (t == null || t.dead) return;
+            if (t.isHero && Warded(src, t, ev)) return;
+            t.burnStacks = Mathf.Min(cfg.burnMaxStacks, t.burnStacks + 1);
+            t.burnTurns = cfg.burnTurns;
+            float d = src.atk * cfg.burnPower;
+            if (d >= t.burnDmg) { t.burnDmg = d; t.burner = src; }
+            ev.Add(new BattleEvent { type = BattleEventType.Trait, source = src, target = t, text = "Burning" });
+        }
+
         bool Seal(BattleUnit src, BattleUnit t, int turns, List<BattleEvent> ev)
         {
             if (t == null || t.dead || turns <= 0) return false;
+            if (Warded(src, t, ev)) return false;
             if (t.sealImmune > 0 && t.sealLeft <= 0)
             {
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = src, target = t, text = "Seal resisted" });
@@ -1054,7 +1133,7 @@ namespace Aetherweave
         int Hit(BattleUnit a, BattleUnit t, float mult, List<BattleEvent> ev, BattleEffect fx, bool forceCrit = false)
         {
             if (t == null || t.dead) return 0;
-            if (logging && a.isHero && !t.isHero && !hitLog.Contains(t)) hitLog.Add(t);
+            if (logging && a.isHero && !t.isHero) { if (!hitLog.Contains(t)) hitLog.Add(t); hitAll.Add(t); }
             if (a.isHero && a.cls == Role.DPS) mult *= 1 + cfg.strikerDamage;
             if (a.isHero && a.cls == Role.Controller && t.Slowed) mult *= 1 + cfg.controllerVsSlowed;
             if (!a.isHero && a.Slowed) mult *= 1 - cfg.slowDamageDown;
@@ -1125,6 +1204,7 @@ namespace Aetherweave
         void Heal(BattleUnit src, BattleUnit t, float amount, List<BattleEvent> ev, BattleEffect fx)
         {
             if (t.dead) return;
+            if (t.Burning) amount *= 1f - cfg.burnHealCut;   // burning: healing (Drain too) is cut
             int n = Mathf.RoundToInt(amount * (1f + (src != null ? src.healing : 0f)));
             if (n <= 0) return;
             float over = t.hp + n - t.maxHp;
@@ -1151,6 +1231,7 @@ namespace Aetherweave
 
         void AddBuff(BattleUnit t, StatKind k, float v, List<BattleEvent> ev, int turns = -1)
         {
+            if (v < 0 && Warded(t, t, ev)) return;
             t.buffs.Add(new StatusEffect { stat = k, value = v, turns = turns > 0 ? turns : cfg.buffTurns, stamp = stamp });
             ev.Add(new BattleEvent { type = BattleEventType.Buff, target = t, amount = Mathf.RoundToInt(v * 100), text = k.ToString() });
         }

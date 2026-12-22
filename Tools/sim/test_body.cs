@@ -85,7 +85,8 @@ var T1=Texts(new[]{"vesper","griff","reyn","caelum","hildergrant"});   // Griff 
 Check(T1.Contains("Poisoned") && T1.Contains("Poison"),"Afflictors poison, and poison ticks");
 Check(T1.Contains("Paralyzed") && T1.Contains("Paralyzed!"),"Shock paralyzes and enemies lose turns");
 Check(T1.Contains("Slowed"),"Controllers slow");
-Check(T1.Contains("Counter stance") && T1.Contains("Counter!"),"Duelists counter");
+var TD=Texts(new[]{"caelum","kael","finn","hector","pip"});   // the Duelists together, so a counter is sure to come up
+Check(TD.Contains("Counter stance") && TD.Contains("Counter!"),"Duelists counter");
 Check(T1.Exists(x=>x.StartsWith("Trick:")) && T1.Exists(x=>x.StartsWith("Gambit:")),"Specialists adapt (" + string.Join(", ", T1.FindAll(x=>x.StartsWith("Trick:")||x.StartsWith("Gambit:")).ToArray()).Substring(0,60) + "...)");
 var T2=Texts(new[]{"pip","elden","bartholomew","kael","durgan"});
 Check(T2.Count>0,"support/healer/guardian team fights");
@@ -371,5 +372,50 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(Has(ue,"Ultimate Sealed") && ub.heroes[2].ultSealed==cfg.ultSealTurns && !ub.CanUse(ub.heroes[2],ActionKind.Ultimate) && again==0,"Boss Vesper seals the fullest hero's Ultimate once, at half HP");
   ub.heroes[2].energy=cfg.ultimateCost; for(int i=0;i<cfg.ultSealTurns;i++){ ub.heroes[2].sealStamp=-1; ub.EndTurn(ub.heroes[2]); }
   Check(ub.CanUse(ub.heroes[2],ActionKind.Ultimate),"the ultimate seal wears off and the energy kept building");
+}
+// cleanse and ward (owner, 21 Dec)
+{ Func<string[],string[],int,BattleEngine> Fight2=(ids,foes,sd)=>{ var st=new StageData(); st.level=25; st.waves=new List<EnemyWave>(); var wv=new EnemyWave(); foreach(var f in foes) wv.enemies.Add(EN[f]); st.waves.Add(wv);
+    var tm=new List<HeroEntry>(); for(int i=0;i<ids.Length;i++) tm.Add(new HeroEntry{character=CH[ids[i]],stats=Game.BaseStats(CH[ids[i]],cfg,30,0,0),slot=i}); var eg=new BattleEngine(st,tm,cfg,sd); eg.NextWave(); return eg; };
+  Func<List<BattleEvent>,string,int> Count=(evs,t)=>evs.FindAll(x=>x.text==t).Count;
+  // Toma's Lantern Glow cleanses one debuff from every ally: an ultimate seal first, then a seal, then the worst stat cut
+  var b=Fight2(new[]{"toma","hector","pip"},new[]{"thornboar"},3); var toma=b.heroes[0]; var hec=b.heroes[1]; var pip=b.heroes[2];
+  hec.ultSealed=2; hec.sealLeft=2; pip.buffs.Add(new StatusEffect{stat=StatKind.ATK,value=-0.2f,turns=2}); pip.buffs.Add(new StatusEffect{stat=StatKind.DEF,value=-0.3f,turns=2});
+  toma.cooldown=0; var ev=b.HeroAct(toma,ActionKind.Skill,null);
+  Check(hec.ultSealed==0 && hec.sealLeft==2 && pip.buffs.Exists(x=>x.stat==StatKind.ATK&&x.value<0) && !pip.buffs.Exists(x=>x.stat==StatKind.DEF&&x.value<0) && Count(ev,"Cleansed")==2,"Toma's Lantern Glow cleanses one debuff each: Hector's ultimate seal, Pip's worst stat cut");
+  Check(cfg.DescribeSkill(CH["toma"].skill).Contains("Cleanses"),"Toma's skill text says it cleanses");
+  // Corin's Kindled Mercy wards every ally; a ward blocks the next debuff, then it's gone
+  var cb=Fight2(new[]{"corin","hector","pip"},new[]{"moth_acolyte"},4); var corin=cb.heroes[0]; corin.energy=cfg.ultimateCost; var cev=cb.HeroAct(corin,ActionKind.Ultimate,null);
+  Check(cb.heroes.TrueForAll(x=>x.wardTurns==cfg.wardTurns) && Count(cev,"Ward")==3,"Corin's Kindled Mercy wards all three allies");
+  var moth=cb.enemies[0]; moth.enemy.traitChance=1f; int sealedHits=0, warded=0;
+  for(int i=0;i<6;i++){ foreach(var x in cb.EnemyAct(moth)){ if(x.text=="Sealed") sealedHits++; if(x.text=="Warded") warded++; } }
+  moth.enemy.traitChance=EN["moth_acolyte"].traitChance;
+  Check(warded>=1 && sealedHits>=1,"a ward blocks a Moth Acolyte's seal once, then the next one lands (warded "+warded+", sealed "+sealedHits+")");
+  var hb=Fight2(new[]{"hector"},new[]{"thornboar"},5); var h2=hb.heroes[0]; h2.wardTurns=cfg.wardTurns; for(int i=0;i<cfg.wardTurns;i++){ h2.wardStamp=-1; hb.EndTurn(h2); }
+  Check(h2.wardTurns==0,"an unused ward fades after "+cfg.wardTurns+" of the hero's turns");
+  // Tezca's Dawnbreak Stampede does both, and a ward stops a boss's ultimate seal
+  var tb=Fight2(new[]{"tezca","hector","vesper"},new[]{"boss_vesper"},6); var tez=tb.heroes[0]; tb.heroes[1].sealLeft=2; tez.energy=cfg.ultimateCost; var tev=tb.HeroAct(tez,ActionKind.Ultimate,null);
+  Check(tb.heroes[1].sealLeft==0 && tb.heroes.TrueForAll(x=>x.wardTurns>0) && cfg.DescribeUltimate(CH["tezca"].ultimate).Contains("ward"),"Tezca's Dawnbreak Stampede cleanses Hector's seal and wards the team");
+  var bv=tb.enemies[0]; bv.hp=bv.maxHp*0.4f; tb.heroes[2].energy=95; var bev=tb.EnemyAct(bv);
+  Check(Count(bev,"Warded")>=1 && tb.heroes[2].ultSealed==0 && bv.ultSealUsed,"a ward blocks Boss Vesper's ultimate seal (and she doesn't get another)");
+}
+// burn (owner, 21 Dec)
+{ Func<string[],string[],int,BattleEngine> Fight3=(ids,foes,sd)=>{ var st=new StageData(); st.level=25; st.waves=new List<EnemyWave>(); var wv=new EnemyWave(); foreach(var f in foes) wv.enemies.Add(EN[f]); st.waves.Add(wv);
+    var tm=new List<HeroEntry>(); for(int i=0;i<ids.Length;i++) tm.Add(new HeroEntry{character=CH[ids[i]],stats=Game.BaseStats(CH[ids[i]],cfg,30,0,0),slot=i}); var eg=new BattleEngine(st,tm,cfg,sd); eg.NextWave(); return eg; };
+  // Garrick's Forgeheart charge always burns its target; it ticks at the start of the enemy's turn, then fades
+  var g=Fight3(new[]{"garrick","pip"},new[]{"thornboar","sungolem"},3); var gar=g.heroes[0]; gar.energy=cfg.ultimateCost; g.HeroAct(gar,ActionKind.Ultimate,null);
+  var bt=g.enemies.Find(e=>e.burnStacks>0);
+  Check(bt!=null && bt.burnStacks==1 && bt.burnTurns==cfg.burnTurns,"Garrick's Forgeheart charge burns the enemy it hits");
+  float hp0=bt.hp; var bev=g.EnemyAct(bt);
+  Check(bt.hp<hp0 && bev.Exists(x=>x.text=="Burn") && bt.burnTurns==cfg.burnTurns-1,"burn ticks fire damage at the start of the burning enemy's turn ("+(int)(hp0-bt.hp)+" HP)");
+  for(int i=0;i<cfg.burnTurns;i++){ bt.hp=bt.maxHp; bt.dead=false; g.EnemyAct(bt); }
+  Check(!bt.Burning && bt.burnStacks==0,"the burn fades after "+cfg.burnTurns+" turns");
+  // Kael's Thousand Ash Petals stacks burns (up to the cap) across its strikes
+  int stacked=0, capped=0; for(int k=0;k<40;k++){ var kb=Fight3(new[]{"kael","hector"},new[]{"boss_caelum"},50+k); var ka=kb.heroes[0]; ka.energy=cfg.ultimateCost; kb.HeroAct(ka,ActionKind.Ultimate,kb.enemies[0]); var e=kb.enemies[0]; if(e.burnStacks>=2) stacked++; if(e.burnStacks>cfg.burnMaxStacks) capped++; }
+  Check(stacked>0 && capped==0,"Kael's Thousand Ash Petals stacks burns ("+stacked+"/40 reached 2+), never past "+cfg.burnMaxStacks);
+  // a burning enemy heals less: a Cinder Bat's Drain is cut
+  var d=Fight3(new[]{"hector"},new[]{"cinderbat"},8); var bat=d.enemies[0]; bat.hp=bat.maxHp*0.3f; float bHp=bat.hp; d.EnemyAct(bat); float healCold=bat.hp-bHp;
+  var d2=Fight3(new[]{"hector"},new[]{"cinderbat"},8); var bat2=d2.enemies[0]; bat2.hp=bat2.maxHp*0.3f; bat2.burnStacks=1; bat2.burnTurns=3; bat2.burnDmg=0.0001f; float before2=bat2.hp; d2.EnemyAct(bat2); float healHot=bat2.hp-before2;
+  Check(healCold>0 && healHot<healCold*0.6f,"a burning Cinder Bat drains about half as much ("+(int)healHot+" vs "+(int)healCold+")");
+  Check(cfg.DescribeSkill(CH["durgan"].skill).Contains("Burn") && cfg.DescribeUltimate(CH["hildergrant"].ultimate).Contains("Burn"),"Durgan's and Hildergrant's texts mention Burn");
 }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

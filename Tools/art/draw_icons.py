@@ -489,6 +489,27 @@ def st_ultseal():
     save(s, "ui_st_ultseal")
 
 
+def st_ward():
+    """Ward: a sun-gold shield with a white dawn ray, the next debuff bounces off."""
+    s, c = new()
+    c.move_to(128, 18); c.line_to(222, 52); c.curve_to(222, 150, 192, 206, 128, 240); c.curve_to(64, 206, 34, 150, 34, 52); c.close_path()
+    grad_fill_stroke(c, '#fff3b8', '#e89a1c', 12, '#fff2b0')
+    star(c, 128, 118, 58, 24, 8); grad_fill_stroke(c, '#ffffff', '#ffe08a', 6, '#d89a2a')
+    shine(c, 70, 52, 70, 12)
+    save(s, "ui_st_ward")
+
+
+def st_burn():
+    """Burn: a fierce orange flame with a yellow heart."""
+    s, c = new()
+    c.move_to(128, 14); c.curve_to(150, 70, 214, 96, 210, 164); c.curve_to(206, 214, 170, 244, 128, 244); c.curve_to(86, 244, 50, 214, 46, 166)
+    c.curve_to(44, 124, 70, 104, 84, 82); c.curve_to(88, 112, 100, 124, 112, 126); c.curve_to(104, 86, 112, 50, 128, 14); c.close_path()
+    grad_fill_stroke(c, '#ffd25a', '#e8401a', 12, '#ffb040')
+    c.move_to(128, 112); c.curve_to(150, 150, 168, 168, 164, 196); c.curve_to(160, 222, 146, 232, 128, 232); c.curve_to(108, 232, 92, 220, 92, 196); c.curve_to(92, 170, 116, 150, 128, 112); c.close_path()
+    grad_fill_stroke(c, '#fffbe0', '#ffd23a', 4, '#ffe680')
+    save(s, "ui_st_burn")
+
+
 def st_atk():
     """ATK: a sword."""
     s, c = new()
@@ -550,7 +571,7 @@ def app_icon():
 
 
 if __name__ == "__main__":
-    for f in (campaign, summon, shop, events, heroes, home, deals, summoning, totems, supplies, exchange, armory, story, store, minigame, lock, pointer, st_taunt, st_guard, st_enraged, st_poison, st_paralyze, st_seal, st_ultseal, st_counter, st_atk, st_def, st_spd, st_hp):
+    for f in (campaign, summon, shop, events, heroes, home, deals, summoning, totems, supplies, exchange, armory, story, store, minigame, lock, pointer, st_taunt, st_guard, st_enraged, st_poison, st_paralyze, st_seal, st_ultseal, st_ward, st_burn, st_counter, st_atk, st_def, st_spd, st_hp):
         f()
     for up in (True, False):
         st_arrow(up)

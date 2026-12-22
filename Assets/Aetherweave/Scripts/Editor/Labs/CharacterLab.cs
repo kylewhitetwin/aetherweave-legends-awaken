@@ -232,7 +232,7 @@ namespace Aetherweave.EditorTools
             }
             if (start < 0 || end < 0) return "Couldn't read " + c.id + "'s entry in the content file.";
             string obj = text.Substring(start, end - start + 1);
-            obj = Regex.Replace(obj, "[ \\t]*\"(hpMod|atkMod|defMod|spdMod|ultStrike|skillSeal|skillSealOnly|sealEnergy|ultSeal)\": [^,\\r\\n]*,?\\r?\\n", "");
+            obj = Regex.Replace(obj, "[ \\t]*\"(hpMod|atkMod|defMod|spdMod|ultStrike|skillSeal|skillSealOnly|sealEnergy|ultSeal|skillCleanse|skillWard|ultCleanse|ultWard|skillBurn|ultBurn)\": [^,\\r\\n]*,?\\r?\\n", "");
             int lineEnd = obj.IndexOf('\n', obj.IndexOf("\"id\": \"" + c.id + "\"")) + 1;
             int lineStart = obj.LastIndexOf('\n', obj.IndexOf("\"id\": \"" + c.id + "\"")) + 1;
             string indent = Regex.Match(obj.Substring(lineStart), "^[ \\t]*").Value;
@@ -246,6 +246,12 @@ namespace Aetherweave.EditorTools
             if (c.skill != null && c.skill.sealOnly) add.Append(indent + "\"skillSealOnly\": true," + nl);
             if (c.skill != null && c.skill.sealEnergy > 0) add.Append(indent + "\"sealEnergy\": " + c.skill.sealEnergy.ToString("0.###", CultureInfo.InvariantCulture) + "," + nl);
             if (c.ultimate != null && c.ultimate.sealTurns > 0) add.Append(indent + "\"ultSeal\": " + c.ultimate.sealTurns + "," + nl);
+            if (c.skill != null && c.skill.cleanse) add.Append(indent + "\"skillCleanse\": true," + nl);
+            if (c.skill != null && c.skill.ward) add.Append(indent + "\"skillWard\": true," + nl);
+            if (c.ultimate != null && c.ultimate.cleanse) add.Append(indent + "\"ultCleanse\": true," + nl);
+            if (c.ultimate != null && c.ultimate.ward) add.Append(indent + "\"ultWard\": true," + nl);
+            if (c.skill != null && c.skill.burn > 0) add.Append(indent + "\"skillBurn\": " + c.skill.burn.ToString("0.###", CultureInfo.InvariantCulture) + "," + nl);
+            if (c.ultimate != null && c.ultimate.burn > 0) add.Append(indent + "\"ultBurn\": " + c.ultimate.burn.ToString("0.###", CultureInfo.InvariantCulture) + "," + nl);
             obj = obj.Insert(lineEnd, add.ToString());
             File.WriteAllText(path, text.Substring(0, start) + obj + text.Substring(end + 1));
             AssetDatabase.ImportAsset(path);

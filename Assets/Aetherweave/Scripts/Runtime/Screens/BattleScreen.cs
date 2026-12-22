@@ -392,6 +392,8 @@ namespace Aetherweave
             if (u.poisonTurns > 0) st.Append("\n<color=#b4f06a>Poison</color>: takes damage each turn for " + u.poisonTurns + " more turn" + (u.poisonTurns > 1 ? "s" : "") + ".");
             if (u.sealLeft > 0) st.Append("\n<color=" + "#" + ColorUtility.ToHtmlStringRGB(UI.Amethyst) + ">Sealed</color>: " + (u.isHero ? "can't use his Skill" : "its trait and special are off") + " (" + u.sealLeft + " turn" + (u.sealLeft > 1 ? "s" : "") + " left).");
             if (u.ultSealed > 0) st.Append("\n<color=" + "#" + ColorUtility.ToHtmlStringRGB(UI.Amethyst) + ">Ultimate sealed</color>: energy keeps building (" + u.ultSealed + " turn" + (u.ultSealed > 1 ? "s" : "") + " left).");
+            if (u.wardTurns > 0) st.Append("\n<color=" + "#" + ColorUtility.ToHtmlStringRGB(UI.GoldBright) + ">Ward</color>: blocks the next debuff (" + u.wardTurns + " turn" + (u.wardTurns > 1 ? "s" : "") + " left).");
+            if (u.Burning) st.Append("\n<color=" + "#" + ColorUtility.ToHtmlStringRGB(UI.Ember) + ">Burning</color> x" + u.burnStacks + ": fire each turn, healing halved (" + u.burnTurns + " turn" + (u.burnTurns > 1 ? "s" : "") + " left).");
             if (u.paralyzed > 0) st.Append("\n<color=#ffe45a>Paralyzed</color>: may lose its turns (" + u.paralyzed + " left).");
             if (u.counter) st.Append("\n<color=#ffd0f0>Counter</color>: strikes back at the next enemy hit.");
             foreach (var b in u.buffs) st.Append("\n" + (b.value > 0 ? "<color=#9f9>" : "<color=#f99>") + b.stat + (b.value > 0 ? " up " : " down ") + Mathf.RoundToInt(Mathf.Abs(b.value) * 100) + "%</color> for " + b.turns + " turn" + (b.turns != 1 ? "s" : "") + ".");
@@ -592,6 +594,8 @@ namespace Aetherweave
                 if (u.paralyzed > 0) list.Add("st_paralyze|" + u.paralyzed);
                 if (u.sealLeft > 0) list.Add("st_seal|" + u.sealLeft);
                 if (u.ultSealed > 0) list.Add("st_ultseal|" + u.ultSealed);
+                if (u.wardTurns > 0) list.Add("st_ward|" + u.wardTurns);
+                if (u.Burning) list.Add("st_burn|" + u.burnStacks);
                 if (u.counter) list.Add("st_counter|");
                 foreach (var b in u.buffs) list.Add("st_" + b.stat.ToString().ToLowerInvariant() + "|" + b.turns + "|" + (b.value > 0 ? "up" : "down"));
             }

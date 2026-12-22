@@ -61,7 +61,7 @@ namespace Aetherweave
             public float rise = 1f;         // 0 to 1 while a new enemy rises out of the floor
             public Transform emblem;        // the element mark floating above the card
             public Renderer shieldR, enrageR; // status auras: blue shimmer, red heat
-            public float poisonTick, shockTick, sealTick;
+            public float poisonTick, shockTick, sealTick, burnTick, wardTick;
             public float lift;              // victory: the card rises and glows
             public Rect artUV; public float artW, artH, artY0, artX;   // the portrait's place, for shattering
             public Image ghost;             // preview: the slice of HP the chosen action would take
@@ -1208,6 +1208,8 @@ namespace Aetherweave
                     }
                     if (v.unit.poisonTurns > 0 && (v.poisonTick -= dt) <= 0) { v.poisonTick = 0.28f; Mote(v, new Color(0.45f, 0.95f, 0.35f, 1f), 0.3f, 1.4f); }
                     if ((v.unit.sealLeft > 0 || v.unit.ultSealed > 0) && (v.sealTick -= dt) <= 0) { v.sealTick = 0.32f; Mote(v, UI.Amethyst, 0.26f, 0.9f); }
+                    if (v.unit.Burning && (v.burnTick -= dt) <= 0) { v.burnTick = 0.5f / v.unit.burnStacks; Mote(v, UI.Ember, 0.3f, 1.2f); }
+                    if (v.unit.wardTurns > 0 && (v.wardTick -= dt) <= 0) { v.wardTick = 0.45f; Mote(v, UI.GoldBright, 0.22f, 1.0f); }
                     if (v.unit.paralyzed > 0 && (v.shockTick -= dt) <= 0) { v.shockTick = 0.18f; Mote(v, new Color(1f, 0.92f, 0.3f, 1f), 0.22f, 0.5f); }
                 }
                 else
