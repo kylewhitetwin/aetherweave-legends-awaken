@@ -62,3 +62,7 @@ Tools/voice/out/
 /Assets/Aetherweave/Resources/Music/title.mp3
 /Assets/Aetherweave/Resources/Music/title.mp3.meta
 /Assets/Aetherweave/Resources/Music/city_*
+
+# Unreleased art kept off GitHub (spoilers): lives only on the owner's PC
+/Assets/Aetherweave/Private/
+/Assets/Aetherweave/Private.meta

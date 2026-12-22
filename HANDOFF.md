@@ -312,6 +312,9 @@ The plot, cast and plans live in the Claude Doc **"Aetherweave story bible — n
 - While the result cards turn (heroes and weapons), an invisible layer over the screen says "Tap to speed up": the first tap makes the rest turn 3x faster (`SummonScreen.revealSpeed`, every duration in `RevealCard` goes through `D()`; a 5-star keeps a shorter pause and impact), the second ("Tap again to show all") turns every card left at once (`RevealRest`: one flip, plus the 5-star impact or 4-star chime if one is among them). The buttons appear after, as before.
 - Done and Summon again fade the hero's summon line out over 0.35 s (`AudioManager.FadeVoice`; a new `PlayVoice` cancels a fade).
 
+## Unreleased art: Assets/Aetherweave/Private (PC only)
+- `Assets/Aetherweave/Private/` is in .gitignore: unreleased art that spoils the story lives there on the owner's PC and never goes to GitHub (the repo is public) or into a build (it is outside Resources and nothing loads it). Its README on the PC says what is in it and where each file goes when its heroes are added. Never `git add -f` it, never name its contents in GitHub files.
+
 ## Ascension milestones (22 Dec 2026; batch 1 of 3 built: the nine 5-stars)
 - Approved doc: https://claude.ai/artifact/QRs4uPv6iaZHmUGZUxwZwK (owner fixes 22 Dec: Kemmet r5 pushes the target's next turn back instead of draining energy; Caelum r15 = Moonlit Waltz strikes 4 times; Aurelian r10 = his overheal shield up to 35% instead of the Healer's 20%).
 - How many are open: `Ascension.Milestones(rarity, tier, rank)` (the same function the other session wrote on the PC); `HeroEntry.milestones` / `BattleUnit.milestones` (set in `Game.Entry`).
