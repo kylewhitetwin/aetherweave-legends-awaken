@@ -2317,6 +2317,7 @@ namespace Aetherweave
         /// </summary>
         static SpotDef Spot(string id, bool night)
         {
+            id = Game.Card(id);
             if (night)
                 switch (id)
                 {
@@ -2380,6 +2381,7 @@ namespace Aetherweave
         /// <summary>How tall a hero's standee is, relative to the usual 2.1 m (the little ones smaller, the big ones bigger).</summary>
         static float Scale(string id)
         {
+            id = Game.Card(id);
             switch (id)
             {
                 case "pip": return 0.78f;
@@ -3247,7 +3249,7 @@ namespace Aetherweave
         void BuildPool(Standee s)
         {
             pool.Clear();
-            var place = s.c.id == "tezca" && InTezcaRoom(s.root.position) ? LodgeLines.TezcaRoom
+            var place = Game.Card(s.c.id) == "tezca" && InTezcaRoom(s.root.position) ? LodgeLines.TezcaRoom
                       : s.c.id == "reyn" && InReynCamp(s.root.position) ? LodgeLines.ReynCamp
                       : s.c.id == "pip" && InPipLoft(s.root.position) ? LodgeLines.PipLoft
                       : s.c.id == "bram" && InBramYard(s.root.position) ? LodgeLines.BramYard
@@ -3259,7 +3261,7 @@ namespace Aetherweave
                       : s.c.id == "garrick" && InGarrickForge(s.root.position) ? LodgeLines.GarrickForge
                       : s.c.id == "durgan" && InCarvingYard(s.root.position) ? LodgeLines.DurganYard
                       : s.c.id == "marrek" && InMarrekHome(s.root.position) ? LodgeLines.MarrekHome
-                      : LodgeLines.Bath.ContainsKey(s.c.id) && BathingNow(s.c.id) && InGreatBathhouse(s.root.position) ? LodgeLines.Bath[s.c.id]
+                      : LodgeLines.Bath.ContainsKey(Game.Card(s.c.id)) && BathingNow(s.c.id) && InGreatBathhouse(s.root.position) ? LodgeLines.Bath[Game.Card(s.c.id)]
                       : s.c.id == "kesh" && InGreatBathhouse(s.root.position) ? LodgeLines.KeshBath
                       : s.c.id == "durgan" && InGreatBathhouse(s.root.position) ? LodgeLines.DurganBath
                       : s.c.id == "kael" && InKaelSalle(s.root.position) ? LodgeLines.KaelSalle

@@ -329,7 +329,7 @@ namespace Aetherweave
         public static Line[] For(string id, bool night)
         {
             Line[][] v;
-            return All.TryGetValue(id, out v) ? v[night ? 1 : 0] : null;
+            return All.TryGetValue(id, out v) || All.TryGetValue(Game.Card(id), out v) ? v[night ? 1 : 0] : null;
         }
 
         // id -> { day lines, night lines }

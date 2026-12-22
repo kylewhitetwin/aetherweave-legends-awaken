@@ -55,6 +55,7 @@ namespace Aetherweave
 
         public static bool Get(string id, out Entry e)
         {
+            id = Game.Card(id);   // forms keep their card's hours
             foreach (var x in All) if (x.id == id) { e = x; return true; }
             e = default(Entry); return false;
         }
@@ -62,6 +63,7 @@ namespace Aetherweave
         /// <summary>All of a hero's entries (some have two places), in list order.</summary>
         public static System.Collections.Generic.List<Entry> AllFor(string id)
         {
+            id = Game.Card(id);   // forms keep their card's hours
             var l = new System.Collections.Generic.List<Entry>();
             foreach (var x in All) if (x.id == id) l.Add(x);
             return l;
@@ -70,6 +72,7 @@ namespace Aetherweave
         /// <summary>Is he in his hours at this place right now?</summary>
         public static bool IsOutAt(string id, string place)
         {
+            id = Game.Card(id);   // forms keep their card's hours
             int hour = DateTime.Now.Hour;
             foreach (var x in All) if (x.id == id && x.place == place && InHours(x, hour)) return true;
             return false;
@@ -78,6 +81,7 @@ namespace Aetherweave
         /// <summary>The entry he's in right now, if any.</summary>
         public static bool Current(string id, out Entry e)
         {
+            id = Game.Card(id);   // forms keep their card's hours
             int hour = DateTime.Now.Hour;
             foreach (var x in All) if (x.id == id && InHours(x, hour)) { e = x; return true; }
             e = default(Entry); return false;

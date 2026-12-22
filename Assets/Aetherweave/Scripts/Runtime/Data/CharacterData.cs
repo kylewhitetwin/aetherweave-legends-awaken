@@ -75,11 +75,11 @@ namespace Aetherweave
         [Header("Forms (shifts)")]
         [Tooltip("Another form of this hero (his young self's id, e.g. tezca for the prince): the two share one card and their bond. Empty for a hero's main form.")]
         public string formOf = "";
-        [Tooltip("The form's short name on the hero page's switch (Prince, Sunfeather, Exile, Blazing Sun, Young, Adult).")]
+        [Tooltip("The form's short name on the hero page's switch (Prince, Sunfeather).")]
         public string formLabel = "";
         [Tooltip("Order on the switch (lower first).")]
         public int formOrder;
-        [Tooltip("An adult form (after the timeskip): his bond can grow past 5, to 10 (stories 6-10).")]
+        [Tooltip("An older form: his bond can grow past 5, to 10.")]
         public bool adult;
         /// <summary>The card this hero shows on: his own id, or the hero he is a form of.</summary>
         public string FormGroup { get { return string.IsNullOrEmpty(formOf) ? id : formOf; } }

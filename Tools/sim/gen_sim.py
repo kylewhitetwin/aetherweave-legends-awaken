@@ -19,12 +19,12 @@ TEAMS=os.environ.get('TEAMS')  # optional: 'a,b,c,d,e;f,g,h,i,j' replaces the tw
 o.append('''
 string[][] teams={new[]{"pip","bram","hector","rowan","reyn"}, new[]{"tezca","hildergrant","bartholomew","elden","durgan"}};
 '''+(('teams=new string[][]{'+','.join('new[]{'+','.join('"%s"'%h for h in t.split(','))+'}' for t in TEAMS.split(';'))+'};') if TEAMS else '')+'''
-int[] levels={5,10,15,20,25,30,35,40,50};
+'''+('int[] levels={'+os.environ['LEVELS']+'};' if os.environ.get('LEVELS') else 'int[] levels={5,10,15,20,25,30,35,40,50};')+'''
 foreach(var tm in teams){ Console.WriteLine("Team "+string.Join(",",tm));
- foreach(var st in ST){ var line=st.id+" lv"+st.level+": ";
+ foreach(var st in ST){ '''+(('if(Array.IndexOf(new[]{'+','.join('"%s"'%x for x in os.environ['STAGES'].split(','))+'},st.id)<0) continue;') if os.environ.get('STAGES') else '')+''' var line=st.id+" lv"+st.level+": ";
   foreach(var L in levels){ var team=new List<HeroEntry>(); foreach(var id in tm) team.Add(new HeroEntry{character=CH[id],stats=Game.BaseStats(CH[id],cfg,L,0,0)});
-   int win=0; for(int i=0;i<150;i++) if(BattleEngine.Simulate(st,team,cfg,1000+i).won) win++;
-   line+=" L"+L+"="+(win*100/150)+"%"; }
+   int win=0,rnd=0,dth=0; for(int i=0;i<150;i++){ var sr=BattleEngine.Simulate(st,team,cfg,1000+i); if(sr.won) win++; rnd+=sr.rounds; dth+=sr.heroDeaths; }
+   line+=" L"+L+"="+(win*100/150)+"%"+(Environment.GetEnvironmentVariable("DETAIL")=="1"?"("+(rnd/150f).ToString("0.0")+"r,"+(dth/150f).ToString("0.0")+"d)":""); }
   Console.WriteLine(line);} }
 }}''')
 open(sys.argv[1] if len(sys.argv)>1 else 'T5.cs','w').write('\n'.join(o))

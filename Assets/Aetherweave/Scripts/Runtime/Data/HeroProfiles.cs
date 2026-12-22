@@ -21,7 +21,7 @@ namespace Aetherweave
         public static Profile Get(string id)
         {
             Profile p;
-            return id != null && All.TryGetValue(id, out p) ? p : null;
+            return id != null && (All.TryGetValue(id, out p) || All.TryGetValue(Game.Card(id), out p)) ? p : null;
         }
 
         static Profile P(string species, string age, string birthday, string height, string weight, string blood, string homeland, string origin,

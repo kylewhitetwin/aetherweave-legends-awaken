@@ -47,9 +47,18 @@ namespace Aetherweave
             {
                 if (c == null) continue;
                 s.heroes.Add(new HeroSave { id = c.id });
-                if (s.team.Count < 5) s.team.Add(c.id);
             }
+            // the team: healers in the back row (slots 3 and 4), everyone else in front, in list order
             while (s.team.Count < 5) s.team.Add("");
+            foreach (var c in DB.startingHeroes)
+            {
+                if (c == null) continue;
+                bool back = c.Class == Role.Healer;
+                int from = back ? 3 : 0, to = back ? 5 : 3, at = -1;
+                for (int i = from; i < to && at < 0; i++) if (s.team[i] == "") at = i;
+                for (int i = 0; i < 5 && at < 0; i++) if (s.team[i] == "") at = i;
+                if (at >= 0) s.team[at] = c.id;
+            }
             return s;
         }
 
@@ -63,6 +72,8 @@ namespace Aetherweave
         {
             bool changed = false;
             if (Save.formPicks == null) Save.formPicks = new List<FormPick>();
+            // shifts: saves from before the prince joined gain him (his card keeps its bond)
+            if (DB.Character(PrinceId) != null && Owned(PrinceId) == null) { AddHero(PrinceId); changed = true; }
             NormalizeForms();
             if (Save.economy < EconomyVersion)
             {
@@ -176,6 +187,64 @@ namespace Aetherweave
         }
 
         // ---------- forms (shifts: a hero's young and adult selves share one card) ----------
+
+        /// <summary>The young prince, Tezca's first form: every save has him from the start.</summary>
+        public const string PrinceId = "tezca_prince";
+
+        // ---------- stage guests (heroes who fight a stage with you before you can recruit them) ----------
+
+        static readonly Dictionary<string, string[]> Guests = new Dictionary<string, string[]>
+        {
+            { "1-1", new[] { "hector", "bram" } },   // they join the fight in the market (Reyn only in the story)
+        };
+
+        /// <summary>The guests on a stage the player doesn't own (owned heroes fight from his own team).</summary>
+        public static List<CharacterData> StageGuests(StageData st)
+        {
+            var l = new List<CharacterData>();
+            string[] ids;
+            if (st == null || DB == null || !Guests.TryGetValue(st.id, out ids)) return l;
+            foreach (var id in ids) { var c = DB.Character(id); if (c != null && Owned(id) == null) l.Add(c); }
+            return l;
+        }
+
+        /// <summary>The guests' level on a stage: the highest level in the team, at least 1.</summary>
+        public static int GuestLevel()
+        {
+            int lv = 1;
+            foreach (var id in Save.team) { var h = string.IsNullOrEmpty(id) ? null : Owned(id); if (h != null) lv = Mathf.Max(lv, h.level); }
+            return lv;
+        }
+
+        /// <summary>The team for a stage: the player's team, and the stage's guests while there is room (five in all).
+        /// With guests the rows are set by class (Guardians in front, healers at the back).</summary>
+        public static List<HeroEntry> StageEntries(StageData st)
+        {
+            var list = TeamEntries();
+            var guests = StageGuests(st);
+            if (guests.Count == 0) return list;
+            var cfg = DB.battle;
+            int lv = GuestLevel();
+            foreach (var c in guests)
+            {
+                if (list.Count >= 5) break;
+                list.Add(new HeroEntry { character = c, stats = BaseStats(c, cfg, lv, 0, 0), atkLv = 1, skillLv = 1, ultLv = 1 });
+            }
+            // rows by class, as Auto does: front-line classes in the front slots (list order otherwise kept)
+            var order = new List<int>();
+            for (int i = 0; i < list.Count; i++) order.Add(i);
+            order.Sort((x, y) => { int d = RowPreference(list[x].character.Class).CompareTo(RowPreference(list[y].character.Class)); return d != 0 ? d : x.CompareTo(y); });
+            for (int k = 0; k < order.Count; k++) list[order[k]].slot = k;
+            return list;
+        }
+
+        /// <summary>The card a hero id belongs to (a form's card; any other id as it is). Lodge, farm and profile
+        /// tables are written per card, so a form uses his card's routines, lines and traits.</summary>
+        public static string Card(string id)
+        {
+            var c = DB != null && !string.IsNullOrEmpty(id) ? DB.Character(id) : null;
+            return c != null ? c.FormGroup : id;
+        }
 
         /// <summary>Whether this hero stands for his card in a list of every hero (the Heroes grid): the owned form he
         /// shows as, or, with no form owned, his main form. Ordinary heroes always do.</summary>
@@ -563,7 +632,7 @@ namespace Aetherweave
         }
 
         /// <summary>Adds bond points. Returns true if the bond level rose.</summary>
-        /// <summary>The highest bond a hero can reach as this form: 5, or 10 for an adult form (shifts; stories 6-10).</summary>
+        /// <summary>The highest bond a hero can reach as this form: 5, or 10 for an older form.</summary>
         public static int BondCap(string id) { var c = DB != null ? DB.Character(id) : null; return c != null && c.adult ? 10 : 5; }
 
         public static bool AddBond(string id, int points)

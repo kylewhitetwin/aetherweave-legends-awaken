@@ -96,7 +96,8 @@ namespace Aetherweave
 
         /// <summary>The younger heroes: never offered the bathhouse or your room, whatever scenes exist.</summary>
         static readonly string[] Younger = { "tezca", "rowan", "pip" };
-        static bool IsYounger(string id) { return Array.IndexOf(Younger, id) >= 0; }
+        static bool IsYounger(string id) { return Array.IndexOf(Younger, id) >= 0 || (Array.IndexOf(Younger, Game.Card(id)) >= 0 && !IsAdultForm(id)); }
+        static bool IsAdultForm(string id) { var c = Game.DB.Character(id); return c != null && c.adult; }
 
         static HangLine N(string text) { return new HangLine("", Emotion.Neutral, text); }   // narration
 
@@ -111,7 +112,7 @@ namespace Aetherweave
         bool inviteActive;
         Standee invitee; Vector3 inviteeHome; float inviteeRadius; Vector3 inviteReturn; float inviteReturnYaw;
 
-        bool CanInvite(Standee s) { return s != null && InviteScenes.ContainsKey(s.c.id) && Game.Owned(s.c.id) != null; }
+        bool CanInvite(Standee s) { return s != null && InviteScenes.ContainsKey(Game.Card(s.c.id)) && Game.Owned(s.c.id) != null; }
 
         void AddInviteButton(RectTransform row)
         {
@@ -143,7 +144,7 @@ namespace Aetherweave
                 int bond = Game.Owned(c.id) != null ? Game.Owned(c.id).bond : 0;
                 bool night = tod == Tod.Night || tod == Tod.Dusk;
                 Dictionary<string, HangLine[]> scenes;
-                InviteScenes.TryGetValue(c.id, out scenes);
+                InviteScenes.TryGetValue(Game.Card(c.id), out scenes);
                 foreach (var o in Outings)
                 {
                     if (scenes == null || !scenes.ContainsKey(o.id)) continue;

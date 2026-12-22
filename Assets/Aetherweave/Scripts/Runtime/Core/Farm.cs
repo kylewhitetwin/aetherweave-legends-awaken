@@ -89,7 +89,7 @@ namespace Aetherweave
             { "kemmet", "atole" }, { "rowan", "atole" }, { "ishan", "atole" }, { "toma", "atole" },
         };
 
-        public static bool IsFavourite(string heroId, string dish) { string f; return Favourite.TryGetValue(heroId, out f) && f == dish; }
+        public static bool IsFavourite(string heroId, string dish) { string f; return (Favourite.TryGetValue(heroId ?? "", out f) || Favourite.TryGetValue(Game.Card(heroId) ?? "", out f)) && f == dish; }
 
         /// <summary>One farm ability: what it changes, and for which crops (any when both are empty).</summary>
         public class Mod
@@ -163,7 +163,7 @@ namespace Aetherweave
             return t;
         }
 
-        public static Trait TraitOf(string heroId) { Trait t; return heroId != null && Traits.TryGetValue(heroId, out t) ? t : null; }
+        public static Trait TraitOf(string heroId) { Trait t; return heroId != null && (Traits.TryGetValue(heroId, out t) || Traits.TryGetValue(Game.Card(heroId), out t)) ? t : null; }
 
         // =====================================================================
         // plots
