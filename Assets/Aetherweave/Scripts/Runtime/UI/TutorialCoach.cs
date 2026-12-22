@@ -366,7 +366,7 @@ namespace Aetherweave
             foreach (var r in group)
             {
                 var row = Widgets.Row(m, 110, 20);
-                var ic = UI.Image(row, Color.white, Game.DB.MenuIcon(r.icon), "Icon"); ic.preserveAspect = true; UI.Size(ic, 96, 96);
+                var ic = UI.Image(row, Color.white, Game.DB.MenuIcon(r.icon) ?? Farm.Art(r.icon), "Icon"); ic.preserveAspect = true; UI.Size(ic, 96, 96);   // the farm's icon lives in Resources/Farm
                 if (ic.sprite == null) { ic.sprite = UI.Star; ic.color = UI.Gold; }
                 var t = UI.Text(row, "<b>" + r.name + "</b>\n<size=22><color=#cbb99e>" + r.desc + "</color></size>", 30, UI.Gold, TextAnchor.MiddleLeft, true);
                 UI.Size(t, 780, 110);

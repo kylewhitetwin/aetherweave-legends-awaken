@@ -304,9 +304,10 @@ namespace Aetherweave
             if (item.price <= 0) { Purchase(item); return; }
             var m = GameRoot.I.Modal(760);
             GameRoot.ModalTitle(m, item.displayName);
-            if (item.icon != null)
+            var confirmArt = Shop.Icon(item);
+            if (confirmArt != null)
             {
-                var ic = UI.Image(m, Color.white, item.icon, "Icon");
+                var ic = UI.Image(m, Color.white, confirmArt, "Icon");
                 ic.preserveAspect = true;
                 UI.Size(ic, 150, 150);
             }

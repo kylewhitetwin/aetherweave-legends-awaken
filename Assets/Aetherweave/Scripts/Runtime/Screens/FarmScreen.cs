@@ -480,8 +480,9 @@ namespace Aetherweave
                         GameRoot.I.CloseModal(); RefreshAll(); RefreshHud();
                     }, BtnStyle.Dark, 22);
                     UI.Size(b, -1, 58);
+                    UI.IconLabel(b, Farm.CropArt(cr), 50);
                 }
-                if (shown == 0) GameRoot.ModalText(m, "You have no seeds. The Tianguis in the 3D Lodge's market sells everyday seeds.", 22, UI.Ink);
+                if (shown == 0) GameRoot.ModalText(m, "You have no seeds. The Tianguis in the Market sells everyday seeds.", 22, UI.Ink);
             }
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
