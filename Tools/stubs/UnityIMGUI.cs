@@ -19,7 +19,7 @@ public enum SpriteImportMode{None,Single,Multiple}
 public enum TextureImporterCompression{Uncompressed,Compressed,CompressedHQ,CompressedLQ}
 public class TextureImporter:AssetImporter{ public bool sRGBTexture; public int anisoLevel; public TextureWrapMode wrapMode; public FilterMode filterMode; public TextureImporterType textureType; public SpriteImportMode spriteImportMode; public bool mipmapEnabled,alphaIsTransparency,isReadable; public TextureImporterCompression textureCompression; public int maxTextureSize; }
 public struct AudioImporterSampleSettings{ public UnityEngine.AudioClipLoadType loadType; public UnityEngine.AudioCompressionFormat compressionFormat; public float quality; public bool preloadAudioData; }
-public enum ModelImporterAnimationType{None,Legacy,Generic,Human} public enum ModelImporterAvatarSetup{NoAvatar,CreateFromThisModel,CopyFromOther} public class ModelImporter:AssetImporter{ public ModelImporterAnimationType animationType; public ModelImporterAvatarSetup avatarSetup; public bool importAnimation,importCameras,importLights,isReadable; }
+public enum ModelImporterAnimationType{None,Legacy,Generic,Human} public enum ModelImporterAvatarSetup{NoAvatar,CreateFromThisModel,CopyFromOther} public class ModelImporter:AssetImporter{ public ModelImporterAnimationType animationType; public ModelImporterAvatarSetup avatarSetup; public bool importAnimation,importCameras,importLights,isReadable,optimizeBones; }
 public class AudioImporter:AssetImporter{ public bool forceToMono, loadInBackground; public AudioImporterSampleSettings defaultSampleSettings; }
 public class AssetPostprocessor{ public string assetPath; public AssetImporter assetImporter; }
 public static class AssetDatabase{ public static void AddObjectToAsset(Object o,Object a){} public static bool TryGetGUIDAndLocalFileIdentifier(Object o,out string g,out long l){g="";l=0;return false;} public static void ImportAsset(string p,ImportAssetOptions o){}  public static void ImportAsset(string p){} public static T LoadAssetAtPath<T>(string p) where T:Object{return null;} public static void CreateAsset(Object o,string p){} public static bool IsValidFolder(string p){return false;} public static string CreateFolder(string a,string b){return "";} public static void StartAssetEditing(){} public static void StopAssetEditing(){} public static void Refresh(){} public static string[] FindAssets(string f,string[] folders){return null;} public static string[] FindAssets(string f){return null;} public static string GUIDToAssetPath(string g){return "";} public static void SaveAssets(){} public static string GetAssetPath(Object o){return "";} public static string GenerateUniqueAssetPath(string p){return p;} public static bool CopyAsset(string a,string b){return true;} public static bool DeleteAsset(string p){return true;} }
@@ -56,7 +56,7 @@ public static class EditorGUILayout{ public static void BeginHorizontal(GUIStyle
 }
 public static class EditorGUI{ public static void DrawRect(Rect r,Color c){} public static void BeginDisabledGroup(bool d){} public static void EndDisabledGroup(){} public static void BeginChangeCheck(){} public static bool EndChangeCheck(){return false;} public static int indentLevel; }
 public static class EditorGUIUtility{ public static void PingObject(Object o){} public static float labelWidth; }
-public static class Selection{ public static Object activeObject; }
+public static class Selection{ public static Object activeObject; public static GameObject activeGameObject; }
 public static class Undo{ public static void RecordObject(Object o,string n){} }
 public static class Handles{ public static Color color; public static void DrawSolidDisc(Vector3 c,Vector3 n,float r){} public static void DrawAAConvexPolygon(params Vector3[] p){} public static void DrawAAPolyLine(float w,params Vector3[] p){} public static void DrawWireDisc(Vector3 c,Vector3 n,float r,float t){} }
 }
@@ -104,3 +104,5 @@ namespace UnityEditor {
 public static class EditorPrefs{ public static bool GetBool(string k,bool d){return d;} public static void SetBool(string k,bool v){} }
 public static class Menu{ public static void SetChecked(string p,bool c){} }
 }
+
+namespace UnityEditor{ public static class PrefabUtility{ public static UnityEngine.Object InstantiatePrefab(UnityEngine.Object o){return null;} } }

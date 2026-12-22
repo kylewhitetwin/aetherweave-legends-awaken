@@ -56,6 +56,7 @@ namespace Aetherweave
         static void Boot()
         {
             if (FindAnyObjectByType<GameRoot>() != null) return;
+            if (FindAnyObjectByType<SpringBonesDemo>() != null) return;   // Aetherweave > 3D > Spring Bones Test: a bare 3D scene, no game UI
             new GameObject("Aetherweave").AddComponent<GameRoot>();
         }
 
