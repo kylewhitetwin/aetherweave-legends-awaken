@@ -10,3 +10,5 @@
 *.jpg binary
 *.wav binary
 *.fbx binary
+*.blend binary
+*.glb binary
