@@ -1,4 +1,4 @@
-# Sunweaver: Threads of Dawn (Unity) · v0.6 New story, the 3D Lodge and costumes
+# Sunweaver: Threads of Dawn (Unity) · v0.7 The young prince, the Chinampa Fields and Ascension milestones
 
 > **Picking this up in a new session?** Read [HANDOFF.md](HANDOFF.md) first, then [Tools/README.md](Tools/README.md).
 
@@ -17,6 +17,16 @@ Set the Game view to 16:9 (1920x1080 works best), or a wide phone size such as 2
 1. In Unity Hub, add **Android Build Support** (with OpenJDK and Android SDK & NDK Tools) to your Unity 6 install.
 2. Choose **Aetherweave > Android > Build APK**. It applies the Android settings (package `com.aetherweave.legendsawaken`, landscape only, IL2CPP/ARM64), switches the platform after asking, and writes `Builds/Android/Aetherweave-<version>.apk`.
 3. Copy the APK to the phone and open it to install. **Aetherweave > Android > Preview Phone Layout** shows the phone layout in the editor.
+
+## What's new in 0.7
+- **The young prince:** Tezca, Rising Sun (3-star Solar Support) joins before 1-1. New games start with him, Pip and Linden; Hector and Bram fight 1-1 beside you, and 1-2 and 1-3 are tuned for three heroes. Saves from 0.6 gain the prince.
+- **Hero forms:** a hero can have more than one form on one card, sharing his bond; the hero page switches between them.
+- **Chinampa Fields:** a farm that opens at 1-3. Heroes tend crops, the Kitchen cooks dishes that level heroes (they replace Wild Tonics), and the Market's Tianguis tab sells crops and buys seeds. The Shop is now the Market.
+- **Ascension milestones:** every hero gets a Skill upgrade, a named passive and an Ultimate upgrade as he ascends, shown on the Ascend tab from the start.
+- **Totems after full Ascension:** duplicates give spare Totems, which the Totem Hall trades for Summon Tickets, Fang Crystals and Honey Treats.
+- **Banners:** the standard banner is now Sunweaver Chronicle: Dawn Breaks.
+- **Removed:** 3rd Person Mode.
+- **Builds:** Build APK leaves out content that isn't public yet.
 
 ## Painted art and kit fonts (0.4)
 The Sun Temple UI now uses the painted art set (`Tools/art/painted_source/`, imported by `Tools/art/import_painted_ui.py`): carved stone faces, gold rims with jade inlays, the meander strip, temple wall, painted top bar, sun medallion, skill-disc rims (and the blazing rim for a ready ultimate), painted 3/4/5-star hero card frames, the red banner, and new nav, element, personality and settings icons. Text uses the kit's real weights: Cinzel Bold/Black, Alegreya Sans Regular/Bold/Italic, Alegreya Medium Italic for quotes. Presentation only. 0.4 includes everything in 0.3 below.
