@@ -408,12 +408,7 @@ namespace Aetherweave
             if (s.selectors4 > 0) Item(grid, ShopItemKind.Selector4, "4-Star Selector", s.selectors4, "Choose any 4-star hero from the standard banner.", "Choose", ShowSelector4);
             Item(grid, ShopItemKind.SummonTicket, "Summon Ticket", s.tickets, "Pays for one summon on any banner.", "Summon", () => GameRoot.I.Navigate(ScreenId.Summon));
             Item(grid, ShopItemKind.StaminaDrink, "Stamina Drink", s.staminaDrinks, "Restores " + (Game.DB.shop != null ? Game.DB.shop.staminaDrink : 60) + " stamina.", "Drink", () => { if (Account.UseDrink()) { AudioManager.I.Sfx("buff"); GameRoot.I.Toast("Stamina restored"); Rebuild(); } });
-            Item(grid, ShopItemKind.XpTonic, "Wild Tonic", s.tonics, "+" + (Game.DB.shop != null ? Game.DB.shop.tonicXp : 400) + " EXP for one hero.", "Use", () => PickHero("Give a Wild Tonic to", c =>
-            {
-                var h = Game.Owned(c.id); int before = h.level;
-                if (Shop.UseTonic(h)) { AudioManager.I.Sfx("buff"); GameRoot.I.Toast(c.ShortName + " +EXP" + (h.level > before ? ", now level " + h.level : "")); }
-                else GameRoot.I.Toast(c.ShortName + " is already at max level");
-            }));
+            Item(grid, ShopItemKind.XpTonic, "Dishes", FarmUI.DishCount(), "Atole, Tamales and more from the Chinampa Fields: EXP and bond for one hero.", "Feed", () => PickHero("Feed a dish to", c => FarmUI.Feed(Game.Owned(c.id), Rebuild)));
             Item(grid, ShopItemKind.BondTreat, "Honey Treat", s.treats, "+" + (Game.DB.shop != null ? Game.DB.shop.treatBond : 60) + " bond with one hero.", "Give", () => PickHero("Give a Honey Treat to", c =>
             {
                 bool used; bool up = Shop.UseTreat(c.id, out used);

@@ -108,7 +108,9 @@ namespace Aetherweave
                 case ShopItemKind.Gems: s.gems += i.amount; return "+" + i.amount.ToString("N0") + " Aether Gems";
                 case ShopItemKind.Gold: s.gold += i.amount; return "+" + i.amount.ToString("N0") + " gold";
                 case ShopItemKind.SummonTicket: s.tickets += i.amount; return "+" + i.amount + " Summon Ticket" + (i.amount > 1 ? "s" : "");
-                case ShopItemKind.XpTonic: s.tonics += i.amount; return "+" + i.amount + " Wild Tonic" + (i.amount > 1 ? "s" : "");
+                case ShopItemKind.XpTonic: Farm.Add(Farm.DishId("atole"), i.amount); return "+" + i.amount + " Atole";   // dishes replaced Wild Tonics
+                case ShopItemKind.FarmSeeds: return Farm.GiveSeedBag(i.amount);
+                case ShopItemKind.RareSeeds: return Farm.GiveRareSeeds(i.amount);
                 case ShopItemKind.BondTreat: s.treats += i.amount; return "+" + i.amount + " Honey Treat" + (i.amount > 1 ? "s" : "");
                 case ShopItemKind.Costume: return Game.GrantCostume(i.costume);
             }
@@ -143,14 +145,7 @@ namespace Aetherweave
 
         // ---------- using items ----------
 
-        public static bool UseTonic(HeroSave h)
-        {
-            if (h == null || Game.Save.tonics <= 0 || h.level >= Game.DB.battle.maxLevel) return false;
-            Game.Save.tonics--;
-            Game.AddXp(h, Cfg.tonicXp);
-            Game.Commit();
-            return true;
-        }
+        // Wild Tonics are gone: dishes from the Chinampa Fields (Farm.Feed, FarmUI.Feed) do their job.
 
         /// <summary>Gives a Honey Treat. Returns true if bond rose a level.</summary>
         public static bool UseTreat(string heroId, out bool used)

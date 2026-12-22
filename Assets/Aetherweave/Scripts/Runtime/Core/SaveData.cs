@@ -203,5 +203,13 @@ namespace Aetherweave
         public List<string> tpCoins = new List<string>();
         public int tpTotal;
         public bool tpPrize;
+        // Chinampa Fields (Farm.cs): the plots, seeds/crops/dishes ("seed:maize", "crop:maize", "dish:atole"),
+        // tending bond given today per hero, Jasper's daily seed, stamina items used today (drinks and Chileatole)
+        public List<FarmPlot> farmPlots = new List<FarmPlot>();
+        public List<PurchaseCount> farmItems = new List<PurchaseCount>();
+        public List<PurchaseCount> farmBondToday = new List<PurchaseCount>();
+        public string farmBondDay = "", farmJasperDay = "", staminaDay = "";
+        public int staminaUses;
+        public bool farmSeen;
     }
 }

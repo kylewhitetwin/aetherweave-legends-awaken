@@ -248,9 +248,7 @@ namespace Aetherweave
             LBlock("Hut", mPlaster, s, 205f, 209f, -1.2f, 1.6f, 6f, 9.5f, 2f, true);
             LBlock("HutRoof", mStraw ?? mWood, s, 204.6f, 209.4f, 1.6f, 2.2f, 5.6f, 9.9f, 1.5f);
             LBlock("HutDoor", Lit(null, C(26, 18, 14)), s, 206.4f, 207.6f, -1.2f, 0.8f, 5.97f, 6.0f, 1f);
-            for (int row = 0; row < 4; row++)
-                for (int k = 0; k < 7; k++)
-                    Flowers(s, new Vector3(198.5f + k * 2.2f, -1.2f, -8.5f + row * 1.6f), 900 + row * 10 + k);
+            BuildFarmPlots(s);   // your Chinampa Fields plots, where the flower rows were (LodgeCityFarm.cs)
             LBlock("ShrineBase", mStone, s, 211.4f, 212.6f, -1.2f, -0.2f, -1.6f, -0.4f, 1f, true);
             LBlock("ShrineTop", mJade ?? mStone, s, 211.5f, 212.5f, -0.2f, 0.6f, -1.5f, -0.5f, 1f, true);
             Brazier(s, new Vector3(200f, -1.2f, 4f), 1.0f);

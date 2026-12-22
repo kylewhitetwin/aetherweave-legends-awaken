@@ -18,7 +18,9 @@ namespace Aetherweave
                 case ShopItemKind.Selector: return "5-Star Selector";
                 case ShopItemKind.Selector4: return "4-Star Selector";
                 case ShopItemKind.StaminaDrink: return "Stamina Drink";
-                case ShopItemKind.XpTonic: return "Wild Tonic";
+                case ShopItemKind.XpTonic: return "Atole";
+                case ShopItemKind.FarmSeeds: return "Seed Bag";
+                case ShopItemKind.RareSeeds: return "Rare Seeds";
                 case ShopItemKind.BondTreat: return "Honey Treat";
                 case ShopItemKind.SkillScroll: return "Wildlore Scroll";
                 case ShopItemKind.ElderTome: return "Elder Tome";
@@ -60,8 +62,14 @@ namespace Aetherweave
                     does = "Restores " + (db.shop != null ? db.shop.staminaDrink : 60) + " stamina right away. Stamina can go over the maximum this way.";
                     get = "The Shop and events."; break;
                 case ShopItemKind.XpTonic:
-                    does = "Gives one hero " + (db.shop != null ? db.shop.tonicXp : 400) + " EXP. A quick way to level a new recruit.";
-                    get = "The Shop and events."; break;
+                    does = "A warm maize drink: 400 EXP and a little bond for one hero. Bigger dishes (Tamales, Milpa Stew, Xocolatl, Metzxochitl Tea) give more. Feed it on a hero's Stats tab.";
+                    get = "Cooked in the palace kitchen (3D Lodge) from maize grown in the Chinampa Fields; also the Shop and the Weaver's Path."; break;
+                case ShopItemKind.FarmSeeds:
+                    does = "Everyday seeds (maize, beans, squash, chili, tule reeds) to plant in the Chinampa Fields.";
+                    get = "The Shop, the Tianguis in the 3D Lodge's market."; break;
+                case ShopItemKind.RareSeeds:
+                    does = "Rare seeds: cacao, maguey or Metzxochitl, for the best dishes.";
+                    get = "Bosses, events and lucky harvests."; break;
                 case ShopItemKind.BondTreat:
                     does = "Raises bond with one hero by " + (db.shop != null ? db.shop.treatBond : 60) + ". Bond unlocks their stories and makes them a little stronger.";
                     get = "The Shop, events and redeem codes."; break;

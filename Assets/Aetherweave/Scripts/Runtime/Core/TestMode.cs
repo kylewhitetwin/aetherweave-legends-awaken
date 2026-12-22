@@ -4,7 +4,7 @@ namespace Aetherweave
 {
     /// <summary>
     /// TEST MODE (development only; remove before release). While ticked in Settings:
-    /// Aether Gems, Gold, Summon Tickets, Fang Crystals, Forge Embers, Skill Scrolls, Skill Tomes and Wild Tonics
+    /// Aether Gems, Gold, Summon Tickets, Fang Crystals, Forge Embers, Skill Scrolls, Skill Tomes and Atole (plus 99 of every seed, crop and dish)
     /// stay topped up at 999,999 (spending works as usual, then refills), and lodge hearts have no daily limit.
     /// Turning it on remembers your real amounts (in PlayerPrefs, so they survive a restart); turning it off puts them back.
     /// A red TEST MODE badge shows in the top bar while it is on.
@@ -17,12 +17,18 @@ namespace Aetherweave
         public static bool On { get { return PlayerPrefs.GetInt(Key, 0) == 1; } }
 
         /// <summary>The amounts that test mode fills, in a fixed order (for the backup).</summary>
-        static int[] Read(SaveData s) { return new[] { s.gems, s.gold, s.tickets, s.fangCrystals, s.forgeEmbers, s.scrolls, s.tomes, s.tonics }; }
+        static int[] Read(SaveData s) { return new[] { s.gems, s.gold, s.tickets, s.fangCrystals, s.forgeEmbers, s.scrolls, s.tomes, AtoleOf(s) }; }
+
+        /// <summary>The 8th amount was Wild Tonics; it is Atole now (dishes replaced tonics).</summary>
+        static int AtoleOf(SaveData s) { var r = s.farmItems != null ? s.farmItems.Find(x => x.id == "dish:atole") : null; return r != null ? r.count : 0; }
 
         static void Write(SaveData s, int[] v)
         {
             if (v == null || v.Length < 8) return;
-            s.gems = v[0]; s.gold = v[1]; s.tickets = v[2]; s.fangCrystals = v[3]; s.forgeEmbers = v[4]; s.scrolls = v[5]; s.tomes = v[6]; s.tonics = v[7];
+            s.gems = v[0]; s.gold = v[1]; s.tickets = v[2]; s.fangCrystals = v[3]; s.forgeEmbers = v[4]; s.scrolls = v[5]; s.tomes = v[6];
+            if (s.farmItems == null) return;
+            var r = s.farmItems.Find(x => x.id == "dish:atole");
+            if (r == null) s.farmItems.Add(new PurchaseCount { id = "dish:atole", count = v[7] }); else r.count = v[7];
         }
 
         public static void Set(bool on)
@@ -61,6 +67,7 @@ namespace Aetherweave
             var v = Read(s);
             bool changed = false;
             for (int i = 0; i < v.Length; i++) if (v[i] < Full) { v[i] = Full; changed = true; }
+            if (Farm.Count(Farm.SeedId("maize")) < 99) { Farm.FillForTest(); changed = true; }
             if (!changed) return;
             Write(s, v);
             Game.Commit();

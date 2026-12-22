@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D, ThirdPerson }
+    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D, ThirdPerson, Farm }
 
     /// <summary>Base for every screen. Screens build their UI from code into <see cref="root"/>.</summary>
     public abstract class GameScreen
@@ -536,6 +536,7 @@ namespace Aetherweave
                 case ScreenId.Armory: current = new ArmoryScreen(); break;
                 case ScreenId.Lodge3D: current = new LodgeCityScreen(arg as CharacterData); break;
                 case ScreenId.ThirdPerson: current = new LodgeCityScreen(null, true); break;
+                case ScreenId.Farm: current = new FarmScreen(arg as string == "lodge"); break;
             }
             // keep the phone awake through battles (Auto can run a long time without a touch)
             Screen.sleepTimeout = id == ScreenId.Battle || id == ScreenId.Battle3D ? SleepTimeout.NeverSleep : SleepTimeout.SystemSetting;
@@ -1005,6 +1006,7 @@ namespace Aetherweave
                 case ScreenId.Battle:
                 case ScreenId.Lodge3D:   // Esc ends a talk first, then leaves (LodgeCityScreen.OnKey)
                 case ScreenId.ThirdPerson:
+                case ScreenId.Farm:      // Esc leaves the farm view (FarmScreen.OnKey)
                     return false;
                 case ScreenId.Title:
                 case ScreenId.Home:

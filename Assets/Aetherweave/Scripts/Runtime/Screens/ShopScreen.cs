@@ -30,7 +30,7 @@ namespace Aetherweave
             "Limited offers that reset every day at midnight.",
             "",
             "Summon Tickets pay for character summons in place of gems. Fang Crystals pay for the Fangforge weapon banner.",
-            "Tonics level heroes, treats raise bond, scrolls and tomes level moves.",
+            "Atole levels heroes, seeds grow more in the Chinampa Fields, treats raise bond, scrolls and tomes level moves.",
             "Trade gold and gems.",
             "Totems ascend heroes: every rank costs 10. Bronze, Silver and Gold Totems work for any 3-, 4- or 5-star hero; a duplicate gives 10 of his own.",
         };
@@ -74,7 +74,7 @@ namespace Aetherweave
             var s = Game.Save;
             var wt = UI.Text(wallet.transform,
                 "<b>      Wallet</b>\n" + s.gems.ToString("N0") + " gems   ·   " + s.gold.ToString("N0") + " gold\n" +
-                "<color=#cbb99e>Tickets " + s.tickets + " · Fang Crystals " + s.fangCrystals + " · Moonglints " + s.moonglints + "\nTotems  Gold " + s.totem5 + " · Silver " + s.totem4 + " · Bronze " + s.totem3 + "\nTonics " + s.tonics + " · Treats " + s.treats + " · Drinks " + s.staminaDrinks + " · Scrolls " + s.scrolls + " · Tomes " + s.tomes + (s.selectors > 0 ? " · Selector " + s.selectors : "") + "</color>",
+                "<color=#cbb99e>Tickets " + s.tickets + " · Fang Crystals " + s.fangCrystals + " · Moonglints " + s.moonglints + "\nTotems  Gold " + s.totem5 + " · Silver " + s.totem4 + " · Bronze " + s.totem3 + "\nDishes " + FarmUI.DishCount() + " · Treats " + s.treats + " · Drinks " + s.staminaDrinks + " · Scrolls " + s.scrolls + " · Tomes " + s.tomes + (s.selectors > 0 ? " · Selector " + s.selectors : "") + "</color>",
                 21, UI.Ink, TextAnchor.UpperLeft);
             UI.Fill(wt.rectTransform, 18, 12, 14, 10);
             var ev = Game.DB.ActiveEvent;
