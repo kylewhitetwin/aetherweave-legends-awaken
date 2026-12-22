@@ -30,6 +30,7 @@ namespace Aetherweave
         public void PlayVoice(AudioClip clip, float volume = 1f)
         {
             if (clip == null || !VoicesOn) return;
+            if (voiceFade != null) { StopCoroutine(voiceFade); voiceFade = null; }
             voice.Stop();
             voice.clip = clip;
             voice.volume = VoiceVolume * volume;
@@ -39,6 +40,29 @@ namespace Aetherweave
         public bool VoicePlaying { get { return voice != null && voice.isPlaying; } }
 
         public void StopVoice() { if (voice != null) voice.Stop(); }
+
+        Coroutine voiceFade;
+
+        /// <summary>Fades the line being spoken out and stops it (leaving the summon results, summoning again).</summary>
+        public void FadeVoice(float seconds = 0.35f)
+        {
+            if (voice == null || !voice.isPlaying) return;
+            if (voiceFade != null) StopCoroutine(voiceFade);
+            voiceFade = StartCoroutine(FadeVoiceRoutine(seconds));
+        }
+
+        IEnumerator FadeVoiceRoutine(float seconds)
+        {
+            float v0 = voice.volume, t = 0f;
+            while (t < seconds && voice.isPlaying)
+            {
+                t += Time.unscaledDeltaTime;
+                voice.volume = v0 * Mathf.Clamp01(1f - t / seconds);
+                yield return null;
+            }
+            voice.Stop();
+            voiceFade = null;
+        }
 
         void Awake()
         {
