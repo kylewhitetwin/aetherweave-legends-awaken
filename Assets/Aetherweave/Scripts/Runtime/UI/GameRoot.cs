@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D, CampaignMap3D, CampaignBoard3D, Tactics, Farm }
+    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D, CampaignMap3D, CampaignBoard3D, Tactics, Farm, SpriteTest }
 
     /// <summary>Base for every screen. Screens build their UI from code into <see cref="root"/>.</summary>
     public abstract class GameScreen
@@ -39,6 +39,8 @@ namespace Aetherweave
         public const string PreviewTowerKey = "aw.preview.tower";
         /// <summary>Battle Map Lab: "mapId|0" or "mapId|1" (boss) opens the 3D prototype on that map.</summary>
         public const string PreviewMapKey = "aw.preview.map3d";
+        /// <summary>Battle Sprite Test lab: the sprite set id under Resources/BattleSprites opens the test screen.</summary>
+        public const string PreviewSpriteKey = "aw.preview.sprite";
 
         RectTransform canvasRoot, screenLayer, topBar, overlayLayer, modalLayer, toastLayer, loadLayer;
         GameScreen current;
@@ -93,7 +95,7 @@ namespace Aetherweave
             MailSys.DeliverPending();
             PhoneNotify.Init();
             Game.Changed += RefreshTopBar;
-            bool preview = PlayerPrefs.HasKey(PreviewStoryKey) || PlayerPrefs.HasKey(PreviewStageKey) || PlayerPrefs.HasKey(PreviewMissionKey) || PlayerPrefs.HasKey(PreviewTowerKey) || PlayerPrefs.HasKey(PreviewMapKey);
+            bool preview = PlayerPrefs.HasKey(PreviewStoryKey) || PlayerPrefs.HasKey(PreviewStageKey) || PlayerPrefs.HasKey(PreviewMissionKey) || PlayerPrefs.HasKey(PreviewTowerKey) || PlayerPrefs.HasKey(PreviewMapKey) || PlayerPrefs.HasKey(PreviewSpriteKey);
             Navigate(preview ? ScreenId.Home : ScreenId.Title);
             RunEditorPreview();
         }
@@ -119,6 +121,14 @@ namespace Aetherweave
             PlayerPrefs.DeleteKey(PreviewTowerKey);
             string mapKey = PlayerPrefs.GetString(PreviewMapKey, "");
             PlayerPrefs.DeleteKey(PreviewMapKey);
+            string spriteKey = PlayerPrefs.GetString(PreviewSpriteKey, "");
+            PlayerPrefs.DeleteKey(PreviewSpriteKey);
+            if (!string.IsNullOrEmpty(spriteKey))
+            {
+                PlayerPrefs.DeleteKey(PreviewStageKey); PlayerPrefs.DeleteKey(PreviewStoryKey);
+                Navigate(ScreenId.SpriteTest, spriteKey);
+                return;
+            }
             if (!string.IsNullOrEmpty(mapKey))
             {
                 var parts = mapKey.Split('|');
@@ -598,6 +608,7 @@ namespace Aetherweave
                 case ScreenId.Armory: current = new ArmoryScreen(); break;
                 case ScreenId.Lodge3D: current = new LodgeCityScreen(arg as CharacterData); break;
                 case ScreenId.Farm: current = new FarmScreen(arg as string == "lodge"); break;
+                case ScreenId.SpriteTest: current = new SpriteTestScreen(arg as string); break;
                 case ScreenId.CampaignMap3D: current = new CampaignMapScreen(); break;
                 case ScreenId.Tactics: current = new TacticsScreen(); break;
                 case ScreenId.CampaignBoard3D: current = new PatolliScreen((EventData)arg ?? Game.DB.ActiveEvent); break;

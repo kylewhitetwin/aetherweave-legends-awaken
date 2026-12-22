@@ -29,6 +29,8 @@ namespace Aetherweave.EditorTools
         /// <summary>The heroes' side profiles (Resources/Sides/&lt;hero&gt;_{full,bust}_{l,r}.png; Tools/art/side_import.py).</summary>
         public const string SideRoot = "Assets/Aetherweave/Resources/Sides";
         public const string VoiceRoot = "Assets/Aetherweave/Resources/Voice";
+        /// <summary>Battle sprite sets (Battle Sprite Test lab): one folder per set.</summary>
+        public const string SpriteRoot = "Assets/Aetherweave/Resources/BattleSprites";
 
         void OnPreprocessAnimation()
         {
@@ -129,6 +131,18 @@ namespace Aetherweave.EditorTools
                 ct.anisoLevel = 4;
                 ct.maxTextureSize = assetPath.Contains("_pano_") ? 4096 : 1024;   // the mountain panoramas wrap the whole horizon
                 ct.textureCompression = TextureImporterCompression.Compressed;
+                return;
+            }
+            if (assetPath.StartsWith(SpriteRoot))
+            {
+                // battle sprites are drawn small on 3D meshes: mipmaps keep them clean when scaled down
+                var st = (TextureImporter)assetImporter;
+                st.textureType = TextureImporterType.Default;
+                st.alphaIsTransparency = true;
+                st.mipmapEnabled = true;
+                st.wrapMode = TextureWrapMode.Clamp;
+                st.filterMode = FilterMode.Trilinear;
+                st.maxTextureSize = 1024;
                 return;
             }
             if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(CostumeRoot) && !assetPath.StartsWith(CitizenRoot) && !assetPath.StartsWith(SideRoot) && !assetPath.StartsWith(FarmRoot)) return;

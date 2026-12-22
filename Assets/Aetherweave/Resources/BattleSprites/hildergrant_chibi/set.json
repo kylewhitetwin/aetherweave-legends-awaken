@@ -1,0 +1,191 @@
+{
+ "name": "Chibi Hildergrant",
+ "hero": "hildergrant",
+ "kind": "poses",
+ "fx": "sparkle",
+ "ranged": true,
+ "canvas": 1024,
+ "heightPx": 900,
+ "heightM": 1.4,
+ "poses": [
+  {
+   "id": "idle",
+   "anchor": [
+    459.0,
+    983
+   ],
+   "bbox": [
+    67,
+    47,
+    897,
+    984
+   ],
+   "neck": [
+    470,
+    478
+   ],
+   "claws": [
+    782,
+    412
+   ],
+   "lying": false
+  },
+  {
+   "id": "windup",
+   "anchor": [
+    402.0,
+    973
+   ],
+   "bbox": [
+    39,
+    92,
+    971,
+    974
+   ],
+   "neck": [
+    600,
+    472
+   ],
+   "claws": [
+    896,
+    213
+   ],
+   "lying": false
+  },
+  {
+   "id": "strike",
+   "anchor": [
+    333.0,
+    923
+   ],
+   "bbox": [
+    30,
+    127,
+    1013,
+    924
+   ],
+   "neck": [
+    512,
+    470
+   ],
+   "claws": [
+    853,
+    483,
+    810,
+    512
+   ],
+   "lying": false
+  },
+  {
+   "id": "hurt",
+   "anchor": [
+    451.0,
+    944
+   ],
+   "bbox": [
+    56,
+    115,
+    921,
+    945
+   ],
+   "neck": [
+    427,
+    488
+   ],
+   "claws": [
+    768,
+    398
+   ],
+   "lying": false
+  },
+  {
+   "id": "skill",
+   "anchor": [
+    418.0,
+    943
+   ],
+   "bbox": [
+    46,
+    105,
+    992,
+    944
+   ],
+   "neck": [
+    555,
+    525
+   ],
+   "claws": [
+    853,
+    313
+   ],
+   "lying": false
+  },
+  {
+   "id": "ultimate",
+   "anchor": [
+    505,
+    942
+   ],
+   "bbox": [
+    18,
+    12,
+    993,
+    972
+   ],
+   "neck": [
+    512,
+    455
+   ],
+   "claws": [
+    228,
+    270,
+    711,
+    341
+   ],
+   "lying": false
+  },
+  {
+   "id": "downed",
+   "anchor": [
+    493.3,
+    868
+   ],
+   "bbox": [
+    35,
+    267,
+    990,
+    869
+   ],
+   "neck": [],
+   "claws": [
+    512,
+    700
+   ],
+   "lying": true
+  },
+  {
+   "id": "victory",
+   "anchor": [
+    518.0,
+    960
+   ],
+   "bbox": [
+    47,
+    100,
+    900,
+    962
+   ],
+   "neck": [
+    512,
+    458
+   ],
+   "claws": [
+    256,
+    228,
+    782,
+    242
+   ],
+   "lying": false
+  }
+ ]
+}

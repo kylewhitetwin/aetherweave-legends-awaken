@@ -137,6 +137,15 @@ namespace Aetherweave.EditorTools
             EnterPlay();
         }
 
+        /// <summary>Battle Sprite Test: Play opens the test screen on this sprite set (a folder under Resources/BattleSprites).</summary>
+        public static void PlaySpriteSet(string setId)
+        {
+            if (string.IsNullOrEmpty(setId)) return;
+            PlayerPrefs.SetString(GameRoot.PreviewSpriteKey, setId);
+            PlayerPrefs.Save();
+            EnterPlay();
+        }
+
         static void EnterPlay()
         {
             AssetDatabase.SaveAssets();
