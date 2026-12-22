@@ -106,6 +106,17 @@ namespace Aetherweave
         public int sealImmuneTurns = 1;
         [Tooltip("A boss's once-per-fight ultimate seal (EnemyData.ultSeal) lasts this many of the hero's turns.")]
         public int ultSealTurns = 2;
+        [Header("Cleanse and Ward (owner, 21 Dec)")]
+        [Tooltip("A Ward lasts until it blocks a debuff or this many of the hero's turns pass.")]
+        public int wardTurns = 3;
+        [Header("Burn (owner, 21 Dec)")]
+        [Tooltip("Fire damage per Burn stack at the start of each of the target's turns, as a share of the burner's ATK (before DEF).")]
+        public float burnPower = 0.12f;
+        public int burnMaxStacks = 3;
+        [Tooltip("Turns a burn lasts; every new stack resets it.")]
+        public int burnTurns = 3;
+        [Tooltip("Share of healing a burning unit loses (Drain included).")]
+        [Range(0, 1)] public float burnHealCut = 0.5f;
         [Tooltip("Chance a paralyzed enemy loses its turn (bosses use the boss chance).")]
         [Range(0, 1)] public float paralyzeSkip = 0.4f;
         [Range(0, 1)] public float bossParalyzeSkip = 0.25f;
@@ -407,13 +418,28 @@ namespace Aetherweave
         public string DescribeSkill(SkillData s)
         {
             if (!string.IsNullOrEmpty(s.description)) return s.description;
-            if (s.seal <= 0f) return DescribeSkillBase(s);
-            string seal = (s.seal >= 1f ? " Seals" : " " + Pct(s.seal) + " chance to seal") + " the target's Skill for " + sealTurns + " turns (bosses: its trait and special)"
+            if (s.seal <= 0f && !s.cleanse && !s.ward && s.burn <= 0f) return DescribeSkillBase(s);
+            string seal = s.seal <= 0f ? "" : (s.seal >= 1f ? " Seals" : " " + Pct(s.seal) + " chance to seal") + " the target's Skill for " + sealTurns + " turns (bosses: its trait and special)"
                 + (s.sealEnergy > 0 ? ", stealing " + s.sealEnergy + " energy" : "") + ".";
+            seal += Extras(s.cleanse, s.ward) + BurnText(s.burn);
             if (s.sealOnly && s.type == SkillType.Shock) return "Hits one enemy for " + Pct(SkillPower(s)) + " ATK." + seal + " Cooldown: " + SkillCooldown(s) + " turns.";
             string b = DescribeSkillBase(s);
             int cdAt = b.LastIndexOf(" Cooldown:");
             return cdAt >= 0 ? b.Substring(0, cdAt) + seal + b.Substring(cdAt) : b + seal;
+        }
+
+        string BurnText(float chance)
+        {
+            if (chance <= 0f) return "";
+            return (chance >= 1f ? " Every hit Burns" : " " + Pct(chance) + " chance per hit to Burn") + " (up to " + burnMaxStacks + " stacks: " + Pct(burnPower) + " ATK each per turn for " + burnTurns + " turns, and healing halved).";
+        }
+
+        string Extras(bool cleanse, bool ward)
+        {
+            if (cleanse && ward) return " Cleanses one debuff from every ally and wards them against the next.";
+            if (cleanse) return " Cleanses one debuff from every ally (a seal first).";
+            if (ward) return " Wards every ally: the next debuff on them is blocked.";
+            return "";
         }
 
         string DescribeSkillBase(SkillData s)
@@ -443,8 +469,8 @@ namespace Aetherweave
         {
             if (!string.IsNullOrEmpty(u.description)) return u.description;
             string b = DescribeUltimateBase(u);
-            if (u.sealTurns <= 0) return b;
-            string seal = " Seals every enemy hit for " + u.sealTurns + (u.sealTurns == 1 ? " turn." : " turns.");
+            string seal = (u.sealTurns > 0 ? " Seals every enemy hit for " + u.sealTurns + (u.sealTurns == 1 ? " turn." : " turns.") : "") + Extras(u.cleanse, u.ward) + BurnText(u.burn);
+            if (seal == "") return b;
             int at = b.LastIndexOf(" Needs ");
             return at >= 0 ? b.Substring(0, at) + seal + b.Substring(at) : b + seal;
         }

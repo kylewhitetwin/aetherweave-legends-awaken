@@ -253,6 +253,13 @@ namespace Aetherweave
         public bool sealOnly;
         [Tooltip("Energy the hero gains for each seal he lands (Jasper's Pickpocket steals a little).")]
         public float sealEnergy;
+        [Header("Cleanse and Ward")]
+        [Tooltip("Removes one debuff from every ally: an ultimate seal first, then a seal, then the strongest stat cut.")]
+        public bool cleanse;
+        [Tooltip("Gives every ally a Ward: it blocks the next debuff (seal, ultimate seal or stat cut), lasting up to BattleConfig.wardTurns of his turns.")]
+        public bool ward;
+        [Tooltip("Chance (0-1) per hit to add a Burn stack (up to BattleConfig.burnMaxStacks): fire damage each turn and halved healing.")]
+        [Range(0f, 1f)] public float burn;
     }
 
     [Serializable]
@@ -266,6 +273,12 @@ namespace Aetherweave
         public float strike;
         [Tooltip("Seals every enemy the ultimate hits for this many of their turns (0 = no seal; bosses take half, at least 1).")]
         public int sealTurns;
+        [Tooltip("Removes one debuff from every ally (ultimate seal, then seal, then the strongest stat cut).")]
+        public bool cleanse;
+        [Tooltip("Gives every ally a Ward that blocks the next debuff.")]
+        public bool ward;
+        [Tooltip("Chance (0-1) per hit to add a Burn stack.")]
+        [Range(0f, 1f)] public float burn;
         public BattleEffect effect;
         public bool playCutIn = true;
         [TextArea(2, 4)] public string description;

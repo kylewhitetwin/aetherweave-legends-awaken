@@ -20,7 +20,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 56;
+        public const int ContentVersion = 57;
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -53,7 +53,7 @@ namespace Aetherweave.EditorTools
         [Serializable] public class JChoice { public string text, reply, jump; }
         [Serializable] public class JLine { public string kind, speaker, text, name, label, bg, emotion, enter, exit, from, to, at, react; public List<JChoice> choices = new List<JChoice>(); }
         [Serializable] public class JStory { public string id, owner, title, background; public int episode; public List<JLine> lines = new List<JLine>(); }
-        [Serializable] public class JChar { public string id, name, title, element, role, weapon, personality, quote, skillName, skillType, ultName, ultType, reach, attackRow, skillRow, ultRow; public float hpMod, atkMod, defMod, ultStrike, skillSeal, sealEnergy; public bool skillSealOnly; public int spdMod, ultSeal; public int rarity; public bool limited; public float voicePitch; public List<string> tapLines = new List<string>(); public List<string> greetings = new List<string>(); public List<JCostume> costumes = new List<JCostume>(); }
+        [Serializable] public class JChar { public string id, name, title, element, role, weapon, personality, quote, skillName, skillType, ultName, ultType, reach, attackRow, skillRow, ultRow; public float hpMod, atkMod, defMod, ultStrike, skillSeal, sealEnergy, skillBurn, ultBurn; public bool skillSealOnly, skillCleanse, skillWard, ultCleanse, ultWard; public int spdMod, ultSeal; public int rarity; public bool limited; public float voicePitch; public List<string> tapLines = new List<string>(); public List<string> greetings = new List<string>(); public List<JCostume> costumes = new List<JCostume>(); }
         [Serializable] public class JCostume { public string id, name; }
         [Serializable] public class JEnemy { public string id, name, element, hero, trait, desc, art; public float[] tint; public float hpMul, atkMul, defMul = 1, traitChance, traitPower; public int speed, tier = 1; public bool boss, back, ultSeal; }
         [Serializable] public class JWave { public List<string> enemies = new List<string>(); }
@@ -143,6 +143,12 @@ namespace Aetherweave.EditorTools
             // seals (owner, 21 Dec): Noct's Dirge seals instead of paralyzing, Jasper's Pickpocket steals a skill, Ozric's hex may seal, Vesper's Eclipse seals all
             if (ch.skill != null) { ch.skill.seal = Mathf.Clamp01(jc.skillSeal); ch.skill.sealOnly = jc.skillSealOnly; ch.skill.sealEnergy = Mathf.Max(0f, jc.sealEnergy); }
             if (ch.ultimate != null) ch.ultimate.sealTurns = Mathf.Max(0, jc.ultSeal);
+            // cleanse and ward (owner, 21 Dec): Toma's Lantern Glow cleanses, Corin's Kindled Mercy wards, Tezca's Dawnbreak Stampede does both
+            if (ch.skill != null) { ch.skill.cleanse = jc.skillCleanse; ch.skill.ward = jc.skillWard; }
+            if (ch.ultimate != null) { ch.ultimate.cleanse = jc.ultCleanse; ch.ultimate.ward = jc.ultWard; }
+            // burn (owner, 21 Dec): Durgan's Ironhide Cleave, Kael's Thousand Ash Petals, Garrick's Forgeheart charge, Hildergrant's All-In Inferno
+            if (ch.skill != null) ch.skill.burn = Mathf.Clamp01(jc.skillBurn);
+            if (ch.ultimate != null) ch.ultimate.burn = Mathf.Clamp01(jc.ultBurn);
         }
 
         static T Parse<T>(string s, T fallback) where T : struct
@@ -189,7 +195,7 @@ namespace Aetherweave.EditorTools
             foreach (var k in new[] { "campaign", "summon", "heroes", "team", "events", "shop", "daily", "background", "login" })
                 db.menuIcons.Add(new NamedSprite { key = k, sprite = LoadSprite(Root + "/Art/Icons/menu_" + k + ".png") });
             // flat UI icons: top bar tabs, the Home button, shop counters and event tabs (Tools/art/draw_icons.py draws them)
-            foreach (var k in new[] { "nav_campaign", "nav_summon", "nav_shop", "nav_events", "nav_heroes", "home", "shop_deals", "shop_summoning", "shop_totems", "shop_supplies", "shop_exchange", "shop_armory", "ev_story", "ev_store", "ev_minigame", "lock", "pointer", "st_taunt", "st_guard", "st_enraged", "st_poison", "st_paralyze", "st_seal", "st_ultseal", "st_counter", "st_atk", "st_def", "st_spd", "st_hp", "st_up", "st_down" })
+            foreach (var k in new[] { "nav_campaign", "nav_summon", "nav_shop", "nav_events", "nav_heroes", "home", "shop_deals", "shop_summoning", "shop_totems", "shop_supplies", "shop_exchange", "shop_armory", "ev_story", "ev_store", "ev_minigame", "lock", "pointer", "st_taunt", "st_guard", "st_enraged", "st_poison", "st_paralyze", "st_seal", "st_ultseal", "st_ward", "st_burn", "st_counter", "st_atk", "st_def", "st_spd", "st_hp", "st_up", "st_down" })
                 db.menuIcons.Add(new NamedSprite { key = k, sprite = LoadSprite(Root + "/Art/Icons/ui_" + k + ".png") });
             db.totemIcon = LoadSprite(Root + "/Art/Items/item_totem_hero.png");
             db.totem3Icon = LoadSprite(Root + "/Art/Items/item_totem_3.png");
@@ -255,6 +261,22 @@ namespace Aetherweave.EditorTools
                 var jr = c.characters.Find(x => x.id == "reyn");
                 var reyn = db.Character("reyn");
                 if (jr != null && reyn != null && reyn.ultimate != null) { reyn.ultimate.name = jr.ultName; EditorUtility.SetDirty(reyn); }
+            }
+            if (db.contentVersion < 57)
+            {
+                // Cleanse and Ward (owner, 21 Dec): Toma, Corin and Tezca; Burn: Durgan, Kael, Garrick, Hildergrant; the settings come from the content file
+                foreach (var jc in c.characters)
+                {
+                    var ch = db.Character(jc.id);
+                    if (ch == null) continue;
+                    ApplyMods(ch, jc);
+                    EditorUtility.SetDirty(ch);
+                }
+                var freshW = ScriptableObject.CreateInstance<BattleConfig>();
+                battle.wardTurns = freshW.wardTurns;
+                battle.burnPower = freshW.burnPower; battle.burnMaxStacks = freshW.burnMaxStacks; battle.burnTurns = freshW.burnTurns; battle.burnHealCut = freshW.burnHealCut;
+                UnityEngine.Object.DestroyImmediate(freshW);
+                EditorUtility.SetDirty(battle);
             }
             if (db.contentVersion < 56)
             {

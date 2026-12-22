@@ -34,7 +34,9 @@
      "id": "sun-festival-dancer",
      "name": "Sun Festival Dancer"
     }
-   ]
+   ],
+   "ultCleanse": true,
+   "ultWard": true
   },
   {
    "id": "hildergrant",
@@ -71,7 +73,8 @@
      "id": "western-cowboy",
      "name": "Western Cowboy"
     }
-   ]
+   ],
+   "ultBurn": 0.6
   },
   {
    "id": "bartholomew",
@@ -187,7 +190,8 @@
      "id": "pirate-marauder",
      "name": "Pirate Marauder"
     }
-   ]
+   ],
+   "skillBurn": 0.35
   },
   {
    "id": "caelum",
@@ -338,7 +342,8 @@
      "id": "ronin-ashwalker",
      "name": "Ronin Ashwalker"
     }
-   ]
+   ],
+   "ultBurn": 0.35
   },
   {
    "id": "brannoc",
@@ -734,7 +739,8 @@
      "id": "molten-forge-lord",
      "name": "Molten Forge Lord"
     }
-   ]
+   ],
+   "ultBurn": 1
   },
   {
    "id": "pip",
@@ -806,7 +812,8 @@
      "id": "winter-lantern-bearer",
      "name": "Winter Lantern Bearer"
     }
-   ]
+   ],
+   "skillCleanse": true
   },
   {
    "id": "bram",
@@ -1075,7 +1082,8 @@
      "id": "sun-festival-medic",
      "name": "Sun Festival Medic"
     }
-   ]
+   ],
+   "ultWard": true
   },
   {
    "id": "kesh",
