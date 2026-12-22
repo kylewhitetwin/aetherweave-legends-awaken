@@ -38,14 +38,14 @@ rep=pinkish|dark
 out[pix[rep,1],pix[rep,0]]=cream
 # smile: front-projected curve (x,y)
 def curve():
-    pts=[np.array([0,0.7805]),np.array([0,0.7745])]
+    pts=[np.array([0,0.7805]),np.array([0,0.7770])]
     path=[np.linspace(pts[0],pts[1],20)]
     for s in (-1,1):
         t=np.linspace(0,1,60)
-        x=s*(0.0105-0.0105*np.cos(np.pi*t)); y=0.7745-0.0055*np.sin(np.pi*t)
+        x=s*(0.0105-0.0105*np.cos(np.pi*t)); y=0.7770-0.0055*np.sin(np.pi*t)
         path.append(np.c_[x,y])
         # tiny upturn at the corner
-        t2=np.linspace(0,1,10); path.append(np.c_[s*(0.021+0.002*t2),0.7745+0.0012*t2])
+        t2=np.linspace(0,1,10); path.append(np.c_[s*(0.021+0.002*t2),0.7770+0.0012*t2])
     return np.vstack(path)
 C=curve()
 xy=pos[:,:2]
@@ -54,7 +54,7 @@ dist,_=cKDTree(C).query(xy)
 lw=0.00085
 line=(dist<lw)
 # fang under the right lobe (+x), a small rounded triangle pointing down
-fx,ftop,fbot,fw=0.0115,0.7690,0.7625,0.0034
+fx,ftop,fbot,fw=0.0115,0.7715,0.7650,0.0034
 in_fang=(xy[:,1]<=ftop)&(xy[:,1]>=fbot)&(np.abs(xy[:,0]-fx)<=fw*(xy[:,1]-fbot)/(ftop-fbot)+0.0004)
 fang_edge=(xy[:,1]<=ftop+0.0007)&(xy[:,1]>=fbot-0.0007)&(np.abs(xy[:,0]-fx)<=fw*(xy[:,1]-fbot)/(ftop-fbot)+0.0011)&~in_fang
 ink=np.array([70,40,38.])
