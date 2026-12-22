@@ -470,7 +470,7 @@ namespace Aetherweave
             float asc = cfg.AscensionBonus(c.rarity, Mathf.Max(c.rarity, stars), awakening);
             // level growth, Ascension and bond multiply (owner, 21 Dec): +25% at full Ascension and +3% a bond level
             // are real at any level (added together, the level-40 growth hid them: +25% came out as about +7%)
-            float k = (1f + (level - 1) * cfg.growthPerLevel) * (1f + asc) * (1f + bond * cfg.bondBonus);
+            float k = (1f + (level - 1) * cfg.growthPerLevel) * (1f + asc) * (1f + BondStatBonus(bond, cfg));
             var mod = c.statModifiers ?? new StatModifiers();
             return new HeroStats
             {
@@ -665,18 +665,55 @@ namespace Aetherweave
             return 0;
         }
 
-        /// <summary>Adds bond points. Returns true if the bond level rose.</summary>
-        /// <summary>The highest bond a hero can reach as this form: 5, or 10 for an older form.</summary>
-        public static int BondCap(string id) { var c = DB != null ? DB.Character(id) : null; return c != null && c.adult ? 10 : 5; }
+        // ---------- bond (owner: 21 Dec bond to 10; 22 Dec who reaches it) ----------
+        // Bonds 1-5 are Act 1. Once Act 2 starts, every hero who isn't a child goes on to 10; a child (Tezca, the
+        // prince, Linden, Pip) stops at 5, and his adult form carries the shared bond on to 10.
 
+        public const int MaxBond = 10;
+        static readonly int[] bondNeed = { 100, 100, 100, 100, 100, 150, 200, 250, 300, 350 };
+        /// <summary>Points from bond level <paramref name="level"/> to the next (levels 6-10 take longer).</summary>
+        public static int BondNeed(int level) { return bondNeed[Mathf.Clamp(level, 0, bondNeed.Length - 1)]; }
+
+        /// <summary>Act 2 has started: the last stage of Act 1 is cleared (GameDatabase.act2StartsAfter). Test mode opens it.</summary>
+        public static bool Act2Started
+        {
+            get { return TestMode.On || (Save != null && DB != null && !string.IsNullOrEmpty(DB.act2StartsAfter) && Save.cleared.Contains(DB.act2StartsAfter)); }
+        }
+
+        /// <summary>The highest bond this form can reach now: 5 in Act 1 and for a child; 10 once Act 2 starts.</summary>
+        public static int BondCap(string id)
+        {
+            var c = DB != null ? DB.Character(id) : null;
+            if (c == null || c.child) return 5;
+            return Act2Started ? MaxBond : 5;
+        }
+
+        /// <summary>Why the bond stops at 5 for this hero right now, or "" when it doesn't.</summary>
+        public static string BondCapReason(string id)
+        {
+            var c = DB != null ? DB.Character(id) : null;
+            if (c == null || BondCap(id) >= MaxBond) return "";
+            return c.child ? "Bond 5 is as far as " + c.ShortName + " goes for now." : "Bonds 6-10 open in Act 2.";
+        }
+
+        public static bool BondMaxed(HeroSave h) { return h != null && h.bond >= BondCap(h.id); }
+
+        /// <summary>The stat bonus from bond: 3% a level up to Bond 5, nothing more for 6-9, and bond10Bonus at Bond 10.</summary>
+        public static float BondStatBonus(int bond, BattleConfig cfg)
+        {
+            return Mathf.Min(bond, 5) * cfg.bondBonus + (bond >= MaxBond ? cfg.bond10Bonus : 0f);
+        }
+
+        /// <summary>Adds bond points. Returns true if the bond level rose.</summary>
         public static bool AddBond(string id, int points)
         {
             var h = Owned(id);
-            if (h == null || h.bond >= BondCap(id)) return false;
+            int cap = BondCap(id);
+            if (h == null || h.bond >= cap) return false;
             h.bondPoints += points;
             bool up = false;
-            if (h.bondPoints >= 100) { h.bondPoints -= 100; h.bond++; up = true; }
-            if (h.bond >= BondCap(id)) h.bondPoints = 0;
+            while (h.bond < cap && h.bondPoints >= BondNeed(h.bond)) { h.bondPoints -= BondNeed(h.bond); h.bond++; up = true; }
+            if (h.bond >= cap) h.bondPoints = 0;
             // one bond per card: every form of the hero shares it
             var c = DB.Character(id);
             if (c != null) foreach (var f in OwnedForms(c.FormGroup)) { var o = Owned(f.id); if (o != null && o != h) { o.bond = h.bond; o.bondPoints = h.bondPoints; } }
@@ -753,10 +790,14 @@ namespace Aetherweave
             return true;
         }
 
+        /// <summary>Bond needed for each bond story (owner, 21 Dec: six stories, the finale at Bond 10).</summary>
+        public static readonly int[] EpisodeBonds = { 0, 2, 4, 6, 8, 10 };
+
         public static int EpisodeRequirement(int i)
         {
             var r = DB.episodeBondRequirements;
-            return r != null && i < r.Length ? r[i] : i * 2;
+            if (r == null || r.Length < EpisodeBonds.Length) r = EpisodeBonds;   // a database saved before Bond 10 still has { 0, 2, 4 }
+            return i < r.Length ? r[i] : i * 2;
         }
 
         public static string EpisodeKey(CharacterData c, int i) { return c.FormGroup + "#" + i; }   // per card: forms share their bond stories

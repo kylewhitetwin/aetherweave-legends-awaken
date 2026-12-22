@@ -149,8 +149,11 @@ namespace Aetherweave
             UI.Clear(heartsRow);
             int cap = Game.BondCap(h.id);
             UI.Hearts(heartsRow, Mathf.Min(h.bond, cap), cap, 36);
-            bondFill.fillAmount = h.bond >= cap ? 1 : h.bondPoints / 100f;
-            bondText.text = h.bond >= cap ? "Max bond. " + c.ShortName + " trusts you completely." : h.bondPoints + " / 100 to Bond " + (h.bond + 1);
+            bondFill.fillAmount = h.bond >= cap ? 1 : h.bondPoints / (float)Game.BondNeed(h.bond);
+            string why = Game.BondCapReason(h.id);
+            bondText.text = h.bond >= Game.MaxBond ? "Bond 10. " + c.ShortName + " trusts you completely."
+                : h.bond >= cap ? "Bond " + h.bond + ". " + (why != "" ? why : c.ShortName + " trusts you.")
+                : h.bondPoints + " / " + Game.BondNeed(h.bond) + " to Bond " + (h.bond + 1);
             // take the old bar out at once (Destroy waits for the end of the frame)
             for (int i = poolHolder.childCount - 1; i >= 0; i--) { var old = poolHolder.GetChild(i).gameObject; old.SetActive(false); old.transform.SetParent(null, false); UnityEngine.Object.Destroy(old); }
             Widgets.HeartPool(poolHolder, 56);

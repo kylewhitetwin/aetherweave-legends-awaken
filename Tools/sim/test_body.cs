@@ -591,8 +591,12 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   S2.team[0]="zz_form_adult"; Game.SetForm(fa); Check(S2.team[0]=="zz_form_young" && Game.ActiveForm("zz_form_young")==fa && Game.CardFace(fa) && !Game.CardFace(fb),"switching forms on the hero page swaps him on the team");
   S2.team[1]="zz_form_adult"; Game.NormalizeForms(); Check(S2.team[0]=="zz_form_young" && S2.team[1]=="","a team never holds two forms of one hero");
   Game.AddBond("zz_form_young",70); Check(ya.bond==4 && yb.bond==4 && yb.bondPoints==ya.bondPoints,"bond grows on the card: every form shares it");
+  fa.child=true; bool tmF=TestMode.On; TestMode.Set(false); bool hadA2=S2.cleared.Contains(db.act2StartsAfter); S2.cleared.Remove(db.act2StartsAfter);   // owner, 22 Dec: the young form is a child; 6-10 open in Act 2
   ya.bond=5; ya.bondPoints=0; yb.bond=5; Check(!Game.AddBond("zz_form_young",100) && ya.bond==5,"the young form stops at Bond 5");
-  Check(Game.AddBond("zz_form_adult",100) && yb.bond==6 && ya.bond==6 && Game.BondCap("zz_form_adult")==10,"the adult form goes on to Bond 10, and the bond stays shared");
+  Check(!Game.AddBond("zz_form_adult",150) && yb.bond==5,"in Act 1 the adult form stops at Bond 5 too");
+  S2.cleared.Add(db.act2StartsAfter);
+  Check(Game.AddBond("zz_form_adult",150) && yb.bond==6 && ya.bond==6 && Game.BondCap("zz_form_adult")==10 && Game.BondCap("zz_form_young")==5,"in Act 2 the adult form goes on to Bond 10 (the child form stays capped at 5), and the bond stays shared");
+  if(!hadA2) S2.cleared.Remove(db.act2StartsAfter); TestMode.Set(tmF);
   S2.team[0]=""; S2.heroes.RemoveAll(x=>x.id.StartsWith("zz_form")); S2.formPicks.Clear(); db.characters.Remove(fa); db.characters.Remove(fb);
 }
 // ---------- shifts step 2: the prince and the new start ----------
@@ -850,4 +854,25 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
 { var hs=Game.Owned("hector"); if(hs!=null){ string keep=hs.relic; hs.relic=""; int p0=Game.Power("hector"); long g0=0,g5=0; var rg2=new System.Random(21); Game.Save.forgeEmbers=1000000;
   for(int k=0;k<300;k++){ var x=Relics.Make(5,RelicType.Talisman,rg2); Game.Save.relics.Add(x); hs.relic=x.uid; g0+=Game.Power("hector")-p0; while(Relics.Upgrade(x,rg2)){} g5+=Game.Power("hector")-p0; Game.Save.relics.Remove(x); }
   hs.relic=keep; Console.WriteLine("relic Power gain for Hector (5-star Talisman): +0 about "+(g0/300)+", +5 about "+(g5/300)+" ("+(g0>0?Mathf.RoundToInt(100f*(g5-g0)/g0):0)+"% more) on Power "+p0); } }
+// bond (owner: 21 Dec bond to 10; 22 Dec: a child stops at 5, everyone else opens 6-10 once Act 2 starts)
+{ var S4=Game.Save; bool tm=TestMode.On; TestMode.Set(false); S4.cleared.Remove(db.act2StartsAfter);
+  if(Game.Owned("hector")==null) S4.heroes.Add(new HeroSave{id="hector"});
+  if(Game.Owned("pip")==null) S4.heroes.Add(new HeroSave{id="pip"});
+  var hh=Game.Owned("hector"); int b0=hh.bond, p0=hh.bondPoints; hh.bond=0; hh.bondPoints=0;
+  var hp=Game.Owned("pip"); int pb0=hp.bond, pp0=hp.bondPoints; hp.bond=0; hp.bondPoints=0;
+  Check(CH["pip"].child && CH["rowan"].child && CH["tezca"].child && CH["tezca_prince"].child && !CH["hector"].child,"the children are Pip, Linden, Tezca and the prince");
+  Game.AddBond("hector",500); Check(hh.bond==5,"bond: 500 points reach Bond 5 ("+hh.bond+")");
+  Check(!Game.AddBond("hector",999) && hh.bond==5 && Game.BondCap("hector")==5,"bond: Act 1 stops everyone at 5");
+  S4.cleared.Add(db.act2StartsAfter);
+  Check(Game.Act2Started && Game.BondCap("hector")==10 && Game.BondCap("pip")==5,"bond: once Act 2 starts (stage "+db.act2StartsAfter+" cleared) Hector can reach 10, Pip still stops at 5");
+  int at5=Game.Stats("hector").atk;
+  Game.AddBond("hector",150+200+250+300); Check(hh.bond==9,"bond: 6-9 take 150/200/250/300 ("+hh.bond+")");
+  Check(Game.Stats("hector").atk==at5,"bond: no stats from 6 to 9");
+  Game.AddBond("hector",350); Check(hh.bond==10 && Game.BondMaxed(hh),"bond: 350 more reaches Bond 10");
+  Check(Game.Stats("hector").atk>at5,"bond: Bond 10 adds its stat bonus ("+at5+" -> "+Game.Stats("hector").atk+")");
+  Check(!Game.AddBond("hector",999) && hh.bond==10,"bond: stops at 10");
+  bool title=false; foreach(var t in Account.Titles()) if(t.name=="Hector's Sworn Friend"&&t.unlocked) title=true; Check(title,"bond: Bond 10 gives a Sworn Friend title");
+  Game.AddBond("pip",5000); Check(hp.bond==5 && !Game.AddBond("pip",100),"bond: a child stops at 5 even in Act 2");
+  Check(Game.EpisodeRequirement(5)==10 && Game.EpisodeRequirement(3)==6,"bond stories 4-6 open at Bond 6, 8 and 10");
+  hh.bond=b0; hh.bondPoints=p0; hp.bond=pb0; hp.bondPoints=pp0; S4.cleared.Remove(db.act2StartsAfter); TestMode.Set(tm); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

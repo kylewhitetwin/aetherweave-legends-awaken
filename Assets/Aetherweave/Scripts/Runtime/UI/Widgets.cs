@@ -176,6 +176,15 @@ namespace Aetherweave
                 UI.Place(fav.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(ix + 5, -iy - 42), new Vector2(26, 26));
                 UI.Outline(fav, Color.white, 1.5f);
             }
+            // owner, 21 Dec: Bond 10's gold crest (a gold heart on the left, under the favourite heart)
+            if (owned != null && !locked && owned.bond >= Game.MaxBond)
+            {
+                var crest = UI.HeartImage(root.transform, true); crest.name = "BondCrest";
+                crest.color = UI.GoldBright;
+                bool fav2 = HeroExtras.IsFavorite(c.id);
+                UI.Place(crest.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(ix + 3, -iy - (fav2 ? 74 : 42)), new Vector2(30, 30));
+                UI.Outline(crest, UI.GoldDeep, 1.5f);
+            }
             if (owned != null && showLevel)
             {
                 var lv = UI.Image(root.transform, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.88f), UI.Pill, "Level");

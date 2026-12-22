@@ -59,7 +59,7 @@ namespace Aetherweave
         public static bool Use3D(BattleRequest r)
         {
             if (!Settings.Battle3D || r == null || r.stage == null) return false;
-            return !new BattleOutcome(r).NeedsCoach;
+            return true;   // owner, 21 Dec: the coached first fight is 3D too (Battle3DScreen coaches it)
         }
         public override bool ShowTopBar { get { return false; } }
         /// <summary>A 3D screen keeps itself up to date: a redraw (RefreshScreen) would build a second world over the first.</summary>
@@ -551,6 +551,7 @@ namespace Aetherweave
             {
                 outcome.eng = eng; outcome.root = root;
                 ults.Prepare(eng.heroes, outcome.StageLabel);
+                if (outcome.NeedsCoach) { coachStep = 0; auto = false; }   // Tezca's lesson in the first fight
             }
             GameRoot.I.SetBackdrop(false);   // the 3D world shows through
             BuildWorld();
@@ -875,7 +876,8 @@ namespace Aetherweave
             var cr = UI.Button(tr, "View", ResetCamera, BtnStyle.Dark, 22);
             UI.Size(cr, 120, 66);
             if (UI.CtlHide != null) UI.IconLabel(cr, UI.CtlHide, 30);
-            autoBtn = UI.Button(tr, "Auto", () => { auto = !auto; UI.SetStyle(autoBtn, auto ? BtnStyle.Gold : BtnStyle.Dark); }, BtnStyle.Dark, 24);
+            autoBtn = UI.Button(tr, "Auto", ToggleAuto, BtnStyle.Dark, 24);
+            TutorialCoach.Mark("battle_auto", autoBtn);
             UI.Size(autoBtn, 150, 66);
             speedBtn = UI.Button(tr, "×" + Cfg.fastSpeed.ToString("0.#"), () => { fast = !fast; UI.SetStyle(speedBtn, fast ? BtnStyle.Gold : BtnStyle.Dark); }, BtnStyle.Dark, 24);
             UI.Size(speedBtn, 130, 66);
@@ -939,6 +941,7 @@ namespace Aetherweave
                 disc.gameObject.AddComponent<PressScale>();
                 disc.gameObject.AddComponent<ProtoHold>().changed = down => OnHold(k, down);
                 actionBtns[i] = b;
+                TutorialCoach.Mark(i == 0 ? "battle_attack" : i == 1 ? "battle_skill" : i == 2 ? "battle_ult" : "battle_defend", b);
                 var plate = UI.Image(cell, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.9f), UI.Pill, "LabelPlate");
                 UI.Trim(plate, UI.SandstoneDark);
                 plate.raycastTarget = false;
@@ -986,6 +989,7 @@ namespace Aetherweave
         {
             if (!waiting || eng.current == null) return;
             if (!eng.CanUse(eng.current, (ActionKind)k)) { AudioManager.I.Sfx("click"); return; }
+            if (required >= 0 && k != required && Tutorial.Active) { AudioManager.I.Sfx("debuff"); return; }   // the lesson asks for one move
             AudioManager.I.Sfx("click");
             chosen = k;
         }
@@ -1072,11 +1076,13 @@ namespace Aetherweave
                     ActionKind kind; BattleUnit target = selected;
                     if (!auto)
                     {
+                        if (coachStep >= 0 && Tutorial.Active) CoachTurn(u); else required = -1;
                         ShowActions(u);
                         waiting = true; chosen = -1;
                         while (chosen < 0 && !auto && !ended) yield return null;
                         waiting = false;
                         actionsRow.gameObject.SetActive(false);
+                        if (coachStep >= 0) CoachDone(false);
                     }
                     if (chosen < 0) { yield return Wait(0.35f); kind = eng.AutoAction(u, out target); }
                     else kind = (ActionKind)chosen;
@@ -1242,6 +1248,7 @@ namespace Aetherweave
 
         IEnumerator End(bool won)
         {
+            if (coachStep >= 0 || (Real && outcome.NeedsCoach)) CoachDone(true);
             ended = true;
             actionsRow.gameObject.SetActive(false);
             whoText.text = "";

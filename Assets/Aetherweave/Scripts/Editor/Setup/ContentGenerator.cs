@@ -20,7 +20,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 68;   // 68 greetings match the recordings; 67 personality subclasses; 60 and 61 are the other session's; 62 the Chinampa Fields shop items; 63 the prince and the new start; 64 form settings sync and the prince's milestones; 65-66 the standard banner's new name (22 Dec)
+        public const int ContentVersion = 69;   // 69 bond to 10 (children stop at 5); 68 greetings match the recordings; 67 personality subclasses; 60 and 61 are the other session's; 62 the Chinampa Fields shop items; 63 the prince and the new start; 64 form settings sync and the prince's milestones; 65-66 the standard banner's new name (22 Dec)
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -64,6 +64,7 @@ namespace Aetherweave.EditorTools
                 { 66, "The standard banner is renamed Sunweaver Chronicle: Dawn Breaks." },
                 { 67, "Class and personality are separate: each hero takes his new personality (Cheerful, Stoic, Brooding, Fierce, Suave, Gracious, Honorable, Roguish)." },
                 { 68, "Heroes whose personality changed keep the greetings they recorded, so the words match the voice." },
+                { 69, "Bond goes to 10 once Act 2 starts (Tezca, the prince, Linden and Pip stop at 5); the first fight is coached in 3D; story scenes get Auto and text-speed buttons." },
             };
             var lines = new List<string>();
             foreach (var kv in notes) if (kv.Key > from && kv.Key <= ContentVersion) lines.Insert(0, "• " + kv.Value);
@@ -87,8 +88,8 @@ namespace Aetherweave.EditorTools
         // ---------- JSON shape ----------
         [Serializable] public class JChoice { public string text, reply, jump; }
         [Serializable] public class JLine { public string kind, speaker, text, name, label, bg, emotion, enter, exit, from, to, at, react; public List<JChoice> choices = new List<JChoice>(); }
-        [Serializable] public class JStory { public string id, owner, title, background; public int episode; public List<JLine> lines = new List<JLine>(); }
-        [Serializable] public class JChar { public string formOf, formLabel; public int formOrder; public bool adult, noSummon, unreleased, skillCounterAll, ultHealModeCleanse; public float ultAllyHeal; public string id, name, title, element, role, weapon, personality, quote, skillName, skillType, ultName, ultType, reach, attackRow, skillRow, ultRow; public float hpMod, atkMod, defMod, ultStrike, skillSeal, sealEnergy, skillBurn, ultBurn, ultJudge, ultJudgeBonus, skillRegrow, ultRegrow, ascSkillRegrow, ultPower, ultCost; public bool ascStartWard, ascRegrowSave, storyHero; public int skillRegrowTurns, ultRegrowTurns, ascSkillRegrowTurns; public bool skillSealOnly, skillCleanse, skillWard, ultCleanse, ultWard; public int spdMod, ultSeal; public int rarity; public bool limited; public float voicePitch; public List<string> tapLines = new List<string>(); public List<string> greetings = new List<string>(); public List<JCostume> costumes = new List<JCostume>(); }
+        [Serializable] public class JStory { public string id, owner, title, background, summary; public int episode; public List<JLine> lines = new List<JLine>(); }
+        [Serializable] public class JChar { public string formOf, formLabel; public int formOrder; public bool adult, child, noSummon, unreleased, skillCounterAll, ultHealModeCleanse; public float ultAllyHeal; public string id, name, title, element, role, weapon, personality, quote, skillName, skillType, ultName, ultType, reach, attackRow, skillRow, ultRow; public float hpMod, atkMod, defMod, ultStrike, skillSeal, sealEnergy, skillBurn, ultBurn, ultJudge, ultJudgeBonus, skillRegrow, ultRegrow, ascSkillRegrow, ultPower, ultCost; public bool ascStartWard, ascRegrowSave, storyHero; public int skillRegrowTurns, ultRegrowTurns, ascSkillRegrowTurns; public bool skillSealOnly, skillCleanse, skillWard, ultCleanse, ultWard; public int spdMod, ultSeal; public int rarity; public bool limited; public float voicePitch; public List<string> tapLines = new List<string>(); public List<string> greetings = new List<string>(); public List<JCostume> costumes = new List<JCostume>(); }
         [Serializable] public class JCostume { public string id, name; }
         [Serializable] public class JEnemy { public string id, name, element, hero, trait, desc, art; public float[] tint; public float hpMul, atkMul, defMul = 1, traitChance, traitPower; public int speed, tier = 1; public bool boss, back, ultSeal; }
         [Serializable] public class JWave { public List<string> enemies = new List<string>(); }
@@ -632,7 +633,7 @@ namespace Aetherweave.EditorTools
                     ch.id = jc.id; ch.displayName = jc.name; ch.title = jc.title; ch.rarity = jc.rarity;
                     ch.element = Parse(jc.element, Element.Ember); ch.weapon = jc.weapon;
                     ch.personality = ParsePersonality(jc.personality); ch.quote = jc.quote; ch.role = Parse(jc.role, ClassInfo.Of(ch.personality));
-                    ch.formOf = jc.formOf ?? ""; ch.formLabel = jc.formLabel ?? ""; ch.formOrder = jc.formOrder; ch.adult = jc.adult; ch.unreleased = jc.unreleased;   // shifts: forms sharing one card
+                    ch.child = jc.child; ch.formOf = jc.formOf ?? ""; ch.formLabel = jc.formLabel ?? ""; ch.formOrder = jc.formOrder; ch.adult = jc.adult; ch.unreleased = jc.unreleased;   // shifts: forms sharing one card
                     ch.portrait = LoadSprite(ArtDir(jc.id) + "/Portraits/" + jc.id + ".png");
                     ch.skill = new SkillData { name = jc.skillName, type = Parse(jc.skillType, SkillType.Strike), effect = skillFx[ch.element] };
                     ch.ultimate = new UltimateData { name = jc.ultName, type = Parse(jc.ultType, UltimateType.Nova), effect = ultFx[ch.element] };
@@ -724,7 +725,7 @@ namespace Aetherweave.EditorTools
                 // the earlier painted art, for the art viewer's "Classic art"
                 ch.classicArt = LoadSprite(Root + "/Art/BattleArt/" + ch.id + ".png");
                 var jch = c.characters.Find(x => x.id == ch.id);
-                if (jch != null) { ch.formOf = jch.formOf ?? ""; ch.formLabel = jch.formLabel ?? ""; ch.formOrder = jch.formOrder; ch.adult = jch.adult; ch.unreleased = jch.unreleased; }   // forms: every build and update
+                if (jch != null) { ch.child = jch.child; ch.formOf = jch.formOf ?? ""; ch.formLabel = jch.formLabel ?? ""; ch.formOrder = jch.formOrder; ch.adult = jch.adult; ch.unreleased = jch.unreleased; }   // forms: every build and update
                 SyncCostumes(ch, jch);
                 SyncVoiceText(ch, jch);
                 EditorUtility.SetDirty(ch);
@@ -899,7 +900,7 @@ namespace Aetherweave.EditorTools
         {
             bool episode = js.episode >= 0;
             var s = Asset<StoryScene>(Data + "/Stories/" + (episode ? "Episodes/" : js.id.StartsWith("ev_") ? "Events/" : "Stages/") + js.id + ".asset");
-            s.id = js.id; s.title = js.title; s.music = MusicTrack.Story;
+            s.id = js.id; s.title = js.title; s.music = MusicTrack.Story; s.summary = js.summary ?? "";
             s.background = db.Background(js.background);
             s.owner = episode ? db.Character(js.owner) : null;
             s.lines = new List<StoryLine>();

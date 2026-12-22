@@ -16,7 +16,8 @@ namespace Aetherweave
     public static class Settings
     {
         const string P = "aw.set.";
-        static bool loaded, large, fps30, vibration = true, tapFx = true, notifications = true, ultVideos = true, headBob, battle3D = true, reduceMotion;
+        static bool loaded, large, fps30, vibration = true, tapFx = true, notifications = true, ultVideos = true, headBob, battle3D = true, reduceMotion, storyAuto;
+        static int storySpeed = 1;
 
         static void Load()
         {
@@ -29,6 +30,8 @@ namespace Aetherweave
             notifications = PlayerPrefs.GetInt(P + "notifications", 1) == 1;
             ultVideos = PlayerPrefs.GetInt(P + "ultVideos", 1) == 1;
             reduceMotion = PlayerPrefs.GetInt(P + "reduceMotion", 0) == 1;
+            storyAuto = PlayerPrefs.GetInt(P + "storyAuto", 0) == 1;
+            storySpeed = Mathf.Clamp(PlayerPrefs.GetInt(P + "storySpeed", 1), 0, 3);
             battle3D = PlayerPrefs.GetInt(P + "battle3D", 1) == 1;
             headBob = PlayerPrefs.GetInt(P + "headBob", 0) == 1;
             lodgeQuality = Mathf.Clamp(PlayerPrefs.GetInt(P + "lodgeQuality", 1), 0, 2);
@@ -47,6 +50,11 @@ namespace Aetherweave
         /// <summary>Ultimate videos in battle, one per hero (off: the drawn cut-in plays instead).</summary>
         /// <summary>Owner, 21 Dec: softens battle flashes and screen cracks, screen shake, camera moves and hit freezes.</summary>
         public static bool ReduceMotion { get { Load(); return reduceMotion; } set { Load(); reduceMotion = value; Set("reduceMotion", value); } }
+        /// <summary>Owner, 21 Dec: story scenes move on by themselves after each line (the Auto chip in the text box).</summary>
+        public static bool StoryAuto { get { Load(); return storyAuto; } set { Load(); storyAuto = value; Set("storyAuto", value); } }
+        /// <summary>Story text speed: 0 Slow, 1 Normal, 2 Fast, 3 Instant.</summary>
+        public static int StorySpeed { get { Load(); return storySpeed; } set { Load(); storySpeed = Mathf.Clamp(value, 0, 3); PlayerPrefs.SetInt(P + "storySpeed", storySpeed); PlayerPrefs.Save(); } }
+        public static string StorySpeedName(int s) { return s <= 0 ? "Slow" : s == 1 ? "Normal" : s == 2 ? "Fast" : "Instant"; }
         public static bool UltimateVideos { get { Load(); return ultVideos; } set { Load(); ultVideos = value; Set("ultVideos", value); } }
         /// <summary>Battle view (owner, 21 Dec): real fights in the 3D arena (default) or the 2D battle screen.</summary>
         public static bool Battle3D { get { Load(); return battle3D; } set { Load(); battle3D = value; Set("battle3D", value); } }

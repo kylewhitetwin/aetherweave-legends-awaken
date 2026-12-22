@@ -51,7 +51,7 @@ namespace Aetherweave
         {
             if (s == null) { if (onDone != null) onDone(); return; }
             Close(false);
-            scene = s; onFinish = onDone; episode = episodeIndex; owner = episodeOwner;
+            scene = s; onFinish = onDone; episode = episodeIndex; owner = episodeOwner; summaryShown = false;
             log.Clear(); hidden = false;
             previous = AudioManager.I.CurrentTrack; previousClip = AudioManager.I.CurrentClip;
             if (s.music != MusicTrack.None) AudioManager.I.PlayMusic(s.music);
@@ -152,13 +152,21 @@ namespace Aetherweave
 
             // Log and Hide text sit just above the box's top edge, as stone chips
             sideRow = UI.Node("SideRow", box);
-            UI.Place(sideRow, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-207 * K, 15 * K), new Vector2(330, 56 * K));
+            UI.Place(sideRow, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-207 * K - 160, 15 * K), new Vector2(650, 56 * K));
             UI.HLayout(sideRow, 18 * K, 0, TextAnchor.MiddleRight);
+            // owner, 21 Dec: Auto (lines move on by themselves) and the text speed, both remembered
+            autoChip = Chip("Auto", 94 * K, () => { Settings.StoryAuto = !Settings.StoryAuto; PaintAuto(); if (Settings.StoryAuto && indicator.gameObject.activeSelf) autoWait = 0.4f; });
+            PaintAuto();
+            speedChip = Chip("Text: " + Settings.StorySpeedName(Settings.StorySpeed), 170 * K, () => { Settings.StorySpeed = (Settings.StorySpeed + 1) % 4; speedChip.text = ("Text: " + Settings.StorySpeedName(Settings.StorySpeed)).ToUpperInvariant(); });
             Chip("Log", 94 * K, ShowLog);
             Chip("Hide text", 140 * K, () => SetHidden(true));
         }
 
-        void Chip(string label, float width, Action onClick)
+        Text autoChip, speedChip;
+        float autoWait = -1f;
+        void PaintAuto() { if (autoChip != null) autoChip.color = Settings.StoryAuto ? UI.GoldBright : Bone; }
+
+        Text Chip(string label, float width, Action onClick)
         {
             var art = Vn("vn_chip");
             var img = UI.Image(sideRow, art != null ? Color.white : UI.Obsidian, art, label);
@@ -168,6 +176,7 @@ namespace Aetherweave
             UI.Fill(t.rectTransform, 10, 4, 10, 4);
             t.resizeTextForBestFit = true; t.resizeTextMinSize = 14; t.resizeTextMaxSize = 22;
             UI.Click(img, onClick);
+            return t;
         }
 
         IEnumerator Run(string label)
@@ -356,8 +365,9 @@ namespace Aetherweave
                 {
                     if (advance || skipping || !IsOpen) break;
                     bodyText.text = text.Substring(0, i);
+                    if (Settings.StorySpeed >= 3) break;   // Instant
                     if (!narration && !babble && i % 3 == 0) AudioManager.I.Sfx("blip", pitch);
-                    yield return new WaitForSecondsRealtime(0.024f);
+                    yield return new WaitForSecondsRealtime(Settings.StorySpeed == 0 ? 0.04f : Settings.StorySpeed == 2 ? 0.01f : 0.024f);
                 }
             }
             if (!IsOpen) yield break;
@@ -366,7 +376,13 @@ namespace Aetherweave
             if (log.Count == 0 || log[log.Count - 1] != LogLine(speaker, text, narration)) log.Add(LogLine(speaker, text, narration));
             advance = false;
             if (skipping) { yield return new WaitForSecondsRealtime(0.06f); yield break; }
-            while (!advance && IsOpen) yield return null;
+            // Auto: a reading pause that grows with the line (and waits for a voiced line to finish)
+            autoWait = 1.1f + text.Length * 0.035f * (Settings.StorySpeed == 0 ? 1.3f : Settings.StorySpeed >= 2 ? 0.75f : 1f);
+            while (!advance && IsOpen)
+            {
+                if (Settings.StoryAuto && !hidden && !Voice.Speaking) { autoWait -= Time.unscaledDeltaTime; if (autoWait <= 0f) break; }
+                yield return null;
+            }
             advance = false;
         }
 
@@ -468,8 +484,11 @@ namespace Aetherweave
             Close(true);
         }
 
+        bool summaryShown;
         void SetSkip(bool on)
         {
+            // owner, 21 Dec: a scene with a summary shows it before skipping, so nobody loses the thread
+            if (on && !summaryShown && scene != null && !string.IsNullOrEmpty(scene.summary)) { summaryShown = true; ShowSkipSummary(); return; }
             skipping = on;
             if (on) { advance = true; SnapStage(); }
             UI.SetStyle(skipBtn, on ? BtnStyle.Gold : BtnStyle.Dark);
@@ -500,6 +519,18 @@ namespace Aetherweave
         }
 
         /// <summary>Everything said so far in this scene, newest at the bottom.</summary>
+        /// <summary>Skipping a scene with a summary: the summary first, then Skip or Keep reading.</summary>
+        void ShowSkipSummary()
+        {
+            var m = GameRoot.I.Modal(1100);
+            GameRoot.ModalTitle(m, "Skip " + scene.title + "?");
+            var t = UI.Text(m, scene.summary, 28, UI.Ink, TextAnchor.MiddleCenter);
+            UI.Size(t, -1, 150);
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Keep reading", GameRoot.I.CloseModal, BtnStyle.Dark, 26), 260, 64);
+            UI.Size(UI.Button(row, "Skip", () => { GameRoot.I.CloseModal(); SetSkip(true); }, BtnStyle.Gold, 26), 220, 64);
+        }
+
         void ShowLog()
         {
             var m = GameRoot.I.Modal(1300);

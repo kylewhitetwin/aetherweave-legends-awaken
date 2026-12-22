@@ -141,7 +141,9 @@ namespace Aetherweave
 
         [Header("Companion and stories")]
         public List<PersonalityGreeting> greetings = new List<PersonalityGreeting>();
-        public int[] episodeBondRequirements = { 0, 2, 4 };
+        public int[] episodeBondRequirements = { 0, 2, 4, 6, 8, 10 };   // owner, 21 Dec: six bond stories, the last (the finale) at Bond 10
+        [Tooltip("Act 2 starts once this stage is cleared (the end of Act 1): bonds 6-10 open for every hero who isn't a child.")]
+        public string act2StartsAfter = "5-6";
         public int storyFirstReadGems = 30;
         public int storyBondReward = 20;
         public int talkBond = 4;

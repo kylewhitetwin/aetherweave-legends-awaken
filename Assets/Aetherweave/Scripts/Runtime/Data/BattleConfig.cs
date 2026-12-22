@@ -127,6 +127,8 @@ namespace Aetherweave
         public int burnMaxStacks = 3;
         [Tooltip("Relic Resolve: the most chance a hero can have to shrug off an enemy's Seal, Burn or stat cut.")]
         [Range(0, 1)] public float resolveCap = 0.5f;
+        [Tooltip("Extra stats at Bond 10 (bond adds 3% a level up to Bond 5, nothing for 6-9, then this at 10).")]
+        public float bond10Bonus = 0.03f;
         [Tooltip("Turns a burn lasts; every new stack resets it.")]
         public int burnTurns = 3;
         [Tooltip("Share of healing a burning unit loses (Drain included).")]

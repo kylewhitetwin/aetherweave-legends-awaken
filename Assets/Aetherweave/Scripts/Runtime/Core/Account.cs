@@ -206,12 +206,12 @@ namespace Aetherweave
                 if (c == null) continue;
                 cards.Add(c.FormGroup);
                 if (c.rarity == 5) fiveCards.Add(c.FormGroup);
-                if (h.bond >= 5) maxCards.Add(c.FormGroup);   // Bond 5 is the top for every hero until the older forms' stories
+                if (h.bond >= 5) maxCards.Add(c.FormGroup);   // Bond 5 is Act 1's top (and a child's for good)
             }
             int owned = cards.Count, fives = fiveCards.Count, maxBond = maxCards.Count;
             // the Dawnfeather Festival's last mission, whichever event is running now
             bool herald = S.events.Exists(e => e != null && e.id == "dawnfeather" && e.cleared.Contains("t3"));
-            return new List<TitleInfo>
+            var list = new List<TitleInfo>
             {
                 new TitleInfo { name = "Last Weaver", how = "Where every story starts.", unlocked = true },
                 new TitleInfo { name = "Threadbreaker", how = "Clear the whole campaign.", unlocked = DB.stages.Count > 0 && S.cleared.Contains(DB.stages[DB.stages.Count - 1].id) },
@@ -222,6 +222,15 @@ namespace Aetherweave
                 new TitleInfo { name = "Veteran", how = "Win 100 battles.", unlocked = S.battlesWon >= 100 },
                 new TitleInfo { name = "Skybreaker", how = "Clear floor 25 of a battle tower.", unlocked = BestTowerFloor() >= 25 },
             };
+            // owner, 21 Dec: Bond 10 with a hero gives a title of his own (one per card)
+            var sworn = new HashSet<string>();
+            foreach (var h in S.heroes)
+            {
+                var c = DB.Character(h.id);
+                if (c == null || h.bond < Game.MaxBond || !sworn.Add(c.FormGroup)) continue;
+                list.Add(new TitleInfo { name = c.ShortName + "'s Sworn Friend", how = "Reach Bond 10 with " + c.ShortName + ".", unlocked = true });
+            }
+            return list;
         }
 
         /// <summary>Redeems a code. Returns a message for the player.</summary>

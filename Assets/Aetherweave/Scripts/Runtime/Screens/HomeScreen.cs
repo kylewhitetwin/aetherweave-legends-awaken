@@ -308,7 +308,8 @@ namespace Aetherweave
             var nm = UI.Text(plate.transform, c.displayName, 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             nm.horizontalOverflow = HorizontalWrapMode.Overflow;
             UI.Size(nm, 300, 50);
-            UI.Hearts(plate.transform, h.bond, 5, 24);
+            int hcap = Game.BondCap(h.id);   // 5 in Act 1 and for a child, 10 in Act 2
+            UI.Hearts(plate.transform, Mathf.Min(h.bond, hcap), hcap, hcap > 5 ? 16 : 24);
             int unread = Game.Unread(c);
             var st = UI.Button(plate.transform, unread > 0 ? "Stories (" + unread + ")" : "Stories", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }, BtnStyle.Dark, 22);
             UI.Size(st, 170, 54);

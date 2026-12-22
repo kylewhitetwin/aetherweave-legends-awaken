@@ -68,6 +68,7 @@ namespace Aetherweave
         }
 
         public static void Stop() { if (AudioManager.I != null) AudioManager.I.StopVoice(); }
+        public static bool Speaking { get { return AudioManager.I != null && AudioManager.I.VoicePlaying; } }
 
         static void Play(string id, VoiceProfile p, int syl, int seed, VoiceMood mood, float pitchMul)
         {
