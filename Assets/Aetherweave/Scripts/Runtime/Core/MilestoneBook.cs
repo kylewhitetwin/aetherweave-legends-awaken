@@ -8,7 +8,7 @@ namespace Aetherweave
     /// Milestone 1 changes the Skill, 2 is a named passive, 3 changes the Ultimate. Heroes are added batch by batch
     /// (5-stars first); a hero not listed has no milestones yet. How many are open: Ascension.Milestones.
     /// </summary>
-    public static class MilestoneBook
+    public static partial class MilestoneBook
     {
         public class Entry
         {
@@ -18,6 +18,10 @@ namespace Aetherweave
 
         static readonly Dictionary<string, Entry> book = new Dictionary<string, Entry>
         {
+            { "tezca_prince", new Entry { passive = "Before Breakfast", text = new[] {
+                "Sunrise Pounce also gives the next ally to act +10% SPD for 2 turns.",
+                "The team starts every battle with 10 energy.",
+                "Morning Rally also gives every ally +10% SPD for 2 turns." } } },
             { "tezca", new Entry { passive = "First to Leap", text = new[] {
                 "Sunleap Roar also gives a Ward to the ally with the lowest HP.",
                 "Tezca always takes the first turn of a battle, and his row gets +10% SPD for the first 2 turns.",
@@ -55,6 +59,11 @@ namespace Aetherweave
                 "Each time an enemy first drops below half HP, Kemmet gains 15 energy.",
                 "Weighing of the Heart judges enemies under 65% HP instead of 50%." } } },
         };
+
+        static MilestoneBook() { PxAdd(book); }
+
+        /// <summary>Optional: entries kept outside this file (a second part of this class elsewhere in the project).</summary>
+        static partial void PxAdd(Dictionary<string, Entry> b);
 
         public static Entry Of(string heroId)
         {

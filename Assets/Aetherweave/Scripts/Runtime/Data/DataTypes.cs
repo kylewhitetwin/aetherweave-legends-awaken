@@ -258,6 +258,8 @@ namespace Aetherweave
         public bool cleanse;
         [Tooltip("Gives every ally a Ward: it blocks the next debuff (seal, ultimate seal or stat cut), lasting up to BattleConfig.wardTurns of his turns.")]
         public bool ward;
+        [Tooltip("Riposte only: the counter stance answers every enemy hit until his next turn, not just the first.")]
+        public bool counterAll;
         [Tooltip("Chance (0-1) per hit to add a Burn stack (up to BattleConfig.burnMaxStacks): fire damage each turn and halved healing.")]
         [Range(0f, 1f)] public float burn;
     }
@@ -277,6 +279,10 @@ namespace Aetherweave
         public bool cleanse;
         [Tooltip("Gives every ally a Ward that blocks the next debuff.")]
         public bool ward;
+        [Tooltip("After the ultimate, every ally heals this share of his max HP (0.08 = 8%).")]
+        [Range(0f, 1f)] public float allyHeal;
+        [Tooltip("Gambit only: its healing mode also removes one debuff from every ally.")]
+        public bool healModeCleanse;
         [Tooltip("Chance (0-1) per hit to add a Burn stack.")]
         [Range(0f, 1f)] public float burn;
         [Tooltip("Stasis only: enemies under this share of max HP are judged: they take judgeBonus more damage from it and are paralyzed (0 = no judgment; Kemmet 0.5).")]
@@ -372,6 +378,12 @@ namespace Aetherweave
         [Range(0, 1)] public float featured5Chance = 0.5f;
         [Range(0, 1)] public float featured4Chance = 0.5f;
         public bool enabled = true;
+        [Tooltip("Opens once this campaign stage is cleared (empty: always open). Test mode opens it at once.")]
+        public string opensAfter = "";
+        [Tooltip("Shown in test mode only.")]
+        public bool testOnly;
+        [Tooltip("The banner's own heroes: summons of a rarity it lists come from here (other rarities from the standard pool). Empty: the standard pool.")]
+        public List<CharacterData> pool = new List<CharacterData>();
     }
 
     [Serializable]

@@ -64,8 +64,21 @@ namespace Aetherweave.EditorTools
                 "Version " + PlayerSettings.bundleVersion + " (code " + PlayerSettings.Android.bundleVersionCode + ")", "OK");
         }
 
+        /// <summary>A public build: Assets/Aetherweave/Private is hidden for the build (PrivateContentGuard).</summary>
         [MenuItem("Aetherweave/Android/Build APK", false, 201)]
-        public static void BuildApkMenu()
+        public static void BuildApkMenu() { BuildApk(false); }
+
+        /// <summary>A test build for the owner's own phone, with the private content. Never share this APK.</summary>
+        [MenuItem("Aetherweave/Android/Build Test APK (with private content)", false, 203)]
+        public static void BuildTestApkMenu()
+        {
+            if (!EditorUtility.DisplayDialog("Test APK with private content",
+                "This APK includes the unreleased content in the Private folder. Keep it on your own phone: don't post or share it.",
+                "Build", "Cancel")) return;
+            BuildApk(true);
+        }
+
+        static void BuildApk(bool withPrivate)
         {
             if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Android, BuildTarget.Android))
             {
@@ -98,7 +111,7 @@ namespace Aetherweave.EditorTools
                 }
             }
             if (!EditorSceneManagerSave()) return;
-            Build();
+            Build(withPrivate);
         }
 
         static bool EditorSceneManagerSave()
@@ -189,11 +202,29 @@ namespace Aetherweave.EditorTools
             return Math.Max(1, n[0] * 10000 + n[1] * 100 + n[2]);
         }
 
-        static void Build()
+        static void Build(bool withPrivate)
+        {
+            bool hidden = false;
+            try
+            {
+                if (!withPrivate) hidden = PrivateContentGuard.Hide();
+                BuildNow(withPrivate);
+            }
+            catch (Exception e)
+            {
+                EditorUtility.DisplayDialog("Build stopped", e.Message, "OK");
+            }
+            finally
+            {
+                if (hidden) PrivateContentGuard.Restore();
+            }
+        }
+
+        static void BuildNow(bool withPrivate)
         {
             ApplySettings();
             Directory.CreateDirectory(OutputFolder);
-            string path = OutputFolder + "/Sunweaver-" + PlayerSettings.bundleVersion + ".apk";
+            string path = OutputFolder + "/Sunweaver-" + PlayerSettings.bundleVersion + (withPrivate ? "-test-private" : "") + ".apk";
             var options = new BuildPlayerOptions
             {
                 scenes = new[] { ScenePath },

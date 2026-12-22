@@ -328,7 +328,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(uniq && Citizens.Lines(Citizens.Get("soldier_puma"),false).Length>0,"citizen keys and names are unique and everyone has something to say"); }
 { // recorded voice lines: 13 clips per hero, and the text that plays each one
   var awaiting=new HashSet<string>{"kemmet"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
-  int missing=0; foreach(var id in CH.Keys) if(!awaiting.Contains(id) && (string.IsNullOrEmpty(CH[id].formOf) || CH[id].adult)) foreach(var k in VoiceLines.Kinds) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/"+VoiceLines.Path(id,k)+".mp3")) missing++;
+  int missing=0; foreach(var id in CH.Keys) if(!awaiting.Contains(id) && !CH[id].unreleased && (string.IsNullOrEmpty(CH[id].formOf) || CH[id].adult)) foreach(var k in VoiceLines.Kinds) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/"+VoiceLines.Path(id,k)+".mp3")) missing++;
   Check(CH.Count>=29 && missing==0 && VoiceLines.Kinds.Length==13,"every hero has his 13 recorded lines ("+CH.Count+" heroes, "+missing+" missing; awaiting recording: "+string.Join(", ",awaiting)+")");
   var vh=ScriptableObject.CreateInstance<CharacterData>(); vh.id="elden"; vh.personality=Personality.Princely;
   vh.tapLines=new List<string>{"a","b","Sixty years I've kept the Archive. The Archive, I suspect, keeps me.","d"};
@@ -365,7 +365,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Console.WriteLine("best level-40 no ascension ATK "+ma+" DEF "+md);
   Check(ca>ma && cd>md && cs>0,"stat bars have room above a level-40 hero"); }
 { // side profiles: four views for every hero
-  int miss=0; foreach(var id in CH.Keys) foreach(var k in new[]{"full_l","full_r","bust_l","bust_r"}) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/Sides/"+id+"_"+k+".png")) miss++;
+  int miss=0; foreach(var id in CH.Keys) if(!CH[id].unreleased) foreach(var k in new[]{"full_l","full_r","bust_l","bust_r"}) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/Sides/"+id+"_"+k+".png")) miss++;
   Check(miss==0,"every hero has his four side profiles ("+miss+" missing)"); }
 // seals (owner, 21 Dec)
 Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.sealStamp=-1; };
@@ -617,5 +617,55 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(Game.ActiveForm("tezca")==CH["tezca"],"and keeps showing the Sunfeather he already had");
   Check(Game.StageGuests(s11).Count==2 && Game.StageEntries(s11).Count<=5,"1-1 still has room rules with an older team");
   db.startingHeroes.Clear(); db.startingHeroes.AddRange(oldStart); typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{oldSave});
+}
+// ---------- kit options, banner gates, banner gates, unreleased heroes, the prince's milestones ----------
+{
+  Func<string[],int,int,BattleEngine> B=(ids,ms,sd)=>{ var st=new StageData(); st.level=20; st.waves=new List<EnemyWave>(); var wv=new EnemyWave(); wv.enemies.Add(EN["thornboar"]); wv.enemies.Add(EN["sungolem"]); wv.enemies.Add(EN["cinderbat"]); st.waves.Add(wv);
+    var tm=new List<HeroEntry>(); for(int i=0;i<ids.Length;i++) tm.Add(new HeroEntry{character=CH[ids[i]],stats=Game.BaseStats(CH[ids[i]],cfg,30,0,0),slot=i,milestones=ms});
+    var eg=new BattleEngine(st,tm,cfg,sd,Formation.ShieldWall); eg.NextWave(); foreach(var e in eg.enemies){ e.maxHp=e.hp=1e7f; } return eg; };
+  Func<BattleEngine,string,BattleUnit> U=(eg,id)=>eg.heroes.Find(x=>x.hero.id==id);
+  Func<List<BattleEvent>,string,int> Count=(l,txt)=>l.FindAll(x=>x.text==txt).Count;
+  // counterAll: the stance answers every hit until his next turn
+  var cz=CH["caelum"]; bool oldCa=cz.skill.counterAll; cz.skill.counterAll=true;
+  var ec=B(new[]{"caelum"},0,3); var cu=U(ec,"caelum"); cu.maxHp=cu.hp=1e7f; cu.cooldown=0; ec.HeroAct(cu,ActionKind.Skill,null);
+  int counters=0; foreach(var en in ec.enemies) counters+=Count(ec.EnemyAct(en),"Counter!");
+  Check(cu.counterAll && counters>=2,"a counterAll stance answers every hit, not just the first ("+counters+" counters)");
+  cz.skill.counterAll=oldCa;
+  var ec2=B(new[]{"caelum"},0,3); var cu2=U(ec2,"caelum"); cu2.maxHp=cu2.hp=1e7f; cu2.cooldown=0; ec2.HeroAct(cu2,ActionKind.Skill,null);
+  int c2=0; foreach(var en in ec2.enemies) c2+=Count(ec2.EnemyAct(en),"Counter!");
+  Check(c2<=1,"an ordinary stance still counters once");
+  // allyHeal: an ultimate that heals every ally
+  var ish=CH["ishan"]; float oldAh=ish.ultimate.allyHeal; ish.ultimate.allyHeal=0.08f;
+  var eh=B(new[]{"ishan","durgan"},0,4); var du=U(eh,"durgan"); du.hp=du.maxHp*0.5f; var iu=U(eh,"ishan"); iu.energy=cfg.ultimateCost; eh.HeroAct(iu,ActionKind.Ultimate,null);
+  Check(du.hp>=du.maxHp*0.57f,"an allyHeal ultimate heals every ally ("+(du.hp/du.maxHp).ToString("0.00")+")");
+  ish.ultimate.allyHeal=oldAh;
+  // healModeCleanse: the Gambit's healing mode clears a debuff
+  var js=CH["jasper"]; bool oldHm=js.ultimate.healModeCleanse; js.ultimate.healModeCleanse=true;
+  var eg3=B(new[]{"jasper","durgan"},0,5); var d3=U(eg3,"durgan"); var j3=U(eg3,"jasper"); d3.hp=d3.maxHp*0.2f; j3.hp=j3.maxHp*0.3f;
+  d3.buffs.Add(new StatusEffect{stat=StatKind.ATK,value=-0.2f,turns=3}); j3.energy=cfg.ultimateCost; var gl=eg3.HeroAct(j3,ActionKind.Ultimate,null);
+  Check(Count(gl,"Gambit: Second Wind")==1 && !d3.buffs.Exists(b=>b.value<0),"a healModeCleanse Gambit clears debuffs in its healing mode");
+  js.ultimate.healModeCleanse=oldHm;
+  // banner gates and a banner's own pool
+  var bx=new BannerData{id="zz_extra",opensAfter="1-3"}; bx.pool.Add(CH["kael"]);
+  Game.Save.cleared.Remove("1-3"); Check(!GachaConfig.Unlocked(bx),"a banner with opensAfter stays shut until that stage is cleared");
+  Game.Save.cleared.Add("1-3"); Check(GachaConfig.Unlocked(bx),"and opens once it is");
+  bx.testOnly=true; Check(!GachaConfig.Unlocked(bx),"a test-only banner stays hidden outside test mode");
+  var p4=Gacha.Pool(db,bx,4); var p3=Gacha.Pool(db,bx,3);
+  Check(p4.Count==1 && p4[0]==CH["kael"] && p3.Count==Gacha.Pool(db,3).Count,"a banner's own pool sets its rarities; the others come from the standard pool");
+  var rr=new System.Random(9); var pt=new PitySave(); bool allKael=true; for(int i=0;i<300;i++){ var r=Gacha.Roll(db,bx,pt,rr); if(r.hero!=null&&r.hero.rarity==4&&r.hero!=CH["kael"]) allKael=false; } Check(allKael,"its 4-stars all come from its pool");
+  // unreleased heroes: hidden until owned
+  var ux=ScriptableObject.CreateInstance<CharacterData>(); ux.id="zz_unrel"; ux.rarity=5; ux.formOf="zz_card"; ux.unreleased=true; ux.inGachaPool=false; db.characters.Add(ux);
+  Check(!Game.Visible(ux) && !Game.CardFace(ux),"an unreleased form stays out of the Heroes grid");
+  Game.AddHero("zz_unrel"); Check(Game.Visible(ux) && Game.CardFace(ux),"once owned (test mode) he shows, even with no main form on his card");
+  Game.Save.heroes.RemoveAll(x=>x.id=="zz_unrel"); db.characters.Remove(ux);
+  Check(Game.EpisodeKey(CH["tezca_prince"],0)==Game.EpisodeKey(CH["tezca"],0) && Game.EpisodeKey(CH["tezca"],0)=="tezca#0","forms share their card's story progress (old keys unchanged)");
+  // the prince's milestones
+  var ep=B(new[]{"tezca_prince","durgan","elden"},3,6); var pu=U(ep,"tezca_prince"); float e0=U(ep,"durgan").energy; ep.Advance(); var first=ep.current.isHero?ep.HeroAct(ep.current,ActionKind.Defend,null):ep.EnemyAct(ep.current);
+  Check(U(ep,"durgan").energy>=e0+10f && first.Exists(x=>x.text=="Before Breakfast"),"Before Breakfast: the team starts with 10 energy");
+  pu.cooldown=0; ep.HeroAct(pu,ActionKind.Skill,null); Check(ep.heroes.Exists(h=>h!=pu && h.buffs.Exists(b=>b.stat==StatKind.SPD&&Math.Abs(b.value-0.1f)<0.001f)),"Sunrise Pounce speeds up the next ally to act");
+  var ep3=B(new[]{"tezca_prince","durgan"},3,7); var pu3=U(ep3,"tezca_prince"); pu3.energy=cfg.ultimateCost; ep3.HeroAct(pu3,ActionKind.Ultimate,null);
+  Check(ep3.heroes.TrueForAll(h=>h.buffs.Exists(b=>b.stat==StatKind.SPD&&Math.Abs(b.value-0.1f)<0.001f)),"Morning Rally gives every ally +10% SPD");
+  var ep0=B(new[]{"tezca_prince","durgan"},1,8); ep0.Advance(); var bb0=ep0.current.isHero?ep0.HeroAct(ep0.current,ActionKind.Defend,null):ep0.EnemyAct(ep0.current); Check(!bb0.Exists(x=>x.text=="Before Breakfast"),"Before Breakfast needs his second milestone");
+  Check(MilestoneBook.Of("tezca_prince")!=null && MilestoneBook.Of("tezca_prince").passive=="Before Breakfast","the prince's milestones are in the book");
 }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

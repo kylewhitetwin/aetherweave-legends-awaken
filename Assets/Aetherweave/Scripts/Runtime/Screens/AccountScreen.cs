@@ -667,7 +667,8 @@ namespace Aetherweave
                 if (h.bond >= 5) maxBond++;
             }
             int read = 0, episodes = 0;
-            foreach (var c in db.characters) if (c != null) for (int i = 0; i < c.episodes.Count; i++) { episodes++; if (s.readStories.Contains(Game.EpisodeKey(c, i))) read++; }
+            var cardsSeen = new HashSet<string>();   // forms share their card's stories: count each card once
+            foreach (var c in db.characters) if (c != null && cardsSeen.Add(c.FormGroup)) for (int i = 0; i < c.episodes.Count; i++) { episodes++; if (s.readStories.Contains(Game.EpisodeKey(c, i))) read++; }
             var rows = new List<string[]>
             {
                 new[] { "Heroes collected", owned + " / " + db.characters.Count },

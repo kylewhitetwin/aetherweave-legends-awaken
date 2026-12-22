@@ -81,6 +81,8 @@ namespace Aetherweave
         public int formOrder;
         [Tooltip("An older form: his bond can grow past 5, to 10.")]
         public bool adult;
+        [Tooltip("Not released yet: hidden from players (lists, summons) unless owned; test mode shows him and adds him when tapped.")]
+        public bool unreleased;
         /// <summary>The card this hero shows on: his own id, or the hero he is a form of.</summary>
         public string FormGroup { get { return string.IsNullOrEmpty(formOf) ? id : formOf; } }
 
