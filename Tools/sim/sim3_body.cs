@@ -15,6 +15,7 @@ var P=new Dictionary<string,int[]>{
   {"MID",new[]{35,4,2,1,3,6}},
   {"LOW",new[]{28,1,2,0,0,4}},
   {"OLDMAX",new[]{40,0,0,0,0,10}},
+  {"MAXG",new[]{40,15,2,5,5,10}},   // MAX with a generic 4-star class weapon instead of the signature (fair for heroes without one)
 };
 Func<string[],string,List<HeroEntry>> Team=(ids,p)=>{var q=P[p]; var l=new List<HeroEntry>(); foreach(var id in ids) l.Add(Entry(CH[id],q[0],q[1],q[2],q[3],q[4],q[5])); return l;};
 Func<StageData,string[],string,int,int> Rate=(st,ids,p,seed)=>{int w=0; for(int i=0;i<40;i++) if(BattleEngine.Simulate(st,Team(ids,p),cfg,seed+i).won) w++; return w*100/40;};
@@ -37,6 +38,23 @@ if(mode=="milestones"){
   int baseL=mst.level; while(mst.level<400 && RateMs(mst,team0,3,60)[0]>=50) mst.level+=2;
   Console.WriteLine(string.Join(",",ids).PadRight(46)+" lv"+baseL+"  none "+r0[0]+"% ("+r0[1]+" rounds)  all three "+r3[0]+"% ("+r3[1]+" rounds)  +"+(r3[0]-r0[0])+"   same 50% at lv"+mst.level+" (enemies +"+((mst.level-baseL)*100/baseL)+"%)");
   mst.level=L; }
+}
+// heroes: each hero (env HEROES, comma list) swapped into the 4-star team at full progression, on a floor where the
+// team with a reference hero (env REF, default caelum) wins about half: win rate with no milestones and with all three,
+// and the reference hero's own numbers for comparison. Nothing here names a hero, so it works for any content file.
+if(mode=="heroes"){
+ Func<StageData,List<HeroEntry>,int,int,int> RateH=(st,team0,ms,n)=>{ int w=0; for(int i=0;i<n;i++){ var tm=new List<HeroEntry>(); foreach(var h in team0) tm.Add(new HeroEntry{character=h.character,stats=h.stats,mods=h.mods,atkLv=h.atkLv,skillLv=h.skillLv,ultLv=h.ultLv,milestones=ms}); if(BattleEngine.Simulate(st,tm,cfg,900+i).won) w++; } return w*100/n; };
+ // the floor level at which the team wins half its fights (higher = stronger team)
+ // averaged over the floors in env FLOORS (indexes into the Starlit Spire, default 15), so one floor's enemy elements don't decide it
+ var floors=new List<int>(); var fenv=Environment.GetEnvironmentVariable("FLOORS"); if(!string.IsNullOrEmpty(fenv)) foreach(var x in fenv.Split(',')) floors.Add(int.Parse(x)); if(floors.Count==0) floors.Add(15);
+ Func<List<HeroEntry>,int,int> Even=(tm,ms)=>{ int sum=0; foreach(var fi in floors){ var st=starlit[Math.Min(fi,starlit.Count-1)]; int L0=st.level, lo=5, hi=400;
+  while(hi-lo>2){ int mid=(lo+hi)/2; st.level=mid; if(RateH(st,tm,ms,60)>=50) lo=mid; else hi=mid; } st.level=L0; sum+=lo; } return sum/floors.Count; };
+ var list=new List<string>(); var env=Environment.GetEnvironmentVariable("HEROES"); if(!string.IsNullOrEmpty(env)) foreach(var x in env.Split(',')) if(CH.ContainsKey(x.Trim())) list.Add(x.Trim());
+ Func<string,string[]> TeamFor=hid=>{ var t=new List<string>(A4); int drop=t.FindIndex(x=>Game.Card(x)==Game.Card(hid)); if(drop<0) drop=t.FindIndex(x=>CH[x].role==CH[hid].role); t.RemoveAt(drop>=0?drop:0); t.Add(hid); return t.ToArray(); };
+ Console.WriteLine("Each hero in the 4-star team ("+string.Join(",",A4)+"; his own card or his class swapped out), full progression with a class weapon: the floor level the team wins half at");
+ string prof=Environment.GetEnvironmentVariable("PROFILE"); if(string.IsNullOrEmpty(prof)) prof="MAXG";
+ foreach(var hid in list){ var tm=Team(TeamFor(hid),prof); int e0=Even(tm,0), e3=Even(tm,3);
+  Console.WriteLine((hid+" ("+CH[hid].rarity+"* "+CH[hid].role+")").PadRight(34)+" no milestones lv"+e0+"   all three lv"+e3+"   (+"+((e3-e0)*100/Math.Max(1,e0))+"%)"); }
 }
 // campaign: the starters (minus Reyn) plus the beginner 4-star with his signature, growing as a real player would
 // campaigntune: finds each new stage's level so the expected team wins ~90% (bosses ~75%)
