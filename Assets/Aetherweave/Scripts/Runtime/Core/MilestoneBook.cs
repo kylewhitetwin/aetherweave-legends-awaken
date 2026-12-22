@@ -30,7 +30,7 @@ namespace Aetherweave
             { "rowan", new Entry { passive = "The Flowers Talk Back", text = new[] {
                 "Glade Song also gives the back row 10 energy.",
                 "Allies in his row heal 4% max HP each turn.",
-                "Bloom of the First Spring also clears every ally's debuffs." } } },
+                "Bloom of the First Spring also lifts every ally's seals." } } },
             { "marrek", new Entry { passive = "Hidden Cargo", text = new[] {
                 "Harpoon Hook steals the target's shield, or one buff if it has no shield.",
                 "Marrek starts every battle with 30 energy.",
@@ -63,6 +63,47 @@ namespace Aetherweave
                 "Tempered Stand also gives him +20% DEF while the shield holds.",
                 "The front row starts every battle with a shield worth 10% of their max HP.",
                 "Forgeheart Bulwark's shields are 20% bigger, and the front row gets +15% DEF for 2 turns." } } },
+            // batch 3: the 3-stars (turning 4-star, turning 5-star, full Ascension)
+            { "pip", new Entry { passive = "Just in Case", text = new[] {
+                "Brave Hop gives 5 more energy and Pip a shield worth 10% of his max HP.",
+                "When an ally falls, Pip gains +20% ATK and 20 energy.",
+                "Clover Charge lasts 1 turn longer." } } },
+            { "toma", new Entry { passive = "Lights the Way Home", text = new[] {
+                "Lantern Glow also heals each ally it Cleanses for 8% max HP.",
+                "Allies below 30% HP take 15% less damage.",
+                "Festival of Lights heals 20% instead of 10%." } } },
+            { "bram", new Entry { passive = "Undefeated", text = new[] {
+                "Tail Slam also pushes the target's turn back.",
+                "+10% ATK for each enemy he defeats, up to 3.",
+                "Death Roll Fists: the first two hits always land on the same target." } } },
+            { "hector", new Entry { passive = "A Name and a Reason", text = new[] {
+                "While he taunts, the back row takes 15% less damage.",
+                "The first enemy to hit him each battle is slowed for 2 turns.",
+                "Warden's Bastion's taunt lasts 1 turn longer." } } },
+            { "reyn", new Entry { passive = "Tracker", text = new[] {
+                "Pinning Shot also cuts the target's DEF by 15%.",
+                "+20% damage to slowed enemies.",
+                "Mirage Stampede also makes enemies deal 15% less damage for 2 turns." } } },
+            { "finn", new Entry { passive = "All Teeth", text = new[] {
+                "Bite Down poisons the target for 2 turns.",
+                "Each critical hit gives him 5 energy.",
+                "Riptide Flurry gets 1 more strike." } } },
+            { "jasper", new Entry { passive = "Special Delivery", text = new[] {
+                "Pickpocket gives the party 10 energy.",
+                "His Skill comes back 1 turn sooner.",
+                "Smoke and Mirrors also makes the party take 15% less damage for 1 turn." } } },
+            { "ozric", new Entry { passive = "Teacup Hexes", text = new[] {
+                "Swamp Hex also poisons the target for 2 turns.",
+                "His debuffs last 1 turn longer.",
+                "Bog Curse also cuts every enemy's DEF by 20% for 2 turns." } } },
+            { "corin", new Entry { passive = "Keeps a Tally", text = new[] {
+                "Hearthglow heals allies below half HP 10% more.",
+                "Each heal raises his healing by 2%, up to 20%.",
+                "Kindled Mercy also lifts every ally's seals." } } },
+            { "kesh", new Entry { passive = "Never as Far Away", text = new[] {
+                "Sting of the Dunes also slows the target by 10% SPD.",
+                "+15% damage to back-row enemies.",
+                "Sandsea Blight's poison hits 30% harder." } } },
             { "tezca_prince", new Entry { passive = "Before Breakfast", text = new[] {
                 "Sunrise Pounce also gives the next ally to act +10% SPD for 2 turns.",
                 "The team starts every battle with 10 energy.",

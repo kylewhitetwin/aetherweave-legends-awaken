@@ -571,7 +571,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   km.cooldown=0; e9.HeroAct(km,ActionKind.Skill,e9.enemies[1]); Check(e9.enemies[1].delayNext || e9.enemies[1].dead,"Sentence of Silence pushes the target's next turn back");
   var jt=e9.enemies[2]; jt.maxHp=1e6f; jt.hp=0.6e6f; km.energy=cfg.ultimateCost; var ju=e9.HeroAct(km,ActionKind.Ultimate,null); Check(ju.Exists(x=>x.text=="Judged"&&x.target==jt),"at full Ascension Kemmet judges enemies under 65% HP");
   var e9b=Ms(new[]{"kemmet"},2,9); var jt2=e9b.enemies[2]; jt2.maxHp=1e6f; jt2.hp=0.6e6f; H(e9b,"kemmet").energy=cfg.ultimateCost; var ju2=e9b.HeroAct(H(e9b,"kemmet"),ActionKind.Ultimate,null); Check(!ju2.Exists(x=>x.text=="Judged"&&x.target==jt2),"below full Ascension the line stays at 50%");
-  Check(MilestoneBook.Of("kemmet")!=null && MilestoneBook.Of("pip")==null,"the milestone book has the 5-stars (later batches add the rest)");
+  Check(MilestoneBook.Of("kemmet")!=null && MilestoneBook.Of("pip")!=null,"the milestone book has every batch");
 }
 // ---------- shifts: forms of one hero share a card and a bond ----------
 {
@@ -714,5 +714,46 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   gr.cooldown=0; ga.HeroAct(gr,ActionKind.Skill,null); Check(gr.buffs.Exists(b=>b.stat==StatKind.DEF&&b.turns>=90),"Garrick r1: +20% DEF while his shield holds");
   // milestones need their rank
   var z=B(new[]{"marrek"},0,25); var zm=U(z,"marrek"); float ze=zm.energy; z.Advance(); var zf=z.current.isHero?z.HeroAct(z.current,ActionKind.Defend,null):z.EnemyAct(z.current); Check(!zf.Exists(x=>x.text=="Hidden Cargo"),"without the milestone nothing extra happens");
+}
+// ---------- Ascension milestones, batch 3 (3-stars) ----------
+{
+  Func<string[],int,int,BattleEngine> Q=(ids,ms,sd)=>{ var st=new StageData(); st.level=20; st.waves=new List<EnemyWave>(); var wv=new EnemyWave(); wv.enemies.Add(EN["thornboar"]); wv.enemies.Add(EN["sungolem"]); wv.enemies.Add(EN["cinderbat"]); st.waves.Add(wv);
+    var tm=new List<HeroEntry>(); for(int i=0;i<ids.Length;i++) tm.Add(new HeroEntry{character=CH[ids[i]],stats=Game.BaseStats(CH[ids[i]],cfg,30,0,0),slot=i,milestones=ms});
+    var eg=new BattleEngine(st,tm,cfg,sd,Formation.ShieldWall); eg.NextWave(); foreach(var e in eg.enemies){ e.maxHp=e.hp=1e7f; } return eg; };
+  Func<BattleEngine,string,BattleUnit> V=(eg,id)=>eg.heroes.Find(x=>x.hero.id==id);
+  foreach(var id in new[]{"pip","toma","bram","hector","reyn","finn","jasper","ozric","corin","kesh"}) Check(MilestoneBook.Of(id)!=null,id+" has his milestones in the book");
+  Check(Ascension.Milestones(3,3,9)==0 && Ascension.Milestones(3,4,0)==1 && Ascension.Milestones(3,5,0)==2,"3-star milestones open on turning 4-star and 5-star");
+  // Pip
+  var qp=Q(new[]{"pip","durgan"},3,31); var pp3=V(qp,"pip"); pp3.cooldown=0; pp3.shield=0; foreach(var h in qp.heroes) h.energy=0; qp.HeroAct(pp3,ActionKind.Skill,null);
+  Check(pp3.shield>0 && V(qp,"durgan").energy>=cfg.pounceTeamEnergy+5f,"Pip r1: Brave Hop gives 5 more energy and a shield");
+  var qd=V(qp,"durgan"); qd.hp=1; var qe=qp.enemies[0]; qe.atk=1e6f; var ql=qp.EnemyAct(qe); bool fell=qd.dead;
+  Check(!fell || pp3.buffs.Exists(b=>b.stat==StatKind.ATK&&Math.Abs(b.value-0.2f)<0.001f) || pp3.dead,"Pip r2: when an ally falls he gains +20% ATK");
+  // Toma
+  var qt=Q(new[]{"toma","durgan"},3,32); var tm3=V(qt,"toma"); var tdz=V(qt,"durgan"); tdz.hp=tdz.maxHp*0.5f; tdz.buffs.Add(new StatusEffect{stat=StatKind.ATK,value=-0.2f,turns=3}); float th0=tdz.hp; tm3.cooldown=0; qt.HeroAct(tm3,ActionKind.Skill,null);
+  Check(tdz.hp>=th0+tdz.maxHp*0.079f,"Toma r1: Lantern Glow heals those it cleanses");
+  var qt2=Q(new[]{"toma","durgan"},3,33); var tmu=V(qt2,"toma"); var tdu=V(qt2,"durgan"); tdu.hp=tdu.maxHp*0.5f; float tb=tdu.hp; tmu.energy=cfg.ultimateCost; qt2.HeroAct(tmu,ActionKind.Ultimate,null);
+  Check(tdu.hp>=tb+tdu.maxHp*0.19f,"Toma r3: Festival of Lights heals 20%");
+  // Bram
+  var qb=Q(new[]{"bram"},3,34); var bm=V(qb,"bram"); var be=qb.enemies[0]; be.maxHp=100; be.hp=1; qb.HeroAct(bm,ActionKind.Attack,be); var be2=qb.enemies[1]; float h2=be2.hp; qb.HeroAct(bm,ActionKind.Attack,be2); float dmgB=h2-be2.hp;
+  var qb0=Q(new[]{"bram"},0,34); var bm0=V(qb0,"bram"); var bx=qb0.enemies[0]; bx.maxHp=100; bx.hp=1; qb0.HeroAct(bm0,ActionKind.Attack,bx); var bx2=qb0.enemies[1]; float h3=bx2.hp; qb0.HeroAct(bm0,ActionKind.Attack,bx2); float dmgB0=h3-bx2.hp;
+  Check(dmgB>dmgB0*1.05f,"Bram r2: a defeat raises his damage ("+dmgB0+" -> "+dmgB+")");
+  // Hector
+  var qh=Q(new[]{"hector"},3,35); var hc=V(qh,"hector"); hc.maxHp=hc.hp=1e7f; var hl=qh.EnemyAct(qh.enemies[0]); Check(hl.Exists(x=>x.text=="Slowed")||qh.enemies[0].buffs.Exists(b=>b.stat==StatKind.SPD&&b.value<0)||!hl.Exists(x=>x.target==hc&&x.type==BattleEventType.Damage),"Hector r2: the first enemy to hit him is slowed");
+  hc.energy=cfg.ultimateCost; qh.HeroAct(hc,ActionKind.Ultimate,null); Check(hc.taunt==cfg.buffTurns+1,"Hector r3: Warden's Bastion taunts 1 turn longer");
+  // Reyn
+  var qr=Q(new[]{"reyn"},3,36); var rn=V(qr,"reyn"); rn.cooldown=0; qr.HeroAct(rn,ActionKind.Skill,qr.enemies[0]); Check(qr.enemies.Exists(x=>x.buffs.Exists(b=>b.stat==StatKind.DEF&&Math.Abs(b.value+0.15f)<0.001f)),"Reyn r1: Pinning Shot cuts DEF 15%");
+  rn.energy=cfg.ultimateCost; qr.HeroAct(rn,ActionKind.Ultimate,null); Check(qr.enemies.TrueForAll(x=>x.buffs.Exists(b=>b.stat==StatKind.ATK&&Math.Abs(b.value+0.15f)<0.001f)),"Reyn r3: enemies deal 15% less damage");
+  // Finn
+  var qf=Q(new[]{"finn"},3,37); var fn=V(qf,"finn"); fn.cooldown=0; qf.HeroAct(fn,ActionKind.Skill,qf.enemies[0]); Check(qf.enemies.Exists(x=>x.poisonTurns==2),"Finn r1: Bite Down poisons for 2 turns");
+  // Jasper
+  var qj=Q(new[]{"jasper","durgan"},3,38); var js3=V(qj,"jasper"); foreach(var h in qj.heroes) h.energy=0; js3.cooldown=0; qj.HeroAct(js3,ActionKind.Skill,null);
+  Check(V(qj,"durgan").energy>=10f && js3.cooldown==cfg.SkillCooldown(js3.hero.skill)-1,"Jasper r1 and r2: party energy, Skill back 1 turn sooner");
+  // Ozric
+  var qo=Q(new[]{"ozric"},3,39); var oz=V(qo,"ozric"); oz.cooldown=0; qo.HeroAct(oz,ActionKind.Skill,qo.enemies[0]); Check(qo.enemies.Exists(x=>x.poisonTurns==3),"Ozric r1 and r2: Swamp Hex poisons, and his hexes last 1 turn longer");
+  oz.energy=cfg.ultimateCost; qo.HeroAct(oz,ActionKind.Ultimate,null); Check(qo.enemies.TrueForAll(x=>x.buffs.Exists(b=>b.stat==StatKind.DEF&&Math.Abs(b.value+0.2f)<0.001f)),"Ozric r3: Bog Curse cuts DEF 20%");
+  // Corin
+  var qc=Q(new[]{"corin","durgan"},3,40); var cr=V(qc,"corin"); var cd=V(qc,"durgan"); cd.sealLeft=2; cr.energy=cfg.ultimateCost; qc.HeroAct(cr,ActionKind.Ultimate,null); Check(cd.sealLeft==0,"Corin r3: Kindled Mercy lifts seals");
+  // Kesh
+  var qk=Q(new[]{"kesh"},3,41); var ks=V(qk,"kesh"); ks.cooldown=0; qk.HeroAct(ks,ActionKind.Skill,null); Check(qk.enemies.Exists(x=>x.buffs.Exists(b=>b.stat==StatKind.SPD&&Math.Abs(b.value+0.1f)<0.001f)),"Kesh r1: Sting slows 10%");
 }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

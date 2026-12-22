@@ -510,6 +510,7 @@ namespace Aetherweave
                     break;
                 case ActionKind.Skill:
                     hitLog.Clear(); hitAll.Clear(); logging = true;
+                    skillCaster = u;
                     DoSkill(u, c.skill, target, ev);
                     logging = false;
                     if (c.skill.seal > 0f)
@@ -519,6 +520,7 @@ namespace Aetherweave
                     CleanseWard(u, c.skill.cleanse, c.skill.ward, ev);
                     if (c.skill.burn > 0f) foreach (var t in hitAll) if (!t.dead && rng.NextDouble() < c.skill.burn) Burn(u, t, ev);
                     MsAfterSkill(u, target, ev);
+                    skillCaster = null;
                     break;
                 case ActionKind.Ultimate:
                     hitLog.Clear(); hitAll.Clear(); logging = true;
@@ -671,11 +673,15 @@ namespace Aetherweave
                     if (t != null) HitT(u, t, t.HpRatio < 0.5f ? p * cfg.executeLowHpBonus : p, ev, ul.effect);
                     break;
                 case UltimateType.Frenzy:
+                    BattleUnit lastF = null;
                     for (int i = 0; i < cfg.frenzyHits + MsExtraHits(u); i++)
                     {
                         var f = Spread(u, ActionKind.Ultimate);
                         if (f.Count == 0) break;
-                        Hit(u, f[rng.Next(f.Count)], p, ev, ul.effect);
+                        // Bram's Death Roll: the first two hits land on the same target
+                        var pick = i == 1 && MsSameTarget(u) && lastF != null && f.Contains(lastF) ? lastF : f[rng.Next(f.Count)];
+                        lastF = pick;
+                        Hit(u, pick, p, ev, ul.effect);
                     }
                     break;
                 case UltimateType.Eclipse:
@@ -724,7 +730,7 @@ namespace Aetherweave
                         AddBuff(a, StatKind.ATK, p, ev, cfg.buffTurns + 1 + MsAnthemTurns(u));
                         AddBuff(a, StatKind.DEF, cfg.anthemDefUp, ev, cfg.buffTurns + 1 + MsAnthemTurns(u));
                         if (a != u) GainEnergy(a, cfg.anthemEnergy);
-                        Heal(u, a, a.maxHp * 0.1f, ev, ul.effect);
+                        Heal(u, a, a.maxHp * MsAnthemHeal(u), ev, ul.effect);
                     }
                     break;
                 case UltimateType.Flourish:
@@ -1144,6 +1150,7 @@ namespace Aetherweave
                         if (worst != null) a.buffs.Remove(worst); else did = false;
                     }
                     if (did) ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = a, text = "Cleansed" });
+                    if (did && M(u, "toma", 1) && skillCaster == u) Heal(u, a, a.maxHp * 0.08f, ev, null);   // Toma's Lantern Glow
                 }
                 if (ward)
                 {
@@ -1207,6 +1214,7 @@ namespace Aetherweave
             a.damageDealt += dmg;
             if (t.isHero) t.energy = Mathf.Min(cfg.ultimateCost, t.energy + cfg.energyWhenHit);
             if (crit && a.isHero && a.cls == Role.Vanguard) GainEnergy(a, cfg.duelistCritEnergy);
+            if (crit && a.isHero) MsCrit(a, ev);
             ev.Add(new BattleEvent { type = BattleEventType.Damage, source = a, target = t, amount = dmg, crit = crit, weak = weak, resisted = res, guarded = guarded, effect = fx, element = a.element });
             if (t.hp <= 0 && MsCheatDeath(t, ev)) { }
             else if (t.hp <= 0)
@@ -1238,7 +1246,7 @@ namespace Aetherweave
         void Poison(BattleUnit src, BattleUnit t, List<BattleEvent> ev)
         {
             if (t == null || t.dead || t.isHero) return;
-            t.poison = Mathf.Max(t.poison, src.Stat(StatKind.ATK) * cfg.poisonPower * (1 + src.statusChance));
+            t.poison = Mathf.Max(t.poison, src.Stat(StatKind.ATK) * cfg.poisonPower * (1 + src.statusChance) * MsPoisonPower(src));
             t.poisonTurns = cfg.poisonTurns + MsPoisonTurns(src);
             t.poisoner = src;
             ev.Add(new BattleEvent { type = BattleEventType.Trait, source = src, target = t, text = "Poisoned" });
@@ -1267,6 +1275,7 @@ namespace Aetherweave
             if (t.dead) return;
             if (t.Burning) amount *= 1f - cfg.burnHealCut;   // burning: healing (Drain too) is cut
             if (src != null && src.healFocus == t) amount *= 1.5f;   // Elden's Second Reading
+            amount *= MsHealMul(src, t);
             int n = Mathf.RoundToInt(amount * (1f + (src != null ? src.healing : 0f)));
             if (n <= 0) return;
             float over = t.hp + n - t.maxHp;
