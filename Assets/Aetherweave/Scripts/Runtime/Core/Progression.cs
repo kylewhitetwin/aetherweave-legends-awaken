@@ -89,6 +89,18 @@ namespace Aetherweave
             return h != null && Tier(c) >= 5 && h.awakening >= Cfg.MaxAscension(5);
         }
 
+        /// <summary>How many of the three milestones are open (owner, 21 Dec). Born 5-star: ranks 5, 10, 15. Born 4-star: rank 6 of the
+        /// 4-star tier, turning 5-star, full Ascension. Born 3-star: turning 4-star, turning 5-star, full Ascension.</summary>
+        public static int Milestones(int rarity, int tier, int rank)
+        {
+            tier = Mathf.Clamp(Mathf.Max(rarity, tier), 3, 5);
+            if (tier >= 5 && rank >= 15) return 3;
+            if (rarity >= 5) return rank >= 10 ? 2 : rank >= 5 ? 1 : 0;
+            if (tier >= 5) return 2;
+            if (rarity == 4) return rank >= 6 ? 1 : 0;
+            return tier >= 4 ? 1 : 0;
+        }
+
         /// <summary>The max rank in the hero's current star tier.</summary>
         public static int Max(CharacterData c) { return Cfg.MaxAscension(Tier(c)); }
 

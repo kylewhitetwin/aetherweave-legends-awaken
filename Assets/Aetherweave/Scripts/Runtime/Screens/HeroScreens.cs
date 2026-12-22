@@ -1012,6 +1012,7 @@ namespace Aetherweave
                 var up = UI.Text(p, "At +" + max + ", " + c.ShortName + " becomes a <color=#" + SummonScreen.ColorUtilityHex(UI.RarityColor(tier + 1)) + "><b>" + (tier + 1) + "-star</b></color> and ascension starts again at +0, paid with " + Ascension.GeneralName(tier + 1) + "s.", 22, UI.Mute);
                 UI.Size(up, -1, 40);
             }
+            MilestoneList(p, h, tier, asc);
             // rank table
             var tt = UI.Text(p, "Rank costs", 26, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold); UI.Size(tt, -1, 40);
             var grid = Widgets.GridOf(p, new Vector2(118, 70), max, 1100);
@@ -1025,6 +1026,26 @@ namespace Aetherweave
             float now = cfg.AscensionBonus(c.rarity, tier, asc), top = cfg.AscensionBonus(c.rarity, 5, 15);
             var at = UI.Text(p, "Ascension  <color=#ffc54a><b>" + tier + "★ +" + asc + " / +" + max + "</b></color>   <size=20><color=#cbb99e>+" + cfg.AscStep(c.rarity, tier).ToString("0.##") + "% stats per rank · now +" + (now * 100).ToString("0.#") + "% of +" + (top * 100).ToString("0.#") + "% at 5★ +15</color></size>", 26, UI.Ink);
             UI.Size(at, -1, 44);
+        }
+
+        /// <summary>The three Ascension milestones, shown from the start: open ones bright, locked ones with the rank that opens them.</summary>
+        void MilestoneList(RectTransform p, HeroSave h, int tier, int asc)
+        {
+            var book = MilestoneBook.Of(c.id);
+            if (book == null) return;
+            int open = Ascension.Milestones(c.rarity, tier, asc);
+            var mt = UI.Text(p, "Milestones", 26, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold); UI.Size(mt, -1, 40);
+            string[] kinds = { c.skill != null ? c.skill.name : "Skill", book.passive, c.ultimate != null ? c.ultimate.name : "Ultimate" };
+            for (int i = 0; i < 3; i++)
+            {
+                bool on = i < open;
+                var row = Widgets.Row(p, 76, 12);
+                var lk = UI.Image(row, on ? UI.Gold : Color.white, on ? UI.Star : (Game.DB != null ? Game.DB.MenuIcon("lock") : null), on ? "Open" : "Lock");
+                lk.preserveAspect = true; UI.Size(lk, 40, 40);
+                if (lk.sprite == null) lk.color = Color.clear;
+                var t = UI.Text(row, "<b>" + kinds[i] + "</b>  <size=18><color=#cbb99e>" + (on ? "open" : MilestoneBook.OpensAt(c.rarity, i)) + "</color></size>\n<size=20>" + book.text[i] + "</size>", 22, on ? UI.Ink : UI.Mute, TextAnchor.MiddleLeft);
+                UI.Size(t, 1040, 76);
+            }
         }
 
         static void IconCount(Transform row, Sprite icon, Sprite fallback, string name, int n)

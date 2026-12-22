@@ -1018,6 +1018,19 @@ namespace Aetherweave
                         if (tv != null) Popup(tv, e.text, new Color32(255, 170, 120, 255), 26);
                         yield return Wait(0.2f);
                         break;
+                    case BattleEventType.Revive:   // Aurelian's full-Ascension Ultimate brings a fallen ally back
+                        if (tv != null)
+                        {
+                            tv.die = -1f;
+                            if (tv.card != null) tv.card.localRotation = Quaternion.identity;
+                            if (tv.frame != null) { var rc = tv.frame.material.color; rc.a = 1f; tv.frame.material.color = rc; }
+                            if (tv.hud != null) tv.hud.gameObject.SetActive(true);
+                            ModelAct(tv, HeroAction.Idle, tv.pivot.position);
+                            Popup(tv, "+" + e.amount, new Color32(140, 255, 160, 255), 28);
+                            AudioManager.I.Sfx("heal");
+                        }
+                        yield return Wait(0.3f);
+                        break;
                     case BattleEventType.Death:
                         if (tv != null) { tv.die = 0f; if (tv.hud != null) tv.hud.gameObject.SetActive(false); ModelAct(tv, HeroAction.KO, tv.pivot.position); if (!HasModel(tv)) Shatter(tv); }
                         AudioManager.I.Sfx("defeat", 1.4f);
