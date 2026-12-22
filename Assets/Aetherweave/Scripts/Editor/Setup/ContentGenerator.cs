@@ -110,7 +110,7 @@ namespace Aetherweave.EditorTools
             AssetDatabase.CreateFolder(parent, Path.GetFileName(path));
         }
 
-        static Sprite LoadSprite(string path)
+        public static Sprite LoadSprite(string path)
         {
             if (!File.Exists(path)) return null;
             var ti = AssetImporter.GetAtPath(path) as TextureImporter;
@@ -915,7 +915,7 @@ namespace Aetherweave.EditorTools
             }
         }
 
-        static BannerData MakeBanner(JBanner jb, GameDatabase db)
+        public static BannerData MakeBanner(JBanner jb, GameDatabase db)
         {
             var b = new BannerData { id = jb.id, name = jb.name, subtitle = jb.subtitle, limited = jb.limited, endDate = jb.endDate ?? "", startDate = jb.startDate ?? "", image = LoadSprite(Root + "/Art/KeyArt/" + jb.image + ".jpg") };
             if (!string.IsNullOrEmpty(jb.featured5)) b.featured5 = db.Character(jb.featured5);

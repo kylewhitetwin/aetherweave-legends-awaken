@@ -23,7 +23,7 @@ namespace Aetherweave.EditorTools
             var cfg = db.gacha;
             if (cfg == null) { EditorGUILayout.HelpBox("The Game Database has no Gacha Config.", MessageType.Error); return; }
             if (so == null || so.targetObject != cfg) so = new SerializedObject(cfg);
-            tab = GUILayout.Toolbar(tab, new[] { "Rates & Pity", "Banners", "Hero Pool", "Simulator", "Ascension", "Weapon Banner", "Weapons" }, GUILayout.Height(26));
+            tab = GUILayout.Toolbar(tab, new[] { "Rates & Pity", "Banners", "Hero Pool", "Simulator", "Ascension", "Weapon Banners", "Weapons", "Featured Banner" }, GUILayout.Height(26));
             scroll = EditorGUILayout.BeginScrollView(scroll);
             so.Update();
             switch (tab)
@@ -35,6 +35,7 @@ namespace Aetherweave.EditorTools
                 case 4: AscensionGUI(cfg); break;
                 case 5: WeaponBannerGUI(cfg); break;
                 case 6: WeaponsGUI(); break;
+                case 7: BannerLab.GUI(db, cfg); break;
             }
             if (so.ApplyModifiedProperties()) LabUtil.Dirty(cfg);
             EditorGUILayout.EndScrollView();

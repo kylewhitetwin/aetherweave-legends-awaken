@@ -44,11 +44,11 @@ public static class Input{ public static int touchCount; public static Touch Get
 public enum KeyCode{None,Space,Return,Escape,Alpha1,Alpha2,Alpha3, Alpha4,P,A,KeypadEnter,D,LeftArrow,RightArrow,W,S,E,UpArrow,DownArrow,LeftShift,RightShift}
 public class Texture:Object{ public int anisoLevel;  public int width,height; public FilterMode filterMode; public TextureWrapMode wrapMode; }
 public enum RenderTextureFormat{ARGB32=0,Default=7}
-public class RenderTexture:Texture{ public RenderTexture(int w,int h,int d){} public RenderTexture(int w,int h,int d,RenderTextureFormat f){} public bool Create(){return true;} public void Release(){} }
+public class RenderTexture:Texture{ public static RenderTexture active; public static RenderTexture GetTemporary(int w,int h){return null;} public static void ReleaseTemporary(RenderTexture r){} public RenderTexture(int w,int h,int d){} public RenderTexture(int w,int h,int d,RenderTextureFormat f){} public bool Create(){return true;} public void Release(){} }
 public enum FilterMode{Point,Bilinear,Trilinear}
 public enum TextureWrapMode{Repeat,Clamp}
 public enum TextureFormat{RGBA32=4,ARGB32=5,RGB24=3,Alpha8=1}
-public class Texture2D:Texture{ public Texture2D(int w,int h,TextureFormat f,bool mip,bool linear){} public bool LoadImage(byte[] b){return true;}  public void ReadPixels(Rect r,int x,int y){}  public Texture2D(int w,int h){} public Texture2D(int w,int h,TextureFormat f,bool mip){} public void SetPixels32(Color32[] c){} public Color32[] GetPixels32(){return null;} public void SetPixels(Color[] c){} public Color[] GetPixels(){return null;} public Color[] GetPixels(int x,int y,int w,int h){return null;} public void SetPixel(int x,int y,Color c){} public Color GetPixel(int x,int y){return Color.white;} public void Apply(){} public void Apply(bool m){} public void Apply(bool m,bool r){} public bool isReadable; public byte[] EncodeToPNG(){return null;} public static Texture2D whiteTexture; }
+public class Texture2D:Texture{ public byte[] EncodeToJPG(int q){return null;} public Texture2D(int w,int h,TextureFormat f,bool mip,bool linear){} public bool LoadImage(byte[] b){return true;}  public void ReadPixels(Rect r,int x,int y){}  public Texture2D(int w,int h){} public Texture2D(int w,int h,TextureFormat f,bool mip){} public void SetPixels32(Color32[] c){} public Color32[] GetPixels32(){return null;} public void SetPixels(Color[] c){} public Color[] GetPixels(){return null;} public Color[] GetPixels(int x,int y,int w,int h){return null;} public void SetPixel(int x,int y,Color c){} public Color GetPixel(int x,int y){return Color.white;} public void Apply(){} public void Apply(bool m){} public void Apply(bool m,bool r){} public bool isReadable; public byte[] EncodeToPNG(){return null;} public static Texture2D whiteTexture; }
 public enum SpriteMeshType{FullRect,Tight}
 public class Sprite:Object{ public Texture2D texture; public Rect rect,textureRect; public Vector4 border; public Vector2 pivot; public float pixelsPerUnit; public static Sprite Create(Texture2D t,Rect r,Vector2 p){return null;} public static Sprite Create(Texture2D t,Rect r,Vector2 p,float ppu){return null;} public static Sprite Create(Texture2D t,Rect r,Vector2 p,float ppu,uint ex,SpriteMeshType m,Vector4 b){return null;} }
 public class Font:Object{ public static Font CreateDynamicFontFromOSFont(string n,int s){return null;} }
@@ -152,3 +152,5 @@ public sealed class VideoPlayer:UnityEngine.Behaviour{
 }
 
 namespace UnityEngine{ public enum PrimitiveType{Sphere,Capsule,Cylinder,Cube,Plane,Quad} }
+
+namespace UnityEngine { public static class Graphics{ public static void Blit(Texture s,RenderTexture d){} } }
