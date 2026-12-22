@@ -34,7 +34,16 @@ namespace Aetherweave
             // pushed-back units go last this round
             var late = queue.FindAll(x => x.delayNext);
             foreach (var x in late) { queue.Remove(x); queue.Add(x); x.delayNext = false; }
+            PxRoundStart();
             if (round != 1) return;
+            // the prince's Before Breakfast: the team starts with 10 energy
+            foreach (var t in heroes)
+            {
+                if (t.dead || !M(t, "tezca_prince", 2)) continue;
+                foreach (var a in heroes) if (!a.dead) GainEnergy(a, 10f);
+                Pop(t, MilestoneBook.Of("tezca_prince").passive, pending);
+                break;
+            }
             foreach (var t in heroes)
             {
                 if (t.dead || !M(t, "tezca", 2)) continue;
@@ -63,6 +72,7 @@ namespace Aetherweave
                 Pop(u, MilestoneBook.Of("hildergrant").passive, ev);
             }
             u.healFocus = M(u, "elden", 2) ? MostHurt(u) : null;   // Second Reading: chosen before anyone is healed
+            PxTurnStart(u, ev);
         }
 
         /// <summary>After a hero's Skill: the Skill milestones.</summary>
@@ -88,6 +98,13 @@ namespace Aetherweave
             }
             if (M(u, "vesper", 1)) { u.shade = true; Pop(u, "Shade Step", ev); }
             if (M(u, "kemmet", 1) && target != null && !target.dead && !queue.Contains(target)) target.delayNext = true;   // still to act this round: the Slow already sent it last
+            if (M(u, "tezca_prince", 1))
+            {
+                // Sunrise Pounce: the next ally to act gets +10% SPD for 2 turns
+                var next = queue.Find(x => x.isHero && !x.dead && x != u);
+                if (next != null) AddBuff(next, StatKind.SPD, 0.1f, ev, 2);
+            }
+            PxAfterSkill(u, target, ev);
         }
 
         /// <summary>After a hero's Ultimate: the Ultimate milestones that add to it.</summary>
@@ -113,12 +130,14 @@ namespace Aetherweave
             if (M(u, "vesper", 3))
                 foreach (var f in Foes(u)) if (f.poisonTurns > 0) AddBuff(f, StatKind.DEF, -0.2f, ev, 2);
             if (M(u, "durgan", 3) && u.ultDamage > 0) Heal(u, u, u.ultDamage * 0.1f, ev, null);
+            if (M(u, "tezca_prince", 3)) foreach (var a in Allies(u)) AddBuff(a, StatKind.SPD, 0.1f, ev, 2);   // Morning Rally: +10% SPD
+            PxAfterUltimate(u, ev);
         }
 
         // ---------- numbers the moves read ----------
 
         /// <summary>Extra Frenzy, Flourish hits; longer Anthem boosts; Kemmet's wider judgment.</summary>
-        int MsExtraHits(BattleUnit u) { return M(u, "durgan", 3) ? 2 : M(u, "caelum", 3) ? 1 : 0; }
+        int MsExtraHits(BattleUnit u) { int n = M(u, "durgan", 3) ? 2 : M(u, "caelum", 3) ? 1 : 0; PxExtraHits(u, ref n); return n; }
         int MsAnthemTurns(BattleUnit u) { return M(u, "tezca", 3) ? 1 : 0; }
         float MsJudgeBelow(BattleUnit u, float baseBelow) { return M(u, "kemmet", 3) ? Mathf.Max(baseBelow, 0.65f) : baseBelow; }
         float MsSkillPower(BattleUnit u, SkillData s) { return M(u, "durgan", 1) && s.type == SkillType.Blast && u.HpRatio < 0.5f ? 1.3f : 1f; }
@@ -133,6 +152,7 @@ namespace Aetherweave
             if (t.markTurns > 0) m *= 1.15f;                                    // Hildergrant's mark: everyone hits harder
             if (M(a, "durgan", 2) && a.gritStacks > 0) m *= 1f + 0.05f * a.gritStacks;   // Worse the Odds
             if (t.shade) m *= 0.5f;                                            // Vesper's Shade Step
+            PxDamage(a, t, ref m);
             return m;
         }
 
@@ -181,12 +201,14 @@ namespace Aetherweave
                 foreach (var k in heroes)
                     if (!k.dead && M(k, "kemmet", 2)) { GainEnergy(k, 15f); Pop(k, MilestoneBook.Of("kemmet").passive, ev); }
             }
+            PxAfterHit(a, t, hpBefore, ev);
         }
 
         /// <summary>Caelum's countered enemy deals 20% less damage for 2 turns.</summary>
         void MsAfterCounter(BattleUnit hero, BattleUnit foe, List<BattleEvent> ev)
         {
             if (M(hero, "caelum", 1) && !foe.dead) AddBuff(foe, StatKind.ATK, -0.2f, ev, 2);
+            PxAfterCounter(hero, foe, ev);
         }
 
         /// <summary>Milestone timers that run on the unit's own turns.</summary>
@@ -194,6 +216,22 @@ namespace Aetherweave
         {
             if (u.markTurns > 0 && u.markStamp != stamp) u.markTurns--;
             if (u.thornsTurns > 0 && u.thornsStamp != stamp) u.thornsTurns--;
+            PxEndTurn(u);
         }
+
+        // ---------- extension points ----------
+        // Optional hooks for milestones kept outside this file (a second part of this class elsewhere in the project
+        // may fill them in; when none does, the calls do nothing and are compiled away).
+        partial void PxRoundStart();
+        partial void PxTurnStart(BattleUnit u, List<BattleEvent> ev);
+        partial void PxAfterSkill(BattleUnit u, BattleUnit target, List<BattleEvent> ev);
+        partial void PxBeforeUltimate(BattleUnit u, List<BattleEvent> ev);
+        partial void PxAfterUltimate(BattleUnit u, List<BattleEvent> ev);
+        partial void PxExtraHits(BattleUnit u, ref int n);
+        partial void PxDamage(BattleUnit a, BattleUnit t, ref float m);
+        partial void PxAfterHit(BattleUnit a, BattleUnit t, float hpBefore, List<BattleEvent> ev);
+        partial void PxAfterCounter(BattleUnit hero, BattleUnit foe, List<BattleEvent> ev);
+        partial void PxEndTurn(BattleUnit u);
+        static partial void PxRowOf(BattleUnit u, ActionKind k, ref RowAttack row);
     }
 }

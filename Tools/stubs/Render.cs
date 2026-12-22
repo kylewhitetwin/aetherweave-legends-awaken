@@ -42,7 +42,7 @@ public class Bloom:VolumeComponent{ public VolumeParameter<float> intensity, thr
 public class Vignette:VolumeComponent{ public VolumeParameter<float> intensity, smoothness; }
 }
 #endif
-namespace UnityEditor { public enum ImportAssetOptions{Default=0,ForceUpdate=1,ImportRecursive=256} }
+namespace UnityEditor { public enum ImportAssetOptions{Default=0,ForceUpdate=1,ForceSynchronousImport=8,ImportRecursive=256} }
 namespace UnityEditor.PackageManager {
 public enum StatusCode{InProgress,Success,Failure}
 public class Error{ public string message; }

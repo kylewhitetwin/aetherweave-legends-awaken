@@ -98,11 +98,20 @@ namespace Aetherweave
             return w;
         }
 
+        /// <summary>A banner's own gate: test-only banners need test mode; opensAfter needs that stage cleared (test mode skips it).</summary>
+        public static bool Unlocked(BannerData b)
+        {
+            if (b == null) return false;
+            if (b.testOnly && !TestMode.On) return false;
+            if (string.IsNullOrEmpty(b.opensAfter) || TestMode.On) return true;
+            return Game.Save != null && Game.Save.cleared != null && Game.Save.cleared.Contains(b.opensAfter);
+        }
+
         /// <summary>Open banners, in order (upcoming and ended limited banners are left out).</summary>
         public List<BannerData> OpenBanners()
         {
             var l = new List<BannerData>();
-            foreach (var b in banners) if (b != null && b.enabled && !Ended(b) && !Upcoming(b)) l.Add(b);
+            foreach (var b in banners) if (b != null && b.enabled && !Ended(b) && !Upcoming(b) && Unlocked(b)) l.Add(b);
             return l;
         }
 

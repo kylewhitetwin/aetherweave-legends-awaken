@@ -246,6 +246,12 @@ namespace Aetherweave
         public static void OpenIfRecruited(CharacterData ch, ScreenId backTo = ScreenId.Heroes)
         {
             if (ch == null) return;
+            if (Game.Owned(ch.id) == null && ch.unreleased && TestMode.On)
+            {
+                // test mode: an unreleased hero is added on the spot (there's no other way to get him yet)
+                Game.AddHero(ch.id); Game.Commit();
+                GameRoot.I.Toast("Test mode: " + ch.ShortName + " added");
+            }
             if (Game.Owned(ch.id) == null)
             {
                 GameRoot.I.Toast(ch.ShortName + " isn't recruited yet. Summon him on the banners.");
@@ -321,22 +327,26 @@ namespace Aetherweave
 
         void FormSwitch()
         {
-            var forms = Game.OwnedForms(c.FormGroup);
+            var owned = Game.OwnedForms(c.FormGroup);
+            // test mode: the forms not owned yet can be added here (the only way to get them until they are released)
+            var forms = new List<CharacterData>(owned);
+            if (TestMode.On) foreach (var f in Game.FormsOf(c.FormGroup)) if (!forms.Contains(f)) forms.Add(f);
             if (forms.Count < 2) return;
             float w = Mathf.Min(150f, 600f / forms.Count);
             float x0 = 350f - w * forms.Count / 2f;
             for (int i = 0; i < forms.Count; i++)
             {
                 var f = forms[i];
-                bool on = f == c;
-                string label = !string.IsNullOrEmpty(f.formLabel) ? f.formLabel : f.ShortName;
+                bool on = f == c, have = owned.Contains(f);
+                string label = (have ? "" : "+ ") + (!string.IsNullOrEmpty(f.formLabel) ? f.formLabel : f.ShortName);
                 var b = UI.Button(root, label, () =>
                 {
                     if (f == c) return;
+                    if (Game.Owned(f.id) == null) { Game.AddHero(f.id); GameRoot.I.Toast("Test mode: " + label.Substring(2) + " added"); }
                     Game.SetForm(f);
                     AudioManager.I.Sfx("click");
                     Open(f);
-                }, on ? BtnStyle.Gold : BtnStyle.Dark, 20);
+                }, on ? BtnStyle.Gold : have ? BtnStyle.Dark : BtnStyle.Ghost, 20);
                 UI.Place(b.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(x0 + i * w + 2, -104), new Vector2(w - 4, 44));
             }
         }

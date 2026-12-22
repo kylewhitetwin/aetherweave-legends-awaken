@@ -250,9 +250,18 @@ namespace Aetherweave
         /// shows as, or, with no form owned, his main form. Ordinary heroes always do.</summary>
         public static bool CardFace(CharacterData c)
         {
-            if (c == null) return false;
+            if (c == null || !Visible(c)) return false;
             var af = ActiveForm(c.FormGroup);
-            return af != null ? af == c : string.IsNullOrEmpty(c.formOf);
+            if (af != null) return af == c;
+            // no form owned: the first form players may see (the main form, unless it isn't a hero or is hidden)
+            foreach (var f in FormsOf(c.FormGroup)) if (Visible(f)) return f == c;
+            return false;
+        }
+
+        /// <summary>Whether players may see this hero: released, owned, or test mode.</summary>
+        public static bool Visible(CharacterData c)
+        {
+            return c != null && (!c.unreleased || TestMode.On || Owned(c.id) != null);
         }
 
         /// <summary>Every form of a card in switch order (one entry for an ordinary hero).</summary>
@@ -724,7 +733,7 @@ namespace Aetherweave
             return r != null && i < r.Length ? r[i] : i * 2;
         }
 
-        public static string EpisodeKey(CharacterData c, int i) { return c.id + "#" + i; }
+        public static string EpisodeKey(CharacterData c, int i) { return c.FormGroup + "#" + i; }   // per card: forms share their bond stories
 
         public static bool EpisodeUnlocked(CharacterData c, int i)
         {

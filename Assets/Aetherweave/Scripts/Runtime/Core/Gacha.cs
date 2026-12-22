@@ -32,6 +32,19 @@ namespace Aetherweave
             return list;
         }
 
+        /// <summary>The heroes of a rarity a banner summons from: its own list when it has heroes of that rarity, else the standard pool.</summary>
+        public static List<CharacterData> Pool(GameDatabase db, BannerData banner, int rarity)
+        {
+            if (banner != null && banner.pool != null && banner.pool.Count > 0)
+            {
+                var own = banner.pool.FindAll(c => c != null && c.rarity == rarity);
+                if (own.Count > 0) return own;
+            }
+            return Pool(db, rarity);
+        }
+
+        static bool OwnPool(BannerData b, int rarity) { return b != null && b.pool != null && b.pool.Exists(c => c != null && c.rarity == rarity); }
+
         static CharacterData Pick(List<CharacterData> l, System.Random rng)
         {
             return l.Count == 0 ? null : l[rng.Next(l.Count)];
@@ -48,7 +61,8 @@ namespace Aetherweave
             if (rarity == 5)
             {
                 p.pity5 = 0;
-                if (banner.featured5 != null)
+                if (banner.featured5 == null && OwnPool(banner, 5)) res.hero = Pick(Pool(db, banner, 5), rng);   // a banner with its own 5-stars
+                else if (banner.featured5 != null)
                 {
                     if (p.guaranteed || rng.NextDouble() < banner.featured5Chance) { res.hero = banner.featured5; res.featured = true; p.guaranteed = false; }
                     else { res.hero = Pick(Pool(db, 5), rng); p.guaranteed = true; }
@@ -75,10 +89,10 @@ namespace Aetherweave
                 p.pity4 = 0;
                 if (banner.featured4 != null && banner.featured4.Count > 0 && rng.NextDouble() < banner.featured4Chance)
                 { res.hero = Pick(banner.featured4, rng); res.featured = true; }
-                else res.hero = Pick(Pool(db, 4), rng);
+                else res.hero = Pick(Pool(db, banner, 4), rng);
                 if (res.hero == null) rarity = 3;
             }
-            if (res.hero == null) res.hero = Pick(Pool(db, 3), rng);
+            if (res.hero == null) res.hero = Pick(Pool(db, banner, 3), rng);
             return res;
         }
 

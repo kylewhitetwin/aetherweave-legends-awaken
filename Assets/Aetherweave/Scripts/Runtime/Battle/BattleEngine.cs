@@ -53,6 +53,8 @@ namespace Aetherweave
         public BattleUnit poisoner;
         /// <summary>Duelist counter stance: answers the next enemy hit before their next turn.</summary>
         public bool counter;
+        /// <summary>The counter stance answers every hit until his next turn (SkillData.counterAll).</summary>
+        public bool counterAll;
         // Ascension milestones (BattleMilestones.cs)
         public int markTurns, markStamp, thornsTurns, thornsStamp, hotTurns, gritStacks;
         public float hotShare, ultDamage;
@@ -264,7 +266,9 @@ namespace Aetherweave
         public static RowAttack RowOf(BattleUnit u, ActionKind k)
         {
             if (u == null || !u.isHero || u.hero == null) return RowAttack.None;
-            return k == ActionKind.Attack ? u.hero.attackRow : k == ActionKind.Skill ? u.hero.skillRow : k == ActionKind.Ultimate ? u.hero.ultRow : RowAttack.None;
+            var row = k == ActionKind.Attack ? u.hero.attackRow : k == ActionKind.Skill ? u.hero.skillRow : k == ActionKind.Ultimate ? u.hero.ultRow : RowAttack.None;
+            PxRowOf(u, k, ref row);
+            return row;
         }
 
         /// <summary>Whether a hero's move aims at one chosen enemy (and so has to respect reach).</summary>
@@ -393,7 +397,7 @@ namespace Aetherweave
             if (current.cooldown > 0) current.cooldown--;
             if (current.isHero && current.backRow && formation == Formation.ArrowLine && cfg.arrowLineBackEnergyPerTurn > 0) GainEnergy(current, cfg.arrowLineBackEnergyPerTurn);
             current.defending = false; // a guard lasts until the defender's next turn
-            current.counter = false;
+            current.counter = false; current.counterAll = false;
             return current.isHero ? BattleStep.HeroTurn : BattleStep.EnemyTurn;
         }
 
@@ -519,11 +523,13 @@ namespace Aetherweave
                 case ActionKind.Ultimate:
                     hitLog.Clear(); hitAll.Clear(); logging = true;
                     float dealtBefore = u.damageDealt;
+                    PxBeforeUltimate(u, ev);
                     DoUltimate(u, c.ultimate, target, ev);
                     u.ultDamage = u.damageDealt - dealtBefore;
                     logging = false;
                     if (c.ultimate.sealTurns > 0) foreach (var t in hitLog) if (!t.dead) Seal(u, t, c.ultimate.sealTurns, ev);
                     CleanseWard(u, c.ultimate.cleanse, c.ultimate.ward, ev);
+                    if (c.ultimate.allyHeal > 0f) foreach (var a in Allies(u)) Heal(u, a, a.maxHp * c.ultimate.allyHeal, ev, c.ultimate.effect);
                     if (c.ultimate.burn > 0f) foreach (var t in hitAll) if (!t.dead && rng.NextDouble() < c.ultimate.burn) Burn(u, t, ev);
                     MsAfterUltimate(u, ev);
                     break;
@@ -593,7 +599,7 @@ namespace Aetherweave
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
                     HitT(u, t, p, ev, s.effect);
                     AddBuff(u, StatKind.SPD, 0.2f, ev);
-                    u.counter = true;
+                    u.counter = true; u.counterAll = s.counterAll;
                     ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Counter stance" });
                     break;
                 case SkillType.Trick:
@@ -768,6 +774,7 @@ namespace Aetherweave
             {
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Gambit: Second Wind" });
                 foreach (var a in al) { Heal(u, a, a.maxHp * 0.28f * p, ev, ul.effect); AddShield(u, a, a.maxHp * 0.1f * p, ev, ul.effect); }
+                if (ul.healModeCleanse) CleanseWard(u, true, false, ev);
             }
             else if (mode == 1)
             {
@@ -1215,7 +1222,7 @@ namespace Aetherweave
             if (!t.dead && a.isHero && a.cls == Role.Afflictor && t.poisonTurns <= 0 && rng.NextDouble() < cfg.afflictorPoisonChance + a.statusChance) Poison(a, t, ev);
             if (!t.dead && t.isHero && t.counter && !a.isHero && !a.dead)
             {
-                t.counter = false;
+                if (!t.counterAll) t.counter = false;   // a counterAll stance keeps answering until his next turn
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = t, target = t, text = "Counter!" });
                 ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = t });
                 Hit(t, a, cfg.counterPower * t.atkMul, ev, null);
