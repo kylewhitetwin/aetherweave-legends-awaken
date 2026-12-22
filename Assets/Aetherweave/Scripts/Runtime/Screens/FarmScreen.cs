@@ -316,11 +316,12 @@ namespace Aetherweave
             PlaceTaps();
 
             var bar = UI.Node("Bar", hud);
-            UI.Place(bar, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 26), new Vector2(1100, 70));
+            UI.Place(bar, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 26), new Vector2(1300, 70));
             UI.HLayout(bar, 18, 0, TextAnchor.MiddleCenter);
             harvestBtn = UI.Button(bar, "Harvest all", HarvestAll, BtnStyle.Gold, 24);
             UI.Size(harvestBtn, 300, 66);
             UI.Size(UI.Button(bar, "Auto-assign", () => { Farm.AutoAssign(); AudioManager.I.Sfx("click"); GameRoot.I.Toast("The best crew is at work."); RefreshAll(); RefreshHud(); }, BtnStyle.Dark, 24), 260, 66);
+            UI.Size(UI.Button(bar, "Kitchen", FarmUI.Kitchen, BtnStyle.Dark, 24), 200, 66);   // cooking from the farm too (owner, 22 Dec)
             UI.Size(UI.Button(bar, "Stores", ShowStores, BtnStyle.Dark, 24), 200, 66);
             RefreshHud();
         }
@@ -405,7 +406,7 @@ namespace Aetherweave
             var m = GameRoot.I.Modal(900);
             GameRoot.ModalTitle(m, "Harvest");
             GameRoot.ModalText(m, haul.Summary(), 24, UI.Ink);
-            GameRoot.ModalText(m, "Cook it in the palace kitchen (3D Lodge), or sell it at the Tianguis in the market.", 20, UI.Mute);
+            GameRoot.ModalText(m, "Cook it in the Kitchen, or sell it at the Tianguis in the Market.", 20, UI.Mute);
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Nice", GameRoot.I.CloseModal, BtnStyle.Gold), 200, 60);
         }
@@ -416,11 +417,11 @@ namespace Aetherweave
             GameRoot.ModalTitle(m, "Stores");
             var seeds = new List<string>();
             foreach (var c in Farm.Crops) { int n = Farm.Count(Farm.SeedId(c.id)); if (n > 0) seeds.Add(c.name + " " + n); }
-            GameRoot.ModalText(m, seeds.Count > 0 ? "Seeds: " + string.Join(" · ", seeds.ToArray()) : "No seeds. Buy everyday seeds at the Tianguis (3D Lodge market); rare ones come from bosses and events.", 22, UI.Ink);
+            GameRoot.ModalText(m, seeds.Count > 0 ? "Seeds: " + string.Join(" · ", seeds.ToArray()) : "No seeds. Buy everyday seeds at the Tianguis in the Market; rare ones come from bosses and events.", 22, UI.Ink);
             GameRoot.ModalText(m, FarmUI.Pantry(), 22, UI.Ink);
             var dishes = new List<string>();
             foreach (var d in Farm.Dishes) { int n = Farm.Count(Farm.DishId(d.id)); if (n > 0) dishes.Add(d.name + " " + n); }
-            GameRoot.ModalText(m, dishes.Count > 0 ? "Dishes: " + string.Join(" · ", dishes.ToArray()) : "No dishes yet. Cook in the palace kitchen.", 22, UI.Ink);
+            GameRoot.ModalText(m, dishes.Count > 0 ? "Dishes: " + string.Join(" · ", dishes.ToArray()) : "No dishes yet. Cook them in the Kitchen.", 22, UI.Ink);
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
         }

@@ -84,60 +84,66 @@ namespace Aetherweave
             UI.Size(UI.Button(tabs, "Sell crops", () => { GameRoot.I.CloseModal(); Tianguis(false); }, buying ? BtnStyle.Dark : BtnStyle.Gold, 22), 260, 58);
             UI.Size(UI.Button(tabs, "Buy seeds", () => { GameRoot.I.CloseModal(); Tianguis(true); }, buying ? BtnStyle.Gold : BtnStyle.Dark, 22), 260, 58);
             GameRoot.ModalText(m, "Gold: " + Game.Save.gold.ToString("N0"), 22, UI.Mute);
-            if (!buying)
-            {
-                int shown = 0;
-                foreach (var c in Farm.Crops)
-                {
-                    int have = Farm.Count(Farm.CropId(c.id));
-                    if (have <= 0) continue;
-                    shown++;
-                    var cc = c;
-                    var row = Widgets.Row(m, 60, 14);
-                    UI.Size(UI.Text(row, "<b>" + c.name + "</b>  ×" + have + "  ·  " + Farm.SellPrice(c) + " gold each", 22, UI.Ink, TextAnchor.MiddleLeft), 620, 60);
-                    UI.Size(UI.Button(row, "Sell 1", () => SellAndReopen(cc, 1), BtnStyle.Dark, 22), 160, 56);
-                    UI.Size(UI.Button(row, "Sell all", () => SellAndReopen(cc, have), BtnStyle.Gold, 22), 180, 56);
-                }
-                if (shown == 0) GameRoot.ModalText(m, "You have no crops to sell. The Chinampa Fields grow them.", 22, UI.Mute);
-            }
-            else
-            {
-                foreach (var c in Farm.Crops)
-                {
-                    if (c.rare) continue;
-                    var cc = c;
-                    var row = Widgets.Row(m, 60, 14);
-                    bool sale = Farm.SeedOnSale(c);
-                    int price = Farm.SeedPrice(c);
-                    string label = "<b>" + c.name + " seed</b>  (" + Farm.Count(Farm.SeedId(c.id)) + ")  ·  " + (sale ? price + " gold" : "from account level " + c.seedLevel);
-                    UI.Size(UI.Text(row, label, 22, sale ? UI.Ink : UI.Mute, TextAnchor.MiddleLeft), 620, 60);
-                    foreach (int n in new[] { 1, 5 })
-                    {
-                        int count = n;
-                        var b = UI.Button(row, "Buy " + n, () =>
-                        {
-                            if (!Farm.BuySeeds(cc.id, count)) return;
-                            AudioManager.I.Sfx("click");
-                            GameRoot.I.RefreshTopBar();
-                            GameRoot.I.CloseModal(); Tianguis(true);
-                        }, n == 1 ? BtnStyle.Dark : BtnStyle.Gold, 22);
-                        UI.Size(b, 160, 56);
-                        b.interactable = sale && Game.Save.gold >= price * n;
-                    }
-                }
-                GameRoot.ModalText(m, "Cacao, maguey and Metzxochitl seeds aren't sold: they come from bosses and events.", 20, UI.Mute);
-            }
+            if (!buying) SellRows(m, UI.Ink, () => { GameRoot.I.CloseModal(); Tianguis(false); });
+            else BuySeedRows(m, UI.Ink, () => { GameRoot.I.CloseModal(); Tianguis(true); });
             Close(m);
         }
 
-        static void SellAndReopen(Farm.CropDef c, int n)
+        /// <summary>A row per crop held, with Sell 1 / Sell all. Used by the Lodge stall and the Market's Tianguis tab.</summary>
+        public static void SellRows(RectTransform parent, Color ink, Action refresh)
+        {
+            int shown = 0;
+            foreach (var c in Farm.Crops)
+            {
+                int have = Farm.Count(Farm.CropId(c.id));
+                if (have <= 0) continue;
+                shown++;
+                var cc = c;
+                var row = Widgets.Row(parent, 60, 14);
+                UI.Size(UI.Text(row, "<b>" + c.name + "</b>  ×" + have + "  ·  " + Farm.SellPrice(c) + " gold each", 22, ink, TextAnchor.MiddleLeft), 620, 60);
+                UI.Size(UI.Button(row, "Sell 1", () => Sell(cc, 1, refresh), BtnStyle.Dark, 22), 160, 56);
+                UI.Size(UI.Button(row, "Sell all", () => Sell(cc, have, refresh), BtnStyle.Gold, 22), 180, 56);
+            }
+            if (shown == 0) UI.Size(UI.Text(parent, "You have no crops to sell. The Chinampa Fields grow them.", 22, UI.Mute), -1, 40);
+        }
+
+        /// <summary>A row per everyday seed, with Buy 1 / Buy 5.</summary>
+        public static void BuySeedRows(RectTransform parent, Color ink, Action refresh)
+        {
+            foreach (var c in Farm.Crops)
+            {
+                if (c.rare) continue;
+                var cc = c;
+                var row = Widgets.Row(parent, 60, 14);
+                bool sale = Farm.SeedOnSale(c);
+                int price = Farm.SeedPrice(c);
+                string label = "<b>" + c.name + " seed</b>  (" + Farm.Count(Farm.SeedId(c.id)) + ")  ·  " + (sale ? price + " gold" : "from account level " + c.seedLevel);
+                UI.Size(UI.Text(row, label, 22, sale ? ink : UI.Mute, TextAnchor.MiddleLeft), 620, 60);
+                foreach (int n in new[] { 1, 5 })
+                {
+                    int count = n;
+                    var b = UI.Button(row, "Buy " + n, () =>
+                    {
+                        if (!Farm.BuySeeds(cc.id, count)) return;
+                        AudioManager.I.Sfx("click");
+                        GameRoot.I.RefreshTopBar();
+                        refresh();
+                    }, n == 1 ? BtnStyle.Dark : BtnStyle.Gold, 22);
+                    UI.Size(b, 160, 56);
+                    b.interactable = sale && Game.Save.gold >= price * n;
+                }
+            }
+            UI.Size(UI.Text(parent, "Cacao, maguey and Metzxochitl seeds aren't sold: they come from bosses and events.", 20, UI.Mute), -1, 36);
+        }
+
+        static void Sell(Farm.CropDef c, int n, Action refresh)
         {
             int g = Farm.Sell(c.id, n);
             if (g <= 0) return;
             AudioManager.I.Sfx("coin");
             GameRoot.I.RefreshTopBar();
             GameRoot.I.Toast("+" + g.ToString("N0") + " gold");
-            GameRoot.I.CloseModal(); Tianguis(false);
+            refresh();
         }
 
         // ---------- feeding a hero ----------
