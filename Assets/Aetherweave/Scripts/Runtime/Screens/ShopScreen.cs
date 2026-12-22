@@ -215,6 +215,34 @@ namespace Aetherweave
             // a hero's own Totems come only from his duplicates (10 each, one rank); the Hall sells the colored ones
             var nt = UI.Text(content, "Every rank costs 10 Totems. A duplicate summon gives 10 of that hero's own Totems: one rank.", 22, UI.Mute);
             UI.Size(nt, -1, 34);
+            Exchange(content);
+        }
+
+        /// <summary>Trade spare Totems (from duplicates of fully ascended heroes) for tickets, Fang Crystals and treats.</summary>
+        void Exchange(RectTransform content)
+        {
+            UI.Size(UI.Text(content, "Trade spare Totems", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold), -1, 56);
+            UI.Size(UI.Text(content, "A duplicate of a fully ascended hero gives 10 Totems of his rarity. Spend them on ascension, or trade them here.   Spare: Gold " + Ascension.Spare(5) + " · Silver " + Ascension.Spare(4) + " · Bronze " + Ascension.Spare(3), 22, UI.Mute), -1, 60);
+            foreach (var t0 in Ascension.Trades)
+            {
+                var t = t0;
+                var row = Widgets.Row(content, 64, 16);
+                var ic = UI.Image(row, Color.white, t.rarity >= 5 ? Game.DB.totem5Icon : t.rarity == 4 ? Game.DB.totem4Icon : Game.DB.totem3Icon, "Totem");
+                ic.preserveAspect = true; UI.Size(ic, 56, 56);
+                if (ic.sprite == null) ic.color = Color.clear;
+                UI.Size(UI.Text(row, t.cost + " " + Ascension.GeneralName(t.rarity) + "s  →  1 " + t.label, 26, Color.white, TextAnchor.MiddleLeft), 620, 64);
+                var b = UI.Button(row, "Trade", () =>
+                {
+                    var got = Ascension.DoTrade(t);
+                    if (got == null) return;
+                    AudioManager.I.Sfx("coin");
+                    GameRoot.I.Toast(got);
+                    GameRoot.I.RefreshTopBar();
+                    Rebuild();
+                }, Ascension.CanTrade(t) ? BtnStyle.Gold : BtnStyle.Dark, 24);
+                UI.Size(b, 200, 60);
+                b.interactable = Ascension.CanTrade(t);
+            }
         }
 
         void Card(Transform parent, ShopItem item)

@@ -26,6 +26,47 @@ namespace Aetherweave
         {
             var s = Game.Save;
             if (rarity >= 5) s.totem5 = Mathf.Max(0, s.totem5 + n); else if (rarity == 4) s.totem4 = Mathf.Max(0, s.totem4 + n); else s.totem3 = Mathf.Max(0, s.totem3 + n);
+            // spare (tradeable) Totems are part of the total: spending Totems uses the spare ones last
+            s.spare5 = Mathf.Min(s.spare5, s.totem5); s.spare4 = Mathf.Min(s.spare4, s.totem4); s.spare3 = Mathf.Min(s.spare3, s.totem3);
+        }
+
+        /// <summary>Totems of a rarity that came from duplicates of fully ascended heroes (the Totem Hall exchange takes only these).</summary>
+        public static int Spare(int rarity) { var s = Game.Save; return rarity >= 5 ? s.spare5 : rarity == 4 ? s.spare4 : s.spare3; }
+        static void AddSpare(int rarity, int n)
+        {
+            var s = Game.Save;
+            if (rarity >= 5) s.spare5 = Mathf.Clamp(s.spare5 + n, 0, s.totem5); else if (rarity == 4) s.spare4 = Mathf.Clamp(s.spare4 + n, 0, s.totem4); else s.spare3 = Mathf.Clamp(s.spare3 + n, 0, s.totem3);
+        }
+
+        /// <summary>The Totem Hall exchange (owner, 22 Dec): spare Totems for tickets, Fang Crystals and Honey Treats.</summary>
+        public class Trade { public int rarity, cost; public ShopItemKind gives; public string label; }
+        public static readonly Trade[] Trades =
+        {
+            new Trade { rarity = 5, cost = 10, gives = ShopItemKind.SummonTicket, label = "Summon Ticket" },
+            new Trade { rarity = 4, cost = 20, gives = ShopItemKind.SummonTicket, label = "Summon Ticket" },
+            new Trade { rarity = 3, cost = 40, gives = ShopItemKind.SummonTicket, label = "Summon Ticket" },
+            new Trade { rarity = 5, cost = 12, gives = ShopItemKind.FangCrystal, label = "Fang Crystal" },
+            new Trade { rarity = 4, cost = 2, gives = ShopItemKind.BondTreat, label = "Honey Treat" },
+            new Trade { rarity = 3, cost = 3, gives = ShopItemKind.BondTreat, label = "Honey Treat" },
+        };
+
+        public static bool CanTrade(Trade t) { return t != null && Spare(t.rarity) >= t.cost && General(t.rarity) >= t.cost; }
+
+        /// <summary>Makes one trade. Returns what it gave, or null.</summary>
+        public static string DoTrade(Trade t)
+        {
+            if (!CanTrade(t)) return null;
+            var s = Game.Save;
+            AddSpare(t.rarity, -t.cost);
+            AddGeneral(t.rarity, -t.cost);
+            switch (t.gives)
+            {
+                case ShopItemKind.SummonTicket: s.tickets++; break;
+                case ShopItemKind.FangCrystal: s.fangCrystals++; break;
+                case ShopItemKind.BondTreat: s.treats++; break;
+            }
+            Game.Commit();
+            return "+1 " + t.label;
         }
 
         public static string GeneralName(int rarity) { return rarity >= 5 ? "Gold Totem" : rarity == 4 ? "Silver Totem" : "Bronze Totem"; }
@@ -134,7 +175,14 @@ namespace Aetherweave
         public static string Duplicate(CharacterData c)
         {
             var h = Game.Owned(c.id);
-            if (h != null && Tier(c) >= 5 && h.awakening >= Max(c)) { Game.Save.gold += c.rarity * Cfg.overflowGoldPerStar; return "+" + (c.rarity * Cfg.overflowGoldPerStar).ToString("N0") + " gold"; }
+            if (h != null && Tier(c) >= 5 && h.awakening >= Max(c))
+            {
+                // fully ascended: 10 Totems of his birth rarity, spare (tradeable in the Totem Hall) (owner, 22 Dec; was gold)
+                int k = Cfg.DupTotems(c.rarity);
+                AddGeneral(c.rarity, k);
+                AddSpare(c.rarity, k);
+                return "+" + k + " " + GeneralName(c.rarity) + "s";
+            }
             int n = Cfg.DupTotems(c.rarity);
             AddTotems(c.id, n);
             return "+" + n + " Totems";

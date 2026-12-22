@@ -156,6 +156,7 @@ namespace Aetherweave
         // ascension, weapons, relics, rebates, login
         public List<PurchaseCount> totems = new List<PurchaseCount>();
         public int totem3, totem4, totem5;
+        public int spare3, spare4, spare5;   // of those, Totems from duplicates of fully ascended heroes: the Totem Hall trades these
         public int fangCrystals, moonglints, forgeRebate;
         public List<WeaponItem> weapons = new List<WeaponItem>();
         /// <summary>Armory: Forge Embers from melding weapons, and Temper Stones (stand-in duplicates) for 3-, 4- and 5-star weapons.</summary>

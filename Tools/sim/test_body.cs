@@ -27,6 +27,15 @@ var pp=CH["pip"]; Ascension.AddTotems("pip",-99999); S.totem3=10000; S.totem4=0;
 Check(Ascension.StarColor(pp,0)==UI.RarityColor(4),"a climbed 4-star shows purple stars");
 S.totem4=10000; while(Ascension.Ascend(pp)){} Check(Game.Owned("pip").stars==5 && Game.Owned("pip").awakening==0,"then at 4-star +12 it becomes a 5-star at +0");
 S.totem5=10000; while(Ascension.Ascend(pp)){} Check(Game.Owned("pip").awakening==15 && Ascension.Rainbow(pp) && Ascension.TotalRanks(pp,Game.Owned("pip"))==36,"a full climb ends at 5-star +15 (36 ranks) with the rainbow border");
+// duplicates of fully ascended heroes: 10 Totems of the birth rarity, spare (tradeable) in the Totem Hall
+S.totem5=0; S.spare5=0; S.totem3=0; S.spare3=0; int tk0=S.tickets, tr0=S.treats;
+var dl=Ascension.Duplicate(tz); Check(S.totem5==10 && Ascension.Spare(5)==10 && dl.Contains("Gold Totem"),"a maxed 5-star's duplicate gives 10 spare Gold Totems ("+dl+")");
+var dp=Ascension.Duplicate(pp); Check(S.totem3==10 && Ascension.Spare(3)==10,"a maxed born-3-star's duplicate gives 10 spare Bronze Totems ("+dp+")");
+Check(Ascension.DoTrade(Ascension.Trades[0])!=null && S.tickets==tk0+1 && S.totem5==0 && Ascension.Spare(5)==0,"10 spare Gold Totems trade for a Summon Ticket");
+Check(Ascension.DoTrade(Ascension.Trades[2])==null,"40 Bronze Totems needed for a ticket (10 is not enough)");
+S.totem5=50; Check(Ascension.Spare(5)==0 && !Ascension.CanTrade(Ascension.Trades[0]),"bought Totems can't be traded (only spare ones)");
+Ascension.AddGeneral(3,-8); Check(Ascension.Spare(3)==2 && !Ascension.CanTrade(Ascension.Trades[5]),"spending Totems uses up spare ones too (2 left, a treat needs 3)");
+S.totem5=10000;
 Check(Math.Abs(cfg.AscensionBonus(3,5,15)-0.25f)<0.002f && Math.Abs(cfg.AscensionBonus(4,5,15)-0.25f)<0.002f && Math.Abs(cfg.AscensionBonus(5,5,15)-0.25f)<0.002f,"every hero's ascension tops out at +25%");
 Check(cfg.AscStep(3,3)<cfg.AscStep(3,4) && cfg.AscStep(3,4)<cfg.AscStep(3,5) && cfg.AscStep(4,4)<cfg.AscStep(4,5),"rank steps grow on the way to 5 stars");
 var kk=CH["kael"]; S.heroes.Add(new HeroSave{id="kael"}); Ascension.AddTotems("kael",-99999); S.totem4=10000; S.totem5=0; while(Ascension.Ascend(kk)){} Check(Game.Owned("kael").stars==5 && Game.Owned("kael").awakening==0 && !Ascension.Rainbow(kk),"4-star at +12 becomes a 5-star at +0");
