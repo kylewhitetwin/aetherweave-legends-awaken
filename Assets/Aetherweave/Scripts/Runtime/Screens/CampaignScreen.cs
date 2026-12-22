@@ -12,6 +12,12 @@ namespace Aetherweave
         {
             var content = UI.Scroll(root, 18, 36);
             int power = Game.TeamPower();
+            // owner, 21 Dec: the 3D mission select, built beside this one: the war room map. (The patolli board moved to
+            // the event's missions as "Event map beta".)
+            var betas = Widgets.Row(content, 76, 18);
+            UI.Size(UI.Button(betas, "Campaign menu 3D beta", () => GameRoot.I.Navigate(ScreenId.CampaignMap3D), BtnStyle.Gold, 26), 420, 70);
+            // owner, 21 Dec: the Fire Emblem-style tactics prototype (one map)
+            UI.Size(UI.Button(betas, "Tactics (Beta)", () => GameRoot.I.Navigate(ScreenId.Tactics), BtnStyle.Gold, 26), 300, 70);
             Widgets.Header(content, "Campaign", "Team power " + power.ToString("N0") + ". First clears award " + Game.DB.battle.firstClearGems + " Aether Gems and double hero EXP, and can unlock new features.");
             var stages = Game.DB.stages;
             int chapters = 0;
@@ -56,7 +62,14 @@ namespace Aetherweave
 
         public static bool playIntro = true;
 
-        static void Prepare(StageData s)
+        /// <summary>Set when a stage is started from a 3D campaign screen (the war room or the patolli board); the game's
+        /// "back to the Campaign" then goes back there. Cleared on leaving it yourself or going anywhere but a battle.</summary>
+        public static ScreenId Return3D = ScreenId.Campaign, Return3DFor = ScreenId.Campaign;
+
+        /// <summary>From now until you go elsewhere, the game's way back to <paramref name="from"/> leads to <paramref name="map"/>.</summary>
+        public static void ReturnTo(ScreenId map, ScreenId from) { Return3D = map; Return3DFor = from; }
+
+        public static void Prepare(StageData s)   // also the war room's stage card
         {
             var m = GameRoot.I.Modal(1300);
             GameRoot.ModalTitle(m, s.id + " · " + s.displayName);

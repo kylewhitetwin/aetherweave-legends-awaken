@@ -18,8 +18,8 @@ namespace Aetherweave
         // the stretches of the east band (v = z): south of the canoe lane, the short stretch between it and the causeway,
         // and north of the causeway
         const float REs0 = WallZS, REs1 = -24f, REm0 = -16f, REm1 = -10f, REn0 = -6f, REn1 = WallZN;
-        const float RECourtS = -142f, RECourtN = 150f;
-        static readonly float[] RECrossLanes = { -130f, -82f, -40f, 52f, 110f, 136f };
+        const float RECourtS = -142f + SouthCut, RECourtN = 150f - NorthCut;
+        static readonly float[] RECrossLanes = { -82f, -40f, 52f, 110f };
         static readonly Vector2[] REGateCanals = { new Vector2(-102.5f, -97.5f), new Vector2(87.5f, 92.5f) };
         static readonly Vector2 REMarket = new Vector2(26f, 42f), REKesh = new Vector2(16f, 24f), REAurelian = new Vector2(59.5f, 70.5f);
         static readonly Vector2 REApron = new Vector2(-6f, 6f);
@@ -27,7 +27,7 @@ namespace Aetherweave
         static bool InKaelSalle(Vector3 p) { return p.x > WallX - 22f && p.x < WallX - 14f && p.z > REKael.x && p.z < REKael.y && p.y < 3f; }
         static readonly Vector2 REHild = new Vector2(-0.75f, 9.25f);   // Hildergrant's card parlour, just off the East Causeway
         static bool InHildParlour(Vector3 p) { return p.x > WallX - 22f && p.x < WallX - 14f && p.z > REHild.x && p.z < REHild.y && p.y < 3f; }   // the East gate's stair runs north along the wall from z -3
-        static readonly Vector2[] REQuarterBridges = { new Vector2(-120f, -116f), new Vector2(-60f, -56f), new Vector2(70f, 74f), new Vector2(126f, 130f) };
+        static readonly Vector2[] REQuarterBridges = { new Vector2(-114f, -110f), new Vector2(-60f, -56f), new Vector2(70f, 74f), new Vector2(98f, 102f) };   // (step 4: the fishers' bridge moved south with their quarter)
 
         void BuildRingEast(Transform root)
         {
@@ -80,9 +80,9 @@ namespace Aetherweave
             // the lane runs on north over the end of the north ring canal to meet the north lane
             Block("CornerStrip", mDirt ?? mPaving, st, WallX - 12f, WallX - 8f, -6f, 0f, WallZN - 8f, WallZN, 3f);
             Barrier(WallX - 12f, WallX - 8f, 0f, 1.6f, WallZN - 8.3f, WallZN - 8f);
-            Block("RingLane", mPaving, st, 154f, 158f, -6f, 0f, WallZN - 32f, WallZN - 24f, 3f);
-            Barrier(158f, 158.3f, 0f, 1.6f, WallZN - 32f, WallZN - 24f);
-            Barrier(153.7f, 154f, 0f, 1.6f, WallZN - 32f, WallZN - 28f);
+            Block("RingLane", mPaving, st, WallX - 28f, WallX - 24f, -6f, 0f, WallZN - 32f, WallZN - 24f, 3f);
+            Barrier(WallX - 24f, WallX - 23.7f, 0f, 1.6f, WallZN - 32f, WallZN - 24f);
+            Barrier(WallX - 28.3f, WallX - 28f, 0f, 1.6f, WallZN - 32f, WallZN - 28f);
             // the quay walk humps over each water-gate canal
             foreach (var g in REGateCanals) { var a = sd.R(4f, 8f, g.x, g.y); HumpBridge(st, a.xMin, g.x, g.y); }
             // bridges over the ring canal into the two quarters
@@ -96,8 +96,8 @@ namespace Aetherweave
             // Aurelian's water steps, down from the quay walk into the family canal in front of his home
             float av = (REAurelian.x + REAurelian.y) * 0.5f;
             for (int i = 0; i < 4; i++) RBlock(sd, "WaterStep", mStone, st, 8f + i * 0.6f, 8.6f + i * 0.6f, -6f, -0.3f - i * 0.3f, av - 2f, av + 2f, 1f);
-            FieldLandingEast(st, 195f, 215f, 79f, 101f, 92f, 95f);
-            FieldLandingEast(st, 195f, 215f, -101f, -79f, -96f, -93f);
+            FieldLandingEast(st, 195f - EastCut, 215f - EastCut, 79f, 101f, 92f, 95f);
+            FieldLandingEast(st, 195f - EastCut, 215f - EastCut, -101f, -79f, -96f, -93f);
             Merge(st);
             NameRoom("The East Ring", WallX - 32f, WallX, REs0, REn1, -1.5f, 6f);
             // a hopscotch grid chalked on the stair apron
@@ -113,20 +113,20 @@ namespace Aetherweave
             }
             RingEastLooks(sd);
 
-            RingCanoeOut(s, sd, 84f, 90f, new[] { new Vector3(193.2f, -1.45f, 90f), new Vector3(193.2f, -1.45f, 92f) }, new Vector3(196.6f, -1.2f, 93.5f), 90f, "To the north-east fields");
-            RingCanoeOut(s, sd, -94f, -100f, new[] { new Vector3(193.2f, -1.45f, -100f), new Vector3(193.2f, -1.45f, -96f) }, new Vector3(196.6f, -1.2f, -94.5f), 90f, "To the south-east fields");
+            RingCanoeOut(s, sd, 84f, 90f, new[] { new Vector3(193.2f - EastCut, -1.45f, 90f), new Vector3(193.2f - EastCut, -1.45f, 92f) }, new Vector3(196.6f - EastCut, -1.2f, 93.5f), 90f, "To the north-east fields");
+            RingCanoeOut(s, sd, -94f, -100f, new[] { new Vector3(193.2f - EastCut, -1.45f, -100f), new Vector3(193.2f - EastCut, -1.45f, -96f) }, new Vector3(196.6f - EastCut, -1.2f, -94.5f), 90f, "To the south-east fields");
 
             var farMat = Lit(CityTex.Plaster(), C(222, 200, 170));
             var farN = Holder(s, "RingEastFarN"); var farS = Holder(s, "RingEastFarS");
             foreach (var h in RingEastHouses()) Block("FarHouse", farMat, h.front.z > -20f ? farN : farS, Mathf.Min(h.a.x, h.b.x), Mathf.Max(h.a.x, h.b.x), 0f, h.h, Mathf.Min(h.a.z, h.b.z), Mathf.Max(h.a.z, h.b.z), 3f, false);
             Merge(farN); Merge(farS);
-            var dn = AddDistrict("RingEastNorth", Rect.MinMaxRect(110f, -20f, WallX + 40f, REn1 + 30f), d => BuildRingEastInside(d, true));
-            var ds = AddDistrict("RingEastSouth", Rect.MinMaxRect(110f, REs0 - 30f, WallX + 40f, -14f), d => BuildRingEastInside(d, false));
+            var dn = AddDistrict("RingEastNorth", Rect.MinMaxRect(110f - EastCut, -20f, WallX + 40f, REn1 + 30f), d => BuildRingEastInside(d, true));
+            var ds = AddDistrict("RingEastSouth", Rect.MinMaxRect(110f - EastCut, REs0 - 30f, WallX + 40f, -14f), d => BuildRingEastInside(d, false));
             dn.far = farN; ds.far = farS;
         }
 
-        static bool InEastMarket(Vector3 p) { return p.x > 158f && p.x < 169.7f && p.z > REMarket.x && p.z < REMarket.y && p.y < 3f; }
-        static bool OnAurelianSteps(Vector3 p) { return p.x > 173.5f && p.x < 177f && p.z > 61f && p.z < 69f && p.y < 3f; }
+        static bool InEastMarket(Vector3 p) { return p.x > 158f - EastCut && p.x < 169.7f - EastCut && p.z > REMarket.x && p.z < REMarket.y && p.y < 3f; }
+        static bool OnAurelianSteps(Vector3 p) { return p.x > 173.5f - EastCut && p.x < 177f - EastCut && p.z > 61f && p.z < 69f && p.y < 3f; }
 
         /// <summary>The east ring's Look spots. Approved by the owner 20 Dec ("The east ring: lines for approval").</summary>
         void RingEastLooks(RingSide sd)
@@ -138,8 +138,8 @@ namespace Aetherweave
             LookAt("Look at the water steps", sd.P(7.2f, 62.4f), "Stone steps run down into the canal, worn smooth and green at the bottom. The water is cold and very clear here.");
             LookAt("Look at the canoe lane", sd.P(26f, -26.2f), "The farm canoes glide under the humped bridges here, loaded with maize and flowers on their way in.");
             LookAt("Look at the hopscotch", sd.P(2.4f, -1f), "A paved landing at the foot of the gate stair. Someone has chalked a hopscotch grid on it.");
-            LookAt("Look at the landing", new Vector3(199f, -1.2f, 88f), "A wooden jetty on the east fields. Beyond it the chinampas run in green stripes down to the lake.");
-            LookAt("Look at the landing", new Vector3(199f, -1.2f, -88f), "A wooden jetty on the east fields. Beyond it the chinampas run in green stripes down to the lake.");
+            LookAt("Look at the landing", new Vector3(199f - EastCut, -1.2f, 88f), "A wooden jetty on the east fields. Beyond it the chinampas run in green stripes down to the lake.");
+            LookAt("Look at the landing", new Vector3(199f - EastCut, -1.2f, -88f), "A wooden jetty on the east fields. Beyond it the chinampas run in green stripes down to the lake.");
         }
 
         /// <summary>A field you can walk on, its dock on the west side (the mirror of FieldLanding).</summary>
@@ -210,14 +210,17 @@ namespace Aetherweave
             var mats = new Material[walls.Length];
             for (int i = 0; i < walls.Length; i++) mats[i] = plaster != null ? Surface("plaster_wall", null, Color.white, 4f, Color.Lerp(walls[i], Color.white, 0.55f)) : Lit(CityTex.Plaster(), walls[i]);
             int detail = Quality >= 1 ? 1 : 0, n = 0;
+            var town = TownRooms(RingEastHouses(), RingEast.P(18f, (REMarket.x + REMarket.y) * 0.5f), "town_kites", "town_gardener");   // two enterable townsfolk houses by the market
             foreach (var h in RingEastHouses())
             {
                 if ((h.front.z > -20f) != north) continue;
                 var wm = mats[n++ % mats.Length];
+                string townKind; if (town.TryGetValue(h.seed, out townKind)) { TownRoom(st, live, h, wm, townKind); continue; }
                 if (h.special == "kesh" || h.special == "aurelian" || h.special == "hildergrant" || h.special == "kael") { HeroHome(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.special); continue; }
                 House(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.seed, detail, true);
                 if (h.special == "court") Courtyard(st, sd, h.front.z - 3f, h.seed);
                 if (Quality >= 1 && h.special == "garden") RoofGarden(st, h);
+                if (h.special == "garden") QuayGreens(st, h);
             }
             if (north) BuildRingEastMarket(st, live, sd);
             PlaceCitizen(live, north ? "noblewoman_macaw" : "farmer_deer", sd.P(26f, north ? 100f : -70f), 4f);

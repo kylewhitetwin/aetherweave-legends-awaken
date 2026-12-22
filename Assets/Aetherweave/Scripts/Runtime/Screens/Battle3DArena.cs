@@ -21,7 +21,7 @@ namespace Aetherweave
         /// <summary>Camera turn speed, 0.5 to 2.</summary>
         public static float Sensitivity { get { return Mathf.Clamp(PlayerPrefs.GetFloat("aw.proto.sens", 1f), 0.5f, 2f); } set { PlayerPrefs.SetFloat("aw.proto.sens", value); } }
         /// <summary>0 = Low (no reflections, few particles), 1 = Medium, 2 = High.</summary>
-        public static int Quality { get { return Mathf.Clamp(PlayerPrefs.GetInt("aw.proto.quality", Application.isMobilePlatform ? 1 : 2), 0, 2); } set { PlayerPrefs.SetInt("aw.proto.quality", value); } }
+        public static int Quality { get { return Settings.AutoQuality ? DeviceTier.Level : Mathf.Clamp(PlayerPrefs.GetInt("aw.proto.quality", Application.isMobilePlatform ? 1 : 2), 0, 2); } set { PlayerPrefs.SetInt("aw.proto.quality", value); Settings.AutoQuality = false; } }
         /// <summary>Battle speed: 1, 1.5 or 2 (the ×2 button doubles it again).</summary>
         public static float BattleSpeed { get { return Mathf.Clamp(PlayerPrefs.GetFloat("aw.proto.speed", 1f), 1f, 2f); } set { PlayerPrefs.SetFloat("aw.proto.speed", value); } }
 
@@ -69,6 +69,7 @@ namespace Aetherweave
         Look look;
         Light sunLight, fillLight;
         float torchBase = 1.25f;
+        ScriptableObject post;   // the time-of-day colour grade (destroyed with the arena)
         const int WaterLayer = 4;           // Unity's built-in "Water" layer: the reflection camera leaves it out
 
         /// <summary>The colours and light of one arena at one time of day.</summary>
@@ -165,9 +166,9 @@ namespace Aetherweave
         {
             if (env != null) Object.Destroy(env);
             flames.Clear(); braziers.Clear(); drifters.Clear(); flocks.Clear(); reflective.Clear(); emberSources.Clear(); shafts.Clear(); bobbers.Clear();
-            map = ProtoMaps.Current;
+            map = realMap != null ? realMap : ProtoMaps.Current;   // a real fight uses its chapter's map, as the map file sets it
             arena = map.Arena;
-            timeOfDay = ProtoSettings.TimeOverride >= 0 ? (ProtoTime)ProtoSettings.TimeOverride : map.Time;
+            timeOfDay = realMap == null && ProtoSettings.TimeOverride >= 0 ? (ProtoTime)ProtoSettings.TimeOverride : map.Time;
             look = LookFor(arena, timeOfDay);
             ApplyMapLook();
             env = new GameObject("Environment");
@@ -180,6 +181,16 @@ namespace Aetherweave
             sunLight = sunGo.AddComponent<Light>();
             sunLight.type = LightType.Directional; sunLight.color = look.sun; sunLight.intensity = look.sunInt;
             sunGo.transform.rotation = Quaternion.Euler(look.sunPitch, look.sunYaw, 0f);
+            // real shadows from the sun or moon (Medium and High; off with Battery saver), like the 3D Lodge
+            RenderKit.SunShadows(sunLight, ProtoSettings.Quality, Settings.BatterySaver, timeOfDay == ProtoTime.Night ? 0.55f : 0.75f);
+            // the colour grade for the time of day: bright noon, warm dusk, cool night with stronger bloom on the fires
+            if (post != null) Object.Destroy(post);
+            post = RenderKit.PostFX(world.transform, timeOfDay == ProtoTime.Noon
+                    ? new RenderKit.Grade { exposure = 0.05f, contrast = 8f, saturation = 8f, temperature = 2f, bloom = 0.4f, bloomThreshold = 1f, vignette = 0.22f }
+                    : timeOfDay == ProtoTime.Dusk
+                    ? new RenderKit.Grade { exposure = 0.15f, contrast = 12f, saturation = 10f, temperature = 12f, bloom = 0.75f, bloomThreshold = 0.9f, vignette = 0.3f }
+                    : new RenderKit.Grade { exposure = 0.25f, contrast = 14f, saturation = -4f, temperature = -8f, bloom = 1f, bloomThreshold = 0.85f, vignette = 0.38f },
+                ProtoSettings.Quality);
             var fillGo = new GameObject("Fill");
             fillGo.transform.SetParent(root, false);
             fillLight = fillGo.AddComponent<Light>();
@@ -210,6 +221,7 @@ namespace Aetherweave
             }
             ApplyMapLife();
             BuildLife(root);
+            BuildAtmosphere(root);
             SetupReflection();
         }
 
@@ -235,10 +247,38 @@ namespace Aetherweave
 
         static Texture Soft { get { return UI.Soft != null ? UI.Soft.texture : null; } }
 
-        Material LitTex(Texture tex, Color c)
+        Material LitTex(Texture tex, Color c) { return Surface(tex, c); }
+
+        /// <summary>Owner, 21 Dec: the arenas use the 3D Lodge's painted textures and normal maps where they fit (the
+        /// UI stone and wall tiles, rock and grass become the Lodge's plaza stone, block wall, dark temple stone and
+        /// chinampa grass), so they catch the light; the rest keep their textures. Tints stay as each arena sets them.</summary>
+        public static Material Surface(Texture tex, Color c)
         {
+            string key = null; float smooth = 0.12f;
+            if (tex != null)
+            {
+                if (UI.StoneTile != null && tex == UI.StoneTile.texture) { key = "plaza_stone"; smooth = 0.22f; }
+                else if (UI.WallTile != null && tex == UI.WallTile.texture) key = "stone_block_wall";
+                else if (tex == ProtoTextures.Rock()) { key = "temple_stone_dark"; smooth = 0.18f; }
+                else if (tex == ProtoTextures.Grass()) key = "grass_chinampa";
+            }
+            if (key != null)
+            {
+                var t = Resources.Load<Texture2D>("Textures/Lodge3D/tex_" + key);
+                if (t != null)
+                {
+                    // the Lodge textures carry their own colour: lift the arena's tint toward white so they don't go muddy
+                    var m = RenderKit.Lit(t, Color.Lerp(c, Color.white, 0.45f), smooth);
+                    var n = Resources.Load<Texture2D>("Textures/Lodge3D/nrm_" + key);
+                    if (n != null) RenderKit.Bump(m, n, 0.9f);
+                    return m;
+                }
+            }
             return RenderKit.Lit(tex, c);
         }
+
+        /// <summary>Bronze, brass, silver and gold trim: smooth and metallic, so torches and the sun glint on it.</summary>
+        internal static Material Metal(Color c) { return RenderKit.Lit(null, c, 0.62f, 0.85f); }
 
         /// <summary>A brazier (or lantern) with a flickering flame and a warm point light.</summary>
         void Brazier(Transform root, Vector3 at, Material body, float postH, bool lantern = false)
@@ -280,7 +320,15 @@ namespace Aetherweave
         GameObject ReflectiveFloor(string name, Mesh mesh, Texture tex, Color c, float strength, float ripple, Color deep, Transform root)
         {
             Material m = null;
-            if (ProtoSettings.Quality > 0 && ReflectShader != null && (map == null || map.reflections))
+            // owner, 21 Dec: pools, ponds and moats (ripple > 0) use the 3D Lodge's flowing water; polished floors keep the mirror
+            if (ripple > 0f)
+            {
+                bool night = timeOfDay == ProtoTime.Night;
+                var shallow = Color.Lerp(c, new Color(0.3f, 0.62f, 0.62f), 0.5f) * (night ? 0.6f : 1f);
+                var deepC = new Color(deep.r, deep.g, deep.b, 1f) * (night ? 0.7f : 1f);
+                m = RenderKit.Water(tex, new Color(shallow.r, shallow.g, shallow.b, 1f), deepC, new Vector2(0.02f, 0.035f), 2.2f, 0.6f, Settings.BatterySaver ? 0 : ProtoSettings.Quality);
+            }
+            if (m == null && ProtoSettings.Quality > 0 && ReflectShader != null && (map == null || map.reflections))
             {
                 m = RenderKit.Ready && RenderKit.Refs.reflect != null ? new Material(RenderKit.Refs.reflect) : new Material(ReflectShader);
                 m.color = c;
@@ -290,7 +338,7 @@ namespace Aetherweave
                 m.SetColor("_Deep", deep);
                 reflective.Add(m);
             }
-            else m = LitTex(tex, Color.Lerp(c, new Color(deep.r, deep.g, deep.b, 1f), deep.a));
+            else if (m == null) m = LitTex(tex, Color.Lerp(c, new Color(deep.r, deep.g, deep.b, 1f), deep.a));
             var go = Piece(name, mesh, m, root);
             go.layer = WaterLayer;
             return go;
@@ -318,7 +366,7 @@ namespace Aetherweave
             }
             FightRing(root, C(214, 162, 64));
             var stone = Lit(UI.StoneTile, C(196, 172, 148));
-            var bronze = Lit(null, C(120, 86, 50));
+            var bronze = Metal(C(120, 86, 50));
             for (int i = 0; i < 12; i++)
             {
                 float a = i * Mathf.PI * 2f / 12f + Mathf.PI / 12f;
@@ -384,10 +432,10 @@ namespace Aetherweave
             {
                 var ob = Piece("Obelisk", Meshes.Box(1.2f, 9f, 1.2f, 2f), sandstone, root);
                 ob.transform.position = new Vector3(s * 7.5f, 0, 19f);
-                var tip = Piece("ObeliskTip", Meshes.Pyramid(1.3f, 1.4f), Lit(null, C(214, 162, 64)), root);
+                var tip = Piece("ObeliskTip", Meshes.Pyramid(1.3f, 1.4f), Metal(C(214, 162, 64)), root);
                 tip.transform.position = new Vector3(s * 7.5f, 9f, 19f);
             }
-            var bronze = Lit(null, C(120, 86, 50));
+            var bronze = Metal(C(120, 86, 50));
             if (timeOfDay != ProtoTime.Noon)
                 for (int i = 0; i < 4; i++)
                 {
@@ -474,7 +522,7 @@ namespace Aetherweave
                 var jaw = Piece("Jaw", Meshes.Box(1.6f, 0.5f, 2.2f, 1f), jade, root);
                 jaw.transform.position = p + new Vector3(0, 1.0f, 0) - p.normalized * 0.4f;
                 jaw.transform.rotation = head.transform.rotation;
-                var crest = Piece("Crest", Meshes.Pyramid(1.2f, 1.4f), Lit(null, C(214, 162, 64)), root);
+                var crest = Piece("Crest", Meshes.Pyramid(1.2f, 1.4f), Metal(C(214, 162, 64)), root);
                 crest.transform.position = p + new Vector3(0, 2.8f, 0);
                 float b = a + Mathf.PI / 4f;
                 Brazier(root, new Vector3(Mathf.Sin(b), 0, Mathf.Cos(b)) * 14.4f, stone, 1.7f);
@@ -803,8 +851,15 @@ namespace Aetherweave
         void UpdateEnvironment(float dt, float time)
         {
             UpdateBobbers(time);
+            UpdateAtmosphere(dt, time);
             foreach (var l in braziers)
-                if (l != null) l.intensity = torchBase * (1f + Mathf.Sin(time * 11f + l.transform.position.x) * 0.12f + Mathf.Sin(time * 6.1f + l.transform.position.z) * 0.1f);
+                if (l != null)
+                {
+                    // a living flicker (two noise rates), not a steady wobble
+                    var lp = l.transform.position;
+                    float n1 = Mathf.PerlinNoise(time * 3.2f + lp.x, lp.z), n2 = Mathf.PerlinNoise(time * 9.5f + lp.z, lp.x);
+                    l.intensity = torchBase * (0.78f + n1 * 0.32f + n2 * 0.12f);
+                }
             var camPos = cam.transform.position;
             foreach (var s in shafts)
             {

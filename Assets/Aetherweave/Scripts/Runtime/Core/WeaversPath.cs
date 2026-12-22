@@ -138,7 +138,7 @@ namespace Aetherweave
         {
             if (string.IsNullOrEmpty(S.pathStart)) return 1;
             DateTime start, today;
-            if (!DateTime.TryParse(S.pathStart, out start) || !DateTime.TryParse(Game.Today, out today)) return 1;
+            if (!DateTime.TryParse(S.pathStart, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out start) || !DateTime.TryParse(Game.Today, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out today)) return 1;
             return Mathf.Clamp((int)(today.Date - start.Date).TotalDays + 1, 1, Days);
         }
 

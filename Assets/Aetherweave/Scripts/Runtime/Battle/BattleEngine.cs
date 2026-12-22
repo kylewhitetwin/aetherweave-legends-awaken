@@ -25,10 +25,12 @@ namespace Aetherweave
         public Element element;
         public float maxHp, hp, atk, def, spd;
         public float energy, shield;
+        /// <summary>The energy his ultimate needs, which is also the most he can hold.</summary>
+        public float ultCost = 100f;
         public int milestones;
         public int cooldown, taunt, tauntStamp, turns, slot, costume;
         public bool dead, isBoss, defending, enraged;
-        /// <summary>Round-based boss enrage stacks gained so far (BattleConfig.bossEnrageRound).</summary>
+        /// <summary>Round-based enrage stacks gained so far (BattleConfig.bossEnrageRound).</summary>
         public int furyStacks;
         /// <summary>Stands in the back row (heroes: by formation slot; enemies: EnemyData.backRow). See BattleEngine.FrontRow.</summary>
         public bool backRow;
@@ -50,6 +52,10 @@ namespace Aetherweave
         public bool ultSealUsed;
         /// <summary>Ward: blocks the next debuff on this unit; wardTurns is how long it lasts (own turns).</summary>
         public int wardTurns, wardStamp;
+        /// <summary>Regrowth: healing at the start of this unit's next turns. One entry per move: casting the same move again
+        /// refreshes its entry; a Skill's and an Ultimate's run side by side.</summary>
+        public readonly List<Regrowth> regrowth = new List<Regrowth>();
+        public int RegrowTurns { get { int n = 0; foreach (var r in regrowth) n = Mathf.Max(n, r.turns); return n; } }
         /// <summary>Burn: stacks (up to BattleConfig.burnMaxStacks) of fire damage each turn; a burning unit heals less.</summary>
         public int burnStacks, burnTurns;
         public float burnDmg;
@@ -98,6 +104,16 @@ namespace Aetherweave
         }
     }
 
+    /// <summary>One move's Regrowth on a unit.</summary>
+    public class Regrowth
+    {
+        public BattleUnit source;
+        public ActionKind move;
+        public float share;
+        public int turns;
+        public BattleEffect effect;
+    }
+
     public class BattleEvent
     {
         public BattleEventType type;
@@ -135,10 +151,10 @@ namespace Aetherweave
         public float hpStart = 1f;
         /// <summary>Starting energy; below 0 uses the normal start.</summary>
         public float energyStart = -1f;
-        /// <summary>The hero's slot in the team (0-4), which sets the row; -1 uses the order in the list.</summary>
-        public int slot = -1;
         /// <summary>Ascension milestones open (0-3), see Ascension.Milestones.</summary>
         public int milestones;
+        /// <summary>The hero's slot in the team (0-4), which sets the row; -1 uses the order in the list.</summary>
+        public int slot = -1;
     }
 
     public class BattleSimResult
@@ -196,7 +212,7 @@ namespace Aetherweave
                 {
                     uid = uidCounter++, isHero = true, hero = h.character, name = h.character.ShortName,
                     element = h.character.element, maxHp = h.stats.hp, hp = Mathf.Max(1f, Mathf.Round(h.stats.hp * Mathf.Clamp01(h.hpStart))), atk = h.stats.atk * (1 + bonus),
-                    def = h.stats.def, spd = h.stats.spd, energy = Mathf.Min(cfg.ultimateCost, (h.energyStart >= 0 ? h.energyStart : cfg.startEnergy) + h.mods.startEnergy), slot = i, costume = h.costume,
+                    def = h.stats.def, spd = h.stats.spd, ultCost = cfg.UltimateCost(h.character.ultimate), energy = Mathf.Min(cfg.UltimateCost(h.character.ultimate), (h.energyStart >= 0 ? h.energyStart : cfg.startEnergy) + h.mods.startEnergy), slot = i, costume = h.costume,
                     atkMul = cfg.MoveMultiplier(MoveKind.Attack, h.atkLv), skillMul = cfg.MoveMultiplier(MoveKind.Skill, h.skillLv) * (1 + h.mods.skillPower), ultMul = cfg.MoveMultiplier(MoveKind.Ultimate, h.ultLv) * (1 + h.mods.ultPower),
                     critRate = h.mods.critRate, critDamage = h.mods.critDamage, healing = h.mods.healing, damageReduction = Mathf.Min(0.6f, h.mods.damageReduction),
                     statusChance = h.mods.statusChance, resolve = Mathf.Min(cfg.resolveCap, h.mods.resolve), cls = h.character.Class, sub = h.character.personality, pure = ClassInfo.Of(h.character.personality) == h.character.Class, milestones = h.milestones,
@@ -211,12 +227,15 @@ namespace Aetherweave
                 {
                     u.healing += cfg.arrowLineBackHealing;
                     u.skillMul *= 1f + cfg.arrowLineBackSkillPower; u.ultMul *= 1f + cfg.arrowLineBackSkillPower;
-                    u.energy = Mathf.Min(cfg.ultimateCost, u.energy + cfg.arrowLineBackStartEnergy);
+                    u.energy = Mathf.Min(u.ultCost, u.energy + cfg.arrowLineBackStartEnergy);
                     u.spd += cfg.arrowLineBackSpd;
                     u.critRate += cfg.arrowLineBackCrit;
                     u.atk *= 1f + cfg.arrowLineBackAtk;
                 }
             }
+            // Ascension passives: every ally starts with a Ward
+            if (heroes.Exists(u => { var m = Milestone(u, 2); return m != null && m.startWard; }))
+                foreach (var a in heroes) a.wardTurns = cfg.wardTurns;
             // class passives (a pure hero's are stronger: his personality matches his class)
             bool supported = false, cheered = false;
             foreach (var u in heroes)
@@ -228,7 +247,7 @@ namespace Aetherweave
                     case Role.Healer: u.healing += cfg.healerHealing * pu; break;
                     case Role.Vanguard: u.critRate += cfg.duelistCrit * pu; break;
                     case Role.Specialist: u.skillMul *= 1 + cfg.specialistPower * pu; u.ultMul *= 1 + cfg.specialistPower * pu; break;
-                    case Role.Support: if (!supported) { supported = true; foreach (var a in heroes) a.energy = Mathf.Min(cfg.ultimateCost, a.energy + cfg.supportStartEnergy * pu); } break;
+                    case Role.Support: if (!supported) { supported = true; foreach (var a in heroes) a.energy = Mathf.Min(a.ultCost, a.energy + cfg.supportStartEnergy * pu); } break;
                 }
                 // subclass: a mixed hero's personality lends him a small taste of its class
                 if (u.pure) continue;
@@ -237,9 +256,65 @@ namespace Aetherweave
                     case Personality.Honorable: u.damageReduction = Mathf.Min(0.6f, u.damageReduction + cfg.subHonorableGuard); break;
                     case Personality.Suave: u.critRate += cfg.subSuaveCrit; break;
                     case Personality.Roguish: u.skillMul *= 1 + cfg.subRoguishPower; u.ultMul *= 1 + cfg.subRoguishPower; break;
-                    case Personality.Cheerful: if (!cheered) { cheered = true; foreach (var a in heroes) a.energy = Mathf.Min(cfg.ultimateCost, a.energy + cfg.subCheerfulEnergy); } break;
+                    case Personality.Cheerful: if (!cheered) { cheered = true; foreach (var a in heroes) a.energy = Mathf.Min(a.ultCost, a.energy + cfg.subCheerfulEnergy); } break;
                 }
             }
+        }
+
+        /// <summary>What happened at the start of the current turn (Regrowth). Filled by Advance; play it before the unit acts.</summary>
+        public readonly List<BattleEvent> turnStart = new List<BattleEvent>();
+        /// <summary>The once-per-battle save (Ollin's third milestone) has been used.</summary>
+        public bool regrowSaveUsed;
+
+        static MilestoneData Milestone(BattleUnit u, int n) { return u != null && u.isHero && u.hero != null && u.milestones >= n ? u.hero.milestones : null; }
+
+        void GiveRegrowth(BattleUnit src, ActionKind move, float share, int turns, BattleEffect fx, List<BattleEvent> ev)
+        {
+            if (share <= 0f || turns <= 0) return;
+            foreach (var a in Allies(src))
+            {
+                a.regrowth.RemoveAll(r => r.source == src && r.move == move);
+                a.regrowth.Add(new Regrowth { source = src, move = move, share = share, turns = turns, effect = fx });
+                ev.Add(new BattleEvent { type = BattleEventType.Trait, source = src, target = a, text = "Regrowth" });
+            }
+        }
+
+        /// <summary>Heals from each Regrowth on the unit. Unlike a Healer's cast heal it clears no stat cuts, and past full HP it is
+        /// lost unless BattleConfig.regrowOverheal is on. The healer's healing bonus counts even after he falls; Burn halves it.</summary>
+        void TickRegrowth(BattleUnit u, List<BattleEvent> ev)
+        {
+            for (int i = 0; i < u.regrowth.Count; i++)
+            {
+                var r = u.regrowth[i];
+                r.turns--;
+                float amount = u.maxHp * r.share * (1f + (r.source != null ? r.source.healing : 0f));
+                if (u.Burning) amount *= 1f - cfg.burnHealCut;
+                int n = Mathf.RoundToInt(amount);
+                float over = u.hp + n - u.maxHp;
+                if (over < n)   // not already at full HP
+                {
+                    u.hp = Mathf.Min(u.maxHp, u.hp + n);
+                    ev.Add(new BattleEvent { type = BattleEventType.Heal, source = r.source, target = u, amount = Mathf.RoundToInt(n - Mathf.Max(0f, over)), effect = r.effect, element = r.source != null ? r.source.element : u.element });
+                }
+                if (cfg.regrowOverheal && over > 0)
+                {
+                    float s = Mathf.Min(over, u.maxHp * cfg.healerOverhealCap - u.shield);
+                    if (s >= 1) AddShield(r.source, u, s, ev, r.effect);
+                }
+            }
+            u.regrowth.RemoveAll(r => r.turns <= 0);
+        }
+
+        /// <summary>Ollin's third milestone: once a battle, a hero under his Regrowth who would fall holds on at 1 HP.</summary>
+        bool RegrowSave(BattleUnit t, List<BattleEvent> ev)
+        {
+            if (regrowSaveUsed || !t.isHero) return false;
+            var r = t.regrowth.Find(x => { var m = Milestone(x.source, 3); return m != null && m.regrowSave; });
+            if (r == null) return false;
+            regrowSaveUsed = true;
+            t.hp = 1;
+            ev.Add(new BattleEvent { type = BattleEventType.Trait, source = r.source, target = t, text = "Held on!" });
+            return true;
         }
 
         public IEnumerable<BattleUnit> All { get { foreach (var u in heroes) yield return u; foreach (var u in enemies) yield return u; } }
@@ -351,10 +426,10 @@ namespace Aetherweave
             return d;
         }
 
-        /// <summary>Bosses enrage when a fight drags on: +bossEnrageAtk ATK at round bossEnrageRound of their wave and every bossEnrageEvery rounds after.</summary>
+        /// <summary>Enemies enrage when a fight drags on (bosses always, the rest with BattleConfig.allEnemiesEnrage): +bossEnrageAtk ATK at round bossEnrageRound of their wave and every bossEnrageEvery rounds after.</summary>
         void BossFury(BattleUnit u, List<BattleEvent> ev)
         {
-            if (!u.isBoss || u.dead || cfg.bossEnrageRound <= 0 || cfg.bossEnrageAtk <= 0) return;
+            if ((!u.isBoss && !cfg.allEnemiesEnrage) || u.dead || cfg.bossEnrageRound <= 0 || cfg.bossEnrageAtk <= 0) return;
             int r = WaveRound;
             int want = r < cfg.bossEnrageRound ? 0 : 1 + (r - cfg.bossEnrageRound) / Mathf.Max(1, cfg.bossEnrageEvery);
             if (want <= u.furyStacks) return;
@@ -391,6 +466,7 @@ namespace Aetherweave
 
         public BattleStep Advance()
         {
+            turnStart.Clear();
             if (Alive(heroes).Count == 0) { over = true; won = false; return BattleStep.Defeat; }
             if (Alive(enemies).Count == 0)
             {
@@ -413,6 +489,7 @@ namespace Aetherweave
             if (current.isHero && current.backRow && formation == Formation.ArrowLine && cfg.arrowLineBackEnergyPerTurn > 0) GainEnergy(current, cfg.arrowLineBackEnergyPerTurn);
             current.defending = false; // a guard lasts until the defender's next turn
             current.counter = false; current.counterAll = false;
+            if (current.regrowth.Count > 0) TickRegrowth(current, turnStart);
             return current.isHero ? BattleStep.HeroTurn : BattleStep.EnemyTurn;
         }
 
@@ -445,7 +522,7 @@ namespace Aetherweave
         {
             if (u == null || u.dead || !u.isHero) return false;
             if (k == ActionKind.Skill) return u.cooldown <= 0 && u.sealLeft <= 0;
-            if (k == ActionKind.Ultimate) return u.energy >= cfg.ultimateCost && u.ultSealed <= 0;
+            if (k == ActionKind.Ultimate) return u.energy >= u.ultCost && u.ultSealed <= 0;
             return true;
         }
 
@@ -482,7 +559,9 @@ namespace Aetherweave
         ActionKind AutoKind(BattleUnit u, out BattleUnit target)
         {
             target = DefaultTarget(u, ActionKind.Attack);
-            if (CanUse(u, ActionKind.Ultimate)) { target = DefaultTarget(u, ActionKind.Ultimate); return ActionKind.Ultimate; }
+            // a Regrowth ultimate has no shield to give a healthy team: wait for someone to be hurt
+            var ult = u.hero.ultimate;
+            if (CanUse(u, ActionKind.Ultimate) && (ult.regrow <= 0f || Allies(u).Exists(a => a.HpRatio < cfg.autoRegrowUltBelowHp))) { target = DefaultTarget(u, ActionKind.Ultimate); return ActionKind.Ultimate; }
             bool healReady = CanUse(u, ActionKind.Skill) && u.hero.skill.type == SkillType.Heal;
             if (CanUse(u, ActionKind.Skill) && (u.hero.skill.type == SkillType.Venom || u.hero.skill.type == SkillType.Shock || u.hero.skill.type == SkillType.Hinder))
             {
@@ -501,7 +580,7 @@ namespace Aetherweave
                     if (!(u.hero.skill.type == SkillType.Venom || u.hero.skill.type == SkillType.Shock || u.hero.skill.type == SkillType.Hinder)) target = DefaultTarget(u, ActionKind.Skill);
                     return ActionKind.Skill;
                 }
-                foreach (var a in Allies(u)) if (a.HpRatio < 0.6f) return ActionKind.Skill;
+                foreach (var a in Allies(u)) if (a.HpRatio < 0.6f || (u.hero.skill.cleanse && (a.sealLeft > 0 || a.ultSealed > 0))) return ActionKind.Skill;
             }
             if (!healReady && u.HpRatio < cfg.autoDefendBelowHp && Alive(enemies).Count > 0) return ActionKind.Defend;
             return ActionKind.Attack;
@@ -533,6 +612,8 @@ namespace Aetherweave
                             if (!t.dead && rng.NextDouble() < c.skill.seal + u.statusChance && Seal(u, t, cfg.sealTurns, ev) && c.skill.sealEnergy > 0)
                                 GainEnergy(u, c.skill.sealEnergy);
                     CleanseWard(u, c.skill.cleanse, c.skill.ward, ev);
+                    GiveRegrowth(u, ActionKind.Skill, c.skill.regrow * u.skillMul, c.skill.regrowTurns, c.skill.effect, ev);
+                    { var m = Milestone(u, 1); if (m != null) GiveRegrowth(u, ActionKind.Skill, m.skillRegrow * u.skillMul, m.skillRegrowTurns, c.skill.effect, ev); }
                     if (c.skill.burn > 0f) foreach (var t in hitAll) if (!t.dead && rng.NextDouble() < c.skill.burn + u.statusChance) Burn(u, t, ev);
                     MsAfterSkill(u, target, ev);
                     skillCaster = null;
@@ -548,6 +629,7 @@ namespace Aetherweave
                     logging = false;
                     if (c.ultimate.sealTurns > 0) foreach (var t in hitLog) if (!t.dead) Seal(u, t, c.ultimate.sealTurns, ev);
                     CleanseWard(u, c.ultimate.cleanse, c.ultimate.ward, ev);
+                    GiveRegrowth(u, ActionKind.Ultimate, c.ultimate.regrow * u.ultMul * cfg.UltimateCostPower(c.ultimate), c.ultimate.regrowTurns, c.ultimate.effect, ev);
                     if (c.ultimate.allyHeal > 0f) foreach (var a in Allies(u)) Heal(u, a, a.maxHp * c.ultimate.allyHeal, ev, c.ultimate.effect);
                     if (c.ultimate.burn > 0f) foreach (var t in hitAll) if (!t.dead && rng.NextDouble() < c.ultimate.burn + u.statusChance) Burn(u, t, ev);
                     MsAfterUltimate(u, ev);
@@ -720,7 +802,7 @@ namespace Aetherweave
                     }
                     break;
                 case UltimateType.Sanctuary:
-                    foreach (var a in Allies(u)) { Heal(u, a, a.maxHp * p, ev, ul.effect); AddShield(u, a, a.maxHp * cfg.sanctuaryShield, ev, ul.effect); }
+                    foreach (var a in Allies(u)) { Heal(u, a, a.maxHp * p, ev, ul.effect); if (ul.regrow <= 0f) AddShield(u, a, a.maxHp * cfg.sanctuaryShield, ev, ul.effect); }
                     break;
                 case UltimateType.Bulwark:
                     if (ul.strike > 0)
@@ -728,7 +810,7 @@ namespace Aetherweave
                         // a lance charge: reaches and pierces like the hero's attack
                         var keep = acting; acting = RowOf(u, ActionKind.Attack);
                         var foe = t != null && !t.dead && !t.isHero && CanTarget(u, ActionKind.Attack, t) ? t : DefaultTarget(u, ActionKind.Attack);
-                        if (foe != null) { ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u, target = foe }); HitT(u, foe, ul.strike + MsStrikeBonus(u), ev, ul.effect); }
+                        if (foe != null) { ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u, target = foe }); HitT(u, foe, (ul.strike + MsStrikeBonus(u)) * cfg.UltimateCostPower(ul), ev, ul.effect); }
                         acting = keep;
                     }
                     u.taunt = cfg.buffTurns; u.tauntStamp = stamp;
@@ -1035,7 +1117,7 @@ namespace Aetherweave
             ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
             int dealt = Hit(u, t, 1f, ev, e.effect);
             AfterEnemyHit(u, t, dealt, ev);
-            if (!quiet && e.trait == MonsterTrait.TwinStrike && rng.NextDouble() < e.traitChance)
+            if (!quiet && !u.dead && e.trait == MonsterTrait.TwinStrike && rng.NextDouble() < e.traitChance)
             {
                 var hs2 = Alive(heroes);
                 if (hs2.Count > 0)
@@ -1071,7 +1153,7 @@ namespace Aetherweave
         void AfterEnemyHit(BattleUnit u, BattleUnit t, int dealt, List<BattleEvent> ev)
         {
             var e = u.enemy;
-            if (u.sealLeft > 0) return;   // a sealed enemy's trait is off
+            if (u.dead || u.sealLeft > 0) return;   // killed by a counterattack, or a sealed enemy's trait is off
             if (e.trait == MonsterTrait.Drain && dealt > 0 && !u.dead) Heal(u, u, dealt * e.traitPower, ev, null);
             if (t == null || t.dead) return;
             if (e.trait == MonsterTrait.Sunder && rng.NextDouble() < e.traitChance) AddBuff(t, StatKind.DEF, -e.traitPower, ev);
@@ -1103,7 +1185,7 @@ namespace Aetherweave
                 {
                     var t = hs[0];
                     foreach (var h in hs) if (h.HpRatio < t.HpRatio) t = h;
-                    for (int i = 0; i < 3 && !t.dead; i++) { ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u }); Hit(u, t, p * 0.75f, ev, fx); }
+                    for (int i = 0; i < 3 && !t.dead && !u.dead; i++) { ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u }); Hit(u, t, p * 0.75f, ev, fx); }
                     break;
                 }
                 case UltimateType.Execute:
@@ -1118,7 +1200,7 @@ namespace Aetherweave
                     for (int i = 0; i < 4; i++)
                     {
                         var a = bossRow == RowAttack.Sweep ? FrontRow(heroes) : Alive(heroes);
-                        if (a.Count == 0) break;
+                        if (a.Count == 0 || u.dead) break;
                         ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
                         Hit(u, a[rng.Next(a.Count)], p * 0.6f, ev, fx);
                     }
@@ -1231,7 +1313,7 @@ namespace Aetherweave
 
         int Hit(BattleUnit a, BattleUnit t, float mult, List<BattleEvent> ev, BattleEffect fx, bool forceCrit = false)
         {
-            if (t == null || t.dead) return 0;
+            if (t == null || t.dead || a.dead) return 0;   // a counterattack can kill an attacker partway through its move
             if (logging && a.isHero && !t.isHero) { if (!hitLog.Contains(t)) hitLog.Add(t); hitAll.Add(t); }
             if (a.isHero && a.cls == Role.DPS) mult *= 1 + cfg.strikerDamage * Pure(a);
             if (a.isHero && a.cls == Role.Controller && t.Slowed) mult *= 1 + cfg.controllerVsSlowed * Pure(a);
@@ -1253,18 +1335,17 @@ namespace Aetherweave
             if (t.shield > 0) { float ab = Mathf.Min(t.shield, rem); t.shield -= ab; rem -= ab; }
             t.hp = Mathf.Max(0, t.hp - rem);
             a.damageDealt += dmg;
-            if (t.isHero) t.energy = Mathf.Min(cfg.ultimateCost, t.energy + cfg.energyWhenHit);
+            if (t.isHero) t.energy = Mathf.Min(t.ultCost, t.energy + cfg.energyWhenHit);
             if (crit && a.isHero && a.cls == Role.Vanguard) GainEnergy(a, cfg.duelistCritEnergy);
             if (crit && a.isHero) MsCrit(a, ev);
             ev.Add(new BattleEvent { type = BattleEventType.Damage, source = a, target = t, amount = dmg, crit = crit, weak = weak, resisted = res, guarded = guarded, effect = fx, element = a.element });
-            if (t.hp <= 0 && MsCheatDeath(t, ev)) { }
-            else if (t.hp <= 0)
+            if (t.hp <= 0 && !RegrowSave(t, ev) && !MsCheatDeath(t, ev))
             {
-                t.dead = true; t.shield = 0; t.defending = false;
+                t.dead = true; t.shield = 0; t.defending = false; t.regrowth.Clear();
                 ev.Add(new BattleEvent { type = BattleEventType.Death, target = t });
                 MsOnKill(a, t, ev);
             }
-            else if (!t.isHero && t.enemy != null && t.enemy.trait == MonsterTrait.Enrage && !t.enraged && t.HpRatio < 0.5f)
+            else if (!t.isHero && t.enemy != null && t.enemy.trait == MonsterTrait.Enrage && t.sealLeft <= 0 && !t.enraged && t.HpRatio < 0.5f)
             {
                 t.enraged = true;
                 t.buffs.Add(new StatusEffect { stat = StatKind.ATK, value = t.enemy.traitPower, turns = 9999, stamp = stamp });
@@ -1350,7 +1431,7 @@ namespace Aetherweave
             ev.Add(new BattleEvent { type = BattleEventType.Buff, target = t, amount = Mathf.RoundToInt(v * 100), text = k.ToString() });
         }
 
-        void GainEnergy(BattleUnit u, float n) { if (u.isHero) u.energy = Mathf.Min(cfg.ultimateCost, u.energy + n); }
+        void GainEnergy(BattleUnit u, float n) { if (u.isHero) u.energy = Mathf.Min(u.ultCost, u.energy + n); }
 
         // ---------- simulation ----------
 

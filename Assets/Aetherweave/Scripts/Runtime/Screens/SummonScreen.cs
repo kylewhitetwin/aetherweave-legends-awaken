@@ -23,10 +23,29 @@ namespace Aetherweave
         /// <summary>Set before navigating here to open the Fangforge weapon banner.</summary>
         public static bool OpenWeapons;
 
+        static BannerData testMix, testMixFrom;
+
         List<BannerData> Banners()
         {
             var l = new List<BannerData>();
             l.AddRange(Game.DB.gacha.OpenBanners());
+            // TEST (owner, 21 Dec): in test mode, a copy of the featured banner with 3- and 4-star weapons mixed in
+            if (TestMode.On && l.Count > 0)
+            {
+                BannerData src = l[0];
+                foreach (var b in l) if (b.limited) { src = b; break; }
+                if (testMix == null || testMixFrom != src)
+                {
+                    testMixFrom = src;
+                    testMix = new BannerData
+                    {
+                        id = "test_weaponmix", name = src.name + " + weapons", subtitle = "Test banner: 3- and 4-star weapons mixed in",
+                        image = src.image, limited = true, featured5 = src.featured5, featured4 = src.featured4,
+                        featured5Chance = src.featured5Chance, featured4Chance = src.featured4Chance, mixWeapons = true,
+                    };
+                }
+                l.Add(testMix);
+            }
             return l;
         }
 
@@ -484,8 +503,9 @@ namespace Aetherweave
             else if (!b.limited && cfg.WishlistOpen) s += "\nWishlist 5-star: 50% of 5-star results, then guaranteed (choose one on the banner)";
             if (!b.limited && cfg.choiceLetterEvery > 0) s += "\nEvery " + cfg.choiceLetterEvery + " summons here: a 5-Star Choice Letter in Mail (choose any standard 5-star)";
             if (b.featured4.Count > 0) s += "\nFeatured 4-star: " + Mathf.RoundToInt(b.featured4Chance * 100) + "% of 4-star results";
+            if (b.mixWeapons) s += "\nWeapons mixed in: half of 4-star and 3-star results are weapons (a 4-star weapon makes the next 4-star a hero; featured 4-stars count in the hero half). 5-stars are always heroes. Duplicate weapons ascend the copy you own.";
             var t = UI.Text(m, s, 26, UI.Ink, TextAnchor.UpperLeft);
-            UI.Size(t, -1, 200);
+            UI.Size(t, -1, b.mixWeapons ? 300 : 200);
             var ht = UI.Text(m, "Recent summons", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(ht, -1, 40);
             var names = new List<string>();
@@ -814,7 +834,7 @@ namespace Aetherweave
         public static IEnumerator Play(List<PullResult> results, System.Action again, System.Action done)
         {
             int top = 3;
-            foreach (var r in results) if (r.hero != null) top = Mathf.Max(top, r.hero.rarity);
+            foreach (var r in results) top = Mathf.Max(top, r.hero != null ? r.hero.rarity : r.weapon != null ? r.weapon.rarity : 3);
             Color gc = UI.RarityColor(top);
             Busy = true;
             var o = GameRoot.I.Overlay("Gacha");
@@ -933,9 +953,22 @@ namespace Aetherweave
                 grid.sizeDelta = new Vector2(cols * 252, rows * 322);
             }
             var cards = new List<Transform>();
+            var cardRarity = new List<int>();
             foreach (var r in results)
             {
+                if (r.weapon != null)
+                {
+                    // a weapon from a banner that mixes them in: built like a hero card (painted frame, tag, big stars, plaque)
+                    var w = r.weapon;
+                    Widgets.WeaponResultCard(grid, w, r.weaponLabel);
+                    var wt = grid.GetChild(grid.childCount - 1);
+                    if (r.weaponLabel == "New") NewGlow((RectTransform)wt, true);
+                    wt.localScale = new Vector3(0, 1, 1);
+                    cards.Add(wt); cardRarity.Add(w.rarity);
+                    continue;
+                }
                 if (r.hero == null) continue;
+                cardRarity.Add(r.hero.rarity);
                 Widgets.HeroCard(grid, r.hero, null, false, false, r.isNew, false, true);
                 var cardT = grid.GetChild(grid.childCount - 1);
                 if (r.isNew || r.hero.rarity >= 5) NewGlow((RectTransform)cardT, r.isNew); // new heroes, and every 5-star; new ones sparkle
@@ -958,13 +991,11 @@ namespace Aetherweave
                 FadeWhite(whiteOut);
                 yield return new WaitForSecondsRealtime(0.25f);
             }
-            var rar = new List<int>();
-            foreach (var r in results) if (r.hero != null) rar.Add(r.hero.rarity);
             var speedTap = TapToSpeed(o);
             for (int i = 0; i < cards.Count; i++)
             {
-                if (revealAll) { RevealRest(cards, rar, i); break; }
-                yield return RevealCard(o, grid, cards[i], rar[i]);
+                if (revealAll) { RevealRest(cards, cardRarity, i); break; }
+                yield return RevealCard(o, grid, cards[i], cardRarity[i]);
             }
             if (speedTap != null) Object.Destroy(speedTap.gameObject);
             ResultsVoice(results);

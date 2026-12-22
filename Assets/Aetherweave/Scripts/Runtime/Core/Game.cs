@@ -28,11 +28,12 @@ namespace Aetherweave
             {
                 try { Save = JsonUtility.FromJson<SaveData>(json); } catch (Exception) { Save = null; }
             }
-            if (Save == null || Save.heroes == null || Save.heroes.Count == 0) Save = NewSave();
+            if (Save == null || Save.heroes == null || Save.heroes.Count == 0) { KeepUnread(json); Save = NewSave(); }
             while (Save.team.Count < 5) Save.team.Add("");
             if (!IsCurrentFormat(Save))
             {
                 Debug.Log("Aetherweave: save is from an older prototype format; starting a new game.");
+                KeepUnread(json);
                 Save = NewSave();
                 Commit();
             }
@@ -40,9 +41,17 @@ namespace Aetherweave
             return true;
         }
 
+        /// <summary>A save this build can't use is kept under its own key before a new game overwrites it, so it can still be recovered.</summary>
+        static void KeepUnread(string json)
+        {
+            if (string.IsNullOrEmpty(json)) return;
+            PlayerPrefs.SetString(SaveKey + ".unreadable", json);
+            PlayerPrefs.Save();
+        }
+
         public static SaveData NewSave()
         {
-            var s = new SaveData { gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd"), migrated = SaveFormat, fangCrystals = 3, economy = EconomyVersion, tutorialVersion = Tutorial.Version };
+            var s = new SaveData { gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), migrated = SaveFormat, fangCrystals = 3, economy = EconomyVersion, tutorialVersion = Tutorial.Version };
             foreach (var c in DB.startingHeroes)
             {
                 if (c == null) continue;
@@ -165,7 +174,7 @@ namespace Aetherweave
             if (Changed != null) Changed();
         }
 
-        public static string Today { get { return DateTime.Now.ToString("yyyy-MM-dd"); } }
+        public static string Today { get { return DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture); } }
 
         public static HeroSave Owned(string id)
         {
@@ -571,6 +580,8 @@ namespace Aetherweave
         public static bool LoadPreset(int i)
         {
             var p = Presets()[i];
+            // none of its heroes are owned: keep the team as it is
+            if (!p.members.Exists(m => !string.IsNullOrEmpty(m) && Owned(m) != null)) return false;
             bool any = false;
             for (int k = 0; k < 5; k++)
             {
@@ -669,6 +680,7 @@ namespace Aetherweave
             // one bond per card: every form of the hero shares it
             var c = DB.Character(id);
             if (c != null) foreach (var f in OwnedForms(c.FormGroup)) { var o = Owned(f.id); if (o != null && o != h) { o.bond = h.bond; o.bondPoints = h.bondPoints; } }
+            if (up) Pad.BondUp();   // a gentle pulse on a controller in use
             return up;
         }
 
@@ -752,7 +764,7 @@ namespace Aetherweave
         public static bool EpisodeUnlocked(CharacterData c, int i)
         {
             var h = Owned(c.id);
-            return h != null && i < c.episodes.Count && c.episodes[i] != null && h.bond >= EpisodeRequirement(i);
+            return h != null && i < c.episodes.Count && c.episodes[i] != null && (TestMode.On || h.bond >= EpisodeRequirement(i));   // test mode: every bond story of an owned hero
         }
 
         public static int Unread(CharacterData c)
@@ -835,6 +847,7 @@ namespace Aetherweave
         public static bool IsStageOpen(int index)
         {
             if (index <= 0) return true;
+            if (TestMode.On) return true;   // owner, 21 Dec: test mode opens every campaign stage (clears and stars stay real)
             var prev = DB.stages[index - 1];
             return prev != null && Save.cleared.Contains(prev.id);
         }

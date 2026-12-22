@@ -124,7 +124,7 @@ namespace Aetherweave
             UnityEngine.Object.Destroy(tex);
             string dir = Path.Combine(Application.persistentDataPath, "Photos");
             Directory.CreateDirectory(dir);
-            string file = "Aetherweave-" + name + "-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".png";
+            string file = "Aetherweave-" + name + "-" + DateTime.Now.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture) + ".png";
             string path = Path.Combine(dir, file);
             File.WriteAllBytes(path, png);
 #if UNITY_ANDROID

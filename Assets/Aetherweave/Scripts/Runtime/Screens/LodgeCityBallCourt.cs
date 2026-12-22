@@ -272,7 +272,7 @@ namespace Aetherweave
             StopWatching();
             ballGame = true; youPts = himPts = 0; rallyScore = 0; hits = 0;
             ballPanel.gameObject.SetActive(true); hipBtn.SetActive(true); stopBtn.SetActive(true);
-            Serve(rival != null ? "First to 5. Tap Hip as the ring meets the ball." : "Keep it up with your hip. Tap Hip as the ring meets the ball.");
+            Serve(rival != null ? "First to 5. " + HipVerb + " as the ring meets the ball." : "Keep it up with your hip. " + HipVerb + " as the ring meets the ball.");
         }
 
         Vector3 YouHip() { return player.position + Vector3.up * 0.9f + (cam != null ? cam.transform.forward * 0.4f : Vector3.zero); }
@@ -309,6 +309,7 @@ namespace Aetherweave
             hits++; pointHits++;
             rallyScore += perfect ? 2 : 1;
             AudioManager.I.Sfx(perfect ? "buff" : "click");
+            if (perfect) Pad.PerfectHit();
             if (glow && perfect)
             {
                 // through the stone ring: an outright win
@@ -424,6 +425,7 @@ namespace Aetherweave
                     ball.position = Arc(fromP, toP, Mathf.Min(phaseT, 1f), 1.2f);
                     if (phaseT < 1f) return;
                     rallyScore += 10;
+                    Pad.ThroughTheRing();
                     if (rival != null) { youPts = 5; FinishMatch(true, "Through the stone ring! " + MatchLine(rival, 3)); return; }
                     bool best = rallyScore > BallBest; if (best) BallBest = rallyScore;
                     string end = "Through the stone ring! Score " + rallyScore + (best ? ". A new best!" : ".");

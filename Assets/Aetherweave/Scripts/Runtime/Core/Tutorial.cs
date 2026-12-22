@@ -28,7 +28,7 @@ namespace Aetherweave
             new Rule { feature = Feature.Farm, stage = "1-3", name = "Chinampa Fields", icon = "ui_farm", desc = "Grow crops with your heroes and cook dishes that level them." },   // the Home button (owner, 22 Dec)
             new Rule { feature = Feature.Login, stage = "1-6", name = "Daily login", icon = "login", scene = "tut_camp", desc = "Log in each day for gems and Fang Crystals." },
             new Rule { feature = Feature.Interact, stage = "1-6", name = "Interact", icon = "nav_heroes", scene = "tut_camp", desc = "Visit heroes at the lodge (Heroes > Interact) to raise their bond." },
-            new Rule { feature = Feature.Events, stage = "1-6", name = "Dawnfeather Festival", icon = "nav_events", scene = "tut_events", desc = "The festival is open under Events: limited-time stories with missions, a store and a mini-game." },
+            new Rule { feature = Feature.Events, stage = "1-6", name = "Dawnfeather Festival", icon = "nav_events", scene = "tut_events", desc = "The festival is open under Events: stories with missions, a store and a mini-game." },
             new Rule { feature = Feature.Ascend, stage = "1-5", name = "Ascension", icon = "shop_totems", scene = "tut_ascend", desc = "Spend Totems on a hero's Ascend tab to raise his rank." },
             new Rule { feature = Feature.Towers, stage = "2-4", name = "Starlit Ascent", icon = "nav_events", scene = "tut_towers", desc = "A battle tower under Events. Every fifth floor pays well." },
             new Rule { feature = Feature.Prism, stage = "3-3", name = "Prism Spire", icon = "nav_events", scene = "tut_prism", desc = "A tower where each floor allows only one element." },
@@ -46,7 +46,7 @@ namespace Aetherweave
         public static bool Has(Feature f)
         {
             var s = Game.Save;
-            if (s == null || s.allUnlocked) return true;
+            if (s == null || s.allUnlocked || TestMode.On) return true;   // test mode opens every feature at once
             var r = Of(f);
             if (r == null || Game.DB == null || Game.DB.Stage(r.stage) == null) return true;
             return s.cleared.Contains(r.stage);
@@ -89,6 +89,7 @@ namespace Aetherweave
         public static List<Rule> Unseen()
         {
             var l = new List<Rule>();
+            if (TestMode.On) return l;   // test mode: no "new feature" announcements holding things up
             foreach (var r in Rules) if (Has(r.feature) && !Game.Save.unlockSeen.Contains(r.feature.ToString())) l.Add(r);
             return l;
         }

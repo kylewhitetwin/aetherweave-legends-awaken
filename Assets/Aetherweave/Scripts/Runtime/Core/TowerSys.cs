@@ -16,7 +16,7 @@ namespace Aetherweave
 
         public static int Cleared(TowerData t) { return Mathf.Min(Save(t).cleared, t.floors.Count); }
 
-        public static bool Unlocked(TowerData t, int floor) { return floor <= Cleared(t); }
+        public static bool Unlocked(TowerData t, int floor) { return TestMode.On || floor <= Cleared(t); }
 
         /// <summary>Checks the current team against a floor. Returns null when it is allowed, otherwise the reason.</summary>
         public static string TeamProblem(TowerData t, int floor)

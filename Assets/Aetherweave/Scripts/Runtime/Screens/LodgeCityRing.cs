@@ -40,7 +40,7 @@ namespace Aetherweave
             }
         }
 
-        static readonly RingSide RingWest = new RingSide { alongZ = true, face = -WallX, inward = 1 };
+        static readonly RingSide RingWest = new RingSide { alongZ = true, face = -WallXW, inward = 1 };
 
         void RBlock(RingSide sd, string name, Material m, Transform p, float u0, float u1, float y0, float y1, float v0, float v1, float uv = 2f, bool solid = true)
         {
@@ -59,14 +59,14 @@ namespace Aetherweave
 
         // the stretches of the west band (v = z): south of the West Causeway and north of it (Bram's canoe lane runs
         // along z -12.8, so the north stretch starts at -8 and is reached by humped bridges)
-        const float RWs0 = -174f, RWs1 = -18.25f, RWn0 = -8f, RWn1 = 182f;
-        const float RWCourtS = -142f, RWCourtN = 150f;          // the courtyards and lane stop here; the corners are the north and south sides'
-        static readonly float[] RWCrossLanes = { -130f, -82f, -40f, 30f, 66f, 126f };
+        const float RWs0 = WallZS, RWs1 = -18.25f, RWn0 = -8f, RWn1 = WallZN;
+        const float RWCourtS = -142f + SouthCut, RWCourtN = 150f - NorthCut;          // the courtyards and lane stop here; the corners are the north and south sides'
+        static readonly float[] RWCrossLanes = { -82f, -40f, 30f, 66f };
         static readonly Vector2[] RWGateCanals = { new Vector2(-102.5f, -97.5f), new Vector2(87.5f, 92.5f) };
         static readonly Vector2 RWSchool = new Vector2(-6f, 18f), RWMarket = new Vector2(-64f, -44f), RWGrove = new Vector2(48f, 60f);
         static readonly Vector2[] RWQuarterBridges = { new Vector2(-114f, -110f), new Vector2(-58f, -54f), new Vector2(34f, 38f), new Vector2(118f, 122f) };
 
-        static bool InRingWest(Vector3 p) { return p.x > -WallX - 0.5f && p.x < -WallX + 32f && p.z > RWs0 && p.z < RWn1; }
+        static bool InRingWest(Vector3 p) { return p.x > -WallXW - 0.5f && p.x < -WallXW + 32f && p.z > RWs0 && p.z < RWn1; }
 
         void BuildRingWest(Transform root)
         {
@@ -123,23 +123,23 @@ namespace Aetherweave
                 RBarrier(sd, 28f, 32f, b.x - 0.3f, b.x); RBarrier(sd, 28f, 32f, b.y, b.y + 0.3f);
             }
             // the walkable landings out on the fields for the two water-gate canoes
-            FieldLanding(st, -215f, -195f, 79f, 101f, 92f, 95f);
-            FieldLanding(st, -215f, -195f, -101f, -79f, -96f, -93f);
+            FieldLanding(st, -215f + WestCut, -195f + WestCut, 79f, 101f, 92f, 95f);
+            FieldLanding(st, -215f + WestCut, -195f + WestCut, -101f, -79f, -96f, -93f);
             Merge(st);
-            NameRoom("The West Ring", -WallX, -WallX + 32f, RWs0, RWn1, -1.5f, 6f);
+            NameRoom("The West Ring", -WallXW, -WallXW + 32f, RWs0, RWn1, -1.5f, 6f);
             RingWestLooks(sd);
             BuildMoonTerrace(s);
 
             // canoes: one at each water gate, out through the gate to a landing on the fields
-            RingCanoe(s, sd, 84f, 90f, new Vector3(-193.6f, 0f, 93.5f), "To the north-west fields");
-            RingCanoe(s, sd, -94f, -100f, new Vector3(-193.6f, 0f, -94.5f), "To the south-west fields");
+            RingCanoe(s, sd, 84f, 90f, new Vector3(-193.6f + WestCut, 0f, 93.5f), "To the north-west fields");
+            RingCanoe(s, sd, -94f, -100f, new Vector3(-193.6f + WestCut, 0f, -94.5f), "To the south-west fields");
 
             var farMat = Lit(CityTex.Plaster(), C(222, 200, 170));
             var farN = Holder(s, "RingWestFarN"); var farS = Holder(s, "RingWestFarS");
             foreach (var h in RingWestHouses()) Block("FarHouse", farMat, h.front.z > -12f ? farN : farS, Mathf.Min(h.a.x, h.b.x), Mathf.Max(h.a.x, h.b.x), 0f, h.h, Mathf.Min(h.a.z, h.b.z), Mathf.Max(h.a.z, h.b.z), 3f, false);
             Merge(farN); Merge(farS);
-            var dn = AddDistrict("RingWestNorth", Rect.MinMaxRect(-WallX - 40f, -20f, -110f, RWn1 + 30f), d => BuildRingWestInside(d, true));
-            var ds = AddDistrict("RingWestSouth", Rect.MinMaxRect(-WallX - 40f, RWs0 - 30f, -110f, -10f), d => BuildRingWestInside(d, false));
+            var dn = AddDistrict("RingWestNorth", Rect.MinMaxRect(-WallXW - 40f, -20f, -110f + WestCut, RWn1 + 30f), d => BuildRingWestInside(d, true));
+            var ds = AddDistrict("RingWestSouth", Rect.MinMaxRect(-WallXW - 40f, RWs0 - 30f, -110f + WestCut, -10f), d => BuildRingWestInside(d, false));
             dn.far = farN; ds.far = farS;
         }
 
@@ -244,15 +244,18 @@ namespace Aetherweave
             var mats = new Material[walls.Length];
             for (int i = 0; i < walls.Length; i++) mats[i] = plaster != null ? Surface("plaster_wall", null, Color.white, 4f, Color.Lerp(walls[i], Color.white, 0.55f)) : Lit(CityTex.Plaster(), walls[i]);
             int detail = Quality >= 1 ? 1 : 0, n = 0;
+            var town = TownRooms(RingWestHouses(), RingWest.P(18f, (RWMarket.x + RWMarket.y) * 0.5f), "town_tortilla", "town_farmhome");   // two enterable townsfolk houses by the market
             foreach (var h in RingWestHouses())
             {
                 bool isNorth = h.front.z > -12f;
                 if (isNorth != north) continue;
                 var wm = mats[n++ % mats.Length];
+                string townKind; if (town.TryGetValue(h.seed, out townKind)) { TownRoom(st, live, h, wm, townKind); continue; }
                 if (h.special == "thane" || h.special == "elden") { HeroHome(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.special); continue; }
                 House(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.seed, detail, true);
                 if (h.special == "court") Courtyard(st, sd, h.front.z - 3f, h.seed);
-                if (Quality >= 1 && h.front.x < -WallX + 6f) RoofGarden(st, h);
+                if (Quality >= 1 && h.front.x < -WallXW + 6f) RoofGarden(st, h);
+                if (h.front.x < -WallXW + 6f) QuayGreens(st, h);
             }
             if (north) { BuildRingSchool(st, live, sd); BuildThaneGrove(st, sd); }
             else BuildRingWestMarket(st, live, sd);
@@ -262,13 +265,14 @@ namespace Aetherweave
 
         // Lucien's moon terrace (approved 20 Dec, "Bartholomew and Lucien: personal areas"): built out from the top of the west
         // wall over the north-west ring's garden strip, facing east over the city; its own stair runs up the wall just north
-        const float LTz0 = 118f, LTz1 = 126f, LTx1 = -WallX + 5.5f, LSz0 = 128f;
-        static bool OnMoonTerrace(Vector3 p) { return p.x > -WallX - 0.5f && p.x < LTx1 && p.z > LTz0 && p.z < LTz1 && p.y > CityWallH - 0.8f; }
+        const float LTz0 = 104f, LTz1 = 112f,   // (step 4: 14 m south, clear of the new north corner)
+                     LTx1 = -WallXW + 5.5f, LSz0 = 114f;
+        static bool OnMoonTerrace(Vector3 p) { return p.x > -WallXW - 0.5f && p.x < LTx1 && p.z > LTz0 && p.z < LTz1 && p.y > CityWallH - 0.8f; }
 
         void BuildMoonTerrace(Transform s)
         {
             var st = Holder(s, "MoonTerrace");
-            float y = CityWallH, x0 = -WallX, x1 = LTx1;
+            float y = CityWallH, x0 = -WallXW, x1 = LTx1;
             Block("TerraceFloor", mStone, st, x0, x1, y - 0.4f, y, LTz0, LTz1, 2f);
             Block("TerraceEdge", mFrieze, st, x0, x1 + 0.05f, y - 0.4f, y - 0.1f, LTz0 - 0.05f, LTz1 + 0.05f, 0.6f, false);
             foreach (float pz in new[] { LTz0 + 1f, LTz1 - 1f }) Block("TerracePillar", mStone, st, x1 - 0.9f, x1 - 0.3f, 0f, y - 0.4f, pz - 0.3f, pz + 0.3f, 1f);
@@ -293,7 +297,7 @@ namespace Aetherweave
                 Torch(st, new Vector3(x0 + 0.68f, y + 1.25f, lz), 6f, 0.45f, y);
             }
             // the stair up the inside of the wall, just north of the terrace
-            WallStair(st, true, -WallX, LSz0, 1);
+            WallStair(st, true, -WallXW, LSz0, 1);
             NameRoom("Lucien's Moon Terrace", x0, x1, LTz0, LTz1, CityWallH - 1f, CityWallH + 4f);
             // approved 20 Dec ("Bartholomew and Lucien: personal areas")
             float mz = (LTz0 + LTz1) * 0.5f;
@@ -303,8 +307,8 @@ namespace Aetherweave
             LookAt("Look at the lanterns", new Vector3(x0 + 1.4f, y, LTz0 + 1.2f), "Two lanterns, lit at dusk. He keeps them low, so they don't outshine the moon.");
         }
 
-        static bool InRingSchool(Vector3 p) { return p.x > -169f && p.x < -161f && p.z > 4f && p.z < 18f && p.y < 3f; }
-        static bool InThaneGrove(Vector3 p) { return p.x > -182f && p.x < -173.5f && p.z > 46f && p.z < 61f && p.y < 3f; }
+        static bool InRingSchool(Vector3 p) { return p.x > -169f + WestCut && p.x < -161f + WestCut && p.z > 4f && p.z < 18f && p.y < 3f; }
+        static bool InThaneGrove(Vector3 p) { return p.x > -182f + WestCut && p.x < -173.5f + WestCut && p.z > 46f && p.z < 61f && p.y < 3f; }
 
         /// <summary>The west ring's Look spots. Approved by the owner 20 Dec ("The west ring: lines for approval").</summary>
         void RingWestLooks(RingSide sd)
@@ -316,7 +320,7 @@ namespace Aetherweave
             foreach (var h in RingWestHouses())
             {
                 if (!hasCourt && h.special == "court" && h.front.z > 60f) { court = sd.P(19f, h.front.z - 3f); hasCourt = true; }
-                if (!hasRoof && h.special == null && h.front.x < -WallX + 6f && h.front.z > 100f) { roof = h.front + new Vector3(1.6f, 0f, 0f); hasRoof = true; }
+                if (!hasRoof && h.special == null && h.front.x < -WallXW + 6f && h.front.z > 100f) { roof = h.front + new Vector3(1.6f, 0f, 0f); hasRoof = true; }
             }
             if (hasCourt) LookAt("Look at the courtyard", court, "Two homes share one yard: a garden plot, a grinding stone, and a line of washing that snaps in the wind.");
             if (hasRoof) LookAt("Look at the roof garden", roof, "Squash vines spill off the roof and down the wall. Somebody's lunch is growing up there.");
@@ -325,8 +329,8 @@ namespace Aetherweave
             LookAt("Look at the grove", sd.P(6.5f, 52f), "Rows of saplings in wicker collars, each tagged with a scrap of bark. Every tag has a name on it, and none of them are tree names.");
             LookAt("Look at the potted oak", sd.P(6.5f, 58.4f), "An oak in a great clay pot, far from any forest. Its leaves are the only ones in the city that turn red in autumn.");
             LookAt("Look at the quay walk", sd.P(6.5f, -120f), "A narrow stone walk along the family canal. Children fish from it with string and very little hope.");
-            LookAt("Look at the landing", new Vector3(-199f, -1.2f, 88f), "A wooden jetty at the edge of the west fields. Beyond it, rows of maize run all the way to the lake.");
-            LookAt("Look at the landing", new Vector3(-199f, -1.2f, -88f), "A wooden jetty at the edge of the west fields. Beyond it, rows of maize run all the way to the lake.");
+            LookAt("Look at the landing", new Vector3(-199f + WestCut, -1.2f, 88f), "A wooden jetty at the edge of the west fields. Beyond it, rows of maize run all the way to the lake.");
+            LookAt("Look at the landing", new Vector3(-199f + WestCut, -1.2f, -88f), "A wooden jetty at the edge of the west fields. Beyond it, rows of maize run all the way to the lake.");
         }
 
         /// <summary>The courtyard between a pair of homes: a garden plot, a laundry line, a grinding stone, a ball.</summary>
@@ -349,12 +353,29 @@ namespace Aetherweave
             Block("GrindingStone", mStoneDark, st, metate.x - 0.4f, metate.x + 0.4f, 0f, 0.3f, metate.z - 0.25f, metate.z + 0.25f, 1f, false);
             var ball = Piece("Ball", Meshes.Rock(0.14f, 1300 + seed, 0.02f), Lit(null, C(60, 50, 44)), st);
             ball.transform.position = sd.P(20f, vc + 1.6f, 0.14f);
+            // a nopal by the plot and an agave by the grinding stone (the nature models; nothing if they're missing)
+            NatureSucculent(st, sd.P(13.6f, vc + 2.7f), seed, 0);
+            NatureSucculent(st, sd.P(22.6f, vc - 1.8f), seed + 1, seed % 2 == 0 ? 2 : 1);
         }
 
         void RoofGarden(Transform st, HouseSlot h)
         {
             var leaf = Lit(null, C(90, 150, 70));
             var c = (h.a + h.b) * 0.5f;
+            // potted nopal and agave on the roof when the models are in, else the old leafy lumps
+            if (NatureSucculent(st, new Vector3(c.x, h.h + 0.14f, c.z), h.seed, 0))
+            {
+                var rot = Quaternion.Euler(0f, h.yaw, 0f);
+                NatureSucculent(st, new Vector3(c.x, h.h + 0.14f, c.z) + rot * new Vector3(Mathf.Min(1.4f, h.w * 0.3f), 0f, 0f), h.seed + 2, 2);
+                // squash: broad leaves leaning out over the front parapet, as if the vines spill off the roof
+                for (int k = 0; k < 2; k++)
+                {
+                    var at = new Vector3(c.x, h.h + 0.14f, c.z) + rot * new Vector3((k == 0 ? -1f : 0.2f) * Mathf.Min(1.4f, h.w * 0.3f), 0f, -h.d * 0.5f + 0.4f);
+                    var sq = PlaceNature("Plant_1_Big", st, at, 0f, 1f);
+                    if (sq != null) sq.rotation = rot * Quaternion.Euler(-35f, 0f, 0f) * Quaternion.Euler(0f, (h.seed + k) * 47f, 0f);
+                }
+                return;
+            }
             for (int k = 0; k < 3; k++)
             {
                 var p = Piece("RoofPlant", Meshes.Rock(0.4f, 1400 + h.seed + k, 0.3f), leaf, st);

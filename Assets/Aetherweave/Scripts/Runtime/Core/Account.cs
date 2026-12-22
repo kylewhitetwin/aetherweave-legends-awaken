@@ -134,7 +134,7 @@ namespace Aetherweave
         {
             get
             {
-                if (string.IsNullOrEmpty(S.created)) { S.created = DateTime.Now.ToString("yyyy-MM-dd"); Game.Commit(); }
+                if (string.IsNullOrEmpty(S.created)) { S.created = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture); Game.Commit(); }
                 uint h = 2166136261;
                 foreach (char ch in S.created + SystemInfo.deviceUniqueIdentifier) { h ^= ch; h *= 16777619; }
                 return (h % 900000000 + 100000000).ToString();
@@ -166,6 +166,7 @@ namespace Aetherweave
         public static bool FrameUnlocked(int i, out string how)
         {
             how = null;
+            if (TestMode.On) return i >= 0 && i < FrameNames.Length;
             if (i == 5)
             {
                 foreach (var t in Titles()) if (t.name == "Dawn Herald" && !t.unlocked) { how = "Clear the Trial of the Sun"; return false; }
@@ -208,9 +209,8 @@ namespace Aetherweave
                 if (h.bond >= 5) maxCards.Add(c.FormGroup);   // Bond 5 is the top for every hero until the older forms' stories
             }
             int owned = cards.Count, fives = fiveCards.Count, maxBond = maxCards.Count;
-            var ev = DB.ActiveEvent;
-            bool herald = false;
-            if (ev != null && ev.missions.Count > 0) herald = EventSys.Cleared(ev, ev.missions[ev.missions.Count - 1]);
+            // the Dawnfeather Festival's last mission, whichever event is running now
+            bool herald = S.events.Exists(e => e != null && e.id == "dawnfeather" && e.cleared.Contains("t3"));
             return new List<TitleInfo>
             {
                 new TitleInfo { name = "Last Weaver", how = "Where every story starts.", unlocked = true },

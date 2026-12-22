@@ -16,7 +16,54 @@ namespace Aetherweave
     /// </summary>
     public partial class Battle3DScreen : GameScreen
     {
+        // owner, 21 Dec: real fights (campaign, events, towers, Depths, trials) run here too, unless Settings > Battle
+        // view is 2D. A real fight has an outcome (rewards, results, Leave/Retry, shared with the 2D BattleScreen), its
+        // chapter's map, and the ultimate videos; the prototype (Home's button) has none of these.
+        readonly BattleOutcome outcome;
+        UltimateShow ults;
+        ProtoMap realMap;
+        bool Real { get { return outcome != null; } }
+        public Battle3DScreen() { }
+        public Battle3DScreen(BattleRequest r) { outcome = new BattleOutcome(r); }
+
+        /// <summary>Escape and Android's Back: a real fight asks to retreat (none in the tutorial's opening battle);
+        /// the prototype goes Home. 1-4 pick the moves.</summary>
+        public override void OnKey(KeyCode k)
+        {
+            if (k == KeyCode.Escape)
+            {
+                if (ended) return;
+                if (!Real) GameRoot.I.Navigate(ScreenId.Home);
+                else if (!outcome.StoryOpeningBattle) outcome.AskRetreat();
+                return;
+            }
+            if (k == KeyCode.Alpha1) Choose(0);
+            if (k == KeyCode.Alpha2) Choose(1);
+            if (k == KeyCode.Alpha3) Choose(2);
+            if (k == KeyCode.Alpha4) Choose(3);
+        }
+
+        /// <summary>The map a real fight takes place on: its chapter's (owner's pick), the Root Hollow for the Depths,
+        /// the summit for towers, the jungle temple for events, the Sun Temple for banner trials.</summary>
+        static ProtoMap MapFor(BattleOutcome o)
+        {
+            ProtoMaps.Reload();
+            string id = o.IsTrial ? "temple" : o.IsDungeon ? "ch4" : o.IsTower ? "summit" : o.IsEvent ? "jungle"
+                      : o.Stage != null && o.Stage.chapter >= 0 && o.Stage.chapter < 5 ? "ch" + (o.Stage.chapter + 1) : "temple";
+            var m = ProtoMaps.Get(id);
+            return m ?? ProtoMaps.Current;
+        }
+
+        /// <summary>Real fights use the 3D battle unless Settings > Battle view is 2D, or it's the tutorial's coached
+        /// first fight (its lessons point at the 2D battle's buttons).</summary>
+        public static bool Use3D(BattleRequest r)
+        {
+            if (!Settings.Battle3D || r == null || r.stage == null) return false;
+            return !new BattleOutcome(r).NeedsCoach;
+        }
         public override bool ShowTopBar { get { return false; } }
+        /// <summary>A 3D screen keeps itself up to date: a redraw (RefreshScreen) would build a second world over the first.</summary>
+        public override void Rebuild() { }
         public override MusicTrack Music { get { return MusicTrack.Battle; } }
 
         const float ArenaRadius = 13f, WallRadius = 15f, WallHeight = 5f;
@@ -69,6 +116,10 @@ namespace Aetherweave
             public Renderer mark;           // preview: a ring on the floor under everyone the action touches
             public Renderer glint;          // idle life: a glint that sweeps across the card now and then
             public float glintNext, glintT = -1f, cardW;
+            public Renderer rimR;           // the soft element-coloured rim behind the card
+            public Mesh artMesh;            // parallax: the portrait's UVs slide a little behind the frame window
+            public int rarity;              // heroes: 3/4/5 (the frame's shimmer); 0 for enemies
+            public Color rimBase;
         }
 
         // ---------- effects: auras and the Ultimate close-up ----------
@@ -140,6 +191,92 @@ namespace Aetherweave
                     var c = f.r.material.color; c.a = kk <= 0 ? 0 : 1f - kk; f.r.material.color = c;
                 } });
             }
+        }
+
+        /// <summary>A shield or guard: a pale bubble swells around the card and a ring settles on the floor.</summary>
+        void Ward(View v, Color col)
+        {
+            if (v == null || world == null) return;
+            float sc = v.unit.isBoss ? 1.45f : 1f;
+            var bub = Glow("Ward", new Color(col.r, col.g, col.b, 0.7f), 3.4f * sc, 3.8f * sc, 2999, v.card);
+            bub.transform.localPosition = new Vector3(0, 1.15f * sc, -0.25f);
+            effects.Add(new Fx { t = bub.transform, r = bub, life = 0.9f, step = (f, k) =>
+            {
+                float s = k < 0.3f ? 0.6f + k / 0.3f * 0.5f : 1.1f - (k - 0.3f) * 0.15f; f.t.localScale = new Vector3(s, s, 1);
+                var c = f.r.material.color; c.a = 0.7f * (k < 0.3f ? 1f : 1f - (k - 0.3f) / 0.7f); f.r.material.color = c;
+            } });
+            var ring = Piece("WardRing", Meshes.Annulus(1.2f * sc, 1.42f * sc, 48, 1f), Unlit(null, new Color(col.r, col.g, col.b, 0.85f), 2006), world.transform);
+            ring.transform.position = v.pivot.position + new Vector3(0, 0.07f, 0);
+            var rr = ring.GetComponent<MeshRenderer>();
+            effects.Add(new Fx { t = ring.transform, r = rr, life = 0.8f, step = (f, k) =>
+            {
+                float s = 1.5f - 0.5f * Mathf.Min(1f, k * 2.5f); f.t.localScale = new Vector3(s, 1, s);
+                var c = f.r.material.color; c.a = 0.85f * (1f - k); f.r.material.color = c;
+            } });
+            FlashLight(Chest(v), col, 1.2f, 5f, 0.5f);
+        }
+
+        /// <summary>A buff (motes rise) or a debuff (motes sink), in green or red.</summary>
+        void Motes(View v, Color col, bool up)
+        {
+            if (v == null || world == null) return;
+            var at = v.pivot.position;
+            for (int i = 0; i < 8; i++)
+            {
+                var m = Glow("Mote", col, 0.32f, 0.32f, 2999, world.transform);
+                float a = i * Mathf.PI * 2f / 8f + Random.value * 0.5f, rad = 0.7f + Random.value * 0.6f, delay = Random.value * 0.3f;
+                var p0 = at + new Vector3(Mathf.Cos(a) * rad, up ? 0.2f : 2.8f, Mathf.Sin(a) * rad);
+                var d = new Vector3(0, up ? 2.6f : -2.4f, 0);
+                effects.Add(new Fx { t = m.transform, r = m, life = 0.9f, step = (f, k) =>
+                {
+                    float kk = Mathf.Clamp01((k - delay) / (1f - delay));
+                    f.t.position = p0 + d * kk;
+                    f.t.rotation = Quaternion.LookRotation(f.t.position - cam.transform.position);
+                    var c = f.r.material.color; c.a = kk <= 0f ? 0f : Mathf.Sin(kk * Mathf.PI); f.r.material.color = c;
+                } });
+            }
+        }
+
+        bool RealShadows { get { return ProtoSettings.Quality >= 1 && !Settings.BatterySaver; } }
+
+        /// <summary>How a card is lit: a base for the time of day plus every torch and spell flash nearby
+        /// (their colour, fading with distance). Capped so cards never wash out.</summary>
+        Color CardLight(View v)
+        {
+            float b = timeOfDay == ProtoTime.Noon ? 1f : timeOfDay == ProtoTime.Dusk ? 0.93f : 0.82f;
+            Color c = new Color(b, b, b, 1f);
+            var p = v.pivot.position + new Vector3(0, 1.2f, 0);
+            foreach (var l in braziers) AddLight(ref c, l, p, 0.28f);
+            foreach (var f in effects) if (f.light != null) AddLight(ref c, f.light, p, 0.22f);
+            return new Color(Mathf.Min(c.r, 1f), Mathf.Min(c.g, 1f), Mathf.Min(c.b, 1f), 1f);
+        }
+
+        static void AddLight(ref Color c, Light l, Vector3 p, float k)
+        {
+            if (l == null || !l.isActiveAndEnabled || l.intensity <= 0f) return;
+            float d = Vector3.Distance(l.transform.position, p);
+            if (d >= l.range) return;
+            float f = 1f - d / l.range; f *= f * l.intensity * k;
+            // warm light lifts its own colour more than the others
+            c.r += l.color.r * f; c.g += l.color.g * f; c.b += l.color.b * f;
+        }
+
+        static readonly Vector2[] uvTmp = new Vector2[4];
+        /// <summary>The portrait sits a little "behind" the frame: as the card sways or the camera moves, it slides
+        /// slightly inside the window, like looking into a box.</summary>
+        void Parallax(View v)
+        {
+            if (v.artMesh == null || cam == null) return;
+            var local = v.card.InverseTransformDirection(cam.transform.position - v.card.position).normalized;
+            const float zoom = 0.93f, depth = 0.05f;
+            var r = v.artUV;
+            float cw = r.width * zoom, ch = r.height * zoom;
+            float cx = r.x + r.width * 0.5f + Mathf.Clamp(-local.x, -1f, 1f) * depth * r.width;
+            float cy = r.y + r.height * 0.5f + Mathf.Clamp(-(local.y - 0.35f), -1f, 1f) * depth * r.height;
+            cx = Mathf.Clamp(cx, r.x + cw * 0.5f, r.xMax - cw * 0.5f); cy = Mathf.Clamp(cy, r.y + ch * 0.5f, r.yMax - ch * 0.5f);
+            float u0 = cx - cw * 0.5f, u1 = cx + cw * 0.5f, v0 = cy - ch * 0.5f, v1 = cy + ch * 0.5f;
+            uvTmp[0] = new Vector2(u0, v0); uvTmp[1] = new Vector2(u0, v1); uvTmp[2] = new Vector2(u1, v1); uvTmp[3] = new Vector2(u1, v0);
+            v.artMesh.uv = uvTmp;
         }
 
         /// <summary>A short-lived point light: rises fast, then fades.</summary>
@@ -350,6 +487,7 @@ namespace Aetherweave
             // outside of the line so no neighbour stands in the way
             float outward = v.pivot.position.x >= 0 ? 1f : -1f;
             focusYaw = v.unit.isHero ? 180f + 15f * outward : -15f * outward;
+            focusBaseYaw = focusYaw; focusBaseDist = focusDist; focusStart = Time.unscaledTime;
         }
         readonly Dictionary<BattleUnit, View> views = new Dictionary<BattleUnit, View>();
         BattleUnit selected;
@@ -367,7 +505,7 @@ namespace Aetherweave
         bool auto, fast, ended, waiting;
         int chosen = -1;
         Coroutine loop;
-        float Speed { get { return ProtoSettings.BattleSpeed * (fast ? Mathf.Max(1f, Cfg.fastSpeed) : 1f) * (slowMo > 0 ? 0.3f : 1f); } }
+        float Speed { get { return ProtoSettings.BattleSpeed * (fast ? Mathf.Max(1f, Cfg.fastSpeed) : 1f) * (slowMo > 0 ? 0.3f : 1f) * (hitStop > 0 ? 0.03f : 1f); } }
         float slowMo;                       // a critical hit slows everything for a moment
         // lighting borrowed from the quality settings (given back on close)
         int pixelLights = -1;
@@ -381,14 +519,25 @@ namespace Aetherweave
 
         public override void Build()
         {
-            // the battle map (Resources/Battle3D/battle_maps.json) sets the monsters, music and scenery
-            ProtoMaps.Reload();
-            map = ProtoMaps.Current;
-            bool boss = ProtoSettings.Stage == 1;
-            stage = ProtoMaps.StageFor(map, boss);
-            if (stage == null && Game.DB.stages.Count > 0) stage = Game.DB.stages[Mathf.Min(3, Game.DB.stages.Count - 1)];
-            mapMusic = ProtoMaps.Music(boss ? map.bossMusic : map.music, stage);
-            var team = Game.TeamEntries();
+            List<HeroEntry> team;
+            if (Real)
+            {
+                realMap = map = MapFor(outcome);
+                stage = outcome.Stage;
+                mapMusic = outcome.MusicClip;
+                team = outcome.Team();
+            }
+            else
+            {
+                // the battle map (Resources/Battle3D/battle_maps.json) sets the monsters, music and scenery
+                ProtoMaps.Reload();
+                map = ProtoMaps.Current;
+                bool boss = ProtoSettings.Stage == 1;
+                stage = ProtoMaps.StageFor(map, boss);
+                if (stage == null && Game.DB.stages.Count > 0) stage = Game.DB.stages[Mathf.Min(3, Game.DB.stages.Count - 1)];
+                mapMusic = ProtoMaps.Music(boss ? map.bossMusic : map.music, stage);
+                team = Game.TeamEntries();
+            }
             if (stage == null || team.Count == 0)
             {
                 var t = UI.Text(root, stage == null ? "No stages found." : "Put at least one hero in your team first (Heroes > Build Team).", 32, UI.Ink, TextAnchor.MiddleCenter);
@@ -396,7 +545,13 @@ namespace Aetherweave
                 BackButton();
                 return;
             }
-            eng = new BattleEngine(stage, team, Cfg, System.Environment.TickCount, Game.Formation);
+            eng = new BattleEngine(stage, team, Cfg, System.Environment.TickCount, Real ? outcome.Formation : Game.Formation);
+            ults = new UltimateShow(() => Speed, () => ended);
+            if (Real)
+            {
+                outcome.eng = eng; outcome.root = root;
+                ults.Prepare(eng.heroes, outcome.StageLabel);
+            }
             GameRoot.I.SetBackdrop(false);   // the 3D world shows through
             BuildWorld();
             BuildHud();
@@ -407,10 +562,12 @@ namespace Aetherweave
         public override void OnClose()
         {
             ended = true;
+            if (ults != null) ults.Dispose();
+            if (post != null) Object.Destroy(post);
             DropReflection();
             StopHum();
             if (loop != null && GameRoot.I != null) GameRoot.I.StopCoroutine(loop);
-            if (world != null) Object.Destroy(world);
+            if (world != null) { world.SetActive(false); Object.Destroy(world); }   // hidden at once: Destroy waits for the frame end, and a 3D screen opened in the same frame looks up the scene light
             world = null;
             if (cam != null)
             {
@@ -433,7 +590,7 @@ namespace Aetherweave
 
         static Shader UnlitShader { get { return RenderKit.SpriteShader; } }
 
-        static Material Lit(Sprite sprite, Color c) { return RenderKit.Lit(sprite != null ? sprite.texture : null, c); }
+        static Material Lit(Sprite sprite, Color c) { return Surface(sprite != null ? sprite.texture : null, c); }
 
         static Material Unlit(Texture tex, Color c, int queue) { return RenderKit.Unlit(tex, c, queue); }
 
@@ -510,7 +667,7 @@ namespace Aetherweave
             float scale = u.isBoss ? 1.45f : 1f;
 
             // the ground: a glowing pedestal for heroes, a red glow for enemies, and a soft shadow
-            var sh = Piece("Shadow", Meshes.FlatQuad(2.4f * scale), Unlit(UI.Soft != null ? UI.Soft.texture : null, new Color(0, 0, 0, 0.55f), 2003), v.pivot);
+            var sh = Piece("Shadow", Meshes.FlatQuad(2.4f * scale), Unlit(UI.Soft != null ? UI.Soft.texture : null, new Color(0, 0, 0, RealShadows ? 0.3f : 0.55f), 2003), v.pivot);
             sh.transform.localPosition = new Vector3(0, 0.03f, 0);
             if (u.isHero && UI.Pedestal != null)
             {
@@ -549,6 +706,7 @@ namespace Aetherweave
                 v.artUV = Meshes.CardUV(v.artW, v.artH, art);
                 var artGo = Piece("Art", Meshes.Card(v.artW, v.artH, art, v.artY0, v.artX), artMat, card.transform);
                 v.art = artGo.GetComponent<MeshRenderer>();
+                v.artMesh = artGo.GetComponent<MeshFilter>().mesh;
                 // same queue as the art: cards sort by distance, so the frame sits a little toward the camera
                 var frGo = Piece("Frame", Meshes.Card(w, h, frame, 0f, 0f), Unlit(frame.texture, Color.white, 3000), card.transform);
                 frGo.transform.localPosition = new Vector3(0, 0, -0.1f);
@@ -562,6 +720,7 @@ namespace Aetherweave
                 v.artW = w; v.artH = h; v.artY0 = 0f; v.artX = 0f; v.artUV = Meshes.CardUV(w, h, art);
                 var artGo = Piece("Art", Meshes.Card(w, h, art, 0f, 0f), artMat, card.transform);
                 v.art = artGo.GetComponent<MeshRenderer>();
+                v.artMesh = artGo.GetComponent<MeshFilter>().mesh;
             }
             if (u.isHero)
             {
@@ -589,6 +748,18 @@ namespace Aetherweave
                 var em = Piece("Emblem", Meshes.Card(0.5f, 0.5f, es, -0.25f, 0f), Unlit(es.texture, Color.white, 3004), world.transform);
                 v.emblem = em.transform;
             }
+            // owner, 21 Dec (card polish): a lit slab behind the card gives it thickness and an edge that catches the
+            // sun and torches (gold for heroes, dark iron for enemies), and a faint element-coloured rim glows behind it
+            var slab = Piece("Slab", Meshes.Box(w + 0.12f, h + 0.12f, 0.1f, 1f),
+                u.isHero ? Battle3DScreen.Metal(new Color32(196, 150, 70, 255)) : Battle3DScreen.Metal(new Color32(70, 52, 52, 255)), card.transform);
+            slab.transform.localPosition = new Vector3(0, -0.06f, 0.12f);
+            slab.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;   // the card's real shadow
+            var ec = ElementInfo.Color(u.element);
+            v.rarity = u.isHero && u.hero != null ? u.hero.rarity : 0;
+            // 5-star: the rim leans gold; 4-star: a soft violet
+            v.rimBase = v.rarity >= 5 ? Color.Lerp(ec, new Color(1f, 0.82f, 0.35f), 0.55f) : v.rarity == 4 ? Color.Lerp(ec, new Color(0.75f, 0.5f, 1f), 0.45f) : ec;
+            v.rimR = Glow("Rim", new Color(v.rimBase.r, v.rimBase.g, v.rimBase.b, 0.32f), w * 1.5f, h * 1.32f, 2994, card.transform);
+            v.rimR.transform.localPosition = new Vector3(0, h * 0.5f, 0.3f);
             AddCardLife(v, w, h);
             // a box to tap (target an enemy)
             var col = card.AddComponent<BoxCollider>();
@@ -655,6 +826,16 @@ namespace Aetherweave
 
         void BackButton()
         {
+            if (Real)
+            {
+                // a real fight: Retreat asks first (the Depths end the run; event stamina isn't returned); none in the
+                // tutorial's opening battle
+                if (outcome.StoryOpeningBattle) return;
+                var rb = UI.Button(root, "Retreat", () => { if (!ended) outcome.AskRetreat(); }, BtnStyle.Dark, 24);
+                if (UI.CtlRetreat != null) UI.IconLabel(rb, UI.CtlRetreat, 30);
+                UI.Place(rb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(200, 70));
+                return;
+            }
             var back = UI.Button(root, "‹ Home", () => GameRoot.I.Navigate(ScreenId.Home), BtnStyle.Dark, 26);
             UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(200, 70));
         }
@@ -827,20 +1008,21 @@ namespace Aetherweave
         {
             if (eng == null) return;
             pvDirty = true;
-            titleText.text = "Prototype  ·  " + stage.id + " " + stage.displayName + "  ·  " + (map != null ? map.name : ProtoSettings.ArenaName(arena)) + "  ·  Wave " + (eng.wave + 1) + "/" + eng.WaveCount + "  ·  Turn " + Mathf.Max(1, eng.round);
+            if (Real) titleText.text = outcome.StageLabel + "  ·  Wave " + (eng.wave + 1) + "/" + eng.WaveCount + "  ·  Turn " + Mathf.Max(1, eng.round);
+            else titleText.text = "Prototype  ·  " + stage.id + " " + stage.displayName + "  ·  " + (map != null ? map.name : ProtoSettings.ArenaName(arena)) + "  ·  Wave " + (eng.wave + 1) + "/" + eng.WaveCount + "  ·  Turn " + Mathf.Max(1, eng.round);
             foreach (var kv in views)
             {
                 var u = kv.Key; var v = kv.Value;
                 if (v.hpFill != null) v.hpFill.fillAmount = u.HpRatio;
                 if (v.shieldFill != null) v.shieldFill.fillAmount = u.maxHp > 0 ? Mathf.Clamp01(u.shield / u.maxHp) : 0;
-                if (v.energyFill != null) v.energyFill.fillAmount = Mathf.Clamp01(u.energy / Mathf.Max(1f, Cfg.ultimateCost));
+                if (v.energyFill != null) v.energyFill.fillAmount = Mathf.Clamp01(u.energy / Mathf.Max(1f, u.ultCost));
                 var ring = RingFor(v);
                 if (ring != null) ring.SetActive(!u.isHero && u == selected && !u.dead);
             }
             foreach (var h in eng.heroes)
             {
                 if (stripHp.ContainsKey(h)) stripHp[h].fillAmount = h.HpRatio;
-                if (stripEnergy.ContainsKey(h)) stripEnergy[h].fillAmount = Mathf.Clamp01(h.energy / Mathf.Max(1f, Cfg.ultimateCost));
+                if (stripEnergy.ContainsKey(h)) stripEnergy[h].fillAmount = Mathf.Clamp01(h.energy / Mathf.Max(1f, h.ultCost));
                 if (stripFrames.ContainsKey(h))
                 {
                     stripFrames[h].color = h.dead ? new Color(0.2f, 0.16f, 0.14f, 0.8f) : h == eng.current ? (Color)new Color32(70, 52, 22, 240) : new Color(0.07f, 0.058f, 0.049f, 0.92f);
@@ -882,6 +1064,7 @@ namespace Aetherweave
                 var u = eng.current;
                 if (selected == null || selected.dead) selected = eng.DefaultTarget(u.isHero ? u : null);
                 RefreshHud();
+                if (eng.turnStart.Count > 0) { yield return Play(new List<BattleEvent>(eng.turnStart)); RefreshHud(); }
                 List<BattleEvent> events;
                 if (step == BattleStep.HeroTurn)
                 {
@@ -921,7 +1104,7 @@ namespace Aetherweave
             // the new enemies rise out of the floor in a burst of dust while the camera sweeps across them
             foreach (var en in eng.enemies)
                 if (views.ContainsKey(en)) { var ev = views[en]; ev.rise = 0f; ev.pivot.position = ev.home + new Vector3(0, -2.8f, 0); DustBurst(ev.home); }
-            focusPoint = new Vector3(0, 1.4f, 4.6f); focusPitch = 20f; focusDist = 8f; sweepT = 0f;
+            focusPoint = new Vector3(0, 1.4f, 4.6f); focusPitch = 20f; focusDist = 8f; if (!Settings.ReduceMotion) sweepT = 0f;
             selected = eng.DefaultTarget(null);
             RefreshHud();
             BattleUnit boss = null;
@@ -934,6 +1117,7 @@ namespace Aetherweave
 
         IEnumerator Play(List<BattleEvent> events)
         {
+            ultLanding = false; bool ultCracked = false;
             foreach (var e in events)
             {
                 View sv = e.source != null && views.ContainsKey(e.source) ? views[e.source] : null;
@@ -953,8 +1137,15 @@ namespace Aetherweave
                     case BattleEventType.SkillCast:
                     case BattleEventType.UltimateCast:
                     case BattleEventType.BossSpecial:
+                        // first the cut-in: his ultimate video the first time this mission, then the quick drawn one;
+                        // a hero boss's own cut-in (as in the 2D battle)
+                        if (e.type == BattleEventType.UltimateCast && e.source != null && e.source.isHero) yield return ults.Hero(popups, e.source, e.text);
+                        else if (e.type == BattleEventType.BossSpecial && e.source != null && e.source.enemy != null && e.source.enemy.bossHero != null && Cfg.heroBossCutIn)
+                            yield return ults.Art(popups, e.source.Art, e.source.Tint, e.source.name, e.text, e.source.element, e.source.enemy.bossHero.ultimate.effect, true);
                         bool ult = e.type == BattleEventType.UltimateCast;
                         comboCount = 0;
+                        ElementCast(sv);
+                        if (ult || e.type == BattleEventType.BossSpecial) ultLanding = true;
                         Banner(string.IsNullOrEmpty(e.text) ? (ult ? "Ultimate" : "Skill") : e.text, ult ? (Color)new Color32(255, 214, 100, 255) : e.type == BattleEventType.BossSpecial ? (Color)new Color32(255, 120, 100, 255) : UI.GoldLight);
                         AudioManager.I.Sfx(ult ? "ult" : "skill");
                         bool boss = e.type == BattleEventType.BossSpecial;
@@ -976,15 +1167,19 @@ namespace Aetherweave
                         ModelAct(tv, HeroAction.Hit, sv != null ? sv.pivot.position : tv.pivot.position + Vector3.forward);
                         var hitCol = e.source != null ? ElementInfo.Color(e.source.element) : Color.white;
                         HitBurst(tv, hitCol, e.crit || e.weak);
-                        if (e.source != null && !IsRanged(e.source)) Slash(tv, hitCol, e.crit);
+                        if (e.source != null) ElementHit(tv, e.source.element, e.crit || e.weak || ultLanding);
+                        if (e.source != null && !IsRanged(e.source)) { Slash(tv, hitCol, e.crit); SwingTrail(tv, hitCol, e.crit || ultLanding); }
+                        // impact frames: critical and weak-point hits, and the first blow of an Ultimate
+                        if (e.crit || e.weak || (ultLanding && !ultCracked)) { Impact(tv, hitCol, ultLanding && !ultCracked); if (ultLanding) ultCracked = true; }
                         comboCount++;
                         if (comboCount >= 2) Combo(comboCount);
-                        if (e.crit) slowMo = 0.22f;   // a beat of slow motion on a critical hit
+                        if (e.crit && !Settings.ReduceMotion) slowMo = 0.22f;   // a beat of slow motion on a critical hit
                         Popup(tv, e.amount + (e.crit ? "!" : "") + (e.guarded ? "  GUARD" : ""), e.crit ? new Color32(255, 208, 74, 255) : e.guarded ? new Color32(191, 228, 255, 255) : (Color32)Color.white, e.crit ? 50 : 36, 0f, true, e.crit);
                         if (e.weak) Popup(tv, "WEAK", Color.Lerp(hitCol, Color.white, 0.25f), 30, 0.6f);
                         AudioManager.I.Sfx(e.crit ? "crit" : "hit");
                         if (e.source != null) PlayElementHit(e.source.element, e.crit || e.weak);
                         if (e.weak) AudioManager.I.Sfx("weak");
+                        if (NeedsBossPhase(tv.unit)) { RefreshHud(); yield return BossPhase(tv); }
                         if (e.crit) shake = 0.35f;
                         Haptics.Hit(e.crit);
                         RefreshHud();
@@ -998,16 +1193,19 @@ namespace Aetherweave
                         break;
                     case BattleEventType.Shield:
                         if (tv == null) break;
+                        Ward(tv, new Color(0.55f, 0.82f, 1f, 1f));
                         Popup(tv, "Shield " + e.amount, new Color32(191, 228, 255, 255), 28); AudioManager.I.Sfx("shield"); RefreshHud();
                         yield return Wait(0.06f);
                         break;
                     case BattleEventType.Buff:
                         if (tv == null) break;
+                        Motes(tv, e.amount > 0 ? new Color(0.5f, 1f, 0.65f, 1f) : new Color(1f, 0.45f, 0.4f, 1f), e.amount > 0);
                         Popup(tv, e.text + (e.amount > 0 ? " up" : " down"), e.amount > 0 ? new Color32(126, 224, 160, 255) : new Color32(255, 140, 120, 255), 24);
                         AudioManager.I.Sfx(e.amount > 0 ? "buff" : "debuff"); RefreshHud();
                         break;
                     case BattleEventType.Defend:
                         if (tv == null) break;
+                        Ward(tv, new Color(0.75f, 0.88f, 1f, 1f));
                         Popup(tv, "Defend  +" + e.amount + " energy", new Color32(191, 228, 255, 255), 26); AudioManager.I.Sfx("shield"); RefreshHud();
                         yield return Wait(0.3f);
                         break;
@@ -1057,8 +1255,15 @@ namespace Aetherweave
                 foreach (var kv in views)
                     if (kv.Key.isHero && !kv.Key.dead) { ModelAct(kv.Value, HeroAction.Victory, kv.Value.pivot.position); kv.Value.lift = HasModel(kv.Value) ? 0f : 0.001f; CastAura(kv.Value, new Color(1f, 0.82f, 0.35f, 1f)); }
             }
+            if (won && Real)
+            {
+                UltimateShow.MissionWon();
+                var alive = eng.heroes.FindAll(h => h != null && !h.dead && h.hero != null);
+                if (alive.Count > 0) VoiceLines.Win(alive[Random.Range(0, alive.Count)].hero);
+            }
             float t = 0;
             while (t < (won ? 3.0f : 1.4f)) { t += Time.unscaledDeltaTime; yield return null; }
+            if (Real) { yield return outcome.Finish(won); yield break; }   // the real rewards and results (shared with the 2D battle)
             var notes = new List<string>
             {
                 "This is the Battle Simulation Prototype: the same rules as real battles, in a 3D arena with cards standing in for 3D models.",
@@ -1139,10 +1344,12 @@ namespace Aetherweave
         public override void Update()
         {
             if (world == null || cam == null) return;
+            if (LoadingScreen.Covering) return;   // its opening waits for the loading card to lift
             HandleInput();
             UpdateCamera();
             float time = Time.unscaledTime, realDt = Time.unscaledDeltaTime;
             float dt = Paused ? 0f : realDt;   // an open panel holds the battle still
+            UpdateImpact(realDt);
             foreach (var f in flames)
             {
                 // flames always face the camera and flicker
@@ -1167,7 +1374,7 @@ namespace Aetherweave
                 if (v.pivot == null) continue;
                 if (v.aura != null)
                 {
-                    bool ready = eng != null && !v.unit.dead && (v.unit.energy >= Cfg.ultimateCost || v.lift > 0f);
+                    bool ready = eng != null && !v.unit.dead && (v.unit.energy >= v.unit.ultCost || v.lift > 0f);
                     if (v.aura.gameObject.activeSelf != ready) v.aura.gameObject.SetActive(ready);
                     if (ready)
                     {
@@ -1254,8 +1461,12 @@ namespace Aetherweave
                     if (to2.sqrMagnitude > 0.001f) v.card.rotation = Quaternion.LookRotation(to2) * Quaternion.Euler(-80f * v.die, 0, 0);
                     tint.a = 1f - v.die * 0.85f;
                 }
+                // torch-lit: the card takes the colour of nearby fires and spell flashes
+                var lit = CardLight(v);
+                tint = new Color(tint.r * lit.r, tint.g * lit.g, tint.b * lit.b, tint.a);
                 if (v.art != null) v.art.material.color = tint;
-                if (v.frame != null && v.die >= 0) { var fc = v.frame.material.color; fc.a = 1f - v.die * 0.85f; v.frame.material.color = fc; }
+                if (v.frame != null) { var fc = new Color(lit.r, lit.g, lit.b, v.die >= 0 ? 1f - v.die * 0.85f : 1f); v.frame.material.color = fc; }
+                if (v.die < 0) Parallax(v);
                 // the overhead follows the card's top
                 if (v.hud != null && v.hud.gameObject.activeSelf)
                 {
@@ -1276,9 +1487,10 @@ namespace Aetherweave
         void UpdateCamera()
         {
             if (cam == null) return;
+            UltimateCameraMove();
             pitch = Mathf.Clamp(pitch, 8f, 62f);
             dist = Mathf.Clamp(dist, 8f, 22f);
-            float s = shake > 0 ? shake : 0;
+            float s = shake > 0 ? shake * (Settings.ReduceMotion ? 0.25f : 1f) : 0;
             if (shake > 0) shake = Mathf.Max(0, shake - Time.unscaledDeltaTime * 1.5f);
             if (victoryT >= 0f)
             {
@@ -1295,7 +1507,7 @@ namespace Aetherweave
             }
             focusBlend = Mathf.MoveTowards(focusBlend, FocusActive ? 1f : 0f, Time.unscaledDeltaTime * (FocusActive ? 2.4f : 1.6f));
             float e = focusBlend * focusBlend * (3f - 2f * focusBlend);   // smooth in and out
-            float y = Mathf.LerpAngle(yaw, focusYaw, e), pi = Mathf.Lerp(pitch, focusPitch, e), di = Mathf.Lerp(dist, focusDist, e);
+            float y = Mathf.LerpAngle(yaw, focusYaw, e), pi = Mathf.Lerp(pitch, focusPitch, e), di = Mathf.Lerp(dist, focusDist, e) - zoomKick * 1.6f;
             // the cinematic bars and dimming follow the close-up (not the wave sweep)
             if (barTop != null)
             {

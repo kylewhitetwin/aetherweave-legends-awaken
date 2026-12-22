@@ -21,6 +21,12 @@ namespace Aetherweave
         public float energyOnSkill = 10f;
         public float energyWhenHit = 5f;
         public float ultimateCost = 100f;
+
+        /// <summary>The energy an ultimate needs: its own cost, else the shared one (owner, 21 Dec: 80 quick, 100 standard, 120 huge).</summary>
+        public float UltimateCost(UltimateData u) { return u != null && u.cost > 0f ? u.cost : ultimateCost; }
+
+        /// <summary>Power follows cost, so a cheap ultimate isn't simply a better one.</summary>
+        public float UltimateCostPower(UltimateData u) { return ultimateCost > 0f ? UltimateCost(u) / ultimateCost : 1f; }
         public int buffTurns = 2;
 
         [Header("Skill cooldowns")]
@@ -75,6 +81,10 @@ namespace Aetherweave
         [Range(0, 1)] public float guardShield = 0.15f;
         [Range(0, 1)] public float healPercent = 0.15f;
         public float healAtkRatio = 0.75f;
+        [Tooltip("Regrowth past full HP becomes a shield too, like a Healer's other overhealing (off: it is lost).")]
+        public bool regrowOverheal = false;
+        [Tooltip("Auto battle: a Regrowth ultimate waits until an ally is under this share of HP.")]
+        [Range(0, 1)] public float autoRegrowUltBelowHp = 0.85f;
         [Range(0, 1)] public float rallyAtkUp = 0.35f;
         public float rallyEnergy = 15f;
         [Tooltip("Turns Rally's ATK boost lasts.")]
@@ -293,6 +303,8 @@ namespace Aetherweave
         [Range(1, 20)] public int bossEnrageEvery = 5;
         [Tooltip("...gaining this much ATK each time (stacks).")]
         [Range(0, 1)] public float bossEnrageAtk = 0.10f;
+        [Tooltip("Normal enemies grow enraged on the same rounds, so no battle can go on forever (owner, 22 Dec).")]
+        public bool allEnemiesEnrage = true;
         [Tooltip("Most shield a unit can hold, as a share of its max HP (0 = no cap). New shields top up to the cap instead of stacking past it.")]
         [Range(0, 3)] public float shieldCap = 0.5f;
 
@@ -415,7 +427,10 @@ namespace Aetherweave
             return 1f;
         }
 
-        public float UltimatePower(UltimateData u)
+        /// <summary>The ultimate's strength at move level 1, with its energy cost counted in.</summary>
+        public float UltimatePower(UltimateData u) { return UltimateBasePower(u) * UltimateCostPower(u); }
+
+        float UltimateBasePower(UltimateData u)
         {
             if (u.power >= 0) return u.power;
             switch (u.type)
@@ -466,10 +481,10 @@ namespace Aetherweave
         public string DescribeSkill(SkillData s)
         {
             if (!string.IsNullOrEmpty(s.description)) return s.description;
-            if (s.seal <= 0f && !s.cleanse && !s.ward && s.burn <= 0f) return DescribeSkillBase(s);
+            if (s.seal <= 0f && !s.cleanse && !s.ward && s.burn <= 0f && s.regrow <= 0f) return DescribeSkillBase(s);
             string seal = s.seal <= 0f ? "" : (s.seal >= 1f ? " Seals" : " " + Pct(s.seal) + " chance to seal") + " the target's Skill for " + sealTurns + " turns (bosses: its trait and special)"
                 + (s.sealEnergy > 0 ? ", stealing " + s.sealEnergy + " energy" : "") + ".";
-            seal += Extras(s.cleanse, s.ward) + BurnText(s.burn);
+            seal += Extras(s.cleanse, s.ward) + BurnText(s.burn) + RegrowText(s.regrow, s.regrowTurns);
             if (s.sealOnly && s.type == SkillType.Shock) return "Hits one enemy for " + Pct(SkillPower(s)) + " ATK." + seal + " Cooldown: " + SkillCooldown(s) + " turns.";
             string b = DescribeSkillBase(s);
             int cdAt = b.LastIndexOf(" Cooldown:");
@@ -480,6 +495,12 @@ namespace Aetherweave
         {
             if (chance <= 0f) return "";
             return (chance >= 1f ? " Every hit Burns" : " " + Pct(chance) + " chance per hit to Burn") + " (up to " + burnMaxStacks + " stacks: " + Pct(burnPower) + " ATK each per turn for " + burnTurns + " turns, and healing halved).";
+        }
+
+        public string RegrowText(float share, int turns)
+        {
+            if (share <= 0f || turns <= 0) return "";
+            return " Every ally also regrows " + Pct(share) + " max HP at the start of his next " + (turns == 1 ? "turn." : turns + " turns.");
         }
 
         string Extras(bool cleanse, bool ward)
@@ -533,15 +554,15 @@ namespace Aetherweave
         string DescribeUltimateBase(UltimateData u)
         {
             float p = UltimatePower(u);
-            string cost = " Needs " + ultimateCost + " energy.";
+            string cost = " Needs " + UltimateCost(u) + " energy.";
             switch (u.type)
             {
                 case UltimateType.Nova: return "Cataclysm on all enemies for " + Pct(p) + " ATK." + cost;
                 case UltimateType.Execute: return "One devastating blow for " + Pct(p) + " ATK, x" + executeLowHpBonus + " against targets under half HP." + cost;
                 case UltimateType.Frenzy: return frenzyHits + " rapid hits on random enemies for " + Pct(p) + " ATK each." + cost;
                 case UltimateType.Eclipse: return "All enemies take " + Pct(p) + " ATK and lose " + Pct(hexDefenseDown) + " DEF." + cost;
-                case UltimateType.Sanctuary: return "Heals every ally for " + Pct(p) + " max HP and shields " + Pct(sanctuaryShield) + "." + cost;
-                case UltimateType.Bulwark: return (u.strike > 0 ? "Strikes one enemy for " + Pct(u.strike) + " ATK, then shields" : "Shields") + " every ally for " + Pct(p) + " of this hero's max HP and taunts." + cost;
+                case UltimateType.Sanctuary: if (u.regrow > 0f) return "Heals every ally for " + Pct(p) + " max HP." + RegrowText(u.regrow * UltimateCostPower(u), u.regrowTurns) + cost; return "Heals every ally for " + Pct(p) + " max HP and shields " + Pct(sanctuaryShield) + "." + cost;
+                case UltimateType.Bulwark: return (u.strike > 0 ? "Strikes one enemy for " + Pct(u.strike * UltimateCostPower(u)) + " ATK, then shields" : "Shields") + " every ally for " + Pct(p) + " of this hero's max HP and taunts." + cost;
                 case UltimateType.Plague: return "All enemies take " + Pct(p) + " ATK and are poisoned for " + poisonTurns + " turns." + cost;
                 case UltimateType.Storm: return "All enemies take " + Pct(p) + " ATK, with a " + Pct(stormParalyzeChance) + " chance each to be paralyzed for " + paralyzeTurns + " turns." + cost;
                 case UltimateType.Stasis: return "All enemies take " + Pct(p) + " ATK, lose " + Pct(slowAmount) + " SPD and are pushed to the back of the turn order." + cost;

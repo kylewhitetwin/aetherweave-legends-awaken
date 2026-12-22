@@ -104,7 +104,7 @@ namespace Aetherweave
             photoBar.gameObject.SetActive(false);
             photoNote.text = "";
             yield return new WaitForEndOfFrame();
-            string name = "lodge_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".png";
+            string name = "lodge_" + DateTime.Now.ToString("yyyyMMdd_HHmmss", System.Globalization.CultureInfo.InvariantCulture) + ".png";
             string dir = Path.Combine(Application.persistentDataPath, "Photos");
             try { Directory.CreateDirectory(dir); } catch (Exception) { }
             // read the finished frame and write it out (the Screen Capture module is off in this project)

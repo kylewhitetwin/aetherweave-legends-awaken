@@ -45,6 +45,8 @@ namespace Aetherweave
         public bool active = true;
         [Tooltip("Shown as the end date, yyyy-MM-dd. Leave empty for no end.")]
         public string endDate = "";
+        [Tooltip("Campaign stage that opens this event, like 4-3 (win it once). Empty opens it with the Events tab. Use it when the story needs something to have happened.")]
+        public string needStage = "";
         public CharacterData featuredHero;
         public Sprite background;
         [Tooltip("Music for the event screen and its battles.")]
@@ -84,7 +86,7 @@ namespace Aetherweave
             get
             {
                 DateTime end;
-                if (string.IsNullOrEmpty(endDate) || !DateTime.TryParse(endDate, out end)) return -1;
+                if (string.IsNullOrEmpty(endDate) || !DateTime.TryParse(endDate, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out end)) return -1;
                 return Mathf.Max(0, (int)Math.Ceiling((end.Date.AddDays(1) - DateTime.Now).TotalDays));
             }
         }

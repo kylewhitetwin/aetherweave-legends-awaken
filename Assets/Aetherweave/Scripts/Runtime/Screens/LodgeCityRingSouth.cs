@@ -18,16 +18,20 @@ namespace Aetherweave
     {
         static readonly RingSide RingSouth = new RingSide { alongZ = false, face = WallZS, inward = 1 };
 
-        const float RSg0 = -174f, RSg1 = 174f, RSc0 = -158f, RSc1 = 158f;
+        const float RSg0 = -174f + WestCut, RSg1 = 174f - EastCut, RSc0 = -158f + WestCut, RSc1 = 158f - EastCut;
         const float RSCauseway0 = -2f, RSCauseway1 = 2f;
-        static readonly float[] RSCrossLanes = { -130f, -84f, -32f, 60f, 100f, 136f };
+        static readonly float[] RSCrossLanes = { -84f, -32f, 60f, 100f };
         static readonly Vector2[] RSGateCanals = { new Vector2(-102.5f, -97.5f), new Vector2(87.5f, 92.5f) };
         static readonly Vector2 RSMarket = new Vector2(-62f, -46f), RSCorin = new Vector2(-22f, -12f), RSBath = new Vector2(12f, 48f), RSBart = new Vector2(-45f, -36f);
         static bool InBartWorkshop(Vector3 p) { return p.x > RSBart.x && p.x < RSBart.y && p.z > WallZS + 15f && p.z < WallZS + 22f && p.y < 3f; }
         static readonly Vector2 RSStairApron = new Vector2(RSCauseway1, 14f);   // the South gate's stair runs east along the wall from x 5
-        static readonly Vector2 RSArch = new Vector2(111f, 117f), RSLedge = new Vector2(104f, 122f);   // Vesper's arch and the ledge beneath it
+        // the Great Bathhouse's sunken pool (u across the band, v along it); bathers stand on its floor, waist-deep
+        const float BathPu0 = 15.8f, BathPu1 = 20.4f, BathFloorY = -0.4f, BathWaterY = 0.4f;
+        static float BathPv0 { get { return RSBath.x + 11.8f; } }
+        static float BathPv1 { get { return RSBath.y - 11.8f; } }
+        static readonly Vector2 RSArch = new Vector2(70f, 76f), RSLedge = new Vector2(64f, 82f);   // (step 5: 41 m west; were 111..117 and 104..122)   // Vesper's arch and the ledge beneath it
         static bool UnderVesperArch(Vector3 p) { return p.x > RSLedge.x && p.x < RSLedge.y && p.z > WallZS + 7.5f && p.z < WallZS + 9.2f && p.y < 0.3f; }
-        static readonly Vector2[] RSQuarterBridges = { new Vector2(-112f, -108f), new Vector2(-80f, -76f), new Vector2(70f, 74f), new Vector2(126f, 130f) };
+        static readonly Vector2[] RSQuarterBridges = { new Vector2(-108f, -104f), new Vector2(-80f, -76f), new Vector2(70f, 74f), new Vector2(98f, 102f) };   // (step 5: the masons' second bridge lands on their street at x 98)
 
         void BuildRingSouth(Transform root)
         {
@@ -49,14 +53,22 @@ namespace Aetherweave
                 }
                 if (!west) RBlock(sd, "StairApron", mPaving, st, 0f, 5f, -6f, 0f, RSStairApron.x, RSStairApron.y, 3f);
                 float c0 = west ? RSc0 : RSCauseway1, c1 = west ? RSCauseway0 : RSc1;
-                RBlock(sd, "CourtyardGround", mPaving, st, 12f, 24f, -6f, 0f, c0, c1, 3f);
+                if (west) RBlock(sd, "CourtyardGround", mPaving, st, 12f, 24f, -6f, 0f, c0, c1, 3f);
+                else
+                {
+                    // round the bathhouse's sunken pool (owner, 20 Dec: you, heroes and townsfolk can get in the water)
+                    RBlock(sd, "CourtyardGround", mPaving, st, 12f, 24f, -6f, 0f, c0, BathPv0, 3f);
+                    RBlock(sd, "CourtyardGround", mPaving, st, 12f, 24f, -6f, 0f, BathPv1, c1, 3f);
+                    RBlock(sd, "CourtyardGround", mPaving, st, 12f, BathPu0, -6f, 0f, BathPv0, BathPv1, 3f);
+                    RBlock(sd, "CourtyardGround", mPaving, st, BathPu1, 24f, -6f, 0f, BathPv0, BathPv1, 3f);
+                }
                 RBlock(sd, "CanalKerb", mStoneDark, st, 12f, 12.3f, 0f, 0.3f, c0, c1, 1f);
                 RBlock(sd, "RingLane", mPaving, st, 24f, 28f, -6f, 0f, c0, c1, 3f);
                 RBlock(sd, "LaneKerb", mStoneDark, st, 27.7f, 28f, 0f, 0.3f, c0, c1, 1f);
                 var quayCuts = new List<Vector2>(laneCuts) { new Vector2(RSLedge.x, RSLedge.x + 2f) };   // the steps down to Vesper's ledge
                 foreach (var r in CutRuns(v0, v1, RSGateCanals)) foreach (var q in CutRuns(r.x, r.y, quayCuts.ToArray())) RBarrier(sd, 7.7f, 8f, q.x, q.y);
                 foreach (var q in CutRuns(c0, c1, laneCuts.ToArray())) RBarrier(sd, 12f, 12.3f, q.x, q.y);
-                foreach (var q in CutRuns(west ? -154f : c0, west ? c1 : 154f, RSQuarterBridges)) RBarrier(sd, 27.7f, 28f, q.x, q.y);
+                foreach (var q in CutRuns(west ? -154f + WestCut : c0, west ? c1 : 154f - EastCut, RSQuarterBridges)) RBarrier(sd, 27.7f, 28f, q.x, q.y);
                 foreach (var cl in RSCrossLanes)
                 {
                     if (cl <= v0 || cl >= v1) continue;
@@ -70,14 +82,14 @@ namespace Aetherweave
             // east lanes run on south over the ends of this side's ring canal to meet this lane
             for (int side = -1; side <= 1; side += 2)
             {
-                float l0 = side < 0 ? -158f : 154f, l1 = l0 + 4f;
+                float l0 = side < 0 ? -158f + WestCut : 154f - EastCut, l1 = l0 + 4f;
                 Block("RingLane", mPaving, st, l0, l1, -6f, 0f, WallZS + 24f, WallZS + 32f, 3f);
-                float outer = side < 0 ? -158.3f : 158f;
+                float outer = side < 0 ? -158.3f + WestCut : 158f - EastCut;
                 Barrier(outer, outer + 0.3f, 0f, 1.6f, WallZS + 12f, WallZS + 32f);                        // the lane link's outer side and this side's courtyards' end
-                float inner = side < 0 ? -154f : 153.7f;
+                float inner = side < 0 ? -154f + WestCut : 153.7f - EastCut;
                 Barrier(inner, inner + 0.3f, 0f, 1.6f, WallZS + 28f, WallZS + 32f);                        // the ring canal's end
             }
-            Barrier(-170f, -158f, 0f, 1.6f, WallZS + 31.7f, WallZS + 32f);                                 // the west courtyards' south end
+            Barrier(-170f + WestCut, -158f + WestCut, 0f, 1.6f, WallZS + 31.7f, WallZS + 32f);                                 // the west courtyards' south end
             foreach (var g in RSGateCanals) { var a = sd.R(4f, 8f, g.x, g.y); HumpBridgeX(st, g.x, g.y, a.yMin); }
             foreach (var b in RSQuarterBridges)
             {
@@ -90,7 +102,7 @@ namespace Aetherweave
             BuildVesperArch(st, s, sd);
             BuildNoctTower(s);
             Merge(st);
-            NameRoom("The South Ring", -WallX, WallX, WallZS, WallZS + 32f, -1.5f, 6f);
+            NameRoom("The South Ring", -WallXW, WallX, WallZS, WallZS + 32f, -1.5f, 6f);
             // pigeons waiting on the stair apron
             for (int k = 0; k < 5; k++)
             {
@@ -110,7 +122,7 @@ namespace Aetherweave
             var farW = Holder(s, "RingSouthFarW"); var farE = Holder(s, "RingSouthFarE");
             foreach (var h in RingSouthHouses()) Block("FarHouse", farMat, h.front.x < 0f ? farW : farE, Mathf.Min(h.a.x, h.b.x), Mathf.Max(h.a.x, h.b.x), 0f, h.h, Mathf.Min(h.a.z, h.b.z), Mathf.Max(h.a.z, h.b.z), 3f, false);
             Merge(farW); Merge(farE);
-            var dw = AddDistrict("RingSouthWest", Rect.MinMaxRect(-WallX - 20f, WallZS - 30f, 0f, WallZS + 60f), d => BuildRingSouthInside(d, true));
+            var dw = AddDistrict("RingSouthWest", Rect.MinMaxRect(-WallXW - 20f, WallZS - 30f, 0f, WallZS + 60f), d => BuildRingSouthInside(d, true));
             var de = AddDistrict("RingSouthEast", Rect.MinMaxRect(0f, WallZS - 30f, WallX + 20f, WallZS + 60f), d => BuildRingSouthInside(d, false));
             dw.far = farW; de.far = farE;
         }
@@ -287,7 +299,11 @@ namespace Aetherweave
             var turquoise = Lit(null, C(64, 170, 170));
             var gold = Lit(null, C(214, 170, 70));
             // the platform, and a stair up from the lane all along its front
-            RBlock(sd, "BathPlatform", mStone, st, 12.3f, 23.2f, 0f, 0.6f, v0, v1, 2f);
+            float pu0 = BathPu0, pu1 = BathPu1, pv0 = BathPv0, pv1 = BathPv1;
+            RBlock(sd, "BathPlatform", mStone, st, 12.3f, pu0, 0f, 0.6f, v0, v1, 2f);
+            RBlock(sd, "BathPlatform", mStone, st, pu1, 23.2f, 0f, 0.6f, v0, v1, 2f);
+            RBlock(sd, "BathPlatform", mStone, st, pu0, pu1, 0f, 0.6f, v0, pv0, 2f);
+            RBlock(sd, "BathPlatform", mStone, st, pu0, pu1, 0f, 0.6f, pv1, v1, 2f);
             RBlock(sd, "BathStep", mStone, st, 23.2f, 24f, 0f, 0.3f, v0 + 2f, v1 - 2f, 1f);
             // the two halls (west and east of the court): tall stucco walls, a turquoise band, a gold-fret frieze, a cornice
             foreach (var hv in new[] { new Vector2(v0 + 0.5f, v0 + 9.5f), new Vector2(v1 - 9.5f, v1 - 0.5f) })
@@ -339,16 +355,20 @@ namespace Aetherweave
             }
             RBlock(sd, "PorchLintel", mFrieze, st, 22.6f, 23.4f, 6.5f, 7.3f, vm - 3.6f, vm + 3.6f, 0.7f, false);
             RBlock(sd, "PorchCrest", gold, st, 22.7f, 23.3f, 7.3f, 7.6f, vm - 2.4f, vm + 2.4f, 1f, false);
-            // the raised pool: a stone rim and turquoise water, with a barrier round it
-            float pu0 = 15.8f, pu1 = 20.4f, pv0 = v0 + 11.8f, pv1 = v1 - 11.8f;
-            RBlock(sd, "PoolRim", mStone, st, pu0 - 0.4f, pu1 + 0.4f, 0.6f, 1.15f, pv0 - 0.4f, pv0, 1f);
-            RBlock(sd, "PoolRim", mStone, st, pu0 - 0.4f, pu1 + 0.4f, 0.6f, 1.15f, pv1, pv1 + 0.4f, 1f);
-            RBlock(sd, "PoolRim", mStone, st, pu0 - 0.4f, pu0, 0.6f, 1.15f, pv0, pv1, 1f);
-            RBlock(sd, "PoolRim", mStone, st, pu1, pu1 + 0.4f, 0.6f, 1.15f, pv0, pv1, 1f);
+            // the sunken pool (owner, 20 Dec: open to bathers): a tiled floor 1 m below the deck, waist-deep water, a low lip
+            // along the long sides, and steps down at both ends (0.25 m each, under the walker's step height)
+            RBlock(sd, "PoolFloor", Surface("pool_tile", null, C(64, 170, 170), 2f), st, pu0, pu1, -6f, BathFloorY, pv0, pv1, 3f);   // painted turquoise tiles (owner's pick T3, 20 Dec)
+            RBlock(sd, "PoolLip", mStone, st, pu0 - 0.4f, pu0, 0.6f, 0.75f, pv0, pv1, 1f);
+            RBlock(sd, "PoolLip", mStone, st, pu1, pu1 + 0.4f, 0.6f, 0.75f, pv0, pv1, 1f);
+            for (int k = 0; k < 3; k++)
+            {
+                float top = 0.35f - k * 0.25f, d0 = k * 0.5f, d1 = (k + 1) * 0.5f;
+                RBlock(sd, "PoolStep", mStone, st, pu0, pu1, BathFloorY, top, pv0 + d0, pv0 + d1, 1f);
+                RBlock(sd, "PoolStep", mStone, st, pu0, pu1, BathFloorY, top, pv1 - d1, pv1 - d0, 1f);
+            }
             var pr = sd.R(pu0, pu1, pv0, pv1);
-            var water = Piece("PoolWater", Meshes.FlatQuad(pr.width, pr.height), mWater, st);
-            water.transform.position = new Vector3(pr.center.x, 1.0f, pr.center.y);
-            Barrier(pr.xMin - 0.4f, pr.xMax + 0.4f, 0f, 2f, pr.yMin - 0.4f, pr.yMax + 0.4f);
+            var water = Piece("PoolWater", Meshes.FlatQuad(pr.width, pr.height), mPool ?? mWater, st);
+            water.transform.position = new Vector3(pr.center.x, BathWaterY, pr.center.y);
             // the waterfall from the back wall into the pool
             var spout = sd.P(13.1f, vm, 3.2f);
             Block("Spout", gold, st, spout.x - 0.3f, spout.x + 0.3f, 3.1f, 3.4f, spout.z, spout.z + 0.5f, 1f, false);
@@ -421,18 +441,27 @@ namespace Aetherweave
             var mats = new Material[walls.Length];
             for (int i = 0; i < walls.Length; i++) mats[i] = plaster != null ? Surface("plaster_wall", null, Color.white, 4f, Color.Lerp(walls[i], Color.white, 0.55f)) : Lit(CityTex.Plaster(), walls[i]);
             int detail = Quality >= 1 ? 1 : 0, n = 0;
+            var town = TownRooms(RingSouthHouses(), RingSouth.P(18f, (RSMarket.x + RSMarket.y) * 0.5f), "town_herbs", "town_bathkeeper");   // two enterable townsfolk houses by the market
             foreach (var h in RingSouthHouses())
             {
                 if ((h.front.x < 0f) != west) continue;
                 var wm = mats[n++ % mats.Length];
+                string townKind; if (town.TryGetValue(h.seed, out townKind)) { TownRoom(st, live, h, wm, townKind); continue; }
                 if (h.special == "corin" || h.special == "bartholomew") { HeroHome(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.special); continue; }
                 House(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.seed, detail, true);
                 if (h.special == "court") Courtyard(st, sd, h.front.x - 3f, h.seed);
                 if (Quality >= 1 && h.special == "garden") RoofGarden(st, h);
+                if (h.special == "garden") QuayGreens(st, h);
             }
             if (west) BuildRingSouthMarket(st, live, sd);
-            else { PlaceCitizen(live, "noblewoman_macaw", sd.P(22f, RSBath.x + 6f, 0.6f), 2f); PlaceCitizen(live, "farmer_deer", sd.P(26f, 70f), 4f); }
-            if (west) PlaceCitizen(live, "farmer_deer", sd.P(26f, -110f), 4f);
+            else
+            {
+                PlaceCitizen(live, "noblewoman_macaw", sd.P(22f, RSBath.x + 6f, 0.6f), 2f); PlaceCitizen(live, "farmer_deer", sd.P(26f, 70f), 4f);
+                // townsfolk in the pool, wading about
+                PlaceCitizen(live, "fisherman_otter", sd.P(18f, BathPv0 + 3.4f, BathFloorY), 1.0f);
+                PlaceCitizen(live, "merchant_armadillo", sd.P(18.4f, BathPv1 - 3.2f, BathFloorY), 1.0f);
+            }
+            if (west) PlaceCitizen(live, "farmer_deer", sd.P(26f, -100f), 4f);
             Merge(st);
         }
 

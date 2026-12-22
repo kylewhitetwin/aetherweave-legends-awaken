@@ -92,6 +92,7 @@
    "skillType": "trick",
    "ultName": "All-In Inferno",
    "ultType": "gambit",
+   "ultCost": 120,
    "limited": false,
    "voicePitch": 1.096774193548387,
    "tapLines": [
@@ -208,6 +209,7 @@
    "skillType": "blast",
    "ultName": "Bloodroar Rampage",
    "ultType": "frenzy",
+   "ultCost": 120,
    "limited": false,
    "voicePitch": 0.532258064516129,
    "tapLines": [
@@ -976,6 +978,7 @@
    "skillType": "guard",
    "ultName": "Warden's Bastion",
    "ultType": "bulwark",
+   "ultCost": 80,
    "limited": false,
    "voicePitch": 0.7741935483870968,
    "tapLines": [
@@ -1056,6 +1059,7 @@
    "skillType": "riposte",
    "ultName": "Riptide Flurry",
    "ultType": "flourish",
+   "ultCost": 80,
    "limited": false,
    "voicePitch": 0.7419354838709677,
    "tapLines": [
@@ -1534,6 +1538,27 @@
    "traitChance": 1,
    "traitPower": 0.35,
    "desc": "Tezca's doubts, spun from stolen threads into his own shape. It tests the heart."
+  },
+  {
+   "id": "ev_ghostcaptain",
+   "name": "The Ghost Captain",
+   "element": "arcane",
+   "hero": "marrek",
+   "tint": [
+    0.55,
+    0.95,
+    0.85
+   ],
+   "hpMul": 7.5,
+   "atkMul": 1.65,
+   "defMul": 1.25,
+   "speed": 116,
+   "boss": true,
+   "tier": 9,
+   "trait": "Weaken",
+   "traitChance": 0.35,
+   "traitPower": 0.2,
+   "desc": "A captain of cold light with Marrek's own grin. He never let anyone aboard."
   },
   {
    "id": "duskmoss",
@@ -10615,7 +10640,7 @@
    "name": "Dawnfeather Festival",
    "subtitle": "Tezca's Trial of the Rising Sun",
    "desc": "The Sunrise Plume has been stolen on the eve of the festival, and the thief wears Tezca's face. Clear the festival missions, earn Sunfeathers, and climb the three Trials of the Herald.",
-   "endDate": "2027-01-20",
+   "endDate": "",
    "hero": "tezca",
    "background": "festival",
    "currencyName": "Sunfeather",
