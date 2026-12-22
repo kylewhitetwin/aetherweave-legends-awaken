@@ -232,7 +232,7 @@ namespace Aetherweave.EditorTools
             }
             if (start < 0 || end < 0) return "Couldn't read " + c.id + "'s entry in the content file.";
             string obj = text.Substring(start, end - start + 1);
-            obj = Regex.Replace(obj, "[ \\t]*\"(hpMod|atkMod|defMod|spdMod|ultStrike)\": [^,\\r\\n]*,?\\r?\\n", "");
+            obj = Regex.Replace(obj, "[ \\t]*\"(hpMod|atkMod|defMod|spdMod|ultStrike|skillSeal|skillSealOnly|sealEnergy|ultSeal)\": [^,\\r\\n]*,?\\r?\\n", "");
             int lineEnd = obj.IndexOf('\n', obj.IndexOf("\"id\": \"" + c.id + "\"")) + 1;
             int lineStart = obj.LastIndexOf('\n', obj.IndexOf("\"id\": \"" + c.id + "\"")) + 1;
             string indent = Regex.Match(obj.Substring(lineStart), "^[ \\t]*").Value;
@@ -242,6 +242,10 @@ namespace Aetherweave.EditorTools
             f("hpMod", m.hp); f("atkMod", m.atk); f("defMod", m.def);
             if (m.speedBonus != 0) add.Append(indent + "\"spdMod\": " + m.speedBonus + "," + nl);
             if (c.ultimate != null && c.ultimate.strike > 0) add.Append(indent + "\"ultStrike\": " + c.ultimate.strike.ToString("0.###", CultureInfo.InvariantCulture) + "," + nl);
+            if (c.skill != null && c.skill.seal > 0) add.Append(indent + "\"skillSeal\": " + c.skill.seal.ToString("0.###", CultureInfo.InvariantCulture) + "," + nl);
+            if (c.skill != null && c.skill.sealOnly) add.Append(indent + "\"skillSealOnly\": true," + nl);
+            if (c.skill != null && c.skill.sealEnergy > 0) add.Append(indent + "\"sealEnergy\": " + c.skill.sealEnergy.ToString("0.###", CultureInfo.InvariantCulture) + "," + nl);
+            if (c.ultimate != null && c.ultimate.sealTurns > 0) add.Append(indent + "\"ultSeal\": " + c.ultimate.sealTurns + "," + nl);
             obj = obj.Insert(lineEnd, add.ToString());
             File.WriteAllText(path, text.Substring(0, start) + obj + text.Substring(end + 1));
             AssetDatabase.ImportAsset(path);

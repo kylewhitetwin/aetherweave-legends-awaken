@@ -15,7 +15,7 @@ namespace Aetherweave
     public enum Emotion { Neutral, Happy, Serious, Surprised, Angry, Sad, Embarrassed, Confused }
     public enum MusicTrack { None, Home, Battle, Story, Custom }
     public enum StatKind { HP, ATK, DEF, SPD }
-    public enum MonsterTrait { None, Drain, Harden, Sunder, Weaken, TwinStrike, Enrage }
+    public enum MonsterTrait { None, Drain, Harden, Sunder, Weaken, TwinStrike, Enrage, Seal }
     /// <summary>Battle rows. Melee single-target moves can only reach the enemy front row while it stands; ranged and magic reach anyone.</summary>
     public enum AttackReach { Melee, Ranged }
     /// <summary>How a move uses the enemy rows. Sweep: every enemy it picks comes from the front row. Pierce: the hit also
@@ -246,6 +246,13 @@ namespace Aetherweave
         public int cooldown = -1;
         public BattleEffect effect;
         [TextArea(2, 4)] public string description;
+        [Header("Seal")]
+        [Tooltip("Chance (0-1) to seal each enemy the skill hits: a sealed hero can't use his Skill, a sealed enemy loses its trait and boss special, for BattleConfig.sealTurns of its own turns. The hero's status chance adds to it.")]
+        [Range(0f, 1f)] public float seal;
+        [Tooltip("The seal replaces the skill's own ailment (a Shock skill seals instead of paralyzing).")]
+        public bool sealOnly;
+        [Tooltip("Energy the hero gains for each seal he lands (Jasper's Pickpocket steals a little).")]
+        public float sealEnergy;
     }
 
     [Serializable]
@@ -257,6 +264,8 @@ namespace Aetherweave
         public float power = -1f;
         [Tooltip("Bulwark only: also charges one enemy for this share of ATK, reaching and piercing like the hero's attack (0 = no hit).")]
         public float strike;
+        [Tooltip("Seals every enemy the ultimate hits for this many of their turns (0 = no seal; bosses take half, at least 1).")]
+        public int sealTurns;
         public BattleEffect effect;
         public bool playCutIn = true;
         [TextArea(2, 4)] public string description;

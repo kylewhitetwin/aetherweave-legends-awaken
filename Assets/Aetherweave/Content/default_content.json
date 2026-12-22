@@ -300,7 +300,8 @@
      "id": "winter-eclipse-sovereign",
      "name": "Winter Eclipse Sovereign"
     }
-   ]
+   ],
+   "ultSeal": 1
   },
   {
    "id": "kael",
@@ -540,7 +541,9 @@
      "id": "sun-festival-mourner",
      "name": "Sun Festival Mourner"
     }
-   ]
+   ],
+   "skillSeal": 1,
+   "skillSealOnly": true
   },
   {
    "id": "ishan",
@@ -991,7 +994,9 @@
      "id": "desert-courier",
      "name": "Desert Courier"
     }
-   ]
+   ],
+   "skillSeal": 1,
+   "sealEnergy": 15
   },
   {
    "id": "ozric",
@@ -1027,7 +1032,8 @@
      "id": "conquistador-merchant",
      "name": "Conquistador Merchant"
     }
-   ]
+   ],
+   "skillSeal": 0.4
   },
   {
    "id": "corin",
@@ -1295,7 +1301,8 @@
    "trait": "Weaken",
    "traitChance": 0.3,
    "traitPower": 0.2,
-   "desc": "The shadow of the Eclipse Spire, bound at its very peak."
+   "desc": "The shadow of the Eclipse Spire, bound at its very peak.",
+   "ultSeal": true
   },
   {
    "id": "ev_golem",
@@ -1401,9 +1408,9 @@
    "speed": 114,
    "boss": false,
    "tier": 7,
-   "trait": "Weaken",
-   "traitChance": 0.45,
-   "traitPower": 0.22,
+   "trait": "Seal",
+   "traitChance": 0.35,
+   "traitPower": 0,
    "desc": "A servant of the Moth Weaver. Its dust saps the arms.",
    "art": "gloommoth",
    "tint": [

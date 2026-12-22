@@ -81,7 +81,7 @@ Func<string[],List<string>> Texts=(ids)=>{ var st=new StageData(); st.level=20; 
   var team=new List<HeroEntry>(); foreach(var id in ids){ team.Add(new HeroEntry{character=CH[id],stats=Game.BaseStats(CH[id],cfg,40,0,0)}); }
   var b=new BattleEngine(st,team,cfg,9); b.NextWave(); var tx=new List<string>();
   while(!b.over && b.totalTurns<400){ var step=b.Advance(); if(step==BattleStep.WaveCleared){b.NextWave();continue;} if(step==BattleStep.Victory||step==BattleStep.Defeat) break; var u=b.current; List<BattleEvent> ev; if(step==BattleStep.HeroTurn){BattleUnit t; var k=b.AutoAction(u,out t); ev=b.HeroAct(u,k,t);} else ev=b.EnemyAct(u); foreach(var e in ev) if(e.text!=null) tx.Add(e.text); b.EndTurn(u);} return tx; };
-var T1=Texts(new[]{"vesper","noct","reyn","caelum","hildergrant"});
+var T1=Texts(new[]{"vesper","griff","reyn","caelum","hildergrant"});   // Griff paralyzes; Noct seals now (seal tests below)
 Check(T1.Contains("Poisoned") && T1.Contains("Poison"),"Afflictors poison, and poison ticks");
 Check(T1.Contains("Paralyzed") && T1.Contains("Paralyzed!"),"Shock paralyzes and enemies lose turns");
 Check(T1.Contains("Slowed"),"Controllers slow");
@@ -331,4 +331,45 @@ Check(T2.Count>0,"support/healer/guardian team fights");
 { // side profiles: four views for every hero
   int miss=0; foreach(var id in CH.Keys) foreach(var k in new[]{"full_l","full_r","bust_l","bust_r"}) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/Sides/"+id+"_"+k+".png")) miss++;
   Check(miss==0,"every hero has his four side profiles ("+miss+" missing)"); }
+// seals (owner, 21 Dec)
+Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.sealStamp=-1; };
+{ Func<string[],string[],int,BattleEngine> Fight=(ids,foes,sd)=>{ var st=new StageData(); st.level=25; st.waves=new List<EnemyWave>(); var wv=new EnemyWave(); foreach(var f in foes) wv.enemies.Add(EN[f]); st.waves.Add(wv);
+    var tm=new List<HeroEntry>(); for(int i=0;i<ids.Length;i++) tm.Add(new HeroEntry{character=CH[ids[i]],stats=Game.BaseStats(CH[ids[i]],cfg,30,0,0),slot=i}); var eg=new BattleEngine(st,tm,cfg,sd); eg.NextWave(); return eg; };
+  Func<List<BattleEvent>,string,bool> Has=(evs,t)=>evs.Exists(x=>x.text==t);
+  // Noct's Dirge seals instead of paralyzing
+  var b=Fight(new[]{"noct","hector"},new[]{"thornboar","sungolem"},3); var noct=b.heroes[0]; var tgt=b.enemies[1];
+  noct.cooldown=0; var sev=b.HeroAct(noct,ActionKind.Skill,tgt);
+  Check(tgt.sealLeft==cfg.sealTurns && tgt.paralyzed==0 && Has(sev,"Sealed"),"Noct's Dirge of Stillness seals ("+tgt.sealLeft+" turns) instead of paralyzing");
+  Check(cfg.DescribeSkill(CH["noct"].skill).Contains("Seals") && !cfg.DescribeSkill(CH["noct"].skill).Contains("paralyz"),"Noct's skill text says it seals");
+  // a sealed enemy loses its trait and its boss special
+  var gol=b.enemies[1]; gol.enemy=EN["sungolem"]; float hard=0; for(int i=0;i<40;i++){ gol.sealLeft=5; gol.dead=false; gol.hp=gol.maxHp; foreach(var x in b.EnemyAct(gol)) if(x.text=="Harden") hard++; }
+  Check(hard==0,"a sealed Sun Golem never Hardens (40 sealed turns)");
+  var bb=Fight(new[]{"hector","pip"},new[]{"boss_caelum"},4); var boss=bb.enemies[0]; bool special=false; for(int i=0;i<9;i++){ boss.sealLeft=5; foreach(var x in bb.EnemyAct(boss)) if(x.type==BattleEventType.BossSpecial) special=true; }
+  Check(!special,"a sealed boss skips its special");
+  // countdown on the unit's own turns, then a short immunity; refresh, not stack
+  var h=b.heroes[1]; h.dead=false; h.hp=h.maxHp; Seal(b,h); Check(!b.CanUse(h,ActionKind.Skill),"a sealed hero can't use his Skill");
+  h.cooldown=0; for(int i=0;i<cfg.sealTurns;i++){ h.sealStamp=-1; b.EndTurn(h); }
+  Check(h.sealLeft==0 && h.sealImmune==cfg.sealImmuneTurns && b.CanUse(h,ActionKind.Skill),"the seal wears off after "+cfg.sealTurns+" of his turns, then "+cfg.sealImmuneTurns+" turn of immunity");
+  noct.cooldown=0; b.enemies[0].sealLeft=0; b.enemies[0].sealImmune=1; var ev2=b.HeroAct(noct,ActionKind.Skill,b.enemies[0]);
+  Check(b.enemies[0].sealLeft==0 && Has(ev2,"Seal resisted"),"a unit just out of a seal resists the next one");
+  // bosses take half (at least 1); Vesper's Total Eclipse seals every enemy for 1 turn
+  var vb=Fight(new[]{"vesper","hector"},new[]{"thornboar","sungolem","boss_caelum"},6); var ves=vb.heroes[0]; ves.energy=cfg.ultimateCost; vb.HeroAct(ves,ActionKind.Ultimate,null);
+  Check(vb.enemies.TrueForAll(e=>e.dead||e.sealLeft==1),"Vesper's Total Eclipse seals every enemy hit for 1 turn (bosses too, at least 1)");
+  // Jasper's Pickpocket steals energy when it seals
+  int jok=0; for(int k=0;k<20;k++){ var jb=Fight(new[]{"jasper","hector"},new[]{"thornboar","sungolem"},40+k); var jas=jb.heroes[0]; jas.cooldown=0; jas.energy=0; foreach(var hh in jb.heroes) hh.hp=hh.maxHp; var je=jb.HeroAct(jas,ActionKind.Skill,jb.enemies[1]); if(Has(je,"Sealed") && jas.energy>=cfg.energyOnSkill+CH["jasper"].skill.sealEnergy-0.01f) jok++; }
+  Check(jok==20,"Jasper's Pickpocket seals and steals "+CH["jasper"].skill.sealEnergy+" energy (20/20)");
+  // Ozric's Swamp Hex seals some of the time
+  int oz=0, ozn=300; for(int k=0;k<ozn;k++){ var ob=Fight(new[]{"ozric","hector"},new[]{"thornboar","sungolem"},100+k); var o=ob.heroes[0]; o.cooldown=0; if(Has(ob.HeroAct(o,ActionKind.Skill,ob.enemies[1]),"Sealed")) oz++; }
+  Check(Math.Abs(oz/(float)ozn-CH["ozric"].skill.seal)<0.1f,"Ozric's Swamp Hex seals about "+(int)(CH["ozric"].skill.seal*100)+"% of the time ("+oz+"/"+ozn+")");
+  // enemies with the Seal trait seal heroes' skills
+  Check(EN["moth_acolyte"].trait==MonsterTrait.Seal,"Moth Acolytes carry the Seal trait");
+  int ms=0; for(int k=0;k<200;k++){ var mb=Fight(new[]{"hector","pip"},new[]{"moth_acolyte"},300+k); foreach(var x in mb.EnemyAct(mb.enemies[0])) if(x.text=="Sealed") ms++; }
+  Check(ms>40 && ms<100,"a Moth Acolyte's hit seals now and then ("+ms+"/200)");
+  // a boss's once-per-fight ultimate seal at half HP, on the hero with the most energy
+  var ub=Fight(new[]{"hector","pip","vesper"},new[]{"boss_vesper"},7); var bv=ub.enemies[0]; bv.hp=bv.maxHp*0.45f; ub.heroes[2].energy=90; ub.heroes[0].energy=10; ub.heroes[1].energy=40;
+  var ue=ub.EnemyAct(bv); int again=0; for(int i=0;i<5;i++) foreach(var x in ub.EnemyAct(bv)) if(x.text=="Ultimate Sealed") again++;
+  Check(Has(ue,"Ultimate Sealed") && ub.heroes[2].ultSealed==cfg.ultSealTurns && !ub.CanUse(ub.heroes[2],ActionKind.Ultimate) && again==0,"Boss Vesper seals the fullest hero's Ultimate once, at half HP");
+  ub.heroes[2].energy=cfg.ultimateCost; for(int i=0;i<cfg.ultSealTurns;i++){ ub.heroes[2].sealStamp=-1; ub.EndTurn(ub.heroes[2]); }
+  Check(ub.CanUse(ub.heroes[2],ActionKind.Ultimate),"the ultimate seal wears off and the energy kept building");
+}
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");
