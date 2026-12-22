@@ -37,6 +37,7 @@ namespace Aetherweave.EditorTools
             // Humanoid avatar from the model's own T-pose; the extra tail and cape bones are left to SpringBones
             mi.animationType = ModelImporterAnimationType.Human;
             mi.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+            mi.optimizeBones = false;   // keep the unskinned chain tips (tail_end, cape_*_end) that SpringBones aims at
             mi.importAnimation = false;
             mi.importCameras = false;
             mi.importLights = false;

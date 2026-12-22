@@ -7,7 +7,7 @@ public class Material:Object{ public Shader shader; public void SetVector(string
 public class Shader:Object{ public static void SetGlobalTexture(string n,Texture t){}  public static Shader Find(string n){return null;} public bool isSupported; }
 public class Mesh:Object{ public Rendering.IndexFormat indexFormat; public void SetVertices(List<Vector3> v){} public void SetNormals(List<Vector3> v){} public void SetUVs(int c,List<Vector2> v){} public void SetColors(List<Color> v){} public void SetTriangles(List<int> t,int s){} public void RecalculateBounds(){} }
 public class MeshFilter:Component{ public Mesh sharedMesh, mesh; }
-public class Renderer:Component{ public Material material, sharedMaterial; public bool enabled; }
+public class Renderer:Component{ public Bounds bounds; public Material material, sharedMaterial; public bool enabled; }
 public class MeshRenderer:Renderer{}
 public enum LightType{Spot,Directional,Point}
 public enum LightShadows{None,Hard,Soft} public enum ShadowQuality{Disable,HardOnly,All} public enum ShadowResolution{Low,Medium,High,VeryHigh} public class Light:Behaviour{ public LightType type; public Color color; public float intensity; public float range = 10f; public LightShadows shadows; public float shadowStrength = 1f; public float shadowBias, shadowNormalBias; }
@@ -32,3 +32,4 @@ public class CharacterController:Collider{ public float height, radius, stepOffs
 }
 
 namespace UnityEngine{ public static class StaticBatchingUtility{ public static void Combine(GameObject root){} } }
+namespace UnityEngine{ public struct Bounds{ public Vector3 center,size,extents,min,max; } }
