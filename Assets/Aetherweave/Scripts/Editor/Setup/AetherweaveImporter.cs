@@ -32,9 +32,12 @@ namespace Aetherweave.EditorTools
         /// <summary>Shared Humanoid animation clips (Mixamo FBX "without skin", 30 fps). One clip per file, named after the file; "Idle" files loop.</summary>
         public const string AnimRoot = "Assets/Aetherweave/Models/Animations";
 
+        /// <summary>3rd Person Mode's optional locomotion clips (idle, walk, run, jump, fall; Mixamo FBX "In Place"), loaded at run time.</summary>
+        public const string LocoRoot = "Assets/Aetherweave/Resources/Anims3D";
+
         void OnPreprocessModel()
         {
-            if (assetPath.StartsWith(AnimRoot) && assetPath.EndsWith(".fbx", System.StringComparison.OrdinalIgnoreCase))
+            if ((assetPath.StartsWith(AnimRoot) || assetPath.StartsWith(LocoRoot)) && assetPath.EndsWith(".fbx", System.StringComparison.OrdinalIgnoreCase))
             {
                 var am = (ModelImporter)assetImporter;
                 am.animationType = ModelImporterAnimationType.Human;
@@ -56,7 +59,8 @@ namespace Aetherweave.EditorTools
 
         void OnPreprocessAnimation()
         {
-            if (!assetPath.StartsWith(AnimRoot)) return;
+            bool loco = assetPath.StartsWith(LocoRoot);
+            if (!assetPath.StartsWith(AnimRoot) && !loco) return;
             var mi = (ModelImporter)assetImporter;
             var clips = mi.defaultClipAnimations;
             if (clips == null || clips.Length == 0) return;
@@ -65,7 +69,7 @@ namespace Aetherweave.EditorTools
             {
                 var c = clips[i];
                 c.name = clips.Length == 1 ? name : name + " " + i;
-                c.loopTime = name.Contains("Idle");
+                c.loopTime = loco ? !name.ToLowerInvariant().Contains("jump") : name.Contains("Idle");   // 3rd Person Mode: all but the jump loop
                 // stay on the spot: root rotation, height and travel are baked into the pose, as the original motion
                 c.lockRootRotation = true; c.keepOriginalOrientation = true;
                 c.lockRootHeightY = true; c.keepOriginalPositionY = true;
