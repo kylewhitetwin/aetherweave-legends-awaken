@@ -192,13 +192,15 @@ namespace Aetherweave.EditorTools
             if (ch.ultimate != null) { ch.ultimate.judgeBelow = Mathf.Clamp01(jc.ultJudge); ch.ultimate.judgeBonus = Mathf.Max(0f, jc.ultJudgeBonus); }
         }
 
-        /// <summary>A personality from the content file; the old names (Princely, Cute, Edgy: renamed 22 Dec 2026) still read.</summary>
+        /// <summary>A personality from the content file; the old names (Princely, Cute, Edgy, Muscular, Cool: renamed 22 Dec 2026) still read.</summary>
         static Personality ParsePersonality(string s)
         {
             if (string.Equals(s, "Princely", StringComparison.OrdinalIgnoreCase)) return Personality.Gracious;
             if (string.Equals(s, "Cute", StringComparison.OrdinalIgnoreCase)) return Personality.Cheerful;
             if (string.Equals(s, "Edgy", StringComparison.OrdinalIgnoreCase)) return Personality.Brooding;
-            return Parse(s, Personality.Cool);
+            if (string.Equals(s, "Muscular", StringComparison.OrdinalIgnoreCase)) return Personality.Fierce;
+            if (string.Equals(s, "Cool", StringComparison.OrdinalIgnoreCase)) return Personality.Stoic;
+            return Parse(s, Personality.Stoic);
         }
 
         static T Parse<T>(string s, T fallback) where T : struct
@@ -240,8 +242,8 @@ namespace Aetherweave.EditorTools
             db.keyArt = LoadSprite(Root + "/Art/KeyArt/keyart.jpg");
             var pers = (Personality[])Enum.GetValues(typeof(Personality));
             db.personalityIcons = new Sprite[pers.Length];
-            // three archetypes were renamed on 22 Dec 2026 (Princely -> Gracious, Cute -> Cheerful, Edgy -> Brooding); their icon files keep the old names
-            foreach (var p in pers) db.personalityIcons[(int)p] = LoadSprite(Root + "/Art/Icons/pers_" + (p == Personality.Gracious ? "princely" : p == Personality.Cheerful ? "cute" : p == Personality.Brooding ? "edgy" : p.ToString().ToLowerInvariant()) + ".png");
+            // three archetypes were renamed on 22 Dec 2026 (Princely -> Gracious, Cute -> Cheerful, Edgy -> Brooding, Muscular -> Fierce, Cool -> Stoic); their icon files keep the old names
+            foreach (var p in pers) db.personalityIcons[(int)p] = LoadSprite(Root + "/Art/Icons/pers_" + (p == Personality.Gracious ? "princely" : p == Personality.Cheerful ? "cute" : p == Personality.Brooding ? "edgy" : p == Personality.Fierce ? "muscular" : p == Personality.Stoic ? "cool" : p.ToString().ToLowerInvariant()) + ".png");
             db.scrollIcon = LoadSprite(Root + "/Art/Items/item_scroll.png");
             db.tomeIcon = LoadSprite(Root + "/Art/Items/item_tome.png");
             db.menuIcons = new List<NamedSprite>();

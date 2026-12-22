@@ -27,9 +27,9 @@ namespace Aetherweave
             switch (pers)
             {
                 case Personality.Honorable: p.speed = 5.6f; p.breath = 0.12f; p.growl = 0.08f; p.melody = 1.8f; p.bright = 0.45f; break; // steady, measured
-                case Personality.Muscular: p.speed = 5.3f; p.breath = 0.24f; p.growl = 0.38f; p.melody = 1.6f; p.bright = 0.35f; break; // gruff and booming
+                case Personality.Fierce: p.speed = 5.3f; p.breath = 0.24f; p.growl = 0.38f; p.melody = 1.6f; p.bright = 0.35f; break; // gruff and booming
                 case Personality.Brooding: p.speed = 7.4f; p.breath = 0.34f; p.growl = 0.12f; p.melody = 1.4f; p.bright = 0.6f; break; // clipped and raspy
-                case Personality.Cool: p.speed = 5.0f; p.breath = 0.2f; p.melody = 1.0f; p.bright = 0.4f; break; // flat and unhurried
+                case Personality.Stoic: p.speed = 5.0f; p.breath = 0.2f; p.melody = 1.0f; p.bright = 0.4f; break; // flat and unhurried
                 case Personality.Cheerful: p.speed = 8.4f; p.breath = 0.08f; p.melody = 4.2f; p.bright = 0.7f; break; // quick and sing-song
                 case Personality.Gracious: p.speed = 5.8f; p.breath = 0.1f; p.melody = 3f; p.bright = 0.55f; p.slide = 0.8f; break; // smooth and lilting
                 case Personality.Suave: p.speed = 5.1f; p.breath = 0.18f; p.growl = 0.05f; p.melody = 2.4f; p.bright = 0.45f; p.slide = 1.6f; break; // a slow drawl
