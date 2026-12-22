@@ -26,7 +26,7 @@ namespace Aetherweave
             public float stiffness, drag, gravity;
         }
 
-        struct Sphere { public Transform t; public float r; }
+        struct Sphere { public Transform t, to; public float u, r; public Vector3 Pos { get { return to != null ? Vector3.Lerp(t.position, to.position, u) : t.position; } } }
 
         [Tooltip("Pull back toward the animated pose per step (0 = loose, 1 = rigid).")]
         public float tailStiffness = 0.20f, capeStiffness = 0.12f; // tuned 21 Dec: a quick dash swings the tail ~40 deg, the cape ~27 deg; both settle in about a second
@@ -66,9 +66,17 @@ namespace Aetherweave
             var hips = Find(transform, "Hips");
             scale = hips != null ? Mathf.Max(0.05f, (hips.position.y - transform.position.y) * 2f) : 1f;
             Collect(transform);
-            AddCollider("Hips", 0.11f); AddCollider("Spine1", 0.10f); AddCollider("Spine2", 0.10f);
-            AddCollider("LeftUpLeg", 0.06f); AddCollider("RightUpLeg", 0.06f);
-            AddCollider("LeftLeg", 0.05f); AddCollider("RightLeg", 0.05f);
+            AddCollider("Hips", 0.12f); AddCollider("Spine1", 0.10f); AddCollider("Spine2", 0.10f);
+            // the legs as chains of balls (hip, mid-thigh, knee, mid-shin, ankle), so a raised knee or a stride pushes
+            // the cape aside instead of poking through it (owner, 21 Dec: a tidier hem)
+            foreach (var side in new[] { "Left", "Right" })
+            {
+                AddCollider(side + "UpLeg", 0.075f);
+                AddCollider(side + "UpLeg", 0.07f, side + "Leg", 0.5f);
+                AddCollider(side + "Leg", 0.06f);
+                AddCollider(side + "Leg", 0.055f, side + "Foot", 0.5f);
+                AddCollider(side + "Foot", 0.05f);
+            }
             ApplyMood(1f);
             ResetChains();
         }
@@ -121,10 +129,12 @@ namespace Aetherweave
             }
         }
 
-        void AddCollider(string bone, float r)
+        void AddCollider(string bone, float r, string toward = null, float u = 0f)
         {
             var b = Find(transform, bone);
-            if (b != null) colliders.Add(new Sphere { t = b, r = r * scale });
+            if (b == null) return;
+            var to = toward != null ? Find(transform, toward) : null;
+            colliders.Add(new Sphere { t = b, to = to, u = u, r = r * scale });
         }
 
         static Transform Find(Transform root, string suffix)
@@ -218,11 +228,12 @@ namespace Aetherweave
                 // stay outside the body
                 foreach (var s in colliders)
                 {
-                    Vector3 o = p - s.t.position;
+                    Vector3 sp = s.Pos;
+                    Vector3 o = p - sp;
                     float om = o.magnitude, rr = s.r + 0.01f * scale;
                     if (om < rr && om > 1e-6f)
                     {
-                        p = s.t.position + o * (rr / om);
+                        p = sp + o * (rr / om);
                         d = p - c.pos[i - 1]; m = d.magnitude;
                         if (m > 1e-6f) p = c.pos[i - 1] + d * (c.len[i] / m);
                     }

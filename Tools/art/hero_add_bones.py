@@ -6,7 +6,8 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
 
 src, dst = sys.argv[1], sys.argv[2]
-ARMSHARE = float(sys.argv[3]) if len(sys.argv) > 3 else 0.6
+ARMSHARE = float(sys.argv[3]) if len(sys.argv) > 3 else 0.85
+FULLARM = len(sys.argv) > 4 and sys.argv[4] == 'full'
 g = pygltflib.GLTF2().load(src)
 blob = bytearray(g.binary_blob())
 
@@ -78,7 +79,20 @@ def chain_weights(s, names, base=None):
     for k, nm in enumerate(names): out[nm] = W[:, k]
     return out
 
-def set_weights(p, region, newmap, c):
+SMOOTH = 3   # passes of neighbour averaging on the cape's new weights (owner, 21 Dec: a tidier hem)
+
+def smooth_weights(p, W):
+    """average each vertex's weights with its mesh neighbours (welded by position), a few passes"""
+    v = acc(p.attributes.POSITION).astype(np.float64); f = acc(p.indices).reshape(-1, 3).astype(int)
+    key = np.round(v / 1e-4).astype(np.int64); _, uid = np.unique(key, axis=0, return_inverse=True); uid = uid.ravel()
+    e = np.r_[f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]; a, b = uid[e[:, 0]], uid[e[:, 1]]; nu = uid.max() + 1
+    A = coo_matrix((np.ones(2 * len(a)), (np.r_[a, b], np.r_[b, a])), shape=(nu, nu)).tocsr()
+    deg = np.asarray(A.sum(1)).ravel() + 1e-9
+    Wu = np.zeros((nu, W.shape[1])); np.add.at(Wu, uid, W); cnt = np.bincount(uid, minlength=nu)[:, None]; Wu /= np.maximum(cnt, 1)
+    for _ in range(SMOOTH): Wu = 0.5 * Wu + 0.5 * (A @ Wu) / deg[:, None]
+    return Wu[uid]
+
+def set_weights(p, region, newmap, c, smooth_it=False):
     """blend original weights (1-c) with new joint weights (c, dict name->array over region)"""
     v = acc(p.attributes.POSITION); J = acc(p.attributes.JOINTS_0).astype(int); Wt = acc(p.attributes.WEIGHTS_0).astype(np.float64)
     nj = len(sk.joints)
@@ -88,6 +102,7 @@ def set_weights(p, region, newmap, c):
     for nm, w in newmap.items(): blend[region, jidx[nm]] += w
     cc = np.zeros(len(v)); cc[region] = c
     full = full * (1 - cc)[:, None] + blend * cc[:, None]
+    if smooth_it: full = smooth_weights(p, full)
     top = np.argsort(-full, axis=1)[:, :4]
     tw = np.take_along_axis(full, top, 1); tw /= tw.sum(1, keepdims=True)
     order = np.argsort(top, axis=1)  # keep tidy ordering
@@ -161,7 +176,15 @@ for m in ('Mesh_2', 'Mesh_8'):
         newmap[nm] = newmap.get(nm, 0) + top * sh * (1 - armw) * (side == nm)
     for nm in ('mixamorig:LeftArm', 'mixamorig:RightArm'):
         newmap[nm] = newmap.get(nm, 0) + top * sh * armw * (sidearm == nm)
-    set_weights(p, np.arange(len(v)), newmap, np.ones(len(v)))
+    if FULLARM:
+        # variant: the sides follow the upper arm all the way down the cape, not just across the top
+        # upper third fully on the arm, then a smaller share all the way down so the lower sides hang in line instead of flaring
+        vf = 0.3 + (1 - 0.3) * smooth(0.46, 0.58, y)
+        full = smooth(0.08, 0.20, np.abs(x)) * vf * ARMSHARE * (1 - top)
+        for nm in list(newmap): newmap[nm] = newmap[nm] * (1 - full)
+        for nm in ('mixamorig:LeftArm', 'mixamorig:RightArm'):
+            newmap[nm] = newmap.get(nm, 0) + full * (sidearm == nm)
+    set_weights(p, np.arange(len(v)), newmap, np.ones(len(v)), smooth_it=True)
 
 # ---------------- write ----------------
 allib = np.concatenate([IB, np.array(new_ib)], 0).transpose(0, 2, 1).astype(np.float32).reshape(-1, 16)
