@@ -575,6 +575,7 @@ namespace Aetherweave
             v.shieldR = Glow("ShieldAura", new Color(0.55f, 0.82f, 1f, 0.5f), 2.7f, 3.4f, 2995, card.transform);
             v.shieldR.transform.localPosition = new Vector3(0, h * 0.5f, 0.2f);
             v.shieldR.gameObject.SetActive(false);
+            AttachModel(v);   // a 3D model (Resources/Heroes3D) stands in for the card; Battle3DModels.cs
             if (!u.isHero)
             {
                 v.enrageR = Glow("EnrageAura", new Color(1f, 0.25f, 0.12f, 0.6f), 3.2f, 4f, 2995, card.transform);
@@ -944,6 +945,7 @@ namespace Aetherweave
                         if (sv != null && tv != null)
                         {
                             AudioManager.I.Sfx("swing");
+                            ModelAct(sv, HeroAction.Attack, tv.pivot.position);
                             if (IsRanged(sv.unit)) { sv.punch = 0.6f; Bolt(sv, tv, 0.34f); yield return Wait(0.34f); }
                             else { sv.lunge = 1f; sv.lungeTo = tv.pivot.position; yield return Wait(0.22f); }
                         }
@@ -971,6 +973,7 @@ namespace Aetherweave
                     case BattleEventType.Damage:
                         if (tv == null) break;
                         tv.hurt = 1f;
+                        ModelAct(tv, HeroAction.Hit, sv != null ? sv.pivot.position : tv.pivot.position + Vector3.forward);
                         var hitCol = e.source != null ? ElementInfo.Color(e.source.element) : Color.white;
                         HitBurst(tv, hitCol, e.crit || e.weak);
                         if (e.source != null && !IsRanged(e.source)) Slash(tv, hitCol, e.crit);
@@ -1016,7 +1019,7 @@ namespace Aetherweave
                         yield return Wait(0.2f);
                         break;
                     case BattleEventType.Death:
-                        if (tv != null) { tv.die = 0f; if (tv.hud != null) tv.hud.gameObject.SetActive(false); Shatter(tv); }
+                        if (tv != null) { tv.die = 0f; if (tv.hud != null) tv.hud.gameObject.SetActive(false); ModelAct(tv, HeroAction.KO, tv.pivot.position); if (!HasModel(tv)) Shatter(tv); }
                         AudioManager.I.Sfx("defeat", 1.4f);
                         yield return Wait(0.3f);
                         break;
@@ -1039,7 +1042,7 @@ namespace Aetherweave
                 focusOn = null;
                 focusPoint = new Vector3(0, 1.8f, -4.4f); focusPitch = 12f; focusDist = 10f; victoryT = 0f;
                 foreach (var kv in views)
-                    if (kv.Key.isHero && !kv.Key.dead) { kv.Value.lift = 0.001f; CastAura(kv.Value, new Color(1f, 0.82f, 0.35f, 1f)); }
+                    if (kv.Key.isHero && !kv.Key.dead) { ModelAct(kv.Value, HeroAction.Victory, kv.Value.pivot.position); kv.Value.lift = HasModel(kv.Value) ? 0f : 0.001f; CastAura(kv.Value, new Color(1f, 0.82f, 0.35f, 1f)); }
             }
             float t = 0;
             while (t < (won ? 3.0f : 1.4f)) { t += Time.unscaledDeltaTime; yield return null; }
