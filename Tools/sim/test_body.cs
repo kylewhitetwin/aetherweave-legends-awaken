@@ -254,16 +254,31 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   for(int k=0;k<600;k++){ wp.pity5=db.gacha.hardPity-1; var r=Gacha.Roll(db,sb,wp,wr); if(r.hero==null||r.hero.rarity!=5) continue; n5++; if(r.hero.id=="tezca"){hits++; miss=0;} else { miss++; maxMiss=Math.Max(maxMiss,miss);} }
   Check(n5==600 && maxMiss<=1 && Math.Abs(hits*100/n5-67)<=5,"wishlist: 50/50, then guaranteed (wish "+(hits*100/n5)+"% of 5-stars, never two misses in a row)");
   wp.wish="nobody"; Check(Gacha.WishHero(db,wp)==null,"an unknown wishlist pick is ignored");
-  // a banner with a start date stays hidden until then, and its featured weapon takes the Fangforge while it runs (Kemmet, 21 Jan 2027)
+  // a banner with a start date stays hidden until then (Kemmet, 21 Jan 2027)
   CH["kemmet"].limited=true; WP["sig_kemmet"].inGachaPool=false;
-  var kemB=new BannerData{id="weightest",name="Weighing",limited=true,startDate="2027-01-21",endDate="2027-02-17",featured5=CH["kemmet"],featuredWeapon=WP["sig_kemmet"]}; db.gacha.banners.Add(kemB);
+  var kemB=new BannerData{id="weightest",name="Weighing",limited=true,startDate="2027-01-21",endDate="2027-02-17",featured5=CH["kemmet"]}; db.gacha.banners.Add(kemB);
+  // weapon banners (owner, 21 Dec): Tezca's signature banner, then from 21 Jan the standard Fangforge and Kemmet's signature banner
+  var fT=new WeaponBannerData{id="ft",name="Sunfang Forge",limited=true,endDate="2027-01-20",featured5=WP["sig_tezca"]};
+  var fK=new WeaponBannerData{id="fk",name="Forge of the Last Hour",limited=true,startDate="2027-01-21",endDate="2027-02-17",featured5=WP["sig_kemmet"]};
+  var fS=new WeaponBannerData{id="fs",name="Fangforge Armory",startDate="2027-01-21"};
+  db.gacha.weaponBanners=new List<WeaponBannerData>{fT,fK,fS};
   GachaConfig.Clock=()=>new DateTime(2027,1,20,23,0,0);
-  Check(GachaConfig.Upcoming(kemB) && !db.gacha.OpenBanners().Contains(kemB) && db.gacha.WeaponRateUp5==WP["sig_tezca"] && !Gacha.Pool(db,5).Contains(CH["kemmet"]),"before its start date Kemmet's banner is hidden and the Fangforge still features Tezca's claws");
+  var ow=db.gacha.OpenWeaponBanners();
+  Check(GachaConfig.Upcoming(kemB) && !db.gacha.OpenBanners().Contains(kemB) && ow.Count==1 && ow[0]==fT && db.gacha.WeaponRateUp5==WP["sig_tezca"] && !Gacha.Pool(db,5).Contains(CH["kemmet"]),"until 20 Jan only Tezca's signature weapon banner is open; Kemmet's banners are hidden");
   GachaConfig.Clock=()=>new DateTime(2027,1,21,0,5,0);
-  Check(db.gacha.OpenBanners().Contains(kemB) && db.gacha.WeaponRateUp5==WP["sig_kemmet"] && !Gacha.Pool(db,5).Contains(CH["kemmet"]) && !Weapons.Pool(5).Contains(WP["sig_kemmet"]),"on 21 Jan it opens and the Fangforge features the Scales of the Last Hour");
+  ow=db.gacha.OpenWeaponBanners();
+  Check(db.gacha.OpenBanners().Contains(kemB) && ow.Count==2 && ow[0]==fK && ow[1]==fS && db.gacha.Featured5(fS)==null && Weapons.Pool(5).Contains(WP["sig_tezca"]) && !Weapons.Pool(5).Contains(WP["sig_kemmet"]),"on 21 Jan Kemmet's banner and his signature weapon banner open beside the standard Fangforge, and Tezca's claws join its pool");
+  // the standard Fangforge never featured-rolls and never spends or wipes a guarantee won on a signature banner
+  var wps=new PitySave{bannerId="weapons",guaranteed=true}; var wr2=new System.Random(4); bool keptG=true, sigOnStd=false;
+  for(int k=0;k<200;k++){ wps.pity5=db.gacha.weaponHardPity-1; bool ft; var w=Weapons.Roll(fS,wps,wr2,out ft); if(!wps.guaranteed) keptG=false; if(w==WP["sig_kemmet"]) sigOnStd=true; }
+  bool fk2; WeaponData gw;
+  Check(keptG && !sigOnStd && wps.pity5==0, "200 standard 5-stars keep the guarantee and never give Kemmet's Scales");
+  wps.pity5=db.gacha.weaponHardPity-1; gw=Weapons.Roll(fK,wps,wr2,out fk2);
+  Check(gw==WP["sig_kemmet"] && fk2 && !wps.guaranteed,"then the guarantee pays out on Kemmet's signature banner");
   GachaConfig.Clock=()=>new DateTime(2027,2,18,0,5,0);
-  Check(!db.gacha.OpenBanners().Contains(kemB) && Gacha.Pool(db,5).Contains(CH["kemmet"]) && db.gacha.WeaponRateUp5==null,"after 17 Feb it closes and Kemmet joins the standard banner");
-  db.gacha.banners.Remove(kemB); CH["kemmet"].limited=false; WP["sig_kemmet"].inGachaPool=true;
+  ow=db.gacha.OpenWeaponBanners();
+  Check(!db.gacha.OpenBanners().Contains(kemB) && Gacha.Pool(db,5).Contains(CH["kemmet"]) && ow.Count==1 && ow[0]==fS && Weapons.Pool(5).Contains(WP["sig_kemmet"]) && db.gacha.WeaponRateUp5==null,"after 17 Feb both close: Kemmet joins the standard banner and the Scales the standard Fangforge");
+  db.gacha.banners.Remove(kemB); db.gacha.weaponBanners=new List<WeaponBannerData>(); CH["kemmet"].limited=false; WP["sig_kemmet"].inGachaPool=true;
   db.gacha.banners.Remove(dawnB); GachaConfig.Clock=()=>DateTime.Now; CH["tezca"].limited=false; WP["sig_tezca"].inGachaPool=true; }
 { // the Armory: duplicates stay as copies, forging, Temper Stones, melding
   var AS=Game.Save; AS.weapons.Clear(); AS.forgeEmbers=0; AS.temper3=AS.temper4=AS.temper5=0;

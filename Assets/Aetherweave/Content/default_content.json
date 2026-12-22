@@ -10176,8 +10176,7 @@
    ],
    "limited": true,
    "startDate": "2027-01-21",
-   "endDate": "2027-02-17",
-   "weapon": "sig_kemmet"
+   "endDate": "2027-02-17"
   },
   {
    "id": "std",
@@ -14384,5 +14383,45 @@
   "In Duskwood you freed Griff, then found Ishan charting the world's threads inside a great brass orrery. Freed at last, he told you the Moth Weaver means to tie every thread to his Loom, starting where the roots run deepest: the Wyrmroot Hollows. You are heading down.",
   "Deep in the Wyrmroot you freed Marrek and won Hildergrant back from a rigged wager. Hildergrant listened while he was bound: the Loom of Night hangs in the moon's shadow, and that is where the Moth Weaver will tie the last knot. The silk stair climbs into the night sky.",
   "You climbed the Loom of Night, freed Brannoc and faced the Moth Weaver. The Loom shattered, the threads went home, and under the cracked mask was Morrow, Bartholomew's tired old apprentice. Bartholomew has taken him home to be rewoven. For now, the world's threads hold, and your heroes are free."
+ ],
+ "weaponBanners": [
+  {
+   "id": "forge_tezca",
+   "name": "Sunfang Forge",
+   "subtitle": "Limited · Tezca's signature",
+   "limited": true,
+   "startDate": "",
+   "endDate": "2027-01-20",
+   "featured5": "sig_tezca",
+   "featured4": [
+    "sig_griff",
+    "g_wolfsteel",
+    "g_oakheart"
+   ]
+  },
+  {
+   "id": "forge_kemmet",
+   "name": "Forge of the Last Hour",
+   "subtitle": "Limited · Kemmet's signature",
+   "limited": true,
+   "startDate": "2027-01-21",
+   "endDate": "2027-02-17",
+   "featured5": "sig_kemmet",
+   "featured4": [
+    "sig_noct",
+    "sig_ishan",
+    "sig_lumen"
+   ]
+  },
+  {
+   "id": "fangforge",
+   "name": "Fangforge Armory",
+   "subtitle": "Standard · Permanent",
+   "limited": false,
+   "startDate": "2027-01-21",
+   "endDate": "",
+   "featured5": "",
+   "featured4": []
+  }
  ]
 }
