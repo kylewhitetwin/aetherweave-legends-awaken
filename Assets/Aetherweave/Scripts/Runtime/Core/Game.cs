@@ -308,6 +308,13 @@ namespace Aetherweave
             p.form = form.id;
             SwapForm(Save.team, card, form.id);
             if (Save.presets != null) foreach (var pr in Save.presets) if (pr != null) SwapForm(pr.members, card, form.id);
+            // the farm: a plot he tends stays his, as the form he shows now
+            if (Save.farmPlots != null)
+                foreach (var fp in Save.farmPlots)
+                {
+                    var tc = fp == null || string.IsNullOrEmpty(fp.tender) ? null : DB.Character(fp.tender);
+                    if (tc != null && tc.FormGroup == card) fp.tender = form.id;
+                }
             Commit();
             return true;
         }
@@ -362,6 +369,12 @@ namespace Aetherweave
             if (h != null) return h;
             h = new HeroSave { id = id };
             var c = DB.Character(id);
+            // a card that already shows a form keeps showing it when a new form joins (the player switches on the hero page)
+            if (c != null && Save.formPicks != null && !Save.formPicks.Exists(x => x.card == c.FormGroup))
+            {
+                var shown = ActiveForm(c.FormGroup);
+                if (shown != null) Save.formPicks.Add(new FormPick { card = c.FormGroup, form = shown.id });
+            }
             if (c != null)
                 foreach (var f in OwnedForms(c.FormGroup)) { var o = Owned(f.id); if (o != null && (o.bond > h.bond || (o.bond == h.bond && o.bondPoints > h.bondPoints))) { h.bond = o.bond; h.bondPoints = o.bondPoints; } }
             Save.heroes.Add(h);

@@ -785,10 +785,11 @@ namespace Aetherweave
 
         void BondTab(RectTransform p, HeroSave h)
         {
-            int bond = h != null ? h.bond : 0;
+            int cap = h != null ? Game.BondCap(h.id) : 5;   // 10 for an older form
+            int bond = h != null ? Mathf.Min(h.bond, cap) : 0;
             var row = Widgets.Row(p, 44, 18);
-            UI.Hearts(row, bond, 5, 34);
-            var bt = UI.Text(row, "Bond " + bond + " / 5" + (h != null && bond < 5 ? "   <size=22><color=#cbb99e>" + h.bondPoints + "/100 to next</color></size>" : ""), 28, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            UI.Hearts(row, bond, cap, 34);
+            var bt = UI.Text(row, "Bond " + bond + " / " + cap + (h != null && bond < cap ? "   <size=22><color=#cbb99e>" + h.bondPoints + "/100 to next</color></size>" : ""), 28, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UI.Size(bt, 600, 44);
             var note = UI.Text(p, "Bond grows when " + c.ShortName + " fights in your team, when you chat on the home screen, or with gifts. Each level adds " + Mathf.RoundToInt(Game.DB.battle.bondBonus * 100) + "% to all stats and opens new story episodes.", 22, UI.Mute, TextAnchor.UpperLeft);
             UI.Size(note, -1, 64);

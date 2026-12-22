@@ -57,7 +57,7 @@ namespace Aetherweave.EditorTools
                 if (d.StartsWith(PrivateDir + "/", StringComparison.Ordinal)) leaks.Add(d);
             if (leaks.Count > 0)
             {
-                Restore(false);
+                Restore();   // nothing was moved: this puts the private heroes and banners back in the database
                 throw new Exception("The build still depends on private content: " + string.Join(", ", leaks.ToArray()));
             }
             Directory.CreateDirectory("Temp");
