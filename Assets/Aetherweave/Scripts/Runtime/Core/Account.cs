@@ -120,7 +120,8 @@ namespace Aetherweave
 
         public static bool UseDrink()
         {
-            if (S.staminaDrinks <= 0) return false;
+            if (S.staminaDrinks <= 0 || Farm.StaminaItemsLeft() <= 0) return false;   // 3 stamina items a day, shared with Chileatole
+            Farm.CountStaminaItem();
             S.staminaDrinks--;
             Add(DB.shop != null ? DB.shop.staminaDrink : 60);
             Game.Commit();

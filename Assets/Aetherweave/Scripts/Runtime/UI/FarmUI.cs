@@ -1,0 +1,190 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Aetherweave
+{
+    /// <summary>The farm's windows shared by every screen: the palace kitchen (cook), the Tianguis (sell crops, buy
+    /// seeds) and feeding a hero a dish (the hero's Stats tab and Account > Inventory, in place of Wild Tonics).</summary>
+    public static class FarmUI
+    {
+        static Text Line(RectTransform m, string s, int size = 22, Color? c = null)
+        {
+            var t = UI.Text(m, s, size, c ?? UI.Ink, TextAnchor.MiddleLeft);
+            UI.Size(t, -1, size + 14);
+            return t;
+        }
+
+        static void Close(RectTransform m)
+        {
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
+        }
+
+        public static string Ingredients(Farm.DishDef d)
+        {
+            var parts = new List<string>();
+            for (int k = 0; k < d.need.Length; k++) parts.Add(d.count[k] + " " + Farm.Crop(d.need[k]).name.ToLowerInvariant());
+            return string.Join(", ", parts.ToArray());
+        }
+
+        public static string Effect(Farm.DishDef d)
+        {
+            if (d.stamina > 0) return "+" + d.stamina + " stamina";
+            if (d.gift) return "bond gift";
+            return "+" + d.exp.ToString("N0") + " EXP · +" + d.bond + " bond";
+        }
+
+        // ---------- the kitchen ----------
+
+        public static void Kitchen()
+        {
+            var m = GameRoot.I.Modal(1100);
+            GameRoot.ModalTitle(m, "Palace Kitchen");
+            GameRoot.ModalText(m, "Cook what the Chinampa Fields grow. " + (Farm.CookBatch > 1 ? "Up to " + Farm.CookBatch + " at a time." : "One at a time (bigger batches at account level 10)."), 22, UI.Mute);
+            foreach (var d in Farm.Dishes)
+            {
+                var dd = d;
+                var row = Widgets.Row(m, 66, 14);
+                int can = Farm.CanCook(d);
+                var t = UI.Text(row, "<b>" + d.name + "</b>  (" + Farm.Count(Farm.DishId(d.id)) + ")\n<size=18>" + Ingredients(d) + "  →  " + Effect(d) + "</size>", 22, UI.Ink, TextAnchor.MiddleLeft);
+                UI.Size(t, 700, 66);
+                int n = Mathf.Min(can, Farm.CookBatch);
+                var b = UI.Button(row, n > 1 ? "Cook ×" + n : "Cook", () =>
+                {
+                    int made = Farm.Cook(dd, Farm.CookBatch);
+                    if (made <= 0) return;
+                    AudioManager.I.Sfx("buff");
+                    GameRoot.I.Toast("Cooked " + made + " " + dd.name + ".");
+                    GameRoot.I.CloseModal(); Kitchen();
+                }, can > 0 ? BtnStyle.Gold : BtnStyle.Dark, 22);
+                UI.Size(b, 220, 60);
+                b.interactable = can > 0;
+            }
+            GameRoot.ModalText(m, Pantry(), 20, UI.Mute);
+            Close(m);
+        }
+
+        /// <summary>What's in the stores: crops you hold.</summary>
+        public static string Pantry()
+        {
+            var parts = new List<string>();
+            foreach (var c in Farm.Crops) { int n = Farm.Count(Farm.CropId(c.id)); if (n > 0) parts.Add(c.name + " " + n); }
+            return parts.Count == 0 ? "The stores are empty. Grow crops in the Chinampa Fields." : "In the stores: " + string.Join(" · ", parts.ToArray());
+        }
+
+        // ---------- the Tianguis ----------
+
+        public static void Tianguis(bool buying = false)
+        {
+            var m = GameRoot.I.Modal(1100);
+            GameRoot.ModalTitle(m, "Tianguis");
+            var tabs = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(tabs, "Sell crops", () => { GameRoot.I.CloseModal(); Tianguis(false); }, buying ? BtnStyle.Dark : BtnStyle.Gold, 22), 260, 58);
+            UI.Size(UI.Button(tabs, "Buy seeds", () => { GameRoot.I.CloseModal(); Tianguis(true); }, buying ? BtnStyle.Gold : BtnStyle.Dark, 22), 260, 58);
+            GameRoot.ModalText(m, "Gold: " + Game.Save.gold.ToString("N0"), 22, UI.Mute);
+            if (!buying)
+            {
+                int shown = 0;
+                foreach (var c in Farm.Crops)
+                {
+                    int have = Farm.Count(Farm.CropId(c.id));
+                    if (have <= 0) continue;
+                    shown++;
+                    var cc = c;
+                    var row = Widgets.Row(m, 60, 14);
+                    UI.Size(UI.Text(row, "<b>" + c.name + "</b>  ×" + have + "  ·  " + Farm.SellPrice(c) + " gold each", 22, UI.Ink, TextAnchor.MiddleLeft), 620, 60);
+                    UI.Size(UI.Button(row, "Sell 1", () => SellAndReopen(cc, 1), BtnStyle.Dark, 22), 160, 56);
+                    UI.Size(UI.Button(row, "Sell all", () => SellAndReopen(cc, have), BtnStyle.Gold, 22), 180, 56);
+                }
+                if (shown == 0) GameRoot.ModalText(m, "You have no crops to sell. The Chinampa Fields grow them.", 22, UI.Mute);
+            }
+            else
+            {
+                foreach (var c in Farm.Crops)
+                {
+                    if (c.rare) continue;
+                    var cc = c;
+                    var row = Widgets.Row(m, 60, 14);
+                    bool sale = Farm.SeedOnSale(c);
+                    int price = Farm.SeedPrice(c);
+                    string label = "<b>" + c.name + " seed</b>  (" + Farm.Count(Farm.SeedId(c.id)) + ")  ·  " + (sale ? price + " gold" : "from account level " + c.seedLevel);
+                    UI.Size(UI.Text(row, label, 22, sale ? UI.Ink : UI.Mute, TextAnchor.MiddleLeft), 620, 60);
+                    foreach (int n in new[] { 1, 5 })
+                    {
+                        int count = n;
+                        var b = UI.Button(row, "Buy " + n, () =>
+                        {
+                            if (!Farm.BuySeeds(cc.id, count)) return;
+                            AudioManager.I.Sfx("click");
+                            GameRoot.I.RefreshTopBar();
+                            GameRoot.I.CloseModal(); Tianguis(true);
+                        }, n == 1 ? BtnStyle.Dark : BtnStyle.Gold, 22);
+                        UI.Size(b, 160, 56);
+                        b.interactable = sale && Game.Save.gold >= price * n;
+                    }
+                }
+                GameRoot.ModalText(m, "Cacao, maguey and Metzxochitl seeds aren't sold: they come from bosses and events.", 20, UI.Mute);
+            }
+            Close(m);
+        }
+
+        static void SellAndReopen(Farm.CropDef c, int n)
+        {
+            int g = Farm.Sell(c.id, n);
+            if (g <= 0) return;
+            AudioManager.I.Sfx("coin");
+            GameRoot.I.RefreshTopBar();
+            GameRoot.I.Toast("+" + g.ToString("N0") + " gold");
+            GameRoot.I.CloseModal(); Tianguis(false);
+        }
+
+        // ---------- feeding a hero ----------
+
+        public static int DishCount()
+        {
+            int n = 0;
+            foreach (var d in Farm.Dishes) n += Farm.Count(Farm.DishId(d.id));
+            return n;
+        }
+
+        public static void Feed(HeroSave h, Action after)
+        {
+            var c = h != null ? Game.DB.Character(h.id) : null;
+            if (c == null) return;
+            var m = GameRoot.I.Modal(1000);
+            GameRoot.ModalTitle(m, "Feed " + c.ShortName);
+            string fav; Farm.Favourite.TryGetValue(h.id, out fav);
+            var fd = Farm.Dish(fav);
+            GameRoot.ModalText(m, fd != null ? "His favourite: " + fd.name + " (double bond)." : "Pick a dish.", 22, UI.Mute);
+            int shown = 0;
+            foreach (var d in Farm.Dishes)
+            {
+                int have = Farm.Count(Farm.DishId(d.id));
+                if (have <= 0) continue;
+                shown++;
+                var dd = d;
+                bool isFav = d.id == fav;
+                var b = UI.Button(m, (isFav ? "★ " : "") + d.name + "  ×" + have + "   " + Effect(d), () =>
+                {
+                    int before = h.level;
+                    var res = Farm.Feed(h, dd);
+                    if (res == null)
+                    {
+                        GameRoot.I.Toast(dd.stamina > 0 ? "No more stamina items today (3 a day)." : c.ShortName + " can't take more of that.");
+                        return;
+                    }
+                    AudioManager.I.Sfx(isFav ? "heart" : "buff");
+                    GameRoot.I.Toast(res + (h.level > before ? "\n" + c.ShortName + " reached level " + h.level + "!" : ""));
+                    GameRoot.I.RefreshTopBar();
+                    GameRoot.I.CloseModal();
+                    if (after != null) after();
+                }, isFav ? BtnStyle.Gold : BtnStyle.Dark, 22);
+                UI.Size(b, -1, 62);
+            }
+            if (shown == 0) GameRoot.ModalText(m, "You have no dishes. Grow crops in the Chinampa Fields and cook them in the palace kitchen (3D Lodge).", 22, UI.Ink);
+            Close(m);
+        }
+    }
+}

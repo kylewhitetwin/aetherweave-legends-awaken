@@ -55,7 +55,7 @@ namespace Aetherweave
         public List<ShopItem> items = new List<ShopItem>();
 
         [Header("Item effects")]
-        [Tooltip("EXP given by one Wild Tonic.")]
+        [Tooltip("EXP given by one Atole (Wild Tonics are now dishes; see Farm.cs).")]
         public int tonicXp = 400;
         [Tooltip("Bond points given by one Honey Treat (100 points = one bond level).")]
         public int treatBond = 60;

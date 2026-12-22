@@ -113,7 +113,9 @@ namespace Aetherweave.EditorTools
                 case ShopItemKind.Gems: return "Gives Aether Gems (Amount).";
                 case ShopItemKind.Gold: return "Gives gold (Amount).";
                 case ShopItemKind.SummonTicket: return "Gives Summon Tickets. One ticket pays for one summon on any banner.";
-                case ShopItemKind.XpTonic: return "Gives Wild Tonics. Each gives " + db.shop.tonicXp + " EXP, used on a hero's Stats tab.";
+                case ShopItemKind.XpTonic: return "Gives Atole (dishes replaced Wild Tonics): 400 EXP each, fed on a hero's Stats tab.";
+                case ShopItemKind.FarmSeeds: return "Gives everyday seeds for the Chinampa Fields (maize, beans, squash, chili, tule reeds).";
+                case ShopItemKind.RareSeeds: return "Gives rare seeds for the Chinampa Fields (cacao, maguey, Metzxochitl).";
                 case ShopItemKind.BondTreat: return "Gives Honey Treats. Each gives " + db.shop.treatBond + " bond, given at the lodge (Interact).";
                 case ShopItemKind.FangCrystal: return "Fang Crystals pay for the Fangforge weapon banner.";
                 case ShopItemKind.Moonglint: return "Moonglints: the hero summon rebate currency, traded for tickets and Fang Crystals.";

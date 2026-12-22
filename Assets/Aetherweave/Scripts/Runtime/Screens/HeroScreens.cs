@@ -573,16 +573,10 @@ namespace Aetherweave
                 UI.Size(note, 700, 60);
                 var items = Widgets.Row(p, 64, 16);
                 bool atMax = h.level >= cfg.maxLevel;
-                var tonic = UI.Button(items, "Use Wild Tonic  (" + Game.Save.tonics + ")", () =>
-                {
-                    int before = h.level;
-                    if (!Shop.UseTonic(h)) return;
-                    AudioManager.I.Sfx("buff");
-                    GameRoot.I.Toast("+" + Game.DB.shop.tonicXp + " EXP" + (h.level > before ? ". " + c.ShortName + " reached level " + h.level + "!" : ""));
-                    Rebuild();
-                }, BtnStyle.Dark, 22);
+                int dishes = FarmUI.DishCount();
+                var tonic = UI.Button(items, "Feed a dish  (" + dishes + ")", () => FarmUI.Feed(h, Rebuild), BtnStyle.Dark, 22);   // dishes replaced Wild Tonics
                 UI.Size(tonic, 300, 60);
-                tonic.interactable = Game.Save.tonics > 0 && h.level < cfg.maxLevel && Game.DB.shop != null;
+                tonic.interactable = dishes > 0;
                 TutorialCoach.Mark("hero_tonic", tonic);
                 if (atMax)
                 {
@@ -593,10 +587,10 @@ namespace Aetherweave
                 }
                 else if (Game.DB.shop != null)
                 {
-                    var tn = UI.Text(items, "+" + Game.DB.shop.tonicXp + " EXP each · " + Mathf.Max(0, cfg.XpNeed(h.level) - h.xp) + " EXP to the next level", 22, UI.Mute);
+                    var tn = UI.Text(items, "Atole +400 EXP, bigger dishes more · " + Mathf.Max(0, cfg.XpNeed(h.level) - h.xp) + " EXP to the next level", 22, UI.Mute);
                     UI.Size(tn, 560, 60);
                 }
-                if (Game.Save.tonics == 0)
+                if (dishes == 0)
                 {
                     var sh = UI.Button(items, "Shop", () => GameRoot.I.Navigate(ScreenId.Shop), BtnStyle.Ghost, 22);
                     if (!Unlocks.Has(Feature.Shop)) sh.gameObject.SetActive(false);

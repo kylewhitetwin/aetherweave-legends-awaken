@@ -108,12 +108,12 @@ namespace Aetherweave
                 beats =
                 {
                     Fanfare(Feature.LevelUp),
-                    Act(() => { S.tonics += 6; S.gold += 2000; Game.Commit(); GameRoot.I.Toast("+6 Wild Tonics · +2,000 gold"); }),
-                    Say("The stallholders wouldn't let us leave without these. Six Wild Tonics and 2,000 gold, for saving the market."),
+                    Act(() => { Farm.Add(Farm.DishId("atole"), 6); Farm.GiveSeedBag(10); S.gold += 2000; Game.Commit(); GameRoot.I.Toast("+6 Atole · +10 seeds · +2,000 gold"); }),
+                    Say("The stallholders wouldn't let us leave without these. Six cups of Atole, a bag of seeds and 2,000 gold, for saving the market."),
                     Tap("nav_Heroes", "Heroes grow stronger with every level. Open Heroes."),
                     Tap("hero_pip", "Pip fought with a broom. Let's start with him."),
-                    Tap("hero_tonic", "A Wild Tonic gives 400 EXP. Use one on Pip. Train does the same for gold."),
-                    Say("Each level raises HP, ATK, DEF and SPD. The first clear of a stage gives double EXP. Share the other Tonics with the team whenever you like."),
+                    Tap("hero_tonic", "A cup of Atole gives 400 EXP. Tap here, then pick Atole to feed Pip. Train does the same for gold."),
+                    Say("Each level raises HP, ATK, DEF and SPD. The first clear of a stage gives double EXP. Share the other Atole with the team whenever you like."),
                 }
             });
             // 3. after 1-2: the beginner banner, the open banners, then Build Team
@@ -611,7 +611,7 @@ namespace Aetherweave
             new[] { "Campaign", "Each stage you clear mends a thread and can open a new feature. A first clear pays gems and double hero EXP." },
             new[] { "Summoning", "100 Aether Gems or one Summon Ticket a summon, 1,000 for ten. A 4-star at least every 10 summons, a 5-star by summon 50. On a limited banner, a 5-star has a 50% chance to be the featured hero; if not, the next one is. Every summon leaves Moonglints for the rebate exchange." },
             new[] { "Weapons", "The Fangforge forges weapons with Fang Crystals. A signature weapon fits only its own hero. A class weapon fits any hero of its class, and Specialists can use any class weapon. Equip them on the hero page's Stats tab." },
-            new[] { "Levels", "Wild Tonics give 400 EXP; Train spends gold for a level. Heroes go up to level 40." },
+            new[] { "Levels", "Dishes give EXP (Atole 400, more for bigger dishes); Train spends gold for a level. Heroes go up to level 40." },
         };
 
         public static void ShowCodex() { ShowCodex(null); }

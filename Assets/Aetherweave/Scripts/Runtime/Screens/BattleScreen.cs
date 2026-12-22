@@ -1432,6 +1432,8 @@ namespace Aetherweave
                 notes.Add("<color=#ffc54a>★</color> Win    " + (noFalls ? "<color=#ffc54a>★</color>" : "<color=#6a5a4a>★</color>") + " No hero knocked out    " + (quick ? "<color=#ffc54a>★</color>" : "<color=#6a5a4a>★</color>") + " Win within " + turnLimit + " turns" + (stars > bestBefore && bestBefore > 0 ? "   <color=#35c48d>New best!</color>" : ""));
                 if (starGems > 0) notes.Add("<color=#ffc54a>First 3 stars: +" + starGems + " Aether Gems</color>");
                 if (first) notes.Add("<color=#ffc54a>First clear!</color>");
+                var seedNote = Farm.StageSeeds(stage.isBoss, first);   // the Chinampa Fields' seeds
+                if (seedNote != null) notes.Add("<color=#9fe08a>" + seedNote + "</color>");
                 else if (gemsLeft >= 0) notes.Add(gems == 0 ? "Daily repeat gems used up" : gemsLeft + " gem repeats left today");
                 notes.Add("Account EXP +" + (20 + stage.level * 2) + (levelsUp > 0 ? "  <color=#35c48d>Account level " + Account.Level + "! Stamina refilled</color>" : ""));
                 if (first) foreach (var bs in Game.DB.bonusStories)

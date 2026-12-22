@@ -456,4 +456,38 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(dLow>dHigh*1.35f,"judged enemies take about +50% ("+(int)(dLow/30)+" vs "+(int)(dHigh/30)+" a cast)");
   Check(cfg.DescribeUltimate(CH["kemmet"].ultimate).Contains("judged"),"Kemmet's ultimate text explains the judgment");
 }
+// Chinampa Fields (farm): tonics become Atole, plots by account level, caps, harvest, feeding, stamina items, auto-assign, EXP a day
+{ var FS=Game.Save; FS.tonics=7; Farm.AfterLoad(FS);
+  Check(FS.tonics==0 && Farm.Count("dish:atole")>=7,"old Wild Tonics become Atole one for one ("+Farm.Count("dish:atole")+")");
+  FS.accountXp=0; Check(Farm.Unlocked(0)&&Farm.Unlocked(2)&&!Farm.Unlocked(3)&&!Farm.Unlocked(Farm.SunPlot),"3 plots at account level 1");
+  int needXp=0, need=Math.Max(1,db.accountXpBase); for(int l=1;l<25;l++){ needXp+=need; need+=db.accountXpStep; } FS.accountXp=needXp;
+  Check(Account.Level==25 && Farm.Unlocked(5) && !Farm.Unlocked(6),"account level 25 opens 6 plots (level "+Account.Level+")");
+  foreach(var id in new[]{"brannoc","bram","hildergrant","durgan","garrick","kesh","reyn","rowan"}) if(Game.Owned(id)==null) FS.heroes.Add(new HeroSave{id=id});
+  var maize=Farm.Crop("maize"); var maguey=Farm.Crop("maguey");
+  for(int i=0;i<Farm.PlotSlots;i++){ Farm.Plot(i).tender=""; Farm.Plot(i).crop=""; }
+  Check(Farm.Yield(0,maize)==7,"level 25: maize 6 +1 rich soil = 7 with no tender ("+Farm.Yield(0,maize)+")");
+  Farm.Assign(1,"brannoc"); Check(Farm.Yield(1,maize)==10,"Brannoc on maize: 6 +1 tender +2 specialty +1 soil = 10 ("+Farm.Yield(1,maize)+")");
+  Farm.Assign(0,"bram"); Farm.Assign(2,"durgan"); Check(Farm.Yield(1,maize)==11,"Bram next door adds Solar +1 (11) ("+Farm.Yield(1,maize)+")");
+  Farm.Assign(1,"durgan"); Farm.Assign(0,"garrick"); Farm.Assign(2,"kesh"); Farm.Assign(3,"reyn");
+  Check(Farm.Yield(1,maguey)==6,"stacked maguey bonuses stop at double the base ("+Farm.Yield(1,maguey)+")");
+  Farm.Assign(4,"rowan"); Check(Farm.Speed(1,maguey)<=0.5f+1e-4f,"growth is at most 50% faster ("+Farm.Speed(1,maguey)+")");
+  Check(Farm.Plot(0).tender=="garrick" && Farm.Plot(2).tender=="kesh","a hero tends one plot at a time");
+  Farm.Add("seed:maize",5); Check(Farm.Plant(1,"maize") && Farm.Growing(1) && !Farm.Ready(1),"planting takes a seed and starts growing");
+  Farm.Plot(1).readyAt=DateTime.UtcNow.Ticks-1; int had=Farm.Count("crop:maize"), want=Farm.Yield(1,maize); var haul=Farm.HarvestAll();
+  Check(haul.plots==1 && Farm.Count("crop:maize")>=had+want,"Harvest all picks the ready plot ("+haul.Summary().Replace("\n"," ")+")");
+  Check(Farm.Cook(Farm.Dish("atole"),1)==1,"the kitchen cooks Atole from maize");
+  var pip=Game.Owned("pip"); pip.level=1; pip.xp=0; pip.bond=0; pip.bondPoints=0; int at0=Farm.Count("dish:atole");
+  Check(Farm.Feed(pip,Farm.Dish("atole"))!=null && Farm.Count("dish:atole")==at0-1 && (pip.level>1||pip.xp>0) && pip.bondPoints==5,"Atole gives EXP and 5 bond");
+  Farm.Add("dish:alegria",1); int bp=pip.bondPoints; Farm.Feed(pip,Farm.Dish("alegria")); Check(pip.bondPoints-bp==db.shop.treatBond,"Alegría is Pip's favourite: half a Honey Treat, doubled ("+(pip.bondPoints-bp)+")");
+  FS.staminaDay=""; FS.staminaUses=0; Farm.Add("dish:chileatole",5); int ok=0; for(int k=0;k<5;k++) if(Farm.Feed(pip,Farm.Dish("chileatole"))!=null) ok++;
+  FS.staminaDrinks=2; Check(ok==3 && !Account.UseDrink(),"3 stamina items a day, Chileatole and Stamina Drinks together");
+  Farm.AutoAssign(); int crew=0; for(int i=0;i<Farm.PlotSlots;i++) if(Farm.Unlocked(i)&&Farm.Plot(i).tender!="") crew++;
+  Check(crew==6,"Auto-assign fills every open plot ("+crew+")");
+  // EXP a day: 6 plots of the three sisters (one tender each), checked at 8:00, 14:00 and 20:00, cooked into Milpa Stew
+  float sq=Farm.Crop("squash").hours, gaps=0; int rounds=0; foreach(var g in new[]{6f,6f,12f}) { if(g>=sq) rounds++; }
+  int perRound=0; for(int i=0;i<6;i++){ var cr=Farm.Crop(i%3==0?"maize":i%3==1?"beans":"squash"); perRound+=Farm.Yield(i,cr); }
+  float expDay=rounds*perRound/6f*2500f/1f; Console.WriteLine("farm EXP a day with 6 plots (milpa, 3 checks): about "+(int)expDay);
+  Check(expDay>20000 && expDay<70000,"the farm gives about one hero a day at 6 plots (20k-70k EXP)");
+  for(int i=0;i<Farm.PlotSlots;i++){ Farm.Plot(i).tender=""; Farm.Plot(i).crop=""; } FS.accountXp=0;
+}
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

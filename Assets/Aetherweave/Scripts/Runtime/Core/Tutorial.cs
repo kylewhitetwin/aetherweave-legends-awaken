@@ -19,12 +19,12 @@ namespace Aetherweave
         /// <summary>The unlock order. Stages are campaign stage ids; clearing the stage opens the feature.</summary>
         public static readonly Rule[] Rules =
         {
-            new Rule { feature = Feature.LevelUp, stage = "1-1", name = "Level up", icon = "heroes", desc = "Give heroes Wild Tonics, or Train them with gold, on the hero page's Stats tab." },
+            new Rule { feature = Feature.LevelUp, stage = "1-1", name = "Level up", icon = "heroes", desc = "Feed heroes dishes like Atole, or Train them with gold, on the hero page's Stats tab." },
             new Rule { feature = Feature.Summon, stage = "1-2", name = "Summon", icon = "summon", scene = "tut_summon", desc = "Call new heroes on the banners. Your first ten summons are free." },
             new Rule { feature = Feature.BuildTeam, stage = "1-2", name = "Build Team", icon = "team", desc = "Choose your five heroes under Heroes > Build Team, or let Auto pick the strongest." },
             new Rule { feature = Feature.Weapons, stage = "1-3", name = "Fangforge and weapons", icon = "shop_armory", scene = "tut_forge", desc = "Forge weapons with Fang Crystals in Summon, and equip them on the Stats tab." },
             new Rule { feature = Feature.Skills, stage = "1-4", name = "Move levels", icon = "ev_story", scene = "tut_skills", desc = "Level Attack, Skill and Ultimate with Wildlore Scrolls on the hero page's Skills tab." },
-            new Rule { feature = Feature.Shop, stage = "1-6", name = "Shop", icon = "nav_shop", scene = "tut_camp", desc = "Tickets, Tonics, scrolls, Totems and daily deals." },
+            new Rule { feature = Feature.Shop, stage = "1-6", name = "Shop", icon = "nav_shop", scene = "tut_camp", desc = "Tickets, Atole and seeds, scrolls, Totems and daily deals." },
             new Rule { feature = Feature.Login, stage = "1-6", name = "Daily login", icon = "login", scene = "tut_camp", desc = "Log in each day for gems and Fang Crystals." },
             new Rule { feature = Feature.Interact, stage = "1-6", name = "Interact", icon = "nav_heroes", scene = "tut_camp", desc = "Visit heroes at the lodge (Heroes > Interact) to raise their bond." },
             new Rule { feature = Feature.Events, stage = "1-6", name = "Dawnfeather Festival", icon = "nav_events", scene = "tut_events", desc = "The festival is open under Events: limited-time stories with missions, a store and a mini-game." },

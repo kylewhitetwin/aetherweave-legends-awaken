@@ -85,6 +85,7 @@ namespace Aetherweave
                 changed = true;
             }
             if (FixCostumes()) changed = true;
+            if (Farm.AfterLoad(Save)) changed = true;   // Wild Tonics become Atole
             if (changed) Commit();
         }
 

@@ -467,6 +467,7 @@ namespace Aetherweave
             // the treat stall (front of the north-east stall) and the dice table
             AddAct("Buy Honey Treats", new Vector3(39.9f, 0f, 10f), 1.8f, () => ShowTreatStall());
             AddAct("Play dice", new Vector3(27f, 0f, -24f), 2.6f, () => ShowDice());
+            BuildFarmActs();   // the farm, the kitchen, the Tianguis (LodgeCityFarm.cs)
             // seats: the dice table's stools
             for (int k = 0; k < 3; k++)
             {
