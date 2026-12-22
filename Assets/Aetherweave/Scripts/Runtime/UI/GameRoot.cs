@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D, ThirdPerson }
+    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D, CampaignMap3D, CampaignBoard3D, Tactics, ThirdPerson }
 
     /// <summary>Base for every screen. Screens build their UI from code into <see cref="root"/>.</summary>
     public abstract class GameScreen
@@ -23,7 +23,7 @@ namespace Aetherweave
         public virtual bool LockModals { get { return false; } }
         public virtual void OnClose() { }
         public virtual void Update() { }
-        public void Rebuild() { UI.Clear(root); Build(); }
+        public virtual void Rebuild() { UI.Clear(root); Build(); }
     }
 
     /// <summary>
@@ -40,7 +40,7 @@ namespace Aetherweave
         /// <summary>Battle Map Lab: "mapId|0" or "mapId|1" (boss) opens the 3D prototype on that map.</summary>
         public const string PreviewMapKey = "aw.preview.map3d";
 
-        RectTransform canvasRoot, screenLayer, topBar, overlayLayer, modalLayer, toastLayer;
+        RectTransform canvasRoot, screenLayer, topBar, overlayLayer, modalLayer, toastLayer, loadLayer;
         GameScreen current;
         public ScreenId CurrentId { get; private set; }
         public StoryPlayer Story { get; private set; }
@@ -194,6 +194,7 @@ namespace Aetherweave
             overlayLayer = UI.Fill(UI.Node("Overlays", canvasRoot));
             modalLayer = UI.Fill(UI.Node("Modals", canvasRoot));
             toastLayer = UI.Fill(UI.Node("Toasts", canvasRoot));
+            loadLayer = UI.Fill(UI.Node("Loading", canvasRoot));   // the loading card covers everything, top bar too
             // the tutorial's spotlight and guide sit above everything except tap ripples
             go.AddComponent<TutorialCoach>().Build(canvasRoot);
 
@@ -305,14 +306,14 @@ namespace Aetherweave
             gemsText = Segment(strip.transform, UI.GemIcon, UI.Aether, out gemSeg);
             var gBtn = gemSeg.gameObject.AddComponent<Button>();
             gBtn.transition = Selectable.Transition.None;
-            gBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
+            gBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (Game.Save.gems > 99999) Toast("Aether Gems  " + Game.Save.gems.ToString("N0")); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
             LongPress.Add(gemSeg, () => CurrencyTip(gemSeg, "Aether Gems · " + Game.Save.gems.ToString("N0")));
             Divider(strip.transform);
             RectTransform goldSeg;
             goldText = Segment(strip.transform, UI.GoldIcon, UI.Gold, out goldSeg);
             var gdBtn = goldSeg.gameObject.AddComponent<Button>();
             gdBtn.transition = Selectable.Transition.None;
-            gdBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
+            gdBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (Game.Save.gold > 99999) Toast("Gold  " + Game.Save.gold.ToString("N0")); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
             LongPress.Add(goldSeg, () => CurrencyTip(goldSeg, "Gold · " + Game.Save.gold.ToString("N0")));
             // settings (sound lives inside): a drawn gear, in the old sound button's spot
             var gear = UI.Button(row, null, ShowSettings, BtnStyle.Dark);
@@ -439,26 +440,67 @@ namespace Aetherweave
             UI.Size(line, 2, UI.Phone ? 52 : 32);
         }
 
+        /// <summary>Owner screenshot: big amounts ran out of the top bar. Up to 99,999 in full; then 123.4K, 1.2M (tap for the full amount).</summary>
+        public static string Short(int n)
+        {
+            if (n <= 99999) return n.ToString("N0");
+            if (n < 1000000) return (Mathf.Floor(n / 100f) / 10f).ToString("0.0") + "K";
+            return (Mathf.Floor(n / 100000f) / 10f).ToString("0.0") + "M";
+        }
+
+        /// <summary>Owner screenshot: "Campaign" broke into "Campaig / n" (best fit shrinks text only to fit the height,
+        /// so a long word wraps). Each tab's label now stays on one line, made smaller until it fits the tab's width.</summary>
+        bool navFitted;
+        void FitNavLabels()
+        {
+            bool all = navButtons.Count > 0;
+            int shared = NavLabelSize;
+            foreach (var kv in navButtons)
+            {
+                if (kv.Key == ScreenId.Account || kv.Key == ScreenId.Home || kv.Value == null) continue;
+                var bt = kv.Value.GetComponentInChildren<Text>(true);
+                if (bt == null) continue;
+                float w = bt.rectTransform.rect.width;
+                if (w < 20f) { all = false; continue; }   // not laid out yet
+                bt.resizeTextForBestFit = false;
+                bt.horizontalOverflow = HorizontalWrapMode.Overflow;
+                bt.fontSize = NavLabelSize;
+                while (bt.fontSize > 12 && bt.preferredWidth > w) bt.fontSize--;
+                shared = Mathf.Min(shared, bt.fontSize);
+            }
+            // every tab uses the smallest size any of them needed, so the six labels match (owner, 21 Dec)
+            if (all)
+                foreach (var kv in navButtons)
+                {
+                    if (kv.Key == ScreenId.Account || kv.Key == ScreenId.Home || kv.Value == null) continue;
+                    var bt = kv.Value.GetComponentInChildren<Text>(true);
+                    if (bt != null) bt.fontSize = shared;
+                }
+            navFitted = all;
+        }
+
         public void RefreshTopBar()
         {
             if (Game.Save == null || gemsText == null) return;
-            gemsText.text = Game.Save.gems.ToString("N0");
+            gemsText.text = Short(Game.Save.gems);
             staminaText.text = StaminaLabel();
             Pin(staminaText);
             playerText.text = Game.Save.playerName + "\n<size=" + (UI.Phone ? 21 : 17) + "><color=#e3b341>Lv " + Account.Level + "</color></size>";
             var comp = Account.AvatarHero();
             avatar.sprite = comp != null ? comp.portrait : null;
             avatar.color = comp != null ? Color.white : Color.clear;
-            goldText.text = Game.Save.gold.ToString("N0");
+            goldText.text = Short(Game.Save.gold);
             Pin(gemsText); Pin(goldText);
+            FitNavLabels();
             // TEST MODE (remove before release): a red badge just under the top bar while it's on
             if (testBadge == null && topBar != null)
             {
                 var tb = UI.Image(topBar, new Color(0.78f, 0.12f, 0.1f, 0.95f), UI.Pill, "TestBadge");
                 testBadge = tb.rectTransform;
-                UI.Place(testBadge, new Vector2(0.5f, 0), new Vector2(0.5f, 1), new Vector2(0, -6), new Vector2(220, 36));
+                // owner screenshot: in the middle it covered the home speech bubble; now a small tag under the player plate
+                UI.Place(testBadge, new Vector2(0, 0), new Vector2(0, 0.5f), new Vector2(34, 0), new Vector2(150, 28));
                 tb.raycastTarget = false;
-                var tt = UI.Text(tb.transform, "TEST MODE", 20, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                var tt = UI.Text(tb.transform, "TEST MODE", 16, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
                 UI.Fill(tt.rectTransform); tt.raycastTarget = false;
             }
             if (testBadge != null) testBadge.gameObject.SetActive(TestMode.On);
@@ -493,7 +535,7 @@ namespace Aetherweave
             switch (id)
             {
                 case ScreenId.HeroDetail: case ScreenId.Team: case ScreenId.Interact: case ScreenId.InteractRoom: return ScreenId.Heroes;
-                case ScreenId.Event: case ScreenId.Tower: case ScreenId.Dungeon: return ScreenId.Events;
+                case ScreenId.Event: case ScreenId.Tower: case ScreenId.Dungeon: case ScreenId.CampaignBoard3D: return ScreenId.Events;
                 default: return id;
             }
         }
@@ -505,11 +547,25 @@ namespace Aetherweave
             Navigate(id);
         }
 
+        bool loadingNow;   // set while the loading card's build runs (that Navigate goes straight through)
+
         public void Navigate(ScreenId id, object arg = null)
         {
+            if (LoadingScreen.BeforeBuild && !loadingNow) return;   // a second tap while the card is up
+            // a battle started from a 3D map comes back to it (CampaignScreen.Return3D, in place of the screen the
+            // battle would go back to, Return3DFor: the Campaign, or the event); going anywhere but a battle or that map ends that
+            if (CampaignScreen.Return3D != ScreenId.Campaign && id == CampaignScreen.Return3DFor) id = CampaignScreen.Return3D;
+            else if (id != ScreenId.Battle && id != CampaignScreen.Return3D) CampaignScreen.Return3D = ScreenId.Campaign;
             // features open as the campaign goes on: a locked screen says which stage opens it
             var need = Unlocks.ForScreen(id, arg);
             if (need.HasValue && !Unlocks.Has(need.Value)) { Unlocks.Gate(need.Value); return; }
+            // the 3D screens build behind a loading card (LoadingScreen), so the old screen doesn't sit frozen
+            if (!loadingNow && LoadingScreen.For(id, arg) && !LoadingScreen.BeforeBuild)
+            {
+                var lid = id; var larg = arg;
+                StartCoroutine(LoadingScreen.Run(loadLayer, id, arg, () => { loadingNow = true; try { Navigate(lid, larg); } finally { loadingNow = false; } }));
+                return;
+            }
             if (current != null) current.OnClose();
             UI.Clear(screenLayer);
             CloseAllModals();
@@ -522,7 +578,13 @@ namespace Aetherweave
                 case ScreenId.Heroes: current = new HeroesScreen(); break;
                 case ScreenId.HeroDetail: current = new HeroDetailScreen((CharacterData)arg); break;
                 case ScreenId.Team: current = new TeamScreen(); break;
-                case ScreenId.Battle: current = arg is BattleRequest ? new BattleScreen((BattleRequest)arg) : new BattleScreen((StageData)arg); break;
+                case ScreenId.Battle:
+                {
+                    // owner, 21 Dec: real fights in 3D unless Settings > Battle view is 2D (BattleRequest from a stage too)
+                    var req = arg as BattleRequest ?? new BattleRequest { stage = arg as StageData };
+                    current = Battle3DScreen.Use3D(req) ? (GameScreen)new Battle3DScreen(req) : new BattleScreen(req);
+                    break;
+                }
                 case ScreenId.Events: current = new EventsScreen(); break;
                 case ScreenId.Event: current = new EventScreen((EventData)arg ?? Game.DB.ActiveEvent); break;
                 case ScreenId.Account: current = new AccountScreen(); break;
@@ -536,6 +598,9 @@ namespace Aetherweave
                 case ScreenId.Armory: current = new ArmoryScreen(); break;
                 case ScreenId.Lodge3D: current = new LodgeCityScreen(arg as CharacterData); break;
                 case ScreenId.ThirdPerson: current = new LodgeCityScreen(null, true); break;
+                case ScreenId.CampaignMap3D: current = new CampaignMapScreen(); break;
+                case ScreenId.Tactics: current = new TacticsScreen(); break;
+                case ScreenId.CampaignBoard3D: current = new PatolliScreen((EventData)arg ?? Game.DB.ActiveEvent); break;
             }
             // keep the phone awake through battles (Auto can run a long time without a touch)
             Screen.sleepTimeout = id == ScreenId.Battle || id == ScreenId.Battle3D ? SleepTimeout.NeverSleep : SleepTimeout.SystemSetting;
@@ -571,6 +636,19 @@ namespace Aetherweave
         }
 
         public bool ModalOpen { get { return modals.Count > 0; } }
+
+        /// <summary>The topmost modal's root, or null (a controller's cursor moves over its buttons).</summary>
+        public Transform TopModal { get { if (modals.Count == 0) return null; var m = modals.Peek(); return m != null ? m.transform : null; } }
+
+        /// <summary>The Back action, as the Escape key does it: a controller's B on a modal, or its Start button.</summary>
+        public void BackAction()
+        {
+            if (Story != null && Story.IsOpen) { Story.OnKey(KeyCode.Escape); return; }
+            if (GachaSequence.Busy && OverlayOpen) { GachaSequence.Back(); return; }
+            if (ModalOpen) { if (current == null || !current.LockModals) CloseModal(); return; }
+            if (Back()) return;
+            if (current != null) current.OnKey(KeyCode.Escape);
+        }
 
         /// <summary>A full-screen overlay (story scene, summon animation) is showing.</summary>
         public bool OverlayOpen { get { return overlayLayer != null && overlayLayer.childCount > 0; } }
@@ -738,23 +816,45 @@ namespace Aetherweave
             bool largeBefore = Settings.LargeText;
             var m = Modal(1500);
             ModalTitle(m, "Settings");
-            var cols = UI.Node("Columns", m);
-            UI.HLayout(cols, 40, 0, TextAnchor.UpperCenter);
-            var left = UI.Node("Left", cols); UI.VLayout(left, 10); UI.Size(left, 690, -1); UI.FitHeight(left);
-            var right = UI.Node("Right", cols); UI.VLayout(right, 10); UI.Size(right, 690, -1); UI.FitHeight(right);
+            // owner, 20 Dec: the panel grew taller than the screen and its buttons went out of reach. Now a fixed close X in
+            // the title bar, tabs down the left, and one short page at a time, so the panel always fits.
+            Action close = () =>
+            {
+                CloseModal();
+                if (Settings.LargeText != largeBefore) RefreshScreen();
+            };
+            var x = UI.Button(m, "X", () => close(), BtnStyle.Dark, 30);
+            x.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            UI.Place((RectTransform)x.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-28, -28), new Vector2(74, 74));
 
-            SettingsHeader(left, "Sound");
-            ToggleRow(left, "Sound", "Mutes all music and effects when off.", a.SoundOn, v => a.SoundOn = v);
-            SliderRow(left, "Music", a.MusicVolume, v => a.MusicVolume = v);
-            SliderRow(left, "Effects", a.SfxVolume, v => { a.SfxVolume = v; a.Sfx("click"); });
-            ToggleRow(left, "Hero voices", "Heroes speak their recorded lines. Off brings back the quiet text blips.", a.VoicesEnabled, v =>
+            const float pageH = 700f;
+            var body = UI.Node("Body", m);
+            UI.HLayout(body, 30, 0, TextAnchor.UpperLeft);
+            UI.Size(body, -1, pageH);
+            var tabs = UI.Node("Tabs", body); UI.VLayout(tabs, 12); UI.Size(tabs, 300, pageH);
+            var pagesNode = UI.Node("Pages", body); UI.Size(pagesNode, 1090, pageH);
+            string[] names = { "Sound", "Display", "Game", "3D Lodge", "Save data" };
+            var pages = new RectTransform[names.Length];
+            for (int i = 0; i < names.Length; i++)
+            {
+                pages[i] = UI.Fill(UI.Node(names[i], pagesNode));
+                UI.VLayout(pages[i], 10, 0, TextAnchor.UpperLeft);
+            }
+
+            // Sound
+            var pg = pages[0];
+            SettingsHeader(pg, "Sound");
+            ToggleRow(pg, "Sound", "Mutes all music and effects when off.", a.SoundOn, v => a.SoundOn = v);
+            SliderRow(pg, "Music", a.MusicVolume, v => a.MusicVolume = v);
+            SliderRow(pg, "Effects", a.SfxVolume, v => { a.SfxVolume = v; a.Sfx("click"); });
+            ToggleRow(pg, "Hero voices", "Heroes speak their recorded lines. Off brings back the quiet text blips.", a.VoicesEnabled, v =>
             {
                 a.VoicesEnabled = v;
                 var who = Account.AvatarHero();
                 if (v && who != null) VoiceLines.Play(who, "tap1");
             });
             float lastVoice = 0;
-            SliderRow(left, "Voice volume", a.VoiceVolume, v =>
+            SliderRow(pg, "Voice volume", a.VoiceVolume, v =>
             {
                 a.VoiceVolume = v;
                 if (Time.unscaledTime - lastVoice < 0.6f) return; // a sample now and then while dragging
@@ -762,28 +862,46 @@ namespace Aetherweave
                 var who = Account.AvatarHero();
                 if (who != null) VoiceLines.Play(who, "tap1");
             });
-            SettingsHeader(left, "Display");
-            ToggleRow(left, "Large text", "Bigger text on every screen.", Settings.LargeText, v => Settings.LargeText = v);
-            ToggleRow(left, "Battery saver", "Runs at 30 frames a second instead of 60.", Settings.BatterySaver, v => Settings.BatterySaver = v);
-            ToggleRow(left, "Tap effect", "A gold ripple wherever you touch.", Settings.TapEffect, v => Settings.TapEffect = v);
-            SettingsHeader(left, "Summons");
-            CycleRow(left, "Summon intros", "Each hero's own cinematic when you summon him (4- and 3-star repeats skip it). Skip jumps to his name card.", new[] { "Always", "New heroes only", "Off" }, Settings.SummonIntros, v => Settings.SummonIntros = v);
 
+            // Display
+            pg = pages[1];
+            SettingsHeader(pg, "Display");
+            ToggleRow(pg, "Large text", "Bigger text on every screen.", Settings.LargeText, v => Settings.LargeText = v);
+            ToggleRow(pg, "Battery saver", "Runs at 30 frames a second instead of 60.", Settings.BatterySaver, v => Settings.BatterySaver = v);
+            ToggleRow(pg, "Tap effect", "A gold ripple wherever you touch.", Settings.TapEffect, v => Settings.TapEffect = v);
+
+            // Game: summons, battle, phone and (for now) testing
+            pg = pages[2];
             bool android = Application.platform == RuntimePlatform.Android;
-            SettingsHeader(right, "Phone");
-            ToggleRow(right, "Vibration", android ? "Buzz on hits, ultimates, 5-stars and taps." : "Works on Android phones.", Settings.Vibration, v => { Settings.Vibration = v; if (v) Haptics.Big(); });
-            ToggleRow(right, "Notifications", android ? "Stamina full, new day, event ending." : "Works on Android phones.", Settings.Notifications, v => Settings.Notifications = v);
-            // Save data is set apart: a red-trimmed tablet with a warning glyph
-            SettingsHeader(right, "Battle");
-            ToggleRow(right, "Ultimate videos", "Every hero's ultimate plays its own video. Skip cuts it short.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
+            SettingsHeader(pg, "Summons");
+            CycleRow(pg, "Summon intros", "Each hero's own cinematic when you summon him (4- and 3-star repeats skip it). Skip jumps to his name card.", new[] { "Always", "New heroes only", "Off" }, Settings.SummonIntros, v => Settings.SummonIntros = v);
+            SettingsHeader(pg, "Battle");
+            ToggleRow(pg, "Reduce motion", "Softer battles: no white flashes, faint screen cracks, little shaking, steady camera and no hit freezes.", Settings.ReduceMotion, v => Settings.ReduceMotion = v);
+            ToggleRow(pg, "3D battles", "Fights take place in a 3D arena with the heroes on cards. Off: the 2D battle screen (lighter on older phones).", Settings.Battle3D, v => Settings.Battle3D = v);
+            ToggleRow(pg, "Ultimate videos", "Each hero's ultimate video plays the first time he uses it in a mission. Skip cuts it short.", Settings.UltimateVideos, v => Settings.UltimateVideos = v);
+            SettingsHeader(pg, "Phone");
+            ToggleRow(pg, "Vibration", android ? "Buzz on hits, ultimates, 5-stars and taps." : "Works on Android phones.", Settings.Vibration, v => { Settings.Vibration = v; if (v) Haptics.Big(); });
+            ToggleRow(pg, "Notifications", android ? "Stamina full, new day, event ending." : "Works on Android phones.", Settings.Notifications, v => Settings.Notifications = v);
             // TEST MODE (remove before release)
-            SettingsHeader(right, "Testing");
-            ToggleRow(right, "Test mode", "Unlimited gems, gold, tickets, Fang Crystals, Forge Embers, scrolls, tomes, tonics and lodge hearts. Unticking puts your real amounts back. Removed in the final game.", TestMode.On, v => { TestMode.Set(v); RefreshTopBar(); });
-            SettingsHeader(right, "3D Lodge");
-            CycleRow(right, "Graphics quality", "Building detail, shadows and city life in the 3D Lodge. Lower it if your phone runs warm or slow.", new[] { "Low", "Medium", "High" }, Settings.LodgeQuality, v => Settings.LodgeQuality = v);
-            ToggleRow(right, "Head bob", "The view bobs gently as you walk in the 3D Lodge.", Settings.HeadBob, v => Settings.HeadBob = v);
-            var gap = UI.Node("Gap", right); UI.Size(gap, -1, 20);
-            var save = UI.Panel(right, new Color(0.13f, 0.06f, 0.05f, 0.96f));
+            SettingsHeader(pg, "Testing");
+            ToggleRow(pg, "Test mode", "Unlimited gems, gold, tickets, Fang Crystals, Forge Embers, scrolls, tomes, tonics and lodge hearts, every hero recruited, and everything unlocked at once: features, campaign stages, event missions, tower floors, bond stories and frames. Unticking puts your real amounts, heroes and locks back. Removed in the final game.", TestMode.On, v =>
+            {
+                TestMode.Set(v);
+                // the screen behind the settings shows its locks at once (the 3D screens and battles pick it up when next opened)
+                var id = CurrentId;
+                if (id != ScreenId.Battle && id != ScreenId.Battle3D && id != ScreenId.Lodge3D && id != ScreenId.CampaignMap3D && id != ScreenId.CampaignBoard3D && id != ScreenId.Tactics) RefreshScreen(); else RefreshTopBar();
+            });
+
+            // 3D Lodge
+            pg = pages[3];
+            SettingsHeader(pg, "3D Lodge");
+            CycleRow(pg, "Graphics quality", "Building detail, shadows and city life in the 3D Lodge. Lower it if your phone runs warm or slow.", new[] { "Auto", "Low", "Medium", "High" }, Settings.AutoQuality ? 0 : Settings.LodgeQuality + 1,
+                v => { if (v == 0) Settings.AutoQuality = true; else Settings.LodgeQuality = v - 1; });
+            ToggleRow(pg, "Head bob", "The view bobs gently as you walk in the 3D Lodge.", Settings.HeadBob, v => Settings.HeadBob = v);
+
+            // Save data: set apart, a red-trimmed tablet with a warning glyph
+            pg = pages[4];
+            var save = UI.Panel(pg, new Color(0.13f, 0.06f, 0.05f, 0.96f));
             UI.Trim(save, UI.BannerRed);
             save.raycastTarget = false;
             var sv = UI.VLayout(save, 10, 0); sv.padding = new RectOffset(22, 22, 12, 18);
@@ -797,17 +915,25 @@ namespace Aetherweave
             var warn = UI.Image(irow, UI.BannerRed, UI.Diamond, "Warning"); UI.Size(warn, 44, 44);
             var bang = UI.Text(warn.transform, "!", 30, UI.Parchment, TextAnchor.MiddleCenter, true, FontStyle.Bold); UI.Fill(bang.rectTransform);
             var info = UI.Text(irow, "Progress is saved on this device only. Uninstalling the game or clearing its data erases it. Make a backup code and keep it somewhere safe, like a notes app or an email to yourself.", 20, UI.Ink, TextAnchor.MiddleLeft);
-            UI.Size(info, 560, 104);
+            UI.Size(info, 900, 104);
             var brow = UI.Node("Backup", save.transform); UI.HLayout(brow, 14, 0); UI.Size(brow, -1, 70);
             UI.Size(UI.Button(brow, "Back up progress", () => { CloseModal(); MakeBackup(); }, BtnStyle.Gold, 24), 300, 66);
             UI.Size(UI.Button(brow, "Restore from backup", () => { CloseModal(); RestoreBackup(); }, BtnStyle.Dark, 24), 300, 66);
 
-            var row = ButtonRow(m);
-            UI.Size(UI.Button(row, "Done", () =>
+            // the tabs: the open one in gold; it opens on Sound every time
+            Action<int> show = null;
+            show = sel =>
             {
-                CloseModal();
-                if (Settings.LargeText != largeBefore) RefreshScreen();
-            }, BtnStyle.Gold), 240, 64);
+                for (int i = 0; i < pages.Length; i++) pages[i].gameObject.SetActive(i == sel);
+                for (int i = tabs.childCount - 1; i >= 0; i--) { var c = tabs.GetChild(i).gameObject; c.SetActive(false); Destroy(c); }
+                for (int i = 0; i < names.Length; i++)
+                {
+                    int k = i;
+                    var style = i == sel ? BtnStyle.Gold : BtnStyle.Dark;
+                    UI.Size(UI.Button(tabs, names[i], () => { if (k != sel) { AudioManager.I.Sfx("click"); show(k); } }, style, 26), 300, 76);
+                }
+            };
+            show(0);
         }
 
         /// <summary>A section heading: a carved glyph medallion, the title and a gold rule beneath.</summary>
@@ -1018,13 +1144,23 @@ namespace Aetherweave
                 case ScreenId.Event:
                 case ScreenId.Tower:
                 case ScreenId.Dungeon: Navigate(ScreenId.Events); return true;
+                case ScreenId.CampaignMap3D: CampaignMapScreen.LeaveToCampaign(); return true;
+                case ScreenId.Tactics: TacticsScreen.Leave(); return true;
+                case ScreenId.CampaignBoard3D: { var pb = current as PatolliScreen; CampaignScreen.Return3D = ScreenId.Campaign; Navigate(ScreenId.Event, pb != null ? pb.Event : null); return true; }
                 default: Navigate(ScreenId.Home); return true;
             }
         }
 
         void Update()
         {
+            Pad.Poll();   // game controllers (read once a frame; the city uses them)
+            if (Story != null && Story.IsOpen && Pad.Connected)
+            {
+                if (Pad.A) Story.OnKey(KeyCode.Space);
+                else if (Pad.B) Story.OnKey(KeyCode.Escape);
+            }
             TestMode.TopUp();   // TEST MODE (remove before release)
+            if (!navFitted) FitNavLabels();   // once the top bar has its size
             if (current != null) current.Update();
             staminaTick -= Time.unscaledDeltaTime;
             if (staminaTick <= 0 && staminaText != null && Game.Save != null)

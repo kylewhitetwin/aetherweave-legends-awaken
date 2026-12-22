@@ -232,6 +232,9 @@ namespace Aetherweave
             right.anchorMin = new Vector2(0, 0); right.anchorMax = new Vector2(1, 1);
             right.offsetMin = new Vector2(480, 0); right.offsetMax = Vector2.zero;
             var content = UI.Scroll(right, 12, 6);
+            // owner, 21 Dec: the patolli board, moved here from the Campaign as the event's map (beta)
+            var mapRow = Widgets.Row(content, 76, 18);
+            UI.Size(UI.Button(mapRow, "Event map beta", () => GameRoot.I.Navigate(ScreenId.CampaignBoard3D, e), BtnStyle.Gold, 26), 360, 70);
             var normal = new List<EventMission>();
             var trials = new List<EventMission>();
             foreach (var m in e.missions) if (m != null) (m.kind == EventMissionKind.Trial ? trials : normal).Add(m);
@@ -284,7 +287,7 @@ namespace Aetherweave
                 UI.Fill(lk.rectTransform, 16, 0, 16, 14);
                 var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.6f;
             }
-            else UI.Click(card, () => MissionModal(m));
+            else UI.Click(card, () => MissionModal(e, m, Rebuild));
         }
 
         void TrialCard(Transform grid, EventMission m)
@@ -312,7 +315,7 @@ namespace Aetherweave
             var cost = UI.Text(card.transform, (open ? "" : "Locked  ·  ") + m.staminaCost + " stamina" + (cleared ? (EventSys.CanSkip(e, m) ? "  ·  Cleared · Skip" : "  ·  Cleared") : ""), 19, open ? (Color)new Color32(127, 224, 122, 255) : UI.Mute, TextAnchor.LowerLeft, false, FontStyle.Bold);
             UI.Fill(cost.rectTransform, 182, 0, 14, 14);
             if (!open) { var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.6f; }
-            else UI.Click(card, () => MissionModal(m));
+            else UI.Click(card, () => MissionModal(e, m, Rebuild));
         }
 
         static EnemyData Boss(EventMission m)
@@ -323,7 +326,11 @@ namespace Aetherweave
             return best;
         }
 
-        void MissionModal(EventMission m)
+        /// <summary>The mission card (story: Read; battle: enemies, rewards, team, stamina, Skip, Start), from outside the
+        /// event screen too (the event map). rebuild redraws whatever screen opened it after a skip.</summary>
+        public static void ShowMission(EventData e, EventMission m, Action rebuild) { MissionModal(e, m, rebuild); }
+
+        static void MissionModal(EventData e, EventMission m, Action rebuild)
         {
             var md = GameRoot.I.Modal(1300);
             GameRoot.ModalTitle(md, m.displayName);
@@ -363,10 +370,10 @@ namespace Aetherweave
             if (m.firstClearTickets > 0) rewards += "\n" + (claimed ? "<color=#35c48d>Claimed</color> " : "<color=#ffc54a>First clear:</color> ") + m.firstClearTickets + " Summon Tickets";
             if (m.firstClearGems > 0) rewards += "\n" + (claimed ? "<color=#35c48d>Claimed</color> " : "<color=#ffc54a>First clear:</color> ") + m.firstClearGems + " Aether Gems";
             GameRoot.ModalText(md, rewards, 24);
-            Widgets.MiniTeam(md, () => { GameRoot.I.CloseModal(); MissionModal(m); });
+            Widgets.MiniTeam(md, () => { GameRoot.I.CloseModal(); MissionModal(e, m, rebuild); });
             int st = Account.Stamina;
             GameRoot.ModalText(md, "Costs <b>" + m.staminaCost + "</b> stamina   ·   you have " + st + " / " + Account.MaxStamina + "   ·   team power " + Game.TeamPower().ToString("N0") + (m.stage != null ? "  (recommended " + m.stage.RecommendedPower.ToString("N0") + ")" : ""), 22, st >= m.staminaCost ? UI.Mute : (Color)new Color32(255, 154, 138, 255));
-            if (EventSys.CanSkip(e, m)) SkipRow(md, m);
+            if (EventSys.CanSkip(e, m)) SkipRow(e, md, m, rebuild);
             var r = GameRoot.ButtonRow(md);
             UI.Size(UI.Button(r, "Start", () => EventSys.Start(e, m)), 240, 66);
             UI.Size(UI.Button(r, "Team", () => GameRoot.I.Navigate(ScreenId.Team), BtnStyle.Dark), 180, 66);
@@ -374,7 +381,7 @@ namespace Aetherweave
         }
 
         /// <summary>Skip controls for a cleared mission: choose a count, then take the rewards without a battle.</summary>
-        void SkipRow(RectTransform md, EventMission m)
+        static void SkipRow(EventData e, RectTransform md, EventMission m, Action rebuild)
         {
             int max = EventSys.MaxSkips(m);
             int count = Mathf.Clamp(1, 1, Mathf.Max(1, max));
@@ -410,9 +417,9 @@ namespace Aetherweave
                 GameRoot.ModalText(rm, string.Join("\n", lines.ToArray()), 28);
                 GameRoot.ModalText(rm, "Stamina " + Account.Stamina + " / " + Account.MaxStamina, 22, UI.Mute);
                 var br = GameRoot.ButtonRow(rm);
-                UI.Size(UI.Button(br, "Again", () => { GameRoot.I.CloseModal(); MissionModal(m); }, BtnStyle.Dark), 200, 64);
-                UI.Size(UI.Button(br, "Done", () => { GameRoot.I.CloseModal(); Rebuild(); }), 200, 64);
-                Rebuild();
+                UI.Size(UI.Button(br, "Again", () => { GameRoot.I.CloseModal(); MissionModal(e, m, rebuild); }, BtnStyle.Dark), 200, 64);
+                UI.Size(UI.Button(br, "Done", () => { GameRoot.I.CloseModal(); if (rebuild != null) rebuild(); }), 200, 64);
+                if (rebuild != null) rebuild();
             }, BtnStyle.Gold, 22);
             UI.Size(go, 420, 60);
             refresh();

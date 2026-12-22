@@ -27,6 +27,12 @@ namespace Aetherweave
             if (!string.IsNullOrEmpty(json))
             {
                 try { Save = JsonUtility.FromJson<SaveData>(json); } catch (Exception) { Save = null; }
+                // a save that won't read is kept aside before a new game replaces it, so it can still be recovered
+                if (Save == null || Save.heroes == null || Save.heroes.Count == 0)
+                {
+                    PlayerPrefs.SetString(SaveKey + ".unreadable", json);
+                    Debug.LogWarning("Aetherweave: the save could not be read; a copy was kept under " + SaveKey + ".unreadable");
+                }
             }
             if (Save == null || Save.heroes == null || Save.heroes.Count == 0) Save = NewSave();
             while (Save.team.Count < 5) Save.team.Add("");
@@ -42,7 +48,7 @@ namespace Aetherweave
 
         public static SaveData NewSave()
         {
-            var s = new SaveData { gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd"), migrated = SaveFormat, fangCrystals = 3, economy = EconomyVersion, tutorialVersion = Tutorial.Version };
+            var s = new SaveData { gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), migrated = SaveFormat, fangCrystals = 3, economy = EconomyVersion, tutorialVersion = Tutorial.Version };
             foreach (var c in DB.startingHeroes)
             {
                 if (c == null) continue;
@@ -150,7 +156,7 @@ namespace Aetherweave
             if (Changed != null) Changed();
         }
 
-        public static string Today { get { return DateTime.Now.ToString("yyyy-MM-dd"); } }
+        public static string Today { get { return DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture); } }
 
         public static HeroSave Owned(string id)
         {
@@ -451,6 +457,7 @@ namespace Aetherweave
             if (h.bondPoints < 100) return false;
             h.bondPoints -= 100;
             h.bond++;
+            Pad.BondUp();   // a gentle pulse on a controller in use
             return true;
         }
 
@@ -534,7 +541,7 @@ namespace Aetherweave
         public static bool EpisodeUnlocked(CharacterData c, int i)
         {
             var h = Owned(c.id);
-            return h != null && i < c.episodes.Count && c.episodes[i] != null && h.bond >= EpisodeRequirement(i);
+            return h != null && i < c.episodes.Count && c.episodes[i] != null && (TestMode.On || h.bond >= EpisodeRequirement(i));   // test mode: every bond story of an owned hero
         }
 
         public static int Unread(CharacterData c)
@@ -617,6 +624,7 @@ namespace Aetherweave
         public static bool IsStageOpen(int index)
         {
             if (index <= 0) return true;
+            if (TestMode.On) return true;   // owner, 21 Dec: test mode opens every campaign stage (clears and stars stay real)
             var prev = DB.stages[index - 1];
             return prev != null && Save.cleared.Contains(prev.id);
         }

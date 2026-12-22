@@ -6,6 +6,9 @@ namespace Aetherweave
     public class PullResult
     {
         public CharacterData hero;
+        /// <summary>A weapon instead of a hero (banners that mix them in); weaponLabel is what Weapons.Grant said ("New", "+1").</summary>
+        public WeaponData weapon;
+        public string weaponLabel = "";
         public bool isNew;
         public bool featured;
         public int pullNumber;
@@ -73,10 +76,22 @@ namespace Aetherweave
             if (rarity == 4 && res.hero == null)
             {
                 p.pity4 = 0;
+                // weapons mixed in: half the 4-stars are weapons, but never two in a row (the next is a hero for sure)
+                if (banner.mixWeapons && !p.next4Hero && rng.NextDouble() < 0.5)
+                {
+                    var wp = Weapons.Pool(4);
+                    if (wp.Count > 0) { res.weapon = wp[rng.Next(wp.Count)]; p.next4Hero = true; return res; }
+                }
+                if (banner.mixWeapons) p.next4Hero = false;
                 if (banner.featured4 != null && banner.featured4.Count > 0 && rng.NextDouble() < banner.featured4Chance)
                 { res.hero = Pick(banner.featured4, rng); res.featured = true; }
                 else res.hero = Pick(Pool(db, 4), rng);
                 if (res.hero == null) rarity = 3;
+            }
+            if (res.hero == null && banner.mixWeapons && rng.NextDouble() < 0.5)
+            {
+                var wp = Weapons.Pool(3);
+                if (wp.Count > 0) { res.weapon = wp[rng.Next(wp.Count)]; return res; }
             }
             if (res.hero == null) res.hero = Pick(Pool(db, 3), rng);
             return res;
@@ -93,6 +108,7 @@ namespace Aetherweave
         /// <summary>Adds a pulled hero to the save: new hero, or an awakening for a duplicate.</summary>
         public static void Grant(PullResult r)
         {
+            if (r.weapon != null) { r.weaponLabel = Weapons.Grant(r.weapon); return; }   // a duplicate ascends the copy you own
             if (r.hero == null) return;
             var h = Game.Owned(r.hero.id);
             Game.Save.moonglints += Game.DB.gacha.Rebate(r.hero.rarity) * (h == null ? 1 : 2);

@@ -504,18 +504,20 @@ namespace Aetherweave
         void LodgeButton()
         {
             var b = UI.Button(tabsRow, null, () => GameRoot.I.Navigate(ScreenId.InteractRoom, c), BtnStyle.Dark);
-            UI.Size(b, 76, 56);
+            // bigger, on its own at the right end of the row (owner, 20 Dec); out of the row's layout so the tabs don't move
+            b.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-124, 0), new Vector2(130, 110));
             var house = UI.Image(b.transform, UI.Gold, Game.DB != null ? Game.DB.MenuIcon("home") : null, "House");
             house.preserveAspect = true; house.raycastTarget = false;
-            UI.Place(house.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-4, 0), new Vector2(42, 42));
+            UI.Place(house.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-4, -2), new Vector2(76, 76));
             if (house.sprite == null) house.sprite = UI.Diamond;
             b.gameObject.AddComponent<PressedLook>();
             // today's hearts left, on a small heart in the top-right corner
             int left = Game.PetsLeft(c.id);
             var heart = UI.Image(b.transform, left > 0 ? new Color(1f, 0.42f, 0.55f, 1f) : new Color(0.5f, 0.47f, 0.45f, 1f), UI.Heart, "Hearts");
             heart.raycastTarget = false;
-            UI.Place(heart.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-8, -6), new Vector2(32, 29));
-            var n = UI.Text(heart.transform, left.ToString(), 17, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            UI.Place(heart.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -10), new Vector2(42, 38));
+            var n = UI.Text(heart.transform, left.ToString(), 21, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             UI.Shadow(n, 2);
             UI.Fill(n.rectTransform, 0, 2, 0, 0);
         }

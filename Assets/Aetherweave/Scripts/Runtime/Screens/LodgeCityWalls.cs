@@ -14,10 +14,22 @@ namespace Aetherweave
     /// </summary>
     public partial class LodgeCityScreen
     {
-        const float WallX = 182f, WallZN = 182f, WallZS = -174f, WallThick = 4f, CityWallH = 7f;
+        // "A tighter city" (20 Dec): the west wall came in 42 m (x -182 to -140); the strip x -150..-108 of the old plan was cut
+        // out (filler houses), everything west of it moved 42 m east. WallX is the east wall; WallXW the west.
+        const float WestCut = 42f, WallXW = 182f - WestCut;
+        // Step 4 (north): the north wall came in 28 m (z 182 to 154): one row of the quarters' house blocks (z 122..150) was cut
+        // out; everything north of it moved 28 m south. 28, not 42: the palace precinct reaches z 118.
+        const float NorthCut = 28f;
+        // Step 5 (east): the east wall came in 42 m (x 182 to 140): the strip x 108..150 of the old plan was cut out of the
+        // fishers' and stonemasons' quarters and the north and south rings; everything east of it moved 42 m west.
+        const float EastCut = 42f;
+        // Step 6 (south): the south wall came in 28 m (z -174 to -146): the quarters' bottom row of blocks (z -142..-114) was
+        // cut out; everything south of it moved 28 m north. 28: the temple plaza reaches z -114.
+        const float SouthCut = 28f;
+        const float WallX = 182f - EastCut, WallZN = 182f - NorthCut, WallZS = -174f + SouthCut, WallThick = 4f, CityWallH = 7f;
         const float EcZ0 = -10f, EcZ1 = -6f;              // the East Causeway's width (z)
         const float FarmLaneZ = -20f;                     // the farm canoe's lane, through the water gate south of it
-        const float FieldX0 = 195f;                       // the chinampa fields start here now, just outside the walls
+        const float FieldX0 = 195f - EastCut;                       // the chinampa fields start here now, just outside the walls
 
         // gate openings along each wall: (from, to) on the wall's own axis
         static readonly Vector2[] WestGates = { new Vector2(-19f, -11f) };       // the West Causeway and the canoe beside it
@@ -34,8 +46,8 @@ namespace Aetherweave
         static bool OnCityWall(Vector3 p)
         {
             if (p.y < CityWallH - 0.5f) return false;
-            float ax = Mathf.Abs(p.x);
-            return (ax > WallX - 0.2f && ax < WallX + WallThick + 0.2f) || (p.z > WallZN - 0.2f && p.z < WallZN + WallThick + 0.2f) || (p.z < WallZS + 0.2f && p.z > WallZS - WallThick - 0.2f);
+            float ax = Mathf.Abs(p.x), wx = p.x < 0f ? WallXW : WallX;
+            return (ax > wx - 0.2f && ax < wx + WallThick + 0.2f) || (p.z > WallZN - 0.2f && p.z < WallZN + WallThick + 0.2f) || (p.z < WallZS + 0.2f && p.z > WallZS - WallThick - 0.2f);
         }
 
         void BuildWallsAndGates(Transform root)
@@ -46,14 +58,14 @@ namespace Aetherweave
             waterGates.Clear();
             var wg = new Vector2[WaterGateAt.Length];
             for (int k = 0; k < wg.Length; k++) wg[k] = new Vector2(WaterGateAt[k] - WaterGateHalf, WaterGateAt[k] + WaterGateHalf);
-            WallSide(st, s, true, -WallX - WallThick, -WallX, WallZS - WallThick, WallZN + WallThick, -1, WestGates, wg, new Vector2(-29.4f, -27.8f),
+            WallSide(st, s, true, -WallXW - WallThick, -WallXW, WallZS - WallThick, WallZN + WallThick, -1, WestGates, wg, new Vector2(-29.4f, -27.8f),
                 new[] { new Vector2(LTz0, LTz1), new Vector2(LSz0 + 6.8f, LSz0 + 8.4f) });   // Lucien's moon terrace and its stair
             WallSide(st, s, true, WallX, WallX + WallThick, WallZS - WallThick, WallZN + WallThick, 1, EastGates, wg, new Vector2(3.8f, 5.4f));
-            WallSide(st, s, false, WallZN, WallZN + WallThick, -WallX, WallX, 1, NorthGates, wg, new Vector2(11.8f, 13.4f));
-            WallSide(st, s, false, WallZS - WallThick, WallZS, -WallX, WallX, -1, SouthGates, wg, new Vector2(11.8f, 13.4f),
+            WallSide(st, s, false, WallZN, WallZN + WallThick, -WallXW, WallX, 1, NorthGates, wg, new Vector2(11.8f, 13.4f));
+            WallSide(st, s, false, WallZS - WallThick, WallZS, -WallXW, WallX, -1, SouthGates, wg, new Vector2(11.8f, 13.4f),
                 new[] { new Vector2(NTx0, NTx1), new Vector2(NSx0 + 6.8f, NSx0 + 8.4f) });   // Noct's bell tower and its stair
             // the stairs up, beside each gate, on the inside, each with a little landing joining it to its causeway
-            WallStair(st, true, -WallX, -21f, -1);            // west: south of the gate (the canoe to Bram's yard runs north of the causeway)
+            WallStair(st, true, -WallXW, -21f, -1);            // west: south of the gate (the canoe to Bram's yard runs north of the causeway)
             // (the west ring's garden strip is the stair's landing now, LodgeCityRing)
             WallStair(st, true, WallX, -3f, 1);              // east: north of the gate
             Block("StairLink", mStoneDark, st, WallX - 1.5f, WallX, -6f, 0f, EcZ1, -3f, 2f);   // (the east ring's stair apron runs up beside it)
@@ -62,18 +74,18 @@ namespace Aetherweave
             WallStair(st, false, WallZS, 5f, 1);             // south: east of the gate
             // (the south ring's stair apron is the south stair's landing now, LodgeCityRingSouth)
             // the warden's post on the wall top over the West gate: a table, the ledger, a stool
-            LBlock("WardenTable", mWood, st, -WallX - 3.2f, -WallX - 1.6f, CityWallH, CityWallH + 0.8f, -16.6f, -15.4f, 1f, true);
+            LBlock("WardenTable", mWood, st, -WallXW - 3.2f, -WallXW - 1.6f, CityWallH, CityWallH + 0.8f, -16.6f, -15.4f, 1f, true);
             var book = Piece("WestLedger", Meshes.FlatQuad(0.5f, 0.36f), Lit(PersonalTex.LedgerPage(1), Color.white), st);
-            book.transform.position = new Vector3(-WallX - 2.4f, CityWallH + 0.82f, -16f);
-            Round("WardenStool", mWood, st, new Vector3(-WallX - 2.4f, CityWallH, -17.4f), 0.22f, 0.45f, 10, 1f);
-            foreach (var g in new[] { new Vector3(-WallX + 0.6f, 3.4f, -19.6f), new Vector3(WallX - 0.6f, 3.4f, -23.6f), new Vector3(3.6f, 3.4f, WallZN - 0.6f), new Vector3(3.6f, 3.4f, WallZS + 0.6f) })
+            book.transform.position = new Vector3(-WallXW - 2.4f, CityWallH + 0.82f, -16f);
+            Round("WardenStool", mWood, st, new Vector3(-WallXW - 2.4f, CityWallH, -17.4f), 0.22f, 0.45f, 10, 1f);
+            foreach (var g in new[] { new Vector3(-WallXW + 0.6f, 3.4f, -19.6f), new Vector3(WallX - 0.6f, 3.4f, -23.6f), new Vector3(3.6f, 3.4f, WallZN - 0.6f), new Vector3(3.6f, 3.4f, WallZS + 0.6f) })
                 Torch(s, g, 9f, 0.4f, 0f);
             Merge(st);
-            NameRoom("The West Gate", -WallX - WallThick - 1f, -WallX + 2f, -19.5f, -10.5f, -1.5f, 6.5f);
+            NameRoom("The West Gate", -WallXW - WallThick - 1f, -WallXW + 2f, -19.5f, -10.5f, -1.5f, 6.5f);
             NameRoom("The East Gate", WallX - 2f, WallX + WallThick + 1f, -23.5f, -4.5f, -1.5f, 6.5f);
             NameRoom("The North Gate", -3.5f, 3.5f, WallZN - 2f, WallZN + WallThick + 1f, -1.5f, 6.5f);
             NameRoom("The South Gate", -3.5f, 3.5f, WallZS - WallThick - 1f, WallZS + 2f, -1.5f, 6.5f);
-            NameRoom("The City Walls", -WallX - WallThick - 1f, WallX + WallThick + 1f, WallZS - WallThick - 1f, WallZN + WallThick + 1f, CityWallH - 0.5f, CityWallH + 4f);
+            NameRoom("The City Walls", -WallXW - WallThick - 1f, WallX + WallThick + 1f, WallZS - WallThick - 1f, WallZN + WallThick + 1f, CityWallH - 0.5f, CityWallH + 4f);
 
             BuildNewCauseways(s);
         }
@@ -192,9 +204,9 @@ namespace Aetherweave
             Block("EastCausewayTop", mPaving, st, MX1, WallX + WallThick + 4f, -0.01f, 0f, EcZ0, EcZ1, 3f, false);
             // its walls are open where the east ring's lane and courtyards (x 154..170) and quay walk (174..177) meet it, and on
             // the north where the stair apron runs up to the wall
-            foreach (var r in CutRuns(MX1, WallX + WallThick + 4f, new[] { new Vector2(154f, 170f), new Vector2(174f, 177f) }))
+            foreach (var r in CutRuns(MX1, WallX + WallThick + 4f, new[] { new Vector2(WallX - 28f, WallX - 12f), new Vector2(WallX - 8f, WallX - 5f) }))
             { Block("EastCausewayWall", mStone, st, r.x, r.y, 0f, 0.5f, EcZ0, EcZ0 + 0.3f, 2f); Barrier(r.x, r.y, 0f, 1.6f, EcZ0 - 0.3f, EcZ0); }
-            foreach (var r in CutRuns(MX1, WallX + WallThick + 4f, new[] { new Vector2(154f, 170f), new Vector2(174f, WallX) }))
+            foreach (var r in CutRuns(MX1, WallX + WallThick + 4f, new[] { new Vector2(WallX - 28f, WallX - 12f), new Vector2(WallX - 8f, WallX) }))
             { Block("EastCausewayWall", mStone, st, r.x, r.y, 0f, 0.5f, EcZ1 - 0.3f, EcZ1, 2f); Barrier(r.x, r.y, 0f, 1.6f, EcZ1, EcZ1 + 0.3f); }
             float fx = WallX + WallThick + 4f;   // 190: the steps run down to the field's edge at 195
             for (int i = 0; i < 4; i++) Block("FieldStep", mStone, st, fx + i * 1.25f, fx + (i + 1) * 1.25f, -1.6f, -(i + 1) * 0.3f, EcZ0, EcZ1, 1f);

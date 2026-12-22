@@ -23,6 +23,8 @@ namespace Aetherweave
     public partial class LodgeCityScreen : GameScreen
     {
         public override bool ShowTopBar { get { return false; } }
+        /// <summary>A 3D screen keeps itself up to date: a redraw (RefreshScreen) would build a second world over the first.</summary>
+        public override void Rebuild() { }
         // music is off in the 3D Lodge for now (the owner is adding district tracks); the ambience plays on its own
         public override MusicTrack Music { get { return MusicTrack.None; } }
         public override AudioClip MusicClip { get { return null; } }
@@ -114,9 +116,10 @@ namespace Aetherweave
 
         public override void OnClose()
         {
+            Pad.StopRumble();
             if (typing != null && GameRoot.I != null) GameRoot.I.StopCoroutine(typing);
             if (tp) TpClose();
-            if (world != null) Object.Destroy(world);
+            if (world != null) { world.SetActive(false); Object.Destroy(world); }   // hidden at once: Destroy waits for the frame end, and a 3D screen opened in the same frame looks up the scene light
             world = null;
             if (cam != null)
             {
@@ -239,7 +242,7 @@ namespace Aetherweave
 
         void BuildWorld()
         {
-            walkers.Clear(); citizenMats.Clear(); citizenRoot = null; nearCitizen = null; talkCitizen = null;
+            walkers.Clear(); citizenMats.Clear(); citizenRoot = null; nearCitizen = null; talkCitizen = null; folk.Clear(); folkDoors = null;
             world = new GameObject("Tonatitlan3D");
             cam = Camera.main;
             if (cam == null) { var cg = new GameObject("City Camera"); cg.transform.SetParent(world.transform, false); cam = cg.AddComponent<Camera>(); }
@@ -426,9 +429,46 @@ namespace Aetherweave
             return g;
         }
 
+        /// <summary>A sky dome with an equirectangular upper half mapped on: u round the horizon, v from the horizon (0) to
+        /// the zenith (1), plus a skirt below the horizon at v 0. Seen from inside.</summary>
+        static Mesh SkyDomeUV(float r, int seg, int rings)
+        {
+            var v = new List<Vector3>(); var n = new List<Vector3>(); var uv = new List<Vector2>(); var tri = new List<int>();
+            for (int j = 0; j <= rings; j++)
+            {
+                float t = j / (float)rings, el = t * Mathf.PI * 0.5f;
+                for (int i = 0; i <= seg; i++)
+                {
+                    float a = i * Mathf.PI * 2f / seg;
+                    var p = new Vector3(Mathf.Cos(a) * Mathf.Cos(el), Mathf.Sin(el), Mathf.Sin(a) * Mathf.Cos(el)) * r + new Vector3(0f, -8f, 0f);
+                    v.Add(p); n.Add(-p.normalized); uv.Add(new Vector2(1f - i / (float)seg, t));
+                }
+            }
+            int row = seg + 1, sk = v.Count;
+            for (int i = 0; i <= seg; i++)
+            {
+                float a = i * Mathf.PI * 2f / seg;
+                v.Add(new Vector3(Mathf.Cos(a) * r, -60f, Mathf.Sin(a) * r)); n.Add(Vector3.up); uv.Add(new Vector2(1f - i / (float)seg, 0f));
+            }
+            for (int j = 0; j < rings; j++)
+                for (int i = 0; i < seg; i++)
+                {
+                    int a0 = j * row + i, a1 = (j + 1) * row + i, a2 = (j + 1) * row + i + 1, a3 = j * row + i + 1;
+                    tri.Add(a0); tri.Add(a1); tri.Add(a2); tri.Add(a0); tri.Add(a2); tri.Add(a3);
+                }
+            for (int i = 0; i < seg; i++) { int a0 = sk + i, a1 = i, a2 = i + 1, a3 = sk + i + 1; tri.Add(a0); tri.Add(a1); tri.Add(a2); tri.Add(a0); tri.Add(a2); tri.Add(a3); }
+            var m = new Mesh { name = "SkyDome" };
+            m.SetVertices(v); m.SetNormals(n); m.SetUVs(0, uv); m.SetTriangles(tri, 0); m.RecalculateBounds();
+            return m;
+        }
+
         void BuildSky(Transform root)
         {
-            Piece("Sky", Meshes.Dome(1150f, 40, 14, look.zenith, look.horizon), Unlit(null, Color.white, 1000), root);
+            // a painted sky (owner's art pass, 20 Dec: the hand-painted skybox pack's upper halves, one per time of day) when
+            // present, else the code gradient
+            var skyTex = CityTex.Load(tod == Tod.Night ? "sky_pano_night" : tod == Tod.Dawn ? "sky_pano_dawn" : tod == Tod.Dusk ? "sky_pano_dusk" : "sky_pano_day");
+            if (skyTex != null) { skyTex.wrapMode = TextureWrapMode.Repeat; Piece("Sky", SkyDomeUV(1150f, 64, 16), Unlit(skyTex, Color.white, 1000), root); }
+            else Piece("Sky", Meshes.Dome(1150f, 40, 14, look.zenith, look.horizon), Unlit(null, Color.white, 1000), root);
             var dir = Quaternion.Euler(look.sunPitch, look.sunYaw, 0f) * Vector3.forward;
             var glowPos = -dir * 1050f;
             if (glowPos.y < 55f) glowPos.y = 55f;
@@ -438,7 +478,7 @@ namespace Aetherweave
             {
                 var disc = Piece("MoonDisc", Meshes.Quad(44f, 44f, 0.5f), Unlit(UI.Circle != null ? UI.Circle.texture : null, C(236, 240, 255), 1002), root);
                 disc.transform.position = glowPos * 0.98f; disc.transform.rotation = Quaternion.LookRotation(glowPos);
-                Piece("Stars", Meshes.Stars(1100f, 900, 5), Unlit(Soft, Color.white, 1001), root);
+                if (skyTex == null) Piece("Stars", Meshes.Stars(1100f, 900, 5), Unlit(Soft, Color.white, 1001), root);   // the painted night sky has its own
             }
             // two rings of green peaks, hazier the farther they are (the painted panorama replaces the far ring later)
             Color haze = look.fog;
@@ -497,7 +537,7 @@ namespace Aetherweave
             Wall(yard, -21.2f, -5f, -19.2f, -18f, false);
             Wall(yard, 5f, 21.2f, -19.2f, -18f, false);
             // the south gate stands open onto the causeway to the temple; a carved lintel spans it
-            Block("GateLintel", mFrieze, yard, -6.2f, 6.2f, 6.2f, 7.2f, -19.6f, -17.8f, 1f, false);
+            Block("GateLintel", mFrieze, yard, -6.25f, 6.25f, 6.2f, 7.2f, -19.65f, -17.75f, 1f, false);   // a hair proud of the gateposts (their faces flickered together)
             // the gateposts either side, with braziers
             Block("GateL", mStone, yard, -6.2f, -5f, 0f, 7f, -19.6f, -17.8f, 2f);
             Block("GateR", mStone, yard, 5f, 6.2f, 0f, 7f, -19.6f, -17.8f, 2f);
@@ -938,7 +978,7 @@ namespace Aetherweave
             if (Mathf.Abs(p.x) < 62f + pad && p.z > 28f - pad && p.z < 118f + pad) return true;   // the palace precinct and the canoe route round it
             if ((new Vector2(p.x, p.z) - new Vector2(ReynIsle.x, ReynIsle.z)).magnitude < 24f + pad) return true;   // Reyn's islet
             if (p.x < -30f && p.x > -62f && p.z < -16f && p.z > -46f) return true;                                  // and his canoe's way out
-            if (Mathf.Abs(p.x) > 195f - pad) return true;   // the chinampas start at 195, beyond the city walls (20 Dec)
+            if (Mathf.Abs(p.x) > 153f - pad) return true;   // the chinampas start at 153 (195 before the walls came in), beyond the city walls (20 Dec)
             if (p.x > 40f && p.z > -32f - pad && p.z < 8f + pad) return true;   // the canoe lane out to the fields
             if (p.x < -48f && p.z > -21f - pad && p.z < -10f + pad) return true;   // the West Causeway and the canoe beside it
             if (p.x > -156f && p.x < -40f && p.z > -146f && p.z < -22f) return true;   // the potters' quarter
@@ -978,6 +1018,7 @@ namespace Aetherweave
             BuildRingNorth(root);
             BuildRingEast(root);
             BuildRingSouth(root);
+            BuildWesternMountain(root);
 
             // smaller pyramids and a ring of houses on islands around the palace
             // (the south-west pyramid is now the potters' quarter's own, LodgeCityQuarters)
@@ -1028,13 +1069,16 @@ namespace Aetherweave
                 for (int row = 0; row < 7; row++)
                     for (int col = 0; col < 5; col++)
                     {
-                        float x = side * (205f + col * 26f);   // outside the city walls (moved out 20 Dec)
+                        if (side < 0 && col >= 1) continue;               // the west wall and shore came in (step 3): one column fits west
+                        float x = side * (205f + col * 26f) + (side < 0 ? WestCut : -EastCut);   // outside the city walls (moved out 20 Dec; the west in again 42 m)
                         float z = -90f + row * 30f;
                         if (side < 0 && row == 2 && col == 0) continue;   // Linden's herb garden stands here (LodgeCityPersonal)
+                        if (side < 0 && col >= 2) continue;               // the mainland's shore is at x -252 now (20 Dec): two columns fit west
                         Block("Chinampa", (row + col) % 3 == 0 ? crop : field, far, x - 10f, x + 10f, -1.8f, -1.2f, z - 11f, z + 11f, 4f, false);
                         if ((row + col) % 2 == 0)
                             for (int t = 0; t < 4; t++)
                             {
+                                if (NatureTree(far, new Vector3(x - 9f, -1.2f, z - 9f + t * 6f), 300 + row * 9 + col + t, 4.2f)) continue;
                                 var tree = Piece("Tree", Meshes.Rock(1.8f, 300 + row * 9 + col + t, 0.3f), mLeaves, far);
                                 tree.transform.position = new Vector3(x - 9f, 1.2f, z - 9f + t * 6f);
                             }
@@ -1053,7 +1097,7 @@ namespace Aetherweave
             var tem = new GameObject("Temple").transform;
             tem.SetParent(root, false);
             // the causeway from the courtyard gate, with low walls either side, and the temple plaza
-            Block("Causeway", mPaving, tem, -4.6f, 4.6f, -6f, 0f, -46f, -19f, 3f);
+            Block("Causeway", mPaving, tem, -4.6f, 4.6f, -6f, 0f, -46f, -22f, 3f);   // stops where the courtyard floor starts (the two flickered under the south gate)
             Block("CausewayWallW", mStoneDark, tem, -4.6f, -4.1f, 0f, 0.9f, -46f, -19.2f, 1f);
             Block("CausewayWallE", mStoneDark, tem, 4.1f, 4.6f, 0f, 0.9f, -46f, -19.2f, 1f);
             for (int i = 0; i < 4; i++) { float z = -24f - i * 6.5f; Torch(tem, new Vector3(-4.35f, 1.4f, z), 7f, 0.5f, 0f); Torch(tem, new Vector3(4.35f, 1.4f, z), 7f, 0.5f, 0f); }
@@ -1086,6 +1130,25 @@ namespace Aetherweave
                     float za = z0 - i * 0.3f;
                     Block("Balustrade", mStone, tem, side * 4f - 0.35f, side * 4f + 0.35f, 0f, (i + 4) * 0.25f + 0.8f, za - 1.2f, za, 1f);
                 }
+            // side steps in each gap (owner, 20 Dec: walking off the stair onto a ledge, you couldn't get back on). The ledge meets
+            // the stair only at its front corner; beside the rest of the gap the stair stands up to 1 m above the ledge. So each
+            // of those steps gets small steps down its side to the ledge, 0.25 m each, and you can climb back on anywhere in the gap
+            for (int g = 12; g < steps; g += 16)
+            {
+                float L = (g / 16 + 1) * 4f;
+                int iL = Mathf.RoundToInt(L / 0.25f) - 1;
+                for (int i = iL + 1; i < g + 8; i++)
+                {
+                    float za = z0 - i * 0.3f, H = (i + 1) * 0.25f;
+                    int n = Mathf.RoundToInt((H - L) / 0.25f);
+                    for (int side = -1; side <= 1; side += 2)
+                        for (int k = 1; k < n; k++)
+                        {
+                            float xa = 4f + (k - 1) * 0.4f, xb = 4f + k * 0.4f;
+                            Block("TempleSideStep", mStoneDark, tem, side > 0 ? xa : -xb, side > 0 ? xb : -xa, L - 0.1f, H - k * 0.25f, za - 0.3f, za, 1f);
+                        }
+                }
+            }
             // serpent heads at the foot of the stair (stylised: a carved block with a red tongue)
             for (int side = -1; side <= 1; side += 2)
             {
@@ -1218,6 +1281,8 @@ namespace Aetherweave
             holder.SetParent(root, false);
             holder.position = at;
             holder.rotation = Quaternion.Euler(0, seed * 37f, 0);
+            // a stylized plant model when the nature pack is in (it sways the same way), else three crossed fans
+            if (PlaceNature(NaturePlants[Mathf.Abs(seed) % NaturePlants.Length], holder, at, seed * 37f, 0.9f * size, 1.1f * size) != null)   // owner: the big flat plants were too big { swayers.Add(holder); return; }
             for (int i = 0; i < 3; i++)
             {
                 var q = Piece("Fan", Meshes.Quad(1.4f * size, 1.4f * size, 0f), matFrond, holder);
@@ -1393,6 +1458,10 @@ namespace Aetherweave
         class Board { public Vector3 at; }
         readonly List<Board> boards = new List<Board>();
         Board nearBoard;
+        GameObject fastTravelBtn;
+
+        /// <summary>Not from a canoe, the ball game, fishing, photo mode or a seat.</summary>
+        bool CanFastTravel { get { return riding == null && !seatedInBoat && !ballGame && fishing == FishState.Off && !photo && sitting == null; } }
 
         void BuildBoards(Transform root)
         {
@@ -1400,6 +1469,21 @@ namespace Aetherweave
             bt.SetParent(root, false);
             MapBoard(bt, new Vector3(0f, 0f, 11.5f), 180f);     // in the courtyard, north of the fountain, facing the gate
             MapBoard(bt, new Vector3(13f, 0f, -48.5f), 0f);     // on the temple plaza, facing the causeway (moved east of it when the gatehouse grew, 20 Dec)
+            // one in each ring market (owner's plan, 20 Dec, "A tighter city"): at the market's near end, side-on to the lane
+            // so it clears the first stall; placed by RingSide, so it moves with the ring when the ring is pulled in
+            RingBoard(bt, RingWest, RWMarket.x); RingBoard(bt, RingNorth, RNMarket.x);
+            RingBoard(bt, RingEast, REMarket.x); RingBoard(bt, RingSouth, RSMarket.x);
+        }
+
+        void RingBoard(Transform root, RingSide sd, float marketV0)
+        {
+            MapBoard(root, sd.P(17f, marketV0 + 0.9f), sd.alongZ ? 0f : 90f);   // its face runs across the band (along u)
+        }
+
+        /// <summary>Standing in a ring side's lane (u 26) at v, facing the band's buildings (toward the wall).</summary>
+        static Dest RingDest(string name, RingSide sd, float v)
+        {
+            return new Dest { name = name, at = sd.P(26f, v, 0.05f), yaw = sd.YawFacing(false), open = true };
         }
 
         void MapBoard(Transform root, Vector3 at, float yawDeg)
@@ -1444,25 +1528,38 @@ namespace Aetherweave
                 new Dest { name = "Royal Gardens", at = new Vector3(0, 0.05f, 86f), yaw = 0f, open = true },
                 new Dest { name = "Temple Plaza", at = new Vector3(0, 0.05f, -44f), yaw = 180f, open = true },
                 new Dest { name = "Sunwheel Room", at = new Vector3(0, TempleTop + 0.05f, TZ + 5f), yaw = 180f, open = true },
-                new Dest { name = "The Feather-workers' Quarter", at = new Vector3(-112f, 0.05f, 100f), yaw = 90f, open = true },
+                new Dest { name = "The Feather-workers' Quarter", at = new Vector3(-99.5f, 0.05f, 100f), yaw = 90f, open = true },
                 new Dest { name = "The Stonemasons' Quarter", at = new Vector3(88f, 0.05f, -92f), yaw = 90f, open = true },
-                new Dest { name = "The West Gate", at = new Vector3(-176f, 0.05f, -16.25f), yaw = 270f, open = true },
-                new Dest { name = "The Fishers' Quarter", at = new Vector3(98f, 0.05f, 148f), yaw = 0f, open = true },
+                new Dest { name = "The West Gate", at = new Vector3(-176f + WestCut, 0.05f, -16.25f), yaw = 270f, open = true },
+                new Dest { name = "The Fishers' Quarter", at = new Vector3(98f, 0.05f, 120f), yaw = 0f, open = true },
                 new Dest { name = "The Potters' Quarter", at = new Vector3(-52.5f, 0.05f, -92f), yaw = 270f, open = true },
-                new Dest { name = "Linden's Herb Garden", at = new Vector3(-205.6f, 0.05f, -21f), yaw = 180f, open = true },
+                new Dest { name = "Linden's Herb Garden", at = new Vector3(-205.6f + WestCut, 0.05f, -21f), yaw = 180f, open = true },
                 new Dest { name = "Bram's Training Yard", at = new Vector3(ShoreX - 4f, 0.05f, -16f), yaw = 270f, open = true },
+                RingDest("The West Ring Market", RingWest, (RWMarket.x + RWMarket.y) * 0.5f),
+                RingDest("The School", RingWest, 11f),
+                RingDest("The North Ring Market", RingNorth, (RNMarket.x + RNMarket.y) * 0.5f),
+                RingDest("The East Ring Market", RingEast, (REMarket.x + REMarket.y) * 0.5f),
+                RingDest("The South Ring Market", RingSouth, (RSMarket.x + RSMarket.y) * 0.5f),
+                RingDest("The Great Bathhouse", RingSouth, (RSBath.x + RSBath.y) * 0.5f),
                 new Dest { name = "The Market (coming soon)", open = false },
                 new Dest { name = "Streets and Canals (coming soon)", open = false },
             };
-            var m = GameRoot.I.Modal(760);
-            GameRoot.ModalTitle(m, "Map board");
+            dests.RemoveAll(d => !d.open);   // the "coming soon" entries are covered by the ring markets now
+            var m = GameRoot.I.Modal(1400);
+            GameRoot.ModalTitle(m, "Fast travel");
             GameRoot.ModalText(m, "Where to? You'll be there in a moment.", 22, UI.Mute);
+            // three columns, so the longer list (with the ring hubs) fits on a phone's screen
+            var grid = UI.Node("Places", m);
+            var gl = UI.Grid(grid, new Vector2(420, 60), new Vector2(14, 12));
+            gl.constraint = GridLayoutGroup.Constraint.FixedColumnCount; gl.constraintCount = 3;
+            gl.childAlignment = TextAnchor.UpperCenter;
+            UI.Size(grid, -1, ((dests.Count + 2) / 3) * 72);
             foreach (var d in dests)
             {
                 var dd = d;
-                var b = UI.Button(m, d.name, () => { GameRoot.I.CloseModal(); GameRoot.I.StartCoroutine(Travel(dd)); }, d.open ? BtnStyle.Dark : BtnStyle.Dark, 24);
-                UI.Size(b, -1, 62);
-                b.interactable = d.open;
+                var b = UI.Button(grid, d.name, () => { GameRoot.I.CloseModal(); GameRoot.I.StartCoroutine(Travel(dd)); }, BtnStyle.Dark, 22);
+                var bt = b.GetComponentInChildren<Text>();
+                if (bt != null) { bt.resizeTextForBestFit = true; bt.resizeTextMinSize = 16; bt.resizeTextMaxSize = 22; }
             }
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
@@ -1827,7 +1924,7 @@ namespace Aetherweave
                                 new HangLine("durgan", Emotion.Surprised, "The ring moved!"), new HangLine("bram", Emotion.Happy, "...Best of five?"), new HangLine("durgan", Emotion.Happy, "HA! Best of five!") } },
             // the feather-workers' plaza after dark (approved 20 Dec)
             new Hangout { id = "plaza_music", night = true, members = new[] { "lumen", "noct" },
-                at = new[] { new Vector3(-109.2f, 0f, 101.4f), new Vector3(-107.4f, 0f, 102.2f) }, face = new[] { 60f, 240f }, centre = new Vector3(-108.3f, 0f, 101.8f),
+                at = new[] { new Vector3(-98.2f, 0f, 101.4f), new Vector3(-96.4f, 0f, 102.2f) }, face = new[] { 60f, 240f }, centre = new Vector3(-97.3f, 0f, 101.8f),
                 lines = new[] { new HangLine("lumen", Emotion.Happy, "Noct! Play the bright one again. The one that sounds like morning."), new HangLine("noct", Emotion.Neutral, "It's evening, Lumen."),
                                 new HangLine("lumen", Emotion.Happy, "Then it'll be a surprise for the evening."), new HangLine("noct", Emotion.Embarrassed, "...Fine. Once. And you're not allowed to sing over it."),
                                 new HangLine("lumen", Emotion.Happy, "I would never. ...I'll hum.") } },
@@ -2148,6 +2245,7 @@ namespace Aetherweave
         public override void Update()
         {
             if (world == null || player == null) return;
+            if (LoadingScreen.Covering) return;   // its opening waits for the loading card to lift
             float dt = Mathf.Min(Time.deltaTime, 0.05f);
             if (tp) { TpUpdate(dt); return; }
             ReadInput(dt);
@@ -2176,6 +2274,7 @@ namespace Aetherweave
         {
             moveInput = Vector2.zero;
             float turn = 0f, tilt = 0f;
+            PadMenus();   // a controller's d-pad, A and B on whatever list or panel is open
             if (GameRoot.I.ModalOpen) { moveFinger = -1; lookFinger = -1; HideStick(); mouseLooking = false; return; }   // the Go to list is open
             bool talking = talkingTo != null || talkCitizen != null || scene != null;
 
@@ -2245,6 +2344,8 @@ namespace Aetherweave
             }
             else if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.E) || Input.GetKeyDown(KeyCode.Return)) NextLine();
 
+            PadPlay(dt, talking, ref turn, ref tilt);   // a controller's sticks and buttons
+
             if (!talking)
             {
                 yaw += turn;
@@ -2252,7 +2353,7 @@ namespace Aetherweave
             }
         }
 
-        bool Shift { get { return Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift); } }
+        bool Shift { get { return Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift) || Pad.Run; } }
 
         static bool OverUi(int finger)
         {
@@ -2660,13 +2761,11 @@ namespace Aetherweave
             talkText = talkBtn.GetComponentInChildren<Text>();
             talkHolder.gameObject.SetActive(false);
 
-            // the keyboard hint (PC only)
-            if (!Application.isMobilePlatform)
-            {
-                var hint = UI.Text(hud, "WASD move · drag to look · Shift run · E talk · Esc leave", 19, UI.Mute, TextAnchor.LowerLeft);
-                UI.Place(hint.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 22), new Vector2(900, 28));
-                UI.Shadow(hint, 2); hint.raycastTarget = false;
-            }
+            // the keyboard hint (PC only), or the controller's when a pad is in use
+            keysHint = UI.Text(hud, KeyboardHint, 19, UI.Mute, TextAnchor.LowerLeft);
+            UI.Place(keysHint.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 22), new Vector2(1100, 28));
+            UI.Shadow(keysHint, 2); keysHint.raycastTarget = false;
+            keysHint.gameObject.SetActive(!Application.isMobilePlatform);
 
             BuildTalkBox();
             BuildTags();
@@ -2840,6 +2939,10 @@ namespace Aetherweave
             // "Go to" under the map
             var go = UI.Button(hud, "Go to…", ShowGoTo, BtnStyle.Dark, 22);
             UI.Place(go.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -86 - MapH - 26), new Vector2(MapW + 16, 56));
+            // fast travel from anywhere: the map boards' list (owner's plan, 20 Dec)
+            var ft = UI.Button(hud, "Fast travel", ShowTravel, BtnStyle.Dark, 22);
+            UI.Place(ft.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -86 - MapH - 26 - 64), new Vector2(MapW + 16, 56));
+            fastTravelBtn = ft.gameObject;
 
             // the guide: an arrow and a name under the place title, while you're heading somewhere
             guide = UI.Node("Guide", hud);
@@ -3045,14 +3148,16 @@ namespace Aetherweave
             if (place != currentPlace) ShowPlace(place, place == "Sunwheel Room" ? ShardsRestored() + " of 8 shards restored" : "Tonatitlan");
             float age = Time.time - placeShown;
             placeGroup.alpha = age < 3f ? Mathf.Clamp01(age * 3f) : Mathf.Clamp01(1f - (age - 3f) / 0.8f);
-            clockText.text = (tod == Tod.Dawn ? "Dawn" : tod == Tod.Day ? "Day" : tod == Tod.Dusk ? "Dusk" : "Night") + " · " + DateTime.Now.ToString("HH:mm");
+            clockText.text = (tod == Tod.Dawn ? "Dawn" : tod == Tod.Day ? "Day" : tod == Tod.Dusk ? "Dusk" : "Night") + " · " + DateTime.Now.ToString("HH:mm", System.Globalization.CultureInfo.InvariantCulture);
 
             bool talking = talkingTo != null || talkCitizen != null || scene != null;
-            controlsHolder.gameObject.SetActive(!talking && riding == null);
+            controlsHolder.gameObject.SetActive(!talking && riding == null && !Pad.Active);
+            if (fastTravelBtn != null) fastTravelBtn.SetActive(!talking && CanFastTravel);   // the on-screen Run button hides while a controller is in use
+            UpdatePadPrompts();
             talkHolder.gameObject.SetActive(!talking && riding == null && fishing == FishState.Off && (near != null || nearBoard != null || dockCanoe != null || nearCitizen != null || nearAct != null || sitting != null));
             if (talkText != null)
             {
-                string key = Application.isMobilePlatform ? "" : "  (E)";
+                string key = Pad.Key("E", 'A');
                 if (dockCanoe != null) talkText.text = (dockCanoe.route == FarmRoute ? (dockCanoe.atMarket ? "Canoe back to the market" : "Canoe to the chinampa fields") : "Ride a canoe") + key;
                 else if (nearBoard != null) talkText.text = "Use the map board" + key;
                 else if (near != null) talkText.text = "Talk to " + near.c.ShortName + key;

@@ -24,7 +24,8 @@ namespace Aetherweave
         static readonly Color NarrationInk = new Color32(224, 212, 238, 255);
 
         RectTransform root, box, choiceBox, top, stage, portraitHolder, sideRow, indicator, plate;
-        Image bg, curtain, emblemL, emblemR;
+        Image bg, curtain, emblemL, emblemR, plateImage;
+        Sprite plateFull, platePlain;
         RawImage portrait;
         Text nameText, bodyText;
         StoryScene scene;
@@ -123,6 +124,7 @@ namespace Aetherweave
             // the red nameplate, an element emblem at each end (the right one mirrored)
             var plateArt = Vn("vn_nameplate");
             var plateImg = UI.Image(box, plateArt != null ? Color.white : UI.BannerRed, plateArt, "Nameplate");
+            plateImage = plateImg; plateFull = plateArt; platePlain = Vn("vn_nameplate_plain");   // the plain one: no emblem mounts (owner, 20 Dec)
             plate = plateImg.rectTransform;
             UI.Place(plate, new Vector2(0, 1), new Vector2(0, 1), new Vector2(98 * K, 2 * K), new Vector2(376 * K, 86 * K));
             emblemL = UI.Image(plate, Color.white, null, "EmblemL"); emblemL.preserveAspect = true;
@@ -327,13 +329,15 @@ namespace Aetherweave
             SetPortrait(face, faceCutout);
             plate.gameObject.SetActive(!string.IsNullOrEmpty(speaker));
             nameText.text = speaker.ToUpperInvariant();
-            // the speaker's element on both ends of the nameplate (named people without one keep the bare obsidian mounts)
+            // the speaker's element on both ends of the nameplate (named people without one get the plain nameplate, no mounts)
             bool hasEl = !narration && (line.speaker != null || line.enemySpeaker != null);
             var el = line.speaker != null ? line.speaker.element : line.enemySpeaker != null ? line.enemySpeaker.element : Element.Ember;
             var es = hasEl ? Vn("vn_emblem_" + el.ToString().ToLowerInvariant()) : null;
             if (es == null && hasEl && Game.DB != null) es = Game.DB.ElementIcon(el);
             emblemL.sprite = es; emblemR.sprite = es;
             emblemL.enabled = emblemR.enabled = es != null;
+            // someone without an element: the plain nameplate, without the two black diamond mounts
+            if (plateFull != null && platePlain != null) plateImage.sprite = es != null ? plateFull : platePlain;
             UI.SetFontStyle(bodyText, false, narration ? FontStyle.Italic : FontStyle.Normal);
             bodyText.color = narration ? NarrationInk : Bone;
             indicator.gameObject.SetActive(false);

@@ -321,10 +321,23 @@ namespace Aetherweave
 
         void UpdateCardLife(View v, float time, float dt)
         {
+            if (v.rimR != null)
+            {
+                if (v.unit.dead) v.rimR.gameObject.SetActive(false);
+                else
+                {
+                    // animated rarity: 5-star rims shimmer brighter and faster, 4-star breathe, others glow softly
+                    float a = v.rarity >= 5 ? 0.3f + 0.16f * Mathf.Sin(time * 3.1f + v.bobSeed) + 0.06f * Mathf.Sin(time * 7.3f)
+                            : v.rarity == 4 ? 0.27f + 0.12f * Mathf.Sin(time * 2.2f + v.bobSeed)
+                            : 0.24f + 0.1f * Mathf.Sin(time * 1.7f + v.bobSeed);
+                    v.rimR.material.color = new Color(v.rimBase.r, v.rimBase.g, v.rimBase.b, a);
+                    if (v.rarity >= 5) { float s = 1f + 0.04f * Mathf.Sin(time * 3.1f + v.bobSeed); v.rimR.transform.localScale = new Vector3(s, s, 1f); }
+                }
+            }
             if (v.glint == null) return;
             if (v.unit.dead) { v.glint.gameObject.SetActive(false); return; }
             v.glintNext -= dt;
-            if (v.glintNext <= 0f) { v.glintT = 0f; v.glintNext = Random.Range(4f, 8f); }
+            if (v.glintNext <= 0f) { v.glintT = 0f; v.glintNext = v.rarity >= 5 ? Random.Range(1.8f, 3.2f) : v.rarity == 4 ? Random.Range(3f, 5.5f) : Random.Range(4f, 8f); }
             if (v.glintT >= 0f)
             {
                 v.glintT += dt / 0.7f;
@@ -364,8 +377,16 @@ namespace Aetherweave
             GameRoot.SettingsHeader(left, "Arena");
             var where = UI.Text(left, (map != null ? map.name : ProtoSettings.ArenaName(arena)) + "  ·  " + timeOfDay, 26, UI.Ink, TextAnchor.MiddleLeft);
             UI.Size(where, -1, 44);
-            UI.Size(UI.Button(left, "Change arena", ShowArenaPicker, BtnStyle.Gold, 26), 320, 66);
+            if (!Real) UI.Size(UI.Button(left, "Change arena", ShowArenaPicker, BtnStyle.Gold, 26), 320, 66);   // a real fight keeps its chapter's arena
             GameRoot.SettingsHeader(left, "Battle");
+            if (Real)
+            {
+                var rt = UI.Button(left, "Retreat", () => { GameRoot.I.CloseAllModals(); if (!outcome.StoryOpeningBattle) outcome.AskRetreat(); }, BtnStyle.Dark, 24);
+                UI.Size(rt, 260, 62);
+                rt.interactable = !outcome.StoryOpeningBattle;
+            }
+            else
+            {
             var stageNote = UI.Text(left, "Fight (changing it starts a new fight)", 20, UI.Mute, TextAnchor.MiddleLeft);
             UI.Size(stageNote, -1, 30);
             Segmented(left, new[] { "Normal fight", "Boss fight" }, ProtoSettings.Stage, 290, k =>
@@ -375,6 +396,7 @@ namespace Aetherweave
                 GameRoot.I.CloseAllModals();
                 GameRoot.I.Navigate(ScreenId.Battle3D);
             });
+            }
             var speedNote = UI.Text(left, "Battle speed (the ×2 button doubles it again)", 20, UI.Mute, TextAnchor.MiddleLeft);
             UI.Size(speedNote, -1, 30);
             float sp = ProtoSettings.BattleSpeed;
@@ -384,13 +406,15 @@ namespace Aetherweave
             GameRoot.SliderRow(right, "Turn speed", (ProtoSettings.Sensitivity - 0.5f) / 1.5f, v => ProtoSettings.Sensitivity = 0.5f + v * 1.5f);
             UI.Size(UI.Button(right, "Reset camera", ResetCamera, BtnStyle.Dark, 24), 280, 62);
             GameRoot.SettingsHeader(right, "Graphics");
-            var qNote = UI.Text(right, "Low turns off reflections and most of the background life, for smoother play on older phones.", 20, UI.Mute, TextAnchor.MiddleLeft);
+            var qNote = UI.Text(right, "Auto picks for your phone. Low turns off shadows, reflections and most of the background life.", 20, UI.Mute, TextAnchor.MiddleLeft);
             UI.Size(qNote, -1, 56);
-            Segmented(right, new[] { "Low", "Medium", "High" }, ProtoSettings.Quality, 190, k =>
+            Segmented(right, new[] { "Auto", "Low", "Med", "High" }, Settings.AutoQuality ? 0 : ProtoSettings.Quality + 1, 145, k =>
             {
-                if (k == ProtoSettings.Quality) return;
-                ProtoSettings.Quality = k;
+                if (k == 0) { if (Settings.AutoQuality) return; Settings.AutoQuality = true; }
+                else { if (!Settings.AutoQuality && k - 1 == ProtoSettings.Quality) return; ProtoSettings.Quality = k - 1; }
+                RenderKit.CameraFX(cam, ProtoSettings.Quality, false);
                 BuildEnvironment();
+                GameRoot.I.CloseAllModals(); ShowPause();
             });
 
             var row = GameRoot.ButtonRow(m);

@@ -282,12 +282,12 @@ namespace Aetherweave
 
             companionArt = UI.FadedArt(area, c.GetPortrait(h.costume), c.GetTint(h.costume));
             companionRt = companionArt.rectTransform;
-            UI.Place(companionRt, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 110), new Vector2(760, 760));
+            UI.Place(companionRt, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 70), new Vector2(760, 760));   // owner screenshot: 40 lower, clear of the bubble
             UI.Click(companionArt, Tap, false);
 
             var cream = new Color32(255, 248, 234, 220);   // a little see-through, so the backdrop shows faintly
             var bubble = UI.Image(area, cream, UI.ParchmentTablet, "Bubble");
-            UI.Place(bubble.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -24), new Vector2(760, 150));
+            UI.Place(bubble.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(760, 136));
             // no drop shadow: it would show through the see-through parchment as a grey cast
             UI.Tail(bubble, cream, false);
             UI.Trim(bubble, UI.Sandstone);
@@ -303,7 +303,7 @@ namespace Aetherweave
             UI.Click(bubble, () => { if (tip != null && tip.go != null) { AudioManager.I.Sfx("click"); tip.go(); } }, false);
 
             var plate = UI.Panel(area);
-            UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(860, 84));
+            UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(960, 84));   // owner screenshot: at 860 the Change button ran over the right edge
             UI.HLayout(plate, 18, 14, TextAnchor.MiddleCenter);
             var ei = UI.ElementIcon(plate.transform, c.element, 40);
             var nm = UI.Text(plate.transform, c.displayName, 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
@@ -325,7 +325,7 @@ namespace Aetherweave
             }
 
             Say(c, db().Greeting(c, DateTime.Now.Hour));
-            tipAt = Time.unscaledTime + 5f; // after the greeting, a suggestion
+            tipAt = Time.unscaledTime + 7f; // after the greeting, a suggestion (7 s: owner, 20 Dec, two seconds longer)
         }
 
         /// <summary>The companion suggests something useful (tips rotate each time).</summary>
@@ -410,26 +410,94 @@ namespace Aetherweave
             }
         }
 
+        /// <summary>Choose the home companion. Owner, 21 Dec: with every hero recruited the window outgrew the screen
+        /// (title and Close out of reach). Now a fixed window: title and a close X on top, element filter, the heroes
+        /// scrolling 8 to a row (the current one first, then 5-stars to 3-stars, A to Z), each with its bond level.</summary>
         void PickCompanion()
         {
-            var m = GameRoot.I.Modal(1300);
+            var m = GameRoot.I.Modal(1560);
             GameRoot.ModalTitle(m, "Home companion");
-            GameRoot.ModalText(m, "Choose who greets you on the home screen. Tapping them raises bond a little, up to " + Game.DB.talksPerDay + " times a day.", 24, UI.Mute);
-            var owned = Game.OwnedCharacters();
-            var grid = Widgets.GridOf(m, new Vector2(170, 232), owned.Count, 1220);
+            var x = UI.Button(m, "X", GameRoot.I.CloseModal, BtnStyle.Dark, 30);
+            x.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            UI.Place((RectTransform)x.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-28, -28), new Vector2(74, 74));
+            GameRoot.ModalText(m, "Who greets you on the home screen. Tapping them raises bond a little, up to " + Game.DB.talksPerDay + " times a day.", 22, UI.Mute);
+
             var current = Game.Companion();
-            foreach (var c in owned)
+            var owned = Game.OwnedCharacters();
+            owned.Sort((p, q) =>
             {
-                var ch = c;
-                Widgets.HeroCard(grid, c, () =>
+                if (p == current) return -1;
+                if (q == current) return 1;
+                if (p.rarity != q.rarity) return q.rarity.CompareTo(p.rarity);
+                return string.Compare(p.displayName, q.displayName, System.StringComparison.OrdinalIgnoreCase);
+            });
+
+            // the element filter: All, then one button per element
+            var filters = Widgets.Row(m, 64, 12);
+            var holder = UI.Node("Heroes", m);
+            UI.Size(holder, -1, 500);
+            var content = UI.Scroll(holder, 10, 4);
+            int filter = -1;   // -1 = all
+            var buttons = new List<Button>();
+            System.Action fill = null;
+            fill = () =>
+            {
+                UI.Clear(content);
+                var list = owned.FindAll(c => filter < 0 || (int)c.element == filter);
+                var grid = Widgets.GridOf(content, new Vector2(170, 232), list.Count, 1460);
+                foreach (var c in list)
                 {
-                    Game.Save.companion = ch.id;
-                    Game.Commit();
-                    AudioManager.I.Sfx("heart");
-                    GameRoot.I.CloseModal();
-                    GameRoot.I.RefreshScreen();
-                }, false, c == current);
+                    var ch = c;
+                    var card = Widgets.HeroCard(grid, c, () =>
+                    {
+                        Game.Save.companion = ch.id;
+                        Game.Commit();
+                        AudioManager.I.Sfx("heart");
+                        GameRoot.I.CloseModal();
+                        GameRoot.I.RefreshScreen();
+                    }, false, c == current);
+                    var cardRt = grid.GetChild(grid.childCount - 1);
+                    var h = Game.Owned(c.id);
+                    // the bond level, a small pill above the nameplate
+                    var pill = UI.Image(cardRt, new Color(0.08f, 0.05f, 0.06f, 0.86f), UI.Pill, "Bond");
+                    pill.raycastTarget = false;
+                    pill.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                    UI.Place(pill.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 66), new Vector2(104, 30));
+                    var bt = UI.Text(pill.transform, "Bond " + (h != null ? h.bond : 0), 18, new Color32(255, 150, 180, 255), TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                    UI.Fill(bt.rectTransform); bt.raycastTarget = false;
+                    if (c == current)
+                    {
+                        var tag = UI.Image(cardRt, UI.Gold, UI.Pill, "Current");
+                        tag.raycastTarget = false;
+                        tag.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                        UI.Place(tag.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -44), new Vector2(110, 30));
+                        var tt = UI.Text(tag.transform, "Current", 18, new Color32(40, 26, 12, 255), TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                        UI.Fill(tt.rectTransform); tt.raycastTarget = false;
+                    }
+                }
+                if (list.Count == 0) { var none = UI.Text(content, "No heroes of that element yet.", 24, UI.Mute, TextAnchor.MiddleCenter); UI.Size(none, -1, 120); }
+                for (int i = 0; i < buttons.Count; i++)
+                {
+                    var img = buttons[i].GetComponent<Image>();
+                    if (img != null) img.color = (i - 1) == filter ? (Color)new Color32(255, 214, 120, 255) : Color.white;
+                }
+            };
+            for (int i = -1; i < 5; i++)
+            {
+                int k = i;
+                string label = k < 0 ? "All" : ElementInfo.Name((Element)k);
+                var b = UI.Button(filters, label, () => { filter = k; AudioManager.I.Sfx("blip"); fill(); }, BtnStyle.Dark, 22);
+                UI.Size(b, k < 0 ? 120 : 196, 60);
+                if (k >= 0)
+                {
+                    var ic = UI.ElementIcon(b.transform, (Element)k, 30);
+                    ic.raycastTarget = false;
+                    ic.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+                    UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(30, 30));
+                }
+                buttons.Add(b);
             }
+            fill();
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 220, 60);
         }
@@ -506,7 +574,7 @@ namespace Aetherweave
             float t = Time.unscaledTime;
             hop = Mathf.MoveTowards(hop, 0, Time.unscaledDeltaTime * 2.4f);
             float jump = Mathf.Sin(hop * Mathf.PI) * 26f;
-            companionRt.anchoredPosition = new Vector2(0, 110 + Mathf.Sin(t * 1.4f) * 6f + jump);
+            companionRt.anchoredPosition = new Vector2(0, 70 + Mathf.Sin(t * 1.4f) * 6f + jump);
             if (tipAt > 0 && t > tipAt && !GameRoot.I.ModalOpen) { tipAt = -1; ShowTip(); }
         }
 

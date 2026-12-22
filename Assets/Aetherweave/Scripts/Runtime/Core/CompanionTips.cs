@@ -100,7 +100,7 @@ namespace Aetherweave
         {
             if (S == null || S.cleared.Count == 0 || string.IsNullOrEmpty(S.lastSeen)) return false;
             DateTime last, today;
-            if (!DateTime.TryParse(S.lastSeen, out last) || !DateTime.TryParse(Game.Today, out today)) return false;
+            if (!DateTime.TryParse(S.lastSeen, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out last) || !DateTime.TryParse(Game.Today, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out today)) return false;
             return (today.Date - last.Date).TotalDays >= RecapAfterDays;
         }
 

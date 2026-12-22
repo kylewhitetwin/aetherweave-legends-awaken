@@ -115,7 +115,7 @@ namespace Aetherweave
 
         static MailSave Make(MailDef d)
         {
-            var m = new MailSave { id = d.id, from = d.from, title = d.title, body = d.body, date = DateTime.Now.ToString("yyyy-MM-dd") };
+            var m = new MailSave { id = d.id, from = d.from, title = d.title, body = d.body, date = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) };
             if (d.rewards != null) foreach (var r in d.rewards) if (r != null && r.amount > 0) m.rewards.Add(new MailReward { kind = r.kind, amount = r.amount });
             return m;
         }

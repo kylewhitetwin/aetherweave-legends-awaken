@@ -27,36 +27,6 @@ namespace Aetherweave.EditorTools
         public const string SideRoot = "Assets/Aetherweave/Resources/Sides";
         public const string VoiceRoot = "Assets/Aetherweave/Resources/Voice";
 
-        /// <summary>3D hero models (FBX with a Mixamo-named skeleton plus tail_/cape_ chains for SpringBones). Imported as Humanoid so animations can be shared.</summary>
-        public const string HeroModelRoot = "Assets/Aetherweave/Models/Heroes";
-        /// <summary>Shared Humanoid animation clips (Mixamo FBX "without skin", 30 fps). One clip per file, named after the file; "Idle" files loop.</summary>
-        public const string AnimRoot = "Assets/Aetherweave/Models/Animations";
-
-        /// <summary>3rd Person Mode's optional locomotion clips (idle, walk, run, jump, fall; Mixamo FBX "In Place"), loaded at run time.</summary>
-        public const string LocoRoot = "Assets/Aetherweave/Resources/Anims3D";
-
-        void OnPreprocessModel()
-        {
-            if ((assetPath.StartsWith(AnimRoot) || assetPath.StartsWith(LocoRoot)) && assetPath.EndsWith(".fbx", System.StringComparison.OrdinalIgnoreCase))
-            {
-                var am = (ModelImporter)assetImporter;
-                am.animationType = ModelImporterAnimationType.Human;
-                am.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
-                am.importAnimation = true; am.importCameras = false; am.importLights = false;
-                am.materialImportMode = ModelImporterMaterialImportMode.None;
-                return;
-            }
-            if (!assetPath.StartsWith(HeroModelRoot) || !assetPath.EndsWith(".fbx", System.StringComparison.OrdinalIgnoreCase)) return;
-            var mi = (ModelImporter)assetImporter;
-            // Humanoid avatar from the model's own T-pose; the extra tail and cape bones are left to SpringBones
-            mi.animationType = ModelImporterAnimationType.Human;
-            mi.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
-            mi.optimizeBones = false;   // keep the unskinned chain tips (tail_end, cape_*_end) that SpringBones aims at
-            mi.importAnimation = false;
-            mi.importCameras = false;
-            mi.importLights = false;
-        }
-
         void OnPreprocessAnimation()
         {
             bool loco = assetPath.StartsWith(LocoRoot);
@@ -94,8 +64,56 @@ namespace Aetherweave.EditorTools
             ai.defaultSampleSettings = s;
         }
 
+        // the stylized nature models (Quaternius MegaKit, owner's art pass 20 Dec): readable meshes, so the city's static
+        // batching can combine them; no animation, cameras or lights
+        const string NatureRoot = "Assets/Aetherweave/Resources/Models/Nature/";
+        /// <summary>3D hero models (FBX with a Mixamo-named skeleton plus tail_/cape_ chains for SpringBones). Imported as Humanoid so animations can be shared.</summary>
+        public const string HeroModelRoot = "Assets/Aetherweave/Models/Heroes";
+        /// <summary>Shared Humanoid animation clips (Mixamo FBX "without skin", 30 fps). One clip per file, named after the file; "Idle" files loop.</summary>
+        public const string AnimRoot = "Assets/Aetherweave/Models/Animations";
+        /// <summary>3rd Person Mode's optional locomotion clips (idle, walk, run, jump, fall; Mixamo FBX "In Place"), loaded at run time.</summary>
+        public const string LocoRoot = "Assets/Aetherweave/Resources/Anims3D";
+        void OnPreprocessModel()
+        {
+            if ((assetPath.StartsWith(AnimRoot) || assetPath.StartsWith(LocoRoot)) && assetPath.EndsWith(".fbx", System.StringComparison.OrdinalIgnoreCase))
+            {
+                var am = (ModelImporter)assetImporter;
+                am.animationType = ModelImporterAnimationType.Human;
+                am.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+                am.importAnimation = true; am.importCameras = false; am.importLights = false;
+                am.materialImportMode = ModelImporterMaterialImportMode.None;
+                return;
+            }
+            if (assetPath.StartsWith(HeroModelRoot) && assetPath.EndsWith(".fbx", System.StringComparison.OrdinalIgnoreCase))
+            {
+                // 3D heroes: Humanoid avatar from the model's own T-pose; the extra tail and cape bones are left to SpringBones
+                var hm = (ModelImporter)assetImporter;
+                hm.animationType = ModelImporterAnimationType.Human;
+                hm.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+                hm.optimizeBones = false;   // keep the unskinned chain tips (tail_end, cape_*_end) that SpringBones aims at
+                hm.importAnimation = false; hm.importCameras = false; hm.importLights = false;
+                return;
+            }
+            if (!assetPath.StartsWith(NatureRoot)) return;
+            var mi = (ModelImporter)assetImporter;
+            mi.isReadable = true; mi.importAnimation = false; mi.importCameras = false; mi.importLights = false;
+        }
+
         void OnPreprocessTexture()
         {
+            if (assetPath.StartsWith(HeroModelRoot))
+            {
+                // the textures that come out of a hero FBX (its .fbm folder): plain textures, normal maps marked as such
+                var mt = (TextureImporter)assetImporter;
+                bool normal = assetPath.ToLowerInvariant().Contains("_normal");
+                mt.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
+                mt.sRGBTexture = !normal && !assetPath.ToLowerInvariant().Contains("_rm");
+                mt.mipmapEnabled = true;
+                mt.maxTextureSize = 1024;
+                mt.textureCompression = TextureImporterCompression.Compressed;
+                return;
+            }
+            if (assetPath.StartsWith(NatureRoot)) { var nt = (TextureImporter)assetImporter; nt.maxTextureSize = 1024; if (assetPath.Contains("TextureMap")) { nt.filterMode = FilterMode.Point; nt.mipmapEnabled = false; } return; }   // the palms' colour palette stays crisp   // the pack's 4K barks, kept phone-sized
             if (assetPath.StartsWith(CityTexRoot))
             {
                 // plain colour textures that repeat: sRGB, mipmaps, anisotropic for floors seen at a low angle
@@ -108,18 +126,6 @@ namespace Aetherweave.EditorTools
                 ct.anisoLevel = 4;
                 ct.maxTextureSize = assetPath.Contains("_pano_") ? 4096 : 1024;   // the mountain panoramas wrap the whole horizon
                 ct.textureCompression = TextureImporterCompression.Compressed;
-                return;
-            }
-            if (assetPath.StartsWith(HeroModelRoot))
-            {
-                // the textures that come out of a hero FBX (its .fbm folder): plain textures, normal maps marked as such
-                var mt = (TextureImporter)assetImporter;
-                bool normal = assetPath.ToLowerInvariant().Contains("_normal");
-                mt.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
-                mt.sRGBTexture = !normal && !assetPath.ToLowerInvariant().Contains("_rm");
-                mt.mipmapEnabled = true;
-                mt.maxTextureSize = 1024;
-                mt.textureCompression = TextureImporterCompression.Compressed;
                 return;
             }
             if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(CostumeRoot) && !assetPath.StartsWith(CitizenRoot) && !assetPath.StartsWith(SideRoot)) return;
