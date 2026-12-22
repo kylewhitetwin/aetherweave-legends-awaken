@@ -312,6 +312,10 @@ The plot, cast and plans live in the Claude Doc **"Aetherweave story bible — n
 - While the result cards turn (heroes and weapons), an invisible layer over the screen says "Tap to speed up": the first tap makes the rest turn 3x faster (`SummonScreen.revealSpeed`, every duration in `RevealCard` goes through `D()`; a 5-star keeps a shorter pause and impact), the second ("Tap again to show all") turns every card left at once (`RevealRest`: one flip, plus the 5-star impact or 4-star chime if one is among them). The buttons appear after, as before.
 - Done and Summon again fade the hero's summon line out over 0.35 s (`AudioManager.FadeVoice`; a new `PlayVoice` cancels a fade).
 
+## Duplicates after full Ascension (22 Dec 2026, owner-approved)
+- A duplicate of a fully ascended hero (5-star tier at max rank) gives 10 Totems of his birth rarity (Gold / Silver / Bronze) instead of gold (`Ascension.Duplicate`; `GachaConfig.overflowGoldPerStar` is no longer used). Those are also counted as spare (`SaveData.spare3/4/5`, always <= the Totems held; spending Totems trims them).
+- Totem Hall > "Trade spare Totems" (`ShopScreen.Exchange`, `Ascension.Trades` / `DoTrade`): 10 Gold, 20 Silver or 40 Bronze -> 1 Summon Ticket; 12 Gold -> 1 Fang Crystal; 2 Silver or 3 Bronze -> 1 Honey Treat. Only spare Totems trade, so Totems bought with gold or gems can't be turned into tickets.
+
 ## 3rd Person Mode: removed (22 Dec 2026, owner)
 - The mode (Home button, `ScreenId.ThirdPerson`, LodgeCityThirdPerson.cs, LodgeCityCoins.cs, LodgeLateHook.cs, the save fields tpCoins/tpTotal/tpPrize) and Tezca's 3D model (`Models/Heroes/tezca.fbx` + `tezca.fbm`) are gone; the 3D Lodge is as before it. The Battle Simulation Prototype shows Tezca as his card again. Kept for future hero models: HeroPrefabBuilder, SpringBones, Models/Animations, Tools/art/hero_add_bones.py, the importer's model rules.
 - On the PC the owner deletes by hand: `Models/Heroes/tezca.fbx` + `tezca.fbm`, `Resources/Heroes3D/tezca.prefab`, and `Resources/Models/Tezca` (NOT `Resources/Models/Nature`, the other session's nature models).
