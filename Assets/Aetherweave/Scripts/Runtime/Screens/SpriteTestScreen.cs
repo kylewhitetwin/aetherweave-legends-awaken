@@ -24,6 +24,7 @@ namespace Aetherweave
         public string kind = "poses";   // drawn key poses that swap at the big moments
         public string fx = "embers";    // what rises from the hands: "embers" (fire claws) or "sparkle" (gold, e.g. cards)
         public bool ranged;             // attacks from where he stands (a lunge and a throw) instead of dashing in
+        public string ultfx = "none";   // what the game draws for the Ultimate: "cardring" (orbiting cards), "sunburst" or "none"
         public int canvas = 1024;
         public float heightPx = 900, heightM = 1.4f;
         public SpritePoseJson[] poses;
@@ -59,11 +60,11 @@ namespace Aetherweave
         Camera cam; Vector3 camPos; Quaternion camRot; float camFov, camNear, camFar; bool camOrtho; CameraClearFlags camClear; Color camBg;
         Light sceneLight; float sceneLightIntensity;
         Transform hero, foe, heroShadow, foeShadow;
-        Mesh heroMesh, overlayMesh; MeshRenderer heroMr, overlayMr; Material heroMat, overlayMat;
+        Mesh heroMesh; Material heroMat; bool fxShader;
         readonly List<Mesh> ghostMeshes = new List<Mesh>(); readonly List<MeshRenderer> ghostMr = new List<MeshRenderer>(); readonly List<Material> ghostMat = new List<Material>();
         readonly List<Transform> ghostT = new List<Transform>();
         Material foeMat, foeFlashMat; Transform foeFlash;
-        FxBatch fxBack, fxFront, fxRings, fxStars;
+        FxBatch fxBack, fxFront, fxRings, fxStars, cardsBack, cardsFront;
         const int Grid = 14;
 
         // ---- UI
@@ -84,12 +85,39 @@ namespace Aetherweave
         readonly List<Ring> rings = new List<Ring>();
         System.Random rng = new System.Random(3);
 
-        // choreography times (story seconds), as in the preview video
-        // with an ultimate pose, its clip (ULT_LEN) goes between the skill and the downing hit and the rest shift on
-        const float T_ATK = 3.2f, T_HURT = 5.0f, T_SKILL = 6.15f, ULT_LEN = 2.3f;
-        float T_ULT = -1f, T_DOWN = 8.3f, T_RESET = 10.3f, T_WIN = 11.0f, T_END = 13.8f;
-        float IMPACT = T_ATK + 0.38f;
-        bool HasUlt { get { return poses.ContainsKey("ultimate"); } }
+        // ---- the clips, in "Play all" order. A clip whose own pose is missing from the set is left out, and a
+        // missing in-between pose (recover, skill_windup) falls back to a near one, so a 7-pose set still plays.
+        class Clip { public string id, label, button; public float start, len; }
+        readonly List<Clip> clips = new List<Clip>();
+        float End { get { return clips.Count == 0 ? 0f : clips[clips.Count - 1].start + clips[clips.Count - 1].len; } }
+        const float IMPACT_MELEE = 0.38f, IMPACT_RANGED = 0.47f;
+        float ImpactOff { get { return set.ranged ? IMPACT_RANGED : IMPACT_MELEE; } }
+
+        void BuildClips()
+        {
+            clips.Clear(); float t = 0f;
+            Action<string, string, string, float, bool> add = (id, lab, btn, len, on) => { if (!on) return; clips.Add(new Clip { id = id, label = lab, button = btn, start = t, len = len }); t += len; };
+            add("entrance", "ENTRANCE", "Entrance", 1.5f, Has("entrance"));
+            add("idle", "IDLE", "Idle", 1.6f, true);
+            add("attack", "ATTACK", "Attack", 1.6f, true);
+            add("hurt", "HURT", "Hurt", 1.1f, true);
+            add("guard", "GUARD", "Guard", 1.2f, Has("guard"));
+            add("dodge", "DODGE", "Dodge", 1.1f, Has("dodge"));
+            add("cheer", "CHEER", "Cheer", 1.6f, Has("cheer"));
+            add("skill", "SKILL", "Skill", 2.3f, true);
+            add("ultimate", "ULTIMATE", "Ultimate", 2.8f, Has("ultimate"));
+            add("stunned", "STUNNED", "Stunned", 1.9f, Has("stunned"));
+            add("lowhp", "LOW HP", "Low HP", 1.9f, Has("idle_low"));
+            add("downed", "DOWNED", "Downed", 2.0f, true);
+            add("reset", "RESET", null, 0.7f, true);
+            add("victory", "VICTORY", "Victory", 2.8f, true);
+        }
+        Clip ClipAt(float tau) { foreach (var c in clips) if (tau >= c.start && tau < c.start + c.len) return c; return null; }
+        Clip Get(string id) { foreach (var c in clips) if (c.id == id) return c; return null; }
+        float S(string id) { var c = Get(id); return c == null ? float.MaxValue / 4 : c.start; }   // a missing clip's events never fire
+        bool Has(string pose) { return poses.ContainsKey(pose); }
+        /// <summary>The first of these poses the set has (idle as the last resort).</summary>
+        string P(params string[] ids) { foreach (var id in ids) if (poses.ContainsKey(id)) return id; return "idle"; }
 
         public override void Build()
         {
@@ -101,15 +129,12 @@ namespace Aetherweave
             foreach (var p in set.poses)
             {
                 poses[p.id] = p;
-                foreach (var suffix in new[] { "", "_flash", "_grey" })
-                {
-                    var t = Resources.Load<Texture2D>(Folder + "/" + setId + "/" + p.id + suffix);
-                    if (t != null) { t.wrapMode = TextureWrapMode.Clamp; tex[p.id + suffix] = t; }
-                }
+                var t = Resources.Load<Texture2D>(Folder + "/" + setId + "/" + p.id);
+                if (t != null) { t.wrapMode = TextureWrapMode.Clamp; tex[p.id] = t; }
             }
-            if (!poses.ContainsKey("idle")) { Missing("set.json needs an \"idle\" pose"); return; }
-            if (HasUlt) { T_ULT = 8.3f; T_DOWN += ULT_LEN; T_RESET += ULT_LEN; T_WIN += ULT_LEN; T_END += ULT_LEN; }
-            if (set.ranged) IMPACT = T_ATK + 0.47f;   // the cards take a beat to fly
+            foreach (var id in new List<string>(poses.Keys)) if (!tex.ContainsKey(id)) poses.Remove(id);   // a pose without its picture is skipped
+            if (!poses.ContainsKey("idle")) { Missing("set.json needs an \"idle\" pose with its idle.png"); return; }
+            BuildClips();
             GameRoot.I.SetBackdrop(false);
             BuildWorld();
             BuildUi();
@@ -186,15 +211,14 @@ namespace Aetherweave
             foeFlash = Quad("DummyFlash", foeFlashMat, FoeHome, new Vector2(0.86f, 1.29f), Quaternion.identity, Vector2.one, Vector2.zero, 0f, new Vector2(0.5f, 0f)).transform;
             foeFlash.SetParent(foe, true);
 
-            // the hero: a bendable mesh, a flash/grey overlay on the same mesh, and three ghosts for the dash smear
-            heroMat = RenderKit.Unlit(tex["idle"], Color.white, 3003);
+            // the hero: a bendable mesh drawn with the chibi shader (hit flash and grey-out in the shader), and three
+            // ghosts for the dash smear (the same shader as plain silhouettes)
+            heroMat = SpriteMat(tex["idle"], 3003);
             hero = new GameObject("Hero").transform; hero.SetParent(world.transform, false); hero.localPosition = HomePos;
-            heroMesh = NewGridMesh(); var hgo = Piece("Sprite", heroMesh, heroMat); hgo.transform.SetParent(hero, false); heroMr = hgo.GetComponent<MeshRenderer>();
-            overlayMat = RenderKit.Unlit(null, new Color(1, 1, 1, 0), 3004);
-            overlayMesh = NewGridMesh(); var ogo = Piece("Overlay", overlayMesh, overlayMat); ogo.transform.SetParent(hero, false); overlayMr = ogo.GetComponent<MeshRenderer>();
+            heroMesh = NewGridMesh(); var hgo = Piece("Sprite", heroMesh, heroMat); hgo.transform.SetParent(hero, false);
             for (int i = 0; i < 3; i++)
             {
-                var m = NewGridMesh(); var mat = RenderKit.Unlit(null, new Color(1, 1, 1, 0), 3002);
+                var m = NewGridMesh(); var mat = SpriteMat(null, 3002); if (fxShader) mat.SetFloat("_Silhouette", 1f);
                 var g = Piece("Ghost" + i, m, mat); ghostMeshes.Add(m); ghostMr.Add(g.GetComponent<MeshRenderer>()); ghostMat.Add(mat); ghostT.Add(g.transform);
                 g.SetActive(false);
             }
@@ -203,7 +227,39 @@ namespace Aetherweave
             fxFront = new FxBatch(world.transform, UI.Soft != null ? UI.Soft.texture : SoftDisc(64), 3010);
             fxRings = new FxBatch(world.transform, UI.Ring != null ? UI.Ring.texture : SoftDisc(64), 3011);
             fxStars = new FxBatch(world.transform, UI.Star != null ? UI.Star.texture : SoftDisc(64), 3012);
-            PoseMesh("idle", heroMesh); PoseMesh("idle", overlayMesh);
+            var card = CardTexture();
+            cardsBack = new FxBatch(world.transform, card, 2996); cardsFront = new FxBatch(world.transform, card, 3009);
+            PoseMesh("idle", heroMesh);
+        }
+
+        Material SpriteMat(Texture t, int queue)
+        {
+            var sh = Shader.Find("Aetherweave/ChibiSprite");
+            fxShader = sh != null;
+            if (!fxShader) return RenderKit.Unlit(t, Color.white, queue);   // no shader: plain sprites, no flash or grey
+            var m = new Material(sh); m.color = Color.white; if (t != null) m.mainTexture = t; m.renderQueue = queue;
+            m.SetColor("_Flash", new Color(1, 1, 1, 0)); m.SetFloat("_Sat", 1f);
+            return m;
+        }
+
+        /// <summary>A playing card for the Ultimate's card ring: dark back, gold border, a red diamond (UIKit colours).</summary>
+        static Texture2D CardTexture()
+        {
+            const int w = 64, h = 96;
+            var t = new Texture2D(w, h, TextureFormat.RGBA32, false); var px = new Color32[w * h];
+            Color back = Color.Lerp(UI.Obsidian, UI.Amethyst, 0.25f), gold = UI.GoldBright, red = UI.Red;
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    float d = RoundRect(x + 0.5f, y + 0.5f, 1, 1, w - 1, h - 1, 7);
+                    float a = Mathf.Clamp01(0.5f - d);
+                    Color c = d > -5f ? gold : back;
+                    if (d < -9f && d > -11f) c = Color.Lerp(back, gold, 0.6f);
+                    float dm = Mathf.Abs(x + 0.5f - w / 2f) / 14f + Mathf.Abs(y + 0.5f - h / 2f) / 20f;
+                    if (dm < 1f) c = dm > 0.75f ? gold : red;
+                    px[y * w + x] = new Color(c.r, c.g, c.b, a);
+                }
+            t.SetPixels32(px); t.Apply(); t.wrapMode = TextureWrapMode.Clamp; return t;
         }
 
         GameObject Piece(string name, Mesh mesh, Material mat)
@@ -384,81 +440,131 @@ namespace Aetherweave
         Pose Choreo(float tau, float idleT)
         {
             var c = new Pose { pose = "idle", sx = 1, sy = 1, sat = 1, alpha = 1, fcol = Color.white, label = "IDLE" };
-            float ph = 2 * Mathf.PI * idleT / 1.6f;
-            float bx = 1 - 0.012f * Mathf.Sin(ph), by = 1 + 0.028f * Mathf.Sin(ph);
-            c.sx = bx; c.sy = by; c.hr = 2.2f * Mathf.Sin(ph - 0.9f); c.hy = -5f * Mathf.Sin(ph - 0.7f) / 0.5f * 0.5f; c.lean = 1.2f * Mathf.Sin(ph * 0.5f);
-            c.hy = -10f * Mathf.Sin(ph - 0.7f);   // canvas px (the preview used half-size poses)
+            var clip = tau >= 0 ? ClipAt(tau) : null;
+            bool low = clip != null && clip.id == "lowhp";
+            float per = low ? 0.95f : 1.6f, amp = low ? 1.7f : 1f;   // low HP: quicker, heavier breathing
+            float ph = 2 * Mathf.PI * idleT / per;
+            float bx = 1 - 0.012f * amp * Mathf.Sin(ph), by = 1 + 0.028f * amp * Mathf.Sin(ph);
+            c.sx = bx; c.sy = by; c.hr = 2.2f * amp * Mathf.Sin(ph - 0.9f); c.lean = 1.2f * Mathf.Sin(ph * 0.5f);
+            c.hy = -10f * amp * Mathf.Sin(ph - 0.7f);   // canvas px
+            if (clip == null) return Done(c);
+            float u = tau - clip.start; c.label = clip.label;
             float dash = set.ranged ? 70f : FoeX - HomeX - 175f;
             float hop = set.ranged ? 40f : 95f;
-            if (tau >= T_ATK && tau < T_HURT)
+            string rec = P("recover", "idle");
+            switch (clip.id)
             {
-                float u = tau - T_ATK; c.label = "ATTACK";
-                if (u < 0.26f) { c.pose = "windup"; float k = EOut(u / 0.18f); c.sx = L(1, 1.1f, k); c.sy = L(1, 0.88f, k); c.lean = L(0, -7, k); c.x = L(0, -22, k); c.hr = -4 * k; c.hy = 12 * k; }
-                else if (u < 0.38f) { c.pose = u < 0.33f ? "windup" : "strike"; float k = EIn((u - 0.26f) / 0.12f); c.x = L(-22, dash, k); c.sx = 1.28f; c.sy = 0.82f; c.lean = 10; c.hr = 6; }
-                else if (u < 0.72f) { c.pose = "strike"; float k = (u - 0.38f) / 0.34f; c.x = dash + 22 * EOut(k); c.sx = L(0.9f, 1, EOut(k * 2)); c.sy = L(1.12f, 1, EOut(k * 2)); c.lean = L(8, 3, k); c.hr = L(5, 0, k); c.hy = 0; }
-                else if (u < 1.1f) { c.pose = u < 1.02f ? "windup" : "idle"; float k = (u - 0.72f) / 0.38f; c.x = L(dash + 22, 0, SS(k)); c.y = -hop * Mathf.Sin(Mathf.PI * k); if (k < 0.5f) { c.sx = 0.9f; c.sy = 1.12f; } else { c.sx = 1; c.sy = 1; } c.lean = L(-6, 0, k); c.hr = -3; c.hy = 0; }
-                else if (u < 1.35f) { float k = (u - 1.1f) / 0.25f; c.sx = L(1.14f, bx, EOut(k)); c.sy = L(0.86f, by, EOut(k)); }
+                case "entrance":
+                    if (u < 0.6f) { c.pose = "entrance"; float k = u / 0.6f; c.x = L(-300, 0, EOut(k)); c.y = -170 * Mathf.Sin(Mathf.PI * Mathf.Min(1, k * 0.5f + 0.5f)); c.sx = 0.92f; c.sy = 1.1f; c.lean = L(8, 0, k); c.hr = -4; c.hy = 0; }
+                    else if (u < 0.95f) { c.pose = rec; float k = (u - 0.6f) / 0.35f; float land = Mathf.Exp(-k * 5) * Mathf.Cos(k * 14); c.sx = 1 + 0.16f * land; c.sy = 1 - 0.18f * land; c.hy = 14 * (1 - k); }
+                    break;
+                case "attack":
+                    if (u < 0.26f) { c.pose = "windup"; float k = EOut(u / 0.18f); c.sx = L(1, 1.1f, k); c.sy = L(1, 0.88f, k); c.lean = L(0, -7, k); c.x = L(0, -22, k); c.hr = -4 * k; c.hy = 12 * k; }
+                    else if (u < 0.38f) { c.pose = u < 0.33f ? "windup" : "strike"; float k = EIn((u - 0.26f) / 0.12f); c.x = L(-22, dash, k); c.sx = 1.28f; c.sy = 0.82f; c.lean = 10; c.hr = 6; }
+                    else if (u < 0.72f) { c.pose = "strike"; float k = (u - 0.38f) / 0.34f; c.x = dash + 22 * EOut(k); c.sx = L(0.9f, 1, EOut(k * 2)); c.sy = L(1.12f, 1, EOut(k * 2)); c.lean = L(8, 3, k); c.hr = L(5, 0, k); c.hy = 0; }
+                    else if (u < 1.1f) { c.pose = u < 1.02f ? P("recover", "windup") : rec; float k = (u - 0.72f) / 0.38f; c.x = L(dash + 22, 0, SS(k)); c.y = -hop * Mathf.Sin(Mathf.PI * k); if (k < 0.5f) { c.sx = 0.9f; c.sy = 1.12f; } else { c.sx = 1; c.sy = 1; } c.lean = L(-6, 0, k); c.hr = -3; c.hy = 0; }
+                    else if (u < 1.35f) { c.pose = rec; float k = (u - 1.1f) / 0.25f; c.sx = L(1.14f, bx, EOut(k)); c.sy = L(0.86f, by, EOut(k)); }
+                    break;
+                case "hurt":
+                    if (u < 0.5f)
+                    {
+                        c.pose = "hurt"; float k = u / 0.5f;
+                        c.x = -85 * EOut(Mathf.Min(1, u / 0.14f)) * (1 - SS((u - 0.14f) / 0.36f)); c.lean = -9 * (1 - SS(k)); c.hr = -8 * (1 - SS(k)); c.hy = 0;
+                        c.sx = L(0.88f, 1, EOut(k)); c.sy = L(1.1f, 1, EOut(k)); c.flash = Mathf.Max(0, 1 - u / 0.16f) * 0.5f; c.fcol = UI.Red;
+                    }
+                    else if (u < 0.85f) { c.pose = rec; float k = (u - 0.5f) / 0.35f; c.sx = L(1.08f, bx, EOut(k)); c.sy = L(0.92f, by, EOut(k)); c.hy = 8 * (1 - k); }
+                    break;
+                case "guard":
+                    if (u < 0.12f) { float k = EOut(u / 0.12f); c.sx = L(1, 1.06f, k); c.sy = L(1, 0.94f, k); }
+                    else if (u < 0.75f)
+                    {
+                        c.pose = "guard"; float k = u - 0.2f;
+                        c.x = k < 0 ? 0 : -34 * EOut(Mathf.Min(1, k / 0.08f)) * (1 - SS((k - 0.1f) / 0.4f));
+                        float sq = k < 0 ? 0 : Mathf.Exp(-k * 10) * Mathf.Cos(k * 30);
+                        c.sx = 1 + 0.1f * sq; c.sy = 1 - 0.1f * sq; c.lean = k < 0 ? 0 : -4 * (1 - SS(k / 0.4f)); c.hr = 0; c.hy = 0;
+                        if (k >= 0 && k < 0.1f) { c.flash = 0.35f * (1 - k / 0.1f); c.fcol = UI.Parchment; }
+                    }
+                    else if (u < 1.0f) { c.pose = rec; float k = (u - 0.75f) / 0.25f; c.sx = L(1.06f, bx, EOut(k)); c.sy = L(0.94f, by, EOut(k)); }
+                    break;
+                case "dodge":
+                    if (u < 0.1f) { float k = EOut(u / 0.1f); c.sx = L(1, 1.08f, k); c.sy = L(1, 0.92f, k); }
+                    else if (u < 0.62f) { c.pose = "dodge"; float k = (u - 0.1f) / 0.52f; c.x = -110 * Mathf.Sin(Mathf.PI * Mathf.Min(1, k * 1.6f) * 0.5f) * (1 - SS((k - 0.55f) / 0.45f)); c.y = -46 * Mathf.Sin(Mathf.PI * Mathf.Min(1, k * 1.8f)); c.lean = -10 * (1 - SS(k)); c.sx = 0.94f; c.sy = 1.06f; c.hr = -5 * (1 - k); c.hy = 0; }
+                    else if (u < 0.9f) { c.pose = rec; float k = (u - 0.62f) / 0.28f; c.sx = L(1.1f, bx, EOut(k)); c.sy = L(0.9f, by, EOut(k)); }
+                    break;
+                case "cheer":
+                    if (u < 0.14f) { float k = EOut(u / 0.14f); c.sx = L(1, 1.1f, k); c.sy = L(1, 0.88f, k); c.hy = 12 * k; }
+                    else if (u < 1.25f) { c.pose = "cheer"; float k = u - 0.14f; float pop = Mathf.Exp(-k * 8) * Mathf.Cos(k * 24); c.sx = 1 - 0.1f * pop; c.sy = 1 + 0.14f * pop; c.y = -26 * Mathf.Sin(Mathf.PI * Mathf.Min(1, k / 0.35f)); c.hr = 3 * Mathf.Sin(k * 7); c.hy = -6 * Mathf.Abs(Mathf.Sin(k * 7)); c.lean = 0; }
+                    else { c.pose = rec; float k = (u - 1.25f) / 0.35f; c.sx = L(1.06f, bx, EOut(k)); c.sy = L(0.94f, by, EOut(k)); }
+                    break;
+                case "skill":
+                case "ultimate":
+                    {
+                        bool ult = clip.id == "ultimate";
+                        float wind = ult ? 0.55f : 0.4f, peakEnd = ult ? 2.2f : 1.9f;
+                        if (u < wind)
+                        {
+                            float k = EOut(u / wind);
+                            if (Has("skill_windup")) { c.pose = "skill_windup"; c.sx = L(1, 1.06f, k); c.sy = L(1, 0.92f, k); c.hy = 6 * k; c.x = ult ? 4 * Mathf.Sin(u * 70) * k : 0; }
+                            else { c.sx = L(1, 1.12f, k); c.sy = L(1, 0.86f, k); c.hy = 16 * k; }
+                        }
+                        else if (u < peakEnd)
+                        {
+                            c.pose = ult ? "ultimate" : "skill"; float k = u - wind;
+                            float pop = Mathf.Exp(-k * 9) * Mathf.Cos(k * 26) * (ult ? 1.3f : 1f);
+                            c.sx = 1 - 0.12f * pop; c.sy = 1 + 0.16f * pop; c.y = (ult ? -40 : -22) * EOut(k / 0.3f) + 3 * Mathf.Sin(k * 7);
+                            c.hr = 2 * Mathf.Sin(k * 6); c.hy = -6 * Mathf.Sin(k * 7 + 1); c.lean = 0;
+                        }
+                        else { c.pose = rec; float k = (u - peakEnd) / (clip.len - peakEnd); c.sx = L(1.1f, bx, EOut(k)); c.sy = L(0.9f, by, EOut(k)); c.y = (ult ? -40 : -22) * (1 - EOut(k * 2)); }
+                        break;
+                    }
+                case "stunned":
+                    c.pose = "stunned"; c.lean = 7 * Mathf.Sin(u * 4.2f); c.x = 8 * Mathf.Sin(u * 2.1f); c.hr = -6 * Mathf.Sin(u * 4.2f - 0.6f); c.hy = 0;
+                    if (u < 0.25f) { c.flash = 0.4f * (1 - u / 0.25f); c.fcol = UI.Amethyst; }
+                    break;
+                case "lowhp":
+                    {
+                        c.pose = "idle_low";
+                        float pulse = Mathf.Repeat(u, 0.95f); if (pulse < 0.18f) { c.flash = 0.16f * (1 - pulse / 0.18f); c.fcol = UI.Red; }
+                        break;
+                    }
+                case "downed":
+                    if (u < 0.32f) { c.pose = "hurt"; float k = u / 0.32f; c.x = -40 * EOut(k); c.lean = -12 * EOut(k); c.flash = Mathf.Max(0, 1 - u / 0.14f) * 0.45f; c.fcol = UI.Red; c.hr = -10 * EOut(k); c.hy = 0; }
+                    else
+                    {
+                        c.pose = "downed"; float k = u - 0.32f;
+                        c.x = -40 - 30 * EOut(k / 0.3f);
+                        c.y = k < 0.18f ? -60 * (1 - EOut(k / 0.18f)) : (k < 0.34f ? -14 * Mathf.Sin(Mathf.PI * (k - 0.18f) / 0.16f) : 0);
+                        if (k < 0.18f) { c.sx = 0.94f; c.sy = 1.06f; }
+                        else if (k < 0.34f) { c.sx = 1.1f; c.sy = 0.9f; }
+                        else { c.sx = L(1.06f, 1, EOut((k - 0.34f) / 0.2f)); c.sy = L(0.94f, 1, EOut((k - 0.34f) / 0.2f)); }
+                        c.lean = 0; c.hr = 0; c.hy = 0;
+                        c.sat = L(1, 0.45f, SS((k - 0.5f) / 0.9f)); c.alpha = L(1, 0.85f, SS((k - 0.6f) / 0.9f));   // a lighter grey-out, not ghostly
+                    }
+                    break;
+                case "reset":
+                    {
+                        float k = EOut(u / 0.35f); c.x = L(-70, 0, k); float pop = Mathf.Exp(-u * 8) * Mathf.Cos(u * 22);
+                        c.sx = 1 - 0.1f * pop; c.sy = 1 + 0.14f * pop; c.sat = L(0.6f, 1, k); c.alpha = L(0.85f, 1, k);
+                        break;
+                    }
+                case "victory":
+                    if (u < 0.16f) { float k = EOut(u / 0.16f); c.sx = L(1, 1.14f, k); c.sy = L(1, 0.84f, k); c.hy = 16 * k; }
+                    else if (u < 0.62f) { c.pose = "victory"; float k = (u - 0.16f) / 0.46f; c.y = -120 * Mathf.Sin(Mathf.PI * k); if (k < 0.45f) { c.sx = 0.88f; c.sy = 1.15f; } else { c.sx = 0.96f; c.sy = 1.05f; } c.hr = -5 * Mathf.Sin(Mathf.PI * k); c.hy = 0; c.lean = 0; }
+                    else
+                    {
+                        c.pose = "victory"; float k = u - 0.62f; float land = Mathf.Exp(-k * 7) * Mathf.Cos(k * 20);
+                        c.sx = 1 + 0.14f * land; c.sy = 1 - 0.16f * land; c.y = k > 0.5f ? -4 * Mathf.Abs(Mathf.Sin(k * 5.5f)) : 0;
+                        c.hr = 2.5f * Mathf.Sin(k * 5.5f); c.hy = -6 * Mathf.Abs(Mathf.Sin(k * 5.5f)); c.lean = 0;
+                    }
+                    break;
             }
-            else if (tau >= T_HURT && tau < T_SKILL)
-            {
-                float u = tau - T_HURT;
-                if (u < 0.5f)
-                {
-                    c.pose = "hurt"; c.label = "HURT"; float k = u / 0.5f;
-                    c.x = -85 * EOut(Mathf.Min(1, u / 0.14f)) * (1 - SS((u - 0.14f) / 0.36f)); c.lean = -9 * (1 - SS(k)); c.hr = -8 * (1 - SS(k)); c.hy = 0;
-                    c.sx = L(0.88f, 1, EOut(k)); c.sy = L(1.1f, 1, EOut(k)); c.flash = Mathf.Max(0, 1 - u / 0.16f) * 0.5f; c.fcol = UI.Red;
-                }
-                else if (u < 0.7f) { float k = (u - 0.5f) / 0.2f; c.sx = L(1.08f, bx, EOut(k)); c.sy = L(0.92f, by, EOut(k)); }
-            }
-            else if (tau >= T_SKILL && tau < (HasUlt ? T_ULT : T_DOWN) || (HasUlt && tau >= T_ULT && tau < T_DOWN))
-            {
-                bool ult = HasUlt && tau >= T_ULT;
-                float u = tau - (ult ? T_ULT : T_SKILL); c.label = ult ? "ULTIMATE" : "SKILL";
-                if (u < 0.22f) { float k = EOut(u / 0.22f); c.sx = L(1, 1.12f, k); c.sy = L(1, 0.86f, k); c.hy = 16 * k; }
-                else if (u < 1.75f)
-                {
-                    c.pose = ult ? "ultimate" : "skill"; float k = u - 0.22f;
-                    float pop = Mathf.Exp(-k * 9) * Mathf.Cos(k * 26) * (ult ? 1.3f : 1f);
-                    c.sx = 1 - 0.12f * pop; c.sy = 1 + 0.16f * pop; c.y = (ult ? -40 : -22) * EOut(k / 0.3f) + 3 * Mathf.Sin(k * 7);
-                    c.hr = 2 * Mathf.Sin(k * 6); c.hy = -6 * Mathf.Sin(k * 7 + 1); c.lean = 0;
-                }
-                else { float k = (u - 1.75f) / 0.4f; c.sx = L(1.1f, bx, EOut(k)); c.sy = L(0.9f, by, EOut(k)); }
-            }
-            else if (tau >= T_DOWN && tau < T_RESET)
-            {
-                float u = tau - T_DOWN; c.label = "DOWNED";
-                if (u < 0.32f) { c.pose = "hurt"; float k = u / 0.32f; c.x = -40 * EOut(k); c.lean = -12 * EOut(k); c.flash = Mathf.Max(0, 1 - u / 0.14f) * 0.45f; c.fcol = UI.Red; c.hr = -10 * EOut(k); c.hy = 0; }
-                else
-                {
-                    c.pose = "downed"; float k = u - 0.32f;
-                    c.x = -40 - 30 * EOut(k / 0.3f);
-                    c.y = k < 0.18f ? -60 * (1 - EOut(k / 0.18f)) : (k < 0.34f ? -14 * Mathf.Sin(Mathf.PI * (k - 0.18f) / 0.16f) : 0);
-                    if (k < 0.18f) { c.sx = 0.94f; c.sy = 1.06f; }
-                    else if (k < 0.34f) { c.sx = 1.1f; c.sy = 0.9f; }
-                    else { c.sx = L(1.06f, 1, EOut((k - 0.34f) / 0.2f)); c.sy = L(0.94f, 1, EOut((k - 0.34f) / 0.2f)); }
-                    c.lean = 0; c.hr = 0; c.hy = 0;
-                    c.sat = L(1, 0.25f, SS((k - 0.5f) / 0.9f)); c.alpha = L(1, 0.6f, SS((k - 0.6f) / 0.9f));
-                }
-            }
-            else if (tau >= T_RESET && tau < T_WIN)
-            {
-                float u = tau - T_RESET; c.label = "RESET";
-                float k = EOut(u / 0.35f); c.x = L(-70, 0, k); float pop = Mathf.Exp(-u * 8) * Mathf.Cos(u * 22);
-                c.sx = 1 - 0.1f * pop; c.sy = 1 + 0.14f * pop; c.sat = L(0.6f, 1, k); c.alpha = L(0.7f, 1, k);
-            }
-            else if (tau >= T_WIN && tau < T_END)
-            {
-                float u = tau - T_WIN; c.label = "VICTORY";
-                if (u < 0.16f) { float k = EOut(u / 0.16f); c.sx = L(1, 1.14f, k); c.sy = L(1, 0.84f, k); c.hy = 16 * k; }
-                else if (u < 0.62f) { c.pose = "victory"; float k = (u - 0.16f) / 0.46f; c.y = -120 * Mathf.Sin(Mathf.PI * k); if (k < 0.45f) { c.sx = 0.88f; c.sy = 1.15f; } else { c.sx = 0.96f; c.sy = 1.05f; } c.hr = -5 * Mathf.Sin(Mathf.PI * k); c.hy = 0; c.lean = 0; }
-                else
-                {
-                    c.pose = "victory"; float k = u - 0.62f; float land = Mathf.Exp(-k * 7) * Mathf.Cos(k * 20);
-                    c.sx = 1 + 0.14f * land; c.sy = 1 - 0.16f * land; c.y = k > 0.5f ? -4 * Mathf.Abs(Mathf.Sin(k * 5.5f)) : 0;
-                    c.hr = 2.5f * Mathf.Sin(k * 5.5f); c.hy = -6 * Mathf.Abs(Mathf.Sin(k * 5.5f)); c.lean = 0;
-                }
-            }
-            if (!poses.ContainsKey(c.pose)) c.pose = "idle";   // a set without that pose falls back to idle
+            return Done(c);
+        }
+
+        /// <summary>A pose the set lacks falls back to a near one.</summary>
+        Pose Done(Pose c)
+        {
+            if (!poses.ContainsKey(c.pose)) c.pose = c.pose == "stunned" ? P("hurt") : "idle";
             return c;
         }
 
@@ -466,15 +572,23 @@ namespace Aetherweave
         // playback
         // =====================================================================
 
+        /// <summary>Hit-stop freezes in story time: (when, length).</summary>
+        IEnumerable<Vector2> Freezes()
+        {
+            yield return new Vector2(S("attack") + ImpactOff, 0.11f);
+            yield return new Vector2(S("hurt"), 0.07f);
+            yield return new Vector2(S("guard") + 0.2f, 0.06f);
+        }
+
         void Play(float from, float to)
         {
             playStart = clock; playFrom = from; playTo = to; fired.Clear(); hitstops.Clear();
-            if (from <= IMPACT && to > IMPACT) hitstops.Add(new Vector2(IMPACT - from, 0.11f));
-            if (from <= T_HURT && to > T_HURT) hitstops.Add(new Vector2(T_HURT - from + (from <= IMPACT && to > IMPACT ? 0.11f : 0f), 0.07f));
-            if (from <= T_DOWN && to > T_DOWN) { }   // no freeze on the downing hit
+            var fs = new List<Vector2>(Freezes()); fs.Sort((a, b) => a.x.CompareTo(b.x));
+            float before = 0f;
+            foreach (var f in fs)
+                if (f.x >= from && f.x < to) { hitstops.Add(new Vector2(f.x - from + before, f.y)); before += f.y; }
         }
-
-        bool Playing { get { return playTo > 0 && Story() < playTo; } }
+        void PlayClip(string id) { var c = Get(id); if (c != null) Play(c.start, c.start + c.len + (id == "victory" ? 1.2f : 0f)); }
 
         /// <summary>Story time of the current clip (play time minus the hit-stop freezes), or -1 when idling.</summary>
         float Story()
@@ -482,8 +596,7 @@ namespace Aetherweave
             if (playTo <= 0) return -1f;
             float t = clock - playStart, tau = t;
             foreach (var h in hitstops) if (t > h.x) tau -= Mathf.Min(h.y, t - h.x);
-            float s = playFrom + tau;
-            return s;
+            return playFrom + tau;
         }
 
         bool Frozen()
@@ -522,22 +635,20 @@ namespace Aetherweave
 
             // ---- hero mesh
             var p = poses[c.pose];
-            if (heroMat.mainTexture != tex[c.pose]) { heroMat.mainTexture = tex[c.pose]; PoseMesh(c.pose, heroMesh); PoseMesh(c.pose, overlayMesh); }
+            if (heroMat.mainTexture != tex[c.pose]) { heroMat.mainTexture = tex[c.pose]; PoseMesh(c.pose, heroMesh); }
             var body = Aff.Make(0, 0, c.lean, c.sx, c.sy) * Aff.Make(-p.anchor[0], -p.anchor[1], 0, 1, 1);
             Aff? head = null;
             if (p.neck != null && p.neck.Length == 2)
                 head = body * Aff.Make(p.neck[0], p.neck[1] + c.hy, c.hr + springA, 1, 1) * Aff.Make(-p.neck[0], -p.neck[1], 0, 1, 1);
-            Deform(heroMesh, c.pose, body, head); Deform(overlayMesh, c.pose, body, head);
+            Deform(heroMesh, c.pose, body, head);
             var pos = HomePos + new Vector3(c.x * U, -c.y * U, 0f);
             hero.localPosition = pos; Billboard(hero);
             heroMat.color = new Color(1, 1, 1, c.alpha);
-            // overlay: the hit flash (white copy tinted) or the grey copy when he's down
-            if (c.flash > 0.01f && tex.ContainsKey(c.pose + "_flash")) { overlayMat.mainTexture = tex[c.pose + "_flash"]; overlayMat.color = new Color(c.fcol.r, c.fcol.g, c.fcol.b, c.flash * c.alpha); }
-            else if (c.sat < 0.99f && tex.ContainsKey(c.pose + "_grey")) { overlayMat.mainTexture = tex[c.pose + "_grey"]; overlayMat.color = new Color(1, 1, 1, (1 - c.sat) * c.alpha); }
-            else overlayMat.color = new Color(1, 1, 1, 0);
+            if (fxShader) { heroMat.SetColor("_Flash", new Color(c.fcol.r, c.fcol.g, c.fcol.b, c.flash)); heroMat.SetFloat("_Sat", c.sat); }
+            var cur = tau >= 0 ? ClipAt(tau) : null; float cu = cur != null ? tau - cur.start : 0f; string cid = cur != null ? cur.id : "";
 
             // ---- dash smear ghosts
-            if (tau >= T_ATK + 0.27f && tau < T_ATK + 0.44f && dt > 0) { ghostXf.Add(pos); ghostIds.Add(c.pose); ghostPoses.Add(heroMesh.vertices); }
+            if (cid == "attack" && cu >= 0.27f && cu < 0.44f && dt > 0) { ghostXf.Add(pos); ghostIds.Add(c.pose); ghostPoses.Add(heroMesh.vertices); }
             else if (ghostXf.Count > 0 && dt > 0) { ghostXf.RemoveAt(0); ghostIds.RemoveAt(0); ghostPoses.RemoveAt(0); }
             while (ghostXf.Count > 4) { ghostXf.RemoveAt(0); ghostIds.RemoveAt(0); ghostPoses.RemoveAt(0); }
             for (int i = 0; i < ghostMeshes.Count; i++)
@@ -547,8 +658,10 @@ namespace Aetherweave
                 ghostMr[i].gameObject.SetActive(on);
                 if (!on) continue;
                 string gid = ghostIds[gi];
-                ghostMat[i].mainTexture = tex.ContainsKey(gid + "_flash") ? tex[gid + "_flash"] : tex[gid];
-                ghostMat[i].color = new Color(UI.Ember.r, UI.Ember.g, UI.Ember.b, 0.3f - 0.08f * i);
+                var gc = set.fx == "sparkle" ? UI.GoldBright : UI.Ember;
+                ghostMat[i].mainTexture = tex[gid];
+                if (fxShader) { ghostMat[i].SetColor("_Flash", new Color(gc.r, gc.g, gc.b, 1f)); ghostMat[i].color = new Color(1, 1, 1, 0.3f - 0.08f * i); }
+                else ghostMat[i].color = new Color(gc.r, gc.g, gc.b, 0.18f - 0.05f * i);
                 PoseMesh(gid, ghostMeshes[i]); ghostMeshes[i].vertices = ghostPoses[gi]; ghostMeshes[i].RecalculateBounds();
                 ghostT[i].localPosition = ghostXf[gi] + new Vector3(0, 0, 0.02f * (i + 1)); ghostT[i].localRotation = hero.localRotation;
             }
@@ -572,9 +685,9 @@ namespace Aetherweave
             foeFlashMat.color = new Color(1, 1, 1, ff);
 
             // ---- camera: a fixed 3/4 view, pushing in on the attack and skill, shaking on hits
-            float atkPush = tau >= T_ATK && tau < T_HURT ? 0.08f * SS((tau - T_ATK - 0.2f) / 0.2f) * (1 - SS((tau - T_ATK - 0.8f) / 0.4f)) : 0f;
-            float sk0 = HasUlt && tau >= T_ULT ? T_ULT : T_SKILL;
-            float skillPush = tau >= T_SKILL && tau < T_DOWN ? (sk0 == T_ULT ? 0.16f : 0.1f) * SS((tau - sk0) / 0.3f) * (1 - SS((tau - sk0 - 1.6f) / 0.5f)) : 0f;
+            float atkPush = cid == "attack" ? 0.08f * SS((cu - 0.2f) / 0.2f) * (1 - SS((cu - 0.8f) / 0.4f)) : 0f;
+            bool isUlt = cid == "ultimate";
+            float skillPush = (cid == "skill" || isUlt) ? (isUlt ? 0.16f : 0.1f) * SS(cu / 0.4f) * (1 - SS((cu - (isUlt ? 2.0f : 1.7f)) / 0.5f)) : 0f;
             if (dt > 0) punch *= Mathf.Pow(0.82f, dt * 30f);
             float zoom = 1f + punch + atkPush + skillPush;
             var focus = new Vector3(0.05f + (set.ranged ? 0.7f : 1.4f) * (atkPush / 0.08f) * 0.5f - 0.9f * Mathf.Min(1f, skillPush / 0.1f), 0.75f, 0.3f);
@@ -590,7 +703,7 @@ namespace Aetherweave
                 var pp = poses[c.pose];
                 if (pp.claws != null)
                     for (int i = 0; i + 1 < pp.claws.Length; i += 2)
-                        for (int n = 0; n < (c.pose == "skill" || c.pose == "ultimate" ? 3 : 1); n++)
+                        for (int n = 0; n < (c.pose == "skill" || c.pose == "ultimate" || c.pose == "skill_windup" ? 3 : 1); n++)
                         {
                             var w = SpriteToWorld(pp, body, new Vector2(pp.claws[i] + Rand(-28, 28), pp.claws[i + 1] + Rand(-28, 28)));
                             if (set.fx == "sparkle")
@@ -603,13 +716,23 @@ namespace Aetherweave
                         }
                 StepParticles(dt);
             }
-            fxBack.Begin(); fxFront.Begin(); fxRings.Begin(); fxStars.Begin();
-            if (tau >= T_SKILL + 0.2f && tau < T_DOWN)
+            fxBack.Begin(); fxFront.Begin(); fxRings.Begin(); fxStars.Begin(); cardsBack.Begin(); cardsFront.Begin();
+            if (cid == "skill" || isUlt)
             {
-                float g0 = HasUlt && tau >= T_ULT ? T_ULT : T_SKILL;
-                float k = Mathf.Min(1, Mathf.Max(0, tau - g0 - 0.2f) / 0.25f) * (1 - SS((tau - g0 - 1.6f) / 0.4f)) * (g0 == T_ULT ? 1.3f : 1f);
-                fxBack.Quad(pos + new Vector3(0, 0.7f, 0.05f), 2.2f, new Color(UI.GoldBright.r, UI.GoldBright.g * 0.85f, UI.GoldBright.b * 0.5f, 0.55f * k), cam);
+                // the glow builds through the wind-up and blooms at the peak
+                float k = SS(cu / (isUlt ? 0.55f : 0.4f)) * (1 - SS((cu - (isUlt ? 2.0f : 1.7f)) / 0.4f)) * (isUlt ? 1.35f : 1f);
+                var gcol = set.fx == "sparkle" ? UI.GoldBright : UI.Ember;
+                fxBack.Quad(pos + new Vector3(0, 0.7f, 0.05f), isUlt ? 3.0f : 2.2f, new Color(gcol.r, gcol.g * 0.9f, gcol.b * 0.6f, 0.55f * k), cam);
+                if (isUlt && set.ultfx == "cardring") CardRing(pos, cu);
+                if (isUlt && set.ultfx == "sunburst") Sunburst(pos, cu);
             }
+            if (cid == "stunned")
+                for (int i = 0; i < 3; i++)
+                {
+                    float a = cu * 4.5f + i * Mathf.PI * 2 / 3;
+                    var top = SpriteToWorld(p, body, new Vector2((p.bbox[0] + p.bbox[2]) / 2, p.bbox[1] + 20));
+                    fxStars.Quad(top + new Vector3(Mathf.Cos(a) * 0.22f, 0.06f + 0.03f * Mathf.Sin(a * 2), Mathf.Sin(a) * 0.12f), 0.11f, UI.GoldBright, cam);
+                }
             foreach (var pt in parts)
             {
                 float u = pt.age / pt.life;
@@ -624,7 +747,7 @@ namespace Aetherweave
                 var col = rg.col; col.a = 1 - u;
                 fxRings.Quad(rg.at, rg.r1 * EOut(u) * 2f, col, cam);
             }
-            fxBack.End(); fxFront.End(); fxRings.End(); fxStars.End();
+            fxBack.End(); fxFront.End(); fxRings.End(); fxStars.End(); cardsBack.End(); cardsFront.End();
 
             // ---- UI: label, damage numbers, screen flash
             label.text = c.label;
@@ -674,8 +797,11 @@ namespace Aetherweave
 
         void Events(float tau)
         {
-            if (Once("dashdust", tau, T_ATK + 0.27f)) { Dust(Stage(HomeX - 10, 0), set.ranged ? 6 : 14, 0.15f); Snd("whoosh"); }
-            if (set.ranged && Once("throw", tau, T_ATK + 0.34f))
+            float a0 = S("attack"), hu0 = S("hurt");
+            if (Once("entrjump", tau, S("entrance") + 0.02f)) Snd("whoosh");
+            if (Once("entrland", tau, S("entrance") + 0.6f)) { shake = 6; Dust(Stage(HomeX, 0), 20, 0.35f); Snd("impact"); }
+            if (Once("dashdust", tau, a0 + 0.27f)) { Dust(Stage(HomeX - 10, 0), set.ranged ? 6 : 14, 0.15f); Snd("whoosh"); }
+            if (set.ranged && Once("throw", tau, a0 + 0.34f))
             {
                 // the cards streak from his hand to the dummy
                 var from = Stage(HomeX + 120, 200); var to = Stage(FoeX - 20, 160);
@@ -685,7 +811,7 @@ namespace Aetherweave
                     parts.Add(new Particle { pos = Vector3.Lerp(from, to, -lag * 0.2f), vel = (to - from) / 0.13f * Rand(0.85f, 1.1f), life = 0.13f + lag * 0.05f, size = Rand(0.04f, 0.08f), col = UI.GoldBright, front = true, grav = 0f });
                 }
             }
-            if (Once("impact", tau, IMPACT))
+            if (Once("impact", tau, a0 + ImpactOff))
             {
                 foeHitTau = tau; shake = 14; punch = 0.07f; screenFlash = 0.16f;
                 var at = Stage(FoeX - 20, 160);
@@ -695,8 +821,8 @@ namespace Aetherweave
                 Pop(Stage(FoeX + 10, 300), "2,431", UI.GoldBright, true);
                 Snd("crit");
             }
-            if (Once("land", tau, T_ATK + 1.1f)) Dust(Stage(HomeX, 0), 18, 0.35f);
-            if (Once("hurt", tau, T_HURT))
+            if (Once("land", tau, a0 + 1.1f)) Dust(Stage(HomeX, 0), 18, 0.35f);
+            if (Once("hurt", tau, hu0))
             {
                 foeJabTau = tau - 0.12f; shake = 9; punch = 0.03f;
                 var at = Stage(HomeX + 40, 170);
@@ -705,30 +831,95 @@ namespace Aetherweave
                 Pop(Stage(HomeX - 10, 320), "-612", UI.Red, false);
                 Snd("hit");
             }
-            if (Once("skillpop", tau, T_SKILL + 0.22f))
+            float g0 = S("guard");
+            if (Once("guardjab", tau, g0 + 0.08f)) foeJabTau = tau;
+            if (Once("block", tau, g0 + 0.2f))
+            {
+                shake = 6; punch = 0.02f;
+                var at = Stage(HomeX + 90, 170);
+                Burst(at, 30, 1.6f, UI.Parchment, 0.15f, 0.35f, 0.02f, 0.04f);
+                rings.Add(new Ring { at = at, t0 = clock, col = UI.Parchment, r1 = 0.45f });
+                Pop(Stage(HomeX - 10, 330), "BLOCK", UI.Sandstone, false, 34); Pop(Stage(HomeX - 10, 270), "-96", UI.Red, false, 30);
+                Snd("shield");
+            }
+            float d0 = S("dodge");
+            if (Once("dodgejab", tau, d0 + 0.12f)) { foeJabTau = tau; Snd("whoosh"); }
+            if (Once("miss", tau, d0 + 0.26f)) { Pop(Stage(HomeX + 30, 330), "MISS", UI.Parchment, false, 34); Dust(Stage(HomeX - 40, 0), 8, 0.2f); }
+            if (Once("cheer", tau, S("cheer") + 0.2f))
+            {
+                Snd("buff"); punch = 0.02f;
+                for (int i = 0; i < 40; i++)
+                    parts.Add(new Particle { pos = Stage(HomeX + Rand(-120, 120), Rand(0, 60)), vel = new Vector3(Rand(-0.05f, 0.05f), Rand(0.5f, 1.1f), 0), life = Rand(0.6f, 1.2f), size = Rand(0.03f, 0.06f), col = UI.GoldBright, front = rng.NextDouble() < 0.5, grav = 0f });
+                rings.Add(new Ring { at = Stage(HomeX, 20), t0 = clock, col = UI.GoldBright, r1 = 0.9f });
+                Pop(Stage(HomeX, 340), "ATK UP", UI.GoldBright, false, 34);
+            }
+            float s0 = S("skill"), u0 = S("ultimate");
+            if (Has("skill_windup") && Once("skillcharge", tau, s0 + 0.02f)) Snd("charge");
+            if (Once("skillpop", tau, s0 + 0.4f))
             {
                 punch = 0.05f; shake = 5; screenFlash = 0.12f;
                 rings.Add(new Ring { at = Stage(HomeX, 150), t0 = clock, col = UI.GoldBright, r1 = 1.2f });
-                Burst(Stage(HomeX, 160), 70, 1.4f, UI.GoldBright, 0.5f, 1.1f, 0.025f, 0.05f, -0.2f);
+                Burst(Stage(HomeX, 160), 70, 1.4f, set.fx == "sparkle" ? UI.GoldBright : UI.Ember, 0.5f, 1.1f, 0.025f, 0.05f, -0.2f);
                 Snd("skill");
             }
-            if (HasUlt && Once("ultpop", tau, T_ULT + 0.22f))
+            if (Once("ultcharge", tau, u0 + 0.02f)) Snd("charge");
+            if (Once("ultpop", tau, u0 + 0.55f))
             {
                 punch = 0.08f; shake = 10; screenFlash = 0.22f;
                 rings.Add(new Ring { at = Stage(HomeX, 160), t0 = clock, col = UI.GoldBright, r1 = 1.8f });
                 rings.Add(new Ring { at = Stage(HomeX, 160), t0 = clock + 0.12f, col = UI.Parchment, r1 = 1.2f });
-                Burst(Stage(HomeX, 170), 120, 1.9f, UI.GoldBright, 0.6f, 1.3f, 0.025f, 0.06f, -0.2f);
+                Burst(Stage(HomeX, 170), 120, 1.9f, set.fx == "sparkle" ? UI.GoldBright : UI.Ember, 0.6f, 1.3f, 0.025f, 0.06f, -0.2f);
                 Snd("ult");
             }
-            if (Once("downhit", tau, T_DOWN)) { shake = 10; foeJabTau = tau - 0.12f; Burst(Stage(HomeX + 40, 170), 20, 1.1f, UI.Amethyst, 0.25f, 0.6f, 0.025f, 0.05f); Snd("hit"); }
-            if (Once("thud", tau, T_DOWN + 0.5f)) { shake = 7; Dust(Stage(HomeX - 60, 0), 26, 0.5f); Snd("defeat"); }
-            if (Once("revive", tau, T_RESET)) { Burst(Stage(HomeX - 40, 120), 44, 0.8f, UI.GoldBright, 0.4f, 0.9f, 0.025f, 0.05f, -0.4f); Snd("heal"); }
-            if (Once("winjump", tau, T_WIN + 0.16f)) Dust(Stage(HomeX, 0), 10, 0.2f);
-            if (Once("winland", tau, T_WIN + 0.62f))
+            if (Once("stun", tau, S("stunned"))) { foeJabTau = tau - 0.12f; shake = 7; Burst(Stage(HomeX + 40, 170), 18, 1.0f, UI.Amethyst, 0.2f, 0.45f, 0.025f, 0.05f); Pop(Stage(HomeX, 340), "STUNNED", UI.Amethyst, false, 34); Snd("debuff"); }
+            if (Once("lowhp", tau, S("lowhp") + 0.05f)) { Pop(Stage(HomeX, 340), "LOW HP", UI.Red, false, 30); Snd("weak"); }
+            float dn = S("downed");
+            if (Once("downhit", tau, dn)) { shake = 10; foeJabTau = tau - 0.12f; Burst(Stage(HomeX + 40, 170), 20, 1.1f, UI.Amethyst, 0.25f, 0.6f, 0.025f, 0.05f); Snd("hit"); }
+            if (Once("thud", tau, dn + 0.5f)) { shake = 7; Dust(Stage(HomeX - 60, 0), 26, 0.5f); Snd("defeat"); }
+            if (Once("revive", tau, S("reset"))) { Burst(Stage(HomeX - 40, 120), 44, 0.8f, UI.GoldBright, 0.4f, 0.9f, 0.025f, 0.05f, -0.4f); Snd("heal"); }
+            float w0 = S("victory");
+            if (Once("winjump", tau, w0 + 0.16f)) Dust(Stage(HomeX, 0), 10, 0.2f);
+            if (Once("winland", tau, w0 + 0.62f))
             {
                 Dust(Stage(HomeX, 0), 14, 0.3f); Snd("victory");
                 for (int i = 0; i < 26; i++)
                     parts.Add(new Particle { pos = Stage(HomeX + Rand(-150, 150), Rand(180, 380)), vel = new Vector3(Rand(-0.1f, 0.1f), Rand(0.05f, 0.2f), 0), life = Rand(0.6f, 1.3f), size = Rand(0.06f, 0.11f), col = UI.GoldBright, star = true, front = true, grav = 0.05f });
+            }
+        }
+
+        /// <summary>The Ultimate's ring of cards: gathers in during the wind-up, spins wide at the peak, scatters at the end.
+        /// Cards behind him go in the back batch, cards in front in the front batch.</summary>
+        void CardRing(Vector3 heroPos, float u)
+        {
+            const int n = 12;
+            float grow = EOut((u - 0.25f) / 0.45f), fade = 1 - SS((u - 2.05f) / 0.35f);
+            if (grow <= 0 || fade <= 0) return;
+            float r = L(0.25f, 1.0f, grow) + 0.25f * SS((u - 2.0f) / 0.4f);
+            var centre = heroPos + new Vector3(0, 0.72f, 0);
+            for (int i = 0; i < n; i++)
+            {
+                float a = u * 2.6f + i * Mathf.PI * 2 / n;
+                var off = new Vector3(Mathf.Cos(a) * r, Mathf.Sin(a) * 0.18f * r + 0.05f * Mathf.Sin(u * 3 + i), Mathf.Sin(a) * r * 0.55f);
+                var col = new Color(1, 1, 1, fade * Mathf.Clamp01(grow * 1.5f));
+                float flip = Mathf.Abs(Mathf.Cos(a * 1.5f + u * 4));   // each card turns as it orbits
+                (off.z > 0 ? cardsBack : cardsFront).Card(centre + off, 0.16f * Mathf.Max(0.25f, flip), 0.24f, a * Mathf.Rad2Deg * 0.4f + 15f * Mathf.Sin(u * 5 + i), col, cam);
+                if (rng.NextDouble() < 0.25) parts.Add(new Particle { pos = centre + off, vel = Vector3.zero, life = 0.35f, size = Rand(0.02f, 0.035f), col = UI.GoldBright, front = off.z <= 0, grav = 0f });
+            }
+        }
+
+        /// <summary>Tezca's Ultimate: a sun disc rising behind him with slowly turning rays.</summary>
+        void Sunburst(Vector3 heroPos, float u)
+        {
+            float k = SS((u - 0.3f) / 0.35f) * (1 - SS((u - 2.05f) / 0.4f));
+            if (k <= 0) return;
+            var centre = heroPos + new Vector3(0, 0.95f, 0.08f);
+            fxBack.Quad(centre, 1.7f * L(0.6f, 1f, k), new Color(UI.GoldBright.r, UI.GoldBright.g, UI.GoldBright.b * 0.7f, 0.7f * k), cam);
+            fxBack.Quad(centre, 0.9f * L(0.6f, 1f, k), new Color(1f, 0.97f, 0.85f, 0.6f * k), cam);
+            for (int i = 0; i < 12; i++)
+            {
+                float a = i * Mathf.PI * 2 / 12 + u * 0.5f;
+                for (int j = 1; j <= 3; j++)
+                    fxBack.Quad(centre + new Vector3(Mathf.Cos(a), Mathf.Sin(a), 0) * (0.35f + 0.28f * j) * k, 0.26f - 0.05f * j, new Color(UI.Ember.r, UI.Ember.g, UI.Ember.b, 0.45f * k / j), cam);
             }
         }
 
@@ -774,9 +965,9 @@ namespace Aetherweave
             }
         }
 
-        void Pop(Vector3 at, string text, Color c, bool crit)
+        void Pop(Vector3 at, string text, Color c, bool crit, int size = 46)
         {
-            var t = UI.Text(root, text, 46, c, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            var t = UI.Text(root, text, size, c, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Place(t.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(400, 80));
             UI.Outline(t, UI.Obsidian, 3);
             Text ct = null;
@@ -801,27 +992,28 @@ namespace Aetherweave
             setLabel = UI.Text(root, (set.name ?? setId) + " · Battle Sprite Test", 24, UI.Mute, TextAnchor.UpperLeft);
             UI.Place(setLabel.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -88), new Vector2(800, 40)); UI.Outline(setLabel, UI.Obsidian, 2);
 
-            var bar = UI.Node("Controls", root);
-            UI.Place(bar, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 26), new Vector2(1820, 84));
-            UI.HLayout(bar, 12, 0, TextAnchor.MiddleCenter);
-            Btn(bar, "Play all", () => Play(0f, T_END + 1.2f), BtnStyle.Gold);
-            Btn(bar, "Idle", () => { playTo = -1f; }, BtnStyle.Dark);
-            Btn(bar, "Attack", () => Play(T_ATK, T_HURT), BtnStyle.Dark);
-            Btn(bar, "Hurt", () => Play(T_HURT, T_SKILL), BtnStyle.Dark);
-            Btn(bar, "Skill", () => Play(T_SKILL, HasUlt ? T_ULT : T_DOWN), BtnStyle.Dark);
-            if (HasUlt) Btn(bar, "Ultimate", () => Play(T_ULT, T_DOWN), BtnStyle.Dark);
-            Btn(bar, "Downed", () => Play(T_DOWN, T_WIN), BtnStyle.Dark);
-            Btn(bar, "Victory", () => Play(T_WIN, T_END + 1.2f), BtnStyle.Dark);
-            var sb = Btn(bar, "Speed 1x", () => { speed = speed >= 1f ? 0.5f : speed >= 0.5f ? 0.25f : 1f; speedLabel.text = "Speed " + (speed >= 1f ? "1x" : speed >= 0.5f ? "½x" : "¼x"); }, BtnStyle.Ghost);
+            // two rows of buttons: Play all and one per clip the set has, then speed and back
+            var rows = new[] { UI.Node("Controls2", root), UI.Node("Controls1", root) };
+            for (int r = 0; r < 2; r++) { UI.Place(rows[r], new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 18 + r * 86), new Vector2(1860, 78)); UI.HLayout(rows[r], 10, 0, TextAnchor.MiddleCenter); }
+            var items = new List<KeyValuePair<string, Action>>();
+            items.Add(new KeyValuePair<string, Action>("Play all", () => Play(0f, End + 1.2f)));
+            foreach (var cl in clips)
+            {
+                if (cl.button == null) continue; var id = cl.id;
+                items.Add(new KeyValuePair<string, Action>(cl.button, id == "idle" ? (Action)(() => { playTo = -1f; }) : () => PlayClip(id)));
+            }
+            int half = (items.Count + 2 + 1) / 2;
+            for (int i = 0; i < items.Count; i++) Btn(rows[i < half ? 1 : 0], items[i].Key, items[i].Value, i == 0 ? BtnStyle.Gold : BtnStyle.Dark);
+            var sb = Btn(rows[0], "Speed 1x", () => { speed = speed >= 1f ? 0.5f : speed >= 0.5f ? 0.25f : 1f; speedLabel.text = "Speed " + (speed >= 1f ? "1x" : speed >= 0.5f ? "½x" : "¼x"); }, BtnStyle.Ghost);
             speedLabel = sb.GetComponentInChildren<Text>();
-            Btn(bar, "Back", () => GameRoot.I.Navigate(ScreenId.Home), BtnStyle.Ghost);
-            Play(0f, T_END + 1.2f);   // run the whole sequence once on open
+            Btn(rows[0], "Back", () => GameRoot.I.Navigate(ScreenId.Home), BtnStyle.Ghost);
+            Play(0f, End + 1.2f);   // run the whole sequence once on open
         }
 
         Button Btn(RectTransform bar, string label, Action a, BtnStyle s)
         {
             var b = UI.Button(bar, label, a, s, 24);
-            UI.Size(b, label.Length > 7 ? 190 : 160, 72);
+            UI.Size(b, label.Length > 7 ? 180 : 150, 70);
             return b;
         }
 
@@ -843,6 +1035,17 @@ namespace Aetherweave
             public void Quad(Vector3 at, float size, Color col, Camera cam)
             {
                 var r = cam.transform.right * (size * 0.5f); var u = cam.transform.up * (size * 0.5f);
+                int i = v.Count;
+                v.Add(at - r - u); v.Add(at - r + u); v.Add(at + r + u); v.Add(at + r - u);
+                uv.Add(new Vector2(0, 0)); uv.Add(new Vector2(0, 1)); uv.Add(new Vector2(1, 1)); uv.Add(new Vector2(1, 0));
+                c.Add(col); c.Add(col); c.Add(col); c.Add(col);
+                tri.Add(i); tri.Add(i + 1); tri.Add(i + 2); tri.Add(i); tri.Add(i + 2); tri.Add(i + 3);
+            }
+            /// <summary>A w x h card facing the camera, turned rotDeg in its own plane.</summary>
+            public void Card(Vector3 at, float w, float h, float rotDeg, Color col, Camera cam)
+            {
+                var q = Quaternion.AngleAxis(rotDeg, cam.transform.forward);
+                var r = q * cam.transform.right * (w * 0.5f); var u = q * cam.transform.up * (h * 0.5f);
                 int i = v.Count;
                 v.Add(at - r - u); v.Add(at - r + u); v.Add(at + r + u); v.Add(at + r - u);
                 uv.Add(new Vector2(0, 0)); uv.Add(new Vector2(0, 1)); uv.Add(new Vector2(1, 1)); uv.Add(new Vector2(1, 0));

@@ -43,3 +43,15 @@ These scripts produced the placeholder and UI art. Most portraits and monsters h
 - `music/synth.py` holds numpy synth loops (22050 Hz mono WAV) for the home, battle, story, event, tower and dungeon themes.
 
 These write into the current folder. Copy the results into `Assets/Aetherweave/Art/...` or `Audio/Music`.
+
+## Chibi battle sprites
+
+`python3 Tools/art/chibi_import.py <folder> <set_id> --name "Chibi Hildergrant" --fx sparkle|embers [--ranged] --ultfx cardring|sunburst|none`
+
+Imports a hero's chibi pose package (Muse's `<hero>_chibi_<pose>.webp`, the 16 pose ids of the
+template) into `Resources/BattleSprites/<set_id>/`: keys out the white background (including the
+enclosed gaps under capes and arms and any painted floor shadow), writes `<pose>.png` (no flash/grey
+copies; the renderer does those) and `set.json` with each pose's anchor, box, neck and hand points.
+Necks and hand points are guessed, then corrected by `Tools/art/chibi_overrides/<set_id>.json`;
+check `/tmp/<set_id>_review.png` (cyan = neck/head pivot at the chin, magenta = hand points, green =
+feet anchor), fix the overrides, and rerun. Missing poses are listed; the test screen falls back.
