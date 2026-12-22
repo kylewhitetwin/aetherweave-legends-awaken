@@ -111,7 +111,7 @@ The plot, cast and plans live in the Claude Doc **"Aetherweave story bible — n
 - **Prototype art** has artists' signatures in places; confirm permission before any public release. An image sent with a hero's name replaces `Art/Portraits/<id>.png` at 768×768 (monsters: `Art/Enemies/<id>.png`).
 - **Branches:** work on `ui-phone`; after every change commit, merge into `main` and push (owner's standing OK), and copy changed files to the PC.
 - **Communication:** the owner works mostly from the phone. Ask before large or ambiguous reworks, offer choices for open-ended asks, give honest opinions and numbers, keep replies short.
-- **Saving tokens (owner's request):** keep files out of the chat (don't send files for review unless asked; read only the parts of files you need), batch small changes, and for tiny tweaks the full doc update can wait until the end of a session.
+- **Quality first (owner, 22 Dec 2026, now on the Max plan):** he wants high quality and full effort over saving tokens. Read what you need to get it right, check work thoroughly (compile, tests, sims, Unity when possible), and keep HANDOFF up to date as you go. Replies to him can still be short.
 
 ## How to work on it
 - **Working copy:** clone the repo, branch from `main`. Edit there.
