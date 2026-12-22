@@ -561,14 +561,55 @@ namespace Aetherweave
         /// Turns one result card over (owner, 21 Dec: slower). A 4-star gets a shorter, silver version. A 5-star holds a beat first, its spot glowing, then lands
         /// with a punch: a gold flash, a ring and a glyph wheel bursting out from it, the cards shaking, and a heavy buzz.
         /// </summary>
+        // tap to speed up (owner, 21 Dec): the first tap turns the rest of the cards 3x faster (a 5-star keeps a
+        // shorter pause and impact), a second tap turns over every card left at once
+        static float revealSpeed = 1f;
+        static bool revealAll;
+        static Text revealHint;
+        static float D(float seconds) { return seconds / revealSpeed; }
+
+        /// <summary>An invisible layer over the results while the cards turn: tap once to speed up, again to show all.</summary>
+        static Image TapToSpeed(RectTransform o)
+        {
+            revealSpeed = 1f; revealAll = false;
+            var t = UI.Image(o, Color.clear, UI.White, "TapToSpeed");
+            UI.Fill(t.rectTransform);
+            t.raycastTarget = true;
+            revealHint = UI.Text(t.transform, "Tap to speed up", 22, UI.Mute, TextAnchor.LowerCenter, true, FontStyle.Italic);
+            UI.Place(revealHint.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 70), new Vector2(600, 34));
+            revealHint.raycastTarget = false;
+            UI.Click(t, () =>
+            {
+                if (revealSpeed < 2f) { revealSpeed = 3f; if (revealHint != null) revealHint.text = "Tap again to show all"; }
+                else { revealAll = true; if (revealHint != null) revealHint.text = ""; }
+            });
+            return t;
+        }
+
+        /// <summary>Show all: the cards still face down turn at once, with one flip and, if a 5-star is among them, its impact.</summary>
+        static void RevealRest(List<Transform> cards, List<int> rarities, int from)
+        {
+            int top = 0;
+            for (int i = from; i < cards.Count; i++)
+            {
+                if (cards[i] == null) continue;
+                cards[i].localScale = Vector3.one;
+                top = Mathf.Max(top, rarities[i]);
+            }
+            if (top <= 0) return;
+            AudioManager.I.Sfx("flip");
+            if (top >= 5) { AudioManager.I.Sfx("impact"); AudioManager.I.Sfx("reveal5"); Haptics.Big(); }
+            else if (top == 4) { AudioManager.I.Sfx("reveal4"); Haptics.Ultimate(); }
+        }
+
         static IEnumerator RevealCard(RectTransform o, RectTransform grid, Transform c, int rarity)
         {
             if (c == null) yield break;
             if (rarity < 4)
             {
                 AudioManager.I.Sfx("flip");
-                UI.Tween(0.42f, k => { if (c != null) c.localScale = new Vector3(UI.EaseOutBack(k), 1, 1); });
-                yield return new WaitForSecondsRealtime(0.22f);
+                UI.Tween(D(0.42f), k => { if (c != null) c.localScale = new Vector3(UI.EaseOutBack(k), 1, 1); });
+                yield return new WaitForSecondsRealtime(D(0.22f));
                 yield break;
             }
             if (rarity == 4)
@@ -579,7 +620,7 @@ namespace Aetherweave
                 var g4 = UI.Image(o, new Color(sc.r, sc.g, sc.b, 0f), UI.Soft, "Gather4");
                 g4.raycastTarget = false;
                 g4.rectTransform.position = c.position;
-                yield return UI.TweenRoutine(0.3f, k =>
+                yield return UI.TweenRoutine(D(0.3f), k =>
                 {
                     if (g4 == null) return;
                     g4.color = new Color(sc.r, sc.g, sc.b, 0.55f * k);
@@ -587,18 +628,18 @@ namespace Aetherweave
                 });
                 AudioManager.I.Sfx("reveal4");
                 Haptics.Ultimate();
-                UI.Tween(0.55f, k => { if (c != null) c.localScale = new Vector3(UI.EaseOutBack(k), 1, 1) * Mathf.Lerp(1.1f, 1f, k); });
+                UI.Tween(D(0.55f), k => { if (c != null) c.localScale = new Vector3(UI.EaseOutBack(k), 1, 1) * Mathf.Lerp(1.1f, 1f, k); });
                 var r4 = UI.Image(o, new Color(sc.r, sc.g, sc.b, 0.8f), UI.Ring, "Ring4");
                 r4.raycastTarget = false;
                 r4.rectTransform.position = c.position;
-                yield return UI.TweenRoutine(0.5f, k =>
+                yield return UI.TweenRoutine(D(0.5f), k =>
                 {
                     if (r4 != null) { r4.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(w4, w4 * 2.2f, Mathf.Sqrt(k)); r4.color = new Color(sc.r, sc.g, sc.b, 0.8f * (1 - k)); }
                     if (g4 != null) g4.color = new Color(sc.r, sc.g, sc.b, 0.55f * (1 - k));
                 });
                 if (r4 != null) Object.Destroy(r4.gameObject);
                 if (g4 != null) Object.Destroy(g4.gameObject);
-                yield return new WaitForSecondsRealtime(0.08f);
+                yield return new WaitForSecondsRealtime(D(0.08f));
                 yield break;
             }
             // the pause: a gold glow gathers where the card will turn
@@ -606,7 +647,7 @@ namespace Aetherweave
             gather.raycastTarget = false;
             gather.rectTransform.position = c.position;
             float cardW = ((RectTransform)c).rect.width * grid.localScale.x;
-            yield return UI.TweenRoutine(0.7f, k =>
+            yield return UI.TweenRoutine(D(0.7f), k =>
             {
                 if (gather == null) return;
                 gather.color = new Color(1f, 0.8f, 0.35f, 0.75f * k);
@@ -616,7 +657,7 @@ namespace Aetherweave
             AudioManager.I.Sfx("impact");
             AudioManager.I.Sfx("reveal5");
             Haptics.Big();
-            UI.Tween(0.28f, k => { if (c != null) c.localScale = new Vector3(UI.EaseOutBack(k), 1, 1) * Mathf.Lerp(1.25f, 1f, k); });
+            UI.Tween(D(0.28f), k => { if (c != null) c.localScale = new Vector3(UI.EaseOutBack(k), 1, 1) * Mathf.Lerp(1.25f, 1f, k); });
             // flash
             var flash = UI.Image(o, new Color(1f, 0.93f, 0.72f, 0.6f), UI.White, "Flash");
             flash.raycastTarget = false;
@@ -634,7 +675,7 @@ namespace Aetherweave
             }
             var basePos = grid.anchoredPosition;
             var cardPos = c.localPosition;
-            yield return UI.TweenRoutine(0.7f, k =>
+            yield return UI.TweenRoutine(D(0.7f), k =>
             {
                 // the card itself rattles and rocks a little as it lands, settling by the end (owner, 21 Dec)
                 if (c != null)
@@ -666,7 +707,7 @@ namespace Aetherweave
             if (ring != null) Object.Destroy(ring.gameObject);
             if (wheel != null) Object.Destroy(wheel.gameObject);
             if (gather != null) Object.Destroy(gather.gameObject);
-            yield return new WaitForSecondsRealtime(0.25f);
+            yield return new WaitForSecondsRealtime(D(0.25f));
         }
 
         static void NewGlow(RectTransform card, bool sparkle)
@@ -892,8 +933,15 @@ namespace Aetherweave
                 FadeWhite(whiteOut);
                 yield return new WaitForSecondsRealtime(0.25f);
             }
+            var rar = new List<int>();
+            foreach (var r in results) if (r.hero != null) rar.Add(r.hero.rarity);
+            var speedTap = TapToSpeed(o);
             for (int i = 0; i < cards.Count; i++)
-                yield return RevealCard(o, grid, cards[i], results[i].hero.rarity);
+            {
+                if (revealAll) { RevealRest(cards, rar, i); break; }
+                yield return RevealCard(o, grid, cards[i], rar[i]);
+            }
+            if (speedTap != null) Object.Destroy(speedTap.gameObject);
             ResultsVoice(results);
             Busy = false;
             var row = UI.Node("Buttons", o);
@@ -901,8 +949,8 @@ namespace Aetherweave
             UI.Place(row, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 60), new Vector2(800, 80));
             var cfg = Game.DB.gacha;
             if (results.Count > 1 && Game.CanAffordPulls(results.Count))
-                if (again != null) UI.Size(UI.Button(row, "Summon ×" + results.Count + " again", () => { Object.Destroy(o.gameObject); again(); }, BtnStyle.Teal), 340, 72);
-            UI.Size(UI.Button(row, "Done", () => { Object.Destroy(o.gameObject); done(); }, BtnStyle.Dark), 220, 72);
+                if (again != null) UI.Size(UI.Button(row, "Summon ×" + results.Count + " again", () => { AudioManager.I.FadeVoice(); Object.Destroy(o.gameObject); again(); }, BtnStyle.Teal), 340, 72);
+            UI.Size(UI.Button(row, "Done", () => { AudioManager.I.FadeVoice(); Object.Destroy(o.gameObject); done(); }, BtnStyle.Dark), 220, 72);
         }
 
         /// <summary>Weapon summons: a forge flash, then the weapon cards.</summary>
@@ -944,6 +992,8 @@ namespace Aetherweave
                 if (s > 0.5f) grid.localScale = Vector3.one * s;
                 grid.sizeDelta = new Vector2(cols * 252, rows * 322);
             }
+            var speedTap = TapToSpeed(o);
+            var rest = new List<Transform>(); var restRar = new List<int>();
             foreach (var r in results)
             {
                 if (r.weapon == null) continue;
@@ -952,8 +1002,11 @@ namespace Aetherweave
                 if (r.label == "New") NewGlow(card.rectTransform, true);
                 card.transform.localScale = new Vector3(0, 1, 1);
                 Canvas.ForceUpdateCanvases();
+                if (revealAll) { rest.Add(card.transform); restRar.Add(w.rarity); continue; }
                 yield return RevealCard(o, grid, card.transform, w.rarity);
             }
+            RevealRest(rest, restRar, 0);
+            if (speedTap != null) Object.Destroy(speedTap.gameObject);
             var row = UI.Node("Buttons", o);
             UI.HLayout(row, 20, 0, TextAnchor.MiddleCenter);
             UI.Place(row, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 50), new Vector2(800, 80));
