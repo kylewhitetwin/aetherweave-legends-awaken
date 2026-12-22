@@ -27,6 +27,21 @@ namespace Aetherweave.EditorTools
         public const string SideRoot = "Assets/Aetherweave/Resources/Sides";
         public const string VoiceRoot = "Assets/Aetherweave/Resources/Voice";
 
+        /// <summary>3D hero models (FBX with a Mixamo-named skeleton plus tail_/cape_ chains for SpringBones). Imported as Humanoid so animations can be shared.</summary>
+        public const string HeroModelRoot = "Assets/Aetherweave/Models/Heroes";
+
+        void OnPreprocessModel()
+        {
+            if (!assetPath.StartsWith(HeroModelRoot) || !assetPath.EndsWith(".fbx", System.StringComparison.OrdinalIgnoreCase)) return;
+            var mi = (ModelImporter)assetImporter;
+            // Humanoid avatar from the model's own T-pose; the extra tail and cape bones are left to SpringBones
+            mi.animationType = ModelImporterAnimationType.Human;
+            mi.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+            mi.importAnimation = false;
+            mi.importCameras = false;
+            mi.importLights = false;
+        }
+
         void OnPreprocessAudio()
         {
             if (!assetPath.StartsWith(VoiceRoot)) return;
@@ -56,6 +71,18 @@ namespace Aetherweave.EditorTools
                 ct.anisoLevel = 4;
                 ct.maxTextureSize = assetPath.Contains("_pano_") ? 4096 : 1024;   // the mountain panoramas wrap the whole horizon
                 ct.textureCompression = TextureImporterCompression.Compressed;
+                return;
+            }
+            if (assetPath.StartsWith(HeroModelRoot))
+            {
+                // the textures that come out of a hero FBX (its .fbm folder): plain textures, normal maps marked as such
+                var mt = (TextureImporter)assetImporter;
+                bool normal = assetPath.ToLowerInvariant().Contains("_normal");
+                mt.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
+                mt.sRGBTexture = !normal && !assetPath.ToLowerInvariant().Contains("_rm");
+                mt.mipmapEnabled = true;
+                mt.maxTextureSize = 1024;
+                mt.textureCompression = TextureImporterCompression.Compressed;
                 return;
             }
             if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(CostumeRoot) && !assetPath.StartsWith(CitizenRoot) && !assetPath.StartsWith(SideRoot)) return;
