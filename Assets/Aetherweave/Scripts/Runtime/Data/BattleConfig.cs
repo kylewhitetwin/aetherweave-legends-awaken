@@ -99,6 +99,13 @@ namespace Aetherweave
         public float poisonPower = 0.6f;
         public int poisonTurns = 3;
         public int paralyzeTurns = 2;
+        [Header("Seal (owner, 21 Dec)")]
+        [Tooltip("Turns a seal lasts, counted in the sealed unit's own turns. Re-sealing refreshes it, it doesn't stack.")]
+        public int sealTurns = 2;
+        [Tooltip("After a seal wears off, the unit can't be sealed again for this many of its turns.")]
+        public int sealImmuneTurns = 1;
+        [Tooltip("A boss's once-per-fight ultimate seal (EnemyData.ultSeal) lasts this many of the hero's turns.")]
+        public int ultSealTurns = 2;
         [Tooltip("Chance a paralyzed enemy loses its turn (bosses use the boss chance).")]
         [Range(0, 1)] public float paralyzeSkip = 0.4f;
         [Range(0, 1)] public float bossParalyzeSkip = 0.25f;
@@ -400,6 +407,17 @@ namespace Aetherweave
         public string DescribeSkill(SkillData s)
         {
             if (!string.IsNullOrEmpty(s.description)) return s.description;
+            if (s.seal <= 0f) return DescribeSkillBase(s);
+            string seal = (s.seal >= 1f ? " Seals" : " " + Pct(s.seal) + " chance to seal") + " the target's Skill for " + sealTurns + " turns (bosses: its trait and special)"
+                + (s.sealEnergy > 0 ? ", stealing " + s.sealEnergy + " energy" : "") + ".";
+            if (s.sealOnly && s.type == SkillType.Shock) return "Hits one enemy for " + Pct(SkillPower(s)) + " ATK." + seal + " Cooldown: " + SkillCooldown(s) + " turns.";
+            string b = DescribeSkillBase(s);
+            int cdAt = b.LastIndexOf(" Cooldown:");
+            return cdAt >= 0 ? b.Substring(0, cdAt) + seal + b.Substring(cdAt) : b + seal;
+        }
+
+        string DescribeSkillBase(SkillData s)
+        {
             float p = SkillPower(s);
             string cd = " Cooldown: " + SkillCooldown(s) + " turns.";
             switch (s.type)
@@ -424,6 +442,15 @@ namespace Aetherweave
         public string DescribeUltimate(UltimateData u)
         {
             if (!string.IsNullOrEmpty(u.description)) return u.description;
+            string b = DescribeUltimateBase(u);
+            if (u.sealTurns <= 0) return b;
+            string seal = " Seals every enemy hit for " + u.sealTurns + (u.sealTurns == 1 ? " turn." : " turns.");
+            int at = b.LastIndexOf(" Needs ");
+            return at >= 0 ? b.Substring(0, at) + seal + b.Substring(at) : b + seal;
+        }
+
+        string DescribeUltimateBase(UltimateData u)
+        {
             float p = UltimatePower(u);
             string cost = " Needs " + ultimateCost + " energy.";
             switch (u.type)

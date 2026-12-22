@@ -28,6 +28,8 @@ namespace Aetherweave
         [Range(0, 1)] public float traitChance = 0.3f;
         [Tooltip("Strength of the trait: share of damage drained, shield as share of max HP, size of a stat change, or power of the second strike.")]
         [Range(0, 2)] public float traitPower = 0.2f;
+        [Tooltip("Boss only: once per fight, when it falls to half HP, it seals the Ultimate of the hero with the most energy for BattleConfig.ultSealTurns turns (energy keeps building).")]
+        public bool ultSeal;
         [Tooltip("Old setting: chance on each attack to lower the target's ATK. Kept for older assets; use the Weaken trait instead.")]
         [Range(0, 1)] public float weakenChance;
 
@@ -64,6 +66,7 @@ namespace Aetherweave
                 case MonsterTrait.Weaken: return "Weaken: " + c + "% chance per hit to cut the target's ATK by " + p + "%.";
                 case MonsterTrait.TwinStrike: return "Twin Strike: " + c + "% chance to bite again for " + p + "% power.";
                 case MonsterTrait.Enrage: return "Enrage: below half HP, ATK rises by " + p + "% for the rest of the fight.";
+                case MonsterTrait.Seal: return "Seal: " + c + "% chance per hit to seal the target's Skill for 2 turns.";
             }
             return "No trait.";
         }

@@ -61,7 +61,7 @@ namespace Aetherweave
             public float rise = 1f;         // 0 to 1 while a new enemy rises out of the floor
             public Transform emblem;        // the element mark floating above the card
             public Renderer shieldR, enrageR; // status auras: blue shimmer, red heat
-            public float poisonTick, shockTick;
+            public float poisonTick, shockTick, sealTick;
             public float lift;              // victory: the card rises and glows
             public Rect artUV; public float artW, artH, artY0, artX;   // the portrait's place, for shattering
             public Image ghost;             // preview: the slice of HP the chosen action would take
@@ -818,7 +818,7 @@ namespace Aetherweave
                 actionBtns[i].interactable = ok;
                 var img = actionBtns[i].GetComponent<Image>();
                 img.color = ok ? Color.white : new Color(0.45f, 0.45f, 0.45f, 1f);
-                string label = i == 0 ? "Attack" : i == 1 ? (u.cooldown > 0 ? "Skill (" + u.cooldown + ")" : "Skill") : i == 2 ? (ok ? "Ultimate!" : "Ultimate") : "Defend";
+                string label = i == 0 ? "Attack" : i == 1 ? (u.sealLeft > 0 ? "Sealed (" + u.sealLeft + ")" : u.cooldown > 0 ? "Skill (" + u.cooldown + ")" : "Skill") : i == 2 ? (u.ultSealed > 0 ? "Sealed (" + u.ultSealed + ")" : ok ? "Ultimate!" : "Ultimate") : "Defend";
                 actionLabels[i].text = label;
             }
         }
@@ -1207,6 +1207,7 @@ namespace Aetherweave
                         if (hot) { var c = v.enrageR.material.color; c.a = 0.4f + 0.3f * Mathf.Abs(Mathf.Sin(time * 9f)); v.enrageR.material.color = c; v.enrageR.transform.localScale = new Vector3(1f + 0.06f * pulse, 1f + 0.1f * pulse, 1); }
                     }
                     if (v.unit.poisonTurns > 0 && (v.poisonTick -= dt) <= 0) { v.poisonTick = 0.28f; Mote(v, new Color(0.45f, 0.95f, 0.35f, 1f), 0.3f, 1.4f); }
+                    if ((v.unit.sealLeft > 0 || v.unit.ultSealed > 0) && (v.sealTick -= dt) <= 0) { v.sealTick = 0.32f; Mote(v, UI.Amethyst, 0.26f, 0.9f); }
                     if (v.unit.paralyzed > 0 && (v.shockTick -= dt) <= 0) { v.shockTick = 0.18f; Mote(v, new Color(1f, 0.92f, 0.3f, 1f), 0.22f, 0.5f); }
                 }
                 else

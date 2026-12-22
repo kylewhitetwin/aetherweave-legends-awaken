@@ -360,7 +360,7 @@ namespace Aetherweave
                     break;
                 case 1:
                     title = u.hero.skill.name;
-                    body = Cfg.DescribeSkill(u.hero.skill) + (u.cooldown > 0 ? "\n\n<color=#ff9a8a>Ready in " + u.cooldown + " turn" + (u.cooldown > 1 ? "s" : "") + ".</color>" : "\n\n<color=#35c48d>Ready.</color>");
+                    body = Cfg.DescribeSkill(u.hero.skill) + (u.sealLeft > 0 ? "\n\n<color=" + "#" + ColorUtility.ToHtmlStringRGB(UI.Amethyst) + ">Sealed</color> for " + u.sealLeft + " more turn" + (u.sealLeft > 1 ? "s" : "") + "." : u.cooldown > 0 ? "\n\n<color=#ff9a8a>Ready in " + u.cooldown + " turn" + (u.cooldown > 1 ? "s" : "") + ".</color>" : "\n\n<color=#35c48d>Ready.</color>");
                     break;
                 case 2:
                     title = u.hero.ultimate.name;
@@ -390,6 +390,8 @@ namespace Aetherweave
             if (u.defending) st.Append("\n<color=#bfe4ff>Guard</color>: takes " + Mathf.RoundToInt(Cfg.defendDamageReduction * 100) + "% less damage until its next turn.");
             if (u.enraged) st.Append("\n<color=#ff7a5a>Enraged</color>: hits much harder.");
             if (u.poisonTurns > 0) st.Append("\n<color=#b4f06a>Poison</color>: takes damage each turn for " + u.poisonTurns + " more turn" + (u.poisonTurns > 1 ? "s" : "") + ".");
+            if (u.sealLeft > 0) st.Append("\n<color=" + "#" + ColorUtility.ToHtmlStringRGB(UI.Amethyst) + ">Sealed</color>: " + (u.isHero ? "can't use his Skill" : "its trait and special are off") + " (" + u.sealLeft + " turn" + (u.sealLeft > 1 ? "s" : "") + " left).");
+            if (u.ultSealed > 0) st.Append("\n<color=" + "#" + ColorUtility.ToHtmlStringRGB(UI.Amethyst) + ">Ultimate sealed</color>: energy keeps building (" + u.ultSealed + " turn" + (u.ultSealed > 1 ? "s" : "") + " left).");
             if (u.paralyzed > 0) st.Append("\n<color=#ffe45a>Paralyzed</color>: may lose its turns (" + u.paralyzed + " left).");
             if (u.counter) st.Append("\n<color=#ffd0f0>Counter</color>: strikes back at the next enemy hit.");
             foreach (var b in u.buffs) st.Append("\n" + (b.value > 0 ? "<color=#9f9>" : "<color=#f99>") + b.stat + (b.value > 0 ? " up " : " down ") + Mathf.RoundToInt(Mathf.Abs(b.value) * 100) + "%</color> for " + b.turns + " turn" + (b.turns != 1 ? "s" : "") + ".");
@@ -553,7 +555,7 @@ namespace Aetherweave
             if (v.turnArrow != null) v.turnArrow.gameObject.SetActive(cur && !ended);
             if (u.isHero)
             {
-                bool sready = !u.dead && u.cooldown <= 0;
+                bool sready = !u.dead && u.cooldown <= 0 && u.sealLeft <= 0;
                 if (sready && !v.skillWasReady) SkillReady(v);
                 v.skillWasReady = sready;
             }
@@ -588,6 +590,8 @@ namespace Aetherweave
                 if (u.enraged) list.Add("st_enraged|");
                 if (u.poisonTurns > 0) list.Add("st_poison|" + u.poisonTurns);
                 if (u.paralyzed > 0) list.Add("st_paralyze|" + u.paralyzed);
+                if (u.sealLeft > 0) list.Add("st_seal|" + u.sealLeft);
+                if (u.ultSealed > 0) list.Add("st_ultseal|" + u.ultSealed);
                 if (u.counter) list.Add("st_counter|");
                 foreach (var b in u.buffs) list.Add("st_" + b.stat.ToString().ToLowerInvariant() + "|" + b.turns + "|" + (b.value > 0 ? "up" : "down"));
             }
@@ -802,8 +806,9 @@ namespace Aetherweave
             hintText.text = UI.ByDevice("Tap an enemy to target, hold a move or fighter for details. ", "Tap an enemy to target. Keys 1-4. Hold for details. ") + "Defend: " + Mathf.RoundToInt(Cfg.defendDamageReduction * 100) + "% less damage until your next turn, +" + Cfg.energyOnDefend + " energy.";
             skillLabel.text = u.hero.skill.name;
             ultLabel.text = u.hero.ultimate.name;
-            skillShade.gameObject.SetActive(u.cooldown > 0);
-            skillCd.text = u.cooldown.ToString();
+            skillShade.gameObject.SetActive(u.cooldown > 0 || u.sealLeft > 0);
+            skillCd.text = u.sealLeft > 0 ? "Sealed\n" + u.sealLeft : u.cooldown.ToString();
+            skillCd.color = u.sealLeft > 0 ? UI.Amethyst : UI.Parchment;
             UnitView me;
             if (views.TryGetValue(u.uid, out me) && me.skillJustReady && u.cooldown <= 0) { me.skillJustReady = false; PulseButton(skillBtn, ElementInfo.Color(u.element)); }
             skillBtn.transform.parent.GetComponentsInChildren<UIGradient>(true)[0].top = ElementInfo.Color(u.element);

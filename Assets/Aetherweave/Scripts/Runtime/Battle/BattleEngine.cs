@@ -37,6 +37,11 @@ namespace Aetherweave
         // status effects (heroes inflict these on enemies)
         public float poison;
         public int poisonTurns, paralyzed;
+        /// <summary>Seal (owner, 21 Dec): turns left with the Skill locked (heroes) or the trait and boss special off (enemies);
+        /// ultSealed locks a hero's Ultimate (a boss's once-per-fight seal). Counted in the unit's own turns (EndTurn).</summary>
+        public int sealLeft, ultSealed, sealImmune, sealStamp;
+        /// <summary>A boss has used its once-per-fight ultimate seal.</summary>
+        public bool ultSealUsed;
         public BattleUnit poisoner;
         /// <summary>Duelist counter stance: answers the next enemy hit before their next turn.</summary>
         public bool counter;
@@ -390,13 +395,20 @@ namespace Aetherweave
             foreach (var b in u.buffs) if (b.stamp != stamp) b.turns--;
             u.buffs.RemoveAll(b => b.turns <= 0);
             if (u.taunt > 0 && u.tauntStamp != stamp) u.taunt--;
+            // seals count down on the sealed unit's own turns (not the turn they landed on); then a short immunity
+            if (u.sealStamp != stamp)
+            {
+                if (u.sealImmune > 0) u.sealImmune--;
+                if (u.sealLeft > 0 && --u.sealLeft == 0) u.sealImmune = cfg.sealImmuneTurns;
+                if (u.ultSealed > 0) u.ultSealed--;
+            }
         }
 
         public bool CanUse(BattleUnit u, ActionKind k)
         {
             if (u == null || u.dead || !u.isHero) return false;
-            if (k == ActionKind.Skill) return u.cooldown <= 0;
-            if (k == ActionKind.Ultimate) return u.energy >= cfg.ultimateCost;
+            if (k == ActionKind.Skill) return u.cooldown <= 0 && u.sealLeft <= 0;
+            if (k == ActionKind.Ultimate) return u.energy >= cfg.ultimateCost && u.ultSealed <= 0;
             return true;
         }
 
@@ -474,10 +486,19 @@ namespace Aetherweave
                     GainEnergy(u, cfg.energyOnAttack);
                     break;
                 case ActionKind.Skill:
+                    hitLog.Clear(); logging = true;
                     DoSkill(u, c.skill, target, ev);
+                    logging = false;
+                    if (c.skill.seal > 0f)
+                        foreach (var t in hitLog)
+                            if (!t.dead && rng.NextDouble() < c.skill.seal + u.statusChance && Seal(u, t, cfg.sealTurns, ev) && c.skill.sealEnergy > 0)
+                                GainEnergy(u, c.skill.sealEnergy);
                     break;
                 case ActionKind.Ultimate:
+                    hitLog.Clear(); logging = true;
                     DoUltimate(u, c.ultimate, target, ev);
+                    logging = false;
+                    if (c.ultimate.sealTurns > 0) foreach (var t in hitLog) if (!t.dead) Seal(u, t, c.ultimate.sealTurns, ev);
                     break;
                 case ActionKind.Defend:
                     u.defending = true;
@@ -534,7 +555,7 @@ namespace Aetherweave
                 case SkillType.Shock:
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
                     HitT(u, t, p, ev, s.effect);
-                    if (t != null && !t.dead) Paralyze(u, t, ev);
+                    if (t != null && !t.dead && !s.sealOnly) Paralyze(u, t, ev);
                     break;
                 case SkillType.Hinder:
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
@@ -868,12 +889,27 @@ namespace Aetherweave
             var hs = Alive(heroes);
             if (hs.Count == 0) return ev;
             var e = u.enemy;
-            if (e.trait == MonsterTrait.Harden && rng.NextDouble() < e.traitChance)
+            bool quiet = u.sealLeft > 0;   // sealed: no trait, no boss special this turn
+            if (quiet) ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Sealed" });
+            // a boss's once-per-fight ultimate seal, at half HP: the hero closest to his Ultimate loses it for a while
+            if (u.isBoss && e.ultSeal && !u.ultSealUsed && !quiet && u.HpRatio <= 0.5f)
+            {
+                BattleUnit most = null;
+                foreach (var h in hs) if (most == null || h.energy > most.energy) most = h;
+                if (most != null)
+                {
+                    u.ultSealUsed = true;
+                    most.ultSealed = Mathf.Max(most.ultSealed, cfg.ultSealTurns);
+                    most.sealStamp = stamp;
+                    ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = most, text = "Ultimate Sealed" });
+                }
+            }
+            if (!quiet && e.trait == MonsterTrait.Harden && rng.NextDouble() < e.traitChance)
             {
                 ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Harden" });
                 AddShield(u, u, u.maxHp * e.traitPower, ev, null);
             }
-            if (u.isBoss && cfg.bossSpecialEvery > 0 && u.turns % cfg.bossSpecialEvery == 0)
+            if (!quiet && u.isBoss && cfg.bossSpecialEvery > 0 && u.turns % cfg.bossSpecialEvery == 0)
             {
                 BossSpecial(u, hs, ev);
                 return ev;
@@ -882,7 +918,7 @@ namespace Aetherweave
             ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
             int dealt = Hit(u, t, 1f, ev, e.effect);
             AfterEnemyHit(u, t, dealt, ev);
-            if (e.trait == MonsterTrait.TwinStrike && rng.NextDouble() < e.traitChance)
+            if (!quiet && e.trait == MonsterTrait.TwinStrike && rng.NextDouble() < e.traitChance)
             {
                 var hs2 = Alive(heroes);
                 if (hs2.Count > 0)
@@ -918,10 +954,12 @@ namespace Aetherweave
         void AfterEnemyHit(BattleUnit u, BattleUnit t, int dealt, List<BattleEvent> ev)
         {
             var e = u.enemy;
+            if (u.sealLeft > 0) return;   // a sealed enemy's trait is off
             if (e.trait == MonsterTrait.Drain && dealt > 0 && !u.dead) Heal(u, u, dealt * e.traitPower, ev, null);
             if (t == null || t.dead) return;
             if (e.trait == MonsterTrait.Sunder && rng.NextDouble() < e.traitChance) AddBuff(t, StatKind.DEF, -e.traitPower, ev);
             if (e.trait == MonsterTrait.Weaken && rng.NextDouble() < e.traitChance) AddBuff(t, StatKind.ATK, -e.traitPower, ev);
+            if (e.trait == MonsterTrait.Seal && rng.NextDouble() < e.traitChance) Seal(u, t, cfg.sealTurns, ev);
             else if (e.weakenChance > 0 && rng.NextDouble() < e.weakenChance) AddBuff(t, StatKind.ATK, -0.2f, ev);
         }
 
@@ -992,9 +1030,31 @@ namespace Aetherweave
 
         // ---------- primitives ----------
 
+        // the enemies a hero's skill or ultimate hits, for its seal
+        readonly List<BattleUnit> hitLog = new List<BattleUnit>();
+        bool logging;
+
+        /// <summary>Seals a unit for some of its own turns: a hero can't use his Skill; an enemy loses its trait and boss special.
+        /// Refreshes rather than stacks; bosses take half (at least 1); a unit just out of a seal is briefly immune.</summary>
+        bool Seal(BattleUnit src, BattleUnit t, int turns, List<BattleEvent> ev)
+        {
+            if (t == null || t.dead || turns <= 0) return false;
+            if (t.sealImmune > 0 && t.sealLeft <= 0)
+            {
+                ev.Add(new BattleEvent { type = BattleEventType.Trait, source = src, target = t, text = "Seal resisted" });
+                return false;
+            }
+            if (t.isBoss) turns = Mathf.Max(1, turns / 2);
+            t.sealLeft = Mathf.Max(t.sealLeft, turns);
+            t.sealStamp = stamp;
+            ev.Add(new BattleEvent { type = BattleEventType.Trait, source = src, target = t, text = "Sealed" });
+            return true;
+        }
+
         int Hit(BattleUnit a, BattleUnit t, float mult, List<BattleEvent> ev, BattleEffect fx, bool forceCrit = false)
         {
             if (t == null || t.dead) return 0;
+            if (logging && a.isHero && !t.isHero && !hitLog.Contains(t)) hitLog.Add(t);
             if (a.isHero && a.cls == Role.DPS) mult *= 1 + cfg.strikerDamage;
             if (a.isHero && a.cls == Role.Controller && t.Slowed) mult *= 1 + cfg.controllerVsSlowed;
             if (!a.isHero && a.Slowed) mult *= 1 - cfg.slowDamageDown;

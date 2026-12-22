@@ -451,6 +451,44 @@ def st_counter():
     save(s, "ui_st_counter")
 
 
+def grad_fill_stroke(c, top, bot, lw=10, rim='#7a4a12', ink=INK):
+    """Glossy fill like the painted status icons: a top-to-bottom gradient, a gold rim inside the dark outline."""
+    x0, y0, x1, y1 = c.fill_extents()
+    g = cairo.LinearGradient(0, y0, 0, y1); g.add_color_stop_rgb(0, *hexc(top)); g.add_color_stop_rgb(1, *hexc(bot))
+    c.set_source(g); c.fill_preserve()
+    c.set_source_rgb(*ink); c.set_line_width(lw + 6); c.stroke_preserve()
+    c.set_source_rgb(*hexc(rim)); c.set_line_width(max(3, lw * 0.45)); c.stroke()
+
+
+def shine(c, x, y, w, h):
+    c.save(); rrect(c, x, y, w, h, h / 2); c.set_source_rgba(1, 1, 1, 0.45); c.fill(); c.restore()
+
+
+def st_seal():
+    """Sealed (skill locked): a violet padlock bound by a band of golden light."""
+    s, c = new()
+    c.new_path(); c.arc(128, 104, 54, math.pi, 0); c.line_to(182, 124); c.line_to(156, 124); c.line_to(156, 104); c.arc_negative(128, 104, 28, 0, math.pi); c.line_to(100, 124); c.line_to(74, 124); c.close_path()
+    grad_fill_stroke(c, '#fff4d0', '#c99a3a', 8, '#8a5a1a')
+    rrect(c, 46, 116, 164, 124, 22); grad_fill_stroke(c, '#c9a6ff', '#5a2aa8', 10, '#e8c46a')
+    shine(c, 62, 128, 100, 14)
+    c.move_to(40, 190); c.line_to(216, 158); c.line_to(216, 182); c.line_to(40, 214); c.close_path(); grad_fill_stroke(c, '#fff8d8', '#f0b640', 6, '#a8741c')
+    c.arc(128, 160, 15, 0, 2 * math.pi); fill(c, '#2c1a4a')
+    c.move_to(121, 166); c.line_to(135, 166); c.line_to(131, 186); c.line_to(125, 186); c.close_path(); fill(c, '#2c1a4a')
+    save(s, "ui_st_seal")
+
+
+def st_ultseal():
+    """Ultimate sealed: a gold star with a violet padlock over it."""
+    s, c = new()
+    star(c, 116, 112, 104, 46); grad_fill_stroke(c, '#fff0a0', '#e8901a', 10, '#fff2b0')
+    c.new_path(); c.arc(176, 158, 32, math.pi, 0); c.line_to(208, 170); c.line_to(192, 170); c.line_to(192, 158); c.arc_negative(176, 158, 16, 0, math.pi); c.line_to(160, 170); c.line_to(144, 170); c.close_path()
+    grad_fill_stroke(c, '#fff4d0', '#c99a3a', 6, '#8a5a1a')
+    rrect(c, 130, 164, 92, 80, 14); grad_fill_stroke(c, '#c9a6ff', '#5a2aa8', 8, '#e8c46a')
+    shine(c, 140, 172, 56, 10)
+    c.arc(176, 200, 10, 0, 2 * math.pi); fill(c, '#2c1a4a')
+    save(s, "ui_st_ultseal")
+
+
 def st_atk():
     """ATK: a sword."""
     s, c = new()
@@ -512,7 +550,7 @@ def app_icon():
 
 
 if __name__ == "__main__":
-    for f in (campaign, summon, shop, events, heroes, home, deals, summoning, totems, supplies, exchange, armory, story, store, minigame, lock, pointer, st_taunt, st_guard, st_enraged, st_poison, st_paralyze, st_counter, st_atk, st_def, st_spd, st_hp):
+    for f in (campaign, summon, shop, events, heroes, home, deals, summoning, totems, supplies, exchange, armory, story, store, minigame, lock, pointer, st_taunt, st_guard, st_enraged, st_poison, st_paralyze, st_seal, st_ultseal, st_counter, st_atk, st_def, st_spd, st_hp):
         f()
     for up in (True, False):
         st_arrow(up)
