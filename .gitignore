@@ -66,3 +66,8 @@ Tools/voice/out/
 # Unreleased art kept off GitHub (spoilers): lives only on the owner's PC
 /Assets/Aetherweave/Private/
 /Assets/Aetherweave/Private.meta
+# Sonniss GDC bundle sounds: licensed for use in the game, not for posting as files (credits in CREDITS.txt). PC-only.
+/Assets/Aetherweave/Resources/Audio/Battle3D/*.ogg
+/Assets/Aetherweave/Resources/Audio/Battle3D/*.ogg.meta
+# Python caches
+__pycache__/
