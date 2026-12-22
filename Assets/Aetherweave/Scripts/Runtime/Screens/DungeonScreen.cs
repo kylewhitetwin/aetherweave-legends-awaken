@@ -70,7 +70,7 @@ namespace Aetherweave
         void BuildIntro(RectTransform body, DungeonData d)
         {
             var h = UI.Text(body, "Today's descent", 38, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(h, -1, 54);
-            var t = UI.Text(body, d.description + "\n\n• Fight " + d.floors.Count + " battles back to back. HP and energy carry over; fallen heroes stay down.\n• After each floor, choose 1 of " + d.choices + " blessings.\n• When the run ends you get one relic: 3★ for floors 1–5, rising 4★/5★ odds after floor 5, a guaranteed 5★ for clearing all " + d.floors.Count + ".\n• One run a day. Floors reset at midnight.", 23, UI.Ink);
+            var t = UI.Text(body, d.description + "\n\n• Fight " + d.floors.Count + " battles back to back. HP and energy carry over; fallen heroes stay down.\n• After each floor, choose 1 of " + d.choices + " blessings.\n• When the run ends you get one relic: 3★ for floors 1–5, rising 4★/5★ odds after floor 5, a guaranteed 5★ for clearing all " + d.floors.Count + ". Its type (Charm, Talisman, Idol or Locket) usually suits your team's classes.\n• One run a day. Floors reset at midnight.", 23, UI.Ink);
             UI.Size(t, -1, 260);
             var th = UI.Text(body, "Team for this run", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(th, -1, 44);
             Widgets.MiniTeam(body, Rebuild);

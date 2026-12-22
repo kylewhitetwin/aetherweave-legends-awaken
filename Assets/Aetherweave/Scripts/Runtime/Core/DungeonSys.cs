@@ -227,7 +227,7 @@ namespace Aetherweave
             RelicItem r = null;
             if (rarity > 0)
             {
-                r = Relics.Make(rarity, rng);
+                r = Relics.Make(rarity, Relics.DropType(s.team, rng), rng);   // leans toward the team's classes
                 Game.Save.relics.Add(r);
                 s.relicUid = r.uid;
             }

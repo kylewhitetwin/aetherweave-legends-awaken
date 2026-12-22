@@ -34,7 +34,10 @@ namespace Aetherweave
     public enum EventMissionKind { Battle, Story, Trial }
     public enum Currency { Gold, Gems }
 
-    public enum ModKind { HPPct, ATKPct, DEFPct, SPD, CritRate, CritDamage, StartEnergy, SkillPower, UltPower, Healing, DamageReduction, StatusChance }
+    /// <summary>A relic's type fixes what its main effect can be (relics overhaul, 22 Dec 2026).</summary>
+    public enum RelicType { Charm, Talisman, Idol, Locket }
+
+    public enum ModKind { HPPct, ATKPct, DEFPct, SPD, CritRate, CritDamage, StartEnergy, SkillPower, UltPower, Healing, DamageReduction, StatusChance, Resolve }   // Resolve added 22 Dec 2026 (appended: saved relics keep their numbers)
 
     /// <summary>A stat change from a weapon, relic or dungeon blessing. Percentages are fractions (0.1 = 10%).</summary>
     [Serializable]
@@ -120,6 +123,7 @@ namespace Aetherweave
                 case ModKind.Healing: return "Healing done";
                 case ModKind.DamageReduction: return "Damage taken";
                 case ModKind.StatusChance: return "Status chance";
+                case ModKind.Resolve: return "Resolve";
             }
             return k.ToString();
         }
@@ -147,6 +151,7 @@ namespace Aetherweave
             if (t.healing > 0) parts.Add(Text(ModKind.Healing, t.healing));
             if (t.damageReduction > 0) parts.Add(Text(ModKind.DamageReduction, t.damageReduction));
             if (t.statusChance > 0) parts.Add(Text(ModKind.StatusChance, t.statusChance));
+            if (t.resolve > 0) parts.Add(Text(ModKind.Resolve, t.resolve));
             return string.Join(" · ", parts.ToArray());
         }
     }
@@ -154,7 +159,7 @@ namespace Aetherweave
     /// <summary>All modifiers on a hero, summed.</summary>
     public class ModTotals
     {
-        public float hpPct, atkPct, defPct, spd, critRate, critDamage, startEnergy, skillPower, ultPower, healing, damageReduction, statusChance;
+        public float hpPct, atkPct, defPct, spd, critRate, critDamage, startEnergy, skillPower, ultPower, healing, damageReduction, statusChance, resolve;
 
         public void Add(StatMod m, float scale = 1f)
         {
@@ -174,6 +179,7 @@ namespace Aetherweave
                 case ModKind.Healing: healing += v; break;
                 case ModKind.DamageReduction: damageReduction += v; break;
                 case ModKind.StatusChance: statusChance += v; break;
+                case ModKind.Resolve: resolve += v; break;
             }
         }
     }

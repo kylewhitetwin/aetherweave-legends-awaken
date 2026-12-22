@@ -115,6 +115,8 @@ namespace Aetherweave
         [Tooltip("Fire damage per Burn stack at the start of each of the target's turns, as a share of the burner's ATK (before DEF).")]
         public float burnPower = 0.12f;
         public int burnMaxStacks = 3;
+        [Tooltip("Relic Resolve: the most chance a hero can have to shrug off an enemy's Seal, Burn or stat cut.")]
+        [Range(0, 1)] public float resolveCap = 0.5f;
         [Tooltip("Turns a burn lasts; every new stack resets it.")]
         public int burnTurns = 3;
         [Tooltip("Share of healing a burning unit loses (Drain included).")]

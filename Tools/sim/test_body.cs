@@ -80,7 +80,7 @@ Check(!Game.IsCurrentFormat(old) && Game.IsCurrentFormat(Game.NewSave()) && Game
 // locked heroes keep their slot when Auto fills the rest
 { var weak=Game.OwnedCharacters(); weak.Sort((a1,b1)=>Game.Power(a1.id).CompareTo(Game.Power(b1.id))); var w=weak[0]; Game.Save.team[2]=w.id; if(!HeroExtras.IsLocked(w.id)) HeroExtras.ToggleLock(w.id); Game.AutoTeam(); bool kept=Game.Save.team[2]==w.id; int dup=0; var seen=new HashSet<string>(); foreach(var t in Game.Save.team) if(t!="" && !seen.Add(t)) dup++; Check(kept && dup==0,"Auto keeps a locked hero in place ("+w.id+") with no duplicates"); HeroExtras.ToggleLock(w.id); HeroExtras.ToggleFavorite(w.id); Check(HeroExtras.IsFavorite(w.id),"favourite toggles on"); HeroExtras.ToggleFavorite(w.id); }
 // relic fit: a Guardian wants HP/DEF/damage reduction
-{ var r=new RelicItem{rarity=4}; r.mods.Add(new StatMod(ModKind.HPPct,0.1f)); r.mods.Add(new StatMod(ModKind.DEFPct,0.1f)); r.mods.Add(new StatMod(ModKind.CritRate,0.05f)); Check(HeroExtras.RelicFit(r,CH["hector"])==2 && HeroExtras.RelicFit(r,CH["durgan"])==1,"relic fit scores by class"); }
+{ var r=new RelicItem{rarity=4}; r.mods.Add(new StatMod(ModKind.HPPct,0.1f)); r.mods.Add(new StatMod(ModKind.DEFPct,0.1f)); r.mods.Add(new StatMod(ModKind.CritRate,0.05f)); Check(HeroExtras.RelicFit(r,CH["hector"])==4 && HeroExtras.RelicFit(r,CH["durgan"])==1,"relic fit scores by class (+2 when the type is his class's: an HP relic is a Talisman, a Guardian's type)"); }
 // login includes the daily supply
 { var S2=Game.Save; S2.loginDate=""; int g0=S2.gems; Login.Check(); Check(S2.gems>=g0+db.dailyGems && S2.lastDaily==Game.Today,"login pays the daily supply (+"+(S2.gems-g0)+" gems)"); }
 // classes
@@ -791,4 +791,63 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
 { var kd=cfg.DescribeUltimate(CH["kemmet"].ultimate); var ks=HeroInfoPopups.StatusesIn(kd);
   Check(ks.Contains("Slow") && ks.Contains("Judged") && ks.Contains("Paralyze"),"Kemmet's ultimate card offers Slow, Paralyze and Judged ("+string.Join(", ",ks.ToArray())+")");
   Check(!HeroInfoPopups.StatusesIn("Hits toward the enemy").Contains("Ward") && HeroInfoPopups.StatusesIn("Grants a Ward to allies").Contains("Ward"),"'toward' is not a Ward"); }
+// relics overhaul (owner-approved option B, 22 Dec): types, levels, rerolls, salvage, class-leaning drops, Resolve
+{ var rgc=db.gacha; var S3=Game.Save;
+  // an old relic converts: its first effect becomes the main one and sets the type; nothing else changes
+  var oldR=new RelicItem{uid="r_old",rarity=4}; oldR.mods.Add(new StatMod(ModKind.CritRate,0.1f)); oldR.mods.Add(new StatMod(ModKind.HPPct,0.05f)); oldR.mods.Add(new StatMod(ModKind.SPD,4f));
+  Relics.Convert(oldR); Check(oldR.typed && Relics.Type(oldR)==RelicType.Charm && oldR.level==0 && oldR.mods.Count==3 && Mathf.Approximately(Relics.Value(oldR,0),0.1f),"an old relic converts: Crit rate first makes it a Charm at +0, effects unchanged");
+  // new relics: the main effect comes from the type, side effects never repeat, 1/2/3 sides by rarity
+  bool okMain=true, okSides=true, okUniq=true; var rr=new System.Random(11);
+  for(int k=0;k<400;k++){ int rar=3+k%3; var t=(RelicType)(k%4); var x=Relics.Make(rar,t,rr);
+    if(Array.IndexOf(Relics.Mains(t),x.mods[0].kind)<0) okMain=false; if(x.mods.Count-1!=rar-2) okSides=false;
+    var seen=new HashSet<ModKind>(); foreach(var m in x.mods) if(!seen.Add(m.kind)) okUniq=false; }
+  Check(okMain,"a relic's main effect is one its type allows (400 relics)"); Check(okSides,"3/4/5-star relics start with 1/2/3 side effects"); Check(okUniq,"no relic repeats an effect");
+  Check(Relics.TypeOf(ModKind.Resolve)==RelicType.Talisman && Relics.TypeFor(Role.Tank)==RelicType.Talisman && Relics.TypeFor(Role.Healer)==RelicType.Locket && Relics.TypeFor(Role.Support)==RelicType.Idol && Relics.TypeFor(Role.DPS)==RelicType.Charm,"types match classes (Talisman Guardian, Locket Healer, Idol Support, Charm Striker)");
+  // upgrades: the main effect grows 10% a level, +1/+3/+5 add a side effect, at most 4
+  var u5=Relics.Make(5,RelicType.Charm,new System.Random(5)); float m0=u5.mods[0].value; S3.forgeEmbers=1000; int e0=S3.forgeEmbers;
+  int lv=0; while(Relics.Upgrade(u5,new System.Random(lv))) lv++;
+  Check(lv==Relics.MaxLevel && u5.level==Relics.MaxLevel && !Relics.Upgrade(u5),"a relic upgrades to +"+Relics.MaxLevel+" and no further");
+  Check(e0-S3.forgeEmbers==rgc.RelicLevelCost(5)*5,"upgrading a 5-star to +5 costs "+(rgc.RelicLevelCost(5)*5)+" Forge Embers");
+  Check(u5.mods.Count-1==Relics.MaxSides,"a +5 five-star holds 4 side effects (had 3, the third add raised one)");
+  Check(Mathf.Abs(Relics.Value(u5,0)-m0*(1+rgc.relicMainPerLevel*5))<0.0011f && Mathf.Approximately(u5.mods[0].value,m0),"its main effect works at +50% ("+m0+" -> "+Relics.Value(u5,0)+"), the stored +0 value is kept");
+  var u3=Relics.Make(3,RelicType.Idol,new System.Random(8)); Relics.Upgrade(u3,new System.Random(1)); Check(u3.mods.Count==3,"a 3-star at +1 gains a side effect (1 -> 2)");
+  // the hero gets the upgraded value
+  { var hs=Game.Owned("hector"); if(hs!=null){ var tal=Relics.Make(5,RelicType.Talisman,new System.Random(2)); tal.mods[0]=new StatMod(ModKind.HPPct,0.2f); tal.level=5; S3.relics.Add(tal); string keep=hs.relic; hs.relic=tal.uid; var mt=Game.Mods("hector"); hs.relic=keep; S3.relics.Remove(tal); Check(mt.hpPct>=0.299f,"an equipped +5 relic gives its upgraded main effect (HP +"+Mathf.RoundToInt(mt.hpPct*100)+"%)"); } }
+  // reroll: one side effect changes, the main stays, each reroll costs more
+  var rl=Relics.Make(4,RelicType.Locket,new System.Random(3)); var mainK=rl.mods[0].kind; int c1=Relics.RerollCost(rl); S3.forgeEmbers=1000;
+  Relics.Reroll(rl,1,new System.Random(4)); int c2=Relics.RerollCost(rl); bool uniq=true; var sn=new HashSet<ModKind>(); foreach(var m in rl.mods) if(!sn.Add(m.kind)) uniq=false;
+  Check(rl.mods[0].kind==mainK && !Relics.Reroll(rl,0) && uniq && c2>c1 && rl.rerolls==1,"a reroll changes one side effect, never the main one, keeps effects unique, and costs more next time ("+c1+" -> "+c2+")");
+  // salvage: embers, and an equipped relic can't be melted
+  var sv=Relics.Make(5,RelicType.Idol,new System.Random(6)); sv.level=4; S3.relics.Add(sv); int eb=S3.forgeEmbers; int got=Relics.Salvage(sv);
+  Check(got==rgc.RelicSalvageBase(5)+Mathf.RoundToInt(rgc.relicSalvageRefund*rgc.RelicLevelCost(5)*4) && S3.forgeEmbers==eb+got && !S3.relics.Contains(sv),"salvage melts a +4 five-star into "+got+" Forge Embers");
+  { var hs=Game.Owned("hector"); if(hs!=null){ var wr=Relics.Make(3,RelicType.Charm,new System.Random(7)); S3.relics.Add(wr); string keep=hs.relic; hs.relic=wr.uid; Check(Relics.Salvage(wr)==0 && S3.relics.Contains(wr),"an equipped relic can't be salvaged"); hs.relic=keep; S3.relics.Remove(wr); } }
+  // drops lean toward the team's classes: five Guardians draw a Talisman about 70% of the time (60% + 40% x 1/4)
+  int tals=0; var dr=new System.Random(9); var gteam=new List<string>{"hector","bartholomew","thane","garrick","lucien"}; for(int k=0;k<4000;k++) if(Relics.DropType(gteam,dr)==RelicType.Talisman) tals++;
+  Check(tals>2600 && tals<3000,"an all-Guardian team's relics are Talismans "+(tals/40)+"% of the time (about 70%)");
+}
+// Resolve: a hero shrugs off an enemy's Seal about as often as his Resolve (capped at 50%), and a resisted seal keeps his Ward
+{ Func<string[],string[],int,BattleEngine> FightR=(ids,foes,sd)=>{ var st=new StageData(); st.level=25; st.waves=new List<EnemyWave>(); var wv=new EnemyWave(); foreach(var f in foes) wv.enemies.Add(EN[f]); st.waves.Add(wv);
+    var tm=new List<HeroEntry>(); for(int i=0;i<ids.Length;i++) tm.Add(new HeroEntry{character=CH[ids[i]],stats=Game.BaseStats(CH[ids[i]],cfg,30,0,0),slot=i,mods=new ModTotals{resolve=0.9f}}); var eg=new BattleEngine(st,tm,cfg,sd); eg.NextWave(); return eg; };
+  var mo=EN["moth_acolyte"]; float tc=mo.traitChance; mo.traitChance=1f;
+  var b=FightR(new[]{"hector","pip"},new[]{"moth_acolyte"},5); var en=b.enemies[0];
+  Check(Mathf.Approximately(b.heroes[0].resolve,cfg.resolveCap),"Resolve is capped at "+Mathf.RoundToInt(cfg.resolveCap*100)+"%");
+  int nSealed=0, resisted=0, wardKept=0;
+  for(int k=0;k<400;k++){ foreach(var h in b.heroes){ h.dead=false; h.hp=h.maxHp; h.sealLeft=0; h.sealImmune=0; h.wardTurns=1; } en.dead=false; en.hp=en.maxHp; en.sealLeft=0;
+    foreach(var x in b.EnemyAct(en)){ if(x.text=="Sealed") nSealed++; if(x.text=="Resisted"){ resisted++; if(x.target!=null && x.target.wardTurns==1) wardKept++; } } }
+  mo.traitChance=tc;
+  float share=(float)resisted/Mathf.Max(1,resisted+nSealed);
+  Check(resisted>0 && wardKept==resisted,"a resisted seal keeps the hero's Ward ("+wardKept+"/"+resisted+")");
+  Check(resisted>140 && resisted<260,"heroes with 50% Resolve resist about half of 400 seal attempts ("+resisted+")");
+}
+// relic status chance raises Burn too: Durgan's 35% burn plus 65% status chance burns every enemy his skill hits
+{ var st=new StageData(); st.level=25; st.waves=new List<EnemyWave>(); var wv=new EnemyWave(); wv.enemies.Add(EN["thornboar"]); wv.enemies.Add(EN["sungolem"]); st.waves.Add(wv);
+  var tm=new List<HeroEntry>{ new HeroEntry{character=CH["durgan"],stats=Game.BaseStats(CH["durgan"],cfg,30,0,0),slot=0,mods=new ModTotals{statusChance=0.65f}}, new HeroEntry{character=CH["hector"],stats=Game.BaseStats(CH["hector"],cfg,30,0,0),slot=1} };
+  int hits=0, burns=0;
+  for(int k=0;k<20;k++){ var b=new BattleEngine(st,tm,cfg,100+k); b.NextWave(); var du=b.heroes[0]; du.cooldown=0; foreach(var e in b.enemies){ e.hp=e.maxHp*50; e.maxHp*=50; }
+    foreach(var x in b.HeroAct(du,ActionKind.Skill,b.enemies[0])){ if(x.type==BattleEventType.Damage && x.target!=null && !x.target.isHero) hits++; if(x.text=="Burning") burns++; } }
+  Check(hits>0 && burns==hits,"status chance raises Burn: with 35% + 65% every hit burns ("+burns+"/"+hits+")"); }
+// relic power at the top end: a hero's Power gain from a 5-star relic at +0 and at +5 (info, averaged over 300 relics of his class type)
+{ var hs=Game.Owned("hector"); if(hs!=null){ string keep=hs.relic; hs.relic=""; int p0=Game.Power("hector"); long g0=0,g5=0; var rg2=new System.Random(21); Game.Save.forgeEmbers=1000000;
+  for(int k=0;k<300;k++){ var x=Relics.Make(5,RelicType.Talisman,rg2); Game.Save.relics.Add(x); hs.relic=x.uid; g0+=Game.Power("hector")-p0; while(Relics.Upgrade(x,rg2)){} g5+=Game.Power("hector")-p0; Game.Save.relics.Remove(x); }
+  hs.relic=keep; Console.WriteLine("relic Power gain for Hector (5-star Talisman): +0 about "+(g0/300)+", +5 about "+(g5/300)+" ("+(g0>0?Mathf.RoundToInt(100f*(g5-g0)/g0):0)+"% more) on Power "+p0); } }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

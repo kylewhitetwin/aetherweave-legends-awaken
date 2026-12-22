@@ -1343,8 +1343,9 @@ namespace Aetherweave
         public static string RelicLine(RelicItem r)
         {
             var parts = new List<string>();
-            foreach (var m in r.mods) parts.Add(ModInfo.Text(m.kind, m.value));
-            return "<color=#" + SummonScreen.ColorUtilityHex(UI.RarityColor(r.rarity)) + ">" + r.rarity + "★</color> <b>" + r.name + "</b>\n<size=20>" + string.Join(" · ", parts.ToArray()) + "</size>";
+            var eff = Relics.Effective(r);
+            for (int i = 0; i < eff.Count; i++) parts.Add(i == 0 ? "<b>" + ModInfo.Text(eff[i].kind, eff[i].value) + "</b>" : ModInfo.Text(eff[i].kind, eff[i].value));
+            return "<color=#" + SummonScreen.ColorUtilityHex(UI.RarityColor(r.rarity)) + ">" + r.rarity + "★</color> <b>" + r.name + "</b> <color=#ffc54a>+" + r.level + "</color> <size=18><color=#9fd8ff>" + Relics.TypeName(Relics.Type(r)) + "</color></size>\n<size=20>" + string.Join(" · ", parts.ToArray()) + "</size>";
         }
 
         void CostumeTab(RectTransform p, HeroSave h)

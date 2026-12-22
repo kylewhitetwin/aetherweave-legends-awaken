@@ -499,7 +499,7 @@ namespace Aetherweave
         {
             var s = Game.Save;
             var h = UI.Text(content, "Relics", 34, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(h, -1, 50);
-            var n = UI.Text(content, "One relic a day from the " + (DungeonSys.Dungeon != null ? DungeonSys.Dungeon.displayName : "daily dungeon") + " in Events. Effects are random; equip from the Relic dropdown on a hero's Stats tab.", 22, UI.Mute); UI.Size(n, -1, 40);
+            var n = UI.Text(content, "One relic a day from the " + (DungeonSys.Dungeon != null ? DungeonSys.Dungeon.displayName : "daily dungeon") + " in Events; its type leans toward your team's classes. Upgrade, reroll or salvage them in the Armory; equip from the Relic dropdown on a hero's Stats tab.", 22, UI.Mute); UI.Size(n, -1, 40);
             if (s.relics.Count == 0) return;
             var list = new List<RelicItem>(s.relics);
             list.Sort((a, b) => b.rarity.CompareTo(a.rarity));
@@ -515,17 +515,13 @@ namespace Aetherweave
                 var bc = by != null ? Game.DB.Character(by.id) : null;
                 var t = UI.Text(row.transform, HeroDetailScreen.RelicLine(r) + (bc != null ? "\n<size=18><color=#cbb99e>equipped by " + bc.ShortName + "</color></size>" : ""), 22, UI.Ink, TextAnchor.MiddleLeft);
                 UI.Fill(t.rectTransform, 136, 6, 190, 6);
-                UI.Hold(row, () => GameRoot.I.Info(x.name, Relics.Icon(x), Relics.Tint(x),
-                    HeroDetailScreen.RelicLine(x) +
-                    "\n\n<color=#e3b341><b>How it works</b></color>\nA relic from the daily dungeon, with " + x.mods.Count + " random effect" + (x.mods.Count != 1 ? "s" : "") + ". Equip it from the Relic dropdown on any hero's Stats tab; one relic per hero." +
-                    (bc != null ? "\n\nEquipped by " + bc.ShortName + "." : "\n\nSalvaging it gives " + (x.rarity * x.rarity * 400).ToString("N0") + " gold.")));
+                UI.Hold(row, () => HeroInfoPopups.ShowRelic(x));   // type, level and each effect (relics overhaul)
                 if (by == null)
                 {
                     var b = UI.Button(row.transform, "Salvage", () =>
                     {
-                        int gold = x.rarity * x.rarity * 400;
-                        Game.Save.relics.Remove(x); Game.Save.gold += gold; Game.Commit();
-                        GameRoot.I.Toast("+" + gold.ToString("N0") + " gold"); AudioManager.I.Sfx("coin");
+                        int e = Relics.Salvage(x);   // melts into Forge Embers now (was gold)
+                        if (e > 0) { GameRoot.I.Toast("+" + e + " Forge Embers"); AudioManager.I.Sfx("coin"); Rebuild(); }
                     }, BtnStyle.Dark, 20);
                     UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-14, 0), new Vector2(160, 50));
                 }

@@ -12,6 +12,9 @@ namespace Aetherweave
     public class ArmoryScreen : GameScreen
     {
         static string selectedId;
+        /// <summary>The Relics tab (relics overhaul, 22 Dec 2026): upgrade, reroll and salvage relics.</summary>
+        static bool relicTab;
+        static string selectedRelic;
 
         public override void Build()
         {
@@ -20,6 +23,7 @@ namespace Aetherweave
             UI.Cover(root, forge != null ? forge : Game.DB.keyArt, forge != null ? new Color(0.62f, 0.58f, 0.55f, 1f) : new Color(0.34f, 0.281f, 0.237f, 1f));
             var s = Game.Save;
             var cfg = Game.DB.gacha;
+            if (relicTab) { BuildRelics(s, cfg); return; }
 
             // ---------- left: one row per weapon you own ----------
             var left = UI.Node("Left", root);
@@ -27,6 +31,7 @@ namespace Aetherweave
             left.offsetMin = new Vector2(40, 30); left.offsetMax = new Vector2(-900, -30);
             UI.VLayout(left, 12);
             Widgets.Header(left, "Armory", "Forge duplicate weapons into one (+1 a copy, up to +" + WeaponData.MaxAscension + "). Meld the extras into Forge Embers for Temper Stones and Fang Crystals. Equipped weapons are never melded.");
+            Tabs(left);
             var listBox = UI.Node("List", left);
             UI.Size(listBox, -1, -1, 1, 1);
             var content = UI.Scroll(listBox, 10, 8);
@@ -182,5 +187,143 @@ namespace Aetherweave
         }
 
         static string Hex(Color c) { return ColorUtility.ToHtmlStringRGB(c); }
+
+        // ---------- Weapons | Relics ----------
+
+        void Tabs(RectTransform left)
+        {
+            var row = Widgets.Row(left, 60, 12);
+            UI.Size(UI.Button(row, "Weapons", () => { if (!relicTab) return; relicTab = false; Rebuild(); }, relicTab ? BtnStyle.Dark : BtnStyle.Gold, 24), 220, 56);
+            UI.Size(UI.Button(row, "Relics  (" + Game.Save.relics.Count + ")", () => { if (relicTab) return; relicTab = true; Rebuild(); }, relicTab ? BtnStyle.Gold : BtnStyle.Dark, 24), 240, 56);
+        }
+
+        // ---------- the Relics tab ----------
+
+        void BuildRelics(SaveData s, GachaConfig cfg)
+        {
+            var left = UI.Node("Left", root);
+            left.anchorMin = new Vector2(0, 0); left.anchorMax = new Vector2(1, 1);
+            left.offsetMin = new Vector2(40, 30); left.offsetMax = new Vector2(-900, -30);
+            UI.VLayout(left, 12);
+            Widgets.Header(left, "Armory", "Upgrade relics to +" + Relics.MaxLevel + " with Forge Embers, reroll a side effect, or melt spares into embers. New relics come from the daily dungeon.");
+            Tabs(left);
+            var listBox = UI.Node("List", left);
+            UI.Size(listBox, -1, -1, 1, 1);
+            var content = UI.Scroll(listBox, 10, 8);
+            var list = new List<RelicItem>(s.relics);
+            list.Sort((a, b) => a.rarity != b.rarity ? b.rarity.CompareTo(a.rarity) : a.level != b.level ? b.level.CompareTo(a.level) : string.CompareOrdinal(a.name, b.name));
+            if (list.Count == 0)
+            {
+                var e = UI.Text(content, "No relics yet. Run the daily dungeon in Events: it gives one a day.", 24, UI.Mute);
+                UI.Size(e, -1, 60);
+            }
+            if (Relics.Item(selectedRelic) == null) selectedRelic = list.Count > 0 ? list[0].uid : null;
+            foreach (var r in list)
+            {
+                bool sel = r.uid == selectedRelic;
+                var row = UI.Panel(content, sel ? UI.Panel2 : UI.PanelColor);
+                UI.Size(row, -1, 132);
+                UI.Outline(row, sel ? UI.Gold : UI.RarityColor(r.rarity), sel ? 3 : 2);
+                var ic = UI.Image(row.transform, Relics.Tint(r), Relics.Icon(r), "Icon"); ic.preserveAspect = true;
+                UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(108, 108));
+                var by = Relics.EquippedBy(r.uid);
+                var bc = by != null ? Game.DB.Character(by.id) : null;
+                var t = UI.Text(row.transform, HeroDetailScreen.RelicLine(r) + (bc != null ? "\n<size=18><color=#" + Hex(UI.Mute) + ">equipped by " + bc.ShortName + "</color></size>" : ""), 22, UI.Ink, TextAnchor.MiddleLeft);
+                UI.Fill(t.rectTransform, 132, 8, 16, 8);
+                t.resizeTextForBestFit = true; t.resizeTextMinSize = 15; t.resizeTextMaxSize = t.fontSize;
+                var uid = r.uid;
+                UI.Click(row, () => { selectedRelic = uid; Rebuild(); });
+            }
+
+            var right = UI.Node("Right", root);
+            right.anchorMin = new Vector2(1, 0); right.anchorMax = new Vector2(1, 1); right.pivot = new Vector2(1, 0.5f);
+            right.offsetMin = new Vector2(-860, 30); right.offsetMax = new Vector2(-40, -30);
+            UI.VLayout(right, 14);
+            RelicDetail(right, cfg);
+            BuildEmbers(right, s, cfg);
+        }
+
+        void RelicDetail(RectTransform right, GachaConfig cfg)
+        {
+            var panel = UI.Panel(right);
+            UI.Size(panel, -1, 470);
+            var r = Relics.Item(selectedRelic);
+            if (r == null) return;
+            var type = Relics.Type(r);
+            var glow = UI.Image(panel.transform, new Color(UI.Ember.r, UI.Ember.g, UI.Ember.b, 0.28f), UI.Soft, "Glow");
+            UI.Place(glow.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 0), new Vector2(220, 220));
+            var ic = UI.Image(panel.transform, Relics.Tint(r), Relics.Icon(r), "Icon"); ic.preserveAspect = true;
+            UI.Place(ic.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(30, -30), new Vector2(160, 160));
+            HeroInfoPopups.TapArea(ic, () => HeroInfoPopups.ShowRelic(r));
+
+            var eff = Relics.Effective(r);
+            var sb = new System.Text.StringBuilder();
+            sb.Append("<color=#" + Hex(UI.RarityColor(r.rarity)) + ">" + r.rarity + "★</color> <b>" + r.name + "</b> <color=#" + Hex(UI.GoldBright) + ">+" + r.level + " / +" + Relics.MaxLevel + "</color>");
+            sb.Append("\n<size=19><color=#" + Hex(UI.Mute) + ">" + Relics.TypeName(type) + " · " + Relics.TypeBlurb(type) + "</color></size>");
+            for (int i = 0; i < eff.Count; i++)
+                sb.Append("\n" + (i == 0 ? "<b>Main · " : "<size=21>") + ModInfo.Text(eff[i].kind, eff[i].value) + (i == 0 ? "</b>" : "</size>"));
+            var info = UI.Text(panel.transform, sb.ToString(), 23, UI.Ink, TextAnchor.UpperLeft);
+            UI.Fill(info.rectTransform, 210, 22, 26, 140);
+            info.resizeTextForBestFit = true; info.resizeTextMinSize = 15; info.resizeTextMaxSize = info.fontSize;
+            HeroInfoPopups.TapArea(info, () => HeroInfoPopups.ShowRelic(r));
+
+            var row = UI.Node("Buttons", panel.transform);
+            UI.Place(row, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 22), new Vector2(780, 110));
+            var hl = row.gameObject.AddComponent<HorizontalLayoutGroup>(); hl.spacing = 14; hl.childControlWidth = true; hl.childControlHeight = true; hl.childForceExpandWidth = true; hl.childForceExpandHeight = true;
+
+            bool maxed = r.level >= Relics.MaxLevel;
+            int up = Relics.UpgradeCost(r);
+            var upgrade = UI.Button(row, maxed ? "Fully upgraded\n<size=18>+" + Relics.MaxLevel + "</size>" : "Upgrade to +" + (r.level + 1) + "\n<size=18>" + up + " Forge Embers" + (r.level % 2 == 0 ? " · adds a side effect" : "") + "</size>", () =>
+            {
+                if (Relics.Upgrade(r)) { AudioManager.I.Sfx("upgrade"); GameRoot.I.Toast(r.name + " upgraded to +" + r.level); Rebuild(); }
+            }, BtnStyle.Forge, 22);
+            upgrade.interactable = !maxed && Game.Save.forgeEmbers >= up;
+
+            var reroll = UI.Button(row, "Reroll a side effect\n<size=18>" + Relics.RerollCost(r) + " Forge Embers</size>", () => PickReroll(r), BtnStyle.Dark, 22);
+            reroll.interactable = r.mods.Count > 1 && Game.Save.forgeEmbers >= Relics.RerollCost(r);
+
+            bool worn = Relics.EquippedBy(r.uid) != null;
+            var melt = UI.Button(row, worn ? "Equipped\n<size=18>unequip to salvage</size>" : "Salvage\n<size=18>+" + Relics.SalvageValue(r) + " Forge Embers</size>", () => ConfirmSalvage(r), BtnStyle.Dark, 22);
+            melt.interactable = !worn;
+            foreach (var b in new[] { upgrade, reroll, melt }) SummonScreen.Fit(b);
+        }
+
+        void PickReroll(RelicItem r)
+        {
+            var m = GameRoot.I.Modal(860);
+            GameRoot.ModalTitle(m, "Reroll which side effect?");
+            GameRoot.ModalText(m, "It becomes a new random effect. Costs " + Relics.RerollCost(r) + " Forge Embers; each reroll on this relic costs more. The main effect stays.", 22, UI.Mute);
+            var eff = Relics.Effective(r);
+            for (int i = 1; i < eff.Count; i++)
+            {
+                int idx = i;
+                var b = UI.Button(m, ModInfo.Text(eff[i].kind, eff[i].value), () =>
+                {
+                    GameRoot.I.CloseModal();
+                    var old = ModInfo.Text(eff[idx].kind, eff[idx].value);
+                    if (Relics.Reroll(r, idx)) { AudioManager.I.Sfx("upgrade"); var e2 = Relics.Effective(r); GameRoot.I.Toast(old + "  →  " + ModInfo.Text(e2[idx].kind, e2[idx].value)); Rebuild(); }
+                }, BtnStyle.Dark, 24);
+                UI.Size(b, -1, 64);
+            }
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark), 220, 60);
+        }
+
+        void ConfirmSalvage(RelicItem r)
+        {
+            var m = GameRoot.I.Modal(860);
+            GameRoot.ModalTitle(m, "Salvage " + r.name + "?");
+            var t = UI.Text(m, "It melts into " + Relics.SalvageValue(r) + " Forge Embers. This can't be undone.", 24, UI.Ink);
+            UI.Size(t, -1, 80);
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark), 220, 60);
+            UI.Size(UI.Button(row, "Salvage", () =>
+            {
+                int e = Relics.Salvage(r);
+                GameRoot.I.CloseModal();
+                if (e > 0) { AudioManager.I.Sfx("coin"); GameRoot.I.Toast("+" + e + " Forge Embers"); selectedRelic = null; }
+                Rebuild();
+            }, BtnStyle.Forge), 220, 60);
+        }
     }
 }

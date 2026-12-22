@@ -39,7 +39,12 @@ namespace Aetherweave
     {
         public string uid, name;
         public int rarity = 3, icon;
+        /// <summary>mods[0] is the main effect (its value at +0); the rest are side effects.</summary>
         public List<StatMod> mods = new List<StatMod>();
+        /// <summary>Relics overhaul (owner, 22 Dec 2026): type (RelicType), level +0..+5 and how often it was rerolled.
+        /// typed is false on relics saved before the overhaul; Relics.Convert sets the type from the first effect.</summary>
+        public bool typed;
+        public int type, level, rerolls;
     }
 
     [Serializable]

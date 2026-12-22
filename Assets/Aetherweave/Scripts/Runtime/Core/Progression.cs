@@ -457,8 +457,10 @@ namespace Aetherweave
         public static Color Tint(RelicItem r) { return Color.white; }
 
         static readonly ModKind[] Kinds = (ModKind[])Enum.GetValues(typeof(ModKind));
-        static readonly string[] Prefix = { "Heartwood", "Fang", "Ironbark", "Windrunner", "Hawk-eye", "Bloodmoon", "Emberheart", "Wildlore", "Starfall", "Lifebloom", "Thickhide", "Nightshade" };
-        static readonly string[] Nouns = { "Charm", "Talisman", "Totem", "Locket", "Idol", "Pendant", "Amulet", "Fetish" };
+        static readonly string[] Prefix = { "Heartwood", "Fang", "Ironbark", "Windrunner", "Hawk-eye", "Bloodmoon", "Emberheart", "Wildlore", "Starfall", "Lifebloom", "Thickhide", "Nightshade", "Stillwater" };
+        static readonly string[] Nouns = { "Charm", "Talisman", "Idol", "Locket" };
+        public const int MaxLevel = 5, MaxSides = 4;
+        static GachaConfig Cfg { get { return Game.DB.gacha; } }
 
         public static float Base(ModKind k)
         {
@@ -476,28 +478,197 @@ namespace Aetherweave
                 case ModKind.Healing: return 0.07f;
                 case ModKind.DamageReduction: return 0.025f;
                 case ModKind.StatusChance: return 0.05f;
+                case ModKind.Resolve: return 0.075f;
             }
             return 0.05f;
         }
 
-        public static RelicItem Make(int rarity, System.Random rng)
+        // ---------- types (relics overhaul, owner-approved option B, 22 Dec 2026) ----------
+
+        /// <summary>The main effects a type can have.</summary>
+        public static ModKind[] Mains(RelicType t)
+        {
+            switch (t)
+            {
+                case RelicType.Charm: return new[] { ModKind.ATKPct, ModKind.CritRate, ModKind.CritDamage };
+                case RelicType.Talisman: return new[] { ModKind.HPPct, ModKind.DEFPct, ModKind.DamageReduction, ModKind.Resolve };
+                case RelicType.Idol: return new[] { ModKind.SPD, ModKind.StartEnergy, ModKind.UltPower };
+                default: return new[] { ModKind.SkillPower, ModKind.Healing, ModKind.StatusChance };
+            }
+        }
+
+        /// <summary>The type whose main effects include this kind (every kind belongs to one).</summary>
+        public static RelicType TypeOf(ModKind k)
+        {
+            foreach (RelicType t in Enum.GetValues(typeof(RelicType))) if (Array.IndexOf(Mains(t), k) >= 0) return t;
+            return RelicType.Charm;
+        }
+
+        /// <summary>The type built for a class (the dungeon leans toward these).</summary>
+        public static RelicType TypeFor(Role r)
+        {
+            switch (r)
+            {
+                case Role.Tank: return RelicType.Talisman;
+                case Role.Support: case Role.Controller: return RelicType.Idol;
+                case Role.Healer: case Role.Afflictor: return RelicType.Locket;
+                default: return RelicType.Charm;   // Striker, Vanguard, Specialist
+            }
+        }
+
+        public static string TypeName(RelicType t) { return t.ToString(); }
+        public static string TypeBlurb(RelicType t)
+        {
+            switch (t)
+            {
+                case RelicType.Charm: return "Offense: ATK, crit rate or crit damage. Built for Strikers, Vanguards and Specialists.";
+                case RelicType.Talisman: return "Guard: HP, DEF, damage taken or Resolve. Built for Guardians and the front row.";
+                case RelicType.Idol: return "Tempo: SPD, starting energy or ultimate power. Built for Supports and Controllers.";
+                default: return "Craft: skill power, healing or status chance. Built for Healers and Afflictors.";
+            }
+        }
+
+        public static RelicType Type(RelicItem r) { Convert(r); return (RelicType)r.type; }
+
+        /// <summary>A relic from before the overhaul: its first effect becomes the main one and sets the type; it starts at +0. Nothing else changes.</summary>
+        public static bool Convert(RelicItem r)
+        {
+            if (r == null || r.typed) return false;
+            r.typed = true;
+            r.type = (int)(r.mods.Count > 0 ? TypeOf(r.mods[0].kind) : RelicType.Charm);
+            r.level = 0; r.rerolls = 0;
+            return true;
+        }
+
+        /// <summary>Converts every saved relic once (Game.AfterLoad).</summary>
+        public static bool ConvertAll(SaveData s)
+        {
+            bool any = false;
+            if (s != null && s.relics != null) foreach (var r in s.relics) if (Convert(r)) any = true;
+            return any;
+        }
+
+        static float Scale(int rarity) { return rarity >= 5 ? 2.1f : rarity == 4 ? 1.5f : 1f; }
+
+        static float Roll(ModKind k, int rarity, bool main, System.Random rng)
+        {
+            float v = Base(k) * Scale(rarity) * (main ? 1.6f : 1f) * (0.8f + (float)rng.NextDouble() * 0.4f);
+            return ModInfo.Flat(k) ? Mathf.Max(1, Mathf.Round(v)) : Mathf.Round(v * 1000f) / 1000f;
+        }
+
+        static ModKind NewSide(RelicItem r, System.Random rng, int skip = -1)
+        {
+            var free = new List<ModKind>();
+            foreach (var k in Kinds)
+            {
+                bool used = false;
+                for (int i = 0; i < r.mods.Count; i++) if (i != skip && r.mods[i].kind == k) used = true;
+                if (!used) free.Add(k);
+            }
+            return free[rng.Next(free.Count)];
+        }
+
+        /// <summary>A new relic: a 3-star has its main effect and 1 side effect, a 4-star 2, a 5-star 3.</summary>
+        public static RelicItem Make(int rarity, System.Random rng) { return Make(rarity, (RelicType)rng.Next(4), rng); }
+
+        public static RelicItem Make(int rarity, RelicType type, System.Random rng)
         {
             rarity = Mathf.Clamp(rarity, 3, 5);
-            float scale = rarity == 5 ? 2.1f : rarity == 4 ? 1.5f : 1f;
-            var r = new RelicItem { uid = "r" + (Game.Save.itemCounter++), rarity = rarity, icon = rng.Next(Mathf.Max(1, Game.DB.relicIcons.Count)) };
-            int count = rarity - 1; // 2, 3 or 4 effects
-            var used = new List<ModKind>();
-            for (int i = 0; i < count; i++)
-            {
-                ModKind k;
-                do { k = Kinds[rng.Next(Kinds.Length)]; } while (used.Contains(k));
-                used.Add(k);
-                float v = Base(k) * scale * (i == 0 ? 1.6f : 1f) * (0.8f + (float)rng.NextDouble() * 0.4f);
-                if (ModInfo.Flat(k)) v = Mathf.Max(1, Mathf.Round(v)); else v = Mathf.Round(v * 1000f) / 1000f;
-                r.mods.Add(new StatMod(k, v));
-            }
-            r.name = Prefix[(int)used[0]] + " " + Nouns[rng.Next(Nouns.Length)];
+            var r = new RelicItem { uid = "r" + (Game.Save.itemCounter++), rarity = rarity, icon = rng.Next(Mathf.Max(1, Game.DB.relicIcons.Count)), typed = true, type = (int)type };
+            var mains = Mains(type);
+            var main = mains[rng.Next(mains.Length)];
+            r.mods.Add(new StatMod(main, Roll(main, rarity, true, rng)));
+            for (int i = 0; i < rarity - 2; i++) { var k = NewSide(r, rng); r.mods.Add(new StatMod(k, Roll(k, rarity, false, rng))); }
+            r.name = Prefix[(int)main] + " " + Nouns[(int)type];
             return r;
+        }
+
+        /// <summary>The dungeon's relic: about relicClassLean of the time a type the team's classes use, otherwise any type.</summary>
+        public static RelicType DropType(IList<string> team, System.Random rng)
+        {
+            var lean = new List<RelicType>();
+            if (team != null) foreach (var id in team) { var c = Game.DB.Character(id); if (c != null) lean.Add(TypeFor(c.Class)); }
+            if (lean.Count > 0 && rng.NextDouble() < Cfg.relicClassLean) return lean[rng.Next(lean.Count)];
+            return (RelicType)rng.Next(4);
+        }
+
+        /// <summary>An effect's value as it works now: the main effect grows relicMainPerLevel a level.</summary>
+        public static float Value(RelicItem r, int i)
+        {
+            if (r == null || i < 0 || i >= r.mods.Count) return 0f;
+            float v = r.mods[i].value;
+            if (i == 0) { v *= 1f + Cfg.relicMainPerLevel * r.level; if (ModInfo.Flat(r.mods[0].kind)) v = Mathf.Round(v); }
+            return v;
+        }
+
+        /// <summary>Every effect at its current value (what the hero gets).</summary>
+        public static List<StatMod> Effective(RelicItem r)
+        {
+            var l = new List<StatMod>();
+            if (r != null) for (int i = 0; i < r.mods.Count; i++) l.Add(new StatMod(r.mods[i].kind, Value(r, i)));
+            return l;
+        }
+
+        // ---------- upgrade, reroll, salvage ----------
+
+        public static int UpgradeCost(RelicItem r) { return r == null || r.level >= MaxLevel ? 0 : Cfg.RelicLevelCost(r.rarity); }
+
+        /// <summary>One level: the main effect grows; at +1, +3 and +5 a side effect is added (or, with 4 already, one is raised by half a roll).</summary>
+        public static bool Upgrade(RelicItem r, System.Random rng = null)
+        {
+            if (r == null || r.level >= MaxLevel) return false;
+            int cost = UpgradeCost(r);
+            if (Game.Save.forgeEmbers < cost) return false;
+            rng = rng ?? new System.Random(Environment.TickCount);
+            Game.Save.forgeEmbers -= cost;
+            r.level++;
+            if (r.level % 2 == 1)
+            {
+                if (r.mods.Count - 1 < MaxSides) { var k = NewSide(r, rng); r.mods.Add(new StatMod(k, Roll(k, r.rarity, false, rng))); }
+                else
+                {
+                    var m = r.mods[1 + rng.Next(r.mods.Count - 1)];
+                    float add = Base(m.kind) * Scale(r.rarity) * 0.5f;
+                    m.value = ModInfo.Flat(m.kind) ? m.value + Mathf.Max(1, Mathf.Round(add)) : Mathf.Round((m.value + add) * 1000f) / 1000f;
+                }
+            }
+            Game.Commit();
+            return true;
+        }
+
+        public static int RerollCost(RelicItem r) { return r == null ? 0 : Mathf.RoundToInt(Cfg.RelicRerollBase(r.rarity) * Mathf.Pow(Cfg.relicRerollGrowth, r.rerolls)); }
+
+        /// <summary>Rolls side effect i (1 and up) again: a new kind and value. The main effect can't be rerolled.</summary>
+        public static bool Reroll(RelicItem r, int i, System.Random rng = null)
+        {
+            if (r == null || i < 1 || i >= r.mods.Count) return false;
+            int cost = RerollCost(r);
+            if (Game.Save.forgeEmbers < cost) return false;
+            rng = rng ?? new System.Random(Environment.TickCount);
+            Game.Save.forgeEmbers -= cost;
+            r.rerolls++;
+            var k = NewSide(r, rng, i);
+            r.mods[i] = new StatMod(k, Roll(k, r.rarity, false, rng));
+            Game.Commit();
+            return true;
+        }
+
+        /// <summary>Forge Embers from melting a relic: its base, plus part of what levelling it cost.</summary>
+        public static int SalvageValue(RelicItem r)
+        {
+            if (r == null) return 0;
+            return Cfg.RelicSalvageBase(r.rarity) + Mathf.RoundToInt(Cfg.relicSalvageRefund * Cfg.RelicLevelCost(r.rarity) * r.level);
+        }
+
+        /// <summary>Melts an unequipped relic into Forge Embers.</summary>
+        public static int Salvage(RelicItem r)
+        {
+            if (r == null || EquippedBy(r.uid) != null || !Game.Save.relics.Contains(r)) return 0;
+            int e = SalvageValue(r);
+            Game.Save.relics.Remove(r);
+            Game.Save.forgeEmbers += e;
+            Game.Commit();
+            return e;
         }
 
         public static RelicItem Item(string uid)

@@ -183,6 +183,24 @@ namespace Aetherweave
         [Tooltip("Forge Embers for one Fang Crystal.")]
         public int fangCrystalEmbers = 8;
 
+        [Header("Relics (overhaul, 22 Dec 2026; placeholder numbers: the economy pass sets them)")]
+        [Tooltip("Forge Embers for each relic level (+1 to +5) of a 3-, 4- or 5-star relic.")]
+        public int relicLevelCost3 = 3, relicLevelCost4 = 8, relicLevelCost5 = 20;
+        [Tooltip("Forge Embers for a relic's first reroll; each later reroll on the same relic costs relicRerollGrowth times more.")]
+        public int relicRerollCost3 = 4, relicRerollCost4 = 10, relicRerollCost5 = 25;
+        public float relicRerollGrowth = 1.5f;
+        [Tooltip("Forge Embers from salvaging a 3-, 4- or 5-star relic at +0; it also returns relicSalvageRefund of the embers spent levelling it.")]
+        public int relicSalvage3 = 1, relicSalvage4 = 3, relicSalvage5 = 8;
+        [Range(0, 1)] public float relicSalvageRefund = 0.5f;
+        [Tooltip("Each relic level raises its main effect by this share of its +0 value.")]
+        public float relicMainPerLevel = 0.1f;
+        [Tooltip("Chance the dungeon's relic is a type the team's classes use (otherwise any type).")]
+        [Range(0, 1)] public float relicClassLean = 0.6f;
+
+        public int RelicLevelCost(int rarity) { return rarity >= 5 ? relicLevelCost5 : rarity == 4 ? relicLevelCost4 : relicLevelCost3; }
+        public int RelicRerollBase(int rarity) { return rarity >= 5 ? relicRerollCost5 : rarity == 4 ? relicRerollCost4 : relicRerollCost3; }
+        public int RelicSalvageBase(int rarity) { return rarity >= 5 ? relicSalvage5 : rarity == 4 ? relicSalvage4 : relicSalvage3; }
+
         public int MeldEmbers(int rarity) { return rarity >= 5 ? meldEmbers5 : rarity == 4 ? meldEmbers4 : meldEmbers3; }
         public int TemperCost(int rarity) { return rarity >= 5 ? temperCost5 : rarity == 4 ? temperCost4 : temperCost3; }
 

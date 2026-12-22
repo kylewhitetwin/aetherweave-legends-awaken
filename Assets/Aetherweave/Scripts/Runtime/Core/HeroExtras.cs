@@ -26,7 +26,7 @@ namespace Aetherweave
         {
             switch (cls)
             {
-                case Role.Tank: return new[] { ModKind.HPPct, ModKind.DEFPct, ModKind.DamageReduction };
+                case Role.Tank: return new[] { ModKind.HPPct, ModKind.DEFPct, ModKind.DamageReduction, ModKind.Resolve };
                 case Role.DPS: return new[] { ModKind.ATKPct, ModKind.CritDamage, ModKind.CritRate };
                 case Role.Afflictor: return new[] { ModKind.StatusChance, ModKind.SkillPower, ModKind.ATKPct };
                 case Role.Controller: return new[] { ModKind.SPD, ModKind.SkillPower, ModKind.StatusChance };
@@ -37,13 +37,14 @@ namespace Aetherweave
             }
         }
 
-        /// <summary>How many of a relic's effects this hero's class wants (0-3).</summary>
+        /// <summary>How many of a relic's effects this hero's class wants (0-5).</summary>
         public static int RelicFit(RelicItem r, CharacterData c)
         {
             if (r == null || c == null) return 0;
             var wants = Wants(c.Class);
             int n = 0;
             foreach (var m in r.mods) if (Array.IndexOf(wants, m.kind) >= 0) n++;
+            if (Relics.Type(r) == Relics.TypeFor(c.Class)) n += 2;   // his class's relic type counts most (relics overhaul)
             return n;
         }
 
@@ -64,7 +65,7 @@ namespace Aetherweave
         public static string RelicBadge(RelicItem r, CharacterData c)
         {
             int f = RelicFit(r, c);
-            return f >= 2 ? "<color=#35c48d><b>Best fit</b></color>" : f == 1 ? "<color=#bfe4ff><b>Good fit</b></color>" : "";
+            return f >= 3 ? "<color=#35c48d><b>Best fit</b></color>" : f >= 1 ? "<color=#bfe4ff><b>Good fit</b></color>" : "";
         }
 
         // ---------- previews ----------

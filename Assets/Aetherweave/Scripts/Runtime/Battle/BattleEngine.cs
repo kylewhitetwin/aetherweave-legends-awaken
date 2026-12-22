@@ -33,6 +33,8 @@ namespace Aetherweave
         /// <summary>Stands in the back row (heroes: by formation slot; enemies: EnemyData.backRow). See BattleEngine.FrontRow.</summary>
         public bool backRow;
         public float atkMul = 1f, skillMul = 1f, ultMul = 1f, critRate, critDamage, healing, damageReduction, statusChance;
+        /// <summary>Relic Resolve: the chance to shrug off an enemy's Seal, Ultimate seal, Burn or stat cut (capped by BattleConfig.resolveCap).</summary>
+        public float resolve;
         /// <summary>Hero class (heroes only).</summary>
         public Role cls;
         /// <summary>His personality, which is his subclass (owner, 22 Dec 2026); pure = it matches his class.</summary>
@@ -197,7 +199,7 @@ namespace Aetherweave
                     def = h.stats.def, spd = h.stats.spd, energy = Mathf.Min(cfg.ultimateCost, (h.energyStart >= 0 ? h.energyStart : cfg.startEnergy) + h.mods.startEnergy), slot = i, costume = h.costume,
                     atkMul = cfg.MoveMultiplier(MoveKind.Attack, h.atkLv), skillMul = cfg.MoveMultiplier(MoveKind.Skill, h.skillLv) * (1 + h.mods.skillPower), ultMul = cfg.MoveMultiplier(MoveKind.Ultimate, h.ultLv) * (1 + h.mods.ultPower),
                     critRate = h.mods.critRate, critDamage = h.mods.critDamage, healing = h.mods.healing, damageReduction = Mathf.Min(0.6f, h.mods.damageReduction),
-                    statusChance = h.mods.statusChance, cls = h.character.Class, sub = h.character.personality, pure = ClassInfo.Of(h.character.personality) == h.character.Class, milestones = h.milestones,
+                    statusChance = h.mods.statusChance, resolve = Mathf.Min(cfg.resolveCap, h.mods.resolve), cls = h.character.Class, sub = h.character.personality, pure = ClassInfo.Of(h.character.personality) == h.character.Class, milestones = h.milestones,
                     backRow = (h.slot >= 0 ? h.slot : i) >= BattleConfig.FrontCount(formation)
                 });
             }
@@ -531,7 +533,7 @@ namespace Aetherweave
                             if (!t.dead && rng.NextDouble() < c.skill.seal + u.statusChance && Seal(u, t, cfg.sealTurns, ev) && c.skill.sealEnergy > 0)
                                 GainEnergy(u, c.skill.sealEnergy);
                     CleanseWard(u, c.skill.cleanse, c.skill.ward, ev);
-                    if (c.skill.burn > 0f) foreach (var t in hitAll) if (!t.dead && rng.NextDouble() < c.skill.burn) Burn(u, t, ev);
+                    if (c.skill.burn > 0f) foreach (var t in hitAll) if (!t.dead && rng.NextDouble() < c.skill.burn + u.statusChance) Burn(u, t, ev);
                     MsAfterSkill(u, target, ev);
                     skillCaster = null;
                     break;
@@ -547,7 +549,7 @@ namespace Aetherweave
                     if (c.ultimate.sealTurns > 0) foreach (var t in hitLog) if (!t.dead) Seal(u, t, c.ultimate.sealTurns, ev);
                     CleanseWard(u, c.ultimate.cleanse, c.ultimate.ward, ev);
                     if (c.ultimate.allyHeal > 0f) foreach (var a in Allies(u)) Heal(u, a, a.maxHp * c.ultimate.allyHeal, ev, c.ultimate.effect);
-                    if (c.ultimate.burn > 0f) foreach (var t in hitAll) if (!t.dead && rng.NextDouble() < c.ultimate.burn) Burn(u, t, ev);
+                    if (c.ultimate.burn > 0f) foreach (var t in hitAll) if (!t.dead && rng.NextDouble() < c.ultimate.burn + u.statusChance) Burn(u, t, ev);
                     MsAfterUltimate(u, ev);
                     break;
                 case ActionKind.Defend:
@@ -1010,7 +1012,7 @@ namespace Aetherweave
             {
                 BattleUnit most = null;
                 foreach (var h in hs) if (most == null || h.energy > most.energy) most = h;
-                if (most != null && Warded(u, most, ev)) u.ultSealUsed = true;
+                if (most != null && (Resisted(u, most, ev) || Warded(u, most, ev))) u.ultSealUsed = true;
                 else if (most != null)
                 {
                     u.ultSealUsed = true;
@@ -1153,6 +1155,14 @@ namespace Aetherweave
         /// <summary>Seals a unit for some of its own turns: a hero can't use his Skill; an enemy loses its trait and boss special.
         /// Refreshes rather than stacks; bosses take half (at least 1); a unit just out of a seal is briefly immune.</summary>
         /// <summary>A Ward blocks the debuff about to land on t (and is used up).</summary>
+        /// <summary>A hero's relic Resolve: a roll to shrug off an enemy's debuff (Seal, Ultimate seal, Burn, stat cut). Rolled before Ward, so a resisted debuff keeps the Ward.</summary>
+        bool Resisted(BattleUnit src, BattleUnit t, List<BattleEvent> ev)
+        {
+            if (t == null || !t.isHero || t.resolve <= 0f || rng.NextDouble() >= t.resolve) return false;
+            ev.Add(new BattleEvent { type = BattleEventType.Trait, source = src, target = t, text = "Resisted" });
+            return true;
+        }
+
         bool Warded(BattleUnit src, BattleUnit t, List<BattleEvent> ev)
         {
             if (t == null || t.wardTurns <= 0) return false;
@@ -1193,7 +1203,7 @@ namespace Aetherweave
         void Burn(BattleUnit src, BattleUnit t, List<BattleEvent> ev)
         {
             if (t == null || t.dead) return;
-            if (t.isHero && Warded(src, t, ev)) return;
+            if (t.isHero && (Resisted(src, t, ev) || Warded(src, t, ev))) return;
             t.burnStacks = Mathf.Min(cfg.burnMaxStacks, t.burnStacks + 1);
             t.burnTurns = cfg.burnTurns;
             float d = src.atk * cfg.burnPower;
@@ -1205,6 +1215,7 @@ namespace Aetherweave
         {
             if (t == null || t.dead || turns <= 0) return false;
             if (MsImmune(t, ev)) return false;
+            if (Resisted(src, t, ev)) return false;
             if (Warded(src, t, ev)) return false;
             if (t.sealImmune > 0 && t.sealLeft <= 0)
             {
@@ -1334,7 +1345,7 @@ namespace Aetherweave
 
         void AddBuff(BattleUnit t, StatKind k, float v, List<BattleEvent> ev, int turns = -1)
         {
-            if (v < 0 && (MsImmune(t, ev) || Warded(t, t, ev))) return;
+            if (v < 0 && (MsImmune(t, ev) || Resisted(null, t, ev) || Warded(t, t, ev))) return;
             t.buffs.Add(new StatusEffect { stat = k, value = v, turns = turns > 0 ? turns : cfg.buffTurns, stamp = stamp });
             ev.Add(new BattleEvent { type = BattleEventType.Buff, target = t, amount = Mathf.RoundToInt(v * 100), text = k.ToString() });
         }

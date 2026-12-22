@@ -99,6 +99,7 @@ namespace Aetherweave
             }
             if (FixCostumes()) changed = true;
             if (Farm.AfterLoad(Save)) changed = true;   // Wild Tonics become Atole
+            if (Relics.ConvertAll(Save)) changed = true;   // relics overhaul: old relics get a type, +0
             if (changed) Commit();
         }
 
@@ -499,7 +500,7 @@ namespace Aetherweave
             var wd = Weapons.Data(w);
             if (wd != null && wd.CanEquip(c)) foreach (var m in wd.mods) t.Add(m, wd.Scale(w.asc));
             var r = Relics.Item(o.relic);
-            if (r != null) foreach (var m in r.mods) t.Add(m);
+            if (r != null) foreach (var m in Relics.Effective(r)) t.Add(m);   // the main effect grows with the relic's level
             return t;
         }
 

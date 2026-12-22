@@ -259,6 +259,22 @@ namespace Aetherweave
                  (d.IsSignature ? "A signature weapon: only its own hero can wield it." : d.WielderText + ".") + " Forging raises every number.", 40 + 44 * lines.Count);
         }
 
+        /// <summary>A relic: its type, level and what each effect does (Armory, inventory).</summary>
+        public static void ShowRelic(RelicItem r)
+        {
+            if (r == null) return;
+            var type = Relics.Type(r);
+            var eff = Relics.Effective(r);
+            var lines = new List<string>();
+            for (int i = 0; i < eff.Count; i++)
+                lines.Add((i == 0 ? "<b>Main · " : "<b>") + ModInfo.Text(eff[i].kind, eff[i].value) + "</b>  <size=20>" + ModMeaning(eff[i].kind) + "</size>");
+            string foot = r.level < Relics.MaxLevel
+                ? "Upgrade it in the Armory: each level raises the main effect, and +1, +3 and +5 add a side effect (up to " + Relics.MaxSides + ")."
+                : "Fully upgraded. A side effect can still be rerolled in the Armory.";
+            Show(r.name, UI.RarityColor(r.rarity), r.rarity + "-star " + Relics.TypeName(type) + " · +" + r.level + " / +" + Relics.MaxLevel, string.Join("\n", lines.ToArray()),
+                 Relics.TypeBlurb(type) + " " + foot, 40 + 44 * lines.Count);
+        }
+
         /// <summary>One effect kind in plain words.</summary>
         public static string ModMeaning(ModKind k)
         {
@@ -275,7 +291,8 @@ namespace Aetherweave
                 case ModKind.UltPower: return "his ultimate hits (or heals) harder";
                 case ModKind.Healing: return "his heals restore more";
                 case ModKind.DamageReduction: return "takes less damage from everything";
-                case ModKind.StatusChance: return "his statuses land more often and poison hits harder";
+                case ModKind.StatusChance: return "his statuses (poison, burn, seal, paralyze) land more often and poison hits harder";
+                case ModKind.Resolve: return "a chance to shrug off an enemy's Seal, Burn or stat cut";
             }
             return "";
         }
