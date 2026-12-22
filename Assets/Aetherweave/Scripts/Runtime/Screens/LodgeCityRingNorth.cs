@@ -18,18 +18,18 @@ namespace Aetherweave
 
         // the north band, v = x. Garden strip, quay walk and family canal run corner to corner (they join the west side's at
         // x -174; the east side will join them at 174); the courtyards and the ring lane run -158..158.
-        const float RNg0 = -174f, RNg1 = 170f, RNc0 = -158f, RNc1 = 158f;
+        const float RNg0 = -174f + WestCut, RNg1 = 170f - EastCut, RNc0 = -158f + WestCut, RNc1 = 158f - EastCut;
         const float RNCauseway0 = -2f, RNCauseway1 = 2f;
-        static readonly float[] RNCrossLanes = { -130f, -84f, -60f, 30f, 66f, 120f };
+        static readonly float[] RNCrossLanes = { -84f, -60f, 30f, 66f };
         static readonly Vector2[] RNGateCanals = { new Vector2(-102.5f, -97.5f), new Vector2(87.5f, 92.5f) };
         static readonly Vector2 RNMarket = new Vector2(-38f, -22f), RNBrannoc = new Vector2(-48f, -40f), RNGriff = new Vector2(-20f, -12f);
         static readonly Vector2 RNStage = new Vector2(-82f, -62f);   // Lumen's stage (v -81..-73) and Caelum's pavilion (v -71..-63)
-        static readonly Vector2 RNStar = new Vector2(140f, 156f), RNIshan = new Vector2(160.5f, 168.5f);
+        static readonly Vector2 RNStar = new Vector2(70f, 86f), RNIshan = new Vector2(54f, 62f);   // (step 5: moved west of the dock; were v 140..156 and 160.5..168.5)
         static readonly Vector2 RNDock = new Vector2(88f, 108f);    // the Fishers' Dock comes up through the courtyards here
-        static readonly Vector2[] RNQuarterBridges = { new Vector2(-112f, -108f), new Vector2(-72f, -68f), new Vector2(126f, 130f) };
+        static readonly Vector2[] RNQuarterBridges = { new Vector2(-108f, -104f), new Vector2(-72f, -68f), new Vector2(60f, 64f) };   // (step 5: the fishers' bridge lands on their west street)
         static readonly Vector2 RNStairApron = new Vector2(RNCauseway1, 14f);   // the North gate's stair runs east along the wall from x 5
 
-        static bool InRingNorth(Vector3 p) { return p.z > WallZN - 32f && p.z < WallZN + 0.5f && p.x > -WallX && p.x < WallX; }
+        static bool InRingNorth(Vector3 p) { return p.z > WallZN - 32f && p.z < WallZN + 0.5f && p.x > -WallXW && p.x < WallX; }
 
         void BuildRingNorth(Transform root)
         {
@@ -66,7 +66,7 @@ namespace Aetherweave
                 foreach (var r in CutRuns(v0, v1, RNGateCanals)) foreach (var q in CutRuns(r.x, r.y, laneCuts.ToArray())) RBarrier(sd, 7.7f, 8f, q.x, q.y);
                 foreach (var r in courtRuns) foreach (var q in CutRuns(r.x, r.y, laneCuts.ToArray())) RBarrier(sd, 12f, 12.3f, q.x, q.y);
                 var laneEdgeCuts = new List<Vector2>(RNQuarterBridges) { new Vector2(NEDockX0, NEDockX1) };
-                foreach (var q in CutRuns(west ? -154f : c0, c1, laneEdgeCuts.ToArray())) RBarrier(sd, 27.7f, 28f, q.x, q.y);
+                foreach (var q in CutRuns(west ? -154f + WestCut : c0, c1, laneEdgeCuts.ToArray())) RBarrier(sd, 27.7f, 28f, q.x, q.y);
                 if (!west)
                 {
                     // round the dock's courtyard gap: the courtyards' ends and the lane's edge either side of the dock
@@ -87,10 +87,10 @@ namespace Aetherweave
             }
             // the west corner: the north strip runs on to x -174 over the end of the west family canal, the west lane runs on
             // to the north lane over the end of the north ring canal
-            Block("RingLane", mPaving, st, -158f, -154f, -6f, 0f, WallZN - 32f, WallZN - 24f, 3f);
-            Barrier(-158.3f, -158f, 0f, 1.6f, WallZN - 32f, WallZN - 12f);          // west of the lane's link and the north courtyards' west end
-            Barrier(-154f, -153.7f, 0f, 1.6f, WallZN - 32f, WallZN - 28f);          // the north ring canal's west end
-            Barrier(-170f, -158f, 0f, 1.6f, WallZN - 32f, WallZN - 31.7f);          // the end of the west courtyards
+            Block("RingLane", mPaving, st, -158f + WestCut, -154f + WestCut, -6f, 0f, WallZN - 32f, WallZN - 24f, 3f);
+            Barrier(-158.3f + WestCut, -158f + WestCut, 0f, 1.6f, WallZN - 32f, WallZN - 12f);          // west of the lane's link and the north courtyards' west end
+            Barrier(-154f + WestCut, -153.7f + WestCut, 0f, 1.6f, WallZN - 32f, WallZN - 28f);          // the north ring canal's west end
+            Barrier(-170f + WestCut, -158f + WestCut, 0f, 1.6f, WallZN - 32f, WallZN - 31.7f);          // the end of the west courtyards
             // the quay walk humps over each water-gate canal, just inside the wall
             foreach (var g in RNGateCanals) { var a = sd.R(4f, 8f, g.x, g.y); HumpBridgeX(st, g.x, g.y, a.yMin); }
             // bridges over the ring canal into the two quarters (the Fishers' Dock is a third, into the north-east)
@@ -103,7 +103,7 @@ namespace Aetherweave
             }
             BuildStarPlatform(st, sd);
             Merge(st);
-            NameRoom("The North Ring", -WallX, WallX, WallZN - 32f, WallZN, -1.5f, 6f);
+            NameRoom("The North Ring", -WallXW, WallX, WallZN - 32f, WallZN, -1.5f, 6f);
             RingNorthLooks(sd);
 
             // canoes: one at each water gate, out through it and round to the North Landing
@@ -116,7 +116,7 @@ namespace Aetherweave
             var farW = Holder(s, "RingNorthFarW"); var farE = Holder(s, "RingNorthFarE");
             foreach (var h in RingNorthHouses()) Block("FarHouse", farMat, h.front.x < 0f ? farW : farE, Mathf.Min(h.a.x, h.b.x), Mathf.Max(h.a.x, h.b.x), 0f, h.h, Mathf.Min(h.a.z, h.b.z), Mathf.Max(h.a.z, h.b.z), 3f, false);
             Merge(farW); Merge(farE);
-            var dw = AddDistrict("RingNorthWest", Rect.MinMaxRect(-WallX - 20f, WallZN - 60f, 0f, WallZN + 30f), d => BuildRingNorthInside(d, true));
+            var dw = AddDistrict("RingNorthWest", Rect.MinMaxRect(-WallXW - 20f, WallZN - 60f, 0f, WallZN + 30f), d => BuildRingNorthInside(d, true));
             var de = AddDistrict("RingNorthEast", Rect.MinMaxRect(0f, WallZN - 60f, WallX + 20f, WallZN + 30f), d => BuildRingNorthInside(d, false));
             dw.far = farW; de.far = farE;
         }
@@ -132,7 +132,7 @@ namespace Aetherweave
             LookAt("Look at the shrine", sd.P(16.2f, -30f), "Tonatiuh, the sun, burns gold in a red niche. People pass it on their way to work and touch the step for a good day.");
             LookAt("Look at the bakery", sd.P(23.2f, -46.5f), "The smell of honey bread reaches halfway down the lane. A queue forms before the door even opens.");
             foreach (var h in RingNorthHouses())
-                if (h.special == "court" && h.front.x > -150f && h.front.x < -90f) { LookAt("Look at the courtyard", sd.P(19f, h.front.x - 3f), "Two grandmothers share this yard and its gossip. The grinding stone is worn into a deep smooth dip."); break; }
+                if (h.special == "court" && h.front.x > -108f && h.front.x < -90f) { LookAt("Look at the courtyard", sd.P(19f, h.front.x - 3f), "Two grandmothers share this yard and its gossip. The grinding stone is worn into a deep smooth dip."); break; }
             LookAt("Look at the steps", sd.P(26f, -3.2f), "The causeway wall stops here, and a few worn steps lead down into the neighbourhood.");
             LookAt("Look at the star platform", sd.P(24.6f, RNStar.x + 3f), "Three tiers of dark stone, built to lift you a little nearer the sky. The top is swept clean every evening.");
             float sc = (RNStar.x + RNStar.y) * 0.5f;
@@ -248,17 +248,20 @@ namespace Aetherweave
             var mats = new Material[walls.Length];
             for (int i = 0; i < walls.Length; i++) mats[i] = plaster != null ? Surface("plaster_wall", null, Color.white, 4f, Color.Lerp(walls[i], Color.white, 0.55f)) : Lit(CityTex.Plaster(), walls[i]);
             int detail = Quality >= 1 ? 1 : 0, n = 0;
+            var town = TownRooms(RingNorthHouses(), RingNorth.P(18f, (RNMarket.x + RNMarket.y) * 0.5f), "town_cacao", "town_drummer");   // two enterable townsfolk houses by the market
             foreach (var h in RingNorthHouses())
             {
                 if ((h.front.x < 0f) != west) continue;
                 var wm = mats[n++ % mats.Length];
+                string townKind; if (town.TryGetValue(h.seed, out townKind)) { TownRoom(st, live, h, wm, townKind); continue; }
                 if (h.special == "brannoc" || h.special == "griff" || h.special == "ishan") { HeroHome(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.special); continue; }
                 House(st, live, h.front, h.yaw, h.w, h.d, h.h, wm, h.seed, detail, true);
                 if (h.special == "court") Courtyard(st, sd, h.front.x - 3f, h.seed);
                 if (Quality >= 1 && h.special == "garden") RoofGarden(st, h);
+                if (h.special == "garden") QuayGreens(st, h);
             }
             if (west) { BuildRingNorthMarket(st, live, sd); BuildStageAndPavilion(st, live, sd); }
-            PlaceCitizen(live, west ? "farmer_deer" : "noblewoman_macaw", sd.P(26f, west ? -110f : 50f), 4f);
+            PlaceCitizen(live, west ? "farmer_deer" : "noblewoman_macaw", sd.P(26f, west ? -100f : 50f), 4f);
             Merge(st);
         }
 

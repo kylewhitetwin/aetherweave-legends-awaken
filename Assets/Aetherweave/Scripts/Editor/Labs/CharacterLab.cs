@@ -232,7 +232,7 @@ namespace Aetherweave.EditorTools
             }
             if (start < 0 || end < 0) return "Couldn't read " + c.id + "'s entry in the content file.";
             string obj = text.Substring(start, end - start + 1);
-            obj = Regex.Replace(obj, "[ \\t]*\"(hpMod|atkMod|defMod|spdMod|ultStrike|skillSeal|skillSealOnly|sealEnergy|ultSeal|skillCleanse|skillWard|ultCleanse|ultWard|skillBurn|ultBurn|ultJudge|ultJudgeBonus)\": [^,\\r\\n]*,?\\r?\\n", "");
+            obj = Regex.Replace(obj, "[ \\t]*\"(hpMod|atkMod|defMod|spdMod|ultStrike|skillSeal|skillSealOnly|sealEnergy|ultSeal|skillCleanse|skillWard|ultCleanse|ultWard|skillBurn|ultBurn|ultJudge|ultJudgeBonus|ultCost)\": [^,\\r\\n]*,?\\r?\\n", "");
             int lineEnd = obj.IndexOf('\n', obj.IndexOf("\"id\": \"" + c.id + "\"")) + 1;
             int lineStart = obj.LastIndexOf('\n', obj.IndexOf("\"id\": \"" + c.id + "\"")) + 1;
             string indent = Regex.Match(obj.Substring(lineStart), "^[ \\t]*").Value;
@@ -254,6 +254,7 @@ namespace Aetherweave.EditorTools
             if (c.ultimate != null && c.ultimate.burn > 0) add.Append(indent + "\"ultBurn\": " + c.ultimate.burn.ToString("0.###", CultureInfo.InvariantCulture) + "," + nl);
             if (c.ultimate != null && c.ultimate.judgeBelow > 0) add.Append(indent + "\"ultJudge\": " + c.ultimate.judgeBelow.ToString("0.###", CultureInfo.InvariantCulture) + "," + nl);
             if (c.ultimate != null && c.ultimate.judgeBonus > 0) add.Append(indent + "\"ultJudgeBonus\": " + c.ultimate.judgeBonus.ToString("0.###", CultureInfo.InvariantCulture) + "," + nl);
+            if (c.ultimate != null && c.ultimate.cost > 0) add.Append(indent + "\"ultCost\": " + c.ultimate.cost.ToString("0.###", CultureInfo.InvariantCulture) + "," + nl);
             obj = obj.Insert(lineEnd, add.ToString());
             File.WriteAllText(path, text.Substring(0, start) + obj + text.Substring(end + 1));
             AssetDatabase.ImportAsset(path);

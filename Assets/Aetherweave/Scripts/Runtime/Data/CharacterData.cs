@@ -74,6 +74,10 @@ namespace Aetherweave
             return fullBody[0];
         }
 
+        [Header("Ascension")]
+        [Tooltip("What this hero's three Ascension milestones add in battle.")]
+        public MilestoneData milestones = new MilestoneData();
+
         [Header("Forms (shifts)")]
         [Tooltip("Another form of this hero (his young self's id, e.g. tezca for the prince): the two share one card and their bond. Empty for a hero's main form.")]
         public string formOf = "";

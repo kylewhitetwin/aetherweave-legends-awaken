@@ -53,9 +53,10 @@ namespace Aetherweave.EditorTools
         void OnGUI()
         {
             if (!LabUtil.RequireDB(out db)) return;
-            mode = GUILayout.Toolbar(mode, new[] { "Events", "Battle Towers", "Daily Dungeon" }, GUILayout.Height(28));
-            towersMode = mode == 1;
-            if (mode == 2) { DungeonGUI(); return; }
+            mode = GUILayout.Toolbar(mode, new[] { "Events", "Make an Event", "Battle Towers", "Daily Dungeon" }, GUILayout.Height(28));
+            towersMode = mode == 2;
+            if (mode == 1) { var open = EventMaker.GUI(db, ev); if (open != null) { ev = open; mode = 0; tab = 0; selected = -1; } return; }
+            if (mode == 3) { DungeonGUI(); return; }
             if (towersMode) { TowersGUI(); return; }
             EditorGUILayout.BeginHorizontal();
             var names = new List<string>();
@@ -67,7 +68,8 @@ namespace Aetherweave.EditorTools
                 int pick = EditorGUILayout.Popup(Mathf.Max(0, cur), names.ToArray(), GUILayout.Width(300));
                 if (pick != cur) { ev = db.events[pick]; selected = -1; }
             }
-            if (GUILayout.Button("+ New event", GUILayout.Width(120))) NewEvent();
+            if (GUILayout.Button("+ New event", GUILayout.Width(120))) mode = 1;
+            if (GUILayout.Button("+ Empty event", GUILayout.Width(120))) NewEvent();
             EditorGUILayout.EndHorizontal();
             if (ev == null)
             {
@@ -206,14 +208,14 @@ namespace Aetherweave.EditorTools
         {
             scroll = EditorGUILayout.BeginScrollView(scroll);
             EditorGUILayout.HelpBox("The first active event is shown in the Events tab and in the Shop's Event Store button.", MessageType.None);
-            foreach (var n in new[] { "id", "displayName", "subtitle", "description", "active", "endDate", "featuredHero", "background", "music", "currencyName", "currencyIcon" })
+            foreach (var n in new[] { "id", "displayName", "subtitle", "description", "active", "endDate", "needStage", "featuredHero", "background", "music", "currencyName", "currencyIcon" })
                 EditorGUILayout.PropertyField(so.FindProperty(n), true);
             LabUtil.Preview(ev.background, 200, Color.white);
             GUILayout.Space(6);
             EditorGUILayout.BeginHorizontal();
             if (GUILayout.Button("Make first (shown in game)") && db.events.IndexOf(ev) > 0) { Undo.RecordObject(db, "Reorder events"); db.events.Remove(ev); db.events.Insert(0, ev); LabUtil.Dirty(db); }
-            if (GUILayout.Button("Delete event") && EditorUtility.DisplayDialog("Delete " + ev.displayName + "?", "Removes the event from the database. Its asset and mission stages stay on disk.", "Delete", "Cancel"))
-            { Undo.RecordObject(db, "Remove event"); db.events.Remove(ev); LabUtil.Dirty(db); ev = null; }
+            if (GUILayout.Button("Delete event") && EditorUtility.DisplayDialog("Delete " + ev.displayName + "?", "Removes the event from the game and from the content file. Its asset and mission stages stay on disk.", "Delete", "Cancel"))
+            { EventMaker.Forget(ev); Undo.RecordObject(db, "Remove event"); db.events.Remove(ev); LabUtil.Dirty(db); ev = null; }
             EditorGUILayout.EndHorizontal();
             EditorGUILayout.EndScrollView();
         }

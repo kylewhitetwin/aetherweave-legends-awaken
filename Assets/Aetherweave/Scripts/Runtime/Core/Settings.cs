@@ -16,7 +16,7 @@ namespace Aetherweave
     public static class Settings
     {
         const string P = "aw.set.";
-        static bool loaded, large, fps30, vibration = true, tapFx = true, notifications = true, ultVideos = true, headBob;
+        static bool loaded, large, fps30, vibration = true, tapFx = true, notifications = true, ultVideos = true, headBob, battle3D = true, reduceMotion;
 
         static void Load()
         {
@@ -28,8 +28,11 @@ namespace Aetherweave
             tapFx = PlayerPrefs.GetInt(P + "tapFx", 1) == 1;
             notifications = PlayerPrefs.GetInt(P + "notifications", 1) == 1;
             ultVideos = PlayerPrefs.GetInt(P + "ultVideos", 1) == 1;
+            reduceMotion = PlayerPrefs.GetInt(P + "reduceMotion", 0) == 1;
+            battle3D = PlayerPrefs.GetInt(P + "battle3D", 1) == 1;
             headBob = PlayerPrefs.GetInt(P + "headBob", 0) == 1;
             lodgeQuality = Mathf.Clamp(PlayerPrefs.GetInt(P + "lodgeQuality", 1), 0, 2);
+            autoQuality = PlayerPrefs.GetInt(P + "autoQuality", 1) == 1;
             summonIntros = Mathf.Clamp(PlayerPrefs.GetInt(P + "summonIntros", 0), 0, 2);
         }
 
@@ -42,10 +45,17 @@ namespace Aetherweave
         public static bool Vibration { get { Load(); return vibration; } set { Load(); vibration = value; Set("vibration", value); } }
         public static bool TapEffect { get { Load(); return tapFx; } set { Load(); tapFx = value; Set("tapFx", value); } }
         /// <summary>Ultimate videos in battle, one per hero (off: the drawn cut-in plays instead).</summary>
+        /// <summary>Owner, 21 Dec: softens battle flashes and screen cracks, screen shake, camera moves and hit freezes.</summary>
+        public static bool ReduceMotion { get { Load(); return reduceMotion; } set { Load(); reduceMotion = value; Set("reduceMotion", value); } }
         public static bool UltimateVideos { get { Load(); return ultVideos; } set { Load(); ultVideos = value; Set("ultVideos", value); } }
+        /// <summary>Battle view (owner, 21 Dec): real fights in the 3D arena (default) or the 2D battle screen.</summary>
+        public static bool Battle3D { get { Load(); return battle3D; } set { Load(); battle3D = value; Set("battle3D", value); } }
         /// <summary>3D Lodge: the view bobs a little as you walk (off by default, for comfort).</summary>
         /// <summary>3D Lodge graphics: 0 Low, 1 Medium (default), 2 High. Sets building detail, shadows and how much life the city has.</summary>
-        public static int LodgeQuality { get { Load(); return lodgeQuality; } set { Load(); lodgeQuality = Mathf.Clamp(value, 0, 2); PlayerPrefs.SetInt(P + "lodgeQuality", lodgeQuality); PlayerPrefs.Save(); } }
+        public static int LodgeQuality { get { Load(); return autoQuality ? DeviceTier.Level : lodgeQuality; } set { Load(); lodgeQuality = Mathf.Clamp(value, 0, 2); PlayerPrefs.SetInt(P + "lodgeQuality", lodgeQuality); AutoQuality = false; } }
+        /// <summary>On (the default): the 3D Lodge, war room, event map and 3D battles use DeviceTier.Level. Off once a level is picked by hand.</summary>
+        public static bool AutoQuality { get { Load(); return autoQuality; } set { Load(); autoQuality = value; PlayerPrefs.SetInt(P + "autoQuality", value ? 1 : 0); PlayerPrefs.Save(); } }
+        static bool autoQuality = true;
         static int lodgeQuality = 1;
         /// <summary>Summon intros: 0 Always (default), 1 New heroes only, 2 Off (5-stars get the still splash instead).</summary>
         public static int SummonIntros { get { Load(); return summonIntros; } set { Load(); summonIntros = Mathf.Clamp(value, 0, 2); PlayerPrefs.SetInt(P + "summonIntros", summonIntros); PlayerPrefs.Save(); } }
@@ -132,7 +142,7 @@ namespace Aetherweave
         {
             try
             {
-                string path = Path.Combine(Application.persistentDataPath, "aetherweave-backup-" + DateTime.Now.ToString("yyyyMMdd-HHmm") + ".txt");
+                string path = Path.Combine(Application.persistentDataPath, "aetherweave-backup-" + DateTime.Now.ToString("yyyyMMdd-HHmm", System.Globalization.CultureInfo.InvariantCulture) + ".txt");
                 File.WriteAllText(path, code);
                 return path;
             }
@@ -227,7 +237,7 @@ namespace Aetherweave
             Send("A new dawn in Tonatitlan", "Your login reward, daily supply and dungeon run are ready.", now.Date.AddDays(1).AddMinutes(5));
             var ev = Game.DB.ActiveEvent;
             DateTime end;
-            if (ev != null && !string.IsNullOrEmpty(ev.endDate) && DateTime.TryParse(ev.endDate, out end))
+            if (ev != null && !string.IsNullOrEmpty(ev.endDate) && DateTime.TryParse(ev.endDate, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out end))
             {
                 // the event runs to the end of its last day: remind at 6 pm the evening before that day
                 var warn = end.Date.AddHours(-6);

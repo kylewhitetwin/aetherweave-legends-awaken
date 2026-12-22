@@ -25,6 +25,7 @@ namespace Aetherweave
             public Vector3[] route; public int leg; public bool back;   // a servant's errand, walked there and back
             public Walker leader; public float lag, side;              // family members follow the one in front
             public bool talking;
+            public string title, nightLine; public string[] dayLines;   // a town room's keeper (LodgeCityTownRooms)
         }
         readonly List<Walker> walkers = new List<Walker>();
         readonly Dictionary<string, Material> citizenMats = new Dictionary<string, Material>();
@@ -170,20 +171,29 @@ namespace Aetherweave
         }
 
         /// <summary>A citizen that stands in one place (guards, the farmer), for the places that build their own.</summary>
-        void PlaceCitizen(Transform parent, string key, Vector3 at, float radius)
+        void PlaceCitizen(Transform parent, string key, Vector3 at, float radius) { PlaceCitizenW(parent, key, at, radius); }
+
+        Walker PlaceCitizenW(Transform parent, string key, Vector3 at, float radius)
         {
             if (citizenRoot == null) { citizenRoot = new GameObject("Citizens").transform; citizenRoot.SetParent(world.transform, false); }
             var w = AddCitizen(Citizens.Get(key), at, new System.Random(key.GetHashCode() ^ (int)(at.x * 31f)));
-            w.radius = radius;
+            if (w != null) w.radius = radius;
+            return w;
         }
 
         void UpdateWalkers(float dt)
         {
             var cp = cam.transform.position;
             float t = Time.time;
+            int frame = Time.frameCount, idx = 0;
             foreach (var w in walkers)
             {
-                if (w.t == null) continue;
+                idx++;
+                if (w.t == null || !w.t.gameObject.activeInHierarchy) continue;   // in a hidden district, or gone indoors
+                // far away (over 90 m): moved only every eighth frame, by eight frames' worth
+                float step = dt;
+                var far = w.t.position - cp;
+                if (far.x * far.x + far.z * far.z > 90f * 90f) { if ((frame + idx) % 8 != 0) continue; step = dt * 8f; }
                 Vector3 goal;
                 float speed = w.speed;
                 if (w.talking) goal = w.t.position;
@@ -201,12 +211,15 @@ namespace Aetherweave
                 else
                 {
                     var to0 = w.target - w.t.position; to0.y = 0;
-                    if (to0.magnitude <= 0.1f && (w.wait -= dt) <= 0f) NextTarget(w);
+                    if (to0.magnitude <= 0.1f && FolkArrived(w)) continue;   // a townsperson home at dusk goes in
+                    if (to0.magnitude <= 0.1f && (w.wait -= step) <= 0f) NextTarget(w);
                     goal = w.target;
                 }
                 var to = goal - w.t.position; to.y = 0;
                 bool moving = to.magnitude > (w.leader != null ? 0.25f : 0.1f);
-                if (moving) w.t.position += to.normalized * Mathf.Min(to.magnitude, speed * dt);
+                if (moving) w.t.position += to.normalized * Mathf.Min(to.magnitude, speed * step);
+                if (Mathf.Abs(goal.y - w.t.position.y) > 0.001f && !w.talking)   // level changes (a townsperson's next stretch of street)
+                    w.t.position = new Vector3(w.t.position.x, Mathf.MoveTowards(w.t.position.y, goal.y, step), w.t.position.z);
                 var d = cp - w.t.position; d.y = 0;
                 if (d.sqrMagnitude > 0.001f) w.card.rotation = Quaternion.LookRotation(-d);
                 w.card.localPosition = new Vector3(0, moving ? Mathf.Abs(Mathf.Sin(t * 6f + w.seed)) * 0.05f : 0f, 0);
@@ -215,6 +228,7 @@ namespace Aetherweave
 
         void NextTarget(Walker w)
         {
+            if (NextFolkTarget(w)) return;   // townsfolk across the city (LodgeCityFolk)
             if (w.route != null)
             {
                 // on to the next point of the errand; at either end they pause (unloading, loading) and turn back
@@ -245,7 +259,7 @@ namespace Aetherweave
             float best = 2.6f;
             foreach (var w in walkers)
             {
-                if (w.t == null) continue;
+                if (w.t == null || !w.t.gameObject.activeInHierarchy) continue;   // hidden district, or gone indoors
                 var d = w.t.position - p;
                 if (Mathf.Abs(d.y) > 1.5f) continue;
                 d.y = 0;
@@ -269,7 +283,7 @@ namespace Aetherweave
             moveFinger = -1; lookFinger = -1; HideStick(); mouseLooking = false;
             speaking = null;
             ShowSpeakerFrame(true);
-            nameText.text = w.type.name.ToUpperInvariant();
+            nameText.text = (w.title ?? w.type.name).ToUpperInvariant();
             emblemL.enabled = emblemR.enabled = false;
             var spr = Citizens.Portrait(w.type.key);
             if (spr != null)
@@ -291,8 +305,12 @@ namespace Aetherweave
             }
             citizenButtons.gameObject.SetActive(true);
             talkBox.gameObject.SetActive(true);
-            citizenLines = Citizens.Lines(w.type, tod == Tod.Night);
-            citizenLine = Random.Range(0, citizenLines.Length);
+            if (w.dayLines != null) { citizenLines = tod == Tod.Night ? new[] { w.nightLine } : w.dayLines; citizenLine = 0; }   // a town room's keeper
+            else
+            {
+                citizenLines = Citizens.Lines(w.type, tod == Tod.Night);
+                citizenLine = Random.Range(0, citizenLines.Length);
+            }
             CitizenSay(citizenLines[citizenLine]);
         }
 

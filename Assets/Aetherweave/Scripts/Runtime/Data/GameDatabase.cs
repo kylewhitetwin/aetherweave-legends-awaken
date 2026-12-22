@@ -242,7 +242,7 @@ namespace Aetherweave
 
         public EventData ActiveEvent
         {
-            get { foreach (var e in events) if (e != null && e.active) return e; return null; }
+            get { foreach (var e in events) if (e != null && e.active && (Game.Save == null || EventSys.Open(e))) return e; return null; }
         }
 
         public Sprite Background(string key)

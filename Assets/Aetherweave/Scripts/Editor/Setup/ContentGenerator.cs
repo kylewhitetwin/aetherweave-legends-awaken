@@ -20,7 +20,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 68;   // 68 greetings match the recordings; 67 personality subclasses; 60 and 61 are taken by the other session's work on the PC (22 Dec)
+        public const int ContentVersion = 68;   // 68 greetings match the recordings; 67 personality subclasses; 60 and 61 are the other session's; 62 the Chinampa Fields shop items; 63 the prince and the new start; 64 form settings sync and the prince's milestones; 65-66 the standard banner's new name (22 Dec)
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -88,18 +88,18 @@ namespace Aetherweave.EditorTools
         [Serializable] public class JChoice { public string text, reply, jump; }
         [Serializable] public class JLine { public string kind, speaker, text, name, label, bg, emotion, enter, exit, from, to, at, react; public List<JChoice> choices = new List<JChoice>(); }
         [Serializable] public class JStory { public string id, owner, title, background; public int episode; public List<JLine> lines = new List<JLine>(); }
-        [Serializable] public class JChar { public string formOf, formLabel; public int formOrder; public bool adult, noSummon, unreleased, skillCounterAll, ultHealModeCleanse; public float ultAllyHeal; public string id, name, title, element, role, weapon, personality, quote, skillName, skillType, ultName, ultType, reach, attackRow, skillRow, ultRow; public float hpMod, atkMod, defMod, ultStrike, skillSeal, sealEnergy, skillBurn, ultBurn, ultJudge, ultJudgeBonus; public bool skillSealOnly, skillCleanse, skillWard, ultCleanse, ultWard; public int spdMod, ultSeal; public int rarity; public bool limited; public float voicePitch; public List<string> tapLines = new List<string>(); public List<string> greetings = new List<string>(); public List<JCostume> costumes = new List<JCostume>(); }
+        [Serializable] public class JChar { public string formOf, formLabel; public int formOrder; public bool adult, noSummon, unreleased, skillCounterAll, ultHealModeCleanse; public float ultAllyHeal; public string id, name, title, element, role, weapon, personality, quote, skillName, skillType, ultName, ultType, reach, attackRow, skillRow, ultRow; public float hpMod, atkMod, defMod, ultStrike, skillSeal, sealEnergy, skillBurn, ultBurn, ultJudge, ultJudgeBonus, skillRegrow, ultRegrow, ascSkillRegrow, ultPower, ultCost; public bool ascStartWard, ascRegrowSave, storyHero; public int skillRegrowTurns, ultRegrowTurns, ascSkillRegrowTurns; public bool skillSealOnly, skillCleanse, skillWard, ultCleanse, ultWard; public int spdMod, ultSeal; public int rarity; public bool limited; public float voicePitch; public List<string> tapLines = new List<string>(); public List<string> greetings = new List<string>(); public List<JCostume> costumes = new List<JCostume>(); }
         [Serializable] public class JCostume { public string id, name; }
         [Serializable] public class JEnemy { public string id, name, element, hero, trait, desc, art; public float[] tint; public float hpMul, atkMul, defMul = 1, traitChance, traitPower; public int speed, tier = 1; public bool boss, back, ultSeal; }
         [Serializable] public class JWave { public List<string> enemies = new List<string>(); }
         [Serializable] public class JStage { public string id, name, intro, outro; public int chapter, level; public float power; public bool boss; public List<JWave> waves = new List<JWave>(); }
-        [Serializable] public class JShopItem { public string id, name, desc, kind, section, currency, icon; public int price, amount = 1, dailyLimit, lifetimeLimit; }
+        [Serializable] public class JShopItem { public string id, name, desc, kind, section, currency, icon, costume; public int price, amount = 1, dailyLimit, lifetimeLimit; }
         [Serializable] public class JMission { public string id, name, kind, desc, scene, bg, intro, outro; public int level, stamina, currency, tickets, gems; public List<JWave> waves = new List<JWave>(); }
         [Serializable] public class JReward { public int score, amount; public string kind; }
         [Serializable] public class JMini { public string name; public float seconds = 30; public List<JReward> rewards = new List<JReward>(); }
         [Serializable] public class JFloor { public int level; public string element; public List<JWave> waves = new List<JWave>(); public List<JReward> rewards = new List<JReward>(); }
         [Serializable] public class JTower { public string id, name, subtitle, desc, background, music, rule; public int maxRarity = 4; public float[] accent; public List<JFloor> floors = new List<JFloor>(); }
-        [Serializable] public class JEvent { public string id, name, subtitle, desc, endDate, hero, background, currencyName, currencyIcon, music; public List<JMission> missions = new List<JMission>(); public List<JShopItem> store = new List<JShopItem>(); public JMini minigame; }
+        [Serializable] public class JEvent { public string id, name, subtitle, desc, endDate, needStage, hero, background, currencyName, currencyIcon, music; public List<JMission> missions = new List<JMission>(); public List<JShopItem> store = new List<JShopItem>(); public JMini minigame; }
         [Serializable] public class JCode { public string code, kind; public int amount; }
         [Serializable] public class JShop { public int tonicXp = 400, treatBond = 60; public List<JShopItem> items = new List<JShopItem>(); }
         [Serializable] public class JGreet { public string personality, morning, afternoon, evening, night; }
@@ -224,6 +224,9 @@ namespace Aetherweave.EditorTools
             if (ch.skill != null) ch.skill.burn = Mathf.Clamp01(jc.skillBurn);
             if (ch.ultimate != null) ch.ultimate.burn = Mathf.Clamp01(jc.ultBurn);
             // judgment (Kemmet, owner-kept twist): his Stasis ultimate judges enemies under half HP
+            if (ch.skill != null) { ch.skill.regrow = Mathf.Clamp01(jc.skillRegrow); ch.skill.regrowTurns = Mathf.Max(0, jc.skillRegrowTurns); }
+            if (ch.ultimate != null) { ch.ultimate.regrow = Mathf.Clamp01(jc.ultRegrow); ch.ultimate.regrowTurns = Mathf.Max(0, jc.ultRegrowTurns); if (jc.ultPower > 0) ch.ultimate.power = jc.ultPower; ch.ultimate.cost = Mathf.Max(0f, jc.ultCost); }
+            ch.milestones = new MilestoneData { skillRegrow = Mathf.Clamp01(jc.ascSkillRegrow), skillRegrowTurns = Mathf.Max(0, jc.ascSkillRegrowTurns), startWard = jc.ascStartWard, regrowSave = jc.ascRegrowSave };
             if (ch.ultimate != null) { ch.ultimate.judgeBelow = Mathf.Clamp01(jc.ultJudge); ch.ultimate.judgeBonus = Mathf.Max(0f, jc.ultJudgeBonus); }
         }
 
@@ -270,6 +273,13 @@ namespace Aetherweave.EditorTools
             db.backgrounds.Clear();
             foreach (var k in new[] { "ruins", "sky", "dawn", "dusk", "night", "camp", "home", "festival", "depths", "void", "sanctum", "council", "steps", "market", "market_eve", "palace" })
                 db.backgrounds.Add(new NamedSprite { key = k, sprite = LoadSprite(Root + "/Art/Backgrounds/bg_" + k + ".png") });
+            // any other bg_<key>.png in the folder too (an event's own background)
+            if (Directory.Exists(Root + "/Art/Backgrounds"))
+                foreach (var f in Directory.GetFiles(Root + "/Art/Backgrounds", "bg_*.png"))
+                {
+                    string k = Path.GetFileNameWithoutExtension(f).Substring(3);
+                    if (!db.backgrounds.Exists(b => b.key == k)) db.backgrounds.Add(new NamedSprite { key = k, sprite = LoadSprite(Root + "/Art/Backgrounds/bg_" + k + ".png") });
+                }
             db.interactBackground = LoadSprite(Root + "/Art/Backgrounds/bg_home.png");
             var elements = (Element[])Enum.GetValues(typeof(Element));
             db.elementIcons = new Sprite[elements.Length];
@@ -285,7 +295,7 @@ namespace Aetherweave.EditorTools
             foreach (var k in new[] { "campaign", "summon", "heroes", "team", "events", "shop", "daily", "background", "login" })
                 db.menuIcons.Add(new NamedSprite { key = k, sprite = LoadSprite(Root + "/Art/Icons/menu_" + k + ".png") });
             // flat UI icons: top bar tabs, the Home button, shop counters and event tabs (Tools/art/draw_icons.py draws them)
-            foreach (var k in new[] { "nav_campaign", "nav_summon", "nav_shop", "nav_events", "nav_heroes", "home", "shop_deals", "shop_summoning", "shop_totems", "shop_supplies", "shop_exchange", "shop_armory", "ev_story", "ev_store", "ev_minigame", "lock", "pointer", "st_taunt", "st_guard", "st_enraged", "st_poison", "st_paralyze", "st_seal", "st_ultseal", "st_ward", "st_burn", "st_counter", "st_atk", "st_def", "st_spd", "st_hp", "st_up", "st_down" })
+            foreach (var k in new[] { "nav_campaign", "nav_summon", "nav_shop", "nav_events", "nav_heroes", "home", "shop_deals", "shop_summoning", "shop_totems", "shop_supplies", "shop_exchange", "shop_armory", "ev_story", "ev_store", "ev_minigame", "lock", "pointer", "st_taunt", "st_guard", "st_enraged", "st_poison", "st_paralyze", "st_seal", "st_ultseal", "st_ward", "st_regrow", "st_burn", "st_counter", "st_atk", "st_def", "st_spd", "st_hp", "st_up", "st_down" })
                 db.menuIcons.Add(new NamedSprite { key = k, sprite = LoadSprite(Root + "/Art/Icons/ui_" + k + ".png") });
             db.totemIcon = LoadSprite(Root + "/Art/Items/item_totem_hero.png");
             db.totem3Icon = LoadSprite(Root + "/Art/Items/item_totem_3.png");
@@ -351,6 +361,21 @@ namespace Aetherweave.EditorTools
                 var jr = c.characters.Find(x => x.id == "reyn");
                 var reyn = db.Character("reyn");
                 if (jr != null && reyn != null && reyn.ultimate != null) { reyn.ultimate.name = jr.ultName; EditorUtility.SetDirty(reyn); }
+            }
+            if (db.contentVersion < 60)
+            {
+                // ultimates have their own energy cost (owner, 21 Dec): Finn and Hector 80; Durgan and Hildergrant 120; everyone else 100
+                foreach (var jc in c.characters)
+                {
+                    var ch = db.Character(jc.id);
+                    if (ch == null) continue;
+                    ApplyMods(ch, jc);
+                    EditorUtility.SetDirty(ch);
+                }
+                var freshR = ScriptableObject.CreateInstance<BattleConfig>();
+                battle.regrowOverheal = freshR.regrowOverheal; battle.autoRegrowUltBelowHp = freshR.autoRegrowUltBelowHp;
+                UnityEngine.Object.DestroyImmediate(freshR);
+                EditorUtility.SetDirty(battle);
             }
             if (db.contentVersion < 58)
             {
@@ -616,7 +641,7 @@ namespace Aetherweave.EditorTools
                     ch.voicePitch = Mathf.Clamp(jc.voicePitch, 0.4f, 2f);
                     ch.tapLines = new List<string>(jc.tapLines);
                     ch.greetings = new List<string>(jc.greetings);
-                    ch.limited = jc.limited; ch.inGachaPool = !jc.noSummon;   // noSummon: not on any banner yet (the prince)
+                    ch.limited = jc.limited; ch.inGachaPool = !jc.storyHero && !jc.noSummon;   // noSummon: not on any banner yet (the prince)
                     ch.costumes = new List<CostumeData>();   // filled from the JSON below (every build and update)
                     ch.episodes = new List<StoryScene>();
                     EditorUtility.SetDirty(ch);
@@ -657,6 +682,8 @@ namespace Aetherweave.EditorTools
                     e.effect = skillFx[e.element];
                 }
                 if (je.tint != null && je.tint.Length >= 3) e.tint = new Color(je.tint[0], je.tint[1], je.tint[2], 1f);
+                // a boss based on a hero uses his own picture once there is one (Art/Enemies/<id>.png), untinted
+                if (e.bossHero != null) { var own = LoadSprite(Root + "/Art/Enemies/" + je.id + ".png"); if (own != null) { e.portrait = own; e.tint = Color.white; } }
                 if ((je.boss || !string.IsNullOrEmpty(je.art)) && e.bossHero == null) e.effect = ultFx[e.element];
                 EditorUtility.SetDirty(e);
                 db.enemies.Add(e);
@@ -710,36 +737,7 @@ namespace Aetherweave.EditorTools
             {
                 bool episode = js.episode >= 0;
                 if (episode && !full) continue;
-                var s = Asset<StoryScene>(Data + "/Stories/" + (episode ? "Episodes/" : js.id.StartsWith("ev_") ? "Events/" : "Stages/") + js.id + ".asset");
-                s.id = js.id; s.title = js.title; s.music = MusicTrack.Story;
-                s.background = db.Background(js.background);
-                s.owner = episode ? db.Character(js.owner) : null;
-                s.lines = new List<StoryLine>();
-                foreach (var jl in js.lines)
-                {
-                    var l = new StoryLine { kind = Parse(jl.kind, StoryLineKind.Say), text = jl.text, speakerNameOverride = jl.name, choices = new List<StoryChoice>() };
-                    if (!string.IsNullOrEmpty(jl.speaker))
-                    {
-                        if (jl.speaker.StartsWith("enemy:")) l.enemySpeaker = db.Enemy(jl.speaker.Substring(6));
-                        else l.speaker = db.Character(jl.speaker);
-                    }
-                    // labels name a line to jump to; a Jump line names its target in label too; bg sets a Background line's picture
-                    if (!string.IsNullOrEmpty(jl.label)) l.label = jl.label;
-                    if (!string.IsNullOrEmpty(jl.bg)) l.background = db.Background(jl.bg);
-                    l.emotion = Parse(jl.emotion, Emotion.Neutral);
-                    // staging: entrances, exits, places and movements on the story stage
-                    l.enter = jl.enter; l.exit = jl.exit; l.side = !string.IsNullOrEmpty(jl.from) ? jl.from : jl.to; l.at = jl.at; l.react = jl.react;
-                    if (jl.choices != null) foreach (var jc in jl.choices) l.choices.Add(new StoryChoice { text = jc.text, reply = jc.reply, jumpLabel = string.IsNullOrEmpty(jc.jump) ? null : jc.jump });
-                    s.lines.Add(l);
-                }
-                EditorUtility.SetDirty(s);
-                db.stories.Add(s);
-                if (episode && s.owner != null)
-                {
-                    while (s.owner.episodes.Count <= js.episode) s.owner.episodes.Add(null);
-                    s.owner.episodes[js.episode] = s;
-                    EditorUtility.SetDirty(s.owner);
-                }
+                BuildStory(js, db);
             }
 
             // shifts: a form with no lines or bond stories of his own uses his card's (the bond and its stories are shared)
@@ -850,7 +848,7 @@ namespace Aetherweave.EditorTools
             return new ShopItem
             {
                 id = j.id, displayName = j.name, description = j.desc, kind = kind, section = ShopSection.Deals, currency = Currency.Gold,
-                price = j.price, amount = Mathf.Max(1, j.amount), lifetimeLimit = j.lifetimeLimit, enabled = true,
+                price = j.price, amount = Mathf.Max(1, j.amount), lifetimeLimit = j.lifetimeLimit, enabled = true, costume = j.costume,
                 icon = LoadSprite(Root + "/Art/Items/item_" + j.icon + ".png")
             };
         }
@@ -896,13 +894,71 @@ namespace Aetherweave.EditorTools
             ch.costumes = list;
         }
 
-        static void BuildEvents(JContent c, GameDatabase db)
+        /// <summary>Builds one scene from the content file. A hero's episode is also set on the hero.</summary>
+        static void BuildStory(JStory js, GameDatabase db)
+        {
+            bool episode = js.episode >= 0;
+            var s = Asset<StoryScene>(Data + "/Stories/" + (episode ? "Episodes/" : js.id.StartsWith("ev_") ? "Events/" : "Stages/") + js.id + ".asset");
+            s.id = js.id; s.title = js.title; s.music = MusicTrack.Story;
+            s.background = db.Background(js.background);
+            s.owner = episode ? db.Character(js.owner) : null;
+            s.lines = new List<StoryLine>();
+            foreach (var jl in js.lines)
+            {
+                var l = new StoryLine { kind = Parse(jl.kind, StoryLineKind.Say), text = jl.text, speakerNameOverride = jl.name, choices = new List<StoryChoice>() };
+                if (!string.IsNullOrEmpty(jl.speaker))
+                {
+                    if (jl.speaker.StartsWith("enemy:")) l.enemySpeaker = db.Enemy(jl.speaker.Substring(6));
+                    else l.speaker = db.Character(jl.speaker);
+                }
+                // labels name a line to jump to; a Jump line names its target in label too; bg sets a Background line's picture
+                if (!string.IsNullOrEmpty(jl.label)) l.label = jl.label;
+                if (!string.IsNullOrEmpty(jl.bg)) l.background = db.Background(jl.bg);
+                l.emotion = Parse(jl.emotion, Emotion.Neutral);
+                // staging: entrances, exits, places and movements on the story stage
+                l.enter = jl.enter; l.exit = jl.exit; l.side = !string.IsNullOrEmpty(jl.from) ? jl.from : jl.to; l.at = jl.at; l.react = jl.react;
+                if (jl.choices != null) foreach (var jc in jl.choices) l.choices.Add(new StoryChoice { text = jc.text, reply = jc.reply, jumpLabel = string.IsNullOrEmpty(jc.jump) ? null : jc.jump });
+                s.lines.Add(l);
+            }
+            EditorUtility.SetDirty(s);
+            db.stories.Add(s);
+            if (episode && s.owner != null)
+            {
+                while (s.owner.episodes.Count <= js.episode) s.owner.episodes.Add(null);
+                s.owner.episodes[js.episode] = s;
+                EditorUtility.SetDirty(s.owner);
+            }
+        }
+
+        /// <summary>Builds one event and its scenes from the content file (the Event Maker), leaving everything else alone.</summary>
+        public static void BuildEvent(GameDatabase db, string id)
+        {
+            var c = JsonUtility.FromJson<JContent>(File.ReadAllText(Root + "/Content/default_content.json"));
+            BuildEvent(c, db, id);
+            EditorUtility.SetDirty(db);
+            AssetDatabase.SaveAssets();
+        }
+
+        public static void BuildEvent(JContent c, GameDatabase db, string id)
+        {
+            foreach (var f in new[] { Data + "/Stories/Events", Data + "/Events/Stages" }) Folder(f);
+            var je = c.events.Find(e => e.id == id);
+            if (je == null) return;
+            var scenes = new HashSet<string>();
+            foreach (var m in je.missions) { scenes.Add(m.scene ?? ""); scenes.Add(m.intro ?? ""); scenes.Add(m.outro ?? ""); }
+            foreach (var js in c.stories)
+                if (js.episode < 0 && scenes.Contains(js.id)) { db.stories.RemoveAll(s => s == null || s.id == js.id); BuildStory(js, db); }
+            BuildEvents(c, db, id);
+        }
+
+        static void BuildEvents(JContent c, GameDatabase db, string only = null)
         {
             if (c.events == null) return;
             foreach (var je in c.events)
             {
+                if (only != null && je.id != only) continue;
                 var ev = Asset<EventData>(Data + "/Events/" + je.id + ".asset");
-                ev.id = je.id; ev.displayName = je.name; ev.subtitle = je.subtitle; ev.description = je.desc; ev.endDate = je.endDate; ev.active = true;
+                ev.id = je.id; ev.displayName = je.name; ev.subtitle = je.subtitle; ev.description = je.desc; ev.endDate = je.endDate; ev.needStage = je.needStage ?? ""; ev.active = true;
                 ev.featuredHero = db.Character(je.hero);
                 ev.background = db.Background(je.background);
                 ev.currencyName = je.currencyName;

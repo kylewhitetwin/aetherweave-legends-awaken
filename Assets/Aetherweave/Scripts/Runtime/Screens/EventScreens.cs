@@ -11,7 +11,7 @@ namespace Aetherweave
         public override void Build()
         {
             var content = UI.Scroll(root, 20, 36);
-            Widgets.Header(content, "Events", "Limited-time stories with their own missions, store and mini-game. Event missions use stamina.");
+            Widgets.Header(content, "Events", "Stories with their own missions, store and mini-game. Event missions use stamina.");
             int shown = 0;
             foreach (var e in Game.DB.events)
             {
@@ -98,6 +98,7 @@ namespace Aetherweave
 
         static void Card(Transform parent, EventData e)
         {
+            bool open = EventSys.Open(e);
             var card = UI.Image(parent, new Color32(25, 20, 17, 255), UI.Rounded, "Event_" + e.id);
             UI.Size(card, -1, 470);
             UI.Outline(card, UI.Gold, 3);
@@ -117,15 +118,23 @@ namespace Aetherweave
             var col = UI.Node("Text", card.transform);
             UI.Place(col, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(50, 0), new Vector2(900, 400));
             UI.VLayout(col, 10);
-            var tag = UI.Text(col, "LIMITED EVENT" + (e.DaysLeft >= 0 ? "  ·  " + e.DaysLeft + " days left" : ""), 22, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            var tag = UI.Text(col, (e.DaysLeft >= 0 ? "LIMITED EVENT" : "STORY EVENT") + (e.DaysLeft >= 0 ? "  ·  " + e.DaysLeft + " days left" : ""), 22, UI.GoldLight, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UI.Size(tag, -1, 30);
             var t = UI.Text(col, e.displayName, 64, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Shadow(t, 3);
             UI.Size(t, -1, 80);
             var st = UI.Text(col, e.subtitle, 28, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Italic);
             UI.Size(st, -1, 40);
-            var d = UI.Text(col, e.description, 23, UI.Mute, TextAnchor.UpperLeft);
+            var d = UI.Text(col, open ? e.description : "This story continues from the campaign. Win stage " + e.needStage + " to open it.", 23, UI.Mute, TextAnchor.UpperLeft);
             UI.Size(d, -1, 96);
+            if (!open)
+            {
+                UI.Size(UI.Text(col, "Opens after stage " + e.needStage, 28, UI.GoldLight, TextAnchor.MiddleLeft, true, FontStyle.Bold), -1, 40);
+                bg.color = new Color(0.45f, 0.42f, 0.45f, 1f);
+                UI.Click(card, () => GameRoot.I.Toast("Opens after stage " + e.needStage));
+                Unlocks.Cover(card.rectTransform, Feature.Events);
+                return;
+            }
             var prog = UI.Text(col, "Missions cleared " + EventSys.ClearedCount(e) + " / " + e.missions.Count + "    ·    " + EventSys.Currency(e).ToString("N0") + " " + e.currencyName + "s", 24, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
             UI.Size(prog, -1, 36);
             var row = Widgets.Row(col, 64, 14);
@@ -163,7 +172,7 @@ namespace Aetherweave
 
         public override void Build()
         {
-            if (e == null) { GameRoot.I.Navigate(ScreenId.Events); return; }
+            if (!EventSys.Open(e)) { GameRoot.I.Navigate(ScreenId.Events); return; }
             playing = false; drops.Clear(); play = null;
             UI.Cover(root, e.background, new Color(0.55f, 0.5f, 0.55f, 1f));
             var dim = UI.Image(root, new Color(0.032f, 0.027f, 0.023f, 0.45f), UI.White, "Dim");
@@ -233,6 +242,9 @@ namespace Aetherweave
             right.anchorMin = new Vector2(0, 0); right.anchorMax = new Vector2(1, 1);
             right.offsetMin = new Vector2(480, 0); right.offsetMax = Vector2.zero;
             var content = UI.Scroll(right, 12, 6);
+            // owner, 21 Dec: the patolli board, moved here from the Campaign as the event's map (beta)
+            var mapRow = Widgets.Row(content, 76, 18);
+            UI.Size(UI.Button(mapRow, "Event map beta", () => GameRoot.I.Navigate(ScreenId.CampaignBoard3D, e), BtnStyle.Gold, 26), 360, 70);
             var normal = new List<EventMission>();
             var trials = new List<EventMission>();
             foreach (var m in e.missions) if (m != null) (m.kind == EventMissionKind.Trial ? trials : normal).Add(m);
@@ -285,7 +297,7 @@ namespace Aetherweave
                 UI.Fill(lk.rectTransform, 16, 0, 16, 14);
                 var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.6f;
             }
-            else UI.Click(card, () => MissionModal(m));
+            else UI.Click(card, () => MissionModal(e, m, Rebuild));
         }
 
         void TrialCard(Transform grid, EventMission m)
@@ -313,7 +325,7 @@ namespace Aetherweave
             var cost = UI.Text(card.transform, (open ? "" : "Locked  ·  ") + m.staminaCost + " stamina" + (cleared ? (EventSys.CanSkip(e, m) ? "  ·  Cleared · Skip" : "  ·  Cleared") : ""), 19, open ? (Color)new Color32(127, 224, 122, 255) : UI.Mute, TextAnchor.LowerLeft, false, FontStyle.Bold);
             UI.Fill(cost.rectTransform, 182, 0, 14, 14);
             if (!open) { var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.6f; }
-            else UI.Click(card, () => MissionModal(m));
+            else UI.Click(card, () => MissionModal(e, m, Rebuild));
         }
 
         static EnemyData Boss(EventMission m)
@@ -324,7 +336,11 @@ namespace Aetherweave
             return best;
         }
 
-        void MissionModal(EventMission m)
+        /// <summary>The mission card (story: Read; battle: enemies, rewards, team, stamina, Skip, Start), from outside the
+        /// event screen too (the event map). rebuild redraws whatever screen opened it after a skip.</summary>
+        public static void ShowMission(EventData e, EventMission m, Action rebuild) { MissionModal(e, m, rebuild); }
+
+        static void MissionModal(EventData e, EventMission m, Action rebuild)
         {
             var md = GameRoot.I.Modal(1300);
             GameRoot.ModalTitle(md, m.displayName);
@@ -366,10 +382,10 @@ namespace Aetherweave
             if (m.firstClearTickets > 0) rewards += "\n" + (claimed ? "<color=#35c48d>Claimed</color> " : "<color=#ffc54a>First clear:</color> ") + m.firstClearTickets + " Summon Tickets";
             if (m.firstClearGems > 0) rewards += "\n" + (claimed ? "<color=#35c48d>Claimed</color> " : "<color=#ffc54a>First clear:</color> ") + m.firstClearGems + " Aether Gems";
             GameRoot.ModalText(md, rewards, 24);
-            Widgets.MiniTeam(md, () => { GameRoot.I.CloseModal(); MissionModal(m); });
+            Widgets.MiniTeam(md, () => { GameRoot.I.CloseModal(); MissionModal(e, m, rebuild); });
             int st = Account.Stamina;
             GameRoot.ModalText(md, "Costs <b>" + m.staminaCost + "</b> stamina   ·   you have " + st + " / " + Account.MaxStamina + "   ·   team power " + Game.TeamPower().ToString("N0") + (m.stage != null ? "  (recommended " + m.stage.RecommendedPower.ToString("N0") + ")" : ""), 22, st >= m.staminaCost ? UI.Mute : (Color)new Color32(255, 154, 138, 255));
-            if (EventSys.CanSkip(e, m)) SkipRow(md, m);
+            if (EventSys.CanSkip(e, m)) SkipRow(e, md, m, rebuild);
             var r = GameRoot.ButtonRow(md);
             UI.Size(UI.Button(r, "Start", () => EventSys.Start(e, m)), 240, 66);
             UI.Size(UI.Button(r, "Team", () => GameRoot.I.Navigate(ScreenId.Team), BtnStyle.Dark), 180, 66);
@@ -377,7 +393,7 @@ namespace Aetherweave
         }
 
         /// <summary>Skip controls for a cleared mission: choose a count, then take the rewards without a battle.</summary>
-        void SkipRow(RectTransform md, EventMission m)
+        static void SkipRow(EventData e, RectTransform md, EventMission m, Action rebuild)
         {
             int max = EventSys.MaxSkips(m);
             int count = Mathf.Clamp(1, 1, Mathf.Max(1, max));
@@ -413,9 +429,9 @@ namespace Aetherweave
                 GameRoot.ModalText(rm, string.Join("\n", lines.ToArray()), 28);
                 GameRoot.ModalText(rm, "Stamina " + Account.Stamina + " / " + Account.MaxStamina, 22, UI.Mute);
                 var br = GameRoot.ButtonRow(rm);
-                UI.Size(UI.Button(br, "Again", () => { GameRoot.I.CloseModal(); MissionModal(m); }, BtnStyle.Dark), 200, 64);
-                UI.Size(UI.Button(br, "Done", () => { GameRoot.I.CloseModal(); Rebuild(); }), 200, 64);
-                Rebuild();
+                UI.Size(UI.Button(br, "Again", () => { GameRoot.I.CloseModal(); MissionModal(e, m, rebuild); }, BtnStyle.Dark), 200, 64);
+                UI.Size(UI.Button(br, "Done", () => { GameRoot.I.CloseModal(); if (rebuild != null) rebuild(); }), 200, 64);
+                if (rebuild != null) rebuild();
             }, BtnStyle.Gold, 22);
             UI.Size(go, 420, 60);
             refresh();
@@ -534,7 +550,7 @@ namespace Aetherweave
             var t = UI.Text(side.transform, e.miniGameName, 44, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(t, -1, 56);
             var s = EventSys.Save(e);
-            var d = UI.Text(side.transform, e.featuredHero != null ? e.featuredHero.ShortName + " is catching the festival feathers before they hit the ground. " + Mathf.RoundToInt(e.miniGameSeconds) + " seconds a round, free to play." : Mathf.RoundToInt(e.miniGameSeconds) + " seconds a round, free to play.", 22, UI.Mute, TextAnchor.UpperLeft);
+            var d = UI.Text(side.transform, e.featuredHero != null ? e.featuredHero.ShortName + " is catching " + e.currencyName + "s before they hit the ground. " + Mathf.RoundToInt(e.miniGameSeconds) + " seconds a round, free to play." : Mathf.RoundToInt(e.miniGameSeconds) + " seconds a round, free to play.", 22, UI.Mute, TextAnchor.UpperLeft);
             UI.Size(d, -1, 66);
             var best = UI.Text(side.transform, "Best score  <b>" + s.bestScore + "</b>", 28, UI.Ink);
             UI.Size(best, -1, 40);

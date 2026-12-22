@@ -69,6 +69,7 @@ namespace Aetherweave
         {
             Daily();
             if (!CanBuy(i)) return null;
+            if (i.kind == ShopItemKind.EventCurrency && Game.DB.ActiveEvent == null) return null;   // nothing to give: don't charge
             if (i.currency == Currency.Gems) Game.Save.gems -= i.price; else Game.Save.gold -= i.price;
             Game.Save.shopBuys++;
             {

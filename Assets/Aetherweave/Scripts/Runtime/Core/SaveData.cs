@@ -100,6 +100,8 @@ namespace Aetherweave
         public string wish;
         /// <summary>Standard banner: summons made here since the choice letter began (20 Dec); every 300th brings a 5-Star Choice Letter.</summary>
         public int pulls;
+        /// <summary>Banners that mix in weapons: a 4-star weapon makes the next 4-star a hero.</summary>
+        public bool next4Hero;
     }
 
     [Serializable]

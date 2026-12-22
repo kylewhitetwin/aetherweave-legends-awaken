@@ -262,6 +262,24 @@ namespace Aetherweave
         public bool counterAll;
         [Tooltip("Chance (0-1) per hit to add a Burn stack (up to BattleConfig.burnMaxStacks): fire damage each turn and halved healing.")]
         [Range(0f, 1f)] public float burn;
+        [Header("Regrowth")]
+        [Tooltip("Heals every ally this share of max HP at the start of each of his next regrowTurns turns (0 = none).")]
+        [Range(0f, 1f)] public float regrow;
+        public int regrowTurns;
+    }
+
+    /// <summary>What a hero's three Ascension milestones add to his moves (see Ascension.Milestones for when each opens).
+    /// Leave a field at 0/false when the hero doesn't use it.</summary>
+    [Serializable]
+    public class MilestoneData
+    {
+        [Tooltip("Milestone 1: the Skill also gives every ally Regrowth, this share of max HP a turn.")]
+        [Range(0f, 1f)] public float skillRegrow;
+        public int skillRegrowTurns;
+        [Tooltip("Milestone 2 (passive): every ally starts the battle with a Ward.")]
+        public bool startWard;
+        [Tooltip("Milestone 3: once a battle, an ally who would fall while Regrowth is on him survives at 1 HP.")]
+        public bool regrowSave;
     }
 
     [Serializable]
@@ -271,6 +289,8 @@ namespace Aetherweave
         public UltimateType type = UltimateType.Nova;
         [Tooltip("Damage or effect multiplier. Leave at -1 to use the default from the Battle Config.")]
         public float power = -1f;
+        [Tooltip("Energy this ultimate needs. 0 uses the Battle Config's (100). Power follows cost: at 80 it does 80% of its usual, at 120 it does 120%. Keep to 80, 100 or 120; a Support never goes below 100 (their ultimates feed the team energy).")]
+        public float cost;
         [Tooltip("Bulwark only: also charges one enemy for this share of ATK, reaching and piercing like the hero's attack (0 = no hit).")]
         public float strike;
         [Tooltip("Seals every enemy the ultimate hits for this many of their turns (0 = no seal; bosses take half, at least 1).")]
@@ -289,6 +309,9 @@ namespace Aetherweave
         [Range(0f, 1f)] public float judgeBelow;
         [Tooltip("Extra damage on judged enemies (0.5 = +50%).")]
         public float judgeBonus;
+        [Tooltip("Sanctuary only: heals every ally this share of max HP at the start of each of his next regrowTurns turns, in place of the Sanctuary shield (0 = none; Ollin 0.06).")]
+        [Range(0f, 1f)] public float regrow;
+        public int regrowTurns;
         public BattleEffect effect;
         public bool playCutIn = true;
         [TextArea(2, 4)] public string description;
@@ -378,6 +401,8 @@ namespace Aetherweave
         [Range(0, 1)] public float featured5Chance = 0.5f;
         [Range(0, 1)] public float featured4Chance = 0.5f;
         public bool enabled = true;
+        [Tooltip("Test (owner, 21 Dec): 3- and 4-star results are half heroes, half weapons; a 4-star weapon makes the next 4-star a hero. 5-stars stay heroes.")]
+        public bool mixWeapons;
         [Tooltip("Opens once this campaign stage is cleared (empty: always open). Test mode opens it at once.")]
         public string opensAfter = "";
         [Tooltip("Shown in test mode only.")]
