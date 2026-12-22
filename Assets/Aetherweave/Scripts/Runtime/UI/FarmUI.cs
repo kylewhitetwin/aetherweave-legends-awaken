@@ -48,9 +48,11 @@ namespace Aetherweave
                 var dd = d;
                 var row = Widgets.Row(m, 66, 14);
                 int can = Farm.CanCook(d);
-                Pic(row, Farm.DishArt(d), 62);
+                var kp = Pic(row, Farm.DishArt(d), 62);
+                if (kp != null) HeroInfoPopups.TapArea(kp, () => ShowDish(dd));
                 var t = UI.Text(row, "<b>" + d.name + "</b>  (" + Farm.Count(Farm.DishId(d.id)) + ")\n<size=18>" + Ingredients(d) + "  →  " + Effect(d) + "</size>", 22, UI.Ink, TextAnchor.MiddleLeft);
                 UI.Size(t, 640, 66);
+                HeroInfoPopups.TapArea(t, () => ShowDish(dd));
                 int n = Mathf.Min(can, Farm.CookBatch);
                 var b = UI.Button(row, n > 1 ? "Cook ×" + n : "Cook", () =>
                 {
@@ -101,8 +103,10 @@ namespace Aetherweave
                 shown++;
                 var cc = c;
                 var row = Widgets.Row(parent, 60, 14);
-                Pic(row, Farm.CropArt(c), 56);
-                UI.Size(UI.Text(row, "<b>" + c.name + "</b>  ×" + have + "  ·  " + Farm.SellPrice(c) + " gold each", 22, ink, TextAnchor.MiddleLeft), 560, 60);
+                var sp = Pic(row, Farm.CropArt(c), 56);
+                var stx = UI.Text(row, "<b>" + c.name + "</b>  ×" + have + "  ·  " + Farm.SellPrice(c) + " gold each  ›", 22, ink, TextAnchor.MiddleLeft);
+                UI.Size(stx, 560, 60);
+                HeroInfoPopups.TapArea(stx, () => ShowCrop(cc)); if (sp != null) HeroInfoPopups.TapArea(sp, () => ShowCrop(cc));
                 UI.Size(UI.Button(row, "Sell 1", () => Sell(cc, 1, refresh), BtnStyle.Dark, 22), 160, 56);
                 UI.Size(UI.Button(row, "Sell all", () => Sell(cc, have, refresh), BtnStyle.Gold, 22), 180, 56);
             }
@@ -120,8 +124,10 @@ namespace Aetherweave
                 bool sale = Farm.SeedOnSale(c);
                 int price = Farm.SeedPrice(c);
                 string label = "<b>" + c.name + " seed</b>  (" + Farm.Count(Farm.SeedId(c.id)) + ")  ·  " + (sale ? price + " gold" : "from account level " + c.seedLevel);
-                Pic(row, Farm.CropArt(c), 56);
-                UI.Size(UI.Text(row, label, 22, sale ? ink : UI.Mute, TextAnchor.MiddleLeft), 560, 60);
+                var bp = Pic(row, Farm.CropArt(c), 56);
+                var btx = UI.Text(row, label + "  ›", 22, sale ? ink : UI.Mute, TextAnchor.MiddleLeft);
+                UI.Size(btx, 560, 60);
+                HeroInfoPopups.TapArea(btx, () => ShowCrop(cc)); if (bp != null) HeroInfoPopups.TapArea(bp, () => ShowCrop(cc));
                 foreach (int n in new[] { 1, 5 })
                 {
                     int count = n;
@@ -152,12 +158,43 @@ namespace Aetherweave
         // ---------- feeding a hero ----------
 
         /// <summary>A small picture at the start of a row (nothing when the art isn't there).</summary>
-        public static void Pic(RectTransform row, Sprite s, float size)
+        public static Image Pic(RectTransform row, Sprite s, float size)
         {
-            if (s == null) return;
+            if (s == null) return null;
             var im = UI.Image(row, Color.white, s, "Pic");
             im.preserveAspect = true; im.raycastTarget = false;
             UI.Size(im, size, size);
+            return im;
+        }
+
+        // ---------- details pop-ups (owner, 22 Dec) ----------
+
+        static string Hrs(float h) { return h >= 1f ? h.ToString("0.#") + (h == 1f ? " hour" : " hours") : Mathf.RoundToInt(h * 60) + " minutes"; }
+
+        /// <summary>A crop (or its seed): growing, harvest, price, where seeds come from, what it cooks into.</summary>
+        public static void ShowCrop(Farm.CropDef c)
+        {
+            if (c == null) return;
+            var uses = new List<string>();
+            foreach (var d in Farm.Dishes) for (int k = 0; k < d.need.Length; k++) if (d.need[k] == c.id) uses.Add(d.name + " (" + d.count[k] + ")");
+            string box = "You have <b>" + Farm.Count(Farm.CropId(c.id)) + "</b> " + c.name.ToLowerInvariant() + " and <b>" + Farm.Count(Farm.SeedId(c.id)) + "</b> seed" + (Farm.Count(Farm.SeedId(c.id)) == 1 ? "" : "s") + "\n"
+                + "Grows in " + Hrs(c.hours) + (c.night ? " of darkness (only after dark)" : "") + " · " + c.yield + " per harvest\n"
+                + "Sells for " + Farm.SellPrice(c) + " gold at the Tianguis\n"
+                + "Cooks into: " + (uses.Count > 0 ? string.Join(", ", uses.ToArray()) : "nothing yet; sell it");
+            string seeds = c.rare ? "Rare seeds aren't sold: a boss stage's first clear gives 2 (a repeat sometimes gives 1), and events give more."
+                : c.seedLevel > 0 ? "Seeds: " + Farm.SeedPrice(c) + " gold at the Tianguis from account level " + c.seedLevel + "; any campaign win may drop one."
+                : "Seeds: " + Farm.SeedPrice(c) + " gold at the Tianguis.";
+            HeroInfoPopups.Card(c.name, c.color, ElementInfo.Name(c.element) + " crop" + (c.rare ? " · rare" : ""), box, seeds + " Tenders can make it grow faster or give more.", 200);
+        }
+
+        /// <summary>A dish: what it's made of, what it does, and how to use it.</summary>
+        public static void ShowDish(Farm.DishDef d)
+        {
+            if (d == null) return;
+            string does = d.stamina > 0 ? "+" + d.stamina + " stamina when you drink it (counts toward the 3 stamina items a day)."
+                : d.gift ? "A bond gift: give it to a hero." : "+" + d.exp.ToString("N0") + " EXP and +" + d.bond + " bond for one hero.";
+            string box = "You have <b>" + Farm.Count(Farm.DishId(d.id)) + "</b>\n" + does + "\nCook with: " + Ingredients(d);
+            HeroInfoPopups.Card(d.name, UI.GoldBright, d.desc, box, "Cook it in the Palace Kitchen. Use it from Inventory or a hero's Stats tab (Feed).", 170);
         }
 
         public static int DishCount()

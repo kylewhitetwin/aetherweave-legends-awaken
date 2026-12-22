@@ -417,6 +417,25 @@ namespace Aetherweave
             GameRoot.ModalTitle(m, "Stores");
             var seeds = new List<string>();
             foreach (var c in Farm.Crops) { int n = Farm.Count(Farm.SeedId(c.id)); if (n > 0) seeds.Add(c.name + " " + n); }
+            GameRoot.ModalText(m, "Tap anything below for details.", 20, UI.Mute);
+            // tappable chips for every crop and dish you hold (owner, 22 Dec)
+            var have = Widgets.Row(m, 64, 10);
+            int chips = 0;
+            foreach (var c in Farm.Crops)
+            {
+                int n = Farm.Count(Farm.CropId(c.id)) + Farm.Count(Farm.SeedId(c.id));
+                if (n <= 0) continue;
+                if (chips > 0 && chips % 5 == 0) have = Widgets.Row(m, 64, 10);
+                var cc = c; chips++;
+                UI.IconChip(have, Farm.CropArt(c), Color.white, c.name, false, () => FarmUI.ShowCrop(cc), 180);
+            }
+            foreach (var d in Farm.Dishes)
+            {
+                if (Farm.Count(Farm.DishId(d.id)) <= 0) continue;
+                if (chips > 0 && chips % 5 == 0) have = Widgets.Row(m, 64, 10);
+                var dd = d; chips++;
+                UI.IconChip(have, Farm.DishArt(d), Color.white, d.name, false, () => FarmUI.ShowDish(dd), 180);
+            }
             GameRoot.ModalText(m, seeds.Count > 0 ? "Seeds: " + string.Join(" · ", seeds.ToArray()) : "No seeds. Buy everyday seeds at the Tianguis in the Market; rare ones come from bosses and events.", 22, UI.Ink);
             GameRoot.ModalText(m, FarmUI.Pantry(), 22, UI.Ink);
             var dishes = new List<string>();
@@ -481,6 +500,7 @@ namespace Aetherweave
                     }, BtnStyle.Dark, 22);
                     UI.Size(b, -1, 58);
                     UI.IconLabel(b, Farm.CropArt(cr), 50);
+                    UI.Hold(b.GetComponent<Image>(), () => FarmUI.ShowCrop(cc)); // hold: the crop's details
                 }
                 if (shown == 0) GameRoot.ModalText(m, "You have no seeds. The Tianguis in the Market sells everyday seeds.", 22, UI.Ink);
             }
