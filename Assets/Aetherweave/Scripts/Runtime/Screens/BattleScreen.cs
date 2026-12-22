@@ -24,6 +24,8 @@ namespace Aetherweave
             public Image reachShade;   // enemies the acting melee hero can't reach (behind a standing front row)
             public Vector2 knock;
             public bool skillWasReady = true, skillJustReady;
+            public ChibiGraphic chibi;   // a hero with a chibi set fights as his chibi (owner, 22 Dec 2026); null = his card
+            public float moteClock;
         }
 
         static bool auto, fast;
@@ -428,11 +430,23 @@ namespace Aetherweave
                 UI.Place(v.ultRim.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, 8), new Vector2(w + 16, h + 16));
                 v.ultGlow.gameObject.SetActive(false); v.ultRim.gameObject.SetActive(false);
             }
-            v.frame = UI.Image(v.rt, ec, UI.Rounded, "Frame");
-            UI.Trim(v.frame, UI.GoldDeep);
+            var chibiSet = u.isHero ? ChibiSet.ForHero(u.hero) : null;
+            v.frame = UI.Image(v.rt, chibiSet != null ? Color.clear : ec, UI.Rounded, "Frame");
+            if (chibiSet == null) UI.Trim(v.frame, UI.GoldDeep);
             UI.Place(v.frame.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(w, h));
             var box = Widgets.PortraitBox(v.frame.transform, u.Art, Color.white);
             UI.Fill(box.rectTransform, 4, 4, 4, 4);
+            if (chibiSet != null)
+            {
+                // the chibi stands on the card's bottom edge, above the nameplate; the frame stays as an invisible
+                // tap target and the portrait is hidden
+                box.gameObject.SetActive(false);
+                v.chibi = ChibiGraphic.Make(v.rt, new ChibiActor(chibiSet), h * 1.3f);
+                var crt = v.chibi.rectTransform;
+                crt.anchorMin = crt.anchorMax = new Vector2(0.5f, 0); crt.pivot = new Vector2(0.5f, 0);
+                crt.sizeDelta = new Vector2(w, h * 1.3f); crt.anchoredPosition = new Vector2(0, 62);
+                if (v.ultRim != null) v.ultRim.enabled = false;   // a card-shaped rim would draw a box around him
+            }
             if (!u.isHero)
             {
                 v.reachShade = UI.Image(v.frame.transform, new Color(0.03f, 0.025f, 0.02f, 0.55f), UI.Rounded, "OutOfReach");
@@ -544,7 +558,8 @@ namespace Aetherweave
             v.shield.fillAmount = Mathf.Clamp01(u.shield / Mathf.Max(1, u.maxHp));
             if (v.energy != null) v.energy.fillAmount = u.energy / u.ultCost;
             bool cur = eng.current == u && !u.dead;
-            v.frame.color = cur ? Color.white : ElementInfo.Color(u.element);
+            if (v.chibi == null) v.frame.color = cur ? Color.white : ElementInfo.Color(u.element);
+            else { v.chibi.actor.Low = !u.dead && u.HpRatio < 0.3f; v.chibi.actor.Stunned = !u.dead && u.paralyzed > 0; }
             v.glow.color = ElementInfo.Color(u.element) * new Color(1, 1, 1, cur ? 0.85f : 0.4f);
             v.marker.gameObject.SetActive(!u.isHero && u == selected && !u.dead);
             if (v.turnArrow != null) v.turnArrow.gameObject.SetActive(cur && !ended);
@@ -784,12 +799,20 @@ namespace Aetherweave
             }
         }
 
+        bool entered;
+
         IEnumerator StartWave()
         {
             foreach (var v in new List<UnitView>(views.Values))
                 if (!v.unit.isHero) { Object.Destroy(v.rt.gameObject); views.Remove(v.unit.uid); }
             eng.NextWave();
             foreach (var e in eng.enemies) AddView(e);
+            if (!entered)
+            {
+                // the first wave: the chibi heroes leap in
+                entered = true;
+                foreach (var hv in views.Values) if (hv.chibi != null && !hv.unit.dead) hv.chibi.actor.Play("entrance");
+            }
             selected = eng.DefaultTarget(null);
             RefreshAll();
             BattleUnit boss = null;
@@ -830,17 +853,18 @@ namespace Aetherweave
                 switch (e.type)
                 {
                     case BattleEventType.Lunge:
-                        if (sv != null) yield return Lunge(sv);
+                        if (sv != null) yield return sv.chibi != null ? ChibiLunge(sv) : Lunge(sv);
                         damageInRow = 0;
                         break;
                     case BattleEventType.SkillCast:
                         if (e.effect != null) AudioManager.I.PlayEffect(e.effect); else AudioManager.I.Sfx("skill");
                         if (e.source != null) VoiceLines.Skill(e.source.isHero ? e.source.hero : e.source.enemy != null ? e.source.enemy.bossHero : null);   // his recorded skill line
-                        if (sv != null) { Popup(sv, e.text, UI.GoldLight, 28); CastCharge(sv, col); }
+                        if (sv != null) { Popup(sv, e.text, UI.GoldLight, 28); CastCharge(sv, col); if (sv.chibi != null) sv.chibi.actor.Play("skill"); }
                         yield return Wait(0.32f);
                         break;
                     case BattleEventType.UltimateCast:
                         yield return CutIn(e.source, e.text);
+                        if (sv != null && sv.chibi != null) sv.chibi.actor.Play("ultimate");
                         Flash(); Shake(0.8f);
                         break;
                     case BattleEventType.BossSpecial:
@@ -861,6 +885,7 @@ namespace Aetherweave
                         if (tv == null) break;
                         if (e.effect != null) AudioManager.I.PlayEffect(e.effect); else AudioManager.I.Sfx("shield");
                         Burst(tv, col, e.effect);
+                        if (tv.chibi != null) tv.chibi.actor.Play("guard");
                         Popup(tv, "Defend  +" + e.amount + " energy", new Color32(191, 228, 255, 255), 26);
                         Refresh(tv);
                         yield return Wait(0.35f);
@@ -879,7 +904,7 @@ namespace Aetherweave
                         AudioManager.I.Sfx(e.crit ? "crit" : "hit");
                         Haptics.Hit(e.crit);
                         if (e.weak) AudioManager.I.Sfx("weak");
-                        Hurt(tv);
+                        if (tv.chibi != null) tv.chibi.actor.Play(e.guarded ? "guard" : "hurt"); else Hurt(tv);
                         if (e.target != null && e.target.isHero && !e.target.dead) VoiceLines.Hit(e.target.hero);   // now and then, with a cooldown
                         Impact(tv, sv, col, e.crit, e.weak);
                         AudioManager.I.Sfx("impact", e.crit ? 0.85f : Random.Range(0.95f, 1.1f));
@@ -893,6 +918,7 @@ namespace Aetherweave
                     case BattleEventType.Heal:
                         if (tv == null) break;
                         Burst(tv, col, null); Rising(tv, UI.Green, false, 7); Popup(tv, "+" + e.amount, UI.Green, 32); AudioManager.I.Sfx("heal"); Refresh(tv);
+                        Cheer(tv, e);
                         yield return Wait(0.06f);
                         break;
                     case BattleEventType.Shield:
@@ -905,6 +931,7 @@ namespace Aetherweave
                         Popup(tv, e.text + (e.amount > 0 ? " ↑" : " ↓"), new Color32(255, 176, 224, 255), 22);
                         Rising(tv, e.amount > 0 ? new Color32(126, 224, 160, 255) : new Color32(255, 120, 110, 255), true, 4, e.amount < 0);
                         AudioManager.I.Sfx(e.amount > 0 ? "buff" : "debuff"); Refresh(tv);
+                        if (e.amount > 0) Cheer(tv, e);
                         break;
                     case BattleEventType.Taunt:
                         if (tv != null) Popup(tv, "TAUNT", new Color32(255, 224, 138, 255), 26);
@@ -917,7 +944,8 @@ namespace Aetherweave
                         if (tv != null)
                         {
                             var rg = tv.group; var rr = tv.rt;
-                            UI.Tween(0.5f / Speed, k => { if (rg == null) return; rg.alpha = k; rr.localScale = Vector3.one * (0.9f + 0.1f * k); });
+                            if (tv.chibi != null) { rg.alpha = 1f; tv.chibi.actor.Play("revive"); }   // he was lying there, not faded out
+                            else UI.Tween(0.5f / Speed, k => { if (rg == null) return; rg.alpha = k; rr.localScale = Vector3.one * (0.9f + 0.1f * k); });
                             rg.blocksRaycasts = true;
                             Popup(tv, "+" + e.amount, UI.Green, 32); AudioManager.I.Sfx("heal"); Refresh(tv);
                         }
@@ -926,6 +954,21 @@ namespace Aetherweave
                 }
             }
             yield return Wait(0.2f);
+        }
+
+        /// <summary>A chibi's attack: he winds up and springs in (his own move, the view stays put); the blow lands at ImpactAt.</summary>
+        IEnumerator ChibiLunge(UnitView v)
+        {
+            AudioManager.I.Sfx("swing");
+            v.chibi.actor.Play("attack");
+            yield return Wait(v.chibi.actor.ImpactAt);
+        }
+
+        /// <summary>A chibi hero healed or buffed by someone else cheers, if he isn't busy with another move.</summary>
+        void Cheer(UnitView tv, BattleEvent e)
+        {
+            if (tv.chibi == null || tv.unit.dead || e.source == e.target || tv.chibi.actor.Action != "") return;
+            tv.chibi.actor.Play("cheer");
         }
 
         IEnumerator Lunge(UnitView v)
@@ -948,10 +991,14 @@ namespace Aetherweave
         /// <summary>A blow landing: a white flash on the portrait, a shockwave ring, a slash streak (two on a crit) and a knock back.</summary>
         void Impact(UnitView tv, UnitView sv, Color c, bool crit, bool weak)
         {
-            var frame = tv.frame != null ? tv.frame.rectTransform : tv.rt;
-            var white = UI.Image(frame, Color.white, UI.Rounded, "HitFlash");
-            UI.Fill(white.rectTransform, 4, 4, 4, 4); white.raycastTarget = false;
-            UI.Tween(0.16f, k => { if (white != null) white.color = new Color(1, 1, 1, 0.75f * (1 - k)); }, () => { if (white != null) Object.Destroy(white.gameObject); });
+            if (tv.chibi == null)
+            {
+                // a white flash over the card (a chibi flashes in his own shader instead)
+                var frame = tv.frame != null ? tv.frame.rectTransform : tv.rt;
+                var white = UI.Image(frame, Color.white, UI.Rounded, "HitFlash");
+                UI.Fill(white.rectTransform, 4, 4, 4, 4); white.raycastTarget = false;
+                UI.Tween(0.16f, k => { if (white != null) white.color = new Color(1, 1, 1, 0.75f * (1 - k)); }, () => { if (white != null) Object.Destroy(white.gameObject); });
+            }
             var ring = UI.Image(tv.rt, c, UI.Ring, "Shock");
             ring.raycastTarget = false;
             ring.rectTransform.anchorMin = ring.rectTransform.anchorMax = new Vector2(0.5f, 0.62f);
@@ -1149,6 +1196,14 @@ namespace Aetherweave
 
         void Die(UnitView v)
         {
+            if (v.chibi != null)
+            {
+                // a chibi falls and stays lying, greyed, instead of fading away
+                v.chibi.actor.Play("downed");
+                v.group.blocksRaycasts = false;
+                if (v.unit == selected) selected = null;
+                return;
+            }
             var g = v.group; var rt = v.rt;
             UI.Tween(0.6f / Speed, k => { if (g == null) return; g.alpha = 1 - k; rt.localScale = Vector3.one * (1 - 0.1f * k); });
             g.blocksRaycasts = false;
@@ -1245,6 +1300,7 @@ namespace Aetherweave
             AudioManager.I.Sfx(won ? "victory" : "defeat");
             if (won)
             {
+                foreach (var hv in views.Values) if (hv.chibi != null && !hv.unit.dead) hv.chibi.actor.Play("victory");
                 var alive = eng.heroes.FindAll(h => h != null && !h.dead && h.hero != null);
                 if (alive.Count > 0) VoiceLines.Win(alive[Random.Range(0, alive.Count)].hero);
             }
@@ -1289,6 +1345,35 @@ namespace Aetherweave
                     v.ultRim.color = new Color(c.r, c.g, c.b, Mathf.Lerp(0.55f, 1f, k));
                 }
                 if (v.aura != null && v.aura.gameObject.activeSelf) AnimateAura(v, t);
+                if (v.chibi != null) { v.chibi.speed = Speed; HandMotes(v, dt); }
+            }
+        }
+
+        /// <summary>While a chibi casts (skill wind-up, skill, ultimate), small motes in his set's colour rise from his hands.</summary>
+        void HandMotes(UnitView v, float dt)
+        {
+            var f = v.chibi.Frame;
+            if (f.pose != "skill" && f.pose != "ultimate" && f.pose != "skill_windup") { v.moteClock = 0f; return; }
+            var set = v.chibi.actor.set; SpritePoseJson p;
+            if (!set.poses.TryGetValue(f.pose, out p) || p.claws == null || p.claws.Length < 2) return;
+            v.moteClock += dt * Speed;
+            if (v.moteClock < 0.06f) return;
+            v.moteClock = 0f;
+            var c = set.FxColor;
+            for (int i = 0; i + 1 < p.claws.Length; i += 2)
+            {
+                var at = v.chibi.ToLocal(ChibiMesh.Hand(p, f, i)) + new Vector2(Random.Range(-12f, 12f), Random.Range(-12f, 12f));
+                var m = UI.Image(v.chibi.rectTransform, c, UI.Circle, "Mote");
+                m.raycastTarget = false;
+                var mr = m.rectTransform; mr.anchorMin = mr.anchorMax = new Vector2(0.5f, 0); mr.anchoredPosition = at;
+                float s = Random.Range(7f, 14f), rise = Random.Range(50f, 110f), drift = Random.Range(-20f, 20f);
+                mr.sizeDelta = new Vector2(s, s);
+                UI.Tween(0.6f / Mathf.Sqrt(Speed), k =>
+                {
+                    if (m == null) return;
+                    mr.anchoredPosition = at + new Vector2(drift * k, rise * UI.EaseOut(k));
+                    m.color = new Color(Mathf.Min(1, c.r + 0.25f), Mathf.Min(1, c.g + 0.25f), Mathf.Min(1, c.b + 0.25f), 1 - k);
+                }, () => { if (m != null) Object.Destroy(m.gameObject); });
             }
         }
 

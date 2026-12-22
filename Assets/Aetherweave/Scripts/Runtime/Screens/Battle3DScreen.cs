@@ -735,7 +735,7 @@ namespace Aetherweave
             v.shieldR = Glow("ShieldAura", new Color(0.55f, 0.82f, 1f, 0.5f), 2.7f, 3.4f, 2995, card.transform);
             v.shieldR.transform.localPosition = new Vector3(0, h * 0.5f, 0.2f);
             v.shieldR.gameObject.SetActive(false);
-            AttachModel(v);   // a 3D model (Resources/Heroes3D) stands in for the card; Battle3DModels.cs
+            if (!AttachChibi(v)) AttachModel(v);   // his chibi (Battle3DChibis.cs) or a 3D model (Battle3DModels.cs) stands in for the card
             if (!u.isHero)
             {
                 v.enrageR = Glow("EnrageAura", new Color(1f, 0.25f, 0.12f, 0.6f), 3.2f, 4f, 2995, card.transform);
@@ -1136,6 +1136,7 @@ namespace Aetherweave
                         {
                             AudioManager.I.Sfx("swing");
                             ModelAct(sv, HeroAction.Attack, tv.pivot.position);
+                            if (HasChibi(sv)) { ChibiAct(sv, "attack"); yield return Wait(0.18f); }   // his wind-up before the dash
                             if (IsRanged(sv.unit)) { sv.punch = 0.6f; Bolt(sv, tv, 0.34f); yield return Wait(0.34f); }
                             else { sv.lunge = 1f; sv.lungeTo = tv.pivot.position; yield return Wait(0.22f); }
                         }
@@ -1149,6 +1150,7 @@ namespace Aetherweave
                         else if (e.type == BattleEventType.BossSpecial && e.source != null && e.source.enemy != null && e.source.enemy.bossHero != null && Cfg.heroBossCutIn)
                             yield return ults.Art(popups, e.source.Art, e.source.Tint, e.source.name, e.text, e.source.element, e.source.enemy.bossHero.ultimate.effect, true);
                         bool ult = e.type == BattleEventType.UltimateCast;
+                        ChibiAct(sv, ult ? "ultimate" : e.type == BattleEventType.SkillCast ? "skill" : "");
                         comboCount = 0;
                         ElementCast(sv);
                         if (ult || e.type == BattleEventType.BossSpecial) ultLanding = true;
@@ -1171,6 +1173,7 @@ namespace Aetherweave
                         if (tv == null) break;
                         tv.hurt = 1f;
                         ModelAct(tv, HeroAction.Hit, sv != null ? sv.pivot.position : tv.pivot.position + Vector3.forward);
+                        if (!tv.unit.dead) ChibiAct(tv, e.guarded ? "guard" : "hurt");
                         var hitCol = e.source != null ? ElementInfo.Color(e.source.element) : Color.white;
                         HitBurst(tv, hitCol, e.crit || e.weak);
                         if (e.source != null) ElementHit(tv, e.source.element, e.crit || e.weak || ultLanding);
@@ -1194,6 +1197,7 @@ namespace Aetherweave
                     case BattleEventType.Heal:
                         if (tv == null) break;
                         if (sv != null && sv != tv) HealBeam(sv, tv); else Mote(tv, new Color(0.55f, 1f, 0.6f, 1f), 0.28f, 1.6f);
+                        if (sv != tv && ChibiIdle(tv)) ChibiAct(tv, "cheer");
                         Popup(tv, "+" + e.amount, UI.Green, 34); AudioManager.I.Sfx("heal"); RefreshHud();
                         yield return Wait(0.08f);
                         break;
@@ -1206,12 +1210,14 @@ namespace Aetherweave
                     case BattleEventType.Buff:
                         if (tv == null) break;
                         Motes(tv, e.amount > 0 ? new Color(0.5f, 1f, 0.65f, 1f) : new Color(1f, 0.45f, 0.4f, 1f), e.amount > 0);
+                        if (e.amount > 0 && sv != tv && ChibiIdle(tv)) ChibiAct(tv, "cheer");
                         Popup(tv, e.text + (e.amount > 0 ? " up" : " down"), e.amount > 0 ? new Color32(126, 224, 160, 255) : new Color32(255, 140, 120, 255), 24);
                         AudioManager.I.Sfx(e.amount > 0 ? "buff" : "debuff"); RefreshHud();
                         break;
                     case BattleEventType.Defend:
                         if (tv == null) break;
                         Ward(tv, new Color(0.75f, 0.88f, 1f, 1f));
+                        ChibiAct(tv, "guard");
                         Popup(tv, "Defend  +" + e.amount + " energy", new Color32(191, 228, 255, 255), 26); AudioManager.I.Sfx("shield"); RefreshHud();
                         yield return Wait(0.3f);
                         break;
@@ -1230,13 +1236,14 @@ namespace Aetherweave
                             if (tv.frame != null) { var rc = tv.frame.material.color; rc.a = 1f; tv.frame.material.color = rc; }
                             if (tv.hud != null) tv.hud.gameObject.SetActive(true);
                             ModelAct(tv, HeroAction.Idle, tv.pivot.position);
+                            ChibiAct(tv, "revive");
                             Popup(tv, "+" + e.amount, new Color32(140, 255, 160, 255), 28);
                             AudioManager.I.Sfx("heal");
                         }
                         yield return Wait(0.3f);
                         break;
                     case BattleEventType.Death:
-                        if (tv != null) { tv.die = 0f; if (tv.hud != null) tv.hud.gameObject.SetActive(false); ModelAct(tv, HeroAction.KO, tv.pivot.position); if (!HasModel(tv)) Shatter(tv); }
+                        if (tv != null) { tv.die = 0f; if (tv.hud != null) tv.hud.gameObject.SetActive(false); ModelAct(tv, HeroAction.KO, tv.pivot.position); ChibiAct(tv, "downed"); if (!HasModel(tv) && !HasChibi(tv)) Shatter(tv); }
                         AudioManager.I.Sfx("defeat", 1.4f);
                         yield return Wait(0.3f);
                         break;
@@ -1260,7 +1267,7 @@ namespace Aetherweave
                 focusOn = null;
                 focusPoint = new Vector3(0, 1.8f, -4.4f); focusPitch = 12f; focusDist = 10f; victoryT = 0f;
                 foreach (var kv in views)
-                    if (kv.Key.isHero && !kv.Key.dead) { ModelAct(kv.Value, HeroAction.Victory, kv.Value.pivot.position); kv.Value.lift = HasModel(kv.Value) ? 0f : 0.001f; CastAura(kv.Value, new Color(1f, 0.82f, 0.35f, 1f)); }
+                    if (kv.Key.isHero && !kv.Key.dead) { ModelAct(kv.Value, HeroAction.Victory, kv.Value.pivot.position); ChibiAct(kv.Value, "victory"); kv.Value.lift = HasModel(kv.Value) || HasChibi(kv.Value) ? 0f : 0.001f; CastAura(kv.Value, new Color(1f, 0.82f, 0.35f, 1f)); }
             }
             if (won && Real)
             {
@@ -1456,7 +1463,8 @@ namespace Aetherweave
                     pos += new Vector3(Mathf.Sin(time * 70f) * 0.12f * v.hurt, 0, 0);
                 }
                 float bob = v.die < 0 ? Mathf.Sin(time * 1.7f + v.bobSeed) * 0.06f : 0f;
-                v.pivot.position = pos + new Vector3(0, bob, 0);
+                v.pivot.position = pos + new Vector3(0, HasChibi(v) ? 0f : bob, 0);   // a chibi breathes in his own acting
+                UpdateChibi(v, dt, time);
                 Color tint = v.unit.Tint;
                 tint = LowHpFlicker(v.unit, tint, time);
                 if (v.hurt > 0) tint = Color.Lerp(tint, new Color(1f, 0.35f, 0.3f, 1f), v.hurt);

@@ -16,7 +16,7 @@ namespace Aetherweave
     public static class Settings
     {
         const string P = "aw.set.";
-        static bool loaded, large, fps30, vibration = true, tapFx = true, notifications = true, ultVideos = true, headBob, battle3D = true, reduceMotion, storyAuto;
+        static bool loaded, large, fps30, vibration = true, tapFx = true, notifications = true, ultVideos = true, headBob, battle3D = true, chibiBattle = true, reduceMotion, storyAuto;
         static int storySpeed = 1;
 
         static void Load()
@@ -33,6 +33,7 @@ namespace Aetherweave
             storyAuto = PlayerPrefs.GetInt(P + "storyAuto", 0) == 1;
             storySpeed = Mathf.Clamp(PlayerPrefs.GetInt(P + "storySpeed", 1), 0, 3);
             battle3D = PlayerPrefs.GetInt(P + "battle3D", 1) == 1;
+            chibiBattle = PlayerPrefs.GetInt(P + "chibiBattle", 1) == 1;
             headBob = PlayerPrefs.GetInt(P + "headBob", 0) == 1;
             lodgeQuality = Mathf.Clamp(PlayerPrefs.GetInt(P + "lodgeQuality", 1), 0, 2);
             autoQuality = PlayerPrefs.GetInt(P + "autoQuality", 1) == 1;
@@ -58,6 +59,8 @@ namespace Aetherweave
         public static bool UltimateVideos { get { Load(); return ultVideos; } set { Load(); ultVideos = value; Set("ultVideos", value); } }
         /// <summary>Battle view (owner, 21 Dec): real fights in the 3D arena (default) or the 2D battle screen.</summary>
         public static bool Battle3D { get { Load(); return battle3D; } set { Load(); battle3D = value; Set("battle3D", value); } }
+        /// <summary>Battle style (owner, 22 Dec 2026): heroes with a chibi set fight as their chibi (default); off = cards.</summary>
+        public static bool ChibiBattle { get { Load(); return chibiBattle; } set { Load(); chibiBattle = value; Set("chibiBattle", value); } }
         /// <summary>3D Lodge: the view bobs a little as you walk (off by default, for comfort).</summary>
         /// <summary>3D Lodge graphics: 0 Low, 1 Medium (default), 2 High. Sets building detail, shadows and how much life the city has.</summary>
         public static int LodgeQuality { get { Load(); return autoQuality ? DeviceTier.Level : lodgeQuality; } set { Load(); lodgeQuality = Mathf.Clamp(value, 0, 2); PlayerPrefs.SetInt(P + "lodgeQuality", lodgeQuality); AutoQuality = false; } }

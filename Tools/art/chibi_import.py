@@ -207,9 +207,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("folder"); ap.add_argument("set_id")
     ap.add_argument("--name"); ap.add_argument("--hero")
-    ap.add_argument("--fx", default="embers", choices=["embers", "sparkle", "clover"])
+    ap.add_argument("--fx", default="embers", choices=["embers", "sparkle", "clover", "water", "arcane"])
     ap.add_argument("--ranged", action="store_true")
-    ap.add_argument("--ultfx", default="none", choices=["cardring", "sunburst", "clover", "none"])
+    ap.add_argument("--ultfx", default="none", choices=["cardring", "sunburst", "clover", "splash", "none"])
     ap.add_argument("--steel", action="store_true", help="pale grey metal in the art and no painted floor: key only true white")
     a = ap.parse_args()
     global STEEL; STEEL = a.steel

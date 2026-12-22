@@ -97,7 +97,7 @@ public static class GUIUtility{ public static void ExitGUI(){}  public static st
 }
 namespace UnityEngine.Events{ public class UnityEvent{ public void AddListener(Action a){} public void RemoveAllListeners(){} public void Invoke(){} } public class UnityEvent<T>{ public void AddListener(Action<T> a){} public void RemoveAllListeners(){} } public delegate void UnityAction(); }
 namespace UnityEngine.EventSystems{
-public class UIBehaviour:MonoBehaviour{ public virtual bool IsActive(){return true;} protected virtual void Awake(){} protected virtual void OnEnable(){} protected virtual void Start(){} protected virtual void OnDisable(){} protected virtual void OnRectTransformDimensionsChange(){} }
+public class UIBehaviour:MonoBehaviour{ public virtual bool IsActive(){return true;} protected virtual void Awake(){} protected virtual void OnEnable(){} protected virtual void Start(){} protected virtual void OnDisable(){} protected virtual void OnDestroy(){} protected virtual void OnRectTransformDimensionsChange(){} }
 public class EventSystem:UIBehaviour{ public static EventSystem current; public bool IsPointerOverGameObject(){return false;} public bool IsPointerOverGameObject(int id){return false;} }
 public class BaseInputModule:UIBehaviour{}
 public class StandaloneInputModule:BaseInputModule{}
@@ -115,7 +115,7 @@ public interface IDragHandler:IEventSystemHandler{ void OnDrag(PointerEventData 
 namespace UnityEngine.UI{
 using UnityEngine.EventSystems; using UnityEngine.Events;
 public class InputField:Selectable{ public string text; public Text textComponent; public Graphic placeholder; public int characterLimit; public class SubmitEvent:UnityEngine.Events.UnityEvent<string>{} public SubmitEvent onEndEdit=new SubmitEvent(); public enum LineType{SingleLine} public LineType lineType; }
-public class Graphic:UIBehaviour{ public Color color; public bool raycastTarget; public RectTransform rectTransform; public Material material; public virtual void SetVerticesDirty(){} public virtual void SetAllDirty(){} public Canvas canvas; }
+public class Graphic:UIBehaviour{ public Color color; public bool raycastTarget; public RectTransform rectTransform; public Material material; public virtual void SetVerticesDirty(){} public virtual void SetAllDirty(){} public virtual void SetMaterialDirty(){} public Canvas canvas; public virtual Texture mainTexture{get{return null;}} public virtual Material defaultMaterial{get{return null;}} public static Material defaultGraphicMaterial; protected virtual void OnPopulateMesh(VertexHelper vh){} }
 
 public class MaskableGraphic:Graphic{ public bool maskable; }
 public class Image:MaskableGraphic{public float pixelsPerUnit{get{return 1f;}}  public enum Type{Simple,Sliced,Tiled,Filled} public enum FillMethod{Horizontal,Vertical,Radial90,Radial180,Radial360} public enum Origin360{Bottom,Right,Top,Left} public enum OriginHorizontal{Left,Right} public Sprite sprite; public Type type; public FillMethod fillMethod; public int fillOrigin; public float fillAmount; public bool fillClockwise; public bool preserveAspect; public float pixelsPerUnitMultiplier; public void SetNativeSize(){} }
@@ -134,8 +134,8 @@ public class RectMask2D:UIBehaviour{}
 public class Shadow:BaseMeshEffect{ public override void ModifyMesh(VertexHelper vh){} public Color effectColor; public Vector2 effectDistance; public bool useGraphicAlpha; }
 public class Outline:Shadow{}
 public abstract class BaseMeshEffect:UIBehaviour{ public abstract void ModifyMesh(VertexHelper vh); protected Graphic graphic; }
-public class VertexHelper{ public int currentVertCount; public void PopulateUIVertex(ref UIVertex v,int i){} public void SetUIVertex(UIVertex v,int i){} public void GetUIVertexStream(List<UIVertex> s){} }
-public struct UIVertex{ public Vector3 position; public Color32 color; }
+public class VertexHelper{ public int currentVertCount; public void Clear(){} public void AddVert(UIVertex v){} public void AddVert(Vector3 p,Color32 c,Vector4 uv){} public void AddTriangle(int a,int b,int c){} public void PopulateUIVertex(ref UIVertex v,int i){} public void SetUIVertex(UIVertex v,int i){} public void GetUIVertexStream(List<UIVertex> s){} }
+public struct UIVertex{ public Vector3 position; public Color32 color; public Vector4 uv0; public static UIVertex simpleVert; }
 public class CanvasScaler:UIBehaviour{ public enum ScaleMode{ConstantPixelSize,ScaleWithScreenSize,ConstantPhysicalSize} public enum ScreenMatchMode{MatchWidthOrHeight,Expand,Shrink} public ScaleMode uiScaleMode; public Vector2 referenceResolution; public ScreenMatchMode screenMatchMode; public float matchWidthOrHeight; public float scaleFactor; }
 public class GraphicRaycaster:UIBehaviour{}
 public abstract class LayoutGroup:UIBehaviour{ public RectOffset padding; public TextAnchor childAlignment; }

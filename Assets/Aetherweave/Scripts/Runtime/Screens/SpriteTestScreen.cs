@@ -116,7 +116,7 @@ namespace Aetherweave
         Clip Get(string id) { foreach (var c in clips) if (c.id == id) return c; return null; }
         float S(string id) { var c = Get(id); return c == null ? float.MaxValue / 4 : c.start; }   // a missing clip's events never fire
         bool Has(string pose) { return poses.ContainsKey(pose); }
-        Color FxCol { get { return set.fx == "sparkle" ? UI.GoldBright : set.fx == "clover" ? UI.JadeBright : UI.Ember; } }
+        Color FxCol { get { return set.fx == "sparkle" ? UI.GoldBright : set.fx == "clover" ? UI.JadeBright : set.fx == "water" ? UI.Aether : set.fx == "arcane" ? UI.Amethyst : UI.Ember; } }
         /// <summary>The first of these poses the set has (idle as the last resort).</summary>
         string P(params string[] ids) { foreach (var id in ids) if (poses.ContainsKey(id)) return id; return "idle"; }
 
@@ -707,11 +707,14 @@ namespace Aetherweave
                         for (int n = 0; n < (c.pose == "skill" || c.pose == "ultimate" || c.pose == "skill_windup" ? 3 : 1); n++)
                         {
                             var w = SpriteToWorld(pp, body, new Vector2(pp.claws[i] + Rand(-28, 28), pp.claws[i + 1] + Rand(-28, 28)));
-                            if (set.fx == "sparkle" || set.fx == "clover")
+                            if (set.fx == "sparkle" || set.fx == "clover" || set.fx == "water" || set.fx == "arcane")
                             {
                                 if (rng.NextDouble() < 0.45) continue;
                                 bool star = rng.NextDouble() < 0.18;
-                                var pc = set.fx == "clover" ? Color.Lerp(UI.JadeBright, star ? UI.GoldBright : UI.Green, Rand(0, 0.5f)) : Color.Lerp(UI.GoldBright, UI.Parchment, Rand(0, 0.6f));
+                                var pc = set.fx == "clover" ? Color.Lerp(UI.JadeBright, star ? UI.GoldBright : UI.Green, Rand(0, 0.5f))
+                                       : set.fx == "water" ? Color.Lerp(UI.Aether, star ? UI.Parchment : UI.StarBlue, Rand(0, 0.5f))
+                                       : set.fx == "arcane" ? Color.Lerp(UI.Amethyst, star ? UI.GoldBright : UI.Parchment, Rand(0, 0.4f))
+                                       : Color.Lerp(UI.GoldBright, UI.Parchment, Rand(0, 0.6f));
                                 parts.Add(new Particle { pos = w, vel = new Vector3(Rand(-0.08f, 0.08f), Rand(0.04f, 0.18f), 0), life = Rand(0.4f, 0.8f), size = star ? Rand(0.06f, 0.1f) : Rand(0.02f, 0.04f), col = pc, front = true, star = star, grav = 0.05f });
                             }
                             else Spawn(w, new Vector3(Rand(-0.07f, 0.07f), Rand(0.2f, 0.42f), 0), Rand(0.25f, 0.55f), Rand(0.03f, 0.055f), Color.Lerp(UI.Ember, UI.GoldBright, Rand(0, 0.5f)), true, 0.28f);
@@ -728,6 +731,7 @@ namespace Aetherweave
                 if (isUlt && set.ultfx == "cardring") CardRing(pos, cu);
                 if (isUlt && set.ultfx == "sunburst") Sunburst(pos, cu);
                 if (isUlt && set.ultfx == "clover") CloverBurst(pos, cu);
+                if (isUlt && set.ultfx == "splash") Splash(pos, cu);
             }
             if (cid == "stunned")
                 for (int i = 0; i < 3; i++)
@@ -908,6 +912,19 @@ namespace Aetherweave
                 (off.z > 0 ? cardsBack : cardsFront).Card(centre + off, 0.16f * Mathf.Max(0.25f, flip), 0.24f, a * Mathf.Rad2Deg * 0.4f + 15f * Mathf.Sin(u * 5 + i), col, cam);
                 if (rng.NextDouble() < 0.25) parts.Add(new Particle { pos = centre + off, vel = Vector3.zero, life = 0.35f, size = Rand(0.02f, 0.035f), col = UI.GoldBright, front = off.z <= 0, grav = 0f });
             }
+        }
+
+        /// <summary>Ollin's Ultimate: a fountain of water arcing up around him and raining back down, with a ring of spray.</summary>
+        void Splash(Vector3 heroPos, float u)
+        {
+            if (u < 0.5f || u > 2.1f) return;
+            var foot = heroPos + new Vector3(0, 0.1f, 0);
+            for (int i = 0; i < 4; i++)
+            {
+                float a = Rand(0, Mathf.PI * 2), s = Rand(0.6f, 1.2f);
+                parts.Add(new Particle { pos = foot + new Vector3(Mathf.Cos(a) * 0.35f, 0, Mathf.Sin(a) * 0.2f), vel = new Vector3(Mathf.Cos(a) * s * 0.6f, Rand(2.4f, 3.4f), Mathf.Sin(a) * s * 0.3f), life = Rand(0.8f, 1.2f), size = Rand(0.04f, 0.08f), col = Color.Lerp(UI.Aether, UI.StarBlue, Rand(0, 0.6f)), front = Mathf.Sin(a) < 0, grav = -4.5f });
+            }
+            if (Mathf.Repeat(u, 0.5f) < 0.02f) rings.Add(new Ring { at = foot + new Vector3(0, 0.05f, 0), t0 = clock, col = UI.Aether, r1 = 1.1f });
         }
 
         /// <summary>Pip's Ultimate: a four-leaf clover of light opening behind him, turning slowly, shedding green motes.</summary>
