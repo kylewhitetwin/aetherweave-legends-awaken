@@ -67,7 +67,7 @@ namespace Aetherweave
         {
             new DishDef { id = "atole", name = "Atole", desc = "A warm maize drink.", need = new[] { "maize" }, count = new[] { 3 }, exp = 400, bond = 5 },
             new DishDef { id = "tamales", name = "Tamales", desc = "Maize dough and beans, steamed in husks.", need = new[] { "maize", "beans" }, count = new[] { 2, 2 }, exp = 1000, bond = 10 },
-            new DishDef { id = "milpa", name = "Milpa Stew", desc = "The three sisters of the milpa in one pot.", need = new[] { "maize", "beans", "squash" }, count = new[] { 2, 2, 2 }, exp = 2500, bond = 20 },
+            new DishDef { id = "milpa", name = "Milpa Stew", desc = "The three sisters of the milpa in one pot.", need = new[] { "maize", "beans", "squash" }, count = new[] { 2, 2, 2 }, exp = 1750, bond = 20 },   // 2,500 gave ~57k EXP a day; 1,750 lands near the 40k target (owner, 22 Dec)
             new DishDef { id = "xocolatl", name = "Xocolatl", desc = "Frothed cacao with chili, the drink of temples and palaces.", need = new[] { "cacao", "chili" }, count = new[] { 2, 1 }, exp = 5000, bond = 30 },
             new DishDef { id = "metztea", name = "Metzxochitl Tea", desc = "Moon-flower and marigold, steeped after dark.", need = new[] { "metz", "marigold" }, count = new[] { 2, 1 }, exp = 8000, bond = 40 },
             new DishDef { id = "alegria", name = "Alegría", desc = "Amaranth cakes; the word means joy. A bond gift.", need = new[] { "amaranth" }, count = new[] { 3 }, gift = true },
