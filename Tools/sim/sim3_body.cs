@@ -43,7 +43,8 @@ if(mode=="milestones"){
 // team with a reference hero (env REF, default caelum) wins about half: win rate with no milestones and with all three,
 // and the reference hero's own numbers for comparison. Nothing here names a hero, so it works for any content file.
 if(mode=="heroes"){
- Func<StageData,List<HeroEntry>,int,int,int> RateH=(st,team0,ms,n)=>{ int w=0; for(int i=0;i<n;i++){ var tm=new List<HeroEntry>(); foreach(var h in team0) tm.Add(new HeroEntry{character=h.character,stats=h.stats,mods=h.mods,atkLv=h.atkLv,skillLv=h.skillLv,ultLv=h.ultLv,milestones=ms}); if(BattleEngine.Simulate(st,tm,cfg,900+i).won) w++; } return w*100/n; };
+ string solo=null; bool soloMode=Environment.GetEnvironmentVariable("SOLO")=="1";   // SOLO=1: only the hero being tested gets his milestones
+ Func<StageData,List<HeroEntry>,int,int,int> RateH=(st,team0,ms,n)=>{ int w=0; for(int i=0;i<n;i++){ var tm=new List<HeroEntry>(); foreach(var h in team0) tm.Add(new HeroEntry{character=h.character,stats=h.stats,mods=h.mods,atkLv=h.atkLv,skillLv=h.skillLv,ultLv=h.ultLv,milestones=(soloMode&&h.character.id!=solo)?0:ms}); if(BattleEngine.Simulate(st,tm,cfg,900+i).won) w++; } return w*100/n; };
  // the floor level at which the team wins half its fights (higher = stronger team)
  // averaged over the floors in env FLOORS (indexes into the Starlit Spire, default 15), so one floor's enemy elements don't decide it
  var floors=new List<int>(); var fenv=Environment.GetEnvironmentVariable("FLOORS"); if(!string.IsNullOrEmpty(fenv)) foreach(var x in fenv.Split(',')) floors.Add(int.Parse(x)); if(floors.Count==0) floors.Add(15);
@@ -53,7 +54,7 @@ if(mode=="heroes"){
  Func<string,string[]> TeamFor=hid=>{ var t=new List<string>(A4); int drop=t.FindIndex(x=>Game.Card(x)==Game.Card(hid)); if(drop<0) drop=t.FindIndex(x=>CH[x].role==CH[hid].role); t.RemoveAt(drop>=0?drop:0); t.Add(hid); return t.ToArray(); };
  Console.WriteLine("Each hero in the 4-star team ("+string.Join(",",A4)+"; his own card or his class swapped out), full progression with a class weapon: the floor level the team wins half at");
  string prof=Environment.GetEnvironmentVariable("PROFILE"); if(string.IsNullOrEmpty(prof)) prof="MAXG";
- foreach(var hid in list){ var tm=Team(TeamFor(hid),prof); int e0=Even(tm,0), e3=Even(tm,3);
+ foreach(var hid in list){ solo=hid; var tm=Team(TeamFor(hid),prof); int e0=Even(tm,0), e3=Even(tm,3);
   Console.WriteLine((hid+" ("+CH[hid].rarity+"* "+CH[hid].role+")").PadRight(34)+" no milestones lv"+e0+"   all three lv"+e3+"   (+"+((e3-e0)*100/Math.Max(1,e0))+"%)"); }
 }
 // campaign: the starters (minus Reyn) plus the beginner 4-star with his signature, growing as a real player would

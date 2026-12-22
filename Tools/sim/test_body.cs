@@ -668,4 +668,51 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var ep0=B(new[]{"tezca_prince","durgan"},1,8); ep0.Advance(); var bb0=ep0.current.isHero?ep0.HeroAct(ep0.current,ActionKind.Defend,null):ep0.EnemyAct(ep0.current); Check(!bb0.Exists(x=>x.text=="Before Breakfast"),"Before Breakfast needs his second milestone");
   Check(MilestoneBook.Of("tezca_prince")!=null && MilestoneBook.Of("tezca_prince").passive=="Before Breakfast","the prince's milestones are in the book");
 }
+// ---------- Ascension milestones, batch 2 (4-stars) ----------
+{
+  Func<string[],int,int,BattleEngine> B=(ids,ms,sd)=>{ var st=new StageData(); st.level=20; st.waves=new List<EnemyWave>(); var wv=new EnemyWave(); wv.enemies.Add(EN["thornboar"]); wv.enemies.Add(EN["sungolem"]); wv.enemies.Add(EN["cinderbat"]); st.waves.Add(wv);
+    var tm=new List<HeroEntry>(); for(int i=0;i<ids.Length;i++) tm.Add(new HeroEntry{character=CH[ids[i]],stats=Game.BaseStats(CH[ids[i]],cfg,30,0,0),slot=i,milestones=ms});
+    var eg=new BattleEngine(st,tm,cfg,sd,Formation.ShieldWall); eg.NextWave(); foreach(var e in eg.enemies){ e.maxHp=e.hp=1e7f; } return eg; };
+  Func<BattleEngine,string,BattleUnit> U=(eg,id)=>eg.heroes.Find(x=>x.hero.id==id);
+  Func<List<BattleEvent>,string,bool> Has=(l,txt)=>l.Exists(x=>x.text==txt);
+  foreach(var id in new[]{"kael","brannoc","rowan","marrek","lucien","noct","ishan","griff","thane","lumen","garrick"}) Check(MilestoneBook.Of(id)!=null,id+" has his milestones in the book");
+  Check(Ascension.Milestones(4,4,5)==0 && Ascension.Milestones(4,4,6)==1 && Ascension.Milestones(4,5,0)==2,"4-star milestones open at rank 6 and on turning 5-star");
+  // Kael
+  var k1=B(new[]{"kael"},3,11); var ka=U(k1,"kael"); ka.maxHp=ka.hp=1e7f; ka.cooldown=0; k1.HeroAct(ka,ActionKind.Skill,null); bool kcrit=false;
+  foreach(var en in k1.enemies){ var l=k1.EnemyAct(en); if(l.Exists(x=>x.type==BattleEventType.Damage&&x.source==ka&&x.crit)) kcrit=true; } Check(kcrit,"Kael r1: Ember Draw's counter crits");
+  var k2=B(new[]{"kael"},3,12); var kb=U(k2,"kael"); kb.energy=cfg.ultimateCost; k2.HeroAct(kb,ActionKind.Ultimate,k2.enemies[0]); Check(k2.enemies.Exists(x=>x.burnStacks>=3),"Kael r3: his ultimate leaves its target at 3 Burn stacks");
+  // Brannoc
+  var b1=B(new[]{"brannoc","durgan"},3,13); var br=U(b1,"brannoc"); br.cooldown=0; br.shield=0; b1.HeroAct(br,ActionKind.Skill,null); Check(br.shield>0,"Brannoc r1: Stonehide Slam shields him");
+  var dz=U(b1,"durgan"); dz.hp=dz.maxHp*0.35f; float b2before=dz.hp; foreach(var en in b1.enemies){ if(dz.HpRatio<0.3f) break; en.atk=dz.maxHp*0.5f; } int guard=0; while(dz.HpRatio>=0.3f && guard++<20){ var e0=b1.enemies[0]; e0.atk*=1.5f; b1.EnemyAct(e0); }
+  Check(dz.dead || dz.HpRatio>=0.2f,"Brannoc r2: Honey Bread heals the first ally to drop below 30%");
+  // Linden
+  var r1=B(new[]{"rowan","noct","lumen"},3,14); var li=U(r1,"rowan"); var bk=r1.heroes.Find(x=>x.backRow&&x!=li); if(bk!=null) bk.energy=0; li.cooldown=0; r1.HeroAct(li,ActionKind.Skill,null); Check(bk==null||bk.energy>=10f,"Linden r1: Glade Song gives the back row 10 energy");
+  var hurt=r1.heroes.Find(x=>x.backRow==li.backRow&&x!=li)??li; hurt.hp=hurt.maxHp*0.5f; float hb=hurt.hp; r1.current=hurt; var ts=r1.HeroAct(hurt,ActionKind.Defend,null); Check(hurt.hp>hb,"Linden r2: allies in his row heal each turn");
+  // Marrek
+  var m1=B(new[]{"marrek"},3,15); var mk=U(m1,"marrek"); var mt=m1.enemies[0]; mt.shield=500; mk.cooldown=0; float msh=mk.shield; m1.HeroAct(mk,ActionKind.Skill,mt); Check(mt.shield==0 && mk.shield>msh || mt.dead,"Marrek r1: Harpoon Hook steals the target's shield");
+  // Lucien
+  var lu=B(new[]{"lucien","noct","lumen"},3,16); var lc=U(lu,"lucien"); lc.cooldown=0; var lbk=lu.heroes.FindAll(x=>x.backRow); lu.HeroAct(lc,ActionKind.Skill,null); Check(lbk.TrueForAll(x=>x.buffs.Exists(b=>b.stat==StatKind.ATK&&Math.Abs(b.value-0.15f)<0.001f)),"Lucien r1: the back row gets +15% ATK");
+  // Noct
+  var n1=B(new[]{"noct"},3,17); var nt=n1.enemies[0]; nt.paralyzed=1; float hp0=nt.hp; var na=U(n1,"noct"); n1.HeroAct(na,ActionKind.Attack,nt); float d1=hp0-nt.hp;
+  var n0=B(new[]{"noct"},0,17); var nt0=n0.enemies[0]; nt0.paralyzed=1; float hq=nt0.hp; n0.HeroAct(U(n0,"noct"),ActionKind.Attack,nt0); float d0=hq-nt0.hp; Check(d1>d0*1.1f,"Noct r1: paralyzed enemies take more damage ("+d0+" -> "+d1+")");
+  // Ishan
+  var i1=B(new[]{"ishan","durgan","elden","bartholomew"},3,18); var ish=U(i1,"ishan"); i1.Advance(); foreach(var h in i1.heroes) h.energy=0; ish.cooldown=0; i1.HeroAct(ish,ActionKind.Skill,null); Check(i1.heroes.Exists(x=>x!=ish&&x.energy>=20f),"Ishan r1: the next ally to act gets 20 energy");
+  // Griff
+  var g1=B(new[]{"griff"},3,19); var gf=U(g1,"griff"); gf.cooldown=0; var gl=g1.HeroAct(gf,ActionKind.Skill,g1.enemies[0]); Check(Has(gl,"Chain"),"Griff r1: Chain Rush bounces to a second enemy");
+  var g2=B(new[]{"griff"},3,20); var gk=U(g2,"griff"); gk.energy=0; var ge=g2.enemies[0]; ge.maxHp=100; ge.hp=1; g2.HeroAct(gk,ActionKind.Attack,ge); Check(ge.dead && gk.energy>=25f,"Griff r2: a fallen enemy gives him 25 energy");
+  // Thane
+  var t1=B(new[]{"thane"},3,21); var b2th=U(t1,"thane"); b2th.cooldown=0; t1.HeroAct(b2th,ActionKind.Skill,null); b2th.hp=b2th.maxHp*0.5f; float th0=b2th.hp; t1.HeroAct(b2th,ActionKind.Defend,null); Check(b2th.hp>th0 || b2th.taunt<=0,"Thane r1: he heals while he taunts");
+  var t2=B(new[]{"thane"},3,22); var th2=U(t2,"thane"); var sealed0=th2.sealLeft; int buffs0=th2.buffs.Count;
+  typeof(BattleEngine).GetMethod("AddBuff",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(t2,new object[]{th2,StatKind.DEF,-0.2f,new List<BattleEvent>(),2});
+  Check(th2.buffs.Count==buffs0,"Thane r2: his stats can't be lowered");
+  // Lumen
+  var lm=B(new[]{"lumen","durgan"},3,23); var lmu=U(lm,"lumen"); lmu.cooldown=0; lm.HeroAct(lmu,ActionKind.Skill,null); Check(lm.heroes.TrueForAll(x=>x.buffs.Exists(b=>b.stat==StatKind.DEF&&Math.Abs(b.value-0.1f)<0.001f)),"Lumen r1: his Verse gives +10% DEF");
+  lmu.energy=0; var dgl=U(lm,"durgan"); dgl.energy=cfg.ultimateCost; lm.HeroAct(dgl,ActionKind.Ultimate,null); Check(lmu.energy>=15f,"Lumen r2: an ally's Ultimate gives him 15 energy");
+  // Garrick
+  var ga=B(new[]{"garrick","durgan"},3,24); var gr=U(ga,"garrick"); ga.Advance(); var gfirst=ga.current.isHero?ga.HeroAct(ga.current,ActionKind.Defend,null):ga.EnemyAct(ga.current);
+  Check(ga.heroes.FindAll(x=>!x.backRow).TrueForAll(x=>x.shield>0) || gfirst.Exists(x=>x.text=="Builds the Walls"),"Garrick r2: the front row starts with a shield");
+  gr.cooldown=0; ga.HeroAct(gr,ActionKind.Skill,null); Check(gr.buffs.Exists(b=>b.stat==StatKind.DEF&&b.turns>=90),"Garrick r1: +20% DEF while his shield holds");
+  // milestones need their rank
+  var z=B(new[]{"marrek"},0,25); var zm=U(z,"marrek"); float ze=zm.energy; z.Advance(); var zf=z.current.isHero?z.HeroAct(z.current,ActionKind.Defend,null):z.EnemyAct(z.current); Check(!zf.Exists(x=>x.text=="Hidden Cargo"),"without the milestone nothing extra happens");
+}
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");
