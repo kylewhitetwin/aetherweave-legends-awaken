@@ -657,15 +657,18 @@ namespace Aetherweave
         {
             var s = Game.Save;
             var db = Game.DB;
-            int owned = 0, fives = 0, maxBond = 0, totalBond = 0;
+            // counted per hero card: a hero's forms are one hero, sharing one bond
+            var cards = new HashSet<string>(); var fiveCards = new HashSet<string>(); var maxCards = new HashSet<string>();
+            int totalBond = 0;
             foreach (var h in s.heroes)
             {
                 var c = db.Character(h.id);
                 if (c == null) continue;
-                owned++; totalBond += h.bond;
-                if (c.rarity == 5) fives++;
-                if (h.bond >= 5) maxBond++;
+                if (cards.Add(c.FormGroup)) totalBond += h.bond;
+                if (c.rarity == 5) fiveCards.Add(c.FormGroup);
+                if (h.bond >= 5) maxCards.Add(c.FormGroup);
             }
+            int owned = cards.Count, fives = fiveCards.Count, maxBond = maxCards.Count;
             int read = 0, episodes = 0;
             var cardsSeen = new HashSet<string>();   // forms share their card's stories: count each card once
             foreach (var c in db.characters) if (c != null && cardsSeen.Add(c.FormGroup)) for (int i = 0; i < c.episodes.Count; i++) { episodes++; if (s.readStories.Contains(Game.EpisodeKey(c, i))) read++; }

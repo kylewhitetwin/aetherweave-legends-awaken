@@ -304,7 +304,7 @@ namespace Aetherweave
                 foreach (var p in heroes) if (!p.dead && p != t && M(p, "pip", 2)) { AddBuff(p, StatKind.ATK, 0.2f, ev, 99); GainEnergy(p, 20f); Pop(p, MilestoneBook.Of("pip").passive, ev); }
                 return;
             }
-            if (a != null && a.isHero && M(a, "bram", 2) && Get("undefeated", a) < 3) { Count("undefeated", a, 1); Pop(a, MilestoneBook.Of("bram").passive + " +" + (10 * Get("undefeated", a)) + "%", ev); }
+            if (a != null && a.isHero && !a.dead && M(a, "bram", 2) && Get("undefeated", a) < 3) { Count("undefeated", a, 1); Pop(a, MilestoneBook.Of("bram").passive + " +" + (10 * Get("undefeated", a)) + "%", ev); }
             foreach (var g in heroes) if (!g.dead && M(g, "griff", 2)) { GainEnergy(g, 25f); Pop(g, MilestoneBook.Of("griff").passive, ev); }
         }
         float MsJudgeBelow(BattleUnit u, float baseBelow) { return M(u, "kemmet", 3) ? Mathf.Max(baseBelow, 0.65f) : baseBelow; }
@@ -366,7 +366,7 @@ namespace Aetherweave
                 a.hp = Mathf.Max(0, a.hp - back);
                 t.damageDealt += back;
                 ev.Add(new BattleEvent { type = BattleEventType.Damage, source = t, target = a, amount = back, element = t.element });
-                if (a.hp <= 0) { a.dead = true; a.shield = 0; ev.Add(new BattleEvent { type = BattleEventType.Death, target = a }); }
+                if (a.hp <= 0) { a.dead = true; a.shield = 0; ev.Add(new BattleEvent { type = BattleEventType.Death, target = a }); MsOnKill(t, a, ev); }
             }
             if (t.isHero && !a.isHero && M(t, "durgan", 2) && t.gritStacks < 6)
             {

@@ -757,4 +757,17 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   // Kesh
   var qk=Q(new[]{"kesh"},3,41); var ks=V(qk,"kesh"); ks.cooldown=0; qk.HeroAct(ks,ActionKind.Skill,null); Check(qk.enemies.Exists(x=>x.buffs.Exists(b=>b.stat==StatKind.SPD&&Math.Abs(b.value+0.1f)<0.001f)),"Kesh r1: Sting slows 10%");
 }
+// ---------- kills by poison and burn count for kill milestones; titles count heroes per card ----------
+{
+  var st=new StageData(); st.level=20; st.waves=new List<EnemyWave>(); var wv=new EnemyWave(); wv.enemies.Add(EN["thornboar"]); wv.enemies.Add(EN["sungolem"]); st.waves.Add(wv);
+  var tm=new List<HeroEntry>{ new HeroEntry{character=CH["griff"],stats=Game.BaseStats(CH["griff"],cfg,30,0,0),slot=0,milestones=3} };
+  var eg=new BattleEngine(st,tm,cfg,51,Formation.ShieldWall); eg.NextWave(); var gr=eg.heroes[0]; gr.energy=0;
+  var en=eg.enemies[0]; en.hp=1; en.poison=100; en.poisonTurns=2; en.poisoner=gr; eg.EnemyAct(en);
+  Check(en.dead && gr.energy>=25f,"an enemy felled by poison still gives Griff his 25 energy");
+  var oldS=Game.Save; var ts=Game.NewSave(); ts.heroes.Clear(); ts.heroes.Add(new HeroSave{id="tezca"}); ts.heroes.Add(new HeroSave{id="tezca_prince"}); ts.heroes.Add(new HeroSave{id="pip"});
+  typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{ts});
+  var own=Account.Titles().Find(x=>x.name=="Pack Leader"); Check(own!=null,"titles list loads with forms owned");
+  int cards=0; var seen=new HashSet<string>(); foreach(var h in ts.heroes) if(seen.Add(Game.Card(h.id))) cards++; Check(cards==2,"the prince and the Sunfeather count as one hero");
+  typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{oldS});
+}
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");
