@@ -3,8 +3,9 @@ using UnityEngine;
 namespace Aetherweave
 {
     /// <summary>
-    /// Test driver for SpringBones (used by Aetherweave > 3D > Spring Bones Test): every 4 seconds the hero stands,
-    /// dashes sideways and back, then turns, so the tail and cape trail and settle; the tail mood cycles each round (logged to the Console).
+    /// Test driver (Aetherweave > 3D > Spring Bones Test). With a HeroAnimator it plays the battle actions in turn
+    /// (idle, attack, hit, victory, KO) so the tail and cape can be judged on real animation; without one, every
+    /// 4 seconds the hero stands, dashes sideways and back, then turns, and the tail mood cycles. Changes are logged to the Console.
     /// </summary>
     public class SpringBonesDemo : MonoBehaviour
     {
@@ -12,6 +13,11 @@ namespace Aetherweave
         public float cycle = 4f;
         static readonly TailMood[] Moods = { TailMood.Calm, TailMood.Alert, TailMood.Happy, TailMood.Lash, TailMood.Hurt, TailMood.Down };
         SpringBones sb;
+        HeroAnimator hero;
+        int step = -1;
+        // battle demo: (start second, action), repeating every 18 s
+        static readonly float[] StepAt = { 0f, 2.5f, 6f, 9.5f, 14f };
+        static readonly HeroAction[] StepDo = { HeroAction.Idle, HeroAction.Attack, HeroAction.Hit, HeroAction.Victory, HeroAction.KO };
         Vector3 home, right;
         Quaternion baseRot;
         float t, height = 1f;
@@ -20,6 +26,7 @@ namespace Aetherweave
         void Start()
         {
             sb = GetComponent<SpringBones>();
+            hero = GetComponent<HeroAnimator>();
             home = transform.position; baseRot = transform.rotation; right = transform.right;
             height = ModelHeight(gameObject);
         }
@@ -37,6 +44,13 @@ namespace Aetherweave
         void Update()
         {
             t += Time.deltaTime;
+            if (hero != null)
+            {
+                float u18 = t % 18f; int s = 0;
+                for (int i = 0; i < StepAt.Length; i++) if (u18 >= StepAt[i]) s = i;
+                if (s != step) { step = s; hero.Play(StepDo[s], transform.forward); Debug.Log("[SpringBones] " + StepDo[s] + " (tail " + (sb != null ? sb.Mood.ToString() : "-") + ")"); }
+                return;
+            }
             int r = Mathf.FloorToInt(t / cycle);
             if (r != round)
             {

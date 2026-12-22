@@ -29,9 +29,20 @@ namespace Aetherweave.EditorTools
 
         /// <summary>3D hero models (FBX with a Mixamo-named skeleton plus tail_/cape_ chains for SpringBones). Imported as Humanoid so animations can be shared.</summary>
         public const string HeroModelRoot = "Assets/Aetherweave/Models/Heroes";
+        /// <summary>Shared Humanoid animation clips (Mixamo FBX "without skin", 30 fps). One clip per file, named after the file; "Idle" files loop.</summary>
+        public const string AnimRoot = "Assets/Aetherweave/Models/Animations";
 
         void OnPreprocessModel()
         {
+            if (assetPath.StartsWith(AnimRoot) && assetPath.EndsWith(".fbx", System.StringComparison.OrdinalIgnoreCase))
+            {
+                var am = (ModelImporter)assetImporter;
+                am.animationType = ModelImporterAnimationType.Human;
+                am.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+                am.importAnimation = true; am.importCameras = false; am.importLights = false;
+                am.materialImportMode = ModelImporterMaterialImportMode.None;
+                return;
+            }
             if (!assetPath.StartsWith(HeroModelRoot) || !assetPath.EndsWith(".fbx", System.StringComparison.OrdinalIgnoreCase)) return;
             var mi = (ModelImporter)assetImporter;
             // Humanoid avatar from the model's own T-pose; the extra tail and cape bones are left to SpringBones
@@ -41,6 +52,27 @@ namespace Aetherweave.EditorTools
             mi.importAnimation = false;
             mi.importCameras = false;
             mi.importLights = false;
+        }
+
+        void OnPreprocessAnimation()
+        {
+            if (!assetPath.StartsWith(AnimRoot)) return;
+            var mi = (ModelImporter)assetImporter;
+            var clips = mi.defaultClipAnimations;
+            if (clips == null || clips.Length == 0) return;
+            string name = System.IO.Path.GetFileNameWithoutExtension(assetPath);
+            for (int i = 0; i < clips.Length; i++)
+            {
+                var c = clips[i];
+                c.name = clips.Length == 1 ? name : name + " " + i;
+                c.loopTime = name.Contains("Idle");
+                // stay on the spot: root rotation, height and travel are baked into the pose, as the original motion
+                c.lockRootRotation = true; c.keepOriginalOrientation = true;
+                c.lockRootHeightY = true; c.keepOriginalPositionY = true;
+                c.lockRootPositionXZ = true; c.keepOriginalPositionXZ = true;
+                clips[i] = c;
+            }
+            mi.clipAnimations = clips;
         }
 
         void OnPreprocessAudio()

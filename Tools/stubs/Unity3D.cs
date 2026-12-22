@@ -33,3 +33,11 @@ public class CharacterController:Collider{ public float height, radius, stepOffs
 
 namespace UnityEngine{ public static class StaticBatchingUtility{ public static void Combine(GameObject root){} } }
 namespace UnityEngine{ public struct Bounds{ public Vector3 center,size,extents,min,max; } }
+
+namespace UnityEngine{
+public class Motion:Object{}
+public class AnimationClip:Motion{ public float length; }
+public class RuntimeAnimatorController:Object{}
+public struct AnimatorStateInfo{ public float normalizedTime; public bool IsName(string n){return false;} }
+public class Animator:Behaviour{ public bool applyRootMotion; public RuntimeAnimatorController runtimeAnimatorController; public void CrossFadeInFixedTime(string s,float d){} public AnimatorStateInfo GetCurrentAnimatorStateInfo(int l){return new AnimatorStateInfo();} public bool IsInTransition(int l){return false;} }
+}

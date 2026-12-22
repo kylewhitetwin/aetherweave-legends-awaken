@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Aetherweave.EditorTools
 {
-    /// <summary>Builds a throwaway scene with Tezca, SpringBones and the demo mover (dash, turn, tail moods). Press Play to watch.</summary>
+    /// <summary>Builds a throwaway scene with Tezca, SpringBones, his battle animations (HeroAnimator) and the demo driver. Press Play to watch.</summary>
     public static class SpringBonesTestScene
     {
         const string ModelPath = "Assets/Aetherweave/Models/Heroes/tezca.fbx";
@@ -22,6 +22,14 @@ namespace Aetherweave.EditorTools
             go.name = "Tezca";
             go.transform.position = Vector3.zero;
             go.AddComponent<SpringBones>();
+            // battle animations, if the clips are in: the demo then cycles idle, attack, hit, victory and KO
+            var ctrl = HeroAnimatorBuilder.Build();
+            var anim = go.GetComponent<Animator>();
+            if (anim != null && ctrl != null && ctrl.layers[0].stateMachine.defaultState != null && ctrl.layers[0].stateMachine.defaultState.motion != null)
+            {
+                anim.runtimeAnimatorController = ctrl;
+                go.AddComponent<HeroAnimator>();
+            }
             go.AddComponent<SpringBonesDemo>();
 
             // which way he faces: away from his tail
