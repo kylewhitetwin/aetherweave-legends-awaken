@@ -33,7 +33,9 @@ dark=(R+G+B<300)&(pos[:,1]<0.776)&(np.abs(pos[:,0])<0.03)  # mouth outline
 fur=((R+G+B)>600)&((R-G)<35)&(pos[:,1]<0.776)&(pos[:,1]>0.735)
 cream=np.median(colr[fur],0) if fur.sum()>20 else np.array([238,222,200.])
 print('pink px',pinkish.sum(),'dark px',dark.sum(),'cream',cream.round(), 'fur px', fur.sum())
-rep=pinkish|dark
+lum=colr@[0.3,0.59,0.11]
+lipline=(pos[:,1]>0.738)&(pos[:,1]<0.7795)&(np.abs(pos[:,0])<0.050)&(lum<(np.array([235,203,167])@[0.3,0.59,0.11])-18)
+rep=pinkish|dark|lipline
 # fill with cream, with a soft blend weight by distance from the edge (simple: full replace, then blur later)
 out[pix[rep,1],pix[rep,0]]=cream
 # smile: front-projected curve (x,y)
@@ -52,17 +54,18 @@ xy=pos[:,:2]
 from scipy.spatial import cKDTree
 dist,_=cKDTree(C).query(xy)
 lw=0.00085
-line=(dist<lw)
+DRAW=False  # owner, 21 Dec: tongue erased only, no smile line or fang
+line=(dist<lw)&DRAW
 # fang under the right lobe (+x), a small rounded triangle pointing down
 fx,ftop,fbot,fw=0.0115,0.7715,0.7650,0.0034
-in_fang=(xy[:,1]<=ftop)&(xy[:,1]>=fbot)&(np.abs(xy[:,0]-fx)<=fw*(xy[:,1]-fbot)/(ftop-fbot)+0.0004)
-fang_edge=(xy[:,1]<=ftop+0.0007)&(xy[:,1]>=fbot-0.0007)&(np.abs(xy[:,0]-fx)<=fw*(xy[:,1]-fbot)/(ftop-fbot)+0.0011)&~in_fang
+in_fang=DRAW&(xy[:,1]<=ftop)&(xy[:,1]>=fbot)&(np.abs(xy[:,0]-fx)<=fw*(xy[:,1]-fbot)/(ftop-fbot)+0.0004)
+fang_edge=DRAW&(xy[:,1]<=ftop+0.0007)&(xy[:,1]>=fbot-0.0007)&(np.abs(xy[:,0]-fx)<=fw*(xy[:,1]-fbot)/(ftop-fbot)+0.0011)&~in_fang
 ink=np.array([70,40,38.])
 out[pix[fang_edge,1],pix[fang_edge,0]]=out[pix[fang_edge,1],pix[fang_edge,0]]*0.35+ink*0.65
 out[pix[in_fang,1],pix[in_fang,0]]=[252,250,244]
 # antialiased line
 a=np.clip(1-(dist-lw*0.5)/(lw*0.6),0,1)[:,None]
-m=dist<lw*1.2
+m=(dist<lw*1.2)&DRAW
 out[pix[m,1],pix[m,0]]=out[pix[m,1],pix[m,0]]*(1-a[m])+ink*a[m]
 # the gaps between texture pieces next to the tongue still hold its colour and bleed in at the seams: clean them
 from PIL import ImageDraw
@@ -84,4 +87,21 @@ final=Image.composite(blur,img,mk)
 fa=np.array(final).astype(float)
 fa[pix[m,1],pix[m,0]]=out[pix[m,1],pix[m,0]]; fa[pix[in_fang,1],pix[in_fang,0]]=out[pix[in_fang,1],pix[in_fang,0]]; fa[pix[fang_edge,1],pix[fang_edge,0]]=out[pix[fang_edge,1],pix[fang_edge,0]]
 Image.fromarray(fa.clip(0,255).astype(np.uint8)).save('/tmp/rig/headtex_smile.jpg',quality=95)
+zone=(pos[:,1]>0.752)&(pos[:,1]<0.7795)&(np.abs(pos[:,0])<0.034)
+L2=fa[pix[zone,1],pix[zone,0]]@[0.3,0.59,0.11]
+print('zone px',zone.sum(),'lum pct',np.percentile(L2,[1,5,25,50,75]).round(1))
+# test: flat cream over the whole zone, to see if the traces are shading
+t=fa.copy(); t[pix[zone,1],pix[zone,0]]=cream; Image.fromarray(t.clip(0,255).astype(np.uint8)).save('/tmp/rig/headtex_flat.jpg',quality=95)
 print('line px',m.sum(),'fang px',in_fang.sum())
+
+# the normal map has the old mouth's creases pressed in: flatten it over the mouth area (and its gaps between texture pieces)
+nrm=np.array(Image.open('/tmp/rig/tex/tezca_mobile_glb_Mesh_0_normal.jpg').convert('RGB')).astype(float)
+zm=np.zeros((H,W),np.uint8)
+zone2=(pos[:,1]>0.736)&(pos[:,1]<0.7800)&(np.abs(pos[:,0])<0.052)
+zm[pix[zone2,1],pix[zone2,0]]=255
+zm=np.maximum(zm,np.array(Image.fromarray(repm).filter(ImageFilter.MaxFilter(11))))
+soft=np.array(Image.fromarray(zm).filter(ImageFilter.GaussianBlur(2.5))).astype(float)/255.0
+flat=np.array([128,128,255.])
+nrm2=nrm*(1-soft[...,None])+flat*soft[...,None]
+Image.fromarray(nrm2.clip(0,255).astype(np.uint8)).save('/tmp/rig/headnrm_clean.jpg',quality=95)
+print('normal px flattened',int((soft>0.5).sum()))
