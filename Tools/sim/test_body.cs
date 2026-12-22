@@ -506,4 +506,71 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(sp>0 && rp.readyAt<before0 && Math.Abs(Farm.Progress(0)-0.5f)<0.02f,"a tender put on a growing crop speeds up the rest of it ("+sp+", "+Farm.Progress(0)+", "+new TimeSpan(rp.readyAt-nowT).TotalMinutes.ToString("0")+" min left)");
   for(int i=0;i<Farm.PlotSlots;i++){ Farm.Plot(i).tender=""; Farm.Plot(i).crop=""; } FS.accountXp=0;
 }
+// ---------- Ascension milestones, batch 1 (5-stars) ----------
+{
+  Check(Ascension.Milestones(5,5,4)==0 && Ascension.Milestones(5,5,5)==1 && Ascension.Milestones(5,5,10)==2 && Ascension.Milestones(5,5,15)==3,"5-star milestones open at ranks 5, 10, 15");
+  Check(Ascension.Milestones(4,4,5)==0 && Ascension.Milestones(4,4,6)==1 && Ascension.Milestones(4,5,0)==2 && Ascension.Milestones(4,5,15)==3,"4-star milestones: rank 6, turning 5-star, full Ascension");
+  Check(Ascension.Milestones(3,3,9)==0 && Ascension.Milestones(3,4,0)==1 && Ascension.Milestones(3,5,0)==2 && Ascension.Milestones(3,5,15)==3,"3-star milestones: turning 4-star, turning 5-star, full Ascension");
+  // a test fight: heroes at level 30 with the given milestones; three sturdy enemies
+  Func<string[],int,int,BattleEngine> Ms=(ids,ms,sd)=>{ var st=new StageData(); st.level=20; st.waves=new List<EnemyWave>(); var wv=new EnemyWave(); wv.enemies.Add(EN["thornboar"]); wv.enemies.Add(EN["sungolem"]); wv.enemies.Add(EN["cinderbat"]); st.waves.Add(wv);
+    var tm=new List<HeroEntry>(); for(int i=0;i<ids.Length;i++) tm.Add(new HeroEntry{character=CH[ids[i]],stats=Game.BaseStats(CH[ids[i]],cfg,30,0,0),slot=i,milestones=ms});
+    var eg=new BattleEngine(st,tm,cfg,sd,Formation.ShieldWall); eg.NextWave(); foreach(var e in eg.enemies){ e.maxHp=e.hp=1e7f; } return eg; };
+  Func<BattleEngine,string,BattleUnit> H=(eg,id)=>eg.heroes.Find(x=>x.hero.id==id);
+  Func<List<BattleEvent>,string,bool> Said=(ev,txt)=>ev.Exists(x=>x.text!=null&&x.text.StartsWith(txt));
+  string[] team={"bartholomew","durgan","caelum","tezca","elden"};
+
+  // Tezca
+  var e1=Ms(team,3,1); var tz2=H(e1,"tezca"); tz2.spd=1; e1.Advance(); Check(e1.current==tz2,"Tezca's First to Leap: he takes the battle's first turn even when slowest");
+  var ftl=e1.HeroAct(tz2,ActionKind.Attack,null); Check(Said(ftl,"First to Leap") && H(e1,"elden").buffs.Exists(b=>b.stat==StatKind.SPD&&b.value>0)==H(e1,"elden").backRow==tz2.backRow,"First to Leap pops up and speeds up his row");
+  var dur=H(e1,"durgan"); dur.hp=dur.maxHp*0.2f; tz2.cooldown=0; e1.HeroAct(tz2,ActionKind.Skill,null); Check(dur.wardTurns>0,"Sunleap Roar gives the most hurt ally a Ward");
+  var e0=Ms(team,0,1); var dur0=H(e0,"durgan"); dur0.hp=dur0.maxHp*0.2f; H(e0,"tezca").cooldown=0; e0.HeroAct(H(e0,"tezca"),ActionKind.Skill,null); Check(dur0.wardTurns==0,"no milestones open: no Ward from Sunleap Roar");
+  tz2.energy=cfg.ultimateCost; foreach(var hx in e1.heroes) hx.shield=0; e1.HeroAct(tz2,ActionKind.Ultimate,null); Check(e1.heroes.TrueForAll(hx=>hx.shield>0) && H(e1,"caelum").buffs.Exists(b=>b.stat==StatKind.ATK&&b.turns==cfg.buffTurns+2),"Dawnbreak Stampede: shields for all and boosts 1 turn longer");
+  // Hildergrant
+  var e2=Ms(new[]{"bartholomew","durgan","hildergrant","tezca","elden"},3,2); var hg=H(e2,"hildergrant"); hg.cooldown=0; e2.HeroAct(hg,ActionKind.Skill,null);
+  var marked=e2.enemies.Find(x=>x.markTurns>0); Check(marked!=null,"Marked Card marks the enemy it hits");
+  if(marked!=null){ var dv=H(e2,"hildergrant"); int withMark=e2.Preview(dv,ActionKind.Attack,marked).damage.ContainsKey(marked)?e2.Preview(dv,ActionKind.Attack,marked).damage[marked]:0; marked.markTurns=0; int noMark=e2.Preview(dv,ActionKind.Attack,marked).damage.ContainsKey(marked)?e2.Preview(dv,ActionKind.Attack,marked).damage[marked]:1; Check(Math.Abs(withMark/(float)noMark-1.15f)<0.03f,"a marked enemy takes 15% more from everyone ("+withMark+" vs "+noMark+")"); }
+  hg.energy=cfg.ultimateCost; var ge=e2.HeroAct(hg,ActionKind.Ultimate,null); Check(Said(ge,"Rolls again!") && ge.FindAll(x=>x.text!=null&&x.text.StartsWith("Gambit:")).Count==2,"All-In Inferno rolls twice at full Ascension");
+  int wins=0; for(int k=0;k<400;k++){ hg.energy=0; var te=e2.HeroAct(hg,ActionKind.Defend,null); if(Said(te,"The House Always Wins")) wins++; } Check(wins>60&&wins<140,"The House Always Wins: about 1 turn in 4 ("+wins+"/400)");
+  // Bartholomew
+  var e3=Ms(new[]{"bartholomew"},3,3); var bt=H(e3,"bartholomew"); bt.cooldown=0; e3.HeroAct(bt,ActionKind.Skill,null); var foe=e3.enemies[0]; float fh=foe.hp;
+  var tev=e3.EnemyAct(foe); Check(tev.Exists(x=>x.type==BattleEventType.Damage&&x.source==bt&&x.target==foe),"Briar Oath's thorns hit back");
+  bt.shield=0; bt.hp=1; bt.defending=false; var oev=e3.EnemyAct(e3.enemies[1]); Check(!bt.dead && bt.oathUsed && Said(oev,"Unbroken Oath") && bt.shield>0,"Unbroken Oath: a fatal blow leaves him at 1 HP with a shield");
+  for(int k=0;k<20&&!bt.dead;k++){ bt.shield=0; bt.hp=1; e3.EnemyAct(e3.enemies[k%3]); } Check(bt.dead,"Unbroken Oath works once a battle");
+  var e3b=Ms(new[]{"bartholomew","durgan"},3,3); var bt2=H(e3b,"bartholomew"); H(e3b,"durgan").sealLeft=2; bt2.energy=cfg.ultimateCost; e3b.HeroAct(bt2,ActionKind.Ultimate,null); Check(H(e3b,"durgan").sealLeft==0 && bt2.taunt==cfg.buffTurns+1,"Wall of Thorned Light clears debuffs and taunts 1 turn longer");
+  // Elden
+  var e4=Ms(team,3,4); var el=H(e4,"elden"); var cae=H(e4,"caelum"); cae.sealLeft=2; el.cooldown=0; e4.HeroAct(el,ActionKind.Skill,null); Check(cae.sealLeft==0,"Verdant Annotation also clears a seal");
+  Func<int,float> EldenRatio=(ms)=>{ var eg=Ms(team,ms,4); var ua=H(eg,"durgan"); var ub=H(eg,"caelum"); ua.hp=ua.maxHp*0.2f; ub.hp=ub.maxHp*0.3f; var ue=H(eg,"elden"); ue.cooldown=0; var he=eg.HeroAct(ue,ActionKind.Skill,null); var ha=he.Find(x=>x.type==BattleEventType.Heal&&x.target==ua); var hb=he.Find(x=>x.type==BattleEventType.Heal&&x.target==ub); return (ha.amount/ua.maxHp)/(hb.amount/ub.maxHp); };
+  float r1=EldenRatio(1), r2=EldenRatio(2); Check(Math.Abs(r2/r1-1.5f)<0.05f,"Second Reading: the most hurt ally gets 50% more ("+r1.ToString("0.00")+" -> "+r2.ToString("0.00")+")");
+  el.energy=cfg.ultimateCost; e4.HeroAct(el,ActionKind.Ultimate,null); Check(e4.heroes.TrueForAll(hx=>hx.hotTurns==2),"Codex of Renewal sets 2 turns of healing over time");
+  var dd=H(e4,"durgan"); dd.hp=dd.maxHp*0.5f; var hot=e4.HeroAct(dd,ActionKind.Defend,null); Check(hot.Exists(x=>x.type==BattleEventType.Heal&&x.target==dd) && dd.hotTurns==1,"the healing lands at the start of the ally's turn");
+  // Durgan
+  var e5=Ms(team,3,5); var du=H(e5,"durgan"); var tgt=e5.enemies[0]; du.hp=du.maxHp; int full=e5.Preview(du,ActionKind.Skill,tgt).damage[tgt]; du.hp=du.maxHp*0.4f; int low=e5.Preview(du,ActionKind.Skill,tgt).damage[tgt];
+  Check(Math.Abs(low/(float)full-1.3f)<0.03f,"Ironhide Cleave hits 30% harder below half HP ("+full+" -> "+low+")");
+  var e5b=Ms(new[]{"durgan"},3,5); var du2=H(e5b,"durgan"); du2.maxHp=du2.hp=1e7f; for(int k=0;k<9;k++) e5b.EnemyAct(e5b.enemies[k%3]); Check(du2.gritStacks==6,"Worse the Odds stacks to +30% ("+du2.gritStacks+" stacks)");
+  du.energy=cfg.ultimateCost; var fz=e5.HeroAct(du,ActionKind.Ultimate,null); Check(fz.FindAll(x=>x.type==BattleEventType.Damage&&x.source==du).Count==cfg.frenzyHits+2 && fz.Exists(x=>x.type==BattleEventType.Heal&&x.target==du),"Bloodroar Rampage: 2 more hits and heals him");
+  // Caelum
+  var e6=Ms(new[]{"caelum"},3,6); var ca=H(e6,"caelum"); var a1=e6.HeroAct(ca,ActionKind.Attack,null); var a2=e6.HeroAct(ca,ActionKind.Attack,null);
+  Check(a1.Exists(x=>x.type==BattleEventType.Damage&&x.crit) && Said(a1,"A Smile First") && !Said(a2,"A Smile First"),"A Smile First: his first attack crits, once");
+  ca.counter=true; ca.maxHp=ca.hp=1e7f; var cfoe=e6.enemies[0]; e6.EnemyAct(cfoe); Check(cfoe.buffs.Exists(b=>b.stat==StatKind.ATK&&Math.Abs(b.value+0.2f)<0.001f),"Velvet Riposte's counter charms: -20% damage");
+  ca.energy=cfg.ultimateCost; var mw=e6.HeroAct(ca,ActionKind.Ultimate,null); Check(mw.FindAll(x=>x.type==BattleEventType.Damage&&x.source==ca).Count>=4,"Moonlit Waltz strikes 4 times");
+  // Aurelian
+  var e7=Ms(new[]{"aurelian","durgan","caelum"},3,7); var au=H(e7,"aurelian"); var dz=H(e7,"durgan"); dz.hp=dz.maxHp*0.2f; au.cooldown=0; e7.HeroAct(au,ActionKind.Skill,null);
+  Check(dz.buffs.Exists(b=>b.stat==StatKind.DEF&&Math.Abs(b.value-0.2f)<0.001f),"Royal Decree gives the most hurt ally +20% DEF");
+  var cz=H(e7,"caelum"); cz.hp=cz.maxHp; cz.shield=0; au.healing=20f; au.cooldown=0; e7.HeroAct(au,ActionKind.Skill,null); Check(cz.shield>cz.maxHp*0.21f && cz.shield<=cz.maxHp*0.351f,"Shared Crown: his overheal shield goes past 20%, up to 35% ("+(cz.shield/cz.maxHp).ToString("0.00")+")");
+  dz.dead=true; dz.hp=0; au.energy=cfg.ultimateCost; var rv=e7.HeroAct(au,ActionKind.Ultimate,null); Check(!dz.dead && Math.Abs(dz.hp/dz.maxHp-0.3f)<0.02f && rv.Exists(x=>x.type==BattleEventType.Revive),"Tide of the Pearl Throne revives a fallen ally at 30%");
+  dz.dead=true; dz.hp=0; au.energy=cfg.ultimateCost; e7.HeroAct(au,ActionKind.Ultimate,null); Check(dz.dead,"the revive works once a battle");
+  // Vesper
+  var e8=Ms(new[]{"vesper","durgan"},3,8); var ve=H(e8,"vesper"); ve.cooldown=0; var vt=e8.enemies.Find(x=>x.backRow)??e8.enemies[0]; e8.HeroAct(ve,ActionKind.Skill,vt);
+  Check(ve.shade && vt.poisonTurns==cfg.poisonTurns+1,"Shade Step guards him, and his poison lasts 1 turn longer");
+  e8.HeroAct(ve,ActionKind.Defend,null); Check(!ve.shade,"Shade Step ends at his next turn");
+  ve.energy=cfg.ultimateCost; e8.HeroAct(ve,ActionKind.Ultimate,null); Check(e8.enemies.TrueForAll(x=>x.poisonTurns<=0||x.buffs.Exists(b=>b.stat==StatKind.DEF&&Math.Abs(b.value+0.2f)<0.001f)),"Total Eclipse cuts the DEF of poisoned enemies");
+  // Kemmet
+  var e9=Ms(new[]{"kemmet","durgan"},3,9); var km=H(e9,"kemmet"); var kt=e9.enemies[0]; kt.maxHp=1000; kt.hp=600; km.energy=0;
+  var hk=e9.HeroAct(km,ActionKind.Attack,kt); while(kt.hp>=500 && !kt.dead) hk=e9.HeroAct(km,ActionKind.Attack,kt);
+  Check(kt.halfMarked && km.energy>=15,"Keeper of the Last Hour: an enemy dropping below half gives Kemmet energy");
+  km.cooldown=0; e9.HeroAct(km,ActionKind.Skill,e9.enemies[1]); Check(e9.enemies[1].delayNext || e9.enemies[1].dead,"Sentence of Silence pushes the target's next turn back");
+  var jt=e9.enemies[2]; jt.maxHp=1e6f; jt.hp=0.6e6f; km.energy=cfg.ultimateCost; var ju=e9.HeroAct(km,ActionKind.Ultimate,null); Check(ju.Exists(x=>x.text=="Judged"&&x.target==jt),"at full Ascension Kemmet judges enemies under 65% HP");
+  var e9b=Ms(new[]{"kemmet"},2,9); var jt2=e9b.enemies[2]; jt2.maxHp=1e6f; jt2.hp=0.6e6f; H(e9b,"kemmet").energy=cfg.ultimateCost; var ju2=e9b.HeroAct(H(e9b,"kemmet"),ActionKind.Ultimate,null); Check(!ju2.Exists(x=>x.text=="Judged"&&x.target==jt2),"below full Ascension the line stays at 50%");
+  Check(MilestoneBook.Of("kemmet")!=null && MilestoneBook.Of("pip")==null,"the milestone book has the 5-stars (later batches add the rest)");
+}
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

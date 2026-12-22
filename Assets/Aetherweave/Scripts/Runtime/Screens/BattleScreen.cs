@@ -918,6 +918,16 @@ namespace Aetherweave
                         if (e.target != null && e.target.isHero) VoiceLines.KO(e.target.hero);
                         if (tv != null) Die(tv);
                         break;
+                    case BattleEventType.Revive:   // Aurelian's full-Ascension Ultimate brings a fallen ally back
+                        if (tv != null)
+                        {
+                            var rg = tv.group; var rr = tv.rt;
+                            UI.Tween(0.5f / Speed, k => { if (rg == null) return; rg.alpha = k; rr.localScale = Vector3.one * (0.9f + 0.1f * k); });
+                            rg.blocksRaycasts = true;
+                            Popup(tv, "+" + e.amount, UI.Green, 32); AudioManager.I.Sfx("heal"); Refresh(tv);
+                        }
+                        yield return Wait(0.3f);
+                        break;
                 }
             }
             yield return Wait(0.2f);

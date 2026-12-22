@@ -24,6 +24,20 @@ var F5=new[]{"durgan","vesper","caelum","elden","tezca"};
 var STARTERS=new[]{"pip","bram","hector","rowan","reyn"};
 var byEl=new Dictionary<string,string[]>{{"ember",new[]{"kael","griff","bram","durgan","hildergrant"}},{"verdant",new[]{"brannoc","rowan","pip","reyn","elden"}},{"tide",new[]{"marrek","ishan","hector","finn","aurelian"}},{"solar",new[]{"lucien","toma","tezca","bartholomew"}},{"arcane",new[]{"noct","jasper","ozric","caelum","vesper"}}};
 string mode=a.Length>0?a[0]:"all";
+// milestones: win rate with no milestones vs all three open, on a tower floor tuned so the team without them wins about half
+if(mode=="milestones"){
+ Func<StageData,List<HeroEntry>,int,int,int[]> RateMs=(st,team0,ms,n)=>{ int w=0,rounds=0; for(int i=0;i<n;i++){ var tm=new List<HeroEntry>(); foreach(var h in team0) tm.Add(new HeroEntry{character=h.character,stats=h.stats,mods=h.mods,atkLv=h.atkLv,skillLv=h.skillLv,ultLv=h.ultLv,milestones=ms}); var r=BattleEngine.Simulate(st,tm,cfg,900+i); if(r.won) w++; rounds+=r.rounds; } return new[]{w*100/n, rounds/n}; };
+ var teams=new List<string[]>{ F5, new[]{"bartholomew","hildergrant","aurelian","kemmet","tezca"} };
+ foreach(var hid in new[]{"tezca","hildergrant","bartholomew","elden","durgan","caelum","aurelian","vesper","kemmet"}){ var t=new List<string>(A4); t.RemoveAt(hid=="bartholomew"?3:hid=="elden"||hid=="aurelian"?1:hid=="tezca"?1:0); t.Add(hid); teams.Add(t.ToArray()); }
+ var mst=starlit[15];
+ foreach(var ids in teams){
+  var team0=Team(ids,"MAX"); int L=mst.level;
+  while(mst.level<150 && RateMs(mst,team0,0,40)[0]>55) mst.level+=2; while(mst.level>5 && RateMs(mst,team0,0,40)[0]<45) mst.level--;
+  var r0=RateMs(mst,team0,0,200); var r3=RateMs(mst,team0,3,200);
+  int baseL=mst.level; while(mst.level<400 && RateMs(mst,team0,3,60)[0]>=50) mst.level+=2;
+  Console.WriteLine(string.Join(",",ids).PadRight(46)+" lv"+baseL+"  none "+r0[0]+"% ("+r0[1]+" rounds)  all three "+r3[0]+"% ("+r3[1]+" rounds)  +"+(r3[0]-r0[0])+"   same 50% at lv"+mst.level+" (enemies +"+((mst.level-baseL)*100/baseL)+"%)");
+  mst.level=L; }
+}
 // campaign: the starters (minus Reyn) plus the beginner 4-star with his signature, growing as a real player would
 // campaigntune: finds each new stage's level so the expected team wins ~90% (bosses ~75%)
 // bannertrial: the Dawnfeather trial team (guests at Trials.Level with signatures, move level 3) on its stage, by stage id
