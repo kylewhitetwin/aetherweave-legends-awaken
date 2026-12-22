@@ -483,12 +483,18 @@ namespace Aetherweave
             }
             var tags = Widgets.Row(head, 38, 10);
             // element and class in their icons' colours, as in the hero search bar
-            UI.Tag(tags, ElementInfo.Name(c.element), HeroFilter.ElementColor(c.element));
+            // element, class and personality open a pop-up that explains them (owner, 22 Dec 2026)
+            var hc = c;
+            var elTag = UI.Tag(tags, ElementInfo.Name(c.element), HeroFilter.ElementColor(c.element));
+            HeroInfoPopups.Tappable(elTag, ElementInfo.Name(c.element), () => HeroInfoPopups.ShowElement(hc));
             var classTag = UI.Tag(tags, ClassInfo.Name(c.Class), HeroFilter.ClassColor(ClassInfo.Archetype(c.Class)));
             if (c.Class == Role.Specialist) classTag.text = HeroFilter.ClassMarkup(ClassInfo.Archetype(c.Class));
+            HeroInfoPopups.Tappable(classTag, ClassInfo.Name(c.Class), () => HeroInfoPopups.ShowClass(hc));
             UI.Tag(tags, c.weapon);
             if (tight) tags = Widgets.Row(head, 38, 10);
-            UI.PersonalityIcon(tags, c.personality, 36); UI.Tag(tags, c.personality + " · " + PersonalityInfo.Describe(c.personality));
+            UI.PersonalityIcon(tags, c.personality, 36);
+            string persLabel = c.personality + " · " + PersonalityInfo.Describe(c.personality);
+            HeroInfoPopups.Tappable(UI.Tag(tags, persLabel), persLabel, () => HeroInfoPopups.ShowPersonality(hc));
             if (own) UI.Tag(tags, "Power " + Game.Power(c.id).ToString("N0")); else UI.Tag(tags, "Not recruited", UI.Red);
             var q = UI.Text(head, "“" + c.quote + "”", 28, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Italic);
             UI.Size(q, -1, 46);
