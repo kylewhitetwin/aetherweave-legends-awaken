@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -76,8 +77,8 @@ namespace Aetherweave
         // the parchment texture (made once a run, at the size the graphics setting allows)
         // ---------------------------------------------------------------------
 
-        static Texture2D parchTex, parchBack;
-        static int parchQuality = -1, parchMask = -1;
+        [AutoStaticsCleanup] static Texture2D parchTex, parchBack;
+        [AutoStaticsCleanup] static int parchQuality = -1, parchMask = -1;
         Material mapMaterial;
 
         static readonly Color32 Ink = new Color32(58, 36, 22, 255);

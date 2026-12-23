@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -12,7 +13,7 @@ namespace Aetherweave
     /// Tonatitlan, then mountain ridges, a smoking volcano and the morning sky. Fighters stand at x -7..7, z -2.5..3;
     /// x -8..8, z -3..4 is kept clear. Static scenery is merged into one mesh per material to keep draw calls low.
     /// The camera's far clip must reach about 600 m to see the sky card.</summary>
-    public class CourtyardStage
+    public partial class CourtyardStage
     {
         /// <summary>The directional key light (its own GameObject under root).</summary>
         public Light Sun;
@@ -644,7 +645,7 @@ namespace Aetherweave
             return x - Mathf.Floor(x);
         }
 
-        static Texture2D flameTex, dotTex;
+        [AutoStaticsCleanup] static Texture2D flameTex, dotTex;
 
         /// <summary>A soft teardrop flame (64 × 128, made once): white-hot core → yellow → orange toward the edges,
         /// alpha fading softly at the sides, the round foot and the pointed tip.</summary>

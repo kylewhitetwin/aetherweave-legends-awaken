@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -23,9 +24,9 @@ namespace Aetherweave
     /// ends. Ducking is driven by the line starting and ending, not by listening to the audio. Phone speakers at about
     /// half volume are the reference: every word should be clear over the music at game level.
     /// </summary>
-    public class AudioManager : MonoBehaviour
+    public partial class AudioManager : MonoBehaviour
     {
-        public static AudioManager I { get; private set; }
+        [AutoStaticsCleanup] public static AudioManager I { get; private set; }
         AudioSource musicA, musicB;
         readonly List<AudioSource> pool = new List<AudioSource>();
         MusicTrack current = MusicTrack.None;

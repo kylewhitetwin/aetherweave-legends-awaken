@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -17,10 +18,10 @@ namespace Aetherweave.EditorTools
         const string Root = "Assets/Aetherweave";
         const string ContentPath = Root + "/Content/default_content.json";
 
-        static EventPlan.Plan plan;
-        static int idea, view;
-        static bool idTyped, showNames, showScenes = true;
-        static Vector2 scroll;
+        [NoAutoStaticsCleanup] static EventPlan.Plan plan;
+        [NoAutoStaticsCleanup] static int idea, view;
+        [NoAutoStaticsCleanup] static bool idTyped, showNames, showScenes = true;
+        [NoAutoStaticsCleanup] static Vector2 scroll;
 
         /// <summary>Returns an event to open in the Events tab, or null.</summary>
         public static EventData GUI(GameDatabase db, EventData current)
@@ -230,8 +231,8 @@ namespace Aetherweave.EditorTools
             return edit ? x : null;
         }
 
-        static EventData picked, tested;
-        static readonly List<string[]> levels = new List<string[]>();
+        [NoAutoStaticsCleanup] static EventData picked, tested;
+        [NoAutoStaticsCleanup] static readonly List<string[]> levels = new List<string[]>();
 
         /// <summary>Plays every battle many times with the starting team and shows the hero level each one needs, beside Dawnfeather's.</summary>
         static void Difficulty(GameDatabase db, EventData x, EventData dawn)

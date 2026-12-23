@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -13,7 +14,7 @@ namespace Aetherweave
     {
         class TownKeeper { public string kind, room, citizen, title, night; public string[] day; public string lookA, textA, lookB, textB; }
 
-        static readonly Dictionary<string, TownKeeper> TownKeepers = new Dictionary<string, TownKeeper>
+        [NoAutoStaticsCleanup] static readonly Dictionary<string, TownKeeper> TownKeepers = new Dictionary<string, TownKeeper>
         {
             // west
             { "town_tortilla", new TownKeeper { room = "The Tortilla Shop", citizen = "farmer_deer", title = "Tortilla maker",

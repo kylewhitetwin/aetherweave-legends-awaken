@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 
 namespace Aetherweave
@@ -33,7 +34,7 @@ namespace Aetherweave
                 secret = secret, journal = new[] { j1, j2, j3 } };
         }
 
-        static readonly Dictionary<string, Profile> All = new Dictionary<string, Profile>
+        [NoAutoStaticsCleanup] static readonly Dictionary<string, Profile> All = new Dictionary<string, Profile>
         {
             { "kemmet", P("Jackal",
                 "Older than the city (looks about 30)",

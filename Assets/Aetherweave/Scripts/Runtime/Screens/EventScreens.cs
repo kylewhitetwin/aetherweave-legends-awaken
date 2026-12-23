@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -146,9 +147,9 @@ namespace Aetherweave
     }
 
     /// <summary>One event: Event Story, Event Store and the mini-game.</summary>
-    public class EventScreen : GameScreen
+    public partial class EventScreen : GameScreen
     {
-        public static int StartTab;
+        [AutoStaticsCleanup] public static int StartTab;
         readonly EventData e;
         int tab;
         static readonly string[] Tabs = { "Event Story", "Event Store", "Mini-game" };

@@ -233,7 +233,7 @@ namespace Aetherweave.EditorTools
                 refs.litEmit = Template("AW_LitEmit", lit, m =>
                 {
                     m.SetColor("_EmissionColor", new Color(1f, 0.6f, 0.3f));
-                    m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+                    m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeIndirectEmission;
                     m.EnableKeyword("_EMISSION");
                 });
                 var water = Shader.Find("Aetherweave/WaterURP");

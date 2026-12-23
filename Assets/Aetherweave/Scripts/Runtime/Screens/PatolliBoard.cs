@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -34,8 +35,8 @@ namespace Aetherweave
         readonly List<Tile> tiles = new List<Tile>();
         Tile TileAt(int node) { foreach (var t in tiles) if (t.node == node) return t; return null; }
 
-        static int tokenAt = -1;          // the square Tezca stands on (kept for the session, per event)
-        static string tokenEvent;
+        [AutoStaticsCleanup] static int tokenAt = -1;          // the square Tezca stands on (kept for the session, per event)
+        [AutoStaticsCleanup] static string tokenEvent;
         Transform token;
         int tokenNode = -1;
         float tokenShown;

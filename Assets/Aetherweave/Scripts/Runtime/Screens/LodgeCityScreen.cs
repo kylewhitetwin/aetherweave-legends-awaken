@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -247,7 +248,7 @@ namespace Aetherweave
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.fieldOfView = 64f; cam.nearClipPlane = 0.08f; cam.farClipPlane = 2300f;   // the lake reaches ~820 m out, the sky 1150 m; from Bram's yard (~500 m west) the far side of the sky is ~1650 m away
             renderState = RenderKit.SceneState.Capture(cam);
-            sceneLight = Object.FindFirstObjectByType<Light>();
+            sceneLight = Object.FindAnyObjectByType<Light>();
             if (sceneLight != null) { sceneLightIntensity = sceneLight.intensity; sceneLight.intensity = 0f; }
             pixelLights = QualitySettings.pixelLightCount;
             shadowRes = QualitySettings.shadowResolution;
@@ -1904,7 +1905,7 @@ namespace Aetherweave
         class Hangout { public string id; public bool night; public string[] members; public Vector3[] at; public float[] face; public Vector3 centre; public HangLine[] lines; }
 
         // DRAFT lines, sent to the owner for approval (19 Dec); change them here
-        static readonly Hangout[] Hangouts =
+        [NoAutoStaticsCleanup] static readonly Hangout[] Hangouts =
         {
             new Hangout { id = "garden", night = false, members = new[] { "rowan", "lumen" },
                 at = new[] { new Vector3(-12f, 0f, 2.8f), new Vector3(-10.2f, 0f, 2.3f) }, face = new[] { 90f, -90f }, centre = new Vector3(-11.1f, 0f, 2.5f),
@@ -3460,9 +3461,9 @@ namespace Aetherweave
     }
 
     /// <summary>Textures for the city, made in code and tileable: stone, flagstones, plaster, carved fret, wood, cloth, water.</summary>
-    public static class CityTex
+    public static partial class CityTex
     {
-        static Texture2D stone, flag, plaster, fret, wood, cloth, water, wheel;
+        [AutoStaticsCleanup] static Texture2D stone, flag, plaster, fret, wood, cloth, water, wheel;
         static readonly Texture2D[] stripes = new Texture2D[3];
 
         static Texture2D Make(int size, Func<int, int, Color> f)
@@ -3492,9 +3493,9 @@ namespace Aetherweave
 
         static Color Grey(float v) { return new Color(v, v, v, 1f); }
 
-        static readonly Dictionary<string, Texture2D> loaded = new Dictionary<string, Texture2D>();
+        [AutoStaticsCleanup] static readonly Dictionary<string, Texture2D> loaded = new Dictionary<string, Texture2D>();
 
-        static readonly Dictionary<string, Texture2D> loadedNormals = new Dictionary<string, Texture2D>();
+        [AutoStaticsCleanup] static readonly Dictionary<string, Texture2D> loadedNormals = new Dictionary<string, Texture2D>();
 
         /// <summary>The normal map Aetherweave > Graphics made from tex_&lt;name&gt; (Resources/Textures/Lodge3D/nrm_&lt;name&gt;.png), or null.</summary>
         public static Texture2D LoadNormal(string name)
@@ -3529,7 +3530,7 @@ namespace Aetherweave
             return t;
         }
 
-        static Texture2D frond, vine, picado, note, glint, card;
+        [AutoStaticsCleanup] static Texture2D frond, vine, picado, note, glint, card;
 
         /// <summary>A fan of long leaves rising from the bottom centre (plants are three of these crossed).</summary>
         public static Texture2D Frond()
@@ -3769,7 +3770,7 @@ namespace Aetherweave
             return figures[kind];
         }
 
-        static Texture2D mapBoard;
+        [AutoStaticsCleanup] static Texture2D mapBoard;
 
         /// <summary>The map board's painting: parchment, canals, the palace, the courtyard, the causeway and the temple.</summary>
         public static Texture2D MapBoard()

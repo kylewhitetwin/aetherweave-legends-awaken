@@ -1,7 +1,7 @@
 // Compile-only stubs for the rendering API used by RenderKit and GraphicsSetup (built-in and, with AW_URP, URP).
 using System;
 using System.Collections.Generic;
-namespace UnityEngine { public enum MaterialGlobalIlluminationFlags{None=0,RealtimeEmissive=1,BakedEmissive=2,EmissiveIsBlack=4}
+namespace UnityEngine { public enum MaterialGlobalIlluminationFlags{None=0,RealtimeEmissive=1,RealtimeIndirectEmission=1,BakedEmissive=2,EmissiveIsBlack=4}
 public enum CubemapFace{Unknown=-1,PositiveX,NegativeX,PositiveY,NegativeY,PositiveZ,NegativeZ}
 public class Cubemap:Texture{ public Cubemap(int w,TextureFormat f,bool mip){} public void SetPixels(Color[] c,CubemapFace f){} public void Apply(bool m){} } }
 namespace UnityEngine.Rendering {

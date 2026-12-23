@@ -617,7 +617,7 @@ namespace Aetherweave
             cam.fieldOfView = 50f; cam.nearClipPlane = 0.1f; cam.farClipPlane = 300f;
 
             // the scene's own light is dimmed while the arena is up; the arena brings its own sun or moon
-            sceneLight = Object.FindFirstObjectByType<Light>();
+            sceneLight = Object.FindAnyObjectByType<Light>();
             if (sceneLight != null) { sceneLightIntensity = sceneLight.intensity; sceneLight.intensity = 0f; }
             renderState = RenderKit.SceneState.Capture(cam);
             RenderKit.CameraFX(cam, ProtoSettings.Quality, false);

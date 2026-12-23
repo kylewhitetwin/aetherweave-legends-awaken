@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,9 +15,9 @@ namespace Aetherweave
     ///  3.7-4.0  the title's own animation (TitleFX) starts and "Tap to begin" appears
     /// Built from the painting with masks, light and the art's own scale and pivot: no extra art.
     /// </summary>
-    public class TitleIntro : MonoBehaviour
+    public partial class TitleIntro : MonoBehaviour
     {
-        public static bool Shown;   // once per launch
+        [AutoStaticsCleanup] public static bool Shown;   // once per launch
         public const float Length = 4f;
 
         // the sun-stone in the painting (fractions of the picture, 0,0 = bottom left) and its ring sizes (fraction of width);
@@ -37,7 +38,7 @@ namespace Aetherweave
         readonly List<Image> rings = new List<Image>();
         readonly List<Image> spots = new List<Image>();
         int soundStep;
-        static Sprite ringSprite;
+        [AutoStaticsCleanup] static Sprite ringSprite;
 
         public bool Done { get { return done; } }
         /// <summary>0 while the intro plays, rising to 1 over its last half second (for "Tap to begin").</summary>

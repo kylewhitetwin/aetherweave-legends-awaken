@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -172,7 +173,7 @@ namespace Aetherweave
 
         // ---------- weapon trails ----------
 
-        static Mesh swingArc;
+        [AutoStaticsCleanup] static Mesh swingArc;
         /// <summary>A 130° ribbon of light, brightest along its middle and fading at the tail.</summary>
         static Mesh SwingArc()
         {
@@ -225,7 +226,7 @@ namespace Aetherweave
 
         // ---------- impact frames ----------
 
-        static Sprite crackSprite;
+        [AutoStaticsCleanup] static Sprite crackSprite;
         /// <summary>White cracks spreading from a point, drawn once in code.</summary>
         static Sprite Crack()
         {

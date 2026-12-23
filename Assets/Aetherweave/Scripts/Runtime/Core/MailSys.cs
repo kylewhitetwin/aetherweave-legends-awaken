@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -38,7 +39,7 @@ namespace Aetherweave
     /// </summary>
     public static class MailSys
     {
-        public static readonly MailDef[] BuiltIn =
+        [NoAutoStaticsCleanup] public static readonly MailDef[] BuiltIn =
         {
             new MailDef
             {

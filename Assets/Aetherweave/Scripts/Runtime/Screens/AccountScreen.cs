@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,9 +7,9 @@ using UnityEngine.UI;
 namespace Aetherweave
 {
     /// <summary>Account: profile, inventory, records and settings.</summary>
-    public class AccountScreen : GameScreen
+    public partial class AccountScreen : GameScreen
     {
-        public static int StartTab;
+        [AutoStaticsCleanup] public static int StartTab;
         int tab;
         static readonly string[] Tabs = { "Profile", "Inventory", "Records", "Settings" };
 
@@ -373,7 +374,7 @@ namespace Aetherweave
             return null;
         }
 
-        static int invTab;
+        [AutoStaticsCleanup] static int invTab;
         static readonly string[] InvTabs = { "Items", "Weapons", "Relics" };
 
         void Inventory(RectTransform content)

@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,12 +9,12 @@ namespace Aetherweave
     /// Pitch comes from each hero's voicePitch (Character Lab); rhythm, rasp and growl come from their personality.
     /// Played on the AudioManager's voice channel (Settings > Voices volume).
     /// </summary>
-    public static class Voice
+    public static partial class Voice
     {
         const int Rate = 22050;
         const int CacheSize = 48;
-        static readonly Dictionary<string, AudioClip> cache = new Dictionary<string, AudioClip>();
-        static readonly List<string> order = new List<string>();
+        [AutoStaticsCleanup] static readonly Dictionary<string, AudioClip> cache = new Dictionary<string, AudioClip>();
+        [AutoStaticsCleanup] static readonly List<string> order = new List<string>();
 
         /// <summary>The hero's voice: voicePitch sets the pitch and body size, personality sets the manner.</summary>
         public static VoiceProfile Profile(CharacterData c, float pitchMul = 1f)

@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,11 +8,11 @@ namespace Aetherweave
     /// Sun Temple Relic ornaments drawn from code: sun-disc medallions, red gem notification dots, woven red pennants,
     /// obsidian tablets and the turquoise aether thread. Motion stops when Settings > Battery saver is on (the reduced-motion path).
     /// </summary>
-    public static class Relic
+    public static partial class Relic
     {
         static bool Still { get { return Settings.BatterySaver; } }
 
-        static Sprite shimmerBand;
+        [AutoStaticsCleanup] static Sprite shimmerBand;
         /// <summary>A soft vertical band: clear at the edges, brightest in the middle.</summary>
         internal static Sprite ShimmerBand()
         {
@@ -253,7 +254,7 @@ namespace Aetherweave
     }
 
     /// <summary>Little stars that wink in and out around a featured item, drifting up as they fade. Hidden on Battery saver.</summary>
-    public class RelicSparkles : MonoBehaviour
+    public partial class RelicSparkles : MonoBehaviour
     {
         public RectTransform follow;
         public int count = 12;
@@ -274,7 +275,7 @@ namespace Aetherweave
             }
         }
 
-        static Sprite glint;
+        [AutoStaticsCleanup] static Sprite glint;
         /// <summary>A four-pointed glint: two thin crossing rays with a soft bright core.</summary>
         static Sprite Glint()
         {

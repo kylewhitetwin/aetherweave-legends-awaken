@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -18,8 +19,8 @@ namespace Aetherweave
 
         public struct BathVisit { public int from, to, slot; }
 
-        static Dictionary<string, BathVisit> bathDay;
-        static int bathDayKey = -1, bathRosterCount = -1;
+        [AutoStaticsCleanup] static Dictionary<string, BathVisit> bathDay;
+        [AutoStaticsCleanup] static int bathDayKey = -1, bathRosterCount = -1;
 
         // places in the pool for bathers, standing waist-deep on its floor (owner, 20 Dec: in the water, not round it); the
         // regulars have their own (Kesh at x 26 and Durgan at x 34, also in the water). The pool: x 23.8..36.2, z -130.2..-125.6.

@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -17,7 +18,7 @@ namespace Aetherweave
         }
 
         /// <summary>The unlock order. Stages are campaign stage ids; clearing the stage opens the feature.</summary>
-        public static readonly Rule[] Rules =
+        [NoAutoStaticsCleanup] public static readonly Rule[] Rules =
         {
             new Rule { feature = Feature.LevelUp, stage = "1-1", name = "Level up", icon = "heroes", desc = "Feed heroes dishes like Atole, or Train them with gold, on the hero page's Stats tab." },
             new Rule { feature = Feature.Summon, stage = "1-2", name = "Summon", icon = "summon", scene = "tut_summon", desc = "Call new heroes on the banners. Your first ten summons are free." },
@@ -135,7 +136,7 @@ namespace Aetherweave
     /// 4-star the player picked) and the free Fangforge summon (that 4-star's signature weapon).
     /// The guided steps on screen live in TutorialCoach.
     /// </summary>
-    public static class Tutorial
+    public static partial class Tutorial
     {
         public const int Version = 1;
 
@@ -256,7 +257,7 @@ namespace Aetherweave
         }
 
         /// <summary>Guidance notices from game code (equipping, summoning) for the coach.</summary>
-        public static event Action<string> Signalled;
+        [AutoStaticsCleanup] public static event Action<string> Signalled;
         public static void Signal(string name) { if (Signalled != null) Signalled(name); }
     }
 }

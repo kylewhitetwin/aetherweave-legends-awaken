@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,9 +7,9 @@ using UnityEngine.UI;
 namespace Aetherweave
 {
     /// <summary>The Wild Bazaar: daily deals, summon tickets, supplies, currency exchange and the Totem Hall.</summary>
-    public class ShopScreen : GameScreen
+    public partial class ShopScreen : GameScreen
     {
-        static AudioClip shopClip;
+        [AutoStaticsCleanup] static AudioClip shopClip;
         /// <summary>The shop's own music: the Game Database's Shop Music, else Resources/Music/shop (kept out of git), else the home music.</summary>
         public override AudioClip MusicClip
         {
@@ -19,9 +20,9 @@ namespace Aetherweave
                 return shopClip;
             }
         }
-        static ShopSection section = ShopSection.Deals;
+        [AutoStaticsCleanup] static ShopSection section = ShopSection.Deals;
         /// <summary>Set before navigating here to open a section.</summary>
-        public static ShopSection StartSection = (ShopSection)(-1);
+        [AutoStaticsCleanup] public static ShopSection StartSection = (ShopSection)(-1);
         static readonly ShopSection[] Order = { ShopSection.Deals, ShopSection.Summoning, ShopSection.TotemHall, ShopSection.Supplies, ShopSection.Exchange, ShopSection.Tianguis };
         static readonly string[] SectionNames = { "Daily Deals", "Armory", "Summoning", "Supplies", "Exchange", "Totem Hall", "Tianguis" };
         static readonly string[] SectionIcons = { "shop_deals", "shop_armory", "shop_summoning", "shop_supplies", "shop_exchange", "shop_totems", "shop_supplies" };
@@ -120,7 +121,7 @@ namespace Aetherweave
             else SayLine(cfg);
         }
 
-        static string pendingLine;
+        [AutoStaticsCleanup] static string pendingLine;
 
         /// <summary>The hero running the open counter: its own keeper, else the main shopkeeper.</summary>
         CharacterData KeeperOf(ShopConfig cfg)

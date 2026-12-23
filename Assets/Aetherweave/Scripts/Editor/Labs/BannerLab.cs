@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -22,13 +23,13 @@ namespace Aetherweave.EditorTools
         static readonly string[] Emotions = { "neutral", "happy", "serious", "surprised", "angry", "sad", "embarrassed", "confused" };
         static readonly string[] Sides = { "full_l", "full_r", "bust_l", "bust_r" };
 
-        static int heroIdx;
-        static Vector2 checkScroll;
-        static string importLog = "";
+        [NoAutoStaticsCleanup] static int heroIdx;
+        [NoAutoStaticsCleanup] static Vector2 checkScroll;
+        [NoAutoStaticsCleanup] static string importLog = "";
         // new signature weapon form
-        static string wName = "", wBestFor = "";
-        static WeaponType wType = WeaponType.Staff;
-        static int wAtk = 60;
+        [NoAutoStaticsCleanup] static string wName = "", wBestFor = "";
+        [NoAutoStaticsCleanup] static WeaponType wType = WeaponType.Staff;
+        [NoAutoStaticsCleanup] static int wAtk = 60;
 
         public static void GUI(GameDatabase db, GachaConfig cfg)
         {
@@ -442,7 +443,7 @@ namespace Aetherweave.EditorTools
 
         static string Q(string s) { return "\"" + (s ?? "").Replace("\\", "\\\\").Replace("\"", "\\\"") + "\""; }
 
-        static Dictionary<string, string> oldImages = new Dictionary<string, string>();
+        [NoAutoStaticsCleanup] static Dictionary<string, string> oldImages = new Dictionary<string, string>();
 
         static string ImageKey(Sprite s, string fallback)
         {

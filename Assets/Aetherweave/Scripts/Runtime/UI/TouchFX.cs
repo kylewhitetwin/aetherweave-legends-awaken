@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,10 +11,10 @@ namespace Aetherweave
     /// A gold ripple with a few sparkles wherever the screen is touched (or clicked).
     /// Lives on its own layer above everything else and never blocks input.
     /// </summary>
-    public class TapFX : MonoBehaviour
+    public partial class TapFX : MonoBehaviour
     {
         public RectTransform layer;
-        public static bool Enabled = true;
+        [AutoStaticsCleanup] public static bool Enabled = true;
 
         const float Life = 0.42f;
         const int Sparks = 5;

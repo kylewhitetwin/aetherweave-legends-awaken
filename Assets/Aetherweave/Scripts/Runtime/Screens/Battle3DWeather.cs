@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -191,7 +192,7 @@ namespace Aetherweave
             return m;
         }
 
-        static Texture2D paintedClouds;
+        [AutoStaticsCleanup] static Texture2D paintedClouds;
         /// <summary>Soft brushy cloud banks, painted in code: puffy tops, flat bases, light from above.</summary>
         static Texture2D PaintedClouds()
         {

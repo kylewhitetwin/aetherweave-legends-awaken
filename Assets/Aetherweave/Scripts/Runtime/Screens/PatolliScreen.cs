@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -21,7 +22,7 @@ namespace Aetherweave
         public override bool ShowTopBar { get { return false; } }
         public override AudioClip MusicClip { get { return Game.DB.CampaignMusic; } }
 
-        static bool openedThisSession;   // the full descent once a session, then a quick one
+        [AutoStaticsCleanup] static bool openedThisSession;   // the full descent once a session, then a quick one
 
         /// <summary>The event this map belongs to (owner, 21 Dec: moved from the Campaign to the event's missions as
         /// "Event map beta"; it still shows the campaign stages until its event plan is agreed).</summary>
@@ -97,7 +98,7 @@ namespace Aetherweave
             cam.backgroundColor = new Color32(12, 9, 7, 255);
             cam.fieldOfView = 42f; cam.nearClipPlane = 0.05f; cam.farClipPlane = 120f;
 
-            sceneLight = Object.FindFirstObjectByType<Light>();
+            sceneLight = Object.FindAnyObjectByType<Light>();
             if (sceneLight != null) { sceneLightIntensity = sceneLight.intensity; sceneLight.intensity = 0f; }
             renderState = RenderKit.SceneState.Capture(cam);
             RenderKit.CameraFX(cam, quality, false);
@@ -218,8 +219,8 @@ namespace Aetherweave
         class Fire { public Transform flame, glow; public Light light; public float seed, baseI; public Material coals; }
         readonly List<Fire> fires = new List<Fire>();
 
-        static Texture2D matTex;
-        static int matTexQ = -1;
+        [AutoStaticsCleanup] static Texture2D matTex;
+        [AutoStaticsCleanup] static int matTexQ = -1;
 
         void BuildRoom()
         {
@@ -313,7 +314,7 @@ namespace Aetherweave
         class Flag { public Transform t; public float seed; }
         readonly List<Flag> flags = new List<Flag>();
         readonly List<Transform> lanterns = new List<Transform>();
-        static Texture2D picadoTex;
+        [AutoStaticsCleanup] static Texture2D picadoTex;
 
         void BuildFestival()
         {

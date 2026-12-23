@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,9 +9,9 @@ namespace Aetherweave
     /// screen's left and "r" its right. They show his default outfit, so a hero in a costume keeps his front art.
     /// Loaded the first time they're asked for.
     /// </summary>
-    public static class SideArt
+    public static partial class SideArt
     {
-        static readonly Dictionary<string, Sprite> cache = new Dictionary<string, Sprite>();
+        [AutoStaticsCleanup] static readonly Dictionary<string, Sprite> cache = new Dictionary<string, Sprite>();
 
         public static Sprite Get(CharacterData c, bool bust, bool facingRight)
         {

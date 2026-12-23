@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -27,7 +28,7 @@ namespace Aetherweave
         }
 
         readonly Dictionary<View, ChibiView> chibis = new Dictionary<View, ChibiView>();
-        static int[] chibiTris;
+        [AutoStaticsCleanup] static int[] chibiTris;
 
         /// <summary>The chibi's idle height in world units (the card is 2.27 tall; chibis read a little bigger).</summary>
         const float ChibiHeight = 2.5f;

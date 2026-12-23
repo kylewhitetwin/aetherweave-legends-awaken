@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.IO;
 using System.IO.Compression;
@@ -13,11 +14,11 @@ namespace Aetherweave
     /// Device settings (not part of the save, so a restored backup keeps this phone's choices).
     /// Sound volumes stay in <see cref="AudioManager"/>.
     /// </summary>
-    public static class Settings
+    public static partial class Settings
     {
         const string P = "aw.set.";
-        static bool loaded, large, fps30, vibration = true, tapFx = true, notifications = true, ultVideos = true, headBob, battle3D = true, chibiBattle = true, reduceMotion, storyAuto;
-        static int storySpeed = 1;
+        [AutoStaticsCleanup] static bool loaded, large, fps30, vibration = true, tapFx = true, notifications = true, ultVideos = true, headBob, battle3D = true, chibiBattle = true, reduceMotion, storyAuto;
+        [AutoStaticsCleanup] static int storySpeed = 1;
 
         static void Load()
         {
@@ -66,11 +67,11 @@ namespace Aetherweave
         public static int LodgeQuality { get { Load(); return autoQuality ? DeviceTier.Level : lodgeQuality; } set { Load(); lodgeQuality = Mathf.Clamp(value, 0, 2); PlayerPrefs.SetInt(P + "lodgeQuality", lodgeQuality); AutoQuality = false; } }
         /// <summary>On (the default): the 3D Lodge, war room, event map and 3D battles use DeviceTier.Level. Off once a level is picked by hand.</summary>
         public static bool AutoQuality { get { Load(); return autoQuality; } set { Load(); autoQuality = value; PlayerPrefs.SetInt(P + "autoQuality", value ? 1 : 0); PlayerPrefs.Save(); } }
-        static bool autoQuality = true;
-        static int lodgeQuality = 1;
+        [AutoStaticsCleanup] static bool autoQuality = true;
+        [AutoStaticsCleanup] static int lodgeQuality = 1;
         /// <summary>Summon intros: 0 Always (default), 1 New heroes only, 2 Off (5-stars get the still splash instead).</summary>
         public static int SummonIntros { get { Load(); return summonIntros; } set { Load(); summonIntros = Mathf.Clamp(value, 0, 2); PlayerPrefs.SetInt(P + "summonIntros", summonIntros); PlayerPrefs.Save(); } }
-        static int summonIntros;
+        [AutoStaticsCleanup] static int summonIntros;
         public static bool HeadBob { get { Load(); return headBob; } set { Load(); headBob = value; Set("headBob", value); } }
         public static bool Notifications { get { Load(); return notifications; } set { Load(); notifications = value; Set("notifications", value); PhoneNotify.Init(); } }
 
@@ -84,9 +85,9 @@ namespace Aetherweave
     }
 
     /// <summary>Short vibrations on Android: a tick for buttons, a bump for hits, a strong buzz for 5-stars.</summary>
-    public static class Haptics
+    public static partial class Haptics
     {
-        static float last;
+        [AutoStaticsCleanup] static float last;
 
         public static void Tick() { Pulse(10, 50, 0.04f); }
         public static void Hit(bool crit) { Pulse(crit ? 35 : 16, crit ? 200 : 90, 0.07f); }
@@ -124,8 +125,8 @@ namespace Aetherweave
 #endif
         }
 #if UNITY_ANDROID
-        static AndroidJavaObject vibrator;
-        static int sdk;
+        [AutoStaticsCleanup] static AndroidJavaObject vibrator;
+        [AutoStaticsCleanup] static int sdk;
 #endif
     }
 

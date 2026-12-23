@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,11 +10,11 @@ namespace Aetherweave
     /// each ultimate video carries its own voice). A line of text plays its recording when it is one of the hero's tap lines
     /// or greetings; any other hero line is silent and shows the text blips. Clips load the first time they play.
     /// </summary>
-    public static class VoiceLines
+    public static partial class VoiceLines
     {
         public static readonly string[] Kinds = { "tap1", "tap2", "tap3", "tap4", "morning", "afternoon", "evening", "night", "summon", "skill", "hit", "ko", "win" };
-        static readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
-        static readonly Dictionary<string, float> lastHit = new Dictionary<string, float>();
+        [AutoStaticsCleanup] static readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
+        [AutoStaticsCleanup] static readonly Dictionary<string, float> lastHit = new Dictionary<string, float>();
 
         public static string Path(string heroId, string kind) { return "Voice/Lines/" + heroId + "/" + heroId + "_" + kind; }
 

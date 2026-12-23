@@ -1,4 +1,5 @@
 #pragma warning disable 0649
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -137,8 +138,8 @@ namespace Aetherweave.EditorTools
         public const string PrivateContent = Root + "/Private/Shifts/forms.json";
         /// <summary>Where private heroes' assets go, so hiding the Private folder takes them out of a build.</summary>
         const string PrivateData = Root + "/Private/Data";
-        static readonly HashSet<string> privateIds = new HashSet<string>();
-        static readonly List<JBanner> privateBanners = new List<JBanner>();
+        [NoAutoStaticsCleanup] static readonly HashSet<string> privateIds = new HashSet<string>();
+        [NoAutoStaticsCleanup] static readonly List<JBanner> privateBanners = new List<JBanner>();
 
         static void MergePrivate(JContent c)
         {

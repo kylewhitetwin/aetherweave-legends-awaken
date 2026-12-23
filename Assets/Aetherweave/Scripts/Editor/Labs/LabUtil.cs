@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
@@ -57,7 +58,7 @@ namespace Aetherweave.EditorTools
             EditorGUILayout.LabelField(title, EditorStyles.boldLabel);
         }
 
-        static GUIStyle wrap;
+        [NoAutoStaticsCleanup] static GUIStyle wrap;
         public static GUIStyle Wrap
         {
             get

@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -1443,7 +1444,7 @@ namespace Aetherweave
 
         /// <summary>Auto-plays a battle and also hands back the finished engine (the dungeon sim reads the heroes' HP from it).</summary>
         /// <summary>The formation simulated battles use (the balance sims set it from AW_FORM).</summary>
-        public static Formation SimFormation = Formation.ShieldWall;
+        [AutoStaticsCleanup] public static Formation SimFormation = Formation.ShieldWall;
 
         public static BattleSimResult Simulate(StageData stage, List<HeroEntry> team, BattleConfig cfg, int seed, out BattleEngine b, int maxTurns = 600)
         {

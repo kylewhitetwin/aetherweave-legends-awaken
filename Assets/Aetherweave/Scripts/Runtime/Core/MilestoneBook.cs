@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 
 namespace Aetherweave
@@ -16,7 +17,7 @@ namespace Aetherweave
             public string[] text = new string[3];
         }
 
-        static readonly Dictionary<string, Entry> book = new Dictionary<string, Entry>
+        [NoAutoStaticsCleanup] static readonly Dictionary<string, Entry> book = new Dictionary<string, Entry>
         {
             // batch 2: the 4-stars (rank 6, turning 5-star, full Ascension)
             { "kael", new Entry { passive = "One Cut", text = new[] {

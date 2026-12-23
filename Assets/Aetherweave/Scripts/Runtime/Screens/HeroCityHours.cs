@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 
 namespace Aetherweave
@@ -16,7 +17,7 @@ namespace Aetherweave
             public Entry(string id, int from, int to, string place, string outing) { this.id = id; this.from = from; this.to = to; this.place = place; this.outing = outing; }
         }
 
-        public static readonly Entry[] All =
+        [NoAutoStaticsCleanup] public static readonly Entry[] All =
         {
             new Entry("tezca", 17, 20, "Tezca's Room", "tezca_room"),
             new Entry("reyn", 21, 5, "Reyn's Camp", "reyn_camp"),

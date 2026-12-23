@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -930,7 +931,7 @@ namespace Aetherweave
         // reflections: a mirrored camera renders the scene for the shiny floors and water
         // =====================================================================
 
-        static Shader reflectShader; static bool reflectLooked;
+        [AutoStaticsCleanup] static Shader reflectShader; [AutoStaticsCleanup] static bool reflectLooked;
         static Shader ReflectShader
         {
             get
@@ -1009,9 +1010,9 @@ namespace Aetherweave
     }
 
     /// <summary>Small textures made from noise for the natural arenas (sand, grass, earth, bark, leaves, rock, clouds).</summary>
-    public static class ProtoTextures
+    public static partial class ProtoTextures
     {
-        static Texture2D sand, grass, dirt, bark, leaves, rock, cloud, puff, petal, streak;
+        [AutoStaticsCleanup] static Texture2D sand, grass, dirt, bark, leaves, rock, cloud, puff, petal, streak;
 
         static Texture2D Make(int size, System.Func<int, int, Color> f, bool alpha = false)
         {
@@ -1153,7 +1154,7 @@ namespace Aetherweave
             return petal;
         }
 
-        static Texture2D chevrons;
+        [AutoStaticsCleanup] static Texture2D chevrons;
 
         /// <summary>Gold chevrons pointing along the texture (for the aim line on the floor).</summary>
         public static Texture2D Chevrons()

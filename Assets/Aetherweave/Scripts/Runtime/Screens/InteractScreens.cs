@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -37,7 +38,7 @@ namespace Aetherweave
     }
 
     /// <summary>A cosy room with one hero. Tap them for daily hearts, give treats, read their stories.</summary>
-    public class InteractRoomScreen : GameScreen
+    public partial class InteractRoomScreen : GameScreen
     {
         public override AudioClip MusicClip { get { return Game.DB.LodgeMusic; } }
         readonly CharacterData c;
@@ -199,7 +200,7 @@ namespace Aetherweave
         // ---------- gifts ----------
 
         enum Gift { Treat, Gold }   // Wild Tonics are EXP only
-        static Gift pick = Gift.Treat;   // the picked gift, kept between heroes
+        [AutoStaticsCleanup] static Gift pick = Gift.Treat;   // the picked gift, kept between heroes
 
         static int Have(Gift g) { return g == Gift.Treat ? Game.Save.treats : Game.Save.gold; }
         static bool CanGive(Gift g) { return g == Gift.Gold ? Game.Save.gold >= Game.DB.giftCost : Have(g) > 0; }

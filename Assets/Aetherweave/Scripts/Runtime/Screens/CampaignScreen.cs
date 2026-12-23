@@ -1,10 +1,11 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public class CampaignScreen : GameScreen
+    public partial class CampaignScreen : GameScreen
     {
         public override AudioClip MusicClip { get { return Game.DB.CampaignMusic; } }
 
@@ -60,11 +61,11 @@ namespace Aetherweave
             }));
         }
 
-        public static bool playIntro = true;
+        [AutoStaticsCleanup] public static bool playIntro = true;
 
         /// <summary>Set when a stage is started from a 3D campaign screen (the war room or the patolli board); the game's
         /// "back to the Campaign" then goes back there. Cleared on leaving it yourself or going anywhere but a battle.</summary>
-        public static ScreenId Return3D = ScreenId.Campaign, Return3DFor = ScreenId.Campaign;
+        [AutoStaticsCleanup] public static ScreenId Return3D = ScreenId.Campaign, Return3DFor = ScreenId.Campaign;
 
         /// <summary>From now until you go elsewhere, the game's way back to <paramref name="from"/> leads to <paramref name="map"/>.</summary>
         public static void ReturnTo(ScreenId map, ScreenId from) { Return3D = map; Return3DFor = from; }

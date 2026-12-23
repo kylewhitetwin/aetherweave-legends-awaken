@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -22,7 +23,7 @@ namespace Aetherweave
             new Vector2(0.70f, 0.27f),   // IV  Wyrmroot Hollows: the southern highlands
             new Vector2(0.89f, 0.16f),   // V   Loom of Night: the far southern tip
         };
-        static bool[] chapterOpen = { true, false, false, false, false };
+        [AutoStaticsCleanup] static bool[] chapterOpen = { true, false, false, false, false };
 
         /// <summary>The nearest chapter region and how far inside it this point is (0 at a border).</summary>
         static int Region(float u, float v, out float margin)

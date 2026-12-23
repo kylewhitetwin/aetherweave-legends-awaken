@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,7 +7,7 @@ using UnityEngine.UI;
 namespace Aetherweave
 {
     /// <summary>Presents a <see cref="BattleEngine"/>: standees, HP and energy bars, targeting, actions, effects and cut-ins.</summary>
-    public class BattleScreen : GameScreen
+    public partial class BattleScreen : GameScreen
     {
         class UnitView
         {
@@ -30,7 +31,7 @@ namespace Aetherweave
             public float moteClock;
         }
 
-        static bool auto, fast;
+        [AutoStaticsCleanup] static bool auto, fast;
         readonly StageData stage;
         BattleEngine eng;
         RectTransform field, units, fx, dock, timeline;

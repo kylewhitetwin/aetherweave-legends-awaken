@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -37,7 +38,7 @@ namespace Aetherweave
             name = place = when = null; return false;
         }
 
-        static readonly Outing[] Outings =
+        [NoAutoStaticsCleanup] static readonly Outing[] Outings =
         {
             new Outing { id = "tavern", name = "Share a meal at the tavern", place = "The Tavern", you = new Vector3(37f, 0f, 15.0f), youFace = 0f, him = new Vector3(37f, 0f, 17.6f), hisFace = 180f },
             new Outing { id = "canoe", name = "Canoe out to the chinampa fields", place = "Chinampa Fields", you = new Vector3(200.05f - EastCut, -1.45f, -16.2f), youFace = 90f, him = new Vector3(201.95f - EastCut, -1.45f, -16.2f), hisFace = -90f },   // both in a canoe off the fields' landing (InviteBoat)
@@ -103,7 +104,7 @@ namespace Aetherweave
 
         /// <summary>The approved scenes: hero id, then outing id, then the lines (narration has no speaker).
         /// Empty until the owner approves each batch; a hero with no scenes can't be invited yet.</summary>
-        static readonly Dictionary<string, Dictionary<string, HangLine[]>> InviteScenes = BuildInviteScenes();   // LodgeInviteScenes.cs
+        [NoAutoStaticsCleanup] static readonly Dictionary<string, Dictionary<string, HangLine[]>> InviteScenes = BuildInviteScenes();   // LodgeInviteScenes.cs
 
         static string InviteKey { get { return "aw.lodge3d.invite." + DateTime.Now.ToString("yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture); } }
         static bool InvitedToday { get { return !TestMode.On && PlayerPrefs.HasKey(InviteKey); } }   // TEST MODE (remove before release): no daily invitation limit

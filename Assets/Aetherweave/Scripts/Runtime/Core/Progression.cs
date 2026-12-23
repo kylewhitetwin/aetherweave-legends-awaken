@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,7 +6,7 @@ using UnityEngine;
 namespace Aetherweave
 {
     /// <summary>Hero ascension with Totems: duplicates and the Totem Hall give Totems, Totems buy ranks.</summary>
-    public static class Ascension
+    public static partial class Ascension
     {
         static GachaConfig Cfg { get { return Game.DB.gacha; } }
 
@@ -40,7 +41,7 @@ namespace Aetherweave
 
         /// <summary>The Totem Hall exchange (owner, 22 Dec): spare Totems for tickets, Fang Crystals and Honey Treats.</summary>
         public class Trade { public int rarity, cost; public ShopItemKind gives; public string label; }
-        public static readonly Trade[] Trades =
+        [NoAutoStaticsCleanup] public static readonly Trade[] Trades =
         {
             new Trade { rarity = 5, cost = 10, gives = ShopItemKind.SummonTicket, label = "Summon Ticket" },
             new Trade { rarity = 4, cost = 20, gives = ShopItemKind.SummonTicket, label = "Summon Ticket" },
@@ -114,7 +115,7 @@ namespace Aetherweave
         }
 
         /// <summary>Set by Ascend when the last rank of a tier turned the hero into the next star (the new tier), else 0.</summary>
-        public static int LastStarUp;
+        [AutoStaticsCleanup] public static int LastStarUp;
 
         /// <summary>Checks the next rank. Uses the hero's own Totems first, then general Totems of the hero's current star tier.</summary>
         public static bool CanAscend(CharacterData c, out int cost, out string why)

@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -38,7 +39,7 @@ namespace Aetherweave
         readonly List<Hex> hexes = new List<Hex>();
         Hex HexFor(int index) { foreach (var h in hexes) if (h.index == index) return h; return null; }
 
-        static int tokenAt = -1;               // the stage index Tezca stands on (kept for the session)
+        [AutoStaticsCleanup] static int tokenAt = -1;               // the stage index Tezca stands on (kept for the session)
         Transform token;
         float tokenShown;                      // 0..1: drops in once the land has risen
         readonly List<int> hops = new List<int>();

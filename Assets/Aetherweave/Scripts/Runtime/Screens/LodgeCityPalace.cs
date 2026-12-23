@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -1310,10 +1311,10 @@ namespace Aetherweave
 
     /// <summary>Code-made textures for the palace (placeholders until the artist's tex_* versions exist):
     /// painted murals in the city's colours, a chiselled-away panel, painted beams, a lattice and a map.</summary>
-    public static class PalaceTex
+    public static partial class PalaceTex
     {
-        static readonly Dictionary<int, Texture2D> murals = new Dictionary<int, Texture2D>();
-        static Texture2D beam, lattice, map, jaguar, target, sketch, relief;
+        [AutoStaticsCleanup] static readonly Dictionary<int, Texture2D> murals = new Dictionary<int, Texture2D>();
+        [AutoStaticsCleanup] static Texture2D beam, lattice, map, jaguar, target, sketch, relief;
 
         static Color32 Px(Color c) { return c; }
 

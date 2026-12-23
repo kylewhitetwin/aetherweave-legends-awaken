@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -11,7 +12,7 @@ namespace Aetherweave
     /// In the 3D Lodge they walk the city by role; in story scenes a line whose speaker is a citizen's name
     /// ("Puma Soldier") shows them on the stage. The four citizen children are dusty from street play on purpose.
     /// </summary>
-    public static class Citizens
+    public static partial class Citizens
     {
         public class Type
         {
@@ -27,7 +28,7 @@ namespace Aetherweave
             return new Type { key = key, name = name, role = role, height = height, pitch = pitch, manner = manner, female = female, child = child, family = family };
         }
 
-        public static readonly Type[] All =
+        [NoAutoStaticsCleanup] public static readonly Type[] All =
         {
             T("soldier_puma", "Puma Soldier", CitizenRole.Soldier, 1.9f, 0.78f, Personality.Honorable),
             T("soldier_coyote", "Coyote Soldier", CitizenRole.Soldier, 1.85f, 0.85f, Personality.Brooding),
@@ -91,7 +92,7 @@ namespace Aetherweave
             return l;
         }
 
-        static readonly Dictionary<string, Sprite> full = new Dictionary<string, Sprite>(), portraits = new Dictionary<string, Sprite>();
+        [AutoStaticsCleanup] static readonly Dictionary<string, Sprite> full = new Dictionary<string, Sprite>(), portraits = new Dictionary<string, Sprite>();
 
         /// <summary>The full body, cut out (loaded once).</summary>
         public static Sprite Full(string key)
@@ -109,7 +110,7 @@ namespace Aetherweave
             return s;
         }
 
-        static readonly Dictionary<string, CharacterData> voices = new Dictionary<string, CharacterData>();
+        [AutoStaticsCleanup] static readonly Dictionary<string, CharacterData> voices = new Dictionary<string, CharacterData>();
 
         /// <summary>A stand-in for the babble voice (pitch and manner); not a hero, never in the database.</summary>
         public static CharacterData Voice(Type t)
@@ -137,6 +138,6 @@ namespace Aetherweave
         static readonly string[] Placeholder = { "(This townsperson's lines are still being written.)" };
 
         /// <summary>Owner-approved lines by citizen key. Empty until the "Citizen lines" doc is approved.</summary>
-        static readonly Dictionary<string, string[]> approved = new Dictionary<string, string[]>();
+        [AutoStaticsCleanup] static readonly Dictionary<string, string[]> approved = new Dictionary<string, string[]>();
     }
 }

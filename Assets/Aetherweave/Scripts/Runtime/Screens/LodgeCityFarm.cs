@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using UnityEngine;
 
@@ -13,7 +14,7 @@ namespace Aetherweave
     public partial class LodgeCityScreen
     {
         /// <summary>Where the next Lodge visit starts (set when you come back from the farm view); used once.</summary>
-        public static Vector3? ArriveAt;
+        [AutoStaticsCleanup] public static Vector3? ArriveAt;
         /// <summary>The field's south edge by the farm's dock, wherever the fields sit (from the canoe's landing).</summary>
         public static Vector3 FarmArrival { get { return FarmLanding + new Vector3(4f, 0.05f, -0.5f); } }
 

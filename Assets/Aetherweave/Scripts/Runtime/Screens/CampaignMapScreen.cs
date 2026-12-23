@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -22,7 +23,7 @@ namespace Aetherweave
         /// first; the war room keeps itself up to date, so nothing to do.</summary>
         public override void Rebuild() { }
 
-        static bool unrolledThisSession;   // the full unroll once a session, then the quick one
+        [AutoStaticsCleanup] static bool unrolledThisSession;   // the full unroll once a session, then the quick one
 
         // the parchment, in world units: it lies on the table top (y 0) centred on the origin, the long side along x
         const float MapW = 16f, MapH = 10f;
@@ -36,7 +37,7 @@ namespace Aetherweave
         int quality;
 
         // the unroll: 0 = rolled up at the left edge, 1 = flat
-        float unroll, unrollTime, unrollLen, landWave;
+        float unrollTime, unrollLen, landWave;
         bool unrolling;
         Button skipBtn;
 
@@ -56,7 +57,7 @@ namespace Aetherweave
             // the full unroll the first time this session (tap Skip to cut it short), then a quick one
             unrollLen = unrolledThisSession ? 0.55f : 2.8f;
             unrolledThisSession = true;
-            unroll = 0f; unrollTime = 0f; unrolling = true;
+            unrollTime = 0f; unrolling = true;
             ApplyUnroll(0f); landWave = contactR; ApplyLand(landWave);
             AudioManager.I.Sfx("open");
         }
@@ -90,7 +91,7 @@ namespace Aetherweave
             cam.backgroundColor = new Color32(14, 10, 8, 255);
             cam.fieldOfView = 42f; cam.nearClipPlane = 0.05f; cam.farClipPlane = 120f;
 
-            sceneLight = Object.FindFirstObjectByType<Light>();
+            sceneLight = Object.FindAnyObjectByType<Light>();
             if (sceneLight != null) { sceneLightIntensity = sceneLight.intensity; sceneLight.intensity = 0f; }
             renderState = RenderKit.SceneState.Capture(cam);
             RenderKit.CameraFX(cam, quality, false);

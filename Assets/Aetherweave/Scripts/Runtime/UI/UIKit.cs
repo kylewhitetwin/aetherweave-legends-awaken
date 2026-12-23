@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -12,14 +13,14 @@ namespace Aetherweave
     public enum BtnStyle { Gold, Dark, Ghost, Chip, ChipOn, Teal, Forge, Free, Banner }
 
     /// <summary>Builds the Sun Temple Relic UI from code: stepped Aztec tablets, text, buttons, layouts and tweens.</summary>
-    public static class UI
+    public static partial class UI
     {
-        public static Font Body, Title, Quote;
+        [AutoStaticsCleanup] public static Font Body, Title, Quote;
         /// <summary>The kit's real weights: bold and italic body, and the heavy display cut for bold titles.</summary>
-        public static Font BodyBold, BodyItalic, TitleHeavy;
+        [AutoStaticsCleanup] public static Font BodyBold, BodyItalic, TitleHeavy;
 
         /// <summary>Set by Aetherweave > Android > Preview Phone Layout, so the phone layout can be checked in the editor.</summary>
-        public static bool ForcePhone;
+        [NoAutoStaticsCleanup] public static bool ForcePhone;
         /// <summary>True on phones and tablets (or when previewing): bigger text, bigger touch areas, touch wording.</summary>
         /// <remarks>The owner wants PC and phone to look the same, so every platform uses the phone layout.</remarks>
         public static bool Phone { get { return true; } }
@@ -72,30 +73,30 @@ namespace Aetherweave
         /// <summary>One stair of a stepped corner, in reference pixels: tablets 10, buttons and small tablets 7, chips and plaques 6.</summary>
         public const int Step = 10, StepSmall = 7, StepChip = 6;
 
-        public static Sprite Rounded, RoundedSmall, Pill, Circle, Soft, Ring, Star, Heart, Diamond, White, Shield, Hexagon, HexRing, Triangle;
+        [AutoStaticsCleanup] public static Sprite Rounded, RoundedSmall, Pill, Circle, Soft, Ring, Star, Heart, Diamond, White, Shield, Hexagon, HexRing, Triangle;
         /// <summary>Stepped outline rings matching Rounded, RoundedSmall and Pill: the carved gold trim laid over a tablet.</summary>
-        public static Sprite TrimRounded, TrimSmall, TrimPill;
+        [AutoStaticsCleanup] public static Sprite TrimRounded, TrimSmall, TrimPill;
         /// <summary>The plain stepped tablet with no stone texture: parchment speech bubbles and captions.</summary>
-        public static Sprite ParchmentTablet;
+        [AutoStaticsCleanup] public static Sprite ParchmentTablet;
         public const string TrimName = "AW_Trim";
         /// <summary>Texture slots (Resources/UI/Relic, see Tools/art/ART_SLOTS.md): jade corner inlays laid on the trim,
         /// the gold meander strip, a plain stone tile and the carved temple wall. Null when a file is missing.</summary>
-        public static Sprite InlayLarge, InlaySmall, Meander, StoneTile, WallTile, TopBar;
+        [AutoStaticsCleanup] public static Sprite InlayLarge, InlaySmall, Meander, StoneTile, WallTile, TopBar;
         /// <summary>Painted ornaments (own colours): sun medallion, glyph ring, battle skill rims, red banner, settings gear,
         /// and hero card frames by rarity (index 0 = 3-star, 1 = 4-star, 2 = 5-star). Null when missing.</summary>
-        public static Sprite GemIcon, GoldIcon, StaminaIcon;
+        [AutoStaticsCleanup] public static Sprite GemIcon, GoldIcon, StaminaIcon;
         // painted controls and symbols (each falls back to the drawn shape or text when missing)
-        public static Sprite StarFilled, StarEmpty, HeartFilled, HeartEmpty, NotifDot, Advantage, LockIcon;
-        public static Sprite CtlClose, CtlBack, CtlNext, CtlPlus, CtlInfo, CtlCheck, CtlAuto, CtlSpeed, CtlRetreat, CtlSkip, CtlHide, CtlAdvance;
-        public static Sprite ToggleOn, ToggleOff, SliderThumb;
+        [AutoStaticsCleanup] public static Sprite StarFilled, StarEmpty, HeartFilled, HeartEmpty, NotifDot, Advantage, LockIcon;
+        [AutoStaticsCleanup] public static Sprite CtlClose, CtlBack, CtlNext, CtlPlus, CtlInfo, CtlCheck, CtlAuto, CtlSpeed, CtlRetreat, CtlSkip, CtlHide, CtlAdvance;
+        [AutoStaticsCleanup] public static Sprite ToggleOn, ToggleOff, SliderThumb;
         // part 5: mail, results, event frame, ascension pips, team pedestal, stat icons
-        public static Sprite MenuMail, MailSeal, ResultBanner, ResultStarOn, ResultStarOff, RewardRing, EventFrame, AscOrbOn, AscOrbOff, Pedestal;
-        public static Sprite StatHp, StatAtk, StatDef, StatSpd;   // painted currency marks for counters and prices
-        public static Sprite SunMedallion, GlyphRing, SkillRim, SkillRimReady, BannerArt, SettingsIcon;
-        public static Sprite[] CardFrames = new Sprite[3];
+        [AutoStaticsCleanup] public static Sprite MenuMail, MailSeal, ResultBanner, ResultStarOn, ResultStarOff, RewardRing, EventFrame, AscOrbOn, AscOrbOff, Pedestal;
+        [AutoStaticsCleanup] public static Sprite StatHp, StatAtk, StatDef, StatSpd;   // painted currency marks for counters and prices
+        [AutoStaticsCleanup] public static Sprite SunMedallion, GlyphRing, SkillRim, SkillRimReady, BannerArt, SettingsIcon;
+        [AutoStaticsCleanup] public static Sprite[] CardFrames = new Sprite[3];
         /// <summary>The painted card frame for a rarity, or null.</summary>
         /// <summary>Max ascension (5-star tier, last rank): its own frame, the shine mask without the nameplate, the glint and the shine band.</summary>
-        public static Sprite CardFrameMax, CardFrameMaxFx, CardFrame5Fx, Sparkle, ShineBand;
+        [AutoStaticsCleanup] public static Sprite CardFrameMax, CardFrameMaxFx, CardFrame5Fx, Sparkle, ShineBand;
         /// <summary>The hero's card frame: the max-ascension frame once he is fully ascended, else his birth rarity's frame.</summary>
         public static Sprite CardFrameFor(CharacterData c)
         {
@@ -105,7 +106,7 @@ namespace Aetherweave
         }
         public static Sprite CardFrame(int rarity) { int i = Mathf.Clamp(rarity - 3, 0, 2); return CardFrames != null && i < CardFrames.Length ? CardFrames[i] : null; }
         /// <summary>Sprites drawn Tiled (their stone repeats instead of stretching).</summary>
-        static readonly HashSet<Sprite> tiledSprites = new HashSet<Sprite>();
+        [AutoStaticsCleanup] static readonly HashSet<Sprite> tiledSprites = new HashSet<Sprite>();
 
         static Sprite Slot(string name, Sprite fallback, bool tiled = false)
         {
@@ -814,7 +815,7 @@ namespace Aetherweave
 
         // ---------- faded portraits ----------
 
-        static readonly Dictionary<Sprite, Texture2D> fadeCache = new Dictionary<Sprite, Texture2D>();
+        [AutoStaticsCleanup] static readonly Dictionary<Sprite, Texture2D> fadeCache = new Dictionary<Sprite, Texture2D>();
 
         /// <summary>A copy of the sprite with a soft radial fade, used for companion, story and cut-in art.
         /// Portraits are compressed and not readable (APK size, 22 Dec): their pixels are copied through the GPU once

@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,7 +6,7 @@ using UnityEngine;
 namespace Aetherweave
 {
     [CreateAssetMenu(menuName = "Aetherweave/Gacha Config", fileName = "GachaConfig")]
-    public class GachaConfig : ScriptableObject
+    public partial class GachaConfig : ScriptableObject
     {
         public int costPerPull = 100;
         public int multiPullCount = 10;
@@ -44,7 +45,7 @@ namespace Aetherweave
         public int moonglintsPerFang = 40;
 
         /// <summary>The clock banners close by (tests replace it).</summary>
-        public static Func<DateTime> Clock = () => DateTime.Now;
+        [AutoStaticsCleanup] public static Func<DateTime> Clock = () => DateTime.Now;
 
         /// <summary>A limited banner whose end date has passed: hidden, and its featured hero is now standard.</summary>
         public static bool Ended(BannerData b)

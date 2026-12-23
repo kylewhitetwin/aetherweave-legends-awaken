@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using UnityEngine;
 using UnityEngine.UI;
@@ -5,7 +6,7 @@ using UnityEngine.UI;
 namespace Aetherweave
 {
     /// <summary>Reusable pieces: hero cards, portrait boxes, bars.</summary>
-    public static class Widgets
+    public static partial class Widgets
     {
         public static Image PortraitBox(Transform parent, Sprite art, Color tint, string name = "Portrait")
         {
@@ -282,7 +283,7 @@ namespace Aetherweave
             return fill;
         }
 
-        static Texture2D rainbowTex;
+        [AutoStaticsCleanup] static Texture2D rainbowTex;
         /// <summary>A full bar of slowly drifting rainbow colours: a hero at max level (owner, 20 Dec).</summary>
         public static Image RainbowBar(Transform parent, float height)
         {

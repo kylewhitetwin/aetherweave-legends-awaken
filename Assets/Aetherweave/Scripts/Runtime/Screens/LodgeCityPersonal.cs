@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -786,9 +787,9 @@ namespace Aetherweave
     }
 
     /// <summary>Code-made textures for the heroes' own areas (placeholders until the artist's tex_* versions exist).</summary>
-    public static class PersonalTex
+    public static partial class PersonalTex
     {
-        static Texture2D starChart, trackingWall;
+        [AutoStaticsCleanup] static Texture2D starChart, trackingWall;
 
         /// <summary>The sparring dummy's charcoal face: two round eyes and a little round mouth, on a clear background.</summary>
         public static Texture2D DummyFace()

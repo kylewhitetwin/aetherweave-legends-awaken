@@ -124,7 +124,7 @@ namespace Aetherweave
             cam.orthographic = false; cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color32(232, 150, 110, 255);
             cam.fieldOfView = 40f; cam.nearClipPlane = 0.1f; cam.farClipPlane = 260f;
-            sceneLight = Object.FindFirstObjectByType<Light>();
+            sceneLight = Object.FindAnyObjectByType<Light>();
             if (sceneLight != null) { sceneLightIntensity = sceneLight.intensity; sceneLight.intensity = 0f; }
             renderState = RenderKit.SceneState.Capture(cam);
             RenderKit.CameraFX(cam, quality, false);

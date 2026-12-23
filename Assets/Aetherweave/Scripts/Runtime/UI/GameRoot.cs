@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -32,7 +33,7 @@ namespace Aetherweave
     /// </summary>
     public partial class GameRoot : MonoBehaviour
     {
-        public static GameRoot I { get; private set; }
+        [AutoStaticsCleanup] public static GameRoot I { get; private set; }
         public const string PreviewStoryKey = "aw.preview.story";
         public const string PreviewStageKey = "aw.preview.stage";
         public const string PreviewMissionKey = "aw.preview.mission";

@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -12,30 +13,30 @@ namespace Aetherweave
     /// Buttons are by position: A = the bottom face button, B = right, X = left, Y = top, whatever the pad prints on them.
     /// Without the Input System (ENABLE_INPUT_SYSTEM unset) everything here reads as "no pad".
     /// </summary>
-    public static class Pad
+    public static partial class Pad
     {
         public enum Kind { Xbox, PlayStation, Switch, Generic }
 
         /// <summary>A pad is plugged in or paired.</summary>
-        public static bool Connected { get; private set; }
+        [AutoStaticsCleanup] public static bool Connected { get; private set; }
         /// <summary>The pad was the last thing used (touching the screen, the mouse or the keyboard switches this off): prompts show its buttons.</summary>
-        public static bool Active { get; private set; }
-        public static Kind Type { get; private set; }
+        [AutoStaticsCleanup] public static bool Active { get; private set; }
+        [AutoStaticsCleanup] public static Kind Type { get; private set; }
 
-        public static Vector2 Move { get; private set; }
-        public static Vector2 Look { get; private set; }
-        public static bool Run { get; private set; }
+        [AutoStaticsCleanup] public static Vector2 Move { get; private set; }
+        [AutoStaticsCleanup] public static Vector2 Look { get; private set; }
+        [AutoStaticsCleanup] public static bool Run { get; private set; }
         /// <summary>Pressed this frame.</summary>
-        public static bool A, B, X, Y, Start;
+        [AutoStaticsCleanup] public static bool A, B, X, Y, Start;
         /// <summary>Menu steps this frame from the d-pad alone, with hold-to-repeat: -1, 0 or 1 (up is +1).</summary>
-        public static int DpadX, DpadY;
+        [AutoStaticsCleanup] public static int DpadX, DpadY;
         /// <summary>Menu steps from the d-pad or the left stick.</summary>
-        public static int NavX, NavY;
+        [AutoStaticsCleanup] public static int NavX, NavY;
 
-        static int polled = -1;
-        static float rumbleUntil;
-        static int heldX, heldY; static float repeatAt;
-        static int sHeldX, sHeldY; static float sRepeatAt;
+        [AutoStaticsCleanup] static int polled = -1;
+        [AutoStaticsCleanup] static float rumbleUntil;
+        [AutoStaticsCleanup] static int heldX, heldY; [AutoStaticsCleanup] static float repeatAt;
+        [AutoStaticsCleanup] static int sHeldX, sHeldY; [AutoStaticsCleanup] static float sRepeatAt;
         const float Dead = 0.2f;
 
         public static void Poll()

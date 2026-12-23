@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -97,10 +98,10 @@ namespace Aetherweave
         public List<ProtoMap> maps = new List<ProtoMap>();
     }
 
-    public static class ProtoMaps
+    public static partial class ProtoMaps
     {
         public const string ResourcePath = "Battle3D/battle_maps";
-        static ProtoMapFile file;
+        [AutoStaticsCleanup] static ProtoMapFile file;
 
         /// <summary>Reads the JSON again (each time the prototype opens, so edits show up on the next Play).</summary>
         public static void Reload()

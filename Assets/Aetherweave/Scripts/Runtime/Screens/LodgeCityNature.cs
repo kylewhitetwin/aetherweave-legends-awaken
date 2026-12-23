@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,7 +13,7 @@ namespace Aetherweave
     /// </summary>
     public partial class LodgeCityScreen
     {
-        static readonly Dictionary<string, GameObject> natureModels = new Dictionary<string, GameObject>();
+        [AutoStaticsCleanup] static readonly Dictionary<string, GameObject> natureModels = new Dictionary<string, GameObject>();
         readonly Dictionary<Texture, Material> natureMats = new Dictionary<Texture, Material>();
         readonly Dictionary<Color, Material> natureFlat = new Dictionary<Color, Material>();   // untextured (flat-colour) models, one per colour
 

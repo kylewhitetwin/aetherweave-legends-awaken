@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -99,9 +100,9 @@ namespace Aetherweave
 
         // ---------- today's hero match (one a day, 15:00 to 17:00) ----------
 
-        static int matchKey = -1, matchRosterCount = -1; static string matchA, matchB;
+        [AutoStaticsCleanup] static int matchKey = -1, matchRosterCount = -1; [AutoStaticsCleanup] static string matchA, matchB;
 
-        static readonly Dictionary<string, float> BallSkill = new Dictionary<string, float>
+        [NoAutoStaticsCleanup] static readonly Dictionary<string, float> BallSkill = new Dictionary<string, float>
         {
             { "bram", 0.92f }, { "durgan", 0.9f }, { "aurelian", 0.8f }, { "kael", 0.8f }, { "finn", 0.78f }, { "tezca", 0.75f },
             { "griff", 0.72f }, { "reyn", 0.72f }, { "vesper", 0.72f }, { "bartholomew", 0.66f }, { "lucien", 0.66f }, { "garrick", 0.62f },

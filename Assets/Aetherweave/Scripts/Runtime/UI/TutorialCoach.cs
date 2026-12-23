@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,13 +11,13 @@ namespace Aetherweave
     /// blocked during a step), and story scenes carry the plot. Lessons start by themselves when their feature
     /// unlocks. UI code registers tap targets with Mark(key, button); game code reports events with Tutorial.Signal.
     /// </summary>
-    public class TutorialCoach : MonoBehaviour
+    public partial class TutorialCoach : MonoBehaviour
     {
-        public static TutorialCoach I { get; private set; }
+        [AutoStaticsCleanup] public static TutorialCoach I { get; private set; }
 
         // ---------- tap targets ----------
 
-        static readonly Dictionary<string, Component> marks = new Dictionary<string, Component>();
+        [AutoStaticsCleanup] static readonly Dictionary<string, Component> marks = new Dictionary<string, Component>();
 
         /// <summary>Registers a tap target. Buttons also report their taps to the coach.</summary>
         public static void Mark(string key, Component c)
@@ -203,7 +204,6 @@ namespace Aetherweave
 
         void Tapped(string key)
         {
-            if (hintKey == key) { hintTapped = true; }
             if (lesson == null || beat >= lesson.beats.Count) return;
             var b = lesson.beats[beat];
             if (b.kind == Kind.Tap && b.key == key) Next();
@@ -378,12 +378,12 @@ namespace Aetherweave
         // ---------- battle coaching (used by BattleScreen) ----------
 
         string hintKey, hintText;
-        bool hintBlock, hintTapped;
+        bool hintBlock;
 
         /// <summary>Shows a step outside a lesson: a spotlight on a target (block = taps elsewhere are ignored) or a tip.</summary>
         public void Hint(string key, string text, bool block)
         {
-            hintKey = key; hintText = text; hintBlock = block; hintTapped = false;
+            hintKey = key; hintText = text; hintBlock = block;
         }
 
         public void ClearHint() { hintKey = null; hintText = null; Hide(); }

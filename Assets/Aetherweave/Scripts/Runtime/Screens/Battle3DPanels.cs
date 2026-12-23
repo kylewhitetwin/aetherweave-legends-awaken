@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -599,11 +600,11 @@ namespace Aetherweave
     }
 
     /// <summary>Sounds made from code for the prototype: one impact per element and a looping hum.</summary>
-    public static class ProtoSounds
+    public static partial class ProtoSounds
     {
         const int Rate = 22050;
-        static readonly Dictionary<Element, AudioClip> hits = new Dictionary<Element, AudioClip>();
-        static AudioClip hum;
+        [AutoStaticsCleanup] static readonly Dictionary<Element, AudioClip> hits = new Dictionary<Element, AudioClip>();
+        [AutoStaticsCleanup] static AudioClip hum;
 
         public static AudioClip Hit(Element e)
         {

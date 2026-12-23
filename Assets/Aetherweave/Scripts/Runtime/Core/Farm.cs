@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -20,7 +21,7 @@ namespace Aetherweave
     /// at most 50% faster, whole-farm abilities give speed or chances (no flat +1s), tending bond is 1 point an hour
     /// grown (20 a day per hero), dish bond by tier, Chileatole +20 stamina within the 3 stamina items a day.
     /// </summary>
-    public static class Farm
+    public static partial class Farm
     {
         static SaveData S { get { return Game.Save; } }
 
@@ -38,7 +39,7 @@ namespace Aetherweave
             public Color color;
         }
 
-        public static readonly CropDef[] Crops =
+        [NoAutoStaticsCleanup] public static readonly CropDef[] Crops =
         {
             new CropDef { id = "maize", name = "Maize", hours = 2, yield = 6, element = Element.Solar, seedPrice = 40, sell = 20, color = new Color(0.98f, 0.82f, 0.3f) },
             new CropDef { id = "beans", name = "Beans", hours = 4, yield = 5, element = Element.Verdant, seedPrice = 50, sell = 20, color = new Color(0.45f, 0.3f, 0.2f) },
@@ -63,7 +64,7 @@ namespace Aetherweave
             public bool gift;            // a bond gift (Alegría)
         }
 
-        public static readonly DishDef[] Dishes =
+        [NoAutoStaticsCleanup] public static readonly DishDef[] Dishes =
         {
             new DishDef { id = "atole", name = "Atole", desc = "A warm maize drink.", need = new[] { "maize" }, count = new[] { 3 }, exp = 400, bond = 5 },
             new DishDef { id = "tamales", name = "Tamales", desc = "Maize dough and beans, steamed in husks.", need = new[] { "maize", "beans" }, count = new[] { 2, 2 }, exp = 1000, bond = 10 },
@@ -78,7 +79,7 @@ namespace Aetherweave
         public static bool IsExpDish(DishDef d) { return d != null && d.exp > 0; }
 
         /// <summary>Each hero's favourite dish (owner-approved, 22 Dec): it doubles that dish's bond.</summary>
-        public static readonly Dictionary<string, string> Favourite = new Dictionary<string, string>
+        [NoAutoStaticsCleanup] public static readonly Dictionary<string, string> Favourite = new Dictionary<string, string>
         {
             { "tezca", "xocolatl" }, { "hildergrant", "xocolatl" }, { "caelum", "xocolatl" }, { "marrek", "xocolatl" },
             { "elden", "metztea" }, { "vesper", "metztea" }, { "noct", "metztea" }, { "ozric", "metztea" },
@@ -124,7 +125,7 @@ namespace Aetherweave
 
         /// <summary>Every hero's specialty and helper ability (owner-approved 22 Dec, then balanced: whole-farm abilities
         /// give speed or chances; rare seeds Elden 3%, Ozric 5%; Jasper's seeds are common).</summary>
-        public static readonly Dictionary<string, Trait> Traits = BuildTraits();
+        [NoAutoStaticsCleanup] public static readonly Dictionary<string, Trait> Traits = BuildTraits();
 
         static Dictionary<string, Trait> BuildTraits()
         {
@@ -313,7 +314,7 @@ namespace Aetherweave
         // items
         // =====================================================================
 
-        static readonly Dictionary<string, Sprite> art = new Dictionary<string, Sprite>();
+        [AutoStaticsCleanup] static readonly Dictionary<string, Sprite> art = new Dictionary<string, Sprite>();
         /// <summary>Farm art from Resources/Farm (crop_maize, dish_atole, seed_bag, seed_rare, ui_farm...), or null.</summary>
         public static Sprite Art(string key)
         {

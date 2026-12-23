@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -11,10 +12,10 @@ namespace Aetherweave
     /// full body, portrait, expressions, ultimate video, classic art, any reference sheets and the chibi battle sprites. Switch unlocked outfits,
     /// change the backdrop, and hear the hero say a line. Back or Close shuts it.
     /// </summary>
-    public static class ArtViewer
+    public static partial class ArtViewer
     {
         static readonly string[] BackdropNames = { "Dark", "Element glow", "Home backdrop" };
-        static int backdrop = 1;
+        [AutoStaticsCleanup] static int backdrop = 1;
 
         /// <summary>One entry in the picture menu.</summary>
         class Pic { public string name; public Sprite sprite; public bool expressions, sides, video, intro, portrait, body, chibi; public int sheetOf; }

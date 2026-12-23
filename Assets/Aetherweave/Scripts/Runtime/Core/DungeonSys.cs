@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,7 +6,7 @@ using UnityEngine;
 namespace Aetherweave
 {
     /// <summary>The daily roguelike dungeon: one run a day, ten floors, a blessing after each floor, a relic at the end.</summary>
-    public static class DungeonSys
+    public static partial class DungeonSys
     {
         public static DungeonData Dungeon
         {
@@ -28,8 +29,8 @@ namespace Aetherweave
 
         // ---------- floors (rebuilt each day from the date) ----------
 
-        static string builtFor = "";
-        static readonly List<StageData> stages = new List<StageData>();
+        [AutoStaticsCleanup] static string builtFor = "";
+        [AutoStaticsCleanup] static readonly List<StageData> stages = new List<StageData>();
 
         public static StageData Floor(int i)
         {

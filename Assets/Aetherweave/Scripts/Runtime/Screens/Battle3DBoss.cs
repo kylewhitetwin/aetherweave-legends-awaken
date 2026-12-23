@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,7 +14,7 @@ namespace Aetherweave
         readonly HashSet<BattleUnit> bossPhased = new HashSet<BattleUnit>();
         float thunderNext = -1f;
 
-        static readonly Dictionary<string, AudioClip> sounds = new Dictionary<string, AudioClip>();
+        [AutoStaticsCleanup] static readonly Dictionary<string, AudioClip> sounds = new Dictionary<string, AudioClip>();
         static AudioClip Sound(string name)
         {
             AudioClip c;
@@ -27,7 +28,7 @@ namespace Aetherweave
             if (a != null && c != null) a.PlayClip(c, volume, pitch);
         }
 
-        static readonly Dictionary<string, float> lastSound = new Dictionary<string, float>();
+        [AutoStaticsCleanup] static readonly Dictionary<string, float> lastSound = new Dictionary<string, float>();
         static void PlaySoundOnce(string name, float volume)
         {
             float last; float now = Time.unscaledTime;

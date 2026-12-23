@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,7 +10,7 @@ namespace Aetherweave
     /// Ultimates on screen, for the 2D and the 3D battle alike: each hero's ultimate video the first time he uses it in
     /// a mission (owner, 21 Dec), then the quick drawn cut-in; enemy hero-boss cut-ins. Moved out of BattleScreen.
     /// </summary>
-    public class UltimateShow
+    public partial class UltimateShow
     {
         readonly System.Func<float> speed;
         readonly System.Func<bool> ended;
@@ -101,8 +102,8 @@ namespace Aetherweave
         // owner, 21 Dec: each hero's video plays only the first time he uses his ultimate in a mission; after that, the
         // quick drawn cut-in. Retrying the same mission (after a loss) doesn't bring the videos back; winning it, or
         // starting a different one, does. Static, so it outlives the screen being rebuilt for a Retry.
-        static readonly HashSet<string> ultShown = new HashSet<string>();
-        static string ultShownMission;
+        [AutoStaticsCleanup] static readonly HashSet<string> ultShown = new HashSet<string>();
+        [AutoStaticsCleanup] static string ultShownMission;
 
         /// <summary>Loads the ultimate video of each hero on the team who has one, so it plays without a wait.</summary>
         public void Prepare(List<BattleUnit> heroes, string missionKey)

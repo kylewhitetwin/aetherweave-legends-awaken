@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -17,7 +18,7 @@ namespace Aetherweave
     /// Ultimate sequence and the new UI are steps 3 and 4. The camera panel lets the owner tune the resting view; his
     /// values are kept on this device.
     /// </summary>
-    public class BattleStageScreen : GameScreen
+    public partial class BattleStageScreen : GameScreen
     {
         public override bool ShowTopBar { get { return false; } }
 
@@ -69,7 +70,7 @@ namespace Aetherweave
         }
 
         readonly List<Fig> figs = new List<Fig>();
-        static int[] chibiTris;
+        [AutoStaticsCleanup] static int[] chibiTris;
 
         GameObject world;
         Camera cam;
@@ -190,7 +191,7 @@ namespace Aetherweave
             cam.nearClipPlane = 0.5f; cam.farClipPlane = 2500f;
 
             // the scene's own light is dimmed; the stage brings its own sun
-            sceneLight = Object.FindFirstObjectByType<Light>();
+            sceneLight = Object.FindAnyObjectByType<Light>();
             if (sceneLight != null) { sceneLightIntensity = sceneLight.intensity; sceneLight.intensity = 0f; }
 
             int q = ProtoSettings.Quality;
@@ -353,7 +354,7 @@ namespace Aetherweave
 
         /// <summary>How each enemy moves: beasts pounce, flyers swoop and hover, heavy ones stomp, casters cast where they
         /// stand, soldiers leap like heroes. By id, else by the art he shares (recolours), else the back row casts.</summary>
-        static readonly Dictionary<string, EnemyKind> Kinds = new Dictionary<string, EnemyKind>
+        [NoAutoStaticsCleanup] static readonly Dictionary<string, EnemyKind> Kinds = new Dictionary<string, EnemyKind>
         {
             { "mossling", EnemyKind.Beast }, { "thornboar", EnemyKind.Beast }, { "direwolf", EnemyKind.Beast }, { "reefjaw", EnemyKind.Beast },
             { "cinderbat", EnemyKind.Flyer }, { "gloommoth", EnemyKind.Flyer }, { "stormdrake", EnemyKind.Flyer }, { "ev_quetzal", EnemyKind.Flyer },
@@ -362,7 +363,7 @@ namespace Aetherweave
         };
 
         /// <summary>Size on the stage (bosses are 1.45 regardless): small creatures a bit smaller, big ones bigger.</summary>
-        static readonly Dictionary<string, float> Sizes = new Dictionary<string, float>
+        [NoAutoStaticsCleanup] static readonly Dictionary<string, float> Sizes = new Dictionary<string, float>
         {
             { "mossling", 0.85f }, { "cinderbat", 0.85f }, { "gloommoth", 0.9f },
             { "thornboar", 1.15f }, { "sungolem", 1.2f }, { "silk_sentinel", 1.2f }, { "stormdrake", 1.2f }, { "ev_golem", 1.25f },
@@ -435,13 +436,13 @@ namespace Aetherweave
         /// the moth acolyte, the golems as the silk sentinel; the event bosses as the nearest set, tinted. Who has no near
         /// kind yet (the mosslings) keeps his card. Mirrored when the set faces right, like ChibiSet.ForEnemy.
         /// </summary>
-        static readonly Dictionary<string, string> BorrowMap = new Dictionary<string, string>
+        [NoAutoStaticsCleanup] static readonly Dictionary<string, string> BorrowMap = new Dictionary<string, string>
         {
             { "thornboar", "raider_boar" }, { "direwolf", "raider_warhound" }, { "gloommoth", "moth_acolyte" },
             { "sungolem", "silk_sentinel" }, { "ev_golem", "silk_sentinel" }, { "ev_quetzal", "stormdrake" },
             { "ev_shadowtezca", "tezca" }, { "ev_ghostcaptain", "raider_captain" },
         };
-        static readonly Dictionary<string, Color> BorrowTint = new Dictionary<string, Color>
+        [NoAutoStaticsCleanup] static readonly Dictionary<string, Color> BorrowTint = new Dictionary<string, Color>
         {
             { "ev_golem", new Color(0.62f, 1f, 0.72f) }, { "ev_quetzal", new Color(1f, 0.9f, 0.55f) },
             { "ev_shadowtezca", new Color(0.42f, 0.32f, 0.6f) }, { "ev_ghostcaptain", new Color(0.72f, 0.9f, 1f, 1f) },

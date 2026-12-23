@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 
 namespace Aetherweave
@@ -17,7 +18,7 @@ namespace Aetherweave
         static Line L(Emotion e, string t) { return new Line(e, t); }
 
         /// <summary>Tezca's lines in his own room (evenings). Approved 20 Dec 2026.</summary>
-        public static readonly Line[] TezcaRoom =
+        [NoAutoStaticsCleanup] public static readonly Line[] TezcaRoom =
         {
             L(Emotion.Embarrassed, "Weaver! Don't look at the floor. Or the bed. Or anywhere, really. Just look at me."),
             L(Emotion.Neutral, "I'm practising a speech. For when I'm Grand Chief. So far I've got \"Hello.\" It's a strong start."),
@@ -26,7 +27,7 @@ namespace Aetherweave
         };
 
         /// <summary>Reyn's lines at his island camp (late at night). Approved 20 Dec 2026.</summary>
-        public static readonly Line[] ReynCamp =
+        [NoAutoStaticsCleanup] public static readonly Line[] ReynCamp =
         {
             L(Emotion.Surprised, "You found it. Not many would. Nobody else has."),
             L(Emotion.Neutral, "No city lights out here. I can see every star. I can see every canoe coming, too."),
@@ -35,7 +36,7 @@ namespace Aetherweave
         };
 
         /// <summary>Pip's lines in his stable loft (bedtime). Approved by the owner 20 Dec.</summary>
-        public static readonly Line[] PipLoft =
+        [NoAutoStaticsCleanup] public static readonly Line[] PipLoft =
         {
             L(Emotion.Happy, "Weaver! You came back! ...Hang on. Tick. There. Now you're officially home."),
             L(Emotion.Embarrassed, "I'm not going to bed. I'm resting my eyes while standing up. Knights do it all the time."),
@@ -44,7 +45,7 @@ namespace Aetherweave
         };
 
         /// <summary>Bram's lines in his training yard (dawn). Approved by the owner 20 Dec.</summary>
-        public static readonly Line[] BramYard =
+        [NoAutoStaticsCleanup] public static readonly Line[] BramYard =
         {
             L(Emotion.Happy, "Weaver! You're up! Good. The lake's still asleep. Best time to hit things."),
             L(Emotion.Serious, "Feet wide. Guard up. Breathe. Nobody remembers the punch. They remember who was still standing."),
@@ -53,7 +54,7 @@ namespace Aetherweave
         };
 
         /// <summary>Hector's lines in his warden's room (dusk). Approved by the owner 20 Dec.</summary>
-        public static readonly Line[] HectorRoom =
+        [NoAutoStaticsCleanup] public static readonly Line[] HectorRoom =
         {
             L(Emotion.Serious, "Gate closes at sundown. Every night for a hundred and twelve years. Tonight too."),
             L(Emotion.Neutral, "Three arrivals today, two departures, and one goat I am choosing not to write down."),
@@ -62,7 +63,7 @@ namespace Aetherweave
         };
 
         /// <summary>Linden's lines in his herb garden (early morning). Approved by the owner 20 Dec.</summary>
-        public static readonly Line[] LindenGarden =
+        [NoAutoStaticsCleanup] public static readonly Line[] LindenGarden =
         {
             L(Emotion.Happy, "Good morning, Weaver! The marigolds were asking about you. Well. I was asking about you. They agreed."),
             L(Emotion.Neutral, "Water before the sun gets high. Afterward it just runs off and the roots stay thirsty."),
@@ -72,7 +73,7 @@ namespace Aetherweave
 
         /// <summary>Ozric at home in the potters' quarter (evening). Approved by the owner 20 Dec.</summary>
         // ball-court match lines, approved by the owner 20 Dec ("Ball court: match lines for approval"): he scores, you score, he wins, he loses
-        public static readonly Dictionary<string, string[]> Match = new Dictionary<string, string[]>
+        [NoAutoStaticsCleanup] public static readonly Dictionary<string, string[]> Match = new Dictionary<string, string[]>
         {
             { "tezca", new[] { "A point for the prince! Er. For me.", "Good hip! I mean it. Well played.", "I won! Ollin will want to hear every second of this.", "You beat me fairly. A prince says so out loud." } },
             { "hildergrant", new[] { "The odds were always in my favour.", "Ah. I may have misjudged the odds.", "Pay up, my friend. In bragging rights.", "Well played. I'll want a rematch, and better odds." } },
@@ -106,13 +107,13 @@ namespace Aetherweave
         };
 
         // Kael and Noct, approved by the owner 20 Dec ("Kael and Noct: personal areas")
-        public static readonly Line[] KaelSalle =
+        [NoAutoStaticsCleanup] public static readonly Line[] KaelSalle =
         {
             L(Emotion.Neutral, "En garde. ...That was a greeting, not a challenge. Mostly."),
             L(Emotion.Serious, "Footwork first. The blade only goes where the feet have already been."),
             L(Emotion.Neutral, "Coffee's on the shelf. Strong. Don't add anything to it."),
         };
-        public static readonly Line[] NoctTower =
+        [NoAutoStaticsCleanup] public static readonly Line[] NoctTower =
         {
             L(Emotion.Neutral, "Ah. Company. Mind the stairs, they're older than they look."),
             L(Emotion.Neutral, "At home there were a hundred bells. Here there's one. I'm learning to make it enough."),
@@ -120,13 +121,13 @@ namespace Aetherweave
         };
 
         // Hildergrant and Vesper, approved by the owner 20 Dec ("Hildergrant and Vesper: personal areas")
-        public static readonly Line[] HildParlour =
+        [NoAutoStaticsCleanup] public static readonly Line[] HildParlour =
         {
             L(Emotion.Happy, "Sit, sit. The first hand is free. The second is where the fun begins."),
             L(Emotion.Happy, "Everyone has a tell, Weaver. Yours is that you're honest. Terrible for cards. Lovely otherwise."),
             L(Emotion.Happy, "I love this hour. The market's closed, the pockets are full, and nobody's tired yet."),
         };
-        public static readonly Line[] VesperNook =
+        [NoAutoStaticsCleanup] public static readonly Line[] VesperNook =
         {
             L(Emotion.Surprised, "You found me. Hm. Most people walk right over."),
             L(Emotion.Neutral, "Too bright out there. Sit. Mind the edge."),
@@ -134,13 +135,13 @@ namespace Aetherweave
         };
 
         // Caelum and Lumen, approved by the owner 20 Dec ("Caelum and Lumen: personal areas")
-        public static readonly Line[] LumenStage =
+        [NoAutoStaticsCleanup] public static readonly Line[] LumenStage =
         {
             L(Emotion.Happy, "Ladies, gentlemen, and that one pigeon! Welcome to the show!"),
             L(Emotion.Happy, "A stage of my own. After all those taverns, Weaver. A stage of my OWN."),
             L(Emotion.Happy, "Caelum dances better when I play. I play better when he dances. It's very efficient."),
         };
-        public static readonly Line[] CaelumPavilion =
+        [NoAutoStaticsCleanup] public static readonly Line[] CaelumPavilion =
         {
             L(Emotion.Neutral, "At court, every dance was a little war. Here, it's only a dance. I'd forgotten how lovely that is."),
             L(Emotion.Happy, "Have you heard? No? Oh, sit down, you'll want to be sitting for this."),
@@ -148,13 +149,13 @@ namespace Aetherweave
         };
 
         // Bartholomew and Lucien, approved by the owner 20 Dec ("Bartholomew and Lucien: personal areas")
-        public static readonly Line[] BartWorkshop =
+        [NoAutoStaticsCleanup] public static readonly Line[] BartWorkshop =
         {
             L(Emotion.Neutral, "A strap, a rivet, a little patience. Most broken things only want attention."),
             L(Emotion.Happy, "Pip comes by after his lessons. He hands me the wrong tool every time. I use it anyway."),
             L(Emotion.Serious, "If your door rattles, bring me the latch. A rattling door is a door that will fail you."),
         };
-        public static readonly Line[] LucienTerrace =
+        [NoAutoStaticsCleanup] public static readonly Line[] LucienTerrace =
         {
             L(Emotion.Happy, "Good evening, Weaver. And good evening to the moon, too."),
             L(Emotion.Happy, "A cat climbed up here last night. It ignored me completely. I've never felt more welcome."),
@@ -162,7 +163,7 @@ namespace Aetherweave
         };
 
         // bath visits, approved by the owner 20 Dec ("Bath visits: lines for approval")
-        public static readonly System.Collections.Generic.Dictionary<string, Line[]> Bath = new System.Collections.Generic.Dictionary<string, Line[]>
+        [NoAutoStaticsCleanup] public static readonly System.Collections.Generic.Dictionary<string, Line[]> Bath = new System.Collections.Generic.Dictionary<string, Line[]>
         {
             { "tezca", new[] { L(Emotion.Happy, "A prince should be clean for his people. Also, I raced Pip here and I'm very sweaty."), L(Emotion.Embarrassed, "Don't tell anyone, but this is the only place I'm allowed to slouch.") } },
             { "hildergrant", new[] { L(Emotion.Happy, "The water's warm, the company's fine, and nobody here can see my cards."), L(Emotion.Serious, "I left my good coat with the attendant. If it's gone, I'm robbing the bathhouse.") } },
@@ -194,13 +195,13 @@ namespace Aetherweave
         };
 
         // the Great Bathhouse's regulars, approved by the owner 20 Dec ("The Great Bathhouse: regulars")
-        public static readonly Line[] KeshBath =
+        [NoAutoStaticsCleanup] public static readonly Line[] KeshBath =
         {
             L(Emotion.Happy, "Hot water, then the market. A soft heart, then a hard bargain. That's the order."),
             L(Emotion.Happy, "I got the attendant down to half price. She says it's always half price. I'm choosing not to hear that."),
             L(Emotion.Neutral, "Sit. You look like someone who has never once been warm enough."),
         };
-        public static readonly Line[] DurganBath =
+        [NoAutoStaticsCleanup] public static readonly Line[] DurganBath =
         {
             L(Emotion.Happy, "Stand back, Weaver. No, further. FURTHER."),
             L(Emotion.Happy, "The attendants have a rule now. One cannonball a day. It's called the Durgan rule. I'm very proud."),
@@ -208,7 +209,7 @@ namespace Aetherweave
         };
 
         // the south ring, approved by the owner 20 Dec ("The south ring: lines for approval")
-        public static readonly Line[] CorinClinic =
+        [NoAutoStaticsCleanup] public static readonly Line[] CorinClinic =
         {
             L(Emotion.Serious, "Sit. Show me. No, the other hand. The one you're hiding."),
             L(Emotion.Neutral, "Bram was here at dawn. Again. I've started keeping a cot with his name on it."),
@@ -216,13 +217,13 @@ namespace Aetherweave
         };
 
         // the east ring, approved by the owner 20 Dec ("The east ring: lines for approval")
-        public static readonly Line[] KeshMarket =
+        [NoAutoStaticsCleanup] public static readonly Line[] KeshMarket =
         {
             L(Emotion.Happy, "Never pay the first price. Never pay the second price either. The third price is where friendships begin."),
             L(Emotion.Happy, "She wants six beans for the cloth. I offered three and a compliment. We're nearly there."),
             L(Emotion.Neutral, "I don't need anything. That's the best time to shop. You can walk away."),
         };
-        public static readonly Line[] AurelianSteps =
+        [NoAutoStaticsCleanup] public static readonly Line[] AurelianSteps =
         {
             L(Emotion.Neutral, "At home the sea was always moving. The canal is calmer. I'm learning to like that."),
             L(Emotion.Neutral, "Don't bow. Sit. The steps are cold, but the water's colder."),
@@ -230,19 +231,19 @@ namespace Aetherweave
         };
 
         // the north ring, approved by the owner 20 Dec ("The north ring: lines for approval")
-        public static readonly Line[] BrannocBakery =
+        [NoAutoStaticsCleanup] public static readonly Line[] BrannocBakery =
         {
             L(Emotion.Happy, "First loaves are always for the neighbours. Second are for the Lodge. Third are for me."),
             L(Emotion.Happy, "Grandmother said: knead it like it owes you money, then thank it. I still do both."),
             L(Emotion.Serious, "Mind the oven, Weaver. It bites. Like her."),
         };
-        public static readonly Line[] GriffHome =
+        [NoAutoStaticsCleanup] public static readonly Line[] GriffHome =
         {
             L(Emotion.Happy, "Stew's been going since noon. It's not ready. It's never ready. That's the secret."),
             L(Emotion.Happy, "A wild dog never eats alone. If you're here, you're having a bowl."),
             L(Emotion.Neutral, "No, you can't see the recipe. There isn't one. I just keep adding things."),
         };
-        public static readonly Line[] IshanPlatform =
+        [NoAutoStaticsCleanup] public static readonly Line[] IshanPlatform =
         {
             L(Emotion.Happy, "There. Three stars in a row, then turn left. That's how my people found home."),
             L(Emotion.Confused, "I built the stones from memory. I'm fairly sure they're right. Mostly sure."),
@@ -250,20 +251,20 @@ namespace Aetherweave
         };
 
         // the west ring, approved by the owner 20 Dec ("The west ring: lines for approval")
-        public static readonly Line[] EldenSchool =
+        [NoAutoStaticsCleanup] public static readonly Line[] EldenSchool =
         {
             L(Emotion.Happy, "Today, the stars. Tomorrow, fractions. The children prefer the stars. So do I, frankly."),
             L(Emotion.Happy, "Brannoc sits at the back and copies out his letters with his tongue between his teeth. He's improving."),
             L(Emotion.Neutral, "No seals here, Weaver. No doors. Anyone who walks in gets a slate."),
         };
-        public static readonly Line[] ThaneGrove =
+        [NoAutoStaticsCleanup] public static readonly Line[] ThaneGrove =
         {
             L(Emotion.Sad, "Each one's named for someone from the old grove. Bad trade, a sapling for a friend. Still, it's a start."),
             L(Emotion.Neutral, "Oaks don't care for cities. This one's coming round."),
             L(Emotion.Neutral, "Quiet, please. Mornings are when they drink."),
         };
 
-        public static readonly Line[] OzricHome =
+        [NoAutoStaticsCleanup] public static readonly Line[] OzricHome =
         {
             L(Emotion.Happy, "Ah, a guest! Sit, sit. Not on the toad. He bites when he's sat on, and frankly so would I."),
             L(Emotion.Neutral, "The kettle's been on since the fen flooded. Three hundred years, give or take. It's very nearly ready."),
@@ -272,7 +273,7 @@ namespace Aetherweave
         };
 
         /// <summary>Toma in his lantern workshop in the potters' quarter (morning). Approved by the owner 20 Dec.</summary>
-        public static readonly Line[] TomaWorkshop =
+        [NoAutoStaticsCleanup] public static readonly Line[] TomaWorkshop =
         {
             L(Emotion.Happy, "Morning, Weaver! Mind the paper, it's still drying. And the glue. And the other glue."),
             L(Emotion.Neutral, "Every lantern in the market came through that door. Most of them came back through it too. Repairs."),
@@ -281,7 +282,7 @@ namespace Aetherweave
         };
 
         /// <summary>Jasper at home in the feather-workers' quarter (evening). Approved by the owner 20 Dec.</summary>
-        public static readonly Line[] JasperHome =
+        [NoAutoStaticsCleanup] public static readonly Line[] JasperHome =
         {
             L(Emotion.Happy, "Weaver! Come in, come in. Mind the string. And the letters on it. And the string."),
             L(Emotion.Neutral, "Every one of these is a letter I wrote and haven't sent. Yet. Some letters need to sit a while."),
@@ -290,7 +291,7 @@ namespace Aetherweave
         };
 
         /// <summary>Garrick at his forge in the stonemasons' quarter (late evening). Approved by the owner 20 Dec.</summary>
-        public static readonly Line[] GarrickForge =
+        [NoAutoStaticsCleanup] public static readonly Line[] GarrickForge =
         {
             L(Emotion.Happy, "Weaver! Come in, it's warm. Mind the sparks. They're just tiny stars that forgot to leave."),
             L(Emotion.Neutral, "Masons' chisels tonight. Forty of them. Nobody ever died of a chisel. I like that about them."),
@@ -299,7 +300,7 @@ namespace Aetherweave
         };
 
         /// <summary>Durgan in the Carving Yard (afternoon). Approved by the owner 20 Dec.</summary>
-        public static readonly Line[] DurganYard =
+        [NoAutoStaticsCleanup] public static readonly Line[] DurganYard =
         {
             L(Emotion.Happy, "Weaver! Grab the other end. ...That was a joke. Don't grab the other end. It's two tons."),
             L(Emotion.Neutral, "Masons are like a war-band. Nobody talks much, everybody lifts, and you eat together after."),
@@ -308,7 +309,7 @@ namespace Aetherweave
         };
 
         /// <summary>Marrek at home in the fishers' quarter (morning). Approved by the owner 20 Dec.</summary>
-        public static readonly Line[] MarrekHome =
+        [NoAutoStaticsCleanup] public static readonly Line[] MarrekHome =
         {
             L(Emotion.Happy, "Weaver! Through the front door, even. Look at us both, being honest."),
             L(Emotion.Neutral, "Every boat on that shelf, I sailed on. Most of them sank. Not my fault. Mostly."),
@@ -317,7 +318,7 @@ namespace Aetherweave
         };
 
         /// <summary>Finn fishing off the fishers' dock (dawn and early morning). Approved by the owner 20 Dec.</summary>
-        public static readonly Line[] FinnDock =
+        [NoAutoStaticsCleanup] public static readonly Line[] FinnDock =
         {
             L(Emotion.Happy, "Weaver! Sit, sit. Mind the bucket. That's breakfast. And lunch, if he keeps biting."),
             L(Emotion.Neutral, "Lake fish are lazy. Reef fish fight. I miss the fight. Don't miss anything else about the reef."),
@@ -333,7 +334,7 @@ namespace Aetherweave
         }
 
         // id -> { day lines, night lines }
-        static readonly Dictionary<string, Line[][]> All = new Dictionary<string, Line[][]>
+        [NoAutoStaticsCleanup] static readonly Dictionary<string, Line[][]> All = new Dictionary<string, Line[][]>
         {
             // ---------- the temple ----------
             { "tezca", new[] {

@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -13,12 +14,12 @@ namespace Aetherweave
     /// emission, the water uses the Aetherweave/WaterURP shader, and the camera gets post-processing (a Volume made in
     /// code), SMAA and soft cascaded shadows. Under the built-in pipeline everything falls back to what the game
     /// did before (Legacy Diffuse, Sprites/Default, QualitySettings shadows).</summary>
-    public static class RenderKit
+    public static partial class RenderKit
     {
         /// <summary>True when a render pipeline asset (URP) is active.</summary>
         public static bool Urp { get { return GraphicsSettings.currentRenderPipeline != null; } }
 
-        static RenderRefs refs; static bool refsLooked;
+        [AutoStaticsCleanup] static RenderRefs refs; [AutoStaticsCleanup] static bool refsLooked;
         public static RenderRefs Refs
         {
             get
@@ -31,7 +32,7 @@ namespace Aetherweave
         /// <summary>URP with the setup's template materials in place (otherwise the built-in path is used).</summary>
         public static bool Ready { get { return Urp && Refs != null && Refs.lit != null; } }
 
-        static Shader legacyLit, sprite;
+        [AutoStaticsCleanup] static Shader legacyLit, sprite;
         public static Shader LegacyLit
         {
             get
@@ -79,7 +80,7 @@ namespace Aetherweave
             if (m == null || !Ready || Refs.litEmit == null) return;
             m.EnableKeyword("_EMISSION");
             m.SetColor("_EmissionColor", glow);
-            m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+            m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeIndirectEmission;
         }
 
         /// <summary>An unlit, alpha-blended material (sky, cut-outs, glows): Sprites/Default in both pipelines.</summary>
@@ -115,7 +116,7 @@ namespace Aetherweave
         // code-made textures
         // =====================================================================
 
-        static readonly Dictionary<Texture2D, Texture2D> normals = new Dictionary<Texture2D, Texture2D>();
+        [AutoStaticsCleanup] static readonly Dictionary<Texture2D, Texture2D> normals = new Dictionary<Texture2D, Texture2D>();
 
         /// <summary>A normal map from a texture's brightness (bright = raised), for code-made textures that are
         /// readable. Cached per texture. Returns null if the texture can't be read.</summary>
@@ -149,7 +150,7 @@ namespace Aetherweave
             return n;
         }
 
-        static Texture2D waterNormals, foam;
+        [AutoStaticsCleanup] static Texture2D waterNormals, foam;
 
         /// <summary>A tileable ripple normal map: a sum of waves whose wave numbers are whole, so it repeats seamlessly.</summary>
         public static Texture2D WaterNormals()

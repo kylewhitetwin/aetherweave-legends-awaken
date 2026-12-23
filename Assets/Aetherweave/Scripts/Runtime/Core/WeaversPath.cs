@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,7 +10,7 @@ namespace Aetherweave
     /// progress counts from the start, so missions done early are ready to claim when their day opens. Claiming
     /// 24 of the 28 missions earns a 4-Star Selector.
     /// </summary>
-    public static class WeaversPath
+    public static partial class WeaversPath
     {
         public const int Days = 7;
         public const int FinalNeeded = 24;
@@ -82,7 +83,7 @@ namespace Aetherweave
             return n;
         }
 
-        static List<Mission> all;
+        [AutoStaticsCleanup] static List<Mission> all;
 
         /// <summary>Every mission, in day order. Rewards are tuned with the economy sim (Tools/sim/economy.py).</summary>
         public static List<Mission> All()

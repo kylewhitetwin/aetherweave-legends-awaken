@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,12 +12,12 @@ namespace Aetherweave
     }
 
     /// <summary>Game state: the loaded database, the player's save and the rules that act on them.</summary>
-    public static class Game
+    public static partial class Game
     {
         const string SaveKey = "aetherweave.save.v1";
-        public static GameDatabase DB { get; private set; }
-        public static SaveData Save { get; private set; }
-        public static event Action Changed;
+        [AutoStaticsCleanup] public static GameDatabase DB { get; private set; }
+        [AutoStaticsCleanup] public static SaveData Save { get; private set; }
+        [AutoStaticsCleanup] public static event Action Changed;
 
         public static bool Load()
         {
@@ -203,7 +204,7 @@ namespace Aetherweave
 
         // ---------- stage guests (heroes who fight a stage with you before you can recruit them) ----------
 
-        static readonly Dictionary<string, string[]> Guests = new Dictionary<string, string[]>
+        [NoAutoStaticsCleanup] static readonly Dictionary<string, string[]> Guests = new Dictionary<string, string[]>
         {
             { "1-1", new[] { "hector", "bram" } },   // they join the fight in the market (Reyn only in the story)
         };

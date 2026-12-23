@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,10 +7,10 @@ using UnityEngine.UI;
 namespace Aetherweave
 {
     /// <summary>The hero search bar (rarity, element, class, sort) shared by Heroes and Build Team. Filters stay set between the two.</summary>
-    public static class HeroFilter
+    public static partial class HeroFilter
     {
-        public static int rarityF, elementF = -1, persF = -1, sortMode;
-        public static bool ownedOnly;
+        [AutoStaticsCleanup] public static int rarityF, elementF = -1, persF = -1, sortMode;
+        [AutoStaticsCleanup] public static bool ownedOnly;
         static readonly string[] Sorts = { "Rarity", "Power", "Level", "Name" };
 
         public static bool Active { get { return rarityF > 0 || elementF >= 0 || persF >= 0; } }
@@ -206,20 +207,20 @@ namespace Aetherweave
         }
     }
 
-    public class HeroDetailScreen : GameScreen
+    public partial class HeroDetailScreen : GameScreen
     {
-        public static int StartTab;
+        [AutoStaticsCleanup] public static int StartTab;
         readonly CharacterData c;
         int tab;
 
         /// <summary>Where the back button goes. Set before navigating here; it resets to Heroes afterwards.</summary>
-        public static ScreenId BackTo = ScreenId.Heroes;
+        [AutoStaticsCleanup] public static ScreenId BackTo = ScreenId.Heroes;
         readonly ScreenId back;
 
         /// <summary>The screen the back button (and Android's Back) returns to.</summary>
         public ScreenId ReturnTo { get { return back; } }
         /// <summary>The order of the last Heroes list (filters and sort applied), for the previous/next arrows.</summary>
-        public static List<string> Browse;
+        [AutoStaticsCleanup] public static List<string> Browse;
 
         List<string> BrowseList()
         {
@@ -676,7 +677,7 @@ namespace Aetherweave
             }
         }
 
-        static int[] statCeil;
+        [AutoStaticsCleanup] static int[] statCeil;
         /// <summary>
         /// The top of the stat bars (1 ATK, 2 DEF, 3 SPD): the best any hero reaches at max level, full ascension (5-star tier,
         /// last rank) and max bond, plus room for gear (+20%, SPD +8), rounded up. Worked out once from the roster.
@@ -1482,9 +1483,9 @@ namespace Aetherweave
         }
     }
 
-    public class TeamScreen : GameScreen
+    public partial class TeamScreen : GameScreen
     {
-        public static int Tab;
+        [AutoStaticsCleanup] public static int Tab;
 
         public override void Build()
         {

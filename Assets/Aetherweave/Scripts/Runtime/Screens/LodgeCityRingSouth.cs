@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -251,8 +252,8 @@ namespace Aetherweave
         }
 
         // the evening bell: rung at 18:00 each day, and when you pull the rope in Noct's scene
-        static AudioClip bellClip;
-        static int bellDay = -1;
+        [AutoStaticsCleanup] static AudioClip bellClip;
+        [AutoStaticsCleanup] static int bellDay = -1;
 
         static AudioClip BellClip()
         {

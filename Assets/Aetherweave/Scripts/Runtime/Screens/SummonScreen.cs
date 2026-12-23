@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,12 +6,12 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public class SummonScreen : GameScreen
+    public partial class SummonScreen : GameScreen
     {
         public override AudioClip MusicClip { get { return Game.DB.SummonMusic; } }
-        static int bannerIndex;
-        static bool weaponMode;
-        static int weaponIndex;
+        [AutoStaticsCleanup] static int bannerIndex;
+        [AutoStaticsCleanup] static bool weaponMode;
+        [AutoStaticsCleanup] static int weaponIndex;
 
         /// <summary>The weapon banner on show: one of the open ones (standard Fangforge or a hero's signature banner).</summary>
         static WeaponBannerData CurrentForge()
@@ -21,9 +22,9 @@ namespace Aetherweave
             return l[weaponIndex];
         }
         /// <summary>Set before navigating here to open the Fangforge weapon banner.</summary>
-        public static bool OpenWeapons;
+        [AutoStaticsCleanup] public static bool OpenWeapons;
 
-        static BannerData testMix, testMixFrom;
+        [AutoStaticsCleanup] static BannerData testMix, testMixFrom;
 
         List<BannerData> Banners()
         {
@@ -414,7 +415,7 @@ namespace Aetherweave
 
         // ---------- the beginner banner ----------
 
-        static bool beginnerMode, beginnerShown;
+        [AutoStaticsCleanup] static bool beginnerMode, beginnerShown;
 
         void BuildBeginnerBanner()
         {
@@ -587,15 +588,15 @@ namespace Aetherweave
     }
 
     /// <summary>The summon animation: the cinematic for the best rarity (the drawn circle if it can't play), 5-star splash, then the results cards.</summary>
-    public static class GachaSequence
+    public static partial class GachaSequence
     {
-        static bool tapped, backPressed;
+        [AutoStaticsCleanup] static bool tapped, backPressed;
 
         /// <summary>How visible the Skip button is over the summon video (kept faint so it doesn't distract).</summary>
         const float SkipAlpha = 0.4f;
 
         /// <summary>True while a summon is animating; the Back button skips ahead instead of leaving.</summary>
-        public static bool Busy { get; private set; }
+        [AutoStaticsCleanup] public static bool Busy { get; private set; }
 
         public static void Back() { backPressed = true; tapped = true; }
 
@@ -608,9 +609,9 @@ namespace Aetherweave
         /// </summary>
         // tap to speed up (owner, 21 Dec): the first tap turns the rest of the cards 3x faster (a 5-star keeps a
         // shorter pause and impact), a second tap turns over every card left at once
-        static float revealSpeed = 1f;
-        static bool revealAll;
-        static Text revealHint;
+        [AutoStaticsCleanup] static float revealSpeed = 1f;
+        [AutoStaticsCleanup] static bool revealAll;
+        [AutoStaticsCleanup] static Text revealHint;
         static float D(float seconds) { return seconds / revealSpeed; }
 
         /// <summary>An invisible layer over the results while the cards turn: tap once to speed up, again to show all.</summary>
@@ -1148,9 +1149,9 @@ namespace Aetherweave
             whiteOut[0] = hold;
         }
 
-        static bool skipAllIntros;
+        [AutoStaticsCleanup] static bool skipAllIntros;
         /// <summary>Heroes whose summon line was heard in this pull (in his intro video or on his splash).</summary>
-        static readonly HashSet<string> spoken = new HashSet<string>();
+        [AutoStaticsCleanup] static readonly HashSet<string> spoken = new HashSet<string>();
 
         /// <summary>On the results, the best hero not yet heard says his summon line (new heroes first, then rarity).</summary>
         static void ResultsVoice(List<PullResult> results)

@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,9 +7,9 @@ using UnityEngine.UI;
 namespace Aetherweave
 {
     /// <summary>A battle tower: a climbable column of floors on the left, the selected floor's challenge on the right.</summary>
-    public class TowerScreen : GameScreen
+    public partial class TowerScreen : GameScreen
     {
-        static readonly Dictionary<string, int> selectedFloor = new Dictionary<string, int>();
+        [AutoStaticsCleanup] static readonly Dictionary<string, int> selectedFloor = new Dictionary<string, int>();
         readonly TowerData t;
 
         public TowerScreen(TowerData t) { this.t = t; }

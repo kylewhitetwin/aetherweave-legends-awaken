@@ -1,12 +1,13 @@
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Aetherweave
 {
     /// <summary>The Weaver's Path window: day tabs, each day's missions with progress and Claim, and the 4-Star Selector at the end.</summary>
-    public static class WeaversPathUI
+    public static partial class WeaversPathUI
     {
-        static int day = -1;
+        [AutoStaticsCleanup] static int day = -1;
 
         public static void Show()
         {

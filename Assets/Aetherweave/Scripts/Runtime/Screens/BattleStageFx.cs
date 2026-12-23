@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -11,7 +12,7 @@ namespace Aetherweave
     /// alive is switched off, so an idle stage costs no draw calls. Sized for the stage camera (~31 m away, 30° FOV).
     /// Damage numbers are pooled UI Texts on the hud, projected from the world each Tick.
     /// Everything runs on the dt given to Tick, so battle speed and hit-stop apply.</summary>
-    public class StageFx
+    public partial class StageFx
     {
         // ------------------------------------------------------------------ batches
         const int SoftB = 0, RingB = 1, StarB = 2, GlowB = 3, BatchCount = 4;
@@ -70,7 +71,7 @@ namespace Aetherweave
         readonly System.Random rng = new System.Random(7177);
         const int MaxParts = 500;
 
-        static Texture2D fallbackSoft;
+        [AutoStaticsCleanup] static Texture2D fallbackSoft;
 
         /// <summary>world: parent for 3D effects. hud: a full-screen RectTransform on the game's UI canvas for the numbers.</summary>
         public StageFx(Transform world, RectTransform hud)

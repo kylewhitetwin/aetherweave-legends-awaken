@@ -67,7 +67,7 @@ namespace Aetherweave
             camPos = cam.transform.position; camRot = cam.transform.rotation; camFov = cam.fieldOfView; camNear = cam.nearClipPlane; camFar = cam.farClipPlane;
             camClear = cam.clearFlags; camBg = cam.backgroundColor; camOrtho = cam.orthographic;
             renderState = RenderKit.SceneState.Capture(cam);
-            sceneLight = Object.FindFirstObjectByType<Light>();
+            sceneLight = Object.FindAnyObjectByType<Light>();
             if (sceneLight != null) { sceneLightIntensity = sceneLight.intensity; sceneLight.intensity = 0f; }
             ambient = RenderSettings.ambientLight;
 

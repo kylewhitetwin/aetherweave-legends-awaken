@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,12 +10,12 @@ namespace Aetherweave
     /// duplicates, and meld extra copies into Forge Embers for the Armory shop. A 3-star stays 3-star at +5.
     /// Logic lives in <see cref="Weapons"/> (Progression.cs).
     /// </summary>
-    public class ArmoryScreen : GameScreen
+    public partial class ArmoryScreen : GameScreen
     {
-        static string selectedId;
+        [AutoStaticsCleanup] static string selectedId;
         /// <summary>The Relics tab (relics overhaul, 22 Dec 2026): upgrade, reroll and salvage relics.</summary>
-        static bool relicTab;
-        static string selectedRelic;
+        [AutoStaticsCleanup] static bool relicTab;
+        [AutoStaticsCleanup] static string selectedRelic;
 
         public override void Build()
         {

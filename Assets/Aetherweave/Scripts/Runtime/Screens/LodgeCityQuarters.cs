@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -161,7 +162,7 @@ namespace Aetherweave
         struct HouseSlot { public Vector3 front, a, b; public float yaw, w, d, h; public int seed; public string special; }
 
         // the walk-in buildings: (band index, x centre, kind)
-        static readonly (int band, float x, float w, string kind)[] SWSpecial =
+        [NoAutoStaticsCleanup] static readonly (int band, float x, float w, string kind)[] SWSpecial =
         {
             (3, -97f, 8f, "potter"),     // the potter's, on the south side of the first canal block, facing the street at z -54
             (5, -97f, 8f, "weaver"),     // the weaver's, facing north onto that street
@@ -255,7 +256,7 @@ namespace Aetherweave
         static readonly float[] NWStreetsX0 = { -108f, -86f, -62f };   // step 3 of "A tighter city": the west 42 m cut away
         static readonly Rect NWPlaza = Rect.MinMaxRect(-104f, 94f, -86f, 118f);        // the feathered-serpent shrine and its fountain
         static readonly Rect NWPyramid = Rect.MinMaxRect(-86f, 94f, -58f, 118f);       // the pyramid platform (with the streets either side)
-        static Band[] nwBands;
+        [AutoStaticsCleanup] static Band[] nwBands;
 
         static Band[] NWBands()
         {
@@ -291,7 +292,7 @@ namespace Aetherweave
         }
 
         // walk-in buildings: (front z, x centre, width, kind)
-        static readonly (float frontZ, float x, float w, string kind)[] NWSpecial =
+        [NoAutoStaticsCleanup] static readonly (float frontZ, float x, float w, string kind)[] NWSpecial =
         {
             (38f, -97f, 8f, "feathers"),   // the feather-worker's, facing the street at z 34..38
             (62f, -90f, 8f, "jeweller"),    // the jeweller's, facing the street at z 62..66
@@ -627,7 +628,7 @@ namespace Aetherweave
 
         static readonly Rect SEPlaza = Rect.MinMaxRect(78f, -110f, 98f, -86f);       // the shrine with its half-carved statue
         static readonly Rect SEPyramid = Rect.MinMaxRect(50f, -110f, 78f, -86f);     // (step 5: moved to the plaza's west side; the east strip was cut)    // the old south-east landmark, rebuilt on its platform
-        static GridQuarter seQ;
+        [AutoStaticsCleanup] static GridQuarter seQ;
         static GridQuarter SEQ()
         {
             if (seQ != null) return seQ;
@@ -813,7 +814,7 @@ namespace Aetherweave
         static readonly Rect NEPlaza = Rect.MinMaxRect(88f, 94f, 108f, 118f);        // (step 4: one block south, beside the pyramid)       // the dock plaza, open to the lake on the north
         static readonly Rect NEPyramid = Rect.MinMaxRect(64f, 66f, 88f, 90f);         // (step 5: one block south, to free the north quay for the boatshed and net-mender)       // the old north-east landmark on its platform
         const float NEDockX0 = 94f, NEDockX1 = 102f, NEDockZ1 = 164f - NorthCut;                // the dock out into the lake, the shrine at its end
-        static GridQuarter neQ;
+        [AutoStaticsCleanup] static GridQuarter neQ;
         static GridQuarter NEQ()
         {
             if (neQ != null) return neQ;

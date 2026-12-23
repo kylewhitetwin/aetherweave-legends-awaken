@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,13 +14,13 @@ namespace Aetherweave
     /// companion); the council hall and your team's leader; the event's art and featured hero; dusk and a hero from
     /// your team. A random gameplay tip sits under the name.
     /// </summary>
-    public static class LoadingScreen
+    public static partial class LoadingScreen
     {
         /// <summary>True while the card covers the screen. The 3D screens hold their openings (unroll, descent) till it lifts.</summary>
-        public static bool Covering { get; private set; }
+        [AutoStaticsCleanup] public static bool Covering { get; private set; }
         /// <summary>True from the card's start until the screen behind it is built: other navigation waits for that
         /// (after it, a screen may move on at once, e.g. back out if it can't open).</summary>
-        public static bool BeforeBuild { get; private set; }
+        [AutoStaticsCleanup] public static bool BeforeBuild { get; private set; }
 
         public static bool For(ScreenId id, object arg = null)
         {
@@ -172,7 +173,7 @@ namespace Aetherweave
             if (root != null) Object.Destroy(root.gameObject);
         }
 
-        static Sprite gradient;
+        [AutoStaticsCleanup] static Sprite gradient;
         /// <summary>Clear at the top, dark brown at the foot.</summary>
         static Sprite Gradient()
         {

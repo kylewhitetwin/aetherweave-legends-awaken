@@ -1,3 +1,4 @@
+using Unity.Scripting.LifecycleManagement;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -229,7 +230,7 @@ namespace Aetherweave
         struct FishKind { public string id, name; public int rarity, bond; public bool nightOnly; public FishKind(string id, string name, int rarity, int bond, bool night = false) { this.id = id; this.name = name; this.rarity = rarity; this.bond = bond; nightOnly = night; } }
 
         /// <summary>The lake's fish. rarity: 0 common, 1 uncommon, 2 rare, 3 very rare. bond: what it gives as a gift.</summary>
-        static readonly FishKind[] Fishes =
+        [NoAutoStaticsCleanup] static readonly FishKind[] Fishes =
         {
             new FishKind("minnow", "Lake Minnow", 0, 20), new FishKind("charal", "Silver Charal", 0, 20), new FishKind("carp", "Mud Carp", 0, 25),
             new FishKind("perch", "Jade Perch", 1, 40), new FishKind("sunscale", "Sunscale Carp", 2, 80),
