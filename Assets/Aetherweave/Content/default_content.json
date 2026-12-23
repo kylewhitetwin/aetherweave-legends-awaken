@@ -1432,6 +1432,72 @@
    "costumes": []
   },
   {
+   "id": "lanu",
+   "name": "Lanu Hollowbough",
+   "title": "The Night-Forager",
+   "rarity": 3,
+   "element": "arcane",
+   "role": "Afflictor",
+   "weapon": "Nightbloom Thorn-Gourd",
+   "personality": "Brooding",
+   "quote": "Wants to be left alone in his tree. The rot spreads anyway.",
+   "skillName": "Thorn-Rot",
+   "skillType": "hex",
+   "ultName": "Nightbloom Burst",
+   "ultType": "eclipse",
+   "limited": false,
+   "voicePitch": 0.95,
+   "tapLines": [
+    "You're in my tree. ...Fine. Mind the gourd.",
+    "Fifty teeth. Want to count them? No? Then go away.",
+    "I don't curse things. They just... go off around me.",
+    "Night flowers don't ask questions. That's why I like them."
+   ],
+   "greetings": [
+    "Too bright. Why is it always so bright.",
+    "Still awake? Me neither. Barely.",
+    "There. The good hour. The flowers open now.",
+    "Shh. Listen. The canopy's waking up. Stay if you're quiet."
+   ],
+   "outfit": "#3a2450",
+   "outfit2": "#a0522d",
+   "reach": "Ranged",
+   "costumes": []
+  },
+  {
+   "id": "pizo",
+   "name": "Pizo Reedwhistle",
+   "title": "The Shallows Snatcher",
+   "rarity": 4,
+   "element": "tide",
+   "role": "DPS",
+   "weapon": "Twin Shallows Spears",
+   "personality": "Fierce",
+   "quote": "Nose first, spears second. There's always one more stone to turn.",
+   "skillName": "Shallows Sweep",
+   "skillType": "blast",
+   "ultName": "Turn Every Stone",
+   "ultType": "nova",
+   "limited": false,
+   "voicePitch": 1.05,
+   "tapLines": [
+    "Smell that? No? ...Your loss. Something good under that rock.",
+    "Two spears. One for the fish, one for whoever wants my fish.",
+    "When my tail goes stiff, stand back. I've found something.",
+    "The canals have more in them than water. Want a look?"
+   ],
+   "greetings": [
+    "Low water this morning! Best hunting all day.",
+    "Caught six. Ate two. Kept four for you. ...Three.",
+    "Tide's turning. So am I. Off to the shallows.",
+    "Night fishing's for the patient. I'm not. Sleep well!"
+   ],
+   "outfit": "#8b4a2b",
+   "outfit2": "#2a9d8f",
+   "reach": "Melee",
+   "costumes": []
+  },
+  {
    "id": "kemmet",
    "name": "Kemmet Lastlight",
    "title": "Judge of the Final Hour",
@@ -14237,6 +14303,54 @@
    "desc": "Breno's bolas: three polished obsidian balls on braided cords.",
    "pool": true,
    "icon": "wpn_sig_breno"
+  },
+  {
+   "id": "sig_lanu",
+   "name": "Nightbloom Thorn-Gourd",
+   "rarity": 3,
+   "type": "Tome",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "StatusChance",
+     "value": 0.083
+    },
+    {
+     "kind": "SkillPower",
+     "value": 0.11
+    }
+   ],
+   "owner": "lanu",
+   "cls": "Afflictor",
+   "any": false,
+   "bestFor": "Best for Lanu: more chances for the rot to take, and a nastier curse.",
+   "desc": "Lanu's hollow thorn-gourd, full of night spores.",
+   "pool": true,
+   "icon": "wpn_sig_lanu"
+  },
+  {
+   "id": "sig_pizo",
+   "name": "Twin Shallows Spears",
+   "rarity": 4,
+   "type": "Spear",
+   "atk": 46,
+   "mods": [
+    {
+     "kind": "ATKPct",
+     "value": 0.11
+    },
+    {
+     "kind": "CritDamage",
+     "value": 0.22
+    }
+   ],
+   "owner": "pizo",
+   "cls": "DPS",
+   "any": false,
+   "bestFor": "Best for Pizo: ATK and crit damage for a striker who hits the whole shallows at once.",
+   "desc": "Pizo's twin pronged fish-spears, one for each hand.",
+   "pool": true,
+   "icon": "wpn_sig_pizo"
   },
   {
    "id": "sig_thane",

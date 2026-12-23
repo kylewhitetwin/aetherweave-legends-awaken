@@ -79,6 +79,7 @@ namespace Aetherweave
         {
             ev.AddRange(pending); pending.Clear();
             if (u.shade) u.shade = false;   // Vesper's Shade Step lasts until his next turn
+            if (u.possum) { u.possum = false; u.hp = Mathf.Max(u.hp, u.maxHp * 0.2f); Pop(u, "Hiss!", ev); }   // Lanu gets back up
             if (u.hotTurns > 0)
             {
                 u.hotTurns--;
@@ -119,6 +120,8 @@ namespace Aetherweave
             if (M(u, "renzo", 2)) foreach (var a in heroes) if (!a.dead) AddBuff(a, StatKind.DEF, 0.1f, ev, 2);
             // Tzayul, The Herald's Voice: Hear Ye! gives the ally with the least energy 10 more
             if (M(u, "tzayul", 1)) { BattleUnit low = null; foreach (var a in heroes) if (!a.dead && (low == null || a.energy < low.energy)) low = a; if (low != null) GainEnergy(low, 10f); }
+            // Lanu, Playing Possum: Thorn-Rot also poisons its target
+            if (M(u, "lanu", 1)) foreach (var f in hitLog) if (!f.dead && !f.isHero) Poison(u, f, ev);
             // Breno, Born in the Mask: the bolas wrap the legs of each enemy Tangle Toss hits (-15% SPD for 2 turns)
             if (M(u, "breno", 1)) foreach (var f in hitLog) if (!f.dead && !f.isHero) AddBuff(f, StatKind.SPD, -0.15f, ev, 2);
             // Nilo, Fresh Coat: Wet Paint in the eyes cuts the ATK of each enemy it hit by 10% for 2 turns
@@ -194,6 +197,8 @@ namespace Aetherweave
         void MsAfterUltimate(BattleUnit u, List<BattleEvent> ev)
         {
             if (M(u, "tezca", 3)) foreach (var a in Allies(u)) AddShield(u, a, u.maxHp * 0.1f, ev, u.hero.ultimate.effect);
+            if (M(u, "lanu", 3)) foreach (var f in hitLog) if (!f.dead && !f.isHero) Poison(u, f, ev);   // Nightbloom Burst: the spores take root
+            if (M(u, "pizo", 3)) AddBuff(u, StatKind.SPD, 0.2f, ev, 2);   // Turn Every Stone: off to the next one
             if (M(u, "breno", 3) && hitLog.Exists(f => f.dead && !f.isHero)) { GainEnergy(u, 25f); Pop(u, "+25 energy", ev); }   // Heads or Tails: a win pays out
             if (M(u, "nilo", 3)) foreach (var a in heroes) if (!a.dead) AddBuff(a, StatKind.ATK, 0.1f, ev, 2);   // The Noon Mural: everyone looks up
             if (M(u, "renzo", 3)) foreach (var a in heroes) if (!a.dead) GainEnergy(a, 10f);   // Harvest Table: everyone eats
@@ -331,6 +336,7 @@ namespace Aetherweave
                 foreach (var p in heroes) if (!p.dead && p != t && M(p, "pip", 2)) { AddBuff(p, StatKind.ATK, 0.2f, ev, 99); GainEnergy(p, 20f); Pop(p, MilestoneBook.Of("pip").passive, ev); }
                 return;
             }
+            if (a != null && a.isHero && !a.dead && M(a, "pizo", 1)) { GainEnergy(a, 15f); Pop(a, MilestoneBook.Of("pizo").passive, ev); }   // Nose First: a catch
             if (a != null && a.isHero && !a.dead && M(a, "bram", 2) && Get("undefeated", a) < 3) { Count("undefeated", a, 1); Pop(a, MilestoneBook.Of("bram").passive + " +" + (10 * Get("undefeated", a)) + "%", ev); }
             foreach (var g in heroes) if (!g.dead && M(g, "griff", 2)) { GainEnergy(g, 15f); Pop(g, MilestoneBook.Of("griff").passive, ev); }
         }
@@ -347,6 +353,7 @@ namespace Aetherweave
             if (t.markTurns > 0) m *= 1.15f;                                    // Hildergrant's mark: everyone hits harder
             if (M(a, "durgan", 2) && a.gritStacks > 0) m *= 1f + 0.05f * a.gritStacks;   // Worse the Odds
             if (t.shade) m *= 0.5f;                                            // Vesper's Shade Step
+            if (M(a, "pizo", 2) && t.HpRatio > 0.5f) m *= 1.15f;              // Pizo, Nose First: first to the fresh catch
             if (M(a, "kael", 2) && (t.isBoss || Foes(a).Count == 1)) m *= 1.2f;  // One Cut
             if (!t.isHero && (t.sealLeft > 0 || t.paralyzed > 0) && heroes.Exists(k => !k.dead && M(k, "noct", 1))) m *= 1.15f;   // Noct's Dirge: sealed or paralyzed enemies
             if (M(a, "noct", 2) && t.HpRatio < 0.3f) m *= 1.25f;               // Requiem in Advance
@@ -376,6 +383,13 @@ namespace Aetherweave
         /// <summary>A blow that would fell t: Bartholomew's Unbroken Oath keeps him at 1 HP once a battle. True if saved.</summary>
         bool MsCheatDeath(BattleUnit t, List<BattleEvent> ev)
         {
+            if (M(t, "lanu", 2) && !t.possumUsed)
+            {
+                // Lanu, Playing Possum: he drops at 1 HP, and nobody picks on a corpse until his next turn
+                t.possumUsed = true; t.possum = true; t.hp = 1f;
+                Pop(t, MilestoneBook.Of("lanu").passive, ev);
+                return true;
+            }
             if (!M(t, "bartholomew", 2) || t.oathUsed) return false;
             t.oathUsed = true;
             t.hp = 1f;

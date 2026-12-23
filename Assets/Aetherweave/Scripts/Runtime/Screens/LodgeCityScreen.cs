@@ -2478,6 +2478,8 @@ namespace Aetherweave
                 // the streets and canals
                 case "marrek": return new SpotDef(-28.6f, 0f, 6.8f, 90f, 0.6f);          // at the canal pier
                 case "finn": return new SpotDef(-31.2f, 0f, 3f, 90f, 0.6f);              // on the pier
+                case "pizo": return new SpotDef(-29.4f, 0f, 10.2f, 90f, 0.6f);           // poking along the canal edge by the pier
+                case "lanu": return new SpotDef(-14.5f, 0f, 5.2f, 120f, 0.5f);           // under the garden trees (he keeps to the shade)
                 case "reyn": return new SpotDef(-26f, 2.5f, 24f, 180f, 0.4f);            // up on the lookout
                 case "vesper": return new SpotDef(-45.4f, 0f, -18.6f, 90f, 0.2f);        // in the alley
                 case "toma": return new SpotDef(-27.2f, 0f, -20f, 90f, 0.6f);            // at his lantern shop

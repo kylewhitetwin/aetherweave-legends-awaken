@@ -69,6 +69,15 @@ namespace Aetherweave
                 "Ring the Alarm also gives the whole party +10% SPD for 2 turns.",
                 "He starts every battle with 30 energy.",
                 "Every enemy Dawnbell Peal hits is pushed back in the turn order." } } },
+            // Lanu and Pizo (owner-approved, 23 Dec): the first 3-star and 4-star heroes who hit every enemy
+            { "lanu", new Entry { passive = "Playing Possum", text = new[] {
+                "Thorn-Rot also poisons its target.",
+                "Once per battle, a hit that would down him leaves him at 1 HP. Enemies leave him alone until his next turn, when he gets back up with 20% HP.",
+                "Nightbloom Burst also poisons every enemy it hits." } } },
+            { "pizo", new Entry { passive = "Nose First", text = new[] {
+                "Each enemy Pizo defeats gives him 15 energy.",
+                "Pizo deals 15% more damage to enemies above half HP.",
+                "After Turn Every Stone, Pizo gets +20% SPD for 2 turns." } } },
             // Breno (owner-approved, 23 Dec): the bridled bandit, 3-star Verdant Specialist
             { "breno", new Entry { passive = "Born in the Mask", text = new[] {
                 "Tangle Toss also slows each enemy it hits by 15% for 2 turns.",

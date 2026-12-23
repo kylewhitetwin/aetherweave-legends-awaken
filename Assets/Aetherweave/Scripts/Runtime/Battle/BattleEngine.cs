@@ -72,6 +72,8 @@ namespace Aetherweave
         public float hotShare, ultDamage;
         public BattleUnit hotSource, healFocus;
         public bool oathUsed, firstStrikeDone, shade, halfMarked, delayNext, reviveUsed;
+        /// <summary>Lanu playing dead (once a battle): enemies leave him alone until his next turn.</summary>
+        public bool possum, possumUsed;
         public bool Slowed { get { foreach (var b in buffs) if (b.stat == StatKind.SPD && b.value < 0) return true; return false; } }
         public readonly List<StatusEffect> buffs = new List<StatusEffect>();
         public float damageDealt;
@@ -1138,8 +1140,9 @@ namespace Aetherweave
         {
             foreach (var h in hs) if (h.taunt > 0 && rng.NextDouble() < cfg.tauntChance) return h;
             // rows: the front row is picked most of the time, the back row the rest (all of it once one row has fallen)
-            var front = FrontRow(heroes);
-            var back = BackRow(heroes);
+            var front = FrontRow(heroes).FindAll(h => !h.possum);
+            var back = BackRow(heroes).FindAll(h => !h.possum);
+            if (front.Count + back.Count == 0) { front = FrontRow(heroes); back = BackRow(heroes); }   // only the one playing dead is left
             if (back.Count > 0 && front.Count > 0) hs = rng.NextDouble() < cfg.frontRowTargetChance ? front : back;
             else hs = front.Count > 0 ? front : back;
             if (hs.Count == 0) return null;
