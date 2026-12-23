@@ -22,7 +22,7 @@ namespace Aetherweave
         public override bool ShowTopBar { get { return false; } }
 
         // ---------- the resting camera (tunable; kept in PlayerPrefs) ----------
-        const float DefPitch = 11f, DefYaw = -10f, DefFov = 30f, DefDist = 31f;
+        const float DefPitch = 19f, DefYaw = 30f, DefFov = 30f, DefDist = 17f;   // the owner's view (22 Dec: "yes for now")
         static float Pref(string k, float d) { return PlayerPrefs.GetFloat("aw.stage." + k, d); }
         static void SetPref(string k, float v) { PlayerPrefs.SetFloat("aw.stage." + k, v); }
         float pitch, yaw, fov, dist;
