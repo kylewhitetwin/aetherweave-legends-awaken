@@ -18,12 +18,12 @@ namespace Aetherweave.EditorTools
                 return;
             }
             if (LodgeCityScreen.Open == null && GameRoot.I != null) GameRoot.I.Navigate(ScreenId.Lodge3D);
-            waitUntil = EditorApplication.timeSinceStartup + 60.0;
+            waitUntil = EditorApplication.timeSinceStartup + 120.0; nextTry = EditorApplication.timeSinceStartup + 4.0;
             EditorApplication.update -= Poll;
             EditorApplication.update += Poll;
         }
 
-        static double readyAt = -1;
+        static double readyAt = -1, nextTry;
 
         static void Poll()
         {
@@ -33,7 +33,13 @@ namespace Aetherweave.EditorTools
                 if (Application.isPlaying) EditorUtility.DisplayDialog("Lodge reachability", "The Lodge didn't open (is it unlocked in this save?).", "OK");
                 return;
             }
-            if (LodgeCityScreen.Open == null) { readyAt = -1; return; }
+            if (LodgeCityScreen.Open == null)
+            {
+                readyAt = -1;
+                // still on the title or a loading card: ask again every few seconds (a Navigate during a loading card is ignored)
+                if (EditorApplication.timeSinceStartup > nextTry && GameRoot.I != null) { nextTry = EditorApplication.timeSinceStartup + 4.0; GameRoot.I.Navigate(ScreenId.Lodge3D); }
+                return;
+            }
             if (readyAt < 0) { readyAt = EditorApplication.timeSinceStartup + 2.0; return; }   // let it settle
             if (EditorApplication.timeSinceStartup < readyAt) return;
             EditorApplication.update -= Poll; readyAt = -1;
