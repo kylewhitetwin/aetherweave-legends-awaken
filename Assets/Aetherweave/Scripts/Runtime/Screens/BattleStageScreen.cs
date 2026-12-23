@@ -21,6 +21,9 @@ namespace Aetherweave
     {
         public override bool ShowTopBar { get { return false; } }
 
+        /// <summary>The build step shown in the title (doc, "Build order").</summary>
+        const string Step = "2: movement";
+
         // ---------- the resting camera (tunable; kept in PlayerPrefs) ----------
         const float DefPitch = 19f, DefYaw = 30f, DefFov = 30f, DefDist = 17f;   // the owner's view (22 Dec: "yes for now")
         static float Pref(string k, float d) { return PlayerPrefs.GetFloat("aw.stage." + k, d); }
@@ -229,9 +232,11 @@ namespace Aetherweave
         }
 
         /// <summary>
-        /// Rows (doc, "Layout"): heroes on the left, the front row nearer the middle and the back row behind it; each
-        /// row runs from the far side (higher on screen, a little further out) to the near side. Enemies mirror them;
-        /// a boss stands alone in the middle of his side.
+        /// Rows (doc, "Layout"): heroes on the left, the front row nearer the middle and the back row behind it, between
+        /// the front row's gaps; each row runs from the far side (higher on screen, a little further out) to the near
+        /// side. Enemies mirror them; a boss stands alone in the middle of his side. Laid out along the camera's own
+        /// left-right and depth (owner, 22 Dec: at his 30° turn the world-aligned rows bunched into one clump), round
+        /// the sun medallion, so all five stand apart at any turn.
         /// </summary>
         void Lay(List<BattleUnit> side, bool heroes)
         {
@@ -239,21 +244,46 @@ namespace Aetherweave
             bool rows = side.Exists(o => o.backRow) && side.Exists(o => !o.backRow);
             var front = rows ? side.FindAll(o => !o.backRow) : side;
             var back = rows ? side.FindAll(o => o.backRow) : new List<BattleUnit>();
-            LayRow(front, sign, 3.2f, 0f);
-            LayRow(back, sign, 5.9f, 0.7f);
+            LayRow(front, sign, 2.9f, 0f);
+            LayRow(back, sign, 5.7f, 0.85f);
         }
 
-        void LayRow(List<BattleUnit> row, float sign, float baseX, float zShift)
+        static readonly Vector3 Centre = new Vector3(0f, 0f, 0.7f);
+        /// <summary>The camera's left-right and depth, flat on the floor.</summary>
+        Vector3 Right { get { float r = yaw * Mathf.Deg2Rad; return new Vector3(Mathf.Cos(r), 0f, -Mathf.Sin(r)); } }
+        Vector3 Depth { get { float r = yaw * Mathf.Deg2Rad; return new Vector3(Mathf.Sin(r), 0f, Mathf.Cos(r)); } }
+        Vector3 Spot(float lateral, float depth) { return Centre + Right * lateral + Depth * depth; }
+
+        void LayRow(List<BattleUnit> row, float sign, float baseX, float dShift)
         {
             int n = row.Count;
             for (int i = 0; i < n; i++)
             {
                 var u = row[i];
-                float z = n == 1 ? 0.4f : Mathf.Lerp(2.2f, -1.6f, i / (float)(n - 1));
-                float x = sign * (baseX + z * 0.45f);   // the far end of a row sits a little further out
-                if (u.isBoss) { x = sign * 4.9f; z = 0.8f; }
-                Add(u, new Vector3(x, 0f, z + zShift));
+                float d = (n - 1) * 0.5f - i;              // far (+) to near (-)
+                float depth = d * 1.7f + dShift;
+                float lateral = sign * (baseX + d * 0.6f);   // the far end of a row sits a little further out
+                if (u.isBoss) { lateral = sign * 4.8f; depth = 0.5f; }
+                Add(u, Spot(lateral, depth));
             }
+        }
+
+        /// <summary>The camera turned: everyone standing at home moves to the new rows.</summary>
+        void Relayout()
+        {
+            if (eng == null || world == null) return;
+            var keep = new List<Fig>(figs);
+            figs.Clear();
+            Lay(eng.heroes, true); Lay(eng.enemies, false);
+            var fresh = new List<Fig>(figs);
+            figs.Clear();
+            foreach (var f in keep)
+            {
+                var nf = fresh.Find(x => x.u == f.u);
+                if (nf != null) { if (!f.away && f.move == null) f.pos = nf.home; f.home = nf.home; }
+                figs.Add(f);
+            }
+            foreach (var nf in fresh) Drop(nf);
         }
 
         void Add(BattleUnit u, Vector3 pos)
@@ -272,10 +302,47 @@ namespace Aetherweave
             f.shadow = sh.transform;
             ChibiSet set;
             if (u.isHero) set = ChibiSet.ForHero(u.hero);
-            else set = ChibiSet.ForEnemy(u.enemy, out f.mirror, out f.tint);   // enemy sets face left; a borrowed one is mirrored and tinted
+            else
+            {
+                set = ChibiSet.ForEnemy(u.enemy, out f.mirror, out f.tint);   // enemy sets face left; a borrowed one is mirrored and tinted
+                if (set == null) set = Borrowed(u.enemy, out f.mirror, out f.tint);
+            }
             if (set != null) MakeChibi(f, set);
             else MakeFlat(f);
             figs.Add(f);
+        }
+
+        /// <summary>
+        /// Enemies with no chibi set of their own (owner, 22 Dec: "Borrow a chibi set") stand as the nearest kind that has
+        /// one, by their id or the art they share: the boars as the raider boar, the wolves as the war hound, the moths as
+        /// the moth acolyte, the golems as the silk sentinel; the event bosses as the nearest set, tinted. Who has no near
+        /// kind yet (the mosslings) keeps his card. Mirrored when the set faces right, like ChibiSet.ForEnemy.
+        /// </summary>
+        static readonly Dictionary<string, string> BorrowMap = new Dictionary<string, string>
+        {
+            { "thornboar", "raider_boar" }, { "direwolf", "raider_warhound" }, { "gloommoth", "moth_acolyte" },
+            { "sungolem", "silk_sentinel" }, { "ev_golem", "silk_sentinel" }, { "ev_quetzal", "stormdrake" },
+            { "ev_shadowtezca", "tezca" }, { "ev_ghostcaptain", "raider_captain" },
+        };
+        static readonly Dictionary<string, Color> BorrowTint = new Dictionary<string, Color>
+        {
+            { "ev_golem", new Color(0.62f, 1f, 0.72f) }, { "ev_quetzal", new Color(1f, 0.9f, 0.55f) },
+            { "ev_shadowtezca", new Color(0.42f, 0.32f, 0.6f) }, { "ev_ghostcaptain", new Color(0.72f, 0.9f, 1f, 1f) },
+        };
+
+        static ChibiSet Borrowed(EnemyData e, out bool mirror, out Color tint)
+        {
+            mirror = false; tint = Color.white;
+            if (e == null || !Settings.ChibiBattle) return null;
+            string key;
+            if (!BorrowMap.TryGetValue(e.id, out key) && (e.portrait == null || !BorrowMap.TryGetValue(e.portrait.name, out key))) return null;
+            var s = ChibiSet.Load(key + "_chibi");
+            if (s == null) return null;
+            mirror = !s.FacesLeft;
+            Color c;
+            if (BorrowTint.TryGetValue(e.id, out c)) tint = c;
+            else if (e.tint.a > 0f && e.tint != Color.white) tint = e.tint;   // a recoloured variant (Duskhorn, Nightmaw...)
+            return s;
         }
 
         void MakeChibi(Fig f, ChibiSet set)
@@ -507,15 +574,28 @@ namespace Aetherweave
             if (up && !down) fx.Dust(f.pos, dust, f.style == MoveStyle.Heavy);
         }
 
-        /// <summary>The spot a melee fighter lands on to hit this target.</summary>
-        static Vector3 Strike(Fig attacker, Fig target)
+        /// <summary>The spot a melee fighter lands on to hit this target: beside him on the attacker's side of the
+        /// screen (the camera's left-right, so it holds at any turn).</summary>
+        Vector3 Strike(Fig attacker, Fig target)
         {
-            return StageMoves.StrikeSpot(attacker.home, target.pos, target.u.isBoss);
+            float side = Vector3.Dot(attacker.home - target.pos, Right) >= 0f ? 1f : -1f;
+            return target.pos + Right * side * (target.u.isBoss ? 2.3f : 1.5f);
+        }
+
+        /// <summary>The ranged half-leap spot: 40% of the way toward the target, never nearer than 3 m.</summary>
+        Vector3 Mid(Fig attacker, Fig target)
+        {
+            var d = target.pos - attacker.home; d.y = 0f;
+            float len = d.magnitude;
+            if (len < 0.01f) return attacker.home;
+            float go = Mathf.Min(len * 0.4f, Mathf.Max(0f, len - 3f));
+            return attacker.home + d / len * go;
         }
 
         static Vector3 Chest(Fig f) { return f.pos + new Vector3(0f, ChibiH * f.scale * 0.55f, 0f); }
-        /// <summary>Just over his head, where numbers start.</summary>
-        static Vector3 Head(Fig f) { return f.pos + new Vector3(0f, ChibiH * f.scale + 0.4f, 0f); }
+        /// <summary>Where his numbers start: beside him at shoulder height, on the outer side (owner, 22 Dec: numbers over
+        /// the head ran into the skill name).</summary>
+        Vector3 Head(Fig f) { return f.pos + Right * ((f.u.isHero ? -1f : 1f) * (1.1f * f.scale)) + new Vector3(0f, ChibiH * f.scale * 0.75f, 0f); }
 
         /// <summary>Heroes by class (the game's rule); enemies by row (the back row shoots or casts).</summary>
         static bool Ranged(BattleUnit u) { return u.isHero ? StageMoves.Ranged(u) : u.backRow; }
@@ -568,7 +648,7 @@ namespace Aetherweave
                         if (sf == null || tf == null) break;
                         if (Ranged(sf.u))
                         {
-                            Go(sf, StageMoves.MidField(sf.home, tf.pos), LeapKind.HalfLeap, false);
+                            Go(sf, Mid(sf, tf), LeapKind.HalfLeap, false);
                             yield return Travel(sf);
                             Act(sf, "attack");
                             yield return Wait(0.22f);
@@ -604,7 +684,7 @@ namespace Aetherweave
                         }
                         else if (foeF != null && ult)
                         {
-                            Go(sf, StageMoves.MidField(sf.home, foeF.pos), LeapKind.HalfLeap, false);   // ranged Ultimate: out to mid-field (step 3 brings the real sequence)
+                            Go(sf, Mid(sf, foeF), LeapKind.HalfLeap, false);   // ranged Ultimate: out to mid-field (step 3 brings the real sequence)
                             yield return Travel(sf);
                         }
                         else if (ally != null && ally != e.source)
@@ -756,23 +836,26 @@ namespace Aetherweave
         void BuildHud()
         {
             BackButton();
-            var title = UI.Text(root, "Battle Stage (Beta)  ·  Temple courtyard  ·  step 1: the stage and the resting camera", 24, UI.Ink, TextAnchor.MiddleLeft);
+            var title = UI.Text(root, "Battle Stage (Beta)  ·  Temple courtyard  ·  step " + Step, 24, UI.Ink, TextAnchor.MiddleLeft);
             UI.Place(title.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(214, -26), new Vector2(1200, 64));
             title.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.7f);
 
             // the camera panel, bottom left
             var panel = UI.Image(root, new Color(0.08f, 0.06f, 0.05f, 0.72f), UI.Rounded, "CameraPanel");
-            UI.Place(panel.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 24), new Vector2(560, 404));
+            UI.Place(panel.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 112), new Vector2(560, 404));
             var pt = panel.transform;
+            panel.gameObject.SetActive(false);   // folded away; the Camera button opens it
+            var camB = UI.Button(root, "Camera", () => panel.gameObject.SetActive(!panel.gameObject.activeSelf), BtnStyle.Dark, 22);
+            UI.Place(camB.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 24), new Vector2(200, 72));
             Row(pt, 0, "Tilt", () => { pitch = Mathf.Clamp(pitch - 1f, 0f, 40f); Save(); }, () => { pitch = Mathf.Clamp(pitch + 1f, 0f, 40f); Save(); });
-            Row(pt, 1, "Turn", () => { yaw = Mathf.Clamp(yaw - 2f, -40f, 40f); Save(); }, () => { yaw = Mathf.Clamp(yaw + 2f, -40f, 40f); Save(); });
+            Row(pt, 1, "Turn", () => { yaw = Mathf.Clamp(yaw - 2f, -40f, 40f); Save(); Relayout(); }, () => { yaw = Mathf.Clamp(yaw + 2f, -40f, 40f); Save(); Relayout(); });
             Row(pt, 2, "Lens", () => { fov = Mathf.Clamp(fov - 2f, 12f, 60f); Save(); }, () => { fov = Mathf.Clamp(fov + 2f, 12f, 60f); Save(); });
             Row(pt, 3, "Distance", () => { dist = Mathf.Clamp(dist - 1f, 12f, 60f); Save(); }, () => { dist = Mathf.Clamp(dist + 1f, 12f, 60f); Save(); });
             camText = UI.Text(pt, "", 20, UI.Ink, TextAnchor.MiddleLeft);
             UI.Place(camText.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(20, -304), new Vector2(520, 30));
             var driftB = UI.Button(pt, "Drift on/off", () => { drift = !drift; }, BtnStyle.Dark, 20);
             UI.Place(driftB.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -342), new Vector2(170, 54));
-            var resetB = UI.Button(pt, "Reset view", () => { pitch = DefPitch; yaw = DefYaw; fov = DefFov; dist = DefDist; Save(); }, BtnStyle.Dark, 20);
+            var resetB = UI.Button(pt, "Reset view", () => { pitch = DefPitch; yaw = DefYaw; fov = DefFov; dist = DefDist; Save(); Relayout(); }, BtnStyle.Dark, 20);
             UI.Place(resetB.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(196, -342), new Vector2(170, 54));
             ShowCam();
 
@@ -790,7 +873,7 @@ namespace Aetherweave
             UI.Place(turnText.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-28, -26), new Vector2(520, 44));
             turnText.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.7f);
             bannerText = UI.Text(root, "", 40, UI.GoldLight, TextAnchor.MiddleCenter, true);
-            UI.Place(bannerText.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -110), new Vector2(1000, 70));
+            UI.Place(bannerText.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 150), new Vector2(1000, 70));   // a band low on screen, clear of the numbers
             bannerText.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.8f);
             bannerText.color = new Color(1, 1, 1, 0);
             ShowWave();

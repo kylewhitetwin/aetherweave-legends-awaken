@@ -5,8 +5,9 @@ using UnityEngine.Rendering;
 namespace Aetherweave
 {
     /// <summary>The HD-2D battle stage "temple courtyard" (warm morning), built entirely in code as a diorama for ONE
-    /// fixed camera (resting at about (5.3, 7.3, -29), looking toward +z, 30° vertical FOV). Layers, near to far:
-    /// a dark backlit foreground frame (brazier, banner, fronds), the stone battle floor with its sun medallion, the
+    /// fixed camera (tilt 19°, turned 30° so it sits to the left looking right, 30° vertical FOV, 17 m from (0, 1.4, 0.8):
+    /// resting at about (-8.0, 6.9, -13.1)). Layers, near to far:
+    /// a dark backlit foreground frame (a brazier and fronds in the bottom-left corner), the stone battle floor with its sun medallion, the
     /// courtyard wall, braziers and banners, the great stepped temple on the right, the lake with the city of
     /// Tonatitlan, then mountain ridges, a smoking volcano and the morning sky. Fighters stand at x -7..7, z -2.5..3;
     /// x -8..8, z -3..4 is kept clear. Static scenery is merged into one mesh per material to keep draw calls low.
@@ -29,25 +30,39 @@ namespace Aetherweave
         static readonly bool UsePaintedSky = false;
 
         /// <summary>Where the camera rests; used to face static cut-outs toward it and when Tick gets no camera.</summary>
-        static readonly Vector3 RestCam = new Vector3(5.3f, 7.3f, -29f);
+        static readonly Vector3 RestCam = new Vector3(-8.0f, 6.9f, -13.1f);   // the owner's view (tilt 19, turn 30, lens 30, distance 17) sits LEFT of centre, looking right
 
         // ---------------------------------------------------------------- animated pieces
 
-        /// <summary>One brazier's fire: the flame mesh to flicker, its glow quad index and its optional point light.</summary>
+        /// <summary>One brazier's fire: where its flames stand (in the bowl), its size, brightness, flicker phase and
+        /// its optional point light. The flames, glow halo and embers are quads in shared batches (see Tick).</summary>
         class Flame
         {
-            public Transform fire;
             public Light light;
-            public Vector3 glowPos;
-            public float glowSize, phase, baseIntensity;
+            public Vector3 foot;
+            public float scale, bright, phase, baseIntensity;
         }
+
+        /// <summary>The flame layers drawn per brazier, back to front: width, height (metres at scale 1), sideways
+        /// offset of the foot, tint (multiplies the flame texture's white core → yellow → orange gradient).</summary>
+        static readonly float[] LayerW = { 0.95f, 0.5f, 0.68f, 0.36f };
+        static readonly float[] LayerH = { 1.25f, 0.85f, 0.98f, 0.55f };
+        static readonly float[] LayerX = { 0f, 0.24f, -0.06f, 0f };
+        static readonly Color[] LayerTint =
+        {
+            new Color(1f, 0.46f, 0.16f, 0.80f),   // deep orange back
+            new Color(1f, 0.60f, 0.22f, 0.80f),   // a side tongue (swaps sides slowly)
+            new Color(1f, 0.84f, 0.42f, 0.90f),   // yellow middle
+            new Color(1f, 0.97f, 0.86f, 0.95f)    // pale hot core
+        };
+        int embersPer;
 
         /// <summary>A hanging cloth that sways gently from its top edge.</summary>
         class Cloth { public Transform t; public float phase; }
 
         readonly List<Flame> flames = new List<Flame>();
         readonly List<Cloth> cloths = new List<Cloth>();
-        StageMesh.QuadBatch glows, motes, smoke;
+        StageMesh.QuadBatch glows, fire, embers, motes, smoke;
 
         // gold motes over the battle floor
         Vector3[] motePos;
@@ -125,16 +140,18 @@ namespace Aetherweave
 
             public Kit(int quality)
             {
-                paving = Mat("stone_paving", new Color(0.72f, 0.66f, 0.58f), Color.white, 0.12f, 0f, 1f);
+                // the paving and the temple blocks read too orange under the warm grade: a cool grey tint takes the
+                // saturation down (the paving more than the temple, so the temple still stands apart)
+                paving = Mat("stone_paving", new Color(0.70f, 0.67f, 0.63f), new Color(0.84f, 0.85f, 0.92f), 0.12f, 0f, 1f);
                 dark = Mat("temple_stone_dark", new Color(0.40f, 0.36f, 0.33f), Color.white, 0.1f, 0f, 1f);
                 plaster = Mat("plaster_wall", new Color(0.93f, 0.89f, 0.80f), Color.white, 0.08f, 0f, 0.6f);
                 fret = Mat("fret_trim", new Color(0.55f, 0.42f, 0.30f), Color.white, 0.15f, 0f, 1f);
-                block = Mat("stone_block_wall", new Color(0.70f, 0.63f, 0.54f), Color.white, 0.1f, 0f, 1f);
+                block = Mat("stone_block_wall", new Color(0.69f, 0.63f, 0.56f), new Color(0.93f, 0.92f, 0.96f), 0.1f, 0f, 1f);
                 roof = Mat("roof_red", new Color(0.66f, 0.20f, 0.14f), Color.white, 0.15f, 0f, 0.8f);
                 gold = Mat("gold_leaf", new Color(0.95f, 0.72f, 0.30f), Color.white, 0.55f, 0.8f, 0.6f);
                 wood = Mat("wood_planks", new Color(0.45f, 0.30f, 0.20f), Color.white, 0.1f, 0f, 0.6f);
                 cloth = Mat("banner_fabric_red", new Color(0.70f, 0.13f, 0.10f), Color.white, 0.05f, 0f, 0.6f);
-                // embers and flame: glow under URP (bloom catches it); plain warm orange otherwise
+                // the glowing ember bed in each bowl: glows under URP (bloom catches it); plain warm orange otherwise
                 fire = RenderKit.Lit(null, new Color(1f, 0.55f, 0.18f), 0f, 0f);
                 RenderKit.Emit(fire, new Color(3.2f, 1.45f, 0.35f));
                 // the foreground frame is backlit: the same surfaces at 55% brightness
@@ -193,15 +210,17 @@ namespace Aetherweave
 
         void Floor(Kit k, Transform root)
         {
-            // paving slab from z -20 to z 11, 80 m wide, UVs in world metres (3 m a tile)
-            k[k.paving].Box(new Vector3(0f, -0.5f, -4.5f), new Vector3(80f, 1f, 31f), Quaternion.identity, 3f);
+            // paving slab from z -20 to z 11 and x -80 to 40 (the turned camera looks out to the left), UVs in
+            // world metres (1.5 m a tile, for the close camera)
+            const float X0 = -80f, X1 = 40f, W = X1 - X0, CX = (X0 + X1) * 0.5f;
+            k[k.paving].Box(new Vector3(CX, -0.5f, -4.5f), new Vector3(W, 1f, 31f), Quaternion.identity, 1.5f);
             // two low steps up to the raised terrace
-            k[k.dark].Box(new Vector3(0f, 0.15f, 11.7f), new Vector3(80f, 0.3f, 1.4f), Quaternion.identity, 2f);
-            k[k.dark].Box(new Vector3(0f, 0.3f, 12.4f), new Vector3(80f, 0.6f, 1.4f), Quaternion.identity, 2f);
+            k[k.dark].Box(new Vector3(CX, 0.15f, 11.7f), new Vector3(W, 0.3f, 1.4f), Quaternion.identity, 2f);
+            k[k.dark].Box(new Vector3(CX, 0.3f, 12.4f), new Vector3(W, 0.6f, 1.4f), Quaternion.identity, 2f);
             // the terrace the wall and the temple stand on (top at y 0.6), and its lip over the lake
-            k[k.paving].Box(new Vector3(0f, -0.2f, 15f), new Vector3(80f, 1.6f, 5f), Quaternion.identity, 3f);
+            k[k.paving].Box(new Vector3(CX, -0.2f, 15f), new Vector3(W, 1.6f, 5f), Quaternion.identity, 1.5f);
             k[k.dark].Box(new Vector3(29.5f, 0.85f, 17.2f), new Vector3(21f, 0.5f, 0.6f), Quaternion.identity, 2f);
-            k[k.dark].Box(new Vector3(0f, -0.2f, 17.5f), new Vector3(80f, 1.6f, 0.4f), Quaternion.identity, 2f);
+            k[k.dark].Box(new Vector3(CX, -0.2f, 17.5f), new Vector3(W, 1.6f, 0.4f), Quaternion.identity, 2f);
 
             // the sun medallion set into the floor at the centre
             var medTex = CityTex.Load("plaza_medallion");
@@ -221,11 +240,12 @@ namespace Aetherweave
         {
             const float T = 0.6f;   // terrace top
             // low courtyard wall on the left behind the heroes: plaster, fret band cap, stone coping, pilasters
-            k[k.plaster].Box(new Vector3(-18.25f, T + 1.25f, 13.6f), new Vector3(23.5f, 2.5f, 0.8f), Quaternion.identity, 3f);
-            k[k.fret].Box(new Vector3(-18.25f, T + 2.75f, 13.6f), new Vector3(23.6f, 0.5f, 0.95f), Quaternion.identity, 1f, false, true);
-            k[k.dark].Box(new Vector3(-18.25f, T + 3.1f, 13.6f), new Vector3(24f, 0.2f, 1.1f), Quaternion.identity, 2f);
-            k[k.dark].Box(new Vector3(-18.25f, T + 0.2f, 13.5f), new Vector3(23.8f, 0.4f, 1f), Quaternion.identity, 2f);
-            for (float x = -29f; x <= -7f; x += 5.5f)
+            // (x -56 .. -6.5: the turned camera sees the wall out to about x -40 at its left edge)
+            k[k.plaster].Box(new Vector3(-31.25f, T + 1.25f, 13.6f), new Vector3(49.5f, 2.5f, 0.8f), Quaternion.identity, 3f);
+            k[k.fret].Box(new Vector3(-31.25f, T + 2.75f, 13.6f), new Vector3(49.6f, 0.5f, 0.95f), Quaternion.identity, 1f, false, true);
+            k[k.dark].Box(new Vector3(-31.25f, T + 3.1f, 13.6f), new Vector3(50f, 0.2f, 1.1f), Quaternion.identity, 2f);
+            k[k.dark].Box(new Vector3(-31.25f, T + 0.2f, 13.5f), new Vector3(49.8f, 0.4f, 1f), Quaternion.identity, 2f);
+            for (float x = -51.5f; x <= -7f; x += 5.5f)
                 k[k.dark].Box(new Vector3(x, T + 1.6f, 13.3f), new Vector3(0.8f, 3.2f, 0.6f), Quaternion.identity, 2f);
 
             // braziers on stone stands along z 10
@@ -256,16 +276,10 @@ namespace Aetherweave
             k[metal].Frustum(at + new Vector3(0f, 2.13f * s, 0f), 0.86f * s, 0.92f * s, 0.08f * s, 12, 1f, false, Quaternion.identity);
             k[k.fire].Frustum(at + new Vector3(0f, 2.1f * s, 0f), 0.8f * s, 0.8f * s, 0.04f * s, 12, 1f, true, Quaternion.identity);
 
-            // the flame: three cones in one mesh, scaled about the bowl rim to flicker
-            var fb = new StageMesh.Builder();
-            fb.Frustum(Vector3.zero, 0.5f, 0.02f, 1.15f, 8, 1f, false, Quaternion.identity);
-            fb.Frustum(new Vector3(-0.32f, 0f, 0.1f), 0.32f, 0.02f, 0.75f, 7, 1f, false, Quaternion.Euler(0f, 0f, 12f));
-            fb.Frustum(new Vector3(0.3f, 0f, -0.08f), 0.3f, 0.02f, 0.7f, 7, 1f, false, Quaternion.Euler(0f, 0f, -14f));
-            var fire = StageMesh.Piece("Fire", fb.ToMesh("BrazierFire"), k.fire, root, false);
-            fire.transform.localPosition = at + new Vector3(0f, 2.12f * s, 0f);
-            fire.transform.localScale = Vector3.one * s;
-
-            var f = new Flame { fire = fire.transform, phase = phase, glowPos = at + new Vector3(0f, 2.6f * s, 0f), glowSize = 3.4f * s };
+            // the flames themselves are soft camera-facing sprites in shared batches (Effects / Tick); they stand a
+            // little below the ember bed so their soft feet hide in the bowl. The backlit foreground brazier keeps a
+            // glowing (slightly dimmer) fire.
+            var f = new Flame { foot = at + new Vector3(0f, 2.0f * s, 0f), scale = s, bright = foreground ? 0.85f : 1f, phase = phase };
             if (light)
             {
                 var lg = new GameObject("BrazierLight");
@@ -370,11 +384,13 @@ namespace Aetherweave
 
         void Foreground(Kit k, Transform root)
         {
-            // a big dark brazier at the bottom-left corner and a banner at the bottom-right, both close to the camera
-            Brazier(k, root, new Vector3(-7.6f, 0f, -11.5f), 1.35f, true, false, 4.2f);
-            Banner(k, root, new Vector3(9.6f, 0f, -11f), 5.5f, 1f, true, 2.4f);
+            // a big dark brazier at the left edge of the owner's turned view (camera at x -8, looking right) (its bowl at the
+            // corner, flames rising along the left edge below the front heroes). The right edge of this view is
+            // where the enemies stand, so there is no foreground banner any more (the old one stood beside the
+            // camera, out of the frame); the frond clusters sit only around the brazier, below the fighters' feet.
+            Brazier(k, root, new Vector3(-7.2f, 0f, -3.8f), 1.35f, true, false, 4.2f);   // projected: bowl at the left edge, flames up the edge, clear of the back row
 
-            // alpha-cut frond clusters along the bottom edge, turned toward the resting camera
+            // alpha-cut frond clusters, turned toward the resting camera
             var tex = CityTex.Load("foliage_frond");
             if (tex == null) return;
             var m = RenderKit.Lit(tex, new Color(0.5f, 0.55f, 0.45f), 0.05f, 0f);
@@ -383,9 +399,7 @@ namespace Aetherweave
             float[,] fronds =
             {
                 // x, z, size
-                { -10.5f, -12.6f, 2.6f }, { -8.8f, -13.2f, 2.0f }, { -6.4f, -12.9f, 1.5f }, { -4.6f, -13.4f, 0.9f },
-                { 0.6f, -13.6f, 0.7f }, { 4.2f, -13.5f, 0.8f },
-                { 8.2f, -13.1f, 1.4f }, { 11.4f, -12.4f, 2.4f }, { 13.2f, -13f, 2.0f }
+                { -6.4f, -3.4f, 1.4f }, { -5.6f, -4.6f, 1.5f }, { 1.6f, -6.6f, 1.6f }, { 3.0f, -6.0f, 1.3f }   // two under the heroes' corner, two in the bottom-right corner
             };
             for (int i = 0; i < fronds.GetLength(0); i++)
             {
@@ -593,10 +607,19 @@ namespace Aetherweave
 
         void Effects(Transform root, int quality)
         {
-            var soft = UI.Soft != null ? UI.Soft.texture : null;
-            if (soft == null) return;   // without the soft sprite the quads would be hard squares: leave them out
+            // brazier fire: a warm halo behind (3050), the flame sprites (3051, back to front per brazier) and the
+            // rising embers (3052), all from textures made here so they never depend on the UI sprites
+            if (flames.Count > 0)
+            {
+                var dot = SoftDotTexture();
+                glows = new StageMesh.QuadBatch("BrazierGlows", flames.Count, RenderKit.Unlit(dot, Color.white, 3050), root);
+                fire = new StageMesh.QuadBatch("BrazierFlames", flames.Count * LayerW.Length, RenderKit.Unlit(FlameTexture(), Color.white, 3051), root);
+                embersPer = quality == 0 ? 3 : 6;
+                embers = new StageMesh.QuadBatch("BrazierEmbers", flames.Count * embersPer, RenderKit.Unlit(dot, Color.white, 3052), root);
+            }
 
-            glows = new StageMesh.QuadBatch("BrazierGlows", flames.Count, RenderKit.Unlit(soft, Color.white, 3050), root);
+            var soft = UI.Soft != null ? UI.Soft.texture : null;
+            if (soft == null) { Tick(0f, 0f, null); return; }   // without the soft sprite motes and smoke would be hard squares
 
             int count = quality == 0 ? 24 : 50;
             motePos = new Vector3[count]; moteSpeed = new float[count]; motePhase = new float[count]; moteSize = new float[count];
@@ -613,31 +636,146 @@ namespace Aetherweave
             Tick(0f, 0f, null);
         }
 
+        /// <summary>A cheap repeatable 0..1 hash (ember scatter).</summary>
+        static float Hash(float n)
+        {
+            float x = Mathf.Sin(n * 12.9898f + 78.233f) * 43758.5453f;
+            return x - Mathf.Floor(x);
+        }
+
+        static Texture2D flameTex, dotTex;
+
+        /// <summary>A soft teardrop flame (64 × 128, made once): white-hot core → yellow → orange toward the edges,
+        /// alpha fading softly at the sides, the round foot and the pointed tip.</summary>
+        static Texture2D FlameTexture()
+        {
+            if (flameTex != null) return flameTex;
+            const int W = 64, H = 128;
+            var t = new Texture2D(W, H, TextureFormat.RGBA32, false);
+            var px = new Color32[W * H];
+            var hot = new Color(1f, 0.98f, 0.90f); var yel = new Color(1f, 0.84f, 0.38f); var org = new Color(1f, 0.46f, 0.12f);
+            for (int y = 0; y < H; y++)
+            {
+                float v = (y + 0.5f) / H;   // 0 bottom .. 1 tip
+                // the half-width: a round bulb low down, tapering to a point at the top
+                const float bulb = 0.3f;
+                float r = v < bulb ? Mathf.Sqrt(Mathf.Max(0f, 1f - Mathf.Pow((bulb - v) / bulb, 2f)))
+                                   : Mathf.Pow(Mathf.Max(0f, 1f - (v - bulb) / (1f - bulb)), 1.3f);
+                r *= 0.92f;
+                for (int x = 0; x < W; x++)
+                {
+                    float u = ((x + 0.5f) / W) * 2f - 1f;
+                    float d = r > 0.001f ? Mathf.Abs(u) / r : 9f;   // 0 centre line .. 1 the flame's edge
+                    float a = 1f - Mathf.SmoothStep(0.25f, 1f, d);
+                    a *= Mathf.SmoothStep(0f, 0.12f, v);                       // soft foot
+                    a *= 1f - Mathf.SmoothStep(0.8f, 1f, v);                  // soft tip
+                    // heat: high in the middle of the bulb, falling toward the edges and the tip
+                    float heat = Mathf.Clamp01((1f - d) * 1.3f - Mathf.Max(0f, v - 0.25f) * 0.9f);
+                    var c = heat > 0.5f ? Color.Lerp(yel, hot, (heat - 0.5f) * 2f) : Color.Lerp(org, yel, heat * 2f);
+                    c.a = Mathf.Clamp01(a);
+                    px[y * W + x] = c;
+                }
+            }
+            t.SetPixels32(px);
+            t.wrapMode = TextureWrapMode.Clamp;
+            t.filterMode = FilterMode.Bilinear;
+            t.Apply(false, true);
+            flameTex = t;
+            return t;
+        }
+
+        /// <summary>A soft round white dot (32 × 32, made once) for the fire halos and embers.</summary>
+        static Texture2D SoftDotTexture()
+        {
+            if (dotTex != null) return dotTex;
+            const int S = 32;
+            var t = new Texture2D(S, S, TextureFormat.RGBA32, false);
+            var px = new Color32[S * S];
+            for (int y = 0; y < S; y++)
+                for (int x = 0; x < S; x++)
+                {
+                    float dx = (x + 0.5f) / S * 2f - 1f, dy = (y + 0.5f) / S * 2f - 1f;
+                    float d = Mathf.Sqrt(dx * dx + dy * dy);
+                    float a = Mathf.Clamp01(1f - d);
+                    px[y * S + x] = new Color(1f, 1f, 1f, a * a * (3f - 2f * a));
+                }
+            t.SetPixels32(px);
+            t.wrapMode = TextureWrapMode.Clamp;
+            t.filterMode = FilterMode.Bilinear;
+            t.Apply(false, true);
+            dotTex = t;
+            return t;
+        }
+
         // ================================================================ per frame
 
         /// <summary>Called every frame: fire flicker, brazier light flicker, motes drifting, volcano smoke rising.
-        /// Camera-facing quads (motes, smoke, glows) turn by yaw toward cam.</summary>
+        /// Camera-facing quads (flames, embers, glows, motes, smoke) turn by yaw toward cam.</summary>
         public void Tick(float time, float dt, Camera cam)
         {
             var camPos = cam != null ? cam.transform.position : RestCam;
 
+            int layers = LayerW.Length;
             for (int i = 0; i < flames.Count; i++)
             {
                 var f = flames[i];
+                float s = f.scale;
                 float n1 = Mathf.PerlinNoise(time * 3.1f, f.phase * 3f) - 0.5f;
                 float n2 = Mathf.PerlinNoise(f.phase * 5f, time * 4.3f) - 0.5f;
-                float baseS = f.glowSize / 3.4f;
-                f.fire.localScale = new Vector3(baseS * (1f + n1 * 0.12f), baseS * (1f + n2 * 0.35f), baseS * (1f + n1 * 0.12f));
-                f.fire.localRotation = Quaternion.Euler(n1 * 6f, time * 25f + f.phase * 40f, n2 * 6f);
                 if (f.light != null) f.light.intensity = f.baseIntensity * (0.85f + n2 * 0.5f + n1 * 0.2f);
+                var right = StageMesh.YawRight(f.foot, camPos);
+                // toward the camera (horizontal), to lift the front layers a hair off the back ones
+                var toCam = new Vector3(right.z, 0f, -right.x);
+
                 if (glows != null)
                 {
-                    float g = f.glowSize * (1f + n2 * 0.15f);
-                    glows.Set(i, f.glowPos - new Vector3(0f, g * 0.5f, 0f), g, g, StageMesh.YawRight(f.glowPos, camPos),
-                        new Color(1f, 0.62f, 0.28f, 0.42f + n1 * 0.15f));
+                    float g = 2.9f * s * (1f + n2 * 0.15f);
+                    var gc = f.foot + new Vector3(0f, 0.55f * s, 0f);
+                    glows.Set(i, gc - new Vector3(0f, g * 0.5f, 0f) - toCam * 0.3f * s, g, g, right,
+                        new Color(f.bright, 0.58f * f.bright, 0.24f * f.bright, (0.34f + n1 * 0.12f) * f.bright));
+                }
+
+                if (fire != null)
+                {
+                    for (int L = 0; L < layers; L++)
+                    {
+                        float pl = f.phase * 3f + L * 1.37f;
+                        float nh = Mathf.PerlinNoise(time * (3.4f + L * 0.8f), pl) - 0.5f;
+                        float nw = Mathf.PerlinNoise(pl + 7.3f, time * (2.7f + L * 0.6f)) - 0.5f;
+                        float h = LayerH[L] * s * (1f + nh * (L == 3 ? 0.25f : 0.4f));
+                        float w = LayerW[L] * s * (1f + nw * 0.16f);
+                        // the side tongue drifts from one side of the bowl to the other
+                        float ox = LayerX[L] * (L == 1 ? Mathf.Sin(time * 0.45f + f.phase) : 1f);
+                        var foot = f.foot + right * (ox * s) + toCam * (0.02f * L * s);
+                        // the tip sways sideways (more for the taller, outer layers)
+                        float sway = (Mathf.Sin(time * (2.2f + L * 0.7f) + pl) * 0.07f + nw * 0.12f) * s * (L == 3 ? 0.5f : 1f);
+                        var c = LayerTint[L];
+                        c = new Color(c.r * f.bright, c.g * f.bright, c.b * f.bright, Mathf.Clamp01(c.a * (0.88f + nh * 0.3f)));
+                        fire.SetLean(i * layers + L, foot, w, h, right, right * sway, c);
+                    }
+                }
+
+                if (embers != null)
+                {
+                    for (int j = 0; j < embersPer; j++)
+                    {
+                        float rate = 0.5f + 0.3f * Hash(j * 1.91f + f.phase);
+                        float cyc = time * rate + j / (float)embersPer + f.phase;
+                        float life = cyc - Mathf.Floor(cyc);
+                        float seed = Mathf.Floor(cyc) * 7.31f + j * 3.7f + f.phase * 11f;
+                        float sx = (Hash(seed) - 0.5f) * 0.7f, sz = (Hash(seed + 1.3f) - 0.5f) * 0.5f;
+                        var p = f.foot + right * ((sx + Mathf.Sin(time * 3f + seed) * 0.08f * life) * s) + toCam * (sz * s)
+                              + new Vector3(0f, (0.35f + life * 1.1f) * s, 0f);
+                        float sz2 = (0.05f + 0.035f * Hash(seed + 2.1f)) * s * (1f - 0.45f * life);
+                        var ec = Color.Lerp(new Color(1f, 0.92f, 0.55f), new Color(1f, 0.42f, 0.12f), life);
+                        ec.a = Mathf.Clamp01(life * 8f) * (1f - life) * 1.2f * f.bright;
+                        embers.Set(i * embersPer + j, p - new Vector3(0f, sz2 * 0.5f, 0f), sz2, sz2, right, ec);
+                    }
                 }
             }
             if (glows != null) glows.Apply();
+            if (fire != null) fire.Apply();
+            if (embers != null) embers.Apply();
 
             for (int i = 0; i < cloths.Count; i++)
             {
@@ -891,6 +1029,15 @@ namespace Aetherweave
             {
                 var r = right * (w * 0.5f);
                 var up = new Vector3(0f, h, 0f);
+                verts[i * 4] = foot - r; verts[i * 4 + 1] = foot - r + up; verts[i * 4 + 2] = foot + r + up; verts[i * 4 + 3] = foot + r;
+                cols[i * 4] = col; cols[i * 4 + 1] = col; cols[i * 4 + 2] = col; cols[i * 4 + 3] = col;
+            }
+
+            /// <summary>Like Set, but the top edge is shifted by lean (a flame's sway); the foot stays put.</summary>
+            public void SetLean(int i, Vector3 foot, float w, float h, Vector3 right, Vector3 lean, Color col)
+            {
+                var r = right * (w * 0.5f);
+                var up = new Vector3(0f, h, 0f) + lean;
                 verts[i * 4] = foot - r; verts[i * 4 + 1] = foot - r + up; verts[i * 4 + 2] = foot + r + up; verts[i * 4 + 3] = foot + r;
                 cols[i * 4] = col; cols[i * 4 + 1] = col; cols[i * 4 + 2] = col; cols[i * 4 + 3] = col;
             }
