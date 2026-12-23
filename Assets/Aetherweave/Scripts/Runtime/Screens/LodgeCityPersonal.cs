@@ -380,7 +380,7 @@ namespace Aetherweave
         const float WestIn = 226f + WestCut;   // and 42 more when the west wall came in (step 3)
         const float ShoreX = -478f + WestIn, CwZ0 = -18.25f, CwZ1 = -14.25f, CwX1 = -50.3f;   // the causeway: x ShoreX..CwX1, z CwZ0..CwZ1
         const float YX0 = ShoreX - 52f, YZ0 = -34f, YZ1 = 14f;                               // the yard's walkable ground: x YX0..ShoreX
-        static readonly Vector3 BramRing = new Vector3(ShoreX - 24f, 0f, -8f);
+        static Vector3 BramRing { get { return new Vector3(ShoreX - 24f, 0f, -8f); } }   // a property, not a static field: the Outings list (another file) reads it while statics are still being set, and a field read then was still zero, so Bram's yard outing put you at the courtyard fountain
         static readonly Vector3[] BramRoute = { new Vector3(-54.4f, -1.45f, -12.8f), new Vector3(-120f, -1.45f, -12.8f), new Vector3(ShoreX + 2.6f, -1.45f, -12.8f) };
         static readonly Vector3 BramPier = new Vector3(-52.4f, 0f, -13.0f), BramJetty = new Vector3(ShoreX + 1.6f, 0f, -11.2f);
 

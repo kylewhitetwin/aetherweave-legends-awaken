@@ -26,6 +26,7 @@ namespace Aetherweave
             {
                 if (!d.built) { d.built = true; d.root.gameObject.SetActive(true); d.build(d.root); }
                 d.root.gameObject.SetActive(true);
+                if (d.far != null) d.far.gameObject.SetActive(false);   // its far-away stand-in would overlap the real thing
             }
             // the characters' capsules and the player's controller aren't walls
             var capsules = new List<Collider>();
@@ -124,9 +125,11 @@ namespace Aetherweave
             foreach (var c in capsules) if (c != null) c.enabled = true;
             body.enabled = bodyWas;
             UpdateDistricts(0f, true);
-            int walk = 0; foreach (var r in reach) if (r) walk++;
+            int walk = 0; float rx0 = 1e9f, rx1 = -1e9f, rz0 = 1e9f, rz1 = -1e9f;
+            for (int i = 0; i < reach.Length; i++)
+                if (reach[i]) { walk++; int c = colOf[i]; float x = AMin + (c % n + 0.5f) * AGrid, z = AMin + (c / n + 0.5f) * AGrid; rx0 = Mathf.Min(rx0, x); rx1 = Mathf.Max(rx1, x); rz0 = Mathf.Min(rz0, z); rz1 = Mathf.Max(rz1, z); }
             string head = "Lodge reachability (" + System.DateTime.Now.ToString("yyyy-MM-dd HH:mm") + "): " + checkedN + " spots checked, " + bad + " problems. "
-                + ys.Count + " standing places mapped, " + walk + " reachable on foot from the palace terrace. " + (Time.realtimeSinceStartup - t0).ToString("0.0") + " s.";
+                + ys.Count + " standing places mapped, " + walk + " reachable on foot from the palace terrace (x " + rx0.ToString("0") + ".." + rx1.ToString("0") + ", z " + rz0.ToString("0") + ".." + rz1.ToString("0") + "). " + (Time.realtimeSinceStartup - t0).ToString("0.0") + " s.";
             string report = head + "\n" + (bad == 0 ? "  Every spot has floor, room to stand, and can be walked to.\n" : sb.ToString());
             try
             {
