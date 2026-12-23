@@ -1,0 +1,107 @@
+{
+ "name": "Chibi Mossling",
+ "hero": "mossling",
+ "kind": "poses",
+ "fx": "clover",
+ "ranged": false,
+ "ultfx": "none",
+ "canvas": 1024,
+ "heightPx": 900,
+ "heightM": 1.4,
+ "poses": [
+  {
+   "id": "idle",
+   "anchor": [
+    492.0,
+    889
+   ],
+   "bbox": [
+    102,
+    136,
+    979,
+    894
+   ],
+   "neck": [
+    438,
+    482
+   ],
+   "claws": [
+    974,
+    612,
+    106,
+    596
+   ],
+   "lying": false
+  },
+  {
+   "id": "hurt",
+   "anchor": [
+    649.0,
+    888
+   ],
+   "bbox": [
+    105,
+    131,
+    954,
+    893
+   ],
+   "neck": [
+    444,
+    376
+   ],
+   "claws": [
+    949,
+    605,
+    125,
+    500
+   ],
+   "lying": false
+  },
+  {
+   "id": "downed",
+   "anchor": [
+    504.6,
+    827
+   ],
+   "bbox": [
+    74,
+    205,
+    962,
+    832
+   ],
+   "neck": [],
+   "claws": [
+    957,
+    531,
+    78,
+    371
+   ],
+   "lying": true
+  },
+  {
+   "id": "attack",
+   "anchor": [
+    436.0,
+    854
+   ],
+   "bbox": [
+    34,
+    151,
+    984,
+    859
+   ],
+   "neck": [
+    469,
+    480
+   ],
+   "claws": [
+    979,
+    494,
+    108,
+    643
+   ],
+   "lying": false
+  }
+ ],
+ "facing": "left"
+}

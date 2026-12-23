@@ -1,0 +1,104 @@
+{
+ "name": "Chibi Direwolf",
+ "hero": "direwolf",
+ "kind": "poses",
+ "fx": "embers",
+ "ranged": false,
+ "ultfx": "none",
+ "canvas": 1024,
+ "heightPx": 900,
+ "heightM": 1.4,
+ "poses": [
+  {
+   "id": "idle",
+   "anchor": [
+    496.0,
+    897
+   ],
+   "bbox": [
+    47,
+    121,
+    1002,
+    902
+   ],
+   "neck": [
+    374,
+    373
+   ],
+   "claws": [
+    994,
+    661,
+    51,
+    253
+   ],
+   "lying": false
+  },
+  {
+   "id": "hurt",
+   "anchor": [
+    552.0,
+    871
+   ],
+   "bbox": [
+    99,
+    149,
+    968,
+    876
+   ],
+   "neck": [
+    369,
+    393
+   ],
+   "claws": [
+    960,
+    653,
+    103,
+    331
+   ],
+   "lying": false
+  },
+  {
+   "id": "downed",
+   "anchor": [
+    476.7,
+    798
+   ],
+   "bbox": [
+    18,
+    241,
+    1008,
+    803
+   ],
+   "neck": [],
+   "claws": [
+    996,
+    629,
+    22,
+    614
+   ],
+   "lying": true
+  },
+  {
+   "id": "attack",
+   "anchor": [
+    450.8,
+    857
+   ],
+   "bbox": [
+    12,
+    168,
+    1012,
+    862
+   ],
+   "neck": [],
+   "claws": [
+    1007,
+    543,
+    52,
+    491
+   ],
+   "lying": true
+  }
+ ],
+ "facing": "left"
+}

@@ -1,0 +1,107 @@
+{
+ "name": "Chibi Gloommoth",
+ "hero": "gloommoth",
+ "kind": "poses",
+ "fx": "arcane",
+ "ranged": false,
+ "ultfx": "none",
+ "canvas": 1024,
+ "heightPx": 900,
+ "heightM": 1.4,
+ "poses": [
+  {
+   "id": "idle",
+   "anchor": [
+    610.0,
+    979
+   ],
+   "bbox": [
+    44,
+    15,
+    951,
+    984
+   ],
+   "neck": [
+    637,
+    359
+   ],
+   "claws": [
+    931,
+    617,
+    48,
+    514
+   ],
+   "lying": false
+  },
+  {
+   "id": "hurt",
+   "anchor": [
+    633.0,
+    908
+   ],
+   "bbox": [
+    49,
+    102,
+    927,
+    913
+   ],
+   "neck": [
+    577,
+    417
+   ],
+   "claws": [
+    899,
+    163,
+    53,
+    529
+   ],
+   "lying": false
+  },
+  {
+   "id": "downed",
+   "anchor": [
+    526.2,
+    747
+   ],
+   "bbox": [
+    9,
+    286,
+    1021,
+    752
+   ],
+   "neck": [],
+   "claws": [
+    887,
+    334,
+    101,
+    592
+   ],
+   "lying": true
+  },
+  {
+   "id": "attack",
+   "anchor": [
+    671.0,
+    924
+   ],
+   "bbox": [
+    41,
+    53,
+    973,
+    929
+   ],
+   "neck": [
+    604,
+    430
+   ],
+   "claws": [
+    967,
+    61,
+    45,
+    471
+   ],
+   "lying": false
+  }
+ ],
+ "facing": "left"
+}

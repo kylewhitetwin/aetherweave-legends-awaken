@@ -1,0 +1,107 @@
+{
+ "name": "Chibi Sungolem",
+ "hero": "sungolem",
+ "kind": "poses",
+ "fx": "sparkle",
+ "ranged": false,
+ "ultfx": "none",
+ "canvas": 1024,
+ "heightPx": 900,
+ "heightM": 1.4,
+ "poses": [
+  {
+   "id": "idle",
+   "anchor": [
+    617.0,
+    1001
+   ],
+   "bbox": [
+    63,
+    40,
+    957,
+    1006
+   ],
+   "neck": [
+    506,
+    476
+   ],
+   "claws": [
+    939,
+    550,
+    73,
+    703
+   ],
+   "lying": false
+  },
+  {
+   "id": "hurt",
+   "anchor": [
+    707.0,
+    979
+   ],
+   "bbox": [
+    44,
+    56,
+    950,
+    984
+   ],
+   "neck": [
+    498,
+    466
+   ],
+   "claws": [
+    945,
+    553,
+    48,
+    400
+   ],
+   "lying": false
+  },
+  {
+   "id": "downed",
+   "anchor": [
+    522.3,
+    993
+   ],
+   "bbox": [
+    62,
+    54,
+    959,
+    998
+   ],
+   "neck": [],
+   "claws": [
+    945,
+    580,
+    84,
+    681
+   ],
+   "lying": true
+  },
+  {
+   "id": "attack",
+   "anchor": [
+    428.0,
+    998
+   ],
+   "bbox": [
+    58,
+    22,
+    976,
+    1003
+   ],
+   "neck": [
+    415,
+    529
+   ],
+   "claws": [
+    849,
+    705,
+    62,
+    152
+   ],
+   "lying": false
+  }
+ ],
+ "facing": "left"
+}

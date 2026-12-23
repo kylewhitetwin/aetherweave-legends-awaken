@@ -1,0 +1,107 @@
+{
+ "name": "Chibi Thornboar",
+ "hero": "thornboar",
+ "kind": "poses",
+ "fx": "clover",
+ "ranged": false,
+ "ultfx": "none",
+ "canvas": 1024,
+ "heightPx": 900,
+ "heightM": 1.4,
+ "poses": [
+  {
+   "id": "idle",
+   "anchor": [
+    502.0,
+    932
+   ],
+   "bbox": [
+    46,
+    66,
+    995,
+    937
+   ],
+   "neck": [
+    469,
+    346
+   ],
+   "claws": [
+    985,
+    640,
+    103,
+    386
+   ],
+   "lying": false
+  },
+  {
+   "id": "hurt",
+   "anchor": [
+    459.0,
+    929
+   ],
+   "bbox": [
+    56,
+    73,
+    993,
+    934
+   ],
+   "neck": [
+    460,
+    353
+   ],
+   "claws": [
+    988,
+    661,
+    101,
+    394
+   ],
+   "lying": false
+  },
+  {
+   "id": "downed",
+   "anchor": [
+    472.8,
+    846
+   ],
+   "bbox": [
+    36,
+    130,
+    986,
+    851
+   ],
+   "neck": [],
+   "claws": [
+    981,
+    622,
+    53,
+    488
+   ],
+   "lying": true
+  },
+  {
+   "id": "attack",
+   "anchor": [
+    431.0,
+    899
+   ],
+   "bbox": [
+    40,
+    102,
+    990,
+    904
+   ],
+   "neck": [
+    472,
+    360
+   ],
+   "claws": [
+    985,
+    446,
+    104,
+    396
+   ],
+   "lying": false
+  }
+ ],
+ "facing": "left"
+}
