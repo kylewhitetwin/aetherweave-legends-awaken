@@ -8,7 +8,7 @@ namespace Aetherweave
     /// always show; the rest opens with bond: Basics and journal 1 at bond 1, Favourites at 2, Likes &amp; Dislikes and
     /// journal 2 at 3, Personality at 4, the Secret and journal 3 at 5. Add a hero here when he joins the roster.
     /// </summary>
-    public static class HeroProfiles
+    public static partial class HeroProfiles
     {
         public class Profile
         {
@@ -21,8 +21,28 @@ namespace Aetherweave
         /// <summary>The profile for a hero id, or null if none is written yet.</summary>
         public static Profile Get(string id)
         {
+            Profile p = null;
+            if (id != null && !All.TryGetValue(id, out p)) All.TryGetValue(Game.Card(id), out p);
+            if (id != null) PxProfile(id, ref p);   // a later form may bring its own profile (private content)
+            return p;
+        }
+
+        static partial void PxProfile(string id, ref Profile p);
+
+        /// <summary>A copy of a profile, for a later form that changes only a few lines.</summary>
+        public static Profile Copy(Profile b)
+        {
+            if (b == null) return null;
+            return new Profile { species = b.species, age = b.age, birthday = b.birthday, height = b.height, weight = b.weight, blood = b.blood, homeland = b.homeland, origin = b.origin,
+                food = b.food, drink = b.drink, place = b.place, pastime = b.pastime, likes = b.likes, dislikes = b.dislikes, temperament = b.temperament, fear = b.fear,
+                secret = b.secret, journal = b.journal != null ? (string[])b.journal.Clone() : null };
+        }
+
+        /// <summary>The written profile for an id itself, without falling back to its card's.</summary>
+        public static Profile Own(string id)
+        {
             Profile p;
-            return id != null && (All.TryGetValue(id, out p) || All.TryGetValue(Game.Card(id), out p)) ? p : null;
+            return id != null && All.TryGetValue(id, out p) ? p : null;
         }
 
         static Profile P(string species, string age, string birthday, string height, string weight, string blood, string homeland, string origin,
