@@ -677,6 +677,27 @@ namespace Aetherweave
                 "Ran into me. Literally. Apologised three times and was gone before I could answer.",
                 "Knows every roof in the lower city. Showed me two. Wouldn't show me the third.",
                 "He doesn't flinch at the bell any more. He says it's because I'm usually close by.") },
+            // Renzo (owner-approved, 23 Dec)
+            { "renzo", P("Capybara",
+                "42",
+                "21 September, the maize harvest",
+                "5'9\" (175 cm)",
+                "230 lb (104 kg)",
+                "A",
+                "Tonatitlan, the market",
+                "Native; keeps the biggest stall in the market",
+                "Tamales from his own stall",
+                "Atole with cinnamon",
+                "His stall at sunrise, before the crowds",
+                "Feeding anyone who stands still long enough",
+                "Full baskets, haggling with regulars, marigolds, children who say thank you",
+                "Wasted food, bullies, rotten fruit sold as fresh, an empty table",
+                "Warm, unhurried, stubborn when someone's hungry",
+                "A year when the fields fail",
+                "The bandage is from the day the beasts came through the market. He pulled a child out from under a fruit cart and has never mentioned it.",
+                "Handed me a tamale before he said hello. Wouldn't take payment. Charged Griff double.",
+                "Shelled beans with him for an hour. He knows every family that buys from him, and every family that can't.",
+                "Saw him slip food into the baskets of three customers who didn't ask. He winked at me. I'm keeping the secret.") },
         };
     }
 }

@@ -88,6 +88,7 @@ namespace Aetherweave
                 Pop(u, MilestoneBook.Of("hildergrant").passive, ev);
             }
             u.healFocus = M(u, "elden", 2) ? MostHurt(u) : null;   // Second Reading: chosen before anyone is healed
+            if (M(u, "renzo", 1)) renzoFocus = MostHurt(u);   // Renzo's Second Helping: the most hurt ally, chosen before anyone is healed
             if (u.isHero)
             {
                 // Linden, The Flowers Talk Back: allies in his row heal 3% max HP each turn (was 4% as a 4-star)
@@ -112,6 +113,8 @@ namespace Aetherweave
         /// <summary>After a hero's Skill: the Skill milestones.</summary>
         void MsAfterSkill(BattleUnit u, BattleUnit target, List<BattleEvent> ev)
         {
+            // Renzo, Nobody Leaves Hungry: after Second Helping, every ally +10% DEF for 2 turns
+            if (M(u, "renzo", 2)) foreach (var a in heroes) if (!a.dead) AddBuff(a, StatKind.DEF, 0.1f, ev, 2);
             // Tavi, First to the Gate: Ring the Alarm gets the whole party moving
             if (M(u, "tavi", 1)) foreach (var a in heroes) if (!a.dead) AddBuff(a, StatKind.SPD, 0.1f, ev, 2);
             if (M(u, "tezca", 1))
@@ -183,6 +186,7 @@ namespace Aetherweave
         void MsAfterUltimate(BattleUnit u, List<BattleEvent> ev)
         {
             if (M(u, "tezca", 3)) foreach (var a in Allies(u)) AddShield(u, a, u.maxHp * 0.1f, ev, u.hero.ultimate.effect);
+            if (M(u, "renzo", 3)) foreach (var a in heroes) if (!a.dead) GainEnergy(a, 10f);   // Harvest Table: everyone eats
             if (M(u, "bartholomew", 3)) { CleanseWard(u, true, false, ev); u.taunt = cfg.buffTurns + 1; u.tauntStamp = stamp; }
             if (M(u, "elden", 3))
                 foreach (var a in Allies(u)) { a.hotShare = 0.08f; a.hotTurns = 2; a.hotSource = u; }
@@ -244,6 +248,7 @@ namespace Aetherweave
         {
             if (src == null) return 1f;
             float m = 1f;
+            if (M(src, "renzo", 1) && skillCaster == src && t == renzoFocus) m *= 1.15f;   // Nobody Leaves Hungry: the most hurt ally
             if (M(src, "corin", 1) && skillCaster == src && t.HpRatio < 0.5f) m *= 1.15f;   // 4-star level (23 Dec; was 10%)
             if (M(src, "corin", 2)) m *= 1f + 0.03f * Get("tally", src);
             return m;
@@ -287,6 +292,7 @@ namespace Aetherweave
 
         /// <summary>Who is casting an Ultimate right now (Griff's Cackling Carnage).</summary>
         BattleUnit ultCaster;
+        BattleUnit renzoFocus;   // the ally Renzo's Second Helping heals 15% more (milestone 1)
         /// <summary>Once-a-battle triggers: Lucien's first turn, Brannoc's Honey Bread.</summary>
         readonly HashSet<string> onceDone = new HashSet<string>();
         bool Once(BattleUnit u, string tag) { return onceDone.Add(tag + "#" + heroes.IndexOf(u)); }

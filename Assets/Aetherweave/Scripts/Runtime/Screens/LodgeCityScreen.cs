@@ -2468,6 +2468,7 @@ namespace Aetherweave
                 case "jasper": return new SpotDef(27.6f, 0f, 20f, 90f, 0.6f);            // at the courier post
                 case "kesh": return new SpotDef(34f, 0f, -4f, 180f, 3f);                 // working the crowd
                 case "kael": return new SpotDef(39f, 0f, -12f, -90f, 0.2f);              // at the blade-seller's stall
+                case "renzo": return new SpotDef(29f, 0f, -2f, 90f, 0.4f);               // at his food stall, basket on the counter
                 // the streets and canals
                 case "marrek": return new SpotDef(-28.6f, 0f, 6.8f, 90f, 0.6f);          // at the canal pier
                 case "finn": return new SpotDef(-31.2f, 0f, 3f, 90f, 0.6f);              // on the pier

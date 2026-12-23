@@ -1302,6 +1302,40 @@
    "costumes": []
   },
   {
+   "id": "renzo",
+   "name": "Renzo Maiz",
+   "title": "The Stallholder Who Stayed",
+   "rarity": 3,
+   "element": "solar",
+   "role": "Healer",
+   "weapon": "First Fruits Basket",
+   "personality": "Gracious",
+   "quote": "Nobody leaves his stall hungry, and nobody leaves his side alone.",
+   "skillName": "Second Helping",
+   "skillType": "heal",
+   "ultName": "Harvest Table",
+   "ultType": "sanctuary",
+   "limited": false,
+   "voicePitch": 0.75,
+   "hpMod": 1.1,
+   "tapLines": [
+    "Sit. You look like a man who skipped breakfast.",
+    "Best maize in Tonatitlan. Don't tell the other stalls I said so. They know.",
+    "A full belly fixes half of what ails you. Herbs fix the rest.",
+    "Haggling's a dance, Weaver. You lead. I'll still win."
+   ],
+   "greetings": [
+    "Fresh off the cart! Take one. Take two.",
+    "Slow hour. Good. Sit with me and shell beans.",
+    "Closing up. There's always one tamale left over for a friend.",
+    "Still awake? Warm atole. Doctor's orders. Well, stallholder's."
+   ],
+   "outfit": "#2f6b3a",
+   "outfit2": "#d4a020",
+   "reach": "Ranged",
+   "costumes": []
+  },
+  {
    "id": "kemmet",
    "name": "Kemmet Lastlight",
    "title": "Judge of the Final Hour",
@@ -14003,6 +14037,30 @@
    "desc": "Tavi's signature staff: a sun disc and a great bell that wakes the whole city.",
    "pool": true,
    "icon": "wpn_sig_tavi"
+  },
+  {
+   "id": "sig_renzo",
+   "name": "First Fruits Basket",
+   "rarity": 3,
+   "type": "Staff",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "Healing",
+     "value": 0.138
+    },
+    {
+     "kind": "HPPct",
+     "value": 0.066
+    }
+   ],
+   "owner": "renzo",
+   "cls": "Healer",
+   "any": false,
+   "bestFor": "Best for Renzo: bigger heals and a sturdier healer.",
+   "desc": "Renzo's signature basket: the first fruits of the harvest, shared with everyone.",
+   "pool": true,
+   "icon": "wpn_sig_renzo"
   },
   {
    "id": "sig_thane",

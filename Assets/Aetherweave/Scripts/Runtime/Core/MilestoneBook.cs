@@ -69,6 +69,11 @@ namespace Aetherweave
                 "Ring the Alarm also gives the whole party +10% SPD for 2 turns.",
                 "He starts every battle with 30 energy.",
                 "Every enemy Dawnbell Peal hits is pushed back in the turn order." } } },
+            // Renzo (owner-approved, 23 Dec): the stallholder healer, 3-star
+            { "renzo", new Entry { passive = "Nobody Leaves Hungry", text = new[] {
+                "Second Helping heals the most hurt ally 15% more.",
+                "After Second Helping, every ally gets +10% DEF for 2 turns.",
+                "Harvest Table also gives every ally 10 energy." } } },
             // batch 3: the 3-stars (turning 4-star, turning 5-star, full Ascension)
             { "pip", new Entry { passive = "Just in Case", text = new[] {
                 "Brave Hop gives 5 more energy and Pip a shield worth 10% of his max HP.",
