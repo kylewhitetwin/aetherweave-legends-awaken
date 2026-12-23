@@ -1184,7 +1184,7 @@
    "id": "corin",
    "name": "Corin Ashvale",
    "title": "Hearth Medic",
-   "rarity": 3,
+   "rarity": 4,
    "element": "ember",
    "role": "Healer",
    "weapon": "Ember Censer",
@@ -13900,17 +13900,17 @@
   {
    "id": "sig_corin",
    "name": "Ashvale Ember Censer",
-   "rarity": 3,
+   "rarity": 4,
    "type": "Staff",
-   "atk": 28,
+   "atk": 42,
    "mods": [
     {
      "kind": "Healing",
-     "value": 0.138
+     "value": 0.188
     },
     {
      "kind": "HPPct",
-     "value": 0.066
+     "value": 0.09
     }
    ],
    "owner": "corin",

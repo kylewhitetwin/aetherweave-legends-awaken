@@ -21,7 +21,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 72;   // 72 rarity changes: Linden, Brannoc and Griff 3-star, Kesh 4-star (Kesh takes Griff's Dawnfeather's Call rate-up); 71 the standard banners are the Sun Codex; 70 Dawnfeather's Call rate-up 4-stars; 69 bond to 10 (children stop at 5); 68 greetings match the recordings; 67 personality subclasses; 60 and 61 are the other session's; 62 the Chinampa Fields shop items; 63 the prince and the new start; 64 form settings sync and the prince's milestones; 65-66 the standard banner's new name (22 Dec)
+        public const int ContentVersion = 73;   // 73 Corin 4-star (fills the 4-star Healer gap); 72 rarity changes: Linden, Brannoc and Griff 3-star, Kesh 4-star (Kesh takes Griff's Dawnfeather's Call rate-up); 71 the standard banners are the Sun Codex; 70 Dawnfeather's Call rate-up 4-stars; 69 bond to 10 (children stop at 5); 68 greetings match the recordings; 67 personality subclasses; 60 and 61 are the other session's; 62 the Chinampa Fields shop items; 63 the prince and the new start; 64 form settings sync and the prince's milestones; 65-66 the standard banner's new name (22 Dec)
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -69,6 +69,7 @@ namespace Aetherweave.EditorTools
                 { 70, "Dawnfeather's Call features Thane, Griff and Marrek as its rate-up 4-stars." },
                 { 71, "The standard banner is renamed Sun Codex: Dawn Breaks." },
                 { 72, "Rarity changes: Linden, Brannoc and Griff are now 3-star and Kesh is 4-star, with their signature weapons to match. Kesh takes Griff's place as a Dawnfeather's Call rate-up." },
+                { 73, "Corin is now 4-star, with his signature weapon to match." },
             };
             var lines = new List<string>();
             foreach (var kv in notes) if (kv.Key > from && kv.Key <= ContentVersion) lines.Insert(0, "• " + kv.Value);
@@ -428,11 +429,11 @@ namespace Aetherweave.EditorTools
                 UnityEngine.Object.DestroyImmediate(fresh);
                 EditorUtility.SetDirty(battle);
             }
-            if (db.contentVersion < 72)
+            if (db.contentVersion < 73)
             {
-                // rarity changes (owner, 23 Dec): Linden, Brannoc and Griff 3-star, Kesh 4-star. Owned heroes keep their progress;
+                // rarity changes (owner, 23 Dec): Linden, Brannoc and Griff 3-star, Kesh 4-star (v72); Corin 4-star (v73). Owned heroes keep their progress;
                 // signature weapons follow from the content file (weapons are rebuilt from it on every update)
-                foreach (var id in new[] { "rowan", "brannoc", "griff", "kesh" })
+                foreach (var id in new[] { "rowan", "brannoc", "griff", "kesh", "corin" })
                 {
                     var jc = c.characters.Find(x => x.id == id); var ch = db.Character(id);
                     if (jc != null && ch != null && ch.rarity != jc.rarity) { ch.rarity = jc.rarity; EditorUtility.SetDirty(ch); }
