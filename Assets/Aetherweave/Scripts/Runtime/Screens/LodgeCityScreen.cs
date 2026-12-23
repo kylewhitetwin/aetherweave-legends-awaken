@@ -2432,7 +2432,7 @@ namespace Aetherweave
                 switch (id)
                 {
                     case "tezca": return new SpotDef(-7f, TempleTop, -69f, 90f, 0.6f);        // keeping watch from the Sunwheel ledge
-                    case "kemmet": return new SpotDef(-14.4f, 12f, 28f, 180f, 0.3f);          // on the palace roof over the west wing, keeping the last hour (owner, 23 Dec)
+                    case "kemmet": return new SpotDef(-8.5f, Upper, 19.8f, 180f, 0.3f);      // the palace terrace's west end, under the roof where his scene is (owner, 23 Dec: the roof has no way up)
                     case "bartholomew": return new SpotDef(8.5f, 0f, -50.3f, 0f, 0.3f);       // guarding the temple door
                     case "ishan": return new SpotDef(8f, TempleTop, -70f, -90f, 0.5f);        // stargazing on the summit
                     case "noct": return new SpotDef(5.5f, 0f, -49.5f, 0f, 0.6f);              // playing on the temple steps
