@@ -20,7 +20,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 69;   // 69 bond to 10 (children stop at 5); 68 greetings match the recordings; 67 personality subclasses; 60 and 61 are the other session's; 62 the Chinampa Fields shop items; 63 the prince and the new start; 64 form settings sync and the prince's milestones; 65-66 the standard banner's new name (22 Dec)
+        public const int ContentVersion = 70;   // 70 Dawnfeather's Call rate-up 4-stars; 69 bond to 10 (children stop at 5); 68 greetings match the recordings; 67 personality subclasses; 60 and 61 are the other session's; 62 the Chinampa Fields shop items; 63 the prince and the new start; 64 form settings sync and the prince's milestones; 65-66 the standard banner's new name (22 Dec)
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -65,6 +65,7 @@ namespace Aetherweave.EditorTools
                 { 67, "Class and personality are separate: each hero takes his new personality (Cheerful, Stoic, Brooding, Fierce, Suave, Gracious, Honorable, Roguish)." },
                 { 68, "Heroes whose personality changed keep the greetings they recorded, so the words match the voice." },
                 { 69, "Bond goes to 10 once Act 2 starts (Tezca, the prince, Linden and Pip stop at 5); the first fight is coached in 3D; story scenes get Auto and text-speed buttons." },
+                { 70, "Dawnfeather's Call features Thane, Griff and Marrek as its rate-up 4-stars." },
             };
             var lines = new List<string>();
             foreach (var kv in notes) if (kv.Key > from && kv.Key <= ContentVersion) lines.Insert(0, "• " + kv.Value);
@@ -423,6 +424,19 @@ namespace Aetherweave.EditorTools
                 battle.sealTurns = fresh.sealTurns; battle.sealImmuneTurns = fresh.sealImmuneTurns; battle.ultSealTurns = fresh.ultSealTurns;
                 UnityEngine.Object.DestroyImmediate(fresh);
                 EditorUtility.SetDirty(battle);
+            }
+            if (db.contentVersion < 70)
+            {
+                // Dawnfeather's Call's rate-up 4-stars (owner, 22 Dec): Thane, Griff and Marrek, from the content file
+                var jd = c.banners.Find(x => x.id == "dawn");
+                if (jd != null)
+                    foreach (var gb in db.gacha.banners)
+                        if (gb != null && gb.id == "dawn")
+                        {
+                            gb.featured4.Clear();
+                            foreach (var f in jd.featured4) { var fc = db.Character(f); if (fc != null) gb.featured4.Add(fc); }
+                            EditorUtility.SetDirty(db.gacha);
+                        }
             }
             if (db.contentVersion < 67)
             {
