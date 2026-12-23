@@ -30,7 +30,7 @@ namespace Aetherweave
     /// Entry point. Creates the camera, event system, audio and UI canvas, then shows the home screen.
     /// Added automatically when you press Play in any scene.
     /// </summary>
-    public class GameRoot : MonoBehaviour
+    public partial class GameRoot : MonoBehaviour
     {
         public static GameRoot I { get; private set; }
         public const string PreviewStoryKey = "aw.preview.story";
@@ -199,8 +199,8 @@ namespace Aetherweave
             fit.content = canvasRoot;
             fit.Apply();
 
-            screenLayer = UI.Fill(UI.Node("Screens", canvasRoot), 0, BarH, 0, 0);
-            BuildTopBar();
+            screenLayer = UI.Fill(UI.Node("Screens", canvasRoot), FrameLeft, FrameTop, 0, 0);
+            BuildChrome();   // the top bar, or the side rail with Layout Beta on (GameRootRail)
             overlayLayer = UI.Fill(UI.Node("Overlays", canvasRoot));
             modalLayer = UI.Fill(UI.Node("Modals", canvasRoot));
             toastLayer = UI.Fill(UI.Node("Toasts", canvasRoot));
@@ -378,7 +378,7 @@ namespace Aetherweave
             if (currencyTip != null) Destroy(currencyTip.gameObject);
             if (currencyTipFade != null) StopCoroutine(currencyTipFade);
             bool phone = UI.Phone;
-            var bg = UI.Image(topBar, new Color(0.157f, 0.122f, 0.086f, 0.97f), UI.Pill, "CurrencyTip");
+            var bg = UI.Image(TipHost, new Color(0.157f, 0.122f, 0.086f, 0.97f), UI.Pill, "CurrencyTip");
             UI.Trim(bg, UI.Gold);
             bg.raycastTarget = false;
             currencyTip = bg.rectTransform;
@@ -393,7 +393,7 @@ namespace Aetherweave
             currencyTip.position = (c[0] + c[3]) * 0.5f;
             currencyTip.anchoredPosition += new Vector2(0, phone ? -14 : -10);
             // keep it on screen at the right edge
-            var pc = new Vector3[4]; topBar.GetWorldCorners(pc);
+            var pc = new Vector3[4]; TipHost.GetWorldCorners(pc);
             var mine = new Vector3[4]; currencyTip.GetWorldCorners(mine);
             if (mine[3].x > pc[3].x) currencyTip.position += new Vector3(pc[3].x - mine[3].x - 8, 0, 0);
             currencyTip.SetAsLastSibling();
@@ -616,8 +616,7 @@ namespace Aetherweave
             }
             // keep the phone awake through battles (Auto can run a long time without a touch)
             Screen.sleepTimeout = id == ScreenId.Battle || id == ScreenId.Battle3D ? SleepTimeout.NeverSleep : SleepTimeout.SystemSetting;
-            topBar.gameObject.SetActive(current.ShowTopBar);
-            UI.Fill(screenLayer, 0, current.ShowTopBar ? BarH : 0, 0, 0);
+            PlaceScreens(current.ShowTopBar);
             current.root = UI.Fill(UI.Node(id.ToString(), screenLayer));
             current.Build();
             if (current.MusicClip != null) AudioManager.I.PlayMusicClip(current.MusicClip); else AudioManager.I.PlayMusic(current.Music);
