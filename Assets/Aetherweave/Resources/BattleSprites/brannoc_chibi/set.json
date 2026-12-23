@@ -1,5 +1,5 @@
 {
- "name": "Chibi Brannoc",
+ "name": "Brannoc",
  "hero": "brannoc",
  "kind": "poses",
  "fx": "clover",
@@ -319,24 +319,24 @@
   {
    "id": "entrance",
    "anchor": [
-    507.0,
-    851
+    338.0,
+    889
    ],
    "bbox": [
-    100,
-    210,
-    798,
-    856
+    96,
+    147,
+    810,
+    895
    ],
    "neck": [
-    555,
-    455
+    543,
+    388
    ],
    "claws": [
-    793,
-    636,
-    108,
-    658
+    804,
+    608,
+    128,
+    564
    ],
    "lying": false
   },
