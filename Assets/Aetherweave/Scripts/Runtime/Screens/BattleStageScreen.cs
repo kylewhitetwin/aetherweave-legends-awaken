@@ -324,7 +324,7 @@ namespace Aetherweave
                 if (u.isBoss) { x = sign * lay.bossX; z = lay.bossDepth; }
                 if (sign < 0f) { x += lay.heroShift; z += lay.heroDepth; }
                 else { x += lay.enemyShift; z += lay.enemyDepth; }
-                var nudge = lay.Nudge(sign < 0f, side.IndexOf(u));   // one fighter at a time, by his place in the team / wave
+                var nudge = lay.Nudge(sign < 0f, side.IndexOf(u), eng.formation);   // one fighter at a time, by his place in the team / wave (heroes: per formation)
                 Add(u, new Vector3(x + nudge.x, 0f, z + zShift + nudge.y));
             }
         }

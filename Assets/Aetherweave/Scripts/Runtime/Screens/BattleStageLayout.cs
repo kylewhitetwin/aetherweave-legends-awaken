@@ -1,5 +1,6 @@
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Aetherweave
 {
@@ -53,15 +54,17 @@ namespace Aetherweave
         [Range(-4f, 6f)] public float bossDepth = 0.8f;
 
         [Header("One fighter at a time")]
-        [Tooltip("A nudge for each hero, in team order (element 0 = the first hero in your team): X moves him right (positive) or left, Y further away (positive) or nearer. Added on top of the rows above.")]
-        public Vector2[] heroNudge = new Vector2[6];
+        [Tooltip("Shield Wall (3 in front, 2 behind): a nudge for each hero, in team order (element 0 = the first hero in your team): X moves him right (positive) or left, Y further away (positive) or nearer. Added on top of the rows above.")]
+        [FormerlySerializedAs("heroNudge")] public Vector2[] shieldWallNudge = new Vector2[6];
+        [Tooltip("Arrow Line (2 in front, 3 behind): a nudge for each hero, in team order (element 0 = the first hero in your team): X right / left, Y further / nearer.")]
+        public Vector2[] arrowLineNudge = new Vector2[6];
         [Tooltip("A nudge for each enemy, in the wave's order (element 0 = the first enemy): X right / left, Y further / nearer.")]
         public Vector2[] enemyNudge = new Vector2[6];
 
-        /// <summary>The nudge for the i-th hero or enemy (zero when the list is shorter).</summary>
-        public Vector2 Nudge(bool hero, int i)
+        /// <summary>The nudge for the i-th hero (by his team's formation) or enemy (zero when the list is shorter).</summary>
+        public Vector2 Nudge(bool hero, int i, Formation formation)
         {
-            var a = hero ? heroNudge : enemyNudge;
+            var a = !hero ? enemyNudge : formation == Formation.ArrowLine ? arrowLineNudge : shieldWallNudge;
             return a != null && i >= 0 && i < a.Length ? a[i] : Vector2.zero;
         }
 

@@ -167,3 +167,5 @@ public sealed class VideoPlayer:UnityEngine.Behaviour{
 namespace UnityEngine{ public enum PrimitiveType{Sphere,Capsule,Cylinder,Cube,Plane,Quad} }
 
 namespace UnityEngine { public static class Graphics{ public static void Blit(Texture s,RenderTexture d){} } }
+
+namespace UnityEngine.Serialization { [System.AttributeUsage(System.AttributeTargets.Field, AllowMultiple = true)] public class FormerlySerializedAsAttribute:System.Attribute{ public FormerlySerializedAsAttribute(string oldName){} } }
