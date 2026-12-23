@@ -57,7 +57,7 @@ namespace Aetherweave
         [NoAutoStaticsCleanup] static readonly Dictionary<string, Profile> All = new Dictionary<string, Profile>
         {
             { "kemmet", P("Jackal",
-                "30",
+                "Looks 30",
                 "The last night of the year",
                 "6'4\" (193 cm)",
                 "172 lb (78 kg)",
