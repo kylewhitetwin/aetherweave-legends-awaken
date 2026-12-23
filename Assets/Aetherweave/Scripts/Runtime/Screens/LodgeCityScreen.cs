@@ -2462,6 +2462,7 @@ namespace Aetherweave
                 case "ishan": return new SpotDef(3f, TempleTop, -83f, 180f, 0.6f);             // in the Sunwheel room
                 case "noct": return new SpotDef(12f, 4f, -54.5f, -90f, 0.6f);                  // the little chapel on the first ledge
                 case "nilo": return new SpotDef(6.5f, 0f, -50.5f, 0f, 0.8f);                   // painting the temple's lowest wall
+                case "tzayul": return new SpotDef(-1.5f, 0f, -50.5f, 0f, 0.8f);               // practising proclamations on the temple steps
                 // the market
                 case "hildergrant": return new SpotDef(27f, 0f, -22.3f, 180f, 0.4f);     // at the dice table
                 case "ozric": return new SpotDef(31f, 0f, -12f, -90f, 0.3f);             // behind his tea-and-hex stall

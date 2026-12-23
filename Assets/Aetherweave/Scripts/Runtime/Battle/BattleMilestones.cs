@@ -116,6 +116,8 @@ namespace Aetherweave
         {
             // Renzo, Nobody Leaves Hungry: after Second Helping, every ally +10% DEF for 2 turns
             if (M(u, "renzo", 2)) foreach (var a in heroes) if (!a.dead) AddBuff(a, StatKind.DEF, 0.1f, ev, 2);
+            // Tzayul, The Herald's Voice: Hear Ye! gives the ally with the least energy 10 more
+            if (M(u, "tzayul", 1)) { BattleUnit low = null; foreach (var a in heroes) if (!a.dead && (low == null || a.energy < low.energy)) low = a; if (low != null) GainEnergy(low, 10f); }
             // Nilo, Fresh Coat: Wet Paint in the eyes cuts the ATK of each enemy it hit by 10% for 2 turns
             if (M(u, "nilo", 1)) foreach (var f in hitLog) if (!f.dead && !f.isHero) AddBuff(f, StatKind.ATK, -0.1f, ev, 2);
             // Tavi, First to the Gate: Ring the Alarm gets the whole party moving
@@ -242,7 +244,7 @@ namespace Aetherweave
 
         /// <summary>Extra Frenzy, Flourish hits; longer Anthem boosts; Kemmet's wider judgment.</summary>
         int MsExtraHits(BattleUnit u) { int n = M(u, "durgan", 3) ? 2 : M(u, "caelum", 3) || M(u, "finn", 3) ? 1 : 0; PxExtraHits(u, ref n); return n; }
-        int MsAnthemTurns(BattleUnit u) { return M(u, "tezca", 3) || M(u, "lumen", 3) || M(u, "pip", 3) ? 1 : 0; }
+        int MsAnthemTurns(BattleUnit u) { return M(u, "tezca", 3) || M(u, "lumen", 3) || M(u, "tzayul", 3) ? 1 : 0; }   // Pip's is a heavy blow now (23 Dec)
         float MsAnthemHeal(BattleUnit u) { return M(u, "toma", 3) ? 0.2f : 0.1f; }    // Festival of Lights heals 20%
         bool MsSameTarget(BattleUnit u) { return M(u, "bram", 3); }                   // Death Roll Fists
         float MsPoisonPower(BattleUnit src) { return M(src, "kesh", 3) && ultCaster == src ? 1.4f : 1f; }   // Sandsea Blight
@@ -314,6 +316,13 @@ namespace Aetherweave
         {
             if (t.isHero)
             {
+                if (heroes.Exists(z => !z.dead && z != t && M(z, "tzayul", 2)) && onceDone.Add("tzayul_fall"))
+                {
+                    // Tzayul, The Herald's Voice: the first time an ally falls, every other ally gains 15 energy
+                    var tz = heroes.Find(z => !z.dead && z != t && M(z, "tzayul", 2));
+                    foreach (var o in heroes) if (!o.dead && o != t) GainEnergy(o, 15f);
+                    Pop(tz, MilestoneBook.Of("tzayul").passive, ev);
+                }
                 // Pip's Just in Case: when an ally falls, +20% ATK and 20 energy
                 foreach (var p in heroes) if (!p.dead && p != t && M(p, "pip", 2)) { AddBuff(p, StatKind.ATK, 0.2f, ev, 99); GainEnergy(p, 20f); Pop(p, MilestoneBook.Of("pip").passive, ev); }
                 return;

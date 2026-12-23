@@ -84,7 +84,7 @@ Check(!Game.IsCurrentFormat(old) && Game.IsCurrentFormat(Game.NewSave()) && Game
 // login includes the daily supply
 { var S2=Game.Save; S2.loginDate=""; int g0=S2.gems; Login.Check(); Check(S2.gems>=g0+db.dailyGems && S2.lastDaily==Game.Today,"login pays the daily supply (+"+(S2.gems-g0)+" gems)"); }
 // classes
-Check(CH["bartholomew"].Class==Role.Tank && CH["durgan"].Class==Role.DPS && CH["vesper"].Class==Role.Afflictor && CH["reyn"].Class==Role.Controller && CH["pip"].Class==Role.Support && CH["elden"].Class==Role.Healer && CH["kael"].Class==Role.Vanguard && CH["jasper"].Class==Role.Specialist,"archetypes map to classes");
+Check(CH["bartholomew"].Class==Role.Tank && CH["durgan"].Class==Role.DPS && CH["vesper"].Class==Role.Afflictor && CH["reyn"].Class==Role.Controller && CH["toma"].Class==Role.Support && CH["elden"].Class==Role.Healer && CH["kael"].Class==Role.Vanguard && CH["jasper"].Class==Role.Specialist,"archetypes map to classes");
 Check(!WP["g_oakheart"].CanEquip(CH["durgan"]) && WP["g_oakheart"].CanEquip(CH["hector"]) && WP["g_oakheart"].CanEquip(CH["jasper"]),"class weapons: Guardian shield refuses a Striker, fits a Guardian and a Specialist");
 Func<string[],List<string>> Texts=(ids)=>{ var st=new StageData(); st.level=20; st.waves=new List<EnemyWave>(); for(int w=0;w<3;w++){var wave=new EnemyWave(); wave.enemies.Add(EN["thornboar"]); wave.enemies.Add(EN["sungolem"]); wave.enemies.Add(EN["boss_caelum"]); st.waves.Add(wave);}
   var team=new List<HeroEntry>(); foreach(var id in ids){ team.Add(new HeroEntry{character=CH[id],stats=Game.BaseStats(CH[id],cfg,40,0,0)}); }
@@ -327,7 +327,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   var seen=new HashSet<string>(); bool uniq=true; foreach(var ct in Citizens.All){ if(!seen.Add(ct.key)||!seen.Add("n:"+ct.name)) uniq=false; }
   Check(uniq && Citizens.Lines(Citizens.Get("soldier_puma"),false).Length>0,"citizen keys and names are unique and everyone has something to say"); }
 { // recorded voice lines: 13 clips per hero, and the text that plays each one
-  var awaiting=new HashSet<string>{"kemmet","tavi","renzo","hector","nilo"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
+  var awaiting=new HashSet<string>{"kemmet","tavi","renzo","hector","nilo","tzayul"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
   int missing=0; foreach(var id in CH.Keys) if(!awaiting.Contains(id) && !CH[id].unreleased && (string.IsNullOrEmpty(CH[id].formOf) || CH[id].adult)) foreach(var k in VoiceLines.Kinds) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/"+VoiceLines.Path(id,k)+".mp3")) missing++;
   Check(CH.Count>=29 && missing==0 && VoiceLines.Kinds.Length==13,"every hero has his 13 recorded lines ("+CH.Count+" heroes, "+missing+" missing; awaiting recording: "+string.Join(", ",awaiting)+")");
   var vh=ScriptableObject.CreateInstance<CharacterData>(); vh.id="elden"; vh.personality=Personality.Gracious;
@@ -365,7 +365,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Console.WriteLine("best level-40 no ascension ATK "+ma+" DEF "+md);
   Check(ca>ma && cd>md && cs>0,"stat bars have room above a level-40 hero"); }
 { // side profiles: four views for every hero
-  int miss=0; var sidesAwaiting=new HashSet<string>{"tavi","renzo","hector","nilo"}; // art not made yet
+  int miss=0; var sidesAwaiting=new HashSet<string>{"tavi","renzo","hector","nilo","tzayul"}; // art not made yet
   foreach(var id in CH.Keys) if(!CH[id].unreleased && !sidesAwaiting.Contains(id)) foreach(var k in new[]{"full_l","full_r","bust_l","bust_r"}) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/Sides/"+id+"_"+k+".png")) miss++;
   Check(miss==0,"every hero has his four side profiles ("+miss+" missing)"); }
 // seals (owner, 21 Dec)
@@ -772,6 +772,11 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(nl.buffs.Exists(b=>b.stat==StatKind.SPD&&Math.Abs(b.value-0.15f)<0.001f),"Nilo r2: +15% SPD at the start of the battle");
   nl.energy=cfg.ultimateCost; qnl.HeroAct(nl,ActionKind.Ultimate,null);
   Check(V(qnl,"durgan").buffs.Exists(b=>b.stat==StatKind.ATK&&Math.Abs(b.value-0.1f)<0.001f),"Nilo r3: The Noon Mural gives every ally +10% ATK");
+  // Pip is a Striker (23 Dec): r3 Clover Charge pierces; young Tzayul: r1 Hear Ye! tops up the lowest energy, r3 First Proclamation 1 turn longer
+  Check(CH["pip"].Class==Role.DPS && CH["pip"].ultimate.type==UltimateType.Execute && BattleEngine.RowOf(V(Q(new[]{"pip"},3,47),"pip"),ActionKind.Ultimate)==RowAttack.Pierce,"Pip: a Striker whose Clover Charge executes and pierces");
+  Check(CH["tzayul"].rarity==3 && CH["tzayul"].child && CH["tzayul"].Class==Role.Support && CH["tzayul"].element==Element.Verdant && HeroProfiles.Get("tzayul").age=="17","young Tzayul: 3-star Verdant Support, a minor, with his profile");
+  Func<int,float> tzE=(ms)=>{ var q=Q(new[]{"tzayul","durgan"},ms,48); var u=V(q,"tzayul"); var dd=V(q,"durgan"); u.energy=50; dd.energy=0; u.cooldown=0; q.HeroAct(u,ActionKind.Skill,null); return dd.energy; };
+  float tz0=tzE(0), tz1=tzE(3); Check(Math.Abs(tz1-tz0-10f)<0.5f,"Tzayul r1: Hear Ye! gives the ally with the least energy 10 more ("+tz0+" -> "+tz1+")");
   // Hector is 16 (owner, 23 Dec): the squire keeps his card, class, element and milestones; his kit names and profile are the young ones
   Check(CH["hector"].child && CH["hector"].Class==Role.Tank && CH["hector"].element==Element.Tide && CH["hector"].rarity==3,"young Hector: a child, still a 3-star Tide Guardian");
   Check(HeroProfiles.Get("hector").age=="16" && MilestoneBook.Of("hector").text[2].StartsWith("Squire's Oath"),"young Hector's profile (16) and milestone text (Squire's Oath)");

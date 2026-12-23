@@ -69,6 +69,11 @@ namespace Aetherweave
                 "Ring the Alarm also gives the whole party +10% SPD for 2 turns.",
                 "He starts every battle with 30 energy.",
                 "Every enemy Dawnbell Peal hits is pushed back in the turn order." } } },
+            // young Tzayul (owner-approved, 23 Dec): the herald-in-training, 3-star Verdant Support
+            { "tzayul", new Entry { passive = "The Herald's Voice", text = new[] {
+                "Hear Ye! gives the ally with the least energy 10 more.",
+                "The first time an ally falls each battle, every other ally gains 15 energy.",
+                "First Proclamation lasts 1 turn longer." } } },
             // Nilo (owner-approved, 23 Dec): the mural painter, 4-star Verdant Specialist
             { "nilo", new Entry { passive = "Fresh Coat", text = new[] {
                 "Wet Paint also cuts the ATK of each enemy it hits by 10% for 2 turns.",
@@ -83,7 +88,7 @@ namespace Aetherweave
             { "pip", new Entry { passive = "Just in Case", text = new[] {
                 "Brave Hop gives 5 more energy and Pip a shield worth 10% of his max HP.",
                 "When an ally falls, Pip gains +20% ATK and 20 energy.",
-                "Clover Charge lasts 1 turn longer." } } },
+                "Clover Charge also strikes the enemy behind its target." } } },   // Pip is a Striker (23 Dec; was: lasts 1 turn longer)
             { "toma", new Entry { passive = "Lights the Way Home", text = new[] {
                 "Lantern Glow also heals each ally it Cleanses for 8% max HP.",
                 "Allies below 30% HP take 15% less damage.",

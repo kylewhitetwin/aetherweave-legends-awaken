@@ -21,7 +21,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 77;   // 77 Nilo Sunfleck joins (4-star Verdant Specialist); 76 Hector is 16 (a squire; same id, so saves keep him); 75 Renzo Maiz joins (3-star Solar Healer); 74 Tavi Fleetfoot joins (4-star Solar Striker; the prologue's runner is Tavi); 73 Corin 4-star (fills the 4-star Healer gap); 72 rarity changes: Linden, Brannoc and Griff 3-star, Kesh 4-star (Kesh takes Griff's Dawnfeather's Call rate-up); 71 the standard banners are the Sun Codex; 70 Dawnfeather's Call rate-up 4-stars; 69 bond to 10 (children stop at 5); 68 greetings match the recordings; 67 personality subclasses; 60 and 61 are the other session's; 62 the Chinampa Fields shop items; 63 the prince and the new start; 64 form settings sync and the prince's milestones; 65-66 the standard banner's new name (22 Dec)
+        public const int ContentVersion = 78;   // 78 Pip is a Striker; Tzayul Verdance joins (3-star Verdant Support); 77 Nilo Sunfleck joins (4-star Verdant Specialist); 76 Hector is 16 (a squire; same id, so saves keep him); 75 Renzo Maiz joins (3-star Solar Healer); 74 Tavi Fleetfoot joins (4-star Solar Striker; the prologue's runner is Tavi); 73 Corin 4-star (fills the 4-star Healer gap); 72 rarity changes: Linden, Brannoc and Griff 3-star, Kesh 4-star (Kesh takes Griff's Dawnfeather's Call rate-up); 71 the standard banners are the Sun Codex; 70 Dawnfeather's Call rate-up 4-stars; 69 bond to 10 (children stop at 5); 68 greetings match the recordings; 67 personality subclasses; 60 and 61 are the other session's; 62 the Chinampa Fields shop items; 63 the prince and the new start; 64 form settings sync and the prince's milestones; 65-66 the standard banner's new name (22 Dec)
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -72,6 +72,7 @@ namespace Aetherweave.EditorTools
                 { 73, "Corin is now 4-star, with his signature weapon to match." },
                 { 74, "Tavi Fleetfoot joins: a 4-star Solar Striker in the standard banner, with his Dawnbell Alarm Staff. The prologue's runner is Tavi." },
                 { 75, "Renzo Maiz joins: a 3-star Solar Healer in the standard banner, with his First Fruits Basket." },
+                { 78, "Pip is a Striker now: Clover Charge is one heavy blow and his Lucky Blade is a Striker weapon. Tzayul Verdance joins: a 3-star Verdant Support in the standard banner, with his Herald's Practice Staff." },
                 { 77, "Nilo Sunfleck joins: a 4-star Verdant Specialist in the standard banner, with his Sunspot Mural Disc." },
                 { 76, "Hector is 16 now: a squire at the west gate, with new art, moves, lines and his Practice Halberd. He keeps his class, element, bond and progress." },
             };
@@ -457,6 +458,17 @@ namespace Aetherweave.EditorTools
                 {
                     var jc = c.characters.Find(x => x.id == id); var ch = db.Character(id);
                     if (jc != null && ch != null && ch.rarity != jc.rarity) { ch.rarity = jc.rarity; EditorUtility.SetDirty(ch); }
+                }
+            }
+            if (db.contentVersion < 78)
+            {
+                // Pip is a Striker (owner, 23 Dec): his class and Clover Charge (now an execute) follow the content file; his progress is kept
+                var jp = c.characters.Find(x => x.id == "pip"); var pc = db.Character("pip");
+                if (jp != null && pc != null)
+                {
+                    pc.role = Parse(jp.role, pc.role);
+                    if (pc.ultimate != null) { pc.ultimate.type = Parse(jp.ultType, pc.ultimate.type); pc.ultimate.power = -1f; pc.ultimate.description = ""; }
+                    EditorUtility.SetDirty(pc);
                 }
             }
             if (db.contentVersion < 76)

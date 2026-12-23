@@ -847,7 +847,7 @@
    "title": "Hedge Squire",
    "rarity": 3,
    "element": "verdant",
-   "role": "Support",
+   "role": "DPS",
    "weapon": "Short Sword",
    "personality": "Honorable",
    "child": true,
@@ -855,7 +855,7 @@
    "skillName": "Brave Hop",
    "skillType": "pounce",
    "ultName": "Clover Charge",
-   "ultType": "anthem",
+   "ultType": "execute",
    "limited": false,
    "voicePitch": 1.4516129032258065,
    "tapLines": [
@@ -1360,6 +1360,40 @@
    "outfit2": "#e9c46a",
    "reach": "Ranged",
    "skillRow": "Snipe",
+   "costumes": []
+  },
+  {
+   "id": "tzayul",
+   "name": "Tzayul Verdance",
+   "title": "Herald-in-Training",
+   "rarity": 3,
+   "element": "verdant",
+   "role": "Support",
+   "weapon": "Herald's Practice Staff",
+   "personality": "Cheerful",
+   "child": true,
+   "quote": "Practises every proclamation on the pigeons first. They've heard them all.",
+   "skillName": "Hear Ye!",
+   "skillType": "rally",
+   "ultName": "First Proclamation",
+   "ultType": "anthem",
+   "limited": false,
+   "voicePitch": 1.15,
+   "tapLines": [
+    "Hear ye, hear ye! ...Too loud? The herald says there's no such thing.",
+    "One day I'll announce the festival from the temple steps. Today I announce lunch.",
+    "The feather's from my first proclamation. I didn't stutter once. Well. Once.",
+    "If you need everyone to hear something, I'm your bird."
+   ],
+   "greetings": [
+    "Good morning! I've practised the dawn call six times already.",
+    "Market's loud this afternoon. I'm louder. It's a contest.",
+    "Lamps are lit! That's my favourite announcement.",
+    "Shh. Heralds rest their voices at night. ...Goodnight, Weaver!"
+   ],
+   "outfit": "#2e8b3a",
+   "outfit2": "#e8dcc0",
+   "reach": "Ranged",
    "costumes": []
   },
   {
@@ -13802,21 +13836,21 @@
    "name": "Clovertuft Lucky Blade",
    "rarity": 3,
    "type": "Blade",
-   "atk": 28,
+   "atk": 32,
    "mods": [
     {
-     "kind": "StartEnergy",
-     "value": 11.0
+     "kind": "ATKPct",
+     "value": 0.083
     },
     {
-     "kind": "UltPower",
-     "value": 0.11
+     "kind": "CritDamage",
+     "value": 0.165
     }
    ],
    "owner": "pip",
-   "cls": "Support",
+   "cls": "DPS",
    "any": false,
-   "bestFor": "Best for Pip: starting energy and ultimate power for a brave little cheerleader.",
+   "bestFor": "Best for Pip: ATK and crit damage for a little striker who hits above his size.",
    "desc": "Pip's signature short sword.",
    "pool": true,
    "icon": "wpn_sig_pip"
@@ -14116,6 +14150,30 @@
    "desc": "Nilo's signature palette disc.",
    "pool": true,
    "icon": "wpn_sig_nilo"
+  },
+  {
+   "id": "sig_tzayul",
+   "name": "Herald's Practice Staff",
+   "rarity": 3,
+   "type": "Staff",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "StartEnergy",
+     "value": 11.0
+    },
+    {
+     "kind": "UltPower",
+     "value": 0.11
+    }
+   ],
+   "owner": "tzayul",
+   "cls": "Support",
+   "any": false,
+   "bestFor": "Best for Tzayul: a head start on energy and a louder Ultimate.",
+   "desc": "Tzayul's plain wooden staff, with the feather from his first proclamation.",
+   "pool": true,
+   "icon": "wpn_sig_tzayul"
   },
   {
    "id": "sig_thane",
