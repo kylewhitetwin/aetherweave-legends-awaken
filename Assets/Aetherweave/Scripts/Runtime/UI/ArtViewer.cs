@@ -8,7 +8,7 @@ namespace Aetherweave
     /// <summary>
     /// Full-screen art viewer for a hero (the "model viewer" of gacha games): pinch or scroll to zoom,
     /// drag to move, double-tap to zoom in or out, tap to hide the controls. A picture menu switches between the
-    /// full body, portrait, expressions, ultimate video, classic art and any reference sheets. Switch unlocked outfits,
+    /// full body, portrait, expressions, ultimate video, classic art, any reference sheets and the chibi battle sprites. Switch unlocked outfits,
     /// change the backdrop, and hear the hero say a line. Back or Close shuts it.
     /// </summary>
     public static class ArtViewer
@@ -17,7 +17,44 @@ namespace Aetherweave
         static int backdrop = 1;
 
         /// <summary>One entry in the picture menu.</summary>
-        class Pic { public string name; public Sprite sprite; public bool expressions, sides, video, intro, portrait, body; public int sheetOf; }
+        class Pic { public string name; public Sprite sprite; public bool expressions, sides, video, intro, portrait, body, chibi; public int sheetOf; }
+
+        /// <summary>The battle poses in the order the viewer shows them, with their names.</summary>
+        static readonly string[,] PoseNames = {
+            { "idle", "Idle" }, { "entrance", "Entrance" }, { "windup", "Wind-up" }, { "strike", "Strike" },
+            { "skill_windup", "Skill wind-up" }, { "skill", "Skill" }, { "ultimate", "Ultimate" }, { "guard", "Guard" },
+            { "dodge", "Dodge" }, { "hurt", "Hurt" }, { "stunned", "Stunned" }, { "idle_low", "Wounded" },
+            { "downed", "Downed" }, { "recover", "Recover" }, { "cheer", "Cheer" }, { "victory", "Victory" } };
+
+        /// <summary>The hero's chibi battle poses as sprites, all cut to the same frame (the union of the poses'
+        /// drawn areas) so he doesn't jump about as the arrows step through them. Empty when he has no set.</summary>
+        static void ChibiPoses(CharacterData c, List<Sprite> sprites, List<string> names)
+        {
+            var set = ChibiSet.Load(c.id + "_chibi");
+            if (set == null) return;
+            float cv = set.Canvas, x0 = cv, y0 = cv, x1 = 0, y1 = 0;
+            foreach (var kv in set.poses)
+            {
+                var b = kv.Value.bbox;
+                if (b == null || b.Length < 4) { x0 = 0; y0 = 0; x1 = cv; y1 = cv; continue; }
+                x0 = Mathf.Min(x0, b[0]); y0 = Mathf.Min(y0, b[1]); x1 = Mathf.Max(x1, b[2]); y1 = Mathf.Max(y1, b[3]);
+            }
+            const float pad = 16f;
+            x0 = Mathf.Max(0, x0 - pad); y0 = Mathf.Max(0, y0 - pad); x1 = Mathf.Min(cv, x1 + pad); y1 = Mathf.Min(cv, y1 + pad);
+            var order = new List<string>();
+            for (int i = 0; i < PoseNames.GetLength(0); i++) order.Add(PoseNames[i, 0]);
+            foreach (var p in set.data.poses) if (p != null && !order.Contains(p.id)) order.Add(p.id);   // any pose not in the list goes at the end
+            foreach (var id in order)
+            {
+                Texture2D t;
+                if (!set.tex.TryGetValue(id, out t) || t == null) continue;
+                float k = t.width / cv;   // the texture may be imported smaller than the canvas
+                var r = new Rect(x0 * k, (cv - y1) * k, (x1 - x0) * k, (y1 - y0) * k);   // bbox is y-down, textures are y-up
+                sprites.Add(Sprite.Create(t, r, new Vector2(0.5f, 0.5f), 100f));
+                int ni = order.IndexOf(id);
+                names.Add(ni < PoseNames.GetLength(0) ? PoseNames[ni, 1] : id.Replace('_', ' '));
+            }
+        }
 
         /// <summary>Every picture the hero has, in menu order: full body, portrait, expressions, ultimate video, classic art,
         /// then any extra pictures in Resources/Gallery/&lt;hero id&gt;/ (reference sheets), named after their files.</summary>
@@ -42,6 +79,8 @@ namespace Aetherweave
             // the reference sheet of each costume he owns, loaded when picked
             for (int i = 1; i < c.CostumeCount; i++)
                 if (c.Costume(i).hasSheet && Game.Owned(c.id) != null && Game.CostumeOpen(c, i)) l.Add(new Pic { name = c.CostumeName(i) + " sheet", sheetOf = i });
+            // his chibi battle poses, last in the menu; the arrows at the sides step through them
+            if (ChibiSet.Load(c.id + "_chibi") != null) l.Add(new Pic { name = "Battle sprites", chibi = true });
             return l;
         }
 
@@ -115,6 +154,21 @@ namespace Aetherweave
             UI.Fill(exprLabel.rectTransform, 10, 0, 10, 0);
             UI.Size(UI.Button(exprRow, "›", () => { if (onSides()) si = (si + 1) % 4; else ei = (ei + 1) % emotions.Length; applyPicture(); }, BtnStyle.Dark, 36), 70, 70);
 
+            // battle sprites: big arrows at the left and right edges, the pose's name at the top
+            var poseSprites = new List<Sprite>(); var poseNames = new List<string>();
+            bool posesLoaded = false;
+            int ki = 0;
+            var poseNav = UI.Fill(UI.Node("BattlePoses", chrome));
+            var poseLabelBg = UI.Image(poseNav, new Color(0, 0, 0, 0.45f), UI.Pill, "Pose");
+            UI.Place(poseLabelBg.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -30), new Vector2(360, 70));
+            var poseLabel = UI.Text(poseLabelBg.transform, "", 26, UI.Ink, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Fill(poseLabel.rectTransform, 10, 0, 10, 0);
+            var prevPose = UI.Button(poseNav, "‹", () => { if (poseSprites.Count > 0) { ki = (ki + poseSprites.Count - 1) % poseSprites.Count; applyPicture(); } }, BtnStyle.Dark, 56);
+            UI.Place(prevPose.GetComponent<RectTransform>(), new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(40, 0), new Vector2(100, 150));
+            var nextPose = UI.Button(poseNav, "›", () => { if (poseSprites.Count > 0) { ki = (ki + 1) % poseSprites.Count; applyPicture(); } }, BtnStyle.Dark, 56);
+            UI.Place(nextPose.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-40, 0), new Vector2(100, 150));
+            poseNav.gameObject.SetActive(false);
+
             // the picture menu: a button showing the current picture, opening a list of them all
             var picBtn = UI.Button(chrome, "Full body", null, BtnStyle.Dark, 24);
             var picRt = picBtn.GetComponent<RectTransform>();
@@ -132,10 +186,11 @@ namespace Aetherweave
             {
                 int cos = unlocked[ci];
                 var pic = pics[Mathf.Clamp(pi, 0, pics.Count - 1)];
-                Sprite spr = pic.portrait ? c.GetPortrait(cos) : pic.body ? c.Body(cos) : pic.sheetOf > 0 ? c.CostumeSheet(pic.sheetOf) : pic.expressions ? c.Expression(emotions[ei]) : pic.sides ? SideArt.Get(c, si >= 2, si % 2 == 1) : pic.sprite;
+                if (pic.chibi && !posesLoaded) { ChibiPoses(c, poseSprites, poseNames); posesLoaded = true; }
+                Sprite spr = pic.chibi ? (poseSprites.Count > 0 ? poseSprites[Mathf.Clamp(ki, 0, poseSprites.Count - 1)] : null) : pic.portrait ? c.GetPortrait(cos) : pic.body ? c.Body(cos) : pic.sheetOf > 0 ? c.CostumeSheet(pic.sheetOf) : pic.expressions ? c.Expression(emotions[ei]) : pic.sides ? SideArt.Get(c, si >= 2, si % 2 == 1) : pic.sprite;
                 if (spr == null) spr = c.GetPortrait(cos);
                 art.sprite = spr;
-                art.color = pic.sheetOf > 0 || pic.body || pic.sides ? Color.white : c.GetTint(cos);
+                art.color = pic.sheetOf > 0 || pic.body || pic.sides || pic.chibi ? Color.white : c.GetTint(cos);
                 // fit the picture's own shape inside the screen (tall full bodies use the height, wide sheets the width)
                 float aspect = spr != null && spr.rect.height > 0 ? spr.rect.width / spr.rect.height : 1f;
                 float room = stage.rectTransform.rect.height;
@@ -144,13 +199,15 @@ namespace Aetherweave
                 art.rectTransform.sizeDelta = new Vector2(fw, fh);
                 zoom.ResetView();
                 exprRow.gameObject.SetActive(pic.expressions || pic.sides);
+                poseNav.gameObject.SetActive(pic.chibi && poseSprites.Count > 0);
+                if (pic.chibi && poseNames.Count > 0) poseLabel.text = poseNames[Mathf.Clamp(ki, 0, poseNames.Count - 1)] + "  <size=20><color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">" + (ki + 1) + " / " + poseNames.Count + "</color></size>";
                 exprRow.sizeDelta = new Vector2(pic.sides ? 620 : 520, 72);
                 if (exprLabel != null) exprLabel.text = pic.sides ? sideNames[si] : emotions[ei].ToString();
                 if (el != null) UI.Size(el, pic.sides ? 400 : 300, 70);
                 picText.text = pic.name;
                 if (outfitLabel != null) outfitLabel.text = cos == 0 ? "Default outfit" : c.CostumeName(cos);
             };
-            System.Action applyOutfit = () => applyPicture();
+            System.Action applyOutfit = () => applyPicture();   // the battle sprites have no outfits, they keep showing the pose
             picBtn.onClick.AddListener(() =>
             {
                 AudioManager.I.Sfx("click");
