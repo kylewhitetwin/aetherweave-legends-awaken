@@ -1002,6 +1002,7 @@ namespace Aetherweave
             BuildReynCamp(root);
             BuildPipLoft(root);
             BuildHeraldHouse(root);   // Tzayul's bell loft on the temple plaza (owner-approved 23 Dec)
+            BuildRenzoStall(root);   // the lamp, stool and bean baskets on Renzo's stall (owner-approved 23 Dec)
             BuildRunnersBell(root);   // Tavi's runners' bell on the tavern roof (owner-approved 23 Dec)
             BuildBramYard(root);
             BuildLindenGarden(root);
@@ -2474,7 +2475,7 @@ namespace Aetherweave
                 case "jasper": return new SpotDef(27.6f, 0f, 20f, 90f, 0.6f);            // at the courier post
                 case "kesh": return new SpotDef(34f, 0f, -4f, 180f, 3f);                 // working the crowd
                 case "kael": return new SpotDef(39f, 0f, -12f, -90f, 0.2f);              // at the blade-seller's stall
-                case "renzo": return new SpotDef(29f, 0f, -2f, 90f, 0.4f);               // at his food stall, basket on the counter
+                case "renzo": return new SpotDef(31f, 0f, 10f, -90f, 0.4f);              // behind his food stall, the one nearest the tavern (his bond-3 place)
                 case "breno": return new SpotDef(36.5f, 0f, 8f, 180f, 0.8f);             // loitering by the market, flipping his coin
                 // the streets and canals
                 case "marrek": return new SpotDef(-28.6f, 0f, 6.8f, 90f, 0.6f);          // at the canal pier
