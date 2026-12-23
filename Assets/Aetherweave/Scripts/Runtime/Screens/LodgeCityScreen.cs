@@ -1002,6 +1002,7 @@ namespace Aetherweave
             BuildReynCamp(root);
             BuildPipLoft(root);
             BuildHeraldHouse(root);   // Tzayul's bell loft on the temple plaza (owner-approved 23 Dec)
+            BuildRunnersBell(root);   // Tavi's runners' bell on the tavern roof (owner-approved 23 Dec)
             BuildBramYard(root);
             BuildLindenGarden(root);
             BuildQuarterSW(root);
