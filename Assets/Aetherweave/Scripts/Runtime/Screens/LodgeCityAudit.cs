@@ -203,8 +203,25 @@ namespace Aetherweave
                 for (int i = colStart[c]; i < colStart[c + 1]; i++) line.Append(" " + ys[i].ToString("0.00") + (reach[i] ? "w" : ""));
                 bl.AppendLine(line.ToString());
             };
-            for (float pz = -12f; pz >= -26f; pz -= 0.5f) probe(0.25f, pz);
-            for (float px = 16f; px <= 26f; px += 0.5f) probe(px, -5.75f);
+            // small maps of the floor near y 0: '.' walked, 'o' mapped but not walked, '#' no room to stand
+            System.Action<string, float, float, float, float, float> map = (name, x0, x1, z0, z1, fy) =>
+            {
+                bl.AppendLine("Map: " + name + " (x " + x0 + ".." + x1 + " left to right, z " + z1 + " at top down to " + z0 + ", floor near " + fy + ")");
+                for (float pz = z1; pz >= z0; pz -= AGrid)
+                {
+                    var row = new StringBuilder("  ");
+                    for (float px = x0; px <= x1; px += AGrid)
+                    {
+                        int ix = Mathf.FloorToInt((px - AMin) / AGrid), iz = Mathf.FloorToInt((pz - AMin) / AGrid);
+                        int c = iz * n + ix; char ch = '#';
+                        for (int i = colStart[c]; i < colStart[c + 1]; i++) if (Mathf.Abs(ys[i] - fy) < 0.6f) ch = reach[i] ? '.' : 'o';
+                        row.Append(ch);
+                    }
+                    bl.AppendLine(row.ToString() + "  z " + pz.ToString("0.0"));
+                }
+            };
+            map("the causeway's end and the temple plaza", -14f, 14f, -56f, -40f, 0f);
+            map("the market by the tavern", 26f, 45f, 8f, 25f, 0f);
             bl.AppendLine("At each failing spot (surface hit, normal, what crowds a body there, and whether the map has it):");
             foreach (var dline in detail) bl.AppendLine(dline);
             // the floor under a few failing spots, as the map saw it
