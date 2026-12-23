@@ -22,7 +22,7 @@ namespace Aetherweave
         public override bool ShowTopBar { get { return false; } }
 
         /// <summary>The build step shown in the title (doc, "Build order").</summary>
-        const string Step = "4: battle screen";
+        const string Step = "5: enemies";
 
         // ---------- the resting camera (tunable; kept in PlayerPrefs) ----------
         const float DefPitch = 19f, DefYaw = 30f, DefFov = 30f, DefDist = 17f;   // the owner's view (22 Dec: "yes for now")
@@ -64,6 +64,8 @@ namespace Aetherweave
             public MoveStyle style;
             public float fade = 1f;      // a defeated enemy fades out
             public Transform ring;       // the target ring under an enemy (step 4)
+            public EnemyKind kind;       // how an enemy moves (step 5)
+            public float hover;          // a flyer floats this high over his shadow
         }
 
         readonly List<Fig> figs = new List<Fig>();
@@ -341,9 +343,55 @@ namespace Aetherweave
             foreach (var nf in fresh) Drop(nf);
         }
 
+        // ---------- enemies by kind (step 5; owner, 22 Dec: "By kind", flyers "Hover and bob", sizes "By size class") ----------
+
+        public enum EnemyKind { Soldier, Beast, Flyer, Heavy, Caster }
+
+        /// <summary>How each enemy moves: beasts pounce, flyers swoop and hover, heavy ones stomp, casters cast where they
+        /// stand, soldiers leap like heroes. By id, else by the art he shares (recolours), else the back row casts.</summary>
+        static readonly Dictionary<string, EnemyKind> Kinds = new Dictionary<string, EnemyKind>
+        {
+            { "mossling", EnemyKind.Beast }, { "thornboar", EnemyKind.Beast }, { "direwolf", EnemyKind.Beast }, { "reefjaw", EnemyKind.Beast },
+            { "cinderbat", EnemyKind.Flyer }, { "gloommoth", EnemyKind.Flyer }, { "stormdrake", EnemyKind.Flyer }, { "ev_quetzal", EnemyKind.Flyer },
+            { "sungolem", EnemyKind.Heavy }, { "silk_sentinel", EnemyKind.Heavy }, { "ev_golem", EnemyKind.Heavy },
+            { "moth_acolyte", EnemyKind.Caster },
+        };
+
+        /// <summary>Size on the stage (bosses are 1.45 regardless): small creatures a bit smaller, big ones bigger.</summary>
+        static readonly Dictionary<string, float> Sizes = new Dictionary<string, float>
+        {
+            { "mossling", 0.85f }, { "cinderbat", 0.85f }, { "gloommoth", 0.9f },
+            { "thornboar", 1.15f }, { "sungolem", 1.2f }, { "silk_sentinel", 1.2f }, { "stormdrake", 1.2f }, { "ev_golem", 1.25f },
+        };
+
+        static string BaseId(EnemyData e) { return e == null ? "" : e.portrait != null && !Kinds.ContainsKey(e.id) && !Sizes.ContainsKey(e.id) ? e.portrait.name : e.id; }
+
+        static EnemyKind KindOf(EnemyData e)
+        {
+            EnemyKind k;
+            if (e == null) return EnemyKind.Soldier;
+            if (Kinds.TryGetValue(e.id, out k) || Kinds.TryGetValue(BaseId(e), out k)) return k;
+            return e.backRow ? EnemyKind.Caster : EnemyKind.Soldier;
+        }
+
+        static float SizeOf(EnemyData e)
+        {
+            float s;
+            if (e != null && (Sizes.TryGetValue(e.id, out s) || Sizes.TryGetValue(BaseId(e), out s))) return s;
+            return 1f;
+        }
+
         void Add(BattleUnit u, Vector3 pos)
         {
             var f = new Fig { u = u, home = pos, pos = pos, scale = u.isBoss ? BossScale : 1f, style = StageMoves.StyleFor(u) };
+            if (!u.isHero)
+            {
+                f.kind = KindOf(u.enemy);
+                if (!u.isBoss) f.scale = SizeOf(u.enemy);
+                f.style = f.kind == EnemyKind.Beast ? MoveStyle.Nimble : f.kind == EnemyKind.Heavy ? MoveStyle.Heavy
+                        : f.kind == EnemyKind.Flyer || f.kind == EnemyKind.Caster ? MoveStyle.Graceful : u.isBoss ? MoveStyle.Heavy : MoveStyle.Steady;
+                if (f.kind == EnemyKind.Flyer) f.hover = 1.1f;
+            }
             var go = new GameObject(u.name);
             go.transform.SetParent(world.transform, false);
             go.transform.position = pos;
@@ -498,6 +546,7 @@ namespace Aetherweave
             }
             // face the camera (round the upright axis), then squash, flip and lean round his middle
             var p = f.pose.pos;
+            if (f.hover > 0f && !f.u.dead) p.y += f.hover + Mathf.Sin(time * 2.1f + f.home.x) * 0.12f;   // a flyer floats and bobs
             var to = p - cam.transform.position; to.y = 0f;
             var look = to.sqrMagnitude > 0.001f ? Quaternion.LookRotation(to) : Quaternion.identity;
             float roll = f.pose.spin + f.pose.lean;   // both signed by StageMove (positive = anticlockwise on screen)
@@ -509,7 +558,7 @@ namespace Aetherweave
             f.t.localScale = new Vector3(1f / Mathf.Sqrt(sq), sq, 1f);
             if (f.shadow != null)
             {
-                float lift = Mathf.Clamp01(p.y / 3f);
+                float lift = Mathf.Clamp01((p.y - f.hover) / 3f);
                 f.shadow.position = new Vector3(p.x, 0.03f, p.z);
                 if (f.ring != null) f.ring.position = new Vector3(p.x, 0.04f, p.z);
                 f.shadow.localScale = Vector3.one * (1f - 0.5f * lift);
@@ -668,7 +717,8 @@ namespace Aetherweave
             if (f == null) return;
             // a back-row hero arcs high over the front row on the way out and back
             bool over = f.u.backRow && (kind == LeapKind.Leap || kind == LeapKind.HalfLeap);
-            f.move = new StageMove(f.pos, to, kind, f.style, over, homeward);
+            var style = homeward && f.kind == EnemyKind.Beast ? MoveStyle.Steady : f.style;   // a beast bounds back, no backflip
+            f.move = new StageMove(f.pos, to, kind, style, over, homeward);
             f.moveT = 0f;
             f.pos = to;   // where he'll be once the move is done
             f.away = !homeward;
@@ -714,10 +764,10 @@ namespace Aetherweave
             return attacker.home + d / len * go;
         }
 
-        static Vector3 Chest(Fig f) { return f.pos + new Vector3(0f, ChibiH * f.scale * 0.55f, 0f); }
+        static Vector3 Chest(Fig f) { return f.pos + new Vector3(0f, ChibiH * f.scale * 0.55f + f.hover, 0f); }
         /// <summary>Where his numbers start: beside him at shoulder height, on the outer side (owner, 22 Dec: numbers over
         /// the head ran into the skill name).</summary>
-        Vector3 Head(Fig f) { return f.pos + Right * ((f.u.isHero ? -1f : 1f) * (1.1f * f.scale)) + new Vector3(0f, ChibiH * f.scale * 0.75f, 0f); }
+        Vector3 Head(Fig f) { return f.pos + Right * ((f.u.isHero ? -1f : 1f) * (1.1f * f.scale)) + new Vector3(0f, ChibiH * f.scale * 0.75f + f.hover, 0f); }
 
         /// <summary>Heroes by class (the game's rule); enemies by row (the back row shoots or casts).</summary>
         static bool Ranged(BattleUnit u) { return u.isHero ? StageMoves.Ranged(u) : u.backRow; }
@@ -768,7 +818,14 @@ namespace Aetherweave
                 {
                     case BattleEventType.Lunge:
                         if (sf == null || tf == null) break;
-                        if (Ranged(sf.u))
+                        if (Ranged(sf.u) && !sf.u.isHero && sf.kind == EnemyKind.Caster)
+                        {
+                            Act(sf, "attack");   // a caster casts where he stands; the shot travels
+                            yield return Wait(0.22f);
+                            fx.Bolt(Chest(sf), Chest(tf), HitColour(sf.u), 0.26f);
+                            yield return Wait(0.26f);
+                        }
+                        else if (Ranged(sf.u))
                         {
                             Go(sf, Mid(sf, tf), LeapKind.HalfLeap, false);
                             yield return Travel(sf, true);
@@ -919,7 +976,13 @@ namespace Aetherweave
                     case BattleEventType.Death:
                         if (tf == null) break;
                         if (tf.actor != null) tf.actor.Play("downed");
-                        if (!tf.u.isHero) GameRoot.I.StartCoroutine(FadeOut(tf));
+                        if (!tf.u.isHero)
+                        {
+                            // a flash, then he dissolves into motes in his element colour
+                            fx.Impact(Chest(tf), Color.white, false);
+                            fx.Dissolve(tf.pos + Vector3.up * tf.hover, ChibiH * tf.scale, 1.4f * tf.scale, ElementInfo.Color(tf.u.element));
+                            GameRoot.I.StartCoroutine(FadeOut(tf));
+                        }
                         else { slowMo = 0.7f; scam.Shot(Chest(tf), 0.6f, 0f, -3f, 0.9f, 0.2f, 0.6f, 0.6f); }   // a hero falls: a slow beat on him
                         yield return Wait(0.3f);
                         break;
@@ -1121,8 +1184,8 @@ namespace Aetherweave
 
         IEnumerator FadeOut(Fig f)
         {
-            yield return Wait(0.6f);
-            while (f.fade > 0f && !ended) { f.fade -= sdt * 1.6f; yield return null; }
+            yield return Wait(0.2f);
+            while (f.fade > 0f && !ended) { f.fade -= sdt * 2.2f; yield return null; }
             f.fade = 0f;
             if (f.shadow != null) f.shadow.gameObject.SetActive(false);
         }

@@ -15,7 +15,7 @@ namespace Aetherweave
     {
         // ------------------------------------------------------------------ batches
         const int SoftB = 0, RingB = 1, StarB = 2, GlowB = 3, BatchCount = 4;
-        static readonly int[] Capacity = { 320, 24, 24, 48 };
+        static readonly int[] Capacity = { 320, 24, 24, 120 };   // glow: room for a dissolving enemy's motes
         static readonly int[] Queue = { 3100, 3101, 3102, 3103 };
 
         struct P
@@ -68,7 +68,7 @@ namespace Aetherweave
         readonly List<Shot> bolts = new List<Shot>();
         readonly List<Num> nums = new List<Num>();
         readonly System.Random rng = new System.Random(7177);
-        const int MaxParts = 420;
+        const int MaxParts = 500;
 
         static Texture2D fallbackSoft;
 
@@ -198,6 +198,22 @@ namespace Aetherweave
                     p.gravity = 22f; p.drag = 0.4f; p.fadeOut = 0.75f; p.bias = 0.3f;
                     Add(p);
                 }
+            }
+        }
+
+        /// <summary>A defeated enemy dissolving (owner, 22 Dec: "Flash, fade to motes"): soft motes in his element colour
+        /// rise and drift from his body (height h, width w at feet) and fade over about a second.</summary>
+        public void Dissolve(Vector3 feet, float h, float w, Color col)
+        {
+            int n = Mathf.Clamp(Mathf.RoundToInt(18 * h / 2.5f), 12, 34);
+            for (int i = 0; i < n; i++)
+            {
+                var pos = feet + new Vector3(R(-0.5f, 0.5f) * w, R(0.15f, 0.95f) * h, R(-0.2f, 0.2f));
+                var c = Color.Lerp(col, Color.white, R(0f, 0.45f)); c.a = 0.95f;
+                var p = Make(GlowB, pos, c, R(0.7f, 1.25f), R(0.12f, 0.2f), R(0.04f, 0.08f));
+                p.vel = new Vector3(R(-0.6f, 0.6f), R(1.0f, 2.2f), R(-0.3f, 0.3f));
+                p.gravity = -0.6f; p.drag = 1.6f; p.fadeIn = 0.06f; p.fadeOut = 0.5f; p.bias = 0.3f;
+                Add(p);
             }
         }
 
