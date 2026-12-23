@@ -6754,6 +6754,765 @@
    ]
   },
   {
+   "id": "thane_ep1",
+   "owner": "thane",
+   "episode": 0,
+   "title": "The Dawn Watch",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Thane stands at the camp's edge in the grey before sunrise, shield planted, not a whisker moving."
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "You're up early, Weaver. The birds aren't even awake."
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "I stand the dawn watch. Nothing comes. That's how I know it's working."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "thane",
+     "text": "",
+     "choices": [
+      {
+       "text": "Can I keep watch with you?",
+       "reply": "If you can be quiet. Most people can't."
+      },
+      {
+       "text": "Doesn't it get boring?",
+       "reply": "Boring is a gift. Ask anyone who's had an exciting night."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You stand beside him until the sun clears the trees. He doesn't say a word the whole time, and somehow it doesn't feel lonely."
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "An hour, and you didn't fidget once. There's a bit of oak in you after all.",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "thane_ep2",
+   "owner": "thane",
+   "episode": 1,
+   "title": "Five Minutes",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Thane sits on a low wall at dusk, his great shield leaning against his knee. He keeps glancing at it."
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "Corin says I should practise setting it aside. A few minutes a day. For my shoulders."
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "Forty years I've carried a shield. My arm doesn't know what to do without one.",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "thane",
+     "text": "",
+     "choices": [
+      {
+       "text": "Hand it to me. I'll mind it.",
+       "reply": "Careful. It's heavier than it looks. So am I, some days."
+      },
+      {
+       "text": "Put it down and count with me.",
+       "reply": "Mm. One. Two. ...This is harder than any battle."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The shield rests on the grass. His paws fidget in his lap, then slowly go still."
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "Five minutes. Tomorrow, six. Even oaks only grow one ring a year.",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "thane_ep3",
+   "owner": "thane",
+   "episode": 2,
+   "title": "The Ember Jar",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Thane sits alone at night with a small clay jar cupped in both paws. A faint red glow shows through a crack in the lid."
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "I hate fire. You know that. And I've kept this one alive every day since the grove burned."
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "It's the last of the grove. If I let it go out, the grove is only ash. While it burns, it's still giving something.",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "thane",
+     "text": "",
+     "choices": [
+      {
+       "text": "Isn't it hard, keeping what you fear?",
+       "reply": "Every day. That's why it's mine to keep, and nobody else's."
+      },
+      {
+       "text": "Could it ever light something good?",
+       "reply": "...A hearth, maybe. One day. When I've a home worth lighting."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He sets the jar in your hands. It's warm all the way through, like a stone that has sat in the sun."
+    },
+    {
+     "kind": "Say",
+     "speaker": "thane",
+     "text": "Warm, isn't it? That's the grove, still being kind. You're the first I've let hold it.",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "lumen_ep1",
+   "owner": "lumen",
+   "episode": 0,
+   "title": "The Wrong Words",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The camp is singing round the fire: Lumen's anthem, loudly and badly. Lumen sits at the back, mouthing along."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lumen",
+     "text": "Listen to them! Third verse. They've got about half the words right.",
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lumen",
+     "text": "Pip sings \"the brave and the bread\". It's meant to be \"the brave and the dread\". His is better."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "lumen",
+     "text": "",
+     "choices": [
+      {
+       "text": "Why don't you correct them?",
+       "reply": "Because they're singing it. That's the only part that matters."
+      },
+      {
+       "text": "Tell me the real words.",
+       "reply": "Honestly? The real line is worse. Don't tell anyone."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The song ends in a ragged cheer. Lumen claps hardest of all."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lumen",
+     "text": "Forty years from now, they'll still be singing it wrong. That's how you know a song's alive.",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "lumen_ep2",
+   "owner": "lumen",
+   "episode": 1,
+   "title": "Crickets",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You find Lumen in the garden late at night, playing softly to the grass."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lumen",
+     "text": "Oh! Weaver. I wasn't, um. I was rehearsing. For the crickets.",
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lumen",
+     "text": "For years they were my only good reviews. Empty taverns, closed doors, and then a field full of crickets, cheering."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "lumen",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'll clap louder than the crickets.",
+       "reply": "Bold claim. They're very loud. ...Go on, then."
+      },
+      {
+       "text": "Play one for me instead.",
+       "reply": "For you? Oh. Nobody asks. Hold on, I need a better key."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He plays. When the last note fades, the crickets start up again all at once, as if they've been waiting."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lumen",
+     "text": "Standing ovation. Two audiences in one night. I might cry. I won't. I might.",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "lumen_ep3",
+   "owner": "lumen",
+   "episode": 2,
+   "title": "When the Song Ends",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Lumen meets you at dawn, lyre on his back, unusually quiet."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lumen",
+     "text": "Can I tell you the worst part of being a bard? It's the bit right after the last note. Everyone goes home, and the song's just gone."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lumen",
+     "text": "I've written so many songs nobody remembers. Sometimes I think I'll go the same way.",
+     "emotion": "sad"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "lumen",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'll remember this one.",
+       "reply": "Promise? Then I'll make it short. For once."
+      },
+      {
+       "text": "Teach it to me.",
+       "reply": "To you? Oh, Weaver. Yes. Line by line."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He plays a short, plain verse, four lines long. You hum it back. You get the end wrong, and he doesn't correct you."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lumen",
+     "text": "There. Now it lives in two heads. It can't get lost now. Neither can I.",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "garrick_ep1",
+   "owner": "garrick",
+   "episode": 0,
+   "title": "Mind the Sparks",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The forge glows in the dark. Garrick is hammering a hinge, humming the same few notes over and over."
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "Evening, Weaver. Stand back a little. Mind the sparks. They like you."
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "Old working song from the smithing town. Every smith there knew it. You hum, you strike on the beat. Keeps your arm honest."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "garrick",
+     "text": "",
+     "choices": [
+      {
+       "text": "Teach me the song.",
+       "reply": "Ha! It's four notes. You'll have it in a minute and never get it out of your head."
+      },
+      {
+       "text": "Why do you always hum?",
+       "reply": "Keeps the rhythm. And it keeps me from thinking too loud."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Soon you're both humming, and the hammer comes down right on the beat."
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "Not bad. Not bad at all. The hinge'll be quieter for it. Hinges know when they're made with a song.",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "garrick_ep2",
+   "owner": "garrick",
+   "episode": 1,
+   "title": "Every Dent",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At dawn Garrick sits with his shield across his knees, running his thumb over its battered face."
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "Every shield I've made has a story. This one's my favourite. First thing I ever made for myself and not for an order."
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "Every dent's a hero I stood in front of. That one's Pip. That one's Bram, twice, because Bram."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "garrick",
+     "text": "",
+     "choices": [
+      {
+       "text": "Which dent is mine?",
+       "reply": "That one. The fresh one. The ruins, last week. You didn't even notice."
+      },
+      {
+       "text": "Shouldn't you hammer them out?",
+       "reply": "Never. A shield with no dents never did its job."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He hangs the shield back on his arm and stands. He looks bigger with it."
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "Make me a promise, Weaver. Keep giving me dents to be proud of.",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "garrick_ep3",
+   "owner": "garrick",
+   "episode": 2,
+   "title": "Something for Nobody",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Garrick is hammering far too hard. Another palace order sits on the bench. The piece on the anvil cracks."
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "...That's the third one. Hoes, pots, more pots. My arm's angry and the iron knows it.",
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "Steel learns from the hand that makes it. Angry hands make brittle work. I know that. I've known it thirty years.",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "garrick",
+     "text": "",
+     "choices": [
+      {
+       "text": "Make something that's for nobody.",
+       "reply": "For nobody? ...Nobody ever asks for that. Let me see."
+      },
+      {
+       "text": "Make something for my room.",
+       "reply": "Your room? Ha. Has something squeaked? Tell the truth."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He starts again, slower. When he's done, there's a small iron latch on the anvil, plain and perfect."
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "For your door. It'll never squeak. Best thing I've made all week, and nobody ordered it.",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "corin_ep1",
+   "owner": "corin",
+   "episode": 0,
+   "title": "Doctor's Orders",
+   "background": "camp",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Corin catches your wrist the moment you pass his tent and turns your hand over, frowning."
+    },
+    {
+     "kind": "Say",
+     "speaker": "corin",
+     "text": "Hold still. Blister, scrape, another scrape. Weaver, what have you been doing?"
+    },
+    {
+     "kind": "Say",
+     "speaker": "corin",
+     "text": "Ember salve. It stings for a moment, then it doesn't."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "corin",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'm fine, really.",
+       "reply": "Everyone says that. Then they faint into my soup."
+      },
+      {
+       "text": "Check me over, then.",
+       "reply": "Really? Sit, sit. Oh, this is wonderful."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Five minutes later you're bandaged, salved, and holding a cup of tea you didn't ask for."
+    },
+    {
+     "kind": "Say",
+     "speaker": "corin",
+     "text": "There. Nobody leaves my tent worse than they came in. Drink that. All of it.",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "corin_ep2",
+   "owner": "corin",
+   "episode": 1,
+   "title": "Breakfast for the Medic",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You bring Corin breakfast at dawn. He looks at the bowl as if it might be a trick."
+    },
+    {
+     "kind": "Say",
+     "speaker": "corin",
+     "text": "For me? But I haven't treated anyone yet. What's it for?",
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "corin",
+     "text": "At the palace there were cooks. They fed you because they were told to. That's not the same."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "corin",
+     "text": "",
+     "choices": [
+      {
+       "text": "I made it myself.",
+       "reply": "You made it? Yourself? Oh. Oh, now I have to eat every bite."
+      },
+      {
+       "text": "Griff helped. A lot.",
+       "reply": "Honest. Good. It still counts. You carried it."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He eats slowly, the way people do when they want something to last."
+    },
+    {
+     "kind": "Say",
+     "speaker": "corin",
+     "text": "Best breakfast I've had. Don't tell Griff I said that. Actually, do. He'll make you more.",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "corin_ep3",
+   "owner": "corin",
+   "episode": 2,
+   "title": "The Tally",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's late. Corin sits in his tent by a candle, scratching marks into a notebook already full of them."
+    },
+    {
+     "kind": "Say",
+     "speaker": "corin",
+     "text": "Every scrape I've mended. I've lost count. I keep counting anyway."
+    },
+    {
+     "kind": "Say",
+     "speaker": "corin",
+     "text": "It's the ones I couldn't mend that I can't stop counting. They don't go in the book. They stay in here.",
+     "emotion": "sad"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "corin",
+     "text": "",
+     "choices": [
+      {
+       "text": "Tell me about one you mended.",
+       "reply": "One? ...A little girl outside the palace gates. Broken arm. She drew me a horse. A terrible horse. I kept it."
+      },
+      {
+       "text": "Put the pen down, Corin.",
+       "reply": "...You're right. You usually are."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He closes the notebook and, for once, leaves the candle for someone else to blow out."
+    },
+    {
+     "kind": "Say",
+     "speaker": "corin",
+     "text": "Tonight I'll count one thing. Someone sat with me. That's a good night's tally.",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "kesh_ep1",
+   "owner": "kesh",
+   "episode": 0,
+   "title": "Backgammon",
+   "background": "camp",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kesh sits cross-legged with a board he's scratched into a flat stone, rattling two dice in his paw."
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "Sit. You're playing. No, you don't know how. That's what makes it fun."
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "Back home, old men played this in every coffeehouse. Loud. Slamming the pieces. Insulting each other's grandmothers."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "kesh",
+     "text": "",
+     "choices": [
+      {
+       "text": "Teach me.",
+       "reply": "Rule one: move fast. Rule two: complain about the dice."
+      },
+      {
+       "text": "What are the stakes?",
+       "reply": "Your dessert. Obviously. I'm not a monster. Just hungry."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He wins. Easily. Then he sets the pieces up again without being asked."
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "Rematch tomorrow. You're bad. Bad's fixable. Boring isn't. You're not boring.",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "kesh_ep2",
+   "owner": "kesh",
+   "episode": 1,
+   "title": "Mint Tea",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kesh is brewing tea on a small fire, shovelling sugar into the pot with no mercy at all."
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "Mint tea. Made properly. Too much sugar. Anything less is an insult to the mint."
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "This is how it's made back home. I had to haggle for half an hour to get leaves this good."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "kesh",
+     "text": "",
+     "choices": [
+      {
+       "text": "It's very sweet.",
+       "reply": "That's the point. Life's bitter enough. The tea doesn't have to be."
+      },
+      {
+       "text": "Teach me to make it.",
+       "reply": "You? Fine. Watch the sugar. No, more. More. ...There."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He goes quiet over his glass for a long moment, ears low."
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "Don't look at me like that. I'm not sad. I'm remembering. It's different. Drink your tea.",
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "id": "kesh_ep3",
+   "owner": "kesh",
+   "episode": 2,
+   "title": "Never as Far as You Think",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You're walking back late through the dark. A voice drops out of the shadows right beside you."
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "Took the long way again. Past the alley with the loose stones. Noisy choice."
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "I've been behind you since the market. You didn't notice. That's fine. Nobody does."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "kesh",
+     "text": "",
+     "choices": [
+      {
+       "text": "Were you following me?",
+       "reply": "Following's a strong word. Guarding. With style."
+      },
+      {
+       "text": "Thank you for watching my back.",
+       "reply": "...Don't make it a whole thing."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He walks beside you the rest of the way, close enough that his tail brushes your arm."
+    },
+    {
+     "kind": "Say",
+     "speaker": "kesh",
+     "text": "I'll be behind you, Weaver. Always. That's not a threat. It's the nicest thing I know how to say.",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
    "id": "stage_1-1",
    "owner": "",
    "episode": -1,
