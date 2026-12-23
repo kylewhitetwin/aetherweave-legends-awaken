@@ -44,6 +44,7 @@ namespace Aetherweave
                 if (t.dead) continue;
                 if (M(t, "marrek", 2)) { GainEnergy(t, 30f); Pop(t, MilestoneBook.Of("marrek").passive, pending); }   // Hidden Cargo
                 if (M(t, "tavi", 2)) { GainEnergy(t, 30f); Pop(t, MilestoneBook.Of("tavi").passive, pending); }       // First to the Gate
+                if (M(t, "breno", 2)) { GainEnergy(t, 20f); Pop(t, MilestoneBook.Of("breno").passive, pending); }   // Born in the Mask
                 if (M(t, "nilo", 2)) { AddBuff(t, StatKind.SPD, 0.15f, pending, 2); Pop(t, MilestoneBook.Of("nilo").passive, pending); }   // Fresh Coat: up the wall first
                 if (M(t, "ishan", 2)) { foreach (var a in heroes) if (!a.dead) a.spd += 5f; Pop(t, MilestoneBook.Of("ishan").passive, pending); }   // Never Lost
                 if (M(t, "garrick", 2))
@@ -118,6 +119,8 @@ namespace Aetherweave
             if (M(u, "renzo", 2)) foreach (var a in heroes) if (!a.dead) AddBuff(a, StatKind.DEF, 0.1f, ev, 2);
             // Tzayul, The Herald's Voice: Hear Ye! gives the ally with the least energy 10 more
             if (M(u, "tzayul", 1)) { BattleUnit low = null; foreach (var a in heroes) if (!a.dead && (low == null || a.energy < low.energy)) low = a; if (low != null) GainEnergy(low, 10f); }
+            // Breno, Born in the Mask: the bolas wrap the legs of each enemy Tangle Toss hits (-15% SPD for 2 turns)
+            if (M(u, "breno", 1)) foreach (var f in hitLog) if (!f.dead && !f.isHero) AddBuff(f, StatKind.SPD, -0.15f, ev, 2);
             // Nilo, Fresh Coat: Wet Paint in the eyes cuts the ATK of each enemy it hit by 10% for 2 turns
             if (M(u, "nilo", 1)) foreach (var f in hitLog) if (!f.dead && !f.isHero) AddBuff(f, StatKind.ATK, -0.1f, ev, 2);
             // Tavi, First to the Gate: Ring the Alarm gets the whole party moving
@@ -191,6 +194,7 @@ namespace Aetherweave
         void MsAfterUltimate(BattleUnit u, List<BattleEvent> ev)
         {
             if (M(u, "tezca", 3)) foreach (var a in Allies(u)) AddShield(u, a, u.maxHp * 0.1f, ev, u.hero.ultimate.effect);
+            if (M(u, "breno", 3) && hitLog.Exists(f => f.dead && !f.isHero)) { GainEnergy(u, 25f); Pop(u, "+25 energy", ev); }   // Heads or Tails: a win pays out
             if (M(u, "nilo", 3)) foreach (var a in heroes) if (!a.dead) AddBuff(a, StatKind.ATK, 0.1f, ev, 2);   // The Noon Mural: everyone looks up
             if (M(u, "renzo", 3)) foreach (var a in heroes) if (!a.dead) GainEnergy(a, 10f);   // Harvest Table: everyone eats
             if (M(u, "bartholomew", 3)) { CleanseWard(u, true, false, ev); u.taunt = cfg.buffTurns + 1; u.tauntStamp = stamp; }

@@ -1397,6 +1397,41 @@
    "costumes": []
   },
   {
+   "id": "breno",
+   "name": "Breno",
+   "title": "The Bridled Bandit",
+   "rarity": 3,
+   "element": "verdant",
+   "role": "Specialist",
+   "weapon": "Obsidian Bolas",
+   "personality": "Roguish",
+   "quote": "Born with the mask. Figured he might as well live up to it.",
+   "skillName": "Tangle Toss",
+   "skillType": "trick",
+   "ultName": "Heads or Tails",
+   "ultType": "gambit",
+   "limited": false,
+   "voicePitch": 1.05,
+   "spdMod": 3,
+   "tapLines": [
+    "It's not a mask. I was born like this. ...Nobody ever believes me.",
+    "Heads, I win. Tails, you lose. Want to flip?",
+    "Don't check your pockets. Everything's still there. Probably.",
+    "Smuggler's a strong word. I prefer 'independent trader'."
+   ],
+   "greetings": [
+    "Morning! Early bird gets the best deals. And the unguarded ones.",
+    "Market's busy. Perfect. Nobody notices a weasel in a crowd.",
+    "Evening's my favourite. Everything looks better by lamplight. Especially gold.",
+    "Night, Weaver. Lock your door. ...Not because of me. Probably."
+   ],
+   "outfit": "#ece6dc",
+   "outfit2": "#2a2420",
+   "reach": "Ranged",
+   "skillRow": "Snipe",
+   "costumes": []
+  },
+  {
    "id": "kemmet",
    "name": "Kemmet Lastlight",
    "title": "Judge of the Final Hour",
@@ -14174,6 +14209,34 @@
    "desc": "Tzayul's plain wooden staff, with the feather from his first proclamation.",
    "pool": true,
    "icon": "wpn_sig_tzayul"
+  },
+  {
+   "id": "sig_breno",
+   "name": "Obsidian Bolas",
+   "rarity": 3,
+   "type": "Dagger",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "ATKPct",
+     "value": 0.044
+    },
+    {
+     "kind": "CritRate",
+     "value": 0.033
+    },
+    {
+     "kind": "Healing",
+     "value": 0.055
+    }
+   ],
+   "owner": "breno",
+   "cls": "Specialist",
+   "any": false,
+   "bestFor": "Best for Breno: a little of everything, for a bandit who never plays the same trick twice.",
+   "desc": "Breno's bolas: three polished obsidian balls on braided cords.",
+   "pool": true,
+   "icon": "wpn_sig_breno"
   },
   {
    "id": "sig_thane",

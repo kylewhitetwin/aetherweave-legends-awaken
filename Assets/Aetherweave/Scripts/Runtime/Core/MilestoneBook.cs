@@ -69,6 +69,11 @@ namespace Aetherweave
                 "Ring the Alarm also gives the whole party +10% SPD for 2 turns.",
                 "He starts every battle with 30 energy.",
                 "Every enemy Dawnbell Peal hits is pushed back in the turn order." } } },
+            // Breno (owner-approved, 23 Dec): the bridled bandit, 3-star Verdant Specialist
+            { "breno", new Entry { passive = "Born in the Mask", text = new[] {
+                "Tangle Toss also slows each enemy it hits by 15% for 2 turns.",
+                "Breno starts every battle with 20 energy.",
+                "If Heads or Tails defeats an enemy, Breno gets 25 energy back." } } },
             // young Tzayul (owner-approved, 23 Dec): the herald-in-training, 3-star Verdant Support
             { "tzayul", new Entry { passive = "The Herald's Voice", text = new[] {
                 "Hear Ye! gives the ally with the least energy 10 more.",

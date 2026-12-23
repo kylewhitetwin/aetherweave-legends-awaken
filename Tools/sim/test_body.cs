@@ -327,7 +327,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   var seen=new HashSet<string>(); bool uniq=true; foreach(var ct in Citizens.All){ if(!seen.Add(ct.key)||!seen.Add("n:"+ct.name)) uniq=false; }
   Check(uniq && Citizens.Lines(Citizens.Get("soldier_puma"),false).Length>0,"citizen keys and names are unique and everyone has something to say"); }
 { // recorded voice lines: 13 clips per hero, and the text that plays each one
-  var awaiting=new HashSet<string>{"kemmet","tavi","renzo","hector","nilo","tzayul"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
+  var awaiting=new HashSet<string>{"kemmet","tavi","renzo","hector","nilo","tzayul","breno"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
   int missing=0; foreach(var id in CH.Keys) if(!awaiting.Contains(id) && !CH[id].unreleased && (string.IsNullOrEmpty(CH[id].formOf) || CH[id].adult)) foreach(var k in VoiceLines.Kinds) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/"+VoiceLines.Path(id,k)+".mp3")) missing++;
   Check(CH.Count>=29 && missing==0 && VoiceLines.Kinds.Length==13,"every hero has his 13 recorded lines ("+CH.Count+" heroes, "+missing+" missing; awaiting recording: "+string.Join(", ",awaiting)+")");
   var vh=ScriptableObject.CreateInstance<CharacterData>(); vh.id="elden"; vh.personality=Personality.Gracious;
@@ -772,6 +772,10 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(nl.buffs.Exists(b=>b.stat==StatKind.SPD&&Math.Abs(b.value-0.15f)<0.001f),"Nilo r2: +15% SPD at the start of the battle");
   nl.energy=cfg.ultimateCost; qnl.HeroAct(nl,ActionKind.Ultimate,null);
   Check(V(qnl,"durgan").buffs.Exists(b=>b.stat==StatKind.ATK&&Math.Abs(b.value-0.1f)<0.001f),"Nilo r3: The Noon Mural gives every ally +10% ATK");
+  // Breno (23 Dec): r1 Tangle Toss slows, r2 20 energy at the start
+  Check(CH["breno"].rarity==3 && CH["breno"].element==Element.Verdant && CH["breno"].Class==Role.Specialist && MilestoneBook.Of("breno")!=null && HeroProfiles.Get("breno").age=="28","Breno: 3-star Verdant Specialist with milestones and profile");
+  var qbr=Q(new[]{"breno","durgan"},3,49); var brn=V(qbr,"breno"); float bre0=brn.energy; qbr.Advance();
+  Check(brn.energy>=bre0+20f-0.01f,"Breno r2: 20 energy at the start of the battle ("+bre0+" -> "+brn.energy+")");
   // Pip is a Striker (23 Dec): r3 Clover Charge pierces; young Tzayul: r1 Hear Ye! tops up the lowest energy, r3 First Proclamation 1 turn longer
   Check(CH["pip"].Class==Role.DPS && CH["pip"].ultimate.type==UltimateType.Execute && BattleEngine.RowOf(V(Q(new[]{"pip"},3,47),"pip"),ActionKind.Ultimate)==RowAttack.Pierce,"Pip: a Striker whose Clover Charge executes and pierces");
   Check(CH["tzayul"].rarity==3 && CH["tzayul"].child && CH["tzayul"].Class==Role.Support && CH["tzayul"].element==Element.Verdant && HeroProfiles.Get("tzayul").age=="17","young Tzayul: 3-star Verdant Support, a minor, with his profile");
