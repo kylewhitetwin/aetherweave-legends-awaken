@@ -41,6 +41,19 @@ namespace Aetherweave
         }
 
         /// <summary>Full-screen ultimate cut-in. Enemy cut-ins come from the right with a darker band.</summary>
+        /// <summary>The new battle stage (owner, 22 Dec: "Video first, then sequence"): only his video, if he has one ready
+        /// and hasn't shown it this mission. done(true) when it played (his on-stage leap and hit follow; no drawn cut-in).</summary>
+        public IEnumerator VideoOnly(BattleUnit u, System.Action<bool> done)
+        {
+            UltimateCinematic video;
+            if (u == null || !u.isHero || u.hero == null || !videos.TryGetValue(u.hero.id, out video) || video == null || video.Failed) { done(false); yield break; }
+            Haptics.Ultimate();
+            bool played = false;
+            yield return PlayUltimateVideo(video, ok => played = ok);
+            if (played) { ultShown.Add(u.hero.id); video.Dispose(); videos.Remove(u.hero.id); }
+            done(played);
+        }
+
         public IEnumerator Art(RectTransform fx, Sprite artSprite, Color tint, string whoName, string ultName, Element element, BattleEffect effect, bool enemy)
         {
             if (effect != null) AudioManager.I.PlayEffect(effect);

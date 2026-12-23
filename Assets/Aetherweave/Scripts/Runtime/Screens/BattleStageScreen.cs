@@ -22,7 +22,7 @@ namespace Aetherweave
         public override bool ShowTopBar { get { return false; } }
 
         /// <summary>The build step shown in the title (doc, "Build order").</summary>
-        const string Step = "2: movement";
+        const string Step = "3: camera and Ultimates";
 
         // ---------- the resting camera (tunable; kept in PlayerPrefs) ----------
         const float DefPitch = 19f, DefYaw = 30f, DefFov = 30f, DefDist = 17f;   // the owner's view (22 Dec: "yes for now")
@@ -86,6 +86,23 @@ namespace Aetherweave
         int speedIdx;                       // 1x, 2x, 3x
         static readonly float[] Speeds = { 1f, 2f, 3f };
         float hitStop;                      // a short freeze on impact
+        // step 3: the cinematic camera, the Ultimate sequence
+        StageCam scam;
+        StageCutIn cutIn;
+        UltimateShow ults;
+        readonly HashSet<BattleUnit> ultUsed = new HashSet<BattleUnit>();   // first Ultimate per hero per battle plays in full
+        float slowMo;                       // real seconds of slow motion left (a hero falls)
+        float dim, dimTo;                   // 0 = the stage lit, 1 = darkened for an Ultimate
+        Fig dimFocus;                       // the one who stays lit while the stage darkens
+        float sunBase = -1f;
+        Color ambBase;
+        bool ultLanding;                    // the next hit is the Ultimate's landing (a bigger shake and flash)
+        static int Motion { get { return PlayerPrefs.GetInt("aw.stage.motion", 0); } set { PlayerPrefs.SetInt("aw.stage.motion", value); } }   // 0 Full, 1 Light, 2 Off
+        static readonly string[] MotionNames = { "Full", "Light", "Off" };
+        Text motionText;
+#if AW_URP
+        UnityEngine.Rendering.Universal.DepthOfField dof;
+#endif
         float bannerT;
         float sdt;                          // this frame's battle time step (speed and hit-stop applied)
         Text speedText;
@@ -119,6 +136,9 @@ namespace Aetherweave
             if (loop != null && GameRoot.I != null) GameRoot.I.StopCoroutine(loop);
             loop = null;
             if (fx != null) { fx.Clear(); fx = null; }
+            if (cutIn != null) { cutIn.Clear(); cutIn = null; }
+            if (ults != null) { ults.Dispose(); ults = null; }
+            if (stage != null && stage.Sun != null && sunBase >= 0f) stage.Sun.intensity = sunBase;
             if (post != null) Object.Destroy(post);
             if (world != null) { world.SetActive(false); Object.Destroy(world); }
             world = null;
@@ -170,37 +190,57 @@ namespace Aetherweave
             RenderSettings.fogColor = stage.FogColor; RenderSettings.fogStartDistance = stage.FogStart; RenderSettings.fogEndDistance = stage.FogEnd;
             post = RenderKit.PostFX(world.transform, stage.Grade, Settings.BatterySaver ? 0 : q);
             AddDepthBlur(post, q);
+            scam = new StageCam(cam);
+            ApplyMotion();
             PlaceCamera(0f);
+            scam.Tick(0f, 0f, 0f);
+            if (stage.Sun != null) sunBase = stage.Sun.intensity;
+            ambBase = RenderSettings.ambientLight;
         }
 
-        /// <summary>The HD-2D blur on the far city and mountains (URP, Medium and High): a soft Gaussian depth of field
-        /// that starts behind the temple. The near props stay sharp for now; a true tilt-shift comes with the camera work.</summary>
-        static void AddDepthBlur(ScriptableObject profile, int quality)
+        void ApplyMotion()
+        {
+            if (scam == null) return;
+            scam.Motion = Motion == 0 ? 1f : Motion == 1 ? 0.5f : 0f;
+        }
+
+        /// <summary>
+        /// The HD-2D blur. High: a true tilt-shift (owner, 22 Dec: "Foreground blur") — a Bokeh depth of field focused on
+        /// the fighters, so the near fronds and the far city both go soft; its focus follows the camera's shots.
+        /// Medium: a soft Gaussian blur on the far city and mountains only (lighter on phones). Low: none.
+        /// </summary>
+        void AddDepthBlur(ScriptableObject profile, int quality)
         {
 #if AW_URP
             var p = profile as UnityEngine.Rendering.VolumeProfile;
             if (p == null || quality < 1 || Settings.BatterySaver) return;
-            var dof = p.Add<UnityEngine.Rendering.Universal.DepthOfField>(false);
-            if (dof == null) return;
-            dof.mode.Override(UnityEngine.Rendering.Universal.DepthOfFieldMode.Gaussian);
-            dof.gaussianStart.Override(55f);
-            dof.gaussianEnd.Override(180f);
-            dof.gaussianMaxRadius.Override(quality >= 2 ? 1.2f : 0.8f);
-            dof.highQualitySampling.Override(quality >= 2);
+            var d = p.Add<UnityEngine.Rendering.Universal.DepthOfField>(false);
+            if (d == null) return;
+            if (quality >= 2)
+            {
+                d.mode.Override(UnityEngine.Rendering.Universal.DepthOfFieldMode.Bokeh);
+                d.focusDistance.Override(dist);
+                d.aperture.Override(4f);
+                d.focalLength.Override(70f);
+                dof = d;
+            }
+            else
+            {
+                d.mode.Override(UnityEngine.Rendering.Universal.DepthOfFieldMode.Gaussian);
+                d.gaussianStart.Override(55f);
+                d.gaussianEnd.Override(180f);
+                d.gaussianMaxRadius.Override(0.8f);
+            }
 #endif
         }
 
-        /// <summary>The resting view: side-on, turned a little toward the heroes, a long lens, and a slow drift.</summary>
+        /// <summary>The resting view (side-on, turned toward the heroes, a long lens, a slow drift); StageCam blends the
+        /// cinematic shots over it.</summary>
         void PlaceCamera(float t)
         {
-            if (cam == null) return;
-            float dy = drift ? Mathf.Sin(t * 0.21f) * 0.6f : 0f;      // degrees of slow side-to-side drift
-            float dx = drift ? Mathf.Sin(t * 0.13f + 1f) * 0.25f : 0f; // a little sideways travel, metres
-            var rot = Quaternion.Euler(pitch, yaw + dy, 0f);
-            var target = Target + new Vector3(dx, 0f, 0f);
-            cam.fieldOfView = fov;
-            cam.transform.rotation = rot;
-            cam.transform.position = target - rot * Vector3.forward * dist;
+            if (cam == null || scam == null) return;
+            scam.SetRest(Target, pitch, yaw, fov, dist, drift);
+            scam.Speed = Speeds[speedIdx];
         }
 
         // =====================================================================
@@ -424,13 +464,15 @@ namespace Aetherweave
                 for (int i = 0; i < f.px.Length; i++) f.verts[i] = new Vector3(mx * (f.px[i].x * k + ox), -f.px[i].y * k + oy, 0f);
                 f.mesh.vertices = f.verts; f.mesh.uv = f.uv;
                 f.mesh.RecalculateBounds();
-                f.mat.color = new Color(SpriteLight.r * f.tint.r, SpriteLight.g * f.tint.g, SpriteLight.b * f.tint.b, c.alpha * f.fade);
+                float lit = f == dimFocus ? 1f : 1f - 0.6f * dim;   // the stage darkens for an Ultimate; he stays lit
+                f.mat.color = new Color(SpriteLight.r * f.tint.r * lit, SpriteLight.g * f.tint.g * lit, SpriteLight.b * f.tint.b * lit, c.alpha * f.fade);
                 if (f.shader) { f.mat.SetColor("_Flash", new Color(c.fcol.r, c.fcol.g, c.fcol.b, c.flash)); f.mat.SetFloat("_Sat", c.sat); }
             }
             else if (f.mat != null)
             {
                 var tc = f.u.Tint;
-                f.mat.color = new Color(tc.r, tc.g, tc.b, f.fade);
+                float lit = f == dimFocus ? 1f : 1f - 0.6f * dim;
+                f.mat.color = new Color(tc.r * lit, tc.g * lit, tc.b * lit, f.fade);
             }
             // face the camera (round the upright axis), then squash, flip and lean round his middle
             var p = f.pose.pos;
@@ -457,8 +499,14 @@ namespace Aetherweave
             float dt = Mathf.Min(Time.deltaTime, 0.05f);
             time += dt;
             if (hitStop > 0f) hitStop -= dt;
-            sdt = dt * Speeds[speedIdx] * (hitStop > 0f ? 0.04f : 1f);
+            if (slowMo > 0f) slowMo -= dt;
+            sdt = dt * Speeds[speedIdx] * (hitStop > 0f ? 0.04f : 1f) * (slowMo > 0f ? 0.3f : 1f);
             PlaceCamera(time);
+            if (scam != null) scam.Tick(sdt, dt, time);
+            StepDim(dt);
+#if AW_URP
+            if (dof != null) dof.focusDistance.Override(Vector3.Distance(cam.transform.position, Target));
+#endif
             if (stage != null) stage.Tick(time, dt, cam);
             foreach (var f in figs) StepFig(f, sdt);
             if (fx != null) fx.Tick(sdt, cam);
@@ -488,6 +536,12 @@ namespace Aetherweave
                 PlaceAll();
             }
             ShowWave();
+            ultUsed.Clear();
+            if (ults == null) ults = new UltimateShow(() => Speeds[speedIdx], () => ended);
+            ults.Prepare(eng.heroes, "battle-stage-beta");
+            if (cutIn == null) cutIn = new StageCutIn(root);
+            dimTo = 0f; dimFocus = null;
+            if (scam != null) scam.Release(0f);
             loop = GameRoot.I.StartCoroutine(Fight());
         }
 
@@ -500,7 +554,7 @@ namespace Aetherweave
 
         IEnumerator Fight()
         {
-            yield return Wait(1.1f);   // the entrance
+            yield return Intro();
             while (!ended)
             {
                 var step = eng.Advance();
@@ -512,7 +566,14 @@ namespace Aetherweave
                     ShowWave();
                     var boss = eng.enemies.Find(e => e.isBoss);
                     Banner(boss != null ? "Wave " + (eng.wave + 1) + "  ·  " + boss.name : "Wave " + (eng.wave + 1), boss != null ? (Color)new Color32(255, 120, 100, 255) : UI.Gold);
-                    yield return Wait(1.1f);
+                    var bf = FigOf(boss);
+                    if (bf != null)
+                    {
+                        // the boss entrance: push in on him, hold, pull back
+                        scam.Shot(Chest(bf), 0.5f, 8f, -4f, 0.85f, 0.6f, 1.1f, 0.8f);
+                        yield return Wait(2.2f);
+                    }
+                    else yield return Wait(1.1f);
                     continue;
                 }
                 if (step == BattleStep.Victory || step == BattleStep.Defeat)
@@ -520,6 +581,14 @@ namespace Aetherweave
                     bool won = step == BattleStep.Victory;
                     foreach (var f in figs) if (f.actor != null && !f.u.dead && f.u.isHero == won) f.actor.Play(won ? "victory" : "cheer");
                     Banner(won ? "Victory" : "Defeat", won ? UI.Gold : (Color)new Color32(255, 120, 100, 255));
+                    if (won)
+                    {
+                        // the victory swing to the heroes, then a slow push-in
+                        var c = GroupCentre(true);
+                        scam.Hold(c, 0.75f, -14f, -4f, 0.92f, 1.2f);
+                        yield return Wait(1.3f);
+                        scam.Hold(c, 0.55f, -18f, -5f, 0.86f, 4f);
+                    }
                     if (turnText != null) turnText.text = "Restart fight to watch again";
                     ended = true;
                     yield break;
@@ -561,7 +630,10 @@ namespace Aetherweave
         }
 
         /// <summary>Waits for his move to finish, putting dust under his feet at take-off and landing.</summary>
-        IEnumerator Travel(Fig f)
+        IEnumerator Travel(Fig f) { return Travel(f, false); }
+
+        /// <summary>track: the camera leans along with him (the one acting).</summary>
+        IEnumerator Travel(Fig f, bool track)
         {
             if (f == null || f.move == null) yield break;
             var m = f.move;
@@ -572,6 +644,7 @@ namespace Aetherweave
             {
                 if (!up && f.moveT >= m.TakeOff && m.TakeOff > 0f) { up = true; fx.Dust(m.Sample(0f).pos, dust, f.style == MoveStyle.Heavy); }
                 if (up && !down && f.moveT >= m.Land) { down = true; fx.Dust(m.Sample(m.Duration).pos, dust, f.style == MoveStyle.Heavy); }
+                if (track && scam != null) scam.Track(f.pose.pos + new Vector3(0f, ChibiH * 0.5f, 0f), 0.3f);
                 yield return null;
             }
             if (up && !down) fx.Dust(f.pos, dust, f.style == MoveStyle.Heavy);
@@ -652,7 +725,7 @@ namespace Aetherweave
                         if (Ranged(sf.u))
                         {
                             Go(sf, Mid(sf, tf), LeapKind.HalfLeap, false);
-                            yield return Travel(sf);
+                            yield return Travel(sf, true);
                             Act(sf, "attack");
                             yield return Wait(0.22f);
                             fx.Bolt(Chest(sf), Chest(tf), HitColour(sf.u), 0.22f);
@@ -661,34 +734,41 @@ namespace Aetherweave
                         else
                         {
                             Go(sf, Strike(sf, tf), LeapKind.Leap, false);
-                            yield return Travel(sf);
+                            yield return Travel(sf, true);
+                            scam.Shot((Chest(sf) + Chest(tf)) * 0.5f, 0.85f, 0f, 0f, 0.95f, 0.15f, 0.25f, 0.45f);   // a little closer on the strike
                             Act(sf, "attack");
                             yield return Wait(0.26f);
                         }
                         arrived.Add(sf);
                         break;
 
-                    case BattleEventType.SkillCast:
                     case BattleEventType.UltimateCast:
+                        if (sf != null && sf.u.isHero) { yield return Ultimate(sf, e, events, i, arrived); break; }
+                        goto case BattleEventType.SkillCast;
+
+                    case BattleEventType.SkillCast:
                     case BattleEventType.BossSpecial:
                     {
                         if (sf == null) break;
                         bool ult = e.type == BattleEventType.UltimateCast;
+                        bool special = e.type == BattleEventType.BossSpecial;
                         Banner(string.IsNullOrEmpty(e.text) ? (ult ? "Ultimate" : "Skill") : e.text,
-                            ult ? (Color)new Color32(255, 214, 100, 255) : e.type == BattleEventType.BossSpecial ? (Color)new Color32(255, 120, 100, 255) : UI.GoldLight);
+                            ult ? (Color)new Color32(255, 214, 100, 255) : special ? (Color)new Color32(255, 120, 100, 255) : UI.GoldLight);
                         var foe = FirstFoeHit(events, i, e.source);
                         var ally = foe == null ? FirstAllyHelped(events, i, e.source) : null;
                         var foeF = FigOf(foe);
+                        // the windup: push toward him
+                        scam.Shot(Chest(sf), 0.8f, 0f, 0f, 0.95f, 0.25f, 0.25f, 0.5f);
                         if (foeF != null && !Ranged(sf.u))
                         {
                             Go(sf, Strike(sf, foeF), LeapKind.Leap, false);   // melee: into the fight
-                            yield return Travel(sf);
+                            yield return Travel(sf, true);
                             arrived.Add(sf);
                         }
                         else if (foeF != null && ult)
                         {
-                            Go(sf, Mid(sf, foeF), LeapKind.HalfLeap, false);   // ranged Ultimate: out to mid-field (step 3 brings the real sequence)
-                            yield return Travel(sf);
+                            Go(sf, Mid(sf, foeF), LeapKind.HalfLeap, false);   // an enemy's Ultimate from range
+                            yield return Travel(sf, true);
                         }
                         else if (ally != null && ally != e.source)
                         {
@@ -703,6 +783,9 @@ namespace Aetherweave
                         }
                         Act(sf, ult ? "ultimate" : e.type == BattleEventType.SkillCast ? "skill" : "attack");
                         yield return Wait(ult ? 0.7f : 0.45f);
+                        // a big enemy attack: push toward the hero it hits; a skill: pan with it to the target
+                        if (foeF != null && (special || ult) && !sf.u.isHero) scam.Shot(Chest(foeF), 0.7f, 0f, 0f, 0.92f, 0.3f, 0.5f, 0.6f);
+                        else if (foeF != null) scam.Shot(Chest(foeF), 0.88f, 0f, 0f, 0.97f, 0.25f, 0.2f, 0.5f);
                         break;
                     }
 
@@ -755,7 +838,9 @@ namespace Aetherweave
                             e.crit ? (Color)new Color32(255, 208, 74, 255) : e.guarded ? (Color)new Color32(191, 228, 255, 255) : Color.white, e.crit);
                         if (e.weak) fx.Number(Head(tf) + Vector3.up * 0.8f, "WEAK", Color.Lerp(col, Color.white, 0.25f), false);
                         if (!tf.u.dead) Act(tf, e.guarded ? "guard" : "hurt");
-                        hitStop = big ? 0.12f : 0.05f;
+                        hitStop = big || ultLanding ? 0.12f : 0.05f;
+                        scam.Shake(ultLanding ? 0.6f : e.crit ? 0.35f : 0.15f);
+                        if (ultLanding) { fx.Impact(Chest(tf), Color.white, true); ultLanding = false; }
                         AudioManager.I.Sfx(e.crit ? "crit" : "hit");
                         yield return Wait(0.16f);
                         break;
@@ -789,6 +874,7 @@ namespace Aetherweave
                         if (tf == null) break;
                         if (tf.actor != null) tf.actor.Play("downed");
                         if (!tf.u.isHero) GameRoot.I.StartCoroutine(FadeOut(tf));
+                        else { slowMo = 0.7f; scam.Shot(Chest(tf), 0.6f, 0f, -3f, 0.9f, 0.2f, 0.6f, 0.6f); }   // a hero falls: a slow beat on him
                         yield return Wait(0.3f);
                         break;
 
@@ -801,6 +887,7 @@ namespace Aetherweave
                         break;
                 }
             }
+            if (dimTo > 0f) { dimTo = 0f; scam.Release(0.6f); }   // after an Ultimate: the stage lights up, the camera eases back
             // everyone who left goes home: leap back (a ranged hero hops back from mid-field; a counter dashes back)
             Fig last = null;
             foreach (var f in figs)
@@ -816,6 +903,107 @@ namespace Aetherweave
                 foreach (var f in figs) if (f.move != null && f != last) GameRoot.I.StartCoroutine(Travel(f));
                 yield return Travel(last);
             }
+        }
+
+        Vector3 GroupCentre(bool heroes)
+        {
+            var c = Vector3.zero; int n = 0;
+            foreach (var f in figs) if (f.u.isHero == heroes && !f.u.dead) { c += Chest(f); n++; }
+            return n > 0 ? c / n : Target;
+        }
+
+        /// <summary>
+        /// The battle start (owner, 22 Dec: "Heroes leap in"): the camera starts on the enemies and pans across to the
+        /// heroes as they leap in from off screen to the left, one after another, landing in their spots; then rest.
+        /// </summary>
+        IEnumerator Intro()
+        {
+            var heroes = figs.FindAll(f => f.u.isHero);
+            foreach (var f in heroes) { f.pos = f.home - Right * 11f; f.t.position = f.pos; }   // off screen, to the left
+            scam.Hold(GroupCentre(false), 0.8f, 6f, 0f, 0.95f, 0f);
+            yield return Wait(0.7f);
+            scam.Hold(GroupCentre(true), 0.85f, -6f, 0f, 0.95f, 1.1f);
+            for (int k = 0; k < heroes.Count; k++)
+            {
+                var f = heroes[k];
+                Go(f, f.home, LeapKind.Leap, true);
+                GameRoot.I.StartCoroutine(Travel(f));
+                if (f.actor != null) f.actor.Play("entrance");
+                yield return Wait(0.14f);
+            }
+            yield return Wait(0.7f);
+            scam.Release(0.8f);
+            yield return Wait(0.6f);
+        }
+
+        /// <summary>
+        /// A hero's Ultimate (doc, "The Ultimate sequence"; owner's picks, 22 Dec). The first time per battle: his video
+        /// if he has one (then straight to the leap), otherwise the stage darkens, the camera closes in on his ultimate
+        /// pose and his full-body art sweeps across with the Ultimate's name. Later uses: a short version (darken, pose,
+        /// leap, hit). Then he leaps — melee onto the target, ranged and support to centre stage, hanging there — and a
+        /// wide shot catches the hit (the first hit lands with a bigger shake). The stage lights up after the events.
+        /// </summary>
+        IEnumerator Ultimate(Fig sf, BattleEvent e, List<BattleEvent> events, int i, HashSet<Fig> arrived)
+        {
+            var u = sf.u;
+            bool first = !ultUsed.Contains(u);
+            ultUsed.Add(u);
+            string name = string.IsNullOrEmpty(e.text) ? "Ultimate" : e.text;
+            var foe = FirstFoeHit(events, i, u);
+            var foeF = FigOf(foe);
+            bool video = false;
+            if (first && ults != null) yield return ults.VideoOnly(u, ok => video = ok);
+
+            dimFocus = sf; dimTo = 1f;
+            if (!video)
+            {
+                if (first)
+                {
+                    scam.Hold(Chest(sf), 0.42f, -12f, -6f, 0.8f, 0.35f);   // close on him
+                    Act(sf, "ultimate");
+                    yield return Wait(0.45f);
+                    Sprite art = u.hero != null ? u.hero.FullBody(Emotion.Serious) : null;
+                    yield return cutIn.Play(art, u.Art, u.Tint, u.hero != null ? u.hero.ShortName : u.name, name, HitColour(u), () => Speeds[speedIdx]);
+                }
+                else
+                {
+                    Banner(name, new Color32(255, 214, 100, 255));
+                    scam.Shot(Chest(sf), 0.65f, -8f, -4f, 0.88f, 0.2f, 0.25f, 0.4f);
+                    Act(sf, "ultimate");
+                    yield return Wait(0.4f);
+                }
+            }
+            else Banner(name, new Color32(255, 214, 100, 255));
+
+            // the leap
+            if (foeF != null)
+            {
+                if (!Ranged(u)) { Go(sf, Strike(sf, foeF), LeapKind.Leap, false); arrived.Add(sf); }
+                else Go(sf, Centre + new Vector3(0f, 0f, -0.6f), LeapKind.Leap, false);   // centre stage
+                yield return Travel(sf, true);
+                if (Ranged(u)) { sf.pos += Vector3.up * 0.9f; }   // he hangs in the air while he unleashes it
+                // the wide shot as it lands
+                scam.Hold((GroupCentre(false) + Chest(sf)) * 0.5f, 1.12f, 4f, 2f, 1.08f, 0.25f);
+                Act(sf, "ultimate");
+                yield return Wait(0.3f);
+            }
+            else
+            {
+                // an Ultimate for allies (heals, shields): he rises where he stands
+                scam.Hold(GroupCentre(true), 1.0f, -6f, 0f, 1f, 0.3f);
+                Act(sf, "ultimate");
+                yield return Wait(0.5f);
+            }
+            ultLanding = true;
+        }
+
+        /// <summary>Darkens the stage toward dimTo (sun, ambient light and everyone but dimFocus).</summary>
+        void StepDim(float dt)
+        {
+            dim = Mathf.MoveTowards(dim, dimTo, dt * 4f);
+            if (stage != null && stage.Sun != null && sunBase >= 0f) stage.Sun.intensity = sunBase * (1f - 0.55f * dim);
+            if (!RenderKit.Urp) RenderSettings.ambientLight = ambBase * (1f - 0.5f * dim);
+            if (dim <= 0f && dimTo <= 0f) dimFocus = null;
         }
 
         IEnumerator FadeOut(Fig f)
@@ -858,6 +1046,10 @@ namespace Aetherweave
             UI.Place(camText.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(20, -304), new Vector2(520, 30));
             var driftB = UI.Button(pt, "Drift on/off", () => { drift = !drift; }, BtnStyle.Dark, 20);
             UI.Place(driftB.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(16, -342), new Vector2(170, 54));
+            var motB = UI.Button(pt, "", () => { Motion = (Motion + 1) % 3; ApplyMotion(); ShowMotion(); }, BtnStyle.Dark, 20);
+            UI.Place(motB.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(376, -342), new Vector2(170, 54));
+            motionText = motB.GetComponentInChildren<Text>(true);
+            ShowMotion();
             var resetB = UI.Button(pt, "Reset view", () => { pitch = DefPitch; yaw = DefYaw; fov = DefFov; dist = DefDist; Save(); Relayout(); }, BtnStyle.Dark, 20);
             UI.Place(resetB.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(196, -342), new Vector2(170, 54));
             ShowCam();
@@ -881,6 +1073,8 @@ namespace Aetherweave
             bannerText.color = new Color(1, 1, 1, 0);
             ShowWave();
         }
+
+        void ShowMotion() { if (motionText != null) motionText.text = "Motion: " + MotionNames[Motion]; }
 
         void ShowSpeed() { if (speedText != null) speedText.text = "Speed " + Speeds[speedIdx].ToString("0") + "x"; }
 
