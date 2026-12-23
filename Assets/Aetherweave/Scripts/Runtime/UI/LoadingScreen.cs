@@ -24,7 +24,7 @@ namespace Aetherweave
         public static bool For(ScreenId id, object arg = null)
         {
             if (id == ScreenId.Battle) return Battle3DScreen.Use3D(arg as BattleRequest ?? new BattleRequest { stage = arg as StageData });
-            return id == ScreenId.Lodge3D || id == ScreenId.CampaignMap3D || id == ScreenId.CampaignBoard3D || id == ScreenId.Battle3D || id == ScreenId.Tactics;
+            return id == ScreenId.Lodge3D || id == ScreenId.CampaignMap3D || id == ScreenId.CampaignBoard3D || id == ScreenId.Battle3D || id == ScreenId.BattleStage || id == ScreenId.Tactics;
         }
 
         static readonly string[] Tips =

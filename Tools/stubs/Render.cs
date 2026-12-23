@@ -40,6 +40,8 @@ public class WhiteBalance:VolumeComponent{ public VolumeParameter<float> tempera
 public class SplitToning:VolumeComponent{ public VolumeParameter<Color> shadows, highlights; public VolumeParameter<float> balance; }
 public class Bloom:VolumeComponent{ public VolumeParameter<float> intensity, threshold, scatter; public VolumeParameter<bool> highQualityFiltering; }
 public class Vignette:VolumeComponent{ public VolumeParameter<float> intensity, smoothness; }
+public enum DepthOfFieldMode{Off,Gaussian,Bokeh}
+public class DepthOfField:VolumeComponent{ public VolumeParameter<DepthOfFieldMode> mode; public VolumeParameter<float> gaussianStart, gaussianEnd, gaussianMaxRadius; public VolumeParameter<bool> highQualitySampling; }
 }
 #endif
 namespace UnityEditor { public enum ImportAssetOptions{Default=0,ForceUpdate=1,ForceSynchronousImport=8,ImportRecursive=256} }

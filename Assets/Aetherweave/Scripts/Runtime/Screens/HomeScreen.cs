@@ -31,6 +31,7 @@ namespace Aetherweave
             BuildMenu();
             BuildCorner();
             PrototypeButton();
+            StageButton();
             FarmButton();
             int day = Unlocks.Has(Feature.Login) ? Login.Check() : 0; // once a day (from stage 1-6): claims the calendar reward and shows it
             DungeonSys.Daily();
@@ -64,6 +65,17 @@ namespace Aetherweave
             var crest = Relic.Sun(b.transform, 44, 6f);
             crest.anchorMin = crest.anchorMax = new Vector2(0, 0.5f); crest.anchoredPosition = new Vector2(30, 0);
             if (t != null) t.rectTransform.offsetMin = new Vector2(56, t.rectTransform.offsetMin.y);
+        }
+
+        /// <summary>Test mode: the new HD-2D battle stage (built from scratch; owner, 22 Dec), above the prototype's button.</summary>
+        void StageButton()
+        {
+            if (!TestMode.On) return;
+            var b = UI.Button(root, "Battle Stage (Beta)", () => GameRoot.I.Navigate(ScreenId.BattleStage), BtnStyle.Dark, 24);
+            float h = UI.Phone ? 84 : 72;
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-28, 24 + h + 12), new Vector2(UI.Phone ? 420 : 380, h));
+            var t = b.GetComponentInChildren<Text>(true);
+            if (t != null) { t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = t.fontSize; }
         }
 
         /// <summary>Bottom left: Chinampa Fields (the farm view), with the harvests ready.</summary>
