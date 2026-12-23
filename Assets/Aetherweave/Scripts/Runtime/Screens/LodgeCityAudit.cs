@@ -16,7 +16,12 @@ namespace Aetherweave
     {
         public static LodgeCityScreen Open { get; private set; }
 
-        const float AGrid = 0.5f, AMin = -270f, AMax = 270f, ATop = 60f, ABottom = -1.2f, AStepUp = 0.55f, AFall = 8f;
+        // the test body matches the player's controller (LodgeCityScreen: height 1.75, radius 0.32, step offset 0.42): it steps
+        // up 0.42 m at most, and anything lower than that under its feet (a stair step, a kerb) doesn't block it. Earlier
+        // versions stepped 0.55 m, read every stair as a wall (the body on one step touched the next) and let it slip
+        // through gaps narrower than the player (23 Dec bug check)
+        const float AGrid = 0.5f, AMin = -270f, AMax = 270f, ATop = 60f, ABottom = -1.2f, AStepUp = 0.42f, AFall = 8f;
+        const float ABodyR = 0.3f, AKnee = AStepUp + ABodyR + 0.02f, AHead = 1.75f - 0.32f;
 
         public string RunReachAudit()
         {
@@ -24,8 +29,17 @@ namespace Aetherweave
             // every district built and shown, so its colliders are there
             foreach (var d in districts)
             {
-                if (!d.built) { d.built = true; d.root.gameObject.SetActive(true); d.build(d.root); }
+                if (!d.built)
+                {
+                    // built the way UpdateDistricts builds it: its townsfolk too, and its torches counted as its lights
+                    d.built = true; d.root.gameObject.SetActive(true);
+                    int before = torches.Count;
+                    d.build(d.root);
+                    SpawnDistrictFolk(d);
+                    for (int i = before; i < torches.Count; i++) d.lights.Add(torches[i]);
+                }
                 d.root.gameObject.SetActive(true);
+                d.shown = true;   // so putting things back afterwards (UpdateDistricts) really hides what's far away again
                 if (d.far != null) d.far.gameObject.SetActive(false);   // its far-away stand-in would overlap the real thing
             }
             // the characters' capsules and the player's controller aren't walls
@@ -56,7 +70,7 @@ namespace Aetherweave
                         float y = hits[h].point.y;
                         if (y < ABottom) continue;
                         var p = new Vector3(x, y, z);
-                        int o = Physics.OverlapCapsuleNonAlloc(p + Vector3.up * 0.33f, p + Vector3.up * 1.45f, 0.27f, over, ~0, QueryTriggerInteraction.Ignore);
+                        int o = Physics.OverlapCapsuleNonAlloc(p + Vector3.up * AKnee, p + Vector3.up * AHead, ABodyR, over, ~0, QueryTriggerInteraction.Ignore);
                         if (o > 0)
                         {
                             // no room to stand: note what fills the space, if it isn't the surface that was hit
@@ -108,8 +122,9 @@ namespace Aetherweave
                         var b = new Vector3(a.x + dx[d] * AGrid, ys[j], a.z + dz[d] * AGrid);
                         float hy = Mathf.Max(y, ys[j]);
                         RaycastHit lh;
-                        if (Physics.Linecast(new Vector3(a.x, hy + 0.6f, a.z), new Vector3(b.x, hy + 0.6f, b.z), out lh, ~0, QueryTriggerInteraction.Ignore)
-                            || Physics.Linecast(new Vector3(a.x, hy + 1.3f, a.z), new Vector3(b.x, hy + 1.3f, b.z), out lh, ~0, QueryTriggerInteraction.Ignore))
+                        // the whole body moves from one place to the next, above the height it can step over
+                        var mv = new Vector3(dx[d], 0f, dz[d]);
+                        if (Physics.CapsuleCast(new Vector3(a.x, hy + AKnee, a.z), new Vector3(a.x, hy + AHead, a.z), ABodyR - 0.02f, mv, out lh, AGrid, ~0, QueryTriggerInteraction.Ignore))
                         {
                             // note what stops the walk: a list of the colliders met most often at the edge of the walked area
                             var tr = lh.collider.transform;
@@ -144,7 +159,7 @@ namespace Aetherweave
                         if (Mathf.Abs(y - p.y) > 1.2f) continue;
                         dl.Append(" [" + hits[h].collider.name + " @" + y.ToString("0.00") + " n" + hits[h].normal.y.ToString("0.00"));
                         var fp = new Vector3(p.x, y, p.z);
-                        int o2 = Physics.OverlapCapsuleNonAlloc(fp + Vector3.up * 0.33f, fp + Vector3.up * 1.45f, 0.27f, over, ~0, QueryTriggerInteraction.Ignore);
+                        int o2 = Physics.OverlapCapsuleNonAlloc(fp + Vector3.up * AKnee, fp + Vector3.up * AHead, ABodyR, over, ~0, QueryTriggerInteraction.Ignore);
                         for (int q = 0; q < o2; q++) dl.Append(" crowd:" + (over[q].transform.parent != null ? over[q].transform.parent.name + "/" : "") + over[q].name);
                         int ni = Nearest(fp, n, colStart, ys, 0.45f);
                         dl.Append(ni < 0 ? " nocell" : reach[ni] ? " walked" : " cell-not-walked");
@@ -193,16 +208,6 @@ namespace Aetherweave
                 var q = crowderAt[top2[i].Key];
                 bl.AppendLine("  " + top2[i].Key + "  x" + top2[i].Value + "  at " + q.x.ToString("0.0") + ", " + q.y.ToString("0.0") + ", " + q.z.ToString("0.0"));
             }
-            // two probes through the courtyard's gates: the south gate to the causeway, the east gate to the market
-            bl.AppendLine("Probe columns (x, z: heights mapped, w = walked):");
-            System.Action<float, float> probe = (px, pz) =>
-            {
-                int ix = Mathf.FloorToInt((px - AMin) / AGrid), iz = Mathf.FloorToInt((pz - AMin) / AGrid);
-                var line = new StringBuilder("  " + px.ToString("0.0") + ", " + pz.ToString("0.0") + ":");
-                int c = iz * n + ix;
-                for (int i = colStart[c]; i < colStart[c + 1]; i++) line.Append(" " + ys[i].ToString("0.00") + (reach[i] ? "w" : ""));
-                bl.AppendLine(line.ToString());
-            };
             // small maps of the floor near y 0: '.' walked, 'o' mapped but not walked, '#' no room to stand
             System.Action<string, float, float, float, float, float> map = (name, x0, x1, z0, z1, fy) =>
             {
