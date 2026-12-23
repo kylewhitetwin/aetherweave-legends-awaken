@@ -107,6 +107,7 @@ namespace Aetherweave
         public override void Build()
         {
             GameRoot.I.SetBackdrop(false);   // the 3D world shows through
+            Open = this;   // for the editor's reachability check (LodgeCityAudit.cs)
             BuildWorld();
             BuildHud();
             Arrive();
@@ -114,6 +115,7 @@ namespace Aetherweave
 
         public override void OnClose()
         {
+            if (Open == this) Open = null;
             Pad.StopRumble();
             if (typing != null && GameRoot.I != null) GameRoot.I.StopCoroutine(typing);
             if (world != null) { world.SetActive(false); Object.Destroy(world); }   // hidden at once: Destroy waits for the frame end, and a 3D screen opened in the same frame looks up the scene light

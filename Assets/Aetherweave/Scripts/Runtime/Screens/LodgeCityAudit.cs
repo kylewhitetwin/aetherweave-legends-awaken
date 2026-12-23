@@ -1,0 +1,164 @@
+using System.Collections.Generic;
+using System.Text;
+using UnityEngine;
+
+namespace Aetherweave
+{
+    /// <summary>
+    /// A check of the 3D Lodge, run from the editor only (owner, 23 Dec: "check all the added characters ... integrated in the city without
+    /// bugs and you can reach all of their unique locations"). With the Lodge open in Play mode, Aetherweave > Labs >
+    /// Check Lodge Reachability builds every district, maps the walkable surfaces on a 0.5 m grid (room for the player's
+    /// 1.75 m capsule), walks them outward from the palace terrace where you arrive (steps up to 0.55 m, walls and railings
+    /// block), and checks every hero's day, night and afternoon spot and both seats of every outing: is there floor, is
+    /// it free of walls, can you walk there. The report goes to Builds/LodgeAudit.txt and the Console.
+    /// </summary>
+    public partial class LodgeCityScreen
+    {
+        public static LodgeCityScreen Open { get; private set; }
+
+        const float AGrid = 0.5f, AMin = -270f, AMax = 270f, ATop = 60f, ABottom = -1.2f, AStepUp = 0.55f, AFall = 8f;
+
+        public string RunReachAudit()
+        {
+            var t0 = Time.realtimeSinceStartup;
+            // every district built and shown, so its colliders are there
+            foreach (var d in districts)
+            {
+                if (!d.built) { d.built = true; d.root.gameObject.SetActive(true); d.build(d.root); }
+                d.root.gameObject.SetActive(true);
+            }
+            // the characters' capsules and the player's controller aren't walls
+            var capsules = new List<Collider>();
+            foreach (var c in world.GetComponentsInChildren<CapsuleCollider>(true)) if (c.enabled) { c.enabled = false; capsules.Add(c); }
+            bool bodyWas = body.enabled; body.enabled = false;
+            Physics.SyncTransforms();
+
+            int n = Mathf.RoundToInt((AMax - AMin) / AGrid);
+            var colStart = new int[n * n + 1];
+            var ys = new List<float>(n * n);
+            var hits = new RaycastHit[24];
+            var over = new Collider[8];
+            float cosLimit = Mathf.Cos(50f * Mathf.Deg2Rad);
+            for (int iz = 0; iz < n; iz++)
+                for (int ix = 0; ix < n; ix++)
+                {
+                    colStart[iz * n + ix] = ys.Count;
+                    float x = AMin + (ix + 0.5f) * AGrid, z = AMin + (iz + 0.5f) * AGrid;
+                    int k = Physics.RaycastNonAlloc(new Vector3(x, ATop, z), Vector3.down, hits, ATop - ABottom + 0.1f, ~0, QueryTriggerInteraction.Ignore);
+                    if (k == 0) continue;
+                    var found = new List<float>();
+                    for (int h = 0; h < k; h++)
+                    {
+                        if (hits[h].normal.y < cosLimit) continue;
+                        float y = hits[h].point.y;
+                        if (y < ABottom) continue;
+                        var p = new Vector3(x, y, z);
+                        int o = Physics.OverlapCapsuleNonAlloc(p + Vector3.up * 0.33f, p + Vector3.up * 1.45f, 0.27f, over, ~0, QueryTriggerInteraction.Ignore);
+                        if (o > 0) continue;   // no room to stand
+                        bool dup = false; foreach (var f in found) if (Mathf.Abs(f - y) < 0.05f) dup = true;
+                        if (!dup) found.Add(y);
+                    }
+                    found.Sort();
+                    ys.AddRange(found);
+                }
+            colStart[n * n] = ys.Count;
+
+            // walk outward from where you arrive (the palace terrace)
+            var reach = new bool[ys.Count];
+            int start = Nearest(new Vector3(0f, Upper, 20.5f), n, colStart, ys, 0.6f);
+            var queue = new Queue<int>();
+            var colOf = new int[ys.Count];
+            for (int c = 0; c < n * n; c++) for (int i = colStart[c]; i < colStart[c + 1]; i++) colOf[i] = c;
+            if (start >= 0) { reach[start] = true; queue.Enqueue(start); }
+            int[] dx = { 1, -1, 0, 0 }, dz = { 0, 0, 1, -1 };
+            while (queue.Count > 0)
+            {
+                int s = queue.Dequeue();
+                int c = colOf[s], ix = c % n, iz = c / n;
+                float y = ys[s];
+                var a = new Vector3(AMin + (ix + 0.5f) * AGrid, y, AMin + (iz + 0.5f) * AGrid);
+                for (int d = 0; d < 4; d++)
+                {
+                    int jx = ix + dx[d], jz = iz + dz[d];
+                    if (jx < 0 || jz < 0 || jx >= n || jz >= n) continue;
+                    int cj = jz * n + jx;
+                    for (int j = colStart[cj]; j < colStart[cj + 1]; j++)
+                    {
+                        if (reach[j]) continue;
+                        float dy = ys[j] - y;
+                        if (dy > AStepUp || dy < -AFall) continue;
+                        var b = new Vector3(a.x + dx[d] * AGrid, ys[j], a.z + dz[d] * AGrid);
+                        float hy = Mathf.Max(y, ys[j]);
+                        if (Physics.Linecast(new Vector3(a.x, hy + 0.6f, a.z), new Vector3(b.x, hy + 0.6f, b.z), ~0, QueryTriggerInteraction.Ignore)) continue;
+                        if (Physics.Linecast(new Vector3(a.x, hy + 1.3f, a.z), new Vector3(b.x, hy + 1.3f, b.z), ~0, QueryTriggerInteraction.Ignore)) continue;
+                        reach[j] = true; queue.Enqueue(j);
+                    }
+                }
+            }
+
+            // every hero's spots and every outing's seats
+            var sb = new StringBuilder();
+            int bad = 0, checkedN = 0;
+            System.Action<string, Vector3, bool> check = (what, p, needWalk) =>
+            {
+                checkedN++;
+                int i = Nearest(p, n, colStart, ys, 0.45f);
+                string res = i < 0 ? "NO FLOOR or blocked by a wall" : !reach[i] && needWalk ? "can't be reached on foot" : null;
+                if (res != null) { bad++; sb.AppendLine("  " + what + " at " + p.x.ToString("0.0") + ", " + p.y.ToString("0.0") + ", " + p.z.ToString("0.0") + ": " + res); }
+            };
+            foreach (var c in Game.DB.characters)
+            {
+                if (c == null || Game.Card(c.id) != c.id) continue;
+                check(c.id + " day spot", Spot(c.id, false).at, true);
+                check(c.id + " night spot", Spot(c.id, true).at, true);
+            }
+            for (int i = 0; i < AfternoonSpots.Length; i++) check("afternoon spot " + i, AfternoonSpots[i], true);
+            foreach (var o in Outings)
+            {
+                if (o.boat) continue;   // you sit in a canoe on the water
+                check("outing " + o.id + " (you)", o.you, true);
+                check("outing " + o.id + " (him)", o.him, false);
+            }
+
+            // put things back
+            foreach (var c in capsules) if (c != null) c.enabled = true;
+            body.enabled = bodyWas;
+            UpdateDistricts(0f, true);
+            int walk = 0; foreach (var r in reach) if (r) walk++;
+            string head = "Lodge reachability (" + System.DateTime.Now.ToString("yyyy-MM-dd HH:mm") + "): " + checkedN + " spots checked, " + bad + " problems. "
+                + ys.Count + " standing places mapped, " + walk + " reachable on foot from the palace terrace. " + (Time.realtimeSinceStartup - t0).ToString("0.0") + " s.";
+            string report = head + "\n" + (bad == 0 ? "  Every spot has floor, room to stand, and can be walked to.\n" : sb.ToString());
+            try
+            {
+                string dir = System.IO.Path.Combine(Application.dataPath, "../Builds");
+                System.IO.Directory.CreateDirectory(dir);
+                System.IO.File.WriteAllText(System.IO.Path.Combine(dir, "LodgeAudit.txt"), report);
+            }
+            catch (System.Exception e) { Debug.LogWarning("Lodge audit: couldn't write the report: " + e.Message); }
+            if (bad == 0) Debug.Log(report); else Debug.LogWarning(report);
+            return head;
+        }
+
+        /// <summary>The standing place nearest p (its column or the eight round it) within maxDy of its height, or -1.</summary>
+        static int Nearest(Vector3 p, int n, int[] colStart, List<float> ys, float maxDy)
+        {
+            int ix = Mathf.FloorToInt((p.x - AMin) / AGrid), iz = Mathf.FloorToInt((p.z - AMin) / AGrid);
+            int best = -1; float bestD = float.MaxValue;
+            for (int oz = -1; oz <= 1; oz++)
+                for (int ox = -1; ox <= 1; ox++)
+                {
+                    int jx = ix + ox, jz = iz + oz;
+                    if (jx < 0 || jz < 0 || jx >= n || jz >= n) continue;
+                    int c = jz * n + jx;
+                    for (int i = colStart[c]; i < colStart[c + 1]; i++)
+                    {
+                        float dy = Mathf.Abs(ys[i] - p.y);
+                        if (dy > maxDy) continue;
+                        float d = dy + (Mathf.Abs(ox) + Mathf.Abs(oz)) * 0.2f;
+                        if (d < bestD) { bestD = d; best = i; }
+                    }
+                }
+            return best;
+        }
+    }
+}
