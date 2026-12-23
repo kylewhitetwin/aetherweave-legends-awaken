@@ -8,8 +8,9 @@ namespace Aetherweave
     /// A hero's open count is BattleUnit.milestones (0-3, from Ascension.Milestones): 1 = his Skill upgrade,
     /// 2 = his passive, 3 = his Ultimate upgrade. The hooks are small calls from BattleEngine.cs; the rules live here.
     /// Batch 1: the nine 5-stars (Tezca, Hildergrant, Bartholomew, Elden, Durgan, Caelum, Aurelian, Vesper, Kemmet).
-    /// Batch 2: the eleven 4-stars (Kael, Brannoc, Linden, Marrek, Lucien, Noct, Ishan, Griff, Thane, Lumen, Garrick).
-    /// Batch 3: the ten 3-stars (Pip, Toma, Bram, Hector, Reyn, Finn, Jasper, Ozric, Corin, Kesh).
+    /// Batch 2: written for the 4-stars (Kael, Brannoc, Linden, Marrek, Lucien, Noct, Ishan, Griff, Thane, Lumen, Garrick).
+    /// Batch 3: written for the 3-stars (Pip, Toma, Bram, Hector, Reyn, Finn, Jasper, Ozric, Corin, Kesh).
+    /// Rarity changes (23 Dec): Linden, Brannoc and Griff are now 3-star and Kesh 4-star; each keeps his milestones, which open at his new rarity's ranks.
     /// </summary>
     public partial class BattleEngine
     {

@@ -411,7 +411,7 @@
    "id": "brannoc",
    "name": "Brannoc Stoneholt",
    "title": "The Mountain's Shield",
-   "rarity": 4,
+   "rarity": 3,
    "element": "verdant",
    "role": "DPS",
    "weapon": "Tower Shield",
@@ -457,7 +457,7 @@
    "id": "rowan",
    "name": "Linden Thistlebrook",
    "title": "Fawn of the Glade",
-   "rarity": 4,
+   "rarity": 3,
    "element": "verdant",
    "role": "Healer",
    "weapon": "Willow Staff",
@@ -671,7 +671,7 @@
    "id": "griff",
    "name": "Griff Hollowfang",
    "title": "The Laughing Mercenary",
-   "rarity": 4,
+   "rarity": 3,
    "element": "ember",
    "role": "Afflictor",
    "weapon": "Chain Flail",
@@ -1227,7 +1227,7 @@
    "id": "kesh",
    "name": "Kesh Sandmaw",
    "title": "Scorpion's Apprentice",
-   "rarity": 3,
+   "rarity": 4,
    "element": "solar",
    "role": "Afflictor",
    "weapon": "Stinger Darts",
@@ -10322,7 +10322,7 @@
    "featured5": "tezca",
    "featured4": [
     "thane",
-    "griff",
+    "kesh",
     "marrek"
    ],
    "limited": true,
@@ -13532,17 +13532,17 @@
   {
    "id": "sig_brannoc",
    "name": "Stoneholt Bulwark",
-   "rarity": 4,
+   "rarity": 3,
    "type": "Shield",
-   "atk": 46,
+   "atk": 32,
    "mods": [
     {
      "kind": "ATKPct",
-     "value": 0.112
+     "value": 0.083
     },
     {
      "kind": "CritDamage",
-     "value": 0.225
+     "value": 0.165
     }
    ],
    "owner": "brannoc",
@@ -13556,17 +13556,17 @@
   {
    "id": "sig_rowan",
    "name": "Thistlebrook Willow",
-   "rarity": 4,
+   "rarity": 3,
    "type": "Staff",
-   "atk": 42,
+   "atk": 28,
    "mods": [
     {
      "kind": "Healing",
-     "value": 0.188
+     "value": 0.138
     },
     {
      "kind": "HPPct",
-     "value": 0.09
+     "value": 0.066
     }
    ],
    "owner": "rowan",
@@ -13680,17 +13680,17 @@
   {
    "id": "sig_griff",
    "name": "Hollowfang Chain Flail",
-   "rarity": 4,
+   "rarity": 3,
    "type": "Hammer",
-   "atk": 42,
+   "atk": 28,
    "mods": [
     {
      "kind": "StatusChance",
-     "value": 0.112
+     "value": 0.082
     },
     {
      "kind": "SkillPower",
-     "value": 0.15
+     "value": 0.11
     }
    ],
    "owner": "griff",
@@ -13924,17 +13924,17 @@
   {
    "id": "sig_kesh",
    "name": "Sandmaw Stinger Darts",
-   "rarity": 3,
+   "rarity": 4,
    "type": "Dagger",
-   "atk": 28,
+   "atk": 42,
    "mods": [
     {
      "kind": "StatusChance",
-     "value": 0.082
+     "value": 0.112
     },
     {
      "kind": "SkillPower",
-     "value": 0.11
+     "value": 0.15
     }
    ],
    "owner": "kesh",
