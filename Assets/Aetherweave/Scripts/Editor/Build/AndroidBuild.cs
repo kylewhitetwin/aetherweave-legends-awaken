@@ -66,19 +66,14 @@ namespace Aetherweave.EditorTools
                 "Version " + PlayerSettings.bundleVersion + " (code " + PlayerSettings.Android.bundleVersionCode + ")", "OK");
         }
 
-        /// <summary>A public build: Assets/Aetherweave/Private is hidden for the build (PrivateContentGuard).</summary>
+        /// <summary>The build (owner, 23 Dec: later forms go in every APK). Everything in Assets/Aetherweave/Private goes in;
+        /// in the game the later forms stay locked until Act 2 (unreleased heroes, banner gates).</summary>
         [MenuItem("Aetherweave/Android/Build APK", false, 201)]
-        public static void BuildApkMenu() { BuildApk(false); }
+        public static void BuildApkMenu() { BuildApk(true); }
 
-        /// <summary>A test build for the owner's own phone, with the private content. Never share this APK.</summary>
-        [MenuItem("Aetherweave/Android/Build Test APK (with private content)", false, 203)]
-        public static void BuildTestApkMenu()
-        {
-            if (!EditorUtility.DisplayDialog("Test APK with private content",
-                "This APK includes the unreleased content in the Private folder. Keep it on your own phone: don't post or share it.",
-                "Build", "Cancel")) return;
-            BuildApk(true);
-        }
+        /// <summary>The old public build: Assets/Aetherweave/Private is hidden for the build (PrivateContentGuard). Kept in case it's wanted.</summary>
+        [MenuItem("Aetherweave/Android/Build APK without the Private folder", false, 203)]
+        public static void BuildApkWithoutPrivateMenu() { BuildApk(false); }
 
         static void BuildApk(bool withPrivate)
         {
@@ -263,7 +258,7 @@ namespace Aetherweave.EditorTools
         {
             ApplySettings();
             Directory.CreateDirectory(OutputFolder);
-            string path = OutputFolder + "/Sunweaver-" + PlayerSettings.bundleVersion + (withPrivate ? "-test-private" : "") + ".apk";
+            string path = OutputFolder + "/Sunweaver-" + PlayerSettings.bundleVersion + (withPrivate ? "" : "-no-private") + ".apk";
             var options = new BuildPlayerOptions
             {
                 scenes = new[] { ScenePath },
