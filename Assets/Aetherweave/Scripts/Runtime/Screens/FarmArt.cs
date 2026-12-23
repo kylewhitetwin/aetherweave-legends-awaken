@@ -35,8 +35,8 @@ namespace Aetherweave
             return 1f;
         }
 
-        public const float CardAspect = 0.8f;   // width / height of every plant picture (128 x 160)
-        const int PW = 128, PH = 160;
+        public const float CardAspect = 0.8f;   // width / height of every plant picture (drawn in 128 x 160 units)
+        const int PW = 128, PH = 160, PScale = 2;   // drawn at 256 x 320 so the near plots stay sharp (about 0.4 MB each)
 
         [AutoStaticsCleanup] static readonly Dictionary<string, Texture2D> plants = new Dictionary<string, Texture2D>();
 
@@ -60,7 +60,9 @@ namespace Aetherweave
         {
             public readonly int w, h;
             public readonly Color[] px;
-            public Paint(int w, int h) { this.w = w; this.h = h; px = new Color[w * h]; }
+            readonly float S;   // drawing units to pixels: plants are drawn in 128 x 160 units on a bigger canvas
+            public int pass;    // 0 outline and fill together, 1 outline only, 2 fill only (curves draw every outline first)
+            public Paint(int w, int h, float scale = 1f) { this.w = w; this.h = h; S = scale; px = new Color[w * h]; }
 
             void Blend(int x, int y, Color c, float a)
             {
@@ -75,8 +77,11 @@ namespace Aetherweave
             static Color Ink(Color c) { return new Color(c.r * 0.38f, c.g * 0.38f, c.b * 0.36f, 1f); }
 
             /// <summary>Fills where dist(x, y) &lt; 0 (in pixels), outlined in a darker ink first.</summary>
-            void Shape(float x0, float y0, float x1, float y1, Func<float, float, float> dist, Color c, bool outline, Color? light = null)
+            void Shape(float x0, float y0, float x1, float y1, Func<float, float, float> distU, Color c, bool outline, Color? light = null)
             {
+                x0 *= S; y0 *= S; x1 *= S; y1 *= S;
+                float sc = S;
+                Func<float, float, float> dist = (x, y) => distU(x / sc, y / sc) * sc;
                 int ax = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(x0, x1)) - 2), bx = Mathf.Min(w - 1, Mathf.CeilToInt(Mathf.Max(x0, x1)) + 2);
                 int ay = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(y0, y1)) - 2), by = Mathf.Min(h - 1, Mathf.CeilToInt(Mathf.Max(y0, y1)) + 2);
                 var ink = Ink(c);
@@ -84,11 +89,12 @@ namespace Aetherweave
                     for (int x = ax; x <= bx; x++)
                     {
                         float d = dist(x + 0.5f, y + 0.5f);
-                        if (outline) Blend(x, y, ink, Mathf.Clamp01(0.5f - (d - 1.1f)));
+                        if (outline && pass != 2) Blend(x, y, ink, Mathf.Clamp01(0.5f - (d - 1.1f * sc)));
+                        if (pass == 1) continue;
                         float a = Mathf.Clamp01(0.5f - d);
                         if (a <= 0f) continue;
                         var col = c;
-                        if (light.HasValue) col = Color.Lerp(c, light.Value, Mathf.Clamp01(-d / 4f) * 0.6f);   // lighter towards the middle
+                        if (light.HasValue) col = Color.Lerp(c, light.Value, Mathf.Clamp01(-d / (4f * sc)) * 0.6f);   // lighter towards the middle
                         Blend(x, y, col, a);
                     }
             }
@@ -127,14 +133,21 @@ namespace Aetherweave
             /// <summary>A curved, tapered leaf or vine through three points (a quadratic curve).</summary>
             public void Curve(Vector2 p0, Vector2 p1, Vector2 p2, float r0, float r1, Color c, bool outline = true, int seg = 8)
             {
-                Vector2 prev = p0;
-                for (int i = 1; i <= seg; i++)
+                // every segment's outline first, then every fill, so the joins don't show
+                int keep = pass;
+                for (int ps = outline ? 1 : 2; ps <= 2; ps++)
                 {
-                    float t = i / (float)seg, t0 = (i - 1) / (float)seg;
-                    var q = (1 - t) * (1 - t) * p0 + 2 * (1 - t) * t * p1 + t * t * p2;
-                    Line(prev.x, prev.y, q.x, q.y, Mathf.Lerp(r0, r1, t0), Mathf.Lerp(r0, r1, t), c, outline);
-                    prev = q;
+                    pass = ps;
+                    Vector2 prev = p0;
+                    for (int i = 1; i <= seg; i++)
+                    {
+                        float t = i / (float)seg, t0 = (i - 1) / (float)seg;
+                        var q = (1 - t) * (1 - t) * p0 + 2 * (1 - t) * t * p1 + t * t * p2;
+                        Line(prev.x, prev.y, q.x, q.y, Mathf.Lerp(r0, r1, t0), Mathf.Lerp(r0, r1, t), c, outline);
+                        prev = q;
+                    }
                 }
+                pass = keep;
             }
 
             /// <summary>A pointed leaf from its foot (x, y) along deg (0 = straight up, positive = to the right).</summary>
@@ -167,8 +180,9 @@ namespace Aetherweave
 
         static Texture2D DrawPlant(string id, int st)
         {
-            var p = new Paint(PW, PH);
-            var rng = new System.Random(id.GetHashCode() * 7 + st);
+            var p = new Paint(PW * PScale, PH * PScale, PScale);
+            int hash = 0; foreach (char ch in id) hash = hash * 31 + ch;   // stable on every runtime
+            var rng = new System.Random(hash * 7 + st);
             Func<float, float> R = (s) => (float)(rng.NextDouble() * 2.0 - 1.0) * s;
             float cx = PW * 0.5f, y0 = 3f;
             float k = st == 0 ? 0.32f : st == 1 ? 0.7f : 1f;   // how much of the picture the plant fills

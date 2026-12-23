@@ -187,7 +187,7 @@ namespace Aetherweave
             var r = q.AddComponent<MeshRenderer>(); r.sharedMaterial = m;
             r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             var d = cam.transform.position - g.transform.position; d.y = 0f;
-            if (d.sqrMagnitude > 0.01f) g.transform.rotation = Quaternion.LookRotation(-d) * Quaternion.Euler(28f, 0f, 0f);
+            if (d.sqrMagnitude > 0.01f) g.transform.rotation = Quaternion.LookRotation(-d) * Quaternion.Euler(22f, 0f, 0f);
             return g.transform;
         }
 
@@ -352,7 +352,7 @@ namespace Aetherweave
             if (c == null || v.stage < 0) return;
             var m = PlantMat(FarmArt.Plant(c.id, FarmArt.ArtStage(v.stage)));
             if (m == null) return;
-            float h = FarmArt.CardHeight(c.id) * 1.35f * new[] { 0.85f, 0.85f, 1f, 0.95f, 1f }[Mathf.Clamp(v.stage, 0, 4)];   // bigger than life so they read from the high camera
+            float h = FarmArt.CardHeight(c.id) * 1.0f * new[] { 0.85f, 0.85f, 1f, 0.95f, 1f }[Mathf.Clamp(v.stage, 0, 4)];   // bigger than life so they read from the high camera
             var rng = new System.Random(v.i * 31 + v.stage);
             for (int r = 0; r < 3; r++)
                 for (int k = 0; k < 2; k++)

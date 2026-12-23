@@ -683,6 +683,17 @@ namespace Aetherweave
 
         static string FavouriteLine(string name, DishDef d) { return name + " lights up. " + d.name + " is his favourite!"; }
 
+        /// <summary>Test mode: moves plot i's growth on to the given share (1 = ready now), keeping its total time.</summary>
+        public static void TestGrow(int i, float share)
+        {
+            var p = Plot(i);
+            if (!Growing(i) || p.readyAt <= p.plantedAt) return;
+            long dur = p.readyAt - p.plantedAt, now = DateTime.UtcNow.Ticks;
+            p.plantedAt = now - (long)(dur * Mathf.Clamp01(share));
+            p.readyAt = p.plantedAt + dur;
+            Game.Commit();
+        }
+
         /// <summary>Test mode: plenty of every seed, crop and dish.</summary>
         public static void FillForTest()
         {

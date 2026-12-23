@@ -358,6 +358,13 @@ namespace Aetherweave
             {
                 string state = Farm.Ready(i) ? "Ready to harvest: " + Farm.Yield(i, c) + " " + c.name + "." : c.name + " growing: " + Short(Farm.Left(i)) + " left · " + Farm.Yield(i, c) + " per harvest with today's crew.";
                 GameRoot.ModalText(m, state, 24, UI.Ink);
+                if (TestMode.On && !Farm.Ready(i))
+                {
+                    // test mode only: skip ahead to see each stage (23 Dec)
+                    var tr2 = GameRoot.ButtonRow(m);
+                    UI.Size(UI.Button(tr2, "Test: half grown", () => { Farm.TestGrow(i, 0.6f); GameRoot.I.CloseModal(); RefreshAll(); RefreshHud(); }, BtnStyle.Dark, 22), 260, 58);
+                    UI.Size(UI.Button(tr2, "Test: grow now", () => { Farm.TestGrow(i, 1f); GameRoot.I.CloseModal(); RefreshAll(); RefreshHud(); }, BtnStyle.Dark, 22), 260, 58);
+                }
                 if (Farm.Ready(i))
                 {
                     var hr = GameRoot.ButtonRow(m);
