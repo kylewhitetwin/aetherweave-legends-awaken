@@ -1003,6 +1003,7 @@ namespace Aetherweave
             BuildPipLoft(root);
             BuildHeraldHouse(root);   // Tzayul's bell loft on the temple plaza (owner-approved 23 Dec)
             BuildRenzoStall(root);   // the lamp, stool and bean baskets on Renzo's stall (owner-approved 23 Dec)
+            BuildDawnMural(root);   // Nilo's mural and scaffold on the temple's lowest tier (owner-approved 23 Dec)
             BuildRunnersBell(root);   // Tavi's runners' bell on the tavern roof (owner-approved 23 Dec)
             BuildBramYard(root);
             BuildLindenGarden(root);
@@ -2466,7 +2467,7 @@ namespace Aetherweave
                 case "elden": return new SpotDef(-10f, 8f, -59.5f, 90f, 0.5f);                 // the archive niche on the second ledge
                 case "ishan": return new SpotDef(3f, TempleTop, -83f, 180f, 0.6f);             // in the Sunwheel room
                 case "noct": return new SpotDef(12f, 4f, -54.5f, -90f, 0.6f);                  // the little chapel on the first ledge
-                case "nilo": return new SpotDef(6.5f, 0f, -50.5f, 0f, 0.8f);                   // painting the temple's lowest wall
+                case "nilo": return new SpotDef(-15.8f, 0f, -50.0f, 180f, 0.8f);              // at the foot of his Dawn Mural on the temple's lowest wall
                 case "tzayul": return new SpotDef(-1.5f, 0f, -50.5f, 0f, 0.8f);               // practising proclamations on the temple steps
                 // the market
                 case "hildergrant": return new SpotDef(27f, 0f, -22.3f, 180f, 0.4f);     // at the dice table
