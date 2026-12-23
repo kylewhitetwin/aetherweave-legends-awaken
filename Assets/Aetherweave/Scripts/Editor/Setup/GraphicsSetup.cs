@@ -343,7 +343,8 @@ namespace Aetherweave.EditorTools
 
         /// <summary>The lodge surfaces that take a normal map (LodgeCityScreen.Surface's names, and the palace's carved stone).</summary>
         static readonly string[] NormalMapped = { "stone_block_wall", "temple_stone_dark", "plaza_stone", "stone_paving", "plaster_wall", "fret_trim",
-                                                   "roof_red", "gold_leaf", "wood_planks", "banner_fabric_red", "door_wood_carved", "grass_chinampa", "stone_relief" };
+                                                   "roof_red", "gold_leaf", "wood_planks", "banner_fabric_red", "door_wood_carved", "grass_chinampa", "stone_relief",
+                                                   "farm_wattle", "farm_soil", "farm_thatch" };   // the farm's surfaces (23 Dec)
 
         /// <summary>Makes nrm_&lt;name&gt;.png (a normal map from the picture's brightness, wrapping at the edges) for every
         /// tex_&lt;name&gt;.png in the 3D Lodge's texture folder. Existing ones are kept unless redo.</summary>
