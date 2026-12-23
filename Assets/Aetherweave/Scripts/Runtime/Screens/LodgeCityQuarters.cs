@@ -1361,7 +1361,7 @@ namespace Aetherweave
                 for (int k = 0; k < 5; k++) s.Round("Mug", Lit(CityTex.Plaster(), C(170, 110, 76)), hs, hs.TransformPoint(new Vector3(-0.9f + k * 0.4f, 1.5f, d - t - 0.12f)), 0.07f, 0.14f, 8, 1f, false);
                 var shield = s.Piece("OldShield", Meshes.Rock(0.4f, 1975, 0.02f), Lit(CityTex.Wood(), C(120, 80, 50)), hs);
                 shield.transform.localPosition = new Vector3(hw - t - 0.06f, 1.7f, 1.6f); shield.transform.localScale = new Vector3(0.15f, 1f, 1f);
-                var dog = s.Piece("ChildsDrawing", Meshes.Quad(0.32f, 0.24f, 0f), Lit(PersonalTex.HomeDrawing(), Color.white), hs);   // a child's drawing of a dog where the badge was
+                var dog = s.Piece("ChildsDrawing", Meshes.Quad(0.32f, 0.24f, 0f), Lit(PersonalTex.HomeDrawing(false), Color.white), hs);   // a child's drawing of a dog where the badge was
                 dog.transform.localPosition = new Vector3(hw - t - 0.13f, 1.72f, 1.6f); dog.transform.localRotation = Quaternion.Euler(0f, -90f, 0f);
                 // approved 20 Dec ("The north ring: lines for approval")
                 s.LookAt("Look at the barrels", hs.TransformPoint(new Vector3(-hw + t + 1.4f, 0f, 2.0f)), "Three barrels, chalked BEST, BETTER and DON'T. The tap is on DON'T.");

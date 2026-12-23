@@ -808,10 +808,12 @@ namespace Aetherweave
             return t;
         }
 
-        /// <summary>A page of the gate ledger: a date line, then rows of square, careful writing in two columns.</summary>
+        /// <summary>A page of the gate ledger: a date line, then rows of square, careful writing in two columns.
+        /// Sides 0 and 1 are Hector's gate ledger and use the painted tex_hector_ledger when it's there; other sides are
+        /// the plain written pages used round the city (signs, notes, recipes), which stay code-drawn.</summary>
         public static Texture2D LedgerPage(int side)
         {
-            var a = CityTex.Load("hector_ledger"); if (a != null) return a;
+            if (side < 2) { var a = CityTex.Load("hector_ledger"); if (a != null) return a; }
             return Paper(68, 92, 60 + side, (x, y, c) =>
             {
                 int row = (92 - y - 8) / 6, ry = (92 - y - 8) % 6;
@@ -854,9 +856,9 @@ namespace Aetherweave
         }
 
         /// <summary>Pip's crayon drawing of home: green hills, a crooked house, a big sun, little rabbits, a tall knight.</summary>
-        public static Texture2D HomeDrawing()
+        public static Texture2D HomeDrawing(bool pips = true)
         {
-            var a = CityTex.Load("pip_home_drawing"); if (a != null) return a;
+            if (pips) { var a = CityTex.Load("pip_home_drawing"); if (a != null) return a; }
             return Paper(112, 80, 52, (x, y, c) =>
             {
                 float hill = 28f + Mathf.Sin(x * 0.07f) * 8f;
