@@ -698,6 +698,27 @@ namespace Aetherweave
                 "Handed me a tamale before he said hello. Wouldn't take payment. Charged Griff double.",
                 "Shelled beans with him for an hour. He knows every family that buys from him, and every family that can't.",
                 "Saw him slip food into the baskets of three customers who didn't ask. He winked at me. I'm keeping the secret.") },
+            // Nilo (owner-approved, 23 Dec)
+            { "nilo", P("Yellow gecko",
+                "25",
+                "21 June, the longest day",
+                "5'8\" (173 cm)",
+                "140 lb (64 kg)",
+                "O",
+                "Tonatitlan, the Jade Canopy",
+                "Native; keeper of the temple murals",
+                "Mango with chili",
+                "Cold hibiscus water",
+                "High on a wall at noon",
+                "Painting things nobody asked him to",
+                "Bright colours, high places, the noon sun, people who stand still",
+                "Rain on wet paint, whitewash, ladders",
+                "Cheerful, restless, quietly proud of his work",
+                "A wall painted over while he's away",
+                "He painted a small Weaver into the corner of the temple's newest mural. Nobody has noticed yet.",
+                "Found him upside down on the temple wall, eating a mango. He waved with his tail.",
+                "He keeps paint in places I didn't know had pockets.",
+                "He showed me the corner of the mural. I didn't know what to say. He said that's the best answer.") },
         };
     }
 }

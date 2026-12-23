@@ -620,7 +620,7 @@ namespace Aetherweave
             LBlock("Shelf", mWood, s, -14.2f, -12.6f, 1.45f, 1.5f, iz1 - 0.3f, iz1, 1f);
             var cup = Round("CanoeCup", copper, s, new Vector3(-13.3f, 1.5f, iz1 - 0.15f), 0.08f, 0.16f, 12, 1f, false);
             cup.transform.rotation = Quaternion.Euler(0f, 17f, 0f);
-            LookAt("Look at the canoe cup", new Vector3(-13.3f, 0f, iz1 - 1.2f), "A small copper cup, dented and polished bright: Junior Canoe Cup, H. Vale, age twelve. It's the only thing in the room not set square to the wall.");
+            LookAt("Look at the canoe cup", new Vector3(-13.3f, 0f, iz1 - 1.2f), "A small copper cup, dented and polished bright: Junior Canoe Cup, H. Vale. It's tucked behind the ledgers, where his father won't see it.");
             var paddle = new GameObject("CrackedPaddle").transform; paddle.SetParent(s, false);
             paddle.position = new Vector3(-15.4f, 1.6f, iz1 - 0.05f); paddle.rotation = Quaternion.Euler(0f, 0f, -20f);
             var shaft = Piece("Shaft", Meshes.Box(0.05f, 1.0f, 0.04f, 1f), mWood, paddle); shaft.transform.localPosition = new Vector3(0f, 0f, 0f);

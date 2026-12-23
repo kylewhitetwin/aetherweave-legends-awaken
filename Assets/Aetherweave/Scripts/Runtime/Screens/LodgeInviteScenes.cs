@@ -2295,7 +2295,7 @@ namespace Aetherweave
                     "S:So tonight it goes back in the fire. All of it. And I want you to choose what it comes out as. Not because I can't. Because I don't want to do this one alone.",
                     "?What should Garrick forge from the war sword?|A blade for the city's defenders|An alarm bell for the walls",
                     "1>N:A blade. For Tonatitlan. ...The first weapon I've ever made because I believed in what it was for.",
-                    "1>S:I'll give it to Hector. He's held the west gate with a halberd older than I am. He deserves steel that chose him.",
+                    "1>S:I'll give it to Hector. He guards the west gate with a wooden practice halberd. He deserves steel that chose him.",
                     "2>U:A bell. For the walls. ...So nobody's caught off guard again. Not like the market.",
                     "2>N:War steel rings beautifully. It's the hardness. When the beasts come, the whole city will hear it in time. Every farmer. Every porter. Even the palace.",
                     "~He pushes the blade into the coals. You work the bellows while it heats, cherry red, then orange, then the colour of the sunrise.",
@@ -2716,19 +2716,19 @@ namespace Aetherweave
                     "~The lookout is dark except for the brazier on the plaza below. Hector is already up there in his father's cloak, the cold pot of chocolate on the parapet with two cups.",
                     "S:Weaver. You came up. Good. The first hour's the longest.",
                     "~He pours you a cup. It's cold. He doesn't apologise for it.",
-                    "N:My father kept this watch thirty years. Same tower, same stool, same pot. He said chocolate tastes better cold. I think he just never remembered to drink it.",
-                    "H:He'd stand right where you are and tell me the name of every star. Half of them he made up. I found out at nineteen. I was furious.",
+                    "N:My father's kept this watch since before I was born. Same tower, same stool, same pot. He says chocolate tastes better cold. I think he just never remembers to drink it.",
+                    "H:He used to stand right where you are and tell me the name of every star. Half of them he made up. I found out last year. I was furious.",
                     "~Below, the causeway runs off into the dark, a line of torches back toward the palace.",
                     "N:You can see everything from here. Who comes in, who goes out. When the boats are late. When something's wrong.",
                     "~He goes quiet. His paw rests flat on the parapet stone.",
                     "S:The ledger says the last outsiders who came with an army took the old west gate in two days. My grandfather wrote that down. Two days.",
                     "S:The Ironshod Company has more than an army. They have iron. Our gates are wood and stone and a hundred and twelve years of good manners.",
-                    "D:I know these walls better than anyone alive. That's how I know they won't hold. Not against that.",
+                    "D:I know these walls better than anyone but my father. That's how I know they won't hold. Not against that.",
                     "~He doesn't look at you. He looks at the dark.",
-                    "U:A warden isn't supposed to say that. A warden's supposed to say \"not on my watch\".",
+                    "U:A warden's squire isn't supposed to say that. He's supposed to say \"not on my watch\". Father says it every night.",
                     "?He turns his cup in his paws. \"Do you think I'm a coward for saying it?\"|A coward wouldn't stand up here.|You said it to me. That's what matters.",
                     "1>S:...No. I suppose he wouldn't. He'd be in bed with the shutters shut.",
-                    "1>H:Then I'm just a warden who can count. My father could count too. He just never said it out loud.",
+                    "1>H:Then I'm just a squire who can count. My father can count too. He just never says it out loud.",
                     "2>N:To you. Yes. I haven't said it to anyone else. Not Balam. Not the guards. Not even the ledger.",
                     "2>E:Don't tell the ledger.",
                     "N:So the walls won't hold. Then the people behind them have to. That's the job now. Not the gate. Them.",
@@ -2742,10 +2742,10 @@ namespace Aetherweave
                     "~He hangs his halberd carefully on the rack by the door and greets every regular by name.",
                     "N:That's Old Tenoch. Bad knee. That's Itzi. Sells the best tamales in the market. That's Griff's dog. Owes me money.",
                     "~You ask how he remembers them all.",
-                    "N:A good guard notices. A great guard remembers. Everyone who passes my gate, I keep a little piece of.",
+                    "N:A good guard notices. A great guard remembers. Everyone who passes our gate, I keep a little piece of.",
                     "S:I remember the day you first came through it, too. You didn't have a name for the city yet. Just a reason. Us.",
-                    "S:I'll be honest, since you're buying. That day, I stood at my gate and thought: a fifteen-year-old prince broke the one rule his father ever set. And now a stranger from a hole in the sky is giving orders.",
-                    "N:I didn't say it. Wardens don't. We hold the gate and keep our mouths shut.",
+                    "S:I'll be honest, since you're buying. That day, I stood at the gate and thought: a prince a year younger than me broke the one rule his father ever set. And now a stranger from a hole in the sky is giving orders.",
+                    "N:I didn't say it. Squires don't. Father says we hold the gate and keep our mouths shut.",
                     "~He raises his cup to you, a little stiffly.",
                     "H:Still. You remembered Itzi's name the second time you met her. Most people born here don't. To names and reasons.") },
                 { "canoe", Sc("hector",
@@ -2755,9 +2755,9 @@ namespace Aetherweave
                     "~You ask him how the fields float. He stops paddling and looks at you for a long moment.",
                     "U:...Reed mats. Woven, staked with willow, layered with lake mud. Seven layers. My grandmother built three of these. Nobody from outside has ever asked me that.",
                     "S:The last outsiders who came to the lake asked where the gold was. Not how the fields worked. Forgive me if I'm slow to trust the next one.",
-                    "N:My father kept the west gate before me. His father kept it before him. Forty years each, and not one breach.",
-                    "S:Then the beasts came out of the jungle and the market nearly fell. On my watch.",
-                    "S:And the orders that day came from a boy prince and a foreigner who'd been in our city an hour. I followed them. I still don't know if that was courage or habit.",
+                    "N:My father keeps the west gate. His father kept it before him. Forty years each, and not one breach.",
+                    "S:Then the beasts came out of the jungle and the market nearly fell. On my first real watch.",
+                    "S:And the orders that day came from a prince younger than me and a foreigner who'd been in our city an hour. I followed them. I still don't know if that was courage or habit.",
                     "~You remind him the market held. That he held it.",
                     "N:...You've said that before. I'm starting to believe it.",
                     "H:Out here, though, there's no gate. Just water and maize and you. I could get used to having nothing to guard.") },
@@ -2780,8 +2780,8 @@ namespace Aetherweave
                     "~He lies back on the warm stone beside you.",
                     "N:On night watch, I count them. The ones above the gate. Every night, the same ones, in the same places.",
                     "~Across the plaza, a small figure sits alone on the Sunwheel ledge, knees drawn up, watching the sky. Tezca.",
-                    "S:Look at him. Fifteen. When I was fifteen I was racing canoes and stealing figs. He's out there every night, guarding a stone that pulls strangers out of the sky.",
-                    "S:And I'm meant to follow him. A boy. And you, who'd never seen the lake a season ago. Some nights that sits in my chest like a stone.",
+                    "S:Look at him. Fifteen. Last year I was racing canoes and stealing figs. He's out there every night, guarding a stone that pulls strangers out of the sky.",
+                    "S:And I'm meant to follow him. A boy a year younger than me. And you, who'd never seen the lake a season ago. Some nights that sits in my chest like a stone.",
                     "N:Balam's son, though. And he looks at you like you hung the sun. Maybe that's why I worry. Someone has to.",
                     "~He goes quiet for a long time.",
                     "N:...But you sat with him on that ledge last week, didn't you. Asked him what he was afraid of. Nobody in the palace ever asks a prince that.",
@@ -3243,8 +3243,11 @@ namespace Aetherweave
             // only the heroes the owner has approved go into the game
             var approved = new HashSet<string>(ApprovedHeroes);
             foreach (var id in new List<string>(d.Keys)) if (!approved.Contains(id)) d.Remove(id);
+            PxInviteScenes(d);   // a later form's own scenes, when private content has them
             return d;
         }
+
+        static partial void PxInviteScenes(Dictionary<string, Dictionary<string, HangLine[]>> d);
 
         /// <summary>The story stage a scene waits for: scenes that speak of being bound and freed open only once
         /// that stage is cleared (Bartholomew 1-6, Lucien 2-6, Griff 3-3, Ishan 3-6, Marrek 4-3, Hildergrant 4-6, Brannoc 5-3). Null: no wait.</summary>

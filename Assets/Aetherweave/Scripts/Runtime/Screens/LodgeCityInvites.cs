@@ -113,7 +113,10 @@ namespace Aetherweave
         bool inviteActive;
         Standee invitee; Vector3 inviteeHome; float inviteeRadius; Vector3 inviteReturn; float inviteReturnYaw;
 
-        bool CanInvite(Standee s) { return s != null && InviteScenes.ContainsKey(Game.Card(s.c.id)) && Game.Owned(s.c.id) != null; }
+        bool CanInvite(Standee s) { return s != null && InviteScenes.ContainsKey(SceneKey(s.c.id)) && Game.Owned(s.c.id) != null; }
+
+        /// <summary>Whose scenes a hero plays: a form with its own scenes (private content may add them) uses those, anyone else his card's.</summary>
+        static string SceneKey(string id) { return id != null && InviteScenes.ContainsKey(id) ? id : Game.Card(id); }
 
         void AddInviteButton(RectTransform row)
         {
@@ -145,7 +148,7 @@ namespace Aetherweave
                 int bond = Game.Owned(c.id) != null ? Game.Owned(c.id).bond : 0;
                 bool night = tod == Tod.Night || tod == Tod.Dusk;
                 Dictionary<string, HangLine[]> scenes;
-                InviteScenes.TryGetValue(Game.Card(c.id), out scenes);
+                InviteScenes.TryGetValue(SceneKey(c.id), out scenes);
                 foreach (var o in Outings)
                 {
                     if (scenes == null || !scenes.ContainsKey(o.id)) continue;

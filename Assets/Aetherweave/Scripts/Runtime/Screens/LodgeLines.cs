@@ -58,8 +58,8 @@ namespace Aetherweave
         {
             L(Emotion.Serious, "Gate closes at sundown. Every night for a hundred and twelve years. Tonight too."),
             L(Emotion.Neutral, "Three arrivals today, two departures, and one goat I am choosing not to write down."),
-            L(Emotion.Happy, "You can sit if you like. The stool's for the warden. Tonight the warden says it's yours."),
-            L(Emotion.Embarrassed, "The cup? Junior canoe. Age twelve. I don't mention it. ...Unless asked. You didn't ask. I'll stop."),
+            L(Emotion.Happy, "You can sit if you like. The stool's my father's. He's on the wall till midnight, so tonight it's yours."),
+            L(Emotion.Embarrassed, "The cup? Junior canoe. Last summer. Father doesn't know. ...You didn't hear that."),
         };
 
         /// <summary>Linden's lines in his herb garden (early morning). Approved by the owner 20 Dec.</summary>

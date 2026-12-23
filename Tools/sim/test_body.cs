@@ -327,7 +327,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   var seen=new HashSet<string>(); bool uniq=true; foreach(var ct in Citizens.All){ if(!seen.Add(ct.key)||!seen.Add("n:"+ct.name)) uniq=false; }
   Check(uniq && Citizens.Lines(Citizens.Get("soldier_puma"),false).Length>0,"citizen keys and names are unique and everyone has something to say"); }
 { // recorded voice lines: 13 clips per hero, and the text that plays each one
-  var awaiting=new HashSet<string>{"kemmet","tavi","renzo","hector"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
+  var awaiting=new HashSet<string>{"kemmet","tavi","renzo","hector","nilo"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
   int missing=0; foreach(var id in CH.Keys) if(!awaiting.Contains(id) && !CH[id].unreleased && (string.IsNullOrEmpty(CH[id].formOf) || CH[id].adult)) foreach(var k in VoiceLines.Kinds) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/"+VoiceLines.Path(id,k)+".mp3")) missing++;
   Check(CH.Count>=29 && missing==0 && VoiceLines.Kinds.Length==13,"every hero has his 13 recorded lines ("+CH.Count+" heroes, "+missing+" missing; awaiting recording: "+string.Join(", ",awaiting)+")");
   var vh=ScriptableObject.CreateInstance<CharacterData>(); vh.id="elden"; vh.personality=Personality.Gracious;
@@ -365,7 +365,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Console.WriteLine("best level-40 no ascension ATK "+ma+" DEF "+md);
   Check(ca>ma && cd>md && cs>0,"stat bars have room above a level-40 hero"); }
 { // side profiles: four views for every hero
-  int miss=0; var sidesAwaiting=new HashSet<string>{"tavi","renzo","hector"}; // art not made yet
+  int miss=0; var sidesAwaiting=new HashSet<string>{"tavi","renzo","hector","nilo"}; // art not made yet
   foreach(var id in CH.Keys) if(!CH[id].unreleased && !sidesAwaiting.Contains(id)) foreach(var k in new[]{"full_l","full_r","bust_l","bust_r"}) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/Sides/"+id+"_"+k+".png")) miss++;
   Check(miss==0,"every hero has his four side profiles ("+miss+" missing)"); }
 // seals (owner, 21 Dec)
@@ -766,6 +766,12 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(V(qtv,"durgan").buffs.Exists(b=>b.stat==StatKind.SPD&&Math.Abs(b.value-0.1f)<0.001f),"Tavi r1: Ring the Alarm gives the party +10% SPD");
   var qrz=Q(new[]{"renzo","durgan"},3,45); var rz=V(qrz,"renzo"); rz.cooldown=0; qrz.HeroAct(rz,ActionKind.Skill,null);
   Check(V(qrz,"durgan").buffs.Exists(b=>b.stat==StatKind.DEF&&Math.Abs(b.value-0.1f)<0.001f),"Renzo r2: Second Helping gives every ally +10% DEF");
+  // Nilo (23 Dec): r1 Wet Paint cuts the ATK of the enemies it hits, r2 +15% SPD at the start, r3 The Noon Mural gives every ally +10% ATK
+  Check(CH["nilo"].rarity==4 && CH["nilo"].element==Element.Verdant && CH["nilo"].Class==Role.Specialist && MilestoneBook.Of("nilo")!=null && HeroProfiles.Get("nilo").age=="25","Nilo: 4-star Verdant Specialist with milestones and profile");
+  var qnl=Q(new[]{"nilo","durgan"},3,46); var nl=V(qnl,"nilo"); qnl.Advance();
+  Check(nl.buffs.Exists(b=>b.stat==StatKind.SPD&&Math.Abs(b.value-0.15f)<0.001f),"Nilo r2: +15% SPD at the start of the battle");
+  nl.energy=cfg.ultimateCost; qnl.HeroAct(nl,ActionKind.Ultimate,null);
+  Check(V(qnl,"durgan").buffs.Exists(b=>b.stat==StatKind.ATK&&Math.Abs(b.value-0.1f)<0.001f),"Nilo r3: The Noon Mural gives every ally +10% ATK");
   // Hector is 16 (owner, 23 Dec): the squire keeps his card, class, element and milestones; his kit names and profile are the young ones
   Check(CH["hector"].child && CH["hector"].Class==Role.Tank && CH["hector"].element==Element.Tide && CH["hector"].rarity==3,"young Hector: a child, still a 3-star Tide Guardian");
   Check(HeroProfiles.Get("hector").age=="16" && MilestoneBook.Of("hector").text[2].StartsWith("Squire's Oath"),"young Hector's profile (16) and milestone text (Squire's Oath)");

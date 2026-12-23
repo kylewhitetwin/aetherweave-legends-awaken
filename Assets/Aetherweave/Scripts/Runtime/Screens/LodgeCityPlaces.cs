@@ -19,7 +19,7 @@ namespace Aetherweave
             NameRoom("Throne Hall", -8.6f, 8.6f, 22.4f, 35.6f);
             NameRoom("The Great Ball Court", GCx0, GCx1, GCz0, GCz1, -1.5f, 7f);
             NameRoom("Gatehouse Lookout", GHx0 - 1.3f, GHx1, GHz0, GHz1, 5f, 10f);
-            NameRoom("Hector's Warden Room", GHx0, GHx1, GHz0, GHz1, -1f, GHRoomH);
+            NameRoom("The Warden's Room", GHx0, GHx1, GHz0, GHz1, -1f, GHRoomH);
         }
 
         // ---------- the throne hall: x -9..9, z 22..36 under your room ----------

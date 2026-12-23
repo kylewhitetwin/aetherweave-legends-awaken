@@ -1328,6 +1328,41 @@
    "costumes": []
   },
   {
+   "id": "nilo",
+   "name": "Nilo Sunfleck",
+   "title": "The Wallrunner of Noon",
+   "rarity": 4,
+   "element": "verdant",
+   "role": "Specialist",
+   "weapon": "Sunspot Mural Disc",
+   "personality": "Cheerful",
+   "quote": "Paints the city's walls by day, and climbs them faster than anyone can stop him.",
+   "skillName": "Wet Paint",
+   "skillType": "trick",
+   "ultName": "The Noon Mural",
+   "ultType": "gambit",
+   "limited": false,
+   "voicePitch": 1.1,
+   "spdMod": 4,
+   "tapLines": [
+    "Hold still. ...No, you're fine. I just liked the light on you.",
+    "Every wall in the Jade Canopy has a little of me on it. Mostly yellow.",
+    "Gravity's more of a suggestion, if you've got the toes for it.",
+    "The temple asked me to paint the sun. I asked which one. They didn't laugh."
+   ],
+   "greetings": [
+    "Morning! The east walls catch the best light right now. Come on!",
+    "Noon's my hour. Everything's bright and nothing has a shadow.",
+    "Brushes are washed. Mostly. Don't look at my sleeves.",
+    "Can't paint in the dark. I've tried. The murals came out very strange."
+   ],
+   "outfit": "#2a9d8f",
+   "outfit2": "#e9c46a",
+   "reach": "Ranged",
+   "skillRow": "Snipe",
+   "costumes": []
+  },
+  {
    "id": "kemmet",
    "name": "Kemmet Lastlight",
    "title": "Judge of the Final Hour",
@@ -14053,6 +14088,34 @@
    "desc": "Renzo's signature basket: the first fruits of the harvest, shared with everyone.",
    "pool": true,
    "icon": "wpn_sig_renzo"
+  },
+  {
+   "id": "sig_nilo",
+   "name": "Sunspot Mural Disc",
+   "rarity": 4,
+   "type": "Fan",
+   "atk": 42,
+   "mods": [
+    {
+     "kind": "ATKPct",
+     "value": 0.06
+    },
+    {
+     "kind": "CritRate",
+     "value": 0.045
+    },
+    {
+     "kind": "Healing",
+     "value": 0.075
+    }
+   ],
+   "owner": "nilo",
+   "cls": "Specialist",
+   "any": false,
+   "bestFor": "Best for Nilo: a balanced mix for a painter whose every stroke adapts to the fight.",
+   "desc": "Nilo's signature palette disc.",
+   "pool": true,
+   "icon": "wpn_sig_nilo"
   },
   {
    "id": "sig_thane",

@@ -69,6 +69,11 @@ namespace Aetherweave
                 "Ring the Alarm also gives the whole party +10% SPD for 2 turns.",
                 "He starts every battle with 30 energy.",
                 "Every enemy Dawnbell Peal hits is pushed back in the turn order." } } },
+            // Nilo (owner-approved, 23 Dec): the mural painter, 4-star Verdant Specialist
+            { "nilo", new Entry { passive = "Fresh Coat", text = new[] {
+                "Wet Paint also cuts the ATK of each enemy it hits by 10% for 2 turns.",
+                "Nilo starts every battle with +15% SPD for 2 turns.",
+                "The Noon Mural also gives every ally +10% ATK for 2 turns." } } },
             // Renzo (owner-approved, 23 Dec): the stallholder healer, 3-star
             { "renzo", new Entry { passive = "Nobody Leaves Hungry", text = new[] {
                 "Second Helping heals the most hurt ally 15% more.",
