@@ -2454,6 +2454,7 @@ namespace Aetherweave
                 case "hector": return new SpotDef(18.6f, 0f, 16.6f, 180f, 0.4f);      // at the foot of the east stair
                 case "corin": return new SpotDef(-6f, 0f, 19.6f, 180f, 1f);           // under the colonnade
                 case "pip": return new SpotDef(6f, 0f, 19.6f, 180f, 1f);
+                case "tavi": return new SpotDef(12f, 0f, 19f, 180f, 1.2f);            // by the palace stair, where the messengers wait
                 // temple
                 case "tezca": return new SpotDef(-6f, 0f, -50.5f, 0f, 1.0f);                  // at the foot of the grand stair
                 case "bartholomew": return new SpotDef(9.5f, TempleTop, -76f, -90f, 0.3f);     // at the shrine on the summit

@@ -21,7 +21,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 73;   // 73 Corin 4-star (fills the 4-star Healer gap); 72 rarity changes: Linden, Brannoc and Griff 3-star, Kesh 4-star (Kesh takes Griff's Dawnfeather's Call rate-up); 71 the standard banners are the Sun Codex; 70 Dawnfeather's Call rate-up 4-stars; 69 bond to 10 (children stop at 5); 68 greetings match the recordings; 67 personality subclasses; 60 and 61 are the other session's; 62 the Chinampa Fields shop items; 63 the prince and the new start; 64 form settings sync and the prince's milestones; 65-66 the standard banner's new name (22 Dec)
+        public const int ContentVersion = 74;   // 74 Tavi Fleetfoot joins (4-star Solar Striker; the prologue's runner is Tavi); 73 Corin 4-star (fills the 4-star Healer gap); 72 rarity changes: Linden, Brannoc and Griff 3-star, Kesh 4-star (Kesh takes Griff's Dawnfeather's Call rate-up); 71 the standard banners are the Sun Codex; 70 Dawnfeather's Call rate-up 4-stars; 69 bond to 10 (children stop at 5); 68 greetings match the recordings; 67 personality subclasses; 60 and 61 are the other session's; 62 the Chinampa Fields shop items; 63 the prince and the new start; 64 form settings sync and the prince's milestones; 65-66 the standard banner's new name (22 Dec)
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -70,6 +70,7 @@ namespace Aetherweave.EditorTools
                 { 71, "The standard banner is renamed Sun Codex: Dawn Breaks." },
                 { 72, "Rarity changes: Linden, Brannoc and Griff are now 3-star and Kesh is 4-star, with their signature weapons to match. Kesh takes Griff's place as a Dawnfeather's Call rate-up." },
                 { 73, "Corin is now 4-star, with his signature weapon to match." },
+                { 74, "Tavi Fleetfoot joins: a 4-star Solar Striker in the standard banner, with his Dawnbell Alarm Staff. The prologue's runner is Tavi." },
             };
             var lines = new List<string>();
             foreach (var kv in notes) if (kv.Key > from && kv.Key <= ContentVersion) lines.Insert(0, "• " + kv.Value);

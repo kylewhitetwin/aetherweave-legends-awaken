@@ -1267,6 +1267,41 @@
    ]
   },
   {
+   "id": "tavi",
+   "name": "Tavi Fleetfoot",
+   "title": "The Alarm of the Palace",
+   "rarity": 4,
+   "element": "solar",
+   "role": "DPS",
+   "weapon": "Dawnbell Alarm Staff",
+   "personality": "Honorable",
+   "quote": "Runs toward the trouble, then works out how scared to be.",
+   "skillName": "Ring the Alarm",
+   "skillType": "pounce",
+   "ultName": "Dawnbell Peal",
+   "ultType": "frenzy",
+   "limited": false,
+   "voicePitch": 1.15,
+   "spdMod": 6,
+   "tapLines": [
+    "Don't mind the scratches. Shortcuts have teeth.",
+    "If the bell rings, you run. That's the whole rule.",
+    "I'm not scared. My legs are scared. I'm just going where they go.",
+    "Message for you, Weaver! ...I forgot it. I'll run back and ask."
+   ],
+   "greetings": [
+    "Up before the sun! Someone has to be.",
+    "Twelve messages delivered. Only one was for the wrong person.",
+    "Lamps are lit. That's when the city gets interesting.",
+    "Shh. Listen. ...No, it's nothing. Probably nothing."
+   ],
+   "outfit": "#a8281e",
+   "outfit2": "#1f8a7a",
+   "reach": "Melee",
+   "ultRow": "Sweep",
+   "costumes": []
+  },
+  {
    "id": "kemmet",
    "name": "Kemmet Lastlight",
    "title": "Judge of the Final Hour",
@@ -9223,8 +9258,8 @@
     },
     {
      "kind": "Say",
-     "speaker": "",
-     "name": "Runner",
+     "speaker": "tavi",
+     "name": "",
      "text": "Grand Chief! Beasts in the lower city! Out of the jungle, dozens of them, through the canal gardens and into the market!",
      "choices": []
     },
@@ -9237,8 +9272,8 @@
     },
     {
      "kind": "Say",
-     "speaker": "",
-     "name": "Runner",
+     "speaker": "tavi",
+     "name": "",
      "text": "Not today. They're running like the forest is on fire behind them.",
      "choices": []
     },
@@ -13944,6 +13979,30 @@
    "desc": "Kesh's signature stinger darts.",
    "pool": true,
    "icon": "wpn_sig_kesh"
+  },
+  {
+   "id": "sig_tavi",
+   "name": "Dawnbell Alarm Staff",
+   "rarity": 4,
+   "type": "Staff",
+   "atk": 46,
+   "mods": [
+    {
+     "kind": "SPD",
+     "value": 4.0
+    },
+    {
+     "kind": "CritRate",
+     "value": 0.09
+    }
+   ],
+   "owner": "tavi",
+   "cls": "DPS",
+   "any": false,
+   "bestFor": "Best for Tavi: speed and crits, so he acts first and hits hard.",
+   "desc": "Tavi's signature staff: a sun disc and a great bell that wakes the whole city.",
+   "pool": true,
+   "icon": "wpn_sig_tavi"
   },
   {
    "id": "sig_thane",

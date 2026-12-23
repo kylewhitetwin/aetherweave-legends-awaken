@@ -64,6 +64,11 @@ namespace Aetherweave
                 "Tempered Stand also gives him +20% DEF while the shield holds.",
                 "The front row starts every battle with a shield worth 10% of their max HP.",
                 "Forgeheart Bulwark's shields are 20% bigger, and the front row gets +15% DEF for 2 turns." } } },
+            // Tavi (owner-approved, 23 Dec): the speed striker
+            { "tavi", new Entry { passive = "First to the Gate", text = new[] {
+                "Ring the Alarm also gives the whole party +10% SPD for 2 turns.",
+                "He starts every battle with 30 energy.",
+                "Every enemy Dawnbell Peal hits is pushed back in the turn order." } } },
             // batch 3: the 3-stars (turning 4-star, turning 5-star, full Ascension)
             { "pip", new Entry { passive = "Just in Case", text = new[] {
                 "Brave Hop gives 5 more energy and Pip a shield worth 10% of his max HP.",

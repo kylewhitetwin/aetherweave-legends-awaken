@@ -43,6 +43,7 @@ namespace Aetherweave
             {
                 if (t.dead) continue;
                 if (M(t, "marrek", 2)) { GainEnergy(t, 30f); Pop(t, MilestoneBook.Of("marrek").passive, pending); }   // Hidden Cargo
+                if (M(t, "tavi", 2)) { GainEnergy(t, 30f); Pop(t, MilestoneBook.Of("tavi").passive, pending); }       // First to the Gate
                 if (M(t, "ishan", 2)) { foreach (var a in heroes) if (!a.dead) a.spd += 5f; Pop(t, MilestoneBook.Of("ishan").passive, pending); }   // Never Lost
                 if (M(t, "garrick", 2))
                 {
@@ -111,6 +112,8 @@ namespace Aetherweave
         /// <summary>After a hero's Skill: the Skill milestones.</summary>
         void MsAfterSkill(BattleUnit u, BattleUnit target, List<BattleEvent> ev)
         {
+            // Tavi, First to the Gate: Ring the Alarm gets the whole party moving
+            if (M(u, "tavi", 1)) foreach (var a in heroes) if (!a.dead) AddBuff(a, StatKind.SPD, 0.1f, ev, 2);
             if (M(u, "tezca", 1))
             {
                 var w = MostHurt(u);
@@ -361,6 +364,8 @@ namespace Aetherweave
         /// <summary>After a hit lands on t (alive): thorns, Worse the Odds, Keeper of the Last Hour.</summary>
         void MsAfterHit(BattleUnit a, BattleUnit t, float hpBefore, List<BattleEvent> ev)
         {
+            // Tavi's Dawnbell Peal: every enemy it hits is pushed back in the turn order
+            if (a.isHero && !t.isHero && !t.dead && ultCaster == a && M(a, "tavi", 3)) PushBack(t);
             if (t.isHero && !a.isHero && !a.dead && t.thornsTurns > 0 && M(t, "bartholomew", 1))
             {
                 int back = Mathf.Max(1, Mathf.RoundToInt(t.Stat(StatKind.ATK) * 0.3f * cfg.defenseConstant / (cfg.defenseConstant + a.Stat(StatKind.DEF))));

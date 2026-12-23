@@ -327,7 +327,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   var seen=new HashSet<string>(); bool uniq=true; foreach(var ct in Citizens.All){ if(!seen.Add(ct.key)||!seen.Add("n:"+ct.name)) uniq=false; }
   Check(uniq && Citizens.Lines(Citizens.Get("soldier_puma"),false).Length>0,"citizen keys and names are unique and everyone has something to say"); }
 { // recorded voice lines: 13 clips per hero, and the text that plays each one
-  var awaiting=new HashSet<string>{"kemmet"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
+  var awaiting=new HashSet<string>{"kemmet","tavi"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
   int missing=0; foreach(var id in CH.Keys) if(!awaiting.Contains(id) && !CH[id].unreleased && (string.IsNullOrEmpty(CH[id].formOf) || CH[id].adult)) foreach(var k in VoiceLines.Kinds) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/"+VoiceLines.Path(id,k)+".mp3")) missing++;
   Check(CH.Count>=29 && missing==0 && VoiceLines.Kinds.Length==13,"every hero has his 13 recorded lines ("+CH.Count+" heroes, "+missing+" missing; awaiting recording: "+string.Join(", ",awaiting)+")");
   var vh=ScriptableObject.CreateInstance<CharacterData>(); vh.id="elden"; vh.personality=Personality.Gracious;
@@ -365,7 +365,8 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Console.WriteLine("best level-40 no ascension ATK "+ma+" DEF "+md);
   Check(ca>ma && cd>md && cs>0,"stat bars have room above a level-40 hero"); }
 { // side profiles: four views for every hero
-  int miss=0; foreach(var id in CH.Keys) if(!CH[id].unreleased) foreach(var k in new[]{"full_l","full_r","bust_l","bust_r"}) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/Sides/"+id+"_"+k+".png")) miss++;
+  int miss=0; var sidesAwaiting=new HashSet<string>{"tavi"}; // art not made yet
+  foreach(var id in CH.Keys) if(!CH[id].unreleased && !sidesAwaiting.Contains(id)) foreach(var k in new[]{"full_l","full_r","bust_l","bust_r"}) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/Sides/"+id+"_"+k+".png")) miss++;
   Check(miss==0,"every hero has his four side profiles ("+miss+" missing)"); }
 // seals (owner, 21 Dec)
 Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.sealStamp=-1; };
@@ -760,6 +761,10 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   // Corin
   var qc=Q(new[]{"corin","durgan"},3,40); var cr=V(qc,"corin"); var cd=V(qc,"durgan"); cd.sealLeft=2; cr.energy=cfg.ultimateCost; qc.HeroAct(cr,ActionKind.Ultimate,null); Check(cd.sealLeft==0,"Corin r3: Kindled Mercy lifts seals");
   // Kesh
+  // Tavi (23 Dec): r1 party SPD after Ring the Alarm, r2 30 energy at the start, r3 Dawnbell Peal pushes enemies back
+  var qtv=Q(new[]{"tavi","durgan"},3,44); var tv=V(qtv,"tavi"); tv.cooldown=0; qtv.HeroAct(tv,ActionKind.Skill,null);
+  Check(V(qtv,"durgan").buffs.Exists(b=>b.stat==StatKind.SPD&&Math.Abs(b.value-0.1f)<0.001f),"Tavi r1: Ring the Alarm gives the party +10% SPD");
+  Check(MilestoneBook.Of("tavi")!=null && MilestoneBook.Of("tavi").passive=="First to the Gate","Tavi has his milestones in the book");
   var qk=Q(new[]{"kesh"},3,41); var ks=V(qk,"kesh"); ks.cooldown=0; qk.HeroAct(ks,ActionKind.Skill,null); Check(qk.enemies.Exists(x=>x.buffs.Exists(b=>b.stat==StatKind.SPD&&Math.Abs(b.value+0.15f)<0.001f)),"Kesh r1: Sting slows 15% (4-star)");
 }
 // ---------- kills by poison and burn count for kill milestones; titles count heroes per card ----------

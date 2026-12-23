@@ -656,6 +656,27 @@ namespace Aetherweave
                 "Sat with his back to the wall at Griff's. Pushed the last of the bread across to me without looking up.",
                 "Two whole honest sentences in the bathhouse. I'm treasuring them.",
                 "He used the door. Growth.") },
+            // Tavi (owner-approved, 23 Dec)
+            { "tavi", P("Mouse",
+                "24",
+                "2 February, the first market day",
+                "4'11\" (150 cm)",
+                "92 lb (42 kg)",
+                "O",
+                "Tonatitlan, the lower city",
+                "Native; palace runner",
+                "Toasted pumpkin seeds",
+                "Cold water from the palace well",
+                "The rooftops over the market",
+                "Racing the bell-ringer to the top of the temple",
+                "Shortcuts, being first with the news, warm bread, a job done right",
+                "Locked gates, slow messengers, owls, being thanked for running away",
+                "Jumpy, earnest, braver than he looks",
+                "Arriving too late",
+                "He was the one who rang the alarm when the Sunwheel turned. He has never told anyone what he saw.",
+                "Ran into me. Literally. Apologised three times and was gone before I could answer.",
+                "Knows every roof in the lower city. Showed me two. Wouldn't show me the third.",
+                "He doesn't flinch at the bell any more. He says it's because I'm usually close by.") },
         };
     }
 }
