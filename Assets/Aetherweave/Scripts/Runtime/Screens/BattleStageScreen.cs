@@ -298,34 +298,32 @@ namespace Aetherweave
             bool rows = side.Exists(o => o.backRow) && side.Exists(o => !o.backRow);
             var front = rows ? side.FindAll(o => !o.backRow) : side;
             var back = rows ? side.FindAll(o => o.backRow) : new List<BattleUnit>();
-            LayRow(front, sign, 3.2f, 0f);
-            LayRow(back, sign, 6.4f, 0.7f);
+            var lay = BattleStageLayout.Current;   // Aetherweave > Labs > Battle Stage Layout (23 Dec)
+            LayRow(front, sign, lay.frontRow, 0f);
+            LayRow(back, sign, lay.backRow, lay.backRowDepth);
         }
 
-        static readonly Vector3 Centre = new Vector3(0f, 0f, 0.7f);
+        static Vector3 Centre { get { return BattleStageLayout.Current.centre; } }
         /// <summary>The camera's left-right and depth, flat on the floor.</summary>
         Vector3 Right { get { float r = yaw * Mathf.Deg2Rad; return new Vector3(Mathf.Cos(r), 0f, -Mathf.Sin(r)); } }
         Vector3 Depth { get { float r = yaw * Mathf.Deg2Rad; return new Vector3(Mathf.Sin(r), 0f, Mathf.Cos(r)); } }
         Vector3 Spot(float lateral, float depth) { return Centre + Right * lateral + Depth * depth; }
 
-        /// <summary>The whole hero group sits this far right of the mirror spots, so the far back-row hero is fully on
-        /// screen at the owner's turned view (22 Dec: he was half cut off at the left edge). Order and shape unchanged.</summary>
-        const float HeroShift = 1.2f;
-
-        /// <summary>Rows run this much longer than the first layout, and the back row stands further back, so heroes
-        /// don't overlap at the owner's turned view (23 Dec screenshot: "Wider gaps"). Same rows, order and places.</summary>
-        const float Gap = 1.5f;
+        // HeroShift 1.2 (22 Dec: the far back-row hero was cut off at the left edge) and Gap 1.5 (23 Dec: "Wider gaps") are
+        // on the layout asset now (BattleStageLayout), with the rest of the positions.
 
         void LayRow(List<BattleUnit> row, float sign, float baseX, float zShift)
         {
             int n = row.Count;
+            var lay = BattleStageLayout.Current;   // the numbers are on the layout asset now (were Gap 1.5, HeroShift 1.2, 0.45, boss 4.9 / 0.8)
             for (int i = 0; i < n; i++)
             {
                 var u = row[i];
-                float z = n == 1 ? 0.4f : Mathf.Lerp(2.2f, -1.6f, i / (float)(n - 1)) * Gap;
-                float x = sign * (baseX + z * 0.45f);   // the far end of a row sits a little further out
-                if (u.isBoss) { x = sign * 4.9f; z = 0.8f; }
-                if (sign < 0f) x += HeroShift;
+                float z = n == 1 ? lay.alone : Mathf.Lerp(lay.rowFar, lay.rowNear, i / (float)(n - 1)) * lay.gap;
+                float x = sign * (baseX + z * lay.rowAngle);   // the far end of a row sits a little further out
+                if (u.isBoss) { x = sign * lay.bossX; z = lay.bossDepth; }
+                if (sign < 0f) { x += lay.heroShift; z += lay.heroDepth; }
+                else { x += lay.enemyShift; z += lay.enemyDepth; }
                 Add(u, new Vector3(x, 0f, z + zShift));
             }
         }
@@ -570,9 +568,13 @@ namespace Aetherweave
             }
         }
 
+        int layoutSeen = -1;
+
         public override void Update()
         {
             if (world == null || cam == null) return;
+            // the layout asset was edited (Inspector, Play mode): everyone standing at home moves to the new spots
+            if (layoutSeen != BattleStageLayout.Version) { bool first = layoutSeen < 0; layoutSeen = BattleStageLayout.Version; if (!first) Relayout(); }
             float dt = Mathf.Min(Time.deltaTime, 0.05f);
             time += dt;
             if (hitStop > 0f) hitStop -= dt;
