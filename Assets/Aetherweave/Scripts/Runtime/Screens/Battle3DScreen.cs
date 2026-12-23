@@ -545,7 +545,7 @@ namespace Aetherweave
                 BackButton();
                 return;
             }
-            eng = new BattleEngine(stage, team, Cfg, System.Environment.TickCount, Real ? outcome.Formation : Game.Formation);
+            eng = new BattleEngine(stage, team, Cfg, System.Environment.TickCount, Real ? outcome.Formation : Game.Formation); chibiLayout = null;
             ults = new UltimateShow(() => Speed, () => ended);
             if (Real)
             {
@@ -661,6 +661,14 @@ namespace Aetherweave
             float x = (index - (count - 1) * 0.5f) * spread + (u.backRow && rowShift != 0f ? spread * 0.5f : 0f);   // the back row sits between the front's gaps
             float z = u.isHero ? -4.6f - rowShift + Mathf.Abs(x) * 0.18f : 4.6f + rowShift - Mathf.Abs(x) * 0.18f;
             v.home = new Vector3(x, 0, z);
+            // chibis: the camera looks from a diagonal (SideYaw), which squeezed each row to half its width and pushed the back
+            // row into the front one (owner screenshot, 22 Dec). Each side's formation turns to face the camera round its own
+            // centre, so the heroes still stand on the left and the enemies on the right, each row spread across the screen.
+            if (ChibiLayout)
+            {
+                var centre = new Vector3(0, 0, u.isHero ? -4.6f : 4.6f);
+                v.home = centre + Quaternion.Euler(0, yaw + SideYaw, 0) * (v.home - centre);
+            }
             var pivot = new GameObject(u.name);
             pivot.transform.SetParent(world.transform, false);
             pivot.transform.position = v.home;

@@ -57,6 +57,10 @@ namespace Aetherweave
             mr.sharedMaterial = cv.mat;
             mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             if (v.card != null) v.card.gameObject.SetActive(false);
+            // the card's floor pedestal: seen edge-on from the diagonal camera it was a long teal bar through the chibis
+            // in front of it (owner screenshot, 22 Dec); his own blob shadow stays
+            var ped = v.pivot.Find("Pedestal");
+            if (ped != null) ped.gameObject.SetActive(false);
             cv.actor.Play("entrance");
             cv.fx = new ChibiUltFx(set);
             cv.fxMesh = new[] { new ChibiFxMesh(world.transform, false, 2998), new ChibiFxMesh(world.transform, true, 2999), new ChibiFxMesh(world.transform, false, 3001), new ChibiFxMesh(world.transform, true, 3002) };
@@ -72,7 +76,19 @@ namespace Aetherweave
         /// so heroes stand on the left facing the enemies on the right, as the art expects. All the camera's own angles
         /// (drag, wave sweep, close-ups) turn with it.
         /// </summary>
-        float SideYaw { get { return chibis.Count > 0 ? -55f : 0f; } }
+        float SideYaw { get { return ChibiLayout ? -55f : 0f; } }
+
+        bool? chibiLayout;
+        /// <summary>Whether this battle is laid out for chibis: the style is on and at least one hero has a set. Known before
+        /// any unit is placed (AddUnit turns the formations with it), so it doesn't wait for the first chibi to attach.</summary>
+        bool ChibiLayout
+        {
+            get
+            {
+                if (chibiLayout == null) chibiLayout = Settings.ChibiBattle && eng != null && eng.heroes.Exists(h => h != null && ChibiSet.ForHero(h.hero) != null);
+                return chibiLayout.Value;
+            }
+        }
 
         /// <summary>Play a chibi action on the unit, if he's a chibi.</summary>
         void ChibiAct(View v, string action)
