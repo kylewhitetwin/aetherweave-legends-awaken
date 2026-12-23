@@ -193,6 +193,18 @@ namespace Aetherweave
                 var q = crowderAt[top2[i].Key];
                 bl.AppendLine("  " + top2[i].Key + "  x" + top2[i].Value + "  at " + q.x.ToString("0.0") + ", " + q.y.ToString("0.0") + ", " + q.z.ToString("0.0"));
             }
+            // two probes through the courtyard's gates: the south gate to the causeway, the east gate to the market
+            bl.AppendLine("Probe columns (x, z: heights mapped, w = walked):");
+            System.Action<float, float> probe = (px, pz) =>
+            {
+                int ix = Mathf.FloorToInt((px - AMin) / AGrid), iz = Mathf.FloorToInt((pz - AMin) / AGrid);
+                var line = new StringBuilder("  " + px.ToString("0.0") + ", " + pz.ToString("0.0") + ":");
+                int c = iz * n + ix;
+                for (int i = colStart[c]; i < colStart[c + 1]; i++) line.Append(" " + ys[i].ToString("0.00") + (reach[i] ? "w" : ""));
+                bl.AppendLine(line.ToString());
+            };
+            for (float pz = -12f; pz >= -26f; pz -= 0.5f) probe(0.25f, pz);
+            for (float px = 16f; px <= 26f; px += 0.5f) probe(px, -5.75f);
             bl.AppendLine("At each failing spot (surface hit, normal, what crowds a body there, and whether the map has it):");
             foreach (var dline in detail) bl.AppendLine(dline);
             // the floor under a few failing spots, as the map saw it
