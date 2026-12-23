@@ -22,6 +22,8 @@ namespace Aetherweave
             public Vector2[] px, uv;
             public Vector3[] verts;
             public float moteTick;
+            public ChibiUltFx fx;
+            public ChibiFxMesh[] fxMesh;   // behind him (soft, cards) and in front (soft, cards)
         }
 
         readonly Dictionary<View, ChibiView> chibis = new Dictionary<View, ChibiView>();
@@ -56,11 +58,21 @@ namespace Aetherweave
             mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             if (v.card != null) v.card.gameObject.SetActive(false);
             cv.actor.Play("entrance");
+            cv.fx = new ChibiUltFx(set);
+            cv.fxMesh = new[] { new ChibiFxMesh(world.transform, false, 2998), new ChibiFxMesh(world.transform, true, 2999), new ChibiFxMesh(world.transform, false, 3001), new ChibiFxMesh(world.transform, true, 3002) };
             chibis[v] = cv;
             return true;
         }
 
         bool HasChibi(View v) { return v != null && chibis.ContainsKey(v); }
+
+        /// <summary>
+        /// Chibis are drawn three-quarter, facing right. With any chibi on the field the camera swings 55 degrees round to a
+        /// diagonal (owner, 22 Dec: try a side-on view; fully side-on would stack each row's heroes behind one another),
+        /// so heroes stand on the left facing the enemies on the right, as the art expects. All the camera's own angles
+        /// (drag, wave sweep, close-ups) turn with it.
+        /// </summary>
+        float SideYaw { get { return chibis.Count > 0 ? -55f : 0f; } }
 
         /// <summary>Play a chibi action on the unit, if he's a chibi.</summary>
         void ChibiAct(View v, string action)
@@ -68,6 +80,7 @@ namespace Aetherweave
             ChibiView cv;
             if (v == null || !chibis.TryGetValue(v, out cv)) return;
             cv.actor.Play(action);
+            cv.fx.Play(action);
         }
 
         /// <summary>A chibi who's standing idle (not mid-action), for reactions like cheering at a heal.</summary>
@@ -104,6 +117,11 @@ namespace Aetherweave
             var lit = CardLight(v);
             cv.mat.color = new Color(lit.r, lit.g, lit.b, c.alpha);
             if (cv.shader) { cv.mat.SetColor("_Flash", new Color(c.fcol.r, c.fcol.g, c.fcol.b, c.flash)); cv.mat.SetFloat("_Sat", c.sat); }
+            // the skill glow and the Ultimate's effect (card ring, sun disc, clover, fountain)
+            cv.fx.Step(dt * Speed);
+            float hM = ChibiHeight * scale;
+            cv.fxMesh[0].Draw(cv.fx.Back, cv.t.position, hM, cam); cv.fxMesh[1].Draw(cv.fx.Back, cv.t.position, hM, cam);
+            cv.fxMesh[2].Draw(cv.fx.Front, cv.t.position, hM, cam); cv.fxMesh[3].Draw(cv.fx.Front, cv.t.position, hM, cam);
             // motes rising from his hands while he gathers or casts power
             if ((c.pose == "skill" || c.pose == "ultimate" || c.pose == "skill_windup") && p.claws != null && p.claws.Length >= 2 && (cv.moteTick -= dt) <= 0)
             {

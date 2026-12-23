@@ -1531,7 +1531,7 @@ namespace Aetherweave
                 dimmer.color = new Color(0, 0, 0, 0.32f * (focusOn != null ? e : 0f));
                 overheadGroup.alpha = 1f - 0.85f * (focusOn != null ? e : 0f);
             }
-            var rot = Quaternion.Euler(pi, y, 0);
+            var rot = Quaternion.Euler(pi, y + SideYaw, 0);
             var target = Vector3.Lerp(focus, focusPoint, e) + new Vector3(Random.Range(-1f, 1f), Random.Range(-1f, 1f), 0) * 0.15f * s;
             var wanted = target + rot * new Vector3(0, 0, -di);
             // keep the camera inside the wall

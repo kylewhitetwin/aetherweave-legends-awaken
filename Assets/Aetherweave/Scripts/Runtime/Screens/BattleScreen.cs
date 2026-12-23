@@ -25,6 +25,8 @@ namespace Aetherweave
             public Vector2 knock;
             public bool skillWasReady = true, skillJustReady;
             public ChibiGraphic chibi;   // a hero with a chibi set fights as his chibi (owner, 22 Dec 2026); null = his card
+            public ChibiUltFx chibiFx;   // his skill glow and Ultimate effect (card ring, sun disc, clover, fountain)
+            public ChibiFxGraphic[] chibiFxG;   // drawn behind (soft, cards) and in front (soft, cards) of him
             public float moteClock;
         }
 
@@ -446,6 +448,18 @@ namespace Aetherweave
                 crt.anchorMin = crt.anchorMax = new Vector2(0.5f, 0); crt.pivot = new Vector2(0.5f, 0);
                 crt.sizeDelta = new Vector2(w, h * 1.3f); crt.anchoredPosition = new Vector2(0, 62);
                 if (v.ultRim != null) v.ultRim.enabled = false;   // a card-shaped rim would draw a box around him
+                v.chibiFx = new ChibiUltFx(chibiSet);
+                v.chibiFxG = new ChibiFxGraphic[4];
+                int at = crt.GetSiblingIndex();
+                for (int i = 0; i < 4; i++)
+                {
+                    var g = ChibiFxGraphic.Make(v.rt, i % 2 == 1, h * 1.3f);
+                    g.rectTransform.anchoredPosition = new Vector2(0, 62);
+                    g.quads = i < 2 ? v.chibiFx.Back : v.chibiFx.Front;
+                    if (i < 2) g.transform.SetSiblingIndex(at + i); else g.transform.SetSiblingIndex(at + i + 1);
+                    v.chibiFxG[i] = g;
+                }
+                crt.SetSiblingIndex(at + 2);
             }
             if (!u.isHero)
             {
@@ -859,12 +873,12 @@ namespace Aetherweave
                     case BattleEventType.SkillCast:
                         if (e.effect != null) AudioManager.I.PlayEffect(e.effect); else AudioManager.I.Sfx("skill");
                         if (e.source != null) VoiceLines.Skill(e.source.isHero ? e.source.hero : e.source.enemy != null ? e.source.enemy.bossHero : null);   // his recorded skill line
-                        if (sv != null) { Popup(sv, e.text, UI.GoldLight, 28); CastCharge(sv, col); if (sv.chibi != null) sv.chibi.actor.Play("skill"); }
+                        if (sv != null) { Popup(sv, e.text, UI.GoldLight, 28); CastCharge(sv, col); if (sv.chibi != null) { sv.chibi.actor.Play("skill"); sv.chibiFx.Play("skill"); } }
                         yield return Wait(0.32f);
                         break;
                     case BattleEventType.UltimateCast:
                         yield return CutIn(e.source, e.text);
-                        if (sv != null && sv.chibi != null) sv.chibi.actor.Play("ultimate");
+                        if (sv != null && sv.chibi != null) { sv.chibi.actor.Play("ultimate"); sv.chibiFx.Play("ultimate"); }
                         Flash(); Shake(0.8f);
                         break;
                     case BattleEventType.BossSpecial:
@@ -1345,7 +1359,15 @@ namespace Aetherweave
                     v.ultRim.color = new Color(c.r, c.g, c.b, Mathf.Lerp(0.55f, 1f, k));
                 }
                 if (v.aura != null && v.aura.gameObject.activeSelf) AnimateAura(v, t);
-                if (v.chibi != null) { v.chibi.speed = Speed; HandMotes(v, dt); }
+                if (v.chibi != null)
+                {
+                    v.chibi.speed = Speed; HandMotes(v, dt);
+                    if (v.chibiFx != null && (v.chibiFx.Active || v.chibiFx.Back.Count + v.chibiFx.Front.Count > 0))
+                    {
+                        v.chibiFx.Step(dt * Speed);
+                        foreach (var g in v.chibiFxG) g.Refresh();
+                    }
+                }
             }
         }
 
