@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
@@ -23,7 +24,9 @@ namespace Aetherweave.EditorTools
             EditorGUILayout.HelpBox("Each folder under Resources/" + SpriteTestScreen.Folder + " with a set.json is a sprite set. Play opens it in the test screen (battle logic and cards are untouched).", MessageType.Info);
             if (!Directory.Exists(Root)) { EditorGUILayout.LabelField("No sets yet: " + Root + " doesn't exist."); return; }
             scroll = EditorGUILayout.BeginScrollView(scroll);
-            foreach (var dir in Directory.GetDirectories(Root))
+            var dirs = new List<string>(Directory.GetDirectories(Root));
+            if (Directory.Exists(AetherweaveImporter.PrivateSpriteRoot)) dirs.AddRange(Directory.GetDirectories(AetherweaveImporter.PrivateSpriteRoot));   // PC-only sets
+            foreach (var dir in dirs)
             {
                 string id = Path.GetFileName(dir);
                 string json = Path.Combine(dir, "set.json");

@@ -31,6 +31,8 @@ namespace Aetherweave.EditorTools
         public const string VoiceRoot = "Assets/Aetherweave/Resources/Voice";
         /// <summary>Battle sprite sets (Battle Sprite Test lab): one folder per set.</summary>
         public const string SpriteRoot = "Assets/Aetherweave/Resources/BattleSprites";
+        /// <summary>Sets for heroes not public yet live in the PC-only Private folder; Resources.Load finds them the same way.</summary>
+        public const string PrivateSpriteRoot = "Assets/Aetherweave/Private/Resources/BattleSprites";
 
         void OnPreprocessAnimation()
         {
@@ -133,7 +135,7 @@ namespace Aetherweave.EditorTools
                 ct.textureCompression = TextureImporterCompression.Compressed;
                 return;
             }
-            if (assetPath.StartsWith(SpriteRoot))
+            if (assetPath.StartsWith(SpriteRoot) || assetPath.StartsWith(PrivateSpriteRoot))
             {
                 // battle sprites are drawn small on 3D meshes: mipmaps keep them clean when scaled down
                 var st = (TextureImporter)assetImporter;
