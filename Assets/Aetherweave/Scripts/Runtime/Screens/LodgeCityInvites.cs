@@ -23,6 +23,8 @@ namespace Aetherweave
         {
             public string id, name, place; public int bondNeeded; public bool dayOnly, nightOnly, dawnOnly;
             public Vector3 you, him; public float youFace, hisFace;
+            /// <summary>You and he sit in a canoe, placed between your two seats along the line from his to yours.</summary>
+            public bool boat;
         }
 
         /// <summary>An outing's name, place and when it can happen, for the Profile tab.</summary>
@@ -41,7 +43,7 @@ namespace Aetherweave
         [NoAutoStaticsCleanup] static readonly Outing[] Outings =
         {
             new Outing { id = "tavern", name = "Share a meal at the tavern", place = "The Tavern", you = new Vector3(37f, 0f, 15.0f), youFace = 0f, him = new Vector3(37f, 0f, 17.6f), hisFace = 180f },
-            new Outing { id = "canoe", name = "Canoe out to the chinampa fields", place = "Chinampa Fields", you = new Vector3(200.05f - EastCut, -1.45f, -16.2f), youFace = 90f, him = new Vector3(201.95f - EastCut, -1.45f, -16.2f), hisFace = -90f },   // both in a canoe off the fields' landing (InviteBoat)
+            new Outing { id = "canoe", name = "Canoe out to the chinampa fields", place = "Chinampa Fields", boat = true, you = new Vector3(200.05f - EastCut, -1.45f, -16.2f), youFace = 90f, him = new Vector3(201.95f - EastCut, -1.45f, -16.2f), hisFace = -90f },   // both in a canoe off the fields' landing (InviteBoat)
             new Outing { id = "ball", name = "A friendly ballgame", place = "The Great Ball Court", dayOnly = true, you = new Vector3(39f, 0.03f, -80.6f), youFace = 180f, him = new Vector3(39f, 0.03f, -83.4f), hisFace = 0f },
             new Outing { id = "stars", name = "Stargazing from the gatehouse", place = "Gatehouse Lookout", nightOnly = true, you = new Vector3(-8.2f, 7f, -48.2f), youFace = 120f, him = new Vector3(-6.4f, 7f, -49.6f), hisFace = -60f },
             new Outing { id = "bath", name = "The bathhouse", place = "Bathhouse", bondNeeded = 3, you = new Vector3(-25.0f, 0f, -24.8f), youFace = 180f, him = new Vector3(-24.3f, 0f, -27.2f), hisFace = 0f },
@@ -49,6 +51,9 @@ namespace Aetherweave
             // the younger heroes' own outings (bond 3), in place of the bathhouse
             new Outing { id = "summit", name = "Sunrise on the temple summit", place = "Temple Summit", bondNeeded = 3, dayOnly = true, you = new Vector3(8f, TempleTop, -70.5f), youFace = 90f, him = new Vector3(10f, TempleTop, -71.6f), hisFace = -70f },
             new Outing { id = "garden", name = "Planting in the garden", place = "Palace Courtyard", bondNeeded = 3, you = new Vector3(-12f, 0f, 2.6f), youFace = 0f, him = new Vector3(-10.6f, 0f, 3.1f), hisFace = -110f },
+            // Hector (16) and Tzayul (17), owner-approved 23 Dec ("Young heroes' bond-3 spots: Hector and Tzayul")
+            new Outing { id = "hector_reach", name = "Racing at the reach", place = "The Racing Reach", bondNeeded = 3, dawnOnly = true, boat = true, you = new Vector3(-33f, -1.45f, -20.05f), youFace = 180f, him = new Vector3(-33f, -1.45f, -21.95f), hisFace = 0f },   // a racing canoe on the west canal, outside the palace's west gate
+            new Outing { id = "tzayul_steps", name = "Rehearsal on the festival steps", place = "The Festival Steps", bondNeeded = 3, dayOnly = true, you = new Vector3(0f, 0f, -43.6f), youFace = 180f, him = new Vector3(0f, 0.75f, -48.25f), hisFace = 0f },   // he's on the temple stair's third step, you at the causeway's end
             new Outing { id = "kites", name = "Kites on the causeway", place = "Causeway", bondNeeded = 3, dayOnly = true, you = new Vector3(-1.5f, 0f, -32f), youFace = 180f, him = new Vector3(1.2f, 0f, -33f), hisFace = -110f },
             // and their favourite places (bond 5), in place of your room: one per hero
             // a hero's own room or personal area (owner, 20 Dec: every hero will get one; Tezca's is first, approved 20 Dec)
@@ -194,8 +199,8 @@ namespace Aetherweave
             s.home = s.target = o.him; s.radius = 0f;
             s.root.position = o.him;
             PlacePlayer(o.you + new Vector3(0, 0.05f, 0), o.youFace);
-            if (o.id == "canoe") { InviteBoat(true); body.enabled = false; seatedInBoat = true; }
-            pitch = o.id == "canoe" ? 14f : 0f;   // in the canoe, look down a little so the boat shows
+            if (o.boat) { InviteBoat(true, o); body.enabled = false; seatedInBoat = true; }
+            pitch = o.boat ? 14f : 0f;   // in the canoe, look down a little so the boat shows
             ShowPlace(o.place, "With " + s.c.ShortName);
             yield return new WaitForSecondsRealtime(0.25f);
             yield return Fade(1f, 0f, 0.6f);
@@ -226,7 +231,7 @@ namespace Aetherweave
             yield return new WaitForSecondsRealtime(0.6f);
             yield return Fade(0f, 1f, 0.5f);
             if (player == null) yield break;
-            seatedInBoat = false; InviteBoat(false);
+            seatedInBoat = false; InviteBoat(false, null);
             if (s != null) { s.home = s.target = inviteeHome; s.radius = inviteeRadius; s.root.position = inviteeHome; s.talking = false; }
             PlacePlayer(inviteReturn + new Vector3(0, 0.05f, 0), inviteReturnYaw);
             yield return Fade(1f, 0f, 0.5f);
@@ -234,15 +239,16 @@ namespace Aetherweave
 
         GameObject inviteBoat;
 
-        /// <summary>The canoe you and he sit in for the canoe outing, on the water off the chinampa fields' landing.</summary>
-        void InviteBoat(bool show)
+        /// <summary>The canoe you and he sit in on a boat outing (the chinampa fields, Hector's racing reach): between your two
+        /// seats, its length along the line from his seat to yours. (It used to sit at a fixed spot off the fields' landing,
+        /// which the east wall moving in left 42 m from the seats.)</summary>
+        void InviteBoat(bool show, Outing o)
         {
             if (!show) { if (inviteBoat != null) inviteBoat.SetActive(false); return; }
             if (inviteBoat == null)
             {
                 var holder = new GameObject("InviteCanoe").transform;
                 holder.SetParent(world.transform, false);
-                holder.position = new Vector3(201f, -1.45f, -16.2f); holder.rotation = Quaternion.Euler(0, 90f, 0);
                 var wood = Lit(CityTex.Wood(), C(150, 96, 60));
                 var hull = Piece("Hull", Meshes.Box(1.0f, 0.42f, 3.8f, 1f), wood, holder);
                 hull.transform.localPosition = new Vector3(0, -0.2f, 0);
@@ -259,6 +265,9 @@ namespace Aetherweave
                 paddle.transform.localPosition = new Vector3(0.62f, 0.14f, 0.7f); paddle.transform.localRotation = Quaternion.Euler(0, 12f, -20f);
                 inviteBoat = holder.gameObject;
             }
+            var mid = (o.you + o.him) * 0.5f; var along = o.you - o.him; along.y = 0f;
+            inviteBoat.transform.position = new Vector3(mid.x, -1.45f, mid.z);
+            inviteBoat.transform.rotation = along.sqrMagnitude > 1e-4f ? Quaternion.LookRotation(along.normalized) : Quaternion.identity;
             inviteBoat.SetActive(true);
         }
 

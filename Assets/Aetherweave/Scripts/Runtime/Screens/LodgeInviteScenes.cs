@@ -2711,6 +2711,23 @@ namespace Aetherweave
 
             d["hector"] = new Dictionary<string, HangLine[]>
             {
+                { "hector_reach", Sc("hector",   // owner-approved 23 Dec ("Young heroes' bond-3 spots: Hector and Tzayul"), in place of the bathhouse
+                    "~Dawn mist lies on the west canal. Hector stands in a narrow racing canoe, holding a second paddle out to you.",
+                    "S:You're late. Two minutes. I wrote it down.",
+                    "E:...I didn't really write it down. Get in. Kneel, don't sit. Sitting's for fishermen.",
+                    "~You kneel in the bow. He pushes off and the canoe shoots forward between the posts.",
+                    "N:Drills are at the second bell. My father thinks I'm sharpening the halberd.",
+                    "H:Faster! Pull from the hip, not the arms! Again!",
+                    "~At the last post he lifts his paddle and lets the canoe glide. He's breathing hard, and grinning.",
+                    "N:Last summer I won the junior cup here. Beat a ferryman's son by half a length.",
+                    "S:I haven't told my father. Wardens don't race. Wardens stand still and watch the road.",
+                    "?Tell him?|You should tell him.|It can stay between us.",
+                    "1>S:Maybe. When I've done something with the halberd he'd be proud of too. Then it won't look like I skipped drills.",
+                    "1>E:...You think he'd be proud? Of a canoe race? Hm.",
+                    "2>H:Between us. Good. A warden keeps the ledger. A squire keeps a secret.",
+                    "2>N:I'll tell him one day. Just not before I'm sure.",
+                    "~He holds the canoe steady against the post while you climb out.",
+                    "N:You can come again. Dawn, before the second bell. Don't be late. I will write it down this time.") },
                 // Approved by the owner 20 Dec ("Hector's warden's room" doc); the choice changes nothing later
                 { "hector_watch", Sc("hector",
                     "~The lookout is dark except for the brazier on the plaza below. Hector is already up there in his father's cloak, the cold pot of chocolate on the parapet with two cups.",
@@ -3240,6 +3257,29 @@ namespace Aetherweave
                     "H:Now. Bed. You should be asleep. Medic's orders. ...And thank you. Friend's orders.") },
             };
 
+            d["tzayul"] = new Dictionary<string, HangLine[]>
+            {
+                { "tzayul_steps", Sc("tzayul",   // owner-approved 23 Dec ("Young heroes' bond-3 spots: Hector and Tzayul"), in place of the bathhouse
+                    "~The temple plaza is empty at dusk. Yesterday's marigold garlands still hang on the steps. Tzayul stands on the third step, his sash stuffed with folded paper.",
+                    "H:Weaver! Perfect! You're my crowd. The whole crowd. Stand there. No, further. Further! The real crowd goes all the way to the canal.",
+                    "~He clears his throat, spreads his tail feathers and fills his chest.",
+                    "H:HEAR YE, HEAR YE! The city of Tonatitlan welcomes...",
+                    "~His voice cracks on the top note. A pigeon takes off.",
+                    "E:...That was a practice one. That doesn't count.",
+                    "~He tries again. Three lines in, he looks past you at the empty plaza, and stops.",
+                    "S:It's this bit. I picture everyone. The palace on the terrace. The whole market. And my throat just... closes.",
+                    "N:The herald says a voice is a road. Everyone has to be able to walk down it. Even the old man at the very back.",
+                    "?What helps?|Read it to me. Just me.|Look for one face in the crowd.",
+                    "1>N:Just you. ...Okay. That I can do.",
+                    "1>~He reads quietly at first, then louder, until his voice carries to the canal and comes back off the walls.",
+                    "2>U:One face. ...I could look for yours. You'd be near the front. You always are.",
+                    "2>~He picks out the spot where you're standing and reads to it. His voice carries all the way to the canal.",
+                    "H:I DID IT! The whole thing! Even the hard bit!",
+                    "~He sits down hard on the step, feathers ruffled, laughing.",
+                    "N:On festival day I'll look for you. If I freeze, I'll find your face, and I'll start again.",
+                    "H:And when I'm the city's herald, the first thing I announce will be you. Properly. With bells.") },
+            };
+
             // only the heroes the owner has approved go into the game
             var approved = new HashSet<string>(ApprovedHeroes);
             foreach (var id in new List<string>(d.Keys)) if (!approved.Contains(id)) d.Remove(id);
@@ -3269,6 +3309,6 @@ namespace Aetherweave
 
         /// <summary>Heroes whose invitation scenes the owner has approved.</summary>
         /// (A plain list, not a static field read in an initializer: those run in no fixed order across files.)
-        static string[] ApprovedHeroes { get { return new[] { "tezca", "toma", "kael", "rowan", "pip", "bartholomew", "elden", "durgan", "hildergrant", "caelum", "aurelian", "vesper", "lucien", "noct", "ishan", "griff", "marrek", "brannoc", "thane", "lumen", "garrick", "reyn", "kesh", "bram", "hector", "finn", "jasper", "ozric", "corin" }; } }   // batches 1 to 7, approved 20 Dec 2026
+        static string[] ApprovedHeroes { get { return new[] { "tezca", "toma", "kael", "rowan", "pip", "bartholomew", "elden", "durgan", "hildergrant", "caelum", "aurelian", "vesper", "lucien", "noct", "ishan", "griff", "marrek", "brannoc", "thane", "lumen", "garrick", "reyn", "kesh", "bram", "hector", "finn", "jasper", "ozric", "corin", "tzayul" }; } }   // batches 1 to 7, approved 20 Dec 2026; Tzayul's first scene 23 Dec
     }
 }
