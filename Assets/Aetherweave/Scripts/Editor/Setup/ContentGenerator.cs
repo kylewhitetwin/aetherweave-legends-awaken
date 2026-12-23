@@ -1251,9 +1251,16 @@ namespace Aetherweave.EditorTools
             }
         }
 
+        /// <summary>A banner's art: Private/Shifts/KeyArt when the file is there (a private banner's art stays off GitHub), else Art/KeyArt.</summary>
+        static string BannerArtPath(string image)
+        {
+            string priv = Root + "/Private/Shifts/KeyArt/" + image + ".jpg";
+            return File.Exists(priv) ? priv : Root + "/Art/KeyArt/" + image + ".jpg";
+        }
+
         public static BannerData MakeBanner(JBanner jb, GameDatabase db)
         {
-            var b = new BannerData { id = jb.id, name = jb.name, subtitle = jb.subtitle, limited = jb.limited, endDate = jb.endDate ?? "", startDate = jb.startDate ?? "", image = LoadSprite(Root + "/Art/KeyArt/" + jb.image + ".jpg") };
+            var b = new BannerData { id = jb.id, name = jb.name, subtitle = jb.subtitle, limited = jb.limited, endDate = jb.endDate ?? "", startDate = jb.startDate ?? "", image = LoadSprite(BannerArtPath(jb.image)) };
             if (!string.IsNullOrEmpty(jb.featured5)) b.featured5 = db.Character(jb.featured5);
             foreach (var f in jb.featured4) { var fc = db.Character(f); if (fc != null) b.featured4.Add(fc); }
             b.opensAfter = jb.opensAfter ?? ""; b.testOnly = jb.testOnly;
