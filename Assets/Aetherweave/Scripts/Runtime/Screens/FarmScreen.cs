@@ -16,7 +16,7 @@ namespace Aetherweave
     /// Plots sit in two rows of five, in a snake (0-4 along the front, left to right, then 5-9 along the back, right
     /// to left), so plots next to each other in number are next to each other on the water.
     /// </summary>
-    public class FarmScreen : GameScreen
+    public partial class FarmScreen : GameScreen
     {
         readonly bool fromLodge;
         public FarmScreen(bool fromLodge) { this.fromLodge = fromLodge; }
@@ -39,6 +39,7 @@ namespace Aetherweave
             public float seed;
             public Text label;
             public RectTransform tap;
+            public readonly List<Transform> cards = new List<Transform>();
         }
         readonly PlotView[] views = new PlotView[Farm.PlotSlots];
         Text subtitle, goldText;
@@ -71,26 +72,8 @@ namespace Aetherweave
             if (sceneLight != null) { sceneLightIntensity = sceneLight.intensity; sceneLight.intensity = 0f; }
             ambient = RenderSettings.ambientLight;
 
-            int hour = DateTime.Now.Hour;
-            bool night = hour >= 20 || hour < 6, dusk = hour >= 17 && hour < 20 || hour >= 5 && hour < 7;
-            cam.orthographic = false;
-            cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = night ? new Color(0.06f, 0.08f, 0.16f) : dusk ? new Color(0.95f, 0.62f, 0.42f) : new Color(0.55f, 0.78f, 0.95f);
-            cam.fieldOfView = 42f; cam.nearClipPlane = 0.1f; cam.farClipPlane = 400f;
-            cam.transform.position = new Vector3(0f, 11.5f, -11.2f);
-            cam.transform.LookAt(new Vector3(0f, 0f, 2.6f));
-
-            var sunGo = new GameObject("Sun"); sunGo.transform.SetParent(world.transform, false);
-            var sun = sunGo.AddComponent<Light>();
-            sun.type = LightType.Directional;
-            sun.color = night ? new Color(0.55f, 0.62f, 0.9f) : dusk ? new Color(1f, 0.78f, 0.55f) : new Color(1f, 0.96f, 0.86f);
-            sun.intensity = night ? 0.45f : 1.1f;
-            sunGo.transform.rotation = Quaternion.Euler(48f, -30f, 0f);
-            RenderKit.SunShadows(sun, 1, Settings.BatterySaver, 0.6f);
-            RenderSettings.ambientLight = night ? new Color(0.22f, 0.25f, 0.36f) : new Color(0.52f, 0.5f, 0.46f);
-            if (RenderKit.Urp) RenderKit.SetAmbient(RenderSettings.ambientLight * 1.1f, RenderSettings.ambientLight, RenderSettings.ambientLight * 0.6f);
-
-            BuildScene(night);
+            SetupLight();
+            BuildScene();
             BuildHud();
             if (!Game.Save.farmSeen) { Game.Save.farmSeen = true; Farm.GiveSeedBag(10); Game.Commit(); Intro(); }   // the starter seeds come with the farm (owner, 22 Dec)
             var jasper = Farm.DailySeed();
@@ -109,113 +92,12 @@ namespace Aetherweave
             return go;
         }
 
-        void BuildScene(bool night)
-        {
-            var root = world.transform;
-            // the lake and its far shore
-            var water = Piece("Water", Meshes.FlatQuad(140f, 140f), Mat(night ? new Color(0.08f, 0.14f, 0.22f) : new Color(0.22f, 0.45f, 0.5f), 0.85f), root, new Vector3(0f, -0.12f, 10f));
-            water.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            var shore = Mat(new Color(0.36f, 0.55f, 0.28f));
-            Piece("FarShore", Meshes.Box(140f, 0.6f, 30f, 1f), shore, root, new Vector3(0f, -0.4f, 30f));
-            var trunk = Mat(new Color(0.36f, 0.25f, 0.16f)); var leaf = Mat(new Color(0.18f, 0.42f, 0.2f));
-            for (int k = 0; k < 22; k++)
-            {
-                float x = -36f + k * 3.4f + Mathf.Sin(k * 1.7f) * 1.2f, z = 17f + Mathf.Cos(k * 2.3f) * 1.4f;
-                Piece("Trunk", Meshes.Cylinder(0.15f, 2.4f, 6, 1f), trunk, root, new Vector3(x, 0f, z));
-                var crown = Piece("Crown", Meshes.Rock(1.3f + (k % 3) * 0.3f, 300 + k, 0.2f), leaf, root, new Vector3(x, 2.6f, z));
-                crown.transform.localScale = new Vector3(1f, 0.85f, 1f);
-            }
-            // the farmer's hut and a little shrine at the side
-            Piece("Hut", Meshes.Box(3f, 2f, 2.6f, 1f), Mat(new Color(0.85f, 0.75f, 0.6f)), root, new Vector3(11.2f, 0f, 7.6f));
-            var roof = Piece("Roof", Meshes.Cone(2.3f, 0f, 1.5f, 8, 3, true), Mat(new Color(0.75f, 0.62f, 0.32f)), root, new Vector3(11.2f, 2f, 7.6f));
-            roof.transform.localScale = new Vector3(1.1f, 1f, 1f);
-            Piece("Shrine", Meshes.Box(0.7f, 1.1f, 0.7f, 1f), Mat(new Color(0.55f, 0.75f, 0.6f), 0.4f), root, new Vector3(-10.8f, 0f, 3f));
-
-            for (int i = 0; i < Farm.PlotSlots; i++)
-            {
-                var v = new PlotView { i = i, seed = Random.value * 10f };
-                var go = new GameObject("Plot" + i);
-                go.transform.SetParent(root, false);
-                go.transform.localPosition = PlotPos(i);
-                v.root = go.transform;
-                bool open = Farm.Unlocked(i);
-                bool sunPlot = i == Farm.SunPlot;
-                // the floating island: a reed-edged raft of mud with dark soil on top (grass while it's still closed)
-                Piece("Raft", Meshes.Box(2.7f, 0.42f, 3.2f, 1f), Mat(new Color(0.42f, 0.32f, 0.2f)), go.transform, new Vector3(0f, -0.2f, 0f));
-                var top = open ? (sunPlot ? Mat(new Color(0.75f, 0.55f, 0.22f), 0.5f) : Mat(new Color(0.24f, 0.17f, 0.11f))) : Mat(new Color(0.38f, 0.58f, 0.3f));
-                Piece("Soil", Meshes.Box(2.5f, 0.04f, 3f, 1f), top, go.transform, new Vector3(0f, 0.22f, 0f));
-                if (sunPlot && open)
-                {
-                    var glow = Mat(new Color(1f, 0.8f, 0.3f), 0.6f);
-                    RenderKit.Emit(glow, new Color(0.6f, 0.4f, 0.05f));
-                    Piece("SunStone", Meshes.Cylinder(0.25f, 0.5f, 10, 1f), glow, go.transform, new Vector3(-1.1f, 0.22f, 1.3f));
-                }
-                // a marker post at the front corner
-                Piece("Post", Meshes.Cylinder(0.06f, 0.8f, 6, 1f), Mat(new Color(0.5f, 0.38f, 0.24f)), go.transform, new Vector3(1.15f, 0.22f, -1.4f));
-                var crops = new GameObject("Crops"); crops.transform.SetParent(go.transform, false); v.crops = crops.transform;
-                views[i] = v;
-            }
-            RefreshAll();
-        }
-
-        // ---------- crops ----------
-
-        static float CropHeight(string id)
-        {
-            switch (id)
-            {
-                case "maize": return 1.5f; case "beans": return 0.9f; case "squash": return 0.35f; case "chili": return 0.7f;
-                case "tule": return 1.4f; case "amaranth": return 1.1f; case "marigold": return 0.55f; case "cacao": return 1.3f;
-                case "maguey": return 0.8f; case "metz": return 0.6f;
-            }
-            return 0.8f;
-        }
-
         int StageOf(int i)
         {
             if (!Farm.Unlocked(i) || !Farm.Growing(i)) return -1;
             if (Farm.Ready(i)) return 4;
             float p = Farm.Progress(i);
             return p < 0.25f ? 0 : p < 0.55f ? 1 : p < 0.85f ? 2 : 3;
-        }
-
-        void BuildCrops(PlotView v)
-        {
-            foreach (Transform t in v.crops) Object.Destroy(t.gameObject);
-            var p = Farm.Plot(v.i);
-            var c = Farm.Crop(p.crop);
-            if (c == null || v.stage < 0) return;
-            float f = new[] { 0.18f, 0.4f, 0.68f, 0.9f, 1f }[Mathf.Clamp(v.stage, 0, 4)];
-            float h = CropHeight(c.id) * f;
-            var stem = Mat(c.id == "tule" ? new Color(0.62f, 0.6f, 0.36f) : c.id == "maguey" ? c.color : new Color(0.3f, 0.56f, 0.24f));
-            var fruit = Mat(c.color, 0.3f);
-            if (c.id == "metz") RenderKit.Emit(fruit, new Color(0.35f, 0.4f, 0.55f) * (v.stage >= 3 ? 1f : 0.3f));
-            for (int r = 0; r < 3; r++)
-                for (int k = 0; k < 2; k++)
-                {
-                    var at = new Vector3(-0.6f + k * 1.2f, 0.24f, -1f + r * 1f);
-                    if (c.id == "maguey")
-                    {
-                        for (int s = 0; s < 5; s++)
-                        {
-                            var leaf = Piece("Leaf", Meshes.Cone(0.08f, 0f, Mathf.Max(0.1f, h), 4, s, true), stem, v.crops, at);
-                            leaf.transform.localRotation = Quaternion.Euler(28f, s * 72f, 0f);
-                        }
-                        continue;
-                    }
-                    if (c.id == "squash" || c.id == "marigold" || c.id == "chili")
-                    {
-                        var bush = Piece("Bush", Meshes.Rock(Mathf.Max(0.12f, h * 0.7f), 50 + r * 2 + k, 0.2f), stem, v.crops, at + Vector3.up * h * 0.3f);
-                        bush.transform.localScale = new Vector3(1f, 0.6f, 1f);
-                    }
-                    else Piece("Stem", Meshes.Cylinder(c.id == "tule" ? 0.035f : 0.05f, Mathf.Max(0.08f, h), 5, 1f), stem, v.crops, at);
-                    if (v.stage >= 3)
-                    {
-                        float size = c.id == "squash" ? 0.22f : c.id == "maize" ? 0.09f : c.id == "cacao" ? 0.1f : 0.08f;
-                        var fr = Piece("Fruit", Meshes.Rock(size, 70 + r * 2 + k, 0.1f), fruit, v.crops, at + new Vector3(0.05f, c.id == "squash" ? 0.12f : h * 0.75f, 0f));
-                        if (c.id == "maize") fr.transform.localScale = new Vector3(0.8f, 2.2f, 0.8f);
-                    }
-                }
         }
 
         // ---------- workers ----------
@@ -239,7 +121,7 @@ namespace Aetherweave
             float aspect = spr.rect.height > 0 ? spr.rect.width / spr.rect.height : 0.5f;
             if (c.Body(wear) == null) { hgt = 1.2f; aspect = 1f; }
             var card = new GameObject("Card"); card.transform.SetParent(go.transform, false);
-            var art = RenderKit.Unlit(spr.texture, Color.white, 2960);
+            var art = RenderKit.Unlit(spr.texture, shade, 2960);   // takes the time of day's light like the plants
             var mf = card.AddComponent<MeshFilter>(); mf.sharedMesh = Meshes.Card(hgt * aspect, hgt, spr, 0f, 0f);
             card.AddComponent<MeshRenderer>().sharedMaterial = art;
             v.worker = go.transform;
@@ -275,6 +157,8 @@ namespace Aetherweave
                 card.localRotation = card.localRotation * Quaternion.Euler(ready ? 0f : Mathf.Sin(w) * 7f, 0f, 0f);
                 card.localScale = new Vector3(1f, 1f - (ready ? 0f : Mathf.Max(0f, Mathf.Sin(w)) * 0.05f), 1f);
             }
+            UpdateLife(t, Time.deltaTime);
+            UpdateWater(Time.deltaTime);
             refresh -= Time.deltaTime;
             if (refresh <= 0f) { refresh = 1f; RefreshAll(); RefreshHud(); }
         }

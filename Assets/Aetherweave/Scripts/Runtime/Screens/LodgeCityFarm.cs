@@ -25,16 +25,15 @@ namespace Aetherweave
 
         Transform farmCrops;   // the crops in the beds, rebuilt every minute while you're in the Lodge
         float farmCropsAt;
-        Material farmStem;
-        readonly System.Collections.Generic.Dictionary<string, Material> farmFruit = new System.Collections.Generic.Dictionary<string, Material>();
+        readonly System.Collections.Generic.Dictionary<string, Material> farmPlantMats = new System.Collections.Generic.Dictionary<string, Material>();
 
         void BuildFarmPlots(Transform s)
         {
-            var mud = Lit(null, C(92, 70, 46));
-            var soil = Lit(null, C(58, 42, 28));
+            // the farm view's surfaces (FarmArt): woven reed sides, furrowed soil
+            var mud = FarmArt.Surface("farm_wattle", FarmArt.Wattle(), Color.white, 1f, 0.08f, 1.6f);
+            var soil = FarmArt.Surface("farm_soil", FarmArt.Soil(), C(108, 80, 54), 1.4f, 0.06f, 1.4f, new Color(0.85f, 0.8f, 0.76f));
             var grass = Lit(null, C(98, 150, 76));
-            var sunSoil = Lit(null, C(190, 140, 60));
-            farmStem = Lit(null, C(76, 140, 60));
+            var sunSoil = FarmArt.Surface("farm_soil", FarmArt.Soil(), C(190, 140, 60), 1.4f, 0.3f, 1.2f, new Color(1.2f, 0.95f, 0.6f));
             for (int i = 0; i < Farm.PlotSlots; i++)
             {
                 var c = BedPos(i);
@@ -60,14 +59,24 @@ namespace Aetherweave
                 var crop = Farm.Crop(p.crop);
                 if (!Farm.Unlocked(i) || crop == null) continue;
                 float prog = Farm.Ready(i) ? 1f : Farm.Progress(i);
-                float h = Mathf.Lerp(0.15f, crop.id == "maize" || crop.id == "tule" || crop.id == "cacao" ? 1.4f : 0.7f, prog);
-                Material fruit;
-                if (!farmFruit.TryGetValue(crop.id, out fruit)) farmFruit[crop.id] = fruit = Lit(null, crop.color);
+                int art = prog < 0.25f ? 0 : prog < 0.85f ? 1 : 2;
+                var tex = FarmArt.Plant(crop.id, art);
+                if (tex == null) continue;
+                Material m;
+                string key = crop.id + art;
+                if (!farmPlantMats.TryGetValue(key, out m)) farmPlantMats[key] = m = Unlit(tex, Dim(Color.white), 2450);
+                float h = FarmArt.CardHeight(crop.id) * 0.8f, w = h * FarmArt.CardAspect;
+                // the farm view's painted plants, as two crossed pictures so they read from any side
                 for (int k = 0; k < 4; k++)
                 {
-                    var at = new Vector3(c.x + (k % 2 == 0 ? -0.35f : 0.35f), -0.92f, c.z - 0.9f + (k / 2) * 1.6f);
-                    Round("Crop", farmStem, farmCrops, at, 0.05f, h, 5, 1f, false);
-                    if (prog > 0.7f) Round("Fruit", fruit, farmCrops, at + new Vector3(0f, h * 0.8f, 0f), 0.09f, 0.16f, 6, 1f, false);
+                    var at = new Vector3(c.x + (k % 2 == 0 ? -0.35f : 0.35f), -0.93f, c.z - 0.9f + (k / 2) * 1.6f);
+                    for (int x = 0; x < 2; x++)
+                    {
+                        var q = Piece("Crop", Meshes.Quad(w, h, 0f), m, farmCrops);
+                        q.transform.position = at;
+                        q.transform.rotation = Quaternion.Euler(0f, 30f + x * 90f + k * 17f, 0f);
+                        q.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                    }
                 }
             }
         }
