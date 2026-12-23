@@ -234,7 +234,7 @@ namespace Aetherweave
             if (spr == null) return;
             var go = new GameObject("Worker_" + id);
             go.transform.SetParent(v.root, false);
-            go.transform.localPosition = new Vector3(-1.05f, 0.24f, -1.25f);
+            go.transform.localPosition = new Vector3(-0.7f, 0.24f, -0.75f);   // inside his own soil (2.5 wide), in the left crop row: at x -1.05 half of him stood over the next plot (owner screenshot, 22 Dec)
             float hgt = 1.55f * LodgeCityScreen.HeroScale(id);
             float aspect = spr.rect.height > 0 ? spr.rect.width / spr.rect.height : 0.5f;
             if (c.Body(wear) == null) { hgt = 1.2f; aspect = 1f; }
