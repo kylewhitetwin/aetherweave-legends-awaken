@@ -329,14 +329,16 @@ Check(T2.Count>0,"support/healer/guardian team fights");
 { // recorded voice lines: 13 clips per hero, and the text that plays each one
   var awaiting=new HashSet<string>{"kemmet","tavi","renzo","hector","nilo","tzayul","breno","lanu","pizo"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
   int missing=0; foreach(var id in CH.Keys) if(!awaiting.Contains(id) && !CH[id].unreleased && (string.IsNullOrEmpty(CH[id].formOf) || CH[id].adult)) foreach(var k in VoiceLines.Kinds) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/"+VoiceLines.Path(id,k)+".mp3")) missing++;
-  Check(CH.Count>=29 && missing==0 && VoiceLines.Kinds.Length==13,"every hero has his 13 recorded lines ("+CH.Count+" heroes, "+missing+" missing; awaiting recording: "+string.Join(", ",awaiting)+")");
+  Check(CH.Count>=29 && missing==0 && VoiceLines.Kinds.Length==6,"every hero has his 6 recorded lines ("+CH.Count+" heroes, "+missing+" missing; awaiting recording: "+string.Join(", ",awaiting)+")");
+  { int retired=0; foreach(var dir in System.IO.Directory.GetDirectories("Assets/Aetherweave/Resources/Voice/Lines")) foreach(var k in new[]{"morning","afternoon","evening","night","tap3","tap4","hit"}) if(System.IO.File.Exists(dir+"/"+System.IO.Path.GetFileName(dir)+"_"+k+".mp3")) retired++;
+    var tc=new CharacterData{id="voicetest",tapLines=new List<string>{"One.","Two.","Three.","Four."}}; Check(retired==0 && VoiceLines.KindFor(tc,"Two.")=="tap2" && VoiceLines.KindFor(tc,"Three.")==null,"voice: six lines per hero; taps 3 and 4 and greetings are text only ("+retired+" retired files left)"); }
   var vh=ScriptableObject.CreateInstance<CharacterData>(); vh.id="elden"; vh.personality=Personality.Gracious;
   vh.tapLines=new List<string>{"a","b","Sixty years I've kept the Archive. The Archive, I suspect, keeps me.","d"};
   db.greetings.Add(new PersonalityGreeting{personality=Personality.Cheerful,morning="Good morning, Weaver! I was up before the sun. Almost.",afternoon="x",evening="y",night="z"});
   vh.greetings=new List<string>{"Good morning, Weaver. The Archive is quiet, the tea is not. Come.","A","E","N"};
   var cu=ScriptableObject.CreateInstance<CharacterData>(); cu.id="tezca"; cu.personality=Personality.Cheerful;
-  Check(VoiceLines.KindFor(vh,"Sixty years I\u2019ve kept the Archive. The Archive, I suspect, keeps me.")=="tap3" && VoiceLines.KindFor(vh,"Good morning, Weaver. The Archive is quiet, the tea is not. Come.")=="morning" && VoiceLines.KindFor(vh,"N")=="night"
-    && VoiceLines.KindFor(cu,"Good morning, Weaver! I was up before the sun. Almost.")=="morning" && VoiceLines.KindFor(vh,"Some story line.")==null,"tap lines and greetings find their recordings; story lines have none");
+  Check(VoiceLines.KindFor(vh,"Sixty years I\u2019ve kept the Archive. The Archive, I suspect, keeps me.")==null && VoiceLines.KindFor(vh,"Good morning, Weaver. The Archive is quiet, the tea is not. Come.")==null
+    && VoiceLines.KindFor(cu,"Good morning, Weaver! I was up before the sun. Almost.")==null && VoiceLines.KindFor(vh,"Some story line.")==null,"his third tap line, greetings and story lines are text only (six voice lines, 23 Dec)");
   Check(db.Greeting(vh,8).StartsWith("Good morning, Weaver. The Archive") && db.Greeting(vh,23)=="N" && db.Greeting(cu,8).StartsWith("Good morning, Weaver! I was"),"his own greetings win over his personality's");
   var cz=ScriptableObject.CreateInstance<CharacterData>(); cz.id="citizen_soldier_puma";
   Check(VoiceLines.IsCitizen(cz) && VoiceLines.KindFor(cz,"N")==null,"townsfolk have no recordings and keep the babble"); }

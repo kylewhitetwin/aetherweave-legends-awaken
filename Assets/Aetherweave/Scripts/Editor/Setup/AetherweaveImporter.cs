@@ -62,14 +62,17 @@ namespace Aetherweave.EditorTools
         void OnPreprocessAudio()
         {
             if (!assetPath.StartsWith(VoiceRoot)) return;
-            // short spoken lines: mono Vorbis, unpacked when loaded so they start at once, and only loaded when played
+            // short spoken lines: mono Vorbis at 22 kHz, quality 0.4 (speech needs no more; owner, 23 Dec: halves the build size),
+            // unpacked when loaded so they start at once, and only loaded when played
             var ai = (AudioImporter)assetImporter;
             ai.forceToMono = true;
             ai.loadInBackground = false;
             var s = ai.defaultSampleSettings;
             s.loadType = AudioClipLoadType.DecompressOnLoad;
             s.compressionFormat = AudioCompressionFormat.Vorbis;
-            s.quality = 0.6f;
+            s.quality = 0.4f;
+            s.sampleRateSetting = AudioSampleRateSetting.OverrideSampleRate;
+            s.sampleRateOverride = 22050;
             s.preloadAudioData = false;
             ai.defaultSampleSettings = s;
         }

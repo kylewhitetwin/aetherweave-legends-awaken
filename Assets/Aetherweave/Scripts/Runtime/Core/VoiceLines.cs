@@ -5,14 +5,17 @@ using UnityEngine;
 namespace Aetherweave
 {
     /// <summary>
-    /// The heroes' recorded voice lines (owner's pack, 20 Dec): Resources/Voice/Lines/&lt;hero id&gt;/&lt;hero id&gt;_&lt;kind&gt;.mp3,
-    /// kinds tap1-tap4, morning, afternoon, evening, night, summon, skill, hit, ko, win (13 per hero, no ultimate lines:
-    /// each ultimate video carries its own voice). A line of text plays its recording when it is one of the hero's tap lines
-    /// or greetings; any other hero line is silent and shows the text blips. Clips load the first time they play.
+    /// The heroes' recorded voice lines (owner's pack, 20 Dec; trimmed to six per hero, owner 23 Dec):
+    /// Resources/Voice/Lines/&lt;hero id&gt;/&lt;hero id&gt;_&lt;kind&gt;.mp3, kinds tap1, tap2, summon (about 3 seconds), skill (his battle
+    /// cry, also played for hits), ko, win. No ultimate lines: each ultimate video carries its own voice. A line of text plays
+    /// its recording when it is his first or second tap line; greetings and his other tap lines show as text with the blips.
+    /// Clips load the first time they play.
     /// </summary>
     public static partial class VoiceLines
     {
-        public static readonly string[] Kinds = { "tap1", "tap2", "tap3", "tap4", "morning", "afternoon", "evening", "night", "summon", "skill", "hit", "ko", "win" };
+        public static readonly string[] Kinds = { "tap1", "tap2", "summon", "skill", "ko", "win" };
+        /// <summary>Taps with a recording (his first two tap lines).</summary>
+        public const int RecordedTaps = 2;
         [AutoStaticsCleanup] static readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
         [AutoStaticsCleanup] static readonly Dictionary<string, float> lastHit = new Dictionary<string, float>();
 
@@ -60,19 +63,15 @@ namespace Aetherweave
             return VoiceDuck.Dialogue;
         }
 
-        /// <summary>Which recording says this text: one of his tap lines or his greetings. Null when none does.</summary>
+        /// <summary>Which recording says this text: his first or second tap line. Null when none does.</summary>
         public static string KindFor(CharacterData c, string text)
         {
             if (c == null || string.IsNullOrEmpty(text) || IsCitizen(c)) return null;
             string t = Norm(text);
             if (c.tapLines != null)
-                for (int i = 0; i < c.tapLines.Count && i < 4; i++)
+                for (int i = 0; i < c.tapLines.Count && i < RecordedTaps; i++)
                     if (Norm(c.tapLines[i]) == t) return "tap" + (i + 1);
-            var g = Game.DB != null ? Game.DB.Greetings(c) : null;
-            if (g != null)
-                for (int i = 0; i < 4; i++)
-                    if (g[i] != null && Norm(g[i]) == t) return Kinds[4 + i];
-            return null;
+            return null;   // greetings and later tap lines are text only (23 Dec)
         }
 
         /// <summary>Plays the recording of this line of text, if he has one.</summary>
@@ -90,7 +89,7 @@ namespace Aetherweave
             float last;
             if (lastHit.TryGetValue(c.id, out last) && Time.unscaledTime - last < 4f) return;
             if (Random.value > 0.34f) return;
-            if (Play(c, "hit")) lastHit[c.id] = Time.unscaledTime;
+            if (Play(c, "skill")) lastHit[c.id] = Time.unscaledTime;   // one battle cry for skills and hits (23 Dec)
         }
 
         static string Norm(string s)
