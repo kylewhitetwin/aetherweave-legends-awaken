@@ -253,6 +253,10 @@ namespace Aetherweave
         Vector3 Depth { get { float r = yaw * Mathf.Deg2Rad; return new Vector3(Mathf.Sin(r), 0f, Mathf.Cos(r)); } }
         Vector3 Spot(float lateral, float depth) { return Centre + Right * lateral + Depth * depth; }
 
+        /// <summary>The whole hero group sits this far right of the mirror spots, so the far back-row hero is fully on
+        /// screen at the owner's turned view (22 Dec: he was half cut off at the left edge). Order and shape unchanged.</summary>
+        const float HeroShift = 1.2f;
+
         void LayRow(List<BattleUnit> row, float sign, float baseX, float zShift)
         {
             int n = row.Count;
@@ -262,6 +266,7 @@ namespace Aetherweave
                 float z = n == 1 ? 0.4f : Mathf.Lerp(2.2f, -1.6f, i / (float)(n - 1));
                 float x = sign * (baseX + z * 0.45f);   // the far end of a row sits a little further out
                 if (u.isBoss) { x = sign * 4.9f; z = 0.8f; }
+                if (sign < 0f) x += HeroShift;
                 Add(u, new Vector3(x, 0f, z + zShift));
             }
         }
