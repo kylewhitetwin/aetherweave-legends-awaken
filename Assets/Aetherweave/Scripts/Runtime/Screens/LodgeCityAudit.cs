@@ -72,6 +72,8 @@ namespace Aetherweave
             for (int c = 0; c < n * n; c++) for (int i = colStart[c]; i < colStart[c + 1]; i++) colOf[i] = c;
             if (start >= 0) { reach[start] = true; queue.Enqueue(start); }
             int[] dx = { 1, -1, 0, 0 }, dz = { 0, 0, 1, -1 };
+            var blockers = new Dictionary<string, int>();
+            var blockerAt = new Dictionary<string, Vector3>();
             while (queue.Count > 0)
             {
                 int s = queue.Dequeue();
@@ -90,8 +92,17 @@ namespace Aetherweave
                         if (dy > AStepUp || dy < -AFall) continue;
                         var b = new Vector3(a.x + dx[d] * AGrid, ys[j], a.z + dz[d] * AGrid);
                         float hy = Mathf.Max(y, ys[j]);
-                        if (Physics.Linecast(new Vector3(a.x, hy + 0.6f, a.z), new Vector3(b.x, hy + 0.6f, b.z), ~0, QueryTriggerInteraction.Ignore)) continue;
-                        if (Physics.Linecast(new Vector3(a.x, hy + 1.3f, a.z), new Vector3(b.x, hy + 1.3f, b.z), ~0, QueryTriggerInteraction.Ignore)) continue;
+                        RaycastHit lh;
+                        if (Physics.Linecast(new Vector3(a.x, hy + 0.6f, a.z), new Vector3(b.x, hy + 0.6f, b.z), out lh, ~0, QueryTriggerInteraction.Ignore)
+                            || Physics.Linecast(new Vector3(a.x, hy + 1.3f, a.z), new Vector3(b.x, hy + 1.3f, b.z), out lh, ~0, QueryTriggerInteraction.Ignore))
+                        {
+                            // note what stops the walk: a list of the colliders met most often at the edge of the walked area
+                            var tr = lh.collider.transform;
+                            string key = (tr.parent != null ? tr.parent.name + "/" : "") + tr.name;
+                            int cnt; blockers.TryGetValue(key, out cnt); blockers[key] = cnt + 1;
+                            if (cnt == 0) blockerAt[key] = lh.point;
+                            continue;
+                        }
                         reach[j] = true; queue.Enqueue(j);
                     }
                 }
@@ -130,7 +141,15 @@ namespace Aetherweave
                 if (reach[i]) { walk++; int c = colOf[i]; float x = AMin + (c % n + 0.5f) * AGrid, z = AMin + (c / n + 0.5f) * AGrid; rx0 = Mathf.Min(rx0, x); rx1 = Mathf.Max(rx1, x); rz0 = Mathf.Min(rz0, z); rz1 = Mathf.Max(rz1, z); }
             string head = "Lodge reachability (" + System.DateTime.Now.ToString("yyyy-MM-dd HH:mm") + "): " + checkedN + " spots checked, " + bad + " problems. "
                 + ys.Count + " standing places mapped, " + walk + " reachable on foot from the palace terrace (x " + rx0.ToString("0") + ".." + rx1.ToString("0") + ", z " + rz0.ToString("0") + ".." + rz1.ToString("0") + "). " + (Time.realtimeSinceStartup - t0).ToString("0.0") + " s.";
-            string report = head + "\n" + (bad == 0 ? "  Every spot has floor, room to stand, and can be walked to.\n" : sb.ToString());
+            var top = new List<KeyValuePair<string, int>>(blockers);
+            top.Sort((u, v) => v.Value.CompareTo(u.Value));
+            var bl = new StringBuilder("What stops the walk most often (collider, times, first place met):\n");
+            for (int i = 0; i < top.Count && i < 25; i++)
+            {
+                var q = blockerAt[top[i].Key];
+                bl.AppendLine("  " + top[i].Key + "  x" + top[i].Value + "  at " + q.x.ToString("0.0") + ", " + q.y.ToString("0.0") + ", " + q.z.ToString("0.0"));
+            }
+            string report = head + "\n" + (bad == 0 ? "  Every spot has floor, room to stand, and can be walked to.\n" : sb.ToString()) + "\n" + bl;
             try
             {
                 string dir = System.IO.Path.Combine(Application.dataPath, "../Builds");
