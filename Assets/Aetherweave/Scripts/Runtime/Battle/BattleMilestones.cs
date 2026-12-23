@@ -241,8 +241,8 @@ namespace Aetherweave
         {
             if (src == null) return 1f;
             float m = 1f;
-            if (M(src, "corin", 1) && skillCaster == src && t.HpRatio < 0.5f) m *= 1.1f;
-            if (M(src, "corin", 2)) m *= 1f + 0.02f * Get("tally", src);
+            if (M(src, "corin", 1) && skillCaster == src && t.HpRatio < 0.5f) m *= 1.15f;   // 4-star level (23 Dec; was 10%)
+            if (M(src, "corin", 2)) m *= 1f + 0.03f * Get("tally", src);
             return m;
         }
 
@@ -257,7 +257,7 @@ namespace Aetherweave
         int Get(string tag, BattleUnit u) { int n; return counts.TryGetValue(tag + "#" + (u.isHero ? "h" : "e") + (u.isHero ? heroes : enemies).IndexOf(u), out n) ? n : 0; }
         void Count(string tag, BattleUnit u, int n, bool set = false) { string k = tag + "#" + (u.isHero ? "h" : "e") + (u.isHero ? heroes : enemies).IndexOf(u); counts[k] = set ? n : Get(tag, u) + n; }
 
-        void Tally(BattleUnit u) { if (Get("tally", u) < 10) Count("tally", u, 1); }   // +2% healing per heal, up to 20%
+        void Tally(BattleUnit u) { if (Get("tally", u) < 10) Count("tally", u, 1); }   // +3% healing per heal, up to 30% (4-star level, 23 Dec; was 2% / 20%)
 
         /// <summary>Ozric's Teacup Hexes: the debuffs he just put on enemies last 1 turn longer.</summary>
         void Linger(BattleUnit u)

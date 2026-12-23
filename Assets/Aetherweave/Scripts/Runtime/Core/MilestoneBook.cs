@@ -98,8 +98,8 @@ namespace Aetherweave
                 "His debuffs last 1 turn longer.",
                 "Bog Curse also cuts every enemy's DEF by 20% for 2 turns." } } },
             { "corin", new Entry { passive = "Keeps a Tally", text = new[] {
-                "Hearthglow heals allies below half HP 10% more.",
-                "Each heal raises his healing by 2%, up to 20%.",
+                "Hearthglow heals allies below half HP 15% more.",
+                "Each heal raises his healing by 3%, up to 30%.",
                 "Kindled Mercy also lifts every ally's seals." } } },
             { "kesh", new Entry { passive = "Never as Far Away", text = new[] {
                 "Sting of the Dunes also slows the target by 15% SPD.",
