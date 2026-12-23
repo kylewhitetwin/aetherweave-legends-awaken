@@ -648,6 +648,13 @@ namespace Aetherweave
 
         /// <summary>A soft teardrop flame (64 × 128, made once): white-hot core → yellow → orange toward the edges,
         /// alpha fading softly at the sides, the round foot and the pointed tip.</summary>
+        /// <summary>0 below e0, 1 above e1, a smooth S between (GLSL smoothstep).</summary>
+        static float Edge(float e0, float e1, float x)
+        {
+            float u = Mathf.Clamp01((x - e0) / (e1 - e0));
+            return u * u * (3f - 2f * u);
+        }
+
         static Texture2D FlameTexture()
         {
             if (flameTex != null) return flameTex;
@@ -667,9 +674,11 @@ namespace Aetherweave
                 {
                     float u = ((x + 0.5f) / W) * 2f - 1f;
                     float d = r > 0.001f ? Mathf.Abs(u) / r : 9f;   // 0 centre line .. 1 the flame's edge
-                    float a = 1f - Mathf.SmoothStep(0.25f, 1f, d);
-                    a *= Mathf.SmoothStep(0f, 0.12f, v);                       // soft foot
-                    a *= 1f - Mathf.SmoothStep(0.8f, 1f, v);                  // soft tip
+                    // Edge() is the shader-style smoothstep; Unity's Mathf.SmoothStep(from, to, t) blends from..to
+                    // instead, which left the flames at about 2% alpha (owner screenshot, 22 Dec: no flames)
+                    float a = 1f - Edge(0.25f, 1f, d);
+                    a *= Edge(0f, 0.12f, v);                       // soft foot
+                    a *= 1f - Edge(0.8f, 1f, v);                  // soft tip
                     // heat: high in the middle of the bulb, falling toward the edges and the tip
                     float heat = Mathf.Clamp01((1f - d) * 1.3f - Mathf.Max(0f, v - 0.25f) * 0.9f);
                     var c = heat > 0.5f ? Color.Lerp(yel, hot, (heat - 0.5f) * 2f) : Color.Lerp(org, yel, heat * 2f);
