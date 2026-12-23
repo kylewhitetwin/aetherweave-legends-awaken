@@ -3,8 +3,7 @@ using UnityEngine;
 
 namespace Aetherweave
 {
-    /// <summary>Root of all game content. Lives at Resources/GameDatabase.asset.</summary>
-    [CreateAssetMenu(menuName = "Aetherweave/Game Database", fileName = "GameDatabase")]
+    /// <summary>A gift code the player can redeem (Account.cs): what it gives and how much.</summary>
     [System.Serializable]
     public class RedeemCode
     {
@@ -13,6 +12,8 @@ namespace Aetherweave
         public int amount = 100;
     }
 
+    /// <summary>Root of all game content. Lives at Resources/GameDatabase.asset.</summary>
+    [CreateAssetMenu(menuName = "Aetherweave/Game Database", fileName = "GameDatabase")]
     public class GameDatabase : ScriptableObject
     {
         [Tooltip("Mail delivered once to every save (edit in Aetherweave > Labs > Mail Lab).")]
