@@ -1,0 +1,304 @@
+{
+ "Assets/Aetherweave/Art/FullBody/durgan.png": [
+  [
+   678,
+   1726
+  ]
+ ],
+ "Assets/Aetherweave/Art/FullBody/thane.png": [
+  [
+   483,
+   1616
+  ]
+ ],
+ "Assets/Aetherweave/Art/FullBody/griff.png": [
+  [
+   316,
+   1571
+  ],
+  [
+   394,
+   1572
+  ],
+  [
+   476,
+   1575
+  ]
+ ],
+ "Assets/Aetherweave/Art/FullBody/corin.png": [
+  [
+   497,
+   1743
+  ]
+ ],
+ "Assets/Aetherweave/Art/FullBody/marrek.png": [
+  [
+   306,
+   509
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Costumes/Full/corin_sun-festival-medic.png": [
+  [
+   474,
+   1743
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Costumes/Full/thane_winter-warden.png": [
+  [
+   436,
+   1618
+  ],
+  [
+   520,
+   1622
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Costumes/Full/durgan_pirate-marauder.png": [
+  [
+   687,
+   1752
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Costumes/Full/thane_sun-temple-elder.png": [
+  [
+   491,
+   1627
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Costumes/Full/caelum_winter-waltz-sovereign.png": [
+  [
+   789,
+   1847
+  ],
+  [
+   487,
+   1883
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Costumes/Full/griff_punk-riot.png": [
+  [
+   341,
+   1577
+  ],
+  [
+   374,
+   1576
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Sides/garrick_bust_r.png": [
+  [
+   41,
+   358
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Sides/caelum_bust_r.png": [
+  [
+   516,
+   428
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Sides/reyn_bust_l.png": [
+  [
+   441,
+   225
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Sides/reyn_full_l.png": [
+  [
+   59,
+   614
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Sides/ishan_bust_r.png": [
+  [
+   173,
+   142
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Sides/garrick_full_r.png": [
+  [
+   141,
+   34
+  ],
+  [
+   108,
+   66
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Sides/corin_bust_r.png": [
+  [
+   93,
+   182
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Portraits/servant_rabbit_man.png": [
+  [
+   674,
+   602
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Portraits/noblewoman_macaw.png": [
+  [
+   589,
+   279
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Portraits/adult_peccary_man.png": [
+  [
+   331,
+   67
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Portraits/servant_rabbit_woman.png": [
+  [
+   418,
+   316
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Portraits/adult_kinkajou_man.png": [
+  [
+   518,
+   490
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Portraits/servant_deer_man.png": [
+  [
+   613,
+   362
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Portraits/servant_rabbit_boy.png": [
+  [
+   463,
+   586
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Portraits/servant_deer_girl.png": [
+  [
+   612,
+   300
+  ],
+  [
+   154,
+   328
+  ],
+  [
+   654,
+   427
+  ],
+  [
+   163,
+   503
+  ],
+  [
+   606,
+   484
+  ],
+  [
+   218,
+   578
+  ],
+  [
+   631,
+   601
+  ],
+  [
+   196,
+   633
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Portraits/servant_xolo_girl.png": [
+  [
+   203,
+   389
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Full/farmer_deer.png": [
+  [
+   467,
+   60
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Full/soldier_coyote.png": [
+  [
+   290,
+   754
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Full/adult_peccary_man.png": [
+  [
+   355,
+   46
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Full/servant_deer_woman.png": [
+  [
+   54,
+   154
+  ],
+  [
+   49,
+   223
+  ],
+  [
+   338,
+   266
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Full/servant_rabbit_woman.png": [
+  [
+   84,
+   675
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Full/servant_xolo_man.png": [
+  [
+   212,
+   100
+  ],
+  [
+   514,
+   304
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Full/nobleman_macaw.png": [
+  [
+   491,
+   1209
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Full/adult_kinkajou_man.png": [
+  [
+   513,
+   343
+  ],
+  [
+   676,
+   797
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Full/servant_rabbit_boy.png": [
+  [
+   368,
+   580
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Full/servant_deer_girl.png": [
+  [
+   117,
+   351
+  ],
+  [
+   135,
+   521
+  ],
+  [
+   161,
+   551
+  ],
+  [
+   197,
+   585
+  ]
+ ]
+}
