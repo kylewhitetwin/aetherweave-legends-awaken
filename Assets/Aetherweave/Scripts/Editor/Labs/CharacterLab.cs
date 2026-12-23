@@ -157,7 +157,7 @@ namespace Aetherweave.EditorTools
         {
             EditorGUILayout.HelpBox("Drop any PNG or JPG into the project, then drag it here. Portrait art works best square (512x512 or larger) with the face in the upper middle. Battle sprite is optional; costumes can either recolour the portrait with a tint or replace it with new art.", MessageType.None);
             Props("portrait", "battleSprite");
-            if (selected.portrait != null && GUILayout.Button("Make portrait art ready (Read/Write, uncompressed)", GUILayout.Width(360)))
+            if (selected.portrait != null && GUILayout.Button("Make portrait art ready (sprite, compressed)", GUILayout.Width(360)))
             {
                 AetherweaveImporter.MakePortraitReady(selected.portrait);
                 AetherweaveImporter.MakePortraitReady(selected.battleSprite);
@@ -175,11 +175,7 @@ namespace Aetherweave.EditorTools
             }
             EditorGUILayout.EndHorizontal();
             Props("costumes");
-            foreach (var c in selected.costumes) if (c.portrait != null && !c.portrait.texture.isReadable)
-                {
-                    EditorGUILayout.HelpBox("Costume art " + c.portrait.name + " is not readable; its edges won't fade in the story player.", MessageType.Warning);
-                    if (GUILayout.Button("Fix " + c.portrait.name)) AetherweaveImporter.MakePortraitReady(c.portrait);
-                }
+            // costume art no longer needs Read/Write: the portrait fade reads it through the GPU (22 Dec)
         }
 
         void StatsTab()

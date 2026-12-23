@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEditor.Build;
@@ -220,6 +221,40 @@ namespace Aetherweave.EditorTools
             }
         }
 
+        /// <summary>What went into the build, by folder and the 80 biggest assets (sizes as packed, before the APK's zip).
+        /// Written next to the APK so size problems can be read from any session.</summary>
+        static void WriteSizeReport(BuildReport report, string file, double fileMb)
+        {
+            try
+            {
+                var byAsset = new Dictionary<string, ulong>();
+                foreach (var pa in report.packedAssets)
+                    foreach (var c in pa.contents)
+                    {
+                        string k = string.IsNullOrEmpty(c.sourceAssetPath) ? "(built-in)" : c.sourceAssetPath;
+                        ulong v; byAsset.TryGetValue(k, out v); byAsset[k] = v + c.packedSize;
+                    }
+                var byFolder = new Dictionary<string, ulong>();
+                foreach (var kv in byAsset)
+                {
+                    var parts = kv.Key.Split('/');
+                    string f = string.Join("/", parts, 0, Math.Min(parts.Length - 1, 4));
+                    if (f.Length == 0) f = kv.Key;
+                    ulong v; byFolder.TryGetValue(f, out v); byFolder[f] = v + kv.Value;
+                }
+                var sb = new System.Text.StringBuilder();
+                sb.AppendLine("APK file " + fileMb.ToString("0.0") + " MB; unpacked total " + (report.summary.totalSize / 1048576.0).ToString("0.0") + " MB");
+                sb.AppendLine(); sb.AppendLine("By folder (MB, unpacked):");
+                var folders = new List<KeyValuePair<string, ulong>>(byFolder); folders.Sort((x, y) => y.Value.CompareTo(x.Value));
+                foreach (var kv in folders) if (kv.Value > 1048576) sb.AppendLine((kv.Value / 1048576.0).ToString("0.0").PadLeft(9) + "  " + kv.Key);
+                sb.AppendLine(); sb.AppendLine("Biggest assets (MB, unpacked):");
+                var assets = new List<KeyValuePair<string, ulong>>(byAsset); assets.Sort((x, y) => y.Value.CompareTo(x.Value));
+                for (int i = 0; i < assets.Count && i < 80; i++) sb.AppendLine((assets[i].Value / 1048576.0).ToString("0.00").PadLeft(9) + "  " + assets[i].Key);
+                File.WriteAllText(file, sb.ToString());
+            }
+            catch (Exception e) { Debug.LogWarning("Aetherweave: size report not written: " + e.Message); }
+        }
+
         static void BuildNow(bool withPrivate)
         {
             ApplySettings();
@@ -237,11 +272,14 @@ namespace Aetherweave.EditorTools
             var summary = report.summary;
             if (summary.result == BuildResult.Succeeded)
             {
+                // the dialog's figure is Unity's total before the APK's zip; the file on disk is the real download size
                 double mb = summary.totalSize / (1024.0 * 1024.0);
-                Debug.Log("Aetherweave: APK built at " + Path.GetFullPath(path) + " (" + mb.ToString("0.0") + " MB)");
+                double fileMb = File.Exists(path) ? new FileInfo(path).Length / (1024.0 * 1024.0) : 0;
+                Debug.Log("Aetherweave: APK built at " + Path.GetFullPath(path) + " (" + fileMb.ToString("0.0") + " MB file, " + mb.ToString("0.0") + " MB unpacked)");
+                WriteSizeReport(report, path + ".sizes.txt", fileMb);
                 EditorUtility.RevealInFinder(path);
                 EditorUtility.DisplayDialog("APK built",
-                    path + "\n" + mb.ToString("0.0") + " MB\n\n" +
+                    path + "\n" + fileMb.ToString("0.0") + " MB (" + mb.ToString("0.0") + " MB unpacked)\nSizes: " + Path.GetFileName(path) + ".sizes.txt\n\n" +
                     "Copy it to your phone and open it to install (allow installs from unknown sources when asked).", "OK");
             }
             else

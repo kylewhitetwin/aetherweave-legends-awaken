@@ -1,9 +1,12 @@
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
 namespace Aetherweave.EditorTools
 {
-    /// <summary>Import rules for game art: sprites everywhere; portraits readable and uncompressed so the game can fade their edges.</summary>
+    /// <summary>Import rules for game art: sprites everywhere, compressed for the phone. (Portraits used to be readable and
+    /// uncompressed so the game could fade their edges; since 22 Dec the fade copies them through the GPU instead, which took
+    /// hundreds of MB off the APK.)</summary>
     public class AetherweaveImporter : AssetPostprocessor
     {
         public const string ArtRoot = "Assets/Aetherweave/Art";
@@ -152,9 +155,13 @@ namespace Aetherweave.EditorTools
             ApplySettings(ti, assetPath);
         }
 
-        public static bool NeedsReadable(string path)
+        /// <summary>No game art needs Read/Write any more (the portrait fade reads through the GPU). Kept for callers.</summary>
+        public static bool NeedsReadable(string path) { return false; }
+
+        /// <summary>Portraits, battle art, enemy and costume portraits: the menus show them at most this size.</summary>
+        static bool IsPortraitArt(string path)
         {
-            if (path.Contains("/Costumes/Full/") || path.Contains("/Costumes/Sheets/")) return false;   // big pictures stay compressed
+            if (path.Contains("/Costumes/Full/") || path.Contains("/Costumes/Sheets/")) return false;
             return path.Contains("/Portraits/") || path.Contains("/BattleArt/") || path.Contains("/Enemies/") || path.Contains("/Costumes/");
         }
 
@@ -173,27 +180,57 @@ namespace Aetherweave.EditorTools
             ti.spriteImportMode = SpriteImportMode.Single;
             ti.mipmapEnabled = false;
             ti.alphaIsTransparency = true;
-            if (NeedsReadable(path))
-            {
-                ti.isReadable = true;
-                ti.textureCompression = TextureImporterCompression.Uncompressed;
-                ti.maxTextureSize = 1024;
-            }
-            else ti.maxTextureSize = path.StartsWith(FarmRoot) ? 256 : path.StartsWith(GalleryRoot) ? 4096 : path.StartsWith(CitizenRoot) || path.StartsWith(SideRoot) ? 1024 : 2048;   // reference sheets keep their detail
+            ti.isReadable = false;
+            ti.textureCompression = TextureImporterCompression.Compressed;
+            if (IsPortraitArt(path)) ti.maxTextureSize = 1024;
+            else ti.maxTextureSize = path.StartsWith(FarmRoot) ? 256 : path.StartsWith(GalleryRoot) ? 2048 : path.StartsWith(CitizenRoot) || path.StartsWith(SideRoot) ? 1024 : 2048;   // reference sheets 2048 (were 4096; APK size, 22 Dec)
         }
 
-        /// <summary>Makes any sprite usable as a faded portrait (Read/Write on, uncompressed). Used by the Character Lab.</summary>
+        /// <summary>Makes any picture usable as a portrait: a sprite, compressed. Used by the Character and Monster Labs.</summary>
         public static void MakePortraitReady(Sprite s)
         {
             if (s == null) return;
             string path = AssetDatabase.GetAssetPath(s);
             var ti = AssetImporter.GetAtPath(path) as TextureImporter;
             if (ti == null) return;
-            if (ti.textureType == TextureImporterType.Sprite && ti.isReadable && ti.textureCompression == TextureImporterCompression.Uncompressed) return;
+            if (ti.textureType == TextureImporterType.Sprite && !ti.isReadable && ti.textureCompression != TextureImporterCompression.Uncompressed) return;
             ti.textureType = TextureImporterType.Sprite;
-            ti.isReadable = true;
-            ti.textureCompression = TextureImporterCompression.Uncompressed;
+            ti.isReadable = false;
+            ti.textureCompression = TextureImporterCompression.Compressed;
             ti.SaveAndReimport();
+        }
+
+        /// <summary>Re-imports every game picture whose settings are out of date with these rules (APK size pass, 22 Dec:
+        /// portraits were readable and uncompressed, reference sheets 4096). Safe to run again; only changed pictures re-import.</summary>
+        [MenuItem("Aetherweave/Android/Reapply Art Import Settings")]
+        public static void ReapplyArtSettings()
+        {
+            var roots = new[] { ArtRoot, GalleryRoot, CastRoot, CostumeRoot, CitizenRoot, SideRoot, FarmRoot }.Where(AssetDatabase.IsValidFolder).ToArray();
+            var guids = AssetDatabase.FindAssets("t:Texture2D", roots);
+            var stale = new System.Collections.Generic.List<string>();
+            foreach (var g in guids)
+            {
+                string p = AssetDatabase.GUIDToAssetPath(g);
+                var ti = AssetImporter.GetAtPath(p) as TextureImporter;
+                if (ti == null || p.Contains("/AppIcon/")) continue;
+                int max = IsPortraitArt(p) ? 1024 : p.StartsWith(GalleryRoot) ? 2048 : ti.maxTextureSize;
+                if (ti.isReadable || ti.textureCompression == TextureImporterCompression.Uncompressed || ti.maxTextureSize > max) stale.Add(p);
+            }
+            if (stale.Count == 0) { EditorUtility.DisplayDialog("Art import settings", "All " + guids.Length + " pictures are up to date.", "OK"); return; }
+            try
+            {
+                AssetDatabase.StartAssetEditing();
+                for (int i = 0; i < stale.Count; i++)
+                {
+                    if (EditorUtility.DisplayCancelableProgressBar("Art import settings", stale[i], i / (float)stale.Count)) break;
+                    var ti = (TextureImporter)AssetImporter.GetAtPath(stale[i]);
+                    ApplySettings(ti, stale[i]);
+                    ti.SaveAndReimport();
+                }
+            }
+            finally { AssetDatabase.StopAssetEditing(); EditorUtility.ClearProgressBar(); }
+            Debug.Log("Aetherweave: re-imported " + stale.Count + " pictures with the phone settings (compressed, not readable).");
+            EditorUtility.DisplayDialog("Art import settings", "Re-imported " + stale.Count + " pictures (compressed, not readable). Build the APK again to see the new size.", "OK");
         }
     }
 }

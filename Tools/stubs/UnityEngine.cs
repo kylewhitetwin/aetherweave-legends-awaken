@@ -56,7 +56,8 @@ public static class Input{ public static int touchCount; public static Touch Get
 public enum KeyCode{None,Space,Return,Escape,Alpha1,Alpha2,Alpha3, Alpha4,P,A,KeypadEnter,D,LeftArrow,RightArrow,W,S,E,UpArrow,DownArrow,LeftShift,RightShift}
 public class Texture:Object{ public int anisoLevel;  public int width,height; public FilterMode filterMode; public TextureWrapMode wrapMode; }
 public enum RenderTextureFormat{ARGB32=0,Default=7}
-public class RenderTexture:Texture{ public static RenderTexture active; public static RenderTexture GetTemporary(int w,int h){return null;} public static void ReleaseTemporary(RenderTexture r){} public RenderTexture(int w,int h,int d){} public RenderTexture(int w,int h,int d,RenderTextureFormat f){} public bool Create(){return true;} public void Release(){} }
+public enum RenderTextureReadWrite{Default,Linear,sRGB}
+public class RenderTexture:Texture{ public static RenderTexture active; public static RenderTexture GetTemporary(int w,int h){return null;} public static RenderTexture GetTemporary(int w,int h,int d,RenderTextureFormat f,RenderTextureReadWrite rw){return null;} public static void ReleaseTemporary(RenderTexture r){} public RenderTexture(int w,int h,int d){} public RenderTexture(int w,int h,int d,RenderTextureFormat f){} public bool Create(){return true;} public void Release(){} }
 public enum FilterMode{Point,Bilinear,Trilinear}
 public enum TextureWrapMode{Repeat,Clamp}
 public enum TextureFormat{RGBA32=4,ARGB32=5,RGB24=3,Alpha8=1}

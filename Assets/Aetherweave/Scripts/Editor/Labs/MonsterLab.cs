@@ -187,7 +187,7 @@ namespace Aetherweave.EditorTools
             if (e.portrait != null && !e.IsHeroBoss)
             {
                 var ti = AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(e.portrait)) as TextureImporter;
-                if (ti != null && !ti.isReadable && GUILayout.Button("Make portrait ready for the game (Read/Write on)")) AetherweaveImporter.MakePortraitReady(e.portrait);
+                if (ti != null && ti.textureType != TextureImporterType.Sprite && GUILayout.Button("Make portrait ready for the game (sprite, compressed)")) AetherweaveImporter.MakePortraitReady(e.portrait);
             }
 
             LabUtil.Header("Appears in");

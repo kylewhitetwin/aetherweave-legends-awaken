@@ -817,19 +817,21 @@ namespace Aetherweave
         static readonly Dictionary<Sprite, Texture2D> fadeCache = new Dictionary<Sprite, Texture2D>();
 
         /// <summary>A copy of the sprite with a soft radial fade, used for companion, story and cut-in art.
-        /// Needs Read/Write enabled on the texture; otherwise returns the plain texture.</summary>
+        /// Portraits are compressed and not readable (APK size, 22 Dec): their pixels are copied through the GPU once
+        /// (<see cref="ReadPixelsViaGpu"/>), then cached. Returns the plain texture if even that fails.</summary>
         public static Texture Faded(Sprite s)
         {
             if (s == null) return null;
             Texture2D cached;
             if (fadeCache.TryGetValue(s, out cached) && cached != null) return cached;
             var src = s.texture;
-            if (src == null || !src.isReadable) return src;
+            if (src == null) return src;
             var r = s.textureRect;
             int w = (int)r.width, h = (int)r.height;
-            Color[] px;
-            try { px = src.GetPixels((int)r.x, (int)r.y, w, h); }
-            catch (Exception) { return src; }
+            Color[] px = null;
+            if (src.isReadable) { try { px = src.GetPixels((int)r.x, (int)r.y, w, h); } catch (Exception) { px = null; } }
+            if (px == null) px = ReadPixelsViaGpu(src, (int)r.x, (int)r.y, w, h);
+            if (px == null) return src;
             for (int y = 0; y < h; y++)
                 for (int x = 0; x < w; x++)
                 {
@@ -844,6 +846,32 @@ namespace Aetherweave
             tex.SetPixels(px); tex.Apply();
             fadeCache[s] = tex;
             return tex;
+        }
+
+        /// <summary>The pixels of part of any texture, compressed or not: drawn into a temporary render texture and
+        /// read back. Null if the GPU copy fails.</summary>
+        static Color[] ReadPixelsViaGpu(Texture2D src, int x, int y, int w, int h)
+        {
+            RenderTexture rt = null;
+            var prev = RenderTexture.active;
+            try
+            {
+                rt = RenderTexture.GetTemporary(src.width, src.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Default);
+                Graphics.Blit(src, rt);
+                RenderTexture.active = rt;
+                var copy = new Texture2D(w, h, TextureFormat.RGBA32, false);
+                copy.ReadPixels(new Rect(x, y, w, h), 0, 0);
+                copy.Apply();
+                var px = copy.GetPixels();
+                UnityEngine.Object.Destroy(copy);
+                return px;
+            }
+            catch (Exception) { return null; }
+            finally
+            {
+                RenderTexture.active = prev;
+                if (rt != null) RenderTexture.ReleaseTemporary(rt);
+            }
         }
 
         public static RawImage FadedArt(Transform parent, Sprite s, Color tint)
