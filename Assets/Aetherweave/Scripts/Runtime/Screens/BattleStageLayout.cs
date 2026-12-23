@@ -52,6 +52,19 @@ namespace Aetherweave
         [Tooltip("A boss's depth.")]
         [Range(-4f, 6f)] public float bossDepth = 0.8f;
 
+        [Header("One fighter at a time")]
+        [Tooltip("A nudge for each hero, in team order (element 0 = the first hero in your team): X moves him right (positive) or left, Y further away (positive) or nearer. Added on top of the rows above.")]
+        public Vector2[] heroNudge = new Vector2[6];
+        [Tooltip("A nudge for each enemy, in the wave's order (element 0 = the first enemy): X right / left, Y further / nearer.")]
+        public Vector2[] enemyNudge = new Vector2[6];
+
+        /// <summary>The nudge for the i-th hero or enemy (zero when the list is shorter).</summary>
+        public Vector2 Nudge(bool hero, int i)
+        {
+            var a = hero ? heroNudge : enemyNudge;
+            return a != null && i >= 0 && i < a.Length ? a[i] : Vector2.zero;
+        }
+
         [Header("Field")]
         [Tooltip("The middle point both sides are laid out around (also where a hero goes for a centre-stage move).")]
         public Vector3 centre = new Vector3(0f, 0f, 0.7f);

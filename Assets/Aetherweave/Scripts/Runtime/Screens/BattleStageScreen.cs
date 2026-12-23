@@ -299,8 +299,8 @@ namespace Aetherweave
             var front = rows ? side.FindAll(o => !o.backRow) : side;
             var back = rows ? side.FindAll(o => o.backRow) : new List<BattleUnit>();
             var lay = BattleStageLayout.Current;   // Aetherweave > Labs > Battle Stage Layout (23 Dec)
-            LayRow(front, sign, lay.frontRow, 0f);
-            LayRow(back, sign, lay.backRow, lay.backRowDepth);
+            LayRow(front, sign, lay.frontRow, 0f, side);
+            LayRow(back, sign, lay.backRow, lay.backRowDepth, side);
         }
 
         static Vector3 Centre { get { return BattleStageLayout.Current.centre; } }
@@ -312,7 +312,7 @@ namespace Aetherweave
         // HeroShift 1.2 (22 Dec: the far back-row hero was cut off at the left edge) and Gap 1.5 (23 Dec: "Wider gaps") are
         // on the layout asset now (BattleStageLayout), with the rest of the positions.
 
-        void LayRow(List<BattleUnit> row, float sign, float baseX, float zShift)
+        void LayRow(List<BattleUnit> row, float sign, float baseX, float zShift, List<BattleUnit> side)
         {
             int n = row.Count;
             var lay = BattleStageLayout.Current;   // the numbers are on the layout asset now (were Gap 1.5, HeroShift 1.2, 0.45, boss 4.9 / 0.8)
@@ -324,7 +324,8 @@ namespace Aetherweave
                 if (u.isBoss) { x = sign * lay.bossX; z = lay.bossDepth; }
                 if (sign < 0f) { x += lay.heroShift; z += lay.heroDepth; }
                 else { x += lay.enemyShift; z += lay.enemyDepth; }
-                Add(u, new Vector3(x, 0f, z + zShift));
+                var nudge = lay.Nudge(sign < 0f, side.IndexOf(u));   // one fighter at a time, by his place in the team / wave
+                Add(u, new Vector3(x + nudge.x, 0f, z + zShift + nudge.y));
             }
         }
 
