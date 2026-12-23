@@ -1126,7 +1126,7 @@ namespace Aetherweave
                 var hs2 = Alive(heroes);
                 if (hs2.Count > 0)
                 {
-                    var t2 = t.dead ? PickTarget(hs2) : t;
+                    var t2 = (t.dead || t.possum) ? PickTarget(hs2) : t;   // a possum Lanu is left alone
                     ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = u, text = "Twin Strike" });
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
                     dealt = Hit(u, t2, e.traitPower, ev, e.effect);
@@ -1175,8 +1175,11 @@ namespace Aetherweave
             float p = cfg.bossSpecialPower;
             // a hero boss's special keeps its ultimate's row habit: a Sweep only reaches the front row, a Snipe the back row
             var bossRow = e.bossHero != null ? e.bossHero.ultRow : RowAttack.None;
-            if (bossRow == RowAttack.Sweep) hs = FrontRow(heroes);
-            else if (bossRow == RowAttack.Snipe && BackRow(heroes).Count > 0) hs = BackRow(heroes);
+            // a hero playing possum is left alone while anyone else stands
+            System.Func<List<BattleUnit>, List<BattleUnit>> up = l => { var np = l.FindAll(h => !h.possum); return np.Count > 0 ? np : l; };
+            hs = up(hs);
+            if (bossRow == RowAttack.Sweep) hs = up(FrontRow(heroes));
+            else if (bossRow == RowAttack.Snipe && BackRow(heroes).Count > 0) hs = up(BackRow(heroes));
             ev.Add(new BattleEvent { type = BattleEventType.BossSpecial, source = u, text = e.SpecialName, effect = fx, element = u.element });
             if (e.bossHero == null)
             {
@@ -1204,7 +1207,7 @@ namespace Aetherweave
                 case UltimateType.Frenzy:
                     for (int i = 0; i < 4; i++)
                     {
-                        var a = bossRow == RowAttack.Sweep ? FrontRow(heroes) : Alive(heroes);
+                        var a = up(bossRow == RowAttack.Sweep ? FrontRow(heroes) : Alive(heroes));
                         if (a.Count == 0 || u.dead) break;
                         ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
                         Hit(u, a[rng.Next(a.Count)], p * 0.6f, ev, fx);

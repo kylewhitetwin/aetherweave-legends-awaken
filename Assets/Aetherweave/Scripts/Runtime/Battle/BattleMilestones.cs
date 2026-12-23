@@ -65,9 +65,16 @@ namespace Aetherweave
             foreach (var t in heroes)
             {
                 if (t.dead || !M(t, "tezca", 2)) continue;
-                queue.Remove(t); queue.Insert(0, t);
                 Pop(t, MilestoneBook.Of("tezca").passive, pending);
                 foreach (var a in heroes) if (!a.dead && a.backRow == t.backRow) AddBuff(a, StatKind.SPD, 0.1f, pending, 2);
+                break;
+            }
+            // the round-1 speed passives (Nilo, Ishan, Tezca's row) count for round 1's order too, then Tezca goes first
+            queue.Sort((a, b) => b.Stat(StatKind.SPD).CompareTo(a.Stat(StatKind.SPD)));
+            foreach (var t in heroes)
+            {
+                if (t.dead || !M(t, "tezca", 2)) continue;
+                queue.Remove(t); queue.Insert(0, t);
                 break;
             }
         }
@@ -236,7 +243,7 @@ namespace Aetherweave
             foreach (var l in heroes) if (l != u && !l.dead && u.isHero && M(l, "lumen", 2)) { GainEnergy(l, 15f); Pop(l, MilestoneBook.Of("lumen").passive, ev); }
             if (M(u, "hector", 3)) u.taunt += 1;                                   // Squire's Oath: 1 turn longer
             if (M(u, "reyn", 3)) foreach (var f in Foes(u)) AddBuff(f, StatKind.ATK, -0.15f, ev, 2);
-            if (M(u, "jasper", 3)) foreach (var a in Allies(u)) { Count("guard", a, 1, true); }   // the party takes 15% less damage for 1 turn
+            if (M(u, "jasper", 3)) foreach (var a in Allies(u)) { Count("guard", a, 1, true); Count("guardAt", a, stamp, true); }   // the party takes 15% less damage for 1 turn
             if (M(u, "ozric", 3)) { foreach (var f in Foes(u)) AddBuff(f, StatKind.DEF, -0.2f, ev, 2); }
             if (M(u, "ozric", 2)) Linger(u);
             if (M(u, "corin", 2)) Tally(u);
@@ -452,7 +459,7 @@ namespace Aetherweave
         {
             if (u.markTurns > 0 && u.markStamp != stamp) u.markTurns--;
             if (u.thornsTurns > 0 && u.thornsStamp != stamp) u.thornsTurns--;
-            if (u.isHero && Get("guard", u) > 0) Count("guard", u, -1);
+            if (u.isHero && Get("guard", u) > 0 && Get("guardAt", u) != stamp) Count("guard", u, -1);   // not on the turn it was given
             PxEndTurn(u);
         }
 

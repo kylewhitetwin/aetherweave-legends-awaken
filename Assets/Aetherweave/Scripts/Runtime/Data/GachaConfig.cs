@@ -119,7 +119,7 @@ namespace Aetherweave
         /// <summary>In the standard summon pool: any pool hero that isn't limited, plus limited heroes whose featured banner has ended.</summary>
         public bool InStandard(CharacterData c)
         {
-            if (c == null || !c.inGachaPool) return false;
+            if (c == null || !c.inGachaPool || c.unreleased) return false;
             if (!c.limited) return true;
             foreach (var b in banners) if (b != null && b.featured5 == c && Ended(b)) return true;
             return false;

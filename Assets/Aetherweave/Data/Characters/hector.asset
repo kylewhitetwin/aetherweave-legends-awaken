@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Aetherweave.CharacterData
   id: hector
   displayName: Hector Vale
-  title: Gate Warden
+  title: Squire of the West Gate
   rarity: 3
   element: 2
   role: 1

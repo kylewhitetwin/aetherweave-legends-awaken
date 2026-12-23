@@ -284,6 +284,8 @@ namespace Aetherweave.EditorTools
             // files the private content took over (its "retire" list) leave the public folders
             foreach (var rp in privateRetire)
             {
+                // only files inside a hero folder: no blank entries, no "..", no top-level folders
+                if (string.IsNullOrEmpty(rp) || rp.Contains("..") || rp.Trim('/').IndexOf('/') < 0 || !Path.HasExtension(rp)) { Debug.LogWarning("Private retire list: skipped \"" + rp + "\""); continue; }
                 string rpath = Root + "/" + rp;
                 if (File.Exists(rpath) || AssetDatabase.IsValidFolder(rpath)) AssetDatabase.DeleteAsset(rpath);
             }
@@ -476,6 +478,8 @@ namespace Aetherweave.EditorTools
                             string fp = (dir + "/" + Path.GetFileName(dir) + "_" + k + ".mp3").Replace('\\', '/');
                             if (File.Exists(fp)) AssetDatabase.DeleteAsset(fp);
                         }
+                    // the squire Hector (v76) has no recordings yet: an older project's clips belong to his earlier voice
+                    if (db.contentVersion < 76 && AssetDatabase.IsValidFolder(vr + "/hector")) AssetDatabase.DeleteAsset(vr + "/hector");
                     AssetDatabase.ImportAsset(vr, ImportAssetOptions.ImportRecursive | ImportAssetOptions.ForceUpdate);
                 }
             }

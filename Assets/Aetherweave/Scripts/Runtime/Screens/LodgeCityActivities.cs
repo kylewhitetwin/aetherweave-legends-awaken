@@ -143,7 +143,7 @@ namespace Aetherweave
         {
             int h = DateTime.Now.Hour;
             if (h == routineHour) return;
-            bool first = routineHour < 0;
+            bool first = routineHour == -1;   // -2 means "an hour change is waiting to be applied"
             routineHour = h;
             if (first) return;
             foreach (var s in standees)

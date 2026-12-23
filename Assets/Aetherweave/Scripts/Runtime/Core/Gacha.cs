@@ -40,7 +40,7 @@ namespace Aetherweave
         {
             if (banner != null && banner.pool != null && banner.pool.Count > 0)
             {
-                var own = banner.pool.FindAll(c => c != null && c.rarity == rarity);
+                var own = banner.pool.FindAll(c => c != null && c.rarity == rarity && !c.unreleased);
                 if (own.Count > 0) return own;
             }
             return Pool(db, rarity);

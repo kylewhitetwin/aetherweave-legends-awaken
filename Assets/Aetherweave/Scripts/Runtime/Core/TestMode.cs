@@ -99,8 +99,9 @@ namespace Aetherweave
             foreach (var id in lent)
             {
                 s.heroes.RemoveAll(h => h != null && h.id == id);
-                s.team.Remove(id);
-                foreach (var p in s.presets) if (p != null) p.members.Remove(id);
+                // empty the slot in place: teams and presets are fixed 5-slot lists (front and back rows)
+                for (int i = 0; i < s.team.Count; i++) if (s.team[i] == id) s.team[i] = "";
+                foreach (var p in s.presets) if (p != null) for (int i = 0; i < p.members.Count; i++) if (p.members[i] == id) p.members[i] = "";
             }
             PlayerPrefs.DeleteKey(HeroesKey);
         }

@@ -44,7 +44,7 @@ namespace Aetherweave
         }
 
         /// <summary>
-        /// A line of dialogue. Heroes speak only their recorded lines (Core/VoiceLines.cs: tap lines and greetings); any other
+        /// A line of dialogue. Heroes speak only their recorded lines (Core/VoiceLines.cs: two tap lines, summon, battle cry, knockout, win); any other
         /// hero line stays silent so the caller shows the text blips. Townsfolk babble, about as long as the text takes to type.
         /// True when something is playing.
         /// </summary>

@@ -107,7 +107,7 @@ namespace Aetherweave
         void OnApplicationPause(bool paused)
         {
             if (Game.Save == null) return;
-            if (paused) PhoneNotify.ScheduleAll(); else PhoneNotify.Clear();
+            if (paused) { Game.Commit(); PhoneNotify.ScheduleAll(); } else PhoneNotify.Clear();
         }
 
         void OnApplicationQuit() { if (Game.Save != null) PhoneNotify.ScheduleAll(); }

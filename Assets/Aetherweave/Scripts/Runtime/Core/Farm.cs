@@ -502,9 +502,10 @@ namespace Aetherweave
                     float bonus = 1f;
                     foreach (var m in mods) bonus += m.bond;
                     int pts = Mathf.RoundToInt(p.hours * bonus);
-                    int room = 20 - BondToday(crew[i]);
+                    // the 20-a-day cap is per card (bond is shared by his forms)
+                    int room = 20 - BondToday(Game.Card(crew[i]));
                     pts = Mathf.Clamp(pts, 0, room);
-                    if (pts > 0) { AddBondToday(crew[i], pts); Game.AddBond(crew[i], pts); }
+                    if (pts > 0) { AddBondToday(Game.Card(crew[i]), pts); Game.AddBond(crew[i], pts); }
                 }
                 haul.plots++;
                 string crop = p.crop;
@@ -519,7 +520,7 @@ namespace Aetherweave
         static string RareRoll() { string[] r = { "cacao", "maguey", "metz" }; return r[Random.Range(0, r.Length)]; }
         static string CommonRoll() { string[] r = { "maize", "beans", "squash", "chili", "tule" }; return r[Random.Range(0, r.Length)]; }
 
-        static string Today { get { return DateTime.Now.ToString("yyyy-MM-dd"); } }
+        static string Today { get { return DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture); } }
         static void ResetBondDay() { if (S.farmBondDay != Today) { S.farmBondDay = Today; S.farmBondToday.Clear(); } }
         static int BondToday(string id) { foreach (var p in S.farmBondToday) if (p.id == id) return p.count; return 0; }
         static void AddBondToday(string id, int n)

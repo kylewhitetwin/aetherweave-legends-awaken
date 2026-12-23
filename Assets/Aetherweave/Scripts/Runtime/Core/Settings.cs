@@ -181,6 +181,8 @@ namespace Aetherweave
                 {
                     var s = JsonUtility.FromJson<SaveData>(reader.ReadToEnd());
                     if (s == null || s.heroes == null || s.heroes.Count == 0) { error = "The backup code is damaged or incomplete."; return null; }
+                    // an older save format would start a new game on load and lose both saves
+                    if (!Game.IsCurrentFormat(s)) { error = "That backup is from an older version of the game and can't be restored."; return null; }
                     return s;
                 }
             }

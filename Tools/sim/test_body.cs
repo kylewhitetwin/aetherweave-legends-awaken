@@ -895,7 +895,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   if(Game.Owned("pip")==null) S4.heroes.Add(new HeroSave{id="pip"});
   var hh=Game.Owned("bram"); int b0=hh.bond, p0=hh.bondPoints; hh.bond=0; hh.bondPoints=0;
   var hp=Game.Owned("pip"); int pb0=hp.bond, pp0=hp.bondPoints; hp.bond=0; hp.bondPoints=0;
-  Check(CH["pip"].child && CH["rowan"].child && CH["tezca"].child && CH["tezca_prince"].child && CH["hector"].child && !CH["bram"].child,"the children are Pip, Linden, Tezca, the prince and Hector");
+  Check(CH["pip"].child && CH["rowan"].child && CH["tezca"].child && CH["tezca_prince"].child && CH["hector"].child && CH["tzayul"].child && !CH["bram"].child,"the children are Pip, Linden, Tezca, the prince, Hector and Tzayul");
   Game.AddBond("bram",500); Check(hh.bond==5,"bond: 500 points reach Bond 5 ("+hh.bond+")");
   Check(!Game.AddBond("bram",999) && hh.bond==5 && Game.BondCap("bram")==5,"bond: Act 1 stops everyone at 5");
   S4.cleared.Add(db.act2StartsAfter);

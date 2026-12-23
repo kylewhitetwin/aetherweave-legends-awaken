@@ -3384,7 +3384,7 @@ namespace Aetherweave
                       : s.c.id == "garrick" && InGarrickForge(s.root.position) ? LodgeLines.GarrickForge
                       : s.c.id == "durgan" && InCarvingYard(s.root.position) ? LodgeLines.DurganYard
                       : s.c.id == "marrek" && InMarrekHome(s.root.position) ? LodgeLines.MarrekHome
-                      : LodgeLines.Bath.ContainsKey(Game.Card(s.c.id)) && BathingNow(s.c.id) && InGreatBathhouse(s.root.position) ? LodgeLines.Bath[Game.Card(s.c.id)]
+                      : LodgeLines.Bath.ContainsKey(Game.Card(s.c.id)) && !IsYounger(s.c.id) && BathingNow(s.c.id) && InGreatBathhouse(s.root.position) ? LodgeLines.Bath[Game.Card(s.c.id)]
                       : s.c.id == "kesh" && InGreatBathhouse(s.root.position) ? LodgeLines.KeshBath
                       : s.c.id == "durgan" && InGreatBathhouse(s.root.position) ? LodgeLines.DurganBath
                       : s.c.id == "kael" && InKaelSalle(s.root.position) ? LodgeLines.KaelSalle

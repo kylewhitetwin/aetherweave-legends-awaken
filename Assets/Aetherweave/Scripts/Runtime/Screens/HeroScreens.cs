@@ -941,11 +941,11 @@ namespace Aetherweave
             {
                 bool got = bond >= i + 1, closed = i + 1 > cap;
                 string line = (got ? "<color=#" + ok + ">✓</color> " : "    ") + "<b>Bond " + (i + 1) + "</b>   " + (i == bondRewards.Length - 1 ? bondRewards[i].Replace("+3%", "+" + Mathf.RoundToInt(Game.DB.battle.bond10Bonus * 100) + "%") : bondRewards[i]);
-                if (closed && i + 1 == cap + 1) line += "   <size=19>(opens in Act 2)</size>";
+                if (closed && i + 1 == cap + 1) line += c.child ? "   <size=19>(not yet)</size>" : "   <size=19>(opens in Act 2)</size>";
                 var t = UI.Text(card.transform, line, 22, got ? UI.Ink : UI.Mute, TextAnchor.MiddleLeft);
                 t.gameObject.AddComponent<LayoutElement>().preferredHeight = 34;
             }
-            var foot = UI.Text(card.transform, c.child ? c.ShortName + "'s bond stops at 5; his story goes on in Act 2." : "New voice lines, hangouts and room items arrive with updates.", 19, UI.Mute, TextAnchor.MiddleLeft);
+            var foot = UI.Text(card.transform, c.child ? "Bond 5 is as far as " + c.ShortName + " goes for now." : "New voice lines, hangouts and room items arrive with updates.", 19, UI.Mute, TextAnchor.MiddleLeft);
             foot.gameObject.AddComponent<LayoutElement>().preferredHeight = 30;
         }
 
