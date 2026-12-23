@@ -27,6 +27,10 @@ namespace Aetherweave
 
         RectTransform railPill;   // the currencies, top right, while the rail is on
 
+        /// <summary>How far down the currency pill reaches at the top-right corner (0 with the top bar): screens whose
+        /// right column starts at the very top move it down this much (owner screenshots, 23 Dec: Armory, Market).</summary>
+        public static float PillClear { get { return LayoutBeta ? (UI.Phone ? 100f : 68f) : 0f; } }
+
         /// <summary>Where a currency's tip sits and stays inside.</summary>
         RectTransform TipHost { get { return railPill != null ? canvasRoot : topBar; } }
 

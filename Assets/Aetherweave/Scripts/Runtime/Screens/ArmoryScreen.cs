@@ -72,7 +72,7 @@ namespace Aetherweave
             // ---------- right: the selected weapon, then the embers and the shop ----------
             var right = UI.Node("Right", root);
             right.anchorMin = new Vector2(1, 0); right.anchorMax = new Vector2(1, 1); right.pivot = new Vector2(1, 0.5f);
-            right.offsetMin = new Vector2(-860, 30); right.offsetMax = new Vector2(-40, -30);
+            right.offsetMin = new Vector2(-860, 30); right.offsetMax = new Vector2(-40, -30 - GameRoot.PillClear);   // clear of the currency pill (Layout Beta)
             UI.VLayout(right, 14);
             BuildDetail(right);
             BuildEmbers(right, s, cfg);
@@ -237,7 +237,7 @@ namespace Aetherweave
 
             var right = UI.Node("Right", root);
             right.anchorMin = new Vector2(1, 0); right.anchorMax = new Vector2(1, 1); right.pivot = new Vector2(1, 0.5f);
-            right.offsetMin = new Vector2(-860, 30); right.offsetMax = new Vector2(-40, -30);
+            right.offsetMin = new Vector2(-860, 30); right.offsetMax = new Vector2(-40, -30 - GameRoot.PillClear);   // clear of the currency pill (Layout Beta)
             UI.VLayout(right, 14);
             RelicDetail(right, cfg);
             BuildEmbers(right, s, cfg);

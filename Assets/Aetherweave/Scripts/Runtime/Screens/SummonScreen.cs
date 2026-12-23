@@ -168,10 +168,10 @@ namespace Aetherweave
             }
             GachaSequence.Shrine(art);
             var pr = Widgets.Row(left, 80, 18);
-            var one = UI.Button(pr, "Summon ×1\n<size=20>" + PriceLabel(1) + "</size>", () => Pull(b, 1), BtnStyle.Dark, 28);
+            var one = UI.Button(pr, "Summon ×1\n<size=18>" + PriceLabel(1) + "</size>", () => Pull(b, 1), BtnStyle.Dark, 28);
             UI.Size(one, 260, 80); Fit(one);
             one.interactable = Game.CanAffordPulls(1);
-            var ten = UI.Button(pr, "Summon ×" + cfg.multiPullCount + "\n<size=20>" + PriceLabel(cfg.multiPullCount) + "</size>", () => Pull(b, cfg.multiPullCount), BtnStyle.Teal, 28); // aether: the summon
+            var ten = UI.Button(pr, "Summon ×" + cfg.multiPullCount + "\n<size=18>" + PriceLabel(cfg.multiPullCount) + "</size>", () => Pull(b, cfg.multiPullCount), BtnStyle.Teal, 28); // aether: the summon
             UI.Size(ten, 260, 80); Fit(ten);
             ten.interactable = Game.CanAffordPulls(cfg.multiPullCount);
             var wishNow = b.featured5 == null && !b.limited ? Gacha.WishHero(Game.DB, p) : null;
@@ -560,7 +560,7 @@ namespace Aetherweave
 
         static string PriceLabel(int n)
         {
-            if (Game.UsesTickets(n)) return n + " ticket" + (n > 1 ? "s" : "") + " (" + Game.Save.tickets + " owned)";
+            if (Game.UsesTickets(n)) return n + " ticket" + (n > 1 ? "s" : "") + " (" + GameRoot.Short(Game.Save.tickets) + " owned)";   // short counts (999.9K) so the line fits the button (owner screenshot, 23 Dec)
             return (n * Game.DB.gacha.costPerPull).ToString("N0") + " gems";
         }
 

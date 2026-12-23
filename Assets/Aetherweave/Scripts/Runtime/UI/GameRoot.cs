@@ -509,6 +509,8 @@ namespace Aetherweave
                 testBadge = tb.rectTransform;
                 // owner screenshot: in the middle it covered the home speech bubble; now a small tag under the player plate
                 UI.Place(testBadge, new Vector2(0, 0), new Vector2(0, 0.5f), new Vector2(34, 0), new Vector2(150, 28));
+                // the side rail (Layout Beta): across the foot of the avatar tile, at the top of the rail
+                if (LayoutBeta) UI.Place(testBadge, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, UI.Phone ? -114 : -82), new Vector2(RailW - 16, 26));
                 tb.raycastTarget = false;
                 var tt = UI.Text(tb.transform, "TEST MODE", 16, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
                 UI.Fill(tt.rectTransform); tt.raycastTarget = false;

@@ -160,7 +160,7 @@ namespace Aetherweave
         {
             var right = UI.Node("Right", root);
             right.anchorMin = new Vector2(0, 0); right.anchorMax = new Vector2(1, 1);
-            right.offsetMin = new Vector2(500, 20); right.offsetMax = new Vector2(-30, -20);
+            right.offsetMin = new Vector2(500, 20); right.offsetMax = new Vector2(-30, -20 - GameRoot.PillClear);   // the tabs start under the currency pill (Layout Beta)
             var tabs = Widgets.Row(right, 62, 10);
             tabs.anchorMin = new Vector2(0, 1); tabs.anchorMax = new Vector2(1, 1); tabs.pivot = new Vector2(0.5f, 1);
             tabs.sizeDelta = new Vector2(0, 62); tabs.anchoredPosition = Vector2.zero;
