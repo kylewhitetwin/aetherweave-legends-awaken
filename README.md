@@ -24,7 +24,7 @@ Set the Game view to 16:9 (1920x1080 works best), or a wide phone size such as 2
 - **Chinampa Fields:** a farm that opens at 1-3. Heroes tend crops, the Kitchen cooks dishes that level heroes (they replace Wild Tonics), and the Market's Tianguis tab sells crops and buys seeds. The Shop is now the Market.
 - **Ascension milestones:** every hero gets a Skill upgrade, a named passive and an Ultimate upgrade as he ascends, shown on the Ascend tab from the start.
 - **Totems after full Ascension:** duplicates give spare Totems, which the Totem Hall trades for Summon Tickets, Fang Crystals and Honey Treats.
-- **Banners:** the standard banner is now Sunweaver Chronicle: Dawn Breaks.
+- **Banners:** the standard banner is now Sun Codex: Dawn Breaks.
 - **Removed:** 3rd Person Mode.
 - **Builds:** Build APK leaves out content that isn't public yet.
 
