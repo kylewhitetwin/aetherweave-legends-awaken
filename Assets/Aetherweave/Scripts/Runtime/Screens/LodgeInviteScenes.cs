@@ -2795,7 +2795,7 @@ namespace Aetherweave
                     "S:And the orders that day came from a prince younger than me and a foreigner who'd been in our city an hour. I followed them. I still don't know if that was courage or habit.",
                     "~You remind him the market held. That he held it.",
                     "N:...You've said that before. I'm starting to believe it.",
-                    "H:Out here, though, there's no gate. Just water and maize and you. I could get used to having nothing to guard.") },
+                    "H:Out here, though, there's no gate. Just water and maize and a friend. I could get used to having nothing to guard.") },
                 { "ball", Sc("hector",
                     "~Hector reads the rules carved into the court wall, all of them, twice.",
                     "S:You know this isn't just a game, Weaver? The ball is the sun. The court is the sky. Every time it goes through the ring, the sun survives another night.",
@@ -2820,7 +2820,7 @@ namespace Aetherweave
                     "N:Balam's son, though. And he looks at you like you hung the sun. Maybe that's why I worry. Someone has to.",
                     "~He goes quiet for a long time.",
                     "N:...But you sat with him on that ledge last week, didn't you. Asked him what he was afraid of. Nobody in the palace ever asks a prince that.",
-                    "H:He slept that night. First time in a month. I counted the stars and watched his window go dark. Sleep feels possible for me too, up here with you.") }
+                    "H:He slept that night. First time in a month. I counted the stars and watched his window go dark. Maybe I'll sleep tonight too.") }
             };
 
             d["finn"] = new Dictionary<string, HangLine[]>

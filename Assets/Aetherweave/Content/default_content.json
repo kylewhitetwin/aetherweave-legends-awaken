@@ -5896,8 +5896,8 @@
        "reply": "...Good answer. The best one, actually. Enter."
       },
       {
-       "text": "Weaver. Here to see you.",
-       "reply": "That is... not a standard reason. I'll allow it."
+       "text": "Weaver. Here to check on you.",
+       "reply": "Check on me? I'm the one on watch. ...I'll allow it."
       }
      ]
     },
@@ -5995,14 +5995,14 @@
       },
       {
        "text": "Why trust me with it?",
-       "reply": "Because a gate is only as good as who it lets in. And I want you in."
+       "reply": "Because a gate is only as good as who it lets in. And I trust you in."
       }
      ]
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He fastens the chain around your neck carefully."
+     "text": "He presses the key and its chain into your hand, very seriously."
     },
     {
      "kind": "Say",
@@ -10108,7 +10108,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Strange things keep appearing in the lodge. A pearl in Hector's boot. A violin string for Noct. A jar of honey on Brannoc's pillow.",
+     "text": "Strange things keep appearing in the lodge. A pearl in Hector's boot. A lute string for Noct. A jar of honey on Brannoc's pillow.",
      "choices": []
     },
     {
@@ -13879,7 +13879,7 @@
    "owner": "noct",
    "cls": "Afflictor",
    "any": false,
-   "bestFor": "Best for Noct: status chance and skill power make his paralyzing songs last longer.",
+   "bestFor": "Best for Noct: status chance and skill power make his sealing songs land and last.",
    "desc": "Noct's signature bone lute.",
    "pool": true,
    "icon": "wpn_sig_noct"

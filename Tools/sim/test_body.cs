@@ -926,4 +926,6 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(Game.Today==realToday,"clock: a clock more than 30 days behind is trusted again");
   SP.latestSeen=ls0;
   Check(SP.staminaUtc,"stamina: the save counts stamina in UTC"); }
+{ var noTrait=new List<string>(); foreach(var c in db.characters) if(c!=null && string.IsNullOrEmpty(c.formOf) && (Farm.TraitOf(c.id)==null || !Farm.Favourite.ContainsKey(Game.Card(c.id)))) noTrait.Add(c.id);
+  Check(noTrait.Count==0,"farm: every hero has a specialty and a favourite dish ("+string.Join(",",noTrait.ToArray())+")"); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

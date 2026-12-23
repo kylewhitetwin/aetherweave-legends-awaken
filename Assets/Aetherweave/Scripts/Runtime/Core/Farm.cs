@@ -88,6 +88,7 @@ namespace Aetherweave
             { "bartholomew", "milpa" }, { "thane", "milpa" }, { "hector", "milpa" }, { "corin", "milpa" },
             { "aurelian", "alegria" }, { "brannoc", "alegria" }, { "lumen", "alegria" }, { "pip", "alegria" }, { "jasper", "alegria" },
             { "kemmet", "atole" }, { "rowan", "atole" }, { "ishan", "atole" }, { "toma", "atole" },
+            { "tavi", "tamales" }, { "renzo", "milpa" }, { "nilo", "xocolatl" }, { "tzayul", "atole" }, { "breno", "chileatole" }, { "lanu", "metztea" }, { "pizo", "tamales" },
         };
 
         public static bool IsFavourite(string heroId, string dish) { string f; return (Favourite.TryGetValue(heroId ?? "", out f) || Favourite.TryGetValue(Game.Card(heroId) ?? "", out f)) && f == dish; }
@@ -161,6 +162,14 @@ namespace Aetherweave
             m = Crops_("Cacao +1", "cacao"); m.yield = 1; h = M("5% chance of a rare seed"); h.rareSeed = 0.05f; t["ozric"] = T(m, h, false);
             m = Crops_("Chili and amaranth +1", "chili", "amaranth"); m.yield = 1; h = El("Ember crops grow 15% faster", Element.Ember); h.speed = 0.15f; t["corin"] = T(m, h, true);
             m = Crops_("Maguey grows 25% faster", "maguey"); m.speed = 0.25f; h = Crops_("Maguey and chili +1", "maguey", "chili"); h.yield = 1; t["kesh"] = T(m, h, false);
+            // the seven newest heroes (owner-approved doc "Bug check follow-ups", 23 Dec): neighbours only
+            m = Crops_("Maize grows 25% faster", "maize"); m.speed = 0.25f; h = M("Grow 10% faster"); h.speed = 0.1f; t["tavi"] = T(m, h, false);
+            m = Crops_("Beans, squash and maize +1", "beans", "squash", "maize"); m.yield = 1; h = M("+1 harvest"); h.yield = 1; t["renzo"] = T(m, h, false);
+            m = Crops_("Marigold grows 25% faster", "marigold"); m.speed = 0.25f; h = M("Their crops sell for 10% more"); h.sellBonus = 0.1f; t["nilo"] = T(m, h, false);
+            m = Crops_("Amaranth +1, his plot gives 20% more bond", "amaranth"); m.yield = 1; m.bond = 0.2f; h = M("Their tenders get 30% more bond"); h.bond = 0.3f; t["tzayul"] = T(m, h, false);
+            m = M("20% chance his plot also gives a common seed"); m.commonSeed = 0.2f; h = M("15% chance of a common seed"); h.commonSeed = 0.15f; t["breno"] = T(m, h, false);
+            m = Crops_("Metzxochitl +2", "metz"); m.yield = 2; h = M("Grow 15% faster at night"); h.nightSpeed = 0.15f; t["lanu"] = T(m, h, false);
+            m = Crops_("Tule reeds and beans +1", "tule", "beans"); m.yield = 1; h = El("Tide crops +1", Element.Tide); h.yield = 1; t["pizo"] = T(m, h, false);
             return t;
         }
 
