@@ -126,12 +126,32 @@ namespace Aetherweave
             // every hero's spots and every outing's seats
             var sb = new StringBuilder();
             var failing = new List<Vector3>();
+            var detail = new List<string>();
             int bad = 0, checkedN = 0;
             System.Action<string, Vector3, bool> check = (what, p, needWalk) =>
             {
                 checkedN++;
                 int i = Nearest(p, n, colStart, ys, 0.45f);
                 string res = i < 0 ? "NO FLOOR or blocked by a wall" : !reach[i] && needWalk ? "can't be reached on foot" : null;
+                if (res != null && detail.Count < 40)
+                {
+                    // what the map saw there: each surface under the spot, and what crowds a body standing on it
+                    var dl = new StringBuilder("  " + what + ":");
+                    int kk = Physics.RaycastNonAlloc(new Vector3(p.x, ATop, p.z), Vector3.down, hits, ATop - ABottom + 0.1f, ~0, QueryTriggerInteraction.Ignore);
+                    for (int h = 0; h < kk; h++)
+                    {
+                        float y = hits[h].point.y;
+                        if (Mathf.Abs(y - p.y) > 1.2f) continue;
+                        dl.Append(" [" + hits[h].collider.name + " @" + y.ToString("0.00") + " n" + hits[h].normal.y.ToString("0.00"));
+                        var fp = new Vector3(p.x, y, p.z);
+                        int o2 = Physics.OverlapCapsuleNonAlloc(fp + Vector3.up * 0.33f, fp + Vector3.up * 1.45f, 0.27f, over, ~0, QueryTriggerInteraction.Ignore);
+                        for (int q = 0; q < o2; q++) dl.Append(" crowd:" + (over[q].transform.parent != null ? over[q].transform.parent.name + "/" : "") + over[q].name);
+                        int ni = Nearest(fp, n, colStart, ys, 0.45f);
+                        dl.Append(ni < 0 ? " nocell" : reach[ni] ? " walked" : " cell-not-walked");
+                        dl.Append("]");
+                    }
+                    detail.Add(dl.ToString());
+                }
                 if (res != null) { bad++; failing.Add(p); sb.AppendLine("  " + what + " at " + p.x.ToString("0.0") + ", " + p.y.ToString("0.0") + ", " + p.z.ToString("0.0") + ": " + res); }
             };
             foreach (var c in Game.DB.characters)
@@ -173,6 +193,8 @@ namespace Aetherweave
                 var q = crowderAt[top2[i].Key];
                 bl.AppendLine("  " + top2[i].Key + "  x" + top2[i].Value + "  at " + q.x.ToString("0.0") + ", " + q.y.ToString("0.0") + ", " + q.z.ToString("0.0"));
             }
+            bl.AppendLine("At each failing spot (surface hit, normal, what crowds a body there, and whether the map has it):");
+            foreach (var dline in detail) bl.AppendLine(dline);
             // the floor under a few failing spots, as the map saw it
             bl.AppendLine("Under the first failing spots (heights mapped in that column):");
             int shown = 0;
