@@ -1,0 +1,794 @@
+{
+ "Assets/Aetherweave/Art/Expressions/bartholomew_angry.png": [
+  [
+   471,
+   381
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/bartholomew_confused.png": [
+  [
+   480,
+   529
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/bartholomew_sad.png": [
+  [
+   478,
+   477
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/corin_confused.png": [
+  [
+   397,
+   442
+  ],
+  [
+   123,
+   613
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/corin_neutral.png": [
+  [
+   145,
+   659
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/corin_serious.png": [
+  [
+   131,
+   656
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/corin_surprised.png": [
+  [
+   131,
+   662
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/durgan_angry.png": [
+  [
+   276,
+   50
+  ],
+  [
+   200,
+   57
+  ],
+  [
+   301,
+   88
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/durgan_confused.png": [
+  [
+   222,
+   46
+  ],
+  [
+   224,
+   54
+  ],
+  [
+   327,
+   197
+  ],
+  [
+   357,
+   253
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/durgan_embarrassed.png": [
+  [
+   253,
+   49
+  ],
+  [
+   263,
+   84
+  ],
+  [
+   287,
+   88
+  ],
+  [
+   327,
+   197
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/durgan_happy.png": [
+  [
+   387,
+   270
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/durgan_neutral.png": [
+  [
+   302,
+   99
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/durgan_sad.png": [
+  [
+   219,
+   50
+  ],
+  [
+   225,
+   56
+  ],
+  [
+   295,
+   89
+  ],
+  [
+   337,
+   191
+  ],
+  [
+   361,
+   243
+  ],
+  [
+   380,
+   284
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/garrick_angry.png": [
+  [
+   42,
+   286
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/garrick_confused.png": [
+  [
+   354,
+   129
+  ],
+  [
+   434,
+   265
+  ],
+  [
+   448,
+   482
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/garrick_embarrassed.png": [
+  [
+   69,
+   114
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/garrick_serious.png": [
+  [
+   68,
+   174
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/garrick_surprised.png": [
+  [
+   60,
+   168
+  ],
+  [
+   447,
+   487
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/griff_angry.png": [
+  [
+   335,
+   113
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/griff_sad.png": [
+  [
+   232,
+   91
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/hector_angry.png": [
+  [
+   376,
+   298
+  ],
+  [
+   8,
+   443
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/hector_confused.png": [
+  [
+   5,
+   411
+  ],
+  [
+   329,
+   623
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/hector_happy.png": [
+  [
+   406,
+   312
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/hector_sad.png": [
+  [
+   340,
+   113
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/hildergrant_angry.png": [
+  [
+   387,
+   164
+  ],
+  [
+   83,
+   184
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/hildergrant_confused.png": [
+  [
+   88,
+   176
+  ],
+  [
+   324,
+   323
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/hildergrant_embarrassed.png": [
+  [
+   98,
+   270
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/hildergrant_happy.png": [
+  [
+   14,
+   444
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/hildergrant_sad.png": [
+  [
+   317,
+   70
+  ],
+  [
+   114,
+   137
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/hildergrant_surprised.png": [
+  [
+   108,
+   113
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/kesh_angry.png": [
+  [
+   170,
+   68
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/kesh_confused.png": [
+  [
+   188,
+   16
+  ],
+  [
+   384,
+   71
+  ],
+  [
+   403,
+   92
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/kesh_embarrassed.png": [
+  [
+   212,
+   23
+  ],
+  [
+   279,
+   135
+  ],
+  [
+   319,
+   144
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/kesh_happy.png": [
+  [
+   395,
+   61
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/kesh_sad.png": [
+  [
+   41,
+   213
+  ],
+  [
+   72,
+   214
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/kesh_serious.png": [
+  [
+   287,
+   130
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/marrek_confused.png": [
+  [
+   262,
+   40
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/marrek_embarrassed.png": [
+  [
+   383,
+   88
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/marrek_neutral.png": [
+  [
+   179,
+   90
+  ],
+  [
+   460,
+   532
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/marrek_serious.png": [
+  [
+   301,
+   48
+  ],
+  [
+   224,
+   64
+  ],
+  [
+   351,
+   71
+  ],
+  [
+   136,
+   303
+  ],
+  [
+   399,
+   425
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/marrek_surprised.png": [
+  [
+   114,
+   212
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/noct_happy.png": [
+  [
+   233,
+   159
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/noct_serious.png": [
+  [
+   177,
+   200
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/reyn_angry.png": [
+  [
+   368,
+   127
+  ],
+  [
+   78,
+   207
+  ],
+  [
+   423,
+   479
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/reyn_confused.png": [
+  [
+   349,
+   121
+  ],
+  [
+   69,
+   338
+  ],
+  [
+   60,
+   374
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/reyn_embarrassed.png": [
+  [
+   189,
+   63
+  ],
+  [
+   379,
+   114
+  ],
+  [
+   81,
+   163
+  ],
+  [
+   94,
+   184
+  ],
+  [
+   90,
+   210
+  ],
+  [
+   417,
+   234
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/reyn_happy.png": [
+  [
+   120,
+   119
+  ],
+  [
+   79,
+   188
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/reyn_neutral.png": [
+  [
+   303,
+   79
+  ],
+  [
+   295,
+   79
+  ],
+  [
+   335,
+   142
+  ],
+  [
+   49,
+   194
+  ],
+  [
+   428,
+   540
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/reyn_sad.png": [
+  [
+   281,
+   48
+  ],
+  [
+   375,
+   112
+  ],
+  [
+   93,
+   190
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/reyn_serious.png": [
+  [
+   329,
+   124
+  ],
+  [
+   341,
+   135
+  ],
+  [
+   73,
+   185
+  ],
+  [
+   74,
+   329
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/reyn_surprised.png": [
+  [
+   275,
+   72
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/rowan_serious.png": [
+  [
+   4,
+   142
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/tezca_sad.png": [
+  [
+   379,
+   458
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/thane_confused.png": [
+  [
+   442,
+   444
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/toma_angry.png": [
+  [
+   382,
+   303
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/toma_confused.png": [
+  [
+   383,
+   509
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/toma_neutral.png": [
+  [
+   441,
+   554
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/toma_sad.png": [
+  [
+   428,
+   512
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/toma_serious.png": [
+  [
+   375,
+   515
+  ]
+ ],
+ "Assets/Aetherweave/Art/Expressions/toma_surprised.png": [
+  [
+   382,
+   535
+  ]
+ ],
+ "Assets/Aetherweave/Art/FullBody/brannoc.png": [
+  [
+   459,
+   1184
+  ]
+ ],
+ "Assets/Aetherweave/Art/FullBody/garrick.png": [
+  [
+   785,
+   94
+  ]
+ ],
+ "Assets/Aetherweave/Art/FullBody/noct.png": [
+  [
+   63,
+   222
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Full/adult_coati_man.png": [
+  [
+   525,
+   186
+  ],
+  [
+   693,
+   453
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Full/child_opossum_girl.png": [
+  [
+   440,
+   1285
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Full/servant_xolo_girl.png": [
+  [
+   196,
+   401
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Full/soldier_coyote.png": [
+  [
+   31,
+   1159
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Portraits/servant_deer_boy.png": [
+  [
+   537,
+   334
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Portraits/servant_deer_girl.png": [
+  [
+   138,
+   646
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Portraits/servant_deer_woman.png": [
+  [
+   122,
+   309
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Portraits/servant_xolo_girl.png": [
+  [
+   176,
+   543
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Portraits/servant_xolo_man.png": [
+  [
+   694,
+   213
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Portraits/servant_xolo_woman.png": [
+  [
+   130,
+   426
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Citizens/Portraits/soldier_coyote.png": [
+  [
+   619,
+   273
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Costumes/Full/bram_spanish-pit-fighter.png": [
+  [
+   1041,
+   835
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Costumes/Full/brannoc_quarry-mason.png": [
+  [
+   522,
+   1193
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Costumes/Full/durgan_aztec-usurper.png": [
+  [
+   668,
+   1765
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Costumes/Full/durgan_pirate-marauder.png": [
+  [
+   579,
+   1746
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Costumes/Full/garrick_arena-pit-champion.png": [
+  [
+   603,
+   26
+  ],
+  [
+   725,
+   54
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Costumes/Full/garrick_molten-forge-lord.png": [
+  [
+   837,
+   997
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Costumes/Full/griff_aztec-blood-priest.png": [
+  [
+   471,
+   1608
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Costumes/Full/toma_aztec-sun-priest.png": [
+  [
+   544,
+   1359
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Sides/elden_full_r.png": [
+  [
+   154,
+   880
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Sides/garrick_bust_r.png": [
+  [
+   206,
+   67
+  ],
+  [
+   549,
+   472
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Sides/garrick_full_l.png": [
+  [
+   274,
+   172
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Sides/marrek_full_r.png": [
+  [
+   230,
+   56
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Sides/reyn_bust_l.png": [
+  [
+   486,
+   388
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Story/Cast/aldent_embarrassed.png": [
+  [
+   358,
+   217
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Story/Cast/aldent_happy.png": [
+  [
+   357,
+   218
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Story/Cast/aldent_sad.png": [
+  [
+   353,
+   218
+  ],
+  [
+   338,
+   254
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Story/Cast/yaotl_neutral.png": [
+  [
+   243,
+   45
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Story/Cast/yaotl_sad.png": [
+  [
+   294,
+   63
+  ],
+  [
+   61,
+   297
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Story/Cast/yaotl_serious.png": [
+  [
+   47,
+   351
+  ]
+ ],
+ "Assets/Aetherweave/Resources/Story/Cast/yaotl_surprised.png": [
+  [
+   0,
+   428
+  ],
+  [
+   0,
+   472
+  ]
+ ]
+}

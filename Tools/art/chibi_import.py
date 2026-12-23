@@ -14,6 +14,7 @@ applied on top. A review sheet with the marks goes to /tmp/<set_id>_review.png.
 import argparse, glob, json, os, re, sys
 import numpy as np, cv2
 from PIL import Image, ImageDraw
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT_ROOT = os.path.join(ROOT, "Assets", "Aetherweave", "Resources", "BattleSprites")
@@ -249,6 +250,8 @@ def main():
         if pid not in src: continue
         rgba = load_pose(src[pid], lying=(pid == "downed"))
         rgba = cut_holes(rgba, ovr.get(pid, {}).get("holes"))
+        from defringe import defringe          # trims the thin white halo left along the edge
+        rgba = defringe(rgba)[0]
         Image.fromarray(rgba).save(os.path.join(out, pid + ".png"))
         p = measure(pid, rgba)
         for k, v in ovr.get(pid, {}).items():

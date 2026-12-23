@@ -53,5 +53,5 @@ template) into `Resources/BattleSprites/<set_id>/`: keys out the white backgroun
 enclosed gaps under capes and arms and any painted floor shadow), writes `<pose>.png` (no flash/grey
 copies; the renderer does those) and `set.json` with each pose's anchor, box, neck and hand points.
 Necks and hand points are guessed, then corrected by `Tools/art/chibi_overrides/<set_id>.json`;
-white gaps the keyer missed (for other finished cut-out art, list points in `Tools/art/cutout_holes.json` and run `Tools/art/cut_white.py` on it once) (between an arm and the head, between arrows) are cleared by listing a point inside each under the pose's `"holes"` in the overrides file. Check `/tmp/<set_id>_review.png` (cyan = neck/head pivot at the chin, magenta = hand points, green =
+white gaps the keyer missed (for other finished cut-out art, list points in `Tools/art/cutout_holes.json` and run `Tools/art/cut_white.py` on it once; `Tools/art/defringe.py` trims the thin white halo along a cut-out's edge, also run once) (between an arm and the head, between arrows) are cleared by listing a point inside each under the pose's `"holes"` in the overrides file. Check `/tmp/<set_id>_review.png` (cyan = neck/head pivot at the chin, magenta = hand points, green =
 feet anchor), fix the overrides, and rerun. Missing poses are listed; the test screen falls back.
