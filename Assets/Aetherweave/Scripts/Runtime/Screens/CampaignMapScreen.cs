@@ -117,7 +117,7 @@ namespace Aetherweave
 
         void BuildHud()
         {
-            var back = UI.Button(root, "‹ Campaign", LeaveToCampaign, BtnStyle.Dark, 26);
+            var back = UI.Button(root, "‹ Story", LeaveToCampaign, BtnStyle.Dark, 26);
             UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(230, 70));
             var title = UI.Text(root, "War Room  ·  3D beta", 30, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Place(title.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -22), new Vector2(700, 60));

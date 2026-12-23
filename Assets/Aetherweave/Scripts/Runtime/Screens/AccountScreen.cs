@@ -137,7 +137,7 @@ namespace Aetherweave
                 foreach (var h in s.heroes) if (Game.DB.Character(h.id) != null) owned++;
                 UI.Tag(rec, "Heroes " + owned + "/" + Game.DB.characters.Count, accent);
                 UI.Tag(rec, "Battles won " + s.battlesWon.ToString("N0"), accent);
-                UI.Tag(rec, "Campaign " + s.cleared.Count + "/" + Game.DB.stages.Count, accent);
+                UI.Tag(rec, "Story " + s.cleared.Count + "/" + Game.DB.stages.Count, accent);
                 UI.Tag(rec, "Tower best " + Account.BestTowerFloor(), accent);
                 UI.Tag(rec, "Power " + Game.TeamPower().ToString("N0"), accent);
             }
@@ -680,7 +680,7 @@ namespace Aetherweave
                 new[] { "5-star heroes", fives.ToString() },
                 new[] { "Heroes at max bond", maxBond.ToString() },
                 new[] { "Hero stories read", read + " / " + episodes },
-                new[] { "Campaign stages cleared", s.cleared.Count + " / " + db.stages.Count },
+                new[] { "Story stages cleared", s.cleared.Count + " / " + db.stages.Count },
                 new[] { "Battles won", s.battlesWon.ToString("N0") },
                 new[] { "Summons", s.summons.ToString("N0") },
                 new[] { "Stamina spent", s.staminaSpent.ToString("N0") },

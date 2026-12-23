@@ -159,7 +159,7 @@ namespace Aetherweave
                     var next = Game.DB.stages[idx + 1];
                     nextBtn = new ResultsUI.Btn("Next", () => CampaignScreen.StartStage(next, next.introScene != null && !Game.Save.seenIntros.Contains(next.id)));
                 }
-                else nextBtn = new ResultsUI.Btn("Campaign", () => GameRoot.I.Navigate(ScreenId.Campaign));
+                else nextBtn = new ResultsUI.Btn("Story", () => GameRoot.I.Navigate(ScreenId.Campaign));
                 ShowResults(true, stage.id + "  ·  " + stage.displayName, Party(levelled, bonds), rewards, notes,
                     new ResultsUI.Btn("Home", () => GameRoot.I.Navigate(ScreenId.Home)), new ResultsUI.Btn("Retry", Retry), nextBtn, null, stars, starLabels, first ? "First clear!" : null);
             }
@@ -167,7 +167,7 @@ namespace Aetherweave
             {
                 var notes = new List<string> { "Train your heroes, equip gear, or summon new allies, then try again. Elemental advantage deals " + Mathf.RoundToInt(Cfg.advantageMultiplier * 100) + "% damage." };
                 ShowResults(false, stage.id + "  ·  " + stage.displayName, Party(null, null), null, notes,
-                    new ResultsUI.Btn("Campaign", () => GameRoot.I.Navigate(ScreenId.Campaign)), new ResultsUI.Btn("Team", () => GameRoot.I.Navigate(ScreenId.Team)),
+                    new ResultsUI.Btn("Story", () => GameRoot.I.Navigate(ScreenId.Campaign)), new ResultsUI.Btn("Team", () => GameRoot.I.Navigate(ScreenId.Team)),
                     new ResultsUI.Btn("Retry", () => GameRoot.I.Navigate(ScreenId.Battle, stage)));
             }
         }

@@ -95,7 +95,7 @@ namespace Aetherweave
                 beats =
                 {
                     Scene("tut_prologue"),
-                    Tap("nav_Campaign", "Monsters are loose in Tonatitlan. Open the Campaign."),
+                    Tap("nav_Campaign", "Monsters are loose in Tonatitlan. Open Story."),
                     Tap("stage_1-1", "Every stage you clear pushes them back and opens something new. The market first!"),
                     Tap("stage_battle", "Bram and Hector are fighting with us today. I'm right behind you. Into battle!"),
                 }
@@ -608,7 +608,7 @@ namespace Aetherweave
             new[] { "Battle", "Heroes act in speed order. Attack builds energy; Skills hit harder but wait 3 to 5 turns; Ultimates need full energy; Defend halves damage until the hero's next turn. Tap an enemy to target it, and hold anything for details." },
             new[] { "Elements", "Ember beats Verdant, Verdant beats Tide, Tide beats Ember. Solar and Arcane beat each other. A WEAK hit deals 150% damage; a resisted hit deals 75%." },
             new[] { "Classes", "Guardians protect, Strikers hit hard, Afflictors poison and paralyze, Controllers slow, Supports boost, Healers heal, Duelists crit and counter, and Specialists adapt to the fight." },
-            new[] { "Campaign", "Each stage you clear mends a thread and can open a new feature. A first clear pays gems and double hero EXP." },
+            new[] { "Story", "Each stage you clear mends a thread and can open a new feature. A first clear pays gems and double hero EXP." },
             new[] { "Summoning", "100 Aether Gems or one Summon Ticket a summon, 1,000 for ten. A 4-star at least every 10 summons, a 5-star by summon 50. On a limited banner, a 5-star has a 50% chance to be the featured hero; if not, the next one is. Every summon leaves Moonglints for the rebate exchange." },
             new[] { "Weapons", "The Fangforge forges weapons with Fang Crystals. A signature weapon fits only its own hero. A class weapon fits any hero of its class, and Specialists can use any class weapon. Equip them on the hero page's Stats tab." },
             new[] { "Levels", "Dishes give EXP (Atole 400, more for bigger dishes); Train spends gold for a level. Heroes go up to level 40." },

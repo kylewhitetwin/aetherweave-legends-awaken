@@ -318,7 +318,7 @@ namespace Aetherweave
         void BuildHud()
         {
             hud = UI.Fill(UI.Node("TacticsHud", root));
-            var back = UI.Button(hud, "‹ Campaign", Leave, BtnStyle.Dark, 26);
+            var back = UI.Button(hud, "‹ Story", Leave, BtnStyle.Dark, 26);
             UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(250, 70));
             titleText = UI.Text(hud, "", 30, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Place(titleText.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -22), new Vector2(900, 60));
@@ -563,7 +563,7 @@ namespace Aetherweave
             UI.Place(b.rectTransform, new Vector2(0, 0.5f), new Vector2(1, 0.5f), new Vector2(0, 10), new Vector2(-60, 90));
             var again = UI.Button(p, "Play again", () => GameRoot.I.Navigate(ScreenId.Tactics), BtnStyle.Gold, 26);
             UI.Place(again.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(130, 60), new Vector2(230, 70));
-            var leave = UI.Button(p, "Campaign", Leave, BtnStyle.Dark, 26);
+            var leave = UI.Button(p, "Story", Leave, BtnStyle.Dark, 26);
             UI.Place(leave.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-130, 60), new Vector2(230, 70));
         }
 
