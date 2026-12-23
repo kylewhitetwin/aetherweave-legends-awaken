@@ -27,6 +27,7 @@ namespace Aetherweave
         public string ultfx = "none";   // what the game draws for the Ultimate: "cardring" (orbiting cards), "sunburst", "clover" or "none"
         public int canvas = 1024;
         public float heightPx = 900, heightM = 1.4f;
+        public string facing = "right"; // which way the art faces: heroes "right", enemies "left" (the game mirrors his motion, not the picture)
         public SpritePoseJson[] poses;
     }
 

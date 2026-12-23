@@ -1,0 +1,107 @@
+{
+ "name": "Chibi Raider_Badger",
+ "hero": "raider_badger",
+ "kind": "poses",
+ "fx": "embers",
+ "ranged": false,
+ "ultfx": "none",
+ "canvas": 1024,
+ "heightPx": 900,
+ "heightM": 1.4,
+ "poses": [
+  {
+   "id": "idle",
+   "anchor": [
+    592.0,
+    970
+   ],
+   "bbox": [
+    28,
+    4,
+    1010,
+    976
+   ],
+   "neck": [
+    260,
+    450
+   ],
+   "claws": [
+    1004,
+    576,
+    32,
+    520
+   ],
+   "lying": false
+  },
+  {
+   "id": "hurt",
+   "anchor": [
+    409.5,
+    930
+   ],
+   "bbox": [
+    22,
+    116,
+    997,
+    936
+   ],
+   "neck": [
+    320,
+    485
+   ],
+   "claws": [
+    992,
+    674,
+    54,
+    686
+   ],
+   "lying": false
+  },
+  {
+   "id": "downed",
+   "anchor": [
+    511.0,
+    919
+   ],
+   "bbox": [
+    20,
+    209,
+    1004,
+    924
+   ],
+   "neck": [],
+   "claws": [
+    999,
+    376,
+    25,
+    380
+   ],
+   "lying": true
+  },
+  {
+   "id": "attack",
+   "anchor": [
+    535.0,
+    962
+   ],
+   "bbox": [
+    23,
+    47,
+    1006,
+    968
+   ],
+   "neck": [
+    300,
+    505
+   ],
+   "claws": [
+    1000,
+    509,
+    29,
+    378
+   ],
+   "lying": false
+  }
+ ],
+ "facing": "left"
+}

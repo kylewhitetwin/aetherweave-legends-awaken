@@ -17,6 +17,8 @@ namespace Aetherweave
         public float height = 300f;
         /// <summary>Playback speed (the battle's fast mode).</summary>
         public float speed = 1f;
+        /// <summary>A borrowed right-facing set on the enemy side (a Threadbound boss): the whole figure is flipped.</summary>
+        public bool mirror;
         /// <summary>The frame drawn last (for hand points and pose checks).</summary>
         public ChibiFrame Frame { get { return frame; } }
 
@@ -75,7 +77,7 @@ namespace Aetherweave
         public Vector2 ToLocal(Vector2 canvasPx)
         {
             float s = height / actor.set.HeightPx;
-            return new Vector2(canvasPx.x * s + frame.x * StagePx, -canvasPx.y * s + frame.y * StagePx);
+            return new Vector2((canvasPx.x * s + frame.x * StagePx) * (mirror ? -1f : 1f), -canvasPx.y * s + frame.y * StagePx);
         }
 
         protected override void OnPopulateMesh(VertexHelper vh)

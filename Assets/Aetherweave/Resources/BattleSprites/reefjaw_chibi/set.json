@@ -1,0 +1,98 @@
+{
+ "name": "Chibi Reefjaw",
+ "hero": "reefjaw",
+ "kind": "poses",
+ "fx": "embers",
+ "ranged": false,
+ "ultfx": "none",
+ "canvas": 1024,
+ "heightPx": 900,
+ "heightM": 1.4,
+ "poses": [
+  {
+   "id": "idle",
+   "anchor": [
+    528.0,
+    839
+   ],
+   "bbox": [
+    70,
+    176,
+    954,
+    845
+   ],
+   "neck": [],
+   "claws": [
+    948,
+    508,
+    74,
+    437
+   ],
+   "lying": false
+  },
+  {
+   "id": "hurt",
+   "anchor": [
+    656.0,
+    836
+   ],
+   "bbox": [
+    83,
+    182,
+    943,
+    842
+   ],
+   "neck": [],
+   "claws": [
+    930,
+    591,
+    87,
+    386
+   ],
+   "lying": false
+  },
+  {
+   "id": "downed",
+   "anchor": [
+    537.8,
+    812
+   ],
+   "bbox": [
+    60,
+    221,
+    949,
+    817
+   ],
+   "neck": [],
+   "claws": [
+    943,
+    396,
+    65,
+    629
+   ],
+   "lying": true
+  },
+  {
+   "id": "attack",
+   "anchor": [
+    579.0,
+    815
+   ],
+   "bbox": [
+    56,
+    187,
+    951,
+    820
+   ],
+   "neck": [],
+   "claws": [
+    945,
+    328,
+    65,
+    552
+   ],
+   "lying": false
+  }
+ ],
+ "facing": "left"
+}

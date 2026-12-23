@@ -42,6 +42,13 @@ namespace Aetherweave
                         s.poses[p.id] = p; s.tex[p.id] = t;
                     }
                     if (!s.poses.ContainsKey("idle")) s = null;
+                    else
+                    {
+                        // an enemy set has four poses (idle, attack, hurt, downed): his one attack pose stands in for
+                        // the strike and for a boss's special; everything else falls back as for a hero (ChibiActor.Step)
+                        foreach (var alias in new[] { "strike", "skill", "ultimate" })
+                            if (!s.poses.ContainsKey(alias) && s.poses.ContainsKey("attack")) { s.poses[alias] = s.poses["attack"]; s.tex[alias] = s.tex["attack"]; }
+                    }
                 }
             }
             cache[setId] = s;
@@ -54,6 +61,34 @@ namespace Aetherweave
             if (h == null || !Settings.ChibiBattle) return null;
             return Load(h.id + "_chibi");
         }
+
+        /// <summary>
+        /// An enemy's chibi set (owner, 22 Dec 2026: enemies with a set fight as chibis too), or null for his card. The
+        /// same reuse as the cards: his own set first (&lt;enemy id&gt;_chibi, drawn facing left); a boss built on a hero
+        /// (the Threadbound, Shadow Tezca, the Ghost Captain) borrows the hero's set, turned to face the heroes; a
+        /// recoloured monster borrows the set of the monster whose card art he shares. Borrowed sets take the card's
+        /// tint (the Threadbound violet when the card has none).
+        /// </summary>
+        public static ChibiSet ForEnemy(EnemyData e, out bool mirror, out Color tint)
+        {
+            mirror = false; tint = Color.white;
+            if (e == null || !Settings.ChibiBattle) return null;
+            var own = Load(e.id + "_chibi");
+            if (own != null) return own;
+            ChibiSet borrowed = null;
+            if (e.bossHero != null) borrowed = Load(e.bossHero.id + "_chibi");
+            else if (e.portrait != null && e.portrait.name != e.id) borrowed = Load(e.portrait.name + "_chibi");   // the art he shares
+            if (borrowed == null) return null;
+            mirror = !borrowed.FacesLeft;
+            tint = e.tint.a > 0f && e.tint != Color.white ? e.tint : e.bossHero != null ? ThreadTint : Color.white;
+            return borrowed;
+        }
+
+        /// <summary>The Threadbound look: the hero's colours pulled toward the moth weaver's violet.</summary>
+        public static Color ThreadTint { get { return Color.Lerp(Color.white, UI.Amethyst, 0.38f); } }
+
+        /// <summary>Whether the art faces left (enemy sets): his motion is mirrored so he lunges and recoils the right way.</summary>
+        public bool FacesLeft { get { return data.facing == "left"; } }
 
         public bool Has(string pose) { return poses.ContainsKey(pose); }
         /// <summary>The first of these poses the set has (idle as the last resort).</summary>
@@ -94,7 +129,9 @@ namespace Aetherweave
         /// <summary>The action now playing ("" when idling).</summary>
         public string Action { get { return action; } }
 
-        public ChibiActor(ChibiSet s) { set = s; ranged = s.data.ranged; idleT = Random.Range(0f, 3f); }
+        public ChibiActor(ChibiSet s) { set = s; ranged = s.data.ranged; idleT = Random.Range(0f, 3f); mirrorMotion = s.FacesLeft; }
+        /// <summary>Left-facing art (an enemy): the offsets and leans come out mirrored, so "toward the enemy" is leftward.</summary>
+        public bool mirrorMotion;
 
         /// <summary>Seconds each action takes before he is back to idle (victory loops).</summary>
         public static float Length(string a)
@@ -131,6 +168,7 @@ namespace Aetherweave
         {
             t += dt; idleT += dt;
             var c = Frame();
+            if (mirrorMotion) { c.x = -c.x; c.lean = -c.lean; c.hr = -c.hr; }
             if (!set.Has(c.pose)) c.pose = c.pose == "stunned" ? set.P("hurt") : c.pose == "idle_low" ? "idle" : set.P("idle");
             if (dt > 0)
             {

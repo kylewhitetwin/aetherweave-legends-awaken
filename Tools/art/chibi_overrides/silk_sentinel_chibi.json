@@ -1,0 +1,11 @@
+{
+ "idle": {
+  "neck": []
+ },
+ "hurt": {
+  "neck": []
+ },
+ "attack": {
+  "neck": []
+ }
+}

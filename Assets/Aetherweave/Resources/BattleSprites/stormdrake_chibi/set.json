@@ -1,0 +1,107 @@
+{
+ "name": "Chibi Stormdrake",
+ "hero": "stormdrake",
+ "kind": "poses",
+ "fx": "embers",
+ "ranged": false,
+ "ultfx": "none",
+ "canvas": 1024,
+ "heightPx": 900,
+ "heightM": 1.4,
+ "poses": [
+  {
+   "id": "idle",
+   "anchor": [
+    556.0,
+    891
+   ],
+   "bbox": [
+    62,
+    99,
+    994,
+    897
+   ],
+   "neck": [
+    430,
+    610
+   ],
+   "claws": [
+    989,
+    126,
+    66,
+    109
+   ],
+   "lying": false
+  },
+  {
+   "id": "hurt",
+   "anchor": [
+    513.0,
+    888
+   ],
+   "bbox": [
+    85,
+    108,
+    947,
+    893
+   ],
+   "neck": [
+    380,
+    500
+   ],
+   "claws": [
+    942,
+    519,
+    89,
+    388
+   ],
+   "lying": false
+  },
+  {
+   "id": "downed",
+   "anchor": [
+    494.1,
+    723
+   ],
+   "bbox": [
+    47,
+    268,
+    971,
+    729
+   ],
+   "neck": [],
+   "claws": [
+    949,
+    437,
+    78,
+    507
+   ],
+   "lying": true
+  },
+  {
+   "id": "attack",
+   "anchor": [
+    541.0,
+    844
+   ],
+   "bbox": [
+    90,
+    121,
+    994,
+    849
+   ],
+   "neck": [
+    380,
+    600
+   ],
+   "claws": [
+    989,
+    151,
+    95,
+    523
+   ],
+   "lying": false
+  }
+ ],
+ "facing": "left"
+}

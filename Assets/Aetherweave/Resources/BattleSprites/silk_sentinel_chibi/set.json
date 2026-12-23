@@ -1,0 +1,98 @@
+{
+ "name": "Chibi Silk_Sentinel",
+ "hero": "silk_sentinel",
+ "kind": "poses",
+ "fx": "embers",
+ "ranged": false,
+ "ultfx": "none",
+ "canvas": 1024,
+ "heightPx": 900,
+ "heightM": 1.4,
+ "poses": [
+  {
+   "id": "idle",
+   "anchor": [
+    470.0,
+    869
+   ],
+   "bbox": [
+    69,
+    153,
+    972,
+    874
+   ],
+   "neck": [],
+   "claws": [
+    934,
+    654,
+    102,
+    651
+   ],
+   "lying": false
+  },
+  {
+   "id": "hurt",
+   "anchor": [
+    416.0,
+    849
+   ],
+   "bbox": [
+    67,
+    166,
+    972,
+    854
+   ],
+   "neck": [],
+   "claws": [
+    967,
+    548,
+    79,
+    556
+   ],
+   "lying": false
+  },
+  {
+   "id": "downed",
+   "anchor": [
+    519.2,
+    868
+   ],
+   "bbox": [
+    87,
+    162,
+    933,
+    873
+   ],
+   "neck": [],
+   "claws": [
+    927,
+    554,
+    100,
+    547
+   ],
+   "lying": true
+  },
+  {
+   "id": "attack",
+   "anchor": [
+    744.0,
+    860
+   ],
+   "bbox": [
+    53,
+    160,
+    975,
+    865
+   ],
+   "neck": [],
+   "claws": [
+    922,
+    650,
+    57,
+    383
+   ],
+   "lying": false
+  }
+ ],
+ "facing": "left"
+}

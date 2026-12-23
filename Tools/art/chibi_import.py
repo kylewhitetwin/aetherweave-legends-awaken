@@ -2,7 +2,10 @@
 
 usage:
   python3 Tools/art/chibi_import.py <folder> <set_id> [--name "Chibi Hildergrant"] [--fx sparkle|embers]
-                                    [--ranged] [--ultfx cardring|sunburst|none] [--hero hildergrant]
+                                    [--ranged] [--ultfx cardring|sunburst|none] [--hero hildergrant] [--facing left]
+
+Enemies (22 Dec): four poses, idle / attack / hurt / downed, drawn facing left: import with --facing left and
+--hero <enemy id>; the set id is <enemy id>_chibi.
 
 <folder> holds <hero>_chibi_<pose>.webp|png (or bare <pose>.png). Pose ids: see POSES. Legacy names
 attack1_windup / attack2_strike map to windup / strike. White backgrounds are keyed out; files with real
@@ -20,7 +23,8 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 OUT_ROOT = os.path.join(ROOT, "Assets", "Aetherweave", "Resources", "BattleSprites")
 OVR_ROOT = os.path.join(ROOT, "Tools", "art", "chibi_overrides")
 POSES = ["idle", "windup", "strike", "hurt", "skill", "ultimate", "downed", "victory",
-         "recover", "skill_windup", "idle_low", "guard", "cheer", "entrance", "dodge", "stunned"]
+         "recover", "skill_windup", "idle_low", "guard", "cheer", "entrance", "dodge", "stunned",
+         "attack"]   # attack: the enemy template's one strike pose (enemies: idle, attack, hurt, downed)
 LEGACY = {"attack1_windup": "windup", "attack2_strike": "strike"}
 CANVAS = 1024
 
@@ -235,6 +239,7 @@ def main():
     ap.add_argument("--fx", default="embers", choices=["embers", "sparkle", "clover", "water", "arcane"])
     ap.add_argument("--ranged", action="store_true")
     ap.add_argument("--ultfx", default="none", choices=["cardring", "sunburst", "clover", "splash", "none"])
+    ap.add_argument("--facing", default="right", choices=["right", "left"], help="which way the art faces: heroes right, enemies left")
     ap.add_argument("--steel", action="store_true", help="pale grey metal in the art and no painted floor: key only true white")
     a = ap.parse_args()
     global STEEL; STEEL = a.steel
@@ -261,8 +266,9 @@ def main():
     hero = a.hero or a.set_id.replace("_chibi", "")
     js = dict(name=a.name or ("Chibi " + hero.title()), hero=hero, kind="poses", fx=a.fx, ranged=a.ranged,
               ultfx=a.ultfx, canvas=CANVAS, heightPx=900, heightM=1.4, poses=poses)
+    if a.facing == "left": js["facing"] = "left"   # enemy art: the game mirrors his motion, not the picture
     json.dump(js, open(os.path.join(out, "set.json"), "w"), indent=1)
-    missing = [p for p in POSES if p not in src]
+    missing = [p for p in POSES if p not in src and p != "attack"]
     if missing: print("missing poses (the screen falls back):", ", ".join(missing))
     print("review sheet:", review(a.set_id, out, poses))
 

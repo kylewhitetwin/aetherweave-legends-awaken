@@ -1,0 +1,107 @@
+{
+ "name": "Chibi Raider_Boar",
+ "hero": "raider_boar",
+ "kind": "poses",
+ "fx": "embers",
+ "ranged": false,
+ "ultfx": "none",
+ "canvas": 1024,
+ "heightPx": 900,
+ "heightM": 1.4,
+ "poses": [
+  {
+   "id": "idle",
+   "anchor": [
+    584.0,
+    957
+   ],
+   "bbox": [
+    102,
+    34,
+    981,
+    963
+   ],
+   "neck": [
+    300,
+    495
+   ],
+   "claws": [
+    975,
+    620,
+    106,
+    40
+   ],
+   "lying": false
+  },
+  {
+   "id": "hurt",
+   "anchor": [
+    443.0,
+    937
+   ],
+   "bbox": [
+    85,
+    139,
+    974,
+    942
+   ],
+   "neck": [
+    330,
+    480
+   ],
+   "claws": [
+    968,
+    496,
+    198,
+    650
+   ],
+   "lying": false
+  },
+  {
+   "id": "downed",
+   "anchor": [
+    514.4,
+    915
+   ],
+   "bbox": [
+    23,
+    183,
+    973,
+    920
+   ],
+   "neck": [],
+   "claws": [
+    968,
+    657,
+    28,
+    333
+   ],
+   "lying": true
+  },
+  {
+   "id": "attack",
+   "anchor": [
+    551.0,
+    870
+   ],
+   "bbox": [
+    11,
+    148,
+    1005,
+    876
+   ],
+   "neck": [
+    310,
+    470
+   ],
+   "claws": [
+    999,
+    456,
+    15,
+    455
+   ],
+   "lying": false
+  }
+ ],
+ "facing": "left"
+}

@@ -1,0 +1,98 @@
+{
+ "name": "Chibi Cinderbat",
+ "hero": "cinderbat",
+ "kind": "poses",
+ "fx": "embers",
+ "ranged": false,
+ "ultfx": "none",
+ "canvas": 1024,
+ "heightPx": 900,
+ "heightM": 1.4,
+ "poses": [
+  {
+   "id": "idle",
+   "anchor": [
+    498.0,
+    866
+   ],
+   "bbox": [
+    64,
+    124,
+    987,
+    871
+   ],
+   "neck": [],
+   "claws": [
+    980,
+    643,
+    69,
+    636
+   ],
+   "lying": false
+  },
+  {
+   "id": "hurt",
+   "anchor": [
+    481.0,
+    824
+   ],
+   "bbox": [
+    148,
+    113,
+    878,
+    829
+   ],
+   "neck": [],
+   "claws": [
+    872,
+    606,
+    152,
+    580
+   ],
+   "lying": false
+  },
+  {
+   "id": "downed",
+   "anchor": [
+    512.0,
+    778
+   ],
+   "bbox": [
+    53,
+    258,
+    993,
+    783
+   ],
+   "neck": [],
+   "claws": [
+    988,
+    584,
+    57,
+    558
+   ],
+   "lying": true
+  },
+  {
+   "id": "attack",
+   "anchor": [
+    468.0,
+    825
+   ],
+   "bbox": [
+    147,
+    134,
+    977,
+    830
+   ],
+   "neck": [],
+   "claws": [
+    972,
+    615,
+    201,
+    326
+   ],
+   "lying": false
+  }
+ ],
+ "facing": "left"
+}

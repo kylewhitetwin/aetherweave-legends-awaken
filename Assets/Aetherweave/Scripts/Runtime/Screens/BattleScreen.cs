@@ -432,7 +432,8 @@ namespace Aetherweave
                 UI.Place(v.ultRim.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, 8), new Vector2(w + 16, h + 16));
                 v.ultGlow.gameObject.SetActive(false); v.ultRim.gameObject.SetActive(false);
             }
-            var chibiSet = u.isHero ? ChibiSet.ForHero(u.hero) : null;
+            bool chibiMirror = false; Color chibiTint = Color.white;
+            var chibiSet = u.isHero ? ChibiSet.ForHero(u.hero) : ChibiSet.ForEnemy(u.enemy, out chibiMirror, out chibiTint);   // enemies with a set fight as chibis too (owner, 22 Dec)
             v.frame = UI.Image(v.rt, chibiSet != null ? Color.clear : ec, UI.Rounded, "Frame");
             if (chibiSet == null) UI.Trim(v.frame, UI.GoldDeep);
             UI.Place(v.frame.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(w, h));
@@ -444,6 +445,7 @@ namespace Aetherweave
                 // tap target and the portrait is hidden
                 box.gameObject.SetActive(false);
                 v.chibi = ChibiGraphic.Make(v.rt, new ChibiActor(chibiSet), h * 1.3f);
+                v.chibi.mirror = chibiMirror; v.chibi.color = chibiTint;
                 var crt = v.chibi.rectTransform;
                 crt.anchorMin = crt.anchorMax = new Vector2(0.5f, 0); crt.pivot = new Vector2(0.5f, 0);
                 crt.sizeDelta = new Vector2(w, h * 1.3f); crt.anchoredPosition = new Vector2(0, 62);

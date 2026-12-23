@@ -1,0 +1,98 @@
+{
+ "name": "Chibi Raider_Captain",
+ "hero": "raider_captain",
+ "kind": "poses",
+ "fx": "embers",
+ "ranged": false,
+ "ultfx": "none",
+ "canvas": 1024,
+ "heightPx": 900,
+ "heightM": 1.4,
+ "poses": [
+  {
+   "id": "idle",
+   "anchor": [
+    446.0,
+    934
+   ],
+   "bbox": [
+    55,
+    91,
+    969,
+    941
+   ],
+   "neck": [],
+   "claws": [
+    964,
+    511,
+    163,
+    286
+   ],
+   "lying": false
+  },
+  {
+   "id": "hurt",
+   "anchor": [
+    423.0,
+    933
+   ],
+   "bbox": [
+    60,
+    94,
+    974,
+    938
+   ],
+   "neck": [],
+   "claws": [
+    968,
+    508,
+    187,
+    242
+   ],
+   "lying": false
+  },
+  {
+   "id": "downed",
+   "anchor": [
+    502.9,
+    872
+   ],
+   "bbox": [
+    31,
+    185,
+    985,
+    877
+   ],
+   "neck": [],
+   "claws": [
+    969,
+    666,
+    58,
+    583
+   ],
+   "lying": true
+  },
+  {
+   "id": "attack",
+   "anchor": [
+    646.0,
+    931
+   ],
+   "bbox": [
+    70,
+    89,
+    983,
+    936
+   ],
+   "neck": [],
+   "claws": [
+    977,
+    674,
+    74,
+    374
+   ],
+   "lying": false
+  }
+ ],
+ "facing": "left"
+}

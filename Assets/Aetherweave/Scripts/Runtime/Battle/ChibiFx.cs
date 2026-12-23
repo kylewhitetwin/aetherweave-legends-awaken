@@ -203,6 +203,13 @@ namespace Aetherweave
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
 
+        /// <summary>Removes the mesh and its object (an enemy chibi leaving the field).</summary>
+        public void Destroy()
+        {
+            if (renderer != null) { if (renderer.sharedMaterial != null) Object.Destroy(renderer.sharedMaterial); Object.Destroy(renderer.gameObject); }
+            if (mesh != null) Object.Destroy(mesh);
+        }
+
         /// <summary>feet: the hero's feet in world space; heightM: his idle height in world units.</summary>
         public void Draw(List<ChibiFxQuad> quads, Vector3 feet, float heightM, Camera cam)
         {

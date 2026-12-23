@@ -1,0 +1,98 @@
+{
+ "name": "Chibi Raider_Warhound",
+ "hero": "raider_warhound",
+ "kind": "poses",
+ "fx": "embers",
+ "ranged": false,
+ "ultfx": "none",
+ "canvas": 1024,
+ "heightPx": 900,
+ "heightM": 1.4,
+ "poses": [
+  {
+   "id": "idle",
+   "anchor": [
+    513.4,
+    815
+   ],
+   "bbox": [
+    33,
+    260,
+    997,
+    820
+   ],
+   "neck": [],
+   "claws": [
+    992,
+    495,
+    80,
+    321
+   ],
+   "lying": false
+  },
+  {
+   "id": "hurt",
+   "anchor": [
+    508.5,
+    822
+   ],
+   "bbox": [
+    74,
+    275,
+    972,
+    828
+   ],
+   "neck": [],
+   "claws": [
+    959,
+    654,
+    78,
+    424
+   ],
+   "lying": false
+  },
+  {
+   "id": "downed",
+   "anchor": [
+    524.5,
+    762
+   ],
+   "bbox": [
+    24,
+    331,
+    1001,
+    768
+   ],
+   "neck": [],
+   "claws": [
+    996,
+    498,
+    43,
+    632
+   ],
+   "lying": true
+  },
+  {
+   "id": "attack",
+   "anchor": [
+    548.6,
+    781
+   ],
+   "bbox": [
+    2,
+    254,
+    1010,
+    788
+   ],
+   "neck": [],
+   "claws": [
+    1005,
+    377,
+    120,
+    623
+   ],
+   "lying": false
+  }
+ ],
+ "facing": "left"
+}

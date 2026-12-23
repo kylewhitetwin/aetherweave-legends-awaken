@@ -1,0 +1,107 @@
+{
+ "name": "Chibi Raider_Ram",
+ "hero": "raider_ram",
+ "kind": "poses",
+ "fx": "embers",
+ "ranged": false,
+ "ultfx": "none",
+ "canvas": 1024,
+ "heightPx": 900,
+ "heightM": 1.4,
+ "poses": [
+  {
+   "id": "idle",
+   "anchor": [
+    641.0,
+    935
+   ],
+   "bbox": [
+    7,
+    109,
+    988,
+    940
+   ],
+   "neck": [
+    300,
+    375
+   ],
+   "claws": [
+    982,
+    507,
+    11,
+    504
+   ],
+   "lying": false
+  },
+  {
+   "id": "hurt",
+   "anchor": [
+    362.0,
+    902
+   ],
+   "bbox": [
+    91,
+    124,
+    970,
+    908
+   ],
+   "neck": [
+    350,
+    430
+   ],
+   "claws": [
+    964,
+    382,
+    109,
+    665
+   ],
+   "lying": false
+  },
+  {
+   "id": "downed",
+   "anchor": [
+    528.3,
+    933
+   ],
+   "bbox": [
+    2,
+    132,
+    1006,
+    938
+   ],
+   "neck": [],
+   "claws": [
+    1001,
+    374,
+    6,
+    598
+   ],
+   "lying": true
+  },
+  {
+   "id": "attack",
+   "anchor": [
+    640.0,
+    935
+   ],
+   "bbox": [
+    45,
+    108,
+    992,
+    940
+   ],
+   "neck": [
+    310,
+    390
+   ],
+   "claws": [
+    986,
+    435,
+    50,
+    419
+   ],
+   "lying": false
+  }
+ ],
+ "facing": "left"
+}

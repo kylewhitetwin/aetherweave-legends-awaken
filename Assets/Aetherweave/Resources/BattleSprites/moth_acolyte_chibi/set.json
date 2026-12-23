@@ -1,0 +1,107 @@
+{
+ "name": "Chibi Moth_Acolyte",
+ "hero": "moth_acolyte",
+ "kind": "poses",
+ "fx": "embers",
+ "ranged": false,
+ "ultfx": "none",
+ "canvas": 1024,
+ "heightPx": 900,
+ "heightM": 1.4,
+ "poses": [
+  {
+   "id": "idle",
+   "anchor": [
+    542.0,
+    868
+   ],
+   "bbox": [
+    43,
+    103,
+    987,
+    874
+   ],
+   "neck": [
+    330,
+    575
+   ],
+   "claws": [
+    981,
+    281,
+    47,
+    172
+   ],
+   "lying": false
+  },
+  {
+   "id": "hurt",
+   "anchor": [
+    567.0,
+    825
+   ],
+   "bbox": [
+    46,
+    153,
+    972,
+    831
+   ],
+   "neck": [
+    300,
+    475
+   ],
+   "claws": [
+    967,
+    503,
+    51,
+    438
+   ],
+   "lying": false
+  },
+  {
+   "id": "downed",
+   "anchor": [
+    528.2,
+    792
+   ],
+   "bbox": [
+    26,
+    279,
+    987,
+    797
+   ],
+   "neck": [],
+   "claws": [
+    982,
+    463,
+    76,
+    638
+   ],
+   "lying": true
+  },
+  {
+   "id": "attack",
+   "anchor": [
+    480.0,
+    847
+   ],
+   "bbox": [
+    98,
+    88,
+    981,
+    853
+   ],
+   "neck": [
+    280,
+    622
+   ],
+   "claws": [
+    975,
+    215,
+    161,
+    523
+   ],
+   "lying": false
+  }
+ ],
+ "facing": "left"
+}
