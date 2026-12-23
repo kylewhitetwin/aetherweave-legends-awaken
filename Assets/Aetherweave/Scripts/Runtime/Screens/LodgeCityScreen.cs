@@ -2468,9 +2468,9 @@ namespace Aetherweave
                 // temple
                 case "tezca": return new SpotDef(-6f, 0f, -50.5f, 0f, 1.0f);                  // at the foot of the grand stair
                 case "bartholomew": return new SpotDef(9.5f, TempleTop, -76f, -90f, 0.3f);     // at the shrine on the summit
-                case "elden": return new SpotDef(-10f, 8f, -59.5f, 90f, 0.5f);                 // the archive niche on the second ledge
+                case "elden": return new SpotDef(-32.6f, 0f, -60.4f, 180f, 0.3f);              // the Scroll Archive by the plaza, inside the door (the temple's ledges are closed off since the stair got its side walls; 23 Dec check)
                 case "ishan": return new SpotDef(3f, TempleTop, -83f, 180f, 0.6f);             // in the Sunwheel room
-                case "noct": return new SpotDef(12f, 4f, -54.5f, -90f, 0.6f);                  // the little chapel on the first ledge
+                case "noct": return new SpotDef(13f, 0f, -51f, -90f, 0.6f);                    // the plaza east of the temple stair (the ledges are closed off; 23 Dec check)
                 case "nilo": return new SpotDef(23.4f, 0f, -50.0f, 180f, 0.8f);               // at the foot of his Dawn Mural on the temple's lowest wall
                 case "tzayul": return new SpotDef(5.0f, 0f, -51.2f, 0f, 0.8f);                // practising proclamations at the foot of the temple steps (was inside the stair, 23 Dec check)
                 // the market

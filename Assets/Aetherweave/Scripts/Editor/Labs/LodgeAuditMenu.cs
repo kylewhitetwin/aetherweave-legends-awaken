@@ -17,7 +17,7 @@ namespace Aetherweave.EditorTools
                 EditorUtility.DisplayDialog("Lodge reachability", "Press Play first (any screen), then choose this again. It opens the Lodge by itself.", "OK");
                 return;
             }
-            if (LodgeCityScreen.Open == null && GameRoot.I != null) GameRoot.I.Navigate(ScreenId.Lodge3D);
+            if (LodgeCityScreen.OpenNow == null && GameRoot.I != null) GameRoot.I.Navigate(ScreenId.Lodge3D);
             waitUntil = EditorApplication.timeSinceStartup + 120.0; nextTry = EditorApplication.timeSinceStartup + 4.0;
             EditorApplication.update -= Poll;
             EditorApplication.update += Poll;
@@ -33,7 +33,7 @@ namespace Aetherweave.EditorTools
                 if (Application.isPlaying) EditorUtility.DisplayDialog("Lodge reachability", "The Lodge didn't open (is it unlocked in this save?).", "OK");
                 return;
             }
-            if (LodgeCityScreen.Open == null)
+            if (LodgeCityScreen.OpenNow == null)
             {
                 readyAt = -1;
                 // still on the title or a loading card: ask again every few seconds (a Navigate during a loading card is ignored)
@@ -45,7 +45,7 @@ namespace Aetherweave.EditorTools
             EditorApplication.update -= Poll; readyAt = -1;
             EditorUtility.DisplayProgressBar("Lodge reachability", "Mapping the city (this takes a little while)...", 0.5f);
             string head;
-            try { head = LodgeCityScreen.Open.RunReachAudit(); }
+            try { head = LodgeCityScreen.OpenNow.RunReachAudit(); }
             finally { EditorUtility.ClearProgressBar(); }
             EditorUtility.DisplayDialog("Lodge reachability", head + "\n\nThe full report is in Builds/LodgeAudit.txt.", "OK");
         }

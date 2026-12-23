@@ -16,6 +16,10 @@ namespace Aetherweave
     {
         public static LodgeCityScreen Open { get; private set; }
 
+        /// <summary>The Lodge that is open now, if its world still exists. Play mode here keeps statics between runs, so
+        /// Open can still name the Lodge of an earlier run, long destroyed (the check then failed on it, 23 Dec).</summary>
+        public static LodgeCityScreen OpenNow { get { return Open != null && Open.world != null ? Open : null; } }
+
         // the test body matches the player's controller (LodgeCityScreen: height 1.75, radius 0.32, step offset 0.42): it steps
         // up 0.42 m at most, and anything lower than that under its feet (a stair step, a kerb) doesn't block it. Earlier
         // versions stepped 0.55 m, read every stair as a wall (the body on one step touched the next) and let it slip
@@ -118,7 +122,17 @@ namespace Aetherweave
                     {
                         if (reach[j]) continue;
                         float dy = ys[j] - y;
-                        if (dy > AStepUp || dy < -AFall) continue;
+                        if (dy < -AFall) continue;
+                        if (dy > AStepUp)
+                        {
+                            // a stair is finer than the 0.5 m grid (0.25 m steps every 0.3 m): two neighbouring places can be two
+                            // steps apart. It counts if the surface halfway between is a step up from here and a step down from there
+                            if (dy > 2f * AStepUp) continue;
+                            RaycastHit mh;
+                            var mid = new Vector3(a.x + dx[d] * AGrid * 0.5f, ys[j] + 0.3f, a.z + dz[d] * AGrid * 0.5f);
+                            if (!Physics.Raycast(mid, Vector3.down, out mh, dy + 0.6f, ~0, QueryTriggerInteraction.Ignore)) continue;
+                            if (mh.point.y - y > AStepUp + 0.01f || ys[j] - mh.point.y > AStepUp + 0.01f) continue;
+                        }
                         var b = new Vector3(a.x + dx[d] * AGrid, ys[j], a.z + dz[d] * AGrid);
                         float hy = Mathf.Max(y, ys[j]);
                         RaycastHit lh;
@@ -142,12 +156,24 @@ namespace Aetherweave
             var sb = new StringBuilder();
             var failing = new List<Vector3>();
             var detail = new List<string>();
+            var notes = new StringBuilder();   // places that are fine as they are, listed but not counted
             int bad = 0, checkedN = 0;
             System.Action<string, Vector3, bool> check = (what, p, needWalk) =>
             {
                 checkedN++;
                 int i = Nearest(p, n, colStart, ys, 0.45f);
-                string res = i < 0 ? "NO FLOOR or blocked by a wall" : !reach[i] && needWalk ? "can't be reached on foot" : null;
+                // an outing's seat is where it puts you, not a grid place: a narrow ledge can be finer than the 0.5 m grid,
+                // so a seat counts if a body fits at that exact point, standing on something
+                bool seatFits = false;
+                if (i < 0 && !needWalk)
+                {
+                    RaycastHit fh;
+                    if (Physics.Raycast(p + Vector3.up * 0.3f, Vector3.down, out fh, 0.8f, ~0, QueryTriggerInteraction.Ignore)
+                        && Physics.OverlapCapsuleNonAlloc(fh.point + Vector3.up * AKnee, fh.point + Vector3.up * AHead, ABodyR - 0.04f, over, ~0, QueryTriggerInteraction.Ignore) == 0)
+                        seatFits = true;
+                }
+                string res = seatFits ? null : i < 0 ? "NO FLOOR or blocked by a wall" : !reach[i] && needWalk ? "can't be reached on foot" : null;
+                if (res != null && what == "outing bath (him)") { notes.AppendLine("  outing bath (him): in the pool, by design"); res = null; }
                 if (res != null && detail.Count < 40)
                 {
                     // what the map saw there: each surface under the spot, and what crowds a body standing on it
@@ -176,6 +202,29 @@ namespace Aetherweave
                 check(c.id + " night spot", Spot(c.id, true).at, true);
             }
             for (int i = 0; i < AfternoonSpots.Length; i++) check("afternoon spot " + i, AfternoonSpots[i], true);
+            // every named place (rooms, homes, markets, gates): somewhere inside it, at its own heights, can be walked to
+            foreach (var room in namedRooms)
+            {
+                checkedN++;
+                bool got = false, floor = false;
+                int cx0 = Mathf.FloorToInt((room.area.xMin - AMin) / AGrid), cx1 = Mathf.FloorToInt((room.area.xMax - AMin) / AGrid);
+                int cz0 = Mathf.FloorToInt((room.area.yMin - AMin) / AGrid), cz1 = Mathf.FloorToInt((room.area.yMax - AMin) / AGrid);
+                for (int iz = Mathf.Max(0, cz0); iz <= Mathf.Min(n - 1, cz1) && !got; iz++)
+                    for (int ix = Mathf.Max(0, cx0); ix <= Mathf.Min(n - 1, cx1) && !got; ix++)
+                    {
+                        int c = iz * n + ix;
+                        for (int i = colStart[c]; i < colStart[c + 1]; i++)
+                            if (ys[i] >= room.y0 && ys[i] <= room.y1) { floor = true; if (reach[i]) { got = true; break; } }
+                    }
+                if (!got && room.name == "Reyn's Camp") { notes.AppendLine("  place \"Reyn's Camp\": reached by canoe from the canal pier, by design"); continue; }
+                if (!got)
+                {
+                    bad++;
+                    var rc = room.area.center;
+                    sb.AppendLine("  place \"" + room.name + "\" (x " + room.area.xMin.ToString("0") + ".." + room.area.xMax.ToString("0") + ", z " + room.area.yMin.ToString("0") + ".." + room.area.yMax.ToString("0") + ", y " + room.y0.ToString("0.0") + ".." + room.y1.ToString("0.0") + "): " + (floor ? "has floor, but none of it can be walked to" : "no room to stand anywhere inside"));
+                    failing.Add(new Vector3(rc.x, room.y0 < 0f ? 0f : room.y0, rc.y));
+                }
+            }
             foreach (var o in Outings)
             {
                 if (o.boat) continue;   // you sit in a canoe on the water
@@ -243,7 +292,7 @@ namespace Aetherweave
                 for (int h = 0; h < k2; h++) line.Append(" " + hits[h].collider.name + "@" + hits[h].point.y.ToString("0.00"));
                 bl.AppendLine(line.ToString());
             }
-            string report = head + "\n" + (bad == 0 ? "  Every spot has floor, room to stand, and can be walked to.\n" : sb.ToString()) + "\n" + bl;
+            string report = head + "\n" + (bad == 0 ? "  Every spot has floor, room to stand, and can be walked to.\n" : sb.ToString()) + (notes.Length > 0 ? "Fine as they are (not counted):\n" + notes : "") + "\n" + bl;
             try
             {
                 string dir = System.IO.Path.Combine(Application.dataPath, "../Builds");

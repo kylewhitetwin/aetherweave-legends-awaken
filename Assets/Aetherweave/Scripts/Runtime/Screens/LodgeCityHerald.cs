@@ -42,7 +42,9 @@ namespace Aetherweave
                 float za = HHz1 - t - 0.2f - i * 0.4f;
                 Block("HeraldStep", mWood, st, 34.2f, HHx1 - t, 0f, (i + 1) * HHLoft / 10f, za - 0.4f, za, 1f);
             }
-            Barrier(34.05f, 34.2f, 0f, 3.4f, -64f, HHz1 - t);   // the stair's open side
+            // the stair's open side, open beside its first three steps so you can step on from inside the door (it used to run
+            // the whole length, and the stair's foot is only 0.2 m from the north wall: there was no way onto it; 23 Dec check)
+            Barrier(34.05f, 34.2f, 0f, 3.4f, -64f, HHz1 - t - 0.2f - 3 * 0.4f);
 
             // the bell beam over the open side, and the five bells: four wrapped, the apprentice bell bare and shining
             Block("BellBeam", mWood, st, 30.2f, 30.45f, 4.0f, 4.2f, HHz0 + 0.3f, HHz1 - 0.3f, 1f, false);
