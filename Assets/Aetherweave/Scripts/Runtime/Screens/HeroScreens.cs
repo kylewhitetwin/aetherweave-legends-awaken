@@ -15,6 +15,21 @@ namespace Aetherweave
 
         public static bool Active { get { return rarityF > 0 || elementF >= 0 || persF >= 0; } }
 
+        const string ShowShiftKey = "aw.heroes.showshift";
+        /// <summary>Show shift (owner, 23 Dec): the Heroes list gives every form of a hero its own card instead of one card
+        /// per hero. Only once Act 2 has started (test mode counts); remembered between sessions.</summary>
+        public static bool ShowShift
+        {
+            get { return Game.Act2Started && PlayerPrefs.GetInt(ShowShiftKey, 0) == 1; }
+            set { PlayerPrefs.SetInt(ShowShiftKey, value ? 1 : 0); PlayerPrefs.Save(); }
+        }
+
+        /// <summary>Whether a hero gets a card on the Heroes list: one per hero, or one per form with Show shift on.</summary>
+        public static bool Listed(CharacterData c)
+        {
+            return ShowShift ? Game.Visible(c) : Game.CardFace(c);
+        }
+
         // the main colour of each painted icon (sampled from Art/Icons el_*.png and pers_*.png), by enum order
         static readonly string[] ElementHex = { "ea5d2e", "48ea2e", "2e9cea", "eaa02e", "b643ea" };                          // Ember, Verdant, Tide, Solar, Arcane
         // Striker (Fierce) is brown and Healer (Gracious) white by the owner's choice, so the gold icons read apart
@@ -93,6 +108,8 @@ namespace Aetherweave
                 UI.IconChip(r1, null, Color.white, Sorts[i], sortMode == i, () => { sortMode = k; rebuild(); }, 110);
             }
             if (ownedToggle) { Gap(r1); UI.IconChip(r1, null, Color.white, "Owned only", ownedOnly, () => { ownedOnly = !ownedOnly; rebuild(); }, 170); }
+            // hidden until Act 2: before then the chip isn't drawn at all
+            if (ownedToggle && Game.Act2Started) { bool on = ShowShift; UI.IconChip(r1, null, Color.white, "Show shift", on, () => { ShowShift = !on; rebuild(); }, 170); }
 
             float sq = phone ? 72 : 60;   // the icon chips are square
             var r2 = FilterRow(panel.transform, "Element", rowH);
@@ -179,7 +196,7 @@ namespace Aetherweave
             HeroFilter.Panel(content, Rebuild, true, c => true);
 
             var list = new List<CharacterData>();
-            foreach (var c in Game.DB.characters) if (c != null && Game.CardFace(c) && HeroFilter.Match(c, true)) list.Add(c);   // one card per hero (shifts)
+            foreach (var c in Game.DB.characters) if (c != null && HeroFilter.Listed(c) && HeroFilter.Match(c, true)) list.Add(c);   // one card per hero, or per form with Show shift
             list.Sort(HeroFilter.Compare);
             HeroDetailScreen.Browse = new List<string>();
             foreach (var c in list) HeroDetailScreen.Browse.Add(c.id);
@@ -225,6 +242,13 @@ namespace Aetherweave
         List<string> BrowseList()
         {
             var l = new List<string>();
+            // Show shift: the arrows step through the list as shown, every form its own stop
+            if (back != ScreenId.Team && HeroFilter.ShowShift && Browse != null && Browse.Contains(c.id))
+            {
+                l.AddRange(Browse);
+                l.RemoveAll(id => id != c.id && Game.Owned(id) == null);
+                return l;
+            }
             if (back == ScreenId.Team) { foreach (var oc in Game.OwnedCharacters()) l.Add(oc.id); }
             else if (Browse != null && Browse.Exists(b => { var bc = Game.DB.Character(b); return bc != null && bc.FormGroup == c.FormGroup; })) l.AddRange(Browse);
             else foreach (var ac in Game.DB.characters) if (ac != null) l.Add(ac.id);
