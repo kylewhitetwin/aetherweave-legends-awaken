@@ -171,6 +171,14 @@ namespace Aetherweave.EditorTools
             return path.Contains("/Portraits/") || path.Contains("/BattleArt/") || path.Contains("/Enemies/") || path.Contains("/Costumes/");
         }
 
+        /// <summary>Muse's farm pictures shown in the 3D farm view (not the menu icons): grow_*, egret, reed_clump, lily_pad, butterfly.</summary>
+        static bool IsFarmWorldArt(string path)
+        {
+            if (!path.StartsWith(FarmRoot)) return false;
+            string f = System.IO.Path.GetFileNameWithoutExtension(path);
+            return f.StartsWith("grow_") || f == "egret" || f == "reed_clump" || f == "lily_pad" || f == "butterfly";
+        }
+
         public static void ApplySettings(TextureImporter ti, string path)
         {
             if (path.Contains("/AppIcon/"))
@@ -191,6 +199,13 @@ namespace Aetherweave.EditorTools
             if (IsPortraitArt(path)) ti.maxTextureSize = 1024;
             else ti.maxTextureSize = path.StartsWith(FarmRoot) ? 256 : path.StartsWith(GalleryRoot) ? 2048 : path.StartsWith(CitizenRoot) || path.StartsWith(SideRoot) ? 1024 : 2048;   // reference sheets 2048 (were 4096; APK size, 22 Dec)
             AndroidAstc(ti, AndroidBlock(path));
+            if (IsFarmWorldArt(path))
+            {
+                // the farm's plants, egret, reeds, lily pads and butterflies stand in the 3D farm view: mipmapped, 512
+                ti.mipmapEnabled = true;
+                ti.wrapMode = TextureWrapMode.Clamp;
+                ti.maxTextureSize = 512;
+            }
         }
 
         // ---------- Android ASTC block size per folder (owner-approved compression plan, 22 Dec; built 23 Dec) ----------
