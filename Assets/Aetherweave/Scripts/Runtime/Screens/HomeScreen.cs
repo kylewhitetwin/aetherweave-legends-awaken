@@ -73,7 +73,7 @@ namespace Aetherweave
             int ready = Farm.ReadyCount();
             var b = UI.Button(root, ready > 0 ? "Chinampa Fields  ·  " + ready + " ready" : "Chinampa Fields", () => GameRoot.I.Navigate(ScreenId.Farm), ready > 0 ? BtnStyle.Gold : BtnStyle.Dark, 24);
             float h = UI.Phone ? 84 : 72;
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 24), new Vector2(UI.Phone ? 420 : 380, h));   // bottom left: the right-hand stack would reach the menu card
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 124), new Vector2(UI.Phone ? 420 : 380, h));   // bottom left, above the companion's nameplate (owner screenshot, 22 Dec: at y 24 it covered his name)
             var t = b.GetComponentInChildren<Text>(true);
             if (t != null) { t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = t.fontSize; }
             var farmArt = Farm.Art("ui_farm");
