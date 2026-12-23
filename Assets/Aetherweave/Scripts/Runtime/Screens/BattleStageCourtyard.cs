@@ -388,7 +388,8 @@ namespace Aetherweave
             // corner, flames rising along the left edge below the front heroes). The right edge of this view is
             // where the enemies stand, so there is no foreground banner any more (the old one stood beside the
             // camera, out of the frame); the frond clusters sit only around the brazier, below the fighters' feet.
-            Brazier(k, root, new Vector3(-7.2f, 0f, -3.8f), 1.35f, true, false, 4.2f);   // projected: bowl at the left edge, flames up the edge, clear of the back row
+            // no foreground brazier for now: at the owner's view, with the heroes back in their stage rows (22 Dec), any
+            // brazier near the camera rises into the back row; the low fronds frame the bottom instead
 
             // alpha-cut frond clusters, turned toward the resting camera
             var tex = CityTex.Load("foliage_frond");

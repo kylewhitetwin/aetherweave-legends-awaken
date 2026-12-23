@@ -234,9 +234,8 @@ namespace Aetherweave
         /// <summary>
         /// Rows (doc, "Layout"): heroes on the left, the front row nearer the middle and the back row behind it, between
         /// the front row's gaps; each row runs from the far side (higher on screen, a little further out) to the near
-        /// side. Enemies mirror them; a boss stands alone in the middle of his side. Laid out along the camera's own
-        /// left-right and depth (owner, 22 Dec: at his 30° turn the world-aligned rows bunched into one clump), round
-        /// the sun medallion, so all five stand apart at any turn.
+        /// side. Enemies mirror them; a boss stands alone in the middle of his side. Laid out on the stage itself, not
+        /// along the camera (owner, 22 Dec: "put the heroes back to where they were").
         /// </summary>
         void Lay(List<BattleUnit> side, bool heroes)
         {
@@ -244,8 +243,8 @@ namespace Aetherweave
             bool rows = side.Exists(o => o.backRow) && side.Exists(o => !o.backRow);
             var front = rows ? side.FindAll(o => !o.backRow) : side;
             var back = rows ? side.FindAll(o => o.backRow) : new List<BattleUnit>();
-            LayRow(front, sign, 2.9f, 0f);
-            LayRow(back, sign, 5.7f, 0.85f);
+            LayRow(front, sign, 3.2f, 0f);
+            LayRow(back, sign, 5.9f, 0.7f);
         }
 
         static readonly Vector3 Centre = new Vector3(0f, 0f, 0.7f);
@@ -254,17 +253,16 @@ namespace Aetherweave
         Vector3 Depth { get { float r = yaw * Mathf.Deg2Rad; return new Vector3(Mathf.Sin(r), 0f, Mathf.Cos(r)); } }
         Vector3 Spot(float lateral, float depth) { return Centre + Right * lateral + Depth * depth; }
 
-        void LayRow(List<BattleUnit> row, float sign, float baseX, float dShift)
+        void LayRow(List<BattleUnit> row, float sign, float baseX, float zShift)
         {
             int n = row.Count;
             for (int i = 0; i < n; i++)
             {
                 var u = row[i];
-                float d = (n - 1) * 0.5f - i;              // far (+) to near (-)
-                float depth = d * 1.7f + dShift;
-                float lateral = sign * (baseX + d * 0.6f);   // the far end of a row sits a little further out
-                if (u.isBoss) { lateral = sign * 4.8f; depth = 0.5f; }
-                Add(u, Spot(lateral, depth));
+                float z = n == 1 ? 0.4f : Mathf.Lerp(2.2f, -1.6f, i / (float)(n - 1));
+                float x = sign * (baseX + z * 0.45f);   // the far end of a row sits a little further out
+                if (u.isBoss) { x = sign * 4.9f; z = 0.8f; }
+                Add(u, new Vector3(x, 0f, z + zShift));
             }
         }
 
