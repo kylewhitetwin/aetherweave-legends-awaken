@@ -164,7 +164,7 @@ namespace Aetherweave
             foreach (var o in Outings)
             {
                 if (o.boat) continue;   // you sit in a canoe on the water
-                check("outing " + o.id + " (you)", o.you, true);
+                check("outing " + o.id + " (you)", o.you, false);   // an outing takes you there: it needs floor and room, not a path
                 check("outing " + o.id + " (him)", o.him, false);
             }
 

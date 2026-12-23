@@ -50,7 +50,7 @@ namespace Aetherweave
         {
             new Vector3(4.6f, 0f, 1.2f), new Vector3(-4.6f, 0f, -1.4f), new Vector3(9f, 0f, -10f), new Vector3(-9.5f, 0f, -12.5f),
             new Vector3(34.5f, 0f, -17f), new Vector3(34.5f, 0f, 4.5f), new Vector3(26f, 0f, 1f),
-            new Vector3(-26f, 0f, -6f), new Vector3(-25f, 0f, 9f), new Vector3(-26.5f, 0f, 20f),
+            new Vector3(-26f, 0f, -6f), new Vector3(-25f, 0f, 9f), new Vector3(-26.5f, 0f, 17.6f),
             new Vector3(-20.5f, 0f, -50.5f), new Vector3(12f, 0f, -50.5f), new Vector3(2.2f, 0f, -31f),
             new Vector3(38.4f, 0f, 17.4f), new Vector3(-32.6f, 0f, -60.6f), new Vector3(-2.5f, 0f, -38f),
             new Vector3(37f, 0.03f, -100f), new Vector3(41f, 0.03f, -64f), new Vector3(-4.5f, 0f, 29f), new Vector3(4.5f, 0f, 30.5f)

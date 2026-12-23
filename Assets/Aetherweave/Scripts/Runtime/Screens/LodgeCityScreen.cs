@@ -2464,15 +2464,15 @@ namespace Aetherweave
                 case "hector": return new SpotDef(18.6f, 0f, 16.6f, 180f, 0.4f);      // at the foot of the east stair
                 case "corin": return new SpotDef(-6f, 0f, 19.6f, 180f, 1f);           // under the colonnade
                 case "pip": return new SpotDef(6f, 0f, 19.6f, 180f, 1f);
-                case "tavi": return new SpotDef(12f, 0f, 19f, 180f, 1.2f);            // by the palace stair, where the messengers wait
+                case "tavi": return new SpotDef(12.5f, 0f, 18f, 180f, 1.2f);          // by the palace stair, where the messengers wait (was on the stair's bottom step, 23 Dec check)
                 // temple
                 case "tezca": return new SpotDef(-6f, 0f, -50.5f, 0f, 1.0f);                  // at the foot of the grand stair
                 case "bartholomew": return new SpotDef(9.5f, TempleTop, -76f, -90f, 0.3f);     // at the shrine on the summit
                 case "elden": return new SpotDef(-10f, 8f, -59.5f, 90f, 0.5f);                 // the archive niche on the second ledge
                 case "ishan": return new SpotDef(3f, TempleTop, -83f, 180f, 0.6f);             // in the Sunwheel room
                 case "noct": return new SpotDef(12f, 4f, -54.5f, -90f, 0.6f);                  // the little chapel on the first ledge
-                case "nilo": return new SpotDef(-15.8f, 0f, -50.0f, 180f, 0.8f);              // at the foot of his Dawn Mural on the temple's lowest wall
-                case "tzayul": return new SpotDef(-1.5f, 0f, -50.5f, 0f, 0.8f);               // practising proclamations on the temple steps
+                case "nilo": return new SpotDef(23.4f, 0f, -50.0f, 180f, 0.8f);               // at the foot of his Dawn Mural on the temple's lowest wall
+                case "tzayul": return new SpotDef(5.0f, 0f, -51.2f, 0f, 0.8f);                // practising proclamations at the foot of the temple steps (was inside the stair, 23 Dec check)
                 // the market
                 case "hildergrant": return new SpotDef(27f, 0f, -22.3f, 180f, 0.4f);     // at the dice table
                 case "ozric": return new SpotDef(31f, 0f, -12f, -90f, 0.3f);             // behind his tea-and-hex stall
@@ -2488,7 +2488,7 @@ namespace Aetherweave
                 case "pizo": return new SpotDef(-29.4f, 0f, 10.2f, 90f, 0.6f);           // poking along the canal edge by the pier
                 case "lanu": return new SpotDef(-14.5f, 0f, 5.2f, 120f, 0.5f);           // under the garden trees (he keeps to the shade)
                 case "reyn": return new SpotDef(-26f, 2.5f, 24f, 180f, 0.4f);            // up on the lookout
-                case "vesper": return new SpotDef(-45.4f, 0f, -18.6f, 90f, 0.2f);        // in the alley
+                case "vesper": return new SpotDef(-45.4f, 0f, -16.25f, 90f, 0.2f);       // in the alley (was inside the house beside it, 23 Dec check)
                 case "toma": return new SpotDef(-27.2f, 0f, -20f, 90f, 0.6f);            // at his lantern shop
             }
             // anyone new: a free place around the fountain
