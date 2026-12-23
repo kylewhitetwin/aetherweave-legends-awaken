@@ -40,6 +40,8 @@ namespace Aetherweave
             var hits = new RaycastHit[24];
             var over = new Collider[8];
             float cosLimit = Mathf.Cos(50f * Mathf.Deg2Rad);
+            var crowders = new Dictionary<string, int>();
+            var crowderAt = new Dictionary<string, Vector3>();
             for (int iz = 0; iz < n; iz++)
                 for (int ix = 0; ix < n; ix++)
                 {
@@ -55,7 +57,20 @@ namespace Aetherweave
                         if (y < ABottom) continue;
                         var p = new Vector3(x, y, z);
                         int o = Physics.OverlapCapsuleNonAlloc(p + Vector3.up * 0.33f, p + Vector3.up * 1.45f, 0.27f, over, ~0, QueryTriggerInteraction.Ignore);
-                        if (o > 0) continue;   // no room to stand
+                        if (o > 0)
+                        {
+                            // no room to stand: note what fills the space, if it isn't the surface that was hit
+                            for (int q = 0; q < o; q++)
+                            {
+                                if (over[q] == hits[h].collider) continue;
+                                var tr = over[q].transform;
+                                string key = (tr.parent != null ? tr.parent.name + "/" : "") + tr.name;
+                                int cnt; crowders.TryGetValue(key, out cnt); crowders[key] = cnt + 1;
+                                if (cnt == 0) crowderAt[key] = p;
+                                break;
+                            }
+                            continue;
+                        }
                         bool dup = false; foreach (var f in found) if (Mathf.Abs(f - y) < 0.05f) dup = true;
                         if (!dup) found.Add(y);
                     }
@@ -110,13 +125,14 @@ namespace Aetherweave
 
             // every hero's spots and every outing's seats
             var sb = new StringBuilder();
+            var failing = new List<Vector3>();
             int bad = 0, checkedN = 0;
             System.Action<string, Vector3, bool> check = (what, p, needWalk) =>
             {
                 checkedN++;
                 int i = Nearest(p, n, colStart, ys, 0.45f);
                 string res = i < 0 ? "NO FLOOR or blocked by a wall" : !reach[i] && needWalk ? "can't be reached on foot" : null;
-                if (res != null) { bad++; sb.AppendLine("  " + what + " at " + p.x.ToString("0.0") + ", " + p.y.ToString("0.0") + ", " + p.z.ToString("0.0") + ": " + res); }
+                if (res != null) { bad++; failing.Add(p); sb.AppendLine("  " + what + " at " + p.x.ToString("0.0") + ", " + p.y.ToString("0.0") + ", " + p.z.ToString("0.0") + ": " + res); }
             };
             foreach (var c in Game.DB.characters)
             {
@@ -148,6 +164,28 @@ namespace Aetherweave
             {
                 var q = blockerAt[top[i].Key];
                 bl.AppendLine("  " + top[i].Key + "  x" + top[i].Value + "  at " + q.x.ToString("0.0") + ", " + q.y.ToString("0.0") + ", " + q.z.ToString("0.0"));
+            }
+            var top2 = new List<KeyValuePair<string, int>>(crowders);
+            top2.Sort((u, v) => v.Value.CompareTo(u.Value));
+            bl.AppendLine("What leaves no room to stand on a floor most often (collider, places, first place):");
+            for (int i = 0; i < top2.Count && i < 30; i++)
+            {
+                var q = crowderAt[top2[i].Key];
+                bl.AppendLine("  " + top2[i].Key + "  x" + top2[i].Value + "  at " + q.x.ToString("0.0") + ", " + q.y.ToString("0.0") + ", " + q.z.ToString("0.0"));
+            }
+            // the floor under a few failing spots, as the map saw it
+            bl.AppendLine("Under the first failing spots (heights mapped in that column):");
+            int shown = 0;
+            foreach (var pt in failing)
+            {
+                if (shown++ >= 12) break;
+                int ix = Mathf.FloorToInt((pt.x - AMin) / AGrid), iz = Mathf.FloorToInt((pt.z - AMin) / AGrid);
+                var line = new StringBuilder("  " + pt.x.ToString("0.0") + ", " + pt.y.ToString("0.0") + ", " + pt.z.ToString("0.0") + ": ");
+                if (ix >= 0 && iz >= 0 && ix < n && iz < n) { int c = iz * n + ix; for (int i = colStart[c]; i < colStart[c + 1]; i++) line.Append(ys[i].ToString("0.00") + (reach[i] ? "(walked) " : " ")); }
+                int k2 = Physics.RaycastNonAlloc(new Vector3(pt.x, ATop, pt.z), Vector3.down, hits, ATop - ABottom + 0.1f, ~0, QueryTriggerInteraction.Ignore);
+                line.Append(" | hits:");
+                for (int h = 0; h < k2; h++) line.Append(" " + hits[h].collider.name + "@" + hits[h].point.y.ToString("0.00"));
+                bl.AppendLine(line.ToString());
             }
             string report = head + "\n" + (bad == 0 ? "  Every spot has floor, room to stand, and can be walked to.\n" : sb.ToString()) + "\n" + bl;
             try
