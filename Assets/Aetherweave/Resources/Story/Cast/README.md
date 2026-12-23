@@ -18,7 +18,7 @@ In now (owner-approved NPC package, 20 Dec 2026; imported by `Tools/art/npc_cast
 | neli | Neli, the interpreter, mockingbird | full + 8 busts |
 | priest | Temple priest, spoonbill | full + neutral |
 | coralgate_lord | Lord of Coralgate, sea turtle (speaker "Coralgate Lord" until named) | full + neutral |
-| runner | The prologue's runner: Tavi Fleetfoot before he joins | full + neutral |
+| runner | The prologue's runner: Tavi Fleetfoot before he joins (a mouse since 23 Dec; the rabbit art is retired) | full + 8 busts |
 | stallholder | The stage 1-1 stallholder: Renzo Maiz before he joins | full + neutral |
 
 The runner and stallholder are heroes appearing as civilians (owner's decision): keep this art for those
