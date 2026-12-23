@@ -188,11 +188,13 @@ namespace Aetherweave
         ChibiFrame Frame()
         {
             var c = new ChibiFrame { pose = "idle", sx = 1, sy = 1, sat = 1, alpha = 1, fcol = Color.white, label = "" };
-            float per = Low ? 0.95f : 1.6f, amp = Low ? 1.7f : 1f;
+            // a calm breath (owner, 23 Dec: "a little less bouncy in idle"): slower and about half the old size
+            // (was 1.6 s, stretch 2.8%, head bob 10, head turn 2.2; low health 0.95 s at 1.7x)
+            float per = Low ? 1.15f : 2.1f, amp = Low ? 1.4f : 1f;
             float ph = 2 * Mathf.PI * idleT / per;
-            float bx = 1 - 0.012f * amp * Mathf.Sin(ph), by = 1 + 0.028f * amp * Mathf.Sin(ph);
-            c.sx = bx; c.sy = by; c.hr = 2.2f * amp * Mathf.Sin(ph - 0.9f); c.lean = 1.2f * Mathf.Sin(ph * 0.5f);
-            c.hy = -10f * amp * Mathf.Sin(ph - 0.7f);
+            float bx = 1 - 0.007f * amp * Mathf.Sin(ph), by = 1 + 0.015f * amp * Mathf.Sin(ph);
+            c.sx = bx; c.sy = by; c.hr = 1.3f * amp * Mathf.Sin(ph - 0.9f); c.lean = 0.8f * Mathf.Sin(ph * 0.5f);
+            c.hy = -5.5f * amp * Mathf.Sin(ph - 0.7f);
             if (Stunned) { c.pose = "stunned"; c.lean = 7 * Mathf.Sin(idleT * 4.2f); c.hr = -6 * Mathf.Sin(idleT * 4.2f - 0.6f); c.hy = 0; }
             else if (Low) c.pose = "idle_low";
             if (Celebrating && action == "") { action = "victory"; t = 0.62f + Mathf.Repeat(idleT, 2f); }
