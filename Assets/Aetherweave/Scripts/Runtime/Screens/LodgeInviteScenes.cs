@@ -3277,6 +3277,23 @@ namespace Aetherweave
 
             d["tzayul"] = new Dictionary<string, HangLine[]>
             {
+                { "tzayul_loft", Sc("tzayul",   // owner-approved 23 Dec ("Tzayul's personal area: the herald's bell loft")
+                    "~The herald's house leans against the east side of the temple plaza. Tzayul leads you up a ladder into the loft, where a row of festival bells hangs from a beam, each one wrapped in cloth.",
+                    "H:Welcome to the bell loft! Mind your head. Mind the bells. Mind EVERYTHING.",
+                    "N:Apprentices polish the bells. Every single one, before every festival. The herald says a dull bell sounds dull. I don't think that's true, but I don't argue with the herald.",
+                    "~He unwraps the smallest bell and rubs it with a cloth until it glows.",
+                    "N:This one's mine. The apprentice bell. It rings first, so the big ones know when to start.",
+                    "E:It's very small. Nobody hears it over the others. But they all wait for it.",
+                    "~He hangs it back on its hook and nudges it. A tiny, clear note rings out over the plaza.",
+                    "S:My mother wanted me to be a feather-worker, like her. Quiet work. Sitting work. I tried. I sang the whole time. The other workers moved their benches.",
+                    "N:Then the herald walked past our door and heard me. He said, \"That boy has a voice like a road.\" I didn't know what it meant. I still say it all the time.",
+                    "?Ring it?|Ring the little bell.|Ring a big one.",
+                    "1>~You ring the apprentice bell. Its note is small and bright, and somewhere in the plaza a child looks up.",
+                    "1>H:See? Someone always hears it. Always.",
+                    "2>~You ring the great bell. The whole loft hums. Tzayul clamps his wings over his ears, delighted.",
+                    "2>U:The herald is going to KILL us. That was perfect. Do it again. No, don't. Yes. No.",
+                    "~He wraps the bells again one by one, as carefully as if they were asleep.",
+                    "H:You can come and polish with me any time. I'll teach you which ones are grumpy. All of them. The big ones are grumpy.") },
                 { "tavern", Sc("tzayul",   // owner-approved 23 Dec ("Tzayul's everyday outings")
                     "~Tzayul arrives at the tavern a little out of breath, his tail feathers catching on the doorframe.",
                     "H:Weaver! I ran. Heralds don't run, they PROCEED. I proceeded very fast.",

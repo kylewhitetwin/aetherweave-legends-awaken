@@ -999,6 +999,7 @@ namespace Aetherweave
             BuildPalaceGrounds(root);
             BuildReynCamp(root);
             BuildPipLoft(root);
+            BuildHeraldHouse(root);   // Tzayul's bell loft on the temple plaza (owner-approved 23 Dec)
             BuildBramYard(root);
             BuildLindenGarden(root);
             BuildQuarterSW(root);
