@@ -136,6 +136,7 @@ namespace Aetherweave.EditorTools
                 ct.anisoLevel = 4;
                 ct.maxTextureSize = assetPath.Contains("_pano_") ? 4096 : 1024;   // the mountain panoramas wrap the whole horizon
                 ct.textureCompression = TextureImporterCompression.Compressed;
+                AndroidAstc(ct, AndroidBlock(assetPath));
                 return;
             }
             if (assetPath.StartsWith(SpriteRoot) || assetPath.StartsWith(PrivateSpriteRoot))
@@ -148,6 +149,8 @@ namespace Aetherweave.EditorTools
                 st.wrapMode = TextureWrapMode.Clamp;
                 st.filterMode = FilterMode.Trilinear;
                 st.maxTextureSize = 1024;
+                st.textureCompression = TextureImporterCompression.Compressed;
+                AndroidAstc(st, AndroidBlock(assetPath));
                 return;
             }
             if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(CostumeRoot) && !assetPath.StartsWith(CitizenRoot) && !assetPath.StartsWith(SideRoot) && !assetPath.StartsWith(FarmRoot)) return;
@@ -184,6 +187,37 @@ namespace Aetherweave.EditorTools
             ti.textureCompression = TextureImporterCompression.Compressed;
             if (IsPortraitArt(path)) ti.maxTextureSize = 1024;
             else ti.maxTextureSize = path.StartsWith(FarmRoot) ? 256 : path.StartsWith(GalleryRoot) ? 2048 : path.StartsWith(CitizenRoot) || path.StartsWith(SideRoot) ? 1024 : 2048;   // reference sheets 2048 (were 4096; APK size, 22 Dec)
+            AndroidAstc(ti, AndroidBlock(path));
+        }
+
+        // ---------- Android ASTC block size per folder (owner-approved compression plan, 22 Dec; built 23 Dec) ----------
+        // 6x6 (about 3.6 bits a pixel) is the default for art people look at closely: full bodies, expressions, portraits,
+        // costumes, citizens, the Lodge's walls. 8x8 (2 bits a pixel, about half again) for art drawn small or soft:
+        // battle chibis, menu backgrounds and the Lodge's mountain panoramas.
+
+        /// <summary>The ASTC block a picture gets on Android.</summary>
+        public static TextureImporterFormat AndroidBlock(string path)
+        {
+            if (path.StartsWith(SpriteRoot) || path.StartsWith(PrivateSpriteRoot)) return TextureImporterFormat.ASTC_8x8;
+            if (path.StartsWith(ArtRoot + "/Backgrounds/")) return TextureImporterFormat.ASTC_8x8;
+            if (path.StartsWith(CityTexRoot) && path.Contains("_pano_")) return TextureImporterFormat.ASTC_8x8;
+            return TextureImporterFormat.ASTC_6x6;
+        }
+
+        static void AndroidAstc(TextureImporter ti, TextureImporterFormat block)
+        {
+            var a = ti.GetPlatformTextureSettings("Android");
+            a.name = "Android";
+            a.overridden = true;
+            a.format = block;
+            a.maxTextureSize = ti.maxTextureSize;
+            ti.SetPlatformTextureSettings(a);
+        }
+
+        static bool AndroidStale(TextureImporter ti, string path)
+        {
+            var a = ti.GetPlatformTextureSettings("Android");
+            return !a.overridden || a.format != AndroidBlock(path) || a.maxTextureSize != ti.maxTextureSize;
         }
 
         /// <summary>Makes any picture usable as a portrait: a sprite, compressed. Used by the Character and Monster Labs.</summary>
@@ -205,7 +239,7 @@ namespace Aetherweave.EditorTools
         [MenuItem("Aetherweave/Android/Reapply Art Import Settings")]
         public static void ReapplyArtSettings()
         {
-            var roots = new[] { ArtRoot, GalleryRoot, CastRoot, CostumeRoot, CitizenRoot, SideRoot, FarmRoot }.Where(AssetDatabase.IsValidFolder).ToArray();
+            var roots = new[] { ArtRoot, GalleryRoot, CastRoot, CostumeRoot, CitizenRoot, SideRoot, FarmRoot, SpriteRoot, PrivateSpriteRoot, CityTexRoot }.Where(AssetDatabase.IsValidFolder).ToArray();
             var guids = AssetDatabase.FindAssets("t:Texture2D", roots);
             var stale = new System.Collections.Generic.List<string>();
             foreach (var g in guids)
@@ -213,8 +247,9 @@ namespace Aetherweave.EditorTools
                 string p = AssetDatabase.GUIDToAssetPath(g);
                 var ti = AssetImporter.GetAtPath(p) as TextureImporter;
                 if (ti == null || p.Contains("/AppIcon/")) continue;
+                bool own = p.StartsWith(SpriteRoot) || p.StartsWith(PrivateSpriteRoot) || p.StartsWith(CityTexRoot);   // set up in OnPreprocessTexture, not ApplySettings
                 int max = IsPortraitArt(p) ? 1024 : p.StartsWith(GalleryRoot) ? 2048 : ti.maxTextureSize;
-                if (ti.isReadable || ti.textureCompression == TextureImporterCompression.Uncompressed || ti.maxTextureSize > max) stale.Add(p);
+                if (AndroidStale(ti, p) || (!own && (ti.isReadable || ti.textureCompression == TextureImporterCompression.Uncompressed || ti.maxTextureSize > max))) stale.Add(p);
             }
             if (stale.Count == 0) { EditorUtility.DisplayDialog("Art import settings", "All " + guids.Length + " pictures are up to date.", "OK"); return; }
             try
@@ -224,13 +259,15 @@ namespace Aetherweave.EditorTools
                 {
                     if (EditorUtility.DisplayCancelableProgressBar("Art import settings", stale[i], i / (float)stale.Count)) break;
                     var ti = (TextureImporter)AssetImporter.GetAtPath(stale[i]);
-                    ApplySettings(ti, stale[i]);
+                    bool own = stale[i].StartsWith(SpriteRoot) || stale[i].StartsWith(PrivateSpriteRoot) || stale[i].StartsWith(CityTexRoot);
+                    if (own) AndroidAstc(ti, AndroidBlock(stale[i]));   // the rest is set again by OnPreprocessTexture on re-import
+                    else ApplySettings(ti, stale[i]);
                     ti.SaveAndReimport();
                 }
             }
             finally { AssetDatabase.StopAssetEditing(); EditorUtility.ClearProgressBar(); }
             Debug.Log("Aetherweave: re-imported " + stale.Count + " pictures with the phone settings (compressed, not readable).");
-            EditorUtility.DisplayDialog("Art import settings", "Re-imported " + stale.Count + " pictures (compressed, not readable). Build the APK again to see the new size.", "OK");
+            EditorUtility.DisplayDialog("Art import settings", "Re-imported " + stale.Count + " pictures (compressed, not readable, ASTC on Android). Build the APK again to see the new size.", "OK");
         }
     }
 }
