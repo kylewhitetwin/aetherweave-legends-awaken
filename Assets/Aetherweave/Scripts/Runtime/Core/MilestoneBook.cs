@@ -25,12 +25,12 @@ namespace Aetherweave
                 "+20% damage against bosses and lone enemies.",
                 "Thousand Ash Petals always leaves his chosen target at 3 Burn stacks." } } },
             { "brannoc", new Entry { passive = "Honey Bread", text = new[] {
-                "Stonehide Slam gives him a shield worth 10% of his max HP.",
-                "Once a battle, the first ally to drop below 30% HP is healed 20%.",
-                "Mountain's Fall paralyzes the target for 1 turn if it survives." } } },
+                "Stonehide Slam gives him a shield worth 7% of his max HP.",
+                "Once a battle, the first ally to drop below 30% HP is healed 15%.",
+                "Mountain's Fall has a 50% chance to paralyze the target for 1 turn if it survives." } } },
             { "rowan", new Entry { passive = "The Flowers Talk Back", text = new[] {
-                "Glade Song also gives the back row 10 energy.",
-                "Allies in his row heal 4% max HP each turn.",
+                "Glade Song also gives the back row 6 energy.",
+                "Allies in his row heal 3% max HP each turn.",
                 "Bloom of the First Spring also lifts every ally's seals." } } },
             { "marrek", new Entry { passive = "Hidden Cargo", text = new[] {
                 "Harpoon Hook steals the target's shield, or one buff if it has no shield.",
@@ -49,9 +49,9 @@ namespace Aetherweave
                 "The party starts every battle with +5 SPD.",
                 "Polaris Alignment also gives the party +10% SPD for 2 turns." } } },
             { "griff", new Entry { passive = "Paid in Coin", text = new[] {
-                "Chain Rush bounces to a second enemy for half damage.",
-                "Each enemy that falls gives him 25 energy.",
-                "Cackling Carnage hits paralyzed enemies 20% harder." } } },
+                "Chain Rush bounces to a second enemy for a third of the damage.",
+                "Each enemy that falls gives him 15 energy.",
+                "Cackling Carnage hits paralyzed enemies 15% harder." } } },
             { "thane", new Entry { passive = "Roots Go Deep", text = new[] {
                 "Rootbound Stance heals him 10% max HP each turn while he taunts.",
                 "He can't be sealed and his stats can't be lowered.",
@@ -102,9 +102,9 @@ namespace Aetherweave
                 "Each heal raises his healing by 2%, up to 20%.",
                 "Kindled Mercy also lifts every ally's seals." } } },
             { "kesh", new Entry { passive = "Never as Far Away", text = new[] {
-                "Sting of the Dunes also slows the target by 10% SPD.",
-                "+15% damage to back-row enemies.",
-                "Sandsea Blight's poison hits 30% harder." } } },
+                "Sting of the Dunes also slows the target by 15% SPD.",
+                "+20% damage to back-row enemies.",
+                "Sandsea Blight's poison hits 40% harder." } } },
             { "tezca_prince", new Entry { passive = "Before Breakfast", text = new[] {
                 "Sunrise Pounce also gives the next ally to act +10% SPD for 2 turns.",
                 "The team starts every battle with 10 energy.",

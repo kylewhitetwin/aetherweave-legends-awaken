@@ -760,7 +760,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   // Corin
   var qc=Q(new[]{"corin","durgan"},3,40); var cr=V(qc,"corin"); var cd=V(qc,"durgan"); cd.sealLeft=2; cr.energy=cfg.ultimateCost; qc.HeroAct(cr,ActionKind.Ultimate,null); Check(cd.sealLeft==0,"Corin r3: Kindled Mercy lifts seals");
   // Kesh
-  var qk=Q(new[]{"kesh"},3,41); var ks=V(qk,"kesh"); ks.cooldown=0; qk.HeroAct(ks,ActionKind.Skill,null); Check(qk.enemies.Exists(x=>x.buffs.Exists(b=>b.stat==StatKind.SPD&&Math.Abs(b.value+0.1f)<0.001f)),"Kesh r1: Sting slows 10%");
+  var qk=Q(new[]{"kesh"},3,41); var ks=V(qk,"kesh"); ks.cooldown=0; qk.HeroAct(ks,ActionKind.Skill,null); Check(qk.enemies.Exists(x=>x.buffs.Exists(b=>b.stat==StatKind.SPD&&Math.Abs(b.value+0.15f)<0.001f)),"Kesh r1: Sting slows 15% (4-star)");
 }
 // ---------- kills by poison and burn count for kill milestones; titles count heroes per card ----------
 {
@@ -768,7 +768,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var tm=new List<HeroEntry>{ new HeroEntry{character=CH["griff"],stats=Game.BaseStats(CH["griff"],cfg,30,0,0),slot=0,milestones=3} };
   var eg=new BattleEngine(st,tm,cfg,51,Formation.ShieldWall); eg.NextWave(); var gr=eg.heroes[0]; gr.energy=0;
   var en=eg.enemies[0]; en.hp=1; en.poison=100; en.poisonTurns=2; en.poisoner=gr; eg.EnemyAct(en);
-  Check(en.dead && gr.energy>=25f,"an enemy felled by poison still gives Griff his 25 energy");
+  Check(en.dead && gr.energy>=15f,"an enemy felled by poison still gives Griff his 15 energy");
   var oldS=Game.Save; var ts=Game.NewSave(); ts.heroes.Clear(); ts.heroes.Add(new HeroSave{id="tezca"}); ts.heroes.Add(new HeroSave{id="tezca_prince"}); ts.heroes.Add(new HeroSave{id="pip"});
   typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{ts});
   var own=Account.Titles().Find(x=>x.name=="Pack Leader"); Check(own!=null,"titles list loads with forms owned");

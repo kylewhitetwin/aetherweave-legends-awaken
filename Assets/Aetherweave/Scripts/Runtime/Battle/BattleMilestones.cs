@@ -89,9 +89,9 @@ namespace Aetherweave
             u.healFocus = M(u, "elden", 2) ? MostHurt(u) : null;   // Second Reading: chosen before anyone is healed
             if (u.isHero)
             {
-                // Linden, The Flowers Talk Back: allies in his row heal 4% max HP each turn
+                // Linden, The Flowers Talk Back: allies in his row heal 3% max HP each turn (was 4% as a 4-star)
                 var ln = heroes.Find(h => !h.dead && h.backRow == u.backRow && M(h, "rowan", 2));
-                if (ln != null) Heal(ln, u, u.maxHp * 0.04f, ev, null);
+                if (ln != null) Heal(ln, u, u.maxHp * 0.03f, ev, null);
                 // Thane: Rootbound Stance heals him 10% max HP each turn while he taunts
                 if (M(u, "thane", 1) && u.taunt > 0) Heal(u, u, u.maxHp * 0.1f, ev, null);
                 // Lucien, A Bow Before the Charge: on his first turn he taunts and gains +20% DEF for 2 turns
@@ -132,8 +132,8 @@ namespace Aetherweave
             if (M(u, "vesper", 1)) { u.shade = true; Pop(u, "Shade Step", ev); }
             if (M(u, "kemmet", 1) && target != null && !target.dead && !queue.Contains(target)) target.delayNext = true;   // still to act this round: the Slow already sent it last
             var hit0 = target != null && !target.dead && !target.isHero ? target : hitLog.Count > 0 ? hitLog[0] : null;
-            if (M(u, "brannoc", 1)) AddShield(u, u, u.maxHp * 0.1f, ev, u.hero.skill.effect);
-            if (M(u, "rowan", 1)) foreach (var a in Allies(u)) if (a.backRow) GainEnergy(a, 10f);
+            if (M(u, "brannoc", 1)) AddShield(u, u, u.maxHp * 0.07f, ev, u.hero.skill.effect);   // 3-star level (23 Dec; was 10%)
+            if (M(u, "rowan", 1)) foreach (var a in Allies(u)) if (a.backRow) GainEnergy(a, 6f);   // 3-star level (23 Dec; was 10)
             if (M(u, "marrek", 1) && hit0 != null && !hit0.dead)
             {
                 // Harpoon Hook steals the target's shield, or one buff if it has no shield
@@ -149,10 +149,10 @@ namespace Aetherweave
             if (M(u, "ishan", 1)) { var nx = queue.Find(x => x.isHero && !x.dead && x != u); if (nx != null) GainEnergy(nx, 20f); }
             if (M(u, "griff", 1) && hit0 != null)
             {
-                // Chain Rush bounces to a second enemy for half damage
+                // Chain Rush bounces to a second enemy for a third of the damage (3-star level, 23 Dec; was half)
                 BattleUnit other = null;
                 foreach (var f in Foes(u)) if (f != hit0 && (other == null || f.hp < other.hp)) other = f;
-                if (other != null) { ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = other, text = "Chain" }); Hit(u, other, cfg.SkillPower(u.hero.skill) * u.skillMul * 0.5f, ev, u.hero.skill.effect); }
+                if (other != null) { ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = other, text = "Chain" }); Hit(u, other, cfg.SkillPower(u.hero.skill) * u.skillMul / 3f, ev, u.hero.skill.effect); }
             }
             if (M(u, "lumen", 1)) foreach (var a in Allies(u)) AddBuff(a, StatKind.DEF, 0.1f, ev, cfg.rallyTurns);
             if (M(u, "garrick", 1)) AddBuff(u, StatKind.DEF, 0.2f, ev, 99);
@@ -166,7 +166,7 @@ namespace Aetherweave
             if (M(u, "ozric", 1) && hit0 != null && !hit0.dead) { Poison(u, hit0, ev); hit0.poisonTurns = 2; }
             if (M(u, "ozric", 2)) Linger(u);
             if (M(u, "corin", 2)) Tally(u);
-            if (M(u, "kesh", 1) && hit0 != null && !hit0.dead) AddBuff(hit0, StatKind.SPD, -0.1f, ev);   // lasts while the shield holds (removed when it breaks)
+            if (M(u, "kesh", 1) && hit0 != null && !hit0.dead) AddBuff(hit0, StatKind.SPD, -0.15f, ev);   // 4-star level (23 Dec; was 10%)   // lasts while the shield holds (removed when it breaks)
             if (M(u, "tezca_prince", 1))
             {
                 // Sunrise Pounce: the next ally to act gets +10% SPD for 2 turns
@@ -202,7 +202,7 @@ namespace Aetherweave
             if (M(u, "tezca_prince", 3)) foreach (var a in Allies(u)) AddBuff(a, StatKind.SPD, 0.1f, ev, 2);   // Morning Rally: +10% SPD
             var first = hitLog.Count > 0 ? hitLog[0] : null;
             if (M(u, "kael", 3) && first != null && !first.dead) while (first.burnStacks < 3) { int b0 = first.burnStacks; Burn(u, first, ev); if (first.burnStacks == b0) break; }
-            if (M(u, "brannoc", 3) && first != null && !first.dead) Paralyze(u, first, ev, 1);
+            if (M(u, "brannoc", 3) && first != null && !first.dead && rng.NextDouble() < 0.5) Paralyze(u, first, ev, 1);   // 50% as a 3-star (23 Dec; was sure)
             if (M(u, "rowan", 3) || M(u, "corin", 3)) LiftSeals(u, ev);   // Linden's Bloom, Corin's Kindled Mercy
             if (M(u, "marrek", 3))
                 foreach (var f in Foes(u)) { if (queue.Remove(f)) queue.Add(f); else f.delayNext = true; }   // every enemy's turn pushed back
@@ -234,7 +234,7 @@ namespace Aetherweave
         int MsAnthemTurns(BattleUnit u) { return M(u, "tezca", 3) || M(u, "lumen", 3) || M(u, "pip", 3) ? 1 : 0; }
         float MsAnthemHeal(BattleUnit u) { return M(u, "toma", 3) ? 0.2f : 0.1f; }    // Festival of Lights heals 20%
         bool MsSameTarget(BattleUnit u) { return M(u, "bram", 3); }                   // Death Roll Fists
-        float MsPoisonPower(BattleUnit src) { return M(src, "kesh", 3) && ultCaster == src ? 1.3f : 1f; }   // Sandsea Blight
+        float MsPoisonPower(BattleUnit src) { return M(src, "kesh", 3) && ultCaster == src ? 1.4f : 1f; }   // Sandsea Blight
 
         /// <summary>Healing multipliers: Corin's Hearthglow on the hurt, Corin's tally.</summary>
         float MsHealMul(BattleUnit src, BattleUnit t)
@@ -306,7 +306,7 @@ namespace Aetherweave
                 return;
             }
             if (a != null && a.isHero && !a.dead && M(a, "bram", 2) && Get("undefeated", a) < 3) { Count("undefeated", a, 1); Pop(a, MilestoneBook.Of("bram").passive + " +" + (10 * Get("undefeated", a)) + "%", ev); }
-            foreach (var g in heroes) if (!g.dead && M(g, "griff", 2)) { GainEnergy(g, 25f); Pop(g, MilestoneBook.Of("griff").passive, ev); }
+            foreach (var g in heroes) if (!g.dead && M(g, "griff", 2)) { GainEnergy(g, 15f); Pop(g, MilestoneBook.Of("griff").passive, ev); }
         }
         float MsJudgeBelow(BattleUnit u, float baseBelow) { return M(u, "kemmet", 3) ? Mathf.Max(baseBelow, 0.65f) : baseBelow; }
         float MsSkillPower(BattleUnit u, SkillData s) { return M(u, "durgan", 1) && s.type == SkillType.Blast && u.HpRatio < 0.5f ? 1.3f : 1f; }
@@ -324,11 +324,11 @@ namespace Aetherweave
             if (M(a, "kael", 2) && (t.isBoss || Foes(a).Count == 1)) m *= 1.2f;  // One Cut
             if (!t.isHero && (t.sealLeft > 0 || t.paralyzed > 0) && heroes.Exists(k => !k.dead && M(k, "noct", 1))) m *= 1.15f;   // Noct's Dirge: sealed or paralyzed enemies
             if (M(a, "noct", 2) && t.HpRatio < 0.3f) m *= 1.25f;               // Requiem in Advance
-            if (M(a, "griff", 3) && ultCaster == a && t.paralyzed > 0) m *= 1.2f;   // Cackling Carnage on the paralyzed
+            if (M(a, "griff", 3) && ultCaster == a && t.paralyzed > 0) m *= 1.15f;   // Cackling Carnage on the paralyzed
             if (t.isHero && t.HpRatio < 0.3f && heroes.Exists(k => !k.dead && M(k, "toma", 2))) m *= 0.85f;   // Lights the Way Home
             if (t.isHero && t.backRow && heroes.Exists(k => !k.dead && k.taunt > 0 && M(k, "hector", 1))) m *= 0.85f;   // Hector holds the gate
             if (M(a, "reyn", 2) && t.Slowed) m *= 1.2f;                         // Tracker
-            if (M(a, "kesh", 2) && t.backRow) m *= 1.15f;                       // Never as Far Away
+            if (M(a, "kesh", 2) && t.backRow) m *= 1.2f;                        // Never as Far Away
             if (t.isHero && Get("guard", t) > 0) m *= 0.85f;                    // Smoke and Mirrors
             if (a.isHero) m *= 1f + 0.1f * Get("undefeated", a);                // Bram's Undefeated
             PxDamage(a, t, ref m);
@@ -382,9 +382,9 @@ namespace Aetherweave
             }
             if (t.isHero && t.HpRatio < 0.3f)
             {
-                // Brannoc's Honey Bread: once a battle, the first ally to drop below 30% HP is healed 20%
+                // Brannoc's Honey Bread: once a battle, the first ally to drop below 30% HP is healed 15% (3-star level, 23 Dec; was 20%)
                 var br = heroes.Find(h => !h.dead && M(h, "brannoc", 2));
-                if (br != null && onceDone.Add("honey")) { Heal(br, t, t.maxHp * 0.2f, ev, null); Pop(br, MilestoneBook.Of("brannoc").passive, ev); }
+                if (br != null && onceDone.Add("honey")) { Heal(br, t, t.maxHp * 0.15f, ev, null); Pop(br, MilestoneBook.Of("brannoc").passive, ev); }
             }
             if (t.isHero && !a.isHero && !a.dead && M(t, "hector", 2) && onceDone.Add("hector#" + heroes.IndexOf(t)))
             {
