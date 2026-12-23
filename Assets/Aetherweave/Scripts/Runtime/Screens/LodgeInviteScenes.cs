@@ -2711,6 +2711,24 @@ namespace Aetherweave
 
             d["hector"] = new Dictionary<string, HangLine[]>
             {
+                { "fav_hector", Sc("hector",   // owner-approved 23 Dec ("Young heroes' bond-5 places: Hector and Tzayul"), in place of your room
+                    "~The west gate's guardroom is lit by a single oil lamp. The great ledger lies open on the table, its pages brown at the edges.",
+                    "S:Nobody but wardens touches this book. My father, his mother, her father. A hundred and twelve years of names.",
+                    "N:Every soul through the gate. Name and reason. \"Itzi, tamales.\" \"Old Tenoch, his knee.\" \"A goat. Reason unknown.\"",
+                    "H:That one's my grandmother's. She never found out whose goat.",
+                    "~He turns to the last page. A neat column of names, and at the bottom one ruled line, empty.",
+                    "S:That's the warden's line. Each warden writes his own name there the day he takes the gate. Mine's blank.",
+                    "E:I practise it on scraps. In my best hand. I've used up most of the scraps in the city.",
+                    "N:But a warden's first entry is the one that matters. The first person he lets through. My father's was the old high priest.",
+                    "~He dips the pen, then holds it out to you.",
+                    "S:I want mine to be you. Not today. On the day. So I need to know what to write. Name and reason.",
+                    "?Your reason?|To keep this city safe.|To come home.",
+                    "1>S:\"To keep this city safe.\" ...That's a warden's reason. Father will say I copied it from you. I did.",
+                    "2>U:\"To come home.\" ...That's not a reason for a gate. That's a reason for a house.",
+                    "2>H:I like it better. I'm keeping it.",
+                    "~He writes it on a scrap, blots it carefully, and folds it into the back of the ledger, under the blank line.",
+                    "N:Then it's settled. When I'm warden, you're the first through the gate. Everyone after that gets the regular questions.",
+                    "H:Even you, the second time. Name and reason. Rules are rules, Weaver.") },
                 { "hector_reach", Sc("hector",   // owner-approved 23 Dec ("Young heroes' bond-3 spots: Hector and Tzayul"), in place of the bathhouse
                     "~Dawn mist lies on the west canal. Hector stands in a narrow racing canoe, holding a second paddle out to you.",
                     "S:You're late. Two minutes. I wrote it down.",
@@ -3259,6 +3277,24 @@ namespace Aetherweave
 
             d["tzayul"] = new Dictionary<string, HangLine[]>
             {
+                { "fav_tzayul", Sc("tzayul",   // owner-approved 23 Dec ("Young heroes' bond-5 places: Hector and Tzayul"), in place of your room
+                    "~Festival eve. Tzayul leads you up the temple stair in the dark, past every ledge, to the very top step. The whole city lies below in lantern light.",
+                    "H:This is where the herald stands. Tomorrow everyone will look up here. Tonight it's just us. Nobody's allowed up after sundown. So, shh.",
+                    "~He sits on the top step and draws the folded paper from his sash. The creases are soft from being opened and folded again.",
+                    "E:My proclamation. I wrote it myself. Nobody's read it. Not even the herald.",
+                    "N:When I'm the herald, this is the first one I'll read. I've changed every word in it except two.",
+                    "~He hands it to you. It welcomes the new year in big, careful letters. Halfway down is your name. Near the end, your name again.",
+                    "U:You found them. Both. I know. It's a proclamation for the whole city and I put you in it twice.",
+                    "S:The first one's for the day you came. The whole city held its breath, and then things started getting better. Heralds announce the things that change the city.",
+                    "N:The second one I'll only say out loud on the day. You have to be there. That's the rule. I just made the rule.",
+                    "?The second one?|Read me the second one now.|I'll be there.",
+                    "1>E:...Now? Fine. Just you. Quietly.",
+                    "1>~He leans close and reads the line under his breath: the Weaver, who listened to a herald before anyone else would.",
+                    "1>H:There. Now you have to come anyway, or I'll have to announce that you broke the rule.",
+                    "2>H:You'll be there. Front of the crowd. I'll find you, the way I found you on the steps.",
+                    "~He folds the proclamation along its soft creases and tucks it back in his sash.",
+                    "N:I was so scared of being heard. Turns out the trick was having something worth saying.",
+                    "H:Tomorrow, the whole city. Tonight, just you. Both are good. This one's better.") },
                 { "tzayul_steps", Sc("tzayul",   // owner-approved 23 Dec ("Young heroes' bond-3 spots: Hector and Tzayul"), in place of the bathhouse
                     "~The temple plaza is empty at dusk. Yesterday's marigold garlands still hang on the steps. Tzayul stands on the third step, his sash stuffed with folded paper.",
                     "H:Weaver! Perfect! You're my crowd. The whole crowd. Stand there. No, further. Further! The real crowd goes all the way to the canal.",
