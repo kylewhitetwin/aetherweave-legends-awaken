@@ -543,7 +543,9 @@ namespace Aetherweave
         public static Button Click(Graphic g, Action onClick, bool sound = true)
         {
             g.raycastTarget = true;
-            var b = g.gameObject.AddComponent<Button>();
+            // one Button per GameObject: Unity refuses a second and returns null, so reuse one already there (a tap area)
+            var b = g.GetComponent<Button>();
+            if (b == null) b = g.gameObject.AddComponent<Button>();
             b.targetGraphic = g;
             b.transition = Selectable.Transition.None;
             var nav = Navigation.defaultNavigation; nav.mode = Navigation.Mode.None; b.navigation = nav;

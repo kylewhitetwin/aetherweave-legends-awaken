@@ -119,7 +119,7 @@ namespace Aetherweave
                     var nm = UI.Text(col.transform, ch.ShortName, big ? 22 : 18, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);
                     UI.Shadow(nm, 2);
                     UI.Place(nm.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -60 - pw - 4 - i * step), new Vector2(cw - 4, 28));
-                    UI.Click(fr, () => HeroDetailScreen.OpenIfRecruited(ch, ScreenId.Summon));
+                    LongPress.Add(fr, () => HeroDetailScreen.OpenIfRecruited(ch, ScreenId.Summon));   // hold: his page (a tap is his pop-up; a second tap handler on the same portrait failed and stopped the list after the first hero, owner screenshot 22 Dec)
                 }
             }
             if (!b.limited && b.featured5 == null && cfg.WishlistOpen)
