@@ -62,6 +62,7 @@ namespace Aetherweave.EditorTools
                 "Orientation: landscape only\n" +
                 "App icon: " + (AssetDatabase.LoadAssetAtPath<Texture2D>(AppIconPath) != null ? "featured hero's face" : "missing (" + AppIconPath + ")") + "\n" +
                 "Scripting: IL2CPP, ARM64\n" +
+                "Textures: ASTC\n" +
                 "Version " + PlayerSettings.bundleVersion + " (code " + PlayerSettings.Android.bundleVersionCode + ")", "OK");
         }
 
@@ -153,6 +154,10 @@ namespace Aetherweave.EditorTools
             // Android reads its own icon slots, not the default icon: fill Legacy, Round and Adaptive
             if (icon != null) SetAndroidIcons(icon, AssetDatabase.LoadAssetAtPath<Texture2D>(AppIconBgPath), AssetDatabase.LoadAssetAtPath<Texture2D>(AppIconFgPath), AssetDatabase.LoadAssetAtPath<Texture2D>(AppIconMonoPath));
 
+            // ASTC for every texture (22 Dec): the old ETC setting can't compress pictures whose sides aren't powers of two, and
+            // most of the art isn't, so it all went in uncompressed (1.5 GB APK). Every phone since about 2016 reads ASTC.
+            // Changing it re-imports every texture once.
+            if (EditorUserBuildSettings.androidBuildSubtarget != MobileTextureSubtarget.ASTC) EditorUserBuildSettings.androidBuildSubtarget = MobileTextureSubtarget.ASTC;
             EditorUserBuildSettings.buildAppBundle = false;
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
             AssetDatabase.SaveAssets();

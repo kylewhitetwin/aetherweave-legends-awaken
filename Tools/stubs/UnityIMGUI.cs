@@ -92,7 +92,8 @@ public static class PlayerSettings{ public static string GetScriptingDefineSymbo
 }
 public struct BuildPlayerOptions{ public string[] scenes; public string locationPathName; public BuildTarget target; public BuildTargetGroup targetGroup; public BuildOptions options; }
 public static class BuildPipeline{ public static bool isBuildingPlayer; public static bool IsBuildTargetSupported(BuildTargetGroup g,BuildTarget t){return true;} public static UnityEditor.Build.Reporting.BuildReport BuildPlayer(BuildPlayerOptions o){return null;} }
-public static class EditorUserBuildSettings{ public static BuildTarget activeBuildTarget; public static bool buildAppBundle; public static bool SwitchActiveBuildTarget(BuildTargetGroup g,BuildTarget t){return true;} }
+public enum MobileTextureSubtarget{Generic,DXT,PVRTC,ETC,ETC2,ASTC}
+public static class EditorUserBuildSettings{ public static MobileTextureSubtarget androidBuildSubtarget; public static BuildTarget activeBuildTarget; public static bool buildAppBundle; public static bool SwitchActiveBuildTarget(BuildTargetGroup g,BuildTarget t){return true;} }
 }
 namespace UnityEditor.Build { public struct NamedBuildTarget{ public static readonly NamedBuildTarget Android, Standalone, Unknown; } }
 namespace UnityEditor.Build.Reporting {
