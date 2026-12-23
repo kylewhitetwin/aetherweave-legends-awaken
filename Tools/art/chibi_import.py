@@ -119,6 +119,30 @@ def peel_white_floor(rgba):
     return out
 
 
+def cut_holes(rgba, points):
+    """Clear background gaps the keyer missed (white between an arm and a head, between arrows...): each point
+    names one; the near-white region around it (8-connected) becomes transparent, with a soft edge."""
+    if not points: return rgba
+    c = rgba[..., :3].astype(np.int16); mn, mx = c.min(-1), c.max(-1)
+    pale = ((mn > 228) & (mx - mn < 18) & (rgba[..., 3] > 8)).astype(np.uint8)
+    n, lab = cv2.connectedComponents(pale, connectivity=8)
+    kill = np.zeros(pale.shape, bool)
+    for x, y in points:
+        x, y = int(x), int(y)
+        # the nearest pale pixel within a few px of the point, so a rough click still hits the gap
+        y0, y1, x0, x1 = max(0, y - 6), y + 7, max(0, x - 6), x + 7
+        ys, xs = np.nonzero(lab[y0:y1, x0:x1])
+        if len(ys) == 0: print("  no gap at", (x, y)); continue
+        k = np.argmin((ys + y0 - y) ** 2 + (xs + x0 - x) ** 2)
+        kill |= lab == lab[ys[k] + y0, xs[k] + x0]
+    out = rgba.copy()
+    a = out[..., 3].astype(np.float32); a[kill] = 0
+    edge = (cv2.dilate(kill.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & ~kill
+    a[edge] *= 0.55
+    out[..., 3] = a.astype(np.uint8); out[kill] = 0
+    return out
+
+
 def load_pose(path, lying=False):
     im = Image.open(path)
     if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):
@@ -224,9 +248,11 @@ def main():
     for pid in POSES:
         if pid not in src: continue
         rgba = load_pose(src[pid], lying=(pid == "downed"))
+        rgba = cut_holes(rgba, ovr.get(pid, {}).get("holes"))
         Image.fromarray(rgba).save(os.path.join(out, pid + ".png"))
         p = measure(pid, rgba)
-        for k, v in ovr.get(pid, {}).items(): p[k] = v
+        for k, v in ovr.get(pid, {}).items():
+            if k != "holes": p[k] = v
         poses.append(p)
         print(f"{pid:13s} anchor {p['anchor']}  neck {p['neck']}  claws {p['claws']}")
     hero = a.hero or a.set_id.replace("_chibi", "")
