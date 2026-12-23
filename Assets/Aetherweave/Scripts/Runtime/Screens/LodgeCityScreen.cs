@@ -2432,6 +2432,7 @@ namespace Aetherweave
                 switch (id)
                 {
                     case "tezca": return new SpotDef(-7f, TempleTop, -69f, 90f, 0.6f);        // keeping watch from the Sunwheel ledge
+                    case "kemmet": return new SpotDef(-14.4f, 12f, 28f, 180f, 0.3f);          // on the palace roof over the west wing, keeping the last hour (owner, 23 Dec)
                     case "bartholomew": return new SpotDef(8.5f, 0f, -50.3f, 0f, 0.3f);       // guarding the temple door
                     case "ishan": return new SpotDef(8f, TempleTop, -70f, -90f, 0.5f);        // stargazing on the summit
                     case "noct": return new SpotDef(5.5f, 0f, -49.5f, 0f, 0.6f);              // playing on the temple steps
@@ -2456,6 +2457,7 @@ namespace Aetherweave
                 case "bram": return new SpotDef(-10.4f, 0f, -11f, -90f, 1.4f);
                 case "garrick": return new SpotDef(-18.6f, 0f, 9.5f, 90f, 1f);        // mending the west wall
                 // palace
+                case "kemmet": return new SpotDef(-14.2f, 2.5f, 20.5f, 180f, 0f);      // halfway up the west grand stair, in the shade (owner, 23 Dec)
                 case "aurelian": return new SpotDef(-2.5f, Upper, 17.6f, 180f, 1.2f); // on the terrace over the courtyard
                 case "caelum": return new SpotDef(4.5f, Upper, 18.2f, 200f, 1.2f);
                 case "lucien": return new SpotDef(-18.6f, 0f, 16.6f, 180f, 0.4f);     // at the foot of the west stair
