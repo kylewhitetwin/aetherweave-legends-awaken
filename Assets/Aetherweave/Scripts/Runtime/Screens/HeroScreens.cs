@@ -445,14 +445,14 @@ namespace Aetherweave
             var tablet = UI.Panel(root, UI.PanelColor);
             tablet.raycastTarget = false;
             tablet.rectTransform.anchorMin = new Vector2(0, 0); tablet.rectTransform.anchorMax = new Vector2(1, 1);
-            tablet.rectTransform.offsetMin = new Vector2(680, 6); tablet.rectTransform.offsetMax = new Vector2(-30, -14);
+            tablet.rectTransform.offsetMin = new Vector2(680, 6); tablet.rectTransform.offsetMax = new Vector2(-30, -14 - GameRoot.PillClear);   // under the currency pill (Layout Beta)
             var right = UI.Node("Info", root);
             right.anchorMin = new Vector2(0, 0); right.anchorMax = new Vector2(1, 1);
-            right.offsetMin = new Vector2(708, 20); right.offsetMax = new Vector2(-56, -30);
+            right.offsetMin = new Vector2(708, 20); right.offsetMax = new Vector2(-56, -30 - GameRoot.PillClear);
             UI.VLayout(right, 12);
             // level and stats sit in the top-right corner on every tab (PC and phone alike), the header beside them;
             // the corner narrows on 16:9 screens and the tags wrap onto two rows when the header gets tight
-            float rightW = ScreenFit.Width - 764f;
+            float rightW = ScreenFit.Width - GameRoot.FrameLeft - 764f;   // the side rail (Layout Beta) takes its width from the screen
             cornerW = Mathf.Clamp(rightW * 0.42f, 440f, 580f);
             float headW = rightW - cornerW - 24f;
             bool tight = headW < 900f;
