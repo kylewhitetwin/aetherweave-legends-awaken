@@ -971,45 +971,37 @@
   {
    "id": "hector",
    "name": "Hector Vale",
-   "title": "Gate Warden",
+   "title": "Squire of the West Gate",
    "rarity": 3,
    "element": "tide",
    "role": "Tank",
-   "weapon": "Halberd",
+   "weapon": "Practice Halberd",
    "personality": "Fierce",
-   "quote": "No one passes his gate without a name and a reason.",
-   "skillName": "Hold the Gate",
+   "child": true,
+   "quote": "Not a warden yet. Nobody passes him anyway.",
+   "skillName": "Not One Step",
    "skillType": "guard",
-   "ultName": "Warden's Bastion",
+   "ultName": "Squire's Oath",
    "ultType": "bulwark",
    "ultCost": 80,
    "limited": false,
-   "voicePitch": 0.7741935483870968,
+   "voicePitch": 0.9,
    "tapLines": [
-    "Name and reason. ...Kidding. You're always welcome.",
-    "The gate holds. As long as I stand, it holds.",
-    "Duty is a quiet thing, most days.",
-    "A good guard notices. A great guard remembers."
+    "Name and reason! ...Sorry. I've been practising.",
+    "Father says a gate is only as strong as whoever stands in it. So I stand.",
+    "It's a practice halberd. It still hurts. Ask Bram.",
+    "One day the ledger will have my name on the warden's line."
    ],
    "outfit": "#2a3a5a",
    "outfit2": "#1a2440",
    "reach": "Melee",
    "attackRow": "Pierce",
-   "costumes": [
-    {
-     "id": "conquistador-captain",
-     "name": "Conquistador Captain"
-    },
-    {
-     "id": "desert-caravan-guard",
-     "name": "Desert Caravan Guard"
-    }
-   ],
+   "costumes": [],
    "greetings": [
-    "Good morning. I stood the dawn watch. All is well.",
-    "Good afternoon. Your orders, Weaver?",
-    "The day's duty is done. You did well.",
-    "Sleep. I will keep watch until dawn."
+    "I took the dawn watch. Father said I could. Mostly.",
+    "Drills done. Ledger copied. What's next, Weaver?",
+    "Gate's closed for the night. I checked it twice.",
+    "Go to sleep. I'll stay up. I'm not tired. I'm never tired."
    ]
   },
   {
@@ -5815,7 +5807,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "This opens the old gate. The only key. I've guarded it for ten years."
+     "text": "This opens the old gate. The only key. My father's guarded it since before I was born."
     },
     {
      "kind": "Say",
@@ -6595,7 +6587,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Gate warden most days, cacao seller on my rest days. A warrior any day the city needs one.",
+     "text": "Squire at the west gate most days, cacao seller on my rest days. A warrior any day the city needs one.",
      "choices": [],
      "emotion": "happy"
     },
@@ -13844,7 +13836,7 @@
   },
   {
    "id": "sig_hector",
-   "name": "Vale Halberd",
+   "name": "Practice Halberd",
    "rarity": 3,
    "type": "Spear",
    "atk": 28,
@@ -13862,7 +13854,7 @@
    "cls": "Tank",
    "any": false,
    "bestFor": "Best for Hector: HP and damage reduction for a steady Tide guard.",
-   "desc": "Hector's signature halberd.",
+   "desc": "Hector's wooden practice halberd. It still hurts.",
    "pool": true,
    "icon": "wpn_sig_hector"
   },

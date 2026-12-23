@@ -219,7 +219,7 @@ namespace Aetherweave
             if (M(u, "thane", 3)) foreach (var a in Allies(u)) { a.hotShare = 0.1f; a.hotTurns = 2; a.hotSource = u; }
             if (M(u, "lumen", 3)) foreach (var a in Allies(u)) if (a != u) GainEnergy(a, 10f);
             foreach (var l in heroes) if (l != u && !l.dead && u.isHero && M(l, "lumen", 2)) { GainEnergy(l, 15f); Pop(l, MilestoneBook.Of("lumen").passive, ev); }
-            if (M(u, "hector", 3)) u.taunt += 1;                                   // Warden's Bastion: 1 turn longer
+            if (M(u, "hector", 3)) u.taunt += 1;                                   // Squire's Oath: 1 turn longer
             if (M(u, "reyn", 3)) foreach (var f in Foes(u)) AddBuff(f, StatKind.ATK, -0.15f, ev, 2);
             if (M(u, "jasper", 3)) foreach (var a in Allies(u)) { Count("guard", a, 1, true); }   // the party takes 15% less damage for 1 turn
             if (M(u, "ozric", 3)) { foreach (var f in Foes(u)) AddBuff(f, StatKind.DEF, -0.2f, ev, 2); }

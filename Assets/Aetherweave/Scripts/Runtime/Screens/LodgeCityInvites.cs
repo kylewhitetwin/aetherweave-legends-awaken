@@ -96,7 +96,7 @@ namespace Aetherweave
         };
 
         /// <summary>The younger heroes: never offered the bathhouse or your room, whatever scenes exist.</summary>
-        static readonly string[] Younger = { "tezca", "rowan", "pip" };
+        static readonly string[] Younger = { "tezca", "rowan", "pip", "hector" };   // Hector is 16 (owner, 23 Dec)
         static bool IsYounger(string id) { return Array.IndexOf(Younger, id) >= 0 || (Array.IndexOf(Younger, Game.Card(id)) >= 0 && !IsAdultForm(id)); }
         static bool IsAdultForm(string id) { var c = Game.DB.Character(id); return c != null && c.adult; }
 

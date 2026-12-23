@@ -327,7 +327,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   var seen=new HashSet<string>(); bool uniq=true; foreach(var ct in Citizens.All){ if(!seen.Add(ct.key)||!seen.Add("n:"+ct.name)) uniq=false; }
   Check(uniq && Citizens.Lines(Citizens.Get("soldier_puma"),false).Length>0,"citizen keys and names are unique and everyone has something to say"); }
 { // recorded voice lines: 13 clips per hero, and the text that plays each one
-  var awaiting=new HashSet<string>{"kemmet","tavi","renzo"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
+  var awaiting=new HashSet<string>{"kemmet","tavi","renzo","hector"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
   int missing=0; foreach(var id in CH.Keys) if(!awaiting.Contains(id) && !CH[id].unreleased && (string.IsNullOrEmpty(CH[id].formOf) || CH[id].adult)) foreach(var k in VoiceLines.Kinds) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/"+VoiceLines.Path(id,k)+".mp3")) missing++;
   Check(CH.Count>=29 && missing==0 && VoiceLines.Kinds.Length==13,"every hero has his 13 recorded lines ("+CH.Count+" heroes, "+missing+" missing; awaiting recording: "+string.Join(", ",awaiting)+")");
   var vh=ScriptableObject.CreateInstance<CharacterData>(); vh.id="elden"; vh.personality=Personality.Gracious;
@@ -365,7 +365,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Console.WriteLine("best level-40 no ascension ATK "+ma+" DEF "+md);
   Check(ca>ma && cd>md && cs>0,"stat bars have room above a level-40 hero"); }
 { // side profiles: four views for every hero
-  int miss=0; var sidesAwaiting=new HashSet<string>{"tavi","renzo"}; // art not made yet
+  int miss=0; var sidesAwaiting=new HashSet<string>{"tavi","renzo","hector"}; // art not made yet
   foreach(var id in CH.Keys) if(!CH[id].unreleased && !sidesAwaiting.Contains(id)) foreach(var k in new[]{"full_l","full_r","bust_l","bust_r"}) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/Sides/"+id+"_"+k+".png")) miss++;
   Check(miss==0,"every hero has his four side profiles ("+miss+" missing)"); }
 // seals (owner, 21 Dec)
@@ -766,6 +766,9 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(V(qtv,"durgan").buffs.Exists(b=>b.stat==StatKind.SPD&&Math.Abs(b.value-0.1f)<0.001f),"Tavi r1: Ring the Alarm gives the party +10% SPD");
   var qrz=Q(new[]{"renzo","durgan"},3,45); var rz=V(qrz,"renzo"); rz.cooldown=0; qrz.HeroAct(rz,ActionKind.Skill,null);
   Check(V(qrz,"durgan").buffs.Exists(b=>b.stat==StatKind.DEF&&Math.Abs(b.value-0.1f)<0.001f),"Renzo r2: Second Helping gives every ally +10% DEF");
+  // Hector is 16 (owner, 23 Dec): the squire keeps his card, class, element and milestones; his kit names and profile are the young ones
+  Check(CH["hector"].child && CH["hector"].Class==Role.Tank && CH["hector"].element==Element.Tide && CH["hector"].rarity==3,"young Hector: a child, still a 3-star Tide Guardian");
+  Check(HeroProfiles.Get("hector").age=="16" && MilestoneBook.Of("hector").text[2].StartsWith("Squire's Oath"),"young Hector's profile (16) and milestone text (Squire's Oath)");
   Check(MilestoneBook.Of("tavi")!=null && MilestoneBook.Of("tavi").passive=="First to the Gate","Tavi has his milestones in the book");
   var qk=Q(new[]{"kesh"},3,41); var ks=V(qk,"kesh"); ks.cooldown=0; qk.HeroAct(ks,ActionKind.Skill,null); Check(qk.enemies.Exists(x=>x.buffs.Exists(b=>b.stat==StatKind.SPD&&Math.Abs(b.value+0.15f)<0.001f)),"Kesh r1: Sting slows 15% (4-star)");
 }
@@ -863,22 +866,22 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   hs.relic=keep; Console.WriteLine("relic Power gain for Hector (5-star Talisman): +0 about "+(g0/300)+", +5 about "+(g5/300)+" ("+(g0>0?Mathf.RoundToInt(100f*(g5-g0)/g0):0)+"% more) on Power "+p0); } }
 // bond (owner: 21 Dec bond to 10; 22 Dec: a child stops at 5, everyone else opens 6-10 once Act 2 starts)
 { var S4=Game.Save; bool tm=TestMode.On; TestMode.Set(false); S4.cleared.Remove(db.act2StartsAfter);
-  if(Game.Owned("hector")==null) S4.heroes.Add(new HeroSave{id="hector"});
+  if(Game.Owned("bram")==null) S4.heroes.Add(new HeroSave{id="bram"});
   if(Game.Owned("pip")==null) S4.heroes.Add(new HeroSave{id="pip"});
-  var hh=Game.Owned("hector"); int b0=hh.bond, p0=hh.bondPoints; hh.bond=0; hh.bondPoints=0;
+  var hh=Game.Owned("bram"); int b0=hh.bond, p0=hh.bondPoints; hh.bond=0; hh.bondPoints=0;
   var hp=Game.Owned("pip"); int pb0=hp.bond, pp0=hp.bondPoints; hp.bond=0; hp.bondPoints=0;
-  Check(CH["pip"].child && CH["rowan"].child && CH["tezca"].child && CH["tezca_prince"].child && !CH["hector"].child,"the children are Pip, Linden, Tezca and the prince");
-  Game.AddBond("hector",500); Check(hh.bond==5,"bond: 500 points reach Bond 5 ("+hh.bond+")");
-  Check(!Game.AddBond("hector",999) && hh.bond==5 && Game.BondCap("hector")==5,"bond: Act 1 stops everyone at 5");
+  Check(CH["pip"].child && CH["rowan"].child && CH["tezca"].child && CH["tezca_prince"].child && CH["hector"].child && !CH["bram"].child,"the children are Pip, Linden, Tezca, the prince and Hector");
+  Game.AddBond("bram",500); Check(hh.bond==5,"bond: 500 points reach Bond 5 ("+hh.bond+")");
+  Check(!Game.AddBond("bram",999) && hh.bond==5 && Game.BondCap("bram")==5,"bond: Act 1 stops everyone at 5");
   S4.cleared.Add(db.act2StartsAfter);
-  Check(Game.Act2Started && Game.BondCap("hector")==10 && Game.BondCap("pip")==5,"bond: once Act 2 starts (stage "+db.act2StartsAfter+" cleared) Hector can reach 10, Pip still stops at 5");
-  int at5=Game.Stats("hector").atk;
-  Game.AddBond("hector",150+200+250+300); Check(hh.bond==9,"bond: 6-9 take 150/200/250/300 ("+hh.bond+")");
-  Check(Game.Stats("hector").atk==at5,"bond: no stats from 6 to 9");
-  Game.AddBond("hector",350); Check(hh.bond==10 && Game.BondMaxed(hh),"bond: 350 more reaches Bond 10");
-  Check(Game.Stats("hector").atk>at5,"bond: Bond 10 adds its stat bonus ("+at5+" -> "+Game.Stats("hector").atk+")");
-  Check(!Game.AddBond("hector",999) && hh.bond==10,"bond: stops at 10");
-  bool title=false; foreach(var t in Account.Titles()) if(t.name=="Hector's Sworn Friend"&&t.unlocked) title=true; Check(title,"bond: Bond 10 gives a Sworn Friend title");
+  Check(Game.Act2Started && Game.BondCap("bram")==10 && Game.BondCap("pip")==5,"bond: once Act 2 starts (stage "+db.act2StartsAfter+" cleared) Bram can reach 10, Pip still stops at 5");
+  int at5=Game.Stats("bram").atk;
+  Game.AddBond("bram",150+200+250+300); Check(hh.bond==9,"bond: 6-9 take 150/200/250/300 ("+hh.bond+")");
+  Check(Game.Stats("bram").atk==at5,"bond: no stats from 6 to 9");
+  Game.AddBond("bram",350); Check(hh.bond==10 && Game.BondMaxed(hh),"bond: 350 more reaches Bond 10");
+  Check(Game.Stats("bram").atk>at5,"bond: Bond 10 adds its stat bonus ("+at5+" -> "+Game.Stats("bram").atk+")");
+  Check(!Game.AddBond("bram",999) && hh.bond==10,"bond: stops at 10");
+  bool title=false; foreach(var t in Account.Titles()) if(t.name=="Bram's Sworn Friend"&&t.unlocked) title=true; Check(title,"bond: Bond 10 gives a Sworn Friend title");
   Game.AddBond("pip",5000); Check(hp.bond==5 && !Game.AddBond("pip",100),"bond: a child stops at 5 even in Act 2");
   Check(Game.EpisodeRequirement(5)==10 && Game.EpisodeRequirement(3)==6,"bond stories 4-6 open at Bond 6, 8 and 10");
   hh.bond=b0; hh.bondPoints=p0; hp.bond=pb0; hp.bondPoints=pp0; S4.cleared.Remove(db.act2StartsAfter); TestMode.Set(tm); }

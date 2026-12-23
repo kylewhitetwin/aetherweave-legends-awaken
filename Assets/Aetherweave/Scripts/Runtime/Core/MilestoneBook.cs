@@ -90,7 +90,7 @@ namespace Aetherweave
             { "hector", new Entry { passive = "A Name and a Reason", text = new[] {
                 "While he taunts, the back row takes 15% less damage.",
                 "The first enemy to hit him each battle is slowed for 2 turns.",
-                "Warden's Bastion's taunt lasts 1 turn longer." } } },
+                "Squire's Oath's taunt lasts 1 turn longer." } } },
             { "reyn", new Entry { passive = "Tracker", text = new[] {
                 "Pinning Shot also cuts the target's DEF by 15%.",
                 "+20% damage to slowed enemies.",

@@ -21,7 +21,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 75;   // 75 Renzo Maiz joins (3-star Solar Healer); 74 Tavi Fleetfoot joins (4-star Solar Striker; the prologue's runner is Tavi); 73 Corin 4-star (fills the 4-star Healer gap); 72 rarity changes: Linden, Brannoc and Griff 3-star, Kesh 4-star (Kesh takes Griff's Dawnfeather's Call rate-up); 71 the standard banners are the Sun Codex; 70 Dawnfeather's Call rate-up 4-stars; 69 bond to 10 (children stop at 5); 68 greetings match the recordings; 67 personality subclasses; 60 and 61 are the other session's; 62 the Chinampa Fields shop items; 63 the prince and the new start; 64 form settings sync and the prince's milestones; 65-66 the standard banner's new name (22 Dec)
+        public const int ContentVersion = 76;   // 76 Hector is 16 (a squire; same id, so saves keep him); 75 Renzo Maiz joins (3-star Solar Healer); 74 Tavi Fleetfoot joins (4-star Solar Striker; the prologue's runner is Tavi); 73 Corin 4-star (fills the 4-star Healer gap); 72 rarity changes: Linden, Brannoc and Griff 3-star, Kesh 4-star (Kesh takes Griff's Dawnfeather's Call rate-up); 71 the standard banners are the Sun Codex; 70 Dawnfeather's Call rate-up 4-stars; 69 bond to 10 (children stop at 5); 68 greetings match the recordings; 67 personality subclasses; 60 and 61 are the other session's; 62 the Chinampa Fields shop items; 63 the prince and the new start; 64 form settings sync and the prince's milestones; 65-66 the standard banner's new name (22 Dec)
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -72,6 +72,7 @@ namespace Aetherweave.EditorTools
                 { 73, "Corin is now 4-star, with his signature weapon to match." },
                 { 74, "Tavi Fleetfoot joins: a 4-star Solar Striker in the standard banner, with his Dawnbell Alarm Staff. The prologue's runner is Tavi." },
                 { 75, "Renzo Maiz joins: a 3-star Solar Healer in the standard banner, with his First Fruits Basket." },
+                { 76, "Hector is 16 now: a squire at the west gate, with new art, moves, lines and his Practice Halberd. He keeps his class, element, bond and progress." },
             };
             var lines = new List<string>();
             foreach (var kv in notes) if (kv.Key > from && kv.Key <= ContentVersion) lines.Insert(0, "• " + kv.Value);
@@ -112,7 +113,7 @@ namespace Aetherweave.EditorTools
         [Serializable] public class JShop { public int tonicXp = 400, treatBond = 60; public List<JShopItem> items = new List<JShopItem>(); }
         [Serializable] public class JGreet { public string personality, morning, afternoon, evening, night; }
         [Serializable] public class JBanner { public string id, name, subtitle, image, featured5, endDate, startDate, opensAfter; public List<string> featured4 = new List<string>(); public List<string> pool = new List<string>(); public bool limited, testOnly; }
-        [Serializable] public class JContent { public List<JChar> characters; public List<JEnemy> enemies; public List<JStage> stages; public List<string> chapters; public List<JGreet> greetings; public List<JStory> stories; public List<JBanner> banners; public JShop shop; public List<JEvent> events; public List<JCode> redeemCodes; public List<JTower> towers; public List<JWeapon> weapons; public JWeaponBanner weaponBanner; public List<JWeaponBanner> weaponBanners; public JDungeon dungeon; public List<JBonus> bonusStories; public List<string> recaps; }
+        [Serializable] public class JContent { public List<JChar> characters; public List<JEnemy> enemies; public List<JStage> stages; public List<string> chapters; public List<JGreet> greetings; public List<JStory> stories; public List<JBanner> banners; public JShop shop; public List<JEvent> events; public List<JCode> redeemCodes; public List<JTower> towers; public List<JWeapon> weapons; public JWeaponBanner weaponBanner; public List<JWeaponBanner> weaponBanners; public JDungeon dungeon; public List<JBonus> bonusStories; public List<string> recaps; public List<string> retire; }
         [Serializable] public class JBonus { public string hero, stage, story; }
         [Serializable] public class JMod { public string kind; public float value; }
         [Serializable] public class JWeapon { public string id, name, type, owner, bestFor, desc, icon, cls; public bool any; public int rarity = 3, atk = 30; public bool pool = true; public List<JMod> mods = new List<JMod>(); }
@@ -144,15 +145,25 @@ namespace Aetherweave.EditorTools
         const string PrivateData = Root + "/Private/Data";
         [NoAutoStaticsCleanup] static readonly HashSet<string> privateIds = new HashSet<string>();
         [NoAutoStaticsCleanup] static readonly List<JBanner> privateBanners = new List<JBanner>();
+        [NoAutoStaticsCleanup] static readonly HashSet<string> privateWeaponIds = new HashSet<string>();
+        /// <summary>Public files the private content replaces (paths under Assets/Aetherweave): removed on every update when present.</summary>
+        [NoAutoStaticsCleanup] static readonly List<string> privateRetire = new List<string>();
 
         static void MergePrivate(JContent c)
         {
-            privateIds.Clear(); privateBanners.Clear();
+            privateIds.Clear(); privateBanners.Clear(); privateWeaponIds.Clear(); privateRetire.Clear();
             if (!File.Exists(PrivateContent)) return;
             var p = JsonUtility.FromJson<JContent>(File.ReadAllText(PrivateContent));
             if (p == null) return;
             if (p.characters != null) foreach (var jc in p.characters) { c.characters.RemoveAll(x => x.id == jc.id); c.characters.Add(jc); privateIds.Add(jc.id); }
             if (p.banners != null) privateBanners.AddRange(p.banners);
+            if (p.weapons != null)
+            {
+                if (c.weapons == null) c.weapons = new List<JWeapon>();
+                foreach (var jw in p.weapons) { c.weapons.RemoveAll(x => x.id == jw.id); c.weapons.Add(jw); privateWeaponIds.Add(jw.id); }
+                Folder(PrivateData + "/Weapons");
+            }
+            if (p.retire != null) privateRetire.AddRange(p.retire);
             Folder(PrivateData + "/Characters");
         }
 
@@ -265,6 +276,12 @@ namespace Aetherweave.EditorTools
             string json = File.ReadAllText(Root + "/Content/default_content.json");
             var c = JsonUtility.FromJson<JContent>(json);
             MergePrivate(c);
+            // files the private content took over (its "retire" list) leave the public folders
+            foreach (var rp in privateRetire)
+            {
+                string rpath = Root + "/" + rp;
+                if (File.Exists(rpath) || AssetDatabase.IsValidFolder(rpath)) AssetDatabase.DeleteAsset(rpath);
+            }
             // Created one at a time (not inside StartAssetEditing), so each new folder is visible to the next check.
             foreach (var f in new[] { Data + "/Characters", Data + "/Enemies", Data + "/Stages", Data + "/Stories/Episodes", Data + "/Stories/Stages", Data + "/Stories/Events", Data + "/Effects", Data + "/Events", Data + "/Events/Stages", Data + "/Towers", Data + "/Weapons", Data + "/Dungeons", Root + "/Resources", Root + "/Scenes" }) Folder(f);
             AssetDatabase.Refresh();
@@ -439,6 +456,31 @@ namespace Aetherweave.EditorTools
                 {
                     var jc = c.characters.Find(x => x.id == id); var ch = db.Character(id);
                     if (jc != null && ch != null && ch.rarity != jc.rarity) { ch.rarity = jc.rarity; EditorUtility.SetDirty(ch); }
+                }
+            }
+            if (db.contentVersion < 76)
+            {
+                // Hector is 16 (owner, 23 Dec): the Hector card is the young squire now. Same id, class and element, so owned copies keep
+                // their level, bond and progress; his name, moves, lines and pitch come from the content file. His bond stories are kept
+                // (they aren't rebuilt on an update), so the one line that no longer fits is swapped where the old words are still in place.
+                var jh = c.characters.Find(x => x.id == "hector"); var hc = db.Character("hector");
+                if (jh != null && hc != null)
+                {
+                    hc.displayName = jh.name; hc.title = jh.title; hc.weapon = jh.weapon; hc.quote = jh.quote; hc.child = jh.child;
+                    hc.personality = ParsePersonality(jh.personality);
+                    if (hc.skill != null) hc.skill.name = jh.skillName;
+                    if (hc.ultimate != null) hc.ultimate.name = jh.ultName;
+                    hc.tapLines = new List<string>(jh.tapLines);
+                    hc.voicePitch = Mathf.Clamp(jh.voicePitch, 0.4f, 2f);
+                    EditorUtility.SetDirty(hc);
+                    foreach (var ep in hc.episodes)
+                    {
+                        if (ep == null) continue;
+                        bool changed = false;
+                        foreach (var ln in ep.lines)
+                            if (ln != null && ln.text == "This opens the old gate. The only key. I've guarded it for ten years.") { ln.text = "This opens the old gate. The only key. My father's guarded it since before I was born."; changed = true; }
+                        if (changed) EditorUtility.SetDirty(ep);
+                    }
                 }
             }
             if (db.contentVersion < 71)
@@ -927,7 +969,7 @@ namespace Aetherweave.EditorTools
             {
                 if (j == null || string.IsNullOrEmpty(j.id)) continue;
                 var have = ch.costumes.Find(k => k != null && k.id == j.id) ?? new CostumeData { id = j.id, name = j.name };
-                have.hasSheet = File.Exists(Root + "/Resources/Costumes/Sheets/" + ch.id + "_" + j.id + ".jpg");
+                have.hasSheet = File.Exists(Root + "/Resources/Costumes/Sheets/" + ch.id + "_" + j.id + ".jpg") || File.Exists(Root + "/Private/Resources/Costumes/Sheets/" + ch.id + "_" + j.id + ".jpg");
                 list.Add(have);
             }
             foreach (var k in ch.costumes)
@@ -1156,12 +1198,13 @@ namespace Aetherweave.EditorTools
             db.weapons = new List<WeaponData>();
             foreach (var jw in c.weapons)
             {
-                var w = Asset<WeaponData>(Data + "/Weapons/" + jw.id + ".asset");
+                bool priv = privateWeaponIds.Contains(jw.id);   // a private hero's signature: its asset and icon stay under Private
+                var w = Asset<WeaponData>((priv ? PrivateData : Data) + "/Weapons/" + jw.id + ".asset");
                 w.id = jw.id; w.displayName = jw.name; w.rarity = Mathf.Clamp(jw.rarity, 3, 5); w.type = Parse(jw.type, WeaponType.Blade);
                 w.baseAtk = jw.atk; w.bestFor = jw.bestFor; w.description = jw.desc; w.inGachaPool = jw.pool;
                 w.signatureOwner = string.IsNullOrEmpty(jw.owner) ? null : db.Character(jw.owner);
                 w.forClass = Parse(jw.cls, Role.DPS); w.anyClass = jw.any;
-                w.icon = LoadSprite(Root + "/Art/Weapons/" + jw.icon + ".png");
+                w.icon = LoadSprite((priv ? Root + "/Private/Shifts" : Root + "/Art") + "/Weapons/" + jw.icon + ".png");
                 w.mods = new List<StatMod>();
                 foreach (var m in jw.mods) w.mods.Add(new StatMod(Parse(m.kind, ModKind.ATKPct), m.value));
                 EditorUtility.SetDirty(w);

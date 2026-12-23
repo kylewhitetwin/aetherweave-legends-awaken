@@ -67,7 +67,7 @@ namespace Aetherweave
             {
                 bool inMatch = id == ma || id == mb;
                 double roll = rng.NextDouble(); int len = rng.NextDouble() < 0.5 ? 1 : 2; int pick = rng.Next(1000);
-                if (roll >= BathChance || hangoutBusy.Contains(id)) continue;
+                if (roll >= BathChance || hangoutBusy.Contains(id) || IsYounger(id)) continue;   // the younger heroes never visit (owner's rule)
                 bool regular = false;
                 foreach (var e in HeroCityHours.AllFor(id)) if (e.place == "The Great Bathhouse") regular = true;
                 if (regular) continue;   // he's there every day anyway
