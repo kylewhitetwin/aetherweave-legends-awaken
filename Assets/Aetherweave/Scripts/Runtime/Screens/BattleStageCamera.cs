@@ -48,7 +48,7 @@ namespace Aetherweave
         public StageCam(Camera cam)
         {
             this.cam = cam;
-            rest.look = new Vector3(0f, 1.4f, 0.8f); rest.pitch = 19f; rest.yaw = 30f; rest.fov = 30f; rest.dist = 17f;
+            rest.look = new Vector3(0f, 1.4f, 0.8f); rest.pitch = 19f; rest.yaw = 30f; rest.fov = 30f; rest.dist = 19.5f;
             cur = rest;
             shakeSeed = 13.7f;
         }

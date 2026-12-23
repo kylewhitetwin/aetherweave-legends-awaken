@@ -26,7 +26,7 @@ namespace Aetherweave
         const string Step = "5: enemies";
 
         // ---------- the resting camera (tunable; kept in PlayerPrefs) ----------
-        const float DefPitch = 19f, DefYaw = 30f, DefFov = 30f, DefDist = 17f;   // the owner's view (22 Dec: "yes for now")
+        const float DefPitch = 19f, DefYaw = 30f, DefFov = 30f, DefDist = 19.5f;   // the owner's view (22 Dec: "yes for now"; 23 Dec: "zoom out the camera a little", distance 17 -> 19.5)
         static float Pref(string k, float d) { return PlayerPrefs.GetFloat("aw.stage." + k, d); }
         static void SetPref(string k, float v) { PlayerPrefs.SetFloat("aw.stage." + k, v); }
         float pitch, yaw, fov, dist;
@@ -122,7 +122,7 @@ namespace Aetherweave
 
         public override void Build()
         {
-            pitch = Pref("pitch", DefPitch); yaw = Pref("yaw", DefYaw); fov = Pref("fov", DefFov); dist = Pref("dist", DefDist);
+            pitch = Pref("pitch", DefPitch); yaw = Pref("yaw", DefYaw); fov = Pref("fov", DefFov); dist = Pref("dist", DefDist); if (Mathf.Approximately(dist, 17f)) dist = DefDist;   // a saved old default follows the new one
             var team = Game.TeamEntries();
             stageData = Game.DB.stages.Find(s => s != null && s.id == "1-3");
             if (stageData == null && Game.DB.stages.Count > 0) stageData = Game.DB.stages[Mathf.Min(2, Game.DB.stages.Count - 1)];
