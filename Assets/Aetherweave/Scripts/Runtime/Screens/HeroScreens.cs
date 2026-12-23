@@ -1503,7 +1503,6 @@ namespace Aetherweave
                 var t = UI.Text(elems, "×" + kv.Value + (kv.Value >= 3 ? "  +" + Mathf.RoundToInt(Game.DB.battle.resonance3 * 100) + "% ATK" : kv.Value == 2 ? "  +" + Mathf.RoundToInt(Game.DB.battle.resonance2 * 100) + "% ATK" : ""), 24, UI.Ink);
                 UI.Size(t, kv.Value >= 2 ? 170 : 50, 50);
                 HeroInfoPopups.TapArea(t, () => HeroInfoPopups.ShowTeamElement(ek, en));
-                HeroInfoPopups.TapArea(t, () => HeroInfoPopups.ShowTeamElement(ek, en));
             }
 
             // formation: Shield Wall (3 front + 2 back) or Arrow Line (2 front + 3 back), each with its own row bonus

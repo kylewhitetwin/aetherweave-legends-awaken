@@ -83,8 +83,9 @@ namespace Aetherweave
             var g = c.GetComponent<Graphic>(); // a Text or Image already catches taps; one GameObject can't hold two Graphics
             if (g == null) { var img = c.gameObject.AddComponent<Image>(); img.color = new Color(0, 0, 0, 0); g = img; }
             g.raycastTarget = true;
-            var b = c.gameObject.AddComponent<Button>();
-            b.transition = Selectable.Transition.None;
+            // one Button per GameObject (Unity refuses a second and returns null): reuse it if there is one
+            var b = c.GetComponent<Button>();
+            if (b == null) { b = c.gameObject.AddComponent<Button>(); b.transition = Selectable.Transition.None; }
             b.onClick.AddListener(() => { if (onTap != null) onTap(); });
         }
 
