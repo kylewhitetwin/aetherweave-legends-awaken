@@ -593,9 +593,9 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Game.AddBond("zz_form_young",70); Check(ya.bond==4 && yb.bond==4 && yb.bondPoints==ya.bondPoints,"bond grows on the card: every form shares it");
   fa.child=true; bool tmF=TestMode.On; TestMode.Set(false); bool hadA2=S2.cleared.Contains(db.act2StartsAfter); S2.cleared.Remove(db.act2StartsAfter);   // owner, 22 Dec: the young form is a child; 6-10 open in Act 2
   ya.bond=5; ya.bondPoints=0; yb.bond=5; Check(!Game.AddBond("zz_form_young",100) && ya.bond==5,"the young form stops at Bond 5");
-  Check(!Game.AddBond("zz_form_adult",150) && yb.bond==5,"in Act 1 the adult form stops at Bond 5 too");
+  Check(!Game.AddBond("zz_form_adult",150) && yb.bond==5,"in Act 1 the later form stops at Bond 5 too");
   S2.cleared.Add(db.act2StartsAfter);
-  Check(Game.AddBond("zz_form_adult",150) && yb.bond==6 && ya.bond==6 && Game.BondCap("zz_form_adult")==10 && Game.BondCap("zz_form_young")==5,"in Act 2 the adult form goes on to Bond 10 (the child form stays capped at 5), and the bond stays shared");
+  Check(Game.AddBond("zz_form_adult",150) && yb.bond==6 && ya.bond==6 && Game.BondCap("zz_form_adult")==10 && Game.BondCap("zz_form_young")==5,"in Act 2 the later form goes on to Bond 10 (the child form stays capped at 5), and the bond stays shared");
   if(!hadA2) S2.cleared.Remove(db.act2StartsAfter); TestMode.Set(tmF);
   S2.team[0]=""; S2.heroes.RemoveAll(x=>x.id.StartsWith("zz_form")); S2.formPicks.Clear(); db.characters.Remove(fa); db.characters.Remove(fb);
 }

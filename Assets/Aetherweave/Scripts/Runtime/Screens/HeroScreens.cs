@@ -348,7 +348,7 @@ namespace Aetherweave
                     Open(f);
                 }, on ? BtnStyle.Gold : have ? BtnStyle.Dark : BtnStyle.Ghost, 20);
                 UI.Place(b.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(x0 + i * w + 2, -104), new Vector2(w - 4, 44));
-                // one line per tab: a long label ("Blazing Sun", "+ Sunfeather") shrinks until it fits (owner screenshot, 22 Dec)
+                // one line per tab: a long label ("+ Sunfeather") shrinks until it fits (owner screenshot, 22 Dec)
                 var bt = b.GetComponentInChildren<Text>(true);
                 if (bt != null)
                 {
@@ -910,7 +910,7 @@ namespace Aetherweave
             var card = UI.Panel(p);
             var vl = card.gameObject.AddComponent<VerticalLayoutGroup>(); vl.padding = new RectOffset(20, 20, 14, 14); vl.spacing = 4; vl.childControlHeight = true; vl.childControlWidth = true; vl.childForceExpandHeight = false;
             card.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-            int shown = c.child ? 5 : bondRewards.Length;   // a child's track ends at 5 (his adult form carries on)
+            int shown = c.child ? 5 : bondRewards.Length;   // a child's track ends at 5 (a later form carries on)
             string ok = ColorUtility.ToHtmlStringRGB(UI.JadeBright);
             for (int i = 0; i < shown; i++)
             {
