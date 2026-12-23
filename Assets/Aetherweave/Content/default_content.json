@@ -6600,6 +6600,109 @@
    ]
   },
   {
+   "id": "breno_ep1",
+   "owner": "breno",
+   "episode": 0,
+   "title": "Heads or Tails",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Breno is perched on the edge of a market awning, flipping a bright sun-disc coin."
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "Weaver! Perfect timing. I need a witness.",
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "I've a bet on with the potter. Heads, he gives me a pot. Tails, I tell him where I got the last pot."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "breno",
+     "text": "",
+     "choices": [
+      {
+       "text": "That's not a fair bet.",
+       "reply": "Fair's a strong word. I prefer 'balanced in my favour'."
+      },
+      {
+       "text": "Let me call it for him.",
+       "reply": "Ooh, a neutral party. Go on, then. Call it."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The coin comes down. He catches it before anyone can see which side is up, and grins."
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "First rule of the road: never show the coin. Second rule: always buy the witness a snack.",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "breno_ep2",
+   "owner": "breno",
+   "episode": 1,
+   "title": "Fell Off a Cart",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Before dawn you spot Breno setting a basket of fruit on a doorstep in the potters' quarter. He freezes when he sees you."
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "This? It fell off a cart. Several carts. Into a very neat pile.",
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "The widow here lost her husband's boat in the last rains. She sells reed mats now. Badly. Nobody buys them.",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "breno",
+     "text": "",
+     "choices": [
+      {
+       "text": "You're kinder than you let on.",
+       "reply": "Shh! Do you know what that would do to my prices?"
+      },
+      {
+       "text": "Want help with the next one?",
+       "reply": "...Next one's yams. Bring your back."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You both slip away before the door opens."
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "You saw nothing. ...Thanks for seeing nothing with me.",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
    "id": "stage_1-1",
    "owner": "",
    "episode": -1,
