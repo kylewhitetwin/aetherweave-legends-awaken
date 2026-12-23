@@ -43,8 +43,20 @@ namespace Aetherweave
             if (AudioManager.I == null || !AudioManager.I.VoicesOn) return false;
             var clip = Clip(c, kind);
             if (clip == null) return false;
-            AudioManager.I.PlayVoice(clip);
+            AudioManager.I.PlayVoice(clip, 1f, DuckFor(kind));
             return true;
+        }
+
+        /// <summary>The mix rule for a kind of line: battle barks duck music less and effects too; everything else (taps,
+        /// greetings, summon lines) is dialogue. In a summon intro the screen has already faded the music out by hand
+        /// (AudioManager.Duck), and the dialogue duck stacks on that without changing it.</summary>
+        public static VoiceDuck DuckFor(string kind)
+        {
+            switch (kind)
+            {
+                case "skill": case "hit": case "ko": case "win": return VoiceDuck.Bark;
+            }
+            return VoiceDuck.Dialogue;
         }
 
         /// <summary>Which recording says this text: one of his tap lines or his greetings. Null when none does.</summary>

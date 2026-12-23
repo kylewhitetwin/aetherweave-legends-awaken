@@ -4,7 +4,25 @@ using UnityEngine;
 
 namespace Aetherweave
 {
-    /// <summary>Music with crossfades and a small pool of sound-effect sources.</summary>
+    /// <summary>How a voice line ducks the rest of the mix while it plays (owner's standing mix rule, 23 Dec: music ducks
+    /// whenever someone speaks).</summary>
+    public enum VoiceDuck
+    {
+        /// <summary>Home, dialogue, hero-screen and townsfolk lines: music -8 dB.</summary>
+        Dialogue,
+        /// <summary>Battle barks (skill, hit, ko, win): music -5 dB and effects -3 dB, so impacts don't mask the first syllable.</summary>
+        Bark,
+        /// <summary>No automatic ducking: summon intros keep their own hand-mixed ducking.</summary>
+        None
+    }
+
+    /// <summary>
+    /// Music with crossfades, a small pool of sound-effect sources and the voice channel: three buses (Music, Effects,
+    /// Voice), each with its own Settings slider. While a voice line plays, the voice channel ducks the other buses by
+    /// its <see cref="VoiceDuck"/> kind: a fast attack (75 ms) when the line starts, a smooth release (500 ms) once it
+    /// ends. Ducking is driven by the line starting and ending, not by listening to the audio. Phone speakers at about
+    /// half volume are the reference: every word should be clear over the music at game level.
+    /// </summary>
     public class AudioManager : MonoBehaviour
     {
         public static AudioManager I { get; private set; }
@@ -27,14 +45,64 @@ namespace Aetherweave
         public bool VoicesOn { get { return SoundOn && VoicesEnabled && VoiceVolume > 0.01f; } }
         AudioSource voice;
 
-        public void PlayVoice(AudioClip clip, float volume = 1f)
+        public void PlayVoice(AudioClip clip, float volume = 1f, VoiceDuck duckKind = VoiceDuck.Dialogue)
         {
             if (clip == null || !VoicesOn) return;
             if (voiceFade != null) { StopCoroutine(voiceFade); voiceFade = null; }
             voice.Stop();
             voice.clip = clip;
             voice.volume = VoiceVolume * volume;
+            voiceDuckKind = duckKind;
             voice.Play();
+        }
+
+        // ---- voice ducking (owner's mix rule, 23 Dec) ----
+        const float AttackSeconds = 0.075f, ReleaseSeconds = 0.5f, HoldSeconds = 0.12f;
+        const float DialogueMusicDb = -8f, BarkMusicDb = -5f, BarkSfxDb = -3f;
+        VoiceDuck voiceDuckKind = VoiceDuck.None;
+        float musicDuckDb, sfxDuckDb, lastSpokeAt = -10f;
+        float musicReleaseRate, sfxReleaseRate;
+
+        /// <summary>The music's voice-duck gain (1 = none); part of every music volume.</summary>
+        float VoiceMusicGain { get { return Mathf.Pow(10f, musicDuckDb / 20f); } }
+        /// <summary>The effects' voice-duck gain (1 = none). Sources outside the pool can multiply their volume by it.</summary>
+        public float SfxDuckGain { get { return Mathf.Pow(10f, sfxDuckDb / 20f); } }
+
+        void Update()
+        {
+            if (voice == null) return;
+            float now = Time.unscaledTime;
+            bool speaking = voice.isPlaying && voiceDuckKind != VoiceDuck.None;
+            if (speaking) lastSpokeAt = now;
+            bool held = !speaking && now - lastSpokeAt < HoldSeconds;   // a short gap between two lines doesn't pump the music
+            VoiceDuck kind = speaking || held ? voiceDuckKind : VoiceDuck.None;
+            float musicTarget = kind == VoiceDuck.Dialogue ? DialogueMusicDb : kind == VoiceDuck.Bark ? BarkMusicDb : 0f;
+            float sfxTarget = kind == VoiceDuck.Bark ? BarkSfxDb : 0f;
+            float dt = Time.unscaledDeltaTime;
+            float m0 = musicDuckDb, s0 = sfxDuckDb;
+            musicDuckDb = Step(musicDuckDb, musicTarget, ref musicReleaseRate, dt);
+            sfxDuckDb = Step(sfxDuckDb, sfxTarget, ref sfxReleaseRate, dt);
+            if (musicDuckDb != m0 && fade == null && musicA.isPlaying) musicA.volume = TargetMusic;
+            if (sfxDuckDb != s0) foreach (var src in pool) src.volume = SfxDuckGain;
+        }
+
+        /// <summary>Moves a duck level (dB, 0 or below) toward its target: down within the attack time, back up within the
+        /// release time, whatever the depth.</summary>
+        static float Step(float cur, float target, ref float releaseRate, float dt)
+        {
+            if (cur > target)   // attack: reach the target in AttackSeconds
+            {
+                releaseRate = 0f;
+                return Mathf.Max(target, cur - Mathf.Abs(target) / AttackSeconds * dt);
+            }
+            if (cur < target)   // release: a constant rate set when it starts, so the whole rise takes ReleaseSeconds
+            {
+                if (releaseRate <= 0f) releaseRate = (target - cur) / ReleaseSeconds;
+                float next = Mathf.Min(target, cur + releaseRate * dt);
+                if (next >= target) releaseRate = 0f;
+                return next;
+            }
+            return cur;
         }
 
         public bool VoicePlaying { get { return voice != null && voice.isPlaying; } }
@@ -80,7 +148,7 @@ namespace Aetherweave
             }
         }
 
-        float TargetMusic { get { return (SoundOn ? MusicVolume : 0f) * duck * trackScale; } }
+        float TargetMusic { get { return (SoundOn ? MusicVolume : 0f) * duck * trackScale * VoiceMusicGain; } }
         // the menu (home) music plays a little quieter than the rest; see GameDatabase.homeMusicVolume
         float trackScale = 1f;
         float ScaleFor(AudioClip clip)
@@ -95,7 +163,8 @@ namespace Aetherweave
         float duck = 1f;
         Coroutine duckRoutine;
 
-        /// <summary>Fades the music to a share of its volume (0 = silent, 1 = normal), e.g. under a cinematic.</summary>
+        /// <summary>Fades the music to a share of its volume (0 = silent, 1 = normal), e.g. under a cinematic. Hand-mixed
+        /// ducking (summon intros, cinematics); it stacks with the automatic voice ducking.</summary>
         public void Duck(float to, float seconds)
         {
             if (duckRoutine != null) StopCoroutine(duckRoutine);
