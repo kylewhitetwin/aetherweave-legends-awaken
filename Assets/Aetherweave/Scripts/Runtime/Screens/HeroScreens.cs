@@ -348,6 +348,13 @@ namespace Aetherweave
                     Open(f);
                 }, on ? BtnStyle.Gold : have ? BtnStyle.Dark : BtnStyle.Ghost, 20);
                 UI.Place(b.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(x0 + i * w + 2, -104), new Vector2(w - 4, 44));
+                // one line per tab: a long label ("Blazing Sun", "+ Sunfeather") shrinks until it fits (owner screenshot, 22 Dec)
+                var bt = b.GetComponentInChildren<Text>(true);
+                if (bt != null)
+                {
+                    bt.horizontalOverflow = HorizontalWrapMode.Overflow;
+                    while (bt.fontSize > 13 && bt.preferredWidth > w - 18) bt.fontSize--;
+                }
             }
         }
 
@@ -742,14 +749,17 @@ namespace Aetherweave
             var statuses = HeroInfoPopups.StatusesIn(desc);
             bool reachChip = k == MoveKind.Attack || row != RowAttack.None;
             bool chips = reachChip || statuses.Count > 0;
-            UI.Size(card, -1, chips ? 190 : 150);
+            float cardH = chips ? 190 : 150;
+            UI.Size(card, -1, cardH);
             var ic = UI.Image(card.transform, accent, UI.Circle, "Icon");
             UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(20, 0), new Vector2(72, 72));
             var lt = UI.Text(ic.transform, lv.ToString(), 32, UI.DarkText, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Fill(lt.rectTransform);
             var kt = UI.Text(card.transform, kind + "  ·  Level " + lv + " / " + cfg.moveMaxLevel + (lv > 1 ? "  <color=#35c48d>(+" + Mathf.RoundToInt((mul - 1) * 100) + "% power)</color>" : ""), 20, UI.Mute);
-            UI.Fill(kt.rectTransform, 112, 12, 380, 110);
-            var n = UI.Text(card.transform, name, 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Fill(n.rectTransform, 112, 36, 380, 72);
+            // the kind line and the name keep their place from the top whatever the card's height (a card with chips is
+            // taller; measured from the bottom, the name slid down onto the description; owner screenshot, 22 Dec)
+            UI.Fill(kt.rectTransform, 112, 12, 380, cardH - 40);
+            var n = UI.Text(card.transform, name, 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Fill(n.rectTransform, 112, 36, 380, cardH - 78);
             var d = UI.Text(card.transform, desc + (k != MoveKind.Attack && lv > 1 ? "  <color=#35c48d>Power ×" + mul.ToString("0.00") + " from level.</color>" : ""), 21, UI.Ink, TextAnchor.UpperLeft); UI.Fill(d.rectTransform, 112, 78, 380, chips ? 46 : 6);
             if (chips)
             {
