@@ -71,6 +71,8 @@ namespace Aetherweave
         RectTransform hud, orderStrip, partyRow, cmdBlock, topRight, enemyLayer, popup, descPanel, bossBar;
         Text popupText, descText, speedLabel, bossName, bossHpText;
         Image bossFill, bossShield;
+        RectTransform bossDots;   // the boss's effects, under his long bar (his small bars are hidden; owner, 23 Dec: "Top bar only")
+        string bossDotKey = "";
         Button speedBtn, autoBtn, pauseBtn;
         bool autoOn;
         float popupLeft, descLeft;
@@ -159,6 +161,8 @@ namespace Aetherweave
             UI.Place(bBack.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 12), new Vector2(BossBarW - 32, 22));
             bossFill = BarFill(bBack.rectTransform, EnemyRed, "Fill");
             bossShield = BarFill(bBack.rectTransform, ShieldBlue, "Shield");
+            bossDots = UI.Node("Effects", bossBar);
+            UI.Place(bossDots, new Vector2(0, 0), new Vector2(0, 1), new Vector2(16, -6), new Vector2(BossBarW - 32, 18));
             bossBar.gameObject.SetActive(false);
 
             // ---- bottom left: party cards
@@ -404,6 +408,7 @@ namespace Aetherweave
                     bars.Add(MakeEnemyBar(u));
                 }
             bossBar.gameObject.SetActive(bossUnit != null);
+            bossDotKey = "";
             if (bossUnit != null) bossName.text = bossUnit.name;
         }
 
@@ -765,7 +770,7 @@ namespace Aetherweave
             {
                 var u = b.u;
                 Vector3? w = u != null && !u.dead && feet != null ? feet(u) : null;
-                bool show = w.HasValue && cam != null;
+                bool show = w.HasValue && cam != null && !(u.isBoss && u == bossUnit);   // a boss shows only his long bar up top
                 Vector2 local = Vector2.zero;
                 if (show)
                 {
@@ -787,6 +792,7 @@ namespace Aetherweave
                 float max = Mathf.Max(1f, bossUnit.maxHp);
                 SetBar(bossFill, bossUnit.dead ? 0 : bossUnit.hp / max);
                 SetBar(bossShield, bossUnit.dead ? 0 : bossUnit.shield / max);
+                UpdateDots(bossUnit, bossDots, ref bossDotKey, 18f);
                 bossHpText.text = Mathf.CeilToInt(Mathf.Max(0, bossUnit.hp)) + " / " + Mathf.CeilToInt(bossUnit.maxHp);
                 if (bossUnit.dead) bossBar.gameObject.SetActive(false);
             }

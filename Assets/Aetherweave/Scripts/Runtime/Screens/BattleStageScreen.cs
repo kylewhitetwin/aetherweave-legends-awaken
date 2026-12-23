@@ -298,7 +298,7 @@ namespace Aetherweave
             var front = rows ? side.FindAll(o => !o.backRow) : side;
             var back = rows ? side.FindAll(o => o.backRow) : new List<BattleUnit>();
             LayRow(front, sign, 3.2f, 0f);
-            LayRow(back, sign, 5.9f, 0.7f);
+            LayRow(back, sign, 6.4f, 0.7f);
         }
 
         static readonly Vector3 Centre = new Vector3(0f, 0f, 0.7f);
@@ -311,13 +311,17 @@ namespace Aetherweave
         /// screen at the owner's turned view (22 Dec: he was half cut off at the left edge). Order and shape unchanged.</summary>
         const float HeroShift = 1.2f;
 
+        /// <summary>Rows run this much longer than the first layout, and the back row stands further back, so heroes
+        /// don't overlap at the owner's turned view (23 Dec screenshot: "Wider gaps"). Same rows, order and places.</summary>
+        const float Gap = 1.5f;
+
         void LayRow(List<BattleUnit> row, float sign, float baseX, float zShift)
         {
             int n = row.Count;
             for (int i = 0; i < n; i++)
             {
                 var u = row[i];
-                float z = n == 1 ? 0.4f : Mathf.Lerp(2.2f, -1.6f, i / (float)(n - 1));
+                float z = n == 1 ? 0.4f : Mathf.Lerp(2.2f, -1.6f, i / (float)(n - 1)) * Gap;
                 float x = sign * (baseX + z * 0.45f);   // the far end of a row sits a little further out
                 if (u.isBoss) { x = sign * 4.9f; z = 0.8f; }
                 if (sign < 0f) x += HeroShift;
@@ -1203,9 +1207,12 @@ namespace Aetherweave
         void BuildHud()
         {
             BackButton();
-            var title = UI.Text(root, "Battle Stage (Beta)  ·  Temple courtyard  ·  step " + Step, 24, UI.Ink, TextAnchor.MiddleLeft);
-            UI.Place(title.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(214, -26), new Vector2(1200, 64));
-            title.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.7f);
+            // owner, 23 Dec: the beta title line is gone; the stage and wave sit on a dark tablet beside Back
+            var waveTab = UI.Image(root, new Color(0.08f, 0.06f, 0.05f, 0.78f), UI.RoundedSmall, "WaveTablet");
+            UI.Place(waveTab.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(212, -26), new Vector2(300, 64));
+            UI.Outline(waveTab, new Color(0.83f, 0.66f, 0.3f, 0.8f), 1.5f);
+            waveText = UI.Text(waveTab.transform, "", 24, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+            UI.Fill(waveText.rectTransform, 12, 4, 12, 4);
 
             // the camera panel, bottom left
             var panel = UI.Image(root, new Color(0.08f, 0.06f, 0.05f, 0.72f), UI.Rounded, "CameraPanel");
@@ -1239,9 +1246,6 @@ namespace Aetherweave
             hud.OnSpeed = () => { speedIdx = (speedIdx + 1) % Speeds.Length; hud.SetSpeed(Speeds[speedIdx]); };
             hud.OnAuto = () => { Auto = !Auto; hud.SetAuto(Auto); };
             hud.OnPause = () => { paused = !paused; Banner(paused ? "Paused" : "", UI.GoldLight); if (paused) bannerT = 9999f; else bannerT = 0f; };
-            waveText = UI.Text(root, "", 20, UI.Ink, TextAnchor.MiddleLeft);
-            UI.Place(waveText.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(400, -108), new Vector2(420, 64));
-            waveText.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.7f);
             bannerText = UI.Text(root, "", 40, UI.GoldLight, TextAnchor.MiddleCenter, true);
             UI.Place(bannerText.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 150), new Vector2(820, 70));   // a band low on screen between the party cards and the commands
             bannerText.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.8f);
@@ -1282,7 +1286,7 @@ namespace Aetherweave
 
         void ShowWave()
         {
-            if (waveText != null && eng != null) waveText.text = "Stage " + stageData.id + ", wave " + (eng.wave + 1) + " of " + eng.WaveCount;
+            if (waveText != null && eng != null) waveText.text = "Stage " + stageData.id + "  ·  Wave " + (eng.wave + 1) + "/" + eng.WaveCount;
         }
     }
 }
