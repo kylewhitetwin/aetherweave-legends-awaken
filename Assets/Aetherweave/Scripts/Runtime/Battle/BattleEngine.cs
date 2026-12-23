@@ -1097,7 +1097,7 @@ namespace Aetherweave
             if (u.isBoss && e.ultSeal && !u.ultSealUsed && !quiet && u.HpRatio <= 0.5f)
             {
                 BattleUnit most = null;
-                foreach (var h in hs) if (most == null || h.energy > most.energy) most = h;
+                foreach (var h in hs) if (!h.possum && (most == null || h.energy > most.energy)) most = h;   // a possum Lanu is left alone
                 if (most != null && (Resisted(u, most, ev) || Warded(u, most, ev))) u.ultSealUsed = true;
                 else if (most != null)
                 {
@@ -1175,7 +1175,7 @@ namespace Aetherweave
             float p = cfg.bossSpecialPower;
             // a hero boss's special keeps its ultimate's row habit: a Sweep only reaches the front row, a Snipe the back row
             var bossRow = e.bossHero != null ? e.bossHero.ultRow : RowAttack.None;
-            // a hero playing possum is left alone while anyone else stands
+            // a hero playing possum is left alone while anyone else stands, by single and area attacks alike (owner, 23 Dec)
             System.Func<List<BattleUnit>, List<BattleUnit>> up = l => { var np = l.FindAll(h => !h.possum); return np.Count > 0 ? np : l; };
             hs = up(hs);
             if (bossRow == RowAttack.Sweep) hs = up(FrontRow(heroes));

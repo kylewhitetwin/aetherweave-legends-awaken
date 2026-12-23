@@ -9,7 +9,7 @@ namespace Aetherweave
     {
         static GameDatabase DB { get { return Game.DB; } }
         static SaveData S { get { return Game.Save; } }
-        static long Now { get { return DateTime.Now.Ticks; } }
+        static long Now { get { return DateTime.UtcNow.Ticks; } }   // UTC: daylight saving and travel don't move stamina
 
         // ---------- level ----------
 

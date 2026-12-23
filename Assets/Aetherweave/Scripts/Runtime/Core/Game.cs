@@ -52,7 +52,7 @@ namespace Aetherweave
 
         public static SaveData NewSave()
         {
-            var s = new SaveData { gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), migrated = SaveFormat, fangCrystals = 3, economy = EconomyVersion, tutorialVersion = Tutorial.Version };
+            var s = new SaveData { staminaUtc = true, gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), migrated = SaveFormat, fangCrystals = 3, economy = EconomyVersion, tutorialVersion = Tutorial.Version };
             foreach (var c in DB.startingHeroes)
             {
                 if (c == null) continue;
@@ -85,6 +85,13 @@ namespace Aetherweave
             // shifts: saves from before the prince joined gain him (his card keeps its bond)
             if (DB.Character(PrinceId) != null && Owned(PrinceId) == null) { AddHero(PrinceId); changed = true; }
             NormalizeForms();
+            // stamina used to count in local time: move an old stamp to UTC once
+            if (!Save.staminaUtc)
+            {
+                if (Save.staminaStamp > 0) Save.staminaStamp -= (DateTime.Now - DateTime.UtcNow).Ticks;
+                Save.staminaUtc = true;
+                changed = true;
+            }
             if (Save.economy < EconomyVersion)
             {
                 Save.gems = Mathf.RoundToInt(Save.gems * 0.625f);
@@ -175,7 +182,22 @@ namespace Aetherweave
             if (Changed != null) Changed();
         }
 
-        public static string Today { get { return DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture); } }
+        /// <summary>Today's date for daily resets. A clock set back reads as the latest day already seen, so the same day can't
+        /// pay out twice; a clock more than 30 days behind is trusted again (a phone whose date had been wrong).</summary>
+        public static string Today { get { return Clock.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture); } }
+
+        /// <summary>Local time for daily resets: never earlier than the latest time this save has seen.</summary>
+        public static DateTime Clock
+        {
+            get
+            {
+                var now = DateTime.Now;
+                if (Save == null) return now;
+                long t = now.Ticks;
+                if (t >= Save.latestSeen || Save.latestSeen - t > TimeSpan.TicksPerDay * 30) { Save.latestSeen = t; return now; }
+                return new DateTime(Save.latestSeen);
+            }
+        }
 
         public static HeroSave Owned(string id)
         {
@@ -917,13 +939,33 @@ namespace Aetherweave
             return true;
         }
 
+        /// <summary>The pity record for a banner. Every limited hero banner shares one record ("limited"), so pity and the
+        /// 50/50 guarantee carry from one limited banner to the next (owner, 23 Dec); other banners keep their own.</summary>
         public static PitySave Pity(string bannerId)
         {
-            foreach (var p in Save.pity) if (p.bannerId == bannerId) return p;
-            var n = new PitySave { bannerId = bannerId };
+            BannerData b = null;
+            if (DB != null && DB.gacha != null) foreach (var x in DB.gacha.banners) if (x != null && x.id == bannerId) { b = x; break; }
+            string key = b != null && b.limited ? LimitedPity : bannerId;
+            foreach (var p in Save.pity) if (p.bannerId == key) return p;
+            var n = new PitySave { bannerId = key };
+            if (key == LimitedPity)
+            {
+                // first time: carry over the furthest pity any limited banner had reached
+                foreach (var p in Save.pity)
+                {
+                    BannerData pb = null;
+                    foreach (var x in DB.gacha.banners) if (x != null && x.id == p.bannerId) { pb = x; break; }
+                    if (pb == null || !pb.limited) continue;
+                    if (p.pity5 > n.pity5) n.pity5 = p.pity5;
+                    if (p.pity4 > n.pity4) n.pity4 = p.pity4;
+                    n.guaranteed |= p.guaranteed;
+                }
+            }
             Save.pity.Add(n);
             return n;
         }
+
+        public const string LimitedPity = "limited";
 
         static readonly string[] WeaponNames = { "Sunforged Talon", "Thornsteel Edge", "Tidebreaker Fang", "Ember Gambit", "Moonshard Blade", "Jade Obsidian Claw" };
         static readonly string[] RelicNames = { "Owl-feather Charm", "Pearl Locket", "Hexglass Eye", "Briar Rosary", "Lucky Card", "Lantern of Dawn" };

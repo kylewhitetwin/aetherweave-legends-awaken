@@ -520,7 +520,7 @@ namespace Aetherweave
         static string RareRoll() { string[] r = { "cacao", "maguey", "metz" }; return r[Random.Range(0, r.Length)]; }
         static string CommonRoll() { string[] r = { "maize", "beans", "squash", "chili", "tule" }; return r[Random.Range(0, r.Length)]; }
 
-        static string Today { get { return DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture); } }
+        static string Today { get { return Game.Today; } }
         static void ResetBondDay() { if (S.farmBondDay != Today) { S.farmBondDay = Today; S.farmBondToday.Clear(); } }
         static int BondToday(string id) { foreach (var p in S.farmBondToday) if (p.id == id) return p.count; return 0; }
         static void AddBondToday(string id, int n)

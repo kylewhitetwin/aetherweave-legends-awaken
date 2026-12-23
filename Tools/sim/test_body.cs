@@ -910,4 +910,20 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Game.AddBond("pip",5000); Check(hp.bond==5 && !Game.AddBond("pip",100),"bond: a child stops at 5 even in Act 2");
   Check(Game.EpisodeRequirement(5)==10 && Game.EpisodeRequirement(3)==6,"bond stories 4-6 open at Bond 6, 8 and 10");
   hh.bond=b0; hh.bondPoints=p0; hp.bond=pb0; hp.bondPoints=pp0; S4.cleared.Remove(db.act2StartsAfter); TestMode.Set(tm); }
+{ // shared limited pity, clock guard, stamina in UTC (owner, 23 Dec)
+  var SP=Game.Save; var la=new BannerData{id="ltA",name="A",limited=true}; var lb=new BannerData{id="ltB",name="B",limited=true};
+  db.gacha.banners.Add(la); db.gacha.banners.Add(lb);
+  SP.pity.RemoveAll(x=>x.bannerId==Game.LimitedPity);
+  var oldP=new PitySave{bannerId="ltA",pity5=37,guaranteed=true}; SP.pity.Add(oldP);
+  var pa=Game.Pity("ltA"); var pb=Game.Pity("ltB");
+  Check(pa==pb && pa.bannerId==Game.LimitedPity && pa.pity5==37 && pa.guaranteed,"pity: limited hero banners share one record, carrying the old banner's pity and guarantee");
+  Check(Game.Pity("std")!=pa,"pity: the standard banner keeps its own");
+  db.gacha.banners.Remove(la); db.gacha.banners.Remove(lb); SP.pity.RemoveAll(x=>x.bannerId==Game.LimitedPity||x.bannerId=="ltA");
+  long ls0=SP.latestSeen; string realToday=DateTime.Now.ToString("yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture);
+  SP.latestSeen=DateTime.Now.AddDays(2).Ticks;
+  Check(Game.Today==DateTime.Now.AddDays(2).ToString("yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture),"clock: a clock set back still reads as the latest day seen");
+  SP.latestSeen=DateTime.Now.AddDays(40).Ticks;
+  Check(Game.Today==realToday,"clock: a clock more than 30 days behind is trusted again");
+  SP.latestSeen=ls0;
+  Check(SP.staminaUtc,"stamina: the save counts stamina in UTC"); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

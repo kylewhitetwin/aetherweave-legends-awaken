@@ -142,6 +142,11 @@ namespace Aetherweave
         // stamina and account
         public int stamina = -1;
         public long staminaStamp;
+        /// <summary>True once staminaStamp counts in UTC ticks (23 Dec); older saves stored local time and are converted once.</summary>
+        public bool staminaUtc;
+        /// <summary>The latest local time this save has seen (ticks). Daily resets never go back before it, so setting the
+        /// phone's clock back can't pay a day twice (owner, 23 Dec).</summary>
+        public long latestSeen;
         public string refillDate = "";
         public int refillCount;
         public int accountXp, battlesWon, staminaSpent, summons;
