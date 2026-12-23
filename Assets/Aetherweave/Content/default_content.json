@@ -6703,6 +6703,57 @@
    ]
   },
   {
+   "id": "breno_ep3",
+   "owner": "breno",
+   "episode": 2,
+   "title": "An Honest Purse",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At dusk you find Breno on a rooftop, counting coins into a small leather purse, one by one, very seriously."
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "Don't look so shocked. They're earned. Every one. I have witnesses. ...Some witnesses.",
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "Fixed Griff's shutters. Ran a message for Jasper. Found the potter's goat. Turns out honest work pays. Badly. But it pays."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "breno",
+     "text": "",
+     "choices": [
+      {
+       "text": "What are you saving for?",
+       "reply": "Something I owe. To someone very old and very patient. I'll tell you one day."
+      },
+      {
+       "text": "I could hire you, you know.",
+       "reply": "Careful. If you hire me, I'll do it properly. That's the frightening part."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He ties the purse shut and weighs it in his paw. It's light. He looks pleased anyway."
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "Fourteen coins. A month ago it was none. I believe that's what people call progress, Weaver.",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
    "id": "stage_1-1",
    "owner": "",
    "episode": -1,

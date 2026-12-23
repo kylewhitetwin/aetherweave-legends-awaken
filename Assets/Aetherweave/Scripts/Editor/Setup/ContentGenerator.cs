@@ -72,7 +72,7 @@ namespace Aetherweave.EditorTools
                 { 73, "Corin is now 4-star, with his signature weapon to match." },
                 { 74, "Tavi Fleetfoot joins: a 4-star Solar Striker in the standard banner, with his Dawnbell Alarm Staff. The prologue's runner is Tavi." },
                 { 75, "Renzo Maiz joins: a 3-star Solar Healer in the standard banner, with his First Fruits Basket." },
-                { 84, "Breno has his first two bond stories: Heads or Tails, and Fell Off a Cart." },
+                { 84, "Breno has his three bond stories: Heads or Tails, Fell Off a Cart, and An Honest Purse." },
                 { 83, "Young Hector's bond stories reword three lines for a squire, Noct's weapon and Marrek's bonus story get his lute right, Brannoc sells Atole, and the seven newest heroes have farm specialties." },
                 { 82, "New games start with the prince, Pip and Linden in projects brought up to date by an update too, and the Sunfang Forge's 4-star rate-up lists Kesh's darts instead of Griff's (now 3-star) weapon." },
                 { 81, "Six voice lines per hero (two taps, summon, battle cry, knockout, victory): greetings and the other taps are text, summon lines are shorter, and voice is imported at 22 kHz." },
