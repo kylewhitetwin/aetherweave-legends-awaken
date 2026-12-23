@@ -10,7 +10,8 @@ namespace Aetherweave.EditorTools
     /// pipeline much longer"). Heroes keep idle, windup, strike, hurt, skill, ultimate, downed, victory, guard and entrance.
     /// The six cut poses fall back in the game (ChibiActor.Step): skill_windup is skipped, idle_low plays idle, stunned
     /// plays hurt, dodge plays windup, cheer plays victory, recover plays idle. This menu deletes their pictures from every
-    /// set on this computer, public and private, so they stop going into the APK. Safe to run again.
+    /// set on this computer, public and private, so they stop going into the APK. They go to the Recycle Bin, not deleted
+    /// for good (the private sets' poses exist only on this computer). Safe to run again.
     /// </summary>
     public static class ChibiPoseStrip
     {
@@ -34,16 +35,13 @@ namespace Aetherweave.EditorTools
             if (doomed.Count == 0) { EditorUtility.DisplayDialog("Battle sprites", "Every set already has 10 poses or fewer.", "OK"); return; }
             if (!EditorUtility.DisplayDialog("Battle sprites",
                 "Delete " + doomed.Count + " pose pictures (skill wind-up, wounded, stunned, dodge, cheer, recover) from every battle sprite set, public and private?\n\n" +
-                "The game falls back to the other poses. The pictures are deleted from this computer.", "Delete", "Cancel")) return;
-            int n = 0;
-            try
-            {
-                AssetDatabase.StartAssetEditing();
-                foreach (var p in doomed) if (AssetDatabase.DeleteAsset(p)) n++;
-            }
-            finally { AssetDatabase.StopAssetEditing(); AssetDatabase.Refresh(); }
-            Debug.Log("Aetherweave: deleted " + n + " battle sprite pose pictures (sets are 10 poses now).");
-            EditorUtility.DisplayDialog("Battle sprites", "Deleted " + n + " pose pictures. Sets are 10 poses now.", "OK");
+                "The game falls back to the other poses. The pictures go to the Recycle Bin.", "Move to Recycle Bin", "Cancel")) return;
+            var failed = new List<string>();
+            AssetDatabase.MoveAssetsToTrash(doomed.ToArray(), failed);
+            AssetDatabase.Refresh();
+            int n = doomed.Count - failed.Count;
+            Debug.Log("Aetherweave: moved " + n + " battle sprite pose pictures to the Recycle Bin (sets are 10 poses now)." + (failed.Count > 0 ? " Not moved: " + string.Join(", ", failed) : ""));
+            EditorUtility.DisplayDialog("Battle sprites", "Moved " + n + " pose pictures to the Recycle Bin. Sets are 10 poses now." + (failed.Count > 0 ? "\n\n" + failed.Count + " could not be moved (see the Console)." : ""), "OK");
         }
     }
 }
