@@ -525,6 +525,17 @@ namespace Aetherweave
         }
 
         RectTransform tabsRow, body;
+
+        /// <summary>Puts a freshly built list back at its top for its first frames, while the layout settles.</summary>
+        static System.Collections.IEnumerator TopOnceLaidOut(ScrollRect sr)
+        {
+            for (int i = 0; i < 3; i++)
+            {
+                yield return null;
+                if (sr == null) yield break;
+                sr.verticalNormalizedPosition = 1f;
+            }
+        }
         float cornerW = 580;
         static readonly string[] TabNames = { "Stats", "Ascend", "Skills", "Bond & Stories", "Costumes", "Profile" };
 
@@ -544,6 +555,9 @@ namespace Aetherweave
             var h = Game.Owned(c.id);
             if (h != null) LodgeButton();
             var content = UI.Scroll(body, 12, 4);
+            // the tab opens at its top: built before the body has its height, the list came up scrolled to the bottom,
+            // the first card cut under the tabs and the rows above it hidden (owner screenshots, 22 Dec)
+            GameRoot.I.StartCoroutine(TopOnceLaidOut(content.GetComponentInParent<ScrollRect>()));
             switch (tab)
             {
                 case 0: StatsTab(content, h); break;
