@@ -3278,7 +3278,7 @@ namespace Aetherweave
             d["tzayul"] = new Dictionary<string, HangLine[]>
             {
                 { "tzayul_loft", Sc("tzayul",   // owner-approved 23 Dec ("Tzayul's personal area: the herald's bell loft")
-                    "~The herald's house leans against the east side of the temple plaza. Tzayul leads you up a ladder into the loft, where a row of festival bells hangs from a beam, each one wrapped in cloth.",
+                    "~The herald's house leans against the east side of the temple plaza. Tzayul leads you up the stair into the loft, where a row of festival bells hangs from a beam, each one wrapped in cloth.",
                     "H:Welcome to the bell loft! Mind your head. Mind the bells. Mind EVERYTHING.",
                     "N:Apprentices polish the bells. Every single one, before every festival. The herald says a dull bell sounds dull. I don't think that's true, but I don't argue with the herald.",
                     "~He unwraps the smallest bell and rubs it with a cloth until it glows.",
