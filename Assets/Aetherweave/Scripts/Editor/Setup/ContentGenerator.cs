@@ -21,7 +21,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 81;   // 81 six voice lines per hero; 80 Lanu (3-star Arcane Afflictor) and Pizo (4-star Tide Striker) join; 79 Breno joins (3-star Verdant Specialist); 78 Pip is a Striker; Tzayul Verdance joins (3-star Verdant Support); 77 Nilo Sunfleck joins (4-star Verdant Specialist); 76 Hector is 16 (a squire; same id, so saves keep him); 75 Renzo Maiz joins (3-star Solar Healer); 74 Tavi Fleetfoot joins (4-star Solar Striker; the prologue's runner is Tavi); 73 Corin 4-star (fills the 4-star Healer gap); 72 rarity changes: Linden, Brannoc and Griff 3-star, Kesh 4-star (Kesh takes Griff's Dawnfeather's Call rate-up); 71 the standard banners are the Sun Codex; 70 Dawnfeather's Call rate-up 4-stars; 69 bond to 10 (children stop at 5); 68 greetings match the recordings; 67 personality subclasses; 60 and 61 are the other session's; 62 the Chinampa Fields shop items; 63 the prince and the new start; 64 form settings sync and the prince's milestones; 65-66 the standard banner's new name (22 Dec)
+        public const int ContentVersion = 82;   // 82 the new starting team reaches updated projects; 81 six voice lines per hero; 80 Lanu (3-star Arcane Afflictor) and Pizo (4-star Tide Striker) join; 79 Breno joins (3-star Verdant Specialist); 78 Pip is a Striker; Tzayul Verdance joins (3-star Verdant Support); 77 Nilo Sunfleck joins (4-star Verdant Specialist); 76 Hector is 16 (a squire; same id, so saves keep him); 75 Renzo Maiz joins (3-star Solar Healer); 74 Tavi Fleetfoot joins (4-star Solar Striker; the prologue's runner is Tavi); 73 Corin 4-star (fills the 4-star Healer gap); 72 rarity changes: Linden, Brannoc and Griff 3-star, Kesh 4-star (Kesh takes Griff's Dawnfeather's Call rate-up); 71 the standard banners are the Sun Codex; 70 Dawnfeather's Call rate-up 4-stars; 69 bond to 10 (children stop at 5); 68 greetings match the recordings; 67 personality subclasses; 60 and 61 are the other session's; 62 the Chinampa Fields shop items; 63 the prince and the new start; 64 form settings sync and the prince's milestones; 65-66 the standard banner's new name (22 Dec)
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx" };
 
         static ContentGenerator()
@@ -72,6 +72,7 @@ namespace Aetherweave.EditorTools
                 { 73, "Corin is now 4-star, with his signature weapon to match." },
                 { 74, "Tavi Fleetfoot joins: a 4-star Solar Striker in the standard banner, with his Dawnbell Alarm Staff. The prologue's runner is Tavi." },
                 { 75, "Renzo Maiz joins: a 3-star Solar Healer in the standard banner, with his First Fruits Basket." },
+                { 82, "New games start with the prince, Pip and Linden in projects brought up to date by an update too, and the Sunfang Forge's 4-star rate-up lists Kesh's darts instead of Griff's (now 3-star) weapon." },
                 { 81, "Six voice lines per hero (two taps, summon, battle cry, knockout, victory): greetings and the other taps are text, summon lines are shorter, and voice is imported at 22 kHz." },
                 { 80, "Lanu Hollowbough (3-star Arcane Afflictor) and Pizo Reedwhistle (4-star Tide Striker) join the standard banner, with the Nightbloom Thorn-Gourd and the Twin Shallows Spears." },
                 { 79, "Breno, the Bridled Bandit, joins: a 3-star Verdant Specialist in the standard banner, with his Obsidian Bolas." },
@@ -464,6 +465,13 @@ namespace Aetherweave.EditorTools
                     var jc = c.characters.Find(x => x.id == id); var ch = db.Character(id);
                     if (jc != null && ch != null && ch.rarity != jc.rarity) { ch.rarity = jc.rarity; EditorUtility.SetDirty(ch); }
                 }
+            }
+            if (db.contentVersion < 82)
+            {
+                // the starting team (v63) was only written by a full build: an updated project still started with the old five
+                db.startingHeroes.Clear();
+                foreach (var id in new[] { "tezca_prince", "pip", "rowan" }) { var sc = db.Character(id); if (sc != null) db.startingHeroes.Add(sc); }
+                EditorUtility.SetDirty(db);
             }
             if (db.contentVersion < 81)
             {
