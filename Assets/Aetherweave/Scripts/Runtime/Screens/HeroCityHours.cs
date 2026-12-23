@@ -51,7 +51,7 @@ namespace Aetherweave
             new Entry("aurelian", 14, 16, "Aurelian's Water Steps", "aurelian_steps"),
             // the newest heroes (23 Dec bug check: their Profile card said "Coming soon" though they could be invited); each in
             // the part of the day his outing allows, at a place you can walk to (the market's rooftops are for outings only)
-            new Entry("tavi", 5, 7, "The Market", "tavi_roofs"),
+            new Entry("tavi", 5, 7, "The Palace Stair", "tavi_roofs"),
             new Entry("renzo", 5, 8, "Renzo's Stall", "renzo_stall"),
             new Entry("pizo", 5, 7, "The Reed Shallows", "pizo_reeds"),
             new Entry("nilo", 9, 12, "The Dawn Mural", "nilo_mural"),
