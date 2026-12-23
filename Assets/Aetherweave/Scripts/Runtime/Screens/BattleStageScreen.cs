@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,8 +10,11 @@ namespace Aetherweave
     /// An HD-2D diorama made for one fixed camera: blurred props in front, the stone battle floor, the temple and the
     /// city behind, the mountains far away (CourtyardStage builds it). Heroes stand on the left facing right as their
     /// chibis, front row nearer the middle; enemies stand on the right as their chibis facing left (ChibiSet.ForEnemy: own set, or a borrowed one mirrored and tinted). Test mode only, from Home's "Battle Stage (Beta)"
-    /// button. Step 1 shows the stage, its light and the resting camera; nobody fights yet (moves, camera moves, the
-    /// Ultimate sequence and the new UI are steps 2 to 4). The camera panel lets the owner tune the resting view; his
+    /// button. Step 1: the stage, its light and the resting camera. Step 2 (owner, 22 Dec): a real fight runs here on auto
+    /// with the game's own BattleEngine, and everyone moves the HD-2D way (doc, "Movement"): melee leaps to the target and
+    /// back, ranged half-leaps to mid-field and shoots, ally skills are a step, multi-hits hop between targets, counters
+    /// dash, the back row arcs over the front, each hero by his class's move style (StageMoves). Camera moves, the
+    /// Ultimate sequence and the new UI are steps 3 and 4. The camera panel lets the owner tune the resting view; his
     /// values are kept on this device.
     /// </summary>
     public class BattleStageScreen : GameScreen
@@ -45,6 +49,17 @@ namespace Aetherweave
             public bool flat;
             public bool mirror;   // a borrowed set drawn facing right, flipped to face the heroes
             public Color tint = Color.white;
+            public Transform shadow;
+            public MeshRenderer renderer;
+            // movement (step 2)
+            public Vector3 pos;          // where his feet are now
+            public StageMove move;       // the leap in progress, or null
+            public float moveT;
+            public MovePose pose;
+            public bool away;            // off his home spot (returns after the action)
+            public bool dashed;          // got there by a counter's dash (returns by dashing)
+            public MoveStyle style;
+            public float fade = 1f;      // a defeated enemy fades out
         }
 
         readonly List<Fig> figs = new List<Fig>();
@@ -59,8 +74,18 @@ namespace Aetherweave
         ScriptableObject post;
         Light sceneLight; float sceneLightIntensity;
         Vector3 camPos; Quaternion camRot; float camFov, camNear, camFar; CameraClearFlags camClear; Color camBg; bool camOrtho;
-        Text camText, waveText;
+        Text camText, waveText, turnText, bannerText;
         float time;
+        // the fight (step 2)
+        StageFx fx;
+        Coroutine loop;
+        bool ended;
+        int speedIdx;                       // 1x, 2x, 3x
+        static readonly float[] Speeds = { 1f, 2f, 3f };
+        float hitStop;                      // a short freeze on impact
+        float bannerT;
+        float sdt;                          // this frame's battle time step (speed and hit-stop applied)
+        Text speedText;
 
         public override void Build()
         {
@@ -79,12 +104,18 @@ namespace Aetherweave
             eng.NextWave();   // the first wave's enemies
             GameRoot.I.SetBackdrop(false);   // the 3D world shows through
             BuildWorld();
+            fx = new StageFx(world.transform, root);
             PlaceAll();
             BuildHud();
+            StartFight(false);
         }
 
         public override void OnClose()
         {
+            ended = true;
+            if (loop != null && GameRoot.I != null) GameRoot.I.StopCoroutine(loop);
+            loop = null;
+            if (fx != null) { fx.Clear(); fx = null; }
             if (post != null) Object.Destroy(post);
             if (world != null) { world.SetActive(false); Object.Destroy(world); }
             world = null;
@@ -175,10 +206,26 @@ namespace Aetherweave
 
         void PlaceAll()
         {
-            foreach (var f in figs) { if (f.t != null) Object.Destroy(f.t.gameObject); if (f.mesh != null) Object.Destroy(f.mesh); if (f.mat != null) Object.Destroy(f.mat); }
+            foreach (var f in figs) Drop(f);
             figs.Clear();
             Lay(eng.heroes, true);
             Lay(eng.enemies, false);
+        }
+
+        static void Drop(Fig f)
+        {
+            if (f.t != null) Object.Destroy(f.t.gameObject);
+            if (f.shadow != null) Object.Destroy(f.shadow.gameObject);
+            if (f.mesh != null) Object.Destroy(f.mesh);
+            if (f.mat != null) Object.Destroy(f.mat);
+        }
+
+        /// <summary>A new wave: the old enemies go, the new ones stand in their rows and make their entrance.</summary>
+        void ReplaceEnemies()
+        {
+            for (int i = figs.Count - 1; i >= 0; i--) if (!figs[i].u.isHero) { Drop(figs[i]); figs.RemoveAt(i); }
+            Lay(eng.enemies, false);
+            foreach (var f in figs) if (!f.u.isHero) { if (f.actor != null) f.actor.Play("entrance"); fx.Dust(f.home, f.u.isBoss ? 1.5f : 1.1f, f.u.isBoss); }
         }
 
         /// <summary>
@@ -211,7 +258,7 @@ namespace Aetherweave
 
         void Add(BattleUnit u, Vector3 pos)
         {
-            var f = new Fig { u = u, home = pos, scale = u.isBoss ? BossScale : 1f };
+            var f = new Fig { u = u, home = pos, pos = pos, scale = u.isBoss ? BossScale : 1f, style = StageMoves.StyleFor(u) };
             var go = new GameObject(u.name);
             go.transform.SetParent(world.transform, false);
             go.transform.position = pos;
@@ -222,6 +269,7 @@ namespace Aetherweave
             sh.transform.position = pos + new Vector3(0f, 0.03f, 0f);
             sh.AddComponent<MeshFilter>().sharedMesh = StageMesh.Ground(1.9f * f.scale, 0.95f * f.scale);
             sh.AddComponent<MeshRenderer>().sharedMaterial = RenderKit.Unlit(UI.Soft != null ? UI.Soft.texture : null, new Color(0.12f, 0.06f, 0.03f, 0.5f), 2003);
+            f.shadow = sh.transform;
             ChibiSet set;
             if (u.isHero) set = ChibiSet.ForHero(u.hero);
             else set = ChibiSet.ForEnemy(u.enemy, out f.mirror, out f.tint);   // enemy sets face left; a borrowed one is mirrored and tinted
@@ -248,6 +296,8 @@ namespace Aetherweave
             var mr = f.t.gameObject.AddComponent<MeshRenderer>();
             mr.sharedMaterial = f.mat;
             mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            f.renderer = mr;
+            f.actor.ranged = Ranged(f.u);   // the game's rule, not the art's guess
             f.actor.Play("entrance");
         }
 
@@ -271,6 +321,7 @@ namespace Aetherweave
             f.mat = RenderKit.Unlit(art != null ? art.texture : null, f.u.Tint, 3000);
             var mr = f.t.gameObject.AddComponent<MeshRenderer>();
             mr.sharedMaterial = f.mat;
+            f.renderer = mr;
             mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
 
@@ -280,7 +331,14 @@ namespace Aetherweave
         void StepFig(Fig f, float dt)
         {
             if (f.t == null) return;
-            f.t.position = f.home;
+            // where he is: on a leap, or standing still
+            f.pose = new MovePose { pos = f.pos, squash = 1f };
+            if (f.move != null)
+            {
+                f.moveT += dt;
+                f.pose = f.move.Sample(f.moveT);
+                if (f.moveT >= f.move.Duration) { f.pos = f.pose.pos; f.move = null; f.pose.squash = 1f; f.pose.spin = 0f; f.pose.lean = 0f; }
+            }
             if (f.actor != null)
             {
                 var a = f.actor;
@@ -290,17 +348,37 @@ namespace Aetherweave
                 ChibiMesh.Build(set, c.pose, c, a.HeadLag, f.px, f.uv);
                 float k = ChibiH * f.scale / set.HeightPx;   // world units per canvas pixel
                 float u = ChibiH * f.scale / 300f;           // world units per stage px (the actor's offsets)
-                float ox = c.x * u, oy = c.y * u;
+                // the stage moves him to his target, so the actor's own sideways dash in the attack is dropped
+                float ox = a.Action == "attack" ? 0f : c.x * u, oy = c.y * u;
                 float mx = f.mirror ? -1f : 1f;
                 for (int i = 0; i < f.px.Length; i++) f.verts[i] = new Vector3(mx * (f.px[i].x * k + ox), -f.px[i].y * k + oy, 0f);
                 f.mesh.vertices = f.verts; f.mesh.uv = f.uv;
                 f.mesh.RecalculateBounds();
-                f.mat.color = new Color(SpriteLight.r * f.tint.r, SpriteLight.g * f.tint.g, SpriteLight.b * f.tint.b, c.alpha);
+                f.mat.color = new Color(SpriteLight.r * f.tint.r, SpriteLight.g * f.tint.g, SpriteLight.b * f.tint.b, c.alpha * f.fade);
                 if (f.shader) { f.mat.SetColor("_Flash", new Color(c.fcol.r, c.fcol.g, c.fcol.b, c.flash)); f.mat.SetFloat("_Sat", c.sat); }
             }
-            // face the camera (turning round the upright axis only, so they stand straight)
-            var to = f.t.position - cam.transform.position; to.y = 0f;
-            if (to.sqrMagnitude > 0.001f) f.t.rotation = Quaternion.LookRotation(to);
+            else if (f.mat != null)
+            {
+                var tc = f.u.Tint;
+                f.mat.color = new Color(tc.r, tc.g, tc.b, f.fade);
+            }
+            // face the camera (round the upright axis), then squash, flip and lean round his middle
+            var p = f.pose.pos;
+            var to = p - cam.transform.position; to.y = 0f;
+            var look = to.sqrMagnitude > 0.001f ? Quaternion.LookRotation(to) : Quaternion.identity;
+            float roll = f.pose.spin + f.pose.lean;   // both signed by StageMove (positive = anticlockwise on screen)
+            var rot = look * Quaternion.Euler(0f, 0f, roll);
+            float mid = ChibiH * f.scale * 0.5f;
+            f.t.rotation = rot;
+            f.t.position = p + Vector3.up * mid - rot * (Vector3.up * mid);
+            float sq = Mathf.Max(0.3f, f.pose.squash);
+            f.t.localScale = new Vector3(1f / Mathf.Sqrt(sq), sq, 1f);
+            if (f.shadow != null)
+            {
+                float lift = Mathf.Clamp01(p.y / 3f);
+                f.shadow.position = new Vector3(p.x, 0.03f, p.z);
+                f.shadow.localScale = Vector3.one * (1f - 0.5f * lift);
+            }
         }
 
         public override void Update()
@@ -308,9 +386,361 @@ namespace Aetherweave
             if (world == null || cam == null) return;
             float dt = Mathf.Min(Time.deltaTime, 0.05f);
             time += dt;
+            if (hitStop > 0f) hitStop -= dt;
+            sdt = dt * Speeds[speedIdx] * (hitStop > 0f ? 0.04f : 1f);
             PlaceCamera(time);
             if (stage != null) stage.Tick(time, dt, cam);
-            foreach (var f in figs) StepFig(f, dt);
+            foreach (var f in figs) StepFig(f, sdt);
+            if (fx != null) fx.Tick(sdt, cam);
+            if (bannerText != null)
+            {
+                bannerT -= dt;
+                var c = bannerText.color; c.a = Mathf.Clamp01(bannerT / 0.3f); bannerText.color = c;
+            }
+        }
+
+        // =====================================================================
+        // the fight (step 2): the game's own engine on auto, played out with leaps
+        // =====================================================================
+
+        Fig FigOf(BattleUnit u) { if (u == null) return null; foreach (var f in figs) if (f.u == u) return f; return null; }
+
+        /// <summary>Starts the fight; with fresh, a new engine first (Restart fight).</summary>
+        void StartFight(bool fresh)
+        {
+            if (loop != null && GameRoot.I != null) GameRoot.I.StopCoroutine(loop);
+            ended = false;
+            if (fresh)
+            {
+                eng = new BattleEngine(stageData, Game.TeamEntries(), Game.DB.battle, System.Environment.TickCount, Game.Formation);
+                eng.NextWave();
+                if (fx != null) fx.Clear();
+                PlaceAll();
+            }
+            ShowWave();
+            loop = GameRoot.I.StartCoroutine(Fight());
+        }
+
+        /// <summary>Waits this many seconds of battle time (speed and hit-stop applied).</summary>
+        IEnumerator Wait(float s)
+        {
+            float t = 0f;
+            while (t < s && !ended) { t += sdt; yield return null; }
+        }
+
+        IEnumerator Fight()
+        {
+            yield return Wait(1.1f);   // the entrance
+            while (!ended)
+            {
+                var step = eng.Advance();
+                if (step == BattleStep.WaveCleared)
+                {
+                    yield return Wait(0.8f);
+                    eng.NextWave();
+                    ReplaceEnemies();
+                    ShowWave();
+                    var boss = eng.enemies.Find(e => e.isBoss);
+                    Banner(boss != null ? "Wave " + (eng.wave + 1) + "  ·  " + boss.name : "Wave " + (eng.wave + 1), boss != null ? (Color)new Color32(255, 120, 100, 255) : UI.Gold);
+                    yield return Wait(1.1f);
+                    continue;
+                }
+                if (step == BattleStep.Victory || step == BattleStep.Defeat)
+                {
+                    bool won = step == BattleStep.Victory;
+                    foreach (var f in figs) if (f.actor != null && !f.u.dead && f.u.isHero == won) f.actor.Play(won ? "victory" : "cheer");
+                    Banner(won ? "Victory" : "Defeat", won ? UI.Gold : (Color)new Color32(255, 120, 100, 255));
+                    if (turnText != null) turnText.text = "Restart fight to watch again";
+                    ended = true;
+                    yield break;
+                }
+                var u = eng.current;
+                if (turnText != null) turnText.text = u.isHero ? u.name + "'s turn" : "<color=#ff9a8a>" + u.name + "</color>";
+                if (eng.turnStart.Count > 0) yield return Play(new List<BattleEvent>(eng.turnStart));
+                List<BattleEvent> events;
+                if (step == BattleStep.HeroTurn)
+                {
+                    yield return Wait(0.3f);
+                    BattleUnit target;
+                    var kind = eng.AutoAction(u, out target);
+                    if (target == null || target.dead) target = eng.DefaultTarget(u, kind);
+                    events = eng.HeroAct(u, kind, target);
+                }
+                else
+                {
+                    yield return Wait(Mathf.Max(0.3f, Game.DB.battle.turnDelay));
+                    events = eng.EnemyAct(u);
+                }
+                yield return Play(events);
+                eng.EndTurn(u);
+                yield return Wait(0.2f);
+            }
+        }
+
+        /// <summary>Sends him on a move from where he is now.</summary>
+        void Go(Fig f, Vector3 to, LeapKind kind, bool homeward)
+        {
+            if (f == null) return;
+            // a back-row hero arcs high over the front row on the way out and back
+            bool over = f.u.backRow && (kind == LeapKind.Leap || kind == LeapKind.HalfLeap);
+            f.move = new StageMove(f.pos, to, kind, f.style, over, homeward);
+            f.moveT = 0f;
+            f.pos = to;   // where he'll be once the move is done
+            f.away = !homeward;
+            if (homeward) f.dashed = false;
+        }
+
+        /// <summary>Waits for his move to finish, putting dust under his feet at take-off and landing.</summary>
+        IEnumerator Travel(Fig f)
+        {
+            if (f == null || f.move == null) yield break;
+            var m = f.move;
+            bool up = false;
+            float dust = f.style == MoveStyle.Heavy ? 1.25f : 0.9f;   // 1 = an ordinary landing (StageFx.Dust)
+            bool down = false;
+            while (f.move == m && !ended)
+            {
+                if (!up && f.moveT >= m.TakeOff && m.TakeOff > 0f) { up = true; fx.Dust(m.Sample(0f).pos, dust, f.style == MoveStyle.Heavy); }
+                if (up && !down && f.moveT >= m.Land) { down = true; fx.Dust(m.Sample(m.Duration).pos, dust, f.style == MoveStyle.Heavy); }
+                yield return null;
+            }
+            if (up && !down) fx.Dust(f.pos, dust, f.style == MoveStyle.Heavy);
+        }
+
+        /// <summary>The spot a melee fighter lands on to hit this target.</summary>
+        static Vector3 Strike(Fig attacker, Fig target)
+        {
+            return StageMoves.StrikeSpot(attacker.home, target.pos, target.u.isBoss);
+        }
+
+        static Vector3 Chest(Fig f) { return f.pos + new Vector3(0f, ChibiH * f.scale * 0.55f, 0f); }
+        /// <summary>Just over his head, where numbers start.</summary>
+        static Vector3 Head(Fig f) { return f.pos + new Vector3(0f, ChibiH * f.scale + 0.4f, 0f); }
+
+        /// <summary>Heroes by class (the game's rule); enemies by row (the back row shoots or casts).</summary>
+        static bool Ranged(BattleUnit u) { return u.isHero ? StageMoves.Ranged(u) : u.backRow; }
+
+        static Color HitColour(BattleUnit src) { return src != null ? ElementInfo.Color(src.element) : Color.white; }
+
+        void Act(Fig f, string action) { if (f != null && f.actor != null && !f.u.dead) f.actor.Play(action); }
+
+        /// <summary>The first foe this action hits, and whether it helps allies instead (heal, shield, buff).</summary>
+        static BattleUnit FirstFoeHit(List<BattleEvent> events, int from, BattleUnit src)
+        {
+            for (int i = from; i < events.Count; i++)
+            {
+                var e = events[i];
+                if (e.type == BattleEventType.Damage && e.source == src && e.target != null && e.target.isHero != src.isHero) return e.target;
+                if (i > from && (e.type == BattleEventType.Lunge || e.type == BattleEventType.SkillCast || e.type == BattleEventType.UltimateCast)) break;
+            }
+            return null;
+        }
+
+        static BattleUnit FirstAllyHelped(List<BattleEvent> events, int from, BattleUnit src)
+        {
+            for (int i = from; i < events.Count; i++)
+            {
+                var e = events[i];
+                if ((e.type == BattleEventType.Heal || e.type == BattleEventType.Shield || e.type == BattleEventType.Buff) && e.target != null && e.target.isHero == src.isHero) return e.target;
+                if (i > from && (e.type == BattleEventType.Lunge || e.type == BattleEventType.SkillCast || e.type == BattleEventType.UltimateCast)) break;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// Plays one turn's events with movement (doc, "Movement"):
+        /// Attack: melee leaps to the target and strikes; ranged half-leaps to mid-field and shoots.
+        /// Skill on foes: melee leaps in; ranged casts where he stands and the shot travels. Skill on allies: a step.
+        /// Ultimate (until step 3's sequence): melee leaps onto the target; ranged half-leaps to mid-field.
+        /// More hits on other targets: a hop to each. A counter: a quick dash. Everyone who left goes home at the end.
+        /// </summary>
+        IEnumerator Play(List<BattleEvent> events)
+        {
+            var arrived = new HashSet<Fig>();   // who has struck from his current spot already (melee)
+            for (int i = 0; i < events.Count && !ended; i++)
+            {
+                var e = events[i];
+                var sf = FigOf(e.source);
+                var tf = FigOf(e.target);
+                switch (e.type)
+                {
+                    case BattleEventType.Lunge:
+                        if (sf == null || tf == null) break;
+                        if (Ranged(sf.u))
+                        {
+                            Go(sf, StageMoves.MidField(sf.home, tf.pos), LeapKind.HalfLeap, false);
+                            yield return Travel(sf);
+                            Act(sf, "attack");
+                            yield return Wait(0.22f);
+                            fx.Bolt(Chest(sf), Chest(tf), HitColour(sf.u), 0.22f);
+                            yield return Wait(0.22f);
+                        }
+                        else
+                        {
+                            Go(sf, Strike(sf, tf), LeapKind.Leap, false);
+                            yield return Travel(sf);
+                            Act(sf, "attack");
+                            yield return Wait(0.26f);
+                        }
+                        arrived.Add(sf);
+                        break;
+
+                    case BattleEventType.SkillCast:
+                    case BattleEventType.UltimateCast:
+                    case BattleEventType.BossSpecial:
+                    {
+                        if (sf == null) break;
+                        bool ult = e.type == BattleEventType.UltimateCast;
+                        Banner(string.IsNullOrEmpty(e.text) ? (ult ? "Ultimate" : "Skill") : e.text,
+                            ult ? (Color)new Color32(255, 214, 100, 255) : e.type == BattleEventType.BossSpecial ? (Color)new Color32(255, 120, 100, 255) : UI.GoldLight);
+                        var foe = FirstFoeHit(events, i, e.source);
+                        var ally = foe == null ? FirstAllyHelped(events, i, e.source) : null;
+                        var foeF = FigOf(foe);
+                        if (foeF != null && !Ranged(sf.u))
+                        {
+                            Go(sf, Strike(sf, foeF), LeapKind.Leap, false);   // melee: into the fight
+                            yield return Travel(sf);
+                            arrived.Add(sf);
+                        }
+                        else if (foeF != null && ult)
+                        {
+                            Go(sf, StageMoves.MidField(sf.home, foeF.pos), LeapKind.HalfLeap, false);   // ranged Ultimate: out to mid-field (step 3 brings the real sequence)
+                            yield return Travel(sf);
+                        }
+                        else if (ally != null && ally != e.source)
+                        {
+                            var af = FigOf(ally);
+                            if (af != null)
+                            {
+                                var d = af.pos - sf.home; d.y = 0f;
+                                var spot = d.magnitude > 1.2f ? sf.home + d.normalized * 1.2f : af.pos;   // a step toward the ally, no leap
+                                Go(sf, spot, LeapKind.Step, false);
+                                yield return Travel(sf);
+                            }
+                        }
+                        Act(sf, ult ? "ultimate" : e.type == BattleEventType.SkillCast ? "skill" : "attack");
+                        yield return Wait(ult ? 0.7f : 0.45f);
+                        break;
+                    }
+
+                    case BattleEventType.Trait:
+                        if (sf != null && e.text == "Counter!")
+                        {
+                            // the counter: a quick dash to whoever hit him
+                            BattleUnit at = null;
+                            for (int j = i + 1; j < events.Count; j++) if (events[j].type == BattleEventType.Damage && events[j].source == e.source) { at = events[j].target; break; }
+                            var af = FigOf(at);
+                            Banner("Counter!", UI.GoldLight);
+                            if (af != null && !Ranged(sf.u))
+                            {
+                                Go(sf, Strike(sf, af), LeapKind.Dash, false);
+                                sf.dashed = true;
+                                yield return Travel(sf);
+                                arrived.Add(sf);
+                            }
+                            Act(sf, "attack");
+                            yield return Wait(0.22f);
+                        }
+                        else if (tf != null && !string.IsNullOrEmpty(e.text)) fx.Number(Head(tf), e.text, UI.GoldLight, false);
+                        break;
+
+                    case BattleEventType.Damage:
+                    {
+                        if (tf == null) break;
+                        // a melee hitter who's already struck someone else hops over to this target first
+                        if (sf != null && sf != tf && sf.away && arrived.Contains(sf) && !Ranged(sf.u))
+                        {
+                            var spot = Strike(sf, tf);
+                            if ((spot - sf.pos).sqrMagnitude > 0.5f)
+                            {
+                                Go(sf, spot, LeapKind.Hop, false);
+                                yield return Travel(sf);
+                                Act(sf, "attack");
+                                yield return Wait(0.2f);
+                            }
+                        }
+                        else if (sf != null && sf != tf && !sf.away && Ranged(sf.u))
+                        {
+                            // cast where he stands: the shot travels
+                            fx.Bolt(Chest(sf), Chest(tf), HitColour(sf.u), 0.2f);
+                            yield return Wait(0.2f);
+                        }
+                        var col = HitColour(e.source);
+                        bool big = e.crit || e.weak;
+                        fx.Impact(Chest(tf), col, big);
+                        fx.Number(Head(tf), e.amount + (e.crit ? "!" : "") + (e.guarded ? "  GUARD" : ""),
+                            e.crit ? (Color)new Color32(255, 208, 74, 255) : e.guarded ? (Color)new Color32(191, 228, 255, 255) : Color.white, e.crit);
+                        if (e.weak) fx.Number(Head(tf) + Vector3.up * 0.8f, "WEAK", Color.Lerp(col, Color.white, 0.25f), false);
+                        if (!tf.u.dead) Act(tf, e.guarded ? "guard" : "hurt");
+                        hitStop = big ? 0.12f : 0.05f;
+                        AudioManager.I.Sfx(e.crit ? "crit" : "hit");
+                        yield return Wait(0.16f);
+                        break;
+                    }
+
+                    case BattleEventType.Heal:
+                        if (tf == null) break;
+                        fx.Number(Head(tf), "+" + e.amount, UI.Green, false);
+                        if (sf != tf && tf.actor != null && tf.actor.Action == "" && !tf.u.dead) tf.actor.Play("cheer");
+                        AudioManager.I.Sfx("heal");
+                        yield return Wait(0.1f);
+                        break;
+
+                    case BattleEventType.Shield:
+                        if (tf != null) fx.Number(Head(tf), "Shield", new Color32(191, 228, 255, 255), false);
+                        yield return Wait(0.08f);
+                        break;
+
+                    case BattleEventType.Buff:
+                        if (tf != null && !string.IsNullOrEmpty(e.text)) fx.Number(Head(tf), (e.amount >= 0 ? "+" : "") + e.amount + "% " + e.text, e.amount >= 0 ? UI.GoldLight : (Color)new Color32(255, 140, 120, 255), false);
+                        yield return Wait(0.08f);
+                        break;
+
+                    case BattleEventType.Defend:
+                    case BattleEventType.Taunt:
+                        Act(tf ?? sf, "guard");
+                        yield return Wait(0.3f);
+                        break;
+
+                    case BattleEventType.Death:
+                        if (tf == null) break;
+                        if (tf.actor != null) tf.actor.Play("downed");
+                        if (!tf.u.isHero) GameRoot.I.StartCoroutine(FadeOut(tf));
+                        yield return Wait(0.3f);
+                        break;
+
+                    case BattleEventType.Revive:
+                        if (tf == null) break;
+                        tf.fade = 1f;
+                        if (tf.actor != null) tf.actor.Play("revive");
+                        fx.Number(Head(tf), "Revived", UI.Green, false);
+                        yield return Wait(0.4f);
+                        break;
+                }
+            }
+            // everyone who left goes home: leap back (a ranged hero hops back from mid-field; a counter dashes back)
+            Fig last = null;
+            foreach (var f in figs)
+            {
+                if (!f.away || f.u.dead && !f.u.isHero) continue;
+                var kind = f.dashed ? LeapKind.Dash : Ranged(f.u) ? LeapKind.HalfLeap : LeapKind.Leap;
+                if (f.u.dead) { f.pos = f.home; f.away = false; continue; }
+                Go(f, f.home, kind, true);
+                last = f;
+            }
+            if (last != null)
+            {
+                foreach (var f in figs) if (f.move != null && f != last) GameRoot.I.StartCoroutine(Travel(f));
+                yield return Travel(last);
+            }
+        }
+
+        IEnumerator FadeOut(Fig f)
+        {
+            yield return Wait(0.6f);
+            while (f.fade > 0f && !ended) { f.fade -= sdt * 1.6f; yield return null; }
+            f.fade = 0f;
+            if (f.shadow != null) f.shadow.gameObject.SetActive(false);
         }
 
         // =====================================================================
@@ -346,15 +776,32 @@ namespace Aetherweave
             UI.Place(resetB.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(196, -342), new Vector2(170, 54));
             ShowCam();
 
-            // bottom right: replay the entrance, the next wave
-            var entB = UI.Button(root, "Replay entrance", () => { foreach (var f in figs) if (f.actor != null) f.actor.Play("entrance"); }, BtnStyle.Dark, 22);
-            UI.Place(entB.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 24), new Vector2(280, 72));
-            var waveB = UI.Button(root, "Next wave", NextWave, BtnStyle.Dark, 22);
-            UI.Place(waveB.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 108), new Vector2(280, 72));
+            // bottom right: battle speed and a fresh fight
+            var spB = UI.Button(root, "Speed", () => { speedIdx = (speedIdx + 1) % Speeds.Length; ShowSpeed(); }, BtnStyle.Dark, 22);
+            UI.Place(spB.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 24), new Vector2(280, 72));
+            speedText = spB.GetComponentInChildren<Text>(true);
+            ShowSpeed();
+            var reB = UI.Button(root, "Restart fight", () => StartFight(true), BtnStyle.Dark, 22);
+            UI.Place(reB.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 108), new Vector2(280, 72));
             waveText = UI.Text(root, "", 20, UI.Ink, TextAnchor.MiddleRight);
             UI.Place(waveText.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 188), new Vector2(420, 32));
             waveText.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.7f);
+            turnText = UI.Text(root, "", 26, UI.Ink, TextAnchor.MiddleRight);
+            UI.Place(turnText.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-28, -26), new Vector2(520, 44));
+            turnText.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.7f);
+            bannerText = UI.Text(root, "", 40, UI.GoldLight, TextAnchor.MiddleCenter, true);
+            UI.Place(bannerText.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -110), new Vector2(1000, 70));
+            bannerText.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.8f);
+            bannerText.color = new Color(1, 1, 1, 0);
             ShowWave();
+        }
+
+        void ShowSpeed() { if (speedText != null) speedText.text = "Speed " + Speeds[speedIdx].ToString("0") + "x"; }
+
+        void Banner(string s, Color c)
+        {
+            if (bannerText == null || string.IsNullOrEmpty(s)) return;
+            bannerText.text = s; c.a = 1f; bannerText.color = c; bannerT = 1.4f;
         }
 
         void Row(Transform parent, int i, string label, System.Action minus, System.Action plus)
@@ -377,19 +824,6 @@ namespace Aetherweave
         void ShowCam()
         {
             if (camText != null) camText.text = "Tilt " + pitch.ToString("0") + "°   Turn " + yaw.ToString("0") + "°   Lens " + fov.ToString("0") + "°   Distance " + dist.ToString("0");
-        }
-
-        void NextWave()
-        {
-            if (eng == null) return;
-            if (!eng.HasNextWave)
-            {
-                // back to the first wave: a fresh engine (the same team and stage)
-                eng = new BattleEngine(stageData, Game.TeamEntries(), Game.DB.battle, 7, Game.Formation);
-            }
-            eng.NextWave();
-            PlaceAll();
-            ShowWave();
         }
 
         void ShowWave()
