@@ -118,6 +118,10 @@ namespace Aetherweave
             if (id == "reyn" && night && HeroCityHours.IsOut(id)) { sp = new SpotDef(ReynIsle.x + 1.5f, 0f, ReynIsle.z + 1.2f, 230f, 0.4f ); return true; }
             // Tezca spends the evening (17:00 to 19:59) in his room, practising speeches at the mirror
             if (id == "tezca" && !night && HeroCityHours.IsOut(id)) { sp = new SpotDef(27.4f, 0f, 87.6f, 250f, 0.5f ); return true; }
+            // the newest heroes (23 Dec): Tavi stretches in the market below the rooftops before his dawn run; Tzayul polishes
+            // the bells up in the Bell Loft in the afternoon. The others' own places are already where they stand at that hour
+            if (id == "tavi" && HeroCityHours.IsOut(id)) { sp = new SpotDef(29.0f, 0f, 21.0f, 90f, 0.4f); return true; }
+            if (id == "tzayul" && HeroCityHours.IsOutAt(id, "The Bell Loft")) { sp = new SpotDef(31.1f, HHLoft, -62.2f, 80f, 0.3f); return true; }
             return false;
         }
 

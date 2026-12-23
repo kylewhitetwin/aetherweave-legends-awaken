@@ -49,6 +49,17 @@ namespace Aetherweave
             new Entry("corin", 7, 10, "Corin's Clinic", "corin_bath"),
             new Entry("kesh", 18, 20, "The East Ring Market", "kesh_market"),
             new Entry("aurelian", 14, 16, "Aurelian's Water Steps", "aurelian_steps"),
+            // the newest heroes (23 Dec bug check: their Profile card said "Coming soon" though they could be invited); each in
+            // the part of the day his outing allows, at a place you can walk to (the market's rooftops are for outings only)
+            new Entry("tavi", 5, 7, "The Market", "tavi_roofs"),
+            new Entry("renzo", 5, 8, "Renzo's Stall", "renzo_stall"),
+            new Entry("pizo", 5, 7, "The Reed Shallows", "pizo_reeds"),
+            new Entry("nilo", 9, 12, "The Dawn Mural", "nilo_mural"),
+            new Entry("tzayul", 10, 12, "The Festival Steps", "tzayul_steps"),
+            new Entry("tzayul", 14, 16, "The Bell Loft", "tzayul_loft"),
+            new Entry("breno", 18, 20, "The Market", "breno_roof"),
+            new Entry("lanu", 20, 23, "The Night Garden", "lanu_garden"),
+            new Entry("kemmet", 21, 0, "The Palace Terrace", "kemmet_roof"),
             // the Great Bathhouse's regulars (approved 20 Dec, "The Great Bathhouse: regulars"): second entries, no outing
             new Entry("kesh", 16, 18, "The Great Bathhouse", null),
             new Entry("durgan", 11, 13, "The Great Bathhouse", null),
