@@ -22,7 +22,7 @@ namespace Aetherweave
         public override bool ShowTopBar { get { return false; } }
 
         /// <summary>The build step shown in the title (doc, "Build order").</summary>
-        const string Step = "3: camera and Ultimates";
+        const string Step = "4: battle screen";
 
         // ---------- the resting camera (tunable; kept in PlayerPrefs) ----------
         const float DefPitch = 19f, DefYaw = 30f, DefFov = 30f, DefDist = 17f;   // the owner's view (22 Dec: "yes for now")
@@ -63,6 +63,7 @@ namespace Aetherweave
             public bool dashed;          // got there by a counter's dash (returns by dashing)
             public MoveStyle style;
             public float fade = 1f;      // a defeated enemy fades out
+            public Transform ring;       // the target ring under an enemy (step 4)
         }
 
         readonly List<Fig> figs = new List<Fig>();
@@ -100,6 +101,15 @@ namespace Aetherweave
         static int Motion { get { return PlayerPrefs.GetInt("aw.stage.motion", 0); } set { PlayerPrefs.SetInt("aw.stage.motion", value); } }   // 0 Full, 1 Light, 2 Off
         static readonly string[] MotionNames = { "Full", "Light", "Off" };
         Text motionText;
+        // step 4: the battle screen (StageHud) and your own turns
+        StageHud hud;
+        static bool Auto { get { return PlayerPrefs.GetInt("aw.stage.auto", 0) == 1; } set { PlayerPrefs.SetInt("aw.stage.auto", value ? 1 : 0); } }
+        bool paused;
+        BattleUnit acting;                  // the hero whose command we're waiting for (null otherwise)
+        bool targeting, committed;
+        ActionKind pickedKind;
+        BattleUnit selected, pickedTarget;  // selected: the last enemy you aimed at (kept between turns)
+        readonly List<BattleUnit> legal = new List<BattleUnit>();
 #if AW_URP
         UnityEngine.Rendering.Universal.DepthOfField dof;
 #endif
@@ -137,6 +147,7 @@ namespace Aetherweave
             loop = null;
             if (fx != null) { fx.Clear(); fx = null; }
             if (cutIn != null) { cutIn.Clear(); cutIn = null; }
+            if (hud != null) { hud.Clear(); hud = null; }
             if (ults != null) { ults.Dispose(); ults = null; }
             if (stage != null && stage.Sun != null && sunBase >= 0f) stage.Sun.intensity = sunBase;
             if (post != null) Object.Destroy(post);
@@ -259,6 +270,7 @@ namespace Aetherweave
         {
             if (f.t != null) Object.Destroy(f.t.gameObject);
             if (f.shadow != null) Object.Destroy(f.shadow.gameObject);
+            if (f.ring != null) Object.Destroy(f.ring.gameObject);
             if (f.mesh != null) Object.Destroy(f.mesh);
             if (f.mat != null) Object.Destroy(f.mat);
         }
@@ -343,6 +355,16 @@ namespace Aetherweave
             sh.AddComponent<MeshFilter>().sharedMesh = StageMesh.Ground(1.9f * f.scale, 0.95f * f.scale);
             sh.AddComponent<MeshRenderer>().sharedMaterial = RenderKit.Unlit(UI.Soft != null ? UI.Soft.texture : null, new Color(0.12f, 0.06f, 0.03f, 0.5f), 2003);
             f.shadow = sh.transform;
+            if (!u.isHero && UI.Ring != null)
+            {
+                var rg = new GameObject("TargetRing");
+                rg.transform.SetParent(world.transform, false);
+                rg.transform.position = pos + new Vector3(0f, 0.04f, 0f);
+                rg.AddComponent<MeshFilter>().sharedMesh = StageMesh.Ground(2.6f * f.scale, 1.3f * f.scale);
+                rg.AddComponent<MeshRenderer>().sharedMaterial = RenderKit.Unlit(UI.Ring.texture, new Color(1f, 0.82f, 0.3f, 0.95f), 2004);
+                rg.SetActive(false);
+                f.ring = rg.transform;
+            }
             ChibiSet set;
             if (u.isHero) set = ChibiSet.ForHero(u.hero);
             else
@@ -489,6 +511,7 @@ namespace Aetherweave
             {
                 float lift = Mathf.Clamp01(p.y / 3f);
                 f.shadow.position = new Vector3(p.x, 0.03f, p.z);
+                if (f.ring != null) f.ring.position = new Vector3(p.x, 0.04f, p.z);
                 f.shadow.localScale = Vector3.one * (1f - 0.5f * lift);
             }
         }
@@ -500,7 +523,7 @@ namespace Aetherweave
             time += dt;
             if (hitStop > 0f) hitStop -= dt;
             if (slowMo > 0f) slowMo -= dt;
-            sdt = dt * Speeds[speedIdx] * (hitStop > 0f ? 0.04f : 1f) * (slowMo > 0f ? 0.3f : 1f);
+            sdt = paused ? 0f : dt * Speeds[speedIdx] * (hitStop > 0f ? 0.04f : 1f) * (slowMo > 0f ? 0.3f : 1f);
             PlaceCamera(time);
             if (scam != null) scam.Tick(sdt, dt, time);
             StepDim(dt);
@@ -510,6 +533,9 @@ namespace Aetherweave
             if (stage != null) stage.Tick(time, dt, cam);
             foreach (var f in figs) StepFig(f, sdt);
             if (fx != null) fx.Tick(sdt, cam);
+            if (hud != null) hud.Tick(dt, cam, FeetOf);
+            PulseTargets();
+            if (targeting && !paused && Input.GetMouseButtonUp(0)) TapStage(Input.mousePosition);
             if (bannerText != null)
             {
                 bannerT -= dt;
@@ -540,6 +566,8 @@ namespace Aetherweave
             if (ults == null) ults = new UltimateShow(() => Speeds[speedIdx], () => ended);
             ults.Prepare(eng.heroes, "battle-stage-beta");
             if (cutIn == null) cutIn = new StageCutIn(root);
+            if (hud != null) { hud.SetParty(eng.heroes); hud.SetEnemies(eng.enemies); hud.SetAuto(Auto); hud.SetSpeed(Speeds[speedIdx]); hud.HideCommands(); }
+            acting = null; targeting = false; committed = false; ShowTargets(false); paused = false;
             dimTo = 0f; dimFocus = null;
             if (scam != null) scam.Release(0f);
             loop = GameRoot.I.StartCoroutine(Fight());
@@ -564,6 +592,8 @@ namespace Aetherweave
                     eng.NextWave();
                     ReplaceEnemies();
                     ShowWave();
+                    if (hud != null) hud.SetEnemies(eng.enemies);
+                    if (selected != null && selected.dead) selected = null;
                     var boss = eng.enemies.Find(e => e.isBoss);
                     Banner(boss != null ? "Wave " + (eng.wave + 1) + "  ·  " + boss.name : "Wave " + (eng.wave + 1), boss != null ? (Color)new Color32(255, 120, 100, 255) : UI.Gold);
                     var bf = FigOf(boss);
@@ -589,20 +619,36 @@ namespace Aetherweave
                         yield return Wait(1.3f);
                         scam.Hold(c, 0.55f, -18f, -5f, 0.86f, 4f);
                     }
-                    if (turnText != null) turnText.text = "Restart fight to watch again";
+                    if (hud != null) hud.HideCommands();
                     ended = true;
                     yield break;
                 }
                 var u = eng.current;
-                if (turnText != null) turnText.text = u.isHero ? u.name + "'s turn" : "<color=#ff9a8a>" + u.name + "</color>";
+                if (hud != null) { hud.SetTurnOrder(eng.TurnOrder(10), -1); hud.SetActing(u.isHero ? u : null); }
                 if (eng.turnStart.Count > 0) yield return Play(new List<BattleEvent>(eng.turnStart));
                 List<BattleEvent> events;
                 if (step == BattleStep.HeroTurn)
                 {
-                    yield return Wait(0.3f);
-                    BattleUnit target;
-                    var kind = eng.AutoAction(u, out target);
+                    BattleUnit target = null;
+                    ActionKind kind = ActionKind.Attack;
+                    committed = false;
+                    if (!Auto)
+                    {
+                        // your move: the 2x2 commands, then tap an enemy (or the same command again for the glowing one)
+                        acting = u;
+                        hud.ShowCommands(u, eng);
+                        while (!committed && !Auto && !ended) yield return null;
+                        acting = null; targeting = false;
+                        hud.HideCommands(); hud.Highlight(null); ShowTargets(false);
+                        if (committed) { kind = pickedKind; target = pickedTarget; }
+                    }
+                    if (!committed)
+                    {
+                        yield return Wait(0.3f);
+                        kind = eng.AutoAction(u, out target);
+                    }
                     if (target == null || target.dead) target = eng.DefaultTarget(u, kind);
+                    if (target != null && !target.isHero) selected = target;
                     events = eng.HeroAct(u, kind, target);
                 }
                 else
@@ -905,6 +951,73 @@ namespace Aetherweave
             }
         }
 
+        // ---------- your turns (step 4) ----------
+
+        Vector3? FeetOf(BattleUnit u) { var f = FigOf(u); if (f == null || f.fade <= 0f) return null; return f.pose.pos; }
+
+        /// <summary>A command button (or a glowing party card for the Ultimate). Guard acts at once; a move that helps
+        /// allies acts at once; a move on enemies lights the enemies it can reach and waits for a tap (tapping the same
+        /// command again uses it on the lit one).</summary>
+        void OnCommand(ActionKind k)
+        {
+            var u = acting;
+            if (u == null || committed || paused || !eng.CanUse(u, k)) return;
+            if (k == ActionKind.Defend) { Commit(k, null); return; }
+            var aim = selected != null && eng.CanTarget(u, k, selected) ? selected : eng.DefaultTarget(u, k);
+            var pv = eng.Preview(u, k, aim);
+            if (pv != null && pv.allies) { Commit(k, aim); return; }
+            if (targeting && pickedKind == k) { Commit(k, aim); return; }   // the second tap confirms
+            pickedKind = k; targeting = true; selected = aim;
+            hud.Highlight(k);
+            legal.Clear(); legal.AddRange(eng.LegalTargets(u, k));
+            ShowTargets(true);
+        }
+
+        void Commit(ActionKind k, BattleUnit t)
+        {
+            pickedKind = k; pickedTarget = t; committed = true;
+        }
+
+        /// <summary>A tap on the stage while aiming: the nearest reachable enemy under the finger is the target.</summary>
+        void TapStage(Vector2 sp)
+        {
+            if (hud != null && hud.Blocks(sp)) return;
+            Fig best = null; float bestD = float.MaxValue;
+            float reach = Screen.height * 0.12f;
+            foreach (var f in figs)
+            {
+                if (f.u.isHero || f.u.dead || !legal.Contains(f.u)) continue;
+                var s = cam.WorldToScreenPoint(Chest(f));
+                if (s.z <= 0f) continue;
+                float d = Vector2.Distance(sp, new Vector2(s.x, s.y));
+                if (d < reach * f.scale * 1.6f && d < bestD) { bestD = d; best = f; }
+            }
+            if (best == null) return;
+            selected = best.u;
+            Commit(pickedKind, best.u);
+        }
+
+        /// <summary>Rings under the enemies this move can reach; the one it will hit is bright and pulsing.</summary>
+        void ShowTargets(bool on)
+        {
+            foreach (var f in figs) if (f.ring != null) f.ring.gameObject.SetActive(on && !f.u.dead && legal.Contains(f.u));
+            if (!on) legal.Clear();
+        }
+
+        void PulseTargets()
+        {
+            if (!targeting) return;
+            foreach (var f in figs)
+            {
+                if (f.ring == null || !f.ring.gameObject.activeSelf) continue;
+                bool sel = f.u == selected;
+                float k = sel ? 1f + 0.08f * Mathf.Sin(time * 7f) : 0.85f;
+                f.ring.localScale = new Vector3(k, 1f, k);
+                var mr = f.ring.GetComponent<MeshRenderer>();
+                if (mr != null) mr.sharedMaterial.color = sel ? new Color(1f, 0.85f, 0.35f, 1f) : new Color(1f, 0.85f, 0.35f, 0.45f);
+            }
+        }
+
         Vector3 GroupCentre(bool heroes)
         {
             var c = Vector3.zero; int n = 0;
@@ -1033,11 +1146,13 @@ namespace Aetherweave
 
             // the camera panel, bottom left
             var panel = UI.Image(root, new Color(0.08f, 0.06f, 0.05f, 0.72f), UI.Rounded, "CameraPanel");
-            UI.Place(panel.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 112), new Vector2(560, 404));
+            UI.Place(panel.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -196), new Vector2(560, 404));
             var pt = panel.transform;
             panel.gameObject.SetActive(false);   // folded away; the Camera button opens it
             var camB = UI.Button(root, "Camera", () => panel.gameObject.SetActive(!panel.gameObject.activeSelf), BtnStyle.Dark, 22);
-            UI.Place(camB.GetComponent<RectTransform>(), new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 24), new Vector2(200, 72));
+            UI.Place(camB.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -108), new Vector2(170, 64));
+            var reB = UI.Button(root, "Restart", () => StartFight(true), BtnStyle.Dark, 22);
+            UI.Place(reB.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(206, -108), new Vector2(170, 64));
             Row(pt, 0, "Tilt", () => { pitch = Mathf.Clamp(pitch - 1f, 0f, 40f); Save(); }, () => { pitch = Mathf.Clamp(pitch + 1f, 0f, 40f); Save(); });
             Row(pt, 1, "Turn", () => { yaw = Mathf.Clamp(yaw - 2f, -40f, 40f); Save(); Relayout(); }, () => { yaw = Mathf.Clamp(yaw + 2f, -40f, 40f); Save(); Relayout(); });
             Row(pt, 2, "Lens", () => { fov = Mathf.Clamp(fov - 2f, 12f, 60f); Save(); }, () => { fov = Mathf.Clamp(fov + 2f, 12f, 60f); Save(); });
@@ -1054,21 +1169,18 @@ namespace Aetherweave
             UI.Place(resetB.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(196, -342), new Vector2(170, 54));
             ShowCam();
 
-            // bottom right: battle speed and a fresh fight
-            var spB = UI.Button(root, "Speed", () => { speedIdx = (speedIdx + 1) % Speeds.Length; ShowSpeed(); }, BtnStyle.Dark, 22);
-            UI.Place(spB.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 24), new Vector2(280, 72));
-            speedText = spB.GetComponentInChildren<Text>(true);
-            ShowSpeed();
-            var reB = UI.Button(root, "Restart fight", () => StartFight(true), BtnStyle.Dark, 22);
-            UI.Place(reB.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 108), new Vector2(280, 72));
-            waveText = UI.Text(root, "", 20, UI.Ink, TextAnchor.MiddleRight);
-            UI.Place(waveText.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 188), new Vector2(420, 32));
+            // the battle screen (step 4): turn order, party, commands, speed / auto / pause, enemy bars
+            hud = new StageHud(root);
+            hud.OnCommand = OnCommand;
+            hud.OnUltimateTap = b => { if (b == acting) OnCommand(ActionKind.Ultimate); };
+            hud.OnSpeed = () => { speedIdx = (speedIdx + 1) % Speeds.Length; hud.SetSpeed(Speeds[speedIdx]); };
+            hud.OnAuto = () => { Auto = !Auto; hud.SetAuto(Auto); };
+            hud.OnPause = () => { paused = !paused; Banner(paused ? "Paused" : "", UI.GoldLight); if (paused) bannerT = 9999f; else bannerT = 0f; };
+            waveText = UI.Text(root, "", 20, UI.Ink, TextAnchor.MiddleLeft);
+            UI.Place(waveText.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(400, -108), new Vector2(420, 64));
             waveText.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.7f);
-            turnText = UI.Text(root, "", 26, UI.Ink, TextAnchor.MiddleRight);
-            UI.Place(turnText.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-28, -26), new Vector2(520, 44));
-            turnText.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.7f);
             bannerText = UI.Text(root, "", 40, UI.GoldLight, TextAnchor.MiddleCenter, true);
-            UI.Place(bannerText.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 150), new Vector2(1000, 70));   // a band low on screen, clear of the numbers
+            UI.Place(bannerText.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 150), new Vector2(820, 70));   // a band low on screen between the party cards and the commands
             bannerText.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.8f);
             bannerText.color = new Color(1, 1, 1, 0);
             ShowWave();
@@ -1076,7 +1188,6 @@ namespace Aetherweave
 
         void ShowMotion() { if (motionText != null) motionText.text = "Motion: " + MotionNames[Motion]; }
 
-        void ShowSpeed() { if (speedText != null) speedText.text = "Speed " + Speeds[speedIdx].ToString("0") + "x"; }
 
         void Banner(string s, Color c)
         {
