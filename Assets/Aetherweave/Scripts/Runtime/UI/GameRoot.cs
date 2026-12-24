@@ -287,8 +287,10 @@ namespace Aetherweave
                     // red: unread hero stories; heart: heroes who would like a visit (Interact lives under Heroes)
                     heroesDot = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");
                     UI.Place(heroesDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -10), new Vector2(16, 16));
+                    UI.Badge(heroesDot, false);
                     interactDot = UI.Image(b.transform, UI.Pink, UI.Heart, "Heart");
                     UI.Place(interactDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-34, -10), new Vector2(18, 18));
+                    UI.Badge(interactDot, true);
                 }
             }
             var spacer = UI.Node("Spacer", row); UI.Size(spacer, -1, -1, 1);

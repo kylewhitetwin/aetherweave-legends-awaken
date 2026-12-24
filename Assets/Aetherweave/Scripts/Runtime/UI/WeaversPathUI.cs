@@ -41,6 +41,7 @@ namespace Aetherweave
                 {
                     var dot = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");
                     UI.Place(dot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-10, -8), new Vector2(22, 22));
+                    UI.Badge(dot, false);
                 }
             }
 

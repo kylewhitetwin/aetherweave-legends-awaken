@@ -411,11 +411,13 @@ namespace Aetherweave
                 {
                     var dot = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");
                     UI.Place(dot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-14, -12), new Vector2(18, 18));
+                    UI.Badge(dot, false);
                 }
                 if (k == 2 && Game.PetsLeftAll() > 0)
                 {
                     var dot = UI.Image(b.transform, UI.Pink, UI.Heart, "Dot");
                     UI.Place(dot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-14, -12), new Vector2(20, 20));
+                    UI.Badge(dot, true);
                 }
             }
         }

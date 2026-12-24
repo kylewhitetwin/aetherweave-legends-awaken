@@ -61,6 +61,7 @@ namespace Aetherweave
             {
                 var dot = UI.Image(b.transform, UI.Red, UI.Circle, "New");
                 UI.Place(dot.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(26, 0), new Vector2(18, 18));
+                UI.Badge(dot, false);
             }
             float left = 50;
             if (UI.MailSeal != null)
