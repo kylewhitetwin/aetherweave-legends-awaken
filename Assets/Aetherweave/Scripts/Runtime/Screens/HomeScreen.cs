@@ -785,7 +785,8 @@ namespace Aetherweave
             var trt = tassels.rectTransform;
             trt.anchorMin = trt.anchorMax = new Vector2(0.5f, 1); trt.pivot = new Vector2(0.5f, 1);
             trt.sizeDelta = new Vector2(w, tasArt != null ? w * tasArt.rect.height / tasArt.rect.width : 0f);
-            trt.anchoredPosition = new Vector2(0, -fullH + 2f);
+            // the tassel art's top 14 of its 85 rows fade out over the cloth's foot, so there's no seam (owner, 23 Dec)
+            trt.anchoredPosition = new Vector2(0, -fullH + trt.sizeDelta.y * 14f / 85f);
 
             var rollArt = Art("banner_roll");
             var ri = UI.Image(swing, Color.white, rollArt, "Roll");
