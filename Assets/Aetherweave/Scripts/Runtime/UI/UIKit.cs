@@ -323,7 +323,8 @@ namespace Aetherweave
             var img = rt.gameObject.AddComponent<Image>();
             img.sprite = s;
             img.color = c;
-            if (s != null && tiledSprites.Contains(s)) { img.type = UnityEngine.UI.Image.Type.Tiled; img.gameObject.AddComponent<StoneFill>(); }
+            // owner, 23 Dec: Muse's painted borders repeat their carved edges instead of stretching them (StoneFill tiles when the box is roomy)
+            if (s != null && (tiledSprites.Contains(s) || paintedRims.Contains(s))) { img.type = UnityEngine.UI.Image.Type.Tiled; img.gameObject.AddComponent<StoneFill>(); }
             else if (s != null && s.border != Vector4.zero) img.type = UnityEngine.UI.Image.Type.Sliced;
             img.raycastTarget = false;
             return img;
