@@ -864,10 +864,10 @@ namespace Aetherweave
         static void SlimChip(Text tag)
         {
             if (tag == null) return;
-            tag.fontSize = 18;
+            tag.fontSize = 20;
             var bg = tag.transform.parent as RectTransform;
             var le = bg != null ? bg.GetComponent<LayoutElement>() : null;
-            if (le != null) le.preferredHeight = 26; else if (bg != null) UI.Size(bg.GetComponent<Image>(), -1, 26);
+            if (le != null) { le.preferredHeight = 26; le.minHeight = 26; }   // set directly: UI.Size keeps a tappable at least a thumb tall, and the stock tag's min height (34) held the box up
         }
 
         void MoveCard(Transform p, HeroSave h, MoveKind k, string kind, string name, string desc, Color accent)
