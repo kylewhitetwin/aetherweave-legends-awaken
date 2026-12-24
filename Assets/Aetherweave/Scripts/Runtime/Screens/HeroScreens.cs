@@ -1557,143 +1557,214 @@ namespace Aetherweave
     {
         [AutoStaticsCleanup] public static int Tab;
 
+        [AutoStaticsCleanup] static bool filtersOpen;
+        readonly List<RectTransform> slotRts = new List<RectTransform>();
+        readonly List<Image> slotGlow = new List<Image>();
+
         public override void Build()
         {
-            var content = UI.Scroll(root, 16, 36);
-            Widgets.HeroTabs(content, 1);
-            // Build Team: the current team, or the presets
-            var mode = Widgets.Row(content, 56, 10);
-            UI.IconChip(mode, null, Color.white, "Current team", Tab == 0, () => { Tab = 0; Rebuild(); }, 210);
-            UI.IconChip(mode, null, Color.white, "Presets", Tab == 1, () => { if (!Unlocks.Gate(Feature.Presets)) return; Tab = 1; Rebuild(); }, 160);
             if (Tab == 1 && !Unlocks.Has(Feature.Presets)) Tab = 0;
-            if (Tab == 1) { PresetsTab(content); return; }
-            var res = Game.Resonance(Game.Team());
-
-            // power, Auto and Clear sit above the team
-            var syn = UI.Panel(content);
-            UI.Size(syn, -1, 70);
-            UI.HLayout(syn, 24, 14);
-            var pw = UI.Text(syn.transform, "Power " + Game.TeamPower().ToString("N0"), 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(pw, 300, 50);
-            var autoB = UI.Button(syn.transform, "Auto", () => { Game.AutoTeam(); AudioManager.I.Sfx("buff"); GameRoot.I.Toast("Strongest team set · Power " + Game.TeamPower().ToString("N0")); Rebuild(); }, BtnStyle.Gold, 24);
-            UI.Size(autoB, 130, 52);
-            TutorialCoach.Mark("team_auto", autoB);
-            UI.Size(UI.Button(syn.transform, "Clear", () => { for (int i = 0; i < Game.Save.team.Count; i++) Game.Save.team[i] = ""; Game.Commit(); Rebuild(); }, BtnStyle.Dark, 22), 110, 52);
-            // the element bonuses sit together so the tutorial can point at them
-            RectTransform elems = null;
-            if (res.Count > 0)
+            if (Tab == 1)
             {
-                float ew = 0;
-                foreach (var kv in res) ew += 36 + (kv.Value >= 2 ? 170 : 50) + 28;
-                elems = UI.Node("Elements", syn.transform);
-                UI.Size(elems, ew - 14, 56);
-                UI.HLayout(elems, 14);
-                TutorialCoach.Mark("team_elements", elems);
+                var pc = UI.Scroll(root, 16, 36);
+                Widgets.HeroTabs(pc, 1);
+                var mode = Widgets.Row(pc, 56, 10);
+                UI.IconChip(mode, null, Color.white, "Current team", false, () => { Tab = 0; Rebuild(); }, 210);
+                UI.IconChip(mode, null, Color.white, "Presets", true, () => { }, 160);
+                PresetsTab(pc);
+                return;
             }
-            foreach (var kv in res)
-            {
-                var eic = UI.ElementIcon(elems, kv.Key, 36);
-                var ek = kv.Key; int en = kv.Value;
-                HeroInfoPopups.TapArea(eic, () => HeroInfoPopups.ShowTeamElement(ek, en));
-                var t = UI.Text(elems, "×" + kv.Value + (kv.Value >= 3 ? "  +" + Mathf.RoundToInt(Game.DB.battle.resonance3 * 100) + "% ATK" : kv.Value == 2 ? "  +" + Mathf.RoundToInt(Game.DB.battle.resonance2 * 100) + "% ATK" : ""), 24, UI.Ink);
-                UI.Size(t, kv.Value >= 2 ? 170 : 50, 50);
-                HeroInfoPopups.TapArea(t, () => HeroInfoPopups.ShowTeamElement(ek, en));
-            }
+            BuildTeam();
+        }
 
-            // formation: Shield Wall (3 front + 2 back) or Arrow Line (2 front + 3 back), each with its own row bonus
+        /// <summary>
+        /// Build Team (owner, 23 Dec overhaul): a pinned header (tabs, a compact formation bar, a one-line filter strip) over
+        /// a dense grid of mini cards. Hold a mini card to lift it, then drop it on a slot (swaps with whoever is there);
+        /// drag a slot's hero onto another slot to move him, or off the bar to take him out. Taps still add and remove.
+        /// </summary>
+        void BuildTeam()
+        {
+            slotRts.Clear(); slotGlow.Clear();
+            bool phone = UI.Phone;
+            var header = UI.Node("Pinned", root);
+            header.anchorMin = new Vector2(0, 1); header.anchorMax = new Vector2(1, 1); header.pivot = new Vector2(0.5f, 1);
+            header.offsetMin = header.offsetMax = Vector2.zero;
+            var hl = UI.VLayout(header, 10, 30); hl.padding.bottom = 6;
+            UI.FitHeight(header);
+            Widgets.HeroTabs(header, 1);
+
+            // ---- the formation bar
+            var bar = UI.Panel(header);
+            float slotW = phone ? 128 : 112, slotH = phone ? 152 : 134;
+            UI.Size(bar, -1, slotH + 104);
+            var top = UI.Node("Top", bar.transform);
+            UI.Place(top, new Vector2(0, 1), new Vector2(0, 1), new Vector2(18, -10), new Vector2(1700, 56));
+            UI.HLayout(top, 12, 0, TextAnchor.MiddleLeft);
+            var pw = UI.Text(top, "Power " + Game.TeamPower().ToString("N0"), 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Size(pw, 230, 50);
             var bcfg = Game.DB.battle;
-            var form = Widgets.Row(content, 64, 12);
-            TutorialCoach.Mark("team_formation", form);
-            var fl = UI.Text(form, "Formation", 26, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold); UI.Size(fl, 170, 60);
-            UI.IconChip(form, null, Color.white, "Shield Wall · 3 front, 2 back", Game.Formation == Formation.ShieldWall, () => { Game.Formation = Formation.ShieldWall; Rebuild(); }, 380);
-            UI.IconChip(form, null, Color.white, "Arrow Line · 2 front, 3 back", Game.Formation == Formation.ArrowLine, () => { Game.Formation = Formation.ArrowLine; Rebuild(); }, 380);
-            var fd = UI.Text(form, Game.Formation == Formation.ShieldWall
-                ? "Front row takes " + Mathf.RoundToInt(bcfg.shieldWallFrontReduction * 100) + "% less damage."
-                : "Back row: +" + Mathf.RoundToInt(bcfg.arrowLineBackAtk * 100) + "% ATK and +" + Mathf.RoundToInt(bcfg.arrowLineBackHealing * 100) + "% healing.", 22, UI.Mute, TextAnchor.MiddleLeft);
-            UI.Size(fd, 440, 60);
+            UI.IconChip(top, null, Color.white, "Shield Wall", Game.Formation == Formation.ShieldWall, () => { Game.Formation = Formation.ShieldWall; Rebuild(); }, 170);
+            UI.IconChip(top, null, Color.white, "Arrow Line", Game.Formation == Formation.ArrowLine, () => { Game.Formation = Formation.ArrowLine; Rebuild(); }, 160);
+            var fd = UI.Text(top, Game.Formation == Formation.ShieldWall
+                ? "Front row takes " + Mathf.RoundToInt(bcfg.shieldWallFrontReduction * 100) + "% less damage"
+                : "Back row +" + Mathf.RoundToInt(bcfg.arrowLineBackAtk * 100) + "% ATK, +" + Mathf.RoundToInt(bcfg.arrowLineBackHealing * 100) + "% healing", 19, UI.Mute, TextAnchor.MiddleLeft);
+            UI.Size(fd, 330, 50);
             var curForm = Game.Formation;
-            HeroInfoPopups.TapArea(fd, () => HeroInfoPopups.ShowFormation(curForm)); // tap the bonus line: the formation's card
-            // "?" opens the Weaver's Codex at Teams (how rows, formations and elements work)
-            var help = UI.Button(form, "?", () => TutorialCoach.ShowCodex("Teams"), BtnStyle.Dark, 26);
-            UI.Size(help, 56, 52);
+            HeroInfoPopups.TapArea(fd, () => HeroInfoPopups.ShowFormation(curForm));
+            TutorialCoach.Mark("team_formation", fd);
+            var autoB = UI.Button(top, "Auto", () => { Game.AutoTeam(); AudioManager.I.Sfx("buff"); GameRoot.I.Toast("Strongest team set · Power " + Game.TeamPower().ToString("N0")); Rebuild(); }, BtnStyle.Gold, 22);
+            UI.Size(autoB, 110, 48);
+            TutorialCoach.Mark("team_auto", autoB);
+            UI.Size(UI.Button(top, "Clear", () => { for (int i = 0; i < Game.Save.team.Count; i++) Game.Save.team[i] = ""; Game.Commit(); Rebuild(); }, BtnStyle.Dark, 20), 100, 48);
+            UI.Size(UI.Button(top, "Presets", () => { if (!Unlocks.Gate(Feature.Presets)) return; Tab = 1; Rebuild(); }, BtnStyle.Dark, 20), 120, 48);
+            var help = UI.Button(top, "?", () => TutorialCoach.ShowCodex("Teams"), BtnStyle.Dark, 24);
+            UI.Size(help, 48, 48);
             TutorialCoach.Mark("team_help", help);
 
-            // the team in two rows: the back row on the left, the front row on the right (nearest the enemy, as in battle)
+            // the slots: back row on the left, front row on the right (nearest the enemy, as in battle)
             int frontN = BattleConfig.FrontCount(Game.Formation);
-            var rows = Widgets.Row(content, 380, 28);
+            var slots = UI.Node("Slots", bar.transform);
+            UI.Place(slots, new Vector2(0, 0), new Vector2(0, 0), new Vector2(18, 12), new Vector2(1700, slotH + 26));
             var order = new List<int>();
             for (int i = frontN; i < 5; i++) order.Add(i);
             for (int i = 0; i < frontN; i++) order.Add(i);
-            RectTransform group = null;
+            for (int i = 0; i < 5; i++) { slotRts.Add(null); slotGlow.Add(null); }
+            float x = 0;
+            int n = 0;
             foreach (int i in order)
             {
                 bool front = i < frontN;
-                if (group == null || (i == frontN && !front) || i == 0)
+                if (n == 5 - frontN) x += 36;   // a gap between the rows
+                if (n == 0 || n == 5 - frontN)
                 {
-                    group = UI.Node(front ? "FrontRow" : "BackRow", rows);
-                    if (front) TutorialCoach.Mark("team_front", group);
-                    int count = front ? frontN : 5 - frontN;
-                    UI.Size(group, count * 216 + (count - 1) * 16, 380);
-                    UI.VLayout(group, 6);
-                    var gl = UI.Text(group, front ? "<b>Front row</b>  <size=18><color=#cbb99e>hit more often · melee reach</color></size>" : "<b>Back row</b>  <size=18><color=#cbb99e>hit less often</color></size>", 24, front ? UI.Gold : UI.Parchment, TextAnchor.MiddleLeft);
-                    UI.Size(gl, -1, 34);
-                    var line = UI.Node("Slots", group);
-                    UI.Size(line, -1, 336);
-                    UI.HLayout(line, 16);
-                    group = line;
+                    var lab = UI.Text(slots, front ? "<b>Front</b> <size=15><color=#cbb99e>hit more · melee reach</color></size>" : "<b>Back</b> <size=15><color=#cbb99e>hit less</color></size>", 19, front ? UI.Gold : UI.Parchment, TextAnchor.LowerLeft);
+                    UI.Place(lab.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(x, 0), new Vector2(360, 24));
+                    if (front) TutorialCoach.Mark("team_front", lab);
                 }
-                int idx = i;
+                var cell = UI.Image(slots, new Color(0, 0, 0, 0.35f), UI.White, "Slot" + i);
+                var crt = cell.rectTransform;
+                UI.Place(crt, new Vector2(0, 0), new Vector2(0, 0), new Vector2(x, 0), new Vector2(slotW, slotH));
+                cell.raycastTarget = true;
+                var glow = UI.Image(crt, new Color(1f, 0.82f, 0.3f, 0f), UI.White, "DropGlow");
+                glow.raycastTarget = false; UI.Fill(glow.rectTransform, -4, -4, -4, -4);
+                glow.transform.SetAsFirstSibling();
+                slotRts[i] = crt; slotGlow[i] = glow;
                 var id = Game.Save.team[i];
                 var c = string.IsNullOrEmpty(id) ? null : Game.DB.Character(id);
-                var holder = UI.Node("Slot" + i, group);
-                UI.Size(holder, 216, 336);
-                var area = UI.Node("Card", holder);
-                UI.Place(area, new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(216, 290));
                 if (c == null)
                 {
-                    var e = UI.Panel(area, new Color(0, 0, 0, 0.3f));
-                    UI.Fill(e.rectTransform);
-                    var t = UI.Text(e.transform, "Empty", 28, UI.Mute, TextAnchor.MiddleCenter, true); UI.Fill(t.rectTransform);
+                    var t = UI.Text(crt, "Empty", 20, UI.Mute, TextAnchor.MiddleCenter, true); UI.Fill(t.rectTransform);
                 }
                 else
                 {
-                    var ch = c;
-                    var card = Widgets.HeroCard(area, c, () => { Game.Save.team[idx] = ""; Game.Commit(); Rebuild(); });
-                    UI.Fill(area.GetChild(0).GetComponent<RectTransform>());
+                    var mc = MiniCards.Make(crt, c, slotW, slotH);
+                    UI.Fill(mc.rectTransform);
+                    int idx = i; var ch = c;
+                    UI.Click(mc, () => { Game.Save.team[idx] = ""; Game.Commit(); Rebuild(); });   // tap: out of the team
+                    Drag(mc, c.id, idx);
                     if (HeroExtras.IsLocked(c.id))
                     {
-                        var lt = UI.Tag(area, "LOCKED", UI.Gold);
-                        var ltp = lt.transform.parent.GetComponent<RectTransform>();
-                        ltp.GetComponent<LayoutElement>().ignoreLayout = true;
-                        UI.Place(ltp, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, 0), new Vector2(110, 30));
-                        ltp.GetComponent<Image>().color = new Color(0.091f, 0.076f, 0.064f, 0.9f);
+                        var lk = UI.Text(crt, "LOCKED", 14, UI.Gold, TextAnchor.UpperCenter, false, FontStyle.Bold);
+                        UI.Fill(lk.rectTransform, 0, 2, 0, 0); UI.Shadow(lk, 2);
                     }
-                    LongPress.Add(card, () => OpenDetail(ch));
-                    // move to the other row (into its first empty slot, else swapping with its last hero)
-                    var mv = UI.Button(holder, front ? "Move to back" : "Move to front", () => { Game.MoveRow(idx); AudioManager.I.Sfx("click"); Rebuild(); }, BtnStyle.Dark, 18);
-                    UI.Place(mv.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(200, 40));
                 }
+                x += slotW + 12; n++;
             }
+            // what the team brings: elements (with their bonus) and classes
+            var res = Game.Resonance(Game.Team());
+            var sum = UI.Node("Summary", slots);
+            UI.Place(sum, new Vector2(0, 0), new Vector2(0, 0), new Vector2(x + 24, 0), new Vector2(560, slotH));
+            UI.VLayout(sum, 6, 0, TextAnchor.MiddleLeft);
+            var er = UI.Node("Elements", sum); UI.Size(er, 560, 40); UI.HLayout(er, 10, 0, TextAnchor.MiddleLeft);
+            TutorialCoach.Mark("team_elements", er);
+            foreach (var kv in res)
+            {
+                var eic = UI.ElementIcon(er, kv.Key, 32);
+                var ek = kv.Key; int en = kv.Value;
+                HeroInfoPopups.TapArea(eic, () => HeroInfoPopups.ShowTeamElement(ek, en));
+                var t = UI.Text(er, "×" + kv.Value + (kv.Value >= 3 ? " +" + Mathf.RoundToInt(bcfg.resonance3 * 100) + "%" : kv.Value == 2 ? " +" + Mathf.RoundToInt(bcfg.resonance2 * 100) + "%" : ""), 20, UI.Ink);
+                UI.Size(t, kv.Value >= 2 ? 84 : 36, 36);
+            }
+            var classes = new Dictionary<string, int>();
+            foreach (var tm in Game.Team()) if (tm != null) { string cn = ClassInfo.Name(tm.Class); int cnt; classes.TryGetValue(cn, out cnt); classes[cn] = cnt + 1; }
+            var parts = new List<string>();
+            foreach (var kv in classes) parts.Add(kv.Value + " " + kv.Key + (kv.Value > 1 ? "s" : ""));
+            var cl = UI.Text(sum, parts.Count > 0 ? string.Join(" · ", parts.ToArray()) : "Hold a hero below and drop him on a slot.", 19, UI.Mute, TextAnchor.MiddleLeft);
+            UI.Size(cl, 560, 30);
 
-            // the search bar separates the team from the roster
-            var sep = UI.Image(content, UI.Line, UI.White, "Separator");
-            UI.Size(sep, -1, 2);
-            HeroFilter.Panel(content, Rebuild, false, c => Game.Owned(c.id) != null);
+            // ---- the filter strip: one line; Filters opens the full panel
+            var strip = Widgets.Row(header, 48, 12);
+            UI.Size(UI.Button(strip, filtersOpen ? "Filters ▴" : "Filters ▾", () => { filtersOpen = !filtersOpen; Rebuild(); }, BtnStyle.Dark, 20), 150, 46);
+            var info = UI.Text(strip, HeroFilter.Summary(), 20, UI.Mute, TextAnchor.MiddleLeft);
+            UI.Size(info, 900, 46);
+            if (filtersOpen) HeroFilter.Panel(header, Rebuild, false, c => Game.Owned(c.id) != null);
 
+            // ---- the roster: mini cards
+            var content = UI.Scroll(root, 10, 30);
+            content.GetComponent<VerticalLayoutGroup>().padding.top = 8;
+            var view = content.GetComponentInParent<ScrollRect>().GetComponent<RectTransform>();
+            view.gameObject.AddComponent<PinBelow>().header = header;
             var owned = new List<CharacterData>();
             foreach (var oc in Game.OwnedCharacters()) if (HeroFilter.Match(oc, false)) owned.Add(oc);
-            owned.Sort(HeroFilter.Compare); // favourites first, then the chosen sort
-            var info = UI.Text(content, HeroFilter.Summary(), 22, UI.Mute);
-            UI.Size(info, -1, 30);
-            var grid = Widgets.GridOf(content, new Vector2(200, 268), owned.Count, 1800);
-            FastScroll.Add(content, HeroFilter.ScrollLabel(grid, owned));   // the carved scrollbar, as on Heroes
+            owned.Sort(HeroFilter.Compare);
+            float mw = phone ? 132 : 116, mh = phone ? 158 : 140;
+            var grid = Widgets.GridOf(content, new Vector2(mw, mh), owned.Count, Mathf.Max(1700f, ScreenFit.Width - 120f));
+            FastScroll.Add(content, HeroFilter.ScrollLabel(grid, owned));
             foreach (var c in owned)
             {
                 var ch = c;
                 bool inTeam = Game.Save.team.Contains(c.id);
-                var card = Widgets.HeroCard(grid, c, () => Toggle(ch), false, inTeam);
-                LongPress.Add(card, () => OpenDetail(ch));
+                var mc = MiniCards.Make(grid, c, mw, mh, inTeam);
+                UI.Click(mc, () => Toggle(ch));
+                Drag(mc, c.id, inTeam ? Game.Save.team.IndexOf(c.id) : -1);
             }
+        }
+
+        /// <summary>Makes a mini card draggable onto the slots.</summary>
+        void Drag(Image card, string id, int fromSlot)
+        {
+            var d = card.gameObject.AddComponent<TeamDrag>();
+            d.heroId = id; d.fromSlot = fromSlot; d.layer = root;
+            d.slotAt = sp =>
+            {
+                for (int i = 0; i < slotRts.Count; i++) if (slotRts[i] != null && RectTransformUtility.RectangleContainsScreenPoint(slotRts[i], sp, null)) return i;
+                return -1;
+            };
+            var c = Game.DB.Character(id);
+            d.onHover = slot =>
+            {
+                int frontN = BattleConfig.FrontCount(Game.Formation);
+                for (int i = 0; i < slotGlow.Count; i++)
+                {
+                    if (slotGlow[i] == null) continue;
+                    bool on = i == slot;
+                    // a gentle amber warning when a ranged hero goes to the front, or a melee one to the back
+                    bool odd = on && c != null && ((i < frontN) != (c.attackReach == AttackReach.Melee));
+                    slotGlow[i].color = on ? (odd ? new Color(1f, 0.55f, 0.15f, 0.9f) : new Color(1f, 0.85f, 0.35f, 0.9f)) : new Color(1f, 0.82f, 0.3f, 0f);
+                }
+            };
+            d.onDrop = (drag, slot) => Dropped(drag.heroId, drag.fromSlot, slot);
+            var ch = c;
+            d.onHoldRelease = () => { if (ch != null) OpenDetail(ch); };
+        }
+
+        void Dropped(string id, int from, int to)
+        {
+            var team = Game.Save.team;
+            if (to < 0)
+            {
+                if (from >= 0) { team[from] = ""; Game.Commit(); Haptics.Tick(); Rebuild(); }   // dragged off the bar: out of the team
+                return;
+            }
+            if (from == to) return;
+            int already = team.IndexOf(id);
+            if (from < 0 && already >= 0) from = already;   // he's in the team already: a move
+            if (from >= 0) { var o = team[to]; team[to] = team[from]; team[from] = o; }   // swap the two slots
+            else team[to] = id;                                                          // into the slot (whoever was there goes back to the list)
+            Game.Commit();
+            Haptics.Tick();
+            AudioManager.I.Sfx("click");
+            Rebuild();
         }
 
         static void OpenDetail(CharacterData c)
