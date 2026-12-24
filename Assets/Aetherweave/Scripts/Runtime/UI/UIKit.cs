@@ -177,7 +177,7 @@ namespace Aetherweave
             GemIcon = Slot("cur_gem", null); GoldIcon = Slot("cur_gold", null); StaminaIcon = Slot("cur_stamina", null);
             StarFilled = Slot("sym_star_filled", null); StarEmpty = Slot("sym_star_empty", null);
             HeartFilled = Slot("sym_heart_filled", null); HeartEmpty = Slot("sym_heart_empty", null); LockIcon = Slot("sym_lock", null);
-            NotifDot = Resources.Load<Sprite>("Rail/notif_dot") ?? Slot("sym_notif_dot", null);   // Muse's jewel badge first (owner, 23 Dec) Advantage = Slot("sym_advantage", null);
+            NotifDot = Resources.Load<Sprite>("Rail/notif_dot") ?? Resources.Load<Sprite>("Rail/banner_charm_dot") ?? Slot("sym_notif_dot", null);   // Muse's jewel badge first (owner, 23 Dec) Advantage = Slot("sym_advantage", null);
             CtlClose = Slot("ctl_close", null); CtlBack = Slot("ctl_back", null); CtlNext = Slot("ctl_chevron_right", null);
             CtlPlus = Slot("ctl_plus", null); CtlInfo = Slot("ctl_info", null); CtlCheck = Slot("ctl_check", null);
             CtlAuto = Slot("ctl_auto", null); CtlSpeed = Slot("ctl_speed", null); CtlRetreat = Slot("ctl_retreat", null);
@@ -769,7 +769,9 @@ namespace Aetherweave
         public static Image Badge(Image img, bool heart)
         {
             if (img == null) return img;
+            // owner, 23 Dec: the red gem from the home banner's charms for notifications, Muse's jewel heart (the name bar's) for visits
             var art = Resources.Load<Sprite>(heart ? "Rail/notif_heart" : "Rail/notif_dot");
+            if (art == null) art = Resources.Load<Sprite>(heart ? "Rail/heart_on" : "Rail/banner_charm_dot");
             if (art != null) { img.sprite = art; img.color = Color.white; img.preserveAspect = true; img.rectTransform.sizeDelta *= 1.15f; }
             return img;
         }
