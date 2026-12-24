@@ -9,13 +9,22 @@ namespace Aetherweave
     {
         [AutoStaticsCleanup] static int day = -1;
 
+        [AutoStaticsCleanup] static System.Action again;   // how to reopen after a claim (the Codex reopens itself)
+
         public static void Show()
         {
+            var m = GameRoot.I.Modal(1500);
+            GameRoot.ModalTitle(m, "Weaver's Path");
+            Body(m, null);
+        }
+
+        /// <summary>The Path's day tabs, missions and final reward, into any window (its own, or the Codex's Path tab).</summary>
+        public static void Body(RectTransform m, System.Action reopen)
+        {
+            again = reopen;
             WeaversPath.Start();
             int open = WeaversPath.DaysOpen();
             if (day < 1) day = FirstWithClaim(open);
-            var m = GameRoot.I.Modal(1500);
-            GameRoot.ModalTitle(m, "Weaver's Path");
             GameRoot.ModalText(m, "A new day of missions opens each day. Progress counts from the start, so you can finish missions early and claim them when their day opens. Claim " + WeaversPath.FinalNeeded + " of " + WeaversPath.All().Count + " for a <color=#ffc54a>4-Star Selector</color>.", 22, UI.Mute);
 
             var tabs = Widgets.Row(m, 64, 8);
@@ -98,7 +107,7 @@ namespace Aetherweave
             UI.Size(UI.Button(br, "Close", () => { GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); }, BtnStyle.Dark, 24), 200, 60);
         }
 
-        static void Reopen() { GameRoot.I.CloseModal(); Show(); }
+        static void Reopen() { GameRoot.I.CloseModal(); if (again != null) again(); else Show(); }
 
         static int FirstWithClaim(int open)
         {

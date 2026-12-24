@@ -88,5 +88,52 @@ namespace Aetherweave
             panel.transform.localScale = new Vector3(1f, 0.85f, 1f);
             UI.Tween(0.14f, k => { if (panel != null) panel.transform.localScale = new Vector3(1f, Mathf.Lerp(0.85f, 1f, k), 1f); });
         }
+            /// <summary>Today's missions as rows (the Codex's Missions tab): Claim reopens the window through reopen.</summary>
+        public static void Body(Transform parent, Action reopen)
+        {
+            var list = DailyMissions.All;
+            var head = Widgets.Row(parent, 44, 12);
+            var sp0 = UI.Node("Spacer", head); UI.Size(sp0, -1, -1, 1);
+            var rs = UI.Text(head, "Resets in " + DailyMissions.ResetsIn, 22, UI.Mute, TextAnchor.MiddleRight); UI.Size(rs, 320, 44);
+            foreach (var m in list)
+            {
+                var mm = m;
+                var row = UI.Image(parent, new Color(0.12f, 0.1f, 0.085f, 0.95f), UI.RoundedSmall, "Mission_" + m.id);
+                UI.Size(row, -1, 88);
+                UI.Trim(row, UI.SandstoneDark);
+                var icon = m.id == "login" ? Game.DB.MenuIcon("login") : m.id == "wins" ? UI.StatAtk : UI.StaminaIcon;
+                var ic = UI.Image(row.transform, Color.white, icon != null ? icon : UI.Diamond, "Icon"); ic.preserveAspect = true;
+                UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(16, 0), new Vector2(52, 52));
+                int prog = DailyMissions.Progress(m);
+                // columns across the 628-wide row: icon | title over progress bar (82-350) | reward and count (362-456) | button (464-614)
+                var t = UI.Text(row.transform, "<b>" + m.title + "</b>", 24, UI.Ink, TextAnchor.UpperLeft);
+                UI.Fill(t.rectTransform, 82, 12, 278, 40);
+                t.resizeTextForBestFit = true; t.resizeTextMinSize = 14; t.resizeTextMaxSize = t.fontSize;
+                var holder = UI.Node("Progress", row.transform);
+                UI.Place(holder, new Vector2(0, 0), new Vector2(0, 0), new Vector2(82, 20), new Vector2(262, 10));
+                var bar = Widgets.Bar(holder, m.goal > 0 ? prog / (float)m.goal : 0f, UI.Gold, 10);
+                UI.Fill(bar.transform.parent.GetComponent<RectTransform>());
+                var gi = UI.Image(row.transform, Color.white, UI.GemIcon != null ? UI.GemIcon : UI.Diamond, "Gem"); gi.preserveAspect = true;
+                UI.Place(gi.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(362, -14), new Vector2(30, 30));
+                var gt = UI.Text(row.transform, "×" + DailyMissions.Reward, 20, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                UI.Place(gt.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(396, -14), new Vector2(64, 30));
+                var ct = UI.Text(row.transform, prog + " / " + m.goal, 18, UI.Mute, TextAnchor.MiddleLeft);
+                UI.Place(ct.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(362, 10), new Vector2(94, 26));
+                Button b;
+                if (DailyMissions.Claimed(m)) { b = UI.Button(row.transform, "Done", null, BtnStyle.Dark, 22); b.interactable = false; if (UI.CtlCheck != null) UI.IconLabel(b, UI.CtlCheck, 28); }
+                else if (DailyMissions.Done(m)) b = UI.Button(row.transform, "Claim", () =>
+                {
+                    if (!DailyMissions.Claim(mm)) return;
+                    AudioManager.I.Sfx("coin");
+                    GameRoot.I.Toast("+" + DailyMissions.Reward + " Aether Gems");
+                    GameRoot.I.RefreshTopBar();
+                    GameRoot.I.CloseModal();
+                    if (reopen != null) reopen();   // reopen with the mission marked Done
+                }, BtnStyle.Free, 24);
+                else b = UI.Button(row.transform, "Go", () => { GameRoot.I.CloseModal(); GameRoot.I.Navigate(mm.target); }, BtnStyle.Dark, 24);
+                UI.Place(b.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-14, 0), new Vector2(150, 58));
+            }
+
+        }
     }
 }

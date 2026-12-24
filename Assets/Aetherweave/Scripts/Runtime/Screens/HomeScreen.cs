@@ -85,37 +85,13 @@ namespace Aetherweave
             UI.Place(corner, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(bw, 10));
             var buttons = new List<RectTransform>();
             bool anyDot = false;
-            if (WeaversPath.Available)
-            {
-                // the Weaver's Path: the 7-day beginner missions
-                var pb = RoundIcon(corner, "nav_campaign", "Path", WeaversPathUI.Show);
-                if (WeaversPath.Claimable() > 0) { Relic.GemDot(pb.transform); anyDot = true; } // something to claim: a red gem, not a number
-                buttons.Add(pb.GetComponent<RectTransform>());
-            }
-            // Daily Missions: a dropdown beside the button (opens with the Events tab, at stage 1-6)
-            Button mb = null;
-            Image missionDot = null;
-            mb = RoundIcon(corner, "daily", "Missions", () =>
-            {
-                if (!Unlocks.Has(Feature.Events))
-                {
-                    AudioManager.I.Sfx("debuff");
-                    var r = Unlocks.Of(Feature.Events);
-                    GameRoot.I.Toast(r != null ? "Clear stage " + r.stage + " to unlock Daily Missions" : "Locked");
-                    return;
-                }
-                DailyMissionsUI.Show(mb.GetComponent<RectTransform>(), () =>
-                {
-                    if (missionDot != null) missionDot.gameObject.SetActive(DailyMissions.Claimable > 0);
-                });
-            });
-            Unlocks.Badge(mb, Feature.Events, 30);
-            missionDot = Relic.GemDot(mb.transform);
-            bool mReady = Unlocks.Has(Feature.Events) && DailyMissions.Claimable > 0;
-            missionDot.gameObject.SetActive(mReady);
-            anyDot |= mReady;
-            buttons.Add(mb.GetComponent<RectTransform>());
-            buttons.Add(RoundIcon(corner, "login", "Login", () => { if (Unlocks.Gate(Feature.Login)) ShowLogin(Game.Save.loginDay, false); }).GetComponent<RectTransform>());
+            // the Codex (owner, 23 Dec): the Weaver's Path, Daily Missions and the login calendar as tabs of one window
+            var codexIcon = Resources.Load<Sprite>("Rail/icon_codex");   // Muse's painted book, when it comes
+            if (codexIcon == null) codexIcon = Game.DB.MenuIcon("codex");
+            if (codexIcon == null) codexIcon = Game.DB.MenuIcon("nav_campaign");   // the Path's icon until Muse paints the book
+            var cx = RoundIcon(corner, "codex", "Codex", CodexUI.Show, codexIcon);
+            if (CodexUI.AnyDot) { Relic.GemDot(cx.transform); anyDot = true; }
+            buttons.Add(cx.GetComponent<RectTransform>());
             var mail = RoundIcon(corner, "mail", "Mail", MailUI.Show);
             if (MailSys.Waiting > 0) { Relic.GemDot(mail.transform); anyDot = true; }
             buttons.Add(mail.GetComponent<RectTransform>());
@@ -236,6 +212,16 @@ namespace Aetherweave
             var db = Game.DB;
             var m = GameRoot.I.Modal(1400);
             var t = GameRoot.ModalTitle(m, fresh ? "Daily login · Day " + day : "Login calendar");
+            LoginBody(m, day, fresh);
+            var br = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(br, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 62);
+            if (fresh) AudioManager.I.Sfx("coin");
+        }
+
+        /// <summary>The login calendar's days and counts, into any window (its own, or the Codex's Login tab).</summary>
+        public static void LoginBody(RectTransform m, int day, bool fresh)
+        {
+            var db = Game.DB;
             GameRoot.ModalText(m, fresh ? "Today's reward is in your inventory: " + db.dailyGems + " Aether Gems (your daily supply) and Fang Crystals for the Fangforge weapon banner." : "Log in each day for " + db.dailyGems + " Aether Gems and Fang Crystals. The calendar loops after day 7.", 24, UI.Mute);
             var row = UI.Node("Days", m); UI.Size(row, -1, 230);
             UI.HLayout(row, 12);
@@ -278,9 +264,6 @@ namespace Aetherweave
                 }
             }
             GameRoot.ModalText(m, "Aether Gems: <b>" + Game.Save.gems.ToString("N0") + "</b>     Fang Crystals: <b>" + Game.Save.fangCrystals + "</b>", 26);
-            var br = GameRoot.ButtonRow(m);
-            UI.Size(UI.Button(br, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 62);
-            if (fresh) AudioManager.I.Sfx("coin");
         }
 
         void BuildCompanion()

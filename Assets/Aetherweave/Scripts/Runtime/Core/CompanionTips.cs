@@ -25,7 +25,7 @@ namespace Aetherweave
             Action<string, string, Action> add = (k, t, g) => list.Add(new Tip { key = k, text = t, go = g });
 
             int path = WeaversPath.Claimable();
-            if (path > 0) add("path", "The Weaver's Path has " + Plural(path, "reward") + " waiting for you. It's the Path button on the left.", WeaversPathUI.Show);
+            if (path > 0) add("path", "The Weaver's Path has " + Plural(path, "reward") + " waiting for you. It's the Path button on the left.", () => CodexUI.Show(CodexUI.Tab.Path));   // wording waits on the owner (the Path is a Codex tab now)
             int mail = MailSys.Waiting;
             if (mail > 0) add("mail", "There's " + Plural(mail, "letter") + " in your mailbox. Gifts, maybe?", MailUI.Show);
 
