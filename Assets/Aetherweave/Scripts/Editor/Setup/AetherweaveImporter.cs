@@ -48,6 +48,8 @@ namespace Aetherweave.EditorTools
         public const string SideRoot = "Assets/Aetherweave/Resources/Sides";
         /// <summary>Side profiles of forms not public yet (PC-only Private folder): imported the same way, so Resources.Load finds them as sprites.</summary>
         public const string PrivateSideRoot = "Assets/Aetherweave/Private/Resources/Sides";
+        /// <summary>The 2D city's painted district maps (one big picture each): kept sharp up to 4096, mipmapped for phones.</summary>
+        public const string Lodge2DRoot = "Assets/Aetherweave/Resources/Lodge2D";
         public const string VoiceRoot = "Assets/Aetherweave/Resources/Voice";
         /// <summary>Battle sprite sets (Battle Sprite Test lab): one folder per set.</summary>
         public const string SpriteRoot = "Assets/Aetherweave/Resources/BattleSprites";
@@ -173,7 +175,7 @@ namespace Aetherweave.EditorTools
                 AndroidAstc(st, AndroidBlock(assetPath));
                 return;
             }
-            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(CostumeRoot) && !assetPath.StartsWith(CitizenRoot) && !(assetPath.StartsWith(SideRoot) || assetPath.StartsWith(PrivateSideRoot)) && !assetPath.StartsWith(FarmRoot) && !assetPath.StartsWith(HudRoot) && !assetPath.StartsWith(RailRoot) && !assetPath.StartsWith(CutoutRoot) && !IsExtraRoot(assetPath)) return;
+            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(CostumeRoot) && !assetPath.StartsWith(CitizenRoot) && !(assetPath.StartsWith(SideRoot) || assetPath.StartsWith(PrivateSideRoot) || assetPath.StartsWith(Lodge2DRoot)) && !assetPath.StartsWith(FarmRoot) && !assetPath.StartsWith(HudRoot) && !assetPath.StartsWith(RailRoot) && !assetPath.StartsWith(CutoutRoot) && !IsExtraRoot(assetPath)) return;
             var ti = (TextureImporter)assetImporter;
             ApplySettings(ti, assetPath);
         }
@@ -205,6 +207,19 @@ namespace Aetherweave.EditorTools
                 ti.mipmapEnabled = false;
                 ti.textureCompression = TextureImporterCompression.Uncompressed;
                 ti.maxTextureSize = 1024;
+                return;
+            }
+            if (path.StartsWith(Lodge2DRoot))
+            {
+                // a district map is one big painting drawn as a texture: sharp up to 4096, mipmapped so it stays smooth
+                // when the phone shows it smaller
+                ti.textureType = TextureImporterType.Default;
+                ti.mipmapEnabled = true;
+                ti.wrapMode = TextureWrapMode.Clamp;
+                ti.isReadable = false;
+                ti.textureCompression = TextureImporterCompression.Compressed;
+                ti.maxTextureSize = 4096;
+                AndroidAstc(ti, AndroidBlock(path));
                 return;
             }
             ti.textureType = TextureImporterType.Sprite;
@@ -274,7 +289,7 @@ namespace Aetherweave.EditorTools
         [MenuItem("Aetherweave/Android/Reapply Art Import Settings")]
         public static void ReapplyArtSettings()
         {
-            var roots = new[] { ArtRoot, GalleryRoot, CastRoot, CostumeRoot, CitizenRoot, SideRoot, PrivateSideRoot, FarmRoot, HudRoot, RailRoot, CutoutRoot, SpriteRoot, PrivateSpriteRoot, CityTexRoot, ReactionRoot, PrivateReactionRoot, BannerRoot, BackdropRoot, TitleRoot }.Where(AssetDatabase.IsValidFolder).ToArray();
+            var roots = new[] { ArtRoot, GalleryRoot, CastRoot, CostumeRoot, CitizenRoot, SideRoot, PrivateSideRoot, Lodge2DRoot, FarmRoot, HudRoot, RailRoot, CutoutRoot, SpriteRoot, PrivateSpriteRoot, CityTexRoot, ReactionRoot, PrivateReactionRoot, BannerRoot, BackdropRoot, TitleRoot }.Where(AssetDatabase.IsValidFolder).ToArray();
             var guids = AssetDatabase.FindAssets("t:Texture2D", roots);
             var stale = new System.Collections.Generic.List<string>();
             foreach (var g in guids)

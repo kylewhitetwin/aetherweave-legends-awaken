@@ -29,15 +29,24 @@ namespace Aetherweave
         static readonly Rect Bounds = new Rect(-26f, -24f, 52f, 46f);   // x -26..26, z -24..22
         const float Speed = 5.2f, Radius = 0.45f, TalkReach = 2.3f;
 
-        /// <summary>Where you can't walk (city metres: x0, z0, x1, z1): the palace front, the fountain, the garden beds.</summary>
+        /// <summary>Where you can walk: inside the courtyard's walls, from the palace steps (z +20) down to the gate's
+        /// inner arch (z -18). Traced from Muse's painting (24 Dec).</summary>
+        static readonly Rect Walk = R(-24.3f, -18.2f, 24.3f, 20f);
+
+        /// <summary>Where you can't walk (city metres: x0, z0, x1, z1), traced from the painting: the side walls' pillars,
+        /// the herb beds, the planters, the arm-wrestling table and the gate's pillars. The fountain is <see cref="FountainAt"/>.</summary>
         static readonly Rect[] Solid =
         {
-            R(-26f, 21f, 26f, 22f),        // the palace front
-            R(-2.2f, -2.2f, 2.2f, 2.2f),   // the fountain
-            R(-17f, 6.5f, -13f, 9f),       // the herb beds
-            R(-17f, -1f, -13f, 1.5f),
-            R(14f, 9f, 18f, 12f),          // the planters by the east walk
+            R(-26f, 11.6f, -23.5f, 22f), R(23.5f, 11.6f, 26f, 22f),   // the walls beside the palace front
+            R(-26f, 0.6f, -20.3f, 11.6f), R(20f, 0.6f, 26f, 11.6f),   // the pillared wall sections with torches
+            R(-20f, 1.2f, -10.8f, 4.7f),                              // the upper herb bed
+            R(-22.4f, -8.3f, -12.25f, -4f),                           // the lower herb bed
+            R(9.3f, 5.4f, 14.2f, 10.2f), R(13.8f, 1.5f, 21.7f, 11.5f), R(11.5f, 2.7f, 16.9f, 6.6f),   // the planter cluster
+            R(-19f, -12.5f, -14.6f, -9.25f),                          // the table and stools
+            R(-4.8f, -18.2f, -2.3f, -16.9f), R(2.3f, -18.2f, 4.9f, -16.9f),   // the gate's pillars
         };
+        static readonly Vector2 FountainAt = new Vector2(0f, -1.3f);
+        const float FountainR = 3.6f;
         static Rect R(float x0, float z0, float x1, float z1) { return new Rect(x0, z0, x1 - x0, z1 - z0); }
 
         // ---------- state ----------
@@ -87,7 +96,7 @@ namespace Aetherweave
 
             // you, and the heroes where the 3D city puts them now
             var avatar = Account.AvatarHero();
-            me = MakeActor(avatar, new Vector2(0f, -18f), false, true);
+            me = MakeActor(avatar, new Vector2(0f, -16f), false, true);   // just inside the south gate
             var seen = new HashSet<string>();
             foreach (var h in Game.Save.heroes)
             {
@@ -161,11 +170,9 @@ namespace Aetherweave
             Shape(R(-26f, 21f, 26f, 22f), UI.SandstoneDark, UI.White, "PalaceFront");
             var palace = UI.Image(map, UI.Obsidian, UI.White, "Palace");
             Box(palace.rectTransform, R(-26f, 22f, 26f, 22f + 2f)); palace.raycastTarget = false;
-            Shape(R(-2.2f, -2.2f, 2.2f, 2.2f), UI.SandstoneDark, UI.Circle, "FountainRim");
-            Shape(R(-1.7f, -1.7f, 1.7f, 1.7f), UI.AetherDeep, UI.Circle, "FountainWater");
-            Shape(R(-17f, 6.5f, -13f, 9f), UI.Jade, UI.RoundedSmall, "HerbBed");
-            Shape(R(-17f, -1f, -13f, 1.5f), UI.Jade, UI.RoundedSmall, "HerbBed2");
-            Shape(R(14f, 9f, 18f, 12f), UI.Jade, UI.RoundedSmall, "Planters");
+            Shape(new Rect(FountainAt.x - FountainR, FountainAt.y - FountainR, FountainR * 2f, FountainR * 2f), UI.SandstoneDark, UI.Circle, "FountainRim");
+            Shape(new Rect(FountainAt.x - FountainR + 0.6f, FountainAt.y - FountainR + 0.6f, FountainR * 2f - 1.2f, FountainR * 2f - 1.2f), UI.AetherDeep, UI.Circle, "FountainWater");
+            foreach (var r in Solid) Shape(r, UI.Jade, UI.RoundedSmall, "Solid");
         }
 
         void Shape(Rect r, Color c, Sprite s, string name)
@@ -307,7 +314,8 @@ namespace Aetherweave
 
         bool Free(Vector2 p)
         {
-            if (p.x - Radius < Bounds.xMin || p.x + Radius > Bounds.xMax || p.y - Radius < Bounds.yMin || p.y + Radius > Bounds.yMax) return false;
+            if (p.x - Radius < Walk.xMin || p.x + Radius > Walk.xMax || p.y - Radius < Walk.yMin || p.y + Radius > Walk.yMax) return false;
+            if ((p - FountainAt).magnitude < FountainR + Radius) return false;
             foreach (var s in Solid)
                 if (p.x + Radius > s.xMin && p.x - Radius < s.xMax && p.y + Radius > s.yMin && p.y - Radius < s.yMax) return false;
             foreach (var a in heroes) if ((a.pos - p).sqrMagnitude < (Radius * 2f) * (Radius * 2f)) return false;
