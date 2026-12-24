@@ -433,14 +433,27 @@ namespace Aetherweave
             GameRoot.ModalText(m, "Who greets you on the home screen. Tapping them raises bond a little, up to " + Game.DB.talksPerDay + " times a day.", 22, UI.Mute);
 
             var current = Game.Companion();
-            var owned = Game.OwnedCharacters();
-            owned.Sort((p, q) =>
+            List<CharacterData> owned = null;
+            // Show shift (owner, 23 Dec; from Act 2 on, the same switch as on the Heroes list): every form you own gets
+            // its own card, so a hero's other self can greet you; off, one card per hero (his current form)
+            System.Action gather = () =>
             {
-                if (p == current) return -1;
-                if (q == current) return 1;
-                if (p.rarity != q.rarity) return q.rarity.CompareTo(p.rarity);
-                return string.Compare(p.displayName, q.displayName, System.StringComparison.OrdinalIgnoreCase);
-            });
+                if (HeroFilter.ShowShift)
+                {
+                    owned = new List<CharacterData>();
+                    foreach (var oh in Game.Save.heroes) { var oc = Game.DB.Character(oh.id); if (oc != null && !owned.Contains(oc)) owned.Add(oc); }
+                }
+                else owned = Game.OwnedCharacters();
+                if (current != null && !owned.Contains(current)) owned.Add(current);
+                owned.Sort((p, q) =>
+                {
+                    if (p == current) return -1;
+                    if (q == current) return 1;
+                    if (p.rarity != q.rarity) return q.rarity.CompareTo(p.rarity);
+                    return string.Compare(p.displayName, q.displayName, System.StringComparison.OrdinalIgnoreCase);
+                });
+            };
+            gather();
 
             // the element filter: All, then one button per element
             var filters = Widgets.Row(m, 64, 12);
@@ -506,6 +519,19 @@ namespace Aetherweave
                     UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(30, 30));
                 }
                 buttons.Add(b);
+            }
+            if (Game.Act2Started)   // hidden in Act 1
+            {
+                Button shiftChip = null;
+                shiftChip = UI.IconChip(filters, null, Color.white, "Show shift", HeroFilter.ShowShift, () =>
+                {
+                    HeroFilter.ShowShift = !HeroFilter.ShowShift;
+                    AudioManager.I.Sfx("blip");
+                    UI.SetStyle(shiftChip, HeroFilter.ShowShift ? BtnStyle.ChipOn : BtnStyle.Chip);
+                    gather();
+                    fill();
+                }, 190);
+                UI.Size(shiftChip, 190, 60);
             }
             fill();
             var row = GameRoot.ButtonRow(m);
