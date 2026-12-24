@@ -21,7 +21,7 @@ CFG = dict(
     stages=30, firstClearGems=200, threeStarGems=20, repeatGems=25, repeatGemsDailyCap=10,
     goldBase=300, goldPerLevel=80, storyGems=30, stories=154 + 6,
     mailGems=1000, mailFangs=10, codeGems=200, codeTickets=1, codeFangs=0,
-    pathGems=1700, pathTickets=5, pathFangs=7,
+    pathGems=1850, pathTickets=5, pathFangs=6,
     trialGems=100, trialBanners=3,
     exGoldPer60Gems=5000, chestGold=40000, chestGems=600,
     dealTicketGems=60, goldTickets=3, goldTicketPrice=12000,

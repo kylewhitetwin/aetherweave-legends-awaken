@@ -51,7 +51,7 @@ namespace Aetherweave
         }
 
         /// <summary>A counter's lifetime value: the save's own totals where it keeps them, else the stats list.</summary>
-        static int Lifetime(string key)
+        public static int Lifetime(string key)
         {
             switch (key)
             {
