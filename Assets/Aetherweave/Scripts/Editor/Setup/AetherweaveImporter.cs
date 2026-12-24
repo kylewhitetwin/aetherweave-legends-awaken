@@ -37,6 +37,8 @@ namespace Aetherweave.EditorTools
         /// <summary>The heroes' recorded voice lines (Voice/Lines/<hero>/<hero>_<kind>.mp3), loaded one at a time by Core/VoiceLines.cs.</summary>
         /// <summary>The heroes' side profiles (Resources/Sides/&lt;hero&gt;_{full,bust}_{l,r}.png; Tools/art/side_import.py).</summary>
         public const string SideRoot = "Assets/Aetherweave/Resources/Sides";
+        /// <summary>Side profiles of forms not public yet (PC-only Private folder): imported the same way, so Resources.Load finds them as sprites.</summary>
+        public const string PrivateSideRoot = "Assets/Aetherweave/Private/Resources/Sides";
         public const string VoiceRoot = "Assets/Aetherweave/Resources/Voice";
         /// <summary>Battle sprite sets (Battle Sprite Test lab): one folder per set.</summary>
         public const string SpriteRoot = "Assets/Aetherweave/Resources/BattleSprites";
@@ -162,7 +164,7 @@ namespace Aetherweave.EditorTools
                 AndroidAstc(st, AndroidBlock(assetPath));
                 return;
             }
-            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(CostumeRoot) && !assetPath.StartsWith(CitizenRoot) && !assetPath.StartsWith(SideRoot) && !assetPath.StartsWith(FarmRoot) && !assetPath.StartsWith(HudRoot) && !assetPath.StartsWith(RailRoot) && !assetPath.StartsWith(CutoutRoot)) return;
+            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(CostumeRoot) && !assetPath.StartsWith(CitizenRoot) && !(assetPath.StartsWith(SideRoot) || assetPath.StartsWith(PrivateSideRoot)) && !assetPath.StartsWith(FarmRoot) && !assetPath.StartsWith(HudRoot) && !assetPath.StartsWith(RailRoot) && !assetPath.StartsWith(CutoutRoot)) return;
             var ti = (TextureImporter)assetImporter;
             ApplySettings(ti, assetPath);
         }
@@ -203,7 +205,7 @@ namespace Aetherweave.EditorTools
             ti.isReadable = false;
             ti.textureCompression = TextureImporterCompression.Compressed;
             if (IsPortraitArt(path)) ti.maxTextureSize = 1024;
-            else ti.maxTextureSize = path.StartsWith(HudRoot) || path.StartsWith(CutoutRoot) ? 1024 : path.StartsWith(FarmRoot) ? 256 : path.StartsWith(GalleryRoot) ? 2048 : path.StartsWith(CitizenRoot) || path.StartsWith(SideRoot) ? 1024 : 2048;   // reference sheets 2048 (were 4096; APK size, 22 Dec)
+            else ti.maxTextureSize = path.StartsWith(HudRoot) || path.StartsWith(CutoutRoot) ? 1024 : path.StartsWith(FarmRoot) ? 256 : path.StartsWith(GalleryRoot) ? 2048 : path.StartsWith(CitizenRoot) || (path.StartsWith(SideRoot) || path.StartsWith(PrivateSideRoot)) ? 1024 : 2048;   // reference sheets 2048 (were 4096; APK size, 22 Dec)
             AndroidAstc(ti, AndroidBlock(path));
             if (IsFarmWorldArt(path))
             {
@@ -263,7 +265,7 @@ namespace Aetherweave.EditorTools
         [MenuItem("Aetherweave/Android/Reapply Art Import Settings")]
         public static void ReapplyArtSettings()
         {
-            var roots = new[] { ArtRoot, GalleryRoot, CastRoot, CostumeRoot, CitizenRoot, SideRoot, FarmRoot, HudRoot, RailRoot, CutoutRoot, SpriteRoot, PrivateSpriteRoot, CityTexRoot }.Where(AssetDatabase.IsValidFolder).ToArray();
+            var roots = new[] { ArtRoot, GalleryRoot, CastRoot, CostumeRoot, CitizenRoot, SideRoot, PrivateSideRoot, FarmRoot, HudRoot, RailRoot, CutoutRoot, SpriteRoot, PrivateSpriteRoot, CityTexRoot }.Where(AssetDatabase.IsValidFolder).ToArray();
             var guids = AssetDatabase.FindAssets("t:Texture2D", roots);
             var stale = new System.Collections.Generic.List<string>();
             foreach (var g in guids)
