@@ -191,7 +191,7 @@ namespace Aetherweave
             { "griff", new[] { L(Emotion.Happy, "Wash off the tavern, then go back to the tavern. That's the circle of life."), L(Emotion.Happy, "Kesh says I talk too much in the bath. Kesh can bathe somewhere quieter.") } },
             { "thane", new[] { L(Emotion.Neutral, "Old bones like warm water. So do young ones. They just won't admit it."), L(Emotion.Neutral, "I'll sit here a while. The willows can wait an hour.") } },
             { "lumen", new[] { L(Emotion.Surprised, "The acoustics! Weaver, listen. AHHH. Did you hear that? Magnificent."), L(Emotion.Happy, "Second verse: the Great Bathhouse. It rhymes with 'mouse'. I'm working on it.") } },
-            { "garrick", new[] { L(Emotion.Neutral, "Forge soot comes off in the third rinse. Not before."), L(Emotion.Serious, "Good steel and a good bath. Both take heat and patience.") } },
+            { "garrick", new[] { L(Emotion.Neutral, "Forge soot comes off in the third rinse. Not before."), L(Emotion.Serious, "Good bronze and a good bath. Both take heat and patience.") } },
             { "pip", new[] { L(Emotion.Confused, "Sir Bartholomew says I have to wash behind my ears. I don't know where that is."), L(Emotion.Embarrassed, "I'm a sea monster! RAWR. ...Sorry. Sorry, sir.") } },
             { "toma", new[] { L(Emotion.Happy, "I want to paint a lantern for the bathhouse. Something with fish on it, for the steam to swim through."), L(Emotion.Happy, "At home we bathed before festivals. Every day here feels a little like a festival.") } },
             { "bram", new[] { L(Emotion.Happy, "Watch this. Eyes only. ...You can't see me, can you?"), L(Emotion.Serious, "Durgan's splash was small. Mine was bigger. The attendants agree.") } },
