@@ -319,7 +319,7 @@ namespace Aetherweave
 
             var cream = new Color32(255, 248, 234, 220);   // a little see-through, so the backdrop shows faintly
             var bubble = UI.Image(area, cream, UI.ParchmentTablet, "Bubble");
-            UI.Place(bubble.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(760, 136));
+            UI.Place(bubble.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -28), new Vector2(760, 136));   // 18 lower: room for the name tag above it
             // no drop shadow: it would show through the see-through parchment as a grey cast
             UI.Tail(bubble, cream, false);
             UI.Trim(bubble, UI.Sandstone);
