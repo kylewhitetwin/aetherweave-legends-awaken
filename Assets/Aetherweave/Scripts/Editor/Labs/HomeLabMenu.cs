@@ -23,6 +23,23 @@ namespace Aetherweave
             b.Toggle();
         }
 
+        [MenuItem("Aetherweave/Labs/Home: poke the companion (and report the reaction face)")]
+        static void Poke()
+        {
+            var cur = typeof(GameRoot).GetField("current", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            var home = GameRoot.I != null && cur != null ? cur.GetValue(GameRoot.I) as HomeScreen : null;
+            if (home == null) { Debug.Log("[HomeLab] not on the home screen"); return; }
+            var c = Game.Companion(); var h = c != null ? Game.Owned(c.id) : null;
+            var portrait = c != null ? c.GetPortrait(h.costume) : null;
+            string pn = portrait != null ? portrait.name : "(none)";
+            var face = portrait != null ? Resources.Load<Sprite>("Reactions/" + pn + "_pleased") : null;
+            var faceTex = portrait != null ? Resources.Load<Texture2D>("Reactions/" + pn + "_pleased") : null;
+            var rf = typeof(HomeScreen).GetField("reaction", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+            var reaction = rf != null ? rf.GetValue(home) as CanvasGroup : null;
+            Debug.Log("[HomeLab] companion " + (c != null ? c.id : "-") + " costume " + (h != null ? h.costume : -1) + " portrait '" + pn + "' face sprite " + (face != null) + " face texture " + (faceTex != null) + " reaction object " + (reaction != null));
+            typeof(HomeScreen).GetMethod("Tap", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(home, null);
+        }
+
         [MenuItem("Aetherweave/Labs/UI: quiet rims on or off")]
         static void QuietRims()
         {
