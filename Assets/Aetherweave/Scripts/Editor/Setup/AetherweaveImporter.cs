@@ -33,6 +33,15 @@ namespace Aetherweave.EditorTools
         public const string RailRoot = "Assets/Aetherweave/Resources/Rail";
         /// <summary>The home companion cut-outs (portraits with the background removed): sprites, up to 1024.</summary>
         public const string CutoutRoot = "Assets/Aetherweave/Resources/HomeCutouts";
+        /// <summary>The home companions' pleased faces (Reactions/&lt;portrait&gt;_pleased), the private forms' on the PC, the
+        /// summon banners' key art, the screens' backdrops and the title art (24 Dec: these came in as plain uncompressed
+        /// pictures; now sprites, compressed, ASTC on Android). Faces use the cut-outs' 1024 cap, so they stay the same size.</summary>
+        public const string ReactionRoot = "Assets/Aetherweave/Resources/Reactions";
+        public const string PrivateReactionRoot = "Assets/Aetherweave/Private/Resources/Reactions";
+        public const string BannerRoot = "Assets/Aetherweave/Resources/Banners";
+        public const string BackdropRoot = "Assets/Aetherweave/Resources/Backdrops";
+        public const string TitleRoot = "Assets/Aetherweave/Resources/Title";
+        static bool IsExtraRoot(string p) { return p.StartsWith(ReactionRoot) || p.StartsWith(PrivateReactionRoot) || p.StartsWith(BannerRoot) || p.StartsWith(BackdropRoot) || p.StartsWith(TitleRoot); }
 
         /// <summary>The heroes' recorded voice lines (Voice/Lines/<hero>/<hero>_<kind>.mp3), loaded one at a time by Core/VoiceLines.cs.</summary>
         /// <summary>The heroes' side profiles (Resources/Sides/&lt;hero&gt;_{full,bust}_{l,r}.png; Tools/art/side_import.py).</summary>
@@ -164,7 +173,7 @@ namespace Aetherweave.EditorTools
                 AndroidAstc(st, AndroidBlock(assetPath));
                 return;
             }
-            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(CostumeRoot) && !assetPath.StartsWith(CitizenRoot) && !(assetPath.StartsWith(SideRoot) || assetPath.StartsWith(PrivateSideRoot)) && !assetPath.StartsWith(FarmRoot) && !assetPath.StartsWith(HudRoot) && !assetPath.StartsWith(RailRoot) && !assetPath.StartsWith(CutoutRoot)) return;
+            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(CostumeRoot) && !assetPath.StartsWith(CitizenRoot) && !(assetPath.StartsWith(SideRoot) || assetPath.StartsWith(PrivateSideRoot)) && !assetPath.StartsWith(FarmRoot) && !assetPath.StartsWith(HudRoot) && !assetPath.StartsWith(RailRoot) && !assetPath.StartsWith(CutoutRoot) && !IsExtraRoot(assetPath)) return;
             var ti = (TextureImporter)assetImporter;
             ApplySettings(ti, assetPath);
         }
@@ -205,7 +214,7 @@ namespace Aetherweave.EditorTools
             ti.isReadable = false;
             ti.textureCompression = TextureImporterCompression.Compressed;
             if (IsPortraitArt(path)) ti.maxTextureSize = 1024;
-            else ti.maxTextureSize = path.StartsWith(HudRoot) || path.StartsWith(CutoutRoot) ? 1024 : path.StartsWith(FarmRoot) ? 256 : path.StartsWith(GalleryRoot) ? 2048 : path.StartsWith(CitizenRoot) || (path.StartsWith(SideRoot) || path.StartsWith(PrivateSideRoot)) ? 1024 : 2048;   // reference sheets 2048 (were 4096; APK size, 22 Dec)
+            else ti.maxTextureSize = path.StartsWith(HudRoot) || path.StartsWith(CutoutRoot) || path.StartsWith(ReactionRoot) || path.StartsWith(PrivateReactionRoot) ? 1024 : path.StartsWith(FarmRoot) ? 256 : path.StartsWith(GalleryRoot) ? 2048 : path.StartsWith(CitizenRoot) || (path.StartsWith(SideRoot) || path.StartsWith(PrivateSideRoot)) ? 1024 : 2048;   // reference sheets 2048 (were 4096; APK size, 22 Dec)
             AndroidAstc(ti, AndroidBlock(path));
             if (IsFarmWorldArt(path))
             {
@@ -265,7 +274,7 @@ namespace Aetherweave.EditorTools
         [MenuItem("Aetherweave/Android/Reapply Art Import Settings")]
         public static void ReapplyArtSettings()
         {
-            var roots = new[] { ArtRoot, GalleryRoot, CastRoot, CostumeRoot, CitizenRoot, SideRoot, PrivateSideRoot, FarmRoot, HudRoot, RailRoot, CutoutRoot, SpriteRoot, PrivateSpriteRoot, CityTexRoot }.Where(AssetDatabase.IsValidFolder).ToArray();
+            var roots = new[] { ArtRoot, GalleryRoot, CastRoot, CostumeRoot, CitizenRoot, SideRoot, PrivateSideRoot, FarmRoot, HudRoot, RailRoot, CutoutRoot, SpriteRoot, PrivateSpriteRoot, CityTexRoot, ReactionRoot, PrivateReactionRoot, BannerRoot, BackdropRoot, TitleRoot }.Where(AssetDatabase.IsValidFolder).ToArray();
             var guids = AssetDatabase.FindAssets("t:Texture2D", roots);
             var stale = new System.Collections.Generic.List<string>();
             foreach (var g in guids)
