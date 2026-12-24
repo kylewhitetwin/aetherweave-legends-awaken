@@ -15,7 +15,7 @@ In now (owner-approved NPC package, 20 Dec 2026; imported by `Tools/art/npc_cast
 | ameyal | Elder Ameyal, tapir | full + 8 busts |
 | ollin | Ollin, axolotl servant | full + 8 busts |
 | aldent | Lord Aldent, the bull (write the speaker as "Aldent") | full + 8 busts |
-| neli | Neli, the interpreter, mockingbird | full + 8 busts |
+| neli | Neli, the interpreter, mockingbird. **Pending: the art draws her as female; owner to decide whether she stays female and whether she becomes playable (24 Dec)** | full + 8 busts |
 | priest | Temple priest, spoonbill | full + neutral |
 | coralgate_lord | Lord of Coralgate, sea turtle (speaker "Coralgate Lord" until named) | full + neutral |
 | runner | The prologue's runner: Tavi Fleetfoot before he joins (a mouse since 23 Dec; the rabbit art is retired) | full + 8 busts |
