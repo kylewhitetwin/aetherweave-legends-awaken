@@ -284,7 +284,12 @@ namespace Aetherweave
             var glow = UI.Image(area, ElementInfo.Color(c.element) * new Color(1, 1, 1, 0.45f), UI.Soft, "Glow");
             UI.Place(glow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -10), new Vector2(900, 900));
 
-            companionArt = UI.FadedArt(area, c.GetPortrait(h.costume), c.GetTint(h.costume));
+            // owner, 23 Dec: "the background shouldn't shake when he's poked": the portraits have painted backgrounds, so
+            // the home screen shows a cut-out of the figure (Resources/HomeCutouts/<portrait name>, made from the
+            // portrait with its background removed and the waist faded) and only he moves; the old faded portrait otherwise
+            var portrait = c.GetPortrait(h.costume);
+            var cut = portrait != null ? Resources.Load<Sprite>("HomeCutouts/" + portrait.name) : null;
+            companionArt = cut != null ? CutoutArt(area, cut, c.GetTint(h.costume)) : UI.FadedArt(area, portrait, c.GetTint(h.costume));
             companionRt = companionArt.rectTransform;
             UI.Place(companionRt, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 110), new Vector2(760, 760));   // owner screenshot: 40 lower, clear of the bubble; 40 back up (owner, 23 Dec: "move up the companion a little")
             UI.Click(companionArt, Tap, false);
@@ -294,7 +299,7 @@ namespace Aetherweave
                 var face = Resources.Load<Sprite>("Reactions/" + c.id + "_pleased");
                 if (face != null)
                 {
-                    var rx = UI.FadedArt(companionRt, face, c.GetTint(h.costume));
+                    var rx = cut != null ? CutoutArt(companionRt, face, c.GetTint(h.costume)) : UI.FadedArt(companionRt, face, c.GetTint(h.costume));
                     UI.Fill(rx.rectTransform);
                     reaction = rx.gameObject.AddComponent<CanvasGroup>();
                     reaction.alpha = 0f; reaction.blocksRaycasts = false; reaction.interactable = false;
@@ -670,6 +675,17 @@ namespace Aetherweave
                 if (Game.AddBond(c.id, Game.DB.talkBond)) GameRoot.I.Toast(c.displayName + ": bond rose to " + Game.Owned(c.id).bond);
                 Game.Commit();
             }
+        }
+
+        /// <summary>A cut-out sprite as a RawImage (the companion field's type), its own part of the texture.</summary>
+        static RawImage CutoutArt(Transform parent, Sprite s, Color tint)
+        {
+            var rt = UI.Node("Art", parent);
+            var raw = rt.gameObject.AddComponent<RawImage>();
+            raw.texture = s.texture; raw.color = tint; raw.raycastTarget = false;
+            var tr = s.textureRect;
+            raw.uvRect = new Rect(tr.x / s.texture.width, tr.y / s.texture.height, tr.width / s.texture.width, tr.height / s.texture.height);
+            return raw;
         }
 
         void SpawnHeart(int i)
@@ -1132,7 +1148,7 @@ namespace Aetherweave
             knob.anchorMin = knob.anchorMax = new Vector2(0.5f, 1); knob.pivot = new Vector2(0.5f, 0.5f);
             knob.sizeDelta = new Vector2(ks, ks); knob.anchoredPosition = new Vector2(0, 0);
             var ki = knob.GetComponent<Image>();
-            if (ki != null) { ki.sprite = UI.Circle; ki.color = new Color32(214, 160, 60, 255); var g = knob.GetComponent<UIGradient>(); if (g != null) Destroy(g); }
+            if (ki != null) { ki.color = new Color(0, 0, 0, 0.004f); var g = knob.GetComponent<UIGradient>(); if (g != null) Destroy(g); }   // only the sun shows (owner: no yellow square)
             var ktr = knob.Find(UI.TrimName); if (ktr != null) ktr.gameObject.SetActive(false);
             var sun = Relic.Sun(knob, ks + 14f, 0f);
             sun.SetAsFirstSibling();
@@ -1151,14 +1167,30 @@ namespace Aetherweave
         {
             if (AudioManager.I != null) AudioManager.I.Sfx("click");
             Haptics.Tick();
-            open = !open;
-            PlayerPrefs.SetInt(Key, open ? 1 : 0);
+            Set(!open, true);
+        }
+
+        /// <summary>Whether the player left the banners down (what the card restores when it unrolls).</summary>
+        public bool WantOpen { get { return PlayerPrefs.GetInt(Key, 1) == 1; } }
+        public bool IsOpen { get { return open; } }
+        /// <summary>The time a full roll takes, every strand included.</summary>
+        public float RollTime { get { return Dur + Stagger * strands.Count; } }
+
+        /// <summary>Rolls the banners up or down; remember = false when the card's crown does it (the player's choice stays).</summary>
+        public void Set(bool down, bool remember)
+        {
+            if (down == open) return;
+            open = down;
+            if (remember) PlayerPrefs.SetInt(Key, open ? 1 : 0);
             t = Settings.BatterySaver ? 9f : 0f;
             animating = true;
             swayT = 99f;
             foreach (var st in strands) st.swing.localEulerAngles = Vector3.zero;
             Apply();
         }
+
+        /// <summary>Straight to rolled up, no animation (the card starts rolled).</summary>
+        public void SnapUp() { open = false; t = 9f; animating = false; Apply(); }
 
         void Update()
         {
@@ -1233,7 +1265,8 @@ namespace Aetherweave
         RectTransform card, body, host;
         RectTransform[] pennants;
         RectTransform roll;
-        float fullH, hostY, rollH, t = 9f;
+        CardBanners banners;
+        float fullH, hostY, rollH, t = 9f, wait;
         bool rolled, animating;
 
         public void Setup(RectTransform cardRt, RectTransform bodyRt, RectTransform hostRt, RectTransform[] pen)
@@ -1251,6 +1284,8 @@ namespace Aetherweave
             roll.sizeDelta = new Vector2(rw, rollH);
             roll.SetSiblingIndex(body.GetSiblingIndex() + 1);   // over the body, under the crown and the menu
             rolled = PlayerPrefs.GetInt(Key, 0) == 1;
+            banners = host != null ? host.GetComponent<CardBanners>() : null;
+            if (rolled && banners != null) banners.SnapUp();
             Apply();
         }
 
@@ -1260,6 +1295,11 @@ namespace Aetherweave
             Haptics.Tick();
             rolled = !rolled;
             PlayerPrefs.SetInt(Key, rolled ? 1 : 0);
+            // owner, 23 Dec: the top sun rolls the whole thing up: the menu banners first, then the card; unrolling
+            // brings the card down, then the banners if the player had them down
+            wait = 0f;
+            if (rolled && banners != null && banners.IsOpen && !Settings.BatterySaver) { banners.Set(false, false); wait = banners.RollTime * 0.8f; }
+            else if (rolled && banners != null) banners.SnapUp();
             t = Settings.BatterySaver ? 9f : 0f;
             animating = true;
             Apply();
@@ -1268,8 +1308,14 @@ namespace Aetherweave
         void Update()
         {
             if (!animating) return;
-            t += Time.unscaledDeltaTime;
-            if (t >= Dur) animating = false;
+            float dt = Time.unscaledDeltaTime;
+            if (wait > 0f) { wait -= dt; return; }
+            t += dt;
+            if (t >= Dur)
+            {
+                animating = false;
+                if (!rolled && banners != null && banners.WantOpen) banners.Set(true, false);
+            }
             Apply();
         }
 
@@ -1282,8 +1328,14 @@ namespace Aetherweave
             card.sizeDelta = new Vector2(card.sizeDelta.x, h);
             roll.gameObject.SetActive(p > 0.001f);
             roll.anchoredPosition = new Vector2(0, 0);
-            // the menu hangs from under the scroll once it's up
-            if (host != null) host.anchoredPosition = new Vector2(host.anchoredPosition.x, hostY - rollH * 0.45f * p);
+            // the menu (already rolled up) and its knob tuck away into the scroll
+            if (host != null)
+            {
+                host.anchoredPosition = new Vector2(host.anchoredPosition.x, hostY);
+                var cg = host.GetComponent<CanvasGroup>(); if (cg == null) cg = host.gameObject.AddComponent<CanvasGroup>();
+                cg.alpha = 1f - Mathf.Clamp01(p * 2.5f);
+                cg.blocksRaycasts = cg.interactable = p < 0.05f;
+            }
             foreach (var pr in pennants)
             {
                 if (pr == null) continue;
