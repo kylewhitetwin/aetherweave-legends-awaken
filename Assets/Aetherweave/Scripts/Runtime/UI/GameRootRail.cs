@@ -163,8 +163,8 @@ namespace Aetherweave
             home.gameObject.AddComponent<PressedLook>();
             navButtons[ScreenId.Home] = home;
             // Events moved into the Story screen, a button at its top (owner, 23 Dec)
-            var navs = new[] { ScreenId.Campaign, ScreenId.Summon, ScreenId.Heroes, ScreenId.Armory, ScreenId.Shop };
-            var icons = new[] { "nav_campaign", "nav_summon", "nav_heroes", "shop_armory", "nav_shop" };
+            var navs = new[] { ScreenId.Campaign, ScreenId.Heroes, ScreenId.Armory, ScreenId.Summon, ScreenId.Shop };   // owner, 23 Dec: play, your team, then spending
+            var icons = new[] { "nav_campaign", "nav_heroes", "shop_armory", "nav_summon", "nav_shop" };
             for (int n = 0; n < navs.Length; n++)
             {
                 var sid = navs[n];
@@ -179,7 +179,7 @@ namespace Aetherweave
                 if (sid == ScreenId.Heroes)
                 {
                     heroesDot = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");
-                    UI.Place(heroesDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-20, -18), new Vector2(64, 64));   // owner, 23 Dec: four times the old size (was 16)
+                    UI.Place(heroesDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-16, -14), new Vector2(34, 34));   // owner, 23 Dec: the flat dot reads at this size (the ruby needed 64)
                     UI.Badge(heroesDot, false);
                     interactDot = UI.Image(b.transform, UI.Pink, UI.Heart, "Heart");
                     UI.Place(interactDot.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(20, -18), new Vector2(64, 64));   // owner, 23 Dec: as big as the red dot, on the top-left corner

@@ -267,8 +267,8 @@ namespace Aetherweave
             navButtons[ScreenId.Home] = home;
             // the Armory joined the tabs once the currencies became one slim strip (owner, 18 Dec)
             // Events moved into the Story screen, a button at its top (owner, 23 Dec)
-            var navs = new[] { ScreenId.Campaign, ScreenId.Summon, ScreenId.Heroes, ScreenId.Armory, ScreenId.Shop };
-            var icons = new[] { "nav_campaign", "nav_summon", "nav_heroes", "shop_armory", "nav_shop" };
+            var navs = new[] { ScreenId.Campaign, ScreenId.Heroes, ScreenId.Armory, ScreenId.Summon, ScreenId.Shop };   // owner, 23 Dec: play, your team, then spending
+            var icons = new[] { "nav_campaign", "nav_heroes", "shop_armory", "nav_summon", "nav_shop" };
             for (int n = 0; n < navs.Length; n++)
             {
                 var sid = navs[n];
