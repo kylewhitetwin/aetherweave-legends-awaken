@@ -37,7 +37,7 @@ namespace Aetherweave
                 if (bs != null && bs.hero != null && Game.BonusOpen(bs.hero) && !Game.BonusRead(bs.hero))
                 {
                     var hero = bs.hero;
-                    add("bonus", hero.ShortName + " has a free bonus story waiting. It's on his page, under Bond & Stories.", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, hero); });
+                    add("bonus", hero.ShortName + " has a free bonus story waiting. It's on his page, under Bonds.", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, hero); });
                     break;
                 }
 

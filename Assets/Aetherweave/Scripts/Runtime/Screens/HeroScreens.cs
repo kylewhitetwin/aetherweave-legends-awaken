@@ -513,55 +513,53 @@ namespace Aetherweave
             right.offsetMin = new Vector2(708, 20); right.offsetMax = new Vector2(-56, -30 - GameRoot.PillClear);
             UI.VLayout(right, 12);
             // level and stats sit in the top-right corner on every tab (PC and phone alike), the header beside them;
-            // the corner narrows on 16:9 screens and the tags wrap onto two rows when the header gets tight
+            // the corner narrows on 16:9 screens; a long name shrinks to keep the element and class boxes on its row
             float rightW = ScreenFit.Width - GameRoot.FrameLeft - 764f;   // the side rail (Layout Beta) takes its width from the screen
             cornerW = Mathf.Clamp(rightW * 0.42f, 440f, 580f);
             float headW = rightW - cornerW - 24f;
-            bool tight = headW < 900f;
             var head = UI.Node("Head", right);
             var hl = UI.VLayout(head, 12);
             hl.padding = new RectOffset(0, Mathf.RoundToInt(cornerW + 24), 0, 0);
             head.gameObject.AddComponent<LayoutElement>().minHeight = 290;
-            var nameRow = Widgets.Row(head, 70, 16);
-            UI.ElementIcon(nameRow, c.element, 60);
+            // the name row (owner-approved mockup, 23 Dec, "Hero page header mockups" board A): the name, then the element
+            // and class boxes side by side, each with its symbol; the favourite and lock buttons at the row's right end
+            var nameRow = Widgets.Row(head, 70, 12);
+            var hc = c;
             var nm = UI.Text(nameRow, c.displayName, 54, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(nm, Mathf.Min(own ? 760 : 1000, headW - (own ? 210 : 80)), 70);
-            // long names shrink to stay on one line
+            var elTag = UI.Tag(nameRow, ElementInfo.Name(c.element), HeroFilter.ElementColor(c.element));
+            HeroInfoPopups.Tappable(elTag, ElementInfo.Name(c.element), () => HeroInfoPopups.ShowElement(hc));
+            TagIcon(elTag, Game.DB != null ? Game.DB.ElementIcon(c.element) : null, ElementInfo.Name(c.element));
+            var classTag = UI.Tag(nameRow, ClassInfo.Name(c.Class), HeroFilter.ClassColor(ClassInfo.Archetype(c.Class)));
+            if (c.Class == Role.Specialist) classTag.text = HeroFilter.ClassMarkup(ClassInfo.Archetype(c.Class));
+            HeroInfoPopups.Tappable(classTag, ClassInfo.Name(c.Class), () => HeroInfoPopups.ShowClass(hc));
+            var clIcons = Game.DB != null ? Game.DB.personalityIcons : null;
+            int clIx = (int)ClassInfo.Archetype(c.Class);
+            TagIcon(classTag, clIcons != null && clIx < clIcons.Length ? clIcons[clIx] : null, ClassInfo.Name(c.Class));
+            // the name takes its own width, so the boxes sit right after it; a long name shrinks to leave them room
+            float boxesW = TagWidth(ElementInfo.Name(c.element)) + TagWidth(ClassInfo.Name(c.Class)) + 24f;
+            float maxNameW = Mathf.Max(200f, headW - boxesW - (own ? 2 * 64 + 36 : 12));
+            UI.Size(nm, Mathf.Min(nm.preferredWidth + 6f, maxNameW), 70);
             nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 28; nm.resizeTextMaxSize = nm.fontSize; nm.verticalOverflow = VerticalWrapMode.Truncate;
             if (own)
             {
+                var gap = UI.Node("Gap", nameRow); UI.Size(gap, 0, 10, 1);   // pushes the two buttons to the row's end
                 bool fav = HeroExtras.IsFavorite(c.id);
                 var fb = UI.Button(nameRow, null, () => { bool on = HeroExtras.ToggleFavorite(c.id); GameRoot.I.Toast(on ? c.ShortName + " is a favourite" : "Removed from favourites"); Rebuild(); }, fav ? BtnStyle.ChipOn : BtnStyle.Chip);
                 UI.Size(fb, 64, 60);
                 var hi = UI.HeartImage(fb.transform, fav);
                 UI.Place(hi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(34, 34));
-            }
-            // the title shares its row with the lock, which sits right under the favourite heart
-            float nmW = Mathf.Min(own ? 760 : 1000, headW - (own ? 210 : 80));
-            var titleRow = Widgets.Row(head, own ? 60 : 44, 0);
-            var title = UI.Text(titleRow, c.title, 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Italic);
-            UI.Size(title, own ? 60 + 16 + nmW + 16 : -1, own ? 60 : 44, own ? 0 : 1);
-            title.resizeTextForBestFit = true; title.resizeTextMinSize = 20; title.resizeTextMaxSize = 32; title.verticalOverflow = VerticalWrapMode.Truncate;
-            if (own)
-            {
                 bool lk = HeroExtras.IsLocked(c.id);
-                var lb = UI.Button(titleRow, null, () => { bool on = HeroExtras.ToggleLock(c.id); GameRoot.I.Toast(on ? "Locked: Auto team keeps " + c.ShortName + " in place" : "Unlocked"); Rebuild(); }, lk ? BtnStyle.ChipOn : BtnStyle.Chip);
+                var lb = UI.Button(nameRow, null, () => { bool on = HeroExtras.ToggleLock(c.id); GameRoot.I.Toast(on ? "Locked: Auto team keeps " + c.ShortName + " in place" : "Unlocked"); Rebuild(); }, lk ? BtnStyle.ChipOn : BtnStyle.Chip);
                 UI.Size(lb, 64, 60);
                 var li = UI.Image(lb.transform, lk ? Color.white : new Color(1, 1, 1, 0.45f), UI.LockIcon != null ? UI.LockIcon : UI.Diamond, "Lock");   // dim when unlocked
                 li.preserveAspect = true; li.raycastTarget = false;
                 UI.Place(li.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(36, 36));
             }
+            var title = UI.Text(head, c.title, 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Italic);
+            UI.Size(title, -1, 44);
+            title.resizeTextForBestFit = true; title.resizeTextMinSize = 20; title.resizeTextMaxSize = 32; title.verticalOverflow = VerticalWrapMode.Truncate;
+            // personality and Power share the next row; the signature weapon's name is left to the Equipment row (owner, 23 Dec)
             var tags = Widgets.Row(head, 38, 10);
-            // element and class in their icons' colours, as in the hero search bar
-            // element, class and personality open a pop-up that explains them (owner, 22 Dec 2026)
-            var hc = c;
-            var elTag = UI.Tag(tags, ElementInfo.Name(c.element), HeroFilter.ElementColor(c.element));
-            HeroInfoPopups.Tappable(elTag, ElementInfo.Name(c.element), () => HeroInfoPopups.ShowElement(hc));
-            var classTag = UI.Tag(tags, ClassInfo.Name(c.Class), HeroFilter.ClassColor(ClassInfo.Archetype(c.Class)));
-            if (c.Class == Role.Specialist) classTag.text = HeroFilter.ClassMarkup(ClassInfo.Archetype(c.Class));
-            HeroInfoPopups.Tappable(classTag, ClassInfo.Name(c.Class), () => HeroInfoPopups.ShowClass(hc));
-            HeroInfoPopups.Tappable(UI.Tag(tags, c.weapon), c.weapon, () => HeroInfoPopups.ShowWeapon(hc, Game.Owned(hc.id)));
-            if (tight) tags = Widgets.Row(head, 38, 10);
             UI.PersonalityIcon(tags, c.personality, 36);
             string persLabel = c.personality + " · " + PersonalityInfo.Describe(c.personality);
             HeroInfoPopups.Tappable(UI.Tag(tags, persLabel), persLabel, () => HeroInfoPopups.ShowPersonality(hc));
@@ -600,7 +598,22 @@ namespace Aetherweave
             }
         }
         float cornerW = 580;
-        static readonly string[] TabNames = { "Stats", "Ascend", "Skills", "Bond & Stories", "Costumes", "Profile" };
+
+        /// <summary>The width a tappable UI.Tag takes for this label (as HeroInfoPopups.Tappable sizes it), plus room for a symbol.</summary>
+        static float TagWidth(string label) { return Mathf.Max(60, label.Length * 10 + 30) + 22 + 32; }
+
+        /// <summary>Puts a symbol at the left end of a tappable tag and widens the tag to make room for it.</summary>
+        static void TagIcon(Text tag, Sprite icon, string label)
+        {
+            if (tag == null || icon == null) return;
+            var bg = tag.transform.parent as RectTransform;
+            var ic = UI.Image(bg, Color.white, icon, "Symbol");
+            ic.preserveAspect = true; ic.raycastTarget = false;
+            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(26, 26));
+            tag.rectTransform.offsetMin = new Vector2(12 + 30, tag.rectTransform.offsetMin.y);
+            UI.Size(bg.GetComponent<Image>(), TagWidth(label), 34);
+        }
+        static readonly string[] TabNames = { "Stats", "Ascend", "Skills", "Bonds", "Costumes", "Profile" };   // six equal tabs on one line (owner, 23 Dec: "Bond & Stories" wrapped)
 
         /// <summary>Redraws only the tab buttons and the tab's content, so the art (and its idle motion) carries on.</summary>
         void ShowTab()
@@ -613,7 +626,7 @@ namespace Aetherweave
             for (int i = 0; i < TabNames.Length; i++)
             {
                 int k = i;
-                UI.Size(UI.Button(tabsRow, TabNames[i], () => { if (tab == k) return; tab = k; ShowTab(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 22), i == 3 ? 196 : 148, 52);
+                UI.Size(UI.Button(tabsRow, TabNames[i], () => { if (tab == k) return; tab = k; ShowTab(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 22), 156, 52);
             }
             var h = Game.Owned(c.id);
             if (h != null) LodgeButton();
