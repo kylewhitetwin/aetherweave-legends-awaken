@@ -163,7 +163,8 @@ namespace Aetherweave
             string[] l;
             if (who == null || !LodgeLines.Match.TryGetValue(Game.Card(who.c.id), out l)) return "";
             who.hop = 0.8f;
-            return who.c.ShortName + ": \u201c" + l[k] + "\u201d ";
+            string line = LodgeLines.Gate(Game.Card(who.c.id), l[k]);   // owner, 24 Dec: no Bartholomew before he is freed
+            return line == "" ? "" : who.c.ShortName + ": \u201c" + line + "\u201d ";
         }
 
         static bool MatchHour() { int h = DateTime.Now.Hour; return h >= MatchFrom && h < MatchTo; }

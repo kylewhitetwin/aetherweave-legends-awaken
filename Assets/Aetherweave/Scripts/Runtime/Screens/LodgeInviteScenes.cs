@@ -4060,13 +4060,18 @@ namespace Aetherweave
 
         /// <summary>The story stage a scene waits for: scenes that speak of being bound and freed open only once
         /// that stage is cleared (Bartholomew 1-6, and Pip's scenes that name him; Lucien 2-6, Griff 3-3, Ishan 3-6, Marrek 4-3, Hildergrant 4-6, Brannoc 5-3). Null: no wait.</summary>
+        /// <summary>The stage that frees Bartholomew. REMINDER (owner, 24 Dec): Act 1 is gaining stages before the party leaves
+        /// the city, so this is no longer 1-6 once the new stages go in: set it to the stage that frees him when that
+        /// mission is written. Pip's scenes and lines that name Bartholomew wait for it too (LodgeLines.Gate).</summary>
+        public const string BartholomewFreed = "1-6";
+
         static string StoryNeed(string hero, string outing)
         {
             switch (hero + "/" + outing)
             {
-                case "bartholomew/stars": case "bartholomew/bath": case "bartholomew/room": return "1-6";
-                // owner, 24 Dec: Pip meets Bartholomew only when he is freed at 1-6, so the Pip scenes that speak of him wait too
-                case "pip/pip_loft": case "pip/tavern": case "pip/stars": case "pip/fav_pip": return "1-6";
+                case "bartholomew/stars": case "bartholomew/bath": case "bartholomew/room": return BartholomewFreed;
+                // owner, 24 Dec: Pip meets Bartholomew only when he is freed, so the Pip scenes that speak of him wait too
+                case "pip/pip_loft": case "pip/tavern": case "pip/stars": case "pip/fav_pip": return BartholomewFreed;
                 case "hildergrant/room": return "4-6";
                 case "lucien/bath": case "lucien/room": return "2-6";
                 case "ishan/bath": case "ishan/room": return "3-6";

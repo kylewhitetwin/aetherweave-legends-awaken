@@ -17,6 +17,15 @@ namespace Aetherweave
 
         static Line L(Emotion e, string t) { return new Line(e, t); }
 
+        /// <summary>A line that names Bartholomew waits until he is freed (owner, 24 Dec): before then Pip hasn't met him,
+        /// so it falls back to a line that names nobody.</summary>
+        public static string Gate(string hero, string line)
+        {
+            if (line == null || line.IndexOf("Bartholomew", System.StringComparison.Ordinal) < 0 || hero == "bartholomew") return line;
+            if (Game.Save != null && Game.Save.cleared.Contains(LodgeCityScreen.BartholomewFreed)) return line;
+            return hero == "pip" && line.StartsWith("I WON") ? "I WON! I'm telling everyone!" : "";
+        }
+
         /// <summary>Tezca's lines in his own room (evenings). Approved 20 Dec 2026.</summary>
         [NoAutoStaticsCleanup] public static readonly Line[] TezcaRoom =
         {
