@@ -54,8 +54,9 @@ namespace Aetherweave
         [TextArea(2, 3)] public string description;
         public bool inGachaPool = true;
 
-        public const int MaxAscension = 5;
-        public const float AscStep = 0.12f;
+        // owner, 23 Dec: +10 at +6% a rank (was +5 at +12%): the same +60% at the top, copies useful twice as long
+        public const int MaxAscension = 10;
+        public const float AscStep = 0.06f;
 
         public float Scale(int asc) { return 1f + AscStep * Mathf.Clamp(asc, 0, MaxAscension); }
         public int Atk(int asc) { return Mathf.RoundToInt(baseAtk * Scale(asc)); }

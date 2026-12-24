@@ -190,6 +190,8 @@ namespace Aetherweave
         public string homeBg = "";
         public DungeonSave dungeon = new DungeonSave();
         public int migrated;
+        /// <summary>1 once weapon ranks were doubled for the +10 cap (owner, 23 Dec; old +N became +2N, same power).</summary>
+        public int weaponScale;
         /// <summary>1 once gems were rescaled for the 100-gem summon (old balances x0.625).</summary>
         public int economy;
         /// <summary>Hearts collected today across every hero (the daily pool), and the day they count for.</summary>

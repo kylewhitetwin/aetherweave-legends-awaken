@@ -6,8 +6,8 @@ using UnityEngine.UI;
 namespace Aetherweave
 {
     /// <summary>
-    /// The Armory (Home menu): forge duplicate weapons into one (+1 a copy, up to +5), use Temper Stones as stand-in
-    /// duplicates, and meld extra copies into Forge Embers for the Armory shop. A 3-star stays 3-star at +5.
+    /// The Armory (Home menu): forge duplicate weapons into one (+1 a copy, up to +10), use Temper Stones as stand-in
+    /// duplicates, and meld extra copies into Forge Embers for the Armory shop. A 3-star stays 3-star at +10.
     /// Logic lives in <see cref="Weapons"/> (Progression.cs).
     /// </summary>
     public partial class ArmoryScreen : GameScreen
@@ -107,11 +107,11 @@ namespace Aetherweave
             low.anchorMin = new Vector2(0, 0); low.anchorMax = new Vector2(1, 0.5f);
             low.offsetMin = new Vector2(116, 10); low.offsetMax = new Vector2(-rightPad, 0);
             UI.HLayout(low, 10, 0, TextAnchor.MiddleLeft);
-            var pips = UI.Node("Pips", low); UI.HLayout(pips, 4, 0, TextAnchor.MiddleLeft); UI.Size(pips, WeaponData.MaxAscension * 20, 22);
+            var pips = UI.Node("Pips", low); UI.HLayout(pips, 4, 0, TextAnchor.MiddleLeft); UI.Size(pips, WeaponData.MaxAscension * 15, 22);
             for (int i = 0; i < WeaponData.MaxAscension; i++)
             {
                 var pip = UI.Image(pips, i < best.asc ? UI.GoldBright : new Color(0.3f, 0.25f, 0.2f, 1f), UI.Diamond, "Pip");
-                UI.Size(pip, 16, 16);
+                UI.Size(pip, 12, 12);
             }
             var info = UI.Text(low, "+" + best.asc + "   ·   " + copies + (copies == 1 ? " copy" : " copies"), 19, UI.Mute, TextAnchor.MiddleLeft);
             UI.Size(info, 150, 28);

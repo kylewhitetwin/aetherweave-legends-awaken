@@ -52,7 +52,7 @@ namespace Aetherweave
 
         public static SaveData NewSave()
         {
-            var s = new SaveData { staminaUtc = true, gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), migrated = SaveFormat, fangCrystals = 3, economy = EconomyVersion, tutorialVersion = Tutorial.Version };
+            var s = new SaveData { staminaUtc = true, weaponScale = 1, gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), migrated = SaveFormat, fangCrystals = 3, economy = EconomyVersion, tutorialVersion = Tutorial.Version };
             foreach (var c in DB.startingHeroes)
             {
                 if (c == null) continue;
@@ -90,6 +90,13 @@ namespace Aetherweave
             {
                 if (Save.staminaStamp > 0) Save.staminaStamp -= (DateTime.Now - DateTime.UtcNow).Ticks;
                 Save.staminaUtc = true;
+                changed = true;
+            }
+            // weapons now climb to +10 at half the step: double old ranks once, so every weapon keeps its power
+            if (Save.weaponScale < 1)
+            {
+                foreach (var w in Save.weapons) if (w != null) w.asc = Mathf.Min(WeaponData.MaxAscension, w.asc * 2);
+                Save.weaponScale = 1;
                 changed = true;
             }
             if (Save.economy < EconomyVersion)

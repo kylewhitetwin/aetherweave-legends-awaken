@@ -257,7 +257,7 @@ namespace Aetherweave
             return w;
         }
 
-        /// <summary>Adds a weapon: a duplicate ascends the copy you own (up to +5); otherwise a new copy. Returns a label.</summary>
+        /// <summary>Adds a weapon: a duplicate ascends the copy you own (up to the cap); otherwise a new copy. Returns a label.</summary>
         public static string Grant(WeaponData w)
         {
             if (w == null) return "";
@@ -301,7 +301,7 @@ namespace Aetherweave
         public static int Temper(int rarity) { var s = Game.Save; return rarity >= 5 ? s.temper5 : rarity == 4 ? s.temper4 : s.temper3; }
         static void AddTemper(int rarity, int n) { var s = Game.Save; if (rarity >= 5) s.temper5 += n; else if (rarity == 4) s.temper4 += n; else s.temper3 += n; }
 
-        /// <summary>Feeds a copy into a weapon: +1, plus any + the copy carried (up to +5).</summary>
+        /// <summary>Feeds a copy into a weapon: +1, plus any + the copy carried (up to +10).</summary>
         public static bool Forge(WeaponItem target, WeaponItem fodder)
         {
             if (target == null || fodder == null || target == fodder || target.id != fodder.id) return false;
@@ -341,7 +341,7 @@ namespace Aetherweave
             return e;
         }
 
-        /// <summary>Copies beyond what each weapon still needs to reach +5 (its best copy plus enough copies to forge it to max are kept; equipped ones are always kept).</summary>
+        /// <summary>Copies beyond what each weapon still needs to reach +10 (its best copy plus enough copies to forge it to max are kept; equipped ones are always kept).</summary>
         public static List<WeaponItem> Extras()
         {
             var l = new List<WeaponItem>();
