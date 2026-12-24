@@ -37,6 +37,11 @@ namespace Aetherweave
             var rf = typeof(HomeScreen).GetField("reaction", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
             var reaction = rf != null ? rf.GetValue(home) as CanvasGroup : null;
             Debug.Log("[HomeLab] companion " + (c != null ? c.id : "-") + " costume " + (h != null ? h.costume : -1) + " portrait '" + pn + "' face sprite " + (face != null) + " face texture " + (faceTex != null) + " reaction object " + (reaction != null));
+            var cut = portrait != null ? Resources.Load<Sprite>("HomeCutouts/" + pn) : null;
+            if (cut != null) Debug.Log("[HomeLab] cut-out texture " + cut.texture.width + "x" + cut.texture.height + " rect " + cut.rect + " textureRect " + cut.textureRect + " packed " + cut.packed);
+            if (face != null) Debug.Log("[HomeLab] face texture " + face.texture.width + "x" + face.texture.height + " rect " + face.rect + " textureRect " + face.textureRect);
+            var art = typeof(HomeScreen).GetField("companionArt", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(home) as UnityEngine.UI.RawImage;
+            if (art != null) Debug.Log("[HomeLab] shown uvRect " + art.uvRect + " size " + art.rectTransform.rect.size + " scale " + art.rectTransform.localScale);
             typeof(HomeScreen).GetMethod("Tap", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(home, null);
         }
 

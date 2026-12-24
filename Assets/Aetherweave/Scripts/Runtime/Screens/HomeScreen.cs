@@ -725,7 +725,9 @@ namespace Aetherweave
             var rt = UI.Node("Art", parent);
             var raw = rt.gameObject.AddComponent<RawImage>();
             raw.texture = s.texture; raw.color = tint; raw.raycastTarget = false;
-            var tr = s.textureRect;
+            // owner, 23 Dec ("a size issue between the two"): textureRect can be the sprite's trimmed rect (Kesh's cut-out came
+            // out 29% too wide next to his pleased face). rect is the whole picture, so every cut-out keeps its true shape.
+            var tr = s.packed ? s.textureRect : s.rect;
             raw.uvRect = new Rect(tr.x / s.texture.width, tr.y / s.texture.height, tr.width / s.texture.width, tr.height / s.texture.height);
             return raw;
         }
