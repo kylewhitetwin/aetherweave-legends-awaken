@@ -182,7 +182,7 @@ namespace Aetherweave
                     UI.Place(heroesDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-16, -14), new Vector2(34, 34));   // owner, 23 Dec: the flat dot reads at this size (the ruby needed 64)
                     UI.Badge(heroesDot, false);
                     interactDot = UI.Image(b.transform, UI.Pink, UI.Heart, "Heart");
-                    UI.Place(interactDot.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(20, -18), new Vector2(64, 64));   // owner, 23 Dec: as big as the red dot, on the top-left corner
+                    UI.Place(interactDot.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(16, -14), new Vector2(34, 34));   // owner, 23 Dec: as big as the red dot, on the top-left corner
                     UI.Badge(interactDot, true);
                 }
             }

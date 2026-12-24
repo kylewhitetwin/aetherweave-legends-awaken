@@ -1074,7 +1074,7 @@ namespace Aetherweave
                 txt.color = UI.Parchment;
                 if (txt.GetComponent<Outline>() == null) { var o = txt.gameObject.AddComponent<Outline>(); o.effectColor = new Color(0.15f, 0.02f, 0.01f, 0.95f); o.effectDistance = new Vector2(2, -2); }
             }
-            var dotArt = Art("banner_charm_dot");
+            var dotArt = UI.NotifDot != null ? UI.NotifDot : Art("banner_charm_dot");   // owner, 23 Dec: the flat red dot in its gold ring, as everywhere
             foreach (Transform ch in b)
             {
                 if (ch.name != "GemDot") continue;
@@ -1082,8 +1082,8 @@ namespace Aetherweave
                 if (di != null && dotArt != null) di.sprite = dotArt;
                 var drt = (RectTransform)ch;
                 drt.anchorMin = drt.anchorMax = new Vector2(0.5f, 1);
-                drt.anchoredPosition = new Vector2(charm * 0.36f, -charm * 0.14f);
-                drt.sizeDelta = new Vector2(charm * 0.32f, charm * 0.32f);
+                drt.anchoredPosition = new Vector2(charm * 0.38f, -charm * 0.14f);
+                drt.sizeDelta = new Vector2(charm * 0.42f, charm * 0.42f);   // bigger (was 0.32)
                 ch.SetAsLastSibling();
             }
         }
