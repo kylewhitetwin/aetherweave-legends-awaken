@@ -296,7 +296,9 @@ namespace Aetherweave
             // the pleased face, laid exactly over the portrait (same framing), hidden until a tap
             if (h.costume == 0)
             {
-                var face = Resources.Load<Sprite>("Reactions/" + c.id + "_pleased");
+                // named after the portrait (a shift form's portrait name can differ from its id), else the hero's id
+                var face = portrait != null ? Resources.Load<Sprite>("Reactions/" + portrait.name + "_pleased") : null;
+                if (face == null) face = Resources.Load<Sprite>("Reactions/" + c.id + "_pleased");
                 if (face != null)
                 {
                     var rx = cut != null ? CutoutArt(companionRt, face, c.GetTint(h.costume)) : UI.FadedArt(companionRt, face, c.GetTint(h.costume));
