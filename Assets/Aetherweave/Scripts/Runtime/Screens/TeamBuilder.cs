@@ -74,7 +74,7 @@ namespace Aetherweave
                 var fr = UI.Image(root.rectTransform, Color.white, frameArt, "Frame");
                 fr.raycastTarget = false;
                 fr.type = frameArt.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
-                if (frameArt.border.w > 0f) fr.pixelsPerUnitMultiplier = frameArt.border.w / 14f * (100f / frameArt.pixelsPerUnit);   // the corner art about 14 px on screen
+                if (frameArt.border.w > 0f) fr.pixelsPerUnitMultiplier = frameArt.border.w / 18f * (100f / frameArt.pixelsPerUnit);   // the corner art about 18 px on screen (band ~9 px)
                 UI.Fill(fr.rectTransform);
             }
             if (dim)
