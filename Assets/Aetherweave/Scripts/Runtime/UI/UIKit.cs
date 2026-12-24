@@ -140,7 +140,7 @@ namespace Aetherweave
             // the drawn sprites are made at run time; the editor destroys them when Play Mode stops, while static fields
             // (and loaded art) can survive into the next Play, so check a drawn one, not Rounded (which is now loaded art)
             if (White != null) return;
-            tiledSprites.Clear();
+            tiledSprites.Clear(); paintedRims.Clear();
             Rounded = SteppedRect(64, Step, 0);
             RoundedSmall = SteppedRect(48, StepSmall, 0);
             Pill = SteppedRect(32, StepChip, 0);
@@ -155,6 +155,10 @@ namespace Aetherweave
             TrimRounded = Slot("rim_large", TrimRounded);
             TrimSmall = Slot("rim_small", TrimSmall);
             TrimPill = Slot("rim_chip", TrimPill);
+            // owner, 23 Dec: Muse's painted carved borders replace the thin tinted ones wherever they're present
+            var pl = Slot("rim_large_painted", null); if (pl != null) { TrimRounded = pl; paintedRims.Add(pl); }
+            var ps = Slot("rim_small_painted", null); if (ps != null) { TrimSmall = ps; paintedRims.Add(ps); }
+            var pc = Slot("rim_chip_painted", null); if (pc != null) { TrimPill = pc; paintedRims.Add(pc); }
             InlayLarge = Slot("inlay_large", null);
             InlaySmall = Slot("inlay_small", null);
             Meander = Slot("meander", null, true);
@@ -334,6 +338,15 @@ namespace Aetherweave
         }
 
         /// <summary>The stepped trim sprite that matches a tablet sprite, or null if the sprite isn't a stepped tablet.</summary>
+        [AutoStaticsCleanup] static readonly System.Collections.Generic.HashSet<Sprite> paintedRims = new System.Collections.Generic.HashSet<Sprite>();
+
+        /// <summary>A trim colour on a painted border: the art's own gold shows, the asked colour only hints (selected
+        /// trims read a little brighter, plain ones a little warmer); its alpha still applies.</summary>
+        static Color PaintedTint(Color c)
+        {
+            return new Color(Mathf.Lerp(1f, c.r, 0.18f), Mathf.Lerp(1f, c.g, 0.18f), Mathf.Lerp(1f, c.b, 0.18f), c.a);
+        }
+
         public static Sprite TrimFor(Sprite s)
         {
             if (s == null) return null;
@@ -360,14 +373,14 @@ namespace Aetherweave
                 if (host.GetComponent<Mask>() != null) trim.transform.SetAsLastSibling();
                 else trim.transform.SetAsFirstSibling();
                 // jade inlays in the stepped corners of tablets and buttons (their own colours, never tinted)
-                var inlay = host.sprite == Rounded ? InlayLarge : host.sprite == RoundedSmall ? InlaySmall : null;
+                var inlay = paintedRims.Contains(sprite) ? null : host.sprite == Rounded ? InlayLarge : host.sprite == RoundedSmall ? InlaySmall : null;   // painted borders carry their own inlays
                 if (inlay != null)
                 {
                     var j = Image(trim.transform, Color.white, inlay, "AW_Inlay");
                     Fill(j.rectTransform);
                 }
             }
-            trim.color = c;
+            trim.color = paintedRims.Contains(trim.sprite) ? PaintedTint(c) : c;
             return trim;
         }
 
