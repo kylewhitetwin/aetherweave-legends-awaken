@@ -1498,6 +1498,41 @@
    "costumes": []
   },
   {
+   "id": "ollin",
+   "name": "Ollin",
+   "title": "Steward of the Guest Loft",
+   "rarity": 4,
+   "element": "arcane",
+   "role": "Tank",
+   "weapon": "Lacquered Serving Shield",
+   "personality": "Honorable",
+   "quote": "He worries about everything. That's why everyone gets home.",
+   "skillName": "Mind the Step!",
+   "skillType": "guard",
+   "ultName": "Everyone Inside!",
+   "ultType": "bulwark",
+   "limited": false,
+   "voicePitch": 1.1,
+   "formLabel": "Steward",
+   "formOrder": 0,
+   "tapLines": [
+    "The guest loft is aired, the water jar is full, and I checked the roof for scorpions. Twice.",
+    "Tezca says I worry too much. Tezca also jumped off the granary roof. So.",
+    "If you're hungry, say so. If you're not hungry, I'll bring something anyway.",
+    "I'm not brave. I just stand in front of people. It's different."
+   ],
+   "greetings": [
+    "Good morning, Weaver! Breakfast is warm, the floor is swept, and nothing is on fire yet.",
+    "Midday. Have you had water? Have some water.",
+    "The lamps are lit. I counted everyone back through the gate.",
+    "Bed. Now. I'll leave the lamp low and the door open a crack."
+   ],
+   "outfit": "#e8dcc0",
+   "outfit2": "#2f7a55",
+   "reach": "Melee",
+   "costumes": []
+  },
+  {
    "id": "kemmet",
    "name": "Kemmet Lastlight",
    "title": "Judge of the Final Hour",
@@ -11255,7 +11290,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "",
+     "speaker": "ollin",
      "name": "Ollin",
      "text": "Master Tezca! There you are! The whole palace has been... Oh. Oh my.",
      "choices": []
@@ -11269,7 +11304,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "",
+     "speaker": "ollin",
      "name": "Ollin",
      "text": "The guest loft? It can be ready. It will be ready. Give me a moment, master.",
      "choices": []
@@ -11283,7 +11318,7 @@
     },
     {
      "kind": "Say",
-     "speaker": "",
+     "speaker": "ollin",
      "name": "Ollin",
      "text": "I heard that, master.",
      "choices": []

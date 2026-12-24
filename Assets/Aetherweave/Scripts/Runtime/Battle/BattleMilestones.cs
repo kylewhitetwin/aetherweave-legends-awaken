@@ -16,6 +16,15 @@ namespace Aetherweave
     {
         /// <summary>Events from triggers outside an action (battle start); shown with the next action.</summary>
         readonly List<BattleEvent> pending = new List<BattleEvent>();
+        /// <summary>Young Ollin's Counted Twice: the ally who last dropped below 30% HP (his next Mind the Step! goes to him).</summary>
+        BattleUnit ollinMark;
+
+        /// <summary>Who young Ollin's Mind the Step! shields: the ally Counted Twice marked, else the one with the lowest HP.</summary>
+        BattleUnit OllinGuardTarget(BattleUnit u)
+        {
+            if (M(u, "ollin", 2) && ollinMark != null && !ollinMark.dead) { var m = ollinMark; ollinMark = null; return m; }
+            return MostHurt(u) ?? u;
+        }
 
         /// <summary>True when hero u is this hero and has milestone n (1-3) open.</summary>
         static bool M(BattleUnit u, string id, int n) { return u != null && u.isHero && u.hero != null && u.milestones >= n && u.hero.id == id; }
@@ -53,6 +62,15 @@ namespace Aetherweave
                     foreach (var a in heroes) if (!a.dead && !a.backRow) AddShield(t, a, a.maxHp * 0.1f, pending, null);
                     Pop(t, MilestoneBook.Of("garrick").passive, pending);
                 }
+            }
+            // young Ollin's Spare Blanket: the ally with the least HP starts with a small shield (10% of his max HP)
+            foreach (var t in heroes)
+            {
+                if (t.dead || !M(t, "ollin", 1)) continue;
+                BattleUnit low = null;
+                foreach (var a in heroes) if (!a.dead && (low == null || a.hp < low.hp)) low = a;
+                if (low != null) { AddShield(t, low, low.maxHp * 0.1f, pending, null); Pop(t, MilestoneBook.Of("ollin").passive, pending); }
+                break;
             }
             // the prince's Before Breakfast: the team starts with 10 energy
             foreach (var t in heroes)
@@ -242,6 +260,14 @@ namespace Aetherweave
             if (M(u, "lumen", 3)) foreach (var a in Allies(u)) if (a != u) GainEnergy(a, 10f);
             foreach (var l in heroes) if (l != u && !l.dead && u.isHero && M(l, "lumen", 2)) { GainEnergy(l, 15f); Pop(l, MilestoneBook.Of("lumen").passive, ev); }
             if (M(u, "hector", 3)) u.taunt += 1;                                   // Squire's Oath: 1 turn longer
+            if (M(u, "ollin", 3))
+                foreach (var a in Allies(u))
+                {
+                    // young Ollin's Room for One More: Everyone Inside! lifts one stat cut from each ally
+                    StatusEffect worst = null;
+                    foreach (var b in a.buffs) if (b.value < 0 && (worst == null || b.value < worst.value)) worst = b;
+                    if (worst != null) { a.buffs.Remove(worst); ev.Add(new BattleEvent { type = BattleEventType.Trait, source = u, target = a, text = "Cleansed" }); }
+                }
             if (M(u, "reyn", 3)) foreach (var f in Foes(u)) AddBuff(f, StatKind.ATK, -0.15f, ev, 2);
             if (M(u, "jasper", 3)) foreach (var a in Allies(u)) { Count("guard", a, 1, true); Count("guardAt", a, stamp, true); }   // the party takes 15% less damage for 1 turn
             if (M(u, "ozric", 3)) { foreach (var f in Foes(u)) AddBuff(f, StatKind.DEF, -0.2f, ev, 2); }
@@ -418,6 +444,8 @@ namespace Aetherweave
                 ev.Add(new BattleEvent { type = BattleEventType.Damage, source = t, target = a, amount = back, element = t.element });
                 if (a.hp <= 0) { a.dead = true; a.shield = 0; ev.Add(new BattleEvent { type = BattleEventType.Death, target = a }); MsOnKill(t, a, ev); }
             }
+            // young Ollin's Counted Twice: an ally dropping below 30% HP is the next one he shields
+            if (t.isHero && !t.dead && hpBefore >= t.maxHp * 0.3f && t.hp < t.maxHp * 0.3f && heroes.Exists(o => !o.dead && M(o, "ollin", 2))) ollinMark = t;
             if (t.isHero && !a.isHero && M(t, "durgan", 2) && t.gritStacks < 6)
             {
                 t.gritStacks++;

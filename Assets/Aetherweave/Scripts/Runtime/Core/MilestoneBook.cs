@@ -111,6 +111,11 @@ namespace Aetherweave
                 "Tail Slam also pushes the target's turn back.",
                 "+10% ATK for each enemy he defeats, up to 3.",
                 "Death Roll Fists: the first two hits always land on the same target." } } },
+            // young Ollin (owner-approved, 23 Dec)
+            { "ollin", new Entry { passive = "Spare Blanket", text = new[] {
+                "At the start of a battle, the ally with the lowest health gets a small shield.",
+                "When an ally drops below 30% health, Ollin's next Mind the Step! shields that ally, whoever is lowest.",
+                "Everyone Inside! also lifts one stat cut from each ally." } } },
             { "hector", new Entry { passive = "A Name and a Reason", text = new[] {
                 "While he taunts, the back row takes 15% less damage.",
                 "The first enemy to hit him each battle is slowed for 2 turns.",

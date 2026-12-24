@@ -88,7 +88,7 @@ namespace Aetherweave
             { "bartholomew", "milpa" }, { "thane", "milpa" }, { "hector", "milpa" }, { "corin", "milpa" },
             { "aurelian", "alegria" }, { "brannoc", "alegria" }, { "lumen", "alegria" }, { "pip", "alegria" }, { "jasper", "alegria" },
             { "kemmet", "atole" }, { "rowan", "atole" }, { "ishan", "atole" }, { "toma", "atole" },
-            { "tavi", "tamales" }, { "renzo", "milpa" }, { "nilo", "xocolatl" }, { "tzayul", "atole" }, { "breno", "chileatole" }, { "lanu", "metztea" }, { "pizo", "tamales" },
+            { "tavi", "tamales" }, { "renzo", "milpa" }, { "nilo", "xocolatl" }, { "tzayul", "atole" }, { "breno", "chileatole" }, { "lanu", "metztea" }, { "pizo", "tamales" }, { "ollin", "atole" },
         };
 
         public static bool IsFavourite(string heroId, string dish) { string f; return (Favourite.TryGetValue(heroId ?? "", out f) || Favourite.TryGetValue(Game.Card(heroId) ?? "", out f)) && f == dish; }
@@ -170,6 +170,8 @@ namespace Aetherweave
             m = M("20% chance his plot also gives a common seed"); m.commonSeed = 0.2f; h = M("15% chance of a common seed"); h.commonSeed = 0.15f; t["breno"] = T(m, h, false);
             m = Crops_("Metzxochitl +2", "metz"); m.yield = 2; h = M("Grow 15% faster at night"); h.nightSpeed = 0.15f; t["lanu"] = T(m, h, false);
             m = Crops_("Tule reeds and beans +1", "tule", "beans"); m.yield = 1; h = El("Tide crops +1", Element.Tide); h.yield = 1; t["pizo"] = T(m, h, false);
+            // young Ollin (23 Dec): the palace steward; keeps the store full
+            m = Crops_("Squash and beans +1", "squash", "beans"); m.yield = 1; h = El("Arcane crops +1", Element.Arcane); h.yield = 1; t["ollin"] = T(m, h, false);
             return t;
         }
 

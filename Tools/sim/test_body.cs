@@ -327,7 +327,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   var seen=new HashSet<string>(); bool uniq=true; foreach(var ct in Citizens.All){ if(!seen.Add(ct.key)||!seen.Add("n:"+ct.name)) uniq=false; }
   Check(uniq && Citizens.Lines(Citizens.Get("soldier_puma"),false).Length>0,"citizen keys and names are unique and everyone has something to say"); }
 { // recorded voice lines: 13 clips per hero, and the text that plays each one
-  var awaiting=new HashSet<string>{"kemmet","tavi","renzo","hector","nilo","tzayul","breno","lanu","pizo"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
+  var awaiting=new HashSet<string>{"kemmet","tavi","renzo","hector","nilo","tzayul","breno","lanu","pizo","ollin"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
   int missing=0; foreach(var id in CH.Keys) if(!awaiting.Contains(id) && !CH[id].unreleased && (string.IsNullOrEmpty(CH[id].formOf) || CH[id].adult)) foreach(var k in VoiceLines.Kinds) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/"+VoiceLines.Path(id,k)+".mp3")) missing++;
   Check(CH.Count>=29 && missing==0 && VoiceLines.Kinds.Length==6,"every hero has his 6 recorded lines ("+CH.Count+" heroes, "+missing+" missing; awaiting recording: "+string.Join(", ",awaiting)+")");
   { int retired=0; foreach(var dir in System.IO.Directory.GetDirectories("Assets/Aetherweave/Resources/Voice/Lines")) foreach(var k in new[]{"morning","afternoon","evening","night","tap3","tap4","hit"}) if(System.IO.File.Exists(dir+"/"+System.IO.Path.GetFileName(dir)+"_"+k+".mp3")) retired++;
@@ -774,6 +774,8 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(nl.buffs.Exists(b=>b.stat==StatKind.SPD&&Math.Abs(b.value-0.15f)<0.001f),"Nilo r2: +15% SPD at the start of the battle");
   nl.energy=cfg.ultimateCost; qnl.HeroAct(nl,ActionKind.Ultimate,null);
   Check(V(qnl,"durgan").buffs.Exists(b=>b.stat==StatKind.ATK&&Math.Abs(b.value-0.1f)<0.001f),"Nilo r3: The Noon Mural gives every ally +10% ATK");
+  // young Ollin (23 Dec): 4-star Arcane Guardian; Mind the Step! shields the ally with the least HP
+  Check(CH["ollin"].rarity==4 && CH["ollin"].element==Element.Arcane && CH["ollin"].Class==Role.Tank && CH["ollin"].skill.type==SkillType.Guard && CH["ollin"].ultimate.type==UltimateType.Bulwark && MilestoneBook.Of("ollin")!=null,"Ollin: 4-star Arcane Guardian with Guard and Bulwark");
   // Lanu and Pizo (23 Dec): Lanu plays dead once (untargetable until his next turn, then up at 20%); Pizo hits harder above half HP
   Check(CH["lanu"].rarity==3 && CH["lanu"].element==Element.Arcane && CH["lanu"].Class==Role.Afflictor && CH["lanu"].ultimate.type==UltimateType.Eclipse && MilestoneBook.Of("lanu")!=null && HeroProfiles.Get("lanu").age=="34","Lanu: 3-star Arcane Afflictor with an eclipse, milestones and profile");
   Check(CH["pizo"].rarity==4 && CH["pizo"].element==Element.Tide && CH["pizo"].Class==Role.DPS && CH["pizo"].skill.type==SkillType.Blast && CH["pizo"].ultimate.type==UltimateType.Nova && HeroProfiles.Get("pizo").age=="26","Pizo: 4-star Tide Striker who sweeps every enemy");

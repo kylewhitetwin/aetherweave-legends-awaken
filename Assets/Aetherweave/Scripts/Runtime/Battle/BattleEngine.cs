@@ -689,7 +689,11 @@ namespace Aetherweave
                 case SkillType.Guard:
                     u.taunt = cfg.buffTurns; u.tauntStamp = stamp;
                     ev.Add(new BattleEvent { type = BattleEventType.Taunt, source = u, target = u, effect = s.effect });
-                    AddShield(u, u, u.maxHp * p, ev, s.effect);
+                    {
+                        // young Ollin's Mind the Step! (owner-approved, 23 Dec): the shield goes to the ally with the least HP
+                        var shieldOn = u.hero != null && u.hero.id == "ollin" ? OllinGuardTarget(u) : u;
+                        AddShield(u, shieldOn, (shieldOn == u ? u.maxHp : shieldOn.maxHp) * p, ev, s.effect);
+                    }
                     break;
                 case SkillType.Heal:
                     foreach (var a in Allies(u)) Heal(u, a, a.maxHp * p + u.atk * cfg.healAtkRatio, ev, s.effect);
