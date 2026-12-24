@@ -828,6 +828,39 @@ namespace Aetherweave
             if (go != null) Destroy(go);
         }
 
+        /// <summary>One settings page: a scrolling list with a slim bar on the right (drag it, or swipe the list).</summary>
+        static RectTransform SettingsScrollPage(RectTransform holder)
+        {
+            var view = holder.gameObject.AddComponent<ScrollRect>();
+            var hit = holder.gameObject.AddComponent<Image>(); hit.color = new Color(0, 0, 0, 0);
+            var vp = UI.Fill(UI.Node("Viewport", holder));
+            // the ScrollRect narrows the viewport for the bar while the page is too long to fit
+            vp.gameObject.AddComponent<RectMask2D>();
+            var content = UI.Node("Content", vp);
+            content.anchorMin = new Vector2(0, 1); content.anchorMax = new Vector2(1, 1); content.pivot = new Vector2(0.5f, 1);
+            content.offsetMin = Vector2.zero; content.offsetMax = Vector2.zero;
+            UI.VLayout(content, 10, 0, TextAnchor.UpperLeft);
+            var fit = content.gameObject.AddComponent<ContentSizeFitter>(); fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            var track = UI.Image(holder, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.85f), UI.White, "ScrollBar");
+            track.rectTransform.anchorMin = new Vector2(1, 0); track.rectTransform.anchorMax = new Vector2(1, 1); track.rectTransform.pivot = new Vector2(1, 0.5f);
+            track.rectTransform.anchoredPosition = Vector2.zero; track.rectTransform.sizeDelta = new Vector2(22, 0);
+            var area = UI.Fill(UI.Node("Slide", track.transform));
+            var handle = UI.Image(area, UI.Sandstone, UI.White, "Handle");
+            UI.Fill(handle.rectTransform);
+            var bar = track.gameObject.AddComponent<Scrollbar>();
+            bar.direction = Scrollbar.Direction.BottomToTop;
+            bar.handleRect = handle.rectTransform; bar.targetGraphic = handle;
+            var cb = bar.colors; cb.highlightedColor = UI.GoldBright; cb.pressedColor = UI.GoldBright; cb.normalColor = Color.white; bar.colors = cb;
+
+            view.viewport = vp; view.content = content; view.horizontal = false; view.vertical = true;
+            view.movementType = ScrollRect.MovementType.Clamped; view.scrollSensitivity = 40;
+            view.verticalScrollbar = bar;
+            view.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHideAndExpandViewport;
+            view.verticalScrollbarSpacing = 12;
+            return content;
+        }
+
         public void ShowSoundSettings() { ShowSettings(); }
 
         /// <summary>Settings: sound, display, feedback, notifications and save backups. Opened from the gear in the top bar.</summary>
@@ -856,10 +889,12 @@ namespace Aetherweave
             var pagesNode = UI.Node("Pages", body); UI.Size(pagesNode, 1090, pageH);
             string[] names = { "Sound", "Display", "Game", "3D Lodge", "Save data" };
             var pages = new RectTransform[names.Length];
+            var holders = new RectTransform[names.Length];
             for (int i = 0; i < names.Length; i++)
             {
-                pages[i] = UI.Fill(UI.Node(names[i], pagesNode));
-                UI.VLayout(pages[i], 10, 0, TextAnchor.UpperLeft);
+                // owner, 23 Dec: the Game page grew past the panel and Test mode went out of reach. Each page now scrolls, with a bar.
+                holders[i] = UI.Fill(UI.Node(names[i], pagesNode));
+                pages[i] = SettingsScrollPage(holders[i]);
             }
 
             // Sound
@@ -946,7 +981,7 @@ namespace Aetherweave
             Action<int> show = null;
             show = sel =>
             {
-                for (int i = 0; i < pages.Length; i++) pages[i].gameObject.SetActive(i == sel);
+                for (int i = 0; i < holders.Length; i++) holders[i].gameObject.SetActive(i == sel);
                 for (int i = tabs.childCount - 1; i >= 0; i--) { var c = tabs.GetChild(i).gameObject; c.SetActive(false); Destroy(c); }
                 for (int i = 0; i < names.Length; i++)
                 {
