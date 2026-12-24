@@ -108,6 +108,10 @@ namespace Aetherweave
             new Outing { id = "lanu_garden", name = "Moonflowers with Lanu", place = "The Night Garden", bondNeeded = 3, nightOnly = true, you = new Vector3(-15.6f, 0f, 3.6f), youFace = 35f, him = new Vector3(-14.6f, 0f, 5.0f), hisFace = 215f },
             // the reed shallows on the west canal's east bank with Pizo, beside the pier where he fishes, at dawn (owner-approved 23 Dec, "Pizo's bond scenes: draft for approval")
             new Outing { id = "pizo_reeds", name = "Low water with Pizo", place = "The Reed Shallows", bondNeeded = 3, dawnOnly = true, you = new Vector3(-29.0f, 0f, 9.0f), youFace = 337f, him = new Vector3(-29.6f, 0f, 10.4f), hisFace = 157f },
+            // spear sparring at dawn on the Great Ball Court with Xico (owner-approved 24 Dec, "Xico and Ari: Lodge and bond scenes, draft for approval")
+            new Outing { id = "xico_court", name = "Dawn sparring with Xico", place = "The Great Ball Court", bondNeeded = 3, dawnOnly = true, you = new Vector3(39f, 0.03f, -80.6f), youFace = 180f, him = new Vector3(39f, 0.03f, -83.4f), hisFace = 0f },
+            // rowing a racing canoe down the reach with Ari, his crew of one (same draft); Hector's racing canoe on the west canal
+            new Outing { id = "ari_reach", name = "Rowing the reach with Ari", place = "The Racing Reach", bondNeeded = 3, dayOnly = true, boat = true, you = new Vector3(-33f, -1.45f, -20.05f), youFace = 180f, him = new Vector3(-33f, -1.45f, -21.95f), hisFace = 0f },
             // the last hour on the palace roof over the west wing with Kemmet (owner-approved 23 Dec, "Kemmet's bond scenes: draft for approval")
             new Outing { id = "kemmet_roof", name = "The last hour with Kemmet", place = "The Palace Roof", bondNeeded = 3, nightOnly = true, you = new Vector3(-15.0f, 12f, 27.0f), youFace = 160f, him = new Vector3(-13.6f, 12f, 27.8f), hisFace = 200f },
             new Outing { id = "pip_loft", name = "Bedtime at Pip's loft", place = "Pip's Loft", bondNeeded = 3, nightOnly = true, you = new Vector3(39.4f, LoftY, -36.2f), youFace = 235f, him = new Vector3(37.4f, LoftY, -37.2f), hisFace = 55f },

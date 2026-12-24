@@ -2474,7 +2474,9 @@ namespace Aetherweave
                 case "elden": return new SpotDef(-32.6f, 0f, -60.4f, 180f, 0.3f);              // the Scroll Archive by the plaza, inside the door (the temple's ledges are closed off since the stair got its side walls; 23 Dec check)
                 case "ishan": return new SpotDef(3f, TempleTop, -83f, 180f, 0.6f);             // in the Sunwheel room
                 case "noct": return new SpotDef(13f, 0f, -51f, -90f, 0.6f);                    // the plaza east of the temple stair (the ledges are closed off; 23 Dec check)
-                case "nilo": return new SpotDef(23.4f, 0f, -50.0f, 180f, 0.8f);               // at the foot of his Dawn Mural on the temple's lowest wall
+                case "nilo": return new SpotDef(23.4f, 0f, -50.0f, 180f, 0.8f);
+                case "xico": return new SpotDef(36.5f, 0f, -82f, 90f, 0.6f);                 // spear drills along the Great Ball Court's wall (owner-approved 24 Dec)
+                case "ari": return new SpotDef(-29.0f, 0f, -18.5f, -90f, 0.5f);              // on the bank of the Racing Reach, watching the water (owner-approved 24 Dec)               // at the foot of his Dawn Mural on the temple's lowest wall
                 case "tzayul": return new SpotDef(5.0f, 0f, -51.2f, 0f, 0.8f);                // practising proclamations at the foot of the temple steps (was inside the stair, 23 Dec check)
                 // the market
                 case "hildergrant": return new SpotDef(27f, 0f, -22.3f, 180f, 0.4f);     // at the dice table
@@ -2511,7 +2513,7 @@ namespace Aetherweave
                 case "tezca": return 0.86f;
                 case "rowan": case "lumen": case "jasper": return 0.92f;
                 case "brannoc": return 1.18f;
-                case "durgan": case "garrick": case "bram": return 1.12f;
+                case "durgan": case "garrick": case "bram": case "ari": return 1.12f;   // Ari: huge and stocky (owner, 24 Dec)
                 case "thane": case "bartholomew": return 1.08f;
             }
             return 1f;
