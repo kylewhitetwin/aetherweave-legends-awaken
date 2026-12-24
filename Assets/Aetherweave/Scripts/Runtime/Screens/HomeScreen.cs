@@ -723,7 +723,7 @@ namespace Aetherweave
         }
 
         /// <summary>A cut-out sprite as a RawImage (the companion field's type), its own part of the texture.</summary>
-        static RawImage CutoutArt(Transform parent, Sprite s, Color tint)
+        internal static RawImage CutoutArt(Transform parent, Sprite s, Color tint)
         {
             var rt = UI.Node("Art", parent);
             var raw = rt.gameObject.AddComponent<RawImage>();

@@ -635,4 +635,7 @@ Sweep (owner, 21 Dec, "look for bugs and tighten"): dates written and read in in
 - 23 Dec: new wide First Light art (2048x668); the beginner banner box now takes the picture's shape (HeightFromWidth in SummonScreen.cs) so all five heroes show.
 - 23 Dec: Settings pages use the carved FastScroll bar (as on the hero lists) instead of the plain Unity Scrollbar; rows padded 38 px (phone 46) on the right.
 - 23 Dec: Build Team formation bar: everything 28 px inside the carved border; Power + formation on the left, Auto/Clear/Presets/? pinned right, one row height.
-- 23 Dec: summon pity tablet uses the thin trim (the carved border covered its lines); padding 20/18.
+- 23 Dec: summon pity tablet taller (118, carved border kept, padding 34/32/22/20); its row on the hero and forge banners is 118 tall.
+- 23 Dec: shopkeeper hops (HappyHop.cs, the home companion's bounce curve) after any purchase, sale or trade in the shop (36 px), and a small hop (22) when tapped.
+- 23 Dec: shop keeper uses his home cut-out (HomeCutouts) when there is one, and his pleased face swaps in for 1.6 s with each hop (HappyHop.face/body); HomeScreen.CutoutArt is internal now.
+- 23 Dec: Pizo's new side profiles (owner's sheet); busts cropped at his belt line (the trident hung below it) so he sits on the mini card's name strip instead of floating.
