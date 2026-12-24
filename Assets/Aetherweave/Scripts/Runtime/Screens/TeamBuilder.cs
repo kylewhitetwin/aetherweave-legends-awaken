@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace Aetherweave
 {
     /// <summary>
-    /// Build Team's mini hero cards (owner, 23 Dec): the hero's left-facing bust (Resources/Sides/&lt;id&gt;_bust_l, else his
+    /// Build Team's mini hero cards (owner, 23 Dec): the hero's right-facing bust (Resources/Sides/&lt;id&gt;_bust_r, else his
     /// portrait) over a backdrop in his element's colour, element and class stacked top-left, a slim name strip with his
     /// level, and a rim in his rarity colour. Many fit on screen; they are dragged onto the formation slots.
     /// </summary>
@@ -17,27 +17,32 @@ namespace Aetherweave
         {
             var owned = Game.Owned(c.id);
             var ec = ElementInfo.Color(c.element);
-            var root = UI.Image(parent, new Color(ec.r * 0.3f, ec.g * 0.3f, ec.b * 0.3f, 1f), UI.White, "Mini_" + c.id);
+            // the rarity rim is the card itself; everything else sits 3 px inside it, clipped
+            var root = UI.Image(parent, UI.RarityColor(c.rarity), UI.White, "Mini_" + c.id);
             root.raycastTarget = true;
-            var rt = root.rectTransform;
-            rt.sizeDelta = new Vector2(w, h);
-            root.gameObject.AddComponent<RectMask2D>();
+            root.rectTransform.sizeDelta = new Vector2(w, h);
+            var inner = UI.Image(root.rectTransform, new Color(ec.r * 0.3f, ec.g * 0.3f, ec.b * 0.3f, 1f), UI.White, "Inner");
+            inner.raycastTarget = false;
+            var rt = inner.rectTransform;
+            UI.Fill(rt, 3, 3, 3, 3);
+            inner.gameObject.AddComponent<RectMask2D>();
+            w -= 6; h -= 6;
             // a soft glow behind the bust
             var glow = UI.Image(rt, new Color(ec.r, ec.g, ec.b, 0.35f), UI.Soft, "Glow");
             glow.raycastTarget = false;
             UI.Place(glow.rectTransform, new Vector2(0.5f, 0.62f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(w * 1.4f, w * 1.4f));
             int costume = owned != null ? owned.costume : 0;
-            var bust = Resources.Load<Sprite>("Sides/" + c.id + "_bust_l");
+            var bust = Resources.Load<Sprite>("Sides/" + c.id + "_bust_r");   // owner, 23 Dec: facing right
             var art = UI.Image(rt, c.GetTint(costume), bust != null ? bust : c.GetPortrait(costume), "Bust");
             art.raycastTarget = false; art.preserveAspect = true;
             var sp = art.sprite;
-            float aw = w * (bust != null ? 1.25f : 1.05f);
+            float aw = w * (bust != null ? 1.1f : 1.05f);
             float ah = sp != null ? aw * sp.rect.height / Mathf.Max(1f, sp.rect.width) : h;
             var art_rt = art.rectTransform;
-            art_rt.anchorMin = art_rt.anchorMax = new Vector2(0, 1); art_rt.pivot = new Vector2(0, 1);
+            art_rt.anchorMin = art_rt.anchorMax = new Vector2(1, 1); art_rt.pivot = new Vector2(1, 1);
             art_rt.sizeDelta = new Vector2(aw, ah);
-            // head and shoulders: a left-facing bust's face sits left of centre, about a third down
-            art_rt.anchoredPosition = bust != null ? new Vector2(-w * 0.1f, ah * 0.06f) : new Vector2(-w * 0.025f, 0);
+            // head and shoulders: a right-facing bust's face sits right of centre, about a third down
+            art_rt.anchoredPosition = bust != null ? new Vector2(-w * 0.04f, ah * 0.04f) : new Vector2(w * 0.025f, 0);   // the whole muzzle inside the card
             // element above class, top-left
             float ic = Mathf.Round(w * 0.2f);
             var el = UI.ElementIcon(rt, c.element, ic); el.raycastTarget = false;
@@ -55,15 +60,21 @@ namespace Aetherweave
             nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 9; nm.resizeTextMaxSize = nm.fontSize;
             if (owned != null)
             {
-                var lv = UI.Text(srt, "Lv " + owned.level, Mathf.RoundToInt(h * 0.08f), UI.Mute, TextAnchor.LowerCenter, false, FontStyle.Bold);
+                var lv = UI.Text(srt, "Lv " + owned.level, Mathf.RoundToInt(h * 0.095f), UI.GoldLight, TextAnchor.LowerCenter, false, FontStyle.Bold);
                 lv.rectTransform.anchorMin = new Vector2(0, 0); lv.rectTransform.anchorMax = new Vector2(1, 0.45f);
                 lv.rectTransform.offsetMin = lv.rectTransform.offsetMax = Vector2.zero;
             }
-            // the rarity rim
-            var rim = UI.Image(rt, new Color(0, 0, 0, 0.004f), UI.White, "Rim");
-            rim.raycastTarget = false; UI.Fill(rim.rectTransform);
-            var ol = rim.gameObject.AddComponent<Outline>(); ol.effectColor = UI.RarityColor(c.rarity); ol.effectDistance = new Vector2(2.5f, -2.5f);
-            var ol2 = rim.gameObject.AddComponent<Outline>(); ol2.effectColor = UI.RarityColor(c.rarity); ol2.effectDistance = new Vector2(-2.5f, 2.5f);
+            // Muse's carved mini-card frame for this rarity (Resources/Rail/minicard_frame_<3|4|5>), laid over the edge when present
+            var frameArt = Resources.Load<Sprite>("Rail/minicard_frame_" + Mathf.Clamp(c.rarity, 3, 5));
+            if (frameArt != null)
+            {
+                root.color = new Color(0.05f, 0.04f, 0.035f, 1f);
+                var fr = UI.Image(root.rectTransform, Color.white, frameArt, "Frame");
+                fr.raycastTarget = false;
+                fr.type = frameArt.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+                if (frameArt.border.w > 0f) fr.pixelsPerUnitMultiplier = frameArt.border.w / 14f * (100f / frameArt.pixelsPerUnit);   // the corner art about 14 px on screen
+                UI.Fill(fr.rectTransform);
+            }
             if (dim)
             {
                 var d = UI.Image(rt, new Color(0, 0, 0, 0.5f), UI.White, "InTeam"); d.raycastTarget = false; UI.Fill(d.rectTransform);

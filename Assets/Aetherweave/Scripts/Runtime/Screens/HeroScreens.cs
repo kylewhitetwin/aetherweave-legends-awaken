@@ -1595,8 +1595,8 @@ namespace Aetherweave
 
             // ---- the formation bar
             var bar = UI.Panel(header);
-            float slotW = phone ? 128 : 112, slotH = phone ? 152 : 134;
-            UI.Size(bar, -1, slotH + 104);
+            float slotW = phone ? 168 : 150, slotH = phone ? 200 : 178;
+            UI.Size(bar, -1, slotH + 112);
             var top = UI.Node("Top", bar.transform);
             UI.Place(top, new Vector2(0, 1), new Vector2(0, 1), new Vector2(18, -10), new Vector2(1700, 56));
             UI.HLayout(top, 12, 0, TextAnchor.MiddleLeft);
@@ -1612,7 +1612,7 @@ namespace Aetherweave
             var curForm = Game.Formation;
             HeroInfoPopups.TapArea(fd, () => HeroInfoPopups.ShowFormation(curForm));
             TutorialCoach.Mark("team_formation", fd);
-            var autoB = UI.Button(top, "Auto", () => { Game.AutoTeam(); AudioManager.I.Sfx("buff"); GameRoot.I.Toast("Strongest team set · Power " + Game.TeamPower().ToString("N0")); Rebuild(); }, BtnStyle.Gold, 22);
+            var autoB = UI.Button(top, "Auto", () => { Game.AutoTeam(); AudioManager.I.Sfx("buff"); GameRoot.I.Toast("Strongest team set · Power " + Game.TeamPower().ToString("N0")); Rebuild(); }, BtnStyle.Banner, 22);
             UI.Size(autoB, 110, 48);
             TutorialCoach.Mark("team_auto", autoB);
             UI.Size(UI.Button(top, "Clear", () => { for (int i = 0; i < Game.Save.team.Count; i++) Game.Save.team[i] = ""; Game.Commit(); Rebuild(); }, BtnStyle.Dark, 20), 100, 48);
@@ -1624,7 +1624,7 @@ namespace Aetherweave
             // the slots: back row on the left, front row on the right (nearest the enemy, as in battle)
             int frontN = BattleConfig.FrontCount(Game.Formation);
             var slots = UI.Node("Slots", bar.transform);
-            UI.Place(slots, new Vector2(0, 0), new Vector2(0, 0), new Vector2(18, 12), new Vector2(1700, slotH + 26));
+            UI.Place(slots, new Vector2(0, 0), new Vector2(0, 0), new Vector2(18, 12), new Vector2(1700, slotH + 32));
             var order = new List<int>();
             for (int i = frontN; i < 5; i++) order.Add(i);
             for (int i = 0; i < frontN; i++) order.Add(i);
@@ -1637,8 +1637,8 @@ namespace Aetherweave
                 if (n == 5 - frontN) x += 36;   // a gap between the rows
                 if (n == 0 || n == 5 - frontN)
                 {
-                    var lab = UI.Text(slots, front ? "<b>Front</b> <size=15><color=#cbb99e>hit more · melee reach</color></size>" : "<b>Back</b> <size=15><color=#cbb99e>hit less</color></size>", 19, front ? UI.Gold : UI.Parchment, TextAnchor.LowerLeft);
-                    UI.Place(lab.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(x, 0), new Vector2(360, 24));
+                    var lab = UI.Text(slots, front ? "<b>Front row</b>  <size=18><color=#cbb99e>hit more · melee reach</color></size>" : "<b>Back row</b>  <size=18><color=#cbb99e>hit less</color></size>", 24, front ? UI.Gold : UI.Parchment, TextAnchor.LowerLeft);
+                    UI.Place(lab.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(x, 0), new Vector2(420, 30));
                     if (front) TutorialCoach.Mark("team_front", lab);
                 }
                 var cell = UI.Image(slots, new Color(0, 0, 0, 0.35f), UI.White, "Slot" + i);
@@ -1673,7 +1673,7 @@ namespace Aetherweave
             // what the team brings: elements (with their bonus) and classes
             var res = Game.Resonance(Game.Team());
             var sum = UI.Node("Summary", slots);
-            UI.Place(sum, new Vector2(0, 0), new Vector2(0, 0), new Vector2(x + 24, 0), new Vector2(560, slotH));
+            UI.Place(sum, new Vector2(0, 0), new Vector2(0, 0), new Vector2(x + 40, 0), new Vector2(560, slotH));
             UI.VLayout(sum, 6, 0, TextAnchor.MiddleLeft);
             var er = UI.Node("Elements", sum); UI.Size(er, 560, 40); UI.HLayout(er, 10, 0, TextAnchor.MiddleLeft);
             TutorialCoach.Mark("team_elements", er);
@@ -1689,7 +1689,7 @@ namespace Aetherweave
             foreach (var tm in Game.Team()) if (tm != null) { string cn = ClassInfo.Name(tm.Class); int cnt; classes.TryGetValue(cn, out cnt); classes[cn] = cnt + 1; }
             var parts = new List<string>();
             foreach (var kv in classes) parts.Add(kv.Value + " " + kv.Key + (kv.Value > 1 ? "s" : ""));
-            var cl = UI.Text(sum, parts.Count > 0 ? string.Join(" · ", parts.ToArray()) : "Hold a hero below and drop him on a slot.", 19, UI.Mute, TextAnchor.MiddleLeft);
+            var cl = UI.Text(sum, parts.Count > 0 ? string.Join(" · ", parts.ToArray()) : "Hold a hero below and drop him on a slot.", 22, UI.Ink, TextAnchor.MiddleLeft);
             UI.Size(cl, 560, 30);
 
             // ---- the filter strip: one line; Filters opens the full panel
@@ -1708,7 +1708,9 @@ namespace Aetherweave
             foreach (var oc in Game.OwnedCharacters()) if (HeroFilter.Match(oc, false)) owned.Add(oc);
             owned.Sort(HeroFilter.Compare);
             float mw = phone ? 132 : 116, mh = phone ? 158 : 140;
-            var grid = Widgets.GridOf(content, new Vector2(mw, mh), owned.Count, Mathf.Max(1700f, ScreenFit.Width - 120f));
+            // as wide as the space really is (the left rail and the sun bar take their share), so no column runs off the edge
+            float avail = root.rect.width > 100f ? root.rect.width - 60f - 40f : ScreenFit.Width - 320f;
+            var grid = Widgets.GridOf(content, new Vector2(mw, mh), owned.Count, avail);
             FastScroll.Add(content, HeroFilter.ScrollLabel(grid, owned));
             foreach (var c in owned)
             {
