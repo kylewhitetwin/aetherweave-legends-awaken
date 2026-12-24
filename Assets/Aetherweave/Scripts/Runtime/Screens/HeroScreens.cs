@@ -109,7 +109,8 @@ namespace Aetherweave
             }
             if (ownedToggle) { Gap(r1); UI.IconChip(r1, null, Color.white, "Owned only", ownedOnly, () => { ownedOnly = !ownedOnly; rebuild(); }, 170); }
             // hidden until Act 2: before then the chip isn't drawn at all
-            if (ownedToggle && Game.Act2Started) { bool on = ShowShift; UI.IconChip(r1, null, Color.white, "Show shift", on, () => { ShowShift = !on; rebuild(); }, 170); }
+            // the Heroes list and Build Team share the setting (owner, 23 Dec: Build Team gets it too)
+            if (Game.Act2Started) { bool on = ShowShift; UI.IconChip(r1, null, Color.white, "Show shift", on, () => { ShowShift = !on; rebuild(); }, 170); }
 
             float sq = phone ? 72 : 60;   // the icon chips are square
             var r2 = FilterRow(panel.transform, "Element", rowH);
@@ -1720,7 +1721,12 @@ namespace Aetherweave
             var view = content.GetComponentInParent<ScrollRect>().GetComponent<RectTransform>();
             view.gameObject.AddComponent<PinBelow>().header = header;
             var owned = new List<CharacterData>();
-            foreach (var oc in Game.OwnedCharacters()) if (HeroFilter.Match(oc, false)) owned.Add(oc);
+            if (HeroFilter.ShowShift)
+            {
+                // Show shift: every owned form gets its own card (only after Act 1, like the Heroes list)
+                foreach (var hs in Game.Save.heroes) { var oc = Game.DB.Character(hs.id); if (oc != null && HeroFilter.Match(oc, false)) owned.Add(oc); }
+            }
+            else foreach (var oc in Game.OwnedCharacters()) if (HeroFilter.Match(oc, false)) owned.Add(oc);
             owned.Sort(HeroFilter.Compare);
             float mw = phone ? 132 : 116, mh = phone ? 158 : 140;
             // as wide as the space really is (the left rail and the sun bar take their share), so no column runs off the edge
@@ -1777,11 +1783,32 @@ namespace Aetherweave
             int already = team.IndexOf(id);
             if (from < 0 && already >= 0) from = already;   // he's in the team already: a move
             if (from >= 0) { var o = team[to]; team[to] = team[from]; team[from] = o; }   // swap the two slots
-            else team[to] = id;                                                          // into the slot (whoever was there goes back to the list)
+            else { team[to] = id; DropOtherForms(team, id, to); }                       // into the slot (whoever was there goes back to the list)
             Game.Commit();
             Haptics.Tick();
             AudioManager.I.Sfx("click");
             Rebuild();
+        }
+
+        /// <summary>The slot (other than skip) holding another form of the same hero as id, or -1. With Show shift on,
+        /// two forms of one hero can't both be in the team.</summary>
+        static int OtherFormSlot(List<string> team, string id, int skip)
+        {
+            var c = Game.DB.Character(id);
+            if (c == null) return -1;
+            for (int k = 0; k < team.Count; k++)
+            {
+                if (k == skip || string.IsNullOrEmpty(team[k]) || team[k] == id) continue;
+                var o = Game.DB.Character(team[k]);
+                if (o != null && o.FormGroup == c.FormGroup) return k;
+            }
+            return -1;
+        }
+
+        static void DropOtherForms(List<string> team, string id, int keep)
+        {
+            int k;
+            while ((k = OtherFormSlot(team, id, keep)) >= 0) team[k] = "";
         }
 
         static void OpenDetail(CharacterData c)
@@ -1860,7 +1887,9 @@ namespace Aetherweave
         {
             var team = Game.Save.team;
             int i = team.IndexOf(c.id);
+            int sibling = OtherFormSlot(team, c.id, -1);
             if (i >= 0) team[i] = "";
+            else if (sibling >= 0) team[sibling] = c.id;   // another form of his is in the team: this form takes his slot
             else
             {
                 int j = team.IndexOf("");
