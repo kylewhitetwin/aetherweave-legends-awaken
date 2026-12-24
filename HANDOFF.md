@@ -646,3 +646,4 @@ Sweep (owner, 21 Dec, "look for bugs and tighten"): dates written and read in in
 - 23 Dec: Lodge hero panel (InteractScreens) starts under the currency pill (PillClear): the Lodge/arrow buttons were covered.
 - 23 Dec: UI.AddScrollBar now adds the carved FastScroll bar (hero page tabs) instead of a plain Unity Scrollbar.
 - 23 Dec: Skills tab: reach/status chips moved under the description (left column foot); Level up + cost centred on the right; cards 170 tall.
+- 23 Dec: Skills tab move icons use the battle command discs (BattleHud disc + mark + rim) with a level tag; plain circle fallback. The Muse move-icon brief is not needed.

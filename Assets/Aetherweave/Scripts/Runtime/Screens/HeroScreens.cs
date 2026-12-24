@@ -873,10 +873,30 @@ namespace Aetherweave
             var statuses = HeroInfoPopups.StatusesIn(desc);
             bool reachChip = k == MoveKind.Attack || row != RowAttack.None;
 
-            var ic = UI.Image(card.transform, accent, UI.Circle, "Icon");
-            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(22, 0), new Vector2(72, 72));
-            var lt = UI.Text(ic.transform, lv.ToString(), 32, UI.DarkText, TextAnchor.MiddleCenter, true, FontStyle.Bold);
-            UI.Fill(lt.rectTransform);
+            // owner, 23 Dec: the battle's own command discs (Resources/BattleHud: disc, mark and carved rim) as the move's
+            // icon, with its level on a small tag at the lower right; the plain coloured circle when the art is missing
+            string slug = k == MoveKind.Attack ? "attack" : k == MoveKind.Skill ? "skill" : "ultimate";
+            var discArt = Resources.Load<Sprite>("BattleHud/hud_disc_" + slug);
+            const float disc = 66f;
+            var ic = UI.Image(card.transform, discArt != null ? Color.white : accent, discArt != null ? discArt : UI.Circle, "Icon");
+            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(26, 0), new Vector2(disc, disc));
+            if (discArt != null)
+            {
+                var mark = Resources.Load<Sprite>("BattleHud/hud_icon_" + slug);
+                if (mark != null) { var mk = UI.Image(ic.rectTransform, Color.white, mark, "Mark"); mk.preserveAspect = true; UI.Fill(mk.rectTransform, disc * 0.1f, disc * 0.1f, disc * 0.1f, disc * 0.1f); }
+                var rimArt = Resources.Load<Sprite>("BattleHud/hud_rim");
+                if (rimArt != null) { var rim = UI.Image(ic.rectTransform, Color.white, rimArt, "Rim"); UI.Fill(rim.rectTransform, -disc * 0.15f, -disc * 0.15f, -disc * 0.15f, -disc * 0.15f); }
+                var tag = UI.Image(ic.rectTransform, new Color(0.06f, 0.048f, 0.04f, 0.96f), UI.Pill, "Level");
+                UI.Place(tag.rectTransform, new Vector2(1, 0), new Vector2(0.5f, 0.5f), new Vector2(2, 2), new Vector2(34, 26));
+                UI.Trim(tag, UI.GoldDeep, true);
+                var lt = UI.Text(tag.transform, lv.ToString(), 18, UI.GoldLight, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                UI.Fill(lt.rectTransform);
+            }
+            else
+            {
+                var lt = UI.Text(ic.transform, lv.ToString(), 32, UI.DarkText, TextAnchor.MiddleCenter, true, FontStyle.Bold);
+                UI.Fill(lt.rectTransform);
+            }
 
             string meta = kind + "  ·  Lv " + lv + "/" + cfg.moveMaxLevel + (lv > 1 ? "  <color=#35c48d>+" + Mathf.RoundToInt((mul - 1) * 100) + "% power</color>" : "");
             var n = UI.Text(card.transform, name + "   <size=20><color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">" + meta + "</color></size>", 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
