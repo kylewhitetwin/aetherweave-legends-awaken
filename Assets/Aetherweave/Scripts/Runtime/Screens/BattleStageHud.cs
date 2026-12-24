@@ -295,7 +295,7 @@ namespace Aetherweave
             c.icon = UI.Image(c.discRt, mark != null ? Color.white : new Color(1f, 1f, 1f, 0.9f), mark ?? (k == ActionKind.Ultimate ? UI.Star : k == ActionKind.Defend ? UI.Shield : UI.Diamond), "Icon");
             c.icon.raycastTarget = false;
             c.icon.preserveAspect = true;
-            float inset = size * (mark != null ? 0.18f : 0.28f);
+            float inset = size * (mark != null ? 0.1f : 0.28f);   // Muse's marks fill ~74% of their square
             UI.Fill(c.icon.rectTransform, inset, inset, inset, inset);
 
             // the cooldown / energy / seal, laid over the mark
