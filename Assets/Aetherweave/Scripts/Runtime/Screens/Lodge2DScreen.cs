@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -56,7 +57,8 @@ namespace Aetherweave
         readonly List<Actor> heroes = new List<Actor>();
         Vector2? target;               // where a tap sent you (city metres)
         Actor walkTo;                  // a hero you tapped: talk when you reach him
-        Button talkBtn; Text talkText;
+        Button talkBtn, inviteBtn; Text talkText;
+        bool inScene;   // an invitation is playing: no walking
         RectTransform bubble; Text bubbleText; float bubbleLeft; Actor bubbleOn;
         bool night;
 
@@ -143,6 +145,10 @@ namespace Aetherweave
             UI.Place(talkBtn.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-40, 40), new Vector2(300, 84));
             talkText = talkBtn.GetComponentInChildren<Text>();
             talkBtn.gameObject.SetActive(false);
+            // Invite, beside it, when the hero near you has outings (owner, 24 Dec: invitations in the 2D city)
+            inviteBtn = UI.Button(root, "Invite", () => { var n = Nearest(); if (n != null) ShowInvites(n); }, BtnStyle.Free, 28);
+            UI.Place(inviteBtn.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-356, 40), new Vector2(200, 84));
+            inviteBtn.gameObject.SetActive(false);
 
             Place(me); foreach (var a in heroes) Place(a);
             Follow(true);
@@ -261,6 +267,7 @@ namespace Aetherweave
         {
             if (me == null) return;
             float dt = Time.unscaledDeltaTime;
+            if (inScene) { foreach (var a in heroes) Place(a); Place(me); return; }
             Vector2 dir = Vector2.zero;
             if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) dir.y += 1;
             if (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow)) dir.y -= 1;
@@ -299,6 +306,7 @@ namespace Aetherweave
             var near = Nearest();
             talkBtn.gameObject.SetActive(near != null);
             if (near != null) talkText.text = "Talk to " + near.c.ShortName;
+            inviteBtn.gameObject.SetActive(near != null && CanInvite(near));
 
             if (bubbleLeft > 0f)
             {
@@ -365,8 +373,183 @@ namespace Aetherweave
             AudioManager.I.Sfx("blip");
         }
 
+        // ---------- invitations: the 3D city's outings and scenes, played over the 2D city ----------
+
+        readonly Dictionary<string, List<LodgeCityScreen.InviteOption>> inviteCache = new Dictionary<string, List<LodgeCityScreen.InviteOption>>();
+
+        List<LodgeCityScreen.InviteOption> Options(Actor a)
+        {
+            List<LodgeCityScreen.InviteOption> l;
+            if (!inviteCache.TryGetValue(a.c.id, out l)) inviteCache[a.c.id] = l = LodgeCityScreen.InviteOptions(a.c.id);
+            return l;
+        }
+
+        bool CanInvite(Actor a) { return a != null && a.c != null && Options(a).Count > 0; }
+
+        void ShowInvites(Actor a)
+        {
+            var c = a.c;
+            var m = GameRoot.I.Modal(780);
+            GameRoot.ModalTitle(m, "Invite " + c.ShortName);
+            if (LodgeCityScreen.InviteSpentToday)
+                GameRoot.ModalText(m, "You've already spent time with someone today. Invite a hero again tomorrow.", 22, UI.Mute);
+            else
+            {
+                GameRoot.ModalText(m, "Once a day, spend time with one hero. +" + LodgeCityScreen.InviteBondGain + " bond.", 22, UI.Mute);
+                foreach (var o in Options(a))
+                {
+                    var oo = o;
+                    bool ok = string.IsNullOrEmpty(o.why);
+                    var b = UI.Button(m, o.name + (ok ? "" : "  " + o.why), () => { GameRoot.I.CloseModal(); GameRoot.I.StartCoroutine(PlayInvite(a, oo)); }, ok ? BtnStyle.Gold : BtnStyle.Dark, 24);
+                    UI.Size(b, -1, 62); b.interactable = ok;
+                }
+            }
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
+        }
+
+        RectTransform scene; Image sceneBg; Text sceneName, sceneText, placeTitle; RawImage sceneFace, sceneBody; RectTransform sceneChoices;
+        bool advance; int pickMade;
+
+        void BuildSceneUI()
+        {
+            scene = UI.Fill(UI.Node("Scene", root));
+            sceneBg = UI.Image(scene, new Color(0, 0, 0, 0), UI.White, "Dark");
+            UI.Fill(sceneBg.rectTransform);
+            UI.Click(sceneBg, () => advance = true, false);
+            // the hero, full height, facing you from the right
+            sceneBody = UI.Node("Hero", scene).gameObject.AddComponent<RawImage>();
+            sceneBody.raycastTarget = false;
+            UI.Place(sceneBody.rectTransform, new Vector2(0.72f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 150), new Vector2(760, 900));
+            // where you are
+            placeTitle = UI.Text(scene, "", 44, UI.GoldLight, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            UI.Shadow(placeTitle, 3); placeTitle.raycastTarget = false;
+            UI.Place(placeTitle.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 60), new Vector2(1400, 160));
+            // the talk box: face, name, line
+            var box = UI.Image(scene, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.94f), UI.RoundedSmall, "TalkBox");
+            UI.Trim(box, UI.Sandstone, true);
+            UI.Place(box.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 30), new Vector2(1500, 230));
+            UI.Click(box, () => advance = true, false);
+            var frame = UI.Image(box.transform, UI.Panel1, UI.Circle, "FaceFrame"); frame.raycastTarget = false;
+            UI.Place(frame.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(28, 0), new Vector2(180, 180));
+            sceneFace = UI.Node("Face", frame.transform).gameObject.AddComponent<RawImage>();
+            sceneFace.raycastTarget = false; UI.Fill(sceneFace.rectTransform, 8, 8, 8, 8);
+            sceneName = UI.Text(box.transform, "", 28, UI.Gold, TextAnchor.UpperLeft, false, FontStyle.Bold);
+            UI.Fill(sceneName.rectTransform, 236, 18, 40, 170); sceneName.raycastTarget = false;
+            sceneText = UI.Text(box.transform, "", 28, UI.Ink, TextAnchor.UpperLeft);
+            UI.Fill(sceneText.rectTransform, 236, 60, 40, 20); sceneText.raycastTarget = false;
+            sceneChoices = UI.Node("Choices", scene);
+            UI.Place(sceneChoices, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 280), new Vector2(900, 70));
+            UI.HLayout(sceneChoices, 24, 0, TextAnchor.MiddleCenter);
+        }
+
+        IEnumerator Fade(float from, float to, float secs)
+        {
+            for (float t = 0; t < 1f; t += Time.unscaledDeltaTime / secs) { if (sceneBg == null) yield break; sceneBg.color = new Color(0, 0, 0, Mathf.Lerp(from, to, t)); yield return null; }
+            if (sceneBg != null) sceneBg.color = new Color(0, 0, 0, to);
+        }
+
+        IEnumerator PlayInvite(Actor a, LodgeCityScreen.InviteOption o)
+        {
+            if (LodgeCityScreen.InviteSpentToday || inScene) yield break;
+            LodgeCityScreen.SpendInvite(a.c.id);
+            inScene = true; target = null; walkTo = null;
+            talkBtn.gameObject.SetActive(false); inviteBtn.gameObject.SetActive(false); bubble.gameObject.SetActive(false);
+            if (scene == null) BuildSceneUI();
+            scene.gameObject.SetActive(true); scene.SetAsLastSibling();
+            SetBoxVisible(false);
+            sceneBody.enabled = false;
+            placeTitle.text = o.place + "\n<size=26><color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">With " + a.c.ShortName + "</color></size>";
+            placeTitle.enabled = true;
+            yield return Fade(0f, 0.96f, 0.5f);
+            yield return new WaitForSecondsRealtime(1.3f);
+            placeTitle.enabled = false;
+            // his full-height side picture, facing left toward you; his portrait when he has none
+            var side = Resources.Load<Sprite>("Sides/" + Game.Card(a.c.id) + "_full_l");
+            var pic = side != null ? side : a.c.GetPortrait(Game.Owned(a.c.id) != null ? Game.Owned(a.c.id).costume : 0);
+            if (pic != null) { sceneBody.texture = pic.texture; SetUv(sceneBody, pic); sceneBody.enabled = true; FitBody(pic); }
+            yield return Fade(0.96f, 0.82f, 0.3f);
+            SetBoxVisible(true);
+            int branch = 0, choices = 0;
+            for (int i = 0; i < o.lines.Count; i++)
+            {
+                var l = o.lines[i];
+                if (l.branch != 0 && l.branch != branch) continue;   // the lines for the answer you didn't pick
+                bool narration = string.IsNullOrEmpty(l.who);
+                sceneName.text = narration ? "" : a.c.ShortName.ToUpperInvariant();
+                sceneText.fontStyle = narration ? FontStyle.Italic : FontStyle.Normal;
+                var face = narration ? UI.SunMedallion : (a.c.Expression(l.mood) ?? pic);
+                sceneFace.enabled = face != null;
+                if (face != null) { sceneFace.texture = face.texture; SetUv(sceneFace, face); }
+                yield return TypeLine(l.text);
+                if (l.options != null && l.options.Length > 0)
+                {
+                    pickMade = 0;
+                    UI.Clear(sceneChoices);
+                    for (int k = 0; k < l.options.Length; k++)
+                    {
+                        int pick = k + 1;
+                        var b = UI.Button(sceneChoices, l.options[k], () => pickMade = pick, k == 0 ? BtnStyle.Gold : BtnStyle.Dark, 26);
+                        UI.Size(b, 400, 66);
+                    }
+                    while (pickMade == 0) yield return null;
+                    UI.Clear(sceneChoices);
+                    branch = pickMade;
+                    LodgeCityScreen.SaveSceneChoice(a.c.id, o.outing, ++choices, pickMade);
+                    AudioManager.I.Sfx("click");
+                    continue;
+                }
+                advance = false;
+                while (!advance) yield return null;
+            }
+            // the bond, then back to the courtyard
+            bool up = Game.AddBond(a.c.id, LodgeCityScreen.InviteBondGain);
+            Game.Commit();
+            AudioManager.I.Sfx(up ? "buff" : "heart");
+            GameRoot.I.Toast("+" + LodgeCityScreen.InviteBondGain + " bond with " + a.c.ShortName + (up ? ". Bond rose to " + Game.Owned(a.c.id).bond + "! New stories may be open." : ""));
+            SetBoxVisible(false); sceneBody.enabled = false;
+            yield return Fade(0.82f, 0f, 0.5f);
+            if (scene != null) scene.gameObject.SetActive(false);
+            inviteCache.Clear();
+            inScene = false;
+        }
+
+        IEnumerator TypeLine(string text)
+        {
+            advance = false;
+            sceneText.text = "";
+            float shown = 0f;
+            while (shown < text.Length)
+            {
+                if (advance) break;   // a tap shows the whole line
+                shown += Time.unscaledDeltaTime * 55f;
+                sceneText.text = text.Substring(0, Mathf.Min(text.Length, (int)shown));
+                yield return null;
+            }
+            sceneText.text = text;
+            advance = false;
+        }
+
+        void SetBoxVisible(bool on)
+        {
+            foreach (Transform t in scene) if (t.name == "TalkBox") t.gameObject.SetActive(on);
+        }
+
+        static void SetUv(RawImage r, Sprite s)
+        {
+            var tr = s.textureRect; float tw = s.texture.width, th = s.texture.height;
+            r.uvRect = new Rect(tr.x / tw, tr.y / th, tr.width / tw, tr.height / th);
+        }
+
+        void FitBody(Sprite s)
+        {
+            float h = 900f, w = h * s.rect.width / Mathf.Max(1f, s.rect.height);
+            sceneBody.rectTransform.sizeDelta = new Vector2(w, h);
+        }
+
         public override void OnKey(KeyCode k)
         {
+            if (inScene) { if (k == KeyCode.Space || k == KeyCode.Return || k == KeyCode.E) advance = true; return; }
             if (k == KeyCode.Escape) GameRoot.I.Navigate(ScreenId.Interact);
             else if (k == KeyCode.E || k == KeyCode.Space || k == KeyCode.Return) { var n = Nearest(); if (n != null) Talk(n); }
         }
