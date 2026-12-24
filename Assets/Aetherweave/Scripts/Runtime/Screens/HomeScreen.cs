@@ -1158,7 +1158,7 @@ namespace Aetherweave
             sun.anchorMin = sun.anchorMax = new Vector2(0.5f, 0.5f); sun.anchoredPosition = Vector2.zero;
             chevron.anchorMin = chevron.anchorMax = new Vector2(0.5f, 0.5f);
             chevron.sizeDelta = new Vector2(ks * 0.42f, ks * 0.42f); chevron.anchoredPosition = Vector2.zero;
-            chevron.GetComponent<Image>().color = new Color32(70, 20, 12, 255);
+            chevron.GetComponent<Image>().enabled = false;   // owner, 23 Dec: just the sun, no arrow on it
             if (arrowDot != null) { var da = Art("banner_charm_dot"); if (da != null) arrowDot.sprite = da; }
 
             open = PlayerPrefs.GetInt(Key, 1) == 1;
