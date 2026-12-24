@@ -52,21 +52,23 @@ namespace Aetherweave
             {
                 if (ms.day != day) continue;
                 var mission = ms;
-                var row = UI.Panel(m);
-                UI.Size(row, -1, 96);
+                // owner, 24 Dec: the darker, slimmer rows of the Daily Missions (thin trim, not the carved border)
+                var row = UI.Image(m, new Color(0.12f, 0.1f, 0.085f, 0.95f), UI.RoundedSmall, "Mission");
+                UI.Trim(row, UI.SandstoneDark);
+                UI.Size(row, -1, 80);
                 int prog = WeaversPath.Progress(ms);
                 bool claimed = WeaversPath.Claimed(ms), done = WeaversPath.Done(ms);
-                var t = UI.Text(row.transform, ms.text, 28, claimed ? UI.Mute : UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Bold);
-                UI.Fill(t.rectTransform, 24, 12, 560, 44);
+                var t = UI.Text(row.transform, ms.text, 24, claimed ? UI.Mute : UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Bold);
+                UI.Fill(t.rectTransform, 22, 10, 560, 36);
                 var barHolder = UI.Node("Bar", row.transform);
                 barHolder.anchorMin = new Vector2(0, 0); barHolder.anchorMax = new Vector2(0, 0); barHolder.pivot = new Vector2(0, 0);
-                barHolder.anchoredPosition = new Vector2(24, 18); barHolder.sizeDelta = new Vector2(420, 14);
-                var fill = Widgets.Bar(barHolder, ms.goal > 0 ? prog / (float)ms.goal : 1f, done ? UI.Green : UI.Gold, 14);
+                barHolder.anchoredPosition = new Vector2(22, 16); barHolder.sizeDelta = new Vector2(400, 10);
+                var fill = Widgets.Bar(barHolder, ms.goal > 0 ? prog / (float)ms.goal : 1f, done ? UI.Green : UI.Gold, 10);
                 UI.Fill(fill.transform.parent.GetComponent<RectTransform>());
-                var pt = UI.Text(row.transform, ms.goal >= 1000 ? prog.ToString("N0") + " / " + ms.goal.ToString("N0") : prog + " / " + ms.goal, 20, UI.Mute, TextAnchor.LowerLeft);
-                UI.Place(pt.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(460, 8), new Vector2(200, 34));
-                var rw = UI.Text(row.transform, WeaversPath.RewardText(ms), 22, UI.GoldLight, TextAnchor.MiddleRight, true);
-                UI.Place(rw.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-250, 0), new Vector2(300, 80));
+                var pt = UI.Text(row.transform, ms.goal >= 1000 ? prog.ToString("N0") + " / " + ms.goal.ToString("N0") : prog + " / " + ms.goal, 18, UI.Mute, TextAnchor.MiddleLeft);
+                UI.Place(pt.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(436, 6), new Vector2(200, 30));
+                var rw = UI.Text(row.transform, WeaversPath.RewardText(ms), 20, UI.GoldLight, TextAnchor.MiddleRight, true);
+                UI.Place(rw.rectTransform, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-206, 0), new Vector2(300, 70));
                 Button cb;
                 if (claimed) cb = UI.Button(row.transform, "Claimed", null, BtnStyle.Dark, 22);
                 else cb = UI.Button(row.transform, done ? "Claim" : "In progress", () =>
@@ -75,7 +77,7 @@ namespace Aetherweave
                     if (got != null) { AudioManager.I.Sfx("coin"); GameRoot.I.Toast(got); Reopen(); }
                 }, done ? BtnStyle.Gold : BtnStyle.Dark, 22);
                 cb.interactable = !claimed && WeaversPath.CanClaim(ms);
-                UI.Place(cb.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(210, 60));
+                UI.Place(cb.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-14, 0), new Vector2(180, 54));
             }
 
             // the final reward
