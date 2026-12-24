@@ -532,6 +532,7 @@ namespace Aetherweave
             // level and stats sit in the top-right corner on every tab (PC and phone alike), the header beside them;
             // the corner narrows on 16:9 screens; a long name shrinks to keep the element and class boxes on its row
             float rightW = ScreenFit.Width - GameRoot.FrameLeft - 764f;   // the side rail (Layout Beta) takes its width from the screen
+            infoW = rightW;
             cornerW = Mathf.Clamp(rightW * 0.42f, 440f, 580f);
             float headW = rightW - cornerW - 24f;
             var head = UI.Node("Head", right);
@@ -1226,85 +1227,160 @@ namespace Aetherweave
             UI.Size(t, 900, 60);
         }
 
+        float infoW = 1100;
+
+        /// <summary>
+        /// The Ascend tab (owner-approved mockup, 23 Dec, "Hero page header mockups" board D): on the left the stars and rank over
+        /// a track of every rank in this star tier (gems where a milestone opens), the stat bonus, the totems, one Ascend button
+        /// with Totem Hall beside it and one line on cost; on the right the three milestones as cards. Fits without scrolling.
+        /// </summary>
         void AscendTab(RectTransform p, HeroSave h)
         {
             if (!Unlocks.Has(Feature.Ascend)) { LockedNote(p, Feature.Ascend); return; }
             var g = Game.DB.gacha;
             int asc = h != null ? h.awakening : 0, max = Ascension.Max(c), tier = Ascension.Tier(c);
             var cfg = Game.DB.battle;
-            var head = Widgets.Row(p, 64, 16);
-            var st = AscensionUI.Stars(head, c, 48);
+            float W = Mathf.Max(900f, infoW - 12f), rightW = Mathf.Clamp(W * 0.36f, 360f, 440f), leftW = W - rightW - 28f;
+            string mute = SummonScreen.ColorUtilityHex(UI.Mute);
+
+            var cols = UI.Node("Columns", p);
+            UI.HLayout(cols, 28, 0, TextAnchor.UpperLeft);
+            UI.Size(cols, -1, 470);
+            var left = UI.Node("Left", cols); UI.VLayout(left, 14); UI.Size(left, leftW, 470);
+            var right = UI.Node("Right", cols); UI.VLayout(right, 12); UI.Size(right, rightW, 470);
+
+            // stars and rank
+            var head = Widgets.Row(left, 58, 16);
+            AscensionUI.Stars(head, c, 44);
             var rt = UI.Text(head, "<b>+" + asc + "</b> / +" + max, 36, Ascension.StarColor(c, 0), TextAnchor.MiddleLeft, false);
-            UI.Size(rt, 260, 64);
-            var wallet = Widgets.Row(p, 60, 16);
-            IconCount(wallet, Game.DB.totemIcon, c.GetPortrait(0), Ascension.HeroTotemName(c), Ascension.Totems(c.id));
-            IconCount(wallet, tier >= 5 ? Game.DB.totem5Icon : tier == 4 ? Game.DB.totem4Icon : Game.DB.totem3Icon, null, Ascension.GeneralName(tier), Ascension.General(tier));
-            if (h == null) { var n = UI.Text(p, "Recruit " + c.ShortName + " to ascend.", 24, UI.Mute); UI.Size(n, -1, 40); return; }
-            int cost; string why;
-            bool ok = Ascension.CanAscend(c, out cost, out why);
-            bool starUp = tier < 5 && asc == max - 1;   // the last rank of a 3- or 4-star tier makes the next star
-            var row = Widgets.Row(p, 70, 16);
-            var b = UI.Button(row, cost < 0 ? "Max rank reached" : (starUp ? "Ascend to " + (tier + 1) + "★" : "Ascend to +" + (asc + 1)) + "  ·  " + cost + " Totems", () =>
+            UI.Size(rt, 220, 58);
+
+            // the track: one pip per rank in this tier, a gem where reaching that rank opens a milestone (or makes the next star)
+            var track = UI.Node("Track", left); UI.Size(track, leftW, 74);
+            float pad = 22f, span = leftW - pad * 2f;
+            var line = UI.Image(track, UI.Obsidian, UI.White, "Line"); line.raycastTarget = false;
+            UI.Place(line.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(pad, -20), new Vector2(span, 4));
+            line.rectTransform.pivot = new Vector2(0, 0.5f);
+            if (asc > 0)
             {
-                if (!Ascension.Ascend(c)) return;
-                AudioManager.I.Sfx("reveal5");
-                if (Ascension.LastStarUp > 0) GameRoot.I.Toast(c.displayName + " is now a " + Ascension.LastStarUp + "-star! Ascension starts again at +0 with " + Ascension.GeneralName(Ascension.LastStarUp) + "s.");
-                else GameRoot.I.Toast(c.displayName + " ascended to +" + Game.Owned(c.id).awakening + "!");
-                Rebuild();
-            }, BtnStyle.Free, 26);   // jade: the kit's growth action
-            UI.Size(b, 480, 72);
-            b.interactable = ok;
-            if (!ok && cost > 0) { var w = UI.Text(row, why + " (you have " + (Ascension.Totems(c.id) + Ascension.General(tier)) + ")", 22, UI.Mute); UI.Size(w, 420, 64); }
-            var sh = UI.Button(row, "Totem Hall", () => { ShopScreen.StartSection = ShopSection.TotemHall; GameRoot.I.Navigate(ScreenId.Shop); }, BtnStyle.Dark, 22);
-            UI.Size(sh, 200, 64);
+                var fill = UI.Image(track, UI.Gold, UI.White, "Filled"); fill.raycastTarget = false;
+                fill.rectTransform.pivot = new Vector2(0, 0.5f);
+                UI.Place(fill.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(pad, -20), new Vector2(span * Mathf.Clamp01((asc - 1f) / Mathf.Max(1f, max - 1f)), 4));
+            }
+            for (int r = 1; r <= max; r++)
+            {
+                bool done = r <= asc;
+                bool gem = (tier < 5 && r == max) || Ascension.Milestones(c.rarity, tier, r) > Ascension.Milestones(c.rarity, tier, r - 1);
+                float x = pad + span * (max > 1 ? (r - 1f) / (max - 1f) : 0f);
+                float sz = gem ? 34f : 22f;
+                var rim = UI.Image(track, done ? UI.GoldBright : (gem ? UI.Sandstone : UI.SandstoneDark), gem ? UI.Diamond : UI.Circle, "Rank" + r);
+                rim.raycastTarget = false;
+                UI.Place(rim.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(x, -20), new Vector2(sz, sz));
+                var core = UI.Image(rim.transform, done ? UI.Gold : UI.Panel1, gem ? UI.Diamond : UI.Circle, "Core");
+                core.raycastTarget = false;
+                UI.Place(core.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(sz - 6, sz - 6));
+                string lab = tier < 5 && r == max ? (tier + 1) + "★" : "+" + r;
+                var lt = UI.Text(track, lab, gem ? 18 : 16, done ? UI.Ink : (gem ? UI.Gold : UI.Mute), TextAnchor.MiddleCenter, false, gem ? FontStyle.Bold : FontStyle.Normal);
+                lt.raycastTarget = false;
+                UI.Place(lt.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(x, -56), new Vector2(46, 24));
+            }
+
+            // the stat bonus, now and at the very top
+            float now = cfg.AscensionBonus(c.rarity, tier, asc), top = cfg.AscensionBonus(c.rarity, 5, 15);
+            var bonus = UI.Text(left, "<b>+" + (now * 100).ToString("0.#") + "% stats now</b>   <color=#" + mute + ">·  +" + cfg.AscStep(c.rarity, tier).ToString("0.##") + "% per rank  ·  +" + (top * 100).ToString("0.#") + "% at 5★ +15</color>", 24, UI.Gold, TextAnchor.MiddleLeft);
+            UI.Size(bonus, -1, 36);
+
+            // the totems
+            var wallet = Widgets.Row(left, 54, 24);
+            TotemCount(wallet, Game.DB.totemIcon, c.GetPortrait(0), Ascension.HeroTotemName(c), Ascension.Totems(c.id), (leftW - 24f) * 0.5f);
+            TotemCount(wallet, tier >= 5 ? Game.DB.totem5Icon : tier == 4 ? Game.DB.totem4Icon : Game.DB.totem3Icon, null, Ascension.GeneralName(tier), Ascension.General(tier), (leftW - 24f) * 0.5f);
+            if (h == null) { var n = UI.Text(left, "Recruit " + c.ShortName + " to ascend.", 24, UI.Mute); UI.Size(n, -1, 40); }
+            else
+            {
+                int cost; string why;
+                bool ok = Ascension.CanAscend(c, out cost, out why);
+                bool starUp = tier < 5 && asc == max - 1;   // the last rank of a 3- or 4-star tier makes the next star
+                var row = Widgets.Row(left, 72, 12);
+                var b = UI.Button(row, cost < 0 ? "Max rank reached" : (starUp ? "Ascend to " + (tier + 1) + "★" : "Ascend to +" + (asc + 1)) + "  ·  " + cost + " Totems", () =>
+                {
+                    if (!Ascension.Ascend(c)) return;
+                    AudioManager.I.Sfx("reveal5");
+                    if (Ascension.LastStarUp > 0) GameRoot.I.Toast(c.displayName + " is now a " + Ascension.LastStarUp + "-star! Ascension starts again at +0 with " + Ascension.GeneralName(Ascension.LastStarUp) + "s.");
+                    else GameRoot.I.Toast(c.displayName + " ascended to +" + Game.Owned(c.id).awakening + "!");
+                    Rebuild();
+                }, BtnStyle.Free, 24);   // jade: the kit's growth action
+                UI.Size(b, leftW - 212f, 72);
+                b.interactable = ok;
+                var sh = UI.Button(row, "Totem Hall", () => { ShopScreen.StartSection = ShopSection.TotemHall; GameRoot.I.Navigate(ScreenId.Shop); }, BtnStyle.Dark, 22);
+                UI.Size(sh, 200, 72);
+                // one line on cost (the 15 identical cost tiles are gone, owner 23 Dec)
+                if (cost > 0)
+                {
+                    int have = Ascension.Totems(c.id) + Ascension.General(tier);
+                    int lo = int.MaxValue, hi = 0;
+                    for (int r = asc; r < max; r++) { int k = g.AscCost(tier, r); lo = Mathf.Min(lo, k); hi = Mathf.Max(hi, k); }
+                    string each = lo == hi ? "each rank costs " + lo + " totems" : "ranks cost " + lo + "–" + hi + " totems";
+                    var note = UI.Text(left, (ok ? "You have " + have + " · " : "You have " + have + " of " + cost + " · ") + each, 20, UI.Mute, TextAnchor.MiddleLeft);
+                    UI.Size(note, -1, 30);
+                }
+            }
             if (tier < 5)
             {
-                var up = UI.Text(p, "At +" + max + ", " + c.ShortName + " becomes a <color=#" + SummonScreen.ColorUtilityHex(UI.RarityColor(tier + 1)) + "><b>" + (tier + 1) + "-star</b></color> and ascension starts again at +0, paid with " + Ascension.GeneralName(tier + 1) + "s.", 22, UI.Mute);
-                UI.Size(up, -1, 40);
+                var up = UI.Text(left, "At +" + max + ", " + c.ShortName + " becomes a <color=#" + SummonScreen.ColorUtilityHex(UI.RarityColor(tier + 1)) + "><b>" + (tier + 1) + "-star</b></color> and ascension starts again at +0, paid with " + Ascension.GeneralName(tier + 1) + "s.", 20, UI.Mute);
+                UI.Size(up, -1, 56);
             }
-            MilestoneList(p, h, tier, asc);
-            // rank table
-            var tt = UI.Text(p, "Rank costs", 26, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold); UI.Size(tt, -1, 40);
-            var grid = Widgets.GridOf(p, new Vector2(118, 70), max, 1100);
-            for (int r = 0; r < max; r++)
-            {
-                var cell = UI.Image(grid, r < asc ? new Color32(60, 44, 20, 255) : new Color32(43, 36, 30, 255), UI.RoundedSmall, "Rank");
-                var ct = UI.Text(cell.transform, "<b>" + (tier < 5 && r == max - 1 ? (tier + 1) + "★" : "+" + (r + 1)) + "</b>\n<size=18>" + g.AscCost(tier, r) + " totems</size>", 22, r < asc ? UI.Gold : UI.Ink, TextAnchor.MiddleCenter);
-                UI.Fill(ct.rectTransform);
-            }
-            // the ascension summary lives only here, at the bottom of the Ascend tab
-            float now = cfg.AscensionBonus(c.rarity, tier, asc), top = cfg.AscensionBonus(c.rarity, 5, 15);
-            var at = UI.Text(p, "Ascension  <color=#ffc54a><b>" + tier + "★ +" + asc + " / +" + max + "</b></color>   <size=20><color=#cbb99e>+" + cfg.AscStep(c.rarity, tier).ToString("0.##") + "% stats per rank · now +" + (now * 100).ToString("0.#") + "% of +" + (top * 100).ToString("0.#") + "% at 5★ +15</color></size>", 26, UI.Ink);
-            UI.Size(at, -1, 44);
+
+            MilestoneCards(right, tier, asc, rightW);
         }
 
-        /// <summary>The three Ascension milestones, shown from the start: open ones bright, locked ones with the rank that opens them.</summary>
-        void MilestoneList(RectTransform p, HeroSave h, int tier, int asc)
+        /// <summary>The three Ascension milestones as cards: open ones glow, the next one is outlined with how far off it is, the rest dim.</summary>
+        void MilestoneCards(RectTransform p, int tier, int asc, float w)
         {
             var book = MilestoneBook.Of(c.id);
+            var mt = UI.Text(p, "Milestones", 26, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold); UI.Size(mt, -1, 36);
             if (book == null) return;
             int open = Ascension.Milestones(c.rarity, tier, asc);
-            var mt = UI.Text(p, "Milestones", 26, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold); UI.Size(mt, -1, 40);
             string[] kinds = { c.skill != null ? c.skill.name : "Skill", book.passive, c.ultimate != null ? c.ultimate.name : "Ultimate" };
+            string mute = SummonScreen.ColorUtilityHex(UI.Mute), gold = SummonScreen.ColorUtilityHex(UI.Gold), green = SummonScreen.ColorUtilityHex(UI.Green);
             for (int i = 0; i < 3; i++)
             {
-                bool on = i < open;
-                var row = Widgets.Row(p, 76, 12);
-                var lk = UI.Image(row, on ? UI.Gold : Color.white, on ? UI.Star : (Game.DB != null ? Game.DB.MenuIcon("lock") : null), on ? "Open" : "Lock");
-                lk.preserveAspect = true; UI.Size(lk, 40, 40);
-                if (lk.sprite == null) lk.color = Color.clear;
-                var t = UI.Text(row, "<b>" + kinds[i] + "</b>  <size=18><color=#cbb99e>" + (on ? "open" : MilestoneBook.OpensAt(c.rarity, i)) + "</color></size>\n<size=20>" + book.text[i] + "</size>", 22, on ? UI.Ink : UI.Mute, TextAnchor.MiddleLeft);
-                UI.Size(t, 1040, 76);
+                bool on = i < open, next = i == open;
+                var card = UI.Image(p, on ? UI.Panel2 : UI.Panel1, UI.RoundedSmall, "Milestone");
+                UI.Trim(card, on ? UI.GoldBright : next ? UI.Gold : UI.SandstoneDark, true);
+                UI.Size(card, w, 128);
+                var gem = UI.Image(card.transform, on ? UI.Gold : next ? UI.Sandstone : UI.SandstoneDark, UI.Diamond, "Gem");
+                gem.raycastTarget = false;
+                UI.Place(gem.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(34, -34), new Vector2(34, 34));
+                var nm = UI.Text(card.transform, "<b>" + kinds[i] + "</b>", 22, on || next ? UI.Ink : UI.Mute, TextAnchor.MiddleLeft);
+                UI.Place(nm.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(62, -12), new Vector2(w - 190, 32));
+                var rk = UI.Text(card.transform, MilestoneBook.OpensAt(c.rarity, i), 17, UI.Mute, TextAnchor.MiddleRight);
+                UI.Place(rk.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-14, -12), new Vector2(128, 32));
+                var tx = UI.Text(card.transform, book.text[i], 18, on || next ? UI.Ink : UI.Mute, TextAnchor.UpperLeft);
+                tx.resizeTextForBestFit = true; tx.resizeTextMinSize = 14; tx.resizeTextMaxSize = 18;
+                UI.Place(tx.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(62, -44), new Vector2(w - 78, 50));
+                string state;
+                if (on) state = "<color=#" + green + ">✓ Unlocked</color>";
+                else if (next)
+                {
+                    int need = -1;
+                    for (int r = asc + 1; r <= Ascension.Max(c); r++) if (Ascension.Milestones(c.rarity, tier, r) > open) { need = r - asc; break; }
+                    state = "<color=#" + gold + ">Next" + (need > 0 ? " · " + need + (need == 1 ? " rank away" : " ranks away") : "") + "</color>";
+                }
+                else state = "<color=#" + mute + ">Locked</color>";
+                var stt = UI.Text(card.transform, state, 17, UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+                UI.Place(stt.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(62, 8), new Vector2(w - 78, 26));
             }
         }
 
-        static void IconCount(Transform row, Sprite icon, Sprite fallback, string name, int n)
+        static void TotemCount(Transform row, Sprite icon, Sprite fallback, string name, int n, float w)
         {
-            var box = UI.Node("Count", row); UI.Size(box, 380, 60);
+            var box = UI.Node("Count", row); UI.Size(box, w, 54);
             UI.HLayout(box, 10);
-            var ic = UI.Image(box, Color.white, icon != null ? icon : fallback, "Icon"); ic.preserveAspect = true; UI.Size(ic, 52, 52);
-            var t = UI.Text(box, name + "  <b>×" + n + "</b>", 24, UI.Ink); UI.Size(t, 310, 60);
+            var ic = UI.Image(box, Color.white, icon != null ? icon : fallback, "Icon"); ic.preserveAspect = true; UI.Size(ic, 46, 46);
+            var t = UI.Text(box, name + "  <b>×" + n + "</b>", 22, UI.Ink); UI.Size(t, w - 56, 54);
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = 22;
         }
+
 
         // ---------- equipment dropdowns (Stats tab) ----------
 
