@@ -329,9 +329,12 @@ namespace Aetherweave
             UI.Fill(bubbleText.rectTransform, 26, 30, 26, 12);
             bubbleText.resizeTextForBestFit = true; bubbleText.resizeTextMinSize = 20; bubbleText.resizeTextMaxSize = 30;
             // a tip can take you where it points: tap the bubble
-            tipGo = UI.Text(bubble.transform, "Tap to go ›", 19, new Color32(138, 90, 32, 255), TextAnchor.UpperRight, false, FontStyle.Bold);
-            UI.Fill(tipGo.rectTransform, 26, 14, 26, 100);
+            // owner, 23 Dec: no "Tap to go" label (tapping a tip still goes where it points)
+            tipGo = UI.Text(bubble.transform, "", 19, new Color32(138, 90, 32, 255), TextAnchor.UpperRight, false, FontStyle.Bold);
             tipGo.gameObject.SetActive(false);
+            // owner, 23 Dec: the bubble fades away when he's been quiet a while, and back when he speaks
+            bubbleGroup = bubble.gameObject.AddComponent<CanvasGroup>();
+            bubbleGroup.alpha = 0f; bubbleHideAt = 0f;
             UI.Click(bubble, () => { if (tip != null && tip.go != null) { AudioManager.I.Sfx("click"); tip.go(); } }, false);
 
             var plate = UI.Panel(area);
@@ -387,7 +390,6 @@ namespace Aetherweave
             tipIndex++;
             AudioManager.I.Sfx("tip");
             Say(c, tip.text);
-            tipGo.gameObject.SetActive(tip.go != null);
             return true;
         }
 
@@ -751,9 +753,15 @@ namespace Aetherweave
             }, () => { if (hrt != null) UnityEngine.Object.Destroy(hrt.gameObject); });
         }
 
+        CanvasGroup bubbleGroup;
+        float bubbleHideAt;
+
         void Say(CharacterData c, string line)
         {
             if (typing != null) GameRoot.I.StopCoroutine(typing);
+            // typing time, then a reading pause sized to the line (about 5 s short, 9 s long)
+            int n = line != null ? line.Length : 0;
+            bubbleHideAt = Time.unscaledTime + n * 0.022f + Mathf.Clamp(3.5f + n * 0.05f, 5f, 9f);
             bubbleName.text = c.displayName;
             typing = GameRoot.I.StartCoroutine(Type(c, line));
         }
@@ -829,6 +837,13 @@ namespace Aetherweave
                 if (reaction.alpha != want) reaction.alpha = want;
                 var bt = baseTint; bt.a = want > 0f ? 0.004f : baseTint.a;   // 0.004, not 0: a fully clear picture stops catching taps
                 if (companionArt.color != bt) companionArt.color = bt;
+            }
+            if (bubbleGroup != null)
+            {
+                float want = t < bubbleHideAt ? 1f : 0f;
+                bubbleGroup.alpha = Mathf.MoveTowards(bubbleGroup.alpha, want, dt * (want > bubbleGroup.alpha ? 6f : 2f));
+                bool on = bubbleGroup.alpha > 0.5f;
+                bubbleGroup.blocksRaycasts = on; bubbleGroup.interactable = on;   // hidden, it lets taps through
             }
             if (tipAt > 0 && t > tipAt && !GameRoot.I.ModalOpen) { tipAt = -1; ShowTip(); }
         }
