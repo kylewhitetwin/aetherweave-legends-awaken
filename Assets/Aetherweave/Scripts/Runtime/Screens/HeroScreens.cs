@@ -858,7 +858,7 @@ namespace Aetherweave
         /// <summary>
         /// One move's card (owner, 23 Dec: "more readable"): the thin trim, not the carved border, so nothing sits under the
         /// edge. Icon on the left; name with its kind and level on one line, the description under it at full width; on the
-        /// right the reach/status chips, the Level up button and its cost just under it.
+        /// right the Level up button and its cost just under it; the reach/status chips under the description.
         /// </summary>
         void MoveCard(Transform p, HeroSave h, MoveKind k, string kind, string name, string desc, Color accent)
         {
@@ -867,7 +867,7 @@ namespace Aetherweave
             float mul = cfg.MoveMultiplier(k, lv);
             var card = UI.Panel(p, null, false);
             UI.Trim(card, UI.Sandstone, true);
-            const float cardH = 160f, rightW = 320f;
+            const float cardH = 170f, rightW = 320f;
             UI.Size(card, -1, cardH);
             var row = k == MoveKind.Attack ? c.attackRow : k == MoveKind.Skill ? c.skillRow : c.ultRow;
             var statuses = HeroInfoPopups.StatusesIn(desc);
@@ -884,18 +884,17 @@ namespace Aetherweave
             n.rectTransform.offsetMin = new Vector2(112, -54); n.rectTransform.offsetMax = new Vector2(-(rightW + 24), -14);
             n.resizeTextForBestFit = true; n.resizeTextMinSize = 18; n.resizeTextMaxSize = 30;
             var d = UI.Text(card.transform, desc + (k != MoveKind.Attack && lv > 1 ? "  <color=#35c48d>Power ×" + mul.ToString("0.00") + " from level.</color>" : ""), 21, UI.Ink, TextAnchor.UpperLeft);
-            UI.Fill(d.rectTransform, 112, 60, rightW + 24, 14);   // Fill is left, top, right, bottom: under the name line
+            bool chips = reachChip || statuses.Count > 0;
+            UI.Fill(d.rectTransform, 112, 60, rightW + 24, chips ? 52 : 14);   // Fill is left, top, right, bottom: under the name line
             d.resizeTextForBestFit = true; d.resizeTextMinSize = 16; d.resizeTextMaxSize = 21;
 
-            // the right column: chips on top, then the button, then what it costs
-            var col = UI.Node("Right", card.transform);
-            UI.Place(col, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-22, 0), new Vector2(rightW, cardH - 32));
-            if (reachChip || statuses.Count > 0)
+            // owner, 23 Dec: the reach and status chips sit under the description, at the foot of the text column
+            if (chips)
             {
-                var cr = UI.Node("Chips", col);
-                cr.anchorMin = new Vector2(0, 1); cr.anchorMax = new Vector2(1, 1); cr.pivot = new Vector2(1, 1);
-                cr.offsetMin = new Vector2(0, -34); cr.offsetMax = Vector2.zero;
-                UI.HLayout(cr, 8, 0, h != null ? TextAnchor.MiddleCenter : TextAnchor.MiddleRight);
+                var cr = UI.Node("Chips", card.transform);
+                cr.anchorMin = new Vector2(0, 0); cr.anchorMax = new Vector2(1, 0); cr.pivot = new Vector2(0, 0);
+                cr.offsetMin = new Vector2(112, 12); cr.offsetMax = new Vector2(-(rightW + 24), 46);
+                UI.HLayout(cr, 8, 0, TextAnchor.MiddleLeft);
                 if (reachChip)
                 {
                     string rl = (k == MoveKind.Attack ? c.attackReach.ToString() : "") + (row != RowAttack.None ? (k == MoveKind.Attack ? " · " : "") + row : "");
@@ -904,11 +903,14 @@ namespace Aetherweave
                 }
                 foreach (var st in statuses) { var sn = st; HeroInfoPopups.Tappable(UI.Tag(cr, sn, UI.Mute), sn, () => HeroInfoPopups.ShowStatus(sn)); }
             }
+            // the right column: the Level up button, its cost just under it
+            var col = UI.Node("Right", card.transform);
+            UI.Place(col, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-22, 0), new Vector2(rightW, 90));
             if (h == null) return;
             if (lv >= cfg.moveMaxLevel)
             {
                 var mx = UI.Text(col, "Max level", 26, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
-                UI.Place(mx.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(rightW, 56));
+                UI.Fill(mx.rectTransform);
                 return;
             }
             int gold, sc, tm;
@@ -921,10 +923,10 @@ namespace Aetherweave
             {
                 if (Game.LevelMove(h, k)) { AudioManager.I.Sfx("buff"); GameRoot.I.Toast(name + " reached level " + h.MoveLevel(k) + "!"); Rebuild(); }
             }, ok ? BtnStyle.Gold : BtnStyle.Dark, 22);
-            UI.Place(b.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 26), new Vector2(290, 54));
+            UI.Place(b.GetComponent<RectTransform>(), new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(290, 58));
             b.interactable = ok;
             var ct = UI.Text(col, "Next: " + cost, 18, UI.Mute, TextAnchor.MiddleCenter);
-            UI.Place(ct.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(rightW, 24));
+            UI.Place(ct.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), Vector2.zero, new Vector2(rightW, 26));
         }
 
         /// <summary>The hero's free bonus story: opens when his campaign boss stage is cleared, no bond or recruiting needed.</summary>
