@@ -705,6 +705,13 @@ namespace Aetherweave
                         // your move: the 2x2 commands, then tap an enemy (or the same command again for the glowing one)
                         acting = u;
                         hud.ShowCommands(u, eng);
+                        // owner, 23 Dec ("I have to press each button twice"): one tap acts. The rings show who it will hit;
+                        // tapping an enemy first picks a different target.
+                        pickedKind = ActionKind.Attack;
+                        legal.Clear(); legal.AddRange(eng.LegalTargets(u, ActionKind.Attack));
+                        if (selected == null || selected.dead || !legal.Contains(selected)) selected = eng.DefaultTarget(u, ActionKind.Attack);
+                        targeting = true;
+                        ShowTargets(true);
                         while (!committed && !Auto && !ended) yield return null;
                         acting = null; targeting = false;
                         hud.HideCommands(); hud.Highlight(null); ShowTargets(false);
@@ -1046,13 +1053,7 @@ namespace Aetherweave
             if (u == null || committed || paused || !eng.CanUse(u, k)) return;
             if (k == ActionKind.Defend) { Commit(k, null); return; }
             var aim = selected != null && eng.CanTarget(u, k, selected) ? selected : eng.DefaultTarget(u, k);
-            var pv = eng.Preview(u, k, aim);
-            if (pv != null && pv.allies) { Commit(k, aim); return; }
-            if (targeting && pickedKind == k) { Commit(k, aim); return; }   // the second tap confirms
-            pickedKind = k; targeting = true; selected = aim;
-            hud.Highlight(k);
-            legal.Clear(); legal.AddRange(eng.LegalTargets(u, k));
-            ShowTargets(true);
+            Commit(k, aim);   // one tap (owner, 23 Dec): on the picked enemy if this move can reach him, else its usual target
         }
 
         void Commit(ActionKind k, BattleUnit t)
@@ -1075,8 +1076,8 @@ namespace Aetherweave
                 if (d < reach * f.scale * 1.6f && d < bestD) { bestD = d; best = f; }
             }
             if (best == null) return;
-            selected = best.u;
-            Commit(pickedKind, best.u);
+            selected = best.u;   // picks the target; the next command goes to him (owner, 23 Dec: one tap per command)
+            Haptics.Tick();
         }
 
         /// <summary>Rings under the enemies this move can reach; the one it will hit is bright and pulsing.</summary>
