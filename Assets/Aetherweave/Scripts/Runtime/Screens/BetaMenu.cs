@@ -30,12 +30,13 @@ namespace Aetherweave
         public static void Add(RectTransform root)
         {
             bool phone = UI.Phone;
-            float bw = phone ? 380 : 320, bh = phone ? 84 : 72;
-            var b = UI.Button(root, "Beta Features", null, BtnStyle.Dark, phone ? 28 : 24);
+            // owner, 23 Dec (option B): small, bottom left (it's a developer drawer; the right side holds the summon card's banners)
+            float bw = phone ? 210 : 170, bh = phone ? 64 : 52;
+            var b = UI.Button(root, "Beta", null, BtnStyle.Dark, phone ? 24 : 20);
             var brt = b.GetComponent<RectTransform>();
-            UI.Place(brt, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-28, 24), new Vector2(bw, bh));
+            UI.Place(brt, new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 24), new Vector2(bw, bh));
             var t = b.GetComponentInChildren<Text>(true);
-            if (t != null) { t.text = "Beta Features  \u25B2"; t.color = UI.GoldLight; t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = t.fontSize; }
+            if (t != null) { t.text = "Beta  \u25B2"; t.color = UI.GoldLight; t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = t.fontSize; }
             UI.Trim(b.GetComponent<Image>(), UI.Gold);
             // a count of the features inside
             var badge = UI.Image(b.transform, new Color(0.88f, 0.33f, 0.24f, 1f), UI.Pill, "Count");
@@ -63,7 +64,7 @@ namespace Aetherweave
             var bg = UI.Image(root, new Color(0.11f, 0.08f, 0.05f, 0.97f), UI.Rounded, "BetaPanel");
             UI.Trim(bg, UI.Gold);
             var prt = bg.rectTransform;
-            prt.anchorMin = prt.anchorMax = new Vector2(1, 0); prt.pivot = new Vector2(1, 0);
+            prt.anchorMin = prt.anchorMax = new Vector2(0, 0); prt.pivot = new Vector2(0, 0);   // slides up at the bottom left, over its button
             prt.sizeDelta = new Vector2(pw, ph);
 
             var title = UI.Text(prt, "Beta Features", phone ? 36 : 30, UI.GoldLight, TextAnchor.MiddleLeft, true);
@@ -169,7 +170,7 @@ namespace Aetherweave
         {
             if (rt == null) return;
             float e = 1f - (1f - t) * (1f - t);   // ease out
-            rt.anchoredPosition = new Vector2(-28f, Mathf.Lerp(-height - 20f, 0f, e));
+            rt.anchoredPosition = new Vector2(28f, Mathf.Lerp(-height - 20f, 0f, e));
             if (shade != null)
             {
                 var img = shade.GetComponent<Image>();

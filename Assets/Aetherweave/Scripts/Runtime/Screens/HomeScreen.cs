@@ -29,7 +29,7 @@ namespace Aetherweave
 
             BuildCompanion();
             BuildMenu();
-            BuildCorner();
+            if (!HomeBanner.HasArt) BuildCorner();   // without Muse's banner art: the old fold-up column on the left
             BetaMenu.Add(root);   // bottom right: every beta feature in one slide-up menu (owner, 23 Dec)
             int day = Unlocks.Has(Feature.Login) ? Login.Check() : 0; // once a day (from stage 1-6): claims the calendar reward and shows it
             DungeonSys.Daily();
@@ -387,7 +387,14 @@ namespace Aetherweave
             var card = UI.Panel(root);
             var crt = card.rectTransform;
             crt.anchorMin = crt.anchorMax = new Vector2(1, 0.5f); crt.pivot = new Vector2(1, 0.5f);
-            crt.sizeDelta = new Vector2(620, 560); crt.anchoredPosition = new Vector2(-40, 10);
+            crt.sizeDelta = new Vector2(620, 560);
+            if (HomeBanner.HasArt)
+            {
+                // option B (owner, 23 Dec): up under the currencies, so the banners can hang beneath it
+                crt.anchorMin = crt.anchorMax = new Vector2(1, 1); crt.pivot = new Vector2(1, 1);
+                crt.anchoredPosition = new Vector2(-40, -(GameRoot.PillClear + 56));
+            }
+            else crt.anchoredPosition = new Vector2(-40, 10);
             UI.Outline(card, UI.Gold, 2);
             // the shrine frame: red woven banners at both sides and a sun medallion on top
             Relic.Pennant(card.transform, new Vector2(0, 1), new Vector2(-4, -10), new Vector2(44, 300));
@@ -420,6 +427,45 @@ namespace Aetherweave
                 var sn = Relic.Sun(go.transform, 40, x < 0 ? 12f : -12f, new Color32(6, 90, 84, 255));
                 sn.anchoredPosition = new Vector2(x, 0);
             }
+            if (HomeBanner.HasArt) CardMenu(card.rectTransform);
+        }
+
+        /// <summary>Option B (owner, 23 Dec): the home menu as four short red banners hanging in a row from the summon
+        /// card's bottom edge (Codex, Mail, Events, Farm), one charm each, unrolled together by a knob on the card's edge.</summary>
+        void CardMenu(RectTransform card)
+        {
+            var host = UI.Node("CardBanners", card);
+            host.anchorMin = host.anchorMax = new Vector2(0.5f, 0); host.pivot = new Vector2(0.5f, 1);
+            host.anchoredPosition = new Vector2(0, 6); host.sizeDelta = new Vector2(card.sizeDelta.x, 10);
+            var items = new List<RectTransform>();
+            bool anyDot = false;
+
+            var codexIcon = Resources.Load<Sprite>("Rail/icon_codex");   // Muse's painted book, when it comes
+            if (codexIcon == null) codexIcon = Game.DB.MenuIcon("codex");
+            if (codexIcon == null) codexIcon = Game.DB.MenuIcon("nav_campaign");
+            var cx = RoundIcon(host, "codex", "Codex", CodexUI.Show, codexIcon);
+            if (CodexUI.AnyDot) { Relic.GemDot(cx.transform); anyDot = true; }
+            items.Add(cx.GetComponent<RectTransform>());
+
+            var mail = RoundIcon(host, "mail", "Mail", MailUI.Show);
+            if (MailSys.Waiting > 0) { Relic.GemDot(mail.transform); anyDot = true; }
+            items.Add(mail.GetComponent<RectTransform>());
+
+            var ev = RoundIcon(host, "nav_events", "Events", () => GameRoot.I.Navigate(ScreenId.Events));
+            Unlocks.Badge(ev, Feature.Events, 30);
+            items.Add(ev.GetComponent<RectTransform>());
+
+            var farm = FarmIcon(host);
+            if (farm != null) { items.Add(farm.GetComponent<RectTransform>()); anyDot |= Farm.ReadyCount() > 0; }
+
+            // the knob: a sun on the card's bottom edge with the arrow on it
+            var knob = UI.Button(host, null, null, BtnStyle.Dark);
+            var chev = UI.Image(knob.transform, Color.white, UI.CtlNext != null ? UI.CtlNext : UI.Triangle, "Chevron");
+            chev.preserveAspect = true; chev.raycastTarget = false;
+            var dot = Relic.GemDot(knob.transform, 18f);
+            var bn = host.gameObject.AddComponent<CardBanners>();
+            bn.Setup(root, items, knob.GetComponent<RectTransform>(), chev.rectTransform, dot, anyDot);
+            knob.onClick.AddListener(bn.Toggle);
         }
 
         /// <summary>Choose the home companion. Owner, 21 Dec: with every hero recruited the window outgrew the screen
@@ -816,7 +862,7 @@ namespace Aetherweave
 
         /// <summary>A column button restyled as a charm sewn on the cloth: no tablet, a gold ring round its icon on a dark
         /// red disc, the word underneath, the waiting gem on the ring.</summary>
-        static void Charm(RectTransform b, float charm, float labelH)
+        public static void Charm(RectTransform b, float charm, float labelH)
         {
             var img = b.GetComponent<Image>();
             var g = b.GetComponent<UIGradient>(); if (g != null) Destroy(g);
@@ -909,6 +955,192 @@ namespace Aetherweave
             chevron.localEulerAngles = new Vector3(0, 0, open ? 90f : -90f);
             if (arrowDot != null) arrowDot.gameObject.SetActive(anyDot && !open);
             if (!open && p <= 0f) swing.localEulerAngles = Vector3.zero;
+        }
+    }
+
+    /// <summary>
+    /// Option B's menu (owner, 23 Dec): short red banners in a row under the summon card, one charm each, rolled up into
+    /// little rolls under its edge and unrolled together by the sun knob on the edge. The same pieces as HomeBanner
+    /// (Muse's cloth, roll, tassels, charms); shrinks to fit when the screen is short. Remembers open or closed.
+    /// </summary>
+    public class CardBanners : MonoBehaviour
+    {
+        const string Key = "aw.home.cardbanners";
+        const float Dur = 0.4f, Stagger = 0.05f;
+
+        class Strand
+        {
+            public RectTransform swing, clip, roll, item;
+            public RectMask2D mask;
+            public Image tassels;
+            public CanvasGroup group;
+        }
+
+        static Sprite Art(string n) { return Resources.Load<Sprite>("Rail/" + n); }
+
+        readonly List<Strand> strands = new List<Strand>();
+        RectTransform screen, chevron;
+        Image arrowDot;
+        bool open, anyDot, animating, fitted;
+        float t = 9f, w, fullH, tasH, swayT = 99f;
+
+        public void Setup(RectTransform screenRoot, List<RectTransform> items, RectTransform knob, RectTransform chev, Image dot, bool dotInside)
+        {
+            screen = screenRoot; chevron = chev; arrowDot = dot; anyDot = dotInside;
+            bool phone = UI.Phone;
+            var host = (RectTransform)transform;
+            float cardW = host.sizeDelta.x;
+            int n = Mathf.Max(1, items.Count);
+            float pitch = (cardW - 40f) / n;
+            w = Mathf.Min(phone ? 136f : 120f, pitch - 14f);
+            float charm = Mathf.Min(phone ? 88f : 74f, w - 34f), labelH = phone ? 28f : 22f, topPad = phone ? 18f : 14f;
+            fullH = topPad + charm + labelH + 10f;
+            var tasArt = Art("banner_tassels");
+            tasH = tasArt != null ? w * tasArt.rect.height / tasArt.rect.width : 0f;
+
+            for (int i = 0; i < items.Count; i++)
+            {
+                float x = -cardW * 0.5f + 20f + pitch * (i + 0.5f);
+                var st = new Strand();
+                st.swing = UI.Node("Strand" + i, host);
+                st.swing.anchorMin = st.swing.anchorMax = new Vector2(0.5f, 1); st.swing.pivot = new Vector2(0.5f, 1);
+                st.swing.anchoredPosition = new Vector2(x, 0); st.swing.sizeDelta = new Vector2(w, fullH);
+                st.clip = UI.Node("Clip", st.swing);
+                st.clip.anchorMin = st.clip.anchorMax = new Vector2(0.5f, 1); st.clip.pivot = new Vector2(0.5f, 1);
+                st.clip.anchoredPosition = Vector2.zero;
+                st.mask = st.clip.gameObject.AddComponent<RectMask2D>();
+                var cloth = UI.Image(st.clip, Color.white, Art("banner_cloth"), "Cloth");
+                cloth.raycastTarget = false;
+                var crt = cloth.rectTransform;
+                crt.anchorMin = crt.anchorMax = new Vector2(0.5f, 1); crt.pivot = new Vector2(0.5f, 1);
+                crt.anchoredPosition = Vector2.zero; crt.sizeDelta = new Vector2(w, fullH);
+                // the cloth art is long: show only its foot at this length (no squashing; the foot's red is the one the
+                // tassels were matched to)
+                var cs = cloth.sprite;
+                if (cs != null)
+                {
+                    float artH = w * cs.rect.height / cs.rect.width;
+                    cloth.type = Image.Type.Filled; cloth.fillMethod = Image.FillMethod.Vertical; cloth.fillOrigin = 0;
+                    cloth.fillAmount = Mathf.Clamp01(fullH / artH);
+                    crt.pivot = new Vector2(0.5f, 0); crt.anchoredPosition = new Vector2(0, -fullH); crt.sizeDelta = new Vector2(w, artH);
+                }
+
+                var b = items[i];
+                b.SetParent(st.clip, false);
+                b.anchorMin = b.anchorMax = new Vector2(0.5f, 1); b.pivot = new Vector2(0.5f, 1);
+                b.sizeDelta = new Vector2(w - 4f, charm + labelH);
+                b.anchoredPosition = new Vector2(0, -topPad);
+                b.localScale = Vector3.one;
+                HomeBanner.Charm(b, charm, labelH);
+                st.item = b;
+                st.group = b.GetComponent<CanvasGroup>(); if (st.group == null) st.group = b.gameObject.AddComponent<CanvasGroup>();
+
+                st.tassels = UI.Image(st.swing, Color.white, tasArt, "Tassels");
+                st.tassels.raycastTarget = false;
+                var trt = st.tassels.rectTransform;
+                trt.anchorMin = trt.anchorMax = new Vector2(0.5f, 1); trt.pivot = new Vector2(0.5f, 1);
+                trt.sizeDelta = new Vector2(w, tasH);
+                trt.anchoredPosition = new Vector2(0, -fullH + tasH * 14f / 85f);
+
+                var ri = UI.Image(st.swing, Color.white, Art("banner_roll"), "Roll");
+                ri.raycastTarget = false;
+                st.roll = ri.rectTransform;
+                st.roll.anchorMin = st.roll.anchorMax = new Vector2(0.5f, 1); st.roll.pivot = new Vector2(0.5f, 0.5f);
+                st.roll.sizeDelta = new Vector2(w + 14f, (w + 14f) * 120f / 400f);
+                strands.Add(st);
+            }
+
+            // the knob over the middle of the card's edge
+            float ks = phone ? 70f : 56f;
+            knob.SetAsLastSibling();
+            knob.anchorMin = knob.anchorMax = new Vector2(0.5f, 1); knob.pivot = new Vector2(0.5f, 0.5f);
+            knob.sizeDelta = new Vector2(ks, ks); knob.anchoredPosition = new Vector2(0, 0);
+            var ki = knob.GetComponent<Image>();
+            if (ki != null) { ki.sprite = UI.Circle; ki.color = new Color32(214, 160, 60, 255); var g = knob.GetComponent<UIGradient>(); if (g != null) Destroy(g); }
+            var ktr = knob.Find(UI.TrimName); if (ktr != null) ktr.gameObject.SetActive(false);
+            var sun = Relic.Sun(knob, ks + 14f, 0f);
+            sun.SetAsFirstSibling();
+            sun.anchorMin = sun.anchorMax = new Vector2(0.5f, 0.5f); sun.anchoredPosition = Vector2.zero;
+            chevron.anchorMin = chevron.anchorMax = new Vector2(0.5f, 0.5f);
+            chevron.sizeDelta = new Vector2(ks * 0.42f, ks * 0.42f); chevron.anchoredPosition = Vector2.zero;
+            chevron.GetComponent<Image>().color = new Color32(70, 20, 12, 255);
+            if (arrowDot != null) { var da = Art("banner_charm_dot"); if (da != null) arrowDot.sprite = da; }
+
+            open = PlayerPrefs.GetInt(Key, 1) == 1;
+            t = 9f;
+            Apply();
+        }
+
+        public void Toggle()
+        {
+            if (AudioManager.I != null) AudioManager.I.Sfx("click");
+            Haptics.Tick();
+            open = !open;
+            PlayerPrefs.SetInt(Key, open ? 1 : 0);
+            t = Settings.BatterySaver ? 9f : 0f;
+            animating = true;
+            swayT = 99f;
+            foreach (var st in strands) st.swing.localEulerAngles = Vector3.zero;
+            Apply();
+        }
+
+        void Update()
+        {
+            if (!fitted) Fit();
+            float dt = Time.unscaledDeltaTime;
+            if (animating)
+            {
+                t += dt;
+                if (t >= Dur + Stagger * strands.Count) { animating = false; if (open && !Settings.BatterySaver) swayT = 0f; }
+                Apply();
+            }
+            if (swayT < 1f)
+            {
+                swayT += dt;
+                for (int i = 0; i < strands.Count; i++)
+                {
+                    float s = swayT - i * 0.06f;
+                    float a = s <= 0f || swayT >= 1f ? 0f : 2.6f * Mathf.Sin(s * 11f) * Mathf.Exp(-s * 4.5f);
+                    strands[i].swing.localEulerAngles = new Vector3(0, 0, a);
+                }
+            }
+        }
+
+        /// <summary>Shrinks the row if the open banners would run off the bottom of the screen.</summary>
+        void Fit()
+        {
+            if (screen == null || screen.rect.height < 10f) return;
+            fitted = true;
+            var host = (RectTransform)transform;
+            float top = screen.InverseTransformPoint(host.position).y - screen.rect.yMin;
+            float need = fullH + tasH * 71f / 85f + 10f;
+            float k = Mathf.Clamp(top / need, 0.55f, 1f);
+            foreach (var st in strands) st.swing.localScale = new Vector3(k, k, 1f);
+        }
+
+        void Apply()
+        {
+            for (int i = 0; i < strands.Count; i++)
+            {
+                var st = strands[i];
+                // opening unrolls left to right; closing rolls up right to left
+                float delay = (open ? i : strands.Count - 1 - i) * Stagger;
+                float k = Mathf.Clamp01((t - delay) / Dur);
+                k = k * k * (3f - 2f * k);
+                float p = open ? k : 1f - k;
+                float h = fullH * p;
+                st.clip.sizeDelta = new Vector2(w + 2f, h);
+                st.mask.enabled = p < 0.999f;   // no mask while it sways (RectMask2D clips rotated content square)
+                st.roll.anchoredPosition = new Vector2(0, -h);
+                st.roll.gameObject.SetActive(p < 0.999f);
+                float tk = Mathf.Clamp01((p - 0.9f) / 0.1f);
+                st.tassels.color = new Color(1, 1, 1, tk);
+                st.tassels.gameObject.SetActive(tk > 0f);
+                bool shown = p > 0.75f;
+                st.group.blocksRaycasts = st.group.interactable = shown;
+            }
+            chevron.localEulerAngles = new Vector3(0, 0, open ? 90f : -90f);
+            if (arrowDot != null) arrowDot.gameObject.SetActive(anyDot && !open);
         }
     }
 }
