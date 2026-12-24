@@ -656,3 +656,4 @@ Sweep (owner, 21 Dec, "look for bugs and tighten"): dates written and read in in
 - 23 Dec: rail Heroes button: red notification dot 48 (3x the old 16), visit heart moved to the top-left corner.
 - 23 Dec: rail Heroes badges both 64 (red dot top-right, heart top-left).
 - 23 Dec: notification dots everywhere are a flat red dot in a gold ring (Rail/notif_dot.png, drawn here; option B), not the faceted ruby; hearts unchanged. Rail Heroes dot 34, home dots 26. Fixed: UI.Advantage never loaded (its line sat inside a comment).
+- 23 Dec: main menu order (rail and top bar): Home, Story, Heroes, Armory, Summon, Market (play, your team, then spending).
