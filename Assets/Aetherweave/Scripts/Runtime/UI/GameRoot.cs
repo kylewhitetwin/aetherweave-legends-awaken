@@ -618,7 +618,7 @@ namespace Aetherweave
                 case ScreenId.Battle3D: current = new Battle3DScreen(); break;
                 case ScreenId.Armory: current = new ArmoryScreen(); break;
                 case ScreenId.Lodge3D: current = new LodgeCityScreen(arg as CharacterData); break;
-                case ScreenId.Lodge2D: current = new Lodge2DScreen(); break;
+                case ScreenId.Lodge2D: current = new Lodge2DScreen(arg as Lodge2DScreen.Arrival); break;
                 case ScreenId.Farm: current = new FarmScreen(arg as string == "lodge"); break;
                 case ScreenId.SpriteTest: current = new SpriteTestScreen(arg as string); break;
                 case ScreenId.BattleStage: current = new BattleStageScreen(); break;

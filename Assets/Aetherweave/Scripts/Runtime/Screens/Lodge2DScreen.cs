@@ -26,28 +26,90 @@ namespace Aetherweave
 
         /// <summary>Picture pixels to a metre of the city.</summary>
         const float Ppm = 70f;
-        /// <summary>The courtyard's edges in city metres (x west to east, z south to north).</summary>
-        static readonly Rect Bounds = new Rect(-26f, -24f, 52f, 46f);   // x -26..26, z -24..22
         const float Speed = 5.2f, Radius = 0.45f, TalkReach = 2.3f;
-
-        /// <summary>Where you can walk: inside the courtyard's walls, from the palace steps (z +20) down to the gate's
-        /// inner arch (z -18). Traced from Muse's painting (24 Dec).</summary>
-        static readonly Rect Walk = R(-24.3f, -18.2f, 24.3f, 20f);
-
-        /// <summary>Where you can't walk (city metres: x0, z0, x1, z1), traced from the painting: the side walls' pillars,
-        /// the herb beds, the planters, the arm-wrestling table and the gate's pillars. The fountain is <see cref="FountainAt"/>.</summary>
-        static readonly Rect[] Solid =
+        /// <summary>
+        /// A district of the 2D city (owner, 24 Dec: "continue": the courtyard's neighbours). All in city metres, the 3D
+        /// city's own (x east, z north), so heroes stand where the 3D city puts them. map: its painting in
+        /// Resources/Lodge2D (a plain stand-in until Muse paints it); bounds: the picture's edges; walk: where you can go;
+        /// solids and pools: what you bump into; exits: walk into one to go next door.
+        /// </summary>
+        public class District
         {
-            R(-26f, 11.6f, -23.5f, 22f), R(23.5f, 11.6f, 26f, 22f),   // the walls beside the palace front
-            R(-26f, 0.6f, -20.3f, 11.6f), R(20f, 0.6f, 26f, 11.6f),   // the pillared wall sections with torches
-            R(-20f, 1.2f, -10.8f, 4.7f),                              // the upper herb bed
-            R(-22.4f, -8.3f, -12.25f, -4f),                           // the lower herb bed
-            R(9.3f, 5.4f, 14.2f, 10.2f), R(13.8f, 1.5f, 21.7f, 11.5f), R(11.5f, 2.7f, 16.9f, 6.6f),   // the planter cluster
-            R(-19f, -12.5f, -14.6f, -9.25f),                          // the table and stools
-            R(-4.8f, -18.2f, -2.3f, -16.9f), R(2.3f, -18.2f, 4.9f, -16.9f),   // the gate's pillars
+            public string id, name, map;
+            public Rect bounds, walk;
+            public Rect[] solids = new Rect[0];
+            public Vector3[] pools = new Vector3[0];   // x, z, radius
+            public Exit[] exits = new Exit[0];
+            public Vector2 start;
+        }
+        public class Exit { public Rect zone; public string to, label; public Vector2 arrive; }
+
+        /// <summary>Where you arrive: a district and a spot (Navigate's argument).</summary>
+        public class Arrival { public string district; public Vector2 at; }
+
+        static readonly District[] Districts =
+        {
+            new District
+            {
+                id = "courtyard", name = "The Palace Courtyard", map = "courtyard",
+                bounds = R(-26f, -24f, 26f, 22f),
+                walk = R(-24.3f, -18.2f, 24.3f, 20f),   // traced from Muse's painting (24 Dec): palace steps to the gate's arch
+                solids = new[]
+                {
+                    R(-26f, 11.6f, -23.5f, 22f), R(23.5f, 11.6f, 26f, 22f),   // the walls beside the palace front
+                    R(-26f, 0.6f, -20.3f, 11.6f), R(20f, 0.6f, 26f, 11.6f),   // the pillared wall sections with torches
+                    R(-20f, 1.2f, -10.8f, 4.7f),                              // the upper herb bed
+                    R(-22.4f, -8.3f, -12.25f, -4f),                           // the lower herb bed
+                    R(9.3f, 5.4f, 14.2f, 10.2f), R(13.8f, 1.5f, 21.7f, 11.5f), R(11.5f, 2.7f, 16.9f, 6.6f),   // the planter cluster
+                    R(-19f, -12.5f, -14.6f, -9.25f),                          // the table and stools
+                    R(-4.8f, -18.2f, -2.3f, -16.9f), R(2.3f, -18.2f, 4.9f, -16.9f),   // the gate's pillars
+                },
+                pools = new[] { new Vector3(0f, -1.3f, 3.6f) },   // the fountain
+                exits = new[]
+                {
+                    new Exit { zone = R(23.9f, -3f, 24.3f, 3f), to = "market", label = "To the Market ›", arrive = new Vector2(26.6f, 0f) },
+                    new Exit { zone = R(-24.3f, -3f, -23.9f, 3f), to = "docks", label = "‹ To the Docks", arrive = new Vector2(-26.6f, 0f) },
+                    new Exit { zone = R(-2.3f, -18.2f, 2.3f, -17.8f), to = "temple", label = "To the Temple", arrive = new Vector2(0f, -26.6f) },
+                },
+                start = new Vector2(0f, -16f),
+            },
+            new District
+            {
+                id = "market", name = "The Market", map = "market",
+                bounds = R(24f, -30f, 52f, 26f), walk = R(25f, -29f, 51f, 25f),
+                solids = new[] { R(34f, 14f, 44f, 24f) },   // the tavern
+                exits = new[] { new Exit { zone = R(25f, -3f, 25.4f, 3f), to = "courtyard", label = "‹ The Palace Courtyard", arrive = new Vector2(23.2f, 0f) } },
+                start = new Vector2(26.6f, 0f),
+            },
+            new District
+            {
+                id = "docks", name = "The Docks and Reeds", map = "docks",
+                bounds = R(-52f, -30f, -24f, 26f), walk = R(-51f, -29f, -25f, 25f),
+                exits = new[] { new Exit { zone = R(-25.4f, -3f, -25f, 3f), to = "courtyard", label = "The Palace Courtyard ›", arrive = new Vector2(-23.2f, 0f) } },
+                start = new Vector2(-26.6f, 0f),
+            },
+            new District
+            {
+                id = "temple", name = "The Temple Plaza", map = "temple",
+                bounds = R(-36f, -66f, 30f, -24f), walk = R(-35f, -65f, 29f, -25f),
+                solids = new[] { R(-30f, -66f, 26f, -52f) },   // the temple's lowest tier (its steps and summit are upstairs)
+                exits = new[] { new Exit { zone = R(-2.3f, -25.4f, 2.3f, -25f), to = "courtyard", label = "The Palace Courtyard", arrive = new Vector2(0f, -16.8f) } },
+                start = new Vector2(0f, -26.6f),
+            },
         };
-        static readonly Vector2 FountainAt = new Vector2(0f, -1.3f);
-        const float FountainR = 3.6f;
+
+        static District Find(string id) { foreach (var d in Districts) if (d.id == id) return d; return Districts[0]; }
+
+        readonly District D;
+        readonly Vector2 arriveAt;
+        Rect Bounds { get { return D.bounds; } }
+
+        public Lodge2DScreen(Arrival a = null)
+        {
+            D = Find(a != null ? a.district : "courtyard");
+            arriveAt = a != null ? a.at : D.start;
+        }
+
         static Rect R(float x0, float z0, float x1, float z1) { return new Rect(x0, z0, x1 - x0, z1 - z0); }
 
         // ---------- state ----------
@@ -59,6 +121,7 @@ namespace Aetherweave
         Actor walkTo;                  // a hero you tapped: talk when you reach him
         Button talkBtn, inviteBtn; Text talkText;
         bool inScene;   // an invitation is playing: no walking
+        bool leaving;   // walked into a way out
         RectTransform bubble; Text bubbleText; float bubbleLeft; Actor bubbleOn;
         bool night;
 
@@ -98,7 +161,7 @@ namespace Aetherweave
 
             // you, and the heroes where the 3D city puts them now
             var avatar = Account.AvatarHero();
-            me = MakeActor(avatar, new Vector2(0f, -16f), false, true);   // just inside the south gate
+            me = MakeActor(avatar, arriveAt, false, true);
             var seen = new HashSet<string>();
             foreach (var h in Game.Save.heroes)
             {
@@ -136,7 +199,7 @@ namespace Aetherweave
             top.sizeDelta = new Vector2(0, 96);
             var back = UI.Button(top, "‹ Lodge", () => GameRoot.I.Navigate(ScreenId.Interact), BtnStyle.Dark, 24);
             UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(24 + GameRoot.FrameLeft, 0), new Vector2(180, 64));
-            var title = UI.Text(top, "The Palace Courtyard   <size=20><color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">2D city prototype · " + (night ? "Night" : "Day") + " · " + DateTime.Now.ToString("HH:mm") + "</color></size>", 30, UI.Gold, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            var title = UI.Text(top, D.name + "   <size=20><color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">2D city prototype · " + (night ? "Night" : "Day") + " · " + DateTime.Now.ToString("HH:mm") + "</color></size>", 30, UI.Gold, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             UI.Fill(title.rectTransform, 240, 0, 240, 0); title.raycastTarget = false;
             UI.Shadow(title, 2);
 
@@ -158,12 +221,27 @@ namespace Aetherweave
 
         void DrawGround()
         {
-            var art = Resources.Load<Texture2D>("Lodge2D/courtyard");   // as a texture: it imports either way
+            var art = Resources.Load<Texture2D>("Lodge2D/" + D.map);   // as a texture: it imports either way
             if (art != null)
             {
                 var raw = UI.Node("Painting", map).gameObject.AddComponent<RawImage>();
                 raw.texture = art; raw.raycastTarget = false;
                 UI.Fill(raw.rectTransform);
+                DrawExits();
+                return;
+            }
+            if (D.id != "courtyard")
+            {
+                // a district Muse hasn't painted yet: plain paving, its buildings as blocks, its pools as water
+                var g = UI.Image(map, Color.Lerp(UI.Sandstone, UI.Panel2, 0.35f), UI.White, "Paving");
+                UI.Fill(g.rectTransform); g.raycastTarget = false;
+                var w = UI.Image(map, Color.Lerp(UI.Sandstone, UI.Parchment, 0.2f), UI.White, "Walk");
+                Box(w.rectTransform, D.walk); w.raycastTarget = false;
+                foreach (var r in D.solids) Shape(r, UI.SandstoneDark, UI.RoundedSmall, "Building");
+                foreach (var pl in D.pools) Shape(new Rect(pl.x - pl.z, pl.y - pl.z, pl.z * 2f, pl.z * 2f), UI.AetherDeep, UI.Circle, "Water");
+                var note = UI.Text(map, D.name + "\n<size=26>(not painted yet)</size>", 40, new Color(UI.Ink.r, UI.Ink.g, UI.Ink.b, 0.35f), TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                Box(note.rectTransform, R(D.walk.center.x - 10f, D.walk.center.y - 2f, D.walk.center.x + 10f, D.walk.center.y + 2f)); note.raycastTarget = false;
+                DrawExits();
                 return;
             }
             // a plain stand-in until the painting comes: paving, the palace front, the fountain, the beds and planters
@@ -176,9 +254,28 @@ namespace Aetherweave
             Shape(R(-26f, 21f, 26f, 22f), UI.SandstoneDark, UI.White, "PalaceFront");
             var palace = UI.Image(map, UI.Obsidian, UI.White, "Palace");
             Box(palace.rectTransform, R(-26f, 22f, 26f, 22f + 2f)); palace.raycastTarget = false;
-            Shape(new Rect(FountainAt.x - FountainR, FountainAt.y - FountainR, FountainR * 2f, FountainR * 2f), UI.SandstoneDark, UI.Circle, "FountainRim");
-            Shape(new Rect(FountainAt.x - FountainR + 0.6f, FountainAt.y - FountainR + 0.6f, FountainR * 2f - 1.2f, FountainR * 2f - 1.2f), UI.AetherDeep, UI.Circle, "FountainWater");
-            foreach (var r in Solid) Shape(r, UI.Jade, UI.RoundedSmall, "Solid");
+            foreach (var pl in D.pools)
+            {
+                Shape(new Rect(pl.x - pl.z, pl.y - pl.z, pl.z * 2f, pl.z * 2f), UI.SandstoneDark, UI.Circle, "FountainRim");
+                Shape(new Rect(pl.x - pl.z + 0.6f, pl.y - pl.z + 0.6f, pl.z * 2f - 1.2f, pl.z * 2f - 1.2f), UI.AetherDeep, UI.Circle, "FountainWater");
+            }
+            foreach (var r in D.solids) Shape(r, UI.Jade, UI.RoundedSmall, "Solid");
+            DrawExits();
+        }
+
+        /// <summary>A sign at each way out: where it leads.</summary>
+        void DrawExits()
+        {
+            foreach (var e in D.exits)
+            {
+                var t = UI.Text(map, e.label, 26, UI.GoldLight, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                UI.Shadow(t, 3); t.raycastTarget = false;
+                var c = e.zone.center;
+                // set the sign a little inside the district, so it isn't cut off at the edge
+                var inward = D.walk.center - c; inward = inward.sqrMagnitude > 0f ? inward.normalized : Vector2.zero;
+                var at = c + inward * 2.6f;
+                Box(t.rectTransform, R(at.x - 5f, at.y - 0.5f, at.x + 5f, at.y + 0.5f));
+            }
         }
 
         void Shape(Rect r, Color c, Sprite s, string name)
@@ -195,7 +292,7 @@ namespace Aetherweave
             rt.sizeDelta = r.size * Ppm;
         }
 
-        static Vector2 CityToMap(Vector2 c) { return new Vector2((c.x - Bounds.center.x) * Ppm, (c.y - Bounds.center.y) * Ppm); }
+        Vector2 CityToMap(Vector2 c) { return new Vector2((c.x - Bounds.center.x) * Ppm, (c.y - Bounds.center.y) * Ppm); }
 
         Vector2 ScreenToCity(Vector2 screen)
         {
@@ -294,6 +391,19 @@ namespace Aetherweave
                 else { target = null; walkTo = null; }
             }
             Place(me);
+            // walking into a way out takes you next door
+            if (me.walking && !leaving)
+                foreach (var e in D.exits)
+                {
+                    var z = e.zone; float m = Radius + 0.15f;
+                    if (me.pos.x > z.xMin - m && me.pos.x < z.xMax + m && me.pos.y > z.yMin - m && me.pos.y < z.yMax + m)
+                    {
+                        leaving = true;
+                        AudioManager.I.Sfx("click");
+                        GameRoot.I.Navigate(ScreenId.Lodge2D, new Arrival { district = e.to, at = e.arrive });
+                        return;
+                    }
+                }
             foreach (var a in heroes)
             {
                 // heroes turn to look at you when you're close
@@ -322,9 +432,10 @@ namespace Aetherweave
 
         bool Free(Vector2 p)
         {
-            if (p.x - Radius < Walk.xMin || p.x + Radius > Walk.xMax || p.y - Radius < Walk.yMin || p.y + Radius > Walk.yMax) return false;
-            if ((p - FountainAt).magnitude < FountainR + Radius) return false;
-            foreach (var s in Solid)
+            var w = D.walk;
+            if (p.x - Radius < w.xMin || p.x + Radius > w.xMax || p.y - Radius < w.yMin || p.y + Radius > w.yMax) return false;
+            foreach (var pl in D.pools) if ((p - new Vector2(pl.x, pl.y)).magnitude < pl.z + Radius) return false;
+            foreach (var s in D.solids)
                 if (p.x + Radius > s.xMin && p.x - Radius < s.xMax && p.y + Radius > s.yMin && p.y - Radius < s.yMax) return false;
             foreach (var a in heroes) if ((a.pos - p).sqrMagnitude < (Radius * 2f) * (Radius * 2f)) return false;
             return true;
