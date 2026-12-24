@@ -85,7 +85,7 @@ namespace Aetherweave
             img.sprite = offArt; img.color = Color.white;
             // 9-sliced (80 px borders in the meta): only the middle stretches, so the corner studs stay round on any tile;
             // the borders drawn at about 30% of the tile's height
-            if (offArt.border.sqrMagnitude > 0f)
+            if (offArt.border.w > 0f)
             {
                 img.type = Image.Type.Sliced;
                 float h = b.GetComponent<LayoutElement>() != null && b.GetComponent<LayoutElement>().preferredHeight > 0 ? b.GetComponent<LayoutElement>().preferredHeight : 90f;
