@@ -540,9 +540,9 @@ namespace Aetherweave
             head.gameObject.AddComponent<LayoutElement>().minHeight = 290;
             // the name row (owner-approved mockup, 23 Dec, "Hero page header mockups" board A): the name, then the element
             // and class boxes side by side, each with its symbol (the favourite and lock sit beside the portrait, owner 23 Dec)
-            var nameRow = Widgets.Row(head, 70, 12);
+            var nameRow = Widgets.Row(head, 84, 14);
             var hc = c;
-            var nm = UI.Text(nameRow, c.displayName, 54, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            var nm = UI.Text(nameRow, c.displayName, 66, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             var elTag = UI.Tag(nameRow, ElementInfo.Name(c.element), HeroFilter.ElementColor(c.element));
             HeroInfoPopups.Tappable(elTag, ElementInfo.Name(c.element), () => HeroInfoPopups.ShowElement(hc));
             TagIcon(elTag, Game.DB != null ? Game.DB.ElementIcon(c.element) : null, ElementInfo.Name(c.element));
@@ -553,24 +553,26 @@ namespace Aetherweave
             int clIx = (int)ClassInfo.Archetype(c.Class);
             TagIcon(classTag, clIcons != null && clIx < clIcons.Length ? clIcons[clIx] : null, ClassInfo.Name(c.Class));
             // the name takes its own width, so the boxes sit right after it; a long name shrinks to leave them room
-            float boxesW = TagWidth(ElementInfo.Name(c.element)) + TagWidth(ClassInfo.Name(c.Class)) + 24f;
+            float boxesW = TagWidth(ElementInfo.Name(c.element)) + TagWidth(ClassInfo.Name(c.Class)) + 28f;
             float maxNameW = Mathf.Max(200f, headW - boxesW - 12f);
-            UI.Size(nm, Mathf.Min(nm.preferredWidth + 6f, maxNameW), 70);
-            nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 28; nm.resizeTextMaxSize = nm.fontSize; nm.verticalOverflow = VerticalWrapMode.Truncate;
-            var title = UI.Text(head, c.title, 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Italic);
-            UI.Size(title, -1, 44);
-            title.resizeTextForBestFit = true; title.resizeTextMinSize = 20; title.resizeTextMaxSize = 32; title.verticalOverflow = VerticalWrapMode.Truncate;
+            UI.Size(nm, Mathf.Min(nm.preferredWidth + 6f, maxNameW), 84);
+            nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 32; nm.resizeTextMaxSize = nm.fontSize; nm.verticalOverflow = VerticalWrapMode.Truncate;
+            var title = UI.Text(head, c.title, 38, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Italic);
+            UI.Size(title, -1, 50);
+            title.resizeTextForBestFit = true; title.resizeTextMinSize = 22; title.resizeTextMaxSize = 38; title.verticalOverflow = VerticalWrapMode.Truncate;
             // personality and Power share the next row; the signature weapon's name is left to the Equipment row (owner, 23 Dec)
-            var tags = Widgets.Row(head, 38, 10);
+            var tags = Widgets.Row(head, 50, 12);
             // no personality symbol here: it is the class symbol, already in the class box (owner, 23 Dec)
             string persLabel = c.personality + " · " + PersonalityInfo.Describe(c.personality);
-            HeroInfoPopups.Tappable(UI.Tag(tags, persLabel), persLabel, () => HeroInfoPopups.ShowPersonality(hc));
-            if (own) { string pl = "Power " + Game.Power(c.id).ToString("N0"); HeroInfoPopups.Tappable(UI.Tag(tags, pl), pl, () => HeroInfoPopups.ShowPower(hc, Game.Owned(hc.id))); }
-            else UI.Tag(tags, "Not recruited", UI.Red);
-            var q = UI.Text(head, "“" + c.quote + "”", 28, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Italic);
-            UI.Size(q, -1, 46);
-            q.resizeTextForBestFit = true; q.resizeTextMinSize = 18; q.resizeTextMaxSize = q.fontSize; q.verticalOverflow = VerticalWrapMode.Truncate;
-            tabsRow = Widgets.Row(right, 56, 8);   // full width, under the corner
+            var persTag = UI.Tag(tags, persLabel);
+            HeroInfoPopups.Tappable(persTag, persLabel, () => HeroInfoPopups.ShowPersonality(hc));
+            BigTag(persTag, persLabel, 0);
+            if (own) { string pl = "Power " + Game.Power(c.id).ToString("N0"); var pt = UI.Tag(tags, pl); HeroInfoPopups.Tappable(pt, pl, () => HeroInfoPopups.ShowPower(hc, Game.Owned(hc.id))); BigTag(pt, pl, 0); }
+            else BigTag(UI.Tag(tags, "Not recruited", UI.Red), "Not recruited", -22);
+            var q = UI.Text(head, "“" + c.quote + "”", 32, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Italic);
+            UI.Size(q, -1, 52);
+            q.resizeTextForBestFit = true; q.resizeTextMinSize = 20; q.resizeTextMaxSize = q.fontSize; q.verticalOverflow = VerticalWrapMode.Truncate;
+            tabsRow = Widgets.Row(right, 68, 8);   // full width, under the corner
             body = UI.Node("Body", right);
             UI.Size(body, -1, -1, -1, 1);
             {
@@ -602,18 +604,33 @@ namespace Aetherweave
         float cornerW = 580;
 
         /// <summary>The width a tappable UI.Tag takes for this label (as HeroInfoPopups.Tappable sizes it), plus room for a symbol.</summary>
-        static float TagWidth(string label) { return Mathf.Max(60, label.Length * 10 + 30) + 22 + 32; }
+        static float TagWidth(string label) { return TagTextWidth(label) + 46; }
+
+        /// <summary>The header's tags are drawn larger than stock (owner, 23 Dec: "we have lots of space"): text 26, 48 tall.</summary>
+        const int HeadTagFont = 26; const float HeadTagH = 48f;
+        static float TagTextWidth(string label) { return (Mathf.Max(60, label.Length * 10 + 30) + 22) * 1.3f; }
+
+        /// <summary>Grows a tag (already made tappable, or not) to the header size. extra widens it (negative for a tag with no "›").</summary>
+        static void BigTag(Text tag, string label, float extra)
+        {
+            if (tag == null) return;
+            tag.fontSize = HeadTagFont;
+            var bg = tag.transform.parent.GetComponent<Image>();
+            if (bg != null) UI.Size(bg, TagTextWidth(label) + extra, HeadTagH);
+        }
 
         /// <summary>Puts a symbol at the left end of a tappable tag and widens the tag to make room for it.</summary>
         static void TagIcon(Text tag, Sprite icon, string label)
         {
-            if (tag == null || icon == null) return;
+            if (tag == null) return;
+            if (icon == null) { BigTag(tag, label, 0); return; }
             var bg = tag.transform.parent as RectTransform;
             var ic = UI.Image(bg, Color.white, icon, "Symbol");
             ic.preserveAspect = true; ic.raycastTarget = false;
-            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(8, 0), new Vector2(26, 26));
-            tag.rectTransform.offsetMin = new Vector2(12 + 30, tag.rectTransform.offsetMin.y);
-            UI.Size(bg.GetComponent<Image>(), TagWidth(label), 34);
+            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(34, 34));
+            tag.fontSize = HeadTagFont;
+            tag.rectTransform.offsetMin = new Vector2(12 + 40, tag.rectTransform.offsetMin.y);
+            UI.Size(bg.GetComponent<Image>(), TagWidth(label), HeadTagH);
         }
         static readonly string[] TabNames = { "Stats", "Ascend", "Skills", "Bonds", "Costumes", "Profile" };   // six equal tabs on one line (owner, 23 Dec: "Bond & Stories" wrapped)
 
@@ -628,7 +645,7 @@ namespace Aetherweave
             for (int i = 0; i < TabNames.Length; i++)
             {
                 int k = i;
-                UI.Size(UI.Button(tabsRow, TabNames[i], () => { if (tab == k) return; tab = k; ShowTab(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 22), 156, 52);
+                UI.Size(UI.Button(tabsRow, TabNames[i], () => { if (tab == k) return; tab = k; ShowTab(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 27), 156, 64);
             }
             var h = Game.Owned(c.id);
             if (h != null) LodgeButton();
