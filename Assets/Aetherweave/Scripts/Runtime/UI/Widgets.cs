@@ -460,8 +460,10 @@ namespace Aetherweave
                     else GameRoot.I.Navigate(ScreenId.Interact);
                 }, i == active ? BtnStyle.Gold : BtnStyle.Dark, 28);
                 UI.Size(b, i == 1 ? 260 : 220, 66);
-                var heartArt = icons[i] == null ? Resources.Load<Sprite>("Rail/nav_interact") : null;   // Muse's painted heart (23 Dec), else the plain pink one
-                var ic = UI.IconLabel(b, icons[i] != null ? Game.DB.MenuIcon(icons[i]) : heartArt != null ? heartArt : UI.Heart, 44, icons[i] == null && heartArt == null ? UI.Pink : (Color?)null);
+                // owner, 23 Dec: Muse's painted tab family (Resources/Rail/nav_heroes, nav_team, nav_interact), else the old icons
+                string[] painted = { "nav_heroes", "nav_team", "nav_interact" };
+                var tabArt = Resources.Load<Sprite>("Rail/" + painted[i]);
+                var ic = UI.IconLabel(b, tabArt != null ? tabArt : icons[i] != null ? Game.DB.MenuIcon(icons[i]) : UI.Heart, 44, tabArt == null && icons[i] == null ? UI.Pink : (Color?)null);
                 if (i == active) b.gameObject.AddComponent<PressedLook>().Apply(true);
                 TutorialCoach.Mark("herotab_" + i, b);
                 if (k == 1) Unlocks.Badge(b, Feature.BuildTeam, 30);
