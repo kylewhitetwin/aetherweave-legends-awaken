@@ -860,6 +860,16 @@ namespace Aetherweave
         /// edge. Icon on the left; name with its kind and level on one line, the description under it at full width; on the
         /// right the Level up button and its cost just under it; the reach/status chips under the description.
         /// </summary>
+        /// <summary>A slimmer chip for the Skills title line (owner, 23 Dec: "thinner"): 26 tall, text 17, a little narrower.</summary>
+        static void SlimChip(Text tag)
+        {
+            if (tag == null) return;
+            tag.fontSize = 18;
+            var bg = tag.transform.parent as RectTransform;
+            var le = bg != null ? bg.GetComponent<LayoutElement>() : null;
+            if (le != null) le.preferredHeight = 26; else if (bg != null) UI.Size(bg.GetComponent<Image>(), -1, 26);
+        }
+
         void MoveCard(Transform p, HeroSave h, MoveKind k, string kind, string name, string desc, Color accent)
         {
             var cfg = Game.DB.battle;
@@ -912,9 +922,11 @@ namespace Aetherweave
             {
                 string rl = (k == MoveKind.Attack ? c.attackReach.ToString() : "") + (row != RowAttack.None ? (k == MoveKind.Attack ? " · " : "") + row : "");
                 var reach = c.attackReach; var rw = row;
-                HeroInfoPopups.Tappable(UI.Tag(title, rl), rl, () => HeroInfoPopups.ShowReach(reach, rw));
+                var rt2 = UI.Tag(title, rl);
+                HeroInfoPopups.Tappable(rt2, rl, () => HeroInfoPopups.ShowReach(reach, rw));
+                SlimChip(rt2);
             }
-            foreach (var st in statuses) { var sn = st; HeroInfoPopups.Tappable(UI.Tag(title, sn, UI.Mute), sn, () => HeroInfoPopups.ShowStatus(sn)); }
+            foreach (var st in statuses) { var sn = st; var stt = UI.Tag(title, sn, UI.Mute); HeroInfoPopups.Tappable(stt, sn, () => HeroInfoPopups.ShowStatus(sn)); SlimChip(stt); }
             var d = UI.Text(card.transform, desc + (k != MoveKind.Attack && lv > 1 ? "  <color=#35c48d>Power ×" + mul.ToString("0.00") + " from level.</color>" : ""), 21, UI.Ink, TextAnchor.UpperLeft);
             UI.Fill(d.rectTransform, textL, 64, rightW + 24, 14);   // Fill is left, top, right, bottom: under the title line, full height
             d.resizeTextForBestFit = true; d.resizeTextMinSize = 16; d.resizeTextMaxSize = 22;
