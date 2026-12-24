@@ -462,6 +462,7 @@ namespace Aetherweave
                 crown.SetAsLastSibling();
                 var hit = UI.Image(crown, new Color(0, 0, 0, 0.004f), UI.Circle, "Tap");
                 UI.Fill(hit.rectTransform, -8, -8, -8, -8);
+                hit.raycastTarget = true;   // UI.Image makes images that ignore taps
                 var cb = crown.gameObject.AddComponent<Button>();
                 cb.targetGraphic = hit; cb.transition = Selectable.Transition.None;
                 var roll = card.gameObject.AddComponent<CardRoll>();
