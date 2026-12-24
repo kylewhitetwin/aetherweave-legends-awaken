@@ -133,14 +133,19 @@ namespace Aetherweave
                 // owner, 23 Dec: a happy hop when you buy something (the screen rebuilds after a purchase, so it plays on the new one)
                 if (hopNext) { hopNext = false; hop.Hop(36f); }
             }
-            var bub = UI.Image(col, new Color32(255, 248, 234, 255), UI.ParchmentTablet, "Bubble");
-            UI.Place(bub.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 444), new Vector2(430, 110));
+            // owner, 23 Dec: the home screen's bubble: parchment gradient, the thin trim, a red name tag on the top edge and
+            // the words clear of the border (the carved trim ran over "Hildergrant:")
+            var cream = new Color32(255, 248, 234, 255);
+            var bub = UI.Image(col, cream, UI.ParchmentTablet, "Bubble");
+            UI.Place(bub.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 450), new Vector2(460, 124));
             UI.Shadow(bub, 5);
-            UI.Trim(bub, UI.Sandstone);
-            var tail = UI.Image(bub.transform, new Color32(255, 248, 234, 255), UI.Diamond, "Tail");
-            UI.Place(tail.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0.5f), new Vector2(20, 0), new Vector2(30, 30));
-            bubble = UI.Text(bub.transform, "", 21, new Color32(42, 26, 16, 255), TextAnchor.MiddleLeft, true, FontStyle.Italic);
-            UI.Fill(bubble.rectTransform, 18, 8, 18, 8);
+            UI.Tail(bub, cream, false);
+            UI.Trim(bub, UI.Sandstone, true);
+            UI.BubblePaper(bub, 124);
+            if (who != null) UI.NameTag(bub, who.ShortName, 19);
+            bubble = UI.Text(bub.transform, "", 22, new Color32(42, 26, 16, 255), TextAnchor.MiddleLeft, true, FontStyle.Italic);
+            UI.Fill(bubble.rectTransform, 24, 24, 24, 10);
+            bubble.resizeTextForBestFit = true; bubble.resizeTextMinSize = 15; bubble.resizeTextMaxSize = 22;
             if (pendingLine != null) { Say(who, pendingLine); pendingLine = null; } // a thank-you survives the refresh after buying
             else SayLine(cfg);
         }
@@ -165,7 +170,7 @@ namespace Aetherweave
         void Say(CharacterData who, string line)
         {
             if (bubble == null) return;
-            bubble.text = (who != null ? "<color=#b32228><b>" + who.ShortName + ":</b></color> " : "") + line; // speaker names are red
+            bubble.text = line;   // the speaker's name is on the bubble's tag
             if (who != null) Voice.Speak(who, line);
         }
 
