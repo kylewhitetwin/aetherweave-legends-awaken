@@ -614,3 +614,4 @@ Sweep (owner, 21 Dec, "look for bugs and tighten"): dates written and read in in
 - 23 Dec: Muse's bubble_paper (border 64) and bubble_nametag (48/40) installed in Resources/Rail.
 - 23 Dec: home bubble moved 18 px down so its name tag clears the top of the screen.
 - 23 Dec: owner preferred the gradient: UI.BubblePaper no longer uses bubble_paper (removed from git; the PC copy in Resources/Rail is unused and can be deleted). Muse's name tag stays.
+- 23 Dec: home bubble now 38 px below the top (owner: still clipped at 18). Menu banners (CardBanners) sway like the side pennants: 1.6 deg at 0.8 rad/s, own phase each, + drop settle + a tap swing (Poke on pointer down); tassels lag (chase at rate 5, x1.4); still while rolling/rolled/Battery saver.

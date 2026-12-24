@@ -319,7 +319,7 @@ namespace Aetherweave
 
             var cream = new Color32(255, 248, 234, 220);   // a little see-through, so the backdrop shows faintly
             var bubble = UI.Image(area, cream, UI.ParchmentTablet, "Bubble");
-            UI.Place(bubble.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -28), new Vector2(760, 136));   // 18 lower: room for the name tag above it
+            UI.Place(bubble.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -48), new Vector2(760, 136));   // owner, 23 Dec: 38 lower, the name tag and the rim clear the top of the screen
             // no drop shadow: it would show through the see-through parchment as a grey cast
             UI.Tail(bubble, cream, false);
             UI.Trim(bubble, UI.Sandstone);
@@ -1143,7 +1143,17 @@ namespace Aetherweave
             public RectMask2D mask;
             public Image tassels;
             public CanvasGroup group;
+            public float seed, kick = 9f, tasLag;   // owner, 23 Dec: idle sway phase, tap swing clock, tassels' lagging angle
         }
+
+        /// <summary>Tells the banners which strand a finger pressed (a little extra swing).</summary>
+        class Poke : MonoBehaviour, UnityEngine.EventSystems.IPointerDownHandler
+        {
+            public CardBanners owner; public int index;
+            public void OnPointerDown(UnityEngine.EventSystems.PointerEventData e) { if (owner != null) owner.Kick(index); }
+        }
+
+        public void Kick(int i) { if (i >= 0 && i < strands.Count) strands[i].kick = 0f; }
 
         static Sprite Art(string n) { return Resources.Load<Sprite>("Rail/" + n); }
 
@@ -1203,6 +1213,8 @@ namespace Aetherweave
                 HomeBanner.Charm(b, charm, labelH);
                 st.item = b;
                 st.group = b.GetComponent<CanvasGroup>(); if (st.group == null) st.group = b.gameObject.AddComponent<CanvasGroup>();
+                st.seed = i * 1.9f + UnityEngine.Random.value * 0.6f;   // each banner on its own timing
+                var poke = b.gameObject.AddComponent<Poke>(); poke.owner = this; poke.index = i;
 
                 st.tassels = UI.Image(st.swing, Color.white, tasArt, "Tassels");
                 st.tassels.raycastTarget = false;
@@ -1279,15 +1291,27 @@ namespace Aetherweave
                 if (t >= Dur + Stagger * strands.Count) { animating = false; if (open && !Settings.BatterySaver) swayT = 0f; }
                 Apply();
             }
-            if (swayT < 1f)
+            // owner, 23 Dec: the banners hang and sway like the card's side pennants (RelicSway: 1.6 degrees, slow), each on its
+            // own timing; the drop's settling swing and a tap's swing add on top; the tassels follow the cloth a beat late.
+            // Still while rolling, while rolled up, and on Battery saver.
+            if (swayT < 1f) swayT += dt;
+            bool still = animating || !open || Settings.BatterySaver;
+            float now = Time.unscaledTime;
+            for (int i = 0; i < strands.Count; i++)
             {
-                swayT += dt;
-                for (int i = 0; i < strands.Count; i++)
+                var st = strands[i];
+                float a = 0f;
+                if (!still)
                 {
+                    a = Mathf.Sin(now * 0.8f + st.seed) * 1.6f;
                     float s = swayT - i * 0.06f;
-                    float a = s <= 0f || swayT >= 1f ? 0f : 2.6f * Mathf.Sin(s * 11f) * Mathf.Exp(-s * 4.5f);
-                    strands[i].swing.localEulerAngles = new Vector3(0, 0, a);
+                    if (s > 0f && swayT < 1f) a += 2.6f * Mathf.Sin(s * 11f) * Mathf.Exp(-s * 4.5f);
+                    if (st.kick < 1.5f) { st.kick += dt; a += 3f * Mathf.Sin(st.kick * 9f) * Mathf.Exp(-st.kick * 3.5f); }
                 }
+                st.swing.localEulerAngles = new Vector3(0, 0, a);
+                // tassels: their own angle chases the cloth's, so relative to the cloth they swing the other way, then catch up
+                st.tasLag = still ? a : Mathf.Lerp(st.tasLag, a, 1f - Mathf.Exp(-dt * 5f));
+                st.tassels.rectTransform.localEulerAngles = new Vector3(0, 0, (st.tasLag - a) * 1.4f);
             }
         }
 
