@@ -1567,6 +1567,40 @@
    "costumes": [],
    "ultJudge": 0.5,
    "ultJudgeBonus": 0.5
+  },
+  {
+   "id": "ari",
+   "name": "Ari Riverdrum",
+   "title": "Captain of the Great Canoe",
+   "rarity": 5,
+   "element": "tide",
+   "role": "Support",
+   "weapon": "Riverdrum Steering Oar",
+   "personality": "Cheerful",
+   "quote": "A giant of a river captain from far to the south, whose laugh carries farther than his oar.",
+   "skillName": "Riverdrum Cadence",
+   "skillType": "inspire",
+   "ultName": "All Hands, Full Stroke!",
+   "ultType": "anthem",
+   "ultCleanse": true,
+   "limited": true,
+   "voicePitch": 0.7,
+   "tapLines": [
+    "Ha! You're small. That's fine. Small ones paddle the fastest.",
+    "Back home the river's so wide you can't see the other side. Your lake is... cosy!",
+    "A crew is just a family that rows. Welcome aboard, little Weaver.",
+    "Never trust a merchant who smiles with his purse. ...I learned that one the hard way."
+   ],
+   "greetings": [
+    "Morning! Up, up! The river doesn't wait, and neither does breakfast!",
+    "Midday! Back home we'd be napping in the shade of the big trees about now.",
+    "Evening's for stories. Sit by me. I'll tell you about the time I wrestled a caiman. ...He started it.",
+    "Can't sleep? Listen. The water's singing. Best lullaby there is."
+   ],
+   "outfit": "#2e8b3a",
+   "outfit2": "#f2b705",
+   "reach": "Melee",
+   "costumes": []
   }
  ],
  "enemies": [
@@ -11523,6 +11557,21 @@
    "endDate": "2027-02-17"
   },
   {
+   "id": "regatta",
+   "name": "The Great Regatta",
+   "subtitle": "Limited · Ari rate-up",
+   "image": "banner_ari",
+   "featured5": "ari",
+   "featured4": [
+    "ishan",
+    "pizo",
+    "marrek"
+   ],
+   "limited": true,
+   "startDate": "2027-02-18",
+   "endDate": "2027-03-17"
+  },
+  {
    "id": "std",
    "name": "Sun Codex: Dawn Breaks",
    "subtitle": "Standard · Permanent",
@@ -15755,6 +15804,30 @@
    "desc": "Kemmet's signature scales: a red glass heart on one pan, a white feather on the other.",
    "pool": false,
    "icon": "wpn_sig_kemmet"
+  },
+  {
+   "id": "sig_ari",
+   "name": "Riverdrum Steering Oar",
+   "rarity": 5,
+   "type": "Staff",
+   "atk": 60,
+   "mods": [
+    {
+     "kind": "StartEnergy",
+     "value": 20.0
+    },
+    {
+     "kind": "UltPower",
+     "value": 0.2
+    }
+   ],
+   "owner": "ari",
+   "cls": "Support",
+   "any": false,
+   "bestFor": "Best for Ari: starting energy and ultimate power get his All Hands, Full Stroke! out early and make it hit harder.",
+   "desc": "Ari's great carved steering oar.",
+   "pool": false,
+   "icon": "wpn_sig_ari"
   }
  ],
  "weaponBanner": {
@@ -15931,6 +16004,20 @@
     "sig_noct",
     "sig_ishan",
     "sig_lumen"
+   ]
+  },
+  {
+   "id": "forge_ari",
+   "name": "Forge of the Riverdrum",
+   "subtitle": "Limited · Ari's signature",
+   "limited": true,
+   "startDate": "2027-02-18",
+   "endDate": "2027-03-17",
+   "featured5": "sig_ari",
+   "featured4": [
+    "sig_ishan",
+    "sig_pizo",
+    "sig_marrek"
    ]
   },
   {

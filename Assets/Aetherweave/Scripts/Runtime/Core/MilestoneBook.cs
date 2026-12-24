@@ -88,6 +88,11 @@ namespace Aetherweave
                 "Hear Ye! gives the ally with the least energy 10 more.",
                 "The first time an ally falls each battle, every other ally gains 15 energy.",
                 "First Proclamation lasts 1 turn longer." } } },
+            // Ari Riverdrum (owner-approved, 24 Dec): the river captain, 5-star Tide Support (limited)
+            { "ari", new Entry { passive = "Captain's Rhythm", text = new[] {
+                "Riverdrum Cadence also heals each ally for 5% of his max HP.",
+                "At the start of every battle, every ally gains 15 energy.",
+                "All Hands, Full Stroke! lasts 1 turn longer." } } },
             // Nilo (owner-approved, 23 Dec): the mural painter, 4-star Verdant Specialist
             { "nilo", new Entry { passive = "Fresh Coat", text = new[] {
                 "Wet Paint also cuts the ATK of each enemy it hits by 10% for 2 turns.",
