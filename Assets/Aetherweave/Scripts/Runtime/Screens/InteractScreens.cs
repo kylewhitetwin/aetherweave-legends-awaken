@@ -49,8 +49,13 @@ namespace Aetherweave
         Image bondFill;
         Text bondText;
         Coroutine typing;
-        float hop;
         int lastTap = -1;
+        // the tap motion, as on the home screen (owner, 23 Dec): one hop with a stretch and a soft landing squash, a lean
+        // toward the finger, quick taps building up, a shuffle when poked low down, and the pleased face for a moment
+        const float HopAir = 0.38f, HopLand = 0.14f, HopStretch = 0.045f, HopSquash = 0.03f;
+        float hopT = -1f, hopSize, driftPx, lean, leanTo, leanLeft, excite, lastTapAt = -10f, reactLeft;
+        CanvasGroup reaction;
+        Color baseTint;
 
         public InteractRoomScreen(CharacterData c) { this.c = c; }
 
@@ -74,10 +79,31 @@ namespace Aetherweave
             area.offsetMin = Vector2.zero; area.offsetMax = Vector2.zero;
             var glow = UI.Image(area, new Color(1f, 0.75f, 0.45f, 0.35f), UI.Soft, "Glow");
             UI.Place(glow.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 40), new Vector2(980, 900));
-            art = UI.FadedArt(area, c.GetPortrait(h.costume), c.GetTint(h.costume));
+            // the home screen's cut-out (only he moves) when there is one, else the faded portrait
+            var portrait = c.GetPortrait(h.costume);
+            var cut = portrait != null ? Resources.Load<Sprite>("HomeCutouts/" + portrait.name) : null;
+            art = cut != null ? HomeScreen.CutoutArt(area, cut, c.GetTint(h.costume)) : UI.FadedArt(area, portrait, c.GetTint(h.costume));
             artRt = art.rectTransform;
+            baseTint = art.color;
             UI.Place(artRt, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(840, 840));
             UI.Click(art, Tap, false);
+            // the pleased face over the picture, hidden until a tap (as on the home screen)
+            if (h.costume == 0)
+            {
+                var face = portrait != null ? Resources.Load<Sprite>("Reactions/" + portrait.name + "_pleased") : null;
+                if (face == null) face = Resources.Load<Sprite>("Reactions/" + c.id + "_pleased");
+                Texture2D faceTex = face == null && cut != null && portrait != null ? Resources.Load<Texture2D>("Reactions/" + portrait.name + "_pleased") : null;
+                if (faceTex == null && face == null && cut != null) faceTex = Resources.Load<Texture2D>("Reactions/" + c.id + "_pleased");
+                if (face != null || faceTex != null)
+                {
+                    RawImage rx;
+                    if (face == null) { rx = UI.Node("Art", artRt).gameObject.AddComponent<RawImage>(); rx.texture = faceTex; rx.color = c.GetTint(h.costume); rx.raycastTarget = false; }
+                    else rx = cut != null ? HomeScreen.CutoutArt(artRt, face, c.GetTint(h.costume)) : UI.FadedArt(artRt, face, c.GetTint(h.costume));
+                    UI.Fill(rx.rectTransform);
+                    reaction = rx.gameObject.AddComponent<CanvasGroup>();
+                    reaction.alpha = 0f; reaction.blocksRaycasts = false; reaction.interactable = false;
+                }
+            }
 
             var bubble = UI.Image(area, new Color32(255, 248, 234, 255), UI.ParchmentTablet, "Bubble");
             UI.Place(bubble.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -24), new Vector2(820, 140));
@@ -180,7 +206,22 @@ namespace Aetherweave
                 lastTap = k;
                 Say(lines[k]);
             }
-            hop = 1f;
+            // where the finger landed, in the picture's own space (pivot at his feet)
+            Vector2 sp = Input.touchCount > 0 ? Input.GetTouch(0).position : (Vector2)Input.mousePosition;
+            Vector2 local;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(artRt, sp, null, out local);
+            var size = artRt.rect.size;
+            float nx = Mathf.Clamp(local.x / (size.x * 0.5f), -1f, 1f);
+            bool head = local.y > size.y * 0.62f, low = local.y < size.y * 0.2f;
+            float now = Time.unscaledTime;
+            excite = now - lastTapAt < 1.2f ? Mathf.Min(1f, excite + 0.34f) : 0f;   // quick taps build up
+            lastTapAt = now;
+            float side = Mathf.Abs(nx) < 0.15f ? 0f : Mathf.Sign(nx) * Mathf.Lerp(0.5f, 1f, Mathf.Abs(nx));
+            hopT = 0f; hopSize = low ? 12f : (head ? 55f : 30f) * (1f + 0.5f * excite);
+            driftPx = (head ? 6f : 25f) * side;
+            leanTo = -side * (head ? 2f : low ? 3f : 8f);
+            leanLeft = HopAir + HopLand + 0.5f;   // through the hop, then held half a second
+            reactLeft = 1.6f;
             bool bondUp;
             if (Game.Pet(c.id, out bondUp))
             {
@@ -262,7 +303,7 @@ namespace Aetherweave
         {
             Rebuild();
             AudioManager.I.Sfx("heart");
-            hop = 1f;
+            hopT = 0f; hopSize = 55f; driftPx = 0f; reactLeft = 1.8f;   // a big happy hop and the pleased face for a gift
             for (int i = 0; i < 10; i++) SpawnHeart(i, 1.6f);
             Say(c.tapLines != null && c.tapLines.Count > 0 ? c.tapLines[UnityEngine.Random.Range(0, c.tapLines.Count)] : "For me? Thank you!");
             heartNote.text = "+" + bond + " bond";
@@ -309,11 +350,42 @@ namespace Aetherweave
         public override void Update()
         {
             if (artRt == null) return;
-            float t = Time.unscaledTime;
-            hop = Mathf.MoveTowards(hop, 0, Time.unscaledDeltaTime * 2.4f);
-            float jump = Mathf.Sin(hop * Mathf.PI) * 30f;
-            artRt.anchoredPosition = new Vector2(0, Mathf.Sin(t * 1.3f) * 6f + jump);
-            artRt.localScale = new Vector3(1f + hop * 0.03f, 1f - hop * 0.02f + Mathf.Sin(t * 1.3f) * 0.004f, 1);
+            float t = Time.unscaledTime, dt = Time.unscaledDeltaTime;
+            float jump = 0f, sqz = 1f, drift = 0f;
+            if (hopT >= 0f)
+            {
+                hopT += dt;
+                float k = Mathf.Clamp01(hopSize / 55f);   // small hops squash less
+                if (hopT < HopAir)
+                {
+                    float u = hopT / HopAir;
+                    jump = 4f * u * (1f - u) * hopSize;                    // one parabola
+                    sqz = 1f + HopStretch * k * Mathf.Sin(u * Mathf.PI);    // taller in the air
+                    drift = Mathf.Sin(u * Mathf.PI) * driftPx;              // out toward the tap and back
+                }
+                else if (hopT < HopAir + HopLand)
+                {
+                    float r = (hopT - HopAir) / HopLand;
+                    sqz = 1f - HopSquash * k * Mathf.Sin(r * Mathf.PI);     // one soft landing squash, no rebound
+                }
+                else hopT = -1f;
+            }
+            leanLeft -= dt;
+            lean = Mathf.Lerp(lean, leanLeft > 0f ? leanTo : 0f, 1f - Mathf.Exp(-dt * (leanLeft > 0f ? 9f : 5f)));
+            float breathe = Mathf.Sin(t * 2.1f) * 0.007f;
+            float wide = 1f / Mathf.Sqrt(sqz);   // taller is thinner, shorter is wider
+            artRt.localScale = new Vector3(wide * (1f - breathe * 0.5f), sqz * (1f + breathe), 1f);
+            artRt.localEulerAngles = new Vector3(0, 0, Mathf.Sin(t * 0.7f) * 0.6f + lean);
+            artRt.anchoredPosition = new Vector2(drift, Mathf.Sin(t * 1.3f) * 6f + jump);
+            if (reaction != null)
+            {
+                // a straight swap, no cross-fade (a half-and-half moment shows a double outline)
+                reactLeft = Mathf.Max(0f, reactLeft - dt);
+                float want = reactLeft > 0f ? 1f : 0f;
+                if (reaction.alpha != want) reaction.alpha = want;
+                var bt = baseTint; bt.a = want > 0f ? 0.004f : baseTint.a;   // not 0: a fully clear picture stops catching taps
+                if (art.color != bt) art.color = bt;
+            }
         }
 
         public override void OnClose()
