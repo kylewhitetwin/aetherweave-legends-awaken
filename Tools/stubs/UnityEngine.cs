@@ -103,7 +103,7 @@ public class EventSystem:UIBehaviour{ public static EventSystem current; public 
 public class BaseInputModule:UIBehaviour{}
 public class StandaloneInputModule:BaseInputModule{}
 public class BaseEventData{}
-public class PointerEventData:BaseEventData{ public bool dragging,eligibleForClick; public Vector2 scrollDelta; public int clickCount; public Vector2 pressPosition,delta;  public Vector2 position; public Camera pressEventCamera,enterEventCamera; }
+public class PointerEventData:BaseEventData{ public bool dragging,eligibleForClick,useDragThreshold; public Vector2 scrollDelta; public int clickCount; public Vector2 pressPosition,delta;  public Vector2 position; public Camera pressEventCamera,enterEventCamera; }
 public interface IEventSystemHandler{}
 public interface IPointerClickHandler:IEventSystemHandler{ void OnPointerClick(PointerEventData e); }
 public interface IPointerDownHandler:IEventSystemHandler{ void OnPointerDown(PointerEventData e); }
@@ -111,7 +111,7 @@ public interface IPointerUpHandler:IEventSystemHandler{ void OnPointerUp(Pointer
 public interface IPointerEnterHandler:IEventSystemHandler{ void OnPointerEnter(PointerEventData e); }
 public interface IPointerExitHandler:IEventSystemHandler{ void OnPointerExit(PointerEventData e); }
 public interface IPointerMoveHandler:IEventSystemHandler{ void OnPointerMove(PointerEventData e); }
-public interface IDragHandler:IEventSystemHandler{ void OnDrag(PointerEventData e); } public interface IScrollHandler:IEventSystemHandler{ void OnScroll(PointerEventData e); } public interface IBeginDragHandler:IEventSystemHandler{ void OnBeginDrag(PointerEventData e); } public interface IEndDragHandler:IEventSystemHandler{ void OnEndDrag(PointerEventData e); }
+public interface IDragHandler:IEventSystemHandler{ void OnDrag(PointerEventData e); } public interface IScrollHandler:IEventSystemHandler{ void OnScroll(PointerEventData e); } public interface IBeginDragHandler:IEventSystemHandler{ void OnBeginDrag(PointerEventData e); } public interface IEndDragHandler:IEventSystemHandler{ void OnEndDrag(PointerEventData e); } public interface IInitializePotentialDragHandler:IEventSystemHandler{ void OnInitializePotentialDrag(PointerEventData e); }
 }
 namespace UnityEngine.UI{
 using UnityEngine.EventSystems; using UnityEngine.Events;
@@ -129,7 +129,7 @@ public struct Navigation{ public Mode mode; public enum Mode{None,Horizontal,Ver
 public class Button:Selectable{ public class ButtonClickedEvent:UnityEvent{} public ButtonClickedEvent onClick; }
 public class Slider:Selectable{ public enum Direction{LeftToRight,RightToLeft,BottomToTop,TopToBottom} public float value,minValue,maxValue; public bool wholeNumbers; public RectTransform fillRect,handleRect; public Direction direction; public class SliderEvent:UnityEvent<float>{} public SliderEvent onValueChanged; public void SetValueWithoutNotify(float v){} }
 public class Toggle:Selectable{ public bool isOn; public Graphic graphic; public class ToggleEvent:UnityEvent<bool>{} public ToggleEvent onValueChanged; }
-public class ScrollRect:UIBehaviour{ public RectTransform content,viewport; public bool horizontal,vertical; public float scrollSensitivity; public enum MovementType{Unrestricted,Elastic,Clamped} public MovementType movementType; public Vector2 normalizedPosition; public float verticalNormalizedPosition,horizontalNormalizedPosition; public Scrollbar verticalScrollbar; public bool inertia; }
+public class ScrollRect:UIBehaviour{ public RectTransform content,viewport; public bool horizontal,vertical; public float scrollSensitivity; public enum MovementType{Unrestricted,Elastic,Clamped} public MovementType movementType; public Vector2 normalizedPosition; public Vector2 velocity; public float verticalNormalizedPosition,horizontalNormalizedPosition; public Scrollbar verticalScrollbar; public bool inertia; }
 public class Scrollbar:Selectable{}
 public class Mask:UIBehaviour{ public bool showMaskGraphic; }
 public class RectMask2D:UIBehaviour{}

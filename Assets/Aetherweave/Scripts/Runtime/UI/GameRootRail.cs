@@ -152,6 +152,9 @@ namespace Aetherweave
             navButtons[ScreenId.Account] = chip;
             chip.gameObject.AddComponent<PressedLook>();
 
+            // owner, 23 Dec: the tabs sit centred between the portrait and Settings (a flexible gap above them, as below)
+            var gapTop = UI.Node("GapTop", col);
+            var gte = gapTop.gameObject.AddComponent<LayoutElement>(); gte.flexibleHeight = 1; gte.minHeight = 0;
             // Home, then the six tabs, as in the bar
             var home = UI.Button(col, "Home", () => NavTap(ScreenId.Home), BtnStyle.Ghost, NavLabelSize);
             UI.Size(home, tile, tileH);
@@ -209,9 +212,9 @@ namespace Aetherweave
             var fit = strip.gameObject.AddComponent<ContentSizeFitter>();
             fit.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
             railPill.sizeDelta = new Vector2(0, phone ? 76 : 50);
-            UI.SkinFrame(strip, "currency_bar", phone ? 76 : 50, 0.5f);   // Muse's carved bar, when it comes
+            bool carved = UI.SkinFrame(strip, "currency_bar", phone ? 76 : 50, 0.5f);   // Muse's carved bar, when it comes
             var shl = strip.gameObject.AddComponent<HorizontalLayoutGroup>();
-            shl.padding = new RectOffset(phone ? 14 : 10, phone ? 18 : 12, 0, 0);
+            shl.padding = carved ? new RectOffset(phone ? 46 : 32, phone ? 48 : 34, 0, 0) : new RectOffset(phone ? 14 : 10, phone ? 18 : 12, 0, 0);   // clear of the carved ends
             shl.spacing = phone ? 10 : 8;
             shl.childAlignment = TextAnchor.MiddleCenter;
             shl.childControlWidth = true; shl.childControlHeight = true;

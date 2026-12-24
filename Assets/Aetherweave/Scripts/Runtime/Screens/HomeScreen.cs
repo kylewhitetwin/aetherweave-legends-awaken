@@ -327,7 +327,7 @@ namespace Aetherweave
 
             var plate = UI.Panel(area);
             UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(960, 84));   // owner screenshot: at 860 the Change button ran over the right edge
-            UI.SkinFrame(plate, "nameplate", 84, 0.4f);   // Muse's carved name bar, when it comes
+            UI.SkinFrame(plate, "nameplate", 84, 0.5f);   // Muse's carved name bar, when it comes
             UI.HLayout(plate, 18, 14, TextAnchor.MiddleCenter);
             var ei = UI.ElementIcon(plate.transform, c.element, 40);
             var nm = UI.Text(plate.transform, c.displayName, 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);

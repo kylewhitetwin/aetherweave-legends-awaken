@@ -296,9 +296,9 @@ namespace Aetherweave
             var strip = UI.Image(row, UI.Panel1, UI.Pill, "Currencies");
             UI.Trim(strip, UI.Sandstone);
             UI.Size(strip, -1, phone ? 90 : 54);
-            UI.SkinFrame(strip, "currency_bar", phone ? 90 : 54, 0.5f);   // Muse's carved bar, when it comes
+            bool carved = UI.SkinFrame(strip, "currency_bar", phone ? 90 : 54, 0.5f);   // Muse's carved bar, when it comes
             var shl = strip.gameObject.AddComponent<HorizontalLayoutGroup>();
-            shl.padding = new RectOffset(phone ? 12 : 10, phone ? 16 : 12, 0, 0);
+            shl.padding = carved ? new RectOffset(phone ? 52 : 34, phone ? 54 : 36, 0, 0) : new RectOffset(phone ? 12 : 10, phone ? 16 : 12, 0, 0);   // clear of the carved ends
             shl.spacing = phone ? 10 : 8;
             shl.childAlignment = TextAnchor.MiddleCenter;
             shl.childControlWidth = true; shl.childControlHeight = true;

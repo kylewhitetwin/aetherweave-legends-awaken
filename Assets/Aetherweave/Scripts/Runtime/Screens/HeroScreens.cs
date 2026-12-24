@@ -161,6 +161,36 @@ namespace Aetherweave
             return n;
         }
 
+        /// <summary>What the fast scrollbar's bubble says (owner, 23 Dec): the hero nearest the middle of the view, in the
+        /// current sort's terms: his stars, power, level or first letter.</summary>
+        public static Func<string> ScrollLabel(RectTransform grid, List<CharacterData> list)
+        {
+            return () =>
+            {
+                if (grid == null || list == null || list.Count == 0) return "";
+                var sr = grid.GetComponentInParent<UnityEngine.UI.ScrollRect>();
+                if (sr == null || sr.viewport == null) return "";
+                var corners = new Vector3[4]; sr.viewport.GetWorldCorners(corners);
+                float mid = (corners[0].y + corners[1].y) * 0.5f;
+                int best = -1; float bd = float.MaxValue;
+                for (int i = 0; i < grid.childCount && i < list.Count; i++)
+                {
+                    float d = Mathf.Abs(grid.GetChild(i).position.y - mid);
+                    if (d < bd) { bd = d; best = i; }
+                }
+                if (best < 0) return "";
+                var c = list[best];
+                var h = Game.Owned(c.id);
+                switch (sortMode)
+                {
+                    case 1: return h != null ? "Power " + Game.Power(c.id).ToString("N0") : "Not recruited";
+                    case 2: return h != null ? "Lv " + h.level : "Not recruited";
+                    case 3: return string.IsNullOrEmpty(c.displayName) ? "" : c.displayName.Substring(0, 1).ToUpperInvariant();
+                    default: return c.rarity + " \u2605";
+                }
+            };
+        }
+
         public static int Compare(CharacterData a, CharacterData b)
         {
             bool oa = Game.Owned(a.id) != null, ob = Game.Owned(b.id) != null;
@@ -204,6 +234,7 @@ namespace Aetherweave
             UI.Size(info, -1, 30);
             // big cards, as many across as the screen is wide (wide phones fit more)
             var grid = Widgets.GridOf(content, UI.Phone ? new Vector2(270, 360) : new Vector2(228, 304), list.Count, Mathf.Max(1800f, ScreenFit.Width - 100f));
+            FastScroll.Add(content, HeroFilter.ScrollLabel(grid, list));   // the carved scrollbar (owner, 23 Dec)
             foreach (var c in list)
             {
                 var ch = c;
@@ -1640,6 +1671,7 @@ namespace Aetherweave
             var info = UI.Text(content, HeroFilter.Summary(), 22, UI.Mute);
             UI.Size(info, -1, 30);
             var grid = Widgets.GridOf(content, new Vector2(200, 268), owned.Count, 1800);
+            FastScroll.Add(content, HeroFilter.ScrollLabel(grid, owned));   // the carved scrollbar, as on Heroes
             foreach (var c in owned)
             {
                 var ch = c;
