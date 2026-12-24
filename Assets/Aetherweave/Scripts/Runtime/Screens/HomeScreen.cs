@@ -121,7 +121,7 @@ namespace Aetherweave
             buttons.Add(mail.GetComponent<RectTransform>());
             var farm = FarmIcon(corner);
             if (farm != null) { buttons.Add(farm.GetComponent<RectTransform>()); anyDot |= Farm.ReadyCount() > 0; }
-            buttons.Add(RoundIcon(corner, "background", "Backdrop", PickBackground).GetComponent<RectTransform>());
+            // Backdrop moved into the Change companion window (owner, 23 Dec)
 
             // the arrow: folds the column up into the top like a zip, and unzips it again
             var arrow = UI.Button(corner, null, null, BtnStyle.Dark);
@@ -187,11 +187,19 @@ namespace Aetherweave
         {
             var m = GameRoot.I.Modal(1500);
             GameRoot.ModalTitle(m, "Home backdrop");
+            // owner, 23 Dec: the X was out of sight; it sits in the top-right corner (as in Change companion), and the
+            // pictures scroll inside the window so Close stays on screen
+            var x = UI.Button(m, "X", GameRoot.I.CloseModal, BtnStyle.Dark, 30);
+            x.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            UI.Place((RectTransform)x.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-28, -28), new Vector2(74, 74));
             GameRoot.ModalText(m, "Pick the scene behind your home screen.", 24, UI.Mute);
             var list = new List<NamedSprite>();
             list.Add(new NamedSprite { key = "", sprite = DefaultBackdrop() });
             foreach (var b in Game.DB.backgrounds) if (b != null && b.sprite != null) list.Add(b);
-            var grid = Widgets.GridOf(m, new Vector2(320, 210), list.Count, 1400);
+            var holder = UI.Node("Backdrops", m);
+            UI.Size(holder, -1, 520);
+            var scroll = UI.Scroll(holder, 10, 4);
+            var grid = Widgets.GridOf(scroll, new Vector2(320, 210), list.Count, 1400);
             foreach (var b in list)
             {
                 var key = b.key;
@@ -545,6 +553,8 @@ namespace Aetherweave
             }
             fill();
             var row = GameRoot.ButtonRow(m);
+            // the home backdrop is picked from here now (owner, 23 Dec)
+            UI.Size(UI.Button(row, "Backdrop", () => { GameRoot.I.CloseModal(); PickBackground(); }, BtnStyle.Dark), 220, 60);
             UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 220, 60);
         }
 
@@ -734,6 +744,7 @@ namespace Aetherweave
         readonly List<RectTransform> items = new List<RectTransform>();
         readonly List<CanvasGroup> groups = new List<CanvasGroup>();
         RectTransform swing, clip, roll, chevron, arrow;
+        RectMask2D mask;
         Image tassels, arrowDot;
         bool open, anyDot, animating;
         float t = Dur, w, fullH, rodH, topPad, step, swayT = 99f;
@@ -759,7 +770,7 @@ namespace Aetherweave
             clip = UI.Node("Clip", swing);
             clip.anchorMin = clip.anchorMax = new Vector2(0.5f, 1); clip.pivot = new Vector2(0.5f, 1);
             clip.anchoredPosition = Vector2.zero;
-            clip.gameObject.AddComponent<RectMask2D>();
+            mask = clip.gameObject.AddComponent<RectMask2D>();
             var cloth = UI.Image(clip, Color.white, Art("banner_cloth"), "Cloth");
             cloth.raycastTarget = false;
             var crt = cloth.rectTransform;
@@ -869,6 +880,7 @@ namespace Aetherweave
             PlayerPrefs.SetInt(Key, open ? 1 : 0);
             t = Settings.BatterySaver ? Dur : 0f;
             animating = true;
+            swayT = 99f; swing.localEulerAngles = Vector3.zero;   // no tilt while it rolls (the mask is square to the screen)
             Apply();
         }
 
@@ -895,7 +907,10 @@ namespace Aetherweave
             k = k * k * (3f - 2f * k);
             float p = open ? k : 1f - k;          // how far unrolled
             float h = fullH * p;
-            clip.sizeDelta = new Vector2(w, h);
+            clip.sizeDelta = new Vector2(w + 2f, h);   // a hair wider than the cloth so its gold edges never clip
+            // owner, 23 Dec: "the right side gets cut off": a RectMask2D clips a rotated banner (the sway) square to the
+            // screen, so the mask is only on while it rolls; fully open, nothing is hidden and nothing needs clipping
+            mask.enabled = p < 0.999f;
             // the rolled edge rides the bottom of the cloth; once fully open it gives way to the tassels
             roll.anchoredPosition = new Vector2(0, -h);
             roll.gameObject.SetActive(p < 0.999f);
