@@ -897,9 +897,9 @@ namespace Aetherweave
                 var rimArt = Resources.Load<Sprite>("BattleHud/hud_rim");
                 if (rimArt != null) { var rim = UI.Image(ic.rectTransform, Color.white, rimArt, "Rim"); UI.Fill(rim.rectTransform, -disc * 0.15f, -disc * 0.15f, -disc * 0.15f, -disc * 0.15f); }
                 var tag = UI.Image(ic.rectTransform, new Color(0.06f, 0.048f, 0.04f, 0.96f), UI.Pill, "Level");
-                UI.Place(tag.rectTransform, new Vector2(1, 0), new Vector2(0.5f, 0.5f), new Vector2(2, 2), new Vector2(40, 30));
+                UI.Place(tag.rectTransform, new Vector2(1, 0), new Vector2(0.5f, 0.5f), new Vector2(0, 4), new Vector2(54, 42));   // owner, 23 Dec: a bigger level number
                 UI.Trim(tag, UI.GoldDeep, true);
-                var lt = UI.Text(tag.transform, lv.ToString(), 21, UI.GoldLight, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                var lt = UI.Text(tag.transform, lv.ToString(), 30, UI.GoldLight, TextAnchor.MiddleCenter, false, FontStyle.Bold);
                 UI.Fill(lt.rectTransform);
             }
             else
