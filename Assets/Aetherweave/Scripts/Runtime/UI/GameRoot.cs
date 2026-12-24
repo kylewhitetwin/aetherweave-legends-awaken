@@ -828,13 +828,12 @@ namespace Aetherweave
             if (go != null) Destroy(go);
         }
 
-        /// <summary>One settings page: a scrolling list with a slim bar on the right (drag it, or swipe the list).</summary>
+        /// <summary>One settings page: a scrolling list with the carved scrollbar on the right (drag it, tap the track, or swipe the list).</summary>
         static RectTransform SettingsScrollPage(RectTransform holder)
         {
             var view = holder.gameObject.AddComponent<ScrollRect>();
             var hit = holder.gameObject.AddComponent<Image>(); hit.color = new Color(0, 0, 0, 0);
             var vp = UI.Fill(UI.Node("Viewport", holder));
-            // the ScrollRect narrows the viewport for the bar while the page is too long to fit
             vp.gameObject.AddComponent<RectMask2D>();
             var content = UI.Node("Content", vp);
             content.anchorMin = new Vector2(0, 1); content.anchorMax = new Vector2(1, 1); content.pivot = new Vector2(0.5f, 1);
@@ -842,22 +841,11 @@ namespace Aetherweave
             UI.VLayout(content, 10, 0, TextAnchor.UpperLeft);
             var fit = content.gameObject.AddComponent<ContentSizeFitter>(); fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-            var track = UI.Image(holder, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.85f), UI.White, "ScrollBar");
-            track.rectTransform.anchorMin = new Vector2(1, 0); track.rectTransform.anchorMax = new Vector2(1, 1); track.rectTransform.pivot = new Vector2(1, 0.5f);
-            track.rectTransform.anchoredPosition = Vector2.zero; track.rectTransform.sizeDelta = new Vector2(22, 0);
-            var area = UI.Fill(UI.Node("Slide", track.transform));
-            var handle = UI.Image(area, UI.Sandstone, UI.White, "Handle");
-            UI.Fill(handle.rectTransform);
-            var bar = track.gameObject.AddComponent<Scrollbar>();
-            bar.direction = Scrollbar.Direction.BottomToTop;
-            bar.handleRect = handle.rectTransform; bar.targetGraphic = handle;
-            var cb = bar.colors; cb.highlightedColor = UI.GoldBright; cb.pressedColor = UI.GoldBright; cb.normalColor = Color.white; bar.colors = cb;
-
             view.viewport = vp; view.content = content; view.horizontal = false; view.vertical = true;
             view.movementType = ScrollRect.MovementType.Clamped; view.scrollSensitivity = 40;
-            view.verticalScrollbar = bar;
-            view.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHideAndExpandViewport;
-            view.verticalScrollbarSpacing = 12;
+            // owner, 23 Dec: the game's own carved scrollbar (gold handle, sun disc), as on the hero lists; rows keep clear of it
+            var vl = content.GetComponent<VerticalLayoutGroup>(); if (vl != null) vl.padding.right = UI.Phone ? 46 : 38;
+            FastScroll.Add(content, null);
             return content;
         }
 
