@@ -1628,35 +1628,42 @@ namespace Aetherweave
             // ---- the formation bar
             var bar = UI.Panel(header);
             float slotW = phone ? 168 : 150, slotH = phone ? 200 : 178;
-            UI.Size(bar, -1, slotH + 112);
+            // owner, 23 Dec: everything sits inside the carved border (about 26 px in); formation on the left, actions on the right
+            const float edge = 28f;
+            float rowH = phone ? 64f : 50f;
+            UI.Size(bar, -1, slotH + 72 + rowH + 18);
             var top = UI.Node("Top", bar.transform);
-            UI.Place(top, new Vector2(0, 1), new Vector2(0, 1), new Vector2(18, -10), new Vector2(1700, 56));
+            UI.Place(top, new Vector2(0, 1), new Vector2(0, 1), new Vector2(edge, -24), new Vector2(1100, rowH));
             UI.HLayout(top, 12, 0, TextAnchor.MiddleLeft);
+            var acts = UI.Node("Actions", bar.transform);
+            UI.Place(acts, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-edge, -24), new Vector2(560, rowH));
+            acts.pivot = new Vector2(1, 1);
+            UI.HLayout(acts, 12, 0, TextAnchor.MiddleRight);
             var pw = UI.Text(top, "Power " + Game.TeamPower().ToString("N0"), 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            UI.Size(pw, 230, 50);
+            UI.Size(pw, 220, rowH);
             var bcfg = Game.DB.battle;
             UI.IconChip(top, null, Color.white, "Shield Wall", Game.Formation == Formation.ShieldWall, () => { Game.Formation = Formation.ShieldWall; Rebuild(); }, 170);
             UI.IconChip(top, null, Color.white, "Arrow Line", Game.Formation == Formation.ArrowLine, () => { Game.Formation = Formation.ArrowLine; Rebuild(); }, 160);
             var fd = UI.Text(top, Game.Formation == Formation.ShieldWall
                 ? "Front row takes " + Mathf.RoundToInt(bcfg.shieldWallFrontReduction * 100) + "% less damage"
                 : "Back row +" + Mathf.RoundToInt(bcfg.arrowLineBackAtk * 100) + "% ATK, +" + Mathf.RoundToInt(bcfg.arrowLineBackHealing * 100) + "% healing", 19, UI.Mute, TextAnchor.MiddleLeft);
-            UI.Size(fd, 330, 50);
+            UI.Size(fd, 330, rowH);
             var curForm = Game.Formation;
             HeroInfoPopups.TapArea(fd, () => HeroInfoPopups.ShowFormation(curForm));
             TutorialCoach.Mark("team_formation", fd);
-            var autoB = UI.Button(top, "Auto", () => { Game.AutoTeam(); AudioManager.I.Sfx("buff"); GameRoot.I.Toast("Strongest team set · Power " + Game.TeamPower().ToString("N0")); Rebuild(); }, BtnStyle.Banner, 22);
-            UI.Size(autoB, 110, 48);
+            var autoB = UI.Button(acts, "Auto", () => { Game.AutoTeam(); AudioManager.I.Sfx("buff"); GameRoot.I.Toast("Strongest team set · Power " + Game.TeamPower().ToString("N0")); Rebuild(); }, BtnStyle.Banner, 22);
+            UI.Size(autoB, 120, rowH);
             TutorialCoach.Mark("team_auto", autoB);
-            UI.Size(UI.Button(top, "Clear", () => { for (int i = 0; i < Game.Save.team.Count; i++) Game.Save.team[i] = ""; Game.Commit(); Rebuild(); }, BtnStyle.Dark, 20), 100, 48);
-            UI.Size(UI.Button(top, "Presets", () => { if (!Unlocks.Gate(Feature.Presets)) return; Tab = 1; Rebuild(); }, BtnStyle.Dark, 20), 120, 48);
-            var help = UI.Button(top, "?", () => TutorialCoach.ShowCodex("Teams"), BtnStyle.Dark, 24);
-            UI.Size(help, 48, 48);
+            UI.Size(UI.Button(acts, "Clear", () => { for (int i = 0; i < Game.Save.team.Count; i++) Game.Save.team[i] = ""; Game.Commit(); Rebuild(); }, BtnStyle.Dark, 20), 110, rowH);
+            UI.Size(UI.Button(acts, "Presets", () => { if (!Unlocks.Gate(Feature.Presets)) return; Tab = 1; Rebuild(); }, BtnStyle.Dark, 20), 130, rowH);
+            var help = UI.Button(acts, "?", () => TutorialCoach.ShowCodex("Teams"), BtnStyle.Dark, 24);
+            UI.Size(help, rowH, rowH);
             TutorialCoach.Mark("team_help", help);
 
             // the slots: back row on the left, front row on the right (nearest the enemy, as in battle)
             int frontN = BattleConfig.FrontCount(Game.Formation);
             var slots = UI.Node("Slots", bar.transform);
-            UI.Place(slots, new Vector2(0, 0), new Vector2(0, 0), new Vector2(18, 12), new Vector2(1700, slotH + 32));
+            UI.Place(slots, new Vector2(0, 0), new Vector2(0, 0), new Vector2(edge, 26), new Vector2(1700, slotH + 32));
             var order = new List<int>();
             for (int i = frontN; i < 5; i++) order.Add(i);
             for (int i = 0; i < frontN; i++) order.Add(i);
