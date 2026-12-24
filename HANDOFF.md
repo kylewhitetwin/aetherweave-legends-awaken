@@ -620,3 +620,4 @@ Sweep (owner, 21 Dec, "look for bugs and tighten"): dates written and read in in
 - 23 Dec: home bubble: no "Tap to go" label; CanvasGroup fade: Say sets bubbleHideAt = typing + clamp(3.5+0.05*len, 5, 9) s; fades in at 6/s, out at 2/s; no raycasts while hidden.
 - 23 Dec: farm plant cards (queue 2450 -> 2505) and egrets (2451 -> 2506) now draw after the URP water (2501): the water had painted over them (the cards write no depth).
 - 23 Dec: First Light beginner banner uses Resources/Banners/first_light.jpg (owner's key art) when present.
+- 23 Dec: summon screen: rate-up / wishlist / weapon rate-up boxes use the thin trim (carved border ran over Rate-up and names); banner captions inset 38 px from the sides, 30 from the bottom.

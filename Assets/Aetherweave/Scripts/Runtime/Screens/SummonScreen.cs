@@ -81,12 +81,12 @@ namespace Aetherweave
             UI.Outline(art, UI.Gold, 3);
             var capBg = UI.Image(art.transform, Color.white, UI.White, "Caption");
             capBg.rectTransform.anchorMin = new Vector2(0, 0); capBg.rectTransform.anchorMax = new Vector2(1, 0); capBg.rectTransform.pivot = new Vector2(0.5f, 0);
-            capBg.rectTransform.sizeDelta = new Vector2(0, 120);
+            capBg.rectTransform.sizeDelta = new Vector2(0, 136);
             var cg = capBg.gameObject.AddComponent<UIGradient>(); cg.top = new Color(0.049f, 0.041f, 0.034f, 0f); cg.bottom = new Color(0.049f, 0.041f, 0.034f, 0.92f);
             var bn = UI.Text(capBg.transform, b.name, 40, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold);
-            UI.Fill(bn.rectTransform, 24, 0, 24, 50);
+            UI.Fill(bn.rectTransform, 38, 0, 38, 64);   // clear of the carved border (owner, 23 Dec)
             var bs = UI.Text(capBg.transform, b.subtitle, 26, UI.Gold, TextAnchor.LowerLeft, true, FontStyle.Italic);
-            UI.Fill(bs.rectTransform, 24, 70, 24, 14);
+            UI.Fill(bs.rectTransform, 38, 84, 38, 30);
 
             // rate-up 4-stars as portrait icons down the banner's right edge
             var f4 = new List<CharacterData>();
@@ -101,7 +101,7 @@ namespace Aetherweave
                 float pw = big ? 152 : 120, step = big ? 186 : 152, cw = big ? 188 : 150;
                 float h = 60 + f4.Count * step;
                 crt.sizeDelta = new Vector2(cw, h); crt.anchoredPosition = new Vector2(-14, big ? 6 : 20);
-                UI.Outline(col, UI.RarityColor(4), 2);
+                UI.Trim(col, UI.RarityColor(4), true);   // owner, 23 Dec: the thin trim; the carved border ran over the labels
                 var lbl = UI.Text(col.transform, "Rate-up", big ? 24 : 20, UI.RarityColor(4), TextAnchor.UpperCenter, true, FontStyle.Bold);
                 UI.Place(lbl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(cw, 28));
                 var st = UI.Stars(col.transform, 4, big ? 18 : 16, UI.RarityColor(4));
@@ -131,7 +131,7 @@ namespace Aetherweave
                 var crt = col.rectTransform;
                 crt.anchorMin = new Vector2(1, 0.5f); crt.anchorMax = new Vector2(1, 0.5f); crt.pivot = new Vector2(1, 0.5f);
                 crt.sizeDelta = new Vector2(170, 236); crt.anchoredPosition = new Vector2(-14, 20);
-                UI.Outline(col, UI.RarityColor(5), 2);
+                UI.Trim(col, UI.RarityColor(5), true);   // owner, 23 Dec: the thin trim; the carved border ran over the labels
                 var lbl = UI.Text(col.transform, "Wishlist", 20, UI.RarityColor(5), TextAnchor.UpperCenter, true, FontStyle.Bold);
                 UI.Place(lbl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(170, 26));
                 var fr = UI.Image(col.transform, UI.RarityColor(5), UI.Rounded, "Pick");
@@ -349,7 +349,7 @@ namespace Aetherweave
             {
                 var col = UI.Image(art.transform, new Color(0.049f, 0.041f, 0.034f, 0.75f), UI.Rounded, "RateUp4");
                 UI.Place(col.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -20), new Vector2(380, 54 + wb.featured4.Count * 58));
-                UI.Outline(col, UI.RarityColor(4), 2);
+                UI.Trim(col, UI.RarityColor(4), true);   // owner, 23 Dec: the thin trim; the carved border ran over the labels
                 var lbl = UI.Text(col.transform, "Rate-up 4★ weapons", 20, UI.RarityColor(4), TextAnchor.UpperCenter, false, FontStyle.Bold);
                 UI.Place(lbl.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -12), new Vector2(360, 28));
                 for (int i = 0; i < wb.featured4.Count; i++)
@@ -433,12 +433,12 @@ namespace Aetherweave
             UI.Outline(art, new Color32(92, 214, 214, 255), 3);
             var capBg = UI.Image(art.transform, Color.white, UI.White, "Caption");
             capBg.rectTransform.anchorMin = new Vector2(0, 0); capBg.rectTransform.anchorMax = new Vector2(1, 0); capBg.rectTransform.pivot = new Vector2(0.5f, 0);
-            capBg.rectTransform.sizeDelta = new Vector2(0, 120);
+            capBg.rectTransform.sizeDelta = new Vector2(0, 136);
             var cg = capBg.gameObject.AddComponent<UIGradient>(); cg.top = new Color(0.049f, 0.041f, 0.034f, 0f); cg.bottom = new Color(0.049f, 0.041f, 0.034f, 0.92f);
             var bn = UI.Text(capBg.transform, Tutorial.BeginnerName, 40, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold);
-            UI.Fill(bn.rectTransform, 24, 0, 24, 50);
+            UI.Fill(bn.rectTransform, 38, 0, 38, 64);   // clear of the carved border (owner, 23 Dec)
             var bs = UI.Text(capBg.transform, pick != null ? "Tenth summon: " + pick.displayName + " (4-star " + ClassInfo.Name(pick.Class) + ")" : "Choose the 4-star your tenth summon brings", 26, new Color32(150, 236, 236, 255), TextAnchor.LowerLeft, true, FontStyle.Italic);
-            UI.Fill(bs.rectTransform, 24, 70, 24, 14);
+            UI.Fill(bs.rectTransform, 38, 84, 38, 30);
             var pr = Widgets.Row(left, 80, 18);
             if (pick == null)
             {
