@@ -2017,6 +2017,7 @@ namespace Aetherweave
         Transform lifeRoot;
         readonly Dictionary<Standee, float> emitTimers = new Dictionary<Standee, float>();
         Material mSoftAdd, mNote, mGlint, mCard, mHeart;
+        Color heartTint = new Color(1f, 0.45f, 0.6f, 1f);
 
         void BuildLifeAmbient(Transform root)
         {
@@ -2026,7 +2027,9 @@ namespace Aetherweave
             mNote = Unlit(CityTex.Note(), Color.white, 2996);
             mGlint = Unlit(CityTex.Glint(), Color.white, 2996);
             mCard = Unlit(CityTex.Card(), Color.white, 2996);
-            mHeart = Unlit(UI.Heart != null ? UI.Heart.texture : null, Color.white, 2997);
+            // owner, 23 Dec: Muse's painted heart (as on the home screen and Interact), else the plain one tinted pink
+            mHeart = Unlit(UI.PopHeart != null ? UI.PopHeart.texture : UI.Heart != null ? UI.Heart.texture : null, Color.white, 2997);
+            heartTint = UI.PopHeart != null ? Color.white : new Color(1f, 0.45f, 0.6f, 1f);
             if (Settings.BatterySaver) return;
             // fireflies at dusk and night: around the garden, the tree and the fountain
             if (tod == Tod.Dusk || tod == Tod.Night)
@@ -2070,7 +2073,7 @@ namespace Aetherweave
         {
             if (Settings.BatterySaver || motes.Count > 160) return;
             var m = NewMote(mat, c, size, kind);
-            m.p = at; m.v = vel; m.life = life; m.spin = Random.Range(-90f, 90f); m.seed = Random.value * 10f;
+            m.p = at; m.v = vel; m.life = life; m.spin = mat == mHeart ? Random.Range(-15f, 15f) : Random.Range(-90f, 90f); m.seed = Random.value * 10f;   // hearts stay nearly upright
             motes.Add(m);
         }
 
@@ -3263,7 +3266,7 @@ namespace Aetherweave
             {
                 AudioManager.I.Sfx("heart");
                 for (int i = 0; i < 7; i++)
-                    Spawn(mHeart, new Color(1f, 0.45f, 0.6f, 1f), talkingTo.root.position + new Vector3(Random.Range(-0.4f, 0.4f), talkingTo.height * 0.7f, Random.Range(-0.2f, 0.2f)), new Vector3(Random.Range(-0.6f, 0.6f), Random.Range(2.2f, 3.2f), Random.Range(-0.3f, 0.3f)), 0.3f, 1.4f, 3);
+                    Spawn(mHeart, heartTint, talkingTo.root.position + new Vector3(Random.Range(-0.4f, 0.4f), talkingTo.height * 0.7f, Random.Range(-0.2f, 0.2f)), new Vector3(Random.Range(-0.6f, 0.6f), Random.Range(2.2f, 3.2f), Random.Range(-0.3f, 0.3f)), 0.3f, 1.4f, 3);
                 talkingTo.hop = 1f;
                 GameRoot.I.Toast("+" + Game.DB.interactBondPerTap + " bond with " + c.ShortName + (bondUp ? ". Bond rose to " + Game.Owned(c.id).bond + "! New stories may be open." : ""));
                 if (bondUp) AudioManager.I.Sfx("buff");
@@ -3308,7 +3311,7 @@ namespace Aetherweave
             if (!used) return;
             AudioManager.I.Sfx("heart");
             for (int i = 0; i < 10; i++)
-                Spawn(mHeart, new Color(1f, 0.45f, 0.6f, 1f), talkingTo.root.position + new Vector3(Random.Range(-0.5f, 0.5f), talkingTo.height * 0.7f, Random.Range(-0.2f, 0.2f)), new Vector3(Random.Range(-0.8f, 0.8f), Random.Range(2.4f, 3.6f), Random.Range(-0.3f, 0.3f)), 0.34f, 1.5f, 3);
+                Spawn(mHeart, heartTint, talkingTo.root.position + new Vector3(Random.Range(-0.5f, 0.5f), talkingTo.height * 0.7f, Random.Range(-0.2f, 0.2f)), new Vector3(Random.Range(-0.8f, 0.8f), Random.Range(2.4f, 3.6f), Random.Range(-0.3f, 0.3f)), 0.34f, 1.5f, 3);
             talkingTo.hop = 1f;
             GameRoot.I.Toast("+" + Shop.GiftBond(c.id, treat) + " bond with " + c.ShortName + (up ? ". Bond rose to " + Game.Owned(c.id).bond + "! New stories may be open." : ""));
             if (up) AudioManager.I.Sfx("buff");
