@@ -690,9 +690,12 @@ namespace Aetherweave
             b.gameObject.AddComponent<PressedLook>();
             // today's hearts left, on a small heart in the top-right corner
             int left = Game.PetsLeft(c.id);
-            var heart = UI.Image(b.transform, left > 0 ? new Color(1f, 0.42f, 0.55f, 1f) : new Color(0.5f, 0.47f, 0.45f, 1f), UI.Heart, "Hearts");
-            heart.raycastTarget = false;
-            UI.Place(heart.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -10), new Vector2(42, 38));
+            // Muse's painted heart (Rail/nav_interact_small, owner 23 Dec), greyed when none are left; the plain pink heart without it
+            var heartArt = Resources.Load<Sprite>("Rail/nav_interact_small");
+            Color heartTint = heartArt != null ? (left > 0 ? Color.white : new Color(0.55f, 0.55f, 0.55f, 1f)) : (left > 0 ? new Color(1f, 0.42f, 0.55f, 1f) : new Color(0.5f, 0.47f, 0.45f, 1f));
+            var heart = UI.Image(b.transform, heartTint, heartArt != null ? heartArt : UI.Heart, "Hearts");
+            heart.raycastTarget = false; heart.preserveAspect = true;
+            UI.Place(heart.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -10), heartArt != null ? new Vector2(50, 50) : new Vector2(42, 38));
             var n = UI.Text(heart.transform, left.ToString(), 21, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             UI.Shadow(n, 2);
             UI.Fill(n.rectTransform, 0, 2, 0, 0);
