@@ -180,7 +180,7 @@ namespace Aetherweave
         public int startingGems = 3000;
         public int startingGold = 6000;
         public List<CharacterData> startingHeroes = new List<CharacterData>();
-        public int dailyGems = 500;
+        public int dailyGems = 300;   // owner, 23 Dec: was 500 (Weekly Quests add 500 a week)
         public int giftCost = 600;
         public int giftBond = 35;
         public int trainCostPerLevel = 250;

@@ -16,7 +16,7 @@ import random, sys, statistics as st
 
 CFG = dict(
     # gems and the like
-    startingGems=3000, dailyGems=500, loginDay7Gems=200, loginFangs=[2, 2, 3, 2, 2, 3, 5],
+    startingGems=3000, dailyGems=300, loginDay7Gems=200, loginFangs=[2, 2, 3, 2, 2, 3, 5],
     missionGems=20, missions=3,
     stages=30, firstClearGems=200, threeStarGems=20, repeatGems=25, repeatGemsDailyCap=10,
     goldBase=300, goldPerLevel=80, storyGems=30, stories=154 + 6,
