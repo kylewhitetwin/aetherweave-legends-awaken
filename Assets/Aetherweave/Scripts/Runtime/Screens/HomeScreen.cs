@@ -323,10 +323,10 @@ namespace Aetherweave
             // no drop shadow: it would show through the see-through parchment as a grey cast
             UI.Tail(bubble, cream, false);
             UI.Trim(bubble, UI.Sandstone);
-            bubbleName = UI.Text(bubble.transform, c.ShortName, 21, UI.BannerRed, TextAnchor.UpperLeft, true, FontStyle.Bold); // speaker names are red
-            UI.Fill(bubbleName.rectTransform, 26, 14, 26, 100);
+            UI.BubblePaper(bubble, 136);
+            bubbleName = UI.NameTag(bubble, c.displayName);   // owner, 23 Dec: a name tag on the edge, long enough for the whole name
             bubbleText = UI.Text(bubble.transform, "", 30, new Color32(42, 26, 16, 255), TextAnchor.UpperLeft, true, FontStyle.Italic);
-            UI.Fill(bubbleText.rectTransform, 26, 44, 26, 12);
+            UI.Fill(bubbleText.rectTransform, 26, 30, 26, 12);
             bubbleText.resizeTextForBestFit = true; bubbleText.resizeTextMinSize = 20; bubbleText.resizeTextMaxSize = 30;
             // a tip can take you where it points: tap the bubble
             tipGo = UI.Text(bubble.transform, "Tap to go ›", 19, new Color32(138, 90, 32, 255), TextAnchor.UpperRight, false, FontStyle.Bold);
@@ -339,7 +339,8 @@ namespace Aetherweave
             UI.SkinFrame(plate, "nameplate", 84, 0.5f);   // Muse's carved name bar, when it comes
             UI.HLayout(plate, 18, 14, TextAnchor.MiddleCenter);
             var ei = UI.ElementIcon(plate.transform, c.element, 40);
-            var nm = UI.Text(plate.transform, c.displayName, 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            // owner, 23 Dec: a long title ("Bartholomew of the Briar") ran into the hearts: long names show the first name only
+            var nm = UI.Text(plate.transform, c.displayName.Length > 16 ? c.ShortName : c.displayName, 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             nm.horizontalOverflow = HorizontalWrapMode.Overflow;
             UI.Size(nm, 300, 50);
             int hcap = Game.BondCap(h.id);   // 5 in Act 1 and for a child, 10 in Act 2
@@ -753,7 +754,7 @@ namespace Aetherweave
         void Say(CharacterData c, string line)
         {
             if (typing != null) GameRoot.I.StopCoroutine(typing);
-            bubbleName.text = c.ShortName;
+            bubbleName.text = c.displayName;
             typing = GameRoot.I.StartCoroutine(Type(c, line));
         }
 

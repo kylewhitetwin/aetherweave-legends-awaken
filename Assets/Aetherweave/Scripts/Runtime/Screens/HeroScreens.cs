@@ -341,11 +341,10 @@ namespace Aetherweave
             // no drop shadow: it would show through the see-through parchment as a grey cast
             UI.Tail(bubble, cream, true);   // points up at the hero
             UI.Trim(bubble, UI.Sandstone, true);   // owner, 23 Dec: the thin trim, not a second carved frame
-            var who = UI.Text(bubble.transform, c.ShortName, 21, UI.BannerRed, TextAnchor.UpperLeft, true, FontStyle.Bold);
-            UI.Fill(who.rectTransform, 26, 12, 26, -1);
-            who.rectTransform.anchorMin = new Vector2(0, 1); who.rectTransform.offsetMin = new Vector2(26, -40);
+            UI.BubblePaper(bubble, 200);
+            UI.NameTag(bubble, c.displayName);   // owner, 23 Dec: the whole name on a tag on the bubble's edge
             sayText = UI.Text(bubble.transform, "", 30, new Color32(42, 26, 16, 255), TextAnchor.MiddleLeft, true, FontStyle.Italic);
-            UI.Fill(sayText.rectTransform, 26, 44, 26, 16);
+            UI.Fill(sayText.rectTransform, 26, 30, 26, 16);
             sayText.resizeTextForBestFit = true; sayText.resizeTextMinSize = 16; sayText.resizeTextMaxSize = 30; sayText.verticalOverflow = VerticalWrapMode.Truncate;
             UI.Click(bubble, () => { AudioManager.I.Sfx("click"); NextLine(); }, false);
             // a new visit starts on a random line; switching tabs keeps the line that was showing

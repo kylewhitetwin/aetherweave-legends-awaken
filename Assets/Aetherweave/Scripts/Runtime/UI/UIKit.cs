@@ -803,6 +803,41 @@ namespace Aetherweave
         /// <summary>A heart: the painted filled or empty heart, or the drawn one.</summary>
         /// <summary>Muse's art for a frame (Resources/Rail/name), 9-sliced at about borderShare of the graphic's height
         /// when the art has borders in its meta; the drawn gradient and trim are put away. False if the art isn't there.</summary>
+        /// <summary>Owner, 23 Dec: the speech bubble's paper. Muse's Rail/bubble_paper when it's there (9-sliced, the trim kept on
+        /// top), else a warm parchment gradient in place of the flat cream.</summary>
+        public static void BubblePaper(Image bubble, float height)
+        {
+            if (bubble == null) return;
+            var trim = bubble.transform.Find(TrimName);
+            if (SkinFrame(bubble, "bubble_paper", height, 0.3f)) { if (trim != null) trim.gameObject.SetActive(true); return; }
+            var g = bubble.GetComponent<UIGradient>(); if (g == null) g = bubble.gameObject.AddComponent<UIGradient>();
+            float a = bubble.color.a;
+            bubble.color = Color.white;
+            g.top = new Color(1f, 0.98f, 0.93f, a); g.bottom = new Color(0.91f, 0.85f, 0.74f, a);
+        }
+
+        /// <summary>Owner, 23 Dec: a name tag on the bubble's top-left edge, wide enough for the whole name. Muse's
+        /// Rail/bubble_nametag when it's there, else a red cloth tab with a gold rim.</summary>
+        public static Text NameTag(Image bubble, string name, int fontSize = 21)
+        {
+            var tag = Image(bubble.transform, Color.white, Pill, "NameTag");
+            tag.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            var t = Text(tag.transform, name, fontSize, Parchment, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            Fill(t.rectTransform, 18, 0, 18, 2);
+            float w = Mathf.Max(110f, t.preferredWidth + 44f);   // the whole name, with room either side
+            tag.rectTransform.anchorMin = tag.rectTransform.anchorMax = new Vector2(0, 1);
+            tag.rectTransform.pivot = new Vector2(0, 0.5f);
+            tag.rectTransform.anchoredPosition = new Vector2(22, 2);   // straddles the top edge
+            tag.rectTransform.sizeDelta = new Vector2(w, 36);
+            if (!SkinFrame(tag, "bubble_nametag", 36, 0.5f))
+            {
+                var g = tag.gameObject.AddComponent<UIGradient>(); g.top = BannerRed; g.bottom = BannerRedDeep;
+                Trim(tag, GoldBright);
+            }
+            return t;
+        }
+
         public static bool SkinFrame(Image img, string name, float height, float borderShare = 0.45f)
         {
             if (img == null) return false;
