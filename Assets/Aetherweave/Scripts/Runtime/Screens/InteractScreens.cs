@@ -103,7 +103,8 @@ namespace Aetherweave
             var panel = UI.Panel(root, new Color32(30, 18, 14, 225));
             var rt = panel.rectTransform;
             rt.anchorMin = new Vector2(1, 0); rt.anchorMax = new Vector2(1, 1); rt.pivot = new Vector2(1, 0.5f);
-            rt.sizeDelta = new Vector2(600, -60); rt.anchoredPosition = new Vector2(-30, 0);
+            // owner, 23 Dec: the panel starts under the currency pill (Layout Beta), so the Lodge and arrow buttons aren't covered
+            rt.offsetMin = new Vector2(-630, 30); rt.offsetMax = new Vector2(-30, -30 - GameRoot.PillClear);
             UI.VLayout(panel, 12, 28);
 
             var top = Widgets.Row(panel.transform, 56, 10);
