@@ -273,7 +273,9 @@ namespace Aetherweave.EditorTools
                 if (ti == null || p.Contains("/AppIcon/")) continue;
                 bool own = p.StartsWith(SpriteRoot) || p.StartsWith(PrivateSpriteRoot) || p.StartsWith(CityTexRoot);   // set up in OnPreprocessTexture, not ApplySettings
                 int max = IsPortraitArt(p) ? 1024 : p.StartsWith(GalleryRoot) ? 2048 : ti.maxTextureSize;
-                if (AndroidStale(ti, p) || (!own && (ti.isReadable || ti.textureCompression == TextureImporterCompression.Uncompressed || ti.maxTextureSize > max))) stale.Add(p);
+                // a picture that came in before its folder's rule existed is a plain texture, not a sprite (home cut-outs, 23 Dec)
+                bool notSprite = !own && ti.textureType != TextureImporterType.Sprite;
+                if (notSprite || AndroidStale(ti, p) || (!own && (ti.isReadable || ti.textureCompression == TextureImporterCompression.Uncompressed || ti.maxTextureSize > max))) stale.Add(p);
             }
             if (stale.Count == 0) { EditorUtility.DisplayDialog("Art import settings", "All " + guids.Length + " pictures are up to date.", "OK"); return; }
             try
