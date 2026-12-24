@@ -613,3 +613,4 @@ Sweep (owner, 21 Dec, "look for bugs and tighten"): dates written and read in in
 - 23 Dec: Speech bubbles (home + hero page): UI.BubblePaper (Muse's Rail/bubble_paper 9-sliced when present, else a parchment gradient) and UI.NameTag (the hero's full name on a tag straddling the top-left edge, width fits the name; Muse's Rail/bubble_nametag when present, else red cloth + gold rim). Home nameplate shows ShortName when displayName > 16 chars.
 - 23 Dec: Muse's bubble_paper (border 64) and bubble_nametag (48/40) installed in Resources/Rail.
 - 23 Dec: home bubble moved 18 px down so its name tag clears the top of the screen.
+- 23 Dec: owner preferred the gradient: UI.BubblePaper no longer uses bubble_paper (removed from git; the PC copy in Resources/Rail is unused and can be deleted). Muse's name tag stays.

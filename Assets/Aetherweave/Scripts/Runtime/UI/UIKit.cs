@@ -803,13 +803,11 @@ namespace Aetherweave
         /// <summary>A heart: the painted filled or empty heart, or the drawn one.</summary>
         /// <summary>Muse's art for a frame (Resources/Rail/name), 9-sliced at about borderShare of the graphic's height
         /// when the art has borders in its meta; the drawn gradient and trim are put away. False if the art isn't there.</summary>
-        /// <summary>Owner, 23 Dec: the speech bubble's paper. Muse's Rail/bubble_paper when it's there (9-sliced, the trim kept on
-        /// top), else a warm parchment gradient in place of the flat cream.</summary>
+        /// <summary>Owner, 23 Dec: the speech bubble's paper: a warm parchment gradient in place of the flat cream.</summary>
         public static void BubblePaper(Image bubble, float height)
         {
             if (bubble == null) return;
-            var trim = bubble.transform.Find(TrimName);
-            if (SkinFrame(bubble, "bubble_paper", height, 0.3f)) { if (trim != null) trim.gameObject.SetActive(true); return; }
+            // owner, 23 Dec: "I liked the parchment look of the previous bubble": the gradient stays; Muse's bubble_paper is not used
             var g = bubble.GetComponent<UIGradient>(); if (g == null) g = bubble.gameObject.AddComponent<UIGradient>();
             float a = bubble.color.a;
             bubble.color = Color.white;
