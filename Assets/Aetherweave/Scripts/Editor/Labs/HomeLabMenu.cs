@@ -6,6 +6,16 @@ namespace Aetherweave
     /// <summary>Play-mode helpers for the home screen (automated clicks don't reach the Game view, so these test what a tap would).</summary>
     public static class HomeLabMenu
     {
+        [MenuItem("Aetherweave/Labs/Farm: time of day (Auto, Dawn, Day, Dusk, Night)")]
+        static void FarmTime()
+        {
+            // cycles Auto > Dawn > Day > Dusk > Night > Auto and reopens the farm with it
+            FarmScreen.TodOverride = FarmScreen.TodOverride >= 3 ? -1 : FarmScreen.TodOverride + 1;
+            string[] names = { "Dawn", "Day", "Dusk", "Night" };
+            Debug.Log("[FarmLab] time of day: " + (FarmScreen.TodOverride < 0 ? "Auto (the clock)" : names[FarmScreen.TodOverride]));
+            if (GameRoot.I != null && Application.isPlaying) GameRoot.I.Navigate(ScreenId.Farm);
+        }
+
         [MenuItem("Aetherweave/Labs/Home: roll the summon card")]
         static void RollCard()
         {

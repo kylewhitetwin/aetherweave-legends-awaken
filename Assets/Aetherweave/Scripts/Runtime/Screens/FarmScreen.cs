@@ -74,6 +74,7 @@ namespace Aetherweave
 
             SetupLight();
             BuildScene();
+            BuildLights(world.transform);   // lamps, flicker, the pictures' lamplight and the colour grade (FarmLights.cs)
             BuildHud();
             if (!Game.Save.farmSeen) { Game.Save.farmSeen = true; Farm.GiveSeedBag(10); Game.Commit(); Intro(); }   // the starter seeds come with the farm (owner, 22 Dec)
             var jasper = Farm.DailySeed();
@@ -158,6 +159,7 @@ namespace Aetherweave
                 card.localScale = new Vector3(1f, 1f - (ready ? 0f : Mathf.Max(0f, Mathf.Sin(w)) * 0.05f), 1f);
             }
             UpdateLife(t, Time.deltaTime);
+            UpdateLights(t, Time.deltaTime);
             UpdateWater(Time.deltaTime);
             refresh -= Time.deltaTime;
             if (refresh <= 0f) { refresh = 1f; RefreshAll(); RefreshHud(); }
@@ -455,6 +457,7 @@ namespace Aetherweave
 
         public override void OnClose()
         {
+            CloseLights();
             if (world != null) Object.Destroy(world);
             world = null;
             if (cam != null)

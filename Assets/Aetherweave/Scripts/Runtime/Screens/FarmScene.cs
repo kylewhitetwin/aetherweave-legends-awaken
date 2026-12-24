@@ -25,6 +25,7 @@ namespace Aetherweave
 
         static Tod TodNow()
         {
+            if (TodOverride >= 0 && TodOverride <= 3) return (Tod)TodOverride;   // Labs: Farm: time of day
             int h = DateTime.Now.Hour;
             return h >= 5 && h < 8 ? Tod.Dawn : h >= 8 && h < 17 ? Tod.Day : h >= 17 && h < 20 ? Tod.Dusk : Tod.Night;
         }
@@ -48,9 +49,9 @@ namespace Aetherweave
                     shade = new Color(1f, 0.86f, 0.78f); break;
                 case Tod.Night:
                     zenith = new Color(0.03f, 0.05f, 0.12f); horizon = new Color(0.1f, 0.14f, 0.26f); fogC = new Color(0.08f, 0.11f, 0.2f);
-                    sunC = new Color(0.55f, 0.64f, 0.95f); sunI = 0.42f; pitch = 52f; yaw = -25f;
+                    sunC = new Color(0.6f, 0.7f, 1f); sunI = 0.55f; pitch = 52f; yaw = -25f;   // a brighter moon (24 Dec: the lamps carry the warmth)
                     sky = new Color(0.2f, 0.24f, 0.38f); eq = new Color(0.16f, 0.19f, 0.3f); ground = new Color(0.08f, 0.08f, 0.1f);
-                    shade = new Color(0.5f, 0.56f, 0.74f); break;
+                    shade = new Color(0.56f, 0.62f, 0.8f); break;
                 default:
                     zenith = new Color(0.32f, 0.56f, 0.86f); horizon = new Color(0.74f, 0.86f, 0.94f); fogC = new Color(0.72f, 0.82f, 0.88f);
                     sunC = new Color(1f, 0.96f, 0.86f); sunI = 1.15f; pitch = 50f; yaw = -30f;

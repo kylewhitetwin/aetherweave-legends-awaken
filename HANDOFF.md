@@ -659,3 +659,4 @@ Sweep (owner, 21 Dec, "look for bugs and tighten"): dates written and read in in
 - 23 Dec: main menu order (rail and top bar): Home, Story, Heroes, Armory, Summon, Market (play, your team, then spending).
 - 23 Dec: home menu banners (Codex/Mail/Events/Farm) use the flat dot too, 0.42 of the charm (were the ruby at 0.32); rail Heroes heart 34, matching the dot.
 - 24 Dec: rail Heroes heart 40 so it reads the same size as the 34 dot (the heart art fills ~85% of its square).
+- 24 Dec: farm lighting (FarmLights.cs): shrine flame always lit; after dusk a hut porch lantern, a dock lantern and 2-6 floating paper lanterns in the canals; real point lights by quality (Low 2, Med 4, High 7), all flicker/drift; unlit plant/worker cards tinted by nearby lamps (MaterialPropertyBlock _Color); a colour grade + bloom per time of day; brighter moon. Labs: Farm: time of day cycles Auto/Dawn/Day/Dusk/Night.
