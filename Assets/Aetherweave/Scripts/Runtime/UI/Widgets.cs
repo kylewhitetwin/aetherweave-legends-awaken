@@ -460,7 +460,8 @@ namespace Aetherweave
                     else GameRoot.I.Navigate(ScreenId.Interact);
                 }, i == active ? BtnStyle.Gold : BtnStyle.Dark, 28);
                 UI.Size(b, i == 1 ? 260 : 220, 66);
-                var ic = UI.IconLabel(b, icons[i] != null ? Game.DB.MenuIcon(icons[i]) : UI.Heart, 44, icons[i] == null ? UI.Pink : (Color?)null);
+                var heartArt = icons[i] == null ? Resources.Load<Sprite>("Rail/nav_interact") : null;   // Muse's painted heart (23 Dec), else the plain pink one
+                var ic = UI.IconLabel(b, icons[i] != null ? Game.DB.MenuIcon(icons[i]) : heartArt != null ? heartArt : UI.Heart, 44, icons[i] == null && heartArt == null ? UI.Pink : (Color?)null);
                 if (i == active) b.gameObject.AddComponent<PressedLook>().Apply(true);
                 TutorialCoach.Mark("herotab_" + i, b);
                 if (k == 1) Unlocks.Badge(b, Feature.BuildTeam, 30);
@@ -473,7 +474,9 @@ namespace Aetherweave
                 }
                 if (k == 2 && Game.PetsLeftAll() > 0)
                 {
-                    var dot = UI.Image(b.transform, UI.Pink, UI.Heart, "Dot");
+                    var small = Resources.Load<Sprite>("Rail/nav_interact_small");
+                    var dot = UI.Image(b.transform, small != null ? Color.white : UI.Pink, small != null ? small : UI.Heart, "Dot");
+                    dot.preserveAspect = true;
                     UI.Place(dot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-14, -12), new Vector2(20, 20));
                     UI.Badge(dot, true);
                 }

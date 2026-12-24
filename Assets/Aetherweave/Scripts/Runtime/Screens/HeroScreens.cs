@@ -1272,34 +1272,53 @@ namespace Aetherweave
             var rt = UI.Text(head, "<b>+" + asc + "</b> / +" + max, 36, Ascension.StarColor(c, 0), TextAnchor.MiddleLeft, false);
             UI.Size(rt, 220, 58);
 
-            // the track: one pip per rank in this tier, a gem where reaching that rank opens a milestone (or makes the next star)
-            var track = UI.Node("Track", left); UI.Size(track, leftW, 74);
-            float pad = 22f, span = leftW - pad * 2f;
-            var line = UI.Image(track, UI.Obsidian, UI.White, "Line"); line.raycastTarget = false;
-            UI.Place(line.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(pad, -20), new Vector2(span, 4));
+            // the track: one pip per rank in this tier, a gem where reaching that rank opens a milestone (or makes the next star).
+            // Muse's carved art (Rail/asc_*) when it is in; plain shapes otherwise.
+            var track = UI.Node("Track", left); UI.Size(track, leftW, 78);
+            Sprite pipE = AscArt("asc_pip_empty"), pipF = AscArt("asc_pip_full"), gemE = AscArt("asc_gem_empty"), gemN = AscArt("asc_gem_next"), gemF = AscArt("asc_gem_full"),
+                   starE = AscArt("asc_star_gem_empty"), starF = AscArt("asc_star_gem_full"), lineE = AscArt("asc_line_empty"), lineF = AscArt("asc_line_full");
+            bool art = pipE != null && pipF != null && gemE != null && gemF != null;
+            float pad = 24f, span = leftW - pad * 2f, cy = -24f, lineH = art && lineE != null ? 12f : 4f;
+            var line = UI.Image(track, lineE != null ? Color.white : UI.Obsidian, lineE != null ? lineE : UI.White, "Line"); line.raycastTarget = false;
             line.rectTransform.pivot = new Vector2(0, 0.5f);
+            UI.Place(line.rectTransform, new Vector2(0, 1), new Vector2(0, 0.5f), new Vector2(pad, cy), new Vector2(span, lineH));
             if (asc > 0)
             {
-                var fill = UI.Image(track, UI.Gold, UI.White, "Filled"); fill.raycastTarget = false;
+                var fill = UI.Image(track, lineF != null ? Color.white : UI.Gold, lineF != null ? lineF : UI.White, "Filled"); fill.raycastTarget = false;
                 fill.rectTransform.pivot = new Vector2(0, 0.5f);
-                UI.Place(fill.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(pad, -20), new Vector2(span * Mathf.Clamp01((asc - 1f) / Mathf.Max(1f, max - 1f)), 4));
+                UI.Place(fill.rectTransform, new Vector2(0, 1), new Vector2(0, 0.5f), new Vector2(pad, cy), new Vector2(span * Mathf.Clamp01((asc - 1f) / Mathf.Max(1f, max - 1f)), lineH));
             }
+            int nextGem = -1;
             for (int r = 1; r <= max; r++)
             {
                 bool done = r <= asc;
-                bool gem = (tier < 5 && r == max) || Ascension.Milestones(c.rarity, tier, r) > Ascension.Milestones(c.rarity, tier, r - 1);
+                bool starStep = tier < 5 && r == max;
+                bool gem = starStep || Ascension.Milestones(c.rarity, tier, r) > Ascension.Milestones(c.rarity, tier, r - 1);
+                if (gem && !done && nextGem < 0) nextGem = r;
                 float x = pad + span * (max > 1 ? (r - 1f) / (max - 1f) : 0f);
-                float sz = gem ? 34f : 22f;
-                var rim = UI.Image(track, done ? UI.GoldBright : (gem ? UI.Sandstone : UI.SandstoneDark), gem ? UI.Diamond : UI.Circle, "Rank" + r);
-                rim.raycastTarget = false;
-                UI.Place(rim.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(x, -20), new Vector2(sz, sz));
-                var core = UI.Image(rim.transform, done ? UI.Gold : UI.Panel1, gem ? UI.Diamond : UI.Circle, "Core");
-                core.raycastTarget = false;
-                UI.Place(core.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(sz - 6, sz - 6));
-                string lab = tier < 5 && r == max ? (tier + 1) + "★" : "+" + r;
+                if (art)
+                {
+                    Sprite sp = starStep ? (done ? (starF ?? gemF) : (starE ?? gemE))
+                              : gem ? (done ? gemF : (r == nextGem && gemN != null ? gemN : gemE))
+                              : (done ? pipF : pipE);
+                    float sz = gem ? 46f : 30f;
+                    var im = UI.Image(track, Color.white, sp, "Rank" + r); im.raycastTarget = false; im.preserveAspect = true;
+                    UI.Place(im.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(x, cy), new Vector2(sz, sz));
+                }
+                else
+                {
+                    float sz = gem ? 34f : 22f;
+                    var rim = UI.Image(track, done ? UI.GoldBright : (gem ? UI.Sandstone : UI.SandstoneDark), gem ? UI.Diamond : UI.Circle, "Rank" + r);
+                    rim.raycastTarget = false;
+                    UI.Place(rim.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(x, cy), new Vector2(sz, sz));
+                    var core = UI.Image(rim.transform, done ? UI.Gold : UI.Panel1, gem ? UI.Diamond : UI.Circle, "Core");
+                    core.raycastTarget = false;
+                    UI.Place(core.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(sz - 6, sz - 6));
+                }
+                string lab = starStep ? (tier + 1) + "★" : "+" + r;
                 var lt = UI.Text(track, lab, gem ? 18 : 16, done ? UI.Ink : (gem ? UI.Gold : UI.Mute), TextAnchor.MiddleCenter, false, gem ? FontStyle.Bold : FontStyle.Normal);
                 lt.raycastTarget = false;
-                UI.Place(lt.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(x, -56), new Vector2(46, 24));
+                UI.Place(lt.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(x, -64), new Vector2(46, 24));
             }
 
             // the stat bonus, now and at the very top
@@ -1350,6 +1369,8 @@ namespace Aetherweave
             MilestoneCards(right, tier, asc, rightW);
         }
 
+        static Sprite AscArt(string n) { return Resources.Load<Sprite>("Rail/" + n); }
+
         /// <summary>The three Ascension milestones as cards: open ones glow, the next one is outlined with how far off it is, the rest dim.</summary>
         void MilestoneCards(RectTransform p, int tier, int asc, float w)
         {
@@ -1365,9 +1386,11 @@ namespace Aetherweave
                 var card = UI.Image(p, on ? UI.Panel2 : UI.Panel1, UI.RoundedSmall, "Milestone");
                 UI.Trim(card, on ? UI.GoldBright : next ? UI.Gold : UI.SandstoneDark, true);
                 UI.Size(card, w, 128);
-                var gem = UI.Image(card.transform, on ? UI.Gold : next ? UI.Sandstone : UI.SandstoneDark, UI.Diamond, "Gem");
+                Sprite gArt = AscArt(on ? "asc_gem_full" : next ? "asc_gem_next" : "asc_gem_empty");
+                var gem = UI.Image(card.transform, gArt != null ? Color.white : on ? UI.Gold : next ? UI.Sandstone : UI.SandstoneDark, gArt != null ? gArt : UI.Diamond, "Gem");
+                gem.preserveAspect = true;
                 gem.raycastTarget = false;
-                UI.Place(gem.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(34, -34), new Vector2(34, 34));
+                UI.Place(gem.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(34, -34), new Vector2(gArt != null ? 46 : 34, gArt != null ? 46 : 34));
                 var nm = UI.Text(card.transform, "<b>" + kinds[i] + "</b>", 22, on || next ? UI.Ink : UI.Mute, TextAnchor.MiddleLeft);
                 UI.Place(nm.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(62, -12), new Vector2(w - 190, 32));
                 var rk = UI.Text(card.transform, MilestoneBook.OpensAt(c.rarity, i), 17, UI.Mute, TextAnchor.MiddleRight);
