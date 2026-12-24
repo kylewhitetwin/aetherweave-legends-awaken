@@ -13,6 +13,15 @@ namespace Aetherweave
         {
             var content = UI.Scroll(root, 18, 36);
             int power = Game.TeamPower();
+            // owner, 23 Dec: Events left the top bar and opens from here, at the very top (the red woven banner it wore there)
+            var evRow = Widgets.Row(content, 96, 18);
+            var ev = UI.Button(evRow, "Events", () => GameRoot.I.Navigate(ScreenId.Events), BtnStyle.Banner, 30);
+            UI.Size(ev, 420, 92);
+            var evIcon = Game.DB.MenuIcon("nav_events");
+            if (evIcon != null) UI.IconLabel(ev, evIcon, 76);
+            var evText = ev.GetComponentInChildren<Text>(true);
+            if (evText != null) evText.color = UI.Parchment;   // light on the red banner
+            Unlocks.Badge(ev, Feature.Events);
             // owner, 21 Dec: the 3D mission select, built beside this one: the war room map. (The patolli board moved to
             // the event's missions as "Event map beta".)
             var betas = Widgets.Row(content, 76, 18);

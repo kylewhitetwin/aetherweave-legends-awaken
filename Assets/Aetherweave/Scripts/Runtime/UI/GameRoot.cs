@@ -266,8 +266,9 @@ namespace Aetherweave
             home.gameObject.AddComponent<PressedLook>();
             navButtons[ScreenId.Home] = home;
             // the Armory joined the tabs once the currencies became one slim strip (owner, 18 Dec)
-            var navs = new[] { ScreenId.Campaign, ScreenId.Events, ScreenId.Summon, ScreenId.Heroes, ScreenId.Armory, ScreenId.Shop };
-            var icons = new[] { "nav_campaign", "nav_events", "nav_summon", "nav_heroes", "shop_armory", "nav_shop" };
+            // Events moved into the Story screen, a button at its top (owner, 23 Dec)
+            var navs = new[] { ScreenId.Campaign, ScreenId.Summon, ScreenId.Heroes, ScreenId.Armory, ScreenId.Shop };
+            var icons = new[] { "nav_campaign", "nav_summon", "nav_heroes", "shop_armory", "nav_shop" };
             for (int n = 0; n < navs.Length; n++)
             {
                 var sid = navs[n];
@@ -548,7 +549,7 @@ namespace Aetherweave
             switch (id)
             {
                 case ScreenId.HeroDetail: case ScreenId.Team: case ScreenId.Interact: case ScreenId.InteractRoom: return ScreenId.Heroes;
-                case ScreenId.Event: case ScreenId.Tower: case ScreenId.Dungeon: case ScreenId.CampaignBoard3D: return ScreenId.Events;
+                case ScreenId.Events: case ScreenId.Event: case ScreenId.Tower: case ScreenId.Dungeon: case ScreenId.CampaignBoard3D: return ScreenId.Campaign;   // Events live under Story now
                 default: return id;
             }
         }

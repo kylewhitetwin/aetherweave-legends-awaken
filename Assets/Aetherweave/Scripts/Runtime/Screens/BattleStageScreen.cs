@@ -130,7 +130,7 @@ namespace Aetherweave
             {
                 var t = UI.Text(root, stageData == null ? "No stages found." : "Put at least one hero in your team first (Heroes > Build Team).", 32, UI.Ink, TextAnchor.MiddleCenter);
                 UI.Fill(t.rectTransform);
-                BackButton();
+                BackButton(root);
                 return;
             }
             eng = new BattleEngine(stageData, team, Game.DB.battle, 7, Game.Formation);
@@ -590,7 +590,18 @@ namespace Aetherweave
             if (stage != null) stage.Tick(time, dt, cam);
             foreach (var f in figs) StepFig(f, sdt);
             if (fx != null) fx.Tick(sdt, cam);
-            if (hud != null) hud.Tick(dt, cam, FeetOf);
+            if (hud != null)
+            {
+                hud.TargetScale = BattleStageLayout.Current.hudScale;   // the Layout asset's HUD slider, live
+                hud.Tick(dt, cam, FeetOf);
+                // the banner sits just above the bottom row, at the bottom row's size (capped)
+                if (bannerText != null)
+                {
+                    float bs = Mathf.Min(hud.BottomScale, 1.6f);
+                    bannerText.rectTransform.localScale = new Vector3(bs, bs, 1f);
+                    bannerText.rectTransform.anchoredPosition = new Vector2(0, Mathf.Max(150f, hud.BottomHeight + 12f));
+                }
+            }
             PulseTargets();
             if (targeting && !paused && Input.GetMouseButtonUp(0)) TapStage(Input.mousePosition);
             if (bannerText != null)
@@ -1209,30 +1220,33 @@ namespace Aetherweave
         // HUD: back, title, the camera panel
         // =====================================================================
 
-        void BackButton()
+        void BackButton(RectTransform parent)
         {
-            var b = UI.Button(root, "Back", () => GameRoot.I.Navigate(ScreenId.Home), BtnStyle.Dark, 26);
+            var b = UI.Button(parent, "Back", () => GameRoot.I.Navigate(ScreenId.Home), BtnStyle.Dark, 26);
             UI.Place(b.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(170, 76));
         }
 
         void BuildHud()
         {
-            BackButton();
+            // Back, the wave tablet and the test buttons share one top-left group, scaled with the HUD's top row
+            var topLeft = UI.Node("TopLeft", root);
+            UI.Place(topLeft, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(540, 620));
+            BackButton(topLeft);
             // owner, 23 Dec: the beta title line is gone; the stage and wave sit on a dark tablet beside Back
-            var waveTab = UI.Image(root, new Color(0.08f, 0.06f, 0.05f, 0.78f), UI.RoundedSmall, "WaveTablet");
+            var waveTab = UI.Image(topLeft, new Color(0.08f, 0.06f, 0.05f, 0.78f), UI.RoundedSmall, "WaveTablet");
             UI.Place(waveTab.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(212, -26), new Vector2(300, 64));
             UI.Outline(waveTab, new Color(0.83f, 0.66f, 0.3f, 0.8f), 1.5f);
             waveText = UI.Text(waveTab.transform, "", 24, UI.GoldLight, TextAnchor.MiddleCenter, true, FontStyle.Bold);
             UI.Fill(waveText.rectTransform, 12, 4, 12, 4);
 
             // the camera panel, bottom left
-            var panel = UI.Image(root, new Color(0.08f, 0.06f, 0.05f, 0.72f), UI.Rounded, "CameraPanel");
+            var panel = UI.Image(topLeft, new Color(0.08f, 0.06f, 0.05f, 0.72f), UI.Rounded, "CameraPanel");
             UI.Place(panel.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -196), new Vector2(560, 404));
             var pt = panel.transform;
             panel.gameObject.SetActive(false);   // folded away; the Camera button opens it
-            var camB = UI.Button(root, "Camera", () => panel.gameObject.SetActive(!panel.gameObject.activeSelf), BtnStyle.Dark, 22);
+            var camB = UI.Button(topLeft, "Camera", () => panel.gameObject.SetActive(!panel.gameObject.activeSelf), BtnStyle.Dark, 22);
             UI.Place(camB.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -108), new Vector2(170, 64));
-            var reB = UI.Button(root, "Restart", () => StartFight(true), BtnStyle.Dark, 22);
+            var reB = UI.Button(topLeft, "Restart", () => StartFight(true), BtnStyle.Dark, 22);
             UI.Place(reB.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(206, -108), new Vector2(170, 64));
             Row(pt, 0, "Tilt", () => { pitch = Mathf.Clamp(pitch - 1f, 0f, 40f); Save(); }, () => { pitch = Mathf.Clamp(pitch + 1f, 0f, 40f); Save(); });
             Row(pt, 1, "Turn", () => { yaw = Mathf.Clamp(yaw - 2f, -40f, 40f); Save(); Relayout(); }, () => { yaw = Mathf.Clamp(yaw + 2f, -40f, 40f); Save(); Relayout(); });
@@ -1252,6 +1266,9 @@ namespace Aetherweave
 
             // the battle screen (step 4): turn order, party, commands, speed / auto / pause, enemy bars
             hud = new StageHud(root);
+            hud.TopLeft = topLeft;
+            hud.TopLeftWidth = 24 + 170 + 18 + 300;
+            hud.TargetScale = BattleStageLayout.Current.hudScale;
             hud.OnCommand = OnCommand;
             hud.OnUltimateTap = b => { if (b == acting) OnCommand(ActionKind.Ultimate); };
             hud.OnSpeed = () => { speedIdx = (speedIdx + 1) % Speeds.Length; hud.SetSpeed(Speeds[speedIdx]); };

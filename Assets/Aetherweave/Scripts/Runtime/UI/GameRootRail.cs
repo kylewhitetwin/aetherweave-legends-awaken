@@ -113,8 +113,9 @@ namespace Aetherweave
             StackLabel(home, Game.DB != null ? Game.DB.MenuIcon("home") : null, phone);
             home.gameObject.AddComponent<PressedLook>();
             navButtons[ScreenId.Home] = home;
-            var navs = new[] { ScreenId.Campaign, ScreenId.Events, ScreenId.Summon, ScreenId.Heroes, ScreenId.Armory, ScreenId.Shop };
-            var icons = new[] { "nav_campaign", "nav_events", "nav_summon", "nav_heroes", "shop_armory", "nav_shop" };
+            // Events moved into the Story screen, a button at its top (owner, 23 Dec)
+            var navs = new[] { ScreenId.Campaign, ScreenId.Summon, ScreenId.Heroes, ScreenId.Armory, ScreenId.Shop };
+            var icons = new[] { "nav_campaign", "nav_summon", "nav_heroes", "shop_armory", "nav_shop" };
             for (int n = 0; n < navs.Length; n++)
             {
                 var sid = navs[n];

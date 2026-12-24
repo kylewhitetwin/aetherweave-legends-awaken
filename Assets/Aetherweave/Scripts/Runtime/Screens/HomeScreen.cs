@@ -31,7 +31,6 @@ namespace Aetherweave
             BuildMenu();
             BuildCorner();
             BetaMenu.Add(root);   // bottom right: every beta feature in one slide-up menu (owner, 23 Dec)
-            FarmButton();
             int day = Unlocks.Has(Feature.Login) ? Login.Check() : 0; // once a day (from stage 1-6): claims the calendar reward and shows it
             DungeonSys.Daily();
             bool recap = CompanionTips.RecapDue() && (TutorialCoach.I == null || !TutorialCoach.I.Pending());
@@ -54,10 +53,20 @@ namespace Aetherweave
             return temple != null ? temple : Game.DB.keyArt;
         }
 
-        /// <summary>Bottom left: Chinampa Fields (the farm view), with the harvests ready.</summary>
+        /// <summary>The farm's button in the left column (owner, 23 Dec: just the icon with "Farm" under it), a red gem
+        /// when harvests are ready. Null while the farm is locked (it opens at stage 1-3; test mode shows it at once).</summary>
+        Button FarmIcon(Transform parent)
+        {
+            if (!Unlocks.Has(Feature.Farm) && !TestMode.On) return null;
+            var b = RoundIcon(parent, "farm", "Farm", () => GameRoot.I.Navigate(ScreenId.Farm), Farm.Art("ui_farm"));
+            if (Farm.ReadyCount() > 0) Relic.GemDot(b.transform);
+            return b;
+        }
+
+        /// <summary>The old wide Chinampa Fields button (bottom left); no longer placed, kept for reference.</summary>
         void FarmButton()
         {
-            if (!Unlocks.Has(Feature.Farm) && !TestMode.On) return;   // the farm opens at stage 1-3, with the Fangforge and the Market; test mode shows it at once (owner, 22 Dec)
+            if (!Unlocks.Has(Feature.Farm) && !TestMode.On) return;
             int ready = Farm.ReadyCount();
             var b = UI.Button(root, ready > 0 ? "Chinampa Fields  ·  " + ready + " ready" : "Chinampa Fields", () => GameRoot.I.Navigate(ScreenId.Farm), ready > 0 ? BtnStyle.Gold : BtnStyle.Dark, 24);
             float h = UI.Phone ? 84 : 72;
@@ -110,6 +119,8 @@ namespace Aetherweave
             var mail = RoundIcon(corner, "mail", "Mail", MailUI.Show);
             if (MailSys.Waiting > 0) { Relic.GemDot(mail.transform); anyDot = true; }
             buttons.Add(mail.GetComponent<RectTransform>());
+            var farm = FarmIcon(corner);
+            if (farm != null) { buttons.Add(farm.GetComponent<RectTransform>()); anyDot |= Farm.ReadyCount() > 0; }
             buttons.Add(RoundIcon(corner, "background", "Backdrop", PickBackground).GetComponent<RectTransform>());
 
             // the arrow: folds the column up into the top like a zip, and unzips it again
@@ -124,13 +135,13 @@ namespace Aetherweave
             arrow.onClick.AddListener(zip.Toggle);
         }
 
-        static Button RoundIcon(Transform parent, string key, string label, Action onClick)
+        static Button RoundIcon(Transform parent, string key, string label, Action onClick, Sprite art = null)
         {
             bool phone = UI.Phone;
             var b = UI.Button(parent, null, onClick, BtnStyle.Dark);
             UI.Size(b, phone ? 132 : 110, phone ? 106 : 84);
             float isz = phone ? 64 : 50;
-            var sp = Game.DB.MenuIcon(key);
+            var sp = art != null ? art : Game.DB.MenuIcon(key);
             if (sp == null && key == "mail") sp = UI.MenuMail;   // the painted envelope
             if (sp == null && key == "mail") Envelope(b.transform, phone ? 1.25f : 1f);
             else
@@ -269,7 +280,7 @@ namespace Aetherweave
 
             companionArt = UI.FadedArt(area, c.GetPortrait(h.costume), c.GetTint(h.costume));
             companionRt = companionArt.rectTransform;
-            UI.Place(companionRt, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 70), new Vector2(760, 760));   // owner screenshot: 40 lower, clear of the bubble
+            UI.Place(companionRt, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 110), new Vector2(760, 760));   // owner screenshot: 40 lower, clear of the bubble; 40 back up (owner, 23 Dec: "move up the companion a little")
             UI.Click(companionArt, Tap, false);
 
             var cream = new Color32(255, 248, 234, 220);   // a little see-through, so the backdrop shows faintly
@@ -297,7 +308,18 @@ namespace Aetherweave
             nm.horizontalOverflow = HorizontalWrapMode.Overflow;
             UI.Size(nm, 300, 50);
             int hcap = Game.BondCap(h.id);   // 5 in Act 1 and for a child, 10 in Act 2
-            UI.Hearts(plate.transform, Mathf.Min(h.bond, hcap), hcap, hcap > 5 ? 16 : 24);
+            if (hcap > 5)
+            {
+                // owner, 23 Dec: ten hearts stacked as two rows of five
+                int bond = Mathf.Min(h.bond, hcap);
+                var two = UI.Node("Hearts2", plate.transform);
+                var vl = UI.VLayout(two, 3, 0, TextAnchor.MiddleCenter);
+                vl.childControlWidth = vl.childControlHeight = false; vl.childForceExpandWidth = vl.childForceExpandHeight = false;
+                UI.Hearts(two, Mathf.Min(bond, 5), 5, 22);
+                UI.Hearts(two, Mathf.Max(0, bond - 5), hcap - 5, 22);
+                UI.Size(two, 5 * 25, 22 * 2 + 3);
+            }
+            else UI.Hearts(plate.transform, Mathf.Min(h.bond, hcap), hcap, 24);
             int unread = Game.Unread(c);
             var st = UI.Button(plate.transform, unread > 0 ? "Stories (" + unread + ")" : "Stories", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }, BtnStyle.Dark, 22);
             UI.Size(st, 170, 54);

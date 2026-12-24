@@ -68,6 +68,10 @@ namespace Aetherweave
             return a != null && i >= 0 && i < a.Length ? a[i] : Vector2.zero;
         }
 
+        [Header("Battle screen (HUD)")]
+        [Tooltip("How big the battle screen is: party cards, the four action buttons, the turn order, the top buttons and the enemy bars. 1 = the old size, 2 = twice as big (owner, 23 Dec). Each part grows only as far as it fits on the screen, so on a narrow screen the top row may stop short of this.")]
+        [Range(1f, 2.5f)] public float hudScale = 2f;
+
         [Header("Field")]
         [Tooltip("The middle point both sides are laid out around (also where a hero goes for a centre-stage move).")]
         public Vector3 centre = new Vector3(0f, 0f, 0.7f);
