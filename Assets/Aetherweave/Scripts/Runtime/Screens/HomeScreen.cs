@@ -19,6 +19,7 @@ namespace Aetherweave
         const float BaseY = 110f;
         float lean, leanTo, leanLeft, excite, lastTapAt = -9f, shake, hopSize = 26f, reactLeft;
         Vector2 tapAt;
+        Color baseTint = Color.white;
         CanvasGroup reaction;   // Muse's pleased face (Resources/Reactions/<id>_pleased), cross-faded in on a tap
         CompanionTips.Tip tip;
         Text tipGo;
@@ -292,6 +293,7 @@ namespace Aetherweave
             var cut = portrait != null ? Resources.Load<Sprite>("HomeCutouts/" + portrait.name) : null;
             companionArt = cut != null ? CutoutArt(area, cut, c.GetTint(h.costume)) : UI.FadedArt(area, portrait, c.GetTint(h.costume));
             companionRt = companionArt.rectTransform;
+            baseTint = companionArt.color;
             UI.Place(companionRt, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 110), new Vector2(760, 760));   // owner screenshot: 40 lower, clear of the bubble; 40 back up (owner, 23 Dec: "move up the companion a little")
             UI.Click(companionArt, Tap, false);
             // the pleased face, laid exactly over the portrait (same framing), hidden until a tap
@@ -820,6 +822,11 @@ namespace Aetherweave
                 reactLeft = Mathf.Max(0f, reactLeft - dt);
                 float target = reactLeft > 0.4f ? 1f : reactLeft / 0.4f;
                 reaction.alpha = Mathf.MoveTowards(reaction.alpha, target, dt * (target > reaction.alpha ? 8f : 2.5f));
+                // owner, 23 Dec ("his previous image is shown layered behind"): the face edit differs at its outline, so the
+                // plain picture showed through around it. Hide the plain one while the face is fully in (the face fades in
+                // over it, and the plain one is back before the face fades out).
+                var bt = baseTint; bt.a = reaction.alpha > 0.98f ? 0f : baseTint.a;
+                if (companionArt.color != bt) companionArt.color = bt;
             }
             if (tipAt > 0 && t > tipAt && !GameRoot.I.ModalOpen) { tipAt = -1; ShowTip(); }
         }
