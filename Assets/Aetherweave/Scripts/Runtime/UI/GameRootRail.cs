@@ -82,7 +82,16 @@ namespace Aetherweave
             if (g != null) Object.DestroyImmediate(g);
             var tr = b.transform.Find(UI.TrimName);
             if (tr != null) tr.gameObject.SetActive(false);
-            img.sprite = offArt; img.type = Image.Type.Simple; img.color = Color.white;
+            img.sprite = offArt; img.color = Color.white;
+            // 9-sliced (80 px borders in the meta): only the middle stretches, so the corner studs stay round on any tile;
+            // the borders drawn at about 30% of the tile's height
+            if (offArt.border.sqrMagnitude > 0f)
+            {
+                img.type = Image.Type.Sliced;
+                float h = b.GetComponent<LayoutElement>() != null && b.GetComponent<LayoutElement>().preferredHeight > 0 ? b.GetComponent<LayoutElement>().preferredHeight : 90f;
+                img.pixelsPerUnitMultiplier = offArt.border.w / (h * 0.3f) * (100f / offArt.pixelsPerUnit);
+            }
+            else img.type = Image.Type.Simple;
             var ra = b.gameObject.AddComponent<RailTabArt>();
             ra.img = img; ra.off = offArt; ra.on = RailArt(on) ?? RailArt("rail_tab_on") ?? offArt;
         }
