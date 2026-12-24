@@ -639,3 +639,4 @@ Sweep (owner, 21 Dec, "look for bugs and tighten"): dates written and read in in
 - 23 Dec: shopkeeper hops (HappyHop.cs, the home companion's bounce curve) after any purchase, sale or trade in the shop (36 px), and a small hop (22) when tapped.
 - 23 Dec: shop keeper uses his home cut-out (HomeCutouts) when there is one, and his pleased face swaps in for 1.6 s with each hop (HappyHop.face/body); HomeScreen.CutoutArt is internal now.
 - 23 Dec: Pizo's new side profiles (owner's sheet); busts cropped at his belt line (the trident hung below it) so he sits on the mini card's name strip instead of floating.
+- 23 Dec: hero page tabs 186 wide (were 156): "Costumes" no longer wraps.

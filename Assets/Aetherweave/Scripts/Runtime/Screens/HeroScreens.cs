@@ -646,7 +646,7 @@ namespace Aetherweave
             for (int i = 0; i < TabNames.Length; i++)
             {
                 int k = i;
-                UI.Size(UI.Button(tabsRow, TabNames[i], () => { if (tab == k) return; tab = k; ShowTab(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 27), 156, 64);
+                UI.Size(UI.Button(tabsRow, TabNames[i], () => { if (tab == k) return; tab = k; ShowTab(); }, i == tab ? BtnStyle.Gold : BtnStyle.Dark, 27), 186, 64);   // owner, 23 Dec: 186 wide, so "Costumes" fits on one line inside the carved border
             }
             var h = Game.Owned(c.id);
             if (h != null) LodgeButton();
