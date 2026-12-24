@@ -755,9 +755,9 @@ namespace Aetherweave
         // owner, 23 Dec: the battle chibis' hop on the home companion (crouch, stretch up, land squash, a small settle)
         static readonly StageMove HomeHop = new StageMove(Vector3.zero, Vector3.zero, LeapKind.Hop, MoveStyle.Steady, false, false);
         const float HopSlow = 0.7f;   // the portrait is big: the battle hop at 70% speed reads better
-        float hopT = -1f, settle;
+        float hopT = -1f;
 
-        void Bounce(float px) { hopT = 0f; hopSize = px; settle = 0f; }
+        void Bounce(float px) { hopT = 0f; hopSize = px; }
 
         public override void Update()
         {
@@ -771,14 +771,14 @@ namespace Aetherweave
                 var pose = HomeHop.Sample(hopT);
                 jump = pose.pos.y / 0.8f * hopSize;   // the battle hop's apex is 0.8 m
                 sqz = pose.squash;
-                if (hopT >= HomeHop.Duration) { hopT = -1f; settle = 1f; }
+                if (hopT >= HomeHop.Duration) hopT = -1f;
             }
             // lean toward the finger, hold, settle back
             leanLeft -= dt;
             lean = Mathf.Lerp(lean, leanLeft > 0f ? leanTo : 0f, 1f - Mathf.Exp(-dt * 9f));
             // squash on the tap, a stretch as he springs, settling
-            settle = Mathf.MoveTowards(settle, 0f, dt * 3f);
-            float sq = Mathf.Sin((1f - settle) * Mathf.PI * 3f) * settle * 0.03f;   // a small wobble after landing
+            // owner, 23 Dec: "he bounces twice with one click": no wobble after landing, the land squash alone settles him
+            const float sq = 0f;
             // always: slow breathing and the faintest sway
             float breathe = Mathf.Sin(t * 2.1f) * 0.007f;
             // squash keeps the volume: taller is thinner, shorter is wider (as the battle sprites do)
