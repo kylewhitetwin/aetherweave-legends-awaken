@@ -41,6 +41,8 @@ namespace Aetherweave
             var sp = art.sprite;
             float aw = w * (bust != null ? 1.1f : 1.05f);
             float ah = sp != null ? aw * sp.rect.height / Mathf.Max(1f, sp.rect.width) : h;
+            // a wide bust (Bram's long jaw) came out too short and floated above the card's foot (owner, 23 Dec): grow it to reach the bottom
+            if (bust != null && sp != null && ah < h * 1.04f) { aw *= h * 1.04f / ah; ah = h * 1.04f; }
             var art_rt = art.rectTransform;
             art_rt.anchorMin = art_rt.anchorMax = new Vector2(1, 1); art_rt.pivot = new Vector2(1, 1);
             art_rt.sizeDelta = new Vector2(aw, ah);
