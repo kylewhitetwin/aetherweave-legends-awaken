@@ -4059,12 +4059,14 @@ namespace Aetherweave
         static partial void PxInviteScenes(Dictionary<string, Dictionary<string, HangLine[]>> d);
 
         /// <summary>The story stage a scene waits for: scenes that speak of being bound and freed open only once
-        /// that stage is cleared (Bartholomew 1-6, Lucien 2-6, Griff 3-3, Ishan 3-6, Marrek 4-3, Hildergrant 4-6, Brannoc 5-3). Null: no wait.</summary>
+        /// that stage is cleared (Bartholomew 1-6, and Pip's scenes that name him; Lucien 2-6, Griff 3-3, Ishan 3-6, Marrek 4-3, Hildergrant 4-6, Brannoc 5-3). Null: no wait.</summary>
         static string StoryNeed(string hero, string outing)
         {
             switch (hero + "/" + outing)
             {
                 case "bartholomew/stars": case "bartholomew/bath": case "bartholomew/room": return "1-6";
+                // owner, 24 Dec: Pip meets Bartholomew only when he is freed at 1-6, so the Pip scenes that speak of him wait too
+                case "pip/pip_loft": case "pip/tavern": case "pip/stars": case "pip/fav_pip": return "1-6";
                 case "hildergrant/room": return "4-6";
                 case "lucien/bath": case "lucien/room": return "2-6";
                 case "ishan/bath": case "ishan/room": return "3-6";
