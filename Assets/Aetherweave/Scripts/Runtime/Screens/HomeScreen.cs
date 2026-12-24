@@ -130,9 +130,19 @@ namespace Aetherweave
             chev.preserveAspect = true; chev.raycastTarget = false;
             UI.Place(chev.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(30, 30));
             var arrowDot = Relic.GemDot(arrow.transform, 18f);
-            var zip = corner.gameObject.AddComponent<CornerZip>();
-            zip.Setup(buttons, art, chev.rectTransform, arrowDot, anyDot, bw, bh, 14f);
-            arrow.onClick.AddListener(zip.Toggle);
+            if (HomeBanner.HasArt)
+            {
+                // owner, 23 Dec: the column hangs as a red banner that rolls out under a gold rod (Muse's art in Resources/Rail)
+                var banner = corner.gameObject.AddComponent<HomeBanner>();
+                banner.Setup(buttons, art, chev.rectTransform, arrowDot, anyDot);
+                arrow.onClick.AddListener(banner.Toggle);
+            }
+            else
+            {
+                var zip = corner.gameObject.AddComponent<CornerZip>();
+                zip.Setup(buttons, art, chev.rectTransform, arrowDot, anyDot, bw, bh, 14f);
+                arrow.onClick.AddListener(zip.Toggle);
+            }
         }
 
         static Button RoundIcon(Transform parent, string key, string label, Action onClick, Sprite art = null)
@@ -703,6 +713,202 @@ namespace Aetherweave
             // the chevron points up to close, down to open
             chevron.localEulerAngles = new Vector3(0, 0, open ? 90f : -90f);
             if (arrowDot != null) arrowDot.gameObject.SetActive(anyDot && !open);
+        }
+    }
+
+    /// <summary>
+    /// The home screen's left column as a hanging banner (owner, 23 Dec: "have the drop down menu roll out like a flag
+    /// under the buttons"; Muse's art, Resources/Rail/banner_*). A gold rod stays at the top with the arrow on its knob;
+    /// tapping it unrolls the crimson cloth downward (revealed, not stretched), a rolled edge leading it, the buttons
+    /// appearing as charms sewn on the cloth; tassels hang once it's open, and it sways a little when it stops. Tapping
+    /// again rolls it up. Remembers open or closed (the same key as the old fold-up column).
+    /// </summary>
+    public class HomeBanner : MonoBehaviour
+    {
+        const string Key = "aw.home.corner";
+        const float Dur = 0.38f;
+
+        static Sprite Art(string n) { return Resources.Load<Sprite>("Rail/" + n); }
+        public static bool HasArt { get { return Art("banner_cloth") != null; } }
+
+        readonly List<RectTransform> items = new List<RectTransform>();
+        readonly List<CanvasGroup> groups = new List<CanvasGroup>();
+        RectTransform swing, clip, roll, chevron, arrow;
+        Image tassels, arrowDot;
+        bool open, anyDot, animating;
+        float t = Dur, w, fullH, rodH, topPad, step, swayT = 99f;
+
+        public void Setup(List<RectTransform> buttons, RectTransform arrowRt, RectTransform chevronRt, Image dot, bool dotInside)
+        {
+            bool phone = UI.Phone;
+            w = phone ? 190f : 150f;
+            float charm = phone ? 96f : 76f, labelH = phone ? 28f : 22f;
+            topPad = phone ? 30f : 24f;
+            step = charm + labelH + (phone ? 14f : 10f);
+            fullH = topPad + buttons.Count * step + 4f;
+            arrow = arrowRt; chevron = chevronRt; arrowDot = dot; anyDot = dotInside;
+            var root = (RectTransform)transform;
+
+            float rodW = w + 44f;
+            rodH = rodW * 110f / 440f;
+            // everything that hangs swings about the rod
+            swing = UI.Node("Swing", root);
+            swing.anchorMin = swing.anchorMax = new Vector2(0, 1); swing.pivot = new Vector2(0.5f, 1);
+            swing.anchoredPosition = new Vector2(w * 0.5f, -rodH * 0.5f); swing.sizeDelta = new Vector2(w, fullH);
+
+            clip = UI.Node("Clip", swing);
+            clip.anchorMin = clip.anchorMax = new Vector2(0.5f, 1); clip.pivot = new Vector2(0.5f, 1);
+            clip.anchoredPosition = Vector2.zero;
+            clip.gameObject.AddComponent<RectMask2D>();
+            var cloth = UI.Image(clip, Color.white, Art("banner_cloth"), "Cloth");
+            cloth.raycastTarget = false;
+            var crt = cloth.rectTransform;
+            crt.anchorMin = crt.anchorMax = new Vector2(0.5f, 1); crt.pivot = new Vector2(0.5f, 1);
+            crt.anchoredPosition = Vector2.zero; crt.sizeDelta = new Vector2(w, fullH);
+
+            for (int i = 0; i < buttons.Count; i++)
+            {
+                var b = buttons[i];
+                b.SetParent(clip, false);
+                b.anchorMin = b.anchorMax = new Vector2(0.5f, 1); b.pivot = new Vector2(0.5f, 1);
+                b.sizeDelta = new Vector2(charm + 30f, charm + labelH);
+                b.anchoredPosition = new Vector2(0, -(topPad + i * step));
+                b.localScale = Vector3.one;
+                Charm(b, charm, labelH);
+                var cg = b.GetComponent<CanvasGroup>(); if (cg == null) cg = b.gameObject.AddComponent<CanvasGroup>();
+                items.Add(b); groups.Add(cg);
+            }
+
+            var tasArt = Art("banner_tassels");
+            tassels = UI.Image(swing, Color.white, tasArt, "Tassels");
+            tassels.raycastTarget = false;
+            var trt = tassels.rectTransform;
+            trt.anchorMin = trt.anchorMax = new Vector2(0.5f, 1); trt.pivot = new Vector2(0.5f, 1);
+            trt.sizeDelta = new Vector2(w, tasArt != null ? w * tasArt.rect.height / tasArt.rect.width : 0f);
+            trt.anchoredPosition = new Vector2(0, -fullH + 2f);
+
+            var rollArt = Art("banner_roll");
+            var ri = UI.Image(swing, Color.white, rollArt, "Roll");
+            ri.raycastTarget = false;
+            roll = ri.rectTransform;
+            roll.anchorMin = roll.anchorMax = new Vector2(0.5f, 1); roll.pivot = new Vector2(0.5f, 0.5f);
+            roll.sizeDelta = new Vector2(w + 18f, (w + 18f) * 120f / 400f);
+
+            // the rod over the top of the cloth, the arrow on its knob
+            var rod = UI.Image(root, Color.white, Art("banner_rod"), "Rod");
+            rod.raycastTarget = false;
+            UI.Place(rod.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(w * 0.5f, -rodH * 0.5f), new Vector2(rodW, rodH));
+            arrow.SetAsLastSibling();
+            arrow.anchorMin = arrow.anchorMax = new Vector2(0, 1); arrow.pivot = new Vector2(0.5f, 0.5f);
+            arrow.sizeDelta = new Vector2(phone ? 64f : 50f, phone ? 64f : 50f);
+            arrow.anchoredPosition = new Vector2(w * 0.5f, -rodH * 0.5f);
+            var ai = arrow.GetComponent<Image>();
+            if (ai != null) { ai.color = new Color(0, 0, 0, 0); var g = arrow.GetComponent<UIGradient>(); if (g != null) Destroy(g); }
+            var atr = arrow.Find(UI.TrimName); if (atr != null) atr.gameObject.SetActive(false);
+            chevron.sizeDelta = new Vector2(phone ? 26f : 20f, phone ? 26f : 20f);
+            chevron.GetComponent<Image>().color = new Color32(70, 20, 12, 255);   // dark on the gold knob
+            if (arrowDot != null)
+            {
+                var da = Art("banner_charm_dot"); if (da != null) arrowDot.sprite = da;
+                arrowDot.rectTransform.anchoredPosition = new Vector2(-4, -4);
+            }
+
+            open = PlayerPrefs.GetInt(Key, 1) == 1;
+            t = Dur;
+            Apply();
+        }
+
+        /// <summary>A column button restyled as a charm sewn on the cloth: no tablet, a gold ring round its icon on a dark
+        /// red disc, the word underneath, the waiting gem on the ring.</summary>
+        static void Charm(RectTransform b, float charm, float labelH)
+        {
+            var img = b.GetComponent<Image>();
+            var g = b.GetComponent<UIGradient>(); if (g != null) Destroy(g);
+            if (img != null) img.color = new Color(0, 0, 0, 0);   // still catches the tap
+            var tr = b.Find(UI.TrimName); if (tr != null) tr.gameObject.SetActive(false);
+            var disc = UI.Image(b, new Color(0.22f, 0.04f, 0.03f, 0.6f), UI.Circle, "CharmDisc");
+            disc.raycastTarget = false;
+            UI.Place(disc.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -charm * 0.5f), new Vector2(charm * 0.84f, charm * 0.84f));
+            disc.transform.SetAsFirstSibling();
+            var icon = b.Find("Icon") as RectTransform;
+            if (icon != null) UI.Place(icon, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -charm * 0.5f), new Vector2(charm * 0.6f, charm * 0.6f));
+            var env = b.Find("Envelope") as RectTransform;
+            if (env != null) env.anchoredPosition = new Vector2(0, -charm * 0.5f + env.sizeDelta.y * 0.5f);
+            var ring = UI.Image(b, Color.white, Art("banner_charm"), "Charm");
+            ring.raycastTarget = false;
+            UI.Place(ring.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -charm * 0.5f), new Vector2(charm, charm));
+            foreach (var txt in b.GetComponentsInChildren<Text>(true))
+            {
+                var rt = txt.rectTransform;
+                rt.anchorMin = new Vector2(0, 0); rt.anchorMax = new Vector2(1, 0); rt.pivot = new Vector2(0.5f, 0);
+                rt.sizeDelta = new Vector2(20f, labelH); rt.anchoredPosition = Vector2.zero;
+                txt.alignment = TextAnchor.MiddleCenter;
+                txt.color = UI.Parchment;
+                if (txt.GetComponent<Outline>() == null) { var o = txt.gameObject.AddComponent<Outline>(); o.effectColor = new Color(0.15f, 0.02f, 0.01f, 0.95f); o.effectDistance = new Vector2(2, -2); }
+            }
+            var dotArt = Art("banner_charm_dot");
+            foreach (Transform ch in b)
+            {
+                if (ch.name != "GemDot") continue;
+                var di = ch.GetComponent<Image>();
+                if (di != null && dotArt != null) di.sprite = dotArt;
+                var drt = (RectTransform)ch;
+                drt.anchorMin = drt.anchorMax = new Vector2(0.5f, 1);
+                drt.anchoredPosition = new Vector2(charm * 0.36f, -charm * 0.14f);
+                drt.sizeDelta = new Vector2(charm * 0.32f, charm * 0.32f);
+                ch.SetAsLastSibling();
+            }
+        }
+
+        public void Toggle()
+        {
+            if (AudioManager.I != null) AudioManager.I.Sfx("click");
+            Haptics.Tick();
+            open = !open;
+            PlayerPrefs.SetInt(Key, open ? 1 : 0);
+            t = Settings.BatterySaver ? Dur : 0f;
+            animating = true;
+            Apply();
+        }
+
+        void Update()
+        {
+            float dt = Time.unscaledDeltaTime;
+            if (animating)
+            {
+                t += dt;
+                if (t >= Dur) { t = Dur; animating = false; if (open && !Settings.BatterySaver) swayT = 0f; }
+                Apply();
+            }
+            if (swayT < 0.9f)
+            {
+                swayT += dt;
+                float a = 2.4f * Mathf.Sin(swayT * 11f) * Mathf.Exp(-swayT * 4.5f);
+                swing.localEulerAngles = new Vector3(0, 0, swayT >= 0.9f ? 0f : a);
+            }
+        }
+
+        void Apply()
+        {
+            float k = Mathf.Clamp01(t / Dur);
+            k = k * k * (3f - 2f * k);
+            float p = open ? k : 1f - k;          // how far unrolled
+            float h = fullH * p;
+            clip.sizeDelta = new Vector2(w, h);
+            // the rolled edge rides the bottom of the cloth; once fully open it gives way to the tassels
+            roll.anchoredPosition = new Vector2(0, -h);
+            roll.gameObject.SetActive(p < 0.999f);
+            float tk = Mathf.Clamp01((p - 0.9f) / 0.1f);
+            tassels.color = new Color(1, 1, 1, tk);
+            tassels.gameObject.SetActive(tk > 0f);
+            for (int i = 0; i < items.Count; i++)
+            {
+                bool shown = topPad + i * step + step * 0.6f <= h;
+                groups[i].blocksRaycasts = groups[i].interactable = shown;
+            }
+            chevron.localEulerAngles = new Vector3(0, 0, open ? 90f : -90f);
+            if (arrowDot != null) arrowDot.gameObject.SetActive(anyDot && !open);
+            if (!open && p <= 0f) swing.localEulerAngles = Vector3.zero;
         }
     }
 }
