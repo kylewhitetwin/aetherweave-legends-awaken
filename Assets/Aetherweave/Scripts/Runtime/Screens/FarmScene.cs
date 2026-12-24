@@ -89,7 +89,7 @@ namespace Aetherweave
         {
             if (t == null) return null;
             Material m;
-            if (!plantMats.TryGetValue(t, out m)) plantMats[t] = m = RenderKit.Unlit(t, shade, 2450);
+            if (!plantMats.TryGetValue(t, out m)) plantMats[t] = m = RenderKit.Unlit(t, shade, 2505);   // owner, 23 Dec: after the water (2501), which drew over the plant cards (they write no depth)
             return m;
         }
 
@@ -335,7 +335,7 @@ namespace Aetherweave
             // egrets wading (by day)
             if (tod != Tod.Night)
             {
-                var em = RenderKit.Unlit(FarmArt.Egret(), shade, 2451);
+                var em = RenderKit.Unlit(FarmArt.Egret(), shade, 2506);   // after the water too
                 foreach (var p in new[] { new Vector3(-4.95f, -0.2f, 2.3f), new Vector3(8.6f, -0.2f, -2.9f) })
                     egrets.Add(Card(root, em, 0.62f, 0.82f, p));
             }

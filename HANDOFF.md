@@ -618,3 +618,4 @@ Sweep (owner, 21 Dec, "look for bugs and tighten"): dates written and read in in
 - 23 Dec: Pizo's new portrait from Muse (Art/Portraits/pizo.png) + remade home cut-out and pleased face (isnet-anime, bottom fade, stray background swirl removed).
 - 23 Dec: reaction faces cleaned: inside the plain cut-out's enclosed holes (hoops, arm gaps; alpha<200, <6000 px, not touching the edge) the face takes the cut-out's alpha and light leftover paint goes clear (/tmp tool holes.py). 37 public faces changed; the 7 Private ones on the PC too.
 - 23 Dec: home bubble: no "Tap to go" label; CanvasGroup fade: Say sets bubbleHideAt = typing + clamp(3.5+0.05*len, 5, 9) s; fades in at 6/s, out at 2/s; no raycasts while hidden.
+- 23 Dec: farm plant cards (queue 2450 -> 2505) and egrets (2451 -> 2506) now draw after the URP water (2501): the water had painted over them (the cards write no depth).
