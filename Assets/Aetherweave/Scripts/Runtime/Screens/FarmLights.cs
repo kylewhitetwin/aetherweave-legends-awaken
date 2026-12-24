@@ -11,6 +11,7 @@ namespace Aetherweave
     ///   dock and paper lanterns floating in the canals between the plots. Each is a real point light while the
     ///   quality budget allows (Low 2, Medium 4, High 7) and always a glowing lantern you can see.
     /// - Flicker: the flames breathe and flutter; the floating lanterns drift and bob.
+    /// - Fireflies give off light: a few carry a tiny real light (Medium 3, High 6) and all of them light the plants they pass.
     /// - The painted plants, lilies, egret and workers are unlit pictures, so they take the lamps' light by hand: each
     ///   is tinted by the lamps near it (every lamp counts, with or without a real light), on top of the time of day.
     /// - A colour grade per time of day (URP, Medium and up): warm dawn and dusk, cool moonlit night with soft bloom
@@ -32,6 +33,8 @@ namespace Aetherweave
             public Vector3 home; public bool floats;
         }
         readonly List<Lamp> lamps = new List<Lamp>();
+        readonly List<Light> flyLights = new List<Light>();
+        static readonly Color FlyColor = new Color(0.78f, 1f, 0.42f);
         readonly List<Renderer> litCards = new List<Renderer>();
         MaterialPropertyBlock cardBlock;
         float nextCollect, nextTint;
@@ -58,6 +61,18 @@ namespace Aetherweave
                 int n = quality <= 0 ? 2 : quality == 1 ? 4 : 6;
                 for (int k = 0; k < n; k++)
                     AddLamp(root, spots[k], new Color(1f, 0.58f + 0.08f * (k % 2), 0.3f), 4.6f, 1.5f, 0.5f, true, ref budget, false);
+            }
+            // owner, 24 Dec: fireflies that give off light: a few carry a real tiny light (Medium 3, High 6) and every one
+            // lights the plants it passes in the cards' lamplight below
+            flyLights.Clear();
+            int flies = quality <= 0 ? 0 : quality == 1 ? 3 : 6;
+            for (int k = 0; k < fireflies.Count; k++)
+            {
+                fireflies[k].t.localScale = Vector3.one * 1.25f;   // a touch bigger, so the glow reads as light
+                if (k >= flies) { flyLights.Add(null); continue; }
+                var l = fireflies[k].t.gameObject.AddComponent<Light>();
+                l.type = LightType.Point; l.color = FlyColor; l.range = 2.2f; l.intensity = 0f; l.shadows = LightShadows.None;
+                flyLights.Add(l);
             }
             cardBlock = new MaterialPropertyBlock();
             nextCollect = 0f;
@@ -112,7 +127,10 @@ namespace Aetherweave
         /// <summary>The flames flicker and the paper lanterns drift; the unlit pictures take the lamps' light.</summary>
         void UpdateLights(float t, float dt)
         {
-            if (lamps.Count == 0) return;
+            if (lamps.Count == 0 && fireflies.Count == 0) return;
+            // each firefly's light follows its blink (UpdateLife sets the glow's alpha: 0..0.9)
+            for (int k = 0; k < flyLights.Count && k < fireflies.Count; k++)
+                if (flyLights[k] != null) flyLights[k].intensity = fireflies[k].m.color.a * 1.6f;
             foreach (var lp in lamps)
             {
                 // two slow waves and a fast flutter: a flame breathing, never strobing
@@ -142,6 +160,15 @@ namespace Aetherweave
                     float k = 1f - d / lp.range; k *= k;
                     add += lp.col * (k * lp.now * 0.32f);
                 }
+                foreach (var f in fireflies)
+                {
+                    float a = f.m.color.a;
+                    if (a < 0.05f) continue;
+                    float d = Vector3.Distance(pos, f.t.position);
+                    if (d >= 1.8f) continue;
+                    float k = 1f - d / 1.8f; k *= k;
+                    add += FlyColor * (k * a * 0.45f);
+                }
                 var c = new Color(Mathf.Min(1.25f, shade.r + add.r), Mathf.Min(1.25f, shade.g + add.g), Mathf.Min(1.25f, shade.b + add.b), 1f);
                 r.GetPropertyBlock(cardBlock);
                 cardBlock.SetColor("_Color", c);
@@ -166,7 +193,7 @@ namespace Aetherweave
 
         void CloseLights()
         {
-            lamps.Clear(); litCards.Clear();
+            lamps.Clear(); litCards.Clear(); flyLights.Clear();
             if (farmPost != null) { Object.Destroy(farmPost); farmPost = null; }
         }
     }
