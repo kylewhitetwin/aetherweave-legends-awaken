@@ -123,7 +123,7 @@ namespace Aetherweave
                 "230 lb (104 kg)",
                 "O",
                 "A kingdom fallen to the Sable Crown",
-                "Summoned; bound by Aldent, freed at stage 1-6",
+                "Summoned and bound by the lord of Tetzcatlan; freed in the first city-state",
                 "Plain bread and roast mutton, \"a knight's feast\"",
                 "Watered wine",
                 "The temple door at night",
