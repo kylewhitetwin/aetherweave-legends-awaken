@@ -777,7 +777,12 @@ namespace Aetherweave
                 var pose = HomeHop.Sample(hopT);
                 jump = pose.pos.y / 0.8f * hopSize;   // the battle hop's apex is 0.8 m
                 drift = Mathf.Sin(Mathf.Clamp01(hopT / HomeHop.Duration) * Mathf.PI) * driftPx;   // out toward the tap and back
-                sqz = pose.squash;
+                // owner, 23 Dec: "still 2 bounces per tap": on a 760 px picture the chibi's crouch and landing squash moved his
+                // head down ~70 px each, which read as two extra bounces. Keep the shape but scale the squash to the hop:
+                // ~15% of the battle amounts for a full head bounce, less for small ones, and half again on landing.
+                float k = 0.15f * Mathf.Clamp01(hopSize / 30f);
+                if (hopT >= HomeHop.Land) k *= 0.5f;
+                sqz = 1f + (pose.squash - 1f) * k;
                 if (hopT >= HomeHop.Duration) hopT = -1f;
             }
             // lean toward the finger, hold, settle back
