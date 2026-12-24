@@ -653,3 +653,4 @@ Sweep (owner, 21 Dec, "look for bugs and tighten"): dates written and read in in
 - 23 Dec: the hearts that float up when you tap a hero (home, Interact) use Muse's painted badge heart (UI.PopHeart = Rail/nav_interact_small), else the pink one.
 - 23 Dec: 3D Lodge talk hearts use Muse's painted heart (UI.PopHeart), white tint, nearly upright.
 - 23 Dec: home notifications bigger: home button gem dots 32 (HomeScreen.HomeDot; were 22, arrow 18), rail Heroes dot 26 and visit heart 28 (were 16/18).
+- 23 Dec: rail Heroes button: red notification dot 48 (3x the old 16), visit heart moved to the top-left corner.
