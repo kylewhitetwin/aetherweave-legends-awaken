@@ -768,7 +768,7 @@ namespace Aetherweave
                 "5'5\" (165 cm)",
                 "115 lb (52 kg)",
                 "B",
-                "Tonatitlan, the Jade Canopy",
+                "Texcoco",   // owner, 24 Dec: Tzayul lives in Texcoco, the first city-state the party visits
                 "Native; apprenticed to the festival herald",
                 "Honeyed amaranth cakes",
                 "Warm cacao with honey",
