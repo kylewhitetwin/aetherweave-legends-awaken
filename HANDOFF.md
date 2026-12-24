@@ -648,3 +648,4 @@ Sweep (owner, 21 Dec, "look for bugs and tighten"): dates written and read in in
 - 23 Dec: Skills tab: reach/status chips moved under the description (left column foot); Level up + cost centred on the right; cards 170 tall.
 - 23 Dec: Skills tab move icons use the battle command discs (BattleHud disc + mark + rim) with a level tag; plain circle fallback. The Muse move-icon brief is not needed.
 - 23 Dec: shop speech bubble matches home: parchment gradient, thin trim, red name tag, text inset 24/24/24/10, best fit.
+- 23 Dec: Armory overhaul (weapons tab): thin-trim 96 px rows (rarity glow, stars, forge pips, copies, Equipped by / Signature tag, gold glow + bar on the open one) with the carved scrollbar; detail: big art on a rarity glow, stats one per line with the next forge in green, description, short Forge/Temper/Meld buttons with reasons; embers: Meld all only when there are extras, shop buttons with icons; one-line header + ? rules modal.

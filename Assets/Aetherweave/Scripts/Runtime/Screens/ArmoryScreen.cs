@@ -31,11 +31,12 @@ namespace Aetherweave
             left.anchorMin = new Vector2(0, 0); left.anchorMax = new Vector2(1, 1);
             left.offsetMin = new Vector2(40, 30); left.offsetMax = new Vector2(-900, -30);
             UI.VLayout(left, 12);
-            Widgets.Header(left, "Armory", "Forge duplicate weapons into one (+1 a copy, up to +" + WeaponData.MaxAscension + "). Meld the extras into Forge Embers for Temper Stones and Fang Crystals. Equipped weapons are never melded.");
+            // owner, 23 Dec (Armory overhaul): one short line here, the full rules behind the ? beside the tabs
+            Widgets.Header(left, "Armory", "Forge, temper and meld your weapons.");
             Tabs(left);
             var listBox = UI.Node("List", left);
             UI.Size(listBox, -1, -1, 1, 1);
-            var content = UI.Scroll(listBox, 10, 8);
+            var content = UI.Scroll(listBox, 8, 8);
 
             var ids = new List<string>();
             foreach (var w in s.weapons) if (!ids.Contains(w.id) && Weapons.Data(w) != null) ids.Add(w.id);
@@ -50,25 +51,8 @@ namespace Aetherweave
                 UI.Size(e, -1, 60);
             }
             if (selectedId == null || !ids.Contains(selectedId)) selectedId = ids.Count > 0 ? ids[0] : null;
-            foreach (var id in ids)
-            {
-                var d = Game.DB.Weapon(id);
-                var best = Weapons.Best(id);
-                int copies = Weapons.Copies(id).Count;
-                bool sel = id == selectedId;
-                var row = UI.Panel(content, sel ? UI.Panel2 : UI.PanelColor);
-                UI.Size(row, -1, 132);
-                UI.Outline(row, sel ? UI.Gold : UI.RarityColor(d.rarity), sel ? 3 : 2);
-                var ic = UI.Image(row.transform, Color.white, d.icon, "Icon"); ic.preserveAspect = true;
-                UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(108, 108));
-                float rightPad = HeroDetailScreen.WielderMark(row.transform, d, 124f);
-                var t = UI.Text(row.transform, "<b>" + d.displayName + "</b>  <color=#" + Hex(UI.RarityColor(d.rarity)) + ">" + d.rarity + "-star</color>\n" +
-                    "<size=22>+" + best.asc + " / +" + WeaponData.MaxAscension + "   ·   " + copies + (copies == 1 ? " copy" : " copies") + (Weapons.EquippedBy(best.uid) != null ? "   ·   equipped" : "") + "</size>", 26, UI.Ink, TextAnchor.MiddleLeft);
-                UI.Fill(t.rectTransform, 132, 8, rightPad, 8);
-                t.resizeTextForBestFit = true; t.resizeTextMinSize = 16; t.resizeTextMaxSize = t.fontSize;
-                var wid = id;
-                UI.Click(row, () => { selectedId = wid; Rebuild(); });
-            }
+            foreach (var id in ids) WeaponRow(content, id);
+            UI.AddScrollBar(content);
 
             // ---------- right: the selected weapon, then the embers and the shop ----------
             var right = UI.Node("Right", root);
@@ -77,6 +61,66 @@ namespace Aetherweave
             UI.VLayout(right, 14);
             BuildDetail(right);
             BuildEmbers(right, s, cfg);
+        }
+
+        /// <summary>
+        /// One weapon in the list (owner, 23 Dec): the thin trim, not the carved border, so many fit; icon on a glow in its
+        /// rarity colour, the name with its stars, the forge level as five pips, copies, who has it equipped, and the class
+        /// symbol or signature hero on the right. The open weapon glows gold.
+        /// </summary>
+        void WeaponRow(RectTransform content, string id)
+        {
+            var d = Game.DB.Weapon(id);
+            var best = Weapons.Best(id);
+            int copies = Weapons.Copies(id).Count;
+            bool sel = id == selectedId;
+            var rc = UI.RarityColor(d.rarity);
+            const float rowH = 96f;
+            var row = UI.Panel(content, sel ? UI.Panel2 : UI.PanelColor, false);
+            UI.Size(row, -1, rowH);
+            UI.Trim(row, sel ? UI.GoldBright : UI.Sandstone, true);
+            if (sel)
+            {
+                var halo = UI.Image(row.transform, new Color(1f, 0.8f, 0.35f, 0.16f), UI.Soft, "Selected");
+                UI.Fill(halo.rectTransform, -10, -10, -10, -10); halo.raycastTarget = false;
+                halo.transform.SetAsFirstSibling();
+                var bar = UI.Image(row.transform, UI.GoldBright, UI.Pill, "Mark");
+                UI.Place(bar.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(5, 0), new Vector2(6, rowH - 26));
+            }
+            var gl = UI.Image(row.transform, new Color(rc.r, rc.g, rc.b, 0.32f), UI.Soft, "Glow");
+            UI.Place(gl.rectTransform, new Vector2(0, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(60, 0), new Vector2(120, 120)); gl.raycastTarget = false;
+            var ic = UI.Image(row.transform, Color.white, d.icon, "Icon"); ic.preserveAspect = true; ic.raycastTarget = false;
+            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(20, 0), new Vector2(80, 80));
+            float rightPad = HeroDetailScreen.WielderMark(row.transform, d, 76f, 12f, false) + 10f;
+
+            var nm = UI.Text(row.transform, d.displayName, 25, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            nm.rectTransform.anchorMin = new Vector2(0, 0.5f); nm.rectTransform.anchorMax = new Vector2(1, 1);
+            nm.rectTransform.offsetMin = new Vector2(116, 0); nm.rectTransform.offsetMax = new Vector2(-(rightPad + 130), -10);
+            nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 16; nm.resizeTextMaxSize = 25;
+            var stars = AscensionUI.Stars(row.transform, d.rarity, 0, 20);
+            foreach (var g in stars.GetComponentsInChildren<Image>()) g.color = rc;
+            UI.Place(stars, new Vector2(1, 1), new Vector2(1, 0.5f), new Vector2(-rightPad, -rowH * 0.27f), new Vector2(d.rarity * 21, 20));
+            Widgets.OutlineStars(stars);
+
+            // the forge level as pips, then copies and who wears it
+            var low = UI.Node("Line2", row.transform);
+            low.anchorMin = new Vector2(0, 0); low.anchorMax = new Vector2(1, 0.5f);
+            low.offsetMin = new Vector2(116, 10); low.offsetMax = new Vector2(-rightPad, 0);
+            UI.HLayout(low, 10, 0, TextAnchor.MiddleLeft);
+            var pips = UI.Node("Pips", low); UI.HLayout(pips, 4, 0, TextAnchor.MiddleLeft); UI.Size(pips, WeaponData.MaxAscension * 20, 22);
+            for (int i = 0; i < WeaponData.MaxAscension; i++)
+            {
+                var pip = UI.Image(pips, i < best.asc ? UI.GoldBright : new Color(0.3f, 0.25f, 0.2f, 1f), UI.Diamond, "Pip");
+                UI.Size(pip, 16, 16);
+            }
+            var info = UI.Text(low, "+" + best.asc + "   ·   " + copies + (copies == 1 ? " copy" : " copies"), 19, UI.Mute, TextAnchor.MiddleLeft);
+            UI.Size(info, 150, 28);
+            var by = Weapons.EquippedBy(best.uid);
+            var byc = by != null ? Game.DB.Character(by.id) : null;
+            if (byc != null) UI.Tag(low, "Equipped by " + byc.ShortName, UI.JadeBright);
+            else if (d.IsSignature) UI.Tag(low, "Signature · " + d.signatureOwner.ShortName, new Color32(255, 155, 224, 255));
+            var wid = id;
+            UI.Click(row, () => { selectedId = wid; Rebuild(); });
         }
 
         void BuildDetail(RectTransform right)
@@ -88,42 +132,72 @@ namespace Aetherweave
             var best = Weapons.Best(selectedId);
             var spare = Weapons.Spare(selectedId, best);
             bool maxed = best.asc >= WeaponData.MaxAscension;
-
-            var glow = UI.Image(panel.transform, new Color(UI.Ember.r, UI.Ember.g, UI.Ember.b, 0.28f), UI.Soft, "Glow");
-            UI.Place(glow.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 0), new Vector2(260, 260));
-            var ic = UI.Image(panel.transform, Color.white, d.icon, "Icon"); ic.preserveAspect = true;
-            UI.Place(ic.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(30, -30), new Vector2(200, 200));
-            var info = UI.Text(panel.transform, HeroDetailScreen.WeaponLine(d, best.asc) +
-                (maxed ? "\n<color=#" + Hex(UI.Gold) + "><b>Fully forged.</b></color>" : "\n<size=20><color=#" + Hex(UI.Mute) + ">Next forge: +" + (best.asc + 1) + "</color></size>") +
-                (d.rarity == 3 ? "\n<size=19><color=#" + Hex(UI.Mute) + ">3-star weapons max out at +" + WeaponData.MaxAscension + " and stay 3-star.</color></size>" : ""), 24, UI.Ink, TextAnchor.UpperLeft);
-            UI.Fill(info.rectTransform, 250, 26, 26, 150);
-            info.resizeTextForBestFit = true; info.resizeTextMinSize = 15; info.resizeTextMaxSize = info.fontSize;
+            var rc = UI.RarityColor(d.rarity);
             int curAsc = best.asc;
-            HeroInfoPopups.TapArea(info, () => HeroInfoPopups.ShowWeaponEffects(d, curAsc)); // tap: what each effect does
+
+            // the weapon, big, on a glow in its rarity colour
+            var glow = UI.Image(panel.transform, new Color(rc.r, rc.g, rc.b, 0.4f), UI.Soft, "Glow");
+            UI.Place(glow.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(170, -160), new Vector2(330, 330));
+            var ic = UI.Image(panel.transform, Color.white, d.icon, "Icon"); ic.preserveAspect = true;
+            UI.Place(ic.rectTransform, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(170, -160), new Vector2(250, 250));
             HeroInfoPopups.TapArea(ic, () => HeroInfoPopups.ShowWeaponEffects(d, curAsc));
 
-            var row = UI.Node("Buttons", panel.transform);
-            UI.Place(row, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 22), new Vector2(780, 110));
-            var hl = row.gameObject.AddComponent<HorizontalLayoutGroup>(); hl.spacing = 14; hl.childControlWidth = true; hl.childControlHeight = true; hl.childForceExpandWidth = true; hl.childForceExpandHeight = true;
+            var col = UI.Node("Info", panel.transform);
+            col.anchorMin = new Vector2(0, 0); col.anchorMax = new Vector2(1, 1);
+            col.offsetMin = new Vector2(330, 150); col.offsetMax = new Vector2(-34, -30);
+            UI.VLayout(col, 6, 0, TextAnchor.UpperLeft);
+            var nm = UI.Text(col, d.displayName + "  <color=#ffc54a>+" + best.asc + "</color>", 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            UI.Size(nm, -1, 40); nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 20; nm.resizeTextMaxSize = 30;
+            var by = Weapons.EquippedBy(best.uid);
+            var byc = by != null ? Game.DB.Character(by.id) : null;
+            string who = "<color=#" + Hex(rc) + ">" + new string('★', d.rarity) + "</color>   " +
+                (d.IsSignature ? "<color=#ff9be0>Signature · " + d.signatureOwner.ShortName + " only</color>" : "<color=#9fd8ff>" + d.WielderText + "</color>") +
+                (byc != null ? "   <color=#" + Hex(UI.JadeBright) + ">Equipped by " + byc.ShortName + "</color>" : "");
+            var wl = UI.Text(col, who, 20, UI.Ink, TextAnchor.MiddleLeft); UI.Size(wl, -1, 28);
 
-            var forge = UI.Button(row, "Forge with a copy\n<size=18>" + (spare != null ? "uses 1 of " + (Weapons.Copies(selectedId).Count - 1) + " spare" : "no spare copy") + "</size>", () =>
+            // the stats, one per line, with what the next forge makes them
+            var stats = UI.Node("Stats", col); UI.VLayout(stats, 2, 0, TextAnchor.UpperLeft);
+            System.Func<string, string, string> nx = (now, next) => now + (maxed ? "" : "   <size=18><color=#35c48d>→ " + next + "</color></size>");
+            var atk = UI.Text(stats, nx("<color=#e3b341><b>ATK +" + d.Atk(best.asc) + "</b></color>", "+" + d.Atk(best.asc + 1)), 22, UI.Ink, TextAnchor.MiddleLeft);
+            UI.Size(atk, -1, 28);
+            foreach (var m in d.mods)
+            {
+                var st = UI.Text(stats, nx(ModInfo.Text(m.kind, m.value * d.Scale(best.asc)), ModInfo.Text(m.kind, m.value * d.Scale(best.asc + 1))), 21, UI.Ink, TextAnchor.MiddleLeft);
+                UI.Size(st, -1, 27);
+            }
+            UI.Size(stats, -1, 30 + 29 * d.mods.Count);
+            HeroInfoPopups.TapArea(stats.gameObject.AddComponent<Image>(), () => HeroInfoPopups.ShowWeaponEffects(d, curAsc));
+            stats.GetComponent<Image>().color = new Color(0, 0, 0, 0.004f);
+            string about = !string.IsNullOrEmpty(d.description) ? d.description : !string.IsNullOrEmpty(d.bestFor) ? "Best for " + d.bestFor + "." : "";
+            if (maxed) about = "<color=#" + Hex(UI.Gold) + "><b>Fully forged.</b></color>  " + about;
+            else if (d.rarity == 3) about += (about.Length > 0 ? "  " : "") + "3-star weapons max out at +" + WeaponData.MaxAscension + " and stay 3-star.";
+            if (about.Length > 0)
+            {
+                var ab = UI.Text(col, about, 19, UI.Mute, TextAnchor.UpperLeft, true, FontStyle.Italic);
+                UI.Size(ab, -1, 60, -1, 1); ab.resizeTextForBestFit = true; ab.resizeTextMinSize = 14; ab.resizeTextMaxSize = 19;
+            }
+
+            // three short buttons, each with the reason it can't be used underneath
+            var row = UI.Node("Buttons", panel.transform);
+            UI.Place(row, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 26), new Vector2(770, 100));
+            var hl = row.gameObject.AddComponent<HorizontalLayoutGroup>(); hl.spacing = 16; hl.childControlWidth = true; hl.childControlHeight = true; hl.childForceExpandWidth = true; hl.childForceExpandHeight = true;
+            int spares = Weapons.Copies(selectedId).Count - 1;
+            var forge = UI.Button(row, "Forge\n<size=18>" + (maxed ? "fully forged" : spare != null ? "uses 1 of " + spares + " spare" : "need a spare copy") + "</size>", () =>
             {
                 if (Weapons.Forge(best, spare)) { AudioManager.I.Sfx("upgrade"); GameRoot.I.Toast(d.displayName + " forged to +" + best.asc); Rebuild(); }
-            }, BtnStyle.Forge, 22);
+            }, BtnStyle.Forge, 26);
             forge.interactable = spare != null && !maxed;
-
             int stones = Weapons.Temper(d.rarity);
-            var temper = UI.Button(row, "Use Temper Stone\n<size=18>" + d.rarity + "-star · you have " + stones + "</size>", () =>
+            var temper = UI.Button(row, "Temper\n<size=18>" + (maxed ? "fully forged" : stones > 0 ? "uses 1 of " + stones + " stones" : "no " + d.rarity + "-star stones") + "</size>", () =>
             {
                 if (Weapons.ForgeWithStone(best)) { AudioManager.I.Sfx("upgrade"); GameRoot.I.Toast(d.displayName + " forged to +" + best.asc); Rebuild(); }
-            }, BtnStyle.Dark, 22);
+            }, BtnStyle.Dark, 26);
             temper.interactable = stones > 0 && !maxed;
-
-            var meld = UI.Button(row, "Meld a spare copy\n<size=18>" + (spare != null ? "+" + Weapons.MeldValue(spare) + " Forge Embers" : "no spare copy") + "</size>", () =>
+            var meld = UI.Button(row, "Meld\n<size=18>" + (spare != null ? "+" + Weapons.MeldValue(spare) + " Forge Embers" : "need a spare copy") + "</size>", () =>
             {
                 int e = Weapons.Meld(spare);
                 if (e > 0) { AudioManager.I.Sfx("coin"); GameRoot.I.Toast("+" + e + " Forge Embers"); Rebuild(); }
-            }, BtnStyle.Dark, 22);
+            }, BtnStyle.Dark, 26);
             meld.interactable = spare != null;
             foreach (var b in new[] { forge, temper, meld }) SummonScreen.Fit(b);
         }
@@ -132,41 +206,56 @@ namespace Aetherweave
         {
             var panel = UI.Panel(right);
             UI.Size(panel, -1, -1, -1, 1);
-            UI.VLayout(panel, 10, 22);
+            UI.VLayout(panel, 10, 26);
             var head = UI.Text(panel.transform, "<b>Forge Embers  " + s.forgeEmbers + "</b>   <size=20><color=#" + Hex(UI.Mute) + ">Temper Stones: 3-star " + s.temper3 + " · 4-star " + s.temper4 + " · 5-star " + s.temper5 + "</color></size>", 28, UI.Ember, TextAnchor.MiddleLeft);
             UI.Size(head, -1, 44);
 
+            // owner, 23 Dec: Meld all shows only when there is something to meld
             var extras = Weapons.Extras();
             int gain = 0; foreach (var w in extras) gain += Weapons.MeldValue(w);
-            var all = UI.Button(panel.transform, extras.Count > 0 ? "Meld all extras  <size=20>(" + extras.Count + " weapons · +" + gain + " embers)</size>" : "No extras to meld", () =>
+            if (extras.Count > 0)
             {
-                ConfirmMeldAll(extras.Count, gain);
-            }, BtnStyle.Forge, 24);
-            UI.Size(all, -1, 70);
-            all.interactable = extras.Count > 0;
-            var note = UI.Text(panel.transform, "Extras are copies beyond what each weapon still needs to reach +" + WeaponData.MaxAscension + ". Each + a copy carries melds as another copy.", 19, UI.Mute, TextAnchor.UpperLeft);
-            UI.Size(note, -1, 52);
+                var all = UI.Button(panel.transform, "Meld all extras  <size=20>(" + extras.Count + " weapons · +" + gain + " embers)</size>", () => ConfirmMeldAll(extras.Count, gain), BtnStyle.Forge, 24);
+                UI.Size(all, -1, 66);
+                var note = UI.Text(panel.transform, "Extras are copies beyond what each weapon still needs to reach +" + WeaponData.MaxAscension + ".", 19, UI.Mute, TextAnchor.UpperLeft);
+                UI.Size(note, -1, 28);
+            }
 
             var shopHead = UI.Text(panel.transform, "Armory shop", 26, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(shopHead, -1, 38);
             var grid = UI.Node("Shop", panel.transform);
-            UI.Size(grid, -1, 160);
-            var gl = UI.Grid(grid, new Vector2(390, 74), new Vector2(14, 12));
+            UI.Size(grid, -1, 172);
+            var gl = UI.Grid(grid, new Vector2(384, 80), new Vector2(14, 12));
             gl.constraint = GridLayoutGroup.Constraint.FixedColumnCount; gl.constraintCount = 2;
             for (int r = 3; r <= 5; r++)
             {
                 int rarity = r;
-                var b = UI.Button(grid, "Temper Stone, " + rarity + "-star\n<size=18>" + cfg.TemperCost(rarity) + " embers</size>", () =>
+                var b = UI.Button(grid, "Temper Stone  " + new string('★', rarity) + "\n<size=19><color=#ff9a4a>" + cfg.TemperCost(rarity) + " embers</color></size>", () =>
                 {
                     if (Weapons.BuyTemper(rarity)) { AudioManager.I.Sfx("coin"); Rebuild(); }
                 }, BtnStyle.Dark, 21);
+                UI.IconLabel(b, UI.Diamond, 40, UI.RarityColor(rarity));
                 b.interactable = s.forgeEmbers >= cfg.TemperCost(rarity);
             }
-            var fang = UI.Button(grid, "Fang Crystal\n<size=18>" + cfg.fangCrystalEmbers + " embers</size>", () =>
+            var fang = UI.Button(grid, "Fang Crystal\n<size=19><color=#ff9a4a>" + cfg.fangCrystalEmbers + " embers</color></size>", () =>
             {
                 if (Weapons.BuyFangCrystal()) { AudioManager.I.Sfx("coin"); Rebuild(); }
             }, BtnStyle.Dark, 21);
+            UI.IconLabel(fang, Game.DB.fangIcon, 44);
             fang.interactable = s.forgeEmbers >= cfg.fangCrystalEmbers;
+        }
+
+        /// <summary>The Armory's rules, behind the ? beside the tabs (owner, 23 Dec: they used to wrap under the title).</summary>
+        static void ShowHelp()
+        {
+            var m = GameRoot.I.Modal(900);
+            GameRoot.ModalTitle(m, "How the Armory works");
+            GameRoot.ModalText(m, "<b>Forge</b>: put a duplicate copy into a weapon for +1, up to +" + WeaponData.MaxAscension + ". Each + makes its stats " + Mathf.RoundToInt(WeaponData.AscStep * 100) + "% stronger.\n\n" +
+                "<b>Temper</b>: a Temper Stone of the weapon's rarity stands in for a copy.\n\n" +
+                "<b>Meld</b>: melt a spare copy into Forge Embers. Spend embers in the Armory shop on Temper Stones and Fang Crystals. Equipped weapons are never melded.\n\n" +
+                "<b>Relics</b>: upgrade them with Forge Embers, reroll a side effect, or salvage spares.", 23, UI.Ink);
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Got it", GameRoot.I.CloseModal, BtnStyle.Gold), 220, 60);
         }
 
         void ConfirmMeldAll(int count, int gain)
@@ -196,6 +285,7 @@ namespace Aetherweave
             var row = Widgets.Row(left, 60, 12);
             UI.Size(UI.Button(row, "Weapons", () => { if (!relicTab) return; relicTab = false; Rebuild(); }, relicTab ? BtnStyle.Dark : BtnStyle.Gold, 24), 220, 56);
             UI.Size(UI.Button(row, "Relics  (" + Game.Save.relics.Count + ")", () => { if (relicTab) return; relicTab = true; Rebuild(); }, relicTab ? BtnStyle.Gold : BtnStyle.Dark, 24), 240, 56);
+            UI.Size(UI.Button(row, "?", ShowHelp, BtnStyle.Dark, 26), 56, 56);
         }
 
         // ---------- the Relics tab ----------
