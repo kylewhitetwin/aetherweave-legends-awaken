@@ -56,28 +56,33 @@ namespace Aetherweave
             TabButton(tabs, "Login", Tab.Login, tab, false, false);
             if (WeaversPath.Available) TabButton(tabs, "Weaver's Path", Tab.Path, tab, PathDot, false);
 
+            // owner, 23 Dec ("make the codex pages all fit well in one menu"): every tab shows in the same fixed-height page,
+            // scrolling with a bar when it holds more, so the window keeps one size whichever tab is open
+            var area = UI.Node("Page", m);
+            UI.Size(area, -1, PageH);
+            var page = UI.Scroll(area, 10, 4);
+            UI.AddScrollBar(page);
             switch (tab)
             {
                 case Tab.Missions:
-                    DailyMissionsUI.Body(m, () => Show(Tab.Missions));
-                    var br = GameRoot.ButtonRow(m);
-                    UI.Size(UI.Button(br, "Close", Close, BtnStyle.Dark, 24), 200, 60);
+                    DailyMissionsUI.Body(page, () => Show(Tab.Missions));
                     break;
                 case Tab.Weekly:
-                    WeeklyQuestsUI.Body(m, () => Show(Tab.Weekly));
-                    var brw = GameRoot.ButtonRow(m);
-                    UI.Size(UI.Button(brw, "Close", Close, BtnStyle.Dark, 24), 200, 60);
+                    WeeklyQuestsUI.Body(page, () => Show(Tab.Weekly));
                     break;
                 case Tab.Login:
-                    HomeScreen.LoginBody(m, Game.Save.loginDay, false);
-                    var br2 = GameRoot.ButtonRow(m);
-                    UI.Size(UI.Button(br2, "Close", Close, BtnStyle.Dark, 24), 200, 60);
+                    HomeScreen.LoginBody(page, Game.Save.loginDay, false);
                     break;
                 default:
-                    WeaversPathUI.Body(m, () => Show(Tab.Path));   // its own Claim all and Close row
+                    WeaversPathUI.Body(page, () => Show(Tab.Path), false);   // its Claim all and Close sit under the page
                     break;
             }
+            var br = GameRoot.ButtonRow(m);
+            if (tab == Tab.Path) WeaversPathUI.Buttons(br, () => Show(Tab.Path));
+            UI.Size(UI.Button(br, "Close", Close, BtnStyle.Dark, 24), 200, 60);
         }
+
+        const float PageH = 640f;
 
         static void Close() { GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); }   // the banner's gems catch up
 

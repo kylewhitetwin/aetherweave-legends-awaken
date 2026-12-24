@@ -45,7 +45,7 @@ namespace Aetherweave
             UI.Fill(bar.transform.parent.GetComponent<RectTransform>());
 
             // the five chests
-            var chests = Widgets.Row(m, 150, 12);
+            var chests = Widgets.Row(m, 136, 12);
             for (int i = 0; i < WeeklyQuests.Chests.Length; i++)
             {
                 int k = i;
@@ -53,14 +53,14 @@ namespace Aetherweave
                 bool claimed = WeeklyQuests.Claimed(i), ready = WeeklyQuests.CanClaim(i);
                 var card = UI.Panel(chests, null, false);
                 UI.Trim(card, ready ? UI.GoldBright : claimed ? UI.SandstoneDark : UI.Sandstone, true);
-                UI.Size(card, 0, 150, 1);
+                UI.Size(card, 0, 136, 1);
                 var title = UI.Text(card.transform, "<b>" + ch.points + " points</b>", 22, ready ? UI.GoldLight : claimed ? UI.Mute : UI.Gold, TextAnchor.UpperLeft);
                 UI.Place(title.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(14, -8), new Vector2(240, 30));
                 string list = "";
                 foreach (var r in ch.rewards) list += (list.Length > 0 ? "\n" : "") + Name(r);
                 var lt = UI.Text(card.transform, list, 17, claimed ? UI.Mute : UI.Ink, TextAnchor.UpperLeft);
                 lt.resizeTextForBestFit = true; lt.resizeTextMinSize = 12; lt.resizeTextMaxSize = 17;
-                UI.Fill(lt.rectTransform, 14, 38, 14, 58);
+                UI.Fill(lt.rectTransform, 14, 36, 14, 54);
                 var b = UI.Button(card.transform, claimed ? "Claimed" : ready ? "Claim" : "Locked", () =>
                 {
                     var got = WeeklyQuests.Claim(k);
@@ -72,15 +72,15 @@ namespace Aetherweave
                     if (reopen != null) reopen();
                 }, ready ? BtnStyle.Gold : BtnStyle.Dark, 20);
                 b.interactable = ready;
-                UI.Place(b.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 8), new Vector2(200, 46));
+                UI.Place(b.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 6), new Vector2(200, 44));
             }
 
             // the quests, two columns
             var quests = WeeklyQuests.All;
             var grid = UI.Node("Quests", m);
             var g = grid.gameObject.AddComponent<GridLayoutGroup>();
-            g.cellSize = new Vector2(712, 64); g.spacing = new Vector2(12, 8); g.constraint = GridLayoutGroup.Constraint.FixedColumnCount; g.constraintCount = 2;
-            UI.Size(grid, -1, Mathf.CeilToInt(quests.Count / 2f) * 72);
+            g.cellSize = new Vector2(684, 60);   // two columns inside the Codex page and its scroll bar g.spacing = new Vector2(12, 8); g.constraint = GridLayoutGroup.Constraint.FixedColumnCount; g.constraintCount = 2;
+            UI.Size(grid, -1, Mathf.CeilToInt(quests.Count / 2f) * 68);
             foreach (var q in quests)
             {
                 var qq = q;

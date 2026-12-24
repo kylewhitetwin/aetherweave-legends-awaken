@@ -19,7 +19,10 @@ namespace Aetherweave
         }
 
         /// <summary>The Path's day tabs, missions and final reward, into any window (its own, or the Codex's Path tab).</summary>
-        public static void Body(RectTransform m, System.Action reopen)
+        public static void Body(RectTransform m, System.Action reopen) { Body(m, reopen, true); }
+
+        /// <summary>The Path's page; withButtons false leaves Claim all and Close to the caller (see Buttons).</summary>
+        public static void Body(RectTransform m, System.Action reopen, bool withButtons)
         {
             again = reopen;
             WeaversPath.Start();
@@ -94,7 +97,16 @@ namespace Aetherweave
             fb.interactable = WeaversPath.FinalReady;
             UI.Place(fb.GetComponent<RectTransform>(), new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(210, 60));
 
+            if (!withButtons) return;
             var br = GameRoot.ButtonRow(m);
+            Buttons(br, reopen);
+            UI.Size(UI.Button(br, "Close", () => { GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); }, BtnStyle.Dark, 24), 200, 60);
+        }
+
+        /// <summary>The Path's Claim all button, in the given row.</summary>
+        public static void Buttons(Transform br, System.Action reopen)
+        {
+            again = reopen;
             int all = WeaversPath.Claimable() - (WeaversPath.FinalReady ? 1 : 0);
             var ca = UI.Button(br, "Claim all", () =>
             {
@@ -105,7 +117,6 @@ namespace Aetherweave
             }, BtnStyle.Gold, 24);
             UI.Size(ca, 240, 60);
             ca.interactable = all > 0;
-            UI.Size(UI.Button(br, "Close", () => { GameRoot.I.CloseModal(); GameRoot.I.RefreshScreen(); }, BtnStyle.Dark, 24), 200, 60);
         }
 
         static void Reopen() { GameRoot.I.CloseModal(); if (again != null) again(); else Show(); }
