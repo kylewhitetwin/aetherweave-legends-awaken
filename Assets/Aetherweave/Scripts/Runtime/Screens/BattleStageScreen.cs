@@ -1106,16 +1106,23 @@ namespace Aetherweave
             foreach (var f in heroes) { f.pos = f.home - Right * 11f; f.t.position = f.pos; }   // off screen, to the left
             scam.Hold(GroupCentre(false), 0.8f, 6f, 0f, 0.95f, 0f);
             yield return Wait(0.7f);
-            scam.Hold(GroupCentre(true), 0.85f, -6f, 0f, 0.95f, 1.1f);
+            // the pan aims where they LAND, a little towards where they come from, and wide enough for the whole group
+            // (owner, 23 Dec: "the camera doesn't do a good job watching the heroes jump into battle": it used to aim at
+            // the heroes' centre while they still waited off screen, framing empty floor, and they leapt out of its view)
+            var land = Vector3.zero;
+            foreach (var f in heroes) land += f.home + new Vector3(0f, ChibiH * f.scale * 0.55f + f.hover, 0f);
+            if (heroes.Count > 0) land /= heroes.Count;
+            scam.Hold(land - Right * 1.2f, 1.0f, -6f, 0f, 1f, 0.9f);
+            yield return Wait(0.55f);   // the camera is most of the way there before the first one jumps
             for (int k = 0; k < heroes.Count; k++)
             {
                 var f = heroes[k];
                 Go(f, f.home, LeapKind.Leap, true);
                 GameRoot.I.StartCoroutine(Travel(f));
                 if (f.actor != null) f.actor.Play("entrance");
-                yield return Wait(0.14f);
+                yield return Wait(0.16f);
             }
-            yield return Wait(0.7f);
+            yield return Wait(0.8f);
             scam.Release(0.8f);
             yield return Wait(0.6f);
         }
