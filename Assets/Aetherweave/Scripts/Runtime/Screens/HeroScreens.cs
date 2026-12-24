@@ -221,9 +221,18 @@ namespace Aetherweave
     {
         public override void Build()
         {
+            // owner, 23 Dec: the tabs and the search stay on screen; only the grid scrolls, under them
+            var header = UI.Node("Pinned", root);
+            header.anchorMin = new Vector2(0, 1); header.anchorMax = new Vector2(1, 1); header.pivot = new Vector2(0.5f, 1);
+            header.offsetMin = header.offsetMax = Vector2.zero;
+            var hl = UI.VLayout(header, 14, 36); hl.padding.bottom = 6;
+            UI.FitHeight(header);
+            Widgets.HeroTabs(header, 0);
+            HeroFilter.Panel(header, Rebuild, true, c => true);
             var content = UI.Scroll(root, 14, 36);
-            Widgets.HeroTabs(content, 0);
-            HeroFilter.Panel(content, Rebuild, true, c => true);
+            content.GetComponent<VerticalLayoutGroup>().padding.top = 8;
+            var view = content.GetComponentInParent<ScrollRect>().GetComponent<RectTransform>();
+            view.gameObject.AddComponent<PinBelow>().header = header;   // the scroll view (and its sun bar) starts under the search
 
             var list = new List<CharacterData>();
             foreach (var c in Game.DB.characters) if (c != null && HeroFilter.Listed(c) && HeroFilter.Match(c, true)) list.Add(c);   // one card per hero, or per form with Show shift
@@ -240,16 +249,14 @@ namespace Aetherweave
                 var ch = c;
                 var card = Widgets.HeroCard(grid, c, () => HeroDetailScreen.OpenIfRecruited(ch), Game.Owned(c.id) == null);
                 TutorialCoach.Mark("hero_" + c.id, card);
-                if (card != null)
+                if (card != null && UI.CardFrame(c.rarity) == null)
                 {
+                    // painted cards carry the class under the element themselves (Widgets.CardBadges); this is the drawn card
                     float ps = UI.Phone ? 44 : 36;
-                    var pi = UI.PersonalityIcon(card.transform, ClassInfo.Archetype(c.Class), ps);   // his class icon
+                    var pi = UI.PersonalityIcon(card.transform, ClassInfo.Archetype(c.Class), ps);
                     pi.raycastTarget = false;
-                    if (Game.Owned(c.id) == null) pi.color = new Color(pi.color.r * 0.38f, pi.color.g * 0.36f, pi.color.b * 0.34f, pi.color.a);   // darkened like the card until he's recruited
-                    // inside the painted frame's window (bottom left), or above the drawn nameplate
-                    if (UI.CardFrame(c.rarity) != null)
-                        UI.Place(pi.rectTransform, new Vector2(Widgets.FrameWindow.x, Widgets.FrameWindow.y), new Vector2(0, 0), new Vector2(6, 6), new Vector2(ps, ps));
-                    else UI.Place(pi.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-8, 46), new Vector2(ps, ps));
+                    if (Game.Owned(c.id) == null) pi.color = new Color(pi.color.r * 0.38f, pi.color.g * 0.36f, pi.color.b * 0.34f, pi.color.a);
+                    UI.Place(pi.rectTransform, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-8, 46), new Vector2(ps, ps));
                 }
             }
         }

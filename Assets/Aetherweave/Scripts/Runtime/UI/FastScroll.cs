@@ -99,4 +99,20 @@ namespace Aetherweave
         public void OnDrag(PointerEventData e) { Jump(e); }
         public void OnEndDrag(PointerEventData e) { }
     }
+
+    /// <summary>Keeps a scroll view's top just under a pinned header (owner, 23 Dec: the hero search stays on screen).</summary>
+    public class PinBelow : MonoBehaviour
+    {
+        public RectTransform header;
+        float last = -1f;
+        void LateUpdate()
+        {
+            if (header == null) return;
+            float h = header.rect.height;
+            if (Mathf.Abs(h - last) < 0.5f) return;
+            last = h;
+            var rt = (RectTransform)transform;
+            rt.offsetMax = new Vector2(rt.offsetMax.x, -h);
+        }
+    }
 }

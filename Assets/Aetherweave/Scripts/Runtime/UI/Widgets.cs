@@ -188,12 +188,23 @@ namespace Aetherweave
         static void CardBadges(Image root, CharacterData c, HeroSave owned, bool locked, bool selected, bool isNew, bool showLevel, bool painted, bool bigStars = false)
         {
             float ix = painted ? 16 : 8, iy = painted ? 20 : 8;   // inset from the corners (inside the painted window)
+            // owner, 23 Dec: on the painted cards in lists, element and class sit together top-left (element above class,
+            // same size) and the name, level and stars share one plate across the foot, over the frame's gem
+            bool plate = painted && !bigStars;
+            float below = plate ? 40f : 0f;   // the favourite and bond hearts move down under the class
             var el = UI.ElementIcon(root.transform, c.element, 36);
             UI.Place(el.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(ix, -iy), new Vector2(36, 36));
+            if (plate)
+            {
+                var pi = UI.PersonalityIcon(root.transform, ClassInfo.Archetype(c.Class), 36);
+                pi.raycastTarget = false;
+                if (locked) pi.color = new Color(pi.color.r * 0.38f, pi.color.g * 0.36f, pi.color.b * 0.34f, pi.color.a);
+                UI.Place(pi.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(ix, -iy - 40), new Vector2(36, 36));
+            }
             if (owned != null && HeroExtras.IsFavorite(c.id))
             {
                 var fav = UI.HeartImage(root.transform, true); fav.name = "Favorite";
-                UI.Place(fav.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(ix + 5, -iy - 42), new Vector2(26, 26));
+                UI.Place(fav.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(ix + 5, -iy - 42 - below), new Vector2(26, 26));
                 UI.Outline(fav, Color.white, 1.5f);
             }
             // owner, 21 Dec: Bond 10's gold crest (a gold heart on the left, under the favourite heart)
@@ -202,10 +213,10 @@ namespace Aetherweave
                 var crest = UI.HeartImage(root.transform, true); crest.name = "BondCrest";
                 crest.color = UI.GoldBright;
                 bool fav2 = HeroExtras.IsFavorite(c.id);
-                UI.Place(crest.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(ix + 3, -iy - (fav2 ? 74 : 42)), new Vector2(30, 30));
+                UI.Place(crest.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(ix + 3, -iy - (fav2 ? 74 : 42) - below), new Vector2(30, 30));
                 UI.Outline(crest, UI.GoldDeep, 1.5f);
             }
-            if (owned != null && showLevel)
+            if (owned != null && showLevel && !plate)
             {
                 var lv = UI.Image(root.transform, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.88f), UI.Pill, "Level");
                 UI.Trim(lv, UI.GoldDeep);
@@ -225,7 +236,7 @@ namespace Aetherweave
             if (owned != null && Game.Unread(c) > 0)
             {
                 var dot = Relic.GemDot(root.transform); // an unread story: red gem
-                dot.rectTransform.anchoredPosition = new Vector2(-ix - 10, -iy - 48);
+                dot.rectTransform.anchoredPosition = plate ? new Vector2(-ix - 6, -iy - 6) : new Vector2(-ix - 10, -iy - 48);   // top-right corner on list cards
             }
             if (isNew)
             {
@@ -234,6 +245,12 @@ namespace Aetherweave
                 UI.Place(n.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(0, -48), new Vector2(70, 28));
                 var nt = UI.Text(n.transform, "NEW", 17, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
                 UI.Fill(nt.rectTransform);
+            }
+            if (plate)
+            {
+                PlateFoot(root, c, owned, locked, showLevel);
+                if (selected) SelectedMark(root);
+                return;
             }
             var name = UI.Text(root.transform, c.displayName, 20, locked ? UI.Mute : UI.Ink, painted ? TextAnchor.MiddleCenter : TextAnchor.MiddleLeft, false, FontStyle.Bold);
             name.horizontalOverflow = HorizontalWrapMode.Overflow;
@@ -265,13 +282,50 @@ namespace Aetherweave
                 var lt = UI.Text(root.transform, "Not recruited", 18, UI.Mute, TextAnchor.MiddleCenter);
                 UI.Place(lt.rectTransform, new Vector2(0.5f, 0.6f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(190, 30));
             }
-            if (selected)
+            if (selected) SelectedMark(root);
+        }
+
+        static void SelectedMark(Image root)
+        {
+            var sel = UI.Image(root.transform, new Color(1, 1, 1, 0), UI.Rounded, "Selected");
+            UI.Fill(sel.rectTransform, -4, -4, -4, -4);
+            UI.Trim(sel, UI.GoldBright);
+            var check = UI.Image(root.transform, UI.Gold, UI.Circle, "Check");
+            UI.Place(check.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -4), new Vector2(26, 26));
+        }
+
+        /// <summary>The list card's foot (owner, 23 Dec): a dark plate over the frame's nameplate and gem, the portrait window
+        /// untouched. The name on top (a long title gives the first name), level on the left and stars on the right below.</summary>
+        static void PlateFoot(Image root, CharacterData c, HeroSave owned, bool locked, bool showLevel)
+        {
+            var plate = UI.Image(root.transform, new Color(0.06f, 0.048f, 0.04f, 0.97f), UI.Pill, "NamePlate");
+            plate.raycastTarget = false;
+            var prt = plate.rectTransform;
+            prt.anchorMin = new Vector2(FrameWindow.x + 0.005f, 0.028f); prt.anchorMax = new Vector2(FrameWindow.z - 0.005f, FrameWindow.y - 0.004f);
+            prt.offsetMin = prt.offsetMax = Vector2.zero;
+            plate.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            UI.Trim(plate, locked ? UI.Disabled : UI.GoldDeep, true);
+            var name = UI.Text(plate.transform, c.displayName.Length > 16 ? c.ShortName : c.displayName, 20, locked ? UI.Mute : UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            name.rectTransform.anchorMin = new Vector2(0.04f, 0.5f); name.rectTransform.anchorMax = new Vector2(0.96f, 0.96f);
+            name.rectTransform.offsetMin = name.rectTransform.offsetMax = Vector2.zero;
+            name.resizeTextForBestFit = true; name.resizeTextMinSize = 11; name.resizeTextMaxSize = 20;
+            name.horizontalOverflow = HorizontalWrapMode.Wrap; name.verticalOverflow = VerticalWrapMode.Truncate;
+            UI.Shadow(name, 2);
+            if (owned != null && showLevel)
             {
-                var sel = UI.Image(root.transform, new Color(1, 1, 1, 0), UI.Rounded, "Selected");
-                UI.Fill(sel.rectTransform, -4, -4, -4, -4);
-                UI.Trim(sel, UI.GoldBright);
-                var check = UI.Image(root.transform, UI.Gold, UI.Circle, "Check");
-                UI.Place(check.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 0.5f), new Vector2(0, -4), new Vector2(26, 26));
+                string lvTxt = "Lv " + owned.level + (owned.awakening > 0 ? "  <color=#" + ColorUtility.ToHtmlStringRGB(Ascension.StarColor(c, 0)) + ">+" + owned.awakening + "</color>" : "");
+                var lt = UI.Text(plate.transform, lvTxt, 15, UI.Mute, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+                lt.rectTransform.anchorMin = new Vector2(0.07f, 0.08f); lt.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+                lt.rectTransform.offsetMin = lt.rectTransform.offsetMax = Vector2.zero;
+            }
+            float ss = 13;
+            var stars = AscensionUI.Stars(plate.transform, c, ss);
+            bool lv = owned != null && showLevel;
+            UI.Place(stars, new Vector2(lv ? 0.93f : 0.5f, 0.29f), new Vector2(lv ? 1f : 0.5f, 0.5f), Vector2.zero, new Vector2(c.rarity * (ss + 1), ss));
+            if (locked)
+            {
+                var lt2 = UI.Text(root.transform, "Not recruited", 18, UI.Mute, TextAnchor.MiddleCenter);
+                UI.Place(lt2.rectTransform, new Vector2(0.5f, 0.6f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(190, 30));
             }
         }
 
