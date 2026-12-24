@@ -221,7 +221,7 @@ namespace Aetherweave
         {
             L(Emotion.Happy, "Stand back, Weaver. No, further. FURTHER."),
             L(Emotion.Happy, "The attendants have a rule now. One cannonball a day. It's called the Durgan rule. I'm very proud."),
-            L(Emotion.Angry, "Bram says he made a bigger splash. Bram is a liar and a small splash."),
+            L(Emotion.Angry, "The bathkeeper says I make the biggest splash in the city. The bathkeeper is very wise."),
         };
 
         // the south ring, approved by the owner 20 Dec ("The south ring: lines for approval")
@@ -321,7 +321,7 @@ namespace Aetherweave
             L(Emotion.Happy, "Weaver! Grab the other end. ...That was a joke. Don't grab the other end. It's two tons."),
             L(Emotion.Neutral, "Masons are like a war-band. Nobody talks much, everybody lifts, and you eat together after."),
             L(Emotion.Serious, "Every wall in this city was lifted by someone. I like knowing I'm one of them now."),
-            L(Emotion.Angry, "Bram says I lift with my back. I lift with my GLORY. ...And a little with my back."),
+            L(Emotion.Angry, "The masons say I lift with my back. I lift with my GLORY. ...And a little with my back."),
         };
 
         /// <summary>Marrek at home in the fishers' quarter (morning). Approved by the owner 20 Dec.</summary>
