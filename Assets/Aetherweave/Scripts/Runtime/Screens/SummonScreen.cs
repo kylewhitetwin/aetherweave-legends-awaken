@@ -430,6 +430,8 @@ namespace Aetherweave
             UI.Size(art, -1, 800);
             KeepTop(art);
             art.GetComponent<LayoutElement>().minHeight = 360;
+            // owner, 23 Dec: the wide First Light art shows whole; the box takes the picture's shape (shorter than 800)
+            if (bannerArt != null) art.gameObject.AddComponent<HeightFromWidth>().aspect = bannerArt.rect.width / Mathf.Max(1f, bannerArt.rect.height);
             UI.Outline(art, new Color32(92, 214, 214, 255), 3);
             var capBg = UI.Image(art.transform, Color.white, UI.White, "Caption");
             capBg.rectTransform.anchorMin = new Vector2(0, 0); capBg.rectTransform.anchorMax = new Vector2(1, 0); capBg.rectTransform.pivot = new Vector2(0.5f, 0);
@@ -1315,6 +1317,24 @@ namespace Aetherweave
             UI.Hit(o, () => tapped = true);
             float t = 0;
             while (!tapped && t < 6f) { t += Time.unscaledDeltaTime; yield return null; }
+        }
+    }
+
+    /// <summary>Keeps a layout box's height at its width / aspect, so a picture inside shows whole (the First Light banner).</summary>
+    public class HeightFromWidth : UnityEngine.EventSystems.UIBehaviour
+    {
+        public float aspect = 3f;
+        LayoutElement le;
+        protected override void OnEnable() { base.OnEnable(); Apply(); }
+        protected override void OnRectTransformDimensionsChange() { Apply(); }
+        void Apply()
+        {
+            if (le == null) le = GetComponent<LayoutElement>();
+            var rt = transform as RectTransform;
+            if (le == null || rt == null || aspect <= 0f || rt.rect.width <= 0f) return;
+            float h = Mathf.Round(rt.rect.width / aspect);
+            if (Mathf.Abs(le.preferredHeight - h) < 1f) return;
+            le.preferredHeight = h; le.minHeight = h; le.flexibleHeight = 0f;
         }
     }
 }
