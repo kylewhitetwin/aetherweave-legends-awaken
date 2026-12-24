@@ -14,10 +14,10 @@ namespace Aetherweave
         Text bubbleText, bubbleName;
         Coroutine typing;
         int lastTap = -1, taps, tipIndex;
-        float hop, tipAt = -1;
+        float tipAt = -1;
         // owner, 23 Dec: the companion comes alive when tapped (the battle sprites' trick on a flat portrait)
         const float BaseY = 110f;
-        float squash, lean, leanTo, leanLeft, excite, lastTapAt = -9f, shake, hopSize = 26f, reactLeft;
+        float lean, leanTo, leanLeft, excite, lastTapAt = -9f, shake, hopSize = 26f, reactLeft;
         Vector2 tapAt;
         CanvasGroup reaction;   // Muse's pleased face (Resources/Reactions/<id>_pleased), cross-faded in on a tap
         CompanionTips.Tip tip;
@@ -666,12 +666,11 @@ namespace Aetherweave
             if (counts)
             {
                 // head: a happy hop; body: a lean toward the finger and a small hop
-                hop = 1f; hopSize = (head ? 30f : 12f) * (1f + 0.6f * excite);
-                squash = 1f;
+                Bounce((head ? 30f : 12f) * (1f + 0.6f * excite));
                 leanTo = head ? 0f : -nx * 4f; leanLeft = 0.7f;
                 reactLeft = 1.6f;
             }
-            else { shake = 1f; hop = 0.6f; hopSize = 8f; }   // today's hearts are used up: a little "hey!"
+            else { shake = 1f; Bounce(8f); }   // today's hearts are used up: a little "hey!"
             AudioManager.I.Sfx("heart");
             tapAt = companionRt.anchoredPosition + new Vector2(local.x, local.y);
             for (int i = 0; i < (counts ? 3 : 1); i++) SpawnHeart(i);
@@ -753,22 +752,38 @@ namespace Aetherweave
             }
         }
 
+        // owner, 23 Dec: the battle chibis' hop on the home companion (crouch, stretch up, land squash, a small settle)
+        static readonly StageMove HomeHop = new StageMove(Vector3.zero, Vector3.zero, LeapKind.Hop, MoveStyle.Steady, false, false);
+        const float HopSlow = 0.7f;   // the portrait is big: the battle hop at 70% speed reads better
+        float hopT = -1f, settle;
+
+        void Bounce(float px) { hopT = 0f; hopSize = px; settle = 0f; }
+
         public override void Update()
         {
             if (companionRt == null) return;
             float t = Time.unscaledTime;
             float dt = Time.unscaledDeltaTime;
-            hop = Mathf.MoveTowards(hop, 0, dt * 2.4f);
-            float jump = Mathf.Sin(hop * Mathf.PI) * hopSize;
+            float jump = 0f, sqz = 1f;
+            if (hopT >= 0f)
+            {
+                hopT += dt * HopSlow;
+                var pose = HomeHop.Sample(hopT);
+                jump = pose.pos.y / 0.8f * hopSize;   // the battle hop's apex is 0.8 m
+                sqz = pose.squash;
+                if (hopT >= HomeHop.Duration) { hopT = -1f; settle = 1f; }
+            }
             // lean toward the finger, hold, settle back
             leanLeft -= dt;
             lean = Mathf.Lerp(lean, leanLeft > 0f ? leanTo : 0f, 1f - Mathf.Exp(-dt * 9f));
             // squash on the tap, a stretch as he springs, settling
-            squash = Mathf.MoveTowards(squash, 0f, dt * 2.6f);
-            float sq = Mathf.Sin((1f - squash) * Mathf.PI * 2f) * squash * 0.05f;
+            settle = Mathf.MoveTowards(settle, 0f, dt * 3f);
+            float sq = Mathf.Sin((1f - settle) * Mathf.PI * 3f) * settle * 0.03f;   // a small wobble after landing
             // always: slow breathing and the faintest sway
             float breathe = Mathf.Sin(t * 2.1f) * 0.007f;
-            companionRt.localScale = new Vector3(1f - sq - breathe * 0.5f, 1f + sq + breathe, 1f);
+            // squash keeps the volume: taller is thinner, shorter is wider (as the battle sprites do)
+            float wide = 1f / Mathf.Sqrt(sqz);
+            companionRt.localScale = new Vector3(wide * (1f - sq - breathe * 0.5f), sqz * (1f + sq + breathe), 1f);
             companionRt.localEulerAngles = new Vector3(0, 0, Mathf.Sin(t * 0.7f) * 0.6f + lean);
             shake = Mathf.MoveTowards(shake, 0f, dt * 2.5f);
             float sx = Mathf.Sin(t * 42f) * 9f * shake;
