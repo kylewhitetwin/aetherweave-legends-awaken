@@ -119,7 +119,9 @@ namespace Aetherweave
             edge.rectTransform.anchorMax = new Vector2(1, 1); edge.rectTransform.sizeDelta = new Vector2(phone ? 5 : 4, 0);
 
             var col = UI.Node("Column", topBar);
-            UI.Fill(col, phone ? 8 : 6, phone ? 14 : 10, phone ? 14 : 12, phone ? 14 : 10);
+            // centred on the column (owner, 23 Dec: "a color change on the right side of the menu buttons"): Muse's pillar has a
+            // carved border down each side, and the tiles sat left of centre, hiding the left one and showing the right one
+            UI.Fill(col, phone ? 11 : 9, phone ? 14 : 10, phone ? 11 : 9, phone ? 14 : 10);
             var vl = col.gameObject.AddComponent<VerticalLayoutGroup>();
             vl.spacing = phone ? 8 : 6; vl.childAlignment = TextAnchor.UpperCenter;
             vl.childControlWidth = true; vl.childControlHeight = true; vl.childForceExpandWidth = false; vl.childForceExpandHeight = false;
