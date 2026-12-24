@@ -877,9 +877,9 @@ namespace Aetherweave
             // icon, with its level on a small tag at the lower right; the plain coloured circle when the art is missing
             string slug = k == MoveKind.Attack ? "attack" : k == MoveKind.Skill ? "skill" : "ultimate";
             var discArt = Resources.Load<Sprite>("BattleHud/hud_disc_" + slug);
-            const float disc = 66f;
+            const float disc = 96f;   // owner, 23 Dec: bigger symbols (were 66)
             var ic = UI.Image(card.transform, discArt != null ? Color.white : accent, discArt != null ? discArt : UI.Circle, "Icon");
-            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(26, 0), new Vector2(disc, disc));
+            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(30, 0), new Vector2(disc, disc));
             if (discArt != null)
             {
                 var mark = Resources.Load<Sprite>("BattleHud/hud_icon_" + slug);
@@ -887,9 +887,9 @@ namespace Aetherweave
                 var rimArt = Resources.Load<Sprite>("BattleHud/hud_rim");
                 if (rimArt != null) { var rim = UI.Image(ic.rectTransform, Color.white, rimArt, "Rim"); UI.Fill(rim.rectTransform, -disc * 0.15f, -disc * 0.15f, -disc * 0.15f, -disc * 0.15f); }
                 var tag = UI.Image(ic.rectTransform, new Color(0.06f, 0.048f, 0.04f, 0.96f), UI.Pill, "Level");
-                UI.Place(tag.rectTransform, new Vector2(1, 0), new Vector2(0.5f, 0.5f), new Vector2(2, 2), new Vector2(34, 26));
+                UI.Place(tag.rectTransform, new Vector2(1, 0), new Vector2(0.5f, 0.5f), new Vector2(2, 2), new Vector2(40, 30));
                 UI.Trim(tag, UI.GoldDeep, true);
-                var lt = UI.Text(tag.transform, lv.ToString(), 18, UI.GoldLight, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                var lt = UI.Text(tag.transform, lv.ToString(), 21, UI.GoldLight, TextAnchor.MiddleCenter, false, FontStyle.Bold);
                 UI.Fill(lt.rectTransform);
             }
             else
@@ -899,30 +899,26 @@ namespace Aetherweave
             }
 
             string meta = kind + "  ·  Lv " + lv + "/" + cfg.moveMaxLevel + (lv > 1 ? "  <color=#35c48d>+" + Mathf.RoundToInt((mul - 1) * 100) + "% power</color>" : "");
-            var n = UI.Text(card.transform, name + "   <size=20><color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">" + meta + "</color></size>", 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
-            n.rectTransform.anchorMin = new Vector2(0, 1); n.rectTransform.anchorMax = new Vector2(1, 1); n.rectTransform.pivot = new Vector2(0, 1);
-            n.rectTransform.offsetMin = new Vector2(112, -54); n.rectTransform.offsetMax = new Vector2(-(rightW + 24), -14);
-            n.resizeTextForBestFit = true; n.resizeTextMinSize = 18; n.resizeTextMaxSize = 30;
-            var d = UI.Text(card.transform, desc + (k != MoveKind.Attack && lv > 1 ? "  <color=#35c48d>Power ×" + mul.ToString("0.00") + " from level.</color>" : ""), 21, UI.Ink, TextAnchor.UpperLeft);
-            bool chips = reachChip || statuses.Count > 0;
-            UI.Fill(d.rectTransform, 112, 60, rightW + 24, chips ? 52 : 14);   // Fill is left, top, right, bottom: under the name line
-            d.resizeTextForBestFit = true; d.resizeTextMinSize = 16; d.resizeTextMaxSize = 21;
-
-            // owner, 23 Dec: the reach and status chips sit under the description, at the foot of the text column
-            if (chips)
+            const float textL = 156f;   // clears the bigger symbol and its rim
+            // the title line: name, kind and level, then the reach and status chips on the same line (owner, 23 Dec)
+            var title = UI.Node("Title", card.transform);
+            title.anchorMin = new Vector2(0, 1); title.anchorMax = new Vector2(1, 1); title.pivot = new Vector2(0, 1);
+            title.offsetMin = new Vector2(textL, -58); title.offsetMax = new Vector2(-(rightW + 24), -12);
+            UI.HLayout(title, 14, 0, TextAnchor.MiddleLeft);
+            var n = UI.Text(title, name + "   <size=20><color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">" + meta + "</color></size>", 30, UI.Gold, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            n.horizontalOverflow = HorizontalWrapMode.Overflow;
+            UI.Size(n, n.preferredWidth + 4f, 46);
+            if (reachChip)
             {
-                var cr = UI.Node("Chips", card.transform);
-                cr.anchorMin = new Vector2(0, 0); cr.anchorMax = new Vector2(1, 0); cr.pivot = new Vector2(0, 0);
-                cr.offsetMin = new Vector2(112, 12); cr.offsetMax = new Vector2(-(rightW + 24), 46);
-                UI.HLayout(cr, 8, 0, TextAnchor.MiddleLeft);
-                if (reachChip)
-                {
-                    string rl = (k == MoveKind.Attack ? c.attackReach.ToString() : "") + (row != RowAttack.None ? (k == MoveKind.Attack ? " · " : "") + row : "");
-                    var reach = c.attackReach; var rw = row;
-                    HeroInfoPopups.Tappable(UI.Tag(cr, rl), rl, () => HeroInfoPopups.ShowReach(reach, rw));
-                }
-                foreach (var st in statuses) { var sn = st; HeroInfoPopups.Tappable(UI.Tag(cr, sn, UI.Mute), sn, () => HeroInfoPopups.ShowStatus(sn)); }
+                string rl = (k == MoveKind.Attack ? c.attackReach.ToString() : "") + (row != RowAttack.None ? (k == MoveKind.Attack ? " · " : "") + row : "");
+                var reach = c.attackReach; var rw = row;
+                HeroInfoPopups.Tappable(UI.Tag(title, rl), rl, () => HeroInfoPopups.ShowReach(reach, rw));
             }
+            foreach (var st in statuses) { var sn = st; HeroInfoPopups.Tappable(UI.Tag(title, sn, UI.Mute), sn, () => HeroInfoPopups.ShowStatus(sn)); }
+            var d = UI.Text(card.transform, desc + (k != MoveKind.Attack && lv > 1 ? "  <color=#35c48d>Power ×" + mul.ToString("0.00") + " from level.</color>" : ""), 21, UI.Ink, TextAnchor.UpperLeft);
+            UI.Fill(d.rectTransform, textL, 64, rightW + 24, 14);   // Fill is left, top, right, bottom: under the title line, full height
+            d.resizeTextForBestFit = true; d.resizeTextMinSize = 16; d.resizeTextMaxSize = 22;
+
             // the right column: the Level up button, its cost just under it
             var col = UI.Node("Right", card.transform);
             UI.Place(col, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-22, 0), new Vector2(rightW, 90));
