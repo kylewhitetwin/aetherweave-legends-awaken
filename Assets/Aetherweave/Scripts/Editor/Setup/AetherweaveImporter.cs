@@ -211,7 +211,7 @@ namespace Aetherweave.EditorTools
             }
             if (path.StartsWith(Lodge2DRoot))
             {
-                // a district map is one big painting drawn as a texture: sharp up to 4096, mipmapped so it stays smooth
+                // a district map (and an outing backdrop, Lodge2D/Scenes) is one big painting drawn as a texture: sharp up to 4096, mipmapped so it stays smooth
                 // when the phone shows it smaller
                 ti.textureType = TextureImporterType.Default;
                 ti.mipmapEnabled = true;

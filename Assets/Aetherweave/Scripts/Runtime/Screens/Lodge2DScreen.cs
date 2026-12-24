@@ -408,7 +408,7 @@ namespace Aetherweave
             UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
         }
 
-        RectTransform scene; Image sceneBg; Text sceneName, sceneText, placeTitle; RawImage sceneFace, sceneBody; RectTransform sceneChoices;
+        RectTransform scene; Image sceneBg; RawImage sceneBack; Text sceneName, sceneText, placeTitle; RawImage sceneFace, sceneBody; RectTransform sceneChoices;
         bool advance; int pickMade;
 
         void BuildSceneUI()
@@ -417,6 +417,10 @@ namespace Aetherweave
             sceneBg = UI.Image(scene, new Color(0, 0, 0, 0), UI.White, "Dark");
             UI.Fill(sceneBg.rectTransform);
             UI.Click(sceneBg, () => advance = true, false);
+            // the place's painted backdrop (Muse, Resources/Lodge2D/Scenes), over the dark, under him
+            sceneBack = UI.Node("Backdrop", scene).gameObject.AddComponent<RawImage>();
+            sceneBack.raycastTarget = false; UI.Fill(sceneBack.rectTransform);
+            sceneBack.enabled = false;
             // the hero, full height, facing you from the right
             sceneBody = UI.Node("Hero", scene).gameObject.AddComponent<RawImage>();
             sceneBody.raycastTarget = false;
@@ -458,12 +462,22 @@ namespace Aetherweave
             if (scene == null) BuildSceneUI();
             scene.gameObject.SetActive(true); scene.SetAsLastSibling();
             SetBoxVisible(false);
-            sceneBody.enabled = false;
+            sceneBody.enabled = false; sceneBack.enabled = false;
             placeTitle.text = o.place + "\n<size=26><color=#" + ColorUtility.ToHtmlStringRGB(UI.Mute) + ">With " + a.c.ShortName + "</color></size>";
             placeTitle.enabled = true;
             yield return Fade(0f, 0.96f, 0.5f);
             yield return new WaitForSecondsRealtime(1.3f);
             placeTitle.enabled = false;
+            // the place's backdrop when Muse has painted it: it fades in over the dark; night outings at any-time places
+            // are dimmed blue (the backdrops are painted in their outing's own light)
+            var back = Resources.Load<Texture2D>("Lodge2D/Scenes/" + PlaceKey(o.place));
+            if (back != null)
+            {
+                sceneBack.texture = back; sceneBack.enabled = true;
+                int hr = DateTime.Now.Hour; bool dark = hr >= 20 || hr < 5;
+                for (float t = 0; t < 1f; t += Time.unscaledDeltaTime / 0.5f) { sceneBack.color = new Color(1, 1, 1, t) * (dark ? new Color(0.55f, 0.6f, 0.85f, 1f) : Color.white); yield return null; }
+                sceneBack.color = dark ? new Color(0.55f, 0.6f, 0.85f, 1f) : Color.white;
+            }
             // his full-height side picture, facing left toward you; his portrait when he has none
             var side = Resources.Load<Sprite>("Sides/" + Game.Card(a.c.id) + "_full_l");
             var pic = side != null ? side : a.c.GetPortrait(Game.Owned(a.c.id) != null ? Game.Owned(a.c.id).costume : 0);
@@ -507,11 +521,22 @@ namespace Aetherweave
             Game.Commit();
             AudioManager.I.Sfx(up ? "buff" : "heart");
             GameRoot.I.Toast("+" + LodgeCityScreen.InviteBondGain + " bond with " + a.c.ShortName + (up ? ". Bond rose to " + Game.Owned(a.c.id).bond + "! New stories may be open." : ""));
-            SetBoxVisible(false); sceneBody.enabled = false;
+            SetBoxVisible(false); sceneBody.enabled = false; sceneBack.enabled = false;
             yield return Fade(0.82f, 0f, 0.5f);
             if (scene != null) scene.gameObject.SetActive(false);
             inviteCache.Clear();
             inScene = false;
+        }
+
+        /// <summary>A place's backdrop file name: "Pip's Loft" is pips_loft, "The Great Ball Court" great_ball_court.</summary>
+        public static string PlaceKey(string place)
+        {
+            var sb = new System.Text.StringBuilder();
+            foreach (char ch in place.ToLowerInvariant())
+                if (char.IsLetterOrDigit(ch)) sb.Append(ch);
+                else if (ch == ' ' || ch == '-') { if (sb.Length > 0 && sb[sb.Length - 1] != '_') sb.Append('_'); }
+            var k = sb.ToString().Trim('_');
+            return k.StartsWith("the_") ? k.Substring(4) : k;
         }
 
         IEnumerator TypeLine(string text)
