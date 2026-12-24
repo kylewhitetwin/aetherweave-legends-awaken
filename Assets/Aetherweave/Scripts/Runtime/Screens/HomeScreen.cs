@@ -737,10 +737,10 @@ namespace Aetherweave
 
         void SpawnHeart(int i)
         {
-            var hrt = UI.Image(companionRt.parent, UI.Pink, UI.Heart, "Heart");
+            var hrt = UI.Image(companionRt.parent, UI.PopHeartColor(1f), UI.PopHeart ?? UI.Heart, "Heart"); hrt.preserveAspect = true;
             var start = tapAt + new Vector2(UnityEngine.Random.Range(-50f, 50f), UnityEngine.Random.Range(-20f, 30f));   // from where you tapped
             hrt.rectTransform.anchorMin = hrt.rectTransform.anchorMax = companionRt.anchorMin;
-            hrt.rectTransform.sizeDelta = new Vector2(44, 44);
+            hrt.rectTransform.sizeDelta = UI.PopHeart != null ? new Vector2(54, 54) : new Vector2(44, 44);
             hrt.rectTransform.anchoredPosition = start;
             float delay = i * 0.12f;
             UI.Tween(1.1f + delay, t =>
@@ -748,7 +748,7 @@ namespace Aetherweave
                 if (hrt == null) return;
                 float k = Mathf.Clamp01((t * (1.1f + delay) - delay) / 1.1f);
                 hrt.rectTransform.anchoredPosition = start + new Vector2(0, 160 * k);
-                hrt.color = new Color(UI.Pink.r, UI.Pink.g, UI.Pink.b, k <= 0 ? 0 : 1 - k);
+                hrt.color = UI.PopHeartColor(k <= 0 ? 0 : 1 - k);
                 hrt.transform.localScale = Vector3.one * (1 + 0.4f * k);
             }, () => { if (hrt != null) UnityEngine.Object.Destroy(hrt.gameObject); });
         }

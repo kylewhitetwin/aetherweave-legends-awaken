@@ -312,10 +312,10 @@ namespace Aetherweave
 
         void SpawnHeart(int i, float size)
         {
-            var hrt = UI.Image(artRt.parent, UI.Pink, UI.Heart, "Heart");
+            var hrt = UI.Image(artRt.parent, UI.PopHeartColor(1f), UI.PopHeart ?? UI.Heart, "Heart"); hrt.preserveAspect = true;
             var start = new Vector2(UnityEngine.Random.Range(-220f, 220f), 460 + UnityEngine.Random.Range(-80f, 80f));
             hrt.rectTransform.anchorMin = hrt.rectTransform.anchorMax = new Vector2(0.5f, 0);
-            hrt.rectTransform.sizeDelta = new Vector2(48, 48) * size;
+            hrt.rectTransform.sizeDelta = new Vector2(48, 48) * size * (UI.PopHeart != null ? 1.15f : 1f);
             hrt.rectTransform.anchoredPosition = start;
             float delay = i * 0.08f;
             UI.Tween(1.2f + delay, t =>
@@ -323,7 +323,7 @@ namespace Aetherweave
                 if (hrt == null) return;
                 float k = Mathf.Clamp01((t * (1.2f + delay) - delay) / 1.2f);
                 hrt.rectTransform.anchoredPosition = start + new Vector2(Mathf.Sin(k * 6 + i) * 20, 200 * k);
-                hrt.color = new Color(UI.Pink.r, UI.Pink.g, UI.Pink.b, k <= 0 ? 0 : 1 - k);
+                hrt.color = UI.PopHeartColor(k <= 0 ? 0 : 1 - k);
                 hrt.transform.localScale = Vector3.one * (0.6f + 0.7f * UI.EaseOut(k));
             }, () => { if (hrt != null) UnityEngine.Object.Destroy(hrt.gameObject); });
         }

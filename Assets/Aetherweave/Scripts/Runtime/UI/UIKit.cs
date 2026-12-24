@@ -827,6 +827,13 @@ namespace Aetherweave
 
         /// <summary>Owner, 23 Dec: a name tag on the bubble's top-left edge, wide enough for the whole name. Muse's
         /// Rail/bubble_nametag when it's there, else a red cloth tab with a gold rim.</summary>
+        [AutoStaticsCleanup] static Sprite popHeart; [AutoStaticsCleanup] static bool popHeartLooked;
+        /// <summary>The heart that floats up when you tap a hero (owner, 23 Dec): Muse's painted badge heart
+        /// (Resources/Rail/nav_interact_small), else null and the callers use the plain pink one.</summary>
+        public static Sprite PopHeart { get { if (!popHeartLooked) { popHeartLooked = true; popHeart = Resources.Load<Sprite>("Rail/nav_interact_small"); } return popHeart; } }
+        /// <summary>The floating heart's colour at a given fade: white over Muse's painted heart, pink over the plain one.</summary>
+        public static Color PopHeartColor(float alpha) { var c = PopHeart != null ? Color.white : Pink; c.a = alpha; return c; }
+
         public static Text NameTag(Image bubble, string name, int fontSize = 21)
         {
             var tag = Image(bubble.transform, Color.white, Pill, "NameTag");
