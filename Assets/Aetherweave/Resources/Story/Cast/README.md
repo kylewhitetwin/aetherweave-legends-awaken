@@ -17,7 +17,9 @@ In now (owner-approved NPC package, 20 Dec 2026; imported by `Tools/art/npc_cast
 | aldent | Lord Aldent, the bull (write the speaker as "Aldent") | full + 8 busts |
 | neli | Neli, the interpreter, mockingbird. **Pending: the art draws her as female; owner to decide whether she stays female and whether she becomes playable (24 Dec)** | full + 8 busts |
 | priest | Temple priest, spoonbill | full + neutral |
-| coralgate_lord | Lord of Coralgate, sea turtle: named **Lord Atlaco**, lord of Chalchapan (owner, 24 Dec) | full + neutral |
+| coralgate_lord | Lord of Coralgate, sea turtle: named **Lord Atlaco**, lord of Chalchapan (owner, 24 Dec) | full + all 8 expressions (7 added 24 Dec, aligned to the neutral) |
+| cacamatl | Lord Cacamatl of Tetzcatlan, axolotl (wild-type olive, burgundy gill fronds; not Ollin) | full + all 8 expressions (24 Dec) |
+| maxixcatl | Lord Maxixcatl of Tlaxcatlan, sloth, wears the Maize Crown | full + all 8 expressions (24 Dec) |
 | runner | The prologue's runner: Tavi Fleetfoot before he joins (a mouse since 23 Dec; the rabbit art is retired) | full + 8 busts |
 | stallholder | The stage 1-1 stallholder: Renzo Maiz before he joins | full + neutral |
 
