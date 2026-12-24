@@ -530,6 +530,7 @@ namespace Aetherweave
                 bool on = kv.Key == group;
                 var look = kv.Value.GetComponent<PressedLook>();
                 if (look != null && look.On != on) look.Apply(on);
+                var railArt = kv.Value.GetComponent<RailTabArt>(); if (railArt != null) railArt.Set(on);   // Muse's picked frame
                 if (kv.Key == ScreenId.Account || kv.Key == ScreenId.Home) continue;
                 var txt = kv.Value.GetComponentsInChildren<Text>(true);
                 if (txt.Length == 0) continue;

@@ -29,6 +29,8 @@ namespace Aetherweave.EditorTools
         public const string FarmRoot = "Assets/Aetherweave/Resources/Farm";
         /// <summary>Muse's battle-screen art for the HD-2D Battle Stage (hud_*.png): sprites, up to 1024.</summary>
         public const string HudRoot = "Assets/Aetherweave/Resources/BattleHud";
+        /// <summary>Muse's side-rail art (Layout Beta menu, rail_*.png): sprites, up to 2048.</summary>
+        public const string RailRoot = "Assets/Aetherweave/Resources/Rail";
 
         /// <summary>The heroes' recorded voice lines (Voice/Lines/<hero>/<hero>_<kind>.mp3), loaded one at a time by Core/VoiceLines.cs.</summary>
         /// <summary>The heroes' side profiles (Resources/Sides/&lt;hero&gt;_{full,bust}_{l,r}.png; Tools/art/side_import.py).</summary>
@@ -158,7 +160,7 @@ namespace Aetherweave.EditorTools
                 AndroidAstc(st, AndroidBlock(assetPath));
                 return;
             }
-            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(CostumeRoot) && !assetPath.StartsWith(CitizenRoot) && !assetPath.StartsWith(SideRoot) && !assetPath.StartsWith(FarmRoot) && !assetPath.StartsWith(HudRoot)) return;
+            if (!assetPath.StartsWith(ArtRoot) && !assetPath.StartsWith(GalleryRoot) && !assetPath.StartsWith(CastRoot) && !assetPath.StartsWith(CostumeRoot) && !assetPath.StartsWith(CitizenRoot) && !assetPath.StartsWith(SideRoot) && !assetPath.StartsWith(FarmRoot) && !assetPath.StartsWith(HudRoot) && !assetPath.StartsWith(RailRoot)) return;
             var ti = (TextureImporter)assetImporter;
             ApplySettings(ti, assetPath);
         }
@@ -259,7 +261,7 @@ namespace Aetherweave.EditorTools
         [MenuItem("Aetherweave/Android/Reapply Art Import Settings")]
         public static void ReapplyArtSettings()
         {
-            var roots = new[] { ArtRoot, GalleryRoot, CastRoot, CostumeRoot, CitizenRoot, SideRoot, FarmRoot, HudRoot, SpriteRoot, PrivateSpriteRoot, CityTexRoot }.Where(AssetDatabase.IsValidFolder).ToArray();
+            var roots = new[] { ArtRoot, GalleryRoot, CastRoot, CostumeRoot, CitizenRoot, SideRoot, FarmRoot, HudRoot, RailRoot, SpriteRoot, PrivateSpriteRoot, CityTexRoot }.Where(AssetDatabase.IsValidFolder).ToArray();
             var guids = AssetDatabase.FindAssets("t:Texture2D", roots);
             var stale = new System.Collections.Generic.List<string>();
             foreach (var g in guids)

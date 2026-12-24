@@ -68,6 +68,25 @@ namespace Aetherweave
             Toast(on ? "Layout Beta on: the side rail" : "Layout Beta off: the top bar");
         }
 
+        // ---- Muse's rail art (owner, 23 Dec: "this menu needs more style"), Resources/Rail/rail_*.png; any file not there
+        // yet keeps the drawn look
+        static Sprite RailArt(string name) { return Resources.Load<Sprite>("Rail/" + name); }
+
+        /// <summary>Gives a rail tile Muse's carved frame (off and picked), in place of the drawn gradient and trim.</summary>
+        static void SkinTab(Button b, string off, string on)
+        {
+            var offArt = RailArt(off);
+            if (offArt == null) return;
+            var img = b.GetComponent<Image>();
+            var g = b.GetComponent<UIGradient>();
+            if (g != null) Object.DestroyImmediate(g);
+            var tr = b.transform.Find(UI.TrimName);
+            if (tr != null) tr.gameObject.SetActive(false);
+            img.sprite = offArt; img.type = Image.Type.Simple; img.color = Color.white;
+            var ra = b.gameObject.AddComponent<RailTabArt>();
+            ra.img = img; ra.off = offArt; ra.on = RailArt(on) ?? RailArt("rail_tab_on") ?? offArt;
+        }
+
         void BuildSideRail()
         {
             bool phone = UI.Phone;
@@ -78,9 +97,15 @@ namespace Aetherweave
             // the frieze stood up: carved stone, darker toward its foot, a gold edge toward the screen
             var bg = UI.Image(topBar, Color.white, UI.StoneTile != null ? UI.StoneTile : UI.TopBar != null ? UI.TopBar : UI.White, "Rail");
             UI.Fill(bg.rectTransform);
-            var gr = bg.gameObject.AddComponent<UIGradient>();
-            gr.top = new Color(0.86f, 0.82f, 0.78f, 1f); gr.bottom = new Color(0.58f, 0.54f, 0.5f, 1f);
+            var railBg = RailArt("rail_bg");
+            if (railBg != null) bg.sprite = railBg;   // Muse's carved column (its gold edge drawn in)
+            else
+            {
+                var gr = bg.gameObject.AddComponent<UIGradient>();
+                gr.top = new Color(0.86f, 0.82f, 0.78f, 1f); gr.bottom = new Color(0.58f, 0.54f, 0.5f, 1f);
+            }
             var edge = UI.Image(topBar, UI.Gold, UI.White, "Edge"); edge.raycastTarget = false;
+            if (railBg != null) edge.enabled = false;
             UI.Place(edge.rectTransform, new Vector2(1, 0), new Vector2(1, 0.5f), Vector2.zero, new Vector2(phone ? 5 : 4, 0));
             edge.rectTransform.anchorMax = new Vector2(1, 1); edge.rectTransform.sizeDelta = new Vector2(phone ? 5 : 4, 0);
 
@@ -93,8 +118,17 @@ namespace Aetherweave
             // the player: his companion's face in a gold ring (name and level are in the Account screen)
             var chip = UI.Button(col, null, () => NavTap(ScreenId.Account), BtnStyle.Dark);
             UI.Size(chip, tile, tileH);
+            SkinTab(chip, "rail_tab", "rail_tab_on");
             float rs = tileH - 12;
             var ring = UI.Image(chip.transform, UI.Gold, UI.Circle, "Ring");
+            var ringArt = RailArt("rail_avatar_ring");
+            if (ringArt != null)
+            {
+                // the carved ring sits over the face
+                var over = UI.Image(chip.transform, Color.white, ringArt, "RingArt");
+                over.raycastTarget = false; over.preserveAspect = true;
+                UI.Place(over.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(rs + 14, rs + 14));
+            }
             UI.Place(ring.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(rs, rs));
             var avMask = UI.Image(ring.transform, Color.white, UI.Circle, "Mask");
             UI.Fill(avMask.rectTransform, 3, 3, 3, 3);
@@ -110,6 +144,7 @@ namespace Aetherweave
             // Home, then the six tabs, as in the bar
             var home = UI.Button(col, "Home", () => NavTap(ScreenId.Home), BtnStyle.Ghost, NavLabelSize);
             UI.Size(home, tile, tileH);
+            SkinTab(home, "rail_tab", "rail_tab_on");
             StackLabel(home, Game.DB != null ? Game.DB.MenuIcon("home") : null, phone);
             home.gameObject.AddComponent<PressedLook>();
             navButtons[ScreenId.Home] = home;
@@ -122,6 +157,7 @@ namespace Aetherweave
                 var style = sid == ScreenId.Events ? BtnStyle.Banner : sid == ScreenId.Summon ? BtnStyle.Teal : BtnStyle.Ghost;
                 var b = UI.Button(col, sid == ScreenId.Shop ? "Market" : sid == ScreenId.Campaign ? "Story" : sid.ToString(), () => NavTap(sid), style, NavLabelSize);
                 UI.Size(b, tile, tileH);
+                if (sid == ScreenId.Summon) SkinTab(b, "rail_tab_summon", "rail_tab_summon_on"); else SkinTab(b, "rail_tab", "rail_tab_on");
                 StackLabel(b, Game.DB != null ? Game.DB.MenuIcon(icons[n]) : null, phone);
                 b.gameObject.AddComponent<PressedLook>();
                 navButtons[sid] = b;
@@ -139,6 +175,7 @@ namespace Aetherweave
             // settings at the foot
             var gear = UI.Button(col, null, ShowSettings, BtnStyle.Dark);
             UI.Size(gear, tile, phone ? 90 : 62);
+            SkinTab(gear, "rail_tab", "rail_tab");
             if (UI.SettingsIcon != null)
             {
                 var gi = UI.Image(gear.transform, Color.white, UI.SettingsIcon, "Gear"); gi.preserveAspect = true;
@@ -192,5 +229,13 @@ namespace Aetherweave
             gdBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (Game.Save.gold > 99999) Toast("Gold  " + Game.Save.gold.ToString("N0")); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
             LongPress.Add(goldSeg, () => ItemInfo.ShowCurrency("Gold", UI.GoldIcon, Game.Save.gold.ToString("N0")));
         }
+    }
+
+    /// <summary>A rail tile's two painted frames (Muse): swapped when its tab is the one you're on.</summary>
+    public class RailTabArt : MonoBehaviour
+    {
+        public Image img;
+        public Sprite off, on;
+        public void Set(bool picked) { if (img != null) img.sprite = picked && on != null ? on : off; }
     }
 }
