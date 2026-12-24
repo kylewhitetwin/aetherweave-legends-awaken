@@ -107,7 +107,10 @@ namespace Aetherweave
                 var keeper = UI.FadedArt(col, who.portrait, Color.white);
                 UI.Place(keeper.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, -10), new Vector2(440, 440));
                 keeper.raycastTarget = true;
-                UI.Click(keeper, () => SayLine(cfg), false);
+                var hop = keeper.gameObject.AddComponent<HappyHop>();
+                UI.Click(keeper, () => { SayLine(cfg); hop.Hop(22f); }, false);
+                // owner, 23 Dec: a happy hop when you buy something (the screen rebuilds after a purchase, so it plays on the new one)
+                if (hopNext) { hopNext = false; hop.Hop(36f); }
             }
             var bub = UI.Image(col, new Color32(255, 248, 234, 255), UI.ParchmentTablet, "Bubble");
             UI.Place(bub.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 444), new Vector2(430, 110));
@@ -122,6 +125,7 @@ namespace Aetherweave
         }
 
         [AutoStaticsCleanup] static string pendingLine;
+        [AutoStaticsCleanup] static bool hopNext;
 
         /// <summary>The hero running the open counter: its own keeper, else the main shopkeeper.</summary>
         CharacterData KeeperOf(ShopConfig cfg)
@@ -192,9 +196,9 @@ namespace Aetherweave
             if (section == ShopSection.Tianguis)
             {
                 UI.Size(UI.Text(content, "Sell crops", 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold), -1, 48);
-                FarmUI.SellRows(content, Color.white, Rebuild);
+                FarmUI.SellRows(content, Color.white, () => { hopNext = true; Rebuild(); });
                 UI.Size(UI.Text(content, "Buy seeds", 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold), -1, 48);
-                FarmUI.BuySeedRows(content, Color.white, Rebuild);
+                FarmUI.BuySeedRows(content, Color.white, () => { hopNext = true; Rebuild(); });
                 return;
             }
             if (list.Count == 0)
@@ -241,6 +245,7 @@ namespace Aetherweave
                     AudioManager.I.Sfx("coin");
                     GameRoot.I.Toast(got);
                     GameRoot.I.RefreshTopBar();
+                    hopNext = true;
                     Rebuild();
                 }, Ascension.CanTrade(t) ? BtnStyle.Gold : BtnStyle.Dark, 24);
                 UI.Size(b, 200, 60);
@@ -360,6 +365,7 @@ namespace Aetherweave
             var cfg = Game.DB.shop;
             var thanks = LinesOf(cfg, true);
             pendingLine = thanks != null && thanks.Count > 0 ? thanks[UnityEngine.Random.Range(0, thanks.Count)] : "Pleasure doing business.";
+            hopNext = true;
             Rebuild();
         }
     }
