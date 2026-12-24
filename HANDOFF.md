@@ -640,7 +640,7 @@ Sweep (owner, 21 Dec, "look for bugs and tighten"): dates written and read in in
 - 23 Dec: shop keeper uses his home cut-out (HomeCutouts) when there is one, and his pleased face swaps in for 1.6 s with each hop (HappyHop.face/body); HomeScreen.CutoutArt is internal now.
 - 23 Dec: Pizo's new side profiles (owner's sheet); busts cropped at his belt line (the trident hung below it) so he sits on the mini card's name strip instead of floating.
 - 23 Dec: hero page tabs 186 wide (were 156): "Costumes" no longer wraps.
-- 23 Dec: Skills tab move cards: thin trim, name + kind/level on one line, description full width, chips / Level up / cost stacked on the right (150 tall). Hero page 3- and 5-star frames: stars 44 px, outlined, centred inside the nameplate (y 0.137).
+- 23 Dec: Skills tab move cards: thin trim, name + kind/level on one line, description full width, chips / Level up / cost stacked on the right (160 tall; description fixed under the name). Hero page 3- and 5-star frames: stars 44 px, outlined, centred inside the nameplate (y 0.137).
 - 23 Dec: hero list cards: plate stars 19 px (were 13), outlined, right of the level; level text 16.
 - 23 Dec: hero list plate (mock-up B): first names (ShortName) at 18, Lv 15, stars 22 outlined.
 - 23 Dec: Lodge hero panel (InteractScreens) starts under the currency pill (PillClear): the Lodge/arrow buttons were covered.

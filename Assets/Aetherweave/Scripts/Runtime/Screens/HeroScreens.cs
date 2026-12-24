@@ -867,7 +867,7 @@ namespace Aetherweave
             float mul = cfg.MoveMultiplier(k, lv);
             var card = UI.Panel(p, null, false);
             UI.Trim(card, UI.Sandstone, true);
-            const float cardH = 150f, rightW = 320f;
+            const float cardH = 160f, rightW = 320f;
             UI.Size(card, -1, cardH);
             var row = k == MoveKind.Attack ? c.attackRow : k == MoveKind.Skill ? c.skillRow : c.ultRow;
             var statuses = HeroInfoPopups.StatusesIn(desc);
@@ -884,12 +884,12 @@ namespace Aetherweave
             n.rectTransform.offsetMin = new Vector2(112, -54); n.rectTransform.offsetMax = new Vector2(-(rightW + 24), -14);
             n.resizeTextForBestFit = true; n.resizeTextMinSize = 18; n.resizeTextMaxSize = 30;
             var d = UI.Text(card.transform, desc + (k != MoveKind.Attack && lv > 1 ? "  <color=#35c48d>Power ×" + mul.ToString("0.00") + " from level.</color>" : ""), 21, UI.Ink, TextAnchor.UpperLeft);
-            UI.Fill(d.rectTransform, 112, 12, rightW + 24, 58);
+            UI.Fill(d.rectTransform, 112, 60, rightW + 24, 14);   // Fill is left, top, right, bottom: under the name line
             d.resizeTextForBestFit = true; d.resizeTextMinSize = 16; d.resizeTextMaxSize = 21;
 
             // the right column: chips on top, then the button, then what it costs
             var col = UI.Node("Right", card.transform);
-            UI.Place(col, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(rightW, cardH - 24));
+            UI.Place(col, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-22, 0), new Vector2(rightW, cardH - 32));
             if (reachChip || statuses.Count > 0)
             {
                 var cr = UI.Node("Chips", col);
