@@ -10,7 +10,7 @@ namespace Aetherweave
     public class HomeScreen : GameScreen
     {
         /// <summary>Owner, 23 Dec: "make home notifications bigger": the red gem dots on the home buttons (were 22, arrow 18).</summary>
-        internal const float HomeDot = 32f;
+        internal const float HomeDot = 26f;   // the flat dot (option B) reads smaller than the old ruby
         RawImage companionArt;
         RectTransform companionRt;
         Text bubbleText, bubbleName;
