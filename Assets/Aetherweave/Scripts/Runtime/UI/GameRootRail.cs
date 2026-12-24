@@ -179,10 +179,10 @@ namespace Aetherweave
                 if (sid == ScreenId.Heroes)
                 {
                     heroesDot = UI.Image(b.transform, UI.Red, UI.Circle, "Dot");
-                    UI.Place(heroesDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-12, -10), new Vector2(16, 16));
+                    UI.Place(heroesDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-14, -12), new Vector2(26, 26));   // owner, 23 Dec: bigger (was 16)
                     UI.Badge(heroesDot, false);
                     interactDot = UI.Image(b.transform, UI.Pink, UI.Heart, "Heart");
-                    UI.Place(interactDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-34, -10), new Vector2(18, 18));
+                    UI.Place(interactDot.rectTransform, new Vector2(1, 1), new Vector2(0.5f, 0.5f), new Vector2(-46, -12), new Vector2(28, 28));   // owner, 23 Dec: bigger (was 18)
                     UI.Badge(interactDot, true);
                 }
             }

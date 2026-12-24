@@ -9,6 +9,8 @@ namespace Aetherweave
     /// <summary>Home: key art, a companion hero who greets and reacts to taps, and the main menu.</summary>
     public class HomeScreen : GameScreen
     {
+        /// <summary>Owner, 23 Dec: "make home notifications bigger": the red gem dots on the home buttons (were 22, arrow 18).</summary>
+        internal const float HomeDot = 32f;
         RawImage companionArt;
         RectTransform companionRt;
         Text bubbleText, bubbleName;
@@ -65,7 +67,7 @@ namespace Aetherweave
         {
             if (!Unlocks.Has(Feature.Farm) && !TestMode.On) return null;
             var b = RoundIcon(parent, "farm", "Farm", () => GameRoot.I.Navigate(ScreenId.Farm), Farm.Art("ui_farm"));
-            if (Farm.ReadyCount() > 0) Relic.GemDot(b.transform);
+            if (Farm.ReadyCount() > 0) Relic.GemDot(b.transform, HomeDot);
             return b;
         }
 
@@ -96,10 +98,10 @@ namespace Aetherweave
             if (codexIcon == null) codexIcon = Game.DB.MenuIcon("codex");
             if (codexIcon == null) codexIcon = Game.DB.MenuIcon("nav_campaign");   // the Path's icon until Muse paints the book
             var cx = RoundIcon(corner, "codex", "Codex", CodexUI.Show, codexIcon);
-            if (CodexUI.AnyDot) { Relic.GemDot(cx.transform); anyDot = true; }
+            if (CodexUI.AnyDot) { Relic.GemDot(cx.transform, HomeDot); anyDot = true; }
             buttons.Add(cx.GetComponent<RectTransform>());
             var mail = RoundIcon(corner, "mail", "Mail", MailUI.Show);
-            if (MailSys.Waiting > 0) { Relic.GemDot(mail.transform); anyDot = true; }
+            if (MailSys.Waiting > 0) { Relic.GemDot(mail.transform, HomeDot); anyDot = true; }
             buttons.Add(mail.GetComponent<RectTransform>());
             var farm = FarmIcon(corner);
             if (farm != null) { buttons.Add(farm.GetComponent<RectTransform>()); anyDot |= Farm.ReadyCount() > 0; }
@@ -111,7 +113,7 @@ namespace Aetherweave
             var chev = UI.Image(arrow.transform, UI.Gold, UI.CtlNext != null ? UI.CtlNext : UI.Triangle, "Chevron");
             chev.preserveAspect = true; chev.raycastTarget = false;
             UI.Place(chev.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(30, 30));
-            var arrowDot = Relic.GemDot(arrow.transform, 18f);
+            var arrowDot = Relic.GemDot(arrow.transform, HomeDot);
             if (HomeBanner.HasArt)
             {
                 // owner, 23 Dec: the column hangs as a red banner that rolls out under a gold rod (Muse's art in Resources/Rail)
@@ -502,11 +504,11 @@ namespace Aetherweave
             if (codexIcon == null) codexIcon = Game.DB.MenuIcon("codex");
             if (codexIcon == null) codexIcon = Game.DB.MenuIcon("nav_campaign");
             var cx = RoundIcon(host, "codex", "Codex", CodexUI.Show, codexIcon);
-            if (CodexUI.AnyDot) { Relic.GemDot(cx.transform); anyDot = true; }
+            if (CodexUI.AnyDot) { Relic.GemDot(cx.transform, HomeDot); anyDot = true; }
             items.Add(cx.GetComponent<RectTransform>());
 
             var mail = RoundIcon(host, "mail", "Mail", MailUI.Show);
-            if (MailSys.Waiting > 0) { Relic.GemDot(mail.transform); anyDot = true; }
+            if (MailSys.Waiting > 0) { Relic.GemDot(mail.transform, HomeDot); anyDot = true; }
             items.Add(mail.GetComponent<RectTransform>());
 
             var ev = RoundIcon(host, "nav_events", "Events", () => GameRoot.I.Navigate(ScreenId.Events));
@@ -520,7 +522,7 @@ namespace Aetherweave
             var knob = UI.Button(host, null, null, BtnStyle.Dark);
             var chev = UI.Image(knob.transform, Color.white, UI.CtlNext != null ? UI.CtlNext : UI.Triangle, "Chevron");
             chev.preserveAspect = true; chev.raycastTarget = false;
-            var dot = Relic.GemDot(knob.transform, 18f);
+            var dot = Relic.GemDot(knob.transform, HomeDot);
             var bn = host.gameObject.AddComponent<CardBanners>();
             bn.Setup(root, items, knob.GetComponent<RectTransform>(), chev.rectTransform, dot, anyDot);
             knob.onClick.AddListener(bn.Toggle);

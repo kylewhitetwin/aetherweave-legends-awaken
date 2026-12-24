@@ -652,3 +652,4 @@ Sweep (owner, 21 Dec, "look for bugs and tighten"): dates written and read in in
 - 23 Dec: Muse's painted Heroes and Build Team tab icons (Rail/nav_heroes, nav_team) wired into HeroTabs; nav_interact_small's top fixed (the removed stone left a flat patch and a gap in the rim: now a plain gold boss).
 - 23 Dec: the hearts that float up when you tap a hero (home, Interact) use Muse's painted badge heart (UI.PopHeart = Rail/nav_interact_small), else the pink one.
 - 23 Dec: 3D Lodge talk hearts use Muse's painted heart (UI.PopHeart), white tint, nearly upright.
+- 23 Dec: home notifications bigger: home button gem dots 32 (HomeScreen.HomeDot; were 22, arrow 18), rail Heroes dot 26 and visit heart 28 (were 16/18).
