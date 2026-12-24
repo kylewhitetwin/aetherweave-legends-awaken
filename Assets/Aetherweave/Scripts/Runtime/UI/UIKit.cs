@@ -76,6 +76,10 @@ namespace Aetherweave
         [AutoStaticsCleanup] public static Sprite Rounded, RoundedSmall, Pill, Circle, Soft, Ring, Star, Heart, Diamond, White, Shield, Hexagon, HexRing, Triangle;
         /// <summary>Stepped outline rings matching Rounded, RoundedSmall and Pill: the carved gold trim laid over a tablet.</summary>
         [AutoStaticsCleanup] public static Sprite TrimRounded, TrimSmall, TrimPill;
+        [AutoStaticsCleanup] static Sprite TrimRoundedPlain, TrimSmallPlain, TrimPillPlain;
+        /// <summary>Owner, 23 Dec ("too gold and busy"): gold carving only on big frames and on what is picked out or
+        /// important; everyday buttons, tabs and chips wear the carving in dark bronze. Labs can switch it off to compare.</summary>
+        public static bool QuietRims = true;
         /// <summary>The plain stepped tablet with no stone texture: parchment speech bubbles and captions.</summary>
         [AutoStaticsCleanup] public static Sprite ParchmentTablet;
         public const string TrimName = "AW_Trim";
@@ -155,6 +159,7 @@ namespace Aetherweave
             TrimRounded = Slot("rim_large", TrimRounded);
             TrimSmall = Slot("rim_small", TrimSmall);
             TrimPill = Slot("rim_chip", TrimPill);
+            TrimRoundedPlain = TrimRounded; TrimSmallPlain = TrimSmall; TrimPillPlain = TrimPill;   // the thin trims, for quiet pieces
             // owner, 23 Dec: Muse's painted carved borders replace the thin tinted ones wherever they're present
             var pl = Slot("rim_large_painted", null); if (pl != null) { TrimRounded = pl; paintedRims.Add(pl); }
             var ps = Slot("rim_small_painted", null); if (ps != null) { TrimSmall = ps; paintedRims.Add(ps); }
@@ -348,6 +353,23 @@ namespace Aetherweave
             return new Color(Mathf.Lerp(1f, c.r, 0.18f), Mathf.Lerp(1f, c.g, 0.18f), Mathf.Lerp(1f, c.b, 0.18f), c.a);
         }
 
+        static bool Near(Color a, Color b) { return Mathf.Abs(a.r - b.r) + Mathf.Abs(a.g - b.g) + Mathf.Abs(a.b - b.b) < 0.06f; }
+
+        /// <summary>The colour a trim image shows for a trim colour asked of it. Thin drawn trims take it as it is. Painted
+        /// borders keep their gold, except small ones in an everyday colour (gold, sandstone, disabled), which turn dark
+        /// bronze while QuietRims is on, so gold means "big frame, important or picked out".</summary>
+        public static Color TrimColorFor(Image trim, Color c)
+        {
+            if (trim == null || !paintedRims.Contains(trim.sprite)) return c;
+            bool small = trim.sprite != TrimRounded;
+            if (QuietRims && small)
+            {
+                if (Near(c, Disabled)) return new Color(0.3f, 0.26f, 0.22f, c.a);
+                if (Near(c, Gold) || Near(c, Sandstone) || Near(c, SandstoneDark)) return new Color(0.5f, 0.4f, 0.31f, c.a);
+            }
+            return PaintedTint(c);
+        }
+
         public static Sprite TrimFor(Sprite s)
         {
             if (s == null) return null;
@@ -359,9 +381,15 @@ namespace Aetherweave
 
         /// <summary>Lays the carved stepped trim over a tablet (a child named AW_Trim, outside layouts, ignored by Clear).
         /// Calling it again just recolours the trim.</summary>
-        public static Image Trim(Image host, Color c)
+        public static Image Trim(Image host, Color c) { return Trim(host, c, false); }
+
+        /// <summary>plain: the thin drawn trim even where Muse's carved border is installed (info chips, bars, slots,
+        /// the speech box: things inside a frame shouldn't carry a frame of their own).</summary>
+        public static Image Trim(Image host, Color c, bool plain)
         {
             var sprite = TrimFor(host.sprite);
+            if (plain && QuietRims && sprite != null)
+                sprite = sprite == TrimRounded ? TrimRoundedPlain : sprite == TrimSmall ? TrimSmallPlain : sprite == TrimPill ? TrimPillPlain : sprite;
             if (sprite == null) return null;
             var existing = host.transform.Find(TrimName);
             Image trim = existing != null ? existing.GetComponent<Image>() : null;
@@ -381,7 +409,7 @@ namespace Aetherweave
                     Fill(j.rectTransform);
                 }
             }
-            trim.color = paintedRims.Contains(trim.sprite) ? PaintedTint(c) : c;
+            trim.color = TrimColorFor(trim, c);
             SelectGlow(trim, c == GoldBright);
             return trim;
         }
@@ -877,7 +905,14 @@ namespace Aetherweave
         {
             // a small stepped obsidian plaque with sandstone trim (the kit's stock/totem plaque)
             var bg = Image(parent, new Color(Obsidian.r, Obsidian.g, Obsidian.b, 0.92f), Pill, "Tag");
-            Trim(bg, SandstoneDark);
+            if (QuietRims && c.HasValue)
+            {
+                // owner, 23 Dec: a slim flat pill in its own colour (Tide blue, Healer green…), no carved frame
+                var k = c.Value;
+                bg.color = new Color(Mathf.Lerp(Obsidian.r, k.r, 0.22f), Mathf.Lerp(Obsidian.g, k.g, 0.22f), Mathf.Lerp(Obsidian.b, k.b, 0.22f), 0.95f);
+                Trim(bg, new Color(k.r, k.g, k.b, 0.7f), true);
+            }
+            else Trim(bg, SandstoneDark, true);
             var t = Text(bg.transform, s, 18, c ?? Gold, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             Fill(t.rectTransform, 12, 0, 12, 0);
             t.horizontalOverflow = HorizontalWrapMode.Overflow;

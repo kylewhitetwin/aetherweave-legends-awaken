@@ -294,7 +294,7 @@ namespace Aetherweave
         public static Image Bar(Transform parent, float value, Color color, float height = 10)
         {
             var bg = UI.Image(parent, new Color(UI.Obsidian.r, UI.Obsidian.g, UI.Obsidian.b, 0.92f), UI.Pill, "Bar");
-            UI.Trim(bg, UI.SandstoneDark);
+            UI.Trim(bg, UI.SandstoneDark, true);   // bars keep the thin trim (owner, 23 Dec)
             var fill = UI.Image(bg.transform, color, UI.White, "Fill");
             fill.type = Image.Type.Filled;
             fill.fillMethod = Image.FillMethod.Horizontal;

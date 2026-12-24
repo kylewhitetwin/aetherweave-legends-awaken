@@ -309,7 +309,7 @@ namespace Aetherweave
             }
             for (int i = 0; i < content.Count; i++) if (content[i] != null) content[i].anchoredPosition = homes[i] + (on ? new Vector2(0, -3) : Vector2.zero);
             shade.gameObject.SetActive(on);
-            if (trim != null) { trim.color = on ? UI.GoldBright : trimColor; UI.SelectGlow(trim, on); } // the current tab is picked out in gold, with Muse's glow behind a painted border
+            if (trim != null) { trim.color = on ? UI.TrimColorFor(trim, UI.GoldBright) : trimColor; UI.SelectGlow(trim, on); } // the current tab is picked out in gold, with Muse's glow behind a painted border
         }
     }
 }

@@ -22,5 +22,13 @@ namespace Aetherweave
             if (b == null) { Debug.Log("[HomeLab] no CardBanners on screen"); return; }
             b.Toggle();
         }
+
+        [MenuItem("Aetherweave/Labs/UI: quiet rims on or off")]
+        static void QuietRims()
+        {
+            UI.QuietRims = !UI.QuietRims;
+            if (GameRoot.I != null) GameRoot.I.RefreshScreen();
+            Debug.Log("[Labs] Quiet rims " + (UI.QuietRims ? "on (bronze everyday buttons, flat chips and slots)" : "off (gold everywhere)"));
+        }
     }
 }

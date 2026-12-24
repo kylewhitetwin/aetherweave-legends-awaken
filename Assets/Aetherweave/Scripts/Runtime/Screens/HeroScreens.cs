@@ -340,7 +340,7 @@ namespace Aetherweave
             bubble.rectTransform.offsetMin = new Vector2(40, 20); bubble.rectTransform.offsetMax = new Vector2(660, -748);
             // no drop shadow: it would show through the see-through parchment as a grey cast
             UI.Tail(bubble, cream, true);   // points up at the hero
-            UI.Trim(bubble, UI.Sandstone);
+            UI.Trim(bubble, UI.Sandstone, true);   // owner, 23 Dec: the thin trim, not a second carved frame
             var who = UI.Text(bubble.transform, c.ShortName, 21, UI.BannerRed, TextAnchor.UpperLeft, true, FontStyle.Bold);
             UI.Fill(who.rectTransform, 26, 12, 26, -1);
             who.rectTransform.anchorMin = new Vector2(0, 1); who.rectTransform.offsetMin = new Vector2(26, -40);
@@ -1288,6 +1288,14 @@ namespace Aetherweave
             Button b = null;
             b = UI.Button(row, null, () => open(b.GetComponent<RectTransform>()), BtnStyle.Dark);
             UI.Size(b, -1, 104, 1);
+            if (UI.QuietRims)
+            {
+                // owner, 23 Dec: a recessed stone slot set into the panel (darker at the top, as if sunk), thin trim
+                var slot = b.GetComponent<Image>();
+                var gr = b.GetComponent<UIGradient>(); if (gr != null) { gr.top = new Color(0.05f, 0.04f, 0.035f, 1f); gr.bottom = UI.Panel2; }
+                var old = b.transform.Find(UI.TrimName); if (old != null) UnityEngine.Object.DestroyImmediate(old.gameObject);
+                UI.Trim(slot, UI.SandstoneDark, true);
+            }
             var lab = UI.Text(b.transform, label, 18, UI.Gold, TextAnchor.UpperLeft, false, FontStyle.Bold);
             UI.Place(lab.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(14, -6), new Vector2(120, 24));
             if (icon != null)
