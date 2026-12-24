@@ -273,6 +273,7 @@ namespace Aetherweave
 
         void BuildCompanion()
         {
+            reaction = null;   // a companion without a face must not keep the last one's
             var c = Game.Companion();
             if (c == null) return;
             var h = Game.Owned(c.id);
@@ -299,9 +300,15 @@ namespace Aetherweave
                 // named after the portrait (a shift form's portrait name can differ from its id), else the hero's id
                 var face = portrait != null ? Resources.Load<Sprite>("Reactions/" + portrait.name + "_pleased") : null;
                 if (face == null) face = Resources.Load<Sprite>("Reactions/" + c.id + "_pleased");
-                if (face != null)
+                // owner, 23 Dec ("no reaction face from Breno"): on the PC the faces had imported as plain textures, so the
+                // Sprite load found nothing. The cut-out view only needs the texture, so take it either way.
+                Texture2D faceTex = face == null && cut != null ? Resources.Load<Texture2D>("Reactions/" + portrait.name + "_pleased") : null;
+                if (faceTex == null && face == null && cut != null) faceTex = Resources.Load<Texture2D>("Reactions/" + c.id + "_pleased");
+                if (face != null || faceTex != null)
                 {
-                    var rx = cut != null ? CutoutArt(companionRt, face, c.GetTint(h.costume)) : UI.FadedArt(companionRt, face, c.GetTint(h.costume));
+                    RawImage rx;
+                    if (face == null) { rx = UI.Node("Art", companionRt).gameObject.AddComponent<RawImage>(); rx.texture = faceTex; rx.color = c.GetTint(h.costume); rx.raycastTarget = false; }
+                    else rx = cut != null ? CutoutArt(companionRt, face, c.GetTint(h.costume)) : UI.FadedArt(companionRt, face, c.GetTint(h.costume));
                     UI.Fill(rx.rectTransform);
                     reaction = rx.gameObject.AddComponent<CanvasGroup>();
                     reaction.alpha = 0f; reaction.blocksRaycasts = false; reaction.interactable = false;
