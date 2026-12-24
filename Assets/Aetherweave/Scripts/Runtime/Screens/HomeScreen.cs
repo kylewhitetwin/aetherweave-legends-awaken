@@ -818,14 +818,13 @@ namespace Aetherweave
             companionRt.anchoredPosition = new Vector2(sx + drift, BaseY + Mathf.Sin(t * 1.4f) * 6f + jump);
             if (reaction != null)
             {
-                // the pleased face: in fast, held, out gently
+                // the pleased face, swapped in and out (owner, 23 Dec: "look closely there is ghosting"): the face edit's outline
+                // differs from the plain picture's, so any moment with both half-visible (a cross-fade) showed a double outline.
+                // A straight swap, as gacha home screens do: face on for the reaction, plain picture hidden meanwhile.
                 reactLeft = Mathf.Max(0f, reactLeft - dt);
-                float target = reactLeft > 0.4f ? 1f : reactLeft / 0.4f;
-                reaction.alpha = Mathf.MoveTowards(reaction.alpha, target, dt * (target > reaction.alpha ? 8f : 2.5f));
-                // owner, 23 Dec ("his previous image is shown layered behind"): the face edit differs at its outline, so the
-                // plain picture showed through around it. Hide the plain one while the face is fully in (the face fades in
-                // over it, and the plain one is back before the face fades out).
-                var bt = baseTint; bt.a = reaction.alpha > 0.98f ? 0.004f : baseTint.a;   // 0.004, not 0: a fully clear picture stops catching taps
+                float want = reactLeft > 0f ? 1f : 0f;
+                if (reaction.alpha != want) reaction.alpha = want;
+                var bt = baseTint; bt.a = want > 0f ? 0.004f : baseTint.a;   // 0.004, not 0: a fully clear picture stops catching taps
                 if (companionArt.color != bt) companionArt.color = bt;
             }
             if (tipAt > 0 && t > tipAt && !GameRoot.I.ModalOpen) { tipAt = -1; ShowTip(); }
