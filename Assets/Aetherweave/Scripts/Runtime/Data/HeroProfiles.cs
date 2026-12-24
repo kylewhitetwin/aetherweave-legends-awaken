@@ -303,7 +303,7 @@ namespace Aetherweave
                 "140 lb (64 kg)",
                 "A",
                 "A smuggling coast",
-                "Summoned; bound by Aldent, freed at stage 4-3",
+                "Summoned; never bound. Ran cargo on the Saltreed Coast, even for Aldent's ships",
                 "Grilled sardines",
                 "Whatever Griff says he shouldn't have",
                 "The narrow channels between the chinampas",
