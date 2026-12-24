@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace Aetherweave
 {
-    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D, CampaignMap3D, CampaignBoard3D, Tactics, Farm, SpriteTest, BattleStage }
+    public enum ScreenId { Home, Campaign, Summon, Heroes, HeroDetail, Team, Battle, Interact, InteractRoom, Shop, Events, Event, Account, Tower, Dungeon, Title, Battle3D, Armory, Lodge3D, CampaignMap3D, CampaignBoard3D, Tactics, Farm, SpriteTest, BattleStage, Lodge2D }
 
     /// <summary>Base for every screen. Screens build their UI from code into <see cref="root"/>.</summary>
     public abstract class GameScreen
@@ -618,6 +618,7 @@ namespace Aetherweave
                 case ScreenId.Battle3D: current = new Battle3DScreen(); break;
                 case ScreenId.Armory: current = new ArmoryScreen(); break;
                 case ScreenId.Lodge3D: current = new LodgeCityScreen(arg as CharacterData); break;
+                case ScreenId.Lodge2D: current = new Lodge2DScreen(); break;
                 case ScreenId.Farm: current = new FarmScreen(arg as string == "lodge"); break;
                 case ScreenId.SpriteTest: current = new SpriteTestScreen(arg as string); break;
                 case ScreenId.BattleStage: current = new BattleStageScreen(); break;

@@ -21,6 +21,7 @@ namespace Aetherweave
                 new Entry { name = "Battle Stage", line = "The new HD-2D battles: camera, Ultimates, your own turns.", open = () => GameRoot.I.Navigate(ScreenId.BattleStage) },
                 new Entry { name = "Battle Simulation Prototype", line = "The earlier 3D battle test.", open = () => GameRoot.I.Navigate(ScreenId.Battle3D) },
                 new Entry { name = "3D Lodge", line = "Walk the palace of Tonatitlan.", open = () => GameRoot.I.Navigate(ScreenId.Lodge3D) },
+                new Entry { name = "2D City (prototype)", line = "The palace courtyard, top-down: walk it and talk to the heroes there now.", open = () => GameRoot.I.Navigate(ScreenId.Lodge2D) },
                 new Entry { name = "Story Menu 3D", line = "The 3D campaign map.", open = () => GameRoot.I.Navigate(ScreenId.CampaignMap3D) },
                 new Entry { name = "Tactics", line = "The Fire Emblem-style test map.", open = () => GameRoot.I.Navigate(ScreenId.Tactics) },
             };

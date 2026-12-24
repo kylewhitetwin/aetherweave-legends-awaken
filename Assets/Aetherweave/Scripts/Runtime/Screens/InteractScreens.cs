@@ -168,6 +168,9 @@ namespace Aetherweave
             // the 3D Lodge (beta): walk the palace of Tonatitlan, starting next to this hero
             var city = UI.Button(panel.transform, "3D Lodge (Beta)", () => GameRoot.I.Navigate(ScreenId.Lodge3D, c), BtnStyle.Gold, 24);
             UI.Size(city, -1, 60);
+            // the 2D city prototype (owner, 24 Dec): the palace courtyard, top-down
+            var city2 = UI.Button(panel.transform, "2D City (prototype)", () => GameRoot.I.Navigate(ScreenId.Lodge2D), BtnStyle.Dark, 22);
+            UI.Size(city2, -1, 52);
         }
 
         void RefreshHearts()
