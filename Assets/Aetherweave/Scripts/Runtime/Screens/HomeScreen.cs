@@ -825,7 +825,7 @@ namespace Aetherweave
                 // owner, 23 Dec ("his previous image is shown layered behind"): the face edit differs at its outline, so the
                 // plain picture showed through around it. Hide the plain one while the face is fully in (the face fades in
                 // over it, and the plain one is back before the face fades out).
-                var bt = baseTint; bt.a = reaction.alpha > 0.98f ? 0f : baseTint.a;
+                var bt = baseTint; bt.a = reaction.alpha > 0.98f ? 0.004f : baseTint.a;   // 0.004, not 0: a fully clear picture stops catching taps
                 if (companionArt.color != bt) companionArt.color = bt;
             }
             if (tipAt > 0 && t > tipAt && !GameRoot.I.ModalOpen) { tipAt = -1; ShowTip(); }
