@@ -604,7 +604,7 @@ namespace Aetherweave
         float cornerW = 580;
 
         /// <summary>The width a tappable UI.Tag takes for this label (as HeroInfoPopups.Tappable sizes it), plus room for a symbol.</summary>
-        static float TagWidth(string label) { return TagTextWidth(label) + 46; }
+        static float TagWidth(string label) { return TagTextWidth(label) + 52; }   // + room for the 46 px symbol (owner, 23 Dec: bigger symbols)
 
         /// <summary>The header's tags are drawn larger than stock (owner, 23 Dec: "we have lots of space"): text 26, 48 tall.</summary>
         const int HeadTagFont = 26; const float HeadTagH = 48f;
@@ -627,9 +627,9 @@ namespace Aetherweave
             var bg = tag.transform.parent as RectTransform;
             var ic = UI.Image(bg, Color.white, icon, "Symbol");
             ic.preserveAspect = true; ic.raycastTarget = false;
-            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(34, 34));
+            UI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(6, 0), new Vector2(46, 46));
             tag.fontSize = HeadTagFont;
-            tag.rectTransform.offsetMin = new Vector2(12 + 40, tag.rectTransform.offsetMin.y);
+            tag.rectTransform.offsetMin = new Vector2(12 + 46, tag.rectTransform.offsetMin.y);
             UI.Size(bg.GetComponent<Image>(), TagWidth(label), HeadTagH);
         }
         static readonly string[] TabNames = { "Stats", "Ascend", "Skills", "Bonds", "Costumes", "Profile" };   // six equal tabs on one line (owner, 23 Dec: "Bond & Stories" wrapped)
