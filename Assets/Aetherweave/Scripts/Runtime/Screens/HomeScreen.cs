@@ -664,7 +664,8 @@ namespace Aetherweave
             var s = Game.Save;
             if (s.talkDate != Game.Today) { s.talkDate = Game.Today; s.talkCount = 0; }
             bool counts = s.talkCount < Game.DB.talksPerDay;
-            if (counts)
+            // owner, 23 Dec ("no reaction faces, no lean"): the daily limit (talksPerDay) only caps bond and hearts; the bounce,
+            // the lean toward the finger and the pleased face happen on every tap
             {
                 // head: a happy hop; body: a lean toward the finger and a small hop
                 // owner, 23 Dec: he turns toward the poke. Head: a straight happy bounce, a slight tilt. Body: lean ~8 degrees
@@ -676,7 +677,7 @@ namespace Aetherweave
                 leanLeft = HopAir + HopLand + 0.5f;   // through the bounce, then held half a second
                 reactLeft = 1.6f;
             }
-            else { shake = 1f; Bounce(10f); }   // today's hearts are used up: a little "hey!"
+
             AudioManager.I.Sfx("heart");
             tapAt = companionRt.anchoredPosition + new Vector2(local.x, local.y);
             for (int i = 0; i < (counts ? 3 : 1); i++) SpawnHeart(i);
