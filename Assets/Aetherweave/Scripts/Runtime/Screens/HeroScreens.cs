@@ -1645,8 +1645,9 @@ namespace Aetherweave
                 var crt = cell.rectTransform;
                 UI.Place(crt, new Vector2(0, 0), new Vector2(0, 0), new Vector2(x, 0), new Vector2(slotW, slotH));
                 cell.raycastTarget = true;
-                var glow = UI.Image(crt, new Color(1f, 0.82f, 0.3f, 0f), UI.White, "DropGlow");
-                glow.raycastTarget = false; UI.Fill(glow.rectTransform, -4, -4, -4, -4);
+                var glowArt = Resources.Load<Sprite>("Rail/minicard_glow");   // Muse's soft glow, else a flat wash
+                var glow = UI.Image(crt, new Color(1f, 0.82f, 0.3f, 0f), glowArt != null ? glowArt : UI.White, "DropGlow");
+                glow.raycastTarget = false; UI.Fill(glow.rectTransform, glowArt != null ? -14 : -4, glowArt != null ? -14 : -4, glowArt != null ? -14 : -4, glowArt != null ? -14 : -4);
                 glow.transform.SetAsFirstSibling();
                 slotRts[i] = crt; slotGlow[i] = glow;
                 var id = Game.Save.team[i];
