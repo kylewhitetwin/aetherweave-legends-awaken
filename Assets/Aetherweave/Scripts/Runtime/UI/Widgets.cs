@@ -305,25 +305,26 @@ namespace Aetherweave
             prt.offsetMin = prt.offsetMax = Vector2.zero;
             plate.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             UI.Trim(plate, locked ? UI.Disabled : UI.GoldDeep, true);
-            var name = UI.Text(plate.transform, c.displayName.Length > 16 ? c.ShortName : c.displayName, 20, locked ? UI.Mute : UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            // owner, 23 Dec (mock-up B): first names only, a size smaller, so the stars below can be bigger
+            var name = UI.Text(plate.transform, c.ShortName, 18, locked ? UI.Mute : UI.Ink, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             name.rectTransform.anchorMin = new Vector2(0.04f, 0.5f); name.rectTransform.anchorMax = new Vector2(0.96f, 0.96f);
             name.rectTransform.offsetMin = name.rectTransform.offsetMax = Vector2.zero;
-            name.resizeTextForBestFit = true; name.resizeTextMinSize = 11; name.resizeTextMaxSize = 20;
+            name.resizeTextForBestFit = true; name.resizeTextMinSize = 11; name.resizeTextMaxSize = 18;
             name.horizontalOverflow = HorizontalWrapMode.Wrap; name.verticalOverflow = VerticalWrapMode.Truncate;
             UI.Shadow(name, 2);
             if (owned != null && showLevel)
             {
                 string lvTxt = "Lv " + owned.level + (owned.awakening > 0 ? "  <color=#" + ColorUtility.ToHtmlStringRGB(Ascension.StarColor(c, 0)) + ">+" + owned.awakening + "</color>" : "");
-                var lt = UI.Text(plate.transform, lvTxt, 16, UI.Mute, TextAnchor.MiddleLeft, false, FontStyle.Bold);
-                lt.rectTransform.anchorMin = new Vector2(0.06f, 0.04f); lt.rectTransform.anchorMax = new Vector2(0.42f, 0.5f);
+                var lt = UI.Text(plate.transform, lvTxt, 15, UI.Mute, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+                lt.rectTransform.anchorMin = new Vector2(0.06f, 0.04f); lt.rectTransform.anchorMax = new Vector2(0.36f, 0.52f);
                 lt.rectTransform.offsetMin = lt.rectTransform.offsetMax = Vector2.zero;
             }
-            // owner, 23 Dec: bigger stars (19, were 13) filling the plate's lower half, outlined so they read on the dark plate
-            float ss = 19;
+            // owner, 23 Dec: bigger stars (22, were 13) filling the plate's lower half, outlined so they read on the dark plate
+            float ss = 22;
             int nStars = Mathf.Max(c.rarity, Ascension.Tier(c));
             var stars = AscensionUI.Stars(plate.transform, c, ss);
             bool lv = owned != null && showLevel;
-            UI.Place(stars, new Vector2(lv ? 0.95f : 0.5f, 0.27f), new Vector2(lv ? 1f : 0.5f, 0.5f), Vector2.zero, new Vector2(nStars * (ss + 1), ss));
+            UI.Place(stars, new Vector2(lv ? 0.96f : 0.5f, 0.28f), new Vector2(lv ? 1f : 0.5f, 0.5f), Vector2.zero, new Vector2(nStars * (ss + 1), ss));
             OutlineStars(stars);
             if (locked)
             {
