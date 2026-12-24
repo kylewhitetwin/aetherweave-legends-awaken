@@ -424,7 +424,9 @@ namespace Aetherweave
             left.anchorMin = new Vector2(0, 0); left.anchorMax = new Vector2(1, 1);
             left.offsetMin = new Vector2(40, 30); left.offsetMax = new Vector2(-460, -30);
             UI.VLayout(left, 14);
-            var art = Widgets.PortraitBox(left, pick != null ? pick.portrait : Game.DB.keyArt, Color.white, "Banner");
+            // owner, 23 Dec: the First Light's own key art (Resources/Banners/first_light), else the picked hero / the game's key art
+            var bannerArt = Resources.Load<Sprite>("Banners/first_light");
+            var art = Widgets.PortraitBox(left, bannerArt != null ? bannerArt : pick != null ? pick.portrait : Game.DB.keyArt, Color.white, "Banner");
             UI.Size(art, -1, 800);
             KeepTop(art);
             art.GetComponent<LayoutElement>().minHeight = 360;
