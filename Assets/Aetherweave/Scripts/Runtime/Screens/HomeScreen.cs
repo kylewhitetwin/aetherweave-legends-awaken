@@ -327,6 +327,7 @@ namespace Aetherweave
 
             var plate = UI.Panel(area);
             UI.Place(plate.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(960, 84));   // owner screenshot: at 860 the Change button ran over the right edge
+            UI.SkinFrame(plate, "nameplate", 84, 0.4f);   // Muse's carved name bar, when it comes
             UI.HLayout(plate, 18, 14, TextAnchor.MiddleCenter);
             var ei = UI.ElementIcon(plate.transform, c.element, 40);
             var nm = UI.Text(plate.transform, c.displayName, 30, UI.Ink, TextAnchor.MiddleLeft, true, FontStyle.Bold);
@@ -341,16 +342,18 @@ namespace Aetherweave
                 var vl = UI.VLayout(two, 3, 0, TextAnchor.MiddleCenter);
                 // the rows take their sizes from their LayoutElements (UI.Hearts sets them); without control they stay 0 x 0
                 vl.childControlWidth = vl.childControlHeight = true; vl.childForceExpandWidth = vl.childForceExpandHeight = false;
-                UI.Hearts(two, Mathf.Min(bond, 5), 5, 22);
-                UI.Hearts(two, Mathf.Max(0, bond - 5), hcap - 5, 22);
+                SkinHearts(UI.Hearts(two, Mathf.Min(bond, 5), 5, 22), Mathf.Min(bond, 5));
+                SkinHearts(UI.Hearts(two, Mathf.Max(0, bond - 5), hcap - 5, 22), Mathf.Max(0, bond - 5));
                 UI.Size(two, 5 * 25, 22 * 2 + 3);
             }
-            else UI.Hearts(plate.transform, Mathf.Min(h.bond, hcap), hcap, 24);
+            else SkinHearts(UI.Hearts(plate.transform, Mathf.Min(h.bond, hcap), hcap, 24), Mathf.Min(h.bond, hcap));
             int unread = Game.Unread(c);
             var st = UI.Button(plate.transform, unread > 0 ? "Stories (" + unread + ")" : "Stories", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }, BtnStyle.Dark, 22);
             UI.Size(st, 170, 54);
+            SkinPlateButton(st);
             var ch = UI.Button(plate.transform, "Change", PickCompanion, BtnStyle.Dark, 22);
             UI.Size(ch, 140, 54);
+            SkinPlateButton(ch);
             // sun medallions capping both ends of the nameplate
             foreach (var side in new[] { 0f, 1f })
             {
@@ -677,6 +680,27 @@ namespace Aetherweave
                 s.talkCount++;
                 if (Game.AddBond(c.id, Game.DB.talkBond)) GameRoot.I.Toast(c.displayName + ": bond rose to " + Game.Owned(c.id).bond);
                 Game.Commit();
+            }
+        }
+
+        /// <summary>The name bar's buttons in Muse's carved plaque (pressed: the darker one), when the art is there.</summary>
+        static void SkinPlateButton(Button b)
+        {
+            if (!UI.SkinFrame(b.GetComponent<Image>(), "nameplate_button", 54, 0.4f)) return;
+            var down = Resources.Load<Sprite>("Rail/nameplate_button_down");
+            if (down != null) { b.transition = Selectable.Transition.SpriteSwap; var ss = b.spriteState; ss.pressedSprite = down; b.spriteState = ss; }
+        }
+
+        /// <summary>Muse's gold-rimmed hearts on a row of bond hearts (the first filled ones on, the rest off), when the art is there.</summary>
+        static void SkinHearts(RectTransform row, int filled)
+        {
+            var on = Resources.Load<Sprite>("Rail/heart_on"); var off = Resources.Load<Sprite>("Rail/heart_off");
+            if (on == null || off == null || row == null) return;
+            int i = 0;
+            foreach (Transform ch in row)
+            {
+                var img = ch.GetComponent<Image>(); if (img == null) continue;
+                img.sprite = i < filled ? on : off; img.color = Color.white; img.preserveAspect = true; i++;
             }
         }
 

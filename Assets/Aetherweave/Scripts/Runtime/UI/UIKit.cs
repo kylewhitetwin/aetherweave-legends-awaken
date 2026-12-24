@@ -732,6 +732,25 @@ namespace Aetherweave
         }
 
         /// <summary>A heart: the painted filled or empty heart, or the drawn one.</summary>
+        /// <summary>Muse's art for a frame (Resources/Rail/name), 9-sliced at about borderShare of the graphic's height
+        /// when the art has borders in its meta; the drawn gradient and trim are put away. False if the art isn't there.</summary>
+        public static bool SkinFrame(Image img, string name, float height, float borderShare = 0.45f)
+        {
+            if (img == null) return false;
+            var art = Resources.Load<Sprite>("Rail/" + name);
+            if (art == null) return false;
+            var g = img.GetComponent<UIGradient>(); if (g != null) UnityEngine.Object.Destroy(g);
+            var tr = img.transform.Find(TrimName); if (tr != null) tr.gameObject.SetActive(false);
+            img.sprite = art; img.color = Color.white;
+            if (art.border.w > 0f && height > 0f)
+            {
+                img.type = UnityEngine.UI.Image.Type.Sliced;
+                img.pixelsPerUnitMultiplier = art.border.w / (height * borderShare) * (100f / art.pixelsPerUnit);
+            }
+            else img.type = UnityEngine.UI.Image.Type.Simple;
+            return true;
+        }
+
         public static Image HeartImage(Transform parent, bool filled)
         {
             var sp = filled ? HeartFilled : HeartEmpty;

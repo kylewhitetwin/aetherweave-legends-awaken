@@ -296,6 +296,7 @@ namespace Aetherweave
             var strip = UI.Image(row, UI.Panel1, UI.Pill, "Currencies");
             UI.Trim(strip, UI.Sandstone);
             UI.Size(strip, -1, phone ? 90 : 54);
+            UI.SkinFrame(strip, "currency_bar", phone ? 90 : 54, 0.5f);   // Muse's carved bar, when it comes
             var shl = strip.gameObject.AddComponent<HorizontalLayoutGroup>();
             shl.padding = new RectOffset(phone ? 12 : 10, phone ? 16 : 12, 0, 0);
             shl.spacing = phone ? 10 : 8;
@@ -449,7 +450,9 @@ namespace Aetherweave
         {
             var line = UI.Image(strip, new Color(UI.Sandstone.r, UI.Sandstone.g, UI.Sandstone.b, 0.45f), null, "Divider");
             line.raycastTarget = false;
-            UI.Size(line, 2, UI.Phone ? 52 : 32);
+            var art = Resources.Load<Sprite>("Rail/currency_divider");   // Muse's carved divider, when it comes
+            if (art != null) { line.sprite = art; line.color = Color.white; line.preserveAspect = true; UI.Size(line, UI.Phone ? 14 : 10, UI.Phone ? 56 : 38); }
+            else UI.Size(line, 2, UI.Phone ? 52 : 32);
         }
 
         /// <summary>Owner screenshot: big amounts ran out of the top bar. Up to 99,999 in full; then 123.4K, 1.2M (tap for the full amount).</summary>
