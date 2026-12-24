@@ -501,16 +501,20 @@ namespace Aetherweave
             var cfg = Game.DB.gacha;
             var m = GameRoot.I.Modal(900);
             GameRoot.ModalTitle(m, "Rates · " + b.name);
+            bool mix = cfg.MixesWeapons(b);
+            float r3 = 1 - cfg.baseRate5 - cfg.rate4, w4 = mix ? cfg.weaponShare4 : 0f, w3 = mix ? cfg.weaponShare3 : 0f;
             string s = "5-star hero: " + (cfg.baseRate5 * 100).ToString("0.0") + "% (rising after summon " + cfg.softPityStart + ", certain by " + cfg.hardPity + ")\n" +
-                       "4-star hero: " + (cfg.rate4 * 100).ToString("0.0") + "% (certain every " + cfg.pity4 + ")\n" +
-                       "3-star hero: " + ((1 - cfg.baseRate5 - cfg.rate4) * 100).ToString("0.0") + "%";
+                       "4-star hero: " + (cfg.rate4 * (1 - w4) * 100).ToString("0.0") + "% (a 4-star hero is certain every " + cfg.pity4 + ")\n" +
+                       (mix ? "4-star weapon: " + (cfg.rate4 * w4 * 100).ToString("0.0") + "%\n" : "") +
+                       "3-star hero: " + (r3 * (1 - w3) * 100).ToString("0.0") + "%" +
+                       (mix ? "\n3-star weapon: " + (r3 * w3 * 100).ToString("0.0") + "%" : "");
             if (b.featured5 != null) s += "\nFeatured 5-star: " + Mathf.RoundToInt(b.featured5Chance * 100) + "%, then guaranteed";
             else if (!b.limited && cfg.WishlistOpen) s += "\nWishlist 5-star: 50% of 5-star results, then guaranteed (choose one on the banner)";
             if (!b.limited && cfg.choiceLetterEvery > 0) s += "\nEvery " + cfg.choiceLetterEvery + " summons here: a 5-Star Choice Letter in Mail (choose any standard 5-star)";
             if (b.featured4.Count > 0) s += "\nFeatured 4-star: " + Mathf.RoundToInt(b.featured4Chance * 100) + "% of 4-star results";
-            if (b.mixWeapons) s += "\nWeapons mixed in: half of 4-star and 3-star results are weapons (a 4-star weapon makes the next 4-star a hero; featured 4-stars count in the hero half). 5-stars are always heroes. Duplicate weapons ascend the copy you own.";
+            if (mix) s += "\n5-stars are always heroes. Featured 4-stars count among the 4-star heroes. Duplicate weapons ascend the copy you own.";
             var t = UI.Text(m, s, 26, UI.Ink, TextAnchor.UpperLeft);
-            UI.Size(t, -1, b.mixWeapons ? 300 : 200);
+            UI.Size(t, -1, mix ? 330 : 200);
             var ht = UI.Text(m, "Recent summons", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(ht, -1, 40);
             var names = new List<string>();

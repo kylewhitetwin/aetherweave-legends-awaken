@@ -21,6 +21,15 @@ namespace Aetherweave
         [Range(0, 1)] public float rate4 = 0.13f;
         [Tooltip("A 4-star or better is guaranteed every this many pulls.")]
         public int pity4 = 10;
+        [Header("Weapons in hero banners (owner, 23 Dec)")]
+        [Tooltip("Every hero banner mixes weapons into its 3- and 4-star results. 5-stars are always heroes.")]
+        public bool weaponsInHeroBanners = true;
+        [Tooltip("Share of natural 4-star results that are a 4-star weapon. The every-10 guarantee always gives a hero.")]
+        [Range(0, 1)] public float weaponShare4 = 1f / 3f;
+        [Tooltip("Share of 3-star results that are a 3-star weapon.")]
+        [Range(0, 1)] public float weaponShare3 = 1f / 3f;
+        /// <summary>True when this hero banner mixes weapons in (all of them, or the old per-banner test switch).</summary>
+        public bool MixesWeapons(BannerData b) { return b != null && (weaponsInHeroBanners || b.mixWeapons); }
         [Header("Duplicates")]
         [Tooltip("Standard banner: every this many summons, a 5-Star Choice Letter (a 5-Star Selector) arrives in Mail.")]
         public int choiceLetterEvery = 300;

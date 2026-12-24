@@ -61,6 +61,8 @@ namespace Aetherweave
             double r = rng.NextDouble();
             float p5 = cfg.Rate5At(p.pity5);
             int rarity = r < p5 ? 5 : (p.pity4 >= cfg.pity4 || r < p5 + cfg.rate4) ? 4 : 3;
+            bool pity4Hit = rarity == 4 && r >= p5 + cfg.rate4;   // the every-10 guarantee made this a 4-star: it gives a hero
+            bool mix = cfg.MixesWeapons(banner);
             if (rarity == 5)
             {
                 p.pity5 = 0;
@@ -90,19 +92,18 @@ namespace Aetherweave
             if (rarity == 4 && res.hero == null)
             {
                 p.pity4 = 0;
-                // weapons mixed in: half the 4-stars are weapons, but never two in a row (the next is a hero for sure)
-                if (banner.mixWeapons && !p.next4Hero && rng.NextDouble() < 0.5)
+                // weapons mixed in (owner, 23 Dec): a third of natural 4-stars are a 4-star weapon; the guarantee is always a hero
+                if (mix && !pity4Hit && rng.NextDouble() < cfg.weaponShare4)
                 {
                     var wp = Weapons.Pool(4);
-                    if (wp.Count > 0) { res.weapon = wp[rng.Next(wp.Count)]; p.next4Hero = true; return res; }
+                    if (wp.Count > 0) { res.weapon = wp[rng.Next(wp.Count)]; return res; }
                 }
-                if (banner.mixWeapons) p.next4Hero = false;
                 if (banner.featured4 != null && banner.featured4.Count > 0 && rng.NextDouble() < banner.featured4Chance)
                 { res.hero = Pick(banner.featured4, rng); res.featured = true; }
                 else res.hero = Pick(Pool(db, banner, 4), rng);
                 if (res.hero == null) rarity = 3;
             }
-            if (res.hero == null && banner.mixWeapons && rng.NextDouble() < 0.5)
+            if (res.hero == null && mix && rng.NextDouble() < cfg.weaponShare3)
             {
                 var wp = Weapons.Pool(3);
                 if (wp.Count > 0) { res.weapon = wp[rng.Next(wp.Count)]; return res; }
