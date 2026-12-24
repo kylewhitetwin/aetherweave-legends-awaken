@@ -289,6 +289,22 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(!db.gacha.OpenBanners().Contains(kemB) && Gacha.Pool(db,5).Contains(CH["kemmet"]) && ow.Count==1 && ow[0]==fS && Weapons.Pool(5).Contains(WP["sig_kemmet"]) && db.gacha.WeaponRateUp5==null,"after 17 Feb both close: Kemmet joins the standard banner and the Scales the standard Fangforge");
   db.gacha.banners.Remove(kemB); db.gacha.weaponBanners=new List<WeaponBannerData>(); CH["kemmet"].limited=false; WP["sig_kemmet"].inGachaPool=true;
   db.gacha.banners.Remove(dawnB); GachaConfig.Clock=()=>DateTime.Now; CH["tezca"].limited=false; WP["sig_tezca"].inGachaPool=true; }
+{ // Weekly Quests (owner, 23 Dec): counters from the week's start, points, chests, the Monday reset
+  var WS=Game.Save; WS.weekStart="2000-01-03"; WeeklyQuests.Tick();
+  Check(WS.weekStart==WeeklyQuests.WeekOf(DateTime.Now) && WS.weekClaimed.Count==0 && WeeklyQuests.Points==0,"a new week starts at Monday with nothing done and no points ("+WeeklyQuests.Points+")");
+  Check(WeeklyQuests.WeekOf(new DateTime(2026,12,23))=="2026-12-21" && WeeklyQuests.WeekOf(new DateTime(2026,12,27))=="2026-12-21" && WeeklyQuests.WeekOf(new DateTime(2026,12,28))=="2026-12-28","the week runs Monday to Sunday");
+  WS.battlesWon+=30; WeeklyQuests.Count("gift");
+  Check(WeeklyQuests.Points==20 && WeeklyQuests.CanClaim(0) && !WeeklyQuests.CanClaim(1),"30 wins (15) and a gift (5) open the 20-point chest only ("+WeeklyQuests.Points+")");
+  int g0=WS.gems, gold0=WS.gold; var lines=WeeklyQuests.Claim(0);
+  Check(lines!=null && WS.gems==g0+50 && WS.gold==gold0+10000 && WeeklyQuests.Claimed(0) && WeeklyQuests.Claim(0)==null,"a chest pays once");
+  for(int k=0;k<3;k++) WeeklyQuests.Count("dailyclaims");
+  Check(WeeklyQuests.Points==26 && WeeklyQuests.DailyClaims==3,"each daily mission claimed adds 2 points");
+  int wgem=0; foreach(var wc in WeeklyQuests.Chests) foreach(var wr in wc.rewards) if(wr.kind==ShopItemKind.Gems) wgem+=wr.amount;
+  Check(wgem==500 && WeeklyQuests.Chests[4].points==WeeklyQuests.MaxPoints,"the chests hold 500 gems in all, the last at 100 points");
+  int wsum=0; foreach(var wq in WeeklyQuests.All) wsum+=wq.points;
+  Check(wsum>=WeeklyQuests.MaxPoints+15,"the quests alone can fill the track with room to spare ("+wsum+")");
+  WS.weekStart="2000-01-03"; WeeklyQuests.Tick();
+  Check(WeeklyQuests.Points==0 && !WeeklyQuests.Claimed(0),"next Monday clears the points and the chests"); }
 { // the Armory: duplicates stay as copies, forging, Temper Stones, melding
   var AS=Game.Save; AS.weapons.Clear(); AS.forgeEmbers=0; AS.temper3=AS.temper4=AS.temper5=0;
   var wd=WP["g_wolfsteel"]; Weapons.Grant(wd); string l2=Weapons.Grant(wd);

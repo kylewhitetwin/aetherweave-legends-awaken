@@ -58,6 +58,9 @@ namespace Aetherweave
             if (!Done(m) || Claimed(m)) return false;
             S.gems += Reward;
             S.missionClaimed.Add(m.id);
+            WeeklyQuests.Count("dailyclaims");   // each daily claimed adds Weekly Points
+            bool all = true; foreach (var x in All) if (!S.missionClaimed.Contains(x.id)) all = false;
+            if (all) WeeklyQuests.Count("dailyall");
             Game.Commit();
             return true;
         }

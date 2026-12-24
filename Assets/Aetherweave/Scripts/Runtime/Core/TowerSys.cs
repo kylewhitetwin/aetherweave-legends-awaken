@@ -49,6 +49,7 @@ namespace Aetherweave
             if (floor == s.cleared)
             {
                 s.cleared = floor + 1;
+                WeeklyQuests.Count("tower");
                 foreach (var r in t.floors[floor].rewards)
                 {
                     if (r == null) continue;

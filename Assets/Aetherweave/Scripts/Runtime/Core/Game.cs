@@ -586,6 +586,7 @@ namespace Aetherweave
             DB.battle.MoveCost(h.MoveLevel(k), out gold, out sc, out tm);
             Save.gold -= gold; Save.scrolls -= sc; Save.tomes -= tm;
             h.SetMoveLevel(k, h.MoveLevel(k) + 1);
+            WeeklyQuests.Count("skill");
             Commit();
             return true;
         }
@@ -676,7 +677,9 @@ namespace Aetherweave
             var cfg = DB.battle;
             if (h.level >= cfg.maxLevel) return;
             h.xp += xp;
+            int before = h.level;
             while (h.level < cfg.maxLevel && h.xp >= cfg.XpNeed(h.level)) { h.xp -= cfg.XpNeed(h.level); h.level++; }
+            WeeklyQuests.Count("herolv", h.level - before);
         }
 
         /// <summary>The best star rating (0-3) for a campaign stage.</summary>

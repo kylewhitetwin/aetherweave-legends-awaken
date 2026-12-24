@@ -295,6 +295,7 @@ namespace Aetherweave
                 if (used) { Game.Save.gold -= Game.DB.giftCost; up = Game.AddBond(c.id, Shop.GiftBond(c.id, false)); Game.Commit(); }
             }
             if (!used) return;
+            WeeklyQuests.Count("gift");
             GiftThanks(Bond(pick), up);
             GameRoot.I.RefreshTopBar();
         }

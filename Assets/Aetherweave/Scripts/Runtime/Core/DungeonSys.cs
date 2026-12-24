@@ -157,6 +157,7 @@ namespace Aetherweave
             var s = S;
             Record(heroes);
             s.cleared++;
+            WeeklyQuests.Count("dungeon");
             if (s.cleared >= Dungeon.floors.Count) { Finish(); return false; }
             var all = new List<int>();
             foreach (Blessing b in Enum.GetValues(typeof(Blessing))) all.Add((int)b);

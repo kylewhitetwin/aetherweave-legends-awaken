@@ -8,7 +8,8 @@ Numbers mirror GameDatabase / BattleConfig / GachaConfig / WeaversPath / MailSys
 
 Updated 23 Dec (owner): weapons mixed into every hero banner (a third of natural 4-stars and of 3-stars,
 the every-10 guarantee always a hero), Moonglint rebate and its ticket exchange, the Fangforge rebate,
-the repeat-gem daily cap, daily missions, 3-star clears, 154 stories, trials, weapons to +10, the roster
+the repeat-gem daily cap, daily missions, 3-star clears, 154 stories, trials, weapons to +10, Weekly Quests chests (casual opens 3 a week,
+others all 5), the roster
 of 7 standard + featured 5-stars, 14 four-stars and 16 three-stars.
 """
 import random, sys, statistics as st
@@ -26,6 +27,7 @@ CFG = dict(
     dealTicketGems=60, goldTickets=3, goldTicketPrice=12000,
     eventEveryDays=21, eventGems=60, eventTickets=10 + 10,     # mission tickets + store tickets
     towerGems=600, towerTickets=6, towerFangs=5,
+    weeklyGems=[50, 100, 150, 100, 100], weeklyTicketAt=4,     # Weekly Quests chests at 20/40/60/80/100 points
     trainCostPerLevel=250, maxLevel=40,
     # hero banners
     costPerPull=100, baseRate5=0.05, softPityStart=40, softPityStep=0.06, hardPity=50,
@@ -42,9 +44,9 @@ for a in sys.argv[1:]:
     CFG[k] = type(CFG[k])(float(v)) if not isinstance(CFG[k], list) else CFG[k]
 
 PROFILES = {
-    "Casual (10 min/day)":  dict(battles=4,  campaignDays=21, exchange=0, chest=False, deal=True, goldTix=False, towerDays=30, threeStar=0.5),
-    "Regular (30 min/day)": dict(battles=15, campaignDays=12, exchange=3, chest=False, deal=True, goldTix=True,  towerDays=20, threeStar=0.8),
-    "Grinder (2 h/day)":    dict(battles=60, campaignDays=6,  exchange=5, chest=True,  deal=True, goldTix=True,  towerDays=10, threeStar=1.0),
+    "Casual (10 min/day)":  dict(battles=4,  campaignDays=21, exchange=0, chest=False, deal=True, goldTix=False, towerDays=30, threeStar=0.5, weeklyChests=3),
+    "Regular (30 min/day)": dict(battles=15, campaignDays=12, exchange=3, chest=False, deal=True, goldTix=True,  towerDays=20, threeStar=0.8, weeklyChests=5),
+    "Grinder (2 h/day)":    dict(battles=60, campaignDays=6,  exchange=5, chest=True,  deal=True, goldTix=True,  towerDays=10, threeStar=1.0, weeklyChests=5),
 }
 
 
@@ -100,6 +102,10 @@ def run(p, days, rng):
             gems += C["pathGems"] / 7; tickets += C["pathTickets"] / 7; fangs += C["pathFangs"] / 7
         if day <= C["trialBanners"]:
             gems += C["trialGems"]
+        if ld == 7:   # the week's chests, opened by Sunday
+            for i in range(p["weeklyChests"]):
+                gems += C["weeklyGems"][i]
+                if i == C["weeklyTicketAt"]: tickets += 1
         if day % C["eventEveryDays"] == 1:
             gems += C["eventGems"]; tickets += C["eventTickets"]
         for _ in range(p["exchange"]):

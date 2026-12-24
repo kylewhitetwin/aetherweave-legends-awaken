@@ -143,6 +143,7 @@ namespace Aetherweave
             AddGeneral(tier, -(cost - own));
             var h = Game.Owned(c.id);
             h.awakening++;
+            WeeklyQuests.Count("ascend");
             if (tier < 5 && h.awakening >= Cfg.MaxAscension(tier))
             {
                 h.stars = tier + 1;
@@ -308,6 +309,7 @@ namespace Aetherweave
             if (target.asc >= WeaponData.MaxAscension || EquippedBy(fodder.uid) != null) return false;
             target.asc = Mathf.Min(WeaponData.MaxAscension, target.asc + 1 + fodder.asc);
             Game.Save.weapons.Remove(fodder);
+            WeeklyQuests.Count("forge");
             Game.Commit();
             return true;
         }
@@ -319,6 +321,7 @@ namespace Aetherweave
             if (d == null || target.asc >= WeaponData.MaxAscension || Temper(d.rarity) <= 0) return false;
             AddTemper(d.rarity, -1);
             target.asc++;
+            WeeklyQuests.Count("forge");
             Game.Commit();
             return true;
         }
@@ -397,6 +400,7 @@ namespace Aetherweave
             if (w == null) return;
             if (Game.Save.weaponHistory == null) Game.Save.weaponHistory = new List<string>();
             Game.Save.weaponHistory.Insert(0, w.id);
+            WeeklyQuests.Count("wsummon");
             while (Game.Save.weaponHistory.Count > 60) Game.Save.weaponHistory.RemoveAt(Game.Save.weaponHistory.Count - 1);
         }
 

@@ -6,29 +6,31 @@ namespace Aetherweave
 {
     /// <summary>
     /// The Codex (owner, 23 Dec: "combine login, mission, and path all to the same menu"; named Codex for the painted
-    /// Aztec books of records and calendars): one window from the home banner with three tabs, Missions (Daily
-    /// Missions), Login (the calendar) and Path (the Weaver's Path, only while it runs). It opens on the tab with
+    /// Aztec books of records and calendars): one window from the home banner with four tabs, Missions (Daily
+    /// Missions), Weekly (Weekly Quests, owner 23 Dec), Login (the calendar) and Path (the Weaver's Path, only while it runs). It opens on the tab with
     /// something to claim; each tab wears its own red dot. The daily login still pops up by itself on the day's first visit.
     /// </summary>
     public static class CodexUI
     {
-        public enum Tab { Missions, Login, Path }
+        public enum Tab { Missions, Login, Path, Weekly }
 
         [AutoStaticsCleanup] static int last = -1;
 
         static bool MissionsOpen { get { return Unlocks.Has(Feature.Events); } }
         static bool PathDot { get { return WeaversPath.Available && WeaversPath.Claimable() > 0; } }
         static bool MissionsDot { get { return MissionsOpen && DailyMissions.Claimable > 0; } }
+        static bool WeeklyDot { get { return MissionsOpen && WeeklyQuests.Claimable > 0; } }
 
         /// <summary>Anything to claim in the Codex (the banner charm's red gem).</summary>
-        public static bool AnyDot { get { return PathDot || MissionsDot; } }
+        public static bool AnyDot { get { return PathDot || MissionsDot || WeeklyDot; } }
 
         /// <summary>The tab worth opening: Path with a claim, then Missions with a claim, then the last one used.</summary>
         static Tab Best()
         {
             if (PathDot) return Tab.Path;
             if (MissionsDot) return Tab.Missions;
-            if (last >= 0 && (last != (int)Tab.Path || WeaversPath.Available) && (last != (int)Tab.Missions || MissionsOpen)) return (Tab)last;
+            if (WeeklyDot) return Tab.Weekly;
+            if (last >= 0 && (last != (int)Tab.Path || WeaversPath.Available) && (last != (int)Tab.Missions || MissionsOpen) && (last != (int)Tab.Weekly || MissionsOpen)) return (Tab)last;
             return MissionsOpen ? Tab.Missions : WeaversPath.Available ? Tab.Path : Tab.Login;
         }
 
@@ -37,6 +39,7 @@ namespace Aetherweave
         public static void Show(Tab tab)
         {
             if (tab == Tab.Path && !WeaversPath.Available) tab = Tab.Missions;
+            if (tab == Tab.Weekly && !MissionsOpen) tab = Tab.Missions;
             if (tab == Tab.Missions && !MissionsOpen) tab = WeaversPath.Available ? Tab.Path : Tab.Login;
             last = (int)tab;
 
@@ -49,6 +52,7 @@ namespace Aetherweave
             // the tabs
             var tabs = Widgets.Row(m, 70, 12);
             TabButton(tabs, "Missions", Tab.Missions, tab, MissionsDot, !MissionsOpen);
+            TabButton(tabs, "Weekly", Tab.Weekly, tab, WeeklyDot, !MissionsOpen);
             TabButton(tabs, "Login", Tab.Login, tab, false, false);
             if (WeaversPath.Available) TabButton(tabs, "Weaver's Path", Tab.Path, tab, PathDot, false);
 
@@ -58,6 +62,11 @@ namespace Aetherweave
                     DailyMissionsUI.Body(m, () => Show(Tab.Missions));
                     var br = GameRoot.ButtonRow(m);
                     UI.Size(UI.Button(br, "Close", Close, BtnStyle.Dark, 24), 200, 60);
+                    break;
+                case Tab.Weekly:
+                    WeeklyQuestsUI.Body(m, () => Show(Tab.Weekly));
+                    var brw = GameRoot.ButtonRow(m);
+                    UI.Size(UI.Button(brw, "Close", Close, BtnStyle.Dark, 24), 200, 60);
                     break;
                 case Tab.Login:
                     HomeScreen.LoginBody(m, Game.Save.loginDay, false);

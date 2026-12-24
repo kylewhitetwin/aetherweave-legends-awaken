@@ -572,6 +572,7 @@ namespace Aetherweave
         public void Navigate(ScreenId id, object arg = null)
         {
             if (LoadingScreen.BeforeBuild && !loadingNow) return;   // a second tap while the card is up
+            if (Game.Save != null && Game.DB != null && Game.DB.battle != null) { DailyMissions.Tick(); WeeklyQuests.Tick(); }   // a new day or week starts before anything counts toward it
             // a battle started from a 3D map comes back to it (CampaignScreen.Return3D, in place of the screen the
             // battle would go back to, Return3DFor: the Campaign, or the event); going anywhere but a battle or that map ends that
             if (CampaignScreen.Return3D != ScreenId.Campaign && id == CampaignScreen.Return3DFor) id = CampaignScreen.Return3D;
