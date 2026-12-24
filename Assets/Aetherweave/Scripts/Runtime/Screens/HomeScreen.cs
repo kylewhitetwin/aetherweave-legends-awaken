@@ -670,13 +670,13 @@ namespace Aetherweave
                 // owner, 23 Dec: he turns toward the poke. Head: a straight happy bounce, a slight tilt. Body: lean ~8 degrees
                 // toward the finger and the bounce drifts ~25 px that way. Low down: a quick sideways shuffle, no tall bounce.
                 float side = Mathf.Abs(nx) < 0.15f ? 0f : Mathf.Sign(nx) * Mathf.Lerp(0.5f, 1f, Mathf.Abs(nx));
-                Bounce(low ? 6f : (head ? 30f : 12f) * (1f + 0.6f * excite));
+                Bounce(low ? 12f : (head ? 55f : 30f) * (1f + 0.5f * excite));
                 driftPx = (head ? 6f : 25f) * side;
                 leanTo = -side * (head ? 2f : low ? 3f : 8f);
-                leanLeft = HomeHop.Duration / HopSlow + 0.5f;   // through the bounce, then held half a second
+                leanLeft = HopAir + HopLand + 0.5f;   // through the bounce, then held half a second
                 reactLeft = 1.6f;
             }
-            else { shake = 1f; Bounce(8f); }   // today's hearts are used up: a little "hey!"
+            else { shake = 1f; Bounce(10f); }   // today's hearts are used up: a little "hey!"
             AudioManager.I.Sfx("heart");
             tapAt = companionRt.anchoredPosition + new Vector2(local.x, local.y);
             for (int i = 0; i < (counts ? 3 : 1); i++) SpawnHeart(i);
@@ -758,9 +758,10 @@ namespace Aetherweave
             }
         }
 
-        // owner, 23 Dec: the battle chibis' hop on the home companion (crouch, stretch up, land squash, a small settle)
-        static readonly StageMove HomeHop = new StageMove(Vector3.zero, Vector3.zero, LeapKind.Hop, MoveStyle.Steady, false, false);
-        const float HopSlow = 0.7f;   // the portrait is big: the battle hop at 70% speed reads better
+        // owner, 23 Dec: a springy chibi bounce, one per tap. No crouch before it (on a 760 px picture a crouch dip read as
+        // a bounce of its own): he springs up stretched a little, rounds out at the top, comes down and lands with one small
+        // squash that eases back without rebounding. Heights: head 55, body 30, low taps 12 (quick taps make them bigger).
+        const float HopAir = 0.38f, HopLand = 0.14f, HopStretch = 0.045f, HopSquash = 0.03f;
         float hopT = -1f, driftPx;
 
         void Bounce(float px) { hopT = 0f; hopSize = px; driftPx = 0f; }
@@ -773,17 +774,21 @@ namespace Aetherweave
             float jump = 0f, sqz = 1f, drift = 0f;
             if (hopT >= 0f)
             {
-                hopT += dt * HopSlow;
-                var pose = HomeHop.Sample(hopT);
-                jump = pose.pos.y / 0.8f * hopSize;   // the battle hop's apex is 0.8 m
-                drift = Mathf.Sin(Mathf.Clamp01(hopT / HomeHop.Duration) * Mathf.PI) * driftPx;   // out toward the tap and back
-                // owner, 23 Dec: "still 2 bounces per tap": on a 760 px picture the chibi's crouch and landing squash moved his
-                // head down ~70 px each, which read as two extra bounces. Keep the shape but scale the squash to the hop:
-                // ~15% of the battle amounts for a full head bounce, less for small ones, and half again on landing.
-                float k = 0.15f * Mathf.Clamp01(hopSize / 30f);
-                if (hopT >= HomeHop.Land) k *= 0.5f;
-                sqz = 1f + (pose.squash - 1f) * k;
-                if (hopT >= HomeHop.Duration) hopT = -1f;
+                hopT += dt;
+                float size = Mathf.Clamp01(hopSize / 55f);   // small hops squash less
+                if (hopT < HopAir)
+                {
+                    float u = hopT / HopAir;
+                    jump = 4f * u * (1f - u) * hopSize;                       // one parabola
+                    sqz = 1f + HopStretch * size * Mathf.Sin(u * Mathf.PI);    // taller in the air
+                    drift = Mathf.Sin(u * Mathf.PI) * driftPx;                  // out toward the tap and back
+                }
+                else if (hopT < HopAir + HopLand)
+                {
+                    float r = (hopT - HopAir) / HopLand;
+                    sqz = 1f - HopSquash * size * Mathf.Sin(r * Mathf.PI);      // one soft landing squash, no rebound
+                }
+                else hopT = -1f;
             }
             // lean toward the finger, hold, settle back
             leanLeft -= dt;
