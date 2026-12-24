@@ -8,7 +8,7 @@ namespace Aetherweave.EditorTools
 {
     /// <summary>
     /// Keeps Assets/Aetherweave/Private (content that is not public yet) out of a public build.
-    /// Hide(): takes every hero, banner and starting hero whose asset lives under Private out of the game database,
+    /// Hide(): takes every hero, banner, starting hero and weapon (and weapon banner) whose asset lives under Private out of the game database,
     /// checks nothing the build includes still points into Private, then moves the folder to "Private~"
     /// (Unity ignores folders ending in ~) and its .meta into Temp, so neither its art, its data nor its scripts are built.
     /// Restore(): puts the folder and its .meta back and runs a content update, which adds the private heroes and banners again.
@@ -46,8 +46,13 @@ namespace Aetherweave.EditorTools
                 {
                     db.gacha.banners.RemoveAll(b => b == null || b.testOnly || IsPrivate(b.featured5)
                         || b.pool.Exists(IsPrivate) || b.featured4.Exists(IsPrivate));
+                    // owner, 24 Dec: the private forms' signature weapons (sig_hector_adult, sig_tzayul_adult) live in Private too
+                    db.gacha.weaponBanners.RemoveAll(b => b == null || IsPrivate(b.featured5) || b.featured4.Exists(IsPrivate));
+                    if (IsPrivate(db.gacha.weaponFeatured5)) db.gacha.weaponFeatured5 = null;
+                    db.gacha.weaponFeatured4.RemoveAll(w => w == null || IsPrivate(w));
                     EditorUtility.SetDirty(db.gacha);
                 }
+                db.weapons.RemoveAll(w => w == null || IsPrivate(w));
                 foreach (var w in db.weapons) if (w != null && IsPrivate(w.signatureOwner)) { w.signatureOwner = null; EditorUtility.SetDirty(w); }
                 EditorUtility.SetDirty(db);
                 AssetDatabase.SaveAssets();
