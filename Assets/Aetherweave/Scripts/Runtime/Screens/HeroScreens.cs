@@ -657,6 +657,7 @@ namespace Aetherweave
             var h = Game.Owned(c.id);
             if (h != null) LodgeButton();
             var content = UI.Scroll(body, 12, 4);
+            UI.AddScrollBar(content);   // owner, 23 Dec: a bar down the right side
             // the tab opens at its top: built before the body has its height, the list came up scrolled to the bottom,
             // the first card cut under the tabs and the rows above it hidden (owner screenshots, 22 Dec)
             GameRoot.I.StartCoroutine(TopOnceLaidOut(content.GetComponentInParent<ScrollRect>()));
@@ -1176,8 +1177,10 @@ namespace Aetherweave
         /// <summary>A profile card: a panel with a gold heading; lines stack inside it and it grows to fit.</summary>
         static RectTransform ProfileCard(RectTransform p, string title)
         {
-            var card = UI.Panel(p);
-            UI.VLayout(card, 8, 24);
+            // owner, 23 Dec: the thin trim (as on the Skills cards), not the carved border, for a cleaner page
+            var card = UI.Panel(p, null, false);
+            UI.Trim(card, UI.Sandstone, true);
+            UI.VLayout(card, 8, 20);
             if (p.name == "ProfilePair") UI.Size(card, 0, -1, 1);   // half of a pair
             var t = UI.Text(card.transform, title, 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(t, -1, 40);

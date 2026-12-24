@@ -754,6 +754,28 @@ namespace Aetherweave
             return content;
         }
 
+        /// <summary>Gives a list made by Scroll a slim bar down its right side (drag it, or swipe the list). It hides when everything fits.</summary>
+        public static Scrollbar AddScrollBar(RectTransform content)
+        {
+            var sr = content != null ? content.GetComponentInParent<ScrollRect>() : null;
+            if (sr == null) return null;
+            var view = (RectTransform)sr.transform;
+            var track = Image(view, new Color(Obsidian.r, Obsidian.g, Obsidian.b, 0.85f), White, "ScrollBar");
+            track.rectTransform.anchorMin = new Vector2(1, 0); track.rectTransform.anchorMax = new Vector2(1, 1); track.rectTransform.pivot = new Vector2(1, 0.5f);
+            track.rectTransform.anchoredPosition = Vector2.zero; track.rectTransform.sizeDelta = new Vector2(20, 0);
+            var area = Fill(Node("Slide", track.transform));
+            var handle = Image(area, Sandstone, White, "Handle");
+            Fill(handle.rectTransform);
+            var bar = track.gameObject.AddComponent<Scrollbar>();
+            bar.direction = Scrollbar.Direction.BottomToTop;
+            bar.handleRect = handle.rectTransform; bar.targetGraphic = handle;
+            var cb = bar.colors; cb.normalColor = Color.white; cb.highlightedColor = GoldBright; cb.pressedColor = GoldBright; bar.colors = cb;
+            sr.verticalScrollbar = bar;
+            sr.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHideAndExpandViewport;
+            sr.verticalScrollbarSpacing = 10;
+            return bar;
+        }
+
         public static void Clear(Transform t)
         {
             for (int i = t.childCount - 1; i >= 0; i--)
