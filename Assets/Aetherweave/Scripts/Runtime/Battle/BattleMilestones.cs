@@ -55,6 +55,7 @@ namespace Aetherweave
                 if (M(t, "tavi", 2)) { GainEnergy(t, 30f); Pop(t, MilestoneBook.Of("tavi").passive, pending); }       // First to the Gate
                 if (M(t, "breno", 2)) { GainEnergy(t, 20f); Pop(t, MilestoneBook.Of("breno").passive, pending); }   // Born in the Mask
                 if (M(t, "ari", 2)) { foreach (var a in heroes) if (!a.dead) GainEnergy(a, 15f); Pop(t, MilestoneBook.Of("ari").passive, pending); }   // Ari, Captain's Rhythm: the crew starts with a burst of energy
+                if (M(t, "xico", 2)) { t.counter = true; pending.Add(new BattleEvent { type = BattleEventType.Trait, source = t, target = t, text = "Counter stance" }); Pop(t, MilestoneBook.Of("xico").passive, pending); }   // Xico, Never Kneel: he starts the battle in his counter stance
                 if (M(t, "nilo", 2)) { AddBuff(t, StatKind.SPD, 0.15f, pending, 2); Pop(t, MilestoneBook.Of("nilo").passive, pending); }   // Fresh Coat: up the wall first
                 if (M(t, "ishan", 2)) { foreach (var a in heroes) if (!a.dead) a.spd += 5f; Pop(t, MilestoneBook.Of("ishan").passive, pending); }   // Never Lost
                 if (M(t, "garrick", 2))
@@ -152,6 +153,8 @@ namespace Aetherweave
             if (M(u, "breno", 1)) foreach (var f in hitLog) if (!f.dead && !f.isHero) AddBuff(f, StatKind.SPD, -0.15f, ev, 2);
             // Ari, Captain's Rhythm: Riverdrum Cadence also heals each ally 5% of his max HP
             if (M(u, "ari", 1)) foreach (var a in heroes) if (!a.dead) Heal(u, a, a.maxHp * 0.05f, ev, null);
+            // Xico, Never Kneel: Obsidian Answer also cuts its target's DEF by 10% for 2 turns
+            if (M(u, "xico", 1) && target != null && !target.dead && !target.isHero) AddBuff(target, StatKind.DEF, -0.1f, ev, 2);
             // Nilo, Fresh Coat: Wet Paint in the eyes cuts the ATK of each enemy it hit by 10% for 2 turns
             if (M(u, "nilo", 1)) foreach (var f in hitLog) if (!f.dead && !f.isHero) AddBuff(f, StatKind.ATK, -0.1f, ev, 2);
             // Tavi, First to the Gate: Ring the Alarm gets the whole party moving
@@ -288,7 +291,7 @@ namespace Aetherweave
         // ---------- numbers the moves read ----------
 
         /// <summary>Extra Frenzy, Flourish hits; longer Anthem boosts; Kemmet's wider judgment.</summary>
-        int MsExtraHits(BattleUnit u) { int n = M(u, "durgan", 3) ? 2 : M(u, "caelum", 3) || M(u, "finn", 3) ? 1 : 0; PxExtraHits(u, ref n); return n; }
+        int MsExtraHits(BattleUnit u) { int n = M(u, "durgan", 3) ? 2 : M(u, "caelum", 3) || M(u, "finn", 3) || M(u, "xico", 3) ? 1 : 0; PxExtraHits(u, ref n); return n; }
         int MsAnthemTurns(BattleUnit u) { return M(u, "tezca", 3) || M(u, "lumen", 3) || M(u, "tzayul", 3) || M(u, "ari", 3) ? 1 : 0; }   // Pip's is a heavy blow now (23 Dec)
         float MsAnthemHeal(BattleUnit u) { return M(u, "toma", 3) ? 0.2f : 0.1f; }    // Festival of Lights heals 20%
         bool MsSameTarget(BattleUnit u) { return M(u, "bram", 3); }                   // Death Roll Fists

@@ -1601,6 +1601,40 @@
    "outfit2": "#f2b705",
    "reach": "Melee",
    "costumes": []
+  },
+  {
+   "id": "xico",
+   "name": "Xico Notchear",
+   "title": "War Captain of the Maizecrown",
+   "rarity": 4,
+   "element": "verdant",
+   "role": "Vanguard",
+   "weapon": "Notchear War Spear",
+   "personality": "Fierce",
+   "quote": "Tlaxcatlan's youngest war captain. He'd sooner die than kneel, and he'd rather fight than do either.",
+   "skillName": "Obsidian Answer",
+   "skillType": "riposte",
+   "ultName": "Maizecrown Onslaught",
+   "ultType": "flourish",
+   "limited": false,
+   "voicePitch": 0.95,
+   "tapLines": [
+    "You watch me like a man watching a jaguar. Good. Keep watching.",
+    "The ear? A sparring match in the maize fields when I was ten. ...I'll tell you who won some other time.",
+    "Your prince fumbles every word he says. I like him anyway. Don't tell him.",
+    "Durgan. Now there's a fighter. Next time, I want him to myself."
+   ],
+   "greetings": [
+    "Up already? Good. The best fights start at dawn.",
+    "Midday. Back home the fields would be pure gold right now.",
+    "Evening. Spear's oiled, sandals tied. In case anything interesting happens.",
+    "Can't sleep either? Sit. Tell me who you'd fight, if you could fight anyone."
+   ],
+   "outfit": "#e9c46a",
+   "outfit2": "#2a7a3b",
+   "reach": "Melee",
+   "attackRow": "Pierce",
+   "costumes": []
   }
  ],
  "enemies": [
@@ -15828,6 +15862,30 @@
    "desc": "Ari's great carved steering oar.",
    "pool": false,
    "icon": "wpn_sig_ari"
+  },
+  {
+   "id": "sig_xico",
+   "name": "Notchear War Spear",
+   "rarity": 4,
+   "type": "Spear",
+   "atk": 46,
+   "mods": [
+    {
+     "kind": "CritRate",
+     "value": 0.09
+    },
+    {
+     "kind": "SPD",
+     "value": 4.0
+    }
+   ],
+   "owner": "xico",
+   "cls": "Vanguard",
+   "any": false,
+   "bestFor": "Best for Xico: crit and speed keep his spear moving before the enemy's does.",
+   "desc": "Xico's obsidian war spear.",
+   "pool": true,
+   "icon": "wpn_sig_xico"
   }
  ],
  "weaponBanner": {
