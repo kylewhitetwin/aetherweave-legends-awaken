@@ -168,7 +168,7 @@ namespace Aetherweave
                 var tle = tb.gameObject.AddComponent<LayoutElement>(); tle.ignoreLayout = true;
             }
             GachaSequence.Shrine(art);
-            var pr = Widgets.Row(left, 80, 18);
+            var pr = Widgets.Row(left, 118, 18);   // owner, 23 Dec: room for the taller pity tablet
             var one = UI.Button(pr, "Summon ×1\n<size=18>" + PriceLabel(1) + "</size>", () => Pull(b, 1), BtnStyle.Dark, 28);
             UI.Size(one, 260, 80); Fit(one);
             one.interactable = Game.CanAffordPulls(1);
@@ -374,7 +374,7 @@ namespace Aetherweave
             var wbs = UI.Text(wcap.transform, string.IsNullOrEmpty(wb.subtitle) ? "Weapon banner" : wb.subtitle, 26, UI.Gold, TextAnchor.LowerLeft, true, FontStyle.Italic);
             UI.Fill(wbs.rectTransform, 24, 70, wf != null ? 600 : 24, 14);
             if (wf != null) { var inf = art.transform.Find("Info"); if (inf != null) inf.SetAsLastSibling(); }
-            var pr = Widgets.Row(left, 80, 18);
+            var pr = Widgets.Row(left, 118, 18);   // owner, 23 Dec: room for the taller pity tablet
             bool free = Tutorial.FreeForge;
             var one = UI.Button(pr, "Forge ×1\n<size=20>" + (free ? "Free" : cfg.weaponCost + " Fang Crystal") + "</size>", () => { if (Tutorial.FreeForge) FreeForge(); else PullWeapons(1); }, free ? BtnStyle.Free : BtnStyle.Dark, 28);
             UI.Size(one, 260, 80); Fit(one);
@@ -809,21 +809,21 @@ namespace Aetherweave
         {
             var tab = UI.Panel(parent, UI.PanelColor);
             tab.raycastTarget = false;
-            UI.Trim(tab, UI.Sandstone, true);   // owner, 23 Dec: the thin trim; the carved border ran over the pity lines
-            UI.Size(tab, width, 80);
-            UI.VLayout(tab, 2, 0);
-            var vl = tab.GetComponent<VerticalLayoutGroup>(); vl.padding = new RectOffset(20, 18, 7, 5);
+            // owner, 23 Dec: taller, so the three lines sit inside the carved border instead of under it
+            UI.Size(tab, width, 118);
+            UI.VLayout(tab, 4, 0, TextAnchor.MiddleLeft);
+            var vl = tab.GetComponent<VerticalLayoutGroup>(); vl.padding = new RectOffset(34, 32, 22, 20);
             foreach (var row in new[] { new object[] { l5, v5, max5 }, new object[] { l4, v4, max4 } })
             {
                 var r = Widgets.Row(tab.transform, 22, 10);
-                var lt = UI.Text(r, (string)row[0], 18, UI.Ink); UI.Size(lt, 110, 22);
+                var lt = UI.Text(r, (string)row[0], 19, UI.Ink); UI.Size(lt, 110, 22);
                 var holder = UI.Node("Bar", r); UI.Size(holder, -1, 10, 1);
                 var bar = Widgets.Bar(holder, (int)row[2] > 0 ? (int)row[1] / (float)(int)row[2] : 0f, UI.Gold, 10);
                 UI.Fill(bar.transform.parent.GetComponent<RectTransform>());
-                var vt = UI.Text(r, "<b>" + row[1] + "</b>/" + row[2], 18, UI.Ink, TextAnchor.MiddleRight); UI.Size(vt, 70, 22);
+                var vt = UI.Text(r, "<b>" + row[1] + "</b>/" + row[2], 19, UI.Ink, TextAnchor.MiddleRight); UI.Size(vt, 70, 22);
             }
-            var nt = UI.Text(tab.transform, note, 16, UI.Mute, TextAnchor.MiddleLeft);
-            UI.Size(nt, -1, 18);
+            var nt = UI.Text(tab.transform, note, 17, UI.Mute, TextAnchor.MiddleLeft);
+            UI.Size(nt, -1, 20);
             nt.resizeTextForBestFit = true; nt.resizeTextMinSize = 12; nt.resizeTextMaxSize = UI.PhoneSize(16);
         }
 
