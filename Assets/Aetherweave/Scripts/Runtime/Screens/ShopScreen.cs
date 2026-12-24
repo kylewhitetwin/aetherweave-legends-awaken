@@ -104,10 +104,31 @@ namespace Aetherweave
                 Relic.Pennant(col, new Vector2(1, 0), new Vector2(-16, 420), new Vector2(40, 210));
                 var glow = UI.Image(col, new Color(1f, 0.8f, 0.45f, 0.22f), UI.Soft, "Glow");
                 UI.Place(glow.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 0), new Vector2(520, 460));
-                var keeper = UI.FadedArt(col, who.portrait, Color.white);
+                // owner, 23 Dec: the home screen's cut-out (figure only), so his pleased face can swap in as it does at home
+                var portrait = who.portrait;
+                var cut = portrait != null ? Resources.Load<Sprite>("HomeCutouts/" + portrait.name) : null;
+                var keeper = cut != null ? HomeScreen.CutoutArt(col, cut, Color.white) : UI.FadedArt(col, portrait, Color.white);
                 UI.Place(keeper.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, -10), new Vector2(440, 440));
                 keeper.raycastTarget = true;
                 var hop = keeper.gameObject.AddComponent<HappyHop>();
+                if (cut != null)
+                {
+                    var face = Resources.Load<Sprite>("Reactions/" + portrait.name + "_pleased");
+                    if (face == null) face = Resources.Load<Sprite>("Reactions/" + who.id + "_pleased");
+                    Texture2D faceTex = null;
+                    if (face == null) faceTex = Resources.Load<Texture2D>("Reactions/" + portrait.name + "_pleased");
+                    if (face == null && faceTex == null) faceTex = Resources.Load<Texture2D>("Reactions/" + who.id + "_pleased");
+                    RawImage rx = null;
+                    if (face != null) rx = HomeScreen.CutoutArt(keeper.rectTransform, face, Color.white);
+                    else if (faceTex != null) { rx = UI.Node("Face", keeper.rectTransform).gameObject.AddComponent<RawImage>(); rx.texture = faceTex; rx.raycastTarget = false; }
+                    if (rx != null)
+                    {
+                        UI.Fill(rx.rectTransform);
+                        hop.face = rx.gameObject.AddComponent<CanvasGroup>();
+                        hop.face.alpha = 0f; hop.face.blocksRaycasts = false; hop.face.interactable = false;
+                        hop.body = keeper;
+                    }
+                }
                 UI.Click(keeper, () => { SayLine(cfg); hop.Hop(22f); }, false);
                 // owner, 23 Dec: a happy hop when you buy something (the screen rebuilds after a purchase, so it plays on the new one)
                 if (hopNext) { hopNext = false; hop.Hop(36f); }

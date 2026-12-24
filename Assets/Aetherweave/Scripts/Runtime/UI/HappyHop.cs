@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Aetherweave
 {
@@ -9,6 +10,14 @@ namespace Aetherweave
     /// </summary>
     public class HappyHop : MonoBehaviour
     {
+        /// <summary>Optional: the pleased face laid over the picture, shown for a moment with each hop (the picture itself,
+        /// <see cref="body"/>, hides meanwhile: a straight swap, as at home, so the two outlines never show together).</summary>
+        public CanvasGroup face;
+        public Graphic body;
+        public float faceFor = 1.6f;
+        float faceLeft;
+        Color bodyTint;
+        bool tintKept;
         const float Air = 0.38f, Land = 0.14f, Stretch = 0.045f, Squash = 0.03f;
         RectTransform rt;
         Vector2 basePos;
@@ -22,10 +31,20 @@ namespace Aetherweave
             if (rt == null) Awake();
             if (t >= 0f) { rt.anchoredPosition = basePos; rt.localScale = baseScale; }
             t = 0f; size = px;
+            faceLeft = faceFor;
         }
 
         void Update()
         {
+            if (face != null && body != null)
+            {
+                if (!tintKept) { bodyTint = body.color; tintKept = true; }
+                faceLeft = Mathf.Max(0f, faceLeft - Time.unscaledDeltaTime);
+                float want = faceLeft > 0f ? 1f : 0f;
+                if (face.alpha != want) face.alpha = want;
+                var bt = bodyTint; bt.a = want > 0f ? 0.004f : bodyTint.a;   // 0.004, not 0: a clear picture stops catching taps
+                if (body.color != bt) body.color = bt;
+            }
             if (t < 0f || rt == null) return;
             t += Time.unscaledDeltaTime;
             float k = Mathf.Clamp01(size / 55f), jump = 0f, sqz = 1f;

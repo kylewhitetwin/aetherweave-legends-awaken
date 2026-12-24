@@ -637,3 +637,4 @@ Sweep (owner, 21 Dec, "look for bugs and tighten"): dates written and read in in
 - 23 Dec: Build Team formation bar: everything 28 px inside the carved border; Power + formation on the left, Auto/Clear/Presets/? pinned right, one row height.
 - 23 Dec: summon pity tablet taller (118, carved border kept, padding 34/32/22/20); its row on the hero and forge banners is 118 tall.
 - 23 Dec: shopkeeper hops (HappyHop.cs, the home companion's bounce curve) after any purchase, sale or trade in the shop (36 px), and a small hop (22) when tapped.
+- 23 Dec: shop keeper uses his home cut-out (HomeCutouts) when there is one, and his pleased face swaps in for 1.6 s with each hop (HappyHop.face/body); HomeScreen.CutoutArt is internal now.
