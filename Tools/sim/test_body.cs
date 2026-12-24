@@ -297,12 +297,13 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(Weapons.Forge(best,sp) && best.asc==1 && Weapons.Copies(wd.id).Count==1,"forging a copy raises the weapon +1 and uses the copy");
   var carry=new WeaponItem{uid="wcarry",id=wd.id,asc=2}; AS.weapons.Add(carry);
   Check(Weapons.Forge(best,carry) && best.asc==4,"a copy's own + carries over (+1 + 2 + 1 = +4)");
+  best.asc=WeaponData.MaxAscension-1;   // forged up to one short of the cap
   AS.temper4=1; int wr4=wd.rarity; if(wr4==3) AS.temper3=1; else if(wr4==5) AS.temper5=1;
   Check(Weapons.ForgeWithStone(best) && best.asc==WeaponData.MaxAscension && !Weapons.ForgeWithStone(best),"a Temper Stone forges +1 and nothing goes past +"+WeaponData.MaxAscension);
   for(int k=0;k<3;k++) Weapons.Grant(wd);
   var lone=WP["g_oakheart"]; Weapons.Grant(lone); Weapons.Grant(lone); Weapons.Grant(lone);
   var ex=Weapons.Extras();
-  Check(ex.Count==3 && ex.TrueForAll(x=>x.id==wd.id),"extras are copies of a maxed weapon; a weapon still short of +5 keeps its copies ("+ex.Count+")");
+  Check(ex.Count==3 && ex.TrueForAll(x=>x.id==wd.id),"extras are copies of a maxed weapon; a weapon still short of +"+WeaponData.MaxAscension+" keeps its copies ("+ex.Count+")");
   var h0=AS.heroes[0]; var eqItem=Weapons.Copies(wd.id).Find(x=>x!=best); h0.weapon=eqItem.uid;
   int gain=Weapons.MeldAllExtras();
   Check(gain==2*db.gacha.MeldEmbers(wd.rarity) && AS.forgeEmbers==gain && Weapons.Copies(wd.id).Contains(eqItem) && Weapons.Copies(wd.id).Count==2,"meld all extras pays embers and never melds an equipped copy ("+gain+")");

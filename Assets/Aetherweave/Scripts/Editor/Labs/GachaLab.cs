@@ -150,7 +150,7 @@ namespace Aetherweave.EditorTools
                 foreach (var n in new[] { "id", "displayName", "rarity", "type", "icon", "baseAtk", "mods", "signatureOwner", "bestFor", "description", "inGachaPool" })
                     EditorGUILayout.PropertyField(wso.FindProperty(n), true);
                 if (wso.ApplyModifiedProperties()) LabUtil.Dirty(wSel);
-                EditorGUILayout.LabelField("At +5: ATK " + wSel.Atk(WeaponData.MaxAscension) + " and effects ×" + wSel.Scale(WeaponData.MaxAscension).ToString("0.00"));
+                EditorGUILayout.LabelField("At +" + WeaponData.MaxAscension + ": ATK " + wSel.Atk(WeaponData.MaxAscension) + " and effects ×" + wSel.Scale(WeaponData.MaxAscension).ToString("0.00"));
                 if (GUILayout.Button("Remove from game", GUILayout.Width(180)) && EditorUtility.DisplayDialog("Remove weapon", "Remove " + wSel.displayName + " from the weapon list? The asset file stays.", "Remove", "Cancel"))
                 { db.weapons.Remove(wSel); LabUtil.Dirty(db); wSel = null; }
             }
