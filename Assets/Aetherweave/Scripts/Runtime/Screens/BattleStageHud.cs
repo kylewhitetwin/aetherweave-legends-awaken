@@ -104,7 +104,14 @@ namespace Aetherweave
             public RectTransform dots;
             public string dotKey = "";
             public float raise;
+            // owner, 23 Dec (party bar "B"): the hit trail, flash and shake, the window's rim, the KO mark
+            public Image trailFill, flash, rim, ko;
+            public float trail = 1f, lastHp = -1f, hit, shake;
         }
+
+        // the party bar: one carved frame, a bust window per hero (owner, 23 Dec)
+        const float WinW = 92f, WinH = 80f, WinGap = 6f, BarPad = 8f;
+        RectTransform partyFrame;
 
         class EnemyBar
         {
@@ -370,7 +377,7 @@ namespace Aetherweave
             descPanel.localScale = new Vector3(ds, ds, 1f);
             descPanel.anchoredPosition = new Vector2(-Margin, Margin + cmdH * cs + 12);
             foreach (var b in bars) if (b.rt != null) b.rt.localScale = vb;
-            BottomHeight = Margin + Mathf.Max(CardMaxW + 44f + 18f, cmdH * CmdBase) * sb;
+            BottomHeight = Margin + Mathf.Max(WinH + 24f + BarPad * 2f + 30f, cmdH * CmdBase) * sb;
         }
 
         // ================================================================== top right
@@ -396,58 +403,101 @@ namespace Aetherweave
             Build();
             foreach (var c in cards) if (c.rt != null) UnityEngine.Object.Destroy(c.rt.gameObject);
             cards.Clear();
+            if (partyFrame != null) UnityEngine.Object.Destroy(partyFrame.gameObject);
             if (heroes == null || heroes.Count == 0) return;
             int n = heroes.Count;
-            float w = Mathf.Min(CardMaxW, (PartyMaxW - (n - 1) * CardGap) / n);
+            float w = Mathf.Min(WinW, (PartyMaxW - BarPad * 2 - (n - 1) * WinGap) / n);
+            // one carved frame behind all the windows
+            var fr = UI.Image(partyRow, InkPanel, UI.RoundedSmall, "PartyBar");
+            fr.raycastTarget = false;
+            partyFrame = fr.rectTransform;
+            UI.Place(partyFrame, Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(BarPad * 2 + n * w + (n - 1) * WinGap, WinH + 24f + BarPad * 2));
+            UI.Trim(fr, UI.Gold);
+            partyFrame.SetAsFirstSibling();
             for (int i = 0; i < n; i++)
             {
                 var u = heroes[i];
                 if (u == null) continue;
-                cards.Add(MakeCard(u, i * (w + CardGap), w));
+                cards.Add(MakeCard(u, BarPad + i * (w + WinGap), w));
             }
             SetActing(acting);
         }
 
+        /// <summary>One hero in the party bar: his right-facing bust (Resources/Sides/&lt;id&gt;_bust_r, else his battle art) in
+        /// a window, the ultimate gauge up its right edge, HP under it (green, amber, red) with a trail that drains after a
+        /// hit, status icons over the top. Tap: his pop-up (or his ultimate when it's ready on his turn).</summary>
         Card MakeCard(BattleUnit u, float x, float w)
         {
             var c = new Card { u = u };
-            float portrait = w;          // square face
-            float h = portrait + 44;      // + hp and energy bars
+            float h = WinH + 24f;
             c.rt = UI.Node("Card_" + u.name, partyRow);
-            UI.Place(c.rt, Vector2.zero, Vector2.zero, new Vector2(x, 0), new Vector2(w, h));
+            UI.Place(c.rt, Vector2.zero, Vector2.zero, new Vector2(x, BarPad), new Vector2(w, h));
             c.group = c.rt.gameObject.AddComponent<CanvasGroup>();
 
             c.glow = UI.Image(c.rt, new Color(1f, 0.82f, 0.35f, 0f), UI.Soft, "UltGlow");
-            UI.Place(c.glow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(w * 1.7f, h * 1.5f));
+            UI.Place(c.glow.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 0.5f), new Vector2(0, -WinH * 0.5f), new Vector2(w * 1.6f, WinH * 1.6f));
+            c.glow.raycastTarget = false;
             c.glow.gameObject.SetActive(false);
 
-            c.tablet = UI.Image(c.rt, InkPanel, UI.RoundedSmall, "Tablet");
-            UI.Fill(c.tablet.rectTransform);
+            // the window: his element's colour behind the bust
+            var ec = ElementInfo.Color(u.element);
+            c.tablet = UI.Image(c.rt, new Color(ec.r * 0.32f, ec.g * 0.32f, ec.b * 0.32f, 1f), UI.White, "Window");
             c.tablet.raycastTarget = true;
-            UI.Trim(c.tablet, UI.SandstoneDark);
+            var wrt = c.tablet.rectTransform;
+            UI.Place(wrt, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(w, WinH));
+            c.tablet.gameObject.AddComponent<RectMask2D>();
+            Sprite bust = u.hero != null ? Resources.Load<Sprite>("Sides/" + u.hero.id + "_bust_r") : null;
+            var art = UI.Image(wrt, u.Tint, bust != null ? bust : u.Art, "Bust");
+            art.raycastTarget = false; art.preserveAspect = true;
+            var art2 = art.sprite;
+            float aw = w * 1.35f, ah = art2 != null ? aw * art2.rect.height / Mathf.Max(1f, art2.rect.width) : WinH;
+            // head and shoulders: the face sits a little right of centre and about a third down the bust
+            var art_rt = art.rectTransform;
+            art_rt.anchorMin = art_rt.anchorMax = new Vector2(1, 1); art_rt.pivot = new Vector2(1, 1);
+            art_rt.sizeDelta = new Vector2(aw, ah);
+            art_rt.anchoredPosition = bust != null ? new Vector2(w * 0.12f, ah * 0.14f) : new Vector2(w * 0.17f, 0);
+            c.art = art;
 
-            var box = Widgets.PortraitBox(c.tablet.transform, u.Art, u.Tint);
-            UI.Place(box.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -5), new Vector2(w - 10, portrait - 10));
-            c.art = box.transform.childCount > 0 ? box.transform.GetChild(0).GetComponent<Image>() : null;
-            UI.TrimToFront(c.tablet);
+            c.ko = UI.Image(wrt, new Color(0, 0, 0, 0.55f), UI.White, "KO");
+            UI.Fill(c.ko.rectTransform); c.ko.raycastTarget = false;
+            var kt = UI.Text(c.ko.transform, "KO", 26, new Color32(255, 120, 100, 255), TextAnchor.MiddleCenter, false, FontStyle.Bold);
+            UI.Fill(kt.rectTransform); UI.Shadow(kt, 2);
+            c.ko.gameObject.SetActive(false);
 
-            var el = UI.ElementIcon(c.tablet.transform, u.element, 26);
+            c.flash = UI.Image(wrt, new Color(1f, 0.15f, 0.1f, 0f), UI.White, "HitFlash");
+            UI.Fill(c.flash.rectTransform); c.flash.raycastTarget = false;
+
+            // the ultimate gauge up the right edge
+            var gb = UI.Image(wrt, new Color(0, 0, 0, 0.6f), UI.White, "UltBack");
+            gb.raycastTarget = false;
+            var gbr = gb.rectTransform; gbr.anchorMin = new Vector2(1, 0); gbr.anchorMax = new Vector2(1, 1); gbr.pivot = new Vector2(1, 0.5f);
+            gbr.offsetMin = new Vector2(-9, 4); gbr.offsetMax = new Vector2(-3, -4);
+            c.energyFill = UI.Image(gbr, new Color32(110, 200, 255, 255), UI.White, "Ult");
+            c.energyFill.raycastTarget = false;
+            c.energyFill.type = Image.Type.Filled; c.energyFill.fillMethod = Image.FillMethod.Vertical; c.energyFill.fillOrigin = 0;
+            UI.Fill(c.energyFill.rectTransform, 1, 1, 1, 1);
+
+            var el = UI.ElementIcon(wrt, u.element, 22);
             el.raycastTarget = false;
-            UI.Place(el.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-6, -6), new Vector2(26, 26));
+            UI.Place(el.rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(3, -3), new Vector2(22, 22));
 
-            c.dots = UI.Node("Effects", c.tablet.transform);
-            UI.Place(c.dots, new Vector2(0, 0), new Vector2(0, 0), new Vector2(8, 46), new Vector2(w - 16, 20));
+            // the window's own rim (gold on his turn)
+            c.rim = UI.Image(c.rt, Color.white, UI.White, "Rim");
+            c.rim.raycastTarget = false;
+            UI.Place(c.rim.rectTransform, new Vector2(0, 1), new Vector2(0, 1), Vector2.zero, new Vector2(w, WinH));
+            c.rim.gameObject.AddComponent<Outline>();
+            c.rim.color = new Color(0, 0, 0, 0.004f);
+            var ro = c.rim.GetComponent<Outline>(); ro.effectDistance = new Vector2(2, -2); ro.effectColor = UI.SandstoneDark;
 
-            // HP (green) with the shield laid over it in pale blue
-            var hpBack = UI.Image(c.tablet.transform, HpBack, UI.Pill, "HpBack");
-            UI.Place(hpBack.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(w - 12, 18));
+            c.dots = UI.Node("Effects", c.rt);
+            UI.Place(c.dots, new Vector2(0, 1), new Vector2(0, 0), new Vector2(2, 4), new Vector2(w - 4, 18));
+
+            // HP under the window: a trail (what the last hit took, draining) under the colour
+            var hpBack = UI.Image(c.rt, HpBack, UI.Pill, "HpBack");
+            UI.Place(hpBack.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 2), new Vector2(w, 18));
+            c.trailFill = BarFill(hpBack.rectTransform, new Color32(255, 236, 200, 255), "Trail");
             c.hpFill = BarFill(hpBack.rectTransform, HpGreen, "Hp");
             c.shieldFill = BarFill(hpBack.rectTransform, ShieldBlue, "Shield");
-            // energy (gold) under it
-            var enBack = UI.Image(c.tablet.transform, HpBack, UI.Pill, "EnergyBack");
-            UI.Place(enBack.rectTransform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 6), new Vector2(w - 12, 11));
-            c.energyFill = BarFill(enBack.rectTransform, EnergyGold, "Energy");
-            c.energyFill.rectTransform.offsetMin = new Vector2(1, 1); c.energyFill.rectTransform.offsetMax = new Vector2(-1, -1);
 
             var cc = c;
             UI.Click(c.tablet, () => CardTapped(cc));
@@ -471,39 +521,62 @@ namespace Aetherweave
         {
             acting = u;
             foreach (var c in cards)
-                if (c.tablet != null) UI.Trim(c.tablet, c.u == u ? UI.GoldBright : UI.SandstoneDark);
+                if (c.rim != null) c.rim.GetComponent<Outline>().effectColor = c.u == u ? UI.GoldBright : UI.SandstoneDark;
         }
 
         void RefreshCard(Card c, float time)
         {
             var u = c.u;
             if (u == null || c.rt == null) return;
+            float dt = Time.unscaledDeltaTime;
             float max = Mathf.Max(1f, u.maxHp);
-            SetBar(c.hpFill, u.dead ? 0 : u.hp / max);
+            float hp = u.dead ? 0f : u.hp / max;
+            // a hit: flash red, a quick shake, and the trail holds the old health then drains down to it
+            if (c.lastHp >= 0f && hp < c.lastHp - 0.001f) { c.hit = 1f; c.shake = 1f; }
+            if (hp > c.trail) c.trail = hp;
+            c.lastHp = hp;
+            c.hit = Mathf.MoveTowards(c.hit, 0f, dt * 3f);
+            if (c.hit <= 0.5f) c.trail = Mathf.MoveTowards(c.trail, hp, dt * 0.6f);
+            SetBar(c.hpFill, hp);
+            SetBar(c.trailFill, c.trail);
             SetBar(c.shieldFill, u.dead ? 0 : u.shield / max);
-            SetBar(c.energyFill, u.ultCost > 0 ? u.energy / u.ultCost : 0);
+            c.hpFill.color = hp > 0.5f ? HpGreen : hp > 0.25f ? (Color)new Color32(240, 180, 60, 255) : (Color)new Color32(230, 70, 60, 255);
+            if (c.flash != null) c.flash.color = new Color(1f, 0.15f, 0.1f, 0.45f * c.hit);
+            c.shake = Mathf.MoveTowards(c.shake, 0f, dt * 4f);
+            float sx = Mathf.Sin(time * 60f) * 4f * c.shake;
 
-            // raised when acting
-            float target = u == acting && !u.dead ? 18f : 0f;
-            c.raise = Mathf.MoveTowards(c.raise, target, Time.unscaledDeltaTime * 140f);
-            var p = c.rt.anchoredPosition; p.y = c.raise; c.rt.anchoredPosition = p;
+            float ult = u.ultCost > 0 ? u.energy / u.ultCost : 0;
+            if (c.energyFill != null) c.energyFill.fillAmount = Mathf.Clamp01(ult);
 
-            // dead: greyed
-            c.group.alpha = u.dead ? 0.55f : 1f;
+            // lifted on his turn
+            float target = u == acting && !u.dead ? 8f : 0f;
+            c.raise = Mathf.MoveTowards(c.raise, target, dt * 80f);
+            var p = c.rt.anchoredPosition; p.y = BarPad + c.raise; c.rt.anchoredPosition = p;
+            if (c.tablet != null) { var tp = c.tablet.rectTransform.anchoredPosition; tp.x = sx; c.tablet.rectTransform.anchoredPosition = tp; }
+
+            // knocked out: grey with KO
+            c.group.alpha = u.dead ? 0.7f : 1f;
             if (c.art != null) c.art.color = u.dead ? new Color(0.32f, 0.32f, 0.32f, 1f) : u.Tint;
+            if (c.ko != null && c.ko.gameObject.activeSelf != u.dead) c.ko.gameObject.SetActive(u.dead);
 
-            // full Ultimate: a pulsing gold glow
+            // a full ultimate: the gauge pulses gold, a soft glow behind the window
             bool ready = UltReady(u);
             if (c.glow.gameObject.activeSelf != ready) c.glow.gameObject.SetActive(ready);
+            var ro = c.rim != null ? c.rim.GetComponent<Outline>() : null;
             if (ready)
             {
                 float pulse = 0.5f + 0.5f * Mathf.Sin(time * 5f);
-                c.glow.color = new Color(1f, 0.82f, 0.35f, 0.35f + 0.45f * pulse);
-                UI.Trim(c.tablet, Color.Lerp(UI.Gold, UI.GoldBright, pulse));
+                c.glow.color = new Color(1f, 0.82f, 0.35f, 0.3f + 0.4f * pulse);
+                if (c.energyFill != null) c.energyFill.color = Color.Lerp(EnergyGold, Color.white, pulse * 0.5f);
+                if (ro != null) ro.effectColor = Color.Lerp(UI.Gold, UI.GoldBright, pulse);
             }
-            else UI.Trim(c.tablet, u == acting && !u.dead ? UI.GoldBright : UI.SandstoneDark);
+            else
+            {
+                if (c.energyFill != null) c.energyFill.color = new Color32(110, 200, 255, 255);
+                if (ro != null) ro.effectColor = u == acting && !u.dead ? UI.GoldBright : UI.SandstoneDark;
+            }
 
-            UpdateDots(u, c.dots, ref c.dotKey, 18f);
+            UpdateDots(u, c.dots, ref c.dotKey, 16f);
         }
 
         // ================================================================== enemies
