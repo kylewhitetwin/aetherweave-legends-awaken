@@ -24,9 +24,12 @@ namespace Aetherweave
             var inner = UI.Image(root.rectTransform, new Color(ec.r * 0.3f, ec.g * 0.3f, ec.b * 0.3f, 1f), UI.White, "Inner");
             inner.raycastTarget = false;
             var rt = inner.rectTransform;
-            UI.Fill(rt, 3, 3, 3, 3);
+            // Muse's carved frame is wider than the flat rim: the picture sits inside its band
+            var frameArt = Resources.Load<Sprite>("Rail/minicard_frame_" + Mathf.Clamp(c.rarity, 3, 5));
+            float inset = frameArt != null ? Mathf.Round(w * 0.075f) : 3f;
+            UI.Fill(rt, inset, inset, inset, inset);
             inner.gameObject.AddComponent<RectMask2D>();
-            w -= 6; h -= 6;
+            w -= inset * 2; h -= inset * 2;
             // a soft glow behind the bust
             var glow = UI.Image(rt, new Color(ec.r, ec.g, ec.b, 0.35f), UI.Soft, "Glow");
             glow.raycastTarget = false;
@@ -65,7 +68,6 @@ namespace Aetherweave
                 lv.rectTransform.offsetMin = lv.rectTransform.offsetMax = Vector2.zero;
             }
             // Muse's carved mini-card frame for this rarity (Resources/Rail/minicard_frame_<3|4|5>), laid over the edge when present
-            var frameArt = Resources.Load<Sprite>("Rail/minicard_frame_" + Mathf.Clamp(c.rarity, 3, 5));
             if (frameArt != null)
             {
                 root.color = new Color(0.05f, 0.04f, 0.035f, 1f);
