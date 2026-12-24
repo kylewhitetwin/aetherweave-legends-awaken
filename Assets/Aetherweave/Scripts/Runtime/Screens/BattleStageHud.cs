@@ -206,7 +206,7 @@ namespace Aetherweave
             UI.Place(cmdBlock, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-Margin, Margin), new Vector2(cmdW, cmdH));
             float cx = 0;
             var kinds = new[] { ActionKind.Attack, ActionKind.Skill, ActionKind.Ultimate, ActionKind.Defend };
-            string[] labels = { "Attack", "Skill", "Ultimate", "Defend" };
+            string[] labels = { "Attack", "Skill", "Ultimate", "Guard" };   // owner, 23 Dec: "Guard" (matches its description)
             for (int i = 0; i < 4; i++) { AddCmd(kinds[i], labels[i], cx, DiscSizes[i]); cx += DiscSizes[i] * 1.3f + 6 + DiscGap; }
             cmdBlock.gameObject.SetActive(false);
 
