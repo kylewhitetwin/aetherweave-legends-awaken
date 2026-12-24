@@ -641,3 +641,4 @@ Sweep (owner, 21 Dec, "look for bugs and tighten"): dates written and read in in
 - 23 Dec: Pizo's new side profiles (owner's sheet); busts cropped at his belt line (the trident hung below it) so he sits on the mini card's name strip instead of floating.
 - 23 Dec: hero page tabs 186 wide (were 156): "Costumes" no longer wraps.
 - 23 Dec: Skills tab move cards: thin trim, name + kind/level on one line, description full width, chips / Level up / cost stacked on the right (150 tall). Hero page 3- and 5-star frames: stars 44 px, outlined, centred inside the nameplate (y 0.137).
+- 23 Dec: hero list cards: plate stars 19 px (were 13), outlined, right of the level; level text 16.
