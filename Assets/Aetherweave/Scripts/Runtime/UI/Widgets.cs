@@ -93,7 +93,7 @@ namespace Aetherweave
             UnityEngine.Object.Destroy(stars.gameObject);
         }
 
-        static void OutlineStars(RectTransform stars)
+        internal static void OutlineStars(RectTransform stars)
         {
             foreach (var g in stars.GetComponentsInChildren<Graphic>())
             {
