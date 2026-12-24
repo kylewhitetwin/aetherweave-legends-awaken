@@ -240,7 +240,9 @@ namespace Aetherweave
             if (painted)
             {
                 // the painted nameplate runs across the foot of the frame: the name above, the stars below
-                name.rectTransform.anchorMin = new Vector2(0.13f, 0.108f); name.rectTransform.anchorMax = new Vector2(0.87f, 0.168f);
+                // 3- and 5-star frames: the stars sit just above the small diamond at the foot (owner, 23 Dec), so the name moves up a little
+                bool lift = !bigStars && !GemFrame(c) && UI.CardFrame(c.rarity) != null;
+                name.rectTransform.anchorMin = new Vector2(0.13f, lift ? 0.142f : 0.108f); name.rectTransform.anchorMax = new Vector2(0.87f, lift ? 0.198f : 0.168f);
                 name.rectTransform.offsetMin = Vector2.zero; name.rectTransform.offsetMax = Vector2.zero;
             }
             else UI.Place(name.rectTransform, new Vector2(0, 0), new Vector2(0, 0), new Vector2(10, 30), new Vector2(180, 28));
@@ -256,7 +258,7 @@ namespace Aetherweave
                 OutlineStars(stars);
             }
             else if (painted && GemFrame(c)) SplitAroundGem(stars, 0.082f, ss);   // two either side of the 4-star gem
-            else if (painted) UI.Place(stars, new Vector2(0.5f, 0.082f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(c.rarity * (ss + 1), ss));
+            else if (painted) UI.Place(stars, new Vector2(0.5f, UI.CardFrame(c.rarity) != null ? 0.122f : 0.082f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(c.rarity * (ss + 1), ss));   // clear of the diamond
             else UI.Place(stars, new Vector2(0, 0), new Vector2(0, 0), new Vector2(10, 8), new Vector2(c.rarity * 17, 16));
             if (locked)
             {
