@@ -4065,6 +4065,10 @@ namespace Aetherweave
         /// mission is written. Pip's scenes and lines that name Bartholomew wait for it too (LodgeLines.Gate).</summary>
         public const string BartholomewFreed = "1-6";
 
+        /// <summary>The stage of the Tlaxcatlan feast, where Bram and Durgan first meet (owner, 24 Dec). REMINDER: a placeholder
+        /// until Act 1 is renumbered; set it to the feast's stage then. Their Lodge scenes and lines about each other wait for it.</summary>
+        public const string TlaxcatlanFeast = "3-6";
+
         static string StoryNeed(string hero, string outing)
         {
             switch (hero + "/" + outing)
@@ -4072,6 +4076,8 @@ namespace Aetherweave
                 case "bartholomew/stars": case "bartholomew/bath": case "bartholomew/room": return BartholomewFreed;
                 // owner, 24 Dec: Pip meets Bartholomew only when he is freed, so the Pip scenes that speak of him wait too
                 case "pip/pip_loft": case "pip/tavern": case "pip/stars": case "pip/fav_pip": return BartholomewFreed;
+                // owner, 24 Dec: Bram and Durgan first meet at the Tlaxcatlan feast; scenes that mention their rivalry wait for it
+                case "durgan/tavern": case "durgan/stars": case "durgan/bath": case "durgan/room": case "bram/tavern": return TlaxcatlanFeast;
                 case "hildergrant/room": return "4-6";
                 case "lucien/bath": case "lucien/room": return "2-6";
                 case "ishan/bath": case "ishan/room": return "3-6";

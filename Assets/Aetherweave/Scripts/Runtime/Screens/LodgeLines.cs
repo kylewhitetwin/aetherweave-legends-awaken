@@ -21,7 +21,14 @@ namespace Aetherweave
         /// so it falls back to a line that names nobody.</summary>
         public static string Gate(string hero, string line)
         {
-            if (line == null || line.IndexOf("Bartholomew", System.StringComparison.Ordinal) < 0 || hero == "bartholomew") return line;
+            if (line == null) return line;
+            // owner, 24 Dec: Bram and Durgan first meet at the Tlaxcatlan feast, so their rivalry lines wait for it
+            if ((hero == "bram" && line.Contains("Durgan")) || (hero == "durgan" && line.Contains("Bram")))
+            {
+                if (Game.Save != null && Game.Save.cleared.Contains(LodgeCityScreen.TlaxcatlanFeast)) return line;
+                return hero == "bram" ? "Of course I won." : "VICTORY!";
+            }
+            if (line.IndexOf("Bartholomew", System.StringComparison.Ordinal) < 0 || hero == "bartholomew") return line;
             if (Game.Save != null && Game.Save.cleared.Contains(LodgeCityScreen.BartholomewFreed)) return line;
             return hero == "pip" && line.StartsWith("I WON") ? "I WON! I'm telling everyone!" : "";
         }
