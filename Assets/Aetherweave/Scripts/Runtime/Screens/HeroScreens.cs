@@ -502,6 +502,22 @@ namespace Aetherweave
                 UI.Place(nb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(1, 0.5f), new Vector2(650, -406), new Vector2(64, 120));
             }
             SpeechBubble();
+            if (Game.Owned(c.id) != null)
+            {
+                // favourite and lock stacked in the gap right of the portrait, above the next arrow (owner, 23 Dec)
+                float top = 14f + GameRoot.PillClear;
+                bool fav = HeroExtras.IsFavorite(c.id);
+                var fb = UI.Button(root, null, () => { bool on = HeroExtras.ToggleFavorite(c.id); GameRoot.I.Toast(on ? c.ShortName + " is a favourite" : "Removed from favourites"); Rebuild(); }, fav ? BtnStyle.ChipOn : BtnStyle.Chip);
+                UI.Place(fb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(1, 1), new Vector2(650, -top), new Vector2(64, 60));
+                var hi = UI.HeartImage(fb.transform, fav);
+                UI.Place(hi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(34, 34));
+                bool lk = HeroExtras.IsLocked(c.id);
+                var lb = UI.Button(root, null, () => { bool on = HeroExtras.ToggleLock(c.id); GameRoot.I.Toast(on ? "Locked: Auto team keeps " + c.ShortName + " in place" : "Unlocked"); Rebuild(); }, lk ? BtnStyle.ChipOn : BtnStyle.Chip);
+                UI.Place(lb.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(1, 1), new Vector2(650, -top - 72f), new Vector2(64, 60));
+                var li = UI.Image(lb.transform, lk ? Color.white : new Color(1, 1, 1, 0.45f), UI.LockIcon != null ? UI.LockIcon : UI.Diamond, "Lock");   // dim when unlocked
+                li.preserveAspect = true; li.raycastTarget = false;
+                UI.Place(li.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(36, 36));
+            }
 
             // the info side sits on an obsidian tablet
             var tablet = UI.Panel(root, UI.PanelColor);
@@ -522,7 +538,7 @@ namespace Aetherweave
             hl.padding = new RectOffset(0, Mathf.RoundToInt(cornerW + 24), 0, 0);
             head.gameObject.AddComponent<LayoutElement>().minHeight = 290;
             // the name row (owner-approved mockup, 23 Dec, "Hero page header mockups" board A): the name, then the element
-            // and class boxes side by side, each with its symbol; the favourite and lock buttons at the row's right end
+            // and class boxes side by side, each with its symbol (the favourite and lock sit beside the portrait, owner 23 Dec)
             var nameRow = Widgets.Row(head, 70, 12);
             var hc = c;
             var nm = UI.Text(nameRow, c.displayName, 54, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
@@ -537,30 +553,15 @@ namespace Aetherweave
             TagIcon(classTag, clIcons != null && clIx < clIcons.Length ? clIcons[clIx] : null, ClassInfo.Name(c.Class));
             // the name takes its own width, so the boxes sit right after it; a long name shrinks to leave them room
             float boxesW = TagWidth(ElementInfo.Name(c.element)) + TagWidth(ClassInfo.Name(c.Class)) + 24f;
-            float maxNameW = Mathf.Max(200f, headW - boxesW - (own ? 2 * 64 + 36 : 12));
+            float maxNameW = Mathf.Max(200f, headW - boxesW - 12f);
             UI.Size(nm, Mathf.Min(nm.preferredWidth + 6f, maxNameW), 70);
             nm.resizeTextForBestFit = true; nm.resizeTextMinSize = 28; nm.resizeTextMaxSize = nm.fontSize; nm.verticalOverflow = VerticalWrapMode.Truncate;
-            if (own)
-            {
-                var gap = UI.Node("Gap", nameRow); UI.Size(gap, 0, 10, 1);   // pushes the two buttons to the row's end
-                bool fav = HeroExtras.IsFavorite(c.id);
-                var fb = UI.Button(nameRow, null, () => { bool on = HeroExtras.ToggleFavorite(c.id); GameRoot.I.Toast(on ? c.ShortName + " is a favourite" : "Removed from favourites"); Rebuild(); }, fav ? BtnStyle.ChipOn : BtnStyle.Chip);
-                UI.Size(fb, 64, 60);
-                var hi = UI.HeartImage(fb.transform, fav);
-                UI.Place(hi.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(34, 34));
-                bool lk = HeroExtras.IsLocked(c.id);
-                var lb = UI.Button(nameRow, null, () => { bool on = HeroExtras.ToggleLock(c.id); GameRoot.I.Toast(on ? "Locked: Auto team keeps " + c.ShortName + " in place" : "Unlocked"); Rebuild(); }, lk ? BtnStyle.ChipOn : BtnStyle.Chip);
-                UI.Size(lb, 64, 60);
-                var li = UI.Image(lb.transform, lk ? Color.white : new Color(1, 1, 1, 0.45f), UI.LockIcon != null ? UI.LockIcon : UI.Diamond, "Lock");   // dim when unlocked
-                li.preserveAspect = true; li.raycastTarget = false;
-                UI.Place(li.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(36, 36));
-            }
             var title = UI.Text(head, c.title, 32, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Italic);
             UI.Size(title, -1, 44);
             title.resizeTextForBestFit = true; title.resizeTextMinSize = 20; title.resizeTextMaxSize = 32; title.verticalOverflow = VerticalWrapMode.Truncate;
             // personality and Power share the next row; the signature weapon's name is left to the Equipment row (owner, 23 Dec)
             var tags = Widgets.Row(head, 38, 10);
-            UI.PersonalityIcon(tags, c.personality, 36);
+            // no personality symbol here: it is the class symbol, already in the class box (owner, 23 Dec)
             string persLabel = c.personality + " · " + PersonalityInfo.Describe(c.personality);
             HeroInfoPopups.Tappable(UI.Tag(tags, persLabel), persLabel, () => HeroInfoPopups.ShowPersonality(hc));
             if (own) { string pl = "Power " + Game.Power(c.id).ToString("N0"); HeroInfoPopups.Tappable(UI.Tag(tags, pl), pl, () => HeroInfoPopups.ShowPower(hc, Game.Owned(hc.id))); }
