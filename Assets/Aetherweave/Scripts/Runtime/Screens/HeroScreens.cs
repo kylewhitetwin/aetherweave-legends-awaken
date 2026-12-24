@@ -460,7 +460,8 @@ namespace Aetherweave
                 sn.anchorMin = sn.anchorMax = new Vector2(side, 1); sn.anchoredPosition = new Vector2(x, -18);
             }
             var st = AscensionUI.Stars(frame.transform, c, 38);
-            if (framed) UI.Place(st, new Vector2(0.5f, 0.13f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(Mathf.Max(c.rarity, Ascension.Tier(c)) * 39, 38));   // centred on the nameplate, above its gem
+            if (framed && Widgets.GemFrame(c)) Widgets.SplitAroundGem(st, 0.13f, 38);   // owner, 23 Dec: two either side of the 4-star frame's gem
+            else if (framed) UI.Place(st, new Vector2(0.5f, 0.13f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(Mathf.Max(c.rarity, Ascension.Tier(c)) * 39, 38));   // centred on the nameplate, above its gem
             else UI.Place(st, new Vector2(0, 0), new Vector2(0, 0), new Vector2(22, 20), new Vector2(c.rarity * 39, 38));
             // tap the art: he says his next line (the bubble below) with a little bounce; View art opens the art viewer
             int cos = own ? h.costume : 0;

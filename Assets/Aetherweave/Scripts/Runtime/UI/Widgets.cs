@@ -74,6 +74,25 @@ namespace Aetherweave
         /// <summary>Where the big result-card stars sit (anchor height on the card, just above the nameplate).</summary>
         const float StarsY = 0.222f;
 
+        /// <summary>The 4-star frame has a large oval gem in the middle of its nameplate (owner, 23 Dec: it covered the
+        /// stars): true when this hero's card wears it.</summary>
+        public static bool GemFrame(CharacterData c) { return c != null && c.rarity == 4 && Ascension.Tier(c) <= 4 && UI.CardFrame(4) != null; }
+
+        /// <summary>Splits a row of stars into two halves either side of the gem: the first half ends at the gem's left
+        /// edge, the rest starts at its right edge (gap = the gem's share of the card's width). Star order and colours stay.</summary>
+        public static void SplitAroundGem(RectTransform stars, float y, float size, float gap = 0.22f)
+        {
+            if (stars == null) return;
+            var parent = stars.parent;
+            int n = stars.childCount, half = n / 2;
+            var left = UI.Node("StarsL", parent); UI.HLayout(left, 1, 0, TextAnchor.MiddleRight);
+            UI.Place(left, new Vector2(0.5f - gap * 0.5f, y), new Vector2(1, 0.5f), Vector2.zero, new Vector2(half * (size + 1), size));
+            var right = UI.Node("StarsR", parent); UI.HLayout(right, 1, 0, TextAnchor.MiddleLeft);
+            UI.Place(right, new Vector2(0.5f + gap * 0.5f, y), new Vector2(0, 0.5f), Vector2.zero, new Vector2((n - half) * (size + 1), size));
+            for (int i = 0; i < n; i++) stars.GetChild(0).SetParent(i < half ? left : right, false);
+            UnityEngine.Object.Destroy(stars.gameObject);
+        }
+
         static void OutlineStars(RectTransform stars)
         {
             foreach (var g in stars.GetComponentsInChildren<Graphic>())
@@ -236,6 +255,7 @@ namespace Aetherweave
                 UI.Place(stars, new Vector2(0.5f, StarsY), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(c.rarity * (ss + 1), ss));
                 OutlineStars(stars);
             }
+            else if (painted && GemFrame(c)) SplitAroundGem(stars, 0.082f, ss);   // two either side of the 4-star gem
             else if (painted) UI.Place(stars, new Vector2(0.5f, 0.082f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(c.rarity * (ss + 1), ss));
             else UI.Place(stars, new Vector2(0, 0), new Vector2(0, 0), new Vector2(10, 8), new Vector2(c.rarity * 17, 16));
             if (locked)
