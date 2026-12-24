@@ -28,10 +28,16 @@ namespace Aetherweave
         const float Ppm = 70f;
         const float Speed = 5.2f, Radius = 0.45f, TalkReach = 2.3f;
         /// <summary>
-        /// A district of the 2D city (owner, 24 Dec: "continue": the courtyard's neighbours). All in city metres, the 3D
-        /// city's own (x east, z north), so heroes stand where the 3D city puts them. map: its painting in
-        /// Resources/Lodge2D (a plain stand-in until Muse paints it); bounds: the picture's edges; walk: where you can go;
-        /// solids and pools: what you bump into; exits: walk into one to go next door.
+        /// A district of the 2D city. The owner's plan (24 Dec, by voice): nine districts on a three-by-three grid with the
+        /// temple in the centre, each one step from its neighbours:
+        ///     Palace Terrace  | Palace Courtyard | Artisans' Quarter
+        ///     Docks and Reeds | Temple Plaza     | The Market
+        ///     The Farms       | Causeway Gate    | Homes Quarter
+        /// The courtyard, terrace, market, docks and temple are measured in the 3D city's own metres (x east, z north), so
+        /// heroes stand exactly where the 3D city puts them. The artisans' and homes quarters, the farms and the causeway
+        /// gather the places spread out across the 3D city: a hero at one of them stands at a stop signed with its name.
+        /// map: its painting in Resources/Lodge2D (a plain stand-in until Muse paints it); walk: where you can go; solids
+        /// and pools: what you bump into; exits: walk into one to go next door (you arrive at that district's way back).
         /// </summary>
         public class District
         {
@@ -41,17 +47,50 @@ namespace Aetherweave
             public Vector3[] pools = new Vector3[0];   // x, z, radius
             public Exit[] exits = new Exit[0];
             public Vector2 start;
+            public Vector2[] stops = new Vector2[0];   // where heroes at this district's places stand
+            public bool measured;                      // in the 3D city's metres (heroes keep their spots)
         }
-        public class Exit { public Rect zone; public string to, label; public Vector2 arrive; }
+        public class Exit { public Rect zone; public string to, label; }
 
-        /// <summary>Where you arrive: a district and a spot (Navigate's argument).</summary>
-        public class Arrival { public string district; public Vector2 at; }
+        /// <summary>Where you arrive: a district, and the district you came from (you arrive at its way back).</summary>
+        public class Arrival { public string district, from; }
+
+        static Exit X(float x0, float z0, float x1, float z1, string to, string label) { return new Exit { zone = R(x0, z0, x1, z1), to = to, label = label }; }
+
+        /// <summary>The stops in a gathering district (its own 48 x 32 m), filled in order.</summary>
+        static readonly Vector2[] QuarterStops =
+        {
+            new Vector2(10f, 24f), new Vector2(20f, 26f), new Vector2(30f, 26f), new Vector2(40f, 24f),
+            new Vector2(42f, 14f), new Vector2(36f, 7f), new Vector2(24f, 6f), new Vector2(12f, 7f),
+            new Vector2(18f, 16f), new Vector2(30f, 16f), new Vector2(24f, 20f), new Vector2(8f, 15f),
+        };
+
+        static District Quarter(string id, string name, Exit[] exits)
+        {
+            return new District { id = id, name = name, map = id, bounds = R(0f, 0f, 48f, 32f), walk = R(1f, 1f, 47f, 31f), exits = exits, start = new Vector2(24f, 16f), stops = QuarterStops };
+        }
 
         static District[] Districts = Make();
         static District[] Make() { return new[] {
             new District
             {
-                id = "courtyard", name = "The Palace Courtyard", map = "courtyard",
+                id = "temple", name = "The Temple Plaza", map = "temple", measured = true,
+                bounds = R(-36f, -66f, 30f, -24f), walk = R(-35f, -65f, 29f, -25f),
+                solids = new[] { R(-30f, -66f, 24f, -52f) },   // the temple's lowest tier (its steps and summit are upstairs)
+                exits = new[]
+                {
+                    X(-2.3f, -25.4f, 2.3f, -25f, "courtyard", "The Palace Courtyard"),
+                    X(-35f, -42f, -34.6f, -36f, "docks", "‹ The Docks"),
+                    X(28.6f, -42f, 29f, -36f, "market", "The Market ›"),
+                    X(24.5f, -65f, 29f, -64.6f, "causeway", "The Causeway Gate"),
+                },
+                // the summit's heroes (Ishan's stars, Tezca's ledge) wait at the foot of the grand stair
+                stops = new[] { new Vector2(-3.5f, -49.6f), new Vector2(3.5f, -49.6f), new Vector2(-1f, -48.8f), new Vector2(1.5f, -48.8f) },
+                start = new Vector2(0f, -27f),
+            },
+            new District
+            {
+                id = "courtyard", name = "The Palace Courtyard", map = "courtyard", measured = true,
                 bounds = R(-26f, -24f, 26f, 22f),
                 walk = R(-24.3f, -18.2f, 24.3f, 20f),   // traced from Muse's painting (24 Dec): palace steps to the gate's arch
                 solids = new[]
@@ -67,78 +106,93 @@ namespace Aetherweave
                 pools = new[] { new Vector3(0f, -1.3f, 3.6f) },   // the fountain
                 exits = new[]
                 {
-                    new Exit { zone = R(23.9f, -3f, 24.3f, 3f), to = "market", label = "To the Market ›", arrive = new Vector2(26.6f, 0f) },
-                    new Exit { zone = R(-24.3f, -3f, -23.9f, 3f), to = "docks", label = "‹ To the Docks", arrive = new Vector2(-26.6f, 0f) },
-                    new Exit { zone = R(-2.3f, -18.2f, 2.3f, -17.8f), to = "temple", label = "To the Temple", arrive = new Vector2(0f, -26.6f) },
-                    new Exit { zone = R(-3f, 19.6f, 3f, 20f), to = "terrace", label = "Up to the Palace Terrace", arrive = new Vector2(0f, 15.2f) },
+                    X(-2.3f, -18.2f, 2.3f, -17.8f, "temple", "To the Temple"),
+                    X(-3f, 19.6f, 3f, 20f, "terrace", "Up to the Palace Terrace"),
+                    X(-24.3f, -3f, -23.9f, 3f, "terrace", "‹ The Palace Terrace"),
+                    X(23.9f, -3f, 24.3f, 3f, "artisans", "The Artisans' Quarter ›"),
                 },
                 start = new Vector2(0f, -16f),
             },
             new District
             {
-                id = "market", name = "The Market", map = "market",
-                bounds = R(24f, -30f, 52f, 26f), walk = R(25f, -29f, 51f, 25f),
-                solids = new[] { R(34f, 19.5f, 44f, 24f) },   // the tavern (its porch, south of z 19.5, is open: heroes stand there in the afternoon)
+                // the palace's upper floor: its terrace and the grand stairs, where Aurelian, Caelum and Kemmet keep
+                id = "terrace", name = "The Palace Terrace", map = "terrace", measured = true,
+                bounds = R(-28f, 12f, 28f, 32f), walk = R(-27f, 13f, 27f, 31f),
                 exits = new[]
                 {
-                    new Exit { zone = R(25f, -3f, 25.4f, 3f), to = "courtyard", label = "‹ The Palace Courtyard", arrive = new Vector2(23.2f, 0f) },
-                    new Exit { zone = R(50.6f, -3f, 51f, 3f), to = "outer", label = "The Outer Ring ›", arrive = new Vector2(3f, 20f) },
+                    X(-3f, 13f, 3f, 13.4f, "courtyard", "Down to the Courtyard"),
+                    X(26.6f, 20f, 27f, 24f, "courtyard", "The Courtyard ›"),
+                    X(-27f, 20f, -26.6f, 24f, "docks", "‹ The Docks"),
                 },
-                start = new Vector2(26.6f, 0f),
-            },
-            new District
-            {
-                id = "docks", name = "The Docks and Reeds", map = "docks",
-                bounds = R(-52f, -30f, -24f, 26f), walk = R(-51f, -29f, -25f, 25f),
-                exits = new[] { new Exit { zone = R(-25.4f, -3f, -25f, 3f), to = "courtyard", label = "The Palace Courtyard ›", arrive = new Vector2(-23.2f, 0f) } },
-                start = new Vector2(-26.6f, 0f),
-            },
-            new District
-            {
-                id = "temple", name = "The Temple Plaza", map = "temple",
-                bounds = R(-36f, -66f, 30f, -24f), walk = R(-35f, -65f, 29f, -25f),
-                solids = new[] { R(-30f, -66f, 26f, -52f) },   // the temple's lowest tier (its steps and summit are upstairs)
-                exits = new[] { new Exit { zone = R(-2.3f, -25.4f, 2.3f, -25f), to = "courtyard", label = "The Palace Courtyard", arrive = new Vector2(0f, -16.8f) } },
-                start = new Vector2(0f, -26.6f),
-            },
-            new District
-            {
-                // the palace's upper floor: its terrace and the grand stairs, where Aurelian, Caelum and Kemmet keep
-                id = "terrace", name = "The Palace Terrace", map = "terrace",
-                bounds = R(-28f, 12f, 28f, 32f), walk = R(-27f, 13f, 27f, 31f),
-                exits = new[] { new Exit { zone = R(-3f, 13f, 3f, 13.4f), to = "courtyard", label = "Down to the Courtyard", arrive = new Vector2(0f, 18.4f) } },
+                stops = new[] { new Vector2(-18f, 26f), new Vector2(-10f, 27f), new Vector2(10f, 27f), new Vector2(18f, 26f) },
                 start = new Vector2(0f, 15.2f),
             },
             new District
             {
-                // the city beyond: every hero off at a place of his own (the forge, the docks, his home...) or up on the
-                // temple's summit stands here at a signed stop for that place. Its metres are its own, not the city's.
-                id = "outer", name = "The Outer Ring", map = "outer",
-                bounds = R(0f, 0f, 60f, 40f), walk = R(1f, 1f, 59f, 39f),
-                exits = new[] { new Exit { zone = R(1f, 17f, 1.4f, 23f), to = "market", label = "‹ The Market", arrive = new Vector2(49.2f, 0f) } },
-                start = new Vector2(3f, 20f),
+                id = "market", name = "The Market", map = "market", measured = true,
+                bounds = R(24f, -30f, 52f, 26f), walk = R(25f, -29f, 51f, 25f),
+                solids = new[] { R(34f, 19.5f, 44f, 24f) },   // the tavern (its porch, south of z 19.5, is open: heroes stand there in the afternoon)
+                exits = new[]
+                {
+                    X(46f, 24.6f, 50f, 25f, "artisans", "The Artisans' Quarter"),
+                    X(25f, -22f, 25.4f, -16f, "temple", "‹ The Temple Plaza"),
+                    X(36f, -29f, 40f, -28.6f, "homes", "The Homes Quarter"),
+                },
+                stops = new[] { new Vector2(28f, -6f), new Vector2(44f, 2f), new Vector2(46f, -18f), new Vector2(28f, 4f) },
+                start = new Vector2(27f, -19f),
             },
+            new District
+            {
+                id = "docks", name = "The Docks and Reeds", map = "docks", measured = true,
+                bounds = R(-52f, -30f, -24f, 26f), walk = R(-51f, -29f, -25f, 25f),
+                exits = new[]
+                {
+                    X(-40f, 24.6f, -36f, 25f, "terrace", "The Palace Terrace"),
+                    X(-25.4f, -22f, -25f, -16f, "temple", "The Temple Plaza ›"),
+                    X(-40f, -29f, -36f, -28.6f, "farms", "The Farms"),
+                },
+                stops = new[] { new Vector2(-40f, 14f), new Vector2(-44f, 4f), new Vector2(-38f, -8f), new Vector2(-42f, -22f) },
+                start = new Vector2(-27f, -19f),
+            },
+            Quarter("artisans", "The Artisans' Quarter", new[] { X(1f, 13f, 1.4f, 19f, "courtyard", "‹ The Palace Courtyard"), X(21f, 1f, 27f, 1.4f, "market", "The Market") }),
+            Quarter("homes", "The Homes Quarter", new[] { X(21f, 30.6f, 27f, 31f, "market", "The Market"), X(1f, 13f, 1.4f, 19f, "causeway", "‹ The Causeway Gate") }),
+            Quarter("farms", "The Farms", new[] { X(21f, 30.6f, 27f, 31f, "docks", "The Docks"), X(46.6f, 13f, 47f, 19f, "causeway", "The Causeway Gate ›"), X(21f, 1f, 27f, 1.4f, "@farm", "Into the chinampa fields") }),
+            Quarter("causeway", "The Causeway Gate", new[] { X(21f, 30.6f, 27f, 31f, "temple", "The Temple Plaza"), X(1f, 13f, 1.4f, 19f, "farms", "‹ The Farms"), X(46.6f, 13f, 47f, 19f, "homes", "The Homes Quarter ›") }),
         }; }
 
-        /// <summary>The stops round the Outer Ring (its own metres), filled in order.</summary>
-        static readonly Vector2[] OuterStops =
+        /// <summary>Which gathering district holds each of the 3D city's own places (a hero there stands at one of its stops).</summary>
+        static readonly Dictionary<string, string> PlaceDistrict = new Dictionary<string, string>
         {
-            new Vector2(12f, 31f), new Vector2(24f, 33f), new Vector2(36f, 33f), new Vector2(48f, 31f),
-            new Vector2(54f, 22f), new Vector2(54f, 12f), new Vector2(46f, 6f), new Vector2(34f, 5f),
-            new Vector2(22f, 5f), new Vector2(12f, 8f), new Vector2(22f, 20f), new Vector2(36f, 20f),
-            new Vector2(30f, 27f), new Vector2(30f, 12f), new Vector2(44f, 16f), new Vector2(16f, 16f),
+            { "Garrick's Forge", "artisans" }, { "The Carving Yard", "artisans" }, { "Toma's Lantern Workshop", "artisans" },
+            { "Bartholomew's Workshop", "artisans" }, { "Brannoc's Bakery", "artisans" }, { "Kael's Salle", "artisans" },
+            { "Corin's Clinic", "artisans" }, { "Noct's Bell Tower", "artisans" }, { "The Bell Loft", "artisans" }, { "Lumen's Stage", "artisans" },
+            { "Ozric's Home", "homes" }, { "Jasper's Home", "homes" }, { "Griff's Home", "homes" }, { "Pip's Loft", "homes" },
+            { "Marrek's Home", "homes" }, { "Hildergrant's Parlour", "homes" }, { "The Warden's Room", "homes" }, { "Vesper's Nook", "homes" },
+            { "Thane's Grove", "farms" }, { "Linden's Herb Garden", "farms" }, { "The Night Garden", "farms" }, { "Reyn's Camp", "farms" },
+            { "Bram's Training Yard", "farms" }, { "The Reed Shallows", "farms" },
+            { "Aurelian's Water Steps", "causeway" }, { "The Fishers' Dock", "causeway" }, { "The East Ring Market", "causeway" },
+            { "The Star Platform", "temple" }, { "The School", "temple" }, { "The Dawn Mural", "temple" }, { "The Festival Steps", "temple" },
+            { "Tezca's Room", "terrace" }, { "Caelum's Pavilion", "terrace" }, { "Lucien's Moon Terrace", "terrace" }, { "The Palace Stair", "terrace" },
+            { "Renzo's Stall", "market" }, { "The Market", "market" },
         };
 
-        /// <summary>Which district a hero standing here (city metres, y up) is in.</summary>
-        static string DistrictOf(Vector3 at)
+        /// <summary>Which district a hero is in, and whether he keeps his own spot there (else he stands at a stop).</summary>
+        static string DistrictOf(string id, Vector3 at, out bool ownSpot)
         {
+            ownSpot = true;
             var p = new Vector2(at.x, at.z);
-            if (at.y > 0.5f) return at.y < 8f && Find("terrace").bounds.Contains(p) ? "terrace" : "outer";
-            foreach (var id in new[] { "courtyard", "market", "docks", "temple" }) if (Find(id).bounds.Contains(p)) return id;
-            return "outer";
+            if (at.y > 0.5f && at.y < 8f && Find("terrace").bounds.Contains(p)) return "terrace";
+            if (at.y <= 0.5f)
+                foreach (var d in Districts)
+                    if (d.measured && d.id != "terrace" && d.bounds.Contains(p)) return d.id;
+            ownSpot = false;
+            HeroCityHours.Entry e; string to;
+            if (HeroCityHours.Current(id, out e) && e.place != null && PlaceDistrict.TryGetValue(e.place, out to)) return to;
+            if (at.y > 12f) return "temple";   // up on the temple's summit
+            return "homes";                    // somewhere in the city: at home
         }
 
-        /// <summary>The name of the place a hero in the Outer Ring has gone to.</summary>
+        /// <summary>The name of the place a hero standing at a stop has gone to.</summary>
         static string AwayPlace(string id, Vector3 at)
         {
             HeroCityHours.Entry e;
@@ -147,7 +201,7 @@ namespace Aetherweave
             return "Out in the city";
         }
 
-        static District Find(string id) { foreach (var d in Districts) if (d.id == id) return d; return Districts[0]; }
+        static District Find(string id) { foreach (var d in Districts) if (d.id == id) return d; return Districts[1]; }
 
         readonly District D;
         readonly Vector2 arriveAt;
@@ -156,7 +210,16 @@ namespace Aetherweave
         public Lodge2DScreen(Arrival a = null)
         {
             D = Find(a != null ? a.district : "courtyard");
-            arriveAt = a != null ? a.at : D.start;
+            arriveAt = D.start;
+            if (a != null && a.from != null)
+                foreach (var e in D.exits)
+                    if (e.to == a.from)
+                    {
+                        // arrive just inside this district's way back to where you came from
+                        var c = e.zone.center; var inward = D.walk.center - c;
+                        arriveAt = c + (inward.sqrMagnitude > 0f ? inward.normalized : Vector2.zero) * 2.4f;
+                        break;
+                    }
         }
 
         static Rect R(float x0, float z0, float x1, float z1) { return new Rect(x0, z0, x1 - x0, z1 - z0); }
@@ -221,13 +284,14 @@ namespace Aetherweave
                 if (c == null) continue;
                 Vector3 at; float face;
                 LodgeCityScreen.HeroSpotNow(id, night, out at, out face);
-                if (DistrictOf(at) != D.id) continue;   // he's in another district
+                bool own;
+                if (DistrictOf(id, at, out own) != D.id) continue;   // he's in another district
                 var pos = new Vector2(at.x, at.z);
-                if (D.id == "outer")
+                if (!own)
                 {
-                    // the Outer Ring: a stop per place, signed with its name
-                    if (stop >= OuterStops.Length) continue;
-                    pos = OuterStops[stop++];
+                    // at one of this district's places: a stop signed with its name
+                    if (stop >= D.stops.Length) continue;
+                    pos = D.stops[stop++];
                     var sign = UI.Text(map, AwayPlace(id, at), 22, UI.GoldLight, TextAnchor.MiddleCenter, false, FontStyle.Bold);
                     UI.Shadow(sign, 2); sign.raycastTarget = false;
                     Box(sign.rectTransform, R(pos.x - 5f, pos.y + 2.3f, pos.x + 5f, pos.y + 3f));
@@ -460,7 +524,8 @@ namespace Aetherweave
                     {
                         leaving = true;
                         AudioManager.I.Sfx("click");
-                        GameRoot.I.Navigate(ScreenId.Lodge2D, new Arrival { district = e.to, at = e.arrive });
+                        if (e.to == "@farm") GameRoot.I.Navigate(ScreenId.Farm);   // the chinampa farm you already have
+                        else GameRoot.I.Navigate(ScreenId.Lodge2D, new Arrival { district = e.to, from = D.id });
                         return;
                     }
                 }
