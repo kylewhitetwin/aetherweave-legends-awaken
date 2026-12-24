@@ -803,7 +803,7 @@ namespace Aetherweave
             arrow.sizeDelta = new Vector2(phone ? 64f : 50f, phone ? 64f : 50f);
             arrow.anchoredPosition = new Vector2(w * 0.5f, -rodH * 0.5f);
             var ai = arrow.GetComponent<Image>();
-            if (ai != null) { ai.color = new Color(0, 0, 0, 0); var g = arrow.GetComponent<UIGradient>(); if (g != null) Destroy(g); }
+            if (ai != null) { ai.color = new Color(0, 0, 0, 0.004f); var g = arrow.GetComponent<UIGradient>(); if (g != null) Destroy(g); }
             var atr = arrow.Find(UI.TrimName); if (atr != null) atr.gameObject.SetActive(false);
             chevron.sizeDelta = new Vector2(phone ? 26f : 20f, phone ? 26f : 20f);
             chevron.GetComponent<Image>().color = new Color32(70, 20, 12, 255);   // dark on the gold knob
@@ -824,7 +824,7 @@ namespace Aetherweave
         {
             var img = b.GetComponent<Image>();
             var g = b.GetComponent<UIGradient>(); if (g != null) Destroy(g);
-            if (img != null) img.color = new Color(0, 0, 0, 0);   // still catches the tap
+            if (img != null) img.color = new Color(0, 0, 0, 0.004f);   // invisible but still drawn, so it still catches the tap (alpha 0 is culled and gets no raycasts)
             var tr = b.Find(UI.TrimName); if (tr != null) tr.gameObject.SetActive(false);
             var disc = UI.Image(b, new Color(0.22f, 0.04f, 0.03f, 0.6f), UI.Circle, "CharmDisc");
             disc.raycastTarget = false;
