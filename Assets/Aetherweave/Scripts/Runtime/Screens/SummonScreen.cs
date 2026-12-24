@@ -809,9 +809,10 @@ namespace Aetherweave
         {
             var tab = UI.Panel(parent, UI.PanelColor);
             tab.raycastTarget = false;
+            UI.Trim(tab, UI.Sandstone, true);   // owner, 23 Dec: the thin trim; the carved border ran over the pity lines
             UI.Size(tab, width, 80);
             UI.VLayout(tab, 2, 0);
-            var vl = tab.GetComponent<VerticalLayoutGroup>(); vl.padding = new RectOffset(32, 30, 8, 6);   // clear of the carved frame
+            var vl = tab.GetComponent<VerticalLayoutGroup>(); vl.padding = new RectOffset(20, 18, 7, 5);
             foreach (var row in new[] { new object[] { l5, v5, max5 }, new object[] { l4, v4, max4 } })
             {
                 var r = Widgets.Row(tab.transform, 22, 10);

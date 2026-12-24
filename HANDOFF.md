@@ -635,3 +635,4 @@ Sweep (owner, 21 Dec, "look for bugs and tighten"): dates written and read in in
 - 23 Dec: new wide First Light art (2048x668); the beginner banner box now takes the picture's shape (HeightFromWidth in SummonScreen.cs) so all five heroes show.
 - 23 Dec: Settings pages use the carved FastScroll bar (as on the hero lists) instead of the plain Unity Scrollbar; rows padded 38 px (phone 46) on the right.
 - 23 Dec: Build Team formation bar: everything 28 px inside the carved border; Power + formation on the left, Auto/Clear/Presets/? pinned right, one row height.
+- 23 Dec: summon pity tablet uses the thin trim (the carved border covered its lines); padding 20/18.
