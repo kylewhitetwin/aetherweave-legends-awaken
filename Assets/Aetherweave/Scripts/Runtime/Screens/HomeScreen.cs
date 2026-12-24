@@ -15,6 +15,11 @@ namespace Aetherweave
         Coroutine typing;
         int lastTap = -1, taps, tipIndex;
         float hop, tipAt = -1;
+        // owner, 23 Dec: the companion comes alive when tapped (the battle sprites' trick on a flat portrait)
+        const float BaseY = 110f;
+        float squash, lean, leanTo, leanLeft, excite, lastTapAt = -9f, shake, hopSize = 26f, reactLeft;
+        Vector2 tapAt;
+        CanvasGroup reaction;   // Muse's pleased face (Resources/Reactions/<id>_pleased), cross-faded in on a tap
         CompanionTips.Tip tip;
         Text tipGo;
 
@@ -283,6 +288,18 @@ namespace Aetherweave
             companionRt = companionArt.rectTransform;
             UI.Place(companionRt, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 110), new Vector2(760, 760));   // owner screenshot: 40 lower, clear of the bubble; 40 back up (owner, 23 Dec: "move up the companion a little")
             UI.Click(companionArt, Tap, false);
+            // the pleased face, laid exactly over the portrait (same framing), hidden until a tap
+            if (h.costume == 0)
+            {
+                var face = Resources.Load<Sprite>("Reactions/" + c.id + "_pleased");
+                if (face != null)
+                {
+                    var rx = UI.FadedArt(companionRt, face, c.GetTint(h.costume));
+                    UI.Fill(rx.rectTransform);
+                    reaction = rx.gameObject.AddComponent<CanvasGroup>();
+                    reaction.alpha = 0f; reaction.blocksRaycasts = false; reaction.interactable = false;
+                }
+            }
 
             var cream = new Color32(255, 248, 234, 220);   // a little see-through, so the backdrop shows faintly
             var bubble = UI.Image(area, cream, UI.ParchmentTablet, "Bubble");
@@ -603,12 +620,32 @@ namespace Aetherweave
                 tip = null; tipGo.gameObject.SetActive(false);
                 Say(c, lines[k]);
             }
-            hop = 1f;
-            AudioManager.I.Sfx("heart");
-            for (int i = 0; i < 3; i++) SpawnHeart(i);
+            // where the finger landed, in the portrait's own space (pivot at its feet)
+            Vector2 sp = Input.touchCount > 0 ? Input.GetTouch(0).position : (Vector2)Input.mousePosition;
+            Vector2 local;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(companionRt, sp, null, out local);
+            var size = companionRt.rect.size;
+            float nx = Mathf.Clamp(local.x / (size.x * 0.5f), -1f, 1f);
+            bool head = local.y > size.y * 0.62f;
+            float now = Time.unscaledTime;
+            excite = now - lastTapAt < 1.2f ? Mathf.Min(1f, excite + 0.34f) : 0f;   // quick taps build up
+            lastTapAt = now;
             var s = Game.Save;
             if (s.talkDate != Game.Today) { s.talkDate = Game.Today; s.talkCount = 0; }
-            if (s.talkCount < Game.DB.talksPerDay)
+            bool counts = s.talkCount < Game.DB.talksPerDay;
+            if (counts)
+            {
+                // head: a happy hop; body: a lean toward the finger and a small hop
+                hop = 1f; hopSize = (head ? 30f : 12f) * (1f + 0.6f * excite);
+                squash = 1f;
+                leanTo = head ? 0f : -nx * 4f; leanLeft = 0.7f;
+                reactLeft = 1.6f;
+            }
+            else { shake = 1f; hop = 0.6f; hopSize = 8f; }   // today's hearts are used up: a little "hey!"
+            AudioManager.I.Sfx("heart");
+            tapAt = companionRt.anchoredPosition + new Vector2(local.x, local.y);
+            for (int i = 0; i < (counts ? 3 : 1); i++) SpawnHeart(i);
+            if (counts)
             {
                 s.talkCount++;
                 if (Game.AddBond(c.id, Game.DB.talkBond)) GameRoot.I.Toast(c.displayName + ": bond rose to " + Game.Owned(c.id).bond);
@@ -619,7 +656,7 @@ namespace Aetherweave
         void SpawnHeart(int i)
         {
             var hrt = UI.Image(companionRt.parent, UI.Pink, UI.Heart, "Heart");
-            var start = companionRt.anchoredPosition + new Vector2(UnityEngine.Random.Range(-160f, 160f), 420 + UnityEngine.Random.Range(-60f, 60f));
+            var start = tapAt + new Vector2(UnityEngine.Random.Range(-50f, 50f), UnityEngine.Random.Range(-20f, 30f));   // from where you tapped
             hrt.rectTransform.anchorMin = hrt.rectTransform.anchorMax = companionRt.anchorMin;
             hrt.rectTransform.sizeDelta = new Vector2(44, 44);
             hrt.rectTransform.anchoredPosition = start;
@@ -658,9 +695,29 @@ namespace Aetherweave
         {
             if (companionRt == null) return;
             float t = Time.unscaledTime;
-            hop = Mathf.MoveTowards(hop, 0, Time.unscaledDeltaTime * 2.4f);
-            float jump = Mathf.Sin(hop * Mathf.PI) * 26f;
-            companionRt.anchoredPosition = new Vector2(0, 70 + Mathf.Sin(t * 1.4f) * 6f + jump);
+            float dt = Time.unscaledDeltaTime;
+            hop = Mathf.MoveTowards(hop, 0, dt * 2.4f);
+            float jump = Mathf.Sin(hop * Mathf.PI) * hopSize;
+            // lean toward the finger, hold, settle back
+            leanLeft -= dt;
+            lean = Mathf.Lerp(lean, leanLeft > 0f ? leanTo : 0f, 1f - Mathf.Exp(-dt * 9f));
+            // squash on the tap, a stretch as he springs, settling
+            squash = Mathf.MoveTowards(squash, 0f, dt * 2.6f);
+            float sq = Mathf.Sin((1f - squash) * Mathf.PI * 2f) * squash * 0.05f;
+            // always: slow breathing and the faintest sway
+            float breathe = Mathf.Sin(t * 2.1f) * 0.007f;
+            companionRt.localScale = new Vector3(1f - sq - breathe * 0.5f, 1f + sq + breathe, 1f);
+            companionRt.localEulerAngles = new Vector3(0, 0, Mathf.Sin(t * 0.7f) * 0.6f + lean);
+            shake = Mathf.MoveTowards(shake, 0f, dt * 2.5f);
+            float sx = Mathf.Sin(t * 42f) * 9f * shake;
+            companionRt.anchoredPosition = new Vector2(sx, BaseY + Mathf.Sin(t * 1.4f) * 6f + jump);
+            if (reaction != null)
+            {
+                // the pleased face: in fast, held, out gently
+                reactLeft = Mathf.Max(0f, reactLeft - dt);
+                float target = reactLeft > 0.4f ? 1f : reactLeft / 0.4f;
+                reaction.alpha = Mathf.MoveTowards(reaction.alpha, target, dt * (target > reaction.alpha ? 8f : 2.5f));
+            }
             if (tipAt > 0 && t > tipAt && !GameRoot.I.ModalOpen) { tipAt = -1; ShowTip(); }
         }
 
