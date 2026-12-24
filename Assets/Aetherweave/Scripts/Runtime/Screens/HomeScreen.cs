@@ -315,7 +315,8 @@ namespace Aetherweave
                 int bond = Mathf.Min(h.bond, hcap);
                 var two = UI.Node("Hearts2", plate.transform);
                 var vl = UI.VLayout(two, 3, 0, TextAnchor.MiddleCenter);
-                vl.childControlWidth = vl.childControlHeight = false; vl.childForceExpandWidth = vl.childForceExpandHeight = false;
+                // the rows take their sizes from their LayoutElements (UI.Hearts sets them); without control they stay 0 x 0
+                vl.childControlWidth = vl.childControlHeight = true; vl.childForceExpandWidth = vl.childForceExpandHeight = false;
                 UI.Hearts(two, Mathf.Min(bond, 5), 5, 22);
                 UI.Hearts(two, Mathf.Max(0, bond - 5), hcap - 5, 22);
                 UI.Size(two, 5 * 25, 22 * 2 + 3);
