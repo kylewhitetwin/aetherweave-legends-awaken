@@ -351,11 +351,14 @@ namespace Aetherweave
 
             var vt = new Vector3(st, st, 1f);
             var vb = new Vector3(sb, sb, 1f);
-            if (TopLeft != null) TopLeft.localScale = vt;
+            // owner, 23 Dec: Back / wave / Camera / Restart and speed / Auto / Pause back at 1x; the turn order keeps the HUD scale
+            float sc = Mathf.Min(1f, st);
+            var vc = new Vector3(sc, sc, 1f);
+            if (TopLeft != null) TopLeft.localScale = vc;
             orderStrip.localScale = vt;
-            topRight.localScale = vt;
+            topRight.localScale = vc;
             bossBar.localScale = vt;
-            bossBar.anchoredPosition = new Vector2(-Margin, -18 - TopBtnH * st - 14);
+            bossBar.anchoredPosition = new Vector2(-Margin, -18 - TopBtnH * sc - 14);
             popup.localScale = vt;
             popup.anchoredPosition = new Vector2(0, -14 - (NowSize + 40) * st);
 
