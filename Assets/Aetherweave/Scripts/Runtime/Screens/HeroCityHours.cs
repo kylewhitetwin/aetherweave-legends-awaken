@@ -57,6 +57,7 @@ namespace Aetherweave
             new Entry("nilo", 9, 12, "The Dawn Mural", "nilo_mural"),
             new Entry("xico", 5, 7, "The Great Ball Court", "xico_court"),     // owner-approved 24 Dec
             new Entry("ari", 14, 16, "The Racing Reach", "ari_reach"),         // owner-approved 24 Dec
+            new Entry("cuica", 20, 22, "The Festival Steps", "cuica_steps"),   // owner-approved 24 Dec
             new Entry("tzayul", 10, 12, "The Festival Steps", "tzayul_steps"),
             new Entry("tzayul", 14, 16, "The Bell Loft", "tzayul_loft"),
             new Entry("breno", 18, 20, "The Market", "breno_roof"),

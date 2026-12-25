@@ -2476,6 +2476,7 @@ namespace Aetherweave
                 case "noct": return new SpotDef(13f, 0f, -51f, -90f, 0.6f);                    // the plaza east of the temple stair (the ledges are closed off; 23 Dec check)
                 case "nilo": return new SpotDef(23.4f, 0f, -50.0f, 180f, 0.8f);
                 case "xico": return new SpotDef(36.5f, 0f, -82f, 90f, 0.6f);                 // spear drills along the Great Ball Court's wall (owner-approved 24 Dec)
+                case "cuica": return new SpotDef(-5.0f, 0f, -51.2f, 0f, 0.8f);               // dancing at the foot of the temple steps, across from Tzayul's morning spot (owner-approved 24 Dec)
                 case "ari": return new SpotDef(-29.0f, 0f, -18.5f, -90f, 0.5f);              // on the bank of the Racing Reach, watching the water (owner-approved 24 Dec)               // at the foot of his Dawn Mural on the temple's lowest wall
                 case "tzayul": return new SpotDef(5.0f, 0f, -51.2f, 0f, 0.8f);                // practising proclamations at the foot of the temple steps (was inside the stair, 23 Dec check)
                 // the market
