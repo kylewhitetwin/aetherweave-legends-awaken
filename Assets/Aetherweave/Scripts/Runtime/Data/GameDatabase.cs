@@ -145,6 +145,8 @@ namespace Aetherweave
         public int[] episodeBondRequirements = { 0, 2, 4, 6, 8, 10 };   // owner, 21 Dec: six bond stories, the last (the finale) at Bond 10
         [Tooltip("Act 2 starts once this stage is cleared (the end of Act 1): bonds 6-10 open for every hero who isn't a child.")]
         public string act2StartsAfter = "5-6";
+        [Tooltip("Act 2 ends once this stage is cleared. Empty until Act 2's last stage exists: scenes that wait for it stay locked.")]
+        public string act2EndsAfter = "";   // owner, 25 Dec: Aurelian's room scene (Tezca crowned) waits for it
         public int storyFirstReadGems = 30;
         public int storyBondReward = 20;
         public int talkBond = 4;

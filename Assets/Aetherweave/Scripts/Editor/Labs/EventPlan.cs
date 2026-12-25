@@ -72,11 +72,11 @@ namespace Aetherweave.EditorTools
             }
             else if (i == 3)
             {
-                p.id = "pearltide"; p.name = "The Pearl Tide"; p.subtitle = "Aurelian's Sunken Crown"; p.hero = "aurelian"; p.currency = "Moon Pearl"; p.miniGame = "Pearl Dive"; p.costume = "aurelian/aztec-sea-emperor";
-                p.desc = "The lowest tide in a hundred years lays bare a hall of the drowned Pearl Court. Finn's old crew means to strip it before the water returns. Race them through the ruins, gather Moon Pearls and help Aurelian hear his people one last time.";
+                p.id = "pearltide"; p.name = "The Pearl Tide"; p.subtitle = "Aurelian's Lost Ship"; p.hero = "aurelian"; p.currency = "Moon Pearl"; p.miniGame = "Pearl Dive"; p.costume = "aurelian/aztec-sea-emperor";
+                p.desc = "The lowest tide in a hundred years lays bare a wreck on the reef: a ship from another world, flying the lilies of Aurelian's house, pulled through by the Sunwheel on the night it took him. Finn's old crew means to strip it before the water returns. Race them through the wreck, gather Moon Pearls and help Aurelian find his father's last letter.";
                 p.background = "sky"; p.trialBackground = "depths"; p.finalTrial = 43;
                 p.monsters = new List<string> { "reefjaw", "gloommoth", "tidebreaker", "stormdrake", "silk_sentinel", "loomwyrm" };
-                p.battles = new[] { "Low Water", "The Bare Reef", "Wreckers' Beach", "The Coral Gate", "Finn's Old Flag", "The Flooded Stair", "Hall of Shells", "The Singing Well", "Treasury Doors", "Turning Tide", "The Captain's Offer", "The Throne Room" };
+                p.battles = new[] { "Low Water", "The Bare Reef", "Wreckers' Beach", "The Coral Gate", "Finn's Old Flag", "The Flooded Stair", "The Flooded Hold", "The Singing Well", "The Strongroom", "Turning Tide", "The Captain's Offer", "The King's Cabin" };
                 p.trials = new[] { "Trial of the Reef", "Trial of the Crew", "Trial of the Deep" };
                 p.sceneTitles = new[] { "The Sea Goes Out", "An Old Flag", "The Empty Court", "Finn Chooses", "Before the Water Returns" };
                 p.sceneBeats = new[] { "The tide falls and a lost roof rises. Aurelian knows it.", "The raiders fly the flag Finn once sailed under.", "Aurelian finds the court empty, and wonders what he is prince of.", "His old captain offers Finn his place back. He stands with Aurelian.", "Aurelian hears his people's song in the well, and leaves the crown where it lies." };

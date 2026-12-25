@@ -42,7 +42,7 @@ namespace Aetherweave
                 if (!scenes.ContainsKey(o.id)) continue;
                 if ((o.id == "bath" || o.id == "room" || o.place == "The Great Bathhouse" || o.place == "Your Room") && IsYounger(c.id)) continue;
                 string need = StoryNeed(c.id, o.id);
-                string why = need != null && !Game.Save.cleared.Contains(need) ? "(after stage " + need + ")"
+                string why = need != null && !Game.Save.cleared.Contains(need) ? "(" + NeedLabel(need) + ")"
                     : bond < o.bondNeeded ? "(bond " + o.bondNeeded + ")" : o.nightOnly && !night ? "(after dark)" : o.dayOnly && night ? "(in daylight)" : o.dawnOnly && !dawn ? "(at dawn)" : "";
                 var lines = scenes[o.id];
                 if (o.id == "bram_yard") { HangLine[] v; if (scenes.TryGetValue("bram_yard#" + SceneChoice("bram", "room"), out v)) lines = v; }

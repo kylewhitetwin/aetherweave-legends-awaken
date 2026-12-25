@@ -190,7 +190,7 @@ namespace Aetherweave
             { "aurelian", new Entry { passive = "Shared Crown", text = new[] {
                 "Royal Decree also gives the most hurt ally +20% DEF for 2 turns.",
                 "His healing past full HP can become a shield of up to 35% max HP (other healers: 20%).",
-                "Tide of the Pearl Throne also brings back one fallen ally at 30% HP, once a battle." } } },
+                "Tide of the Lost Throne also brings back one fallen ally at 30% HP, once a battle." } } },
             { "vesper", new Entry { passive = "Nobody Hears Him", text = new[] {
                 "Shade Step: after the hit he takes 50% less damage until his next turn.",
                 "His poisons last 1 turn longer.",

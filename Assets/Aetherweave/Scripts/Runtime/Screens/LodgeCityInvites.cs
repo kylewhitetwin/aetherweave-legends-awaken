@@ -159,6 +159,14 @@ namespace Aetherweave
             inviteBtn.gameObject.SetActive(CanInvite(talkingTo));
         }
 
+        /// <summary>What a locked outing waits for: an act, or a stage.</summary>
+        static string NeedLabel(string need)
+        {
+            if (need == "" || (Game.DB != null && need == Game.DB.act2EndsAfter)) return "after Act 2";
+            if (Game.DB != null && need == Game.DB.act2StartsAfter) return "in Act 2";
+            return "after stage " + need;
+        }
+
         void ShowInvites()
         {
             if (talkingTo == null) return;
@@ -182,7 +190,7 @@ namespace Aetherweave
                     if (scenes == null || !scenes.ContainsKey(o.id)) continue;
                     if ((o.id == "bath" || o.id == "room" || o.place == "The Great Bathhouse" || o.place == "Your Room") && IsYounger(c.id)) continue;
                     string need = StoryNeed(c.id, o.id);
-                    string why = need != null && !Game.Save.cleared.Contains(need) ? "  (after stage " + need + ")"
+                    string why = need != null && !Game.Save.cleared.Contains(need) ? "  (" + NeedLabel(need) + ")"
                         : bond < o.bondNeeded ? "  (bond " + o.bondNeeded + ")" : o.nightOnly && !night ? "  (after dark)" : o.dayOnly && night ? "  (in daylight)" : o.dawnOnly && tod != Tod.Dawn ? "  (at dawn)" : "";
                     var oo = o;
                     var lines = scenes[o.id];

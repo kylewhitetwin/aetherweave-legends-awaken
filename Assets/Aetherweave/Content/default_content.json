@@ -286,16 +286,16 @@
   {
    "id": "aurelian",
    "name": "Aurelian Tidecrown",
-   "title": "Prince of the Pearl Court",
+   "title": "Prince of the Fallen Court",
    "rarity": 5,
    "element": "tide",
    "role": "Healer",
    "weapon": "Rapier",
    "personality": "Gracious",
-   "quote": "Heir to a sunken throne who would rather share his crown than wear it alone.",
+   "quote": "Heir to a fallen throne who would rather share his crown than wear it alone.",
    "skillName": "Royal Decree",
    "skillType": "heal",
-   "ultName": "Tide of the Pearl Throne",
+   "ultName": "Tide of the Lost Throne",
    "ultType": "sanctuary",
    "limited": false,
    "voicePitch": 1.032258064516129,
@@ -4094,23 +4094,23 @@
    "id": "aurelian_ep1",
    "owner": "aurelian",
    "episode": 0,
-   "title": "The Sunken Throne",
+   "title": "The Fallen Throne",
    "background": "sky",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Aurelian stands at the cliff edge, looking down at the sea where his city lies drowned."
+     "text": "Aurelian stands at the cliff edge, looking out to sea, toward a home he can never sail back to."
     },
     {
      "kind": "Say",
      "speaker": "aurelian",
-     "text": "The Pearl Court is down there. Towers, gardens, all of it beneath the waves."
+     "text": "France is out there, somewhere past the edge of this world. The palace, the gardens. My father is under some other sea."
     },
     {
      "kind": "Say",
      "speaker": "aurelian",
-     "text": "I am a prince of a kingdom that no longer exists. Rather absurd, isn't it?"
+     "text": "I am a prince of a court that no longer exists. Rather absurd, isn't it?"
     },
     {
      "kind": "Choice",
@@ -14772,7 +14772,7 @@
    "owner": "aurelian",
    "cls": "Healer",
    "any": false,
-   "bestFor": "Best for Aurelian: bigger heals and more HP for the Pearl Throne's healer.",
+   "bestFor": "Best for Aurelian: bigger heals and more HP for the lost throne's healer.",
    "desc": "Aurelian's signature rapier.",
    "pool": true,
    "icon": "wpn_sig_aurelian"
