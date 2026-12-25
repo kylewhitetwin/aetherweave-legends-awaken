@@ -152,7 +152,7 @@ namespace Aetherweave
                 foreach (var l in root.GetComponentsInChildren<Light>(true)) if (l.type == LightType.Directional) { sunLight = l; sunBase = l.intensity; break; }
                 ambSky = RenderSettings.ambientSkyColor; ambEq = RenderSettings.ambientEquatorColor; ambGround = RenderSettings.ambientGroundColor;
                 boltMat = Unlit(WeatherTex("lightning_bolt", Soft), new Color(0.85f, 0.9f, 1f, 0f), 1002);
-                boltCard = Piece("Lightning", Meshes.Quad(520f, 360f, 0.5f), boltMat, root).transform;
+                boltCard = Piece("Lightning", Meshes.Quad(230f, 460f, 0.5f), boltMat, root).transform;
                 boltTimer = Random.Range(5f, 12f);
             }
         }
