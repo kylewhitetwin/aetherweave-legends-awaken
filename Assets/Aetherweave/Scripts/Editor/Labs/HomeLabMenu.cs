@@ -6,6 +6,18 @@ namespace Aetherweave
     /// <summary>Play-mode helpers for the home screen (automated clicks don't reach the Game view, so these test what a tap would).</summary>
     public static class HomeLabMenu
     {
+        [MenuItem("Aetherweave/Labs/3D Lodge: bake the city map")]
+        static void BakeLodgeMap()
+        {
+            // with the 3D Lodge open in Play: builds every district, photographs the city from above and saves the map
+            var lodge = LodgeCityScreen.OpenNow;
+            if (!Application.isPlaying || lodge == null) { EditorUtility.DisplayDialog("City map", "Press Play and open the 3D Lodge first, then run this again.", "OK"); return; }
+            string said = lodge.BakeCityMap();
+            AssetDatabase.Refresh();
+            Debug.Log("[LodgeMap] " + said);
+            EditorUtility.DisplayDialog("City map", said, "OK");
+        }
+
         [MenuItem("Aetherweave/Labs/Farm: time of day (Auto, Dawn, Day, Dusk, Night)")]
         static void FarmTime()
         {

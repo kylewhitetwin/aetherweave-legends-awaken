@@ -41,7 +41,8 @@ namespace Aetherweave.EditorTools
         public const string BannerRoot = "Assets/Aetherweave/Resources/Banners";
         public const string BackdropRoot = "Assets/Aetherweave/Resources/Backdrops";
         public const string TitleRoot = "Assets/Aetherweave/Resources/Title";
-        static bool IsExtraRoot(string p) { return p.StartsWith(ReactionRoot) || p.StartsWith(PrivateReactionRoot) || p.StartsWith(BannerRoot) || p.StartsWith(BackdropRoot) || p.StartsWith(TitleRoot); }
+        public const string LodgeMapRoot = "Assets/Aetherweave/Resources/LodgeMap";   // the 3D Lodge's baked city map (25 Dec)
+        static bool IsExtraRoot(string p) { return p.StartsWith(LodgeMapRoot) || p.StartsWith(ReactionRoot) || p.StartsWith(PrivateReactionRoot) || p.StartsWith(BannerRoot) || p.StartsWith(BackdropRoot) || p.StartsWith(TitleRoot); }
 
         /// <summary>The heroes' recorded voice lines (Voice/Lines/<hero>/<hero>_<kind>.mp3), loaded one at a time by Core/VoiceLines.cs.</summary>
         /// <summary>The heroes' side profiles (Resources/Sides/&lt;hero&gt;_{full,bust}_{l,r}.png; Tools/art/side_import.py).</summary>
@@ -289,7 +290,7 @@ namespace Aetherweave.EditorTools
         [MenuItem("Aetherweave/Android/Reapply Art Import Settings")]
         public static void ReapplyArtSettings()
         {
-            var roots = new[] { ArtRoot, GalleryRoot, CastRoot, CostumeRoot, CitizenRoot, SideRoot, PrivateSideRoot, Lodge2DRoot, FarmRoot, HudRoot, RailRoot, CutoutRoot, SpriteRoot, PrivateSpriteRoot, CityTexRoot, ReactionRoot, PrivateReactionRoot, BannerRoot, BackdropRoot, TitleRoot }.Where(AssetDatabase.IsValidFolder).ToArray();
+            var roots = new[] { ArtRoot, GalleryRoot, CastRoot, CostumeRoot, CitizenRoot, SideRoot, PrivateSideRoot, Lodge2DRoot, FarmRoot, HudRoot, RailRoot, CutoutRoot, SpriteRoot, PrivateSpriteRoot, CityTexRoot, ReactionRoot, PrivateReactionRoot, BannerRoot, BackdropRoot, TitleRoot, LodgeMapRoot }.Where(AssetDatabase.IsValidFolder).ToArray();
             var guids = AssetDatabase.FindAssets("t:Texture2D", roots);
             var stale = new System.Collections.Generic.List<string>();
             foreach (var g in guids)

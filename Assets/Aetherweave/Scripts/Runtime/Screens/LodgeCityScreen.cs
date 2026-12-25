@@ -1516,6 +1516,14 @@ namespace Aetherweave
 
         void ShowTravel()
         {
+            var dests = TravelDests();
+            var m = GameRoot.I.Modal(1400);
+            ShowTravelList(m, dests);
+        }
+
+        /// <summary>Every place Fast travel goes (the big map labels them too).</summary>
+        List<Dest> TravelDests()
+        {
             var dests = new List<Dest>
             {
                 new Dest { name = "Your Room", at = new Vector3(0, Upper + 0.05f, 25.5f), yaw = 180f, open = true },
@@ -1546,7 +1554,11 @@ namespace Aetherweave
                 new Dest { name = "Streets and Canals (coming soon)", open = false },
             };
             dests.RemoveAll(d => !d.open);   // the "coming soon" entries are covered by the ring markets now
-            var m = GameRoot.I.Modal(1400);
+            return dests;
+        }
+
+        void ShowTravelList(RectTransform m, List<Dest> dests)
+        {
             GameRoot.ModalTitle(m, "Fast travel");
             GameRoot.ModalText(m, "Where to? You'll be there in a moment.", 22, UI.Mute);
             // three columns, so the longer list (with the ring hubs) fits on a phone's screen
@@ -2844,7 +2856,7 @@ namespace Aetherweave
         Standee goTarget;
         Transform goBeam;
         RectTransform guide; Text guideText; RectTransform guideArrow;
-        const float MapW = 210f, MapH = 268f;
+        float MapW = 210f, MapH = 268f;   // the baked city map makes it bigger and square (LodgeCityCityMap.cs)
         /// <summary>Which map shows: 0 the palace front and courtyard, 1 the causeway and the temple, 2 the palace precinct.</summary>
         int mapZone;
         static int ZoneOf(Vector3 p) { return p.z < -19.5f ? 1 : p.z > 36.2f ? 2 : 0; }
@@ -2883,6 +2895,14 @@ namespace Aetherweave
 
         void BuildMap()
         {
+            // owner, 25 Dec: the whole city, baked from above, when it's been baked (LodgeCityCityMap.cs); else the island maps
+            if (LoadCityMap())
+            {
+                MapW = MapH = UI.Phone ? 330f : 300f;
+                BuildCityMinimap();
+                BuildMapButtons();
+                return;
+            }
             var bg = UI.Image(hud, new Color(0.06f, 0.045f, 0.035f, 0.72f), UI.RoundedSmall, "Map");
             map = bg.rectTransform;
             UI.Place(map, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -86), new Vector2(MapW + 16, MapH + 16));
@@ -2956,8 +2976,13 @@ namespace Aetherweave
             mapPlayer.anchorMin = mapPlayer.anchorMax = new Vector2(0.5f, 0.5f);
             mapPlayer.sizeDelta = new Vector2(18, 14);
 
-            // "Go to" under the map
-            var go = UI.Button(hud, "Go to…", ShowGoTo, BtnStyle.Dark, 22);
+            BuildMapButtons();
+        }
+
+        void BuildMapButtons()
+        {
+            // Find people under the map (owner, 25 Dec: was "Go to…")
+            var go = UI.Button(hud, "Find people", ShowGoTo, BtnStyle.Dark, 22);
             UI.Place(go.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -86 - MapH - 26), new Vector2(MapW + 16, 56));
             // fast travel from anywhere: the map boards' list (owner's plan, 20 Dec)
             var ft = UI.Button(hud, "Fast travel", ShowTravel, BtnStyle.Dark, 22);
@@ -2976,25 +3001,6 @@ namespace Aetherweave
             guide.gameObject.SetActive(false);
         }
 
-        void ShowGoTo()
-        {
-            var m = GameRoot.I.Modal(1400);
-            GameRoot.ModalTitle(m, "Go to");
-            var grid = UI.Node("Grid", m);
-            var gl = UI.Grid(grid, new Vector2(150, 196), new Vector2(12, 12));
-            gl.constraint = GridLayoutGroup.Constraint.FixedColumnCount; gl.constraintCount = 8;
-            gl.childAlignment = TextAnchor.UpperCenter;
-            UI.Size(grid, -1, ((standees.Count + 7) / 8) * 208);
-            foreach (var st in standees)
-            {
-                var pick = st;
-                Widgets.HeroCard(grid, st.c, () => { GameRoot.I.CloseModal(); SetGoTo(pick); }, false, pick == goTarget, false, false);
-            }
-            var row = GameRoot.ButtonRow(m);
-            if (goTarget != null) UI.Size(UI.Button(row, "Stop guiding", () => { GameRoot.I.CloseModal(); SetGoTo(null); }, BtnStyle.Dark), 240, 60);
-            UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
-        }
-
         void SetGoTo(Standee st)
         {
             if (goBeam != null) { flames.Remove(goBeam); Object.Destroy(goBeam.gameObject); goBeam = null; }
@@ -3010,6 +3016,7 @@ namespace Aetherweave
 
         void UpdateMap()
         {
+            if (cityMap != null) { UpdateCityMinimap(); UpdateGuide(); return; }
             mapZone = ZoneOf(player.position);
             mapPalace.gameObject.SetActive(mapZone == 0);
             mapTemple.gameObject.SetActive(mapZone == 1);
@@ -3029,6 +3036,11 @@ namespace Aetherweave
             var me = MapPos(player.position);
             mapPlayer.anchoredPosition = new Vector2(Mathf.Clamp(me.x, -MapW * 0.5f, MapW * 0.5f), Mathf.Clamp(me.y, -MapH * 0.5f, MapH * 0.5f));   // out on the lake: at the map's edge
             mapPlayer.localEulerAngles = new Vector3(0, 0, 90f - yaw);   // the triangle points along your view
+            UpdateGuide();
+        }
+
+        void UpdateGuide()
+        {
             if (goTarget != null)
             {
                 var d = goTarget.root.position - player.position; d.y = 0;

@@ -115,7 +115,7 @@ public interface IDragHandler:IEventSystemHandler{ void OnDrag(PointerEventData 
 }
 namespace UnityEngine.UI{
 using UnityEngine.EventSystems; using UnityEngine.Events;
-public class InputField:Selectable{ public string text; public Text textComponent; public Graphic placeholder; public int characterLimit; public class SubmitEvent:UnityEngine.Events.UnityEvent<string>{} public SubmitEvent onEndEdit=new SubmitEvent(); public enum LineType{SingleLine} public LineType lineType; }
+public class InputField:Selectable{ public string text; public Text textComponent; public Graphic placeholder; public int characterLimit; public class SubmitEvent:UnityEngine.Events.UnityEvent<string>{} public SubmitEvent onEndEdit=new SubmitEvent(); public class OnChangeEvent:UnityEngine.Events.UnityEvent<string>{} public OnChangeEvent onValueChanged=new OnChangeEvent(); public enum LineType{SingleLine} public LineType lineType; }
 public class Graphic:UIBehaviour{ public Color color; public bool raycastTarget; public RectTransform rectTransform; public Material material; public virtual void SetVerticesDirty(){} public virtual void SetAllDirty(){} public virtual void SetMaterialDirty(){} public Canvas canvas; public virtual Texture mainTexture{get{return null;}} public virtual Material defaultMaterial{get{return null;}} public static Material defaultGraphicMaterial; protected virtual void OnPopulateMesh(VertexHelper vh){} }
 
 public class MaskableGraphic:Graphic{ public bool maskable; }
