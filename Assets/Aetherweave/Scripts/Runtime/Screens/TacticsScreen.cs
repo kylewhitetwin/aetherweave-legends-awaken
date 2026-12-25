@@ -49,7 +49,7 @@ namespace Aetherweave
         readonly List<Light> torches = new List<Light>();
 
         // play state
-        enum Mode { Idle, Selected, Menu, Target, Forecast, Busy, Over }
+        enum Mode { Idle, Selected, Menu, Target, Forecast, Busy, Over, Canto }
         Mode mode = Mode.Idle;
         TUnit sel, aim; TAction act;
         Dictionary<Vector2Int, int> reach;
@@ -427,6 +427,9 @@ namespace Aetherweave
             AddMenu("Attack", TAction.Attack, board.Targets(sel, TAction.Attack, sel.x, sel.y).Count > 0);
             if (sel.u.hero != null) AddMenu("Skill: " + sel.u.hero.skill.name, TAction.Skill, board.CanUse(sel, TAction.Skill) && board.Targets(sel, TAction.Skill, sel.x, sel.y).Count > 0);
             if (sel.u.hero != null && board.CanUse(sel, TAction.Ultimate)) AddMenu("Ultimate", TAction.Ultimate, board.Targets(sel, TAction.Ultimate, sel.x, sel.y).Count > 0);
+            // the class command (Protect, Encore, Pull, Pilfer)
+            string cmd = sel.u.hero != null ? TacticsBoard.CommandName(sel.u.cls) : null;
+            if (cmd != null) AddMenu(cmd + (sel.cmdWait > 0 ? "  (" + sel.cmdWait + ")" : ""), TAction.Command, board.CanUse(sel, TAction.Command) && board.Targets(sel, TAction.Command, sel.x, sel.y).Count > 0);
             AddMenu("Wait", TAction.Wait, true);
             var undo = UI.Button(menuPanel, sel.moved ? "↶ Undo move" : "Cancel", UndoMove, BtnStyle.Dark, 28);
             undo.gameObject.AddComponent<LayoutElement>().preferredHeight = 84;
@@ -506,7 +509,7 @@ namespace Aetherweave
             act = a; mode = Mode.Target;
             HideMenus(); ClearMarks();
             var ts = board.Targets(sel, a, sel.x, sel.y);
-            bool helps = a == TAction.Skill ? TacticsBoard.SkillHelps(board.SkillOf(sel)) : a == TAction.Ultimate && board.UltimateHelps(sel);
+            bool helps = board.Helps(sel, a);
             foreach (var t in ts) Mark(t.x, t.y, helps ? Green : Red);
             Mark(sel.x, sel.y, Gold);
             if (ts.Count == 1) { aim = ts[0]; ShowForecast(); }
@@ -518,7 +521,12 @@ namespace Aetherweave
             mode = Mode.Forecast;
             var f = board.Forecast(sel, act, aim, sel.x, sel.y);
             forecastPanel.gameObject.SetActive(true);
-            string what = act == TAction.Attack ? "Attack" : act == TAction.Skill ? sel.u.hero.skill.name : sel.u.hero.ultimate.name;
+            string what = act == TAction.Attack ? "Attack" : act == TAction.Skill ? sel.u.hero.skill.name : act == TAction.Command ? TacticsBoard.CommandName(sel.u.cls) : sel.u.hero.ultimate.name;
+            if (f.command)
+            {
+                forecastText.text = "<b>" + what + "</b> on " + aim.Name + "\n<size=24>" + TacticsBoard.CommandText(sel.u.cls) + "</size>";
+                return;
+            }
             if (f.helps)
             {
                 string fx = f.heal > 0 ? "Heals " + f.heal : f.shield > 0 ? "Shield " + f.shield : "ATK +20% for 2 turns";
@@ -531,7 +539,10 @@ namespace Aetherweave
                 int sa = board.Supports(sel, sel.x, sel.y), sd = board.Supports(aim, aim.x, aim.y);
                 if (sa > 0) sup += "  Support +" + (sa * 10) + "%";
                 if (sd > 0) sup += "  Their support -" + (sd * 10) + "%";
-                if (board.tiles[aim.x, aim.y] == TTile.Ivy) sup += "  In cover";
+                if (board.tiles[aim.x, aim.y] == TTile.Ivy) sup += TacticsBoard.Is(sel, Role.Afflictor) ? "  Cover ignored" : "  In cover";
+                if (board.Flanking(sel, aim, sel.x, sel.y)) sup += "  Flanking +15%";
+                float ch = board.ChargeBonus(sel, act); if (ch > 0f) sup += "  Charge +" + Mathf.RoundToInt(ch * 100) + "%";
+                if (aim.protectedBy != null && !aim.protectedBy.Down && TacticsBoard.Dist(aim.x, aim.y, aim.protectedBy.x, aim.protectedBy.y) == 1) sup += "  <color=#FFD24A>" + aim.protectedBy.Name + " will take the hit</color>";
                 forecastText.text = "<b>" + what + "</b> on " + aim.Name + tri +
                     "\nDeals <b>" + f.damage + "</b>" + (f.hits.Count > 1 ? " (+" + (f.hits.Count - 1) + " nearby)" : "") + (f.kills ? "  <color=#FFD24A>Defeats!</color>" : "  (" + Mathf.CeilToInt(aim.u.hp) + " HP)") +
                     "\n" + (f.canCounter ? "Counter: takes <b>" + f.counter + "</b>" + (f.counterKills ? " <color=#FF6A5A>and falls!</color>" : "") : act == TAction.Attack ? "No counter" : "Skills can't be countered") +
@@ -544,6 +555,9 @@ namespace Aetherweave
             mode = Mode.Busy; HideMenus(); ClearMarks();
             var ev = board.Act(a, what, target);
             yield return PlayAction(ev);   // the exchange as a battle scene (TacticsChibis)
+            // a Vanguard's hit and run: he may still use the move he had left
+            if (a.canto > 0 && !a.Down && !board.over && board.Reach(a, a.canto).Count > 1) { BeginCanto(a); yield break; }
+            a.canto = 0;
             AfterAction();
         }
 
@@ -661,7 +675,7 @@ namespace Aetherweave
                         yield return new WaitForSecondsRealtime(0.2f);
                         break;
                     case TEvent.Kind.Buff:
-                        if (t != null) Pop(t, e.text + (e.amount > 0 ? " up" : " down"), e.amount > 0 ? (Color)new Color32(126, 224, 160, 255) : (Color)new Color32(255, 140, 120, 255), 26);
+                        if (t != null) Pop(t, (e.amount == 0 ? e.text : e.text + (e.amount > 0 ? " up" : " down")), e.amount == 0 ? (Color)new Color32(255, 214, 120, 255) : e.amount > 0 ? (Color)new Color32(126, 224, 160, 255) : (Color)new Color32(255, 140, 120, 255), 26);
                         yield return new WaitForSecondsRealtime(0.12f);
                         break;
                     case TEvent.Kind.Down:
@@ -932,12 +946,40 @@ namespace Aetherweave
                 case Mode.Menu:
                     if (u == null || u != sel) UndoMove();   // tapped away: take the move back
                     return;
+                case Mode.Canto:
+                    if (x >= 0 && reach != null && reach.ContainsKey(new Vector2Int(x, y)) && (u == null || u == sel) && !(x == sel.x && y == sel.y))
+                        GameRoot.I.StartCoroutine(CantoMove(x, y));
+                    else { sel.canto = 0; AfterAction(); }   // stay where he is
+                    return;
                 case Mode.Target:
                 case Mode.Forecast:
                     if (u != null && board.Targets(sel, act, sel.x, sel.y).Contains(u)) { aim = u; ShowForecast(); AudioManager.I.Sfx("blip"); }
                     else if (mode == Mode.Target) { ClearMarks(); Mark(sel.x, sel.y, Gold); mode = Mode.Menu; ShowMenu(); }   // tapped away: back to the menu
                     return;
             }
+        }
+
+        /// <summary>Hit and run: show where the Vanguard can still go with his leftover move.</summary>
+        void BeginCanto(TUnit a)
+        {
+            sel = a; mode = Mode.Canto; ClearMarks(); HideMenus(); ShowInfo(a);
+            reach = board.Reach(a, a.canto);
+            foreach (var kv in reach) Mark(kv.Key.x, kv.Key.y, Blue);
+            Mark(a.x, a.y, Gold);
+            Toast("Hit and run: tap a blue tile, or tap him to stay");
+            RefreshHud();
+        }
+
+        IEnumerator CantoMove(int x, int y)
+        {
+            mode = Mode.Busy; ClearMarks();
+            var path = board.PathTo(sel, x, y);
+            int fx = sel.x, fy = sel.y;
+            ShowPath(fx, fy, path, PathGold);
+            board.MoveTo(sel, x, y);   // uses up the leftover move
+            yield return Walk(minis[sel], path, fx, fy);
+            ClearPath();
+            AfterAction();
         }
 
         IEnumerator MoveThenMenu(int x, int y)

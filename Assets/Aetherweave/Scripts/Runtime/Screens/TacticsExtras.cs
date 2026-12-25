@@ -373,6 +373,18 @@ namespace Aetherweave
                 s += "\nSkill: <b>" + b.hero.skill.name + "</b>  " + (u.skillWait > 0 ? "(ready in " + u.skillWait + ")" : "<color=#7CFF9A>(ready)</color>") + "\n<size=24>" + SkillBlurb(board.SkillOf(u)) + "</size>";
                 s += "\nUltimate: <b>" + b.hero.ultimate.name + "</b>  Energy " + Mathf.RoundToInt(b.energy) + " / " + Mathf.RoundToInt(board.cfg.ultimateCost);
             }
+            if (u.IsHero && b.hero != null)
+            {
+                s += "\n<color=#FFD24A>" + ClassInfo.Name(b.cls) + "</color>  <size=24>" + TacticsBoard.ClassPassive(b.cls) + "</size>";
+                string cmd = TacticsBoard.CommandName(b.cls);
+                if (cmd != null) s += "\n<color=#FFD24A>" + cmd + "</color>" + (u.cmdWait > 0 ? " (ready in " + u.cmdWait + ")" : "") + "  <size=24>" + TacticsBoard.CommandText(b.cls) + "</size>";
+            }
+            var st = new List<string>();
+            if (u.snared) st.Add("Snared: 2 less move");
+            if (u.poisonTurns > 0) st.Add("Poisoned (" + u.poisonTurns + ")");
+            if (u.protectedBy != null && !u.protectedBy.Down) st.Add("Protected by " + u.protectedBy.Name);
+            if (u.canto > 0) st.Add("Can still move " + u.canto);
+            if (st.Count > 0) s += "\n<color=#FF8A7A>" + string.Join("  ·  ", st.ToArray()) + "</color>";
             int sup = board.Supports(u, u.x, u.y);
             s += "\n<size=24>" + TacticsBoard.TileName(board.tiles[u.x, u.y]) + (sup > 0 ? "    Supported by " + sup + " (+" + sup * 10 + "% dealt, -" + sup * 10 + "% taken)" : "") +
                  (u.IsHero ? (u.acted ? "    Done this turn" : "    Ready to act") : "") + "</size>";

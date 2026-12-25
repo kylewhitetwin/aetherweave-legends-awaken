@@ -9,7 +9,7 @@ namespace Aetherweave
     /// A hero who falls retreats (no permadeath). Pure rules: the screen (TacticsScreen) only draws and asks.</summary>
     public enum TTile { Floor, Ivy, Pool, Ruin }
 
-    public enum TAction { Attack, Skill, Ultimate, Wait }
+    public enum TAction { Attack, Skill, Ultimate, Wait, Command }
 
     public class TUnit
     {
@@ -19,6 +19,13 @@ namespace Aetherweave
         public bool moved, acted;
         public int skillWait;           // turns until the skill is ready again (0 = ready)
         public int startX, startY;      // where it stood at the start of this move (to undo a move)
+        // class kits (owner, 25 Dec): see TacticsBoard.ClassPassive / ClassCommand
+        public int spent;               // move used this turn (Vanguard: Charge and hit-and-run)
+        public int canto;               // Vanguard: move left to use after acting
+        public int cmdWait;             // turns until the class command is ready again
+        public bool snared;             // Controller's Snare: 2 less move on its next move
+        public float poison; public int poisonTurns;   // Afflictor's poison: damage at the start of its side's phase
+        public TUnit protectedBy;       // Tank's Protect: hits aimed here go to him instead
         public bool IsHero { get { return u.isHero; } }
         public bool Down { get { return u.dead; } }
         public bool Done { get { return acted; } }
@@ -29,7 +36,7 @@ namespace Aetherweave
     public class TForecast
     {
         public int damage, counter, heal, shield;
-        public bool weak, resisted, kills, counterKills, canCounter, helps;
+        public bool weak, resisted, kills, counterKills, canCounter, helps, command;
         public float supportBonus;
         public readonly List<TUnit> hits = new List<TUnit>();
     }
@@ -41,7 +48,7 @@ namespace Aetherweave
         public TUnit source, target;
         public int amount, fromX, fromY;
         public bool crit, weak;
-        public string text;
+        public string text;   // a Buff with amount 0 shows its text as it is
         public List<Vector2Int> path;
     }
 
@@ -124,13 +131,85 @@ namespace Aetherweave
 
         public IEnumerable<TUnit> Side(bool heroes) { foreach (var t in units) if (!t.Down && t.IsHero == heroes) yield return t; }
 
+        // ---------- class kits (owner, 25 Dec) ----------
+        // One passive and (for some) one command per hero class. Monsters have no class kit (their cls is unset).
+        //  Tank:       Wall: foes next to him must stop moving.            Protect: hits aimed at an adjacent ally go to him (until his next turn).
+        //  Vanguard:   Charge: +5% damage per tile moved, up to +20%. Hit and run: after acting he can still use the move he had left.
+        //  DPS:        Flank: +15% damage and +15% crit chance on a foe that an ally also stands next to.
+        //  Healer:     Mending: allies next to him heal 10% at the start of each player phase.
+        //  Support:    Cheer: counts as two supports for an ally beside him.   Encore: an adjacent ally who has acted can move and act again (every 3 turns).
+        //  Controller: Snare: his attacks and skills cut the foe's move by 2 next turn.   Pull: drags a foe 2-3 tiles away one tile toward him (every 2 turns).
+        //  Afflictor:  Venom: his attacks poison (5% max HP a turn, 2 turns, never kills) and ignore ivy cover.
+        //  Specialist: Nimble: terrain costs him 1 and he can slip past foes.  Pilfer: a light strike (no counter) that steals 30 energy for him.
+
+        public static bool Is(TUnit t, Role r) { return t != null && t.IsHero && t.u.hero != null && t.u.cls == r; }
+
+        public static string ClassPassive(Role r)
+        {
+            switch (r)
+            {
+                case Role.Tank: return "Wall: foes next to him must stop moving.";
+                case Role.Vanguard: return "Charge: +5% damage per tile moved (up to +20%). Hit and run: can use leftover move after acting.";
+                case Role.DPS: return "Flank: +15% damage and crit chance on a foe an ally also stands next to.";
+                case Role.Healer: return "Mending: allies beside him heal 10% at the start of each turn.";
+                case Role.Support: return "Cheer: counts as two supports for an ally beside him.";
+                case Role.Controller: return "Snare: his attacks and skills cut the foe's move by 2 next turn.";
+                case Role.Afflictor: return "Venom: his attacks poison (5% a turn for 2 turns) and ignore ivy cover.";
+                case Role.Specialist: return "Nimble: all ground costs him 1 move and he can slip past foes.";
+            }
+            return "";
+        }
+
+        /// <summary>The class command's name, or null when the class has none.</summary>
+        public static string CommandName(Role r)
+        {
+            switch (r)
+            {
+                case Role.Tank: return "Protect";
+                case Role.Support: return "Encore";
+                case Role.Controller: return "Pull";
+                case Role.Specialist: return "Pilfer";
+            }
+            return null;
+        }
+
+        public static string CommandText(Role r)
+        {
+            switch (r)
+            {
+                case Role.Tank: return "Stand guard over an ally beside him: until his next turn, hits aimed at that ally strike him instead.";
+                case Role.Support: return "An ally beside him who has already acted can move and act again. Every 3 turns.";
+                case Role.Controller: return "Drag a foe 2-3 tiles away one tile closer. Every 2 turns.";
+                case Role.Specialist: return "A light strike that can't be countered and steals 30 energy toward his Ultimate.";
+            }
+            return "";
+        }
+
+        static int CommandCooldown(Role r) { return r == Role.Support ? 3 : r == Role.Controller ? 2 : 0; }
+
+        bool CommandHelps(TUnit t) { return Is(t, Role.Tank) || Is(t, Role.Support); }
+
+        /// <summary>A foe Tank stands next to this tile (Wall: the mover must stop here).</summary>
+        bool Walled(TUnit mover, int x, int y)
+        {
+            foreach (var o in units) if (!o.Down && o.IsHero != mover.IsHero && Is(o, Role.Tank) && Dist(x, y, o.x, o.y) == 1) return true;
+            return false;
+        }
+
+        int MoveBudget(TUnit t) { return Mathf.Max(1, t.move - (t.snared ? 2 : 0)); }
+        int StepCost(TUnit t, TTile k) { return Is(t, Role.Specialist) ? 1 : Cost(k); }
+        bool Blocks(TUnit mover, TUnit o) { return o != null && o.IsHero != mover.IsHero && !Is(mover, Role.Specialist); }
+
         // ---------- movement ----------
 
         static readonly int[] DX = { 1, -1, 0, 0 }, DY = { 0, 0, 1, -1 };
 
         /// <summary>Every tile the unit can stop on this turn, with the cost to get there. Allies can be walked through,
         /// foes can't; you can't stop on an occupied tile (except where you stand).</summary>
-        public Dictionary<Vector2Int, int> Reach(TUnit t)
+        public Dictionary<Vector2Int, int> Reach(TUnit t) { return Reach(t, MoveBudget(t)); }
+
+        /// <summary>Reach with a set move budget (a Vanguard's leftover move after acting).</summary>
+        public Dictionary<Vector2Int, int> Reach(TUnit t, int budget)
         {
             var cost = new Dictionary<Vector2Int, int>();
             var open = new List<Vector2Int> { new Vector2Int(t.x, t.y) };
@@ -140,14 +219,15 @@ namespace Aetherweave
                 // cheapest first (the map is tiny, a list is fine)
                 int bi = 0; for (int i = 1; i < open.Count; i++) if (cost[open[i]] < cost[open[bi]]) bi = i;
                 var p = open[bi]; open.RemoveAt(bi);
+                if ((p.x != t.x || p.y != t.y) && Walled(t, p.x, p.y)) continue;   // a foe Tank's Wall: stop here
                 for (int d = 0; d < 4; d++)
                 {
                     int nx = p.x + DX[d], ny = p.y + DY[d];
                     if (!Passable(nx, ny)) continue;
                     var o = At(nx, ny);
-                    if (o != null && o.IsHero != t.IsHero) continue;   // foes block
-                    int c = cost[p] + Cost(tiles[nx, ny]);
-                    if (c > t.move) continue;
+                    if (Blocks(t, o)) continue;   // foes block (a Specialist slips past)
+                    int c = cost[p] + StepCost(t, tiles[nx, ny]);
+                    if (c > budget) continue;
                     var q = new Vector2Int(nx, ny);
                     int old;
                     if (cost.TryGetValue(q, out old) && old <= c) continue;
@@ -175,13 +255,14 @@ namespace Aetherweave
                 int bi = 0; for (int i = 1; i < open.Count; i++) if (cost[open[i]] < cost[open[bi]]) bi = i;
                 var p = open[bi]; open.RemoveAt(bi);
                 if (p == goal) break;
+                if (p != s && Walled(t, p.x, p.y)) continue;
                 for (int d = 0; d < 4; d++)
                 {
                     int nx = p.x + DX[d], ny = p.y + DY[d];
                     if (!Passable(nx, ny)) continue;
                     var o = At(nx, ny);
-                    if (o != null && o.IsHero != t.IsHero) continue;
-                    int c = cost[p] + Cost(tiles[nx, ny]);
+                    if (Blocks(t, o)) continue;
+                    int c = cost[p] + StepCost(t, tiles[nx, ny]);
                     var q = new Vector2Int(nx, ny);
                     int old;
                     if (cost.TryGetValue(q, out old) && old <= c) continue;
@@ -217,15 +298,18 @@ namespace Aetherweave
 
         public void MoveTo(TUnit t, int x, int y)
         {
+            int c;
+            if (!Reach(t, t.canto > 0 ? t.canto : MoveBudget(t)).TryGetValue(new Vector2Int(x, y), out c)) c = Dist(t.x, t.y, x, y);
+            if (t.canto > 0) { t.canto = 0; t.x = x; t.y = y; return; }   // hit and run: the leftover move, no undo
             t.startX = t.x; t.startY = t.y;
-            t.x = x; t.y = y; t.moved = true;
+            t.x = x; t.y = y; t.moved = true; t.spent = c;
         }
 
         /// <summary>Takes back a move the unit hasn't acted after.</summary>
         public void UndoMove(TUnit t)
         {
             if (t.acted || !t.moved) return;
-            t.x = t.startX; t.y = t.startY; t.moved = false;
+            t.x = t.startX; t.y = t.startY; t.moved = false; t.spent = 0;
         }
 
         // ---------- what an action reaches ----------
@@ -258,6 +342,11 @@ namespace Aetherweave
                 else if (s == SkillType.Pounce) { minR = 1; maxR = t.maxRange + 1; }
             }
             else if (a == TAction.Ultimate) { if (UltimateHelps(t)) { minR = 0; maxR = 0; } else { minR = 1; maxR = Mathf.Max(2, t.maxRange); } }
+            else if (a == TAction.Command)
+            {
+                if (Is(t, Role.Controller)) { minR = 2; maxR = 3; }
+                else { minR = 1; maxR = 1; }
+            }
         }
 
         public bool CanUse(TUnit t, TAction a)
@@ -265,6 +354,7 @@ namespace Aetherweave
             if (t.acted || t.Down) return false;
             if (a == TAction.Skill) return t.IsHero && t.skillWait <= 0;
             if (a == TAction.Ultimate) return t.IsHero && t.u.energy >= cfg.ultimateCost;
+            if (a == TAction.Command) return t.IsHero && t.u.hero != null && CommandName(t.u.cls) != null && t.cmdWait <= 0;
             return true;
         }
 
@@ -274,16 +364,57 @@ namespace Aetherweave
             var list = new List<TUnit>();
             if (a == TAction.Wait) return list;
             int minR, maxR; Ranges(t, a, out minR, out maxR);
-            bool helps = a == TAction.Skill ? SkillHelps(SkillOf(t)) : a == TAction.Ultimate && UltimateHelps(t);
+            bool helps = Helps(t, a);
             foreach (var o in units)
             {
                 if (o.Down) continue;
                 if (helps ? o.IsHero != t.IsHero : o.IsHero == t.IsHero) continue;
                 int d = o == t ? 0 : Dist(fx, fy, o.x, o.y);
-                if (d >= minR && d <= maxR) list.Add(o);
+                if (d < minR || d > maxR) continue;
+                if (a == TAction.Command)
+                {
+                    if (o == t) continue;
+                    if (Is(t, Role.Support) && !o.acted) continue;            // Encore: only someone who has acted
+                    if (Is(t, Role.Controller) && PullSpot(t, o, fx, fy) == null) continue;   // nowhere to pull him
+                }
+                list.Add(o);
             }
             return list;
         }
+
+        /// <summary>Whether the action is aimed at allies (heals, shields, Rally, Protect, Encore).</summary>
+        public bool Helps(TUnit t, TAction a)
+        {
+            if (a == TAction.Skill) return SkillHelps(SkillOf(t));
+            if (a == TAction.Ultimate) return UltimateHelps(t);
+            if (a == TAction.Command) return CommandHelps(t);
+            return false;
+        }
+
+        /// <summary>Pull: the tile one step closer to the puller (from fx, fy), or null if blocked.</summary>
+        public Vector2Int? PullSpot(TUnit puller, TUnit o, int fx, int fy)
+        {
+            int dx = fx - o.x, dy = fy - o.y;
+            var tries = Mathf.Abs(dx) >= Mathf.Abs(dy)
+                ? new[] { new Vector2Int(o.x + System.Math.Sign(dx), o.y), new Vector2Int(o.x, o.y + System.Math.Sign(dy)) }
+                : new[] { new Vector2Int(o.x, o.y + System.Math.Sign(dy)), new Vector2Int(o.x + System.Math.Sign(dx), o.y) };
+            foreach (var p in tries)
+            {
+                if (p.x == o.x && p.y == o.y) continue;
+                if (Passable(p.x, p.y) && At(p.x, p.y) == null && !(p.x == fx && p.y == fy)) return p;
+            }
+            return null;
+        }
+
+        /// <summary>A DPS flanking: another of his side stands next to the target.</summary>
+        public bool Flanking(TUnit a, TUnit d, int ax, int ay)
+        {
+            if (!Is(a, Role.DPS)) return false;
+            foreach (var o in units) if (!o.Down && o != a && o.IsHero == a.IsHero && Dist(o.x, o.y, d.x, d.y) == 1 && !(o.x == ax && o.y == ay)) return true;
+            return false;
+        }
+
+        public float ChargeBonus(TUnit a, TAction act) { return Is(a, Role.Vanguard) && act != TAction.Command ? Mathf.Min(0.2f, 0.05f * a.spent) : 0f; }
 
         // ---------- the numbers ----------
 
@@ -291,7 +422,7 @@ namespace Aetherweave
         public int Supports(TUnit t, int x, int y)
         {
             int n = 0;
-            foreach (var o in units) if (!o.Down && o != t && o.IsHero == t.IsHero && Dist(x, y, o.x, o.y) == 1) n++;
+            foreach (var o in units) if (!o.Down && o != t && o.IsHero == t.IsHero && Dist(x, y, o.x, o.y) == 1) n += Is(o, Role.Support) ? 2 : 1;   // Cheer
             return Mathf.Min(2, n);
         }
         public const float SupportStep = 0.1f, IvyCover = 0.2f;
@@ -315,6 +446,7 @@ namespace Aetherweave
                     default: return 1.25f * a.u.skillMul;
                 }
             }
+            if (act == TAction.Command) return 0.7f * (a.u.isHero ? a.u.atkMul : 1f);   // Pilfer's light strike
             return 2.6f * (a.u.isHero ? a.u.ultMul : 1f);
         }
 
@@ -325,7 +457,9 @@ namespace Aetherweave
             float dmg = a.u.Stat(StatKind.ATK) * Power(a, act) * k / (k + d.u.Stat(StatKind.DEF)) * ElementMul(a, d);
             dmg *= 1f + SupportStep * Supports(a, ax, ay);
             dmg *= 1f - SupportStep * Supports(d, d.x, d.y);
-            if (tiles[d.x, d.y] == TTile.Ivy) dmg *= 1f - IvyCover;
+            if (tiles[d.x, d.y] == TTile.Ivy && !Is(a, Role.Afflictor)) dmg *= 1f - IvyCover;   // Venom ignores cover
+            if (Flanking(a, d, ax, ay)) dmg *= 1.15f;
+            dmg *= 1f + ChargeBonus(a, act);
             return Mathf.Max(1, Mathf.RoundToInt(dmg));
         }
 
@@ -333,8 +467,14 @@ namespace Aetherweave
         {
             var f = new TForecast();
             if (target == null) return f;
-            bool helps = act == TAction.Skill ? SkillHelps(SkillOf(a)) : act == TAction.Ultimate && UltimateHelps(a);
+            bool helps = Helps(a, act);
             f.helps = helps;
+            if (act == TAction.Command && (helps || Is(a, Role.Controller)))
+            {
+                f.helps = helps; f.command = true;
+                f.hits.Add(target);
+                return f;
+            }
             if (helps)
             {
                 var s = act == TAction.Skill ? SkillOf(a) : SkillType.Heal;
@@ -386,7 +526,15 @@ namespace Aetherweave
         {
             var ev = new List<TEvent>();
             if (!CanUse(a, act)) return ev;
-            if (act == TAction.Wait) { a.acted = true; return ev; }
+            if (act == TAction.Wait) { a.acted = true; a.canto = 0; return ev; }
+            // Protect: a blow aimed at a guarded ally strikes his Tank instead
+            if (!Helps(a, act) && target != null && target.protectedBy != null && !target.protectedBy.Down && Dist(target.x, target.y, target.protectedBy.x, target.protectedBy.y) == 1 && target.protectedBy.IsHero == target.IsHero)
+            {
+                var tank = target.protectedBy;
+                ev.Add(new TEvent { kind = TEvent.Kind.Buff, source = tank, target = target, amount = 0, text = tank.Name + " protects!" });
+                target = tank;
+            }
+            if (act == TAction.Command) { var cev = Command(a, target); ev.AddRange(cev); a.acted = true; AfterActing(a); CheckEnd(); return ev; }
             var f = Forecast(a, act, target, a.x, a.y);
             if (act == TAction.Ultimate) { a.u.energy = 0f; ev.Add(new TEvent { kind = TEvent.Kind.Ultimate, source = a, target = target, text = a.u.hero != null ? a.u.hero.ultimate.name : "Ultimate" }); }
             if (act == TAction.Skill)
@@ -416,12 +564,14 @@ namespace Aetherweave
                     }
                 }
                 a.acted = true;
+                AfterActing(a);
                 return ev;
             }
             foreach (var o in f.hits)
             {
                 int dmg = Hit(a, o, act, ev, o == target ? 1f : 0.6f);
                 if (o == target && act == TAction.Skill) Hex(a, o, ev);
+                if (o == target && !o.Down) ClassOnHit(a, o, act, ev);
                 if (dmg > 0 && o.Down) ev.Add(new TEvent { kind = TEvent.Kind.Down, source = a, target = o });
             }
             if (act == TAction.Attack) a.u.energy = Mathf.Min(cfg.ultimateCost, a.u.energy + cfg.energyOnAttack);
@@ -436,14 +586,65 @@ namespace Aetherweave
                 }
             }
             a.acted = true;
+            AfterActing(a);
             CheckEnd();
+            return ev;
+        }
+
+        /// <summary>Hit and run: a Vanguard keeps the move he didn't use.</summary>
+        void AfterActing(TUnit a)
+        {
+            a.canto = Is(a, Role.Vanguard) && !a.Down ? Mathf.Max(0, MoveBudget(a) - a.spent) : 0;
+        }
+
+        /// <summary>Snare and Venom after a hero's own blow lands (not on counters).</summary>
+        void ClassOnHit(TUnit a, TUnit d, TAction act, List<TEvent> ev)
+        {
+            if (Is(a, Role.Controller) && !d.snared) { d.snared = true; ev.Add(new TEvent { kind = TEvent.Kind.Buff, source = a, target = d, amount = -2, text = "Move" }); }
+            if (Is(a, Role.Afflictor)) { d.poison = Mathf.Max(d.poison, d.u.maxHp * 0.05f); d.poisonTurns = 2; ev.Add(new TEvent { kind = TEvent.Kind.Buff, source = a, target = d, amount = 0, text = "Poisoned" }); }
+        }
+
+        /// <summary>The class commands: Protect, Encore, Pull and Pilfer.</summary>
+        List<TEvent> Command(TUnit a, TUnit target)
+        {
+            var ev = new List<TEvent>();
+            var r = a.u.cls;
+            a.cmdWait = CommandCooldown(r) > 0 ? CommandCooldown(r) + 1 : 0;
+            ev.Add(new TEvent { kind = TEvent.Kind.Skill, source = a, target = target, text = CommandName(r) });
+            if (r == Role.Tank)
+            {
+                target.protectedBy = a;
+                ev.Add(new TEvent { kind = TEvent.Kind.Buff, source = a, target = target, amount = 0, text = "Protected" });
+            }
+            else if (r == Role.Support)
+            {
+                target.acted = false; target.moved = false; target.spent = 0; target.canto = 0; target.startX = target.x; target.startY = target.y;
+                ev.Add(new TEvent { kind = TEvent.Kind.Buff, source = a, target = target, amount = 0, text = "Encore! Ready again" });
+            }
+            else if (r == Role.Controller)
+            {
+                var spot = PullSpot(a, target, a.x, a.y);
+                if (spot != null)
+                {
+                    var e = new TEvent { kind = TEvent.Kind.Move, source = target, fromX = target.x, fromY = target.y, path = new List<Vector2Int> { spot.Value } };
+                    target.x = spot.Value.x; target.y = spot.Value.y;
+                    ev.Add(e);
+                }
+            }
+            else if (r == Role.Specialist)
+            {
+                Hit(a, target, TAction.Command, ev, 1f);
+                if (target.Down) ev.Add(new TEvent { kind = TEvent.Kind.Down, source = a, target = target });
+                a.u.energy = Mathf.Min(cfg.ultimateCost, a.u.energy + 30f);
+                ev.Add(new TEvent { kind = TEvent.Kind.Buff, source = a, target = a, amount = 0, text = "Energy +30" });
+            }
             return ev;
         }
 
         int Hit(TUnit a, TUnit d, TAction act, List<TEvent> ev, float scale, bool counter = false)
         {
             float dmg = Damage(a, d, act, a.x, a.y) * scale;
-            bool crit = rng.NextDouble() < cfg.critChance + a.u.critRate;
+            bool crit = rng.NextDouble() < cfg.critChance + a.u.critRate + (Flanking(a, d, a.x, a.y) ? 0.15f : 0f);
             if (crit) dmg *= cfg.critMultiplier + a.u.critDamage;
             dmg *= 1f + ((float)rng.NextDouble() * 2f - 1f) * cfg.damageVariance;
             int n = Mathf.Max(1, Mathf.RoundToInt(dmg));
@@ -485,11 +686,33 @@ namespace Aetherweave
             var ev = new List<TEvent>();
             CheckEnd();
             if (over) return ev;
+            foreach (var t in Side(playerPhase)) { t.snared = false; t.canto = 0; }   // a Snare lasts through the snared side's own phase
             playerPhase = !playerPhase;
             if (playerPhase) round++;
+            // the new side: Protect ends when its Tank's turn comes round
+            foreach (var t in units) if (t.protectedBy != null && t.protectedBy.IsHero == playerPhase) t.protectedBy = null;
+            foreach (var t in new List<TUnit>(Side(playerPhase)))
+            {
+                // Venom: poison ticks at the start of the poisoned side's phase (never below 1 HP)
+                if (t.poisonTurns > 0 && t.poison > 0)
+                {
+                    int dmg = Mathf.Min(Mathf.RoundToInt(t.poison), Mathf.Max(0, Mathf.CeilToInt(t.u.hp) - 1));
+                    if (dmg > 0) { t.u.hp -= dmg; ev.Add(new TEvent { kind = TEvent.Kind.Hit, target = t, amount = dmg, text = "Poison" }); }
+                    if (--t.poisonTurns <= 0) t.poison = 0;
+                }
+                // Mending: a Healer heals the allies beside him
+                if (Is(t, Role.Healer))
+                    foreach (var o in Side(playerPhase))
+                        if (o != t && Dist(o.x, o.y, t.x, t.y) == 1 && o.u.hp < o.u.maxHp)
+                        {
+                            int h = Mathf.Min(Mathf.RoundToInt(o.u.maxHp * 0.1f), Mathf.RoundToInt(o.u.maxHp - o.u.hp));
+                            if (h > 0) { o.u.hp += h; ev.Add(new TEvent { kind = TEvent.Kind.Heal, source = t, target = o, amount = h }); }
+                        }
+            }
             foreach (var t in Side(playerPhase))
             {
-                t.moved = false; t.acted = false; t.startX = t.x; t.startY = t.y;
+                t.moved = false; t.acted = false; t.startX = t.x; t.startY = t.y; t.spent = 0;
+                if (t.cmdWait > 0) t.cmdWait--;
                 if (t.skillWait > 0) t.skillWait--;
                 for (int i = t.u.buffs.Count - 1; i >= 0; i--) if (--t.u.buffs[i].turns <= 0) t.u.buffs.RemoveAt(i);
             }

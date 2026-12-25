@@ -125,8 +125,12 @@ namespace Aetherweave
             if (first < 0 || !scenesOn) { yield return Play(evs, null); yield break; }
             yield return Play(evs.GetRange(0, first), null);
             var rest = evs.GetRange(first, evs.Count - first);
-            TUnit a = rest[0].source, d = null;
-            foreach (var e in rest) if (e.target != null && e.target != a && (e.kind == TEvent.Kind.Hit || e.kind == TEvent.Kind.Heal || e.kind == TEvent.Kind.Shield || e.kind == TEvent.Kind.Buff)) { d = e.target; break; }
+            // who acts (the one striking, casting or healing) and who he faces (whoever he hits first, else helps)
+            TUnit a = null, d = null;
+            foreach (var e in rest) if (e.source != null && (e.kind == TEvent.Kind.Hit || e.kind == TEvent.Kind.Skill || e.kind == TEvent.Kind.Ultimate || e.kind == TEvent.Kind.Heal || e.kind == TEvent.Kind.Shield)) { a = e.source; break; }
+            if (a == null) a = rest[0].source;
+            foreach (var e in rest) if (e.kind == TEvent.Kind.Hit && e.source == a && e.target != null && e.target != a) { d = e.target; break; }
+            if (d == null) foreach (var e in rest) if (e.target != null && e.target != a && (e.kind == TEvent.Kind.Heal || e.kind == TEvent.Kind.Shield || e.kind == TEvent.Kind.Buff)) { d = e.target; break; }
             if (a == null || d == null) { yield return Play(rest, null); yield break; }
             Face(a, MiniPos(d) - MiniPos(a)); Face(d, MiniPos(a) - MiniPos(d));
             yield return Duel(a, d, rest);
@@ -208,7 +212,7 @@ namespace Aetherweave
                         break;
                     case TEvent.Kind.Buff:
                         if (t == null) break;
-                        DPop(overlay, t, e.text + (e.amount > 0 ? " up" : " down"), e.amount > 0 ? (Color)new Color32(126, 224, 160, 255) : (Color)new Color32(255, 140, 120, 255), 38, 40f);
+                        DPop(overlay, t, (e.amount == 0 ? e.text : e.text + (e.amount > 0 ? " up" : " down")), e.amount == 0 ? (Color)new Color32(255, 214, 120, 255) : e.amount > 0 ? (Color)new Color32(126, 224, 160, 255) : (Color)new Color32(255, 140, 120, 255), 38, 40f);
                         yield return DWait(0.25f);
                         break;
                     case TEvent.Kind.Down:
