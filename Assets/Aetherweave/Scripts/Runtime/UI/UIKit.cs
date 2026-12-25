@@ -833,6 +833,12 @@ namespace Aetherweave
         /// <summary>The heart that floats up when you tap a hero (owner, 23 Dec): Muse's painted badge heart
         /// (Resources/Rail/nav_interact_small), else null and the callers use the plain pink one.</summary>
         public static Sprite PopHeart { get { if (!popHeartLooked) { popHeartLooked = true; popHeart = Resources.Load<Sprite>("Rail/nav_interact_small"); } return popHeart; } }
+        /// <summary>Owner, 25 Dec: tapping a hero under 18 sends up one gold sparkle instead of a heart (adults keep the heart).</summary>
+        public static bool TapSparkle(string heroId) { return Sparkle != null && HeroAge.IsMinor(heroId); }
+        /// <summary>The tap effect's picture for this hero: the sparkle for the younger heroes, else the heart.</summary>
+        public static Sprite TapFx(string heroId) { return TapSparkle(heroId) ? Sparkle : (PopHeart ?? Heart); }
+        /// <summary>The tap effect's colour at a given fade: warm gold for the sparkle, else the heart's.</summary>
+        public static Color TapFxColor(string heroId, float alpha) { if (TapSparkle(heroId)) return new Color(1f, 0.86f, 0.45f, alpha); return PopHeartColor(alpha); }
         /// <summary>The floating heart's colour at a given fade: white over Muse's painted heart, pink over the plain one.</summary>
         public static Color PopHeartColor(float alpha) { var c = PopHeart != null ? Color.white : Pink; c.a = alpha; return c; }
 

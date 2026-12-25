@@ -316,7 +316,11 @@ namespace Aetherweave
 
         void SpawnHeart(int i, float size)
         {
-            var hrt = UI.Image(artRt.parent, UI.PopHeartColor(1f), UI.PopHeart ?? UI.Heart, "Heart"); hrt.preserveAspect = true;
+            // owner, 25 Dec: a hero under 18 gets one twinkling gold sparkle per tap or gift, not hearts
+            bool sp = UI.TapSparkle(c.id);
+            if (sp && i > 0) return;
+            float spin = UnityEngine.Random.Range(-70f, 70f);
+            var hrt = UI.Image(artRt.parent, UI.TapFxColor(c.id, 1f), UI.TapFx(c.id), sp ? "Sparkle" : "Heart"); hrt.preserveAspect = true;
             var start = new Vector2(UnityEngine.Random.Range(-220f, 220f), 460 + UnityEngine.Random.Range(-80f, 80f));
             hrt.rectTransform.anchorMin = hrt.rectTransform.anchorMax = new Vector2(0.5f, 0);
             hrt.rectTransform.sizeDelta = new Vector2(48, 48) * size * (UI.PopHeart != null ? 1.15f : 1f);
@@ -327,8 +331,10 @@ namespace Aetherweave
                 if (hrt == null) return;
                 float k = Mathf.Clamp01((t * (1.2f + delay) - delay) / 1.2f);
                 hrt.rectTransform.anchoredPosition = start + new Vector2(Mathf.Sin(k * 6 + i) * 20, 200 * k);
-                hrt.color = UI.PopHeartColor(k <= 0 ? 0 : 1 - k);
-                hrt.transform.localScale = Vector3.one * (0.6f + 0.7f * UI.EaseOut(k));
+                hrt.color = UI.TapFxColor(c.id, k <= 0 ? 0 : 1 - k);
+                float tw = sp ? 0.8f + 0.3f * Mathf.Abs(Mathf.Sin(k * Mathf.PI * 3f)) : 1f;
+                hrt.transform.localScale = Vector3.one * (0.6f + 0.7f * UI.EaseOut(k)) * tw;
+                if (sp) hrt.transform.localRotation = Quaternion.Euler(0, 0, spin * k);
             }, () => { if (hrt != null) UnityEngine.Object.Destroy(hrt.gameObject); });
         }
 

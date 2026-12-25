@@ -125,17 +125,8 @@ namespace Aetherweave
             new Outing { id = "fav_pip", name = "His favourite place", place = "The Tavern Roof", bondNeeded = 5, you = new Vector3(37f, 5.65f, 18f), youFace = 270f, him = new Vector3(38.6f, 5.65f, 19.2f), hisFace = -110f },
         };
 
-        /// <summary>The younger heroes: never offered the bathhouse or your room, whatever scenes exist.</summary>
-        static readonly string[] Younger = { "tezca", "rowan", "pip", "hector", "tzayul" };   // Hector is 16, Tzayul 17 (owner, 23 Dec)
-        /// <summary>A hero under 18: on the Younger list or flagged child in content (a form of a younger card counts unless flagged adult).</summary>
-        static bool IsYounger(string id)
-        {
-            if (Array.IndexOf(Younger, id) >= 0) return true;
-            var c = Game.DB != null ? Game.DB.Character(id) : null;
-            if (c != null && c.child) return true;
-            return Array.IndexOf(Younger, Game.Card(id)) >= 0 && !IsAdultForm(id);
-        }
-        static bool IsAdultForm(string id) { var c = Game.DB.Character(id); return c != null && c.adult; }
+        /// <summary>A hero under 18 (Data/HeroAge.cs): never offered the bathhouse or your room, whatever scenes exist.</summary>
+        static bool IsYounger(string id) { return HeroAge.IsMinor(id); }
 
         static HangLine N(string text) { return new HangLine("", Emotion.Neutral, text); }   // narration
 
