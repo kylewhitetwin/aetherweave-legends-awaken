@@ -297,7 +297,7 @@ namespace Aetherweave
                 "Showed me which sprout was mine. It's taller than me now. Not really. Nearly.",
                 "He sat with Thane in the garden at night and neither of them said a word. Both looked happy.") },
             { "marrek", P("Otter",
-                "25",
+                "32",
                 "16 June",
                 "5'7\" (170 cm)",
                 "140 lb (64 kg)",

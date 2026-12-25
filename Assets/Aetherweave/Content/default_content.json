@@ -74,10 +74,10 @@
    "formLabel": "Sunfeather",
    "formOrder": 1,
    "greetings": [
-    "Good morning, Weaver! I was up before the sun. Almost.",
-    "Afternoon snack time! Did you bring anything?",
-    "The sky's going all orange. Sit with me?",
-    "You're up late too? Let's whisper so nobody hears."
+    "Morning! Father says a prince rises before the sun. I rose right after it. That counts.",
+    "Afternoon. Want to come to the ball court? I need someone I can beat. ...Kidding! Mostly.",
+    "Evening. The torches on the causeway are my favourite thing in the whole city.",
+    "Can't sleep? Me neither. Too much to think about. ...Stay a bit?"
    ]
   },
   {
@@ -174,7 +174,7 @@
    "tapLines": [
     "Ah. You've interrupted chapter nine. I'll forgive you.",
     "Did you know moss grows faster near Aether ley lines? Fascinating.",
-    "Sixty years I've kept the Archive. The Archive, I suspect, keeps me.",
+    "Thirty years I've kept the Archive's doors. The Archive, I suspect, keeps me.",
     "Healing is mostly paying attention. And a little magic."
    ],
    "greetings": [
@@ -357,10 +357,10 @@
    ],
    "ultSeal": 1,
    "greetings": [
-    "Morning already? Ugh. Fine.",
-    "Sun's too bright. Stand in my shade.",
-    "Finally. The good hours are coming.",
-    "Night suits you, Weaver. Don't let it go to your head."
+    "Morning. You're bright and awake. It's unsettling.",
+    "Afternoon. Too much sun. I'll be in the shade if anything needs dealing with.",
+    "Evening. The shadows are getting long. My kind of hour.",
+    "Late. You shouldn't be wandering. ...I'll walk you back."
    ]
   },
   {
@@ -401,10 +401,10 @@
    ],
    "ultBurn": 0.35,
    "greetings": [
-    "Good morning. The light is flattering you again.",
-    "An afternoon stroll, perhaps? I know a quiet terrace.",
-    "Evening suits you. Shall I find us some wine?",
-    "Ah, the night owl returns. I was hoping you would."
+    "Buenos días, Weaver. You're up early. Good. The salle is quiet now.",
+    "Afternoon. Too early for supper. Far too early. I'll suffer quietly.",
+    "Evening. Nearly supper time.",
+    "Late. You should rest. I'll keep watch until you do."
    ]
   },
   {
@@ -534,10 +534,10 @@
     }
    ],
    "greetings": [
-    "Morning, sunshine. Lucky you, finding me awake.",
-    "Afternoon. Fancy a little wager to pass the time?",
-    "Evening's when the good games start.",
-    "Couldn't sleep without seeing me? I'm flattered."
+    "Morning! Tide's in, and so is a crate I'm definitely not expecting.",
+    "Afternoon. Sanding the boat. Still. Forever, apparently. Come keep me company.",
+    "Evening. Best hour on the water. Want to see a shortcut nobody's supposed to know?",
+    "Up late? Rule one: never ask a smuggler what he's doing at night. ...I'm doing my ledger."
    ]
   },
   {
@@ -581,10 +581,10 @@
     }
    ],
    "greetings": [
-    "Good morning. I stood the dawn watch. All is well.",
-    "Good afternoon. Your orders, Weaver?",
-    "The day's duty is done. You did well.",
-    "Sleep. I will keep watch until dawn."
+    "Good morning, Weaver. The roses on the terrace send their regards.",
+    "Good afternoon. A fine hour for courtesy. I've bowed to eleven people already.",
+    "Good evening. The moon will be up soon. A knight should greet her properly.",
+    "Still awake? Then allow me to see you safely home. I insist."
    ]
   },
   {
@@ -661,10 +661,10 @@
     }
    ],
    "greetings": [
-    "Morning. You're early.",
-    "Afternoon. Nothing to report.",
-    "Evening. The air's calmer now.",
-    "Can't sleep either? ...Stay a while, then."
+    "Morning! I was charting stars until dawn. Have I slept? ...What day is it?",
+    "Afternoon. The lake's currents are fascinating today. They're going the wrong way. Probably.",
+    "Evening. The first stars are out. Shall I name them for you?",
+    "Can't sleep? Come and see. The sky's clearest now. I'll show you how to find north. Again."
    ]
   },
   {
@@ -690,10 +690,10 @@
     "Laughing scares enemies more than swords do."
    ],
    "greetings": [
-    "Morning! Ha — who needs sleep? Not us!",
-    "Sun's too bright. Stand in my shade.",
-    "Finally. The good hours are coming.",
-    "Night suits you, Weaver. Don't let it go to your head."
+    "Morning! Kitchen's open, the stew's on, and I've got a new joke. You'll hate it.",
+    "Afternoon lull. Best time to sit with old Griff and hear a story.",
+    "Evening rush! Grab a stool before the regulars do.",
+    "Last call was an hour ago. For you, the kitchen's still open. Heh."
    ],
    "outfit": "#3a2420",
    "outfit2": "#8a2a1a",
@@ -747,10 +747,10 @@
     }
    ],
    "greetings": [
-    "Good morning. I stood the dawn watch. All is well.",
-    "Good afternoon. Your orders, Weaver?",
-    "The day's duty is done. You did well.",
-    "Sleep. I will keep watch until dawn."
+    "Morning. The seedlings drank well last night.",
+    "Afternoon. Sit. The shade's good here, and there's no hurry.",
+    "Evening. The grove gets quiet now. I like quiet.",
+    "Late. Trees sleep. So should you."
    ]
   },
   {
@@ -789,10 +789,10 @@
     }
    ],
    "greetings": [
-    "Good morning, Weaver! I was up before the sun. Almost.",
-    "Afternoon snack time! Did you bring anything?",
-    "The sky's going all orange. Sit with me?",
-    "You're up late too? Let's whisper so nobody hears."
+    "Morning! The birds have been rehearsing since dawn. They're flat, but I admire the effort.",
+    "Afternoon. The perfect hour for a ballad. Any requests? ...Not that one.",
+    "Evening! The tavern crowd is warmest about now. Come be my front row.",
+    "Still up? Good. The crickets and I are one listener short."
    ]
   },
   {
@@ -835,10 +835,10 @@
    ],
    "ultBurn": 1,
    "greetings": [
-    "Good morning. I stood the dawn watch. All is well.",
-    "Good afternoon. Your orders, Weaver?",
-    "The day's duty is done. You did well.",
-    "Sleep. I will keep watch until dawn."
+    "Morning. The forge is hot. Bronze waits for no one.",
+    "Afternoon. If you've anything that needs mending, now's the time.",
+    "Evening. Fire's banked. Good work today, Weaver.",
+    "Late. Go to bed. I'll do the same once this blade's cooled."
    ]
   },
   {
@@ -878,10 +878,10 @@
     }
    ],
    "greetings": [
-    "Good morning, Weaver! I was up before the sun. Almost.",
-    "Afternoon snack time! Did you bring anything?",
-    "The sky's going all orange. Sit with me?",
-    "You're up late too? Let's whisper so nobody hears."
+    "Morning, Weaver! I polished my sword! Twice! A squire's sword has to shine.",
+    "Afternoon! I've been practising my squire's bow. Watch! ...Okay, I'll keep working on it.",
+    "Evening already? I didn't even get tired. ...Much.",
+    "I'm not sleepy. Squires keep watch. I'll just sit here and... watch."
    ]
   },
   {
@@ -921,10 +921,10 @@
    ],
    "skillCleanse": true,
    "greetings": [
-    "Good morning, Weaver! I was up before the sun. Almost.",
-    "Afternoon snack time! Did you bring anything?",
-    "The sky's going all orange. Sit with me?",
-    "You're up late too? Let's whisper so nobody hears."
+    "Good morning! The first lantern's lit. Grandmother always lit hers at dawn.",
+    "Afternoon already? I've been painting paper shades all day. Look, a fish!",
+    "Evening is lantern time. Help me light the causeway?",
+    "Can't sleep either? I'll leave a lantern on for you. It helps."
    ]
   },
   {
@@ -1078,10 +1078,10 @@
     }
    ],
    "greetings": [
-    "Good morning. The light is flattering you again.",
-    "An afternoon stroll, perhaps? I know a quiet terrace.",
-    "Evening suits you. Shall I find us some wine?",
-    "Ah, the night owl returns. I was hoping you would."
+    "Morning! Already swam the whole west canal. Race you tomorrow?",
+    "Afternoon! Too hot on land. I'm going back in the water. Coming?",
+    "Evening! Griff's frying fish. I can smell it from the canal.",
+    "Can't sleep? Me neither. Night swim?"
    ]
   },
   {
@@ -1123,10 +1123,10 @@
    "skillSeal": 1,
    "sealEnergy": 15,
    "greetings": [
-    "Morning, sunshine. Lucky you, finding me awake.",
-    "Afternoon. Fancy a little wager to pass the time?",
-    "Evening's when the good games start.",
-    "Couldn't sleep without seeing me? I'm flattered."
+    "Morning! Three letters to run before noon. Want to guess who they're from? You won't.",
+    "Afternoon. If anyone asks, you haven't seen me. Courier business.",
+    "Evening. Best time for deliveries. Nobody looks twice at a raccoon after dark.",
+    "Still up? Me too. Night's when the best rumours travel."
    ]
   },
   {
@@ -1166,10 +1166,10 @@
    ],
    "skillSeal": 0.4,
    "greetings": [
-    "Morning. You're early.",
-    "Afternoon. Nothing to report.",
-    "Evening. The air's calmer now.",
-    "Can't sleep either? ...Stay a while, then."
+    "Morning. Damp, grey, quiet. Almost like home.",
+    "Afternoon. The toad's asleep. Speak softly.",
+    "Evening. The mist is coming off the lake. Good. Things are better in mist.",
+    "Can't sleep? Hmph. Neither can I. Sit, then. Don't talk."
    ]
   },
   {
@@ -1252,10 +1252,10 @@
     }
    ],
    "greetings": [
-    "Morning already? Ugh. Fine.",
-    "Sun's too bright. Stand in my shade.",
-    "Finally. The good hours are coming.",
-    "Night suits you, Weaver. Don't let it go to your head."
+    "Morning. Too early. Bring coffee next time and I'll be nicer. ...Slightly.",
+    "Afternoon. The market's at its loudest. Perfect time to hear what nobody's saying.",
+    "Evening. The night markets are opening. Stay close, and keep your purse closer.",
+    "Night. Best hour there is. Caracals see everything, and nobody sees us."
    ]
   },
   {
