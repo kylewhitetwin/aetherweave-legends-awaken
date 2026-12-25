@@ -13,7 +13,7 @@ namespace Aetherweave
     /// bases like board-game minis; a tilted camera you can pan, pinch to zoom and twist to turn; opened from the Campaign.
     /// Tap a hero, tap a blue tile to move, then Attack / Skill / Ultimate / Wait; a forecast shows the numbers first.
     /// </summary>
-    public class TacticsScreen : GameScreen
+    public partial class TacticsScreen : GameScreen
     {
         public override bool ShowTopBar { get { return false; } }
         public override AudioClip MusicClip { get { return Game.DB.battleMusic; } }
@@ -60,14 +60,18 @@ namespace Aetherweave
             quality = Mathf.Clamp(Settings.LodgeQuality, 0, 2);
             if (Settings.BatterySaver) quality = Mathf.Min(quality, 1);
             GameRoot.I.SetBackdrop(false);
-            board = TacticsBoard.Prototype(Random.Range(1, 99999));
+            board = MakeBoard(Random.Range(1, 99999));
+            dangerOn = PlayerPrefs.GetInt("aw.tactics.danger", 0) == 1;
             BuildWorld();
             BuildHud();
             look = lookGoal = TileCentre(5.5f, 2.5f);
             UpdateCamera(1f);
-            RefreshHud();
-            if (board.units.Count == 0) ShowEnd("No heroes yet", "Recruit a hero to try the tactics prototype.");
-            else GameRoot.I.StartCoroutine(Banner("Player Phase", new Color32(120, 190, 255, 255)));
+            bool any = false; foreach (var t in board.Side(true)) any = true;
+            if (!any) { RefreshHud(); ShowEnd("No heroes yet", "Recruit a hero to try the tactics prototype."); return; }
+            // deploy first: pick and place the heroes, then Start battle (TacticsExtras)
+            deploying = true;
+            endBtn.gameObject.SetActive(false); dangerBtn.gameObject.SetActive(false);
+            BuildDeployHud();
         }
 
         public override void OnClose()
@@ -158,6 +162,7 @@ namespace Aetherweave
             var g = Piece("Grass", Meshes.Box(90f, 0.2f, 90f, 4f), grass, t); g.transform.position = new Vector3(0, -0.2f, 0);
 
             BuildTiles(t);
+            BuildDangerMarks(t);
             BuildRuins(t);
             BuildDressing(t);
             foreach (var u in board.units) AddMini(u);
@@ -317,49 +322,58 @@ namespace Aetherweave
 
         void BuildHud()
         {
+            // phone sizes (owner, 25 Dec: every platform uses the phone layout): big touch targets, readable text
             hud = UI.Fill(UI.Node("TacticsHud", root));
-            var back = UI.Button(hud, "‹ Story", Leave, BtnStyle.Dark, 26);
-            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(250, 70));
+            BuildFlash();
+            var back = UI.Button(hud, "‹ Story", Leave, BtnStyle.Dark, 32);
+            UI.Place(back.GetComponent<RectTransform>(), new Vector2(0, 1), new Vector2(0, 1), new Vector2(24, -20), new Vector2(240, 92));
             titleText = UI.Text(hud, "", 30, UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold);
-            UI.Place(titleText.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -22), new Vector2(900, 60));
+            UI.Place(titleText.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -24), new Vector2(980, 60));
             UI.Shadow(titleText, 2);
-            endBtn = UI.Button(hud, "End Turn", () => { if (mode == Mode.Idle || mode == Mode.Selected) { Deselect(); GameRoot.I.StartCoroutine(EnemyPhase()); } }, BtnStyle.Gold, 28);
-            UI.Place(endBtn.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -20), new Vector2(220, 70));
+            endBtn = UI.Button(hud, "End Turn", AskEndTurn, BtnStyle.Gold, 32);
+            UI.Place(endBtn.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -20), new Vector2(250, 92));
             // turn the view
-            var rl = UI.Button(hud, "⟲", () => yaw -= 45f, BtnStyle.Dark, 34);
-            UI.Place(rl.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-260, -20), new Vector2(76, 70));
-            var rr = UI.Button(hud, "⟳", () => yaw += 45f, BtnStyle.Dark, 34);
-            UI.Place(rr.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-344, -20), new Vector2(76, 70));
+            var rl = UI.Button(hud, "⟲", () => yaw -= 45f, BtnStyle.Dark, 40);
+            UI.Place(rl.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-388, -20), new Vector2(100, 92));
+            var rr = UI.Button(hud, "⟳", () => yaw += 45f, BtnStyle.Dark, 40);
+            UI.Place(rr.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-284, -20), new Vector2(100, 92));
+            // the danger zone toggle, under End Turn
+            dangerBtn = UI.Button(hud, "Danger: off", ToggleDanger, BtnStyle.Dark, 26);
+            UI.Place(dangerBtn.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -124), new Vector2(250, 76));
 
             // the unit card, bottom left
             infoPanel = UI.Image(hud, new Color32(16, 12, 10, 225), null, "Info").rectTransform;
-            UI.Place(infoPanel, new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 24), new Vector2(560, 190));
+            UI.Place(infoPanel, new Vector2(0, 0), new Vector2(0, 0), new Vector2(24, 24), new Vector2(680, 236));
             infoPanel.pivot = new Vector2(0, 0); infoPanel.anchoredPosition = new Vector2(24, 24);
+            UI.Trim(infoPanel.GetComponent<Image>(), UI.Gold, true);
             infoArt = UI.Image(infoPanel, Color.white, null, "Art"); infoArt.preserveAspect = true;
-            UI.Place(infoArt.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(84, 0), new Vector2(140, 170));
-            infoText = UI.Text(infoPanel, "", 22, Color.white, TextAnchor.UpperLeft, false, FontStyle.Normal);
+            UI.Place(infoArt.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(98, 0), new Vector2(166, 212));
+            infoText = UI.Text(infoPanel, "", 26, Color.white, TextAnchor.UpperLeft, false, FontStyle.Normal);
             UI.Place(infoText.rectTransform, new Vector2(0, 0), new Vector2(1, 1), Vector2.zero, Vector2.zero);
-            infoText.rectTransform.offsetMin = new Vector2(170, 10); infoText.rectTransform.offsetMax = new Vector2(-12, -10);
+            infoText.rectTransform.offsetMin = new Vector2(196, 12); infoText.rectTransform.offsetMax = new Vector2(-14, -12);
+            infoText.resizeTextForBestFit = true; infoText.resizeTextMinSize = 18; infoText.resizeTextMaxSize = 26;
             infoPanel.gameObject.SetActive(false);
 
             // the action menu, bottom right
             menuPanel = UI.Node("Menu", hud);
-            UI.Place(menuPanel, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 24), new Vector2(260, 360));
+            UI.Place(menuPanel, new Vector2(1, 0), new Vector2(1, 0), new Vector2(-24, 24), new Vector2(340, 480));
             menuPanel.pivot = new Vector2(1, 0); menuPanel.anchoredPosition = new Vector2(-24, 24);
-            var vl = menuPanel.gameObject.AddComponent<VerticalLayoutGroup>(); vl.spacing = 10; vl.childControlHeight = true; vl.childControlWidth = true; vl.childForceExpandHeight = false; vl.childAlignment = TextAnchor.LowerRight;
+            var vl = menuPanel.gameObject.AddComponent<VerticalLayoutGroup>(); vl.spacing = 12; vl.childControlHeight = true; vl.childControlWidth = true; vl.childForceExpandHeight = false; vl.childAlignment = TextAnchor.LowerRight;
             menuPanel.gameObject.SetActive(false);
 
             // the forecast
             forecastPanel = UI.Image(hud, new Color32(16, 12, 10, 235), null, "Forecast").rectTransform;
-            UI.Place(forecastPanel, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(640, 230));
+            UI.Place(forecastPanel, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 24), new Vector2(820, 300));
             forecastPanel.pivot = new Vector2(0.5f, 0); forecastPanel.anchoredPosition = new Vector2(0, 24);
-            forecastText = UI.Text(forecastPanel, "", 24, Color.white, TextAnchor.UpperCenter, false, FontStyle.Normal);
+            UI.Trim(forecastPanel.GetComponent<Image>(), UI.Gold, true);
+            forecastText = UI.Text(forecastPanel, "", 30, Color.white, TextAnchor.UpperCenter, false, FontStyle.Normal);
             UI.Place(forecastText.rectTransform, new Vector2(0, 0), new Vector2(1, 1), Vector2.zero, Vector2.zero);
-            forecastText.rectTransform.offsetMin = new Vector2(16, 84); forecastText.rectTransform.offsetMax = new Vector2(-16, -12);
-            var ok = UI.Button(forecastPanel, "Confirm", () => { if (mode == Mode.Forecast) GameRoot.I.StartCoroutine(DoAction(sel, act, aim)); }, BtnStyle.Gold, 26);
-            UI.Place(ok.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(110, 46), new Vector2(200, 64));
-            var no = UI.Button(forecastPanel, "Back", () => { if (mode == Mode.Forecast) BeginTarget(act); }, BtnStyle.Dark, 26);
-            UI.Place(no.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-110, 46), new Vector2(200, 64));
+            forecastText.rectTransform.offsetMin = new Vector2(20, 112); forecastText.rectTransform.offsetMax = new Vector2(-20, -16);
+            forecastText.resizeTextForBestFit = true; forecastText.resizeTextMinSize = 20; forecastText.resizeTextMaxSize = 30;
+            var ok = UI.Button(forecastPanel, "Confirm", () => { if (mode == Mode.Forecast) GameRoot.I.StartCoroutine(DoAction(sel, act, aim)); }, BtnStyle.Gold, 32);
+            UI.Place(ok.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(140, 60), new Vector2(260, 88));
+            var no = UI.Button(forecastPanel, "Back", () => { if (mode == Mode.Forecast) BeginTarget(act); }, BtnStyle.Dark, 32);
+            UI.Place(no.GetComponent<RectTransform>(), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-140, 60), new Vector2(260, 88));
             forecastPanel.gameObject.SetActive(false);
 
             popLayer = UI.Fill(UI.Node("Pops", hud));
@@ -367,10 +381,13 @@ namespace Aetherweave
             UI.Place(bannerText.rectTransform, new Vector2(0, 0.5f), new Vector2(1, 0.5f), new Vector2(0, 60), new Vector2(0, 120));
             UI.Shadow(bannerText, 3);
             bannerGroup = bannerText.gameObject.AddComponent<CanvasGroup>(); bannerGroup.alpha = 0f; bannerGroup.blocksRaycasts = false;
+            BuildHoldPanel();
         }
 
         void RefreshHud()
         {
+            if (deploying) return;
+            RefreshDanger();
             int foes = 0; foreach (var t in board.Side(false)) foes++;
             titleText.text = "Tactics  ·  beta     Round " + board.round + "  ·  " + (board.playerPhase ? "Player Phase" : "Enemy Phase") + "  ·  " + foes + " foes left";
             endBtn.interactable = board.playerPhase && (mode == Mode.Idle || mode == Mode.Selected);
@@ -399,8 +416,8 @@ namespace Aetherweave
             if (sel.u.hero != null) AddMenu("Skill: " + sel.u.hero.skill.name, TAction.Skill, board.CanUse(sel, TAction.Skill) && board.Targets(sel, TAction.Skill, sel.x, sel.y).Count > 0);
             if (sel.u.hero != null && board.CanUse(sel, TAction.Ultimate)) AddMenu("Ultimate", TAction.Ultimate, board.Targets(sel, TAction.Ultimate, sel.x, sel.y).Count > 0);
             AddMenu("Wait", TAction.Wait, true);
-            var undo = UI.Button(menuPanel, "Back", () => { if (mode == Mode.Menu) { board.UndoMove(sel); PlaceMini(sel); Select(sel); } }, BtnStyle.Dark, 24);
-            undo.gameObject.AddComponent<LayoutElement>().preferredHeight = 62;
+            var undo = UI.Button(menuPanel, sel.moved ? "↶ Undo move" : "Cancel", UndoMove, BtnStyle.Dark, 28);
+            undo.gameObject.AddComponent<LayoutElement>().preferredHeight = 84;
         }
 
         void AddMenu(string label, TAction a, bool on)
@@ -410,8 +427,8 @@ namespace Aetherweave
                 if (mode != Mode.Menu) return;
                 if (a == TAction.Wait) { board.Act(sel, TAction.Wait, null); AfterAction(); }
                 else BeginTarget(a);
-            }, a == TAction.Ultimate ? BtnStyle.Gold : BtnStyle.Dark, 24);
-            b.gameObject.AddComponent<LayoutElement>().preferredHeight = 62;
+            }, a == TAction.Ultimate ? BtnStyle.Gold : BtnStyle.Dark, 28);
+            b.gameObject.AddComponent<LayoutElement>().preferredHeight = 84;
             b.interactable = on;
         }
 
@@ -429,7 +446,7 @@ namespace Aetherweave
         void Deselect()
         {
             sel = null; aim = null; mode = Mode.Idle; reach = null;
-            ClearMarks(); HideMenus(); ShowInfo(null); RefreshHud();
+            ClearPath(); ClearMarks(); HideMenus(); ShowInfo(null); RefreshHud();
         }
 
         void Select(TUnit u)
@@ -583,7 +600,9 @@ namespace Aetherweave
                 switch (e.kind)
                 {
                     case TEvent.Kind.Move:
+                        if (e.source != null && !e.source.IsHero) { ShowPath(e.fromX, e.fromY, e.path, PathRed); yield return new WaitForSecondsRealtime(0.25f); }
                         yield return Walk(s, e.path, e.fromX, e.fromY);
+                        ClearPath();
                         break;
                     case TEvent.Kind.Phase:
                         RefreshHud();
@@ -598,8 +617,10 @@ namespace Aetherweave
                     case TEvent.Kind.Hit:
                     case TEvent.Kind.Counter:
                         if (s != null && t != null) { s.lunge = 1f; s.lungeTo = t.root.position; }
+                        if (!closeOn && s != null && t != null) { CloseUp(s, t); if (closeOn) yield return new WaitForSecondsRealtime(0.3f); }   // the camera pushes in on the exchange
                         AudioManager.I.Sfx("swing");
                         yield return new WaitForSecondsRealtime(0.16f);
+                        HitFlash(e.crit);
                         if (t != null) { t.hurt = 1f; Pop(t, (e.kind == TEvent.Kind.Counter ? "Counter " : "") + e.amount + (e.crit ? "!" : ""), e.crit ? UI.Gold : (Color)Color.white, e.crit ? 46 : 38); }
                         if (e.weak && t != null) Pop(t, "WEAK", new Color32(124, 255, 154, 255), 26, 40f);
                         AudioManager.I.Sfx(e.crit ? "crit" : "hit");
@@ -627,6 +648,7 @@ namespace Aetherweave
                         break;
                 }
             }
+            if (closeOn) { yield return new WaitForSecondsRealtime(0.25f); closeOn = false; }
             RefreshHud();
         }
 
@@ -720,6 +742,7 @@ namespace Aetherweave
             if (world == null || LoadingScreen.Covering) return;
             float dt = Time.unscaledDeltaTime, time = Time.unscaledTime;
             ReadInput();
+            HoverPath();
             if (following) { look = Vector3.Lerp(look, lookGoal, Mathf.Clamp01(dt * 4f)); if ((look - lookGoal).sqrMagnitude < 0.01f) following = false; }
             UpdateCamera(dt);
             foreach (var f in flames) { var to = f.position - cam.transform.position; to.y = 0; if (to.sqrMagnitude > 0.01f) f.rotation = Quaternion.LookRotation(to); f.localScale = new Vector3(1f, 1f + Mathf.Sin(time * 13f + f.position.x) * 0.08f, 1f); }
@@ -760,10 +783,12 @@ namespace Aetherweave
             dist = Mathf.Clamp(dist, 7f, 26f);
             look.x = Mathf.Clamp(look.x, -TacticsBoard.W * S * 0.5f, TacticsBoard.W * S * 0.5f);
             look.z = Mathf.Clamp(look.z, -TacticsBoard.H * S * 0.5f, TacticsBoard.H * S * 0.5f);
-            var rot = Quaternion.Euler(pitch, yaw, 0f);
-            var want = look - rot * Vector3.forward * dist;
-            cam.transform.position = Vector3.Lerp(cam.transform.position, want, dt >= 1f ? 1f : Mathf.Clamp01(dt * 10f));
-            cam.transform.rotation = Quaternion.Slerp(cam.transform.rotation, rot, dt >= 1f ? 1f : Mathf.Clamp01(dt * 10f));
+            // the attack close-up: nearer, lower, on the two fighters (TacticsExtras)
+            var rot = Quaternion.Euler(closeOn ? Mathf.Min(pitch, 38f) : pitch, yaw, 0f);
+            var want = (closeOn ? closeLook : look) - rot * Vector3.forward * (closeOn ? Mathf.Min(dist, 8.5f) : dist);
+            float k = dt >= 1f ? 1f : Mathf.Clamp01(dt * (closeOn ? 6f : 10f));
+            cam.transform.position = Vector3.Lerp(cam.transform.position, want, k);
+            cam.transform.rotation = Quaternion.Slerp(cam.transform.rotation, rot, k);
         }
 
         /// <summary>One finger drags the view; two fingers pinch to zoom and twist to turn; a short tap picks a tile.
@@ -789,8 +814,12 @@ namespace Aetherweave
             if (Input.GetMouseButtonDown(0))
             {
                 bool overUi = es != null && (Input.touchCount > 0 ? es.IsPointerOverGameObject(Input.GetTouch(0).fingerId) : es.IsPointerOverGameObject());
-                dragging = !overUi; dragLast = p; dragStart = p; dragStartTime = Time.unscaledTime;
+                dragging = !overUi; dragLast = p; dragStart = p; dragStartTime = Time.unscaledTime; held = false;
+                if (!overUi) HideHold();
             }
+            // press and hold (still) for the full details of a unit or tile
+            if (dragging && down && !held && (p - dragStart).magnitude < Screen.height * 0.02f && Time.unscaledTime - dragStartTime > 0.45f && mode != Mode.Busy)
+            { held = true; HoldAt(p); }
             if (dragging && down && (p - dragStart).magnitude > Screen.height * 0.02f)
             {
                 following = false;
@@ -800,7 +829,7 @@ namespace Aetherweave
                 look -= right * dl.x + fwd * dl.y * 1.3f;
             }
             if (dragging && down) dragLast = p;
-            if (Input.GetMouseButtonUp(0) && dragging && (p - dragStart).magnitude < Screen.height * 0.02f && Time.unscaledTime - dragStartTime < 0.5f) TapAt(p);
+            if (Input.GetMouseButtonUp(0) && dragging && !held && (p - dragStart).magnitude < Screen.height * 0.02f && Time.unscaledTime - dragStartTime < 0.5f) TapAt(p);
             if (!down) dragging = false;
             float wheel = Input.mouseScrollDelta.y;
             if (Mathf.Abs(wheel) > 0.01f) dist *= 1f - wheel * 0.1f;
@@ -808,8 +837,16 @@ namespace Aetherweave
 
         void TapAt(Vector2 screen)
         {
+            TUnit u; int x, y;
+            if (PickAt(screen, out u, out x, out y)) Tap(u, x, y);
+        }
+
+        /// <summary>What's under a screen point: the nearest standing card, else the unit on the tile; x is -1 off the board.</summary>
+        bool PickAt(Vector2 screen, out TUnit unit, out int x, out int y)
+        {
+            unit = null; x = -1; y = -1;
             var ray = cam.ScreenPointToRay(screen);
-            if (Mathf.Abs(ray.direction.y) < 0.001f) return;
+            if (Mathf.Abs(ray.direction.y) < 0.001f) return false;
             // try the cards first (they stand up), then the ground
             TUnit hitUnit = null; float best = 0.9f;
             foreach (var kv in minis)
@@ -823,14 +860,17 @@ namespace Aetherweave
             }
             float tt = -ray.origin.y / ray.direction.y;
             var g = ray.origin + ray.direction * tt;
-            int x = Mathf.RoundToInt(g.x / S + (TacticsBoard.W - 1) * 0.5f), y = Mathf.RoundToInt(g.z / S + (TacticsBoard.H - 1) * 0.5f);
+            x = Mathf.RoundToInt(g.x / S + (TacticsBoard.W - 1) * 0.5f); y = Mathf.RoundToInt(g.z / S + (TacticsBoard.H - 1) * 0.5f);
             bool onBoard = board.In(x, y);
             if (hitUnit == null && onBoard) hitUnit = board.At(x, y);
-            Tap(hitUnit, onBoard ? x : -1, y);
+            unit = hitUnit;
+            if (!onBoard) x = -1;
+            return true;
         }
 
         void Tap(TUnit u, int x, int y)
         {
+            if (deploying) { DeployTap(u, x, y); return; }
             switch (mode)
             {
                 case Mode.Busy: case Mode.Over: return;
@@ -854,6 +894,7 @@ namespace Aetherweave
                     return;
                 }
                 case Mode.Menu:
+                    if (u == null || u != sel) UndoMove();   // tapped away: take the move back
                     return;
                 case Mode.Target:
                 case Mode.Forecast:
@@ -868,8 +909,10 @@ namespace Aetherweave
             mode = Mode.Busy; ClearMarks();
             var path = board.PathTo(sel, x, y);
             int fx = sel.x, fy = sel.y;
+            ShowPath(fx, fy, path, PathGold);
             board.MoveTo(sel, x, y);
             yield return Walk(minis[sel], path, fx, fy);
+            ClearPath();
             ShowInfo(sel);
             Mark(sel.x, sel.y, Gold);
             mode = Mode.Menu; ShowMenu();

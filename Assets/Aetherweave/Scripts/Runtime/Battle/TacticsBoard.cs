@@ -579,23 +579,81 @@ namespace Aetherweave
 
         // ---------- setting up the prototype fight ----------
 
-        /// <summary>Six heroes (the team, then the strongest other heroes owned) against about eight monsters from the
-        /// next campaign stage (and the ones after it), at most one boss, on the Shattered Arches.</summary>
-        public static TacticsBoard Prototype(int seed)
+        public StageData stage;   // the stage the monsters (and the heroes' stat build) come from
+        int buildSeed;
+
+        /// <summary>The deploy zone: the two south rows (y 0-1), where heroes start.</summary>
+        public bool InStartZone(int x, int y) { return Passable(x, y) && y <= 1; }
+
+        static readonly int[] HX = { 4, 6, 3, 8, 5, 7, 2, 9, 1, 10 }, HY = { 1, 1, 0, 1, 0, 0, 1, 0, 1, 0 };
+
+        /// <summary>The hero line-up used when nothing has been picked: the team, then the strongest other heroes owned.</summary>
+        public static List<string> DefaultPicks()
+        {
+            var ids = new List<string>();
+            foreach (var e in Game.TeamEntries()) if (e.character != null) ids.Add(e.character.id);
+            var rest = new List<CharacterData>(Game.OwnedCharacters());
+            rest.RemoveAll(c => c == null || ids.Contains(c.id));
+            rest.Sort((p, q) => Game.Stats(q.id).Power.CompareTo(Game.Stats(p.id).Power));
+            foreach (var c in rest) { if (ids.Count >= 6) break; ids.Add(c.id); }
+            return ids;
+        }
+
+        /// <summary>Builds one hero's battle unit (stats, level, gear) the same way a real battle does.</summary>
+        BattleUnit HeroUnit(CharacterData c)
+        {
+            var e = Game.Entry(c); e.slot = 0;
+            var eng = new BattleEngine(stage, new List<HeroEntry> { e }, cfg, buildSeed);
+            if (eng.heroes.Count == 0) return null;
+            var u = eng.heroes[0]; u.energy = 0f;
+            return u;
+        }
+
+        /// <summary>Deploy: puts a hero on the first free start tile (false when six are already out or the zone is full).</summary>
+        public TUnit AddHero(CharacterData c)
+        {
+            if (c == null || stage == null) return null;
+            int n = 0; foreach (var t in Side(true)) n++;
+            if (n >= 6) return null;
+            for (int i = 0; i < HX.Length; i++)
+                if (InStartZone(HX[i], HY[i]) && At(HX[i], HY[i]) == null)
+                {
+                    var u = HeroUnit(c);
+                    return u != null ? Add(u, HX[i], HY[i]) : null;
+                }
+            for (int x = 0; x < W; x++) for (int y = 0; y <= 1; y++)
+                if (InStartZone(x, y) && At(x, y) == null) { var u = HeroUnit(c); return u != null ? Add(u, x, y) : null; }
+            return null;
+        }
+
+        public void RemoveUnit(TUnit t) { units.Remove(t); }
+
+        /// <summary>Deploy: moves a hero to a start tile, swapping places with whoever stands there.</summary>
+        public void Swap(TUnit t, int x, int y)
+        {
+            if (!InStartZone(x, y)) return;
+            var other = At(x, y);
+            if (other != null && other != t) { other.x = t.x; other.y = t.y; other.startX = other.x; other.startY = other.y; }
+            t.x = x; t.y = y; t.startX = x; t.startY = y;
+        }
+
+        /// <summary>Six heroes (picked on the deploy screen, else the team and the strongest others) against about eight
+        /// monsters from the next campaign stage (and the ones after it), at most one boss, on the Shattered Arches.</summary>
+        public static TacticsBoard Prototype(int seed, List<string> picks = null)
         {
             var db = Game.DB;
             var b = new TacticsBoard(db.battle, seed);
             b.LayoutArches();
-            var team = Game.TeamEntries();
-            var have = new HashSet<string>();
-            foreach (var e in team) have.Add(e.character.id);
-            var rest = new List<CharacterData>(Game.OwnedCharacters());
-            rest.RemoveAll(c => c == null || have.Contains(c.id));
-            rest.Sort((p, q) => Game.Stats(q.id).Power.CompareTo(Game.Stats(p.id).Power));
-            foreach (var c in rest) { if (team.Count >= 6) break; var e = Game.Entry(c); e.slot = team.Count; team.Add(e); }
-            if (team.Count == 0) return b;
-            // the monsters: from the first uncleared stage onward
+            b.buildSeed = seed;
             var start = CompanionTips.NextStage() ?? db.stages[db.stages.Count - 1];
+            b.stage = start;
+            if (picks == null || picks.Count == 0) picks = DefaultPicks();
+            var chosen = new List<CharacterData>();
+            foreach (var id in picks) { if (chosen.Count >= 6) break; if (Game.Owned(id) == null) continue; var c = Game.DB.Character(id); if (c != null && !chosen.Contains(c)) chosen.Add(c); }
+            if (chosen.Count == 0) return b;
+            var team = new List<HeroEntry>();
+            foreach (var c in chosen) { var e = Game.Entry(c); e.slot = team.Count; team.Add(e); }
+            // the monsters: from the first uncleared stage onward
             int si = db.stages.IndexOf(start);
             var foes = new List<BattleUnit>();
             bool boss = false;
@@ -623,8 +681,7 @@ namespace Aetherweave
                 var eng = new BattleEngine(start, team.GetRange(i, Mathf.Min(5, team.Count - i)), db.battle, seed);
                 heroes.AddRange(eng.heroes);
             }
-            int[] hx = { 4, 6, 3, 8, 5, 7 }, hy = { 1, 1, 0, 1, 0, 0 };
-            for (int i = 0; i < heroes.Count && i < 6; i++) { heroes[i].energy = 0f; b.Add(heroes[i], hx[i], hy[i]); }
+            for (int i = 0; i < heroes.Count && i < 6; i++) { heroes[i].energy = 0f; b.Add(heroes[i], HX[i], HY[i]); }
             int[] ex = { 2, 9, 5, 7, 1, 10, 4, 6 }, ey = { 7, 7, 8, 8, 8, 8, 9, 9 };
             foes.Sort((p, q) => p.isBoss.CompareTo(q.isBoss));
             for (int i = 0; i < foes.Count; i++)
@@ -635,6 +692,25 @@ namespace Aetherweave
                 b.Add(foes[i], x, y);
             }
             return b;
+        }
+
+        /// <summary>Every tile some living foe of the heroes could move to and hit next enemy phase (the danger zone).</summary>
+        public HashSet<Vector2Int> DangerZone()
+        {
+            var zone = new HashSet<Vector2Int>();
+            foreach (var t in Side(false))
+            {
+                // a reach ignoring heroes in the way, so the zone also covers tiles behind the front line
+                var r = Reach(t);
+                foreach (var kv in r)
+                    for (int x = Mathf.Max(0, kv.Key.x - t.maxRange); x <= Mathf.Min(W - 1, kv.Key.x + t.maxRange); x++)
+                        for (int y = Mathf.Max(0, kv.Key.y - t.maxRange); y <= Mathf.Min(H - 1, kv.Key.y + t.maxRange); y++)
+                        {
+                            int d = Dist(kv.Key.x, kv.Key.y, x, y);
+                            if (d >= t.minRange && d <= t.maxRange && Passable(x, y)) zone.Add(new Vector2Int(x, y));
+                        }
+            }
+            return zone;
         }
     }
 }
