@@ -131,6 +131,8 @@ namespace Aetherweave
         public float bond10Bonus = 0.03f;
         [Tooltip("Turns a burn lasts; every new stack resets it.")]
         public int burnTurns = 3;
+        [Tooltip("Fire-kissed lasts this many of each ally's own turns (Cuica's Bonfire Mitote).")]
+        public int fireKissTurns = 2;
         [Tooltip("Share of healing a burning unit loses (Drain included).")]
         [Range(0, 1)] public float burnHealCut = 0.5f;
         [Tooltip("Chance a paralyzed enemy loses its turn (bosses use the boss chance).")]
@@ -493,6 +495,13 @@ namespace Aetherweave
             return cdAt >= 0 ? b.Substring(0, cdAt) + seal + b.Substring(cdAt) : b + seal;
         }
 
+        /// <summary>Fire-kissed (Cuica's Bonfire Mitote): the ultimate sets every ally's weapon alight.</summary>
+        string FireKissText(float chance)
+        {
+            if (chance <= 0f) return "";
+            return " Every ally is Fire-kissed for " + fireKissTurns + " turns: his attacks have a " + Pct(chance) + " chance to Burn.";
+        }
+
         string BurnText(float chance)
         {
             if (chance <= 0f) return "";
@@ -547,7 +556,7 @@ namespace Aetherweave
         {
             if (!string.IsNullOrEmpty(u.description)) return u.description;
             string b = DescribeUltimateBase(u);
-            string seal = (u.sealTurns > 0 ? " Seals every enemy hit for " + u.sealTurns + (u.sealTurns == 1 ? " turn." : " turns.") : "") + Extras(u.cleanse, u.ward) + BurnText(u.burn) + JudgeText(u);
+            string seal = (u.sealTurns > 0 ? " Seals every enemy hit for " + u.sealTurns + (u.sealTurns == 1 ? " turn." : " turns.") : "") + Extras(u.cleanse, u.ward) + BurnText(u.burn) + FireKissText(u.fireKiss) + JudgeText(u);
             if (seal == "") return b;
             int at = b.LastIndexOf(" Needs ");
             return at >= 0 ? b.Substring(0, at) + seal + b.Substring(at) : b + seal;

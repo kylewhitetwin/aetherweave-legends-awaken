@@ -893,6 +893,7 @@ namespace Aetherweave
             if (u.sealLeft > 0) l.Add("<color=" + Hex(UI.Amethyst) + ">Sealed</color> (" + u.sealLeft + "t)");
             if (u.ultSealed > 0) l.Add("<color=" + Hex(UI.Amethyst) + ">Ultimate sealed</color> (" + u.ultSealed + "t)");
             if (u.wardTurns > 0) l.Add("<color=" + Hex(UI.GoldBright) + ">Ward</color> (" + u.wardTurns + "t)");
+            if (u.fireKissTurns > 0) l.Add("<color=" + Hex(UI.Ember) + ">Fire-kissed</color> (" + u.fireKissTurns + "t)");
             if (u.regrowth.Count > 0) l.Add("<color=#7be0a0>Regrowth</color> (" + u.RegrowTurns + "t)");
             if (u.taunt > 0) l.Add("<color=#ffe08a>Taunting</color> (" + u.taunt + "t)");
             if (u.defending) l.Add("<color=#bfe4ff>Guarding</color>");

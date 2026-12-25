@@ -1635,6 +1635,40 @@
    "reach": "Melee",
    "attackRow": "Pierce",
    "costumes": []
+  },
+  {
+   "id": "cuica",
+   "name": "Cuica Emberstep",
+   "title": "Star of the Fire Festival",
+   "rarity": 3,
+   "element": "ember",
+   "role": "Support",
+   "weapon": "Emberstep Fire Fans",
+   "personality": "Suave",
+   "quote": "The night festivals' star dancer, who dances over the coals and sets a whole crew's spirits alight.",
+   "skillName": "Ember Step",
+   "skillType": "rally",
+   "ultName": "Bonfire Mitote",
+   "ultType": "anthem",
+   "ultFireKiss": 0.25,
+   "limited": false,
+   "voicePitch": 1.05,
+   "tapLines": [
+    "You're staring. Don't apologise. Everyone does.",
+    "The trick to the ember step? Never stop moving. ...And never look down.",
+    "Tezca has two left feet. I've offered lessons. Twice. He ran.",
+    "Applause is lovely. But a crowd that forgets its troubles for one night? That's the real show."
+   ],
+   "greetings": [
+    "Morning already? I've only just finished last night's dance.",
+    "Afternoon. Far too bright for fire. I'll save my best for later.",
+    "Evening. The drums start soon. Can you hear them warming up?",
+    "Night. This is my hour. Stay and watch, if you like."
+   ],
+   "outfit": "#c8321e",
+   "outfit2": "#f0a020",
+   "reach": "Ranged",
+   "costumes": []
   }
  ],
  "enemies": [
@@ -15886,6 +15920,30 @@
    "desc": "Xico's obsidian war spear.",
    "pool": true,
    "icon": "wpn_sig_xico"
+  },
+  {
+   "id": "sig_cuica",
+   "name": "Emberstep Fire Fans",
+   "rarity": 3,
+   "type": "Fan",
+   "atk": 28,
+   "mods": [
+    {
+     "kind": "StartEnergy",
+     "value": 11.0
+    },
+    {
+     "kind": "StatusChance",
+     "value": 0.08
+    }
+   ],
+   "owner": "cuica",
+   "cls": "Support",
+   "any": false,
+   "bestFor": "Best for Cuica: a head start on Bonfire Mitote, and more Burns from every Fire-kissed attack.",
+   "desc": "Cuica's pair of feathered fire fans.",
+   "pool": true,
+   "icon": "wpn_sig_cuica"
   }
  ],
  "weaponBanner": {

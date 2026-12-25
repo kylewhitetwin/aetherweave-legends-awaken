@@ -392,6 +392,7 @@ namespace Aetherweave
             if (u.wardTurns > 0) st.Append("\n<color=" + "#" + ColorUtility.ToHtmlStringRGB(UI.GoldBright) + ">Ward</color>: blocks the next debuff (" + u.wardTurns + " turn" + (u.wardTurns > 1 ? "s" : "") + " left).");
             if (u.regrowth.Count > 0) st.Append("\n<color=" + "#" + ColorUtility.ToHtmlStringRGB(UI.Amethyst) + ">Regrowth</color>: heals at the start of his turns (" + u.RegrowTurns + " turn" + (u.RegrowTurns > 1 ? "s" : "") + " left).");
             if (u.Burning) st.Append("\n<color=" + "#" + ColorUtility.ToHtmlStringRGB(UI.Ember) + ">Burning</color> x" + u.burnStacks + ": fire each turn, healing halved (" + u.burnTurns + " turn" + (u.burnTurns > 1 ? "s" : "") + " left).");
+            if (u.fireKissTurns > 0) st.Append("\n<color=" + "#" + ColorUtility.ToHtmlStringRGB(UI.Ember) + ">Fire-kissed</color>: his attacks may Burn (" + Mathf.RoundToInt(u.fireKissChance * 100) + "% chance, " + u.fireKissTurns + " turn" + (u.fireKissTurns > 1 ? "s" : "") + " left).");
             if (u.paralyzed > 0) st.Append("\n<color=#ffe45a>Paralyzed</color>: may lose its turns (" + u.paralyzed + " left).");
             if (u.counter) st.Append("\n<color=#ffd0f0>Counter</color>: strikes back at the next enemy hit.");
             foreach (var b in u.buffs) st.Append("\n" + (b.value > 0 ? "<color=#9f9>" : "<color=#f99>") + b.stat + (b.value > 0 ? " up " : " down ") + Mathf.RoundToInt(Mathf.Abs(b.value) * 100) + "%</color> for " + b.turns + " turn" + (b.turns != 1 ? "s" : "") + ".");
@@ -622,6 +623,7 @@ namespace Aetherweave
                 if (u.wardTurns > 0) list.Add("st_ward|" + u.wardTurns);
                 if (u.regrowth.Count > 0) list.Add((Game.DB.MenuIcon("st_regrow") != null ? "st_regrow|" : "st_hp|") + u.RegrowTurns);
                 if (u.Burning) list.Add("st_burn|" + u.burnStacks);
+                if (u.fireKissTurns > 0) list.Add((Game.DB.MenuIcon("st_firekiss") != null ? "st_firekiss|" : "st_burn|") + u.fireKissTurns);   // Fire-kissed (Cuica); the Burn icon until it gets its own
                 if (u.counter) list.Add("st_counter|");
                 foreach (var b in u.buffs) list.Add("st_" + b.stat.ToString().ToLowerInvariant() + "|" + b.turns + "|" + (b.value > 0 ? "up" : "down"));
             }

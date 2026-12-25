@@ -311,6 +311,8 @@ namespace Aetherweave
         public bool healModeCleanse;
         [Tooltip("Chance (0-1) per hit to add a Burn stack.")]
         [Range(0f, 1f)] public float burn;
+        [Tooltip("Fire-kissed: every ally's basic attacks get this chance (0-1) to Burn for BattleConfig.fireKissTurns of his turns; the caster's status chance adds to it (0 = none; Cuica 0.25).")]
+        [Range(0f, 1f)] public float fireKiss;
         [Tooltip("Stasis only: enemies under this share of max HP are judged: they take judgeBonus more damage from it and are paralyzed (0 = no judgment; Kemmet 0.5).")]
         [Range(0f, 1f)] public float judgeBelow;
         [Tooltip("Extra damage on judged enemies (0.5 = +50%).")]

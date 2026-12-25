@@ -292,6 +292,12 @@ namespace Aetherweave
 
         /// <summary>Extra Frenzy, Flourish hits; longer Anthem boosts; Kemmet's wider judgment.</summary>
         int MsExtraHits(BattleUnit u) { int n = M(u, "durgan", 3) ? 2 : M(u, "caelum", 3) || M(u, "finn", 3) || M(u, "xico", 3) ? 1 : 0; PxExtraHits(u, ref n); return n; }
+        // Cuica, Every Eye on Me: Fire-kissed Burns 40% of the time instead of 25% (r1) and lasts 1 turn longer (r2)
+        float MsFireKissChance(BattleUnit u, float chance) { return M(u, "cuica", 1) ? Mathf.Max(chance, 0.4f) : chance; }
+        int MsFireKissTurns(BattleUnit u) { return M(u, "cuica", 2) ? 1 : 0; }
+        // Cuica, Every Eye on Me: each Burn from a Fire-kissed attack gives him 5 energy (r3)
+        void MsFireKissBurn(BattleUnit u, List<BattleEvent> ev) { if (u != null && !u.dead && M(u, "cuica", 3)) GainEnergy(u, 5f); }
+
         int MsAnthemTurns(BattleUnit u) { return M(u, "tezca", 3) || M(u, "lumen", 3) || M(u, "tzayul", 3) || M(u, "ari", 3) ? 1 : 0; }   // Pip's is a heavy blow now (23 Dec)
         float MsAnthemHeal(BattleUnit u) { return M(u, "toma", 3) ? 0.2f : 0.1f; }    // Festival of Lights heals 20%
         bool MsSameTarget(BattleUnit u) { return M(u, "bram", 3); }                   // Death Roll Fists

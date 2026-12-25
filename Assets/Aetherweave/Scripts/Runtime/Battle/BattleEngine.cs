@@ -57,6 +57,9 @@ namespace Aetherweave
         /// refreshes its entry; a Skill's and an Ultimate's run side by side.</summary>
         public readonly List<Regrowth> regrowth = new List<Regrowth>();
         public int RegrowTurns { get { int n = 0; foreach (var r in regrowth) n = Mathf.Max(n, r.turns); return n; } }
+        /// <summary>Fire-kissed (Cuica's Bonfire Mitote): for this many of his own turns, each basic attack may Burn its target.
+        /// fireKissFrom is the dancer who lit it (his milestones count); fireKissStamp marks the turn it was given, which doesn't use one up.</summary>
+        public int fireKissTurns; public float fireKissChance; public BattleUnit fireKissFrom; public int fireKissStamp = -1;
         /// <summary>Burn: stacks (up to BattleConfig.burnMaxStacks) of fire damage each turn; a burning unit heals less.</summary>
         public int burnStacks, burnTurns;
         public float burnDmg;
@@ -605,6 +608,7 @@ namespace Aetherweave
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
                     HitT(u, target, u.atkMul, ev, null);
                     GainEnergy(u, cfg.energyOnAttack);
+                    if (u.fireKissTurns > 0 && target != null && !target.dead && rng.NextDouble() < u.fireKissChance) { Burn(u, target, ev); MsFireKissBurn(u.fireKissFrom, ev); }
                     break;
                 case ActionKind.Skill:
                     hitLog.Clear(); hitAll.Clear(); logging = true;
@@ -636,6 +640,7 @@ namespace Aetherweave
                     GiveRegrowth(u, ActionKind.Ultimate, c.ultimate.regrow * u.ultMul * cfg.UltimateCostPower(c.ultimate), c.ultimate.regrowTurns, c.ultimate.effect, ev);
                     if (c.ultimate.allyHeal > 0f) foreach (var a in Allies(u)) Heal(u, a, a.maxHp * c.ultimate.allyHeal, ev, c.ultimate.effect);
                     if (c.ultimate.burn > 0f) foreach (var t in hitAll) if (!t.dead && rng.NextDouble() < c.ultimate.burn + u.statusChance) Burn(u, t, ev);
+                    if (c.ultimate.fireKiss > 0f) FireKiss(u, c.ultimate.fireKiss, ev);
                     MsAfterUltimate(u, ev);
                     break;
                 case ActionKind.Defend:
@@ -644,6 +649,8 @@ namespace Aetherweave
                     ev.Add(new BattleEvent { type = BattleEventType.Defend, source = u, target = u, amount = Mathf.RoundToInt(cfg.energyOnDefend), effect = cfg.defendEffect, element = u.element });
                     break;
             }
+            // Fire-kissed counts down after each of his own actions, but not the one that lit it
+            if (u.fireKissTurns > 0 && u.fireKissStamp != stamp && --u.fireKissTurns == 0) u.fireKissFrom = null;
             // Gracious subclass: after his action he tends the most injured ally
             if (Sub(u, Personality.Gracious) && !u.dead)
             {
@@ -1294,6 +1301,20 @@ namespace Aetherweave
         }
 
         /// <summary>Adds a Burn stack (to BattleConfig.burnMaxStacks) and resets its turns; the strongest burner's ATK sets the damage.</summary>
+        /// <summary>Fire-kissed (Cuica's Bonfire Mitote): every living ally's weapon catches fire. The dancer's status chance adds to the
+        /// Burn chance; his milestones raise it (r1) and make it last longer (r2).</summary>
+        void FireKiss(BattleUnit src, float chance, List<BattleEvent> ev)
+        {
+            float p = Mathf.Clamp01(MsFireKissChance(src, chance) + src.statusChance);
+            int turns = cfg.fireKissTurns + MsFireKissTurns(src);
+            foreach (var a in Allies(src))
+            {
+                if (a.dead) continue;
+                a.fireKissTurns = turns; a.fireKissChance = p; a.fireKissFrom = src; a.fireKissStamp = stamp;
+                ev.Add(new BattleEvent { type = BattleEventType.Trait, source = src, target = a, text = "Fire-kissed" });
+            }
+        }
+
         void Burn(BattleUnit src, BattleUnit t, List<BattleEvent> ev)
         {
             if (t == null || t.dead) return;

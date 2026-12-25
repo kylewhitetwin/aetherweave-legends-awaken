@@ -344,7 +344,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   var seen=new HashSet<string>(); bool uniq=true; foreach(var ct in Citizens.All){ if(!seen.Add(ct.key)||!seen.Add("n:"+ct.name)) uniq=false; }
   Check(uniq && Citizens.Lines(Citizens.Get("soldier_puma"),false).Length>0,"citizen keys and names are unique and everyone has something to say"); }
 { // recorded voice lines: 13 clips per hero, and the text that plays each one
-  var awaiting=new HashSet<string>{"kemmet","tavi","renzo","hector","nilo","tzayul","breno","lanu","pizo","ollin","ari","xico"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
+  var awaiting=new HashSet<string>{"kemmet","tavi","renzo","hector","nilo","tzayul","breno","lanu","pizo","ollin","ari","xico","cuica"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
   int missing=0; foreach(var id in CH.Keys) if(!awaiting.Contains(id) && !CH[id].unreleased && (string.IsNullOrEmpty(CH[id].formOf) || CH[id].adult)) foreach(var k in VoiceLines.Kinds) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/"+VoiceLines.Path(id,k)+".mp3")) missing++;
   Check(CH.Count>=29 && missing==0 && VoiceLines.Kinds.Length==6,"every hero has his 6 recorded lines ("+CH.Count+" heroes, "+missing+" missing; awaiting recording: "+string.Join(", ",awaiting)+")");
   { int retired=0; foreach(var dir in System.IO.Directory.GetDirectories("Assets/Aetherweave/Resources/Voice/Lines")) foreach(var k in new[]{"morning","afternoon","evening","night","tap3","tap4","hit"}) if(System.IO.File.Exists(dir+"/"+System.IO.Path.GetFileName(dir)+"_"+k+".mp3")) retired++;
@@ -801,6 +801,15 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(CH["xico"].rarity==4 && CH["xico"].element==Element.Verdant && CH["xico"].Class==Role.Vanguard && MilestoneBook.Of("xico")!=null && HeroProfiles.Get("xico").age=="24","Xico: 4-star Verdant Duelist with milestones and profile");
   var qxc=Q(new[]{"xico","durgan"},3,46); var xc=V(qxc,"xico"); qxc.Advance();
   Check(xc.counter,"Xico r2: he starts the battle in his counter stance");
+  // Cuica Emberstep (24 Dec): 3-star Ember Support; Bonfire Mitote leaves every ally Fire-kissed (2 turns, 25% Burn per attack, + his status chance)
+  Check(CH["cuica"].rarity==3 && CH["cuica"].element==Element.Ember && CH["cuica"].Class==Role.Support && CH["cuica"].ultimate.fireKiss>0.24f && MilestoneBook.Of("cuica")!=null && HeroProfiles.Get("cuica").age=="22","Cuica: 3-star Ember Support with Fire-kissed, milestones and profile");
+  var qcu=Q(new[]{"cuica","durgan"},0,1); var cu=V(qcu,"cuica"); var cdu=V(qcu,"durgan"); qcu.Advance();
+  cu.energy=cfg.ultimateCost; qcu.HeroAct(cu,ActionKind.Ultimate,null);
+  Check(cdu.fireKissTurns==cfg.fireKissTurns && cu.fireKissTurns==cfg.fireKissTurns && cdu.fireKissChance>=0.25f-0.001f,"Fire-kissed: Bonfire Mitote lights every ally for 2 turns at 25%+");
+  int cuT=cu.fireKissTurns; cdu.fireKissStamp=-1; qcu.HeroAct(cdu,ActionKind.Attack,null);   // as if on a later turn of his
+  Check(cdu.fireKissTurns==cuT-1,"Fire-kissed: it counts down after each of his own actions");
+  var qc3=Q(new[]{"cuica","durgan"},3,46); var cu3=V(qc3,"cuica"); qc3.Advance(); cu3.energy=cfg.ultimateCost; qc3.HeroAct(cu3,ActionKind.Ultimate,null);
+  Check(V(qc3,"durgan").fireKissChance>=0.4f-0.001f && V(qc3,"durgan").fireKissTurns==cfg.fireKissTurns+1,"Cuica r1-r2: Fire-kissed Burns 40% of the time and lasts a turn longer");
   // young Ollin (23 Dec): 4-star Arcane Guardian; Mind the Step! shields the ally with the least HP
   Check(CH["ollin"].rarity==4 && CH["ollin"].element==Element.Arcane && CH["ollin"].Class==Role.Tank && CH["ollin"].skill.type==SkillType.Guard && CH["ollin"].ultimate.type==UltimateType.Bulwark && MilestoneBook.Of("ollin")!=null,"Ollin: 4-star Arcane Guardian with Guard and Bulwark");
   // Lanu and Pizo (23 Dec): Lanu plays dead once (untargetable until his next turn, then up at 20%); Pizo hits harder above half HP

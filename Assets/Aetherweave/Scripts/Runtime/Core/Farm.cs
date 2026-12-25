@@ -88,7 +88,7 @@ namespace Aetherweave
             { "bartholomew", "milpa" }, { "thane", "milpa" }, { "hector", "milpa" }, { "corin", "milpa" },
             { "aurelian", "alegria" }, { "brannoc", "alegria" }, { "lumen", "alegria" }, { "pip", "alegria" }, { "jasper", "alegria" },
             { "kemmet", "atole" }, { "rowan", "atole" }, { "ishan", "atole" }, { "toma", "atole" },
-            { "tavi", "tamales" }, { "renzo", "milpa" }, { "nilo", "xocolatl" }, { "tzayul", "atole" }, { "breno", "chileatole" }, { "lanu", "metztea" }, { "pizo", "tamales" }, { "ollin", "atole" }, { "ari", "tamales" }, { "xico", "tamales" },
+            { "tavi", "tamales" }, { "renzo", "milpa" }, { "nilo", "xocolatl" }, { "tzayul", "atole" }, { "breno", "chileatole" }, { "lanu", "metztea" }, { "pizo", "tamales" }, { "ollin", "atole" }, { "ari", "tamales" }, { "xico", "tamales" }, { "cuica", "chileatole" },
         };
 
         public static bool IsFavourite(string heroId, string dish) { string f; return (Favourite.TryGetValue(heroId ?? "", out f) || Favourite.TryGetValue(Game.Card(heroId) ?? "", out f)) && f == dish; }
@@ -176,6 +176,8 @@ namespace Aetherweave
             m = Crops_("Tule reeds and beans +1", "tule", "beans"); m.yield = 1; h = El("Tide crops grow 15% faster", Element.Tide); h.speed = 0.15f; t["ari"] = T(m, h, false);
             // Xico Notchear (owner-approved, 24 Dec): the Maizecrown war captain
             m = Crops_("Maize +1 and grows 10% faster", "maize"); m.yield = 1; m.speed = 0.1f; h = El("Verdant crops grow 10% faster", Element.Verdant); h.speed = 0.1f; t["xico"] = T(m, h, false);
+            // Cuica Emberstep (owner-approved, 24 Dec): the fire dancer
+            m = Crops_("Chili and marigold +1", "chili", "marigold"); m.yield = 1; h = El("Ember crops grow 10% faster", Element.Ember); h.speed = 0.1f; t["cuica"] = T(m, h, false);
             return t;
         }
 

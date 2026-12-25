@@ -88,6 +88,11 @@ namespace Aetherweave
                 "Hear Ye! gives the ally with the least energy 10 more.",
                 "The first time an ally falls each battle, every other ally gains 15 energy.",
                 "First Proclamation lasts 1 turn longer." } } },
+            // Cuica Emberstep (owner-approved, 24 Dec): the fire dancer, 3-star Ember Support
+            { "cuica", new Entry { passive = "Every Eye on Me", text = new[] {
+                "Fire-kissed attacks have a 40% chance to Burn instead of 25%.",
+                "Fire-kissed lasts 1 turn longer.",
+                "Each time a Fire-kissed attack Burns an enemy, Cuica gains 5 energy." } } },
             // Xico Notchear (owner-approved, 24 Dec): the Maizecrown war captain, 4-star Verdant Duelist
             { "xico", new Entry { passive = "Never Kneel", text = new[] {
                 "Obsidian Answer also cuts the target's DEF by 10% for 2 turns.",
