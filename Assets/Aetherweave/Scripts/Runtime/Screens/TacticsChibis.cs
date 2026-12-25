@@ -157,7 +157,7 @@ namespace Aetherweave
             bool weak = evs.Exists(e => e.kind == TEvent.Kind.Hit && e.source == a && e.weak);
             if (weak) TriangleTag(sa.root, true);
             var front = Resources.Load<Sprite>("Tactics/Duel/duel_front_leaves");
-            if (front != null) { var fl = UI.Image(overlay, Color.white, front, "Front"); fl.raycastTarget = false; UI.Place(fl.rectTransform, new Vector2(0, 0), new Vector2(1, 0), new Vector2(0, 0), new Vector2(0, 300)); fl.rectTransform.pivot = new Vector2(0.5f, 0); fl.rectTransform.anchoredPosition = Vector2.zero; }
+            if (front != null) { var fl = UI.Image(overlay, Color.white, front, "Front"); fl.raycastTarget = false; UI.Place(fl.rectTransform, new Vector2(0, 0), new Vector2(1, 0), new Vector2(0, 0), new Vector2(0, 300)); fl.rectTransform.pivot = new Vector2(0.5f, 0); fl.rectTransform.anchoredPosition = Vector2.zero; var ff = fl.gameObject.AddComponent<AspectRatioFitter>(); ff.aspectMode = AspectRatioFitter.AspectMode.WidthControlsHeight; ff.aspectRatio = (float)front.texture.width / front.texture.height; }
 
             // the wipe in
             AudioManager.I.Sfx("open");
@@ -355,7 +355,8 @@ namespace Aetherweave
             {
                 var b = UI.Image(overlay, Color.white, back, "Back"); b.raycastTarget = false;
                 b.preserveAspect = false; UI.Fill(b.rectTransform);
-                b.rectTransform.offsetMin = new Vector2(-120, 0); b.rectTransform.offsetMax = new Vector2(120, 0);   // a little wider: it drifts
+                var env = b.gameObject.AddComponent<AspectRatioFitter>();   // covers the screen without stretching; the spare width lets it drift
+                env.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; env.aspectRatio = (float)back.texture.width / back.texture.height;
                 GameRoot.I.StartCoroutine(Drift(b.rectTransform));
             }
             else
@@ -373,6 +374,8 @@ namespace Aetherweave
                 var fl = UI.Image(overlay, Color.white, floor, "Floor"); fl.raycastTarget = false;
                 UI.Place(fl.rectTransform, new Vector2(0, 0), new Vector2(1, 0), Vector2.zero, new Vector2(0, 420));
                 fl.rectTransform.pivot = new Vector2(0.5f, 0); fl.rectTransform.anchoredPosition = Vector2.zero;
+                var fit = fl.gameObject.AddComponent<AspectRatioFitter>();   // full width, its own height
+                fit.aspectMode = AspectRatioFitter.AspectMode.WidthControlsHeight; fit.aspectRatio = (float)floor.texture.width / floor.texture.height;
             }
             else
             {
@@ -388,7 +391,14 @@ namespace Aetherweave
         IEnumerator Drift(RectTransform rt)
         {
             float t = 0f;
-            while (rt != null) { t += Time.unscaledDeltaTime; rt.anchoredPosition = new Vector2(Mathf.Sin(t * 0.25f) * 60f, 0); yield return null; }
+            while (rt != null)
+            {
+                t += Time.unscaledDeltaTime;
+                var parent = rt.parent as RectTransform;
+                float spare = parent != null ? Mathf.Max(0f, (rt.rect.width - parent.rect.width) * 0.5f - 4f) : 0f;
+                rt.anchoredPosition = new Vector2(Mathf.Sin(t * 0.25f) * Mathf.Min(60f, spare), 0);
+                yield return null;
+            }
         }
     }
 }
