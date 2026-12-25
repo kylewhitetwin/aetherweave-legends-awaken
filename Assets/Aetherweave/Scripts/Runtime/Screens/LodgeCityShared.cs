@@ -24,7 +24,7 @@ namespace Aetherweave
         public class SceneLine { public string who, text; public Emotion mood; public int branch; public string[] options; }
 
         /// <summary>One outing a hero offers: shut when why isn't empty ("(bond 5)", "(after dark)"...).</summary>
-        public class InviteOption { public string outing, name, place, why; public List<SceneLine> lines; }
+        public class InviteOption { public string outing, name, place, why; public bool seen; public List<SceneLine> lines; }
 
         /// <summary>The outings this hero offers right now, in the 3D city's order and with its rules.</summary>
         public static List<InviteOption> InviteOptions(string heroId)
@@ -46,9 +46,46 @@ namespace Aetherweave
                     : bond < o.bondNeeded ? "(bond " + o.bondNeeded + ")" : o.nightOnly && !night ? "(after dark)" : o.dayOnly && night ? "(in daylight)" : o.dawnOnly && !dawn ? "(at dawn)" : "";
                 var lines = scenes[o.id];
                 if (o.id == "bram_yard") { HangLine[] v; if (scenes.TryGetValue("bram_yard#" + SceneChoice("bram", "room"), out v)) lines = v; }
-                var opt = new InviteOption { outing = o.id, name = o.name, place = o.place, why = why, lines = new List<SceneLine>() };
+                var opt = new InviteOption { outing = o.id, name = o.name, place = o.place, why = why, seen = SceneSeen(c.id, o.id), lines = new List<SceneLine>() };
                 foreach (var l in lines) opt.lines.Add(new SceneLine { who = l.who, text = l.text, mood = l.mood, branch = l.branch, options = l.options });
                 list.Add(opt);
+            }
+            return list;
+        }
+
+        // ---------- scenes watched (owner, 25 Dec): a tick on outings you've seen, and "Scenes watched" in the Lodge panel ----------
+
+        static string SeenKey(string heroId, string outing) { return SceneKey(heroId) + ":" + outing; }
+
+        /// <summary>Records that an outing's scene was watched to the end (both cities call this).</summary>
+        public static void MarkSceneSeen(string heroId, string outing)
+        {
+            if (string.IsNullOrEmpty(heroId) || string.IsNullOrEmpty(outing)) return;
+            if (Game.Save.seenScenes == null) Game.Save.seenScenes = new List<string>();
+            var k = SeenKey(heroId, outing);
+            if (!Game.Save.seenScenes.Contains(k)) { Game.Save.seenScenes.Add(k); Game.Commit(); }
+        }
+
+        public static bool SceneSeen(string heroId, string outing)
+        {
+            return Game.Save.seenScenes != null && Game.Save.seenScenes.Contains(SeenKey(heroId, outing));
+        }
+
+        /// <summary>One of a hero's outing scenes, for the Scenes watched list.</summary>
+        public class SceneEntry { public string outing, name, place; public bool seen; }
+
+        /// <summary>Every outing scene this hero has, whatever his bond or the hour (the bathhouse and your room never for
+        /// a hero under 18), each marked seen or not.</summary>
+        public static List<SceneEntry> AllScenes(string heroId)
+        {
+            var list = new List<SceneEntry>();
+            Dictionary<string, HangLine[]> scenes;
+            if (string.IsNullOrEmpty(heroId) || !InviteScenes.TryGetValue(SceneKey(heroId), out scenes) || scenes == null) return list;
+            foreach (var o in Outings)
+            {
+                if (!scenes.ContainsKey(o.id)) continue;
+                if ((o.id == "bath" || o.id == "room" || o.place == "The Great Bathhouse" || o.place == "Your Room") && IsYounger(heroId)) continue;
+                list.Add(new SceneEntry { outing = o.id, name = o.name, place = o.place, seen = SceneSeen(heroId, o.id) });
             }
             return list;
         }

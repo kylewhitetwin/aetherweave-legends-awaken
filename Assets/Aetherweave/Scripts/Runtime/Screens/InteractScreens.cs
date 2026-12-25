@@ -131,7 +131,7 @@ namespace Aetherweave
             rt.anchorMin = new Vector2(1, 0); rt.anchorMax = new Vector2(1, 1); rt.pivot = new Vector2(1, 0.5f);
             // owner, 23 Dec: the panel starts under the currency pill (Layout Beta), so the Lodge and arrow buttons aren't covered
             rt.offsetMin = new Vector2(-630, 30); rt.offsetMax = new Vector2(-30, -30 - GameRoot.PillClear);
-            UI.VLayout(panel, 12, 28);
+            UI.VLayout(panel, 9, 26);   // a touch tighter (25 Dec) to make room for Scenes watched
 
             var top = Widgets.Row(panel.transform, 56, 10);
             UI.Size(UI.Button(top, "‹ Lodge", () => GameRoot.I.Navigate(ScreenId.Interact), BtnStyle.Dark, 22), 160, 52);
@@ -161,6 +161,7 @@ namespace Aetherweave
             var hint = UI.Text(panel.transform, "Tap " + c.ShortName + " for a heart: +" + Game.DB.interactBondPerTap + " bond, up to " + Game.DB.interactTapsPerDay + " a day.", 20, UI.Mute);
             UI.Size(hint, -1, 30);
 
+            ScenesWatched(panel.transform);
             GiftsPanel(panel.transform, h);
             int unread = Game.Unread(c);
             var sb = UI.Button(panel.transform, unread > 0 ? "Read stories  (" + unread + " new)" : "Stories", () => { HeroDetailScreen.StartTab = 3; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }, BtnStyle.Dark, 24);
@@ -252,6 +253,88 @@ namespace Aetherweave
         int Bond(Gift g) { return Shop.GiftBond(c.id, g == Gift.Treat); }
 
         /// <summary>The Gifts panel: Honey Treat and a gold gift (count or cost, bond it gives), then Give Gift.</summary>
+        /// <summary>
+        /// Owner, 25 Dec: how much of this hero's story you've seen: his bond stories (and bonus story) read, plus his Lodge
+        /// outing scenes watched to the end. Every scene he has counts, even ones still locked, so 100% means all of it; the
+        /// bathhouse and your room never count for a hero under 18. Tap for the list.
+        /// </summary>
+        void ScenesWatched(Transform parent)
+        {
+            int storyRead, storyAll, sceneSeen, sceneAll;
+            CountScenes(out storyRead, out storyAll, out sceneSeen, out sceneAll);
+            int all = storyAll + sceneAll, seen = storyRead + sceneSeen;
+            if (all == 0) return;
+            float pct = (float)seen / all;
+            bool done = seen >= all;
+            var box = UI.Panel(parent, new Color32(22, 14, 10, 235), false);
+            UI.Trim(box, done ? UI.GoldBright : UI.Sandstone, true);
+            UI.Size(box, -1, 62);
+            var lab = UI.Text(box.transform, (done ? "<color=#ffd36a>✓</color>  " : "") + "Scenes watched", 23, done ? UI.GoldBright : UI.Ink, TextAnchor.MiddleLeft, false, FontStyle.Bold);
+            lab.rectTransform.anchorMin = new Vector2(0, 0.42f); lab.rectTransform.anchorMax = new Vector2(0.6f, 1f);
+            lab.rectTransform.offsetMin = new Vector2(18, 0); lab.rectTransform.offsetMax = new Vector2(0, -4);
+            var num = UI.Text(box.transform, seen + " / " + all + "  ·  <b>" + Mathf.RoundToInt(pct * 100) + "%</b>", 23, done ? UI.GoldBright : UI.GoldLight, TextAnchor.MiddleRight);
+            num.rectTransform.anchorMin = new Vector2(0.5f, 0.42f); num.rectTransform.anchorMax = new Vector2(1f, 1f);
+            num.rectTransform.offsetMin = Vector2.zero; num.rectTransform.offsetMax = new Vector2(-18, -4);
+            var track = UI.Image(box.transform, new Color(0.2f, 0.15f, 0.12f, 1f), UI.Pill, "Track");
+            track.rectTransform.anchorMin = new Vector2(0, 0); track.rectTransform.anchorMax = new Vector2(1, 0);
+            track.rectTransform.pivot = new Vector2(0.5f, 0);
+            track.rectTransform.offsetMin = new Vector2(18, 10); track.rectTransform.offsetMax = new Vector2(-18, 19);
+            var fill = UI.Image(track.transform, UI.GoldBright, UI.Pill, "Fill");
+            fill.rectTransform.anchorMin = Vector2.zero; fill.rectTransform.anchorMax = new Vector2(Mathf.Max(0.02f, pct), 1f);
+            fill.rectTransform.offsetMin = fill.rectTransform.offsetMax = Vector2.zero;
+            fill.enabled = seen > 0;
+            box.raycastTarget = true;
+            UI.Click(box, ShowScenesWatched);
+        }
+
+        void CountScenes(out int storyRead, out int storyAll, out int sceneSeen, out int sceneAll)
+        {
+            storyRead = storyAll = sceneSeen = sceneAll = 0;
+            for (int i = 0; i < c.episodes.Count; i++)
+            {
+                if (c.episodes[i] == null) continue;
+                storyAll++;
+                if (Game.Save.readStories.Contains(Game.EpisodeKey(c, i))) storyRead++;
+            }
+            var b = Game.DB.Bonus(c);
+            if (b != null && b.story != null) { storyAll++; if (Game.BonusRead(c)) storyRead++; }
+            foreach (var e in LodgeCityScreen.AllScenes(c.id)) { sceneAll++; if (e.seen) sceneSeen++; }
+        }
+
+        /// <summary>The list behind Scenes watched: each bond story and Lodge scene, ticked once seen.</summary>
+        void ShowScenesWatched()
+        {
+            int storyRead, storyAll, sceneSeen, sceneAll;
+            CountScenes(out storyRead, out storyAll, out sceneSeen, out sceneAll);
+            string gold = "ffd36a", mute = ColorUtility.ToHtmlStringRGB(UI.Mute);
+            var sb = new System.Text.StringBuilder();
+            sb.Append("<b>Bond stories</b>   <color=#").Append(gold).Append(">").Append(storyRead).Append(" / ").Append(storyAll).Append("</color>\n");
+            var bonus = Game.DB.Bonus(c);
+            if (bonus != null && bonus.story != null)
+                sb.Append(Game.BonusRead(c) ? "<color=#" + gold + ">✓</color>  " : "<color=#" + mute + ">○</color>  ").Append("Bonus story · ").Append(bonus.story.title).Append("\n");
+            for (int i = 0; i < c.episodes.Count; i++)
+            {
+                var ep = c.episodes[i];
+                if (ep == null) continue;
+                bool read = Game.Save.readStories.Contains(Game.EpisodeKey(c, i));
+                sb.Append(read ? "<color=#" + gold + ">✓</color>  " : "<color=#" + mute + ">○</color>  ").Append(ep.title);
+                if (!read && !Game.EpisodeUnlocked(c, i)) sb.Append("  <color=#").Append(mute).Append(">(bond ").Append(Game.EpisodeRequirement(i)).Append(")</color>");
+                sb.Append("\n");
+            }
+            var scenes = LodgeCityScreen.AllScenes(c.id);
+            if (scenes.Count > 0)
+            {
+                sb.Append("\n<b>Lodge scenes</b>   <color=#").Append(gold).Append(">").Append(sceneSeen).Append(" / ").Append(sceneAll).Append("</color>\n");
+                foreach (var e in scenes)
+                    sb.Append(e.seen ? "<color=#" + gold + ">✓</color>  " : "<color=#" + mute + ">○</color>  ").Append(e.name).Append("  <color=#").Append(mute).Append(">").Append(e.place).Append("</color>\n");
+            }
+            var m = GameRoot.I.Modal(820);
+            GameRoot.ModalTitle(m, c.ShortName + ": scenes watched");
+            GameRoot.ModalText(m, sb.ToString().TrimEnd(), 22, UI.Ink);
+            var row = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(row, "Close", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 60);
+        }
+
         void GiftsPanel(Transform parent, HeroSave h)
         {
             var gt = UI.Text(parent, "Gifts", 28, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);

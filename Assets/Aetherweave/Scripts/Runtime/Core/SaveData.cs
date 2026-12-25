@@ -121,6 +121,8 @@ namespace Aetherweave
         public List<PitySave> pity = new List<PitySave>();
         public List<string> cleared = new List<string>();
         public List<string> readStories = new List<string>();
+        /// <summary>Lodge outing scenes watched to the end, "&lt;scene set&gt;:&lt;outing&gt;" (owner, 25 Dec: ticks and Scenes watched).</summary>
+        public List<string> seenScenes = new List<string>();
         /// <summary>3D Lodge invitation choices, "hero/outing/n=answer" (n counts the choices in that scene from 1; answer 1 or 2). The latest play of a scene wins.</summary>
         public List<string> sceneChoices = new List<string>();
         /// <summary>Costumes the player owns, "hero id/costume id" (given by event rewards).</summary>

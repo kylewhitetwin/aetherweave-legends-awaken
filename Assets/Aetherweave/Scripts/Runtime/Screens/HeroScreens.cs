@@ -974,7 +974,7 @@ namespace Aetherweave
             UI.Place(star.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(26, 0), new Vector2(48, 48));
             var t = UI.Text(card.transform, "Bonus story · " + b.story.title, 30, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold); UI.Fill(t.rectTransform, 96, 10, 260, 50);
             var stg = Game.DB.Stage(b.stage);
-            string status = open ? (read ? "Read · free, no bond needed" : "<color=#ff8a9a><b>New</b></color> · free · first read gives " + Game.DB.storyFirstReadGems + " gems" + (Game.Owned(c.id) != null ? " and bond" : ""))
+            string status = open ? (read ? "<color=#ffd36a>✓ Read</color> · free, no bond needed" : "<color=#ff8a9a><b>New</b></color> · free · first read gives " + Game.DB.storyFirstReadGems + " gems" + (Game.Owned(c.id) != null ? " and bond" : ""))
                 : "Free. Unlocks when you clear stage " + b.stage + (stg != null ? " (" + stg.displayName + ")" : "") + " and free " + c.ShortName + ".";
             var s = UI.Text(card.transform, status, 21, UI.Mute, TextAnchor.UpperLeft); UI.Fill(s.rectTransform, 96, 54, 260, 8);
             if (open)
@@ -1012,9 +1012,10 @@ namespace Aetherweave
                 var card = UI.Panel(p);
                 UI.Size(card, -1, 100);
                 var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = open ? 1 : 0.5f;
-                var num = UI.Text(card.transform, (i + 1).ToString(), 40, UI.Gold, TextAnchor.MiddleCenter, true); UI.Fill(num.rectTransform, 10, 0, 0, 0); num.rectTransform.sizeDelta = new Vector2(70, 0); num.rectTransform.anchorMax = new Vector2(0, 1);
+                // owner, 25 Dec: a story you've read shows a gold tick in place of its number
+                var num = UI.Text(card.transform, open && read ? "✓" : (i + 1).ToString(), open && read ? 44 : 40, open && read ? UI.GoldBright : UI.Gold, TextAnchor.MiddleCenter, true, FontStyle.Bold); UI.Fill(num.rectTransform, 10, 0, 0, 0); num.rectTransform.sizeDelta = new Vector2(70, 0); num.rectTransform.anchorMax = new Vector2(0, 1);
                 var t = UI.Text(card.transform, ep.title, 30, UI.Ink, TextAnchor.LowerLeft, true, FontStyle.Bold); UI.Fill(t.rectTransform, 96, 10, 260, 50);
-                string status = open ? (read ? "Read" : "<color=#ff8a9a><b>New</b></color> · first read gives " + Game.DB.storyFirstReadGems + " gems and bond") : h != null ? "Unlocks at Bond " + Game.EpisodeRequirement(i) : "Recruit to unlock";
+                string status = open ? (read ? "<color=#ffd36a>✓ Read</color>" : "<color=#ff8a9a><b>New</b></color> · first read gives " + Game.DB.storyFirstReadGems + " gems and bond") : h != null ? "Unlocks at Bond " + Game.EpisodeRequirement(i) : "Recruit to unlock";
                 var s = UI.Text(card.transform, status, 21, UI.Mute, TextAnchor.UpperLeft); UI.Fill(s.rectTransform, 96, 54, 260, 8);
                 if (open)
                 {

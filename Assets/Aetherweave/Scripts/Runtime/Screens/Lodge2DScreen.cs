@@ -636,7 +636,7 @@ namespace Aetherweave
                 {
                     var oo = o;
                     bool ok = string.IsNullOrEmpty(o.why);
-                    var b = UI.Button(m, o.name + (ok ? "" : "  " + o.why), () => { GameRoot.I.CloseModal(); GameRoot.I.StartCoroutine(PlayInvite(a, oo)); }, ok ? BtnStyle.Gold : BtnStyle.Dark, 24);
+                    var b = UI.Button(m, (o.seen ? "<color=#ffd36a>✓</color>  " : "") + o.name + (ok ? "" : "  " + o.why), () => { GameRoot.I.CloseModal(); GameRoot.I.StartCoroutine(PlayInvite(a, oo)); }, ok ? BtnStyle.Gold : BtnStyle.Dark, 24);
                     UI.Size(b, -1, 62); b.interactable = ok;
                 }
             }
@@ -753,6 +753,8 @@ namespace Aetherweave
                 while (!advance) yield return null;
             }
             // the bond, then back to the courtyard
+            LodgeCityScreen.MarkSceneSeen(a.c.id, o.outing);   // watched to the end (owner, 25 Dec)
+            inviteCache.Remove(a.c.id);
             bool up = Game.AddBond(a.c.id, LodgeCityScreen.InviteBondGain);
             Game.Commit();
             AudioManager.I.Sfx(up ? "buff" : "heart");

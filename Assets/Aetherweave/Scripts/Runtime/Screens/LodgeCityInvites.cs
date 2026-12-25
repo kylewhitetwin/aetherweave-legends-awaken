@@ -196,7 +196,8 @@ namespace Aetherweave
                     var lines = scenes[o.id];
                     // Bram's yard: one line depends on his title-bout choice in his room scene (approved 20 Dec)
                     if (o.id == "bram_yard") { HangLine[] v; if (scenes.TryGetValue("bram_yard#" + SceneChoice("bram", "room"), out v)) lines = v; }
-                    var b = UI.Button(m, o.name + why, () => { GameRoot.I.CloseModal(); GameRoot.I.StartCoroutine(Go(s, oo, lines)); }, why == "" ? BtnStyle.Gold : BtnStyle.Dark, 24);
+                    string tick = SceneSeen(c.id, o.id) ? "<color=#ffd36a>✓</color>  " : "";   // owner, 25 Dec: outings you've already watched
+                    var b = UI.Button(m, tick + o.name + why, () => { GameRoot.I.CloseModal(); GameRoot.I.StartCoroutine(Go(s, oo, lines)); }, why == "" ? BtnStyle.Gold : BtnStyle.Dark, 24);
                     UI.Size(b, -1, 62); b.interactable = why == "";
                 }
             }
@@ -252,6 +253,7 @@ namespace Aetherweave
         {
             var s = invitee;
             invitee = null;
+            if (inviteHero != null) MarkSceneSeen(inviteHero, inviteOuting);   // watched to the end (owner, 25 Dec)
             if (s != null)
             {
                 bool up = Game.AddBond(s.c.id, InviteBond);
