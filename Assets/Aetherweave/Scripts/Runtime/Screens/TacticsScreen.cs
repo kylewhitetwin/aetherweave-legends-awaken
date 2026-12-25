@@ -37,7 +37,13 @@ namespace Aetherweave
 
         // the board's pieces
         Renderer[,] marks;
-        class Mini { public TUnit t; public Transform root, card; public Renderer art, frame, hpFill, hpBack; public float hurt, lunge, fall = -1f; public Vector3 lungeTo; public Transform ring; }
+        class Mini
+        {
+            public TUnit t; public Transform root, card; public Renderer art, frame, hpFill, hpBack; public float hurt, lunge, fall = -1f; public Vector3 lungeTo; public Transform ring;
+            // the chibi standing in for the card (TacticsChibis)
+            public ChibiActor chibi; public Transform cT; public Mesh cMesh; public Material cMat; public bool cShader; public Color cTint = Color.white;
+            public Vector2[] cpx, cuv; public Vector3[] cverts; public Vector3 face = Vector3.forward;
+        }
         readonly Dictionary<TUnit, Mini> minis = new Dictionary<TUnit, Mini>();
         readonly List<Transform> flames = new List<Transform>();
         readonly List<Light> torches = new List<Light>();
@@ -314,6 +320,7 @@ namespace Aetherweave
             m.hpFill = Piece("HpFill", Meshes.Quad(0.96f, 0.08f, 0.5f), RenderKit.Unlit(null, u.IsHero ? new Color(0.45f, 0.9f, 0.5f) : new Color(0.95f, 0.35f, 0.3f), 3011), card).GetComponent<MeshRenderer>();
             m.hpFill.transform.localPosition = new Vector3(0, h + 0.18f, -0.05f);
             minis[u] = m;
+            AttachMapChibi(m);   // his chibi instead of the card, when he has a set
         }
 
         // =====================================================================
@@ -340,6 +347,11 @@ namespace Aetherweave
             // the danger zone toggle, under End Turn
             dangerBtn = UI.Button(hud, "Danger: off", ToggleDanger, BtnStyle.Dark, 26);
             UI.Place(dangerBtn.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -124), new Vector2(250, 76));
+            // battle scenes on or off (Fire Emblem's animations switch)
+            scenesOn = PlayerPrefs.GetInt("aw.tactics.anim", 1) == 1;
+            scenesBtn = UI.Button(hud, "Scenes: on", ToggleScenes, BtnStyle.Dark, 26);
+            UI.Place(scenesBtn.GetComponent<RectTransform>(), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -210), new Vector2(250, 76));
+            RefreshScenesBtn();
 
             // the unit card, bottom left
             infoPanel = UI.Image(hud, new Color32(16, 12, 10, 225), null, "Info").rectTransform;
@@ -451,6 +463,7 @@ namespace Aetherweave
 
         void Select(TUnit u)
         {
+            if (sel != u) ChibiPlay(u, "guard");   // ready stance
             sel = u; mode = Mode.Selected;
             HideMenus(); ClearMarks(); ShowInfo(u);
             reach = board.Reach(u);
@@ -530,7 +543,7 @@ namespace Aetherweave
         {
             mode = Mode.Busy; HideMenus(); ClearMarks();
             var ev = board.Act(a, what, target);
-            yield return Play(ev);
+            yield return PlayAction(ev);   // the exchange as a battle scene (TacticsChibis)
             AfterAction();
         }
 
@@ -553,7 +566,7 @@ namespace Aetherweave
                 if (t.Down) continue;
                 lookGoal = MiniPos(t); following = true;
                 yield return new WaitForSecondsRealtime(0.2f);
-                yield return Play(board.AutoTurn(t));
+                yield return PlayAction(board.AutoTurn(t));
             }
             if (board.over) { EndFight(); yield break; }
             yield return Play(board.EndPhase());
@@ -565,7 +578,7 @@ namespace Aetherweave
         void EndFight()
         {
             mode = Mode.Over; RefreshHud();
-            if (board.won) { AudioManager.I.Sfx("victory"); ShowEnd("Victory", "The Shattered Arches are clear in " + board.round + " rounds."); }
+            if (board.won) { foreach (var h in board.Side(true)) ChibiPlay(h, "victory"); AudioManager.I.Sfx("victory"); ShowEnd("Victory", "The Shattered Arches are clear in " + board.round + " rounds."); }
             else { AudioManager.I.Sfx("defeat"); ShowEnd("Defeat", "Every hero has retreated. Try again with better positions."); }
         }
 
@@ -591,12 +604,20 @@ namespace Aetherweave
         Vector3 MiniPos(TUnit u) { return TileCentre(u.x, u.y) + Vector3.up * TileTop(u.x, u.y); }
         void PlaceMini(TUnit u) { Mini m; if (minis.TryGetValue(u, out m)) m.root.position = MiniPos(u); }
 
-        IEnumerator Play(List<TEvent> evs)
+        /// <summary>Plays events on the map. <paramref name="shown"/>: the two units a battle scene already showed fighting;
+        /// their exchange is skipped here (falls and anyone else still play).</summary>
+        IEnumerator Play(List<TEvent> evs, HashSet<TUnit> shown = null)
         {
             foreach (var e in evs)
             {
                 Mini s = e.source != null && minis.ContainsKey(e.source) ? minis[e.source] : null;
                 Mini t = e.target != null && minis.ContainsKey(e.target) ? minis[e.target] : null;
+                if (shown != null && e.kind != TEvent.Kind.Move && e.kind != TEvent.Kind.Phase)
+                {
+                    bool seen = (e.target == null || shown.Contains(e.target)) && (e.source == null || shown.Contains(e.source));
+                    if (e.kind == TEvent.Kind.Down && t != null && shown.Contains(e.target)) { t.fall = 0f; ChibiPlay(e.target, "downed"); continue; }
+                    if (seen) continue;
+                }
                 switch (e.kind)
                 {
                     case TEvent.Kind.Move:
@@ -612,15 +633,17 @@ namespace Aetherweave
                         Toast(e.text, e.kind == TEvent.Kind.Ultimate ? UI.Gold : (Color)new Color32(190, 220, 255, 255));
                         AudioManager.I.Sfx(e.kind == TEvent.Kind.Ultimate ? "ult" : "skill");
                         if (s != null) Flash(s, e.kind == TEvent.Kind.Ultimate ? UI.Gold : ElementInfo.Color(e.source.u.element));
+                        ChibiPlay(e.source, e.kind == TEvent.Kind.Ultimate ? "ultimate" : "skill");
                         yield return new WaitForSecondsRealtime(e.kind == TEvent.Kind.Ultimate ? 0.7f : 0.35f);
                         break;
                     case TEvent.Kind.Hit:
                     case TEvent.Kind.Counter:
-                        if (s != null && t != null) { s.lunge = 1f; s.lungeTo = t.root.position; }
+                        if (s != null && t != null) { s.lunge = 1f; s.lungeTo = t.root.position; Face(e.source, t.root.position - s.root.position); Face(e.target, s.root.position - t.root.position); ChibiPlay(e.source, "attack"); }
                         if (!closeOn && s != null && t != null) { CloseUp(s, t); if (closeOn) yield return new WaitForSecondsRealtime(0.3f); }   // the camera pushes in on the exchange
                         AudioManager.I.Sfx("swing");
                         yield return new WaitForSecondsRealtime(0.16f);
                         HitFlash(e.crit);
+                        ChibiPlay(e.target, "hurt");
                         if (t != null) { t.hurt = 1f; Pop(t, (e.kind == TEvent.Kind.Counter ? "Counter " : "") + e.amount + (e.crit ? "!" : ""), e.crit ? UI.Gold : (Color)Color.white, e.crit ? 46 : 38); }
                         if (e.weak && t != null) Pop(t, "WEAK", new Color32(124, 255, 154, 255), 26, 40f);
                         AudioManager.I.Sfx(e.crit ? "crit" : "hit");
@@ -642,6 +665,7 @@ namespace Aetherweave
                         yield return new WaitForSecondsRealtime(0.12f);
                         break;
                     case TEvent.Kind.Down:
+                        ChibiPlay(e.target, "downed");
                         if (t != null) { t.fall = 0f; Pop(t, e.target.IsHero ? "Retreats" : "Defeated", e.target.IsHero ? (Color)new Color32(255, 170, 120, 255) : (Color)UI.Gold, 30, 50f); }
                         AudioManager.I.Sfx("death");
                         yield return new WaitForSecondsRealtime(0.45f);
@@ -660,6 +684,7 @@ namespace Aetherweave
             foreach (var p in path)
             {
                 var to = TileCentre(p.x, p.y) + Vector3.up * TileTop(p.x, p.y);
+                Face(m.t, to - from);
                 float k = 0f;
                 while (k < 1f)
                 {
@@ -752,6 +777,16 @@ namespace Aetherweave
             foreach (var kv in minis)
             {
                 var m = kv.Value; var u = m.t;
+                if (m.fall >= 0f && m.chibi != null)
+                {
+                    // a chibi lies down (his downed pose), then fades away
+                    m.fall = Mathf.Min(1.6f, m.fall + dt);
+                    m.card.rotation = face;
+                    UpdateMapChibi(m, dt, 1f, 0f);
+                    if (m.fall > 1.1f) m.cMat.color = new Color(m.cMat.color.r, m.cMat.color.g, m.cMat.color.b, Mathf.Clamp01((1.6f - m.fall) * 2f));
+                    if (m.fall >= 1.6f && m.root.gameObject.activeSelf) m.root.gameObject.SetActive(false);
+                    continue;
+                }
                 if (m.fall >= 0f)
                 {
                     m.fall = Mathf.Min(1f, m.fall + dt * 1.6f);
@@ -774,6 +809,7 @@ namespace Aetherweave
                 m.hpFill.transform.localScale = new Vector3(Mathf.Max(0.001f, hp), 1, 1);
                 m.hpFill.transform.localPosition = new Vector3(-0.48f * (1f - hp), m.hpFill.transform.localPosition.y, -0.05f);
                 if (m.ring != null) m.ring.localRotation = Quaternion.Euler(0, time * 20f, 0);
+                if (m.chibi != null) UpdateMapChibi(m, dt, g, m.hurt);
             }
         }
 

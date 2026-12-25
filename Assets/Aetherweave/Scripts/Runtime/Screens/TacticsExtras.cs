@@ -314,6 +314,7 @@ namespace Aetherweave
         IEnumerator FlashOut(float a0)
         {
             float t = 0f;
+            if (flashImg != null) flashImg.transform.SetAsLastSibling();   // over a battle scene too
             while (t < 1f && flashImg != null) { t += Time.unscaledDeltaTime / 0.22f; flashImg.color = new Color(1f, 0.96f, 0.88f, a0 * (1f - t)); yield return null; }
             if (flashImg != null) flashImg.color = new Color(1, 1, 1, 0);
         }
