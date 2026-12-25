@@ -945,6 +945,7 @@ namespace Aetherweave
             CycleRow(pg, "Graphics quality", "Building detail, shadows and city life in the 3D Lodge. Lower it if your phone runs warm or slow.", new[] { "Auto", "Low", "Medium", "High" }, Settings.AutoQuality ? 0 : Settings.LodgeQuality + 1,
                 v => { if (v == 0) Settings.AutoQuality = true; else Settings.LodgeQuality = v - 1; });
             ToggleRow(pg, "Head bob", "The view bobs gently as you walk in the 3D Lodge.", Settings.HeadBob, v => Settings.HeadBob = v);
+            ToggleRow(pg, "Weather effects", "Rain, storms and morning mist on some days. Turn off for a clear sky every day and a smoother phone.", Settings.LodgeWeather, v => Settings.LodgeWeather = v);
 
             // Save data: set apart, a red-trimmed tablet with a warning glyph
             pg = pages[4];

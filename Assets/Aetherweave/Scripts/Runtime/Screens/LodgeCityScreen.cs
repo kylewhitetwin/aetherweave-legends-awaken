@@ -316,6 +316,7 @@ namespace Aetherweave
             PrepareHangouts();
             BuildLifeAmbient(root);
             BuildRealism(root);
+            BuildWeather(root);
         }
 
         struct Look { public Color zenith, horizon, fog, ambient, sun, glow; public float sunInt, sunPitch, sunYaw, torch; }
@@ -355,6 +356,8 @@ namespace Aetherweave
         void BuildLight(Transform root)
         {
             look = LookNow();
+            weather = WeatherToday();   // rain, a storm or morning mist (LodgeCityWeather)
+            WeatherLook(ref look);
             var sunGo = new GameObject(tod == Tod.Night ? "Moon" : "Sun");
             sunGo.transform.SetParent(root, false);
             var sun = sunGo.AddComponent<Light>();
@@ -373,6 +376,7 @@ namespace Aetherweave
             RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Linear;
             RenderSettings.fogColor = look.fog;
             RenderSettings.fogStartDistance = tod == Tod.Night ? 50f : 120f; RenderSettings.fogEndDistance = tod == Tod.Night ? 480f : 950f;   // the bigger world (Dec 20)
+            WeatherFog();
             cam.backgroundColor = look.horizon;
             QualitySettings.pixelLightCount = Mathf.Max(pixelLights, Settings.BatterySaver ? 3 : 8);
             if (RenderKit.Urp)
@@ -420,6 +424,7 @@ namespace Aetherweave
                     g.bloom = 1.1f; g.bloomThreshold = 0.78f; g.vignette = 0.32f;
                     break;
             }
+            WeatherGrade(g);
             return g;
         }
 
@@ -1622,6 +1627,7 @@ namespace Aetherweave
             // a festival: marigold arches over the gate, garlands on the courtyard walls, and the event's art on the palace
             var fest = Game.DB.ActiveEvent;
             if (fest == null) return;
+            BuildFestivalLanterns(ev);   // lantern strings over the courtyard; paper lanterns on the canal after dark (LodgeCityWeather)
             var marigold = Unlit(Soft, Dim(C(255, 150, 30)), 2456);
             var marigold2 = Unlit(Soft, Dim(C(255, 200, 60)), 2456);
             for (int i = 0; i <= 24; i++)
@@ -2283,6 +2289,7 @@ namespace Aetherweave
             UpdateAmbience(dt);
             UpdateLife(dt);
             UpdateRealism(dt);
+            UpdateWeather(dt);
             UpdateHud();
             UpdateTags();
             UpdateMap();
@@ -2759,6 +2766,7 @@ namespace Aetherweave
             UI.Fill(placeText.rectTransform, 0, 0, 0, 44); UI.Shadow(placeText, 3);
             placeSub = UI.Text(pl, "", 24, UI.Ink, TextAnchor.LowerCenter, true, FontStyle.Italic);
             UI.Fill(placeSub.rectTransform, 0, 60, 0, 6); UI.Shadow(placeSub, 2);
+            BuildWeatherIcon(pl);   // the day's weather, just left of the place name
 
             // top-right: the beta tag and the time of day
             var tag = UI.Text(hud, "3D Lodge · Beta", 20, UI.GoldLight, TextAnchor.UpperRight, true, FontStyle.Bold);
@@ -3179,6 +3187,7 @@ namespace Aetherweave
             string place = PlaceName(player.position);
             if (place != currentPlace) ShowPlace(place, place == "Sunwheel Room" ? ShardsRestored() + " of 8 shards restored" : "Tonatitlan");
             float age = Time.time - placeShown;
+            PlaceWeatherIcon();
             placeGroup.alpha = age < 3f ? Mathf.Clamp01(age * 3f) : Mathf.Clamp01(1f - (age - 3f) / 0.8f);
             clockText.text = (tod == Tod.Dawn ? "Dawn" : tod == Tod.Day ? "Day" : tod == Tod.Dusk ? "Dusk" : "Night") + " · " + DateTime.Now.ToString("HH:mm", System.Globalization.CultureInfo.InvariantCulture);
 

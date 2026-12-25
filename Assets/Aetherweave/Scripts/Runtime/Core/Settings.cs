@@ -17,7 +17,7 @@ namespace Aetherweave
     public static partial class Settings
     {
         const string P = "aw.set.";
-        [AutoStaticsCleanup] static bool loaded, large, fps30, vibration = true, tapFx = true, notifications = true, ultVideos = true, headBob, battle3D = true, chibiBattle = true, reduceMotion, storyAuto;
+        [AutoStaticsCleanup] static bool loaded, large, fps30, vibration = true, tapFx = true, notifications = true, ultVideos = true, headBob, lodgeWeather = true, battle3D = true, chibiBattle = true, reduceMotion, storyAuto;
         [AutoStaticsCleanup] static int storySpeed = 1;
 
         static void Load()
@@ -36,6 +36,7 @@ namespace Aetherweave
             battle3D = PlayerPrefs.GetInt(P + "battle3D", 1) == 1;
             chibiBattle = PlayerPrefs.GetInt(P + "chibiBattle", 1) == 1;
             headBob = PlayerPrefs.GetInt(P + "headBob", 0) == 1;
+            lodgeWeather = PlayerPrefs.GetInt(P + "lodgeWeather", 1) == 1;
             lodgeQuality = Mathf.Clamp(PlayerPrefs.GetInt(P + "lodgeQuality", 1), 0, 2);
             autoQuality = PlayerPrefs.GetInt(P + "autoQuality", 1) == 1;
             summonIntros = Mathf.Clamp(PlayerPrefs.GetInt(P + "summonIntros", 0), 0, 2);
@@ -72,6 +73,8 @@ namespace Aetherweave
         /// <summary>Summon intros: 0 Always (default), 1 New heroes only, 2 Off (5-stars get the still splash instead).</summary>
         public static int SummonIntros { get { Load(); return summonIntros; } set { Load(); summonIntros = Mathf.Clamp(value, 0, 2); PlayerPrefs.SetInt(P + "summonIntros", summonIntros); PlayerPrefs.Save(); } }
         [AutoStaticsCleanup] static int summonIntros;
+        /// <summary>Rain, storms and morning mist in the 3D Lodge (on by default).</summary>
+        public static bool LodgeWeather { get { Load(); return lodgeWeather; } set { Load(); lodgeWeather = value; Set("lodgeWeather", value); } }
         public static bool HeadBob { get { Load(); return headBob; } set { Load(); headBob = value; Set("headBob", value); } }
         public static bool Notifications { get { Load(); return notifications; } set { Load(); notifications = value; Set("notifications", value); PhoneNotify.Init(); } }
 

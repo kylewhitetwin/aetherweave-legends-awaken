@@ -28,6 +28,16 @@ namespace Aetherweave
             if (GameRoot.I != null && Application.isPlaying) GameRoot.I.Navigate(ScreenId.Farm);
         }
 
+        [MenuItem("Aetherweave/Labs/3D Lodge: weather (Auto, Clear, Rain, Storm, Mist)")]
+        static void LodgeWeather()
+        {
+            // cycles Auto > Clear > Rain > Storm > Mist > Auto and reopens the 3D Lodge with it
+            LodgeCityScreen.WeatherOverride = LodgeCityScreen.WeatherOverride >= 3 ? -1 : LodgeCityScreen.WeatherOverride + 1;
+            string[] names = { "Clear", "Rain", "Storm", "Mist" };
+            Debug.Log("[LodgeLab] weather: " + (LodgeCityScreen.WeatherOverride < 0 ? "Auto (the day's own)" : names[LodgeCityScreen.WeatherOverride]));
+            if (GameRoot.I != null && Application.isPlaying) GameRoot.I.Navigate(ScreenId.Lodge3D);
+        }
+
         [MenuItem("Aetherweave/Labs/Home: roll the summon card")]
         static void RollCard()
         {
