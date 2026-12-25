@@ -110,7 +110,7 @@ namespace Aetherweave
                 "Cards",
                 "Good odds, fine coats, the smell of the docks, a sincere compliment",
                 "Black wax, bad bluffers, unpaid debts, Kael ignoring him",
-                "Charming, calculating, can't resist a bet he might lose",
+                "Charming, calculating, always counting what he left on the table",
                 "Being collected again",
                 "The ace of flames he \"never bets\" is a copy. He lost the real one at nine and has never told anyone.",
                 "Guessed my card before I'd picked it. Insufferable.",
