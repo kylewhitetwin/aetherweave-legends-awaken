@@ -56,7 +56,7 @@ namespace Aetherweave
         {
             L(Emotion.Happy, "Weaver! You came back! ...Hang on. Tick. There. Now you're officially home."),
             L(Emotion.Embarrassed, "I'm not going to bed. I'm resting my eyes while standing up. Warriors do it all the time."),
-            L(Emotion.Neutral, "The hens are asleep. The goats are pretending. I can always tell."),
+            L(Emotion.Neutral, "The turkeys are asleep. The dogs are pretending. I can always tell."),
             L(Emotion.Sad, "The rain sounds different on this roof. At home it went tap tap. Here it goes plip."),
         };
 
@@ -196,7 +196,6 @@ namespace Aetherweave
             { "thane", new[] { L(Emotion.Neutral, "Old bones like warm water. So do young ones. They just won't admit it."), L(Emotion.Neutral, "I'll sit here a while. The willows can wait an hour.") } },
             { "lumen", new[] { L(Emotion.Surprised, "The acoustics! Weaver, listen. AHHH. Did you hear that? Magnificent."), L(Emotion.Happy, "Second verse: the Great Bathhouse. It rhymes with 'mouse'. I'm working on it.") } },
             { "garrick", new[] { L(Emotion.Neutral, "Forge soot comes off in the third rinse. Not before."), L(Emotion.Serious, "Good bronze and a good bath. Both take heat and patience.") } },
-            { "pip", new[] { L(Emotion.Confused, "Sir Bartholomew says I have to wash behind my ears. I don't know where that is."), L(Emotion.Embarrassed, "I'm a sea monster! RAWR. ...Sorry. Sorry, sir.") } },
             { "toma", new[] { L(Emotion.Happy, "I want to paint a lantern for the bathhouse. Something with fish on it, for the steam to swim through."), L(Emotion.Happy, "At home we bathed before festivals. Every day here feels a little like a festival.") } },
             { "bram", new[] { L(Emotion.Happy, "Watch this. Eyes only. ...You can't see me, can you?"), L(Emotion.Serious, "Old habit from the canals. You learn patience, floating like this.") } },
             { "hector", new[] { L(Emotion.Neutral, "An hour off the gate. The ledger can wait. Just this once."), L(Emotion.Serious, "I note the names of everyone who comes in. Out of habit. You're the fourth today.") } },
