@@ -2584,6 +2584,43 @@
    "traitChance": 0.45,
    "traitPower": 0.2,
    "desc": "A drowned prince guarding a harbour that isn't his. He bows before he strikes, and apologises after."
+  },
+  {
+   "id": "stone_guardian",
+   "name": "Stone Guardian",
+   "element": "solar",
+   "hpMul": 2.6,
+   "atkMul": 1.5,
+   "defMul": 1.6,
+   "speed": 84,
+   "boss": false,
+   "tier": 10,
+   "trait": "Harden",
+   "traitChance": 0.35,
+   "traitPower": 0.15,
+   "desc": "A statue in a jaguar helmet that was a statue a moment ago. The old shard keeps it moving.",
+   "art": "sungolem",
+   "tint": [
+    0.62,
+    0.72,
+    0.64
+   ]
+  },
+  {
+   "id": "boss_jadeheart",
+   "name": "The Jadeheart Golem",
+   "element": "verdant",
+   "hpMul": 9.0,
+   "atkMul": 1.9,
+   "defMul": 1.6,
+   "speed": 92,
+   "boss": true,
+   "tier": 12,
+   "trait": "Harden",
+   "traitChance": 0.5,
+   "traitPower": 0.25,
+   "desc": "The ruins' oldest guardian, a shard set in its chest like a heart. It isn't a summoned hero. It's stone that won't stop.",
+   "art": "ev_golem"
   }
  ],
  "stages": [
@@ -4918,6 +4955,353 @@
    "outro": "",
    "power": 1.0,
    "place": "",
+   "waves": []
+  },
+  {
+   "id": "7-1",
+   "name": "Atlaco's Legend",
+   "chapter": 6,
+   "level": 50,
+   "boss": false,
+   "intro": "stage_7-1",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "7-2",
+   "name": "Into the Mangroves",
+   "chapter": 6,
+   "level": 50,
+   "boss": false,
+   "intro": "stage_7-2",
+   "outro": "",
+   "power": 1.2,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "reefjaw",
+      "gloommoth"
+     ]
+    },
+    {
+     "enemies": [
+      "reefjaw",
+      "gloommoth",
+      "rootwyrm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7-3",
+   "name": "Pizo in the Water",
+   "chapter": 6,
+   "level": 51,
+   "boss": false,
+   "intro": "stage_7-3",
+   "outro": "",
+   "power": 1.2,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "duskmoss",
+      "mossling"
+     ]
+    },
+    {
+     "enemies": [
+      "duskmoss",
+      "duskmoss",
+      "mossling"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7-4",
+   "name": "The Drowned Path",
+   "chapter": 6,
+   "level": 51,
+   "boss": false,
+   "intro": "stage_7-4",
+   "outro": "",
+   "power": 1.2,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "rootwyrm",
+      "gloommoth"
+     ]
+    },
+    {
+     "enemies": [
+      "rootwyrm",
+      "gloommoth",
+      "rootwyrm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7-5",
+   "name": "The Stone Heads",
+   "chapter": 6,
+   "level": 52,
+   "boss": false,
+   "intro": "stage_7-5",
+   "outro": "",
+   "power": 1.2,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "reefjaw",
+      "duskmoss"
+     ]
+    },
+    {
+     "enemies": [
+      "rootwyrm",
+      "duskmoss",
+      "reefjaw"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7-6",
+   "name": "The Outer Courts",
+   "chapter": 6,
+   "level": 52,
+   "boss": false,
+   "intro": "stage_7-6",
+   "outro": "",
+   "power": 1.2,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "duskhorn",
+      "rootwyrm"
+     ]
+    },
+    {
+     "enemies": [
+      "duskhorn",
+      "duskhorn",
+      "rootwyrm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7-7",
+   "name": "The Guardians Wake",
+   "chapter": 6,
+   "level": 53,
+   "boss": false,
+   "intro": "stage_7-7",
+   "outro": "",
+   "power": 1.2,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "stone_guardian",
+      "stone_guardian"
+     ]
+    },
+    {
+     "enemies": [
+      "stone_guardian",
+      "sungolem"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7-8",
+   "name": "The Mural Hall",
+   "chapter": 6,
+   "level": 53,
+   "boss": false,
+   "intro": "stage_7-8",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "7-9",
+   "name": "Living Statues",
+   "chapter": 6,
+   "level": 54,
+   "boss": false,
+   "intro": "stage_7-9",
+   "outro": "",
+   "power": 1.2,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "stone_guardian",
+      "hollow_golem"
+     ]
+    },
+    {
+     "enemies": [
+      "stone_guardian",
+      "stone_guardian",
+      "hollow_golem"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7-10",
+   "name": "The Sealed Door",
+   "chapter": 6,
+   "level": 54,
+   "boss": false,
+   "intro": "stage_7-10",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "7-11",
+   "name": "The Inner Sanctum",
+   "chapter": 6,
+   "level": 55,
+   "boss": false,
+   "intro": "stage_7-11",
+   "outro": "",
+   "power": 1.25,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "stone_guardian",
+      "hollow_golem"
+     ]
+    },
+    {
+     "enemies": [
+      "stone_guardian",
+      "hollow_golem",
+      "sungolem"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7-12",
+   "name": "Boss: the Jadeheart Golem",
+   "chapter": 6,
+   "level": 55,
+   "boss": true,
+   "intro": "stage_7-12",
+   "outro": "stage_7-12_after",
+   "power": 1.3,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "hollow_golem",
+      "hollow_golem"
+     ]
+    },
+    {
+     "enemies": [
+      "boss_jadeheart"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7-13",
+   "name": "Stillness",
+   "chapter": 6,
+   "level": 56,
+   "boss": false,
+   "intro": "stage_7-13",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "7-14",
+   "name": "Back Through the Swamp",
+   "chapter": 6,
+   "level": 56,
+   "boss": false,
+   "intro": "stage_7-14",
+   "outro": "",
+   "power": 1.25,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "rootwyrm",
+      "duskmoss"
+     ]
+    },
+    {
+     "enemies": [
+      "rootwyrm",
+      "duskmoss",
+      "reefjaw"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7-15",
+   "name": "Boss: Kael again",
+   "chapter": 6,
+   "level": 57,
+   "boss": true,
+   "intro": "stage_7-15",
+   "outro": "stage_7-15_after",
+   "power": 1.3,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "boss_kael"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7-16",
+   "name": "Third Homecoming",
+   "chapter": 6,
+   "level": 58,
+   "boss": false,
+   "intro": "stage_7-16",
+   "outro": "",
+   "power": 1.0,
+   "place": "home",
+   "waves": []
+  },
+  {
+   "id": "7-17",
+   "name": "By the Door",
+   "chapter": 6,
+   "level": 58,
+   "boss": false,
+   "intro": "stage_7-17",
+   "outro": "",
+   "power": 1.0,
+   "place": "home",
    "waves": []
   },
   {
@@ -11602,7 +11986,7 @@
       },
       {
        "text": "What is the Sunwheel?",
-       "reply": "The great stone in the sanctum. It counts days and years, but the priests say it counts worlds too. Turned the right way, it opens a door to another place, or another time. Until today, it had been asleep for a hundred years.",
+       "reply": "The great stone in the sanctum. It counts days and years, but the priests say it counts worlds too. Turned the right way, it opens a door to another place, or another time. Until today, it had been asleep for fifty years.",
        "jump": "ask"
       },
       {
@@ -11746,7 +12130,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "You turned what no one has turned in a hundred years, against your father's law. Pray the sun forgives you before he does.",
+     "text": "You turned what no one has turned in fifty years, against your father's law. Pray the sun forgives you before he does.",
      "choices": [],
      "name": "Itzel",
      "emotion": "angry"
@@ -21497,6 +21881,1302 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "Marrek glances at his ledger, at Tezca, at the Weaver. Then he closes it quickly, as if he'd rather nobody read the older pages.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_7-1",
+   "owner": "",
+   "episode": -1,
+   "title": "Atlaco's Legend",
+   "background": "palace",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Morning in Chalchapan. The harbour rings with hammers: boats being mended, the chain boom hauled out of the water in pieces. Bram left at first light on the shore road north. In the throne room, old Atlaco has the crew sit on the blue tiles like children at a story.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "My grandmother told me this, and her grandmother told her. Down the coast, past where the fishing boats go, the land turns to water and the water turns to trees. In those swamps there are ruins older than any city. Stone heads as tall as houses, half sunk in the mud. A people so old nobody remembers their name.",
+     "choices": [],
+     "name": "Atlaco",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "Sunk in mud. Wonderful.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And they say those people kept a piece of the sun.",
+     "choices": [],
+     "name": "Atlaco"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "A shard.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Maybe. Maybe just a story. My grandmother also said turtles could fly.",
+     "choices": [],
+     "name": "Atlaco",
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Could they?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Once. Badly.",
+     "choices": [],
+     "name": "Atlaco"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "The mangroves. Nobody goes into the mangroves. Or rather, nobody comes out. ...I know a way in.",
+     "choices": [],
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "pizo",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Of course you do.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Flat bottom, shallow keel and a smuggler's memory. Two days down the coast.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Does the boar's lord know about it?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Nobody knows about it. That's what makes it a legend.",
+     "choices": [],
+     "name": "Atlaco"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "text": "",
+     "choices": [
+      {
+       "text": "We'll find it.",
+       "reply": "I believe you will. That's what worries me."
+      },
+      {
+       "text": "Is it dangerous?",
+       "reply": "Everything old is dangerous, Weaver. That's how it got old."
+      }
+     ],
+     "name": "Atlaco"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then we bring both shards home together. This one and that one.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_7-2",
+   "owner": "",
+   "episode": -1,
+   "title": "Into the Mangroves",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Marrek's flat boat slides between roots like grey fingers. The water is the colour of tea, and something under it is following.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_7-3",
+   "owner": "",
+   "episode": -1,
+   "title": "Pizo in the Water",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The channel runs out. Marrek takes the boat back out to wait in deeper water at the river mouth. From here it's wading: waist-deep for most, chest-deep for Pizo, who says nothing at all, very loudly.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_7-4",
+   "owner": "",
+   "episode": -1,
+   "title": "The Drowned Path",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A causeway of cut stone runs just under the surface, straight into the swamp. Someone built this. A very long time ago.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_7-5",
+   "owner": "",
+   "episode": -1,
+   "title": "The Stone Heads",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The trees open. In a clearing of black water stand giant heads of dark stone, taller than houses, sunk to the chin in the mud: broad noses, heavy lips, helmets carved like close caps. Their eyes are closed, as if they are sleeping.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tzayul whispers:",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Who were they?",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Someone who wanted to be remembered.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca wades to the nearest head. On its helmet, worn almost smooth, is a carving he knows: a jaguar's face, the same one on his father's banner.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...That's ours. That's my family's jaguar.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Your family had time to carve mountains?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "My family has never been here. Nobody's been here.",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Behind them the water stirs. Something with too many legs climbs onto a stone chin.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_7-6",
+   "owner": "",
+   "episode": -1,
+   "title": "The Outer Courts",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Beyond the heads, courtyards of fallen stone, choked with roots. Every pillar carries the same jaguar.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_7-7",
+   "owner": "",
+   "episode": -1,
+   "title": "The Guardians Wake",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A low hum rises from the ground, like the Sunwheel's. Stone figures in jaguar helmets, statues a moment ago, turn their heads.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_7-8",
+   "owner": "",
+   "episode": -1,
+   "title": "The Mural Hall",
+   "background": "sanctum",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A long hall under the hill, its walls covered floor to roof in paintings, still bright after more years than anyone can count. Tezca walks along them slowly, lamp held high. Tzayul copies each wall onto bark paper as fast as he can.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The first wall: a great stone wheel carved with rings of days, and people in jaguar helmets kneeling before it. Out of the wheel, figures step from the light.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "They built it. The Sunwheel. These people built it.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The next wall: the wheel's heroes building cities, driving back monsters, standing between the people and the storms.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "It was meant to help.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The next: more heroes, then more, then rows of them in chains of light, kneeling before rulers on thrones. The rulers' faces are hungry.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "And then it wasn't.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The next: cities burning, heroes turned on heroes, the wheel glowing red. Then a handful of priests in jaguar helmets smashing the wheel with stone hammers. Eight pieces fly from it. One stays behind, set into the chest of a great stone guardian to keep the temple; the other seven are carried away in seven directions. One goes across the sea, south, to mountains so high they touch the clouds.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Eight. Itzel said eight.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The last wall: one priest alone, carrying the wheel's heart north toward a lake. He wears a jaguar helmet. In his hand is a jade sword.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca stops. The lamp shakes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "That's my father's sword. Linden, that's my father's sword.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Are you sure?",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I've seen it every day of my life. The green, like deep water. The chip in the third blade. That's it.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Your family were the last priests.",
+       "reply": "Then the heart came to us from them."
+      },
+      {
+       "text": "This is why the wheel is forbidden.",
+       "reply": "Then my father has been guarding this his whole life without knowing why."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "They broke it so nobody could do this again. And now the envoy's lord is doing it. Chains on every hero he can find. Exactly what they did.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "Then he ends like them?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...Not if we finish this first.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tzayul holds up the last copy, ink still wet.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "I got all of it. Every wall. Your father should see this.",
+     "choices": [],
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "stage_7-9",
+   "owner": "",
+   "episode": -1,
+   "title": "Living Statues",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The hall ends in a stair going down. The statues on it are not statues.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_7-10",
+   "owner": "",
+   "episode": -1,
+   "title": "The Sealed Door",
+   "background": "sanctum",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At the bottom of the stair stands a round door of solid jade, taller than Xico standing on Pizo's shoulders. No handle, no hinge. In its centre, a carved jaguar face.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Xico puts his shoulder to it and shoves. Nothing.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Locked. Of course it's locked.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Pizo sniffs along the seam.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "Hot stone after rain. It's behind this. Close.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca puts his hand on the jaguar's face. The jade is warm. Under his palm it hums, the way the shards hum on Itzel's cushion when they sit together, and the door rolls aside.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "It knew you.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "It knew my blood.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "That's going in the copy.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Stay close, everyone.",
+       "reply": "Close as you can."
+      },
+      {
+       "text": "Tezca, you go first.",
+       "reply": "I think I have to."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_7-11",
+   "owner": "",
+   "episode": -1,
+   "title": "The Inner Sanctum",
+   "background": "sanctum",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Beyond the door, the oldest guardians wake all at once.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_7-12",
+   "owner": "",
+   "episode": -1,
+   "title": "Boss: the Jadeheart Golem",
+   "background": "sanctum",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The heart of the ruins: a round chamber open to the sky through a shaft in the hill. In its centre stands a figure of green stone twice as tall as the door, its fists like boulders. Set in its chest, like a heart, a shard glows.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "There. In its chest.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "It isn't a summoned hero. There's no chain. It's just stone that won't stop.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "The shard keeps it moving. Get it out, and everything here stops.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The golem's head turns. The hum fills the room.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "xico",
+     "text": "",
+     "choices": [
+      {
+       "text": "Go for the chest!",
+       "reply": "Finally, something I can hit."
+      },
+      {
+       "text": "Watch its fists!",
+       "reply": "I'm watching everything."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_7-12_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Jadeheart Golem",
+   "background": "sanctum",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards: the golem staggers. Xico's spear finds the crack in its chest, and Tezca reaches in and pulls the shard free.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_7-13",
+   "owner": "",
+   "episode": -1,
+   "title": "Stillness",
+   "background": "sanctum",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The golem stops mid-step, one stone fist raised. All through the ruins the hum dies. Statues freeze where they stand. Far above, through the shaft in the hill, a bird starts to sing.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "It's so quiet.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "They were guarding it. All this time, for nobody.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca turns the shard over in his hand.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "The one they kept. The only piece that never left. It's lighter than I thought.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Nothing about it feels light to me.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca wraps it in cloth beside the one from the reef. Two shards. He looks back up the stair, toward the painted walls.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "We take these home, both of them. And then we go south. To the mountains in the clouds.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "More water?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Less water. More mountains.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "Better.",
+     "choices": [],
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "stage_7-14",
+   "owner": "",
+   "episode": -1,
+   "title": "Back Through the Swamp",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Back through the mangroves, faster now, with two shards and every beast in the swamp deciding it wants them.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_7-15",
+   "owner": "",
+   "episode": -1,
+   "title": "Boss: Kael again",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The mouth of the mangroves, at dusk. Marrek's boat waits on open water. Between the crew and the boat, on a spit of white sand, stands a tiger in black-and-steel armour, sword drawn.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Marrek calls from the boat:",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "He's been standing there since noon! He didn't touch the boat. He just waited. He must have followed us down the coast. It's very unsettling.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Stone.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You said next time, no.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Yes.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Then we do this properly.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Together, everyone.",
+       "reply": "Together."
+      },
+      {
+       "text": "Tezca, stay back.",
+       "reply": "Not a chance."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_7-15_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Kael",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, Kael goes down on one knee in the sand, breathing hard. In the fight, Tzayul's satchel has spilled: bark-paper copies of the murals lie scattered round Kael's boots. He picks one up. Eight pieces flying from a broken wheel; one carried south across the sea, to mountains in the clouds.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks at it for a long time. Then he holds it out to Tzayul.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "South.",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "That's... mine. Thank you?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You'll tell your lord.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kael stands and sheathes his sword. He looks at Tezca the way he looked at the Weaver on the bridge.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "...I said no. I meant it.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He walks away along the beach without turning round.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "He knows a lot more words than one.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "He's starting to use them.",
+     "choices": [],
+     "enter": "fade",
+     "at": "center"
+    }
+   ]
+  },
+  {
+   "id": "stage_7-16",
+   "owner": "",
+   "episode": -1,
+   "title": "Third Homecoming",
+   "background": "steps",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tonatitlan, days later. The crew comes up the palace steps straight off Marrek's boat, salt still on them. Bram is waiting at the top, and Hector beside him, dusty from the training yard.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "The Pit loved the fountain.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "I'm not talking to you.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "You're late. The guards can almost fight steel now.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "council",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca doesn't stop to change. He walks into the council hall, where his father sits with Itzel and Yaotl, and sets two shards on Itzel's cushion beside the three already there.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Five.",
+     "choices": [],
+     "name": "Itzel",
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "My son. You've been gone...",
+     "choices": [],
+     "name": "Balam",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Father. Before anything else, before the ruins, I need to speak to the council. About Chalchapan.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A pause. Balam lifts a hand: speak.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Chalchapan has paid us tribute for sixty years. Lord Atlaco gave us his stone for nothing. He asked one thing back: an end to the tribute.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Tribute pays for spears, prince. The foreign lord is still out there, and we will need every spear we can buy.",
+     "choices": [],
+     "name": "Yaotl",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And tribute is not only salt. It is an offering. The gods keep the sun rising because the people keep giving.",
+     "choices": [],
+     "name": "Itzel"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca doesn't argue with Itzel. He tells them what he saw.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I saw children on the docks so thin you could count their ribs. Fishing boats taxed until they rot at their moorings. Nets mended with thread, because the rope comes here. And I saw those same people bleeding beside me on the reef, for our stone.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Did you promise this in my name?",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "No. In mine.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The hall goes very quiet. Balam looks at his son for a long moment, and something old passes behind his eyes: a promise made to Tlaxcatlan in his name when he was a boy chief, by the regents who ruled for him, and broken by them too, and the forty years of war that followed.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...Chalchapan's tribute ends. From today.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Great Chief!",
+     "choices": [],
+     "name": "Yaotl",
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "With a price. If the treasury runs short, my son answers for it. Not Atlaco. Not his fishers. My son.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I'll answer for it.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Yaotl bows and says nothing. But his talons dig into the floor, deep enough to mark the stone.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "You did the right thing, Tezca.",
+       "reply": "I hope so."
+      },
+      {
+       "text": "That was brave.",
+       "reply": "That was terrifying."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "As the council breaks up, Marrek leans in the doorway.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "I'll carry the news to Atlaco myself. For a small fee.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Later, the council leaves. Only father and son are left in the hall.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "You've grown.",
+     "choices": [],
+     "name": "Balam"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Father, the ruins. There's something you have to see.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He unrolls Tzayul's copies across the floor: the wheel, the heroes, the chains, the burning, the eight pieces, and last of all a jaguar priest carrying the heart north, with a jade sword in his hand. Balam looks at the drawing, then at the sword across his own knees.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "This came from my father, and his, and his. Nobody ever told me where it began.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "It began there. And the law, never turn the wheel. You always told me it was the law. You never told me why.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Because nobody ever told me.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "This is why. Not because the wheel is evil. Because of what we become when we use it. They called heroes to help them, and then they couldn't stop. They chained them. And it tore them apart.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam is quiet for a long time. For the first time, the son is teaching the father.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...And you turned it.",
+     "choices": [],
+     "name": "Balam"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I know.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "You turned it, and you've carried it across half the world, and you are still carrying it.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "His eye stops on one last drawing: a single piece carried across the sea, to mountains in the clouds.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And this one?",
+     "choices": [],
+     "name": "Balam"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "That's where we go next.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks at the five shards on the cushion, and his pride turns, slowly, into something closer to fear.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Go to bed, Tezca.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "sad"
+    }
+   ]
+  },
+  {
+   "id": "stage_7-17",
+   "owner": "",
+   "episode": -1,
+   "title": "By the Door",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "That night. In the dark corridor outside Tezca's room, Balam sits on the floor in his armour, the jade sword across his knees, the way he did when Tezca was small and sick. He talks quietly, to nobody.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "You used to fit in the crook of one arm. Now you argue with my council, and win.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Your mother would have laughed at me. An old jaguar on a cold floor.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "She gave everything so you could be here. I will not let that wheel take what she paid for.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "On the other side of the door, Tezca lies awake and listens to every word.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At dawn he opens the door. His father is asleep against the wall in his armour, the sword still across his knees. Tezca fetches the blanket from his bed and lays it over him, and goes quietly down to breakfast. Neither of them ever speaks of it.",
      "choices": []
     }
    ]

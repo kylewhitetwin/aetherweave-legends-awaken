@@ -81,6 +81,8 @@ namespace Aetherweave
             { "5-2",  new Vector2(150f, -22f) },     // Ari's canoe at the eastern landing
             { "5-18", new Vector2(-64f, 100f) },     // Chapter V's homecoming: the archive, then the council
             { "6-1",  new Vector2(-46f, 66f) },      // the council sends the envoy to Chalchapan
+            { "7-16", new Vector2(-6f, 62f) },       // Chapter VII's homecoming: the palace steps, then the council
+            { "7-17", new Vector2(10f, 104f) },      // the corridor outside Tezca's room
         };
 
         // homecomings (and any city stage without a spot of its own) take these in turn

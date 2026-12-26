@@ -15,7 +15,7 @@ SWAPS = {
         ("A broad-shouldered wolf in metal armour", "A broad-shouldered wolf in bronze-studded armour"),
     ],
     "stage_1-1_out": [
-        (" Long ago it was broken, and eight shards were lost. Until today they were all asleep.", " Until today, it had been asleep for a hundred years."),
+        (" Long ago it was broken, and eight shards were lost. Until today they were all asleep.", " Until today, it had been asleep for fifty years."),
     ],
     "stage_1-3": [
         ("I went out. I took the Weaver. Linden came too. That's all of it.", "I went out. I took the Weaver. The others came because I asked. Blame me."),
