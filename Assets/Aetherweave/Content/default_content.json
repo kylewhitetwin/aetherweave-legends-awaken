@@ -16824,7 +16824,7 @@
     {
      "kind": "Say",
      "speaker": "durgan",
-     "text": "The Pit champion! I've heard of you, little lizard! Three summers! Let's make it four!",
+     "text": "The Pit champion! I've heard of you, little lizard! Three summers! Let's make it four! Loser buys the mead!",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
@@ -18532,7 +18532,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The scribes' house, after dark: bark-paper books, pots of red and black ink, one lamp. An old coati with ink-stained fingers looks up from her writing, and does not smile.",
+     "text": "The scribes' house, after dark: bark-paper books, pots of red and black ink, one lamp. An old kinkajou with ink-stained fingers looks up from her writing, and does not smile.",
      "choices": []
     },
     {

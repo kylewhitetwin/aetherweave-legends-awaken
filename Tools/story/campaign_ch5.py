@@ -190,7 +190,7 @@ stage("5-11", "Gonzalo", 36, 1.0, [], "",
 
 stage("5-12", "Neli's Teacher", 37, 1.0, [], "",
       ("Neli's Teacher", "night", [
-          ("N", "The scribes' house, after dark: bark-paper books, pots of red and black ink, one lamp. An old coati with ink-stained fingers looks up from her writing, and does not smile."),
+          ("N", "The scribes' house, after dark: bark-paper books, pots of red and black ink, one lamp. An old kinkajou with ink-stained fingers looks up from her writing, and does not smile."),
           ("S", "Ix Kanul", None, "Gonzalo. You've brought me northerners."),
           ("S", "Gonzalo", None, "They know Neli."),
           ("N", "The brush stops."),
