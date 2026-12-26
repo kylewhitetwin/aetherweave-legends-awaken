@@ -563,7 +563,7 @@ namespace Aetherweave
                 "O",
                 "Tonatitlan, the chinampas",
                 "Native; champion of the Pit",
-                "Nsaku's turkey, all of it",
+                "The tavern's turkey, all of it",
                 "Maize beer",
                 "The Pit",
                 "Arm-wrestling, floating with just his eyes above the water",
