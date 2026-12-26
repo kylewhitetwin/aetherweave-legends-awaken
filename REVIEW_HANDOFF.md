@@ -81,7 +81,7 @@ Tezca, Bram, Reyn, Tochin, Mazātl, Tlachi, Ollin, Renzo, Lanu, Elden, Cuica, Br
 
 ## Left: 17 heroes (all summoned-only; most need a new origin)
 
-1. Ozric (a helper was pre-reading him when this was written; re-run it)
+1. Ozric (pre-read done: `Tools/story/review_notes/ozric.md`; start with its origin question)
 2. Suamo (id `brannoc`)
 3. Lucien
 4. Noct
