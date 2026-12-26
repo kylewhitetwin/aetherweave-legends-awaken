@@ -1293,7 +1293,26 @@ namespace Aetherweave
             }, () => { if (hold != null) Object.Destroy(hold.gameObject); });
         }
 
-        static IEnumerator Splash(RectTransform o, PullResult r)
+        /// <summary>A hero given as a gift (Lin, the Act 1 gift, 26 Dec): the 5-star splash with the gift's words in place of
+        /// his quote, held until tapped. Plays over everything, then calls done.</summary>
+        public static void Gift(CharacterData c, string note, System.Action done)
+        {
+            if (c == null) { if (done != null) done(); return; }
+            GameRoot.I.StartCoroutine(GiftRoutine(c, note, done));
+        }
+
+        static IEnumerator GiftRoutine(CharacterData c, string note, System.Action done)
+        {
+            var o = GameRoot.I.Overlay("Gift");
+            spoken.Clear();
+            var splash = Splash(o, new PullResult { hero = c, isNew = true }, note);
+            while (splash.MoveNext()) yield return splash.Current;
+            AudioManager.I.FadeVoice();
+            if (o != null) Object.Destroy(o.gameObject);
+            if (done != null) done();
+        }
+
+        static IEnumerator Splash(RectTransform o, PullResult r, string note = null)
         {
             var c = r.hero;
             Color ec = ElementInfo.Color(c.element);
@@ -1301,7 +1320,7 @@ namespace Aetherweave
             UI.Fill(bg.rectTransform);
             bg.raycastTarget = true;
             var g = bg.gameObject.AddComponent<UIGradient>(); g.top = new Color32(14, 12, 10, 255); g.bottom = ec * new Color(0.6f, 0.6f, 0.6f, 1);
-            var art = UI.FadedArt(o, c.portrait, Color.white);
+            var art = UI.FadedArt(o, c.GetPortrait(0), Color.white);
             UI.Place(art.rectTransform, new Vector2(0.3f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(980, 980));
             var txt = UI.Node("Text", o);
             UI.Place(txt, new Vector2(0.72f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(860, 600));
@@ -1313,7 +1332,7 @@ namespace Aetherweave
             var tags = Widgets.Row(txt, 40, 10);
             UI.Tag(tags, ElementInfo.Name(c.element)); UI.Tag(tags, ClassInfo.Name(c.Class)); UI.Tag(tags, c.personality.ToString());
             UI.Tag(tags, r.isNew ? "New hero" : "Duplicate · " + r.dupLabel, r.isNew ? UI.Red : UI.Gold);
-            var q = UI.Text(txt, "“" + c.quote + "”", 30, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Italic); UI.Size(q, -1, 140);
+            var q = note != null ? UI.Text(txt, note, 34, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Bold) : UI.Text(txt, "“" + c.quote + "”", 30, UI.Ink, TextAnchor.UpperLeft, true, FontStyle.Italic); UI.Size(q, -1, 140);
             AudioManager.I.Sfx("reveal5"); Haptics.Big();
             if (VoiceLines.Play(c, "summon")) spoken.Add(c.id);   // his recorded summon line (an intro video has it built in)
             var start = art.rectTransform.anchoredPosition;
@@ -1321,7 +1340,7 @@ namespace Aetherweave
             tapped = false;
             UI.Hit(o, () => tapped = true);
             float t = 0;
-            while (!tapped && t < 6f) { t += Time.unscaledDeltaTime; yield return null; }
+            while (!tapped && (note != null || t < 6f)) { t += Time.unscaledDeltaTime; yield return null; }   // a gift waits for the tap
         }
     }
 

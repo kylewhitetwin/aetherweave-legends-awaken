@@ -353,7 +353,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   var seen=new HashSet<string>(); bool uniq=true; foreach(var ct in Citizens.All){ if(!seen.Add(ct.key)||!seen.Add("n:"+ct.name)) uniq=false; }
   Check(uniq && Citizens.Lines(Citizens.Get("soldier_puma"),false).Length>0,"citizen keys and names are unique and everyone has something to say"); }
 { // recorded voice lines: 13 clips per hero, and the text that plays each one
-  var awaiting=new HashSet<string>{"kemmet","tavi","renzo","hector","nilo","tzayul","breno","lanu","pizo","ollin","ari","xico","cuica","kusi","brannoc"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
+  var awaiting=new HashSet<string>{"kemmet","tavi","renzo","hector","nilo","tzayul","breno","lanu","pizo","ollin","ari","xico","cuica","kusi","brannoc","lin"}; // Lin (26 Dec): not written or recorded yet; script written (Tools/voice/kemmet_lines.md), not recorded yet
   int missing=0; foreach(var id in CH.Keys) if(!awaiting.Contains(id) && !CH[id].unreleased && (string.IsNullOrEmpty(CH[id].formOf) || CH[id].adult)) foreach(var k in VoiceLines.Kinds) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/"+VoiceLines.Path(id,k)+".mp3")) missing++;
   Check(CH.Count>=29 && missing==0 && VoiceLines.Kinds.Length==6,"every hero has his 6 recorded lines ("+CH.Count+" heroes, "+missing+" missing; awaiting recording: "+string.Join(", ",awaiting)+")");
   { int retired=0; foreach(var dir in System.IO.Directory.GetDirectories("Assets/Aetherweave/Resources/Voice/Lines")) foreach(var k in new[]{"morning","afternoon","evening","night","tap3","tap4","hit"}) if(System.IO.File.Exists(dir+"/"+System.IO.Path.GetFileName(dir)+"_"+k+".mp3")) retired++;
@@ -393,7 +393,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Console.WriteLine("best level-40 no ascension ATK "+ma+" DEF "+md);
   Check(ca>ma && cd>md && cs>0,"stat bars have room above a level-40 hero"); }
 { // side profiles: four views for every hero
-  int miss=0; var sidesAwaiting=new HashSet<string>{"tavi","renzo","hector","nilo","tzayul"}; // art not made yet
+  int miss=0; var sidesAwaiting=new HashSet<string>{"tavi","renzo","hector","nilo","tzayul","lin"}; // art not made yet (Lin: Muse is drawing all of his art, 26 Dec)
   foreach(var id in CH.Keys) if(!CH[id].unreleased && !sidesAwaiting.Contains(id)) foreach(var k in new[]{"full_l","full_r","bust_l","bust_r"}) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/Sides/"+id+"_"+k+".png")) miss++;
   Check(miss==0,"every hero has his four side profiles ("+miss+" missing)"); }
 // seals (owner, 21 Dec)
@@ -805,6 +805,19 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(V(qar,"durgan").energy>=du0+15f-0.01f,"Ari r2: every ally starts with 15 more energy");
   ar.energy=cfg.ultimateCost; qar.HeroAct(ar,ActionKind.Ultimate,null);
   var dub=V(qar,"durgan").buffs.Find(b=>b.stat==StatKind.DEF); Check(dub!=null && dub.turns==cfg.buffTurns+2,"Ari r3: All Hands, Full Stroke! lasts 1 turn longer");
+  // Lin Yunshan (26 Dec): 5-star Verdant Striker, the Act 1 gift; Canopy Strike (pounce), Thousand-Leaf Storm (storm, 3 hits of 90% on every enemy)
+  Check(CH["lin"].rarity==5 && CH["lin"].element==Element.Verdant && CH["lin"].Class==Role.DPS && CH["lin"].act2Pool && !CH["lin"].limited && CH["lin"].skill.type==SkillType.Pounce && CH["lin"].ultimate.type==UltimateType.Storm && CH["lin"].ultimate.hits==3 && MilestoneBook.Of("lin")!=null && HeroProfiles.Get("lin").age=="28" && SIG.ContainsKey("lin") && SIG["lin"].id=="sig_lin","Lin: 5-star Verdant Striker with his Storm, milestones, profile and Cloudpine Jian");
+  { var q0=Q(new[]{"lin","durgan"},0,47); var q1=Q(new[]{"lin","durgan"},1,47); var l0=V(q0,"lin"); var l1=V(q1,"lin"); var t0=q0.enemies[0]; var t1=q1.enemies[0];
+    int d0=q0.Preview(l0,ActionKind.Skill,t0).damage[t0], d1=q1.Preview(l1,ActionKind.Skill,t1).damage[t1];
+    Check(Math.Abs(d1/(float)d0-1.3f)<0.02f,"Lin r1: Canopy Strike hits an enemy above 70% HP 30% harder ("+d1+" vs "+d0+")");
+    t1.hp=t1.maxHp*0.5f; int d2=q1.Preview(l1,ActionKind.Skill,t1).damage[t1]; Check(Math.Abs(d2-d0)<=1,"Lin r1: no bonus on an enemy at half HP ("+d2+" vs "+d0+")");
+    var q3=Q(new[]{"lin","durgan"},3,47); var l3=V(q3,"lin"); var lq=V(q0,"lin");
+    lq.energy=lq.ultCost; var ev0=q0.HeroAct(lq,ActionKind.Ultimate,null); l3.energy=l3.ultCost; var ev3=q3.HeroAct(l3,ActionKind.Ultimate,null);
+    var lf0=q0.enemies[1]; var lf3=q3.enemies[1];
+    int lh0=ev0.FindAll(e=>e.type==BattleEventType.Damage&&e.source==lq&&e.target==lf0).Count, lh3=ev3.FindAll(e=>e.type==BattleEventType.Damage&&e.source==l3&&e.target==lf3).Count;
+    Check(lh0==3 && lh3==4,"Lin: Thousand-Leaf Storm hits every enemy 3 times, 4 with milestone 3 ("+lh0+", "+lh3+")");
+    Check(ev3.Exists(e=>e.type==BattleEventType.Trait&&e.source==l3&&e.text==MilestoneBook.Of("lin").passive) && !ev0.Exists(e=>e.type==BattleEventType.Trait&&e.text==MilestoneBook.Of("lin").passive),"Lin r2: One Vow's crit boost comes after Thousand-Leaf Storm");
+    Check(cfg.DescribeUltimate(CH["lin"].ultimate).StartsWith("All enemies take 3 hits of"),"Lin: the Storm's description counts its hits ("+cfg.DescribeUltimate(CH["lin"].ultimate)+")"); }
   // Xico Notchear (24 Dec): 4-star Verdant Duelist; r1 Obsidian Answer -10% DEF, r2 starts in counter stance, r3 one more flourish hit
   Check(CH["xico"].rarity==4 && CH["xico"].element==Element.Verdant && CH["xico"].Class==Role.Vanguard && MilestoneBook.Of("xico")!=null && HeroProfiles.Get("xico").age=="24","Xico: 4-star Verdant Duelist with milestones and profile");
   var qxc=Q(new[]{"xico","durgan"},3,46); var xc=V(qxc,"xico"); qxc.Advance();
@@ -977,8 +990,8 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(Game.Today==realToday,"clock: a clock more than 30 days behind is trusted again");
   SP.latestSeen=ls0;
   Check(SP.staminaUtc,"stamina: the save counts stamina in UTC"); }
-{ var noTrait=new List<string>(); foreach(var c in db.characters) if(c!=null && string.IsNullOrEmpty(c.formOf) && (Farm.TraitOf(c.id)==null || !Farm.Favourite.ContainsKey(Game.Card(c.id)))) noTrait.Add(c.id);
-  Check(noTrait.Count==0,"farm: every hero has a specialty and a favourite dish ("+string.Join(",",noTrait.ToArray())+")"); }
+{ var noTrait=new List<string>(); foreach(var c in db.characters) if(c!=null && string.IsNullOrEmpty(c.formOf) && c.id!="lin" && (Farm.TraitOf(c.id)==null || !Farm.Favourite.ContainsKey(Game.Card(c.id)))) noTrait.Add(c.id);
+  Check(noTrait.Count==0,"farm: every hero has a specialty and a favourite dish (Lin waits for his; "+string.Join(",",noTrait.ToArray())+")"); }
 // Chapter XI (26 Dec): a duel (soloHero) fights one hero alone, a loan if not owned; a split team (excludeTeamOf) rests who fought its pair
 { var SX=Game.Save; var team0=new List<string>(SX.team); int heroes0=SX.heroes.Count; var bramSave=SX.heroes.Find(x=>x.id=="bram"); if(bramSave!=null) SX.heroes.Remove(bramSave);
   var duel=new StageData{id="11-23",level=60,soloHero="bram"}; var dw=new EnemyWave(); dw.enemies.Add(EN["thornboar"]); duel.waves.Add(dw);
@@ -1004,4 +1017,21 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   StageRules.RecordWin(sa,new[]{ownedTeam[1]}); Check(StageRules.LastTeam("11-15").Count==1 && StageRules.Allowed(sb,CH[ownedTeam[0]]) && !StageRules.Allowed(sb,CH[ownedTeam[1]]),"split: the last clear is the one that counts");
   Check(StageRules.Rested(sa).Count==0 && StageRules.TeamProblem(sa)==null,"split: 11-15 itself has no rule");
   SX.stageTeams.RemoveAll(x=>x.id=="11-15"); db.stages.Remove(sa); db.stages.Remove(sb); db.stages.Remove(sc); }
+// Lin Yunshan, the Act 1 gift (owner, 26 Dec): no summon pool holds him in Act 1; clearing 11-30 gives him once, level 1 with his Cloudpine Jian
+{ var SL=Game.Save; bool tm=TestMode.On; TestMode.Set(false); bool had=SL.cleared.Contains(db.act2StartsAfter); SL.cleared.Remove(db.act2StartsAfter);
+  var linS=SL.heroes.Find(x=>x.id=="lin"); if(linS!=null) SL.heroes.Remove(linS); bool gift0=SL.act1Gift; SL.act1Gift=false; int w0=SL.weapons.Count;
+  Check(db.act2StartsAfter=="11-30" && !Game.Act2Started,"Act 2 opens after 11-30");
+  Check(!db.gacha.InStandard(CH["lin"]) && !Gacha.Pool(db,5).Contains(CH["lin"]) && !Shop.SelectorPool().Contains(CH["lin"]) && Gacha.Pool(db,5).Count>0,"Lin: no 5-star pool (standard, off-banner, selector) has him in Act 1");
+  var stdB=new BannerData{id="lin_std",name="Standard"}; var linRng=new System.Random(5); bool pulled=false; var lp=new PitySave{bannerId="lin_test"};
+  int lin5=0; for(int k=0;k<4000&&!pulled;k++){ var r=Gacha.Roll(db,stdB,lp,linRng); if(r.hero!=null&&r.hero.rarity==5) lin5++; if(r.hero!=null&&r.hero.id=="lin") pulled=true; }
+  Check(!pulled && lin5>20,"Lin: 4,000 Act 1 pulls on a standard banner never give him ("+lin5+" other 5-stars)");
+  Check(!Act1Gift.Due && !Act1Gift.Grant() && Game.Owned("lin")==null,"Lin: no gift before 11-30 is cleared");
+  SL.cleared.Add(db.act2StartsAfter);
+  Check(Game.Act2Started && db.gacha.InStandard(CH["lin"]) && Gacha.Pool(db,5).Contains(CH["lin"]),"Lin: in the standard 5-star pool once Act 2 starts");
+  Check(Act1Gift.Due && Act1Gift.Grant() && SL.act1Gift,"Lin: clearing 11-30 gives the gift and sets its save flag");
+  var lh=Game.Owned("lin"); var lw=lh!=null?Weapons.Item(lh.weapon):null;
+  Check(lh!=null && lh.level==1 && lw!=null && lw.id=="sig_lin" && SL.weapons.Count==w0+1,"Lin: he joins at level 1 with his Cloudpine Jian equipped");
+  Check(!Act1Gift.Due && !Act1Gift.Grant() && SL.heroes.FindAll(x=>x.id=="lin").Count==1 && SL.weapons.Count==w0+1,"Lin: the gift comes once per save");
+  Check(Act1Gift.Text=="Lin Yunshan has joined you. A gift for finishing Act 1.","Lin: the reward screen's words");
+  SL.heroes.RemoveAll(x=>x.id=="lin"); SL.weapons.RemoveAll(x=>x.id=="sig_lin"); SL.act1Gift=gift0; if(!had) SL.cleared.Remove(db.act2StartsAfter); if(linS!=null) SL.heroes.Add(linS); TestMode.Set(tm); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

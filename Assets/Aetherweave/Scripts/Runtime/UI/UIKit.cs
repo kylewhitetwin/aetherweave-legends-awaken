@@ -1046,7 +1046,7 @@ namespace Aetherweave
             var rt = Node("Art", parent);
             var raw = rt.gameObject.AddComponent<RawImage>();
             raw.texture = Faded(s);
-            raw.color = tint;
+            raw.color = raw.texture != null ? tint : new Color(0, 0, 0, 0);   // no art yet (Lin, 26 Dec): nothing, not a white box
             raw.raycastTarget = false;
             if (s != null && raw.texture == s.texture && s.texture != null)
             {

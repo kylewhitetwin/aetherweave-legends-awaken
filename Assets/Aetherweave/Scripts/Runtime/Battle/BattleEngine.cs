@@ -690,7 +690,7 @@ namespace Aetherweave
                     break;
                 case SkillType.Pounce:
                     ev.Add(new BattleEvent { type = BattleEventType.Lunge, source = u });
-                    HitT(u, t, p, ev, s.effect);
+                    HitT(u, t, p * MsPounceBonus(u, t), ev, s.effect);
                     foreach (var a in Allies(u)) GainEnergy(a, cfg.pounceTeamEnergy);
                     break;
                 case SkillType.Guard:
@@ -838,8 +838,16 @@ namespace Aetherweave
                     foreach (var f in Spread(u, ActionKind.Ultimate)) { Hit(u, f, p, ev, ul.effect); if (!f.dead) Poison(u, f, ev); }
                     break;
                 case UltimateType.Storm:
-                    foreach (var f in Spread(u, ActionKind.Ultimate)) { Hit(u, f, p, ev, ul.effect); if (!f.dead && rng.NextDouble() < cfg.stormParalyzeChance + u.statusChance) Paralyze(u, f, ev); }
+                {
+                    // Lin's Thousand-Leaf Storm hits every enemy several times (UltimateData.hits); the paralysis roll comes once, after the last hit
+                    int sh = StormHits(u, ul);
+                    foreach (var f in Spread(u, ActionKind.Ultimate))
+                    {
+                        for (int i = 0; i < sh && !f.dead; i++) Hit(u, f, p, ev, ul.effect);
+                        if (!f.dead && rng.NextDouble() < cfg.stormParalyzeChance + u.statusChance) Paralyze(u, f, ev);
+                    }
                     break;
+                }
                 case UltimateType.Stasis:
                     foreach (var f in Spread(u, ActionKind.Ultimate))
                     {
@@ -969,9 +977,12 @@ namespace Aetherweave
                             pv.allies = true; pv.targets.AddRange(Allies(u));
                             break;
                         default:   // Strike, Hex, Pounce, Shock, Hinder, Riposte, Trick
-                            PreviewHit(pv, u, target, p, false);
-                            PreviewHit(pv, u, behind, p * cfg.pierceBehindPower, false);
+                        {
+                            float sp = s.type == SkillType.Pounce ? p * MsPounceBonus(u, target) : p;   // Lin's Canopy Strike on a healthy foe
+                            PreviewHit(pv, u, target, sp, false);
+                            PreviewHit(pv, u, behind, sp * cfg.pierceBehindPower, false);
                             break;
+                        }
                     }
                     break;
                 }
@@ -984,6 +995,7 @@ namespace Aetherweave
                         case UltimateType.Nova: case UltimateType.Eclipse: case UltimateType.Plague:
                         case UltimateType.Storm: case UltimateType.Stasis:
                             foreach (var f in Spread(u, ActionKind.Ultimate)) PreviewHit(pv, u, f, p, false);
+                            if (ul.type == UltimateType.Storm && StormHits(u, ul) > 1) pv.hits = StormHits(u, ul);   // each enemy, this many times
                             break;
                         case UltimateType.Execute:
                             if (target != null)
@@ -1358,7 +1370,7 @@ namespace Aetherweave
             bool weak = ElementInfo.Beats(a.element, t.element);
             bool res = !weak && ElementInfo.Resists(a.element, t.element);
             float em = weak ? cfg.advantageMultiplier : res ? cfg.disadvantageMultiplier : 1f;
-            bool crit = MsForceCrit(a, ev) || forceCrit || rng.NextDouble() < cfg.critChance + a.critRate;
+            bool crit = MsForceCrit(a, ev) || forceCrit || rng.NextDouble() < cfg.critChance + a.critRate + MsCritBonus(a);
             float variance = 1f + (float)(rng.NextDouble() * 2 - 1) * cfg.damageVariance;
             float d = a.Stat(StatKind.ATK) * mult * cfg.defenseConstant / (cfg.defenseConstant + t.Stat(StatKind.DEF)) * em * (crit ? cfg.critMultiplier + a.critDamage : 1f) * variance;
             d *= 1f - t.damageReduction;

@@ -254,5 +254,7 @@ namespace Aetherweave
         public string farmBondDay = "", farmJasperDay = "", staminaDay = "";
         public int staminaUses;
         public bool farmSeen;
+        /// <summary>Lin Yunshan, the gift for finishing Act 1, has been given (Act1Gift; once per save).</summary>
+        public bool act1Gift;
     }
 }

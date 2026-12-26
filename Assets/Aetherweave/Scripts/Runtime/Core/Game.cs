@@ -145,6 +145,7 @@ namespace Aetherweave
             if (FixCostumes()) changed = true;
             if (Farm.AfterLoad(Save)) changed = true;   // Wild Tonics become Atole
             if (Relics.ConvertAll(Save)) changed = true;   // relics overhaul: old relics get a type, +0
+            if (Act1Gift.Grant()) changed = true;   // a save that finished Act 1 without the gift gets Lin now (quietly: no reward screen)
             if (changed) Commit();
         }
 

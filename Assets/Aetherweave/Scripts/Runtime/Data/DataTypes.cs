@@ -320,6 +320,8 @@ namespace Aetherweave
         [Tooltip("Sanctuary only: heals every ally this share of max HP at the start of each of his next regrowTurns turns, in place of the Sanctuary shield (0 = none; Ollin 0.06).")]
         [Range(0f, 1f)] public float regrow;
         public int regrowTurns;
+        [Tooltip("Storm only: how many times every enemy is hit (0 or 1 = once; power is per hit). Lin's Thousand-Leaf Storm: 3.")]
+        public int hits;
         public BattleEffect effect;
         public bool playCutIn = true;
         [TextArea(2, 4)] public string description;

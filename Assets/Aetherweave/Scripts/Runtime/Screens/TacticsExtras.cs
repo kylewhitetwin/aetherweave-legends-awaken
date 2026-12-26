@@ -104,7 +104,7 @@ namespace Aetherweave
             var cell = UI.Node(c.id, deployStrip); cell.sizeDelta = new Vector2(132, 172);
             var ring = UI.Image(cell, new Color(1f, 0.82f, 0.3f, 1f), UI.RoundedSmall, "Ring"); UI.Fill(ring.rectTransform);
             var back = UI.Image(cell, new Color32(36, 28, 24, 255), UI.RoundedSmall, "Back"); UI.Fill(back.rectTransform, 5, 5, 5, 5);
-            var face = UI.Image(cell, Color.white, c.portrait, "Face"); face.preserveAspect = true; face.raycastTarget = false;
+            var face = UI.Image(cell, Color.white, c.GetPortrait(0), "Face"); face.preserveAspect = true; face.raycastTarget = false;
             UI.Fill(face.rectTransform, 9, 40, 9, 9);
             var nm = UI.Text(cell, c.ShortName, 19, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
             UI.Place(nm.rectTransform, new Vector2(0, 0), new Vector2(1, 0), new Vector2(0, 20), new Vector2(-8, 32)); nm.raycastTarget = false;

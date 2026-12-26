@@ -109,6 +109,12 @@ namespace Aetherweave
                 "Riverdrum Cadence also heals each ally for 5% of his max HP.",
                 "At the start of every battle, every ally gains 15 energy.",
                 "All Hands, Full Stroke! lasts 1 turn longer." } } },
+            // Lin Yunshan (owner-approved effects, 26 Dec): the wandering swordsman, 5-star Verdant Striker, the Act 1 gift.
+            // The passive's name, "One Vow", is a placeholder from his quote: the owner hasn't named it yet
+            { "lin", new Entry { passive = "One Vow", text = new[] {
+                "Canopy Strike deals 30% more damage to an enemy above 70% HP.",
+                "After Thousand-Leaf Storm, Lin gains +15% crit rate for 2 turns.",
+                "Thousand-Leaf Storm hits every enemy one more time." } } },
             // Nilo (owner-approved, 23 Dec): the mural painter, 4-star Verdant Specialist
             { "nilo", new Entry { passive = "Fresh Coat", text = new[] {
                 "Wet Paint also cuts the ATK of each enemy it hits by 10% for 2 turns.",

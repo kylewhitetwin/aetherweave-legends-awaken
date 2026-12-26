@@ -272,7 +272,7 @@ namespace Aetherweave
                 var row = UI.Panel(content, st == goTarget ? UI.Panel2 : UI.PanelColor, false);
                 UI.Trim(row, st == goTarget ? UI.GoldBright : UI.Sandstone, true);
                 UI.Size(row, -1, 84);
-                var face = UI.Image(row.transform, Color.white, st.c.portrait, "Face"); face.preserveAspect = true; face.raycastTarget = false;
+                var face = UI.Image(row.transform, Color.white, st.c.GetPortrait(0), "Face"); face.preserveAspect = true; face.raycastTarget = false;
                 UI.Place(face.rectTransform, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(12, 0), new Vector2(66, 66));
                 var dist = Mathf.RoundToInt(new Vector2(st.root.position.x - pp.x, st.root.position.z - pp.z).magnitude);
                 var nm = UI.Text(row.transform, st.c.ShortName + (HasNew(st.c) ? "   <size=17><color=#ff8a9a><b>new</b></color></size>" : ""), 25, UI.Ink, TextAnchor.LowerLeft, false, FontStyle.Bold);

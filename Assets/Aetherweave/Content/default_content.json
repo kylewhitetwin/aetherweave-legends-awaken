@@ -1591,6 +1591,42 @@
    "costumes": []
   },
   {
+   "id": "lin",
+   "name": "Lin Yunshan",
+   "title": "Sword of the Cloud Forest",
+   "rarity": 5,
+   "element": "verdant",
+   "role": "DPS",
+   "weapon": "Cloudpine Jian",
+   "personality": "Stoic",
+   "quote": "A wandering swordsman who keeps one vow: never again to draw his blade for a lord.",
+   "skillName": "Canopy Strike",
+   "skillType": "pounce",
+   "ultName": "Thousand-Leaf Storm",
+   "ultType": "storm",
+   "ultHits": 3,
+   "ultPower": 0.9,
+   "limited": false,
+   "act2Pool": true,
+   "voicePitch": 0.82,
+   "tapLines": [
+    "I don't take orders. I take watches. ...I'll take yours.",
+    "In my mountains the clouds sit in the trees. Here the sun does. I'm still deciding which I prefer.",
+    "A sword is a promise you can hold. I've broken one before. Not again.",
+    "You ask a lot of questions, Weaver. ...Good. Ask the next one slower."
+   ],
+   "greetings": [
+    "Dawn. The best hour for sword forms. The second best for tea.",
+    "The heat makes the forest quiet. I like the forest quiet.",
+    "Evening. Rain's coming. I can smell it in the leaves.",
+    "Still awake? Then sit. The branch is wide enough for two."
+   ],
+   "outfit": "#1f5e3b",
+   "outfit2": "#c9a227",
+   "reach": "Melee",
+   "costumes": []
+  },
+  {
    "id": "xico",
    "name": "Xico Notchear",
    "title": "War Captain of the Maizecrown",
@@ -36762,6 +36798,30 @@
    "desc": "Ari's great carved steering oar.",
    "pool": false,
    "icon": "wpn_sig_ari"
+  },
+  {
+   "id": "sig_lin",
+   "name": "Cloudpine Jian",
+   "rarity": 5,
+   "type": "Blade",
+   "atk": 64,
+   "mods": [
+    {
+     "kind": "CritRate",
+     "value": 0.1
+    },
+    {
+     "kind": "CritDamage",
+     "value": 0.25
+    }
+   ],
+   "owner": "lin",
+   "cls": "DPS",
+   "any": false,
+   "bestFor": "Best for Lin Yunshan: crit rate and crit damage make every falling leaf of his Thousand-Leaf Storm count.",
+   "desc": "A plain straight sword with a guard of green jade shaped like pine needles. He has never let anyone else hold it.",
+   "pool": false,
+   "icon": "wpn_sig_lin"
   },
   {
    "id": "sig_xico",

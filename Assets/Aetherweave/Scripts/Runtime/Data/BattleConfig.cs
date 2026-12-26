@@ -575,7 +575,7 @@ namespace Aetherweave
                 case UltimateType.Sanctuary: if (u.regrow > 0f) return "Heals every ally for " + Pct(p) + " max HP." + RegrowText(u.regrow * UltimateCostPower(u), u.regrowTurns) + cost; return "Heals every ally for " + Pct(p) + " max HP and shields " + Pct(sanctuaryShield) + "." + cost;
                 case UltimateType.Bulwark: return (u.strike > 0 ? "Strikes one enemy for " + Pct(u.strike * UltimateCostPower(u)) + " ATK, then shields" : "Shields") + " every ally for " + Pct(p) + " of this hero's max HP and taunts." + cost;
                 case UltimateType.Plague: return "All enemies take " + Pct(p) + " ATK and are poisoned for " + poisonTurns + " turns." + cost;
-                case UltimateType.Storm: return "All enemies take " + Pct(p) + " ATK, with a " + Pct(stormParalyzeChance) + " chance each to be paralyzed for " + paralyzeTurns + " turns." + cost;
+                case UltimateType.Storm: return "All enemies take " + (u.hits > 1 ? u.hits + " hits of " + Pct(p) + " ATK each" : Pct(p) + " ATK") + ", with a " + Pct(stormParalyzeChance) + " chance each to be paralyzed for " + paralyzeTurns + " turns." + cost;
                 case UltimateType.Stasis: return "All enemies take " + Pct(p) + " ATK, lose " + Pct(slowAmount) + " SPD and are pushed to the back of the turn order." + cost;
                 case UltimateType.Anthem: return "Party ATK +" + Pct(p) + " and DEF +" + Pct(anthemDefUp) + " for " + (buffTurns + 1) + " turns, +" + anthemEnergy + " energy for allies, and a 10% heal." + cost;
                 case UltimateType.Gambit: return "Reads the fight: a big party heal and shields when the team is hurt, a poisoning sweep against crowds, or a crushing paralyzing blow against a lone foe." + cost;

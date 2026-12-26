@@ -174,9 +174,12 @@ namespace Aetherweave
                 if (first) { Game.Save.cleared.Add(s.id); Game.Save.gems += Game.DB.battle.firstClearGems; }
                 // Garrick's blades (3-17, owner 26 Dec): Fang Crystals for one forge pull
                 if (first && s.id == "3-17") { Game.Save.fangCrystals += Mathf.Max(1, Game.DB.gacha.weaponCost); GameRoot.I.Toast("Garrick's gift: Fang Crystals +" + Mathf.Max(1, Game.DB.gacha.weaponCost)); }
+                // the end of Act 1 (11-30, owner 26 Dec): Lin Yunshan joins, and his reward screen follows the story's title card
+                bool gift = first && Act1Gift.Grant();
                 Game.SetStars(s.id, 3);
                 Game.Commit();
                 System.Action back = () => GameRoot.I.Navigate(Return3DFor == ScreenId.Campaign && Return3D != ScreenId.Campaign ? Return3D : ScreenId.Campaign);
+                if (gift) { var toCampaign = back; back = () => GachaSequence.Gift(Game.DB.Character(Act1Gift.HeroId), Act1Gift.Text, toCampaign); }
                 if (first && s.outroScene != null) GameRoot.I.Story.Play(s.outroScene, back, -1, null, "Stage " + s.id);
                 else back();
             };

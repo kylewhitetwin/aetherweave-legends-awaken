@@ -98,6 +98,8 @@ namespace Aetherweave
         public bool inGachaPool = true;
         [Tooltip("Limited heroes only appear as the featured hero of a limited banner.")]
         public bool limited;
+        [Tooltip("A standard-banner hero who joins the summon pools only once Act 2 has started (Game.Act2Started): Lin Yunshan, the Act 1 gift.")]
+        public bool act2Pool;
 
         public int CostumeCount { get { return 1 + costumes.Count; } }
 
@@ -134,7 +136,8 @@ namespace Aetherweave
             return k == null ? null : k.portrait != null ? k.portrait : k.idPortrait;
         }
 
-        public Sprite GetPortrait(int costume) { return CostumePortrait(costume) ?? portrait; }
+        /// <summary>His menu portrait in a costume; the code-made stand-in (ArtPlaceholder) while his art isn't in yet (Lin, 26 Dec).</summary>
+        public Sprite GetPortrait(int costume) { var s = CostumePortrait(costume) ?? portrait; return s != null ? s : ArtPlaceholder.Sprite; }
 
         public Color GetTint(int costume)
         {
@@ -142,7 +145,8 @@ namespace Aetherweave
             return k != null && CostumePortrait(costume) == null ? k.tint : Color.white;
         }
 
-        public Sprite GetBattleSprite(int costume) { return CostumePortrait(costume) ?? (battleSprite != null ? battleSprite : portrait); }
+        /// <summary>His art in battle; a hero whose art isn't in yet (Lin, 26 Dec) shows the code-made stand-in (ArtPlaceholder).</summary>
+        public Sprite GetBattleSprite(int costume) { var s = CostumePortrait(costume) ?? (battleSprite != null ? battleSprite : portrait); return s != null ? s : ArtPlaceholder.Sprite; }
 
         /// <summary>The full-body art in a costume (cut out, transparent); the default outfit's neutral full body for 0 or a costume without one.</summary>
         public Sprite Body(int costume)

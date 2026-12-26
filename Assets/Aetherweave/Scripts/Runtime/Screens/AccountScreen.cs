@@ -210,7 +210,7 @@ namespace Aetherweave
             var mask = UI.Image(inner.transform, Color.white, UI.Circle, "Mask");
             UI.Fill(mask.rectTransform, 4, 4, 4, 4);
             mask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
-            if (c != null) { var av = UI.Image(mask.transform, Color.white, c.portrait, "Avatar"); UI.Fill(av.rectTransform, -10, -24, -10, 4); }
+            if (c != null) { var av = UI.Image(mask.transform, Color.white, c.GetPortrait(0), "Avatar"); UI.Fill(av.rectTransform, -10, -24, -10, 4); }
             var ring = UI.Image(outer.transform, new Color(1, 1, 1, 0.5f), UI.Ring, "Ring");
             UI.Fill(ring.rectTransform, -6, -6, -6, -6);
             ring.color = new Color(fc.r, fc.g, fc.b, 0.7f);

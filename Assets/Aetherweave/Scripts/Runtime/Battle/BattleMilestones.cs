@@ -262,6 +262,7 @@ namespace Aetherweave
                 foreach (var f in Foes(u)) if (f.poisonTurns > 0) AddBuff(f, StatKind.DEF, -0.2f, ev, 2);
             if (M(u, "durgan", 3) && u.ultDamage > 0) Heal(u, u, u.ultDamage * 0.1f, ev, null);
             if (M(u, "tezca_prince", 3)) foreach (var a in Allies(u)) AddBuff(a, StatKind.SPD, 0.1f, ev, 2);   // Morning Rally: +10% SPD
+            if (M(u, "lin", 2)) { Count("linCrit", u, 2, true); Count("linCritAt", u, stamp, true); Pop(u, MilestoneBook.Of("lin").passive, ev); }   // Lin, One Vow: +15% crit rate for his next 2 turns
             var first = hitLog.Count > 0 ? hitLog[0] : null;
             if (M(u, "kael", 3) && first != null && !first.dead) while (first.burnStacks < 3) { int b0 = first.burnStacks; Burn(u, first, ev); if (first.burnStacks == b0) break; }
             if (M(u, "rowan", 3) || M(u, "corin", 3)) LiftSeals(u, ev);   // Linden's Bloom, Corin's Kindled Mercy
@@ -305,6 +306,13 @@ namespace Aetherweave
         int MsFireKissTurns(BattleUnit u) { return M(u, "cuica", 2) ? 1 : 0; }
         // Cuica, Every Eye on Me: each Burn from a Fire-kissed attack gives him 5 energy (r3)
         void MsFireKissBurn(BattleUnit u, List<BattleEvent> ev) { if (u != null && !u.dead && M(u, "cuica", 3)) GainEnergy(u, 5f); }
+
+        // Lin Yunshan (owner-approved 26 Dec): Canopy Strike +30% on an enemy above 70% HP (r1); +15% crit rate for 2 turns
+        // after Thousand-Leaf Storm (r2, the passive); the Storm hits every enemy once more (r3)
+        float MsPounceBonus(BattleUnit u, BattleUnit t) { return M(u, "lin", 1) && t != null && !t.dead && t.HpRatio > 0.7f ? 1.3f : 1f; }
+        float MsCritBonus(BattleUnit a) { return a != null && a.isHero && M(a, "lin", 2) && Get("linCrit", a) > 0 ? 0.15f : 0f; }
+        /// <summary>How many times a Storm ultimate hits each enemy: once, or UltimateData.hits (Lin 3), plus Lin's milestone 3.</summary>
+        int StormHits(BattleUnit u, UltimateData ul) { int n = Mathf.Max(1, ul != null ? ul.hits : 0); if (M(u, "lin", 3)) n++; return n; }
 
         int MsAnthemTurns(BattleUnit u) { return M(u, "tezca", 3) || M(u, "lumen", 3) || M(u, "tzayul", 3) || M(u, "ari", 3) ? 1 : 0; }   // Pip's is a heavy blow now (23 Dec)
         float MsAnthemHeal(BattleUnit u) { return M(u, "toma", 3) ? 0.2f : 0.1f; }    // Festival of Lights heals 20%
@@ -503,6 +511,7 @@ namespace Aetherweave
             if (u.markTurns > 0 && u.markStamp != stamp) u.markTurns--;
             if (u.thornsTurns > 0 && u.thornsStamp != stamp) u.thornsTurns--;
             if (u.isHero && Get("guard", u) > 0 && Get("guardAt", u) != stamp) Count("guard", u, -1);   // not on the turn it was given
+            if (u.isHero && Get("linCrit", u) > 0 && Get("linCritAt", u) != stamp) Count("linCrit", u, -1);   // Lin's crit lasts 2 of his turns after the Storm
             PxEndTurn(u);
         }
 
