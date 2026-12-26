@@ -775,8 +775,8 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   // Reyn
   var qr=Q(new[]{"reyn"},3,36); var rn=V(qr,"reyn"); rn.cooldown=0; qr.HeroAct(rn,ActionKind.Skill,qr.enemies[0]); Check(qr.enemies.Exists(x=>x.buffs.Exists(b=>b.stat==StatKind.DEF&&Math.Abs(b.value+0.15f)<0.001f)),"Reyn r1: Pinning Shot cuts DEF 15%");
   rn.energy=cfg.ultimateCost; qr.HeroAct(rn,ActionKind.Ultimate,null); Check(qr.enemies.TrueForAll(x=>x.buffs.Exists(b=>b.stat==StatKind.ATK&&Math.Abs(b.value+0.15f)<0.001f)),"Reyn r3: enemies deal 15% less damage");
-  // Finn
-  var qf=Q(new[]{"finn"},3,37); var fn=V(qf,"finn"); fn.cooldown=0; qf.HeroAct(fn,ActionKind.Skill,qf.enemies[0]); Check(qf.enemies.Exists(x=>x.poisonTurns==2),"Finn r1: Bite Down poisons for 2 turns");
+  // Xook
+  var qf=Q(new[]{"finn"},3,37); var fn=V(qf,"finn"); fn.cooldown=0; qf.HeroAct(fn,ActionKind.Skill,qf.enemies[0]); Check(qf.enemies.Exists(x=>x.poisonTurns==2),"Xook r1: Bite Down poisons for 2 turns");
   // Jasper
   var qj=Q(new[]{"jasper","durgan"},3,38); var js3=V(qj,"jasper"); foreach(var h in qj.heroes) h.energy=0; js3.cooldown=0; qj.HeroAct(js3,ActionKind.Skill,null);
   Check(V(qj,"durgan").energy>=10f && js3.cooldown==cfg.SkillCooldown(js3.hero.skill)-1,"Jasper r1 and r2: party energy, Skill back 1 turn sooner");

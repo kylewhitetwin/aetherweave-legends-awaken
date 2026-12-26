@@ -69,7 +69,7 @@ namespace Aetherweave
             if (MatchSpot(id, out sp)) return true;   // today's match at the Great Ball Court
             if (BathSpot(id, out sp)) return true;   // his bath visit today (LodgeCityBaths)
             int hour = DateTime.Now.Hour;
-            // Kanek at home in the morning (8:00 to 10:59); Finn fishing off the end of the dock (5:00 to 8:59)
+            // Kanek at home in the morning (8:00 to 10:59); Xook fishing off the end of the dock (5:00 to 8:59)
             if (id == "ollin" && HeroCityHours.IsOut(id)) { sp = new SpotDef(10.4f, Upper, 27.6f, 270f, 0.4f); return true; }   // his steward's room
             if (id == "kusi" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-131.6f, 0f, -15.6f, 270f, 0.6f); return true; }   // Kusi stretching at the West Gate at dawn
             if (id == "marrek" && HeroCityHours.IsOut(id)) { sp = new SpotDef(74.6f, 0f, 97.4f, 180f, 0.4f); return true; }

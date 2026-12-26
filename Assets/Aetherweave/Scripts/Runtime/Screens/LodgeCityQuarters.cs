@@ -971,7 +971,7 @@ namespace Aetherweave
             }
             Brazier(live, sh + new Vector3(-2.4f, 0f, -1.2f), 1.0f);
             LookAt("Look at the lake shrine", new Vector3(98f, 0f, 131.2f), "Chalchiuhtlicue, she of the jade skirt, keeper of lakes and rivers. Every fisher leaves her the first fish of the morning, and the gulls take it by the second.");
-            LookAt("Look at the dock", new Vector3(98f, 0f, 125f), "Planks worn silver by feet and weather. Initials are carved into nearly every post, some so old the letters have gone soft.");
+            LookAt("Look at the dock", new Vector3(98f, 0f, 125f), "Planks worn silver by feet and weather. Fishers' marks are carved into nearly every post: a fish, a hook, a heron, some worn so soft you can only feel them.");
             LookAt("Look at the pyramid", new Vector3(87f, 0f, 78f), "The quarter's own pyramid, its steps green with lake damp. On the first day of the fishing season the whole quarter climbs it at dawn to watch the boats go out.");
             // the plaza: nets drying on frames, a fish-cleaning table, a water jar, benches, the map board
             for (int k = 0; k < 3; k++)

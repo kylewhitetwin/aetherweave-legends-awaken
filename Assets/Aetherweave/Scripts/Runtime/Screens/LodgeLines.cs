@@ -420,10 +420,10 @@ namespace Aetherweave
             L(Emotion.Embarrassed, "I'm thinking of building a boat. A legal one. With the harbour master's mark and everything. Don't laugh."),
         };
 
-        /// <summary>Finn fishing off the fishers' dock (dawn and early morning). Approved by the owner 20 Dec.</summary>
+        /// <summary>Xook fishing off the fishers' dock (dawn and early morning). Approved by the owner 20 Dec.</summary>
         [NoAutoStaticsCleanup] public static readonly Line[] FinnDock =
         {
-            L(Emotion.Happy, "Weaver! Sit, sit. Mind the bucket. That's breakfast. And lunch, if he keeps biting."),
+            L(Emotion.Happy, "Weaver! Sit, sit. Mind the basket. That's breakfast. And lunch, if he keeps biting."),
             L(Emotion.Neutral, "Lake fish are lazy. Reef fish fight. I miss the fight. Don't miss anything else about the reef."),
             L(Emotion.Serious, "The old fishers leave their first catch at the shrine. I do it too now. Feels right."),
             L(Emotion.Embarrassed, "Don't tell anyone a shark fishes. It's embarrassing for everybody."),

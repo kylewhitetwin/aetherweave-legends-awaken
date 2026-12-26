@@ -73,13 +73,13 @@ namespace Aetherweave.EditorTools
             else if (i == 3)
             {
                 p.id = "pearltide"; p.name = "The Pearl Tide"; p.subtitle = "Aurelian's Lost Ship"; p.hero = "aurelian"; p.currency = "Moon Pearl"; p.miniGame = "Pearl Dive"; p.costume = "aurelian/aztec-sea-emperor";
-                p.desc = "The lowest tide in a hundred years lays bare a wreck on the reef: a ship from another world, flying the lilies of Aurelian's house, pulled through by the Sunwheel on the night it took him. Finn's old crew means to strip it before the water returns. Race them through the wreck, gather Moon Pearls and help Aurelian find his father's last letter.";
+                p.desc = "The lowest tide in a hundred years lays bare a wreck on the reef: a ship from another world, flying the lilies of Aurelian's house, pulled through by the Sunwheel on the night it took him. Xook's old crew means to strip it before the water returns. Race them through the wreck, gather Moon Pearls and help Aurelian find his father's last letter.";
                 p.background = "sky"; p.trialBackground = "depths"; p.finalTrial = 43;
                 p.monsters = new List<string> { "reefjaw", "gloommoth", "tidebreaker", "stormdrake", "silk_sentinel", "loomwyrm" };
-                p.battles = new[] { "Low Water", "The Bare Reef", "Wreckers' Beach", "The Coral Gate", "Finn's Old Flag", "The Flooded Stair", "The Flooded Hold", "The Singing Well", "The Strongroom", "Turning Tide", "The Captain's Offer", "The King's Cabin" };
+                p.battles = new[] { "Low Water", "The Bare Reef", "Wreckers' Beach", "The Coral Gate", "Xook's Old Flag", "The Flooded Stair", "The Flooded Hold", "The Singing Well", "The Strongroom", "Turning Tide", "The Captain's Offer", "The King's Cabin" };
                 p.trials = new[] { "Trial of the Reef", "Trial of the Crew", "Trial of the Deep" };
-                p.sceneTitles = new[] { "The Sea Goes Out", "An Old Flag", "The Empty Court", "Finn Chooses", "Before the Water Returns" };
-                p.sceneBeats = new[] { "The tide falls and a lost roof rises. Aurelian knows it.", "The raiders fly the flag Finn once sailed under.", "Aurelian finds the court empty, and wonders what he is prince of.", "His old captain offers Finn his place back. He stands with Aurelian.", "Aurelian hears his people's song in the well, and leaves the crown where it lies." };
+                p.sceneTitles = new[] { "The Sea Goes Out", "An Old Flag", "The Empty Court", "Xook Chooses", "Before the Water Returns" };
+                p.sceneBeats = new[] { "The tide falls and a lost roof rises. Aurelian knows it.", "The raiders fly the flag Xook once sailed under.", "Aurelian finds the court empty, and wonders what he is prince of.", "His old captain offers Xook his place back. He stands with Aurelian.", "Aurelian hears his people's song in the well, and leaves the crown where it lies." };
             }
             else if (i == 4)
             {
@@ -96,7 +96,7 @@ namespace Aetherweave.EditorTools
                 p.sceneTitles = new[] { "All Aboard!", "Too Many Captains", "Where He Got the Map", "The Captain's Vote", "The Best Haul He Ever Made" };
                 p.sceneBeats = new[] {
                     "Kanek strides into the lodge dressed as an admiral, slaps down a treasure map and hands out hats. Tochin gets the smallest one and salutes.",
-                    "Kanek, Finn and Aurelian all think they're in charge. Then a ship with no flag comes out of the fog, after the same treasure.",
+                    "Kanek, Xook and Aurelian all think they're in charge. Then a ship with no flag comes out of the fog, after the same treasure.",
                     "The map is in his father's handwriting. The treasure is the ship his father sank with. Kanek has known since the start, and he stops smiling.",
                     "He offers to turn back. The crew holds a vote. Every hat comes off for Captain Kanek, even Durgan's.",
                     "Kanek beats the ghost captain, who wears his own grin. In the wreck he gives away the gold and keeps one small thing: a toy boat with his name carved on it." };
@@ -253,7 +253,7 @@ namespace Aetherweave.EditorTools
             return w;
         }
 
-        /// <summary>A costume for the store: "finn/pirate-captain" is sold as "Pirate Captain", for Finn.</summary>
+        /// <summary>A costume for the store: "finn/pirate-captain" is sold as "Pirate Captain", for Xook.</summary>
         static ContentGenerator.JShopItem Outfit(string id, string key, int price)
         {
             int cut = key.IndexOf('/');

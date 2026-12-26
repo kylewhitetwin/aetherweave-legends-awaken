@@ -1032,12 +1032,12 @@
   },
   {
    "id": "finn",
-   "name": "Finn Saltjaw",
+   "name": "Xook Chak",
    "title": "Reef Raider",
    "rarity": 3,
    "element": "tide",
    "role": "Vanguard",
-   "weapon": "Cutlass",
+   "weapon": "Tooth-Blade",
    "personality": "Fierce",
    "quote": "All teeth, all swagger, all the time.",
    "skillName": "Bite Down",
@@ -1063,13 +1063,13 @@
     },
     {
      "id": "pirate-captain",
-     "name": "Pirate Captain"
+     "name": "Reef Captain"
     }
    ],
    "greetings": [
     "Morning! Already swam the whole west canal. Race you tomorrow?",
     "Afternoon! Too hot on land. I'm going back in the water. Coming?",
-    "Evening! Nsaku's frying fish. I can smell it from the canal.",
+    "Evening! The tavern's frying fish. I can smell it from the canal.",
     "Can't sleep? Me neither. Night swim?"
    ]
   },
@@ -11891,12 +11891,12 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Finn grins at you from the shallows, all teeth."
+     "text": "Xook grins at you from the canal, all teeth."
     },
     {
      "kind": "Say",
      "speaker": "finn",
-     "text": "Weaver! Come swim! Water's perfect! Mostly sharks, but they're friendly!"
+     "text": "Weaver! Come swim! Water's perfect! Mostly fish, but they're friendly!"
     },
     {
      "kind": "Say",
@@ -11910,7 +11910,7 @@
      "choices": [
       {
        "text": "I'll swim with you.",
-       "reply": "Ha! Brave! I like brave! Don't splash too much, it attracts my cousins."
+       "reply": "Ha! Brave! I like brave! Don't splash too much, it scares the fish."
       },
       {
        "text": "I'll stay on land, thanks.",
@@ -11921,7 +11921,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He flops onto the sand beside you, dripping."
+     "text": "He hauls himself onto the canal steps beside you, dripping."
     },
     {
      "kind": "Say",
@@ -11940,17 +11940,17 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Finn is quiet for once, staring at the dark sea."
+     "text": "Xook is quiet for once, sitting on the dock and staring out at the dark lake."
     },
     {
      "kind": "Say",
      "speaker": "finn",
-     "text": "My crew's still out there. The Reef Raiders. I left 'em."
+     "text": "My crew's still out there, down on the reef coast. The Reef Raiders. I left 'em."
     },
     {
      "kind": "Say",
      "speaker": "finn",
-     "text": "Got tired of raiding just to raid. Wanted to bite something that mattered."
+     "text": "We hit a family's canoe one night. I couldn't. I've never told anyone the rest."
     },
     {
      "kind": "Choice",
@@ -11970,7 +11970,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He picks up a shell and hands it to you."
+     "text": "He fishes a little snail shell out of the shallows and hands it to you."
     },
     {
      "kind": "Say",
@@ -11989,7 +11989,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Finn sits on the dock, feet in the water, unusually calm."
+     "text": "Xook sits on the dock, feet in the water, unusually calm."
     },
     {
      "kind": "Say",
@@ -12012,7 +12012,7 @@
       },
       {
        "text": "You're still all teeth.",
-       "reply": "HA! You bet I am. Soft teeth, though. For you."
+       "reply": "HA! You bet I am. Soft teeth, though. Crew teeth."
       }
      ]
     },
@@ -37674,7 +37674,7 @@
   },
   {
    "id": "sig_finn",
-   "name": "Saltjaw Cutlass",
+   "name": "Saltjaw Tooth-Blade",
    "rarity": 3,
    "type": "Blade",
    "atk": 32,
@@ -37691,8 +37691,8 @@
    "owner": "finn",
    "cls": "Vanguard",
    "any": false,
-   "bestFor": "Best for Finn: crit and speed for a swashbuckler who counters every bite.",
-   "desc": "Finn's signature cutlass.",
+   "bestFor": "Best for Xook: crit and speed for a raider who counters every bite.",
+   "desc": "Xook's signature tooth-blade: hardwood edged with shark teeth.",
    "pool": true,
    "icon": "wpn_sig_finn"
   },
