@@ -159,7 +159,7 @@ namespace Aetherweave
                 "Pickpocket gives the party 10 energy.",
                 "His Skill comes back 1 turn sooner.",
                 "Smoke and Mirrors also makes the party take 15% less damage for 1 turn." } } },
-            { "ozric", new Entry { passive = "Teacup Hexes", text = new[] {
+            { "ozric", new Entry { passive = "Gourd-Cup Hexes", text = new[] {
                 "Swamp Hex also poisons the target for 2 turns.",
                 "His debuffs last 1 turn longer.",
                 "Bog Curse also cuts every enemy's DEF by 20% for 2 turns." } } },

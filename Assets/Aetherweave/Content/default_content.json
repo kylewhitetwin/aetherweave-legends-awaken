@@ -1120,14 +1120,14 @@
   },
   {
    "id": "ozric",
-   "name": "Ozric Fen",
-   "title": "Swamp Hexer",
+   "name": "Acoatl Tolin",
+   "title": "Marsh Curer",
    "rarity": 3,
    "element": "arcane",
    "role": "Controller",
    "weapon": "Bog Totem",
    "personality": "Brooding",
-   "quote": "Brews hexes in a teacup and serves them with a smile.",
+   "quote": "Two gourd cups. One's a hex. He'll tell you which. Eventually.",
    "skillName": "Swamp Hex",
    "skillType": "hinder",
    "ultName": "Bog Curse",
@@ -1135,7 +1135,7 @@
    "limited": false,
    "voicePitch": 0.8387096774193549,
    "tapLines": [
-    "Tea? Hex-free. Probably.",
+    "A brew? Hex-free. Probably.",
     "The bog remembers everything. So do I.",
     "A curse is just a promise with bad manners.",
     "Swamp magic is slow. So am I. On purpose."
@@ -12179,23 +12179,23 @@
    "id": "ozric_ep1",
    "owner": "ozric",
    "episode": 0,
-   "title": "Teacup Hexes",
+   "title": "Two Cups",
    "background": "camp",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Ozric is stirring a teacup that bubbles slightly green."
+     "text": "Acoatl is stirring a gourd cup that bubbles slightly green. There's a second cup beside it."
     },
     {
      "kind": "Say",
      "speaker": "ozric",
-     "text": "Ah, Weaver. Tea? This one's for you. That one's for our enemies."
+     "text": "You're the Weaver. Hm. I expected someone taller."
     },
     {
      "kind": "Say",
      "speaker": "ozric",
-     "text": "Please don't mix them up. I did once. Long week."
+     "text": "One of these is a hex. The other's only a brew. I've stopped keeping track of which."
     },
     {
      "kind": "Choice",
@@ -12204,23 +12204,23 @@
      "choices": [
       {
        "text": "I'll trust you.",
-       "reply": "Trust a hexer? Bold. Well placed, though. Here."
+       "reply": "Trust a hexer you've just met? That's either brave or very stupid. Here."
       },
       {
        "text": "Which one is which?",
-       "reply": "Green bubbles: hex. Green leaves: tea. Mostly reliable."
+       "reply": "Sensible question. Green bubbles, hex. Green leaves, brew. Mostly."
       }
      ]
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The tea is excellent. Nothing happens to you. You think."
+     "text": "It's excellent. Nothing happens to you. You think."
     },
     {
      "kind": "Say",
      "speaker": "ozric",
-     "text": "See? Hex-free. Probably. Let me know if you start croaking."
+     "text": "If you start croaking, don't come to me. I'm busy."
     }
    ]
   },
@@ -12228,23 +12228,23 @@
    "id": "ozric_ep2",
    "owner": "ozric",
    "episode": 1,
-   "title": "The Bog Remembers",
+   "title": "The Marsh Remembers",
    "background": "night",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Ozric is crouched by a dark pool, listening."
+     "text": "Acoatl is crouched at the edge of the reeds, listening to the water."
     },
     {
      "kind": "Say",
      "speaker": "ozric",
-     "text": "The bog keeps everything that falls into it. Leaves, bones, stories."
+     "text": "A marsh keeps everything that falls into it. Leaves, bones, stories."
     },
     {
      "kind": "Say",
      "speaker": "ozric",
-     "text": "I came from here. The bog raised me, in a way."
+     "text": "The one I come from raised me, in a way. It's the same lake. If you're quiet, you can hear it from here."
     },
     {
      "kind": "Choice",
@@ -12253,23 +12253,23 @@
      "choices": [
       {
        "text": "What does it remember about you?",
-       "reply": "That I was small and scared. It remembers that I grew up anyway."
+       "reply": "That I was small and scared. And that I grew up anyway."
       },
       {
        "text": "Is that why you hex?",
-       "reply": "I hex to protect. The bog taught me teeth are for defence."
+       "reply": "I hex to keep people safe. The marsh taught me that. Teeth are for defence."
       }
      ]
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He drops a smooth stone into the water."
+     "text": "He holds out a smooth stone, without looking at you."
     },
     {
      "kind": "Say",
      "speaker": "ozric",
-     "text": "Now it remembers you too. You're part of the story."
+     "text": "Go on. Drop it in. ...There. Now it remembers you too. Don't make it regret that."
     }
    ]
   },
@@ -12283,17 +12283,17 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Ozric presents a tiny cloth charm, slightly lopsided."
+     "text": "Acoatl holds out a tiny cloth charm, slightly lopsided."
     },
     {
      "kind": "Say",
      "speaker": "ozric",
-     "text": "I made you a curse."
+     "text": "I made you a curse. A good one. Don't make a face."
     },
     {
      "kind": "Say",
      "speaker": "ozric",
-     "text": "A good one. Anyone who hurts you will trip on every stair for a year."
+     "text": "Anyone who means you harm will trip on every stair for a year. In this city, that's a lot of stairs."
     },
     {
      "kind": "Choice",
@@ -12301,12 +12301,12 @@
      "text": "",
      "choices": [
       {
-       "text": "That's... sweet?",
-       "reply": "It is! A curse is a promise. This one promises you're protected."
+       "text": "That's... kind of you?",
+       "reply": "It's practical. If you get hurt, who'll drink my mistakes?"
       },
       {
        "text": "Is it safe for me?",
-       "reply": "Perfectly. It only bites strangers. It likes you. I told it to."
+       "reply": "Perfectly. It only bites strangers. I told it you weren't one."
       }
      ]
     },
@@ -12318,7 +12318,7 @@
     {
      "kind": "Say",
      "speaker": "ozric",
-     "text": "There. Now you're hexed. Lovingly."
+     "text": "There. Now you're hexed. You're welcome."
     }
    ]
   },
@@ -37726,7 +37726,7 @@
   },
   {
    "id": "sig_ozric",
-   "name": "Fen Bog Totem",
+   "name": "Tolin Bog Totem",
    "rarity": 3,
    "type": "Staff",
    "atk": 28,
@@ -37743,8 +37743,8 @@
    "owner": "ozric",
    "cls": "Controller",
    "any": false,
-   "bestFor": "Best for Ozric: speed and skill power so his bog slows foes before they move.",
-   "desc": "Ozric's signature bog totem.",
+   "bestFor": "Best for Acoatl: speed and skill power so his bog slows foes before they move.",
+   "desc": "Acoatl's signature bog totem.",
    "pool": true,
    "icon": "wpn_sig_ozric"
   },

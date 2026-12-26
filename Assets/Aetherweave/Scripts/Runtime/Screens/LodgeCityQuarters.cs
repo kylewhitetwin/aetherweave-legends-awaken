@@ -1440,18 +1440,18 @@ namespace Aetherweave
 
             public static void Ozric(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
             {
-                // a kettle on a little brazier, jars of leaves (and worse) on the shelf, a cauldron, the toad
-                s.Round("Kettle", s.mStoneDark, hs, hs.TransformPoint(new Vector3(tx, 0.8f, d - t - 1.1f)), 0.16f, 0.2f, 12, 1f, false);
+                // a clay pot on a little brazier, jars of leaves (and worse) on the shelf, a big clay pot, the toad
+                s.Round("BrewPot", Lit(CityTex.Plaster(), C(150, 84, 56)), hs, hs.TransformPoint(new Vector3(tx, 0.8f, d - t - 1.1f)), 0.16f, 0.2f, 12, 1f, false);
                 for (int k = 0; k < 5; k++)
                     s.Round("TeaJar", Lit(CityTex.Plaster(), k % 2 == 0 ? C(120, 150, 110) : C(150, 110, 150)), hs, hs.TransformPoint(new Vector3(-hw + t + 0.18f, 1.3f, 0.95f + k * 0.32f)), 0.08f, 0.18f, 8, 1f, false);
                 var pot = hs.TransformPoint(new Vector3(0.4f, 0f, d * 0.45f));
-                s.Round("Cauldron", s.mStoneDark, hs, pot, 0.45f, 0.55f, 14, 1f);
+                s.Round("ClayPot", Lit(CityTex.Plaster(), C(140, 78, 52)), hs, pot, 0.45f, 0.55f, 14, 1f);
                 s.Round("Brew", Lit(null, C(90, 160, 80)), hs, pot + new Vector3(0f, 0.5f, 0f), 0.4f, 0.03f, 14, 1f, false);
                 var toad = s.Piece("Toad", Meshes.Rock(0.12f, 810, 0.15f), Lit(null, C(110, 130, 60)), hs);
                 toad.transform.localPosition = new Vector3(tx - 0.35f, 0.9f, d - t - 0.8f); toad.transform.localScale = new Vector3(1.2f, 0.7f, 1f);
-                s.LookAt("Look at the cauldron", hs.TransformPoint(new Vector3(0.4f, 0f, d * 0.45f - 1.2f)), "A black cauldron bubbling with something green. It smells of mint and, faintly, of a decision you'll regret.");
-                s.LookAt("Look at the toad", hs.TransformPoint(new Vector3(tx - 0.4f, 0f, d - t - 1.9f)), "Ozric's toad, the one that rides on his staff when it isn't asleep on the table. It looks at you as if it knows what you did.");
-                s.LookAt("Look at the tea jars", hs.TransformPoint(new Vector3(-hw + t + 1.1f, 0f, 1.6f)), "Jars of leaves and dried things, labelled in a script nobody else in Tonatitlan can read.");
+                s.LookAt("Look at the pot", hs.TransformPoint(new Vector3(0.4f, 0f, d * 0.45f - 1.2f)), "A clay pot bubbling with something green. It smells of marigold leaf and, faintly, of a decision you'll regret.");
+                s.LookAt("Look at the toad", hs.TransformPoint(new Vector3(tx - 0.4f, 0f, d - t - 1.9f)), "Acoatl's toad, the one that rides on his totem when it isn't asleep on the table. It looks at you as if it knows what you did.");
+                s.LookAt("Look at the jars", hs.TransformPoint(new Vector3(-hw + t + 1.1f, 0f, 1.6f)), "Jars of leaves and dried things. Each lid is tied with a different knot. Only he knows which is which.");
                 for (int k = 0; k < 6; k++)
                 {
                     var herb = s.Piece("HangingHerb", Meshes.Rock(0.12f, 820 + k, 0.3f), Lit(null, k % 2 == 0 ? C(90, 110, 60) : C(120, 90, 60)), hs);

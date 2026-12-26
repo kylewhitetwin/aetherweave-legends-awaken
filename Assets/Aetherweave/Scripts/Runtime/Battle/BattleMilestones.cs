@@ -343,7 +343,7 @@ namespace Aetherweave
 
         void Tally(BattleUnit u) { if (Get("tally", u) < 10) Count("tally", u, 1); }   // +3% healing per heal, up to 30% (4-star level, 23 Dec; was 2% / 20%)
 
-        /// <summary>Ozric's Teacup Hexes: the debuffs he just put on enemies last 1 turn longer.</summary>
+        /// <summary>Acoatl's Gourd-Cup Hexes: the debuffs he just put on enemies last 1 turn longer.</summary>
         void Linger(BattleUnit u)
         {
             foreach (var f in hitLog)

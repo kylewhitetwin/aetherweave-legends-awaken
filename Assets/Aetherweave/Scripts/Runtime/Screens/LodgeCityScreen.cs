@@ -1702,8 +1702,8 @@ namespace Aetherweave
             foreach (var x in xs) foreach (var z in zs) Stall(mk, new Vector3(x, 0, z), n++);
             // Mateo's blade stall: a rack of blades behind the counter
             for (int k = 0; k < 5; k++) Block("Blade", Lit(null, C(190, 196, 206)), mk, 38.6f, 38.7f, 1.0f, 2.2f, -13.2f + k * 0.55f, -13.1f + k * 0.55f, 1f, false);
-            // Ozric's pot, steaming on his counter
-            Round("TeaPot", Lit(null, C(70, 90, 60)), mk, new Vector3(29.2f, 1.0f, -11.4f), 0.35f, 0.45f, 12, 1f, false);
+            // Acoatl's pot, steaming on his counter
+            Round("BrewPot", Lit(null, C(150, 84, 56)), mk, new Vector3(29.2f, 1.0f, -11.4f), 0.35f, 0.45f, 12, 1f, false);
             // the dice table (Hildergrant) with stools and cards
             Round("DiceTable", mWood, mk, new Vector3(27f, 0f, -24f), 0.95f, 0.85f, 16, 1f);
             for (int k = 0; k < 3; k++) { float a = k * 2.1f + 0.5f; Round("Stool", mWood, mk, new Vector3(27f + Mathf.Cos(a) * 1.7f, 0f, -24f + Mathf.Sin(a) * 1.7f), 0.3f, 0.5f, 10, 1f); }

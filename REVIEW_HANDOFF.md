@@ -35,7 +35,7 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
 ## Content mechanics (what needs a version step)
 
 - `Assets/Aetherweave/Content/default_content.json`: write it with `json.dumps(d, ensure_ascii=False, indent=1) + '\n'`.
-- `ContentGenerator.cs` `ContentVersion` is **164**. Add a note entry `{ N, "..." },` before the previous one, and an `if (db.contentVersion < N)` block before the latest block.
+- `ContentGenerator.cs` `ContentVersion` is **165**. Add a note entry `{ N, "..." },` before the previous one, and an `if (db.contentVersion < N)` block before the latest block.
 - **An update keeps these, so sync them in a block when they change:** displayName, quote, tapLines, the card's weapon string, costume names, skill and ultimate names, and `episodes[i] = null` (which rebuilds the bond stories). See the v160/v163/v164 blocks.
 - **Rebuilt or synced on every update:** greetings, stage/tut/bonus/arrival/ev stories, weapons, the dungeon, and campaign stories. New bond stories for an existing hero are added automatically.
 - **Campaign text** is in the JSON and in `Tools/story/campaign_chN.py`. Edit both.
@@ -53,7 +53,7 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
 
 - All heroes are male. No apes. No humans except the Weaver, who stays unspecified ("somebody", never "a man"). No romance (soften "ours" or "yours and mine" to crew or friendship).
 - **Minors** get no bath or your-room scenes: Tezca 15, Tlachi 16, Mazātl 14, Tochin 12, Tzayul 17.
-- **Lodge text may name only campaign heroes.** These are summoned-only: Nsaku (griff), Toma, Ishan, Suamo (brannoc), Noct, Lucien, Corin, Kesh, Thane, Lumen, Ozric, Kemmet, Lin and Xook (finn). Use "the tavern keeper" for Nsaku.
+- **Lodge text may name only campaign heroes.** These are summoned-only: Nsaku (griff), Toma, Ishan, Suamo (brannoc), Noct, Lucien, Corin, Kesh, Thane, Lumen, Acoatl (ozric), Kemmet, Lin and Xook (finn). Use "the tavern keeper" for Nsaku.
   - Aurelian, Caelum, Vesper, Ari and Mapach (jasper) speak in the campaign.
   - Durgan's lines are locked to 11-30.
 - **No Old World things in native contexts:**
@@ -77,27 +77,26 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
 
 ## Done (review finished)
 
-Tezca, Bram, Reyn, Tochin, Mazātl, Tlachi, Ollin, Renzo, Lanu, Elden, Cuica, Breno, Garrick, Mapach (jasper), Tavi, Pizo, Hildergrant, Tzayul, Bartholomew, Xico, Durgan, Mateo (kael), Nilo Tlacuilo, Kanek Ha' (marrek), Kusi, Xook Chak (finn), and the tutorial pass.
+Tezca, Bram, Reyn, Tochin, Mazātl, Tlachi, Ollin, Renzo, Lanu, Elden, Cuica, Breno, Garrick, Mapach (jasper), Tavi, Pizo, Hildergrant, Tzayul, Bartholomew, Xico, Durgan, Mateo (kael), Nilo Tlacuilo, Kanek Ha' (marrek), Kusi, Xook Chak (finn), Acoatl Tolin (ozric), and the tutorial pass.
 
-## Left: 17 heroes (all summoned-only; most need a new origin)
+## Left: 16 heroes (all summoned-only; most need a new origin)
 
-1. Ozric (owner, 26 Dec: a native marsh curer from the lake's southern reedbeds, renamed Acoatl, apprentice Huitzil, final scene = finishing the flood-ward with her; draft for his approval is in the review doc)
-2. Suamo (id `brannoc`)
-3. Lucien
-4. Noct
-5. Ishan
-6. Nsaku (id `griff`)
-7. Thane
-8. Lumen
-9. Toma
-10. Corin
-11. Kesh
-12. Vesper (5-star)
-13. Ari (5-star)
-14. Aurelian (5-star)
-15. Caelum (5-star)
-16. Kemmet (5-star)
-17. Lin (5-star)
+1. Suamo (id `brannoc`)
+2. Lucien
+3. Noct
+4. Ishan
+5. Nsaku (id `griff`)
+6. Thane
+7. Lumen
+8. Toma
+9. Corin
+10. Kesh
+11. Vesper (5-star)
+12. Ari (5-star)
+13. Aurelian (5-star)
+14. Caelum (5-star)
+15. Kemmet (5-star)
+16. Lin (5-star)
 
 The owner asked to save the 5-star summoned heroes for last.
 
@@ -114,6 +113,7 @@ Work in **batches of four heroes**:
 
 ## Open items (not yet decided or done)
 
+- **Acoatl (ozric), v165:** check in Unity where he and you stand in "The Other Half" (it uses the mossling scene's spot at the Lakeshore Reeds; Huitzil's canoe isn't modelled and she has no portrait). Ishan's locked room still names "Ozric" among heroes "pulled through": fix it in Ishan's review.
 - **Nsaku and Ishan in finished heroes: done (v164).** Tezca, Bram, Reyn, Tochin and Mazātl now say "the tavern keeper" (Bram's "Hanging the belts" too), Reyn's dog is the potter's, and Tezca's stargazing names Elden. Tezca's bond story 3 gives the feather because his mother made it.
 - **Nilo's room:** "a bucket of the wrong colour" (a bucket is Old World). Fix it in the sweep.
 - **Mapach's 3D home:** quills, ink, letters and a door. The courier post itself is now knot cords and painted bundles.

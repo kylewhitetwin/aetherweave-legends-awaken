@@ -176,7 +176,7 @@ namespace Aetherweave
             L(Emotion.Embarrassed, "I talk to the seedlings. Lumen says it's normal. Lumen also talks to his lyre, so."),
         };
 
-        /// <summary>Ozric at home in the potters' quarter (evening). Approved by the owner 20 Dec.</summary>
+        /// <summary>Acoatl (id ozric) at home in the potters' quarter (evening). Approved by the owner 20 Dec.</summary>
         // ball-court match lines, approved by the owner 20 Dec ("Ball court: match lines for approval"): he scores, you score, he wins, he loses
         [NoAutoStaticsCleanup] public static readonly Dictionary<string, string[]> Match = new Dictionary<string, string[]>
         {
@@ -209,7 +209,7 @@ namespace Aetherweave
             { "reyn", new[] { "Watch the ball.", "Hm. Good eye.", "Done.", "You earned that." } },
             { "finn", new[] { "Hehe. Gotcha.", "Hey! Okay, that was good.", "Ha! I win! Teeth and all!", "Fine. FINE. You're good. Again?" } },
             { "jasper", new[] { "Saw it coming. I always do.", "Hm. Didn't read that one.", "I'll be telling everyone about this win.", "Well played. Don't tell anyone." } },
-            { "ozric", new[] { "Three hundred years of practice. Well. Of something.", "Ah. My hips are mostly snake.", "Ha! The old snake wins!", "Hmph. Tea, then. Loser makes it." } },
+            { "ozric", new[] { "Thirty years of practice. Well. Of something.", "Ah. My hips are mostly snake.", "Ha! The old snake wins!", "Hmph. A brew, then. Loser makes it." } },
             { "corin", new[] { "Watch your knees. And, point.", "Good. Nobody's hurt. That's the main thing.", "I won? I... won. Huh.", "Good match. Now, does anything ache?" } },
             { "durgan", new[] { "HA! Too strong!", "WHAT? No. Fine. Good hit.", "VICTORY! Someone tell Bram!", "...Best of five?" } },
             { "kesh", new[] { "I'd call that a bargain.", "Hm. You drive a hard game.", "Won! And for a very fair price.", "You win. But I'll haggle for a rematch." } },
@@ -299,7 +299,7 @@ namespace Aetherweave
             { "reyn", new[] { L(Emotion.Neutral, "Too many people. Too much steam. ...It's nice, though."), L(Emotion.Serious, "I'll take the corner. I like to see the door.") } },
             { "finn", new[] { L(Emotion.Surprised, "Fresh water's soft. Weird. I like it."), L(Emotion.Embarrassed, "I'm not allowed to race in the pool anymore. Long story. Mostly splashing.") } },
             { "jasper", new[] { L(Emotion.Neutral, "Bathhouses hear everything. I'm only listening. Professionally."), L(Emotion.Embarrassed, "The mask comes off for the bath. Don't look. ...Fine, you can look.") } },
-            { "ozric", new[] { L(Emotion.Happy, "Warm and damp. Finally, a room that understands me."), L(Emotion.Neutral, "Three hundred years and still nobody's built a bath for snakes. This one will do.") } },
+            { "ozric", new[] { L(Emotion.Happy, "Warm and damp. Finally, a room that understands me."), L(Emotion.Neutral, "All this stone, and nobody thought to add reeds. It'll do.") } },
             { "corin", new[] { L(Emotion.Confused, "I'm here because you said doctor's orders. I'm the doctor. This is very confusing."), L(Emotion.Serious, "Ten minutes more. Then I'm checking everyone's toes for blisters.") } },
         };
 
@@ -370,9 +370,9 @@ namespace Aetherweave
         [NoAutoStaticsCleanup] public static readonly Line[] OzricHome =
         {
             L(Emotion.Happy, "Ah, a guest! Sit, sit. Not on the toad. He bites when he's sat on, and frankly so would I."),
-            L(Emotion.Neutral, "The kettle's been on since the fen flooded. Three hundred years, give or take. It's very nearly ready."),
+            L(Emotion.Neutral, "The pot's been on since dusk. It's ready when it's ready."),
             L(Emotion.Serious, "Don't open the jar with the knot on it. Or the one without. Actually, just admire them from there."),
-            L(Emotion.Sad, "Wren used to sweep in here every morning. I've left the broom where she kept it. Habit."),
+            L(Emotion.Sad, "At home, Huitzil sweeps every morning. Badly. I've started leaving the corners for her. Habit."),
         };
 
         /// <summary>Toma in his lantern workshop in the potters' quarter (morning). Approved by the owner 20 Dec.</summary>
@@ -528,7 +528,7 @@ namespace Aetherweave
                 new[] { L(Emotion.Happy, "Pick a card, Weaver. Any card. …No, not that one. Pick again."), L(Emotion.Happy, "The house always wins. Fortunately, I am the house.") },
                 new[] { L(Emotion.Serious, "Night games pay better. And cost more, of course."), L(Emotion.Happy, "Double or nothing? You look like a 'double' sort of person.") } } },
             { "ozric", new[] {
-                new[] { L(Emotion.Happy, "Tea? It's only a tiny hex. You'll barely notice the hiccups."), L(Emotion.Happy, "Fen-mint, swamp-rose, a dash of curse. Bestseller.") },
+                new[] { L(Emotion.Happy, "A brew? It's only a tiny hex. You'll barely notice the hiccups."), L(Emotion.Happy, "Marigold leaf, swamp-rose, a dash of curse. Bestseller.") },
                 new[] { L(Emotion.Serious, "Night brews are stronger. Sip slowly. Or don't. I'll watch."), L(Emotion.Neutral, "The bog says hello. It always says hello.") } } },
             { "jasper", new[] {
                 new[] { L(Emotion.Embarrassed, "Three messages for the palace, one for you. …I may have read it. It's lovely."), L(Emotion.Happy, "Any message, any time. Smaller fee if you don't ask questions.") },

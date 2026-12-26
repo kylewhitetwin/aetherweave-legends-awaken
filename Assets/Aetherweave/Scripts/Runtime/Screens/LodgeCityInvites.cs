@@ -67,7 +67,7 @@ namespace Aetherweave
             new Outing { id = "hector_watch", name = "Night watch with Tlachi", place = "Gatehouse Lookout", bondNeeded = 3, nightOnly = true, you = new Vector3(-8.2f, 7f, -48.2f), youFace = 120f, him = new Vector3(-6.4f, 7f, -49.6f), hisFace = -60f },
             // the night garden with Linden, in his herb garden in the west fields (approved 20 Dec)
             new Outing { id = "linden_garden", name = "The night garden with Mazātl", place = "Mazātl's Herb Garden", bondNeeded = 3, nightOnly = true, you = new Vector3(-208.8f + WestCut, 0f, -22.8f), youFace = 290f, him = new Vector3(-210.8f + WestCut, 0f, -22.2f), hisFace = 20f },
-            // the potters' quarter: tea at Ozric's (evening) and lantern-making at Toma's workshop (daylight), approved 20 Dec
+            // the potters' quarter: a brew at Acoatl's (evening) and lantern-making at Toma's workshop (daylight), approved 20 Dec
             new Outing { id = "kael_drills", name = "Drills with Mateo", place = "Mateo's Salle", bondNeeded = 3, dayOnly = true, you = new Vector3(163f - EastCut, 0f, -67.2f), youFace = 0f, him = new Vector3(163f - EastCut, 0f, -64.8f), hisFace = 180f },
             new Outing { id = "noct_bells", name = "Evening bells with Noct", place = "Noct's Bell Tower", bondNeeded = 3, dayOnly = true, you = new Vector3(-66.8f, CityWallH, WallZS + 1.4f), youFace = 0f, him = new Vector3(-65.2f, CityWallH, WallZS + 1.4f), hisFace = 0f },
             new Outing { id = "hild_cards", name = "A hand of cards with Hildergrant", place = "Hildergrant's Parlour", bondNeeded = 3, dayOnly = true, you = new Vector3(163.5f - EastCut, 0f, 3.1f), youFace = 0f, him = new Vector3(163.5f - EastCut, 0f, 5.4f), hisFace = 180f },
@@ -83,7 +83,7 @@ namespace Aetherweave
             new Outing { id = "ishan_platform", name = "Finding the way with Ishan", place = "The Star Platform", bondNeeded = 3, nightOnly = true, you = new Vector3(77.2f, 2.4f, 164.6f - NorthCut), youFace = 0f, him = new Vector3(78.8f, 2.4f, 164.6f - NorthCut), hisFace = 0f },
             new Outing { id = "elden_school", name = "Marking slates with Elden", place = "The School", bondNeeded = 3, dayOnly = true, you = new Vector3(-165.5f + WestCut, 0f, 9.8f), youFace = 0f, him = new Vector3(-165.5f + WestCut, 0f, 12.2f), hisFace = 180f },
             new Outing { id = "thane_grove", name = "Planting with Thane", place = "Thane's Grove", bondNeeded = 3, dawnOnly = true, you = new Vector3(-175.6f + WestCut, 0f, 51f), youFace = 0f, him = new Vector3(-175.6f + WestCut, 0f, 53.4f), hisFace = 180f },
-            new Outing { id = "ozric_home", name = "Tea at Ozric's", place = "Ozric's Home", bondNeeded = 3, nightOnly = true, you = new Vector3(-58.2f, 0f, -79.2f), youFace = 60f, him = new Vector3(-56.0f, 0f, -78.0f), hisFace = 240f },
+            new Outing { id = "ozric_home", name = "A brew at Acoatl's", place = "Acoatl's Home", bondNeeded = 4, nightOnly = true, you = new Vector3(-58.2f, 0f, -79.2f), youFace = 60f, him = new Vector3(-56.0f, 0f, -78.0f), hisFace = 240f },
             new Outing { id = "toma_workshop", name = "Lantern-making with Toma", place = "Toma's Lantern Workshop", bondNeeded = 3, dayOnly = true, you = new Vector3(-97.8f, 0f, -33.0f), youFace = 150f, him = new Vector3(-96.2f, 0f, -34.2f), hisFace = 330f },
             // letters with Jasper at his home in the feather-workers' quarter (evening, approved 20 Dec)
             new Outing { id = "jasper_home", name = "Messages with Mapach", place = "Mapach's Home", bondNeeded = 3, nightOnly = true, you = new Vector3(-96.4f, 0f, 3.6f), youFace = 200f, him = new Vector3(-97.6f, 0f, 2.4f), hisFace = 20f },
@@ -113,6 +113,8 @@ namespace Aetherweave
             new Outing { id = "nilo_final1", name = "The big wall", place = "The Market Gate", bondNeeded = 5, dayOnly = true, you = new Vector3(27f, 0.03f, 0f), youFace = 270f, him = new Vector3(25.2f, 0.03f, 0.4f), hisFace = 90f },
             new Outing { id = "nilo_final2", name = "The big wall", place = "The Market Gate", bondNeeded = 5, dayOnly = true, you = new Vector3(27f, 0.03f, 0f), youFace = 270f, him = new Vector3(25.2f, 0.03f, 0.4f), hisFace = 90f },
             // owner, 26 Dec: Xook's final scene, at dawn at the end of the Fishers' Dock, after your room (it follows how the pendant went back)
+            new Outing { id = "ozric_final1", name = "The Other Half", place = "The Lakeshore Reeds", bondNeeded = 5, duskOnly = true, you = new Vector3(-1.5f, 0f, -32f), youFace = 180f, him = new Vector3(1.2f, 0f, -33f), hisFace = -110f },
+            new Outing { id = "ozric_final2", name = "The Other Half", place = "The Lakeshore Reeds", bondNeeded = 5, duskOnly = true, you = new Vector3(-1.5f, 0f, -32f), youFace = 180f, him = new Vector3(1.2f, 0f, -33f), hisFace = -110f },
             new Outing { id = "finn_final1", name = "She comes to the dock", place = "The Fishers' Dock", bondNeeded = 5, dawnOnly = true, you = new Vector3(100.5f, 0f, 163.2f - NorthCut), youFace = 60f, him = new Vector3(102.3f, 0f, 163.4f - NorthCut), hisFace = 300f },
             new Outing { id = "finn_final2", name = "She comes to the dock", place = "The Fishers' Dock", bondNeeded = 5, dawnOnly = true, you = new Vector3(100.5f, 0f, 163.2f - NorthCut), youFace = 60f, him = new Vector3(102.3f, 0f, 163.4f - NorthCut), hisFace = 300f },
             // owner, 26 Dec: Kusi's final scene, at dawn on the west causeway outside the West Gate, after your room (it follows your answer there)
@@ -225,6 +227,9 @@ namespace Aetherweave
                 // owner, 26 Dec: Kanek's final scene opens after your room; it follows the boat's name from his home scene
                 // owner, 26 Dec: Kusi's final scene opens after your room; one line follows your answer there
                 // owner, 26 Dec: Xook's final scene opens after your room; its opening follows how the pendant went back
+                // owner, 26 Dec: Acoatl's (id ozric) final scene opens after your room; it follows what you did with the curse
+                case "ozric_final1": return !(SceneSeen("ozric", "room") && SceneChoice("ozric", "room") == 1);
+                case "ozric_final2": return !(SceneSeen("ozric", "room") && SceneChoice("ozric", "room") == 2);
                 case "finn_final1": return !(SceneSeen("finn", "room") && SceneChoice("finn", "room") == 1);
                 case "finn_final2": return !(SceneSeen("finn", "room") && SceneChoice("finn", "room") == 2);
                 case "kusi_final1": return !(SceneSeen("kusi", "room") && SceneChoice("kusi", "room") == 1);

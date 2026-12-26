@@ -1104,6 +1104,10 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var belts=Opt("bram_belts"); Check(belts!=null && Opt("bram_bout")==null && belts.place=="The Tavern","Lodge: Retire opens the belts instead");
   var nk=belts.lines.Find(l=>l.guest && l.name=="The tavern keeper"); int gi=belts.lines.FindIndex(l=>l.text=="Durgan is grinning.");
   Check(nk!=null && nk.who=="" && !belts.lines.Exists(l=>l.who=="griff") && LodgeCityScreen.GuestName("griff",null)=="Nsaku" && gi>=0 && belts.lines[gi+1].who=="durgan","Lodge: the tavern keeper hangs the belts (not Nsaku), Durgan's grin comes right before his line");
+  // Acoatl's (id ozric) final scene waits for his room and follows what you did with the curse
+  Check(!LodgeCityScreen.AllScenes("ozric").Exists(e=>e.outing=="ozric_final1"||e.outing=="ozric_final2"),"Lodge: Acoatl's final scene is hidden before his room scene");
+  LodgeCityScreen.SaveSceneChoice("ozric","room",1,2); LodgeCityScreen.MarkSceneSeen("ozric","room");
+  Check(LodgeCityScreen.AllScenes("ozric").Exists(e=>e.outing=="ozric_final2") && !LodgeCityScreen.AllScenes("ozric").Exists(e=>e.outing=="ozric_final1"),"Lodge: keeping Acoatl's curse opens the matching final scene");
   Check(LodgeCityScreen.GuestName("","Bram's Ma")=="Bram's Ma" && LodgeCityScreen.GuestFace("","Bram's Ma",Emotion.Happy)==null,"Lodge: Bram's Ma has her name and no face until Muse's art");
   SL.seenScenes=seenKeep; SL.sceneChoices=chKeep; SL.cleared.Clear(); SL.cleared.AddRange(clKeep2); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

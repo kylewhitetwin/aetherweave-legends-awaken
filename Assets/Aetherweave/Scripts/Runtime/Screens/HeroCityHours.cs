@@ -26,7 +26,7 @@ namespace Aetherweave
             new Entry("hector", 17, 20, "The Warden's Room", "hector_watch"),
             new Entry("ollin", 21, 23, "The Steward's Room", null),   // owner, 26 Dec: beside the guest loft
             new Entry("rowan", 5, 8, "Mazātl's Herb Garden", "linden_garden"),
-            new Entry("ozric", 18, 21, "Ozric's Home", "ozric_home"),
+            new Entry("ozric", 18, 21, "Acoatl's Home", "ozric_home"),
             new Entry("toma", 9, 12, "Toma's Lantern Workshop", "toma_workshop"),
             new Entry("jasper", 19, 21, "Mapach's Home", "jasper_home"),
             new Entry("garrick", 20, 23, "Garrick's Forge", "garrick_forge"),
