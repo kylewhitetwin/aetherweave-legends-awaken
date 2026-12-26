@@ -154,7 +154,7 @@ namespace Aetherweave
                 int idx = Game.DB.stages.IndexOf(stage);
                 ResultsUI.Btn nextBtn;
                 if (opened.Count > 0) { nextBtn = new ResultsUI.Btn("See what's new", () => GameRoot.I.Navigate(ScreenId.Campaign)); nextBtn.caption = "New: " + string.Join(", ", opened.ToArray()); }
-                else if (idx >= 0 && idx + 1 < Game.DB.stages.Count)
+                else if (idx >= 0 && idx + 1 < Game.DB.stages.Count && Game.DB.stages[idx + 1] != null && Game.DB.stages[idx + 1].InCampaign)
                 {
                     var next = Game.DB.stages[idx + 1];
                     nextBtn = new ResultsUI.Btn("Next", () => CampaignScreen.StartStage(next, next.introScene != null && !Game.Save.seenIntros.Contains(next.id)));

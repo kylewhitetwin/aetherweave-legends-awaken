@@ -163,6 +163,7 @@ namespace Aetherweave
         {
             if (need == "" || (Game.DB != null && need == Game.DB.act2EndsAfter)) return "after Act 2";
             if (Game.DB != null && need == Game.DB.act2StartsAfter) return "in Act 2";
+            if (need == LoreReview) return "later in the story";
             return "after stage " + need;
         }
 

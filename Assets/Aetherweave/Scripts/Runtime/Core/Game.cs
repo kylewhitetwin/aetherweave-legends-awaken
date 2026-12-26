@@ -52,7 +52,7 @@ namespace Aetherweave
 
         public static SaveData NewSave()
         {
-            var s = new SaveData { staminaUtc = true, weaponScale = 1, gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), migrated = SaveFormat, fangCrystals = 3, economy = EconomyVersion, tutorialVersion = Tutorial.Version };
+            var s = new SaveData { staminaUtc = true, campaign = CampaignVersion, weaponScale = 1, gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), migrated = SaveFormat, fangCrystals = 3, economy = EconomyVersion, tutorialVersion = Tutorial.Version };
             foreach (var c in DB.startingHeroes)
             {
                 if (c == null) continue;
@@ -77,6 +77,25 @@ namespace Aetherweave
         /// <summary>1: a summon costs 100 gems instead of 160, so older gem balances are scaled by 0.625 once.</summary>
         public const int EconomyVersion = 1;
 
+        /// <summary>The campaign version new saves start in (SaveData.campaign).</summary>
+        public const int CampaignVersion = 2;
+
+        /// <summary>The story restarts in the new campaign (owner, 25 Dec): old stage clears, stars and seen intros go, the features
+        /// they had opened stay open, and a player who had got anywhere gets a thank-you mail. Heroes, gear and currency are kept.</summary>
+        static void RestartCampaign()
+        {
+            if (Save.keptUnlocks == null) Save.keptUnlocks = new List<string>();
+            foreach (var r in Unlocks.Rules)
+                if (r != null && Save.cleared.Contains(r.stage) && !Save.keptUnlocks.Contains(r.feature.ToString())) Save.keptUnlocks.Add(r.feature.ToString());
+            bool played = Save.cleared.Count > 1;
+            System.Predicate<string> campaignId = id => !string.IsNullOrEmpty(id) && System.Text.RegularExpressions.Regex.IsMatch(id, @"^\d+-\d+$");
+            Save.cleared.RemoveAll(campaignId);
+            Save.seenIntros.RemoveAll(campaignId);
+            Save.stageStars.RemoveAll(p => p == null || campaignId(p.id));
+            Save.campaign = CampaignVersion;
+            if (played) MailSys.DeliverOnce(MailSys.CampaignRestart);
+        }
+
         /// <summary>Small fix-ups for saves made by earlier builds. Safe to run on every load.</summary>
         static void AfterLoad()
         {
@@ -92,6 +111,8 @@ namespace Aetherweave
                 Save.staminaUtc = true;
                 changed = true;
             }
+            // the new two-act campaign (owner, 25 Dec): progress in the old campaign restarts at 1-1, once
+            if (Save.campaign < CampaignVersion) { RestartCampaign(); changed = true; }
             // weapons now climb to +10 at half the step: double old ranks once, so every weapon keeps its power
             if (Save.weaponScale < 1)
             {

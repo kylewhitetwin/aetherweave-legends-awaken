@@ -60,7 +60,7 @@ namespace Aetherweave
             var seen = new HashSet<Element>();
             foreach (var w in s.waves) foreach (var e in w.enemies) if (e != null && seen.Add(e.element)) UI.ElementIcon(els, e.element, 28);
             string status = cleared ? "<color=#35c48d><b>Cleared</b></color>" : open ? "" : "Locked";
-            var info = UI.Text(card.transform, "<color=" + (power >= s.RecommendedPower ? "#cbb99e" : "#ff9a8a") + ">Power " + s.RecommendedPower.ToString("N0") + "  ·  " + s.waves.Count + " waves</color>\n" + (status == "" ? "<color=#ffc54a>Next</color>" : status), 19, UI.Mute);
+            var info = UI.Text(card.transform, (s.waves.Count == 0 ? "<color=#cbb99e>Story</color>" : "<color=" + (power >= s.RecommendedPower ? "#cbb99e" : "#ff9a8a") + ">Power " + s.RecommendedPower.ToString("N0") + "  ·  " + s.waves.Count + " waves</color>") + "\n" + (status == "" ? "<color=#ffc54a>Next</color>" : status), 19, UI.Mute);
             UI.Size(info, -1, 50);
             if (open) TutorialCoach.Mark("stage_" + s.id, UI.Click(card, () =>
             {
@@ -81,6 +81,7 @@ namespace Aetherweave
 
         public static void Prepare(StageData s)   // also the war room's stage card
         {
+            if (s.waves.Count == 0) { PrepareStory(s); return; }
             var m = GameRoot.I.Modal(1300);
             GameRoot.ModalTitle(m, s.id + " · " + s.displayName);
             GameRoot.ModalText(m, s.waves.Count + " waves · enemy level " + s.level, 24, UI.Mute);
@@ -139,9 +140,42 @@ namespace Aetherweave
             return "Story intro: " + (playIntro ? "On" : "Off") + "   (" + s.introScene.title + ")";
         }
 
+        /// <summary>A story stage (no waves; the new campaign, 25 Dec): its card offers only the scene.</summary>
+        static void PrepareStory(StageData s)
+        {
+            var m = GameRoot.I.Modal(1000);
+            GameRoot.ModalTitle(m, s.id + " · " + s.displayName);
+            GameRoot.ModalText(m, "A story stage: no battle." + (Game.Save.cleared.Contains(s.id) ? "" : " First viewing awards " + Game.DB.battle.firstClearGems + " Aether Gems."), 24, UI.Mute);
+            var br = GameRoot.ButtonRow(m);
+            UI.Size(UI.Button(br, "Play", () => { GameRoot.I.CloseModal(); PlayStory(s); }, BtnStyle.Gold, 30), 260, 70);
+            UI.Size(UI.Button(br, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 64);
+        }
+
+        /// <summary>Plays a story stage's scene (and its closing scene, the first time), clears it and goes back to the campaign.
+        /// The first clear pays the usual first-clear gems; a story stage always rates three stars (no fight to grade).</summary>
+        public static void PlayStory(StageData s)
+        {
+            GameRoot.I.CloseAllModals();
+            if (!Game.Save.seenIntros.Contains(s.id)) Game.Save.seenIntros.Add(s.id);
+            System.Action done = () =>
+            {
+                bool first = !Game.Save.cleared.Contains(s.id);
+                if (first) { Game.Save.cleared.Add(s.id); Game.Save.gems += Game.DB.battle.firstClearGems; }
+                Game.SetStars(s.id, 3);
+                Game.Commit();
+                System.Action back = () => GameRoot.I.Navigate(Return3DFor == ScreenId.Campaign && Return3D != ScreenId.Campaign ? Return3D : ScreenId.Campaign);
+                if (first && s.outroScene != null) GameRoot.I.Story.Play(s.outroScene, back, -1, null, "Stage " + s.id);
+                else back();
+            };
+            Game.Commit();
+            if (s.introScene != null) GameRoot.I.Story.Play(s.introScene, done, -1, null, "Stage " + s.id);
+            else done();
+        }
+
         /// <summary>Plays the stage's intro cutscene (if asked), then starts the battle.</summary>
         public static void StartStage(StageData s, bool withIntro)
         {
+            if (s.waves.Count == 0) { PlayStory(s); return; }
             if (Game.Team().Count == 0) { GameRoot.I.Toast("Add heroes to your team first"); return; }
             GameRoot.I.CloseAllModals();
             if (withIntro && s.introScene != null)

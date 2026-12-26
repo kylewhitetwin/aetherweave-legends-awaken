@@ -7,7 +7,7 @@ namespace Aetherweave
     {
         /// <summary>The trial heroes' level, and the campaign stage whose waves they fight (level 28).</summary>
         public const int Level = 30;
-        public const string StageId = "3-5";
+        public const string StageId = "trial";   // a hidden stage (chapter -1) with the old 3-5 waves, kept for trials when the campaign was rebuilt (25 Dec)
         /// <summary>Gems for the first win on each banner's trial.</summary>
         public const int FirstWinGems = 100;
         /// <summary>Move levels the trial heroes fight with.</summary>

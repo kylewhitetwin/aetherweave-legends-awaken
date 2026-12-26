@@ -214,7 +214,7 @@ namespace Aetherweave
             var list = new List<TitleInfo>
             {
                 new TitleInfo { name = "Last Weaver", how = "Where every story starts.", unlocked = true },
-                new TitleInfo { name = "Threadbreaker", how = "Clear the whole campaign.", unlocked = DB.stages.Count > 0 && S.cleared.Contains(DB.stages[DB.stages.Count - 1].id) },
+                new TitleInfo { name = "Threadbreaker", how = "Clear the whole campaign.", unlocked = LastCampaignStage() != null && S.cleared.Contains(LastCampaignStage().id) },
                 new TitleInfo { name = "Dawn Herald", how = "Clear the final trial of the Dawnfeather Festival.", unlocked = herald },
                 new TitleInfo { name = "Pack Leader", how = "Own 15 heroes.", unlocked = owned >= 15 },
                 new TitleInfo { name = "Starcaller", how = "Own three 5-star heroes.", unlocked = fives >= 3 },
@@ -248,6 +248,12 @@ namespace Aetherweave
                 return "Code redeemed: " + got;
             }
             return "That code doesn't exist.";
+        }
+    
+        static StageData LastCampaignStage()
+        {
+            for (int i = DB.stages.Count - 1; i >= 0; i--) if (DB.stages[i] != null && DB.stages[i].InCampaign) return DB.stages[i];
+            return null;
         }
     }
 }

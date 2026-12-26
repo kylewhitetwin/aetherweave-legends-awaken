@@ -1,0 +1,334 @@
+"""The new campaign, Chapter 1: The Rising Sun (owner-approved script, 25 Dec 2026;
+doc "Chapter 1 script: The Rising Sun", https://claude.ai/artifact/PSznz4M95PRMkrnYWwKdeo).
+
+Rewrites default_content.json: the old campaign's stages and stage scenes go; Chapter 1's 16 stages and their scenes
+come in (1-1 and its scenes are kept as they were). Run once from the repo root:
+
+    python3 -I Tools/story/campaign_ch1.py
+
+Script lines: ("N", text) narration; ("S", speaker, emotion, text) a line (speaker = hero id, or "Name" with a capital
+for a named person with Story/Cast art); ("C", asker, [(choice, reply), ...]) a Weaver choice; ("CB", asker,
+[(choice, [lines...]), ...]) a choice whose answers are whole branches; ("BG", key) a background change.
+"""
+import json, os, sys
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+CONTENT = os.path.join(ROOT, "Assets", "Aetherweave", "Content", "default_content.json")
+
+POS = ["left", "right", "centerleft", "centerright", "center"]
+
+
+def scene(sid, title, bg, script):
+    lines, on, nxt, lab = [], {}, [0], [0]
+
+    def who(sp):
+        return ("", sp) if sp[:1].isupper() else (sp, None)
+
+    def say(sp, emo, text):
+        hero, name = who(sp)
+        key = sp
+        l = {"kind": "Say", "speaker": hero, "text": text, "choices": []}
+        if name: l["name"] = name
+        if emo: l["emotion"] = emo
+        if key not in on:
+            if len(on) >= len(POS):   # stage full: the one who spoke longest ago steps off
+                old = min(on, key=lambda k: on[k][1]); pos = on.pop(old)[0]
+                lines.append({"kind": "Stage", "speaker": who(old)[0], "name": who(old)[1] or "", "exit": "fade"} if who(old)[1] else {"kind": "Stage", "speaker": old, "exit": "fade"})
+            else:
+                used = {v[0] for v in on.values()}
+                pos = next(p for p in POS if p not in used)
+            l["enter"] = "fade"; l["at"] = pos
+            on[key] = [pos, nxt[0]]
+        on[key][1] = nxt[0]; nxt[0] += 1
+        lines.append(l)
+
+    def run(items):
+        for it in items:
+            k = it[0]
+            if k == "N":
+                lines.append({"kind": "Narrate", "speaker": "", "text": it[1], "choices": []})
+            elif k == "S":
+                say(it[1], it[2], it[3])
+            elif k == "BG":
+                lines.append({"kind": "Background", "speaker": "", "text": "", "bg": it[1], "choices": []}); on.clear()
+            elif k == "C":
+                hero, name = who(it[1])
+                l = {"kind": "Choice", "speaker": hero, "text": "", "choices": [{"text": c, "reply": r} for c, r in it[2]]}
+                if name: l["name"] = name
+                lines.append(l)
+            elif k == "CB":
+                hero, name = who(it[1])
+                lab[0] += 1; base = "b%d" % lab[0]
+                l = {"kind": "Choice", "speaker": hero, "text": "", "choices": [{"text": c, "reply": "", "jump": "%s_%d" % (base, i)} for i, (c, _) in enumerate(it[2])]}
+                if name: l["name"] = name
+                lines.append(l)
+                for i, (_, branch) in enumerate(it[2]):
+                    lines.append({"kind": "Label", "speaker": "", "text": "", "label": "%s_%d" % (base, i), "choices": []})
+                    run(branch)
+                    lines.append({"kind": "Jump", "speaker": "", "text": "", "label": base + "_end", "choices": []})
+                lines.append({"kind": "Label", "speaker": "", "text": "", "label": base + "_end", "choices": []})
+
+    run(script)
+    return {"id": sid, "owner": "", "episode": -1, "title": title, "background": bg, "lines": lines}
+
+
+M, C, B, T, G = "mossling", "cinderbat", "reefjaw", "thornboar", "gloommoth"
+
+# (id, name, level, power, waves, intro (title, bg, script) or None, outro or None)
+STAGES = []
+
+
+def stage(sid, name, level, power, waves, intro=None, outro=None):
+    STAGES.append((sid, name, level, power, waves, intro, outro))
+
+
+# 1-1 is kept as it is (stage_1-1 and stage_1-1_out)
+
+stage("1-2", "The Canal Gardens", 2, 0.75, [[C, M], [M, C]],
+      ("The Canal Gardens", "sanctum", [
+          ("N", "Morning in the sanctum. Sunlight falls through the roof onto the Sunwheel, cold and still. Itzel, the High Priestess, circles the Weaver slowly, her white feathers rustling."),
+          ("S", "Itzel", "serious", "No fur. No feathers. No scales. And the wheel chose this."),
+          ("S", "tezca_prince", "embarrassed", "The wheel chose them. I just turned it."),
+          ("S", "Itzel", "angry", "You turned what no one has turned in a hundred years, against your father's law. Pray the sun forgives you before he does."),
+          ("N", "A drum sounds from the palace. Itzel turns away."),
+          ("S", "Itzel", "serious", "The council sits. You will stay inside these walls, Prince, both of you, until it is decided what this stranger is."),
+          ("N", "She sweeps out. Tezca lets out a long breath."),
+          ("BG", "home"),
+          ("N", "Later, in the guest loft. A pebble clicks against the shutter. Below the window, Reyn crouches on the canal wall."),
+          ("S", "reyn", "serious", "More tracks at the canal gardens. Beasts again. Fresh ones."),
+          ("S", "tezca_prince", "sad", "I'm not allowed out."),
+          ("S", "reyn", None, "I didn't ask you. I'm telling Hector. You can do what you like."),
+          ("N", "He drops out of sight. Tezca looks at the Weaver, then at the door."),
+          ("S", "tezca_prince", "happy", "...The council always takes all morning."),
+          ("C", "tezca_prince", [("Let's go.", ""), ("(Nod.)", "")]),
+          ("N", "In the corridor, Ollin is folding linens. He looks at them. He looks at the window. He sighs."),
+          ("S", "ollin", "sad", "I didn't see anything. Be back before the council ends, master. Please."),
+          ("BG", "dawn"),
+          ("N", "At the garden gate, Linden is waiting with his satchel, as if he'd been invited."),
+          ("S", "rowan", "happy", "Reyn said beasts. Beasts means bites. Bites means you need me."),
+          ("S", "tezca_prince", "surprised", "How did you even know?"),
+          ("S", "rowan", "happy", "The flowers told me. ...And Reyn walked past the clinic muttering."),
+          ("N", "Hector is already there, halberd on his shoulder, Reyn beside him."),
+          ("S", "hector", "serious", "Young lord. You're meant to be in the palace."),
+          ("S", "tezca_prince", "happy", "Then you'd better come with us, so I'm safe."),
+          ("N", "Hector closes his eyes, just for a moment."),
+      ]),
+      ("The Arrowhead in the Reeds", "dawn", [
+          ("N", "Afterwards, Reyn kneels by a fallen beast and pulls something from its flank: a black arrowhead, heavy and sharp."),
+          ("S", "reyn", "serious", "Iron. Nobody here works iron."),
+          ("S", "hector", "serious", "Then who does?"),
+          ("S", "reyn", "serious", "And look at the tracks. They didn't wander in. Something was behind them, pushing. They weren't fleeing. They were driven."),
+          ("N", "Tezca turns the arrowhead over in his hand. Far off, the council drum sounds again."),
+          ("S", "tezca_prince", "surprised", "...The council."),
+          ("S", "rowan", "embarrassed", "Ollin is going to be so upset."),
+      ]))
+
+stage("1-3", "The Arrowhead", 3, 0.8, [],
+      ("The Arrowhead", "council", [
+          ("N", "The council hall. Balam sits at the head of the table, broad and still, a jade sword across his knees. Around him Itzel, Yaotl the war chief and old Ameyal argue over the fires on the coast and the beasts in the market."),
+          ("S", "Yaotl", "serious", "Double the watch on the causeways. Whatever is coming, it comes from the east."),
+          ("S", "Ameyal", None, "And the stranger in the guest loft? Do we double the watch on them too?"),
+          ("N", "The doors open. Tezca walks in, muddy to the knees, with Hector, Reyn, Linden and the Weaver behind him. The hall goes silent."),
+          ("N", "Tezca walks to the table and lays the black arrowhead in front of his father."),
+          ("S", "tezca_prince", "serious", "I went out. I took the Weaver. Linden came too. That's all of it."),
+          ("N", "The councillors murmur. Tezca stands very straight and waits for the storm. It doesn't come. Balam picks up the arrowhead and turns it over."),
+          ("S", "Balam", "serious", "Where?"),
+          ("S", "reyn", "serious", "The canal gardens, Great Chief. In a beast's side. Foreign iron. The beasts weren't fleeing the jungle. They were driven out of it."),
+          ("N", "Balam looks at the arrowhead for a long time."),
+          ("S", "Yaotl", "angry", "And the stranger walks where it pleases, the day after it fell out of the sky. It cannot wander unwatched, Balam."),
+          ("S", "Balam", "serious", "No. It cannot. You brought the Weaver here, Tezca. You found this. Then you'll carry what comes with it."),
+          ("S", "Balam", "serious", "From today you are the Weaver's keeper. Whatever they do is on your head."),
+          ("CB", "tezca_prince", [
+              ("Then I'll stay close to him.", [("S", "tezca_prince", "embarrassed", "...You don't have to sound so sure.")]),
+              ("Then let's find who's driving the beasts.", [("S", "Balam", "happy", "At least one of you is thinking ahead.")]),
+              ("(Nod in silence.)", [("S", "Yaotl", "serious", "It doesn't even speak."), ("S", "tezca_prince", "serious", "It speaks when it has something to say.")]),
+          ]),
+          ("S", "Balam", "serious", "The city needs calming, and you need to learn it. Help where you're needed. Take the Weaver with you. And come back before dark."),
+          ("S", "tezca_prince", "serious", "Yes, Father."),
+          ("N", "As they leave, Hector lets out a breath he has been holding since the doors."),
+          ("S", "hector", "surprised", "He didn't shout."),
+          ("S", "tezca_prince", "sad", "I know. That was worse."),
+      ]))
+
+stage("1-4", "Herbs for the Clinic", 3, 0.8, [[M, M], [C, M]],
+      ("Herbs for the Clinic", "market", [
+          ("N", "Corin's clinic, near the market. Every mat is taken by farmers hurt in the canal attack. Corin, a red panda with his sleeves rolled up, doesn't look up from a bandage."),
+          ("S", "corin", "angry", "If you're not bleeding, you're in the way."),
+          ("S", "tezca_prince", "serious", "My father sent us to help. I'm speaking for the Weaver."),
+          ("S", "corin", "serious", "The Weaver can carry a basket? Good. I'm out of feverleaf and marigold. They grow on the herb plots past the chinampas."),
+          ("S", "rowan", "happy", "I know the plots! I know which leaves are which!"),
+          ("S", "corin", "serious", "Then go. And mind the beasts. They've been nosing round out there since yesterday."),
+          ("N", "He marks a tally on the wall."),
+          ("S", "corin", "happy", "That's twenty-three today."),
+      ]), None)
+
+stage("1-5", "Among the Herb Plots", 4, 0.8, [[M, C], [M, M, C]],
+      ("Among the Herb Plots", "dawn", [("N", "The herb plots, midmorning. Something is chewing the marigolds.")]), None)
+
+stage("1-6", "Lanu's Patch", 4, 0.85, [[M, C, M], [T, M]],
+      ("Lanu's Patch", "dawn", [
+          ("N", "In the shade at the end of the plots, a woolly possum hangs by his tail from a branch, glaring at them upside down."),
+          ("S", "lanu", "angry", "Off. My. Plants."),
+          ("S", "tezca_prince", "embarrassed", "We only need some feverleaf, for the clinic..."),
+          ("S", "lanu", "angry", "Everyone only needs some. Then there's none."),
+          ("N", "Linden kneels and looks closely at the patch, then gently straightens a crushed stem."),
+          ("S", "rowan", "happy", "You've been keeping the beetles off these. That's why they're the best ones here."),
+          ("N", "Lanu blinks."),
+          ("S", "lanu", "embarrassed", "...Take three. Only three. From the edge."),
+          ("N", "A rustle in the brush. Beasts."),
+          ("S", "lanu", "angry", "And get THOSE off my plants too."),
+      ]),
+      ("Lanu's Patch", "dawn", [
+          ("N", "Afterwards, Lanu has gone back up his tree. A fourth stem of feverleaf lies on the path, neatly cut."),
+          ("S", "rowan", "happy", "He likes us."),
+          ("S", "reyn", None, "He tolerates us."),
+      ]))
+
+stage("1-7", "The Empty Schoolroom", 5, 0.85, [[C, M, C], [T, C]],
+      ("The Empty Schoolroom", "steps", [
+          ("N", "A small schoolroom off the temple plaza. Rows of slates, and no children. Elden, an old owl in spectacles, stands at the front lecturing to empty mats."),
+          ("S", "elden", None, "...and that is why the planting calendar has twenty days in each... ah. Visitors. Three more than I've had all morning."),
+          ("S", "tezca_prince", "confused", "Where is everyone?"),
+          ("S", "elden", "sad", "At home, behind locked doors. The beasts came through the schoolyard yesterday. Their parents won't send them, and frankly I can't blame them."),
+          ("N", "He takes off his spectacles and polishes them."),
+          ("S", "elden", None, "If someone were to walk them in, and clear the yard first, I might even get to teach."),
+          ("S", "tezca_prince", "serious", "Then we'll do it. The Weaver and I."),
+          ("S", "elden", "happy", "Splendid. I'll prepare a lesson on bravery. Short, I think. They'll have just seen some."),
+      ]), None)
+
+stage("1-8", "The Schoolyard", 5, 0.85, [[T, M], [C, T, M]],
+      ("The Schoolyard", "steps", [("N", "The schoolyard, noon. The beasts don't want to leave either.")]), None)
+
+stage("1-9", "Lumen's Song", 6, 0.85, [[T, C, M], [C, T, C]],
+      ("Lumen's Song", "steps", [
+          ("N", "Door to door, the crew gathers the children, but they won't walk past the broken fence. One starts to cry, then all of them."),
+          ("N", "Then music: a ring-tailed lemur with a lute strolls up the lane, already playing."),
+          ("S", "lumen", "happy", "What's this? A crowd of twelve, and nobody clapping? That won't do."),
+          ("N", "He plays a silly marching song. One child giggles. Then they're all following him in a line, through the yard and into the schoolroom."),
+          ("S", "tezca_prince", "surprised", "How did you do that?"),
+          ("S", "lumen", "happy", "A frightened child walks slowly. A singing child marches. Elementary, Prince."),
+          ("N", "Inside, Elden starts the lesson. Before they go, he catches Tezca at the door."),
+          ("S", "elden", "serious", "One more thing. I've been reading in the palace archive. An old record says that long ago, when the Sunwheel was broken, one piece went south, as a gift between kings."),
+          ("S", "tezca_prince", "surprised", "Broken? The wheel was broken?"),
+          ("S", "elden", None, "So it says. I mean to find out more. Come and see me again soon. I'll have it worked out by then."),
+          ("N", "A last pack of beasts noses at the fence. Lumen keeps playing."),
+      ]), None)
+
+stage("1-10", "The Dawn Flour Carts", 6, 0.9, [[M, B, M], [C, B]],
+      ("The Dawn Flour Carts", "dawn", [
+          ("N", "Before sunrise at the market gate. Renzo, a big capybara, is loading sacks of maize flour onto a cart."),
+          ("S", "renzo", "serious", "Third morning running. Someone raids my carts on the road in, and the bakeries go without. Sit. Eat something first. Then help me get there."),
+          ("N", "He presses warm tamales into everyone's hands."),
+          ("S", "renzo", None, "The stallholders say it's the masked one. The weasel. They always say it's the masked one."),
+      ]), None)
+
+stage("1-11", "The Road In", 7, 0.9, [[B, C], [B, M, C]],
+      ("The Road In", "dawn", [("N", "The road in, dawn. Flour on the stones.")]), None)
+
+stage("1-12", "Breno's Mask", 7, 0.9, [[B, T], [T, B, C]],
+      ("Breno's Mask", "dawn", [
+          ("N", "A torn flour sack, a trail of paw prints, and a long-tailed weasel with a dark mask across his eyes, sitting on a wall eating an apple."),
+          ("S", "breno", None, "Before you say anything: no."),
+          ("S", "hector", "serious", "You're the one with the mask."),
+          ("S", "breno", "embarrassed", "I was born with the mask. Nobody ever believes that."),
+          ("N", "He points the apple at the trail."),
+          ("S", "breno", None, "Those prints have four toes. I have five. Your thief has fur, fangs and no manners."),
+          ("N", "Something snarls in the ditch."),
+          ("S", "breno", "happy", "See? For once, it wasn't me."),
+      ]),
+      ("Breno's Mask", "market", [
+          ("N", "Afterwards, Renzo's carts roll in. Breno has vanished. So has one tamale from the top of the basket."),
+          ("S", "renzo", "happy", "Well. He earned that one."),
+      ]))
+
+stage("1-13", "Ore for the Forge", 8, 0.9, [[T, B], [T, C, B]],
+      ("Ore for the Forge", "market", [
+          ("N", "Garrick's forge on the edge of the market: heat, sparks and humming. Garrick, a big lion, is hammering a bronze spearhead."),
+          ("S", "garrick", "serious", "The chief wants every guard on the walls armed by the next moon. Bronze, copper, obsidian. Can't forge what I haven't got, and my ore's stuck at the quarry gate."),
+          ("S", "tezca_prince", "serious", "We'll bring it."),
+          ("S", "garrick", "happy", "Through the rough quarter? Beasts and worse. Mind your feet, Prince, and bring it back in one piece."),
+          ("N", "Tezca shows him the arrowhead. Garrick stops humming."),
+          ("S", "garrick", "serious", "Iron. I couldn't make that if I tried. That came off a ship."),
+      ]), None)
+
+stage("1-14", "The Rough Quarter", 8, 0.9, [[B, G], [T, B, G]],
+      ("The Rough Quarter", "market_eve", [("N", "The rough quarter, afternoon. Narrow lanes, too many shadows.")]), None)
+
+stage("1-15", "Jasper's Orders", 9, 0.95, [[G, T, B], [G, G, T]],
+      ("Jasper's Orders", "dusk", [
+          ("N", "At the quarry gate, a raccoon in a courier's satchel is waiting on the ore carts."),
+          ("S", "jasper", "happy", "Ore for Garrick, order of the chief, forty baskets, deliver by sundown, and yes, before you ask, I've read it."),
+          ("S", "tezca_prince", "surprised", "You read the chief's orders?"),
+          ("S", "jasper", "happy", "I read everything I carry. How else would I know which ones are urgent?"),
+          ("N", "He hands Tezca a letter."),
+          ("S", "jasper", None, "This one's yours, by the way. From Ollin. It says, and I'm quoting, 'Please come home before dark.'"),
+      ]),
+      ("Jasper's Orders", "dusk", [("N", "The carts roll back to the forge. Garrick hums the whole way.")]))
+
+stage("1-16", "The Runner", 9, 0.95, [],
+      ("The Runner", "palace", [
+          ("N", "Evening. The council is sitting late, and Tezca and the Weaver are outside the doors, reporting the day to Ollin, who is mostly relieved they're home."),
+          ("N", "Feet slap on stone. A small mouse in a runner's sash comes flying up the corridor and nearly crashes into them."),
+          ("S", "tavi", "surprised", "The Chief! I have to... the Chief!"),
+          ("BG", "council"),
+          ("N", "He bursts through the council doors. Tezca and the Weaver follow him in."),
+          ("S", "tavi", "serious", "Great Chief! Raiders! They hit a village on the jungle road, one that pays you tribute. Burned the granary. Took the young ones' food. Its chief says she'll speak only to the royal house."),
+          ("N", "The council erupts."),
+          ("S", "Yaotl", "angry", "The east again. I said so."),
+          ("S", "Balam", "serious", "I cannot leave the council. Not now."),
+          ("N", "He looks down the table at his son. Something passes over his face: the chief and the father arguing, and the chief winning."),
+          ("S", "Balam", "serious", "Tezca. You will go, in my name. Hector goes with you. Reyn. Linden, to heal. And the Weaver, since you are their keeper and they are yours."),
+          ("S", "tezca_prince", "surprised", "Me? You're sending me?"),
+          ("S", "Balam", None, "You carried the Weaver through a whole day without losing them. Carry this."),
+          ("N", "He grips Tezca's shoulder, briefly."),
+          ("S", "Balam", "sad", "And come home."),
+          ("S", "tezca_prince", "serious", "Weaver... will you come?"),
+          ("C", "tezca_prince", [("I stand beside you.", ""), ("(Step forward beside him.)", "")]),
+          ("S", "tezca_prince", "happy", "Then we leave at dawn."),
+      ]), None)
+
+CHAPTERS = [
+    "Chapter I · The Rising Sun", "Chapter II · The Jungle Road", "Chapter III · Tetzcatlan", "Chapter IV · Tlaxcatlan",
+    "Chapter V · Ek'chan", "Chapter VI · Chalchapan", "Chapter VII · The Olmec Ruins", "Chapter VIII · Intipacha",
+    "Chapter IX · Paranatuba", "Chapter X · Ehecatepec",
+]
+
+
+def main():
+    raw = open(CONTENT, encoding="utf-8").read()
+    d = json.loads(raw)
+    old = d["stages"]
+    trial = next((s for s in old if s["id"] == "3-5"), None)
+    keep_ids = {"stage_1-1", "stage_1-1_out"}
+    old_scenes = set()
+    for s in old:
+        for k in ("intro", "outro"):
+            if s.get(k): old_scenes.add(s[k])
+    new_stages = [next(s for s in old if s["id"] == "1-1")]
+    new_scenes = []
+    for sid, name, level, power, waves, intro, outro in STAGES:
+        st = {"id": sid, "name": name, "chapter": 0, "level": level, "boss": False,
+              "intro": "", "outro": "", "power": power,
+              "waves": [{"enemies": w} for w in waves]}
+        if intro: st["intro"] = "stage_" + sid; new_scenes.append(scene("stage_" + sid, *intro))
+        if outro: st["outro"] = "stage_" + sid + "_after"; new_scenes.append(scene("stage_" + sid + "_after", *outro))
+        new_stages.append(st)
+    # the banner trials fight a fixed level-28 set of waves: kept as a hidden stage outside the campaign (chapter -1)
+    if trial:
+        t = dict(trial); t["id"] = "trial"; t["name"] = "Trial"; t["chapter"] = -1; t["intro"] = ""; t["outro"] = ""; t["boss"] = False
+        new_stages.append(t)
+    d["stages"] = new_stages
+    d["stories"] = [s for s in d["stories"] if not (s["id"] in old_scenes and s["id"] not in keep_ids)] + new_scenes
+    d["chapters"] = CHAPTERS
+    d["recaps"] = []
+    gates = {"hildergrant": "2-5", "marrek": "6-18"}
+    for b in d["bonusStories"]:
+        b["stage"] = gates.get(b["hero"], "")
+    with open(CONTENT, "w", encoding="utf-8") as f:
+        f.write(json.dumps(d, ensure_ascii=False, indent=1) + ("\n" if raw.endswith("\n") else ""))
+    print("stages:", [s["id"] for s in new_stages])
+    print("scenes added:", len(new_scenes), " removed:", len(old_scenes - keep_ids))
+
+
+if __name__ == "__main__":
+    main()

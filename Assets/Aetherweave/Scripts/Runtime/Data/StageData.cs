@@ -9,6 +9,8 @@ namespace Aetherweave
         public string id = "1-1";
         public string displayName = "New Stage";
         public int chapter;
+        /// <summary>A campaign stage (chapter 0 up); a hidden stage (the banner trials' waves) has chapter -1.</summary>
+        public bool InCampaign { get { return chapter >= 0; } }
         public int level = 1;
         [Tooltip("Scales every enemy's HP and ATK in this stage (1 = as the level says). Tunes a stage without changing its level.")]
         public float enemyPower = 1f;

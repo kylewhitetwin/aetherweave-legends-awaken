@@ -124,8 +124,8 @@ namespace Aetherweave
         {
             pitch = Pref("pitch", DefPitch); yaw = Pref("yaw", DefYaw); fov = Pref("fov", DefFov); dist = Pref("dist", DefDist); if (Mathf.Approximately(dist, 17f)) dist = DefDist;   // a saved old default follows the new one
             var team = Game.TeamEntries();
-            stageData = Game.DB.stages.Find(s => s != null && s.id == "1-3");
-            if (stageData == null && Game.DB.stages.Count > 0) stageData = Game.DB.stages[Mathf.Min(2, Game.DB.stages.Count - 1)];
+            stageData = Game.DB.stages.Find(s => s != null && s.id == "1-4" && s.waves.Count > 0);   // the new campaign: 1-3 is a story stage (25 Dec)
+            if (stageData == null) stageData = Game.DB.stages.Find(s => s != null && s.waves.Count > 0);
             if (stageData == null || team.Count == 0)
             {
                 var t = UI.Text(root, stageData == null ? "No stages found." : "Put at least one hero in your team first (Heroes > Build Team).", 32, UI.Ink, TextAnchor.MiddleCenter);

@@ -23,9 +23,9 @@ namespace Aetherweave
             new Rule { feature = Feature.LevelUp, stage = "1-1", name = "Level up", icon = "heroes", desc = "Feed heroes dishes like Atole, or Train them with gold, on the hero page's Stats tab." },
             new Rule { feature = Feature.Summon, stage = "1-2", name = "Summon", icon = "summon", scene = "tut_summon", desc = "Call new heroes on the banners. Your first ten summons are free." },
             new Rule { feature = Feature.BuildTeam, stage = "1-2", name = "Build Team", icon = "team", desc = "Choose your five heroes under Heroes > Build Team, or let Auto pick the strongest." },
-            new Rule { feature = Feature.Weapons, stage = "1-3", name = "Fangforge and weapons", icon = "shop_armory", scene = "tut_forge", desc = "Forge weapons with Fang Crystals in Summon, and equip them on the Stats tab." },
+            new Rule { feature = Feature.Weapons, stage = "2-5", name = "Fangforge and weapons", icon = "shop_armory", scene = "tut_forge", desc = "Forge weapons with Fang Crystals in Summon, and equip them on the Stats tab." },
             new Rule { feature = Feature.Skills, stage = "1-4", name = "Move levels", icon = "ev_story", scene = "tut_skills", desc = "Level Attack, Skill and Ultimate with Wildlore Scrolls on the hero page's Skills tab." },
-            new Rule { feature = Feature.Shop, stage = "1-3", name = "Market", icon = "nav_shop", desc = "Tickets, Atole and seeds, scrolls, Totems and daily deals." }, // 1-3 with the farm (owner, 22 Dec); its camp scene stays with 1-6
+            new Rule { feature = Feature.Shop, stage = "2-5", name = "Market", icon = "nav_shop", desc = "Tickets, Atole and seeds, scrolls, Totems and daily deals." }, // 1-3 with the farm (owner, 22 Dec); its camp scene stays with 1-6
             new Rule { feature = Feature.Farm, stage = "1-3", name = "Chinampa Fields", icon = "ui_farm", desc = "Grow crops with your heroes and cook dishes that level them." },   // the Home button (owner, 22 Dec)
             new Rule { feature = Feature.Login, stage = "1-6", name = "Daily login", icon = "login", scene = "tut_camp", desc = "Log in each day for gems and Fang Crystals." },
             new Rule { feature = Feature.Interact, stage = "1-6", name = "Interact", icon = "nav_heroes", scene = "tut_camp", desc = "Visit heroes at the lodge (Heroes > Interact) to raise their bond." },
@@ -48,6 +48,7 @@ namespace Aetherweave
         {
             var s = Game.Save;
             if (s == null || s.allUnlocked || TestMode.On) return true;   // test mode opens every feature at once
+            if (s.keptUnlocks != null && s.keptUnlocks.Contains(f.ToString())) return true;   // opened in the old campaign (25 Dec)
             var r = Of(f);
             if (r == null || Game.DB == null || Game.DB.Stage(r.stage) == null) return true;
             return s.cleared.Contains(r.stage);

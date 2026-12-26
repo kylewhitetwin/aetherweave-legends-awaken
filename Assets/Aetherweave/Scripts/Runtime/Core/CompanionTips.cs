@@ -84,7 +84,7 @@ namespace Aetherweave
         /// <summary>The first campaign stage not yet cleared.</summary>
         public static StageData NextStage()
         {
-            foreach (var st in Game.DB.stages) if (st != null && !S.cleared.Contains(st.id)) return st;
+            foreach (var st in Game.DB.stages) if (st != null && st.InCampaign && !S.cleared.Contains(st.id)) return st;
             return null;
         }
 
@@ -124,7 +124,7 @@ namespace Aetherweave
         public static string RecapTitle()
         {
             var next = NextStage();
-            return next != null ? Game.DB.ChapterName(next.chapter) : "After the Loom";
+            return next != null ? Game.DB.ChapterName(next.chapter) : "The story continues soon";
         }
     }
 }

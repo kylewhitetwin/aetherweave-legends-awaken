@@ -59,6 +59,19 @@ namespace Aetherweave
             },
         };
 
+        /// <summary>The thank-you for players whose story restarted in the new campaign (25 Dec). Words and gift await the owner's approval.</summary>
+        [NoAutoStaticsCleanup] public static readonly MailDef CampaignRestart = new MailDef
+        {
+            id = "campaign-restart-1",
+            from = "Tezca",
+            title = "The story begins again",
+            body = "Weaver,\n\nThe tale has been retold from the very start, and it's bigger now: more cities, more roads, more friends to meet. Your heroes, weapons and treasures are all still here.\n\nThank you for walking it with me. Here's something for the road.\n\nTezca",
+            rewards = new List<MailReward> { new MailReward { kind = ShopItemKind.Gems, amount = 1500 }, new MailReward { kind = ShopItemKind.SummonTicket, amount = 5 } },
+        };
+
+        /// <summary>Delivers a mail unless its id has arrived before.</summary>
+        public static bool DeliverOnce(MailDef d) { return Deliver(d); }
+
         static List<MailSave> Box
         {
             get

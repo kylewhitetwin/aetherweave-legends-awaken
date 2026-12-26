@@ -2315,10 +2315,13 @@
   },
   {
    "id": "1-2",
-   "name": "Banner Hall",
+   "name": "The Canal Gardens",
    "chapter": 0,
    "level": 2,
    "boss": false,
+   "intro": "stage_1-2",
+   "outro": "stage_1-2_after",
+   "power": 0.75,
    "waves": [
     {
      "enemies": [
@@ -2332,395 +2335,335 @@
       "cinderbat"
      ]
     }
-   ],
-   "intro": "stage_1-2",
-   "outro": "",
-   "power": 0.75
+   ]
   },
   {
    "id": "1-3",
-   "name": "Mossy Colonnade",
+   "name": "The Arrowhead",
    "chapter": 0,
    "level": 3,
-   "boss": true,
+   "boss": false,
+   "intro": "stage_1-3",
+   "outro": "",
+   "power": 0.8,
+   "waves": []
+  },
+  {
+   "id": "1-4",
+   "name": "Herbs for the Clinic",
+   "chapter": 0,
+   "level": 3,
+   "boss": false,
+   "intro": "stage_1-4",
+   "outro": "",
+   "power": 0.8,
    "waves": [
     {
      "enemies": [
+      "mossling",
+      "mossling"
+     ]
+    },
+    {
+     "enemies": [
+      "cinderbat",
+      "mossling"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-5",
+   "name": "Among the Herb Plots",
+   "chapter": 0,
+   "level": 4,
+   "boss": false,
+   "intro": "stage_1-5",
+   "outro": "",
+   "power": 0.8,
+   "waves": [
+    {
+     "enemies": [
+      "mossling",
+      "cinderbat"
+     ]
+    },
+    {
+     "enemies": [
+      "mossling",
+      "mossling",
+      "cinderbat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-6",
+   "name": "Lanu's Patch",
+   "chapter": 0,
+   "level": 4,
+   "boss": false,
+   "intro": "stage_1-6",
+   "outro": "stage_1-6_after",
+   "power": 0.85,
+   "waves": [
+    {
+     "enemies": [
+      "mossling",
+      "cinderbat",
+      "mossling"
+     ]
+    },
+    {
+     "enemies": [
+      "thornboar",
+      "mossling"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-7",
+   "name": "The Empty Schoolroom",
+   "chapter": 0,
+   "level": 5,
+   "boss": false,
+   "intro": "stage_1-7",
+   "outro": "",
+   "power": 0.85,
+   "waves": [
+    {
+     "enemies": [
+      "cinderbat",
+      "mossling",
+      "cinderbat"
+     ]
+    },
+    {
+     "enemies": [
+      "thornboar",
+      "cinderbat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-8",
+   "name": "The Schoolyard",
+   "chapter": 0,
+   "level": 5,
+   "boss": false,
+   "intro": "stage_1-8",
+   "outro": "",
+   "power": 0.85,
+   "waves": [
+    {
+     "enemies": [
+      "thornboar",
+      "mossling"
+     ]
+    },
+    {
+     "enemies": [
+      "cinderbat",
+      "thornboar",
+      "mossling"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-9",
+   "name": "Lumen's Song",
+   "chapter": 0,
+   "level": 6,
+   "boss": false,
+   "intro": "stage_1-9",
+   "outro": "",
+   "power": 0.85,
+   "waves": [
+    {
+     "enemies": [
+      "thornboar",
+      "cinderbat",
+      "mossling"
+     ]
+    },
+    {
+     "enemies": [
+      "cinderbat",
+      "thornboar",
+      "cinderbat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-10",
+   "name": "The Dawn Flour Carts",
+   "chapter": 0,
+   "level": 6,
+   "boss": false,
+   "intro": "stage_1-10",
+   "outro": "",
+   "power": 0.9,
+   "waves": [
+    {
+     "enemies": [
+      "mossling",
       "reefjaw",
       "mossling"
      ]
     },
     {
      "enemies": [
-      "boss_elden",
-      "cinderbat"
+      "cinderbat",
+      "reefjaw"
      ]
     }
-   ],
-   "intro": "stage_1-3",
-   "outro": "stage_1-3_after",
-   "power": 0.8
+   ]
   },
   {
-   "id": "1-4",
-   "name": "Sunken Stair",
+   "id": "1-11",
+   "name": "The Road In",
    "chapter": 0,
-   "level": 5,
+   "level": 7,
    "boss": false,
+   "intro": "stage_1-11",
+   "outro": "",
+   "power": 0.9,
    "waves": [
     {
      "enemies": [
       "reefjaw",
-      "reefjaw",
       "cinderbat"
      ]
     },
+    {
+     "enemies": [
+      "reefjaw",
+      "mossling",
+      "cinderbat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-12",
+   "name": "Breno's Mask",
+   "chapter": 0,
+   "level": 7,
+   "boss": false,
+   "intro": "stage_1-12",
+   "outro": "stage_1-12_after",
+   "power": 0.9,
+   "waves": [
+    {
+     "enemies": [
+      "reefjaw",
+      "thornboar"
+     ]
+    },
+    {
+     "enemies": [
+      "thornboar",
+      "reefjaw",
+      "cinderbat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-13",
+   "name": "Ore for the Forge",
+   "chapter": 0,
+   "level": 8,
+   "boss": false,
+   "intro": "stage_1-13",
+   "outro": "",
+   "power": 0.9,
+   "waves": [
     {
      "enemies": [
       "thornboar",
       "reefjaw"
      ]
-    }
-   ],
-   "intro": "stage_1-4",
-   "outro": ""
-  },
-  {
-   "id": "1-5",
-   "name": "Gilded Watch",
-   "chapter": 0,
-   "level": 6,
-   "boss": false,
-   "waves": [
-    {
-     "enemies": [
-      "thornboar",
-      "cinderbat"
-     ]
     },
     {
      "enemies": [
       "thornboar",
-      "reefjaw",
-      "gloommoth"
-     ]
-    },
-    {
-     "enemies": [
-      "gloommoth",
-      "gloommoth"
+      "cinderbat",
+      "reefjaw"
      ]
     }
-   ],
-   "intro": "stage_1-5",
-   "outro": ""
+   ]
   },
   {
-   "id": "1-6",
-   "name": "The Shattered Throne",
+   "id": "1-14",
+   "name": "The Rough Quarter",
    "chapter": 0,
    "level": 8,
-   "boss": true,
-   "waves": [
-    {
-     "enemies": [
-      "gloommoth",
-      "thornboar",
-      "cinderbat"
-     ]
-    },
-    {
-     "enemies": [
-      "gloommoth",
-      "boss_caelum",
-      "thornboar"
-     ]
-    }
-   ],
-   "intro": "stage_1-6",
-   "outro": "stage_1-6_after"
-  },
-  {
-   "id": "2-1",
-   "name": "Floating Market",
-   "chapter": 1,
-   "level": 10,
    "boss": false,
+   "intro": "stage_1-14",
+   "outro": "",
+   "power": 0.9,
    "waves": [
     {
      "enemies": [
-      "gloommoth",
       "reefjaw",
       "gloommoth"
      ]
     },
     {
      "enemies": [
-      "sungolem",
+      "thornboar",
+      "reefjaw",
+      "gloommoth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-15",
+   "name": "Jasper's Orders",
+   "chapter": 0,
+   "level": 9,
+   "boss": false,
+   "intro": "stage_1-15",
+   "outro": "stage_1-15_after",
+   "power": 0.95,
+   "waves": [
+    {
+     "enemies": [
+      "gloommoth",
+      "thornboar",
+      "reefjaw"
+     ]
+    },
+    {
+     "enemies": [
+      "gloommoth",
+      "gloommoth",
       "thornboar"
      ]
     }
-   ],
-   "intro": "stage_2-1",
-   "outro": ""
+   ]
   },
   {
-   "id": "2-2",
-   "name": "Cloudrail Bridge",
-   "chapter": 1,
-   "level": 12,
+   "id": "1-16",
+   "name": "The Runner",
+   "chapter": 0,
+   "level": 9,
    "boss": false,
-   "waves": [
-    {
-     "enemies": [
-      "direwolf",
-      "direwolf"
-     ]
-    },
-    {
-     "enemies": [
-      "sungolem",
-      "gloommoth",
-      "sungolem"
-     ]
-    },
-    {
-     "enemies": [
-      "direwolf",
-      "thornboar",
-      "direwolf"
-     ]
-    }
-   ],
-   "intro": "stage_2-2",
-   "outro": ""
+   "intro": "stage_1-16",
+   "outro": "",
+   "power": 0.95,
+   "waves": []
   },
   {
-   "id": "2-3",
-   "name": "Brassborn Forge",
-   "chapter": 1,
-   "level": 14,
-   "boss": true,
-   "waves": [
-    {
-     "enemies": [
-      "sungolem",
-      "direwolf",
-      "sungolem"
-     ]
-    },
-    {
-     "enemies": [
-      "direwolf",
-      "boss_durgan",
-      "sungolem"
-     ]
-    }
-   ],
-   "intro": "stage_2-3",
-   "outro": "stage_2-3_after"
-  },
-  {
-   "id": "2-4",
-   "name": "Eclipse Spire",
-   "chapter": 1,
-   "level": 18,
-   "boss": true,
-   "waves": [
-    {
-     "enemies": [
-      "stormdrake",
-      "gloommoth"
-     ]
-    },
-    {
-     "enemies": [
-      "direwolf",
-      "stormdrake",
-      "sungolem"
-     ]
-    },
-    {
-     "enemies": [
-      "stormdrake",
-      "boss_vesper",
-      "stormdrake"
-     ]
-    }
-   ],
-   "intro": "stage_2-4",
-   "outro": "stage_2-4_after"
-  },
-  {
-   "id": "2-5",
-   "name": "Skyfall Cascade",
-   "chapter": 1,
-   "level": 19,
-   "power": 1.56,
-   "boss": false,
-   "waves": [
-    {
-     "enemies": [
-      "stormdrake",
-      "direwolf"
-     ]
-    },
-    {
-     "enemies": [
-      "sungolem",
-      "stormdrake",
-      "gloommoth"
-     ]
-    }
-   ],
-   "intro": "stage_2-5",
-   "outro": ""
-  },
-  {
-   "id": "2-6",
-   "name": "The Descent Gate",
-   "chapter": 1,
-   "level": 20,
-   "power": 1.1,
-   "boss": true,
-   "waves": [
-    {
-     "enemies": [
-      "direwolf",
-      "sungolem",
-      "direwolf"
-     ]
-    },
-    {
-     "enemies": [
-      "stormdrake",
-      "boss_lucien",
-      "sungolem"
-     ]
-    }
-   ],
-   "intro": "stage_2-6",
-   "outro": "stage_2-6_after"
-  },
-  {
-   "id": "3-1",
-   "name": "Duskwood Edge",
-   "chapter": 2,
-   "level": 22,
-   "power": 1.55,
-   "boss": false,
-   "waves": [
-    {
-     "enemies": [
-      "duskmoss",
-      "duskmoss",
-      "embermaw"
-     ]
-    },
-    {
-     "enemies": [
-      "nightmaw",
-      "duskmoss"
-     ]
-    }
-   ],
-   "intro": "stage_3-1",
-   "outro": ""
-  },
-  {
-   "id": "3-2",
-   "name": "Lantern Hollow",
-   "chapter": 2,
-   "level": 24,
-   "power": 1.25,
-   "boss": false,
-   "waves": [
-    {
-     "enemies": [
-      "embermaw",
-      "moth_acolyte",
-      "embermaw"
-     ]
-    },
-    {
-     "enemies": [
-      "nightmaw",
-      "gravemoth",
-      "duskmoss"
-     ]
-    },
-    {
-     "enemies": [
-      "moth_acolyte",
-      "moth_acolyte"
-     ]
-    }
-   ],
-   "intro": "stage_3-2",
-   "outro": ""
-  },
-  {
-   "id": "3-3",
-   "name": "The Mercenary's Toll",
-   "chapter": 2,
-   "level": 25,
-   "power": 1.36,
-   "boss": true,
-   "waves": [
-    {
-     "enemies": [
-      "nightmaw",
-      "embermaw",
-      "duskmoss"
-     ]
-    },
-    {
-     "enemies": [
-      "moth_acolyte",
-      "boss_griff",
-      "embermaw"
-     ]
-    }
-   ],
-   "intro": "stage_3-3",
-   "outro": "stage_3-3_after"
-  },
-  {
-   "id": "3-4",
-   "name": "Moonless Glade",
-   "chapter": 2,
-   "level": 27,
-   "power": 1.3,
-   "boss": false,
-   "waves": [
-    {
-     "enemies": [
-      "duskmoss",
-      "gravemoth",
-      "duskmoss"
-     ]
-    },
-    {
-     "enemies": [
-      "duskhorn",
-      "gravemoth"
-     ]
-    },
-    {
-     "enemies": [
-      "duskhorn",
-      "moth_acolyte",
-      "duskhorn"
-     ]
-    }
-   ],
-   "intro": "stage_3-4",
-   "outro": ""
-  },
-  {
-   "id": "3-5",
-   "name": "Silkfall Bridge",
-   "chapter": 2,
+   "id": "trial",
+   "name": "Trial",
+   "chapter": -1,
    "level": 28,
    "power": 1.28,
    "boss": false,
@@ -2746,387 +2689,21 @@
      ]
     }
    ],
-   "intro": "stage_3-5",
+   "intro": "",
    "outro": ""
-  },
-  {
-   "id": "3-6",
-   "name": "The Star Orrery",
-   "chapter": 2,
-   "level": 30,
-   "power": 1.05,
-   "boss": true,
-   "waves": [
-    {
-     "enemies": [
-      "gravemoth",
-      "tidebreaker",
-      "gravemoth"
-     ]
-    },
-    {
-     "enemies": [
-      "duskhorn",
-      "moth_acolyte",
-      "tidebreaker"
-     ]
-    },
-    {
-     "enemies": [
-      "tidebreaker",
-      "boss_ishan",
-      "gravemoth"
-     ]
-    }
-   ],
-   "intro": "stage_3-6",
-   "outro": "stage_3-6_after"
-  },
-  {
-   "id": "4-1",
-   "name": "Rootgate",
-   "chapter": 3,
-   "level": 32,
-   "power": 1.22,
-   "boss": false,
-   "waves": [
-    {
-     "enemies": [
-      "tidebreaker",
-      "duskhorn"
-     ]
-    },
-    {
-     "enemies": [
-      "hollow_golem",
-      "tidebreaker",
-      "embermaw"
-     ]
-    }
-   ],
-   "intro": "stage_4-1",
-   "outro": ""
-  },
-  {
-   "id": "4-2",
-   "name": "Glowworm Market",
-   "chapter": 3,
-   "level": 34,
-   "power": 0.95,
-   "boss": false,
-   "waves": [
-    {
-     "enemies": [
-      "embermaw",
-      "embermaw",
-      "gravemoth"
-     ]
-    },
-    {
-     "enemies": [
-      "tidebreaker",
-      "hollow_golem",
-      "tidebreaker"
-     ]
-    },
-    {
-     "enemies": [
-      "rootwyrm",
-      "gravemoth"
-     ]
-    }
-   ],
-   "intro": "stage_4-2",
-   "outro": ""
-  },
-  {
-   "id": "4-3",
-   "name": "Smuggler's Run",
-   "chapter": 3,
-   "level": 35,
-   "power": 1.27,
-   "boss": true,
-   "waves": [
-    {
-     "enemies": [
-      "tidebreaker",
-      "rootwyrm"
-     ]
-    },
-    {
-     "enemies": [
-      "hollow_golem",
-      "boss_marrek",
-      "embermaw"
-     ]
-    }
-   ],
-   "intro": "stage_4-3",
-   "outro": "stage_4-3_after"
-  },
-  {
-   "id": "4-4",
-   "name": "The Drowned Roots",
-   "chapter": 3,
-   "level": 37,
-   "power": 0.95,
-   "boss": false,
-   "waves": [
-    {
-     "enemies": [
-      "rootwyrm",
-      "duskhorn",
-      "rootwyrm"
-     ]
-    },
-    {
-     "enemies": [
-      "hollow_golem",
-      "gravemoth",
-      "hollow_golem"
-     ]
-    },
-    {
-     "enemies": [
-      "tidebreaker",
-      "rootwyrm",
-      "tidebreaker"
-     ]
-    }
-   ],
-   "intro": "stage_4-4",
-   "outro": ""
-  },
-  {
-   "id": "4-5",
-   "name": "Heartwood Vault",
-   "chapter": 3,
-   "level": 38,
-   "power": 0.82,
-   "boss": false,
-   "waves": [
-    {
-     "enemies": [
-      "nightmaw",
-      "nightmaw",
-      "embermaw"
-     ]
-    },
-    {
-     "enemies": [
-      "rootwyrm",
-      "moth_acolyte",
-      "rootwyrm"
-     ]
-    },
-    {
-     "enemies": [
-      "hollow_golem",
-      "tidebreaker",
-      "hollow_golem"
-     ]
-    }
-   ],
-   "intro": "stage_4-5",
-   "outro": ""
-  },
-  {
-   "id": "4-6",
-   "name": "The Gambler's Wager",
-   "chapter": 3,
-   "level": 40,
-   "power": 0.93,
-   "boss": true,
-   "waves": [
-    {
-     "enemies": [
-      "rootwyrm",
-      "hollow_golem",
-      "nightmaw"
-     ]
-    },
-    {
-     "enemies": [
-      "moth_acolyte",
-      "tidebreaker",
-      "moth_acolyte"
-     ]
-    },
-    {
-     "enemies": [
-      "rootwyrm",
-      "boss_hildergrant",
-      "hollow_golem"
-     ]
-    }
-   ],
-   "intro": "stage_4-6",
-   "outro": "stage_4-6_after"
-  },
-  {
-   "id": "5-1",
-   "name": "Moonlit Stair",
-   "chapter": 4,
-   "level": 42,
-   "power": 0.98,
-   "boss": false,
-   "waves": [
-    {
-     "enemies": [
-      "moth_acolyte",
-      "nightmaw",
-      "moth_acolyte"
-     ]
-    },
-    {
-     "enemies": [
-      "silk_sentinel",
-      "gravemoth",
-      "silk_sentinel"
-     ]
-    }
-   ],
-   "intro": "stage_5-1",
-   "outro": ""
-  },
-  {
-   "id": "5-2",
-   "name": "Hall of Spools",
-   "chapter": 4,
-   "level": 44,
-   "power": 0.92,
-   "boss": false,
-   "waves": [
-    {
-     "enemies": [
-      "loomwyrm",
-      "embermaw"
-     ]
-    },
-    {
-     "enemies": [
-      "silk_sentinel",
-      "duskhorn",
-      "tidebreaker"
-     ]
-    },
-    {
-     "enemies": [
-      "loomwyrm",
-      "moth_acolyte",
-      "loomwyrm"
-     ]
-    }
-   ],
-   "intro": "stage_5-2",
-   "outro": ""
-  },
-  {
-   "id": "5-4",
-   "name": "Moth Choir",
-   "chapter": 4,
-   "level": 47,
-   "power": 0.9,
-   "boss": false,
-   "waves": [
-    {
-     "enemies": [
-      "gravemoth",
-      "gravemoth",
-      "moth_acolyte"
-     ]
-    },
-    {
-     "enemies": [
-      "loomwyrm",
-      "silk_sentinel",
-      "nightmaw"
-     ]
-    },
-    {
-     "enemies": [
-      "loomwyrm",
-      "moth_acolyte",
-      "loomwyrm"
-     ]
-    }
-   ],
-   "intro": "stage_5-4",
-   "outro": ""
-  },
-  {
-   "id": "5-5",
-   "name": "Threadstorm",
-   "chapter": 4,
-   "level": 48,
-   "power": 0.65,
-   "boss": false,
-   "waves": [
-    {
-     "enemies": [
-      "nightmaw",
-      "loomwyrm",
-      "nightmaw"
-     ]
-    },
-    {
-     "enemies": [
-      "silk_sentinel",
-      "tidebreaker",
-      "silk_sentinel"
-     ]
-    },
-    {
-     "enemies": [
-      "loomwyrm",
-      "duskhorn",
-      "loomwyrm"
-     ]
-    }
-   ],
-   "intro": "stage_5-5",
-   "outro": ""
-  },
-  {
-   "id": "5-6",
-   "name": "The Moth Weaver",
-   "chapter": 4,
-   "level": 50,
-   "power": 0.73,
-   "boss": true,
-   "waves": [
-    {
-     "enemies": [
-      "moth_acolyte",
-      "loomwyrm",
-      "moth_acolyte"
-     ]
-    },
-    {
-     "enemies": [
-      "silk_sentinel",
-      "gravemoth",
-      "silk_sentinel"
-     ]
-    },
-    {
-     "enemies": [
-      "loomwyrm",
-      "boss_morrow",
-      "moth_acolyte"
-     ]
-    }
-   ],
-   "intro": "stage_5-6",
-   "outro": "stage_5-6_after"
   }
  ],
  "chapters": [
-  "Chapter I · The Shattered Arches",
-  "Chapter II · Skyreach Isles",
-  "Chapter III · Duskwood",
-  "Chapter IV · Wyrmroot Hollows",
-  "Chapter V · The Loom of Night"
+  "Chapter I · The Rising Sun",
+  "Chapter II · The Jungle Road",
+  "Chapter III · Tetzcatlan",
+  "Chapter IV · Tlaxcatlan",
+  "Chapter V · Ek'chan",
+  "Chapter VI · Chalchapan",
+  "Chapter VII · The Olmec Ruins",
+  "Chapter VIII · Intipacha",
+  "Chapter IX · Paranatuba",
+  "Chapter X · Ehecatepec"
  ],
  "greetings": [
   {
@@ -7896,576 +7473,6 @@
    ]
   },
   {
-   "id": "stage_1-2",
-   "owner": "",
-   "episode": -1,
-   "title": "Torn Banners",
-   "background": "ruins",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Ember-winged bats circle the old banner hall, nipping at the woven wards.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "Cinder Bats! They're chewing the banners! Those are VERY old banners!",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "hildergrant",
-     "text": "They bite, then they drink. Keep them off our healers.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "tezca_prince",
-     "text": "",
-     "choices": [
-      {
-       "text": "Can we save the wards?",
-       "reply": "If we're quick! I'll pounce first. You aim!"
-      },
-      {
-       "text": "Stay close to me.",
-       "reply": "Close? I can do close. I am excellent at close."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "stage_1-3",
-   "owner": "",
-   "episode": -1,
-   "title": "Something in the Moss",
-   "background": "dawn",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The colonnade is overgrown. Green threads pulse in the vines like veins.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Those threads lead to the grove. Elden keeps the grove.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "enemy:boss_elden",
-     "text": "Leave, Weaver. The moss has asked me to keep you out.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "Elden? Your eyes are all... threaded. That isn't you!",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "bartholomew",
-     "text": "",
-     "choices": [
-      {
-       "text": "We cut the threads.",
-       "reply": "Gently, if we can. Quickly, if we must."
-      },
-      {
-       "text": "Elden, fight it!",
-       "reply": "He hears you. But the threads hold him fast."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "stage_1-3_after",
-   "owner": "",
-   "episode": -1,
-   "title": "Elden, Unbound",
-   "background": "dawn",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The green threads go slack and drift away like pollen.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "elden",
-     "text": "...My head is quiet again. Forgive me. I was a puppet with a garden in it.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "elden",
-     "text": "Someone is gathering the stolen threads. Heroes are being bound, one by one.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "elden",
-     "text": "",
-     "choices": [
-      {
-       "text": "Then we free them all.",
-       "reply": "Then I hope your arms are strong, Weaver. There will be many."
-      },
-      {
-       "text": "Rest now.",
-       "reply": "Rest? No. I will tend your wounds instead. Lead on."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "stage_1-4",
-   "owner": "",
-   "episode": -1,
-   "title": "Down the Sunken Stair",
-   "background": "dusk",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The stairway descends into black water. Coral-crusted claws click on the steps.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bram",
-     "text": "Reefjaws. Hit 'em before their shells harden, or you'll be at it all night.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "hildergrant",
-     "text": "And if a boar charges down those stairs, I am stepping aside.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "bram",
-     "text": "",
-     "choices": [
-      {
-       "text": "Smash the shells!",
-       "reply": "Now you're talking my language!"
-      },
-      {
-       "text": "Watch for boars.",
-       "reply": "Heh. Already hear one snorting."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "stage_1-5",
-   "owner": "",
-   "episode": -1,
-   "title": "The Gilded Watch",
-   "background": "dusk",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Thornback boars root through the gatehouse. Gloomwing moths drift between the pillars.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "noct",
-     "text": "Do not breathe the moth dust. It steals the strength from your arms.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "Then I'll hold my breath! ...For how long?",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "noct",
-     "text": "",
-     "choices": [
-      {
-       "text": "Defend if it gets rough.",
-       "reply": "Wise. A raised guard turns a killing blow into a bruise."
-      },
-      {
-       "text": "Strike first.",
-       "reply": "Then strike true. I will sing you through it."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "stage_1-6",
-   "owner": "",
-   "episode": -1,
-   "title": "The Shattered Throne",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "In the shattered throne room, a figure lounges on a broken throne, wrapped in violet threads.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "enemy:boss_caelum",
-     "text": "Weaver, darling. You're late. I have been dueling shadows for hours.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "hildergrant",
-     "text": "Caelum. You owe me thirty gold and an apology.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "enemy:boss_caelum",
-     "text": "Cut my threads and I will pay both. Fail, and I keep the gold.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "hildergrant",
-     "text": "",
-     "choices": [
-      {
-       "text": "All in, then.",
-       "reply": "All in. My favourite way to lose a friend's money."
-      },
-      {
-       "text": "We'll free you, Caelum.",
-       "reply": "He's still in there. Smug as ever. Good sign."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "stage_1-6_after",
-   "owner": "",
-   "episode": -1,
-   "title": "Caelum, Unbound",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The violet threads snap one by one, ringing like harp strings.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "caelum",
-     "text": "Ah. That is much better. I was being terribly rude, wasn't I?",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "caelum",
-     "text": "The threads go up, Weaver. Up to the Skyreach Isles. Whoever stole them is building something there.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "caelum",
-     "text": "",
-     "choices": [
-      {
-       "text": "Then we go up.",
-       "reply": "Splendid. I do love a dramatic ascent."
-      },
-      {
-       "text": "Pay Hildergrant first.",
-       "reply": "...Must I? Very well. Thirty gold. And the apology. Later."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "stage_2-1",
-   "owner": "",
-   "episode": -1,
-   "title": "Skyreach Isles",
-   "background": "sky",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Islands drift above the clouds. Golden temple guardians wake as you land.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "aurelian",
-     "text": "Sunforged Golems. My ancestors built them to guard these isles.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "aurelian",
-     "text": "The stolen threads have woken them without a master. They will not stop on their own.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "aurelian",
-     "text": "",
-     "choices": [
-      {
-       "text": "Can they be stopped?",
-       "reply": "Their cores. Strike while their shells are thin."
-      },
-      {
-       "text": "Your ancestors built big.",
-       "reply": "We did everything big. It is a family failing."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "stage_2-2",
-   "owner": "",
-   "episode": -1,
-   "title": "The Cloudrail",
-   "background": "sky",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "A narrow bridge crosses open sky. Ashmaw Direwolves pace along the rails.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "kael",
-     "text": "Direwolves. They hit twice. Don't blink.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bram",
-     "text": "I never blink. Ask anyone.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "kael",
-     "text": "",
-     "choices": [
-      {
-       "text": "Guard the rear.",
-       "reply": "Fine. Nothing gets past me."
-      },
-      {
-       "text": "Race you across.",
-       "reply": "...You're on."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "stage_2-3",
-   "owner": "",
-   "episode": -1,
-   "title": "The Brassborn Forge",
-   "background": "dusk",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Heat pours from a forge carved into a floating mountain. Something enormous hammers inside.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bram",
-     "text": "That's... Durgan Ironhide. Pit legend. Never lost a fight.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "enemy:boss_durgan",
-     "text": "WHO INTERRUPTS THE FORGE? THE THREADS SAY HIT. SO I HIT.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bram",
-     "text": "He's bound. Look at his eyes. Durgan would never fight for a thread.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "bram",
-     "text": "",
-     "choices": [
-      {
-       "text": "Any weaknesses?",
-       "reply": "His left side. He drops his guard after a big swing."
-      },
-      {
-       "text": "Can we win this?",
-       "reply": "With you calling the shots? Yeah. I think we can."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "stage_2-3_after",
-   "owner": "",
-   "episode": -1,
-   "title": "Durgan, Unbound",
-   "background": "dusk",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The forge fire gutters. Durgan drops to one knee, laughing.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "durgan",
-     "text": "HA! First loss of my life, and I don't even remember throwing the punches!",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "durgan",
-     "text": "Next time, Weaver, we fight properly. Fists only. No threads.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "durgan",
-     "text": "",
-     "choices": [
-      {
-       "text": "Deal.",
-       "reply": "A deal! And a drink after. My treat."
-      },
-      {
-       "text": "Join us instead.",
-       "reply": "Join? Hmph. ...Fine. Only because you hit hard."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "stage_2-4",
-   "owner": "",
-   "episode": -1,
-   "title": "Eclipse",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The spire pierces the clouds. Above it, the sun is going dark.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "noct",
-     "text": "The threads all end here. And so does Vesper.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "enemy:boss_vesper",
-     "text": "Little Weaver. You came all this way to be unravelled.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "caelum",
-     "text": "Vesper never says little. Something is speaking through him.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "noct",
-     "text": "",
-     "choices": [
-      {
-       "text": "Together, then.",
-       "reply": "Together. I have already written the requiem. For the threads."
-      },
-      {
-       "text": "Hold on, Vesper.",
-       "reply": "He heard you. His blade arm hesitated. Now!"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "stage_2-4_after",
-   "owner": "",
-   "episode": -1,
-   "title": "Dawn Returns",
-   "background": "dawn",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The last threads unwind from the spire and fall like silver rain. The sun returns.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "vesper",
-     "text": "...Tch. Don't look at me like that. I'm fine.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "vesper",
-     "text": "Whoever did this is still out there. They wanted heroes as puppets. We should make them regret it.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "vesper",
-     "text": "",
-     "choices": [
-      {
-       "text": "We will.",
-       "reply": "Good. I'd hate to have been rescued for nothing."
-      },
-      {
-       "text": "Welcome back.",
-       "reply": "...Thanks. Really."
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "ev_dawn_prologue",
    "owner": "",
    "episode": -1,
@@ -8702,864 +7709,6 @@
        "reply": "I was, wasn't I? But only because you were right there."
       }
      ]
-    }
-   ]
-  },
-  {
-   "id": "stage_2-5",
-   "owner": "",
-   "episode": -1,
-   "title": "Skyfall Cascade",
-   "background": "sky",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Silver threads fall from the spire like rain, sliding off the edge of the isles into the clouds below.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "vesper",
-     "text": "They're not falling. They're being pulled. Something down there is reeling them in.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "caelum",
-     "text": "Then we follow the line, darling. Politely, with swords.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "bartholomew",
-     "text": "",
-     "choices": [
-      {
-       "text": "Where do the threads lead?",
-       "reply": "Down. Below the isles there is only Duskwood, and no one goes there willingly."
-      },
-      {
-       "text": "Let's move quickly.",
-       "reply": "Agreed. A pulled thread can be cut at the other end."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "stage_2-6",
-   "owner": "",
-   "episode": -1,
-   "title": "The Descent Gate",
-   "background": "dusk",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "A white gate stands at the foot of the cascade. A knight bows before it, wrapped in pale threads.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "enemy:boss_lucien",
-     "text": "Forgive me, Weaver. The Moth Weaver has asked me to guard this gate. A knight keeps his word.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "hector",
-     "text": "That's Sir Lucien! He bows to everyone, even to people he's about to hit.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "enemy:boss_lucien",
-     "text": "Especially to them. En garde.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_2-6_after",
-   "owner": "",
-   "episode": -1,
-   "title": "Lucien, Unbound",
-   "background": "dusk",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The pale threads part like a curtain. Lucien lowers his blade and bows, deeper than before.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "lucien",
-     "text": "My thanks, and my apologies. I swore an oath to a voice in the dark. That was foolish.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "lucien",
-     "text": "He calls himself the Moth Weaver. He wears wings like a mask, and he collects heroes the way some collect butterflies.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "...A Weaver. There should be no other Weaver but you.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "lucien",
-     "text": "He went down into Duskwood. I will show you the way.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_3-1",
-   "owner": "",
-   "episode": -1,
-   "title": "Duskwood Edge",
-   "background": "dusk",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Duskwood never sees the sun. Its trees glow faintly, and moss creeps along the path like it is listening.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "rowan",
-     "text": "The trees are crying. Can you hear it? Someone has been pulling threads out of their roots.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "pip",
-     "text": "I hear something. It's... squelching. It's DEFINITELY squelching.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Duskmoss. Mosslings that fed on stolen threads. Stay close, Weaver.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_3-2",
-   "owner": "",
-   "episode": -1,
-   "title": "Lantern Hollow",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Paper lanterns hang from every branch, and moths crowd around them. Hooded figures tend the flames.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "Lanterns! Is it a festival? ...Why do I feel like it isn't a festival.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "hector",
-     "text": "Those are Moth Acolytes. Whatever they're lighting the way for, I don't want to meet it in the dark.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "bartholomew",
-     "text": "",
-     "choices": [
-      {
-       "text": "Snuff the lanterns.",
-       "reply": "Good. Without light, the moths will scatter."
-      },
-      {
-       "text": "Who are they guiding?",
-       "reply": "We will find out at the end of the road."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "stage_3-3",
-   "owner": "",
-   "episode": -1,
-   "title": "The Mercenary's Toll",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "A toll gate made of bones and silk blocks the road. Someone is sitting on it, swinging his legs and laughing.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "enemy:boss_griff",
-     "text": "Toll's one Weaver, paid in full! Ha ha! Sorry, friend. The Moth Weaver pays in silk, and silk pays well.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bram",
-     "text": "Griff! You'd sell your own tail for a coin!",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "enemy:boss_griff",
-     "text": "Already did. Twice. Now hold still!",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_3-3_after",
-   "owner": "",
-   "episode": -1,
-   "title": "Griff, Unbound",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The silk around Griff unspools. He topples off the gate and lands in the moss, still laughing, more quietly now.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "griff",
-     "text": "Heh. That silk itched. Never take payment from a man with moth wings for a face.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "griff",
-     "text": "I saw them drag the star-cat deeper in. Ishan. They want his maps.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Maps of what?",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "griff",
-     "text": "Of where the threads go. All of them.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_3-4",
-   "owner": "",
-   "episode": -1,
-   "title": "Moonless Glade",
-   "background": "dusk",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "A glade where flowers used to bloom. Now the petals are grey, and the moths are feeding on them.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "elden",
-     "text": "This was a healing grove. Someone has drained it to the roots.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "rowan",
-     "text": "We can bring it back. Flowers grow back. Just... let me get the moths off first.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_3-5",
-   "owner": "",
-   "episode": -1,
-   "title": "Silkfall Bridge",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "A bridge of silk spans a black ravine. It sways with every step, and wolves wait on the far side.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "kael",
-     "text": "Wolves. Two bites each. Keep moving.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bram",
-     "text": "I'll go first. If it holds me, it holds anyone.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "kael",
-     "text": "...That's the problem.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_3-6",
-   "owner": "",
-   "episode": -1,
-   "title": "The Star Orrery",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "At the heart of Duskwood, a great brass orrery turns. Ishan stands at its centre, charting stars with threaded eyes.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "enemy:boss_ishan",
-     "text": "Seven threads to the roots. Nine to the moon. The Loom needs them all. Do not interrupt the count.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "reyn",
-     "text": "Ishan, it's us! You never get lost. Not even now. Come back.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "enemy:boss_ishan",
-     "text": "...Lost? I am exactly where he wants me.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_3-6_after",
-   "owner": "",
-   "episode": -1,
-   "title": "Ishan, Unbound",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The orrery grinds to a halt. Ishan blinks, then sits down hard on the brass floor.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "ishan",
-     "text": "I was mapping the world's threads for him. All of them. Where they are tied, where they could be pulled.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "ishan",
-     "text": "He is going to the Wyrmroot, where the world's roots run deepest. He wants to tie every thread to his Loom.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Then we go down. Before he finishes the knot.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_4-1",
-   "owner": "",
-   "episode": -1,
-   "title": "Rootgate",
-   "background": "depths",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Roots as wide as towers twist down into the dark. A gate has been carved into one of them.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "ishan",
-     "text": "The Wyrmroot Hollows. My maps say the threads run along the roots like rivers.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "hildergrant",
-     "text": "And rivers have smugglers. I'd bet my hat someone is moving threads through here.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_4-2",
-   "owner": "",
-   "episode": -1,
-   "title": "Glowworm Market",
-   "background": "depths",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Glowworms light an underground market. Most of the stalls are empty. One is piled high with stolen silk.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "hildergrant",
-     "text": "Told you. Smuggled threads, sold by the yard. Someone knows these tunnels well.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "pip",
-     "text": "Only one person knows tunnels that well. Marrek! ...Right? It's always Marrek.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_4-3",
-   "owner": "",
-   "episode": -1,
-   "title": "Smuggler's Run",
-   "background": "depths",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "A raft piled with silk drifts down an underground river. Marrek poles it along, grinning with threaded eyes.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "enemy:boss_marrek",
-     "text": "Special delivery for the Loom! No refunds, no returns, and absolutely no Weavers.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "hildergrant",
-     "text": "Marrek, you owe me a card game and an explanation.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "enemy:boss_marrek",
-     "text": "Put it on my tab!",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_4-3_after",
-   "owner": "",
-   "episode": -1,
-   "title": "Marrek, Unbound",
-   "background": "depths",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The raft runs aground. Marrek climbs off, wringing silk out of his tail.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "marrek",
-     "text": "Well. That's the worst job I ever took, and I once smuggled a live octopus.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "marrek",
-     "text": "The silk goes to the Heartwood Vault, at the bottom of the roots. Something's being spun down there.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "hildergrant",
-     "text": "Then I'll go ahead and look. Quietly. I'm very quiet when there's money on it.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Hildergrant, wait—",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_4-4",
-   "owner": "",
-   "episode": -1,
-   "title": "The Drowned Roots",
-   "background": "depths",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The tunnels flood with black water. Hildergrant's tracks lead down, and stop at the water's edge.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "marrek",
-     "text": "He went in. Of course he went in. Gamblers always double down.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Rootwyrms nest in these waters. Be ready, Weaver.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_4-5",
-   "owner": "",
-   "episode": -1,
-   "title": "Heartwood Vault",
-   "background": "depths",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "A vault inside the oldest root. Spools of silk line the walls, each one humming with a stolen thread.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "rowan",
-     "text": "Each spool is a hero. Or a tree. Or a river. He's taken so much.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "ishan",
-     "text": "And the biggest spool is missing. It's already been carried up. To the Loom.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_4-6",
-   "owner": "",
-   "episode": -1,
-   "title": "The Gambler's Wager",
-   "background": "depths",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "At the bottom of the vault, Hildergrant shuffles a deck of cards. Every card is wrapped in silk.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "enemy:boss_hildergrant",
-     "text": "I bet him I could stall you. I bet myself, actually. He took the bet.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "enemy:boss_hildergrant",
-     "text": "So now I have to win, Weaver. Nothing personal. Ante up.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "bartholomew",
-     "text": "",
-     "choices": [
-      {
-       "text": "We'll win you back.",
-       "reply": "Then let us play our hand."
-      },
-      {
-       "text": "You always lose to the Weaver.",
-       "reply": "Ha. That I do. But not without a fight."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "stage_4-6_after",
-   "owner": "",
-   "episode": -1,
-   "title": "Hildergrant, Unbound",
-   "background": "depths",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The cards scatter like leaves. Hildergrant catches one and laughs.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "hildergrant",
-     "text": "I lost the bet. But I won something better. He talked while he bound me.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "hildergrant",
-     "text": "The Loom of Night hangs in the moon's shadow, above everything. That's where he's going to tie the last knot.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Then that is where this ends.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_5-1",
-   "owner": "",
-   "episode": -1,
-   "title": "Moonlit Stair",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "A stair of silk climbs straight up into the night sky. The moon hangs huge and pale behind it.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "Is it just me, or is the moon... watching us?",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "vesper",
-     "text": "It's the Loom. It's weaving the moonlight. Keep climbing.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_5-2",
-   "owner": "",
-   "episode": -1,
-   "title": "Hall of Spools",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "A hall of endless spinning wheels. Each one draws a thread from the world below.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "caelum",
-     "text": "How tasteless. Somebody's been redecorating with other people's souls.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Cut the wheels as you pass. Every thread you free goes home.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_5-4",
-   "owner": "",
-   "episode": -1,
-   "title": "Moth Choir",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Thousands of moths sing in the dark, a low hum that makes your bones ache.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "noct",
-     "text": "A choir. Out of tune. I'll play them a requiem.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "vesper",
-     "text": "Play faster. They're getting louder.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_5-5",
-   "owner": "",
-   "episode": -1,
-   "title": "Threadstorm",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The threads whip through the air like a storm. Somewhere above, a great wheel turns.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Weaver. Before we go on. There is something I should have told you.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "I trained another Weaver, long ago. His name was Morrow. He was the best of us, and the most afraid.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "bartholomew",
-     "text": "",
-     "choices": [
-      {
-       "text": "Afraid of what?",
-       "reply": "Of losing heroes. He thought a bound hero could never be hurt again."
-      },
-      {
-       "text": "Is he the Moth Weaver?",
-       "reply": "...Yes. I think he is."
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "stage_5-6",
-   "owner": "",
-   "episode": -1,
-   "title": "The Moth Weaver",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "At the top of the storm stands the Loom of Night. A figure in a mask of moth wings works its threads.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "enemy:boss_morrow",
-     "text": "Bartholomew. You brought a Weaver. How sweet. And how late.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Morrow. Let them go. Heroes are not meant to be kept.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "enemy:boss_morrow",
-     "text": "Free heroes die, old man. Bound ones live forever. I'm saving them. All of them. Even from you.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "bartholomew",
-     "text": "",
-     "choices": [
-      {
-       "text": "We choose to be free.",
-       "reply": "Then show him, Weaver. Show him what free heroes can do."
-      },
-      {
-       "text": "Cut the threads!",
-       "reply": "Every last one!"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "stage_5-6_after",
-   "owner": "",
-   "episode": -1,
-   "title": "The Last Weaver",
-   "background": "dawn",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The Loom shatters. Threads pour down from the sky in every colour, finding their way home.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Morrow. It's over.",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The moth mask cracks and falls. Underneath is a tired young man, staring at his empty hands.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Even unravelled threads can be rewoven. You will come home with me.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "pip",
-     "text": "We did it! We actually did it! ...Can we have snacks now?",
-     "choices": []
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The sun rises over a world stitched back together. Somewhere far away, a single dark thread twitches.",
-     "choices": []
     }
    ]
   },
@@ -11302,6 +9451,1320 @@
      "speaker": "",
      "text": "The door slides shut. Outside, the canals whisper, and somewhere far off a drum keeps time with the stars.",
      "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_1-2",
+   "owner": "",
+   "episode": -1,
+   "title": "The Canal Gardens",
+   "background": "sanctum",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Morning in the sanctum. Sunlight falls through the roof onto the Sunwheel, cold and still. Itzel, the High Priestess, circles the Weaver slowly, her white feathers rustling.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "No fur. No feathers. No scales. And the wheel chose this.",
+     "choices": [],
+     "name": "Itzel",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "The wheel chose them. I just turned it.",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "You turned what no one has turned in a hundred years, against your father's law. Pray the sun forgives you before he does.",
+     "choices": [],
+     "name": "Itzel",
+     "emotion": "angry"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A drum sounds from the palace. Itzel turns away.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The council sits. You will stay inside these walls, Prince, both of you, until it is decided what this stranger is.",
+     "choices": [],
+     "name": "Itzel",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She sweeps out. Tezca lets out a long breath.",
+     "choices": []
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "home",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Later, in the guest loft. A pebble clicks against the shutter. Below the window, Reyn crouches on the canal wall.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "More tracks at the canal gardens. Beasts again. Fresh ones.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I'm not allowed out.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "I didn't ask you. I'm telling Hector. You can do what you like.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He drops out of sight. Tezca looks at the Weaver, then at the door.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...The council always takes all morning.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Let's go.",
+       "reply": ""
+      },
+      {
+       "text": "(Nod.)",
+       "reply": ""
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "In the corridor, Ollin is folding linens. He looks at them. He looks at the window. He sighs.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "I didn't see anything. Be back before the council ends, master. Please.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "dawn",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At the garden gate, Linden is waiting with his satchel, as if he'd been invited.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Reyn said beasts. Beasts means bites. Bites means you need me.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "How did you even know?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "The flowers told me. ...And Reyn walked past the clinic muttering.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Hector is already there, halberd on his shoulder, Reyn beside him.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Young lord. You're meant to be in the palace.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then you'd better come with us, so I'm safe.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Hector closes his eyes, just for a moment.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_1-2_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Arrowhead in the Reeds",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, Reyn kneels by a fallen beast and pulls something from its flank: a black arrowhead, heavy and sharp.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Iron. Nobody here works iron.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Then who does?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "And look at the tracks. They didn't wander in. Something was behind them, pushing. They weren't fleeing. They were driven.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca turns the arrowhead over in his hand. Far off, the council drum sounds again.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...The council.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Ollin is going to be so upset.",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "centerright"
+    }
+   ]
+  },
+  {
+   "id": "stage_1-3",
+   "owner": "",
+   "episode": -1,
+   "title": "The Arrowhead",
+   "background": "council",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The council hall. Balam sits at the head of the table, broad and still, a jade sword across his knees. Around him Itzel, Yaotl the war chief and old Ameyal argue over the fires on the coast and the beasts in the market.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Double the watch on the causeways. Whatever is coming, it comes from the east.",
+     "choices": [],
+     "name": "Yaotl",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And the stranger in the guest loft? Do we double the watch on them too?",
+     "choices": [],
+     "name": "Ameyal",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The doors open. Tezca walks in, muddy to the knees, with Hector, Reyn, Linden and the Weaver behind him. The hall goes silent.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca walks to the table and lays the black arrowhead in front of his father.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I went out. I took the Weaver. Linden came too. That's all of it.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The councillors murmur. Tezca stands very straight and waits for the storm. It doesn't come. Balam picks up the arrowhead and turns it over.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Where?",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "The canal gardens, Great Chief. In a beast's side. Foreign iron. The beasts weren't fleeing the jungle. They were driven out of it.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam looks at the arrowhead for a long time.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And the stranger walks where it pleases, the day after it fell out of the sky. It cannot wander unwatched, Balam.",
+     "choices": [],
+     "name": "Yaotl",
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "No. It cannot. You brought the Weaver here, Tezca. You found this. Then you'll carry what comes with it.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "From today you are the Weaver's keeper. Whatever they do is on your head.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Then I'll stay close to him.",
+       "reply": "",
+       "jump": "b1_0"
+      },
+      {
+       "text": "Then let's find who's driving the beasts.",
+       "reply": "",
+       "jump": "b1_1"
+      },
+      {
+       "text": "(Nod in silence.)",
+       "reply": "",
+       "jump": "b1_2"
+      }
+     ]
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "b1_0",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...You don't have to sound so sure.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Jump",
+     "speaker": "",
+     "text": "",
+     "label": "b1_end",
+     "choices": []
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "b1_1",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "At least one of you is thinking ahead.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "happy"
+    },
+    {
+     "kind": "Jump",
+     "speaker": "",
+     "text": "",
+     "label": "b1_end",
+     "choices": []
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "b1_2",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "It doesn't even speak.",
+     "choices": [],
+     "name": "Yaotl",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "It speaks when it has something to say.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Jump",
+     "speaker": "",
+     "text": "",
+     "label": "b1_end",
+     "choices": []
+    },
+    {
+     "kind": "Label",
+     "speaker": "",
+     "text": "",
+     "label": "b1_end",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The city needs calming, and you need to learn it. Help where you're needed. Take the Weaver with you. And come back before dark.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Yes, Father.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "As they leave, Hector lets out a breath he has been holding since the doors.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Ameyal",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "He didn't shout.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I know. That was worse.",
+     "choices": [],
+     "emotion": "sad"
+    }
+   ]
+  },
+  {
+   "id": "stage_1-4",
+   "owner": "",
+   "episode": -1,
+   "title": "Herbs for the Clinic",
+   "background": "market",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Corin's clinic, near the market. Every mat is taken by farmers hurt in the canal attack. Corin, a red panda with his sleeves rolled up, doesn't look up from a bandage.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "corin",
+     "text": "If you're not bleeding, you're in the way.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "My father sent us to help. I'm speaking for the Weaver.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "corin",
+     "text": "The Weaver can carry a basket? Good. I'm out of feverleaf and marigold. They grow on the herb plots past the chinampas.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "I know the plots! I know which leaves are which!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "corin",
+     "text": "Then go. And mind the beasts. They've been nosing round out there since yesterday.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He marks a tally on the wall.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "corin",
+     "text": "That's twenty-three today.",
+     "choices": [],
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "stage_1-5",
+   "owner": "",
+   "episode": -1,
+   "title": "Among the Herb Plots",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The herb plots, midmorning. Something is chewing the marigolds.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_1-6",
+   "owner": "",
+   "episode": -1,
+   "title": "Lanu's Patch",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "In the shade at the end of the plots, a woolly possum hangs by his tail from a branch, glaring at them upside down.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "Off. My. Plants.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "We only need some feverleaf, for the clinic...",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "Everyone only needs some. Then there's none.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Linden kneels and looks closely at the patch, then gently straightens a crushed stem.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "You've been keeping the beetles off these. That's why they're the best ones here.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Lanu blinks.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "...Take three. Only three. From the edge.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A rustle in the brush. Beasts.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "And get THOSE off my plants too.",
+     "choices": [],
+     "emotion": "angry"
+    }
+   ]
+  },
+  {
+   "id": "stage_1-6_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Lanu's Patch",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, Lanu has gone back up his tree. A fourth stem of feverleaf lies on the path, neatly cut.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "He likes us.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "He tolerates us.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    }
+   ]
+  },
+  {
+   "id": "stage_1-7",
+   "owner": "",
+   "episode": -1,
+   "title": "The Empty Schoolroom",
+   "background": "steps",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A small schoolroom off the temple plaza. Rows of slates, and no children. Elden, an old owl in spectacles, stands at the front lecturing to empty mats.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "...and that is why the planting calendar has twenty days in each... ah. Visitors. Three more than I've had all morning.",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Where is everyone?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "At home, behind locked doors. The beasts came through the schoolyard yesterday. Their parents won't send them, and frankly I can't blame them.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He takes off his spectacles and polishes them.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "If someone were to walk them in, and clear the yard first, I might even get to teach.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then we'll do it. The Weaver and I.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "Splendid. I'll prepare a lesson on bravery. Short, I think. They'll have just seen some.",
+     "choices": [],
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "stage_1-8",
+   "owner": "",
+   "episode": -1,
+   "title": "The Schoolyard",
+   "background": "steps",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The schoolyard, noon. The beasts don't want to leave either.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_1-9",
+   "owner": "",
+   "episode": -1,
+   "title": "Lumen's Song",
+   "background": "steps",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Door to door, the crew gathers the children, but they won't walk past the broken fence. One starts to cry, then all of them.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then music: a ring-tailed lemur with a lute strolls up the lane, already playing.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lumen",
+     "text": "What's this? A crowd of twelve, and nobody clapping? That won't do.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He plays a silly marching song. One child giggles. Then they're all following him in a line, through the yard and into the schoolroom.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "How did you do that?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "lumen",
+     "text": "A frightened child walks slowly. A singing child marches. Elementary, Prince.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Inside, Elden starts the lesson. Before they go, he catches Tezca at the door.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "One more thing. I've been reading in the palace archive. An old record says that long ago, when the Sunwheel was broken, one piece went south, as a gift between kings.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Broken? The wheel was broken?",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "So it says. I mean to find out more. Come and see me again soon. I'll have it worked out by then.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A last pack of beasts noses at the fence. Lumen keeps playing.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_1-10",
+   "owner": "",
+   "episode": -1,
+   "title": "The Dawn Flour Carts",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Before sunrise at the market gate. Renzo, a big capybara, is loading sacks of maize flour onto a cart.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "renzo",
+     "text": "Third morning running. Someone raids my carts on the road in, and the bakeries go without. Sit. Eat something first. Then help me get there.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He presses warm tamales into everyone's hands.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "renzo",
+     "text": "The stallholders say it's the masked one. The weasel. They always say it's the masked one.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_1-11",
+   "owner": "",
+   "episode": -1,
+   "title": "The Road In",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The road in, dawn. Flour on the stones.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_1-12",
+   "owner": "",
+   "episode": -1,
+   "title": "Breno's Mask",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A torn flour sack, a trail of paw prints, and a long-tailed weasel with a dark mask across his eyes, sitting on a wall eating an apple.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "Before you say anything: no.",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "You're the one with the mask.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "I was born with the mask. Nobody ever believes that.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He points the apple at the trail.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "Those prints have four toes. I have five. Your thief has fur, fangs and no manners.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Something snarls in the ditch.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "breno",
+     "text": "See? For once, it wasn't me.",
+     "choices": [],
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "stage_1-12_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Breno's Mask",
+   "background": "market",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, Renzo's carts roll in. Breno has vanished. So has one tamale from the top of the basket.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "renzo",
+     "text": "Well. He earned that one.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    }
+   ]
+  },
+  {
+   "id": "stage_1-13",
+   "owner": "",
+   "episode": -1,
+   "title": "Ore for the Forge",
+   "background": "market",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Garrick's forge on the edge of the market: heat, sparks and humming. Garrick, a big lion, is hammering a bronze spearhead.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "The chief wants every guard on the walls armed by the next moon. Bronze, copper, obsidian. Can't forge what I haven't got, and my ore's stuck at the quarry gate.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "We'll bring it.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "Through the rough quarter? Beasts and worse. Mind your feet, Prince, and bring it back in one piece.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca shows him the arrowhead. Garrick stops humming.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "Iron. I couldn't make that if I tried. That came off a ship.",
+     "choices": [],
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "id": "stage_1-14",
+   "owner": "",
+   "episode": -1,
+   "title": "The Rough Quarter",
+   "background": "market_eve",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The rough quarter, afternoon. Narrow lanes, too many shadows.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_1-15",
+   "owner": "",
+   "episode": -1,
+   "title": "Jasper's Orders",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At the quarry gate, a raccoon in a courier's satchel is waiting on the ore carts.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "Ore for Garrick, order of the chief, forty baskets, deliver by sundown, and yes, before you ask, I've read it.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You read the chief's orders?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "I read everything I carry. How else would I know which ones are urgent?",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He hands Tezca a letter.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "jasper",
+     "text": "This one's yours, by the way. From Ollin. It says, and I'm quoting, 'Please come home before dark.'",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_1-15_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Jasper's Orders",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The carts roll back to the forge. Garrick hums the whole way.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_1-16",
+   "owner": "",
+   "episode": -1,
+   "title": "The Runner",
+   "background": "palace",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Evening. The council is sitting late, and Tezca and the Weaver are outside the doors, reporting the day to Ollin, who is mostly relieved they're home.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Feet slap on stone. A small mouse in a runner's sash comes flying up the corridor and nearly crashes into them.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "The Chief! I have to... the Chief!",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "council",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He bursts through the council doors. Tezca and the Weaver follow him in.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "Great Chief! Raiders! They hit a village on the jungle road, one that pays you tribute. Burned the granary. Took the young ones' food. Its chief says she'll speak only to the royal house.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The council erupts.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The east again. I said so.",
+     "choices": [],
+     "name": "Yaotl",
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I cannot leave the council. Not now.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks down the table at his son. Something passes over his face: the chief and the father arguing, and the chief winning.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Tezca. You will go, in my name. Hector goes with you. Reyn. Linden, to heal. And the Weaver, since you are their keeper and they are yours.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Me? You're sending me?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "You carried the Weaver through a whole day without losing them. Carry this.",
+     "choices": [],
+     "name": "Balam"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He grips Tezca's shoulder, briefly.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And come home.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Weaver... will you come?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "I stand beside you.",
+       "reply": ""
+      },
+      {
+       "text": "(Step forward beside him.)",
+       "reply": ""
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then we leave at dawn.",
+     "choices": [],
+     "emotion": "happy"
     }
    ]
   }
@@ -15792,38 +15255,31 @@
  "bonusStories": [
   {
    "hero": "lucien",
-   "stage": "2-6",
+   "stage": "",
    "story": "bonus_lucien"
   },
   {
    "hero": "griff",
-   "stage": "3-3",
+   "stage": "",
    "story": "bonus_griff"
   },
   {
    "hero": "ishan",
-   "stage": "3-6",
+   "stage": "",
    "story": "bonus_ishan"
   },
   {
    "hero": "marrek",
-   "stage": "4-3",
+   "stage": "6-18",
    "story": "bonus_marrek"
   },
   {
    "hero": "hildergrant",
-   "stage": "4-6",
+   "stage": "2-5",
    "story": "bonus_hildergrant"
   }
  ],
- "recaps": [
-  "You woke in the ruins of the Shattered Arches with Bartholomew at your side. Someone has been stealing the world's threads and binding heroes with them, and the ruins are crawling with monsters. Your first task: clear the Arches and free whoever is waiting at the broken throne.",
-  "You freed Caelum at the Shattered Throne, and the duelist paid his debt with a clue: the stolen threads lead up to the Skyreach Isles. Now the floating islands are stirring, their old golems awake without a master, and something waits at the Descent Gate.",
-  "On the Skyreach Isles you freed Sir Lucien at the Descent Gate. He named the thief: the Moth Weaver, who wears wings like a mask and collects heroes. Bartholomew was shaken; there should be no Weaver but you. The trail now runs into Duskwood, where the trees are crying for their stolen roots.",
-  "In Duskwood you freed Griff, then found Ishan charting the world's threads inside a great brass orrery. Freed at last, he told you the Moth Weaver means to tie every thread to his Loom, starting where the roots run deepest: the Wyrmroot Hollows. You are heading down.",
-  "Deep in the Wyrmroot you freed Marrek and won Hildergrant back from a rigged wager. Hildergrant listened while he was bound: the Loom of Night hangs in the moon's shadow, and that is where the Moth Weaver will tie the last knot. The silk stair climbs into the night sky.",
-  "You climbed the Loom of Night and faced the Moth Weaver. The Loom shattered, the threads went home, and under the cracked mask was Morrow, Bartholomew's tired old apprentice. Bartholomew has taken him home to be rewoven. For now, the world's threads hold, and your heroes are free."
- ],
+ "recaps": [],
  "weaponBanners": [
   {
    "id": "forge_tezca",

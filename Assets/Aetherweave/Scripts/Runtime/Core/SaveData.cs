@@ -146,6 +146,11 @@ namespace Aetherweave
         public long staminaStamp;
         /// <summary>True once staminaStamp counts in UTC ticks (23 Dec); older saves stored local time and are converted once.</summary>
         public bool staminaUtc;
+        /// <summary>The campaign this save's progress belongs to: 0 the old campaign, 2 the new two-act campaign (25 Dec).
+        /// Older saves restart the story at 1-1 once, keep the features they had opened, and get a thank-you mail.</summary>
+        public int campaign;
+        /// <summary>Features opened in the old campaign, kept open after the story restarted (Feature names).</summary>
+        public List<string> keptUnlocks = new List<string>();
         /// <summary>The latest local time this save has seen (ticks). Daily resets never go back before it, so setting the
         /// phone's clock back can't pay a day twice (owner, 23 Dec).</summary>
         public long latestSeen;

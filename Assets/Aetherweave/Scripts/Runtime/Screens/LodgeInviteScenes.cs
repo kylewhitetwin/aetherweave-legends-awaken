@@ -4258,11 +4258,14 @@ namespace Aetherweave
         /// <summary>The stage that frees Bartholomew. REMINDER (owner, 24 Dec): Act 1 is gaining stages before the party leaves
         /// the city, so this is no longer 1-6 once the new stages go in: set it to the stage that frees him when that
         /// mission is written. Pip's scenes and lines that name Bartholomew wait for it too (LodgeLines.Gate).</summary>
-        public const string BartholomewFreed = "1-6";
+        public const string BartholomewFreed = "3-8";   // the new campaign (25 Dec): 3-8, the Bartholomew boss in Tetzcatlan
 
         /// <summary>The stage of the Tlaxcatlan feast, where Bram and Durgan first meet (owner, 24 Dec). REMINDER: a placeholder
         /// until Act 1 is renumbered; set it to the feast's stage then. Their Lodge scenes and lines about each other wait for it.</summary>
-        public const string TlaxcatlanFeast = "3-6";
+        public const string TlaxcatlanFeast = "4-16";   // the new campaign (25 Dec): 4-16, Durgan at the feast
+
+        /// <summary>A stage id no campaign has: the scenes it gates stay locked until the owner reviews their lore (25 Dec).</summary>
+        public const string LoreReview = "lore-review";
 
         static string StoryNeed(string hero, string outing)
         {
@@ -4273,11 +4276,13 @@ namespace Aetherweave
                 case "pip/pip_loft": case "pip/tavern": case "pip/stars": case "pip/fav_pip": return BartholomewFreed;
                 // owner, 24 Dec: Bram and Durgan first meet at the Tlaxcatlan feast; scenes that mention their rivalry wait for it
                 case "durgan/tavern": case "durgan/stars": case "durgan/bath": case "durgan/room": case "bram/tavern": return TlaxcatlanFeast;
-                case "hildergrant/room": return "4-6";
-                case "lucien/bath": case "lucien/room": return "2-6";
-                case "ishan/bath": case "ishan/room": return "3-6";
-                case "griff/bath": case "griff/room": return "3-3";
-                case "marrek/bath": case "marrek/room": return "4-3";
+                // the new campaign (25 Dec): Hildergrant joins the road at 2-5 and Marrek at 6-18; Lucien, Ishan and Griff were
+                // freed bosses of the old campaign and aren't bound in the new one, so their scenes that speak of it wait for a lore review
+                case "hildergrant/room": return "2-5";
+                case "lucien/bath": case "lucien/room": return LoreReview;
+                case "ishan/bath": case "ishan/room": return LoreReview;
+                case "griff/bath": case "griff/room": return LoreReview;
+                case "marrek/bath": case "marrek/room": return "6-18";
                 case "reyn/canoe": case "reyn/room": return "1-2";
                 // owner, 25 Dec: Aurelian's stargazing (Tezca in exile) waits for Act 2; his room (Tezca crowned) for the end of Act 2
                 case "aurelian/stars": return Game.DB != null ? Game.DB.act2StartsAfter : null;
