@@ -121,6 +121,8 @@ namespace Aetherweave
             // owner, 26 Dec: the minors get scenes of their own in place of the bathhouse (bond 3) and your room (bond 5)
             new Outing { id = "tezca_story", name = "Story hour with Ollin", place = "Palace Courtyard", bondNeeded = 3, dayOnly = true, you = new Vector3(-12f, 0f, 2.6f), youFace = 0f, him = new Vector3(-10.6f, 0f, 3.1f), hisFace = -110f },
             new Outing { id = "tezca_shrine", name = "The marigold shrine", place = "Palace Garden", bondNeeded = 5, nightOnly = true, you = new Vector3(-12f, 0f, 2.6f), youFace = 0f, him = new Vector3(-10.6f, 0f, 3.1f), hisFace = -110f },
+            new Outing { id = "reyn_final1", name = "Just sand", place = "Reyn's Camp", bondNeeded = 5, nightOnly = true, you = new Vector3(-73.4f, 0f, -38.6f), youFace = 120f, him = new Vector3(-70.8f, 0f, -39.2f), hisFace = -70f },
+            new Outing { id = "reyn_final2", name = "Just sand", place = "Reyn's Camp", bondNeeded = 5, nightOnly = true, you = new Vector3(-73.4f, 0f, -38.6f), youFace = 120f, him = new Vector3(-70.8f, 0f, -39.2f), hisFace = -70f },
             new Outing { id = "tezca_father1", name = "What Father remembers", place = "Palace Garden", bondNeeded = 5, nightOnly = true, you = new Vector3(-12f, 0f, 2.6f), youFace = 0f, him = new Vector3(-10.6f, 0f, 3.1f), hisFace = -110f },
             new Outing { id = "tezca_father2", name = "What Father remembers", place = "Palace Garden", bondNeeded = 5, nightOnly = true, you = new Vector3(-12f, 0f, 2.6f), youFace = 0f, him = new Vector3(-10.6f, 0f, 3.1f), hisFace = -110f },
             new Outing { id = "bram_bout", name = "The title bout", place = "The Pit", bondNeeded = 5, nightOnly = true, you = new Vector3(39f, 0.03f, -80.6f), youFace = 180f, him = new Vector3(39f, 0.03f, -83.4f), hisFace = 0f },
@@ -143,6 +145,9 @@ namespace Aetherweave
                 case "bram_bout": return !(SceneSeen("bram", "room") && SceneChoice("bram", "room") == 1);
                 case "bram_belts": return !(SceneSeen("bram", "room") && SceneChoice("bram", "room") == 2);
                 // owner, 26 Dec: Tezca's final scene opens after the marigold shrine; its opening follows that scene's answer
+                // owner, 26 Dec: Reyn's final scene opens after his room scene; its opening follows that scene's answer
+                case "reyn_final1": return !(SceneSeen("reyn", "room") && SceneChoice("reyn", "room") == 1);
+                case "reyn_final2": return !(SceneSeen("reyn", "room") && SceneChoice("reyn", "room") == 2);
                 case "tezca_father1": return !(SceneSeen("tezca", "tezca_shrine") && SceneChoice("tezca", "tezca_shrine") == 1);
                 case "tezca_father2": return !(SceneSeen("tezca", "tezca_shrine") && SceneChoice("tezca", "tezca_shrine") == 2);
             }

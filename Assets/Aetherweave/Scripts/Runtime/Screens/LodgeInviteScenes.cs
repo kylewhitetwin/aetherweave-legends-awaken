@@ -252,6 +252,49 @@ namespace Aetherweave
                     "~He stands, brushing the petals off his knees.",
                     "H:Thanks for coming, Weaver. I think she'd have liked you. Ollin says she liked anyone who made trouble for a good reason.",
                     "H:Same time next seventh day? Bring a marigold. She gets lots, but she deserves more.") },
+                // owner-approved 26 Dec: Reyn's final scene, after his room scene ("Tell Balam tomorrow")
+                { "reyn_final1", Sc("reyn",
+                    "~Dawn, in Balam's hall. You and Reyn stand before the Great Chief's seat. The two arrowheads lie on a cloth between you. Balam hears all of it without a word.",
+                    "@Balam|S:You went alone.",
+                    "S:Yes, Great Chief.",
+                    "@Balam|N:And came back, and brought it to me with the Weaver beside you. That's two good calls, scout. Most men manage one.",
+                    "@Balam|S:Take Hector and twenty spears. Burn the cages. Let the beasts go.",
+                    "@Balam|S:And bring me one cage door with his mark on it. One day the other cities will need to see it.",
+                    "~Outside, on the palace steps, Reyn lets out a breath he seems to have been holding for three days.",
+                    "E:Together. It was easier together. Don't tell anyone I said that.",
+                    "~Two nights later, the cages burn.",
+                    "~His island camp, late. The fire is small again. The tracking wall is bare: every red cord is taken down and coiled on the crate.",
+                    "N:Nothing left to point at. First time in years.",
+                    "~He picks up the jar of sand from his father's last camp and turns it in his hands.",
+                    "S:I told you, if I open it, it's just sand.",
+                    "N:I think I'm ready for it to be just sand.",
+                    "~He walks to the end of the jetty, pulls the stopper, and pours it slowly into the lake. The water takes it without a sound.",
+                    "S:That was the last camp. This is the next one.",
+                    "~He sits back down by the fire, beside you, closer than he usually sits.",
+                    "N:Two scouts, one fire. You take the first watch.",
+                    "H:...No. I'll take it. And when it's your turn, I'll actually sleep.",
+                    "~Then, very quietly, he says a word you've never heard: his father's name for him. Just once. The lake carries it, the way he said it would.",
+                    "H:Now two people know it. That's enough.") },
+                // owner-approved 26 Dec: Reyn's final scene, after his room scene ("You decide, Reyn")
+                { "reyn_final2", Sc("reyn",
+                    "~Four nights later, there's a knock at your window. Reyn again: thinner, muddier, with a bandage round one arm.",
+                    "S:Eleven cages. Forty beasts. Six of Cacamatl's coyotes, and a smith.",
+                    "N:I walked into Balam's hall this morning and told him everything. My call. My weight.",
+                    "N:He listened. Then he said, \"Take Hector and twenty spears.\" That was all. No shouting. He trusted the call.",
+                    "S:He asked for one cage door with Cacamatl's mark. For the other cities. Someday.",
+                    "H:We burned the cages last night. Let the beasts go into the jungle. They ran the right way, for once.",
+                    "~His island camp, late. The fire is small again. The tracking wall is bare: every red cord is taken down and coiled on the crate.",
+                    "N:Nothing left to point at. First time in years.",
+                    "~He picks up the jar of sand from his father's last camp and turns it in his hands.",
+                    "S:I told you, if I open it, it's just sand.",
+                    "N:I think I'm ready for it to be just sand.",
+                    "~He walks to the end of the jetty, pulls the stopper, and pours it slowly into the lake. The water takes it without a sound.",
+                    "S:That was the last camp. This is the next one.",
+                    "~He sits back down by the fire, beside you, closer than he usually sits.",
+                    "N:Two scouts, one fire. You take the first watch.",
+                    "H:...No. I'll take it. And when it's your turn, I'll actually sleep.",
+                    "~Then, very quietly, he says a word you've never heard: his father's name for him. Just once. The lake carries it, the way he said it would.",
+                    "H:Now two people know it. That's enough.") },
                 // owner-approved 26 Dec: Tezca's final scene, after the marigold shrine ("Tell her yourself")
                 { "tezca_father1", Sc("tezca",
                     "~Tezca is kneeling at the shrine again, talking to it in a low voice, the way he did last time. He doesn't hear the garden gate.",
@@ -4500,7 +4543,8 @@ namespace Aetherweave
                 case "ishan/bath": case "ishan/room": return LoreReview;
                 case "griff/bath": case "griff/room": return LoreReview;
                 case "marrek/bath": case "marrek/room": return "6-18";
-                case "reyn/canoe": case "reyn/room": return "1-2";
+                case "reyn/canoe": return "1-2";
+                case "reyn/room": return "3-16";   // owner, 26 Dec: it names Cacamatl, exposed in Chapter III
                 // owner, 25 Dec: Aurelian's stargazing (Tezca in exile) waits for Act 2; his room (Tezca crowned) for the end of Act 2
                 case "aurelian/stars": return Game.DB != null ? Game.DB.act2StartsAfter : null;
                 case "aurelian/room": return Game.DB != null ? Game.DB.act2EndsAfter : null;
