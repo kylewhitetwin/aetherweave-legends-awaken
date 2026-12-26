@@ -2758,6 +2758,43 @@
     0.36,
     0.34
    ]
+  },
+  {
+   "id": "boss_durgan_bound",
+   "name": "Durgan, Bound",
+   "element": "ember",
+   "hpMul": 10.2,
+   "atkMul": 2.25,
+   "defMul": 1.55,
+   "speed": 110,
+   "boss": true,
+   "tier": 15,
+   "hero": "durgan",
+   "trait": "Enrage",
+   "traitChance": 1.0,
+   "traitPower": 0.4,
+   "desc": "Aldent's greatest soldier, bound by the holy city's own stone. He said no. It didn't matter."
+  },
+  {
+   "id": "boss_aldent",
+   "name": "Lord Aldent",
+   "element": "ember",
+   "hpMul": 11.5,
+   "atkMul": 2.35,
+   "defMul": 1.7,
+   "speed": 112,
+   "boss": true,
+   "tier": 16,
+   "trait": "Sunder",
+   "traitChance": 0.5,
+   "traitPower": 0.3,
+   "desc": "A great bull of the Sable Crown in black and silver. Everything is his eventually. He is only early.",
+   "art": "raider_captain",
+   "tint": [
+    0.36,
+    0.34,
+    0.4
+   ]
   }
  ],
  "stages": [
@@ -6195,6 +6232,356 @@
    "outro": "",
    "power": 1.0,
    "place": "home",
+   "waves": []
+  },
+  {
+   "id": "10-1",
+   "name": "Marrek's Confession",
+   "chapter": 9,
+   "level": 78,
+   "boss": false,
+   "intro": "stage_10-1",
+   "outro": "",
+   "power": 1.0,
+   "place": "home",
+   "waves": []
+  },
+  {
+   "id": "10-2",
+   "name": "The Race Begins",
+   "chapter": 9,
+   "level": 78,
+   "boss": false,
+   "intro": "stage_10-2",
+   "outro": "",
+   "power": 1.4,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "direwolf",
+      "direwolf"
+     ]
+    },
+    {
+     "enemies": [
+      "direwolf",
+      "duskhorn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10-3",
+   "name": "The Highland Road",
+   "chapter": 9,
+   "level": 79,
+   "boss": false,
+   "intro": "stage_10-3",
+   "outro": "",
+   "power": 1.45,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "stormdrake",
+      "cinderbat"
+     ]
+    },
+    {
+     "enemies": [
+      "stormdrake",
+      "stormdrake",
+      "cinderbat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10-4",
+   "name": "Smoke on the Horizon",
+   "chapter": 9,
+   "level": 79,
+   "boss": false,
+   "intro": "stage_10-4",
+   "outro": "",
+   "power": 1.45,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "rootwyrm",
+      "nightmaw"
+     ]
+    },
+    {
+     "enemies": [
+      "rootwyrm",
+      "rootwyrm",
+      "nightmaw"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10-5",
+   "name": "Too Late",
+   "chapter": 9,
+   "level": 80,
+   "boss": false,
+   "intro": "stage_10-5",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "10-6",
+   "name": "The Survivors",
+   "chapter": 9,
+   "level": 80,
+   "boss": false,
+   "intro": "stage_10-6",
+   "outro": "stage_10-6_after",
+   "power": 1.5,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "ironshod_soldier",
+      "ironshod_soldier"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_soldier",
+      "ironshod_soldier",
+      "warhound_tracker"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10-7",
+   "name": "The Great Plaza",
+   "chapter": 9,
+   "level": 81,
+   "boss": false,
+   "intro": "stage_10-7",
+   "outro": "",
+   "power": 1.5,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "ironshod_soldier",
+      "ironshod_soldier",
+      "ironshod_soldier"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_soldier",
+      "ironshod_soldier",
+      "ironshod_hound"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10-8",
+   "name": "The Temple Courts",
+   "chapter": 9,
+   "level": 81,
+   "boss": false,
+   "intro": "stage_10-8",
+   "outro": "",
+   "power": 1.5,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "ironshod_soldier",
+      "ironshod_hound"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_soldier",
+      "ironshod_soldier",
+      "ironshod_hound"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10-9",
+   "name": "The Pyramid's Foot",
+   "chapter": 9,
+   "level": 82,
+   "boss": false,
+   "intro": "stage_10-9",
+   "outro": "",
+   "power": 1.55,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "ironshod_hound",
+      "ironshod_hound"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_hound",
+      "ironshod_hound",
+      "warhound_tracker"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10-10",
+   "name": "The Pyramid Stair",
+   "chapter": 9,
+   "level": 82,
+   "boss": false,
+   "intro": "stage_10-10",
+   "outro": "",
+   "power": 1.55,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "ironshod_soldier",
+      "ironshod_soldier"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_soldier",
+      "ironshod_hound",
+      "ironshod_soldier"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10-11",
+   "name": "Boss: Durgan",
+   "chapter": 9,
+   "level": 83,
+   "boss": true,
+   "intro": "stage_10-11",
+   "outro": "stage_10-11_after",
+   "power": 1.6,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "boss_durgan_bound"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10-12",
+   "name": "Boss: Aldent",
+   "chapter": 9,
+   "level": 84,
+   "boss": true,
+   "intro": "stage_10-12",
+   "outro": "",
+   "power": 1.65,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "ironshod_soldier",
+      "ironshod_soldier"
+     ]
+    },
+    {
+     "enemies": [
+      "boss_aldent"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10-13",
+   "name": "Beaten",
+   "chapter": 9,
+   "level": 84,
+   "boss": false,
+   "intro": "stage_10-13",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "10-14",
+   "name": "The Long Road Home",
+   "chapter": 9,
+   "level": 85,
+   "boss": false,
+   "intro": "stage_10-14",
+   "outro": "",
+   "power": 1.55,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "direwolf",
+      "nightmaw"
+     ]
+    },
+    {
+     "enemies": [
+      "direwolf",
+      "direwolf",
+      "nightmaw"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10-15",
+   "name": "Aldent's Army",
+   "chapter": 9,
+   "level": 85,
+   "boss": false,
+   "intro": "stage_10-15",
+   "outro": "",
+   "power": 1.6,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "ironshod_soldier",
+      "ironshod_hound"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_soldier",
+      "ironshod_soldier",
+      "ironshod_hound"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10-16",
+   "name": "The Lake in Sight",
+   "chapter": 9,
+   "level": 86,
+   "boss": false,
+   "intro": "stage_10-16",
+   "outro": "",
+   "power": 1.0,
+   "place": "road",
    "waves": []
   },
   {
@@ -26854,6 +27241,1119 @@
      "speaker": "",
      "text": "At the foot of the steps, someone is waiting for them: Marrek, turning his ledger over in his hands. He isn't smiling.",
      "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_10-1",
+   "owner": "",
+   "episode": -1,
+   "title": "Marrek's Confession",
+   "background": "steps",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Night, at the foot of the palace steps, on the evening they came home. Marrek turns his ledger over in his hands, and doesn't open it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Little prince. I need to tell you something, and I need to tell it before I lose my nerve. Again.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Again?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "I've lost it every night since Chalchapan.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He holds up the ledger.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Before I ever met you, a grey mockingbird came to my boat with a bag of gold. She bought my charts. The sea road from the islands to the coast below Ehecatepec: every reef, every channel, every safe harbour. The best charts on the coast. I drew them myself.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Silence on the steps.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "That's how the ships came so fast.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "That's how. I stopped writing in this the day I met you. I couldn't put you in it.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Why tell us now?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Because tonight, in the harbour, a fisherman told me the white sails have been off that coast for a moon. And I drew them the way.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Running feet. A small grey mouse takes the palace steps three at a time and nearly falls up the last one.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "Prince Tezca! The Great Chief! Ehecatepec! Ehecatepec has opened its gates to the lord of the ships!",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "council",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The council hall, minutes later. Balam, Itzel, the crew. Tavi is still out of breath.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "The priests welcomed him as a guest. A feast in the great plaza. That was four days ago. A trader who got out over the wall told the runners. Nobody else has come out since.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Ehecatepec has never opened its gates to anyone. Not even to us.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Durgan will be at his side.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Then I'm going.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "You're all going. Tonight.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Itzel looks at the satchel at Tezca's hip, where the two new shards glow through the cloth.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Those stones belong on the cushion with the others, prince.",
+     "choices": [],
+     "name": "Itzel",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tavi",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "There's no time to set them. I'll bring them back.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam looks at Marrek, who has not moved from the doorway.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And this one?",
+     "choices": [],
+     "name": "Balam"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "He told us the truth.",
+       "reply": "He didn't have to tell us, Father. He did."
+      },
+      {
+       "text": "Keep him here.",
+       "reply": "Keep him here, Father. We'll decide when I'm back."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "He stays in the palace, under guard, until you come home. Then we'll talk about charts.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "kael",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "...Fair. More than fair.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerleft"
+    }
+   ]
+  },
+  {
+   "id": "stage_10-2",
+   "owner": "",
+   "episode": -1,
+   "title": "The Race Begins",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Out over the causeway at midnight, at a run. Beasts on the shore road, driven out of the hills by the marching of something big.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_10-3",
+   "owner": "",
+   "episode": -1,
+   "title": "The Highland Road",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Up out of the valley onto the high road east, between the two great snow mountains. The air is cold and thin. Kusi says it's nothing. Kusi is lying.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_10-4",
+   "owner": "",
+   "episode": -1,
+   "title": "Smoke on the Horizon",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "On the third morning, from the top of the pass, they can see it: the great pyramid of Ehecatepec, a mountain made by hands in a green plain. Smoke is rising over the city at its foot.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_10-5",
+   "owner": "",
+   "episode": -1,
+   "title": "Too Late",
+   "background": "market_eve",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Ehecatepec. The gates stand open. No guards, no traders, no music. The streets toward the great plaza are empty, and the closer they come, the quieter the crew goes.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The great plaza is empty too, except for what was left behind: flower garlands trodden into the stones, sandals, an overturned drum, a feast table on its side. Over everything, the pyramid, and on its summit a thin thread of smoke.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Where is everyone?",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody answers him. Kusi sits down on the steps of the plaza very suddenly, as if his legs have stopped.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "I have seen this before. Across the sea. A city that opened its gates.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "And?",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "And then this.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Bram has gone ahead, alone, to the middle of the plaza. He picks up something from the stones and turns it over: a long scabbard, big enough for a sword taller than Pip, its strap snapped.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "This is the boar's. He never takes it off.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Movement. The storehouses, east side. Someone's hiding.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    }
+   ]
+  },
+  {
+   "id": "stage_10-6",
+   "owner": "",
+   "episode": -1,
+   "title": "The Survivors",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "In a storehouse behind the temple courts, among the sacks of maize, a few dozen people sit in the dark: temple servants, market sellers, children. An old grey fox with a broom across her knees gets up to face the crew.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "If you're his, take what you want and go. There's nothing left to burn.",
+     "choices": [],
+     "name": "Coyolli",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "We're not his. I'm Tezca, of Tonatitlan. What happened here?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Tonatitlan. You came. ...You came late.",
+     "choices": [],
+     "name": "Coyolli"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She sits back down. Her paws don't stop moving on the broom.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The high priests opened the gates to him. A great bull from over the sea, who bowed to them and called them fathers. They gave him a feast in the great plaza. He asked for the sun's stone from the temple, as the price of peace. They thought a stone was a small price. They gave it to him.",
+     "choices": [],
+     "name": "Coyolli"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Then his grey bird, the one who speaks for him, said she had heard whispers. An ambush, she said. Our warriors waiting to fall on his men at the feast. She was shaking when she said it. I don't know if it was true. I don't think she knew either.",
+     "choices": [],
+     "name": "Coyolli"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "It didn't matter if it was true.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The bull called for his soldiers. And his great boar, the one who ate at our table and laughed with the children, threw his great sword down on the stones and said no. \"They fed us,\" he said. I heard him. Everyone heard him.",
+     "choices": [],
+     "name": "Coyolli"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Bram goes very still.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "So the bull held up our stone, and a light went out of it and into the boar's chest, and his eyes went empty. And the boar picked his sword up again. After that, the plaza was screaming. After that, the priests were gone.",
+     "choices": [],
+     "name": "Coyolli"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Where is he?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "On top of the pyramid. With the bull. He hasn't moved since.",
+     "choices": [],
+     "name": "Coyolli"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "He's waiting.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "For what?",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "For you. For what you carry.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Iron boots in the courtyard outside. Soldiers searching the storehouses, one door at a time.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "They're coming for these people.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Hold the door!",
+       "reply": "Nobody gets through this door!"
+      },
+      {
+       "text": "Kusi, stay with them.",
+       "reply": "Kusi, stay with them. The rest of us, outside!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_10-6_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Survivors",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, the courtyard is clear. Kusi is already among the survivors with his cord, tying, talking, never stopping. For once nobody minds.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The boar said no. Remember that, when you meet him.",
+     "choices": [],
+     "name": "Coyolli",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "I will.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    }
+   ]
+  },
+  {
+   "id": "stage_10-7",
+   "owner": "",
+   "episode": -1,
+   "title": "The Great Plaza",
+   "background": "market_eve",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Back across the great plaza, past the overturned tables. Aldent's soldiers hold it now, and they don't expect anyone to come back.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_10-8",
+   "owner": "",
+   "episode": -1,
+   "title": "The Temple Courts",
+   "background": "sanctum",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Up through the temple courts, one walled garden after another, each emptier than the last. Painted serpents with feathers watch from every wall.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_10-9",
+   "owner": "",
+   "episode": -1,
+   "title": "The Pyramid's Foot",
+   "background": "steps",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At the foot of the pyramid, war-hounds in steel collars, chained to the first step like guard dogs at a door.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_10-10",
+   "owner": "",
+   "episode": -1,
+   "title": "The Pyramid Stair",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The long stair, hundreds of steps straight up the side of a mountain made by hands. Soldiers above, the wind getting stronger, and at the top, the temple of the wind, and smoke.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_10-11",
+   "owner": "",
+   "episode": -1,
+   "title": "Boss: Durgan",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The summit. The temple of the wind is round, open to the sky, and the wind tears at everything. Lord Aldent stands at its door in black and silver, watching the plain below. Neli is at his shoulder. At his belt, on a silver chain, hangs Ehecatepec's shard, and a thread of light runs from it to the great boar standing between them and the crew. Durgan's sword is in his hands. His eyes are empty.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Boar.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Something moves in Durgan's face. His jaw works, as if every word costs him a tooth.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "Croc... odile. Run.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Not a chance.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Aldent speaks in his own tongue without turning round. Neli's voice follows, very quiet.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "My lord says: his best soldier said no to him once. He will not say it twice.",
+     "choices": [],
+     "name": "Neli",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "The shard is on his belt. Durgan won't be free while my lord holds it.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Then I'll go and get it.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bram",
+     "text": "",
+     "choices": [
+      {
+       "text": "Bram, the belt!",
+       "reply": "Keep the boar busy for me!"
+      },
+      {
+       "text": "All of us, together!",
+       "reply": "Together, then! Hit him where he's slow!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_10-11_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Durgan",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards: Durgan staggers. In the gap, Bram goes past him, straight at Aldent, and rips the silver chain off the bull's belt. He throws the shard, glowing, end over end, to the Weaver. The Weaver closes both hands round it, and the thread of light between the stone and the boar snaps like a cord.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Durgan's sword hits the stones. He blinks. He looks down, over the edge of the summit, at the empty plaza far below.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "...I said no.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Everyone heard you.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "I said no, and it didn't matter.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "It mattered to them. The sweeper sent you a message. She said to remember you said no.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The boar laughs, once, and it sounds like it hurts. Light rises round him like heat over a fire.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "Took you long enough, crocodile.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He fades.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Before anyone can move, a gloved hand closes over the Weaver's. Aldent takes the shard back as easily as taking a cup from a child, and hangs it on his belt again.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_10-12",
+   "owner": "",
+   "episode": -1,
+   "title": "Boss: Aldent",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Aldent draws a broad steel sword. He looks at the crew one by one, and stops at Kael.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Kael.",
+     "choices": [],
+     "name": "Aldent",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Lord.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Aldent says something long and low in his own tongue. Neli doesn't translate it. She doesn't need to.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "I know. Traitor. Debt. Paid.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Everyone! Now!",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Together!",
+       "reply": "All of us together. He's only one bull!"
+      },
+      {
+       "text": "Guard the Weaver!",
+       "reply": "Hector, Kael, keep him off the Weaver!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_10-13",
+   "owner": "",
+   "episode": -1,
+   "title": "Beaten",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards: Aldent goes down on one knee. For a moment the summit is silent. Then he gets up.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Iron boots on the stair, a great many of them. Soldiers pour onto the summit from every side, and war-hounds with them. In a few breaths the crew is surrounded by a ring of spears.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Aldent walks through the ring to Tezca, slowly, and looks him over the way he did in Wayra's tent. He lifts the satchel off Tezca's shoulder, opens it, and looks at the two shards glowing inside.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "My lord says: you carried his stones all the way to him. How thoughtful.",
+     "choices": [],
+     "name": "Neli",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "They're not yours!",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "He says: everything is his eventually.",
+     "choices": [],
+     "name": "Neli"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Aldent hangs the satchel at his own belt, beside Ehecatepec's shard. He looks at the Weaver for a long moment, and smiles. Then he speaks again, and Neli's voice goes flat.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "My lord says: go home, little prince. Tell your father he is coming. He wants him to wait for it.",
+     "choices": [],
+     "name": "Neli"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Aldent turns and walks away down the stair. The ring of spears opens. As Neli passes Tezca, she says something else, not his words but her own, so quietly that only he can hear.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Go. Now. While he lets you.",
+     "choices": [],
+     "name": "Neli",
+     "emotion": "sad"
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "night",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Night, on the pass above the plain. Nobody has spoken for a long time. Kusi is tying knots round Hector's arm. Bram sits apart, looking at nothing.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Itzel told me to leave them. I didn't listen.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "And I didn't make you.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "He would have come for them anyway. Wherever they were.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "That was a bad call, prince. Make the next one better.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca looks up at him. Reyn holds his eyes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "I said I'd follow them. I didn't say they'd all be good.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Bram... I'm sorry about Durgan.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "He said no. That's the bit I'm keeping.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "We go home. Now.",
+       "reply": "We go home. Tonight. We get there before he does."
+      },
+      {
+       "text": "Rest an hour first.",
+       "reply": "An hour. Then we run, and we get there before he does."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_10-14",
+   "owner": "",
+   "episode": -1,
+   "title": "The Long Road Home",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "West, back over the high road, as fast as wounded legs will go. Beasts on the road, and nobody in the mood for them.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_10-15",
+   "owner": "",
+   "episode": -1,
+   "title": "Aldent's Army",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Below the pass, the road is full: Aldent's army, marching west toward the lake. Iron, banners, war-hounds, and long carts loaded with cut timber. The crew has to fight its way past the scouts to get ahead of it.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_10-16",
+   "owner": "",
+   "episode": -1,
+   "title": "The Lake in Sight",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Dusk. From the last hill, they see it: the lake, and on the lake Tonatitlan, its temples catching the last of the light, its lamps coming on one by one. Behind them, along the road, the army's campfires stretch back as far as they can see.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "It looks so peaceful from here.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I lost the stones. What do I tell my father?",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "The truth. He's had worse news from you.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nobody laughs. But Tezca almost smiles.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then let's get home before he does.",
+     "choices": [],
+     "emotion": "serious"
     }
    ]
   }

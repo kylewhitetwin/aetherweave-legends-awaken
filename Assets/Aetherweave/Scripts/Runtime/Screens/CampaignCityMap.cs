@@ -85,6 +85,7 @@ namespace Aetherweave
             { "7-17", new Vector2(10f, 104f) },      // the corridor outside Tezca's room
             { "8-1",  new Vector2(-40f, 78f) },      // the council lets Tezca go south
             { "9-16", new Vector2(-30f, 70f) },      // Chapter IX's homecoming: the docks, the council, the palace steps
+            { "10-1", new Vector2(-14f, 66f) },      // Marrek's confession at the palace steps, then the council
         };
 
         // homecomings (and any city stage without a spot of its own) take these in turn
