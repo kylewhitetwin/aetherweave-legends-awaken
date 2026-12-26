@@ -1,0 +1,123 @@
+# Character continuity review: handoff (26 Dec 2026)
+
+Everything a fresh session needs to carry on the hero-by-hero lodge continuity review for Kyle (the owner).
+Read this, then `HANDOFF.md` only where you need detail on one system.
+
+## The owner and how he works
+
+- Kyle owns "Sunweaver: Threads of Dawn" (Unity 6, Android). Time zone America/Denver.
+- He approves every new line of text before it goes in. Drafts go into the review doc first, then "check it", then "yes" to build.
+- Findings are always given with a proposed fix. Nothing changes without his yes.
+- "Ask me" or "question cards" means AskUserQuestion cards.
+- **Standing permission:** push and copy to his PC without asking, once the text is approved.
+- He wants a countdown of heroes left at each move to the next hero, and short answers.
+
+## Where things are
+
+- **Review doc:** https://claude.ai/artifact/4TtSECoAUmsxdPwuKAtQGs (Claude Docs project `1c0c73b1-0655-4e37-aa69-c0952700889c`, node `e205a0b6-cb25`). Each hero has a heading with a summary, canon, findings, drafts and "Built ... Review is done".
+  - Insert at the end with `mcp__Claude_Docs__update`: ref `{object:"node", id:"e205a0b6-cb25"}`, engine `prose`, container `{kind:"project", id:"1c0c73b1-..."}`, and payload `{"ops":[{"op":"insert","target":{"kind":"root"},"side":"end","source":{"as":"markdown","from":{"kind":"inline","content":"..."}}}]}`.
+- **1.0 release plan doc:** https://claude.ai/artifact/UC65EMmebNW41tWrrdhp9V. Edit it only when he says to.
+- **Repo:** `kylewhitetwin/aetherweave-legends-awaken`, work on branch `ui-phone`.
+  - Push: `git fetch -q && git rebase -q origin/main && git push -q origin ui-phone && git push -q origin ui-phone:main`. Never force-push.
+  - Another session also pushes. If ContentVersion clashes on a rebase, take the next number.
+- **Checks (all must pass):** `Tools/compile_check.sh </dev/null`, `AW_DEFINES=-d:AW_URP Tools/compile_check.sh </dev/null`, and `Tools/sim/test.sh </dev/null` (must print ALL PASS).
+- **PC copy:** `C:\Users\Kylew\Desktop\Aetherweave`.
+  1. `device_stage_files` the changed files.
+  2. Compare each staged copy (with `\r` stripped, sha1) against `git show HEAD~1:<path>`. If one differs, someone else changed it: stop and look.
+  3. Copy the files to `/mnt/user-data/outputs/pc/<path>`.
+  4. `device_commit_files` with `expectedMtimeMs` from staging.
+
+## Tools
+
+- `python3 -I Tools/story/hero_review.py <id>`: one hero's whole text (card, profile, bond stories, lodge scenes, lines, campaign summary). Pipe it through `grep -v 'draft for approval'`.
+- **`python3 -I Tools/story/lodge_lint.py [ids] [--summary]`:** a word-check of every hero in about 2 seconds. It covers summoned-only names, Old World words, old lore, writing, "lodge", "knight", tap lines repeated in scenes, and minors with bath or room scenes. It's a word list, so check each hit in context ("orange" as a colour is fine). **Run it first on every hero; it does the mechanical half of a review.**
+
+## Content mechanics (what needs a version step)
+
+- `Assets/Aetherweave/Content/default_content.json`: write it with `json.dumps(d, ensure_ascii=False, indent=1) + '\n'`.
+- `ContentGenerator.cs` `ContentVersion` is **163**. Add a note entry `{ N, "..." },` before the previous one, and an `if (db.contentVersion < N)` block before the latest block.
+- **An update keeps these, so sync them in a block when they change:** displayName, quote, tapLines, the card's weapon string, costume names, skill and ultimate names, and `episodes[i] = null` (which rebuilds the bond stories). See the v160/v163 blocks.
+- **Rebuilt or synced on every update:** greetings, stage/tut/bonus/arrival/ev stories, weapons, the dungeon, and campaign stories. New bond stories for an existing hero are added automatically.
+- **Campaign text** is in the JSON and in `Tools/story/campaign_chN.py`. Edit both.
+- **Bond story JSON:** `{"id":"<hero>_epN","owner","episode":0..2,"title","background":"dawn|dusk|night|sky|camp|ruins","lines":[...]}`. Line kinds are Narrate, Say and Choice; a Choice has two `{text, reply}`, and the hero speaks the reply. An NPC line is `{"kind":"Say","speaker":"","name":"The fruit-seller",...}`.
+- **Lodge scenes** (`LodgeInviteScenes.cs`): `d["hero"] = { { "tavern", Sc("hero", lines...) }, ... }`.
+  - Line prefixes: `~` is narration; `H/E/S/U/A/C/D/N:` is a hero line with an emotion (happy, embarrassed, serious, surprised, angry, confused, sad, neutral).
+  - `?q|a|b` is a choice, and `1>`/`2>` are its branch lines.
+  - `@heroid|E:` is a guest hero, and `@The herald|N:` is an NPC (any name with a capital or a space).
+  - The standard scenes are tavern, canoe, ball, stars, bath (bond 3) and room (bond 5).
+- **Locks:** `StoryNeed()` in `LodgeInviteScenes.cs` (`case "hero/scene": return "stage";`). `DurganFreed = "11-30"`.
+- **Final scenes:** two outings, `<hero>_final1/2`, in `LodgeCityInvites.cs` (bond 5, before the Durgan comment), plus `OutingHidden` cases using `SceneSeen/SceneChoice(hero,"room")`. They branch on the choice in the scene before (usually the room).
+- **Home lines:** a `LodgeLines.X` array, an `InX()` box in `LodgeCityPersonal.cs`, and a `BuildPool` line in `LodgeCityScreen.cs` gated by `HeroCityHours.IsOut`. Hours go in `HeroCityHours.cs`, and the spot in `LodgeCityActivities.PersonalSpot`.
+
+## Rules the owner has settled
+
+- All heroes are male. No apes. No humans except the Weaver, who stays unspecified ("somebody", never "a man"). No romance (soften "ours" or "yours and mine" to crew or friendship).
+- **Minors** get no bath or your-room scenes: Tezca 15, Tlachi 16, Mazātl 14, Tochin 12, Tzayul 17.
+- **Lodge text may name only campaign heroes.** These are summoned-only: Nsaku (griff), Toma, Ishan, Suamo (brannoc), Noct, Lucien, Corin, Kesh, Thane, Lumen, Ozric, Kemmet, Lin and Xook (finn). Use "the tavern keeper" for Nsaku.
+  - Aurelian, Caelum, Vesper, Ari and Mapach (jasper) speak in the campaign.
+  - Durgan's lines are locked to 11-30.
+- **No Old World things in native contexts:**
+  - Animals: goats, sheep, pigs, chickens, cows, horses, oxen, cats, pigeons (use doves).
+  - Food and drink: wool, oranges, bread, wheat, cinnamon, tea, coffee, lemons, limes, mangoes, bananas, rice, sugar, wine, beer (use octli).
+  - Buildings and fittings: doors, hinges, latches and keys (use doorways, curtains, reed screens and bars), chimneys, bellows (use blowpipes), clocks and minutes, candles, lamps and lanterns (use torches), big bells (small copper bells and conches are fine).
+  - Objects and transport: coins (money is cacao beans), steel, iron and brass (copper is native), carts and wheels, barrels and crates (use baskets and bales), forks, buckets, compasses, ships, sails, masts and decks (use canoes), cannonballs, miles, spectacles.
+  - Names: English or Spanish names for natives.
+- **Exceptions:**
+  - Old World heroes keep their own things: Hildergrant, Bartholomew, Durgan, Mateo (kael), Aldent's people.
+  - Andean Kusi: llamas, wool, potatoes and knot cords are fine.
+- **Only priests and scribes read glyphs.**
+  - Tzayul is a copyist, which is fine.
+  - Kanek's tally book is his own private marks.
+  - Kusi reads knot cords, not glyphs.
+  - No letters, quills or paper writing; use spoken word carried by Mapach, painted glyph books for scribes, or bark paper for painting.
+- Balam is the "Great Chief". The word "lodge" is never used in-world. Only Bartholomew and Lucien say "knight".
+- **Old lore is gone** (the campaign was rewritten 25 Dec): no bound heroes freed as bosses, no Moth Weaver, no stolen threads, no "the Sunwheel pulled me through" for heroes. Summoned-only heroes need a real origin.
+- Every hero's lodge scenes open once he's in Tonatitlan in the campaign. The room and final scene come after the events they mention.
+- Final scenes branch only where the scene before has a choice.
+
+## Done (review finished)
+
+Tezca, Bram, Reyn, Tochin, Mazātl, Tlachi, Ollin, Renzo, Lanu, Elden, Cuica, Breno, Garrick, Mapach (jasper), Tavi, Pizo, Hildergrant, Tzayul, Bartholomew, Xico, Durgan, Mateo (kael), Nilo Tlacuilo, Kanek Ha' (marrek), Kusi, Xook Chak (finn), and the tutorial pass.
+
+## Left: 17 heroes (all summoned-only; most need a new origin)
+
+1. Ozric (a helper was pre-reading him when this was written; re-run it)
+2. Suamo (id `brannoc`)
+3. Lucien
+4. Noct
+5. Ishan
+6. Nsaku (id `griff`)
+7. Thane
+8. Lumen
+9. Toma
+10. Corin
+11. Kesh
+12. Vesper (5-star)
+13. Ari (5-star)
+14. Aurelian (5-star)
+15. Caelum (5-star)
+16. Kemmet (5-star)
+17. Lin (5-star)
+
+The owner asked to save the 5-star summoned heroes for last.
+
+## Faster process (owner-approved, 26 Dec)
+
+Work in **batches of four heroes**:
+
+1. **Pre-read:** run `lodge_lint.py` for the four. Start up to four read-only Explore helpers in the background, one per hero. Each runs `hero_review.py`, checks the campaign, lists every rule break with a proposed fix, and gives 2–3 origin options. Copy the prompt style from this file's rules.
+2. **Doc:** one doc insert per hero, with a summary and findings.
+3. **Cards:** one round for the whole batch, at most four questions a card, several cards if needed (origin and name, keepsakes, the final scene's idea, locks).
+4. **Build:** one build pass for the batch's fixes, then the checks, one push and one copy to the PC.
+5. **Drafts:** draft the new text for all four (final scenes, missing bond stories or scenes) in the doc, then "check it", then build in one pass.
+6. **Countdown:** mark each hero "Built ... Review is done" in the doc and give the countdown.
+
+## Open items (not yet decided or done)
+
+- **Nsaku in finished heroes:** `lodge_lint.py` still finds about 20 Nsaku lines in heroes already marked done (Tezca's tavern "Nsaku sets down two bowls ... flatbread", Bram's "Hanging the belts", and others). Do a lint sweep of the finished heroes after the 17. Bram's final-scene Nsaku line is waiting on the owner.
+- **Nilo's room:** "a bucket of the wrong colour" (a bucket is Old World). Fix it in the sweep.
+- **Mapach's 3D home:** quills, ink, letters and a door. The courier post itself is now knot cords and painted bundles.
+- **Labs event plans** (`Editor/Labs/EventPlan.cs`): "The Tidewell Treasure" and "The Pearl Tide" are Old World pirate events naming Kanek and Xook. Review them before they ship.
+- **Art:** Tlachi's weapon icon still shows a halberd (for Muse). Nilo's two market-gate panels are placeholders (Muse). Adult Tlachi's private "Vale Halberd".
+- **Ledgers:** Renzo's "the fawn thinks I count for the ledger", and Marrek-era ledger lines elsewhere.
+- **Doors:** many doors remain in older campaign chapters (fix them when a chapter is touched).
