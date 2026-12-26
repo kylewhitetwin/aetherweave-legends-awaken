@@ -12894,6 +12894,12 @@
      "choices": []
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Hector unfurls Balam's jaguar banner on his halberd.",
+     "choices": []
+    },
+    {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "I am Tezca, son of Balam of Tonatitlan. I come in my father's name to speak with Lord Cacamatl.",
@@ -13442,7 +13448,7 @@
    "owner": "",
    "episode": -1,
    "title": "Boss: Bartholomew",
-   "background": "sanctum",
+   "background": "night",
    "lines": [
     {
      "kind": "Narrate",
@@ -13529,7 +13535,7 @@
    "owner": "",
    "episode": -1,
    "title": "Bartholomew",
-   "background": "sanctum",
+   "background": "night",
    "lines": [
     {
      "kind": "Narrate",
@@ -13879,7 +13885,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Chief Yaretzi's runner came two days ago. But I want to hear it from you.",
+     "text": "Chief Yaretzi's runner already brought me her words. But I want to hear them from you.",
      "choices": [],
      "name": "Balam",
      "emotion": "serious",
@@ -14034,6 +14040,12 @@
      "at": "centerleft"
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam goes very still.",
+     "choices": []
+    },
+    {
      "kind": "Stage",
      "speaker": "tezca_prince",
      "exit": "fade"
@@ -14041,12 +14053,26 @@
     {
      "kind": "Say",
      "speaker": "",
+     "text": "He meant to sell my son.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A long breath. Then, more quietly:",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
      "text": "Then Tonatitlan thanks you, herald.",
      "choices": [],
      "name": "Balam",
-     "emotion": "happy",
-     "enter": "fade",
-     "at": "left"
+     "emotion": "serious"
     },
     {
      "kind": "Narrate",
