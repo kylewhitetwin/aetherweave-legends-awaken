@@ -2510,6 +2510,43 @@
    "traitChance": 0.5,
    "traitPower": 0.25,
    "desc": "The envoy's sword, alone on the bridge. One word, one cut."
+  },
+  {
+   "id": "lakamtun_guard",
+   "name": "Lakamtun Guard",
+   "element": "tide",
+   "hpMul": 1.55,
+   "atkMul": 1.3,
+   "defMul": 1.25,
+   "speed": 102,
+   "boss": false,
+   "tier": 8,
+   "trait": "Harden",
+   "traitChance": 0.3,
+   "traitPower": 0.12,
+   "desc": "A white-lipped peccary spearman of Lakamtun in white cotton armour. Since the white-winged ships came, no stranger lands here.",
+   "art": "direwolf",
+   "tint": [
+    0.72,
+    0.68,
+    0.66
+   ]
+  },
+  {
+   "id": "boss_elden_star",
+   "name": "Elden, Starbound",
+   "element": "verdant",
+   "hpMul": 7.2,
+   "atkMul": 1.85,
+   "defMul": 1.3,
+   "speed": 112,
+   "boss": true,
+   "tier": 11,
+   "hero": "elden",
+   "trait": "Drain",
+   "traitChance": 0.5,
+   "traitPower": 0.35,
+   "desc": "A teacher chained to a star calendar in another country. Between blows, he begs you to stop him."
   }
  ],
  "stages": [
@@ -4093,6 +4130,351 @@
    "level": 31,
    "boss": false,
    "intro": "stage_4-22",
+   "outro": "",
+   "power": 1.0,
+   "place": "home",
+   "waves": []
+  },
+  {
+   "id": "5-1",
+   "name": "Elden's Desk",
+   "chapter": 4,
+   "level": 32,
+   "boss": false,
+   "intro": "stage_5-1",
+   "outro": "",
+   "power": 1.0,
+   "place": "home",
+   "waves": []
+  },
+  {
+   "id": "5-2",
+   "name": "Ari at the Oar",
+   "chapter": 4,
+   "level": 32,
+   "boss": false,
+   "intro": "stage_5-2",
+   "outro": "",
+   "power": 1.0,
+   "place": "home",
+   "waves": []
+  },
+  {
+   "id": "5-3",
+   "name": "Down the Coast",
+   "chapter": 4,
+   "level": 32,
+   "boss": false,
+   "intro": "stage_5-3",
+   "outro": "",
+   "power": 1.1,
+   "place": "sea",
+   "waves": [
+    {
+     "enemies": [
+      "reefjaw",
+      "reefjaw"
+     ]
+    },
+    {
+     "enemies": [
+      "reefjaw",
+      "tidebreaker",
+      "reefjaw"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5-4",
+   "name": "Jungle Cliffs",
+   "chapter": 4,
+   "level": 33,
+   "boss": false,
+   "intro": "stage_5-4",
+   "outro": "stage_5-4_after",
+   "power": 1.1,
+   "place": "sea",
+   "waves": [
+    {
+     "enemies": [
+      "rootwyrm",
+      "cinderbat"
+     ]
+    },
+    {
+     "enemies": [
+      "rootwyrm",
+      "cinderbat",
+      "cinderbat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5-5",
+   "name": "The River Mouth",
+   "chapter": 4,
+   "level": 33,
+   "boss": false,
+   "intro": "stage_5-5",
+   "outro": "",
+   "power": 1.1,
+   "place": "sea",
+   "waves": [
+    {
+     "enemies": [
+      "reefjaw",
+      "reefjaw"
+     ]
+    },
+    {
+     "enemies": [
+      "reefjaw",
+      "stormdrake"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5-6",
+   "name": "Up the River",
+   "chapter": 4,
+   "level": 34,
+   "boss": false,
+   "intro": "stage_5-6",
+   "outro": "",
+   "power": 1.1,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "direwolf",
+      "mossling",
+      "direwolf"
+     ]
+    },
+    {
+     "enemies": [
+      "direwolf",
+      "rootwyrm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5-7",
+   "name": "Under the Canopy",
+   "chapter": 4,
+   "level": 34,
+   "boss": false,
+   "intro": "stage_5-7",
+   "outro": "",
+   "power": 1.15,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "gloommoth",
+      "duskmoss"
+     ]
+    },
+    {
+     "enemies": [
+      "gloommoth",
+      "duskmoss",
+      "gloommoth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5-8",
+   "name": "The Docks of Lakamtun",
+   "chapter": 4,
+   "level": 35,
+   "boss": false,
+   "intro": "stage_5-8",
+   "outro": "stage_5-8_after",
+   "power": 1.15,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "lakamtun_guard",
+      "lakamtun_guard"
+     ]
+    },
+    {
+     "enemies": [
+      "lakamtun_guard",
+      "lakamtun_guard",
+      "lakamtun_guard"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5-9",
+   "name": "The Owl in the Sky-House",
+   "chapter": 4,
+   "level": 35,
+   "boss": false,
+   "intro": "stage_5-9",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "5-10",
+   "name": "King K'inich",
+   "chapter": 4,
+   "level": 36,
+   "boss": false,
+   "intro": "stage_5-10",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "5-11",
+   "name": "Gonzalo",
+   "chapter": 4,
+   "level": 36,
+   "boss": false,
+   "intro": "stage_5-11",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "5-12",
+   "name": "Neli's Teacher",
+   "chapter": 4,
+   "level": 37,
+   "boss": false,
+   "intro": "stage_5-12",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "5-13",
+   "name": "Into the Tombs",
+   "chapter": 4,
+   "level": 37,
+   "boss": false,
+   "intro": "stage_5-13",
+   "outro": "",
+   "power": 1.15,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "gravemoth",
+      "gravemoth"
+     ]
+    },
+    {
+     "enemies": [
+      "gravemoth",
+      "hollow_golem"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5-14",
+   "name": "The Painted Halls",
+   "chapter": 4,
+   "level": 38,
+   "boss": false,
+   "intro": "stage_5-14",
+   "outro": "",
+   "power": 1.15,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "silk_sentinel",
+      "gravemoth"
+     ]
+    },
+    {
+     "enemies": [
+      "silk_sentinel",
+      "gravemoth",
+      "silk_sentinel"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5-15",
+   "name": "The Upper Tombs",
+   "chapter": 4,
+   "level": 38,
+   "boss": false,
+   "intro": "stage_5-15",
+   "outro": "",
+   "power": 1.2,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "nightmaw",
+      "nightmaw"
+     ]
+    },
+    {
+     "enemies": [
+      "nightmaw",
+      "hollow_golem"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5-16",
+   "name": "Boss: Elden on the observatory roof",
+   "chapter": 4,
+   "level": 39,
+   "boss": true,
+   "intro": "stage_5-16",
+   "outro": "stage_5-16_after",
+   "power": 1.25,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "boss_elden_star"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5-17",
+   "name": "Friendship Between Nations",
+   "chapter": 4,
+   "level": 39,
+   "boss": false,
+   "intro": "stage_5-17",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "5-18",
+   "name": "Home Again",
+   "chapter": 4,
+   "level": 40,
+   "boss": false,
+   "intro": "stage_5-18",
    "outro": "",
    "power": 1.0,
    "place": "home",
@@ -17207,6 +17589,1740 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "Later, on the palace terrace, Xico and Bram arm-wrestle across an upturned barrel while Ollin hovers with a cloth. Neither of them wins. Both of them say they did.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_5-1",
+   "owner": "",
+   "episode": -1,
+   "title": "Elden's Desk",
+   "background": "palace",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Morning, the day after the homecoming. The palace archive: shelves of folded bark-paper books, a long desk buried in notes, and a cup of tea gone cold. Elden's chair is pushed back, and Elden is not in it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Elden? He asked for us. He's never late for anything.",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A yellow gecko drops from the painted ceiling beams, light as a leaf, a brush in his tail.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "He's not late. He's gone. Nilo, by the way. I paint the walls. He had me up there copying an old picture for him.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Gone where?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "I don't know. Last night he was reading out loud, the way he does, arguing with the book. Then the whole room went white. When I could see again, his chair was empty.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca looks at the Weaver. They both know that light.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Someone summoned him.",
+       "reply": "That's what I'm afraid of."
+      },
+      {
+       "text": "Could it be the Sunwheel?",
+       "reply": "The wheel's under guard, and Itzel would know. Someone else did this."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Running feet. A small mouse in a palace runner's sash skids round the shelves and stops dead at the sight of the empty chair.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "Prince Tezca! Itzel sent me to fetch... oh. He's not here. Good. I mean, not good. I mean, she wants you, now. She says the wheel moved in the night. Not ours. One far away, to the south.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Linden has been reading the notes on the desk.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Tezca. It's his writing, and the ink's still fresh. \"When the Sunwheel was broken, one piece went south as a gift between kings, to the star-watchers of Ek'chan. Their city is Lakamtun. Their stone sits where they watch the sky.\"",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "And underneath, smaller: \"Ask the prince. He will want to go.\"",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "He was right. Someone in Ek'chan turned their shard last night. And it took him.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "Then we go and get him back. ...We. I said we. I'm coming. He still owes me for the ceiling.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "And me! I'm the fastest at finding things. Ask anyone.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Ek'chan is across the sea. Nobody runs there.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "Then I'll find someone who rows.",
+     "choices": [],
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "id": "stage_5-2",
+   "owner": "",
+   "episode": -1,
+   "title": "Ari at the Oar",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Dawn, the eastern landing. A canoe as long as a house sits low in the water. Beside it stands a giant otter, an oar over one shoulder, singing a rowing song to nobody.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "Found someone who rows. And your father says go, and Itzel says hurry.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "Ari Riverdrum, captain of the finest canoe this side of anywhere! The runner says you want Ek'chan. Good. I like Ek'chan. Their fruit is enormous.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You know the way?",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "Down the rivers to the sea, south along the coast past the cliffs, then up the Lakamtun river until the pyramids come out of the trees. Five days if the wind likes us. More if it doesn't.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks them over, counting.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "She takes six. I'm one. Pick your five, little prince.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Somebody has to patch everyone up.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Hector has followed them down, armour on, pack already packed.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "That's four. I'm the fifth.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Hector... not this time.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I've walked every road you have.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "That's why. Maxixcatl is angry, and the envoy's lord knows my face. If anything comes to the city while I'm gone, I want you here.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A long pause. Hector unbuckles the pack. Then he puts a hand on Tezca's shoulder.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Bring the owl back. Bring yourself back.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "ari",
+     "text": "",
+     "choices": [
+      {
+       "text": "How fast is she?",
+       "reply": "Faster than gossip!"
+      },
+      {
+       "text": "Can she really carry all of us?",
+       "reply": "I once carried a tapir, his cart, and his opinion of my singing. You're nothing."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They push off. Out on the water, Ari's grin fades a little.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "One more thing, since your father's paying. Those foreign ships, the ones with sails like white wings? I heard it in three harbours. They stopped at Ek'chan before they ever came near your city. Stayed a few days. Left lighter than they came.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Lighter?",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "Traded something. Nobody would say what.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "If they know about Ek'chan's shard...",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "Then we row fast. ROW! ...I mean, I row. You sit. Sit nicely.",
+     "choices": [],
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "stage_5-3",
+   "owner": "",
+   "episode": -1,
+   "title": "Down the Coast",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The rivers widen, then open onto the sea. Ari keeps close to the shore, singing to the waves, and the waves send crabs back.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_5-4",
+   "owner": "",
+   "episode": -1,
+   "title": "Jungle Cliffs",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The coast rises into white cliffs wrapped in jungle. Where the crew beaches for the night, things come down out of the vines to see what smells so good.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_5-4_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Jungle Cliffs",
+   "background": "camp",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Night on a narrow beach under the cliffs. Ari grills fish wrapped in leaves. The stars are out, thick as spilled maize.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "How do you steer at night, Ari? By the stars?",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "By feel! And by singing. The sea likes a good song.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "That's not how steering works.",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "It's how my steering works. Eat your fish.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Linden notices that the big otter doesn't look up at the sky once.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_5-5",
+   "owner": "",
+   "episode": -1,
+   "title": "The River Mouth",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A brown river pours into the sea through a maze of sandbars. Something large is waiting where the fresh water meets the salt.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_5-6",
+   "owner": "",
+   "episode": -1,
+   "title": "Up the River",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Under the trees, Ari poles against the current. Tavi runs ahead along the bank to scout, and comes back a lot faster than he left.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_5-7",
+   "owner": "",
+   "episode": -1,
+   "title": "Under the Canopy",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The river narrows. Branches close overhead and the light turns green. Vines hang to the water. Not all of them are vines.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_5-8",
+   "owner": "",
+   "episode": -1,
+   "title": "The Docks of Lakamtun",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The trees part. White step-pyramids rise out of the canopy, painted red and blue, and on the tallest stands a round tower with a dome: the sky-house. Below, stone docks crowded with canoes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "Oh. Oh, look at the walls. Somebody painted the whole city.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Horns sound. Peccary spearmen in white cotton armour pour onto the dock, shields up.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Strange canoe! Turn back or be sunk!",
+     "choices": [],
+     "name": "Lakamtun Captain",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "Friendly canoe! Very friendly! Best canoe you'll ever...",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The first spear thuds into the prow.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_5-8_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Docks of Lakamtun",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, the fight stops all at once: spearmen on one side, the crew on the other, everyone breathing hard. Nobody lowers anything.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Since the white-winged ships, no strangers land here. Who are you?",
+     "choices": [],
+     "name": "Lakamtun Captain",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "text": "",
+     "choices": [
+      {
+       "text": "Tezca, tell them.",
+       "reply": ""
+      },
+      {
+       "text": "You lower yours first.",
+       "reply": "You first."
+      }
+     ],
+     "name": "Lakamtun Captain"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...All right. Me first.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca sets his weapon down on the stones and steps forward with empty hands.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I am Tezca, son of Balam, prince of Tonatitlan. I've come to speak to King K'inich, one royal house to another. And I've come for a friend.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The spearmen look at one another. Slowly, the captain lowers his spear.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Tonatitlan. ...The king will want to see this. Come. The canoe stays.",
+     "choices": [],
+     "name": "Lakamtun Captain"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ari",
+     "text": "The canoe always stays. I stay with the canoe. Shout if you need me. I'm very good at shouting.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
+    }
+   ]
+  },
+  {
+   "id": "stage_5-9",
+   "owner": "",
+   "episode": -1,
+   "title": "The Owl in the Sky-House",
+   "background": "steps",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The road up to the palace climbs between painted walls: kings in feathered headdresses, gods with star-eyes, rows of carved glyphs. Nilo keeps stopping. Tavi keeps pulling him on. From the doorways, people watch them and whisper.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "More from the north. And the guardian still up there.",
+     "choices": [],
+     "name": "Fruit Seller",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "What guardian?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The priests called down a spirit from the stars, six nights ago. It sits on the sky-house and never sleeps. Owl-faced, eyes like two moons. It turned its head right round and looked at my cousin.",
+     "choices": [],
+     "name": "Fruit Seller"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "An owl. Of course it's an owl.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca looks up. High on the sky-house roof, small against the white sky, a figure sits motionless beside a great ring of carved stone, wings half open. A thin glint runs from it to the stone: a chain.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Elden.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "They've chained him up there like a weathervane.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then we ask the king. Politely. First.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_5-10",
+   "owner": "",
+   "episode": -1,
+   "title": "King K'inich",
+   "background": "palace",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A throne room open to the sky, its ceiling painted with stars. On a stone bench sits an old scarlet macaw, his feathers faded at the edges, his eyes sharp. Priests in blue stand behind him.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The son of Balam. Our houses spoke once, long ago, when yours sent us a gift. Never since. Why has Tonatitlan remembered Ek'chan?",
+     "choices": [],
+     "name": "K'inich",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Great King, the guardian on your sky-house is called Elden Marrow. He's a teacher in my city. Six nights ago he vanished from his desk.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Murmurs among the priests. K'inich does not blink.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "We asked the stars for a protector. The stars chose. I did not ask whose he was.",
+     "choices": [],
+     "name": "K'inich"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Now you know. Let him go.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "No.",
+     "choices": [],
+     "name": "K'inich"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "He's a teacher! He teaches children to read!",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And now he teaches my city to sleep at night. The ships came back, prince. Three of them, a moon ago. They sat off my coast for two days, watching, and then they left. My priests waited for the right night under the stars. When the ships come again, they will find something on my roof that frightens them.",
+     "choices": [],
+     "name": "K'inich"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "text": "",
+     "choices": [
+      {
+       "text": "Chaining someone isn't protection.",
+       "reply": "Easy words, from a prince with an army behind him."
+      },
+      {
+       "text": "We can help you against the ships.",
+       "reply": "Help from the north? Tonatitlan's help has always come with a tribute basket."
+      }
+     ],
+     "name": "K'inich"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "The ships have an envoy. A mockingbird called Neli. She...",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The old macaw goes very still. Something passes behind his eyes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "This audience is over. Sleep in the guest house tonight and sail in the morning. Do not go near the sky-house.",
+     "choices": [],
+     "name": "K'inich"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The guards close in, polite and immovable.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "Did you see his face?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I saw it. He knows that name.",
+     "choices": [],
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "id": "stage_5-11",
+   "owner": "",
+   "episode": -1,
+   "title": "Gonzalo",
+   "background": "market_eve",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Evening, in the market below the palace, on the way to the guest house. Behind a stall of carved toys, an old ibex with a grey beard and great curled horns sits whittling, three small grandchildren climbing over him.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "You're the ones from the north. The ones who asked the king about the mockingbird.",
+     "choices": [],
+     "name": "Gonzalo",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "News travels fast.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "In Lakamtun, news is the only thing faster than the river. Sit. Mind the children. They bite.",
+     "choices": [],
+     "name": "Gonzalo"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I'm Gonzalo. I came from across the sea too, thirty years ago. My ship broke on the reef out there. I swam ashore, married a weaver, and never went back.",
+     "choices": [],
+     "name": "Gonzalo"
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "Across the sea? Like the ships?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The same sea. Not the same people. But I know the kind who sail like that. I sailed with men like that when I was young and stupid. Now I'm old and only a little stupid.",
+     "choices": [],
+     "name": "Gonzalo"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "When those white sails came, four moons ago, the king went down to the beach to meet them. He gave them jade. Cotton. Feathers. They wanted more. So he gave them the scribe.",
+     "choices": [],
+     "name": "Gonzalo"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "What scribe?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The young scribe from the palace, the best they had. When she was small she used to run down to the docks and ask me for words in my old tongue. \"What's this called, Gonzalo? And this?\" She learned them faster than I could remember them. Then she learned every bird in the king's garden. They called her the mockingbird.",
+     "choices": [],
+     "name": "Gonzalo"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He stops whittling.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "When the ships came, she was the only one in Lakamtun who could talk to them. So the king sent her out to the boats, and the boats left with her. Neli, her name was.",
+     "choices": [],
+     "name": "Gonzalo"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "She speaks for their lord now.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...Does she. Then that's my words in her mouth.",
+     "choices": [],
+     "name": "Gonzalo"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "text": "",
+     "choices": [
+      {
+       "text": "It isn't your fault.",
+       "reply": "Kind of you. They're still my words."
+      },
+      {
+       "text": "Who else knew her?",
+       "reply": "One person knew her better than anyone."
+      }
+     ],
+     "name": "Gonzalo"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Come with me. There's someone you should meet. She taught the mockingbird everything I didn't, and she hasn't spoken to the king since.",
+     "choices": [],
+     "name": "Gonzalo"
+    }
+   ]
+  },
+  {
+   "id": "stage_5-12",
+   "owner": "",
+   "episode": -1,
+   "title": "Neli's Teacher",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The scribes' house, after dark: bark-paper books, pots of red and black ink, one lamp. An old coati with ink-stained fingers looks up from her writing, and does not smile.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Gonzalo. You've brought me northerners.",
+     "choices": [],
+     "name": "Ix Kanul",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "They know Neli.",
+     "choices": [],
+     "name": "Gonzalo",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The brush stops.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...Is she alive?",
+     "choices": [],
+     "name": "Ix Kanul"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "She is. She speaks for the lord of the ships. At a feast in Tlaxcatlan she stood beside a king, and then she bowed to me, envoy to envoy.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Then she is still in there somewhere. Good.",
+     "choices": [],
+     "name": "Ix Kanul"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Do you know where she came from, prince? Not from here. Traders brought her down the coast road when she was small, a child sold far from home. Sold out of your country.",
+     "choices": [],
+     "name": "Ix Kanul"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Out of... ours?",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Which city, she never knew. The court bought her, and I taught her to read the stars and write the kings. She was the best student I ever had. And when the ships came, the king gave her away to save his city.",
+     "choices": [],
+     "name": "Ix Kanul"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "She was ours. Then she was yours. And then...",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And then she was nobody's. That is what kings do with the people they can spare.",
+     "choices": [],
+     "name": "Ix Kanul"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca is quiet for a long time.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "He's doing it again. Elden, on that roof. Giving someone up to save the city. Only this time he's keeping them.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Yes.",
+     "choices": [],
+     "name": "Ix Kanul"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She sets down her brush.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The king's guards hold the stair. But the great pyramid is older than its stair. Inside it lie the tombs of the old kings, and a way up through them that nobody has walked in a hundred years. The paintings show the way, to those who can read them.",
+     "choices": [],
+     "name": "Ix Kanul"
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "I can read them. I mean, I can read paintings. Mostly. I'll work it out.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Then go tonight, while the king thinks you're asleep.",
+     "choices": [],
+     "name": "Ix Kanul"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "text": "",
+     "choices": [
+      {
+       "text": "Why are you helping us?",
+       "reply": "I let one student go without a word. I will not be quiet twice."
+      },
+      {
+       "text": "Come with us.",
+       "reply": "My knees are older than the pyramid. Go."
+      }
+     ],
+     "name": "Ix Kanul"
+    }
+   ]
+  },
+  {
+   "id": "stage_5-13",
+   "owner": "",
+   "episode": -1,
+   "title": "Into the Tombs",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Behind a painted king, a door no wider than a gecko. Down into the dark, where the old kings sleep, and the things that live in the dark don't.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_5-14",
+   "owner": "",
+   "episode": -1,
+   "title": "The Painted Halls",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Nilo leads by lamplight, reading the walls under his breath: the old kings of Ek'chan counting the stars, and the hidden stairs they climbed to do it. Something in the shadows doesn't want them reading.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_5-15",
+   "owner": "",
+   "episode": -1,
+   "title": "The Upper Tombs",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The stairs climb through the pyramid's heart. Far above, faint through the stone, comes the sound of a chain.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_5-16",
+   "owner": "",
+   "episode": -1,
+   "title": "Boss: Elden on the observatory roof",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Night. The crew climbs through a hatch onto the roof of the sky-house. Stars everywhere, close enough to touch. In the middle stands the great star calendar, a ring of carved stone with a glowing shard set at its centre.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Chained to the calendar is an old owl in spectacles. He turns his head all the way round, and sees them.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "Tezca. Oh, no. No, no, no. You shouldn't have come.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You asked for us.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "In the archive! Not on a roof in another country! Listen to me. When anyone comes near the stone, it makes me...",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The chain pulls tight. Elden's wings snap open. His eyes go pale and empty.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "Stop me. Please. Before I hurt someone I've taught.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "That's an owl. That is a very large, very angry owl.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Nilo! While he's on us, get the shard out of that stone. Weaver, be ready.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "Climbing! Climbing is what I'm for!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "elden",
+     "text": "",
+     "choices": [
+      {
+       "text": "Hold on, Elden.",
+       "reply": "I am trying, dear. I am trying."
+      },
+      {
+       "text": "We'll get you home.",
+       "reply": "Home. Yes. Hold on to that for me."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_5-16_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Elden",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, Nilo wrenches the glowing shard out of the calendar and throws it down to the Weaver. It is warm, and it hums; a thread of light runs from it to the old owl, pulled tight like a chain. The Weaver presses the shard to the chain, and it breaks with a sound like a bell. Then the Weaver puts the shard in Tezca's hand.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Elden sways, blinks behind crooked spectacles, and sits down very suddenly.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "...Ah. That is much better. Tezca. Linden. The young man from my ceiling. And...",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks down at Tavi. Tavi looks up at him. Neither of them moves.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "Hello.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "Hello. You're the runner who always takes the long way round the archive.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "...I didn't know you'd noticed.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "I notice everything. It's a curse.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Elden, how did you get here?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "I haven't the faintest idea. One moment I was at my desk, correcting a very bad book. Then a light, and a pull, as if someone had hooked me under the ribs, and I was standing in front of strangers in blue robes. They chained me before I'd finished my sentence. Most rude.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Someone summoned you. The way I summoned the Weaver.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "Then one day you and I will have a very long talk about that, young man.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The shard is warm in Tezca's hand. He could tell the old owl anything now. He doesn't.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_5-17",
+   "owner": "",
+   "episode": -1,
+   "title": "Friendship Between Nations",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Torches on the stair. King K'inich comes up onto the roof with his guards, slowly, out of breath, and stops. His guardian sits free, polishing his spectacles. The shard glows in the northern prince's hand.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...Ix Kanul showed you the old way.",
+     "choices": [],
+     "name": "K'inich",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Don't punish her.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Punish her? She has punished me for four moons. Every day she does not speak to me.",
+     "choices": [],
+     "name": "K'inich"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks at the empty heart of the calendar.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "So. Now you have my city's stone and my city's guardian. When the ships come back, what do I have?",
+     "choices": [],
+     "name": "K'inich"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "The same thing you had before you chained a teacher to your roof. Great King, the ships will come back whether he's up here or not. You gave them jade. You gave them Neli. They still came back.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The old macaw flinches at the name.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I told myself she would be a voice between us. That they would not burn a city whose words they needed.",
+     "choices": [],
+     "name": "K'inich"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "She's their voice now. Not yours.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca holds out the shard.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "It's yours. I won't take it from you like this.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Are you sure, Tezca?",
+       "reply": "No. But I'm doing it anyway."
+      },
+      {
+       "text": "That's the right thing.",
+       "reply": "I hope so. It's also the hard thing."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "K'inich looks at the shard for a long time. Then he closes Tezca's fingers over it with his old claws.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Our records say it came from your house long ago, a gift between kings. Let it go back the same way. And take a word to your father. If the ships come for Tonatitlan, Ek'chan will remember who climbed our pyramid for a friend.",
+     "choices": [],
+     "name": "K'inich"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "And if they come for Ek'chan, Tonatitlan will remember who gave the stone back. Friends, Great King. Not tribute. Friends.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Friends. I have not had many. I will have to learn.",
+     "choices": [],
+     "name": "K'inich"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Elden clears his throat.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "Now. If nobody minds, I would very much like to go home. I have a class on the second day of the week, and they will have forgotten everything.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "Ari's canoe takes six.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "Five days in a canoe with a singing otter? Thank you, no.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The shard in Tezca's hand flares white, the same white as the archive. When they can see again, the old owl is gone. Far to the north, an archive chair is not empty any more.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "...Did he just leave us to row home?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "He did say \"thank you, no\".",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "Owls.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_5-18",
+   "owner": "",
+   "episode": -1,
+   "title": "Home Again",
+   "background": "palace",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Five days later, the palace archive. The crew comes in sunburnt, salty and very tired, and stops.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Elden is at his desk, sorting his notes, a fresh cup of tea at his elbow. He looks up over his spectacles.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "There you are! Five days! I've been home for five days, worried sick. I couldn't mark a single slate.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "You were worried?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "Of course I was worried. You were in a canoe, on the open sea, with an otter who sings at it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "How do you know about Ari?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "elden",
+     "text": "Every boatman on the lake knows Ari. I asked.",
+     "choices": []
+    },
+    {
+     "kind": "Background",
+     "speaker": "",
+     "text": "",
+     "bg": "council",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Later, in the council hall, a third shard joins the other two on Itzel's cushion. The three hum together, a little louder than before.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Three. And this one was given, not taken. The wheel feels the difference, I think.",
+     "choices": [],
+     "name": "Itzel",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Elden didn't fade, though. The knight did. The panther did. Elden just... went home.",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Your knight and your panther were pulled from beyond the world. The wheel holds them until it can call them again. Elden was only pulled from across the sea. All the stone had to do was let him go home.",
+     "choices": [],
+     "name": "Itzel",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "K'inich of Ek'chan, calling us friends. My grandfather would have fallen off his seat.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Will you take it, Father? The friendship?",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...I'll take it. I'll even mean it. Don't tell Yaotl I said so.",
+     "choices": [],
+     "name": "Balam"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The doors open. Xico comes in fast, still dusty from the south gate, a trader's painted message in his hand. Bram is right behind him.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "You're back. Good. My people's traders came through the south gate this morning. The steel my lord got, the new blades? It didn't come overland. It came off ships. At Chalchapan.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "rowan",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Chalchapan pays us tribute. Its harbour is ours.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Not any more. The traders say the harbour's sealed with chains, and there's a boar sitting on Lord Atlaco's palace steps eating Lord Atlaco's dinners. A big one. Loud.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Itzel",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Durgan.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Durgan.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They grin at each other, then glare at each other.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Rest. One night. Then we talk about Chalchapan.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Later, Tavi takes the long way round the archive. Then, after a moment, he turns back and takes the short way.",
      "choices": []
     }
    ]
