@@ -4527,6 +4527,32 @@ namespace Aetherweave
                     "~He presses the obsidian chip into your hand.",
                     "N:Keep it a while. I don't kneel. But I can give someone something that matters. That's harder, I think.",
                     "H:Don't lose it. I'll know.") },
+                { "xico_final1", Sc("xico",   // owner-approved 26 Dec ("New feathers"): his final scene, after your room; it follows your answer there
+                    "~Dawn at the Great Ball Court. Xico sits on the painted line with a bundle across his knees: a fan of new feathers, green and gold, bound with red cord.",
+                    "S:From the feather-workers on the east side. It took me all morning to choose. They kept asking which captain they were for.",
+                    "E:I told them: no one's. Captain of nobody. They gave me a discount out of pity.",
+                    "~He turns his back to you and sits very straight.",
+                    "S:Tie them in. A captain's feathers are tied by someone he'd follow. My lord tied the last ones.",
+                    "~You work the cord into his hair. Before you finish, he holds a hand back over his shoulder, palm open.",
+                    "N:The chip. You still have it?",
+                    "~You give him the obsidian chip. He knots it into the binding where the feathers meet, and touches it once.",
+                    "S:I said I'd try to make it true. ...There. Now he's in the feathers. He can see for himself.",
+                    "~He stands, shakes his head once so the feathers settle, and picks up two practice spears.",
+                    "S:Captain of nobody. ...Except whoever you need me to fight.",
+                    "H:Feet wide. Weight low. Same time tomorrow, Weaver.") },
+                { "xico_final2", Sc("xico",   // owner-approved 26 Dec ("New feathers"): his final scene, after your room; it follows your answer there
+                    "~Dawn at the Great Ball Court. Xico sits on the painted line with a bundle across his knees: a fan of new feathers, green and gold, bound with red cord.",
+                    "S:From the feather-workers on the east side. It took me all morning to choose. They kept asking which captain they were for.",
+                    "E:I told them: no one's. Captain of nobody. They gave me a discount out of pity.",
+                    "~He turns his back to you and sits very straight.",
+                    "S:Tie them in. A captain's feathers are tied by someone he'd follow. My lord tied the last ones.",
+                    "~You work the cord into his hair. Before you finish, he holds a hand back over his shoulder, palm open.",
+                    "N:The chip. You still have it?",
+                    "~You give him the obsidian chip. He knots it into the binding where the feathers meet, and touches it once.",
+                    "E:You made me thank him once, out loud, like a fool. ...There. Now he's in the feathers. I'll thank him every time they catch the wind.",
+                    "~He stands, shakes his head once so the feathers settle, and picks up two practice spears.",
+                    "S:Captain of nobody. ...Except whoever you need me to fight.",
+                    "H:Feet wide. Weight low. Same time tomorrow, Weaver.") },
             };
 
             d["ari"] = new Dictionary<string, HangLine[]>

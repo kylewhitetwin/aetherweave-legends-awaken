@@ -113,6 +113,14 @@ namespace Aetherweave
             L(Emotion.Neutral, "My father hands out the messages from the bottom step. If he calls my name, I'm already gone."),
         };
 
+        /// <summary>Xico's lines at the Great Ball Court, at his dawn drills (his early-morning hours). Approved by the owner 26 Dec.</summary>
+        [NoAutoStaticsCleanup] public static readonly Line[] XicoCourt =
+        {
+            L(Emotion.Serious, "Feet wide. Weight low. ...Not you. I'm talking to myself."),
+            L(Emotion.Neutral, "Dawn's the honest hour. Nobody's awake to lie to."),
+            L(Emotion.Happy, "One more drill. Then another one. Then breakfast."),
+        };
+
         /// <summary>Pizo's lines in the reed shallows by the pier (his early-morning hours). Approved by the owner 26 Dec.</summary>
         [NoAutoStaticsCleanup] public static readonly Line[] PizoReeds =
         {

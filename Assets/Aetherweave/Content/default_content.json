@@ -10954,6 +10954,138 @@
    ]
   },
   {
+   "id": "xico_ep1",
+   "owner": "xico",
+   "episode": 0,
+   "title": "Honest Insults",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Dawn at the Great Ball Court. Xico sits on the wall, flaking a fresh edge onto an obsidian blade with a deer-antler tip and scowling at nothing."
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "In Tlaxcatlan, you insult a man before you spar with him. If he laughs, you go easy. If he doesn't, you don't. Insult me."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "xico",
+     "text": "",
+     "choices": [
+      {
+       "text": "Your ear looks like a maize leaf.",
+       "reply": "...HA! A maize leaf! That's good. That's very good. I'm going easy on you."
+      },
+      {
+       "text": "I can't think of one.",
+       "reply": "Nothing? Weaver, you're hopeless. ...That's the insult. I'll allow it."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He hops down, tosses you the blunt spear, and grins all the way through the drill."
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Bram's best one is \"little cat\". I've been working on a reply for a week. I've got nothing. Don't tell him."
+    }
+   ]
+  },
+  {
+   "id": "xico_ep2",
+   "owner": "xico",
+   "episode": 1,
+   "title": "A Farmer's Year",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At dusk you find Xico knee-deep in a chinampa bed, pulling weeds beside an old farmer who keeps shaking his head."
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Don't say anything. I'm learning. He says I weed like I'm fighting the weeds."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "xico",
+     "text": "",
+     "choices": [
+      {
+       "text": "Are you winning?",
+       "reply": "Against the weeds? Always. Against him? Never. He's ninety, and he doesn't kneel either."
+      },
+      {
+       "text": "You look happy.",
+       "reply": "...Do I? Huh. Don't tell anyone. A captain isn't supposed to look happy in mud."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The farmer hands Xico an ear of maize, the first of the season, and goes in without a word."
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "One ear, for a whole afternoon. ...Best pay I've ever had."
+    }
+   ]
+  },
+  {
+   "id": "xico_ep3",
+   "owner": "xico",
+   "episode": 2,
+   "title": "Twelve",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Night on the palace terrace. Xico is watching Tezca's window across the court, still lit."
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "He's practising speeches. I can hear him from here. He's said \"Father\" four times and stopped every time."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "xico",
+     "text": "",
+     "choices": [
+      {
+       "text": "You care about him.",
+       "reply": "I follow him. That's not the same. ...It's a little the same. Don't tell him."
+      },
+      {
+       "text": "Should we go up?",
+       "reply": "No. A man practising alone wants to be alone. I know. I used to practise not kneeling."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Across the court, the light finally goes out."
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Twelve times, he got up. I keep counting. Some nights it's the only number I trust."
+    }
+   ]
+  },
+  {
    "id": "lanu_ep1",
    "owner": "lanu",
    "episode": 0,

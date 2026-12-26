@@ -579,6 +579,9 @@ namespace Aetherweave
         /// <summary>In Lanu's night garden, the palace garden's far corner (owner, 26 Dec).</summary>
         static bool InLanuGarden(Vector3 p) { return p.x > -18.5f && p.x < -11.5f && p.z > 1f && p.z < 8f && p.y < 1.5f; }
 
+        /// <summary>Along the Great Ball Court's wall, where Xico drills at dawn (his early-morning hours; owner, 26 Dec).</summary>
+        static bool InXicoCourt(Vector3 p) { return p.x > 34f && p.x < 42f && p.z > -86f && p.z < -78f && p.y < 1.5f; }
+
         /// <summary>In the reed shallows by the pier on the west canal (Pizo's early-morning hours; owner, 26 Dec).</summary>
         static bool InPizoReeds(Vector3 p) { return p.x > -31.5f && p.x < -27.5f && p.z > 8f && p.z < 12.5f && p.y < 1.5f; }
 
