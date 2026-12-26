@@ -128,7 +128,7 @@ namespace Aetherweave
                 "Watered wine",
                 "The temple door at night",
                 "Mending armour, teaching Pip",
-                "Honest work, Pip's questions, chapel bells, quiet mornings",
+                "Honest work, Pip's questions, temple bells, quiet mornings",
                 "The Sable Crown, broken oaths, boasting, loose latches",
                 "Stern, devout, warmer than he admits",
                 "Breaking an oath again",

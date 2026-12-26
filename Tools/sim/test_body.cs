@@ -979,4 +979,29 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(SP.staminaUtc,"stamina: the save counts stamina in UTC"); }
 { var noTrait=new List<string>(); foreach(var c in db.characters) if(c!=null && string.IsNullOrEmpty(c.formOf) && (Farm.TraitOf(c.id)==null || !Farm.Favourite.ContainsKey(Game.Card(c.id)))) noTrait.Add(c.id);
   Check(noTrait.Count==0,"farm: every hero has a specialty and a favourite dish ("+string.Join(",",noTrait.ToArray())+")"); }
+// Chapter XI (26 Dec): a duel (soloHero) fights one hero alone, a loan if not owned; a split team (excludeTeamOf) rests who fought its pair
+{ var SX=Game.Save; var team0=new List<string>(SX.team); int heroes0=SX.heroes.Count; var bramSave=SX.heroes.Find(x=>x.id=="bram"); if(bramSave!=null) SX.heroes.Remove(bramSave);
+  var duel=new StageData{id="11-23",level=60,soloHero="bram"}; var dw=new EnemyWave(); dw.enemies.Add(EN["thornboar"]); duel.waves.Add(dw);
+  var de=Game.StageEntries(duel); int ll=StageRules.LoanLevel(duel);
+  Check(StageRules.IsSolo(duel) && StageRules.SoloLoaned(duel) && de.Count==1 && de[0].character.id=="bram" && de[0].slot==0,"duel: only Bram fights 11-23, on loan when not owned");
+  Check(ll==Math.Max(60,Game.GuestLevel()) && de[0].stats.hp==StageRules.LoanEntry(CH["bram"],ll,Trials.MoveLevel).stats.hp && de[0].atkLv==Trials.MoveLevel,"duel: the loan fights at the stage's level (or the team's best) with trial move levels");
+  Check(Game.Owned("bram")==null && SX.heroes.Count==heroes0-(bramSave!=null?1:0) && string.Join(",",SX.team.ToArray())==string.Join(",",team0.ToArray()) && StageRules.TeamProblem(duel)==null,"duel: the loan changes nothing in the roster or the team");
+  var deng=new BattleEngine(duel,de,cfg,3,Formation.ShieldWall); Check(deng.heroes.Count==1 && deng.heroes[0].hero.id=="bram","duel: the battle has one hero");
+  var bs=new HeroSave{id="bram",level=7}; SX.heroes.Add(bs); var de2=Game.StageEntries(duel);
+  Check(!StageRules.SoloLoaned(duel) && de2.Count==1 && de2[0].stats.hp==Game.Stats("bram").hp,"duel: an owned Bram fights as he is");
+  SX.heroes.Remove(bs); if(bramSave!=null) SX.heroes.Add(bramSave);
+  Check(!StageRules.IsSolo(new StageData{id="x",soloHero="nobody"}),"duel: an unknown hero id is no duel");
+  var ownedTeam=new List<string>(); foreach(var c in Game.Team()) ownedTeam.Add(c.id);
+  var sa=new StageData{id="11-15"}; var sb=new StageData{id="11-16",excludeTeamOf="11-15"}; var sc=new StageData{id="11-14"}; db.stages.Add(sa); db.stages.Add(sb); db.stages.Add(sc);
+  int kept0=SX.stageTeams.Count;
+  StageRules.RecordWin(sc,ownedTeam); Check(SX.stageTeams.Count==kept0,"split: a stage nothing is split from keeps no team");
+  Check(ownedTeam.Count>=2 && StageRules.TeamProblem(sb)==null,"split: before 11-15 is won, 11-16 takes any team");
+  StageRules.RecordWin(sa,new[]{ownedTeam[0],"bram_not_owned",null}); var rested=StageRules.LastTeam("11-15");
+  Check(rested.Count==1 && rested[0]==ownedTeam[0],"split: 11-15's win keeps who fought (owned heroes only)");
+  var pb2=StageRules.TeamProblem(sb); var se=Game.StageEntries(sb);
+  Check(pb2!=null && pb2.Contains(CH[ownedTeam[0]].ShortName) && pb2.Contains("11-15") && !StageRules.Allowed(sb,CH[ownedTeam[0]]) && StageRules.Allowed(sb,CH[ownedTeam[1]]),"split: 11-16 marks the hero who fought 11-15 ("+pb2+")");
+  Check(!se.Exists(x=>x.character.id==ownedTeam[0]) && se.Count==Game.TeamEntries().Count-1,"split: 11-16's battle leaves him out");
+  StageRules.RecordWin(sa,new[]{ownedTeam[1]}); Check(StageRules.LastTeam("11-15").Count==1 && StageRules.Allowed(sb,CH[ownedTeam[0]]) && !StageRules.Allowed(sb,CH[ownedTeam[1]]),"split: the last clear is the one that counts");
+  Check(StageRules.Rested(sa).Count==0 && StageRules.TeamProblem(sa)==null,"split: 11-15 itself has no rule");
+  SX.stageTeams.RemoveAll(x=>x.id=="11-15"); db.stages.Remove(sa); db.stages.Remove(sb); db.stages.Remove(sc); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

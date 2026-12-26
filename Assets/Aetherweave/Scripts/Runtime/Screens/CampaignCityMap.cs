@@ -49,7 +49,7 @@ namespace Aetherweave
         {
             if (s == null) return null;
             if (s.AtHome) return TonatitlanPlan;
-            if (s.chapter == TonatitlanPlan.chapter && !s.OnRoad && !s.AtSea) return TonatitlanPlan;
+            if (LandOf(s.chapter) == TonatitlanPlan.chapter && !s.OnRoad && !s.AtSea) return TonatitlanPlan;   // Chapter XI's stages are in the capital too
             return null;
         }
 
@@ -86,6 +86,36 @@ namespace Aetherweave
             { "8-1",  new Vector2(-40f, 78f) },      // the council lets Tezca go south
             { "9-16", new Vector2(-30f, 70f) },      // Chapter IX's homecoming: the docks, the council, the palace steps
             { "10-1", new Vector2(-14f, 66f) },      // Marrek's confession at the palace steps, then the council
+            { "11-1", new Vector2(4f, 64f) },   // home over the south causeway; Balam forgives Tezca on the palace steps
+            { "11-2", new Vector2(30f, -175f) }, // scouts on the south causeway
+            { "11-3", new Vector2(-46f, 84f) }, // the war council, the lake drawn in flour
+            { "11-4", new Vector2(14f, 76f) },  // Marrek's cell under the palace
+            { "11-5", new Vector2(172f, 12f) }, // the timber yard on the east shore
+            { "11-6", new Vector2(150f, 42f) }, // fire on the water
+            { "11-7", new Vector2(120f, 22f) }, // the eastern wall: Aldent's answer
+            { "11-8", new Vector2(-30f, 172f) }, // the north causeway
+            { "11-9", new Vector2(-20f, 150f) }, // Bartholomew at the last cut
+            { "11-10", new Vector2(60f, 92f) },  // night on the walls
+            { "11-11", new Vector2(-205f, -10f) }, // the west causeway at dusk
+            { "11-12", new Vector2(-172f, -22f) }, // Vesper among the lamps
+            { "11-13", new Vector2(-8f, 82f) },  // the split, on the palace stairs
+            { "11-14", new Vector2(182f, -80f) }, // war canoes on the lake
+            { "11-15", new Vector2(160f, -112f) }, // Aurelian on the shallows
+            { "11-16", new Vector2(42f, -160f) }, // Caelum on the south causeway
+            { "11-17", new Vector2(-252f, 40f) }, // the aqueduct on the western hill
+            { "11-18", new Vector2(26f, 2f) },   // thirst: the cisterns and the temple plaza
+            { "11-19", new Vector2(-240f, 10f) }, // the spring run under the hill
+            { "11-20", new Vector2(112f, -40f) }, // the breach in the east wall
+            { "11-21", new Vector2(50f, -80f) }, // Elden in the archive streets
+            { "11-22", new Vector2(12f, -92f) }, // the hill road
+            { "11-23", new Vector2(0f, -100f) }, // Durgan at the temple hill gates
+            { "11-24", new Vector2(-6f, -116f) }, // the last night on the temple steps
+            { "11-25", new Vector2(6f, -121f) }, // the temple steps
+            { "11-26", new Vector2(13f, -126f) }, // Carrasco on the steps
+            { "11-27", new Vector2(0f, -132f) }, // the Sunwheel chamber
+            { "11-28", new Vector2(-8f, -137f) }, // Tezca against Aldent
+            { "11-29", new Vector2(-60f, 30f) }, // the burning city; the canoe in the canals
+            { "11-30", new Vector2(8f, 68f) },   // dawn on the palace steps: the exile
         };
 
         // homecomings (and any city stage without a spot of its own) take these in turn

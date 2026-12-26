@@ -281,7 +281,12 @@ namespace Aetherweave
         /// With guests the rows are set by class (Guardians in front, healers at the back).</summary>
         public static List<HeroEntry> StageEntries(StageData st)
         {
+            // Chapter XI: a duel is one hero alone (his own copy or a loan); a split team leaves out who fought its pair
+            var solo = StageRules.SoloEntry(st);
+            if (solo != null) return new List<HeroEntry> { solo };
             var list = TeamEntries();
+            var rested = StageRules.Rested(st);
+            if (rested.Count > 0) list.RemoveAll(e => e.character != null && rested.Contains(e.character.id));
             var guests = StageGuests(st);
             if (guests.Count == 0) return list;
             var cfg = DB.battle;

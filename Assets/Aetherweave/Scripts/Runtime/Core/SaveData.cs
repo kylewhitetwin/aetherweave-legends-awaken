@@ -61,6 +61,14 @@ namespace Aetherweave
         public string relicUid = "";
     }
 
+    /// <summary>The heroes who fought a stage's last clear (only for a stage another stage's excludeTeamOf names).</summary>
+    [Serializable]
+    public class StageTeam
+    {
+        public string id;
+        public List<string> heroes = new List<string>();
+    }
+
     [Serializable]
     public class TeamPreset
     {
@@ -220,6 +228,7 @@ namespace Aetherweave
         /// <summary>The last day Home was opened (for the returning-player recap).</summary>
         public string lastSeen = "";
         public List<string> trialsDone = new List<string>();
+        public List<StageTeam> stageTeams = new List<StageTeam>();   // Chapter XI's split teams (StageRules)
         public List<string> mapFinds = new List<string>();   // war room hidden finds already found (25 Dec): each once, never refilled
         public string repeatGemsDate = "";
         public int repeatGemsToday;

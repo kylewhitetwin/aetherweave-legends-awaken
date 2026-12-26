@@ -282,13 +282,13 @@ namespace Aetherweave
             var bookL = Piece("BookPage", Meshes.FlatQuad(0.22f, 0.3f), Unlit(PersonalTex.DragonPage(), Dim(Color.white), 2452), st);
             bookL.transform.position = new Vector3(36.5f, y + 0.36f, -37.3f); bookL.transform.rotation = Quaternion.Euler(0f, 20f, 0f);
             LookAt("Look at the bed", new Vector3(37.6f, y, -36.6f), "A nest of hay with a patched blanket on top, shaped exactly like a curled-up rabbit. There's a dent where his helmet goes at night.");
-            LookAt("Look at the picture book", new Vector3(37.1f, y, -37.6f), "A picture book about Quetzalcoatl, the feathered serpent, worn soft at the corners. It's open at the page where the knight wins. That page is worn softest of all.");
+            LookAt("Look at the picture book", new Vector3(37.1f, y, -37.6f), "A picture book about Quetzalcoatl, the feathered serpent, worn soft at the corners. It's open at the page where the warrior wins. That page is worn softest of all.");
             var list = Piece("NightlyList", Meshes.Quad(0.8f, 1.0f, 0f), Unlit(PersonalTex.NightList(), Dim(Color.white), 2002), st);
             list.transform.position = new Vector3(35.6f, y + 0.85f, SBz0 + 0.22f);
             LookAt("Look at the list", new Vector3(35.6f, y, -37.9f + 1.0f), "Every name in the lodge in wobbly glyphs, each with a column of ticks. One tick per night, for every single one who came back. Yours is the longest column.");
             var drawing = Piece("HomeDrawing", Meshes.Quad(0.7f, 0.5f, 0f), Unlit(PersonalTex.HomeDrawing(), Dim(Color.white), 2002), st);
             drawing.transform.position = new Vector3(36.6f, y + 1.1f, SBz0 + 0.22f);
-            LookAt("Look at the drawing", new Vector3(36.8f, y, -37.0f), "Crayon hills, a crooked house, a round sun, and a lot of rabbits. Someone has added a tall knight standing beside the house.");
+            LookAt("Look at the drawing", new Vector3(36.8f, y, -37.0f), "Crayon hills, a crooked house, a round sun, and a lot of rabbits. Someone has added a tall warrior standing beside the house.");
             Block("Shelf", mWood, st, SBx0 + 0.2f, SBx0 + 0.55f, y + 0.75f, y + 0.81f, -36.6f, -35.2f, 1f, false);
             var carving = Piece("CharredRabbit", Meshes.Rock(0.09f, 430, 0.15f), Lit(null, C(45, 34, 28)), st);
             carving.transform.position = new Vector3(SBx0 + 0.38f, y + 0.9f, -36.2f); carving.transform.localScale = new Vector3(0.8f, 1.3f, 0.8f);
@@ -855,7 +855,7 @@ namespace Aetherweave
             });
         }
 
-        /// <summary>Pip's crayon drawing of home: green hills, a crooked house, a big sun, little rabbits, a tall knight.</summary>
+        /// <summary>Pip's crayon drawing of home: green hills, a crooked house, a big sun, little rabbits, a tall warrior.</summary>
         public static Texture2D HomeDrawing(bool pips = true)
         {
             if (pips) { var a = CityTex.Load("pip_home_drawing"); if (a != null) return a; }
@@ -872,7 +872,7 @@ namespace Aetherweave
             });
         }
 
-        /// <summary>A page of the picture book: Quetzalcoatl, the green feathered serpent, and a little knight, in bright picture-book colours.</summary>
+        /// <summary>A page of the picture book: Quetzalcoatl, the green feathered serpent, and a little warrior, in bright picture-book colours.</summary>
         public static Texture2D DragonPage()
         {
             var a = CityTex.Load("pip_dragon_page"); if (a != null) return a;

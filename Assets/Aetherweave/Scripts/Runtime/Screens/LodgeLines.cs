@@ -55,7 +55,7 @@ namespace Aetherweave
         [NoAutoStaticsCleanup] public static readonly Line[] PipLoft =
         {
             L(Emotion.Happy, "Weaver! You came back! ...Hang on. Tick. There. Now you're officially home."),
-            L(Emotion.Embarrassed, "I'm not going to bed. I'm resting my eyes while standing up. Knights do it all the time."),
+            L(Emotion.Embarrassed, "I'm not going to bed. I'm resting my eyes while standing up. Warriors do it all the time."),
             L(Emotion.Neutral, "The hens are asleep. The goats are pretending. I can always tell."),
             L(Emotion.Sad, "The rain sounds different on this roof. At home it went tap tap. Here it goes plip."),
         };
@@ -108,7 +108,7 @@ namespace Aetherweave
             { "thane", new[] { "Slow and steady.", "Good. You moved like water.", "Hm. The old badger still has it.", "Well played. My hips aren't what they were." } },
             { "lumen", new[] { "And the bard scores! Write that down!", "Ooh, a key change! Lovely hit!", "Victory! I feel a ballad coming on.", "Defeated! Tragic! Inspiring! Verse three!" } },
             { "garrick", new[] { "Struck true. Like a hammer.", "Good. Clean.", "Good match. Honest work.", "Well forged. Well forged." } },
-            { "pip", new[] { "I GOT ONE! Did you see? Did you SEE?", "Aww. That was a good one though.", "I WON! I'm telling Sir Bartholomew!", "That's okay. Knights lose sometimes too. Right?" } },
+            { "pip", new[] { "I GOT ONE! Did you see? Did you SEE?", "Aww. That was a good one though.", "I WON! I'm telling Sir Bartholomew!", "That's okay. Warriors lose sometimes too. Right?" } },
             { "toma", new[] { "Oh! A lucky bounce. I'll take it.", "Beautiful hit! Like a lantern going up.", "I won! We should have a festival.", "Well played! That deserves a feast." } },
             { "bram", new[] { "Easy.", "Ha! Not bad, tiny.", "Of course I won. Tell Durgan.", "...Huh. Again. Now." } },
             { "hector", new[] { "Point. Noted.", "Noted.", "Match recorded. My win.", "Match recorded. Your win. Well played." } },

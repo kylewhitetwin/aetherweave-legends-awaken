@@ -231,6 +231,7 @@ namespace Aetherweave
                         if (line.sfx != null) AudioManager.I.PlayClip(line.sfx);
                         break;
                     case StoryLineKind.Stage:
+                        if (CastKey(line) == null && string.Equals(line.react, "card", StringComparison.OrdinalIgnoreCase)) { Dismiss(i); yield return TitleCard(line.text); break; }
                         yield return Direct(line);
                         break;
                     case StoryLineKind.Jump:
@@ -262,6 +263,39 @@ namespace Aetherweave
                 if (!IsOpen) yield break;
             }
             yield return Finish();
+        }
+
+        /// <summary>A title card on black (a Stage line with react "card"; Chapter XI's end of Act 1): one row per line of its
+        /// text, a row in capitals large and gold, the rest white. Waits for a tap (a moment while skipping).</summary>
+        IEnumerator TitleCard(string text)
+        {
+            if (string.IsNullOrEmpty(text)) yield break;
+            bool boxOn = box.gameObject.activeSelf;
+            box.gameObject.SetActive(false);
+            var card = UI.Image(root, new Color(0f, 0f, 0f, 1f), UI.White, "TitleCardLine");
+            UI.Fill(card.rectTransform);
+            card.raycastTarget = false;
+            var cg = card.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0f; cg.blocksRaycasts = false;
+            var rows = UI.Node("Rows", card.transform);
+            UI.Place(rows, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1600, 700));
+            UI.VLayout(rows, 26, 0, TextAnchor.MiddleCenter);
+            foreach (var raw in text.Split('\n'))
+            {
+                string row = raw.Trim();
+                if (row.Length == 0) continue;
+                bool big = row == row.ToUpperInvariant() && row.ToLowerInvariant() != row;   // all capitals: the title itself
+                var t = UI.Text(rows, Personal(row), big ? 72 : 34, big ? UI.Gold : (Color)Bone, TextAnchor.MiddleCenter, true, big ? FontStyle.Bold : FontStyle.Italic);
+                UI.Size(t, 1600, big ? 100 : 52);
+            }
+            var hint = UI.Text(card.transform, "Tap to continue", 24, UI.Mute, TextAnchor.MiddleCenter);
+            UI.Place(hint.rectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0, 90), new Vector2(800, 40));
+            for (float f = 0; f < 0.8f && IsOpen && !skipping; f += Time.unscaledDeltaTime) { cg.alpha = f / 0.8f; yield return null; }
+            cg.alpha = 1f;
+            advance = false;
+            float w = 0;
+            while (IsOpen && (skipping ? w < 1f : (!advance || w < 0.5f))) { if (w < 0.5f) advance = false; w += Time.unscaledDeltaTime; yield return null; }
+            UnityEngine.Object.Destroy(card.gameObject);
+            if (IsOpen) box.gameObject.SetActive(boxOn && !hidden);
         }
 
         void SetBackground(Sprite s)

@@ -106,10 +106,11 @@ namespace Aetherweave
                     HeroInfoPopups.TapArea(fr, () => HeroInfoPopups.ShowEnemy(en)); // tap: its weakness, trait and special
                 }
             // your team's power against the stage's recommended power: green when ready, amber when close, red when under
-            int tp = Game.TeamPower(), rp = s.RecommendedPower;
+            var solo = StageRules.SoloHero(s);   // Chapter XI's duels: one hero alone, the team isn't used
+            int tp = solo != null ? StageRules.SoloPower(s) : Game.TeamPower(), rp = s.RecommendedPower;
             float ratio = rp > 0 ? tp / (float)rp : 1f;
             string col = ratio >= 1f ? "#7fe08a" : ratio >= 0.8f ? "#ffc54a" : "#ff8a7a";
-            var tt = UI.Text(m, "Your team  ·  power <color=" + col + ">" + tp.ToString("N0") + "</color>   <size=22><color=#cbb99e>/  recommended " + rp.ToString("N0") + "</color></size>", 26, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            var tt = UI.Text(m, (solo != null ? solo.ShortName : "Your team") + "  ·  power <color=" + col + ">" + tp.ToString("N0") + "</color>   <size=22><color=#cbb99e>/  recommended " + rp.ToString("N0") + "</color></size>", 26, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(tt, -1, 38);
             string advice = ratio >= 1f ? "Your team is ready for this fight."
                           : ratio >= 0.8f ? "A close fight: it can be won, but levels, ascension or a better weapon would make it safer."
@@ -117,7 +118,17 @@ namespace Aetherweave
             var adv = UI.Text(m, advice, 21, ratio >= 1f ? UI.Mute : (Color)new Color32(255, 200, 150, 255), TextAnchor.MiddleLeft);
             UI.Size(adv, -1, 30);
             var team = Game.Team();
-            Widgets.MiniTeam(m, () => { GameRoot.I.CloseModal(); Prepare(s); });
+            string problem = StageRules.TeamProblem(s);   // a split team: who fought its pair can't fight here
+            if (solo != null)
+            {
+                var du = UI.Text(m, "A duel: " + solo.ShortName + " fights alone." + (StageRules.SoloLoaned(s) ? " He fights on loan at level " + StageRules.LoanLevel(s) + "." : " Your team stays as it is."), 24, UI.GoldLight, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+                UI.Size(du, -1, 40);
+            }
+            else
+            {
+                Widgets.MiniTeam(m, () => { GameRoot.I.CloseModal(); Prepare(s); }, c => StageRules.Allowed(s, c), "Fought " + s.excludeTeamOf);
+                if (problem != null) { var pt = UI.Text(m, problem, 21, new Color32(255, 154, 138, 255), TextAnchor.MiddleLeft); UI.Size(pt, -1, 30); }
+            }
             bool seenIntro = Game.Save.seenIntros.Contains(s.id);
             if (s.introScene != null)
             {
@@ -129,9 +140,9 @@ namespace Aetherweave
             var br = GameRoot.ButtonRow(m);
             var go = UI.Button(br, "Battle", () => { GameRoot.I.CloseModal(); StartStage(s, s.introScene != null && playIntro); }, BtnStyle.Gold, 30);
             UI.Size(go, 260, 70);
-            go.interactable = team.Count > 0;
+            go.interactable = solo != null || (team.Count > 0 && problem == null);
             TutorialCoach.Mark("stage_battle", go);
-            UI.Size(UI.Button(br, "Edit team", () => GameRoot.I.Navigate(ScreenId.Team), BtnStyle.Dark), 220, 64);
+            if (solo == null) UI.Size(UI.Button(br, "Edit team", () => GameRoot.I.Navigate(ScreenId.Team), BtnStyle.Dark), 220, 64);
             UI.Size(UI.Button(br, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark), 200, 64);
         }
 
@@ -178,7 +189,10 @@ namespace Aetherweave
         public static void StartStage(StageData s, bool withIntro)
         {
             if (s.waves.Count == 0) { PlayStory(s); return; }
-            if (Game.Team().Count == 0) { GameRoot.I.Toast("Add heroes to your team first"); return; }
+            bool solo = StageRules.IsSolo(s);   // a duel needs no team
+            if (!solo && Game.Team().Count == 0) { GameRoot.I.Toast("Add heroes to your team first"); return; }
+            string problem = StageRules.TeamProblem(s);
+            if (problem != null) { GameRoot.I.Toast(problem); GameRoot.I.CloseAllModals(); Prepare(s); return; }   // a split team: swap who fought its pair first
             GameRoot.I.CloseAllModals();
             if (withIntro && s.introScene != null)
             {

@@ -9,7 +9,8 @@ namespace Aetherweave
     /// the same painted parchment. Rebuilt 25 Dec for the new campaign: one region per Act 1 chapter (the lake of
     /// Tonatitlan, the jungle road, Tetzcatlan, Tlaxcatlan, Ek'chan, Chalchapan, the Olmec ruins, Intipacha, Paranatuba,
     /// Ehecatepec), each with its miniatures. Chapters not yet reached stay blank, flat paper until the player gets there.
-    /// Any later chapter past the tenth plays on the capital's region.
+    /// Chapter XI (the siege) is the capital's again: it has an entry of its own (its badge and its group) but its land
+    /// is Chapter I's (LandOf). Any later chapter past the eleventh plays on the capital's region.
     /// </summary>
     public partial class CampaignMapScreen
     {
@@ -26,13 +27,17 @@ namespace Aetherweave
             new Vector2(0.67f, 0.2f),   // VIII Intipacha
             new Vector2(0.85f, 0.19f),   // IX   Paranatuba
             new Vector2(0.47f, 0.56f),   // X    Ehecatepec
+            new Vector2(0.31f, 0.65f),   // XI   The siege: Tonatitlan again (its land is Chapter I's, see LandOf)
         };
         /// <summary>Extra centres that belong to a chapter's region (the isthmus is crossed on the way to Intipacha).</summary>
         static readonly Vector3[] RegionExtra = { new Vector3(0.69f, 0.37f, 7f) };   // the isthmus is crossed on the way to Intipacha
-        [AutoStaticsCleanup] static bool[] chapterOpen = { true, false, false, false, false, false, false, false, false, false };
+        [AutoStaticsCleanup] static bool[] chapterOpen = { true, false, false, false, false, false, false, false, false, false, false };
 
-        /// <summary>The map region a chapter plays in (past the tenth, the capital's).</summary>
+        /// <summary>The map region a chapter plays in (past the eleventh, the capital's).</summary>
         static int ChapterRegion(int chapter) { return chapter >= 0 && chapter < RegionAt.Length ? chapter : 0; }
+
+        /// <summary>The region whose land a chapter's entry paints: Chapter XI (the siege) is fought in the capital, on Chapter I's land.</summary>
+        static int LandOf(int chapter) { return chapter == 10 ? 0 : chapter; }
 
         /// <summary>Distance to a region's heart; the capital's counts shorter close by (so its road rings the lake),
         /// but not far out at sea (a distant island stays with its own neighbours).</summary>
@@ -50,7 +55,7 @@ namespace Aetherweave
             for (int i = 0; i < RegionAt.Length + RegionExtra.Length; i++)
             {
                 var c = i < RegionAt.Length ? RegionAt[i] : new Vector2(RegionExtra[i - RegionAt.Length].x, RegionExtra[i - RegionAt.Length].y);
-                int ch = i < RegionAt.Length ? i : (int)RegionExtra[i - RegionAt.Length].z;
+                int ch = i < RegionAt.Length ? LandOf(i) : (int)RegionExtra[i - RegionAt.Length].z;
                 float d = RegionDist(u, v, c, ch);   // the capital's region is wider near it: its road rings the lake
                 if (d < d1) { if (ch != best) d2 = d1; d1 = d; best = ch; }
                 else if (d < d2 && ch != best) d2 = d;
@@ -77,7 +82,7 @@ namespace Aetherweave
             for (int i = 0; i < RegionAt.Length + RegionExtra.Length; i++)
             {
                 var c = i < RegionAt.Length ? RegionAt[i] : new Vector2(RegionExtra[i - RegionAt.Length].x, RegionExtra[i - RegionAt.Length].y);
-                int ch = i < RegionAt.Length ? i : (int)RegionExtra[i - RegionAt.Length].z;
+                int ch = i < RegionAt.Length ? LandOf(i) : (int)RegionExtra[i - RegionAt.Length].z;
                 if (ch == own) continue;
                 float d = RegionDist(u, v, c, ch);
                 if (d < best) { best = d; other = ch; }
@@ -94,7 +99,7 @@ namespace Aetherweave
         /// stage counts in ReadProgress so they meet each chapter's first and last stones.</summary>
         [AutoStaticsCleanup] static List<Vector2[]> travelRoads = new List<Vector2[]>();
         [AutoStaticsCleanup] static List<int> travelRoadTo = new List<int>();
-        static readonly int[] stagesIn = new int[10];
+        static readonly int[] stagesIn = new int[11];
 
         static int StagesIn(int chapter) { return chapter >= 0 && chapter < stagesIn.Length && stagesIn[chapter] > 0 ? stagesIn[chapter] : 18; }
 

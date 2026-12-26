@@ -37,23 +37,11 @@ namespace Aetherweave
         /// <summary>Guests fight at a fixed level with their signature weapon; your own heroes fight as they are.</summary>
         public static List<HeroEntry> Entries(BannerData b)
         {
-            var cfg = Game.DB.battle;
             var list = new List<HeroEntry>();
             foreach (var c in Team(b))
             {
                 if (!IsGuest(b, c)) { list.Add(Game.Entry(c)); continue; }
-                var e = new HeroEntry { character = c, stats = Game.BaseStats(c, cfg, Level, 0, 0), atkLv = MoveLevel, skillLv = MoveLevel, ultLv = MoveLevel };
-                var sig = Game.DB.Signature(c);
-                if (sig != null && sig.CanEquip(c))
-                {
-                    e.stats.atk += sig.Atk(0);
-                    foreach (var m in sig.mods) e.mods.Add(m, sig.Scale(0));
-                    e.stats.hp = UnityEngine.Mathf.RoundToInt(e.stats.hp * (1f + e.mods.hpPct));
-                    e.stats.atk = UnityEngine.Mathf.RoundToInt(e.stats.atk * (1f + e.mods.atkPct));
-                    e.stats.def = UnityEngine.Mathf.RoundToInt(e.stats.def * (1f + e.mods.defPct));
-                    e.stats.spd += UnityEngine.Mathf.RoundToInt(e.mods.spd);
-                }
-                list.Add(e);
+                list.Add(StageRules.LoanEntry(c, Level, MoveLevel));   // shared with Chapter XI's duels
             }
             return list;
         }

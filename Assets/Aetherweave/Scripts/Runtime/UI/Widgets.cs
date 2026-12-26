@@ -487,9 +487,9 @@ namespace Aetherweave
 
         /// <summary>
         /// A compact team strip for menus before battle: the current team plus preset shortcuts (two pages of five),
-        /// so the team can be swapped without leaving. check (optional) marks heroes that break a rule.
+        /// so the team can be swapped without leaving. check (optional) marks heroes that break a rule (badLabel: what their mark says).
         /// </summary>
-        public static RectTransform MiniTeam(Transform parent, Action onChanged, Func<CharacterData, bool> check = null)
+        public static RectTransform MiniTeam(Transform parent, Action onChanged, Func<CharacterData, bool> check = null, string badLabel = null)
         {
             var box = UI.Panel(parent, new Color(0, 0, 0, 0.35f));
             UI.Size(box, -1, 214);
@@ -520,7 +520,7 @@ namespace Aetherweave
                 {
                     var x = UI.Image(fr.transform, new Color(0.6f, 0.05f, 0.1f, 0.55f), UI.White, "Bad");
                     UI.Fill(x.rectTransform, 3, 3, 3, 3);
-                    var xt = UI.Text(x.transform, "Not allowed", 18, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
+                    var xt = UI.Text(x.transform, string.IsNullOrEmpty(badLabel) ? "Not allowed" : badLabel, 18, Color.white, TextAnchor.MiddleCenter, false, FontStyle.Bold);
                     UI.Fill(xt.rectTransform);
                 }
                 var lv = UI.Text(cell, c.ShortName + (h != null ? "  Lv " + h.level : ""), 17, UI.Ink, TextAnchor.UpperCenter, false, FontStyle.Bold);

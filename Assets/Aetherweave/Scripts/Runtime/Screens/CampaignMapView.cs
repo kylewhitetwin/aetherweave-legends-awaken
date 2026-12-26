@@ -432,7 +432,7 @@ namespace Aetherweave
         class Badge { public int chapter; public Vector3 at; public RectTransform rt; public CanvasGroup cg; }
         readonly List<Badge> badges = new List<Badge>();
         RectTransform badgeLayer, nextArrow;
-        static readonly string[] Roman = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X" };
+        static readonly string[] Roman = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI" };
 
         void BuildBadges()
         {

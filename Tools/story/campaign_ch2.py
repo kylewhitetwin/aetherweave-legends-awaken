@@ -193,8 +193,8 @@ stage("2-13", "The Chief", 14, 1.0, [], "",
           ("S", "hildergrant", None, "I've sat at a lot of tables. She's the first to beat me without cards."),
       ]))
 
-stage("2-14", "The White Knight", 14, 1.0, [], "",
-      ("The White Knight", "night", [
+stage("2-14", "The White Warrior", 14, 1.0, [], "",
+      ("The White Warrior", "night", [
           ("N", "Night. Tezca can't sleep. He sits on the village wall, turning the iron arrowhead over in his fingers. A small armadillo girl climbs up beside him without asking."),
           ("S", "Tochi", None, "You're the prince."),
           ("S", "tezca_prince", None, "I'm the prince."),
@@ -202,14 +202,14 @@ stage("2-14", "The White Knight", 14, 1.0, [], "",
           ("N", "She shows him a fistful of kernels."),
           ("S", "Tochi", "happy", "I'm going to plant it."),
           ("S", "tezca_prince", "happy", "That's a good plan."),
-          ("S", "Tochi", "serious", "The knight didn't help."),
-          ("S", "tezca_prince", "surprised", "...What knight?"),
-          ("S", "Tochi", None, "On the ridge, when the raiders came. A knight in white armour, all shiny, up on the rocks. He watched the whole time."),
+          ("S", "Tochi", "serious", "The warrior didn't help."),
+          ("S", "tezca_prince", "surprised", "...What warrior?"),
+          ("S", "Tochi", None, "On the ridge, when the raiders came. A warrior in white armour, all shiny, up on the rocks. He watched the whole time."),
           ("S", "tezca_prince", None, "Maybe he was too far away to..."),
           ("S", "Tochi", "sad", "He wasn't far. I saw his eyes. They were empty. Like nobody was inside."),
           ("N", "Tezca looks up at the ridge: dark rocks, and the hills rising behind them toward Tetzcatlan. The Weaver climbs the ladder to join them."),
           ("C", "tezca_prince", [("Did you see something?", ""), ("You should both be asleep.", "")]),
-          ("S", "tezca_prince", "serious", "Tochi says there was a knight on the ridge. Watching."),
+          ("S", "tezca_prince", "serious", "Tochi says there was a warrior on the ridge. Watching."),
           ("N", "Reyn's voice comes from below. He isn't asleep either."),
           ("S", "reyn", "serious", "There was. I found the tracks at dusk. Heavy, iron-shod, walking alone. Up into the hills, toward Tetzcatlan."),
           ("S", "tezca_prince", "serious", "Then that's where we go. At first light."),
@@ -224,13 +224,13 @@ stage("2-14", "The White Knight", 14, 1.0, [], "",
       ]))
 
 stage("2-15", "Day Two, Rain Coming In", 15, 1.05, [[CO, IB, CO], [IR, HD, IG]], "",
-      card("2-15", "Day Two, Rain Coming In", "sky", "Tezca has hardly spoken since the village. On the climb he asks the Weaver, quietly, whether a promise can be only a price. Grey morning, rain on the wind. The knight's trail climbs out of the village, and the raiders are waiting for whoever follows it."))
+      card("2-15", "Day Two, Rain Coming In", "sky", "Tezca has hardly spoken since the village. On the climb he asks the Weaver, quietly, whether a promise can be only a price. Grey morning, rain on the wind. The warrior's trail climbs out of the village, and the raiders are waiting for whoever follows it."))
 
 stage("2-16", "The Hills of Tetzcatlan", 16, 1.1, [[CO, HD, IB], [IG, IR, HD], [HD, CP, CO]], "",
       card("2-16", "The Hills of Tetzcatlan", "dusk", "Pine and cold stone. In Tetzcatlan's hills the raiders make their last stand before the trail tips down toward the lake city."),
       ("Tetzcatlan Below", "dusk", [
           ("N", "The last raider flees downhill. Below the pines a lake opens out, grey under the rain, and on it a city of white walls and dark towers: Tetzcatlan."),
-          ("S", "reyn", "serious", "The knight's tracks go straight down. To the gate."),
+          ("S", "reyn", "serious", "The warrior's tracks go straight down. To the gate."),
           ("S", "hildergrant", "happy", "Tetzcatlan. Cold lord, colder halls, best prices this side of the mountains. Smile when we go in. They charge extra for frowns."),
           ("S", "tezca_prince", "serious", "We go in under my father's name. Someone in there owes Chief Yaretzi an answer."),
           ("S", "hector", "serious", "And if they don't want to give one?"),

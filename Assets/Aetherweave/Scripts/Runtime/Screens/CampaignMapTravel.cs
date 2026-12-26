@@ -146,6 +146,7 @@ namespace Aetherweave
             {
                 var s = st[i];
                 if (s == null || s.chapter <= 0 || s.chapter >= RegionAt.Length || s.AtHome) continue;
+                if (s.chapter - 1 >= Legs.Length) continue;   // no journey leads into it (Chapter XI is in the capital)
                 bool sea = s.AtSea && Legs[s.chapter - 1].sea != null;
                 if (!s.OnRoad && !sea) continue;
                 int fit = Fits(legPaths[s.chapter - 1], sea);
@@ -175,13 +176,13 @@ namespace Aetherweave
                     continue;
                 }
                 if (s.AtHome) { homes.Add(i); continue; }
-                if (!overflow.Contains(i) && s.chapter > 0 && s.OnRoad) { roads[s.chapter].Add(i); continue; }
-                if (!overflow.Contains(i) && s.chapter > 0 && s.AtSea && Legs[s.chapter - 1].sea != null) { seas[s.chapter].Add(i); continue; }
+                if (!overflow.Contains(i) && s.chapter > 0 && s.chapter - 1 < Legs.Length && s.OnRoad) { roads[s.chapter].Add(i); continue; }
+                if (!overflow.Contains(i) && s.chapter > 0 && s.chapter - 1 < Legs.Length && s.AtSea && Legs[s.chapter - 1].sea != null) { seas[s.chapter].Add(i); continue; }
                 int k = loopAt[s.chapter]++;
                 places[i] = new Place { uv = SnapToLand(RoadStop(s.chapter, k, StagesIn(s.chapter)), s.chapter), loop = s.chapter };
             }
             foreach (var i in homes) { int k = loopAt[0]++; places[i] = new Place { uv = SnapToLand(RoadStop(0, k, StagesIn(0)), 0), loop = 0 }; }
-            for (int c = 1; c < RegionAt.Length; c++)
+            for (int c = 1; c < RegionAt.Length && c - 1 < Legs.Length; c++)   // Chapter XI has no journey into it
             {
                 var lp = legPaths[c - 1];
                 for (int j = 0; j < roads[c].Count; j++)

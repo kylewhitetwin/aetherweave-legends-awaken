@@ -38,6 +38,7 @@ namespace Aetherweave
         {
             if (IsTrial) return Trials.Entries(trial);
             if (IsDungeon) return DungeonSys.Entries();
+            if (!IsEvent && !IsTower && stage != null) return Game.StageEntries(stage);   // campaign: guests, duels, split teams
             return Game.TeamEntries();
         }
         public Formation Formation { get { return IsTrial ? Formation.ShieldWall : Game.Formation; } }
@@ -89,6 +90,7 @@ namespace Aetherweave
                 int levelsUp = Account.AddXp(20 + stage.level * 2);
                 bool first = !Game.Save.cleared.Contains(stage.id);
                 if (first) Game.Save.cleared.Add(stage.id);
+                StageRules.RecordWin(stage, eng.heroes.ConvertAll(u => u != null && u.hero != null ? u.hero.id : null));   // a split team's pair remembers who fought
                 int gems = first ? cfg.firstClearGems : Game.RepeatGems();
                 // the stage rating: 1 star for the win, 1 if no hero was knocked out, 1 for a quick win
                 bool noFalls = eng.heroes.TrueForAll(u => u == null || !u.dead);
@@ -302,7 +304,7 @@ namespace Aetherweave
                 if (h == null)
                 {
                     // a guest (trials): shown at its battle level, without an EXP bar
-                    list.Add(new ResultsUI.Hero { c = hu.hero, costume = hu.costume, level = IsTrial ? Trials.Level : Game.GuestLevel(), fill = -1f });
+                    list.Add(new ResultsUI.Hero { c = hu.hero, costume = hu.costume, level = IsTrial ? Trials.Level : StageRules.GuestLevel(stage), fill = -1f });
                     continue;
                 }
                 bool cap = h.level >= cfg.maxLevel;
