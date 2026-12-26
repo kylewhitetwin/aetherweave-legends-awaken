@@ -90,7 +90,7 @@ Func<string[],List<string>> Texts=(ids)=>{ var st=new StageData(); st.level=20; 
   var team=new List<HeroEntry>(); foreach(var id in ids){ team.Add(new HeroEntry{character=CH[id],stats=Game.BaseStats(CH[id],cfg,40,0,0)}); }
   var b=new BattleEngine(st,team,cfg,9); b.NextWave(); var tx=new List<string>();
   while(!b.over && b.totalTurns<400){ var step=b.Advance(); if(step==BattleStep.WaveCleared){b.NextWave();continue;} if(step==BattleStep.Victory||step==BattleStep.Defeat) break; var u=b.current; List<BattleEvent> ev; if(step==BattleStep.HeroTurn){BattleUnit t; var k=b.AutoAction(u,out t); ev=b.HeroAct(u,k,t);} else ev=b.EnemyAct(u); foreach(var e in ev) if(e.text!=null) tx.Add(e.text); b.EndTurn(u);} return tx; };
-var T1=Texts(new[]{"vesper","griff","reyn","caelum","hildergrant"});   // Griff paralyzes; Noct seals now (seal tests below)
+var T1=Texts(new[]{"vesper","griff","reyn","caelum","hildergrant"});   // Nsaku paralyzes; Noct seals now (seal tests below)
 Check(T1.Contains("Poisoned") && T1.Contains("Poison"),"Afflictors poison, and poison ticks");
 Check(T1.Contains("Paralyzed") && T1.Contains("Paralyzed!"),"Shock paralyzes and enemies lose turns");
 Check(T1.Contains("Slowed"),"Controllers slow");
@@ -731,9 +731,9 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var n0=B(new[]{"noct"},0,17); var nt0=n0.enemies[0]; nt0.paralyzed=1; float hq=nt0.hp; n0.HeroAct(U(n0,"noct"),ActionKind.Attack,nt0); float d0=hq-nt0.hp; Check(d1>d0*1.1f,"Noct r1: paralyzed enemies take more damage ("+d0+" -> "+d1+")");
   // Ishan
   var i1=B(new[]{"ishan","durgan","elden","bartholomew"},3,18); var ish=U(i1,"ishan"); i1.Advance(); foreach(var h in i1.heroes) h.energy=0; ish.cooldown=0; i1.HeroAct(ish,ActionKind.Skill,null); Check(i1.heroes.Exists(x=>x!=ish&&x.energy>=20f),"Ishan r1: the next ally to act gets 20 energy");
-  // Griff
-  var g1=B(new[]{"griff"},3,19); var gf=U(g1,"griff"); gf.cooldown=0; var gl=g1.HeroAct(gf,ActionKind.Skill,g1.enemies[0]); Check(Has(gl,"Chain"),"Griff r1: Chain Rush bounces to a second enemy");
-  var g2=B(new[]{"griff"},3,20); var gk=U(g2,"griff"); gk.energy=0; var ge=g2.enemies[0]; ge.maxHp=100; ge.hp=1; g2.HeroAct(gk,ActionKind.Attack,ge); Check(ge.dead && gk.energy>=25f,"Griff r2: a fallen enemy gives him 25 energy");
+  // Nsaku
+  var g1=B(new[]{"griff"},3,19); var gf=U(g1,"griff"); gf.cooldown=0; var gl=g1.HeroAct(gf,ActionKind.Skill,g1.enemies[0]); Check(Has(gl,"Chain"),"Nsaku r1: Chain Rush bounces to a second enemy");
+  var g2=B(new[]{"griff"},3,20); var gk=U(g2,"griff"); gk.energy=0; var ge=g2.enemies[0]; ge.maxHp=100; ge.hp=1; g2.HeroAct(gk,ActionKind.Attack,ge); Check(ge.dead && gk.energy>=25f,"Nsaku r2: a fallen enemy gives him 25 energy");
   // Thane
   var t1=B(new[]{"thane"},3,21); var b2th=U(t1,"thane"); b2th.cooldown=0; t1.HeroAct(b2th,ActionKind.Skill,null); b2th.hp=b2th.maxHp*0.5f; float th0=b2th.hp; t1.HeroAct(b2th,ActionKind.Defend,null); Check(b2th.hp>th0 || b2th.taunt<=0,"Thane r1: he heals while he taunts");
   var t2=B(new[]{"thane"},3,22); var th2=U(t2,"thane"); var sealed0=th2.sealLeft; int buffs0=th2.buffs.Count;
@@ -854,7 +854,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var tm=new List<HeroEntry>{ new HeroEntry{character=CH["griff"],stats=Game.BaseStats(CH["griff"],cfg,30,0,0),slot=0,milestones=3} };
   var eg=new BattleEngine(st,tm,cfg,51,Formation.ShieldWall); eg.NextWave(); var gr=eg.heroes[0]; gr.energy=0;
   var en=eg.enemies[0]; en.hp=1; en.poison=100; en.poisonTurns=2; en.poisoner=gr; eg.EnemyAct(en);
-  Check(en.dead && gr.energy>=15f,"an enemy felled by poison still gives Griff his 15 energy");
+  Check(en.dead && gr.energy>=15f,"an enemy felled by poison still gives Nsaku his 15 energy");
   var oldS=Game.Save; var ts=Game.NewSave(); ts.heroes.Clear(); ts.heroes.Add(new HeroSave{id="tezca"}); ts.heroes.Add(new HeroSave{id="tezca_prince"}); ts.heroes.Add(new HeroSave{id="pip"});
   typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{ts});
   var own=Account.Titles().Find(x=>x.name=="Pack Leader"); Check(own!=null,"titles list loads with forms owned");

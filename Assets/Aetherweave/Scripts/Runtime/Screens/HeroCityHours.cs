@@ -34,7 +34,7 @@ namespace Aetherweave
             new Entry("finn", 5, 9, "The Fishers' Dock", "finn_dock"),
             new Entry("elden", 9, 11, "The School", "elden_school"),
             new Entry("thane", 5, 7, "Thane's Grove", "thane_grove"),
-            new Entry("griff", 15, 17, "Griff's Home", "griff_stew"),
+            new Entry("griff", 15, 17, "Nsaku's Home", "griff_stew"),
             new Entry("ishan", 21, 23, "The Star Platform", "ishan_platform"),
             new Entry("bartholomew", 6, 8, "Bartholomew's Workshop", "bart_workshop"),
             new Entry("bartholomew", 18, 20, "Bartholomew's Workshop", null),

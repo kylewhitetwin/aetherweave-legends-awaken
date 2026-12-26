@@ -116,7 +116,7 @@ namespace Aetherweave
                     QuarterProps.Brannoc(this, hs, hw, d, h, t, tx);
                     break;
                 case "griff":   // barrels, a stew pot, mugs, his old shield
-                    QuarterProps.Griff(this, hs, hw, d, h, t, tx);
+                    QuarterProps.Nsaku(this, hs, hw, d, h, t, tx);
                     break;
                 case "ishan":   // star charts, stick charts, cold tea, a pastry, a paddle
                     QuarterProps.Ishan(this, hs, hw, d, h, t, tx);

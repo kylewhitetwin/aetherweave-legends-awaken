@@ -166,7 +166,7 @@ namespace Aetherweave
             { "Garrick's Forge", "artisans" }, { "The Carving Yard", "artisans" }, { "Toma's Lantern Workshop", "artisans" },
             { "Bartholomew's Workshop", "artisans" }, { "The Honey Bakery", "artisans" }, { "Kael's Salle", "artisans" },
             { "Corin's Clinic", "artisans" }, { "Noct's Bell Tower", "artisans" }, { "The Bell Loft", "artisans" }, { "Lumen's Stage", "artisans" },
-            { "Ozric's Home", "homes" }, { "Jasper's Home", "homes" }, { "Griff's Home", "homes" }, { "Pip's Loft", "homes" },
+            { "Ozric's Home", "homes" }, { "Jasper's Home", "homes" }, { "Nsaku's Home", "homes" }, { "Pip's Loft", "homes" },
             { "Marrek's Home", "homes" }, { "Hildergrant's Parlour", "homes" }, { "The Warden's Room", "homes" }, { "Vesper's Nook", "homes" },
             { "Thane's Grove", "farms" }, { "Linden's Herb Garden", "farms" }, { "The Night Garden", "farms" }, { "Reyn's Camp", "farms" },
             { "Bram's Training Yard", "farms" }, { "The Reed Shallows", "farms" },

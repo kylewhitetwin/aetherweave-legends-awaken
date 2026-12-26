@@ -1352,9 +1352,9 @@ namespace Aetherweave
                 s.LookAt("Look at the recipes", hs.TransformPoint(new Vector3(0.4f, 0f, d - t - 1.0f)), "The baker's grandmother's recipes, written large and stained with honey. One just says MORE BUTTER.");
             }
 
-            public static void Griff(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
+            public static void Nsaku(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
             {
-                // barrels along one wall (one with a tap), a stew pot on a brazier, mugs hung on pegs, old mercenary gear
+                // barrels along one wall (one with a tap), a stew pot on a brazier, mugs hung on pegs, an old Spanish shield
                 for (int k = 0; k < 3; k++) s.Round("Barrel", Lit(CityTex.Wood(), C(130, 90, 56)), hs, hs.TransformPoint(new Vector3(-hw + t + 0.5f, 0f, 1.0f + k * 0.95f)), 0.4f, 0.9f, 12, 1f);
                 s.Round("Brazier", s.mStoneDark, hs, hs.TransformPoint(new Vector3(hw - t - 0.9f, 0f, d - t - 1.0f)), 0.35f, 0.5f, 10, 1f);
                 s.Round("StewPot", Lit(null, C(50, 46, 44)), hs, hs.TransformPoint(new Vector3(hw - t - 0.9f, 0.5f, d - t - 1.0f)), 0.3f, 0.35f, 12, 1f, false);
@@ -1366,7 +1366,7 @@ namespace Aetherweave
                 // approved 20 Dec ("The north ring: lines for approval")
                 s.LookAt("Look at the barrels", hs.TransformPoint(new Vector3(-hw + t + 1.4f, 0f, 2.0f)), "Three barrels, chalked BEST, BETTER and DON'T. The tap is on DON'T.");
                 s.LookAt("Look at the stew pot", hs.TransformPoint(new Vector3(hw - t - 0.9f, 0f, d - t - 2.0f)), "A black pot bubbling on a brazier. It smells of chilli, beans and something he won't name.");
-                s.LookAt("Look at the shield", hs.TransformPoint(new Vector3(hw - t - 1.0f, 0f, 1.6f)), "A battered mercenary's shield, scraped clean of its old badge. A child's drawing of a dog is stuck where the badge used to be.");
+                s.LookAt("Look at the shield", hs.TransformPoint(new Vector3(hw - t - 1.0f, 0f, 1.6f)), "A battered Spanish shield, scraped clean of its old crest. A child's drawing of a dog is stuck where the crest used to be.");
             }
 
             public static void Ishan(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)

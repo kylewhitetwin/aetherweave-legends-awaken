@@ -657,14 +657,14 @@
   },
   {
    "id": "griff",
-   "name": "Griff Hollowfang",
-   "title": "The Laughing Mercenary",
+   "name": "Nsaku Tlecuil",
+   "title": "The Laughing Freeman",
    "rarity": 3,
    "element": "ember",
    "role": "Afflictor",
    "weapon": "Chain Flail",
    "personality": "Roguish",
-   "quote": "Paid in coin, loyal in practice, cackling in battle.",
+   "quote": "Fifteen years unpaid. Now he charges for everything, then gives it all away.",
    "skillName": "Chain Rush",
    "skillType": "shock",
    "ultName": "Cackling Carnage",
@@ -679,7 +679,7 @@
    ],
    "greetings": [
     "Morning! Kitchen's open, the stew's on, and I've got a new joke. You'll hate it.",
-    "Afternoon lull. Best time to sit with old Griff and hear a story.",
+    "Afternoon lull. Best time to sit with old Nsaku and hear a story.",
     "Evening rush! Grab a stool before the regulars do.",
     "Last call was an hour ago. For you, the kitchen's still open. Heh."
    ],
@@ -1068,7 +1068,7 @@
    "greetings": [
     "Morning! Already swam the whole west canal. Race you tomorrow?",
     "Afternoon! Too hot on land. I'm going back in the water. Coming?",
-    "Evening! Griff's frying fish. I can smell it from the canal.",
+    "Evening! Nsaku's frying fish. I can smell it from the canal.",
     "Can't sleep? Me neither. Night swim?"
    ]
   },
@@ -2205,7 +2205,7 @@
   },
   {
    "id": "boss_griff",
-   "name": "Griff, Threadbound",
+   "name": "Nsaku, Threadbound",
    "element": "ember",
    "hpMul": 6.8,
    "atkMul": 1.6,
@@ -2217,7 +2217,7 @@
    "trait": "Drain",
    "traitChance": 1,
    "traitPower": 0.25,
-   "desc": "A mercenary paid in stolen silk. He is still laughing."
+   "desc": "A freeman swinging the chain that once held him. He is still laughing."
   },
   {
    "id": "boss_ishan",
@@ -7948,7 +7948,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Griff is counting coins very loudly by the fire."
+     "text": "Nsaku is counting coins very loudly by the fire."
     },
     {
      "kind": "Say",
@@ -7958,7 +7958,7 @@
     {
      "kind": "Say",
      "speaker": "griff",
-     "text": "Mercenary life, Weaver. You get what you get. Usually buttons."
+     "text": "Fifteen years, I worked for nothing. Now I count every coin out loud. Even the buttons."
     },
     {
      "kind": "Choice",
@@ -7967,11 +7967,11 @@
      "choices": [
       {
        "text": "I'll pay you properly.",
-       "reply": "Ooh, a generous boss! Rare as dragon teeth. I'll take it."
+       "reply": "Ooh, a generous boss! Rare as snow in Tonatitlan. I'll take it."
       },
       {
-       "text": "Why be a mercenary?",
-       "reply": "Nobody else would hire a laughing hyena. So I hired myself!"
+       "text": "Why count it so loudly?",
+       "reply": "Because nobody can take it now. I want the whole world to hear it's mine."
       }
      ]
     },
@@ -7997,7 +7997,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "For once, Griff isn't laughing. He's watching the sunset, quiet."
+     "text": "For once, Nsaku isn't laughing. He's watching the sunset, quiet."
     },
     {
      "kind": "Say",
@@ -8007,7 +8007,7 @@
     {
      "kind": "Say",
      "speaker": "griff",
-     "text": "My pack laughed when they were scared. Taught me it's better than crying."
+     "text": "Back in Kongo, my pack laughed when they were scared. On the slave ship, I kept laughing. The sailors hated it. That's how I knew it worked."
     },
     {
      "kind": "Choice",
@@ -8046,12 +8046,12 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Griff finds you alone after a battle and plops down beside you."
+     "text": "Nsaku finds you alone after a battle and plops down beside you."
     },
     {
      "kind": "Say",
      "speaker": "griff",
-     "text": "So. Got an offer from another captain today. Triple pay."
+     "text": "So. One of Aldent's men found me today. Offered triple pay, if I'd come back and serve."
     },
     {
      "kind": "Say",
@@ -9385,7 +9385,7 @@
     {
      "kind": "Say",
      "speaker": "breno",
-     "text": "Fixed Griff's shutters. Ran a message for Jasper. Found the potter's goat. Turns out honest work pays. Badly. But it pays."
+     "text": "Fixed Nsaku's shutters. Ran a message for Jasper. Found the potter's goat. Turns out honest work pays. Badly. But it pays."
     },
     {
      "kind": "Choice",
@@ -9960,7 +9960,7 @@
        "reply": "You made it? Yourself? Oh. Oh, now I have to eat every bite."
       },
       {
-       "text": "Griff helped. A lot.",
+       "text": "Nsaku helped. A lot.",
        "reply": "Honest. Good. It still counts. You carried it."
       }
      ]
@@ -9973,7 +9973,7 @@
     {
      "kind": "Say",
      "speaker": "corin",
-     "text": "Best breakfast I've had. Don't tell Griff I said that. Actually, do. He'll make you more.",
+     "text": "Best breakfast I've had. Don't tell Nsaku I said that. Actually, do. He'll make you more.",
      "emotion": "happy"
     }
    ]
@@ -12086,13 +12086,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Griff drops a heavy purse on your table. It clinks. Some of the coins are definitely not from this realm.",
+     "text": "Nsaku drops a heavy purse on your table. It clinks. Some of the coins are Spanish. He seems very pleased about that.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "griff",
-     "text": "Heh. That's for the unbinding. Griff Hollowfang pays his debts. Usually. Eventually.",
+     "text": "Heh. That's your share. Nsaku pays his debts. Usually. Eventually.",
      "choices": []
     },
     {
@@ -12106,14 +12106,14 @@
       },
       {
        "text": "Where did you even get this?",
-       "reply": "You don't want to know. Okay, you want to know. A goblin. A very rude goblin."
+       "reply": "You don't want to know. Okay, you want to know. One of Aldent's scouts. A very rude scout. He won't miss it."
       }
      ]
     },
     {
      "kind": "Say",
      "speaker": "griff",
-     "text": "Look. The silk itched, but the worst part was being quiet. Never been quiet in my life.",
+     "text": "Look. Fifteen years, nobody paid me a single coin. Now I pay everyone. Most fun I've ever had with money.",
      "choices": []
     },
     {
@@ -12125,7 +12125,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He leaves the purse anyway. Inside, under the coins, is a crooked little drawing of the whole team, Griff in the middle, laughing.",
+     "text": "He leaves the purse anyway. Inside, under the coins, is a crooked little drawing of the whole team, Nsaku in the middle, laughing.",
      "choices": []
     }
    ]
@@ -28447,7 +28447,7 @@
   },
   {
    "id": "sig_griff",
-   "name": "Hollowfang Chain Flail",
+   "name": "Freeman's Chain Flail",
    "rarity": 3,
    "type": "Hammer",
    "atk": 28,
@@ -28464,8 +28464,8 @@
    "owner": "griff",
    "cls": "Afflictor",
    "any": false,
-   "bestFor": "Best for Griff: status chance and skill power for chains that paralyze and poison.",
-   "desc": "Griff's signature chain flail.",
+   "bestFor": "Best for Nsaku: status chance and skill power for chains that paralyze and poison.",
+   "desc": "Nsaku's signature chain flail.",
    "pool": true,
    "icon": "wpn_sig_griff"
   },

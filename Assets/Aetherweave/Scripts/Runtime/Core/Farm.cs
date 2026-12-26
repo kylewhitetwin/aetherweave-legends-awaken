@@ -506,7 +506,7 @@ namespace Aetherweave
                 foreach (var m in mods) if (m.doubleChance > 0f && Random.value < m.doubleChance) { y *= 2; haul.notes.Add(c.name + " came in double!"); break; }
                 haul.Crop(c.id, y);
                 Add(CropId(c.id), y);
-                // gold from Griff's haggling, seeds from Elden, Ozric, Jasper and the Sun Plot
+                // gold from Nsaku's haggling, seeds from Elden, Ozric, Jasper and the Sun Plot
                 foreach (var m in mods)
                 {
                     if (m.sellBonus > 0f && m != TraitOf("marrek")?.help) haul.gold += Mathf.RoundToInt(c.sell * y * m.sellBonus);

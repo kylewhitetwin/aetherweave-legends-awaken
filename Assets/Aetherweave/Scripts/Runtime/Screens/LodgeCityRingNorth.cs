@@ -8,7 +8,7 @@ namespace Aetherweave
     /// The residential ring, north side (owner's plan, 20 Dec; step 3). The same band as the west side (see
     /// LodgeCityRing), here along the inside of the north wall: z = 182 - u, v = x. The North Causeway (x -2..2) splits it in
     /// two; its walls are open where the lane, the courtyards and the quay walk meet it. The north market sits west of
-    /// the causeway between Brannoc's bakery and Griff's home; Ishan's star platform stands in the north-east corner with
+    /// the causeway between Brannoc's bakery and Nsaku's home; Ishan's star platform stands in the north-east corner with
     /// his garden house by the wall; the Fishers' Dock runs up through the band from the north-east quarter. Canoes from
     /// jetties by the two water gates go out through them and round to the North Landing.
     /// </summary>
@@ -230,7 +230,7 @@ namespace Aetherweave
                     v += 15.5f;
                 }
             }
-            // the heroes' homes: Brannoc's bakery and Griff's home either side of the market, facing the lane; Ishan's garden
+            // the heroes' homes: Brannoc's bakery and Nsaku's home either side of the market, facing the lane; Ishan's garden
             // house by the wall, behind his star platform
             list.Add(MakeSlot(sd.P(22f, (RNBrannoc.x + RNBrannoc.y) * 0.5f), sd.YawFacing(true), RNBrannoc.y - RNBrannoc.x, 7f, 4.4f, 0, "brannoc"));
             list.Add(MakeSlot(sd.P(22f, (RNGriff.x + RNGriff.y) * 0.5f), sd.YawFacing(true), RNGriff.y - RNGriff.x, 7f, 4.0f, 0, "griff"));
@@ -336,7 +336,7 @@ namespace Aetherweave
 
         void BuildRingNorthMarket(Transform st, Transform live, RingSide sd)
         {
-            // a small square of everyday stalls between Brannoc's and Griff's, and the side's shrine at its back
+            // a small square of everyday stalls between Brannoc's and Nsaku's, and the side's shrine at its back
             RBlock(sd, "MarketSquare", mPaving, st, 12.3f, 24f, 0f, 0.02f, RNMarket.x, RNMarket.y, 3f, false);
             for (int k = 0; k < 3; k++) Stall(st, sd.P(19.5f, RNMarket.x + 3f + k * 5f), 50 + k);
             var sh = sd.P(14f, (RNMarket.x + RNMarket.y) * 0.5f);

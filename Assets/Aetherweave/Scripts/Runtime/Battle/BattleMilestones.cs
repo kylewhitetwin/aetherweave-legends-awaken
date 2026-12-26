@@ -8,9 +8,9 @@ namespace Aetherweave
     /// A hero's open count is BattleUnit.milestones (0-3, from Ascension.Milestones): 1 = his Skill upgrade,
     /// 2 = his passive, 3 = his Ultimate upgrade. The hooks are small calls from BattleEngine.cs; the rules live here.
     /// Batch 1: the nine 5-stars (Tezca, Hildergrant, Bartholomew, Elden, Durgan, Caelum, Aurelian, Vesper, Kemmet).
-    /// Batch 2: written for the 4-stars (Kael, Brannoc, Linden, Marrek, Lucien, Noct, Ishan, Griff, Thane, Lumen, Garrick).
+    /// Batch 2: written for the 4-stars (Kael, Brannoc, Linden, Marrek, Lucien, Noct, Ishan, Nsaku, Thane, Lumen, Garrick).
     /// Batch 3: written for the 3-stars (Pip, Toma, Bram, Hector, Reyn, Finn, Jasper, Ozric, Corin, Kesh).
-    /// Rarity changes (23 Dec): Linden, Brannoc and Griff are now 3-star, Kesh and Corin 4-star; each keeps his milestones, which open at his new rarity's ranks.
+    /// Rarity changes (23 Dec): Linden, Brannoc and Nsaku are now 3-star, Kesh and Corin 4-star; each keeps his milestones, which open at his new rarity's ranks.
     /// </summary>
     public partial class BattleEngine
     {
@@ -358,7 +358,7 @@ namespace Aetherweave
         float MsStrikeBonus(BattleUnit u) { return M(u, "lucien", 3) ? 1f : 0f; }      // Charge of the Dawn Lance: +100% ATK
         bool MsCounterCrit(BattleUnit u) { return M(u, "kael", 1); }                   // Ember Draw's counter always crits
 
-        /// <summary>Who is casting an Ultimate right now (Griff's Cackling Carnage).</summary>
+        /// <summary>Who is casting an Ultimate right now (Nsaku's Cackling Carnage).</summary>
         BattleUnit ultCaster;
         BattleUnit kusiFocus;    // the ally Kusi's Mending Knot speeds up (milestone 1)
         BattleUnit renzoFocus;   // the ally Renzo's Second Helping heals 15% more (milestone 1)
@@ -374,7 +374,7 @@ namespace Aetherweave
             return true;
         }
 
-        /// <summary>An enemy falls: Griff's Paid in Coin.</summary>
+        /// <summary>An enemy falls: Nsaku's Paid in Coin.</summary>
         void MsOnKill(BattleUnit a, BattleUnit t, List<BattleEvent> ev)
         {
             if (t.isHero)

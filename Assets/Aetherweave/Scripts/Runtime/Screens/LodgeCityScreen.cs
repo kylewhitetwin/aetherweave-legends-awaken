@@ -1696,7 +1696,7 @@ namespace Aetherweave
             Round("DiceTable", mWood, mk, new Vector3(27f, 0f, -24f), 0.95f, 0.85f, 16, 1f);
             for (int k = 0; k < 3; k++) { float a = k * 2.1f + 0.5f; Round("Stool", mWood, mk, new Vector3(27f + Mathf.Cos(a) * 1.7f, 0f, -24f + Mathf.Sin(a) * 1.7f), 0.3f, 0.5f, 10, 1f); }
             for (int k = 0; k < 4; k++) { var cd = Piece("Card", Meshes.FlatQuad(0.22f, 0.32f), Unlit(CityTex.Card(), Dim(Color.white), 2450), mk); cd.transform.position = new Vector3(26.6f + k * 0.25f, 0.87f, -24.1f + (k % 2) * 0.2f); cd.transform.rotation = Quaternion.Euler(0, k * 23f, 0); }
-            // the tavern (Griff): its walk-in building and split counter are in LodgeCityRooms; the awning and barrels stay here
+            // the tavern (Nsaku): its walk-in building and split counter are in LodgeCityRooms; the awning and barrels stay here
             var aw = Piece("TavernAwning", Meshes.Box(2.6f, 0.08f, 7.4f, 1f), Lit(CityTex.Stripes(1), Color.white), mk);
             aw.transform.position = new Vector3(32.8f, 3.1f, 18.5f); aw.transform.rotation = Quaternion.Euler(0, 0, 14f);
             for (int k = 0; k < 3; k++) Round("Barrel", mWood, mk, new Vector3(35f, 0f, 12.8f - k * 1.1f), 0.45f, 1.0f, 12, 1f);

@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Aetherweave
 {
-    /// <summary>Rooms you can walk into: the market tavern (Griff's), a scroll archive on the temple plaza, and more
+    /// <summary>Rooms you can walk into: the market tavern (Nsaku's), a scroll archive on the temple plaza, and more
     /// inside the Sunwheel room (benches, offering bowls, a sun medallion in the floor).</summary>
     public partial class LodgeCityScreen
     {
@@ -44,7 +44,7 @@ namespace Aetherweave
             LBlock("Band", mRed, s, x0, x1, 4.6f, h - 0.02f, z0 - 0.05f, z0, 2f);
             LBlock("Band", mRed, s, x0, x1, 4.6f, h - 0.02f, z1, z1 + 0.05f, 2f);
             LBlock("DoorLintel", mWood, s, x0 - 0.2f, x0 + t + 0.1f, dh, dh + 0.25f, dz0 - 0.3f, dz1 + 0.3f, 1f);
-            // Griff's counter outside, in two halves either side of the way in
+            // Nsaku's counter outside, in two halves either side of the way in
             LBlock("Counter", mWood, s, 32f, 33f, 0f, 1.1f, 15.2f, 17.3f, 1f, true);
             LBlock("Counter", mWood, s, 32f, 33f, 0f, 1.1f, 19.7f, 21.8f, 1f, true);
             // inside: plank floor, a bar along the north wall with jars behind, a hearth on the east wall, tables and stools
