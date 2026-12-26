@@ -4331,7 +4331,7 @@ namespace Aetherweave
                     "N:Tzayul practises his proclamations on these same steps in the morning. I've heard him. He's getting good.",
                     "E:Don't tell him I said so. I have a reputation to keep.") },
                 { "tavern", Sc("cuica",
-                    "~Cuica takes the table in the middle of the tavern, where everyone can see him, and orders chileatole so spicy that Nsaku raises an eyebrow.",
+                    "~Cuica takes the table in the middle of the tavern, where everyone can see him, and orders chileatole so spicy that the tavern keeper raises an eyebrow.",
                     "H:Spicier. I'm a fire dancer. I have standards.",
                     "~The bowl arrives. Cuica takes one spoonful, and his ears go straight up.",
                     "U:...Ah. Ah. That's... that's very good. Water. Quietly.",
@@ -4342,7 +4342,7 @@ namespace Aetherweave
                     "~Cuica settles at the front of the canoe and trails one fan through the water like a long red feather.",
                     "N:The lake at night is my favourite mirror. Look. Two of me.",
                     "~Lanterns from the floating gardens bob on the water as you paddle between them.",
-                    "S:I danced my first festival on a raft like this. I was nine. The raft tipped, and I finished the dance in the water.",
+                    "S:I danced my first festival on a raft like this. I was seven. The raft tipped, and I finished the dance in the water.",
                     "H:The crowd thought it was part of the act. So did I, after a while. Good performers decide what happened.",
                     "E:The alternative was being the boy who fell off a raft. That boy was nobody. I've never let anyone meet him.",
                     "~He leans back and looks at the stars.",
@@ -4358,7 +4358,7 @@ namespace Aetherweave
                     "~Cuica lies on the gatehouse roof, his tail spread out carefully so it won't get dusty.",
                     "N:The old dancers say every star is a fire someone lit long ago. Each festival adds one.",
                     "~He points to a faint star near the horizon.",
-                    "S:That one's my teacher's. She danced the ember step for forty years and never once fell. I fell the first time. Into the coals.",
+                    "S:That one's my teacher's. She danced the ember step for forty years and stumbled at every festival, on purpose, so the children would know it was allowed. She never once burned her feet. I burned mine the first time. Into the coals.",
                     "E:Don't look at me like that. My feet healed. My pride is still recovering.",
                     "?He waits to see what you'll say.|\"Will you get a star someday?\"|\"Did you dance again after?\"",
                     "1>H:Someday. A bright one. Right in the middle, where everyone can see it. ...Obviously.",
@@ -4397,7 +4397,7 @@ namespace Aetherweave
                     "~He snuffs your lamp with the edge of a fan. For a heartbeat the room is dark.",
                     "~Then the fans open, and their ember tips bloom, soft and gold, the only light in the room.",
                     "~He begins slowly. There are no drums and no crowd. He hums the rhythm under his breath, and his ankle rattles answer, soft as rain.",
-                    "~The fans trace shapes in the dark: a seed, a sprout, a stalk of maize bending in the wind. A river. A city on a lake. A small figure in a crown, tripping over his own feet.",
+                    "~The fans trace shapes in the dark: a seed, a sprout, a stalk of maize bending in the wind. A river. A city on a lake. A small figure in a feathered headdress, tripping over his own feet.",
                     "~You realise he's dancing the story of the last few months: the prince, the palace, the road, the crew. And near the end, a stranger who fell out of the sky into the middle of it all.",
                     "?The dance slows, and the embers circle the room.|Keep perfectly still|Clap softly to his rhythm",
                     "1>~You don't move. You barely breathe. The embers spiral around you once, close enough to feel their warmth, then drift back to his fans.",
@@ -4409,7 +4409,7 @@ namespace Aetherweave
                     "S:When I was nine, I fell into the coals, and I thought: I'll never be good enough to dance for someone who matters.",
                     "H:Turns out I just had to wait for someone who matters to show up.",
                     "~He opens one fan and draws out a single red feather, its tip still faintly glowing.",
-                    "N:For you. Every dancer gives one feather away. Only one, in his whole life. Usually to whoever he dances that dance for.",
+                    "N:For you. Every dancer gives a feather to his first true audience. Not the loudest. The one who stayed.",
                     "E:Don't make that face. I'm not being sentimental. ...I'm being a little sentimental.",
                     "H:Keep it somewhere I'll see it. And if you ever tell anyone I danced without an audience, I'll deny it to my last breath.") },
             };
@@ -4936,6 +4936,7 @@ namespace Aetherweave
                 case "marrek/bath": case "marrek/room": return "6-18";
                 case "reyn/canoe": return "1-2";
                 case "ollin/room": return "2-1";   // owner, 26 Dec: it speaks of the crew
+                case "cuica/room": return "2-1";   // owner, 26 Dec: his dance tells of the road and the crew
                 case "hector/hector_watch": return "2-11";   // owner, 26 Dec: it speaks of the steel soldiers, first met at 2-11
                 case "reyn/room": return "3-16";   // owner, 26 Dec: it names Cacamatl, exposed in Chapter III
                 // owner, 25 Dec: Aurelian's stargazing (Tezca in exile) waits for Act 2; his room (Tezca crowned) for the end of Act 2

@@ -886,7 +886,7 @@ namespace Aetherweave
             // Cuica Emberstep (owner-approved, 24 Dec)
             { "cuica", P("Coyote",
                 "22",
-                "21 June, the longest day and the biggest bonfire",
+                "30 January, Izcalli, the fire lord's feast",
                 "5'10\" (178 cm)",
                 "145 lb (66 kg)",
                 "AB",
