@@ -1713,10 +1713,14 @@ namespace Aetherweave
             aw.transform.position = new Vector3(32.8f, 3.1f, 18.5f); aw.transform.rotation = Quaternion.Euler(0, 0, 14f);
             for (int k = 0; k < 3; k++) Round("Barrel", mWood, mk, new Vector3(35f, 0f, 12.8f - k * 1.1f), 0.45f, 1.0f, 12, 1f);
             Torch(mk, new Vector3(33.6f, 2.6f, 16f), 7f, 0.4f, 0f);
-            // the courier post (Jasper): a booth of pigeonholes
+            // the courier post (Mapach): a booth of cubbies
             Block("PostBooth", mWood, mk, 24f, 26.5f, 0f, 2.4f, 18f, 22f, 1f);
             for (int r = 0; r < 3; r++) for (int k = 0; k < 5; k++) Block("Hole", Lit(null, C(40, 28, 20)), mk, 26.5f, 26.55f, 0.9f + r * 0.45f, 1.2f + r * 0.45f, 18.4f + k * 0.7f, 18.9f + k * 0.7f, 1f, false);
-            for (int k = 0; k < 4; k++) { var lt = Piece("Letter", Meshes.Quad(0.3f, 0.2f, 0.5f), Unlit(null, Dim(C(240, 230, 205)), 2450), mk); lt.transform.position = new Vector3(26.6f, 1.07f + (k % 3) * 0.45f, 18.65f + k * 1.4f); lt.transform.rotation = Quaternion.Euler(0, -90, 0); }
+            // knotted message cords hang from a rail along the front, and painted-cloth bundles sit in the cubbies (owner, 26 Dec: no paper letters)
+            Block("CordRail", mWood, mk, 26.6f, 26.7f, 2.28f, 2.36f, 18.2f, 21.8f, 1f, false);
+            Color[] cords = { C(196, 60, 52), C(236, 196, 70), C(70, 130, 170), C(240, 230, 205), C(90, 150, 80) };
+            for (int k = 0; k < 9; k++) Block("MessageCord", Lit(null, cords[k % cords.Length]), mk, 26.62f, 26.68f, 1.5f + (k % 3) * 0.12f, 2.3f, 18.4f + k * 0.4f, 18.45f + k * 0.4f, 1f, false);
+            for (int k = 0; k < 4; k++) Block("ClothBundle", Lit(null, k % 2 == 0 ? C(190, 120, 70) : C(120, 150, 170)), mk, 26.3f, 26.5f, 0.92f + (k % 3) * 0.45f, 1.1f + (k % 3) * 0.45f, 18.5f + k * 1.4f, 18.8f + k * 1.4f, 1f, false);
             // strings of lanterns and flags over the market
             CordOfFlags(mk, new Vector3(MX0 + 0.5f, 6f, -16f), new Vector3(MX1 - 0.5f, 6f, -16f), 1);
             CordOfFlags(mk, new Vector3(MX0 + 0.5f, 6f, 4f), new Vector3(MX1 - 0.5f, 6f, 4f), 3);

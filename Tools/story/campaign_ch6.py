@@ -226,7 +226,7 @@ stage("6-14", "Boss: Aurelian", 47, 1.25, [[CK, IB], [AU]], "",
                            ("Everyone, hold the rocks!", "Hold them. I'll do the rest.")]),
       ]),
       ("Aurelian", "dawn", [
-          ("N", "Afterwards, in the spray, Kanek's paw moves once. The glowing stone on the war-hound's fist is suddenly in the otter's paw, then in the air, then in the Weaver's hands. It is warm, and it hums; a thread of light runs from it to the lion, pulled tight like a chain. The Weaver presses the stone to the chain, and it breaks with a sound like a bell."),
+          ("N", "Afterwards, in the spray, Kanek's paw moves once. The glowing stone on the war-hound's fist is suddenly in the otter's paw, then in the air, then in the Weaver's hands. It is warm, and it hums; a thread of light runs from it to the lion, pulled tight like a chain. The Weaver presses the stone to the chain, and it breaks with a sound like a small copper bell."),
           ("N", "The war-hound roars, crashes into the Weaver, tears the stone back and dives off the rocks into the channel. A moment later he is hauled, dripping, into one of Durgan's boats."),
           ("S", "xico", "angry", "He's got it back!"),
           ("S", "tezca_prince", "serious", "Let him. The chain's broken. Look."),

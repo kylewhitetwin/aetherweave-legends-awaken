@@ -238,7 +238,7 @@ stage("5-16", "Boss: Elden on the observatory roof", 39, 1.25, [[EL]], "",
                           ("We'll get you home.", "Home. Yes. Hold on to that for me.")]),
       ]),
       ("Elden", "night", [
-          ("N", "Afterwards, Nilo wrenches the glowing shard out of the calendar and throws it down to the Weaver. It is warm, and it hums; a thread of light runs from it to the old owl, pulled tight like a chain. The Weaver presses the shard to the chain, and it breaks with a sound like a bell. Then the Weaver puts the shard in Tezca's hand."),
+          ("N", "Afterwards, Nilo wrenches the glowing shard out of the calendar and throws it down to the Weaver. It is warm, and it hums; a thread of light runs from it to the old owl, pulled tight like a chain. The Weaver presses the shard to the chain, and it breaks with a sound like a small copper bell. Then the Weaver puts the shard in Tezca's hand."),
           ("N", "Elden sways, blinks his great eyes, and sits down very suddenly."),
           ("S", "elden", None, "...Ah. That is much better. Tezca. Mazātl. The young man from my ceiling. And..."),
           ("N", "He looks down at Tavi. Tavi looks up at him. Neither of them moves."),

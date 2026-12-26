@@ -838,7 +838,7 @@ namespace Aetherweave
                 "Chatty, sunny, tireless, and sharper than his rambling lets on",
                 "A message he carried arriving too late",
                 "He can't yet read every knot on his own cord. With the oldest ones, he's been bluffing.",
-                "He gave me directions to the market. It took twenty minutes. The market was next door.",
+                "He gave me directions to the market. It took all morning. The market was next door.",
                 "I caught him re-tying a knot by moonlight. He said it was a message for his mother. He didn't say what it said.",
                 "He ran up the temple stair and back before I'd finished one flight. He wasn't out of breath. He was still talking.") },
             // Breno (owner-approved, 23 Dec)

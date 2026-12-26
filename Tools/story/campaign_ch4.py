@@ -169,7 +169,7 @@ stage("4-9", "Shadow in the Granary", 25, 1.1, [[TW, IR], [TW, IR, TW]], "",
           ("S", "xico", "angry", "Someone told my lord I came to your rooms!"),
           ("S", "hector", "angry", "Xico!"),
           ("N", "Palace guards pour in behind the panther, to finish whatever he leaves."),
-          ("C", "hector", [("Get to Xico!", ""), ("Hold the door!", "")]),
+          ("C", "hector", [("Get to Xico!", ""), ("Hold the doorway!", "")]),
       ]),
       ("Shadow in the Granary", "dusk", [
           ("N", "Afterwards, the chains of light tug again. The panther stops mid-stride and is gone up through the roof-hole without a sound."),

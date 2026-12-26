@@ -83,7 +83,7 @@ stage("11-1", "The Warning", 87, 1.0, [],
           ("N", "Mazātl pushes through the crowd, takes one look at Tlachi's arm and starts unwrapping it."),
           ("S", "rowan", "serious", "Who tied this?"),
           ("S", "kusi", "happy", "Me!"),
-          ("S", "rowan", "surprised", "...It's good. It's really good. Who are you?"),
+          ("S", "rowan", "surprised", "...It's good. It's really good. You're the talking one, aren't you?"),
           ("S", "tavi", "surprised", "Great Chief! Scouts on the south causeway! Iron boots!"),
       ]))
 
@@ -261,11 +261,11 @@ stage("11-10", "Night on the Walls", 91, 1.0, [],
       ]))
 
 stage("11-11", "The West Causeway", 92, 1.75, [[IS, IH], [IS, IS, IH]],
-      card("The West Causeway", "dusk", "The second day, at dusk. The west causeway, and the lamps along it going out one by one, as if something is walking past them."))
+      card("The West Causeway", "dusk", "The second day, at dusk. The west causeway, and the torches along it going out one by one, as if something is walking past them."))
 
 stage("11-12", "Boss: Vesper", 92, 1.8, [[IH, IH], [BV]],
       ("Boss: Vesper", "dusk", [
-          ("N", "The last lamp goes out. A black panther steps out of the dark among the defenders, twin daggers drawn, his eyes empty. Nobody heard him come. Tochin, on the wall with Tlachi, knows him at once."),
+          ("N", "The last torch goes out. A black panther steps out of the dark among the defenders, twin daggers drawn, his eyes empty. Nobody heard him come. Tochin, on the wall with Tlachi, knows him at once."),
           ("S", "pip", "surprised", "Vesper!"),
           ("N", "The panther doesn't stop."),
           ("S", "pip", "angry", "Vesper! That's your name! You told me to remember it, and I did! I remembered!"),
@@ -274,10 +274,10 @@ stage("11-12", "Boss: Vesper", 92, 1.8, [[IH, IH], [BV]],
           ("N", "Then the chain of light pulls, and he moves again, faster than anything."),
           ("S", "hector", "serious", "He's still in there. Bring him down gently if you can!"),
           ("C", "hector", [("Surround him!", "Ring him with shields! Don't let him in the dark!"),
-                           ("Light the lamps!", "Lamps! Every lamp! He can't hide in the light!")]),
+                           ("Light the torches!", "Torches! Every torch! He can't hide in the light!")]),
       ]),
       ("Vesper", "dusk", [
-          ("N", "Afterwards, the panther falls among the lamps, and the chain drags him back into the dark along the causeway. Tochin stands at the cut, shouting after him."),
+          ("N", "Afterwards, the panther falls among the torches, and the chain drags him back into the dark along the causeway. Tochin stands at the cut, shouting after him."),
           ("S", "pip", "sad", "I'll keep remembering! Every day! You hear me?"),
       ]), boss=True)
 

@@ -116,7 +116,7 @@ stage("10-6", "The Survivors", 80, 1.5, [[IS, IS], [IS, IS, HD]], "",
           ("S", "kael", "serious", "For you. For what you carry."),
           ("N", "Iron boots in the courtyard outside. Soldiers searching the storehouses, one door at a time."),
           ("S", "hector", "angry", "They're coming for these people."),
-          ("C", "tezca_prince", [("Hold the door!", "Nobody gets through this door!"),
+          ("C", "tezca_prince", [("Hold the doorway!", "Nobody gets through this doorway!"),
                                  ("Kusi, stay with them.", "Kusi, stay with them. The rest of us, outside!")]),
       ]),
       ("The Survivors", "night", [
@@ -210,7 +210,7 @@ stage("10-15", "Aldent's Army", 85, 1.6, [[IS, IH], [IS, IS, IH]], "road",
 
 stage("10-16", "The Lake in Sight", 86, 1.0, [], "road",
       ("The Lake in Sight", "dusk", [
-          ("N", "Dusk. From the last hill, they see it: the lake, and on the lake Tonatitlan, its temples catching the last of the light, its lamps coming on one by one. Behind them, along the road, the army's campfires stretch back as far as they can see."),
+          ("N", "Dusk. From the last hill, they see it: the lake, and on the lake Tonatitlan, its temples catching the last of the light, its torches coming on one by one. Behind them, along the road, the army's campfires stretch back as far as they can see."),
           ("S", "kusi", "sad", "It looks so peaceful from here."),
           ("S", "tezca_prince", "sad", "I lost the stones. What do I tell my father?"),
           ("S", "hector", None, "The truth. He's had worse news from you."),

@@ -1712,16 +1712,16 @@
    "limited": false,
    "voicePitch": 1.1,
    "tapLines": [
-    "Left at the third bridge, right at the singing rock. I could run it asleep!",
+    "Third bridge, singing rock, the soup station. I always know the way!",
     "Every knot on this cord is a message. This one says ‘lunch’.",
-    "Hold still, Weaver. A good knot fixes almost anything.",
+    "Hold still, Weaver. This knot's for the ache, and this one's for luck.",
     "Did I tell you about the way station with the best soup? I’ll tell you again."
    ],
    "greetings": [
     "Morning, Weaver! The road’s awake. Are you?",
     "Afternoon! Halfway to anywhere, my favourite time.",
     "Evening. Feet up, cords untangled. Best part of the day.",
-    "Still up? Me too. I’m counting knots instead of sheep."
+    "Still up? Me too. I’m counting knots instead of llamas."
    ],
    "outfit": "#b5323a",
    "outfit2": "#f1e6d2",
@@ -20515,7 +20515,7 @@
        "reply": ""
       },
       {
-       "text": "Hold the door!",
+       "text": "Hold the doorway!",
        "reply": ""
       }
      ]
@@ -23102,7 +23102,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, Nilo wrenches the glowing shard out of the calendar and throws it down to the Weaver. It is warm, and it hums; a thread of light runs from it to the old owl, pulled tight like a chain. The Weaver presses the shard to the chain, and it breaks with a sound like a bell. Then the Weaver puts the shard in Tezca's hand.",
+     "text": "Afterwards, Nilo wrenches the glowing shard out of the calendar and throws it down to the Weaver. It is warm, and it hums; a thread of light runs from it to the old owl, pulled tight like a chain. The Weaver presses the shard to the chain, and it breaks with a sound like a small copper bell. Then the Weaver puts the shard in Tezca's hand.",
      "choices": []
     },
     {
@@ -24782,7 +24782,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, in the spray, Kanek's paw moves once. The glowing stone on the war-hound's fist is suddenly in the otter's paw, then in the air, then in the Weaver's hands. It is warm, and it hums; a thread of light runs from it to the lion, pulled tight like a chain. The Weaver presses the stone to the chain, and it breaks with a sound like a bell.",
+     "text": "Afterwards, in the spray, Kanek's paw moves once. The glowing stone on the war-hound's fist is suddenly in the otter's paw, then in the air, then in the Weaver's hands. It is warm, and it hums; a thread of light runs from it to the lion, pulled tight like a chain. The Weaver presses the stone to the chain, and it breaks with a sound like a small copper bell.",
      "choices": []
     },
     {
@@ -27411,7 +27411,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the last of the clash, Kusi darts behind the throne, snatches the gold disc off the king's chest and throws it, end over end, to the Weaver. It is warm, and it hums; a thread of light runs from it to the snow leopard, pulled tight like a chain. The Weaver presses the shard to the chain, and it breaks with a sound like a bell.",
+     "text": "In the last of the clash, Kusi darts behind the throne, snatches the gold disc off the king's chest and throws it, end over end, to the Weaver. It is warm, and it hums; a thread of light runs from it to the snow leopard, pulled tight like a chain. The Weaver presses the shard to the chain, and it breaks with a sound like a small copper bell.",
      "choices": []
     },
     {
@@ -27505,7 +27505,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Night, in a cell at the top of the cord-keepers' tower. Through the window, thousands of knotted cords hang from the rafters below like a forest of roots. The door opens, and an old condor comes in, bent and slow, a lamp in one claw.",
+     "text": "Night, in a cell at the top of the cord-keepers' tower. Through the window, thousands of knotted cords hang from the rafters below like a forest of roots. The curtain lifts, and an old condor comes in, bent and slow, a torch in one claw.",
      "choices": []
     },
     {
@@ -27536,7 +27536,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The old condor holds the lamp up to the Weaver, and goes very still.",
+     "text": "The old condor holds the torch up to the Weaver, and goes very still.",
      "choices": []
     },
     {
@@ -27565,7 +27565,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He lifts the lamp, and for a moment, in its light, the Weaver can see them too: threads. Thin as spider silk, everywhere. A thread from the Weaver to Tezca. Faint threads running out of the window into the night, north, toward an old teacher, a warrior, a panther, a lion prince, a snow leopard.",
+     "text": "He lifts the torch, and for a moment, in its light, the Weaver can see them too: threads. Thin as spider silk, everywhere. A thread from the Weaver to Tezca. Faint threads running out of the window into the night, north, toward an old teacher, a warrior, a panther, a lion prince, a snow leopard.",
      "choices": []
     },
     {
@@ -27671,13 +27671,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He sets a ring of keys on the floor.",
+     "text": "He unknots the cord that ties the bar across the doorway.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The king's cord-keeper keeps the keys to more than cords. Go.",
+     "text": "The king's cord-keeper ties more than messages. Go.",
      "choices": [],
      "name": "Yupanqui"
     }
@@ -28982,7 +28982,7 @@
     {
      "kind": "Say",
      "speaker": "ari",
-     "text": "For a whole moon something's been tugging at my ribs. South, south, south, like a fishhook. And I said, Ari, that's the Weaver. They've gone and got lost at the bottom of the world, and they need a captain! So I sailed my little canoe all the way down the coast, and at the river mouth, there was a fire...",
+     "text": "For a whole moon something's been tugging at my ribs. South, south, south, like a fishhook. And I said, Ari, that's the Weaver. They've gone and got lost at the bottom of the world, and they need a captain! So I paddled my little canoe all the way down the coast, and at the river mouth, there was a fire...",
      "choices": [],
      "emotion": "happy"
     },
@@ -29913,8 +29913,8 @@
      "text": "",
      "choices": [
       {
-       "text": "Hold the door!",
-       "reply": "Nobody gets through this door!"
+       "text": "Hold the doorway!",
+       "reply": "Nobody gets through this doorway!"
       },
       {
        "text": "Kusi, stay with them.",
@@ -30467,7 +30467,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Dusk. From the last hill, they see it: the lake, and on the lake Tonatitlan, its temples catching the last of the light, its lamps coming on one by one. Behind them, along the road, the army's campfires stretch back as far as they can see.",
+     "text": "Dusk. From the last hill, they see it: the lake, and on the lake Tonatitlan, its temples catching the last of the light, its torches coming on one by one. Behind them, along the road, the army's campfires stretch back as far as they can see.",
      "choices": []
     },
     {
@@ -30641,7 +30641,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "...It's good. It's really good. Who are you?",
+     "text": "...It's good. It's really good. You're the talking one, aren't you?",
      "choices": [],
      "emotion": "surprised"
     },
@@ -31919,7 +31919,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The second day, at dusk. The west causeway, and the lamps along it going out one by one, as if something is walking past them.",
+     "text": "The second day, at dusk. The west causeway, and the torches along it going out one by one, as if something is walking past them.",
      "choices": []
     }
    ]
@@ -31934,7 +31934,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The last lamp goes out. A black panther steps out of the dark among the defenders, twin daggers drawn, his eyes empty. Nobody heard him come. Tochin, on the wall with Tlachi, knows him at once.",
+     "text": "The last torch goes out. A black panther steps out of the dark among the defenders, twin daggers drawn, his eyes empty. Nobody heard him come. Tochin, on the wall with Tlachi, knows him at once.",
      "choices": []
     },
     {
@@ -31998,8 +31998,8 @@
        "reply": "Ring him with shields! Don't let him in the dark!"
       },
       {
-       "text": "Light the lamps!",
-       "reply": "Lamps! Every lamp! He can't hide in the light!"
+       "text": "Light the torches!",
+       "reply": "Torches! Every torch! He can't hide in the light!"
       }
      ]
     }
@@ -32015,7 +32015,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, the panther falls among the lamps, and the chain drags him back into the dark along the causeway. Tochin stands at the cut, shouting after him.",
+     "text": "Afterwards, the panther falls among the torches, and the chain drags him back into the dark along the causeway. Tochin stands at the cut, shouting after him.",
      "choices": []
     },
     {
