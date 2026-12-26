@@ -154,14 +154,14 @@ stage("1-3", "The Arrowhead", 3, 0.8, [],
 
 stage("1-4", "Herbs for the Clinic", 3, 0.8, [[M, M], [C, M]],
       ("Herbs for the Clinic", "market", [
-          ("N", "Corin's clinic, near the market. Every mat is taken by farmers hurt in the canal attack. Corin, a red panda with his sleeves rolled up, doesn't look up from a bandage."),
-          ("S", "corin", "angry", "If you're not bleeding, you're in the way."),
+          ("N", "Behind Renzo's market stall, the awnings have become a clinic. Every mat is taken by farmers hurt in the canal attack. Renzo, a big capybara with a bandaged arm and his sleeves rolled up, spoons broth into one patient and wraps another's leg with the same calm hands."),
+          ("S", "renzo", "serious", "Mind your feet. If you're not bleeding, sit down and I'll feed you. If you are, sit down and I'll feed you after."),
           ("S", "tezca_prince", "serious", "My father sent us to help. All of us, the Weaver too."),
-          ("S", "corin", "serious", "The Weaver can carry a basket? Good. I'm out of feverleaf and marigold. They grow on the herb plots out by the west causeway."),
+          ("S", "renzo", "serious", "The Weaver can carry a basket? Good. I'm out of feverleaf and marigold. They grow on the herb plots out by the west causeway."),
           ("S", "rowan", "happy", "I know the plots! I know which leaves are which!"),
-          ("S", "corin", "serious", "Then go. And mind the beasts. They've been nosing round out there since yesterday."),
-          ("N", "He marks a tally on the wall."),
-          ("S", "corin", "happy", "That's twenty-three today."),
+          ("S", "renzo", "serious", "Then go. And mind the beasts. They've been nosing round out there since yesterday."),
+          ("N", "He marks a tally on a post of the stall."),
+          ("S", "renzo", "happy", "That's twenty-three today. Twenty-three fed, too."),
       ]), None)
 
 stage("1-5", "Among the Herb Plots", 4, 0.8, [[M, C], [M, M, C]],
@@ -218,7 +218,7 @@ stage("1-9", "Lumen's Song", 6, 0.85, [[T, C, M], [C, T, C]],
 
 stage("1-10", "The Dawn Flour Carts", 6, 0.9, [[M, B, M], [C, B]],
       ("The Dawn Flour Carts", "dawn", [
-          ("N", "Before sunrise at the market gate. Renzo, a big capybara, is loading sacks of maize flour onto a cart."),
+          ("N", "Before sunrise at the market gate. Renzo is loading sacks of maize flour onto a cart, the clinic's mats rolled up behind him."),
           ("S", "renzo", "serious", "Third morning running. Someone raids my carts on the road in, and the bakeries go without. Sit. Eat something first. Then help me get there."),
           ("N", "He presses warm tamales into everyone's hands."),
           ("S", "renzo", None, "The stallholders say it's the masked one. The weasel. They always say it's the masked one."),
