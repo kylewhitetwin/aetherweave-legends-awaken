@@ -56,6 +56,7 @@ namespace Aetherweave
             BuildHud();
             BuildBackToTezca();
             BuildBadges();
+            BuildLoreButton();
             // the full unroll the first time this session (tap Skip to cut it short), then a quick one
             unrollLen = unrolledThisSession ? 0.55f : 2.8f;
             unrolledThisSession = true;
@@ -115,6 +116,7 @@ namespace Aetherweave
             BuildTiles();
             BuildBoard();
             BuildHarbours();
+            BuildFindsAndSpots();
             StartView();
             UpdateCamera(0f);
         }
@@ -156,6 +158,14 @@ namespace Aetherweave
                 // testing only: Tezca travels the next leg between chapters (walk, harbour, boat), one leg per tap
                 var trip = UI.Button(root, "Test: journey", () => TestJourney(), BtnStyle.Dark, 22);
                 UI.Place(trip.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-480, 24), new Vector2(210, 60));
+                // testing only: put the hidden finds back on the map (their rewards can be found again)
+                var refind = UI.Button(root, "Test: finds", () =>
+                {
+                    if (Game.Save.mapFinds != null) Game.Save.mapFinds.Clear();
+                    Game.Commit();
+                    GameRoot.I.Navigate(ScreenId.CampaignMap3D);
+                }, BtnStyle.Dark, 22);
+                UI.Place(refind.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-710, 24), new Vector2(200, 60));
             }
         }
 

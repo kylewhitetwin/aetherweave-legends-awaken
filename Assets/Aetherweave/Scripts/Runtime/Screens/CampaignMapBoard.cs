@@ -391,6 +391,7 @@ namespace Aetherweave
             PlaceLabels(risen);
             UpdatePuffs(dt);
             UpdateWakes(dt);
+            UpdateFindsAndSpots(risen);
         }
 
         /// <summary>A landing: a click, a squash and a puff of dust round the hex.</summary>
@@ -414,6 +415,7 @@ namespace Aetherweave
         void TapAt(Vector2 screen)
         {
             if (hops.Count > 0 || tokenShown < 1f || journey != null) return;
+            if (TapFindOrSpot(screen)) return;
             Hex best = null; float bestD = Screen.height * 0.07f;
             foreach (var h in hexes)
             {

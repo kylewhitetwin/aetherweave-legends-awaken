@@ -220,6 +220,7 @@ namespace Aetherweave
         /// <summary>The last day Home was opened (for the returning-player recap).</summary>
         public string lastSeen = "";
         public List<string> trialsDone = new List<string>();
+        public List<string> mapFinds = new List<string>();   // war room hidden finds already found (25 Dec): each once, never refilled
         public string repeatGemsDate = "";
         public int repeatGemsToday;
         public int selectors4, heartsEver, shopBuys, loginsEver;
