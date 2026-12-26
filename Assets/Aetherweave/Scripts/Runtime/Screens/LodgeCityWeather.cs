@@ -242,6 +242,10 @@ namespace Aetherweave
                 {
                     boltTimer = Random.Range(7f, 20f);
                     flashT = 0.45f;
+                    // thunder follows the flash: a near crack soon after, or a far grumble a few seconds later
+                    bool near = Random.value < 0.35f;
+                    thunderAt = Time.time + (near ? Random.Range(0.3f, 0.9f) : Random.Range(1.8f, 4f));
+                    thunderNear = near;
                     var dir = Quaternion.Euler(0, Random.Range(0f, 360f), 0) * Vector3.forward;
                     boltCard.position = pp + dir * 620f + Vector3.up * 170f;
                     boltCard.rotation = Quaternion.LookRotation(boltCard.position - cam.transform.position);
@@ -259,7 +263,57 @@ namespace Aetherweave
                     if (flashT <= 0f) { RenderKit.SetAmbient(ambSky, ambEq, ambGround); if (sunLight != null) sunLight.intensity = sunBase; c.a = 0f; boltMat.color = c; }
                 }
             }
+            UpdateWeatherSound(dt);
             UpdateFestivalLanterns(dt);
+        }
+
+        // ---------- weather sound (owner's sound brief, 25 Dec: Resources/Audio/Weather) ----------
+
+        AudioSource wxOut, wxIn, wxShot;
+        float thunderAt = -1f; bool thunderNear;
+        static AudioClip WxClip(string name) { return Resources.Load<AudioClip>("Audio/Weather/" + name); }
+
+        /// <summary>The day's weather loop under the district ambience: light rain or the storm outdoors, muffled rain
+        /// under a roof (the two cross-fade as you walk in and out), the hushed dawn for mist; thunder after each flash.</summary>
+        void BuildWeatherSound()
+        {
+            if (world == null || weather == Weather.Clear) return;
+            string outKey = weather == Weather.Rain ? "wx_rain_light" : weather == Weather.Storm ? "wx_rain_storm" : "wx_mist_morning";
+            wxOut = world.AddComponent<AudioSource>(); wxOut.loop = true; wxOut.playOnAwake = false; wxOut.volume = 0f; wxOut.clip = WxClip(outKey);
+            if (wxOut.clip != null) wxOut.Play();
+            if (Wet)
+            {
+                wxIn = world.AddComponent<AudioSource>(); wxIn.loop = true; wxIn.playOnAwake = false; wxIn.volume = 0f; wxIn.clip = WxClip("wx_rain_indoor");
+                if (wxIn.clip != null) wxIn.Play();
+            }
+            wxShot = world.AddComponent<AudioSource>(); wxShot.playOnAwake = false;
+        }
+
+        void UpdateWeatherSound(float dt)
+        {
+            if (wxOut == null) return;
+            float sfx = AudioManager.I.SfxVolume;
+            // rainShow is 1 outdoors and 0 under a roof; the mist track is mastered quiet, so it plays fuller
+            float outdoors = Wet ? rainShow : 1f;
+            float full = (weather == Weather.Storm ? 0.6f : weather == Weather.Rain ? 0.5f : 0.9f) * sfx;
+            wxOut.volume = full * outdoors;
+            if (wxIn != null) wxIn.volume = 0.5f * sfx * (1f - outdoors);
+            if (thunderAt > 0f && Time.time >= thunderAt)
+            {
+                thunderAt = -1f;
+                var clip = thunderNear ? WxClip("wx_thunder_near_" + Random.Range(1, 3)) : WxClip("wx_thunder_far_" + Random.Range(1, 4));
+                if (clip != null && wxShot != null) wxShot.PlayOneShot(clip, (thunderNear ? 0.8f : 0.6f) * (underRoof ? 0.6f : 1f) * sfx);
+            }
+        }
+
+        /// <summary>Out in the rain, some steps splash.</summary>
+        void PuddleStep(bool run)
+        {
+            if (!Wet || underRoof || wxShot == null || Random.value > 0.45f) return;
+            var clip = WxClip("wx_puddle_step_" + Random.Range(1, 3));
+            if (clip == null) return;
+            wxShot.pitch = Random.Range(0.92f, 1.08f);
+            wxShot.PlayOneShot(clip, (run ? 0.35f : 0.25f) * AudioManager.I.SfxVolume);
         }
 
         // ---------- the weather icon beside the place name ----------

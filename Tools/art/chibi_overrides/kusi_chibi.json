@@ -1,0 +1,11 @@
+{
+ "idle": {"neck": [555, 489]},
+ "windup": {"neck": [540, 498]},
+ "strike": {"neck": [327, 512]},
+ "hurt": {"neck": [540, 512]},
+ "skill": {"neck": [498, 469]},
+ "ultimate": {"neck": [469, 484]},
+ "victory": {"neck": [484, 455]},
+ "guard": {"neck": [540, 498]},
+ "entrance": {"neck": [683, 526]}
+}

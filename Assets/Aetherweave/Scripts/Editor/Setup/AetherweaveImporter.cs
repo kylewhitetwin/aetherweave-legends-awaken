@@ -81,8 +81,23 @@ namespace Aetherweave.EditorTools
             mi.clipAnimations = clips;
         }
 
+        const string WeatherAudioRoot = "Assets/Aetherweave/Resources/Audio/Weather/";
+
         void OnPreprocessAudio()
         {
+            if (assetPath.StartsWith(WeatherAudioRoot))
+            {
+                // the 3D Lodge's weather (25 Dec): the 75 s loops stream (they'd take ~13 MB each unpacked); thunder and puddle steps unpack so they play at once
+                var wi = (AudioImporter)assetImporter;
+                var ws = wi.defaultSampleSettings;
+                bool loop = System.IO.Path.GetFileName(assetPath).StartsWith("wx_rain") || System.IO.Path.GetFileName(assetPath).StartsWith("wx_mist");
+                ws.loadType = loop ? AudioClipLoadType.Streaming : AudioClipLoadType.DecompressOnLoad;
+                ws.compressionFormat = AudioCompressionFormat.Vorbis;
+                ws.quality = 0.6f;
+                ws.preloadAudioData = !loop;
+                wi.defaultSampleSettings = ws;
+                return;
+            }
             if (!assetPath.StartsWith(VoiceRoot)) return;
             // short spoken lines: mono Vorbis at 22 kHz, quality 0.4 (speech needs no more; owner, 23 Dec: halves the build size),
             // unpacked when loaded so they start at once, and only loaded when played

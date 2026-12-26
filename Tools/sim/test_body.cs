@@ -344,7 +344,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   var seen=new HashSet<string>(); bool uniq=true; foreach(var ct in Citizens.All){ if(!seen.Add(ct.key)||!seen.Add("n:"+ct.name)) uniq=false; }
   Check(uniq && Citizens.Lines(Citizens.Get("soldier_puma"),false).Length>0,"citizen keys and names are unique and everyone has something to say"); }
 { // recorded voice lines: 13 clips per hero, and the text that plays each one
-  var awaiting=new HashSet<string>{"kemmet","tavi","renzo","hector","nilo","tzayul","breno","lanu","pizo","ollin","ari","xico","cuica"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
+  var awaiting=new HashSet<string>{"kemmet","tavi","renzo","hector","nilo","tzayul","breno","lanu","pizo","ollin","ari","xico","cuica","kusi"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
   int missing=0; foreach(var id in CH.Keys) if(!awaiting.Contains(id) && !CH[id].unreleased && (string.IsNullOrEmpty(CH[id].formOf) || CH[id].adult)) foreach(var k in VoiceLines.Kinds) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/"+VoiceLines.Path(id,k)+".mp3")) missing++;
   Check(CH.Count>=29 && missing==0 && VoiceLines.Kinds.Length==6,"every hero has his 6 recorded lines ("+CH.Count+" heroes, "+missing+" missing; awaiting recording: "+string.Join(", ",awaiting)+")");
   { int retired=0; foreach(var dir in System.IO.Directory.GetDirectories("Assets/Aetherweave/Resources/Voice/Lines")) foreach(var k in new[]{"morning","afternoon","evening","night","tap3","tap4","hit"}) if(System.IO.File.Exists(dir+"/"+System.IO.Path.GetFileName(dir)+"_"+k+".mp3")) retired++;
@@ -802,6 +802,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var qxc=Q(new[]{"xico","durgan"},3,46); var xc=V(qxc,"xico"); qxc.Advance();
   Check(xc.counter,"Xico r2: he starts the battle in his counter stance");
   // Cuica Emberstep (24 Dec): 3-star Ember Support; Bonfire Mitote leaves every ally Fire-kissed (2 turns, 25% Burn per attack, + his status chance)
+  Check(CH["kusi"].rarity==4 && CH["kusi"].element==Element.Arcane && CH["kusi"].Class==Role.Healer && System.IO.File.Exists("Assets/Aetherweave/Resources/BattleSprites/kusi_chibi/set.json") && System.IO.File.Exists("Assets/Aetherweave/Art/Portraits/kusi.png"),"Kusi: 4-star Arcane Healer with his art and battle set");
   Check(CH["cuica"].rarity==3 && CH["cuica"].element==Element.Ember && CH["cuica"].Class==Role.Support && CH["cuica"].ultimate.fireKiss>0.24f && MilestoneBook.Of("cuica")!=null && HeroProfiles.Get("cuica").age=="22","Cuica: 3-star Ember Support with Fire-kissed, milestones and profile");
   var qcu=Q(new[]{"cuica","durgan"},0,1); var cu=V(qcu,"cuica"); var cdu=V(qcu,"durgan"); qcu.Advance();
   cu.energy=cfg.ultimateCost; qcu.HeroAct(cu,ActionKind.Ultimate,null);

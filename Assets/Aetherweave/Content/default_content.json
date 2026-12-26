@@ -1669,6 +1669,39 @@
    "outfit2": "#f0a020",
    "reach": "Ranged",
    "costumes": []
+  },
+  {
+   "id": "kusi",
+   "name": "Kusi",
+   "title": "Runner of the Great Road",
+   "rarity": 4,
+   "element": "arcane",
+   "role": "Healer",
+   "weapon": "Chasqui's Knot-Cord",
+   "personality": "Cheerful",
+   "quote": "Has run every step of the great road, and will happily tell you about each one.",
+   "skillName": "Mending Knot",
+   "skillType": "heal",
+   "ultName": "The Thousand-Knot Road",
+   "ultType": "sanctuary",
+   "limited": false,
+   "voicePitch": 1.1,
+   "tapLines": [
+    "Left at the third bridge, right at the singing rock. I could run it asleep!",
+    "Every knot on this cord is a message. This one says ‘lunch’.",
+    "Hold still, Weaver. A good knot fixes almost anything.",
+    "Did I tell you about the way station with the best soup? I’ll tell you again."
+   ],
+   "greetings": [
+    "Morning, Weaver! The road’s awake. Are you?",
+    "Afternoon! Halfway to anywhere, my favourite time.",
+    "Evening. Feet up, cords untangled. Best part of the day.",
+    "Still up? Me too. I’m counting knots instead of sheep."
+   ],
+   "outfit": "#b5323a",
+   "outfit2": "#f1e6d2",
+   "reach": "Ranged",
+   "costumes": []
   }
  ],
  "enemies": [
@@ -15944,6 +15977,30 @@
    "desc": "Cuica's pair of feathered fire fans.",
    "pool": true,
    "icon": "wpn_sig_cuica"
+  },
+  {
+   "id": "sig_kusi",
+   "name": "Chasqui's Knot-Cord",
+   "rarity": 4,
+   "type": "Staff",
+   "atk": 42,
+   "mods": [
+    {
+     "kind": "Healing",
+     "value": 0.188
+    },
+    {
+     "kind": "HPPct",
+     "value": 0.09
+    }
+   ],
+   "owner": "kusi",
+   "cls": "Healer",
+   "any": false,
+   "bestFor": "Best for Kusi: bigger heals and a little more HP, so the runner keeps running.",
+   "desc": "Kusi's knotted messenger cord, tipped with a carved stone weight.",
+   "pool": true,
+   "icon": "wpn_sig_kusi"
   }
  ],
  "weaponBanner": {
