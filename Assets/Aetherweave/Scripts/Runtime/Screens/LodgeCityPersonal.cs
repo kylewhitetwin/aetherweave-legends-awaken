@@ -10,7 +10,7 @@ namespace Aetherweave
     /// area; each is built when his turn comes). Tezca's room is in LodgeCityPalace. Here:
     /// Reyn's island camp (owner's choices, 20 Dec): a sandy islet out on the lake south-west of the streets, reached by
     /// canoe from a pier by the west canal's water stair. A windbreak, a lean-to with a bedroll, a low fire with five
-    /// water jars round it, a jar of dry-country sand, his father's bow and waterskin, a star chart with the Lost Goat
+    /// water jars round it, a jar of dry-country sand, his father's bow and waterskin, a star chart with the Lost Deer
     /// circled, a tracking wall of arrowheads and footprint casts joined with red cord, and a scout's workbench. Reyn is
     /// there late at night (21:00 to 4:59). Lines approved by the owner, 20 Dec.
     /// </summary>
@@ -105,7 +105,7 @@ namespace Aetherweave
             // the star chart: stars pricked through a hide on a frame, pegged to the lean-to's side
             var chart = Piece("StarChart", Meshes.Quad(1.3f, 0.95f, 0f), Unlit(PersonalTex.StarChart(), Dim(Color.white), 2002), s);
             chart.transform.position = lt + new Vector3(0.95f, 0.5f, 1.1f); chart.transform.rotation = Quaternion.Euler(0f, 90f, 0f);   // facing the fire
-            LookAt("Look at the star chart", lt + new Vector3(2.0f, 0f, 1.4f), "Stars pricked through a stretched hide, so the firelight shines through them. One small group is circled in charcoal: the Lost Goat.");
+            LookAt("Look at the star chart", lt + new Vector3(2.0f, 0f, 1.4f), "Stars pricked through a stretched hide, so the firelight shines through them. One small group is circled in charcoal: the Lost Deer.");
 
             // the jar of desert sand on a crate by the bedroll
             var crate = c + new Vector3(-3.2f, 0f, 1.9f);
@@ -184,7 +184,7 @@ namespace Aetherweave
             Merge(s);
         }
 
-        // ---------- Pip's stable loft (owner's choices, 20 Dec): a small stable on a platform south of the market, two goats
+        // ---------- Pip's stable loft (owner's choices, 20 Dec): a small stable on a platform south of the market, a dog and turkeys
         // and four hens downstairs, Pip's hayloft up a narrow stair. Lines approved by the owner 20 Dec. Pip is there at bedtime, 20:00 to 21:59. ----------
 
         const float SBx0 = 34.4f, SBx1 = 43.2f, SBz0 = -38.8f, SBz1 = -32f, LoftY = 2.65f;
@@ -248,7 +248,7 @@ namespace Aetherweave
             }
             Barrier(41.75f, 41.9f, 0f, 3.4f, -36.4f, -32.4f);   // the stair's open side
 
-            // downstairs: the goat pen (west) and the hen coop (east)
+            // downstairs: the dog pen (west) and the turkey coop (east) (owner, 26 Dec: no goats or chickens before the Spanish)
             var fence = Lit(CityTex.Wood(), C(150, 110, 70));
             Block("PenFence", fence, st, SBx0 + 0.2f, 38.6f, 0f, 0.9f, -34.2f, -34.05f, 1f);
             Block("PenFence", fence, st, 38.45f, 38.6f, 0f, 0.9f, SBz0 + 0.2f, -34.05f, 1f);
@@ -257,21 +257,23 @@ namespace Aetherweave
             LBlock("CoopRoof", mRed, st, 39.1f, 41.5f, 1.2f, 1.32f, SBz0 + 0.2f, -37.1f, 1f);
             LBlock("CoopDoor", Lit(null, C(30, 20, 16)), st, 39.9f, 40.6f, 0f, 0.55f, -37.22f, -37.18f, 1f);
             var white = Lit(null, C(236, 230, 220)); var brown = Lit(null, C(150, 100, 62)); var dark = Lit(null, C(40, 32, 28));
-            for (int g = 0; g < 2; g++) Goat(s, new Vector3(35.6f + g * 1.7f, 0f, -36.2f + g * 0.6f), g == 0 ? white : brown, dark, g);
-            var comb = Lit(null, C(200, 40, 30)); var hen = Lit(null, C(190, 130, 70)); var henW = Lit(null, C(240, 236, 226));
-            for (int h = 0; h < 4; h++)
+            Dog(s, new Vector3(36.2f, 0f, -36.0f), Lit(null, C(60, 52, 50)), dark, 0);   // a hairless xoloitzcuintli
+            var comb = Lit(null, C(200, 40, 30)); var hen = Lit(null, C(70, 52, 40)); var henW = Lit(null, C(110, 84, 60));
+            for (int h = 0; h < 3; h++)
             {
-                var t = new GameObject("Hen").transform; t.SetParent(s, false);
-                var home = new Vector3(39.4f + h * 0.55f, 0f, -36.6f + (h % 2) * 0.9f);
+                var t = new GameObject("Turkey").transform; t.SetParent(s, false);
+                var home = new Vector3(39.5f + h * 0.7f, 0f, -36.6f + (h % 2) * 0.9f);
                 t.position = home;
-                var body = Piece("HenBody", Meshes.Rock(0.16f, 400 + h, 0.1f), h % 2 == 0 ? hen : henW, t);
-                body.transform.localPosition = new Vector3(0f, 0.2f, 0f); body.transform.localScale = new Vector3(0.8f, 0.9f, 1.2f);
-                var head = Piece("HenHead", Meshes.Rock(0.07f, 410 + h, 0.05f), h % 2 == 0 ? hen : henW, t);
-                head.transform.localPosition = new Vector3(0f, 0.38f, 0.14f);
-                LBlock("Comb", comb, t, -0.012f, 0.012f, 0.43f, 0.48f, 0.1f, 0.18f, 1f);
+                var body = Piece("TurkeyBody", Meshes.Rock(0.22f, 400 + h, 0.1f), h % 2 == 0 ? hen : henW, t);
+                body.transform.localPosition = new Vector3(0f, 0.32f, 0f); body.transform.localScale = new Vector3(0.9f, 0.95f, 1.2f);
+                var fan = Piece("TurkeyTail", Meshes.Box(0.42f, 0.34f, 0.03f, 1f), henW, t);
+                fan.transform.localPosition = new Vector3(0f, 0.5f, -0.24f); fan.transform.localRotation = Quaternion.Euler(-15f, 0f, 0f);
+                var head = Piece("TurkeyHead", Meshes.Rock(0.06f, 410 + h, 0.05f), Lit(null, C(150, 170, 200)), t);
+                head.transform.localPosition = new Vector3(0f, 0.6f, 0.22f);
+                LBlock("Wattle", comb, t, -0.015f, 0.015f, 0.5f, 0.58f, 0.24f, 0.28f, 1f);
                 critters.Add(new Critter { t = t, home = home, phase = h * 1.7f, hen = true });
             }
-            LookAt("Look at the goats and hens", new Vector3(38.9f, 0f, -33.3f), "Two goats who look at you like you owe them something, and four hens who have clearly never laid an egg where they were supposed to.");
+            LookAt("Look at the turkeys and the dog", new Vector3(38.9f, 0f, -33.3f), "A small hairless dog who looks at you like you owe him something, and three turkeys who gobble at every footstep on the stair.");
 
             // the loft: Pip's hay nest, the list, the drawing, the shelf of home things, the armor, kites, buttons, book, rolls
             float y = LoftY;
@@ -335,26 +337,29 @@ namespace Aetherweave
             NameRoom("The Stable", SBx0, SBx1, SBz0, SBz1, -1f, LoftY - 0.6f);
         }
 
-        void Goat(Transform root, Vector3 at, Material coat, Material dark, int seed)
+        /// <summary>A small hairless dog (a xoloitzcuintli) in the stable pen; his head nods like a dog listening.</summary>
+        void Dog(Transform root, Vector3 at, Material coat, Material dark, int seed)
         {
-            var t = new GameObject("Goat").transform; t.SetParent(root, false);
+            var t = new GameObject("Dog").transform; t.SetParent(root, false);
             t.position = at; t.rotation = Quaternion.Euler(0f, 70f + seed * 140f, 0f);
-            var body = Piece("GoatBody", Meshes.Rock(0.4f, 460 + seed, 0.1f), coat, t);
-            body.transform.localPosition = new Vector3(0f, 0.62f, 0f); body.transform.localScale = new Vector3(0.75f, 0.8f, 1.4f);
+            var body = Piece("DogBody", Meshes.Rock(0.28f, 460 + seed, 0.1f), coat, t);
+            body.transform.localPosition = new Vector3(0f, 0.4f, 0f); body.transform.localScale = new Vector3(0.65f, 0.7f, 1.3f);
             for (int l = 0; l < 4; l++)
-                LBlock("GoatLeg", dark, t, (l % 2 == 0 ? -0.15f : 0.11f), (l % 2 == 0 ? -0.11f : 0.15f), 0f, 0.42f, (l < 2 ? 0.28f : -0.32f), (l < 2 ? 0.32f : -0.28f), 1f);
-            var head = new GameObject("GoatHead").transform; head.SetParent(t, false); head.localPosition = new Vector3(0f, 0.85f, 0.52f);
-            var hd = Piece("Head", Meshes.Rock(0.17f, 470 + seed, 0.05f), coat, head);
-            hd.transform.localScale = new Vector3(0.8f, 0.9f, 1.3f);
+                LBlock("DogLeg", dark, t, (l % 2 == 0 ? -0.11f : 0.08f), (l % 2 == 0 ? -0.08f : 0.11f), 0f, 0.28f, (l < 2 ? 0.18f : -0.22f), (l < 2 ? 0.22f : -0.18f), 1f);
+            var tail = Piece("DogTail", Meshes.Box(0.03f, 0.03f, 0.22f, 1f), dark, t);
+            tail.transform.localPosition = new Vector3(0f, 0.5f, -0.42f); tail.transform.localRotation = Quaternion.Euler(-35f, 0f, 0f);
+            var head = new GameObject("DogHead").transform; head.SetParent(t, false); head.localPosition = new Vector3(0f, 0.58f, 0.38f);
+            var hd = Piece("Head", Meshes.Rock(0.13f, 470 + seed, 0.05f), coat, head);
+            hd.transform.localScale = new Vector3(0.8f, 0.85f, 1.3f);
             for (int e = -1; e <= 1; e += 2)
             {
-                var horn = Piece("Horn", Meshes.Box(0.03f, 0.16f, 0.03f, 1f), dark, head);
-                horn.transform.localPosition = new Vector3(e * 0.06f, 0.12f, -0.04f); horn.transform.localRotation = Quaternion.Euler(-30f, 0f, 0f);
+                var ear = Piece("Ear", Meshes.Box(0.05f, 0.14f, 0.02f, 1f), coat, head);
+                ear.transform.localPosition = new Vector3(e * 0.07f, 0.12f, -0.03f); ear.transform.localRotation = Quaternion.Euler(0f, 0f, e * -12f);
             }
             critters.Add(new Critter { t = head, home = head.localPosition, phase = seed * 2.3f, hen = false });
         }
 
-        /// <summary>Hens pecking and goats chewing (called from UpdatePalace).</summary>
+        /// <summary>Turkeys pecking and the dog listening (called from UpdatePalace).</summary>
         void UpdateCritters(float dt)
         {
             float t = Time.time;
@@ -589,7 +594,7 @@ namespace Aetherweave
                 page.transform.rotation = Quaternion.Euler(0f, 0f, pg == 0 ? 4f : -4f);
             }
             LBlock("LedgerSpine", Lit(null, C(90, 50, 30)), s, -10.2f, -10.15f, 0.8f, 0.86f, iz0 + 0.2f, iz0 + 0.7f, 1f);
-            LookAt("Look at the gate ledger", new Vector3(-10.2f, 0f, iz0 + 1.8f), "The gate ledger, open to today. A hundred and twelve years of names, three hands, one rule: never lie in the book. Today's page has three arrivals and one goat.");
+            LookAt("Look at the gate ledger", new Vector3(-10.2f, 0f, iz0 + 1.8f), "The gate ledger, open to today. A hundred and twelve years of names, three hands, one rule: never lie in the book. Today's page has three arrivals and one turkey.");
             Round("ChocolatePot", clay, s, new Vector3(-9.1f, 0.8f, iz0 + 0.4f), 0.12f, 0.24f, 10, 1f, false);
             for (int c = 0; c < 2; c++) Round("Cup", clay, s, new Vector3(-8.85f, 0.8f, iz0 + 0.2f + c * 0.32f), 0.05f, 0.09f, 8, 1f, false);
             LookAt("Look at the chocolate pot", new Vector3(-8.6f, 0f, iz0 + 1.6f), "A clay pot of chocolate, cold for hours. There's a second cup beside it. There's always a second cup.");
@@ -920,7 +925,7 @@ namespace Aetherweave
             return t;
         }
 
-        /// <summary>A dark hide with stars pricked through, a few joined, one group circled in charcoal (the Lost Goat).</summary>
+        /// <summary>A dark hide with stars pricked through, a few joined, one group circled in charcoal (the Lost Deer).</summary>
         public static Texture2D StarChart()
         {
             if (starChart != null) return starChart;
