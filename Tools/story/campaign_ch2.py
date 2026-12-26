@@ -104,7 +104,7 @@ stage("2-4", "Into the Trees", 10, 0.95, [[C, G], [C, C, G]], "road",
 
 stage("2-5", "Hildergrant's Cart", 10, 1.0, [[T, M], [T, T, M]], "road",
       ("Hildergrant's Cart", "sky", [
-          ("N", "A cart sunk to its axles in red mud, and a wolf in a fine coat sitting on top of it, shuffling a deck of cards."),
+          ("N", "A handcart sunk to its axles in red mud, and a fox in a fine coat sitting on top of it, shuffling a deck of cards."),
           ("S", "hildergrant", "happy", "Travellers! Wonderful. I'll wager you a silver piece you can't get my handcart out of that mud."),
           ("S", "reyn", "serious", "Why would we bet on that?"),
           ("S", "hildergrant", "happy", "Because if you lose, you've helped me, and if you win, you've helped me and earned a silver piece. Best odds you'll hear all week."),

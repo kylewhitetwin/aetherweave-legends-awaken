@@ -175,7 +175,7 @@ namespace Aetherweave
                 "Arrived out of breath, apologising for something he hadn't done yet.",
                 "Found him on the ledge at dawn again. He says he's guarding the wheel. I think he's guarding himself.",
                 "He told me why he turned it. I'm keeping that one.") },
-            { "hildergrant", P("Wolf",
+            { "hildergrant", P("Cross fox",
                 "34",
                 "9 November",
                 "5'11\" (180 cm)",

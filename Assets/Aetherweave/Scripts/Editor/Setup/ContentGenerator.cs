@@ -587,7 +587,7 @@ namespace Aetherweave.EditorTools
             if (db.contentVersion < 119) { db.act2StartsAfter = "11-30"; EditorUtility.SetDirty(db); }   // Chapter XI, the siege (26 Dec): Act 1 ends at 11-30
             if (db.contentVersion < 149)
             {
-                // Hildergrant (owner, 26 Dec): a wolf, not a fox; the card goes into your hand; his bond stories are rebuilt
+                // Hildergrant (owner, 26 Dec): a cross fox again, as the art and his bond story always had it; the card goes into your hand; his bond stories are rebuilt
                 var hh = db.Character("hildergrant");
                 if (hh != null && hh.episodes != null) { for (int i = 0; i < hh.episodes.Count; i++) hh.episodes[i] = null; EditorUtility.SetDirty(hh); }
             }

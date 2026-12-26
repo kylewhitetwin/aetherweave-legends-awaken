@@ -7695,7 +7695,7 @@
      "choices": [
       {
        "text": "What happened?",
-       "reply": "I ran. Fast. Turns out wolves are good at that. I kept the card as a reminder."
+       "reply": "I ran. Fast. Turns out foxes are good at that. I kept the card as a reminder."
       },
       {
        "text": "So you really never cheat?",
@@ -16710,7 +16710,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A cart sunk to its axles in red mud, and a wolf in a fine coat sitting on top of it, shuffling a deck of cards.",
+     "text": "A handcart sunk to its axles in red mud, and a fox in a fine coat sitting on top of it, shuffling a deck of cards.",
      "choices": []
     },
     {
