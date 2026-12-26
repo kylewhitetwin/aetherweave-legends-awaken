@@ -3435,6 +3435,7 @@ namespace Aetherweave
                       : s.c.id == "renzo" && HeroCityHours.IsOut("renzo") && InRenzoStall(s.root.position) ? LodgeLines.RenzoStall
                       : s.c.id == "lanu" && HeroCityHours.IsOut("lanu") && InLanuGarden(s.root.position) ? LodgeLines.LanuGarden
                       : s.c.id == "cuica" && HeroCityHours.IsOut("cuica") && InCuicaSteps(s.root.position) ? LodgeLines.CuicaSteps
+                      : s.c.id == "breno" && HeroCityHours.IsOut("breno") && InBrenoMarket(s.root.position) ? LodgeLines.BrenoMarket
                       : s.c.id == "rowan" && InLindenGarden(s.root.position) ? LodgeLines.LindenGarden
                       : s.c.id == "ozric" && InOzricHome(s.root.position) ? LodgeLines.OzricHome
                       : s.c.id == "toma" && InTomaWorkshop(s.root.position) ? LodgeLines.TomaWorkshop

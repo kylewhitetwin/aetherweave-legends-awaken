@@ -78,6 +78,15 @@ namespace Aetherweave
             L(Emotion.Embarrassed, "The cup? Junior canoe. Last summer. Father doesn't know. ...You didn't hear that."),
         };
 
+        /// <summary>Breno's lines by the market in his hours, under his rooftop. Approved by the owner 26 Dec.</summary>
+        [NoAutoStaticsCleanup] public static readonly Line[] BrenoMarket =
+        {
+            L(Emotion.Happy, "The tavern roof's the best seat in the city. Nobody looks up. That's the whole trick."),
+            L(Emotion.Neutral, "Lamps on in the potters' quarter. That's my cue to stop working. I never started."),
+            L(Emotion.Embarrassed, "See the cloth seller? Third discount this week. I'm keeping count."),
+            L(Emotion.Happy, "Heads, I stay out till dark. Tails, I stay anyway."),
+        };
+
         /// <summary>Cuica's lines on the festival steps (his hours). Approved by the owner 26 Dec.</summary>
         [NoAutoStaticsCleanup] public static readonly Line[] CuicaSteps =
         {
@@ -148,6 +157,7 @@ namespace Aetherweave
             { "toma", new[] { "Oh! A lucky bounce. I'll take it.", "Beautiful hit! Like a lantern going up.", "I won! We should have a festival.", "Well played! That deserves a feast." } },
             { "bram", new[] { "Easy.", "Ha! Not bad, tiny.", "Of course I won. Tell Durgan.", "...Huh. Again. Now." } },
             { "hector", new[] { "Point. Noted.", "Noted.", "Match recorded. My win.", "Match recorded. Your win. Well played." } },
+            { "breno", new[] { "Point! Clean. Mostly.", "That was my tail. I keep telling you, it does what it likes.", "Done. I'll take my winnings in squash seeds.", "You win. Fair and square. I checked." } },
             { "cuica", new[] { "Point! And a bow.", "That one I let go. Artistically.", "Done. Applause, please.", "You win. I'll allow it. Once." } },
             { "lanu", new[] { "...It went in? Huh.", "No. Again.", "Done. Shade now.", "You win. Obviously. I wasn't trying. ...I was trying." } },
             { "renzo", new[] { "Ha! Point to you. Have a guava.", "There. The court wall holds.", "Match done. Everybody eats.", "You win. You've earned seconds." } },
@@ -221,6 +231,7 @@ namespace Aetherweave
         [NoAutoStaticsCleanup] public static readonly System.Collections.Generic.Dictionary<string, Line[]> Bath = new System.Collections.Generic.Dictionary<string, Line[]>
         {
             { "hildergrant", new[] { L(Emotion.Happy, "The water's warm, the company's fine, and nobody here can see my cards."), L(Emotion.Serious, "I left my good coat with the attendant. If it's gone, I'm robbing the bathhouse.") } },
+            { "breno", new[] { L(Emotion.Happy, "A warm burrow. Don't move me."), L(Emotion.Embarrassed, "The towels are all still here. I counted. Twice.") } },
             { "cuica", new[] { L(Emotion.Serious, "Don't splash. My tail takes an hour."), L(Emotion.Happy, "Ash comes out. Pride takes longer.") } },
             { "lanu", new[] { L(Emotion.Embarrassed, "Don't look. My fur's flat. I look like a wet root."), L(Emotion.Happy, "Warm. Too warm. Don't make me leave.") } },
             { "renzo", new[] { L(Emotion.Happy, "A capybara in warm water is a happy capybara. Don't move me."), L(Emotion.Confused, "Something's sitting on my head again, isn't it.") } },
@@ -391,6 +402,10 @@ namespace Aetherweave
         // id -> { day lines, night lines }
         [NoAutoStaticsCleanup] static readonly Dictionary<string, Line[][]> All = new Dictionary<string, Line[][]>
         {
+            // ---------- the market (owner, 26 Dec): Breno ----------
+            { "breno", new[] {
+                new[] { L(Emotion.Happy, "Market's busy. Watch your purse. ...Not because of me."), L(Emotion.Happy, "Need anything found? A lost sandal? A lost turkey? I'm good at lost.") },
+                new[] { L(Emotion.Happy, "Everything looks better by lamplight. Me especially."), L(Emotion.Neutral, "Doors open, lamps lit. This city is ruining my career.") } } },
             // ---------- the festival steps (owner, 26 Dec): Cuica ----------
             { "cuica", new[] {
                 new[] { L(Emotion.Neutral, "Too bright for fire. I'm saving myself."), L(Emotion.Happy, "If you hear drums tonight, that's me. Come.") },

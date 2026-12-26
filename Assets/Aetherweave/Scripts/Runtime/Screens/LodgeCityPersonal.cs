@@ -570,6 +570,9 @@ namespace Aetherweave
             Merge(s);
         }
 
+        /// <summary>By the market under the tavern roof, where Breno loiters in his hours (owner, 26 Dec).</summary>
+        static bool InBrenoMarket(Vector3 p) { return p.x > 33f && p.x < 40f && p.z > 5f && p.z < 17f && p.y < 7f; }
+
         /// <summary>On the festival steps where Cuica dances in his hours (owner, 26 Dec).</summary>
         static bool InCuicaSteps(Vector3 p) { return p.x > -8.5f && p.x < -1.5f && p.z > -54.5f && p.z < -47.5f && p.y < 3f; }
 
