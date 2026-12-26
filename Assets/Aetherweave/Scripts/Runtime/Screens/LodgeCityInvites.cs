@@ -100,6 +100,9 @@ namespace Aetherweave
             // owner, 26 Dec: Tavi's final scene, at dawn by the Palace Stair with his father on the bottom step, after your room (its end follows your answer there)
             new Outing { id = "tavi_final1", name = "The bottom step", place = "The Palace Stair", bondNeeded = 5, dawnOnly = true, you = new Vector3(12.5f, 0f, 16.5f), youFace = 0f, him = new Vector3(12.5f, 0f, 18f), hisFace = 180f },
             new Outing { id = "tavi_final2", name = "The bottom step", place = "The Palace Stair", bondNeeded = 5, dawnOnly = true, you = new Vector3(12.5f, 0f, 16.5f), youFace = 0f, him = new Vector3(12.5f, 0f, 18f), hisFace = 180f },
+            // owner, 26 Dec: Pizo's final scene, at dawn at the pier by the reeds, after your room (its end follows your answer there); the trip out past the fields is told
+            new Outing { id = "pizo_final1", name = "Past the fields", place = "The Reed Shallows", bondNeeded = 5, dawnOnly = true, you = new Vector3(-29.0f, 0f, 9.0f), youFace = 337f, him = new Vector3(-29.6f, 0f, 10.4f), hisFace = 157f },
+            new Outing { id = "pizo_final2", name = "Past the fields", place = "The Reed Shallows", bondNeeded = 5, dawnOnly = true, you = new Vector3(-29.0f, 0f, 9.0f), youFace = 337f, him = new Vector3(-29.6f, 0f, 10.4f), hisFace = 157f },
             // beans at sunrise at Renzo's stall in the palace market, the one nearest the tavern (owner-approved 23 Dec, "Renzo's bond scenes: draft for approval")
             new Outing { id = "renzo_stall", name = "Beans at sunrise with Renzo", place = "Renzo's Stall", bondNeeded = 3, dawnOnly = true, you = new Vector3(31.6f, 0f, 11.4f), youFace = 200f, him = new Vector3(31.0f, 0f, 9.3f), hisFace = 20f },
             // the Dawn Mural on the temple's lowest tier with Nilo, up on his scaffold at noon (owner-approved 23 Dec, "Nilo's bond scenes: draft for approval")
@@ -185,6 +188,9 @@ namespace Aetherweave
                 // owner, 26 Dec: Tavi's final scene opens after your room; its end follows your answer there
                 case "tavi_final1": return !(SceneSeen("tavi", "room") && SceneChoice("tavi", "room") == 1);
                 case "tavi_final2": return !(SceneSeen("tavi", "room") && SceneChoice("tavi", "room") == 2);
+                // owner, 26 Dec: Pizo's final scene opens after your room; its end follows your answer there
+                case "pizo_final1": return !(SceneSeen("pizo", "room") && SceneChoice("pizo", "room") == 1);
+                case "pizo_final2": return !(SceneSeen("pizo", "room") && SceneChoice("pizo", "room") == 2);
                 case "renzo_final1": return !(SceneSeen("renzo", "room") && SceneChoice("renzo", "room") == 1);
                 case "renzo_final2": return !(SceneSeen("renzo", "room") && SceneChoice("renzo", "room") == 2);
                 // owner, 26 Dec: Elden's final scene opens after your room; its middle follows your answer there

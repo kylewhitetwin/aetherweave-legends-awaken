@@ -10690,6 +10690,138 @@
    ]
   },
   {
+   "id": "pizo_ep1",
+   "owner": "pizo",
+   "episode": 0,
+   "title": "Six for the Dock",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At the fishers' dock, Pizo is splitting his morning catch into little piles on a reed mat, one for each of the old fishers who can't wade any more."
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "One for the old net-mender. Two for the woman with the bad hip. One for the heron, so he leaves my reeds alone."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "pizo",
+     "text": "",
+     "choices": [
+      {
+       "text": "That's most of your catch.",
+       "reply": "Is it? I wasn't counting. ...I was counting. It's fine. I'll catch more. Fish are very stupid."
+      },
+      {
+       "text": "Can I help?",
+       "reply": "You can carry. Don't give the heron's to the net-mender. He'll know. He always knows."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "When the piles are gone, he sits on the end of the dock with one fish left and splits it down the middle."
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "Half for you. Don't tell the dock. They think I eat like a heron. I do. Just not this morning."
+    }
+   ]
+  },
+  {
+   "id": "pizo_ep2",
+   "owner": "pizo",
+   "episode": 1,
+   "title": "The Fifth Stone",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Low water again. Pizo is crouched on the bank, glaring at a flat stone in the shallows as if it stole his breakfast."
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "The fifth stone from the bridge. Cursed. My mother says so. Her mother said so. Nothing good has ever come out from under it."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "pizo",
+     "text": "",
+     "choices": [
+      {
+       "text": "Turn it over.",
+       "reply": "Are you... fine. FINE. You turn it. If something bites, it bites you."
+      },
+      {
+       "text": "Leave it be.",
+       "reply": "Good. Sensible. ...Now I want to know. Why do I want to know? This is your fault."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "In the end the stone gets turned. Under it, in the mud, sits one enormous, very old crayfish, who looks at you both with deep contempt."
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "...That's not a curse. That's a grandfather. Put it back. Gently. He's been there longer than me."
+    }
+   ]
+  },
+  {
+   "id": "pizo_ep3",
+   "owner": "pizo",
+   "episode": 2,
+   "title": "A Nose for Lies",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At dusk in the market, Pizo stops dead at a fish stall, his nose working."
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "\"Caught this morning,\" he says. That fish was caught three mornings ago. I can smell every one of them."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "pizo",
+     "text": "",
+     "choices": [
+      {
+       "text": "Tell him.",
+       "reply": "I will. Nicely. ...Fairly nicely. Watch."
+      },
+      {
+       "text": "Let it go.",
+       "reply": "Let it go? He'll sell it to someone with a worse nose. That's everyone. That's everyone in the city."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He has a short, quiet word with the seller. When he comes back he's carrying two fresh fish, and the seller is waving after him, red-eared."
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "He gave me these for telling him quietly instead of loudly. That's the deal on this side of the market. Supper's on me."
+    }
+   ]
+  },
+  {
    "id": "lanu_ep1",
    "owner": "lanu",
    "episode": 0,

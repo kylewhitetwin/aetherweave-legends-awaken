@@ -113,6 +113,14 @@ namespace Aetherweave
             L(Emotion.Neutral, "My father hands out the messages from the bottom step. If he calls my name, I'm already gone."),
         };
 
+        /// <summary>Pizo's lines in the reed shallows by the pier (his early-morning hours). Approved by the owner 26 Dec.</summary>
+        [NoAutoStaticsCleanup] public static readonly Line[] PizoReeds =
+        {
+            L(Emotion.Serious, "Shh. Low water. Everything down there is sitting still and thinking it's safe."),
+            L(Emotion.Happy, "Want a crayfish? I've got three. ...Two. Hold on. One."),
+            L(Emotion.Serious, "Mind the fifth stone. Don't ask. Just mind it."),
+        };
+
         /// <summary>Renzo's lines at his stall at sunrise. Approved by the owner 26 Dec.</summary>
         [NoAutoStaticsCleanup] public static readonly Line[] RenzoStall =
         {
