@@ -234,7 +234,7 @@ namespace Aetherweave
         {
             L(Emotion.Neutral, "A strap, a rivet, a little patience. Most broken things only want attention."),
             L(Emotion.Happy, "Tochin comes by after his lessons. He hands me the wrong tool every time. I use it anyway."),
-            L(Emotion.Serious, "If your door rattles, bring me the latch. A rattling door is a door that will fail you."),
+            L(Emotion.Serious, "If your curtain cord frays, bring it to me. A fraying cord is a cord that will fail you."),
         };
         [NoAutoStaticsCleanup] public static readonly Line[] LucienTerrace =
         {
@@ -444,7 +444,7 @@ namespace Aetherweave
                 new[] { L(Emotion.Happy, "From up here the whole city looks like spilled embers. Pretty, huh?"), L(Emotion.Embarrassed, "I keep watch so the others can sleep. Don't tell them I yawn a lot.") } } },
             { "bartholomew", new[] {
                 new[] { L(Emotion.Serious, "I made my oath before a ruined altar. This one still stands. I mean to keep it that way."), L(Emotion.Neutral, "Kneel if you wish, Weaver. Or don't. The gods here seem patient.") },
-                new[] { L(Emotion.Serious, "No one passes this door after dark without my leave."), L(Emotion.Serious, "Quiet nights are the dangerous ones. That's when people stop watching.") } } },
+                new[] { L(Emotion.Serious, "No one passes this doorway after dark without my leave."), L(Emotion.Serious, "Quiet nights are the dangerous ones. That's when people stop watching.") } } },
             { "elden", new[] {
                 new[] { L(Emotion.Happy, "Third shelf, second fold: the founding of Tonatitlan. I've corrected it. Twice."), L(Emotion.Serious, "Mind the books on the left. They're older than the city walls.") },
                 new[] { L(Emotion.Happy, "The candle's half gone and I've found three new questions. A good night."), L(Emotion.Neutral, "Knowledge keeps. Sleep, however, does not. Off you go.") } } },

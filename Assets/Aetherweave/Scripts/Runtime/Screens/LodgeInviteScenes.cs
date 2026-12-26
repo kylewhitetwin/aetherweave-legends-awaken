@@ -962,27 +962,27 @@ namespace Aetherweave
             {
                 // Approved by the owner 20 Dec ("Bartholomew and Lucien: personal areas")
                 { "bart_workshop", Sc("bartholomew",
-                    "~The workshop smells of oil and leather. Bartholomew is bent over a dented breastplate, tapping it smooth.",
+                    "~The workshop smells of oil and leather. Bartholomew is bent over a guard's quilted cotton armour, split down one side.",
                     "N:Weaver. Good. Hold this steady. Both hands. It won't bite.",
-                    "~You hold the plate. He works the dent out with small, patient strokes.",
-                    "S:This belonged to a young guard. He took a blow meant for a child at the market. The plate held.",
+                    "~You hold the coat. He works the split closed with small, patient stitches.",
+                    "S:This belonged to a young guard. He took a blow meant for a child at the market. The cotton held.",
                     "S:That's all armour is for. To hold, so someone else can stand.",
                     "?He finishes and runs a thumb over the mended spot.|You're good at this.|Who mends your armour?",
                     "1>N:I've had practice. Too much of it, for a while. Now I mend what I'm proud of.",
                     "2>~He is quiet for a moment.",
                     "2>N:No one, for a long time. Tochin has started trying. He's very bad at it. I let him.",
-                    "~He sets the plate on the rack, ties on its scrap of cloth, and nods once.",
+                    "~He sets the coat on the rack, ties on its scrap of cloth, and nods once.",
                     "H:Thank you, Weaver. Come back when something of yours is broken. Or when nothing is.") },
                 { "tavern", Sc("bartholomew",
                     "~Bartholomew sets his shield against the wall within reach, then sits. Even off duty, he sits like a sentry.",
                     "N:A plain table and a hot meal. In my homeland we called this a knight's feast. We were not a fanciful people.",
-                    "~Nsaku brings roast squash and black beans. Bartholomew bows his head over the plate for a moment before eating.",
+                    "~The tavern keeper brings roast squash and black beans. Bartholomew bows his head over the plate for a moment before eating.",
                     "S:A habit from the chapel. Before the Sable Crown came, the monks blessed every meal, even the poor ones.",
                     "N:Especially the poor ones. They said those needed it most.",
                     "~Across the room, Tochin is pretending not to watch. He bows his head too, a second too late.",
                     "H:The boy copies everything I do. I have started doing things worth copying. Out of self-defence.",
                     "~He eats every bite, neatly, and wipes the plate with the last of his tortilla.",
-                    "N:Thank you, Weaver. It has been a long time since I shared a table without counting the doors.",
+                    "N:Thank you, Weaver. It has been a long time since I shared a table without counting the doorways.",
                     "S:I am still counting them. But less.") },
                 { "canoe", Sc("bartholomew",
                     "~Bartholomew sits in the middle of the canoe, very still, gripping both sides.",
@@ -1013,8 +1013,8 @@ namespace Aetherweave
                     "N:In my homeland, the knights each chose a star when they took their oath. Mine was that one. Low in the east.",
                     "S:The night the Crown took the chapel, I looked for it through the smoke and couldn't find it. I thought it had abandoned me.",
                     "~He's silent for a while.",
-                    "S:When Lord Cacamatl bound me, I could not see stars at all. Only orders. Only the chain.",
-                    "N:Then you broke it. And the first night I was free, I came up here and there it was. Exactly where I left it.",
+                    "S:When I was bound, first by Lord Cacamatl and then by Aldent, I could not see stars at all. Only orders. Only the chain.",
+                    "N:Then you broke it. Twice. And the first night I was free, I came up here and there it was. Exactly where I left it.",
                     "H:It never abandoned me. I only stopped looking.",
                     "N:Thank you, Weaver. For giving me back the sky.") },
                 { "bath", Sc("bartholomew",
@@ -1026,28 +1026,29 @@ namespace Aetherweave
                     "N:I come every morning before the others wake. A knight's body is a tool. Tools must be cared for.",
                     "N:And the water is the only place I do not have to carry my shield.",
                     "~He leans back against the rim of the pool, eyes half closed. Without his armor he seems older, and lighter.",
-                    "S:When I was bound, I did terrible things in Lord Cacamatl's name. I remember all of them. The water does not wash those out.",
+                    "S:When I was bound, I did terrible things in Lord Cacamatl's name, and then in Aldent's. I remember all of them. The water does not wash those out.",
                     "N:But you looked at me after, and you did not see a monster. You saw a knight who had lost his way.",
                     "N:I have tried every day since to be the man you saw.",
                     "~Steam drifts between you. After a while, very quietly, he starts humming the hymn again.",
                     "H:Stay, if you like. I will try to sing it in tune. No promises.") },
                 { "room", Sc("bartholomew",
-                    "~Bartholomew knocks once, firmly, and waits to be invited in, though the door is open.",
+                    "~Bartholomew raps once on the doorpost, firmly, and waits to be invited in, though the curtain is open.",
                     "N:Weaver. Thank you for having me.",
                     "~He looks around your room the way he looks at everything: exits, windows, the weak point in the shutters.",
-                    "S:The window latch is loose. I will fix it tomorrow. Do not argue.",
-                    "~He sets his shield down by the door, upright, the way you would leave it if you meant to stay a while.",
+                    "S:The cord on your window screen is fraying. I will re-tie it tomorrow. Do not argue.",
+                    "~He sets his shield down by the doorway, upright, the way you would leave it if you meant to stay a while.",
                     "N:I have been meaning to tell you something. I have rehearsed it. A knight should not need to rehearse. I did anyway.",
                     "S:When the Crown took my homeland, I swore an oath on the ruins of my chapel. To protect what was left. To never kneel to a false lord.",
-                    "S:Then Lord Cacamatl of Tetzcatlan summoned me and bound me, and made me break that oath every day. I thought I was finished as a knight.",
+                    "S:Then Lord Cacamatl of Tetzcatlan summoned me and bound me, and made me break that oath every day. When you freed me, Aldent took me and did it again. I thought I was finished as a knight.",
                     "~He crosses to the window and looks out at the temple, its torches burning across the lake.",
-                    "N:You freed me. But more than that, you gave me something worth swearing to again.",
+                    "N:You freed me. Twice. But more than that, you gave me something worth swearing to again.",
+                    "N:Tochin kept my plume through all of it. A shield-bearer before he was ever mine.",
                     "~He kneels, slowly, on one knee, and lays his sword flat on the floor before you.",
                     "S:Weaver. I have no chapel and no king. But I have you. If you will accept it, my sword and my shield are yours.",
                     "S:Not because you summoned me. Because you are worth protecting.",
                     "~When he rises, his eyes are bright, and he looks away quickly.",
                     "E:Forgive me. Old knights are not meant to weep. It must be the dust.",
-                    "H:Now. The latch. I will fix it tonight after all. I find I cannot leave you with a loose latch.") },
+                    "H:Now. The cord. I will re-tie it tonight after all. I find I cannot leave you with a fraying cord.") },
             };
 
             // Elden (owner, 26 Dec): a native tlamatini, teacher of the calmecac; rewritten for Aztec teaching (painted books, practice boards, the house of song)
@@ -4995,7 +4996,7 @@ namespace Aetherweave
         /// <summary>The stage that frees Bartholomew. REMINDER (owner, 24 Dec): Act 1 is gaining stages before the party leaves
         /// the city, so this is no longer 1-6 once the new stages go in: set it to the stage that frees him when that
         /// mission is written. Pip's scenes and lines that name Bartholomew wait for it too (LodgeLines.Gate).</summary>
-        public const string BartholomewFreed = "3-8";   // the new campaign (25 Dec): 3-8, the Bartholomew boss in Tetzcatlan
+        public const string BartholomewFreed = "11-30";   // owner, 26 Dec: he fades when freed in 3-8 and again in 11-29, so his lodge waits for Act 2 (after 11-30); was "3-8"   // the new campaign (25 Dec): 3-8, the Bartholomew boss in Tetzcatlan
 
         /// <summary>The stage of the Tlaxcatlan feast, where Bram and Durgan first meet (owner, 24 Dec). REMINDER: a placeholder
         /// until Act 1 is renumbered; set it to the feast's stage then. Their Lodge scenes and lines about each other wait for it.</summary>
@@ -5008,6 +5009,7 @@ namespace Aetherweave
         {
             switch (hero + "/" + outing)
             {
+                case "bartholomew/bart_workshop": case "bartholomew/tavern": case "bartholomew/canoe": case "bartholomew/ball":
                 case "bartholomew/stars": case "bartholomew/bath": case "bartholomew/room": return BartholomewFreed;
                 // owner, 24 Dec: Pip meets Bartholomew only when he is freed, so the Pip scenes that speak of him wait too
                 case "pip/tavern": case "pip/stars": return BartholomewFreed;

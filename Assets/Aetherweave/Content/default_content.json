@@ -7774,17 +7774,17 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Bartholomew kneels before a roofless chapel overgrown with thorns."
+     "text": "Bartholomew kneels before a small heap of stones he has piled at the jungle's edge, thorny vines already climbing it."
     },
     {
      "kind": "Say",
      "speaker": "bartholomew",
-     "text": "This is where my order fell. I was the only one who walked out."
+     "text": "I built this for my chapel. The real one stands roofless across the Ashen Sea, where my order fell. I was the only one who walked out."
     },
     {
      "kind": "Say",
      "speaker": "bartholomew",
-     "text": "I swore an oath here. To protect what remains, and to find who burned it."
+     "text": "I swore an oath there. To protect what remains, and to find who burned it."
     },
     {
      "kind": "Choice",
@@ -7804,7 +7804,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He sets a single white flower on the altar stone."
+     "text": "He sets a single white flower on the top stone."
     },
     {
      "kind": "Say",
@@ -7891,7 +7891,7 @@
      "choices": [
       {
        "text": "Then why do you fight?",
-       "reply": "For this party. For tomorrow. For you. A knight may choose a better oath."
+       "reply": "For this crew. For tomorrow. For you. A knight may choose a better oath."
       },
       {
        "text": "Is that a betrayal of your order?",
