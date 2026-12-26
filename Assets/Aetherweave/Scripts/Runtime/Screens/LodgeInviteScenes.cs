@@ -4174,7 +4174,7 @@ namespace Aetherweave
             d["lanu"] = new Dictionary<string, HangLine[]>
             {
                 { "lanu_garden", Sc("lanu",   // owner-approved 23 Dec ("Lanu's bond scenes: draft for approval")
-                    "~The palace garden is dark and still. Under the trees, something grey hangs upside down from a branch by its tail.",
+                    "~The far corner of the palace garden is dark and still. The gardeners gave this corner up years ago. Lanu didn't. Under the trees, something grey hangs upside down from a branch by its tail.",
                     "A:...You found me. Who told you? Nobody tells. Go away.",
                     "~He doesn't move. After a while he lets go, drops to the grass and wraps his tail around his feet.",
                     "N:Fine. Stay. Don't talk loudly. Don't stare. And don't step there. Or there.",
@@ -4194,7 +4194,7 @@ namespace Aetherweave
                 { "tavern", Sc("lanu",
                     "~Lanu sits in the darkest corner of the tavern, hunched over a bowl of overripe fruit with his back to the room.",
                     "A:Too loud. Too bright. Too many faces. Why do people come here?",
-                    "~Nsaku sets a mug of nectar in front of him without being asked. Lanu stares at it.",
+                    "~The tavern keeper sets a mug of nectar in front of him without being asked. Lanu stares at it.",
                     "C:...He knows my drink. Why does he know my drink? I've been here twice.",
                     "~A loud laugh bursts from the next table. Lanu goes rigid, his eyes roll back, and he keels over sideways onto the bench.",
                     "~A moment later he sits up again, smoothing his fur as if nothing had happened.",
@@ -4228,9 +4228,9 @@ namespace Aetherweave
                     "H:It's a stupid game. I'm terrible at it. Throw it again.",
                     "~A ball comes in fast. At the last moment he flinches, goes stiff and falls flat on his back on the court.",
                     "E:...I'm fine. I'm alive. Unfortunately. Stop laughing. ...All right, it was funny.",
-                    "N:Once more. Then shade. I'm turning into a dried fig.") },
+                    "N:Once more. Then shade. I'm turning into a dried chilli.") },
                 { "stars", Sc("lanu",
-                    "~Lanu hangs by his tail from the edge of the roof, upside down, looking at the stars.",
+                    "~Lanu hangs by his tail from the lookout's parapet, upside down, looking at the stars.",
                     "N:It's better this way. Try it. ...No. Don't. You'll fall. You haven't got the tail for it.",
                     "~You lie on your back instead. He stays upside down beside you, swaying gently.",
                     "S:My mother carried all of us on her back. Eleven of us. I was the smallest, so I held on at the very top, by her neck.",
@@ -4247,7 +4247,7 @@ namespace Aetherweave
                     "U:Oh. It's warm. Like a hollow in the sun. I hate that I like this.",
                     "~His fur slicks flat, and without it he looks half his size: thin and pale, all ears and tail.",
                     "E:Don't stare. ...You're not staring. Fine.",
-                    "N:People think opossums are dirty. We clean ourselves all the time. Like cats. More than cats.",
+                    "N:People think opossums are dirty. We clean ourselves all the time. More than you do. Probably.",
                     "S:Children in the village used to throw stones at my tree. \"The rot-thing lives there.\" Because fruit goes soft when I'm near.",
                     "N:It's not a curse. Things just ripen faster around me. I don't know why. I've stopped asking.",
                     "H:Here, nothing ripens around you. You just get warm. That's better.") },
