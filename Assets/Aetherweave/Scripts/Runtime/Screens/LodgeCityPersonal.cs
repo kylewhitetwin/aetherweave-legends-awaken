@@ -570,6 +570,44 @@ namespace Aetherweave
             Merge(s);
         }
 
+        // ---------- Ollin's steward's room (owner, 26 Dec): the upper floor beside the guest loft, through the wall from your room ----------
+
+        const float OSx0 = 7f, OSx1 = 13f, OSz0 = 23.2f, OSz1 = 32f, OSh = 4f;
+
+        static bool InOllinRoom(Vector3 p) { return p.x > OSx0 - 0.4f && p.x < OSx1 && p.z > OSz0 && p.z < OSz1 && p.y > Upper - 0.6f && p.y < Upper + OSh; }
+
+        void BuildOllinRoom(Transform root)
+        {
+            var s = Holder(root, "OllinRoom");
+            float y = Upper;
+            var cream = Lit(CityTex.Cloth(), C(236, 224, 196));
+            var green = Lit(CityTex.Cloth(), C(60, 130, 95));
+            Block("OSFloor", Lit(CityTex.Wood(), new Color(0.74f, 0.54f, 0.38f)), s, OSx0, OSx1, y, y + 0.03f, OSz0, OSz1, 2f, false);
+            // a sleeping mat along the north wall, its blanket folded into a perfect square
+            Block("OSMat", cream, s, 10.2f, 12.8f, y, y + 0.12f, 30.2f, 31.8f, 1f, false);
+            Block("OSBlanket", green, s, 12.0f, 12.7f, y + 0.12f, y + 0.3f, 30.4f, 31.1f, 1f, false);
+            LookAt("Look at the sleeping mat", new Vector3(11.4f, y, 29.6f), "A thin mat with a blanket folded into a perfect square on the end. It doesn't look slept on. It looks folded on.");
+            // shelves of folded linen on the east wall
+            Block("OSShelves", mWood, s, 12.5f, 12.95f, y, y + 2.4f, 24f, 28.6f, 1f);
+            for (int r = 0; r < 3; r++)
+                for (int k = 0; k < 4; k++)
+                    Block("OSLinen", k % 2 == 0 ? cream : green, s, 12.55f, 12.9f, y + 0.25f + r * 0.75f, y + 0.6f + r * 0.75f, 24.2f + k * 1.1f, 25.1f + k * 1.1f, 1f, false);
+            LookAt("Look at the linen shelves", new Vector3(11.8f, y, 26.3f), "Sheets, towels and spare blankets, folded and stacked by size. One shelf is labelled, in tidy glyphs: THE GUEST LOFT.");
+            // his mother's shawl on a peg by the door
+            Block("OSPeg", mWood, s, OSx0 + 0.02f, OSx0 + 0.15f, y + 1.9f, y + 2.0f, 26.9f, 27.1f, 1f, false);
+            var shawl = Piece("OSShawl", Meshes.Quad(0.6f, 1.1f, 0f), Lit(CityTex.Cloth(), C(170, 70, 60)), s);
+            shawl.transform.position = new Vector3(OSx0 + 0.05f, y + 1.35f, 27f); shawl.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
+            LookAt("Look at the shawl", new Vector3(7.9f, y, 26.6f), "A red shawl, worn soft. His mother's. She left it here \"by accident\". It's been here a year.");
+            // the tally board of the palace stores, and a low lamp
+            var board = Piece("OSTally", Meshes.Quad(1.2f, 0.8f, 0f), Lit(null, C(120, 92, 62)), s);
+            board.transform.position = new Vector3(10f, y + 1.6f, OSz0 + 0.02f);
+            LookAt("Look at the tally board", new Vector3(10f, y, 24.2f), "Grain, beans, squash, cacao, oil, wicks: rows of neat marks. Next to \"lamp oil\" someone has pressed the mark so hard it went through.");
+            Block("OSLampStand", mWood, s, 8.2f, 8.7f, y, y + 0.7f, 30.9f, 31.4f, 1f);
+            Torch(s, new Vector3(8.45f, y + 0.9f, 31.15f), 6f, 0.3f);
+            Round("OSJar", Lit(null, C(176, 112, 76)), s, new Vector3(9.4f, y, 31.4f), 0.2f, 0.42f, 12, 1f, false);
+            LookAt("Look at the jar", new Vector3(9.4f, y, 30.6f), "A clay jar like the one by your door, but empty. A spare, in case. He hasn't needed it. He keeps it anyway.");
+        }
+
         // ---------- Tlachi's warden's room (owner's choices, 20 Dec): the gatehouse's ground floor, made bigger for it
         // (LodgeCityPlaces.Gatehouse). The ledger, his family's warden gear, his canoe-cup keepsakes and his watch
         // comforts. He's there at dusk, 17:00 to 19:59, closing up the gate. Lines approved 20 Dec. ----------

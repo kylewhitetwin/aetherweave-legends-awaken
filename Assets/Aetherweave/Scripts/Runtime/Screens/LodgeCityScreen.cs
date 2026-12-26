@@ -304,6 +304,7 @@ namespace Aetherweave
             BuildCourtyard(root);
             BuildPalace(root);
             BuildRoom(root);
+            BuildOllinRoom(root);
             BuildBeyond(root);
             BuildDecor(root);
             BuildBoards(root);
@@ -777,7 +778,15 @@ namespace Aetherweave
             Block("GroundFloorW", mStone, pal, -24f, -9f, 0f, Upper, 22f, 36f, 3f);   // the middle is the throne hall (LodgeCityPlaces)
             Block("GroundFloorE", mStone, pal, 9f, 24f, 0f, Upper, 22f, 36f, 3f);
             Block("UpperWest", mPlaster, pal, -24f, -6.6f, Upper, 12f, 22f, 36f, 3f);
-            Block("UpperEast", mPlaster, pal, 6.6f, 24f, Upper, 12f, 22f, 36f, 3f);
+            // the upper floor east of your room, hollowed for Ollin's steward's room (owner, 26 Dec): x 7..13, z 23.2..32,
+            // through the wall from yours, with a doorway between at z 27.9..29.3 (LodgeCityPersonal.BuildOllinRoom)
+            Block("UpperEastFront", mPlaster, pal, 6.6f, 24f, Upper, 12f, 22f, OSz0, 3f);
+            Block("UpperEastBack", mPlaster, pal, 6.6f, 24f, Upper, 12f, OSz1, 36f, 3f);
+            Block("UpperEastEnd", mPlaster, pal, OSx1, 24f, Upper, 12f, OSz0, OSz1, 3f);
+            Block("StewardCeiling", mPlaster, pal, 6.6f, OSx1, Upper + OSh, 12f, OSz0, OSz1, 3f);
+            Block("StewardWallS", mPlaster, pal, 6.6f, OSx0, Upper, Upper + OSh, OSz0, 27.9f, 2f);
+            Block("StewardWallN", mPlaster, pal, 6.6f, OSx0, Upper, Upper + OSh, 29.3f, OSz1, 2f);
+            Block("StewardLintel", mPlaster, pal, 6.6f, OSx0, Upper + 2.7f, Upper + OSh, 27.9f, 29.3f, 1f);
             Block("UpperBack", mPlaster, pal, -6.6f, 6.6f, Upper, 12f, 32.6f, 36f, 3f);
             // the front wall of your room, with a doorway onto the terrace
             Block("FrontL", mPlaster, pal, -6.6f, -1.4f, Upper, 12f, 22f, 22.6f, 2f);
@@ -3422,6 +3431,7 @@ namespace Aetherweave
                       : s.c.id == "pip" && InPipLoft(s.root.position) ? LodgeLines.PipLoft
                       : s.c.id == "bram" && InBramYard(s.root.position) ? LodgeLines.BramYard
                       : s.c.id == "hector" && InHectorRoom(s.root.position) ? LodgeLines.HectorRoom
+                      : s.c.id == "ollin" && InOllinRoom(s.root.position) ? LodgeLines.OllinRoom
                       : s.c.id == "rowan" && InLindenGarden(s.root.position) ? LodgeLines.LindenGarden
                       : s.c.id == "ozric" && InOzricHome(s.root.position) ? LodgeLines.OzricHome
                       : s.c.id == "toma" && InTomaWorkshop(s.root.position) ? LodgeLines.TomaWorkshop

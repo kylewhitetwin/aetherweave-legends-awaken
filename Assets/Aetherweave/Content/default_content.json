@@ -10264,6 +10264,153 @@
    ]
   },
   {
+   "id": "ollin_ep1",
+   "owner": "ollin",
+   "episode": 0,
+   "title": "The Guest Loft",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Ollin is on his knees in the guest loft at dawn, smoothing a sleeping mat that's already flat."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "You're up. Did the mat lump? It lumped. I knew it lumped."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "Nobody's slept up here since before I was born. I aired it for three days and it still smells of cedar and mice."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "ollin",
+     "text": "",
+     "choices": [
+      {
+       "text": "It's the best bed I've had.",
+       "reply": "...Really? Then I'll make it the same way every day. Exactly the same."
+      },
+      {
+       "text": "You don't have to fuss.",
+       "reply": "I do, though. If I stop fussing, I start worrying. Fussing is better."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He folds your blanket into a perfect square and sets a cup of water by the door."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "Breakfast is in the kitchens. Tell them Ollin sent you, and they'll give you the warm ones."
+    }
+   ]
+  },
+  {
+   "id": "ollin_ep2",
+   "owner": "ollin",
+   "episode": 1,
+   "title": "Counted Twice",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Night in the palace storeroom. Packs for the road lie open across the floor. Ollin kneels among them, touching each one."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "Maize cakes, twelve. Wicks, four. Flints, two. Spare sandals, two pairs. Tezca's, a third pair. He loses them."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "I count when I'm frightened. Grain, steps, people. If the number's right, nobody's missing."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "ollin",
+     "text": "",
+     "choices": [
+      {
+       "text": "Count me too.",
+       "reply": "One Weaver. ...There. You're counted. That helps, actually."
+      },
+      {
+       "text": "What number are we at?",
+       "reply": "Everyone. All of you. I counted twice."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He tucks a spare blanket into the top of Tezca's pack, then takes it out, then tucks it in again."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "Go to bed. I'll count these once more. Then once more after that."
+    }
+   ]
+  },
+  {
+   "id": "ollin_ep3",
+   "owner": "ollin",
+   "episode": 2,
+   "title": "First Rain",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Ollin carries a small clay jar sealed with wax up to the guest loft, holding it like an egg."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "My mother filled this with the first rain. It fell the week Tezca was born. The handmaids say first rain keeps a house safe."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "Lady Citlali kept one by her door. After she died, my mother kept filling it, every spring. Now I do."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "ollin",
+     "text": "",
+     "choices": [
+      {
+       "text": "Why bring it to me?",
+       "reply": "Because the guest loft is part of the house now. So are you."
+      },
+      {
+       "text": "Does it work?",
+       "reply": "The house is still standing. So is Tezca. I'm not taking any chances."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He sets the jar by your door and turns it so the seal faces the light. Then he turns it back."
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "Don't drink it. I mean it. If you're thirsty, I'll bring you water. Ordinary water. Lots."
+    }
+   ]
+  },
+  {
    "id": "reyn_ep1",
    "owner": "reyn",
    "episode": 0,

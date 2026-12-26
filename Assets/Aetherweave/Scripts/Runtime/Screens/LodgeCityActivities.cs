@@ -70,6 +70,7 @@ namespace Aetherweave
             if (BathSpot(id, out sp)) return true;   // his bath visit today (LodgeCityBaths)
             int hour = DateTime.Now.Hour;
             // Marrek at home in the morning (8:00 to 10:59); Finn fishing off the end of the dock (5:00 to 8:59)
+            if (id == "ollin" && HeroCityHours.IsOut(id)) { sp = new SpotDef(10.4f, Upper, 27.6f, 270f, 0.4f); return true; }   // his steward's room
             if (id == "marrek" && HeroCityHours.IsOut(id)) { sp = new SpotDef(74.6f, 0f, 97.4f, 180f, 0.4f); return true; }
             if (id == "finn" && HeroCityHours.IsOut(id)) { sp = new SpotDef(99.5f, 0f, 162.6f - NorthCut, 0f, 0.2f); return true; }
             // Garrick at his forge late in the evening (20:00 to 22:59); Durgan lifting stones in the Carving Yard (13:00 to 15:59)

@@ -132,6 +132,9 @@ namespace Aetherweave
             // owner, 26 Dec: Tlachi's final scene, at sundown at the West Gate, after the warden's ledger (its opening follows your reason there)
             new Outing { id = "hector_final1", name = "Gate at sundown", place = "The West Gate", bondNeeded = 5, duskOnly = true, you = new Vector3(-135.4f, 0f, -13.4f), youFace = 221f, him = new Vector3(-136.8f, 0f, -15.0f), hisFace = 41f },
             new Outing { id = "hector_final2", name = "Gate at sundown", place = "The West Gate", bondNeeded = 5, duskOnly = true, you = new Vector3(-135.4f, 0f, -13.4f), youFace = 221f, him = new Vector3(-136.8f, 0f, -15.0f), hisFace = 41f },
+            // owner, 26 Dec: Ollin's final scene, at dawn in the palace kitchens, after your room (its middle follows your choice there)
+            new Outing { id = "ollin_final1", name = "The good bowl", place = "The Palace Kitchens", bondNeeded = 5, dawnOnly = true, you = new Vector3(-26.0f, 0f, 44.6f), youFace = 300f, him = new Vector3(-27.4f, 0f, 45.4f), hisFace = 120f },
+            new Outing { id = "ollin_final2", name = "The good bowl", place = "The Palace Kitchens", bondNeeded = 5, dawnOnly = true, you = new Vector3(-26.0f, 0f, 44.6f), youFace = 300f, him = new Vector3(-27.4f, 0f, 45.4f), hisFace = 120f },
             new Outing { id = "reyn_final1", name = "Just sand", place = "Reyn's Camp", bondNeeded = 5, nightOnly = true, you = new Vector3(-73.4f, 0f, -38.6f), youFace = 120f, him = new Vector3(-70.8f, 0f, -39.2f), hisFace = -70f },
             new Outing { id = "reyn_final2", name = "Just sand", place = "Reyn's Camp", bondNeeded = 5, nightOnly = true, you = new Vector3(-73.4f, 0f, -38.6f), youFace = 120f, him = new Vector3(-70.8f, 0f, -39.2f), hisFace = -70f },
             new Outing { id = "tezca_father1", name = "What Father remembers", place = "Palace Garden", bondNeeded = 5, nightOnly = true, you = new Vector3(-12f, 0f, 2.6f), youFace = 0f, him = new Vector3(-10.6f, 0f, 3.1f), hisFace = -110f },
@@ -166,6 +169,9 @@ namespace Aetherweave
                 // owner, 26 Dec: Tlachi's final scene opens after the warden's ledger; it follows your reason there
                 case "hector_final1": return !(SceneSeen("hector", "fav_hector") && SceneChoice("hector", "fav_hector") == 1);
                 case "hector_final2": return !(SceneSeen("hector", "fav_hector") && SceneChoice("hector", "fav_hector") == 2);
+                // owner, 26 Dec: Ollin's final scene opens after your room; its middle follows your choice there
+                case "ollin_final1": return !(SceneSeen("ollin", "room") && SceneChoice("ollin", "room") == 1);
+                case "ollin_final2": return !(SceneSeen("ollin", "room") && SceneChoice("ollin", "room") == 2);
                 case "reyn_final1": return !(SceneSeen("reyn", "room") && SceneChoice("reyn", "room") == 1);
                 case "reyn_final2": return !(SceneSeen("reyn", "room") && SceneChoice("reyn", "room") == 2);
                 case "tezca_father1": return !(SceneSeen("tezca", "tezca_shrine") && SceneChoice("tezca", "tezca_shrine") == 1);

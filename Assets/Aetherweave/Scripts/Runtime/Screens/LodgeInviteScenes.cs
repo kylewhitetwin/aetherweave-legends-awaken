@@ -3057,6 +3057,117 @@ namespace Aetherweave
                     "H:Best call anybody ever made for me, Weaver. Thanks.") },
             };
 
+            // Ollin (owner-approved 26 Dec, continuity review): the full set; his mother Necahual speaks as @Necahual|
+            d["ollin"] = new Dictionary<string, HangLine[]>
+            {
+                { "bath", Sc("ollin",   // bond 3
+                    "~The Great Bathhouse, late afternoon. Steam curls off the hot pool. Ollin sits on the very edge with a stack of folded towels beside him: feet in the water, the rest of him very much not.",
+                    "E:I brought towels. The bathhouse has towels. I know. I brought them anyway.",
+                    "N:My mother says I've never had a bath I didn't spend folding something.",
+                    "~You point at the water.",
+                    "U:I'm an axolotl, Weaver. I can't just sit in warm water. It's... very nice. That's the problem.",
+                    "~He slides in up to his chin. His gills flutter. His whole face goes soft.",
+                    "H:Oh. Oh, no. I'm never getting up.",
+                    "N:When we were small, Tezca used to hide in the laundry baskets. I've been checking laundry baskets ever since. Even now.",
+                    "?Ask him?|When did you last have a day off?|Tell me about your mother.",
+                    "1>S:A day off. ...I had an afternoon once. Three summers ago. Tezca fell out of a tree in it.",
+                    "1>H:So, no. But this is an hour. I'll take an hour.",
+                    "2>H:Necahual. She was Lady Citlali's handmaid, then Tezca's nurse, and now she runs the palace kitchens and everyone in them.",
+                    "2>E:Including me.",
+                    "~The steam rises. Somewhere outside, a bell. Ollin doesn't move.",
+                    "E:If anyone asks, I was counting the towels.") },
+                { "room", Sc("ollin",   // bond 5; waits for 2-1 (it speaks of the crew)
+                    "~Late at night. A soft knock on the wall from next door, then your door opens a crack and Ollin's face appears over a low lamp.",
+                    "U:Sorry. I saw your lamp still burning. It's very late. Are you ill? You're not ill. Good.",
+                    "~He comes in anyway, trims your lamp, refills your water and straightens the blanket at the end of the bed. Then he stands there with nothing left to fix.",
+                    "S:I can't sleep either. I never can, the nights before the council meets. Or the nights after. Or most nights.",
+                    "~You make room on the bench under the window. He sits very straight, the lamp in his lap.",
+                    "N:The guest loft was empty my whole life. My mother used to say it was waiting for someone. I thought she meant a lord from the coast, or a merchant with a parrot.",
+                    "H:Not someone out of the wheel. Nobody plans the linens for that.",
+                    "N:When Tezca turned the wheel, I was folding sheets in the corridor. I heard the sound and I thought, he's done something.",
+                    "S:I didn't think, someone's coming. Nobody thinks that. And then there you were, and you needed a bed.",
+                    "N:That's what I'm for, Weaver. Tezca has his father. The crew has Tlachi out in front. I'm the one who makes sure there's somewhere to come back to.",
+                    "~The lamp gutters. He shields it with his palm without looking.",
+                    "?You say?|Tonight I'll keep watch. You sleep.|Then tell me a story, and stay till it's done.",
+                    "1>U:You... keep watch? Over me?",
+                    "1>~He opens his mouth to argue. Then he sets the lamp down, lies back on the bench, and is asleep almost at once, still holding the edge of your blanket.",
+                    "2>H:A story. Yes. I can do that. That one I can do.",
+                    "2>~He tells you the one about the first rain and the lady who kept a jar by her door. Halfway through, his voice slows. He finishes it anyway. Then he says goodnight, goes next door, and knocks twice on the wall: all's well.") },
+                { "ollin_final1", Sc("ollin",   // his final scene, after your room: you kept watch
+                    "~The palace kitchens at dawn. Fires lit, maize grinding, a dozen cooks and nobody idle. At the centre of it all, an older axolotl in a stained apron sees you in the doorway and points a wooden spoon at you.",
+                    "@Necahual|S:You. The Weaver. Sit.",
+                    "~You sit. A bowl of atole appears in front of you.",
+                    "@Necahual|N:My son talks about you. He thinks I don't notice. He folds things louder when he's worried, and lately the whole palace is folded.",
+                    "@Necahual|N:He slept last night. Right through, on your bench, with his mouth open. I came to fetch him for the ovens and I didn't have the heart.",
+                    "@Necahual|D:The first night he's slept right through since he was three. Since my lady died and we moved into the prince's rooms.",
+                    "~Ollin comes in through the back door with an armful of linens, sees you, sees his mother, and nearly drops all of it.",
+                    "U:Mother! You didn't... Weaver, she didn't... Mother, what did you say?",
+                    "@Necahual|N:Nothing. Eat your atole.",
+                    "~She ladles him a bowl too and sits him down beside you. Ollin looks at it as if he's forgotten what it's for.",
+                    "@Necahual|H:You look after everyone, little one. Somebody had to look after you. I'm glad it's someone who comes back.",
+                    "E:...Mother.",
+                    "~She goes back to her ovens. Ollin eats in silence. Then, very quietly:",
+                    "H:She likes you. She gave you the good bowl.") },
+                { "ollin_final2", Sc("ollin",   // his final scene, after your room: he told you a story
+                    "~The palace kitchens at dawn. Fires lit, maize grinding, a dozen cooks and nobody idle. At the centre of it all, an older axolotl in a stained apron sees you in the doorway and points a wooden spoon at you.",
+                    "@Necahual|S:You. The Weaver. Sit.",
+                    "~You sit. A bowl of atole appears in front of you.",
+                    "@Necahual|N:My son talks about you. He thinks I don't notice. He folds things louder when he's worried, and lately the whole palace is folded.",
+                    "@Necahual|H:He told you the rain story. I can tell. You've got the look.",
+                    "@Necahual|N:That was my lady's story. Citlali told it to me, I told it to my boy, and now he's told it to you. That's how a story stays alive.",
+                    "~Ollin comes in through the back door with an armful of linens, sees you, sees his mother, and nearly drops all of it.",
+                    "U:Mother! You didn't... Weaver, she didn't... Mother, what did you say?",
+                    "@Necahual|N:Nothing. Eat your atole.",
+                    "~She ladles him a bowl too and sits him down beside you. Ollin looks at it as if he's forgotten what it's for.",
+                    "@Necahual|H:You look after everyone, little one. Somebody had to look after you. I'm glad it's someone who comes back.",
+                    "E:...Mother.",
+                    "~She goes back to her ovens. Ollin eats in silence. Then, very quietly:",
+                    "H:She likes you. She gave you the good bowl.") },
+                { "tavern", Sc("ollin",
+                    "~The tavern is loud and smoky. Ollin stops just inside the door with his hands clasped, as if waiting to be told where to stand.",
+                    "N:I've never been in here. I've sent people in here. To fetch other people out.",
+                    "~Bram waves from the corner. Ollin waves back, very small.",
+                    "@bram|H:Steward! You came! Sit, sit. First cup's on me.",
+                    "U:Water, please. ...Is there water? There must be water.",
+                    "~There is. It comes in a cup with a chip in it. Ollin turns the chip away from you before he drinks.",
+                    "N:Bram owes the palace eleven cups, four stools and a door. I don't mention it. He knows I know.",
+                    "@bram|H:Twelve cups.",
+                    "S:Twelve cups.",
+                    "~By the end of the evening he's laughing at Bram's stories, still on water, and has quietly wiped every table near you.",
+                    "H:Thank you for bringing me. I didn't know I could just... be here. Not fetching anyone.") },
+                { "canoe", Sc("ollin",
+                    "~The canoe glides between the chinampas. Ollin paddles in short, careful strokes and keeps glancing at the water.",
+                    "U:Don't lean. I can't swim. ...I can swim. I'm an axolotl. I just don't like to.",
+                    "~Something small and pink blinks up at you from the canal weeds.",
+                    "A:Don't look at it. Don't. That's a wild one. They're very rude. They think palace axolotls have gone soft.",
+                    "E:They're right. I have a bed.",
+                    "~He names each field as you pass: whose maize, whose beans, whose squash goes to the palace kitchens.",
+                    "N:That's old Tenoch's. Bad knee, best beans. That's the widow Yoatzin's. That one floods every spring and they plant it anyway.",
+                    "N:Every bowl in the palace starts out here. My mother made me row out with her when I was small, so I'd never forget it.",
+                    "~At the end of the reach he lifts the paddle and lets the canoe drift.",
+                    "H:Out here, nobody needs anything from me for a whole hour. It's terrible. ...I like it.") },
+                { "ball", Sc("ollin",
+                    "~Ollin stands at the edge of the ball court, holding everyone's water jars.",
+                    "N:I'll keep score. Somebody has to keep score.",
+                    "~You hand the jars to a passing boy and push Ollin onto the court.",
+                    "U:I don't... Weaver, I don't play. I'm a steward. Stewards fetch the ball.",
+                    "~He doesn't play. He stands in front of the ring. Every time you send the ball toward it, it bounces off him: his hip, his shoulder, once his face.",
+                    "E:Sorry! Sorry! I didn't mean to! I just stood here!",
+                    "~Point after point. He never scores. You never score either.",
+                    "H:...Is this what Tlachi feels like? Standing in front of things? It's nice. Nobody gets past.",
+                    "~The match ends nothing to nothing. Ollin collects the jars and hands you yours first.",
+                    "H:A draw. Drink some water. Both of us.") },
+                { "stars", Sc("ollin",
+                    "~The gatehouse lookout at night. Ollin has brought two cushions, a blanket and a pot of warm atole up the stair, and he's apologising for the cushions.",
+                    "E:They're the old ones. The good ones are in the guest loft. Which is your loft. So they're your cushions. Sit on your cushion.",
+                    "~You lie back. The sky over the lake is thick with stars.",
+                    "N:My mother taught me their names. Not the priests' names. The kitchen names. That's the Ladle. That's the Lost Sandal. That's the Grinding Stone.",
+                    "~He points, hesitates, and points again, lower, at a small bright star over the western hill.",
+                    "S:My mother calls that one the Lady's Lamp. Lady Citlali's. Citlali means star. Did you know? My mother says she's been keeping a lamp lit for Tezca since the night she died.",
+                    "N:Tezca doesn't know which one it is. He's never asked. My mother says when he asks, I'm to show him. Not before.",
+                    "H:I check she's there every night. ...Of course I do. I count everything.",
+                    "~You stay until the atole is cold. Ollin counts the stars out loud, very softly, and doesn't get to the end.") },
+            };
             d["hector"] = new Dictionary<string, HangLine[]>
             {
                 { "hector_final1", Sc("hector",   // owner-approved 26 Dec ("Gate at sundown"): his final scene, after the warden's ledger; it follows your reason there
@@ -4766,6 +4877,7 @@ namespace Aetherweave
                 case "griff/bath": case "griff/room": return LoreReview;
                 case "marrek/bath": case "marrek/room": return "6-18";
                 case "reyn/canoe": return "1-2";
+                case "ollin/room": return "2-1";   // owner, 26 Dec: it speaks of the crew
                 case "hector/hector_watch": return "2-11";   // owner, 26 Dec: it speaks of the steel soldiers, first met at 2-11
                 case "reyn/room": return "3-16";   // owner, 26 Dec: it names Cacamatl, exposed in Chapter III
                 // owner, 25 Dec: Aurelian's stargazing (Tezca in exile) waits for Act 2; his room (Tezca crowned) for the end of Act 2
@@ -4777,6 +4889,6 @@ namespace Aetherweave
 
         /// <summary>Heroes whose invitation scenes the owner has approved.</summary>
         /// (A plain list, not a static field read in an initializer: those run in no fixed order across files.)
-        static string[] ApprovedHeroes { get { return new[] { "tezca", "toma", "kael", "rowan", "pip", "bartholomew", "elden", "durgan", "hildergrant", "caelum", "aurelian", "vesper", "lucien", "noct", "ishan", "griff", "marrek", "thane", "lumen", "garrick", "reyn", "kesh", "bram", "hector", "finn", "jasper", "ozric", "corin", "tzayul", "tavi", "renzo", "nilo", "breno", "lanu", "pizo", "kemmet", "xico", "ari", "cuica" }; } }   // batches 1 to 7, approved 20 Dec 2026; Tzayul's first scene 23 Dec
+        static string[] ApprovedHeroes { get { return new[] { "tezca", "toma", "kael", "rowan", "pip", "bartholomew", "elden", "durgan", "hildergrant", "caelum", "aurelian", "vesper", "lucien", "noct", "ishan", "griff", "marrek", "thane", "lumen", "garrick", "reyn", "kesh", "bram", "hector", "finn", "jasper", "ozric", "corin", "tzayul", "tavi", "renzo", "nilo", "breno", "lanu", "pizo", "kemmet", "xico", "ari", "cuica", "ollin" }; } }   // batches 1 to 7, approved 20 Dec 2026; Tzayul's first scene 23 Dec
     }
 }

@@ -78,6 +78,15 @@ namespace Aetherweave
             L(Emotion.Embarrassed, "The cup? Junior canoe. Last summer. Father doesn't know. ...You didn't hear that."),
         };
 
+        /// <summary>Ollin's lines in his steward's room beside the guest loft. Approved by the owner 26 Dec.</summary>
+        [NoAutoStaticsCleanup] public static readonly Line[] OllinRoom =
+        {
+            L(Emotion.Happy, "The guest loft is next door. If you knock on the wall, I'll come. Even if it's late. Especially if it's late."),
+            L(Emotion.Embarrassed, "Everything in this room is folded. I'm sorry. It calms me."),
+            L(Emotion.Neutral, "My mother's shawl. She left it here \"by accident\". She does that."),
+            L(Emotion.Serious, "Forty-two jars in the palace store. I counted them before bed. And after."),
+        };
+
         /// <summary>Linden's lines in his herb garden (early morning). Approved by the owner 20 Dec.</summary>
         [NoAutoStaticsCleanup] public static readonly Line[] LindenGarden =
         {
@@ -112,6 +121,7 @@ namespace Aetherweave
             { "toma", new[] { "Oh! A lucky bounce. I'll take it.", "Beautiful hit! Like a lantern going up.", "I won! We should have a festival.", "Well played! That deserves a feast." } },
             { "bram", new[] { "Easy.", "Ha! Not bad, tiny.", "Of course I won. Tell Durgan.", "...Huh. Again. Now." } },
             { "hector", new[] { "Point. Noted.", "Noted.", "Match recorded. My win.", "Match recorded. Your win. Well played." } },
+            { "ollin", new[] { "Point to you. I'll remember it.", "Oh! Sorry! Was that mine?", "Match done. Everybody drink some water.", "You won. Well done. Water." } },
             { "reyn", new[] { "Watch the ball.", "Hm. Good eye.", "Done.", "You earned that." } },
             { "finn", new[] { "Hehe. Gotcha.", "Hey! Okay, that was good.", "Ha! I win! Teeth and all!", "Fine. FINE. You're good. Again?" } },
             { "jasper", new[] { "Saw it coming. I always do.", "Hm. Didn't read that one.", "I'll be writing about this win.", "Well played. Don't tell anyone." } },
@@ -181,6 +191,7 @@ namespace Aetherweave
         [NoAutoStaticsCleanup] public static readonly System.Collections.Generic.Dictionary<string, Line[]> Bath = new System.Collections.Generic.Dictionary<string, Line[]>
         {
             { "hildergrant", new[] { L(Emotion.Happy, "The water's warm, the company's fine, and nobody here can see my cards."), L(Emotion.Serious, "I left my good coat with the attendant. If it's gone, I'm robbing the bathhouse.") } },
+            { "ollin", new[] { L(Emotion.Embarrassed, "I brought spare towels. In case the bathhouse ran out. It didn't."), L(Emotion.Happy, "Five more minutes. Then I'll fold these.") } },
             { "bartholomew", new[] { L(Emotion.Neutral, "Armour's off for an hour. My shoulders don't know what to do with themselves."), L(Emotion.Serious, "Tochin asked if knights bathe. Of course we do. A knight smells of honour, not horse.") } },
             { "elden", new[] { L(Emotion.Happy, "I've brought a book. Yes, to the bath. The steam only curls the pages a little."), L(Emotion.Neutral, "Hot water clears the mind. Mine has many questions in it today.") } },
             { "caelum", new[] { L(Emotion.Happy, "At court we had perfumed baths. This is better. No one's listening at the door."), L(Emotion.Neutral, "Mind the robe, Weaver. It's silk. Probably.") } },
@@ -347,6 +358,10 @@ namespace Aetherweave
         // id -> { day lines, night lines }
         [NoAutoStaticsCleanup] static readonly Dictionary<string, Line[][]> All = new Dictionary<string, Line[][]>
         {
+            // ---------- the palace (owner, 26 Dec): Ollin ----------
+            { "ollin", new[] {
+                new[] { L(Emotion.Serious, "Have you eaten? You look like you haven't eaten."), L(Emotion.Confused, "Tezca's on a roof again, isn't he. I can feel it.") },
+                new[] { L(Emotion.Neutral, "I'm counting the lamps. There should be sixty."), L(Emotion.Serious, "If it rains, come inside. Please.") } } },
             // ---------- the temple ----------
             { "tezca", new[] {
                 new[] { L(Emotion.Happy, "Race you to the top! …Okay, maybe walk. These steps are taller than me."), L(Emotion.Happy, "Every sunrise, I'm the first one up here. The sun and me, we have a deal.") },
