@@ -15520,7 +15520,7 @@
        "reply": ""
       },
       {
-       "text": "(Throw the water jug.)",
+       "text": "(Shout for Hector.)",
        "reply": ""
       }
      ]
@@ -16721,6 +16721,12 @@
      "emotion": "serious"
     },
     {
+     "kind": "Say",
+     "speaker": "vesper",
+     "text": "Vesper. That's my name. ...Remember it.",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "He is gone like a shadow at noon. Pip waves at the empty air, just in case.",
@@ -17078,7 +17084,7 @@
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "He never told us his name.",
+     "text": "His name was Vesper. I'm going to remember it.",
      "choices": [],
      "emotion": "sad",
      "enter": "fade",
@@ -17087,7 +17093,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The wheel knows it. One day it can call him again. Him and your knight both.",
+     "text": "So will the wheel. One day it can call him again. Him and your knight both.",
      "choices": [],
      "name": "Itzel"
     },
