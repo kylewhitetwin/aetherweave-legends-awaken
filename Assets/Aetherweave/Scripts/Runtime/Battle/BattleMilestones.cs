@@ -20,6 +20,9 @@ namespace Aetherweave
         BattleUnit ollinMark;
 
         /// <summary>Who young Ollin's Mind the Step! shields: the ally Counted Twice marked, else the one with the lowest HP.</summary>
+        /// <summary>Suamo, The Golden Vow (milestone 1): the ally Gilded Vow shields also gets +10% DEF for 2 turns.</summary>
+        void MsGildedVow(BattleUnit u, BattleUnit on, List<BattleEvent> ev) { if (M(u, "brannoc", 1) && on != null && !on.dead) AddBuff(on, StatKind.DEF, 0.1f, ev, 2); }
+
         BattleUnit OllinGuardTarget(BattleUnit u)
         {
             if (M(u, "ollin", 2) && ollinMark != null && !ollinMark.dead) { var m = ollinMark; ollinMark = null; return m; }
@@ -52,6 +55,7 @@ namespace Aetherweave
             {
                 if (t.dead) continue;
                 if (M(t, "marrek", 2)) { GainEnergy(t, 30f); Pop(t, MilestoneBook.Of("marrek").passive, pending); }   // Hidden Cargo
+                if (M(t, "brannoc", 2)) { AddShield(t, t, t.maxHp * 0.1f, pending, null); Pop(t, MilestoneBook.Of("brannoc").passive, pending); }   // Suamo, The Golden Vow: a gold shield from the start
                 if (M(t, "kusi", 2)) { GainEnergy(t, 20f); Pop(t, MilestoneBook.Of("kusi").passive, pending); }      // Every Knot a Message
                 if (M(t, "tavi", 2)) { GainEnergy(t, 30f); Pop(t, MilestoneBook.Of("tavi").passive, pending); }       // First to the Gate
                 if (M(t, "breno", 2)) { GainEnergy(t, 20f); Pop(t, MilestoneBook.Of("breno").passive, pending); }   // Born in the Mask
@@ -236,6 +240,7 @@ namespace Aetherweave
             if (M(u, "breno", 3) && hitLog.Exists(f => f.dead && !f.isHero)) { GainEnergy(u, 25f); Pop(u, "+25 energy", ev); }   // Heads or Tails: a win pays out
             if (M(u, "nilo", 3)) foreach (var a in heroes) if (!a.dead) AddBuff(a, StatKind.ATK, 0.1f, ev, 2);   // The Noon Mural: everyone looks up
             if (M(u, "renzo", 3)) foreach (var a in heroes) if (!a.dead) GainEnergy(a, 10f);
+            if (M(u, "brannoc", 3)) CleanseWard(u, true, false, ev);   // Suamo, The Lake's Offering: the lake washes the team clean
             if (M(u, "kusi", 3)) foreach (var a in heroes) if (!a.dead) AddBuff(a, StatKind.SPD, 0.1f, ev, 2);   // The Thousand-Knot Road: the whole party runs it   // Harvest Table: everyone eats
             if (M(u, "bartholomew", 3)) { CleanseWard(u, true, false, ev); u.taunt = cfg.buffTurns + 1; u.tauntStamp = stamp; }
             if (M(u, "elden", 3))

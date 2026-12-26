@@ -496,7 +496,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var maize=Farm.Crop("maize"); var maguey=Farm.Crop("maguey");
   for(int i=0;i<Farm.PlotSlots;i++){ Farm.Plot(i).tender=""; Farm.Plot(i).crop=""; }
   Check(Farm.Yield(0,maize)==7,"level 25: maize 6 +1 rich soil = 7 with no tender ("+Farm.Yield(0,maize)+")");
-  Farm.Assign(1,"brannoc"); Check(Farm.Yield(1,maize)==10,"Brannoc on maize: 6 +1 tender +2 specialty +1 soil = 10 ("+Farm.Yield(1,maize)+")");
+  Farm.Assign(1,"brannoc"); Check(Farm.Yield(1,maize)==10,"Suamo on maize: 6 +1 tender +2 specialty +1 soil = 10 ("+Farm.Yield(1,maize)+")");
   Farm.Assign(0,"bram"); Farm.Assign(2,"durgan"); Check(Farm.Yield(1,maize)==11,"Bram next door adds Solar +1 (11) ("+Farm.Yield(1,maize)+")");
   Farm.Assign(1,"durgan"); Farm.Assign(0,"garrick"); Farm.Assign(2,"kesh"); Farm.Assign(3,"reyn");
   Check(Farm.Yield(1,maguey)==6,"stacked maguey bonuses stop at double the base ("+Farm.Yield(1,maguey)+")");
@@ -708,8 +708,8 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   foreach(var en in k1.enemies){ var l=k1.EnemyAct(en); if(l.Exists(x=>x.type==BattleEventType.Damage&&x.source==ka&&x.crit)) kcrit=true; } Check(kcrit,"Kael r1: Ember Draw's counter crits");
   var k2=B(new[]{"kael"},3,12); var kb=U(k2,"kael"); kb.energy=cfg.ultimateCost; k2.HeroAct(kb,ActionKind.Ultimate,k2.enemies[0]); Check(k2.enemies.Exists(x=>x.burnStacks>=3),"Kael r3: his ultimate leaves its target at 3 Burn stacks");
   // Brannoc
-  { var qs=B(new[]{"brannoc","durgan"},3,13); var su=U(qs,"brannoc"); var sd=U(qs,"durgan"); sd.hp=sd.maxHp*0.4f; sd.shield=0; su.shield=0; su.cooldown=0; qs.HeroAct(su,ActionKind.Skill,null); Check(sd.shield>0 && su.taunt>0,"Suamo: Gilded Vow shields the most hurt ally, and he draws the attacks"); }
-  Check(CH["brannoc"].displayName=="Suamo" && CH["brannoc"].rarity==4 && CH["brannoc"].element==Element.Tide && CH["brannoc"].Class==Role.Tank && MilestoneBook.Of("brannoc")==null,"Suamo has Brannoc's card: 4-star Tide Tank; Brannoc's milestones retired");
+  { var qs=B(new[]{"brannoc","durgan"},3,13); var su=U(qs,"brannoc"); var sd=U(qs,"durgan"); sd.hp=sd.maxHp*0.4f; sd.shield=0; su.shield=0; su.cooldown=0; qs.HeroAct(su,ActionKind.Skill,null); Check(sd.shield>0 && su.taunt>0,"Suamo: Gilded Vow shields the most hurt ally, and he draws the attacks"); Check(sd.buffs.Exists(bf=>bf.stat==StatKind.DEF && bf.value>0f),"Suamo r1: the ally Gilded Vow shields gets +10% DEF"); }
+  Check(CH["brannoc"].displayName=="Suamo" && CH["brannoc"].rarity==4 && CH["brannoc"].element==Element.Tide && CH["brannoc"].Class==Role.Tank && MilestoneBook.Of("brannoc").passive=="The Golden Vow" && HeroProfiles.Get("brannoc").age=="38","Suamo has Brannoc's card: 4-star Tide Tank with The Golden Vow and his profile");
   // Linden
   var r1=B(new[]{"rowan","noct","lumen"},3,14); var li=U(r1,"rowan"); var bk=r1.heroes.Find(x=>x.backRow&&x!=li); if(bk!=null) bk.energy=0; li.cooldown=0; r1.HeroAct(li,ActionKind.Skill,null); Check(bk==null||bk.energy>=10f,"Linden r1: Glade Song gives the back row 10 energy");
   var hurt=r1.heroes.Find(x=>x.backRow==li.backRow&&x!=li)??li; hurt.hp=hurt.maxHp*0.5f; float hb=hurt.hp; r1.current=hurt; var ts=r1.HeroAct(hurt,ActionKind.Defend,null); Check(hurt.hp>hb,"Linden r2: allies in his row heal each turn");

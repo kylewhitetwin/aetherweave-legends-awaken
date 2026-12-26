@@ -2268,22 +2268,6 @@
    "desc": "He wagered himself to buy you time, and lost."
   },
   {
-   "id": "boss_brannoc",
-   "name": "Brannoc, Threadbound",
-   "element": "verdant",
-   "hpMul": 8.5,
-   "atkMul": 1.7,
-   "defMul": 1.4,
-   "speed": 102,
-   "boss": true,
-   "tier": 10,
-   "hero": "brannoc",
-   "trait": "Harden",
-   "traitChance": 0.35,
-   "traitPower": 0.15,
-   "desc": "The Mountain's Shield, turned against the people he guards."
-  },
-  {
    "id": "boss_morrow",
    "name": "Morrow, the Moth Weaver",
    "element": "arcane",
@@ -3036,32 +3020,6 @@
    ],
    "intro": "stage_5-2",
    "outro": ""
-  },
-  {
-   "id": "5-3",
-   "name": "The Mountain Bound",
-   "chapter": 4,
-   "level": 45,
-   "power": 0.59,
-   "boss": true,
-   "waves": [
-    {
-     "enemies": [
-      "silk_sentinel",
-      "nightmaw",
-      "silk_sentinel"
-     ]
-    },
-    {
-     "enemies": [
-      "moth_acolyte",
-      "boss_brannoc",
-      "gravemoth"
-     ]
-    }
-   ],
-   "intro": "stage_5-3",
-   "outro": "stage_5-3_after"
   },
   {
    "id": "5-4",
@@ -9444,72 +9402,6 @@
    ]
   },
   {
-   "id": "stage_5-3",
-   "owner": "",
-   "episode": -1,
-   "title": "The Mountain Bound",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "A huge figure blocks the hall, shield raised, threads pouring out of his back like a cloak.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "enemy:boss_brannoc",
-     "text": "I'm sorry. I'm so sorry. I can't stop my arms.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bram",
-     "text": "Brannoc! He bakes bread for orphans! Who would bind BRANNOC?",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "enemy:boss_brannoc",
-     "text": "Someone who needed a wall. Please. Knock me down.",
-     "choices": []
-    }
-   ]
-  },
-  {
-   "id": "stage_5-3_after",
-   "owner": "",
-   "episode": -1,
-   "title": "Brannoc, Unbound",
-   "background": "night",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The threads fall away. Brannoc sits down heavily and wipes his eyes.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "brannoc",
-     "text": "Thank you. I'll make you honey bread every day for a year.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "brannoc",
-     "text": "He's up there, at the Loom. He talks to the threads like they're children.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "...I knew a Weaver who did that once.",
-     "choices": []
-    }
-   ]
-  },
-  {
    "id": "stage_5-4",
    "owner": "",
    "episode": -1,
@@ -10644,31 +10536,31 @@
    "lines": [
     {
      "kind": "Say",
-     "speaker": "brannoc",
+     "speaker": "garrick",
      "text": "So you're the Weaver. Bartholomew said you'd come looking for steel.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "brannoc",
+     "speaker": "garrick",
      "text": "This is the Fangforge. Feed it Fang Crystals, and it forges weapons out of the threads.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "brannoc",
+     "speaker": "garrick",
      "text": "Every hero has a signature weapon, woven to his own thread. Nobody else can lift it. On its owner, it's the best there is.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "brannoc",
+     "speaker": "garrick",
      "text": "Class weapons are different. Any hero of that class can use one: a Guardian's shield fits any Guardian.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "brannoc",
+     "speaker": "garrick",
      "text": "First forging's on the house. Let's see what the threads have for your new friend.",
      "choices": []
     }
@@ -11032,7 +10924,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Strange things keep appearing in the lodge. A pearl in Hector's boot. A lute string for Noct. A jar of honey on Brannoc's pillow.",
+     "text": "Strange things keep appearing in the lodge. A pearl in Hector's boot. A lute string for Noct. A jar of honey on Suamo's pillow.",
      "choices": []
     },
     {
@@ -15930,7 +15822,7 @@
   "On the Skyreach Isles you freed Sir Lucien at the Descent Gate. He named the thief: the Moth Weaver, who wears wings like a mask and collects heroes. Bartholomew was shaken; there should be no Weaver but you. The trail now runs into Duskwood, where the trees are crying for their stolen roots.",
   "In Duskwood you freed Griff, then found Ishan charting the world's threads inside a great brass orrery. Freed at last, he told you the Moth Weaver means to tie every thread to his Loom, starting where the roots run deepest: the Wyrmroot Hollows. You are heading down.",
   "Deep in the Wyrmroot you freed Marrek and won Hildergrant back from a rigged wager. Hildergrant listened while he was bound: the Loom of Night hangs in the moon's shadow, and that is where the Moth Weaver will tie the last knot. The silk stair climbs into the night sky.",
-  "You climbed the Loom of Night, freed Brannoc and faced the Moth Weaver. The Loom shattered, the threads went home, and under the cracked mask was Morrow, Bartholomew's tired old apprentice. Bartholomew has taken him home to be rewoven. For now, the world's threads hold, and your heroes are free."
+  "You climbed the Loom of Night and faced the Moth Weaver. The Loom shattered, the threads went home, and under the cracked mask was Morrow, Bartholomew's tired old apprentice. Bartholomew has taken him home to be rewoven. For now, the world's threads hold, and your heroes are free."
  ],
  "weaponBanners": [
   {

@@ -60,6 +60,11 @@ namespace Aetherweave
                 "Tempered Stand also gives him +20% DEF while the shield holds.",
                 "The front row starts every battle with a shield worth 10% of their max HP.",
                 "Forgeheart Bulwark's shields are 20% bigger, and the front row gets +15% DEF for 2 turns." } } },
+            // Suamo (owner-approved, 25 Dec): the Keeper of the Golden Lake, 4-star Tide Tank (Brannoc's card)
+            { "brannoc", new Entry { passive = "The Golden Vow", text = new[] {
+                "Gilded Vow also gives the ally it shields +10% DEF for 2 turns.",
+                "Suamo starts every battle with a gold shield worth 10% of his max HP.",
+                "The Lake's Offering also clears harmful effects from the whole team." } } },
             // Kusi (owner-approved, 25 Dec): the road runner, 4-star Arcane Healer
             { "kusi", new Entry { passive = "Every Knot a Message", text = new[] {
                 "Mending Knot also gives the most hurt ally it heals +10% SPD for 2 turns.",

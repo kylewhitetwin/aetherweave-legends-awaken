@@ -142,7 +142,7 @@ namespace Aetherweave
             m = Crops_("Metzxochitl grows 30% faster", "metz"); m.speed = 0.3f; h = Crops_("Metzxochitl grows 20% faster", "metz"); h.speed = 0.2f; t["vesper"] = T(m, h, false);
             m = Crops_("Amaranth grows 25% faster", "amaranth"); m.speed = 0.25f; h = M("The smallest harvest each round gets +1"); h.smallestPlus = true; t["kemmet"] = T(m, h, true);
             m = Crops_("Chili +2", "chili"); m.yield = 2; h = El("Ember crops grow 15% faster", Element.Ember); h.speed = 0.15f; t["kael"] = T(m, h, false);
-            m = Crops_("Maize +2", "maize"); m.yield = 2; h = El("Verdant crops +1", Element.Verdant); h.yield = 1; t["brannoc"] = T(m, h, false);
+            m = Crops_("Maize +2", "maize"); m.yield = 2; h = El("Tide crops +1", Element.Tide); h.yield = 1; t["brannoc"] = T(m, h, false);
             m = Crops_("Marigold and Metzxochitl +1", "marigold", "metz"); m.yield = 1; h = M("Every plot grows 10% faster"); h.speed = 0.1f; t["rowan"] = T(m, h, true);
             m = Crops_("Tule reeds +2", "tule"); m.yield = 2; h = M("Crops sell for 10% more at the Tianguis"); h.sellBonus = 0.1f; t["marrek"] = T(m, h, true);
             m = Crops_("Beans +2", "beans"); m.yield = 2; h = M("Grow 10% faster"); h.speed = 0.1f; t["lucien"] = T(m, h, false);

@@ -2505,6 +2505,7 @@ namespace Aetherweave
                 case "ozric": return new SpotDef(31f, 0f, -12f, -90f, 0.3f);             // behind his tea-and-hex stall
                 case "griff": return new SpotDef(31f, 0f, 16.3f, -90f, 0.5f);            // leaning on the tavern counter
                 case "jasper": return new SpotDef(27.6f, 0f, 20f, 90f, 0.6f);            // at the courier post
+                case "brannoc": return new SpotDef(-28.6f, 0f, 3.2f, 90f, 0.5f);         // Suamo on the canal bank by the pier, watching the water
                 case "kusi": return new SpotDef(28.2f, 0f, 22.4f, 180f, 0.6f);           // by the courier post, swapping road news with the messengers
                 case "kesh": return new SpotDef(34f, 0f, -4f, 180f, 3f);                 // working the crowd
                 case "kael": return new SpotDef(39f, 0f, -12f, -90f, 0.2f);              // at the blade-seller's stall

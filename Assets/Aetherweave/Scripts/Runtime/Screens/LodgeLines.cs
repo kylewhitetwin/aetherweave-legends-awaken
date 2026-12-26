@@ -262,7 +262,7 @@ namespace Aetherweave
         [NoAutoStaticsCleanup] public static readonly Line[] EldenSchool =
         {
             L(Emotion.Happy, "Today, the stars. Tomorrow, fractions. The children prefer the stars. So do I, frankly."),
-            L(Emotion.Happy, "Brannoc sits at the back and copies out his letters with his tongue between his teeth. He's improving."),
+            L(Emotion.Happy, "Suamo sits at the back and copies out his letters with great care, as if each one were a vow. He's improving."),
             L(Emotion.Neutral, "No seals here, Weaver. No doors. Anyone who walks in gets a slate."),
         };
         [NoAutoStaticsCleanup] public static readonly Line[] ThaneGrove =

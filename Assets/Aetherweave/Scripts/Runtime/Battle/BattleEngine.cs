@@ -701,6 +701,7 @@ namespace Aetherweave
                         // Suamo's Gilded Vow (owner-approved kit, 25 Dec): he brushes gold dust over the most hurt ally and it shields them
                         var shieldOn = u.hero != null && u.hero.id == "ollin" ? OllinGuardTarget(u) : u.hero != null && u.hero.id == "brannoc" ? (MostHurt(u) ?? u) : u;
                         AddShield(u, shieldOn, (shieldOn == u ? u.maxHp : shieldOn.maxHp) * p, ev, s.effect);
+                        MsGildedVow(u, shieldOn, ev);
                     }
                     break;
                 case SkillType.Heal:

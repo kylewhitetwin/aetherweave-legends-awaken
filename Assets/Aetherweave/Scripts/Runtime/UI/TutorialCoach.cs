@@ -160,7 +160,7 @@ namespace Aetherweave
                     Tap("equip_weapon", "Tap the weapon slot on the Stats tab."),
                     Unless(Wait("equip_signature", null, "Pick the weapon marked ★ Signature. The green numbers show what it adds."), () => Tutorial.Pick != null && HasEquipped(Tutorial.Pick.id, true)),
                     Act(GiveLindenAStaff),
-                    Say("Brannoc sent a Healer's staff for Linden too. A signature fits only its own hero, but a class weapon fits any hero of that class."),
+                    Say("Garrick sent a Healer's staff for Linden too. A signature fits only its own hero, but a class weapon fits any hero of that class."),
                     Tap("nav_Heroes", "Back to Heroes."),
                     Tap("hero_rowan", "Open Linden."),
                     Tap("equip_weapon", "Tap his weapon slot."),

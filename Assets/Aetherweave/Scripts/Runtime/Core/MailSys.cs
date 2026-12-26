@@ -52,9 +52,9 @@ namespace Aetherweave
             new MailDef
             {
                 id = "gift-fang-crystals-1",
-                from = "Brannoc",
+                from = "Garrick",
                 title = "Something for the forge",
-                body = "Weaver,\n\nI was banking the fire behind the Fangforge and found these glinting in the ashes. Ten of them. That's a full round at the anvil.\n\nWhatever you forge, I hope it keeps you and the others safe out there.\n\nThere's honey bread waiting when you get back. Still warm.\n\nBrannoc",
+                body = "Weaver,\n\nI was banking the fire behind the Fangforge and found these glinting in the ashes. Ten of them. That's a full round at the anvil.\n\nWhatever you forge, I hope it keeps you and the others safe out there.\n\nMind the edges. I sharpened the anvil twice.\n\nGarrick",
                 rewards = new List<MailReward> { new MailReward { kind = ShopItemKind.FangCrystal, amount = 10 } },
             },
         };

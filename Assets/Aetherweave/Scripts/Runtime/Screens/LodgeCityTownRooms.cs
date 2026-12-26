@@ -31,7 +31,7 @@ namespace Aetherweave
             { "town_cacao", new TownKeeper { room = "The Cacao House", citizen = "noblewoman_macaw", title = "Cacao seller",
                 lookA = "Look at the pouring jars", textA = "Two tall jars and a long fall of chocolate poured from one into the other until the foam stands up on its own.",
                 lookB = "Look at the cacao beans", textB = "A bowl of beans on the counter. In the market they're money; in here they're breakfast. The owner counts them either way.",
-                day = new[] { "Foam first, then flavour. Anyone who drinks it flat deserves it flat.", "Brannoc sends his bread over and I send chocolate back. We both pretend it's a trade." },
+                day = new[] { "Foam first, then flavour. Anyone who drinks it flat deserves it flat.", "Suamo sends roasted maize over and I send chocolate back. We both pretend it's a trade." },
                 night = "The jars are washed and I'm off my feet. Tomorrow, dear." } },
             { "town_drummer", new TownKeeper { room = "A Drummer's Home", citizen = "fisherman_otter", title = "Fisher and drummer",
                 lookA = "Look at the drum", textA = "A big upright drum with a jaguar-hide head, a little scuffed where the hands always land.",
