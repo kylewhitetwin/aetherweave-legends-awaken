@@ -243,7 +243,7 @@ namespace Aetherweave
                 "172 lb (78 kg)",
                 "B",
                 "Seville, Spain",
-                "Summoned",
+                "Came over the Ashen Sea with the Sable Crown; serves no one now",
                 "His mother's tortilla de patatas, and Itzi's maize tortillas",
                 "Strong coffee",
                 "The canals at dawn",
