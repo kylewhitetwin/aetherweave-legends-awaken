@@ -570,6 +570,9 @@ namespace Aetherweave
             Merge(s);
         }
 
+        /// <summary>At Renzo's food stall, the one nearest the tavern (his sunrise hours; owner, 26 Dec).</summary>
+        static bool InRenzoStall(Vector3 p) { return p.x > 28.5f && p.x < 33.5f && p.z > 7.5f && p.z < 12.5f && p.y < 1.5f; }
+
         // ---------- Ollin's steward's room (owner, 26 Dec): the upper floor beside the guest loft, through the wall from your room ----------
 
         const float OSx0 = 7f, OSx1 = 13f, OSz0 = 23.2f, OSz1 = 32f, OSh = 4f;

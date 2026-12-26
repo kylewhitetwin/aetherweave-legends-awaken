@@ -135,6 +135,9 @@ namespace Aetherweave
             // owner, 26 Dec: Ollin's final scene, at dawn in the palace kitchens, after your room (its middle follows your choice there)
             new Outing { id = "ollin_final1", name = "The good bowl", place = "The Palace Kitchens", bondNeeded = 5, dawnOnly = true, you = new Vector3(-26.0f, 0f, 44.6f), youFace = 300f, him = new Vector3(-27.4f, 0f, 45.4f), hisFace = 120f },
             new Outing { id = "ollin_final2", name = "The good bowl", place = "The Palace Kitchens", bondNeeded = 5, dawnOnly = true, you = new Vector3(-26.0f, 0f, 44.6f), youFace = 300f, him = new Vector3(-27.4f, 0f, 45.4f), hisFace = 120f },
+            // owner, 26 Dec: Renzo's final scene, at dawn at his stall, after your room (its middle follows your answer there)
+            new Outing { id = "renzo_final1", name = "Your stool", place = "Renzo's Stall", bondNeeded = 5, dawnOnly = true, you = new Vector3(31.6f, 0f, 11.4f), youFace = 200f, him = new Vector3(31.0f, 0f, 9.3f), hisFace = 20f },
+            new Outing { id = "renzo_final2", name = "Your stool", place = "Renzo's Stall", bondNeeded = 5, dawnOnly = true, you = new Vector3(31.6f, 0f, 11.4f), youFace = 200f, him = new Vector3(31.0f, 0f, 9.3f), hisFace = 20f },
             new Outing { id = "reyn_final1", name = "Just sand", place = "Reyn's Camp", bondNeeded = 5, nightOnly = true, you = new Vector3(-73.4f, 0f, -38.6f), youFace = 120f, him = new Vector3(-70.8f, 0f, -39.2f), hisFace = -70f },
             new Outing { id = "reyn_final2", name = "Just sand", place = "Reyn's Camp", bondNeeded = 5, nightOnly = true, you = new Vector3(-73.4f, 0f, -38.6f), youFace = 120f, him = new Vector3(-70.8f, 0f, -39.2f), hisFace = -70f },
             new Outing { id = "tezca_father1", name = "What Father remembers", place = "Palace Garden", bondNeeded = 5, nightOnly = true, you = new Vector3(-12f, 0f, 2.6f), youFace = 0f, him = new Vector3(-10.6f, 0f, 3.1f), hisFace = -110f },
@@ -172,6 +175,9 @@ namespace Aetherweave
                 // owner, 26 Dec: Ollin's final scene opens after your room; its middle follows your choice there
                 case "ollin_final1": return !(SceneSeen("ollin", "room") && SceneChoice("ollin", "room") == 1);
                 case "ollin_final2": return !(SceneSeen("ollin", "room") && SceneChoice("ollin", "room") == 2);
+                // owner, 26 Dec: Renzo's final scene opens after your room; its middle follows your answer there
+                case "renzo_final1": return !(SceneSeen("renzo", "room") && SceneChoice("renzo", "room") == 1);
+                case "renzo_final2": return !(SceneSeen("renzo", "room") && SceneChoice("renzo", "room") == 2);
                 case "reyn_final1": return !(SceneSeen("reyn", "room") && SceneChoice("reyn", "room") == 1);
                 case "reyn_final2": return !(SceneSeen("reyn", "room") && SceneChoice("reyn", "room") == 2);
                 case "tezca_father1": return !(SceneSeen("tezca", "tezca_shrine") && SceneChoice("tezca", "tezca_shrine") == 1);

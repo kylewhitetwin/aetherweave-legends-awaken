@@ -3945,6 +3945,30 @@ namespace Aetherweave
                     "H:So. My stall, every morning, before the crowds. There's a stool with your name on it. Come and sit, and let somebody look after you for an hour.",
                     "~At the door, he turns back.",
                     "H:And eat those tortillas. All of them. I'll know.") },
+                { "renzo_final1", Sc("renzo",   // owner-approved 26 Dec ("Your stool"): his final scene, after your room; it follows your answer there
+                    "~Dawn at the market, before the crowds. Renzo's lamp is lit. The stool at the end of his counter has something new on it: your name, burned into the wood in glyphs he must have puzzled over half the night.",
+                    "H:You came. Good. Look at your stool. I did that last night. A stool with your name on it, I said. I don't say things I don't mean.",
+                    "~He sets a bowl in front of you before you've sat down, and leans on the counter to watch.",
+                    "N:Your share. All of it. I'm checking.",
+                    "~You eat. He nods at every spoonful, as if he's counting knots.",
+                    "H:Good. That's the best thing anyone's done at this stall all week.",
+                    "~A small figure darts across the lane: the porter's youngest. He sets the empty basket back on the end of the counter and runs. There's a marigold in it.",
+                    "H:A flower. Proud and polite. Both matter.",
+                    "~He turns the marigold over in his big fingers, then tucks it behind his ear.",
+                    "N:I said nobody would run this stall after me. Maybe I've been wrong. The fawn grinds feverleaf just right. ...We'll see. He's terrible at beans, though.",
+                    "H:Same time tomorrow, Weaver. Your stool will be here. So will I.") },
+                { "renzo_final2", Sc("renzo",   // owner-approved 26 Dec ("Your stool"): his final scene, after your room; it follows your answer there
+                    "~Dawn at the market, before the crowds. Renzo's lamp is lit. The stool at the end of his counter has something new on it: your name, burned into the wood in glyphs he must have puzzled over half the night.",
+                    "H:You came. Good. Look at your stool. I did that last night. A stool with your name on it, I said. I don't say things I don't mean.",
+                    "~There are two bowls on the counter this morning. He pushes the ladle across to you.",
+                    "N:You asked who feeds me. So. This morning, you do. I've never been served at my own stall. Go on. Don't spill.",
+                    "~You fill his bowl. He holds it in both paws and doesn't say anything for a while.",
+                    "E:...Huh. It tastes different when somebody else pours it. Better. Don't tell my grandmother.",
+                    "~A small figure darts across the lane: the porter's youngest. He sets the empty basket back on the end of the counter and runs. There's a marigold in it.",
+                    "H:A flower. Proud and polite. Both matter.",
+                    "~He turns the marigold over in his big fingers, then tucks it behind his ear.",
+                    "N:I said nobody would run this stall after me. Maybe I've been wrong. The fawn grinds feverleaf just right. ...We'll see. He's terrible at beans, though.",
+                    "H:Same time tomorrow, Weaver. Your stool will be here. So will I.") },
             };
 
             d["nilo"] = new Dictionary<string, HangLine[]>

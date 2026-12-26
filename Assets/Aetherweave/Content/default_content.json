@@ -10411,6 +10411,153 @@
    ]
   },
   {
+   "id": "renzo_ep1",
+   "owner": "renzo",
+   "episode": 0,
+   "title": "First Customer",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Dawn at the market. Renzo's lamp is the only one lit. He's wrapping a tamale in a leaf before you've reached the counter."
+    },
+    {
+     "kind": "Say",
+     "speaker": "renzo",
+     "text": "First customer of the day. Sit. That's you."
+    },
+    {
+     "kind": "Say",
+     "speaker": "renzo",
+     "text": "First customer eats free. It's luck. Don't argue with luck, it has a long memory."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "renzo",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'll pay anyway.",
+       "reply": "Then you'll pay tomorrow. And tomorrow you'll be first again. I'll make sure of it."
+      },
+      {
+       "text": "Lucky for who?",
+       "reply": "For both of us. A stall that feeds its first customer never goes empty. My grandmother's rule."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He sets the tamale in front of you and watches until you take the first bite."
+    },
+    {
+     "kind": "Say",
+     "speaker": "renzo",
+     "text": "Come back hungry. That's the only price."
+    }
+   ]
+  },
+  {
+   "id": "renzo_ep2",
+   "owner": "renzo",
+   "episode": 1,
+   "title": "The Back of the Stall",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Evening. Behind the awnings, the clinic mats are half full. Renzo sits at a stone mortar, grinding feverleaf with slow, steady turns."
+    },
+    {
+     "kind": "Say",
+     "speaker": "renzo",
+     "text": "Front of the stall, maize. Back of the stall, medicine. My grandmother kept both. She said the belly and the fever are the same customer."
+    },
+    {
+     "kind": "Say",
+     "speaker": "renzo",
+     "text": "People come for a tamale and stay for a poultice. Or they come for a poultice and leave with a tamale. Either way, they leave better."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "renzo",
+     "text": "",
+     "choices": [
+      {
+       "text": "Where did you learn herbs?",
+       "reply": "From her, at this mortar. She'd slap my paw if I ground it too fine. Too fine and it's dust. Dust heals nobody."
+      },
+      {
+       "text": "You never stop working.",
+       "reply": "I stop when the mats are empty. The mats are never empty. So."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He pours you a cup of something green and very bitter."
+    },
+    {
+     "kind": "Say",
+     "speaker": "renzo",
+     "text": "Drink it. Then have a tamale. That's the order. Medicine first, then the good part."
+    }
+   ]
+  },
+  {
+   "id": "renzo_ep3",
+   "owner": "renzo",
+   "episode": 2,
+   "title": "Twenty-Three",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Night. The clinic is quiet. Renzo sits alone under the last lamp, running a knotted cord through his fingers."
+    },
+    {
+     "kind": "Say",
+     "speaker": "renzo",
+     "text": "Twenty-three today. A knot for every bowl. The fawn thinks I count for the ledger."
+    },
+    {
+     "kind": "Say",
+     "speaker": "renzo",
+     "text": "It's for her. My grandmother counted every bowl in the hungry years. She said a number you can feed is a number you can save."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "renzo",
+     "text": "",
+     "choices": [
+      {
+       "text": "Count me tonight.",
+       "reply": "Twenty-four, then. ...That's a good number. I like that number."
+      },
+      {
+       "text": "What was her best day?",
+       "reply": "Two hundred and six. The day the first harvest came in, after the hungry years. She fed the whole lane and cried into the pot. Saltiest atole I ever had."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He ties one more knot, slowly, and puts the cord away."
+    },
+    {
+     "kind": "Say",
+     "speaker": "renzo",
+     "text": "Go to sleep, Weaver. Tomorrow we start again at one."
+    }
+   ]
+  },
+  {
    "id": "reyn_ep1",
    "owner": "reyn",
    "episode": 0,
