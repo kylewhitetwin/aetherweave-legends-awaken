@@ -99,8 +99,8 @@ namespace Aetherweave
                 case ShopItemKind.Totem3: Ascension.AddGeneral(3, i.amount); return "+" + i.amount + " Bronze Totem" + (i.amount > 1 ? "s" : "");
                 case ShopItemKind.Totem4: Ascension.AddGeneral(4, i.amount); return "+" + i.amount + " Silver Totem" + (i.amount > 1 ? "s" : "");
                 case ShopItemKind.Totem5: Ascension.AddGeneral(5, i.amount); return "+" + i.amount + " Gold Totem" + (i.amount > 1 ? "s" : "");
-                case ShopItemKind.SkillScroll: s.scrolls += i.amount; return "+" + i.amount + " Wildlore Scroll" + (i.amount > 1 ? "s" : "");
-                case ShopItemKind.ElderTome: s.tomes += i.amount; return "+" + i.amount + " Elder Tome" + (i.amount > 1 ? "s" : "");
+                case ShopItemKind.SkillScroll: s.scrolls += i.amount; return "+" + i.amount + (i.amount > 1 ? " Painted Codices" : " Painted Codex");
+                case ShopItemKind.ElderTome: s.tomes += i.amount; return "+" + i.amount + (i.amount > 1 ? " Old Codices" : " Old Codex");
                 case ShopItemKind.StaminaDrink: s.staminaDrinks += i.amount; return "+" + i.amount + " Stamina Drink" + (i.amount > 1 ? "s" : "");
                 case ShopItemKind.EventCurrency:
                     if (ev == null) return null;

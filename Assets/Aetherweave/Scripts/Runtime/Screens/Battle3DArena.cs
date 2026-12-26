@@ -37,7 +37,7 @@ namespace Aetherweave
                 case ProtoArena.ShatteredArches: return "The Shattered Arches";
                 case ProtoArena.SkyIsles: return "Skyreach Isles";
                 case ProtoArena.Duskwood: return "Duskwood";
-                case ProtoArena.RootHollow: return "Wyrmroot Hollows";
+                case ProtoArena.RootHollow: return "Serpent Root Hollows";
                 case ProtoArena.NightLoom: return "The Loom of Night";
                 default: return "Sun Temple";
             }

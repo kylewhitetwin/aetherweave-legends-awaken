@@ -23,7 +23,7 @@ namespace Aetherweave.EditorTools
             foreach (var x in db.dungeons) if (x != null) { d = x; break; }
             if (d == null)
             {
-                EditorGUILayout.HelpBox("No dungeon yet. Run Aetherweave > Setup > Apply Content Update for the Wyrmroot Depths, or create one.", MessageType.Info);
+                EditorGUILayout.HelpBox("No dungeon yet. Run Aetherweave > Setup > Apply Content Update for the Serpent Roots, or create one.", MessageType.Info);
                 if (GUILayout.Button("+ New dungeon", GUILayout.Width(160))) { d = LabUtil.CreateAsset<DungeonData>("Assets/Aetherweave/Data/Dungeons", "Dungeon"); db.dungeons.Add(d); LabUtil.Dirty(db); }
                 return;
             }

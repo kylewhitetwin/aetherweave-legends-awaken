@@ -3183,7 +3183,7 @@
   },
   {
    "id": "1-10",
-   "name": "The Dawn Flour Carts",
+   "name": "The Dawn Flour Porters",
    "chapter": 0,
    "level": 6,
    "boss": false,
@@ -3881,7 +3881,7 @@
   },
   {
    "id": "3-9",
-   "name": "The Bells",
+   "name": "The Drums",
    "chapter": 2,
    "level": 19,
    "boss": false,
@@ -11901,7 +11901,7 @@
     {
      "kind": "Say",
      "speaker": "breno",
-     "text": "This? It fell off a cart. Several carts. Into a very neat pile.",
+     "text": "This? It fell off a porter's basket. Several baskets. Into a very neat pile.",
      "emotion": "embarrassed"
     },
     {
@@ -14368,6 +14368,18 @@
      "text": "And every summon leaves Moonglints behind, little sparks from the wheel. Trade them for tickets in the rebate exchange. First clears and daily logins pay gems too.",
      "choices": [],
      "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Ollin hurries in, a tally cord in his hands.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "From today, the login calendar gives you gems and Fang Crystals every day. I'll keep count. And your mailbox may hold gifts.",
+     "choices": []
     }
    ]
   },
@@ -14381,7 +14393,7 @@
     {
      "kind": "Say",
      "speaker": "garrick",
-     "text": "So you're the Weaver. Bartholomew said you'd come looking for steel.",
+     "text": "So you're the Weaver. Tlachi said you'd come looking for a smith.",
      "choices": []
     },
     {
@@ -14425,13 +14437,13 @@
     },
     {
      "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Moves grow with practice. Wildlore Scrolls raise a move's level, and later, Elder Tomes. Higher levels hit harder and heal more.",
+     "speaker": "hector",
+     "text": "Moves grow with drill. Painted Codices raise a move's level, and later, Old Codices. Higher levels hit harder and heal more.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "bartholomew",
+     "speaker": "hector",
      "text": "Open a hero's Skills tab to level his Attack, Skill and Ultimate. Stronger skills need longer to recharge, from 3 to 5 turns.",
      "choices": []
     }
@@ -14446,26 +14458,77 @@
    "lines": [
     {
      "kind": "Say",
-     "speaker": "hildergrant",
-     "text": "Weaver! You've earned a proper camp. And a proper shop. Mine, mostly.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "hildergrant",
-     "text": "The Shop sells tickets, Tonics, scrolls and more. Daily Deals reset at midnight. Some of them are free.",
+     "speaker": "ollin",
+     "text": "Weaver! The palace has given you rooms of your own, and the whole city is yours to walk.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "And you can visit us at the lodge. Spend time with a hero, and his bond grows. Bond opens his stories and makes him a little stronger.",
+     "text": "And you can visit us around the city. Spend time with a hero, and his bond grows. Bond opens his stories and makes him a little stronger.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "tut_farm",
+   "owner": "",
+   "episode": -1,
+   "title": "The Canal Gardens",
+   "background": "home",
+   "lines": [
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "The palace keeps a plot in the canal gardens with your name on it. Well. With \"the Weaver\" on it. I asked.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "From today, the login calendar gives you gems and Fang Crystals every day. And your mailbox may hold gifts.",
+     "speaker": "rowan",
+     "text": "Plant with the heroes and the crops grow faster. Cook what you grow, and the dishes level them up.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "tut_presets",
+   "owner": "",
+   "episode": -1,
+   "title": "Packed for the Road",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Dawn at the causeway. Ollin has a list for everything, including you.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "You're taking the road, so take more than one team. Save up to ten on Build Team, and switch before any battle.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "tut_market",
+   "owner": "",
+   "episode": -1,
+   "title": "The Shop on the Road",
+   "background": "market",
+   "lines": [
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Travellers' rule: where Hildergrant goes, the shop goes. Mine, mostly.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "The Shop sells tickets, Atole and seeds, codices, Totems and more. Daily Deals reset at midnight. Some of them are free.",
      "choices": []
     }
    ]
@@ -14509,14 +14572,14 @@
    "lines": [
     {
      "kind": "Say",
-     "speaker": "caelum",
-     "text": "Bored of the campaign already, darling? There's a tower that goes all the way up.",
+     "speaker": "elden",
+     "text": "Restless already? The calmecac keeps a tower of stars that climbs and climbs.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "The Starlit Ascent. Each floor is harder than the last, and every fifth floor pays well. Find it under Events.",
+     "speaker": "tavi",
+     "text": "The Starlit Ascent! Each floor's harder than the last, and every fifth floor pays well. I'm racing you. Find it under Events.",
      "choices": []
     }
    ]
@@ -14530,19 +14593,19 @@
    "lines": [
     {
      "kind": "Say",
+     "speaker": "cuica",
+     "text": "WEAVER! The festival's open! There are garlands and missions and a store and a game!",
+     "choices": []
+    },
+    {
+     "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "WEAVER! The festival is open! There are lanterns and missions and a store and a mini-game!",
+     "text": "Events come and go. They have their own story, missions that cost stamina, a store that takes the event's currency, and a game.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "Events come and go. They have their own story, missions that cost stamina, a store that takes the event's currency, and a mini-game.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bartholomew",
+     "speaker": "tezca_prince",
      "text": "Stamina refills over time. Tap the stamina counter at the top for a drink or a refill.",
      "choices": []
     }
@@ -14557,14 +14620,14 @@
    "lines": [
     {
      "kind": "Say",
-     "speaker": "ishan",
-     "text": "My maps show another tower: the Prism Spire. Each floor allows only heroes of one element.",
+     "speaker": "tzayul",
+     "text": "The heralds' archive has a map of another tower: the Prism Spire. Each floor allows only heroes of one element.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "You will want more than one team for that. Team presets on Build Team let you save up to ten.",
+     "speaker": "tezca_prince",
+     "text": "So we'll need a team for every element. Good thing we packed more than one.",
      "choices": []
     }
    ]
@@ -14573,19 +14636,19 @@
    "id": "tut_depths",
    "owner": "",
    "episode": -1,
-   "title": "The Wyrmroot Depths",
+   "title": "The Serpent Roots",
    "background": "depths",
    "lines": [
     {
      "kind": "Say",
-     "speaker": "marrek",
-     "text": "Fancy a dive? The Wyrmroot Depths change every day. Go deep enough and you'll find relics.",
+     "speaker": "tzayul",
+     "text": "Below the lower stair, the old roots go down and down: the Serpent Roots. They change every day, and there are relics at the bottom.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "bartholomew",
-     "text": "The Depths are under Events. Go as far as you dare.",
+     "speaker": "reyn",
+     "text": "The Serpent Roots are under Events. Go as far as you dare.",
      "choices": []
     }
    ]
@@ -16053,19 +16116,19 @@
    "id": "stage_1-10",
    "owner": "",
    "episode": -1,
-   "title": "The Dawn Flour Carts",
+   "title": "The Dawn Flour Porters",
    "background": "dawn",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Before sunrise at the market gate. Renzo is loading sacks of maize flour onto a cart, the clinic's mats rolled up behind him.",
+     "text": "Before sunrise at the market gate. Renzo is loading sacks of maize flour into the porters' baskets, the clinic's mats rolled up behind him.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "renzo",
-     "text": "Third morning running. Someone raids my carts on the road in, and the bakeries go without. Sit. Eat something first. Then help me get there.",
+     "text": "Third morning running. Someone raids my porters on the road in, and the tortilla sellers go without. Sit. Eat something first. Then help me get there.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -16174,7 +16237,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, Renzo's carts roll in. Breno has vanished. So has one tamale from the top of the basket.",
+     "text": "Afterwards, Renzo's porters come in. Breno has vanished. So has one tamale from the top of the basket.",
      "choices": []
     },
     {
@@ -16266,7 +16329,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "At the quarry gate, a raccoon in a courier's satchel is waiting on the ore carts.",
+     "text": "At the quarry gate, a raccoon in a courier's satchel is waiting with the ore porters.",
      "choices": []
     },
     {
@@ -16318,7 +16381,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The carts roll back to the forge. Garrick hums the whole way.",
+     "text": "The porters head back to the forge. Garrick hums the whole way.",
      "choices": []
     }
    ]
@@ -17010,7 +17073,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Burned carts lie across the road where the jungle closes in again. Their oxen are gone. Something is nesting in the wreck.",
+     "text": "Burned bundles and broken carrying frames lie across the road where the jungle closes in again. The porters are gone. Something is nesting in the wreck.",
      "choices": []
     }
    ]
@@ -17843,7 +17906,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He turns his cart toward the market gate. The great gates swing open.",
+     "text": "He turns his handcart toward the market gate. The great gates swing open.",
      "choices": []
     }
    ]
@@ -18473,7 +18536,7 @@
    "id": "stage_3-9",
    "owner": "",
    "episode": -1,
-   "title": "The Bells",
+   "title": "The Drums",
    "background": "night",
    "lines": [
     {
@@ -19664,7 +19727,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A slim mockingbird in fine grey robes. A boar the size of a cart, laughing at something. A tiger in black-and-steel armour, silent. And behind them, a black panther in chains of light, his eyes empty.",
+     "text": "A slim mockingbird in fine grey robes. A boar the size of a hut, laughing at something. A tiger in black-and-steel armour, silent. And behind them, a black panther in chains of light, his eyes empty.",
      "choices": []
     },
     {
@@ -21737,7 +21800,7 @@
       },
       {
        "text": "Can she really carry all of us?",
-       "reply": "I once carried a tapir, his cart, and his opinion of my singing. You're nothing."
+       "reply": "I once carried a tapir, his canoe, and his opinion of my singing. You're nothing."
       }
      ]
     },
@@ -32360,7 +32423,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The streets behind the archive, where the schoolroom is. A dozen students are hiding behind an overturned cart. In the middle of the street stands an old owl with ink-stained fingers, a book of spells open in one hand, and his eyes are empty.",
+     "text": "The streets behind the archive, where the schoolroom is. A dozen students are hiding behind an overturned stall. In the middle of the street stands an old owl with ink-stained fingers, a book of spells open in one hand, and his eyes are empty.",
      "choices": []
     },
     {
@@ -38010,7 +38073,7 @@
  },
  "dungeon": {
   "id": "wyrmroot",
-  "name": "The Wyrmroot Depths",
+  "name": "The Serpent Roots",
   "subtitle": "A daily descent beneath the World-Tree",
   "background": "depths",
   "music": "music_depths",

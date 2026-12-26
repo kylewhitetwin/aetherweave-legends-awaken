@@ -860,7 +860,7 @@ namespace Aetherweave
                 "Being caught in a lie he can't talk his way out of",
                 "The sun-disc he flips is the only thing he ever stole that he kept. He's never told anyone who it belonged to.",
                 "He sold me my own sandal back. I'm still not sure how.",
-                "Caught him leaving fruit on a widow's doorstep. He said it fell off a cart.",
+                "Caught him leaving fruit on a widow's doorstep. He said it fell off a porter's basket.",
                 "He flipped the coin and let me call it. I won. I think he let me.") },
             // young Tzayul (owner-approved, 23 Dec)
             { "tzayul", P("Resplendent quetzal",

@@ -604,8 +604,8 @@ namespace Aetherweave
             int gold, sc, tm;
             cfg.MoveCost(lv, out gold, out sc, out tm);
             if (Save.gold < gold) { why = "Not enough beans"; return false; }
-            if (Save.scrolls < sc) { why = "Need " + sc + " Wildlore Scrolls"; return false; }
-            if (Save.tomes < tm) { why = "Need " + tm + " Elder Tomes"; return false; }
+            if (Save.scrolls < sc) { why = "Need " + sc + (sc > 1 ? " Painted Codices" : " Painted Codex"); return false; }
+            if (Save.tomes < tm) { why = "Need " + tm + (tm > 1 ? " Old Codices" : " Old Codex"); return false; }
             return true;
         }
 

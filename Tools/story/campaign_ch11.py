@@ -397,7 +397,7 @@ stage("11-20", "The Breach", 96, 1.9, [[IS, IS, IH], [IS, IH, IH]],
 
 stage("11-21", "Boss: Elden in the temple district", 97, 1.95, [[IS, IS], [BE]],
       ("Boss: Elden in the temple district", "market_eve", [
-          ("N", "The streets behind the archive, where the schoolroom is. A dozen students are hiding behind an overturned cart. In the middle of the street stands an old owl with ink-stained fingers, a book of spells open in one hand, and his eyes are empty."),
+          ("N", "The streets behind the archive, where the schoolroom is. A dozen students are hiding behind an overturned stall. In the middle of the street stands an old owl with ink-stained fingers, a book of spells open in one hand, and his eyes are empty."),
           ("S", "elden", "sad", "Children. Run. Run, I said. I can't... stop..."),
           ("S", "tezca_prince", "surprised", "Elden! It's us!"),
           ("N", "The owl's head turns. In the great round eyes, for a moment, he is there."),

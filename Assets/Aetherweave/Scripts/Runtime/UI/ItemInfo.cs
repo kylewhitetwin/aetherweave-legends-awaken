@@ -22,8 +22,8 @@ namespace Aetherweave
                 case ShopItemKind.FarmSeeds: return "Seed Bag";
                 case ShopItemKind.RareSeeds: return "Rare Seeds";
                 case ShopItemKind.BondTreat: return "Honey Treat";
-                case ShopItemKind.SkillScroll: return "Wildlore Scroll";
-                case ShopItemKind.ElderTome: return "Elder Tome";
+                case ShopItemKind.SkillScroll: return "Painted Codex";
+                case ShopItemKind.ElderTome: return "Old Codex";
                 case ShopItemKind.Totem3: return "Bronze Totem";
                 case ShopItemKind.Totem4: return "Silver Totem";
                 case ShopItemKind.Totem5: return "Gold Totem";

@@ -17,8 +17,8 @@ namespace Aetherweave
                 case ShopItemKind.Gems: return r.amount + " gems";
                 case ShopItemKind.Gold: return r.amount.ToString("N0") + " beans";
                 case ShopItemKind.SummonTicket: return r.amount + " Summon Ticket" + (r.amount > 1 ? "s" : "");
-                case ShopItemKind.SkillScroll: return r.amount + " Wildlore Scroll" + (r.amount > 1 ? "s" : "");
-                case ShopItemKind.ElderTome: return r.amount + " Elder Tome" + (r.amount > 1 ? "s" : "");
+                case ShopItemKind.SkillScroll: return r.amount + (r.amount > 1 ? " Painted Codices" : " Painted Codex");
+                case ShopItemKind.ElderTome: return r.amount + (r.amount > 1 ? " Old Codices" : " Old Codex");
                 case ShopItemKind.BondTreat: return r.amount + " Honey Treat" + (r.amount > 1 ? "s" : "");
                 case ShopItemKind.StaminaDrink: return r.amount + " Stamina Drink" + (r.amount > 1 ? "s" : "");
                 case ShopItemKind.Totem3: return r.amount + " Bronze Totems";

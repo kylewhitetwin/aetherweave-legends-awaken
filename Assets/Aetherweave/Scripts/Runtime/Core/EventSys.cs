@@ -204,8 +204,8 @@ namespace Aetherweave
                 case ShopItemKind.Totem3: return amount + " Bronze Totem" + (amount > 1 ? "s" : "");
                 case ShopItemKind.Totem4: return amount + " Silver Totem" + (amount > 1 ? "s" : "");
                 case ShopItemKind.Totem5: return amount + " Gold Totem" + (amount > 1 ? "s" : "");
-                case ShopItemKind.SkillScroll: return amount + " Wildlore Scroll" + (amount > 1 ? "s" : "");
-                case ShopItemKind.ElderTome: return amount + " Elder Tome" + (amount > 1 ? "s" : "");
+                case ShopItemKind.SkillScroll: return amount + (amount > 1 ? " Painted Codices" : " Painted Codex");
+                case ShopItemKind.ElderTome: return amount + (amount > 1 ? " Old Codices" : " Old Codex");
             }
             return amount + " " + kind;
         }

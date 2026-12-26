@@ -42,7 +42,7 @@ namespace Aetherweave
                 }
 
             if (Unlocks.Has(Feature.Depths) && DungeonSys.CanStart)
-                add("depths", "Today's descent into the Wyrmroot Depths is still waiting. There's a relic at the bottom.", () => GameRoot.I.Navigate(ScreenId.Dungeon));
+                add("depths", "Today's descent into the Serpent Roots is still waiting. There's a relic at the bottom.", () => GameRoot.I.Navigate(ScreenId.Dungeon));
 
             if (Unlocks.Has(Feature.Events) && Game.DB.ActiveEvent != null && Account.Stamina >= Account.MaxStamina)
                 add("stamina", "Your stamina is full. Spend it on " + Game.DB.ActiveEvent.displayName + " before it goes to waste.", () => GameRoot.I.Navigate(ScreenId.Event, Game.DB.ActiveEvent));

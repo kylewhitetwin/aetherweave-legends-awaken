@@ -58,7 +58,7 @@ namespace Aetherweave
         public float ultimatePerLevel = 0.08f;
         [Tooltip("Gold to go from level L to L+1 is this times L.")]
         public int moveGoldPerLevel = 2500;
-        [Tooltip("Levels below this use Wildlore Scrolls (L+1 each); from this level on they use Elder Tomes (1, 1, 2, 2, 3...).")]
+        [Tooltip("Levels below this use Painted Codices (L+1 each); from this level on they use Old Codices (1, 1, 2, 2, 3...).")]
         public int moveTomeFromLevel = 5;
 
         [Header("Defend")]

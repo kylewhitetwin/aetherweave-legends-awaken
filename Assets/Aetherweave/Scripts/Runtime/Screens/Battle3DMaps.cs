@@ -498,7 +498,7 @@ namespace Aetherweave
             lifeKind = LifeKind.Fireflies;
         }
 
-        // ---------- Chapter IV · Wyrmroot Hollows ----------
+        // ---------- Chapter IV · Serpent Root Hollows ----------
 
         void BuildHollow(Transform root)
         {

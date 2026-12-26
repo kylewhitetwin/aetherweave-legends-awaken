@@ -55,7 +55,7 @@ stage("3-1", "Under the Prince's Banner", 16, 1.0, [], "",
           ("S", "hildergrant", "serious", "And a word, free of charge. Lord Cacamatl smiles with his mouth. Watch his hands."),
           ("C", "hildergrant", [("Thank you, Hildergrant.", ""), ("Why warn us?", "Because I'd rather bet on you than on him.")]),
           ("S", "hildergrant", "happy", "Good luck, little prince. If you need me, I'll be wherever the money is."),
-          ("N", "He turns his cart toward the market gate. The great gates swing open."),
+          ("N", "He turns his handcart toward the market gate. The great gates swing open."),
       ]))
 
 stage("3-2", "The Cold Hall", 16, 1.0, [], "",
@@ -153,8 +153,8 @@ stage("3-8", "Boss: Bartholomew", 19, 1.1, [[TG, TG], [BOSS]], "",
           ("S", "Cacamatl", "angry", "Thieves! Guards! Sound the conches!"),
       ]), boss=True)
 
-stage("3-9", "The Bells", 19, 1.1, [[TG, CO], [TG, HD, CO]], "",
-      card("The Bells", "night", "Every drum in Tetzcatlan is beating. Guards pour out of the barracks between the crew and the lake gate."))
+stage("3-9", "The Drums", 19, 1.1, [[TG, CO], [TG, HD, CO]], "",
+      card("The Drums", "night", "Every drum in Tetzcatlan is beating. Guards pour out of the barracks between the crew and the lake gate."))
 
 stage("3-10", "The Lake Gate at Dawn", 20, 1.1, [[CO, IB], [CO, CP, IB]], "",
       ("The Lake Gate at Dawn", "dawn", [

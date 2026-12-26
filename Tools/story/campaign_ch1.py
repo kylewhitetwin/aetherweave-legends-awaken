@@ -216,10 +216,10 @@ stage("1-9", "Cuica's Dance", 6, 0.85, [[T, C, M], [C, T, C]],
           ("N", "A last pack of beasts noses at the fence. Cuica keeps dancing, just out of reach."),
       ]), None)
 
-stage("1-10", "The Dawn Flour Carts", 6, 0.9, [[M, B, M], [C, B]],
-      ("The Dawn Flour Carts", "dawn", [
-          ("N", "Before sunrise at the market gate. Renzo is loading sacks of maize flour onto a cart, the clinic's mats rolled up behind him."),
-          ("S", "renzo", "serious", "Third morning running. Someone raids my carts on the road in, and the bakeries go without. Sit. Eat something first. Then help me get there."),
+stage("1-10", "The Dawn Flour Porters", 6, 0.9, [[M, B, M], [C, B]],
+      ("The Dawn Flour Porters", "dawn", [
+          ("N", "Before sunrise at the market gate. Renzo is loading sacks of maize flour into the porters' baskets, the clinic's mats rolled up behind him."),
+          ("S", "renzo", "serious", "Third morning running. Someone raids my porters on the road in, and the tortilla sellers go without. Sit. Eat something first. Then help me get there."),
           ("N", "He presses warm tamales into everyone's hands."),
           ("S", "renzo", None, "The stallholders say it's the masked one. The weasel. They always say it's the masked one."),
       ]), None)
@@ -239,7 +239,7 @@ stage("1-12", "Breno's Mask", 7, 0.9, [[B, T], [T, B, C]],
           ("S", "breno", "happy", "See? For once, it wasn't me."),
       ]),
       ("Breno's Mask", "market", [
-          ("N", "Afterwards, Renzo's carts roll in. Breno has vanished. So has one tamale from the top of the basket."),
+          ("N", "Afterwards, Renzo's porters come in. Breno has vanished. So has one tamale from the top of the basket."),
           ("S", "renzo", "happy", "Well. He earned that one."),
       ]))
 
@@ -258,14 +258,14 @@ stage("1-14", "The Rough Quarter", 8, 0.9, [[B, G], [T, B, G]],
 
 stage("1-15", "Mapach's Orders", 9, 0.95, [[G, T, B], [G, G, T]],
       ("Mapach's Orders", "dusk", [
-          ("N", "At the quarry gate, a raccoon in a courier's satchel is waiting on the ore carts."),
+          ("N", "At the quarry gate, a raccoon in a courier's satchel is waiting with the ore porters."),
           ("S", "jasper", "happy", "Ore for Garrick, order of the chief, forty baskets, deliver by sundown, and yes, before you ask, I've read it."),
           ("S", "tezca_prince", "surprised", "You read the chief's orders?"),
           ("S", "jasper", "happy", "I read everything I carry. How else would I know which ones are urgent?"),
           ("N", "He hands Tezca a letter."),
           ("S", "jasper", None, "This one's yours, by the way. From Ollin. It says, and I'm quoting, 'Please come home before dark.'"),
       ]),
-      ("Mapach's Orders", "dusk", [("N", "The carts roll back to the forge. Garrick hums the whole way.")]))
+      ("Mapach's Orders", "dusk", [("N", "The porters head back to the forge. Garrick hums the whole way.")]))
 
 stage("1-16", "The Runner", 9, 0.95, [],
       ("The Runner", "palace", [

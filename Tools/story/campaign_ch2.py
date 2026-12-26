@@ -132,7 +132,7 @@ stage("2-8", "Empty Fields", 12, 1.0, [[W, G], [T, W, G]], "road",
       card("2-8", "Empty Fields", "dusk", "No one is working these fields. Farmhouse doors hang open, and beasts have moved in."))
 
 stage("2-9", "The Jungle's Edge", 12, 1.0, [[C, W], [W, C, T]], "road",
-      card("2-9", "The Jungle's Edge", "dusk", "Burned carts lie across the road where the jungle closes in again. Their oxen are gone. Something is nesting in the wreck."))
+      card("2-9", "The Jungle's Edge", "dusk", "Burned bundles and broken carrying frames lie across the road where the jungle closes in again. The porters are gone. Something is nesting in the wreck."))
 
 stage("2-10", "Raider Tracks", 13, 1.0, [[W, T], [W, W, T]], "road",
       card("2-10", "Raider Tracks", "dusk", "Reyn crouches over the mud: boot prints with iron nails, some far too big for any coyote, beside the hoofprints of driven beasts. The beasts have doubled back to guard the trail."))

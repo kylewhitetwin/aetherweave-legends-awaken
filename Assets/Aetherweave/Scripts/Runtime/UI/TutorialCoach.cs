@@ -343,7 +343,7 @@ namespace Aetherweave
             var first = unseen[0];
             ShowFanfare(first.feature, () =>
             {
-                if (first.feature == Feature.Skills && Tutorial.Active) { Game.Save.scrolls += 5; Game.Commit(); GameRoot.I.Toast("+5 Wildlore Scrolls"); }
+                if (first.feature == Feature.Skills && Tutorial.Active) { Game.Save.scrolls += 5; Game.Commit(); GameRoot.I.Toast("+5 Painted Codices"); }
                 var sc = Tutorial.Active && !string.IsNullOrEmpty(first.scene) && !Game.Save.tutDone.Contains("scene_" + first.scene) ? Game.DB.Story(first.scene) : null;
                 if (sc != null) { Tutorial.Finish("scene_" + first.scene); GameRoot.I.Story.Play(sc, () => { }, -1, null, sc.title); }
             });

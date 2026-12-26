@@ -422,8 +422,8 @@ namespace Aetherweave
                 if (used) { AudioManager.I.Sfx("heart"); GameRoot.I.Toast(c.ShortName + " loved it!" + (up ? " Bond " + Game.Owned(c.id).bond + "!" : "")); }
                 else GameRoot.I.Toast(c.ShortName + " is already at max bond");
             }));
-            Item(grid, ShopItemKind.SkillScroll, "Wildlore Scroll", s.scrolls, "Levels moves 1 to " + Game.DB.battle.moveTomeFromLevel + ".", "Use", () => PickHero("Level a move for", c => { HeroDetailScreen.StartTab = 2; HeroDetailScreen.BackTo = ScreenId.Account; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }));
-            Item(grid, ShopItemKind.ElderTome, "Elder Tome", s.tomes, "Levels moves " + Game.DB.battle.moveTomeFromLevel + " to " + Game.DB.battle.moveMaxLevel + ".", "Use", () => PickHero("Level a move for", c => { HeroDetailScreen.StartTab = 2; HeroDetailScreen.BackTo = ScreenId.Account; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }));
+            Item(grid, ShopItemKind.SkillScroll, "Painted Codex", s.scrolls, "Levels moves 1 to " + Game.DB.battle.moveTomeFromLevel + ".", "Use", () => PickHero("Level a move for", c => { HeroDetailScreen.StartTab = 2; HeroDetailScreen.BackTo = ScreenId.Account; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }));
+            Item(grid, ShopItemKind.ElderTome, "Old Codex", s.tomes, "Levels moves " + Game.DB.battle.moveTomeFromLevel + " to " + Game.DB.battle.moveMaxLevel + ".", "Use", () => PickHero("Level a move for", c => { HeroDetailScreen.StartTab = 2; HeroDetailScreen.BackTo = ScreenId.Account; GameRoot.I.Navigate(ScreenId.HeroDetail, c); }));
             Item(grid, ShopItemKind.Totem5, "Gold Totem", s.totem5, "Ascends any 5-star hero.", "Ascend", () => PickAscend(5));
             Item(grid, ShopItemKind.Totem4, "Silver Totem", s.totem4, "Ascends any 4-star hero.", "Ascend", () => PickAscend(4));
             Item(grid, ShopItemKind.Totem3, "Bronze Totem", s.totem3, "Ascends any 3-star hero.", "Ascend", () => PickAscend(3));

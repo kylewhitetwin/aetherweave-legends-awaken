@@ -184,7 +184,7 @@ namespace Aetherweave.EditorTools
             m.arena = arena.ToString();
             var time = (ProtoTime)EditorGUILayout.EnumPopup("Time of day", m.Time);
             m.time = time.ToString();
-            if (arena == ProtoArena.RootHollow) EditorGUILayout.HelpBox("Wyrmroot Hollows is underground: the time of day only tints the light.", MessageType.None);
+            if (arena == ProtoArena.RootHollow) EditorGUILayout.HelpBox("Serpent Root Hollows is underground: the time of day only tints the light.", MessageType.None);
             LabUtil.Header("Music");
             m.music = MusicField("Normal fight", m.music);
             m.bossMusic = MusicField("Boss fight", m.bossMusic);

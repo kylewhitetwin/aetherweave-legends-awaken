@@ -6,9 +6,9 @@ namespace Aetherweave
 {
     /// <summary>
     /// War room, build step 6 (owner-approved doc "War room hidden finds and mode spots", 25 Dec).
-    /// Hidden finds: small glinting objects in reached chapters. A tap opens a card: treasure (gems, Wildlore Scrolls)
+    /// Hidden finds: small glinting objects in reached chapters. A tap opens a card: treasure (gems, Painted Codices)
     /// or a lore scrap, which is kept in the Lore collection. Each is found once (SaveData.mapFinds) and never refills.
-    /// Mode spots: Starlit Ascent, Prism Spire, Wyrmroot Depths and the Trial Grounds stand on the map near where they
+    /// Mode spots: Starlit Ascent, Prism Spire, the Serpent Roots and the Trial Grounds stand on the map near where they
     /// unlock, shown once their chapter is reached: dark stone with the unlock stage while locked, lit and tappable
     /// once open (a tap opens the mode; the Trial Grounds open Summon, where each banner's trial is).
     /// The Caribbean islands get their finds when Chapters V and IX are built.
@@ -48,7 +48,7 @@ namespace Aetherweave
             {
                 new Spot { name = "Starlit Ascent", feature = Feature.Towers, kind = 0, at = new Vector2(0.47f, 0.69f), tower = "starlit" },
                 new Spot { name = "Prism Spire", feature = Feature.Prism, kind = 1, at = new Vector2(0.28f, 0.86f), tower = "prism" },
-                new Spot { name = "Wyrmroot Depths", feature = Feature.Depths, kind = 2, at = new Vector2(0.175f, 0.70f) },
+                new Spot { name = "Serpent Roots", feature = Feature.Depths, kind = 2, at = new Vector2(0.175f, 0.70f) },
                 new Spot { name = "Trial Grounds", feature = Feature.Summon, kind = 3, at = new Vector2(0.37f, 0.57f) },
             };
         }
@@ -229,7 +229,7 @@ namespace Aetherweave
             {
                 var parts = new List<string>();
                 if (d.gems > 0) parts.Add(d.gems + " gems");
-                if (d.scrolls > 0) parts.Add(d.scrolls + " Wildlore Scrolls");
+                if (d.scrolls > 0) parts.Add(d.scrolls + (d.scrolls > 1 ? " Painted Codices" : " Painted Codex"));
                 GameRoot.ModalText(m, "Found: " + string.Join(" and ", parts.ToArray()), 30, UI.Gold);
             }
             var br = GameRoot.ButtonRow(m);

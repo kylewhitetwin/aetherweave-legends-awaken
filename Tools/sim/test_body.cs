@@ -126,7 +126,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   typeof(Game).GetProperty("Save").GetSetMethod(true).Invoke(null,new object[]{keep}); }
 // tutorial: unlocks by stage, the beginner banner, the free forging, older saves
 { var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true); var After=typeof(Game).GetMethod("AfterLoad",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static);
-  foreach(var sid in new[]{"1-1","1-2","1-3","1-4","1-6","2-2","2-4","2-5","2-6","3-3","3-6"}) if(db.Stage(sid)==null) db.stages.Add(new StageData{id=sid});
+  foreach(var sid in new[]{"1-1","1-2","1-3","1-4","1-6","1-9","1-13","1-16","2-1","2-2","2-4","2-5","2-6","3-3","3-6"}) if(db.Stage(sid)==null) db.stages.Add(new StageData{id=sid});
   var ns=Game.NewSave(); SetSave.Invoke(null,new object[]{ns}); After.Invoke(null,null);
   Check(Game.Save.tutorialVersion==Tutorial.Version && !Game.Save.allUnlocked && !Unlocks.Has(Feature.Summon) && !Unlocks.Has(Feature.Depths) && Tutorial.Active,"a new save starts with the tutorial and features locked");
   Game.Save.cleared.Add("1-1"); Game.Save.cleared.Add("1-2");
@@ -139,8 +139,8 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(pulls.Count==10 && threes==9 && pulls[9].hero.id=="kael" && Game.Owned("kael")!=null && !Tutorial.BeginnerAvailable,"the beginner ten-summon gives nine 3-stars, then the chosen 4-star, once");
   int top=1; foreach(var h in Game.Save.heroes) if(h.id!="kael") top=Math.Max(top,h.level);
   Check(Game.Owned("kael").level>=top && Game.Save.gems==db.startingGems,"the pick joins at the team's level and the summon is free");
-  Check(!Tutorial.FreeForge,"the free forging waits for stage 2-5 (Hildergrant opens the Fangforge in the new campaign)");
-  Game.Save.cleared.Add("2-5"); var fr=Tutorial.FreeForgePull();
+  Check(!Tutorial.FreeForge,"the free forging waits for stage 1-13 (Garrick's Ore for the Forge; owner, 26 Dec)");
+  Game.Save.cleared.Add("1-13"); var fr=Tutorial.FreeForgePull();
   Check(fr.Count==1 && fr[0].weapon!=null && fr[0].weapon.signatureOwner==CH["kael"] && !Tutorial.FreeForge,"the free forging gives the pick's signature ("+(fr.Count>0&&fr[0].weapon!=null?fr[0].weapon.id:"none")+")");
   string got=null; Action<string> h1=x=>got=x; Tutorial.Signalled+=h1; WeaponItem kw=null; foreach(var it in Game.Save.weapons) if(it.id==fr[0].weapon.id) kw=it; Weapons.Equip(CH["kael"],kw); Tutorial.Signalled-=h1;
   var blade=Tutorial.ClassWeaponFor(CH["bram"]);

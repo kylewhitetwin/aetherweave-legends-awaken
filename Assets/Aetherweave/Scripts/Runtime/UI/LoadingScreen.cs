@@ -38,7 +38,7 @@ namespace Aetherweave
             "Cleared event missions can be skipped: the rewards, no battle.",
             "First clears of campaign stages give Aether Gems and double hero EXP.",
             "Three stars: win, lose no one, and finish within the turn limit.",
-            "Wildlore Scrolls level a hero's Attack, Skill and Ultimate.",
+            "Painted Codices level a hero's Attack, Skill and Ultimate.",
             "Totems raise a hero's rank on his Ascend tab.",
             "Forge weapons with Fang Crystals, then equip them on the Stats tab.",
             "Save up to ten teams as presets and switch before any battle.",
