@@ -51,7 +51,7 @@ namespace Aetherweave
             // the younger heroes' own outings (bond 3), in place of the bathhouse
             new Outing { id = "summit", name = "Sunrise on the temple summit", place = "Temple Summit", bondNeeded = 3, dayOnly = true, you = new Vector3(8f, TempleTop, -70.5f), youFace = 90f, him = new Vector3(10f, TempleTop, -71.6f), hisFace = -70f },
             new Outing { id = "garden", name = "Planting in the garden", place = "Palace Courtyard", bondNeeded = 3, you = new Vector3(-12f, 0f, 2.6f), youFace = 0f, him = new Vector3(-10.6f, 0f, 3.1f), hisFace = -110f },
-            // Hector (16) and Tzayul (17), owner-approved 23 Dec ("Young heroes' bond-3 spots: Hector and Tzayul")
+            // Tlachi (16) and Tzayul (17), owner-approved 23 Dec ("Young heroes' bond-3 spots: Tlachi and Tzayul")
             new Outing { id = "hector_reach", name = "Racing at the reach", place = "The Racing Reach", bondNeeded = 3, dawnOnly = true, boat = true, you = new Vector3(-33f, -1.45f, -20.05f), youFace = 180f, him = new Vector3(-33f, -1.45f, -21.95f), hisFace = 0f },   // a racing canoe on the west canal, outside the palace's west gate
             new Outing { id = "tzayul_steps", name = "Rehearsal on the festival steps", place = "The Festival Steps", bondNeeded = 3, dayOnly = true, you = new Vector3(0f, 0f, -43.6f), youFace = 180f, him = new Vector3(0f, 0.75f, -48.25f), hisFace = 0f },   // he's on the temple stair's third step, you at the causeway's end
             new Outing { id = "kites", name = "Kites on the causeway", place = "Causeway", bondNeeded = 3, dayOnly = true, you = new Vector3(-1.5f, 0f, -32f), youFace = 180f, him = new Vector3(1.2f, 0f, -33f), hisFace = -110f },
@@ -63,8 +63,8 @@ namespace Aetherweave
             // Pip's stable loft, at bedtime (approved 20 Dec)
             // Bram's training yard on the mainland, at dawn (approved 20 Dec)
             new Outing { id = "bram_yard", name = "Dawn training at Bram's yard", place = "Bram's Training Yard", bondNeeded = 3, dawnOnly = true, you = new Vector3(BramRing.x + 1.4f, 0f, BramRing.z), youFace = 270f, him = new Vector3(BramRing.x - 1.2f, 0f, BramRing.z), hisFace = 90f },
-            // night watch on the gatehouse lookout with Hector (approved 20 Dec)
-            new Outing { id = "hector_watch", name = "Night watch with Hector", place = "Gatehouse Lookout", bondNeeded = 3, nightOnly = true, you = new Vector3(-8.2f, 7f, -48.2f), youFace = 120f, him = new Vector3(-6.4f, 7f, -49.6f), hisFace = -60f },
+            // night watch on the gatehouse lookout with Tlachi (approved 20 Dec)
+            new Outing { id = "hector_watch", name = "Night watch with Tlachi", place = "Gatehouse Lookout", bondNeeded = 3, nightOnly = true, you = new Vector3(-8.2f, 7f, -48.2f), youFace = 120f, him = new Vector3(-6.4f, 7f, -49.6f), hisFace = -60f },
             // the night garden with Linden, in his herb garden in the west fields (approved 20 Dec)
             new Outing { id = "linden_garden", name = "The night garden with Mazātl", place = "Mazātl's Herb Garden", bondNeeded = 3, nightOnly = true, you = new Vector3(-208.8f + WestCut, 0f, -22.8f), youFace = 290f, him = new Vector3(-210.8f + WestCut, 0f, -22.2f), hisFace = 20f },
             // the potters' quarter: tea at Ozric's (evening) and lantern-making at Toma's workshop (daylight), approved 20 Dec
@@ -109,7 +109,7 @@ namespace Aetherweave
             new Outing { id = "pizo_reeds", name = "Low water with Pizo", place = "The Reed Shallows", bondNeeded = 3, dawnOnly = true, you = new Vector3(-29.0f, 0f, 9.0f), youFace = 337f, him = new Vector3(-29.6f, 0f, 10.4f), hisFace = 157f },
             // spear sparring at dawn on the Great Ball Court with Xico (owner-approved 24 Dec, "Xico and Ari: Lodge and bond scenes, draft for approval")
             new Outing { id = "xico_court", name = "Dawn sparring with Xico", place = "The Great Ball Court", bondNeeded = 3, dawnOnly = true, you = new Vector3(39f, 0.03f, -80.6f), youFace = 180f, him = new Vector3(39f, 0.03f, -83.4f), hisFace = 0f },
-            // rowing a racing canoe down the reach with Ari, his crew of one (same draft); Hector's racing canoe on the west canal
+            // rowing a racing canoe down the reach with Ari, his crew of one (same draft); Tlachi's racing canoe on the west canal
             new Outing { id = "ari_reach", name = "Rowing the reach with Ari", place = "The Racing Reach", bondNeeded = 3, dayOnly = true, boat = true, you = new Vector3(-33f, -1.45f, -20.05f), youFace = 180f, him = new Vector3(-33f, -1.45f, -21.95f), hisFace = 0f },
             // fire dancing on the festival steps at night with Cuica (owner-approved 24 Dec, "Cuica: Lodge and bond scenes, draft for approval"); Tzayul's steps, by night
             new Outing { id = "cuica_steps", name = "Fire dancing on the festival steps", place = "The Festival Steps", bondNeeded = 3, nightOnly = true, you = new Vector3(0f, 0f, -43.6f), youFace = 180f, him = new Vector3(0f, 0.75f, -48.25f), hisFace = 0f },
@@ -137,7 +137,7 @@ namespace Aetherweave
             new Outing { id = "bram_belts", name = "Hanging the belts", place = "The Tavern", bondNeeded = 5, nightOnly = true, you = new Vector3(37f, 0f, 15.0f), youFace = 0f, him = new Vector3(37f, 0f, 17.6f), hisFace = 180f },
             new Outing { id = "fav_tezca", name = "His favourite place", place = "The Sunwheel Ledge", bondNeeded = 5, you = new Vector3(-8.5f, TempleTop, -68.6f), youFace = 90f, him = new Vector3(-6.6f, TempleTop, -69.4f), hisFace = -90f },
             new Outing { id = "fav_rowan", name = "His favourite place", place = "The Garden at Night", bondNeeded = 5, nightOnly = true, you = new Vector3(-14f, 0f, 6.9f), youFace = 90f, him = new Vector3(-12f, 0f, 7.0f), hisFace = -90f },
-            // Hector and Tzayul's favourite places, owner-approved 23 Dec ("Young heroes' bond-5 places: Hector and Tzayul")
+            // Tlachi and Tzayul's favourite places, owner-approved 23 Dec ("Young heroes' bond-5 places: Tlachi and Tzayul")
             new Outing { id = "fav_hector", name = "His favourite place", place = "The Warden's Table", bondNeeded = 5, nightOnly = true, you = new Vector3(-18.4f, 0f, -3.6f), youFace = 250f, him = new Vector3(-19.5f, 0f, -4.5f), hisFace = 55f },   // inside the palace's west gate, by the gate ledger
             new Outing { id = "fav_tzayul", name = "His favourite place", place = "The Herald's Step", bondNeeded = 5, nightOnly = true, you = new Vector3(-0.9f, TempleTop, -67.6f), youFace = 20f, him = new Vector3(0.9f, TempleTop, -67.6f), hisFace = -20f },   // the top of the temple's grand stair, over the city
             new Outing { id = "fav_pip", name = "His favourite place", place = "The Tavern Roof", bondNeeded = 5, you = new Vector3(37f, 5.65f, 18f), youFace = 270f, him = new Vector3(38.6f, 5.65f, 19.2f), hisFace = -110f },
@@ -317,7 +317,7 @@ namespace Aetherweave
 
         GameObject inviteBoat;
 
-        /// <summary>The canoe you and he sit in on a boat outing (the chinampa fields, Hector's racing reach): between your two
+        /// <summary>The canoe you and he sit in on a boat outing (the chinampa fields, Tlachi's racing reach): between your two
         /// seats, its length along the line from his seat to yours. (It used to sit at a fixed spot off the fields' landing,
         /// which the east wall moving in left 42 m from the seats.)</summary>
         void InviteBoat(bool show, Outing o)

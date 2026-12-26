@@ -548,7 +548,7 @@ namespace Aetherweave
             // and class boxes side by side, each with its symbol (the favourite and lock sit beside the portrait, owner 23 Dec)
             var nameRow = Widgets.Row(head, 84, 14);
             var hc = c;
-            var nm = UI.Text(nameRow, c.displayName, 66, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
+            var nm = UI.Text(nameRow, c.FullName, 66, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             var elTag = UI.Tag(nameRow, ElementInfo.Name(c.element), HeroFilter.ElementColor(c.element));
             HeroInfoPopups.Tappable(elTag, ElementInfo.Name(c.element), () => HeroInfoPopups.ShowElement(hc));
             TagIcon(elTag, Game.DB != null ? Game.DB.ElementIcon(c.element) : null, ElementInfo.Name(c.element));

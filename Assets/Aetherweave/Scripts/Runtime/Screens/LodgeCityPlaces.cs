@@ -86,7 +86,7 @@ namespace Aetherweave
         void Gatehouse(Transform root)
         {
             var s = Holder(root, "Gatehouse");
-            // made bigger for Hector's warden's room (owner, 20 Dec): it grows west, the stair now climbs along the
+            // made bigger for Tlachi's warden's room (owner, 20 Dec): it grows west, the stair now climbs along the
             // north edge from the west, and the door is on the east face, toward the causeway
             const float x0 = GHx0, x1 = GHx1, z0 = GHz0, z1 = GHz1, h = 7f;
             LBlock("TowerN", mStone, s, x0, -7.3f, 0f, h, z1 - 0.3f, z1, 3f, true);

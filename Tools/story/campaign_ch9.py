@@ -49,7 +49,7 @@ stage("9-1", "The Cloud Forest", 69, 1.35, [[G, C], [G, G, C]], "road",
       card("The Cloud Forest", "sky", "East from the capital, and down, and down. The great road ends at a last way station; past it, a path of mossy steps drops into cloud. Kusi has never been beyond the station. He mentions this twelve times."))
 
 stage("9-2", "Mist and Moss", 69, 1.35, [[DM, NM], [DM, NM, NM]], "road",
-      card("Mist and Moss", "dawn", "Trees bearded with moss, orchids on every branch, mist so thick that Hector keeps one hand on Tezca's shoulder. Things move in the cloud, close and quiet, and they are not birds."))
+      card("Mist and Moss", "dawn", "Trees bearded with moss, orchids on every branch, mist so thick that Tlachi keeps one hand on Tezca's shoulder. Things move in the cloud, close and quiet, and they are not birds."))
 
 stage("9-3", "The River's Head", 70, 1.35, [[W, RW], [W, W, RW]], "road",
       card("The River's Head", "dusk", "The streams run together and become a river, brown and fast, going east. On the bank, Reyn crouches over the mud for a long time. Forty pairs of iron boots. Hounds. A big bird's feet, clawed like hands. And one set, light and careful, that he knows. \"Kael.\" Someone is going down this river ahead of them."))
@@ -65,7 +65,7 @@ stage("9-6", "The Burned Village", 71, 1.4, [[IS, IS], [IS, IS, HD]], "",
           ("N", "The village stood on stilts over the river. Now it is black posts in the water, still smoking. Burned nets hang from the poles. On the bank sit the survivors: giant otters, a pair of old river turtles, children wrapped in leaves."),
           ("N", "In the middle of the ash, a tiger in a dark coat is carrying river water in a clay pot from the ruins and pouring it over the last hut that still has a roof."),
           ("S", "reyn", "serious", "Kael."),
-          ("N", "Hector steps in front of Tezca. Kael doesn't turn round. He fills the pot again."),
+          ("N", "Tlachi steps in front of Tezca. Kael doesn't turn round. He fills the pot again."),
           ("S", "kael", None, "Not today."),
           ("S", "tezca_prince", "angry", "Did you do this?"),
           ("N", "Kael pours. Stops."),
@@ -88,7 +88,7 @@ stage("9-6", "The Burned Village", 71, 1.4, [[IS, IS], [IS, IS, HD]], "",
       ]))
 
 stage("9-7", "Carrasco's Men", 72, 1.4, [[IS, IS, HD], [IS, IS, IS]], "",
-      card("Carrasco's Men", "dusk", "At dusk more boats come up the river with torches lit, to finish what the rearguard started. Kael stands on the bank beside Hector and doesn't say a word. He doesn't need to."))
+      card("Carrasco's Men", "dusk", "At dusk more boats come up the river with torches lit, to finish what the rearguard started. Kael stands on the bank beside Tlachi and doesn't say a word. He doesn't need to."))
 
 stage("9-8", "Kael Turns", 72, 1.0, [], "",
       ("Kael Turns", "night", [
@@ -146,7 +146,7 @@ stage("9-9", "Warriors of the River", 73, 1.45, [[RV, RV], [RV, RV, RV]], "",
 stage("9-10", "Queen Jaci", 73, 1.0, [], "",
       ("Queen Jaci", "palace", [
           ("N", "Deep in the flooded forest, the trees open on a black lake, and on the lake there is a city: houses on great rafts lashed together, bridges of vine between them, carved poles where harpy eagles sit like guards, dolphins sliding under the boardwalks. A city outsiders swear isn't there."),
-          ("N", "On a platform of polished wood sits a giant otter, grey at the muzzle, with a collar of river pearls and a spear taller than Hector."),
+          ("N", "On a platform of polished wood sits a giant otter, grey at the muzzle, with a collar of river pearls and a spear taller than Tlachi."),
           ("S", "Queen Jaci", None, "My warriors say you speak the name of my sister's son. Say it again."),
           ("S", "tezca_prince", None, "Ari Riverdrum. He's a canoe captain on our lake, in the north. He took us across the sea to Ek'chan."),
           ("N", "The Queen sits back, slowly."),
@@ -236,7 +236,7 @@ stage("9-16", "Home Waters", 77, 1.0, [], "home",
           ("N", "Dawn on the lake. The great canoe comes in across the water to Tonatitlan with twenty paddlers singing, and half the city comes down to the docks to see what on earth is making that noise. Mazātl pushes to the front."),
           ("S", "rowan", "serious", "Hands. Now."),
           ("N", "Tezca holds out his hands. Mazātl counts, out loud."),
-          ("S", "rowan", "happy", "...Ten. Good. Hector?"),
+          ("S", "rowan", "happy", "...Ten. Good. Tlachi?"),
           ("S", "hector", None, "Ten."),
           ("S", "rowan", None, "I'm counting myself, thank you."),
           ("N", "Kusi stands on the dock with his mouth open, looking at the temples, the canals, the market, the crowds."),
@@ -256,7 +256,7 @@ stage("9-16", "Home Waters", 77, 1.0, [], "home",
           ("S", "Balam", None, "Then you know what he is."),
           ("S", "kael", "serious", "Yes. That's why I'm here."),
           ("N", "A long silence. Then Balam turns away."),
-          ("S", "Balam", None, "Hector. Find him a room near yours."),
+          ("S", "Balam", None, "Tlachi. Find him a room near yours."),
           ("S", "reyn", None, "I'm already watching him, Great Chief."),
           ("N", "Something that might almost be a smile crosses Balam's face, and is gone."),
           ("BG", "steps"),

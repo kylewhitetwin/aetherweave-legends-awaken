@@ -958,7 +958,8 @@
   },
   {
    "id": "hector",
-   "name": "Hector Vale",
+   "name": "Tlachi Tepan",
+   "fullName": "Cuetlachtli Tepan",
    "title": "Shield-bearer of the West Gate",
    "rarity": 3,
    "element": "tide",
@@ -9738,7 +9739,7 @@
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "Lord Hector jumped this in one go. I have to jump it too."
+     "text": "Lord Tlachi jumped this in one go. I have to jump it too."
     },
     {
      "kind": "Say",
@@ -10125,7 +10126,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hector blocks the gate with his halberd, stern, as you return late."
+     "text": "Tlachi blocks the gate with his halberd, stern, as you return late."
     },
     {
      "kind": "Say",
@@ -10174,7 +10175,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "You find Hector at his post at dawn, eyes heavy but alert."
+     "text": "You find Tlachi at his post at dawn, eyes heavy but alert."
     },
     {
      "kind": "Say",
@@ -10192,7 +10193,7 @@
      "text": "",
      "choices": [
       {
-       "text": "Thank you, Hector.",
+       "text": "Thank you, Tlachi.",
        "reply": "...You're the first to say that. I'll remember it."
       },
       {
@@ -10223,7 +10224,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hector shows you a key on a chain around his neck."
+     "text": "Tlachi shows you a key on a chain around his neck."
     },
     {
      "kind": "Say",
@@ -11891,7 +11892,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Hector! I thought my father sent the soldiers to the east gate.",
+     "text": "Tlachi! I thought my father sent the soldiers to the east gate.",
      "choices": [],
      "emotion": "surprised"
     },
@@ -11919,7 +11920,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "You're not from Tonatitlan, so I'll tell you. Every boy here is handed a sword before he's handed a trade. My father sold cacao and kept a spear behind his counter. So did his father.",
+     "text": "You're not from Tonatitlan, so I'll tell you. Every boy here is handed a sword before he's handed a trade. My father sells cacao and keeps a spear behind his counter. So did his mother.",
      "choices": [],
      "emotion": "serious"
     },
@@ -11933,7 +11934,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A Mossling lurches out from under the fruit cart. The haft of Hector's halberd meets it with a dull thump, and it tumbles back across the stones.",
+     "text": "A Mossling lurches out from under the fruit cart. The haft of Tlachi's halberd meets it with a dull thump, and it tumbles back across the stones.",
      "choices": []
     },
     {
@@ -11944,14 +11945,14 @@
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "Lord Hector! I brought my broom!",
+     "text": "Lord Tlachi! I brought my broom!",
      "choices": [],
      "emotion": "happy"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hector turns a second Mossling aside.",
+     "text": "Tlachi turns a second Mossling aside.",
      "choices": []
     },
     {
@@ -13783,7 +13784,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Strange things keep appearing in the lodge. A pearl in Hector's boot. A lute string for Noct. A jar of honey on Suamo's pillow.",
+     "text": "Strange things keep appearing in the lodge. A pearl in Tlachi's boot. A lute string for Noct. A jar of honey on Suamo's pillow.",
      "choices": []
     },
     {
@@ -14255,7 +14256,7 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "I didn't ask you. I'm telling Hector. You can do what you like.",
+     "text": "I didn't ask you. I'm telling Tlachi. You can do what you like.",
      "choices": []
     },
     {
@@ -14342,7 +14343,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hector is already there, halberd on his shoulder, Reyn beside him.",
+     "text": "Tlachi is already there, halberd on his shoulder, Reyn beside him.",
      "choices": []
     },
     {
@@ -14364,7 +14365,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hector closes his eyes, just for a moment.",
+     "text": "Tlachi closes his eyes, just for a moment.",
      "choices": []
     }
    ]
@@ -14468,7 +14469,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The doors open. Tezca walks in, muddy to the knees, with Hector, Reyn, Mazātl and the Weaver behind him. The hall goes silent.",
+     "text": "The doors open. Tezca walks in, muddy to the knees, with Tlachi, Reyn, Mazātl and the Weaver behind him. The hall goes silent.",
      "choices": []
     },
     {
@@ -14674,7 +14675,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "As they leave, Hector lets out a breath he has been holding since the doors.",
+     "text": "As they leave, Tlachi lets out a breath he has been holding since the doors.",
      "choices": []
     },
     {
@@ -15423,7 +15424,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Tezca. You will go, in my name. Hector goes with you. Reyn. Mazātl, to heal. And the Weaver, since you are their keeper and they are yours.",
+     "text": "Tezca. You will go, in my name. Tlachi goes with you. Reyn. Mazātl, to heal. And the Weaver, since you are their keeper and they are yours.",
      "choices": [],
      "name": "Balam",
      "emotion": "serious"
@@ -15536,7 +15537,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hector checks every strap twice. Reyn stands on the bottom step, looking east across the water.",
+     "text": "Tlachi checks every strap twice. Reyn stands on the bottom step, looking east across the water.",
      "choices": []
     },
     {
@@ -16165,7 +16166,7 @@
        "reply": ""
       },
       {
-       "text": "Hector, cover him!",
+       "text": "Tlachi, cover him!",
        "reply": ""
       }
      ]
@@ -16173,7 +16174,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hector is already drawing his halberd.",
+     "text": "Tlachi is already drawing his halberd.",
      "choices": []
     },
     {
@@ -16566,7 +16567,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hector, from inside a blanket:",
+     "text": "Tlachi, from inside a blanket:",
      "choices": []
     },
     {
@@ -16740,7 +16741,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hector unfurls Balam's jaguar banner on his halberd.",
+     "text": "Tlachi unfurls Balam's jaguar banner on his halberd.",
      "choices": []
     },
     {
@@ -17600,7 +17601,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He jumps, misses the canoe by half a length, and Hector hauls him in by the sash.",
+     "text": "He jumps, misses the canoe by half a length, and Tlachi hauls him in by the sash.",
      "choices": []
     },
     {
@@ -18524,7 +18525,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca and Hector exchange a look. Across the sea. Again.",
+     "text": "Tezca and Tlachi exchange a look. Across the sea. Again.",
      "choices": []
     },
     {
@@ -18792,7 +18793,7 @@
        "reply": ""
       },
       {
-       "text": "(Shout for Hector.)",
+       "text": "(Shout for Tlachi.)",
        "reply": ""
       }
      ]
@@ -18820,7 +18821,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "It is enough. Hector's halberd comes through the dark, the blade meant for Tezca's throat bites into the mat instead, and the room explodes.",
+     "text": "It is enough. Tlachi's halberd comes through the dark, the blade meant for Tezca's throat bites into the mat instead, and the room explodes.",
      "choices": []
     },
     {
@@ -19227,7 +19228,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The tunnel narrows to a crack between two shoulders of rock. Hector goes through sideways. Mazātl and Ollin slip after him. Tochin doesn't even duck. Then Bram.",
+     "text": "The tunnel narrows to a crack between two shoulders of rock. Tlachi goes through sideways. Mazātl and Ollin slip after him. Tochin doesn't even duck. Then Bram.",
      "choices": []
     },
     {
@@ -19289,7 +19290,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A splash of oil, a heave, and Bram pops through like a cork, landing on Hector.",
+     "text": "A splash of oil, a heave, and Bram pops through like a cork, landing on Tlachi.",
      "choices": []
     },
     {
@@ -19401,7 +19402,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hector looks at the shaft. At Tochin. At the shaft.",
+     "text": "Tlachi looks at the shaft. At Tochin. At the shaft.",
      "choices": []
     },
     {
@@ -19413,20 +19414,20 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tochin climbs. Halfway up a stone slips, and he hangs by one paw while Hector forgets to breathe. Then he is over the lip. A rope comes snaking down.",
+     "text": "Tochin climbs. Halfway up a stone slips, and he hangs by one paw while Tlachi forgets to breathe. Then he is over the lip. A rope comes snaking down.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "Lord Hector! I did it!",
+     "text": "Lord Tlachi! I did it!",
      "choices": [],
      "emotion": "happy"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hector, quietly:",
+     "text": "Tlachi, quietly:",
      "choices": []
     },
     {
@@ -20696,7 +20697,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hector has followed them down, armour on, pack already packed.",
+     "text": "Tlachi has followed them down, armour on, pack already packed.",
      "choices": []
     },
     {
@@ -20711,7 +20712,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Hector... not this time.",
+     "text": "Tlachi... not this time.",
      "choices": [],
      "emotion": "sad"
     },
@@ -20732,7 +20733,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A long pause. Hector unbuckles the pack. Then he puts a hand on Tezca's shoulder.",
+     "text": "A long pause. Tlachi unbuckles the pack. Then he puts a hand on Tezca's shoulder.",
      "choices": []
     },
     {
@@ -22286,7 +22287,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Not you, Hector. Every guard in this city learned to fight obsidian. You've fought steel now. Teach them.",
+     "text": "Not you, Tlachi. Every guard in this city learned to fight obsidian. You've fought steel now. Teach them.",
      "choices": [],
      "name": "Balam",
      "emotion": "serious"
@@ -22294,7 +22295,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hector looks at Tezca. Then he nods, slowly.",
+     "text": "Tlachi looks at Tezca. Then he nods, slowly.",
      "choices": []
     },
     {
@@ -24873,7 +24874,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tonatitlan, days later. The crew comes up the palace steps straight off Marrek's boat, salt still on them. Bram is waiting at the top, and Hector beside him, dusty from the training yard.",
+     "text": "Tonatitlan, days later. The crew comes up the palace steps straight off Marrek's boat, salt still on them. Bram is waiting at the top, and Tlachi beside him, dusty from the training yard.",
      "choices": []
     },
     {
@@ -25294,7 +25295,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "That's all. And Hector goes with you. Hector, the guards can finish learning without you.",
+     "text": "That's all. And Tlachi goes with you. Tlachi, the guards can finish learning without you.",
      "choices": [],
      "name": "Balam",
      "emotion": "serious"
@@ -25458,7 +25459,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "No road, no path, no village. Only jungle, rivers to wade and Reyn's nose for the way. Hector cuts the vines; the vines cut back.",
+     "text": "No road, no path, no village. Only jungle, rivers to wade and Reyn's nose for the way. Tlachi cuts the vines; the vines cut back.",
      "choices": []
     }
    ]
@@ -25695,7 +25696,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Dawn on the great road. The crew is bandaging bites when a tall llama in a red-and-cream tunic comes running down the steps, a long knotted cord swinging from his belt, and nearly runs straight into Hector.",
+     "text": "Dawn on the great road. The crew is bandaging bites when a tall llama in a red-and-cream tunic comes running down the steps, a long knotted cord swinging from his belt, and nearly runs straight into Tlachi.",
      "choices": []
     },
     {
@@ -25815,7 +25816,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Bridges of woven grass rope sway over gorges so deep the river is a thread. Hector crosses with his eyes shut. Kusi crosses at a run, talking.",
+     "text": "Bridges of woven grass rope sway over gorges so deep the river is a thread. Tlachi crosses with his eyes shut. Kusi crosses at a run, talking.",
      "choices": []
     }
    ]
@@ -26059,7 +26060,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He looks at Hector.",
+     "text": "He looks at Tlachi.",
      "choices": []
     },
     {
@@ -26679,7 +26680,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Trees bearded with moss, orchids on every branch, mist so thick that Hector keeps one hand on Tezca's shoulder. Things move in the cloud, close and quiet, and they are not birds.",
+     "text": "Trees bearded with moss, orchids on every branch, mist so thick that Tlachi keeps one hand on Tezca's shoulder. Things move in the cloud, close and quiet, and they are not birds.",
      "choices": []
     }
    ]
@@ -26760,7 +26761,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hector steps in front of Tezca. Kael doesn't turn round. He fills the pot again.",
+     "text": "Tlachi steps in front of Tezca. Kael doesn't turn round. He fills the pot again.",
      "choices": []
     },
     {
@@ -26906,7 +26907,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "At dusk more boats come up the river with torches lit, to finish what the rearguard started. Kael stands on the bank beside Hector and doesn't say a word. He doesn't need to.",
+     "text": "At dusk more boats come up the river with torches lit, to finish what the rearguard started. Kael stands on the bank beside Tlachi and doesn't say a word. He doesn't need to.",
      "choices": []
     }
    ]
@@ -27248,7 +27249,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "On a platform of polished wood sits a giant otter, grey at the muzzle, with a collar of river pearls and a spear taller than Hector.",
+     "text": "On a platform of polished wood sits a giant otter, grey at the muzzle, with a collar of river pearls and a spear taller than Tlachi.",
      "choices": []
     },
     {
@@ -27799,7 +27800,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "...Ten. Good. Hector?",
+     "text": "...Ten. Good. Tlachi?",
      "choices": [],
      "emotion": "happy"
     },
@@ -27941,7 +27942,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Hector. Find him a room near yours.",
+     "text": "Tlachi. Find him a room near yours.",
      "choices": [],
      "name": "Balam"
     },
@@ -28878,7 +28879,7 @@
       },
       {
        "text": "Guard the Weaver!",
-       "reply": "Hector, Kael, keep him off the Weaver!"
+       "reply": "Tlachi, Kael, keep him off the Weaver!"
       }
      ]
     }
@@ -28971,7 +28972,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Night, on the pass above the plain. Nobody has spoken for a long time. Kusi is tying knots round Hector's arm. Bram sits apart, looking at nothing.",
+     "text": "Night, on the pass above the plain. Nobody has spoken for a long time. Kusi is tying knots round Tlachi's arm. Bram sits apart, looking at nothing.",
      "choices": []
     },
     {
@@ -29244,7 +29245,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Mazātl pushes through the crowd, takes one look at Hector's arm and starts unwrapping it.",
+     "text": "Mazātl pushes through the crowd, takes one look at Tlachi's arm and starts unwrapping it.",
      "choices": []
     },
     {
@@ -29595,7 +29596,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tochin opens his mouth, sees Hector's face, and closes it.",
+     "text": "Tochin opens his mouth, sees Tlachi's face, and closes it.",
      "choices": []
     },
     {
@@ -30183,7 +30184,7 @@
        "reply": "Back, Tochin! Shield up, and stay behind me!"
       },
       {
-       "text": "Hector, cover him!",
+       "text": "Tlachi, cover him!",
        "reply": "I've got him! Everyone, on the warrior!"
       }
      ]
@@ -30224,7 +30225,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "On the wall, afterwards, Hector finds Tochin still holding the plume.",
+     "text": "On the wall, afterwards, Tlachi finds Tochin still holding the plume.",
      "choices": []
     },
     {
@@ -30265,7 +30266,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hector looks at him for a long moment.",
+     "text": "Tlachi looks at him for a long moment.",
      "choices": []
     },
     {
@@ -30561,7 +30562,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The last lamp goes out. A black panther steps out of the dark among the defenders, twin daggers drawn, his eyes empty. Nobody heard him come. Tochin, on the wall with Hector, knows him at once.",
+     "text": "The last lamp goes out. A black panther steps out of the dark among the defenders, twin daggers drawn, his eyes empty. Nobody heard him come. Tochin, on the wall with Tlachi, knows him at once.",
      "choices": []
     },
     {
@@ -30725,7 +30726,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "You were champion of the Pit for three summers. They'll follow you. Hector goes with you, and Kael, and Reyn, and Kusi.",
+     "text": "You were champion of the Pit for three summers. They'll follow you. Tlachi goes with you, and Kael, and Reyn, and Kusi.",
      "choices": []
     },
     {
@@ -30752,7 +30753,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hector looks at Balam. Balam nods.",
+     "text": "Tlachi looks at Balam. Balam nods.",
      "choices": []
     },
     {
@@ -30936,7 +30937,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "His eyes find Hector, and something like a smile pulls at his empty face.",
+     "text": "His eyes find Tlachi, and something like a smile pulls at his empty face.",
      "choices": []
     },
     {
@@ -30969,8 +30970,8 @@
      "text": "",
      "choices": [
       {
-       "text": "Hector, take the front!",
-       "reply": "Hector, front! Kael, his left! I'll take the middle!"
+       "text": "Tlachi, take the front!",
+       "reply": "Tlachi, front! Kael, his left! I'll take the middle!"
       },
       {
        "text": "Bram, hit him!",
@@ -30990,7 +30991,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, the snow leopard falls on the causeway. As the chain drags him away, he looks back at Hector.",
+     "text": "Afterwards, the snow leopard falls on the causeway. As the chain drags him away, he looks back at Tlachi.",
      "choices": []
     },
     {
@@ -31650,7 +31651,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "I used to say a ruler keeps his people safe. In the mountains, you told a king that a ruler keeps them together. Hector told me. You were right, and I was too proud to say it.",
+     "text": "I used to say a ruler keeps his people safe. In the mountains, you told a king that a ruler keeps them together. Tlachi told me. You were right, and I was too proud to say it.",
      "choices": [],
      "name": "Balam"
     },
@@ -31677,7 +31678,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Tomorrow they come up these steps. All of them. Hector, you hold the steps with my son. Whatever happens, bring him back.",
+     "text": "Tomorrow they come up these steps. All of them. Tlachi, you hold the steps with my son. Whatever happens, bring him back.",
      "choices": [],
      "name": "Balam",
      "emotion": "serious"
@@ -32133,13 +32134,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The wheel chamber. Tezca wakes beside his father. Half a wheel lies cracked on the floor. Yaotl is standing in the doorway, and Hector and Kael are behind him.",
+     "text": "The wheel chamber. Tezca wakes beside his father. Half a wheel lies cracked on the floor. Yaotl is standing in the doorway, and Tlachi and Kael are behind him.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Hector. The south causeway's burning, and the wounded are trapped. Get them out. Kael, the steps. There are still soldiers on the steps.",
+     "text": "Tlachi. The south causeway's burning, and the wounded are trapped. Get them out. Kael, the steps. There are still soldiers on the steps.",
      "choices": [],
      "name": "Yaotl",
      "emotion": "serious",
@@ -32346,7 +32347,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "At the foot of the steps, Hector stands very still.",
+     "text": "At the foot of the steps, Tlachi stands very still.",
      "choices": []
     },
     {
@@ -32395,7 +32396,7 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "Hector. It's hours old. He doesn't want to be followed.",
+     "text": "Tlachi. It's hours old. He doesn't want to be followed.",
      "choices": [],
      "emotion": "sad"
     },
@@ -32424,7 +32425,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hector stands on the last step, looking out at the empty lake, and shouts it anyway, the order Balam gave him.",
+     "text": "Tlachi stands on the last step, looking out at the empty lake, and shouts it anyway, the order Balam gave him.",
      "choices": []
     },
     {
@@ -36108,8 +36109,8 @@
    "owner": "hector",
    "cls": "Tank",
    "any": false,
-   "bestFor": "Best for Hector: HP and damage reduction for a steady Tide guard.",
-   "desc": "Hector's wooden practice halberd. It still hurts.",
+   "bestFor": "Best for Tlachi: HP and damage reduction for a steady Tide guard.",
+   "desc": "Tlachi's wooden practice halberd. It still hurts.",
    "pool": true,
    "icon": "wpn_sig_hector"
   },

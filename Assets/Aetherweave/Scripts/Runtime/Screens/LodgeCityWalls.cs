@@ -6,7 +6,7 @@ namespace Aetherweave
     /// <summary>
     /// The city's outer walls, gates and causeways (owner's plan, 20 Dec: "Residential ring, walls and gates: plan").
     /// A square of stone walls 7 m high and 4 m thick, about 185 m out, with a walk along the top all the way round,
-    /// reached by a stair beside each gate. Four gates where the causeways pass through: the West gate (Hector's post,
+    /// reached by a stair beside each gate. Four gates where the causeways pass through: the West gate (Tlachi's post,
     /// over the West Causeway and the canoe to Bram's yard), the East gate with its water gate for the farm canoe, and
     /// the new North and South gates. Three new causeways: East (market to the East gate and down onto the fields),
     /// North (through the palace precinct's north gate, now open) and South (from the temple plaza).

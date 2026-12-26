@@ -191,7 +191,7 @@ stage("7-15", "Boss: Kael again", 57, 1.3, [[KA]], "",
 
 stage("7-16", "Third Homecoming", 58, 1.0, [], "home",
       ("Third Homecoming", "steps", [
-          ("N", "Tonatitlan, days later. The crew comes up the palace steps straight off Marrek's boat, salt still on them. Bram is waiting at the top, and Hector beside him, dusty from the training yard."),
+          ("N", "Tonatitlan, days later. The crew comes up the palace steps straight off Marrek's boat, salt still on them. Bram is waiting at the top, and Tlachi beside him, dusty from the training yard."),
           ("S", "bram", "happy", "The Pit loved the fountain."),
           ("S", "xico", "angry", "I'm not talking to you."),
           ("S", "hector", "happy", "You're late. The guards can almost fight steel now."),

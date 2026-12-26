@@ -8,6 +8,9 @@ namespace Aetherweave
     {
         public string id = "new_hero";
         public string displayName = "New Hero";
+        [Tooltip("His full name, shown only in the hero page header when it differs from the name he goes by (Cuetlachtli Tepan goes by Tlachi, owner 26 Dec). Empty: displayName.")]
+        public string fullName = "";
+        public string FullName { get { return string.IsNullOrEmpty(fullName) ? displayName : fullName; } }
         public string title = "Title";
         [Range(3, 5)] public int rarity = 3;
         public Element element;
@@ -87,7 +90,7 @@ namespace Aetherweave
         public int formOrder;
         [Tooltip("A later form: his own lines; like every hero who isn't a child, his bond goes past 5 once Act 2 starts.")]
         public bool adult;
-        [Tooltip("A hero under 18 (Tezca, the prince, Mazātl, Tochin, Hector, Tzayul): his bond stops at 5; a later form of his goes on to 10 (owner, 22 Dec).")]
+        [Tooltip("A hero under 18 (Tezca, the prince, Mazātl, Tochin, Tlachi, Tzayul): his bond stops at 5; a later form of his goes on to 10 (owner, 22 Dec).")]
         public bool child;
         [Tooltip("Not released yet: hidden from players (lists, summons) unless owned; test mode shows him and adds him when tapped.")]
         public bool unreleased;

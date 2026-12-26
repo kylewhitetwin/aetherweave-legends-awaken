@@ -731,7 +731,7 @@ namespace Aetherweave
 
         // ---------- bond (owner: 21 Dec bond to 10; 22 Dec who reaches it) ----------
         // Bonds 1-5 are Act 1. Once Act 2 starts, every hero who isn't a child goes on to 10; a child (Tezca, the
-        // prince, Linden, Pip, Hector, Tzayul) stops at 5; a later form of his carries the shared bond on to 10.
+        // prince, Linden, Pip, Tlachi, Tzayul) stops at 5; a later form of his carries the shared bond on to 10.
 
         public const int MaxBond = 10;
         static readonly int[] bondNeed = { 100, 100, 100, 100, 100, 150, 200, 250, 300, 350 };

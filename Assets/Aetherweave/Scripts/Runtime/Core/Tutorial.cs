@@ -179,7 +179,7 @@ namespace Aetherweave
         {
             switch (r)
             {
-                case Role.Tank: return "Guardian: taunts and shields the team. You already have Hector, so a second Guardian makes battles slower but safer.";
+                case Role.Tank: return "Guardian: taunts and shields the team. You already have Tlachi, so a second Guardian makes battles slower but safer.";
                 case Role.DPS: return "Striker: heavy damage. Bosses fall faster.";
                 case Role.Afflictor: return "Afflictor: poisons and paralyzes. Strong against bosses.";
                 case Role.Controller: return "Controller: slows enemies and pushes their turns back.";

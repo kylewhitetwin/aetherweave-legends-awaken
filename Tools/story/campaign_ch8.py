@@ -54,7 +54,7 @@ stage("8-1", "South by Sea", 59, 1.0, [], "home",
           ("N", "Balam looks at the drawing for a long time. Since the night by the door, he has said nothing about the wheel."),
           ("S", "Balam", None, "...Go."),
           ("S", "tezca_prince", "surprised", "That's all?"),
-          ("S", "Balam", "serious", "That's all. And Hector goes with you. Hector, the guards can finish learning without you."),
+          ("S", "Balam", "serious", "That's all. And Tlachi goes with you. Tlachi, the guards can finish learning without you."),
           ("S", "hector", "serious", "Yes, Great Chief."),
           ("S", "Balam", "serious", "Bring him back."),
           ("S", "hector", None, "I always do."),
@@ -77,7 +77,7 @@ stage("8-3", "The Isthmus", 60, 1.25, [[RW, C], [RW, C, RW]], "road",
       card("The Isthmus", "sky", "Where the land narrows to a neck between two seas, Marrek puts them ashore, salutes, and is gone. \"Try not to die,\" he calls. \"You still owe me a favour.\""))
 
 stage("8-4", "The Roadless Country", 60, 1.25, [[DH, G], [DH, DH, G]], "road",
-      card("The Roadless Country", "dusk", "No road, no path, no village. Only jungle, rivers to wade and Reyn's nose for the way. Hector cuts the vines; the vines cut back."))
+      card("The Roadless Country", "dusk", "No road, no path, no village. Only jungle, rivers to wade and Reyn's nose for the way. Tlachi cuts the vines; the vines cut back."))
 
 stage("8-5", "The Foothills", 61, 1.25, [[W, W], [W, SD]], "road",
       card("The Foothills", "dawn", "The trees thin. The air turns cold and thin, and every breath counts. Ahead, mountains climb into the clouds."))
@@ -116,7 +116,7 @@ stage("8-7", "Leoncio's Hounds", 62, 1.25, [[IH, IH], [IH, IH, HD]], "",
 
 stage("8-8", "Kusi", 62, 1.0, [], "",
       ("Kusi", "dawn", [
-          ("N", "Dawn on the great road. The crew is bandaging bites when a tall llama in a red-and-cream tunic comes running down the steps, a long knotted cord swinging from his belt, and nearly runs straight into Hector."),
+          ("N", "Dawn on the great road. The crew is bandaging bites when a tall llama in a red-and-cream tunic comes running down the steps, a long knotted cord swinging from his belt, and nearly runs straight into Tlachi."),
           ("S", "kusi", "surprised", "Sorry! Sorry. Morning! Was that the hounds? That was the hounds. I heard them from the third bridge. You're not from the army. You're not from the capital. You're not from anywhere I know, and I know everywhere the road goes."),
           ("S", "tezca_prince", None, "We're from Tonatitlan. In the north."),
           ("S", "kusi", "happy", "North of the north? Wonderful. Kusi. I run the road. Messages, mostly. Sometimes soup. I'm carrying a cord for the king from the general, which I shouldn't tell you, so I haven't."),
@@ -135,7 +135,7 @@ stage("8-9", "The Great Road", 63, 1.25, [[W, NM], [W, NM, NM]], "",
       card("The Great Road", "sky", "Stone steps cut up the mountainsides, carved terraces of maize and potatoes falling away below. Kusi tells them about every single step. Something up ahead has been eating the llama herds."))
 
 stage("8-10", "The Rope Bridges", 63, 1.25, [[C, C], [C, SD]], "",
-      card("The Rope Bridges", "sky", "Bridges of woven grass rope sway over gorges so deep the river is a thread. Hector crosses with his eyes shut. Kusi crosses at a run, talking."))
+      card("The Rope Bridges", "sky", "Bridges of woven grass rope sway over gorges so deep the river is a thread. Tlachi crosses with his eyes shut. Kusi crosses at a run, talking."))
 
 stage("8-11", "The Way Stations", 64, 1.3, [[IH, HD], [IH, IH, HD]], "",
       card("The Way Stations", "dusk", "The runners' rest houses along the road should be full of runners. They are full of Leoncio's hounds instead."))
@@ -175,7 +175,7 @@ stage("8-14", "Boss: Caelum (freed)", 65, 1.35, [[CA]], "",
           ("N", "In the last of the clash, Kusi darts behind the throne, snatches the gold disc off the king's chest and throws it, end over end, to the Weaver. It is warm, and it hums; a thread of light runs from it to the snow leopard, pulled tight like a chain. The Weaver presses the shard to the chain, and it breaks with a sound like a bell."),
           ("N", "The snow leopard blinks. Colour comes back into his eyes. He looks round the throne room, at the clouds drifting past the windows."),
           ("S", "caelum", "sad", "...What a terribly beautiful place to have been a prisoner."),
-          ("N", "He looks at Hector."),
+          ("N", "He looks at Tlachi."),
           ("S", "caelum", "happy", "You must be the honest one. You have the face for it."),
           ("S", "hector", "embarrassed", "I..."),
           ("S", "caelum", None, "Don't lose it."),

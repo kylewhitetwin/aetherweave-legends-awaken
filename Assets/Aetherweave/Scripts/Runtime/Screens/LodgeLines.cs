@@ -69,11 +69,11 @@ namespace Aetherweave
             L(Emotion.Neutral, "Every morning I tell myself I'll stop and watch the sun come up over the water. Then I punch something instead."),
         };
 
-        /// <summary>Hector's lines in his warden's room (dusk). Approved by the owner 20 Dec.</summary>
+        /// <summary>Tlachi's lines in his warden's room (dusk). Approved by the owner 20 Dec.</summary>
         [NoAutoStaticsCleanup] public static readonly Line[] HectorRoom =
         {
             L(Emotion.Serious, "Gate closes at sundown. Every night for a hundred and twelve years. Tonight too."),
-            L(Emotion.Neutral, "Three arrivals today, two departures, and one goat I am choosing not to write down."),
+            L(Emotion.Neutral, "Three arrivals today, two departures, and one turkey I am choosing not to write down."),
             L(Emotion.Happy, "You can sit if you like. The stool's my father's. He's on the wall till midnight, so tonight it's yours."),
             L(Emotion.Embarrassed, "The cup? Junior canoe. Last summer. Father doesn't know. ...You didn't hear that."),
         };
@@ -197,7 +197,6 @@ namespace Aetherweave
             { "garrick", new[] { L(Emotion.Neutral, "Forge soot comes off in the third rinse. Not before."), L(Emotion.Serious, "Good bronze and a good bath. Both take heat and patience.") } },
             { "toma", new[] { L(Emotion.Happy, "I want to paint a lantern for the bathhouse. Something with fish on it, for the steam to swim through."), L(Emotion.Happy, "At home we bathed before festivals. Every day here feels a little like a festival.") } },
             { "bram", new[] { L(Emotion.Happy, "Watch this. Eyes only. ...You can't see me, can you?"), L(Emotion.Serious, "Old habit from the canals. You learn patience, floating like this.") } },
-            { "hector", new[] { L(Emotion.Neutral, "An hour off the gate. The ledger can wait. Just this once."), L(Emotion.Serious, "I note the names of everyone who comes in. Out of habit. You're the fourth today.") } },
             { "reyn", new[] { L(Emotion.Neutral, "Too many people. Too much steam. ...It's nice, though."), L(Emotion.Serious, "I'll take the corner. I like to see the door.") } },
             { "finn", new[] { L(Emotion.Surprised, "Fresh water's soft. Weird. I like it."), L(Emotion.Embarrassed, "I'm not allowed to race in the pool anymore. Long story. Mostly splashing.") } },
             { "jasper", new[] { L(Emotion.Neutral, "Bathhouses hear everything. I'm only listening. Professionally."), L(Emotion.Embarrassed, "The mask comes off for the bath. Don't look. ...Fine, you can look.") } },
@@ -431,7 +430,7 @@ namespace Aetherweave
                 new[] { L(Emotion.Embarrassed, "This boat's empty. Definitely empty. Don't lift that sack."), L(Emotion.Neutral, "Night canals are the best roads in the city. Nobody watches the water.") } } },
             { "finn", new[] {
                 new[] { L(Emotion.Happy, "The water's perfect! You coming in or what?"), L(Emotion.Happy, "Bet I can swim the whole canal before you walk it. Ready? Go!") },
-                new[] { L(Emotion.Happy, "*splash* Night swim! The fish are way friendlier now."), L(Emotion.Embarrassed, "Don't tell Hector I'm in here. He'll want my name and a reason.") } } },
+                new[] { L(Emotion.Happy, "*splash* Night swim! The fish are way friendlier now."), L(Emotion.Embarrassed, "Don't tell Tlachi I'm in here. He'll want my name and a reason.") } } },
             { "reyn", new[] {
                 new[] { L(Emotion.Neutral, "From here I can see a sparrow land three streets over."), L(Emotion.Serious, "Wind from the east. Smells like the chinampas. Rain by evening.") },
                 new[] { L(Emotion.Neutral, "City lights blind you to the stars. Out in the dry country, the stars blind you."), L(Emotion.Serious, "I'll keep watch. Scouts don't sleep, we just blink slowly.") } } },

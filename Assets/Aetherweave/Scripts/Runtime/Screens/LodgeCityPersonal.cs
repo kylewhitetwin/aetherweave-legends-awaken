@@ -570,7 +570,7 @@ namespace Aetherweave
             Merge(s);
         }
 
-        // ---------- Hector's warden's room (owner's choices, 20 Dec): the gatehouse's ground floor, made bigger for it
+        // ---------- Tlachi's warden's room (owner's choices, 20 Dec): the gatehouse's ground floor, made bigger for it
         // (LodgeCityPlaces.Gatehouse). The ledger, his family's warden gear, his canoe-cup keepsakes and his watch
         // comforts. He's there at dusk, 17:00 to 19:59, closing up the gate. Lines approved 20 Dec. ----------
 
@@ -612,7 +612,7 @@ namespace Aetherweave
                 var key = Piece("Key", Meshes.Box(0.02f, 0.2f, 0.03f, 1f), bronze, s);
                 key.transform.position = new Vector3(ix1 - 0.07f, 1.32f, GHDoorZ0 - 0.74f + k * 0.04f); key.transform.rotation = Quaternion.Euler(-12f + k * 6f, 0f, 0f);
             }
-            LookAt("Look at the gate keys", new Vector3(ix1 - 1.1f, 0f, GHDoorZ0 - 0.9f), "A ring of heavy bronze keys. Most open gates that were torn down before Hector was born. He oils them every month anyway.");
+            LookAt("Look at the gate keys", new Vector3(ix1 - 1.1f, 0f, GHDoorZ0 - 0.9f), "A ring of heavy bronze keys. Most open gates that were torn down before Tlachi was born. He oils them every month anyway.");
 
             // the cloak on its peg by the west wall
             LBlock("Peg", mWood, s, ix0, ix0 + 0.15f, 2.05f, 2.1f, -49.05f, -48.95f, 1f);
@@ -814,7 +814,7 @@ namespace Aetherweave
         }
 
         /// <summary>A page of the gate ledger: a date line, then rows of square, careful writing in two columns.
-        /// Sides 0 and 1 are Hector's gate ledger and use the painted tex_hector_ledger when it's there; other sides are
+        /// Sides 0 and 1 are Tlachi's gate ledger and use the painted tex_hector_ledger when it's there; other sides are
         /// the plain written pages used round the city (signs, notes, recipes), which stay code-drawn.</summary>
         public static Texture2D LedgerPage(int side)
         {
@@ -830,7 +830,7 @@ namespace Aetherweave
             });
         }
 
-        /// <summary>Hector's childhood race map: a blue canal course with corners, one marked in red.</summary>
+        /// <summary>Tlachi's childhood race map: a blue canal course with corners, one marked in red.</summary>
         public static Texture2D RaceMap()
         {
             var a = CityTex.Load("hector_race_map"); if (a != null) return a;

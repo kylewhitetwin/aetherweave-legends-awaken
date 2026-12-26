@@ -98,7 +98,7 @@ namespace Aetherweave
                     Scene("tut_prologue"),
                     Tap("nav_Campaign", "Monsters are loose in Tonatitlan. Open Story."),
                     Tap("stage_1-1", "Every stage you clear pushes them back and opens something new. The market first!"),
-                    Tap("stage_battle", "Bram and Hector are fighting with us today. I'm right behind you. Into battle!"),
+                    Tap("stage_battle", "Bram and Tlachi are fighting with us today. I'm right behind you. Into battle!"),
                 }
             });
             // 2. after 1-1: levelling
