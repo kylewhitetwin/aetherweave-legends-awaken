@@ -24,7 +24,7 @@ META_TEMPLATE = os.path.join(ROOT, "Assets/Aetherweave/Art/Expressions/bram_neut
 PEOPLE = {
     "balam": "balam", "itzel": "itzel", "yaotl": "yaotl", "ameyal": "ameyal", "ollin": "ollin",
     "aldent": "aldent", "neli": "neli", "priest": "priest", "coralgate_lord": "coralgate_lord",
-    "runner": "runner",            # Tavi Fleetfoot before he joins (prologue alarm)
+    "runner": "runner",            # Tavi Paynal before he joins (prologue alarm)
     "stallholder": "stallholder",  # Renzo Maiz before he joins (stage 1-1)
 }
 EMOTIONS = ["neutral", "happy", "serious", "surprised", "angry", "sad", "embarrassed", "confused"]  # sheet order, 4x2

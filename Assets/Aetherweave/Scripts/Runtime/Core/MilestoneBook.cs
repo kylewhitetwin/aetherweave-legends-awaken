@@ -72,9 +72,9 @@ namespace Aetherweave
                 "The Thousand-Knot Road also gives the whole party +10% SPD for 2 turns." } } },
             // Tavi (owner-approved, 23 Dec): the speed striker
             { "tavi", new Entry { passive = "First to the Gate", text = new[] {
-                "Ring the Alarm also gives the whole party +10% SPD for 2 turns.",
+                "Sound the Alarm also gives the whole party +10% SPD for 2 turns.",
                 "He starts every battle with 30 energy.",
-                "Every enemy Dawnbell Peal hits is pushed back in the turn order." } } },
+                "Every enemy Dawnconch Blast hits is pushed back in the turn order." } } },
             // Lanu and Pizo (owner-approved, 23 Dec): the first 3-star and 4-star heroes who hit every enemy
             { "lanu", new Entry { passive = "Playing Possum", text = new[] {
                 "Thorn-Rot also poisons its target.",

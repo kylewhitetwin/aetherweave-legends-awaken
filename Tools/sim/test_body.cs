@@ -786,9 +786,9 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   // Corin
   var qc=Q(new[]{"corin","durgan"},3,40); var cr=V(qc,"corin"); var cd=V(qc,"durgan"); cd.sealLeft=2; cr.energy=cfg.ultimateCost; qc.HeroAct(cr,ActionKind.Ultimate,null); Check(cd.sealLeft==0,"Corin r3: Kindled Mercy lifts seals");
   // Kesh
-  // Tavi (23 Dec): r1 party SPD after Ring the Alarm, r2 30 energy at the start, r3 Dawnbell Peal pushes enemies back
+  // Tavi (23 Dec): r1 party SPD after Sound the Alarm, r2 30 energy at the start, r3 Dawnconch Blast pushes enemies back
   var qtv=Q(new[]{"tavi","durgan"},3,44); var tv=V(qtv,"tavi"); tv.cooldown=0; qtv.HeroAct(tv,ActionKind.Skill,null);
-  Check(V(qtv,"durgan").buffs.Exists(b=>b.stat==StatKind.SPD&&Math.Abs(b.value-0.1f)<0.001f),"Tavi r1: Ring the Alarm gives the party +10% SPD");
+  Check(V(qtv,"durgan").buffs.Exists(b=>b.stat==StatKind.SPD&&Math.Abs(b.value-0.1f)<0.001f),"Tavi r1: Sound the Alarm gives the party +10% SPD");
   var qrz=Q(new[]{"renzo","durgan"},3,45); var rz=V(qrz,"renzo"); rz.cooldown=0; qrz.HeroAct(rz,ActionKind.Skill,null);
   Check(V(qrz,"durgan").buffs.Exists(b=>b.stat==StatKind.DEF&&Math.Abs(b.value-0.1f)<0.001f),"Renzo r2: Second Helping gives every ally +10% DEF");
   // Nilo (23 Dec): r1 Wet Paint cuts the ATK of the enemies it hits, r2 +15% SPD at the start, r3 The Noon Mural gives every ally +10% ATK

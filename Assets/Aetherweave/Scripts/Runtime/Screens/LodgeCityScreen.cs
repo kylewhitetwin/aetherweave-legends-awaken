@@ -1021,7 +1021,7 @@ namespace Aetherweave
             BuildDawnMural(root);   // Nilo's mural and scaffold on the temple's lowest tier (owner-approved 23 Dec)
             BuildMoonflowers(root);   // Lanu's ring of moonflowers in the palace garden, open after dark (owner-approved 23 Dec)
             BuildReedShallows(root);   // Pizo's reeds and fishing stones in the west canal by the pier (owner-approved 23 Dec)
-            BuildRunnersBell(root);   // Tavi's runners' bell on the tavern roof (owner-approved 23 Dec)
+            BuildRunnersConch(root);   // Tavi's runners' conch on the tavern roof (owner-approved 23 Dec; a conch, not a bell, owner 26 Dec)
             BuildBramYard(root);
             BuildLindenGarden(root);
             BuildQuarterSW(root);

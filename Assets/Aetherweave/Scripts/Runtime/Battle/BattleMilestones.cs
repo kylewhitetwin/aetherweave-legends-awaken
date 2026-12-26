@@ -165,7 +165,7 @@ namespace Aetherweave
             if (M(u, "xico", 1) && target != null && !target.dead && !target.isHero) AddBuff(target, StatKind.DEF, -0.1f, ev, 2);
             // Nilo, Fresh Coat: Wet Paint in the eyes cuts the ATK of each enemy it hit by 10% for 2 turns
             if (M(u, "nilo", 1)) foreach (var f in hitLog) if (!f.dead && !f.isHero) AddBuff(f, StatKind.ATK, -0.1f, ev, 2);
-            // Tavi, First to the Gate: Ring the Alarm gets the whole party moving
+            // Tavi, First to the Gate: Sound the Alarm gets the whole party moving
             if (M(u, "tavi", 1)) foreach (var a in heroes) if (!a.dead) AddBuff(a, StatKind.SPD, 0.1f, ev, 2);
             if (M(u, "tezca", 1))
             {
@@ -463,7 +463,7 @@ namespace Aetherweave
         /// <summary>After a hit lands on t (alive): thorns, Worse the Odds, Keeper of the Last Hour.</summary>
         void MsAfterHit(BattleUnit a, BattleUnit t, float hpBefore, List<BattleEvent> ev)
         {
-            // Tavi's Dawnbell Peal: every enemy it hits is pushed back in the turn order
+            // Tavi's Dawnconch Blast: every enemy it hits is pushed back in the turn order
             if (a.isHero && !t.isHero && !t.dead && ultCaster == a && M(a, "tavi", 3)) PushBack(t);
             if (t.isHero && !a.isHero && !a.dead && t.thornsTurns > 0 && M(t, "bartholomew", 1))
             {
