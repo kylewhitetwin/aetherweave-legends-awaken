@@ -1,0 +1,307 @@
+"""The new campaign, Chapter 3: Tetzcatlan (owner-approved script, 26 Dec 2026;
+doc "Sunweaver Chapter III script", https://claude.ai/artifact/RY45YpCRxra1YNUKeLiUPF).
+
+Adds Chapter 3's 17 stages (after Chapter 2, before the hidden trial stage), their scenes, their map places, the
+Tetzcatlan Guard and the bound-Bartholomew boss. Run after campaign_ch2.py:
+
+    python3 -I Tools/story/campaign_ch3.py
+
+Script lines as in campaign_ch1.py. Running it again replaces Chapter 3 rather than adding it twice.
+"""
+import json, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from campaign_ch1 import scene, CONTENT
+
+B, W = "reefjaw", "direwolf"
+CO, IB, IR, IG, HD, CP = "coyote_raider", "ironshod_boar", "ironshod_ram", "ironshod_badger", "warhound_tracker", "ironshod_captain"
+TG, BOSS = "tetzcatlan_guard", "boss_bartholomew"
+
+ENEMIES = [
+    {"id": TG, "name": "Tetzcatlan Guard", "element": "verdant", "hpMul": 1.4, "atkMul": 1.2, "defMul": 1.35, "speed": 100, "boss": False, "tier": 6,
+     "trait": "Harden", "traitChance": 0.35, "traitPower": 0.15, "desc": "Lord Cacamatl's palace spearmen, in jade-scale armour. They guard the lord, not the city.",
+     "art": "direwolf", "tint": [0.74, 0.95, 0.84]},
+    {"id": BOSS, "name": "Bartholomew, Threadbound", "element": "solar", "hpMul": 6.0, "atkMul": 1.6, "defMul": 1.45, "speed": 104, "boss": True, "tier": 9,
+     "hero": "bartholomew", "trait": "Enrage", "traitChance": 1.0, "traitPower": 0.3,
+     "desc": "A knight from beyond the world, held on a chain of light by a stolen shard. His eyes are empty."},
+]
+
+STAGES = []
+
+
+def stage(sid, name, level, power, waves, place, intro=None, outro=None, boss=False):
+    STAGES.append((sid, name, level, power, waves, place, intro, outro, boss))
+
+
+def card(name, bg, text):
+    return (name, bg, [("N", text)])
+
+
+stage("3-1", "Under the Prince's Banner", 16, 1.0, [], "",
+      ("Under the Prince's Banner", "dawn", [
+          ("N", "Morning. The causeway into Tetzcatlan is white stone, swept clean. Black and green banners hang from the walls, and guards in jade-scale armour watch the crew come, spears level."),
+          ("S", "tezca_prince", "serious", "I am Tezca, son of Balam of Tonatitlan. I come in my father's name to speak with Lord Cacamatl."),
+          ("S", "Gate guard", "serious", "The lord knows who you are. He has known since yesterday."),
+          ("N", "Reyn, low:"),
+          ("S", "reyn", "serious", "Since yesterday. The hound at the village. It ran ahead of us."),
+          ("S", "hildergrant", None, "And this is where I leave you."),
+          ("S", "pip", "surprised", "You're leaving?"),
+          ("S", "hildergrant", None, "Traders go in by the market gate, princes by the front door. Different doors, different prices. Cacamatl's steward buys blades from me. Lots of blades. Lately, more than any city needs."),
+          ("S", "tezca_prince", "angry", "You're selling him swords?"),
+          ("S", "hildergrant", None, "I sell to anyone who pays. Today that's him. Tomorrow, who knows? Maybe you."),
+          ("N", "He flips Pip a silver piece. Pip nearly drops it."),
+          ("S", "hildergrant", "happy", "You won the bet, little squire. The cart came out of the mud."),
+          ("S", "hildergrant", "serious", "And a word, free of charge. Lord Cacamatl smiles with his mouth. Watch his hands."),
+          ("C", "hildergrant", [("Thank you, Hildergrant.", ""), ("Why warn us?", "Because I'd rather bet on you than on him.")]),
+          ("S", "hildergrant", "happy", "Good luck, little prince. If you need me, I'll be wherever the money is."),
+          ("N", "He turns his cart toward the market gate. The great gates swing open."),
+      ]))
+
+stage("3-2", "The Cold Hall", 16, 1.0, [], "",
+      ("The Cold Hall", "palace", [
+          ("N", "Lord Cacamatl's hall is long and cold, lit by narrow windows. At the far end, on a seat of black stone, sits an axolotl with olive skin and dark red gills, wrapped in green. He does not rise."),
+          ("N", "Behind his seat stands a knight in white armour, as still as a statue. His eyes are empty."),
+          ("N", "Tezca, in a whisper:"),
+          ("S", "tezca_prince", "surprised", "Weaver. The knight."),
+          ("S", "Cacamatl", None, "The son of Balam, in my hall, with a handful of strays and a stranger. Your father must think very little of me."),
+          ("S", "pip", "angry", "We're not strays."),
+          ("S", "Cacamatl", "happy", "Of course not. Sit. Eat. You've come a long way to scold me."),
+          ("S", "tezca_prince", "serious", "The village of Cuauhtla pays tribute to my father. Raiders came down from your hills four times this year. Chief Yaretzi sent runners to you, a day's climb. You sent nothing."),
+          ("S", "Cacamatl", None, "Raiders. Coyotes. Hill trash. They come down from everyone's hills, boy. Am I to chase every coyote in the forest because your father takes a fifth of a village's maize? Let your father protect what he taxes."),
+          ("S", "tezca_prince", "angry", "They weren't only coyotes. There were soldiers in iron, and they came from your hills."),
+          ("N", "The smallest pause."),
+          ("S", "Cacamatl", "happy", "You've had a long road. Long roads make shadows look like soldiers."),
+          ("S", "hector", "serious", "The shadows bled, my lord."),
+          ("S", "Cacamatl", None, "Then you'll stay as my guests tonight. All of you. We will talk again in the morning, when you are rested, and perhaps less sure of what you saw."),
+          ("N", "He lifts one hand. Under his sleeve, something glows on a cord at his wrist: a sliver of stone carved with sun-rays. The knight's empty eyes flicker with the same light."),
+          ("N", "Tezca, under his breath:"),
+          ("S", "tezca_prince", "serious", "His hands, Weaver."),
+          ("N", "Across the hall, the Weaver feels it: a hum, like the Sunwheel's, pulling."),
+          ("C", "tezca_prince", [("(Say nothing.)", ""), ("(Look at the knight.)", "")]),
+          ("S", "tezca_prince", "serious", "Thank you, Lord Cacamatl. We accept."),
+      ]))
+
+stage("3-3", "The Corridor", 16, 1.0, [], "",
+      ("The Corridor", "night", [
+          ("N", "Night. The guest rooms open onto a long corridor, with guards at both ends. A young quetzal with a long green tail and a herald's sash trips over the doorsill, arms full of scrolls."),
+          ("S", "tzayul", "embarrassed", "Sorry! Sorry. Herald's apprentice. Proclamations for the morning. I'm not here. I mean, I'm here, but officially I'm delivering these. Very loudly."),
+          ("N", "He drops his voice to a whisper that is still too loud."),
+          ("S", "tzayul", None, "Prince Tezca?"),
+          ("S", "tezca_prince", "serious", "Who's asking?"),
+          ("S", "tzayul", "happy", "Tzayul. I've copied every proclamation in this city for two years, and I've never once been allowed to read one out loud. That's not important. What's important is the one I copied tonight."),
+          ("N", "He unrolls a scroll with shaking hands."),
+          ("S", "tzayul", "serious", "\"At first light, the son of Balam will be held as a guest of Tetzcatlan until Tonatitlan forgives its tribute for ten years.\" That's the version for the market. The other copy says that if Balam refuses, the prince goes to the lord's friends from across the sea."),
+          ("S", "hector", "angry", "A hostage."),
+          ("S", "tzayul", "embarrassed", "A guest. Officially. ...A hostage."),
+          ("S", "reyn", "serious", "Who are the friends from across the sea?"),
+          ("S", "tzayul", "serious", "The ones in steel. They come at night by the lake gate. They bring him iron, and things to pay the coyotes with. And they brought him the knight."),
+      ]))
+
+stage("3-4", "Tzayul's Warning", 16, 1.0, [], "",
+      ("Tzayul's Warning", "night", [
+          ("S", "tzayul", "serious", "The knight came with them, three moons ago. He doesn't eat. He doesn't sleep. The lord says a word and he moves. Every night they take him down to the temple, and the lord holds that stone up to the old sun carving, and the stone burns brighter."),
+          ("S", "rowan", "sad", "He's hurting him. Whatever that stone is, it's hurting him."),
+          ("S", "tezca_prince", "serious", "Weaver, you felt it in the hall. What is it?"),
+          ("C", "tezca_prince", [("It's a piece of the Sunwheel.", ""), ("It's calling to me.", "")]),
+          ("S", "tezca_prince", "serious", "Elden said the wheel was broken once. And here's a piece of it on a lord's wrist, holding a man on a chain."),
+          ("S", "tezca_prince", "angry", "We're not leaving it here. Or him."),
+          ("S", "hector", "serious", "Young lord, there are guards at both ends of this corridor."),
+          ("S", "tzayul", "happy", "That's why heralds have their own passages. Behind the walls, so we can be everywhere at once and never in the way. I know every one of them."),
+          ("S", "tezca_prince", None, "Why help us?"),
+          ("S", "tzayul", "serious", "Because your father's tribute is heavy, but nobody in Tetzcatlan agreed to sell a prince to strangers in iron. And because someone has to say it out loud."),
+          ("N", "A beat."),
+          ("S", "tzayul", "happy", "That was my first proclamation. How was it?"),
+          ("S", "pip", None, "Loud."),
+          ("S", "tzayul", "happy", "Thank you!"),
+      ]))
+
+stage("3-5", "The Herald's Passages", 17, 1.05, [[TG, CO], [TG, CO, TG]], "",
+      card("The Herald's Passages", "night", "Narrow passages behind the painted walls. Tzayul leads; the palace guards have found the heralds' doors too."))
+
+stage("3-6", "The Lower Stair", 17, 1.05, [[CO, TG], [CO, CO, TG]], "",
+      card("The Lower Stair", "night", "Down the old stair toward the temple, where the lake air comes up cold. Coyotes on every landing."))
+
+stage("3-7", "The Temple Guards", 18, 1.05, [[TG, IR], [TG, IG, TG]], "",
+      card("The Temple Guards", "night", "The temple court at midnight. Cacamatl's guards and soldiers in iron stand between the crew and the sanctuary door."))
+
+stage("3-8", "Boss: Bartholomew", 19, 1.1, [[TG, TG], [BOSS]], "",
+      ("Boss: Bartholomew", "sanctum", [
+          ("N", "The sanctuary. A great sun carved in black stone fills the far wall. Before it Lord Cacamatl holds up the shard, and the knight in white kneels in its light."),
+          ("S", "Cacamatl", "serious", "Guests should stay in their rooms."),
+          ("S", "tezca_prince", "angry", "Guests shouldn't be sold."),
+          ("S", "Cacamatl", None, "The herald's boy. I wondered where my proclamations were going. Knight. Keep them here."),
+          ("N", "The knight rises. His sword comes up. His empty eyes do not blink."),
+          ("S", "pip", "surprised", "He's a real knight."),
+          ("S", "hector", "serious", "Pip. Behind me."),
+          ("C", "tezca_prince", [("Tezca, the shard!", ""), ("Hold him off, everyone!", "")]),
+          ("S", "tezca_prince", "serious", "When I see a gap, I'm going for that stone. Be ready, Weaver."),
+      ]),
+      ("Bartholomew", "sanctum", [
+          ("N", "Afterwards, the knight staggers. Tezca vaults a fallen bench and strikes Cacamatl's wrist; the shard spins across the floor, and the Weaver reaches it first."),
+          ("N", "It is warm. It hums. A thread of light runs from it to the knight, pulled tight like a chain."),
+          ("C", "tezca_prince", [("(Pull.)", ""), ("(Set him free.)", "")]),
+          ("N", "The chain of light snaps. Colour comes back into the knight's eyes: grey, tired, alive."),
+          ("S", "bartholomew", "confused", "Where... am I?"),
+          ("N", "He looks at his own gauntlets as if they belong to someone else. Then at Pip, small and wide-eyed in front of him."),
+          ("S", "bartholomew", None, "Child. What is this place? Whose sun is that?"),
+          ("S", "pip", "sad", "Tetzcatlan, sir. You were... they had you..."),
+          ("N", "Light rises round the knight like morning mist. He fades, a little at a time, and is gone. Only a white plume from his helmet drifts down. Pip catches it."),
+          ("S", "pip", "surprised", "Where did he go?!"),
+          ("S", "rowan", "serious", "Not dead. He went somewhere. Like a candle carried into another room."),
+          ("N", "Cacamatl clutches his wrist."),
+          ("S", "Cacamatl", "angry", "Thieves! Guards! Ring the bells!"),
+      ]), boss=True)
+
+stage("3-9", "The Bells", 19, 1.1, [[TG, CO], [TG, HD, CO]], "",
+      card("The Bells", "night", "Every bell in Tetzcatlan is ringing. Guards pour out of the barracks between the crew and the lake gate."))
+
+stage("3-10", "The Lake Gate at Dawn", 20, 1.1, [[CO, IB], [CO, CP, IB]], "",
+      ("The Lake Gate at Dawn", "dawn", [
+          ("N", "Grey dawn. The lake gate's water stairs, canoes tied below, and coyotes and soldiers in iron holding the steps."),
+          ("S", "tzayul", "serious", "That's the lake gate. Canoes on the other side. Get through, and the lake takes you halfway home."),
+          ("S", "tezca_prince", None, "And you?"),
+          ("S", "tzayul", "embarrassed", "I'll go back to my room and pretend I slept through it."),
+          ("S", "reyn", None, "With your tail feathers in every passage between here and the temple?"),
+          ("S", "tzayul", "sad", "...Fair."),
+      ]),
+      ("The Lake Gate at Dawn", "dawn", [
+          ("N", "Afterwards, the last guard goes into the water. The crew pile into a canoe. Tzayul stands on the steps, looking back at the city, its bells still ringing."),
+          ("S", "tezca_prince", "serious", "Tzayul. Come with us."),
+          ("S", "tzayul", "surprised", "To Tonatitlan? I've never been further than the market."),
+          ("S", "tezca_prince", "happy", "Neither had I, a week ago."),
+          ("S", "tzayul", None, "My master will be furious. ...My master is always furious."),
+          ("N", "He jumps, misses the canoe by half a length, and Hector hauls him in by the sash."),
+          ("S", "tzayul", "happy", "Proclamation! The herald's apprentice leaves Tetzcatlan forever!"),
+          ("S", "hector", "serious", "Not so loud."),
+          ("N", "Tzayul, quieter:"),
+          ("S", "tzayul", "happy", "Forever."),
+      ]))
+
+stage("3-11", "Cacamatl's Pursuit", 20, 1.1, [[IB, B], [IG, IB, B]], "",
+      card("Cacamatl's Pursuit", "dawn", "War canoes slide out of the lake gate behind them, and soldiers in iron run along the shore path."))
+
+stage("3-12", "The Road Home, Dusk", 21, 1.1, [[HD, CO], [HD, W, CO]], "",
+      card("The Road Home, Dusk", "dusk", "Ashore at dusk, on the road home. The hounds have the scent."))
+
+stage("3-13", "No Time to Rest", 21, 1.1, [[W, HD], [CO, HD, W]], "",
+      card("No Time to Rest", "night", "A night march. Every time they stop, something finds them. Tzayul has stopped talking, which Pip finds more frightening than the hounds."))
+
+stage("3-14", "The Causeway in Sight", 22, 1.15, [[HD, IR], [IR, CP, HD]], "",
+      card("The Causeway in Sight", "dawn", "Morning, and Tonatitlan's causeways across the water. One last ambush where the road meets the lake."))
+
+stage("3-15", "Homecoming", 22, 1.0, [], "home",
+      ("Homecoming", "council", [
+          ("N", "The council hall. Balam stands as they come in, and so does everyone else. Ollin is at the door, trying very hard not to cry, and failing."),
+          ("S", "tezca_prince", "serious", "Father. The raiders came back to the village while we were there. We drove them off. They were Cacamatl's coyotes, with soldiers in iron from across the sea."),
+          ("S", "Yaotl", "angry", "Iron. From the east. I said so."),
+          ("S", "Balam", "serious", "Chief Yaretzi's runner came two days ago. But I want to hear it from you."),
+          ("S", "tezca_prince", "serious", "Chief Yaretzi gave me words for you, and I said I'd bring them word for word. She said: \"I will not bow for help he already owes us. A promise unkept is only a price.\""),
+          ("N", "Silence. Elder Ameyal looks at Balam. Balam looks at the table, then at his son."),
+          ("S", "Balam", "sad", "She's right."),
+          ("S", "Balam", "serious", "Yaotl. Grain and seed to Cuauhtla before the next moon. And fifty warriors to build her walls. Stone, not reeds."),
+          ("S", "Yaotl", "surprised", "Fifty! From the causeways?"),
+          ("S", "Balam", "serious", "From the causeways. A promise kept costs less than one broken."),
+          ("S", "tezca_prince", None, "There's more. Weaver?"),
+          ("N", "The Weaver sets the carved stone on the table. It glows. Itzel goes very still."),
+          ("S", "Itzel", "surprised", "Where did you get that?"),
+          ("S", "tezca_prince", "serious", "From Lord Cacamatl's wrist. He used it to chain a knight. The Weaver broke the chain, and the knight... faded."),
+          ("S", "Itzel", None, "Into the wheel."),
+          ("N", "She lifts the stone in both hands."),
+          ("S", "Itzel", "serious", "This is a shard of the Sunwheel, one of eight. Whoever holds one can call a soul through from beyond the world, and if they are cruel enough, hold it there on a chain."),
+          ("S", "Itzel", None, "Your knight is not gone, Prince. He waits in the wheel. When it has strength enough, it can call him again. Freely, this time."),
+          ("N", "Pip holds up the white plume."),
+          ("S", "pip", "surprised", "Then we can get him back?!"),
+          ("S", "Itzel", None, "In time. With more of these."),
+          ("S", "Yaotl", "serious", "And this one? He wears Tetzcatlan's sash."),
+          ("S", "tzayul", "happy", "Tzayul, herald's apprentice, late of Tetzcatlan, now of wherever the prince is. I copied the proclamation that would have made him a hostage. For the record, I didn't agree with it."),
+          ("S", "Balam", "happy", "Then Tonatitlan thanks you, herald."),
+          ("N", "Tzayul turns to Pip, overjoyed."),
+          ("S", "tzayul", "happy", "He called me herald."),
+          ("N", "Later. The hall has emptied. Balam stays at the table with Tezca and the Weaver."),
+          ("S", "Balam", None, "I sent a boy to that village."),
+          ("N", "He looks at his son for a long moment."),
+          ("S", "Balam", "happy", "A prince came home."),
+          ("N", "Tezca opens his mouth, and nothing comes out."),
+          ("C", "Balam", [("He did well.", ""), ("He kept his promise.", "")]),
+          ("S", "Balam", "happy", "Yes. He did. Get some sleep, rising sun. Tomorrow we decide what to do about Tetzcatlan, and about friends from across the sea."),
+      ]))
+
+stage("3-16", "The Envoy", 22, 1.0, [], "home",
+      ("The Envoy", "council", [
+          ("N", "Morning. The council again. The shard rests on a cushion before the Sunwheel's sketch."),
+          ("S", "Balam", "serious", "First, Tetzcatlan. Cacamatl will say the coyotes are outlaws, the iron is a story and the knight was never his. He pays us no tribute, so we cannot call him to account before the other cities. Not yet."),
+          ("S", "Yaotl", "serious", "Then we watch him."),
+          ("S", "Balam", "serious", "We watch him."),
+          ("S", "Itzel", "serious", "Eight shards. One here. One went south long ago, Elden says, a gift between kings. The rest... in the hands of lords like Cacamatl, perhaps. Or of the ones who gave him his."),
+          ("S", "Ameyal", None, "And whoever gathers them gathers what? Armies?"),
+          ("S", "Itzel", "serious", "Heroes. From beyond the world. Bound, or free."),
+          ("S", "tezca_prince", "serious", "Then let me find them. The shards. Before anyone else puts more chains on people."),
+          ("S", "Yaotl", "angry", "Send a boy who has barely been past the far shore across every city-state?"),
+          ("S", "Balam", "serious", "Not a boy."),
+          ("N", "He stands."),
+          ("S", "Balam", "serious", "Tezca, son of Balam. From today you are my envoy to the city-states. You speak in my name. Seek the shards, keep the tribute towns safe, and learn who our friends are, and who is buying iron."),
+          ("S", "Balam", None, "And you, Weaver. Keep him, as he keeps you."),
+          ("C", "Balam", [("Always.", ""), ("We keep each other.", "")]),
+          ("S", "tezca_prince", "happy", "Envoy. ...Ollin is going to need a bigger pack."),
+      ]))
+
+stage("3-17", "Setting Out", 22, 1.0, [], "home",
+      ("Setting Out", "dawn", [
+          ("N", "The East Gate's water stairs again. Ollin is there with a pack bigger than he is."),
+          ("S", "ollin", "serious", "I'm coming."),
+          ("S", "tezca_prince", None, "Ollin..."),
+          ("S", "ollin", "angry", "Who packs? Who cooks? Who makes sure you eat and sleep and write? Nobody wrote, by the way."),
+          ("S", "tezca_prince", "embarrassed", "There was nobody to carry letters!"),
+          ("S", "ollin", "happy", "Then I'll carry them myself."),
+          ("N", "A huge shape shoulders through the crowd: a grinning alligator."),
+          ("S", "bram", "happy", "I told Ollin I'd come after you. Then you came back, so now I'm just coming."),
+          ("S", "hector", None, "Bram. What about the Pit?"),
+          ("S", "bram", "serious", "The Pit will keep. Word down there is that Tlaxcatlan's lord is buying steel, more than he's buying maize. Somebody ought to see who's selling."),
+          ("S", "reyn", "serious", "I'm staying."),
+          ("S", "tezca_prince", "surprised", "Reyn?"),
+          ("S", "reyn", "serious", "Cacamatl's hills are a day's climb from our villages. Someone has to watch them, and your father needs eyes on the east. If I find anything, I'll find you."),
+          ("N", "He grips Tezca's arm, nods to the Weaver, and is gone up the stairs."),
+          ("N", "Garrick comes down after him, a long bundle under each arm, humming."),
+          ("S", "garrick", "happy", "The chief never ordered these. I made them anyway. A blade for every hero who walks out of this gate. They've been up in my rafters for years."),
+          ("S", "garrick", None, "Come back to the forge when they need sharpening."),
+          ("S", "tezca_prince", "serious", "South, then. Tlaxcatlan."),
+          ("S", "tzayul", "happy", "Proclamation! The envoy of Tonatitlan sets out!"),
+          ("S", "hector", "serious", "Not so loud."),
+          ("S", "pip", "happy", "Is there a knight in Tlaxcatlan?"),
+          ("S", "hector", None, "Behind me, Pip."),
+          ("S", "pip", "happy", "Behind you!"),
+          ("N", "The canoes push off. Ollin doesn't wave this time. He's in the boat."),
+      ]))
+
+
+def main():
+    raw = open(CONTENT, encoding="utf-8").read()
+    d = json.loads(raw)
+    ids = {s[0] for s in STAGES}
+    gone = set()
+    for s in d["stages"]:
+        if s["id"] in ids:
+            for k in ("intro", "outro"):
+                if s.get(k): gone.add(s[k])
+    stages = [s for s in d["stages"] if s["id"] not in ids]
+    at = next((i for i, s in enumerate(stages) if s["id"] == "trial"), len(stages))
+    new_stages, new_scenes = [], []
+    for sid, name, level, power, waves, place, intro, outro, boss in STAGES:
+        st = {"id": sid, "name": name, "chapter": 2, "level": level, "boss": boss,
+              "intro": "", "outro": "", "power": power, "place": place,
+              "waves": [{"enemies": w} for w in waves]}
+        if intro: st["intro"] = "stage_" + sid; new_scenes.append(scene("stage_" + sid, *intro))
+        if outro: st["outro"] = "stage_" + sid + "_after"; new_scenes.append(scene("stage_" + sid + "_after", *outro))
+        new_stages.append(st)
+    d["stages"] = stages[:at] + new_stages + stages[at:]
+    d["stories"] = [s for s in d["stories"] if s["id"] not in gone] + new_scenes
+    eids = {e["id"] for e in ENEMIES}
+    d["enemies"] = [e for e in d["enemies"] if e["id"] not in eids] + ENEMIES
+    with open(CONTENT, "w", encoding="utf-8") as f:
+        f.write(json.dumps(d, ensure_ascii=False, indent=1) + ("\n" if raw.endswith("\n") else ""))
+    print("chapter 3 stages:", [s["id"] for s in new_stages])
+    print("scenes added:", len(new_scenes), " enemies:", len(ENEMIES))
+
+
+if __name__ == "__main__":
+    main()

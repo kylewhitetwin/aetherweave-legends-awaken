@@ -73,6 +73,9 @@ namespace Aetherweave
             { "1-15", new Vector2(96f, -138f) },     // the quarry gate
             { "1-16", new Vector2(0f, 28f) },        // outside the council doors
             { "2-1",  new Vector2(128f, -10f) },     // Chapter II sets out from the East Gate's water stairs
+            { "3-15", new Vector2(-38f, 52f) },      // Chapter III's homecoming in the council hall
+            { "3-16", new Vector2(-14f, 74f) },      // the envoy named before the council
+            { "3-17", new Vector2(138f, 4f) },       // setting out again from the East Gate
         };
 
         // homecomings (and any city stage without a spot of its own) take these in turn

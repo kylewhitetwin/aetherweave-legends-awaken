@@ -2388,6 +2388,43 @@
    "traitPower": 0.3,
    "desc": "Leads the raiders' last stand in the hills, in steel from ears to tail.",
    "art": "raider_captain"
+  },
+  {
+   "id": "tetzcatlan_guard",
+   "name": "Tetzcatlan Guard",
+   "element": "verdant",
+   "hpMul": 1.4,
+   "atkMul": 1.2,
+   "defMul": 1.35,
+   "speed": 100,
+   "boss": false,
+   "tier": 6,
+   "trait": "Harden",
+   "traitChance": 0.35,
+   "traitPower": 0.15,
+   "desc": "Lord Cacamatl's palace spearmen, in jade-scale armour. They guard the lord, not the city.",
+   "art": "direwolf",
+   "tint": [
+    0.74,
+    0.95,
+    0.84
+   ]
+  },
+  {
+   "id": "boss_bartholomew",
+   "name": "Bartholomew, Threadbound",
+   "element": "solar",
+   "hpMul": 6.0,
+   "atkMul": 1.6,
+   "defMul": 1.45,
+   "speed": 104,
+   "boss": true,
+   "tier": 9,
+   "hero": "bartholomew",
+   "trait": "Enrage",
+   "traitChance": 1.0,
+   "traitPower": 0.3,
+   "desc": "A knight from beyond the world, held on a chain of light by a stolen shard. His eyes are empty."
   }
  ],
  "stages": [
@@ -3146,6 +3183,348 @@
      ]
     }
    ]
+  },
+  {
+   "id": "3-1",
+   "name": "Under the Prince's Banner",
+   "chapter": 2,
+   "level": 16,
+   "boss": false,
+   "intro": "stage_3-1",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "3-2",
+   "name": "The Cold Hall",
+   "chapter": 2,
+   "level": 16,
+   "boss": false,
+   "intro": "stage_3-2",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "3-3",
+   "name": "The Corridor",
+   "chapter": 2,
+   "level": 16,
+   "boss": false,
+   "intro": "stage_3-3",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "3-4",
+   "name": "Tzayul's Warning",
+   "chapter": 2,
+   "level": 16,
+   "boss": false,
+   "intro": "stage_3-4",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "3-5",
+   "name": "The Herald's Passages",
+   "chapter": 2,
+   "level": 17,
+   "boss": false,
+   "intro": "stage_3-5",
+   "outro": "",
+   "power": 1.05,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "tetzcatlan_guard",
+      "coyote_raider"
+     ]
+    },
+    {
+     "enemies": [
+      "tetzcatlan_guard",
+      "coyote_raider",
+      "tetzcatlan_guard"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-6",
+   "name": "The Lower Stair",
+   "chapter": 2,
+   "level": 17,
+   "boss": false,
+   "intro": "stage_3-6",
+   "outro": "",
+   "power": 1.05,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "coyote_raider",
+      "tetzcatlan_guard"
+     ]
+    },
+    {
+     "enemies": [
+      "coyote_raider",
+      "coyote_raider",
+      "tetzcatlan_guard"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-7",
+   "name": "The Temple Guards",
+   "chapter": 2,
+   "level": 18,
+   "boss": false,
+   "intro": "stage_3-7",
+   "outro": "",
+   "power": 1.05,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "tetzcatlan_guard",
+      "ironshod_ram"
+     ]
+    },
+    {
+     "enemies": [
+      "tetzcatlan_guard",
+      "ironshod_badger",
+      "tetzcatlan_guard"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-8",
+   "name": "Boss: Bartholomew",
+   "chapter": 2,
+   "level": 19,
+   "boss": true,
+   "intro": "stage_3-8",
+   "outro": "stage_3-8_after",
+   "power": 1.1,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "tetzcatlan_guard",
+      "tetzcatlan_guard"
+     ]
+    },
+    {
+     "enemies": [
+      "boss_bartholomew"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-9",
+   "name": "The Bells",
+   "chapter": 2,
+   "level": 19,
+   "boss": false,
+   "intro": "stage_3-9",
+   "outro": "",
+   "power": 1.1,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "tetzcatlan_guard",
+      "coyote_raider"
+     ]
+    },
+    {
+     "enemies": [
+      "tetzcatlan_guard",
+      "warhound_tracker",
+      "coyote_raider"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-10",
+   "name": "The Lake Gate at Dawn",
+   "chapter": 2,
+   "level": 20,
+   "boss": false,
+   "intro": "stage_3-10",
+   "outro": "stage_3-10_after",
+   "power": 1.1,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "coyote_raider",
+      "ironshod_boar"
+     ]
+    },
+    {
+     "enemies": [
+      "coyote_raider",
+      "ironshod_captain",
+      "ironshod_boar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-11",
+   "name": "Cacamatl's Pursuit",
+   "chapter": 2,
+   "level": 20,
+   "boss": false,
+   "intro": "stage_3-11",
+   "outro": "",
+   "power": 1.1,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "ironshod_boar",
+      "reefjaw"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_badger",
+      "ironshod_boar",
+      "reefjaw"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-12",
+   "name": "The Road Home, Dusk",
+   "chapter": 2,
+   "level": 21,
+   "boss": false,
+   "intro": "stage_3-12",
+   "outro": "",
+   "power": 1.1,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "warhound_tracker",
+      "coyote_raider"
+     ]
+    },
+    {
+     "enemies": [
+      "warhound_tracker",
+      "direwolf",
+      "coyote_raider"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-13",
+   "name": "No Time to Rest",
+   "chapter": 2,
+   "level": 21,
+   "boss": false,
+   "intro": "stage_3-13",
+   "outro": "",
+   "power": 1.1,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "direwolf",
+      "warhound_tracker"
+     ]
+    },
+    {
+     "enemies": [
+      "coyote_raider",
+      "warhound_tracker",
+      "direwolf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-14",
+   "name": "The Causeway in Sight",
+   "chapter": 2,
+   "level": 22,
+   "boss": false,
+   "intro": "stage_3-14",
+   "outro": "",
+   "power": 1.15,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "warhound_tracker",
+      "ironshod_ram"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_ram",
+      "ironshod_captain",
+      "warhound_tracker"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-15",
+   "name": "Homecoming",
+   "chapter": 2,
+   "level": 22,
+   "boss": false,
+   "intro": "stage_3-15",
+   "outro": "",
+   "power": 1.0,
+   "place": "home",
+   "waves": []
+  },
+  {
+   "id": "3-16",
+   "name": "The Envoy",
+   "chapter": 2,
+   "level": 22,
+   "boss": false,
+   "intro": "stage_3-16",
+   "outro": "",
+   "power": 1.0,
+   "place": "home",
+   "waves": []
+  },
+  {
+   "id": "3-17",
+   "name": "Setting Out",
+   "chapter": 2,
+   "level": 22,
+   "boss": false,
+   "intro": "stage_3-17",
+   "outro": "",
+   "power": 1.0,
+   "place": "home",
+   "waves": []
   },
   {
    "id": "trial",
@@ -12497,6 +12876,1591 @@
      "kind": "Say",
      "speaker": "hector",
      "text": "No.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_3-1",
+   "owner": "",
+   "episode": -1,
+   "title": "Under the Prince's Banner",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Morning. The causeway into Tetzcatlan is white stone, swept clean. Black and green banners hang from the walls, and guards in jade-scale armour watch the crew come, spears level.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I am Tezca, son of Balam of Tonatitlan. I come in my father's name to speak with Lord Cacamatl.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The lord knows who you are. He has known since yesterday.",
+     "choices": [],
+     "name": "Gate guard",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Reyn, low:",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Since yesterday. The hound at the village. It ran ahead of us.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "And this is where I leave you.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "You're leaving?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Traders go in by the market gate, princes by the front door. Different doors, different prices. Cacamatl's steward buys blades from me. Lots of blades. Lately, more than any city needs.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You're selling him swords?",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "I sell to anyone who pays. Today that's him. Tomorrow, who knows? Maybe you.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He flips Pip a silver piece. Pip nearly drops it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "You won the bet, little squire. The cart came out of the mud.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "And a word, free of charge. Lord Cacamatl smiles with his mouth. Watch his hands.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "hildergrant",
+     "text": "",
+     "choices": [
+      {
+       "text": "Thank you, Hildergrant.",
+       "reply": ""
+      },
+      {
+       "text": "Why warn us?",
+       "reply": "Because I'd rather bet on you than on him."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Good luck, little prince. If you need me, I'll be wherever the money is.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He turns his cart toward the market gate. The great gates swing open.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_3-2",
+   "owner": "",
+   "episode": -1,
+   "title": "The Cold Hall",
+   "background": "palace",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Lord Cacamatl's hall is long and cold, lit by narrow windows. At the far end, on a seat of black stone, sits an axolotl with olive skin and dark red gills, wrapped in green. He does not rise.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Behind his seat stands a knight in white armour, as still as a statue. His eyes are empty.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca, in a whisper:",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Weaver. The knight.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The son of Balam, in my hall, with a handful of strays and a stranger. Your father must think very little of me.",
+     "choices": [],
+     "name": "Cacamatl",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "We're not strays.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Of course not. Sit. Eat. You've come a long way to scold me.",
+     "choices": [],
+     "name": "Cacamatl",
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "The village of Cuauhtla pays tribute to my father. Raiders came down from your hills four times this year. Chief Yaretzi sent runners to you, a day's climb. You sent nothing.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Raiders. Coyotes. Hill trash. They come down from everyone's hills, boy. Am I to chase every coyote in the forest because your father takes a fifth of a village's maize? Let your father protect what he taxes.",
+     "choices": [],
+     "name": "Cacamatl"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "They weren't only coyotes. There were soldiers in iron, and they came from your hills.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The smallest pause.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "You've had a long road. Long roads make shadows look like soldiers.",
+     "choices": [],
+     "name": "Cacamatl",
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "The shadows bled, my lord.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Then you'll stay as my guests tonight. All of you. We will talk again in the morning, when you are rested, and perhaps less sure of what you saw.",
+     "choices": [],
+     "name": "Cacamatl"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He lifts one hand. Under his sleeve, something glows on a cord at his wrist: a sliver of stone carved with sun-rays. The knight's empty eyes flicker with the same light.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca, under his breath:",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "His hands, Weaver.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Across the hall, the Weaver feels it: a hum, like the Sunwheel's, pulling.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "(Say nothing.)",
+       "reply": ""
+      },
+      {
+       "text": "(Look at the knight.)",
+       "reply": ""
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Thank you, Lord Cacamatl. We accept.",
+     "choices": [],
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "id": "stage_3-3",
+   "owner": "",
+   "episode": -1,
+   "title": "The Corridor",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Night. The guest rooms open onto a long corridor, with guards at both ends. A young quetzal with a long green tail and a herald's sash trips over the doorsill, arms full of scrolls.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Sorry! Sorry. Herald's apprentice. Proclamations for the morning. I'm not here. I mean, I'm here, but officially I'm delivering these. Very loudly.",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He drops his voice to a whisper that is still too loud.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Prince Tezca?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Who's asking?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Tzayul. I've copied every proclamation in this city for two years, and I've never once been allowed to read one out loud. That's not important. What's important is the one I copied tonight.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He unrolls a scroll with shaking hands.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "\"At first light, the son of Balam will be held as a guest of Tetzcatlan until Tonatitlan forgives its tribute for ten years.\" That's the version for the market. The other copy says that if Balam refuses, the prince goes to the lord's friends from across the sea.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "A hostage.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "A guest. Officially. ...A hostage.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Who are the friends from across the sea?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "The ones in steel. They come at night by the lake gate. They bring him iron, and things to pay the coyotes with. And they brought him the knight.",
+     "choices": [],
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "id": "stage_3-4",
+   "owner": "",
+   "episode": -1,
+   "title": "Tzayul's Warning",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "The knight came with them, three moons ago. He doesn't eat. He doesn't sleep. The lord says a word and he moves. Every night they take him down to the temple, and the lord holds that stone up to the old sun carving, and the stone burns brighter.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "He's hurting him. Whatever that stone is, it's hurting him.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Weaver, you felt it in the hall. What is it?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "It's a piece of the Sunwheel.",
+       "reply": ""
+      },
+      {
+       "text": "It's calling to me.",
+       "reply": ""
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Elden said the wheel was broken once. And here's a piece of it on a lord's wrist, holding a man on a chain.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "We're not leaving it here. Or him.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Young lord, there are guards at both ends of this corridor.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "That's why heralds have their own passages. Behind the walls, so we can be everywhere at once and never in the way. I know every one of them.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Why help us?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Because your father's tribute is heavy, but nobody in Tetzcatlan agreed to sell a prince to strangers in iron. And because someone has to say it out loud.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A beat.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "That was my first proclamation. How was it?",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Loud.",
+     "choices": [],
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Thank you!",
+     "choices": [],
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "stage_3-5",
+   "owner": "",
+   "episode": -1,
+   "title": "The Herald's Passages",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Narrow passages behind the painted walls. Tzayul leads; the palace guards have found the heralds' doors too.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_3-6",
+   "owner": "",
+   "episode": -1,
+   "title": "The Lower Stair",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Down the old stair toward the temple, where the lake air comes up cold. Coyotes on every landing.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_3-7",
+   "owner": "",
+   "episode": -1,
+   "title": "The Temple Guards",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The temple court at midnight. Cacamatl's guards and soldiers in iron stand between the crew and the sanctuary door.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_3-8",
+   "owner": "",
+   "episode": -1,
+   "title": "Boss: Bartholomew",
+   "background": "sanctum",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The sanctuary. A great sun carved in black stone fills the far wall. Before it Lord Cacamatl holds up the shard, and the knight in white kneels in its light.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Guests should stay in their rooms.",
+     "choices": [],
+     "name": "Cacamatl",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Guests shouldn't be sold.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The herald's boy. I wondered where my proclamations were going. Knight. Keep them here.",
+     "choices": [],
+     "name": "Cacamatl"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The knight rises. His sword comes up. His empty eyes do not blink.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "He's a real knight.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Pip. Behind me.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Tezca, the shard!",
+       "reply": ""
+      },
+      {
+       "text": "Hold him off, everyone!",
+       "reply": ""
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "When I see a gap, I'm going for that stone. Be ready, Weaver.",
+     "choices": [],
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "id": "stage_3-8_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Bartholomew",
+   "background": "sanctum",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, the knight staggers. Tezca vaults a fallen bench and strikes Cacamatl's wrist; the shard spins across the floor, and the Weaver reaches it first.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It is warm. It hums. A thread of light runs from it to the knight, pulled tight like a chain.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "(Pull.)",
+       "reply": ""
+      },
+      {
+       "text": "(Set him free.)",
+       "reply": ""
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The chain of light snaps. Colour comes back into the knight's eyes: grey, tired, alive.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Where... am I?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks at his own gauntlets as if they belong to someone else. Then at Pip, small and wide-eyed in front of him.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bartholomew",
+     "text": "Child. What is this place? Whose sun is that?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Tetzcatlan, sir. You were... they had you...",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Light rises round the knight like morning mist. He fades, a little at a time, and is gone. Only a white plume from his helmet drifts down. Pip catches it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Where did he go?!",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Not dead. He went somewhere. Like a candle carried into another room.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Cacamatl clutches his wrist.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Thieves! Guards! Ring the bells!",
+     "choices": [],
+     "name": "Cacamatl",
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "centerright"
+    }
+   ]
+  },
+  {
+   "id": "stage_3-9",
+   "owner": "",
+   "episode": -1,
+   "title": "The Bells",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Every bell in Tetzcatlan is ringing. Guards pour out of the barracks between the crew and the lake gate.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_3-10",
+   "owner": "",
+   "episode": -1,
+   "title": "The Lake Gate at Dawn",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Grey dawn. The lake gate's water stairs, canoes tied below, and coyotes and soldiers in iron holding the steps.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "That's the lake gate. Canoes on the other side. Get through, and the lake takes you halfway home.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "And you?",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "I'll go back to my room and pretend I slept through it.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "With your tail feathers in every passage between here and the temple?",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "...Fair.",
+     "choices": [],
+     "emotion": "sad"
+    }
+   ]
+  },
+  {
+   "id": "stage_3-10_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Lake Gate at Dawn",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, the last guard goes into the water. The crew pile into a canoe. Tzayul stands on the steps, looking back at the city, its bells still ringing.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Tzayul. Come with us.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "To Tonatitlan? I've never been further than the market.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Neither had I, a week ago.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "My master will be furious. ...My master is always furious.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He jumps, misses the canoe by half a length, and Hector hauls him in by the sash.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Proclamation! The herald's apprentice leaves Tetzcatlan forever!",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Not so loud.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tzayul, quieter:",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Forever.",
+     "choices": [],
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "stage_3-11",
+   "owner": "",
+   "episode": -1,
+   "title": "Cacamatl's Pursuit",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "War canoes slide out of the lake gate behind them, and soldiers in iron run along the shore path.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_3-12",
+   "owner": "",
+   "episode": -1,
+   "title": "The Road Home, Dusk",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Ashore at dusk, on the road home. The hounds have the scent.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_3-13",
+   "owner": "",
+   "episode": -1,
+   "title": "No Time to Rest",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A night march. Every time they stop, something finds them. Tzayul has stopped talking, which Pip finds more frightening than the hounds.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_3-14",
+   "owner": "",
+   "episode": -1,
+   "title": "The Causeway in Sight",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Morning, and Tonatitlan's causeways across the water. One last ambush where the road meets the lake.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_3-15",
+   "owner": "",
+   "episode": -1,
+   "title": "Homecoming",
+   "background": "council",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The council hall. Balam stands as they come in, and so does everyone else. Ollin is at the door, trying very hard not to cry, and failing.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Father. The raiders came back to the village while we were there. We drove them off. They were Cacamatl's coyotes, with soldiers in iron from across the sea.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Iron. From the east. I said so.",
+     "choices": [],
+     "name": "Yaotl",
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Chief Yaretzi's runner came two days ago. But I want to hear it from you.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Chief Yaretzi gave me words for you, and I said I'd bring them word for word. She said: \"I will not bow for help he already owes us. A promise unkept is only a price.\"",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Silence. Elder Ameyal looks at Balam. Balam looks at the table, then at his son.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "She's right.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Yaotl. Grain and seed to Cuauhtla before the next moon. And fifty warriors to build her walls. Stone, not reeds.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Fifty! From the causeways?",
+     "choices": [],
+     "name": "Yaotl",
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "From the causeways. A promise kept costs less than one broken.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "There's more. Weaver?",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The Weaver sets the carved stone on the table. It glows. Itzel goes very still.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Where did you get that?",
+     "choices": [],
+     "name": "Itzel",
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "From Lord Cacamatl's wrist. He used it to chain a knight. The Weaver broke the chain, and the knight... faded.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Into the wheel.",
+     "choices": [],
+     "name": "Itzel"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She lifts the stone in both hands.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "This is a shard of the Sunwheel, one of eight. Whoever holds one can call a soul through from beyond the world, and if they are cruel enough, hold it there on a chain.",
+     "choices": [],
+     "name": "Itzel",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Your knight is not gone, Prince. He waits in the wheel. When it has strength enough, it can call him again. Freely, this time.",
+     "choices": [],
+     "name": "Itzel"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Pip holds up the white plume.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Then we can get him back?!",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "In time. With more of these.",
+     "choices": [],
+     "name": "Itzel"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And this one? He wears Tetzcatlan's sash.",
+     "choices": [],
+     "name": "Yaotl",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Balam",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Tzayul, herald's apprentice, late of Tetzcatlan, now of wherever the prince is. I copied the proclamation that would have made him a hostage. For the record, I didn't agree with it.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Then Tonatitlan thanks you, herald.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tzayul turns to Pip, overjoyed.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "He called me herald.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Later. The hall has emptied. Balam stays at the table with Tezca and the Weaver.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I sent a boy to that village.",
+     "choices": [],
+     "name": "Balam"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks at his son for a long moment.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "A prince came home.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca opens his mouth, and nothing comes out.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "text": "",
+     "choices": [
+      {
+       "text": "He did well.",
+       "reply": ""
+      },
+      {
+       "text": "He kept his promise.",
+       "reply": ""
+      }
+     ],
+     "name": "Balam"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Yes. He did. Get some sleep, rising sun. Tomorrow we decide what to do about Tetzcatlan, and about friends from across the sea.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "stage_3-16",
+   "owner": "",
+   "episode": -1,
+   "title": "The Envoy",
+   "background": "council",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Morning. The council again. The shard rests on a cushion before the Sunwheel's sketch.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "First, Tetzcatlan. Cacamatl will say the coyotes are outlaws, the iron is a story and the knight was never his. He pays us no tribute, so we cannot call him to account before the other cities. Not yet.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Then we watch him.",
+     "choices": [],
+     "name": "Yaotl",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "We watch him.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Eight shards. One here. One went south long ago, Elden says, a gift between kings. The rest... in the hands of lords like Cacamatl, perhaps. Or of the ones who gave him his.",
+     "choices": [],
+     "name": "Itzel",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And whoever gathers them gathers what? Armies?",
+     "choices": [],
+     "name": "Ameyal",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Heroes. From beyond the world. Bound, or free.",
+     "choices": [],
+     "name": "Itzel",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then let me find them. The shards. Before anyone else puts more chains on people.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Send a boy who has barely been past the far shore across every city-state?",
+     "choices": [],
+     "name": "Yaotl",
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Not a boy.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He stands.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Tezca, son of Balam. From today you are my envoy to the city-states. You speak in my name. Seek the shards, keep the tribute towns safe, and learn who our friends are, and who is buying iron.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And you, Weaver. Keep him, as he keeps you.",
+     "choices": [],
+     "name": "Balam"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "text": "",
+     "choices": [
+      {
+       "text": "Always.",
+       "reply": ""
+      },
+      {
+       "text": "We keep each other.",
+       "reply": ""
+      }
+     ],
+     "name": "Balam"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Envoy. ...Ollin is going to need a bigger pack.",
+     "choices": [],
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "stage_3-17",
+   "owner": "",
+   "episode": -1,
+   "title": "Setting Out",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The East Gate's water stairs again. Ollin is there with a pack bigger than he is.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "I'm coming.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Ollin...",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "Who packs? Who cooks? Who makes sure you eat and sleep and write? Nobody wrote, by the way.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "There was nobody to carry letters!",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "Then I'll carry them myself.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A huge shape shoulders through the crowd: a grinning alligator.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "I told Ollin I'd come after you. Then you came back, so now I'm just coming.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Bram. What about the Pit?",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "The Pit will keep. Word down there is that Tlaxcatlan's lord is buying steel, more than he's buying maize. Somebody ought to see who's selling.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "I'm staying.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Reyn?",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Cacamatl's hills are a day's climb from our villages. Someone has to watch them, and your father needs eyes on the east. If I find anything, I'll find you.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He grips Tezca's arm, nods to the Weaver, and is gone up the stairs.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Garrick comes down after him, a long bundle under each arm, humming.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "ollin",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "The chief never ordered these. I made them anyway. A blade for every hero who walks out of this gate. They've been up in my rafters for years.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "garrick",
+     "text": "Come back to the forge when they need sharpening.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "South, then. Tlaxcatlan.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "hector",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Proclamation! The envoy of Tonatitlan sets out!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "bram",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Not so loud.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "reyn",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Is there a knight in Tlaxcatlan?",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Behind me, Pip.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Behind you!",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The canoes push off. Ollin doesn't wave this time. He's in the boat.",
      "choices": []
     }
    ]

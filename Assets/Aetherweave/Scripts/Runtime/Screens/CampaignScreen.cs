@@ -161,6 +161,8 @@ namespace Aetherweave
             {
                 bool first = !Game.Save.cleared.Contains(s.id);
                 if (first) { Game.Save.cleared.Add(s.id); Game.Save.gems += Game.DB.battle.firstClearGems; }
+                // Garrick's blades (3-17, owner 26 Dec): Fang Crystals for one forge pull
+                if (first && s.id == "3-17") { Game.Save.fangCrystals += Mathf.Max(1, Game.DB.gacha.weaponCost); GameRoot.I.Toast("Garrick's gift: Fang Crystals +" + Mathf.Max(1, Game.DB.gacha.weaponCost)); }
                 Game.SetStars(s.id, 3);
                 Game.Commit();
                 System.Action back = () => GameRoot.I.Navigate(Return3DFor == ScreenId.Campaign && Return3D != ScreenId.Campaign ? Return3D : ScreenId.Campaign);
