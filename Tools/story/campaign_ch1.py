@@ -292,7 +292,7 @@ stage("1-16", "The Runner", 9, 0.95, [],
 CHAPTERS = [
     "Chapter I · The Rising Sun", "Chapter II · The Jungle Road", "Chapter III · Tetzcatlan", "Chapter IV · Tlaxcatlan",
     "Chapter V · Ek'chan", "Chapter VI · Chalchapan", "Chapter VII · The Olmec Ruins", "Chapter VIII · Intipacha",
-    "Chapter IX · Paranatuba", "Chapter X · Ehecatepec",
+    "Chapter IX · Paranatuba", "Chapter X · Ehecatepec", "Chapter XI · The Siege of Tonatitlan",
 ]
 
 
