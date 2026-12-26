@@ -1034,4 +1034,54 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(!Act1Gift.Due && !Act1Gift.Grant() && SL.heroes.FindAll(x=>x.id=="lin").Count==1 && SL.weapons.Count==w0+1,"Lin: the gift comes once per save");
   Check(Act1Gift.Text=="Lin Yunshan has joined you. A gift for finishing Act 1.","Lin: the reward screen's words");
   SL.heroes.RemoveAll(x=>x.id=="lin"); SL.weapons.RemoveAll(x=>x.id=="sig_lin"); SL.act1Gift=gift0; if(!had) SL.cleared.Remove(db.act2StartsAfter); if(linS!=null) SL.heroes.Add(linS); TestMode.Set(tm); }
+// Bound from Beyond (owner-approved 26 Dec): Beyond Threads from the campaign (12 per Act 1 chapter, once each, back pay once on load),
+// a reward shop (6 items, 22 Threads each, each once) and the title for owning Corin, Lucien and Lumen
+{ var SB=Game.Save; var stKeep=new List<StageData>(db.stages); db.stages.Clear();
+  for(int ch=0;ch<12;ch++) for(int k=1;k<=3;k++) db.stages.Add(new StageData{id=(ch+1)+"-"+k,chapter=ch});
+  db.stages.Add(new StageData{id="trial",chapter=-1});
+  var clKeep=new List<string>(SB.cleared); int thKeep=SB.beyondThreads; var paidKeep=new List<int>(SB.beyondPaid); bool bpKeep=SB.beyondBackPay;
+  var boughtKeep=new List<string>(SB.beyondBought); bool tiKeep=SB.beyondTitle; var heroKeep=new List<HeroSave>(SB.heroes); var wpKeep=new List<WeaponItem>(SB.weapons); string titleKeep=SB.title;
+  SB.cleared.Clear(); SB.beyondThreads=0; SB.beyondPaid.Clear(); SB.beyondBackPay=false; SB.beyondBought.Clear(); SB.beyondTitle=false;
+  Check(BeyondShop.ChapterReward==12 && BeyondShop.Chapters==11 && BeyondShop.Name=="Bound from Beyond" && BeyondShop.Title=="Bound from Beyond","Beyond: 12 Threads a chapter, chapters I-XI, the tab and the title are Bound from Beyond");
+  SB.cleared.Add("1-2"); Check(BeyondShop.OnStageCleared(db.Stage("1-2"))==0 && SB.beyondThreads==0,"Beyond: a stage that isn't a chapter's last pays nothing");
+  SB.cleared.Add("1-3"); Check(BeyondShop.OnStageCleared(db.Stage("1-3"))==12 && SB.beyondThreads==12 && SB.beyondPaid.Contains(0),"Beyond: a chapter's last stage pays 12 the first time");
+  Check(BeyondShop.OnStageCleared(db.Stage("1-3"))==0 && SB.beyondThreads==12,"Beyond: clearing the last stage again never pays twice");
+  SB.cleared.Remove("1-3"); SB.cleared.Add("1-3"); Check(BeyondShop.OnStageCleared(db.Stage("1-3"))==0 && SB.beyondThreads==12,"Beyond: a paid chapter stays paid (stored per chapter)");
+  SB.cleared.Add("12-3"); Check(BeyondShop.OnStageCleared(db.Stage("12-3"))==0 && SB.beyondThreads==12,"Beyond: only Act 1's eleven chapters pay");
+  SB.cleared.Add("trial"); Check(BeyondShop.OnStageCleared(db.Stage("trial"))==0,"Beyond: the hidden trial stage pays nothing");
+  Check(BeyondShop.OnStageCleared(db.Stage("2-3"))==0 && SB.beyondThreads==12,"Beyond: an uncleared last stage pays nothing");
+  SB.cleared.Add("2-3"); SB.cleared.Add("3-3"); SB.cleared.Add("4-2");
+  int bp=BeyondShop.BackPay(); Check(bp==24 && SB.beyondThreads==36 && SB.beyondBackPay,"Beyond: back pay gives 12 for each finished chapter not yet paid ("+bp+")");
+  SB.cleared.Add("5-3"); Check(BeyondShop.BackPay()==0 && SB.beyondThreads==36,"Beyond: back pay runs once");
+  Check(BeyondShop.OnStageCleared(db.Stage("2-3"))==0 && BeyondShop.OnStageCleared(db.Stage("5-3"))==12 && SB.beyondThreads==48,"Beyond: back-paid chapters don't pay again; later chapters still pay");
+  for(int ch=1;ch<=12;ch++){ var ls=db.Stage(ch+"-3"); if(!SB.cleared.Contains(ls.id)) SB.cleared.Add(ls.id); BeyondShop.OnStageCleared(ls); }
+  Check(SB.beyondThreads==132 && SB.beyondPaid.Count==11,"Beyond: all of Act 1 pays 132 Threads ("+SB.beyondThreads+")");
+  // back pay on load: a save that finished chapters before the update
+  { var keep=Game.Save; var SetSave=typeof(Game).GetProperty("Save").GetSetMethod(true); var After=typeof(Game).GetMethod("AfterLoad",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static);
+    var oldB=Game.NewSave(); oldB.cleared.Add("1-3"); oldB.cleared.Add("2-3"); oldB.cleared.Add("3-1"); SetSave.Invoke(null,new object[]{oldB});
+    After.Invoke(null,null); Check(oldB.beyondThreads==24 && oldB.beyondBackPay && oldB.beyondPaid.Count==2,"Beyond: on load, a save that finished two chapters gets 24 Threads ("+oldB.beyondThreads+")");
+    After.Invoke(null,null); Check(oldB.beyondThreads==24,"Beyond: loading again pays nothing more");
+    SetSave.Invoke(null,new object[]{keep}); }
+  // the shop
+  Check(BeyondShop.Price==22 && BeyondShop.Items.Length==6,"Beyond: six items at 22 Threads each");
+  foreach(var id in new[]{"corin","lucien","lumen"}) Check(CH.ContainsKey(id) && CH[id].rarity==4 && BeyondShop.Find(id)!=null && BeyondShop.Find(id).hero,"Beyond: sells the 4-star "+id);
+  foreach(var id in new[]{"sig_corin","sig_lucien","sig_lumen"}) Check(WP.ContainsKey(id) && BeyondShop.Find(id)!=null && !BeyondShop.Find(id).hero,"Beyond: sells the weapon "+id);
+  SB.heroes.RemoveAll(x=>x.id=="corin"||x.id=="lucien"||x.id=="lumen"); SB.weapons.RemoveAll(x=>x.id.StartsWith("sig_corin")||x.id=="sig_lucien"||x.id=="sig_lumen");
+  SB.beyondThreads=21; Check(!BeyondShop.CanAfford() && !BeyondShop.CanBuy("corin") && BeyondShop.Buy("corin")==null && SB.beyondThreads==21 && Game.Owned("corin")==null && SB.beyondBought.Count==0,"Beyond: 21 Threads can't buy anything (no overspending)");
+  SB.beyondThreads=22; var lab=BeyondShop.Buy("corin");
+  Check(lab!=null && SB.beyondThreads==0 && Game.Owned("corin")!=null && BeyondShop.Bought("corin"),"Beyond: 22 Threads buy Corin ("+lab+")");
+  SB.beyondThreads=100; Check(BeyondShop.Buy("corin")==null && SB.beyondThreads==100 && SB.heroes.FindAll(x=>x.id=="corin").Count==1,"Beyond: each item is bought once");
+  Check(BeyondShop.Buy("sig_corin")!=null && SB.beyondThreads==78 && Weapons.Copies("sig_corin").Count==1 && BeyondShop.Buy("sig_corin")==null && SB.beyondThreads==78,"Beyond: a weapon costs 22 and is bought once");
+  Check(!BeyondShop.AllLit() && !BeyondShop.GrantTitle() && !SB.beyondTitle && !Account.Titles().Exists(t=>t.name=="Bound from Beyond" && t.unlocked),"Beyond: one pin lit gives no title");
+  Game.AddHero("lucien"); int tot0=Ascension.Totems("lucien"); var dupLab=BeyondShop.Buy("lucien");
+  Check(dupLab!=null && dupLab.Contains("Duplicate") && SB.heroes.FindAll(x=>x.id=="lucien").Count==1 && Ascension.Totems("lucien")>tot0 && SB.beyondThreads==56,"Beyond: buying a hero you own gives Totems, like a duplicate summon ("+dupLab+")");
+  Check(!SB.beyondTitle,"Beyond: two pins lit, no title yet");
+  Check(BeyondShop.Buy("lumen")!=null && SB.beyondThreads==34 && SB.beyondTitle && Account.Titles().Exists(t=>t.name=="Bound from Beyond" && t.unlocked),"Beyond: owning all three heroes grants the title");
+  Check(!BeyondShop.GrantTitle() && Account.Titles().FindAll(t=>t.name=="Bound from Beyond").Count==1,"Beyond: the title is granted once");
+  Check(BeyondShop.Buy("sig_lucien")!=null && SB.beyondThreads==12 && !BeyondShop.CanBuy("sig_lumen") && BeyondShop.Buy("sig_lumen")==null && SB.beyondThreads==12,"Beyond: can't overspend on the last item");
+  SB.beyondThreads=10; SB.beyondBought.Clear(); SB.beyondTitle=false; SB.heroes.RemoveAll(x=>x.id=="corin"||x.id=="lucien"||x.id=="lumen");
+  var pr=new PullResult{hero=CH["corin"]}; Gacha.Grant(pr); Gacha.Grant(new PullResult{hero=CH["lucien"]}); Gacha.Grant(new PullResult{hero=CH["lumen"]});
+  Check(SB.beyondTitle && BeyondShop.AllLit(),"Beyond: heroes from banners light the pins and give the title too");
+  db.stages.Clear(); db.stages.AddRange(stKeep); SB.cleared.Clear(); SB.cleared.AddRange(clKeep); SB.beyondThreads=thKeep; SB.beyondPaid.Clear(); SB.beyondPaid.AddRange(paidKeep); SB.beyondBackPay=bpKeep;
+  SB.beyondBought.Clear(); SB.beyondBought.AddRange(boughtKeep); SB.beyondTitle=tiKeep; SB.heroes.Clear(); SB.heroes.AddRange(heroKeep); SB.weapons.Clear(); SB.weapons.AddRange(wpKeep); SB.title=titleKeep; }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

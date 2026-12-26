@@ -23,9 +23,9 @@ namespace Aetherweave
         [AutoStaticsCleanup] static ShopSection section = ShopSection.Deals;
         /// <summary>Set before navigating here to open a section.</summary>
         [AutoStaticsCleanup] public static ShopSection StartSection = (ShopSection)(-1);
-        static readonly ShopSection[] Order = { ShopSection.Deals, ShopSection.Summoning, ShopSection.TotemHall, ShopSection.Supplies, ShopSection.Exchange, ShopSection.Tianguis };
-        static readonly string[] SectionNames = { "Daily Deals", "Armory", "Summoning", "Supplies", "Exchange", "Totem Hall", "Tianguis" };
-        static readonly string[] SectionIcons = { "shop_deals", "shop_armory", "shop_summoning", "shop_supplies", "shop_exchange", "shop_totems", "shop_supplies" };
+        static readonly ShopSection[] Order = { ShopSection.Deals, ShopSection.Summoning, ShopSection.TotemHall, ShopSection.Supplies, ShopSection.Exchange, ShopSection.Tianguis, ShopSection.Beyond };
+        static readonly string[] SectionNames = { "Daily Deals", "Armory", "Summoning", "Supplies", "Exchange", "Totem Hall", "Tianguis", BeyondShop.Name };
+        static readonly string[] SectionIcons = { "shop_deals", "shop_armory", "shop_summoning", "shop_supplies", "shop_exchange", "shop_totems", "shop_supplies", "shop_summoning" };
         static readonly string[] SectionNotes =
         {
             "Limited offers that reset every day at midnight.",
@@ -35,6 +35,7 @@ namespace Aetherweave
             "Trade gold and gems.",
             "Totems ascend heroes: every rank costs 10. Bronze, Silver and Gold Totems work for any 3-, 4- or 5-star hero; a duplicate gives 10 of his own.",
             "Sell what the Chinampa Fields grow, and buy everyday seeds.",
+            "Finish a campaign chapter for " + BeyondShop.ChapterReward + " Beyond Threads. Each item can be bought once.",
         };
         Text bubble;
 
@@ -199,7 +200,7 @@ namespace Aetherweave
             {
                 var sec = sec0;
                 var b = UI.Button(tabs, SectionNames[(int)sec], () => { if (section == sec) return; section = sec; Rebuild(); }, sec == section ? BtnStyle.Gold : BtnStyle.Dark, 24);
-                UI.Size(b, 220, 60);   // six tabs since the Tianguis joined
+                UI.Size(b, 186, 60);   // seven tabs since Bound from Beyond joined (was 220 for six)
                 UI.IconLabel(b, Game.DB.MenuIcon(SectionIcons[(int)sec]), 44);
                 if (sec == ShopSection.Deals && HasFreeDeal())
                 {
@@ -213,12 +214,13 @@ namespace Aetherweave
             var head = Widgets.Row(content, 64, 16);
             var ht = UI.Text(head, SectionNames[(int)section], 44, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold);
             UI.Size(ht, 600, 64);
-            var hh = UI.Text(head, UI.ByDevice("Hold an item for details", "Hold the mouse on an item for details"), 20, UI.Mute, TextAnchor.MiddleLeft); // like the inventory
+            var hh = UI.Text(head, section == ShopSection.Beyond ? "" : UI.ByDevice("Hold an item for details", "Hold the mouse on an item for details"), 20, UI.Mute, TextAnchor.MiddleLeft); // like the inventory
             UI.Size(hh, 520, 64);
             var note = UI.Text(content, SectionNotes[(int)section], 24, UI.Mute);
             UI.Size(note, -1, 36);
             var list = Shop.Section(section).FindAll(i => !Shop.Hidden(i));   // used one-time items leave the store
             if (section == ShopSection.TotemHall) { TotemHall(content, list); return; }
+            if (section == ShopSection.Beyond) { BeyondTab(content); return; }
             if (section == ShopSection.Tianguis)
             {
                 UI.Size(UI.Text(content, "Sell crops", 30, UI.Gold, TextAnchor.MiddleLeft, true, FontStyle.Bold), -1, 48);

@@ -146,6 +146,10 @@ namespace Aetherweave
             if (Farm.AfterLoad(Save)) changed = true;   // Wild Tonics become Atole
             if (Relics.ConvertAll(Save)) changed = true;   // relics overhaul: old relics get a type, +0
             if (Act1Gift.Grant()) changed = true;   // a save that finished Act 1 without the gift gets Lin now (quietly: no reward screen)
+            if (Save.beyondPaid == null) Save.beyondPaid = new List<int>();
+            if (Save.beyondBought == null) Save.beyondBought = new List<string>();
+            if (!Save.beyondBackPay) { BeyondShop.BackPay(); changed = true; }   // Beyond Threads for chapters finished before they existed, once
+            if (BeyondShop.GrantTitle()) changed = true;   // all three origins pins lit (heroes from banners count): the title
             if (changed) Commit();
         }
 

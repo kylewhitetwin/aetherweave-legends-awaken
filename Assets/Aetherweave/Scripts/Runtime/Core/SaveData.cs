@@ -256,5 +256,12 @@ namespace Aetherweave
         public bool farmSeen;
         /// <summary>Lin Yunshan, the gift for finishing Act 1, has been given (Act1Gift; once per save).</summary>
         public bool act1Gift;
+        /// <summary>Bound from Beyond (BeyondShop, 26 Dec): Beyond Threads, the Act 1 chapters (indices) that have paid theirs,
+        /// whether the one-time back pay ran, the shop items bought (ids, once each) and whether the title was given.</summary>
+        public int beyondThreads;
+        public List<int> beyondPaid = new List<int>();
+        public bool beyondBackPay;
+        public List<string> beyondBought = new List<string>();
+        public bool beyondTitle;
     }
 }

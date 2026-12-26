@@ -90,6 +90,7 @@ namespace Aetherweave
                 int levelsUp = Account.AddXp(20 + stage.level * 2);
                 bool first = !Game.Save.cleared.Contains(stage.id);
                 if (first) Game.Save.cleared.Add(stage.id);
+                int threads = first ? BeyondShop.OnStageCleared(stage) : 0;   // Bound from Beyond: a chapter's last stage pays once
                 StageRules.RecordWin(stage, eng.heroes.ConvertAll(u => u != null && u.hero != null ? u.hero.id : null));   // a split team's pair remembers who fought
                 int gems = first ? cfg.firstClearGems : Game.RepeatGems();
                 // the stage rating: 1 star for the win, 1 if no hero was knocked out, 1 for a quick win
@@ -133,6 +134,7 @@ namespace Aetherweave
                     rewards.Add(gr);
                 }
                 rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Gold"));
+                if (threads > 0) rewards.Add(new ResultsUI.Reward(UI.Diamond, new Color32(196, 160, 255, 255), "×" + threads, "Beyond Threads"));
                 rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
                 rewards.Add(new ResultsUI.Reward(UI.HeartFilled, UI.Pink, "+" + cfg.bondPerBattle, "Bond each"));
                 rewards.Add(new ResultsUI.Reward(null, new Color32(111, 211, 198, 255), "+" + (20 + stage.level * 2), "Account EXP"));

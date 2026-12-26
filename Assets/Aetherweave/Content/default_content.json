@@ -32494,6 +32494,123 @@
      "choices": []
     }
    ]
+  },
+  {
+   "id": "arrival_corin",
+   "owner": "",
+   "episode": -1,
+   "title": "Corin's Arrival",
+   "background": "void",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The imperial palace, the hour before dawn. In the apothecary hall, the palace's youngest healer, a red panda, grinds feverleaf by lamplight for a prince who will not stop coughing.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "corin",
+     "text": "Steady hands. Steady hands, and no one dies tonight.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The steam from his pot turns gold. It folds into a ring of light, and on the other side of it something is calling for a healer.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "corin",
+     "text": "...Someone is hurt over there.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He picks up his satchel. He doesn't stop to wonder whether he should. He never has.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "arrival_lucien",
+   "owner": "",
+   "episode": -1,
+   "title": "Sir Lucien's Arrival",
+   "background": "void",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A kingdom's last field, under a black banner with a crown on it. A white wolf in silver armour kneels where his lord commanded him to kneel, and waits for the end.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "A knight kneels when he is told. That is what they taught us.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then a voice speaks in the dark behind his eyes. It offers him a new lord, a new oath, a place to serve. A door of light opens among the white roses.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lucien",
+     "text": "...One more oath, then.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He kneels once more and steps through, hoping this lord will be kinder.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "arrival_lumen",
+   "owner": "",
+   "episode": -1,
+   "title": "Lumen's Arrival",
+   "background": "void",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Madagascar, on a raid night. The Foosa prowl under the village trees, and up in the branches a ring-tailed lemur plays his lyre so the little ones can sleep.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lumen",
+     "text": "Hush now. Forty-three verses, and by the last one you'll all be dreaming.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "On the twentieth verse, the stars over the canopy begin to turn, and a ring of light opens around the music itself.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "lumen",
+     "text": "Oh no. Oh no, not mid-song...",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks down once at the little ones in the branches, still half awake, and keeps playing all the way through. On the far side, the song is still going.",
+     "choices": []
+    }
+   ]
   }
  ],
  "banners": [
