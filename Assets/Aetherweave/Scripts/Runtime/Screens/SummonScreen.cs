@@ -1305,11 +1305,58 @@ namespace Aetherweave
         {
             var o = GameRoot.I.Overlay("Gift");
             spoken.Clear();
-            var splash = Splash(o, new PullResult { hero = c, isNew = true }, note);
-            while (splash.MoveNext()) yield return splash.Current;
+            skipAllIntros = false;
+            var r = new PullResult { hero = c, isNew = true };
+            // owner, 26 Dec: a gift hero arrives with his summon video (Resources/Cinematics/Summon/summon_<id>.mp4, when it
+            // exists), then his banner art (Resources/Banners/gift_<id>.jpg) with the gift's words; the still splash is the fallback
+            var intro = UltimateCinematic.PrepareIntro(c.id);
+            if (intro != null)
+            {
+                var played = new bool[1];
+                yield return Intro(o, r, intro, null, played);
+                intro.Dispose();
+                if (played[0]) spoken.Add(c.id);
+                AudioManager.I.Duck(1f, 1f);
+                UI.Clear(o);
+            }
+            var bannerArt = Resources.Load<Sprite>("Banners/gift_" + c.id);
+            var shown = bannerArt != null ? BannerCard(o, c, bannerArt, note) : Splash(o, r, note);
+            while (shown.MoveNext()) yield return shown.Current;
             AudioManager.I.FadeVoice();
             if (o != null) Object.Destroy(o.gameObject);
             if (done != null) done();
+        }
+
+        /// <summary>A gift hero's banner art across the whole screen, his name card and the gift's words over a dark band at the
+        /// bottom, held until tapped.</summary>
+        static IEnumerator BannerCard(RectTransform o, CharacterData c, Sprite art, string note)
+        {
+            var black = CoverScreen.On(UI.Image(o, Color.black, UI.White, "Black"));
+            black.raycastTarget = true;
+            var img = UI.Image(o, new Color(1, 1, 1, 0), art, "Banner");
+            img.raycastTarget = false;
+            CoverScreen.On(img, art.rect.height > 0 ? art.rect.width / art.rect.height : 16f / 9f);
+            var shade = UI.Image(o, Color.white, UI.White, "Shade");
+            shade.raycastTarget = false;
+            UI.Place(shade.rectTransform, new Vector2(0, 0), new Vector2(0, 0), Vector2.zero, new Vector2(0, 460));
+            shade.rectTransform.anchorMax = new Vector2(1, 0);
+            var g = shade.gameObject.AddComponent<UIGradient>(); g.top = new Color(0, 0, 0, 0); g.bottom = new Color(0, 0, 0, 0.8f);
+            var card = UI.Node("NameCard", o);
+            UI.Place(card, new Vector2(0, 0), new Vector2(0, 0), new Vector2(90, 60), new Vector2(1300, 380));
+            UI.VLayout(card, 4, 0, TextAnchor.LowerLeft);
+            var group = card.gameObject.AddComponent<CanvasGroup>(); group.alpha = 0;
+            UI.Stars(card, c.rarity, 40);
+            var name = UI.Text(card, c.displayName, 84, Color.white, TextAnchor.LowerLeft, true, FontStyle.Bold); UI.Size(name, -1, 104);
+            name.resizeTextForBestFit = true; name.resizeTextMaxSize = 84; name.resizeTextMinSize = 44; UI.Shadow(name, 4);
+            var title = UI.Text(card, c.title, 36, UI.Gold, TextAnchor.LowerLeft, true, FontStyle.Italic); UI.Size(title, -1, 48); UI.Shadow(title, 3);
+            if (!string.IsNullOrEmpty(note)) { var n = UI.Text(card, note, 34, Color.white, TextAnchor.LowerLeft, true, FontStyle.Bold); UI.Size(n, -1, 90); UI.Shadow(n, 3); }
+            AudioManager.I.Sfx("reveal5"); Haptics.Big();
+            var start = card.anchoredPosition;
+            UI.Tween(0.6f, k => { if (img != null) img.color = new Color(1, 1, 1, k); });
+            UI.Tween(0.5f, k => { if (group == null) return; group.alpha = k; card.anchoredPosition = start + new Vector2(-80f * (1 - UI.EaseOut(k)), 0); });
+            tapped = false;
+            UI.Hit(o, () => tapped = true);
+            while (!tapped) yield return null;   // a gift waits for the tap
         }
 
         static IEnumerator Splash(RectTransform o, PullResult r, string note = null)

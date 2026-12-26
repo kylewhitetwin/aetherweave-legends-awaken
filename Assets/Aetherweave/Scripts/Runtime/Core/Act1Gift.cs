@@ -5,6 +5,8 @@ namespace Aetherweave
     /// 11-30) is cleared, Lin Yunshan joins at level 1 with his Cloudpine Jian equipped, once per save (SaveData.act1Gift).
     /// CampaignScreen.PlayStory shows the reward screen right after 11-30's story (GachaSequence.Gift); a save that already
     /// cleared it gets him on load (Game.AfterLoad). Before Act 2 he isn't in any summon pool (CharacterData.act2Pool).
+    /// The reward screen (owner, 26 Dec): his summon video when it exists, then his banner art (Resources/Banners/gift_lin.jpg)
+    /// with the gift's words (GachaSequence.GiftRoutine / BannerCard).
     /// </summary>
     public static class Act1Gift
     {
