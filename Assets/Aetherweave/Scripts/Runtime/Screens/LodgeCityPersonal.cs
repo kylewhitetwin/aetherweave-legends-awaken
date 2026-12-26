@@ -619,13 +619,13 @@ namespace Aetherweave
             var cloak = Piece("Cloak", Meshes.Quad(0.8f, 1.4f, -0.7f), wool, s);
             cloak.transform.position = new Vector3(ix0 + 0.08f, 2.1f, -49f); cloak.transform.rotation = Quaternion.Euler(0f, 90f, 0f);
             LBlock("CloakCollar", mGold, s, ix0 + 0.06f, ix0 + 0.12f, 1.98f, 2.08f, -49.38f, -48.62f, 1f);
-            LookAt("Look at the cloak", new Vector3(ix0 + 1.1f, 0f, -49f), "Dark wool with the city's sun stitched at the collar. It was his father's. It's a little too long for him, so he stands very straight.");
+            LookAt("Look at the cloak", new Vector3(ix0 + 1.1f, 0f, -49f), "Dark cotton with the city's sun stitched at the collar. It was his father's. It's a little too long for him, so he stands very straight.");
 
             // the north wall: the shelf with the cup, the cracked paddle, the race map; the stool and blanket by the slit
             LBlock("Shelf", mWood, s, -14.2f, -12.6f, 1.45f, 1.5f, iz1 - 0.3f, iz1, 1f);
             var cup = Round("CanoeCup", copper, s, new Vector3(-13.3f, 1.5f, iz1 - 0.15f), 0.08f, 0.16f, 12, 1f, false);
             cup.transform.rotation = Quaternion.Euler(0f, 17f, 0f);
-            LookAt("Look at the canoe cup", new Vector3(-13.3f, 0f, iz1 - 1.2f), "A small copper cup, dented and polished bright: Junior Canoe Cup, H. Vale. It's tucked behind the ledgers, where his father won't see it.");
+            LookAt("Look at the canoe cup", new Vector3(-13.3f, 0f, iz1 - 1.2f), "A small copper cup, dented and polished bright, marked with a wolf's-head glyph, his name sign. It's tucked behind the ledgers, where his father won't see it.");
             var paddle = new GameObject("CrackedPaddle").transform; paddle.SetParent(s, false);
             paddle.position = new Vector3(-15.4f, 1.6f, iz1 - 0.05f); paddle.rotation = Quaternion.Euler(0f, 0f, -20f);
             var shaft = Piece("Shaft", Meshes.Box(0.05f, 1.0f, 0.04f, 1f), mWood, paddle); shaft.transform.localPosition = new Vector3(0f, 0f, 0f);

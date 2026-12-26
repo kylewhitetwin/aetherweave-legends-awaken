@@ -3105,14 +3105,14 @@ namespace Aetherweave
                     "N:You can see everything from here. Who comes in, who goes out. When the boats are late. When something's wrong.",
                     "~He goes quiet. His paw rests flat on the parapet stone.",
                     "S:The ledger says the last outsiders who came with an army took the old west gate in two days. My great-grandfather wrote that down. Two days.",
-                    "S:The Ironshod Company has more than an army. They have iron. Our gates are wood and stone and a hundred and twelve years of good manners.",
+                    "S:The steel soldiers have more than an army. They have steel. Our gates are wood and stone and a hundred and twelve years of good manners.",
                     "D:I know these walls better than anyone but my father. That's how I know they won't hold. Not against that.",
                     "~He doesn't look at you. He looks at the dark.",
                     "U:A warden's shield-bearer isn't supposed to say that. He's supposed to say \"not on my watch\". Father says it every night.",
                     "?He turns his cup in his paws. \"Do you think I'm a coward for saying it?\"|A coward wouldn't stand up here.|You said it to me. That's what matters.",
                     "1>S:...No. I suppose he wouldn't. He'd be in bed with the shutters shut.",
                     "1>H:Then I'm just a shield-bearer who can count. My father can count too. He just never says it out loud.",
-                    "2>N:To you. Yes. I haven't said it to anyone else. Not Balam. Not the guards. Not even the ledger.",
+                    "2>N:To you. Yes. I haven't said it to anyone else. Not the Great Chief. Not the guards. Not even the ledger.",
                     "2>E:Don't tell the ledger.",
                     "N:So the walls won't hold. Then the people behind them have to. That's the job now. Not the gate. Them.",
                     "~He finishes his cold chocolate in one long swallow and grimaces.",
@@ -3123,7 +3123,7 @@ namespace Aetherweave
                     "S:Name and reason.",
                     "H:...Kidding. Old habit. You're always welcome. Come on in.",
                     "~He hangs his halberd carefully on the rack by the door and greets every regular by name.",
-                    "N:That's Old Tenoch. Bad knee. That's Itzi. Sells the best tamales in the market. That's Nsaku's dog. Owes me money.",
+                    "N:That's Old Tenoch. Bad knee. That's Itzi. Sells the best tamales in the market. That's the potter's dog. Owes me money.",
                     "~You ask how he remembers them all.",
                     "N:A good guard notices. A great guard remembers. Everyone who passes our gate, I keep a little piece of.",
                     "S:I remember the day you first came through it, too. You didn't have a name for the city yet. Just a reason. Us.",
@@ -3139,7 +3139,7 @@ namespace Aetherweave
                     "U:...Reed mats. Woven, staked with willow, layered with lake mud. Seven layers. My grandmother built three of these. Nobody from outside has ever asked me that.",
                     "S:The last outsiders who came to the lake asked where the gold was. Not how the fields worked. Forgive me if I'm slow to trust the next one.",
                     "N:My father keeps the west gate. His mother kept it before him. Forty years each, and not one breach.",
-                    "S:Then the beasts came out of the jungle and the market nearly fell. On my first real watch.",
+                    "S:Then the beasts came out of the jungle and the market nearly fell. My first real fight.",
                     "S:And the orders that day came from a prince younger than me and a foreigner who'd been in our city an hour. I followed them. I still don't know if that was courage or habit.",
                     "~You remind him the market held. That he held it.",
                     "N:...You've said that before. I'm starting to believe it.",
@@ -3163,7 +3163,7 @@ namespace Aetherweave
                     "~He lies back on the warm stone beside you.",
                     "N:On night watch, I count them. The ones above the gate. Every night, the same ones, in the same places.",
                     "~Across the plaza, a small figure sits alone on the Sunwheel ledge, knees drawn up, watching the sky. Tezca.",
-                    "S:Look at him. Fifteen. Last year I was racing canoes and stealing figs. He's out there every night, guarding a stone that pulls strangers out of the sky.",
+                    "S:Look at him. Fifteen. Last year I was racing canoes and stealing figs. He's out there every night, watching a stone that pulls strangers out of the sky.",
                     "S:And I'm meant to follow him. A boy a year younger than me. And you, who'd never seen the lake a season ago. Some nights that sits in my chest like a stone.",
                     "N:Balam's son, though. And he looks at you like you hung the sun. Maybe that's why I worry. Someone has to.",
                     "~He goes quiet for a long time.",
@@ -4710,6 +4710,7 @@ namespace Aetherweave
                 case "griff/bath": case "griff/room": return LoreReview;
                 case "marrek/bath": case "marrek/room": return "6-18";
                 case "reyn/canoe": return "1-2";
+                case "hector/hector_watch": return "2-11";   // owner, 26 Dec: it speaks of the steel soldiers, first met at 2-11
                 case "reyn/room": return "3-16";   // owner, 26 Dec: it names Cacamatl, exposed in Chapter III
                 // owner, 25 Dec: Aurelian's stargazing (Tezca in exile) waits for Act 2; his room (Tezca crowned) for the end of Act 2
                 case "aurelian/stars": return Game.DB != null ? Game.DB.act2StartsAfter : null;
