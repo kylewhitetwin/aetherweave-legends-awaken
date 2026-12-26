@@ -580,6 +580,9 @@ namespace Aetherweave
         static bool InLanuGarden(Vector3 p) { return p.x > -18.5f && p.x < -11.5f && p.z > 1f && p.z < 8f && p.y < 1.5f; }
 
         /// <summary>Along the Great Ball Court's wall, where Xico drills at dawn (his early-morning hours; owner, 26 Dec).</summary>
+        /// <summary>On the causeway just inside the West Gate, where Kusi stretches at dawn (owner, 26 Dec).</summary>
+        static bool InKusiCauseway(Vector3 p) { return p.x > -140f && p.x < -126f && p.z > -21f && p.z < -11f && p.y < 2f; }
+
         /// <summary>At the Dawn Mural and on its scaffold, where Nilo paints in his daytime hours (owner, 26 Dec).</summary>
         static bool InNiloMural(Vector3 p) { return p.x > 18.5f && p.x < 28.5f && p.z > -53.5f && p.z < -48.5f && p.y < 3.5f; }
 

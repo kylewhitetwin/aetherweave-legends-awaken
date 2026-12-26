@@ -4547,6 +4547,86 @@ namespace Aetherweave
                     "H:Keep it somewhere I'll see it. And if you ever tell anyone I danced without an audience, I'll deny it to my last breath.") },
             };
 
+            d["kusi"] = new Dictionary<string, HangLine[]>
+            {
+                { "tavern", Sc("kusi",   // owner-approved 26 Dec (Kusi's lodge set)
+                    "~Kusi arrives at the tavern at a jog, sits, stands, sits again, and orders the soup before he's looked at anything.",
+                    "H:Soup! They have soup! Weaver, a city with soup can't be all bad.",
+                    "~The tavern keeper sets down a bowl of chili-and-bean stew. Kusi tries it, and his ears go straight up.",
+                    "U:Oh. Oh, that's hot. That's very hot. ...That's wonderful. I need to tell somebody.",
+                    "~He tells the whole tavern. Then he tells Tavi, who has just come in, twice.",
+                    "H:Tavi runs the city. I run the road. We're having a race. He doesn't know yet.",
+                    "N:On the great road, the station keepers never ask your name. Just \"Which way?\" and \"Soup?\" Here, everyone wants to know who you are. I like it. It's a lot of telling.",
+                    "H:Same time tomorrow? I'll have found out what's in this. I'll tell you.") },
+                { "canoe", Sc("kusi",   // owner-approved 26 Dec (Kusi's lodge set)
+                    "~Kusi climbs into the canoe one foot at a time, then sits very, very still in the middle.",
+                    "E:I've only been on water since the rivers. Before that, water was a thing you crossed on a rope bridge, quickly, without looking down.",
+                    "~You push off. He grips both sides, then slowly lets go of one.",
+                    "C:It doesn't stay still. Roads stay still. You can trust a road. It goes where it went yesterday.",
+                    "~A heron lifts off the reeds beside you, and he forgets to be afraid.",
+                    "U:...Oh. Look at him go. He doesn't need a road at all.",
+                    "H:All right. The water can stay. But I'm still running home on my own feet.") },
+                { "ball", Sc("kusi",   // owner-approved 26 Dec (Kusi's lodge set)
+                    "~Kusi watches the players bounce the ball off their hips, his head going back and forth.",
+                    "C:No hands? No feet? Just hips? Who decided that? I want to talk to them.",
+                    "~He tries. The ball goes everywhere except the ring. He runs after it every time, and gets there before it stops rolling.",
+                    "E:I'm terrible at this. I'm the fastest terrible player on this court. That counts for something.",
+                    "~On his twentieth try, the ball clips the ring. He stares at it, then runs one whole lap of the court with both arms up.",
+                    "H:Did you see? Tell everyone. No, I'll tell everyone. I'm quicker.") },
+                { "stars", Sc("kusi",   // owner-approved 26 Dec (Kusi's lodge set)
+                    "~Kusi lies on the roof with his arms behind his head, looking not at the stars but at the dark spaces between them.",
+                    "N:At home we read the dark, not the bright. See that dark patch in the river of stars? That's the llama. There are her eyes. That smaller dark is her baby.",
+                    "N:When the llama drinks from the sea at midnight, the rains are coming. My mother taught me that before she taught me knots.",
+                    "~He goes quiet for a moment, which is rare.",
+                    "S:I used to think the night was empty. Then I learned to look at the dark parts. That's where all the shapes were hiding.",
+                    "D:The rivers had a lot of dark in them. ...I'm still looking for the shapes in it.",
+                    "H:You're one of the bright ones, I think. So's the prince. Don't tell him.") },
+                { "bath", Sc("kusi",   // owner-approved 26 Dec (Kusi's lodge set)
+                    "~Kusi lowers himself into the warm pool and lets out a long, happy groan.",
+                    "H:Hot water! At home it comes out of the mountain on its own. The old king had a bath built round a spring, and runners were allowed in once a year.",
+                    "E:I ran every message in a hurry for a whole year once, just to be first in that bath.",
+                    "~His thick wool goes flat in the water, and he looks suddenly half his size. He notices you noticing.",
+                    "E:Don't. I know. Llamas are mostly wool. Underneath I'm just elbows and opinions.",
+                    "H:My feet, though. Look at my feet. Ten thousand steps of the great road. Master Yupanqui says you can read a runner's whole life on his feet.",
+                    "H:I'm going to stay in here until I'm soup. Tell the others I've gone to the mountains.") },
+                { "room", Sc("kusi",   // owner-approved 26 Dec (Kusi's lodge set)
+                    "~Kusi knocks on the frame of your doorway, which he's never done. He's holding a long cord, tied and untied so many times the wool has gone soft.",
+                    "S:Can I tell you something? Two things. The first one's bad.",
+                    "E:The oldest knots, Master Yupanqui's ones. I can't read them all. With some of them, I've been guessing. Out loud. In front of kings.",
+                    "S:The cords on the bridge, at the gorge, were easy. Those were new knots. But if anyone ever hands me an old one, I'll have to make it up again.",
+                    "~He sits on the floor and lays the soft cord across his knees.",
+                    "D:The second thing. This is for my mother. I've been tying it since the rivers. I tie it, I read it back, and it's wrong, and I untie it.",
+                    "D:I want to tell her I'm all right. That I'm staying a while. That I'm happy, even after everything. But there's no knot for \"happy far away\". Runners don't need one. Runners always come home.",
+                    "?He looks up at you.|\"Then tie a new one.\"|\"Tell her you'll come home for the sun festival.\"",
+                    "1>~He stares at you. Then he laughs, a little shakily.",
+                    "1>H:A new knot. A knot nobody's tied before. Master Yupanqui would faint. ...My mother would love it.",
+                    "2>~He goes quiet, then nods slowly, as if you've read a knot he couldn't.",
+                    "2>H:The sun festival. My birthday. She'd keep the soup hot for a moon. ...I could do that. I could say that.",
+                    "H:Thank you for listening to all of it. Nobody listens to runners. You always did.") },
+                { "kusi_final1", Sc("kusi",   // owner-approved 26 Dec ("The message home"): his final scene, after your room; it follows your answer there
+                    "~Dawn at the West Gate, where the causeway begins. Southbound traders are tying their loads, and a young runner in a red tunic is stretching by the last torch.",
+                    "~Kusi stands beside you with the finished cord coiled in both hands. The wool is still soft, but every knot is tight.",
+                    "H:I did it. A new knot. It's this one, near the end. It's never been tied before. It means \"happy, far away, coming back one day\". I'm calling it the Weaver knot. Don't argue, it's tied now.",
+                    "@The runner|N:For Q'ollqa Pass? I can take it as far as the rivers. The river traders will run it the rest of the way.",
+                    "~Kusi holds out the cord, then pulls it back, then holds it out again.",
+                    "E:Sorry. Sorry. It's just, I've always been the one who carries it. I've never been the one who lets it go.",
+                    "~He puts it into the runner's hands. The runner ties it to his belt, nods, and sets off south at an easy jog. Kusi watches until he's a speck on the causeway.",
+                    "C:He's going too slow. ...No. He's going exactly right. He'll get there.",
+                    "~He turns to you, and he's smiling the way he did on the great road, before any of it.",
+                    "H:Told you. Every message gets there, if somebody runs it. Come on. I'll race you back. You can have a head start. You'll need it.") },
+                { "kusi_final2", Sc("kusi",   // owner-approved 26 Dec ("The message home"): his final scene, after your room; it follows your answer there
+                    "~Dawn at the West Gate, where the causeway begins. Southbound traders are tying their loads, and a young runner in a red tunic is stretching by the last torch.",
+                    "~Kusi stands beside you with the finished cord coiled in both hands. The wool is still soft, but every knot is tight.",
+                    "N:\"All is well. I am with good friends. Home for the sun festival. Keep the soup hot.\" ...And a twist at the end. That's \"please\".",
+                    "@The runner|N:For Q'ollqa Pass? I can take it as far as the rivers. The river traders will run it the rest of the way.",
+                    "~Kusi holds out the cord, then pulls it back, then holds it out again.",
+                    "E:Sorry. Sorry. It's just, I've always been the one who carries it. I've never been the one who lets it go.",
+                    "~He puts it into the runner's hands. The runner ties it to his belt, nods, and sets off south at an easy jog. Kusi watches until he's a speck on the causeway.",
+                    "C:He's going too slow. ...No. He's going exactly right. He'll get there.",
+                    "~He turns to you, and he's smiling the way he did on the great road, before any of it.",
+                    "H:Told you. Every message gets there, if somebody runs it. Come on. I'll race you back. You can have a head start. You'll need it.") }
+            };
+
             d["xico"] = new Dictionary<string, HangLine[]>
             {
                 { "xico_court", Sc("xico",   // owner-approved 24 Dec ("Xico and Ari: Lodge and bond scenes, draft for approval")
@@ -5160,6 +5240,9 @@ namespace Aetherweave
                 case "ishan/bath": case "ishan/room": return LoreReview;
                 case "griff/bath": case "griff/room": return LoreReview;
                 // owner, 26 Dec: Kanek's lodge opens once he first reaches Tonatitlan (7-16); his room after the siege's lake battle (11-15)
+                // owner, 26 Dec: Kusi's lodge opens once he first sees Tonatitlan (9-16); his room and final scene after the Spring Run (11-19)
+                case "kusi/tavern": case "kusi/canoe": case "kusi/ball": case "kusi/stars": case "kusi/bath": return "9-16";
+                case "kusi/room": case "kusi/kusi_final1": case "kusi/kusi_final2": return "11-19";
                 case "marrek/room": case "marrek/marrek_final1": case "marrek/marrek_final2": return "11-15";
                 case "marrek/marrek_home": case "marrek/tavern": case "marrek/canoe": case "marrek/ball": case "marrek/stars": case "marrek/bath": return "7-16";
                 case "reyn/canoe": return "1-2";

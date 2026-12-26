@@ -114,6 +114,16 @@ namespace Aetherweave
         };
 
         /// <summary>Xico's lines at the Great Ball Court, at his dawn drills (his early-morning hours). Approved by the owner 26 Dec.</summary>
+        /// <summary>Kusi's lines on the causeway inside the West Gate, at his dawn stretch (his early hours). Approved by the owner 26 Dec.</summary>
+        [NoAutoStaticsCleanup] public static readonly Line[] KusiCauseway =
+        {
+            L(Emotion.Happy, "Morning! First one out on the causeway, as usual. Second one, now. You count."),
+            L(Emotion.Neutral, "Stretch the legs, then the tail, then the mouth. That's the runner's order."),
+            L(Emotion.Neutral, "The traders head south from here. Every one of them is going somewhere I've been."),
+            L(Emotion.Happy, "Sun's coming up over the mountains. Wrong mountains. Still nice."),
+            L(Emotion.Happy, "Race you to the end? ...No? I'll go anyway. Count how long!"),
+        };
+
         /// <summary>Nilo's lines at the Dawn Mural, during his painting hours. Approved by the owner 26 Dec.</summary>
         [NoAutoStaticsCleanup] public static readonly Line[] NiloMural =
         {

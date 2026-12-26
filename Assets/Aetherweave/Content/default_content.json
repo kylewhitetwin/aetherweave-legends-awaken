@@ -11279,6 +11279,168 @@
    ]
   },
   {
+   "id": "kusi_ep1",
+   "owner": "kusi",
+   "episode": 0,
+   "title": "The Third Bridge",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kusi jogs on the spot at the foot of the palace stair, his cord swinging.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "Weaver! You want the market? Easy. Left at the third bridge, right at the singing rock...",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "...There's no singing rock here, is there. There's a fish stall. Right at the fish stall. Then the second bridge, or possibly the fourth.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "kusi",
+     "text": "",
+     "choices": [
+      {
+       "text": "The market's right there.",
+       "reply": "Oh. So it is. I knew that. I was testing you. You passed!"
+      },
+      {
+       "text": "Show me the long way.",
+       "reply": "The long way? Weaver, you're my favourite person in this whole city. Come on!"
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He sets off at a run, telling you about every bridge, and three bridges later you're back where you started.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "Every city's just a road that forgot to go anywhere. I'll learn it. Give me a moon.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "kusi_ep2",
+   "owner": "kusi",
+   "episode": 1,
+   "title": "Way-Station Soup",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kusi crouches over a little clay pot on a brazier in the courtyard, stirring with great seriousness.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "Way-station soup. Potatoes, chili, a handful of whatever the station keeper had. Every station on the great road makes it differently.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "My mother keeps the station at Q'ollqa Pass. Hers is the best on the whole road. Don't tell the other stations. They know.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "kusi",
+     "text": "",
+     "choices": [
+      {
+       "text": "Do you miss her?",
+       "reply": "Every time I eat soup. So, every day. ...She'd like you. She likes anyone who'll sit still and listen."
+      },
+      {
+       "text": "Is this hers?",
+       "reply": "It's trying to be. The potatoes here are all wrong. Big and soft and lazy. Still. Close your eyes and it's nearly the pass."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He ladles out two bowls and hands you the bigger one, then talks through his whole bowl and finishes it anyway.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "First runner through the pass gets the first bowl. That was always me. I want you to know that's an honour.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "kusi_ep3",
+   "owner": "kusi",
+   "episode": 2,
+   "title": "A Knot for Lunch",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kusi sits on the courtyard wall, tying a short cord with quick, careful fingers.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "Hold out your hand. This one's for you. One knot here, a long one there, a twist at the end.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "It says: \"Meet me at the steps at noon. Bring food.\" A runner's whole life in one cord.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "kusi",
+     "text": "",
+     "choices": [
+      {
+       "text": "Teach me to tie one.",
+       "reply": "Really? Nobody ever asks! All right. Loop, through, pull. ...That's a knot. That's not a word yet, but it's a very brave knot."
+      },
+      {
+       "text": "What does the twist mean?",
+       "reply": "That's \"please\". Master Yupanqui says a message without a please is just an order wearing a nice tunic."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At noon you find him on the temple steps with two tamales, beaming, as if the cord had worked by magic.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kusi",
+     "text": "See? Every knot is a message. And every message gets there, if somebody runs it.",
+     "choices": []
+    }
+   ]
+  },
+  {
    "id": "lanu_ep1",
    "owner": "lanu",
    "episode": 0,

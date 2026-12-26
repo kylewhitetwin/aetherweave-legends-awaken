@@ -3439,6 +3439,7 @@ namespace Aetherweave
                       : s.c.id == "bram" && InBramYard(s.root.position) ? LodgeLines.BramYard
                       : s.c.id == "hector" && InHectorRoom(s.root.position) ? LodgeLines.HectorRoom
                       : s.c.id == "ollin" && InOllinRoom(s.root.position) ? LodgeLines.OllinRoom
+                      : s.c.id == "kusi" && HeroCityHours.IsOut("kusi") && InKusiCauseway(s.root.position) ? LodgeLines.KusiCauseway
                       : s.c.id == "nilo" && HeroCityHours.IsOut("nilo") && InNiloMural(s.root.position) ? LodgeLines.NiloMural
                       : s.c.id == "xico" && HeroCityHours.IsOut("xico") && InXicoCourt(s.root.position) ? LodgeLines.XicoCourt
                       : s.c.id == "pizo" && HeroCityHours.IsOut("pizo") && InPizoReeds(s.root.position) ? LodgeLines.PizoReeds

@@ -55,6 +55,7 @@ namespace Aetherweave
             new Entry("renzo", 5, 8, "Renzo's Stall", "renzo_stall"),
             new Entry("pizo", 5, 7, "The Reed Shallows", "pizo_reeds"),
             new Entry("nilo", 9, 12, "The Dawn Mural", "nilo_mural"),
+            new Entry("kusi", 5, 7, "The West Gate", null),                    // owner, 26 Dec: his dawn stretch on the causeway, just inside the gate
             new Entry("xico", 5, 7, "The Great Ball Court", "xico_court"),     // owner-approved 24 Dec
             new Entry("ari", 14, 16, "The Racing Reach", "ari_reach"),         // owner-approved 24 Dec
             new Entry("cuica", 20, 22, "The Festival Steps", "cuica_steps"),   // owner-approved 24 Dec
