@@ -59,7 +59,7 @@ namespace Aetherweave
             },
         };
 
-        /// <summary>The thank-you for players whose story restarted in the new campaign (25 Dec). Words and gift await the owner's approval.</summary>
+        /// <summary>The thank-you for players whose story restarted in the new campaign (25 Dec). Words and gift owner-approved, 25 Dec.</summary>
         [NoAutoStaticsCleanup] public static readonly MailDef CampaignRestart = new MailDef
         {
             id = "campaign-restart-1",
