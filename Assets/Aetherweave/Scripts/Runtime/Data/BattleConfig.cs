@@ -57,7 +57,7 @@ namespace Aetherweave
         [Tooltip("Extra ultimate power per level above 1.")]
         public float ultimatePerLevel = 0.08f;
         [Tooltip("Gold to go from level L to L+1 is this times L.")]
-        public int moveGoldPerLevel = 2500;
+        public int moveGoldPerLevel = 250;   // ÷10 with cacao beans (owner, 26 Dec)
         [Tooltip("Levels below this use Painted Codices (L+1 each); from this level on they use Old Codices (1, 1, 2, 2, 3...).")]
         public int moveTomeFromLevel = 5;
 
@@ -342,8 +342,8 @@ namespace Aetherweave
         public int repeatGems = 25;
         [Tooltip("Repeat clears that pay Aether Gems each day (campaign missions cost no stamina, so this keeps gem farming in check). 0 = no limit.")]
         public int repeatGemsDailyCap = 10;
-        public int goldBase = 300;
-        public int goldPerLevel = 80;
+        public int goldBase = 30;   // ÷10 with cacao beans
+        public int goldPerLevel = 8;
         public int xpRewardBase = 60;
         public int xpRewardPerLevel = 30;
         [Tooltip("A campaign stage's first clear gives this many times the usual hero EXP, so story progress keeps heroes near the stage level.")]

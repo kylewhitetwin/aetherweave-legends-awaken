@@ -41,16 +41,16 @@ namespace Aetherweave
 
         [NoAutoStaticsCleanup] public static readonly CropDef[] Crops =
         {
-            new CropDef { id = "maize", name = "Maize", hours = 2, yield = 6, element = Element.Solar, seedPrice = 40, sell = 20, color = new Color(0.98f, 0.82f, 0.3f) },
-            new CropDef { id = "beans", name = "Beans", hours = 4, yield = 5, element = Element.Verdant, seedPrice = 50, sell = 20, color = new Color(0.45f, 0.3f, 0.2f) },
-            new CropDef { id = "squash", name = "Squash", hours = 6, yield = 4, element = Element.Verdant, seedPrice = 60, sell = 35, color = new Color(0.95f, 0.55f, 0.15f) },
-            new CropDef { id = "chili", name = "Chili", hours = 4, yield = 4, element = Element.Ember, seedPrice = 60, sell = 35, color = new Color(0.85f, 0.15f, 0.1f) },
-            new CropDef { id = "tule", name = "Tule reeds", hours = 6, yield = 5, element = Element.Tide, seedPrice = 50, sell = 35, color = new Color(0.78f, 0.7f, 0.45f) },
-            new CropDef { id = "amaranth", name = "Amaranth", hours = 8, yield = 4, element = Element.Solar, seedPrice = 150, sell = 60, seedLevel = 12, color = new Color(0.75f, 0.12f, 0.35f) },
-            new CropDef { id = "marigold", name = "Marigold", hours = 12, yield = 4, element = Element.Solar, seedPrice = 150, sell = 60, seedLevel = 18, color = new Color(1f, 0.6f, 0.05f) },
-            new CropDef { id = "cacao", name = "Cacao pods", hours = 16, yield = 3, element = Element.Tide, sell = 400, rare = true, color = new Color(0.55f, 0.3f, 0.15f) },
-            new CropDef { id = "maguey", name = "Maguey", hours = 24, yield = 3, element = Element.Ember, sell = 450, rare = true, color = new Color(0.45f, 0.65f, 0.6f) },
-            new CropDef { id = "metz", name = "Metzxochitl", hours = 8, yield = 2, element = Element.Arcane, sell = 600, rare = true, night = true, color = new Color(0.92f, 0.95f, 1f) },
+            new CropDef { id = "maize", name = "Maize", hours = 2, yield = 6, element = Element.Solar, seedPrice = 4, sell = 2, color = new Color(0.98f, 0.82f, 0.3f) },
+            new CropDef { id = "beans", name = "Beans", hours = 4, yield = 5, element = Element.Verdant, seedPrice = 5, sell = 2, color = new Color(0.45f, 0.3f, 0.2f) },
+            new CropDef { id = "squash", name = "Squash", hours = 6, yield = 4, element = Element.Verdant, seedPrice = 6, sell = 4, color = new Color(0.95f, 0.55f, 0.15f) },
+            new CropDef { id = "chili", name = "Chili", hours = 4, yield = 4, element = Element.Ember, seedPrice = 6, sell = 4, color = new Color(0.85f, 0.15f, 0.1f) },
+            new CropDef { id = "tule", name = "Tule reeds", hours = 6, yield = 5, element = Element.Tide, seedPrice = 5, sell = 4, color = new Color(0.78f, 0.7f, 0.45f) },
+            new CropDef { id = "amaranth", name = "Amaranth", hours = 8, yield = 4, element = Element.Solar, seedPrice = 15, sell = 6, seedLevel = 12, color = new Color(0.75f, 0.12f, 0.35f) },
+            new CropDef { id = "marigold", name = "Marigold", hours = 12, yield = 4, element = Element.Solar, seedPrice = 15, sell = 6, seedLevel = 18, color = new Color(1f, 0.6f, 0.05f) },
+            new CropDef { id = "cacao", name = "Cacao pods", hours = 16, yield = 3, element = Element.Tide, sell = 40, rare = true, color = new Color(0.55f, 0.3f, 0.15f) },
+            new CropDef { id = "maguey", name = "Maguey", hours = 24, yield = 3, element = Element.Ember, sell = 45, rare = true, color = new Color(0.45f, 0.65f, 0.6f) },
+            new CropDef { id = "metz", name = "Metzxochitl", hours = 8, yield = 2, element = Element.Arcane, sell = 60, rare = true, night = true, color = new Color(0.92f, 0.95f, 1f) },
         };
 
         public static CropDef Crop(string id) { foreach (var c in Crops) if (c.id == id) return c; return null; }

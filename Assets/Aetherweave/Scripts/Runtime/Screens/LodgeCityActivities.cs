@@ -400,7 +400,7 @@ namespace Aetherweave
         // the treat stall and the dice table
         // =====================================================================
 
-        const int TreatPrice = 900;   // the Shop's price for a Honey Treat
+        const int TreatPrice = 90;   // the Shop's price for a Honey Treat
 
         void ShowTreatStall()
         {
@@ -434,10 +434,10 @@ namespace Aetherweave
             GameRoot.ModalTitle(m, "Dice");
             GameRoot.ModalText(m, result ?? "You and the house each roll two dice. Higher total wins the bet; a tie gives it back.", 22, result != null ? UI.Ink : UI.Mute);
             GameRoot.ModalText(m, "Rolls left today: " + DiceRollsLeft + " of " + DiceRollsPerDay + "   ·   Beans: " + Game.Save.gold.ToString("N0"), 22, UI.Mute);
-            foreach (int bet in new[] { 100, 500, 1000 })
+            foreach (int bet in new[] { 10, 50, 100 })
             {
                 int stake = bet;
-                var b = UI.Button(m, "Bet " + bet.ToString("N0") + " beans", () => { GameRoot.I.CloseModal(); RollDice(stake); }, bet == 100 ? BtnStyle.Gold : BtnStyle.Dark, 24);
+                var b = UI.Button(m, "Bet " + bet.ToString("N0") + " beans", () => { GameRoot.I.CloseModal(); RollDice(stake); }, bet == 10 ? BtnStyle.Gold : BtnStyle.Dark, 24);
                 UI.Size(b, -1, 60); b.interactable = Game.Save.gold >= bet && DiceRollsLeft > 0;
             }
             var row = GameRoot.ButtonRow(m);

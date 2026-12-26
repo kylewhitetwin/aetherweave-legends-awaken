@@ -154,6 +154,8 @@ namespace Aetherweave
         public long staminaStamp;
         /// <summary>True once staminaStamp counts in UTC ticks (23 Dec); older saves stored local time and are converted once.</summary>
         public bool staminaUtc;
+        /// <summary>The wallet was divided by 10 when gold became cacao beans (owner, 26 Dec). New saves start with it set.</summary>
+        public bool beansDeflated;
         /// <summary>The campaign this save's progress belongs to: 0 the old campaign, 2 the new two-act campaign (25 Dec).
         /// Older saves restart the story at 1-1 once, keep the features they had opened, and get a thank-you mail.</summary>
         public int campaign;

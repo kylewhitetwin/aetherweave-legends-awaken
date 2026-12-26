@@ -146,10 +146,10 @@ namespace Aetherweave
         /// <summary>The five chests: about 500 gems and one Summon Ticket in all, with a spread of materials.</summary>
         public static readonly Chest[] Chests =
         {
-            new Chest { points = 20,  rewards = new[] { It(ShopItemKind.Gems, 50),  It(ShopItemKind.Gold, 10000), It(ShopItemKind.SkillScroll, 2) } },
+            new Chest { points = 20,  rewards = new[] { It(ShopItemKind.Gems, 50),  It(ShopItemKind.Gold, 1000), It(ShopItemKind.SkillScroll, 2) } },
             new Chest { points = 40,  rewards = new[] { It(ShopItemKind.Gems, 100), It(ShopItemKind.BondTreat, 2), It(ShopItemKind.StaminaDrink, 1) } },
             new Chest { points = 60,  rewards = new[] { It(ShopItemKind.Gems, 150), It(ShopItemKind.ElderTome, 1), It(ShopItemKind.Totem3, 10) } },
-            new Chest { points = 80,  rewards = new[] { It(ShopItemKind.Gems, 100), It(ShopItemKind.Gold, 15000), It(ShopItemKind.SkillScroll, 3) } },
+            new Chest { points = 80,  rewards = new[] { It(ShopItemKind.Gems, 100), It(ShopItemKind.Gold, 1500), It(ShopItemKind.SkillScroll, 3) } },
             new Chest { points = 100, rewards = new[] { It(ShopItemKind.Gems, 100), It(ShopItemKind.SummonTicket, 1), It(ShopItemKind.Totem4, 5) } },
         };
 

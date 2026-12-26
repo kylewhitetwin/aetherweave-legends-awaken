@@ -180,12 +180,12 @@ namespace Aetherweave
 
         [Header("Economy")]
         public int startingGems = 3000;
-        public int startingGold = 6000;
+        public int startingGold = 600;   // ÷10 with cacao beans (owner, 26 Dec)
         public List<CharacterData> startingHeroes = new List<CharacterData>();
         public int dailyGems = 300;   // owner, 23 Dec: was 500 (Weekly Quests add 500 a week)
-        public int giftCost = 600;
+        public int giftCost = 60;
         public int giftBond = 35;
-        public int trainCostPerLevel = 250;
+        public int trainCostPerLevel = 25;
 
         public CharacterData Character(string id)
         {

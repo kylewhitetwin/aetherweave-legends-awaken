@@ -305,7 +305,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   WS.battlesWon+=30; WeeklyQuests.Count("gift");
   Check(WeeklyQuests.Points==20 && WeeklyQuests.CanClaim(0) && !WeeklyQuests.CanClaim(1),"30 wins (15) and a gift (5) open the 20-point chest only ("+WeeklyQuests.Points+")");
   int g0=WS.gems, gold0=WS.gold; var lines=WeeklyQuests.Claim(0);
-  Check(lines!=null && WS.gems==g0+50 && WS.gold==gold0+10000 && WeeklyQuests.Claimed(0) && WeeklyQuests.Claim(0)==null,"a chest pays once");
+  Check(lines!=null && WS.gems==g0+50 && WS.gold==gold0+1000 && WeeklyQuests.Claimed(0) && WeeklyQuests.Claim(0)==null,"a chest pays once");
   for(int k=0;k<3;k++) WeeklyQuests.Count("dailyclaims");
   Check(WeeklyQuests.Points==26 && WeeklyQuests.DailyClaims==3,"each daily mission claimed adds 2 points");
   int wgem=0; foreach(var wc in WeeklyQuests.Chests) foreach(var wr in wc.rewards) if(wr.kind==ShopItemKind.Gems) wgem+=wr.amount;

@@ -99,7 +99,7 @@ namespace Aetherweave
             Add(2, "clear16", "Clear stage 1-6", 1, () => Cleared("1-6"), ShopItemKind.Gems, 200);
             Add(2, "story1", "Read a hero story", 1, () => S.readStories.Count, ShopItemKind.BondTreat, 2);
             Add(2, "hearts10", "Give 10 hearts at the lodge", 10, () => S.heartsEver, ShopItemKind.SkillScroll, 2);
-            Add(2, "move1", "Level up a move", 1, MovesLevelled, ShopItemKind.Gold, 5000);
+            Add(2, "move1", "Level up a move", 1, MovesLevelled, ShopItemKind.Gold, 500);
             Add(3, "clear22", "Clear stage 2-2", 1, () => Cleared("2-2"), ShopItemKind.Gems, 200);
             Add(3, "asc1", "Ascend a hero once", 1, MaxAscension, ShopItemKind.Totem3, 10);
             Add(3, "forge1", "Forge a weapon in the Armory", 1, () => WeeklyQuests.Lifetime("forge"), ShopItemKind.FangCrystal, 2);
@@ -107,14 +107,14 @@ namespace Aetherweave
             Add(4, "clear24", "Clear stage 2-4", 1, () => Cleared("2-4"), ShopItemKind.Gems, 250);
             Add(4, "tower5", "Reach floor 5 of the Starlit Ascent", 5, () => TowerFloor("starlit"), ShopItemKind.StaminaDrink, 2);
             Add(4, "lv20", "Raise a hero to level 20", 20, MaxLevel, ShopItemKind.XpTonic, 4);
-            Add(4, "dungeon1", "Clear a Dungeon floor", 1, () => WeeklyQuests.Lifetime("dungeon"), ShopItemKind.Gold, 5000);
+            Add(4, "dungeon1", "Clear a Dungeon floor", 1, () => WeeklyQuests.Lifetime("dungeon"), ShopItemKind.Gold, 500);
             Add(5, "clear26", "Clear stage 2-6", 1, () => Cleared("2-6"), ShopItemKind.Gems, 300);
             Add(5, "login5", "Log in on 5 days", 5, () => S.loginsEver, ShopItemKind.SummonTicket, 1);
             Add(5, "power7k", "Reach 7,000 team power", 7000, Game.TeamPower, ShopItemKind.Totem3, 10);
             Add(5, "bond2", "Reach Bond 2 with any hero", 2, MaxBond, ShopItemKind.BondTreat, 2);
             Add(6, "clear33", "Clear stage 3-3", 1, () => Cleared("3-3"), ShopItemKind.Gems, 300);
             Add(6, "event3", "Clear 3 event missions", 3, EventClears, ShopItemKind.SummonTicket, 1);
-            Add(6, "five25", "Raise five heroes to level 25", 5, () => CountAtLevel(25), ShopItemKind.Gold, 8000);
+            Add(6, "five25", "Raise five heroes to level 25", 5, () => CountAtLevel(25), ShopItemKind.Gold, 800);
             Add(6, "story3", "Read 3 hero stories", 3, () => S.readStories.Count, ShopItemKind.SkillScroll, 3);
             Add(7, "clear36", "Clear stage 3-6", 1, () => Cleared("3-6"), ShopItemKind.Gems, 400);
             Add(7, "asc3", "Ascend a hero to rank 3", 3, MaxAscension, ShopItemKind.Totem4, 5);

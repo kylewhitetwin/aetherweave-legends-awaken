@@ -33928,7 +33928,7 @@
     "kind": "FarmSeeds",
     "section": "Deals",
     "currency": "Gold",
-    "price": 1500,
+    "price": 150,
     "amount": 12,
     "dailyLimit": 1,
     "icon": "tonic"
@@ -33974,7 +33974,7 @@
     "kind": "SummonTicket",
     "section": "Summoning",
     "currency": "Gold",
-    "price": 12000,
+    "price": 1200,
     "amount": 1,
     "dailyLimit": 3,
     "icon": "ticket"
@@ -33986,7 +33986,7 @@
     "kind": "XpTonic",
     "section": "Supplies",
     "currency": "Gold",
-    "price": 600,
+    "price": 60,
     "amount": 1,
     "icon": "tonic"
    },
@@ -33997,7 +33997,7 @@
     "kind": "BondTreat",
     "section": "Supplies",
     "currency": "Gold",
-    "price": 900,
+    "price": 90,
     "amount": 1,
     "icon": "treat"
    },
@@ -34008,7 +34008,7 @@
     "kind": "Gems",
     "section": "Exchange",
     "currency": "Gold",
-    "price": 5000,
+    "price": 500,
     "amount": 60,
     "dailyLimit": 5,
     "icon": "gems_small"
@@ -34021,7 +34021,7 @@
     "section": "Exchange",
     "currency": "Gems",
     "price": 60,
-    "amount": 6000,
+    "amount": 600,
     "icon": "gold"
    },
    {
@@ -34031,7 +34031,7 @@
     "kind": "Gems",
     "section": "Exchange",
     "currency": "Gold",
-    "price": 40000,
+    "price": 4000,
     "amount": 600,
     "dailyLimit": 1,
     "icon": "gems_chest"
@@ -34043,7 +34043,7 @@
     "kind": "StaminaDrink",
     "section": "Supplies",
     "currency": "Gold",
-    "price": 2500,
+    "price": 250,
     "amount": 1,
     "dailyLimit": 3,
     "icon": "stamina"
@@ -34079,7 +34079,7 @@
     "kind": "Totem3",
     "section": "TotemHall",
     "currency": "Gold",
-    "price": 300,
+    "price": 30,
     "amount": 1,
     "dailyLimit": 10,
     "icon": "totem_3"
@@ -34103,7 +34103,7 @@
     "kind": "Totem4",
     "section": "TotemHall",
     "currency": "Gold",
-    "price": 300,
+    "price": 30,
     "amount": 1,
     "dailyLimit": 10,
     "icon": "totem_4"
@@ -34127,7 +34127,7 @@
     "kind": "Totem5",
     "section": "TotemHall",
     "currency": "Gold",
-    "price": 300,
+    "price": 30,
     "amount": 1,
     "dailyLimit": 10,
     "icon": "totem_5"
@@ -34681,10 +34681,10 @@
     {
      "id": "es_gold",
      "name": "Sack of Cacao Beans",
-     "desc": "5,000 cacao beans. No limit.",
+     "desc": "500 cacao beans. No limit.",
      "kind": "Gold",
      "price": 40,
-     "amount": 5000,
+     "amount": 500,
      "lifetimeLimit": 0,
      "icon": "gold",
      "section": "Deals",
@@ -34782,7 +34782,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 2250
+       "amount": 225
       },
       {
        "kind": "Totem3",
@@ -34813,7 +34813,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 2500
+       "amount": 250
       },
       {
        "kind": "Totem3",
@@ -34844,7 +34844,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 2750
+       "amount": 275
       },
       {
        "kind": "Totem3",
@@ -34876,7 +34876,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 3000
+       "amount": 300
       },
       {
        "kind": "Totem3",
@@ -34908,7 +34908,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 3250
+       "amount": 325
       },
       {
        "kind": "ElderTome",
@@ -34958,7 +34958,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 3500
+       "amount": 350
       },
       {
        "kind": "Totem3",
@@ -35000,7 +35000,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 3750
+       "amount": 375
       },
       {
        "kind": "Totem3",
@@ -35042,7 +35042,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 4000
+       "amount": 400
       },
       {
        "kind": "Totem3",
@@ -35086,7 +35086,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 4250
+       "amount": 425
       },
       {
        "kind": "Totem3",
@@ -35130,7 +35130,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 4500
+       "amount": 450
       },
       {
        "kind": "ElderTome",
@@ -35186,7 +35186,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 4750
+       "amount": 475
       },
       {
        "kind": "Totem3",
@@ -35230,7 +35230,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 5000
+       "amount": 500
       },
       {
        "kind": "Totem3",
@@ -35274,7 +35274,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 5250
+       "amount": 525
       },
       {
        "kind": "Totem3",
@@ -35318,7 +35318,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 5500
+       "amount": 550
       },
       {
        "kind": "Totem3",
@@ -35362,7 +35362,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 5750
+       "amount": 575
       },
       {
        "kind": "ElderTome",
@@ -35418,7 +35418,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 6000
+       "amount": 600
       },
       {
        "kind": "Totem3",
@@ -35462,7 +35462,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 6250
+       "amount": 625
       },
       {
        "kind": "Totem3",
@@ -35506,7 +35506,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 6500
+       "amount": 650
       },
       {
        "kind": "Totem3",
@@ -35550,7 +35550,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 6750
+       "amount": 675
       },
       {
        "kind": "Totem3",
@@ -35594,7 +35594,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 7000
+       "amount": 700
       },
       {
        "kind": "ElderTome",
@@ -35650,7 +35650,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 7250
+       "amount": 725
       },
       {
        "kind": "Totem3",
@@ -35694,7 +35694,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 7500
+       "amount": 750
       },
       {
        "kind": "Totem3",
@@ -35738,7 +35738,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 7750
+       "amount": 775
       },
       {
        "kind": "Totem3",
@@ -35782,7 +35782,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 8000
+       "amount": 800
       },
       {
        "kind": "Totem3",
@@ -35826,7 +35826,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 8250
+       "amount": 825
       },
       {
        "kind": "ElderTome",
@@ -35898,7 +35898,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 2250
+       "amount": 225
       }
      ],
      "element": "ember"
@@ -35926,7 +35926,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 2500
+       "amount": 250
       }
      ],
      "element": "verdant"
@@ -35954,7 +35954,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 2750
+       "amount": 275
       }
      ],
      "element": "tide"
@@ -35983,7 +35983,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 3000
+       "amount": 300
       }
      ],
      "element": "solar"
@@ -36012,7 +36012,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 3250
+       "amount": 325
       },
       {
        "kind": "ElderTome",
@@ -36059,7 +36059,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 3500
+       "amount": 350
       }
      ],
      "element": "verdant"
@@ -36094,7 +36094,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 3750
+       "amount": 375
       }
      ],
      "element": "tide"
@@ -36129,7 +36129,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 4000
+       "amount": 400
       }
      ],
      "element": "solar"
@@ -36166,7 +36166,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 4250
+       "amount": 425
       }
      ],
      "element": "arcane"
@@ -36203,7 +36203,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 4500
+       "amount": 450
       },
       {
        "kind": "ElderTome",
@@ -36252,7 +36252,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 4750
+       "amount": 475
       }
      ],
      "element": "tide"
@@ -36289,7 +36289,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 5000
+       "amount": 500
       }
      ],
      "element": "solar"
@@ -36326,7 +36326,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 5250
+       "amount": 525
       }
      ],
      "element": "arcane"
@@ -36363,7 +36363,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 5500
+       "amount": 550
       }
      ],
      "element": "ember"
@@ -36400,7 +36400,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 5750
+       "amount": 575
       },
       {
        "kind": "ElderTome",
@@ -36449,7 +36449,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 6000
+       "amount": 600
       }
      ],
      "element": "solar"
@@ -36486,7 +36486,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 6250
+       "amount": 625
       }
      ],
      "element": "arcane"
@@ -36523,7 +36523,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 6500
+       "amount": 650
       }
      ],
      "element": "ember"
@@ -36559,7 +36559,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 6750
+       "amount": 675
       }
      ],
      "element": "verdant"
@@ -36596,7 +36596,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 7000
+       "amount": 700
       },
       {
        "kind": "ElderTome",
@@ -36642,7 +36642,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 7250
+       "amount": 725
       }
      ],
      "element": "arcane"
@@ -36676,7 +36676,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 7500
+       "amount": 750
       }
      ],
      "element": "ember"
@@ -36711,7 +36711,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 7750
+       "amount": 775
       }
      ],
      "element": "verdant"
@@ -36748,7 +36748,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 8000
+       "amount": 800
       }
      ],
      "element": "tide"
@@ -36776,7 +36776,7 @@
       },
       {
        "kind": "Gold",
-       "amount": 8250
+       "amount": 825
       },
       {
        "kind": "ElderTome",

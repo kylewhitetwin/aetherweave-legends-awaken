@@ -52,7 +52,7 @@ namespace Aetherweave
 
         public static SaveData NewSave()
         {
-            var s = new SaveData { staminaUtc = true, campaign = CampaignVersion, weaponScale = 1, gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), migrated = SaveFormat, fangCrystals = 3, economy = EconomyVersion, tutorialVersion = Tutorial.Version };
+            var s = new SaveData { staminaUtc = true, beansDeflated = true, campaign = CampaignVersion, weaponScale = 1, gems = DB.startingGems, gold = DB.startingGold, created = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), migrated = SaveFormat, fangCrystals = 3, economy = EconomyVersion, tutorialVersion = Tutorial.Version };
             foreach (var c in DB.startingHeroes)
             {
                 if (c == null) continue;
@@ -104,6 +104,8 @@ namespace Aetherweave
             // shifts: saves from before the prince joined gain him (his card keeps its bond)
             if (DB.Character(PrinceId) != null && Owned(PrinceId) == null) { AddHero(PrinceId); changed = true; }
             NormalizeForms();
+            // gold became cacao beans and every price and reward was divided by 10 (owner, 26 Dec): the old wallet shrinks the same, once
+            if (!Save.beansDeflated) { Save.gold = Mathf.RoundToInt(Save.gold / 10f); Save.beansDeflated = true; changed = true; }
             // stamina used to count in local time: move an old stamp to UTC once
             if (!Save.staminaUtc)
             {

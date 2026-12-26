@@ -34,7 +34,7 @@ namespace Aetherweave
         [Tooltip("Standard banner: every this many summons, a 5-Star Choice Letter (a 5-Star Selector) arrives in Mail.")]
         public int choiceLetterEvery = 300;
         public int maxAwakening = 6;
-        public int overflowGoldPerStar = 1000;
+        public int overflowGoldPerStar = 100;
         [Header("Ascension (duplicates and Totems)")]
         [Tooltip("Totems for every ascension rank, any hero, any rank (owner, 20 Dec: one duplicate = one rank).")]
         public int rankCost = 10;

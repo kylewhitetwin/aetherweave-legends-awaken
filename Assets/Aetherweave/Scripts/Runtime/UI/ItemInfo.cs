@@ -84,7 +84,7 @@ namespace Aetherweave
                 case ShopItemKind.Totem5:
                     int r = k == ShopItemKind.Totem3 ? 3 : k == ShopItemKind.Totem4 ? 4 : 5;
                     does = "Ascends any " + r + "-star hero, like his own Totems. Every rank costs " + Game.DB.gacha.rankCost + " Totems and adds about 1.5% to all stats, up to +" + (r == 3 ? 9 : r == 4 ? 12 : 15) + ".";
-                    get = "The Shop's Totem Hall (" + Game.DB.gacha.rankCost + " for 100 gems, or one for 300 beans) and events" + (r < 5 ? ", and battle towers" : "") + ". Every duplicate hero gives " + Game.DB.gacha.DupTotems(r) + " of his own Totems: one rank."; break;
+                    get = "The Shop's Totem Hall (" + Game.DB.gacha.rankCost + " for 100 gems, or one for 30 beans) and events" + (r < 5 ? ", and battle towers" : "") + ". Every duplicate hero gives " + Game.DB.gacha.DupTotems(r) + " of his own Totems: one rank."; break;
                 case ShopItemKind.FangCrystal:
                     does = "Pays for summons on the Fangforge weapon banner, which forges weapons and signature weapons.";
                     get = "The daily login calendar, events, towers, redeem codes, the Moonglint rebate exchange and the Shop."; break;
