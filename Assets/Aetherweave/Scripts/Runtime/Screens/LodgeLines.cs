@@ -179,7 +179,7 @@ namespace Aetherweave
             { "vesper", new[] { "You weren't watching. I was.", "Huh. Didn't see that coming.", "Quiet win. My favourite kind.", "You're better than you look. Good." } },
             { "kael", new[] { "Too wide. Keep your hips square.", "Bien. That's how it's done.", "Good match. Supper's at ten, if you want a rematch first.", "Well played. I'll practise. You'll regret it." } },
             { "rowan", new[] { "Oh! It went where I wanted. That never happens.", "Nicely done. The ball likes you.", "I won? Tochin will never believe it.", "That was fun. Can we just keep playing?" } },
-            { "marrek", new[] { "Mine. Put it in the ledger.", "Hm. A loss, on paper.", "Profit. Good game.", "Fair trade. I'll win it back." } },
+            { "marrek", new[] { "Mine. Mark it in the tally book.", "Hm. A loss. For now.", "Profit. Good game.", "Fair trade. I'll win it back." } },
             { "lucien", new[] { "Forgive me. That was rather good.", "Splendid strike, Weaver!", "A gracious match. You honour the court.", "I bow to the better player." } },
             { "noct", new[] { "Tempo. You lost the tempo.", "Hm. A nice phrase, that one.", "A quiet victory. Like a closing chord.", "You played well. I'll write you a piece about it." } },
             { "ishan", new[] { "Ha! I calculated that. Mostly.", "Oh, I'd worked out the arc wrong.", "Physics wins again!", "Well played. I need better maths." } },
@@ -276,7 +276,7 @@ namespace Aetherweave
             { "aurelian", new[] { L(Emotion.Surprised, "Warm water. Strange. The sea was never warm."), L(Emotion.Happy, "Durgan isn't here, so I win the breath-holding by default.") } },
             { "vesper", new[] { L(Emotion.Neutral, "I check the doors here too. Old habit. They're very good doors."), L(Emotion.Neutral, "Steam's like a shadow you can sit in. I don't hate it.") } },
             { "kael", new[] { L(Emotion.Neutral, "Hot bath, cold water after. In Seville we'd call that a good afternoon."), L(Emotion.Serious, "Quiet, please. I'm practising doing nothing.") } },
-            { "marrek", new[] { L(Emotion.Neutral, "Clean fur, clean ledger. Same feeling."), L(Emotion.Happy, "The attendant tried to charge me twice. I respect her.") } },
+            { "marrek", new[] { L(Emotion.Neutral, "Clean fur, clean tally book. Same feeling."), L(Emotion.Happy, "The attendant tried to charge me twice. I respect her.") } },
             { "lucien", new[] { L(Emotion.Embarrassed, "I bowed to the attendant. She bowed back. We may be here a while."), L(Emotion.Serious, "A knight keeps clean in body and in heart. The body is the easy part.") } },
             { "noct", new[] { L(Emotion.Embarrassed, "The echo in here is lovely. I'm trying not to sing. I'm failing."), L(Emotion.Neutral, "Warm water in winter. Even a minor key sounds kinder.") } },
             { "ishan", new[] { L(Emotion.Embarrassed, "I came for a quick wash and stayed an hour. I got lost in the steam."), L(Emotion.Surprised, "The ceiling dome is almost like a sky. Almost.") } },
@@ -401,13 +401,13 @@ namespace Aetherweave
             L(Emotion.Angry, "The masons say I lift with my back. I lift with my GLORY. ...And a little with my back."),
         };
 
-        /// <summary>Marrek at home in the fishers' quarter (morning). Approved by the owner 20 Dec.</summary>
+        /// <summary>Kanek at home in the fishers' quarter (morning). Approved by the owner 20 Dec.</summary>
         [NoAutoStaticsCleanup] public static readonly Line[] MarrekHome =
         {
-            L(Emotion.Happy, "Weaver! Through the front door, even. Look at us both, being honest."),
+            L(Emotion.Happy, "Weaver! Through the doorway, even. Look at us both, being honest."),
             L(Emotion.Neutral, "Every boat on that shelf, I sailed on. Most of them sank. Not my fault. Mostly."),
-            L(Emotion.Serious, "The compass was my father's. It points north. He didn't, much. ...Still miss him."),
-            L(Emotion.Embarrassed, "I'm thinking of building a boat. A legal one. With papers and everything. Don't laugh."),
+            L(Emotion.Serious, "The cord was my father's. It knows every star. He didn't, much. ...Still miss him."),
+            L(Emotion.Embarrassed, "I'm thinking of building a boat. A legal one. With the harbour master's mark and everything. Don't laugh."),
         };
 
         /// <summary>Finn fishing off the fishers' dock (dawn and early morning). Approved by the owner 20 Dec.</summary>

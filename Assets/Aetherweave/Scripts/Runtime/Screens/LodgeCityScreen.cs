@@ -1967,9 +1967,9 @@ namespace Aetherweave
                 lines = new[] { new HangLine("lumen", Emotion.Happy, "Noct! Play the bright one again. The one that sounds like morning."), new HangLine("noct", Emotion.Neutral, "It's evening, Lumen."),
                                 new HangLine("lumen", Emotion.Happy, "Then it'll be a surprise for the evening."), new HangLine("noct", Emotion.Embarrassed, "...Fine. Once. And you're not allowed to sing over it."),
                                 new HangLine("lumen", Emotion.Happy, "I would never. ...I'll hum.") } },
-            new Hangout { id = "tavern", night = true, members = new[] { "hildergrant", "griff", "marrek" },
+            new Hangout { id = "tavern", night = true, members = new[] { "hildergrant", "bram", "marrek" },
                 at = new[] { new Vector3(30.6f, 0f, 17f), new Vector3(31f, 0f, 18.5f), new Vector3(30.6f, 0f, 20f) }, face = new[] { -60f, -90f, -120f }, centre = new Vector3(29.6f, 0f, 18.5f),
-                lines = new[] { new HangLine("hildergrant", Emotion.Happy, "Gentlemen. One more hand, and the pot is all yours."), new HangLine("griff", Emotion.Happy, "HA! You said that three hands ago!"),
+                lines = new[] { new HangLine("hildergrant", Emotion.Happy, "Gentlemen. One more hand, and the pot is all yours."), new HangLine("bram", Emotion.Happy, "HA! You said that three hands ago!"),
                                 new HangLine("marrek", Emotion.Confused, "I've seen this deck before. It had fewer aces."), new HangLine("hildergrant", Emotion.Happy, "Then it's a lucky deck. Shall we?") } },
             new Hangout { id = "stars", night = true, members = new[] { "tezca", "elden" },   // owner, 26 Dec: Tezca in place of Ishan (summoned heroes keep to their own scenes)
                 at = new[] { new Vector3(8f, TempleTop, -70f), new Vector3(8f, TempleTop, -71.8f) }, face = new[] { -90f, -90f }, centre = new Vector3(7f, TempleTop, -70.9f),

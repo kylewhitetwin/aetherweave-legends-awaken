@@ -92,7 +92,7 @@ namespace Aetherweave
                     QuarterProps.Nets(this, hs, hw, d, h, t);
                     break;
                 case "marrek":   // a sea chest, carved boats, a map of the lake, his father's compass
-                    QuarterProps.Marrek(this, hs, hw, d, h, t, tx);
+                    QuarterProps.Kanek(this, hs, hw, d, h, t, tx);
                     break;
                 case "kael":   // his fencing salle
                     QuarterProps.Mateo(this, hs, hw, d, h, t, tx);

@@ -486,7 +486,7 @@
   },
   {
    "id": "marrek",
-   "name": "Marrek Tidewell",
+   "name": "Kanek Ha'",
    "title": "The Smuggler's Grin",
    "rarity": 4,
    "element": "tide",
@@ -514,18 +514,18 @@
    "costumes": [
     {
      "id": "lantern-boatman",
-     "name": "Lantern Boatman"
+     "name": "Torchlight Boatman"
     },
     {
      "id": "tide-admiral",
-     "name": "Tide Admiral"
+     "name": "Lord of the Tides"
     }
    ],
    "greetings": [
-    "Morning! Tide's in, and so is a crate I'm definitely not expecting.",
+    "Morning! Tide's in, and so is a basket I'm definitely not expecting.",
     "Afternoon. Sanding the boat. Still. Forever, apparently. Come keep me company.",
     "Evening. Best hour on the water. Want to see a shortcut nobody's supposed to know?",
-    "Up late? Rule one: never ask a smuggler what he's doing at night. ...I'm doing my ledger."
+    "Up late? Rule three: never ask a smuggler what he's doing at night. ...I'm not marking my tally book. I stopped. Mostly."
    ]
   },
   {
@@ -1988,7 +1988,7 @@
    "trait": "Weaken",
    "traitChance": 0.35,
    "traitPower": 0.2,
-   "desc": "A captain of cold light with Marrek's own grin. He never let anyone aboard."
+   "desc": "A captain of cold light with Kanek's own grin. He never let anyone aboard."
   },
   {
    "id": "duskmoss",
@@ -2274,7 +2274,7 @@
   },
   {
    "id": "boss_marrek",
-   "name": "Marrek, Threadbound",
+   "name": "Kanek, Threadbound",
    "element": "tide",
    "hpMul": 7.5,
    "atkMul": 1.65,
@@ -5021,7 +5021,7 @@
   },
   {
    "id": "6-6",
-   "name": "Marrek",
+   "name": "Kanek",
    "chapter": 5,
    "level": 43,
    "boss": false,
@@ -6411,7 +6411,7 @@
   },
   {
    "id": "10-1",
-   "name": "Marrek's Confession",
+   "name": "Kanek's Confession",
    "chapter": 9,
    "level": 78,
    "boss": false,
@@ -6811,7 +6811,7 @@
   },
   {
    "id": "11-4",
-   "name": "Marrek's Chart",
+   "name": "Kanek's Chart",
    "chapter": 10,
    "level": 88,
    "boss": false,
@@ -8950,7 +8950,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Marrek pops out of the water near the dock, holding up a glittering pearl."
+     "text": "Kanek pops out of the water near the dock, holding up a glittering pearl."
     },
     {
      "kind": "Say",
@@ -8999,7 +8999,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Marrek is counting crates by moonlight, unusually serious."
+     "text": "Kanek is counting baskets by moonlight, unusually serious."
     },
     {
      "kind": "Say",
@@ -9009,7 +9009,7 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "Never smuggle people. Never sell medicine for profit. Always share the catch."
+     "text": "Never smuggle people who don't want to go. Never sell medicine for profit. Always share the catch."
     },
     {
      "kind": "Choice",
@@ -9021,7 +9021,7 @@
        "reply": "Got it from my old captain. She was the best. Bit of a pirate. Mostly a saint."
       },
       {
-       "text": "So what's in the crates?",
+       "text": "So what's in the baskets?",
        "reply": "Blankets and food. For the village the raiders hit. Don't make it a big deal."
       }
      ]
@@ -9029,7 +9029,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He tosses you a crate lid with a wink."
+     "text": "He tosses you a basket lid with a wink."
     },
     {
      "kind": "Say",
@@ -9048,7 +9048,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Marrek is floating on his back in a calm cove, staring at the clouds."
+     "text": "Kanek is floating on his back in a calm cove, staring at the clouds."
     },
     {
      "kind": "Say",
@@ -15156,19 +15156,19 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Strange things keep appearing in the lodge. A pearl in Tlachi's boot. A lute string for Noct. A jar of honey on Suamo's pillow.",
+     "text": "Strange things keep appearing in the palace. A pearl in Tlachi's sandal. A new feather for Xico. A jar of honey on Bram's pillow.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Marrek! Did you smuggle things INTO the palace?",
+     "text": "Kanek! Did you smuggle things INTO the palace?",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "Allegedly. Look, I spent weeks moving stolen threads for a man with moth wings. I'm doing reverse smuggling now. It's very wholesome.",
+     "text": "Allegedly. Look, I sold a mockingbird the way in. I'm doing reverse smuggling now. It's very wholesome.",
      "choices": []
     },
     {
@@ -15181,8 +15181,8 @@
        "reply": "Only slightly. The pearl belonged to a crab. The crab owed me money."
       },
       {
-       "text": "Thank you, Marrek.",
-       "reply": "Don't thank me. If anyone asks, I was never here."
+       "text": "Thank you, Kanek.",
+       "reply": "Don't thank me. I'm still paying it off."
       }
      ]
     },
@@ -15195,7 +15195,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "It's a small bottle of seawater with a paper boat inside. On the sail: 'Thanks for the ride home.'",
+     "text": "It's a small gourd of seawater with a folded-reed boat inside. On its side is his tally mark for \"paid in full\".",
      "choices": []
     }
    ]
@@ -23937,13 +23937,13 @@
    "id": "stage_6-6",
    "owner": "",
    "episode": -1,
-   "title": "Marrek",
+   "title": "Kanek",
    "background": "dusk",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Dusk. A hidden cove beyond the last fish shed. A long, low boat heaped with nets sits in the shallows. On the nets, ankles crossed, lies an otter with a grin, writing in a ledger.",
+     "text": "Dusk. A hidden cove beyond the last fish shed. A long, low boat heaped with nets sits in the shallows. On the nets, ankles crossed, lies an otter with a grin, marking a tally book.",
      "choices": []
     },
     {
@@ -23958,7 +23958,7 @@
     {
      "kind": "Say",
      "speaker": "pizo",
-     "text": "Marrek. Still lying on other people's nets.",
+     "text": "Kanek. Still lying on other people's nets.",
      "choices": [],
      "enter": "fade",
      "at": "right"
@@ -23978,7 +23978,7 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "...something I've never seen before. I'll write that down.",
+     "text": "...something I've never seen before. I'll mark that down.",
      "choices": [],
      "emotion": "confused"
     },
@@ -23994,7 +23994,7 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "I know everyone in every harbour. It's how I eat. Marrek Tidewell. I move things people would rather didn't move.",
+     "text": "I know everyone in every harbour. It's how I eat. Kanek Ha'. I move things people would rather didn't move.",
      "choices": [],
      "emotion": "happy"
     },
@@ -24023,7 +24023,7 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "Of course you do. Everyone wants the old turtle, because everyone wants what he hid. The boar's been tearing up my harbour for half a moon looking for it. I can slip you in under my nets, through the water gate. The guards wave me through. I sell them their beer.",
+     "text": "Of course you do. Everyone wants the old turtle, because everyone wants what he hid. The boar's been tearing up my harbour for half a moon looking for it. I can slip you in under my nets, through the water gate. The guards wave me through. I sell them their octli.",
      "choices": []
     },
     {
@@ -24080,7 +24080,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Marrek writes it down, and his grin sharpens as he looks at Pizo.",
+     "text": "Kanek marks it down, and his grin sharpens as he looks at Pizo.",
      "choices": []
     },
     {
@@ -24105,7 +24105,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The grin doesn't move. The pen does: it stops.",
+     "text": "The grin doesn't move. The charcoal does: it stops.",
      "choices": []
     },
     {
@@ -24126,7 +24126,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Under a heap of wet nets, across the bay in the dark. A patrol boat comes alongside, and it turns out Marrek's beer doesn't work on everyone.",
+     "text": "Under a heap of wet nets, across the bay in the dark. A patrol boat comes alongside, and it turns out Kanek's octli doesn't work on everyone.",
      "choices": []
     }
    ]
@@ -24273,7 +24273,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Marrek calls from the boat:",
+     "text": "Kanek calls from the boat:",
      "choices": []
     },
     {
@@ -24549,7 +24549,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "They run: down the stairs, into the black water, ten strokes with Pizo shrieking on Bram's tail, and into Marrek's boat, which is already moving.",
+     "text": "They run: down the stairs, into the black water, ten strokes with Pizo shrieking on Bram's tail, and into Kanek's boat, which is already moving.",
      "choices": []
     },
     {
@@ -24639,7 +24639,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Marrek uncoils a rope from his shoulder.",
+     "text": "Kanek uncoils a rope from his shoulder.",
      "choices": []
     },
     {
@@ -24687,7 +24687,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Pizo goes into the channel on Marrek's rope, step by step along the bottom. The rest hold the rocks against everything the dark water sends up, and the tide is turning.",
+     "text": "Pizo goes into the channel on Kanek's rope, step by step along the bottom. The rest hold the rocks against everything the dark water sends up, and the tide is turning.",
      "choices": []
     }
    ]
@@ -24761,7 +24761,7 @@
      "text": "",
      "choices": [
       {
-       "text": "Marrek, get that stone!",
+       "text": "Kanek, get that stone!",
        "reply": "Already on it."
       },
       {
@@ -24782,7 +24782,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, in the spray, Marrek's paw moves once. The glowing stone on the war-hound's fist is suddenly in the otter's paw, then in the air, then in the Weaver's hands. It is warm, and it hums; a thread of light runs from it to the lion, pulled tight like a chain. The Weaver presses the stone to the chain, and it breaks with a sound like a bell.",
+     "text": "Afterwards, in the spray, Kanek's paw moves once. The glowing stone on the war-hound's fist is suddenly in the otter's paw, then in the air, then in the Weaver's hands. It is warm, and it hums; a thread of light runs from it to the lion, pulled tight like a chain. The Weaver presses the stone to the chain, and it breaks with a sound like a bell.",
      "choices": []
     },
     {
@@ -24882,7 +24882,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "The water's at our knees. Marrek, the boat!",
+     "text": "The water's at our knees. Kanek, the boat!",
      "choices": [],
      "emotion": "surprised"
     }
@@ -24898,7 +24898,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Dawn. Marrek's boat runs straight into the harbour, past the boar's boats, toward the drum tower at the end of the long pier.",
+     "text": "Dawn. Kanek's boat runs straight into the harbour, past the boar's boats, toward the drum tower at the end of the long pier.",
      "choices": []
     },
     {
@@ -24947,7 +24947,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "For a heartbeat, nothing. Then doors open all along the waterfront: fishers, salt-rakers, grandmothers with gutting knives. Out in the bay, Marrek's smugglers row for the chain boom with axes.",
+     "text": "For a heartbeat, nothing. Then curtains are flung back all along the waterfront: fishers, salt-rakers, grandmothers with gutting knives. Out in the bay, Kanek's smugglers row for the chain boom with axes.",
      "choices": []
     },
     {
@@ -25227,7 +25227,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the corner, Marrek is writing in his ledger.",
+     "text": "In the corner, Kanek is marking his tally book.",
      "choices": []
     },
     {
@@ -25319,7 +25319,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Marrek glances at his ledger, at Tezca, at the Weaver. Then he closes it quickly, as if he'd rather nobody read the older pages.",
+     "text": "Kanek glances at his tally book, at Tezca, at the Weaver. Then he closes it quickly, as if he'd rather nobody read the older pages.",
      "choices": []
     }
    ]
@@ -25471,7 +25471,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Marrek's flat boat slides between roots like grey fingers. The water is the colour of tea, and something under it is following.",
+     "text": "Kanek's flat boat slides between roots like grey fingers. The water is the colour of cacao, and something under it is following.",
      "choices": []
     }
    ]
@@ -25486,7 +25486,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The channel runs out. Marrek takes the boat back out to wait in deeper water at the river mouth. From here it's wading: waist-deep for most, chest-deep for Pizo, who says nothing at all, very loudly.",
+     "text": "The channel runs out. Kanek takes the boat back out to wait in deeper water at the river mouth. From here it's wading: waist-deep for most, chest-deep for Pizo, who says nothing at all, very loudly.",
      "choices": []
     }
    ]
@@ -26086,13 +26086,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The mouth of the mangroves, at dusk. Marrek's boat waits on open water. Between the crew and the boat, on a spit of white sand, stands a tiger in black-and-steel armour, sword drawn.",
+     "text": "The mouth of the mangroves, at dusk. Kanek's boat waits on open water. Between the crew and the boat, on a spit of white sand, stands a tiger in black-and-steel armour, sword drawn.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Marrek calls from the boat:",
+     "text": "Kanek calls from the boat:",
      "choices": []
     },
     {
@@ -26246,7 +26246,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tonatitlan, days later. The crew comes up the palace steps straight off Marrek's boat, salt still on them. Bram is waiting at the top, and Tlachi beside him, dusty from the training yard.",
+     "text": "Tonatitlan, days later. The crew comes up the palace steps straight off Kanek's boat, salt still on them. Bram is waiting at the top, and Tlachi beside him, dusty from the training yard.",
      "choices": []
     },
     {
@@ -26436,7 +26436,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "As the council breaks up, Marrek leans in the doorway.",
+     "text": "As the council breaks up, Kanek leans in the doorway.",
      "choices": []
     },
     {
@@ -26757,7 +26757,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Marrek leans in the doorway, as if he's always been there.",
+     "text": "Kanek leans in the doorway, as if he's always been there.",
      "choices": []
     },
     {
@@ -26784,7 +26784,7 @@
        "reply": "I'll think of one. I always do."
       },
       {
-       "text": "Thank you, Marrek.",
+       "text": "Thank you, Kanek.",
        "reply": "Don't thank me. It makes me nervous."
       }
      ]
@@ -26816,7 +26816,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Where the land narrows to a neck between two seas, Marrek puts them ashore, salutes, and is gone. \"Try not to die,\" he calls. \"You still owe me a favour.\"",
+     "text": "Where the land narrows to a neck between two seas, Kanek puts them ashore, salutes, and is gone. \"Try not to die,\" he calls. \"You still owe me a favour.\"",
      "choices": []
     }
    ]
@@ -29393,7 +29393,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "At the foot of the steps, someone is waiting for them: Marrek, turning his ledger over in his hands. He isn't smiling.",
+     "text": "At the foot of the steps, someone is waiting for them: Kanek, turning his tally book over in his hands. He isn't smiling.",
      "choices": []
     }
    ]
@@ -29402,13 +29402,13 @@
    "id": "stage_10-1",
    "owner": "",
    "episode": -1,
-   "title": "Marrek's Confession",
+   "title": "Kanek's Confession",
    "background": "steps",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Night, at the foot of the palace steps, on the evening they came home. Marrek turns his ledger over in his hands, and doesn't open it.",
+     "text": "Night, at the foot of the palace steps, on the evening they came home. Kanek turns his tally book over in his hands, and doesn't open it.",
      "choices": []
     },
     {
@@ -29439,13 +29439,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He holds up the ledger.",
+     "text": "He holds up the tally book.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "Before I ever met you, a grey mockingbird came to my boat with a bag of gold. She bought my charts. The sea road from the islands to the coast below Ehecatepec: every reef, every channel, every safe harbour. The best charts on the coast. I drew them myself.",
+     "text": "Before I ever met you, a grey mockingbird came to my boat with a sack of cacao beans and gold dust. She bought my charts. The sea road from the islands to the coast below Ehecatepec: every reef, every channel, every safe harbour. The best charts on the coast. I drew them myself.",
      "choices": [],
      "emotion": "serious"
     },
@@ -29467,7 +29467,7 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "That's how. I stopped writing in this the day I met you. I couldn't put you in it.",
+     "text": "That's how. I stopped marking this the day I met you. I couldn't put you in it.",
      "choices": [],
      "emotion": "sad"
     },
@@ -29591,7 +29591,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam looks at Marrek, who has not moved from the doorway.",
+     "text": "Balam looks at Kanek, who has not moved from the doorway.",
      "choices": []
     },
     {
@@ -31007,13 +31007,13 @@
    "id": "stage_11-4",
    "owner": "",
    "episode": -1,
-   "title": "Marrek's Chart",
+   "title": "Kanek's Chart",
    "background": "night",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A cell under the palace. The guard has given Marrek a lamp and a stick of charcoal, and Marrek has covered the whole wall with the lake.",
+     "text": "A cell under the palace. The guard has given Kanek a torch and a stick of charcoal, and Kanek has covered the whole wall with the lake.",
      "choices": []
     },
     {
@@ -31057,7 +31057,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam takes the key from the guard and unlocks the door.",
+     "text": "Balam takes the bar from the guard and lifts it from the doorway.",
      "choices": []
     },
     {
@@ -31077,14 +31077,14 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "My son says you told the truth when you didn't have to. That's worth a door.",
+     "text": "My son says you told the truth when you didn't have to. That's worth a doorway.",
      "choices": [],
      "name": "Balam"
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Marrek takes out his ledger, opens it for the first time since Chalchapan, and writes one line.",
+     "text": "Kanek takes out his tally book, opens it for the first time since Chalchapan, and marks one line.",
      "choices": []
     },
     {
@@ -32064,7 +32064,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Then we split. I take the lake, with Ari and Marrek, and Xico and Pizo. Marrek's shallows. We run the boats aground.",
+     "text": "Then we split. I take the lake, with Ari and Kanek, and Xico and Pizo. Kanek's shallows. We run the boats aground.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -32189,7 +32189,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The lake. A hundred canoes against Aldent's new boats, low and fast, with sails and oars. Ari roars the rowing song. Marrek stands in the bow with his chart, calling the turns. One by one the canoes lead the boats over the drowned chinampa beds, and the first keel hits the mud with a crunch.",
+     "text": "The lake. A hundred canoes against Aldent's new boats, low and fast, with sails and oars. Ari roars the rowing song. Kanek stands in the bow with his chart, calling the turns. One by one the canoes lead the boats over the drowned chinampa beds, and the first keel hits the mud with a crunch.",
      "choices": []
     }
    ]
@@ -32277,7 +32277,7 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "One boat on the mud. Write that down somebody. No, I'll write it.",
+     "text": "One boat on the mud. Somebody mark that down. No, I'll mark it.",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
@@ -37268,7 +37268,7 @@
   },
   {
    "id": "sig_marrek",
-   "name": "Tidewell Leviathan Harpoon",
+   "name": "Tidecaller Harpoon",
    "rarity": 4,
    "type": "Spear",
    "atk": 42,
@@ -37289,8 +37289,8 @@
    "owner": "marrek",
    "cls": "Specialist",
    "any": false,
-   "bestFor": "Best for Marrek: a balanced mix for a hunter whose hook adapts to any fight.",
-   "desc": "Marrek's signature harpoon.",
+   "bestFor": "Best for Kanek: a balanced mix for a hunter whose hook adapts to any fight.",
+   "desc": "Kanek's signature harpoon.",
    "pool": true,
    "icon": "wpn_sig_marrek"
   },
@@ -38512,7 +38512,7 @@
   },
   {
    "hero": "marrek",
-   "stage": "6-18",
+   "stage": "11-4",
    "story": "bonus_marrek"
   },
   {

@@ -89,20 +89,20 @@ stage("6-4", "The Fish Sheds", 42, 1.15, [[IB, IR], [IB, IR, IG]], "",
 stage("6-5", "The Beach Patrol", 43, 1.15, [[IB, IR], [IB, HD, IR]], "",
       card("The Beach Patrol", "sky", "More steel on the beach. The patrol's friends have come looking for it."))
 
-stage("6-6", "Marrek", 43, 1.0, [], "",
-      ("Marrek", "dusk", [
-          ("N", "Dusk. A hidden cove beyond the last fish shed. A long, low boat heaped with nets sits in the shallows. On the nets, ankles crossed, lies an otter with a grin, writing in a ledger."),
+stage("6-6", "Kanek", 43, 1.0, [], "",
+      ("Kanek", "dusk", [
+          ("N", "Dusk. A hidden cove beyond the last fish shed. A long, low boat heaped with nets sits in the shallows. On the nets, ankles crossed, lies an otter with a grin, marking a tally book."),
           ("S", "marrek", "happy", "Pizo Tollin. Still nose-first into trouble."),
-          ("S", "pizo", None, "Marrek. Still lying on other people's nets."),
+          ("S", "pizo", None, "Kanek. Still lying on other people's nets."),
           ("S", "marrek", None, "My nets. Mostly. And your friends? No, let me guess. A prince, a herald, an ocelot with a notched ear, the Pit's champion, a fawn, and..."),
           ("N", "He looks at the Weaver for a long time."),
-          ("S", "marrek", "confused", "...something I've never seen before. I'll write that down."),
+          ("S", "marrek", "confused", "...something I've never seen before. I'll mark that down."),
           ("S", "tezca_prince", "surprised", "You know who I am?"),
-          ("S", "marrek", "happy", "I know everyone in every harbour. It's how I eat. Marrek Tidewell. I move things people would rather didn't move."),
+          ("S", "marrek", "happy", "I know everyone in every harbour. It's how I eat. Kanek Ha'. I move things people would rather didn't move."),
           ("S", "xico", "serious", "A smuggler."),
           ("S", "marrek", "happy", "A merchant with flexible hours."),
           ("S", "tezca_prince", None, "We need to get into the palace. To Lord Atlaco."),
-          ("S", "marrek", None, "Of course you do. Everyone wants the old turtle, because everyone wants what he hid. The boar's been tearing up my harbour for half a moon looking for it. I can slip you in under my nets, through the water gate. The guards wave me through. I sell them their beer."),
+          ("S", "marrek", None, "Of course you do. Everyone wants the old turtle, because everyone wants what he hid. The boar's been tearing up my harbour for half a moon looking for it. I can slip you in under my nets, through the water gate. The guards wave me through. I sell them their octli."),
           ("S", "tezca_prince", "serious", "What do you want for it?"),
           ("S", "marrek", None, "Not gold. Gold is heavy. A favour, owed to me by the prince of Tonatitlan. To be named later."),
           ("S", "rowan", "confused", "That sounds dangerous."),
@@ -110,16 +110,16 @@ stage("6-6", "Marrek", 43, 1.0, [], "",
           ("C", "marrek", [("Tezca, don't.", "He will, though. Look at his face."),
                            ("Take the deal.", "A sensible Weaver. I like you already.")]),
           ("S", "tezca_prince", "serious", "...Deal. One favour."),
-          ("N", "Marrek writes it down, and his grin sharpens as he looks at Pizo."),
+          ("N", "Kanek marks it down, and his grin sharpens as he looks at Pizo."),
           ("S", "marrek", None, "And you've brought me a nose. The turtle hid his piece somewhere in the reef, and nobody knows where. But a nose like that could find a pearl in a whale."),
           ("S", "pizo", None, "I've found worse things in a whale."),
           ("S", "tezca_prince", "confused", "One thing. How did the boar's ships get through the reef at all? Everyone says nobody gets into this harbour without a Chalchapan pilot."),
-          ("N", "The grin doesn't move. The pen does: it stops."),
+          ("N", "The grin doesn't move. The charcoal does: it stops."),
           ("S", "marrek", None, "Lucky sailors. Now, everyone under the nets. Mind the hooks."),
       ]))
 
 stage("6-7", "Under the Nets", 44, 1.15, [[IG, RJ], [IG, IG, RJ]], "",
-      card("Under the Nets", "night", "Under a heap of wet nets, across the bay in the dark. A patrol boat comes alongside, and it turns out Marrek's beer doesn't work on everyone."))
+      card("Under the Nets", "night", "Under a heap of wet nets, across the bay in the dark. A patrol boat comes alongside, and it turns out Kanek's octli doesn't work on everyone."))
 
 stage("6-8", "The Water Gate", 44, 1.15, [[IB, RJ], [IB, IG, TB]], "",
       ("The Water Gate", "night", [
@@ -142,7 +142,7 @@ stage("6-8", "The Water Gate", 44, 1.15, [[IB, RJ], [IB, IG, TB]], "",
           ("S", "pizo", "surprised", "...Ten. That was ten."),
           ("S", "rowan", "happy", "That was ten."),
           ("S", "pizo", "angry", "I'm never doing that again."),
-          ("N", "Marrek calls from the boat:"),
+          ("N", "Kanek calls from the boat:"),
           ("S", "marrek", "happy", "You're doing it again on the way out!"),
       ]))
 
@@ -186,7 +186,7 @@ stage("6-11", "Aurelian in the Corridor", 46, 1.2, [[IB, IR], [IB, IR, IG]], "",
           ("S", "aurelian", None, "Forgive me. I am not permitted to lose."),
           ("S", "tezca_prince", "serious", "We can't beat him here. Back to the water gate!"),
           ("C", "bram", [("Run for the water gate!", "Running!"), ("Bram, grab Pizo!", "Got him!")]),
-          ("N", "They run: down the stairs, into the black water, ten strokes with Pizo shrieking on Bram's tail, and into Marrek's boat, which is already moving."),
+          ("N", "They run: down the stairs, into the black water, ten strokes with Pizo shrieking on Bram's tail, and into Kanek's boat, which is already moving."),
           ("S", "marrek", "angry", "I said on the way out! Everyone down!"),
           ("N", "On the water gate's steps, the lion stands and watches them go. Behind him, the war-hound is shouting for boats."),
           ("S", "tezca_prince", "serious", "The tide. We have to reach the reef before they do."),
@@ -202,7 +202,7 @@ stage("6-12", "The Reef at Low Tide", 46, 1.2, [[RJ, TB], [RJ, TB, RJ]], "",
           ("S", "pizo", "sad", "...No."),
           ("S", "rowan", None, "Pizo..."),
           ("S", "pizo", "angry", "Ten strokes. Twice. I'm not doing a river."),
-          ("N", "Marrek uncoils a rope from his shoulder."),
+          ("N", "Kanek uncoils a rope from his shoulder."),
           ("S", "marrek", None, "You don't swim it. I tie this end here. You tie the other round your middle. You walk the bottom if you can, you pull if you can't, and if you let go, I pull you back."),
           ("S", "pizo", "confused", "And if you let go?"),
           ("S", "marrek", "happy", "I never let go of anything valuable."),
@@ -211,7 +211,7 @@ stage("6-12", "The Reef at Low Tide", 46, 1.2, [[RJ, TB], [RJ, TB, RJ]], "",
       ]))
 
 stage("6-13", "The Deep Channel", 47, 1.2, [[TB, RJ], [TB, TB, RJ]], "",
-      card("The Deep Channel", "night", "Pizo goes into the channel on Marrek's rope, step by step along the bottom. The rest hold the rocks against everything the dark water sends up, and the tide is turning."))
+      card("The Deep Channel", "night", "Pizo goes into the channel on Kanek's rope, step by step along the bottom. The rest hold the rocks against everything the dark water sends up, and the tide is turning."))
 
 stage("6-14", "Boss: Aurelian", 47, 1.25, [[CK, IB], [AU]], "",
       ("Boss: Aurelian", "dawn", [
@@ -222,11 +222,11 @@ stage("6-14", "Boss: Aurelian", 47, 1.25, [[CK, IB], [AU]], "",
           ("S", "aurelian", None, "I am sorry. The tide is coming in, and you will all drown. Please put down the stone."),
           ("S", "tezca_prince", "serious", "The other stone, on the hound's fist. If we can get it off him..."),
           ("S", "marrek", "happy", "Taking things off people is my whole trade."),
-          ("C", "marrek", [("Marrek, get that stone!", "Already on it."),
+          ("C", "marrek", [("Kanek, get that stone!", "Already on it."),
                            ("Everyone, hold the rocks!", "Hold them. I'll do the rest.")]),
       ]),
       ("Aurelian", "dawn", [
-          ("N", "Afterwards, in the spray, Marrek's paw moves once. The glowing stone on the war-hound's fist is suddenly in the otter's paw, then in the air, then in the Weaver's hands. It is warm, and it hums; a thread of light runs from it to the lion, pulled tight like a chain. The Weaver presses the stone to the chain, and it breaks with a sound like a bell."),
+          ("N", "Afterwards, in the spray, Kanek's paw moves once. The glowing stone on the war-hound's fist is suddenly in the otter's paw, then in the air, then in the Weaver's hands. It is warm, and it hums; a thread of light runs from it to the lion, pulled tight like a chain. The Weaver presses the stone to the chain, and it breaks with a sound like a bell."),
           ("N", "The war-hound roars, crashes into the Weaver, tears the stone back and dives off the rocks into the channel. A moment later he is hauled, dripping, into one of Durgan's boats."),
           ("S", "xico", "angry", "He's got it back!"),
           ("S", "tezca_prince", "serious", "Let him. The chain's broken. Look."),
@@ -239,19 +239,19 @@ stage("6-14", "Boss: Aurelian", 47, 1.25, [[CK, IB], [AU]], "",
           ("N", "Light rises round him like sea mist, and he fades, a little at a time, until only the drops of water where he stood are left."),
           ("S", "pizo", "confused", "Did he just bow and vanish? Is that allowed?"),
           ("S", "tzayul", None, "The panther did that too. It's a summoned-hero thing."),
-          ("S", "tezca_prince", "surprised", "The water's at our knees. Marrek, the boat!"),
+          ("S", "tezca_prince", "surprised", "The water's at our knees. Kanek, the boat!"),
       ]), boss=True)
 
 stage("6-15", "The Rising", 48, 1.2, [[IR, IG], [IR, IC, IG]], "",
       ("The Rising", "dawn", [
-          ("N", "Dawn. Marrek's boat runs straight into the harbour, past the boar's boats, toward the drum tower at the end of the long pier."),
+          ("N", "Dawn. Kanek's boat runs straight into the harbour, past the boar's boats, toward the drum tower at the end of the long pier."),
           ("S", "tezca_prince", "serious", "Durgan has more soldiers than we have. We can't take a city with eight of us."),
           ("S", "tzayul", None, "We don't have to. Chalchapan can take it back. It just needs someone to tell it to."),
           ("N", "Tzayul looks up at the drum tower, and swallows."),
           ("S", "tzayul", "embarrassed", "Herald-in-training. In training. ...Here I go."),
           ("N", "He climbs. At the top he beats the great drum once, twice, three times. Then he fills his chest, and his voice rolls out across the water the way the drum did."),
           ("S", "tzayul", "serious", "PEOPLE OF CHALCHAPAN! Your lord is alive! His stone is safe! The boar's champion is gone! Pick up your oars and your nets and your fishing spears, and take back your harbour!"),
-          ("N", "For a heartbeat, nothing. Then doors open all along the waterfront: fishers, salt-rakers, grandmothers with gutting knives. Out in the bay, Marrek's smugglers row for the chain boom with axes."),
+          ("N", "For a heartbeat, nothing. Then curtains are flung back all along the waterfront: fishers, salt-rakers, grandmothers with gutting knives. Out in the bay, Kanek's smugglers row for the chain boom with axes."),
           ("S", "marrek", "happy", "Cut it, lads! Cut it and the fish go free! ...And the boats. Mostly the boats."),
       ]))
 
@@ -294,7 +294,7 @@ stage("6-18", "Chalchapan Free", 49, 1.0, [], "",
           ("S", "tezca_prince", "serious", "I can't promise that for my father. It isn't mine to give. But I'll ask him, in front of his whole council, with your salt still on my hands. You have my word."),
           ("S", "Atlaco", None, "Your word again. It held up well last time. Take the stone."),
           ("C", "Atlaco", [("He'll keep it.", "I'll hold him to it."), ("Tezca keeps his word.", "So I've noticed.")]),
-          ("N", "In the corner, Marrek is writing in his ledger."),
+          ("N", "In the corner, Kanek is marking his tally book."),
           ("S", "marrek", None, "And one favour, still owed. I haven't forgotten, prince."),
           ("S", "tezca_prince", None, "I didn't think you would."),
           ("S", "marrek", "happy", "Good. Now. Who wants the best boat on the coast? Because I find, suddenly, that I'd like to see where you go next."),
@@ -306,7 +306,7 @@ stage("6-18", "Chalchapan Free", 49, 1.0, [], "",
           ("S", "xico", "angry", "You got Durgan. You got Durgan, and I got a corridor."),
           ("S", "bram", "happy", "Next time, little cat."),
           ("S", "xico", "serious", "Next time, I get him."),
-          ("N", "Marrek glances at his ledger, at Tezca, at the Weaver. Then he closes it quickly, as if he'd rather nobody read the older pages."),
+          ("N", "Kanek glances at his tally book, at Tezca, at the Weaver. Then he closes it quickly, as if he'd rather nobody read the older pages."),
       ]))
 
 

@@ -30,7 +30,7 @@ namespace Aetherweave
                 "Bloom of the First Spring also lifts every ally's seals." } } },
             { "marrek", new Entry { passive = "Hidden Cargo", text = new[] {
                 "Harpoon Hook steals the target's shield, or one buff if it has no shield.",
-                "Marrek starts every battle with 30 energy.",
+                "Kanek starts every battle with 30 energy.",
                 "Maelstrom Heist also pushes every enemy's turn back." } } },
             { "lucien", new Entry { passive = "A Bow Before the Charge", text = new[] {
                 "White Rose Vow also gives the back row +15% ATK for 2 turns.",

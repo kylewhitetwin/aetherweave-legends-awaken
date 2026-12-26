@@ -267,7 +267,7 @@ stage("9-16", "Home Waters", 77, 1.0, [], "home",
           ("C", "tezca_prince", [("Most of them?", "Only most?"),
                                  ("Thank you, Reyn.", "Thank you, Reyn. That means a lot.")]),
           ("S", "reyn", "happy", "Don't let it go to your head, prince."),
-          ("N", "At the foot of the steps, someone is waiting for them: Marrek, turning his ledger over in his hands. He isn't smiling."),
+          ("N", "At the foot of the steps, someone is waiting for them: Kanek, turning his tally book over in his hands. He isn't smiling."),
       ]))
 
 

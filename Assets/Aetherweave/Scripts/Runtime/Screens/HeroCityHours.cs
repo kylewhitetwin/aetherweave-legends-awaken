@@ -31,7 +31,7 @@ namespace Aetherweave
             new Entry("jasper", 19, 21, "Mapach's Home", "jasper_home"),
             new Entry("garrick", 20, 23, "Garrick's Forge", "garrick_forge"),
             new Entry("durgan", 13, 16, "The Carving Yard", "durgan_yard"),
-            new Entry("marrek", 8, 11, "Marrek's Home", "marrek_home"),
+            new Entry("marrek", 8, 11, "Kanek's Home", "marrek_home"),
             new Entry("finn", 5, 9, "The Fishers' Dock", "finn_dock"),
             new Entry("elden", 9, 11, "The School", "elden_school"),
             new Entry("thane", 5, 7, "Thane's Grove", "thane_grove"),

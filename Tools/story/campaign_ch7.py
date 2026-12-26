@@ -61,10 +61,10 @@ stage("7-1", "Atlaco's Legend", 50, 1.0, [], "",
       ]))
 
 stage("7-2", "Into the Mangroves", 50, 1.2, [[RJ, G], [RJ, G, RW]], "road",
-      card("Into the Mangroves", "sky", "Marrek's flat boat slides between roots like grey fingers. The water is the colour of tea, and something under it is following."))
+      card("Into the Mangroves", "sky", "Kanek's flat boat slides between roots like grey fingers. The water is the colour of cacao, and something under it is following."))
 
 stage("7-3", "Pizo in the Water", 51, 1.2, [[DM, M], [DM, DM, M]], "road",
-      card("Pizo in the Water", "sky", "The channel runs out. Marrek takes the boat back out to wait in deeper water at the river mouth. From here it's wading: waist-deep for most, chest-deep for Pizo, who says nothing at all, very loudly."))
+      card("Pizo in the Water", "sky", "The channel runs out. Kanek takes the boat back out to wait in deeper water at the river mouth. From here it's wading: waist-deep for most, chest-deep for Pizo, who says nothing at all, very loudly."))
 
 stage("7-4", "The Drowned Path", 51, 1.2, [[RW, G], [RW, G, RW]], "road",
       card("The Drowned Path", "dusk", "A causeway of cut stone runs just under the surface, straight into the swamp. Someone built this. A very long time ago."))
@@ -167,8 +167,8 @@ stage("7-14", "Back Through the Swamp", 56, 1.25, [[RW, DM], [RW, DM, RJ]], "",
 
 stage("7-15", "Boss: Mateo again", 57, 1.3, [[KA]], "",
       ("Boss: Mateo again", "dusk", [
-          ("N", "The mouth of the mangroves, at dusk. Marrek's boat waits on open water. Between the crew and the boat, on a spit of white sand, stands a tiger in black-and-steel armour, sword drawn."),
-          ("N", "Marrek calls from the boat:"),
+          ("N", "The mouth of the mangroves, at dusk. Kanek's boat waits on open water. Between the crew and the boat, on a spit of white sand, stands a tiger in black-and-steel armour, sword drawn."),
+          ("N", "Kanek calls from the boat:"),
           ("S", "marrek", "surprised", "He's been standing there since noon! He didn't touch the boat. He just waited. He must have followed us down the coast. It's very unsettling."),
           ("S", "kael", None, "Stone."),
           ("S", "tezca_prince", "serious", "You said next time, no."),
@@ -191,7 +191,7 @@ stage("7-15", "Boss: Mateo again", 57, 1.3, [[KA]], "",
 
 stage("7-16", "Third Homecoming", 58, 1.0, [], "home",
       ("Third Homecoming", "steps", [
-          ("N", "Tonatitlan, days later. The crew comes up the palace steps straight off Marrek's boat, salt still on them. Bram is waiting at the top, and Tlachi beside him, dusty from the training yard."),
+          ("N", "Tonatitlan, days later. The crew comes up the palace steps straight off Kanek's boat, salt still on them. Bram is waiting at the top, and Tlachi beside him, dusty from the training yard."),
           ("S", "bram", "happy", "The Pit loved the fountain."),
           ("S", "xico", "angry", "I'm not talking to you."),
           ("S", "hector", "happy", "You're late. The guards can almost fight steel now."),
@@ -215,7 +215,7 @@ stage("7-16", "Third Homecoming", 58, 1.0, [], "home",
           ("S", "tezca_prince", "serious", "I'll answer for it."),
           ("N", "Yaotl bows and says nothing. But his talons dig into the floor, deep enough to mark the stone."),
           ("C", "tezca_prince", [("You did the right thing, Tezca.", "I hope so."), ("That was brave.", "That was terrifying.")]),
-          ("N", "As the council breaks up, Marrek leans in the doorway."),
+          ("N", "As the council breaks up, Kanek leans in the doorway."),
           ("S", "marrek", "happy", "I'll carry the news to Atlaco myself. For a small fee."),
           ("N", "Later, the council leaves. Only father and son are left in the hall."),
           ("S", "Balam", None, "You've grown."),

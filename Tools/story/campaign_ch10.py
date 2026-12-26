@@ -6,7 +6,7 @@ bound Durgan and Lord Aldent bosses. Run after campaign_ch9.py:
 
     python3 -I Tools/story/campaign_ch10.py
 
-Marrek confesses he sold the charts; the holy city has opened its gates to Aldent; the crew arrives too late, frees
+Kanek confesses he sold the charts; the holy city has opened its gates to Aldent; the crew arrives too late, frees
 Durgan, loses to Aldent (he takes the shards Tezca carries) and races his army home. The killing is never shown.
 Script lines as in campaign_ch1.py. Running it again replaces Chapter 10 rather than adding it twice.
 """
@@ -40,17 +40,17 @@ def card(name, bg, text):
     return (name, bg, [("N", text)])
 
 
-stage("10-1", "Marrek's Confession", 78, 1.0, [], "home",
-      ("Marrek's Confession", "steps", [
-          ("N", "Night, at the foot of the palace steps, on the evening they came home. Marrek turns his ledger over in his hands, and doesn't open it."),
+stage("10-1", "Kanek's Confession", 78, 1.0, [], "home",
+      ("Kanek's Confession", "steps", [
+          ("N", "Night, at the foot of the palace steps, on the evening they came home. Kanek turns his tally book over in his hands, and doesn't open it."),
           ("S", "marrek", "serious", "Little prince. I need to tell you something, and I need to tell it before I lose my nerve. Again."),
           ("S", "tezca_prince", "confused", "Again?"),
           ("S", "marrek", "sad", "I've lost it every night since Chalchapan."),
-          ("N", "He holds up the ledger."),
-          ("S", "marrek", "serious", "Before I ever met you, a grey mockingbird came to my boat with a bag of gold. She bought my charts. The sea road from the islands to the coast below Ehecatepec: every reef, every channel, every safe harbour. The best charts on the coast. I drew them myself."),
+          ("N", "He holds up the tally book."),
+          ("S", "marrek", "serious", "Before I ever met you, a grey mockingbird came to my boat with a sack of cacao beans and gold dust. She bought my charts. The sea road from the islands to the coast below Ehecatepec: every reef, every channel, every safe harbour. The best charts on the coast. I drew them myself."),
           ("N", "Silence on the steps."),
           ("S", "hector", "serious", "That's how the ships came so fast."),
-          ("S", "marrek", "sad", "That's how. I stopped writing in this the day I met you. I couldn't put you in it."),
+          ("S", "marrek", "sad", "That's how. I stopped marking this the day I met you. I couldn't put you in it."),
           ("S", "tezca_prince", "serious", "Why tell us now?"),
           ("S", "marrek", "serious", "Because tonight, in the harbour, a fisherman told me the white sails have been off that coast for a moon. And I drew them the way."),
           ("N", "Running feet. A small grey mouse takes the palace steps three at a time and nearly falls up the last one."),
@@ -65,7 +65,7 @@ stage("10-1", "Marrek's Confession", 78, 1.0, [], "home",
           ("N", "Itzel looks at the satchel at Tezca's hip, where the two new shards glow through the cloth."),
           ("S", "Itzel", "serious", "Those stones belong on the cushion with the others, prince."),
           ("S", "tezca_prince", "serious", "There's no time to set them. I'll bring them back."),
-          ("N", "Balam looks at Marrek, who has not moved from the doorway."),
+          ("N", "Balam looks at Kanek, who has not moved from the doorway."),
           ("S", "Balam", None, "And this one?"),
           ("C", "tezca_prince", [("He told us the truth.", "He didn't have to tell us, Father. He did."),
                                  ("Keep him here.", "Keep him here, Father. We'll decide when I'm back.")]),

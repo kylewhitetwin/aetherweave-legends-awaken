@@ -828,7 +828,7 @@ namespace Aetherweave
                 {
                     new QSpecial(118f, 69f, 10f, "boatshed"),   // the boatbuilder's shed, open to the north quay (steps 4 and 5: moved with the quay)
                     new QSpecial(118f, 79f, 8f, "nets"),        // the net-mender's, on the north quay
-                    new QSpecial(94f, 74f, 7f, "marrek"),       // Marrek's home, facing the street at z 90..94
+                    new QSpecial(94f, 74f, 7f, "marrek"),       // Kanek's home, facing the street at z 90..94
                 },
                 seed = 2039, hMin = 3.0f, hVar = 2.4f,
             };
@@ -1171,9 +1171,9 @@ namespace Aetherweave
                 s.LookAt("Look at the floats", hs.TransformPoint(new Vector3(-hw + t + 1.3f, 0f, 1.0f)), "Wooden floats on a string, each carved with a family's mark, so a lost net finds its way home.");
             }
 
-            public static void Marrek(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
+            public static void Kanek(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
             {
-                // a sea chest, little carved boats on the shelf, a map of the lake, his father's brass compass on the table
+                // a sea chest, little carved boats on the shelf, a map of the lake, his father's star-reading cord on the table
                 s.LBlock("SeaChest", Lit(CityTex.Wood(), C(110, 76, 50)), hs, hw - t - 1.4f, hw - t - 0.3f, 0f, 0.55f, 0.8f, 1.5f, 1f, true);
                 s.LBlock("ChestBand", Lit(null, C(150, 120, 70)), hs, hw - t - 1.42f, hw - t - 0.28f, 0.3f, 0.36f, 0.78f, 1.52f, 1f);
                 for (int k = 0; k < 4; k++)
@@ -1183,10 +1183,10 @@ namespace Aetherweave
                 }
                 var map = s.Piece("LakeMap", Meshes.Quad(0.9f, 0.6f, 0f), Lit(CityTex.Plaster(), C(226, 214, 186)), hs);
                 map.transform.localPosition = new Vector3(0f, 1.7f, d - t - 0.02f); map.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
-                s.Round("Compass", Lit(null, C(190, 150, 70)), hs, hs.TransformPoint(new Vector3(tx, 0.8f, d - t - 1.1f)), 0.09f, 0.04f, 14, 1f, false);
-                s.LookAt("Look at the sea chest", hs.TransformPoint(new Vector3(hw - t - 0.85f, 0f, 2.3f)), "A battered sea chest with a brass band. It has two bottoms. Possibly three. Marrek won't say.");
-                s.LookAt("Look at the model boats", hs.TransformPoint(new Vector3(-hw + t + 1.1f, 0f, 1.6f)), "Tiny carved boats along the shelf, every one a ship he once sailed on. One is painted black and has no name.");
-                s.LookAt("Look at the compass", hs.TransformPoint(new Vector3(tx, 0f, d - t - 2.2f)), "A brass compass, old and dented. The needle still points true. It was his father's, the only thing that came back from the wreck.");
+                s.Round("StarCord", Lit(null, C(150, 112, 72)), hs, hs.TransformPoint(new Vector3(tx, 0.8f, d - t - 1.1f)), 0.09f, 0.04f, 14, 1f, false);
+                s.LookAt("Look at the sea chest", hs.TransformPoint(new Vector3(hw - t - 0.85f, 0f, 2.3f)), "A battered sea chest with a copper band. It has two bottoms. Possibly three. Kanek won't say.");
+                s.LookAt("Look at the model boats", hs.TransformPoint(new Vector3(-hw + t + 1.1f, 0f, 1.6f)), "Tiny carved boats along the shelf, every one a boat he once sailed on. One is painted black and has no name.");
+                s.LookAt("Look at the knotted cord", hs.TransformPoint(new Vector3(tx, 0f, d - t - 2.2f)), "His father's star-reading cord, a knot for every star a sailor steers by. It came back from the wreck. He didn't.");
             }
 
             public static void Mateo(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)

@@ -37,7 +37,7 @@ namespace Aetherweave.EditorTools
 
         // ---------- starting points ----------
 
-        public static readonly string[] IdeaNames = { "Blank event", "The Thousand Lanterns (Toma)", "The Great Ball Game (Bram)", "The Pearl Tide (Aurelian)", "The Tidewell Treasure (Marrek, pirates)" };
+        public static readonly string[] IdeaNames = { "Blank event", "The Thousand Lanterns (Toma)", "The Great Ball Game (Bram)", "The Pearl Tide (Aurelian)", "The Tidewell Treasure (Kanek, pirates)" };
 
         /// <summary>A filled-in plan to start from (0 = blank). Ideas of 22 Dec 2026: names and beats are drafts for the owner.</summary>
         public static Plan Idea(int i)
@@ -83,11 +83,11 @@ namespace Aetherweave.EditorTools
             }
             else if (i == 4)
             {
-                // the pirate event (owner, 22 Dec): Marrek is the star, and the six pirate costumes plus his Tide Admiral are the prizes
-                p.id = "tidewell"; p.name = "The Tidewell Treasure"; p.subtitle = "Captain Marrek's Grand Voyage"; p.hero = "marrek"; p.currency = "Doubloon"; p.miniGame = "Doubloon Rain"; p.needStage = "4-3";
+                // the pirate event (owner, 22 Dec): Kanek is the star, and the six pirate costumes plus his Tide Admiral are the prizes
+                p.id = "tidewell"; p.name = "The Tidewell Treasure"; p.subtitle = "Captain Kanek's Grand Voyage"; p.hero = "marrek"; p.currency = "Doubloon"; p.miniGame = "Doubloon Rain"; p.needStage = "4-3";
                 p.costume = "marrek/tide-admiral";
                 p.moreCostumes.AddRange(new[] { "aurelian/pirate-king", "finn/pirate-captain", "durgan/pirate-marauder", "ishan/pirate-navigator", "bram/pirate-brawler", "pip/pirate-cabin-mouse" });
-                p.desc = "Marrek has a map, a ship and a hat for everyone. All he needs is a crew. Raise the flag, race a ghost ship to the Tidewell treasure and fill your pockets with Doubloons. Just don't ask him where he got the map.";
+                p.desc = "Kanek has a map, a ship and a hat for everyone. All he needs is a crew. Raise the flag, race a ghost ship to the Tidewell treasure and fill your pockets with Doubloons. Just don't ask him where he got the map.";
                 p.background = "night"; p.trialBackground = "dawn"; p.firstLevel = 26; p.lastLevel = 30; p.finalTrial = 41;
                 p.monsters = new List<string> { "reefjaw", "gloommoth", "sungolem", "direwolf", "tidebreaker", "stormdrake" };
                 p.bosses = new[] { "ev_golem", "ev_quetzal", "ev_ghostcaptain" };
@@ -95,15 +95,15 @@ namespace Aetherweave.EditorTools
                 p.trials = new[] { "Trial of the Reef", "Trial of the Storm", "Trial of the Captain" };
                 p.sceneTitles = new[] { "All Aboard!", "Too Many Captains", "Where He Got the Map", "The Captain's Vote", "The Best Haul He Ever Made" };
                 p.sceneBeats = new[] {
-                    "Marrek strides into the lodge dressed as an admiral, slaps down a treasure map and hands out hats. Tochin gets the smallest one and salutes.",
-                    "Marrek, Finn and Aurelian all think they're in charge. Then a ship with no flag comes out of the fog, after the same treasure.",
-                    "The map is in his father's handwriting. The treasure is the ship his father sank with. Marrek has known since the start, and he stops smiling.",
-                    "He offers to turn back. The crew holds a vote. Every hat comes off for Captain Marrek, even Durgan's.",
-                    "Marrek beats the ghost captain, who wears his own grin. In the wreck he gives away the gold and keeps one small thing: a toy boat with his name carved on it." };
+                    "Kanek strides into the lodge dressed as an admiral, slaps down a treasure map and hands out hats. Tochin gets the smallest one and salutes.",
+                    "Kanek, Finn and Aurelian all think they're in charge. Then a ship with no flag comes out of the fog, after the same treasure.",
+                    "The map is in his father's handwriting. The treasure is the ship his father sank with. Kanek has known since the start, and he stops smiling.",
+                    "He offers to turn back. The crew holds a vote. Every hat comes off for Captain Kanek, even Durgan's.",
+                    "Kanek beats the ghost captain, who wears his own grin. In the wreck he gives away the gold and keeps one small thing: a toy boat with his name carved on it." };
                 // the dialogue the owner approved on 22 Dec (doc "The Tidewell Treasure: scenes for approval")
                 p.scripts = new[] {
                     new[] {
-                        "*|The lodge doors bang open. Marrek strides in wearing an admiral’s coat, a map under one arm and a tower of hats under the other.",
+                        "*|The lodge doors bang open. Kanek strides in wearing an admiral’s coat, a map under one arm and a tower of hats under the other.",
                         "marrek/Happy|Good news, you lot! I have a ship, a map and a hat for everyone. Who wants to be rich by breakfast?",
                         "pip/Happy|Me! I mean, aye aye! Is that right? Do I say it twice?",
                         "*|Tochin gets a red bandana, the smallest thing in the pile. He salutes so hard it slides over his eyes.",
@@ -119,11 +119,11 @@ namespace Aetherweave.EditorTools
                         "bram|I could punch the wheel. That’d settle it.",
                         "*|The fog ahead goes dark. A ship slides out of it with no flag, no lamps and nobody on deck.",
                         "ishan/Serious|That ship isn’t lost. It’s on our course. Exactly on our course.",
-                        "?marrek|Marrek, who is that?|Someone who wants what I want. That’s all I know. That’s... nearly all I know.|Everyone grab a rope!|You heard the Weaver! Ropes now, argue later!",
+                        "?marrek|Kanek, who is that?|Someone who wants what I want. That’s all I know. That’s... nearly all I know.|Everyone grab a rope!|You heard the Weaver! Ropes now, argue later!",
                         "marrek/Serious|It turns when we turn. Someone over there can read this map too." },
                     new[] {
-                        "*|The sea goes flat. Marrek sits at the stern with the map on his knees. He hasn’t made a joke in an hour.",
-                        "aurelian|Marrek. You keep touching the writing in the corner. Whose hand is it?",
+                        "*|The sea goes flat. Kanek sits at the stern with the map on his knees. He hasn’t made a joke in an hour.",
+                        "aurelian|Kanek. You keep touching the writing in the corner. Whose hand is it?",
                         "marrek/Sad|My father’s. That X is where his boat went down.",
                         "marrek/Serious|He had a hold full of things he shouldn’t have been carrying. The sea took all of it. Then one morning the Sunwheel’s light flickers, and his map washes up at our pier.",
                         "marrek/Sad|I told you it was gold. Gold’s easy to say.",
@@ -136,21 +136,21 @@ namespace Aetherweave.EditorTools
                         "*|Nobody moves. Tochin sits on both his hands, just to be sure.",
                         "aurelian/Happy|Then I vote for one captain. A crown should go to the one who cares, not the one with the hat.",
                         "*|One by one, the hats come off. Durgan’s comes off last. It was stuck on a tusk.",
-                        "finn/Happy|Captain Marrek. Don’t let it go to your head.",
+                        "finn/Happy|Captain Kanek. Don’t let it go to your head.",
                         "?marrek|Your orders, Captain?|Straight at them. No tricks. ...One trick.|Are you all right?|No. Let’s go anyway. That’s brave, isn’t it? It feels awful.",
                         "marrek/Serious|Everybody tie on! I’m not losing anyone to this water. Not one of you." },
                     new[] {
-                        "*|The ghost captain comes apart like wet rope. Its grin goes last. It looks a lot like Marrek’s.",
+                        "*|The ghost captain comes apart like wet rope. Its grin goes last. It looks a lot like Kanek’s.",
                         "marrek/Serious|That’s me, if I’d kept sailing alone.",
-                        "*|At low water, the wreck lies open. There’s gold everywhere. Marrek walks straight past it, to a small shelf beside the bunk.",
+                        "*|At low water, the wreck lies open. There’s gold everywhere. Kanek walks straight past it, to a small shelf beside the bunk.",
                         "marrek/Sad|It’s a toy boat. He carved my name on the side.",
                         "pip/Happy|It’s really good. He must have liked you a lot.",
                         "marrek/Sad|All that cargo down in the hold, and he kept this next to his bed.",
                         "?marrek|What about the gold?|A handful each. The rest goes to the families down at the docks. If they ask, it fell off a ship. It did!|Let’s go home.|Home. Yeah. I don’t even need a map for that one.",
                         "durgan/Happy|A handful each! HA! And then lunch!",
-                        "*|At the pier, someone calls out to ask how it went. Marrek opens his mouth to make a joke, and doesn’t.",
+                        "*|At the pier, someone calls out to ask how it went. Kanek opens his mouth to make a joke, and doesn’t.",
                         "marrek/Happy|It went well. I’d do it again. Same crew." } };
-                p.lines = new[] { "Something is nesting in the borrowed ship. Clear the deck.", "Bram sewed it himself. Defend it.", "The quick way out is through the reef. The reef disagrees.", "Three sets of orders, one fight.", "Ishan is navigating. Stay close.", "Durgan can’t swim. He jumped in anyway.", "Tochin lit the fuse. Everyone duck.", "Aurelian knows the tune. He wishes he didn’t.", "Someone ate the last of the lunch.", "The sky turns black, right on course.", "No flag, no lamps. Time to knock.", "The last mile of his father’s map.", "An old guardian sleeps in the shallows. Wake it gently.", "The Plumed Storm circles the wreck.", "The ghost captain wears Marrek’s grin." };
+                p.lines = new[] { "Something is nesting in the borrowed ship. Clear the deck.", "Bram sewed it himself. Defend it.", "The quick way out is through the reef. The reef disagrees.", "Three sets of orders, one fight.", "Ishan is navigating. Stay close.", "Durgan can’t swim. He jumped in anyway.", "Tochin lit the fuse. Everyone duck.", "Aurelian knows the tune. He wishes he didn’t.", "Someone ate the last of the lunch.", "The sky turns black, right on course.", "No flag, no lamps. Time to knock.", "The last mile of his father’s map.", "An old guardian sleeps in the shallows. Wake it gently.", "The Plumed Storm circles the wreck.", "The ghost captain wears Kanek’s grin." };
             }
             return p;
         }

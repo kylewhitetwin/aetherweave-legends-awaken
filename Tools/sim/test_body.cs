@@ -720,8 +720,8 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   // Linden
   var r1=B(new[]{"rowan","noct","lumen"},3,14); var li=U(r1,"rowan"); var bk=r1.heroes.Find(x=>x.backRow&&x!=li); if(bk!=null) bk.energy=0; li.cooldown=0; r1.HeroAct(li,ActionKind.Skill,null); Check(bk==null||bk.energy>=10f,"Linden r1: Glade Song gives the back row 10 energy");
   var hurt=r1.heroes.Find(x=>x.backRow==li.backRow&&x!=li)??li; hurt.hp=hurt.maxHp*0.5f; float hb=hurt.hp; r1.current=hurt; var ts=r1.HeroAct(hurt,ActionKind.Defend,null); Check(hurt.hp>hb,"Linden r2: allies in his row heal each turn");
-  // Marrek
-  var m1=B(new[]{"marrek"},3,15); var mk=U(m1,"marrek"); var mt=m1.enemies[0]; mt.shield=500; mk.cooldown=0; float msh=mk.shield; m1.HeroAct(mk,ActionKind.Skill,mt); Check(mt.shield==0 && mk.shield>msh || mt.dead,"Marrek r1: Harpoon Hook steals the target's shield");
+  // Kanek
+  var m1=B(new[]{"marrek"},3,15); var mk=U(m1,"marrek"); var mt=m1.enemies[0]; mt.shield=500; mk.cooldown=0; float msh=mk.shield; m1.HeroAct(mk,ActionKind.Skill,mt); Check(mt.shield==0 && mk.shield>msh || mt.dead,"Kanek r1: Harpoon Hook steals the target's shield");
   // Lucien
   var lu=B(new[]{"lucien","noct","lumen"},3,16); var lc=U(lu,"lucien"); lc.cooldown=0; var lbk=lu.heroes.FindAll(x=>x.backRow); lu.HeroAct(lc,ActionKind.Skill,null); Check(lbk.TrueForAll(x=>x.buffs.Exists(b=>b.stat==StatKind.ATK&&Math.Abs(b.value-0.15f)<0.001f)),"Lucien r1: the back row gets +15% ATK");
   // Noct

@@ -64,17 +64,17 @@ stage("8-1", "South by Sea", 59, 1.0, [], "home",
           ("N", "Mazātl opens his mouth, then closes it."),
           ("S", "rowan", "sad", "...Then come back with all your fingers. I'm counting."),
           ("S", "xico", "serious", "If you meet the one who sells the steel, bring me back his name."),
-          ("N", "Marrek leans in the doorway, as if he's always been there."),
+          ("N", "Kanek leans in the doorway, as if he's always been there."),
           ("S", "marrek", "happy", "I'll take you as far as the land narrows. After that you walk. Boats don't climb mountains. Small fee."),
           ("C", "marrek", [("What's the fee this time?", "I'll think of one. I always do."),
-                           ("Thank you, Marrek.", "Don't thank me. It makes me nervous.")]),
+                           ("Thank you, Kanek.", "Don't thank me. It makes me nervous.")]),
       ]))
 
 stage("8-2", "The Sailing Trek", 59, 1.25, [[RJ, TB], [RJ, TB, TB]], "sea",
       card("The Sailing Trek", "sky", "South along the coast for days, the shore turning greener and wilder. Things in the warm water have never seen a boat before, and want to find out what it tastes like."))
 
 stage("8-3", "The Isthmus", 60, 1.25, [[RW, C], [RW, C, RW]], "road",
-      card("The Isthmus", "sky", "Where the land narrows to a neck between two seas, Marrek puts them ashore, salutes, and is gone. \"Try not to die,\" he calls. \"You still owe me a favour.\""))
+      card("The Isthmus", "sky", "Where the land narrows to a neck between two seas, Kanek puts them ashore, salutes, and is gone. \"Try not to die,\" he calls. \"You still owe me a favour.\""))
 
 stage("8-4", "The Roadless Country", 60, 1.25, [[DH, G], [DH, DH, G]], "road",
       card("The Roadless Country", "dusk", "No road, no path, no village. Only jungle, rivers to wade and Reyn's nose for the way. Tlachi cuts the vines; the vines cut back."))

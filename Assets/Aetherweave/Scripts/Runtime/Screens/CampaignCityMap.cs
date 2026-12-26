@@ -85,11 +85,11 @@ namespace Aetherweave
             { "7-17", new Vector2(10f, 104f) },      // the corridor outside Tezca's room
             { "8-1",  new Vector2(-40f, 78f) },      // the council lets Tezca go south
             { "9-16", new Vector2(-30f, 70f) },      // Chapter IX's homecoming: the docks, the council, the palace steps
-            { "10-1", new Vector2(-14f, 66f) },      // Marrek's confession at the palace steps, then the council
+            { "10-1", new Vector2(-14f, 66f) },      // Kanek's confession at the palace steps, then the council
             { "11-1", new Vector2(4f, 64f) },   // home over the south causeway; Balam forgives Tezca on the palace steps
             { "11-2", new Vector2(30f, -175f) }, // scouts on the south causeway
             { "11-3", new Vector2(-46f, 84f) }, // the war council, the lake drawn in flour
-            { "11-4", new Vector2(14f, 76f) },  // Marrek's cell under the palace
+            { "11-4", new Vector2(14f, 76f) },  // Kanek's cell under the palace
             { "11-5", new Vector2(172f, 12f) }, // the timber yard on the east shore
             { "11-6", new Vector2(150f, 42f) }, // fire on the water
             { "11-7", new Vector2(120f, 22f) }, // the eastern wall: Aldent's answer

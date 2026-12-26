@@ -123,19 +123,19 @@ stage("11-3", "The War Council", 88, 1.0, [],
           ("S", "Balam", "serious", "Tonatitlan has stood on this lake for two hundred years. It will stand tomorrow."),
       ]))
 
-stage("11-4", "Marrek's Chart", 88, 1.0, [],
-      ("Marrek's Chart", "night", [
-          ("N", "A cell under the palace. The guard has given Marrek a lamp and a stick of charcoal, and Marrek has covered the whole wall with the lake."),
+stage("11-4", "Kanek's Chart", 88, 1.0, [],
+      ("Kanek's Chart", "night", [
+          ("N", "A cell under the palace. The guard has given Kanek a torch and a stick of charcoal, and Kanek has covered the whole wall with the lake."),
           ("S", "marrek", None, "Couldn't sleep. So I drew."),
           ("N", "Balam and Tezca stand in the doorway, looking at the wall."),
           ("S", "marrek", "serious", "The shallows. The old chinampa beds, from before your grandfather's time, sunk under the water. A canoe floats over them. A ship with a deep keel doesn't. Lead them over here, and here, and here, and they'll sit there like ducks on a mudbank."),
           ("S", "Balam", "serious", "Why should I trust a chart of yours?"),
           ("S", "marrek", "serious", "Because I drew him the way in. Let me draw you the way to drown him."),
-          ("N", "Balam takes the key from the guard and unlocks the door."),
+          ("N", "Balam takes the bar from the guard and lifts it from the doorway."),
           ("S", "Balam", None, "There. We've talked about charts."),
           ("S", "marrek", "surprised", "...That's it?"),
-          ("S", "Balam", None, "My son says you told the truth when you didn't have to. That's worth a door."),
-          ("N", "Marrek takes out his ledger, opens it for the first time since Chalchapan, and writes one line."),
+          ("S", "Balam", None, "My son says you told the truth when you didn't have to. That's worth a doorway."),
+          ("N", "Kanek takes out his tally book, opens it for the first time since Chalchapan, and marks one line."),
           ("S", "tezca_prince", None, "What did you write?"),
           ("S", "marrek", "happy", "\"Tonatitlan. Paid in full.\" ...Well. Not yet. But I'm optimistic."),
       ]))
@@ -286,7 +286,7 @@ stage("11-13", "The Split", 93, 1.0, [],
           ("N", "Dawn of the third day. Tzayul comes up the palace stairs so fast he has to hold the wall."),
           ("S", "tzayul", "surprised", "Two attacks! The new boats are coming across the lake, and the lion with the coral crown is on the first one! And the south causeway, the snow leopard!"),
           ("S", "Balam", "serious", "Both at once. He's learned we can't be everywhere."),
-          ("S", "tezca_prince", "serious", "Then we split. I take the lake, with Ari and Marrek, and Xico and Pizo. Marrek's shallows. We run the boats aground."),
+          ("S", "tezca_prince", "serious", "Then we split. I take the lake, with Ari and Kanek, and Xico and Pizo. Kanek's shallows. We run the boats aground."),
           ("S", "marrek", "happy", "My shallows. Finally, a chart I'm proud of."),
           ("S", "tezca_prince", "serious", "Bram. You take the south causeway."),
           ("S", "bram", "surprised", "Me? I hit things, prince. I don't lead."),
@@ -303,7 +303,7 @@ stage("11-13", "The Split", 93, 1.0, [],
       ]))
 
 stage("11-14", "War Canoes", 93, 1.8, [[SD, SD], [SD, IS, SD]],
-      card("War Canoes", "sky", "The lake. A hundred canoes against Aldent's new boats, low and fast, with sails and oars. Ari roars the rowing song. Marrek stands in the bow with his chart, calling the turns. One by one the canoes lead the boats over the drowned chinampa beds, and the first keel hits the mud with a crunch."))
+      card("War Canoes", "sky", "The lake. A hundred canoes against Aldent's new boats, low and fast, with sails and oars. Ari roars the rowing song. Kanek stands in the bow with his chart, calling the turns. One by one the canoes lead the boats over the drowned chinampa beds, and the first keel hits the mud with a crunch."))
 
 stage("11-15", "Boss: Aurelian on the lake", 94, 1.85, [[IS, IS], [BA]],
       ("Boss: Aurelian on the lake", "sky", [
@@ -318,7 +318,7 @@ stage("11-15", "Boss: Aurelian on the lake", 94, 1.85, [[IS, IS], [BA]],
       ]),
       ("Aurelian", "sky", [
           ("N", "Afterwards, the lion goes down on the deck, and the chain drags him over the side and away across the water. The boat stays where it is, on the mud."),
-          ("S", "marrek", "happy", "One boat on the mud. Write that down somebody. No, I'll write it."),
+          ("S", "marrek", "happy", "One boat on the mud. Somebody mark that down. No, I'll mark it."),
       ]), boss=True)
 
 stage("11-16", "Boss: Caelum on the south causeway", 94, 1.85, [[IS, IH], [BC]],

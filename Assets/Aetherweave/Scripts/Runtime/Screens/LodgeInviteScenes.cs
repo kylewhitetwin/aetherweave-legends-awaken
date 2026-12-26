@@ -2205,52 +2205,52 @@ namespace Aetherweave
             {
                 // Approved by the owner 20 Dec ("The fishers' quarter" doc); the choice is just a moment
                 { "marrek_home", Sc("marrek",
-                    "~Marrek's table is covered in drawings: hulls, sails, a mast, all in careful pencil. He's chewing the end of a stick of charcoal.",
+                    "~Kanek's table is covered in drawings: hulls, sails, a mast, all in careful charcoal. He's chewing the end of a stick of charcoal.",
                     "H:Weaver! Good. I need a witness. I'm building a boat. A real one. An honest one.",
                     "N:The boatbuilder down the street says he'll help me hollow the hull, if I do the sanding. All of the sanding. Forever, apparently.",
                     "~He taps the drawing. It's a small, broad fishing canoe. Nothing like the sleek black boat on his shelf.",
                     "S:Twenty years I sailed boats built to be fast and hard to see. This one's built to be slow and easy to find. That's the point.",
-                    "~He picks up his father's compass and turns it over in his paws.",
-                    "D:My father sank with a hold full of things he shouldn't have been carrying. The compass floated. He didn't.",
+                    "~He picks up his father's star-reading cord and runs the knots through his paws.",
+                    "D:My father sank with a hold full of things he shouldn't have been carrying. The cord floated. He didn't.",
                     "N:I want a boat he'd have laughed at. Too honest to make money. Just nets and early mornings.",
                     "?He holds out the charcoal. \"It needs a name. You choose.\"|The Honest Mistake.|Name it after his father.",
                     "1>~He stares at you, then laughs so hard he has to sit on the sea chest.",
-                    "1>H:The Honest Mistake. Oh, that's perfect. That's exactly what it is. I'm painting it on the side in letters a mile high.",
-                    "2>~He goes very still. Then he writes a name at the top of the drawing, slowly. You don't know it. He does.",
+                    "1>H:The Honest Mistake. Oh, that's perfect. That's exactly what it is. I'm painting it on the side, big enough to read from the causeway.",
+                    "2>~He goes very still. Then he marks a name at the top of the drawing, slowly. You don't know it. He does.",
                     "2>S:He'd hate it. A clean boat with his name on it. ...Good. Let him have one thing that floats.",
                     "N:You'll come out on her first trip. That's not a question. Someone has to watch me be legal.",
                     "~When you leave, he's already sanding a practice board on the step, whistling, completely out of tune.") },
                 { "tavern", Sc("marrek",
-                    "~Marrek slides into the seat across from you with a grin and a suspiciously heavy coat.",
-                    "H:Weaver! Rule one of smuggling: always smile. Rule two: always sit near the back door.",
-                    "~Nsaku brings two plates of grilled fish and gives Marrek a long, flat look.",
-                    "E:He thinks I sold him a crate of \"royal French wine, from a prince's own cellar\" that was mostly lake water. I did. But it was good lake water.",
-                    "~Halfway through the meal, he pulls a small pearl from his sleeve and rolls it across the table to you.",
-                    "H:Psst. Want a genuine pearl? Only slightly stolen.",
-                    "N:Kidding. I found it. In a fish. That I bought. Legally. Mostly legally.",
-                    "~He eats fast, watching the door out of habit, but his shoulders slowly come down.",
+                    "~Kanek slides into the seat across from you with a grin and a suspiciously heavy cloak.",
+                    "H:Weaver! Rule one of smuggling: always smile. Rule two: always sit near the back way out.",
+                    "~The tavern keeper brings two plates of grilled fish and gives Kanek a long, flat look.",
+                    "E:He thinks I sold him a jar of \"the Great Chief's own octli, from the palace stores\" that was mostly lake water. I did. But it was good lake water.",
+                    "~Halfway through the meal, he pulls a little carved fish-bone hook from his sleeve and slides it across the table to you.",
+                    "H:Psst. Want a lucky hook? Only slightly borrowed.",
+                    "N:Kidding. I carved it. From a fish. That I bought. Legally. Mostly legally.",
+                    "~He eats fast, watching the doorway out of habit, but his shoulders slowly come down.",
                     "N:You know, most people only want me around when they need something moved quietly. You just wanted dinner.",
-                    "~He notices he's moved his chair away from the back door without thinking. He looks at it, surprised.",
+                    "~He notices he's moved his seat away from the back way out without thinking. He looks at it, surprised.",
                     "U:Huh. First time in years I've sat with my back to an exit. Must be the company.",
-                    "H:Keep the pearl. Consider it payment for the company. It's the first honest thing I've given anyone in weeks.",
-                    "E:I'm writing it down, mind. One pearl, paid. You're up one dinner, one rescue and a lot of patience. I'll never catch up.",
-                    "N:Same time next week? I'll save you the seat facing the door. You can watch it for me. I trust your eyes.") },
+                    "H:Keep the hook. Consider it payment for the company. It's the first honest thing I've given anyone in weeks.",
+                    "E:I'm marking it down, mind. One hook, paid. You're up one dinner, one favour and a lot of patience. I'll never catch up.",
+                    "N:Same time next week? I'll save you the seat facing the doorway. You can watch it for me. I trust your eyes.") },
                 { "canoe", Sc("marrek",
-                    "~Marrek takes the paddle before you can reach for it, and the canoe glides out as if it knows him.",
-                    "H:Night canals are the best roads in the city. Day canals are a close second.",
+                    "~Kanek takes the paddle before you can reach for it, and the canoe glides out as if it knows him.",
+                    "H:Night canals are the quietest roads in the city. Day canals are a close second.",
                     "~He points out every hidden mooring, every loose plank, every bridge with a hollow beneath it.",
-                    "N:Every boat here has a secret compartment. Some of them even know it.",
+                    "N:Half the boats on this canal have a false bottom. The other half are lying.",
                     "~The chinampa fields rise ahead. He steers straight for a narrow channel between two of them.",
                     "H:Shortcut. Farmers use it to dodge the tax boats. I may have taught them that.",
-                    "N:Before the Sunwheel pulled me through, I ran goods along a coast just like this. Salt, spice, the odd runaway who needed passage.",
+                    "N:Before I came up to the lake, I ran goods along the Gulf coast. Salt, spice, the odd runaway who needed passage.",
                     "S:The runaways never paid. I took them anyway. Don't tell anyone that part. Ruins the image.",
-                    "N:They're in the ledger, though. Every one. Under \"owed to them\", not \"owed to me\". I keep score of everything. That column's just the one I don't collect.",
+                    "N:They're in my tally book, though. Every one. Under my mark for \"owed to them\", not \"owed to me\". I keep score of everything. That column's just the one I don't collect.",
                     "~He lets the canoe drift for a moment, watching the farmers.",
                     "N:I've never shown anyone my routes before. Routes are a smuggler's whole fortune. You just saw half of mine.",
                     "E:I'm not sure why I did that. It felt... right. Like showing someone your house.",
-                    "H:Tide's turning. So's my luck. Probably. Thanks for the trip, Weaver. Best cargo I've carried in ages.") },
+                    "H:Tide's turning. Thanks for the trip, Weaver. Best cargo I've carried in ages.") },
                 { "ball", Sc("marrek",
-                    "~Marrek studies the court, then the ring, then you.",
+                    "~Kanek studies the court, then the ring, then you.",
                     "H:Fancy a little side bet? ...No? Fine. Purely for honour. How boring.",
                     "~He spins the ball on one finger, tosses it up, and bumps it off his hip with a flick. It skims the wall and clacks off the ring.",
                     "U:Ha! See that? Harpoon training. It's all about the wrist. And the hips. Mostly the hips.",
@@ -2261,20 +2261,20 @@ namespace Aetherweave
                     "~You play until the sun sets, laughing more than scoring.",
                     "H:Same time tomorrow. I'll bring the side bet. You'll say no. It's tradition now.") },
                 { "stars", Sc("marrek",
-                    "~Marrek sits on the lookout parapet, looking not up but out, toward the far edge of the lake.",
+                    "~Kanek sits on the lookout parapet, looking not up but out, toward the far edge of the lake.",
                     "N:Sailors look at stars to find home. Smugglers look at stars to find places nobody's watching.",
                     "N:I've spent my whole life looking for places nobody's watching. Got very good at it.",
                     "~After a while, he does look up.",
                     "U:Huh. I never actually looked at them. Just used them. They're... nice. Who knew.",
-                    "S:My mother sold fish on the docks. My father sank with a cargo he shouldn't have been carrying. I learned early that honest work doesn't pay and dishonest work sinks you.",
-                    "N:So I found the middle. Smiling, mostly. Moving things. Never staying.",
+                    "S:My mother sold fish on the docks. Up before the stars went out, home after they came back. I learned early that honest work doesn't pay much.",
+                    "N:So I found something in between. Smiling, mostly. Moving things. Never staying.",
                     "~He looks at you sideways.",
                     "N:This is the longest I've stayed anywhere. I keep waiting for the urge to slip away. It doesn't come.",
                     "N:Every other port, I had a boat packed by the end of the second week. Here, I unpacked. I don't even know when.",
                     "S:I think it's because when I come back from a job, you're here. You ask how it went. Nobody's ever asked how it went.",
-                    "H:I blame you entirely. Now come on, let's find a star nobody's watching. That one. That's ours. Yours and mine.") },
+                    "H:I blame you entirely. Now come on, let's find a star nobody's watching. That one. Nobody's watching it. We'll keep an eye on it.") },
                 { "bath", Sc("marrek",
-                    "~Marrek floats on his back in the warm pool, completely at ease, as if water were his natural home.",
+                    "~Kanek floats on his back in the warm pool, completely at ease, as if water were his natural home.",
                     "H:Best place in the city. Nobody can hide anything in a bath. Very relaxing for a smuggler.",
                     "~He drifts for a while, then speaks without opening his eyes.",
                     "S:When Aldent's ships came, his people paid me to do exactly what I'm good at. Moving things nobody should see. Shards. Weapons. People.",
@@ -2289,22 +2289,22 @@ namespace Aetherweave
                     "E:...That was a lot of honesty. I'm out of practice. It's making my teeth itch.",
                     "H:Right! Who wants to see how long I can float without moving? The record is me. Forty minutes.") },
                 { "room", Sc("marrek",
-                    "~You hear a soft scrape at your window. Marrek climbs in from the terrace, grinning.",
-                    "H:Front doors are for honest people. I'm working on it. Baby steps.",
+                    "~You hear a soft scrape at your window. Kanek climbs in from the terrace, grinning.",
+                    "H:Front doorways are for honest people. I'm working on it. Baby steps.",
                     "~He sets a small, battered wooden box on your desk. It has a false bottom. He opens it.",
-                    "N:My smuggler's ledger. Every job I ever ran. Every name, every boat, every debt. Twenty years.",
-                    "S:This book could get me hanged in four countries. I've never let anyone see it. Not once.",
+                    "N:My smuggler's tally book. Every job I ever ran. Every name, every boat, every debt. Twenty years.",
+                    "S:This book could get me drowned in every harbour from here to the islands. I've never let anyone see it. Not once.",
                     "~He pushes it across the desk to you.",
                     "S:I want you to keep it. Not to use against me. Because I want one person in the world to know everything I've done and still let me in through the window.",
                     "N:Smugglers don't trust anyone. Trust gets you caught. I've lived by that my whole life.",
-                    "N:Then you came along and trusted me first. With your city. Your friends. Your secrets. Without asking for a single guarantee.",
+                    "N:Then you came along and trusted me first. With the prince's city. Your friends. Your secrets. Without asking for a single guarantee.",
                     "E:It's the worst deal I've ever seen. Completely one-sided. I couldn't believe it.",
-                    "H:So I'm evening it out. Here's mine. Now we're square.",
+                    "H:So I'm evening it out. Here's mine. Including the page I cut out, and marked back in. Now we're square.",
                     "~For a moment, the grin slips, and he just looks at you, very plainly.",
                     "S:You're the only cargo I'd never sell, Weaver. Not for any price.",
                     "~He tries to put the grin back on. It doesn't stay.",
                     "S:...Sorry. Give me a moment. The grin's stuck somewhere.",
-                    "~He sits down heavily on the edge of your bed and stares at the ledger.",
+                    "~He sits down heavily on the edge of your bed and stares at the tally book.",
                     "N:You know what's in the first pages of that book? My father's routes. I took them over when he sank. I was twelve.",
                     "S:I never cried for him. Smugglers don't. You smile, you move the cargo, you don't look back.",
                     "S:Twenty years of not looking back, Weaver. It adds up.",
@@ -2315,22 +2315,22 @@ namespace Aetherweave
                     "D:I'm sorry. I'm sorry. I've never done this in front of anyone.",
                     "?He's crying on your shoulder.|Comfort him|Ease him away",
                     "1>~You put an arm around his shoulders and hold on. You don't say anything. You just let him cry.",
-                    "1>D:...He used to call me his little tide. My father. Nobody's called me anything but Marrek since.",
+                    "1>D:...He used to call me his little tide. My father. Nobody's called me anything but Kanek since.",
                     "1>~Slowly, the shaking eases. He stays where he is, leaning against you, breathing.",
                     "1>S:You didn't let go. Everyone lets go eventually. You didn't.",
                     "1>~When he finally sits up, his eyes are red, and he's smiling: a small, real smile, not the grin.",
-                    "1>E:I got your shirt wet. Very unprofessional. I'll get you a new one. Legally.",
+                    "1>E:I soaked your sleeve. Very unprofessional. I'll get you a new one. Legally.",
                     "1>N:Weaver, I've had partners, crews, fences, accomplices. I've never had a friend. Not a real one.",
                     "1>S:I do now. I'm keeping you. That's not a negotiation.",
-                    "1>H:Rule one of smuggling is always smile. I'm adding rule two: never let go of the good cargo.",
-                    "1>H:The door's that way, I know. I'm using the window anyway. Some things you don't change all at once.",
+                    "1>H:Rule one of smuggling is always smile. I'm adding a new rule: never let go of the good cargo.",
+                    "1>H:The doorway's that way, I know. I'm using the window anyway. Some things you don't change all at once.",
                     "2>~You gently ease him back by the shoulders. He sits up at once, wiping his face fast with his sleeve.",
                     "2>E:Right. Yes. Sorry. Too much. That's fair.",
                     "2>~He laughs, shakily, and the grin comes halfway back.",
                     "2>N:Truth is, I didn't know I had that in me. I'm glad it was you who saw it. Even if it was a lot.",
-                    "2>S:You still took the ledger. You still let me in. That's more than anyone's ever done.",
+                    "2>S:You still took the tally book. You still let me in. That's more than anyone's ever done.",
                     "2>H:Next time I'll warn you before I fall apart. Give you time to find a towel.",
-                    "2>H:I'll use the door next time. Probably. Rule one: always smile.") },
+                    "2>H:I'll use the doorway next time. Probably. Rule one: always smile.") },
             };
 
 
@@ -5098,7 +5098,7 @@ namespace Aetherweave
         static partial void PxInviteScenes(Dictionary<string, Dictionary<string, HangLine[]>> d);
 
         /// <summary>The story stage a scene waits for: scenes that speak of being bound and freed open only once
-        /// that stage is cleared (Bartholomew 1-6, and Pip's scenes that name him; Lucien 2-6, Nsaku 3-3, Ishan 3-6, Marrek 4-3, Hildergrant 4-6, Brannoc 5-3). Null: no wait.</summary>
+        /// that stage is cleared (Bartholomew 1-6, and Pip's scenes that name him; Lucien 2-6, Nsaku 3-3, Ishan 3-6, Kanek 4-3, Hildergrant 4-6, Brannoc 5-3). Null: no wait.</summary>
         /// <summary>The stage that frees Bartholomew. REMINDER (owner, 24 Dec): Act 1 is gaining stages before the party leaves
         /// the city, so this is no longer 1-6 once the new stages go in: set it to the stage that frees him when that
         /// mission is written. Pip's scenes and lines that name Bartholomew wait for it too (LodgeLines.Gate).</summary>
@@ -5124,7 +5124,7 @@ namespace Aetherweave
                 case "durgan/durgan_yard": case "durgan/tavern": case "durgan/canoe": case "durgan/ball": case "durgan/stars": case "durgan/bath": case "durgan/room":
                 case "bram/tavern": case "bram/bram_yard": case "bram/bath": case "durgan/durgan_final1": case "durgan/durgan_final2": return DurganFreed;
                 case "tezca/tezca_shrine": return "7-17";   // owner, 26 Dec: after Balam's night outside Tezca's door
-                // the new campaign (25 Dec): Hildergrant joins the road at 2-5 and Marrek at 6-18; Lucien, Ishan and Nsaku were
+                // the new campaign (25 Dec): Hildergrant joins the road at 2-5 and Kanek at 6-18; Lucien, Ishan and Nsaku were
                 // freed bosses of the old campaign and aren't bound in the new one, so their scenes that speak of it wait for a lore review
                 case "hildergrant/room": case "hildergrant/hild_cards": return "8-6";   // owner, 26 Dec: they name Aldent, first named at 8-6
                 // owner, 26 Dec: Mateo (id kael) first reaches Tonatitlan at 9-16, and his scenes speak of his first weeks in the city
@@ -5134,7 +5134,9 @@ namespace Aetherweave
                 case "lucien/bath": case "lucien/room": return LoreReview;
                 case "ishan/bath": case "ishan/room": return LoreReview;
                 case "griff/bath": case "griff/room": return LoreReview;
-                case "marrek/bath": case "marrek/room": return "6-18";
+                // owner, 26 Dec: Kanek's lodge opens once he first reaches Tonatitlan (7-16); his room after the siege's lake battle (11-15)
+                case "marrek/room": return "11-15";
+                case "marrek/marrek_home": case "marrek/tavern": case "marrek/canoe": case "marrek/ball": case "marrek/stars": case "marrek/bath": return "7-16";
                 case "reyn/canoe": return "1-2";
                 case "ollin/room": return "2-1";   // owner, 26 Dec: it speaks of the crew
                 case "cuica/room": return "2-1";   // owner, 26 Dec: his dance tells of the road and the crew

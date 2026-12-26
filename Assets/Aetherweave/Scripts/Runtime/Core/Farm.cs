@@ -103,7 +103,7 @@ namespace Aetherweave
             public float nightSpeed;     // faster growth after dark (counted in full on Metzxochitl, half on day crops)
             public float doubleChance;   // the harvest doubles
             public float rareSeed, commonSeed;   // chance of a seed with each harvest
-            public float sellBonus;      // gold on top of the crop's price (paid at harvest, or at the Tianguis for Marrek)
+            public float sellBonus;      // gold on top of the crop's price (paid at harvest, or at the Tianguis for Kanek)
             public float bond;           // extra tending bond
             public bool seedDiscount, dailySeed, smallestPlus, nextOnly;
             public string text;
