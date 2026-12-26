@@ -2311,7 +2311,7 @@
   },
   {
    "id": "ironshod_boar",
-   "name": "Ironshod Boar",
+   "name": "Steel-Clad Boar",
    "element": "verdant",
    "hpMul": 1.5,
    "atkMul": 1.25,
@@ -2327,7 +2327,7 @@
   },
   {
    "id": "ironshod_ram",
-   "name": "Ironshod Ram",
+   "name": "Steel-Clad Ram",
    "element": "solar",
    "hpMul": 1.6,
    "atkMul": 1.0,
@@ -2343,7 +2343,7 @@
   },
   {
    "id": "ironshod_badger",
-   "name": "Ironshod Badger",
+   "name": "Steel-Clad Badger",
    "element": "arcane",
    "hpMul": 1.25,
    "atkMul": 1.35,
@@ -2375,7 +2375,7 @@
   },
   {
    "id": "ironshod_captain",
-   "name": "Ironshod Captain",
+   "name": "Steel-Clad Captain",
    "element": "solar",
    "hpMul": 2.2,
    "atkMul": 1.5,
@@ -20035,7 +20035,7 @@
     {
      "kind": "Say",
      "speaker": "pizo",
-     "text": "Prince! And the one with the strange eyes! I came down the coast after the fish, like I told you. Then the boar came, and the chains came, and now nobody goes in or out. I've been living in this shed for a moon.",
+     "text": "Prince! And the one with the strange eyes! I came down the coast after the fish, like I told you. Then the boar came, and the chains came, and now nobody goes in or out. I've been living in this shed for half a moon.",
      "choices": [],
      "emotion": "happy"
     },
@@ -20143,7 +20143,7 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "My nets. Mostly. And your friends? No, let me guess. A prince, a herald, a bandaged ocelot, the Pit's champion, a fawn, and...",
+     "text": "My nets. Mostly. And your friends? No, let me guess. A prince, a herald, an ocelot with a notched ear, the Pit's champion, a fawn, and...",
      "choices": []
     },
     {
@@ -20200,7 +20200,7 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "Of course you do. Everyone wants the old turtle, because everyone wants what he hid. The boar's been tearing up my harbour for a moon looking for it. I can slip you in under my nets, through the water gate. The guards wave me through. I sell them their beer.",
+     "text": "Of course you do. Everyone wants the old turtle, because everyone wants what he hid. The boar's been tearing up my harbour for half a moon looking for it. I can slip you in under my nets, through the water gate. The guards wave me through. I sell them their beer.",
      "choices": []
     },
     {
@@ -20474,7 +20474,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Up through the storerooms: crates of steel blades stacked to the ceiling, burned with the same foreign mark Xico saw in Tlaxcatlan. The guards don't like visitors.",
+     "text": "Up through the storerooms: crates of steel blades stacked to the ceiling, burned with the same foreign mark Bram saw under Tlaxcatlan's feast hall. The guards don't like visitors.",
      "choices": []
     }
    ]
@@ -20612,7 +20612,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "A turtle, or a fool. Tomorrow's tide is the lowest of the moon. Go, before the boar's champion finds you.",
+     "text": "A turtle, or a fool. Tonight's tide is the lowest of the moon. An hour before dawn. Go, before the boar's champion finds you.",
      "choices": [],
      "name": "Atlaco"
     },
@@ -20809,7 +20809,7 @@
     {
      "kind": "Say",
      "speaker": "pizo",
-     "text": "I did ten strokes. I'm not doing a river.",
+     "text": "Ten strokes. Twice. I'm not doing a river.",
      "choices": [],
      "emotion": "angry"
     },
@@ -21454,28 +21454,13 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "If it's adventure you want, smuggler, here's a story my grandmother told me. Down the coast, in the mangrove swamps, there are ruins older than any city. Stone heads as tall as houses. A people so old nobody remembers their name. And they say those people kept a piece of the sun.",
+     "text": "If it's adventure you want, smuggler... Stay tonight, all of you. In the morning, I'll tell you a story my grandmother told me.",
      "choices": [],
      "name": "Atlaco"
     },
     {
-     "kind": "Say",
-     "speaker": "tezca_prince",
-     "text": "A shard.",
-     "choices": [],
-     "emotion": "surprised"
-    },
-    {
-     "kind": "Say",
-     "speaker": "",
-     "text": "Maybe. Maybe just a story. My grandmother also said turtles could fly.",
-     "choices": [],
-     "name": "Atlaco",
-     "emotion": "happy"
-    },
-    {
      "kind": "Stage",
-     "speaker": "xico",
+     "speaker": "tezca_prince",
      "exit": "fade"
     },
     {
@@ -21485,21 +21470,14 @@
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
-     "at": "centerright"
-    },
-    {
-     "kind": "Stage",
-     "speaker": "marrek",
-     "exit": "fade"
+     "at": "right"
     },
     {
      "kind": "Say",
      "speaker": "xico",
      "text": "You got Durgan. You got Durgan, and I got a corridor.",
      "choices": [],
-     "emotion": "angry",
-     "enter": "fade",
-     "at": "centerleft"
+     "emotion": "angry"
     },
     {
      "kind": "Say",
