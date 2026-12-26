@@ -1,0 +1,12 @@
+{
+ "idle": {"claws": [526, 754]},
+ "windup": {"claws": [313, 512]},
+ "strike": {"claws": [725, 745]},
+ "hurt": {"claws": [199, 569, 483, 583]},
+ "skill": {"claws": [683, 668]},
+ "ultimate": {"claws": [754, 384]},
+ "downed": {"claws": [811, 754]},
+ "victory": {"claws": [455, 341]},
+ "guard": {"claws": [455, 626, 242, 597]},
+ "entrance": {"claws": [754, 711, 299, 611]}
+}
