@@ -352,12 +352,10 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   Check(Citizens.Family("rabbit").Count==4 && Citizens.Family("deer").Count==4 && Citizens.Family("xolo").Count==4 && Citizens.OfRole(CitizenRole.Soldier).Count==3,"three servant families of four and three soldiers");
   var seen=new HashSet<string>(); bool uniq=true; foreach(var ct in Citizens.All){ if(!seen.Add(ct.key)||!seen.Add("n:"+ct.name)) uniq=false; }
   Check(uniq && Citizens.Lines(Citizens.Get("soldier_puma"),false).Length>0,"citizen keys and names are unique and everyone has something to say"); }
-{ // recorded voice lines: 13 clips per hero, and the text that plays each one
-  var awaiting=new HashSet<string>{"kemmet","tavi","renzo","hector","nilo","tzayul","breno","lanu","pizo","ollin","ari","xico","cuica","kusi","brannoc","lin"}; // Lin (26 Dec): not written or recorded yet; script written (Tools/voice/kemmet_lines.md), not recorded yet
-  int missing=0; foreach(var id in CH.Keys) if(!awaiting.Contains(id) && !CH[id].unreleased && (string.IsNullOrEmpty(CH[id].formOf) || CH[id].adult)) foreach(var k in VoiceLines.Kinds) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/"+VoiceLines.Path(id,k)+".mp3")) missing++;
-  Check(CH.Count>=29 && missing==0 && VoiceLines.Kinds.Length==6,"every hero has his 6 recorded lines ("+CH.Count+" heroes, "+missing+" missing; awaiting recording: "+string.Join(", ",awaiting)+")");
-  { int retired=0; foreach(var dir in System.IO.Directory.GetDirectories("Assets/Aetherweave/Resources/Voice/Lines")) foreach(var k in new[]{"morning","afternoon","evening","night","tap3","tap4","hit"}) if(System.IO.File.Exists(dir+"/"+System.IO.Path.GetFileName(dir)+"_"+k+".mp3")) retired++;
-    var tc=new CharacterData{id="voicetest",tapLines=new List<string>{"One.","Two.","Three.","Four."}}; Check(retired==0 && VoiceLines.KindFor(tc,"Two.")=="tap2" && VoiceLines.KindFor(tc,"Three.")==null,"voice: six lines per hero; taps 3 and 4 and greetings are text only ("+retired+" retired files left)"); }
+{ // recorded voice lines: the December pack was removed (owner, 26 Dec); the system stays ready for a new pack
+  int clips=System.IO.Directory.Exists("Assets/Aetherweave/Resources/Voice/Lines")?System.IO.Directory.GetFiles("Assets/Aetherweave/Resources/Voice/Lines","*.mp3",System.IO.SearchOption.AllDirectories).Length:0;
+  Check(clips==0 && VoiceLines.Kinds.Length==6 && !Voice.SpeechSounds,"voice: no recorded lines until the new pack ("+clips+" left); six kinds per hero still defined; dialogue silent (no blips or babble)");
+  { var tc=new CharacterData{id="voicetest",tapLines=new List<string>{"One.","Two.","Three.","Four."}}; Check(VoiceLines.KindFor(tc,"Two.")=="tap2" && VoiceLines.KindFor(tc,"Three.")==null,"voice: taps 1 and 2 would play a new pack's recordings; taps 3 and 4 and greetings are text only"); }
   var vh=ScriptableObject.CreateInstance<CharacterData>(); vh.id="elden"; vh.personality=Personality.Gracious;
   vh.tapLines=new List<string>{"a","b","Sixty years I've kept the Archive. The Archive, I suspect, keeps me.","d"};
   db.greetings.Add(new PersonalityGreeting{personality=Personality.Cheerful,morning="Good morning, Weaver! I was up before the sun. Almost.",afternoon="x",evening="y",night="z"});
@@ -367,7 +365,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
     && VoiceLines.KindFor(cu,"Good morning, Weaver! I was up before the sun. Almost.")==null && VoiceLines.KindFor(vh,"Some story line.")==null,"his third tap line, greetings and story lines are text only (six voice lines, 23 Dec)");
   Check(db.Greeting(vh,8).StartsWith("Good morning, Weaver. The Archive") && db.Greeting(vh,23)=="N" && db.Greeting(cu,8).StartsWith("Good morning, Weaver! I was"),"his own greetings win over his personality's");
   var cz=ScriptableObject.CreateInstance<CharacterData>(); cz.id="citizen_soldier_puma";
-  Check(VoiceLines.IsCitizen(cz) && VoiceLines.KindFor(cz,"N")==null,"townsfolk have no recordings and keep the babble"); }
+  Check(VoiceLines.IsCitizen(cz) && VoiceLines.KindFor(cz,"N")==null,"townsfolk have no recordings (their babble is off until new voices)"); }
 { // 5-Star Choice Letter: every 300 standard summons mails a 5-Star Selector; limited banners don't count
   var LS=Game.Save; LS.mail.Clear(); int sel=LS.selectors;
   var stdB=new BannerData{id="std_letter",name="Sunweaver Chronicle",limited=false}; var limB=new BannerData{id="lim_letter",name="Limited",limited=true};

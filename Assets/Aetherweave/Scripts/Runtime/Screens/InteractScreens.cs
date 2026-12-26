@@ -435,7 +435,7 @@ namespace Aetherweave
             {
                 if (bubbleText == null) yield break;
                 bubbleText.text = line.Substring(0, i);
-                if (!babble && i % 3 == 0) AudioManager.I.Sfx("blip", c.voicePitch);
+                if (Voice.SpeechSounds && !babble && i % 3 == 0) AudioManager.I.Sfx("blip", c.voicePitch);
                 yield return new WaitForSecondsRealtime(0.022f);
             }
         }

@@ -91,7 +91,7 @@ namespace Aetherweave.EditorTools
             add("Summon intro video", File.Exists(sv), sv, "8 s, 1280×720");
             add("Ultimate video", File.Exists(uv), uv, "8 s, 1280×720, carries his ultimate voice line");
             int vc = 0; foreach (var k in VoiceLines.Kinds) if (File.Exists(Root + "/Resources/" + VoiceLines.Path(id, k) + ".mp3")) vc++;
-            add("Voice clips (" + vc + "/" + VoiceLines.Kinds.Length + ")", vc == VoiceLines.Kinds.Length, Root + "/Resources/Voice/Lines/" + id, "script by Claude: Tools/voice/" + id + "_lines.md");
+            add("Voice clips (" + vc + "/" + VoiceLines.Kinds.Length + ", optional: the pack was removed 26 Dec, new voices to come)", true, Root + "/Resources/Voice/Lines/" + id, "script by Claude: Tools/voice/" + id + "_lines.md");
             int eps = 0; if (hero.episodes != null) foreach (var s in hero.episodes) if (s != null) eps++;
             add("Bond stories (" + eps + ")", eps >= 3, "", "three episodes, written by Claude for review");
 

@@ -11,6 +11,9 @@ namespace Aetherweave
     /// </summary>
     public static partial class Voice
     {
+        /// <summary>Owner, 26 Dec: the recorded voice pack was removed (the cast changed too much) and dialogue stays silent until
+        /// new voices arrive: no typing blips and no townsfolk babble. Set true to bring the blips and babble back.</summary>
+        public static bool SpeechSounds = false;
         const int Rate = 22050;
         const int CacheSize = 48;
         [AutoStaticsCleanup] static readonly Dictionary<string, AudioClip> cache = new Dictionary<string, AudioClip>();
@@ -52,6 +55,7 @@ namespace Aetherweave
         {
             if (c == null || AudioManager.I == null || !AudioManager.I.VoicesOn) return false;
             if (!VoiceLines.IsCitizen(c)) return VoiceLines.PlayText(c, text);
+            if (!SpeechSounds) return false;
             var p = Profile(c, pitchMul);
             int chars = string.IsNullOrEmpty(text) ? 12 : StripTags(text).Length;
             float seconds = Mathf.Clamp(chars * 0.023f, 0.35f, 3.2f); // the typewriter speed
@@ -64,7 +68,7 @@ namespace Aetherweave
         /// <summary>Babble on its own, for townsfolk; heroes use their recordings.</summary>
         public static void Babble(CharacterData c, VoiceMood mood, int syllables, int seed, float pitchMul = 1f)
         {
-            if (c == null || AudioManager.I == null || !AudioManager.I.VoicesOn) return;
+            if (c == null || AudioManager.I == null || !AudioManager.I.VoicesOn || !SpeechSounds) return;
             Play(c.id, Profile(c, pitchMul), syllables, seed, mood, pitchMul);
         }
 

@@ -893,7 +893,7 @@ namespace Aetherweave
             ToggleRow(pg, "Sound", "Mutes all music and effects when off.", a.SoundOn, v => a.SoundOn = v);
             SliderRow(pg, "Music", a.MusicVolume, v => a.MusicVolume = v);
             SliderRow(pg, "Effects", a.SfxVolume, v => { a.SfxVolume = v; a.Sfx("click"); });
-            ToggleRow(pg, "Hero voices", "Heroes speak their recorded lines. Off brings back the quiet text blips.", a.VoicesEnabled, v =>
+            ToggleRow(pg, "Hero voices", "Heroes speak their recorded lines (a new voice pack is coming; until then dialogue is silent).", a.VoicesEnabled, v =>
             {
                 a.VoicesEnabled = v;
                 var who = Account.AvatarHero();

@@ -10,6 +10,8 @@ namespace Aetherweave
     /// cry, also played for hits), ko, win. No ultimate lines: each ultimate video carries its own voice. A line of text plays
     /// its recording when it is his first or second tap line; greetings and his other tap lines show as text with the blips.
     /// Clips load the first time they play.
+    /// Owner, 26 Dec: the December pack was removed (the cast changed too much). The system stays as it is: drop a new pack
+    /// into Resources/Voice/Lines and it plays again. Until then every line is text only (and silent: Voice.SpeechSounds).
     /// </summary>
     public static partial class VoiceLines
     {

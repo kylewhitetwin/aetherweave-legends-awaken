@@ -400,7 +400,7 @@ namespace Aetherweave
                     if (advance || skipping || !IsOpen) break;
                     bodyText.text = text.Substring(0, i);
                     if (Settings.StorySpeed >= 3) break;   // Instant
-                    if (!narration && !babble && i % 3 == 0) AudioManager.I.Sfx("blip", pitch);
+                    if (Voice.SpeechSounds && !narration && !babble && i % 3 == 0) AudioManager.I.Sfx("blip", pitch);
                     yield return new WaitForSecondsRealtime(Settings.StorySpeed == 0 ? 0.04f : Settings.StorySpeed == 2 ? 0.01f : 0.024f);
                 }
             }

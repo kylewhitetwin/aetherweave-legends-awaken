@@ -3538,7 +3538,7 @@ namespace Aetherweave
             {
                 if (lineDone || (talkingTo == null && talkCitizen == null && scene == null)) break;
                 bodyText.text = text.Substring(0, i);
-                if (vc != null && !voiced && i % 3 == 0 && AudioManager.I != null) AudioManager.I.Sfx("blip", vc.voicePitch);
+                if (Voice.SpeechSounds && vc != null && !voiced && i % 3 == 0 && AudioManager.I != null) AudioManager.I.Sfx("blip", vc.voicePitch);
                 yield return new WaitForSecondsRealtime(0.024f);
             }
             if (bodyText != null) bodyText.text = text;
