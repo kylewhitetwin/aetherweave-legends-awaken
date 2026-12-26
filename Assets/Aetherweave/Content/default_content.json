@@ -409,49 +409,37 @@
   },
   {
    "id": "brannoc",
-   "name": "Brannoc Stoneholt",
-   "title": "The Mountain's Shield",
-   "rarity": 3,
-   "element": "verdant",
-   "role": "DPS",
-   "weapon": "Tower Shield",
-   "personality": "Gracious",
-   "quote": "A gentle giant who bakes honey bread between sieges.",
-   "skillName": "Stonehide Slam",
-   "skillType": "strike",
-   "ultName": "Mountain's Fall",
-   "ultType": "execute",
+   "name": "Suamo",
+   "title": "Keeper of the Golden Lake",
+   "rarity": 4,
+   "element": "tide",
+   "role": "Tank",
+   "weapon": "Gold-Leaf Sun Shield",
+   "personality": "Honorable",
+   "quote": "Gold is not wealth. It’s a promise you wear.",
+   "skillName": "Gilded Vow",
+   "skillType": "guard",
+   "ultName": "The Lake’s Offering",
+   "ultType": "bulwark",
    "limited": false,
-   "voicePitch": 0.532258064516129,
+   "voicePitch": 0.6,
+   "hpMod": 1.08,
    "tapLines": [
-    "Fresh honey bread! Careful, it's hot.",
-    "I'll hold the line. You hold the bread.",
-    "Big shield, bigger hugs. Ask anyone.",
-    "The mountain doesn't rush. Neither do I."
+    "Sit. Eat first. A guest who leaves hungry shames the house.",
+    "The gold washes off in the lake. The vow does not.",
+    "Stand behind me, Weaver. That is what I am for.",
+    "You are kind to ask about the shield. Most only ask what it is worth."
    ],
    "greetings": [
-    "Oh — morning, Weaver. I made too much bread again. Help.",
-    "Afternoon. Um. The bench by the wall is shady, if you want it.",
-    "Evening, Weaver. I kept the stew warm. Just in case.",
-    "Night, Weaver. I'll be by the door. Nothing gets past. Sleep easy."
+    "The sun is up, and so is the lake. Good morning, Weaver.",
+    "Rest a while. Even a guardian sits down at noon.",
+    "The lake is gold at sunset. It remembers the old kings.",
+    "Still awake? Then I will keep watch for both of us."
    ],
-   "outfit": "#3c5a2c",
-   "outfit2": "#5a3a22",
+   "outfit": "#1f5b8f",
+   "outfit2": "#d4a020",
    "reach": "Melee",
-   "costumes": [
-    {
-     "id": "quarry-mason",
-     "name": "Quarry Mason"
-    },
-    {
-     "id": "spanish-siege-captain",
-     "name": "Spanish Siege Captain"
-    },
-    {
-     "id": "temple-door-keeper",
-     "name": "Temple Door Keeper"
-    }
-   ]
+   "costumes": []
   },
   {
    "id": "rowan",
@@ -4561,153 +4549,6 @@
      "kind": "Say",
      "speaker": "kael",
      "text": "Eat. You fought well today."
-    }
-   ]
-  },
-  {
-   "id": "brannoc_ep1",
-   "owner": "brannoc",
-   "episode": 0,
-   "title": "Honey Bread",
-   "background": "camp",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "A warm smell drifts through camp. Brannoc is pulling bread from a stone oven he built himself."
-    },
-    {
-     "kind": "Say",
-     "speaker": "brannoc",
-     "text": "Weaver! Perfect timing. First slice always goes to someone who looks tired."
-    },
-    {
-     "kind": "Say",
-     "speaker": "brannoc",
-     "text": "My mother said a siege is easier on a full stomach."
-    },
-    {
-     "kind": "Choice",
-     "speaker": "brannoc",
-     "text": "",
-     "choices": [
-      {
-       "text": "This is amazing.",
-       "reply": "Ha! Mother's recipe. Honey from the mountain hives, flour from the valley."
-      },
-      {
-       "text": "You built an oven? Here?",
-       "reply": "Can't bake on a battlefield without an oven. That'd be silly."
-      }
-     ]
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He wraps the rest of the loaf in a cloth and presses it into your arms."
-    },
-    {
-     "kind": "Say",
-     "speaker": "brannoc",
-     "text": "For the road. Share it with someone who needs it."
-    }
-   ]
-  },
-  {
-   "id": "brannoc_ep2",
-   "owner": "brannoc",
-   "episode": 1,
-   "title": "The Mountain Pass",
-   "background": "sky",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "Brannoc stands at the top of a windy pass, looking toward distant peaks."
-    },
-    {
-     "kind": "Say",
-     "speaker": "brannoc",
-     "text": "That's home, back there. The Stoneholt range."
-    },
-    {
-     "kind": "Say",
-     "speaker": "brannoc",
-     "text": "I left to protect it from far away. Silly, maybe. But a shield works best in front."
-    },
-    {
-     "kind": "Choice",
-     "speaker": "brannoc",
-     "text": "",
-     "choices": [
-      {
-       "text": "That isn't silly at all.",
-       "reply": "Heh. You're kind. Mother would like you."
-      },
-      {
-       "text": "Will you go back someday?",
-       "reply": "When the fighting's done. I'd like to show you the hives in spring."
-      }
-     ]
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "A cold wind blows. He shifts so you're standing in his windbreak."
-    },
-    {
-     "kind": "Say",
-     "speaker": "brannoc",
-     "text": "There. Better? Mountains are cold. Bears aren't."
-    }
-   ]
-  },
-  {
-   "id": "brannoc_ep3",
-   "owner": "brannoc",
-   "episode": 2,
-   "title": "Mountain's Embrace",
-   "background": "dusk",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "After a hard battle, Brannoc sits down heavily beside you."
-    },
-    {
-     "kind": "Say",
-     "speaker": "brannoc",
-     "text": "You got hit today. I saw it. I should've been faster."
-    },
-    {
-     "kind": "Say",
-     "speaker": "brannoc",
-     "text": "I don't like seeing you hurt, Weaver."
-    },
-    {
-     "kind": "Choice",
-     "speaker": "brannoc",
-     "text": "",
-     "choices": [
-      {
-       "text": "I'm okay. You protected me.",
-       "reply": "...Yeah. I did, didn't I. I'll keep doing it."
-      },
-      {
-       "text": "We protect each other.",
-       "reply": "Ha. That's a better rule than mine. I'll learn it."
-      }
-     ]
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "He wraps one huge arm around your shoulders, careful and warm."
-    },
-    {
-     "kind": "Say",
-     "speaker": "brannoc",
-     "text": "Big shield. Bigger hugs. I told you."
     }
    ]
   },
@@ -11290,60 +11131,6 @@
    ]
   },
   {
-   "id": "bonus_brannoc",
-   "owner": "",
-   "episode": -1,
-   "title": "Honey Bread for a Year",
-   "background": "camp",
-   "lines": [
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "The whole camp smells of honey. Brannoc has been baking since before sunrise, and there is bread on every flat surface.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "brannoc",
-     "text": "I promised. Honey bread every day for a year. This is... maybe a week's worth? I got carried away.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "bram",
-     "text": "A WEEK? Brannoc, there's bread in the weapon rack.",
-     "choices": []
-    },
-    {
-     "kind": "Say",
-     "speaker": "brannoc",
-     "text": "I hit people I love while I was bound. I can't stop thinking about it. Baking helps. My hands want to make things now, not break them.",
-     "choices": []
-    },
-    {
-     "kind": "Choice",
-     "speaker": "brannoc",
-     "text": "",
-     "choices": [
-      {
-       "text": "Nobody blames you.",
-       "reply": "...You really mean that. Thank you. I'll try to believe it, one loaf at a time."
-      },
-      {
-       "text": "Then teach us to bake.",
-       "reply": "Oh! Yes! Everyone, aprons! Pip, not on your head!"
-      }
-     ]
-    },
-    {
-     "kind": "Narrate",
-     "speaker": "",
-     "text": "By evening, the camp is covered in flour, the bread is lopsided, and Brannoc is smiling the way he did before the threads.",
-     "choices": []
-    }
-   ]
-  },
-  {
    "id": "stage_1-1_out",
    "owner": "",
    "episode": -1,
@@ -14860,25 +14647,25 @@
   },
   {
    "id": "sig_brannoc",
-   "name": "Stoneholt Bulwark",
-   "rarity": 3,
+   "name": "Gold-Leaf Sun Shield",
+   "rarity": 4,
    "type": "Shield",
-   "atk": 32,
+   "atk": 42,
    "mods": [
     {
-     "kind": "ATKPct",
-     "value": 0.083
+     "kind": "HPPct",
+     "value": 0.135
     },
     {
-     "kind": "CritDamage",
-     "value": 0.165
+     "kind": "DamageReduction",
+     "value": 0.06
     }
    ],
    "owner": "brannoc",
-   "cls": "DPS",
+   "cls": "Tank",
    "any": false,
-   "bestFor": "Best for Brannoc: raw ATK and crit damage for a wall who now swings back.",
-   "desc": "Brannoc's signature tower shield.",
+   "bestFor": "Best for Suamo: HP and damage reduction for a guardian who stands between you and harm.",
+   "desc": "Suamo’s great round sun shield, covered in gold leaf.",
    "pool": true,
    "icon": "wpn_sig_brannoc"
   },
@@ -16135,11 +15922,6 @@
    "hero": "hildergrant",
    "stage": "4-6",
    "story": "bonus_hildergrant"
-  },
-  {
-   "hero": "brannoc",
-   "stage": "5-3",
-   "story": "bonus_brannoc"
   }
  ],
  "recaps": [

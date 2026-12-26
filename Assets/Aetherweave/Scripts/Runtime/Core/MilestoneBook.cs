@@ -24,10 +24,6 @@ namespace Aetherweave
                 "Ember Draw's counter always crits.",
                 "+20% damage against bosses and lone enemies.",
                 "Thousand Ash Petals always leaves his chosen target at 3 Burn stacks." } } },
-            { "brannoc", new Entry { passive = "Honey Bread", text = new[] {
-                "Stonehide Slam gives him a shield worth 7% of his max HP.",
-                "Once a battle, the first ally to drop below 30% HP is healed 15%.",
-                "Mountain's Fall has a 50% chance to paralyze the target for 1 turn if it survives." } } },
             { "rowan", new Entry { passive = "The Flowers Talk Back", text = new[] {
                 "Glade Song also gives the back row 6 energy.",
                 "Allies in his row heal 3% max HP each turn.",

@@ -2106,7 +2106,6 @@ namespace Aetherweave
             var p = s.root.position;
             switch (s.c.id)
             {
-                case "brannoc": rate = 0.35f; mat = mSoftAdd; col = new Color(0.75f, 0.72f, 0.7f, 0.35f); off = new Vector3(2.6f, 3.0f, 0); vel = new Vector3(0.1f, 0.8f, 0); size = 1.1f; life = 4f; kind = 1; break;   // the oven chimney
                 case "lumen": rate = 0.9f; mat = mNote; col = new Color(1f, 0.85f, 0.4f, 1f); off = new Vector3(0, s.height * 0.75f, 0); vel = new Vector3(0, 0.6f, 0); size = 0.32f; life = 2.6f; kind = 1; break;
                 case "noct": rate = 1.2f; mat = mNote; col = new Color(0.75f, 0.55f, 1f, 1f); off = new Vector3(0, s.height * 0.7f, 0); vel = new Vector3(0, 0.45f, 0); size = 0.3f; life = 3f; kind = 1; break;
                 case "garrick": rate = 0.6f; mat = mGlint; col = new Color(1f, 0.6f, 0.2f, 1f); off = new Vector3(-0.6f, 1.1f, 0); vel = new Vector3(0, 1.6f, 0); size = 0.16f; life = 0.8f; kind = 3; break;
@@ -2478,7 +2477,6 @@ namespace Aetherweave
                 case "rowan": return new SpotDef(-12f, 0f, 2.8f, 0f, 1.0f);           // Linden in the garden
                 case "thane": return new SpotDef(13f, 0f, 6.2f, 180f, 0f);            // under the great tree; roots go deep
                 case "lumen": return new SpotDef(0f, 0f, -4.6f, 180f, 1f);            // performing at the fountain
-                case "brannoc": return new SpotDef(15.3f, 0f, -1.5f, -90f, 0.8f);     // by the oven
                 case "durgan": return new SpotDef(-13.6f, 0f, -11f, 90f, 1.4f);       // the training yard
                 case "bram": return new SpotDef(-10.4f, 0f, -11f, -90f, 1.4f);
                 case "garrick": return new SpotDef(-18.6f, 0f, 9.5f, 90f, 1f);        // mending the west wall
@@ -3433,7 +3431,6 @@ namespace Aetherweave
                       : s.c.id == "corin" && InCorinClinic(s.root.position) ? LodgeLines.CorinClinic
                       : s.c.id == "kesh" && InEastMarket(s.root.position) ? LodgeLines.KeshMarket
                       : s.c.id == "aurelian" && OnAurelianSteps(s.root.position) ? LodgeLines.AurelianSteps
-                      : s.c.id == "brannoc" && InBrannocBakery(s.root.position) ? LodgeLines.BrannocBakery
                       : s.c.id == "griff" && InGriffHome(s.root.position) ? LodgeLines.GriffHome
                       : s.c.id == "ishan" && OnStarPlatform(s.root.position) ? LodgeLines.IshanPlatform
                       : s.c.id == "elden" && InRingSchool(s.root.position) ? LodgeLines.EldenSchool

@@ -344,7 +344,7 @@ Check(T2.Count>0,"support/healer/guardian team fights");
   var seen=new HashSet<string>(); bool uniq=true; foreach(var ct in Citizens.All){ if(!seen.Add(ct.key)||!seen.Add("n:"+ct.name)) uniq=false; }
   Check(uniq && Citizens.Lines(Citizens.Get("soldier_puma"),false).Length>0,"citizen keys and names are unique and everyone has something to say"); }
 { // recorded voice lines: 13 clips per hero, and the text that plays each one
-  var awaiting=new HashSet<string>{"kemmet","tavi","renzo","hector","nilo","tzayul","breno","lanu","pizo","ollin","ari","xico","cuica","kusi"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
+  var awaiting=new HashSet<string>{"kemmet","tavi","renzo","hector","nilo","tzayul","breno","lanu","pizo","ollin","ari","xico","cuica","kusi","brannoc"}; // script written (Tools/voice/kemmet_lines.md), not recorded yet
   int missing=0; foreach(var id in CH.Keys) if(!awaiting.Contains(id) && !CH[id].unreleased && (string.IsNullOrEmpty(CH[id].formOf) || CH[id].adult)) foreach(var k in VoiceLines.Kinds) if(!System.IO.File.Exists("Assets/Aetherweave/Resources/"+VoiceLines.Path(id,k)+".mp3")) missing++;
   Check(CH.Count>=29 && missing==0 && VoiceLines.Kinds.Length==6,"every hero has his 6 recorded lines ("+CH.Count+" heroes, "+missing+" missing; awaiting recording: "+string.Join(", ",awaiting)+")");
   { int retired=0; foreach(var dir in System.IO.Directory.GetDirectories("Assets/Aetherweave/Resources/Voice/Lines")) foreach(var k in new[]{"morning","afternoon","evening","night","tap3","tap4","hit"}) if(System.IO.File.Exists(dir+"/"+System.IO.Path.GetFileName(dir)+"_"+k+".mp3")) retired++;
@@ -701,16 +701,15 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     var eg=new BattleEngine(st,tm,cfg,sd,Formation.ShieldWall); eg.NextWave(); foreach(var e in eg.enemies){ e.maxHp=e.hp=1e7f; } return eg; };
   Func<BattleEngine,string,BattleUnit> U=(eg,id)=>eg.heroes.Find(x=>x.hero.id==id);
   Func<List<BattleEvent>,string,bool> Has=(l,txt)=>l.Exists(x=>x.text==txt);
-  foreach(var id in new[]{"kael","brannoc","rowan","marrek","lucien","noct","ishan","griff","thane","lumen","garrick"}) Check(MilestoneBook.Of(id)!=null,id+" has his milestones in the book");
+  foreach(var id in new[]{"kael","rowan","marrek","lucien","noct","ishan","griff","thane","lumen","garrick"}) Check(MilestoneBook.Of(id)!=null,id+" has his milestones in the book");
   Check(Ascension.Milestones(4,4,5)==0 && Ascension.Milestones(4,4,6)==1 && Ascension.Milestones(4,5,0)==2,"4-star milestones open at rank 6 and on turning 5-star");
   // Kael
   var k1=B(new[]{"kael"},3,11); var ka=U(k1,"kael"); ka.maxHp=ka.hp=1e7f; ka.cooldown=0; k1.HeroAct(ka,ActionKind.Skill,null); bool kcrit=false;
   foreach(var en in k1.enemies){ var l=k1.EnemyAct(en); if(l.Exists(x=>x.type==BattleEventType.Damage&&x.source==ka&&x.crit)) kcrit=true; } Check(kcrit,"Kael r1: Ember Draw's counter crits");
   var k2=B(new[]{"kael"},3,12); var kb=U(k2,"kael"); kb.energy=cfg.ultimateCost; k2.HeroAct(kb,ActionKind.Ultimate,k2.enemies[0]); Check(k2.enemies.Exists(x=>x.burnStacks>=3),"Kael r3: his ultimate leaves its target at 3 Burn stacks");
   // Brannoc
-  var b1=B(new[]{"brannoc","durgan"},3,13); var br=U(b1,"brannoc"); br.cooldown=0; br.shield=0; b1.HeroAct(br,ActionKind.Skill,null); Check(br.shield>0,"Brannoc r1: Stonehide Slam shields him");
-  var dz=U(b1,"durgan"); dz.hp=dz.maxHp*0.35f; float b2before=dz.hp; foreach(var en in b1.enemies){ if(dz.HpRatio<0.3f) break; en.atk=dz.maxHp*0.5f; } int guard=0; while(dz.HpRatio>=0.3f && guard++<20){ var e0=b1.enemies[0]; e0.atk*=1.5f; b1.EnemyAct(e0); }
-  Check(dz.dead || dz.HpRatio>=0.2f,"Brannoc r2: Honey Bread heals the first ally to drop below 30%");
+  { var qs=B(new[]{"brannoc","durgan"},3,13); var su=U(qs,"brannoc"); var sd=U(qs,"durgan"); sd.hp=sd.maxHp*0.4f; sd.shield=0; su.shield=0; su.cooldown=0; qs.HeroAct(su,ActionKind.Skill,null); Check(sd.shield>0 && su.taunt>0,"Suamo: Gilded Vow shields the most hurt ally, and he draws the attacks"); }
+  Check(CH["brannoc"].displayName=="Suamo" && CH["brannoc"].rarity==4 && CH["brannoc"].element==Element.Tide && CH["brannoc"].Class==Role.Tank && MilestoneBook.Of("brannoc")==null,"Suamo has Brannoc's card: 4-star Tide Tank; Brannoc's milestones retired");
   // Linden
   var r1=B(new[]{"rowan","noct","lumen"},3,14); var li=U(r1,"rowan"); var bk=r1.heroes.Find(x=>x.backRow&&x!=li); if(bk!=null) bk.energy=0; li.cooldown=0; r1.HeroAct(li,ActionKind.Skill,null); Check(bk==null||bk.energy>=10f,"Linden r1: Glade Song gives the back row 10 energy");
   var hurt=r1.heroes.Find(x=>x.backRow==li.backRow&&x!=li)??li; hurt.hp=hurt.maxHp*0.5f; float hb=hurt.hp; r1.current=hurt; var ts=r1.HeroAct(hurt,ActionKind.Defend,null); Check(hurt.hp>hb,"Linden r2: allies in his row heal each turn");

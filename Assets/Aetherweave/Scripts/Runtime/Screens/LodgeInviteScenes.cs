@@ -1894,109 +1894,6 @@ namespace Aetherweave
                     "2>H:I'll use the door next time. Probably. Rule one: always smile.") },
             };
 
-            d["brannoc"] = new Dictionary<string, HangLine[]>
-            {
-                // Approved by the owner 20 Dec ("The north ring: lines for approval")
-                { "brannoc_bakery", Sc("brannoc",
-                    "~The street is still dark, but the bakery glows. Brannoc is up to his elbows in dough.",
-                    "H:Weaver! You came. Wash your hands. No, more. Grandmother would check.",
-                    "~He slaps a lump of dough in front of you. It is roughly the size of your head.",
-                    "N:Push with the heel of your hand. Fold. Turn. Again. It likes a rhythm.",
-                    "~You knead. He hums a low tune from the mountains, slightly off key.",
-                    "?He shapes your lump next to his. Yours is lopsided.|Mine looks terrible.|Mine has character.",
-                    "1>H:Mine looked like a rock my first year. Grandmother ate it anyway. Said it was the best rock she ever had.",
-                    "2>H:Ha! That's what Grandmother said about me.",
-                    "~The loaves go into the oven. The whole room fills with honey and smoke.",
-                    "N:When the bell rings, the neighbours come. Yours goes to the first child in line. That's the rule.",
-                    "H:Thank you for helping. It's good to bake for more than one.") },
-                { "tavern", Sc("brannoc",
-                    "~Brannoc ducks into the tavern carrying a covered basket that smells of warm honey.",
-                    "H:Fresh honey bread! Careful, it's hot. I asked Griff if I could bring it. He said yes before I finished asking.",
-                    "~He tears the loaf open. Steam rises. Three nearby tables go quiet and turn to look.",
-                    "H:Go on. Everyone gets a piece. I made too many on purpose.",
-                    "~He hands bread round the whole room before he takes any himself.",
-                    "N:My grandmother baked for the whole village. She said bread's the only thing that gets better when you share it.",
-                    "N:Gold gets less. Land gets less. Bread just makes more friends.",
-                    "~By the time he sits back down, half the tavern is eating his bread and smiling.",
-                    "E:Sorry. I meant it to be just us. The bread had other plans.",
-                    "H:Next time I'll bake two loaves. One for the room, one for you.") },
-                { "canoe", Sc("brannoc",
-                    "~Brannoc steps into the canoe very, very carefully. It settles alarmingly low. He freezes.",
-                    "E:I'm a mountain. Mountains don't float. I'll just... sit very still.",
-                    "~You paddle. He holds his breath for the first fifty strokes, then slowly relaxes.",
-                    "N:The mountain doesn't rush. Neither do I. But the lake... the lake is very rushing.",
-                    "~The chinampa fields rise ahead, and his face lights up.",
-                    "U:Is that wheat? No, maize! And squash! Look at the size of that squash!",
-                    "H:We could bake with all of this. Squash bread. Maize cakes. Oh, I could feed the whole palace for a month.",
-                    "N:Up in the mountains, nothing grew easily. Every seed was a fight. This place just... gives.",
-                    "~He watches the farmers with quiet respect.",
-                    "H:I'm going to bake them something. For all this. A thank-you loaf. Can we come back next week to deliver it?") },
-                { "ball", Sc("brannoc",
-                    "~Brannoc stands at one end of the court looking deeply uncertain.",
-                    "C:I'm a shield. Shields don't hit. They stand.",
-                    "~You send the ball at him. It bounces off his broad chest and rolls gently back to you.",
-                    "H:Oh! I see. I'm the wall.",
-                    "~For the rest of the game, you play the ball off Brannoc like a living wall. He beams every time it bounces back.",
-                    "H:I'll hold the line. You hold the ball.",
-                    "~At last you angle a shot off his shoulder, up the slope, and straight through the stone ring.",
-                    "U:We did it! Teamwork! I didn't move at all and we still did it!",
-                    "N:That's what I always say. A shield's only good if someone's standing behind it doing something clever.",
-                    "H:Big shield, bigger hugs. Come here. Ask anyone.") },
-                { "stars", Sc("brannoc",
-                    "~Brannoc climbs the lookout stairs carrying a basket of warm rolls and a heavy blanket.",
-                    "H:The oven stays warm all night. I brought some of it with me.",
-                    "~He wraps the blanket round both your shoulders and hands you a roll. It's still steaming.",
-                    "N:In the mountains, the stars are so close you feel you could pick them. Here they're further. Softer.",
-                    "N:My grandmother said every star is a hearth fire, somewhere far away. Someone up there baking bread for someone they love.",
-                    "S:When I left home, I used to look up and think, at least someone's baking somewhere. Even if it's not for me.",
-                    "~He's quiet for a while, eating his roll slowly.",
-                    "N:Then I came here. Now I bake for all of you. And sometimes, I think, maybe the stars are looking down at my oven.",
-                    "H:That's a nice thought, isn't it? Being someone's star.",
-                    "H:Here. Have another roll. You're shivering. I made too many on purpose.") },
-                { "bath", Sc("brannoc",
-                    "~Brannoc lowers himself into the pool and the water rises to the very lip. He looks apologetic.",
-                    "E:Sorry. I'll take up less room. Somehow.",
-                    "~He sits very still, the steam rising around his shoulders, and lets out a long, slow breath.",
-                    "N:My hands still ache from the chain sometimes. Aldent made me hold the shield wall for him. Every day. Every battle.",
-                    "S:I held it against people who just wanted to go home. Farmers. Families. I'm a shield. I was made to protect. He made me the thing they needed protecting from.",
-                    "~He looks down at his huge hands in the water.",
-                    "S:Some nights I bake until dawn. Just to make something good with these hands. To prove they still can.",
-                    "N:You never once looked at me like I was dangerous. Even right after. You just asked if I was hungry.",
-                    "H:I was. I was very hungry. Nobody had asked in months.",
-                    "N:That's when I knew I'd be alright. When somebody cared if the shield was hungry.",
-                    "H:Thank you for that, Weaver. I'll bake you something special tomorrow. Something with extra honey.") },
-                { "room", Sc("brannoc",
-                    "~Brannoc has to turn sideways to fit through your door. He's carrying a basket of warm honey rolls in one hand and a blank book in the other, held like it might bite.",
-                    "H:Rolls first. Always rolls first. Then the hard part.",
-                    "~He sets the rolls on your desk, sits on your floor because no chair will hold him, and turns the blank book over and over in his huge hands.",
-                    "E:I have to ask you something. It's embarrassing. Mountains don't get embarrassed, but I am.",
-                    "S:I can't read, Weaver. Or write. Nobody in my village could, except the priest. My grandmother couldn't either.",
-                    "N:She kept every recipe in her head. Forty years of bread. Honey loaves, mountain rye, the festival braid. She taught me with her hands, not with words.",
-                    "~He opens the book. The pages are empty and white.",
-                    "D:When Aldent had me on the chain, I forgot things. Whole months. Faces. I'd wake up and couldn't remember how many honey spoons went in the festival braid.",
-                    "S:It came back. Most of it. But now I'm scared, Weaver. Every recipe I forget is a piece of her I lose. And there's nowhere else they're kept. Just me.",
-                    "D:If something happens to me in a battle, they're gone. All of them. Forty years of her.",
-                    "~He holds the blank book out toward you.",
-                    "N:So I bought this. At Jasper's stall. He said I needed a scribe. I said I needed a friend.",
-                    "?How do you save Brannoc's grandmother's recipes?|Write them down for him|Teach him to write them himself",
-                    "1>~You take a pen and open the book. He recites, eyes half closed, and you write: honey loaf, mountain rye, the festival braid, every spoon and pinch and \"until it smells right\".",
-                    "1>H:Three spoons of honey. No. Four. Grandmother always said three and put in four.",
-                    "1>~By midnight you've filled eleven pages. He can't read a word of them, but he runs one huge finger down the lines as if he can.",
-                    "1>D:They're safe. Somewhere outside my head. Somewhere that isn't the chain.",
-                    "2>~You turn to the first page and write one letter, large and clear. Then you put the pen in his hand.",
-                    "2>U:Me? ...These hands? They're for shields. And dough.",
-                    "2>~The pen looks like a twig in his fist. His first letter is enormous and shaky and goes off the edge of the page. He tries again. And again.",
-                    "2>~By midnight he has written one word, slowly, every letter a fight. It isn't a recipe. It's her name.",
-                    "2>D:That's her. That's my grandmother's name. I wrote it. I've never written anything.",
-                    "2>H:Tomorrow, the honey loaf. Four spoons, not three. It'll take me a month. I don't care.",
-                    "~He closes the book very gently and holds it against his chest.",
-                    "N:You put me back together after the chain, Weaver. Not with magic. With bread and questions and just... staying.",
-                    "N:And now she's not only in my head. She's here. Because of you.",
-                    "~His voice catches. He looks down at the floor.",
-                    "E:I'm a mountain. Mountains don't cry. I don't know what this is.",
-                    "~He opens his huge arms, slowly, asking.",
-                    "H:Big shield, bigger hugs. You know the rule. Then eat a roll while they're warm.") },
-            };
 
             d["thane"] = new Dictionary<string, HangLine[]>
             {
@@ -4381,7 +4278,6 @@ namespace Aetherweave
                 case "ishan/bath": case "ishan/room": return "3-6";
                 case "griff/bath": case "griff/room": return "3-3";
                 case "marrek/bath": case "marrek/room": return "4-3";
-                case "brannoc/bath": case "brannoc/room": return "5-3";
                 case "reyn/canoe": case "reyn/room": return "1-2";
                 // owner, 25 Dec: Aurelian's stargazing (Tezca in exile) waits for Act 2; his room (Tezca crowned) for the end of Act 2
                 case "aurelian/stars": return Game.DB != null ? Game.DB.act2StartsAfter : null;
@@ -4392,6 +4288,6 @@ namespace Aetherweave
 
         /// <summary>Heroes whose invitation scenes the owner has approved.</summary>
         /// (A plain list, not a static field read in an initializer: those run in no fixed order across files.)
-        static string[] ApprovedHeroes { get { return new[] { "tezca", "toma", "kael", "rowan", "pip", "bartholomew", "elden", "durgan", "hildergrant", "caelum", "aurelian", "vesper", "lucien", "noct", "ishan", "griff", "marrek", "brannoc", "thane", "lumen", "garrick", "reyn", "kesh", "bram", "hector", "finn", "jasper", "ozric", "corin", "tzayul", "tavi", "renzo", "nilo", "breno", "lanu", "pizo", "kemmet", "xico", "ari", "cuica" }; } }   // batches 1 to 7, approved 20 Dec 2026; Tzayul's first scene 23 Dec
+        static string[] ApprovedHeroes { get { return new[] { "tezca", "toma", "kael", "rowan", "pip", "bartholomew", "elden", "durgan", "hildergrant", "caelum", "aurelian", "vesper", "lucien", "noct", "ishan", "griff", "marrek", "thane", "lumen", "garrick", "reyn", "kesh", "bram", "hector", "finn", "jasper", "ozric", "corin", "tzayul", "tavi", "renzo", "nilo", "breno", "lanu", "pizo", "kemmet", "xico", "ari", "cuica" }; } }   // batches 1 to 7, approved 20 Dec 2026; Tzayul's first scene 23 Dec
     }
 }

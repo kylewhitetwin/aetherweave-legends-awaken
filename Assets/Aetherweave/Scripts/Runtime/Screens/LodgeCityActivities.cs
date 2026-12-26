@@ -82,7 +82,6 @@ namespace Aetherweave
             if (id == "ozric" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-56.4f, 0f, -77.6f, 180f, 0.4f ); return true; }
             if (id == "toma" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-96.4f, 0f, -34.2f, 0f, 0.4f ); return true; }
             // Brannoc bakes at dawn (5:00 to 6:59); Griff cooks his stew at home (15:00 to 16:59); Ishan on his star platform (21:00 to 22:59)
-            if (id == "brannoc" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-43f, 0f, 163.5f - NorthCut, 180f, 0.4f); return true; }
             if (id == "griff" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-15.4f, 0f, 164f - NorthCut, 90f, 0.4f); return true; }
             if (id == "ishan" && HeroCityHours.IsOut(id)) { sp = new SpotDef(78.6f, 2.4f, 164.8f - NorthCut, 0f, 0.3f); return true; }
             // Bartholomew in his workshop in the quiet morning and the evening; Lucien on his moon terrace at night

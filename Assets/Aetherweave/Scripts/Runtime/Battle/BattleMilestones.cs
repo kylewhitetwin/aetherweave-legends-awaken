@@ -184,7 +184,6 @@ namespace Aetherweave
             if (M(u, "vesper", 1)) { u.shade = true; Pop(u, "Shade Step", ev); }
             if (M(u, "kemmet", 1) && target != null && !target.dead && !queue.Contains(target)) target.delayNext = true;   // still to act this round: the Slow already sent it last
             var hit0 = target != null && !target.dead && !target.isHero ? target : hitLog.Count > 0 ? hitLog[0] : null;
-            if (M(u, "brannoc", 1)) AddShield(u, u, u.maxHp * 0.07f, ev, u.hero.skill.effect);   // 3-star level (23 Dec; was 10%)
             if (M(u, "rowan", 1)) foreach (var a in Allies(u)) if (a.backRow) GainEnergy(a, 6f);   // 3-star level (23 Dec; was 10)
             if (M(u, "marrek", 1) && hit0 != null && !hit0.dead)
             {
@@ -260,7 +259,6 @@ namespace Aetherweave
             if (M(u, "tezca_prince", 3)) foreach (var a in Allies(u)) AddBuff(a, StatKind.SPD, 0.1f, ev, 2);   // Morning Rally: +10% SPD
             var first = hitLog.Count > 0 ? hitLog[0] : null;
             if (M(u, "kael", 3) && first != null && !first.dead) while (first.burnStacks < 3) { int b0 = first.burnStacks; Burn(u, first, ev); if (first.burnStacks == b0) break; }
-            if (M(u, "brannoc", 3) && first != null && !first.dead && rng.NextDouble() < 0.5) Paralyze(u, first, ev, 1);   // 50% as a 3-star (23 Dec; was sure)
             if (M(u, "rowan", 3) || M(u, "corin", 3)) LiftSeals(u, ev);   // Linden's Bloom, Corin's Kindled Mercy
             if (M(u, "marrek", 3))
                 foreach (var f in Foes(u)) { if (queue.Remove(f)) queue.Add(f); else f.delayNext = true; }   // every enemy's turn pushed back
@@ -474,12 +472,6 @@ namespace Aetherweave
                 t.halfMarked = true;
                 foreach (var k in heroes)
                     if (!k.dead && M(k, "kemmet", 2)) { GainEnergy(k, 15f); Pop(k, MilestoneBook.Of("kemmet").passive, ev); }
-            }
-            if (t.isHero && t.HpRatio < 0.3f)
-            {
-                // Brannoc's Honey Bread: once a battle, the first ally to drop below 30% HP is healed 15% (3-star level, 23 Dec; was 20%)
-                var br = heroes.Find(h => !h.dead && M(h, "brannoc", 2));
-                if (br != null && onceDone.Add("honey")) { Heal(br, t, t.maxHp * 0.15f, ev, null); Pop(br, MilestoneBook.Of("brannoc").passive, ev); }
             }
             if (t.isHero && !a.isHero && !a.dead && M(t, "hector", 2) && onceDone.Add("hector#" + heroes.IndexOf(t)))
             {

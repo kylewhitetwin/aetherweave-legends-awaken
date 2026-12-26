@@ -99,7 +99,6 @@ namespace Aetherweave
             { "aurelian", new[] { "Too slow, Weaver.", "Hm. Lucky.", "Of course I won. Don't tell Durgan it was easy.", "...Again. We go again." } },
             { "vesper", new[] { "You weren't watching. I was.", "Huh. Didn't see that coming.", "Quiet win. My favourite kind.", "You're better than you look. Good." } },
             { "kael", new[] { "Too wide. Keep your hips square.", "Bien. That's how it's done.", "Good match. Supper's at ten, if you want a rematch first.", "Well played. I'll practise. You'll regret it." } },
-            { "brannoc", new[] { "Oops! Sorry. Not sorry. Point!", "Good one! Grandmother would cheer.", "I won! Honey bread for everyone!", "You won! Come here, that deserves a hug." } },
             { "rowan", new[] { "Oh! It went where I wanted. That never happens.", "Nicely done. The ball likes you.", "I won? Thane will never believe it.", "That was fun. Can we just keep playing?" } },
             { "marrek", new[] { "Mine. Put it in the ledger.", "Hm. A loss, on paper.", "Profit. Good game.", "Fair trade. I'll win it back." } },
             { "lucien", new[] { "Forgive me. That was rather good.", "Splendid strike, Weaver!", "A gracious match. You honour the court.", "I bow to the better player." } },
@@ -189,7 +188,6 @@ namespace Aetherweave
             { "aurelian", new[] { L(Emotion.Surprised, "Warm water. Strange. The sea was never warm."), L(Emotion.Happy, "Durgan isn't here, so I win the breath-holding by default.") } },
             { "vesper", new[] { L(Emotion.Neutral, "I check the doors here too. Old habit. They're very good doors."), L(Emotion.Neutral, "Steam's like a shadow you can sit in. I don't hate it.") } },
             { "kael", new[] { L(Emotion.Neutral, "Hot bath, cold water after. In Seville we'd call that a good afternoon."), L(Emotion.Serious, "Quiet, please. I'm practising doing nothing.") } },
-            { "brannoc", new[] { L(Emotion.Happy, "Flour gets everywhere. Everywhere, Weaver. The bath gets it all back out."), L(Emotion.Happy, "I brought honey bread for the attendants. They let me stay longer now.") } },
             { "rowan", new[] { L(Emotion.Happy, "I bring the bathhouse chamomile. They put it in the steam. Everyone gets sleepy."), L(Emotion.Neutral, "Thane taught me: warm roots grow better. I think that's true of people too.") } },
             { "marrek", new[] { L(Emotion.Neutral, "Clean fur, clean ledger. Same feeling."), L(Emotion.Happy, "The attendant tried to charge me twice. I respect her.") } },
             { "lucien", new[] { L(Emotion.Embarrassed, "I bowed to the attendant. She bowed back. We may be here a while."), L(Emotion.Serious, "A knight keeps clean in body and in heart. The body is the easy part.") } },
@@ -247,12 +245,6 @@ namespace Aetherweave
         };
 
         // the north ring, approved by the owner 20 Dec ("The north ring: lines for approval")
-        [NoAutoStaticsCleanup] public static readonly Line[] BrannocBakery =
-        {
-            L(Emotion.Happy, "First loaves are always for the neighbours. Second are for the Lodge. Third are for me."),
-            L(Emotion.Happy, "Grandmother said: knead it like it owes you money, then thank it. I still do both."),
-            L(Emotion.Serious, "Mind the oven, Weaver. It bites. Like her."),
-        };
         [NoAutoStaticsCleanup] public static readonly Line[] GriffHome =
         {
             L(Emotion.Happy, "Stew's been going since noon. It's not ready. It's never ready. That's the secret."),
@@ -399,9 +391,6 @@ namespace Aetherweave
             { "lumen", new[] {
                 new[] { L(Emotion.Happy, "A crowd of six! My biggest audience before noon all week!"), L(Emotion.Embarrassed, "Request a song! Any song! …Not that one, I don't know that one.") },
                 new[] { L(Emotion.Happy, "The crickets keep perfect time. I'm just the harmony."), L(Emotion.Surprised, "Shh, they're about to start the second verse.") } } },
-            { "brannoc", new[] {
-                new[] { L(Emotion.Happy, "Honey bread in ten minutes. You'll smell it before you see it."), L(Emotion.Serious, "A shield holds a wall. Bread holds a family. Both matter.") },
-                new[] { L(Emotion.Happy, "The oven stays warm all night. So do I, sitting here."), L(Emotion.Happy, "Take a roll for later. Go on. I made too many on purpose.") } } },
             { "durgan", new[] {
                 new[] { L(Emotion.Angry, "Bram! Again! I wasn't ready that time! HA!"), L(Emotion.Happy, "Want a go, Weaver? I'll go easy. Mostly.") },
                 new[] { L(Emotion.Happy, "Best of nine. Then best of nineteen."), L(Emotion.Happy, "Losing is just winning that hasn't happened yet!") } } },
