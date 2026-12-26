@@ -337,7 +337,14 @@ namespace Aetherweave
         public static Line[] For(string id, bool night)
         {
             Line[][] v;
-            return All.TryGetValue(id, out v) || All.TryGetValue(Game.Card(id), out v) ? v[night ? 1 : 0] : null;
+            if (!(All.TryGetValue(id, out v) || All.TryGetValue(Game.Card(id), out v))) return null;
+            var l = v[night ? 1 : 0];
+            // owner, 26 Dec: Bram and Durgan first meet at the Tlaxcatlan feast; until then neither names the other
+            string hero = Game.Card(id), other = hero == "bram" ? "Durgan" : hero == "durgan" ? "Bram" : null;
+            if (other == null || Game.Save == null || Game.Save.cleared.Contains(LodgeCityScreen.TlaxcatlanFeast)) return l;
+            var keep = new List<Line>();
+            foreach (var x in l) if (x.text.IndexOf(other, System.StringComparison.Ordinal) < 0) keep.Add(x);
+            return keep.Count > 0 ? keep.ToArray() : null;
         }
 
         // id -> { day lines, night lines }

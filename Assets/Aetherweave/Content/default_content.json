@@ -9983,12 +9983,12 @@
     {
      "kind": "Say",
      "speaker": "bram",
-     "text": "In the Pit, I fought for a crowd. Here, I fight for something better."
+     "text": "In the Pit, I fight for a crowd. Out here, I fight for something better."
     },
     {
      "kind": "Say",
      "speaker": "bram",
-     "text": "Still miss the roar, though. Wanna spar? I'll go easy."
+     "text": "Still, I miss the roar when I'm away. Wanna spar? I'll go easy."
     },
     {
      "kind": "Choice",
@@ -10032,12 +10032,12 @@
     {
      "kind": "Say",
      "speaker": "bram",
-     "text": "Won this my first summer. Lost it to nobody. Retired with it."
+     "text": "Won this my first summer. Haven't lost it since."
     },
     {
      "kind": "Say",
      "speaker": "bram",
-     "text": "Thing is... the Pit felt lonely, even with a crowd."
+     "text": "Thing is... the Pit feels lonely, even with a crowd."
     },
     {
      "kind": "Choice",
@@ -10049,8 +10049,8 @@
        "reply": "Yeah. I noticed. Feels good. Better than winning."
       },
       {
-       "text": "Why did you retire?",
-       "reply": "Got tired of fighting for gold. Wanted to fight for someone."
+       "text": "Why keep fighting?",
+       "reply": "The gold, at first. Now it's so the city has someone to cheer for."
       }
      ]
     },
@@ -10070,7 +10070,7 @@
    "id": "bram_ep3",
    "owner": "bram",
    "episode": 2,
-   "title": "Stampede",
+   "title": "Corner Partner",
    "background": "dusk",
    "lines": [
     {
@@ -10095,7 +10095,7 @@
      "choices": [
       {
        "text": "I'll always be in your corner.",
-       "reply": "...Ha. Don't make a bull cry, Weaver. It's undignified."
+       "reply": "...Ha. Don't make an alligator cry, Weaver. It's undignified."
       },
       {
        "text": "You watch mine too.",

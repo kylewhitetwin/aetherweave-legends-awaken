@@ -35,7 +35,7 @@ namespace Aetherweave
                 "1>U:You really don't let anything go, do you?",
                 "2>~You take one more round. He goes easy on you, and you both know it, and neither of you says so.",
                 "2>~When it's done, he sits back down and rests his hand on his shoulder for a long while.",
-                "S:The market. The day the beasts came. A tapir came through the stalls, mad with fear, straight at Pip.",
+                "S:It was already bad from the Pit. Then the day the beasts came, a tapir came through the stalls, mad with fear, straight at Pip.",
                 "S:I got in the way. It hit me instead of him. Pip doesn't know. Don't tell him. He'd make it his fault.",
                 "N:That's why I train out here at dawn. Nobody watches. Nobody sees the arm doesn't go all the way up.",
                 "~He rolls the shoulder, slowly, and winces.",
@@ -2135,7 +2135,7 @@ namespace Aetherweave
                 { "tavern", Sc("garrick",
                     "~Garrick arrives still wearing his forge apron, soot on his muzzle, humming.",
                     "H:Sorry. Came straight from the anvil. The bronze wasn't finished talking.",
-                    "~Nsaku brings roast pork and flatbread. Garrick eats like a man who's been swinging a hammer all day, which he has.",
+                    "~Nsaku brings roast turkey and flatbread. Garrick eats like a man who's been swinging a hammer all day, which he has.",
                     "N:Heat, pressure, patience. That's how bronze learns. Same goes for a good roast.",
                     "A:Not that the bronze is learning anything worth knowing. Palace steward came by today. Wants forty cooking pots for the harvest festival. Forty pots.",
                     "A:Beasts at the jungle's edge, a market half burned, and the Great Chief wants pots.",
@@ -2537,7 +2537,7 @@ namespace Aetherweave
                 { "bram_yard#2", Sc("bram", BramYard("N:No more title bouts. Now I train for the city. Every block you learn is one more wall between the beasts and the market.")) },
                 { "tavern", Sc("bram",
                     "~Bram drags two benches together so he fits, and orders \"one of everything\" before you've sat down.",
-                    "H:Fighters eat! Three summers undefeated, and every one of them built on Nsaku's pork.",
+                    "H:Fighters eat! Three summers undefeated, and every one of them built on Nsaku's turkey.",
                     "~The food arrives in a mountain. Bram slides the best half of it over to you.",
                     "N:Eat up, Weaver. You fight with your head. Head needs fuel too.",
                     "~Halfway through, Durgan shouts a challenge from across the room. Bram grins without looking round.",
@@ -2547,7 +2547,7 @@ namespace Aetherweave
                     "S:You know what I like about you? You never ask me who I've beaten. Everybody asks that.",
                     "H:You ask if I've eaten. Better question. The answer's always \"not enough\".",
                     "~He clears the plates to one end of the table, plants his elbow in the middle, and opens his enormous hand.",
-                    "H:Right. Dessert. Arm-wrestle me. Loser pays for the pork.",
+                    "H:Right. Dessert. Arm-wrestle me. Loser pays for the turkey.",
                     "~The whole tavern turns round. Durgan stops sulking. Nsaku leans on the bar. Somebody starts taking bets.",
                     "H:Don't worry. I'll use my right. My left's... resting. Ready? Go!",
                     "~You grip. It's like taking hold of a warm tree trunk. He doesn't even lean. He just smiles at you, very patiently, while you strain with everything you've got.",
@@ -2617,7 +2617,7 @@ namespace Aetherweave
                     "~But he isn't grinning. He's rubbing his left shoulder, the way he did in the bathhouse when he thought you weren't looking.",
                     "S:You know about this. You're the only one who does. It's worse. Since the market. Since the beasts. I can't lift my arm past here some mornings.",
                     "S:The Tidebreaker fights left-handed. He'll find it in the first round. Everybody will see.",
-                    "N:Ma came by yesterday. First time she's ever come to the lodge. She'd heard about the bout.",
+                    "N:Ma came by yesterday. First time she's ever come to the palace. She'd heard about the bout.",
                     "D:She said, \"If it's your last one, I'll come and watch.\" Ma's never watched. Not once. Not in three summers.",
                     "~He turns the scroll over and over in his big hands.",
                     "N:So here it is. I fight, and maybe I lose in front of the whole city, in front of Ma, the first time she ever watches. Or I hang up the gauntlets. Undefeated forever. And she never sees me fight at all.",
@@ -2634,10 +2634,8 @@ namespace Aetherweave
                     "2>H:I'll tell her tomorrow. She'll cry. Then she'll feed me. That's how Ma does feelings.",
                     "2>S:And the belts... she can stop polishing them. I'll hang them in the tavern. Nsaku's been asking for years.",
                     "~He lies back on your floor, staring at the ceiling, arms behind his head.",
-                    "N:Before the beasts came out of the jungle, before you, I thought the Pit was the most important thing I'd ever do.",
-                    "S:Now I fight for the city. For the market, for Ma's squash, for Pip and Linden. For you. The belts were fun. But this means something.",
                     "E:That's a lot of feelings for an alligator. We're supposed to be cold-blooded.",
-                    "H:Three summers undefeated. Wanna make it a lifetime with me? Partners. You and me. Nobody beats that team.") },
+                    "H:Three summers undefeated. Wanna make it four with me? Partners. Nobody beats that team.") },
             };
 
             d["hector"] = new Dictionary<string, HangLine[]>
@@ -4283,7 +4281,7 @@ namespace Aetherweave
                 // owner, 24 Dec: Pip meets Bartholomew only when he is freed, so the Pip scenes that speak of him wait too
                 case "pip/pip_loft": case "pip/tavern": case "pip/stars": case "pip/fav_pip": return BartholomewFreed;
                 // owner, 24 Dec: Bram and Durgan first meet at the Tlaxcatlan feast; scenes that mention their rivalry wait for it
-                case "durgan/tavern": case "durgan/stars": case "durgan/bath": case "durgan/room": case "bram/tavern": return TlaxcatlanFeast;
+                case "durgan/tavern": case "durgan/stars": case "durgan/bath": case "durgan/room": case "bram/tavern": case "bram/bram_yard": case "bram/bath": return TlaxcatlanFeast;
                 // the new campaign (25 Dec): Hildergrant joins the road at 2-5 and Marrek at 6-18; Lucien, Ishan and Nsaku were
                 // freed bosses of the old campaign and aren't bound in the new one, so their scenes that speak of it wait for a lore review
                 case "hildergrant/room": return "2-5";

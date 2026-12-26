@@ -121,9 +121,17 @@ def main():
     if b:
         P("### Lodge outings and visits")
         P("")
-        for m in re.finditer(r'\{\s*"(\w+)"\s*,\s*Sc\(\s*"\w+"', b):
+        for m in re.finditer(r'\{\s*"([\w#]+)"\s*,\s*Sc\(\s*"\w+"', b):
             sc = block_after(b, m.start())
             ls = strings(sc)[2:]
+            hm = re.search(r'Sc\(\s*"\w+"\s*,\s*(\w+)\(', sc)
+            if hm:   # a scene built by a helper (e.g. BramYard(extra)): its lines, then the extra line
+                fm = re.search(r'static string\[\] %s\(' % hm.group(1), inv)
+                body = ""
+                if fm:
+                    pe = fm.end() - 1 + len(block_after(inv, fm.end() - 1))
+                    body = block_after(inv, pe)
+                ls = strings(body) + ls
             P("**%s**" % m.group(1).replace("_", " ").capitalize())
             P("")
             for l in scene_lines(ls, name, names):
@@ -147,6 +155,15 @@ def main():
         P("### Lodge: things he says around the city")
         P("")
         for s in strings(block_after(ll, allpos + m.start()))[1:]:
+            P("- " + s)
+        P("")
+
+    for m in re.finditer(r'public static readonly Line\[\] (\w+)\s*=', ll):
+        if not m.group(1).lower().startswith(hid[:4]): continue
+        words = re.sub(r"([A-Z])", r" \1", m.group(1)).split()
+        P("### Lodge: at his home (%s)" % " ".join(words[1:]).lower())
+        P("")
+        for s in strings(block_after(ll, m.end())):
             P("- " + s)
         P("")
 
