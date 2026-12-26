@@ -1081,6 +1081,8 @@ namespace Aetherweave
             var row = ProfilePair(p);
             var basics = ProfileCard(row, "Basics");
             ProfileLine(basics, "Species", pr != null ? pr.species : "Unknown");
+            var say = HeroProfiles.Pronounce(c.id);   // owner, 26 Dec: how to say a Nahuatl name, always shown
+            if (say != null) ProfileLine(basics, "Say it", say);
             if (h == null)
             {
                 ProfileLock(basics, "Recruit " + c.ShortName + " to learn more");

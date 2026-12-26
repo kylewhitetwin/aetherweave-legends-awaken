@@ -29,6 +29,31 @@ namespace Aetherweave
 
         static partial void PxProfile(string id, ref Profile p);
 
+        /// <summary>
+        /// How to say a hero's Nahuatl name (owner, 26 Dec), shown under Species on the Profile tab from the start. Stressed
+        /// syllables in capitals; in Nahuatl x sounds "sh", z sounds "s" and tl is one sound, as in "atlas".
+        /// </summary>
+        [NoAutoStaticsCleanup] static readonly Dictionary<string, string> SayIt = new Dictionary<string, string>
+        {
+            { "tezca", "Tezca: TESS-kah" },
+            { "hector", "Cuetlachtli: kweh-TLAHCH-tlee (wolf). He goes by Tlachi: TLAH-chee. Tepan: TEH-pahn (on the wall)" },
+            { "pip", "Tochin: TOH-cheen (rabbit). Meztli: MESS-tlee (moon)" },
+            { "rowan", "Mazātl: mah-SAH-tl (deer). Pahtli: PAH-tlee (medicine)" },
+            { "ollin", "Ollin: OH-leen" },
+            { "griff", "Tlecuil: TLEH-kweel" },
+            { "tzayul", "Tzayul: TSAH-yool" },
+            { "xico", "Xico: SHEE-koh" },
+            { "cuica", "Cuica: KWEE-kah" },
+        };
+
+        /// <summary>The pronunciation guide for a hero's Nahuatl name, or null.</summary>
+        public static string Pronounce(string id)
+        {
+            string s = null;
+            if (id != null && !SayIt.TryGetValue(id, out s)) SayIt.TryGetValue(Game.Card(id), out s);
+            return s;
+        }
+
         /// <summary>A copy of a profile, for a later form that changes only a few lines.</summary>
         public static Profile Copy(Profile b)
         {
