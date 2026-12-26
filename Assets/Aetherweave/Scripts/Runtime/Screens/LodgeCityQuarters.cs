@@ -1348,8 +1348,8 @@ namespace Aetherweave
                 recipe.transform.localPosition = new Vector3(0.4f, 1.55f, d - t - 0.02f); recipe.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
                 // approved 20 Dec ("The north ring: lines for approval")
                 s.LookAt("Look at the oven", hs.TransformPoint(new Vector3(hw - t - 1.1f, 0f, d - t - 2.5f)), "A domed clay oven, glowing at the mouth. The bricks round the door are black from years of bread.");
-                s.LookAt("Look at the loaves", hs.TransformPoint(new Vector3(-hw + t + 1.2f, 0f, 1.9f)), "Loaves cooling on a rack, each scored with a little bear paw.");
-                s.LookAt("Look at the recipes", hs.TransformPoint(new Vector3(0.4f, 0f, d - t - 1.0f)), "His grandmother's recipes, written large and stained with honey. One just says MORE BUTTER.");
+                s.LookAt("Look at the loaves", hs.TransformPoint(new Vector3(-hw + t + 1.2f, 0f, 1.9f)), "Loaves cooling on a rack, each neatly scored across the top.");
+                s.LookAt("Look at the recipes", hs.TransformPoint(new Vector3(0.4f, 0f, d - t - 1.0f)), "The baker's grandmother's recipes, written large and stained with honey. One just says MORE BUTTER.");
             }
 
             public static void Griff(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)
