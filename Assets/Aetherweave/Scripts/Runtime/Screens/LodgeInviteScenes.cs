@@ -1205,8 +1205,8 @@ namespace Aetherweave
                     "N:Six more. I'll get them all into walls. Then this whole city's holding them up.",
                     "~When you leave, Durgan is back under a block, singing something loud and wrong, and the masons are pretending to hate it.") },
                 { "tavern", Sc("durgan",
-                    "~Durgan kicks the tavern door open, laughing, and the whole room cheers like it's been waiting for him.",
-                    "H:GRIFF! Two roasts! The big ones! The Weaver's eating with me today!",
+                    "~Durgan shoulders through the tavern curtain, laughing, and the whole room cheers like it's been waiting for him.",
+                    "H:KEEPER! Two roasts! The big ones! The Weaver's eating with me today!",
                     "~Two roasts arrive, each the size of a shield. Durgan saws his in half and drops one piece onto your plate.",
                     "H:Eat. You look thin. Here, have half of mine as well.",
                     "~You now have one and a half roasts. He looks extremely pleased with himself.",
@@ -1232,7 +1232,7 @@ namespace Aetherweave
                     "A:Right. You and me, ball. Let's go.",
                     "~He hits it with his hip. It flies up the wall, over the ring, over the far wall, and out of the court entirely.",
                     "U:...Where'd it go?",
-                    "~Somewhere outside, a goat bleats in alarm.",
+                    "~Somewhere outside, a turkey gobbles in alarm.",
                     "H:HA! That counts as more than through! That's like through but twice!",
                     "~You fetch the ball. He tries again, softer. It goes through a different wall's window.",
                     "E:I'm good at hitting things hard. I'm learning \"soft\" from Mazātl. Slowly.",
@@ -1262,7 +1262,7 @@ namespace Aetherweave
                     "E:Don't tell Bram I said something soft. He'll never let me live it down.",
                     "H:...Alright. Enough of that. Want to see how long I can hold my breath? HA!") },
                 { "room", Sc("durgan",
-                    "~Durgan doesn't knock. He kicks the door gently, because his arms are full: a small cask, and a sack that clinks.",
+                    "~Durgan doesn't knock. He shoulders the curtain aside, because his arms are full: a big clay jar, and a sack that clinks.",
                     "H:Weaver! Clear the desk. All of it. I need room for eight.",
                     "~He unpacks the sack: seven wooden mugs, worn and dented, each carved with a different name. He sets them in a row on your desk, then an eighth: his own.",
                     "N:My war-band. Seven of them. I carried their mugs through the portal in that sack. Never unpacked it. Not once.",
@@ -1271,16 +1271,16 @@ namespace Aetherweave
                     "S:One bad winter. Snow up to the rafters. Fever went through the camp. I was the only one it didn't take.",
                     "S:At the burning, I laughed. The whole time. Everyone thought I'd gone mad. I just couldn't stop. If I'd stopped laughing, I'd have stopped everything.",
                     "D:We never drank them home. That's the custom. You fill every mug and drink the dead to the Feast Table. I never did it. I couldn't sit at a table with seven empty seats.",
-                    "~He opens the cask and fills all eight mugs, slowly, carefully, not spilling a drop.",
+                    "~He unstops the jar and fills all eight mugs, slowly, carefully, not spilling a drop.",
                     "N:I can now. Because the table's not empty anymore. Bram. Kael. The little ones. You.",
                     "S:So tonight I'm drinking them home. Properly. And I want you there. You're my war-band now. They'd want to meet you.",
                     "~He sets a ninth cup in front of you, a plain one, and fills it.",
                     "N:There are two ways to do this. My people's way, loud enough to wake the dead. Or quiet. Ragna always said I should try quiet once.",
                     "?How do you drink Durgan's war-band home?|Loud, his people's way|Quiet, for once",
                     "1>~He grins, raises his mug, and roars. Each name, one after another, loud enough to rattle your window: Hrolf! Sigvi! Bjarka! Tove! Einar! Kettil! Ragna!",
-                    "1>~Somewhere below, Bram roars the names back without knowing who they are. Then Garrick. Then half the lodge, shouting names of people they'll never meet.",
+                    "1>~Somewhere below, Bram roars the names back without knowing who they are. Then Garrick. Then half the palace, shouting names of people they'll never meet.",
                     "1>H:HA! Hear that? That's a proper send-off! They'll hear that at the Feast Table. Ragna will be furious she missed it.",
-                    "2>~He nods slowly. He lifts his mug, and says nothing at all. You lift yours. The candle gutters. Outside, the lake laps at the quay.",
+                    "2>~He nods slowly. He lifts his mug, and says nothing at all. You lift yours. The torch gutters. Outside, the lake laps at the quay.",
                     "2>~For a long minute, Durgan Ironhide, the loudest man in Tonatitlan, is completely silent. Tears run into his beard. He doesn't wipe them away.",
                     "2>D:...She was right. Ragna. Quiet's harder. Quiet's where they are.",
                     "~He drinks. Then he picks up the seven mugs, one by one, and sets them on your windowsill in a row, facing the stars.",
@@ -5026,6 +5026,7 @@ namespace Aetherweave
 
         /// <summary>The stage of the Tlaxcatlan feast, where Bram and Durgan first meet (owner, 24 Dec). REMINDER: a placeholder
         /// until Act 1 is renumbered; set it to the feast's stage then. Their Lodge scenes and lines about each other wait for it.</summary>
+        public const string DurganFreed = "11-30";   // owner, 26 Dec: Durgan is Aldent's until 11-23 and then fades, so his lodge, Bram's scenes that name him and the "F>" lines wait for Act 2 (after 11-30)
         public const string TlaxcatlanFeast = "4-16";   // the new campaign (25 Dec): 4-16, Durgan at the feast
 
         /// <summary>A stage id no campaign has: the scenes it gates stay locked until the owner reviews their lore (25 Dec).</summary>
@@ -5040,7 +5041,8 @@ namespace Aetherweave
                 // owner, 24 Dec: Pip meets Bartholomew only when he is freed, so the Pip scenes that speak of him wait too
                 case "pip/tavern": case "pip/stars": return BartholomewFreed;
                 // owner, 24 Dec: Bram and Durgan first meet at the Tlaxcatlan feast; scenes that mention their rivalry wait for it
-                case "durgan/tavern": case "durgan/stars": case "durgan/bath": case "durgan/room": case "bram/tavern": case "bram/bram_yard": case "bram/bath": return TlaxcatlanFeast;
+                case "durgan/durgan_yard": case "durgan/tavern": case "durgan/canoe": case "durgan/ball": case "durgan/stars": case "durgan/bath": case "durgan/room":
+                case "bram/tavern": case "bram/bram_yard": case "bram/bath": return DurganFreed;
                 case "tezca/tezca_shrine": return "7-17";   // owner, 26 Dec: after Balam's night outside Tezca's door
                 // the new campaign (25 Dec): Hildergrant joins the road at 2-5 and Marrek at 6-18; Lucien, Ishan and Nsaku were
                 // freed bosses of the old campaign and aren't bound in the new one, so their scenes that speak of it wait for a lore review

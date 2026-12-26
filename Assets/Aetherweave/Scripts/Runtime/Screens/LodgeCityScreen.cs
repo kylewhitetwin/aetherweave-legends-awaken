@@ -1945,7 +1945,7 @@ namespace Aetherweave
         class HangLine { public string who, text, name; public Emotion mood; public int branch; public string[] options; public bool guest, feast; public HangLine(string who, Emotion mood, string text) { this.who = who; this.mood = mood; this.text = text; } }
 
         /// <summary>True once the Tlaxcatlan feast (Bram and Durgan's first meeting) is cleared: "F>" scene lines play from then on.</summary>
-        static bool FeastDone { get { return Game.Save != null && Game.Save.cleared != null && Game.Save.cleared.Contains(TlaxcatlanFeast); } }
+        static bool FeastDone { get { return Game.Save != null && Game.Save.cleared != null && Game.Save.cleared.Contains(DurganFreed); } }   // owner, 26 Dec: the "F>" lines are Durgan's, so they wait for Act 2
         class Hangout { public string id; public bool night; public string[] members; public Vector3[] at; public float[] face; public Vector3 centre; public HangLine[] lines; }
 
         // DRAFT lines, sent to the owner for approval (19 Dec); change them here

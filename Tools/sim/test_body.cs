@@ -1097,9 +1097,9 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var hec=bout.lines.Find(l=>l.guest && l.who=="hector"); var ayo=bout.lines.Find(l=>l.guest && l.name=="Ayotl"); var ma=bout.lines.Find(l=>l.guest && l.name=="Bram's Ma");
   Check(hec!=null && hec.name==CH["hector"].ShortName && hec.mood==Emotion.Happy && ayo!=null && ayo.who=="" && ma!=null && ma.text.StartsWith("Nineteen years"),"Lodge: guest lines keep their speaker (Hector, Ayotl, Bram's Ma)");
   Check(bout.lines.Exists(l=>l.text=="She came." && !l.guest && l.who=="bram") && bout.lines.Exists(l=>l.guest==false && string.IsNullOrEmpty(l.who) && l.text.StartsWith("The Pit is a ring")),"Lodge: Bram's own lines and narration are unchanged by the guest prefix");
-  Check(!bout.lines.Exists(l=>l.who=="durgan" || l.text.StartsWith("Durgan shoulders") || l.text=="You're in my corner?"),"Lodge: Durgan's F> lines are skipped before the Tlaxcatlan feast");
-  SL.cleared.Add(LodgeCityScreen.TlaxcatlanFeast); bout=Opt("bram_bout");
-  Check(bout.lines.FindAll(l=>l.who=="durgan").Count==2 && bout.lines.Find(l=>l.who=="durgan").name==CH["durgan"].ShortName && bout.lines.Exists(l=>l.text=="You're in my corner?"),"Lodge: after the feast Durgan is in Bram's corner");
+  Check(!bout.lines.Exists(l=>l.who=="durgan" || l.text.StartsWith("Durgan shoulders") || l.text=="You're in my corner?"),"Lodge: Durgan's F> lines are skipped before Act 2");
+  SL.cleared.Add(LodgeCityScreen.TlaxcatlanFeast); SL.cleared.Add(LodgeCityScreen.DurganFreed); bout=Opt("bram_bout");   // owner, 26 Dec: the F> lines wait for Act 2 (DurganFreed)
+  Check(bout.lines.FindAll(l=>l.who=="durgan").Count==2 && bout.lines.Find(l=>l.who=="durgan").name==CH["durgan"].ShortName && bout.lines.Exists(l=>l.text=="You're in my corner?"),"Lodge: in Act 2 Durgan is in Bram's corner");
   LodgeCityScreen.SaveSceneChoice("bram","room",1,2);
   var belts=Opt("bram_belts"); Check(belts!=null && Opt("bram_bout")==null && belts.place=="The Tavern","Lodge: Retire opens the belts instead");
   var nk=belts.lines.Find(l=>l.who=="griff"); int gi=belts.lines.FindIndex(l=>l.text=="Durgan is grinning.");

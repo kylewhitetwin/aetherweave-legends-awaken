@@ -25,7 +25,7 @@ namespace Aetherweave
             // owner, 24 Dec: Bram and Durgan first meet at the Tlaxcatlan feast, so their rivalry lines wait for it
             if ((hero == "bram" && line.Contains("Durgan")) || (hero == "durgan" && line.Contains("Bram")))
             {
-                if (Game.Save != null && Game.Save.cleared.Contains(LodgeCityScreen.TlaxcatlanFeast)) return line;
+                if (Game.Save != null && Game.Save.cleared.Contains(LodgeCityScreen.DurganFreed)) return line;
                 return hero == "bram" ? "Of course I won." : "VICTORY!";
             }
             if (line.IndexOf("Bartholomew", System.StringComparison.Ordinal) < 0 || hero == "bartholomew") return line;
@@ -417,7 +417,7 @@ namespace Aetherweave
             var l = v[night ? 1 : 0];
             // owner, 26 Dec: Bram and Durgan first meet at the Tlaxcatlan feast; until then neither names the other
             string hero = Game.Card(id), other = hero == "bram" ? "Durgan" : hero == "durgan" ? "Bram" : null;
-            if (other == null || Game.Save == null || Game.Save.cleared.Contains(LodgeCityScreen.TlaxcatlanFeast)) return l;
+            if (other == null || Game.Save == null || Game.Save.cleared.Contains(LodgeCityScreen.DurganFreed)) return l;
             var keep = new List<Line>();
             foreach (var x in l) if (x.text.IndexOf(other, System.StringComparison.Ordinal) < 0) keep.Add(x);
             return keep.Count > 0 ? keep.ToArray() : null;

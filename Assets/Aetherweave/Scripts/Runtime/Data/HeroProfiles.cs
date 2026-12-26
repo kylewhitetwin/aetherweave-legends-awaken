@@ -242,7 +242,7 @@ namespace Aetherweave
                 "290 lb (132 kg)",
                 "B",
                 "The northern war-band lands",
-                "Summoned",
+                "Summoned and bound by Aldent; freed at Ehecatepec, bound again, and freed at the siege",
                 "Anything roasted, and a lot of it",
                 "Honey mead",
                 "The arm-wrestling torch in the courtyard",
