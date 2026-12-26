@@ -41,10 +41,10 @@ namespace Aetherweave
         bool unrolling;
         Button skipBtn;
 
-        // the camera after the unroll: looking down at a point on the map, at a distance, pannable and zoomable
-        Vector3 look = new Vector3(0f, 0f, 0.2f);
-        float dist = 13.5f;
-        const float Pitch = 62f, MinDist = 5f, MaxDist = 15f;
+        // the camera after the unroll: fixed above the parchment (the world slides and scales under it instead)
+        readonly Vector3 look = new Vector3(0f, 0f, 0.2f);
+        const float dist = 13.5f;
+        const float Pitch = 62f;
         bool dragging; Vector2 dragLast, dragStart; float pinchLast, dragStartTime;
 
         public override void Build()
@@ -54,6 +54,8 @@ namespace Aetherweave
             GameRoot.I.SetBackdrop(false);   // the 3D room shows through
             BuildWorld();
             BuildHud();
+            BuildBackToTezca();
+            BuildBadges();
             // the full unroll the first time this session (tap Skip to cut it short), then a quick one
             unrollLen = unrolledThisSession ? 0.55f : 2.8f;
             unrolledThisSession = true;
@@ -64,6 +66,7 @@ namespace Aetherweave
 
         public override void OnClose()
         {
+            DestroyTiles();
             if (world != null) { world.SetActive(false); Object.Destroy(world); }   // hidden at once: Destroy waits for the frame end, and a 3D screen opened in the same frame looks up the scene light
             world = null;
             if (revealTex != null && revealPhase != 5) Object.Destroy(revealTex);   // left before the reveal finished: it plays again next time
@@ -107,8 +110,10 @@ namespace Aetherweave
             PrepareReveal();  // any chapter reached since the last visit inks itself in
             BuildRoom();
             BuildParchment();
-            BuildLand();
+            BuildWorldRoot();
+            BuildTiles();
             BuildBoard();
+            StartView();
             UpdateCamera(0f);
         }
 
@@ -166,6 +171,7 @@ namespace Aetherweave
                 float e = 1f - Mathf.Pow(1f - k, 2.6f);
                 ApplyUnroll(e);
                 landWave = contactR; ApplyLand(landWave);
+                UpdateView(dt);
                 UpdateCamera(e);
                 if (k >= 1f)
                 {
@@ -180,6 +186,7 @@ namespace Aetherweave
                 if (landWave < MapW * 0.5f + 3.4f) { landWave += dt * 6f; ApplyLand(landWave); }
                 // a newly reached chapter inks itself in (it has the camera meanwhile)
                 if (!UpdateReveal(dt, landWave >= MapW * 0.5f + 3.4f)) ReadInput(dt);
+                UpdateView(dt);
                 UpdateCamera(1f);
             }
             AnimateRoom(dt);
@@ -202,47 +209,6 @@ namespace Aetherweave
             var mid = Vector3.Lerp(startPos, endPos, s) + Vector3.up * Mathf.Sin(s * Mathf.PI) * 2.5f;
             cam.transform.position = mid;
             cam.transform.rotation = Quaternion.Slerp(startRot, endRot, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(open * 1.15f)));
-        }
-
-        /// <summary>Drag to pan across the map, pinch (or the mouse wheel) to zoom. Taps on the buttons are left to them.</summary>
-        void ReadInput(float dt)
-        {
-            var es = EventSystem.current;
-            if (GameRoot.I.ModalOpen) { dragging = false; return; }   // the stage card is up
-            if (Input.touchCount >= 2)
-            {
-                var a = Input.GetTouch(0); var b = Input.GetTouch(1);
-                float d = (a.position - b.position).magnitude;
-                if (pinchLast > 0f) dist = Mathf.Clamp(dist * pinchLast / Mathf.Max(1f, d), MinDist, MaxDist);
-                pinchLast = d; dragging = false;
-                return;
-            }
-            pinchLast = 0f;
-            bool down = Input.GetMouseButton(0);
-            Vector2 p = Input.mousePosition;
-            if (Input.GetMouseButtonDown(0))
-            {
-                bool overUi = es != null && (Input.touchCount > 0 ? es.IsPointerOverGameObject(Input.GetTouch(0).fingerId) : es.IsPointerOverGameObject());
-                dragging = !overUi; dragLast = p; dragStart = p; dragStartTime = Time.unscaledTime;
-            }
-            if (dragging && down)
-            {
-                // the drag moves the map under the finger: a screen pixel is about (view height / screen height) world units
-                float worldPerPixel = 2f * dist * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) / Mathf.Max(1, Screen.height);
-                var dlt = (p - dragLast) * worldPerPixel;
-                look -= new Vector3(dlt.x, 0f, dlt.y * 1.15f);
-                dragLast = p;
-            }
-            // a short touch that hardly moved is a tap on the map
-            if (Input.GetMouseButtonUp(0) && dragging && (p - dragStart).magnitude < Screen.height * 0.02f && Time.unscaledTime - dragStartTime < 0.45f) TapAt(p);
-            if (!down) dragging = false;
-            float wheel = Input.mouseScrollDelta.y;
-            if (Mathf.Abs(wheel) > 0.01f) dist = Mathf.Clamp(dist * (1f - wheel * 0.1f), MinDist, MaxDist);
-            // keep the view over the parchment; zoomed in, you can roam further toward its edges
-            float rx = MapW * 0.5f - Mathf.Lerp(2.5f, 6.5f, Mathf.InverseLerp(MinDist, MaxDist, dist));
-            float rz = MapH * 0.5f - Mathf.Lerp(1.5f, 4f, Mathf.InverseLerp(MinDist, MaxDist, dist));
-            look.x = Mathf.Clamp(look.x, -Mathf.Max(0f, rx), Mathf.Max(0f, rx));
-            look.z = Mathf.Clamp(look.z, -Mathf.Max(0f, rz) + 0.2f, Mathf.Max(0f, rz) + 0.2f);
         }
 
         // =====================================================================

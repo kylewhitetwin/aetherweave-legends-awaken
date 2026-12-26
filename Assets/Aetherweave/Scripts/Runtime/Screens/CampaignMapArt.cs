@@ -75,13 +75,11 @@ namespace Aetherweave
                + (Mathf.PerlinNoise(u * 47f + 1.9f, v * 47f + 6.3f) - 0.5f) * 0.016f + (Mathf.PerlinNoise(u * 110f, v * 110f) - 0.5f) * 0.007f;
             // the lake, with the island city in it
             var lk = new Vector2((u - LakeAt.x) * Aspect / LakeRX, (v - LakeAt.y) / LakeRY);
-            float lake = (1f - lk.magnitude) * Mathf.Min(LakeRX, LakeRY);
-            if (lake > 0f) f = Mathf.Min(f, -lake);
+            f = Mathf.Min(f, (lk.magnitude - 1f) * Mathf.Min(LakeRX, LakeRY));   // a smooth shore (a jump drew a broken line)
             float city = CityR - (p - new Vector2(LakeAt.x * Aspect, LakeAt.y)).magnitude;
             f = Mathf.Max(f, city);
             // Tetzcatlan's smaller lake
-            float lake2 = Lake2R - (p - new Vector2(Lake2At.x * Aspect, Lake2At.y)).magnitude;
-            if (lake2 > 0f) f = Mathf.Min(f, -lake2);
+            f = Mathf.Min(f, (p - new Vector2(Lake2At.x * Aspect, Lake2At.y)).magnitude - Lake2R);
             // nothing reaches the border
             float edge = Mathf.Min(Mathf.Min(u, 1f - u) * Aspect, Mathf.Min(v, 1f - v)) - 0.035f;
             return Mathf.Min(f, edge);
@@ -171,26 +169,48 @@ namespace Aetherweave
 
         static int PaintSize(int quality) { return quality >= 2 ? 1792 : quality == 1 ? 1408 : 1024; }
 
-        /// <summary>Paints the map for the chapters now reached (chapterOpen): about a second on a phone at High.</summary>
+        /// <summary>Paints the whole world for the chapters now reached (chapterOpen), small: the overview every tile
+        /// wears until its own sharp painting is ready, and what a reveal inks in.</summary>
         static Color32[] PaintParchment(int quality, out int W, out int H)
         {
             W = PaintSize(quality); H = Mathf.RoundToInt(W / Aspect);
-            // the land on a coarse grid; its shore distance in texture pixels comes from the field and its slope
-            int GW = 320, GH = Mathf.RoundToInt(GW / Aspect);
-            var field = new float[GW * GH];
-            for (int y = 0; y < GH; y++) for (int x = 0; x < GW; x++) field[y * GW + x] = Land((x + 0.5f) / GW, (y + 0.5f) / GH);
+            return PaintArea(0f, 0f, 1f, 1f, W, H);
+        }
+
+        /// <summary>Paints the part of the world between (u0, v0) and (u1, v1) into a W x H picture. Line widths are
+        /// set in world units, so every tile and the overview draw the same lines at their own sharpness.</summary>
+        static Color32[] PaintArea(float u0, float v0, float u1, float v1, int W, int H)
+        {
+            int GW, GH;
+            var field = PaintField(u0, v0, u1, v1, W, H, out GW, out GH);
             var px = new Color32[W * H];
-            float pxPerV = H;   // field units are v units: one v unit is H pixels
+            PaintRows(u0, v0, u1, v1, W, H, px, 0, H, field, GW, GH);
+            return px;
+        }
+
+        /// <summary>The land on a coarse grid over the area (GW x GH cells); the painter reads the shore distance from it.</summary>
+        static float[] PaintField(float u0, float v0, float u1, float v1, int W, int H, out int GW, out int GH)
+        {
+            GW = Mathf.Clamp(W / 4, 48, 320); GH = Mathf.Clamp(Mathf.RoundToInt(GW * (v1 - v0) / ((u1 - u0) * Aspect)), 24, 320);
+            var field = new float[(GW + 1) * (GH + 1)];
+            for (int y = 0; y <= GH; y++) for (int x = 0; x <= GW; x++) field[y * (GW + 1) + x] = Land(u0 + (u1 - u0) * x / GW, v0 + (v1 - v0) * y / GH);
+            return field;
+        }
+
+        /// <summary>Paints rows y0 to y1 of the area's W x H picture into px.</summary>
+        static void PaintRows(float u0, float v0, float u1, float v1, int W, int H, Color32[] px, int y0, int y1, float[] field, int GW, int GH)
+        {
+            float pxPerV = H / (v1 - v0);   // field units are v units
             var rng = new System.Random(4211);
             var stains = new Vector4[6];
             for (int i = 0; i < stains.Length; i++) stains[i] = new Vector4((float)rng.NextDouble(), (float)rng.NextDouble(), 0.03f + (float)rng.NextDouble() * 0.07f, 0.4f + (float)rng.NextDouble() * 0.6f);
-            Vector2 rose = new Vector2(0.14f, 0.24f); float roseR = 0.085f;   // in the western ocean
-            for (int y = 0; y < H; y++)
+            Vector2 rose = new Vector2(0.33f, 0.21f); float roseR = 0.07f;   // in the open western ocean
+            for (int y = y0; y < y1; y++)
             {
-                float v = (y + 0.5f) / H;
+                float v = v0 + (v1 - v0) * (y + 0.5f) / H;
                 for (int x = 0; x < W; x++)
                 {
-                    float u = (x + 0.5f) / W;
+                    float u = u0 + (u1 - u0) * (x + 0.5f) / W;
                     // aged paper: mottled, fibrous, darker and browner toward the ragged edge
                     float mott = Mathf.PerlinNoise(u * 6f, v * 6f) * 0.6f + Mathf.PerlinNoise(u * 23f + 5f, v * 23f + 2f) * 0.4f;
                     float fib = Mathf.PerlinNoise(u * 140f, v * 14f);
@@ -206,14 +226,15 @@ namespace Aetherweave
                     }
                     float pr = r, pg = g, pb = b;   // the bare paper, for chapters not yet reached
                     // the land: a faint green-brown wash, its coast inked, a band of hatching inside it, ripples offshore
-                    float gx = u * GW - 0.5f, gy = v * GH - 0.5f;
-                    int ix = Mathf.Clamp((int)gx, 0, GW - 2), iy = Mathf.Clamp((int)gy, 0, GH - 2);
+                    float gx = (u - u0) / (u1 - u0) * GW, gy = (v - v0) / (v1 - v0) * GH;
+                    int ix = Mathf.Clamp((int)gx, 0, GW - 1), iy = Mathf.Clamp((int)gy, 0, GH - 1);
                     float fx = Mathf.Clamp01(gx - ix), fy = Mathf.Clamp01(gy - iy);
-                    float f00 = field[iy * GW + ix], f10 = field[iy * GW + ix + 1], f01 = field[(iy + 1) * GW + ix], f11 = field[(iy + 1) * GW + ix + 1];
+                    int G1 = GW + 1;
+                    float f00 = field[iy * G1 + ix], f10 = field[iy * G1 + ix + 1], f01 = field[(iy + 1) * G1 + ix], f11 = field[(iy + 1) * G1 + ix + 1];
                     float f = Mathf.Lerp(Mathf.Lerp(f00, f10, fx), Mathf.Lerp(f01, f11, fx), fy);
                     float dPx = f * pxPerV;   // signed distance to the shore, in pixels (the field is close to a distance)
                     float ink = 0f;
-                    float scale = W / 1024f;   // line widths grow with the texture so they look the same
+                    float scale = Mathf.Max(0.6f, pxPerV * Aspect / 4096f);   // line widths are fixed in world units (at chapter zoom they look as they did on the old one-screen map), never thinner than readable on the overview
                     // the lake is water inside the land: a wash, no sea ripples
                     bool inLake = InLake(u, v);
                     if (f > 0f)
@@ -242,7 +263,7 @@ namespace Aetherweave
                     else if (f > 0f && dPx < 9f * scale)   // (not in the lake: that hatched it all over)
                     {
                         // shore hatching: short diagonal strokes just inside the coast
-                        float h = Mathf.Repeat((x + y) / (4.2f * scale), 1f);
+                        float h = Mathf.Repeat((u * Aspect + v) * pxPerV / (4.2f * scale), 1f);
                         ink = Mathf.Max(ink, (h < 0.22f ? 0.35f : 0f) * (1f - dPx / (9f * scale)));
                     }
                     // rivers (a blue wash with an inked edge), the great Inca road (dotted) and the voyages (dashed, at sea)
@@ -300,7 +321,47 @@ namespace Aetherweave
                     px[y * W + x] = new Color32((byte)Mathf.Clamp(r, 0, 255), (byte)Mathf.Clamp(g, 0, 255), (byte)Mathf.Clamp(b, 0, 255), 255);
                 }
             }
-            return px;
+        }
+
+        [AutoStaticsCleanup] static Texture2D paperFrame;
+
+        /// <summary>The parchment's own face: aged paper darkening toward its ragged edge, and an inked double border
+        /// with corner blocks just outside the map window (the scrolling world shows inside it).</summary>
+        static Texture2D PaperFrame()
+        {
+            if (paperFrame != null) return paperFrame;
+            int W = 1024, H = Mathf.RoundToInt(W / Aspect);
+            var px = new Color32[W * H];
+            float ppu = W / MapW;                                 // pixels per parchment unit
+            float wx = MapW * 0.5f - FrameM, wz = MapH * 0.5f - FrameM;
+            for (int y = 0; y < H; y++)
+                for (int x = 0; x < W; x++)
+                {
+                    float u = (x + 0.5f) / W, v = (y + 0.5f) / H;
+                    float mott = Mathf.PerlinNoise(u * 6f, v * 6f) * 0.6f + Mathf.PerlinNoise(u * 23f + 5f, v * 23f + 2f) * 0.4f;
+                    float fib = Mathf.PerlinNoise(u * 140f, v * 14f);
+                    float edgeD = Mathf.Min(Mathf.Min(u, 1f - u) * Aspect, Mathf.Min(v, 1f - v)) + (Mathf.PerlinNoise(u * 30f, v * 30f) - 0.5f) * 0.03f;
+                    float burn = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(edgeD / 0.05f));
+                    float lum = (0.86f + mott * 0.12f + (fib - 0.5f) * 0.04f) * Mathf.Lerp(0.5f, 1f, burn);
+                    float r = 236f * lum, g = 218f * lum * Mathf.Lerp(0.92f, 1f, burn), b = 176f * lum * Mathf.Lerp(0.8f, 1f, burn);
+                    // distance outside the map window, in pixels (the border hugs it)
+                    float px0 = (u - 0.5f) * MapW, pz0 = (v - 0.5f) * MapH;
+                    float out_ = Mathf.Max(Mathf.Abs(px0) - wx, Mathf.Abs(pz0) - wz) * ppu;
+                    float ink = 0f;
+                    ink = Mathf.Max(ink, 1f - Mathf.Clamp01(Mathf.Abs(out_ - 2.5f) / 1.6f));
+                    ink = Mathf.Max(ink, (1f - Mathf.Clamp01(Mathf.Abs(out_ - 9f) / 0.9f)) * 0.8f);
+                    // a soft shadow of age just outside the window, where the map meets the frame
+                    if (out_ > 0f && out_ < 14f) { float k = (1f - out_ / 14f) * 0.12f; r *= 1f - k; g *= 1f - k; b *= 1f - k; }
+                    float cx = Mathf.Abs(px0) - wx, cz = Mathf.Abs(pz0) - wz;
+                    if (cx * ppu > 0f && cx * ppu < 12f && cz * ppu > 0f && cz * ppu < 12f) ink = Mathf.Max(ink, 0.75f);
+                    if (ink > 0f) { r = Mathf.Lerp(r, Ink.r, ink); g = Mathf.Lerp(g, Ink.g, ink); b = Mathf.Lerp(b, Ink.b, ink); }
+                    px[y * W + x] = new Color32((byte)Mathf.Clamp(r, 0, 255), (byte)Mathf.Clamp(g, 0, 255), (byte)Mathf.Clamp(b, 0, 255), 255);
+                }
+            paperFrame = new Texture2D(W, H, TextureFormat.RGBA32, true);
+            paperFrame.SetPixels32(px);
+            paperFrame.Apply(true, true);
+            paperFrame.wrapMode = TextureWrapMode.Clamp;
+            return paperFrame;
         }
 
         /// <summary>The back of the paper: plain aged parchment, no ink (it shows on the outside of the roll).</summary>
@@ -370,8 +431,8 @@ namespace Aetherweave
             go.transform.SetParent(world.transform, false);
             go.AddComponent<MeshFilter>().sharedMesh = parchMesh;
             var mr = go.AddComponent<MeshRenderer>();
-            var mFront = RenderKit.Lit(revealTex != null && revealPhase > 0 ? revealTex : ParchmentTexture(quality), Color.white, 0.16f);
-            mapMaterial = mFront;   // the land's relief wears the same paper
+            var mFront = RenderKit.Lit(PaperFrame(), Color.white, 0.16f);   // the map itself lies on it as tiles (CampaignMapView)
+            mapMaterial = mFront;
             mFront.mainTexture.wrapMode = TextureWrapMode.Clamp;
             var mBack = RenderKit.Lit(ParchmentBack(), new Color(0.95f, 0.92f, 0.86f), 0.1f);
             mr.sharedMaterials = new[] { mFront, mBack };

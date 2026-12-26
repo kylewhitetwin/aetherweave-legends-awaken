@@ -29,7 +29,7 @@ namespace Aetherweave
         int bucketsDone;
         int revealPhase;                    // 0 none, 1 waiting for the map, 2 camera, 3 ink, 4 rising, 5 done
         float revealT, revealRise = 1f, revealFrame;
-        Vector3 revealLookFrom, revealLookTo; float revealDistFrom;
+        Vector2 revealLookFrom, revealLookTo; float revealDistFrom;
         const int Buckets = 48;
 
         /// <summary>Before the parchment is made: which chapters are new since the last visit. For those, the map is
@@ -88,16 +88,16 @@ namespace Aetherweave
                 case 1:
                     if (!risen) return false;
                     revealPhase = 2; revealT = 0f;
-                    revealLookFrom = look; revealDistFrom = dist;
-                    var c = RegionAt[revealing[0]];
-                    revealLookTo = new Vector3((c.x - 0.5f) * MapW, 0f, (c.y - 0.5f) * MapH - 0.4f);
+                    revealLookFrom = viewC; revealDistFrom = viewS; viewGoing = false; glideV = Vector2.zero;
+                    var c = WorldAt(RegionAt[revealing[0]].x, RegionAt[revealing[0]].y);
+                    revealLookTo = new Vector2(c.x, c.z);
                     GameRoot.I.Toast("A new land: " + Game.DB.ChapterName(revealing[0]));
                     return true;
                 case 2:
                     revealT += dt / 1.0f;
                     float e = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(revealT));
-                    look = Vector3.Lerp(revealLookFrom, revealLookTo, e);
-                    dist = Mathf.Lerp(revealDistFrom, 10f, e);
+                    viewC = Vector2.Lerp(revealLookFrom, revealLookTo, e);
+                    viewS = Mathf.Lerp(revealDistFrom, 0.42f, e);   // a region's view: the overview painting is sharp enough here
                     if (revealT >= 1f) { revealPhase = 3; revealT = 0f; AudioManager.I.Sfx("page"); }
                     return true;
                 case 3:
@@ -143,6 +143,7 @@ namespace Aetherweave
             if (parchTex != null && parchTex != revealTex) Object.Destroy(parchTex);
             parchTex = revealTex; parchQuality = quality; parchMask = OpenMask();
             afterPx = null; livePx = null; buckets = null;
+            RefreshTileTextures();   // every tile wears the new overview until its sharp painting is redone
         }
     }
 }

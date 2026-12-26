@@ -163,99 +163,23 @@ namespace Aetherweave
         }
 
         // ---------------------------------------------------------------------
-        // the mesh, and how it rises as the roll passes
+        // how the land rises as the roll passes (the tiles themselves are in CampaignMapView)
         // ---------------------------------------------------------------------
 
-        Mesh landMesh;
-        int landW, landH;
-        float[] landHeight;              // full height per vertex
-        int[] landRegion;                // the chapter each vertex belongs to (a newly reached one rises on its own)
-        readonly List<Vector3> lv = new List<Vector3>();
-        readonly List<Vector3> ln = new List<Vector3>();
-
-        class Group { public Transform t; public float x; public float k; public int chapter; }
+        class Group { public Transform t; public Vector3 anchor; public float k; public int chapter; }
         readonly List<Group> groups = new List<Group>();   // each chapter's miniatures, popping up together
+        float riseR = -99f;                                // the line (parchment x) the land has risen up to
 
-        void BuildLand()
-        {
-            landW = quality >= 2 ? 220 : quality == 1 ? 160 : 112;
-            landH = Mathf.RoundToInt(landW / Aspect);
-            int W = landW + 1, H = landH + 1;
-            landHeight = new float[W * H];
-            landRegion = new int[W * H];
-            var fs = new float[W * H];
-            var uvs = new List<Vector2>();
-            for (int j = 0; j < H; j++)
-                for (int i = 0; i < W; i++)
-                {
-                    float u = i / (float)landW, v = j / (float)landH;
-                    float f = Land(u, v);
-                    fs[j * W + i] = f;
-                    landHeight[j * W + i] = Height(u, v, f);
-                    float mg; landRegion[j * W + i] = Region(u, v, out mg);
-                    lv.Add(new Vector3((u - 0.5f) * MapW, 0f, (v - 0.5f) * MapH));
-                    ln.Add(Vector3.up);
-                    uvs.Add(new Vector2(u, v));
-                }
-            // normals from the full relief (they don't change as it rises; the eye won't catch it)
-            float dx = MapW / landW, dz = MapH / landH;
-            for (int j = 0; j < H; j++)
-                for (int i = 0; i < W; i++)
-                {
-                    float hl = landHeight[j * W + Mathf.Max(0, i - 1)], hr = landHeight[j * W + Mathf.Min(W - 1, i + 1)];
-                    float hd = landHeight[Mathf.Max(0, j - 1) * W + i], hu = landHeight[Mathf.Min(H - 1, j + 1) * W + i];
-                    ln[j * W + i] = new Vector3((hl - hr) / (2f * dx), 1f, (hd - hu) / (2f * dz)).normalized;
-                }
-            // only the cells that touch land (with a hair of sea, so the shore meets the paper cleanly)
-            var tris = new List<int>();
-            for (int j = 0; j < landH; j++)
-                for (int i = 0; i < landW; i++)
-                {
-                    int a = j * W + i, b = a + 1, c = a + W, d = c + 1;
-                    if (Mathf.Max(Mathf.Max(fs[a], fs[b]), Mathf.Max(fs[c], fs[d])) <= -0.002f) continue;
-                    if (Mathf.Max(Mathf.Max(landHeight[a], landHeight[b]), Mathf.Max(landHeight[c], landHeight[d])) < 0.004f) continue;
-                    tris.Add(a); tris.Add(c); tris.Add(d); tris.Add(a); tris.Add(d); tris.Add(b);
-                }
-            landMesh = new Mesh { name = "Land" };
-            landMesh.MarkDynamic();
-            landMesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
-            landMesh.SetVertices(lv);
-            landMesh.SetNormals(ln);
-            landMesh.SetUVs(0, uvs);
-            landMesh.SetTriangles(tris, 0);
-            var go = new GameObject("Land");
-            go.transform.SetParent(world.transform, false);
-            go.AddComponent<MeshFilter>().sharedMesh = landMesh;
-            go.AddComponent<MeshRenderer>().sharedMaterial = mapMaterial;
-            BuildMiniatures();
-        }
-
-        /// <summary>Raises the land behind the roll (the contact line at world x R): each column lifts over the
-        /// stretch just after the roll has passed it; columns still under the roll hide below the table top.</summary>
+        /// <summary>The land rises behind the roll (up to parchment x R); each chapter's miniatures pop up a moment
+        /// after the land under them, or once a newly reached chapter's land is up.</summary>
         void ApplyLand(float R)
         {
-            if (landMesh == null) return;
-            int W = landW + 1, H = landH + 1;
-            for (int i = 0; i < W; i++)
-            {
-                float x = (i / (float)landW - 0.5f) * MapW;
-                float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((R - x - 0.35f) / 1.9f));
-                float bounce = k > 0f && k < 1f ? Mathf.Sin(k * Mathf.PI) * 0.06f : 0f;   // a little overshoot as it springs up
-                for (int j = 0; j < H; j++)
-                {
-                    int idx = j * W + i;
-                    var p = lv[idx];
-                    float rk = Revealing(landRegion[idx]) ? Mathf.SmoothStep(0f, 1f, revealRise) * (1f + Mathf.Sin(revealRise * Mathf.PI) * 0.08f) : 1f;
-                    p.y = x > R - 0.12f ? -0.06f : 0.009f + landHeight[idx] * rk * (k + bounce * (landHeight[idx] > 0.05f ? 1f : 0f));
-                    lv[idx] = p;
-                }
-            }
-            landMesh.SetVertices(lv);
-            landMesh.RecalculateBounds();
-            // the miniatures pop up with their region, a moment after the land under them
+            riseR = R;
+            if (worldRoot == null) return;
             foreach (var g in groups)
             {
-                float k = Mathf.Clamp01((R - g.x - 0.9f) / 0.9f);
+                float px = (g.anchor.x - viewC.x) * viewS;
+                float k = Mathf.Clamp01((R - px - 0.9f) / 0.9f);
                 if (Revealing(g.chapter)) k = Mathf.Clamp01((revealRise - 0.45f) / 0.55f);   // a new chapter's miniatures pop once its land is up
                 float s = k <= 0f ? 0f : k >= 1f ? 1f : 1f + Mathf.Sin(k * Mathf.PI) * 0.18f;
                 if (g.k <= 0f && k > 0f) AudioManager.I.Sfx("flip");   // a papery pop as each chapter stands up
@@ -263,12 +187,14 @@ namespace Aetherweave
                 g.t.gameObject.SetActive(k > 0f);
                 g.t.localScale = new Vector3(1f, Mathf.Max(0.001f, k >= 1f ? 1f : s * k), 1f);
             }
+            lastR = -99f;   // refold the tiles
         }
 
-        /// <summary>The world position on the map at u, v, on top of the land at full height.</summary>
+        /// <summary>The point on the map at u, v, on top of the land at full height (world units, under worldRoot).</summary>
         static Vector3 MapPoint(float u, float v)
         {
-            return new Vector3((u - 0.5f) * MapW, 0.009f + Height(u, v, Land(u, v)), (v - 0.5f) * MapH);
+            var w = WorldAt(u, v);
+            return new Vector3(w.x, 0.009f + Height(u, v, Land(u, v)), w.z);
         }
 
         // ---------------------------------------------------------------------
@@ -293,8 +219,8 @@ namespace Aetherweave
             {
                 if (!chapterOpen[c]) continue;
                 var g = new GameObject("Chapter" + (c + 1)).transform;
-                g.SetParent(world.transform, false);
-                groups.Add(new Group { t = g, x = (RegionAt[c].x - 0.5f) * MapW, chapter = c });
+                g.SetParent(worldRoot, false);
+                groups.Add(new Group { t = g, anchor = MapPoint(RegionAt[c].x, RegionAt[c].y), chapter = c });
                 switch (c)
                 {
                     case 0: Tonatitlan(g, stone, plaster, red, gold); Forest(g, 0, 22, new Color32(78, 110, 58, 255)); break;
@@ -308,6 +234,32 @@ namespace Aetherweave
                     case 8: Forest(g, 8, 110, new Color32(36, 92, 48, 255)); Ruin(g, mossy, 0.880f, 0.165f); break;
                     case 9: StepPyramid(g, stone, red, 0.470f, 0.560f, 6, 0.34f); Forest(g, 9, 14, new Color32(84, 112, 62, 255)); break;
                 }
+                FinishGroup(g, MapPoint(RegionAt[c].x, RegionAt[c].y));
+            }
+        }
+
+        // the landmarks were sized for the old one-screen map; on the 4x4 world a chapter fills the paper, so they
+        // stand this much bigger round their chapter's heart
+        const float MiniScale = 2.5f;
+
+        /// <summary>Spreads and enlarges a chapter's landmarks round its heart (MiniScale), keeps each on the ground,
+        /// and has each fold down near the paper's frame. The forest chunks are already at size.</summary>
+        void FinishGroup(Transform g, Vector3 anchor)
+        {
+            for (int i = 0; i < g.childCount; i++)
+            {
+                var ch = g.GetChild(i);
+                if (ch.name == "Trees") { Fold(ch, 1.6f); continue; }
+                var p = ch.localPosition;
+                float u0 = p.x / WorldW + 0.5f, v0 = p.z / WorldH + 0.5f;
+                float ground0 = 0.009f + Height(u0, v0, Land(u0, v0));
+                var np = new Vector3(anchor.x + (p.x - anchor.x) * MiniScale, 0f, anchor.z + (p.z - anchor.z) * MiniScale);
+                float u1 = np.x / WorldW + 0.5f, v1 = np.z / WorldH + 0.5f;
+                float ground1 = Land(u1, v1) > 0f ? 0.009f + Height(u1, v1, Land(u1, v1)) : 0.009f;
+                np.y = ground1 + (p.y - ground0) * MiniScale;
+                ch.localPosition = np;
+                ch.localScale *= MiniScale;
+                Fold(ch, 0.3f);
             }
         }
 
@@ -332,19 +284,20 @@ namespace Aetherweave
             Mini("Shrine", Meshes.Box(0.05f, 0.05f, 0.05f, 1f), red, g, new Vector3(c.x, y + 0.2f, c.z));
             Mini("Crest", Meshes.Pyramid(0.05f, 0.04f), gold, g, new Vector3(c.x, y + 0.25f, c.z));
             var water = RenderKit.Lit(null, new Color32(70, 128, 132, 255), 0.92f);
-            var lake = Piece("LakeWater", Meshes.Disc(1f, 40, 1f), water, world.transform);
-            lake.transform.position = new Vector3(c.x, 0.0065f, c.z);
-            lake.transform.localScale = new Vector3(LakeRX * MapH * 1.12f, 1f, LakeRY * MapH * 1.12f);
+            var lake = Piece("LakeWater", Meshes.Disc(1f, 40, 1f), water, worldRoot);
+            lake.transform.position = new Vector3(c.x, 0.013f, c.z);   // just above the flat painted tile
+            lake.transform.localScale = new Vector3(LakeRX * WorldH * 1.12f, 1f, LakeRY * WorldH * 1.12f);
+            Fold(lake.transform, LakeRX * WorldH * 1.12f);
             var rng = new System.Random(11);
             for (int i = 0; i < 12; i++)
             {
-                float a = i / 12f * Mathf.PI * 2f + (float)rng.NextDouble() * 0.3f, r = 0.15f + (float)rng.NextDouble() * 0.04f;
+                float a = i / 12f * Mathf.PI * 2f + (float)rng.NextDouble() * 0.3f, r = 0.125f + (float)rng.NextDouble() * 0.035f;
                 Mini("House", Meshes.Box(0.04f, 0.035f, 0.04f, 1f), plaster, g, new Vector3(c.x + Mathf.Cos(a) * r, y, c.z + Mathf.Sin(a) * r * 0.8f), a * Mathf.Rad2Deg);
             }
             foreach (var ang in new[] { 90f, 200f, 330f })
             {
                 var d = Quaternion.Euler(0f, ang, 0f) * Vector3.forward;
-                float len = Mathf.Lerp(LakeRY * MapH, LakeRX * MapH, Mathf.Abs(d.x)) - 0.1f;
+                float len = (Mathf.Lerp(LakeRY * WorldH, LakeRX * WorldH, Mathf.Abs(d.x)) - CityR * WorldH * 0.9f) / MiniScale;
                 var cw = Mini("Causeway", Meshes.Box(0.035f, 0.015f, len, 1f), stone, g, new Vector3(c.x, 0.006f, c.z) + d * (len * 0.5f + 0.1f));
                 cw.transform.rotation = Quaternion.LookRotation(d);
             }
@@ -355,9 +308,10 @@ namespace Aetherweave
         {
             var water = RenderKit.Lit(null, new Color32(74, 140, 120, 255), 0.92f);
             var c = MapPoint(at.x, at.y);
-            var lake = Piece("LakeWater", Meshes.Disc(1f, 28, 1f), water, world.transform);
-            lake.transform.position = new Vector3(c.x, 0.0065f, c.z);
-            lake.transform.localScale = new Vector3(r * MapH * 1.1f, 1f, r * MapH * 1.1f);
+            var lake = Piece("LakeWater", Meshes.Disc(1f, 28, 1f), water, worldRoot);
+            lake.transform.position = new Vector3(c.x, 0.013f, c.z);   // just above the flat painted tile
+            lake.transform.localScale = new Vector3(r * WorldH * 1.1f, 1f, r * WorldH * 1.1f);
+            Fold(lake.transform, r * WorldH * 1.1f);
             var shore = MapPoint(at.x + r * 1.6f / Aspect, at.y);
             for (int i = 0; i < 3; i++) Mini("Tier", Meshes.Box(0.12f - i * 0.03f, 0.04f, 0.12f - i * 0.03f, 1f), stone, g, shore + Vector3.up * (i * 0.04f));
             Mini("Shrine", Meshes.Box(0.035f, 0.035f, 0.035f, 1f), red, g, shore + Vector3.up * 0.12f);
@@ -481,33 +435,52 @@ namespace Aetherweave
             for (int i = 0; i < 3; i++) Mini("RuinTier", Meshes.Box(0.14f - i * 0.035f, 0.04f, 0.14f - i * 0.035f, 1f), stone, g, at + Vector3.up * (i * 0.04f), 18f);
         }
 
-        /// <summary>Miniature trees scattered over a region's land, merged into two meshes (crowns, trunks) for the region.</summary>
+        /// <summary>Miniature trees scattered over a region's land, merged in chunks of about two world units (crowns and
+        /// trunks), so each chunk can fold down and hide near the paper's frame on its own.</summary>
         void Forest(Transform g, int region, int count, Color crownCol)
         {
+            count *= 6;                     // the 4x4 world has many times the land per chapter
+            const float TreeScale = 2.2f;
             var rng = new System.Random(1000 + region * 37);
-            var cv = new List<Vector3>(); var cn = new List<Vector3>(); var ct = new List<int>();
-            var tv = new List<Vector3>(); var tn = new List<Vector3>(); var tt = new List<int>();
+            var chunks = new Dictionary<Vector2Int, List<Vector3>>();
             int placed = 0, tries = 0;
             while (placed < count && tries < count * 50)
             {
                 tries++;
-                float u = RegionAt[region].x + ((float)rng.NextDouble() - 0.5f) * 0.2f;
-                float v = RegionAt[region].y + ((float)rng.NextDouble() - 0.5f) * 0.22f;
+                float u = RegionAt[region].x + ((float)rng.NextDouble() - 0.5f) * 0.24f;
+                float v = RegionAt[region].y + ((float)rng.NextDouble() - 0.5f) * 0.26f;
                 float f = Land(u, v), m;
-                if (f < 0.01f || Region(u, v, out m) != region || m < 0.015f) continue;
+                if (f < 0.01f || Region(u, v, out m) != region || m < 0.012f) continue;
                 float h = Height(u, v, f);
                 if (h > 0.35f) continue;   // not on the peaks
                 if (InLake(u, v) || new Vector2((u - LakeAt.x) * Aspect / LakeRX, (v - LakeAt.y) / LakeRY).magnitude < 1.4f) continue;
-                if (new Vector2((u - RegionAt[region].x) * Aspect, v - RegionAt[region].y).magnitude < 0.018f) continue;   // keep the landmark clear
-                var at = new Vector3((u - 0.5f) * MapW, 0.009f + h, (v - 0.5f) * MapH);
-                float s = 0.7f + (float)rng.NextDouble() * 0.4f;
-                AddCylinder(tv, tn, tt, at, 0.01f * s, 0.06f * s, 5);
-                AddCrown(cv, cn, ct, at + Vector3.up * 0.05f * s, 0.05f * s, 0.09f * s, 7);
+                if (new Vector2((u - RegionAt[region].x) * Aspect, v - RegionAt[region].y).magnitude < 0.03f) continue;   // keep the landmark clear
+                var at = MapPoint(u, v);
+                var key = new Vector2Int(Mathf.FloorToInt(at.x / 2f), Mathf.FloorToInt(at.z / 2f));
+                List<Vector3> list;
+                if (!chunks.TryGetValue(key, out list)) { list = new List<Vector3>(); chunks[key] = list; }
+                list.Add(at);
                 placed++;
             }
-            if (placed == 0) return;
-            Merged("Crowns", cv, cn, ct, RenderKit.Lit(null, crownCol, 0.15f), g);
-            Merged("Trunks", tv, tn, tt, RenderKit.Lit(null, new Color32(84, 60, 40, 255), 0.15f), g);
+            var crownMat = RenderKit.Lit(null, crownCol, 0.15f);
+            var trunkMat = RenderKit.Lit(null, new Color32(84, 60, 40, 255), 0.15f);
+            foreach (var kv in chunks)
+            {
+                var centre = new Vector3((kv.Key.x + 0.5f) * 2f, 0f, (kv.Key.y + 0.5f) * 2f);
+                var chunk = new GameObject("Trees").transform;
+                chunk.SetParent(g, false); chunk.localPosition = centre;
+                var cv = new List<Vector3>(); var cn = new List<Vector3>(); var ct = new List<int>();
+                var tv = new List<Vector3>(); var tn = new List<Vector3>(); var tt = new List<int>();
+                foreach (var at in kv.Value)
+                {
+                    float s = (0.7f + (float)rng.NextDouble() * 0.4f) * TreeScale;
+                    var local = at - centre;
+                    AddCylinder(tv, tn, tt, local, 0.01f * s, 0.06f * s, 5);
+                    AddCrown(cv, cn, ct, local + Vector3.up * 0.05f * s, 0.05f * s, 0.09f * s, 7);
+                }
+                Merged("Crowns", cv, cn, ct, crownMat, chunk);
+                Merged("Trunks", tv, tn, tt, trunkMat, chunk);
+            }
         }
 
         void Merged(string name, List<Vector3> v, List<Vector3> n, List<int> t, Material mat, Transform parent)

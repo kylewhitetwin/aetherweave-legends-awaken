@@ -18,7 +18,7 @@ namespace Aetherweave
         // each chapter's road loops round its landmark (owner, 25 Dec: 15-20+ stages a chapter on a 4x4-screen world):
         // it starts on the side you arrive from and ends on the side facing the next chapter, going the long way round,
         // its stones evenly spaced along it however many there are. Each stop is nudged onto land toward the landmark.
-        const float HexR = 0.07f, InlayR = 0.047f;   // small until the world is scaled up to its 4x4 screens (build step 3)
+        const float HexR = 0.2f, InlayR = 0.135f;
         const float StoneGap = 0.016f;                // between stones along the road, in v units
         static readonly float[] RoadClear = { 0.062f, 0.035f, 0.04f, 0.035f, 0.035f, 0.03f, 0.035f, 0.035f, 0.035f, 0.035f };
 
@@ -151,10 +151,11 @@ namespace Aetherweave
                 for (int c = 0; c < 7; c++)
                 {
                     float a = c * Mathf.PI / 3f; float r = c == 6 ? 0f : HexR * 0.9f;
-                    float cu = uv.x + Mathf.Cos(a) * r / MapW, cv = uv.y + Mathf.Sin(a) * r / MapH;
+                    float cu = uv.x + Mathf.Cos(a) * r / WorldW, cv = uv.y + Mathf.Sin(a) * r / WorldH;
                     top += Height(cu, cv, Land(cu, cv)) / 7f;
                 }
-                h.top = new Vector3((uv.x - 0.5f) * MapW, 0.009f + top + 0.045f, (uv.y - 0.5f) * MapH);
+                var wa = WorldAt(uv.x, uv.y);
+                h.top = new Vector3(wa.x, 0.009f + top + 0.045f, wa.z);
                 var go = new GameObject("Hex " + s.id); go.transform.SetParent(parent, false); go.transform.position = new Vector3(h.top.x, 0f, h.top.z);
                 h.t = go.transform;
                 bool boss = s.isBoss;
@@ -164,6 +165,7 @@ namespace Aetherweave
                 var inl = Piece("Inlay", HexPrism(InlayR, h.top.y - 0.01f, h.top.y + 0.012f, 0.008f), h.inlay, h.t);
                 inl.transform.localPosition = Vector3.zero;
                 PaintHex(h);
+                Fold(h.t, HexR);
                 hexes.Add(h);
                 h.label = MakeLabel(h);
             }
@@ -176,10 +178,11 @@ namespace Aetherweave
                 {
                     float t = 0.5f;
                     var p = Vector3.Lerp(a.top, b.top, t);
-                    float pu = p.x / MapW + 0.5f, pv = p.z / MapH + 0.5f;
+                    float pu = p.x / WorldW + 0.5f, pv = p.z / WorldH + 0.5f;
                     float f = Land(pu, pv);
                     var stoneGo = Piece("Step", Meshes.Cylinder(0.035f, 0.025f, 8, 1f), pebble, parent);
                     stoneGo.transform.position = new Vector3(p.x, 0.009f + (f > 0f ? Height(pu, pv, f) : 0f), p.z);
+                    Fold(stoneGo.transform, 0.05f);
                 }
             }
             if (tokenAt < 0 || HexFor(tokenAt) == null || !HexFor(tokenAt).open) tokenAt = nextIndex >= 0 ? nextIndex : (hexes.Count > 0 ? LastOpen() : -1);
@@ -191,7 +194,7 @@ namespace Aetherweave
         Transform ChapterGroup(int chapter)
         {
             foreach (var g in groups) if (g.chapter == chapter) return g.t;
-            return world.transform;
+            return worldRoot;
         }
 
         /// <summary>A point near the one asked for that is on solid land in the same chapter (the coast is noisy).</summary>
@@ -289,10 +292,10 @@ namespace Aetherweave
         void BuildToken()
         {
             if (tokenAt < 0) return;
-            token = JadeTezca.Build(world.transform);   // the same piece walks the patolli board (beta 2)
+            token = JadeTezca.Build(worldRoot);   // the same piece walks the patolli board (beta 2)
             token.localScale = Vector3.one * 1.0f;
             var h = HexFor(tokenAt);
-            token.position = h != null ? h.top + Vector3.up * 0.14f : Vector3.zero;
+            token.localPosition = h != null ? h.top + Vector3.up * 0.14f : Vector3.zero;
             token.gameObject.SetActive(false);
             tokenShown = 0f;
         }
@@ -324,14 +327,14 @@ namespace Aetherweave
                     hopT += dt / 0.34f;
                     float k = Mathf.Clamp01(hopT);
                     var p = Vector3.Lerp(hopFrom, to.top + Vector3.up * 0.14f, k) + Vector3.up * Mathf.Sin(k * Mathf.PI) * 0.38f;
-                    token.position = p;
+                    token.localPosition = p;
                     var dir = to.top - hopFrom; dir.y = 0f;
                     if (dir.sqrMagnitude > 0.0001f) token.rotation = Quaternion.Slerp(token.rotation, Quaternion.LookRotation(dir), dt * 12f);
                     if (k >= 1f)
                     {
                         tokenAt = hops[0]; hops.RemoveAt(0);
                         Landing(to);
-                        hopFrom = token.position; hopT = 0f;
+                        hopFrom = token.localPosition; hopT = 0f;
                         if (hops.Count == 0 && openAfterHops >= 0) openDelay = 0.3f;
                     }
                     FollowToken(dt);
@@ -341,7 +344,7 @@ namespace Aetherweave
                     // floating over his hex: a slow bob, a gentle turn toward the camera
                     float drop = 1f - tokenShown;
                     float bob = Mathf.Sin(time * 2.1f) * 0.028f;
-                    token.position = cur.top + Vector3.up * (0.14f + bob + drop * drop * 1.6f);
+                    token.localPosition = cur.top + Vector3.up * (0.14f + bob + drop * drop * 1.6f);
                     var face = cam.transform.position - token.position; face.y = 0f;
                     if (face.sqrMagnitude > 0.001f) token.rotation = Quaternion.Slerp(token.rotation, Quaternion.LookRotation(face) * Quaternion.Euler(0f, Mathf.Sin(time * 0.7f) * 14f, 0f), dt * 2f);
                 }
@@ -355,6 +358,13 @@ namespace Aetherweave
                     CampaignScreen.ReturnTo(ScreenId.CampaignMap3D, ScreenId.Campaign);   // after the battle, back here
                     CampaignScreen.Prepare(Game.DB.stages[idx]);
                 }
+            }
+            // the piece hides past the paper's frame (the jade button brings the view back to him)
+            if (token != null && tokenShown > 0f)
+            {
+                var lp = token.localPosition;
+                bool vis = Inside(OnPaper(lp.x, lp.z)) > 0.05f;
+                if (token.gameObject.activeSelf != vis) token.gameObject.SetActive(vis);
             }
             PlaceLabels(risen);
             UpdatePuffs(dt);
@@ -372,7 +382,8 @@ namespace Aetherweave
 
         void FollowToken(float dt)
         {
-            look = Vector3.Lerp(look, new Vector3(token.position.x, 0f, token.position.z - 0.3f), dt * 2.5f);
+            var lp = token.localPosition;
+            viewC = Vector2.Lerp(viewC, new Vector2(lp.x, lp.z - 0.3f / viewS), dt * 2.5f);
         }
 
         /// <summary>A tap on the map: the nearest hex under the finger. Open: Tezca hops there (his own hex opens its card);
@@ -383,7 +394,8 @@ namespace Aetherweave
             Hex best = null; float bestD = Screen.height * 0.07f;
             foreach (var h in hexes)
             {
-                var sp = cam.WorldToScreenPoint(h.top);
+                if (!h.t.gameObject.activeInHierarchy) continue;
+                var sp = cam.WorldToScreenPoint(worldRoot.TransformPoint(h.top));
                 if (sp.z <= 0f) continue;
                 float d = (new Vector2(sp.x, sp.y) - screen).magnitude;
                 if (d < bestD) { bestD = d; best = h; }
@@ -406,7 +418,7 @@ namespace Aetherweave
                 if (h != null && h.open) hops.Add(i);
                 if (i == best.index) break;
             }
-            hopFrom = token.position; hopT = 0f;
+            hopFrom = token.localPosition; hopT = 0f;
             openAfterHops = best.index;
         }
 
@@ -419,8 +431,8 @@ namespace Aetherweave
             {
                 order++;
                 if (h.label == null) continue;
-                var sp = cam.WorldToScreenPoint(h.top + Vector3.up * 0.02f);
-                bool show = risen && sp.z > 0f && h.t.gameObject.activeInHierarchy;
+                var sp = cam.WorldToScreenPoint(worldRoot.TransformPoint(h.top + Vector3.up * 0.02f));
+                bool show = risen && sp.z > 0f && h.t.gameObject.activeInHierarchy && (viewS >= 0.5f || h.index == tokenAt || h.next);   // zoomed out, only Tezca's and the next stage keep their plaques
                 Vector2 local;
                 if (sp.z > 0f && RectTransformUtility.ScreenPointToLocalPointInRectangle(labelLayer, new Vector2(sp.x, sp.y), null, out local))
                     h.label.anchoredPosition = local + new Vector2(0f, -46f);   // just below the hex
@@ -439,8 +451,8 @@ namespace Aetherweave
         void Puff(Vector3 at)
         {
             var m = RenderKit.Unlit(UI.Soft != null ? UI.Soft.texture : null, new Color(0.85f, 0.78f, 0.64f, 0.6f), 3001);
-            var go = Piece("Puff", Meshes.FlatQuad(0.5f), m, world.transform);
-            go.transform.position = at;
+            var go = Piece("Puff", Meshes.FlatQuad(0.5f), m, worldRoot);
+            go.transform.localPosition = at;
             puffs.Add(new Puff_ { t = go.transform, m = m, age = 0f });
         }
 
