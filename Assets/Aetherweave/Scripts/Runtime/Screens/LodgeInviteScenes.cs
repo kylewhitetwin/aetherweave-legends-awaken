@@ -1310,7 +1310,7 @@ namespace Aetherweave
                     "H:Same time tomorrow? I'll let you win. Once. Maybe.") },
                 { "tavern", Sc("hildergrant",
                     "~Hildergrant is already at the best table when you arrive, shuffling a deck one-handed.",
-                    "H:Weaver! There you are, looking like a winning hand as always. I took the liberty of ordering. The fish is good tonight. I know because I bet Nsaku it wouldn't be.",
+                    "H:Weaver! There you are, looking like a winning hand as always. I took the liberty of ordering. The fish is good tonight. I know because I bet the tavern keeper it wouldn't be.",
                     "~He fans the cards across the table between the plates.",
                     "H:Pick a card. Any card. ...Not that one.",
                     "~You pick another. He doesn't even look at it.",
@@ -1326,7 +1326,7 @@ namespace Aetherweave
                     "~The city drops away behind you. He watches the market shrink with a trader's eye.",
                     "N:You can tell a lot about a city by its docks. Tonatitlan's are honest. Busy, but honest. Rare thing.",
                     "S:The ports I came up in weren't. Every crate had a false bottom. Every smile had a price.",
-                    "N:Funny. The best offer I ever had came from a man who never smiled at all. That should have told me something.",
+                    "N:Funny. The best offer I ever had came from a man who only smiles once he's already won. That should have told me something.",
                     "~The chinampa fields rise ahead. He sits up for a better look.",
                     "U:Now that's a sound investment. You can't burn a field that's half water. You can't steal a crop that grows back every season.",
                     "N:I used to think the only safe wealth was the kind you carried in your pocket. These people grow theirs. Patiently.",
@@ -1351,7 +1351,7 @@ namespace Aetherweave
                     "S:I never learned to read them. I was too busy reading people. Who was lying, who was scared, who'd pay double.",
                     "~He turns his cup slowly in his hands.",
                     "S:It's a lonely way to live, Weaver. Always reading the table. Never just sitting at it.",
-                    "S:I was invited to the biggest table in the world once. A fleet of my own. A seat beside a lord who owns half the coast. I walked away from it.",
+                    "S:I was invited to the biggest table in the world once. A fleet of my own. A seat beside a lord who owns half the Ashen Sea. I walked away from it.",
                     "D:Some nights I still lie awake counting what I left on that table. I'm good at counting. It's a very long count.",
                     "N:You're the first person in a long while I haven't been reading. Not because you're simple. Because I don't need to.",
                     "H:You're exactly what you show. That's either very rare, or very foolish. I've decided it's rare.",
@@ -1364,28 +1364,28 @@ namespace Aetherweave
                     "S:I'll tell you a secret, Weaver. I haven't lost a card game in eleven years.",
                     "S:Not because I'm lucky. Because I never play a game I might lose. Not with cards. Not with people.",
                     "~He reaches for his coat on the bench and takes out a folded letter, sealed with black wax. He doesn't open it. He just turns it over in his wet fingers.",
-                    "N:This came yesterday. Slipped under my door. Same as every month. No name on it. There never is.",
+                    "N:This came yesterday. Left on my card table by a blade buyer from the east road. Same as every month. No name on it. There never is.",
                     "S:It's an offer. From the other side. They wanted me before you did, Weaver, and they offered a great deal more. They still do.",
-                    "C:Ships. Gold. Ports that would open at my name. A seat where the real decisions get made. And what do I have here? A tab at Nsaku's and a very nice bathhouse.",
+                    "C:Ships. Gold. Ports that would open at my name. A seat where the real decisions get made. And what do I have here? A tab at the tavern and a very nice bathhouse.",
                     "D:I don't regret walking away. Mostly. But a gambler always knows exactly what he left on the table. I can tell you to the coin.",
                     "S:Every decision's a wager. Every morning I wake up here, I'm betting against the best odds I was ever given.",
                     "~He looks at the deck on the rim for a long moment.",
                     "E:With you I don't know the odds. I've tried to work them out. I can't.",
                     "H:It's terrifying. I think I like it. ...Don't tell the letter.") },
                 { "room", Sc("hildergrant",
-                    "~Hildergrant knocks with a flourish and leans in the doorway, grinning. The grin doesn't quite reach his eyes tonight.",
+                    "~Hildergrant raps on the doorpost with a flourish and leans in the doorway, grinning. The grin doesn't quite reach his eyes tonight.",
                     "H:A house call! I don't do these for just anyone. Only for people with impeccable taste in friends. So, you.",
                     "~He wanders the room, appraising things out of habit, then sits on your windowsill and takes out a letter sealed with black wax.",
-                    "S:You've earned the truth, so here it is. Before Aldent ever put a chain on me, he put a chair out for me.",
+                    "S:You've earned the truth, so here it is. Long before Aldent's sails came here, he put a chair out for me. Across the Ashen Sea.",
                     "N:Lord Aldent collects people. I was one he wanted. A dealer with a good memory and no loyalties. He offered me a fleet, Weaver. A fleet.",
                     "E:And I took his coin. For a season. I'm not proud of it. I trade with anyone. That was my whole philosophy.",
                     "S:Then I saw what he does with the people he collects. The ones in cages. The ones in chains, fighting for him. I walked out of his hall the same night.",
-                    "A:He doesn't lose gracefully. His raiders found me on the coast road. Tied me up in a supply tent like a crate of salt. Then, later, the chain.",
+                    "A:He doesn't lose gracefully. I took the first ship west that would have me. I've stayed one step ahead of his sails ever since. Until this spring.",
                     "~He holds up the letter.",
                     "N:And still the offers come. Every month. \"The chair is still yours. Come back, and the past is forgiven.\" This one came this morning.",
-                    "D:I'd be lying if I said it doesn't sting. A man like me, offered everything, choosing a lodge and a tab at Nsaku's. Some days it feels like the worst bet I ever made.",
+                    "D:I'd be lying if I said it doesn't sting. A man like me, offered everything, choosing a city that isn't mine and a tab at the tavern. Some days it feels like the worst bet I ever made.",
                     "S:Every choice is a gamble, Weaver. Every single one. I've spent my life making sure I only took bets I'd already won.",
-                    "S:Staying here isn't one of those. Every morning I'm betting on you. On a lodge. On people who might lose. It's the first bet I've ever made without knowing the odds.",
+                    "S:Staying here isn't one of those. Every morning I'm betting on you. On this city. On people who might lose. It's the first bet I've ever made without knowing the odds.",
                     "~He takes out his deck and shuffles it, slow and steady, then holds it out to you.",
                     "N:So. Old habits. Cut the deck. High card, I burn the letter. Low card... well. Let's see what the cards think of me.",
                     "?Hildergrant holds out the deck.|Cut the deck|This isn't a bet",
@@ -4988,7 +4988,8 @@ namespace Aetherweave
                 case "tezca/tezca_shrine": return "7-17";   // owner, 26 Dec: after Balam's night outside Tezca's door
                 // the new campaign (25 Dec): Hildergrant joins the road at 2-5 and Marrek at 6-18; Lucien, Ishan and Nsaku were
                 // freed bosses of the old campaign and aren't bound in the new one, so their scenes that speak of it wait for a lore review
-                case "hildergrant/room": return "2-5";
+                case "hildergrant/room": case "hildergrant/hild_cards": return "8-6";   // owner, 26 Dec: they name Aldent, first named at 8-6
+                case "hildergrant/tavern": return "4-21";   // owner, 26 Dec: Kael is there, and first appears at 4-21
                 case "lucien/bath": case "lucien/room": return LoreReview;
                 case "ishan/bath": case "ishan/room": return LoreReview;
                 case "griff/bath": case "griff/room": return LoreReview;

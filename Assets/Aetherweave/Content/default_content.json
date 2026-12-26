@@ -7695,7 +7695,7 @@
      "choices": [
       {
        "text": "What happened?",
-       "reply": "I ran. Fast. Turns out foxes are good at that. I kept the card as a reminder."
+       "reply": "I ran. Fast. Turns out wolves are good at that. I kept the card as a reminder."
       },
       {
        "text": "So you really never cheat?",
@@ -7755,7 +7755,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He tucks the singed card into your coat pocket."
+     "text": "He presses the singed card into your hand."
     },
     {
      "kind": "Say",
@@ -14696,13 +14696,13 @@
     {
      "kind": "Say",
      "speaker": "hildergrant",
-     "text": "One game, Weaver. I owe you one, after betting myself away like a fool.",
+     "text": "One game, Weaver. I owe you one, after walking off at Cacamatl's gate like a fool.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "hildergrant",
-     "text": "Want to know a secret? I wasn't brave in the Vault. I was terrified. Betting is what I do when I'm scared. It feels like choosing.",
+     "text": "Want to know a secret? I wasn't brave at that gate. I was terrified. Betting is what I do when I'm scared. It feels like choosing.",
      "choices": []
     },
     {
@@ -14715,8 +14715,8 @@
        "reply": "...That's a terrible bet for you. Everyone's always scared around me. But fine. Deal."
       },
       {
-       "text": "You still saved us time.",
-       "reply": "I did, didn't I? Ha. The house always wins, eventually."
+       "text": "You still warned us.",
+       "reply": "I did, didn't I? 'Watch his hands.' Ha. The house always wins, eventually."
       }
      ]
     },
@@ -16716,7 +16716,7 @@
     {
      "kind": "Say",
      "speaker": "hildergrant",
-     "text": "Travellers! Wonderful. I'll wager you a silver piece you can't get my cart out of that mud.",
+     "text": "Travellers! Wonderful. I'll wager you a silver piece you can't get my handcart out of that mud.",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
@@ -16929,7 +16929,7 @@
     {
      "kind": "Say",
      "speaker": "hildergrant",
-     "text": "I've seen steel like that once. In a port town, on a ship that flew nobody's flag.",
+     "text": "I know steel like that. Where I come from, every lord's guard wears it. I didn't think it had crossed the sea yet.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
