@@ -10558,6 +10558,138 @@
    ]
   },
   {
+   "id": "tavi_ep1",
+   "owner": "tavi",
+   "episode": 0,
+   "title": "First with the News",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It's barely light when someone skids to a stop beside you: Tavi, breathless, his staff across his shoulders."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "News! You're the first. I always tell the first person I see, and today I waited until it was you."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tavi",
+     "text": "",
+     "choices": [
+      {
+       "text": "What's the news?",
+       "reply": "The cook's turkey laid an egg in the Great Chief's sandal. ...It's not big news. I'll do better tomorrow."
+      },
+      {
+       "text": "You waited for me?",
+       "reply": "Only a little. Twenty breaths. That's a long time for a runner."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Up on the temple top, the old conch-blower sounds the dawn. Tavi's ears twitch, and his feet are already turning."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "Tomorrow, then. Same place. I'll have bigger news. I'll find some, or I'll make some. ...Not make some. Find some."
+    }
+   ]
+  },
+  {
+   "id": "tavi_ep2",
+   "owner": "tavi",
+   "episode": 1,
+   "title": "The Long Way Round",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At dusk, Tavi is waiting by the canal road with a painted message rolled under his arm, and for once he isn't bouncing."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "It's for the West Gate. The short way goes past the old ceiba, and the owls nest in it. Will you walk with me? You don't have to. ...You can, though."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tavi",
+     "text": "",
+     "choices": [
+      {
+       "text": "The short way, together.",
+       "reply": "Past the tree? ...All right. You walk on the tree side. You're bigger. Owls like small."
+      },
+      {
+       "text": "The long way's fine.",
+       "reply": "It's twice as far. ...Thanks. Nobody's ever said that. They say 'it's only birds'."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "You deliver the message as the first torches are lit. On the way back he talks the whole way, and checks the sky only twice."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "Twice! That's my best. I'm telling my mother. She'll pretend it's nothing, and then she'll tell the whole canal."
+    }
+   ]
+  },
+  {
+   "id": "tavi_ep3",
+   "owner": "tavi",
+   "episode": 2,
+   "title": "Straight Folds",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "On the canal steps below the palace, a mouse with Tavi's ears is beating a cotton cloak against the stone. Tavi stops so fast his staff swings round."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "Mother! This is the Weaver. Weaver, this is my mother. Don't tell her anything. She keeps it."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tavi",
+     "text": "",
+     "choices": [
+      {
+       "text": "What would she keep?",
+       "reply": "Everything. That I'm scared of herons. That I eat standing up. She's got a whole basket of it."
+      },
+      {
+       "text": "She's proud of you.",
+       "reply": "She's proud of straight folds. ...And me. She says I'm the second-straightest thing in the palace."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "His mother folds the Great Chief's cloak into a perfect square, hands it to Tavi to carry up, and holds his sleeve a moment longer than she needs to."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tavi",
+     "text": "She does that every time, like I might run off. ...I always come back, though."
+    }
+   ]
+  },
+  {
    "id": "lanu_ep1",
    "owner": "lanu",
    "episode": 0,

@@ -105,6 +105,14 @@ namespace Aetherweave
             L(Emotion.Neutral, "The gardeners gave up on this corner. Good. More dark for me."),
         };
 
+        /// <summary>Tavi's lines by the Palace Stair, where the messengers wait (his early-morning hours). Approved by the owner 26 Dec.</summary>
+        [NoAutoStaticsCleanup] public static readonly Line[] TaviStair =
+        {
+            L(Emotion.Neutral, "Waiting for a message. Waiting's the hard part. Running's the easy part."),
+            L(Emotion.Happy, "Weaver! Anything to carry? I'll carry anything. Not owls."),
+            L(Emotion.Neutral, "My father hands out the messages from the bottom step. If he calls my name, I'm already gone."),
+        };
+
         /// <summary>Renzo's lines at his stall at sunrise. Approved by the owner 26 Dec.</summary>
         [NoAutoStaticsCleanup] public static readonly Line[] RenzoStall =
         {

@@ -3878,6 +3878,33 @@ namespace Aetherweave
                     "~He gets up, brushes off the crumbs, and stops in the doorway.",
                     "N:I sleep better since you came. Loud noises don't make me jump the way they did. My mother says it's because you're usually close by.",
                     "H:She's right. She's always right. ...Goodnight, Weaver. If anything happens, I'll blow the conch, and then I'll come straight here.") },
+                { "tavi_final1", Sc("tavi",   // owner-approved 26 Dec ("The bottom step"): his final scene, after your room; it follows your answer there
+                    "~Dawn at the Palace Stair. An old mouse sits on the bottom step with a basket of painted messages, his knees wrapped in cloth. Tavi stands beside him, not bouncing at all.",
+                    "S:Weaver. This is my father. He taught me every roof. ...I'm going to tell him. The part nobody knows. I wanted you here.",
+                    "@Acatl|H:Tell me what, little runner?",
+                    "D:The day the beasts came, I didn't blow the conch first. I ran. Right past it, all the way up the hill. Then I came back.",
+                    "~His father is quiet for a moment. Then he laughs, a creaky old laugh, and pats the step beside him.",
+                    "@Acatl|H:I know. I was sitting right here. I saw you go up the hill like your tail was on fire. And I saw you go back down.",
+                    "@Acatl|N:Every runner runs from something once. Most of them never come back down the hill. You came back.",
+                    "U:You knew? This whole time?",
+                    "@Acatl|H:Forty years on this step. Nobody gets past me.",
+                    "~Tavi sits down beside him, very slowly. His father hands him the top message from the basket, then a second one to you.",
+                    "H:\"You came back.\" He said it too. ...That's two of you. That's news. I'm first with it.",
+                    "H:Come on, Weaver. Yours goes to the tavern. First delivery of the day. We'll race.") },
+                { "tavi_final2", Sc("tavi",   // owner-approved 26 Dec ("The bottom step"): his final scene, after your room; it follows your answer there
+                    "~Dawn at the Palace Stair. An old mouse sits on the bottom step with a basket of painted messages, his knees wrapped in cloth. Tavi stands beside him, not bouncing at all.",
+                    "S:Weaver. This is my father. He taught me every roof. ...I'm going to tell him. The part nobody knows. I wanted you here.",
+                    "@Acatl|H:Tell me what, little runner?",
+                    "D:The day the beasts came, I didn't blow the conch first. I ran. Right past it, all the way up the hill. Then I came back.",
+                    "~His father is quiet for a moment. Then he laughs, a creaky old laugh, and pats the step beside him.",
+                    "@Acatl|H:I know. I was sitting right here. I saw you go up the hill like your tail was on fire. And I saw you go back down.",
+                    "@Acatl|N:Your legs were scared. You weren't. My father said that to me, the first time I ran from something.",
+                    "U:That's... that's MY line. That's what I say!",
+                    "@Acatl|H:It was his first. Then mine. Then yours. Lines get passed down, like knees.",
+                    "~Tavi sits down beside him, very slowly, and looks at you.",
+                    "H:So you said Grandfather's line, without even knowing it. ...That's news. I'm first with it.",
+                    "~His father hands him the top message from the basket, then a second one to you.",
+                    "H:Come on, Weaver. Yours goes to the tavern. First delivery of the day. We'll race.") },
             };
 
             d["renzo"] = new Dictionary<string, HangLine[]>
