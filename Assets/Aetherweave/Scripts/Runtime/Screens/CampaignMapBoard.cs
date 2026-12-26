@@ -321,7 +321,29 @@ namespace Aetherweave
                     if (tokenShown >= 1f) Landing(HexFor(tokenAt));
                 }
                 var cur = HexFor(tokenAt);
-                if (hops.Count > 0)
+                if (journey != null && journey.test) UpdateTestJourney(dt);
+                else if (hops.Count > 0 && (journey != null || (cur != null && HexFor(hops[0]) != null && HexFor(hops[0]).chapter != cur.chapter)))
+                {
+                    // the next stone is in another chapter: the whole journey there, on foot and by boat
+                    var to = HexFor(hops[0]);
+                    if (journey == null)
+                    {
+                        // forward to the next chapter: its leg; anything else (going back): straight along the ground
+                        journey = to.chapter == cur.chapter + 1 ? BuildJourney(cur.chapter, cur.top, to.top) : null;
+                        if (journey == null) { journey = new Journey { lookS = 0.62f }; AddSeg(journey, false, cur.top, new List<Vector2>(), to.top); }
+                    }
+                    if (UpdateJourney(dt))
+                    {
+                        journey = null; ClearRouteInk();
+                        tokenAt = hops[0]; hops.RemoveAt(0);
+                        token.localPosition = to.top + Vector3.up * 0.14f;
+                        Landing(to);
+                        hopFrom = token.localPosition; hopT = 0f;
+                        GlideTo(new Vector2(to.top.x, to.top.z), ChapterS);
+                        if (hops.Count == 0 && openAfterHops >= 0) openDelay = 0.3f;
+                    }
+                }
+                else if (hops.Count > 0)
                 {
                     var to = HexFor(hops[0]);
                     hopT += dt / 0.34f;
@@ -368,6 +390,7 @@ namespace Aetherweave
             }
             PlaceLabels(risen);
             UpdatePuffs(dt);
+            UpdateWakes(dt);
         }
 
         /// <summary>A landing: a click, a squash and a puff of dust round the hex.</summary>
@@ -390,7 +413,7 @@ namespace Aetherweave
         /// not open yet: says which stage comes first.</summary>
         void TapAt(Vector2 screen)
         {
-            if (hops.Count > 0 || tokenShown < 1f) return;
+            if (hops.Count > 0 || tokenShown < 1f || journey != null) return;
             Hex best = null; float bestD = Screen.height * 0.07f;
             foreach (var h in hexes)
             {

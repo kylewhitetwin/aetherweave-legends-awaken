@@ -249,6 +249,8 @@ namespace Aetherweave
                         float near = Mathf.Clamp01(1f + dPx / (34f * scale));
                         float k = (inLake ? 0.55f : 0.18f + near * 0.3f);
                         r *= 1f - 0.16f * k; g *= 1f - 0.04f * k; b *= 1f + 0.02f * k;
+                        // a lake is painted in its water's own colour, so it reads the same where its 3D water hides near the frame
+                        if (inLake) { r = Mathf.Lerp(r, 84f, 0.7f); g = Mathf.Lerp(g, 136f, 0.7f); b = Mathf.Lerp(b, 136f, 0.7f); }
                     }
                     ink = Mathf.Max(ink, 1f - Mathf.Clamp01((Mathf.Abs(dPx) - 0.9f * scale) / (0.9f * scale)));
                     if (f < 0f && !inLake)
@@ -296,7 +298,17 @@ namespace Aetherweave
                     // chapters not yet reached: bare paper, no land drawn (it inks itself in once you get there)
                     if (ink > 0f) { r = Mathf.Lerp(r, Ink.r, ink); g = Mathf.Lerp(g, Ink.g, ink); b = Mathf.Lerp(b, Ink.b, ink); }
                     float blank = Blank(u, v);
-                    if (blank > 0f) { r = Mathf.Lerp(r, pr, blank); g = Mathf.Lerp(g, pg, blank); b = Mathf.Lerp(b, pb, blank); }
+                    if (blank > 0f)
+                    {
+                        r = Mathf.Lerp(r, pr, blank); g = Mathf.Lerp(g, pg, blank); b = Mathf.Lerp(b, pb, blank);
+                        // not reached yet: a faint pencil sketch of the coasts, lakes and the great river, broken like a
+                        // quick hand drawing, so the world's size shows before its ink does
+                        float pen = 1f - Mathf.Clamp01((Mathf.Abs(dPx) - 0.7f * scale) / (0.8f * scale));
+                        if (f > 0f) { float rv = SegDist(sp2, Amazon) * pxPerV; pen = Mathf.Max(pen, (1f - Mathf.Clamp01(Mathf.Abs(rv - 1.6f * scale) / (0.7f * scale))) * 0.8f); }
+                        float gap = Mathf.PerlinNoise(u * 260f + 3f, v * 260f + 9f);
+                        pen *= Mathf.SmoothStep(0.25f, 0.45f, gap) * blank * 0.58f;
+                        if (pen > 0f) { r = Mathf.Lerp(r, 96f, pen); g = Mathf.Lerp(g, 90f, pen); b = Mathf.Lerp(b, 84f, pen); }
+                    }
                     ink = 0f;
                     // the compass rose in the western sea: two rings and an eight-pointed star
                     var rp = new Vector2((u - rose.x) * Aspect, v - rose.y);

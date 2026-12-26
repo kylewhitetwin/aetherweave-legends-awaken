@@ -437,14 +437,15 @@ namespace Aetherweave
                 if (!chapterOpen[c]) continue;
                 int ch = c;
                 string name = Game.DB.ChapterName(c);
-                var b = UI.Button(badgeLayer, Roman[c] + (string.IsNullOrEmpty(name) ? "" : "  " + name), () =>
+                string label = string.IsNullOrEmpty(name) ? "Chapter " + Roman[c] : name.StartsWith("Chapter") ? name : Roman[c] + "  " + name;   // owner screenshot: "I Chapter I" doubled the numeral
+                var b = UI.Button(badgeLayer, label, () =>
                 {
                     var w = WorldAt(RegionAt[ch].x, RegionAt[ch].y);
                     GlideTo(new Vector2(w.x, w.z), ChapterS);
                     AudioManager.I.Sfx("choice");
                 }, BtnStyle.Dark, 22);
                 var rt = b.GetComponent<RectTransform>();
-                rt.sizeDelta = new Vector2(Mathf.Min(360f, 60f + (Roman[c].Length + (name ?? "").Length) * 12f), 54f);
+                rt.sizeDelta = new Vector2(Mathf.Min(380f, 50f + label.Length * 12f), 54f);
                 var cg = b.gameObject.AddComponent<CanvasGroup>();
                 badges.Add(new Badge { chapter = c, at = MapPoint(RegionAt[c].x, RegionAt[c].y) + Vector3.up * 0.9f, rt = rt, cg = cg });
             }

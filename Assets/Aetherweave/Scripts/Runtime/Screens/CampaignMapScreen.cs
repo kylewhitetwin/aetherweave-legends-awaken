@@ -67,6 +67,7 @@ namespace Aetherweave
         public override void OnClose()
         {
             DestroyTiles();
+            DestroyTravel();
             if (world != null) { world.SetActive(false); Object.Destroy(world); }   // hidden at once: Destroy waits for the frame end, and a 3D screen opened in the same frame looks up the scene light
             world = null;
             if (revealTex != null && revealPhase != 5) Object.Destroy(revealTex);   // left before the reveal finished: it plays again next time
@@ -113,6 +114,7 @@ namespace Aetherweave
             BuildWorldRoot();
             BuildTiles();
             BuildBoard();
+            BuildHarbours();
             StartView();
             UpdateCamera(0f);
         }
@@ -151,6 +153,9 @@ namespace Aetherweave
                     GameRoot.I.Navigate(ScreenId.CampaignMap3D);
                 }, BtnStyle.Dark, 22);
                 UI.Place(ink.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-260, 24), new Vector2(200, 60));
+                // testing only: Tezca travels the next leg between chapters (walk, harbour, boat), one leg per tap
+                var trip = UI.Button(root, "Test: journey", () => TestJourney(), BtnStyle.Dark, 22);
+                UI.Place(trip.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-480, 24), new Vector2(210, 60));
             }
         }
 

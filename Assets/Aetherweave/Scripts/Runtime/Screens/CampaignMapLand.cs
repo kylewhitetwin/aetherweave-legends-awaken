@@ -34,6 +34,15 @@ namespace Aetherweave
         /// <summary>The map region a chapter plays in (past the tenth, the capital's).</summary>
         static int ChapterRegion(int chapter) { return chapter >= 0 && chapter < RegionAt.Length ? chapter : 0; }
 
+        /// <summary>Distance to a region's heart; the capital's counts shorter close by (so its road rings the lake),
+        /// but not far out at sea (a distant island stays with its own neighbours).</summary>
+        static float RegionDist(float u, float v, Vector2 c, int ch)
+        {
+            float d = new Vector2((u - c.x) * Aspect, v - c.y).magnitude;
+            if (ch != 0) return d;
+            return d < 0.12f ? d / 1.35f : d - 0.12f + 0.12f / 1.35f;
+        }
+
         /// <summary>The chapter region nearest this point and how far inside it this point is (0 at a border).</summary>
         static int Region(float u, float v, out float margin)
         {
@@ -42,7 +51,7 @@ namespace Aetherweave
             {
                 var c = i < RegionAt.Length ? RegionAt[i] : new Vector2(RegionExtra[i - RegionAt.Length].x, RegionExtra[i - RegionAt.Length].y);
                 int ch = i < RegionAt.Length ? i : (int)RegionExtra[i - RegionAt.Length].z;
-                float d = new Vector2((u - c.x) * Aspect, v - c.y).magnitude / (ch == 0 ? 1.35f : 1f);   // the capital's region is wider: its road rings the lake
+                float d = RegionDist(u, v, c, ch);   // the capital's region is wider near it: its road rings the lake
                 if (d < d1) { if (ch != best) d2 = d1; d1 = d; best = ch; }
                 else if (d < d2 && ch != best) d2 = d;
             }
@@ -70,7 +79,7 @@ namespace Aetherweave
                 var c = i < RegionAt.Length ? RegionAt[i] : new Vector2(RegionExtra[i - RegionAt.Length].x, RegionExtra[i - RegionAt.Length].y);
                 int ch = i < RegionAt.Length ? i : (int)RegionExtra[i - RegionAt.Length].z;
                 if (ch == own) continue;
-                float d = new Vector2((u - c.x) * Aspect, v - c.y).magnitude / (ch == 0 ? 1.35f : 1f);
+                float d = RegionDist(u, v, c, ch);
                 if (d < best) { best = d; other = ch; }
             }
             return other;
