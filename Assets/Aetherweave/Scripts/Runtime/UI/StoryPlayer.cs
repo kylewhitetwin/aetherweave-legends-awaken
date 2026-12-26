@@ -650,7 +650,20 @@ namespace Aetherweave
         int clock;
         const int MaxCast = 6;
 
-        static string NpcKey(string name) { return string.IsNullOrEmpty(name) ? null : name.Trim().ToLowerInvariant().Replace(' ', '_'); }
+        /// <summary>The Resources/Story/Cast file key for a named person: lower case, spaces to underscores, apostrophes dropped
+        /// (K'inich -> kinich). A few people use art filed under another name (Atlaco wears the old Coralgate lord set).</summary>
+        static string NpcKey(string name)
+        {
+            if (string.IsNullOrEmpty(name)) return null;
+            string k = name.Trim().ToLowerInvariant().Replace(' ', '_').Replace("'", "").Replace("\u2019", "");
+            string alias;
+            return NpcArtAlias.TryGetValue(k, out alias) ? alias : k;
+        }
+
+        static readonly System.Collections.Generic.Dictionary<string, string> NpcArtAlias = new System.Collections.Generic.Dictionary<string, string>
+        {
+            { "atlaco", "coralgate_lord" },
+        };
 
         /// <summary>The stage key of a line's character: hero id, "enemy:" id, or "npc:" name (named people with art in Resources/Story/Cast).</summary>
         static string CastKey(StoryLine l)

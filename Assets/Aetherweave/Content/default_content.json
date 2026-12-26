@@ -2547,6 +2547,43 @@
    "traitChance": 0.5,
    "traitPower": 0.35,
    "desc": "A teacher chained to a star calendar in another country. Between blows, he begs you to stop him."
+  },
+  {
+   "id": "chain_keeper",
+   "name": "The Chain-Keeper",
+   "element": "ember",
+   "hpMul": 2.4,
+   "atkMul": 1.6,
+   "defMul": 1.35,
+   "speed": 110,
+   "boss": false,
+   "tier": 9,
+   "trait": "Sunder",
+   "traitChance": 0.4,
+   "traitPower": 0.3,
+   "desc": "A scarred war-hound in steel who holds the stone that binds the lion prince, wrapped round his fist on a cord.",
+   "art": "warhound_tracker",
+   "tint": [
+    0.55,
+    0.52,
+    0.58
+   ]
+  },
+  {
+   "id": "boss_aurelian_bound",
+   "name": "Aurelian, Tidebound",
+   "element": "tide",
+   "hpMul": 7.8,
+   "atkMul": 1.95,
+   "defMul": 1.35,
+   "speed": 118,
+   "boss": true,
+   "tier": 12,
+   "hero": "aurelian",
+   "trait": "Harden",
+   "traitChance": 0.45,
+   "traitPower": 0.2,
+   "desc": "A drowned prince guarding a harbour that isn't his. He bows before he strikes, and apologises after."
   }
  ],
  "stages": [
@@ -4478,6 +4515,409 @@
    "outro": "",
    "power": 1.0,
    "place": "home",
+   "waves": []
+  },
+  {
+   "id": "6-1",
+   "name": "The Steel Trail",
+   "chapter": 5,
+   "level": 41,
+   "boss": false,
+   "intro": "stage_6-1",
+   "outro": "",
+   "power": 1.0,
+   "place": "home",
+   "waves": []
+  },
+  {
+   "id": "6-2",
+   "name": "The Shore Path South",
+   "chapter": 5,
+   "level": 41,
+   "boss": false,
+   "intro": "stage_6-2",
+   "outro": "",
+   "power": 1.15,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "reefjaw",
+      "direwolf"
+     ]
+    },
+    {
+     "enemies": [
+      "reefjaw",
+      "direwolf",
+      "direwolf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6-3",
+   "name": "The Salt Flats",
+   "chapter": 5,
+   "level": 42,
+   "boss": false,
+   "intro": "stage_6-3",
+   "outro": "",
+   "power": 1.15,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "thornboar",
+      "cinderbat"
+     ]
+    },
+    {
+     "enemies": [
+      "thornboar",
+      "cinderbat",
+      "stormdrake"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6-4",
+   "name": "The Fish Sheds",
+   "chapter": 5,
+   "level": 42,
+   "boss": false,
+   "intro": "stage_6-4",
+   "outro": "stage_6-4_after",
+   "power": 1.15,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "ironshod_boar",
+      "ironshod_ram"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_boar",
+      "ironshod_ram",
+      "ironshod_badger"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6-5",
+   "name": "The Beach Patrol",
+   "chapter": 5,
+   "level": 43,
+   "boss": false,
+   "intro": "stage_6-5",
+   "outro": "",
+   "power": 1.15,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "ironshod_boar",
+      "ironshod_ram"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_boar",
+      "warhound_tracker",
+      "ironshod_ram"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6-6",
+   "name": "Marrek",
+   "chapter": 5,
+   "level": 43,
+   "boss": false,
+   "intro": "stage_6-6",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "6-7",
+   "name": "Under the Nets",
+   "chapter": 5,
+   "level": 44,
+   "boss": false,
+   "intro": "stage_6-7",
+   "outro": "",
+   "power": 1.15,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "ironshod_badger",
+      "reefjaw"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_badger",
+      "ironshod_badger",
+      "reefjaw"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6-8",
+   "name": "The Water Gate",
+   "chapter": 5,
+   "level": 44,
+   "boss": false,
+   "intro": "stage_6-8",
+   "outro": "stage_6-8_after",
+   "power": 1.15,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "ironshod_boar",
+      "reefjaw"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_boar",
+      "ironshod_badger",
+      "tidebreaker"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6-9",
+   "name": "The Flooded Storerooms",
+   "chapter": 5,
+   "level": 45,
+   "boss": false,
+   "intro": "stage_6-9",
+   "outro": "",
+   "power": 1.15,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "ironshod_boar",
+      "ironshod_badger"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_boar",
+      "ironshod_badger",
+      "warhound_tracker"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6-10",
+   "name": "Atlaco",
+   "chapter": 5,
+   "level": 45,
+   "boss": false,
+   "intro": "stage_6-10",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "6-11",
+   "name": "Aurelian in the Corridor",
+   "chapter": 5,
+   "level": 46,
+   "boss": false,
+   "intro": "stage_6-11",
+   "outro": "stage_6-11_after",
+   "power": 1.2,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "ironshod_boar",
+      "ironshod_ram"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_boar",
+      "ironshod_ram",
+      "ironshod_badger"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6-12",
+   "name": "The Reef at Low Tide",
+   "chapter": 5,
+   "level": 46,
+   "boss": false,
+   "intro": "stage_6-12",
+   "outro": "stage_6-12_after",
+   "power": 1.2,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "reefjaw",
+      "tidebreaker"
+     ]
+    },
+    {
+     "enemies": [
+      "reefjaw",
+      "tidebreaker",
+      "reefjaw"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6-13",
+   "name": "The Deep Channel",
+   "chapter": 5,
+   "level": 47,
+   "boss": false,
+   "intro": "stage_6-13",
+   "outro": "",
+   "power": 1.2,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "tidebreaker",
+      "reefjaw"
+     ]
+    },
+    {
+     "enemies": [
+      "tidebreaker",
+      "tidebreaker",
+      "reefjaw"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6-14",
+   "name": "Boss: Aurelian",
+   "chapter": 5,
+   "level": 47,
+   "boss": true,
+   "intro": "stage_6-14",
+   "outro": "stage_6-14_after",
+   "power": 1.25,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "chain_keeper",
+      "ironshod_boar"
+     ]
+    },
+    {
+     "enemies": [
+      "boss_aurelian_bound"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6-15",
+   "name": "The Rising",
+   "chapter": 5,
+   "level": 48,
+   "boss": false,
+   "intro": "stage_6-15",
+   "outro": "",
+   "power": 1.2,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "ironshod_ram",
+      "ironshod_badger"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_ram",
+      "ironshod_captain",
+      "ironshod_badger"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6-16",
+   "name": "The Harbour Streets",
+   "chapter": 5,
+   "level": 48,
+   "boss": false,
+   "intro": "stage_6-16",
+   "outro": "",
+   "power": 1.2,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "ironshod_boar",
+      "ironshod_ram",
+      "ironshod_badger"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_boar",
+      "warhound_tracker",
+      "ironshod_captain"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6-17",
+   "name": "Boss: Durgan on the palace steps",
+   "chapter": 5,
+   "level": 49,
+   "boss": true,
+   "intro": "stage_6-17",
+   "outro": "stage_6-17_after",
+   "power": 1.3,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "boss_durgan_free"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6-18",
+   "name": "Chalchapan Free",
+   "chapter": 5,
+   "level": 49,
+   "boss": false,
+   "intro": "stage_6-18",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
    "waves": []
   },
   {
@@ -19323,6 +19763,1762 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "Later, Tavi takes the long way round the archive. Then, after a moment, he turns back and takes the short way.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_6-1",
+   "owner": "",
+   "episode": -1,
+   "title": "The Steel Trail",
+   "background": "council",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Morning, the council hall. Three shards hum on Itzel's cushion. Xico's painted message lies open on the floor before the throne: a harbour drawn in red, a chain across its mouth, a boar on the steps.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Chalchapan has paid us tribute since my grandfather's day. Salt, fish, shell. If someone else sits on Atlaco's steps, someone else eats his tribute.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And sharpens our enemies' blades with it. Send soldiers.",
+     "choices": [],
+     "name": "Yaotl",
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Send an envoy first. Send me.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Old Atlaco would never hand his piece of the wheel to a boar. If he hid it, he hid it where only the sea could find it.",
+     "choices": [],
+     "name": "Itzel",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Then go, envoy. Take who you need.",
+     "choices": [],
+     "name": "Balam"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I'll get my pack.",
+     "choices": [],
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Not you, Hector. Every guard in this city learned to fight obsidian. You've fought steel now. Teach them.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Hector looks at Tezca. Then he nods, slowly.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "...Yes, Great Chief.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Yaotl",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "I'm coming. It's my old lord's steel. I want to see the hand that sells it.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "I'm coming because the boar is there.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Itzel",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "And an envoy needs a herald! Still. Again. I practised on the pigeons.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "",
+     "name": "Balam",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "And somebody has to patch you all up. Again.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Let's get that harbour back.",
+       "reply": "Together, then."
+      },
+      {
+       "text": "Ready when you are.",
+       "reply": "Then we leave now."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "As they go, Yaotl calls after them.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "hector",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Bring back the harbour, prince. And its tribute.",
+     "choices": [],
+     "name": "Yaotl",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca doesn't answer. On the jungle road, he saw what tribute meant to the people who paid it.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_6-2",
+   "owner": "",
+   "episode": -1,
+   "title": "The Shore Path South",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The path runs south along the coast between the dunes and the sea. Bram says he can smell the boar already. It's seaweed.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_6-3",
+   "owner": "",
+   "episode": -1,
+   "title": "The Salt Flats",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "White salt pans, abandoned: the salt-rakers have fled. Their beasts haven't.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_6-4",
+   "owner": "",
+   "episode": -1,
+   "title": "The Fish Sheds",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Chalchapan's harbour, seen from the dunes: a curved bay full of fishing boats going nowhere. Iron chains stretch across the harbour mouth. Soldiers in steel plate patrol the beach.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "There. My old lord's blades, on their belts.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Below the dunes stand rows of fish-drying sheds. From one comes a smell of grilled fish, and a voice arguing with nobody.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "...one fish. One. A whole bay full of them, and they let me take one a day. ...Who's there? I smell lake. I smell... a prince.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Pizo!",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "Prince! And the one with the strange eyes! I came down the coast after the fish, like I told you. Then the boar came, and the chains came, and now nobody goes in or out. I've been living in this shed for a moon.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "You look thin.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "I look hungry. It's different.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Steel boots on the boards outside. The patrol has heard them.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_6-4_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Fish Sheds",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "Five of them, down. Can you do that every day? Because there are a lot more.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "pizo",
+     "text": "",
+     "choices": [
+      {
+       "text": "Come with us.",
+       "reply": "Into the city? Through the chains? ...Good. I was getting bored of this shed."
+      },
+      {
+       "text": "We need a guide.",
+       "reply": "You need a nose. Lucky you."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_6-5",
+   "owner": "",
+   "episode": -1,
+   "title": "The Beach Patrol",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "More steel on the beach. The patrol's friends have come looking for it.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_6-6",
+   "owner": "",
+   "episode": -1,
+   "title": "Marrek",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Dusk. A hidden cove beyond the last fish shed. A long, low boat heaped with nets sits in the shallows. On the nets, ankles crossed, lies an otter with a grin, writing in a ledger.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Pizo Reedwhistle. Still nose-first into trouble.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "Marrek. Still lying on other people's nets.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "My nets. Mostly. And your friends? No, let me guess. A prince, a herald, a bandaged ocelot, the Pit's champion, a fawn, and...",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks at the Weaver for a long time.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "...something I've never seen before. I'll write that down.",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You know who I am?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "I know everyone in every harbour. It's how I eat. Marrek Tidewell. I move things people would rather didn't move.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "A smuggler.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "A merchant with flexible hours.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "We need to get into the palace. To Lord Atlaco.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Of course you do. Everyone wants the old turtle, because everyone wants what he hid. The boar's been tearing up my harbour for a moon looking for it. I can slip you in under my nets, through the water gate. The guards wave me through. I sell them their beer.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "What do you want for it?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Not gold. Gold is heavy. A favour, owed to me by the prince of Tonatitlan. To be named later.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "That sounds dangerous.",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "It's the safest kind. I always pay my debts, and I always collect them.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "marrek",
+     "text": "",
+     "choices": [
+      {
+       "text": "Tezca, don't.",
+       "reply": "He will, though. Look at his face."
+      },
+      {
+       "text": "Take the deal.",
+       "reply": "A sensible Weaver. I like you already."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...Deal. One favour.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Marrek writes it down, and his grin sharpens as he looks at Pizo.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "And you've brought me a nose. The turtle hid his piece somewhere in the reef, and nobody knows where. But a nose like that could find a pearl in a whale.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "I've found worse things in a whale.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "One thing. How did the boar's ships get through the reef at all? Everyone says nobody gets into this harbour without a Chalchapan pilot.",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The grin doesn't move. The pen does: it stops.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Lucky sailors. Now, everyone under the nets. Mind the hooks.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_6-7",
+   "owner": "",
+   "episode": -1,
+   "title": "Under the Nets",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Under a heap of wet nets, across the bay in the dark. A patrol boat comes alongside, and it turns out Marrek's beer doesn't work on everyone.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_6-8",
+   "owner": "",
+   "episode": -1,
+   "title": "The Water Gate",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The palace's water gate is a low arch over black water. Beyond it the storerooms are half flooded: jars floating, steps disappearing down into the dark.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "From here you swim. Ten strokes, then steps. I'll keep the boat warm.",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Pizo stops at the edge.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "...I'll go round.",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "There's no round.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "Then I'll wait here.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Pizo. Can you swim?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "I've never needed to. I don't go deeper than my knees. Nobody needs to go deeper than their knees.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Linden sits down on the step beside him.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Then don't swim. Hold on to Bram's tail. He's the best swimmer here, and he's too proud to let you sink.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "That's true. Both parts.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Eyes on the steps, not the water. Ten strokes. I'll count them with you.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Pizo grabs Bram's tail like a rope. Linden counts. On \"eight\", something moves in the dark water ahead.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_6-8_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Water Gate",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, dripping and shaking:",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "...Ten. That was ten.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "That was ten.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "I'm never doing that again.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Marrek calls from the boat:",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "You're doing it again on the way out!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
+    }
+   ]
+  },
+  {
+   "id": "stage_6-9",
+   "owner": "",
+   "episode": -1,
+   "title": "The Flooded Storerooms",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Up through the storerooms: crates of steel blades stacked to the ceiling, burned with the same foreign mark Xico saw in Tlaxcatlan. The guards don't like visitors.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_6-10",
+   "owner": "",
+   "episode": -1,
+   "title": "Atlaco",
+   "background": "palace",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The throne room of Chalchapan: shell-white walls, a floor of blue tile like water. On a great seat carved like a breaking wave sits an old sea turtle, very still. Two steel guards stand outside his door, facing out. The crew comes in by the servants' door behind the throne. The old turtle doesn't turn his head.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "More of the boar's men? I've told you. I don't know. I'm very old and very forgetful.",
+     "choices": [],
+     "name": "Atlaco",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "We're not his. I'm Tezca, son of Balam.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Now Atlaco turns, slowly. His eyes are sharp.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Balam's boy. Tonatitlan. Come to make sure your father's salt still arrives?",
+     "choices": [],
+     "name": "Atlaco",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Come to help.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Tonatitlan has taken my city's salt and fish and shell for sixty years. My people mend their nets with thread, because the rope goes north to you. And now the son comes to help. What will Tonatitlan take for helping?",
+     "choices": [],
+     "name": "Atlaco",
+     "emotion": "angry"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca opens his mouth, and closes it. He heard the same thing on the jungle road, from a chief who wouldn't bow.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You're right. We took. My father, and his father. I can't give it back, and I can't promise for my father.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Then what can you promise?",
+     "choices": [],
+     "name": "Atlaco"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Only what's yours, Tezca.",
+       "reply": "Only what's mine, then."
+      },
+      {
+       "text": "Promise him the tribute ends.",
+       "reply": "I can't. That isn't mine to give. But this is."
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "My word. As long as I have any say, Chalchapan won't be traded away again. Not to the boar, not to his lord, not to anyone.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A long silence. Then the old turtle laughs, a dry sound like sand.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "An honest prince. The sea must be boiling.",
+     "choices": [],
+     "name": "Atlaco",
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Listen, then. The night the boar's ships came, I swam the stone out myself, the way I swam as a boy. There's a cave on the outer reef, under the black rocks. Its mouth only shows at the lowest tide, an hour before dawn, past a deep channel. I hid the stone at the back, in the dark.",
+     "choices": [],
+     "name": "Atlaco"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "A cave only a turtle can reach.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "A turtle, or a fool. Tomorrow's tide is the lowest of the moon. Go, before the boar's champion finds you.",
+     "choices": [],
+     "name": "Atlaco"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "His champion?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Steel boots in the corridor outside, and a voice: soft, polite, and empty.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_6-11",
+   "owner": "",
+   "episode": -1,
+   "title": "Aurelian in the Corridor",
+   "background": "palace",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The crew slips out by the servants' door. The corridor runs back toward the storerooms, and steel guards are coming up it, fast.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Through them!",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "left"
+    }
+   ]
+  },
+  {
+   "id": "stage_6-11_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Aurelian in the Corridor",
+   "background": "palace",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, the corridor goes quiet. Then the lamps along the wall flicker, one by one.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A young lion in a sea-green coat walks out of the shadows, a slim sword in his hand and a thin crown of coral in his mane. His eyes are empty. A chain of light runs from his chest back down the corridor, to a scarred war-hound in steel who holds a glowing stone on a cord wrapped round his fist.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Champion. Nobody leaves.",
+     "choices": [],
+     "name": "Chain-Keeper",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The lion bows to them, beautifully, the way a prince bows. Then he moves. Xico's spear goes flying. Bram hits the wall. Tezca's blow cuts nothing but air.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "aurelian",
+     "text": "Forgive me. I am not permitted to lose.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "We can't beat him here. Back to the water gate!",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bram",
+     "text": "",
+     "choices": [
+      {
+       "text": "Run for the water gate!",
+       "reply": "Running!"
+      },
+      {
+       "text": "Bram, grab Pizo!",
+       "reply": "Got him!"
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "They run: down the stairs, into the black water, ten strokes with Pizo shrieking on Bram's tail, and into Marrek's boat, which is already moving.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "I said on the way out! Everyone down!",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "On the water gate's steps, the lion stands and watches them go. Behind him, the war-hound is shouting for boats.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "The tide. We have to reach the reef before they do.",
+     "choices": [],
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "id": "stage_6-12",
+   "owner": "",
+   "episode": -1,
+   "title": "The Reef at Low Tide",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "An hour before dawn. The sea has drained off the outer reef, leaving black rocks, pools and coral sharp as knives. Behind them, across the bay, lanterns: Durgan's boats, coming. Things are crawling out of the rock pools.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_6-12_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Reef at Low Tide",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "There. Under the black rocks. ...And there's the channel.",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The cave mouth sits beyond a narrow channel of deep, dark water, running fast with the tide.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "...No.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Pizo...",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "I did ten strokes. I'm not doing a river.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Marrek uncoils a rope from his shoulder.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "You don't swim it. I tie this end here. You tie the other round your middle. You walk the bottom if you can, you pull if you can't, and if you let go, I pull you back.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "And if you let go?",
+     "choices": [],
+     "emotion": "confused"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "I never let go of anything valuable.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Pizo looks at the channel. At the cave. He sniffs, and his ears go up.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "...It's in there. I can smell it. Like a hot stone after rain. ...Fine. FINE. Tie the rope.",
+     "choices": [],
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "id": "stage_6-13",
+   "owner": "",
+   "episode": -1,
+   "title": "The Deep Channel",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Pizo goes into the channel on Marrek's rope, step by step along the bottom. The rest hold the rocks against everything the dark water sends up, and the tide is turning.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_6-14",
+   "owner": "",
+   "episode": -1,
+   "title": "Boss: Aurelian",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Pizo comes up out of the cave mouth half drowned, coughing, grinning, and holding something that glows.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "Found it! Hot stone after rain! I told you! I...",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The water is rising fast. On the black rocks above them stands the lion in the sea-green coat, dripping, sword drawn. Behind him is the scarred war-hound with the glowing stone on his fist. Out on the water, Durgan's boats wait.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The stone, little thief. Champion, take it.",
+     "choices": [],
+     "name": "Chain-Keeper",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "aurelian",
+     "text": "I am sorry. The tide is coming in, and you will all drown. Please put down the stone.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "The other stone, on the hound's fist. If we can get it off him...",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Taking things off people is my whole trade.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "marrek",
+     "text": "",
+     "choices": [
+      {
+       "text": "Marrek, get that stone!",
+       "reply": "Already on it."
+      },
+      {
+       "text": "Everyone, hold the rocks!",
+       "reply": "Hold them. I'll do the rest."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_6-14_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Aurelian",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, in the spray, Marrek's paw moves once. The glowing stone on the war-hound's fist is suddenly in the otter's paw, then in the air, then in the Weaver's hands. It is warm, and it hums; a thread of light runs from it to the lion, pulled tight like a chain. The Weaver presses the stone to the chain, and it breaks with a sound like a bell.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The war-hound roars, crashes into the Weaver, tears the stone back and dives off the rocks into the channel. A moment later he is hauled, dripping, into one of Durgan's boats.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "He's got it back!",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Let him. The chain's broken. Look.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The lion lowers his sword. Colour comes back into his eyes: blue, and very tired. He looks at the sea rising round his boots.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "aurelian",
+     "text": "The water. The last thing I remember is the water. My father's ship, going down in the storm. And then a voice in my chest, telling me to guard a harbour that was not mine.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "You don't have to guard it any more.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "aurelian",
+     "text": "No. I will not stand in someone else's harbour any longer.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He bows again, properly this time.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "aurelian",
+     "text": "Prince. I owe you a kingdom, and I have none to give. Forgive me.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Light rises round him like sea mist, and he fades, a little at a time, until only the drops of water where he stood are left.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "Did he just bow and vanish? Is that allowed?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "xico",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "The panther did that too. It's a summoned-hero thing.",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "The water's at our knees. Marrek, the boat!",
+     "choices": [],
+     "emotion": "surprised"
+    }
+   ]
+  },
+  {
+   "id": "stage_6-15",
+   "owner": "",
+   "episode": -1,
+   "title": "The Rising",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Dawn. Marrek's boat runs straight into the harbour, past the boar's boats, toward the bell tower at the end of the long pier.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Durgan has more soldiers than we have. We can't take a city with eight of us.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "We don't have to. Chalchapan can take it back. It just needs someone to tell it to.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tzayul looks up at the bell tower, and swallows.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Herald-in-training. In training. ...Here I go.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He climbs. At the top he rings the bell once, twice, three times. Then he fills his chest, and his voice rolls out across the water the way the bell did.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "PEOPLE OF CHALCHAPAN! Your lord is alive! His stone is safe! The boar's champion is gone! Pick up your oars and your nets and your fishing spears, and take back your harbour!",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "For a heartbeat, nothing. Then doors open all along the waterfront: fishers, salt-rakers, grandmothers with gutting knives. Out in the bay, Marrek's smugglers row for the chain boom with axes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Cut it, lads! Cut it and the fish go free! ...And the boats. Mostly the boats.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
+    }
+   ]
+  },
+  {
+   "id": "stage_6-16",
+   "owner": "",
+   "episode": -1,
+   "title": "The Harbour Streets",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The whole city is in the streets. The steel soldiers fall back, street by street, toward the palace steps, where the boar is waiting.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_6-17",
+   "owner": "",
+   "episode": -1,
+   "title": "Boss: Durgan on the palace steps",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The palace steps. Durgan sits at the top, a roast fish in one hand and his claymore across his knees, laughing at the crowd.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "The lizard! And the prince who doesn't stay down! You took my champion. That was rude.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "He's mine. I've waited since the feast.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Bram steps in front of him.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "No. He's mine. You and me, boar. Round two. No weapons.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Durgan drops the claymore with a clang, delighted.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "HA! No weapons! Finally, someone civilised!",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "...I hate you both.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "bram",
+     "text": "",
+     "choices": [
+      {
+       "text": "Go get him, Bram!",
+       "reply": "Watch this."
+      },
+      {
+       "text": "We're right behind you.",
+       "reply": "Stay there. Watch this."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_6-17_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Durgan",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, Bram and Durgan go down the palace steps locked together, bellowing, and land in the fountain at the bottom. Durgan comes up laughing. Bram comes up laughing. Then Durgan staggers, and for the first time, he gives ground.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "HA! Good! Good! Again!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A horn sounds from the harbour. On the deck of the largest ship, a slim grey figure stands at the rail. When she speaks, the voice that comes across the water is not hers: deep, slow and cold, a voice none of them has ever heard. Every steel soldier in the square goes still.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Durgan. Enough. Come back to the ship.",
+     "choices": [],
+     "name": "Neli",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Durgan's grin fades. He looks at the ship, at Bram, at the crowd.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "...My lord calls.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He picks up his claymore and backs away down the steps.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "I owe you a mead, crocodile. I'll pay it on the next battlefield.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Alligator!",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "As the ship begins to turn, Tezca runs to the edge of the harbour wall.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "NELI! I know where you came from! You were born one of us!",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At the rail, the grey figure goes very still. For one beat she doesn't move at all. Then she turns away, and the ship sails out through the broken chain into the morning.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_6-18",
+   "owner": "",
+   "episode": -1,
+   "title": "Chalchapan Free",
+   "background": "palace",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The throne room, that evening. Atlaco is back on his wave-carved seat, and the room is full of fishers, salt-rakers and smugglers, all very loud. The old turtle raises one flipper, and the room goes quiet. Pizo steps forward and puts the glowing shard in it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The boy who came to help. Sixty years we paid you in salt. Now I give you this for nothing.",
+     "choices": [],
+     "name": "Atlaco",
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "...No. Not for nothing. I want one thing back. An end to the tribute. Chalchapan's salt for Chalchapan's children.",
+     "choices": [],
+     "name": "Atlaco",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca is quiet for a moment.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I can't promise that for my father. It isn't mine to give. But I'll ask him, in front of his whole council, with your salt still on my hands. You have my word.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Your word again. It held up well last time. Take the stone.",
+     "choices": [],
+     "name": "Atlaco"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "text": "",
+     "choices": [
+      {
+       "text": "He'll keep it.",
+       "reply": "I'll hold him to it."
+      },
+      {
+       "text": "Tezca keeps his word.",
+       "reply": "So I've noticed."
+      }
+     ],
+     "name": "Atlaco"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "In the corner, Marrek is writing in his ledger.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "And one favour, still owed. I haven't forgotten, prince.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I didn't think you would.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "Good. Now. Who wants the best boat on the coast? Because I find, suddenly, that I'd like to see where you go next.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "He wants to come.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "marrek",
+     "text": "I want to come.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "He always wants to come. He just makes you pay for it.",
+     "choices": [],
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "If it's adventure you want, smuggler, here's a story my grandmother told me. Down the coast, in the mangrove swamps, there are ruins older than any city. Stone heads as tall as houses. A people so old nobody remembers their name. And they say those people kept a piece of the sun.",
+     "choices": [],
+     "name": "Atlaco"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "A shard.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Maybe. Maybe just a story. My grandmother also said turtles could fly.",
+     "choices": [],
+     "name": "Atlaco",
+     "emotion": "happy"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "xico",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "I'm going home. Somebody has to tell the Pit about the fountain.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "marrek",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "You got Durgan. You got Durgan, and I got a corridor.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Next time, little cat.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Next time, I get him.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Marrek glances at his ledger, at Tezca, at the Weaver. Then he closes it quickly, as if he'd rather nobody read the older pages.",
      "choices": []
     }
    ]
