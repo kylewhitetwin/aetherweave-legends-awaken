@@ -146,7 +146,7 @@ namespace Aetherweave
         {
             L(Emotion.Surprised, "You found me. Hm. Most people walk right over."),
             L(Emotion.Neutral, "Too bright out there. Sit. Mind the edge."),
-            L(Emotion.Embarrassed, "Pip waved at me from the bridge this morning. I didn't wave back. ...I waved a little."),
+            L(Emotion.Embarrassed, "Tochin waved at me from the bridge this morning. I didn't wave back. ...I waved a little."),
         };
 
         // Caelum and Lumen, approved by the owner 20 Dec ("Caelum and Lumen: personal areas")
@@ -167,7 +167,7 @@ namespace Aetherweave
         [NoAutoStaticsCleanup] public static readonly Line[] BartWorkshop =
         {
             L(Emotion.Neutral, "A strap, a rivet, a little patience. Most broken things only want attention."),
-            L(Emotion.Happy, "Pip comes by after his lessons. He hands me the wrong tool every time. I use it anyway."),
+            L(Emotion.Happy, "Tochin comes by after his lessons. He hands me the wrong tool every time. I use it anyway."),
             L(Emotion.Serious, "If your door rattles, bring me the latch. A rattling door is a door that will fail you."),
         };
         [NoAutoStaticsCleanup] public static readonly Line[] LucienTerrace =
@@ -181,7 +181,7 @@ namespace Aetherweave
         [NoAutoStaticsCleanup] public static readonly System.Collections.Generic.Dictionary<string, Line[]> Bath = new System.Collections.Generic.Dictionary<string, Line[]>
         {
             { "hildergrant", new[] { L(Emotion.Happy, "The water's warm, the company's fine, and nobody here can see my cards."), L(Emotion.Serious, "I left my good coat with the attendant. If it's gone, I'm robbing the bathhouse.") } },
-            { "bartholomew", new[] { L(Emotion.Neutral, "Armour's off for an hour. My shoulders don't know what to do with themselves."), L(Emotion.Serious, "Pip asked if knights bathe. Of course we do. A knight smells of honour, not horse.") } },
+            { "bartholomew", new[] { L(Emotion.Neutral, "Armour's off for an hour. My shoulders don't know what to do with themselves."), L(Emotion.Serious, "Tochin asked if knights bathe. Of course we do. A knight smells of honour, not horse.") } },
             { "elden", new[] { L(Emotion.Happy, "I've brought a book. Yes, to the bath. The steam only curls the pages a little."), L(Emotion.Neutral, "Hot water clears the mind. Mine has many questions in it today.") } },
             { "caelum", new[] { L(Emotion.Happy, "At court we had perfumed baths. This is better. No one's listening at the door."), L(Emotion.Neutral, "Mind the robe, Weaver. It's silk. Probably.") } },
             { "aurelian", new[] { L(Emotion.Surprised, "Warm water. Strange. The sea was never warm."), L(Emotion.Happy, "Durgan isn't here, so I win the breath-holding by default.") } },

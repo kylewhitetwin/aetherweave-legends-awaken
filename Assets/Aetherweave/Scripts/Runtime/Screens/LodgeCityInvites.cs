@@ -115,7 +115,7 @@ namespace Aetherweave
             new Outing { id = "cuica_steps", name = "Fire dancing on the festival steps", place = "The Festival Steps", bondNeeded = 3, nightOnly = true, you = new Vector3(0f, 0f, -43.6f), youFace = 180f, him = new Vector3(0f, 0.75f, -48.25f), hisFace = 0f },
             // the last hour on the palace roof over the west wing with Kemmet (owner-approved 23 Dec, "Kemmet's bond scenes: draft for approval")
             new Outing { id = "kemmet_roof", name = "The last hour with Kemmet", place = "The Palace Roof", bondNeeded = 3, nightOnly = true, you = new Vector3(-15.0f, 12f, 27.0f), youFace = 160f, him = new Vector3(-13.6f, 12f, 27.8f), hisFace = 200f },
-            new Outing { id = "pip_loft", name = "Bedtime at Pip's loft", place = "Pip's Loft", bondNeeded = 3, nightOnly = true, you = new Vector3(39.4f, LoftY, -36.2f), youFace = 235f, him = new Vector3(37.4f, LoftY, -37.2f), hisFace = 55f },
+            new Outing { id = "pip_loft", name = "Bedtime at Tochin's loft", place = "Tochin's Loft", bondNeeded = 3, nightOnly = true, you = new Vector3(39.4f, LoftY, -36.2f), youFace = 235f, him = new Vector3(37.4f, LoftY, -37.2f), hisFace = 55f },
             // Bram's follow-ups to his room scene's title-bout choice (owner-approved 26 Dec; hidden until then, see OutingHidden):
             // the bout at the Pit, staged at the Great Ball Court's seats, and the belts going up over the tavern bar
             // owner, 26 Dec: the minors get scenes of their own in place of the bathhouse (bond 3) and your room (bond 5)

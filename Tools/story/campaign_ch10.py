@@ -91,7 +91,7 @@ stage("10-5", "Too Late", 80, 1.0, [], "",
           ("S", "kael", "serious", "I have seen this before. Across the sea. A city that opened its gates."),
           ("S", "hector", None, "And?"),
           ("S", "kael", "sad", "And then this."),
-          ("N", "Bram has gone ahead, alone, to the middle of the plaza. He picks up something from the stones and turns it over: a long scabbard, big enough for a sword taller than Pip, its strap snapped."),
+          ("N", "Bram has gone ahead, alone, to the middle of the plaza. He picks up something from the stones and turns it over: a long scabbard, big enough for a sword taller than Tochin, its strap snapped."),
           ("S", "bram", "sad", "This is the boar's. He never takes it off."),
           ("S", "reyn", "serious", "Movement. The storehouses, east side. Someone's hiding."),
       ]))

@@ -57,7 +57,7 @@ namespace Aetherweave.EditorTools
                 p.battles = new[] { "The First String", "Paper and Paste", "Moths at the Lamps", "The Noodle Stall", "The Dark Canal", "Drifting Lights", "The Boatman's Landing", "Whispers on the Water", "Street of No Names", "The Unlit Bridge", "A Thousand Wings", "Grandmother's Door" };
                 p.trials = new[] { "Trial of Paper", "Trial of Smoke", "Trial of Flame" };
                 p.sceneTitles = new[] { "Hanging the Lanterns", "The Names Go Out", "What Did She Call Me?", "One Lamp Left", "The Street Remembers" };
-                p.sceneBeats = new[] { "Toma strings lanterns along the canal and tells the Weaver who each one is for.", "A lantern goes dark, and Toma can't recall whose it was.", "He forgets his grandmother's nickname for him, and stops smiling.", "Pip and Noct help him light the last lamp from other people's memories of him.", "The street is lit. Her nickname comes back, and he says it aloud." };
+                p.sceneBeats = new[] { "Toma strings lanterns along the canal and tells the Weaver who each one is for.", "A lantern goes dark, and Toma can't recall whose it was.", "He forgets his grandmother's nickname for him, and stops smiling.", "Tochin and Noct help him light the last lamp from other people's memories of him.", "The street is lit. Her nickname comes back, and he says it aloud." };
             }
             else if (i == 2)
             {
@@ -95,7 +95,7 @@ namespace Aetherweave.EditorTools
                 p.trials = new[] { "Trial of the Reef", "Trial of the Storm", "Trial of the Captain" };
                 p.sceneTitles = new[] { "All Aboard!", "Too Many Captains", "Where He Got the Map", "The Captain's Vote", "The Best Haul He Ever Made" };
                 p.sceneBeats = new[] {
-                    "Marrek strides into the lodge dressed as an admiral, slaps down a treasure map and hands out hats. Pip gets the smallest one and salutes.",
+                    "Marrek strides into the lodge dressed as an admiral, slaps down a treasure map and hands out hats. Tochin gets the smallest one and salutes.",
                     "Marrek, Finn and Aurelian all think they're in charge. Then a ship with no flag comes out of the fog, after the same treasure.",
                     "The map is in his father's handwriting. The treasure is the ship his father sank with. Marrek has known since the start, and he stops smiling.",
                     "He offers to turn back. The crew holds a vote. Every hat comes off for Captain Marrek, even Durgan's.",
@@ -106,7 +106,7 @@ namespace Aetherweave.EditorTools
                         "*|The lodge doors bang open. Marrek strides in wearing an admiral’s coat, a map under one arm and a tower of hats under the other.",
                         "marrek/Happy|Good news, you lot! I have a ship, a map and a hat for everyone. Who wants to be rich by breakfast?",
                         "pip/Happy|Me! I mean, aye aye! Is that right? Do I say it twice?",
-                        "*|Pip gets a red bandana, the smallest thing in the pile. He salutes so hard it slides over his eyes.",
+                        "*|Tochin gets a red bandana, the smallest thing in the pile. He salutes so hard it slides over his eyes.",
                         "durgan/Happy|Treasure? HA! I’m in. Is there lunch on this ship?",
                         "ishan|I shall navigate. North is that way. Probably.",
                         "?marrek|Where did you get the map?|Found it. In a drawer. My drawer. Rule one, Weaver: always smile. Rule two: never ask about maps.|Do I get a hat?|You get the best one. I kept it under my coat so Bram wouldn’t sit on it.",
@@ -133,7 +133,7 @@ namespace Aetherweave.EditorTools
                         "marrek|Right. We vote. We can turn around now, no hard feelings. You keep the hats.",
                         "durgan/Sad|Is this the part where we leave him? I don’t like this part.",
                         "bram/Serious|All in favour of turning back?",
-                        "*|Nobody moves. Pip sits on both his hands, just to be sure.",
+                        "*|Nobody moves. Tochin sits on both his hands, just to be sure.",
                         "aurelian/Happy|Then I vote for one captain. A crown should go to the one who cares, not the one with the hat.",
                         "*|One by one, the hats come off. Durgan’s comes off last. It was stuck on a tusk.",
                         "finn/Happy|Captain Marrek. Don’t let it go to your head.",
@@ -150,7 +150,7 @@ namespace Aetherweave.EditorTools
                         "durgan/Happy|A handful each! HA! And then lunch!",
                         "*|At the pier, someone calls out to ask how it went. Marrek opens his mouth to make a joke, and doesn’t.",
                         "marrek/Happy|It went well. I’d do it again. Same crew." } };
-                p.lines = new[] { "Something is nesting in the borrowed ship. Clear the deck.", "Bram sewed it himself. Defend it.", "The quick way out is through the reef. The reef disagrees.", "Three sets of orders, one fight.", "Ishan is navigating. Stay close.", "Durgan can’t swim. He jumped in anyway.", "Pip lit the fuse. Everyone duck.", "Aurelian knows the tune. He wishes he didn’t.", "Someone ate the last of the lunch.", "The sky turns black, right on course.", "No flag, no lamps. Time to knock.", "The last mile of his father’s map.", "An old guardian sleeps in the shallows. Wake it gently.", "The Plumed Storm circles the wreck.", "The ghost captain wears Marrek’s grin." };
+                p.lines = new[] { "Something is nesting in the borrowed ship. Clear the deck.", "Bram sewed it himself. Defend it.", "The quick way out is through the reef. The reef disagrees.", "Three sets of orders, one fight.", "Ishan is navigating. Stay close.", "Durgan can’t swim. He jumped in anyway.", "Tochin lit the fuse. Everyone duck.", "Aurelian knows the tune. He wishes he didn’t.", "Someone ate the last of the lunch.", "The sky turns black, right on course.", "No flag, no lamps. Time to knock.", "The last mile of his father’s map.", "An old guardian sleeps in the shallows. Wake it gently.", "The Plumed Storm circles the wreck.", "The ghost captain wears Marrek’s grin." };
             }
             return p;
         }

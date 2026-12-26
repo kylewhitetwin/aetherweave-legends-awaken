@@ -1258,7 +1258,7 @@ namespace Aetherweave
                 s.LookAt("Look at the workbench", hs.TransformPoint(new Vector3(-0.8f, 0f, d - t - 1.6f)), "Tools laid out in a straight row, largest to smallest. Nothing is out of place. Nothing would dare.");
                 s.LookAt("Look at the armour rack", hs.TransformPoint(new Vector3(hw - t - 1.4f, 0f, 3.2f)), "Breastplates and greaves from half the guard, each with a scrap of cloth tied on, naming its owner.");
                 s.LookAt("Look at the latches", hs.TransformPoint(new Vector3(-hw + t + 1.4f, 0f, 1.3f)), "A box of latches and hinges, oiled and sorted. Every loose door in the ring ends up here eventually.");
-                s.LookAt("Look at Pip's stool", hs.TransformPoint(new Vector3(0.8f, 0f, 1.4f)), "A small stool by the bench, worn smooth. A child's wooden sword leans against it.");
+                s.LookAt("Look at Tochin's stool", hs.TransformPoint(new Vector3(0.8f, 0f, 1.4f)), "A small stool by the bench, worn smooth. A child's wooden sword leans against it.");
             }
 
             public static void Corin(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t, float tx)

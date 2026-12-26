@@ -127,8 +127,8 @@ namespace Aetherweave
                 "Harvest Table also gives every ally 10 energy." } } },
             // batch 3: the 3-stars (turning 4-star, turning 5-star, full Ascension)
             { "pip", new Entry { passive = "Just in Case", text = new[] {
-                "Brave Hop gives 5 more energy and Pip a shield worth 10% of his max HP.",
-                "When an ally falls, Pip gains +20% ATK and 20 energy.",
+                "Brave Hop gives 5 more energy and Tochin a shield worth 10% of his max HP.",
+                "When an ally falls, Tochin gains +20% ATK and 20 energy.",
                 "Bloom Charge also strikes the enemy behind its target." } } },   // Pip is a Striker (23 Dec; was: lasts 1 turn longer)
             { "toma", new Entry { passive = "Lights the Way Home", text = new[] {
                 "Lantern Glow also heals each ally it Cleanses for 8% max HP.",

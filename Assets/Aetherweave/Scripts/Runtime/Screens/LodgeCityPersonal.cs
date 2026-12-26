@@ -333,7 +333,7 @@ namespace Aetherweave
             LookAt("Look at the honey rolls", new Vector3(38.6f, y, -37.9f), "A basket of honey rolls from the market, hidden behind the hay. You can see it from the stair. Everyone can see it from the stair.");
             Torch(s, new Vector3(40.6f, y + 1.2f, -38.5f), 6f, 0.22f);
             Merge(st);
-            NameRoom("Pip's Loft", SBx0, SBx1, SBz0, SBz1, LoftY - 0.6f, 5f);
+            NameRoom("Tochin's Loft", SBx0, SBx1, SBz0, SBz1, LoftY - 0.6f, 5f);
             NameRoom("The Stable", SBx0, SBx1, SBz0, SBz1, -1f, LoftY - 0.6f);
         }
 

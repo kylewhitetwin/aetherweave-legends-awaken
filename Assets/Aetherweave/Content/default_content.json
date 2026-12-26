@@ -831,7 +831,7 @@
   },
   {
    "id": "pip",
-   "name": "Pip Jadebloom",
+   "name": "Tochin Jadebloom",
    "title": "Fledgling Shield-bearer",
    "rarity": 3,
    "element": "verdant",
@@ -9684,7 +9684,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Pip is polishing a breastplate that is much too big for him."
+     "text": "Tochin is polishing a breastplate that is much too big for him."
     },
     {
      "kind": "Say",
@@ -9733,7 +9733,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Pip is staring up at a tall wall, ears flat."
+     "text": "Tochin is staring up at a tall wall, ears flat."
     },
     {
      "kind": "Say",
@@ -9782,7 +9782,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Pip presents you with a little jade flower charm, very solemnly."
+     "text": "Tochin presents you with a little jade flower charm, very solemnly."
     },
     {
      "kind": "Say",
@@ -9812,12 +9812,12 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "You tuck the jade flower into your coat. Pip glows with pride."
+     "text": "You tuck the jade flower into your coat. Tochin glows with pride."
     },
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "Shield-bearer Pip, reporting for duty. Forever and ever!"
+     "text": "Shield-bearer Tochin, reporting for duty. Forever and ever!"
     }
    ]
   },
@@ -11177,7 +11177,7 @@
     {
      "kind": "Say",
      "speaker": "lumen",
-     "text": "Pip sings \"the brave and the bread\". It's meant to be \"the brave and the dread\". His is better."
+     "text": "Tochin sings \"the brave and the bread\". It's meant to be \"the brave and the dread\". His is better."
     },
     {
      "kind": "Choice",
@@ -11384,7 +11384,7 @@
     {
      "kind": "Say",
      "speaker": "garrick",
-     "text": "Every dent's a hero I stood in front of. That one's Pip. That one's Bram, twice, because Bram."
+     "text": "Every dent's a hero I stood in front of. That one's Tochin. That one's Bram, twice, because Bram."
     },
     {
      "kind": "Choice",
@@ -11832,7 +11832,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "Shy things bite when they're cornered, Pip. Hold still, and I'll tend to your wounds.",
+     "text": "Shy things bite when they're cornered, Tochin. Hold still, and I'll tend to your wounds.",
      "choices": [],
      "emotion": "serious",
      "enter": "walk",
@@ -11842,7 +11842,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Pip turns, sees who is coming down the stairs, and nearly drops his broom.",
+     "text": "Tochin turns, sees who is coming down the stairs, and nearly drops his broom.",
      "choices": []
     },
     {
@@ -11957,7 +11957,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "I'm not a lord, Pip. And stay behind me.",
+     "text": "I'm not a lord, Tochin. And stay behind me.",
      "choices": [],
      "emotion": "serious"
     },
@@ -13654,13 +13654,13 @@
     {
      "kind": "Say",
      "speaker": "lucien",
-     "text": "Master Pip. A good day to you.",
+     "text": "Master Tochin. A good day to you.",
      "choices": []
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He bows. Pip squeaks with delight, and for the first time since the gate, Lucien laughs.",
+     "text": "He bows. Tochin squeaks with delight, and for the first time since the gate, Lucien laughs.",
      "choices": []
     }
    ]
@@ -13751,7 +13751,7 @@
      "choices": [
       {
        "text": "Draw us a map of the lodge.",
-       "reply": "The lodge? It has four rooms and Pip in all of them. ...Yes. That is exactly what I need."
+       "reply": "The lodge? It has four rooms and Tochin in all of them. ...Yes. That is exactly what I need."
       },
       {
        "text": "Draw the stars instead.",
@@ -15690,7 +15690,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Pip.",
+     "text": "Tochin.",
      "choices": [],
      "emotion": "angry"
     },
@@ -15704,7 +15704,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Pip, you're twelve.",
+     "text": "Tochin, you're twelve.",
      "choices": [],
      "emotion": "serious"
     },
@@ -15949,7 +15949,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Pip, in a whisper:",
+     "text": "Tochin, in a whisper:",
      "choices": []
     },
     {
@@ -16125,7 +16125,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He glances at Pip.",
+     "text": "He glances at Tochin.",
      "choices": []
     },
     {
@@ -16608,7 +16608,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Pip, half asleep:",
+     "text": "Tochin, half asleep:",
      "choices": []
     },
     {
@@ -16816,7 +16816,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He flips Pip a silver piece. Pip nearly drops it.",
+     "text": "He flips Tochin a silver piece. Tochin nearly drops it.",
      "choices": []
     },
     {
@@ -17344,7 +17344,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Pip. Behind me.",
+     "text": "Tochin. Behind me.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -17426,7 +17426,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He looks at his own gauntlets as if they belong to someone else. Then at Pip, small and wide-eyed in front of him.",
+     "text": "He looks at his own gauntlets as if they belong to someone else. Then at Tochin, small and wide-eyed in front of him.",
      "choices": []
     },
     {
@@ -17447,7 +17447,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Light rises round the warrior like morning mist. He fades, a little at a time, and is gone. Only a white plume from his helmet drifts down. Pip catches it.",
+     "text": "Light rises round the warrior like morning mist. He fades, a little at a time, and is gone. Only a white plume from his helmet drifts down. Tochin catches it.",
      "choices": []
     },
     {
@@ -17674,7 +17674,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A night march. Every time they stop, something finds them. Tzayul has stopped talking, which Pip finds more frightening than the hounds.",
+     "text": "A night march. Every time they stop, something finds them. Tzayul has stopped talking, which Tochin finds more frightening than the hounds.",
      "choices": []
     }
    ]
@@ -17841,7 +17841,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Pip holds up the white plume.",
+     "text": "Tochin holds up the white plume.",
      "choices": []
     },
     {
@@ -17921,7 +17921,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tzayul turns to Pip, overjoyed.",
+     "text": "Tzayul turns to Tochin, overjoyed.",
      "choices": []
     },
     {
@@ -18317,7 +18317,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Behind me, Pip.",
+     "text": "Behind me, Tochin.",
      "choices": []
     },
     {
@@ -18800,7 +18800,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Pip sits up, half asleep, sees a shape standing over Tezca, and does what he does with every shape he doesn't know. He waves.",
+     "text": "Tochin sits up, half asleep, sees a shape standing over Tezca, and does what he does with every shape he doesn't know. He waves.",
      "choices": []
     },
     {
@@ -18871,7 +18871,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "He didn't. Pip waved at him.",
+     "text": "He didn't. Tochin waved at him.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -18921,7 +18921,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "He came for me. Pip saw him first.",
+     "text": "He came for me. Tochin saw him first.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -19227,7 +19227,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The tunnel narrows to a crack between two shoulders of rock. Hector goes through sideways. Linden and Ollin slip after him. Pip doesn't even duck. Then Bram.",
+     "text": "The tunnel narrows to a crack between two shoulders of rock. Hector goes through sideways. Linden and Ollin slip after him. Tochin doesn't even duck. Then Bram.",
      "choices": []
     },
     {
@@ -19401,7 +19401,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Hector looks at the shaft. At Pip. At the shaft.",
+     "text": "Hector looks at the shaft. At Tochin. At the shaft.",
      "choices": []
     },
     {
@@ -19413,7 +19413,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Pip climbs. Halfway up a stone slips, and he hangs by one paw while Hector forgets to breathe. Then he is over the lip. A rope comes snaking down.",
+     "text": "Tochin climbs. Halfway up a stone slips, and he hangs by one paw while Hector forgets to breathe. Then he is over the lip. A rope comes snaking down.",
      "choices": []
     },
     {
@@ -19963,7 +19963,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "His eyes find Pip.",
+     "text": "His eyes find Tochin.",
      "choices": []
     },
     {
@@ -20001,7 +20001,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He is gone like a shadow at noon. Pip waves at the empty air, just in case.",
+     "text": "He is gone like a shadow at noon. Tochin waves at the empty air, just in case.",
      "choices": []
     }
    ]
@@ -28373,7 +28373,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Bram has gone ahead, alone, to the middle of the plaza. He picks up something from the stones and turns it over: a long scabbard, big enough for a sword taller than Pip, its strap snapped.",
+     "text": "Bram has gone ahead, alone, to the middle of the plaza. He picks up something from the stones and turns it over: a long scabbard, big enough for a sword taller than Tochin, its strap snapped.",
      "choices": []
     },
     {
@@ -29595,7 +29595,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Pip opens his mouth, sees Hector's face, and closes it.",
+     "text": "Tochin opens his mouth, sees Hector's face, and closes it.",
      "choices": []
     },
     {
@@ -29939,7 +29939,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A grey wolf warrior in white armour, with a white plume. A black panther. A lion with a crown of coral. A snow leopard in a long dark coat. An owl in crooked spectacles. A great boar with a sword taller than Pip. Chains of light run from all six of them back across the water to the flagship.",
+     "text": "A grey wolf warrior in white armour, with a white plume. A black panther. A lion with a crown of coral. A snow leopard in a long dark coat. An owl in crooked spectacles. A great boar with a sword taller than Tochin. Chains of light run from all six of them back across the water to the flagship.",
      "choices": []
     },
     {
@@ -30118,7 +30118,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "At the last cut before the city, the column stops. The white warrior walks on alone across the bridge. His eyes are empty. On the wall above, Pip drops his water jar.",
+     "text": "At the last cut before the city, the column stops. The white warrior walks on alone across the bridge. His eyes are empty. On the wall above, Tochin drops his water jar.",
      "choices": []
     },
     {
@@ -30133,7 +30133,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Pip is over the wall and down onto the causeway before anyone can grab him. He holds something up: a white plume, the one that drifted down in Tetzcatlan when the warrior faded.",
+     "text": "Tochin is over the wall and down onto the causeway before anyone can grab him. He holds something up: a white plume, the one that drifted down in Tetzcatlan when the warrior faded.",
      "choices": []
     },
     {
@@ -30167,7 +30167,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Pip! Behind me! Now!",
+     "text": "Tochin! Behind me! Now!",
      "choices": [],
      "emotion": "angry",
      "enter": "fade",
@@ -30179,8 +30179,8 @@
      "text": "",
      "choices": [
       {
-       "text": "Pip, get back!",
-       "reply": "Back, Pip! Shield up, and stay behind me!"
+       "text": "Tochin, get back!",
+       "reply": "Back, Tochin! Shield up, and stay behind me!"
       },
       {
        "text": "Hector, cover him!",
@@ -30224,7 +30224,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "On the wall, afterwards, Hector finds Pip still holding the plume.",
+     "text": "On the wall, afterwards, Hector finds Tochin still holding the plume.",
      "choices": []
     },
     {
@@ -30277,7 +30277,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Pip nods so hard his helmet slips over his eyes.",
+     "text": "Tochin nods so hard his helmet slips over his eyes.",
      "choices": []
     }
    ]
@@ -30561,7 +30561,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The last lamp goes out. A black panther steps out of the dark among the defenders, twin daggers drawn, his eyes empty. Nobody heard him come. Pip, on the wall with Hector, knows him at once.",
+     "text": "The last lamp goes out. A black panther steps out of the dark among the defenders, twin daggers drawn, his eyes empty. Nobody heard him come. Tochin, on the wall with Hector, knows him at once.",
      "choices": []
     },
     {
@@ -30642,7 +30642,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, the panther falls among the lamps, and the chain drags him back into the dark along the causeway. Pip stands at the cut, shouting after him.",
+     "text": "Afterwards, the panther falls among the lamps, and the chain drags him back into the dark along the causeway. Tochin stands at the cut, shouting after him.",
      "choices": []
     },
     {
@@ -31205,7 +31205,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Tzayul. Get me Ari, Kusi, Pip and Tavi. And every jar in the city.",
+     "text": "Tzayul. Get me Ari, Kusi, Tochin and Tavi. And every jar in the city.",
      "choices": [],
      "emotion": "serious"
     },
@@ -31256,7 +31256,7 @@
     {
      "kind": "Say",
      "speaker": "kusi",
-     "text": "A knot for every jar. Pip, take the end. Tavi, run it to the canoes. Don't spill. Don't talk. Don't... sneeze, Ari.",
+     "text": "A knot for every jar. Tochin, take the end. Tavi, run it to the canoes. Don't spill. Don't talk. Don't... sneeze, Ari.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -31489,7 +31489,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The gates of the temple hill. In front of them, a great boar with a sword taller than Pip, eyes empty, chain of light running back from his chest to a soldier behind him who holds a glowing stone on a pole like a lantern. Bram steps out alone.",
+     "text": "The gates of the temple hill. In front of them, a great boar with a sword taller than Tochin, eyes empty, chain of light running back from his chest to a soldier behind him who holds a glowing stone on a pole like a lantern. Bram steps out alone.",
      "choices": []
     },
     {
@@ -32078,7 +32078,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "On the north causeway, the grey wolf warrior finds Pip in the smoke and puts a gauntleted hand on his head.",
+     "text": "On the north causeway, the grey wolf warrior finds Tochin in the smoke and puts a gauntleted hand on his head.",
      "choices": []
     },
     {
@@ -32361,7 +32361,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He turns and runs. Down to the canals, shouting a name. Behind him the others follow: Pip with a white plume in his fist, Bram, Xico, Kusi, Linden.",
+     "text": "He turns and runs. Down to the canals, shouting a name. Behind him the others follow: Tochin with a white plume in his fist, Bram, Xico, Kusi, Linden.",
      "choices": []
     },
     {
@@ -36036,8 +36036,8 @@
    "owner": "pip",
    "cls": "DPS",
    "any": false,
-   "bestFor": "Best for Pip: ATK and crit damage for a little striker who hits above his size.",
-   "desc": "Pip's signature short sword: bronze, with a black obsidian blade and a jade flower on the guard.",
+   "bestFor": "Best for Tochin: ATK and crit damage for a little striker who hits above his size.",
+   "desc": "Tochin's signature short sword: bronze, with a black obsidian blade and a jade flower on the guard.",
    "pool": true,
    "icon": "wpn_sig_pip"
   },

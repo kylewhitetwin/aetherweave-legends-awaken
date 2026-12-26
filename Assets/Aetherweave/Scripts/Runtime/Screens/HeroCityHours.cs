@@ -21,7 +21,7 @@ namespace Aetherweave
         {
             new Entry("tezca", 17, 20, "Tezca's Room", "tezca_room"),
             new Entry("reyn", 21, 5, "Reyn's Camp", "reyn_camp"),
-            new Entry("pip", 20, 22, "Pip's Loft", "pip_loft"),
+            new Entry("pip", 20, 22, "Tochin's Loft", "pip_loft"),
             new Entry("bram", 5, 8, "Bram's Training Yard", "bram_yard"),
             new Entry("hector", 17, 20, "The Warden's Room", "hector_watch"),
             new Entry("rowan", 5, 8, "Linden's Herb Garden", "linden_garden"),
