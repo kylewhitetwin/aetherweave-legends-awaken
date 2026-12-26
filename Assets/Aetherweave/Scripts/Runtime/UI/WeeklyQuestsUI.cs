@@ -15,7 +15,7 @@ namespace Aetherweave
             switch (r.kind)
             {
                 case ShopItemKind.Gems: return r.amount + " gems";
-                case ShopItemKind.Gold: return r.amount.ToString("N0") + " gold";
+                case ShopItemKind.Gold: return r.amount.ToString("N0") + " beans";
                 case ShopItemKind.SummonTicket: return r.amount + " Summon Ticket" + (r.amount > 1 ? "s" : "");
                 case ShopItemKind.SkillScroll: return r.amount + " Wildlore Scroll" + (r.amount > 1 ? "s" : "");
                 case ShopItemKind.ElderTome: return r.amount + " Elder Tome" + (r.amount > 1 ? "s" : "");

@@ -379,7 +379,7 @@ namespace Aetherweave
                     }
             }
             bool claimed = EventSys.Save(e).firstClaimed.Contains(m.id);
-            string rewards = "+" + m.currencyReward + " " + e.currencyName + "s every win, plus gold and hero EXP";
+            string rewards = "+" + m.currencyReward + " " + e.currencyName + "s every win, plus beans and hero EXP";
             if (m.firstClearTickets > 0) rewards += "\n" + (claimed ? "<color=#35c48d>Claimed</color> " : "<color=#ffc54a>First clear:</color> ") + m.firstClearTickets + " Summon Tickets";
             if (m.firstClearGems > 0) rewards += "\n" + (claimed ? "<color=#35c48d>Claimed</color> " : "<color=#ffc54a>First clear:</color> ") + m.firstClearGems + " Aether Gems";
             GameRoot.ModalText(md, rewards, 24);

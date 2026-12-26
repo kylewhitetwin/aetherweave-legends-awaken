@@ -3340,7 +3340,7 @@ namespace Aetherweave
             GameRoot.ModalText(m, maxed ? c.ShortName + "'s bond is already at its highest." : "Gifts raise his bond. Honey Treats come from the Shop.", 22, UI.Mute);
             var treat = UI.Button(m, "Honey Treat  (you have " + Game.Save.treats + ")  ·  +" + Shop.GiftBond(c.id, true) + " bond", () => { GameRoot.I.CloseModal(); Gift(true); }, BtnStyle.Gold, 24);
             UI.Size(treat, -1, 64); treat.interactable = !maxed && Game.Save.treats > 0;
-            var gold = UI.Button(m, "Gold gift  (" + Game.DB.giftCost.ToString("N0") + " gold)  ·  +" + Shop.GiftBond(c.id, false) + " bond", () => { GameRoot.I.CloseModal(); Gift(false); }, BtnStyle.Dark, 24);
+            var gold = UI.Button(m, "Cacao gift  (" + Game.DB.giftCost.ToString("N0") + " beans)  ·  +" + Shop.GiftBond(c.id, false) + " bond", () => { GameRoot.I.CloseModal(); Gift(false); }, BtnStyle.Dark, 24);
             UI.Size(gold, -1, 64); gold.interactable = !maxed && Game.Save.gold >= Game.DB.giftCost;
             AddFishGifts(m, c, maxed);
             var row = GameRoot.ButtonRow(m);

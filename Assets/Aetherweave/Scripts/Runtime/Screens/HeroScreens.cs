@@ -743,7 +743,7 @@ namespace Aetherweave
             {
                 int cost = h.level * Game.DB.trainCostPerLevel;
                 var row = Widgets.Row(p, 64, 16);
-                var b = UI.Button(row, "Train · " + cost.ToString("N0") + " gold", () =>
+                var b = UI.Button(row, "Train · " + cost.ToString("N0") + " beans", () =>
                 {
                     Game.Save.gold -= cost; h.level++; h.xp = 0; Game.Commit();
                     AudioManager.I.Sfx("buff");
@@ -946,7 +946,7 @@ namespace Aetherweave
             }
             int gold, sc, tm;
             cfg.MoveCost(lv, out gold, out sc, out tm);
-            string cost = gold.ToString("N0") + " gold" + (sc > 0 ? "  ·  " + sc + " scroll" + (sc > 1 ? "s" : "") : "") + (tm > 0 ? "  ·  " + tm + " tome" + (tm > 1 ? "s" : "") : "");
+            string cost = gold.ToString("N0") + " beans" + (sc > 0 ? "  ·  " + sc + " scroll" + (sc > 1 ? "s" : "") : "") + (tm > 0 ? "  ·  " + tm + " tome" + (tm > 1 ? "s" : "") : "");
             string why;
             bool ok = Game.CanLevelMove(h, k, out why);
             if (!Unlocks.Has(Feature.Skills)) { ok = false; why = "Clear " + Unlocks.Of(Feature.Skills).stage; }

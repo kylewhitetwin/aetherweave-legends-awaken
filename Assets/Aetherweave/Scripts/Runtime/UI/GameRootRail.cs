@@ -243,8 +243,8 @@ namespace Aetherweave
             goldText = Segment(strip.transform, UI.GoldIcon, UI.Gold, out goldSeg);
             var gdBtn = goldSeg.gameObject.AddComponent<Button>();
             gdBtn.transition = Selectable.Transition.None;
-            gdBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (Game.Save.gold > 99999) Toast("Gold  " + Game.Save.gold.ToString("N0")); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
-            LongPress.Add(goldSeg, () => ItemInfo.ShowCurrency("Gold", UI.GoldIcon, Game.Save.gold.ToString("N0")));
+            gdBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (Game.Save.gold > 99999) Toast("Cacao Beans  " + Game.Save.gold.ToString("N0")); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
+            LongPress.Add(goldSeg, () => ItemInfo.ShowCurrency("Cacao Beans", UI.GoldIcon, Game.Save.gold.ToString("N0")));
         }
     }
 

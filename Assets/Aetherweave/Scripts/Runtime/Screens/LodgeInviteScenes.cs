@@ -1334,7 +1334,7 @@ namespace Aetherweave
                     "H:I might take up farming. Don't laugh. ...Alright, laugh a little. I'd be terrible at it.") },
                 { "ball", Sc("hildergrant",
                     "~Hildergrant leans against the court wall with his arms crossed, watching the ball rather than playing.",
-                    "H:Oh, I don't play. I bet. Ten gold says you don't clear the ring on the first try.",
+                    "H:Oh, I don't play. I bet. Ten beans says you don't clear the ring on the first try.",
                     "~You don't clear the ring on the first try. He pockets an imaginary coin.",
                     "H:Double or nothing on the second?",
                     "~The second try clips the ring and rattles. He raises his eyebrows.",

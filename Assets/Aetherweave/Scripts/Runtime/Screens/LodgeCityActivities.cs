@@ -406,11 +406,11 @@ namespace Aetherweave
         {
             var m = GameRoot.I.Modal(720);
             GameRoot.ModalTitle(m, "Honey Treats");
-            GameRoot.ModalText(m, "Sweet cakes heroes love, " + TreatPrice.ToString("N0") + " Gold each. +" + Shop.GiftBond("", true) + " bond as a gift. You have " + Game.Save.treats + ".", 22, UI.Mute);
+            GameRoot.ModalText(m, "Sweet cakes heroes love, " + TreatPrice.ToString("N0") + " beans each. +" + Shop.GiftBond("", true) + " bond as a gift. You have " + Game.Save.treats + ".", 22, UI.Mute);
             foreach (int n in new[] { 1, 5 })
             {
                 int cost = TreatPrice * n, count = n;
-                var b = UI.Button(m, "Buy " + n + "  ·  " + cost.ToString("N0") + " Gold", () =>
+                var b = UI.Button(m, "Buy " + n + "  ·  " + cost.ToString("N0") + " beans", () =>
                 {
                     if (Game.Save.gold < cost) return;
                     Game.Save.gold -= cost; Game.Save.treats += count; Game.Commit();
@@ -433,11 +433,11 @@ namespace Aetherweave
             var m = GameRoot.I.Modal(780);
             GameRoot.ModalTitle(m, "Dice");
             GameRoot.ModalText(m, result ?? "You and the house each roll two dice. Higher total wins the bet; a tie gives it back.", 22, result != null ? UI.Ink : UI.Mute);
-            GameRoot.ModalText(m, "Rolls left today: " + DiceRollsLeft + " of " + DiceRollsPerDay + "   ·   Gold: " + Game.Save.gold.ToString("N0"), 22, UI.Mute);
+            GameRoot.ModalText(m, "Rolls left today: " + DiceRollsLeft + " of " + DiceRollsPerDay + "   ·   Beans: " + Game.Save.gold.ToString("N0"), 22, UI.Mute);
             foreach (int bet in new[] { 100, 500, 1000 })
             {
                 int stake = bet;
-                var b = UI.Button(m, "Bet " + bet.ToString("N0") + " Gold", () => { GameRoot.I.CloseModal(); RollDice(stake); }, bet == 100 ? BtnStyle.Gold : BtnStyle.Dark, 24);
+                var b = UI.Button(m, "Bet " + bet.ToString("N0") + " beans", () => { GameRoot.I.CloseModal(); RollDice(stake); }, bet == 100 ? BtnStyle.Gold : BtnStyle.Dark, 24);
                 UI.Size(b, -1, 60); b.interactable = Game.Save.gold >= bet && DiceRollsLeft > 0;
             }
             var row = GameRoot.ButtonRow(m);
@@ -451,8 +451,8 @@ namespace Aetherweave
             int a1 = Random.Range(1, 7), a2 = Random.Range(1, 7), b1 = Random.Range(1, 7), b2 = Random.Range(1, 7);
             int you = a1 + a2, house = b1 + b2;
             string res = "You rolled " + a1 + " + " + a2 + " = " + you + ". The house rolled " + b1 + " + " + b2 + " = " + house + ". ";
-            if (you > house) { Game.Save.gold += bet; res += "You win " + bet.ToString("N0") + " Gold!"; AudioManager.I.Sfx("buff"); }
-            else if (you < house) { Game.Save.gold -= bet; res += "You lose " + bet.ToString("N0") + " Gold."; AudioManager.I.Sfx("click"); }
+            if (you > house) { Game.Save.gold += bet; res += "You win " + bet.ToString("N0") + " beans!"; AudioManager.I.Sfx("buff"); }
+            else if (you < house) { Game.Save.gold -= bet; res += "You lose " + bet.ToString("N0") + " beans."; AudioManager.I.Sfx("click"); }
             else res += "A tie. Your bet comes back.";
             Game.Commit();
             GameRoot.I.RefreshTopBar();

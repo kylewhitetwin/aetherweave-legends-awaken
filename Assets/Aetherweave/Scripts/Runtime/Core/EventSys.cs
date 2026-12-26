@@ -125,7 +125,7 @@ namespace Aetherweave
             }
             Game.Commit();
             if (cur > 0) lines.Add(e.currencyName + "s  <b>+" + cur + "</b>");
-            lines.Add("Gold  <b>+" + gold.ToString("N0") + "</b>");
+            lines.Add("Beans  <b>+" + gold.ToString("N0") + "</b>");
             lines.Add("Hero EXP  <b>+" + xp.ToString("N0") + "</b> each (team)");
             if (levelled.Count > 0) lines.Add("<color=#35c48d>Level up: " + string.Join(", ", levelled.ToArray()) + "</color>");
             return lines;
@@ -189,7 +189,7 @@ namespace Aetherweave
             {
                 case ShopItemKind.EventCurrency: return amount + " " + (e != null ? e.currencyName : "event coin") + "s";
                 case ShopItemKind.Gems: return amount + " Aether Gems";
-                case ShopItemKind.Gold: return amount.ToString("N0") + " gold";
+                case ShopItemKind.Gold: return amount.ToString("N0") + " beans";
                 case ShopItemKind.SummonTicket: return amount + " Summon Ticket" + (amount > 1 ? "s" : "");
                 case ShopItemKind.XpTonic: return amount + " Atole";
                 case ShopItemKind.FarmSeeds: return amount + " seeds";

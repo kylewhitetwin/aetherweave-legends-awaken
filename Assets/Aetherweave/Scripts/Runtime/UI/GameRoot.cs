@@ -328,8 +328,8 @@ namespace Aetherweave
             goldText = Segment(strip.transform, UI.GoldIcon, UI.Gold, out goldSeg);
             var gdBtn = goldSeg.gameObject.AddComponent<Button>();
             gdBtn.transition = Selectable.Transition.None;
-            gdBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (Game.Save.gold > 99999) Toast("Gold  " + Game.Save.gold.ToString("N0")); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
-            LongPress.Add(goldSeg, () => ItemInfo.ShowCurrency("Gold", UI.GoldIcon, Game.Save.gold.ToString("N0")));
+            gdBtn.onClick.AddListener(() => { AudioManager.I.Sfx("click"); if (Game.Save.gold > 99999) Toast("Cacao Beans  " + Game.Save.gold.ToString("N0")); if (CurrentId != ScreenId.Shop) Navigate(ScreenId.Shop); });
+            LongPress.Add(goldSeg, () => ItemInfo.ShowCurrency("Cacao Beans", UI.GoldIcon, Game.Save.gold.ToString("N0")));
             // settings (sound lives inside): a drawn gear, in the old sound button's spot
             var gear = UI.Button(row, null, ShowSettings, BtnStyle.Dark);
             UI.Size(gear, phone ? 122 : 70, phone ? 122 : 70);
@@ -931,7 +931,7 @@ namespace Aetherweave
             ToggleRow(pg, "Notifications", android ? "Stamina full, new day, event ending." : "Works on Android phones.", Settings.Notifications, v => Settings.Notifications = v);
             // TEST MODE (remove before release)
             SettingsHeader(pg, "Testing");
-            ToggleRow(pg, "Test mode", "Unlimited gems, gold, tickets, Fang Crystals, Forge Embers, scrolls, tomes, tonics and lodge hearts, every hero recruited, and everything unlocked at once: features, campaign stages, event missions, tower floors, bond stories and frames. Unticking puts your real amounts, heroes and locks back. Removed in the final game.", TestMode.On, v =>
+            ToggleRow(pg, "Test mode", "Unlimited gems, cacao beans, tickets, Fang Crystals, Forge Embers, scrolls, tomes, tonics and lodge hearts, every hero recruited, and everything unlocked at once: features, campaign stages, event missions, tower floors, bond stories and frames. Unticking puts your real amounts, heroes and locks back. Removed in the final game.", TestMode.On, v =>
             {
                 TestMode.Set(v);
                 // the screen behind the settings shows its locks at once (the 3D screens and battles pick it up when next opened)

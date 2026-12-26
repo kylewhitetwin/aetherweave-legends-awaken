@@ -109,11 +109,11 @@ namespace Aetherweave
                 beats =
                 {
                     Fanfare(Feature.LevelUp),
-                    Act(() => { Farm.Add(Farm.DishId("atole"), 6); S.gold += 2000; Game.Commit(); GameRoot.I.Toast("+6 Atole · +2,000 gold"); }),   // the seeds come with the farm (first visit)
-                    Say("The stallholders wouldn't let us leave without these. Six cups of Atole and 2,000 gold, for saving the market."),
+                    Act(() => { Farm.Add(Farm.DishId("atole"), 6); S.gold += 2000; Game.Commit(); GameRoot.I.Toast("+6 Atole · +2,000 cacao beans"); }),   // the seeds come with the farm (first visit)
+                    Say("The stallholders wouldn't let us leave without these. Six cups of Atole and 2,000 cacao beans, for saving the market."),
                     Tap("nav_Heroes", "Heroes grow stronger with every level. Open Heroes."),
                     Tap("hero_pip", "Tochin fought with a broom. Let's start with him."),
-                    Tap("hero_tonic", "A cup of Atole gives 400 EXP. Use one on Tochin. Train does the same for gold."),
+                    Tap("hero_tonic", "A cup of Atole gives 400 EXP. Use one on Tochin. Train does the same for beans."),
                     Say("Each level raises HP, ATK, DEF and SPD. The first clear of a stage gives double EXP. Share the other Atole with the team whenever you like."),
                 }
             });
@@ -611,7 +611,7 @@ namespace Aetherweave
             new[] { "Story", "Each stage you clear mends a thread and can open a new feature. A first clear pays gems and double hero EXP." },
             new[] { "Summoning", "100 Aether Gems or one Summon Ticket a summon, 1,000 for ten. A 4-star at least every 10 summons, a 5-star by summon 50. On a limited banner, a 5-star has a 50% chance to be the featured hero; if not, the next one is. Every summon leaves Moonglints for the rebate exchange." },
             new[] { "Weapons", "The Fangforge forges weapons with Fang Crystals. A signature weapon fits only its own hero. A class weapon fits any hero of its class, and Specialists can use any class weapon. Equip them on the hero page's Stats tab." },
-            new[] { "Levels", "Dishes give EXP (Atole 400, more for bigger dishes); Train spends gold for a level. Heroes go up to level 40." },
+            new[] { "Levels", "Dishes give EXP (Atole 400, more for bigger dishes); Train spends beans for a level. Heroes go up to level 40." },
         };
 
         public static void ShowCodex() { ShowCodex(null); }

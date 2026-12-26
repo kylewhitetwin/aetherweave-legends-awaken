@@ -48,7 +48,7 @@ namespace Aetherweave
             new CropDef { id = "tule", name = "Tule reeds", hours = 6, yield = 5, element = Element.Tide, seedPrice = 50, sell = 35, color = new Color(0.78f, 0.7f, 0.45f) },
             new CropDef { id = "amaranth", name = "Amaranth", hours = 8, yield = 4, element = Element.Solar, seedPrice = 150, sell = 60, seedLevel = 12, color = new Color(0.75f, 0.12f, 0.35f) },
             new CropDef { id = "marigold", name = "Marigold", hours = 12, yield = 4, element = Element.Solar, seedPrice = 150, sell = 60, seedLevel = 18, color = new Color(1f, 0.6f, 0.05f) },
-            new CropDef { id = "cacao", name = "Cacao", hours = 16, yield = 3, element = Element.Tide, sell = 400, rare = true, color = new Color(0.55f, 0.3f, 0.15f) },
+            new CropDef { id = "cacao", name = "Cacao pods", hours = 16, yield = 3, element = Element.Tide, sell = 400, rare = true, color = new Color(0.55f, 0.3f, 0.15f) },
             new CropDef { id = "maguey", name = "Maguey", hours = 24, yield = 3, element = Element.Ember, sell = 450, rare = true, color = new Color(0.45f, 0.65f, 0.6f) },
             new CropDef { id = "metz", name = "Metzxochitl", hours = 8, yield = 2, element = Element.Arcane, sell = 600, rare = true, night = true, color = new Color(0.92f, 0.95f, 1f) },
         };
@@ -469,7 +469,7 @@ namespace Aetherweave
                 var parts = new List<string>();
                 foreach (var kv in crops) parts.Add("+" + kv.Value + " " + Farm.Crop(kv.Key).name);
                 foreach (var kv in seeds) parts.Add("+" + kv.Value + " " + Farm.Crop(kv.Key).name + " seed" + (kv.Value > 1 ? "s" : ""));
-                if (gold > 0) parts.Add("+" + gold.ToString("N0") + " gold");
+                if (gold > 0) parts.Add("+" + gold.ToString("N0") + " cacao beans");
                 var s = string.Join(" · ", parts.ToArray());
                 if (notes.Count > 0) s += "\n" + string.Join("\n", notes.ToArray());
                 return s;

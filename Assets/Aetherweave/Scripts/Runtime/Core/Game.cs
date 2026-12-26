@@ -603,7 +603,7 @@ namespace Aetherweave
             if (lv >= cfg.moveMaxLevel) { why = "Max level"; return false; }
             int gold, sc, tm;
             cfg.MoveCost(lv, out gold, out sc, out tm);
-            if (Save.gold < gold) { why = "Not enough gold"; return false; }
+            if (Save.gold < gold) { why = "Not enough beans"; return false; }
             if (Save.scrolls < sc) { why = "Need " + sc + " Wildlore Scrolls"; return false; }
             if (Save.tomes < tm) { why = "Need " + tm + " Elder Tomes"; return false; }
             return true;

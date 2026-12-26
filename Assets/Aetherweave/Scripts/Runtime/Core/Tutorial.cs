@@ -20,7 +20,7 @@ namespace Aetherweave
         /// <summary>The unlock order. Stages are campaign stage ids; clearing the stage opens the feature.</summary>
         [NoAutoStaticsCleanup] public static readonly Rule[] Rules =
         {
-            new Rule { feature = Feature.LevelUp, stage = "1-1", name = "Level up", icon = "heroes", desc = "Feed heroes dishes like Atole, or Train them with gold, on the hero page's Stats tab." },
+            new Rule { feature = Feature.LevelUp, stage = "1-1", name = "Level up", icon = "heroes", desc = "Feed heroes dishes like Atole, or Train them with cacao beans, on the hero page's Stats tab." },
             new Rule { feature = Feature.Summon, stage = "1-2", name = "Summon", icon = "summon", scene = "tut_summon", desc = "Call new heroes on the banners. Your first ten summons are free." },
             new Rule { feature = Feature.BuildTeam, stage = "1-2", name = "Build Team", icon = "team", desc = "Choose your five heroes under Heroes > Build Team, or let Auto pick the strongest." },
             new Rule { feature = Feature.Weapons, stage = "2-5", name = "Fangforge and weapons", icon = "shop_armory", scene = "tut_forge", desc = "Forge weapons with Fang Crystals in Summon, and equip them on the Stats tab." },

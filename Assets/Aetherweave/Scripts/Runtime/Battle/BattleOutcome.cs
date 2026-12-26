@@ -133,7 +133,7 @@ namespace Aetherweave
                     if (starGems > 0) gr.tag = "+" + starGems + " first 3★";   // owner, 20 Dec: was a line of small print
                     rewards.Add(gr);
                 }
-                rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Gold"));
+                rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Beans"));
                 if (threads > 0) rewards.Add(new ResultsUI.Reward(UI.Diamond, new Color32(196, 160, 255, 255), "×" + threads, "Beyond Threads"));
                 rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
                 rewards.Add(new ResultsUI.Reward(UI.HeartFilled, UI.Pink, "+" + cfg.bondPerBattle, "Bond each"));
@@ -212,7 +212,7 @@ namespace Aetherweave
                 while (!done && GameRoot.I.Story.IsOpen) yield return null;
             }
             var rewards = new List<ResultsUI.Reward>();
-            rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Gold"));
+            rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Beans"));
             rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
             var notes = new List<string>(lines);   // the event's own rewards, in its own words
             notes.Add("Stamina " + Account.Stamina + " / " + Account.MaxStamina);
@@ -251,7 +251,7 @@ namespace Aetherweave
             Game.Commit();
             AudioManager.I.Sfx("coin");
             var rewards = new List<ResultsUI.Reward>();
-            rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Gold"));
+            rewards.Add(new ResultsUI.Reward(UI.GoldIcon, UI.Gold, "×" + gold.ToString("N0"), "Beans"));
             rewards.Add(new ResultsUI.Reward(UI.StarFilled, UI.Gold, "+" + xp, "Hero EXP each"));
             var notes = new List<string>(lines);   // the tower's own floor rewards
             int next = floor + 1;

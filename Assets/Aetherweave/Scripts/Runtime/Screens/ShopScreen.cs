@@ -32,7 +32,7 @@ namespace Aetherweave
             "",
             "Summon Tickets pay for character summons in place of gems. Fang Crystals pay for the Fangforge weapon banner.",
             "Atole levels heroes, seeds grow more in the Chinampa Fields, treats raise bond, scrolls and tomes level moves.",
-            "Trade gold and gems.",
+            "Trade cacao beans and gems.",
             "Totems ascend heroes: every rank costs 10. Bronze, Silver and Gold Totems work for any 3-, 4- or 5-star hero; a duplicate gives 10 of his own.",
             "Sell what the Chinampa Fields grow, and buy everyday seeds.",
             "Finish a campaign chapter for " + BeyondShop.ChapterReward + " Beyond Threads. Each item can be bought once.",
@@ -76,7 +76,7 @@ namespace Aetherweave
             wsun.anchorMin = wsun.anchorMax = new Vector2(0, 1); wsun.anchoredPosition = new Vector2(34, -28);
             var s = Game.Save;
             var wt = UI.Text(wallet.transform,
-                "<b>      Wallet</b>\n" + s.gems.ToString("N0") + " gems   ·   " + s.gold.ToString("N0") + " gold\n" +
+                "<b>      Wallet</b>\n" + s.gems.ToString("N0") + " gems   ·   " + s.gold.ToString("N0") + " cacao beans\n" +
                 "<color=#cbb99e>Tickets " + s.tickets + " · Fang Crystals " + s.fangCrystals + " · Moonglints " + s.moonglints + "\nTotems  Gold " + s.totem5 + " · Silver " + s.totem4 + " · Bronze " + s.totem3 + "\nDishes " + FarmUI.DishCount() + " · Treats " + s.treats + " · Drinks " + s.staminaDrinks + " · Scrolls " + s.scrolls + " · Tomes " + s.tomes + (s.selectors > 0 ? " · Selector " + s.selectors : "") + "</color>",
                 21, UI.Ink, TextAnchor.UpperLeft);
             UI.Fill(wt.rectTransform, 18, 12, 14, 10);
@@ -287,7 +287,7 @@ namespace Aetherweave
             string stock = left < 0 ? ""
                 : item.lifetimeLimit > 0 && (item.dailyLimit <= 0 || Shop.BoughtEver(item.id) >= item.lifetimeLimit - 1) ? (left == 0 ? "Claimed" : left + " left · once per account")
                 : left + " / " + item.dailyLimit + " left today";
-            string price = item.price <= 0 ? "Free" : Shop.PriceText(item) + (item.currency == Currency.Gems ? " gems" : " gold");
+            string price = item.price <= 0 ? "Free" : Shop.PriceText(item) + (item.currency == Currency.Gems ? " gems" : " beans");
             Color coin = item.currency == Currency.Gems ? (Color)new Color32(122, 216, 255, 255) : (Color)new Color32(240, 192, 80, 255);
             var mark = item.currency == Currency.Gems ? UI.GemIcon : UI.GoldIcon;   // the painted gem or gold coin
             if (mark != null) coin = Color.white;
@@ -377,7 +377,7 @@ namespace Aetherweave
                 UI.Size(ic, 150, 150);
             }
             GameRoot.ModalText(m, item.description, 24, UI.Mute);
-            GameRoot.ModalText(m, "Buy for <b>" + item.price.ToString("N0") + " " + (item.currency == Currency.Gems ? "Aether Gems" : "gold") + "</b>?  You have " + Shop.Wallet(item.currency).ToString("N0") + ".", 26);
+            GameRoot.ModalText(m, "Buy for <b>" + item.price.ToString("N0") + " " + (item.currency == Currency.Gems ? "Aether Gems" : "cacao beans") + "</b>?  You have " + Shop.Wallet(item.currency).ToString("N0") + ".", 26);
             var row = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(row, "Buy", () => { GameRoot.I.CloseModal(); Purchase(item); }), 240, 64);
             UI.Size(UI.Button(row, "Cancel", GameRoot.I.CloseModal, BtnStyle.Dark), 240, 64);

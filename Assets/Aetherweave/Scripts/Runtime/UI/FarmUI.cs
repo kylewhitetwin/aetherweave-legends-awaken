@@ -86,7 +86,7 @@ namespace Aetherweave
             var tabs = GameRoot.ButtonRow(m);
             UI.Size(UI.Button(tabs, "Sell crops", () => { GameRoot.I.CloseModal(); Tianguis(false); }, buying ? BtnStyle.Dark : BtnStyle.Gold, 22), 260, 58);
             UI.Size(UI.Button(tabs, "Buy seeds", () => { GameRoot.I.CloseModal(); Tianguis(true); }, buying ? BtnStyle.Gold : BtnStyle.Dark, 22), 260, 58);
-            GameRoot.ModalText(m, "Gold: " + Game.Save.gold.ToString("N0"), 22, UI.Mute);
+            GameRoot.ModalText(m, "Cacao beans: " + Game.Save.gold.ToString("N0"), 22, UI.Mute);
             if (!buying) SellRows(m, UI.Ink, () => { GameRoot.I.CloseModal(); Tianguis(false); });
             else BuySeedRows(m, UI.Ink, () => { GameRoot.I.CloseModal(); Tianguis(true); });
             Close(m);
@@ -104,7 +104,7 @@ namespace Aetherweave
                 var cc = c;
                 var row = Widgets.Row(parent, 60, 14);
                 var sp = Pic(row, Farm.CropArt(c), 56);
-                var stx = UI.Text(row, "<b>" + c.name + "</b>  ×" + have + "  ·  " + Farm.SellPrice(c) + " gold each  ›", 22, ink, TextAnchor.MiddleLeft);
+                var stx = UI.Text(row, "<b>" + c.name + "</b>  ×" + have + "  ·  " + Farm.SellPrice(c) + " cacao beans each  ›", 22, ink, TextAnchor.MiddleLeft);
                 UI.Size(stx, 560, 60);
                 HeroInfoPopups.TapArea(stx, () => ShowCrop(cc)); if (sp != null) HeroInfoPopups.TapArea(sp, () => ShowCrop(cc));
                 UI.Size(UI.Button(row, "Sell 1", () => Sell(cc, 1, refresh), BtnStyle.Dark, 22), 160, 56);
@@ -123,7 +123,7 @@ namespace Aetherweave
                 var row = Widgets.Row(parent, 60, 14);
                 bool sale = Farm.SeedOnSale(c);
                 int price = Farm.SeedPrice(c);
-                string label = "<b>" + c.name + " seed</b>  (" + Farm.Count(Farm.SeedId(c.id)) + ")  ·  " + (sale ? price + " gold" : "from account level " + c.seedLevel);
+                string label = "<b>" + c.name + " seed</b>  (" + Farm.Count(Farm.SeedId(c.id)) + ")  ·  " + (sale ? price + " cacao beans" : "from account level " + c.seedLevel);
                 var bp = Pic(row, Farm.CropArt(c), 56);
                 var btx = UI.Text(row, label + "  ›", 22, sale ? ink : UI.Mute, TextAnchor.MiddleLeft);
                 UI.Size(btx, 560, 60);
@@ -151,7 +151,7 @@ namespace Aetherweave
             if (g <= 0) return;
             AudioManager.I.Sfx("coin");
             GameRoot.I.RefreshTopBar();
-            GameRoot.I.Toast("+" + g.ToString("N0") + " gold");
+            GameRoot.I.Toast("+" + g.ToString("N0") + " cacao beans");
             refresh();
         }
 
@@ -179,11 +179,11 @@ namespace Aetherweave
             foreach (var d in Farm.Dishes) for (int k = 0; k < d.need.Length; k++) if (d.need[k] == c.id) uses.Add(d.name + " (" + d.count[k] + ")");
             string box = "You have <b>" + Farm.Count(Farm.CropId(c.id)) + "</b> " + c.name.ToLowerInvariant() + " and <b>" + Farm.Count(Farm.SeedId(c.id)) + "</b> seed" + (Farm.Count(Farm.SeedId(c.id)) == 1 ? "" : "s") + "\n"
                 + "Grows in " + Hrs(c.hours) + (c.night ? " of darkness (only after dark)" : "") + " · " + c.yield + " per harvest\n"
-                + "Sells for " + Farm.SellPrice(c) + " gold at the Tianguis\n"
+                + "Sells for " + Farm.SellPrice(c) + " cacao beans at the Tianguis\n"
                 + "Cooks into: " + (uses.Count > 0 ? string.Join(", ", uses.ToArray()) : "nothing yet; sell it");
             string seeds = c.rare ? "Rare seeds aren't sold: a boss stage's first clear gives 2 (a repeat sometimes gives 1), and events give more."
-                : c.seedLevel > 0 ? "Seeds: " + Farm.SeedPrice(c) + " gold at the Tianguis from account level " + c.seedLevel + "; any campaign win may drop one."
-                : "Seeds: " + Farm.SeedPrice(c) + " gold at the Tianguis.";
+                : c.seedLevel > 0 ? "Seeds: " + Farm.SeedPrice(c) + " cacao beans at the Tianguis from account level " + c.seedLevel + "; any campaign win may drop one."
+                : "Seeds: " + Farm.SeedPrice(c) + " cacao beans at the Tianguis.";
             HeroInfoPopups.Card(c.name, c.color, ElementInfo.Name(c.element) + " crop" + (c.rare ? " · rare" : ""), box, seeds + " Tenders can make it grow faster or give more.", 200);
         }
 

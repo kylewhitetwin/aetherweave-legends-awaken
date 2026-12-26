@@ -13,7 +13,7 @@ namespace Aetherweave
             switch (k)
             {
                 case ShopItemKind.Gems: return "Aether Gems";
-                case ShopItemKind.Gold: return "Gold";
+                case ShopItemKind.Gold: return "Cacao Beans";
                 case ShopItemKind.SummonTicket: return "Summon Ticket";
                 case ShopItemKind.Selector: return "5-Star Selector";
                 case ShopItemKind.Selector4: return "4-Star Selector";
@@ -47,7 +47,7 @@ namespace Aetherweave
                     does = "The premium currency. " + pull + " gems buy one summon on a hero banner (" + (pull * 10).ToString("N0") + " for ten). Also refills stamina and buys Totems and Fang Crystals in the Shop.";
                     get = "The daily login (" + db.dailyGems + " a day, more on day 7), first clears of stages, events, towers, redeem codes and mail."; break;
                 case ShopItemKind.Gold:
-                    does = "Levels up heroes and their moves, buys gifts that raise bond, and pays for many Shop items.";
+                    does = "The money of Tonatitlan, \"beans\" for short: real cacao beans, counted out in every market. Levels up heroes and their moves, buys gifts that raise bond, and pays for many Shop items.";
                     get = "Battles, events, towers, salvaging relics, and trading Aether Gems in the Shop."; break;
                 case ShopItemKind.SummonTicket:
                     does = "Pays for one summon on any hero banner instead of " + pull + " Aether Gems.";
@@ -74,17 +74,17 @@ namespace Aetherweave
                     does = "Raises bond with one hero by " + (db.shop != null ? db.shop.treatBond : 60) + ". Bond unlocks their stories and makes them a little stronger.";
                     get = "The Shop, events and redeem codes."; break;
                 case ShopItemKind.SkillScroll:
-                    does = "Levels a hero's moves from 1 to " + cfg.moveTomeFromLevel + " (with some gold). Stronger moves hit harder and heal more.";
+                    does = "Levels a hero's moves from 1 to " + cfg.moveTomeFromLevel + " (with some beans). Stronger moves hit harder and heal more.";
                     get = "Battle tower rewards."; break;
                 case ShopItemKind.ElderTome:
-                    does = "Levels a hero's moves from " + cfg.moveTomeFromLevel + " to " + cfg.moveMaxLevel + " (with some gold).";
+                    does = "Levels a hero's moves from " + cfg.moveTomeFromLevel + " to " + cfg.moveMaxLevel + " (with some beans).";
                     get = "Battle tower rewards, on the higher floors."; break;
                 case ShopItemKind.Totem3:
                 case ShopItemKind.Totem4:
                 case ShopItemKind.Totem5:
                     int r = k == ShopItemKind.Totem3 ? 3 : k == ShopItemKind.Totem4 ? 4 : 5;
                     does = "Ascends any " + r + "-star hero, like his own Totems. Every rank costs " + Game.DB.gacha.rankCost + " Totems and adds about 1.5% to all stats, up to +" + (r == 3 ? 9 : r == 4 ? 12 : 15) + ".";
-                    get = "The Shop's Totem Hall (" + Game.DB.gacha.rankCost + " for 100 gems, or one for 300 gold) and events" + (r < 5 ? ", and battle towers" : "") + ". Every duplicate hero gives " + Game.DB.gacha.DupTotems(r) + " of his own Totems: one rank."; break;
+                    get = "The Shop's Totem Hall (" + Game.DB.gacha.rankCost + " for 100 gems, or one for 300 beans) and events" + (r < 5 ? ", and battle towers" : "") + ". Every duplicate hero gives " + Game.DB.gacha.DupTotems(r) + " of his own Totems: one rank."; break;
                 case ShopItemKind.FangCrystal:
                     does = "Pays for summons on the Fangforge weapon banner, which forges weapons and signature weapons.";
                     get = "The daily login calendar, events, towers, redeem codes, the Moonglint rebate exchange and the Shop."; break;
@@ -151,7 +151,7 @@ namespace Aetherweave
             switch (name)
             {
                 case "Aether Gems": body = Describe(ShopItemKind.Gems); break;
-                case "Gold": body = Describe(ShopItemKind.Gold); break;
+                case "Gold": case "Cacao Beans": body = Describe(ShopItemKind.Gold); break;
                 case "Fang Crystals": body = Describe(ShopItemKind.FangCrystal); break;
                 case "Moonglints": body = Describe(ShopItemKind.Moonglint); break;
                 case "Stamina":

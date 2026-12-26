@@ -343,7 +343,7 @@ namespace Aetherweave
             GiftTile(row, Gift.Treat);
             GiftTile(row, Gift.Gold);
             bool maxed = h.bond >= Game.BondCap(h.id), can = CanGive(pick);
-            string label = maxed ? "Max bond" : can ? "Give Gift" : pick == Gift.Gold ? "Not enough gold" : "Get Honey Treats in the Shop";
+            string label = maxed ? "Max bond" : can ? "Give Gift" : pick == Gift.Gold ? "Not enough beans" : "Get Honey Treats in the Shop";
             var give = UI.Button(parent, label, () =>
             {
                 if (!CanGive(pick)) { if (pick != Gift.Gold) GameRoot.I.Navigate(ScreenId.Shop); return; }
@@ -362,8 +362,8 @@ namespace Aetherweave
             var icon = g == Gift.Treat ? AccountScreen.IconFor(ShopItemKind.BondTreat) : UI.GoldIcon;
             var ic = UI.Image(tile.transform, Color.white, icon != null ? icon : UI.Diamond, "Icon"); ic.preserveAspect = true;
             UI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(64, 64));
-            string name = g == Gift.Treat ? "Honey Treat" : "Gold gift";
-            string amount = g == Gift.Gold ? Game.DB.giftCost.ToString("N0") + " gold" : "×" + Have(g);
+            string name = g == Gift.Treat ? "Honey Treat" : "Cacao gift";
+            string amount = g == Gift.Gold ? Game.DB.giftCost.ToString("N0") + " beans" : "×" + Have(g);
             var t = UI.Text(tile.transform, name + "\n<size=18><color=#cbb99e>" + amount + "  ·  +" + Bond(g) + "</color></size>", 20, UI.Ink, TextAnchor.LowerCenter, false, FontStyle.Bold);
             UI.Fill(t.rectTransform, 4, 74, 4, 8);
             UI.Click(tile, () => { pick = g; Rebuild(); });

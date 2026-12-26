@@ -242,7 +242,7 @@ namespace Aetherweave
             for (int i = 0; i < Farm.PlotSlots; i++)
                 if (Farm.Unlocked(i) && Farm.Growing(i) && !Farm.Ready(i)) { var l = Farm.Left(i); if (l < next) next = l; }
             subtitle.text = ready > 0 ? ready + (ready == 1 ? " harvest" : " harvests") + " ready" : next != TimeSpan.MaxValue ? "Next harvest in " + Short(next) : "Plant seeds to start growing";
-            goldText.text = Game.Save.gold.ToString("N0") + " gold";
+            goldText.text = Game.Save.gold.ToString("N0") + " cacao beans";
             harvestBtn.interactable = ready > 0;
             for (int i = 0; i < Farm.PlotSlots; i++)
             {

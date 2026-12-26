@@ -8955,12 +8955,12 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "Weaver! Have I got a deal for you. Genuine sea pearl. Ten gold."
+     "text": "Weaver! Have I got a deal for you. Genuine sea pearl. Ten beans."
     },
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "Five gold. For you, three. Free if you don't ask where I got it."
+     "text": "Five beans. For you, three. Free if you don't ask where I got it."
     },
     {
      "kind": "Choice",
@@ -8969,7 +8969,7 @@
      "choices": [
       {
        "text": "Where did you get it?",
-       "reply": "...Ten gold, then. Kidding! A clam owed me a favour."
+       "reply": "...Ten beans, then. Kidding! A clam owed me a favour."
       },
       {
        "text": "I'll take it for free.",
@@ -9543,7 +9543,7 @@
     {
      "kind": "Say",
      "speaker": "griff",
-     "text": "Heh! Payday! Twelve gold, three silver, one button. Who paid me in a button?"
+     "text": "Heh! Payday! Twelve beans, three Spanish coins, one button. Who paid me in a button?"
     },
     {
      "kind": "Say",
@@ -9658,8 +9658,8 @@
        "reply": "Loyalty's free, remember? And I already gave mine to you. No refunds."
       },
       {
-       "text": "Triple is a lot of gold.",
-       "reply": "Gold's nice. Family's nicer. Even family that pays in buttons."
+       "text": "Triple is a lot of beans.",
+       "reply": "Beans are nice. Family's nicer. Even family that pays in buttons."
       }
      ]
     },
@@ -10051,7 +10051,7 @@
       },
       {
        "text": "Why keep fighting?",
-       "reply": "The gold, at first. Now it's so the city has someone to cheer for."
+       "reply": "The prizes, at first. Now it's so the city has someone to cheer for."
       }
      ]
     },
@@ -33642,8 +33642,8 @@
    },
    {
     "id": "ticket_gold",
-    "name": "Gold-forged Ticket",
-    "desc": "One Summon Ticket, bought with gold. Three a day.",
+    "name": "Cacao-bought Ticket",
+    "desc": "One Summon Ticket, bought with cacao beans. Three a day.",
     "kind": "SummonTicket",
     "section": "Summoning",
     "currency": "Gold",
@@ -33677,7 +33677,7 @@
    {
     "id": "gems_gold",
     "name": "Gem Exchange",
-    "desc": "Trade gold for Aether Gems. Five a day.",
+    "desc": "Trade cacao beans for Aether Gems. Five a day.",
     "kind": "Gems",
     "section": "Exchange",
     "currency": "Gold",
@@ -33688,8 +33688,8 @@
    },
    {
     "id": "gold_gems",
-    "name": "Gold Sack",
-    "desc": "Trade gems for a sack of gold.",
+    "name": "Sack of Cacao Beans",
+    "desc": "Trade gems for a sack of cacao beans.",
     "kind": "Gold",
     "section": "Exchange",
     "currency": "Gems",
@@ -34353,8 +34353,8 @@
     },
     {
      "id": "es_gold",
-     "name": "Gold Sack",
-     "desc": "5,000 gold. No limit.",
+     "name": "Sack of Cacao Beans",
+     "desc": "5,000 cacao beans. No limit.",
      "kind": "Gold",
      "price": 40,
      "amount": 5000,
