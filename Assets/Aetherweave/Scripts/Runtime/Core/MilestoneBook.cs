@@ -123,7 +123,7 @@ namespace Aetherweave
             { "pip", new Entry { passive = "Just in Case", text = new[] {
                 "Brave Hop gives 5 more energy and Pip a shield worth 10% of his max HP.",
                 "When an ally falls, Pip gains +20% ATK and 20 energy.",
-                "Clover Charge also strikes the enemy behind its target." } } },   // Pip is a Striker (23 Dec; was: lasts 1 turn longer)
+                "Bloom Charge also strikes the enemy behind its target." } } },   // Pip is a Striker (23 Dec; was: lasts 1 turn longer)
             { "toma", new Entry { passive = "Lights the Way Home", text = new[] {
                 "Lantern Glow also heals each ally it Cleanses for 8% max HP.",
                 "Allies below 30% HP take 15% less damage.",
@@ -140,7 +140,7 @@ namespace Aetherweave
             { "hector", new Entry { passive = "A Name and a Reason", text = new[] {
                 "While he taunts, the back row takes 15% less damage.",
                 "The first enemy to hit him each battle is slowed for 2 turns.",
-                "Squire's Oath's taunt lasts 1 turn longer." } } },
+                "Shield-bearer's Oath's taunt lasts 1 turn longer." } } },
             { "reyn", new Entry { passive = "Tracker", text = new[] {
                 "Pinning Shot also cuts the target's DEF by 15%.",
                 "+20% damage to slowed enemies.",

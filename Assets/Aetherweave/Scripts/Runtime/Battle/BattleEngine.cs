@@ -363,7 +363,7 @@ namespace Aetherweave
         {
             if (u == null || !u.isHero || u.hero == null) return RowAttack.None;
             var row = k == ActionKind.Attack ? u.hero.attackRow : k == ActionKind.Skill ? u.hero.skillRow : k == ActionKind.Ultimate ? u.hero.ultRow : RowAttack.None;
-            if (k == ActionKind.Ultimate && M(u, "pip", 3)) row = RowAttack.Pierce;   // Pip's Clover Charge also strikes the enemy behind its target
+            if (k == ActionKind.Ultimate && M(u, "pip", 3)) row = RowAttack.Pierce;   // Pip's Bloom Charge also strikes the enemy behind its target
             PxRowOf(u, k, ref row);
             return row;
         }

@@ -837,14 +837,14 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(CH["breno"].rarity==3 && CH["breno"].element==Element.Verdant && CH["breno"].Class==Role.Specialist && MilestoneBook.Of("breno")!=null && HeroProfiles.Get("breno").age=="28","Breno: 3-star Verdant Specialist with milestones and profile");
   var qbr=Q(new[]{"breno","durgan"},3,49); var brn=V(qbr,"breno"); float bre0=brn.energy; qbr.Advance();
   Check(brn.energy>=bre0+20f-0.01f,"Breno r2: 20 energy at the start of the battle ("+bre0+" -> "+brn.energy+")");
-  // Pip is a Striker (23 Dec): r3 Clover Charge pierces; young Tzayul: r1 Hear Ye! tops up the lowest energy, r3 First Proclamation 1 turn longer
-  Check(CH["pip"].Class==Role.DPS && CH["pip"].ultimate.type==UltimateType.Execute && BattleEngine.RowOf(V(Q(new[]{"pip"},3,47),"pip"),ActionKind.Ultimate)==RowAttack.Pierce,"Pip: a Striker whose Clover Charge executes and pierces");
+  // Pip is a Striker (23 Dec): r3 Bloom Charge pierces; young Tzayul: r1 Hear Ye! tops up the lowest energy, r3 First Proclamation 1 turn longer
+  Check(CH["pip"].Class==Role.DPS && CH["pip"].ultimate.type==UltimateType.Execute && BattleEngine.RowOf(V(Q(new[]{"pip"},3,47),"pip"),ActionKind.Ultimate)==RowAttack.Pierce,"Pip: a Striker whose Bloom Charge executes and pierces");
   Check(CH["tzayul"].rarity==3 && CH["tzayul"].child && CH["tzayul"].Class==Role.Support && CH["tzayul"].element==Element.Verdant && HeroProfiles.Get("tzayul").age=="17","young Tzayul: 3-star Verdant Support, a minor, with his profile");
   Func<int,float> tzE=(ms)=>{ var q=Q(new[]{"tzayul","durgan"},ms,48); var u=V(q,"tzayul"); var dd=V(q,"durgan"); u.energy=50; dd.energy=0; u.cooldown=0; q.HeroAct(u,ActionKind.Skill,null); return dd.energy; };
   float tz0=tzE(0), tz1=tzE(3); Check(Math.Abs(tz1-tz0-10f)<0.5f,"Tzayul r1: Hear Ye! gives the ally with the least energy 10 more ("+tz0+" -> "+tz1+")");
-  // Hector is 16 (owner, 23 Dec): the squire keeps his card, class, element and milestones; his kit names and profile are the young ones
+  // Hector is 16 (owner, 23 Dec): the shield-bearer keeps his card, class, element and milestones; his kit names and profile are the young ones
   Check(CH["hector"].child && CH["hector"].Class==Role.Tank && CH["hector"].element==Element.Tide && CH["hector"].rarity==3,"young Hector: a child, still a 3-star Tide Guardian");
-  Check(HeroProfiles.Get("hector").age=="16" && MilestoneBook.Of("hector").text[2].StartsWith("Squire's Oath"),"young Hector's profile (16) and milestone text (Squire's Oath)");
+  Check(HeroProfiles.Get("hector").age=="16" && MilestoneBook.Of("hector").text[2].StartsWith("Shield-bearer's Oath"),"young Hector's profile (16) and milestone text (Shield-bearer's Oath)");
   Check(MilestoneBook.Of("tavi")!=null && MilestoneBook.Of("tavi").passive=="First to the Gate","Tavi has his milestones in the book");
   var qk=Q(new[]{"kesh"},3,41); var ks=V(qk,"kesh"); ks.cooldown=0; qk.HeroAct(ks,ActionKind.Skill,null); Check(qk.enemies.Exists(x=>x.buffs.Exists(b=>b.stat==StatKind.SPD&&Math.Abs(b.value+0.15f)<0.001f)),"Kesh r1: Sting slows 15% (4-star)");
 }

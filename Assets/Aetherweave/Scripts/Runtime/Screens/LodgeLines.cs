@@ -378,8 +378,8 @@ namespace Aetherweave
                 new[] { L(Emotion.Happy, "Sit, sit. Let me look at that. …Oh, you're fine. Sit anyway."), L(Emotion.Happy, "Twelve scrapes, two burns and one very dramatic splinter so far today.") },
                 new[] { L(Emotion.Neutral, "I keep a brazier lit in here. Hurt people come at odd hours."), L(Emotion.Serious, "You should be asleep. Doctor's orders. Well, medic's orders.") } } },
             { "pip", new[] {
-                new[] { L(Emotion.Happy, "I polished it until I could see my whiskers! Do you think a knight would notice?"), L(Emotion.Happy, "One day I'll have my own armor. For now I'm practising on everyone else's.") },
-                new[] { L(Emotion.Confused, "Mm… five more minutes… the helmet's… not done…"), L(Emotion.Embarrassed, "Oh! I wasn't sleeping! I was… guarding. With my eyes closed.") } } },
+                new[] { L(Emotion.Happy, "I polished it until I could see my whiskers! Do you think an eagle warrior would notice?"), L(Emotion.Happy, "One day I'll have my own armor. For now I'm practising on everyone else's.") },
+                new[] { L(Emotion.Confused, "Mm… five more minutes… the bronze's… not shiny yet…"), L(Emotion.Embarrassed, "Oh! I wasn't sleeping! I was… guarding. With my eyes closed.") } } },
 
             // ---------- the courtyard ----------
             { "rowan", new[] {

@@ -831,24 +831,24 @@
   },
   {
    "id": "pip",
-   "name": "Pip Clovertuft",
-   "title": "Hedge Squire",
+   "name": "Pip Jadebloom",
+   "title": "Fledgling Shield-bearer",
    "rarity": 3,
    "element": "verdant",
    "role": "DPS",
    "weapon": "Short Sword",
    "personality": "Honorable",
    "child": true,
-   "quote": "Squire to nobody yet, and polishing his armor just in case.",
+   "quote": "Shield-bearer to nobody yet, and polishing his bronze just in case.",
    "skillName": "Brave Hop",
    "skillType": "pounce",
-   "ultName": "Clover Charge",
+   "ultName": "Bloom Charge",
    "ultType": "execute",
    "limited": false,
    "voicePitch": 1.4516129032258065,
    "tapLines": [
-    "Sir Weaver! I mean, Weaver! I polished my armor again!",
-    "One day I'll be a real knight. Then I'll protect everybody.",
+    "Great Warrior Weaver! I mean, Weaver! I polished my bronze again!",
+    "One day I'll be a real eagle warrior. Then I'll protect everybody.",
     "I'm not scared. My ears just do that.",
     "I practised my bow fifty times today!"
    ],
@@ -866,10 +866,10 @@
     }
    ],
    "greetings": [
-    "Morning, Weaver! I polished my sword! Twice! A squire's sword has to shine.",
-    "Afternoon! I've been practising my squire's bow. Watch! ...Okay, I'll keep working on it.",
+    "Morning, Weaver! I polished my sword! Twice! A shield-bearer's sword has to shine.",
+    "Afternoon! I've been practising my shield-bearer's bow. Watch! ...Okay, I'll keep working on it.",
     "Evening already? I didn't even get tired. ...Much.",
-    "I'm not sleepy. Squires keep watch. I'll just sit here and... watch."
+    "I'm not sleepy. Shield-bearers keep watch. I'll just sit here and... watch."
    ]
   },
   {
@@ -959,7 +959,7 @@
   {
    "id": "hector",
    "name": "Hector Vale",
-   "title": "Squire of the West Gate",
+   "title": "Shield-bearer of the West Gate",
    "rarity": 3,
    "element": "tide",
    "role": "Tank",
@@ -969,7 +969,7 @@
    "quote": "Not a warden yet. Nobody passes him anyway.",
    "skillName": "Not One Step",
    "skillType": "guard",
-   "ultName": "Squire's Oath",
+   "ultName": "Shield-bearer's Oath",
    "ultType": "bulwark",
    "ultCost": 80,
    "limited": false,
@@ -7233,7 +7233,7 @@
    "id": "pip_ep1",
    "owner": "pip",
    "episode": 0,
-   "title": "Squire to Nobody",
+   "title": "Shield-bearer to Nobody",
    "background": "dawn",
    "lines": [
     {
@@ -7244,12 +7244,12 @@
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "Every knight needs a squire. And every squire needs a knight."
+     "text": "Every eagle warrior needs a shield-bearer. And every shield-bearer needs an eagle warrior."
     },
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "I haven't found my knight yet. So I'm practising until I do!"
+     "text": "I haven't found my eagle warrior yet. So I'm practising until I do!"
     },
     {
      "kind": "Choice",
@@ -7257,11 +7257,11 @@
      "text": "",
      "choices": [
       {
-       "text": "I could use a squire.",
+       "text": "I could use a shield-bearer.",
        "reply": "REALLY?! I mean. Ahem. I accept this honour with great dignity! Yay!"
       },
       {
-       "text": "You'll find your knight.",
+       "text": "You'll find your eagle warrior.",
        "reply": "I know! And I'll be so ready when I do."
       }
      ]
@@ -7269,7 +7269,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He salutes so hard his helmet slips over his eyes."
+     "text": "He salutes so hard his shoulder plate slips down his arm."
     },
     {
      "kind": "Say",
@@ -7323,7 +7323,7 @@
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "I DID IT! Did you see?! I'm basically a knight now!"
+     "text": "I DID IT! Did you see?! I'm basically an eagle warrior now!"
     }
    ]
   },
@@ -7331,13 +7331,13 @@
    "id": "pip_ep3",
    "owner": "pip",
    "episode": 2,
-   "title": "Clover Charge",
+   "title": "The Jade Flower",
    "background": "dusk",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Pip presents you with a four-leaf clover, very solemnly."
+     "text": "Pip presents you with a little jade flower charm, very solemnly."
     },
     {
      "kind": "Say",
@@ -7360,19 +7360,19 @@
       },
       {
        "text": "You keep it. You need luck too.",
-       "reply": "Nuh-uh! A squire gives gifts to his knight. That's the rule. I just made it."
+       "reply": "Nuh-uh! A shield-bearer gives gifts to his eagle warrior. That's the rule. I just made it."
       }
      ]
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "You tuck the clover into your coat. Pip glows with pride."
+     "text": "You tuck the jade flower into your coat. Pip glows with pride."
     },
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "Squire Pip, reporting for duty. Forever and ever!"
+     "text": "Shield-bearer Pip, reporting for duty. Forever and ever!"
     }
    ]
   },
@@ -9476,7 +9476,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Squire at the west gate most days, cacao seller on my rest days. A warrior any day the city needs one.",
+     "text": "Shield-bearer at the west gate most days, cacao seller on my rest days. A warrior any day the city needs one.",
      "choices": [],
      "emotion": "happy"
     },
@@ -13247,7 +13247,7 @@
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "You need a squire! Every knight has a squire. I can polish things. I can carry things. I'm very good at carrying things.",
+     "text": "You need a shield-bearer! Every eagle warrior has a shield-bearer. I can polish things. I can carry things. I'm very good at carrying things.",
      "choices": [],
      "emotion": "happy"
     },
@@ -13284,14 +13284,14 @@
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "Behind you. Like a squire. Your squire?",
+     "text": "Behind you. Like a shield-bearer. Your shield-bearer?",
      "choices": [],
      "emotion": "happy"
     },
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "I don't take squires. Squires are for knights.",
+     "text": "I don't take shield-bearers. I'm only one myself.",
      "choices": [],
      "emotion": "serious"
     },
@@ -13514,7 +13514,7 @@
     {
      "kind": "Say",
      "speaker": "hildergrant",
-     "text": "And for you, little squire, a discount. Come and look whenever we stop.",
+     "text": "And for you, little shield-bearer, a discount. Come and look whenever we stop.",
      "choices": [],
      "emotion": "happy"
     }
@@ -13837,7 +13837,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "A boy, a squire, a hyena, a fawn, a trader and... whatever that is.",
+     "text": "A boy, a shield-bearer, a hyena, a fawn, a trader and... whatever that is.",
      "choices": [],
      "name": "Chief Yaretzi"
     },
@@ -14372,7 +14372,7 @@
     {
      "kind": "Say",
      "speaker": "hildergrant",
-     "text": "You won the bet, little squire. The cart came out of the mud.",
+     "text": "You won the bet, little shield-bearer. The cart came out of the mud.",
      "choices": [],
      "emotion": "happy"
     },
@@ -15858,7 +15858,7 @@
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "Is there a knight in Tlaxcatlan?",
+     "text": "Are there eagle warriors in Tlaxcatlan?",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
@@ -16845,14 +16845,14 @@
     {
      "kind": "Say",
      "speaker": "bram",
-     "text": "...Good squire.",
+     "text": "...Good shield-bearer.",
      "choices": [],
      "emotion": "happy"
     },
     {
      "kind": "Say",
      "speaker": "pip",
-     "text": "I'm not anybody's squire. Yet.",
+     "text": "I'm not anybody's shield-bearer. Yet.",
      "choices": []
     },
     {
@@ -24929,7 +24929,7 @@
   },
   {
    "id": "sig_pip",
-   "name": "Clovertuft Lucky Blade",
+   "name": "Jadebloom Lucky Blade",
    "rarity": 3,
    "type": "Blade",
    "atk": 32,
@@ -24947,7 +24947,7 @@
    "cls": "DPS",
    "any": false,
    "bestFor": "Best for Pip: ATK and crit damage for a little striker who hits above his size.",
-   "desc": "Pip's signature short sword.",
+   "desc": "Pip's signature short sword: bronze, with a black obsidian blade and a jade flower on the guard.",
    "pool": true,
    "icon": "wpn_sig_pip"
   },

@@ -19,7 +19,7 @@ SIG={
 'noct':("Vanterre Bone Lute","lute","Lute","Best for Noct: energy and ultimate power make his haunting songs come sooner and hit harder."),
 'ishan':("Starwhisker Astrolabe","astrolabe","Tome","Best for Ishan: starting energy and ultimate power for a support who charts the team's turns."),
 'griff':("Hollowfang Chain Flail","flail","Hammer","Best for Griff: speed and skill power keep his flail swinging before the enemy moves."),
-'pip':("Clovertuft Lucky Blade","blade","Blade","Best for Pip: speed and skill power suit a nimble opener."),
+'pip':("Jadebloom Lucky Blade","blade","Blade","Best for Pip: speed and skill power suit a nimble opener."),
 'toma':("Leafbell Glow Lantern","lantern","Staff","Best for Toma: stronger healing from a gentle light."),
 'bram':("Mudjaw Knuckle Guards","gauntlets","Gauntlets","Best for Bram: crits make his close-range brawling count."),
 'hector':("Vale Halberd","halberd","Spear","Best for Hector: HP and damage reduction for a steady Tide guard."),

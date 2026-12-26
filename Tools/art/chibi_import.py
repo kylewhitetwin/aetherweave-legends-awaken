@@ -240,7 +240,7 @@ def main():
     ap.add_argument("--name"); ap.add_argument("--hero")
     ap.add_argument("--fx", default="embers", choices=["embers", "sparkle", "clover", "water", "arcane"])
     ap.add_argument("--ranged", action="store_true")
-    ap.add_argument("--ultfx", default="none", choices=["cardring", "sunburst", "clover", "splash", "none"])
+    ap.add_argument("--ultfx", default="none", choices=["cardring", "sunburst", "clover", "jadeflower", "splash", "none"])
     ap.add_argument("--facing", default="right", choices=["right", "left"], help="which way the art faces: heroes right, enemies left")
     ap.add_argument("--steel", action="store_true", help="pale grey metal in the art and no painted floor: key only true white")
     a = ap.parse_args()

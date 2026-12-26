@@ -21,7 +21,7 @@ namespace Aetherweave.EditorTools
         const string DbPath = Root + "/Resources/GameDatabase.asset";
         const string ScenePath = Root + "/Scenes/Main.unity";
         /// <summary>Raise when default_content.json gains content that existing projects should pick up.</summary>
-        public const int ContentVersion = 107;   // 107 Chapter 6, Chalchapan (18 stages, Chain-Keeper, Aurelian Tidebound boss); 106 Durgan's mead bet at the Chapter 4 feast; Ix Kanul is a kinkajou; 105 Chapter 5, Ek'chan (18 stages, Lakamtun Guard, Elden Starbound boss); 104 Chapter 4 fixes (Vesper says his name; the 4-7 choice); 103 Chapter 4, Tlaxcatlan (22 stages, Tlaxcatlan Warrior, Durgan/Vesper/Xico/Kael bosses); 102 young Ollin is 3-star, adult 4 (owner, 26 Dec); 101 Chapter 3 second pass; 100 Chapter 3, Tetzcatlan (17 stages, Tetzcatlan Guard, bound-Bartholomew boss); 99 Chapter 2 travel time and small fixes; 98 Chapters 1 and 2 continuity fixes; 97 Chapter 2, The Jungle Road (16 stages; the raiders: Cacamatl's coyotes and the Ironshod Company); 96 the new campaign's Chapter 1 (16 stages) replaces the old campaign; 95 Suamo's Milestones and profile; old stage 5-3 removed; Garrick runs the Fangforge tutorial; 94 Suamo takes Brannoc's card (4-star Tide Tank, same id brannoc); 93 Kusi joins (4-star Arcane Healer); 92 Aurelian is a French prince whose court fell in a revolution (owner-approved 25 Dec); 91 sixteen heroes get greetings of their own, Elden's tap line fixed (25 Dec); 90 Cuica Emberstep joins (3-star Ember Support, standard banner) with Fire-kissed, a new battle effect; 89 Xico Notchear joins (4-star Verdant Duelist, standard banner); 88 Ari Riverdrum joins (5-star Tide Support, limited: The Great Regatta banner from 18 Feb 2027); 87 daily login 300 gems (Weekly Quests came in); 86 young Ollin joins (4-star Arcane Guardian; adult Ollin becomes his later form); 85 bond stories for Thane, Lumen, Garrick, Corin and Kesh (owner-approved 23 Dec); 84 Breno's bond stories (an update adds bond stories a hero is missing); 83 young Hector's bond-story lines reworded (owner-approved 23 Dec); 82 the new starting team reaches updated projects; 81 six voice lines per hero; 80 Lanu (3-star Arcane Afflictor) and Pizo (4-star Tide Striker) join; 79 Breno joins (3-star Verdant Specialist); 78 Pip is a Striker; Tzayul Verdance joins (3-star Verdant Support); 77 Nilo Sunfleck joins (4-star Verdant Specialist); 76 Hector is 16 (a squire; same id, so saves keep him); 75 Renzo Maiz joins (3-star Solar Healer); 74 Tavi Fleetfoot joins (4-star Solar Striker; the prologue's runner is Tavi); 73 Corin 4-star (fills the 4-star Healer gap); 72 rarity changes: Linden, Brannoc and Griff 3-star, Kesh 4-star (Kesh takes Griff's Dawnfeather's Call rate-up); 71 the standard banners are the Sun Codex; 70 Dawnfeather's Call rate-up 4-stars; 69 bond to 10 (children stop at 5); 68 greetings match the recordings; 67 personality subclasses; 60 and 61 are the other session's; 62 the Chinampa Fields shop items; 63 the prince and the new start; 64 form settings sync and the prince's milestones; 65-66 the standard banner's new name (22 Dec)
+        public const int ContentVersion = 108;   // 108 Pip Jadebloom redesign (bronze and obsidian, jade flower, Bloom Charge) and squire -> shield-bearer everywhere (owner, 26 Dec); 107 Chapter 6, Chalchapan (18 stages, Chain-Keeper, Aurelian Tidebound boss); 106 Durgan's mead bet at the Chapter 4 feast; Ix Kanul is a kinkajou; 105 Chapter 5, Ek'chan (18 stages, Lakamtun Guard, Elden Starbound boss); 104 Chapter 4 fixes (Vesper says his name; the 4-7 choice); 103 Chapter 4, Tlaxcatlan (22 stages, Tlaxcatlan Warrior, Durgan/Vesper/Xico/Kael bosses); 102 young Ollin is 3-star, adult 4 (owner, 26 Dec); 101 Chapter 3 second pass; 100 Chapter 3, Tetzcatlan (17 stages, Tetzcatlan Guard, bound-Bartholomew boss); 99 Chapter 2 travel time and small fixes; 98 Chapters 1 and 2 continuity fixes; 97 Chapter 2, The Jungle Road (16 stages; the raiders: Cacamatl's coyotes and the Ironshod Company); 96 the new campaign's Chapter 1 (16 stages) replaces the old campaign; 95 Suamo's Milestones and profile; old stage 5-3 removed; Garrick runs the Fangforge tutorial; 94 Suamo takes Brannoc's card (4-star Tide Tank, same id brannoc); 93 Kusi joins (4-star Arcane Healer); 92 Aurelian is a French prince whose court fell in a revolution (owner-approved 25 Dec); 91 sixteen heroes get greetings of their own, Elden's tap line fixed (25 Dec); 90 Cuica Emberstep joins (3-star Ember Support, standard banner) with Fire-kissed, a new battle effect; 89 Xico Notchear joins (4-star Verdant Duelist, standard banner); 88 Ari Riverdrum joins (5-star Tide Support, limited: The Great Regatta banner from 18 Feb 2027); 87 daily login 300 gems (Weekly Quests came in); 86 young Ollin joins (4-star Arcane Guardian; adult Ollin becomes his later form); 85 bond stories for Thane, Lumen, Garrick, Corin and Kesh (owner-approved 23 Dec); 84 Breno's bond stories (an update adds bond stories a hero is missing); 83 young Hector's bond-story lines reworded (owner-approved 23 Dec); 82 the new starting team reaches updated projects; 81 six voice lines per hero; 80 Lanu (3-star Arcane Afflictor) and Pizo (4-star Tide Striker) join; 79 Breno joins (3-star Verdant Specialist); 78 Pip is a Striker; Tzayul Verdance joins (3-star Verdant Support); 77 Nilo Sunfleck joins (4-star Verdant Specialist); 76 Hector is 16 (a shield-bearer; same id, so saves keep him); 75 Renzo Maiz joins (3-star Solar Healer); 74 Tavi Fleetfoot joins (4-star Solar Striker; the prologue's runner is Tavi); 73 Corin 4-star (fills the 4-star Healer gap); 72 rarity changes: Linden, Brannoc and Griff 3-star, Kesh 4-star (Kesh takes Griff's Dawnfeather's Call rate-up); 71 the standard banners are the Sun Codex; 70 Dawnfeather's Call rate-up 4-stars; 69 bond to 10 (children stop at 5); 68 greetings match the recordings; 67 personality subclasses; 60 and 61 are the other session's; 62 the Chinampa Fields shop items; 63 the prince and the new start; 64 form settings sync and the prince's milestones; 65-66 the standard banner's new name (22 Dec)
         static readonly string[] ObsoleteEnemies = { "raider", "acolyte", "brute", "lurker", "sentinel", "gravemaw", "moloch", "nyx", "boss_brannoc" };   // boss_brannoc: the old stage 5-3, removed with Suamo (owner, 25 Dec)
 
         static ContentGenerator()
@@ -53,6 +53,7 @@ namespace Aetherweave.EditorTools
         {
             var notes = new SortedDictionary<int, string>
             {
+                { 108, "Pip is redesigned as Pip Jadebloom: bronze armour, an obsidian Lucky Blade and a jade flower emblem. Clover Charge is now Bloom Charge, he dreams of becoming an eagle warrior, and squires are shield-bearers now (Hector too)." },
                 { 102, "Young Ollin is now a 3-star hero (his adult form is 4-star)." },
                 { 55, "Lines that named the world Aetherweave are reworded." },
                 { 56, "The Seal status: Noct, Jasper, Ozric and Vesper seal, and some monsters and bosses seal back." },
@@ -75,7 +76,7 @@ namespace Aetherweave.EditorTools
                 { 75, "Renzo Maiz joins: a 3-star Solar Healer in the standard banner, with his First Fruits Basket." },
                 { 84, "Breno has his three bond stories: Heads or Tails, Fell Off a Cart, and An Honest Purse." },
                 { 85, "Thane, Lumen, Garrick, Corin and Kesh have their three bond stories each." },
-                { 83, "Young Hector's bond stories reword three lines for a squire, Noct's weapon and Marrek's bonus story get his lute right, Brannoc sells Atole, and the seven newest heroes have farm specialties." },
+                { 83, "Young Hector's bond stories reword three lines for a shield-bearer, Noct's weapon and Marrek's bonus story get his lute right, Brannoc sells Atole, and the seven newest heroes have farm specialties." },
                 { 82, "New games start with the prince, Pip and Linden in projects brought up to date by an update too, and the Sunfang Forge's 4-star rate-up lists Kesh's darts instead of Griff's (now 3-star) weapon." },
                 { 81, "Six voice lines per hero (two taps, summon, battle cry, knockout, victory): greetings and the other taps are text, summon lines are shorter, and voice is imported at 22 kHz." },
                 { 86, "Ollin, Steward of the Guest Loft (4-star Arcane Guardian), joins the standard banner." },
@@ -91,9 +92,9 @@ namespace Aetherweave.EditorTools
                 { 87, "The daily login gives 300 Aether Gems (was 500): Weekly Quests now add 500 gems and a Summon Ticket a week." },
                 { 80, "Lanu Hollowbough (3-star Arcane Afflictor) and Pizo Reedwhistle (4-star Tide Striker) join the standard banner, with the Nightbloom Thorn-Gourd and the Twin Shallows Spears." },
                 { 79, "Breno, the Bridled Bandit, joins: a 3-star Verdant Specialist in the standard banner, with his Obsidian Bolas." },
-                { 78, "Pip is a Striker now: Clover Charge is one heavy blow and his Lucky Blade is a Striker weapon. Tzayul Verdance joins: a 3-star Verdant Support in the standard banner, with his Herald's Practice Staff." },
+                { 78, "Pip is a Striker now: Bloom Charge is one heavy blow and his Lucky Blade is a Striker weapon. Tzayul Verdance joins: a 3-star Verdant Support in the standard banner, with his Herald's Practice Staff." },
                 { 77, "Nilo Sunfleck joins: a 4-star Verdant Specialist in the standard banner, with his Sunspot Mural Disc." },
-                { 76, "Hector is 16 now: a squire at the west gate, with new art, moves, lines and his Practice Halberd. He keeps his class, element, bond and progress." },
+                { 76, "Hector is 16 now: a shield-bearer at the west gate, with new art, moves, lines and his Practice Halberd. He keeps his class, element, bond and progress." },
             };
             var lines = new List<string>();
             foreach (var kv in notes) if (kv.Key > from && kv.Key <= ContentVersion) lines.Insert(0, "• " + kv.Value);
@@ -533,14 +534,14 @@ namespace Aetherweave.EditorTools
                             string fp = (dir + "/" + Path.GetFileName(dir) + "_" + k + ".mp3").Replace('\\', '/');
                             if (File.Exists(fp)) AssetDatabase.DeleteAsset(fp);
                         }
-                    // the squire Hector (v76) has no recordings yet: an older project's clips belong to his earlier voice
+                    // the shield-bearer Hector (v76) has no recordings yet: an older project's clips belong to his earlier voice
                     if (db.contentVersion < 76 && AssetDatabase.IsValidFolder(vr + "/hector")) AssetDatabase.DeleteAsset(vr + "/hector");
                     AssetDatabase.ImportAsset(vr, ImportAssetOptions.ImportRecursive | ImportAssetOptions.ForceUpdate);
                 }
             }
             if (db.contentVersion < 78)
             {
-                // Pip is a Striker (owner, 23 Dec): his class and Clover Charge (now an execute) follow the content file; his progress is kept
+                // Pip is a Striker (owner, 23 Dec): his class and Bloom Charge (now an execute) follow the content file; his progress is kept
                 var jp = c.characters.Find(x => x.id == "pip"); var pc = db.Character("pip");
                 if (jp != null && pc != null)
                 {
@@ -575,7 +576,7 @@ namespace Aetherweave.EditorTools
             }
             if (db.contentVersion < 76)
             {
-                // Hector is 16 (owner, 23 Dec): the Hector card is the young squire now. Same id, class and element, so owned copies keep
+                // Hector is 16 (owner, 23 Dec): the Hector card is the young shield-bearer now. Same id, class and element, so owned copies keep
                 // their level, bond and progress; his name, moves, lines and pitch come from the content file. His bond stories are kept
                 // (they aren't rebuilt on an update), so the one line that no longer fits is swapped where the old words are still in place.
                 var jh = c.characters.Find(x => x.id == "hector"); var hc = db.Character("hector");

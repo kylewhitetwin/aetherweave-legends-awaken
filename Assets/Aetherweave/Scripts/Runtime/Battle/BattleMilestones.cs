@@ -273,7 +273,7 @@ namespace Aetherweave
             if (M(u, "thane", 3)) foreach (var a in Allies(u)) { a.hotShare = 0.1f; a.hotTurns = 2; a.hotSource = u; }
             if (M(u, "lumen", 3)) foreach (var a in Allies(u)) if (a != u) GainEnergy(a, 10f);
             foreach (var l in heroes) if (l != u && !l.dead && u.isHero && M(l, "lumen", 2)) { GainEnergy(l, 15f); Pop(l, MilestoneBook.Of("lumen").passive, ev); }
-            if (M(u, "hector", 3)) u.taunt += 1;                                   // Squire's Oath: 1 turn longer
+            if (M(u, "hector", 3)) u.taunt += 1;                                   // Shield-bearer's Oath: 1 turn longer
             if (M(u, "ollin", 3))
                 foreach (var a in Allies(u))
                 {

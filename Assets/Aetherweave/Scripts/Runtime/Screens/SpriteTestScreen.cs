@@ -22,7 +22,7 @@ namespace Aetherweave
     {
         public string name, hero;
         public string kind = "poses";   // drawn key poses that swap at the big moments
-        public string fx = "embers";    // what rises from the hands: "embers" (fire claws), "sparkle" (gold, e.g. cards) or "clover" (green luck)
+        public string fx = "embers";    // what rises from the hands: "embers" (fire claws), "sparkle" (gold, e.g. cards) or "clover" (green luck); ultfx "jadeflower" is Pip's
         public bool ranged;             // attacks from where he stands (a lunge and a throw) instead of dashing in
         public string ultfx = "none";   // what the game draws for the Ultimate: "cardring" (orbiting cards), "sunburst", "clover" or "none"
         public int canvas = 1024;
@@ -732,6 +732,7 @@ namespace Aetherweave
                 if (isUlt && set.ultfx == "cardring") CardRing(pos, cu);
                 if (isUlt && set.ultfx == "sunburst") Sunburst(pos, cu);
                 if (isUlt && set.ultfx == "clover") CloverBurst(pos, cu);
+                if (isUlt && set.ultfx == "jadeflower") FlowerBurst(pos, cu);
                 if (isUlt && set.ultfx == "splash") Splash(pos, cu);
             }
             if (cid == "stunned")
@@ -944,6 +945,24 @@ namespace Aetherweave
                     fxBack.Quad(centre + (dir * 0.42f + side * 0.13f * j) * size, 0.5f * size, new Color(UI.JadeBright.r, UI.JadeBright.g, UI.JadeBright.b, 0.75f * k), cam);
             }
             fxBack.Quad(centre, 0.45f * size, new Color(UI.GoldBright.r, UI.GoldBright.g, UI.GoldBright.b, 0.8f * k), cam);
+            if (rng.NextDouble() < 0.5) parts.Add(new Particle { pos = centre + new Vector3(Rand(-0.6f, 0.6f), Rand(-0.6f, 0.6f), 0) * size, vel = new Vector3(Rand(-0.1f, 0.1f), Rand(0.1f, 0.3f), 0), life = Rand(0.5f, 0.9f), size = Rand(0.025f, 0.05f), col = UI.JadeBright, front = rng.NextDouble() < 0.4, grav = 0f });
+        }
+
+        /// <summary>Pip's Ultimate (26 Dec): a four-petal jade flower of light, pointed petals round a gold centre.</summary>
+        void FlowerBurst(Vector3 heroPos, float u)
+        {
+            float k = SS((u - 0.35f) / 0.3f) * (1 - SS((u - 2.05f) / 0.4f));
+            if (k <= 0) return;
+            var centre = heroPos + new Vector3(0, 0.85f, 0.08f);
+            float spin = u * 0.6f, size = L(0.4f, 1f, EOut((u - 0.35f) / 0.4f));
+            fxBack.Quad(centre, 2.0f * size, new Color(UI.Jade.r, UI.Jade.g, UI.Jade.b, 0.35f * k), cam);
+            for (int i = 0; i < 4; i++)
+            {
+                float a = spin + i * Mathf.PI / 2; var dir = new Vector3(Mathf.Cos(a), Mathf.Sin(a), 0);
+                for (int j = 0; j < 4; j++)
+                    fxBack.Quad(centre + dir * (0.18f + 0.17f * j) * size, (0.48f - 0.105f * j) * size, new Color(UI.JadeBright.r, UI.JadeBright.g, UI.JadeBright.b, 0.75f * k), cam);
+            }
+            fxBack.Quad(centre, 0.42f * size, new Color(UI.GoldBright.r, UI.GoldBright.g, UI.GoldBright.b, 0.85f * k), cam);
             if (rng.NextDouble() < 0.5) parts.Add(new Particle { pos = centre + new Vector3(Rand(-0.6f, 0.6f), Rand(-0.6f, 0.6f), 0) * size, vel = new Vector3(Rand(-0.1f, 0.1f), Rand(0.1f, 0.3f), 0), life = Rand(0.5f, 0.9f), size = Rand(0.025f, 0.05f), col = UI.JadeBright, front = rng.NextDouble() < 0.4, grav = 0f });
         }
 

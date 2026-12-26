@@ -19,7 +19,7 @@ namespace Aetherweave
     /// effects are drawn live, never painted into the poses). Play("skill") or Play("ultimate") when the action starts,
     /// Step(dt) each frame, then draw Back (behind him) and Front (in front). The Ultimate effect is the set's
     /// <c>ultfx</c>: cardring (orbiting cards), sunburst (sun disc and rays), clover (a turning four-leaf clover of
-    /// light), splash (a fountain of water); every set also gets a glow in its <c>fx</c> colour. Timings follow
+    /// light), jadeflower (Pip, 26 Dec: a turning four-petal jade flower, pointed petals, gold centre), splash (a fountain of water); every set also gets a glow in its <c>fx</c> colour. Timings follow
     /// ChibiActor's skill (1.6 s) and ultimate (2.0 s). The 3D battle draws them with ChibiFxMesh, the 2D battle with
     /// ChibiFxGraphic.
     /// </summary>
@@ -64,6 +64,7 @@ namespace Aetherweave
                             case "cardring": CardRing(t, len); break;
                             case "sunburst": Sunburst(t, len); break;
                             case "clover": Clover(t, len); break;
+                            case "jadeflower": JadeFlower(t, len); break;
                             case "splash": Splash(t, len, dt); break;
                         }
                 }
@@ -130,6 +131,28 @@ namespace Aetherweave
             }
             Quad(false, c, 0.32f * size, new Color(UI.GoldBright.r, UI.GoldBright.g, UI.GoldBright.b, 0.8f * k));
             if (rng.NextDouble() < 0.5) parts.Add(new P { pos = c + new Vector3(R(-0.43f, 0.43f), R(-0.43f, 0.43f), 0) * size, vel = new Vector3(R(-0.07f, 0.07f), R(0.07f, 0.2f), 0), life = R(0.5f, 0.9f), size = R(0.018f, 0.036f), col = UI.JadeBright, front = rng.NextDouble() < 0.4 });
+        }
+
+        /// <summary>Pip's Ultimate (owner, 26 Dec: his emblem is a four-petal jade flower, not a clover): a jade flower of
+        /// light opening behind him, four pointed petals turning slowly round a gold centre, shedding green and gold motes.</summary>
+        void JadeFlower(float u, float len)
+        {
+            float k = SS((u - 0.3f) / 0.3f) * (1 - SS((u - (len - 0.35f)) / 0.35f));
+            if (k <= 0) return;
+            var c = new Vector3(0, 0.6f, 0.08f);
+            float spin = u * 0.6f, size = Mathf.Lerp(0.4f, 1f, EOut((u - 0.3f) / 0.4f));
+            Quad(false, c, 1.43f * size, new Color(UI.Jade.r, UI.Jade.g, UI.Jade.b, 0.35f * k));
+            for (int i = 0; i < 4; i++)
+            {
+                // each petal is pointed: blobs shrinking from the centre out to a tip
+                float a = spin + i * Mathf.PI / 2; var dir = new Vector3(Mathf.Cos(a), Mathf.Sin(a), 0);
+                for (int j = 0; j < 4; j++)
+                    Quad(false, c + dir * (0.13f + 0.12f * j) * size, (0.34f - 0.075f * j) * size, new Color(UI.JadeBright.r, UI.JadeBright.g, UI.JadeBright.b, 0.75f * k));
+                // a thin gold vein down the middle of each petal
+                Quad(false, c + dir * 0.24f * size, 0.08f * size, new Color(UI.GoldBright.r, UI.GoldBright.g, UI.GoldBright.b, 0.5f * k));
+            }
+            Quad(false, c, 0.3f * size, new Color(UI.GoldBright.r, UI.GoldBright.g, UI.GoldBright.b, 0.85f * k));
+            if (rng.NextDouble() < 0.5) parts.Add(new P { pos = c + new Vector3(R(-0.43f, 0.43f), R(-0.43f, 0.43f), 0) * size, vel = new Vector3(R(-0.07f, 0.07f), R(0.07f, 0.2f), 0), life = R(0.5f, 0.9f), size = R(0.018f, 0.036f), col = rng.NextDouble() < 0.3 ? UI.GoldBright : UI.JadeBright, front = rng.NextDouble() < 0.4 });
         }
 
         /// <summary>A fountain of water arcing up round him and raining back down.</summary>
