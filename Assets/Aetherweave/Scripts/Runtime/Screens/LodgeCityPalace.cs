@@ -563,7 +563,7 @@ namespace Aetherweave
                     if (tier == 0 && i % 3 == 0) AddSeat(c + dir * r + new Vector3(0, sh, 0), Mathf.Atan2(-dir.x, -dir.z) * Mathf.Rad2Deg);
                 }
             }
-            // the seat of the Grand Chief, opposite the door
+            // the seat of the Great Chief, opposite the door
             var chief = c + new Vector3(-4.2f, 0f, 0f);
             Block("ChiefDais", mStoneDark, s, chief.x - 0.9f, chief.x + 0.7f, 0f, 0.5f, chief.z - 1.1f, chief.z + 1.1f, 1f);
             Block("ChiefSeat", mGold, s, chief.x - 0.5f, chief.x + 0.5f, 0.5f, 1.0f, chief.z - 0.6f, chief.z + 0.6f, 1f);

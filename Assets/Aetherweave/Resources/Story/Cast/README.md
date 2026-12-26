@@ -9,7 +9,7 @@ In now (owner-approved NPC package, 20 Dec 2026; imported by `Tools/art/npc_cast
 
 | Key | Who | Art |
 | --- | --- | --- |
-| balam | Balam, Grand Chief (future 5-star hero) | full + 8 busts |
+| balam | Balam, Great Chief (future 5-star hero) | full + 8 busts |
 | itzel | High Priestess Itzel, snowy egret | full + 8 busts |
 | yaotl | War Chief Yaotl, harpy eagle | full + 8 busts |
 | ameyal | Elder Ameyal, tapir | full + 8 busts |

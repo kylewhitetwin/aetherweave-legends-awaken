@@ -192,7 +192,7 @@ def bg_council():
         c.save(); c.translate(W / 2, 840); c.scale(1, 0.32)
         c.arc(0, 0, 800 - k * 120, math.pi, math.tau); c.restore()
         c.set_source_rgba(*col); c.set_line_width(46); c.stroke()
-    # the Grand Chief's seat on its dais
+    # the Great Chief's seat on its dais
     poly(c, [(860, 640), (1060, 640), (1030, 590), (890, 590)], SAND_D)
     rect(c, 920, 470, 80, 120, RED)
     rect(c, 900, 450, 120, 30, GOLD)

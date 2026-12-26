@@ -37,7 +37,7 @@ namespace Aetherweave
         [NoAutoStaticsCleanup] public static readonly Line[] TezcaRoom =
         {
             L(Emotion.Embarrassed, "Weaver! Don't look at the floor. Or the bed. Or anywhere, really. Just look at me."),
-            L(Emotion.Neutral, "I'm practising a speech. For when I'm Grand Chief. So far I've got \"Hello.\" It's a strong start."),
+            L(Emotion.Neutral, "I'm practising a speech. For when I'm Great Chief. So far I've got \"Hello.\" It's a strong start."),
             L(Emotion.Happy, "She's called Huitzi. The hummingbird. She's faster than me, and she knows it."),
             L(Emotion.Serious, "Father's rooms are right through that wall. Some nights I can hear him pacing. I don't think he sleeps much either."),
         };
@@ -180,7 +180,6 @@ namespace Aetherweave
         // bath visits, approved by the owner 20 Dec ("Bath visits: lines for approval")
         [NoAutoStaticsCleanup] public static readonly System.Collections.Generic.Dictionary<string, Line[]> Bath = new System.Collections.Generic.Dictionary<string, Line[]>
         {
-            { "tezca", new[] { L(Emotion.Happy, "A prince should be clean for his people. Also, I raced Pip here and I'm very sweaty."), L(Emotion.Embarrassed, "Don't tell anyone, but this is the only place I'm allowed to slouch.") } },
             { "hildergrant", new[] { L(Emotion.Happy, "The water's warm, the company's fine, and nobody here can see my cards."), L(Emotion.Serious, "I left my good coat with the attendant. If it's gone, I'm robbing the bathhouse.") } },
             { "bartholomew", new[] { L(Emotion.Neutral, "Armour's off for an hour. My shoulders don't know what to do with themselves."), L(Emotion.Serious, "Pip asked if knights bathe. Of course we do. A knight smells of honour, not horse.") } },
             { "elden", new[] { L(Emotion.Happy, "I've brought a book. Yes, to the bath. The steam only curls the pages a little."), L(Emotion.Neutral, "Hot water clears the mind. Mine has many questions in it today.") } },

@@ -43,7 +43,7 @@
    "weapon": "Obsidian Claws",
    "personality": "Fierce",
    "child": true,
-   "quote": "Temple guardian of the dawn. Brave, cheeky, and always first to leap, tongue out and tail high.",
+   "quote": "Prince of the dawn, dressed for the festival. Brave, cheeky, and always first to leap, tongue out and tail high.",
    "skillName": "Sunleap Roar",
    "skillType": "inspire",
    "ultName": "Dawnbreak Stampede",
@@ -52,7 +52,7 @@
    "voicePitch": 1.4516129032258065,
    "tapLines": [
     "Weaver! Race you to the top of the temple stairs!",
-    "I sharpened my claws this morning. Don't tell Elden I used his whetstone.",
+    "I hid on the roof during the council meeting. I heard everything. It was so boring.",
     "The sun's up, so I'm up. That's the rule!",
     "Look, look! I can balance on one paw!"
    ],
@@ -7407,7 +7407,8 @@
   "Chapter VII · The Olmec Ruins",
   "Chapter VIII · Intipacha",
   "Chapter IX · Paranatuba",
-  "Chapter X · Ehecatepec", "Chapter XI · The Siege of Tonatitlan"
+  "Chapter X · Ehecatepec",
+  "Chapter XI · The Siege of Tonatitlan"
  ],
  "greetings": [
   {
@@ -7478,7 +7479,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Before dawn, you find Tezca perched on a broken pillar, tail flicking."
+     "text": "Before dawn, you find Tezca perched on the temple's top step, tail flicking."
     },
     {
      "kind": "Say",
@@ -7488,7 +7489,7 @@
     {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "The old priests said the guardian has to greet the light. I'm the only one left, so... that's me!"
+     "text": "Ollin says the first light is the city's oldest guest, and a prince greets his guests."
     },
     {
      "kind": "Choice",
@@ -7537,7 +7538,7 @@
     {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "Every feather is from someone who protected the temple. I can't lose any of them."
+     "text": "Mother sewed every one of these. I can't lose any of them."
     },
     {
      "kind": "Choice",
@@ -7550,7 +7551,7 @@
       },
       {
        "text": "Maybe it landed somewhere safe.",
-       "reply": "...Like a bird took it home? That'd be okay, actually. It'd still be protecting something."
+       "reply": "...Like a bird took it home? That'd be okay, actually. Mother would like that."
       }
      ]
     },
@@ -7570,7 +7571,7 @@
    "id": "tezca_ep3",
    "owner": "tezca",
    "episode": 2,
-   "title": "Guardian's Promise",
+   "title": "A Prince's Promise",
    "background": "dusk",
    "lines": [
     {
@@ -7581,12 +7582,12 @@
     {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "I used to think I had to guard the temple all by myself."
+     "text": "I used to think a prince had to carry the whole city by himself."
     },
     {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "But you, and everyone in the party... you're kind of my temple now."
+     "text": "But you, and everyone in the crew... you're kind of my city now."
     },
     {
      "kind": "Choice",
@@ -7594,8 +7595,8 @@
      "text": "",
      "choices": [
       {
-       "text": "Then we'll guard you too.",
-       "reply": "Heh. That's not how guardians work! ...But okay. Deal."
+       "text": "Then we'll look after you too.",
+       "reply": "Heh. That's not how princes work! ...But okay. Deal."
       },
       {
        "text": "You don't have to carry it alone.",
@@ -7611,7 +7612,7 @@
     {
      "kind": "Say",
      "speaker": "tezca",
-     "text": "That's a guardian's feather. It means you're family. No take-backs!"
+     "text": "That's the red one we found. Forty-three is too many anyway. It means you're family. No take-backs!"
     }
    ]
   },
@@ -12614,7 +12615,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "Come, both of you. The Grand Chief must hear this from me, before he hears it from the city.",
+     "text": "Come, both of you. The Great Chief must hear this from me, before he hears it from the city.",
      "choices": []
     },
     {
@@ -12834,7 +12835,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "The wheel does not wake alone, Grand Chief. When it was broken, long ago, its eight shards were scattered. Each one has slept since.",
+     "text": "The wheel does not wake alone, Great Chief. When it was broken, long ago, its eight shards were scattered. Each one has slept since.",
      "choices": []
     },
     {
@@ -12891,7 +12892,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Yaotl",
-     "text": "The young lord did not light one fire, Grand Chief. He lit eight.",
+     "text": "The young lord did not light one fire, Great Chief. He lit eight.",
      "choices": []
     },
     {
@@ -12981,7 +12982,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam rises. For a moment he is the Grand Chief, and every eye follows him. Then he crosses the floor, kneels in front of his son, and is only a father.",
+     "text": "Balam rises. For a moment he is the Great Chief, and every eye follows him. Then he crosses the floor, kneels in front of his son, and is only a father.",
      "choices": []
     },
     {
@@ -13069,7 +13070,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca wipes his eyes and stands. Balam rises with him, and the Grand Chief returns to his face.",
+     "text": "Tezca wipes his eyes and stands. Balam rises with him, and the Great Chief returns to his face.",
      "choices": []
     },
     {
@@ -13097,7 +13098,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "The wheel turned toward this one, Grand Chief. I saw it. It has not done that in any priest's lifetime. The walls...",
+     "text": "The wheel turned toward this one, Great Chief. I saw it. It has not done that in any priest's lifetime. The walls...",
      "choices": []
     },
     {
@@ -13130,7 +13131,7 @@
      "kind": "Say",
      "speaker": "tavi",
      "name": "",
-     "text": "Grand Chief! Beasts in the lower city! Out of the jungle, dozens of them, through the canal gardens and into the market!",
+     "text": "Great Chief! Beasts in the lower city! Out of the jungle, dozens of them, through the canal gardens and into the market!",
      "choices": []
     },
     {
@@ -13272,7 +13273,7 @@
      "kind": "Say",
      "speaker": "",
      "name": "Itzel",
-     "text": "The Grand Chief has given his word. The wheel may turn again, but only in the Weaver's hands, and only within these walls.",
+     "text": "The Great Chief has given his word. The wheel may turn again, but only in the Weaver's hands, and only within these walls.",
      "choices": []
     },
     {
