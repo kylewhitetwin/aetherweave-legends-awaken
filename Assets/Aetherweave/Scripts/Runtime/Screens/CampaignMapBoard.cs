@@ -15,15 +15,20 @@ namespace Aetherweave
     /// </summary>
     public partial class CampaignMapScreen
     {
-        // the path through each chapter's region, six stops (u, v); each is nudged onto solid land when built
-        static readonly Vector2[][] ChapterPath =
+        // each chapter's road winds round its landmark: a loop that starts south of it and spirals outward, one stop
+        // per stage, however many the chapter has (owner, 25 Dec: 15-20+ stages a chapter). Each stop is nudged onto
+        // solid land inside the chapter's region when built.
+        const float HexR = 0.12f, InlayR = 0.08f;
+        static Vector2 RoadStop(int chapter, int k, int count)
         {
-            new[] { new Vector2(0.27f, 0.635f), new Vector2(0.21f, 0.62f), new Vector2(0.15f, 0.675f), new Vector2(0.16f, 0.755f), new Vector2(0.23f, 0.785f), new Vector2(0.31f, 0.765f) },
-            new[] { new Vector2(0.75f, 0.52f), new Vector2(0.80f, 0.62f), new Vector2(0.77f, 0.75f), new Vector2(0.84f, 0.71f), new Vector2(0.92f, 0.66f), new Vector2(0.87f, 0.56f) },
-            new[] { new Vector2(0.45f, 0.555f), new Vector2(0.52f, 0.52f), new Vector2(0.60f, 0.55f), new Vector2(0.64f, 0.63f), new Vector2(0.58f, 0.45f), new Vector2(0.555f, 0.385f) },
-            new[] { new Vector2(0.60f, 0.335f), new Vector2(0.64f, 0.27f), new Vector2(0.69f, 0.23f), new Vector2(0.745f, 0.225f), new Vector2(0.765f, 0.275f), new Vector2(0.72f, 0.32f) },
-            new[] { new Vector2(0.82f, 0.205f), new Vector2(0.85f, 0.18f), new Vector2(0.875f, 0.165f), new Vector2(0.905f, 0.15f), new Vector2(0.93f, 0.135f), new Vector2(0.955f, 0.125f) },
-        };
+            var c = RegionAt[chapter];
+            float clear = chapter == 0 ? 0.058f : 0.035f;     // the capital's lake is wide; elsewhere just the landmark
+            float t = count <= 1 ? 0f : k / (float)(count - 1);
+            float turns = count > 12 ? 1.0f : 0.85f;
+            float a = -Mathf.PI * 0.5f + t * turns * Mathf.PI * 2f;    // start due south, go anticlockwise
+            float r = clear + 0.006f + t * 0.02f;
+            return new Vector2(c.x + Mathf.Cos(a) * r / Aspect, c.y + Mathf.Sin(a) * r);
+        }
 
         class Hex
         {
@@ -60,15 +65,17 @@ namespace Aetherweave
             var obsidian = RenderKit.Lit(null, new Color32(26, 22, 28, 255), 0.85f);
             var pebble = RenderKit.Lit(null, new Color32(150, 138, 118, 255), 0.2f);
             var st = Game.DB.stages;
-            var perChapter = new int[ChapterPath.Length];
+            var perChapter = new int[RegionAt.Length];
+            var inChapter = new int[RegionAt.Length];
+            foreach (var s0 in st) if (s0 != null && s0.chapter >= 0 && s0.chapter < RegionAt.Length) inChapter[s0.chapter]++;
             int nextIndex = -1;
             for (int i = 0; i < st.Count; i++)
             {
                 var s = st[i];
-                if (s == null || s.chapter < 0 || s.chapter >= ChapterPath.Length) continue;
+                if (s == null || s.chapter < 0 || s.chapter >= RegionAt.Length) continue;
                 int k = perChapter[s.chapter]++;
-                if (!chapterOpen[s.chapter] || k >= ChapterPath[s.chapter].Length) continue;
-                var uv = SnapToLand(ChapterPath[s.chapter][k], s.chapter);
+                if (!chapterOpen[s.chapter]) continue;
+                var uv = SnapToLand(RoadStop(s.chapter, k, inChapter[s.chapter]), s.chapter);
                 var h = new Hex { index = i, s = s, chapter = s.chapter, open = Game.IsStageOpen(i), cleared = Game.Save.cleared.Contains(s.id), stars = Game.Stars(s.id) };
                 if (h.open && !h.cleared && nextIndex < 0) { h.next = true; nextIndex = i; }
                 var parent = ChapterGroup(s.chapter);
@@ -78,7 +85,7 @@ namespace Aetherweave
                 float top = 0f;
                 for (int c = 0; c < 7; c++)
                 {
-                    float a = c * Mathf.PI / 3f; float r = c == 6 ? 0f : 0.2f;
+                    float a = c * Mathf.PI / 3f; float r = c == 6 ? 0f : HexR * 0.9f;
                     float cu = uv.x + Mathf.Cos(a) * r / MapW, cv = uv.y + Mathf.Sin(a) * r / MapH;
                     top += Height(cu, cv, Land(cu, cv)) / 7f;
                 }
@@ -86,10 +93,10 @@ namespace Aetherweave
                 var go = new GameObject("Hex " + s.id); go.transform.SetParent(parent, false); go.transform.position = new Vector3(h.top.x, 0f, h.top.z);
                 h.t = go.transform;
                 bool boss = s.isBoss;
-                var body = Piece("Body", HexPrism(0.22f, -0.3f, h.top.y, 0.02f), boss ? obsidian : stone, h.t);
+                var body = Piece("Body", HexPrism(boss ? HexR * 1.2f : HexR, -0.3f, h.top.y, 0.02f), boss ? obsidian : stone, h.t);
                 body.transform.localPosition = Vector3.zero;
                 h.inlay = RenderKit.Lit(null, Color.white, 0.6f, 0.4f);
-                var inl = Piece("Inlay", HexPrism(0.15f, h.top.y - 0.01f, h.top.y + 0.012f, 0.008f), h.inlay, h.t);
+                var inl = Piece("Inlay", HexPrism(InlayR, h.top.y - 0.01f, h.top.y + 0.012f, 0.008f), h.inlay, h.t);
                 inl.transform.localPosition = Vector3.zero;
                 PaintHex(h);
                 hexes.Add(h);
@@ -100,13 +107,13 @@ namespace Aetherweave
             {
                 var a = hexes[i]; var b = hexes[i + 1];
                 var parent = ChapterGroup(b.chapter);
-                for (int k = 1; k <= 3; k++)
+                for (int k = 1; k <= 1; k++)
                 {
-                    float t = k / 4f;
+                    float t = 0.5f;
                     var p = Vector3.Lerp(a.top, b.top, t);
                     float pu = p.x / MapW + 0.5f, pv = p.z / MapH + 0.5f;
                     float f = Land(pu, pv);
-                    var stoneGo = Piece("Step", Meshes.Cylinder(0.045f, 0.03f, 8, 1f), pebble, parent);
+                    var stoneGo = Piece("Step", Meshes.Cylinder(0.035f, 0.025f, 8, 1f), pebble, parent);
                     stoneGo.transform.position = new Vector3(p.x, 0.009f + (f > 0f ? Height(pu, pv, f) : 0f), p.z);
                 }
             }
@@ -125,17 +132,25 @@ namespace Aetherweave
         /// <summary>A point near the one asked for that is on solid land in the same chapter (the coast is noisy).</summary>
         static Vector2 SnapToLand(Vector2 want, int chapter)
         {
+            // walk in toward the chapter's landmark until there is firm ground (keeps coastal roads on the shore)
+            var c = RegionAt[chapter];
+            for (int k = 0; k <= 20; k++)
+            {
+                var p = Vector2.Lerp(want, c, k * 0.04f);
+                if (Land(p.x, p.y) >= 0.018f && !InLake(p.x, p.y)) return p;
+            }
+            // the landmark itself stands in water (Tetzcatlan's lake): look round the spot instead
             float m;
-            if (Land(want.x, want.y) >= 0.018f) return want;
             for (int ring = 1; ring <= 14; ring++)
                 for (int k = 0; k < 12; k++)
                 {
-                    float a = k * Mathf.PI / 6f, r = ring * 0.006f;
+                    float a = k * Mathf.PI / 6f, r = ring * 0.005f;
                     var p = want + new Vector2(Mathf.Cos(a) * r / Aspect, Mathf.Sin(a) * r);
-                    if (Land(p.x, p.y) >= 0.018f && Region(p.x, p.y, out m) == chapter) return p;
+                    if (Land(p.x, p.y) >= 0.018f && !InLake(p.x, p.y) && Region(p.x, p.y, out m) == chapter) return p;
                 }
             return want;
         }
+
 
         /// <summary>The colours of a hex: gold inlay once cleared, a jade glow on the next one, dark stone if not open yet; bosses' inlay is red.</summary>
         void PaintHex(Hex h)

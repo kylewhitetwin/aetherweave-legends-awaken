@@ -13,39 +13,47 @@ namespace Aetherweave
     public partial class CampaignMapScreen
     {
         // ---------------------------------------------------------------------
-        // the land: one shape for the whole campaign, in parchment space (u 0..1 left to right, v 0..1 near to far).
-        // A broad northern highland round the lake of Tonatitlan, narrowing south-east into a long isthmus, a
-        // peninsula reaching north into the eastern sea, and the Skyreach Isles off the coast.
+        // the land (rebuilt 25 Dec for the new campaign): a fantasy Mesoamerica and South America, in parchment space
+        // (u 0..1 west to east, v 0..1 south to north). The home nation's highlands in the north-west round the lake of
+        // Tonatitlan (the centrepiece), the Gulf to the north-east, the Ek'chan peninsula reaching north into it, a narrow
+        // isthmus running south-east, and the southern continent: the Andes down its west side, the Amazon forest east,
+        // the Ashen Sea along the eastern edge. Islands scatter east of the peninsula.
         // ---------------------------------------------------------------------
 
         const float Aspect = MapW / MapH;   // parchment space is squashed; distances are measured with u stretched by this
 
         static readonly Vector2[] Spine =
         {
-            new Vector2(0.13f, 0.79f), new Vector2(0.24f, 0.73f), new Vector2(0.36f, 0.65f), new Vector2(0.46f, 0.56f), new Vector2(0.53f, 0.46f),
-            new Vector2(0.58f, 0.37f), new Vector2(0.66f, 0.29f), new Vector2(0.76f, 0.24f), new Vector2(0.86f, 0.18f), new Vector2(0.93f, 0.14f)
+            new Vector2(0.06f, 0.88f), new Vector2(0.20f, 0.80f), new Vector2(0.33f, 0.70f), new Vector2(0.42f, 0.62f), new Vector2(0.50f, 0.55f),
+            new Vector2(0.56f, 0.48f), new Vector2(0.60f, 0.42f), new Vector2(0.63f, 0.37f), new Vector2(0.66f, 0.33f)
         };
-        static readonly float[] SpineW = { 0.11f, 0.15f, 0.15f, 0.11f, 0.085f, 0.075f, 0.07f, 0.06f, 0.045f, 0.025f };
+        static readonly float[] SpineW = { 0.15f, 0.17f, 0.15f, 0.12f, 0.08f, 0.05f, 0.035f, 0.03f, 0.05f };
         // blobs: u, v, radius (in v units)
         static readonly Vector3[] Blobs =
         {
-            new Vector3(0.22f, 0.74f, 0.13f),   // the northern highlands round the lake
-            new Vector3(0.33f, 0.60f, 0.10f),   // south of the lake
-            new Vector3(0.60f, 0.52f, 0.07f),   // the peninsula's root
-            new Vector3(0.64f, 0.61f, 0.055f),  // the peninsula reaching north
-            new Vector3(0.66f, 0.68f, 0.035f),  // its tip
-            new Vector3(0.70f, 0.27f, 0.05f),   // the southern highlands
-            new Vector3(0.10f, 0.66f, 0.045f),  // a western cape
+            new Vector3(0.40f, 0.85f, 0.07f),   // the north-eastern highlands (Tetzcatlan)
+            new Vector3(0.22f, 0.58f, 0.10f),   // the southern highlands (Tlaxcatlan)
+            new Vector3(0.12f, 0.70f, 0.08f),   // the western coast
+            new Vector3(0.59f, 0.57f, 0.06f),   // the Ek'chan peninsula's root
+            new Vector3(0.62f, 0.64f, 0.065f),  // the peninsula
+            new Vector3(0.645f, 0.71f, 0.045f), // its northern tip
+            new Vector3(0.70f, 0.26f, 0.10f),   // the southern continent: the northern Andes
+            new Vector3(0.76f, 0.18f, 0.14f),   // its heart
+            new Vector3(0.71f, 0.08f, 0.09f),   // the southern Andes
+            new Vector3(0.86f, 0.20f, 0.10f),   // the Amazon reaching east
+            new Vector3(0.80f, 0.29f, 0.06f),   // the north coast
         };
         static readonly Vector3[] Isles =
         {
-            new Vector3(0.80f, 0.62f, 0.030f), new Vector3(0.87f, 0.56f, 0.024f), new Vector3(0.84f, 0.71f, 0.026f), new Vector3(0.92f, 0.66f, 0.018f),
-            new Vector3(0.77f, 0.75f, 0.016f), new Vector3(0.91f, 0.47f, 0.015f), new Vector3(0.75f, 0.52f, 0.013f)
+            new Vector3(0.76f, 0.50f, 0.020f), new Vector3(0.82f, 0.47f, 0.026f), new Vector3(0.88f, 0.44f, 0.020f), new Vector3(0.72f, 0.54f, 0.014f),
+            new Vector3(0.92f, 0.40f, 0.018f), new Vector3(0.79f, 0.53f, 0.012f)
         };
-        static readonly Vector2 LakeAt = new Vector2(0.27f, 0.70f);
-        const float LakeRX = 0.07f, LakeRY = 0.05f, CityR = 0.014f;
+        static readonly Vector2 LakeAt = new Vector2(0.30f, 0.70f);
+        const float LakeRX = 0.05f, LakeRY = 0.04f, CityR = 0.011f;
+        static readonly Vector2 Lake2At = new Vector2(0.425f, 0.86f);   // Tetzcatlan's lake
+        const float Lake2R = 0.016f;
 
-        /// <summary>Signed: above 0 on land, below 0 at sea or in the lake; roughly the distance to the shore in v units.</summary>
+        /// <summary>Signed: above 0 on land, below 0 at sea or in a lake; roughly the distance to the shore in v units.</summary>
         static float Land(float u, float v)
         {
             var p = new Vector2(u * Aspect, v);
@@ -59,18 +67,73 @@ namespace Aetherweave
             }
             foreach (var bl in Blobs) f = Mathf.Max(f, bl.z - (p - new Vector2(bl.x * Aspect, bl.y)).magnitude);
             foreach (var il in Isles) f = Mathf.Max(f, il.z - (p - new Vector2(il.x * Aspect, il.y)).magnitude);
-            // a ragged coast: two octaves of noise, more on the big shapes than you'd notice on the isles
-            f += (Mathf.PerlinNoise(u * 7f + 3.1f, v * 7f + 1.7f) - 0.5f) * 0.07f + (Mathf.PerlinNoise(u * 19f + 8.2f, v * 19f + 4.4f) - 0.5f) * 0.035f
-               + (Mathf.PerlinNoise(u * 47f + 1.9f, v * 47f + 6.3f) - 0.5f) * 0.016f;   // three octaves: bays, coves and a ragged edge
+            // a ragged coast: three octaves of noise (bays, coves and a ragged edge)
+            f += (Mathf.PerlinNoise(u * 7f + 3.1f, v * 7f + 1.7f) - 0.5f) * 0.06f + (Mathf.PerlinNoise(u * 19f + 8.2f, v * 19f + 4.4f) - 0.5f) * 0.03f
+               + (Mathf.PerlinNoise(u * 47f + 1.9f, v * 47f + 6.3f) - 0.5f) * 0.014f;
             // the lake, with the island city in it
             var lk = new Vector2((u - LakeAt.x) * Aspect / LakeRX, (v - LakeAt.y) / LakeRY);
             float lake = (1f - lk.magnitude) * Mathf.Min(LakeRX, LakeRY);
             if (lake > 0f) f = Mathf.Min(f, -lake);
             float city = CityR - (p - new Vector2(LakeAt.x * Aspect, LakeAt.y)).magnitude;
             f = Mathf.Max(f, city);
+            // Tetzcatlan's smaller lake
+            float lake2 = Lake2R - (p - new Vector2(Lake2At.x * Aspect, Lake2At.y)).magnitude;
+            if (lake2 > 0f) f = Mathf.Min(f, -lake2);
             // nothing reaches the border
             float edge = Mathf.Min(Mathf.Min(u, 1f - u) * Aspect, Mathf.Min(v, 1f - v)) - 0.07f;
             return Mathf.Min(f, edge);
+        }
+
+        static bool InLake(float u, float v)
+        {
+            return new Vector2((u - LakeAt.x) * Aspect / LakeRX, (v - LakeAt.y) / LakeRY).sqrMagnitude < 1.3f
+                || new Vector2((u - Lake2At.x) * Aspect, v - Lake2At.y).magnitude < Lake2R * 1.15f;
+        }
+
+        // rivers and roads drawn in ink on the land (u, v polylines)
+        static readonly Vector2[] Amazon =
+        {
+            new Vector2(0.67f, 0.21f), new Vector2(0.72f, 0.19f), new Vector2(0.77f, 0.21f), new Vector2(0.82f, 0.19f), new Vector2(0.87f, 0.22f), new Vector2(0.93f, 0.24f)
+        };
+        static readonly Vector2[] LakamtunRiver = { new Vector2(0.575f, 0.555f), new Vector2(0.585f, 0.585f), new Vector2(0.575f, 0.615f), new Vector2(0.59f, 0.65f) };
+        static readonly Vector2[] IncaRoad =
+        {
+            new Vector2(0.655f, 0.32f), new Vector2(0.66f, 0.27f), new Vector2(0.655f, 0.22f), new Vector2(0.66f, 0.17f), new Vector2(0.655f, 0.12f), new Vector2(0.665f, 0.07f)
+        };
+        // the voyages, as dashed lines at sea (Act 1)
+        static readonly Vector2[][] Voyages =
+        {
+            new[] { new Vector2(0.47f, 0.71f), new Vector2(0.53f, 0.68f), new Vector2(0.57f, 0.66f), new Vector2(0.59f, 0.65f) },                                   // down the coast to Ek'chan's river
+            new[] { new Vector2(0.47f, 0.69f), new Vector2(0.50f, 0.65f), new Vector2(0.52f, 0.61f) },                                                              // Chalchapan through the mangroves to the ruins
+            new[] { new Vector2(0.47f, 0.70f), new Vector2(0.56f, 0.70f), new Vector2(0.68f, 0.62f), new Vector2(0.70f, 0.50f), new Vector2(0.66f, 0.42f), new Vector2(0.64f, 0.36f) },   // south round the peninsula to the isthmus
+            new[] { new Vector2(0.94f, 0.25f), new Vector2(0.92f, 0.36f), new Vector2(0.86f, 0.46f), new Vector2(0.78f, 0.56f), new Vector2(0.66f, 0.76f), new Vector2(0.48f, 0.73f) },   // the long loop home
+        };
+
+        static float SegDist(Vector2 p, Vector2[] line)
+        {
+            float best = 9f;
+            for (int i = 0; i + 1 < line.Length; i++)
+            {
+                var a = new Vector2(line[i].x * Aspect, line[i].y); var b = new Vector2(line[i + 1].x * Aspect, line[i + 1].y);
+                var ab = b - a; float t = Mathf.Clamp01(Vector2.Dot(p - a, ab) / ab.sqrMagnitude);
+                best = Mathf.Min(best, (p - (a + ab * t)).magnitude);
+            }
+            return best;
+        }
+
+        /// <summary>How far along a polyline the nearest point is (in stretched units), for dashes.</summary>
+        static float SegAlong(Vector2 p, Vector2[] line)
+        {
+            float best = 9f, along = 0f, run = 0f;
+            for (int i = 0; i + 1 < line.Length; i++)
+            {
+                var a = new Vector2(line[i].x * Aspect, line[i].y); var b = new Vector2(line[i + 1].x * Aspect, line[i + 1].y);
+                var ab = b - a; float t = Mathf.Clamp01(Vector2.Dot(p - a, ab) / ab.sqrMagnitude);
+                float d = (p - (a + ab * t)).magnitude;
+                if (d < best) { best = d; along = run + ab.magnitude * t; }
+                run += ab.magnitude;
+            }
+            return along;
         }
 
         // ---------------------------------------------------------------------
@@ -113,7 +176,7 @@ namespace Aetherweave
             var rng = new System.Random(4211);
             var stains = new Vector4[6];
             for (int i = 0; i < stains.Length; i++) stains[i] = new Vector4((float)rng.NextDouble(), (float)rng.NextDouble(), 0.03f + (float)rng.NextDouble() * 0.07f, 0.4f + (float)rng.NextDouble() * 0.6f);
-            Vector2 rose = new Vector2(0.11f, 0.20f); float roseR = 0.085f;
+            Vector2 rose = new Vector2(0.14f, 0.24f); float roseR = 0.085f;   // in the western ocean
             for (int y = 0; y < H; y++)
             {
                 float v = (y + 0.5f) / H;
@@ -144,7 +207,7 @@ namespace Aetherweave
                     float ink = 0f;
                     float scale = W / 1024f;   // line widths grow with the texture so they look the same
                     // the lake is water inside the land: a wash, no sea ripples
-                    bool inLake = new Vector2((u - LakeAt.x) * Aspect / LakeRX, (v - LakeAt.y) / LakeRY).sqrMagnitude < 1.3f;
+                    bool inLake = InLake(u, v);
                     if (f > 0f)
                     {
                         // land: a warm green-ochre wash, lighter on the rises, so it stands clear of the sea
@@ -173,6 +236,26 @@ namespace Aetherweave
                         // shore hatching: short diagonal strokes just inside the coast
                         float h = Mathf.Repeat((x + y) / (4.2f * scale), 1f);
                         ink = Mathf.Max(ink, (h < 0.22f ? 0.35f : 0f) * (1f - dPx / (9f * scale)));
+                    }
+                    // rivers (a blue wash with an inked edge), the great Inca road (dotted) and the voyages (dashed, at sea)
+                    var sp2 = new Vector2(u * Aspect, v);
+                    if (f > 0f)
+                    {
+                        float rd = Mathf.Min(SegDist(sp2, Amazon), SegDist(sp2, LakamtunRiver)) * pxPerV;
+                        float rw = 2.2f * scale;
+                        if (rd < rw) { float k = 1f - rd / rw; r = Mathf.Lerp(r, 120f, k * 0.7f); g = Mathf.Lerp(g, 150f, k * 0.7f); b = Mathf.Lerp(b, 150f, k * 0.7f); }
+                        ink = Mathf.Max(ink, (1f - Mathf.Clamp01(Mathf.Abs(rd - rw) / (0.6f * scale))) * 0.6f);
+                        float roadD = SegDist(sp2, IncaRoad) * pxPerV;
+                        if (roadD < 1.1f * scale && Mathf.Repeat(SegAlong(sp2, IncaRoad) * pxPerV / (6f * scale), 1f) < 0.5f) ink = Mathf.Max(ink, 0.75f);
+                    }
+                    else if (!inLake)
+                    {
+                        for (int vi = 0; vi < Voyages.Length; vi++)
+                        {
+                            if (!VoyageShown(vi)) continue;
+                            float vd = SegDist(sp2, Voyages[vi]) * pxPerV;
+                            if (vd < 1.2f * scale && Mathf.Repeat(SegAlong(sp2, Voyages[vi]) * pxPerV / (9f * scale), 1f) < 0.55f) ink = Mathf.Max(ink, 0.7f);
+                        }
                     }
                     // chapters not yet reached: bare paper, no land drawn (it inks itself in once you get there)
                     if (ink > 0f) { r = Mathf.Lerp(r, Ink.r, ink); g = Mathf.Lerp(g, Ink.g, ink); b = Mathf.Lerp(b, Ink.b, ink); }
