@@ -377,7 +377,7 @@ stage("4-22", "Second Homecoming", 31, 1.0, [], "home",
           ("S", "Balam", "serious", "Then he already knows your face."),
           ("S", "Itzel", None, "And Elden has been asking for you. He has found something in the palace archive, about the shard that went south."),
           ("S", "Balam", "happy", "Rest first. Both of you. Envoy. ...Captain."),
-          ("N", "Later, on the palace terrace, Xico and Bram arm-wrestle across an upturned barrel while Ollin hovers with a cloth. Neither of them wins. Both of them say they did."),
+          ("N", "Later, on the palace terrace, Xico and Bram arm-wrestle across a stone bench while Ollin hovers with a cloth. Neither of them wins. Both of them say they did."),
       ]))
 
 
