@@ -10558,6 +10558,153 @@
    ]
   },
   {
+   "id": "lanu_ep1",
+   "owner": "lanu",
+   "episode": 0,
+   "title": "Off My Plants",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Dusk at the herb plots by the west causeway. A grey shape hangs upside down from the branch over the feverleaf, watching you come down the path."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "You again. You stepped round the feverleaf last time. Most people don't."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "I'm counting the stems. Somebody took four. I said three."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "lanu",
+     "text": "",
+     "choices": [
+      {
+       "text": "You cut the fourth.",
+       "reply": "...The wind cut it. The wind is very helpful lately. Don't thank it."
+      },
+      {
+       "text": "Can I help weed?",
+       "reply": "No. ...Those ones. Only those ones. Gently."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He drops to the ground and shows you how to flick a beetle off a leaf without bruising it."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "Come back at dark. The plants talk better then. ...They don't talk. Come back anyway."
+    }
+   ]
+  },
+  {
+   "id": "lanu_ep2",
+   "owner": "lanu",
+   "episode": 1,
+   "title": "Things That Glow",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Night, inside his hollow tree. Shelves cut into the wood hold jars of fireflies, a moonstone, a cracked lens and a scatter of foxfire, all glowing."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "Forty-one tonight. One got in my fur. Don't touch the jars. Don't breathe on them."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "Don't ask why I keep them. Everyone asks why."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "lanu",
+     "text": "",
+     "choices": [
+      {
+       "text": "Which is your favourite?",
+       "reply": "The lens. Somebody threw it away because it was cracked. It still makes the light bigger. Cracked things can."
+      },
+      {
+       "text": "Can I add one?",
+       "reply": "...It's shiny. A shell bead. Fine. It can stay. On the bottom shelf. ...Near the lens."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He lifts the lid of one jar, and a firefly drifts out of the tree into the dark."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "Go home before the sun. Things look worse in the sun. Especially me."
+    }
+   ]
+  },
+  {
+   "id": "lanu_ep3",
+   "owner": "lanu",
+   "episode": 2,
+   "title": "The Good Hour",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Dusk in the far corner of the palace garden. Lanu is on his knees by the path, pressing earth round a small new seedling."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "This one's yours. Don't argue. I put it nearest the path, so you can find it in the dark."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "Moonflowers live a long time if nobody steps on them. So don't."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "lanu",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'll look after it.",
+       "reply": "You'll forget. That's fine. I won't."
+      },
+      {
+       "text": "Why mine?",
+       "reply": "Because you keep coming back. Things that come back get a flower. That's the rule. I just made it."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "As the light goes, the seedling's one small bud begins, very slowly, to open."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lanu",
+     "text": "There. The good hour. ...It's not much. It'll be bigger next year. If you're still here. You'll be here."
+    }
+   ]
+  },
+  {
    "id": "reyn_ep1",
    "owner": "reyn",
    "episode": 0,
