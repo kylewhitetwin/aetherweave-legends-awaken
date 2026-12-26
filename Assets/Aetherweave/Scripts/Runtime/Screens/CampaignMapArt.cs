@@ -104,12 +104,12 @@ namespace Aetherweave
             new Leg { walk = new Vector2[] {  } },   // I to II
             new Leg { walk = new Vector2[] {  } },   // II to III
             new Leg { walk = new Vector2[] { new Vector2(0.24f, 0.76f), new Vector2(0.15f, 0.64f) } },   // III to IV
-            new Leg { walk = new Vector2[] { new Vector2(0.24f, 0.42f), new Vector2(0.42f, 0.43f), new Vector2(0.6f, 0.42f), new Vector2(0.71f, 0.45f) }, sea = new[] { new Vector2(0.71f, 0.45f), new Vector2(0.75f, 0.51f), new Vector2(0.78f, 0.58f) }, walk2 = new Vector2[] {  } },   // IV to V
+            new Leg { walk = new Vector2[] { new Vector2(0.24f, 0.42f), new Vector2(0.42f, 0.43f), new Vector2(0.6f, 0.42f), new Vector2(0.71f, 0.45f) }, sea = new[] { new Vector2(0.71f, 0.45f), new Vector2(0.75f, 0.51f), new Vector2(0.774f, 0.566f) }, walk2 = new Vector2[] {  } },   // IV to V
             new Leg { walk = new Vector2[] { new Vector2(0.77f, 0.72f) }, sea = new[] { new Vector2(0.77f, 0.72f), new Vector2(0.7f, 0.78f), new Vector2(0.6f, 0.81f) }, walk2 = new Vector2[] {  } },   // V to VI
             new Leg { walk = new Vector2[] { new Vector2(0.58f, 0.68f) } },   // VI to VII
             new Leg { walk = new Vector2[] { new Vector2(0.66f, 0.44f), new Vector2(0.69f, 0.36f), new Vector2(0.69f, 0.29f) } },   // VII to VIII
             new Leg { walk = new Vector2[] { new Vector2(0.76f, 0.16f) } },   // VIII to IX
-            new Leg { walk = new Vector2[] { new Vector2(0.94f, 0.27f) }, sea = new[] { new Vector2(0.94f, 0.27f), new Vector2(0.93f, 0.38f), new Vector2(0.85f, 0.46f), new Vector2(0.71f, 0.45f) }, walk2 = new Vector2[] { new Vector2(0.62f, 0.42f), new Vector2(0.53f, 0.47f) } },   // IX to X
+            new Leg { walk = new Vector2[] { new Vector2(0.89f, 0.29f) }, sea = new[] { new Vector2(0.895f, 0.318f), new Vector2(0.86f, 0.36f), new Vector2(0.78f, 0.38f), new Vector2(0.735f, 0.42f), new Vector2(0.71f, 0.45f) }, walk2 = new Vector2[] { new Vector2(0.62f, 0.42f), new Vector2(0.53f, 0.47f) } },   // IX to X
         };
         // the voyages, as dashed lines at sea: the legs that cross water
         static readonly Vector2[][] Voyages = { Legs[3].sea, Legs[4].sea, Legs[8].sea };
