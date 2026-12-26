@@ -2425,6 +2425,91 @@
    "traitChance": 1.0,
    "traitPower": 0.3,
    "desc": "A knight from beyond the world, held on a chain of light by a stolen shard. His eyes are empty."
+  },
+  {
+   "id": "tlaxcatlan_warrior",
+   "name": "Tlaxcatlan Warrior",
+   "element": "ember",
+   "hpMul": 1.45,
+   "atkMul": 1.3,
+   "defMul": 1.2,
+   "speed": 106,
+   "boss": false,
+   "tier": 7,
+   "trait": "Sunder",
+   "traitChance": 0.35,
+   "traitPower": 0.25,
+   "desc": "A spearman of the Maizecrown in quilted cotton armour, carrying a new steel blade he hasn't learned to trust.",
+   "art": "direwolf",
+   "tint": [
+    0.98,
+    0.76,
+    0.5
+   ]
+  },
+  {
+   "id": "boss_vesper_free",
+   "name": "Vesper, Unchained",
+   "element": "arcane",
+   "hpMul": 5.5,
+   "atkMul": 1.85,
+   "defMul": 1.1,
+   "speed": 132,
+   "boss": true,
+   "tier": 10,
+   "hero": "vesper",
+   "trait": "TwinStrike",
+   "traitChance": 0.5,
+   "traitPower": 0.6,
+   "desc": "The chain is broken and he is only half awake. Everyone in the room looks like his captor."
+  },
+  {
+   "id": "boss_durgan_free",
+   "name": "Durgan Ironhide",
+   "element": "ember",
+   "hpMul": 6.5,
+   "atkMul": 1.7,
+   "defMul": 1.35,
+   "speed": 96,
+   "boss": true,
+   "tier": 10,
+   "hero": "durgan",
+   "trait": "Enrage",
+   "traitChance": 1.0,
+   "traitPower": 0.35,
+   "desc": "The envoy's champion. Not bound; he fights for whoever keeps his table full, and he is having the time of his life."
+  },
+  {
+   "id": "boss_xico",
+   "name": "Xico, War Captain",
+   "element": "verdant",
+   "hpMul": 6.0,
+   "atkMul": 1.75,
+   "defMul": 1.25,
+   "speed": 118,
+   "boss": true,
+   "tier": 10,
+   "hero": "xico",
+   "trait": "Sunder",
+   "traitChance": 0.5,
+   "traitPower": 0.3,
+   "desc": "He doesn't follow anyone he hasn't fought."
+  },
+  {
+   "id": "boss_kael",
+   "name": "Kael, the Ashen Duelist",
+   "element": "ember",
+   "hpMul": 6.8,
+   "atkMul": 1.9,
+   "defMul": 1.3,
+   "speed": 120,
+   "boss": true,
+   "tier": 11,
+   "hero": "kael",
+   "trait": "Weaken",
+   "traitChance": 0.5,
+   "traitPower": 0.25,
+   "desc": "The envoy's sword, alone on the bridge. One word, one cut."
   }
  ],
  "stages": [
@@ -3521,6 +3606,493 @@
    "level": 22,
    "boss": false,
    "intro": "stage_3-17",
+   "outro": "",
+   "power": 1.0,
+   "place": "home",
+   "waves": []
+  },
+  {
+   "id": "4-1",
+   "name": "The Road South",
+   "chapter": 3,
+   "level": 22,
+   "boss": false,
+   "intro": "stage_4-1",
+   "outro": "",
+   "power": 1.1,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "thornboar",
+      "direwolf"
+     ]
+    },
+    {
+     "enemies": [
+      "thornboar",
+      "direwolf",
+      "cinderbat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-2",
+   "name": "The Salt Road",
+   "chapter": 3,
+   "level": 22,
+   "boss": false,
+   "intro": "stage_4-2",
+   "outro": "",
+   "power": 1.1,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "direwolf",
+      "cinderbat"
+     ]
+    },
+    {
+     "enemies": [
+      "direwolf",
+      "direwolf",
+      "cinderbat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-3",
+   "name": "The Southern Hills",
+   "chapter": 3,
+   "level": 23,
+   "boss": false,
+   "intro": "stage_4-3",
+   "outro": "",
+   "power": 1.1,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "thornboar",
+      "cinderbat"
+     ]
+    },
+    {
+     "enemies": [
+      "thornboar",
+      "thornboar",
+      "direwolf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-4",
+   "name": "Xico in the Maize",
+   "chapter": 3,
+   "level": 23,
+   "boss": false,
+   "intro": "stage_4-4",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "4-5",
+   "name": "Between the Rows",
+   "chapter": 3,
+   "level": 23,
+   "boss": false,
+   "intro": "stage_4-5",
+   "outro": "",
+   "power": 1.1,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "tlaxcatlan_warrior",
+      "tlaxcatlan_warrior"
+     ]
+    },
+    {
+     "enemies": [
+      "tlaxcatlan_warrior",
+      "ironshod_badger",
+      "tlaxcatlan_warrior"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-6",
+   "name": "The Ballgame",
+   "chapter": 3,
+   "level": 24,
+   "boss": false,
+   "intro": "stage_4-6",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "4-7",
+   "name": "Shadow on the Wall",
+   "chapter": 3,
+   "level": 24,
+   "boss": false,
+   "intro": "stage_4-7",
+   "outro": "stage_4-7_after",
+   "power": 1.1,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "boss_vesper"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-8",
+   "name": "Xico's Secret",
+   "chapter": 3,
+   "level": 24,
+   "boss": false,
+   "intro": "stage_4-8",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "4-9",
+   "name": "Shadow in the Granary",
+   "chapter": 3,
+   "level": 25,
+   "boss": false,
+   "intro": "stage_4-9",
+   "outro": "stage_4-9_after",
+   "power": 1.1,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "tlaxcatlan_warrior",
+      "ironshod_ram"
+     ]
+    },
+    {
+     "enemies": [
+      "tlaxcatlan_warrior",
+      "ironshod_ram",
+      "tlaxcatlan_warrior"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-10",
+   "name": "The Tight Bend",
+   "chapter": 3,
+   "level": 25,
+   "boss": false,
+   "intro": "stage_4-10",
+   "outro": "stage_4-10_after",
+   "power": 1.1,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "gloommoth",
+      "direwolf"
+     ]
+    },
+    {
+     "enemies": [
+      "gloommoth",
+      "direwolf",
+      "gloommoth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-11",
+   "name": "Deeper",
+   "chapter": 3,
+   "level": 26,
+   "boss": false,
+   "intro": "stage_4-11",
+   "outro": "",
+   "power": 1.1,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "direwolf",
+      "mossling"
+     ]
+    },
+    {
+     "enemies": [
+      "direwolf",
+      "mossling",
+      "cinderbat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-12",
+   "name": "Well Done",
+   "chapter": 3,
+   "level": 26,
+   "boss": false,
+   "intro": "stage_4-12",
+   "outro": "",
+   "power": 1.1,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "direwolf",
+      "gloommoth"
+     ]
+    },
+    {
+     "enemies": [
+      "direwolf",
+      "direwolf",
+      "gloommoth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-13",
+   "name": "The Dark Stretch",
+   "chapter": 3,
+   "level": 27,
+   "boss": false,
+   "intro": "stage_4-13",
+   "outro": "",
+   "power": 1.1,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "cinderbat",
+      "direwolf"
+     ]
+    },
+    {
+     "enemies": [
+      "cinderbat",
+      "direwolf",
+      "mossling"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-14",
+   "name": "The Lantern",
+   "chapter": 3,
+   "level": 27,
+   "boss": false,
+   "intro": "stage_4-14",
+   "outro": "",
+   "power": 1.15,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "tlaxcatlan_warrior",
+      "ironshod_ram"
+     ]
+    },
+    {
+     "enemies": [
+      "tlaxcatlan_warrior",
+      "warhound_tracker",
+      "ironshod_ram"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-15",
+   "name": "Under the Feast Hall",
+   "chapter": 3,
+   "level": 28,
+   "boss": false,
+   "intro": "stage_4-15",
+   "outro": "",
+   "power": 1.15,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "tlaxcatlan_warrior",
+      "warhound_tracker"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_ram",
+      "tlaxcatlan_warrior",
+      "warhound_tracker"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-16",
+   "name": "Boss: Durgan at the feast",
+   "chapter": 3,
+   "level": 28,
+   "boss": true,
+   "intro": "stage_4-16",
+   "outro": "stage_4-16_after",
+   "power": 1.2,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "ironshod_boar",
+      "ironshod_boar"
+     ]
+    },
+    {
+     "enemies": [
+      "boss_durgan_free"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-17",
+   "name": "Boss: Vesper",
+   "chapter": 3,
+   "level": 29,
+   "boss": true,
+   "intro": "stage_4-17",
+   "outro": "stage_4-17_after",
+   "power": 1.2,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "boss_vesper"
+     ]
+    },
+    {
+     "enemies": [
+      "boss_vesper_free"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-18",
+   "name": "Back Through the Tunnel",
+   "chapter": 3,
+   "level": 29,
+   "boss": false,
+   "intro": "stage_4-18",
+   "outro": "",
+   "power": 1.15,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "tlaxcatlan_warrior",
+      "direwolf"
+     ]
+    },
+    {
+     "enemies": [
+      "tlaxcatlan_warrior",
+      "direwolf",
+      "tlaxcatlan_warrior"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-19",
+   "name": "Boss: Xico",
+   "chapter": 3,
+   "level": 30,
+   "boss": true,
+   "intro": "stage_4-19",
+   "outro": "stage_4-19_after",
+   "power": 1.2,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "boss_xico"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-20",
+   "name": "Through the Maize",
+   "chapter": 3,
+   "level": 30,
+   "boss": false,
+   "intro": "stage_4-20",
+   "outro": "",
+   "power": 1.15,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "tlaxcatlan_warrior",
+      "ironshod_badger"
+     ]
+    },
+    {
+     "enemies": [
+      "tlaxcatlan_warrior",
+      "tlaxcatlan_warrior",
+      "ironshod_badger"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-21",
+   "name": "Boss: Kael on the bridge",
+   "chapter": 3,
+   "level": 31,
+   "boss": true,
+   "intro": "stage_4-21",
+   "outro": "stage_4-21_after",
+   "power": 1.25,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "boss_kael"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-22",
+   "name": "Second Homecoming",
+   "chapter": 3,
+   "level": 31,
+   "boss": false,
+   "intro": "stage_4-22",
    "outro": "",
    "power": 1.0,
    "place": "home",
@@ -14487,6 +15059,2148 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "The canoes push off. Ollin doesn't wave this time. He's in the boat.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-1",
+   "owner": "",
+   "episode": -1,
+   "title": "The Road South",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The salt road runs south out of the lake country. Bram leads, because Bram says he knows the way. He does not.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-2",
+   "owner": "",
+   "episode": -1,
+   "title": "The Salt Road",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "White salt pans shimmer in the heat. Something has been eating the salt traders' mules.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-3",
+   "owner": "",
+   "episode": -1,
+   "title": "The Southern Hills",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Terraced hills and the first maize of Tlaxcatlan. The beasts here have been driven too.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-4",
+   "owner": "",
+   "episode": -1,
+   "title": "Xico in the Maize",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Maize on every terrace, taller than Bram. The rows rustle on both sides. Then they go silent.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Why did it go quiet?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "An obsidian-tipped spear stops a finger's width from Tezca's nose. Behind it, an ocelot grins out of the maize.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Tonatitlan. I can smell your lake from here. Come for your tribute early?",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Tlaxcatlan pays us no tribute.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "And it never will. So what are you doing in my maize?",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I'm Tezca, son of Balam. His envoy. I've come to see your lord.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "An envoy. Your father sends envoys now instead of armies. That's either clever or desperate.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks past Tezca, at Bram.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "And you. I know you. The Pit. Three summers.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Undefeated.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Until you fight me.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Any time.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Not now.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Xico lowers the spear, still grinning.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Xico. War captain of Tlaxcatlan. If you want Lord Maxixcatl, you'll wait. He's busy getting ready for guests.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "What guests?",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The grin goes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Important ones. From across the sea. Come on. If you walk my fields alone, the patrols will have your tails for trophies.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca and Hector exchange a look. Across the sea. Again.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "xico",
+     "text": "",
+     "choices": [
+      {
+       "text": "Thank you, Xico.",
+       "reply": ""
+      },
+      {
+       "text": "Why help us?",
+       "reply": "I'm not helping. I'm watching."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_4-5",
+   "owner": "",
+   "episode": -1,
+   "title": "Between the Rows",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Between the rows, a Tlaxcatlan patrol with new blades that catch the sun won't take Xico's word that the strangers are guests. Xico steps back and lets them find out. \"Steel,\" he mutters. \"My lord's new toys.\"",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-6",
+   "owner": "",
+   "episode": -1,
+   "title": "The Ballgame",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tlaxcatlan's ball court: two sloping stone walls, a stone ring high on each, and what looks like the whole city on the terraces above. On a shaded bench sits an old sloth in a crown of golden maize leaves.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Balam's son. Here. In my court. ...Speak slowly. I am old, and you are young, and the young talk too fast.",
+     "choices": [],
+     "name": "Maxixcatl",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Lord Maxixcatl. My father sends greetings, and a question. Why is Tlaxcatlan buying steel?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A long, slow pause.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Because Tonatitlan has asked us for tribute for forty years, and for forty years we have said no with obsidian. Obsidian breaks, envoy. Steel does not.",
+     "choices": [],
+     "name": "Maxixcatl",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Xico calls up from the court.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Then say no the old way, on the court! Envoy, I challenge you. One game.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Young lord, you don't even know the rules.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "And here the challenged plays alone. Unless he's afraid.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...I'll play.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "You can do this.",
+       "reply": ""
+      },
+      {
+       "text": "This is a terrible idea.",
+       "reply": ""
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Probably both.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The game is fast and brutal. The rubber ball cracks off hips and walls. Tezca falls more often than he stands, and gets up every time. Slowly, the crowd starts to cheer for the one who keeps getting up.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Then the crowd goes quiet. At the top of the terraces, a party of strangers has arrived.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A slim mockingbird in fine grey robes. A boar the size of a cart, laughing at something. A tiger in black-and-steel armour, silent. And behind them, a black panther in chains of light, his eyes empty.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The ball rolls to a stop at Tezca's feet.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Lord Maxixcatl. My lord across the sea sends his envoy, and his gifts, a day early. I hope we are welcome.",
+     "choices": [],
+     "name": "Neli",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Two of her servants carry a long crate forward; steel gleams between its slats. Neli herself places a small carved box in Maxixcatl's slow hands. Behind her, the panther's chains of light flicker, and turn toward the old lord.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And the rest of my lord's gift. Tomorrow night, at the feast, we set it in your crown for all to see.",
+     "choices": [],
+     "name": "Neli"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Xico has stopped playing.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Xico, under his breath:",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Gifts.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The game is over. Tomorrow night, we feast.",
+     "choices": [],
+     "name": "Maxixcatl"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Maxixcatl's slow eyes move from Tezca to Xico. The panther's empty eyes follow them, and stop. The Weaver feels the hum again, the same as in Cacamatl's hall.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca, quietly:",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Another one. Another chain.",
+     "choices": [],
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "id": "stage_4-7",
+   "owner": "",
+   "episode": -1,
+   "title": "Shadow on the Wall",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Night, in the guest rooms. Everyone is asleep. Almost everyone.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A shutter swings open without a sound. A shadow comes over the sill, darker than the dark, and crosses the floor to where Tezca sleeps. Steel slides from a sheath.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The Weaver wakes to a hum like the Sunwheel's, very close.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Tezca, wake up!",
+       "reply": ""
+      },
+      {
+       "text": "(Throw the water jug.)",
+       "reply": ""
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Pip sits up, half asleep, sees a shape standing over Tezca, and does what he does with every shape he doesn't know. He waves.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "...Hello?",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The shadow freezes. One heartbeat. Two.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "It is enough. Hector's halberd comes through the dark, the blade meant for Tezca's throat bites into the mat instead, and the room explodes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Lamps! Somebody light a lamp!",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "In the sudden light: the black panther from the ballgame, eyes empty, chains of light trailing off through the window toward the palace.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-7_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Shadow on the Wall",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, the chains of light pull tight, as if someone far away has tugged a leash. The panther goes out of the window the way he came, over the rooftops, gone.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca stares at the cut in his mat.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "He was going to...",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "He didn't. Pip waved at him.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Was that bad?",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "No. That was the best thing anyone's ever done.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    }
+   ]
+  },
+  {
+   "id": "stage_4-8",
+   "owner": "",
+   "episode": -1,
+   "title": "Xico's Secret",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Minutes later, a knock at the broken shutter. Xico climbs in, bruised from the ballgame, and stops dead at the wreckage.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "The panther. He was here.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "He came for me. Pip saw him first.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Xico, low:",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "My lord doesn't climb stairs. He sends others.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "You got up eleven times today. I counted. Nobody gets up eleven times. Someone else noticed too.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Listen. That box the mockingbird gave him is a stone. She says it's a piece of your Sunwheel, and whoever holds it holds the panther. Tomorrow night at the feast, he sets it in the Maize Crown, in front of everyone.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "And you don't want that.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Tlaxcatlan has never knelt. Not to your father, not to anyone. Steel bought with our maize, a foreign stone in our crown, a chained assassin in our storerooms... that's kneeling, with extra steps.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "I swore never to raise my spear against my own lord. But I can show you a door.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He draws in the dust: the granary, and a line from it to the feast hall.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Under the old granary there's a tunnel. Grain-carriers dug it in my grandfather's time, to feed the hall in a siege. It comes out in the storerooms under the feast, where they keep the steel. And the panther.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "You've seen him?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "I took him water. He didn't drink it. He didn't see me.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then this is the plan. Tomorrow night I go to the feast by the front door, as envoy. He won't send his panther in front of the whole city, and they'll all be watching me. Weaver, you take the others through the tunnel.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Leave it to us.",
+       "reply": ""
+      },
+      {
+       "text": "Be careful up there.",
+       "reply": ""
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You too.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "And me?",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "An envoy needs a herald.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tzayul's face does something complicated and wonderful.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "I'll take the tunnel. Feasts are for sitting still.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "rowan",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "You won't fit in a tunnel.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "We'll see.",
+     "choices": [],
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "stage_4-9",
+   "owner": "",
+   "episode": -1,
+   "title": "Shadow in the Granary",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The next evening. Across the city the feast drums are starting; Tezca and Tzayul are already walking up to the hall's front doors. The tunnel team slips into the old granary by a side door, and hears it before they see it: steel on obsidian, a grunt of pain, a body hitting grain sacks.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "In the moonlight from the roof-hole, Xico is fighting for his life. The panther moves round him like smoke, and every pass leaves a new cut.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Xico spits blood, grinning anyway.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Someone told my lord I came to your rooms!",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Xico!",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Palace guards pour in behind the panther, to finish whatever he leaves.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "hector",
+     "text": "",
+     "choices": [
+      {
+       "text": "Get to Xico!",
+       "reply": ""
+      },
+      {
+       "text": "Hold the door!",
+       "reply": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_4-9_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Shadow in the Granary",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, the chains of light tug again. The panther stops mid-stride and is gone up through the roof-hole without a sound.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Xico sits down hard on a sack of maize. Linden is already at his side.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "My own lord. My own lord sent his knife for me.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Hold still.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "I've been his captain since I could hold a spear. He chose me as his heir.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "And tonight he chose a panther.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Xico looks at the tunnel mouth in the floor. Then at the Weaver.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "I'm still under oath. Until he says it to my face, I'm still under oath. ...Go. The tunnel's there. I'm going to the feast, to stand behind his chair where he can see me.",
+     "choices": [],
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "id": "stage_4-10",
+   "owner": "",
+   "episode": -1,
+   "title": "The Tight Bend",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The tunnel narrows to a crack between two shoulders of rock. Hector goes through sideways. Linden and Ollin slip after him. Pip doesn't even duck. Then Bram.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "It's fine. It's fine. I'm mostly tail.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He is stuck. Very stuck.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Breathe out.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "I am breathing out! I've never breathed out this much in my life!",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Wait! Ollin, the lamp oil!",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "That's for the lamp!",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "He's the lamp now!",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A splash of oil, a heave, and Bram pops through like a cork, landing on Hector.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "...Good squire.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "I'm not anybody's squire. Yet.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Something hisses in the dark ahead.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-10_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Tight Bend",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Nobody tells the Pit about the oil.",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Everybody's telling the Pit about the oil.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    }
+   ]
+  },
+  {
+   "id": "stage_4-11",
+   "owner": "",
+   "episode": -1,
+   "title": "Deeper",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The tunnel dips under the city: roots, cold water, and things that like the dark.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-12",
+   "owner": "",
+   "episode": -1,
+   "title": "Well Done",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The tunnel ends at the bottom of an old dry well. High above: a square of torchlight, and the sound of a great many people eating.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "The storerooms are above us. Someone has to climb up and drop a rope.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Me. I'm the smallest.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "No.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "You always say stay behind you. If I climb, I'm above you. That's different.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Hector looks at the shaft. At Pip. At the shaft.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "...If you fall, I catch you. Go.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Pip climbs. Halfway up a stone slips, and he hangs by one paw while Hector forgets to breathe. Then he is over the lip. A rope comes snaking down.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Lord Hector! I did it!",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Hector, quietly:",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Well done. ...And stop calling me lord.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Behind them, something is coming up the tunnel.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-13",
+   "owner": "",
+   "episode": -1,
+   "title": "The Dark Stretch",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Up the rope and into the storerooms' lower passages. The lamps are out down here, on purpose.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-14",
+   "owner": "",
+   "episode": -1,
+   "title": "The Lantern",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Total dark. Ollin's lamp is empty; its oil went on Bram.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "I packed four spare wicks. Two flints. A blanket. Honey rolls. And not one drop of extra oil.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "There. Look.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "On the wall, a patch of moss glows the palest green. Linden scrapes it gently into the lamp's bowl, murmuring to it, and it glows brighter.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Glowmoss. It lives on old grain dust. It'll last till morning if we're kind to it.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "You talked to it.",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "You talk to linen.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "Linen listens.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "In the green light: rows of crates stamped with a foreign mark, the gleam of steel between the slats, and at the far end of the room, a black shape in chains of light, back already as if he had never left. He doesn't move. Nobody has told him to. Between him and the crew, the storeroom guards turn round.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-15",
+   "owner": "",
+   "episode": -1,
+   "title": "Under the Feast Hall",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Crates of steel blades, a foreign mark burned into every lid. Above their heads, the feast. Upstairs, someone has heard the fighting.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-16",
+   "owner": "",
+   "episode": -1,
+   "title": "Boss: Durgan at the feast",
+   "background": "palace",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Upstairs, the feast hall blazes with torches: long tables, roast meat, maize beer. Lord Maxixcatl sits at the head with Neli beside him. Durgan eats like three people. Kael stands by the wall. Xico stands behind his lord's chair, very still, a fresh bandage on his arm. His lord does not look at him.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tzayul steps forward. His voice shakes on the first word, then fills the hall.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Hear me, people of Tlaxcatlan! Tezca, son of Balam, envoy of Tonatitlan, greets your lord, and asks him one thing: who sells you your steel, and what do they want for it?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Silence. Tzayul's tail feathers tremble. He whispers:",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "I said it out loud.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The envoy asks good questions. My lord asks only friendship: steel for maize. And tonight, his gift is set in the crown.",
+     "choices": [],
+     "name": "Neli",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Maxixcatl passes her the small carved box. She opens it: a sliver of carved sun-stone, glowing, ready for the Maize Crown. Far below their feet, the panther's chains of light flare.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Set it in the crown.",
+     "choices": [],
+     "name": "Maxixcatl",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Lord Maxixcatl, before you wear it, everyone here should know what that stone is for. Your panther came for me last night, in my bed.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Behind the lord's chair, Xico steps forward.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "And for me. An hour ago, in the granary.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The hall goes very quiet. Every face turns to Xico's bandaged arm, then to his lord.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Maxixcatl answers slowly.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "An heir who carries tales to my enemies is no heir.",
+     "choices": [],
+     "name": "Maxixcatl",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Xico takes the captain's feathers from his hair and lays them on the table in front of his lord.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Then I'm no captain. My oath was to a lord. Not to a knife in the dark.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Neli studies Tezca carefully.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "You know what the stone is, envoy. You know a great deal.",
+     "choices": [],
+     "name": "Neli"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The floor bursts. Up through the planks comes an alligator covered in lamp oil and grain dust, with everyone else behind him.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tzayul",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Sorry! Wrong room!",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Durgan stands. He is enormous. He is delighted.",
+     "choices": []
+    },
+    {
+     "kind": "Stage",
+     "speaker": "tezca_prince",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "The Pit champion! I've heard of you, little lizard! Three summers! Let's make it four!",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Little?",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Durgan. Keep them busy.",
+     "choices": [],
+     "name": "Neli",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Bram, he's yours!",
+       "reply": ""
+      },
+      {
+       "text": "Everyone, together!",
+       "reply": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_4-16_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Durgan",
+   "background": "palace",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, Durgan sits down hard on what's left of a table, laughing so loudly the torches shake.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "durgan",
+     "text": "HA! A real fight! Not one of those polite duels! Lizard, I'll remember you.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "Bram. Remember it right.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "In the smoke, Neli steps up to Tezca. For a moment the hall is very quiet around them. Then she bows, deeply, the way one envoy bows to another.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Very low:",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I gave him the leash. I did not choose what he did with it.",
+     "choices": [],
+     "name": "Neli",
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Envoy. My lord will want to meet you.",
+     "choices": [],
+     "name": "Neli"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Tell your lord...",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She is already gone, out into the night with Durgan and Kael. On the table, the little carved box lies open. Maxixcatl reaches for it. It is empty.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "In Tezca's fist, snatched from the box while the tables were flying, the shard glows.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Thief. ...Guards!",
+     "choices": [],
+     "name": "Maxixcatl",
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Everyone, down! Back through the floor!",
+     "choices": [],
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "id": "stage_4-17",
+   "owner": "",
+   "episode": -1,
+   "title": "Boss: Vesper",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The whole crew drops back down through the broken floor, Xico with them. In the storeroom, the chains of light pull tight. The black panther rises without a sound. The last order the old lord gave him still holds: nobody leaves.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "He's not looking at us. He's looking through us.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "He came for both of us. Let me have him.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "He didn't choose it. The chain did.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "...Fine. We free him. Then I hate the chain.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Weaver. What do we do?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "hector",
+     "text": "",
+     "choices": [
+      {
+       "text": "Hold him off.",
+       "reply": ""
+      },
+      {
+       "text": "Get me to his chain.",
+       "reply": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_4-17_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Vesper",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Twice the panther came at them. First with empty eyes; then, when Tezca threw the Weaver the shard and the Weaver pressed it to the chain of light and it snapped, with wild ones. The second time was worse. Now he stops. Blinks.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "vesper",
+     "text": "...Tch. Don't look at me like that. I'm fine.",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "You're fading.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "vesper",
+     "text": "Am I.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "His eyes find Pip.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "vesper",
+     "text": "You're the one who waved.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "...Hello.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He looks at his hands, going thin as smoke.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "vesper",
+     "text": "Whoever put me in that... make them regret it.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He is gone like a shadow at noon. Pip waves at the empty air, just in case.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-18",
+   "owner": "",
+   "episode": -1,
+   "title": "Back Through the Tunnel",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Back down the well and through the dark, all of them now, because the front door is full of Tlaxcatlan guards with new steel.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-19",
+   "owner": "",
+   "episode": -1,
+   "title": "Boss: Xico",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The granary, at the tunnel's mouth. The crew climbs out into the starlight, breathing hard. Xico doesn't. He stays in the doorway, spear in hand.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Before we go one step further. My lord isn't my lord any more.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then come with us.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Maybe. But I don't follow anyone I haven't fought.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A beat.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Fight me. If you win, I follow you. If I win...",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "If you win?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Then you get up a twelfth time.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "xico",
+     "text": "",
+     "choices": [
+      {
+       "text": "Fight him, Tezca.",
+       "reply": ""
+      },
+      {
+       "text": "All of us, together.",
+       "reply": "All of you? Good. It'll make a better story."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_4-19_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Xico",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, Xico goes down on one knee, and laughs, out of breath.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Twelve.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He touches the empty place in his hair where his captain's feathers were.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "I left my feathers on his table. I'll need new ones.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You'll earn them.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "My lord keeps his steel. He's lost his stone, his panther and his heir. He'll have to think about that. Slowly.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca holds out a hand. Xico takes it and pulls himself up.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Your father wants allies. Mine wanted an assassin. I'd rather be an ally. Somebody has to keep you getting up.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "bram",
+     "text": "And I still owe you a fight.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Best thing anyone's said to me all day.",
+     "choices": [],
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "stage_4-20",
+   "owner": "",
+   "episode": -1,
+   "title": "Through the Maize",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Out through the maize at a run, the city's drums sounding the alarm. Patrols with new steel behind them, and Xico knowing every row.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_4-21",
+   "owner": "",
+   "episode": -1,
+   "title": "Boss: Kael on the bridge",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Dawn. A rope bridge over a deep gorge, the last way north. In the middle of it stands the tiger in black-and-steel armour, sword drawn.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Stone.",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "You want the shard.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Yes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "That's Kael, the mockingbird's sword. I watched him duel three of our captains at the gate. Three cuts. One each.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Then we don't duel him. We cross.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "hector",
+     "text": "",
+     "choices": [
+      {
+       "text": "Cross together.",
+       "reply": ""
+      },
+      {
+       "text": "Stay close to me.",
+       "reply": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stage_4-21_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Kael",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, Kael steps back along the swaying planks, breathing hard, sword low. He looks at Tezca. At the shard. At the Weaver, for a long moment.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "...Go.",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Why?",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Kael sheathes his sword and walks off the far end of the bridge without answering. Then, without turning round:",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "kael",
+     "text": "Next time, no.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Does he only know one word at a time?",
+     "choices": [],
+     "emotion": "confused",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "I think he knows a lot of words. He just picks one.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerright"
+    }
+   ]
+  },
+  {
+   "id": "stage_4-22",
+   "owner": "",
+   "episode": -1,
+   "title": "Second Homecoming",
+   "background": "council",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The council hall. A second shard rests beside the first on Itzel's cushion. Together they glow brighter, humming against each other.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Two. The wheel grows stronger. I felt it wake a little more, the night you freed your panther.",
+     "choices": [],
+     "name": "Itzel",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "He never told us his name.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The wheel knows it. One day it can call him again. Him and your knight both.",
+     "choices": [],
+     "name": "Itzel"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Yaotl is staring at Xico.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And this is Maxixcatl's heir. In our council hall.",
+     "choices": [],
+     "name": "Yaotl",
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Maxixcatl's former favourite. Hello.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Xico of Tlaxcatlan. Your city has fought mine for forty years.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Forty-one, great chief. And we've never lost.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A long pause. Then Balam laughs, once, short.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "No. You haven't. Why are you here?",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "xico",
+     "text": "Because your son got up twelve times. And because my lord, who refused your tribute for forty years, now pays strangers a new kind: in stones, and in knives in the dark. Nobody sells steel out of friendship. Whoever wants Tlaxcatlan and Tonatitlan armed against each other, I'd like to know their name before I fight their war.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Stage",
+     "speaker": "pip",
+     "exit": "fade"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "The envoy at the feast, Neli, the mockingbird... she said her lord wants to meet me.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam goes very still.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Then he already knows your face.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "And Elden has been asking for you. He has found something in the palace archive, about the shard that went south.",
+     "choices": [],
+     "name": "Itzel"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Rest first. Both of you. Envoy. ...Captain.",
+     "choices": [],
+     "name": "Balam",
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Later, on the palace terrace, Xico and Bram arm-wrestle across an upturned barrel while Ollin hovers with a cloth. Neither of them wins. Both of them say they did.",
      "choices": []
     }
    ]

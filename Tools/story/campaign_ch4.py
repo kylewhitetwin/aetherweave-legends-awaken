@@ -1,0 +1,413 @@
+"""The new campaign, Chapter 4: Tlaxcatlan (owner-approved script, 26 Dec 2026;
+doc "Sunweaver Chapter IV script", https://claude.ai/artifact/3rSDSy1t69JkUpE1XcrF28).
+
+Adds Chapter 4's 22 stages (after Chapter 3, before the hidden trial stage), their scenes, their map places, the
+Tlaxcatlan Warrior and four bosses. Run after campaign_ch3.py:
+
+    python3 -I Tools/story/campaign_ch4.py
+
+Script lines as in campaign_ch1.py. Running it again replaces Chapter 4 rather than adding it twice.
+"""
+import json, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from campaign_ch1 import scene, CONTENT
+
+M, C, G, T, W = "mossling", "cinderbat", "gloommoth", "thornboar", "direwolf"
+IB, IR, IG, HD = "ironshod_boar", "ironshod_ram", "ironshod_badger", "warhound_tracker"
+TW = "tlaxcatlan_warrior"
+VB, VF, DU, XI, KA = "boss_vesper", "boss_vesper_free", "boss_durgan_free", "boss_xico", "boss_kael"
+
+ENEMIES = [
+    {"id": TW, "name": "Tlaxcatlan Warrior", "element": "ember", "hpMul": 1.45, "atkMul": 1.3, "defMul": 1.2, "speed": 106, "boss": False, "tier": 7,
+     "trait": "Sunder", "traitChance": 0.35, "traitPower": 0.25, "desc": "A spearman of the Maizecrown in quilted cotton armour, carrying a new steel blade he hasn't learned to trust.",
+     "art": "direwolf", "tint": [0.98, 0.76, 0.5]},
+    {"id": VF, "name": "Vesper, Unchained", "element": "arcane", "hpMul": 5.5, "atkMul": 1.85, "defMul": 1.1, "speed": 132, "boss": True, "tier": 10,
+     "hero": "vesper", "trait": "TwinStrike", "traitChance": 0.5, "traitPower": 0.6,
+     "desc": "The chain is broken and he is only half awake. Everyone in the room looks like his captor."},
+    {"id": DU, "name": "Durgan Ironhide", "element": "ember", "hpMul": 6.5, "atkMul": 1.7, "defMul": 1.35, "speed": 96, "boss": True, "tier": 10,
+     "hero": "durgan", "trait": "Enrage", "traitChance": 1.0, "traitPower": 0.35,
+     "desc": "The envoy's champion. Not bound; he fights for whoever keeps his table full, and he is having the time of his life."},
+    {"id": XI, "name": "Xico, War Captain", "element": "verdant", "hpMul": 6.0, "atkMul": 1.75, "defMul": 1.25, "speed": 118, "boss": True, "tier": 10,
+     "hero": "xico", "trait": "Sunder", "traitChance": 0.5, "traitPower": 0.3,
+     "desc": "He doesn't follow anyone he hasn't fought."},
+    {"id": KA, "name": "Kael, the Ashen Duelist", "element": "ember", "hpMul": 6.8, "atkMul": 1.9, "defMul": 1.3, "speed": 120, "boss": True, "tier": 11,
+     "hero": "kael", "trait": "Weaken", "traitChance": 0.5, "traitPower": 0.25,
+     "desc": "The envoy's sword, alone on the bridge. One word, one cut."},
+]
+
+STAGES = []
+
+
+def stage(sid, name, level, power, waves, place, intro=None, outro=None, boss=False):
+    STAGES.append((sid, name, level, power, waves, place, intro, outro, boss))
+
+
+def card(name, bg, text):
+    return (name, bg, [("N", text)])
+
+
+stage("4-1", "The Road South", 22, 1.1, [[T, W], [T, W, C]], "road",
+      card("The Road South", "sky", "The salt road runs south out of the lake country. Bram leads, because Bram says he knows the way. He does not."))
+stage("4-2", "The Salt Road", 22, 1.1, [[W, C], [W, W, C]], "road",
+      card("The Salt Road", "sky", "White salt pans shimmer in the heat. Something has been eating the salt traders' mules."))
+stage("4-3", "The Southern Hills", 23, 1.1, [[T, C], [T, T, W]], "road",
+      card("The Southern Hills", "dusk", "Terraced hills and the first maize of Tlaxcatlan. The beasts here have been driven too."))
+
+stage("4-4", "Xico in the Maize", 23, 1.0, [], "",
+      ("Xico in the Maize", "sky", [
+          ("N", "Maize on every terrace, taller than Bram. The rows rustle on both sides. Then they go silent."),
+          ("S", "pip", "surprised", "Why did it go quiet?"),
+          ("N", "An obsidian-tipped spear stops a finger's width from Tezca's nose. Behind it, an ocelot grins out of the maize."),
+          ("S", "xico", "happy", "Tonatitlan. I can smell your lake from here. Come for your tribute early?"),
+          ("S", "tezca_prince", "serious", "Tlaxcatlan pays us no tribute."),
+          ("S", "xico", None, "And it never will. So what are you doing in my maize?"),
+          ("S", "tezca_prince", "serious", "I'm Tezca, son of Balam. His envoy. I've come to see your lord."),
+          ("S", "xico", "happy", "An envoy. Your father sends envoys now instead of armies. That's either clever or desperate."),
+          ("N", "He looks past Tezca, at Bram."),
+          ("S", "xico", None, "And you. I know you. The Pit. Three summers."),
+          ("S", "bram", "happy", "Undefeated."),
+          ("S", "xico", "happy", "Until you fight me."),
+          ("S", "bram", "happy", "Any time."),
+          ("S", "hector", "serious", "Not now."),
+          ("N", "Xico lowers the spear, still grinning."),
+          ("S", "xico", None, "Xico. War captain of Tlaxcatlan. If you want Lord Maxixcatl, you'll wait. He's busy getting ready for guests."),
+          ("S", "tezca_prince", None, "What guests?"),
+          ("N", "The grin goes."),
+          ("S", "xico", "serious", "Important ones. From across the sea. Come on. If you walk my fields alone, the patrols will have your tails for trophies."),
+          ("N", "Tezca and Hector exchange a look. Across the sea. Again."),
+          ("C", "xico", [("Thank you, Xico.", ""), ("Why help us?", "I'm not helping. I'm watching.")]),
+      ]))
+
+stage("4-5", "Between the Rows", 23, 1.1, [[TW, TW], [TW, IG, TW]], "",
+      card("Between the Rows", "sky", "Between the rows, a Tlaxcatlan patrol with new blades that catch the sun won't take Xico's word that the strangers are guests. Xico steps back and lets them find out. \"Steel,\" he mutters. \"My lord's new toys.\""))
+
+stage("4-6", "The Ballgame", 24, 1.0, [], "",
+      ("The Ballgame", "sky", [
+          ("N", "Tlaxcatlan's ball court: two sloping stone walls, a stone ring high on each, and what looks like the whole city on the terraces above. On a shaded bench sits an old sloth in a crown of golden maize leaves."),
+          ("S", "Maxixcatl", None, "Balam's son. Here. In my court. ...Speak slowly. I am old, and you are young, and the young talk too fast."),
+          ("S", "tezca_prince", "serious", "Lord Maxixcatl. My father sends greetings, and a question. Why is Tlaxcatlan buying steel?"),
+          ("N", "A long, slow pause."),
+          ("S", "Maxixcatl", "serious", "Because Tonatitlan has asked us for tribute for forty years, and for forty years we have said no with obsidian. Obsidian breaks, envoy. Steel does not."),
+          ("N", "Xico calls up from the court."),
+          ("S", "xico", "happy", "Then say no the old way, on the court! Envoy, I challenge you. One game."),
+          ("S", "hector", "serious", "Young lord, you don't even know the rules."),
+          ("S", "xico", "happy", "And here the challenged plays alone. Unless he's afraid."),
+          ("S", "tezca_prince", "serious", "...I'll play."),
+          ("C", "tezca_prince", [("You can do this.", ""), ("This is a terrible idea.", "")]),
+          ("S", "tezca_prince", "happy", "Probably both."),
+          ("N", "The game is fast and brutal. The rubber ball cracks off hips and walls. Tezca falls more often than he stands, and gets up every time. Slowly, the crowd starts to cheer for the one who keeps getting up."),
+          ("N", "Then the crowd goes quiet. At the top of the terraces, a party of strangers has arrived."),
+          ("N", "A slim mockingbird in fine grey robes. A boar the size of a cart, laughing at something. A tiger in black-and-steel armour, silent. And behind them, a black panther in chains of light, his eyes empty."),
+          ("N", "The ball rolls to a stop at Tezca's feet."),
+          ("S", "Neli", None, "Lord Maxixcatl. My lord across the sea sends his envoy, and his gifts, a day early. I hope we are welcome."),
+          ("N", "Two of her servants carry a long crate forward; steel gleams between its slats. Neli herself places a small carved box in Maxixcatl's slow hands. Behind her, the panther's chains of light flicker, and turn toward the old lord."),
+          ("S", "Neli", None, "And the rest of my lord's gift. Tomorrow night, at the feast, we set it in your crown for all to see."),
+          ("N", "Xico has stopped playing."),
+          ("N", "Xico, under his breath:"),
+          ("S", "xico", "angry", "Gifts."),
+          ("S", "Maxixcatl", None, "The game is over. Tomorrow night, we feast."),
+          ("N", "Maxixcatl's slow eyes move from Tezca to Xico. The panther's empty eyes follow them, and stop. The Weaver feels the hum again, the same as in Cacamatl's hall."),
+          ("N", "Tezca, quietly:"),
+          ("S", "tezca_prince", "serious", "Another one. Another chain."),
+      ]))
+
+stage("4-7", "Shadow on the Wall", 24, 1.1, [[VB]], "",
+      ("Shadow on the Wall", "night", [
+          ("N", "Night, in the guest rooms. Everyone is asleep. Almost everyone."),
+          ("N", "A shutter swings open without a sound. A shadow comes over the sill, darker than the dark, and crosses the floor to where Tezca sleeps. Steel slides from a sheath."),
+          ("N", "The Weaver wakes to a hum like the Sunwheel's, very close."),
+          ("C", "tezca_prince", [("Tezca, wake up!", ""), ("(Throw the water jug.)", "")]),
+          ("N", "Pip sits up, half asleep, sees a shape standing over Tezca, and does what he does with every shape he doesn't know. He waves."),
+          ("S", "pip", None, "...Hello?"),
+          ("N", "The shadow freezes. One heartbeat. Two."),
+          ("N", "It is enough. Hector's halberd comes through the dark, the blade meant for Tezca's throat bites into the mat instead, and the room explodes."),
+          ("S", "hector", "angry", "Lamps! Somebody light a lamp!"),
+          ("N", "In the sudden light: the black panther from the ballgame, eyes empty, chains of light trailing off through the window toward the palace."),
+      ]),
+      ("Shadow on the Wall", "night", [
+          ("N", "Afterwards, the chains of light pull tight, as if someone far away has tugged a leash. The panther goes out of the window the way he came, over the rooftops, gone."),
+          ("N", "Tezca stares at the cut in his mat."),
+          ("S", "tezca_prince", "surprised", "He was going to..."),
+          ("S", "rowan", "serious", "He didn't. Pip waved at him."),
+          ("S", "pip", "sad", "Was that bad?"),
+          ("S", "hector", None, "No. That was the best thing anyone's ever done."),
+      ]))
+
+stage("4-8", "Xico's Secret", 24, 1.0, [], "",
+      ("Xico's Secret", "night", [
+          ("N", "Minutes later, a knock at the broken shutter. Xico climbs in, bruised from the ballgame, and stops dead at the wreckage."),
+          ("S", "xico", "surprised", "The panther. He was here."),
+          ("S", "tezca_prince", "serious", "He came for me. Pip saw him first."),
+          ("N", "Xico, low:"),
+          ("S", "xico", "serious", "My lord doesn't climb stairs. He sends others."),
+          ("S", "xico", None, "You got up eleven times today. I counted. Nobody gets up eleven times. Someone else noticed too."),
+          ("S", "xico", "serious", "Listen. That box the mockingbird gave him is a stone. She says it's a piece of your Sunwheel, and whoever holds it holds the panther. Tomorrow night at the feast, he sets it in the Maize Crown, in front of everyone."),
+          ("S", "tezca_prince", None, "And you don't want that."),
+          ("S", "xico", "angry", "Tlaxcatlan has never knelt. Not to your father, not to anyone. Steel bought with our maize, a foreign stone in our crown, a chained assassin in our storerooms... that's kneeling, with extra steps."),
+          ("S", "xico", "serious", "I swore never to raise my spear against my own lord. But I can show you a door."),
+          ("N", "He draws in the dust: the granary, and a line from it to the feast hall."),
+          ("S", "xico", None, "Under the old granary there's a tunnel. Grain-carriers dug it in my grandfather's time, to feed the hall in a siege. It comes out in the storerooms under the feast, where they keep the steel. And the panther."),
+          ("S", "rowan", "surprised", "You've seen him?"),
+          ("S", "xico", "sad", "I took him water. He didn't drink it. He didn't see me."),
+          ("S", "tezca_prince", "serious", "Then this is the plan. Tomorrow night I go to the feast by the front door, as envoy. He won't send his panther in front of the whole city, and they'll all be watching me. Weaver, you take the others through the tunnel."),
+          ("C", "tezca_prince", [("Leave it to us.", ""), ("Be careful up there.", "")]),
+          ("S", "tezca_prince", "happy", "You too."),
+          ("S", "tzayul", None, "And me?"),
+          ("S", "tezca_prince", "happy", "An envoy needs a herald."),
+          ("N", "Tzayul's face does something complicated and wonderful."),
+          ("S", "bram", "happy", "I'll take the tunnel. Feasts are for sitting still."),
+          ("S", "hector", "serious", "You won't fit in a tunnel."),
+          ("S", "bram", "happy", "We'll see."),
+      ]))
+
+stage("4-9", "Shadow in the Granary", 25, 1.1, [[TW, IR], [TW, IR, TW]], "",
+      ("Shadow in the Granary", "dusk", [
+          ("N", "The next evening. Across the city the feast drums are starting; Tezca and Tzayul are already walking up to the hall's front doors. The tunnel team slips into the old granary by a side door, and hears it before they see it: steel on obsidian, a grunt of pain, a body hitting grain sacks."),
+          ("N", "In the moonlight from the roof-hole, Xico is fighting for his life. The panther moves round him like smoke, and every pass leaves a new cut."),
+          ("N", "Xico spits blood, grinning anyway."),
+          ("S", "xico", "angry", "Someone told my lord I came to your rooms!"),
+          ("S", "hector", "angry", "Xico!"),
+          ("N", "Palace guards pour in behind the panther, to finish whatever he leaves."),
+          ("C", "hector", [("Get to Xico!", ""), ("Hold the door!", "")]),
+      ]),
+      ("Shadow in the Granary", "dusk", [
+          ("N", "Afterwards, the chains of light tug again. The panther stops mid-stride and is gone up through the roof-hole without a sound."),
+          ("N", "Xico sits down hard on a sack of maize. Linden is already at his side."),
+          ("S", "xico", "sad", "My own lord. My own lord sent his knife for me."),
+          ("S", "rowan", "serious", "Hold still."),
+          ("S", "xico", "sad", "I've been his captain since I could hold a spear. He chose me as his heir."),
+          ("S", "hector", "serious", "And tonight he chose a panther."),
+          ("N", "Xico looks at the tunnel mouth in the floor. Then at the Weaver."),
+          ("S", "xico", "serious", "I'm still under oath. Until he says it to my face, I'm still under oath. ...Go. The tunnel's there. I'm going to the feast, to stand behind his chair where he can see me."),
+      ]))
+
+stage("4-10", "The Tight Bend", 25, 1.1, [[G, W], [G, W, G]], "",
+      ("The Tight Bend", "night", [
+          ("N", "The tunnel narrows to a crack between two shoulders of rock. Hector goes through sideways. Linden and Ollin slip after him. Pip doesn't even duck. Then Bram."),
+          ("S", "bram", "happy", "It's fine. It's fine. I'm mostly tail."),
+          ("N", "He is stuck. Very stuck."),
+          ("S", "hector", "serious", "Breathe out."),
+          ("S", "bram", "angry", "I am breathing out! I've never breathed out this much in my life!"),
+          ("S", "pip", "surprised", "Wait! Ollin, the lamp oil!"),
+          ("S", "ollin", "surprised", "That's for the lamp!"),
+          ("S", "pip", "happy", "He's the lamp now!"),
+          ("N", "A splash of oil, a heave, and Bram pops through like a cork, landing on Hector."),
+          ("S", "bram", "happy", "...Good squire."),
+          ("S", "pip", None, "I'm not anybody's squire. Yet."),
+          ("N", "Something hisses in the dark ahead."),
+      ]),
+      ("The Tight Bend", "night", [
+          ("S", "bram", "embarrassed", "Nobody tells the Pit about the oil."),
+          ("S", "hector", None, "Everybody's telling the Pit about the oil."),
+      ]))
+
+stage("4-11", "Deeper", 26, 1.1, [[W, M], [W, M, C]], "",
+      card("Deeper", "night", "The tunnel dips under the city: roots, cold water, and things that like the dark."))
+
+stage("4-12", "Well Done", 26, 1.1, [[W, G], [W, W, G]], "",
+      ("Well Done", "night", [
+          ("N", "The tunnel ends at the bottom of an old dry well. High above: a square of torchlight, and the sound of a great many people eating."),
+          ("S", "hector", "serious", "The storerooms are above us. Someone has to climb up and drop a rope."),
+          ("S", "pip", "happy", "Me. I'm the smallest."),
+          ("S", "hector", "serious", "No."),
+          ("S", "pip", None, "You always say stay behind you. If I climb, I'm above you. That's different."),
+          ("N", "Hector looks at the shaft. At Pip. At the shaft."),
+          ("S", "hector", None, "...If you fall, I catch you. Go."),
+          ("N", "Pip climbs. Halfway up a stone slips, and he hangs by one paw while Hector forgets to breathe. Then he is over the lip. A rope comes snaking down."),
+          ("S", "pip", "happy", "Lord Hector! I did it!"),
+          ("N", "Hector, quietly:"),
+          ("S", "hector", "happy", "Well done. ...And stop calling me lord."),
+          ("N", "Behind them, something is coming up the tunnel."),
+      ]))
+
+stage("4-13", "The Dark Stretch", 27, 1.1, [[C, W], [C, W, M]], "",
+      card("The Dark Stretch", "night", "Up the rope and into the storerooms' lower passages. The lamps are out down here, on purpose."))
+
+stage("4-14", "The Lantern", 27, 1.15, [[TW, IR], [TW, HD, IR]], "",
+      ("The Lantern", "night", [
+          ("N", "Total dark. Ollin's lamp is empty; its oil went on Bram."),
+          ("S", "ollin", "sad", "I packed four spare wicks. Two flints. A blanket. Honey rolls. And not one drop of extra oil."),
+          ("S", "rowan", "happy", "There. Look."),
+          ("N", "On the wall, a patch of moss glows the palest green. Linden scrapes it gently into the lamp's bowl, murmuring to it, and it glows brighter."),
+          ("S", "rowan", None, "Glowmoss. It lives on old grain dust. It'll last till morning if we're kind to it."),
+          ("S", "ollin", "surprised", "You talked to it."),
+          ("S", "rowan", "happy", "You talk to linen."),
+          ("S", "ollin", None, "Linen listens."),
+          ("N", "In the green light: rows of crates stamped with a foreign mark, the gleam of steel between the slats, and at the far end of the room, a black shape in chains of light, back already as if he had never left. He doesn't move. Nobody has told him to. Between him and the crew, the storeroom guards turn round."),
+      ]))
+
+stage("4-15", "Under the Feast Hall", 28, 1.15, [[TW, HD], [IR, TW, HD]], "",
+      card("Under the Feast Hall", "night", "Crates of steel blades, a foreign mark burned into every lid. Above their heads, the feast. Upstairs, someone has heard the fighting."))
+
+stage("4-16", "Boss: Durgan at the feast", 28, 1.2, [[IB, IB], [DU]], "",
+      ("Boss: Durgan at the feast", "palace", [
+          ("N", "Upstairs, the feast hall blazes with torches: long tables, roast meat, maize beer. Lord Maxixcatl sits at the head with Neli beside him. Durgan eats like three people. Kael stands by the wall. Xico stands behind his lord's chair, very still, a fresh bandage on his arm. His lord does not look at him."),
+          ("N", "Tzayul steps forward. His voice shakes on the first word, then fills the hall."),
+          ("S", "tzayul", "serious", "Hear me, people of Tlaxcatlan! Tezca, son of Balam, envoy of Tonatitlan, greets your lord, and asks him one thing: who sells you your steel, and what do they want for it?"),
+          ("N", "Silence. Tzayul's tail feathers tremble. He whispers:"),
+          ("S", "tzayul", "happy", "I said it out loud."),
+          ("S", "Neli", None, "The envoy asks good questions. My lord asks only friendship: steel for maize. And tonight, his gift is set in the crown."),
+          ("N", "Maxixcatl passes her the small carved box. She opens it: a sliver of carved sun-stone, glowing, ready for the Maize Crown. Far below their feet, the panther's chains of light flare."),
+          ("S", "Maxixcatl", None, "Set it in the crown."),
+          ("S", "tezca_prince", "angry", "Lord Maxixcatl, before you wear it, everyone here should know what that stone is for. Your panther came for me last night, in my bed."),
+          ("N", "Behind the lord's chair, Xico steps forward."),
+          ("S", "xico", "angry", "And for me. An hour ago, in the granary."),
+          ("N", "The hall goes very quiet. Every face turns to Xico's bandaged arm, then to his lord."),
+          ("N", "Maxixcatl answers slowly."),
+          ("S", "Maxixcatl", "serious", "An heir who carries tales to my enemies is no heir."),
+          ("N", "Xico takes the captain's feathers from his hair and lays them on the table in front of his lord."),
+          ("S", "xico", "serious", "Then I'm no captain. My oath was to a lord. Not to a knife in the dark."),
+          ("N", "Neli studies Tezca carefully."),
+          ("S", "Neli", None, "You know what the stone is, envoy. You know a great deal."),
+          ("N", "The floor bursts. Up through the planks comes an alligator covered in lamp oil and grain dust, with everyone else behind him."),
+          ("S", "bram", "embarrassed", "Sorry! Wrong room!"),
+          ("N", "Durgan stands. He is enormous. He is delighted."),
+          ("S", "durgan", "happy", "The Pit champion! I've heard of you, little lizard! Three summers! Let's make it four!"),
+          ("S", "bram", "angry", "Little?"),
+          ("S", "Neli", "serious", "Durgan. Keep them busy."),
+          ("C", "tezca_prince", [("Bram, he's yours!", ""), ("Everyone, together!", "")]),
+      ]),
+      ("Durgan", "palace", [
+          ("N", "Afterwards, Durgan sits down hard on what's left of a table, laughing so loudly the torches shake."),
+          ("S", "durgan", "happy", "HA! A real fight! Not one of those polite duels! Lizard, I'll remember you."),
+          ("S", "bram", "happy", "Bram. Remember it right."),
+          ("N", "In the smoke, Neli steps up to Tezca. For a moment the hall is very quiet around them. Then she bows, deeply, the way one envoy bows to another."),
+          ("N", "Very low:"),
+          ("S", "Neli", "sad", "I gave him the leash. I did not choose what he did with it."),
+          ("S", "Neli", None, "Envoy. My lord will want to meet you."),
+          ("S", "tezca_prince", "serious", "Tell your lord..."),
+          ("N", "She is already gone, out into the night with Durgan and Kael. On the table, the little carved box lies open. Maxixcatl reaches for it. It is empty."),
+          ("N", "In Tezca's fist, snatched from the box while the tables were flying, the shard glows."),
+          ("S", "Maxixcatl", "angry", "Thief. ...Guards!"),
+          ("S", "tezca_prince", "serious", "Everyone, down! Back through the floor!"),
+      ]), boss=True)
+
+stage("4-17", "Boss: Vesper", 29, 1.2, [[VB], [VF]], "",
+      ("Boss: Vesper", "night", [
+          ("N", "The whole crew drops back down through the broken floor, Xico with them. In the storeroom, the chains of light pull tight. The black panther rises without a sound. The last order the old lord gave him still holds: nobody leaves."),
+          ("S", "rowan", "sad", "He's not looking at us. He's looking through us."),
+          ("S", "xico", "angry", "He came for both of us. Let me have him."),
+          ("S", "tezca_prince", "serious", "He didn't choose it. The chain did."),
+          ("S", "xico", None, "...Fine. We free him. Then I hate the chain."),
+          ("S", "hector", "serious", "Weaver. What do we do?"),
+          ("C", "hector", [("Hold him off.", ""), ("Get me to his chain.", "")]),
+      ]),
+      ("Vesper", "night", [
+          ("N", "Twice the panther came at them. First with empty eyes; then, when Tezca threw the Weaver the shard and the Weaver pressed it to the chain of light and it snapped, with wild ones. The second time was worse. Now he stops. Blinks."),
+          ("S", "vesper", None, "...Tch. Don't look at me like that. I'm fine."),
+          ("S", "pip", "sad", "You're fading."),
+          ("S", "vesper", None, "Am I."),
+          ("N", "His eyes find Pip."),
+          ("S", "vesper", None, "You're the one who waved."),
+          ("S", "pip", "sad", "...Hello."),
+          ("N", "He looks at his hands, going thin as smoke."),
+          ("S", "vesper", "serious", "Whoever put me in that... make them regret it."),
+          ("N", "He is gone like a shadow at noon. Pip waves at the empty air, just in case."),
+      ]), boss=True)
+
+stage("4-18", "Back Through the Tunnel", 29, 1.15, [[TW, W], [TW, W, TW]], "",
+      card("Back Through the Tunnel", "night", "Back down the well and through the dark, all of them now, because the front door is full of Tlaxcatlan guards with new steel."))
+
+stage("4-19", "Boss: Xico", 30, 1.2, [[XI]], "",
+      ("Boss: Xico", "night", [
+          ("N", "The granary, at the tunnel's mouth. The crew climbs out into the starlight, breathing hard. Xico doesn't. He stays in the doorway, spear in hand."),
+          ("S", "xico", "serious", "Before we go one step further. My lord isn't my lord any more."),
+          ("S", "tezca_prince", None, "Then come with us."),
+          ("S", "xico", None, "Maybe. But I don't follow anyone I haven't fought."),
+          ("N", "A beat."),
+          ("S", "xico", "happy", "Fight me. If you win, I follow you. If I win..."),
+          ("S", "tezca_prince", "serious", "If you win?"),
+          ("S", "xico", "happy", "Then you get up a twelfth time."),
+          ("C", "xico", [("Fight him, Tezca.", ""), ("All of us, together.", "All of you? Good. It'll make a better story.")]),
+      ]),
+      ("Xico", "night", [
+          ("N", "Afterwards, Xico goes down on one knee, and laughs, out of breath."),
+          ("S", "xico", "happy", "Twelve."),
+          ("N", "He touches the empty place in his hair where his captain's feathers were."),
+          ("S", "xico", None, "I left my feathers on his table. I'll need new ones."),
+          ("S", "tezca_prince", "happy", "You'll earn them."),
+          ("S", "xico", "serious", "My lord keeps his steel. He's lost his stone, his panther and his heir. He'll have to think about that. Slowly."),
+          ("N", "Tezca holds out a hand. Xico takes it and pulls himself up."),
+          ("S", "xico", "happy", "Your father wants allies. Mine wanted an assassin. I'd rather be an ally. Somebody has to keep you getting up."),
+          ("S", "bram", "happy", "And I still owe you a fight."),
+          ("S", "xico", "happy", "Best thing anyone's said to me all day."),
+      ]), boss=True)
+
+stage("4-20", "Through the Maize", 30, 1.15, [[TW, IG], [TW, TW, IG]], "",
+      card("Through the Maize", "dawn", "Out through the maize at a run, the city's drums sounding the alarm. Patrols with new steel behind them, and Xico knowing every row."))
+
+stage("4-21", "Boss: Kael on the bridge", 31, 1.25, [[KA]], "",
+      ("Boss: Kael on the bridge", "dawn", [
+          ("N", "Dawn. A rope bridge over a deep gorge, the last way north. In the middle of it stands the tiger in black-and-steel armour, sword drawn."),
+          ("S", "kael", None, "Stone."),
+          ("S", "tezca_prince", "serious", "You want the shard."),
+          ("S", "kael", None, "Yes."),
+          ("S", "xico", "serious", "That's Kael, the mockingbird's sword. I watched him duel three of our captains at the gate. Three cuts. One each."),
+          ("S", "hector", "serious", "Then we don't duel him. We cross."),
+          ("C", "hector", [("Cross together.", ""), ("Stay close to me.", "")]),
+      ]),
+      ("Kael", "dawn", [
+          ("N", "Afterwards, Kael steps back along the swaying planks, breathing hard, sword low. He looks at Tezca. At the shard. At the Weaver, for a long moment."),
+          ("S", "kael", None, "...Go."),
+          ("S", "tezca_prince", "surprised", "Why?"),
+          ("N", "Kael sheathes his sword and walks off the far end of the bridge without answering. Then, without turning round:"),
+          ("S", "kael", "serious", "Next time, no."),
+          ("S", "pip", "confused", "Does he only know one word at a time?"),
+          ("S", "rowan", None, "I think he knows a lot of words. He just picks one."),
+      ]), boss=True)
+
+stage("4-22", "Second Homecoming", 31, 1.0, [], "home",
+      ("Second Homecoming", "council", [
+          ("N", "The council hall. A second shard rests beside the first on Itzel's cushion. Together they glow brighter, humming against each other."),
+          ("S", "Itzel", "serious", "Two. The wheel grows stronger. I felt it wake a little more, the night you freed your panther."),
+          ("S", "pip", "sad", "He never told us his name."),
+          ("S", "Itzel", None, "The wheel knows it. One day it can call him again. Him and your knight both."),
+          ("N", "Yaotl is staring at Xico."),
+          ("S", "Yaotl", "angry", "And this is Maxixcatl's heir. In our council hall."),
+          ("S", "xico", "happy", "Maxixcatl's former favourite. Hello."),
+          ("S", "Balam", "serious", "Xico of Tlaxcatlan. Your city has fought mine for forty years."),
+          ("S", "xico", "happy", "Forty-one, great chief. And we've never lost."),
+          ("N", "A long pause. Then Balam laughs, once, short."),
+          ("S", "Balam", "happy", "No. You haven't. Why are you here?"),
+          ("S", "xico", "serious", "Because your son got up twelve times. And because my lord, who refused your tribute for forty years, now pays strangers a new kind: in stones, and in knives in the dark. Nobody sells steel out of friendship. Whoever wants Tlaxcatlan and Tonatitlan armed against each other, I'd like to know their name before I fight their war."),
+          ("S", "tezca_prince", "serious", "The envoy at the feast, Neli, the mockingbird... she said her lord wants to meet me."),
+          ("N", "Balam goes very still."),
+          ("S", "Balam", "serious", "Then he already knows your face."),
+          ("S", "Itzel", None, "And Elden has been asking for you. He has found something in the palace archive, about the shard that went south."),
+          ("S", "Balam", "happy", "Rest first. Both of you. Envoy. ...Captain."),
+          ("N", "Later, on the palace terrace, Xico and Bram arm-wrestle across an upturned barrel while Ollin hovers with a cloth. Neither of them wins. Both of them say they did."),
+      ]))
+
+
+def main():
+    raw = open(CONTENT, encoding="utf-8").read()
+    d = json.loads(raw)
+    ids = {s[0] for s in STAGES}
+    gone = set()
+    for s in d["stages"]:
+        if s["id"] in ids:
+            for k in ("intro", "outro"):
+                if s.get(k): gone.add(s[k])
+    stages = [s for s in d["stages"] if s["id"] not in ids]
+    at = next((i for i, s in enumerate(stages) if s["id"] == "trial"), len(stages))
+    new_stages, new_scenes = [], []
+    for sid, name, level, power, waves, place, intro, outro, boss in STAGES:
+        st = {"id": sid, "name": name, "chapter": 3, "level": level, "boss": boss,
+              "intro": "", "outro": "", "power": power, "place": place,
+              "waves": [{"enemies": w} for w in waves]}
+        if intro: st["intro"] = "stage_" + sid; new_scenes.append(scene("stage_" + sid, *intro))
+        if outro: st["outro"] = "stage_" + sid + "_after"; new_scenes.append(scene("stage_" + sid + "_after", *outro))
+        new_stages.append(st)
+    d["stages"] = stages[:at] + new_stages + stages[at:]
+    d["stories"] = [s for s in d["stories"] if s["id"] not in gone] + new_scenes
+    eids = {e["id"] for e in ENEMIES}
+    d["enemies"] = [e for e in d["enemies"] if e["id"] not in eids] + ENEMIES
+    with open(CONTENT, "w", encoding="utf-8") as f:
+        f.write(json.dumps(d, ensure_ascii=False, indent=1) + ("\n" if raw.endswith("\n") else ""))
+    print("chapter 4 stages:", [s["id"] for s in new_stages])
+    print("scenes added:", len(new_scenes), " enemies:", len(ENEMIES))
+
+
+if __name__ == "__main__":
+    main()

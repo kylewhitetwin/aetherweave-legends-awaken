@@ -76,6 +76,7 @@ namespace Aetherweave
             { "3-15", new Vector2(-38f, 52f) },      // Chapter III's homecoming in the council hall
             { "3-16", new Vector2(-14f, 74f) },      // the envoy named before the council
             { "3-17", new Vector2(138f, 4f) },       // setting out again from the East Gate
+            { "4-22", new Vector2(-22f, 90f) },      // Chapter IV's homecoming before the council
         };
 
         // homecomings (and any city stage without a spot of its own) take these in turn
