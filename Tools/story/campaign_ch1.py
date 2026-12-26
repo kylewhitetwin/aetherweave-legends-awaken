@@ -201,19 +201,19 @@ stage("1-7", "The Empty Schoolroom", 5, 0.85, [[C, M, C], [T, C]],
 stage("1-8", "The Schoolyard", 5, 0.85, [[T, M], [C, T, M]],
       ("The Schoolyard", "steps", [("N", "The schoolyard, noon. The beasts don't want to leave either.")]), None)
 
-stage("1-9", "Lumen's Song", 6, 0.85, [[T, C, M], [C, T, C]],
-      ("Lumen's Song", "steps", [
+stage("1-9", "Cuica's Dance", 6, 0.85, [[T, C, M], [C, T, C]],
+      ("Cuica's Dance", "steps", [
           ("N", "Door to door, the crew gathers the children, but they won't walk past the broken fence. One starts to cry, then all of them."),
-          ("N", "Then music: a ring-tailed lemur with a lute strolls up the lane, already playing."),
-          ("S", "lumen", "happy", "What's this? A crowd of twelve, and nobody clapping? That won't do."),
-          ("N", "He plays a silly marching song. One child giggles. Then they're all following him in a line, through the yard and into the schoolroom."),
+          ("N", "Then a beat of stamping feet: a coyote in feathers, fire-red fans open, comes spinning up the lane, already dancing."),
+          ("S", "cuica", "happy", "Twelve sad faces? On my street? Absolutely not."),
+          ("N", "He stamps a rhythm, claps twice, and fans out a step even the smallest child can copy. One giggles. Then they're all dancing behind him in a line, through the yard and into the schoolroom."),
           ("S", "tezca_prince", "surprised", "How did you do that?"),
-          ("S", "lumen", "happy", "A frightened child walks slowly. A singing child marches. Elementary, Prince."),
+          ("S", "cuica", "happy", "Nobody stays scared while they're dancing, Prince. They're too busy watching their feet."),
           ("N", "Inside, Elden starts the lesson. Before they go, he catches Tezca at the door."),
           ("S", "elden", "serious", "One more thing. I've been reading in the palace archive. An old record says that long ago, when the Sunwheel was broken, one piece went south, as a gift between kings."),
           ("S", "tezca_prince", "surprised", "Broken? The wheel was broken?"),
           ("S", "elden", None, "So it says. I mean to find out more. Come and see me again soon. I'll have it worked out by then."),
-          ("N", "A last pack of beasts noses at the fence. Lumen keeps playing."),
+          ("N", "A last pack of beasts noses at the fence. Cuica keeps dancing, just out of reach."),
       ]), None)
 
 stage("1-10", "The Dawn Flour Carts", 6, 0.9, [[M, B, M], [C, B]],

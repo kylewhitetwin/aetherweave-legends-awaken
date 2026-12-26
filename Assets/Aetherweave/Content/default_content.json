@@ -2882,7 +2882,7 @@
   },
   {
    "id": "1-9",
-   "name": "Lumen's Song",
+   "name": "Cuica's Dance",
    "chapter": 0,
    "level": 6,
    "boss": false,
@@ -9613,6 +9613,11 @@
     {
      "kind": "Say",
      "speaker": "lumen",
+     "text": "At home, my village hid in the dark when the Foosa were near. I would sing loud, to draw their attention away from the children. Silence is the dangerous part."
+    },
+    {
+     "kind": "Say",
+     "speaker": "lumen",
      "text": "Forty years from now, they'll still be singing it wrong. That's how you know a song's alive.",
      "emotion": "happy"
     }
@@ -9639,7 +9644,7 @@
     {
      "kind": "Say",
      "speaker": "lumen",
-     "text": "For years they were my only good reviews. Empty taverns, closed doors, and then a field full of crickets, cheering."
+     "text": "On nights when the Foosa raided my home village, I played so softly the raiders couldn't hear, to keep my siblings from crying. They and the crickets were the only ones who heard. My first audience."
     },
     {
      "kind": "Choice",
@@ -9689,7 +9694,7 @@
     {
      "kind": "Say",
      "speaker": "lumen",
-     "text": "I've written so many songs nobody remembers. Sometimes I think I'll go the same way.",
+     "text": "My village is a whole world away. Do they still think of my songs on raid nights? Or have they forgotten them? Sometimes I think they've forgotten me too.",
      "emotion": "sad"
     },
     {
@@ -13388,7 +13393,7 @@
    "id": "stage_1-9",
    "owner": "",
    "episode": -1,
-   "title": "Lumen's Song",
+   "title": "Cuica's Dance",
    "background": "steps",
    "lines": [
     {
@@ -13400,13 +13405,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Then music: a ring-tailed lemur with a lute strolls up the lane, already playing.",
+     "text": "Then a beat of stamping feet: a coyote in feathers, fire-red fans open, comes spinning up the lane, already dancing.",
      "choices": []
     },
     {
      "kind": "Say",
-     "speaker": "lumen",
-     "text": "What's this? A crowd of twelve, and nobody clapping? That won't do.",
+     "speaker": "cuica",
+     "text": "Twelve sad faces? On my street? Absolutely not.",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
@@ -13415,7 +13420,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He plays a silly marching song. One child giggles. Then they're all following him in a line, through the yard and into the schoolroom.",
+     "text": "He stamps a rhythm, claps twice, and fans out a step even the smallest child can copy. One giggles. Then they're all dancing behind him in a line, through the yard and into the schoolroom.",
      "choices": []
     },
     {
@@ -13429,8 +13434,8 @@
     },
     {
      "kind": "Say",
-     "speaker": "lumen",
-     "text": "A frightened child walks slowly. A singing child marches. Elementary, Prince.",
+     "speaker": "cuica",
+     "text": "Nobody stays scared while they're dancing, Prince. They're too busy watching their feet.",
      "choices": [],
      "emotion": "happy"
     },
@@ -13465,7 +13470,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A last pack of beasts noses at the fence. Lumen keeps playing.",
+     "text": "A last pack of beasts noses at the fence. Cuica keeps dancing, just out of reach.",
      "choices": []
     }
    ]
