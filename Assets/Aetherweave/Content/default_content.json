@@ -3120,7 +3120,7 @@
    "level": 16,
    "boss": false,
    "intro": "stage_2-16",
-   "outro": "",
+   "outro": "stage_2-16_after",
    "power": 1.1,
    "place": "",
    "waves": [
@@ -7649,7 +7649,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A broad-shouldered wolf in metal armour comes running across the plaza, halberd in hand.",
+     "text": "A broad-shouldered wolf in bronze-studded armour comes running across the plaza, halberd in hand.",
      "choices": []
     },
     {
@@ -7689,7 +7689,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "This is the Weaver. I'll explain later... he's new around here.",
+     "text": "This is the Weaver. I'll explain later... they're new around here.",
      "choices": [],
      "emotion": "embarrassed"
     },
@@ -9741,7 +9741,6 @@
     {
      "kind": "Say",
      "speaker": "ollin",
-     "name": "Ollin",
      "text": "Master Tezca! There you are! The whole palace has been... Oh. Oh my.",
      "choices": []
     },
@@ -9755,7 +9754,6 @@
     {
      "kind": "Say",
      "speaker": "ollin",
-     "name": "Ollin",
      "text": "The guest loft? It can be ready. It will be ready. Give me a moment, master.",
      "choices": []
     },
@@ -9769,7 +9767,6 @@
     {
      "kind": "Say",
      "speaker": "ollin",
-     "name": "Ollin",
      "text": "I heard that, master.",
      "choices": []
     },
@@ -9832,7 +9829,7 @@
       },
       {
        "text": "What is the Sunwheel?",
-       "reply": "The great stone in the sanctum. It counts days and years, but the priests say it counts worlds too. Turned the right way, it opens a door to another place, or another time. Long ago it was broken, and eight shards were lost. Until today they were all asleep.",
+       "reply": "The great stone in the sanctum. It counts days and years, but the priests say it counts worlds too. Turned the right way, it opens a door to another place, or another time. Until today, it had been asleep for a hundred years.",
        "jump": "ask"
       },
       {
@@ -10260,7 +10257,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "I went out. I took the Weaver. Linden came too. That's all of it.",
+     "text": "I went out. I took the Weaver. The others came because I asked. Blame me.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -10300,7 +10297,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "And the stranger walks where it pleases, the day after it fell out of the sky. It cannot wander unwatched, Balam.",
+     "text": "And the stranger walks where it pleases, the day after it stepped out of the wheel. It cannot wander unwatched, Balam.",
      "choices": [],
      "name": "Yaotl",
      "emotion": "angry"
@@ -10423,6 +10420,20 @@
      "choices": []
     },
     {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam holds the arrowhead out to his son.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "Balam",
+     "text": "Keep it. Show it to anyone who might know where it was made.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
      "kind": "Say",
      "speaker": "",
      "text": "The city needs calming, and you need to learn it. Help where you're needed. Take the Weaver with you. And come back before dark.",
@@ -10492,7 +10503,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "My father sent us to help. I'm speaking for the Weaver.",
+     "text": "My father sent us to help. All of us, the Weaver too.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -10501,7 +10512,7 @@
     {
      "kind": "Say",
      "speaker": "corin",
-     "text": "The Weaver can carry a basket? Good. I'm out of feverleaf and marigold. They grow on the herb plots past the chinampas.",
+     "text": "The Weaver can carry a basket? Good. I'm out of feverleaf and marigold. They grow on the herb plots out by the west causeway.",
      "choices": [],
      "emotion": "serious"
     },
@@ -11294,6 +11305,12 @@
      "emotion": "sad"
     },
     {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "And Bram came by at first light. He says if you're not home by the festival, he's coming after you. He's bringing the Pit.",
+     "choices": []
+    },
+    {
      "kind": "Narrate",
      "speaker": "",
      "text": "Hector checks every strap twice. Reyn stands on the bottom step, looking east across the water.",
@@ -11827,11 +11844,20 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "Coyotes from the hills. But look at the big ones. Steel, head to foot. Nobody in this land makes armour like that. Same as the arrowhead.",
+     "text": "They came back for the rest. Coyotes from the hills. But look at the big ones. Steel, head to foot. Nobody in this land makes armour like that. Same as the arrowhead.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
      "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "I've seen steel like that once. In a port town, on a ship that flew nobody's flag.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
     },
     {
      "kind": "Say",
@@ -11840,15 +11866,13 @@
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
-     "at": "right"
+     "at": "centerleft"
     },
     {
      "kind": "Say",
      "speaker": "hildergrant",
      "text": "Thirty, with the ones in the granary. I'd bet on thirty-two.",
-     "choices": [],
-     "enter": "fade",
-     "at": "centerleft"
+     "choices": []
     },
     {
      "kind": "Say",
@@ -11861,8 +11885,17 @@
     },
     {
      "kind": "Say",
+     "speaker": "pip",
+     "text": "And look at the beasts. They're bleeding where the goads hit them. They don't even want to be here.",
+     "choices": [],
+     "emotion": "sad",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
      "speaker": "hector",
-     "text": "Young lord, we're five. Six.",
+     "text": "Young lord, we're six. Seven.",
      "choices": [],
      "emotion": "serious"
     },
@@ -11875,7 +11908,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Five and a half.",
+     "text": "Six and a half.",
      "choices": [],
      "emotion": "serious"
     },
@@ -11884,9 +11917,7 @@
      "speaker": "pip",
      "text": "I heard that.",
      "choices": [],
-     "emotion": "angry",
-     "enter": "fade",
-     "at": "center"
+     "emotion": "angry"
     },
     {
      "kind": "Narrate",
@@ -12371,7 +12402,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Grey morning, rain on the wind. The knight's trail climbs out of the village, and the raiders are waiting for whoever follows it.",
+     "text": "Tezca has hardly spoken since the village. On the climb he asks the Weaver, quietly, whether a promise can be only a price. Grey morning, rain on the wind. The knight's trail climbs out of the village, and the raiders are waiting for whoever follows it.",
      "choices": []
     }
    ]
@@ -12387,6 +12418,79 @@
      "kind": "Narrate",
      "speaker": "",
      "text": "Pine and cold stone. In Tetzcatlan's hills the raiders make their last stand before the trail tips down toward the lake city.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_2-16_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Tetzcatlan Below",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The last raider flees downhill. Below the pines a lake opens out, grey under the rain, and on it a city of white walls and dark towers: Tetzcatlan.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "The knight's tracks go straight down. To the gate.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Tetzcatlan. Cold lord, colder halls, best prices this side of the mountains. Smile when we go in. They charge extra for frowns.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "We go in under my father's name. Someone in there owes Chief Yaretzi an answer.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "And if they don't want to give one?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then we ask louder.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Can I do the asking?",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "No.",
      "choices": []
     }
    ]

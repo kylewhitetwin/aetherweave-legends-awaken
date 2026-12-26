@@ -51,6 +51,7 @@ stage("2-1", "Leaving at Dawn", 9, 0.95, [], "home",
           ("S", "ollin", "happy", "Dried fish. Maize cakes. Spare sandals. Two pairs of spare sandals. Master, you'll write?"),
           ("S", "tezca_prince", "embarrassed", "Ollin, nobody carries letters on a jungle road."),
           ("S", "ollin", "sad", "Then you'll come home and tell me. Every word."),
+          ("S", "ollin", None, "And Bram came by at first light. He says if you're not home by the festival, he's coming after you. He's bringing the Pit."),
           ("N", "Hector checks every strap twice. Reyn stands on the bottom step, looking east across the water."),
           ("S", "reyn", "serious", "The longer we stand here, the colder those tracks get."),
           ("S", "rowan", "happy", "Tracks don't get cold. Well. They get rained on."),
@@ -140,13 +141,15 @@ stage("2-11", "Smoke on the Jungle Road", 13, 1.05, [[CO, T, CO], [IB, CO, HD]],
       ("Smoke on the Jungle Road", "dusk", [
           ("N", "Smoke over the treetops. Then voices, and the crack of a goad on hide."),
           ("N", "From the ridge the crew look down on the village of Cuauhtla. Coyote raiders carry sacks out of the granary while their beasts circle the square, kept in line with long goads. Among them march foreign soldiers in iron, boars, rams and badgers, and three huge hounds in steel helmets and breastplates give the orders."),
-          ("S", "reyn", "serious", "Coyotes from the hills. But look at the big ones. Steel, head to foot. Nobody in this land makes armour like that. Same as the arrowhead."),
+          ("S", "reyn", "serious", "They came back for the rest. Coyotes from the hills. But look at the big ones. Steel, head to foot. Nobody in this land makes armour like that. Same as the arrowhead."),
+          ("S", "hildergrant", "serious", "I've seen steel like that once. In a port town, on a ship that flew nobody's flag."),
           ("S", "hector", "serious", "Twenty of them. At least."),
           ("S", "hildergrant", None, "Thirty, with the ones in the granary. I'd bet on thirty-two."),
           ("S", "tezca_prince", "angry", "They're taking the seed maize. That's next year's food."),
-          ("S", "hector", "serious", "Young lord, we're five. Six."),
+          ("S", "pip", "sad", "And look at the beasts. They're bleeding where the goads hit them. They don't even want to be here."),
+          ("S", "hector", "serious", "Young lord, we're six. Seven."),
           ("N", "He glances at Pip."),
-          ("S", "hector", "serious", "Five and a half."),
+          ("S", "hector", "serious", "Six and a half."),
           ("S", "pip", "angry", "I heard that."),
           ("N", "In the square a raider kicks over a basket. A small girl darts out to grab the spilled maize, and a beast swings its horns toward her."),
           ("S", "tezca_prince", "angry", "We're going."),
@@ -220,10 +223,20 @@ stage("2-14", "The White Knight", 14, 1.0, [], "",
       ]))
 
 stage("2-15", "Day Two, Rain Coming In", 15, 1.05, [[CO, IB, CO], [IR, HD, IG]], "",
-      card("2-15", "Day Two, Rain Coming In", "sky", "Grey morning, rain on the wind. The knight's trail climbs out of the village, and the raiders are waiting for whoever follows it."))
+      card("2-15", "Day Two, Rain Coming In", "sky", "Tezca has hardly spoken since the village. On the climb he asks the Weaver, quietly, whether a promise can be only a price. Grey morning, rain on the wind. The knight's trail climbs out of the village, and the raiders are waiting for whoever follows it."))
 
 stage("2-16", "The Hills of Tetzcatlan", 16, 1.1, [[CO, HD, IB], [IG, IR, HD], [HD, CP, CO]], "",
-      card("2-16", "The Hills of Tetzcatlan", "dusk", "Pine and cold stone. In Tetzcatlan's hills the raiders make their last stand before the trail tips down toward the lake city."))
+      card("2-16", "The Hills of Tetzcatlan", "dusk", "Pine and cold stone. In Tetzcatlan's hills the raiders make their last stand before the trail tips down toward the lake city."),
+      ("Tetzcatlan Below", "dusk", [
+          ("N", "The last raider flees downhill. Below the pines a lake opens out, grey under the rain, and on it a city of white walls and dark towers: Tetzcatlan."),
+          ("S", "reyn", "serious", "The knight's tracks go straight down. To the gate."),
+          ("S", "hildergrant", "happy", "Tetzcatlan. Cold lord, colder halls, best prices this side of the mountains. Smile when we go in. They charge extra for frowns."),
+          ("S", "tezca_prince", "serious", "We go in under my father's name. Someone in there owes Chief Yaretzi an answer."),
+          ("S", "hector", "serious", "And if they don't want to give one?"),
+          ("S", "tezca_prince", "angry", "Then we ask louder."),
+          ("S", "pip", "happy", "Can I do the asking?"),
+          ("S", "hector", None, "No."),
+      ]))
 
 
 def main():
