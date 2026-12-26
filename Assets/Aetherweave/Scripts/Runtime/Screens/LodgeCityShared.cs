@@ -20,8 +20,10 @@ namespace Aetherweave
         }
 
         /// <summary>A line of an invitation scene: who says it (empty for narration), his face, which answer it follows
-        /// (0 always, 1 or 2 only after that answer), and the two answers when the line asks you to choose.</summary>
-        public class SceneLine { public string who, text; public Emotion mood; public int branch; public string[] options; }
+        /// (0 always, 1 or 2 only after that answer), and the two answers when the line asks you to choose. guest: someone other
+        /// than the scene's hero says it: who is that hero's id (empty for someone who isn't a hero), name the name to show
+        /// (GuestName), face from GuestFace. Narration has neither who nor name.</summary>
+        public class SceneLine { public string who, text, name; public Emotion mood; public int branch; public string[] options; public bool guest; }
 
         /// <summary>One outing a hero offers: shut when why isn't empty ("(bond 5)", "(after dark)"...).</summary>
         public class InviteOption { public string outing, name, place, why; public bool seen; public List<SceneLine> lines; }
@@ -41,16 +43,46 @@ namespace Aetherweave
             {
                 if (!scenes.ContainsKey(o.id)) continue;
                 if ((o.id == "bath" || o.id == "room" || o.place == "The Great Bathhouse" || o.place == "Your Room") && IsYounger(c.id)) continue;
+                if (OutingHidden(o.id)) continue;
                 string need = StoryNeed(c.id, o.id);
                 string why = need != null && !Game.Save.cleared.Contains(need) ? "(" + NeedLabel(need) + ")"
                     : bond < o.bondNeeded ? "(bond " + o.bondNeeded + ")" : o.nightOnly && !night ? "(after dark)" : o.dayOnly && night ? "(in daylight)" : o.dawnOnly && !dawn ? "(at dawn)" : "";
                 var lines = scenes[o.id];
                 if (o.id == "bram_yard") { HangLine[] v; if (scenes.TryGetValue("bram_yard#" + SceneChoice("bram", "room"), out v)) lines = v; }
                 var opt = new InviteOption { outing = o.id, name = o.name, place = o.place, why = why, seen = SceneSeen(c.id, o.id), lines = new List<SceneLine>() };
-                foreach (var l in lines) opt.lines.Add(new SceneLine { who = l.who, text = l.text, mood = l.mood, branch = l.branch, options = l.options });
+                bool feast = FeastDone;
+                foreach (var l in lines)
+                {
+                    if (l.feast && !feast) continue;   // "F>" lines wait for the Tlaxcatlan feast
+                    opt.lines.Add(new SceneLine { who = l.who, text = l.text, mood = l.mood, branch = l.branch, options = l.options, guest = l.guest, name = l.guest ? GuestName(l.who, l.name) : null });
+                }
                 list.Add(opt);
             }
             return list;
+        }
+
+        /// <summary>The name a guest of a scene shows: a non-hero's own name, else the hero's short name (griff shows Nsaku),
+        /// else his id when the game doesn't have him.</summary>
+        public static string GuestName(string heroId, string name)
+        {
+            if (!string.IsNullOrEmpty(name)) return name;
+            var c = !string.IsNullOrEmpty(heroId) && Game.DB != null ? Game.DB.Character(heroId) : null;
+            return c != null ? c.ShortName : heroId ?? "";
+        }
+
+        /// <summary>A guest's face for the talk box: a hero's expression (else his portrait), owned or not; for someone who isn't a
+        /// hero, their bust in Resources/Story/Cast (&lt;name&gt;_&lt;emotion&gt;.png, as in story scenes: "Bram's Ma" is brams_ma).
+        /// Null when there's none: the line shows with no face.</summary>
+        public static Sprite GuestFace(string heroId, string name, Emotion mood)
+        {
+            if (!string.IsNullOrEmpty(heroId))
+            {
+                var c = Game.DB != null ? Game.DB.Character(heroId) : null;
+                if (c == null) return null;
+                var own = Game.Owned(c.id);
+                return c.Expression(mood) ?? c.GetPortrait(own != null ? own.costume : 0);
+            }
+            return string.IsNullOrEmpty(name) ? null : StoryPlayer.NpcArt(StoryPlayer.NpcKey(name), mood, false);
         }
 
         // ---------- scenes watched (owner, 25 Dec): a tick on outings you've seen, and "Scenes watched" in the Lodge panel ----------
@@ -85,6 +117,7 @@ namespace Aetherweave
             {
                 if (!scenes.ContainsKey(o.id)) continue;
                 if ((o.id == "bath" || o.id == "room" || o.place == "The Great Bathhouse" || o.place == "Your Room") && IsYounger(heroId)) continue;
+                if (OutingHidden(o.id) && !SceneSeen(heroId, o.id)) continue;   // a follow-up not opened yet (one already watched stays listed)
                 list.Add(new SceneEntry { outing = o.id, name = o.name, place = o.place, seen = SceneSeen(heroId, o.id) });
             }
             return list;

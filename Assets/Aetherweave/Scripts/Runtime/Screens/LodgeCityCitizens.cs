@@ -281,7 +281,7 @@ namespace Aetherweave
             if (w == null) return;
             talkCitizen = w; w.talking = true;
             moveFinger = -1; lookFinger = -1; HideStick(); mouseLooking = false;
-            speaking = null;
+            speaking = null; speakingC = null;
             ShowSpeakerFrame(true);
             nameText.text = (w.title ?? w.type.name).ToUpperInvariant();
             emblemL.enabled = emblemR.enabled = false;

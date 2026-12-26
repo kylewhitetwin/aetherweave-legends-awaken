@@ -725,10 +725,11 @@ namespace Aetherweave
             {
                 var l = o.lines[i];
                 if (l.branch != 0 && l.branch != branch) continue;   // the lines for the answer you didn't pick
-                bool narration = string.IsNullOrEmpty(l.who);
-                sceneName.text = narration ? "" : a.c.ShortName.ToUpperInvariant();
+                bool narration = string.IsNullOrEmpty(l.who) && string.IsNullOrEmpty(l.name);
+                // a guest (another hero, or someone who isn't one, like Bram's Ma): his name, and his face when there is one
+                sceneName.text = narration ? "" : (l.guest ? l.name ?? "" : a.c.ShortName).ToUpperInvariant();
                 sceneText.fontStyle = narration ? FontStyle.Italic : FontStyle.Normal;
-                var face = narration ? UI.SunMedallion : (a.c.Expression(l.mood) ?? pic);
+                var face = narration ? UI.SunMedallion : l.guest ? LodgeCityScreen.GuestFace(l.who, l.name, l.mood) : (a.c.Expression(l.mood) ?? pic);
                 sceneFace.enabled = face != null;
                 if (face != null) { sceneFace.texture = face.texture; SetUv(sceneFace, face); }
                 yield return TypeLine(l.text);

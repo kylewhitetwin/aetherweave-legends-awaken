@@ -6,7 +6,10 @@ namespace Aetherweave
     /// The invitation scenes. DRAFTS until the owner has gone over each hero's scenes with Claude and approved them:
     /// only heroes listed in ApprovedHeroes can be invited. Batch 1 (Tezca, Toma, Kael) approved 20 Dec 2026.
     /// Each line: "~" narration, "?question|answer|answer" a choice, else a mood letter and a colon, then his words.
-    /// A line starting "1>" or "2>" plays only after that answer to the scene's choice.
+    /// A line starting "1>" or "2>" plays only after that answer to the scene's choice; "F>" only once the Tlaxcatlan feast
+    /// (TlaxcatlanFeast) is cleared (the markers combine: "1>F>..."). "@hector|S:..." is a line someone other than the scene's
+    /// hero says: a hero id (his name and face, owned or not) or the name of someone who isn't a hero ("@Bram's Ma|S:...": the
+    /// name, and a face only once their art is in Resources/Story/Cast).
     /// Moods:
     /// H happy, N neutral, E embarrassed, S serious, U surprised, A angry, C confused, D sad.
     /// </summary>
@@ -54,15 +57,36 @@ namespace Aetherweave
             {
                 var l = lines[i];
                 int branch = 0;
-                if (l.Length > 2 && (l[0] == '1' || l[0] == '2') && l[1] == '>') { branch = l[0] - '0'; l = l.Substring(2); }
+                bool feast = false;
+                // markers in front, in any order: "1>" / "2>" (after that answer), "F>" (only once the Tlaxcatlan feast is cleared)
+                for (;;)
+                {
+                    if (l.Length > 2 && (l[0] == '1' || l[0] == '2') && l[1] == '>') { branch = l[0] - '0'; l = l.Substring(2); continue; }
+                    if (l.StartsWith("F>")) { feast = true; l = l.Substring(2); continue; }
+                    break;
+                }
+                // "@speaker|": someone other than the scene's hero says the line. A hero id (all lower case: hector, pip, griff...)
+                // shows his name and face; anything else is the name of someone who isn't a hero ("Ayotl", "Bram's Ma")
+                string speaker = who, name = null; bool guest = false;
+                if (l.StartsWith("@"))
+                {
+                    int bar = l.IndexOf('|');
+                    var tok = bar > 1 ? l.Substring(1, bar - 1).Trim() : "";
+                    l = bar >= 0 ? l.Substring(bar + 1) : l.Substring(1);
+                    if (tok != "")
+                    {
+                        guest = true;
+                        if (tok == tok.ToLowerInvariant() && tok.IndexOf(' ') < 0) speaker = tok; else { speaker = ""; name = tok; }
+                    }
+                }
                 if (l.StartsWith("?"))
                 {
                     // a choice: "?question|first answer|second answer"
                     var parts = l.Substring(1).Split('|');
-                    list[i] = new HangLine("", Emotion.Neutral, parts[0].Trim()) { options = new[] { parts[1].Trim(), parts[2].Trim() }, branch = branch };
+                    list[i] = new HangLine("", Emotion.Neutral, parts[0].Trim()) { options = new[] { parts[1].Trim(), parts[2].Trim() }, branch = branch, feast = feast };
                     continue;
                 }
-                if (l.StartsWith("~")) { list[i] = new HangLine("", Emotion.Neutral, l.Substring(1).Trim()) { branch = branch }; continue; }
+                if (l.StartsWith("~")) { list[i] = new HangLine("", Emotion.Neutral, l.Substring(1).Trim()) { branch = branch, feast = feast }; continue; }
                 Emotion m = Emotion.Neutral;
                 switch (l[0])
                 {
@@ -74,7 +98,7 @@ namespace Aetherweave
                     case 'C': m = Emotion.Confused; break;
                     case 'D': m = Emotion.Sad; break;
                 }
-                list[i] = new HangLine(who, m, l.Substring(2).Trim()) { branch = branch };
+                list[i] = new HangLine(speaker, m, l.Substring(2).Trim()) { branch = branch, feast = feast, guest = guest, name = name };
             }
             return list;
         }
@@ -2608,24 +2632,38 @@ namespace Aetherweave
                     "~He looks over at you, half sheepish.",
                     "E:Now you know. Don't go telling Durgan. He'd go easy on me, and that'd be worse than losing.",
                     "H:Feels good, though. Saying it. Like taking off a heavy belt.") },
+                // owner-approved 26 Dec (room scene expanded: Ayotl, why he started, the truth about Pip, Ma's visit in full); its choice opens bram_bout (1) or bram_belts (2)
                 { "room", Sc("bram",
                     "~Bram ducks under your doorframe and still clips it with his head.",
                     "H:Ow. Your room's built for normal people.",
                     "~He drops onto your floor, cross-legged, and pulls a crumpled, official-looking scroll out of his belt.",
-                    "N:The Pit sent this. Fourth summer. Title bout. Against a challenger from the coast they call the Tidebreaker. Nobody's ever beaten him either.",
+                    "N:The Pit sent this. Fourth summer. Title bout. Against a challenger from the coast they call the Tidebreaker.",
+                    "S:Ayotl. Snapping turtle, out of Chalchapan harbour. Fights on the docks for the sailors. Thirty fights. Nobody's ever beaten him either.",
+                    "D:I know him. My first title fight, my first summer, was against his little brother. I won. Broke his jaw. Didn't mean to. He never fought again.",
+                    "S:Ayotl's been working his way up the coast road ever since. One harbour ring at a time. He's not after the belt. He's after me.",
                     "H:Undefeated against undefeated. Biggest fight the Pit's had in twenty years. The whole city'll come.",
                     "~But he isn't grinning. He's rubbing his left shoulder, the way he did in the bathhouse when he thought you weren't looking.",
-                    "S:You know about this. You're the only one who does. It's worse. Since the market. Since the beasts. I can't lift my arm past here some mornings.",
-                    "S:The Tidebreaker fights left-handed. He'll find it in the first round. Everybody will see.",
+                    "S:You know about this. You're the only one who does. The Pit gave it to me, second summer. The market made it worse.",
+                    "S:The day the beasts came. That tapir was going straight at Pip. I got in the way. Felt something tear. Kept fighting.",
+                    "D:Pip can't know. He'd think it was his fault, and he'd carry it around like a stone. He's twelve. He doesn't get to carry stones.",
+                    "S:Some mornings I can't lift my arm past here. And Ayotl fights left-handed. He'll find it in the first round. Everybody will see.",
+                    "~He goes quiet. Then, unexpectedly, he laughs.",
+                    "H:You know why I started? In the Pit? Everyone thinks it was for the crowd.",
+                    "D:I was nine. The lake flooded and took Ma's island. Squash, beans, the hut, everything. We slept in a neighbour's canoe for a month.",
+                    "N:The Pit paid hatchlings three cacao beans a fight. Win or lose. So I fought. Every night. Lost most of them, at first.",
+                    "H:Every bean went in Ma's jar. We rebuilt that island one basket of mud at a time. The third island, the one with the good squash? I paid for it with my face.",
+                    "D:She's never forgiven the Pit for it. That's why she won't watch. Not because she thinks I'll lose. Because she remembers why I started.",
                     "N:Ma came by yesterday. First time she's ever come to the palace. She'd heard about the bout.",
-                    "D:She said, \"If it's your last one, I'll come and watch.\" Ma's never watched. Not once. Not in three summers.",
+                    "H:She brought squash. Bruised ones, like when I was little. Walked the whole causeway with the basket on her head.",
+                    "D:She sat right where you're sitting. Didn't say anything for ages. Just looked at my arm. I think she knows. Ma always knows.",
+                    "D:Then she said, \"If it's your last one, I'll come and watch.\" Ma's never watched. Not once. Not since I was nine.",
                     "~He turns the scroll over and over in his big hands.",
                     "N:So here it is. I fight, and maybe I lose in front of the whole city, in front of Ma, the first time she ever watches. Or I hang up the gauntlets. Undefeated forever. And she never sees me fight at all.",
                     "S:Three summers I never asked anyone what to do. Punch first, ask questions while they're down. That was me.",
                     "N:I'm asking you, Weaver. You've seen me fight beasts. You've seen me lie about my shoulder. What do I do?",
                     "?What should Bram do about the title bout?|Fight one last time|Retire undefeated",
                     "1>U:Fight. ...Yeah. Yeah. One last time. With Ma in the stands.",
-                    "1>S:And I'll tell her about the shoulder first. Before. So if I lose, she knows it wasn't for want of trying. She knows the truth.",
+                    "1>S:And I'll tell her about the shoulder first. Before. So if I lose, she knows it wasn't for want of trying.",
                     "1>H:You'll be in my corner, right? Every fighter needs someone in his corner. Three summers I never had one. I'm having one now.",
                     "1>H:Win or lose, it's the last time. Then I'm all yours. Full-time city defender. With one good arm and one decent arm.",
                     "2>U:Retire. ...Undefeated.",
@@ -2633,9 +2671,74 @@ namespace Aetherweave
                     "2>N:Ma never wanted to watch me get hit. Maybe she's right. Maybe I've got better things to do with these fists now. Like standing in front of the market. In front of you.",
                     "2>H:I'll tell her tomorrow. She'll cry. Then she'll feed me. That's how Ma does feelings.",
                     "2>S:And the belts... she can stop polishing them. I'll hang them in the tavern. Nsaku's been asking for years.",
+                    "2>H:Ayotl won't like it. Tell him he can have the Pit. He can't have me.",
                     "~He lies back on your floor, staring at the ceiling, arms behind his head.",
                     "E:That's a lot of feelings for an alligator. We're supposed to be cold-blooded.",
-                    "H:Three summers undefeated. Wanna make it four with me? Partners. Nobody beats that team.") },
+                    "H:Three summers undefeated, and one Weaver in my corner. Nobody beats that team.") },
+                // owner-approved 26 Dec: after "Fight one last time". He loses; Ma is proud anyway. "F>" lines (Durgan) wait for the Tlaxcatlan feast
+                { "bram_bout", Sc("bram",
+                    "~The Pit is a ring of packed earth sunk below the market, and tonight every step around it is full. Torches. Drums. Somebody is selling roasted maize to people standing on other people.",
+                    "~Bram is in the corner, wrapping his fists. His left hand shakes a little. He wraps it tighter.",
+                    "@hector|H:Getting hit in the face for money, in front of the whole city. You've really outdone yourself this time, Bram.",
+                    "U:You came!",
+                    "@hector|E:Someone has to carry you home.",
+                    "~High on the top step, Pip is standing on a bench, waving with both arms.",
+                    "@pip|H:BRAM! BRAM! I MADE A SIGN!",
+                    "~The sign says BRAM in letters taller than Pip. The M is backwards.",
+                    "H:...He spelled it right. Mostly.",
+                    "F>~Durgan shoulders through the crowd and drops onto the corner stool beside you, beard bristling.",
+                    "F>@durgan|S:Nobody beats him but me. I'm here to make sure of it.",
+                    "F>U:You're in my corner?",
+                    "F>@durgan|A:I'm in the WEAVER'S corner. Your corner is just where the Weaver happens to be standing.",
+                    "~Then the crowd goes quiet. On the far side, the Tidebreaker steps down into the ring: a snapping turtle, shell scarred white, left fist wrapped in old rope.",
+                    "~Bram doesn't look at him. He's looking at the back row. A small, stooped figure in a plain shawl, sitting very straight, a basket on her knees.",
+                    "U:She came.",
+                    "~The drum. The fight.",
+                    "~It's a good fight. For two rounds it's the best fight anybody in the Pit has ever seen. Bram is faster than something that size has any right to be, and the whole crowd is on its feet.",
+                    "~In the third round, Ayotl finds the shoulder.",
+                    "~You see it happen. One hook, low and from the left, and Bram's guard drops and doesn't come back up. He keeps fighting with one arm. He keeps fighting for a long time.",
+                    "~Then he's on the ground, and the drum stops.",
+                    "~The Pit is silent. Ayotl stands over him a moment, breathing hard. Then he holds out his hand.",
+                    "@Ayotl|S:For my brother. ...And for the best fight of my life.",
+                    "~Bram takes the hand, and gets up. That's the whole secret.",
+                    "~Before anyone moves, there's a sound from the back row. Bram's Ma is climbing down the steps, one at a time, basket and all. The crowd parts for her.",
+                    "~She walks into the ring, sets down the basket, and takes her son's face in both hands.",
+                    "@Bram's Ma|A:Nineteen years you hid that arm from me. Stupid boy.",
+                    "@Bram's Ma|S:You got back up. You always got back up. I never needed to watch to know that.",
+                    "~She hands him a squash. A bruised one.",
+                    "D:...I lost, Ma.",
+                    "@Bram's Ma|H:I saw. I'm proud of you anyway. Eat your squash.",
+                    "~Later, in the corner, Bram sits with the squash in his lap and his arm in a sling, grinning so wide it looks like it hurts.",
+                    "H:First loss in three summers. In front of the whole city. In front of Ma.",
+                    "H:Best night of my life, Weaver. Don't tell anyone. ...Actually, tell everyone.",
+                    "@pip|H:BRAM! You were AMAZING! You lost so GOOD!",
+                    "H:Thanks, Pip. ...Your M's backwards.") },
+                // owner-approved 26 Dec: after "Retire undefeated". The belts go up over Nsaku's bar. "F>" lines (Durgan) wait for the feast
+                { "bram_belts", Sc("bram",
+                    "~The tavern is packed. Nsaku has cleared the wall behind the bar and is standing on a stool with a hammer and a mouthful of pegs.",
+                    "@griff|S:Left a bit? Right? Bram, I'm not asking twice.",
+                    "~Bram holds up the belts one by one. Three summers. Three belts, each a little more battered than the last.",
+                    "H:First summer. Second summer. That one's got a tooth in it. Not mine.",
+                    "~Nsaku hammers the last peg and steps down. The belts hang in a row over the bar, catching the lamplight.",
+                    "@griff|H:There. Now everybody who drinks here drinks under the champion. Prices just went up.",
+                    "@hector|H:Undefeated and retired. You're going to be unbearable for the rest of your life.",
+                    "H:I was unbearable before.",
+                    "@hector|S:True. ...It suits you, Bram. Stopping.",
+                    "~Pip is sitting on the bar, which he isn't allowed to do, swinging his legs.",
+                    "@pip|U:Can I touch them? I'm touching them. Bram, they're so HEAVY! How did you wear these AND punch?",
+                    "H:Practice. And snacks.",
+                    "F>~Durgan is grinning.",
+                    "F>@durgan|H:Retired? Before I could beat you? Coward. I'll have to beat you at arm-wrestling instead. Every week. Forever.",
+                    "F>H:Every week. Forever. Deal.",
+                    "~Then the door opens and the whole tavern goes quiet, because Bram's Ma has walked in behind a pot so big it takes two farmers to carry it.",
+                    "@Bram's Ma|S:Squash stew. For everyone. Nobody's paying. Sit down.",
+                    "~Nobody argues. Bram looks at his Ma, then up at the belts, then back at his Ma.",
+                    "U:You came into a tavern, Ma.",
+                    "@Bram's Ma|H:I came to see my son stop getting hit. Worth the walk.",
+                    "~Later, when the stew's gone and the drums have started, Bram drops onto the bench beside you, belly full, eyes damp.",
+                    "N:Ayotl sent word. Says I'm a coward. Says he'll wait.",
+                    "S:Let him wait. I've got a city to stand in front of. And a corner-man who told me to stop.",
+                    "H:Best call anybody ever made for me, Weaver. Thanks.") },
             };
 
             d["hector"] = new Dictionary<string, HangLine[]>

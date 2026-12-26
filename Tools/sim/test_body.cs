@@ -1084,4 +1084,28 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(SB.beyondTitle && BeyondShop.AllLit(),"Beyond: heroes from banners light the pins and give the title too");
   db.stages.Clear(); db.stages.AddRange(stKeep); SB.cleared.Clear(); SB.cleared.AddRange(clKeep); SB.beyondThreads=thKeep; SB.beyondPaid.Clear(); SB.beyondPaid.AddRange(paidKeep); SB.beyondBackPay=bpKeep;
   SB.beyondBought.Clear(); SB.beyondBought.AddRange(boughtKeep); SB.beyondTitle=tiKeep; SB.heroes.Clear(); SB.heroes.AddRange(heroKeep); SB.weapons.Clear(); SB.weapons.AddRange(wpKeep); SB.title=titleKeep; }
+// the Lodge's invitation scenes (26 Dec): guest speakers ("@hector|", "@Bram's Ma|"), "F>" feast lines, Bram's follow-up outings
+{ var SL=Game.Save; var seenKeep=SL.seenScenes==null?null:new List<string>(SL.seenScenes); var chKeep=SL.sceneChoices==null?null:new List<string>(SL.sceneChoices); var clKeep2=new List<string>(SL.cleared);
+  if(Game.Owned("bram")==null) Game.AddHero("bram"); Game.Owned("bram").bond=5;
+  Func<string,LodgeCityScreen.InviteOption> Opt=id=>LodgeCityScreen.InviteOptions("bram").Find(o=>o.outing==id);
+  SL.seenScenes=new List<string>(); SL.sceneChoices=new List<string>(); SL.cleared.Remove(LodgeCityScreen.TlaxcatlanFeast);
+  Check(Opt("room")!=null && Opt("bram_bout")==null && Opt("bram_belts")==null && !LodgeCityScreen.AllScenes("bram").Exists(e=>e.outing=="bram_bout"||e.outing=="bram_belts"),"Lodge: Bram's bout and belts are hidden before his room scene");
+  var room=Opt("room"); Check(room.lines[0].text.StartsWith("Bram ducks under your doorframe") && room.lines.Exists(l=>l.branch==1 && l.text=="And I'll tell her about the shoulder first. Before. So if I lose, she knows it wasn't for want of trying.") && room.lines[room.lines.Count-1].text=="Three summers undefeated, and one Weaver in my corner. Nobody beats that team.","Lodge: Bram's new room scene is in ("+room.lines.Count+" lines)");
+  LodgeCityScreen.SaveSceneChoice("bram","room",1,1);
+  Check(Opt("bram_bout")==null,"Lodge: the bout stays hidden until the room scene is watched to the end");
+  LodgeCityScreen.MarkSceneSeen("bram","room");
+  var bout=Opt("bram_bout"); Check(bout!=null && Opt("bram_belts")==null && bout.place=="The Pit" && LodgeCityScreen.AllScenes("bram").Exists(e=>e.outing=="bram_bout"),"Lodge: Fight opens the title bout, not the belts");
+  Check(Opt("bram_yard").lines.Exists(l=>l.text.Contains("fights left-handed. So from now on")),"Lodge: Bram's yard still follows the room choice (#1)");
+  var hec=bout.lines.Find(l=>l.guest && l.who=="hector"); var ayo=bout.lines.Find(l=>l.guest && l.name=="Ayotl"); var ma=bout.lines.Find(l=>l.guest && l.name=="Bram's Ma");
+  Check(hec!=null && hec.name==CH["hector"].ShortName && hec.mood==Emotion.Happy && ayo!=null && ayo.who=="" && ma!=null && ma.text.StartsWith("Nineteen years"),"Lodge: guest lines keep their speaker (Hector, Ayotl, Bram's Ma)");
+  Check(bout.lines.Exists(l=>l.text=="She came." && !l.guest && l.who=="bram") && bout.lines.Exists(l=>l.guest==false && string.IsNullOrEmpty(l.who) && l.text.StartsWith("The Pit is a ring")),"Lodge: Bram's own lines and narration are unchanged by the guest prefix");
+  Check(!bout.lines.Exists(l=>l.who=="durgan" || l.text.StartsWith("Durgan shoulders") || l.text=="You're in my corner?"),"Lodge: Durgan's F> lines are skipped before the Tlaxcatlan feast");
+  SL.cleared.Add(LodgeCityScreen.TlaxcatlanFeast); bout=Opt("bram_bout");
+  Check(bout.lines.FindAll(l=>l.who=="durgan").Count==2 && bout.lines.Find(l=>l.who=="durgan").name==CH["durgan"].ShortName && bout.lines.Exists(l=>l.text=="You're in my corner?"),"Lodge: after the feast Durgan is in Bram's corner");
+  LodgeCityScreen.SaveSceneChoice("bram","room",1,2);
+  var belts=Opt("bram_belts"); Check(belts!=null && Opt("bram_bout")==null && belts.place=="The Tavern","Lodge: Retire opens the belts instead");
+  var nk=belts.lines.Find(l=>l.who=="griff"); int gi=belts.lines.FindIndex(l=>l.text=="Durgan is grinning.");
+  Check(nk!=null && nk.name=="Nsaku" && LodgeCityScreen.GuestName("griff",null)=="Nsaku" && gi>=0 && belts.lines[gi+1].who=="durgan","Lodge: Nsaku speaks as Nsaku, Durgan's grin comes right before his line");
+  Check(LodgeCityScreen.GuestName("","Bram's Ma")=="Bram's Ma" && LodgeCityScreen.GuestFace("","Bram's Ma",Emotion.Happy)==null,"Lodge: Bram's Ma has her name and no face until Muse's art");
+  SL.seenScenes=seenKeep; SL.sceneChoices=chKeep; SL.cleared.Clear(); SL.cleared.AddRange(clKeep2); }
 Console.WriteLine(fails==0?"ALL PASS":fails+" FAILED");

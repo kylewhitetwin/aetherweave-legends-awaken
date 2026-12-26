@@ -686,7 +686,7 @@ namespace Aetherweave
 
         /// <summary>The Resources/Story/Cast file key for a named person: lower case, spaces to underscores, apostrophes dropped
         /// (K'inich -> kinich). A few people use art filed under another name (Atlaco wears the old Coralgate lord set).</summary>
-        static string NpcKey(string name)
+        internal static string NpcKey(string name)
         {
             if (string.IsNullOrEmpty(name)) return null;
             string k = name.Trim().ToLowerInvariant().Replace(' ', '_').Replace("'", "").Replace("\u2019", "");
@@ -710,7 +710,7 @@ namespace Aetherweave
 
         /// <summary>Art for a named person who is not a hero (Itzel, Balam...): Resources/Story/Cast/&lt;name&gt;_full.png stands on
         /// stage; &lt;name&gt;_&lt;emotion&gt;.png (or &lt;name&gt;_neutral.png) is their bust. Null when there is none yet.</summary>
-        static Sprite NpcArt(string key, Emotion e, bool stageArt)
+        internal static Sprite NpcArt(string key, Emotion e, bool stageArt)
         {
             if (key == null) return null;
             Sprite s = null;

@@ -1928,7 +1928,13 @@ namespace Aetherweave
 
         // ---------- hero hangouts: two or three heroes together, and a short scene when you walk up ----------
 
-        class HangLine { public string who, text; public Emotion mood; public int branch; public string[] options; public HangLine(string who, Emotion mood, string text) { this.who = who; this.mood = mood; this.text = text; } }   // branch: 0 always, 1/2 only after that answer; options: a choice
+        // branch: 0 always, 1/2 only after that answer; options: a choice. In an invitation scene: guest, a line someone other
+        // than the scene's hero says ("@hector|S:..."): who is that hero's id, or empty with name set for a person who isn't a
+        // hero ("@Bram's Ma|S:..."); feast, a line that plays only once the Tlaxcatlan feast is cleared ("F>...")
+        class HangLine { public string who, text, name; public Emotion mood; public int branch; public string[] options; public bool guest, feast; public HangLine(string who, Emotion mood, string text) { this.who = who; this.mood = mood; this.text = text; } }
+
+        /// <summary>True once the Tlaxcatlan feast (Bram and Durgan's first meeting) is cleared: "F>" scene lines play from then on.</summary>
+        static bool FeastDone { get { return Game.Save != null && Game.Save.cleared != null && Game.Save.cleared.Contains(TlaxcatlanFeast); } }
         class Hangout { public string id; public bool night; public string[] members; public Vector3[] at; public float[] face; public Vector3 centre; public HangLine[] lines; }
 
         // DRAFT lines, sent to the owner for approval (19 Dec); change them here
@@ -2014,13 +2020,16 @@ namespace Aetherweave
         void ShowSceneLine()
         {
             // lines for the answer you didn't pick are skipped
-            while (sceneIdx < scene.Count && scene[sceneIdx].branch != 0 && scene[sceneIdx].branch != sceneBranch) sceneIdx++;
+            // and lines that wait for the Tlaxcatlan feast, before it
+            while (sceneIdx < scene.Count && ((scene[sceneIdx].branch != 0 && scene[sceneIdx].branch != sceneBranch) || (scene[sceneIdx].feast && !FeastDone))) sceneIdx++;
             if (sceneIdx >= scene.Count) { EndTalk(); return; }
             var l = scene[sceneIdx];
             if (l.options != null) { Narrate(l.text); ShowChoice(l.options); return; }
-            if (string.IsNullOrEmpty(l.who)) { Narrate(l.text); return; }   // narration (invitation scenes)
+            if (string.IsNullOrEmpty(l.who) && string.IsNullOrEmpty(l.name)) { Narrate(l.text); return; }   // narration (invitation scenes)
+            // a guest in an invitation scene (another hero, or someone who isn't one): his name and face in the box, no standee
+            if (l.guest) { SayGuest(l.who, l.name, l.text, l.mood); return; }
             var who = Member(l.who);
-            if (who == null) { EndTalk(); return; }
+            if (who == null) { SayGuest(l.who, l.name, l.text, l.mood); return; }   // not in the city: the line still shows
             who.hop = 0.6f;
             SayAs(who, l.text, l.mood);
         }
@@ -3459,13 +3468,41 @@ namespace Aetherweave
         void SayAs(Standee who, string text, Emotion mood)
         {
             speaking = who;
+            speakingC = who.c;
             ShowSpeakerFrame(true);
             var c = who.c;
             nameText.text = c.ShortName.ToUpperInvariant();
             var es = Vn("vn_emblem_" + c.element.ToString().ToLowerInvariant());
             emblemL.sprite = es; emblemR.sprite = es;
             emblemL.enabled = emblemR.enabled = es != null;
-            var spr = c.Expression(mood) ?? c.GetPortrait(Game.Owned(c.id) != null ? Game.Owned(c.id).costume : 0);
+            ShowFace(c.Expression(mood) ?? c.GetPortrait(Game.Owned(c.id) != null ? Game.Owned(c.id).costume : 0));
+            if (typing != null) GameRoot.I.StopCoroutine(typing);
+            typing = GameRoot.I.StartCoroutine(Type(text));
+        }
+
+        /// <summary>A line from a guest of an invitation scene, who has no standee there: another hero (by id; owned or not, his
+        /// name, element and face when the game has him) or someone who isn't a hero (by name: the plain nameplate, and a face
+        /// only if their art is in Resources/Story/Cast, as in story scenes). The camera stays where it is.</summary>
+        void SayGuest(string heroId, string name, string text, Emotion mood)
+        {
+            speaking = null;
+            var c = !string.IsNullOrEmpty(heroId) && Game.DB != null ? Game.DB.Character(heroId) : null;
+            speakingC = c;
+            ShowSpeakerFrame(true);
+            nameText.text = GuestName(heroId, name).ToUpperInvariant();
+            var es = c != null ? Vn("vn_emblem_" + c.element.ToString().ToLowerInvariant()) : null;
+            emblemL.sprite = es; emblemR.sprite = es;
+            emblemL.enabled = emblemR.enabled = es != null;
+            ShowFace(GuestFace(heroId, name, mood));
+            if (typing != null) GameRoot.I.StopCoroutine(typing);
+            typing = GameRoot.I.StartCoroutine(Type(text));
+        }
+
+        CharacterData speakingC;   // whose voice the line's blips use (null: narration, townsfolk, people who aren't heroes)
+
+        /// <summary>The talk box's face: a square from the top of the picture, or none.</summary>
+        void ShowFace(Sprite spr)
+        {
             if (spr != null)
             {
                 face.texture = spr.texture;
@@ -3475,8 +3512,6 @@ namespace Aetherweave
                 else face.uvRect = new Rect(tr.x / tw, tr.y / th, tr.width / tw, tr.height / th);
             }
             face.enabled = spr != null;
-            if (typing != null) GameRoot.I.StopCoroutine(typing);
-            typing = GameRoot.I.StartCoroutine(Type(text));
         }
 
         IEnumerator Type(string text)
@@ -3484,12 +3519,13 @@ namespace Aetherweave
             lineDone = false;
             bodyText.text = "";
             // his recorded line when it is one; otherwise the text blips
-            bool voiced = speaking != null && Voice.Speak(speaking.c, text, VoiceMood.Talk);
+            var vc = speaking != null ? speaking.c : speakingC;
+            bool voiced = vc != null && Voice.Speak(vc, text, VoiceMood.Talk);
             for (int i = 1; i <= text.Length; i++)
             {
                 if (lineDone || (talkingTo == null && talkCitizen == null && scene == null)) break;
                 bodyText.text = text.Substring(0, i);
-                if (speaking != null && !voiced && i % 3 == 0 && AudioManager.I != null) AudioManager.I.Sfx("blip", speaking.c.voicePitch);
+                if (vc != null && !voiced && i % 3 == 0 && AudioManager.I != null) AudioManager.I.Sfx("blip", vc.voicePitch);
                 yield return new WaitForSecondsRealtime(0.024f);
             }
             if (bodyText != null) bodyText.text = text;

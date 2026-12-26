@@ -116,6 +116,10 @@ namespace Aetherweave
             // the last hour on the palace roof over the west wing with Kemmet (owner-approved 23 Dec, "Kemmet's bond scenes: draft for approval")
             new Outing { id = "kemmet_roof", name = "The last hour with Kemmet", place = "The Palace Roof", bondNeeded = 3, nightOnly = true, you = new Vector3(-15.0f, 12f, 27.0f), youFace = 160f, him = new Vector3(-13.6f, 12f, 27.8f), hisFace = 200f },
             new Outing { id = "pip_loft", name = "Bedtime at Pip's loft", place = "Pip's Loft", bondNeeded = 3, nightOnly = true, you = new Vector3(39.4f, LoftY, -36.2f), youFace = 235f, him = new Vector3(37.4f, LoftY, -37.2f), hisFace = 55f },
+            // Bram's follow-ups to his room scene's title-bout choice (owner-approved 26 Dec; hidden until then, see OutingHidden):
+            // the bout at the Pit, staged at the Great Ball Court's seats, and the belts going up over the tavern bar
+            new Outing { id = "bram_bout", name = "The title bout", place = "The Pit", bondNeeded = 5, nightOnly = true, you = new Vector3(39f, 0.03f, -80.6f), youFace = 180f, him = new Vector3(39f, 0.03f, -83.4f), hisFace = 0f },
+            new Outing { id = "bram_belts", name = "Hanging the belts", place = "The Tavern", bondNeeded = 5, nightOnly = true, you = new Vector3(37f, 0f, 15.0f), youFace = 0f, him = new Vector3(37f, 0f, 17.6f), hisFace = 180f },
             new Outing { id = "fav_tezca", name = "His favourite place", place = "The Sunwheel Ledge", bondNeeded = 5, you = new Vector3(-8.5f, TempleTop, -68.6f), youFace = 90f, him = new Vector3(-6.6f, TempleTop, -69.4f), hisFace = -90f },
             new Outing { id = "fav_rowan", name = "His favourite place", place = "The Garden at Night", bondNeeded = 5, nightOnly = true, you = new Vector3(-14f, 0f, 6.9f), youFace = 90f, him = new Vector3(-12f, 0f, 7.0f), hisFace = -90f },
             // Hector and Tzayul's favourite places, owner-approved 23 Dec ("Young heroes' bond-5 places: Hector and Tzayul")
@@ -123,6 +127,19 @@ namespace Aetherweave
             new Outing { id = "fav_tzayul", name = "His favourite place", place = "The Herald's Step", bondNeeded = 5, nightOnly = true, you = new Vector3(-0.9f, TempleTop, -67.6f), youFace = 20f, him = new Vector3(0.9f, TempleTop, -67.6f), hisFace = -20f },   // the top of the temple's grand stair, over the city
             new Outing { id = "fav_pip", name = "His favourite place", place = "The Tavern Roof", bondNeeded = 5, you = new Vector3(37f, 5.65f, 18f), youFace = 270f, him = new Vector3(38.6f, 5.65f, 19.2f), hisFace = -110f },
         };
+
+        /// <summary>Follow-up outings that aren't listed at all until a scene's answer opens them (owner, 26 Dec): Bram's title
+        /// bout after you tell him to fight in his room scene (choice 1), hanging his belts after you tell him to retire (choice 2).
+        /// The room scene must be watched to the end; watching it again with the other answer swaps which one is offered.</summary>
+        static bool OutingHidden(string outing)
+        {
+            switch (outing)
+            {
+                case "bram_bout": return !(SceneSeen("bram", "room") && SceneChoice("bram", "room") == 1);
+                case "bram_belts": return !(SceneSeen("bram", "room") && SceneChoice("bram", "room") == 2);
+            }
+            return false;
+        }
 
         /// <summary>A hero under 18 (Data/HeroAge.cs): never offered the bathhouse or your room, whatever scenes exist.</summary>
         static bool IsYounger(string id) { return HeroAge.IsMinor(id); }
@@ -189,6 +206,7 @@ namespace Aetherweave
                 {
                     if (scenes == null || !scenes.ContainsKey(o.id)) continue;
                     if ((o.id == "bath" || o.id == "room" || o.place == "The Great Bathhouse" || o.place == "Your Room") && IsYounger(c.id)) continue;
+                    if (OutingHidden(o.id)) continue;   // a follow-up outing a scene's choice hasn't opened yet
                     string need = StoryNeed(c.id, o.id);
                     string why = need != null && !Game.Save.cleared.Contains(need) ? "  (" + NeedLabel(need) + ")"
                         : bond < o.bondNeeded ? "  (bond " + o.bondNeeded + ")" : o.nightOnly && !night ? "  (after dark)" : o.dayOnly && night ? "  (in daylight)" : o.dawnOnly && tod != Tod.Dawn ? "  (at dawn)" : "";
@@ -365,7 +383,7 @@ namespace Aetherweave
         /// <summary>A narration line in the talk box: no name, no face.</summary>
         void Narrate(string text)
         {
-            speaking = null;
+            speaking = null; speakingC = null;
             ShowSpeakerFrame(false);
             nameText.text = "";
             emblemL.enabled = emblemR.enabled = false;
