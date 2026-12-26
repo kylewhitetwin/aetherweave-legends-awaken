@@ -162,10 +162,18 @@ namespace Aetherweave
             for (int c = 0; c < RegionAt.Length; c++) { roads[c] = new List<int>(); seas[c] = new List<int>(); }
             // the capital's loop: its own city stones first, then every chapter's homecomings in story order
             var homes = new List<int>();
+            Vector2 gate = Vector2.zero; bool gateSet = false;
             for (int i = 0; i < st.Count; i++)
             {
                 var s = st[i];
                 if (s == null || s.chapter < 0 || s.chapter >= RegionAt.Length) continue;
+                if (CityOf(s) != null)
+                {
+                    // the city's own map holds these: on the world map they share one stone at the city (the gate)
+                    if (!gateSet) { gate = SnapToLand(RoadStop(0, loopAt[0]++, StagesIn(0)), 0); gateSet = true; }
+                    places[i] = new Place { uv = gate, loop = 0 };
+                    continue;
+                }
                 if (s.AtHome) { homes.Add(i); continue; }
                 if (!overflow.Contains(i) && s.chapter > 0 && s.OnRoad) { roads[s.chapter].Add(i); continue; }
                 if (!overflow.Contains(i) && s.chapter > 0 && s.AtSea && Legs[s.chapter - 1].sea != null) { seas[s.chapter].Add(i); continue; }

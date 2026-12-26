@@ -118,14 +118,18 @@ namespace Aetherweave
         {
             // stones in each chapter's own loop: its city stages (plus every chapter's homecomings, in the capital's)
             for (int i = 0; i < stagesIn.Length; i++) stagesIn[i] = 0;
+            bool anyCity = false;
             foreach (var s0 in MapStages)
             {
                 if (s0 == null || s0.chapter < 0 || s0.chapter >= stagesIn.Length) continue;
+                if (CityOf(s0) != null) { anyCity = true; continue; }   // a city with its own map: one gate stone stands for all of them
                 if (s0.AtHome) stagesIn[0]++;
                 else if (s0.chapter == 0 || (!s0.OnRoad && !s0.AtSea)) stagesIn[s0.chapter]++;
             }
+            if (anyCity) stagesIn[0]++;
             BuildTravelRoads();
             BuildPlaces();
+            if (city != null) BuildCityPlaces();   // on a city's map, only its own stones, at their spots in the city
             for (int i = 0; i < chapterOpen.Length; i++) chapterOpen[i] = i == 0;
             var st = Game.DB.stages;
             for (int i = 0; i < st.Count; i++)

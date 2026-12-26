@@ -20,11 +20,14 @@ namespace Aetherweave
     public partial class CampaignMapScreen
     {
         const float World = 4f;                             // the world is this many parchments across and down
-        const float WorldW = MapW * World, WorldH = MapH * World;
+        // a city's own map (CampaignCityMap) is smaller: the same view works over its size instead
+        static float WorldW { get { return city != null ? city.w : MapW * World; } }
+        static float WorldH { get { return city != null ? city.h : MapH * World; } }
         const int TilesX = 8, TilesY = 5;
         const float FrameM = 0.55f;                         // the paper's margin round the map window (parchment units)
         const float FoldBand = 1.3f;                        // relief folds flat over this last stretch before the frame
-        const float MinS = (MapH - 2f * FrameM) / WorldH, MaxS = 1.45f, ChapterS = 1f;
+        const float MaxS = 1.45f, ChapterS = 1f;
+        static float MinS { get { return city != null ? Mathf.Max((MapH - 2f * FrameM) / WorldH, (MapW - 2f * FrameM) / WorldW) : (MapH - 2f * FrameM) / WorldH; } }   // zoomed right out: the whole world; a city's plan always fills the window
 
         Transform worldRoot;
         [AutoStaticsCleanup] static Vector2 savedC; [AutoStaticsCleanup] static float savedS;   // the view is kept for the session
@@ -75,7 +78,8 @@ namespace Aetherweave
         /// <summary>The first view: where it was left this session, else on Tezca's stone at chapter zoom.</summary>
         void StartView()
         {
-            if (savedS > 0f) { viewC = savedC; viewS = savedS; }
+            if (city != null) StartCityView();
+            else if (savedS > 0f) { viewC = savedC; viewS = savedS; }
             else
             {
                 var h = HexFor(tokenAt);
@@ -370,10 +374,12 @@ namespace Aetherweave
             ClampView();
             bool changed = viewC.x != lastC.x || viewC.y != lastC.y || viewS != lastS || riseR != lastR || revealRise != lastRise;
             ApplyView();
-            if (changed || unrolling) { UpdateTiles(lastS < 0f); UpdateFolders(); }
+            if (changed || unrolling) { UpdateTiles(lastS < 0f); UpdateFolders(); if (city != null) UpdateCityPlane(); }
             lastC = viewC; lastS = viewS; lastR = riseR; lastRise = revealRise;
-            savedC = viewC; savedS = viewS;
-            if (!unrolling) UpdatePainting();
+            if (city != null) { citySavedC = viewC; citySavedS = viewS; citySavedId = city.id; }
+            else { savedC = viewC; savedS = viewS; }
+            if (!unrolling && city == null) UpdatePainting();
+            if (city != null) UpdateCityLabels();
             UpdateBackToTezca();
             UpdateBadges();
         }
@@ -432,7 +438,7 @@ namespace Aetherweave
         {
             badgeLayer = UI.Fill(UI.Node("ChapterBadges", root));
             badgeLayer.SetSiblingIndex(labelLayer != null ? labelLayer.GetSiblingIndex() + 1 : 0);
-            for (int c = 0; c < RegionAt.Length; c++)
+            for (int c = 0; c < RegionAt.Length && city == null; c++)   // no chapter badges on a city's map
             {
                 if (!chapterOpen[c]) continue;
                 int ch = c;

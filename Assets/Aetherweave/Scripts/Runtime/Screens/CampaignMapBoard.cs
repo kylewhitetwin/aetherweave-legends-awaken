@@ -132,11 +132,13 @@ namespace Aetherweave
             var st = MapStages;
             var islet = RenderKit.Lit(null, new Color32(118, 124, 104, 255), 0.2f);
             int nextIndex = -1;
+            int gateStone = city == null ? CityGateStone() : -1;   // on the world map one stone stands for the capital's own map
             for (int i = 0; i < st.Count; i++)
             {
                 var s = st[i];
                 if (s == null || s.chapter < 0 || s.chapter >= RegionAt.Length) continue;
                 if (!chapterOpen[s.chapter]) continue;
+                if (city == null && CityOf(s) != null && i != gateStone) continue;
                 Place place;
                 if (!places.TryGetValue(i, out place)) continue;
                 var uv = place.uv;
@@ -147,7 +149,7 @@ namespace Aetherweave
                 // owner screenshot: on slopes they stood up like towers. Now at the ground's average under the hex,
                 // a low tile; the skirt below still hides into the slope
                 float top = 0f;
-                for (int c = 0; c < 7; c++)
+                for (int c = 0; c < 7 && city == null; c++)   // a city's plan is flat
                 {
                     float a = c * Mathf.PI / 3f; float r = c == 6 ? 0f : HexR * 0.9f;
                     float cu = uv.x + Mathf.Cos(a) * r / WorldW, cv = uv.y + Mathf.Sin(a) * r / WorldH;
@@ -175,8 +177,8 @@ namespace Aetherweave
                 hexes.Add(h);
                 h.label = MakeLabel(h);
             }
-            // stepping stones between neighbouring hexes on the map
-            for (int i = 0; i + 1 < hexes.Count; i++)
+            // stepping stones between neighbouring hexes on the map (a city's plan has its streets instead)
+            for (int i = 0; i + 1 < hexes.Count && city == null; i++)
             {
                 var a = hexes[i]; var b = hexes[i + 1];
                 Place pa, pb;   // only between neighbours in one loop (a road or a voyage is walked or sailed instead)
@@ -193,8 +195,10 @@ namespace Aetherweave
                     Fold(stoneGo.transform, 0.05f);
                 }
             }
+            if (city == null && gateStone >= 0 && tokenAt >= 0 && tokenAt < st.Count && CityOf(st[tokenAt]) != null) tokenAt = gateStone;   // in the city: at its gate stone
             if (tokenAt < 0 || HexFor(tokenAt) == null || !HexFor(tokenAt).open) tokenAt = nextIndex >= 0 ? nextIndex : (hexes.Count > 0 ? LastOpen() : -1);
             BuildToken();
+            if (city != null) StartCityWalkIn();
         }
 
         /// <summary>In the Test Mode preview a long walk skips the hops round each loop: only stones on a road or a
@@ -300,6 +304,7 @@ namespace Aetherweave
             var plate = UI.Image(labelLayer, new Color(0.08f, 0.06f, 0.05f, 0.82f), UI.Pill, "Label " + h.s.id);
             plate.raycastTarget = false;
             var rt = plate.rectTransform; rt.sizeDelta = new Vector2(h.s.isBoss ? 150 : h.cleared ? 120 : 92, h.cleared ? 62 : 40);
+            if (city == null && CityOf(h.s) != null) return CityGateLabel(h, plate);   // the capital's gate stone: its name and how much is done
             var txt = UI.Text(plate.transform, h.s.id + (h.s.isBoss ? "  Boss" : ""), 24, h.open ? (h.next ? (Color)new Color32(120, 236, 190, 255) : UI.Gold) : UI.Mute, TextAnchor.UpperCenter, true, FontStyle.Bold);
             UI.Fill(txt.rectTransform, 4, 4, 4, 0); txt.raycastTarget = false;
             if (h.cleared)
@@ -369,9 +374,12 @@ namespace Aetherweave
                 else if (hops.Count > 0)
                 {
                     var to = HexFor(hops[0]);
-                    hopT += dt / 0.34f;
+                    // in a city he walks the streets (a stone can be a long way off): a step's bob, not a leap
+                    float far = (to.top - hopFrom).magnitude;
+                    hopT += dt / (city != null ? Mathf.Max(0.34f, far / 3.2f) : 0.34f);
                     float k = Mathf.Clamp01(hopT);
-                    var p = Vector3.Lerp(hopFrom, to.top + Vector3.up * 0.14f, k) + Vector3.up * Mathf.Sin(k * Mathf.PI) * 0.38f;
+                    float lift = city != null ? Mathf.Abs(Mathf.Sin(k * far * 2.6f)) * 0.06f : Mathf.Sin(k * Mathf.PI) * 0.38f;
+                    var p = Vector3.Lerp(hopFrom, to.top + Vector3.up * 0.14f, city != null ? Mathf.SmoothStep(0f, 1f, k) : k) + Vector3.up * lift;
                     token.localPosition = p;
                     var dir = to.top - hopFrom; dir.y = 0f;
                     if (dir.sqrMagnitude > 0.0001f) token.rotation = Quaternion.Slerp(token.rotation, Quaternion.LookRotation(dir), dt * 12f);
@@ -401,7 +409,8 @@ namespace Aetherweave
                 if (openDelay > 0f && (openDelay -= dt) <= 0f && openAfterHops >= 0)
                 {
                     int idx = openAfterHops; openAfterHops = -1;
-                    if (IsPreviewStone(idx)) GameRoot.I.Toast("Preview stone " + MapStages[idx].id);
+                    if (city == null && CityOf(MapStages[idx]) != null) EnterCity(CityOf(MapStages[idx]));   // arrived at the capital: into its own map
+                    else if (IsPreviewStone(idx)) GameRoot.I.Toast("Preview stone " + MapStages[idx].id);
                     else
                     {
                         CampaignScreen.ReturnTo(ScreenId.CampaignMap3D, ScreenId.Campaign);   // after the battle, back here
@@ -442,8 +451,9 @@ namespace Aetherweave
         /// not open yet: says which stage comes first.</summary>
         void TapAt(Vector2 screen)
         {
-            if (hops.Count > 0 || tokenShown < 1f || journey != null) return;
+            if (hops.Count > 0 || tokenShown < 1f || journey != null || cityWalk != null) return;
             if (TapFindOrSpot(screen)) return;
+            if (city != null && TapCityGate(screen)) return;
             Hex best = null; float bestD = Screen.height * 0.07f;
             foreach (var h in hexes)
             {
@@ -461,6 +471,7 @@ namespace Aetherweave
                 AudioManager.I.Sfx("debuff");
                 return;
             }
+            if (best.index == tokenAt && city == null && CityOf(best.s) != null) { EnterCity(CityOf(best.s)); return; }
             if (best.index == tokenAt && IsPreviewStone(best.index)) { GameRoot.I.Toast("Preview stone " + best.s.id); return; }
             if (best.index == tokenAt) { AudioManager.I.Sfx("choice"); CampaignScreen.ReturnTo(ScreenId.CampaignMap3D, ScreenId.Campaign); CampaignScreen.Prepare(best.s); return; }
             // hop along the path, stage by stage, through the open hexes between
