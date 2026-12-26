@@ -10705,6 +10705,153 @@
    ]
   },
   {
+   "id": "cuica_ep1",
+   "owner": "cuica",
+   "episode": 0,
+   "title": "The Sweeping",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The festival is over. The square is emptying, the braziers are burning low, and Cuica is sweeping ash off the dancing stones with a broom of reeds."
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "You stayed to the end. Nobody stays to the end. The end is the sweeping."
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "Don't look so surprised. Somebody has to sweep. Better me than a coal in a child's foot."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "cuica",
+     "text": "",
+     "choices": [
+      {
+       "text": "You were wonderful.",
+       "reply": "I know. ...Say it again, slower."
+      },
+      {
+       "text": "Can I help sweep?",
+       "reply": "An audience, sweeping? ...Fine. Mind the coals. They're still angry."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He hands you a second broom with a flourish, as if it were a fan."
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "Same time next festival. Front row. I'll know if you're not there."
+    }
+   ]
+  },
+  {
+   "id": "cuica_ep2",
+   "owner": "cuica",
+   "episode": 1,
+   "title": "The Flinch",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Midday in the market. As Cuica passes a stall, a woman pulls her little girl behind her skirts. He doesn't break his stride. A street later, he does."
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "Since the raids, people flinch when a coyote walks past. The raiders were coyotes. Not all of them. Enough."
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "It doesn't matter that I wasn't there. They see the ears first. So I dance harder. If they're going to look at a coyote, they'll see this one."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "cuica",
+     "text": "",
+     "choices": [
+      {
+       "text": "They'll learn.",
+       "reply": "They are learning. That little one waved at me last festival. Her mother didn't see."
+      },
+      {
+       "text": "It isn't fair.",
+       "reply": "No. But fair isn't a step I know. Brave is."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He shakes out his tail, straightens his sash, and turns back toward the market."
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "Come on. I'm buying you a tamale. Loudly. In front of everyone."
+    }
+   ]
+  },
+  {
+   "id": "cuica_ep3",
+   "owner": "cuica",
+   "episode": 2,
+   "title": "The Thirteenth Try",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Dawn on the festival steps. Cuica is alone, practising a new step over a strip of cold ash, and falling."
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "You again. At dawn. You're getting worse than me."
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "This one's new. I've fallen eleven times. Don't count. ...Twelve."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "cuica",
+     "text": "",
+     "choices": [
+      {
+       "text": "Try once more.",
+       "reply": "...Did you see? A spin, a kick, the ash up round my ankles. Landed. Don't tell anyone it took thirteen."
+      },
+      {
+       "text": "Teach me instead.",
+       "reply": "You? On coals? ...We'll start with cold ash. Everyone starts with cold ash."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He sits on the top step, breathing hard, and brushes the ash out of his tail."
+    },
+    {
+     "kind": "Say",
+     "speaker": "cuica",
+     "text": "When I dance it at the festival, it'll look easy. That's the trick. Nobody sees the twelve. Except you, now."
+    }
+   ]
+  },
+  {
    "id": "reyn_ep1",
    "owner": "reyn",
    "episode": 0,

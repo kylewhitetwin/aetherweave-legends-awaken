@@ -570,6 +570,9 @@ namespace Aetherweave
             Merge(s);
         }
 
+        /// <summary>On the festival steps where Cuica dances in his hours (owner, 26 Dec).</summary>
+        static bool InCuicaSteps(Vector3 p) { return p.x > -8.5f && p.x < -1.5f && p.z > -54.5f && p.z < -47.5f && p.y < 3f; }
+
         /// <summary>In Lanu's night garden, the palace garden's far corner (owner, 26 Dec).</summary>
         static bool InLanuGarden(Vector3 p) { return p.x > -18.5f && p.x < -11.5f && p.z > 1f && p.z < 8f && p.y < 1.5f; }
 
