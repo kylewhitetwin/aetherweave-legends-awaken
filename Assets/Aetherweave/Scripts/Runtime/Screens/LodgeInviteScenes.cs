@@ -1291,6 +1291,41 @@ namespace Aetherweave
                     "H:So! The mugs stay here a while. They like your window. And if anyone ever hurts you, you tell me, and I'll sit on them.",
                     "~He pulls you into a crushing hug that lifts you clean off the floor, then sets you down and claps your shoulder hard enough to rattle your teeth.",
                     "H:HA! Good farewell! Best of nine tomorrow?") },
+                { "durgan_final1", Sc("durgan",   // owner-approved 26 Dec ("The mead"): his final scene (Act 2), after your room; it follows your loud or quiet answer there
+                    "~Evening at the tavern. Durgan has the big table by the hearth, and on it: three clay cups and a jar of honey mead he has clearly been saving.",
+                    "H:WEAVER! Sit! Tonight I pay a debt. The biggest one I've got.",
+                    "~Bram comes in, sees the jar, sees Durgan, and stops dead.",
+                    "@bram|S:...You said next battlefield.",
+                    "H:And you said next life. This is close enough. Sit down, crocodile.",
+                    "@bram|A:Alligator.",
+                    "~Durgan pours. Three cups, filled to the brim, not a drop spilled.",
+                    "S:I owe you a mead from Chalchapan. And another from the summit. And one from the temple gate, where you stood in front of my sword and told me to hit harder.",
+                    "D:I couldn't stop my arm. You knew I couldn't. You stood there anyway.",
+                    "@bram|N:Somebody had to.",
+                    "H:So! The Weaver taught me loud. We do this loud.",
+                    "~He climbs onto the bench and roars a toast so loud the whole tavern stops: to the crocodile, to the Weaver, to seven names on a windowsill. The tavern roars them back.",
+                    "~Bram mutters into his cup, grinning.",
+                    "@bram|H:...Alligator.",
+                    "H:Debt paid! ...All right, one of them. I owe you three. We'll be here all year.",
+                    "H:Best of nine, crocodile. Loser buys the next jar.",
+                    "@bram|H:Alligator. And you're buying.") },
+                { "durgan_final2", Sc("durgan",   // owner-approved 26 Dec ("The mead"): his final scene (Act 2), after your room; it follows your loud or quiet answer there
+                    "~Evening at the tavern. Durgan has the big table by the hearth, and on it: three clay cups and a jar of honey mead he has clearly been saving.",
+                    "H:WEAVER! Sit! Tonight I pay a debt. The biggest one I've got.",
+                    "~Bram comes in, sees the jar, sees Durgan, and stops dead.",
+                    "@bram|S:...You said next battlefield.",
+                    "H:And you said next life. This is close enough. Sit down, crocodile.",
+                    "@bram|A:Alligator.",
+                    "~Durgan pours. Three cups, filled to the brim, not a drop spilled.",
+                    "S:I owe you a mead from Chalchapan. And another from the summit. And one from the temple gate, where you stood in front of my sword and told me to hit harder.",
+                    "D:I couldn't stop my arm. You knew I couldn't. You stood there anyway.",
+                    "@bram|N:Somebody had to.",
+                    "N:The Weaver taught me quiet. ...Just this once.",
+                    "~He raises his cup and says nothing. Bram raises his. So do you. For a long moment the three of you drink in silence, and the loudest table in the tavern is the quietest.",
+                    "@bram|D:...That was worse. I'm going to cry into my mead, and it's your fault.",
+                    "H:Debt paid! ...All right, one of them. I owe you three. We'll be here all year.",
+                    "H:Best of nine, crocodile. Loser buys the next jar.",
+                    "@bram|H:Alligator. And you're buying.") },
             };
 
             d["hildergrant"] = new Dictionary<string, HangLine[]>
@@ -5042,7 +5077,7 @@ namespace Aetherweave
                 case "pip/tavern": case "pip/stars": return BartholomewFreed;
                 // owner, 24 Dec: Bram and Durgan first meet at the Tlaxcatlan feast; scenes that mention their rivalry wait for it
                 case "durgan/durgan_yard": case "durgan/tavern": case "durgan/canoe": case "durgan/ball": case "durgan/stars": case "durgan/bath": case "durgan/room":
-                case "bram/tavern": case "bram/bram_yard": case "bram/bath": return DurganFreed;
+                case "bram/tavern": case "bram/bram_yard": case "bram/bath": case "durgan/durgan_final1": case "durgan/durgan_final2": return DurganFreed;
                 case "tezca/tezca_shrine": return "7-17";   // owner, 26 Dec: after Balam's night outside Tezca's door
                 // the new campaign (25 Dec): Hildergrant joins the road at 2-5 and Marrek at 6-18; Lucien, Ishan and Nsaku were
                 // freed bosses of the old campaign and aren't bound in the new one, so their scenes that speak of it wait for a lore review

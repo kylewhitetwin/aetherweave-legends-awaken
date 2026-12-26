@@ -109,6 +109,9 @@ namespace Aetherweave
             // owner, 26 Dec: Xico's final scene, at dawn at the Great Ball Court, after your room (one line follows your answer there)
             new Outing { id = "xico_final1", name = "New feathers", place = "The Great Ball Court", bondNeeded = 5, dawnOnly = true, you = new Vector3(39f, 0.03f, -80.6f), youFace = 180f, him = new Vector3(39f, 0.03f, -83.4f), hisFace = 0f },
             new Outing { id = "xico_final2", name = "New feathers", place = "The Great Ball Court", bondNeeded = 5, dawnOnly = true, you = new Vector3(39f, 0.03f, -80.6f), youFace = 180f, him = new Vector3(39f, 0.03f, -83.4f), hisFace = 0f },
+            // owner, 26 Dec: Durgan's final scene (Act 2), an evening at the tavern with Bram, after your room (it follows your loud or quiet answer there)
+            new Outing { id = "durgan_final1", name = "The mead", place = "The Tavern", bondNeeded = 5, nightOnly = true, you = new Vector3(37f, 0f, 15.0f), youFace = 0f, him = new Vector3(37f, 0f, 17.6f), hisFace = 180f },
+            new Outing { id = "durgan_final2", name = "The mead", place = "The Tavern", bondNeeded = 5, nightOnly = true, you = new Vector3(37f, 0f, 15.0f), youFace = 0f, him = new Vector3(37f, 0f, 17.6f), hisFace = 180f },
             // beans at sunrise at Renzo's stall in the palace market, the one nearest the tavern (owner-approved 23 Dec, "Renzo's bond scenes: draft for approval")
             new Outing { id = "renzo_stall", name = "Beans at sunrise with Renzo", place = "Renzo's Stall", bondNeeded = 3, dawnOnly = true, you = new Vector3(31.6f, 0f, 11.4f), youFace = 200f, him = new Vector3(31.0f, 0f, 9.3f), hisFace = 20f },
             // the Dawn Mural on the temple's lowest tier with Nilo, up on his scaffold at noon (owner-approved 23 Dec, "Nilo's bond scenes: draft for approval")
@@ -203,6 +206,9 @@ namespace Aetherweave
                 // owner, 26 Dec: Xico's final scene opens after your room; one line follows your answer there
                 case "xico_final1": return !(SceneSeen("xico", "room") && SceneChoice("xico", "room") == 1);
                 case "xico_final2": return !(SceneSeen("xico", "room") && SceneChoice("xico", "room") == 2);
+                // owner, 26 Dec: Durgan's final scene opens after your room; it follows your loud or quiet answer there
+                case "durgan_final1": return !(SceneSeen("durgan", "room") && SceneChoice("durgan", "room") == 1);
+                case "durgan_final2": return !(SceneSeen("durgan", "room") && SceneChoice("durgan", "room") == 2);
                 case "renzo_final1": return !(SceneSeen("renzo", "room") && SceneChoice("renzo", "room") == 1);
                 case "renzo_final2": return !(SceneSeen("renzo", "room") && SceneChoice("renzo", "room") == 2);
                 // owner, 26 Dec: Elden's final scene opens after your room; its middle follows your answer there
