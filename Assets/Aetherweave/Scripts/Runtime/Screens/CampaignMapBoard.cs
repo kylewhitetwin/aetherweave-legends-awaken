@@ -199,6 +199,7 @@ namespace Aetherweave
             if (tokenAt < 0 || HexFor(tokenAt) == null || !HexFor(tokenAt).open) tokenAt = nextIndex >= 0 ? nextIndex : (hexes.Count > 0 ? LastOpen() : -1);
             BuildToken();
             if (city != null) StartCityWalkIn();
+            BuildBeacon();
         }
 
         /// <summary>In the Test Mode preview a long walk skips the hops round each loop: only stones on a road or a
@@ -429,6 +430,7 @@ namespace Aetherweave
             UpdatePuffs(dt);
             UpdateWakes(dt);
             UpdateFindsAndSpots(risen);
+            UpdateBeacon(risen);
         }
 
         /// <summary>A landing: a click, a squash and a puff of dust round the hex.</summary>
