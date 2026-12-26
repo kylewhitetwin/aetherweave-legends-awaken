@@ -164,7 +164,7 @@
    "role": "Healer",
    "weapon": "Catalyst · Codex",
    "personality": "Stoic",
-   "quote": "Has read every book in the Aether Archive. Twice. Annotated.",
+   "quote": "Has read every painted book in the calmecac. Twice. Corrected.",
    "skillName": "Verdant Annotation",
    "skillType": "heal",
    "ultName": "Codex of Renewal",
@@ -172,13 +172,13 @@
    "limited": false,
    "voicePitch": 0.8387096774193549,
    "tapLines": [
-    "Ah. You've interrupted chapter nine. I'll forgive you.",
-    "Did you know moss grows faster near Aether ley lines? Fascinating.",
-    "Thirty years I've kept the Archive's doors. The Archive, I suspect, keeps me.",
+    "Ah. You've interrupted the ninth fold. I'll forgive you.",
+    "Did you know moss grows faster on the shady side of the aqueduct? Fascinating.",
+    "Thirty years I've kept the doors of the house of books. The books, I suspect, keep me.",
     "Healing is mostly paying attention. And a little magic."
    ],
    "greetings": [
-    "Good morning, Weaver. The Archive is quiet, the tea is not. Come.",
+    "Good morning, Weaver. The house of books is quiet, the cacao is not. Come.",
     "Good afternoon. Mind the stacks — knowledge topples.",
     "Evening, Weaver. The lamps are lit and the old books are gossiping.",
     "Still reading, Weaver? Then I'll keep the lamp trimmed."
@@ -7921,7 +7921,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Elden is surrounded by a tower of books taller than he is."
+     "text": "Elden is surrounded by a tower of folded painted books taller than he is."
     },
     {
      "kind": "Say",
@@ -7931,7 +7931,7 @@
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "I have borrowed these from the Aether Archive. Some of them are three hundred years overdue."
+     "text": "I've carried these down from the house of books. Some of them haven't seen daylight in three hundred years."
     },
     {
      "kind": "Choice",
@@ -7940,7 +7940,7 @@
      "choices": [
       {
        "text": "Who would even notice?",
-       "reply": "The librarian is a ghost, Weaver. Ghosts notice everything."
+       "reply": "The priests count every book on the last day of the year. Priests notice everything."
       },
       {
        "text": "I'll help carry them.",
@@ -7956,7 +7956,7 @@
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "You may borrow any of these, by the way. On my account. I'll take the blame."
+     "text": "You may look at any of these, by the way. On my account. I'll take the blame."
     }
    ]
   },
@@ -7970,17 +7970,17 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "By lamplight Elden is writing tiny notes in the margins of a battered codex."
+     "text": "By lamplight Elden is painting tiny glyphs in the margins of a battered folding book."
     },
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "I annotate everything. It helps me remember how a page made me feel."
+     "text": "I paint little notes beside everything. It helps me remember how a page made me feel."
     },
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "This one says, \"First healing that worked. I cried. Embarrassing.\""
+     "text": "This one says, in my worst hand, \"First healing that worked. I cried. Embarrassing.\""
     },
     {
      "kind": "Choice",
@@ -8000,7 +8000,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He turns the codex so you can see. Your name is already in the margin, twice."
+     "text": "He turns the book so you can see. Your name is already in the margin, twice, in a glyph he invented for you."
     },
     {
      "kind": "Say",
@@ -8019,7 +8019,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Elden leads you to a clearing where moss glows faintly under the dew."
+     "text": "Elden leads you to the old spring outside the walls, where moss glows faintly under the dew."
     },
     {
      "kind": "Say",
@@ -8029,7 +8029,7 @@
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "The ley lines meet here. Everything I know about healing started in this grass."
+     "text": "The first healers of this city gathered their herbs at this spring. Everything I know about healing started in this grass."
     },
     {
      "kind": "Choice",
@@ -8049,12 +8049,12 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He removes his spectacles and simply watches the light for a while."
+     "text": "He folds his wings and simply watches the light for a while."
     },
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "Thank you for being here, Weaver. I mean it. Write that down somewhere."
+     "text": "Thank you for being here, Weaver. I mean it. Paint that down somewhere."
     }
    ]
   },
@@ -15350,7 +15350,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A small schoolroom off the temple plaza. Rows of slates, and no children. Elden, an old owl in spectacles, stands at the front lecturing to empty mats.",
+     "text": "A small schoolroom off the temple plaza. Rows of practice boards, and no children. Elden, an old owl with ink on his fingers, stands at the front lecturing to empty mats.",
      "choices": []
     },
     {
@@ -20935,7 +20935,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Morning, the day after the homecoming. The palace archive: shelves of folded bark-paper books, a long desk buried in notes, and a cup of tea gone cold. Elden's chair is pushed back, and Elden is not in it.",
+     "text": "Morning, the day after the homecoming. The palace archive: shelves of folded bark-paper books, a long desk buried in notes, and a cup of cacao gone cold. Elden's chair is pushed back, and Elden is not in it.",
      "choices": []
     },
     {
@@ -22079,7 +22079,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Chained to the calendar is an old owl in spectacles. He turns his head all the way round, and sees them.",
+     "text": "Chained to the calendar is an old owl with ink-stained fingers. He turns his head all the way round, and sees them.",
      "choices": []
     },
     {
@@ -22177,7 +22177,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Elden sways, blinks behind crooked spectacles, and sits down very suddenly.",
+     "text": "Elden sways, blinks his great eyes, and sits down very suddenly.",
      "choices": []
     },
     {
@@ -22270,7 +22270,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Torches on the stair. King K'inich comes up onto the roof with his guards, slowly, out of breath, and stops. His guardian sits free, polishing his spectacles. The shard glows in the northern prince's hand.",
+     "text": "Torches on the stair. King K'inich comes up onto the roof with his guards, slowly, out of breath, and stops. His guardian sits free, smoothing his ruffled feathers. The shard glows in the northern prince's hand.",
      "choices": []
     },
     {
@@ -22473,13 +22473,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Elden is at his desk, sorting his notes, a fresh cup of tea at his elbow. He looks up over his spectacles.",
+     "text": "Elden is at his desk, sorting his notes, a fresh cup of cacao at his elbow. He looks up, one great eye at a time.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "There you are! Five days! I've been home for five days, worried sick. I couldn't mark a single slate.",
+     "text": "There you are! Five days! I've been home for five days, worried sick. I couldn't mark a single board.",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
@@ -30381,7 +30381,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A grey wolf warrior in white armour, with a white plume. A black panther. A lion with a crown of coral. A snow leopard in a long dark coat. An owl in crooked spectacles. A great boar with a sword taller than Tochin. Chains of light run from all six of them back across the water to the flagship.",
+     "text": "A grey wolf warrior in white armour, with a white plume. A black panther. A lion with a crown of coral. A snow leopard in a long dark coat. An owl with ink-stained fingers. A great boar with a sword taller than Tochin. Chains of light run from all six of them back across the water to the flagship.",
      "choices": []
     },
     {
@@ -31817,7 +31817,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The streets behind the archive, where the schoolroom is. A dozen students are hiding behind an overturned cart. In the middle of the street stands an owl in crooked spectacles, a book of spells open in one hand, and his eyes are empty.",
+     "text": "The streets behind the archive, where the schoolroom is. A dozen students are hiding behind an overturned cart. In the middle of the street stands an old owl with ink-stained fingers, a book of spells open in one hand, and his eyes are empty.",
      "choices": []
     },
     {
@@ -31841,7 +31841,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The owl's head turns. Behind the spectacles, for a moment, he is there.",
+     "text": "The owl's head turns. In the great round eyes, for a moment, he is there.",
      "choices": []
     },
     {
@@ -31893,13 +31893,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, the owl sits down in the middle of the street, very suddenly, the way he did on the observatory roof. The chain pulls him backward over the stones toward the breach. One of the students runs after him with his spectacles, which have fallen off.",
+     "text": "Afterwards, the owl sits down in the middle of the street, very suddenly, the way he did on the observatory roof. The chain pulls him backward over the stones toward the breach. One of the students runs after him with his painted book, which has fallen from his hands.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "Keep them, dear. I'll want them back.",
+     "text": "Keep it, dear. I'll want it back.",
      "choices": [],
      "enter": "fade",
      "at": "left"
@@ -32562,7 +32562,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "They are gone. Only the owl stays, sitting in the archive street with his spectacles back on, too hurt to stand, while Mazātl kneels beside him with a cloth. He was born here. He has nowhere else to fade to.",
+     "text": "They are gone. Only the owl stays, sitting in the archive street with his painted book in his lap, too hurt to stand, while Mazātl kneels beside him with a cloth. He was born here. He has nowhere else to fade to.",
      "choices": []
     },
     {

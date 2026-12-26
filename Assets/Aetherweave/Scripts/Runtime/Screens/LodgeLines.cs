@@ -290,9 +290,9 @@ namespace Aetherweave
         // the west ring, approved by the owner 20 Dec ("The west ring: lines for approval")
         [NoAutoStaticsCleanup] public static readonly Line[] EldenSchool =
         {
-            L(Emotion.Happy, "Today, the stars. Tomorrow, fractions. The children prefer the stars. So do I, frankly."),
-            L(Emotion.Happy, "Suamo sits at the back and copies out his letters with great care, as if each one were a vow. He's improving."),
-            L(Emotion.Neutral, "No seals here, Weaver. No doors. Anyone who walks in gets a slate."),
+            L(Emotion.Happy, "Today, the stars. Tomorrow, counting in twenties. The children prefer the stars. So do I, frankly."),
+            L(Emotion.Happy, "Bram sits at the back and paints his glyphs with great care, as if each one were a vow. He's improving."),
+            L(Emotion.Neutral, "No seals here, Weaver. No doors. Anyone who walks in gets a board."),
         };
         [NoAutoStaticsCleanup] public static readonly Line[] ThaneGrove =
         {
@@ -400,7 +400,7 @@ namespace Aetherweave
                 new[] { L(Emotion.Serious, "I made my oath before a ruined altar. This one still stands. I mean to keep it that way."), L(Emotion.Neutral, "Kneel if you wish, Weaver. Or don't. The gods here seem patient.") },
                 new[] { L(Emotion.Serious, "No one passes this door after dark without my leave."), L(Emotion.Serious, "Quiet nights are the dangerous ones. That's when people stop watching.") } } },
             { "elden", new[] {
-                new[] { L(Emotion.Happy, "Third shelf, second row: the founding of Tonatitlan. I've annotated it. Twice."), L(Emotion.Serious, "Mind the scrolls on the left. They're older than the city walls.") },
+                new[] { L(Emotion.Happy, "Third shelf, second fold: the founding of Tonatitlan. I've corrected it. Twice."), L(Emotion.Serious, "Mind the books on the left. They're older than the city walls.") },
                 new[] { L(Emotion.Happy, "The candle's half gone and I've found three new questions. A good night."), L(Emotion.Neutral, "Knowledge keeps. Sleep, however, does not. Off you go.") } } },
             { "ishan", new[] {
                 new[] { L(Emotion.Surprised, "The wheel's rings line up with the stars. Somebody planned this very carefully."), L(Emotion.Confused, "Eight slots for eight shards. I've measured them. Twice. Mostly.") },

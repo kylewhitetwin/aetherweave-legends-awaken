@@ -1968,10 +1968,10 @@ namespace Aetherweave
                 at = new[] { new Vector3(30.6f, 0f, 17f), new Vector3(31f, 0f, 18.5f), new Vector3(30.6f, 0f, 20f) }, face = new[] { -60f, -90f, -120f }, centre = new Vector3(29.6f, 0f, 18.5f),
                 lines = new[] { new HangLine("hildergrant", Emotion.Happy, "Gentlemen. One more hand, and the pot is all yours."), new HangLine("griff", Emotion.Happy, "HA! You said that three hands ago!"),
                                 new HangLine("marrek", Emotion.Confused, "I've seen this deck before. It had fewer aces."), new HangLine("hildergrant", Emotion.Happy, "Then it's a lucky deck. Shall we?") } },
-            new Hangout { id = "stars", night = true, members = new[] { "ishan", "elden" },
+            new Hangout { id = "stars", night = true, members = new[] { "tezca", "elden" },   // owner, 26 Dec: Tezca in place of Ishan (summoned heroes keep to their own scenes)
                 at = new[] { new Vector3(8f, TempleTop, -70f), new Vector3(8f, TempleTop, -71.8f) }, face = new[] { -90f, -90f }, centre = new Vector3(7f, TempleTop, -70.9f),
-                lines = new[] { new HangLine("ishan", Emotion.Surprised, "That one, Elden. It wasn't there last week."), new HangLine("elden", Emotion.Serious, "There's a record of it. A star that comes back every forty years."),
-                                new HangLine("ishan", Emotion.Happy, "Forty years. Then we're lucky to see it."), new HangLine("elden", Emotion.Neutral, "We're lucky to see many things. Write it down.") } },
+                lines = new[] { new HangLine("tezca", Emotion.Surprised, "That one, Elden. It wasn't there last week."), new HangLine("elden", Emotion.Serious, "There's a record of it. A star that comes back every forty years."),
+                                new HangLine("tezca", Emotion.Happy, "Forty years. Then we're lucky to see it."), new HangLine("elden", Emotion.Neutral, "We're lucky to see many things. Paint it down.") } },
         };
 
         readonly List<Hangout> activeHangouts = new List<Hangout>();
@@ -1991,11 +1991,11 @@ namespace Aetherweave
                 foreach (var m in h.members) { SpotDef ps; if (PersonalSpot(m, night, out ps)) { busy = true; break; } }
                 if (busy) continue;
                 bool all = true;
-                foreach (var m in h.members) if (standees.Find(x => x.c.id == m) == null) { all = false; break; }
+                foreach (var m in h.members) if (standees.Find(x => x.c.id == m || Game.Card(x.c.id) == m) == null) { all = false; break; }   // a form counts as his card (the prince is Tezca)
                 if (!all) continue;
                 for (int i = 0; i < h.members.Length; i++)
                 {
-                    var st = standees.Find(x => x.c.id == h.members[i]);
+                    var st = standees.Find(x => x.c.id == h.members[i] || Game.Card(x.c.id) == h.members[i]);
                     st.home = h.at[i]; st.target = h.at[i]; st.radius = 0f;
                     st.root.position = h.at[i];
                 }
@@ -2003,7 +2003,7 @@ namespace Aetherweave
             }
         }
 
-        Standee Member(string id) { return standees.Find(x => x.c.id == id); }
+        Standee Member(string id) { return standees.Find(x => x.c.id == id || Game.Card(x.c.id) == id); }
 
         void UpdateHangouts()
         {
