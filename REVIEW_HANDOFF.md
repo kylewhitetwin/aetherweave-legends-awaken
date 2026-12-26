@@ -35,8 +35,8 @@ Read this, then `HANDOFF.md` only where you need detail on one system.
 ## Content mechanics (what needs a version step)
 
 - `Assets/Aetherweave/Content/default_content.json`: write it with `json.dumps(d, ensure_ascii=False, indent=1) + '\n'`.
-- `ContentGenerator.cs` `ContentVersion` is **163**. Add a note entry `{ N, "..." },` before the previous one, and an `if (db.contentVersion < N)` block before the latest block.
-- **An update keeps these, so sync them in a block when they change:** displayName, quote, tapLines, the card's weapon string, costume names, skill and ultimate names, and `episodes[i] = null` (which rebuilds the bond stories). See the v160/v163 blocks.
+- `ContentGenerator.cs` `ContentVersion` is **164**. Add a note entry `{ N, "..." },` before the previous one, and an `if (db.contentVersion < N)` block before the latest block.
+- **An update keeps these, so sync them in a block when they change:** displayName, quote, tapLines, the card's weapon string, costume names, skill and ultimate names, and `episodes[i] = null` (which rebuilds the bond stories). See the v160/v163/v164 blocks.
 - **Rebuilt or synced on every update:** greetings, stage/tut/bonus/arrival/ev stories, weapons, the dungeon, and campaign stories. New bond stories for an existing hero are added automatically.
 - **Campaign text** is in the JSON and in `Tools/story/campaign_chN.py`. Edit both.
 - **Bond story JSON:** `{"id":"<hero>_epN","owner","episode":0..2,"title","background":"dawn|dusk|night|sky|camp|ruins","lines":[...]}`. Line kinds are Narrate, Say and Choice; a Choice has two `{text, reply}`, and the hero speaks the reply. An NPC line is `{"kind":"Say","speaker":"","name":"The fruit-seller",...}`.
@@ -81,7 +81,7 @@ Tezca, Bram, Reyn, Tochin, Mazātl, Tlachi, Ollin, Renzo, Lanu, Elden, Cuica, Br
 
 ## Left: 17 heroes (all summoned-only; most need a new origin)
 
-1. Ozric (pre-read done: `Tools/story/review_notes/ozric.md`; start with its origin question)
+1. Ozric (owner, 26 Dec: a native marsh curer from the lake's southern reedbeds, renamed Acoatl, apprentice Huitzil, final scene = finishing the flood-ward with her; draft for his approval is in the review doc)
 2. Suamo (id `brannoc`)
 3. Lucien
 4. Noct
@@ -114,7 +114,7 @@ Work in **batches of four heroes**:
 
 ## Open items (not yet decided or done)
 
-- **Nsaku in finished heroes:** `lodge_lint.py` still finds about 20 Nsaku lines in heroes already marked done (Tezca's tavern "Nsaku sets down two bowls ... flatbread", Bram's "Hanging the belts", and others). Do a lint sweep of the finished heroes after the 17. Bram's final-scene Nsaku line is waiting on the owner.
+- **Nsaku and Ishan in finished heroes: done (v164).** Tezca, Bram, Reyn, Tochin and Mazātl now say "the tavern keeper" (Bram's "Hanging the belts" too), Reyn's dog is the potter's, and Tezca's stargazing names Elden. Tezca's bond story 3 gives the feather because his mother made it.
 - **Nilo's room:** "a bucket of the wrong colour" (a bucket is Old World). Fix it in the sweep.
 - **Mapach's 3D home:** quills, ink, letters and a door. The courier post itself is now knot cords and painted bundles.
 - **Labs event plans** (`Editor/Labs/EventPlan.cs`): "The Tidewell Treasure" and "The Pearl Tide" are Old World pirate events naming Kanek and Xook. Review them before they ship.
