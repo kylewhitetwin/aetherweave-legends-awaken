@@ -2287,6 +2287,107 @@
     0.28,
     0.6
    ]
+  },
+  {
+   "id": "coyote_raider",
+   "name": "Coyote Raider",
+   "element": "ember",
+   "hpMul": 1.2,
+   "atkMul": 1.2,
+   "defMul": 0.95,
+   "speed": 112,
+   "boss": false,
+   "tier": 5,
+   "trait": "TwinStrike",
+   "traitChance": 0.3,
+   "traitPower": 0.5,
+   "desc": "Knows every trail in Tetzcatlan's hills, and drives beasts down them with a goad.",
+   "art": "direwolf",
+   "tint": [
+    1.0,
+    0.86,
+    0.66
+   ]
+  },
+  {
+   "id": "ironshod_boar",
+   "name": "Ironshod Boar",
+   "element": "verdant",
+   "hpMul": 1.5,
+   "atkMul": 1.25,
+   "defMul": 1.2,
+   "speed": 94,
+   "boss": false,
+   "tier": 6,
+   "trait": "Sunder",
+   "traitChance": 0.35,
+   "traitPower": 0.25,
+   "desc": "A foreign soldier in iron. Charges like the boars of the forest, and hits harder.",
+   "art": "raider_boar"
+  },
+  {
+   "id": "ironshod_ram",
+   "name": "Ironshod Ram",
+   "element": "solar",
+   "hpMul": 1.6,
+   "atkMul": 1.0,
+   "defMul": 1.5,
+   "speed": 86,
+   "boss": false,
+   "tier": 6,
+   "trait": "Harden",
+   "traitChance": 0.4,
+   "traitPower": 0.15,
+   "desc": "Iron helm, iron horns, iron patience.",
+   "art": "raider_ram"
+  },
+  {
+   "id": "ironshod_badger",
+   "name": "Ironshod Badger",
+   "element": "arcane",
+   "hpMul": 1.25,
+   "atkMul": 1.35,
+   "defMul": 1.1,
+   "speed": 108,
+   "boss": false,
+   "tier": 6,
+   "trait": "TwinStrike",
+   "traitChance": 0.35,
+   "traitPower": 0.55,
+   "desc": "Small, armoured and furious.",
+   "art": "raider_badger"
+  },
+  {
+   "id": "warhound_tracker",
+   "name": "War-Hound Tracker",
+   "element": "ember",
+   "hpMul": 1.45,
+   "atkMul": 1.4,
+   "defMul": 1.05,
+   "speed": 124,
+   "boss": false,
+   "tier": 7,
+   "trait": "Weaken",
+   "traitChance": 0.4,
+   "traitPower": 0.2,
+   "desc": "One of the foreign war hounds, in steel. It never loses a scent.",
+   "art": "warhound_tracker"
+  },
+  {
+   "id": "ironshod_captain",
+   "name": "Ironshod Captain",
+   "element": "solar",
+   "hpMul": 2.2,
+   "atkMul": 1.5,
+   "defMul": 1.3,
+   "speed": 100,
+   "boss": false,
+   "tier": 8,
+   "trait": "Enrage",
+   "traitChance": 1.0,
+   "traitPower": 0.3,
+   "desc": "Leads the raiders' last stand in the hills, in steel from ears to tail.",
+   "art": "raider_captain"
   }
  ],
  "stages": [
@@ -2659,6 +2760,392 @@
    "outro": "",
    "power": 0.95,
    "waves": []
+  },
+  {
+   "id": "2-1",
+   "name": "Leaving at Dawn",
+   "chapter": 1,
+   "level": 9,
+   "boss": false,
+   "intro": "stage_2-1",
+   "outro": "",
+   "power": 0.95,
+   "place": "home",
+   "waves": []
+  },
+  {
+   "id": "2-2",
+   "name": "The Far Shore",
+   "chapter": 1,
+   "level": 9,
+   "boss": false,
+   "intro": "stage_2-2",
+   "outro": "stage_2-2_after",
+   "power": 0.95,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "reefjaw",
+      "reefjaw"
+     ]
+    },
+    {
+     "enemies": [
+      "reefjaw",
+      "cinderbat",
+      "reefjaw"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-3",
+   "name": "The Shore Path",
+   "chapter": 1,
+   "level": 10,
+   "boss": false,
+   "intro": "stage_2-3",
+   "outro": "",
+   "power": 0.95,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "reefjaw",
+      "mossling"
+     ]
+    },
+    {
+     "enemies": [
+      "reefjaw",
+      "reefjaw",
+      "mossling"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-4",
+   "name": "Into the Trees",
+   "chapter": 1,
+   "level": 10,
+   "boss": false,
+   "intro": "stage_2-4",
+   "outro": "",
+   "power": 0.95,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "cinderbat",
+      "gloommoth"
+     ]
+    },
+    {
+     "enemies": [
+      "cinderbat",
+      "cinderbat",
+      "gloommoth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-5",
+   "name": "Hildergrant's Cart",
+   "chapter": 1,
+   "level": 10,
+   "boss": false,
+   "intro": "stage_2-5",
+   "outro": "stage_2-5_after",
+   "power": 1.0,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "thornboar",
+      "mossling"
+     ]
+    },
+    {
+     "enemies": [
+      "thornboar",
+      "thornboar",
+      "mossling"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-6",
+   "name": "Mud and Mosslings",
+   "chapter": 1,
+   "level": 11,
+   "boss": false,
+   "intro": "stage_2-6",
+   "outro": "",
+   "power": 1.0,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "mossling",
+      "mossling",
+      "thornboar"
+     ]
+    },
+    {
+     "enemies": [
+      "mossling",
+      "thornboar",
+      "mossling"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-7",
+   "name": "The Farm Fields",
+   "chapter": 1,
+   "level": 11,
+   "boss": false,
+   "intro": "stage_2-7",
+   "outro": "",
+   "power": 1.0,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "thornboar",
+      "thornboar"
+     ]
+    },
+    {
+     "enemies": [
+      "thornboar",
+      "gloommoth",
+      "thornboar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-8",
+   "name": "Empty Fields",
+   "chapter": 1,
+   "level": 12,
+   "boss": false,
+   "intro": "stage_2-8",
+   "outro": "",
+   "power": 1.0,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "direwolf",
+      "gloommoth"
+     ]
+    },
+    {
+     "enemies": [
+      "thornboar",
+      "direwolf",
+      "gloommoth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-9",
+   "name": "The Jungle's Edge",
+   "chapter": 1,
+   "level": 12,
+   "boss": false,
+   "intro": "stage_2-9",
+   "outro": "",
+   "power": 1.0,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "cinderbat",
+      "direwolf"
+     ]
+    },
+    {
+     "enemies": [
+      "direwolf",
+      "cinderbat",
+      "thornboar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-10",
+   "name": "Raider Tracks",
+   "chapter": 1,
+   "level": 13,
+   "boss": false,
+   "intro": "stage_2-10",
+   "outro": "",
+   "power": 1.0,
+   "place": "road",
+   "waves": [
+    {
+     "enemies": [
+      "direwolf",
+      "thornboar"
+     ]
+    },
+    {
+     "enemies": [
+      "direwolf",
+      "direwolf",
+      "thornboar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-11",
+   "name": "Smoke on the Jungle Road",
+   "chapter": 1,
+   "level": 13,
+   "boss": false,
+   "intro": "stage_2-11",
+   "outro": "stage_2-11_after",
+   "power": 1.05,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "coyote_raider",
+      "thornboar",
+      "coyote_raider"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_boar",
+      "coyote_raider",
+      "warhound_tracker"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-12",
+   "name": "The Village Burns",
+   "chapter": 1,
+   "level": 14,
+   "boss": false,
+   "intro": "stage_2-12",
+   "outro": "",
+   "power": 1.05,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "coyote_raider",
+      "ironshod_ram",
+      "coyote_raider"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_badger",
+      "warhound_tracker",
+      "coyote_raider"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-13",
+   "name": "The Chief",
+   "chapter": 1,
+   "level": 14,
+   "boss": false,
+   "intro": "stage_2-13",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "2-14",
+   "name": "The White Knight",
+   "chapter": 1,
+   "level": 14,
+   "boss": false,
+   "intro": "stage_2-14",
+   "outro": "",
+   "power": 1.0,
+   "place": "",
+   "waves": []
+  },
+  {
+   "id": "2-15",
+   "name": "Day Two, Rain Coming In",
+   "chapter": 1,
+   "level": 15,
+   "boss": false,
+   "intro": "stage_2-15",
+   "outro": "",
+   "power": 1.05,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "coyote_raider",
+      "ironshod_boar",
+      "coyote_raider"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_ram",
+      "warhound_tracker",
+      "ironshod_badger"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-16",
+   "name": "The Hills of Tetzcatlan",
+   "chapter": 1,
+   "level": 16,
+   "boss": false,
+   "intro": "stage_2-16",
+   "outro": "",
+   "power": 1.1,
+   "place": "",
+   "waves": [
+    {
+     "enemies": [
+      "coyote_raider",
+      "warhound_tracker",
+      "ironshod_boar"
+     ]
+    },
+    {
+     "enemies": [
+      "ironshod_badger",
+      "ironshod_ram",
+      "warhound_tracker"
+     ]
+    },
+    {
+     "enemies": [
+      "warhound_tracker",
+      "ironshod_captain",
+      "coyote_raider"
+     ]
+    }
+   ]
   },
   {
    "id": "trial",
@@ -10765,6 +11252,1142 @@
      "text": "Then we leave at dawn.",
      "choices": [],
      "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "stage_2-1",
+   "owner": "",
+   "episode": -1,
+   "title": "Leaving at Dawn",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Dawn at the East Gate's water stairs. Mist lies on the lake. The crew's packs sit on the steps; Ollin has packed far too much.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "Dried fish. Maize cakes. Spare sandals. Two pairs of spare sandals. Master, you'll write?",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Ollin, nobody carries letters on a jungle road.",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "Then you'll come home and tell me. Every word.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Hector checks every strap twice. Reyn stands on the bottom step, looking east across the water.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "The longer we stand here, the colder those tracks get.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Tracks don't get cold. Well. They get rained on.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Ollin turns to the Weaver and lowers his voice.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "He's never been past the far shore. Not once. Keep him... keep him sensible.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "ollin",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'll keep him safe.",
+       "reply": ""
+      },
+      {
+       "text": "I'll try. No promises on sensible.",
+       "reply": ""
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "ollin",
+     "text": "That's all I ask.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The crew go down to the boat. Ollin waves from the gate until they are small against the water, and keeps waving after that.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...Is he still waving?",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Yes.",
+     "choices": [],
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Don't tell me if he stops.",
+     "choices": [],
+     "emotion": "embarrassed"
+    }
+   ]
+  },
+  {
+   "id": "stage_2-2",
+   "owner": "",
+   "episode": -1,
+   "title": "The Far Shore",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A long canoe rocks below the stairs. A coatimundi with a pole across his shoulders is sniffing the wind.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "Wind's from the south. Fish are low. Good day to cross, bad day to fish. I'll take you.",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "The palace sent for a boatman.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "Palace boatmen go round the reeds. I go through them. You want to be there by noon or by supper?",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Halfway across, the canoe sits low. Lower than it should.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "Five of you, a pile of packs... and something that smells like honey rolls.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He flips back a fishing net. A small rabbit in a pot-lid helmet blinks up at them.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "...I can explain.",
+     "choices": [],
+     "emotion": "embarrassed",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Pip.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "You need a squire! Every knight has a squire. I can polish things. I can carry things. I'm very good at carrying things.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I'm not a knight.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Not yet!",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "We can't turn back now. We'd lose the whole morning.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Then he stays behind me. Always behind me.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Behind you. Like a squire. Your squire?",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "I don't take squires. Squires are for knights.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "Then I'll stay behind you until I find one.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He salutes with the wrong hand. The far shore rises out of the mist: mud flats, reeds, and something big moving in them.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "Ah. That's why the fish are low.",
+     "choices": [],
+     "emotion": "surprised"
+    }
+   ]
+  },
+  {
+   "id": "stage_2-2_after",
+   "owner": "",
+   "episode": -1,
+   "title": "The Far Shore",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, the last crab scuttles off. Pizo pushes the canoe back out.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "The road starts past the old stone marker. Follow it east and don't eat the red berries.",
+     "choices": [],
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "The red berries are fine!",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "Then eat them and tell me how you feel.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pizo",
+     "text": "When the lake runs low I fish the whole coast. If you need a good nose down there, follow the smell of grilled fish.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He poles away, already watching the water for fish.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_2-3",
+   "owner": "",
+   "episode": -1,
+   "title": "The Shore Path",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Mud flats and reed beds along the far shore. The crabs followed them.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_2-4",
+   "owner": "",
+   "episode": -1,
+   "title": "Into the Trees",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The shore path climbs into the jungle. Things in the canopy are watching the newcomers.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_2-5",
+   "owner": "",
+   "episode": -1,
+   "title": "Hildergrant's Cart",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A cart sunk to its axles in red mud, and a wolf in a fine coat sitting on top of it, shuffling a deck of cards.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Travellers! Wonderful. I'll wager you a silver piece you can't get my cart out of that mud.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Why would we bet on that?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Because if you lose, you've helped me, and if you win, you've helped me and earned a silver piece. Best odds you'll hear all week.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Why are you sitting on top of it?",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Ah. Because of the boars.",
+     "choices": [],
+     "emotion": "embarrassed"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "The undergrowth heaves.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_2-5_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Hildergrant's Cart",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, the cart rolls free with a sucking sound. Hildergrant dusts off his sleeves, which never got dirty.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Hildergrant. Trader, gambler, terrible loser. Bound for Tetzcatlan with blades, cloth and anything else that sells.",
+     "choices": [],
+     "emotion": "happy",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "We're going east too.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Then we travel together. You keep the boars off my cart, and I keep my prices honest. Mostly honest. And I sharpen blades in the back, if you've the coin.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Pip, in a whisper:",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "He has swords. Real ones.",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "And for you, little squire, a discount. Come and look whenever we stop.",
+     "choices": [],
+     "emotion": "happy"
+    }
+   ]
+  },
+  {
+   "id": "stage_2-6",
+   "owner": "",
+   "episode": -1,
+   "title": "Mud and Mosslings",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Rain in the night. The road has turned to soup, and the Mosslings love it.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_2-7",
+   "owner": "",
+   "episode": -1,
+   "title": "The Farm Fields",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Maize fields east of the forest. Boars come crashing out of the rows, running straight at the crew, not away from them.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_2-8",
+   "owner": "",
+   "episode": -1,
+   "title": "Empty Fields",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "No one is working these fields. Farmhouse doors hang open, and beasts have moved in.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_2-9",
+   "owner": "",
+   "episode": -1,
+   "title": "The Jungle's Edge",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Burned carts lie across the road where the jungle closes in again. Their oxen are gone. Something is nesting in the wreck.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_2-10",
+   "owner": "",
+   "episode": -1,
+   "title": "Raider Tracks",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Reyn crouches over the mud: boot prints with iron nails, some far too big for any coyote, beside the hoofprints of driven beasts. The beasts have doubled back to guard the trail.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_2-11",
+   "owner": "",
+   "episode": -1,
+   "title": "Smoke on the Jungle Road",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Smoke over the treetops. Then voices, and the crack of a goad on hide.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "From the ridge the crew look down on the village of Cuauhtla. Coyote raiders carry sacks out of the granary while their beasts circle the square, kept in line with long goads. Among them march foreign soldiers in iron, boars, rams and badgers, and three huge hounds in steel helmets and breastplates give the orders.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "Coyotes from the hills. But look at the big ones. Steel, head to foot. Nobody in this land makes armour like that. Same as the arrowhead.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Twenty of them. At least.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "Thirty, with the ones in the granary. I'd bet on thirty-two.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "They're taking the seed maize. That's next year's food.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Young lord, we're five. Six.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He glances at Pip.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Five and a half.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "I heard that.",
+     "choices": [],
+     "emotion": "angry",
+     "enter": "fade",
+     "at": "center"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "In the square a raider kicks over a basket. A small girl darts out to grab the spilled maize, and a beast swings its horns toward her.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "We're going.",
+     "choices": [],
+     "emotion": "angry"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Go, Tezca!",
+       "reply": ""
+      },
+      {
+       "text": "Hector, cover him!",
+       "reply": ""
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Hector is already drawing his halberd.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Of course we are.",
+     "choices": [],
+     "emotion": "serious"
+    }
+   ]
+  },
+  {
+   "id": "stage_2-11_after",
+   "owner": "",
+   "episode": -1,
+   "title": "Smoke on the Jungle Road",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Afterwards, the raiders scatter into the trees, dragging what sacks they can. One of the hounds stops at the edge of the square, looks back at Tezca's orange feather, and is gone.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "They're not running far. They're regrouping.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "rowan",
+     "text": "Then we have until they do. The granary's on fire!",
+     "choices": [],
+     "emotion": "surprised",
+     "enter": "fade",
+     "at": "right"
+    }
+   ]
+  },
+  {
+   "id": "stage_2-12",
+   "owner": "",
+   "episode": -1,
+   "title": "The Village Burns",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Fire runs along the granary roof. While the village passes water hand to hand, the raiders' beasts come back for what's left.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_2-13",
+   "owner": "",
+   "episode": -1,
+   "title": "The Chief",
+   "background": "camp",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Evening. The granary is a black shell. Villagers sit among what they saved: a few sacks, scorched baskets, children asleep on the bundles.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "An old tamandua sits on the step of the council house, straight-backed, a carved staff across her knees. She does not stand when Tezca comes.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "So the royal house remembered us.",
+     "choices": [],
+     "name": "Chief Yaretzi",
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Chief Yaretzi. I'm Tezca, son of Balam. He sent me in his name.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "His son. Not his warriors.",
+     "choices": [],
+     "name": "Chief Yaretzi"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She looks over the crew.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "A boy, a squire, a hyena, a fawn, a trader and... whatever that is.",
+     "choices": [],
+     "name": "Chief Yaretzi"
+    },
+    {
+     "kind": "Choice",
+     "speaker": "",
+     "text": "",
+     "choices": [
+      {
+       "text": "I'm the Weaver.",
+       "reply": ""
+      },
+      {
+       "text": "A friend.",
+       "reply": ""
+      }
+     ],
+     "name": "Chief Yaretzi"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Hm.",
+     "choices": [],
+     "name": "Chief Yaretzi"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Every harvest we send your father a fifth of our maize and a fifth of our cotton, and our strongest young people carry it to him. In return, he promises us protection.",
+     "choices": [],
+     "name": "Chief Yaretzi",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The raiders came down from Tetzcatlan's hills four times this year. Coyotes, we know. The ones in steel, we do not. We sent runners to Tetzcatlan, three days away. Their lord sent nothing. We sent runners to Tonatitlan. Your father sent you. Today.",
+     "choices": [],
+     "name": "Chief Yaretzi",
+     "emotion": "angry"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...We came as fast as we could.",
+     "choices": [],
+     "emotion": "sad"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I know. That is what frightens me.",
+     "choices": [],
+     "name": "Chief Yaretzi",
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Silence. Linden kneels to bind a villager's burned hand.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "What do you need?",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Seed for the spring. Walls not made of reeds. And someone to make Tetzcatlan answer for its hills.",
+     "choices": [],
+     "name": "Chief Yaretzi",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I will not bow to your father for help he already owes us, boy. But tell him, through you, that a promise unkept is only a price.",
+     "choices": [],
+     "name": "Chief Yaretzi",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I'll tell him. Word for word.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Good.",
+     "choices": [],
+     "name": "Chief Yaretzi"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At last, she stands.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Then you can eat with us. There isn't much. You'll eat it anyway.",
+     "choices": [],
+     "name": "Chief Yaretzi",
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Hildergrant leans over to Reyn.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hildergrant",
+     "text": "I've sat at a lot of tables. She's the first to beat me without cards.",
+     "choices": [],
+     "enter": "fade",
+     "at": "centerleft"
+    }
+   ]
+  },
+  {
+   "id": "stage_2-14",
+   "owner": "",
+   "episode": -1,
+   "title": "The White Knight",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Night. Tezca can't sleep. He sits on the village wall, turning the iron arrowhead over in his fingers. A small armadillo girl climbs up beside him without asking.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "You're the prince.",
+     "choices": [],
+     "name": "Tochi",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "I'm the prince.",
+     "choices": [],
+     "enter": "fade",
+     "at": "right"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "You saved my maize.",
+     "choices": [],
+     "name": "Tochi",
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "She shows him a fistful of kernels.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "I'm going to plant it.",
+     "choices": [],
+     "name": "Tochi",
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "That's a good plan.",
+     "choices": [],
+     "emotion": "happy"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "The knight didn't help.",
+     "choices": [],
+     "name": "Tochi",
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "...What knight?",
+     "choices": [],
+     "emotion": "surprised"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "On the ridge, when the raiders came. A knight in white armour, all shiny, up on the rocks. He watched the whole time.",
+     "choices": [],
+     "name": "Tochi"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Maybe he was too far away to...",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "He wasn't far. I saw his eyes. They were empty. Like nobody was inside.",
+     "choices": [],
+     "name": "Tochi",
+     "emotion": "sad"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Tezca looks up at the ridge: dark rocks, and the hills rising behind them toward Tetzcatlan. The Weaver climbs the ladder to join them.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tezca_prince",
+     "text": "",
+     "choices": [
+      {
+       "text": "Did you see something?",
+       "reply": ""
+      },
+      {
+       "text": "You should both be asleep.",
+       "reply": ""
+      }
+     ]
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Tochi says there was a knight on the ridge. Watching.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Reyn's voice comes from below. He isn't asleep either.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "reyn",
+     "text": "There was. I found the tracks at dusk. Heavy, iron-shod, walking alone. Up into the hills, toward Tetzcatlan.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerleft"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "Then that's where we go. At first light.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Hector, from inside a blanket:",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "hector",
+     "text": "Young lord. Your father said go to the village and come home.",
+     "choices": [],
+     "emotion": "serious",
+     "enter": "fade",
+     "at": "centerright"
+    },
+    {
+     "kind": "Say",
+     "speaker": "tezca_prince",
+     "text": "My father said go in his name. Chief Yaretzi says his name has a price. I want to know who's making her pay it.",
+     "choices": [],
+     "emotion": "serious"
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "Can I come?",
+     "choices": [],
+     "name": "Tochi",
+     "emotion": "happy"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Five voices, at once: No.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Pip, half asleep:",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "pip",
+     "text": "She can have my helmet.",
+     "choices": [],
+     "enter": "fade",
+     "at": "center"
+    }
+   ]
+  },
+  {
+   "id": "stage_2-15",
+   "owner": "",
+   "episode": -1,
+   "title": "Day Two, Rain Coming In",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Grey morning, rain on the wind. The knight's trail climbs out of the village, and the raiders are waiting for whoever follows it.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "stage_2-16",
+   "owner": "",
+   "episode": -1,
+   "title": "The Hills of Tetzcatlan",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Pine and cold stone. In Tetzcatlan's hills the raiders make their last stand before the trail tips down toward the lake city.",
+     "choices": []
     }
    ]
   }

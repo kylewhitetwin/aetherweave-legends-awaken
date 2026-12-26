@@ -72,6 +72,7 @@ namespace Aetherweave
             { "1-14", new Vector2(84f, -84f) },      // the rough quarter
             { "1-15", new Vector2(96f, -138f) },     // the quarry gate
             { "1-16", new Vector2(0f, 28f) },        // outside the council doors
+            { "2-1",  new Vector2(128f, -10f) },     // Chapter II sets out from the East Gate's water stairs
         };
 
         // homecomings (and any city stage without a spot of its own) take these in turn

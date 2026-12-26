@@ -50,6 +50,8 @@ namespace Aetherweave
             var list = new List<StageData>(Game.DB.stages);
             for (int c = 0; c < PreviewPlan.Length; c++)
             {
+                int ch = c + 1;
+                if (Game.DB.stages.Exists(x => x != null && x.chapter == ch)) continue;   // a chapter already built shows its real stones
                 var plan = PreviewPlan[c];
                 for (int k = 0; k < plan.Length; k++)
                 {

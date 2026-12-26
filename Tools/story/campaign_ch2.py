@@ -1,0 +1,259 @@
+"""The new campaign, Chapter 2: The Jungle Road (owner-approved script, 25 Dec 2026;
+doc "Sunweaver Chapter II script", https://claude.ai/artifact/NRHsi4KG536kTDBZ4UtNxY).
+
+Adds Chapter 2's 16 stages (after 1-16, before the hidden trial stage), their scenes, their map places, and the
+raiders: Cacamatl's coyotes and the Ironshod Company's soldiers (their art waits in Art/Enemies). Run once from the
+repo root, after campaign_ch1.py:
+
+    python3 -I Tools/story/campaign_ch2.py
+
+Script lines as in campaign_ch1.py. Running it again replaces Chapter 2 rather than adding it twice.
+"""
+import json, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from campaign_ch1 import scene, CONTENT   # the same scene builder
+
+M, C, B, T, G, W = "mossling", "cinderbat", "reefjaw", "thornboar", "gloommoth", "direwolf"
+CO, IB, IR, IG, HD, CP = "coyote_raider", "ironshod_boar", "ironshod_ram", "ironshod_badger", "warhound_tracker", "ironshod_captain"
+
+# new enemies: Cacamatl's coyotes (the direwolf art, sandy, until their own) and the Ironshod Company (their own art)
+ENEMIES = [
+    {"id": CO, "name": "Coyote Raider", "element": "ember", "hpMul": 1.2, "atkMul": 1.2, "defMul": 0.95, "speed": 112, "boss": False, "tier": 5,
+     "trait": "TwinStrike", "traitChance": 0.3, "traitPower": 0.5, "desc": "Knows every trail in Tetzcatlan's hills, and drives beasts down them with a goad.",
+     "art": "direwolf", "tint": [1.0, 0.86, 0.66]},
+    {"id": IB, "name": "Ironshod Boar", "element": "verdant", "hpMul": 1.5, "atkMul": 1.25, "defMul": 1.2, "speed": 94, "boss": False, "tier": 6,
+     "trait": "Sunder", "traitChance": 0.35, "traitPower": 0.25, "desc": "A foreign soldier in iron. Charges like the boars of the forest, and hits harder.", "art": "raider_boar"},
+    {"id": IR, "name": "Ironshod Ram", "element": "solar", "hpMul": 1.6, "atkMul": 1.0, "defMul": 1.5, "speed": 86, "boss": False, "tier": 6,
+     "trait": "Harden", "traitChance": 0.4, "traitPower": 0.15, "desc": "Iron helm, iron horns, iron patience.", "art": "raider_ram"},
+    {"id": IG, "name": "Ironshod Badger", "element": "arcane", "hpMul": 1.25, "atkMul": 1.35, "defMul": 1.1, "speed": 108, "boss": False, "tier": 6,
+     "trait": "TwinStrike", "traitChance": 0.35, "traitPower": 0.55, "desc": "Small, armoured and furious.", "art": "raider_badger"},
+    {"id": HD, "name": "War-Hound Tracker", "element": "ember", "hpMul": 1.45, "atkMul": 1.4, "defMul": 1.05, "speed": 124, "boss": False, "tier": 7,
+     "trait": "Weaken", "traitChance": 0.4, "traitPower": 0.2, "desc": "One of the foreign war hounds, in steel. It never loses a scent.", "art": "warhound_tracker"},
+    {"id": CP, "name": "Ironshod Captain", "element": "solar", "hpMul": 2.2, "atkMul": 1.5, "defMul": 1.3, "speed": 100, "boss": False, "tier": 8,
+     "trait": "Enrage", "traitChance": 1.0, "traitPower": 0.3, "desc": "Leads the raiders' last stand in the hills, in steel from ears to tail.", "art": "raider_captain"},
+]
+
+STAGES = []
+
+
+def stage(sid, name, level, power, waves, place, intro=None, outro=None):
+    STAGES.append((sid, name, level, power, waves, place, intro, outro))
+
+
+def card(sid, name, bg, text):
+    return (name, bg, [("N", text)])
+
+
+stage("2-1", "Leaving at Dawn", 9, 0.95, [], "home",
+      ("Leaving at Dawn", "dawn", [
+          ("N", "Dawn at the East Gate's water stairs. Mist lies on the lake. The crew's packs sit on the steps; Ollin has packed far too much."),
+          ("S", "ollin", "happy", "Dried fish. Maize cakes. Spare sandals. Two pairs of spare sandals. Master, you'll write?"),
+          ("S", "tezca_prince", "embarrassed", "Ollin, nobody carries letters on a jungle road."),
+          ("S", "ollin", "sad", "Then you'll come home and tell me. Every word."),
+          ("N", "Hector checks every strap twice. Reyn stands on the bottom step, looking east across the water."),
+          ("S", "reyn", "serious", "The longer we stand here, the colder those tracks get."),
+          ("S", "rowan", "happy", "Tracks don't get cold. Well. They get rained on."),
+          ("N", "Ollin turns to the Weaver and lowers his voice."),
+          ("S", "ollin", "serious", "He's never been past the far shore. Not once. Keep him... keep him sensible."),
+          ("C", "ollin", [("I'll keep him safe.", ""), ("I'll try. No promises on sensible.", "")]),
+          ("S", "ollin", "happy", "That's all I ask."),
+          ("N", "The crew go down to the boat. Ollin waves from the gate until they are small against the water, and keeps waving after that."),
+          ("S", "tezca_prince", "sad", "...Is he still waving?"),
+          ("S", "hector", None, "Yes."),
+          ("S", "tezca_prince", "embarrassed", "Don't tell me if he stops."),
+      ]))
+
+stage("2-2", "The Far Shore", 9, 0.95, [[B, B], [B, C, B]], "road",
+      ("The Far Shore", "dawn", [
+          ("N", "A long canoe rocks below the stairs. A coatimundi with a pole across his shoulders is sniffing the wind."),
+          ("S", "pizo", None, "Wind's from the south. Fish are low. Good day to cross, bad day to fish. I'll take you."),
+          ("S", "hector", "serious", "The palace sent for a boatman."),
+          ("S", "pizo", "happy", "Palace boatmen go round the reeds. I go through them. You want to be there by noon or by supper?"),
+          ("N", "Halfway across, the canoe sits low. Lower than it should."),
+          ("S", "pizo", "serious", "Five of you, a pile of packs... and something that smells like honey rolls."),
+          ("N", "He flips back a fishing net. A small rabbit in a pot-lid helmet blinks up at them."),
+          ("S", "pip", "embarrassed", "...I can explain."),
+          ("S", "hector", "angry", "Pip."),
+          ("S", "pip", "happy", "You need a squire! Every knight has a squire. I can polish things. I can carry things. I'm very good at carrying things."),
+          ("S", "hector", "serious", "I'm not a knight."),
+          ("S", "pip", "happy", "Not yet!"),
+          ("S", "tezca_prince", "serious", "We can't turn back now. We'd lose the whole morning."),
+          ("S", "hector", "serious", "Then he stays behind me. Always behind me."),
+          ("S", "pip", "happy", "Behind you. Like a squire. Your squire?"),
+          ("S", "hector", "serious", "I don't take squires. Squires are for knights."),
+          ("S", "pip", None, "Then I'll stay behind you until I find one."),
+          ("N", "He salutes with the wrong hand. The far shore rises out of the mist: mud flats, reeds, and something big moving in them."),
+          ("S", "pizo", "surprised", "Ah. That's why the fish are low."),
+      ]),
+      ("The Far Shore", "dawn", [
+          ("N", "Afterwards, the last crab scuttles off. Pizo pushes the canoe back out."),
+          ("S", "pizo", None, "The road starts past the old stone marker. Follow it east and don't eat the red berries."),
+          ("S", "rowan", "surprised", "The red berries are fine!"),
+          ("S", "pizo", "happy", "Then eat them and tell me how you feel."),
+          ("S", "pizo", None, "When the lake runs low I fish the whole coast. If you need a good nose down there, follow the smell of grilled fish."),
+          ("N", "He poles away, already watching the water for fish."),
+      ]))
+
+stage("2-3", "The Shore Path", 10, 0.95, [[B, M], [B, B, M]], "road",
+      card("2-3", "The Shore Path", "dawn", "Mud flats and reed beds along the far shore. The crabs followed them."))
+
+stage("2-4", "Into the Trees", 10, 0.95, [[C, G], [C, C, G]], "road",
+      card("2-4", "Into the Trees", "sky", "The shore path climbs into the jungle. Things in the canopy are watching the newcomers."))
+
+stage("2-5", "Hildergrant's Cart", 10, 1.0, [[T, M], [T, T, M]], "road",
+      ("Hildergrant's Cart", "sky", [
+          ("N", "A cart sunk to its axles in red mud, and a wolf in a fine coat sitting on top of it, shuffling a deck of cards."),
+          ("S", "hildergrant", "happy", "Travellers! Wonderful. I'll wager you a silver piece you can't get my cart out of that mud."),
+          ("S", "reyn", "serious", "Why would we bet on that?"),
+          ("S", "hildergrant", "happy", "Because if you lose, you've helped me, and if you win, you've helped me and earned a silver piece. Best odds you'll hear all week."),
+          ("S", "hector", "serious", "Why are you sitting on top of it?"),
+          ("S", "hildergrant", "embarrassed", "Ah. Because of the boars."),
+          ("N", "The undergrowth heaves."),
+      ]),
+      ("Hildergrant's Cart", "sky", [
+          ("N", "Afterwards, the cart rolls free with a sucking sound. Hildergrant dusts off his sleeves, which never got dirty."),
+          ("S", "hildergrant", "happy", "Hildergrant. Trader, gambler, terrible loser. Bound for Tetzcatlan with blades, cloth and anything else that sells."),
+          ("S", "tezca_prince", None, "We're going east too."),
+          ("S", "hildergrant", "happy", "Then we travel together. You keep the boars off my cart, and I keep my prices honest. Mostly honest. And I sharpen blades in the back, if you've the coin."),
+          ("N", "Pip, in a whisper:"),
+          ("S", "pip", "surprised", "He has swords. Real ones."),
+          ("S", "hildergrant", "happy", "And for you, little squire, a discount. Come and look whenever we stop."),
+      ]))
+
+stage("2-6", "Mud and Mosslings", 11, 1.0, [[M, M, T], [M, T, M]], "road",
+      card("2-6", "Mud and Mosslings", "dawn", "Rain in the night. The road has turned to soup, and the Mosslings love it."))
+
+stage("2-7", "The Farm Fields", 11, 1.0, [[T, T], [T, G, T]], "road",
+      card("2-7", "The Farm Fields", "sky", "Maize fields east of the forest. Boars come crashing out of the rows, running straight at the crew, not away from them."))
+
+stage("2-8", "Empty Fields", 12, 1.0, [[W, G], [T, W, G]], "road",
+      card("2-8", "Empty Fields", "dusk", "No one is working these fields. Farmhouse doors hang open, and beasts have moved in."))
+
+stage("2-9", "The Jungle's Edge", 12, 1.0, [[C, W], [W, C, T]], "road",
+      card("2-9", "The Jungle's Edge", "dusk", "Burned carts lie across the road where the jungle closes in again. Their oxen are gone. Something is nesting in the wreck."))
+
+stage("2-10", "Raider Tracks", 13, 1.0, [[W, T], [W, W, T]], "road",
+      card("2-10", "Raider Tracks", "dusk", "Reyn crouches over the mud: boot prints with iron nails, some far too big for any coyote, beside the hoofprints of driven beasts. The beasts have doubled back to guard the trail."))
+
+stage("2-11", "Smoke on the Jungle Road", 13, 1.05, [[CO, T, CO], [IB, CO, HD]], "",
+      ("Smoke on the Jungle Road", "dusk", [
+          ("N", "Smoke over the treetops. Then voices, and the crack of a goad on hide."),
+          ("N", "From the ridge the crew look down on the village of Cuauhtla. Coyote raiders carry sacks out of the granary while their beasts circle the square, kept in line with long goads. Among them march foreign soldiers in iron, boars, rams and badgers, and three huge hounds in steel helmets and breastplates give the orders."),
+          ("S", "reyn", "serious", "Coyotes from the hills. But look at the big ones. Steel, head to foot. Nobody in this land makes armour like that. Same as the arrowhead."),
+          ("S", "hector", "serious", "Twenty of them. At least."),
+          ("S", "hildergrant", None, "Thirty, with the ones in the granary. I'd bet on thirty-two."),
+          ("S", "tezca_prince", "angry", "They're taking the seed maize. That's next year's food."),
+          ("S", "hector", "serious", "Young lord, we're five. Six."),
+          ("N", "He glances at Pip."),
+          ("S", "hector", "serious", "Five and a half."),
+          ("S", "pip", "angry", "I heard that."),
+          ("N", "In the square a raider kicks over a basket. A small girl darts out to grab the spilled maize, and a beast swings its horns toward her."),
+          ("S", "tezca_prince", "angry", "We're going."),
+          ("C", "tezca_prince", [("Go, Tezca!", ""), ("Hector, cover him!", "")]),
+          ("N", "Hector is already drawing his halberd."),
+          ("S", "hector", "serious", "Of course we are."),
+      ]),
+      ("Smoke on the Jungle Road", "dusk", [
+          ("N", "Afterwards, the raiders scatter into the trees, dragging what sacks they can. One of the hounds stops at the edge of the square, looks back at Tezca's orange feather, and is gone."),
+          ("S", "reyn", "serious", "They're not running far. They're regrouping."),
+          ("S", "rowan", "surprised", "Then we have until they do. The granary's on fire!"),
+      ]))
+
+stage("2-12", "The Village Burns", 14, 1.05, [[CO, IR, CO], [IG, HD, CO]], "",
+      card("2-12", "The Village Burns", "dusk", "Fire runs along the granary roof. While the village passes water hand to hand, the raiders' beasts come back for what's left."))
+
+stage("2-13", "The Chief", 14, 1.0, [], "",
+      ("The Chief", "camp", [
+          ("N", "Evening. The granary is a black shell. Villagers sit among what they saved: a few sacks, scorched baskets, children asleep on the bundles."),
+          ("N", "An old tamandua sits on the step of the council house, straight-backed, a carved staff across her knees. She does not stand when Tezca comes."),
+          ("S", "Chief Yaretzi", "serious", "So the royal house remembered us."),
+          ("S", "tezca_prince", "serious", "Chief Yaretzi. I'm Tezca, son of Balam. He sent me in his name."),
+          ("S", "Chief Yaretzi", None, "His son. Not his warriors."),
+          ("N", "She looks over the crew."),
+          ("S", "Chief Yaretzi", None, "A boy, a squire, a hyena, a fawn, a trader and... whatever that is."),
+          ("C", "Chief Yaretzi", [("I'm the Weaver.", ""), ("A friend.", "")]),
+          ("S", "Chief Yaretzi", None, "Hm."),
+          ("S", "Chief Yaretzi", "serious", "Every harvest we send your father a fifth of our maize and a fifth of our cotton, and our strongest young people carry it to him. In return, he promises us protection."),
+          ("S", "Chief Yaretzi", "angry", "The raiders came down from Tetzcatlan's hills four times this year. Coyotes, we know. The ones in steel, we do not. We sent runners to Tetzcatlan, three days away. Their lord sent nothing. We sent runners to Tonatitlan. Your father sent you. Today."),
+          ("S", "tezca_prince", "sad", "...We came as fast as we could."),
+          ("S", "Chief Yaretzi", "sad", "I know. That is what frightens me."),
+          ("N", "Silence. Linden kneels to bind a villager's burned hand."),
+          ("S", "tezca_prince", "serious", "What do you need?"),
+          ("S", "Chief Yaretzi", "serious", "Seed for the spring. Walls not made of reeds. And someone to make Tetzcatlan answer for its hills."),
+          ("S", "Chief Yaretzi", "serious", "I will not bow to your father for help he already owes us, boy. But tell him, through you, that a promise unkept is only a price."),
+          ("S", "tezca_prince", "serious", "I'll tell him. Word for word."),
+          ("S", "Chief Yaretzi", None, "Good."),
+          ("N", "At last, she stands."),
+          ("S", "Chief Yaretzi", "happy", "Then you can eat with us. There isn't much. You'll eat it anyway."),
+          ("N", "Hildergrant leans over to Reyn."),
+          ("S", "hildergrant", None, "I've sat at a lot of tables. She's the first to beat me without cards."),
+      ]))
+
+stage("2-14", "The White Knight", 14, 1.0, [], "",
+      ("The White Knight", "night", [
+          ("N", "Night. Tezca can't sleep. He sits on the village wall, turning the iron arrowhead over in his fingers. A small armadillo girl climbs up beside him without asking."),
+          ("S", "Tochi", None, "You're the prince."),
+          ("S", "tezca_prince", None, "I'm the prince."),
+          ("S", "Tochi", "happy", "You saved my maize."),
+          ("N", "She shows him a fistful of kernels."),
+          ("S", "Tochi", "happy", "I'm going to plant it."),
+          ("S", "tezca_prince", "happy", "That's a good plan."),
+          ("S", "Tochi", "serious", "The knight didn't help."),
+          ("S", "tezca_prince", "surprised", "...What knight?"),
+          ("S", "Tochi", None, "On the ridge, when the raiders came. A knight in white armour, all shiny, up on the rocks. He watched the whole time."),
+          ("S", "tezca_prince", None, "Maybe he was too far away to..."),
+          ("S", "Tochi", "sad", "He wasn't far. I saw his eyes. They were empty. Like nobody was inside."),
+          ("N", "Tezca looks up at the ridge: dark rocks, and the hills rising behind them toward Tetzcatlan. The Weaver climbs the ladder to join them."),
+          ("C", "tezca_prince", [("Did you see something?", ""), ("You should both be asleep.", "")]),
+          ("S", "tezca_prince", "serious", "Tochi says there was a knight on the ridge. Watching."),
+          ("N", "Reyn's voice comes from below. He isn't asleep either."),
+          ("S", "reyn", "serious", "There was. I found the tracks at dusk. Heavy, iron-shod, walking alone. Up into the hills, toward Tetzcatlan."),
+          ("S", "tezca_prince", "serious", "Then that's where we go. At first light."),
+          ("N", "Hector, from inside a blanket:"),
+          ("S", "hector", "serious", "Young lord. Your father said go to the village and come home."),
+          ("S", "tezca_prince", "serious", "My father said go in his name. Chief Yaretzi says his name has a price. I want to know who's making her pay it."),
+          ("S", "Tochi", "happy", "Can I come?"),
+          ("N", "Five voices, at once: No."),
+          ("N", "Pip, half asleep:"),
+          ("S", "pip", None, "She can have my helmet."),
+      ]))
+
+stage("2-15", "Day Two, Rain Coming In", 15, 1.05, [[CO, IB, CO], [IR, HD, IG]], "",
+      card("2-15", "Day Two, Rain Coming In", "sky", "Grey morning, rain on the wind. The knight's trail climbs out of the village, and the raiders are waiting for whoever follows it."))
+
+stage("2-16", "The Hills of Tetzcatlan", 16, 1.1, [[CO, HD, IB], [IG, IR, HD], [HD, CP, CO]], "",
+      card("2-16", "The Hills of Tetzcatlan", "dusk", "Pine and cold stone. In Tetzcatlan's hills the raiders make their last stand before the trail tips down toward the lake city."))
+
+
+def main():
+    raw = open(CONTENT, encoding="utf-8").read()
+    d = json.loads(raw)
+    ids = {sid for sid, *_ in STAGES}
+    gone = set()
+    for s in d["stages"]:
+        if s["id"] in ids:
+            for k in ("intro", "outro"):
+                if s.get(k): gone.add(s[k])
+    stages = [s for s in d["stages"] if s["id"] not in ids]
+    at = next((i for i, s in enumerate(stages) if s["id"] == "trial"), len(stages))
+    new_stages, new_scenes = [], []
+    for sid, name, level, power, waves, place, intro, outro in STAGES:
+        st = {"id": sid, "name": name, "chapter": 1, "level": level, "boss": False,
+              "intro": "", "outro": "", "power": power, "place": place,
+              "waves": [{"enemies": w} for w in waves]}
+        if intro: st["intro"] = "stage_" + sid; new_scenes.append(scene("stage_" + sid, *intro))
+        if outro: st["outro"] = "stage_" + sid + "_after"; new_scenes.append(scene("stage_" + sid + "_after", *outro))
+        new_stages.append(st)
+    d["stages"] = stages[:at] + new_stages + stages[at:]
+    d["stories"] = [s for s in d["stories"] if s["id"] not in gone] + new_scenes
+    eids = {e["id"] for e in ENEMIES}
+    d["enemies"] = [e for e in d["enemies"] if e["id"] not in eids] + ENEMIES
+    with open(CONTENT, "w", encoding="utf-8") as f:
+        f.write(json.dumps(d, ensure_ascii=False, indent=1) + ("\n" if raw.endswith("\n") else ""))
+    print("chapter 2 stages:", [s["id"] for s in new_stages])
+    print("scenes added:", len(new_scenes), " enemies:", len(ENEMIES))
+
+
+if __name__ == "__main__":
+    main()
