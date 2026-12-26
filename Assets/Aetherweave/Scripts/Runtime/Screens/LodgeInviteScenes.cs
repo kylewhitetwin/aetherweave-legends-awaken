@@ -220,9 +220,9 @@ namespace Aetherweave
                     "~When the children have gone, Ollin stays on the fountain, smiling to himself.",
                     "@ollin|H:He used to fall asleep on my knee in the middle of every story. Then wake up and demand the ending.",
                     "E:I did not.",
-                    "@ollin|N:Every night, for years. The Great Chief was busy, and somebody had to finish the stories.",
+                    "@ollin|N:Every night, for years. My mother told them first. When she was too tired, I finished them.",
                     "~Tezca picks at the fountain's edge, suddenly quiet.",
-                    "S:Ollin tells the best ones. Especially the ones about Mother. He's the only one who does.",
+                    "S:Ollin tells the best ones. Especially the ones about Mother. He got them from his.",
                     "D:Father doesn't. I don't think he can.",
                     "H:Next story hour, you sit at the back with me. We'll heckle.") },
                 // owner-approved 26 Dec: in place of your room (bond 5), after 7-17
