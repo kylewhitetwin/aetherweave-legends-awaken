@@ -114,6 +114,16 @@ namespace Aetherweave
         };
 
         /// <summary>Xico's lines at the Great Ball Court, at his dawn drills (his early-morning hours). Approved by the owner 26 Dec.</summary>
+        /// <summary>Nilo's lines at the Dawn Mural, during his painting hours. Approved by the owner 26 Dec.</summary>
+        [NoAutoStaticsCleanup] public static readonly Line[] NiloMural =
+        {
+            L(Emotion.Happy, "Up here! Mind the drip. That bit's still wet."),
+            L(Emotion.Happy, "I've found a twelfth yellow. Don't tell the priests. They'll want it in the sun."),
+            L(Emotion.Neutral, "Old Ixtli would hate this corner. Too busy. ...I'm keeping it."),
+            L(Emotion.Happy, "You look good from up here. Everyone does. It's the height."),
+            L(Emotion.Happy, "Pass me the brush in your hand. No, the other one. You haven't got one? Then pass me a smile."),
+        };
+
         [NoAutoStaticsCleanup] public static readonly Line[] XicoCourt =
         {
             L(Emotion.Serious, "Feet wide. Weight low. ...Not you. I'm talking to myself."),

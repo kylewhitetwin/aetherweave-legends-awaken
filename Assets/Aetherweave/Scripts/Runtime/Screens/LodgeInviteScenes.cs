@@ -4186,6 +4186,28 @@ namespace Aetherweave
                     "H:Until then, keep this. It's my best one, the one where you're laughing. I want it to be with someone who'll keep it.",
                     "~He rolls up one sketch, ties it with a strand of coloured thread and leaves it on your pillow.",
                     "H:Goodnight, Weaver. I'll take the window. ...I always take the window.") },
+                { "nilo_final1", Sc("nilo",   // owner-approved 26 Dec ("The big wall"): his final scene, after your room; it follows your answer there
+                    "~At noon, a reed curtain hangs across the whole of the market gate. Nilo stands in front of it with paint to his shoulders, unable to keep still.",
+                    "H:Don't look yet. ...All right, look.",
+                    "~He pulls the cord, and the curtain drops.",
+                    "~On the left, Old Ixtli's gate picture has come back from under the white: the market at dawn, every stall and canoe, faded but whole. Nilo has touched up only the red.",
+                    "~On the right, where the wall was bare, there's you: as tall as the gate, with the golden thread running from your hands into Ixtli's market, and eleven yellows in the morning light behind you.",
+                    "H:The biggest wall in the city. The priests blessed it. They'd never dare whitewash it now.",
+                    "N:You said my sketches were wonderful. I needed a wall big enough to see if you were right.",
+                    "~A grandmother from the market stops, looks up at Ixtli's picture, and puts her hand on her heart. Nilo watches her and doesn't say a word.",
+                    "N:...He's back. And you're standing next to him. That's everyone I love on one wall.",
+                    "H:Come on. I'm starving, and I've got paint in my ears. Guava and chili. I'm buying.") },
+                { "nilo_final2", Sc("nilo",   // owner-approved 26 Dec ("The big wall"): his final scene, after your room; it follows your answer there
+                    "~At noon, a reed curtain hangs across the whole of the market gate. Nilo stands in front of it with paint to his shoulders, unable to keep still.",
+                    "H:Don't look yet. ...All right, look.",
+                    "~He pulls the cord, and the curtain drops.",
+                    "~On the left, Old Ixtli's gate picture has come back from under the white: the market at dawn, every stall and canoe, faded but whole. Nilo has touched up only the red.",
+                    "~On the right, where the wall was bare, there's you: as tall as the gate, with the golden thread running from your hands into Ixtli's market, and eleven yellows in the morning light behind you.",
+                    "H:The biggest wall in the city. The priests blessed it. They'd never dare whitewash it now.",
+                    "N:You said you weren't going anywhere. So I made sure. Now you'll be here even when you're out fighting.",
+                    "~A grandmother from the market stops, looks up at Ixtli's picture, and puts her hand on her heart. Nilo watches her and doesn't say a word.",
+                    "N:...He's back. And you're standing next to him. That's everyone I love on one wall.",
+                    "H:Come on. I'm starving, and I've got paint in my ears. Guava and chili. I'm buying.") },
             };
 
             d["breno"] = new Dictionary<string, HangLine[]>

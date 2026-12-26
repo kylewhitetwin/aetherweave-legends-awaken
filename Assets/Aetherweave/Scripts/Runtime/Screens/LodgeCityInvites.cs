@@ -109,6 +109,9 @@ namespace Aetherweave
             // owner, 26 Dec: Xico's final scene, at dawn at the Great Ball Court, after your room (one line follows your answer there)
             new Outing { id = "xico_final1", name = "New feathers", place = "The Great Ball Court", bondNeeded = 5, dawnOnly = true, you = new Vector3(39f, 0.03f, -80.6f), youFace = 180f, him = new Vector3(39f, 0.03f, -83.4f), hisFace = 0f },
             new Outing { id = "xico_final2", name = "New feathers", place = "The Great Ball Court", bondNeeded = 5, dawnOnly = true, you = new Vector3(39f, 0.03f, -80.6f), youFace = 180f, him = new Vector3(39f, 0.03f, -83.4f), hisFace = 0f },
+            // owner, 26 Dec: Nilo's final scene, at noon at the market gate, after your room (one line follows your answer there)
+            new Outing { id = "nilo_final1", name = "The big wall", place = "The Market Gate", bondNeeded = 5, dayOnly = true, you = new Vector3(27f, 0.03f, 0f), youFace = 270f, him = new Vector3(25.2f, 0.03f, 0.4f), hisFace = 90f },
+            new Outing { id = "nilo_final2", name = "The big wall", place = "The Market Gate", bondNeeded = 5, dayOnly = true, you = new Vector3(27f, 0.03f, 0f), youFace = 270f, him = new Vector3(25.2f, 0.03f, 0.4f), hisFace = 90f },
             // owner, 26 Dec: Durgan's final scene (Act 2), an evening at the tavern with Bram, after your room (it follows your loud or quiet answer there)
             new Outing { id = "durgan_final1", name = "The mead", place = "The Tavern", bondNeeded = 5, nightOnly = true, you = new Vector3(37f, 0f, 15.0f), youFace = 0f, him = new Vector3(37f, 0f, 17.6f), hisFace = 180f },
             new Outing { id = "durgan_final2", name = "The mead", place = "The Tavern", bondNeeded = 5, nightOnly = true, you = new Vector3(37f, 0f, 15.0f), youFace = 0f, him = new Vector3(37f, 0f, 17.6f), hisFace = 180f },
@@ -207,6 +210,9 @@ namespace Aetherweave
                 case "tzayul_final1": return !(SceneSeen("tzayul", "fav_tzayul") && SceneChoice("tzayul", "fav_tzayul") == 1);
                 case "tzayul_final2": return !(SceneSeen("tzayul", "fav_tzayul") && SceneChoice("tzayul", "fav_tzayul") == 2);
                 // owner, 26 Dec: Xico's final scene opens after your room; one line follows your answer there
+                // owner, 26 Dec: Nilo's final scene opens after your room; one line follows your answer there
+                case "nilo_final1": return !(SceneSeen("nilo", "room") && SceneChoice("nilo", "room") == 1);
+                case "nilo_final2": return !(SceneSeen("nilo", "room") && SceneChoice("nilo", "room") == 2);
                 case "xico_final1": return !(SceneSeen("xico", "room") && SceneChoice("xico", "room") == 1);
                 case "xico_final2": return !(SceneSeen("xico", "room") && SceneChoice("xico", "room") == 2);
                 // owner, 26 Dec: Durgan's final scene opens after your room; it follows your loud or quiet answer there

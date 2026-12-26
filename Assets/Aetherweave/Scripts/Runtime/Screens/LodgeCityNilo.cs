@@ -37,5 +37,34 @@ namespace Aetherweave
             Color[] pots = { C(236, 196, 60), C(232, 120, 40), C(40, 160, 140) };
             for (int k = 0; k < 3; k++) Round("PaintPot", Lit(null, pots[k]), st, new Vector3(26.0f + k * 0.35f, deck, -51.6f), 0.12f, 0.18f, 10, 1f, false);
         }
+
+        /// <summary>
+        /// The market gate (owner, 26 Dec, Nilo's "The big wall"): a plastered arch where the plaza meets the market lane.
+        /// Old Ixtli's picture is on the south pier's market face, faded under whitewash until Nilo's final scene,
+        /// and Nilo's Weaver mural fills the north pier once you have seen it. Placeholder panels until Muse's art.
+        /// </summary>
+        void BuildMarketGate(Transform root)
+        {
+            var g = Holder(root, "MarketGate");
+            const float x0 = 22.0f, x1 = 23.2f, face = 23.21f;
+            Block("GatePierS", mPlaster, g, x0, x1, 0f, 4.4f, -8f, -4.2f, 2f);
+            Block("GatePierN", mPlaster, g, x0, x1, 0f, 4.4f, 4.2f, 8f, 2f);
+            Block("GateLintel", mPlaster, g, x0, x1, 3.6f, 4.4f, -4.2f, 4.2f, 2f);
+            Block("GateCap", mStoneDark, g, x0 - 0.1f, x1 + 0.1f, 4.4f, 4.6f, -8.1f, 8.1f, 1f);
+            bool done = SceneSeen("nilo", "nilo_final1") || SceneSeen("nilo", "nilo_final2");
+            // Ixtli's market at dawn: washed pale under the white until it is uncovered
+            var ix = Piece("IxtliPicture", Meshes.Quad(3.4f, 3.0f, 0f), Unlit(PalaceTex.Mural(31, false), done ? Dim(Color.white) : Dim(C(238, 234, 226)), 2001), g);
+            ix.transform.position = new Vector3(face, 1.8f, -6.1f);
+            ix.transform.rotation = Quaternion.Euler(0, 270f, 0);
+            if (!done) return;
+            // Nilo's wall: the Weaver as tall as the gate, the gold thread running toward Ixtli's market
+            var w = Piece("NiloWeaverMural", Meshes.Quad(3.4f, 3.0f, 0f), Unlit(PalaceTex.Mural(24, false), Dim(Color.white), 2001), g);
+            w.transform.position = new Vector3(face, 1.8f, 6.1f);
+            w.transform.rotation = Quaternion.Euler(0, 270f, 0);
+            var fig = Piece("BigWeaver", Meshes.Quad(1.0f, 2.4f, 0f), Unlit(null, Dim(C(40, 50, 90)), 2002), g);
+            fig.transform.position = new Vector3(face + 0.01f, 1.6f, 6.1f);
+            fig.transform.rotation = Quaternion.Euler(0, 270f, 0);
+            Block("BigThread", Lit(null, C(236, 190, 70)), g, face - 0.02f, face + 0.03f, 1.55f, 1.62f, 4.2f, 5.6f, 1f, false);
+        }
     }
 }

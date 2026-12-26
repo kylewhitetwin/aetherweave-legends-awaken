@@ -1020,6 +1020,7 @@ namespace Aetherweave
             BuildPipLoft(root);
             BuildHeraldHouse(root);   // Tzayul's bell loft on the temple plaza (owner-approved 23 Dec)
             BuildRenzoStall(root);   // the lamp, stool and bean baskets on Renzo's stall (owner-approved 23 Dec)
+            BuildMarketGate(root);   // the market gate with Old Ixtli's picture (owner, 26 Dec)
             BuildDawnMural(root);   // Nilo's mural and scaffold on the temple's lowest tier (owner-approved 23 Dec)
             BuildMoonflowers(root);   // Lanu's ring of moonflowers in the palace garden, open after dark (owner-approved 23 Dec)
             BuildReedShallows(root);   // Pizo's reeds and fishing stones in the west canal by the pier (owner-approved 23 Dec)
@@ -3434,6 +3435,7 @@ namespace Aetherweave
                       : s.c.id == "bram" && InBramYard(s.root.position) ? LodgeLines.BramYard
                       : s.c.id == "hector" && InHectorRoom(s.root.position) ? LodgeLines.HectorRoom
                       : s.c.id == "ollin" && InOllinRoom(s.root.position) ? LodgeLines.OllinRoom
+                      : s.c.id == "nilo" && HeroCityHours.IsOut("nilo") && InNiloMural(s.root.position) ? LodgeLines.NiloMural
                       : s.c.id == "xico" && HeroCityHours.IsOut("xico") && InXicoCourt(s.root.position) ? LodgeLines.XicoCourt
                       : s.c.id == "pizo" && HeroCityHours.IsOut("pizo") && InPizoReeds(s.root.position) ? LodgeLines.PizoReeds
                       : s.c.id == "tavi" && HeroCityHours.IsOut("tavi") && InTaviStair(s.root.position) ? LodgeLines.TaviStair

@@ -11086,6 +11086,199 @@
    ]
   },
   {
+   "id": "nilo_ep1",
+   "owner": "nilo",
+   "episode": 0,
+   "title": "Eleven Yellows",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Noon on the Dawn Mural scaffold. Nilo hangs upside down with six shells of paint balanced along his tail.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "Don't move. You're in my light. ...No, stay. You're improving it.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He dabs one shell, then the next. To you they look like the same yellow.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "Ochre from the riverbank, yellow from the zacatlaxcalli vine, and a bit of crushed flower. Old Ixtli taught me that one. He said it was the yellow of a laugh.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "nilo",
+     "text": "",
+     "choices": [
+      {
+       "text": "Who's Old Ixtli?",
+       "reply": "My teacher. He painted the market gate. He's gone now. ...Here, hold this shell. Steady."
+      },
+      {
+       "text": "Which one is my yellow?",
+       "reply": "You? Number nine. Warm at the middle, a bit shy at the edges. Don't argue, I've looked."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He swings down beside you, and a drop of yellow lands on your sleeve. He studies it, delighted.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "Now you're on the wall and the wall's on you. That's fair.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "nilo_ep2",
+   "owner": "nilo",
+   "episode": 1,
+   "title": "Under the White",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Early morning at the market gate. Nilo crouches at its foot with a little bowl of water, scraping gently at the whitewash with a thorn.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "Ten years under there. I've never dared. If it's gone, then it's really gone.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A flake of white lifts away, and under it is a sliver of red, still bright.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "...Oh. Oh, it's still there. It was only sleeping. That's what my mother said about the colours at night.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "nilo",
+     "text": "",
+     "choices": [
+      {
+       "text": "Let's uncover it.",
+       "reply": "Not all at once. If we rush, the old paint comes away with the white. One hand-width a day. Will you hold the bowl?"
+      },
+      {
+       "text": "Ask the priests first.",
+       "reply": "You're right. If I sneak, they'll whitewash it again. If I ask, they have to say no to my face. ...Come with me? They're nicer when you're there."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He presses the flake of white back over the red, carefully, like a blanket.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "Tomorrow. Same hour. Bring patience. I've only got a little.",
+     "choices": []
+    }
+   ]
+  },
+  {
+   "id": "nilo_ep3",
+   "owner": "nilo",
+   "episode": 2,
+   "title": "One Hand-Width a Day",
+   "background": "sky",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Weeks of mornings have passed. Half the market gate is uncovered now: stalls, canoes and a crowd at dawn, faded to the colour of old flowers.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "A fruit-seller stops beside you and points with her chin.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "name": "The fruit-seller",
+     "text": "That's my mother's stall. The one with the squash. I'd forgotten she wore that red.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "Ixtli painted everyone who bought from him. He said a market's not the stalls, it's the people arguing at them.",
+     "choices": []
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He scrapes another hand-width, and a small painted gecko appears at the edge of the crowd with a brush in his tail.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "...That's me. I was eight. He never told me he'd put me in.",
+     "choices": []
+    },
+    {
+     "kind": "Choice",
+     "speaker": "nilo",
+     "text": "",
+     "choices": [
+      {
+       "text": "He was proud of you.",
+       "reply": "He never said so. He just let me wash his brushes. ...I suppose that was saying so."
+      },
+      {
+       "text": "So that's where you got it.",
+       "reply": "Painting people in where they belong? Yes. He started it. I just do it louder."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He sits back on his heels, looking up at the gate, and his tail curls slowly.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "nilo",
+     "text": "One more month and it's all back. Then I'll need a wall of my own beside it. ...I've got an idea for that. You'll see.",
+     "choices": []
+    }
+   ]
+  },
+  {
    "id": "lanu_ep1",
    "owner": "lanu",
    "episode": 0,
