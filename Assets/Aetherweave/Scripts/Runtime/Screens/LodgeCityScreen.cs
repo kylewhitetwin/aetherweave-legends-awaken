@@ -1940,10 +1940,11 @@ namespace Aetherweave
         // DRAFT lines, sent to the owner for approval (19 Dec); change them here
         [NoAutoStaticsCleanup] static readonly Hangout[] Hangouts =
         {
-            new Hangout { id = "garden", night = false, members = new[] { "rowan", "lumen" },
+            // owner, 26 Dec: campaign heroes only (Tochin replaces Lumen)
+            new Hangout { id = "garden", night = false, members = new[] { "rowan", "pip" },
                 at = new[] { new Vector3(-12f, 0f, 2.8f), new Vector3(-10.2f, 0f, 2.3f) }, face = new[] { 90f, -90f }, centre = new Vector3(-11.1f, 0f, 2.5f),
-                lines = new[] { new HangLine("lumen", Emotion.Happy, "Mazātl, what key do your flowers sing in?"), new HangLine("rowan", Emotion.Neutral, "Mostly G. The marigolds go a little sharp when they're happy."),
-                                new HangLine("lumen", Emotion.Surprised, "Sharp! That explains so much."), new HangLine("rowan", Emotion.Happy, "Play them something soft. They've had a busy morning.") } },
+                lines = new[] { new HangLine("pip", Emotion.Happy, "Mazātl, do flowers have names?"), new HangLine("rowan", Emotion.Happy, "All of them. That one's Itzel. She's very old."),
+                                new HangLine("pip", Emotion.Surprised, "She's smaller than me!"), new HangLine("rowan", Emotion.Neutral, "Being old isn't about size. Say good morning to her.") } },
             new Hangout { id = "spar", night = false, members = new[] { "durgan", "bram" },
                 at = new[] { new Vector3(-13.6f, 0f, -11f), new Vector3(-10.4f, 0f, -11f) }, face = new[] { 90f, -90f }, centre = new Vector3(-12f, 0f, -11f),
                 lines = new[] { new HangLine("durgan", Emotion.Angry, "Weaver! Tell Bram that one didn't count!"), new HangLine("bram", Emotion.Neutral, "It counted. Your foot left the ring."),

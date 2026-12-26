@@ -467,7 +467,7 @@
    "greetings": [
     "Morning, Weaver! The marigolds opened early — I told them you were coming.",
     "Afternoon! I saved you the soft grass by the stream.",
-    "Evening, Weaver. The glade goes quiet now. It's my favourite sound.",
+    "Evening, Weaver. The garden goes quiet now. It's my favourite sound.",
     "Sleepy, Weaver? I'll hum until the fireflies take over."
    ],
    "outfit": "#e8e0c8",
@@ -8856,7 +8856,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "I learned healing from the glade. Everything there wanted to get better."
+     "text": "I learned healing from my mother, in the glade. Everything there wanted to get better."
     },
     {
      "kind": "Say",
@@ -8905,7 +8905,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "This was a burned glade. I planted this tree here last year."
+     "text": "This was our glade. It burned. I planted this tree here last year."
     },
     {
      "kind": "Say",
