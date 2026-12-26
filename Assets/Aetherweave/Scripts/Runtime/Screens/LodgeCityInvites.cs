@@ -86,7 +86,7 @@ namespace Aetherweave
             new Outing { id = "ozric_home", name = "Tea at Ozric's", place = "Ozric's Home", bondNeeded = 3, nightOnly = true, you = new Vector3(-58.2f, 0f, -79.2f), youFace = 60f, him = new Vector3(-56.0f, 0f, -78.0f), hisFace = 240f },
             new Outing { id = "toma_workshop", name = "Lantern-making with Toma", place = "Toma's Lantern Workshop", bondNeeded = 3, dayOnly = true, you = new Vector3(-97.8f, 0f, -33.0f), youFace = 150f, him = new Vector3(-96.2f, 0f, -34.2f), hisFace = 330f },
             // letters with Jasper at his home in the feather-workers' quarter (evening, approved 20 Dec)
-            new Outing { id = "jasper_home", name = "Letters with Jasper", place = "Jasper's Home", bondNeeded = 3, nightOnly = true, you = new Vector3(-96.4f, 0f, 3.6f), youFace = 200f, him = new Vector3(-97.6f, 0f, 2.4f), hisFace = 20f },
+            new Outing { id = "jasper_home", name = "Messages with Mapach", place = "Mapach's Home", bondNeeded = 3, nightOnly = true, you = new Vector3(-96.4f, 0f, 3.6f), youFace = 200f, him = new Vector3(-97.6f, 0f, 2.4f), hisFace = 20f },
             // the stonemasons' quarter: at Garrick's forge (after dark) and in the Carving Yard with Durgan (daylight), approved 20 Dec
             new Outing { id = "garrick_forge", name = "At the forge with Garrick", place = "Garrick's Forge", bondNeeded = 3, nightOnly = true, you = new Vector3(64.8f, 0f, -32.4f), youFace = 200f, him = new Vector3(63.4f, 0f, -33.6f), hisFace = 30f },
             new Outing { id = "durgan_yard", name = "Stones with Durgan", place = "The Carving Yard", bondNeeded = 3, dayOnly = true, you = new Vector3(88.6f, 0f, -52.6f), youFace = 20f, him = new Vector3(89.6f, 0f, -50.8f), hisFace = 200f },

@@ -28,7 +28,7 @@ namespace Aetherweave
             new Entry("rowan", 5, 8, "Mazātl's Herb Garden", "linden_garden"),
             new Entry("ozric", 18, 21, "Ozric's Home", "ozric_home"),
             new Entry("toma", 9, 12, "Toma's Lantern Workshop", "toma_workshop"),
-            new Entry("jasper", 19, 21, "Jasper's Home", "jasper_home"),
+            new Entry("jasper", 19, 21, "Mapach's Home", "jasper_home"),
             new Entry("garrick", 20, 23, "Garrick's Forge", "garrick_forge"),
             new Entry("durgan", 13, 16, "The Carving Yard", "durgan_yard"),
             new Entry("marrek", 8, 11, "Marrek's Home", "marrek_home"),

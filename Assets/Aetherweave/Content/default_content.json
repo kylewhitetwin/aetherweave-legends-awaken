@@ -1075,14 +1075,14 @@
   },
   {
    "id": "jasper",
-   "name": "Jasper Quill",
+   "name": "Mapach Tlapan",
    "title": "Masked Courier",
    "rarity": 3,
    "element": "arcane",
    "role": "Specialist",
    "weapon": "Letter Knives",
    "personality": "Cheerful",
-   "quote": "Delivers any letter, any time. Reads a few of them on the way.",
+   "quote": "Delivers any message, any time. Reads a few of them on the way.",
    "skillName": "Pickpocket",
    "skillType": "trick",
    "ultName": "Smoke and Mirrors",
@@ -1090,10 +1090,10 @@
    "limited": false,
    "voicePitch": 1.096774193548387,
    "tapLines": [
-    "Letter for you! ...Well, it was for someone. Close enough.",
+    "Message for you! ...Well, it was for someone. Close enough.",
     "I don't snoop. I verify contents.",
     "Masks are practical. Also, very stylish.",
-    "Fastest courier in three kingdoms. Slowest at goodbyes."
+    "Fastest courier in the city. Slowest at goodbyes."
    ],
    "outfit": "#3a2a4a",
    "outfit2": "#6a3a8a",
@@ -1112,7 +1112,7 @@
    "skillSeal": 1,
    "sealEnergy": 15,
    "greetings": [
-    "Morning! Three letters to run before noon. Want to guess who they're from? You won't.",
+    "Morning! Three messages to run before noon. Want to guess who they're from? You won't.",
     "Afternoon. If anyone asks, you haven't seen me. Courier business.",
     "Evening. Best time for deliveries. Nobody looks twice at a raccoon after dark.",
     "Still up? Me too. Night's when the best rumours travel."
@@ -3308,7 +3308,7 @@
   },
   {
    "id": "1-15",
-   "name": "Jasper's Orders",
+   "name": "Mapach's Orders",
    "chapter": 0,
    "level": 9,
    "boss": false,
@@ -11155,17 +11155,17 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Jasper drops from a tree, holding out a letter with a flourish."
+     "text": "Mapach drops from a tree, holding out a folded message with a flourish."
     },
     {
      "kind": "Say",
      "speaker": "jasper",
-     "text": "Delivery for one Weaver! Signed, sealed, slightly read."
+     "text": "Delivery for one Weaver! Folded, tied, slightly read."
     },
     {
      "kind": "Say",
      "speaker": "jasper",
-     "text": "Okay, fully read. It's from a fan! Very flattering."
+     "text": "Okay, fully read. It's from a fan! Lovely brushwork."
     },
     {
      "kind": "Choice",
@@ -11174,18 +11174,18 @@
      "choices": [
       {
        "text": "Who's it from?",
-       "reply": "No name. Lovely handwriting though. ...Definitely not mine. Why would it be mine."
+       "reply": "No name glyph. Lovely brushwork, though. ...Definitely not mine. Why would it be mine."
       },
       {
-       "text": "You read my mail?",
-       "reply": "Verified it! For safety! There could have been a curse!"
+       "text": "You read my message?",
+       "reply": "Verified it! For safety! Somebody could have painted a curse in!"
       }
      ]
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The letter just says \"thanks for being nice to the courier.\""
+     "text": "The message is one small painting: a courier with a bundle on his back, and beside him the glyph for thanks."
     },
     {
      "kind": "Say",
@@ -11204,7 +11204,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "You catch Jasper without his mask, washing his face in a stream."
+     "text": "You catch Mapach without his mask, washing his face in a stream."
     },
     {
      "kind": "Say",
@@ -11253,17 +11253,17 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Jasper hands you a small sealed envelope, fidgeting."
+     "text": "Mapach hands you a small folded message tied with red thread, fidgeting."
     },
     {
      "kind": "Say",
      "speaker": "jasper",
-     "text": "This one's really from me. I wrote it. Don't open it now."
+     "text": "This one's really from me. I painted it. Don't open it now."
     },
     {
      "kind": "Say",
      "speaker": "jasper",
-     "text": "Couriers never deliver their own letters. Too embarrassing."
+     "text": "Couriers never deliver their own messages. Too embarrassing."
     },
     {
      "kind": "Choice",
@@ -11283,7 +11283,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "It says: \"You're my favourite delivery.\" He's already gone in a puff of smoke."
+     "text": "It's one small painting: you, with a star over your head, and the glyph for favourite. He's already gone in a puff of smoke."
     },
     {
      "kind": "Say",
@@ -15864,7 +15864,7 @@
    "id": "stage_1-15",
    "owner": "",
    "episode": -1,
-   "title": "Jasper's Orders",
+   "title": "Mapach's Orders",
    "background": "dusk",
    "lines": [
     {
@@ -15916,7 +15916,7 @@
    "id": "stage_1-15_after",
    "owner": "",
    "episode": -1,
-   "title": "Jasper's Orders",
+   "title": "Mapach's Orders",
    "background": "dusk",
    "lines": [
     {
@@ -36752,7 +36752,7 @@
   },
   {
    "id": "sig_jasper",
-   "name": "Quill Letter Knives",
+   "name": "Mapach's Courier Knives",
    "rarity": 3,
    "type": "Dagger",
    "atk": 28,
@@ -36773,8 +36773,8 @@
    "owner": "jasper",
    "cls": "Specialist",
    "any": false,
-   "bestFor": "Best for Jasper: a balanced mix for a pickpocket who can do a bit of everything.",
-   "desc": "Jasper's signature letter knives.",
+   "bestFor": "Best for Mapach: a balanced mix for a pickpocket who can do a bit of everything.",
+   "desc": "Mapach's signature courier knives.",
    "pool": true,
    "icon": "wpn_sig_jasper"
   },

@@ -555,7 +555,7 @@ namespace Aetherweave
             var r = CommonRoll();
             Add(SeedId(r), 1);
             Game.Commit();
-            return "Jasper brought back a " + Crop(r).name + " seed from his rounds.";
+            return "Mapach brought back a " + Crop(r).name + " seed from his rounds.";
         }
 
         /// <summary>Places the best crew: each open plot in turn gets the free hero who adds the most to the whole farm.</summary>

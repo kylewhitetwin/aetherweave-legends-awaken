@@ -256,8 +256,8 @@ stage("1-13", "Ore for the Forge", 8, 0.9, [[T, B], [T, C, B]],
 stage("1-14", "The Rough Quarter", 8, 0.9, [[B, G], [T, B, G]],
       ("The Rough Quarter", "market_eve", [("N", "The rough quarter, afternoon. Narrow lanes, too many shadows.")]), None)
 
-stage("1-15", "Jasper's Orders", 9, 0.95, [[G, T, B], [G, G, T]],
-      ("Jasper's Orders", "dusk", [
+stage("1-15", "Mapach's Orders", 9, 0.95, [[G, T, B], [G, G, T]],
+      ("Mapach's Orders", "dusk", [
           ("N", "At the quarry gate, a raccoon in a courier's satchel is waiting on the ore carts."),
           ("S", "jasper", "happy", "Ore for Garrick, order of the chief, forty baskets, deliver by sundown, and yes, before you ask, I've read it."),
           ("S", "tezca_prince", "surprised", "You read the chief's orders?"),
@@ -265,7 +265,7 @@ stage("1-15", "Jasper's Orders", 9, 0.95, [[G, T, B], [G, G, T]],
           ("N", "He hands Tezca a letter."),
           ("S", "jasper", None, "This one's yours, by the way. From Ollin. It says, and I'm quoting, 'Please come home before dark.'"),
       ]),
-      ("Jasper's Orders", "dusk", [("N", "The carts roll back to the forge. Garrick hums the whole way.")]))
+      ("Mapach's Orders", "dusk", [("N", "The carts roll back to the forge. Garrick hums the whole way.")]))
 
 stage("1-16", "The Runner", 9, 0.95, [],
       ("The Runner", "palace", [

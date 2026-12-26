@@ -164,7 +164,7 @@ namespace Aetherweave
             { "ollin", new[] { "Point to you. I'll remember it.", "Oh! Sorry! Was that mine?", "Match done. Everybody drink some water.", "You won. Well done. Water." } },
             { "reyn", new[] { "Watch the ball.", "Hm. Good eye.", "Done.", "You earned that." } },
             { "finn", new[] { "Hehe. Gotcha.", "Hey! Okay, that was good.", "Ha! I win! Teeth and all!", "Fine. FINE. You're good. Again?" } },
-            { "jasper", new[] { "Saw it coming. I always do.", "Hm. Didn't read that one.", "I'll be writing about this win.", "Well played. Don't tell anyone." } },
+            { "jasper", new[] { "Saw it coming. I always do.", "Hm. Didn't read that one.", "I'll be telling everyone about this win.", "Well played. Don't tell anyone." } },
             { "ozric", new[] { "Three hundred years of practice. Well. Of something.", "Ah. My hips are mostly snake.", "Ha! The old snake wins!", "Hmph. Tea, then. Loser makes it." } },
             { "corin", new[] { "Watch your knees. And, point.", "Good. Nobody's hurt. That's the main thing.", "I won? I... won. Huh.", "Good match. Now, does anything ache?" } },
             { "durgan", new[] { "HA! Too strong!", "WHAT? No. Fine. Good hit.", "VICTORY! Someone tell Bram!", "...Best of five?" } },
@@ -340,13 +340,13 @@ namespace Aetherweave
             L(Emotion.Serious, "Hold it up to the light. See the little fox in the corner? That's how you know it's one of mine."),
         };
 
-        /// <summary>Jasper at home in the feather-workers' quarter (evening). Approved by the owner 20 Dec.</summary>
+        /// <summary>Mapach (id jasper) at home in the feather-workers' quarter (evening). Approved by the owner 20 Dec.</summary>
         [NoAutoStaticsCleanup] public static readonly Line[] JasperHome =
         {
-            L(Emotion.Happy, "Weaver! Come in, come in. Mind the string. And the letters on it. And the string."),
-            L(Emotion.Neutral, "Every one of these is a letter I wrote and haven't sent. Yet. Some letters need to sit a while."),
+            L(Emotion.Happy, "Weaver! Come in, come in. Mind the string. And the messages on it. And the string."),
+            L(Emotion.Neutral, "Every one of these is a message I painted and haven't sent. Yet. Some messages need to sit a while."),
             L(Emotion.Embarrassed, "The hat? Courier's hat. It's ugly. It's also seen every street in Tonatitlan, so it gets to stay."),
-            L(Emotion.Serious, "The feather-workers pin their orders to their doors. I read them all. Professional habit. I never tell."),
+            L(Emotion.Serious, "The feather-workers hang their painted orders by their doors. I read them all. Professional habit. I never tell."),
         };
 
         /// <summary>Garrick at his forge in the stonemasons' quarter (late evening). Approved by the owner 20 Dec.</summary>
@@ -487,8 +487,8 @@ namespace Aetherweave
                 new[] { L(Emotion.Happy, "Tea? It's only a tiny hex. You'll barely notice the hiccups."), L(Emotion.Happy, "Fen-mint, swamp-rose, a dash of curse. Bestseller.") },
                 new[] { L(Emotion.Serious, "Night brews are stronger. Sip slowly. Or don't. I'll watch."), L(Emotion.Neutral, "The bog says hello. It always says hello.") } } },
             { "jasper", new[] {
-                new[] { L(Emotion.Embarrassed, "Three letters for the palace, one for you. …I may have read it. It's lovely."), L(Emotion.Happy, "Any letter, any time. Smaller fee if you don't ask questions.") },
-                new[] { L(Emotion.Happy, "Best view of every window in the city. For delivery purposes."), L(Emotion.Surprised, "Shh. Someone down there is writing a love letter. Riveting.") } } },
+                new[] { L(Emotion.Embarrassed, "Three messages for the palace, one for you. …I may have read it. It's lovely."), L(Emotion.Happy, "Any message, any time. Smaller fee if you don't ask questions.") },
+                new[] { L(Emotion.Happy, "Best view of every window in the city. For delivery purposes."), L(Emotion.Surprised, "Shh. Someone down there is painting a message to a sweetheart. Riveting.") } } },
             { "griff", new[] {
                 new[] { L(Emotion.Happy, "Drink's on you, Weaver! …What? I'm paid in coin, not generosity."), L(Emotion.Happy, "HA! Did you hear the one about the jaguar and the canoe? Neither did I.") },
                 new[] { L(Emotion.Happy, "Tavern's best after dark. Louder. Better stories. Worse decisions."), L(Emotion.Happy, "Pull up a stool. I'll tell you how I lost that tooth. Version three.") } } },
