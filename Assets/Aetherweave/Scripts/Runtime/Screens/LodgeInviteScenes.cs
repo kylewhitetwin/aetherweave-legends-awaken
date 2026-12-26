@@ -2215,7 +2215,7 @@ namespace Aetherweave
                     "N:I want a boat he'd have laughed at. Too honest to make money. Just nets and early mornings.",
                     "?He holds out the charcoal. \"It needs a name. You choose.\"|The Honest Mistake.|Name it after his father.",
                     "1>~He stares at you, then laughs so hard he has to sit on the sea chest.",
-                    "1>H:The Honest Mistake. Oh, that's perfect. That's exactly what it is. I'm painting it on the side, big enough to read from the causeway.",
+                    "1>H:The Honest Mistake. Oh, that's perfect. That's exactly what it is. I'm painting it on the side, big enough to see from the causeway.",
                     "2>~He goes very still. Then he marks a name at the top of the drawing, slowly. You don't know it. He does.",
                     "2>S:He'd hate it. A clean boat with his name on it. ...Good. Let him have one thing that floats.",
                     "N:You'll come out on her first trip. That's not a question. Someone has to watch me be legal.",
@@ -2273,21 +2273,20 @@ namespace Aetherweave
                     "N:Every other port, I had a boat packed by the end of the second week. Here, I unpacked. I don't even know when.",
                     "S:I think it's because when I come back from a job, you're here. You ask how it went. Nobody's ever asked how it went.",
                     "H:I blame you entirely. Now come on, let's find a star nobody's watching. That one. Nobody's watching it. We'll keep an eye on it.") },
-                { "bath", Sc("marrek",
-                    "~Kanek floats on his back in the warm pool, completely at ease, as if water were his natural home.",
+                { "bath", Sc("marrek",   // owner-approved 26 Dec: a light bath (the old one told the old Aldent lore)
+                    "~Kanek floats on his back in the warm pool, paws folded on his chest, completely at ease.",
                     "H:Best place in the city. Nobody can hide anything in a bath. Very relaxing for a smuggler.",
-                    "~He drifts for a while, then speaks without opening his eyes.",
-                    "S:When Aldent's ships came, his people paid me to do exactly what I'm good at. Moving things nobody should see. Shards. Weapons. People.",
-                    "S:I've smuggled a lot of things in my life. But I never moved people against their will. Until him.",
-                    "~The steam hangs heavy. He's quiet.",
-                    "N:I remember every face. Every boat. I'm going to find every one of them. Make it right, if I can.",
-                    "N:You got me out of there. And you never asked what I'd done for them. You just let me start over.",
-                    "H:Most generous thing anyone's ever done for me. And I've been given some very generous bribes.",
-                    "~He opens his eyes and looks at you through the steam, more seriously than you've seen him look at anything.",
-                    "S:When I go looking for those people, I'd like you to know where I am. Every time. I've never told anyone where I was going. Not once.",
-                    "N:Somebody should know. If the boat doesn't come back, somebody should know where to look. I'd like that to be you.",
-                    "E:...That was a lot of honesty. I'm out of practice. It's making my teeth itch.",
-                    "H:Right! Who wants to see how long I can float without moving? The record is me. Forty minutes.") },
+                    "~He opens one eye.",
+                    "E:The attendant caught a merchant sneaking in a gourd of octli last week. Under a folded cloth. Amateur.",
+                    "~He sinks until only his nose and whiskers show, then comes up spluttering happily.",
+                    "H:Otters are built for this. Fur that sheds water, lungs like a sack, and no shame at all.",
+                    "?He grins at you across the water.|\"Race you across.\"|\"How long can you hold your breath?\"",
+                    "1>~You push off together. He reaches the far wall before you've finished your first stroke, and waits there, grinning.",
+                    "1>H:I'd let you win, but you'd know. You'd know, Weaver.",
+                    "2>~He grins, takes a breath and vanishes. The water goes very still. A long while later, a pebble lands on your head from behind.",
+                    "2>H:Forty breaths. And I went round you twice. Don't ask how.",
+                    "N:Back home, my mother sent me under the pier for dropped beans. I always came up with more than anyone dropped. Never worked out where the extra came from. ...That's a lie. I know exactly where.",
+                    "H:Right! Who wants to see how long I can float without moving? The record is me. Since breakfast.") },
                 { "room", Sc("marrek",
                     "~You hear a soft scrape at your window. Kanek climbs in from the terrace, grinning.",
                     "H:Front doorways are for honest people. I'm working on it. Baby steps.",
@@ -2331,6 +2330,32 @@ namespace Aetherweave
                     "2>S:You still took the tally book. You still let me in. That's more than anyone's ever done.",
                     "2>H:Next time I'll warn you before I fall apart. Give you time to find a towel.",
                     "2>H:I'll use the doorway next time. Probably. Rule one: always smile.") },
+                { "marrek_final1", Sc("marrek",   // owner-approved 26 Dec ("The first trip"): his final scene, after your room; it follows the boat's name from his home scene
+                    "~Dawn in the fishers' quarter. A small, broad canoe rocks at the end of the dock, so new the wood still smells of sap. Its sides are sanded smooth as a river stone.",
+                    "H:Forty days of sanding. Forty. My paws have forgotten what rough feels like.",
+                    "~Painted along the side, big enough to see from the causeway: a laughing fish and a cracked pot, in his own marks. The Honest Mistake.",
+                    "H:Say it out loud. ...Every time I see it, I laugh. Every time.",
+                    "~He hands you a paddle and pushes off. Nets, a gourd of water, two tamales wrapped in leaves. Nothing under the boards.",
+                    "N:Feel that? Nothing hidden anywhere. Strangest feeling in the world. Light.",
+                    "~Out on the lake, he drops the net, and the two of you wait while the sun comes up over the far shore. He unwinds his father's star-reading cord from his wrist and runs the last knot through his fingers.",
+                    "S:Last star's going out. My father always said that's when the fish wake up.",
+                    "~The net comes up heavy with fat silver fish. Kanek stares at them.",
+                    "H:Honest fish. Caught honestly. On an honest boat. ...I'm going to sell these for exactly what they're worth, and I'm going to hate every bean of it.",
+                    "~On the way back, he takes out his tally book, opens a fresh page and marks one small sign.",
+                    "E:The first trip. Paid in full. ...That page is for honest things. It's going to stay very short. Don't laugh.") },
+                { "marrek_final2", Sc("marrek",   // owner-approved 26 Dec ("The first trip"): his final scene, after your room; it follows the boat's name from his home scene
+                    "~Dawn in the fishers' quarter. A small, broad canoe rocks at the end of the dock, so new the wood still smells of sap. Its sides are sanded smooth as a river stone.",
+                    "H:Forty days of sanding. Forty. My paws have forgotten what rough feels like.",
+                    "~Along the side is a sign you don't know: his father's name, in Kanek's own marks. He touches it once as he passes.",
+                    "N:He goes out on a clean boat today. About time somebody in my family did.",
+                    "~He hands you a paddle and pushes off. Nets, a gourd of water, two tamales wrapped in leaves. Nothing under the boards.",
+                    "N:Feel that? Nothing hidden anywhere. Strangest feeling in the world. Light.",
+                    "~Out on the lake, he drops the net, and the two of you wait while the sun comes up over the far shore. He unwinds his father's star-reading cord from his wrist and runs the last knot through his fingers.",
+                    "S:Last star's going out. My father always said that's when the fish wake up.",
+                    "~The net comes up heavy with fat silver fish. Kanek stares at them.",
+                    "H:Honest fish. Caught honestly. On an honest boat. ...I'm going to sell these for exactly what they're worth, and I'm going to hate every bean of it.",
+                    "~On the way back, he takes out his tally book, opens a fresh page and marks one small sign.",
+                    "E:The first trip. Paid in full. ...That page is for honest things. It's going to stay very short. Don't laugh.") },
             };
 
 
@@ -5135,7 +5160,7 @@ namespace Aetherweave
                 case "ishan/bath": case "ishan/room": return LoreReview;
                 case "griff/bath": case "griff/room": return LoreReview;
                 // owner, 26 Dec: Kanek's lodge opens once he first reaches Tonatitlan (7-16); his room after the siege's lake battle (11-15)
-                case "marrek/room": return "11-15";
+                case "marrek/room": case "marrek/marrek_final1": case "marrek/marrek_final2": return "11-15";
                 case "marrek/marrek_home": case "marrek/tavern": case "marrek/canoe": case "marrek/ball": case "marrek/stars": case "marrek/bath": return "7-16";
                 case "reyn/canoe": return "1-2";
                 case "ollin/room": return "2-1";   // owner, 26 Dec: it speaks of the crew

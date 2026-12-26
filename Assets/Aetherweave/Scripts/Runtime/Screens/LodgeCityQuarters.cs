@@ -865,6 +865,8 @@ namespace Aetherweave
                     float x = z < NEDockZ1 - 6f ? (side == 0 ? NEDockX0 + 0.2f : NEDockX1 - 0.2f) : (side == 0 ? NEDockX0 - 1.8f : NEDockX1 + 1.8f);
                     Round("DockPost", mWood, st, new Vector3(x, -2.4f, z), 0.14f, 3.0f, 8, 1f, false);
                 }
+            // Kanek's honest canoe, moored off the dock's end once you've seen his boat plans (owner, 26 Dec, "The first trip")
+            if (SceneSeen("marrek", "marrek_home")) Canoe(st, new Vector3(NEDockX1 + 2.9f, -1.45f, NEDockZ1 - 3.4f), 0f, false);
             // the north ring's lane crosses the dock at z 154..158
             Barrier(NEDockX0 - 0.3f, NEDockX0, 0f, 1.6f, q.z1, WallZN - 28f); Barrier(NEDockX1, NEDockX1 + 0.3f, 0f, 1.6f, q.z1, WallZN - 28f);
             Barrier(NEDockX0 - 0.3f, NEDockX0, 0f, 1.6f, WallZN - 24f, NEDockZ1 - 6f); Barrier(NEDockX1, NEDockX1 + 0.3f, 0f, 1.6f, WallZN - 24f, NEDockZ1 - 6f);

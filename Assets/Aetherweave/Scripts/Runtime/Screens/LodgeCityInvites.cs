@@ -112,6 +112,9 @@ namespace Aetherweave
             // owner, 26 Dec: Nilo's final scene, at noon at the market gate, after your room (one line follows your answer there)
             new Outing { id = "nilo_final1", name = "The big wall", place = "The Market Gate", bondNeeded = 5, dayOnly = true, you = new Vector3(27f, 0.03f, 0f), youFace = 270f, him = new Vector3(25.2f, 0.03f, 0.4f), hisFace = 90f },
             new Outing { id = "nilo_final2", name = "The big wall", place = "The Market Gate", bondNeeded = 5, dayOnly = true, you = new Vector3(27f, 0.03f, 0f), youFace = 270f, him = new Vector3(25.2f, 0.03f, 0.4f), hisFace = 90f },
+            // owner, 26 Dec: Kanek's final scene, at dawn at the end of the fishers' dock, after your room (it follows the boat's name from his home scene)
+            new Outing { id = "marrek_final1", name = "The first trip", place = "The Fishers' Dock", bondNeeded = 5, dawnOnly = true, you = new Vector3(98.4f, 0f, 132.4f), youFace = 90f, him = new Vector3(100.4f, 0f, 132.8f), hisFace = 270f },
+            new Outing { id = "marrek_final2", name = "The first trip", place = "The Fishers' Dock", bondNeeded = 5, dawnOnly = true, you = new Vector3(98.4f, 0f, 132.4f), youFace = 90f, him = new Vector3(100.4f, 0f, 132.8f), hisFace = 270f },
             // owner, 26 Dec: Durgan's final scene (Act 2), an evening at the tavern with Bram, after your room (it follows your loud or quiet answer there)
             new Outing { id = "durgan_final1", name = "The mead", place = "The Tavern", bondNeeded = 5, nightOnly = true, you = new Vector3(37f, 0f, 15.0f), youFace = 0f, him = new Vector3(37f, 0f, 17.6f), hisFace = 180f },
             new Outing { id = "durgan_final2", name = "The mead", place = "The Tavern", bondNeeded = 5, nightOnly = true, you = new Vector3(37f, 0f, 15.0f), youFace = 0f, him = new Vector3(37f, 0f, 17.6f), hisFace = 180f },
@@ -213,6 +216,9 @@ namespace Aetherweave
                 // owner, 26 Dec: Nilo's final scene opens after your room; one line follows your answer there
                 case "nilo_final1": return !(SceneSeen("nilo", "room") && SceneChoice("nilo", "room") == 1);
                 case "nilo_final2": return !(SceneSeen("nilo", "room") && SceneChoice("nilo", "room") == 2);
+                // owner, 26 Dec: Kanek's final scene opens after your room; it follows the boat's name from his home scene
+                case "marrek_final1": return !(SceneSeen("marrek", "room") && SceneSeen("marrek", "marrek_home") && SceneChoice("marrek", "marrek_home") == 1);
+                case "marrek_final2": return !(SceneSeen("marrek", "room") && SceneSeen("marrek", "marrek_home") && SceneChoice("marrek", "marrek_home") == 2);
                 case "xico_final1": return !(SceneSeen("xico", "room") && SceneChoice("xico", "room") == 1);
                 case "xico_final2": return !(SceneSeen("xico", "room") && SceneChoice("xico", "room") == 2);
                 // owner, 26 Dec: Durgan's final scene opens after your room; it follows your loud or quiet answer there
