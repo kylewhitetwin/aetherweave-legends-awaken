@@ -1699,7 +1699,7 @@ namespace Aetherweave
             float[] zs = { -22f, -12f, 10f };
             int n = 0;
             foreach (var x in xs) foreach (var z in zs) Stall(mk, new Vector3(x, 0, z), n++);
-            // Kael's blade stall: a rack of blades behind the counter
+            // Mateo's blade stall: a rack of blades behind the counter
             for (int k = 0; k < 5; k++) Block("Blade", Lit(null, C(190, 196, 206)), mk, 38.6f, 38.7f, 1.0f, 2.2f, -13.2f + k * 0.55f, -13.1f + k * 0.55f, 1f, false);
             // Ozric's pot, steaming on his counter
             Round("TeaPot", Lit(null, C(70, 90, 60)), mk, new Vector3(29.2f, 1.0f, -11.4f), 0.35f, 0.45f, 12, 1f, false);
@@ -1777,7 +1777,7 @@ namespace Aetherweave
             CanalRail(st, -30.35f, -30f, new[] { -13.3f, -10.7f, 2f, 6f, 12.7f, 15.3f });
             CanalRail(st, -36f, -35.65f, new[] { -13.3f, -10.7f, 12.7f, 15.3f, 99f, 99f });
             Bridge(st, -12f);
-            Bridge(st, 14f);   // Kael's bridge at night
+            Bridge(st, 14f);   // Mateo's bridge at night
             // the canoe pier on the east bank
             Block("Pier", mWood, st, -33.2f, -30f, -1.2f, 0f, 2f, 6f, 1f);
             Canoe(st, new Vector3(-34.6f, -1.45f, 4f), 0f, false);
@@ -1793,7 +1793,7 @@ namespace Aetherweave
                 float len = 5f + (float)rng.NextDouble() * 3f, h = 4.5f + (float)rng.NextDouble() * 3f;
                 float z1 = Mathf.Min(z + len, SZ1 - 0.6f);
                 var wm = CityTex.Load("plaster_wall") != null ? Surface("plaster_wall", null, Color.white, 4f, Color.Lerp(walls[idx % walls.Length], Color.white, 0.6f)) : Lit(CityTex.Plaster(), walls[idx % walls.Length]);
-                // three of them are heroes' homes you can walk into: Toma's (first), Vesper's (by the alley), Kael's (facing his bridge)
+                // three of them are heroes' homes you can walk into: Toma's (first), Vesper's (by the alley), Mateo's (facing his bridge)
                 string owner = idx == 0 ? "toma" : idx == 2 ? "vesper" : (z <= 14f && z1 >= 14f ? "kael" : null);
                 if (owner != null && Game.DB.Character(owner) != null) HeroHome(houses, st, new Vector3(HouseFront, 0f, (z + z1) * 0.5f), -90f, z1 - z, HouseFront - (SX0 + 0.4f), h, wm, owner);
                 else House(houses, st, new Vector3(HouseFront, 0f, (z + z1) * 0.5f), -90f, z1 - z, HouseFront - (SX0 + 0.4f), h, wm, 500 + idx, Quality >= 1 ? 2 : 1, true, false);

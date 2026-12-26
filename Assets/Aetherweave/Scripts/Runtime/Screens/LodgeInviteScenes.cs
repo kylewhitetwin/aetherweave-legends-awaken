@@ -4,7 +4,7 @@ namespace Aetherweave
 {
     /// <summary>
     /// The invitation scenes. DRAFTS until the owner has gone over each hero's scenes with Claude and approved them:
-    /// only heroes listed in ApprovedHeroes can be invited. Batch 1 (Tezca, Toma, Kael) approved 20 Dec 2026.
+    /// only heroes listed in ApprovedHeroes can be invited. Batch 1 (Tezca, Toma, Mateo) approved 20 Dec 2026.
     /// Each line: "~" narration, "?question|answer|answer" a choice, else a mood letter and a colon, then his words.
     /// A line starting "1>" or "2>" plays only after that answer to the scene's choice; "F>" only once the Tlaxcatlan feast
     /// (TlaxcatlanFeast) is cleared (the markers combine: "1>F>..."). "@hector|S:..." is a line someone other than the scene's
@@ -638,9 +638,9 @@ namespace Aetherweave
 
             d["kael"] = new Dictionary<string, HangLine[]>
             {
-                // Approved by the owner 20 Dec ("Kael and Noct: personal areas")
+                // Approved by the owner 20 Dec ("Mateo and Noct: personal areas")
                 { "kael_drills", Sc("kael",
-                    "~Morning light falls across the floor. Kael moves through his drills in silence, each step exactly where the last one was.",
+                    "~Morning light falls across the floor. Mateo moves through his drills in silence, each step exactly where the last one was.",
                     "N:Weaver. You're early. Good. Take a practice blade. The light one.",
                     "~He shows you a stance, then adjusts your elbow by an inch, without a word.",
                     "N:In Seville, my maestro said: a duel is a conversation. Most people talk too much.",
@@ -649,23 +649,23 @@ namespace Aetherweave
                     "1>N:Good. Feet first. Then the blade. Then, eventually, the talking.",
                     "2>~He looks at you for a long moment.",
                     "2>H:...Thank you. That's kind. I'll try to deserve it.",
-                    "~He hangs the blades back on the rack, in order, and pours two cups of very strong coffee.",
+                    "~He hangs the blades back on the rack, in order, and pours two cups of very strong cacao, no honey.",
                     "N:Here. It's terrible. Drink it anyway. Same time tomorrow.") },
                 { "tavern", Sc("kael",
-                    "~Kael takes the seat with his back to the wall and a clear view of the door. Habit.",
+                    "~Mateo takes the seat with his back to the wall and a clear view of the doorway. Habit.",
                     "N:Here.",
-                    "~Nsaku brings two plates of grilled fish. Kael inspects his like it might challenge him.",
+                    "~The tavern keeper brings two plates of grilled fish. Mateo inspects his like it might challenge him.",
                     "N:Good char.",
-                    "~He glances at the clock above Nsaku's bar and frowns, as if it has personally offended him.",
+                    "~He glances at the sunset through the doorway and frowns, as if it has personally offended him.",
                     "C:Supper. At sundown. In Spain we eat at ten. At night. ...I was hungry for a month when I came.",
-                    "~He eats neatly and in silence. Across the room, Hildergrant waves a deck of cards at him. Kael does not look up.",
+                    "~He eats neatly and in silence. Across the room, Hildergrant waves a deck of cards at him. Mateo does not look up.",
                     "S:No.",
                     "~A while later he slides his plate's last piece of fish onto yours without comment.",
                     "N:You train hard. Eat.",
                     "~When you stand to leave, he stays seated a moment longer.",
                     "N:...Again. Sometime.") },
                 { "canoe", Sc("kael",
-                    "~Kael takes the paddle without asking. His strokes are short, even, and exactly on time.",
+                    "~Mateo takes the paddle without asking. His strokes are short, even, and exactly on time.",
                     "N:Sit. Balance.",
                     "~The city falls behind. Out on open water, his shoulders drop a fraction.",
                     "N:Quiet out here.",
@@ -679,7 +679,7 @@ namespace Aetherweave
                     "~He looks back across the lake at the white city for a long moment.",
                     "N:Good view. Worth the paddle.") },
                 { "ball", Sc("kael",
-                    "~Kael circles the court once, studying the slope of the walls and the height of the rings.",
+                    "~Mateo circles the court once, studying the slope of the walls and the height of the rings.",
                     "S:Angle. Speed. Spin.",
                     "S:Tlachi told me. The ball is the sun. Sacred. ...I played it like a game, my first week. Laughed when I missed. People went quiet.",
                     "N:I bowed to the ring after. Every time since. Respect. Like the salute before a duel.",
@@ -692,13 +692,13 @@ namespace Aetherweave
                     "H:Better.",
                     "~It might be the first time you've seen him almost smile.") },
                 { "stars", Sc("kael",
-                    "~Kael leans on the parapet with his arms crossed. The wind tugs at his coat.",
+                    "~Mateo leans on the parapet with his arms crossed. The wind tugs at his coat.",
                     "N:Couldn't sleep?",
                     "~He doesn't wait for an answer. For a long time he just watches the lake.",
                     "N:Where I trained, we counted stars to stay awake on watch.",
                     "S:I always lost count. Started over. Every night.",
                     "N:In Spain, at this hour, the bells would ring. Every church in the city. Here it's drums from the temple. Conch shells.",
-                    "H:First night, the conch woke me. I drew my sword at it. ...Don't tell Durgan.",
+                    "H:First night, the conch woke me. I drew my sword at it. ...Don't tell Hildergrant.",
                     "~A shooting star crosses the sky. He follows it with his eyes, not his head.",
                     "N:Wish?",
                     "~You shrug. He nods, as if that's the right answer.",
@@ -706,7 +706,7 @@ namespace Aetherweave
                     "~After a while, without turning, he says one more thing.",
                     "N:...Glad you came up.") },
                 { "bath", Sc("kael",
-                    "~Kael sits on the edge of the pool for a long time before getting in, as if the water needs to prove itself.",
+                    "~Mateo sits on the edge of the pool for a long time before getting in, as if the water needs to prove itself.",
                     "N:Warm.",
                     "~He lowers himself in up to the shoulders. Slowly, the line of his back unknots.",
                     "N:Old cut. Left shoulder. Aches when it's cold. You've seen it. You never asked.",
@@ -715,16 +715,15 @@ namespace Aetherweave
                     "~He scoops water over his shoulder and watches it run down the scar.",
                     "N:My teacher said a swordsman's silence is his armour. I wore it so long I forgot how to take it off.",
                     "S:Here it was worse. Different words. Different bows. Who speaks first to whom. I didn't know any of it. So I said nothing. Safer than saying it wrong.",
-                    "N:You were new too. Further from home than me. You asked anyway. Every custom. Every word. You weren't afraid to get it wrong. I watched, and I learned from that.",
-                    "S:Then you came. You never pushed. You just stayed. Every time I said one word, you waited for the next one.",
+                    "S:And you never pushed. You just stayed. Every time I said one word, you waited for the next one.",
                     "E:Nobody's ever waited for the next one.",
                     "~Steam rises between you. Somewhere outside, the canal laps at the quay.",
                     "N:I practise every day so I never need luck again. But this, being here with you. That's luck too. The good kind.",
                     "E:...That's more than I've said in a month. Strange. With you it doesn't feel like an opening.",
-                    "N:Don't tell Durgan about the bathhouse. He'd make it a contest.",
+                    "N:Don't tell Bram about the bathhouse. He'd make it a contest.",
                     "H:Stay a while longer. I'm not done talking yet. Apparently.") },
                 { "room", Sc("kael",
-                    "~Kael knocks once. When you open the door, he's holding a covered basket in both hands, and he looks almost nervous.",
+                    "~Mateo raps once on the doorpost. When you draw the curtain, he's holding a covered basket in both hands, and he looks almost nervous.",
                     "N:You asked. So I came. I brought supper. ...At ten. Spanish time. Forgive me.",
                     "~He unbuckles his rapier and lays it carefully across your desk, then sets the basket beside it.",
                     "S:Where I'm from, you don't put down your blade in someone else's house. Unless you trust them with your life.",
@@ -732,7 +731,7 @@ namespace Aetherweave
                     "E:A story. My first week. I went to the market and asked Itzi for a tortilla. She gave me these. Flat. Maize. I said no. A tortilla. She said, this is a tortilla.",
                     "E:We argued. Ten minutes. Half the market came to watch. Both of us were right.",
                     "~He sits on the windowsill, one knee up, the city lights behind him.",
-                    "N:This one is my mother's. Tortilla de patatas. Seville. Every Sunday. I made it with potatoes from the chinampas. And the eggs from Tochin's terrible turkeys.",
+                    "N:This one is my mother's. Tortilla de patatas. Seville. Every Sunday. I made it with potatoes a southern trader brought up the river. And the eggs from Tochin's terrible turkeys.",
                     "N:This one is Itzi's. She taught me after the argument. As an apology. Or a victory. I'm not sure which.",
                     "~He's quiet for a while, looking at the two plates.",
                     "S:When I came here, everything was wrong. The food. The hours. The gods. How you greet an elder. When you bow, and how low. I didn't know any of it.",
@@ -1133,7 +1132,7 @@ namespace Aetherweave
                     "H:And I realised: the treasure was never the books. It was the people who wanted to read them.",
                     "~He holds up his list. At the top, in large careful glyphs: a crocodile.",
                     "E:Bram. My first pupil. He wants to read the Pit's tally boards himself, so nobody can cheat him again. I believe you had something to do with that.",
-                    "N:Tochin wants to join. Two of Itzi's grandchildren. A porter from the docks who's never held a brush. Even Kael, though he insists it's only to read the market signs.",
+                    "N:Tochin wants to join. Two of Itzi's grandchildren. A porter from the docks who's never held a brush. Even Mateo, though he insists it's only to read the market signs.",
                     "S:An evening school, Weaver. In the palace courtyard. Open to anyone. No seals. No doors.",
                     "C:I've taught the sons of lords for thirty years. Never a porter. Never a fighter. I don't know where to start. So I'm asking you. What's the first lesson?",
                     "?What should Elden teach first?|How to read the glyphs|How to ask questions",
@@ -1272,7 +1271,7 @@ namespace Aetherweave
                     "S:At the burning, I laughed. The whole time. Everyone thought I'd gone mad. I just couldn't stop. If I'd stopped laughing, I'd have stopped everything.",
                     "D:We never drank them home. That's the custom. You fill every mug and drink the dead to the Feast Table. I never did it. I couldn't sit at a table with seven empty seats.",
                     "~He unstops the jar and fills all eight mugs, slowly, carefully, not spilling a drop.",
-                    "N:I can now. Because the table's not empty anymore. Bram. Kael. The little ones. You.",
+                    "N:I can now. Because the table's not empty anymore. Bram. Mateo. The little ones. You.",
                     "S:So tonight I'm drinking them home. Properly. And I want you there. You're my war-band now. They'd want to meet you.",
                     "~He sets a ninth cup in front of you, a plain one, and fills it.",
                     "N:There are two ways to do this. My people's way, loud enough to wake the dead. Or quiet. Ragna always said I should try quiet once.",
@@ -1352,9 +1351,9 @@ namespace Aetherweave
                     "~You pick another. He doesn't even look at it.",
                     "N:Seven of flames. It's always the seven with you. You're an honest sort. Honest people reach for the middle.",
                     "N:Luck isn't magic, you know. It's paying attention when nobody else is.",
-                    "~Across the room, Kael ignores him pointedly. Hildergrant waves anyway.",
+                    "~Across the room, Mateo ignores him pointedly. Hildergrant waves anyway.",
                     "H:One day he'll play. They all play eventually.",
-                    "S:I keep a count, you know. Every hand I folded, every offer I turned down. Kael's on it. So is a whole fleet. You're the only thing on the other side.",
+                    "S:I keep a count, you know. Every hand I folded, every offer I turned down. Mateo's on it. So is a whole fleet. You're the only thing on the other side.",
                     "H:Dinner's on me tonight, Weaver. Consider it an investment. Anyone this easy on the eyes is the safest bet in Tonatitlan.") },
                 { "canoe", Sc("hildergrant",
                     "~Hildergrant settles into the canoe and immediately puts his feet up on the side.",
@@ -1879,7 +1878,7 @@ namespace Aetherweave
 
             d["noct"] = new Dictionary<string, HangLine[]>
             {
-                // Approved by the owner 20 Dec ("Kael and Noct: personal areas")
+                // Approved by the owner 20 Dec ("Mateo and Noct: personal areas")
                 { "noct_bells", Sc("noct",
                     "~The last of the sun is leaving the window. Noct sits at his desk with a pen, not writing.",
                     "N:Weaver. You came up all those stairs. Either you're kind or you're lost.",
@@ -5082,7 +5081,9 @@ namespace Aetherweave
                 // the new campaign (25 Dec): Hildergrant joins the road at 2-5 and Marrek at 6-18; Lucien, Ishan and Nsaku were
                 // freed bosses of the old campaign and aren't bound in the new one, so their scenes that speak of it wait for a lore review
                 case "hildergrant/room": case "hildergrant/hild_cards": return "8-6";   // owner, 26 Dec: they name Aldent, first named at 8-6
-                case "hildergrant/tavern": return "4-21";   // owner, 26 Dec: Kael is there, and first appears at 4-21
+                // owner, 26 Dec: Mateo (id kael) first reaches Tonatitlan at 9-16, and his scenes speak of his first weeks in the city
+                case "kael/kael_drills": case "kael/tavern": case "kael/canoe": case "kael/ball": case "kael/stars": case "kael/bath": case "kael/room": return "9-16";
+                case "hildergrant/tavern": return "4-21";   // owner, 26 Dec: Mateo is there, and first appears at 4-21
                 case "lucien/bath": case "lucien/room": return LoreReview;
                 case "ishan/bath": case "ishan/room": return LoreReview;
                 case "griff/bath": case "griff/room": return LoreReview;

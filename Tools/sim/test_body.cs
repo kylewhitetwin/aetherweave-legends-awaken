@@ -472,9 +472,9 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Check(bt.hp<hp0 && bev.Exists(x=>x.text=="Burn") && bt.burnTurns==cfg.burnTurns-1,"burn ticks fire damage at the start of the burning enemy's turn ("+(int)(hp0-bt.hp)+" HP)");
   for(int i=0;i<cfg.burnTurns;i++){ bt.hp=bt.maxHp; bt.dead=false; g.EnemyAct(bt); }
   Check(!bt.Burning && bt.burnStacks==0,"the burn fades after "+cfg.burnTurns+" turns");
-  // Kael's Thousand Ash Petals stacks burns (up to the cap) across its strikes
+  // Mateo's Thousand Ash Petals stacks burns (up to the cap) across its strikes
   int stacked=0, capped=0; for(int k=0;k<40;k++){ var kb=Fight3(new[]{"kael","hector"},new[]{"boss_caelum"},50+k); var ka=kb.heroes[0]; ka.energy=cfg.ultimateCost; kb.HeroAct(ka,ActionKind.Ultimate,kb.enemies[0]); var e=kb.enemies[0]; if(e.burnStacks>=2) stacked++; if(e.burnStacks>cfg.burnMaxStacks) capped++; }
-  Check(stacked>0 && capped==0,"Kael's Thousand Ash Petals stacks burns ("+stacked+"/40 reached 2+), never past "+cfg.burnMaxStacks);
+  Check(stacked>0 && capped==0,"Mateo's Thousand Ash Petals stacks burns ("+stacked+"/40 reached 2+), never past "+cfg.burnMaxStacks);
   // a burning enemy heals less: a Cinder Bat's Drain is cut
   var d=Fight3(new[]{"hector"},new[]{"cinderbat"},8); var bat=d.enemies[0]; bat.hp=bat.maxHp*0.3f; float bHp=bat.hp; d.EnemyAct(bat); float healCold=bat.hp-bHp;
   var d2=Fight3(new[]{"hector"},new[]{"cinderbat"},8); var bat2=d2.enemies[0]; bat2.hp=bat2.maxHp*0.3f; bat2.burnStacks=1; bat2.burnTurns=3; bat2.burnDmg=0.0001f; float before2=bat2.hp; d2.EnemyAct(bat2); float healHot=bat2.hp-before2;
@@ -710,10 +710,10 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   Func<List<BattleEvent>,string,bool> Has=(l,txt)=>l.Exists(x=>x.text==txt);
   foreach(var id in new[]{"kael","rowan","marrek","lucien","noct","ishan","griff","thane","lumen","garrick"}) Check(MilestoneBook.Of(id)!=null,id+" has his milestones in the book");
   Check(Ascension.Milestones(4,4,5)==0 && Ascension.Milestones(4,4,6)==1 && Ascension.Milestones(4,5,0)==2,"4-star milestones open at rank 6 and on turning 5-star");
-  // Kael
+  // Mateo
   var k1=B(new[]{"kael"},3,11); var ka=U(k1,"kael"); ka.maxHp=ka.hp=1e7f; ka.cooldown=0; k1.HeroAct(ka,ActionKind.Skill,null); bool kcrit=false;
-  foreach(var en in k1.enemies){ var l=k1.EnemyAct(en); if(l.Exists(x=>x.type==BattleEventType.Damage&&x.source==ka&&x.crit)) kcrit=true; } Check(kcrit,"Kael r1: Ember Draw's counter crits");
-  var k2=B(new[]{"kael"},3,12); var kb=U(k2,"kael"); kb.energy=cfg.ultimateCost; k2.HeroAct(kb,ActionKind.Ultimate,k2.enemies[0]); Check(k2.enemies.Exists(x=>x.burnStacks>=3),"Kael r3: his ultimate leaves its target at 3 Burn stacks");
+  foreach(var en in k1.enemies){ var l=k1.EnemyAct(en); if(l.Exists(x=>x.type==BattleEventType.Damage&&x.source==ka&&x.crit)) kcrit=true; } Check(kcrit,"Mateo r1: Ember Draw's counter crits");
+  var k2=B(new[]{"kael"},3,12); var kb=U(k2,"kael"); kb.energy=cfg.ultimateCost; k2.HeroAct(kb,ActionKind.Ultimate,k2.enemies[0]); Check(k2.enemies.Exists(x=>x.burnStacks>=3),"Mateo r3: his ultimate leaves its target at 3 Burn stacks");
   // Brannoc
   { var qs=B(new[]{"brannoc","durgan"},3,13); var su=U(qs,"brannoc"); var sd=U(qs,"durgan"); sd.hp=sd.maxHp*0.4f; sd.shield=0; su.shield=0; su.cooldown=0; qs.HeroAct(su,ActionKind.Skill,null); Check(sd.shield>0 && su.taunt>0,"Suamo: Gilded Vow shields the most hurt ally, and he draws the attacks"); Check(sd.buffs.Exists(bf=>bf.stat==StatKind.DEF && bf.value>0f),"Suamo r1: the ally Gilded Vow shields gets +10% DEF"); }
   Check(CH["brannoc"].displayName=="Suamo" && CH["brannoc"].rarity==4 && CH["brannoc"].element==Element.Tide && CH["brannoc"].Class==Role.Tank && MilestoneBook.Of("brannoc").passive=="The Golden Vow" && HeroProfiles.Get("brannoc").age=="38","Suamo has Brannoc's card: 4-star Tide Tank with The Golden Vow and his profile");

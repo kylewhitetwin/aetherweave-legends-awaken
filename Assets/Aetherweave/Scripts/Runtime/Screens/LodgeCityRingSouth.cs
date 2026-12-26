@@ -201,7 +201,7 @@ namespace Aetherweave
             LookAt("Look at the arch", sd.P(6.5f, a0 - 1.5f), "A tall stone arch over the canal. Underneath, the light goes soft and green, and the city sounds far away.");
         }
 
-        // Noct's bell tower (approved 20 Dec, "Kael and Noct: personal areas"): a stone room on top of the south wall at
+        // Noct's bell tower (approved 20 Dec, "Mateo and Noct: personal areas"): a stone room on top of the south wall at
         // x -71..-61, reaching in over the garden strip, with a belfry and bell on its roof and its own stair just east
         const float NTx0 = -71f, NTx1 = -61f, NSx0 = -58f;
         static bool InNoctTower(Vector3 p) { return p.x > NTx0 && p.x < NTx1 && p.z > WallZS - WallThick && p.z < WallZS + 4f && p.y > CityWallH - 0.8f; }
@@ -244,7 +244,7 @@ namespace Aetherweave
             // its stair up the inside of the wall, just east of the tower
             WallStair(st, false, WallZS, NSx0, 1);
             NameRoom("Noct's Bell Tower", x0, x1, zo, zi, y - 1f, top);
-            // approved 20 Dec ("Kael and Noct: personal areas")
+            // approved 20 Dec ("Mateo and Noct: personal areas")
             LookAt("Look at the desk", new Vector3(x0 + 2f, y, WallZS + 1.2f), "Manuscript pages weighed down with stones, every margin full of tiny notes. Most are crossed out.");
             LookAt("Look at the window", new Vector3(mx, y, zi - 0.9f), "A narrow window over the whole city. At dusk the canals turn the colour of old copper.");
             LookAt("Look at the bell", new Vector3(mx + 0.6f, y, WallZS + 0.6f), "A bronze bell, green at the edges. A rope hangs down through the ceiling, within easy reach.");

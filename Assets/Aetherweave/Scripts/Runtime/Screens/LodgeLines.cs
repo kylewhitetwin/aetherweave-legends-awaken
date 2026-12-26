@@ -195,12 +195,12 @@ namespace Aetherweave
             { "kesh", new[] { "I'd call that a bargain.", "Hm. You drive a hard game.", "Won! And for a very fair price.", "You win. But I'll haggle for a rematch." } },
         };
 
-        // Kael and Noct, approved by the owner 20 Dec ("Kael and Noct: personal areas")
+        // Mateo and Noct, approved by the owner 20 Dec ("Mateo and Noct: personal areas")
         [NoAutoStaticsCleanup] public static readonly Line[] KaelSalle =
         {
             L(Emotion.Neutral, "En garde. ...That was a greeting, not a challenge. Mostly."),
             L(Emotion.Serious, "Footwork first. The blade only goes where the feet have already been."),
-            L(Emotion.Neutral, "Coffee's on the shelf. Strong. Don't add anything to it."),
+            L(Emotion.Neutral, "Cacao's on the shelf. Strong. Don't add honey to it."),
         };
         [NoAutoStaticsCleanup] public static readonly Line[] NoctTower =
         {

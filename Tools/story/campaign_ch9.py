@@ -6,7 +6,7 @@ Ironshod Soldier, the River Warrior and the Captain Carrasco boss. Run after cam
 
     python3 -I Tools/story/campaign_ch9.py
 
-Kael turns and joins the crew; Queen Jaci (Ari's aunt) gives Tezca the river shard; Ari sails everyone home.
+Mateo turns and joins the crew; Queen Jaci (Ari's aunt) gives Tezca the river shard; Ari sails everyone home.
 Script lines as in campaign_ch1.py. Running it again replaces Chapter 9 rather than adding it twice.
 """
 import json, os, sys
@@ -52,7 +52,7 @@ stage("9-2", "Mist and Moss", 69, 1.35, [[DM, NM], [DM, NM, NM]], "road",
       card("Mist and Moss", "dawn", "Trees bearded with moss, orchids on every branch, mist so thick that Tlachi keeps one hand on Tezca's shoulder. Things move in the cloud, close and quiet, and they are not birds."))
 
 stage("9-3", "The River's Head", 70, 1.35, [[W, RW], [W, W, RW]], "road",
-      card("The River's Head", "dusk", "The streams run together and become a river, brown and fast, going east. On the bank, Reyn crouches over the mud for a long time. Forty pairs of iron boots. Hounds. A big bird's feet, clawed like hands. And one set, light and careful, that he knows. \"Kael.\" Someone is going down this river ahead of them."))
+      card("The River's Head", "dusk", "The streams run together and become a river, brown and fast, going east. On the bank, Reyn crouches over the mud for a long time. Forty pairs of iron boots. Hounds. A big bird's feet, clawed like hands. And one set, light and careful, that he knows. \"Mateo.\" Someone is going down this river ahead of them."))
 
 stage("9-4", "Down the River", 70, 1.35, [[RJ, TB], [RJ, TB, TB]], "road",
       card("Down the River", "sky", "Kusi lashes balsa logs together with his knot-cord. \"I've never tied a boat,\" he says. \"It's only a very big knot.\" It floats. Mostly. The river carries them east, and the trees close over it like a roof."))
@@ -64,37 +64,37 @@ stage("9-6", "The Burned Village", 71, 1.4, [[IS, IS], [IS, IS, HD]], "",
       ("The Burned Village", "dusk", [
           ("N", "The village stood on stilts over the river. Now it is black posts in the water, still smoking. Burned nets hang from the poles. On the bank sit the survivors: giant otters, a pair of old river turtles, children wrapped in leaves."),
           ("N", "In the middle of the ash, a tiger in a dark coat is carrying river water in a clay pot from the ruins and pouring it over the last hut that still has a roof."),
-          ("S", "reyn", "serious", "Kael."),
-          ("N", "Tlachi steps in front of Tezca. Kael doesn't turn round. He fills the pot again."),
+          ("S", "reyn", "serious", "Mateo."),
+          ("N", "Tlachi steps in front of Tezca. Mateo doesn't turn round. He fills the pot again."),
           ("S", "kael", None, "Not today."),
           ("S", "tezca_prince", "angry", "Did you do this?"),
-          ("N", "Kael pours. Stops."),
+          ("N", "Mateo pours. Stops."),
           ("S", "kael", "serious", "No."),
           ("N", "An old giant otter gets up from the bank, leaning on a paddle."),
           ("S", "Moema", None, "He came four days ago, alone, in a little boat, asking for food. We gave him fish. He paid in iron, which nobody can eat. The next day the others came down the river behind him. The vulture."),
           ("S", "kusi", "surprised", "Vulture?"),
           ("S", "Moema", None, "A great bald bird in a red coat, who talks like stones in a pot. He wanted the way to the sacred lagoon. We wouldn't give it. So he burned our houses, one at a time, until somebody did."),
-          ("N", "Silence. Tezca looks at Kael."),
+          ("N", "Silence. Tezca looks at Mateo."),
           ("S", "kael", None, "Carrasco."),
           ("S", "reyn", "angry", "Your friend."),
           ("S", "kael", "serious", "No."),
-          ("N", "Shouts from the far end of the village: men in iron boots dragging the last canoes off the bank, torches in their hands. Carrasco's rearguard, come back for what's left. Kael draws his sword. For the first time, its point is not toward Tezca."),
+          ("N", "Shouts from the far end of the village: men in iron boots dragging the last canoes off the bank, torches in their hands. Carrasco's rearguard, come back for what's left. Mateo draws his sword. For the first time, its point is not toward Tezca."),
           ("C", "tezca_prince", [("Fight beside him!", "Together, then. Just this once."),
                                  ("Don't trust him.", "I don't. But they're burning the canoes!")]),
       ]),
       ("The Burned Village", "dusk", [
-          ("N", "Afterwards, the looters run for their boats. Kael wipes his blade on the grass and sheathes it. He doesn't leave. Kusi kneels among the children, his cord already out."),
+          ("N", "Afterwards, the looters run for their boats. Mateo wipes his blade on the grass and sheathes it. He doesn't leave. Kusi kneels among the children, his cord already out."),
           ("S", "kusi", None, "Hold still, little one. A good knot fixes almost anything."),
       ]))
 
 stage("9-7", "Carrasco's Men", 72, 1.4, [[IS, IS, HD], [IS, IS, IS]], "",
-      card("Carrasco's Men", "dusk", "At dusk more boats come up the river with torches lit, to finish what the rearguard started. Kael stands on the bank beside Tlachi and doesn't say a word. He doesn't need to."))
+      card("Carrasco's Men", "dusk", "At dusk more boats come up the river with torches lit, to finish what the rearguard started. Mateo stands on the bank beside Tlachi and doesn't say a word. He doesn't need to."))
 
-stage("9-8", "Kael Turns", 72, 1.0, [], "",
-      ("Kael Turns", "night", [
-          ("N", "Night. A fire on the bank. The survivors sleep under the one roof left. Moema has given the crew a canoe, one of three the looters didn't take. Kael sits apart from the fire, sharpening his sword. Tezca sits down next to him."),
+stage("9-8", "Mateo Turns", 72, 1.0, [], "",
+      ("Mateo Turns", "night", [
+          ("N", "Night. A fire on the bank. The survivors sleep under the one roof left. Moema has given the crew a canoe, one of three the looters didn't take. Mateo sits apart from the fire, sharpening his sword. Tezca sits down next to him."),
           ("S", "tezca_prince", "serious", "You could have gone back to him. You didn't."),
-          ("N", "For a long time Kael says nothing."),
+          ("N", "For a long time Mateo says nothing."),
           ("S", "kael", None, "The company was starving in the mountains. Carrasco sent me down the river to find food. I found these people. They fed me. They asked for nothing."),
           ("S", "kael", "sad", "I went back and told him. Fish, and canoes, and a village that knew the forest. He came for the fish. He stayed for the fire."),
           ("S", "tezca_prince", "sad", "You didn't know he would."),
@@ -107,7 +107,7 @@ stage("9-8", "Kael Turns", 72, 1.0, [], "",
           ("N", "He sets the whetstone down."),
           ("S", "kael", None, "Across the Ashen Sea, when I was young, Lord Aldent gave me my life. I owed it to him. I paid him with this blade, cut by cut. Tonight I counted what my cuts bought."),
           ("S", "kael", "serious", "Debt. Paid."),
-          ("N", "Across the river, a huge shape drops out of the dark onto a dead tree: a griffon vulture in a red coat, bald-headed, his wings as wide as a canoe is long. He shouts across the water in his own tongue. Kael listens, and translates without turning his head."),
+          ("N", "Across the river, a huge shape drops out of the dark onto a dead tree: a griffon vulture in a red coat, bald-headed, his wings as wide as a canoe is long. He shouts across the water in his own tongue. Mateo listens, and translates without turning his head."),
           ("S", "kael", None, "He says I'm a traitor."),
           ("S", "kael", None, "He says my lord will hear it in every port from here to the sea."),
           ("S", "kael", None, "He says he knows the way to the lagoon now, and he'll be there first."),
@@ -119,9 +119,9 @@ stage("9-8", "Kael Turns", 72, 1.0, [], "",
           ("S", "reyn", "serious", "I don't trust him, Tezca."),
           ("S", "tezca_prince", "serious", "I know. I'm asking you to trust me."),
           ("C", "tezca_prince", [("He comes with us.", "He comes with us. That's my call, Reyn."),
-                                 ("Let Kael choose.", "Kael? It's your choice.")]),
+                                 ("Let Mateo choose.", "Mateo? It's your choice.")]),
           ("S", "kael", None, "With you."),
-          ("N", "Reyn looks at Kael for a long moment."),
+          ("N", "Reyn looks at Mateo for a long moment."),
           ("S", "reyn", None, "...Then I'll watch him. That's mine."),
           ("S", "kael", None, "Good."),
       ]))
@@ -156,11 +156,11 @@ stage("9-10", "Queen Jaci", 73, 1.0, [], "",
           ("N", "Something in the Queen's face breaks, and then she laughs."),
           ("S", "Queen Jaci", None, "Then it is him."),
           ("S", "tezca_prince", "serious", "Queen Jaci, a vulture called Carrasco is going to your lagoon. We came to stop him."),
-          ("N", "The laugh goes. She looks past Tezca, at Kael."),
+          ("N", "The laugh goes. She looks past Tezca, at Mateo."),
           ("S", "Queen Jaci", None, "So you want the sun's stone too. Everyone does. And this one came with the vulture."),
           ("S", "kael", None, "Yes."),
           ("S", "Queen Jaci", None, "And now?"),
-          ("N", "Kael unbuckles his sword and lays it on the boards at her feet."),
+          ("N", "Mateo unbuckles his sword and lays it on the boards at her feet."),
           ("S", "kael", "serious", "I ate your people's fish and brought them fire. I won't ask your pardon. Let me stand in front of your lagoon."),
           ("N", "For a long moment the Queen says nothing. Then she pushes the sword back to him with her foot."),
           ("S", "Queen Jaci", None, "Stand, then. And you, prince. Why should I let a boy from the north anywhere near the sun's stone?"),
@@ -179,7 +179,7 @@ stage("9-12", "The Sacred Lagoon", 75, 1.45, [[IS, IS], [IS, IS, IH]], "",
 
 stage("9-13", "Boss: Captain Carrasco", 76, 1.5, [[IS, IS], [CR]], "",
       ("Boss: Captain Carrasco", "sky", [
-          ("N", "Over the lagoon stands one dead tree, white as bone. Carrasco sits on its highest branch in his red coat, wings half open, watching his men fish for the sun. He sees the crew, and Jaci's canoes behind them, and shouts down in his own tongue. Kael translates."),
+          ("N", "Over the lagoon stands one dead tree, white as bone. Carrasco sits on its highest branch in his red coat, wings half open, watching his men fish for the sun. He sees the crew, and Jaci's canoes behind them, and shouts down in his own tongue. Mateo translates."),
           ("S", "kael", None, "He says thank you for coming. It saves him hunting us."),
           ("S", "kael", None, "He says the stone is his. The river is his. And the queen can be his supper."),
           ("S", "Queen Jaci", None, "Tell him to come down and try."),
@@ -215,9 +215,9 @@ stage("9-14", "Ari Comes Upriver", 76, 1.0, [], "",
           ("N", "Queen Jaci drops her spear and hugs him. It takes both her arms and most of his."),
           ("S", "ari", "happy", "And look, Auntie! My crew! They were at the river mouth with a fire going, three summers on. I told everyone they'd be fine. Didn't I say?"),
           ("N", "That night, Ari sings his crew's names, all twenty of them, the way he has every night in the north. This time they sing back."),
-          ("N", "In the morning, Ari looks Kael up and down."),
+          ("N", "In the morning, Ari looks Mateo up and down."),
           ("S", "ari", None, "Who's the tiger?"),
-          ("S", "kael", None, "Kael."),
+          ("S", "kael", None, "Mateo."),
           ("S", "ari", "surprised", "The mockingbird's sword?"),
           ("S", "kael", None, "Was."),
           ("S", "ari", None, "Can you row?"),
@@ -229,7 +229,7 @@ stage("9-14", "Ari Comes Upriver", 76, 1.0, [], "",
       ]))
 
 stage("9-15", "The Long Sail Home", 77, 1.5, [[RJ, TB], [TB, TB, SD]], "sea",
-      card("The Long Sail Home", "sky", "Down the great river to the sea, so wide the far bank is only a rumour, then north along the coast for days and days. Things in the brown water bump the hull to see what it is. Ari's crew sings. Kael learns to row. Badly."))
+      card("The Long Sail Home", "sky", "Down the great river to the sea, so wide the far bank is only a rumour, then north along the coast for days and days. Things in the brown water bump the hull to see what it is. Ari's crew sings. Mateo learns to row. Badly."))
 
 stage("9-16", "Home Waters", 77, 1.0, [], "home",
       ("Home Waters", "dawn", [
@@ -250,7 +250,7 @@ stage("9-16", "Home Waters", 77, 1.0, [], "home",
           ("N", "Then Balam looks past them both, at the tiger standing at the back of the hall in a dark coat."),
           ("S", "hector", "serious", "Great Chief, he..."),
           ("S", "Balam", "serious", "I know who he is."),
-          ("N", "Balam walks down the hall until he is face to face with Kael."),
+          ("N", "Balam walks down the hall until he is face to face with Mateo."),
           ("S", "Balam", "serious", "You fought my son. Twice."),
           ("S", "kael", None, "Lost. Twice."),
           ("S", "Balam", None, "Then you know what he is."),

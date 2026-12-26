@@ -23,7 +23,7 @@ namespace Aetherweave
         static readonly Vector2[] REGateCanals = { new Vector2(-102.5f, -97.5f), new Vector2(87.5f, 92.5f) };
         static readonly Vector2 REMarket = new Vector2(26f, 42f), REKesh = new Vector2(16f, 24f), REAurelian = new Vector2(59.5f, 70.5f);
         static readonly Vector2 REApron = new Vector2(-6f, 6f);
-        static readonly Vector2 REKael = new Vector2(-72f, -60f);   // Kael's fencing salle, by the bridge into the stonemasons' quarter
+        static readonly Vector2 REKael = new Vector2(-72f, -60f);   // Mateo's fencing salle, by the bridge into the stonemasons' quarter
         static bool InKaelSalle(Vector3 p) { return p.x > WallX - 22f && p.x < WallX - 14f && p.z > REKael.x && p.z < REKael.y && p.y < 3f; }
         static readonly Vector2 REHild = new Vector2(-0.75f, 9.25f);   // Hildergrant's card parlour, just off the East Causeway
         static bool InHildParlour(Vector3 p) { return p.x > WallX - 22f && p.x < WallX - 14f && p.z > REHild.x && p.z < REHild.y && p.y < 3f; }   // the East gate's stair runs north along the wall from z -3

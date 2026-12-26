@@ -94,7 +94,7 @@ namespace Aetherweave
             // Hildergrant at cards in his parlour after the market closes; Vesper hiding from the midday sun under his arch
             if (id == "hildergrant" && HeroCityHours.IsOut(id)) { sp = new SpotDef(164.4f - EastCut, 0f, 4.25f, 90f, 0.4f); return true; }
             if (id == "vesper" && HeroCityHours.IsOut(id)) { sp = new SpotDef(73.6f, -0.5f, WallZS + 8.45f, 0f, 0.2f); return true; }
-            // Kael's morning drills in his salle; Noct in his bell tower at dusk
+            // Mateo's morning drills in his salle; Noct in his bell tower at dusk
             if (id == "kael" && HeroCityHours.IsOut(id)) { sp = new SpotDef(164f - EastCut, 0f, -66f, 90f, 0.8f); return true; }
             if (id == "noct" && HeroCityHours.IsOut(id)) { sp = new SpotDef(-67f, CityWallH, WallZS + 1.6f, 0f, 0.3f); return true; }
             // Corin opens his clinic in the morning

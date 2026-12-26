@@ -166,14 +166,14 @@ stage("10-11", "Boss: Durgan", 83, 1.6, [[DB]], "",
 
 stage("10-12", "Boss: Aldent", 84, 1.65, [[IS, IS], [AL]], "",
       ("Boss: Aldent", "sky", [
-          ("N", "Aldent draws a broad steel sword. He looks at the crew one by one, and stops at Kael."),
-          ("S", "Aldent", None, "Kael."),
+          ("N", "Aldent draws a broad steel sword. He looks at the crew one by one, and stops at Mateo."),
+          ("S", "Aldent", None, "Mateo."),
           ("S", "kael", "serious", "Lord."),
           ("N", "Aldent says something long and low in his own tongue. Neli doesn't translate it. She doesn't need to."),
           ("S", "kael", "serious", "I know. Traitor. Debt. Paid."),
           ("S", "tezca_prince", "angry", "Everyone! Now!"),
           ("C", "tezca_prince", [("Together!", "All of us together. He's only one bull!"),
-                                 ("Guard the Weaver!", "Tlachi, Kael, keep him off the Weaver!")]),
+                                 ("Guard the Weaver!", "Tlachi, Mateo, keep him off the Weaver!")]),
       ]), boss=True)
 
 stage("10-13", "Beaten", 84, 1.0, [], "",

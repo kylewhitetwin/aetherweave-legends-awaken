@@ -165,8 +165,8 @@ stage("7-13", "Stillness", 56, 1.0, [], "",
 stage("7-14", "Back Through the Swamp", 56, 1.25, [[RW, DM], [RW, DM, RJ]], "",
       card("Back Through the Swamp", "dusk", "Back through the mangroves, faster now, with two shards and every beast in the swamp deciding it wants them."))
 
-stage("7-15", "Boss: Kael again", 57, 1.3, [[KA]], "",
-      ("Boss: Kael again", "dusk", [
+stage("7-15", "Boss: Mateo again", 57, 1.3, [[KA]], "",
+      ("Boss: Mateo again", "dusk", [
           ("N", "The mouth of the mangroves, at dusk. Marrek's boat waits on open water. Between the crew and the boat, on a spit of white sand, stands a tiger in black-and-steel armour, sword drawn."),
           ("N", "Marrek calls from the boat:"),
           ("S", "marrek", "surprised", "He's been standing there since noon! He didn't touch the boat. He just waited. He must have followed us down the coast. It's very unsettling."),
@@ -176,13 +176,13 @@ stage("7-15", "Boss: Kael again", 57, 1.3, [[KA]], "",
           ("S", "xico", "serious", "Then we do this properly."),
           ("C", "tezca_prince", [("Together, everyone.", "Together."), ("Tezca, stay back.", "Not a chance.")]),
       ]),
-      ("Kael", "dusk", [
-          ("N", "Afterwards, Kael goes down on one knee in the sand, breathing hard. In the fight, Tzayul's satchel has spilled: bark-paper copies of the murals lie scattered round Kael's boots. He picks one up. Eight pieces flying from a broken wheel; one carried south across the sea, to mountains in the clouds."),
+      ("Mateo", "dusk", [
+          ("N", "Afterwards, Mateo goes down on one knee in the sand, breathing hard. In the fight, Tzayul's satchel has spilled: bark-paper copies of the murals lie scattered round Mateo's boots. He picks one up. Eight pieces flying from a broken wheel; one carried south across the sea, to mountains in the clouds."),
           ("N", "He looks at it for a long time. Then he holds it out to Tzayul."),
           ("S", "kael", None, "South."),
           ("S", "tzayul", "confused", "That's... mine. Thank you?"),
           ("S", "tezca_prince", "serious", "You'll tell your lord."),
-          ("N", "Kael stands and sheathes his sword. He looks at Tezca the way he looked at the Weaver on the bridge."),
+          ("N", "Mateo stands and sheathes his sword. He looks at Tezca the way he looked at the Weaver on the bridge."),
           ("S", "kael", "serious", "...I said no. I meant it."),
           ("N", "He walks away along the beach without turning round."),
           ("S", "pizo", None, "He knows a lot more words than one."),

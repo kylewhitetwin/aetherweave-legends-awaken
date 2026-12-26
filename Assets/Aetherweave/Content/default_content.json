@@ -365,7 +365,7 @@
   },
   {
    "id": "kael",
-   "name": "Kael Emberclaw",
+   "name": "Mateo de Triana",
    "title": "The Ashen Duelist",
    "rarity": 4,
    "element": "ember",
@@ -2534,7 +2534,7 @@
   },
   {
    "id": "boss_kael",
-   "name": "Kael, the Ashen Duelist",
+   "name": "Mateo, the Ashen Duelist",
    "element": "ember",
    "hpMul": 6.8,
    "atkMul": 1.9,
@@ -4530,7 +4530,7 @@
   },
   {
    "id": "4-21",
-   "name": "Boss: Kael on the bridge",
+   "name": "Boss: Mateo on the bridge",
    "chapter": 3,
    "level": 31,
    "boss": true,
@@ -5613,7 +5613,7 @@
   },
   {
    "id": "7-15",
-   "name": "Boss: Kael again",
+   "name": "Boss: Mateo again",
    "chapter": 6,
    "level": 57,
    "boss": true,
@@ -6235,7 +6235,7 @@
   },
   {
    "id": "9-8",
-   "name": "Kael Turns",
+   "name": "Mateo Turns",
    "chapter": 8,
    "level": 72,
    "boss": false,
@@ -8656,7 +8656,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Kael stands motionless before a falling leaf, rapier sheathed."
+     "text": "Mateo stands motionless before a falling leaf, rapier sheathed."
     },
     {
      "kind": "Say",
@@ -8705,7 +8705,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Kael is sitting beneath a tree with red leaves, eyes closed."
+     "text": "Mateo is sitting beneath a tree with red leaves, eyes closed."
     },
     {
      "kind": "Say",
@@ -8754,7 +8754,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Kael finds you at the fire and sits closer than usual."
+     "text": "Mateo finds you at the fire and sits closer than usual."
     },
     {
      "kind": "Say",
@@ -8772,7 +8772,7 @@
      "text": "",
      "choices": [
       {
-       "text": "Me too, Kael.",
+       "text": "Me too, Mateo.",
        "reply": "...Good. That's settled, then."
       },
       {
@@ -8784,7 +8784,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He offers you half his rice ball, then looks firmly away."
+     "text": "He offers you half his tamale, then looks firmly away."
     },
     {
      "kind": "Say",
@@ -20735,7 +20735,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Upstairs, the feast hall blazes with torches: long tables, roast meat, maize beer. Lord Maxixcatl sits at the head with Neli beside him. Durgan eats like three people. Kael stands by the wall. Xico stands behind his lord's chair, very still, a fresh bandage on his arm. His lord does not look at him.",
+     "text": "Upstairs, the feast hall blazes with torches: long tables, roast meat, maize beer. Lord Maxixcatl sits at the head with Neli beside him. Durgan eats like three people. Mateo stands by the wall. Xico stands behind his lord's chair, very still, a fresh bandage on his arm. His lord does not look at him.",
      "choices": []
     },
     {
@@ -21004,7 +21004,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "She is already gone, out into the night with Durgan and Kael. On the table, the little carved box lies open. Maxixcatl reaches for it. It is empty.",
+     "text": "She is already gone, out into the night with Durgan and Mateo. On the table, the little carved box lies open. Maxixcatl reaches for it. It is empty.",
      "choices": []
     },
     {
@@ -21381,7 +21381,7 @@
    "id": "stage_4-21",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Kael on the bridge",
+   "title": "Boss: Mateo on the bridge",
    "background": "dawn",
    "lines": [
     {
@@ -21416,7 +21416,7 @@
     {
      "kind": "Say",
      "speaker": "xico",
-     "text": "That's Kael, the mockingbird's sword. I watched him duel three of our captains at the gate. Three cuts. One each.",
+     "text": "That's Mateo, the mockingbird's sword. I watched him duel three of our captains at the gate. Three cuts. One each.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -21452,13 +21452,13 @@
    "id": "stage_4-21_after",
    "owner": "",
    "episode": -1,
-   "title": "Kael",
+   "title": "Mateo",
    "background": "dawn",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, Kael steps back along the swaying planks, breathing hard, sword low. He looks at Tezca. At the shard. At the Weaver, for a long moment.",
+     "text": "Afterwards, Mateo steps back along the swaying planks, breathing hard, sword low. He looks at Tezca. At the shard. At the Weaver, for a long moment.",
      "choices": []
     },
     {
@@ -21481,7 +21481,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Kael sheathes his sword and walks off the far end of the bridge without answering. Then, without turning round:",
+     "text": "Mateo sheathes his sword and walks off the far end of the bridge without answering. Then, without turning round:",
      "choices": []
     },
     {
@@ -25887,7 +25887,7 @@
    "id": "stage_7-15",
    "owner": "",
    "episode": -1,
-   "title": "Boss: Kael again",
+   "title": "Boss: Mateo again",
    "background": "dusk",
    "lines": [
     {
@@ -25965,13 +25965,13 @@
    "id": "stage_7-15_after",
    "owner": "",
    "episode": -1,
-   "title": "Kael",
+   "title": "Mateo",
    "background": "dusk",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, Kael goes down on one knee in the sand, breathing hard. In the fight, Tzayul's satchel has spilled: bark-paper copies of the murals lie scattered round Kael's boots. He picks one up. Eight pieces flying from a broken wheel; one carried south across the sea, to mountains in the clouds.",
+     "text": "Afterwards, Mateo goes down on one knee in the sand, breathing hard. In the fight, Tzayul's satchel has spilled: bark-paper copies of the murals lie scattered round Mateo's boots. He picks one up. Eight pieces flying from a broken wheel; one carried south across the sea, to mountains in the clouds.",
      "choices": []
     },
     {
@@ -26009,7 +26009,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Kael stands and sheathes his sword. He looks at Tezca the way he looked at the Weaver on the bridge.",
+     "text": "Mateo stands and sheathes his sword. He looks at Tezca the way he looked at the Weaver on the bridge.",
      "choices": []
     },
     {
@@ -26701,7 +26701,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "The boy with my stones. Kael tells me you read old walls.",
+     "text": "The boy with my stones. Mateo tells me you read old walls.",
      "choices": [],
      "name": "Aldent",
      "enter": "fade",
@@ -27874,7 +27874,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The streams run together and become a river, brown and fast, going east. On the bank, Reyn crouches over the mud for a long time. Forty pairs of iron boots. Hounds. A big bird's feet, clawed like hands. And one set, light and careful, that he knows. \"Kael.\" Someone is going down this river ahead of them.",
+     "text": "The streams run together and become a river, brown and fast, going east. On the bank, Reyn crouches over the mud for a long time. Forty pairs of iron boots. Hounds. A big bird's feet, clawed like hands. And one set, light and careful, that he knows. \"Mateo.\" Someone is going down this river ahead of them.",
      "choices": []
     }
    ]
@@ -27931,7 +27931,7 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "Kael.",
+     "text": "Mateo.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -27940,7 +27940,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tlachi steps in front of Tezca. Kael doesn't turn round. He fills the pot again.",
+     "text": "Tlachi steps in front of Tezca. Mateo doesn't turn round. He fills the pot again.",
      "choices": []
     },
     {
@@ -27963,7 +27963,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Kael pours. Stops.",
+     "text": "Mateo pours. Stops.",
      "choices": []
     },
     {
@@ -28007,7 +28007,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Silence. Tezca looks at Kael.",
+     "text": "Silence. Tezca looks at Mateo.",
      "choices": []
     },
     {
@@ -28033,7 +28033,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Shouts from the far end of the village: men in iron boots dragging the last canoes off the bank, torches in their hands. Carrasco's rearguard, come back for what's left. Kael draws his sword. For the first time, its point is not toward Tezca.",
+     "text": "Shouts from the far end of the village: men in iron boots dragging the last canoes off the bank, torches in their hands. Carrasco's rearguard, come back for what's left. Mateo draws his sword. For the first time, its point is not toward Tezca.",
      "choices": []
     },
     {
@@ -28063,7 +28063,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, the looters run for their boats. Kael wipes his blade on the grass and sheathes it. He doesn't leave. Kusi kneels among the children, his cord already out.",
+     "text": "Afterwards, the looters run for their boats. Mateo wipes his blade on the grass and sheathes it. He doesn't leave. Kusi kneels among the children, his cord already out.",
      "choices": []
     },
     {
@@ -28086,7 +28086,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "At dusk more boats come up the river with torches lit, to finish what the rearguard started. Kael stands on the bank beside Tlachi and doesn't say a word. He doesn't need to.",
+     "text": "At dusk more boats come up the river with torches lit, to finish what the rearguard started. Mateo stands on the bank beside Tlachi and doesn't say a word. He doesn't need to.",
      "choices": []
     }
    ]
@@ -28095,13 +28095,13 @@
    "id": "stage_9-8",
    "owner": "",
    "episode": -1,
-   "title": "Kael Turns",
+   "title": "Mateo Turns",
    "background": "night",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Night. A fire on the bank. The survivors sleep under the one roof left. Moema has given the crew a canoe, one of three the looters didn't take. Kael sits apart from the fire, sharpening his sword. Tezca sits down next to him.",
+     "text": "Night. A fire on the bank. The survivors sleep under the one roof left. Moema has given the crew a canoe, one of three the looters didn't take. Mateo sits apart from the fire, sharpening his sword. Tezca sits down next to him.",
      "choices": []
     },
     {
@@ -28116,7 +28116,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "For a long time Kael says nothing.",
+     "text": "For a long time Mateo says nothing.",
      "choices": []
     },
     {
@@ -28204,7 +28204,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Across the river, a huge shape drops out of the dark onto a dead tree: a griffon vulture in a red coat, bald-headed, his wings as wide as a canoe is long. He shouts across the water in his own tongue. Kael listens, and translates without turning his head.",
+     "text": "Across the river, a huge shape drops out of the dark onto a dead tree: a griffon vulture in a red coat, bald-headed, his wings as wide as a canoe is long. He shouts across the water in his own tongue. Mateo listens, and translates without turning his head.",
      "choices": []
     },
     {
@@ -28280,8 +28280,8 @@
        "reply": "He comes with us. That's my call, Reyn."
       },
       {
-       "text": "Let Kael choose.",
-       "reply": "Kael? It's your choice."
+       "text": "Let Mateo choose.",
+       "reply": "Mateo? It's your choice."
       }
      ]
     },
@@ -28294,7 +28294,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Reyn looks at Kael for a long moment.",
+     "text": "Reyn looks at Mateo for a long moment.",
      "choices": []
     },
     {
@@ -28498,7 +28498,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The laugh goes. She looks past Tezca, at Kael.",
+     "text": "The laugh goes. She looks past Tezca, at Mateo.",
      "choices": []
     },
     {
@@ -28526,7 +28526,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Kael unbuckles his sword and lays it on the boards at her feet.",
+     "text": "Mateo unbuckles his sword and lays it on the boards at her feet.",
      "choices": []
     },
     {
@@ -28626,7 +28626,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Over the lagoon stands one dead tree, white as bone. Carrasco sits on its highest branch in his red coat, wings half open, watching his men fish for the sun. He sees the crew, and Jaci's canoes behind them, and shouts down in his own tongue. Kael translates.",
+     "text": "Over the lagoon stands one dead tree, white as bone. Carrasco sits on its highest branch in his red coat, wings half open, watching his men fish for the sun. He sees the crew, and Jaci's canoes behind them, and shouts down in his own tongue. Mateo translates.",
      "choices": []
     },
     {
@@ -28860,7 +28860,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the morning, Ari looks Kael up and down.",
+     "text": "In the morning, Ari looks Mateo up and down.",
      "choices": []
     },
     {
@@ -28872,7 +28872,7 @@
     {
      "kind": "Say",
      "speaker": "kael",
-     "text": "Kael.",
+     "text": "Mateo.",
      "choices": [],
      "enter": "fade",
      "at": "centerright"
@@ -28943,7 +28943,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Down the great river to the sea, so wide the far bank is only a rumour, then north along the coast for days and days. Things in the brown water bump the hull to see what it is. Ari's crew sings. Kael learns to row. Badly.",
+     "text": "Down the great river to the sea, so wide the far bank is only a rumour, then north along the coast for days and days. Things in the brown water bump the hull to see what it is. Ari's crew sings. Mateo learns to row. Badly.",
      "choices": []
     }
    ]
@@ -29079,7 +29079,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Balam walks down the hall until he is face to face with Kael.",
+     "text": "Balam walks down the hall until he is face to face with Mateo.",
      "choices": []
     },
     {
@@ -30004,13 +30004,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Aldent draws a broad steel sword. He looks at the crew one by one, and stops at Kael.",
+     "text": "Aldent draws a broad steel sword. He looks at the crew one by one, and stops at Mateo.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Kael.",
+     "text": "Mateo.",
      "choices": [],
      "name": "Aldent",
      "enter": "fade",
@@ -30058,7 +30058,7 @@
       },
       {
        "text": "Guard the Weaver!",
-       "reply": "Tlachi, Kael, keep him off the Weaver!"
+       "reply": "Tlachi, Mateo, keep him off the Weaver!"
       }
      ]
     }
@@ -30921,7 +30921,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Night. Two canoes slide through the reed beds on the east shore with their paddles wrapped in cloth: Ari steering, and in the bows Tezca, the Weaver, Kael, Reyn, Xico and Pizo. Ahead, through the reeds, the glow of the boat yard: stacks of cut timber, the ribs of half-built boats on the sand, lamps, soldiers.",
+     "text": "Night. Two canoes slide through the reed beds on the east shore with their paddles wrapped in cloth: Ari steering, and in the bows Tezca, the Weaver, Mateo, Reyn, Xico and Pizo. Ahead, through the reeds, the glow of the boat yard: stacks of cut timber, the ribs of half-built boats on the sand, lamps, soldiers.",
      "choices": []
     },
     {
@@ -30936,7 +30936,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "Then this is the plan. Pizo goes under the water and cuts their guard boats loose, so nobody follows us. Xico and Kael take the fire pots to the big stacks. Reyn watches the hounds. When the boats drift, Reyn whistles, and we light everything at once.",
+     "text": "Then this is the plan. Pizo goes under the water and cuts their guard boats loose, so nobody follows us. Xico and Mateo take the fire pots to the big stacks. Reyn watches the hounds. When the boats drift, Reyn whistles, and we light everything at once.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -31007,8 +31007,8 @@
      "text": "",
      "choices": [
       {
-       "text": "Xico, Kael, the stacks!",
-       "reply": "Xico, Kael, the stacks! Everyone else, with me!"
+       "text": "Xico, Mateo, the stacks!",
+       "reply": "Xico, Mateo, the stacks! Everyone else, with me!"
       },
       {
        "text": "Protect Pizo!",
@@ -31028,7 +31028,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards: the first stack goes up with a roar, then the second. Kael walks along the ribs of the half-built boats throwing torches into them as if he is planting seeds. Pizo comes up out of the shallows dragging three cut ropes and grinning. Then the moon goes out. A shadow as wide as a canoe drops over the yard.",
+     "text": "Afterwards: the first stack goes up with a roar, then the second. Mateo walks along the ribs of the half-built boats throwing torches into them as if he is planting seeds. Pizo comes up out of the shallows dragging three cut ropes and grinning. Then the moon goes out. A shadow as wide as a canoe drops over the yard.",
      "choices": []
     },
     {
@@ -31076,7 +31076,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Across the dark lake, with the yard burning behind them, half Aldent's boats on fire, and Carrasco diving at the canoes again and again. Ari roars the rowing song. Everyone rows, even Kael.",
+     "text": "Across the dark lake, with the yard burning behind them, half Aldent's boats on fire, and Carrasco diving at the canoes again and again. Ari roars the rowing song. Everyone rows, even Mateo.",
      "choices": []
     }
    ]
@@ -31579,7 +31579,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "On the east wall, Reyn hands Kael a water gourd without looking at him.",
+     "text": "On the east wall, Reyn hands Mateo a water gourd without looking at him.",
      "choices": []
     },
     {
@@ -31905,7 +31905,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "You were champion of the Pit for three summers. They'll follow you. Tlachi goes with you, and Kael, and Reyn, and Kusi.",
+     "text": "You were champion of the Pit for three summers. They'll follow you. Tlachi goes with you, and Mateo, and Reyn, and Kusi.",
      "choices": []
     },
     {
@@ -32150,7 +32150,7 @@
      "choices": [
       {
        "text": "Tlachi, take the front!",
-       "reply": "Tlachi, front! Kael, his left! I'll take the middle!"
+       "reply": "Tlachi, front! Mateo, his left! I'll take the middle!"
       },
       {
        "text": "Bram, hit him!",
@@ -32900,7 +32900,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Kael. You fought my son twice and lost twice. Fight beside him once, and win.",
+     "text": "Mateo. You fought my son twice and lost twice. Fight beside him once, and win.",
      "choices": [],
      "name": "Balam"
     },
@@ -32990,7 +32990,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "Weaver, stay close to Tezca. Everyone else, with Kael!",
+     "text": "Weaver, stay close to Tezca. Everyone else, with Mateo!",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -33313,13 +33313,13 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The wheel chamber. Tezca wakes beside his father. Half a wheel lies cracked on the floor. Yaotl is standing in the doorway, and Tlachi and Kael are behind him.",
+     "text": "The wheel chamber. Tezca wakes beside his father. Half a wheel lies cracked on the floor. Yaotl is standing in the doorway, and Tlachi and Mateo are behind him.",
      "choices": []
     },
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Tlachi. The south causeway's burning, and the wounded are trapped. Get them out. Kael, the steps. There are still soldiers on the steps.",
+     "text": "Tlachi. The south causeway's burning, and the wounded are trapped. Get them out. Mateo, the steps. There are still soldiers on the steps.",
      "choices": [],
      "name": "Yaotl",
      "emotion": "serious",
@@ -33547,7 +33547,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the wheel chamber, Kael finds Balam's jade sword on the floor beside the Great Chief, and picks it up.",
+     "text": "In the wheel chamber, Mateo finds Balam's jade sword on the floor beside the Great Chief, and picks it up.",
      "choices": []
     },
     {
@@ -37020,8 +37020,8 @@
    "owner": "kael",
    "cls": "Vanguard",
    "any": false,
-   "bestFor": "Best for Kael: crit and speed keep his rapier flashing before the enemy moves.",
-   "desc": "Kael's signature rapier.",
+   "bestFor": "Best for Mateo: crit and speed keep his rapier flashing before the enemy moves.",
+   "desc": "Mateo's signature rapier.",
    "pool": true,
    "icon": "wpn_sig_kael"
   },
