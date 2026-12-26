@@ -354,8 +354,8 @@ namespace Aetherweave
         {
             L(Emotion.Happy, "Weaver! Come in, it's warm. Mind the sparks. They're just tiny stars that forgot to leave."),
             L(Emotion.Neutral, "Masons' chisels tonight. Forty of them. Nobody ever died of a chisel. I like that about them."),
-            L(Emotion.Serious, "Thirty years I made blades. Now I make nails and hinges and chisels. My hands are happier."),
-            L(Emotion.Embarrassed, "I hum to the iron. It doesn't care. I do it anyway. The walls taught me."),
+            L(Emotion.Serious, "Twenty years ago I made axe-heads. Now I make hoes and needles and chisels. My hands are happier."),
+            L(Emotion.Embarrassed, "I hum to the copper. It doesn't care. I do it anyway. The walls taught me."),
         };
 
         /// <summary>Durgan in the Carving Yard (afternoon). Approved by the owner 20 Dec.</summary>

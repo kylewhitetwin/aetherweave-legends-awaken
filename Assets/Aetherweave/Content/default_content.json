@@ -801,7 +801,7 @@
    "voicePitch": 0.65,
    "tapLines": [
     "Every shield I've made has a story. This one's my favourite.",
-    "Heat, pressure, patience. That's how steel learns.",
+    "Heat, pressure, patience. That's how copper learns.",
     "I'll hold the line. You light the way.",
     "Mind the sparks, Weaver. They like you."
    ],
@@ -826,7 +826,7 @@
     "Morning. The forge is hot. Bronze waits for no one.",
     "Afternoon. If you've anything that needs mending, now's the time.",
     "Evening. Fire's banked. Good work today, Weaver.",
-    "Late. Go to bed. I'll do the same once this blade's cooled."
+    "Late. Go to bed. I'll do the same once this axe head's cooled."
    ]
   },
   {
@@ -11913,7 +11913,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The forge glows in the dark. Garrick is hammering a hinge, humming the same few notes over and over."
+     "text": "The forge glows in the dark. Garrick is hammering a copper hoe blade, humming the same few notes over and over."
     },
     {
      "kind": "Say",
@@ -11923,7 +11923,7 @@
     {
      "kind": "Say",
      "speaker": "garrick",
-     "text": "Old working song from the smithing town. Every smith there knew it. You hum, you strike on the beat. Keeps your arm honest."
+     "text": "Old working song from the smiths' street. Every smith in the city knows it. You hum, you strike on the beat. Keeps your arm honest."
     },
     {
      "kind": "Choice",
@@ -11948,7 +11948,7 @@
     {
      "kind": "Say",
      "speaker": "garrick",
-     "text": "Not bad. Not bad at all. The hinge'll be quieter for it. Hinges know when they're made with a song.",
+     "text": "Not bad. Not bad at all. The hoe'll be truer for it. Tools know when they're made with a song.",
      "emotion": "happy"
     }
    ]
@@ -11982,7 +11982,7 @@
      "choices": [
       {
        "text": "Which dent is mine?",
-       "reply": "That one. The fresh one. The ruins, last week. You didn't even notice."
+       "reply": "That one. The fresh one. Your last fight. You didn't even notice."
       },
       {
        "text": "Shouldn't you hammer them out?",
@@ -12018,13 +12018,13 @@
     {
      "kind": "Say",
      "speaker": "garrick",
-     "text": "...That's the third one. Hoes, pots, more pots. My arm's angry and the iron knows it.",
+     "text": "...That's the third one. Hoes, pots, more pots. My arm's angry and the copper knows it.",
      "emotion": "angry"
     },
     {
      "kind": "Say",
      "speaker": "garrick",
-     "text": "Steel learns from the hand that makes it. Angry hands make brittle work. I know that. I've known it thirty years.",
+     "text": "Copper learns from the hand that makes it. Angry hands make brittle work. I know that. I've known it thirty years.",
      "emotion": "serious"
     },
     {
@@ -12038,19 +12038,19 @@
       },
       {
        "text": "Make something for my room.",
-       "reply": "Your room? Ha. Has something squeaked? Tell the truth."
+       "reply": "Your room? Ha. Has something gone quiet that shouldn't? Tell the truth."
       }
      ]
     },
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He starts again, slower. When he's done, there's a small iron latch on the anvil, plain and perfect."
+     "text": "He starts again, slower. When he's done, there's a small copper bell on the anvil, plain and perfect."
     },
     {
      "kind": "Say",
      "speaker": "garrick",
-     "text": "For your door. It'll never squeak. Best thing I've made all week, and nobody ordered it.",
+     "text": "For your door curtain. So you'll hear when someone comes. Best thing I've made all week, and nobody ordered it.",
      "emotion": "happy"
     }
    ]
