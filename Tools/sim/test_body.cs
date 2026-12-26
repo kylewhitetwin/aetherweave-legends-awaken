@@ -802,7 +802,7 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
   var qxc=Q(new[]{"xico","durgan"},3,46); var xc=V(qxc,"xico"); qxc.Advance();
   Check(xc.counter,"Xico r2: he starts the battle in his counter stance");
   // Cuica Emberstep (24 Dec): 3-star Ember Support; Bonfire Mitote leaves every ally Fire-kissed (2 turns, 25% Burn per attack, + his status chance)
-  Check(CH["kusi"].rarity==4 && CH["kusi"].element==Element.Arcane && CH["kusi"].Class==Role.Healer && System.IO.File.Exists("Assets/Aetherweave/Resources/BattleSprites/kusi_chibi/set.json") && System.IO.File.Exists("Assets/Aetherweave/Art/Portraits/kusi.png"),"Kusi: 4-star Arcane Healer with his art and battle set");
+  Check(CH["kusi"].rarity==4 && CH["kusi"].element==Element.Arcane && CH["kusi"].Class==Role.Healer && System.IO.File.Exists("Assets/Aetherweave/Resources/BattleSprites/kusi_chibi/set.json") && System.IO.File.Exists("Assets/Aetherweave/Art/Portraits/kusi.png"),"Kusi: 4-star Arcane Healer with his art and battle set"); Check(MilestoneBook.Of("kusi")!=null && MilestoneBook.Of("kusi").passive=="Every Knot a Message" && HeroProfiles.Get("kusi").age=="23","Kusi: Milestones and profile");
   Check(CH["cuica"].rarity==3 && CH["cuica"].element==Element.Ember && CH["cuica"].Class==Role.Support && CH["cuica"].ultimate.fireKiss>0.24f && MilestoneBook.Of("cuica")!=null && HeroProfiles.Get("cuica").age=="22","Cuica: 3-star Ember Support with Fire-kissed, milestones and profile");
   var qcu=Q(new[]{"cuica","durgan"},0,1); var cu=V(qcu,"cuica"); var cdu=V(qcu,"durgan"); qcu.Advance();
   cu.energy=cfg.ultimateCost; qcu.HeroAct(cu,ActionKind.Ultimate,null);
@@ -822,6 +822,10 @@ Action<BattleEngine,BattleUnit> Seal=(eng,u)=>{ u.sealLeft=cfg.sealTurns; u.seal
     int hitLanu=0; float lhp=lnu.hp; for(int k=0;k<30;k++){ duq.hp=duq.maxHp; foreach(var en in qlnu.enemies) if(!en.dead) qlnu.EnemyAct(en); if(lnu.hp<lhp) hitLanu++; lhp=lnu.hp; }
     Check(hitLanu==0,"Lanu r2: while he plays dead, enemies attack someone else ("+hitLanu+" hits on him)"); }
   // Breno (23 Dec): r1 Tangle Toss slows, r2 20 energy at the start
+  { var qks=Q(new[]{"kusi","durgan"},3,51); var ku=V(qks,"kusi"); float ke0=ku.energy; qks.Advance();
+    Check(ku.energy>=ke0+20f-0.01f,"Kusi r2: 20 energy at the start of the battle ("+ke0+" -> "+ku.energy+")");
+    var kd=V(qks,"durgan"); kd.hp=kd.maxHp*0.3f; ku.cooldown=0; qks.HeroAct(ku,ActionKind.Skill,null);
+    Check(kd.buffs.Exists(b=>b.stat==StatKind.SPD && b.value>0f),"Kusi r1: Mending Knot speeds up the ally it mends most"); }
   Check(CH["breno"].rarity==3 && CH["breno"].element==Element.Verdant && CH["breno"].Class==Role.Specialist && MilestoneBook.Of("breno")!=null && HeroProfiles.Get("breno").age=="28","Breno: 3-star Verdant Specialist with milestones and profile");
   var qbr=Q(new[]{"breno","durgan"},3,49); var brn=V(qbr,"breno"); float bre0=brn.energy; qbr.Advance();
   Check(brn.energy>=bre0+20f-0.01f,"Breno r2: 20 energy at the start of the battle ("+bre0+" -> "+brn.energy+")");

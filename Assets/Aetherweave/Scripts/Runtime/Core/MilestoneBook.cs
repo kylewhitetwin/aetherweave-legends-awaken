@@ -64,6 +64,11 @@ namespace Aetherweave
                 "Tempered Stand also gives him +20% DEF while the shield holds.",
                 "The front row starts every battle with a shield worth 10% of their max HP.",
                 "Forgeheart Bulwark's shields are 20% bigger, and the front row gets +15% DEF for 2 turns." } } },
+            // Kusi (owner-approved, 25 Dec): the road runner, 4-star Arcane Healer
+            { "kusi", new Entry { passive = "Every Knot a Message", text = new[] {
+                "Mending Knot also gives the ally it heals +10% SPD for 2 turns.",
+                "Kusi starts every battle with 20 energy.",
+                "The Thousand-Knot Road also gives the whole party +10% SPD for 2 turns." } } },
             // Tavi (owner-approved, 23 Dec): the speed striker
             { "tavi", new Entry { passive = "First to the Gate", text = new[] {
                 "Ring the Alarm also gives the whole party +10% SPD for 2 turns.",
