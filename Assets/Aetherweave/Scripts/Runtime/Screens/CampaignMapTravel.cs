@@ -137,7 +137,7 @@ namespace Aetherweave
             places.Clear();
             legPaths = new LegPath[Legs.Length];
             for (int i = 0; i < Legs.Length; i++) legPaths[i] = BuildLegPath(i);
-            var st = Game.DB.stages;
+            var st = MapStages;
             // a chapter with more road (or sea) stages than its road (or voyage) has room for: the rest go round its
             // own loop (the Jungle Road's go round its village); then the loops and paths are laid again with them
             overflow.Clear();
@@ -203,8 +203,10 @@ namespace Aetherweave
             }
             var lp = legPaths[leg];
             float end = lp.arc[lp.arc.Count - 1];
-            float arcA = pa.leg == leg ? pa.arc : (pa.loop == leg ? 0f : end);
-            float arcB = pb.leg == leg ? pb.arc : (pb.loop == leg + 1 ? end : 0f);
+            // a stone off this leg joins it at its near end: the far chapter's loop at the end, anywhere else (the
+            // capital after a homecoming, say) at its start, walked to straight
+            float arcA = pa.leg == leg ? pa.arc : (pa.loop == leg + 1 ? end : 0f);
+            float arcB = pb.leg == leg ? pb.arc : (pb.loop == leg ? 0f : end);
             var j = new Journey { lookS = 0.62f };
             var pts = new List<Vector3> { a.top };
             bool sea = false;

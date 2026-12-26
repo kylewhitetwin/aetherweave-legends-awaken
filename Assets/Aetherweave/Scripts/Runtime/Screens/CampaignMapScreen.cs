@@ -109,7 +109,7 @@ namespace Aetherweave
             post = RenderKit.PostFX(world.transform, new RenderKit.Grade { exposure = 0.35f, contrast = 14f, saturation = 4f, temperature = 12f, bloom = 0.7f, bloomThreshold = 0.9f, vignette = 0.34f }, quality);
 
             ReadProgress();   // which chapters are drawn and raised
-            PrepareReveal();  // any chapter reached since the last visit inks itself in
+            if (!previewAll) PrepareReveal();  // any chapter reached since the last visit inks itself in (not in the Test Mode preview: nothing is recorded)
             BuildRoom();
             BuildParchment();
             BuildWorldRoot();
@@ -166,6 +166,9 @@ namespace Aetherweave
                     GameRoot.I.Navigate(ScreenId.CampaignMap3D);
                 }, BtnStyle.Dark, 22);
                 UI.Place(refind.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-710, 24), new Vector2(200, 60));
+                // testing only: the whole Act 1 map with stand-in stones for Chapters II to X (nothing is saved)
+                var prevw = UI.Button(root, previewAll ? "Preview: off" : "Test: preview", TogglePreview, BtnStyle.Dark, 22);
+                UI.Place(prevw.GetComponent<RectTransform>(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-930, 24), new Vector2(210, 60));
             }
         }
 

@@ -129,7 +129,7 @@ namespace Aetherweave
             var stone = RenderKit.Lit(null, new Color32(190, 180, 160, 255), 0.3f);   // pale carved limestone (the wall texture read orange)
             var obsidian = RenderKit.Lit(null, new Color32(26, 22, 28, 255), 0.85f);
             var pebble = RenderKit.Lit(null, new Color32(150, 138, 118, 255), 0.2f);
-            var st = Game.DB.stages;
+            var st = MapStages;
             var islet = RenderKit.Lit(null, new Color32(118, 124, 104, 255), 0.2f);
             int nextIndex = -1;
             for (int i = 0; i < st.Count; i++)
@@ -140,7 +140,7 @@ namespace Aetherweave
                 Place place;
                 if (!places.TryGetValue(i, out place)) continue;
                 var uv = place.uv;
-                var h = new Hex { index = i, s = s, chapter = s.chapter, open = Game.IsStageOpen(i), cleared = Game.Save.cleared.Contains(s.id), stars = Game.Stars(s.id) };
+                var h = new Hex { index = i, s = s, chapter = s.chapter, open = StoneOpen(i), cleared = !IsPreviewStone(i) && Game.Save.cleared.Contains(s.id), stars = IsPreviewStone(i) ? 0 : Game.Stars(s.id) };
                 if (h.open && !h.cleared && nextIndex < 0) { h.next = true; nextIndex = i; }
                 var parent = ChapterGroup(s.chapter);
                 // stand level on the highest ground under the hex; a skirt below hides into any slope
@@ -195,6 +195,17 @@ namespace Aetherweave
             }
             if (tokenAt < 0 || HexFor(tokenAt) == null || !HexFor(tokenAt).open) tokenAt = nextIndex >= 0 ? nextIndex : (hexes.Count > 0 ? LastOpen() : -1);
             BuildToken();
+        }
+
+        /// <summary>In the Test Mode preview a long walk skips the hops round each loop: only stones on a road or a
+        /// voyage, and each loop's first and last, are stopped at.</summary>
+        bool PreviewWaypoint(int i)
+        {
+            Place p, a, b;
+            if (!places.TryGetValue(i, out p)) return false;
+            if (p.leg >= 0) return true;
+            bool firstOrLast = !places.TryGetValue(i - 1, out a) || a.loop != p.loop || !places.TryGetValue(i + 1, out b) || b.loop != p.loop;
+            return firstOrLast;
         }
 
         int journeyChecked = -1;
@@ -390,8 +401,12 @@ namespace Aetherweave
                 if (openDelay > 0f && (openDelay -= dt) <= 0f && openAfterHops >= 0)
                 {
                     int idx = openAfterHops; openAfterHops = -1;
-                    CampaignScreen.ReturnTo(ScreenId.CampaignMap3D, ScreenId.Campaign);   // after the battle, back here
-                    CampaignScreen.Prepare(Game.DB.stages[idx]);
+                    if (IsPreviewStone(idx)) GameRoot.I.Toast("Preview stone " + MapStages[idx].id);
+                    else
+                    {
+                        CampaignScreen.ReturnTo(ScreenId.CampaignMap3D, ScreenId.Campaign);   // after the battle, back here
+                        CampaignScreen.Prepare(Game.DB.stages[idx]);
+                    }
                 }
             }
             // the piece hides past the paper's frame (the jade button brings the view back to him)
@@ -441,11 +456,12 @@ namespace Aetherweave
             if (best == null) return;
             if (!best.open)
             {
-                var prev = best.index > 0 ? Game.DB.stages[best.index - 1] : null;
+                var prev = best.index > 0 ? MapStages[best.index - 1] : null;
                 GameRoot.I.Toast(prev != null ? "Clear " + prev.id + " first" : "Not open yet");
                 AudioManager.I.Sfx("debuff");
                 return;
             }
+            if (best.index == tokenAt && IsPreviewStone(best.index)) { GameRoot.I.Toast("Preview stone " + best.s.id); return; }
             if (best.index == tokenAt) { AudioManager.I.Sfx("choice"); CampaignScreen.ReturnTo(ScreenId.CampaignMap3D, ScreenId.Campaign); CampaignScreen.Prepare(best.s); return; }
             // hop along the path, stage by stage, through the open hexes between
             hops.Clear();
@@ -453,7 +469,7 @@ namespace Aetherweave
             for (int i = tokenAt + step; ; i += step)
             {
                 var h = HexFor(i);
-                if (h != null && h.open) hops.Add(i);
+                if (h != null && h.open && (!previewAll || i == best.index || PreviewWaypoint(i))) hops.Add(i);
                 if (i == best.index) break;
             }
             hopFrom = token.localPosition; hopT = 0f;

@@ -118,7 +118,7 @@ namespace Aetherweave
         {
             // stones in each chapter's own loop: its city stages (plus every chapter's homecomings, in the capital's)
             for (int i = 0; i < stagesIn.Length; i++) stagesIn[i] = 0;
-            foreach (var s0 in Game.DB.stages)
+            foreach (var s0 in MapStages)
             {
                 if (s0 == null || s0.chapter < 0 || s0.chapter >= stagesIn.Length) continue;
                 if (s0.AtHome) stagesIn[0]++;
@@ -130,6 +130,7 @@ namespace Aetherweave
             var st = Game.DB.stages;
             for (int i = 0; i < st.Count; i++)
                 if (st[i] != null && st[i].InCampaign && Game.IsStageOpen(i)) chapterOpen[ChapterRegion(st[i].chapter)] = true;
+            if (previewAll) for (int i = 0; i < chapterOpen.Length; i++) chapterOpen[i] = true;   // Test Mode preview: the whole map
         }
 
         // ---------------------------------------------------------------------
