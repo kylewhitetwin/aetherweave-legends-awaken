@@ -30,20 +30,54 @@ namespace Aetherweave
         static partial void PxProfile(string id, ref Profile p);
 
         /// <summary>
-        /// How to say a hero's Nahuatl name (owner, 26 Dec), shown under Species on the Profile tab from the start. Stressed
+        /// How to say every hero's name (owner, 26 Dec; all heroes, not only the Nahuatl names), shown under Species on the Profile tab from the start. Stressed
         /// syllables in capitals; in Nahuatl x sounds "sh", z sounds "s" and tl is one sound, as in "atlas".
         /// </summary>
         [NoAutoStaticsCleanup] static readonly Dictionary<string, string> SayIt = new Dictionary<string, string>
         {
-            { "tezca", "Tezca: TESS-kah" },
+            { "tezca", "Tezca: TESS-kah (from tezcatl, mirror)" },
             { "hector", "Cuetlachtli: kweh-TLAHCH-tlee (wolf). He goes by Tlachi: TLAH-chee. Tepan: TEH-pahn (on the wall)" },
             { "pip", "Tochin: TOH-cheen (rabbit). Meztli: MESS-tlee (moon)" },
             { "rowan", "Mazātl: mah-SAH-tl (deer). Pahtli: PAH-tlee (medicine)" },
-            { "ollin", "Ollin: OH-leen" },
-            { "griff", "Tlecuil: TLEH-kweel" },
-            { "tzayul", "Tzayul: TSAH-yool" },
-            { "xico", "Xico: SHEE-koh" },
-            { "cuica", "Cuica: KWEE-kah" },
+            { "ollin", "Ollin: OH-leen (movement)" },
+            { "griff", "Nsaku: n-SAH-koo. Tlecuil: TLEH-kweel (hearth)" },
+            { "tzayul", "Tzayul: TSAH-yool. Verdance: VUR-dunss" },
+            { "xico", "Xico: SHEE-koh. Notchear: NOTCH-eer" },
+            { "cuica", "Cuica: KWEE-kah (song). Emberstep: EM-ber-step" },
+            { "kusi", "Kusi: KOO-see (Quechua: joy)" },
+            { "renzo", "Renzo: REN-zoh. Maiz: mah-EES (maize)" },
+            { "hildergrant", "Hildergrant: HIL-der-grant" },
+            { "bartholomew", "Bartholomew: bar-THOL-uh-myoo. Briar: BRY-er" },
+            { "elden", "Elden: EL-den. Marrow: MAIR-oh" },
+            { "durgan", "Durgan: DUR-gun. Ironhide: EYE-ern-hide" },
+            { "caelum", "Caelum: KY-lum. Virell: vih-REL" },
+            { "aurelian", "Aurelian: aw-REE-lee-un. Tidecrown: TIDE-krown" },
+            { "vesper", "Vesper: VES-per. Duskmane: DUSK-mane" },
+            { "kael", "Kael: KAYL. Emberclaw: EM-ber-claw" },
+            { "brannoc", "Suamo: SWAH-moh" },
+            { "marrek", "Marrek: MAIR-ek. Tidewell: TIDE-wel" },
+            { "lucien", "Lucien: LOO-see-un. Ashford: ASH-ferd" },
+            { "noct", "Noct: NOKT. Vanterre: van-TAIR" },
+            { "ishan", "Ishan: EE-shahn. Starwhisker: STAR-wis-ker" },
+            { "thane", "Thane: THAYN. Mossback: MOSS-back" },
+            { "lumen", "Lumen: LOO-men. Pell: PEL" },
+            { "garrick", "Garrick: GAIR-ik. Cindermane: SIN-der-mane" },
+            { "toma", "Toma: TOH-mah. Leafbell: LEEF-bel" },
+            { "bram", "Bram: BRAM. Mudjaw: MUD-jaw" },
+            { "reyn", "Reyn: RAYN. Dustwalker: DUST-wawk-er" },
+            { "finn", "Finn: FIN. Saltjaw: SALT-jaw" },
+            { "jasper", "Jasper: JAS-per. Quill: KWIL" },
+            { "ozric", "Ozric: OZ-rik. Fen: FEN" },
+            { "corin", "Corin: KOR-in. Ashvale: ASH-vale" },
+            { "kesh", "Kesh: KESH. Sandmaw: SAND-maw" },
+            { "tavi", "Tavi: TAH-vee. Fleetfoot: FLEET-foot" },
+            { "nilo", "Nilo: NEE-loh. Sunfleck: SUN-flek" },
+            { "breno", "Breno: BREH-noh" },
+            { "lanu", "Lanu: LAH-noo. Hollowbough: HOL-oh-bow" },
+            { "pizo", "Pizo: PEE-soh. Reedwhistle: REED-wis-ul" },
+            { "kemmet", "Kemmet: KEM-it. Lastlight: LAST-lite" },
+            { "ari", "Ari: AH-ree. Riverdrum: RIV-er-drum" },
+            { "lin", "Lin: LIN. Yunshan: yoon-SHAHN" },
         };
 
         /// <summary>The pronunciation guide for a hero's Nahuatl name, or null.</summary>
