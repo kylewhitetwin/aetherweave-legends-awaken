@@ -93,8 +93,8 @@ namespace Aetherweave
             // the fishers' quarter: Marrek's boat plans (daylight) and dawn on the dock with Finn, approved 20 Dec
             new Outing { id = "marrek_home", name = "A boat of his own", place = "Marrek's Home", bondNeeded = 3, dayOnly = true, you = new Vector3(73.2f, 0f, 96.8f), youFace = 90f, him = new Vector3(75.0f, 0f, 97.6f), hisFace = 250f },
             new Outing { id = "finn_dock", name = "Dawn on the dock with Finn", place = "The Fishers' Dock", bondNeeded = 3, dawnOnly = true, you = new Vector3(100.5f, 0f, 163.2f - NorthCut), youFace = 60f, him = new Vector3(102.3f, 0f, 163.4f - NorthCut), hisFace = 300f },   // on the boards east of the lake shrine (both seats used to stand inside its lower step; 23 Dec check)
-            // Tzayul's bell loft in the Herald's House on the temple plaza (owner-approved 23 Dec, "Tzayul's personal area: the herald's bell loft")
-            new Outing { id = "tzayul_loft", name = "Polishing bells with Tzayul", place = "The Bell Loft", bondNeeded = 3, dayOnly = true, you = new Vector3(32.6f, HHLoft, -61.8f), youFace = 270f, him = new Vector3(31.1f, HHLoft, -62.2f), hisFace = 80f },
+            // Tzayul's drum loft in the Herald's House on the temple plaza (owner-approved 23 Dec, "Tzayul's personal area: the herald's bell loft")
+            new Outing { id = "tzayul_loft", name = "Oiling drums with Tzayul", place = "The Drum Loft", bondNeeded = 3, dayOnly = true, you = new Vector3(32.6f, HHLoft, -61.8f), youFace = 270f, him = new Vector3(31.1f, HHLoft, -62.2f), hisFace = 80f },
             // Tavi's race across the market rooftops to the runners' conch on the tavern roof, at dawn (owner-approved 23 Dec, "Tavi's bond scenes: draft for approval")
             new Outing { id = "tavi_roofs", name = "Racing the rooftops with Tavi", place = "The Market Rooftops", bondNeeded = 3, dawnOnly = true, you = new Vector3(40.6f, 5.65f, 19.6f), youFace = 35f, him = new Vector3(41.6f, 5.65f, 21.0f), hisFace = 215f },
             // owner, 26 Dec: Tavi's final scene, at dawn by the Palace Stair with his father on the bottom step, after your room (its end follows your answer there)

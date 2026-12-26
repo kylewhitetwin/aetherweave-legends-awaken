@@ -1132,13 +1132,13 @@ namespace Aetherweave
 
             public static void Garrick(LodgeCityScreen s, Transform hs, float hw, float d, float h, float t)
             {
-                // the forge: a stone hearth glowing in the back corner, bellows, an anvil on a stump, tools on the wall
+                // the forge: a stone hearth glowing in the back corner, blowpipes, an anvil on a stump, tools on the wall (no bellows
+                // and no chimney hood: the Canopy's smiths blow the coals through reed pipes, owner 26 Dec)
                 s.LBlock("Hearth", s.mStoneDark, hs, hw - t - 1.6f, hw - t - 0.1f, 0f, 0.9f, d - t - 1.4f, d - t - 0.1f, 1f, true);
                 var coals = s.Piece("Coals", Meshes.FlatQuad(1.2f, 1.0f), Unlit(null, new Color(1f, 0.45f, 0.15f, 1f), 2003), hs);
                 coals.transform.localPosition = new Vector3(hw - t - 0.85f, 0.92f, d - t - 0.75f);
-                s.LBlock("Hood", s.mStoneDark, hs, hw - t - 1.5f, hw - t - 0.2f, 2.2f, h - 0.3f, d - t - 1.2f, d - t - 0.1f, 1f);
-                var bellows = s.Piece("Bellows", Meshes.Rock(0.3f, 1000, 0.1f), Lit(null, C(120, 80, 50)), hs);
-                bellows.transform.localPosition = new Vector3(hw - t - 1.9f, 0.6f, d - t - 0.6f); bellows.transform.localScale = new Vector3(1.4f, 0.5f, 0.9f);
+                for (int k = 0; k < 3; k++)   // three long reed blowpipes leaning on the hearth, clay-tipped
+                    s.LBlock("Blowpipe", Lit(null, C(176, 150, 96)), hs, hw - t - 1.75f + k * 0.12f, hw - t - 1.7f + k * 0.12f, 0f, 1.5f, d - t - 1.5f, d - t - 1.45f, 1f, false);
                 var stump = hs.TransformPoint(new Vector3(0.2f, 0f, d * 0.5f));
                 s.Round("AnvilStump", s.mWood, hs, stump, 0.32f, 0.5f, 12, 1f);
                 s.LBlock("Anvil", Lit(null, C(70, 72, 78)), hs, -0.15f, 0.6f, 0.5f, 0.78f, d * 0.5f - 0.15f, d * 0.5f + 0.15f, 1f, true);

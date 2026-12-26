@@ -1353,7 +1353,7 @@
   },
   {
    "id": "tzayul",
-   "name": "Tzayul Verdance",
+   "name": "Tzayul Quetzalli",
    "title": "Herald-in-Training",
    "rarity": 3,
    "element": "verdant",
@@ -1361,7 +1361,7 @@
    "weapon": "Herald's Practice Staff",
    "personality": "Cheerful",
    "child": true,
-   "quote": "Practises every proclamation on the pigeons first. They've heard them all.",
+   "quote": "Practises every proclamation on the doves first. They've heard them all.",
    "skillName": "Hear Ye!",
    "skillType": "rally",
    "ultName": "First Proclamation",
@@ -1377,7 +1377,7 @@
    "greetings": [
     "Good morning! I've practised the dawn call six times already.",
     "Market's loud this afternoon. I'm louder. It's a contest.",
-    "Lamps are lit! That's my favourite announcement.",
+    "Torches are lit! That's my favourite announcement.",
     "Shh. Heralds rest their voices at night. ...Goodnight, Weaver!"
    ],
    "outfit": "#2e8b3a",
@@ -18328,7 +18328,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Thieves! Guards! Ring the bells!",
+     "text": "Thieves! Guards! Sound the conches!",
      "choices": [],
      "name": "Cacamatl",
      "emotion": "angry",
@@ -18347,7 +18347,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Every bell in Tetzcatlan is ringing. Guards pour out of the barracks between the crew and the lake gate.",
+     "text": "Every drum in Tetzcatlan is beating. Guards pour out of the barracks between the crew and the lake gate.",
      "choices": []
     }
    ]
@@ -18416,7 +18416,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Afterwards, the last guard goes into the water. The crew pile into a canoe. Tzayul stands on the steps, looking back at the city, its bells still ringing.",
+     "text": "Afterwards, the last guard goes into the water. The crew pile into a canoe. Tzayul stands on the steps, looking back at the city, its drums still beating.",
      "choices": []
     },
     {
@@ -23195,7 +23195,7 @@
     {
      "kind": "Say",
      "speaker": "tzayul",
-     "text": "And an envoy needs a herald! Still. Again. I practised on the pigeons.",
+     "text": "And an envoy needs a herald! Still. Again. I practised on the doves.",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",
@@ -24378,7 +24378,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Dawn. Marrek's boat runs straight into the harbour, past the boar's boats, toward the bell tower at the end of the long pier.",
+     "text": "Dawn. Marrek's boat runs straight into the harbour, past the boar's boats, toward the drum tower at the end of the long pier.",
      "choices": []
     },
     {
@@ -24401,7 +24401,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tzayul looks up at the bell tower, and swallows.",
+     "text": "Tzayul looks up at the drum tower, and swallows.",
      "choices": []
     },
     {
@@ -24414,7 +24414,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He climbs. At the top he rings the bell once, twice, three times. Then he fills his chest, and his voice rolls out across the water the way the bell did.",
+     "text": "He climbs. At the top he beats the great drum once, twice, three times. Then he fills his chest, and his voice rolls out across the water the way the drum did.",
      "choices": []
     },
     {

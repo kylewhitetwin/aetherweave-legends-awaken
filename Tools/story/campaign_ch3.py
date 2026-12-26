@@ -150,11 +150,11 @@ stage("3-8", "Boss: Bartholomew", 19, 1.1, [[TG, TG], [BOSS]], "",
           ("S", "pip", "surprised", "Where did he go?!"),
           ("S", "rowan", "serious", "Not dead. He went somewhere. Like a candle carried into another room."),
           ("N", "Cacamatl clutches his wrist."),
-          ("S", "Cacamatl", "angry", "Thieves! Guards! Ring the bells!"),
+          ("S", "Cacamatl", "angry", "Thieves! Guards! Sound the conches!"),
       ]), boss=True)
 
 stage("3-9", "The Bells", 19, 1.1, [[TG, CO], [TG, HD, CO]], "",
-      card("The Bells", "night", "Every bell in Tetzcatlan is ringing. Guards pour out of the barracks between the crew and the lake gate."))
+      card("The Bells", "night", "Every drum in Tetzcatlan is beating. Guards pour out of the barracks between the crew and the lake gate."))
 
 stage("3-10", "The Lake Gate at Dawn", 20, 1.1, [[CO, IB], [CO, CP, IB]], "",
       ("The Lake Gate at Dawn", "dawn", [
@@ -166,7 +166,7 @@ stage("3-10", "The Lake Gate at Dawn", 20, 1.1, [[CO, IB], [CO, CP, IB]], "",
           ("S", "tzayul", "sad", "...Fair."),
       ]),
       ("The Lake Gate at Dawn", "dawn", [
-          ("N", "Afterwards, the last guard goes into the water. The crew pile into a canoe. Tzayul stands on the steps, looking back at the city, its bells still ringing."),
+          ("N", "Afterwards, the last guard goes into the water. The crew pile into a canoe. Tzayul stands on the steps, looking back at the city, its drums still beating."),
           ("S", "tezca_prince", "serious", "Tzayul. Come with us."),
           ("S", "tzayul", "surprised", "To Tonatitlan? I've never been further than the market."),
           ("S", "tezca_prince", "happy", "Neither had I, a week ago."),

@@ -127,7 +127,7 @@ namespace Aetherweave
                 case "elden":   // books and slates, a copying desk, ink
                     QuarterProps.Elden(this, hs, hw, d, h, t, tx);
                     break;
-                case "garrick":   // his forge: the hearth, bellows, an anvil on a stump, tools on the wall
+                case "garrick":   // his forge: the hearth, blowpipes, an anvil on a stump, tools on the wall
                     QuarterProps.Garrick(this, hs, hw, d, h, t);
                     break;
                 case "jasper":   // quills, ink, stacks of paper, letters on a string, a wide hat by the door

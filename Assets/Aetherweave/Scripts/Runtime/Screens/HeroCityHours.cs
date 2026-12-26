@@ -60,7 +60,7 @@ namespace Aetherweave
             new Entry("cuica", 20, 22, "The Festival Steps", "cuica_steps"),   // owner-approved 24 Dec
             new Entry("lin", 5, 7, "The Temple Plaza", null),                  // Lin (owner, 26 Dec): sword forms at dawn on the plaza's flat stones by the temple; no outing until his bond scenes are written
             new Entry("tzayul", 10, 12, "The Festival Steps", "tzayul_steps"),
-            new Entry("tzayul", 14, 16, "The Bell Loft", "tzayul_loft"),
+            new Entry("tzayul", 14, 16, "The Drum Loft", "tzayul_loft"),
             new Entry("breno", 18, 20, "The Market", "breno_roof"),
             new Entry("lanu", 20, 23, "The Night Garden", "lanu_garden"),
             new Entry("kemmet", 21, 0, "The Palace Terrace", "kemmet_roof"),

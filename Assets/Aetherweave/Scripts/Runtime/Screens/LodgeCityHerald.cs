@@ -6,8 +6,8 @@ namespace Aetherweave
     /// The Herald's House (owner-approved 23 Dec, "Tzayul's personal area: the herald's bell loft"): a small two-storey
     /// plaster house on the east side of the temple plaza, between the temple's lowest tier (x 28) and the plaza's edge
     /// (x 36), clear of the townsfolk who walk the plaza (x 10..27). The door faces north under marigold garlands; a stair
-    /// climbs the inside of the east wall to the bell loft, which is open to the temple on its west side, with a beam of
-    /// five festival bells: four wrapped in cloth, and Tzayul's little apprentice bell, polished.
+    /// climbs the inside of the east wall to the drum loft, which is open to the temple on its west side, with a beam of
+    /// festival drums: four great drums wrapped in cloth, and Tzayul's little slit drum, oiled (drums, not bells: owner, 26 Dec).
     /// </summary>
     public partial class LodgeCityScreen
     {
@@ -46,24 +46,25 @@ namespace Aetherweave
             // the whole length, and the stair's foot is only 0.2 m from the north wall: there was no way onto it; 23 Dec check)
             Barrier(34.05f, 34.2f, 0f, 3.4f, -64f, HHz1 - t - 0.2f - 3 * 0.4f);
 
-            // the bell beam over the open side, and the five bells: four wrapped, the apprentice bell bare and shining
-            Block("BellBeam", mWood, st, 30.2f, 30.45f, 4.0f, 4.2f, HHz0 + 0.3f, HHz1 - 0.3f, 1f, false);
-            var bronze = RenderKit.Lit(null, C(196, 146, 66), 0.85f, 0.75f);
+            // the festival drums along the open side (owner, 26 Dec: drums, not bells; big bells are Old World): four great
+            // upright drums under cloth, and Tzayul's little carved slit drum on its stand, bare and oiled
+            var oiled = RenderKit.Lit(null, C(150, 92, 48), 0.6f, 0.1f);
             var cloth = Lit(CityTex.Cloth(), C(214, 196, 160));
-            float[] bz = { -65.0f, -63.8f, -62.6f, -61.5f, -60.6f };
-            float[] br = { 0.42f, 0.36f, 0.3f, 0.24f, 0.13f };
-            for (int b = 0; b < bz.Length; b++)
+            var skin = Lit(null, C(222, 200, 160));
+            float[] dz = { -65.0f, -63.9f, -62.9f, -62.0f };
+            float[] dr = { 0.4f, 0.34f, 0.3f, 0.26f };
+            float[] dh = { 1.15f, 1.0f, 0.9f, 0.8f };
+            for (int b = 0; b < dz.Length; b++)
             {
-                float h = br[b] * 1.3f, top = 3.75f;
-                Block("BellRope", mWood, st, 30.3f, 30.35f, top, 4.0f, bz[b] - 0.02f, bz[b] + 0.02f, 1f, false);
-                bool apprentice = b == bz.Length - 1;
-                Round(apprentice ? "ApprenticeBell" : "Bell", apprentice ? bronze : cloth, st, new Vector3(30.32f, top - h, bz[b]), br[b], h, 14, 1f, false);
-                Round("BellCrown", apprentice ? bronze : cloth, st, new Vector3(30.32f, top - 0.04f, bz[b]), br[b] * 0.55f, 0.08f, 10, 1f, false);
+                Round("Drum", cloth, st, new Vector3(30.6f, HHLoft, dz[b]), dr[b], dh[b], 14, 1f, false);
+                Round("DrumSkin", skin, st, new Vector3(30.6f, HHLoft + dh[b], dz[b]), dr[b] * 0.92f, 0.03f, 14, 1f, false);
             }
-            LookAt("Look at the bells", new Vector3(31.4f, HHLoft, -63.4f), "Four great festival bells, each wrapped in cloth like something asleep. The biggest has a dent from a festival nobody will tell you about.");
-            LookAt("Look at the little bell", new Vector3(31.4f, HHLoft, -60.8f), "The apprentice bell. Smaller than the rest and polished to a shine. It rings first, so the big ones know when to start.");
+            Block("SlitDrumStand", mWood, st, 30.45f, 30.75f, HHLoft, HHLoft + 0.5f, -61.0f, -60.4f, 1f, false);
+            Block("ApprenticeDrum", oiled, st, 30.4f, 30.8f, HHLoft + 0.5f, HHLoft + 0.78f, -61.15f, -60.25f, 1f, false);
+            LookAt("Look at the drums", new Vector3(31.4f, HHLoft, -63.4f), "Four great festival drums, each wrapped in cloth like something asleep. The biggest has a patch on its skin from a festival nobody will tell you about.");
+            LookAt("Look at the little drum", new Vector3(31.4f, HHLoft, -60.8f), "The apprentice drum: a little carved slit drum, oiled to a shine. It sounds first, so the big ones know when to start.");
 
-            // the loft's things: a stool, polishing rags, a basket of marigolds; a lamp on the east wall
+            // the loft's things: a stool, oiling rags, a basket of marigolds; a lamp on the east wall
             Round("Stool", mWood, st, new Vector3(32.6f, HHLoft, -64.8f), 0.24f, 0.45f, 10, 1f, false);
             LBlock("Rags", Lit(CityTex.Cloth(), C(230, 220, 200)), st, 32.4f, 32.8f, HHLoft + 0.45f, HHLoft + 0.52f, -64.95f, -64.65f, 1f);
             Round("MarigoldBasket", Lit(CityTex.Wood(), C(190, 150, 90)), st, new Vector3(33.5f, HHLoft, -62.4f), 0.3f, 0.26f, 10, 1f, false);
@@ -91,7 +92,7 @@ namespace Aetherweave
             }
             Merge(st);
             NameRoom("The Herald's House", HHx0, HHx1, HHz0, HHz1, -1f, HHLoft - 0.6f);
-            NameRoom("The Bell Loft", HHx0, HHx1, HHz0, HHz1, HHLoft - 0.6f, HHTop);
+            NameRoom("The Drum Loft", HHx0, HHx1, HHz0, HHz1, HHLoft - 0.6f, HHTop);
         }
     }
 }

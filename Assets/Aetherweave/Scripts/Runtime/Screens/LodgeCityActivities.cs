@@ -118,9 +118,9 @@ namespace Aetherweave
             if (id == "reyn" && night && HeroCityHours.IsOut(id)) { sp = new SpotDef(ReynIsle.x + 1.5f, 0f, ReynIsle.z + 1.2f, 230f, 0.4f ); return true; }
             // Tezca spends the evening (17:00 to 19:59) in his room, practising speeches at the mirror
             if (id == "tezca" && !night && HeroCityHours.IsOut(id)) { sp = new SpotDef(27.4f, 0f, 87.6f, 250f, 0.5f ); return true; }
-            // the newest heroes (23 Dec): Tzayul polishes the bells up in the Bell Loft in the afternoon (his outing's own seat,
+            // the newest heroes (23 Dec): Tzayul oils the drums up in the Drum Loft in the afternoon (his outing's own seat,
             // which the reachability check covers). The others already stand at their hours' place
-            if (id == "tzayul" && HeroCityHours.IsOutAt(id, "The Bell Loft")) { sp = new SpotDef(31.1f, HHLoft, -62.2f, 80f, 0.3f); return true; }
+            if (id == "tzayul" && HeroCityHours.IsOutAt(id, "The Drum Loft")) { sp = new SpotDef(31.1f, HHLoft, -62.2f, 80f, 0.3f); return true; }
             return false;
         }
 
