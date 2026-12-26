@@ -13,7 +13,7 @@ SIG={
 'vesper':("Duskmane Twinfangs","daggers","Dagger","Best for Vesper: crit rate and crit damage reward his quick double strikes."),
 'kael':("Emberclaw Rapier","rapier","Blade","Best for Kael: crits stack up fast on a fiery single-target striker."),
 'brannoc':("Stoneholt Bulwark","shield","Shield","Best for Brannoc: more HP and less damage taken for the Verdant wall."),
-'rowan':("Thistlebrook Willow","staff","Staff","Best for Rowan: bigger heals and extra HP keep his mending steady."),
+'rowan':("Fernbrook Staff","staff","Staff","Best for Rowan: bigger heals and extra HP keep his mending steady."),
 'marrek':("Tidewell Leviathan Harpoon","spear","Spear","Best for Marrek: crits make every harpoon throw land like a breaking wave."),
 'lucien':("Ashford Dawn Lance","lance","Spear","Best for Sir Lucien: HP and damage reduction for a knight who takes the hits."),
 'noct':("Vanterre Bone Lute","lute","Lute","Best for Noct: energy and ultimate power make his haunting songs come sooner and hit harder."),

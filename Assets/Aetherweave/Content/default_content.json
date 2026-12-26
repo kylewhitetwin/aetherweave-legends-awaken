@@ -443,12 +443,12 @@
   },
   {
    "id": "rowan",
-   "name": "Linden Thistlebrook",
+   "name": "Linden Fernbrook",
    "title": "Fawn of the Glade",
    "rarity": 3,
    "element": "verdant",
    "role": "Healer",
-   "weapon": "Willow Staff",
+   "weapon": "Fernbrook Staff",
    "personality": "Cheerful",
    "child": true,
    "quote": "Talks to flowers. The flowers, apparently, talk back.",
@@ -459,13 +459,13 @@
    "limited": false,
    "voicePitch": 1.4516129032258065,
    "tapLines": [
-    "The daisies say good morning!",
+    "The marigolds say good morning!",
     "I patched up your cloak. It had a sad little tear.",
     "Deep breath, Weaver. In... and out. Better?",
     "Flowers grow back. People need a little more help."
    ],
    "greetings": [
-    "Morning, Weaver! The daisies opened early — I told them you were coming.",
+    "Morning, Weaver! The marigolds opened early — I told them you were coming.",
     "Afternoon! I saved you the soft grass by the stream.",
     "Evening, Weaver. The glade goes quiet now. It's my favourite sound.",
     "Sleepy, Weaver? I'll hum until the fireflies take over."
@@ -6367,7 +6367,7 @@
     {
      "kind": "Say",
      "speaker": "rowan",
-     "text": "The bluebells are grumpy. It rained too much. The daisies don't mind at all."
+     "text": "The dahlias are grumpy. It rained too much. The marigolds don't mind at all."
     },
     {
      "kind": "Choice",
@@ -24759,7 +24759,7 @@
   },
   {
    "id": "sig_rowan",
-   "name": "Thistlebrook Willow",
+   "name": "Fernbrook Staff",
    "rarity": 3,
    "type": "Staff",
    "atk": 28,
@@ -24777,7 +24777,7 @@
    "cls": "Healer",
    "any": false,
    "bestFor": "Best for Linden: bigger heals and more HP keep his mending steady.",
-   "desc": "Linden's signature willow staff.",
+   "desc": "Linden's signature staff, crowned with fern fronds.",
    "pool": true,
    "icon": "wpn_sig_rowan"
   },

@@ -256,7 +256,7 @@ namespace Aetherweave
                 "\"Here.\" One word. Then he gave me his last piece of fish.",
                 "He bows to the ballgame ring now. Every time.",
                 "Two tortillas. Two homes. He said whole sentences all night.") },
-            { "rowan", P("Fawn",
+            { "rowan", P("Young deer",
                 "14",
                 "21 March, the spring equinox",
                 "4'9\" (145 cm)",
