@@ -26674,7 +26674,22 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The council hall. Itzel lays the two new shards on the cushion beside the others, and their light moves on the ceiling. Balam looks at the shards. Then at his son.",
+     "text": "The council hall. Tezca holds up the two new shards, and their light moves on the ceiling. Itzel reaches for them; Balam lifts a hand.",
+     "choices": []
+    },
+    {
+     "kind": "Say",
+     "speaker": "",
+     "text": "At dawn, with the whole council.",
+     "choices": [],
+     "name": "Balam",
+     "enter": "fade",
+     "at": "left"
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Balam looks at the shards. Then at his son.",
      "choices": []
     },
     {
@@ -26683,16 +26698,14 @@
      "text": "Brought him back, Great Chief.",
      "choices": [],
      "enter": "fade",
-     "at": "left"
+     "at": "right"
     },
     {
      "kind": "Say",
      "speaker": "",
      "text": "Two stones. Two kingdoms at peace. ...You're late.",
      "choices": [],
-     "name": "Balam",
-     "enter": "fade",
-     "at": "right"
+     "name": "Balam"
     },
     {
      "kind": "Narrate",
