@@ -755,6 +755,30 @@ namespace Aetherweave
                     "E:...That's more words than I've said in a year. Strange. With you it doesn't feel like an opening.",
                     "~He picks up his rapier, buckles it on, and pauses at the door.",
                     "H:Next week, you teach me something from your home. Fair trade. ...Goodnight, Weaver. Best supper in two worlds.") },
+                { "kael_final1", Sc("kael",   // owner-approved 26 Dec ("Cualli tonalli"): Mateo's final scene, after your room; one line follows which tortilla you ate first
+                    "~Dawn on the temple steps. The old priest who sweeps them every morning is halfway up. Mateo stands at the bottom, very straight, his rapier left at home.",
+                    "S:Don't speak. I've practised this every morning since I came, in the mirror. The mirror has stopped laughing.",
+                    "~He climbs to the old priest, stops two steps below him, as is proper, and bows exactly as low as he should.",
+                    "S:Cualli tonalli, tlamacazqui.",
+                    "~Good day, priest. The priest stops sweeping. He looks at the tiger for a long moment, answers him in kind, slowly, and asks him something back.",
+                    "~Mateo answers. Then he keeps answering: a whole sentence, then another.",
+                    "~When he comes back down, he is almost smiling.",
+                    "N:He asked where I learned. I said: from everyone. From Itzi. From Tlachi. From the Weaver, who asked everything first.",
+                    "N:My mother would like him. She swept her steps every morning too, in Seville. Different steps. Same broom.",
+                    "N:All those mornings, to say one greeting properly. ...Worth it.",
+                    "H:Tomorrow I learn the evening one. You'll come. Supper at ten, after.") },
+                { "kael_final2", Sc("kael",   // owner-approved 26 Dec ("Cualli tonalli"): Mateo's final scene, after your room; one line follows which tortilla you ate first
+                    "~Dawn on the temple steps. The old priest who sweeps them every morning is halfway up. Mateo stands at the bottom, very straight, his rapier left at home.",
+                    "S:Don't speak. I've practised this every morning since I came, in the mirror. The mirror has stopped laughing.",
+                    "~He climbs to the old priest, stops two steps below him, as is proper, and bows exactly as low as he should.",
+                    "S:Cualli tonalli, tlamacazqui.",
+                    "~Good day, priest. The priest stops sweeping. He looks at the tiger for a long moment, answers him in kind, slowly, and asks him something back.",
+                    "~Mateo answers. Then he keeps answering: a whole sentence, then another.",
+                    "~When he comes back down, he is almost smiling.",
+                    "N:He asked where I learned. I said: from everyone. From Itzi. From Tlachi. From the Weaver, who asked everything first.",
+                    "H:He said I speak like a market woman. Itzi's accent. I'm going to tell her. She'll be insufferable.",
+                    "N:All those mornings, to say one greeting properly. ...Worth it.",
+                    "H:Tomorrow I learn the evening one. You'll come. Supper at ten, after.") },
             };
 
             d["rowan"] = new Dictionary<string, HangLine[]>
@@ -5082,7 +5106,8 @@ namespace Aetherweave
                 // freed bosses of the old campaign and aren't bound in the new one, so their scenes that speak of it wait for a lore review
                 case "hildergrant/room": case "hildergrant/hild_cards": return "8-6";   // owner, 26 Dec: they name Aldent, first named at 8-6
                 // owner, 26 Dec: Mateo (id kael) first reaches Tonatitlan at 9-16, and his scenes speak of his first weeks in the city
-                case "kael/kael_drills": case "kael/tavern": case "kael/canoe": case "kael/ball": case "kael/stars": case "kael/bath": case "kael/room": return "9-16";
+                case "kael/kael_drills": case "kael/tavern": case "kael/canoe": case "kael/ball": case "kael/stars": case "kael/bath": case "kael/room":
+                case "kael/kael_final1": case "kael/kael_final2": return "9-16";
                 case "hildergrant/tavern": return "4-21";   // owner, 26 Dec: Mateo is there, and first appears at 4-21
                 case "lucien/bath": case "lucien/room": return LoreReview;
                 case "ishan/bath": case "ishan/room": return LoreReview;
