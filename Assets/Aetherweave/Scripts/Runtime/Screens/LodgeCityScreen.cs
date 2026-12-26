@@ -1548,7 +1548,7 @@ namespace Aetherweave
                 new Dest { name = "The Fishers' Quarter", at = new Vector3(98f, 0.05f, 120f), yaw = 0f, open = true },
                 new Dest { name = "The Potters' Quarter", at = new Vector3(-52.5f, 0.05f, -92f), yaw = 270f, open = true },
                 new Dest { name = "The Chinampas", at = FarmArrival, yaw = 0f, open = true },
-                new Dest { name = "Linden's Herb Garden", at = new Vector3(-205.6f + WestCut, 0.05f, -21f), yaw = 180f, open = true },
+                new Dest { name = "Mazātl's Herb Garden", at = new Vector3(-205.6f + WestCut, 0.05f, -21f), yaw = 180f, open = true },
                 new Dest { name = "Bram's Training Yard", at = new Vector3(ShoreX - 4f, 0.05f, -16f), yaw = 270f, open = true },
                 RingDest("The West Ring Market", RingWest, (RWMarket.x + RWMarket.y) * 0.5f),
                 RingDest("The School", RingWest, 11f),
@@ -1942,7 +1942,7 @@ namespace Aetherweave
         {
             new Hangout { id = "garden", night = false, members = new[] { "rowan", "lumen" },
                 at = new[] { new Vector3(-12f, 0f, 2.8f), new Vector3(-10.2f, 0f, 2.3f) }, face = new[] { 90f, -90f }, centre = new Vector3(-11.1f, 0f, 2.5f),
-                lines = new[] { new HangLine("lumen", Emotion.Happy, "Linden, what key do your flowers sing in?"), new HangLine("rowan", Emotion.Neutral, "Mostly G. The marigolds go a little sharp when they're happy."),
+                lines = new[] { new HangLine("lumen", Emotion.Happy, "Mazātl, what key do your flowers sing in?"), new HangLine("rowan", Emotion.Neutral, "Mostly G. The marigolds go a little sharp when they're happy."),
                                 new HangLine("lumen", Emotion.Surprised, "Sharp! That explains so much."), new HangLine("rowan", Emotion.Happy, "Play them something soft. They've had a busy morning.") } },
             new Hangout { id = "spar", night = false, members = new[] { "durgan", "bram" },
                 at = new[] { new Vector3(-13.6f, 0f, -11f), new Vector3(-10.4f, 0f, -11f) }, face = new[] { 90f, -90f }, centre = new Vector3(-12f, 0f, -11f),

@@ -168,7 +168,7 @@ namespace Aetherweave
             { "Corin's Clinic", "artisans" }, { "Noct's Bell Tower", "artisans" }, { "The Bell Loft", "artisans" }, { "Lumen's Stage", "artisans" },
             { "Ozric's Home", "homes" }, { "Jasper's Home", "homes" }, { "Nsaku's Home", "homes" }, { "Tochin's Loft", "homes" },
             { "Marrek's Home", "homes" }, { "Hildergrant's Parlour", "homes" }, { "The Warden's Room", "homes" }, { "Vesper's Nook", "homes" },
-            { "Thane's Grove", "farms" }, { "Linden's Herb Garden", "farms" }, { "The Night Garden", "farms" }, { "Reyn's Camp", "farms" },
+            { "Thane's Grove", "farms" }, { "Mazātl's Herb Garden", "farms" }, { "The Night Garden", "farms" }, { "Reyn's Camp", "farms" },
             { "Bram's Training Yard", "farms" }, { "The Reed Shallows", "farms" },
             { "Aurelian's Water Steps", "causeway" }, { "The Fishers' Dock", "causeway" }, { "The East Ring Market", "causeway" },
             { "The Star Platform", "temple" }, { "The School", "temple" }, { "The Dawn Mural", "temple" }, { "The Festival Steps", "temple" },

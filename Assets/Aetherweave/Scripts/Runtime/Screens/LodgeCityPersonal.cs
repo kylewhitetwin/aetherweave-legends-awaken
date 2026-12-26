@@ -659,7 +659,7 @@ namespace Aetherweave
             Block("PlotEdge", mWood, s, LPx0, LPx0 + 0.25f, -0.4f, 0.12f, LPz0, LPz1, 2f, false);
             Block("PlotEdge", mWood, s, LPx1 - 0.25f, LPx1, -0.4f, 0.12f, LPz0, LPz1, 2f, false);
             Barrier(LPx0 - 0.3f, LPx0, 0f, 1.6f, LPz0, LPz1); Barrier(LPx1, LPx1 + 0.3f, 0f, 1.6f, LPz0, LPz1); Barrier(LPx0, LPx1, 0f, 1.6f, LPz0 - 0.3f, LPz0);
-            NameRoom("Linden's Herb Garden", LPx0, LPx1, LPz0, LPz1, -1.5f, 4f);
+            NameRoom("Mazātl's Herb Garden", LPx0, LPx1, LPz0, LPz1, -1.5f, 4f);
             AddDistrict("LindenGarden", Rect.MinMaxRect(LPx0 - 50f, LPz0 - 45f, LPx1 + 50f, LPz1 + 45f), BuildLindenGardenInside);
         }
 

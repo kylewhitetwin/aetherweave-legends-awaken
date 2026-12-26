@@ -253,7 +253,7 @@ namespace Aetherweave
                 var hero = string.IsNullOrEmpty(p.tender) ? null : Game.DB.Character(p.tender);
                 string who = hero != null ? hero.ShortName : "";
                 string s;
-                if (!Farm.Unlocked(i)) s = "<color=#bba98f>" + (i == Farm.SunPlot ? "Sun Plot · " : "") + (i == Farm.LindenPlot ? "Linden's bed" : "Lv " + LevelFor(i)) + "</color>";
+                if (!Farm.Unlocked(i)) s = "<color=#bba98f>" + (i == Farm.SunPlot ? "Sun Plot · " : "") + (i == Farm.LindenPlot ? "Mazātl's bed" : "Lv " + LevelFor(i)) + "</color>";
                 else if (c == null) s = (i == Farm.SunPlot ? "Sun Plot · " : "") + "Empty" + (who != "" ? "\n<size=16>" + who + "</size>" : "");
                 else if (Farm.Ready(i)) s = "<color=#ffd66a>" + c.name + " ready!</color>" + (who != "" ? "\n<size=16>" + who + "</size>" : "");
                 else s = c.name + " · " + Short(Farm.Left(i)) + (who != "" ? "\n<size=16>" + who + "</size>" : "");
@@ -348,7 +348,7 @@ namespace Aetherweave
             var p = Farm.Plot(i);
             var c = Farm.Crop(p.crop);
             var m = GameRoot.I.Modal(1100);
-            GameRoot.ModalTitle(m, (i == Farm.SunPlot ? "The Sun Plot" : i == Farm.LindenPlot ? "Linden's herb bed" : "Plot " + (i + 1)));
+            GameRoot.ModalTitle(m, (i == Farm.SunPlot ? "The Sun Plot" : i == Farm.LindenPlot ? "Mazātl's herb bed" : "Plot " + (i + 1)));
             var hero = string.IsNullOrEmpty(p.tender) ? null : Game.DB.Character(p.tender);
             var tr = hero != null ? Farm.TraitOf(hero.id) : null;
             GameRoot.ModalText(m, hero != null ? "Tended by " + hero.ShortName + (tr != null ? "\n<size=18>Specialty: " + tr.own.text + " · Helper (" + (tr.farmWide ? "whole farm" : "neighbours") + "): " + tr.help.text + "</size>" : "") : "No one tends this plot.", 22, UI.Ink);

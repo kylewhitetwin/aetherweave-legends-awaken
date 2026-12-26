@@ -24,7 +24,7 @@ namespace Aetherweave
             new Entry("pip", 20, 22, "Tochin's Loft", "pip_loft"),
             new Entry("bram", 5, 8, "Bram's Training Yard", "bram_yard"),
             new Entry("hector", 17, 20, "The Warden's Room", "hector_watch"),
-            new Entry("rowan", 5, 8, "Linden's Herb Garden", "linden_garden"),
+            new Entry("rowan", 5, 8, "Mazātl's Herb Garden", "linden_garden"),
             new Entry("ozric", 18, 21, "Ozric's Home", "ozric_home"),
             new Entry("toma", 9, 12, "Toma's Lantern Workshop", "toma_workshop"),
             new Entry("jasper", 19, 21, "Jasper's Home", "jasper_home"),

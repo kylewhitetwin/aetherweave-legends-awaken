@@ -258,7 +258,7 @@ namespace Aetherweave.EditorTools
         {
             int cut = key.IndexOf('/');
             string who = Title(cut > 0 ? key.Substring(0, cut) : ""), what = Title(key.Substring(cut + 1));
-            if (who == "Rowan") who = "Linden";   // his id kept his first name
+            if (who == "Rowan") who = "Mazātl";   // his id kept his first name
             return new ContentGenerator.JShopItem { id = id, name = what, desc = "A costume for " + who + ".", kind = "Costume", costume = key, price = price, amount = 1, lifetimeLimit = 1, icon = "" };
         }
 

@@ -443,7 +443,7 @@
   },
   {
    "id": "rowan",
-   "name": "Linden Fernbrook",
+   "name": "Mazātl Fernbrook",
    "title": "Fawn of the Glade",
    "rarity": 3,
    "element": "verdant",
@@ -8802,7 +8802,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Linden is kneeling in a patch of wildflowers, whispering to them."
+     "text": "Mazātl is kneeling in a patch of wildflowers, whispering to them."
     },
     {
      "kind": "Say",
@@ -8851,7 +8851,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Linden is humming as he wraps a bandage around an injured bird's wing."
+     "text": "Mazātl is humming as he wraps a bandage around an injured bird's wing."
     },
     {
      "kind": "Say",
@@ -8881,7 +8881,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The bird hops, flutters, and takes off into the sky. Linden claps."
+     "text": "The bird hops, flutters, and takes off into the sky. Mazātl claps."
     },
     {
      "kind": "Say",
@@ -8900,7 +8900,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Linden leads you to a hill where a single sapling grows from old ashes."
+     "text": "Mazātl leads you to a hill where a single sapling grows from old ashes."
     },
     {
      "kind": "Say",
@@ -11964,7 +11964,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A Cinder Bat dives at Linden. Bram's pole swats it out of the air in a spray of sparks.",
+     "text": "A Cinder Bat dives at Mazātl. Bram's pole swats it out of the air in a spray of sparks.",
      "choices": []
     },
     {
@@ -14311,7 +14311,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "At the garden gate, Linden is waiting with his satchel, as if he'd been invited.",
+     "text": "At the garden gate, Mazātl is waiting with his satchel, as if he'd been invited.",
      "choices": []
     },
     {
@@ -14468,7 +14468,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The doors open. Tezca walks in, muddy to the knees, with Hector, Reyn, Linden and the Weaver behind him. The hall goes silent.",
+     "text": "The doors open. Tezca walks in, muddy to the knees, with Hector, Reyn, Mazātl and the Weaver behind him. The hall goes silent.",
      "choices": []
     },
     {
@@ -14826,7 +14826,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Linden kneels and looks closely at the patch, then gently straightens a crushed stem.",
+     "text": "Mazātl kneels and looks closely at the patch, then gently straightens a crushed stem.",
      "choices": []
     },
     {
@@ -15423,7 +15423,7 @@
     {
      "kind": "Say",
      "speaker": "",
-     "text": "Tezca. You will go, in my name. Hector goes with you. Reyn. Linden, to heal. And the Weaver, since you are their keeper and they are yours.",
+     "text": "Tezca. You will go, in my name. Hector goes with you. Reyn. Mazātl, to heal. And the Weaver, since you are their keeper and they are yours.",
      "choices": [],
      "name": "Balam",
      "emotion": "serious"
@@ -16348,7 +16348,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Silence. Linden kneels to bind a villager's burned hand.",
+     "text": "Silence. Mazātl kneels to bind a villager's burned hand.",
      "choices": []
     },
     {
@@ -19165,7 +19165,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Xico sits down hard on a sack of maize. Linden is already at his side.",
+     "text": "Xico sits down hard on a sack of maize. Mazātl is already at his side.",
      "choices": []
     },
     {
@@ -19227,7 +19227,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The tunnel narrows to a crack between two shoulders of rock. Hector goes through sideways. Linden and Ollin slip after him. Tochin doesn't even duck. Then Bram.",
+     "text": "The tunnel narrows to a crack between two shoulders of rock. Hector goes through sideways. Mazātl and Ollin slip after him. Tochin doesn't even duck. Then Bram.",
      "choices": []
     },
     {
@@ -19493,7 +19493,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "On the wall, a patch of moss glows the palest green. Linden scrapes it gently into the lamp's bowl, murmuring to it, and it glows brighter.",
+     "text": "On the wall, a patch of moss glows the palest green. Mazātl scrapes it gently into the lamp's bowl, murmuring to it, and it glows brighter.",
      "choices": []
     },
     {
@@ -20574,7 +20574,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Linden has been reading the notes on the desk.",
+     "text": "Mazātl has been reading the notes on the desk.",
      "choices": []
     },
     {
@@ -20877,7 +20877,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Linden notices that the big otter doesn't look up at the sky once.",
+     "text": "Mazātl notices that the big otter doesn't look up at the sky once.",
      "choices": []
     }
    ]
@@ -21741,7 +21741,7 @@
     {
      "kind": "Say",
      "speaker": "elden",
-     "text": "...Ah. That is much better. Tezca. Linden. The young man from my ceiling. And...",
+     "text": "...Ah. That is much better. Tezca. Mazātl. The young man from my ceiling. And...",
      "choices": [],
      "enter": "fade",
      "at": "left"
@@ -22828,7 +22828,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Linden sits down on the step beside him.",
+     "text": "Mazātl sits down on the step beside him.",
      "choices": []
     },
     {
@@ -22854,7 +22854,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Pizo grabs Bram's tail like a rope. Linden counts. On \"eight\", something moves in the dark water ahead.",
+     "text": "Pizo grabs Bram's tail like a rope. Mazātl counts. On \"eight\", something moves in the dark water ahead.",
      "choices": []
     }
    ]
@@ -24324,7 +24324,7 @@
     {
      "kind": "Say",
      "speaker": "tezca_prince",
-     "text": "That's my father's sword. Linden, that's my father's sword.",
+     "text": "That's my father's sword. Mazātl, that's my father's sword.",
      "choices": [],
      "emotion": "surprised"
     },
@@ -25356,7 +25356,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Linden opens his mouth, then closes it.",
+     "text": "Mazātl opens his mouth, then closes it.",
      "choices": []
     },
     {
@@ -27778,7 +27778,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Dawn on the lake. The great canoe comes in across the water to Tonatitlan with twenty paddlers singing, and half the city comes down to the docks to see what on earth is making that noise. Linden pushes to the front.",
+     "text": "Dawn on the lake. The great canoe comes in across the water to Tonatitlan with twenty paddlers singing, and half the city comes down to the docks to see what on earth is making that noise. Mazātl pushes to the front.",
      "choices": []
     },
     {
@@ -27793,7 +27793,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tezca holds out his hands. Linden counts, out loud.",
+     "text": "Tezca holds out his hands. Mazātl counts, out loud.",
      "choices": []
     },
     {
@@ -29244,7 +29244,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Linden pushes through the crowd, takes one look at Hector's arm and starts unwrapping it.",
+     "text": "Mazātl pushes through the crowd, takes one look at Hector's arm and starts unwrapping it.",
      "choices": []
     },
     {
@@ -29564,7 +29564,7 @@
     {
      "kind": "Say",
      "speaker": "hector",
-     "text": "You stay by Linden.",
+     "text": "You stay by Mazātl.",
      "choices": [],
      "emotion": "serious",
      "enter": "fade",
@@ -30362,7 +30362,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the clinic behind Renzo's stall, every mat is full. Linden is wringing out a cloth for the hundredth time.",
+     "text": "In the clinic behind Renzo's stall, every mat is full. Mazātl is wringing out a cloth for the hundredth time.",
      "choices": []
     },
     {
@@ -31049,7 +31049,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "In the clinic, Linden kneels between two mats with an empty jar.",
+     "text": "In the clinic, Mazātl kneels between two mats with an empty jar.",
      "choices": []
     },
     {
@@ -32120,7 +32120,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "They are gone. Only the owl stays, sitting in the archive street with his spectacles back on, too hurt to stand, while Linden kneels beside him with a cloth. He was born here. He has nowhere else to fade to.",
+     "text": "They are gone. Only the owl stays, sitting in the archive street with his spectacles back on, too hurt to stand, while Mazātl kneels beside him with a cloth. He was born here. He has nowhere else to fade to.",
      "choices": []
     },
     {
@@ -32361,7 +32361,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "He turns and runs. Down to the canals, shouting a name. Behind him the others follow: Tochin with a white plume in his fist, Bram, Xico, Kusi, Linden.",
+     "text": "He turns and runs. Down to the canals, shouting a name. Behind him the others follow: Tochin with a white plume in his fist, Bram, Xico, Kusi, Mazātl.",
      "choices": []
     },
     {
@@ -35888,8 +35888,8 @@
    "owner": "rowan",
    "cls": "Healer",
    "any": false,
-   "bestFor": "Best for Linden: bigger heals and more HP keep his mending steady.",
-   "desc": "Linden's signature staff, crowned with fern fronds.",
+   "bestFor": "Best for Mazātl: bigger heals and more HP keep his mending steady.",
+   "desc": "Mazātl's signature staff, crowned with fern fronds.",
    "pool": true,
    "icon": "wpn_sig_rowan"
   },

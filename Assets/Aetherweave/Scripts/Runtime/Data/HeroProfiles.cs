@@ -386,7 +386,7 @@ namespace Aetherweave
                 "Summoned",
                 "Forest mushroom stew",
                 "Rainwater",
-                "Linden's garden",
+                "Mazātl's garden",
                 "Tending the willows, slow walks",
                 "Rain, roots, quiet company, watching things grow",
                 "Fire, hurry, felled trees, loud boots",

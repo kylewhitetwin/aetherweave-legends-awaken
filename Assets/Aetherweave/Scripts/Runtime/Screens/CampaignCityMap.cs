@@ -137,7 +137,7 @@ namespace Aetherweave
             new KeyValuePair<string, Vector2>("The Potters' Quarter", new Vector2(-96f, -128f)),
             new KeyValuePair<string, Vector2>("The Stonemasons' Quarter", new Vector2(96f, -108f)),
             new KeyValuePair<string, Vector2>("The Chinampas", new Vector2(176f, 92f)),
-            new KeyValuePair<string, Vector2>("Linden's Herb Garden", new Vector2(-163f, -54f)),
+            new KeyValuePair<string, Vector2>("Mazātl's Herb Garden", new Vector2(-163f, -54f)),
             new KeyValuePair<string, Vector2>("Bram's Training Yard", new Vector2(-238f, -44f)),
             new KeyValuePair<string, Vector2>("The West Gate", new Vector2(-140f, -32f)),
         };

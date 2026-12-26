@@ -17,7 +17,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 ART = os.path.join(ROOT, "Assets/Aetherweave/Art")
 CONTENT = os.path.join(ROOT, "Assets/Aetherweave/Content/default_content.json")
 ELEMENT = {"ember": (255, 106, 61), "verdant": (56, 211, 159), "tide": (61, 155, 255), "solar": (255, 201, 61), "arcane": (176, 107, 255)}
-RENAME = {"linden": "rowan"}  # Linden's hero id is still rowan
+RENAME = {"linden": "rowan"}  # Mazātl's hero id is still rowan
 S = 768
 UPPER = 0.55   # the share of the figure's height shown in the portrait (head to waist)
 

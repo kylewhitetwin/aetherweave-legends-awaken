@@ -203,7 +203,7 @@ namespace Aetherweave
 
         public static string UnlockText(int i)
         {
-            if (i == LindenPlot) return "Linden's herb bed: reach bond 5 with Linden";
+            if (i == LindenPlot) return "Mazātl's herb bed: reach bond 5 with Mazātl";
             return "Opens at account level " + PlotLevel[i];
         }
 

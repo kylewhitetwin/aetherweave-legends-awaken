@@ -233,9 +233,9 @@ stage("9-15", "The Long Sail Home", 77, 1.5, [[RJ, TB], [TB, TB, SD]], "sea",
 
 stage("9-16", "Home Waters", 77, 1.0, [], "home",
       ("Home Waters", "dawn", [
-          ("N", "Dawn on the lake. The great canoe comes in across the water to Tonatitlan with twenty paddlers singing, and half the city comes down to the docks to see what on earth is making that noise. Linden pushes to the front."),
+          ("N", "Dawn on the lake. The great canoe comes in across the water to Tonatitlan with twenty paddlers singing, and half the city comes down to the docks to see what on earth is making that noise. Mazātl pushes to the front."),
           ("S", "rowan", "serious", "Hands. Now."),
-          ("N", "Tezca holds out his hands. Linden counts, out loud."),
+          ("N", "Tezca holds out his hands. Mazātl counts, out loud."),
           ("S", "rowan", "happy", "...Ten. Good. Hector?"),
           ("S", "hector", None, "Ten."),
           ("S", "rowan", None, "I'm counting myself, thank you."),

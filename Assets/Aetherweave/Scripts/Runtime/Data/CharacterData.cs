@@ -87,7 +87,7 @@ namespace Aetherweave
         public int formOrder;
         [Tooltip("A later form: his own lines; like every hero who isn't a child, his bond goes past 5 once Act 2 starts.")]
         public bool adult;
-        [Tooltip("A hero under 18 (Tezca, the prince, Linden, Tochin, Hector, Tzayul): his bond stops at 5; a later form of his goes on to 10 (owner, 22 Dec).")]
+        [Tooltip("A hero under 18 (Tezca, the prince, Mazātl, Tochin, Hector, Tzayul): his bond stops at 5; a later form of his goes on to 10 (owner, 22 Dec).")]
         public bool child;
         [Tooltip("Not released yet: hidden from players (lists, summons) unless owned; test mode shows him and adds him when tapped.")]
         public bool unreleased;
