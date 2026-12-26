@@ -154,7 +154,7 @@ stage("2-11", "Smoke on the Jungle Road", 13, 1.05, [[CO, T, CO], [IB, CO, HD]],
           ("N", "In the square a raider kicks over a basket. A small girl darts out to grab the spilled maize, and a beast swings its horns toward her."),
           ("S", "tezca_prince", "angry", "We're going."),
           ("C", "tezca_prince", [("Go, Tezca!", ""), ("Tlachi, cover him!", "")]),
-          ("N", "Tlachi is already drawing his halberd."),
+          ("N", "Tlachi is already drawing his tepoztopilli."),
           ("S", "hector", "serious", "Already on it."),
       ]),
       ("Smoke on the Jungle Road", "dusk", [

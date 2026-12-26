@@ -40,7 +40,7 @@ def card(name, bg, text):
 stage("3-1", "Under the Prince's Banner", 16, 1.0, [], "",
       ("Under the Prince's Banner", "dawn", [
           ("N", "Morning. The causeway into Tetzcatlan is white stone, swept clean. Black and green banners hang from the walls, and guards in jade-scale armour watch the crew come, spears level."),
-          ("N", "Tlachi unfurls Balam's jaguar banner on his halberd."),
+          ("N", "Tlachi unfurls Balam's jaguar banner on his tepoztopilli."),
           ("S", "tezca_prince", "serious", "I am Tezca, son of Balam of Tonatitlan. I come in my father's name to speak with Lord Cacamatl."),
           ("S", "Gate guard", "serious", "The lord knows who you are. He has known since yesterday."),
           ("N", "Reyn, low:"),

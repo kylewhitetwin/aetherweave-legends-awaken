@@ -1007,10 +1007,11 @@ namespace Aetherweave
             {
                 var clay = Lit(CityTex.Plaster(), C(176, 108, 70));
                 var wet = Lit(CityTex.Plaster(), C(140, 84, 56));
-                // the wheel in the middle, a stool beside it, a pot half thrown on it
-                s.Round("WheelBase", s.mWood, hs, hs.TransformPoint(new Vector3(0.6f, 0f, d * 0.45f)), 0.3f, 0.45f, 12, 1f);
-                s.Round("Wheel", s.mWood, hs, hs.TransformPoint(new Vector3(0.6f, 0.45f, d * 0.45f)), 0.42f, 0.06f, 16, 1f, false);
-                s.Round("WetPot", wet, hs, hs.TransformPoint(new Vector3(0.6f, 0.51f, d * 0.45f)), 0.14f, 0.22f, 12, 1f, false);
+                // the turning plate in the middle (a low clay plate turned by hand, not a potter's wheel: no wheels in the Canopy,
+                // owner 26 Dec), a stool beside it, a coiled pot half built on it
+                s.Round("TurningPlateBase", clay, hs, hs.TransformPoint(new Vector3(0.6f, 0f, d * 0.45f)), 0.24f, 0.06f, 12, 1f);
+                s.Round("TurningPlate", clay, hs, hs.TransformPoint(new Vector3(0.6f, 0.06f, d * 0.45f)), 0.36f, 0.04f, 16, 1f, false);
+                s.Round("WetPot", wet, hs, hs.TransformPoint(new Vector3(0.6f, 0.1f, d * 0.45f)), 0.14f, 0.22f, 12, 1f, false);
                 s.Round("PotterStool", s.mWood, hs, hs.TransformPoint(new Vector3(0.6f, 0f, d * 0.45f - 0.8f)), 0.2f, 0.4f, 10, 1f);
                 // the kiln: a clay dome in the back right corner, glowing at the mouth
                 var kiln = s.Piece("Kiln", Meshes.Rock(0.9f, 800, 0.05f), Lit(CityTex.Plaster(), C(150, 90, 60)), hs);

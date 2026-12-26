@@ -610,9 +610,11 @@ namespace Aetherweave
             Torch(yard, new Vector3(16.4f, 1.0f, -1.5f), 6f, 0.5f, 0f);
             Block("Bench", mWood, yard, 15.5f, 16.2f, 0f, 0.5f, 1.2f, 4.2f, 1f);
 
-            // the south-east corner: a fruit cart and benches (the market itself is out through the east gate)
-            Block("Cart", mWood, yard, 16.2f, 18.6f, 0.5f, 1.3f, -15.8f, -14.4f, 1f);
-            Round("Wheel", mWood, yard, new Vector3(17.4f, 0f, -14.2f), 0.5f, 0.1f, 12, 1f, false);
+            // the south-east corner: a fruit stall and benches (the market itself is out through the east gate). A stall, not a
+            // cart: no wheeled carts in the Canopy (owner, 26 Dec)
+            Block("FruitStallLeg", mWood, yard, 16.3f, 16.5f, 0f, 1.2f, -15.7f, -14.5f, 1f);
+            Block("FruitStallLeg", mWood, yard, 18.3f, 18.5f, 0f, 1.2f, -15.7f, -14.5f, 1f);
+            Block("FruitStall", mWood, yard, 16.2f, 18.6f, 1.2f, 1.3f, -15.8f, -14.4f, 1f);
             for (int k = 0; k < 4; k++) { var fr = Piece("Fruit", Meshes.Rock(0.3f, 400 + k, 0.2f), Lit(null, k % 2 == 0 ? C(230, 120, 50) : C(240, 200, 70)), yard); fr.transform.position = new Vector3(16.6f + k * 0.55f, 1.4f, -15.1f); }
             Block("Bench", mWood, yard, 16.4f, 17.1f, 0f, 0.5f, -11.5f, -9f, 1f);
 

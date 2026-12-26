@@ -964,7 +964,7 @@
    "rarity": 3,
    "element": "tide",
    "role": "Tank",
-   "weapon": "Practice Halberd",
+   "weapon": "Practice Tepoztopilli",
    "personality": "Fierce",
    "child": true,
    "quote": "Not a warden yet. Nobody passes him anyway.",
@@ -978,8 +978,8 @@
    "tapLines": [
     "Name and reason! ...Sorry. I've been practising.",
     "Father says a gate is only as strong as whoever stands in it. So I stand.",
-    "It's a practice halberd. It still hurts. Ask Bram.",
-    "One day the ledger will have my name on the warden's line."
+    "It's a practice tepoztopilli. It still hurts. Ask Bram.",
+    "One day the gate book will have my name on the warden's line."
    ],
    "outfit": "#2a3a5a",
    "outfit2": "#1a2440",
@@ -988,7 +988,7 @@
    "costumes": [],
    "greetings": [
     "I took the dawn watch. Father said I could. Mostly.",
-    "Drills done. Ledger copied. What's next, Weaver?",
+    "Drills done. Glyphs practised. What's next, Weaver?",
     "Gate's closed for the night. I checked it twice.",
     "Go to sleep. I'll stay up. I'm not tired. I'm never tired."
    ]
@@ -1080,7 +1080,7 @@
    "rarity": 3,
    "element": "arcane",
    "role": "Specialist",
-   "weapon": "Letter Knives",
+   "weapon": "Courier Knives",
    "personality": "Cheerful",
    "quote": "Delivers any message, any time. Reads a few of them on the way.",
    "skillName": "Pickpocket",
@@ -10126,7 +10126,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tlachi blocks the gate with his halberd, stern, as you return late."
+     "text": "Tlachi blocks the gate with his tepoztopilli, stern, as you return late."
     },
     {
      "kind": "Say",
@@ -12499,7 +12499,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The west stairs spill into the market. Overturned stalls, scattered maize, a fruit cart on its side. Somewhere, a child is crying.",
+     "text": "The west stairs spill into the market. Overturned stalls, scattered maize, a fruit stall on its side. Somewhere, a child is crying.",
      "choices": []
     },
     {
@@ -12593,7 +12593,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A broad-shouldered wolf in bronze-studded armour comes running across the plaza, halberd in hand.",
+     "text": "A broad-shouldered wolf in bronze-studded armour comes running across the plaza, tepoztopilli in hand.",
      "choices": []
     },
     {
@@ -12654,7 +12654,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "A Mossling lurches out from under the fruit cart. The haft of Tlachi's halberd meets it with a dull thump, and it tumbles back across the stones.",
+     "text": "A Mossling lurches out from under the fruit stall. The haft of Tlachi's tepoztopilli meets it with a dull thump, and it tumbles back across the stones.",
      "choices": []
     },
     {
@@ -15063,7 +15063,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tlachi is already there, halberd on his shoulder, Reyn beside him.",
+     "text": "Tlachi is already there, tepoztopilli on his shoulder, Reyn beside him.",
      "choices": []
     },
     {
@@ -16894,7 +16894,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tlachi is already drawing his halberd.",
+     "text": "Tlachi is already drawing his tepoztopilli.",
      "choices": []
     },
     {
@@ -17461,7 +17461,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Tlachi unfurls Balam's jaguar banner on his halberd.",
+     "text": "Tlachi unfurls Balam's jaguar banner on his tepoztopilli.",
      "choices": []
     },
     {
@@ -19541,7 +19541,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "It is enough. Tlachi's halberd comes through the dark, the blade meant for Tezca's throat bites into the mat instead, and the room explodes.",
+     "text": "It is enough. Tlachi's tepoztopilli comes through the dark, the blade meant for Tezca's throat bites into the mat instead, and the room explodes.",
      "choices": []
     },
     {
@@ -36812,7 +36812,7 @@
   },
   {
    "id": "sig_hector",
-   "name": "Practice Halberd",
+   "name": "Practice Tepoztopilli",
    "rarity": 3,
    "type": "Spear",
    "atk": 28,
@@ -36830,7 +36830,7 @@
    "cls": "Tank",
    "any": false,
    "bestFor": "Best for Tlachi: HP and damage reduction for a steady Tide guard.",
-   "desc": "Tlachi's wooden practice halberd. It still hurts.",
+   "desc": "Tlachi's wooden practice tepoztopilli: a broad blade on a long shaft, edged with blunt wood instead of obsidian. It still hurts.",
    "pool": true,
    "icon": "wpn_sig_hector"
   },
