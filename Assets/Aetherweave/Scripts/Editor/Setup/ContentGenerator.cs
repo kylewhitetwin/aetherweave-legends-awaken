@@ -121,7 +121,7 @@ namespace Aetherweave.EditorTools
         [Serializable] public class JCostume { public string id, name; }
         [Serializable] public class JEnemy { public string id, name, element, hero, trait, desc, art; public float[] tint; public float hpMul, atkMul, defMul = 1, traitChance, traitPower; public int speed, tier = 1; public bool boss, back, ultSeal; }
         [Serializable] public class JWave { public List<string> enemies = new List<string>(); }
-        [Serializable] public class JStage { public string id, name, intro, outro; public int chapter, level; public float power; public bool boss; public List<JWave> waves = new List<JWave>(); }
+        [Serializable] public class JStage { public string id, name, intro, outro, place; public int chapter, level; public float power; public bool boss; public List<JWave> waves = new List<JWave>(); }
         [Serializable] public class JShopItem { public string id, name, desc, kind, section, currency, icon, costume; public int price, amount = 1, dailyLimit, lifetimeLimit; }
         [Serializable] public class JMission { public string id, name, kind, desc, scene, bg, intro, outro; public int level, stamina, currency, tickets, gems; public List<JWave> waves = new List<JWave>(); }
         [Serializable] public class JReward { public int score, amount; public string kind; }
@@ -962,7 +962,7 @@ namespace Aetherweave.EditorTools
             foreach (var jst in c.stages)
             {
                 var st = Asset<StageData>(Data + "/Stages/Stage_" + jst.id + ".asset");
-                st.id = jst.id; st.displayName = jst.name; st.chapter = jst.chapter; st.level = jst.level; st.isBoss = jst.boss; st.enemyPower = jst.power > 0 ? jst.power : 1f;
+                st.id = jst.id; st.displayName = jst.name; st.chapter = jst.chapter; st.level = jst.level; st.isBoss = jst.boss; st.place = jst.place ?? ""; st.enemyPower = jst.power > 0 ? jst.power : 1f;
                 st.background = db.Background(jst.chapter == 0 ? "ruins" : "sky");
                 st.waves = new List<EnemyWave>();
                 foreach (var w in jst.waves)

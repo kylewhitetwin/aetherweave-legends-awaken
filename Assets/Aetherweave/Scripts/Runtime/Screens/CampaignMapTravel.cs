@@ -51,6 +51,180 @@ namespace Aetherweave
             return outp.ToArray();
         }
 
+        // ---------------------------------------------------------------------
+        // where each stage's stone stands (build step 7): city stones in their chapter's loop, homecomings in the
+        // capital's, road stones spaced along the road into their chapter, sea stones on islets along its voyage
+        // ---------------------------------------------------------------------
+
+        class Place { public Vector2 uv; public int leg = -1; public float arc; public bool sea; public int loop = -1; }
+        class LegPath { public List<Vector2> uv = new List<Vector2>(); public List<bool> sea = new List<bool>(); public List<float> arc = new List<float>(); }
+        [AutoStaticsCleanup] static Dictionary<int, Place> places = new Dictionary<int, Place>();
+        [AutoStaticsCleanup] static LegPath[] legPaths;
+
+        static float UvDist(Vector2 a, Vector2 b) { return new Vector2((a.x - b.x) * WorldW, (a.y - b.y) * WorldH).magnitude; }
+
+        /// <summary>The whole way from chapter leg's last loop stone to chapter leg+1's first, densely, with which
+        /// stretches are at sea and the distance along it (world units).</summary>
+        static LegPath BuildLegPath(int leg)
+        {
+            var L = Legs[leg];
+            var lp = new LegPath();
+            System.Action<Vector2, bool> add = (q, sea) =>
+            {
+                if (lp.uv.Count > 0)
+                {
+                    var prev = lp.uv[lp.uv.Count - 1];
+                    int n = Mathf.Max(1, Mathf.CeilToInt(UvDist(prev, q) / 0.5f));
+                    for (int k = 1; k <= n; k++)
+                    {
+                        var p = Vector2.Lerp(prev, q, k / (float)n);
+                        lp.arc.Add(lp.arc[lp.arc.Count - 1] + UvDist(lp.uv[lp.uv.Count - 1], p));
+                        lp.uv.Add(p); lp.sea.Add(sea);
+                    }
+                }
+                else { lp.uv.Add(q); lp.sea.Add(false); lp.arc.Add(0f); }
+            };
+            add(RoadStop(leg, StagesIn(leg) - 1, StagesIn(leg)), false);
+            foreach (var q in L.walk) add(q, false);
+            if (L.sea != null)
+            {
+                add(L.sea[0], false);
+                for (int i = 1; i < L.sea.Length; i++) add(L.sea[i], true);
+                foreach (var q in L.walk2) add(q, false);
+            }
+            add(RoadStop(leg + 1, 0, StagesIn(leg + 1)), false);
+            return lp;
+        }
+
+        /// <summary>The point at a distance along a leg path, and whether it is at sea there.</summary>
+        static Vector2 AtArc(LegPath lp, float d, out bool sea)
+        {
+            for (int i = 1; i < lp.uv.Count; i++)
+                if (lp.arc[i] >= d) { float t = Mathf.InverseLerp(lp.arc[i - 1], lp.arc[i], d); sea = lp.sea[i]; return Vector2.Lerp(lp.uv[i - 1], lp.uv[i], t); }
+            sea = false; return lp.uv[lp.uv.Count - 1];
+        }
+
+        /// <summary>The distance along a leg path where a share (0..1) of its land (or its sea) stretch falls.</summary>
+        static float ArcOfShare(LegPath lp, bool sea, float share)
+        {
+            float total = 0f;
+            for (int i = 1; i < lp.uv.Count; i++) if (lp.sea[i] == sea) total += lp.arc[i] - lp.arc[i - 1];
+            float want = total * share, run = 0f;
+            for (int i = 1; i < lp.uv.Count; i++)
+            {
+                if (lp.sea[i] != sea) continue;
+                float l = lp.arc[i] - lp.arc[i - 1];
+                if (run + l >= want) return lp.arc[i - 1] + (want - run);
+                run += l;
+            }
+            return lp.arc[lp.arc.Count - 1];
+        }
+
+        const float StoneSpacing = 0.7f;   // world units between stones along a road or a voyage
+
+        /// <summary>How many stones fit along a leg's land (or sea) stretch.</summary>
+        static int Fits(LegPath lp, bool sea)
+        {
+            float total = 0f;
+            for (int i = 1; i < lp.uv.Count; i++) if (lp.sea[i] == sea) total += lp.arc[i] - lp.arc[i - 1];
+            return Mathf.Max(0, Mathf.FloorToInt(total / StoneSpacing) - 1);
+        }
+
+        [AutoStaticsCleanup] static HashSet<int> overflow = new HashSet<int>();
+
+        static void BuildPlaces()
+        {
+            places.Clear();
+            legPaths = new LegPath[Legs.Length];
+            for (int i = 0; i < Legs.Length; i++) legPaths[i] = BuildLegPath(i);
+            var st = Game.DB.stages;
+            // a chapter with more road (or sea) stages than its road (or voyage) has room for: the rest go round its
+            // own loop (the Jungle Road's go round its village); then the loops and paths are laid again with them
+            overflow.Clear();
+            var nRoad = new int[RegionAt.Length]; var nSea = new int[RegionAt.Length];
+            for (int i = 0; i < st.Count; i++)
+            {
+                var s = st[i];
+                if (s == null || s.chapter <= 0 || s.chapter >= RegionAt.Length || s.AtHome) continue;
+                bool sea = s.AtSea && Legs[s.chapter - 1].sea != null;
+                if (!s.OnRoad && !sea) continue;
+                int fit = Fits(legPaths[s.chapter - 1], sea);
+                int n = sea ? nSea[s.chapter]++ : nRoad[s.chapter]++;
+                if (n >= fit) { overflow.Add(i); stagesIn[s.chapter]++; }
+            }
+            if (overflow.Count > 0)
+            {
+                BuildTravelRoads();
+                for (int i = 0; i < Legs.Length; i++) legPaths[i] = BuildLegPath(i);
+            }
+            var loopAt = new int[RegionAt.Length];
+            var roads = new List<int>[RegionAt.Length]; var seas = new List<int>[RegionAt.Length];
+            for (int c = 0; c < RegionAt.Length; c++) { roads[c] = new List<int>(); seas[c] = new List<int>(); }
+            // the capital's loop: its own city stones first, then every chapter's homecomings in story order
+            var homes = new List<int>();
+            for (int i = 0; i < st.Count; i++)
+            {
+                var s = st[i];
+                if (s == null || s.chapter < 0 || s.chapter >= RegionAt.Length) continue;
+                if (s.AtHome) { homes.Add(i); continue; }
+                if (!overflow.Contains(i) && s.chapter > 0 && s.OnRoad) { roads[s.chapter].Add(i); continue; }
+                if (!overflow.Contains(i) && s.chapter > 0 && s.AtSea && Legs[s.chapter - 1].sea != null) { seas[s.chapter].Add(i); continue; }
+                int k = loopAt[s.chapter]++;
+                places[i] = new Place { uv = SnapToLand(RoadStop(s.chapter, k, StagesIn(s.chapter)), s.chapter), loop = s.chapter };
+            }
+            foreach (var i in homes) { int k = loopAt[0]++; places[i] = new Place { uv = SnapToLand(RoadStop(0, k, StagesIn(0)), 0), loop = 0 }; }
+            for (int c = 1; c < RegionAt.Length; c++)
+            {
+                var lp = legPaths[c - 1];
+                for (int j = 0; j < roads[c].Count; j++)
+                {
+                    float a = ArcOfShare(lp, false, (j + 1f) / (roads[c].Count + 1f)); bool sea;
+                    places[roads[c][j]] = new Place { uv = AtArc(lp, a, out sea), leg = c - 1, arc = a };
+                }
+                for (int j = 0; j < seas[c].Count; j++)
+                {
+                    float a = ArcOfShare(lp, true, (j + 1f) / (seas[c].Count + 1f)); bool sea;
+                    places[seas[c][j]] = new Place { uv = AtArc(lp, a, out sea), leg = c - 1, arc = a, sea = true };
+                }
+            }
+        }
+
+        /// <summary>The way between two stones along the map's paths: along a leg when either stands on one or they
+        /// are the last and first of neighbouring chapters; null when they are neighbours in one loop (a plain hop).</summary>
+        Journey JourneyBetween(Hex a, Hex b)
+        {
+            Place pa, pb;
+            if (!places.TryGetValue(a.index, out pa) || !places.TryGetValue(b.index, out pb)) return null;
+            int leg = pb.leg >= 0 ? pb.leg : pa.leg >= 0 ? pa.leg : (pa.loop >= 0 && pb.loop == pa.loop + 1 ? pa.loop : -1);
+            if (leg < 0)
+            {
+                if (pa.loop == pb.loop) return null;
+                var j0 = new Journey { lookS = 0.62f }; AddSeg(j0, false, a.top, new List<Vector2>(), b.top); return j0;   // e.g. back home: straight along the ground
+            }
+            var lp = legPaths[leg];
+            float end = lp.arc[lp.arc.Count - 1];
+            float arcA = pa.leg == leg ? pa.arc : (pa.loop == leg ? 0f : end);
+            float arcB = pb.leg == leg ? pb.arc : (pb.loop == leg + 1 ? end : 0f);
+            var j = new Journey { lookS = 0.62f };
+            var pts = new List<Vector3> { a.top };
+            bool sea = false;
+            int dir = arcB >= arcA ? 1 : -1;
+            // walk the dense path between the two distances, splitting where it goes to sea and back
+            var idx = new List<int>();
+            for (int i = 0; i < lp.uv.Count; i++) if ((lp.arc[i] - arcA) * dir > 0f && (arcB - lp.arc[i]) * dir > 0f) idx.Add(i);
+            if (dir < 0) idx.Reverse();
+            foreach (var i in idx)
+            {
+                bool s = dir > 0 ? lp.sea[i] : (i + 1 < lp.uv.Count && lp.sea[i + 1]);
+                var w = s ? WorldAt(lp.uv[i].x, lp.uv[i].y) + Vector3.up * 0.02f : MapPoint(lp.uv[i].x, lp.uv[i].y);
+                if (s != sea && pts.Count > 1) { pts.Add(w); j.segs.Add(MakeSeg(sea, pts.ToArray())); pts = new List<Vector3> { w }; sea = s; continue; }
+                sea = s; pts.Add(w);
+            }
+            pts.Add(b.top);
+            j.segs.Add(MakeSeg(sea && pb.sea, pts.ToArray()));
+            return j;
+        }
+
         static float Length(Vector3[] p) { float l = 0f; for (int i = 1; i < p.Length; i++) l += (p[i] - p[i - 1]).magnitude; return l; }
 
         static Vector3 Along(Segment s, float d, out Vector3 dir)
@@ -337,7 +511,36 @@ namespace Aetherweave
             pole.transform.localPosition = new Vector3(-0.2f, y, 0.02f);
             var lamp = Piece("Lantern", Meshes.Box(0.05f, 0.06f, 0.05f, 1f), lampMat, g);
             lamp.transform.localPosition = new Vector3(-0.2f, y + 0.33f, 0.02f);
-            Fold(g, 1.0f);
+            // a port town round the dock (build step 7): a few houses up the shore and a market awning; Chalchapan's
+            // harbour is the city itself, so it keeps just its dock
+            float m; int region = Region(at.x, at.y, out m);
+            if (region != 5)
+            {
+                var plaster = RenderKit.Lit(null, new Color32(232, 220, 198, 255), 0.2f);
+                var thatch = RenderKit.Lit(null, new Color32(184, 148, 88, 255), 0.15f);
+                var cloth = RenderKit.Lit(null, new Color32(196, 70, 52, 255), 0.15f);
+                var rng = new System.Random((int)(at.x * 10000f));
+                for (int i = 0; i < 5; i++)
+                {
+                    float a = -0.9f + i * 0.45f + (float)rng.NextDouble() * 0.2f, r = 0.55f + (float)rng.NextDouble() * 0.35f;
+                    var hp = new Vector3(Mathf.Sin(a) * r, 0f, -Mathf.Cos(a) * r * 0.8f - 0.1f);
+                    var wp = g.TransformPoint(hp) - worldRoot.position;   // worldRoot is at rest while the map is built
+                    float hu = wp.x / WorldW + 0.5f, hv = wp.z / WorldH + 0.5f;
+                    if (Land(hu, hv) < 0.004f) continue;   // only on dry ground
+                    float hy = 0.009f + Height(hu, hv, Land(hu, hv));
+                    var house = Piece("House", Meshes.Box(0.14f, 0.1f, 0.12f, 1f), plaster, g);
+                    house.transform.localPosition = new Vector3(hp.x, hy, hp.z);
+                    house.transform.localRotation = Quaternion.Euler(0f, a * 30f, 0f);
+                    var roof = Piece("Roof", Meshes.Pyramid(0.12f, 0.08f), thatch, g);
+                    roof.transform.localPosition = new Vector3(hp.x, hy + 0.1f, hp.z);
+                }
+                // the market awning: a cloth on four poles by the dock's foot
+                foreach (var px in new[] { 0.16f, 0.4f }) foreach (var pz in new[] { -0.25f, -0.45f })
+                    Piece("Pole", Meshes.Cylinder(0.008f, y + 0.16f, 5, 1f), wood, g).transform.localPosition = new Vector3(px, 0f, pz);
+                var awning = Piece("Awning", Meshes.Box(0.3f, 0.012f, 0.26f, 1f), cloth, g);
+                awning.transform.localPosition = new Vector3(0.28f, y + 0.16f, -0.35f);
+            }
+            Fold(g, 1.2f);
         }
 
         // ---------------------------------------------------------------------

@@ -116,9 +116,16 @@ namespace Aetherweave
         /// <summary>Which chapters the player has reached: any stage of it open.</summary>
         static void ReadProgress()
         {
+            // stones in each chapter's own loop: its city stages (plus every chapter's homecomings, in the capital's)
             for (int i = 0; i < stagesIn.Length; i++) stagesIn[i] = 0;
-            foreach (var s0 in Game.DB.stages) if (s0 != null && s0.chapter >= 0 && s0.chapter < stagesIn.Length) stagesIn[s0.chapter]++;
+            foreach (var s0 in Game.DB.stages)
+            {
+                if (s0 == null || s0.chapter < 0 || s0.chapter >= stagesIn.Length) continue;
+                if (s0.AtHome) stagesIn[0]++;
+                else if (s0.chapter == 0 || (!s0.OnRoad && !s0.AtSea)) stagesIn[s0.chapter]++;
+            }
             BuildTravelRoads();
+            BuildPlaces();
             for (int i = 0; i < chapterOpen.Length; i++) chapterOpen[i] = i == 0;
             var st = Game.DB.stages;
             for (int i = 0; i < st.Count; i++)

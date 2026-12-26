@@ -130,17 +130,16 @@ namespace Aetherweave
             var obsidian = RenderKit.Lit(null, new Color32(26, 22, 28, 255), 0.85f);
             var pebble = RenderKit.Lit(null, new Color32(150, 138, 118, 255), 0.2f);
             var st = Game.DB.stages;
-            var perChapter = new int[RegionAt.Length];
-            var inChapter = new int[RegionAt.Length];
-            foreach (var s0 in st) if (s0 != null && s0.chapter >= 0 && s0.chapter < RegionAt.Length) inChapter[s0.chapter]++;
+            var islet = RenderKit.Lit(null, new Color32(118, 124, 104, 255), 0.2f);
             int nextIndex = -1;
             for (int i = 0; i < st.Count; i++)
             {
                 var s = st[i];
                 if (s == null || s.chapter < 0 || s.chapter >= RegionAt.Length) continue;
-                int k = perChapter[s.chapter]++;
                 if (!chapterOpen[s.chapter]) continue;
-                var uv = SnapToLand(RoadStop(s.chapter, k, inChapter[s.chapter]), s.chapter);
+                Place place;
+                if (!places.TryGetValue(i, out place)) continue;
+                var uv = place.uv;
                 var h = new Hex { index = i, s = s, chapter = s.chapter, open = Game.IsStageOpen(i), cleared = Game.Save.cleared.Contains(s.id), stars = Game.Stars(s.id) };
                 if (h.open && !h.cleared && nextIndex < 0) { h.next = true; nextIndex = i; }
                 var parent = ChapterGroup(s.chapter);
@@ -165,6 +164,13 @@ namespace Aetherweave
                 var inl = Piece("Inlay", HexPrism(InlayR, h.top.y - 0.01f, h.top.y + 0.012f, 0.008f), h.inlay, h.t);
                 inl.transform.localPosition = Vector3.zero;
                 PaintHex(h);
+                if (place.sea)
+                {
+                    // a sea stage's stone stands on a small rock islet
+                    var rock = Piece("Islet", Meshes.Blob(0.5f, 12, 7), islet, h.t);
+                    rock.transform.localScale = new Vector3(0.62f, 0.1f, 0.5f);
+                    rock.transform.localPosition = new Vector3(0f, 0.01f, 0f);
+                }
                 Fold(h.t, HexR);
                 hexes.Add(h);
                 h.label = MakeLabel(h);
@@ -173,6 +179,8 @@ namespace Aetherweave
             for (int i = 0; i + 1 < hexes.Count; i++)
             {
                 var a = hexes[i]; var b = hexes[i + 1];
+                Place pa, pb;   // only between neighbours in one loop (a road or a voyage is walked or sailed instead)
+                if (!places.TryGetValue(a.index, out pa) || !places.TryGetValue(b.index, out pb) || pa.loop < 0 || pa.loop != pb.loop) continue;
                 var parent = ChapterGroup(b.chapter);
                 for (int k = 1; k <= 1; k++)
                 {
@@ -187,6 +195,16 @@ namespace Aetherweave
             }
             if (tokenAt < 0 || HexFor(tokenAt) == null || !HexFor(tokenAt).open) tokenAt = nextIndex >= 0 ? nextIndex : (hexes.Count > 0 ? LastOpen() : -1);
             BuildToken();
+        }
+
+        int journeyChecked = -1;
+        /// <summary>When a hop starts: a journey along the map's paths if the way there needs one.</summary>
+        bool StartJourneyTo(Hex cur, Hex to)
+        {
+            if (cur == null || to == null || journeyChecked == to.index) return false;
+            journeyChecked = to.index;
+            journey = JourneyBetween(cur, to);
+            return journey != null;
         }
 
         int LastOpen() { int best = -1; foreach (var h in hexes) if (h.open) best = h.index; return best; }
@@ -322,19 +340,13 @@ namespace Aetherweave
                 }
                 var cur = HexFor(tokenAt);
                 if (journey != null && journey.test) UpdateTestJourney(dt);
-                else if (hops.Count > 0 && (journey != null || (cur != null && HexFor(hops[0]) != null && HexFor(hops[0]).chapter != cur.chapter)))
+                else if (hops.Count > 0 && (journey != null || StartJourneyTo(cur, HexFor(hops[0]))))
                 {
-                    // the next stone is in another chapter: the whole journey there, on foot and by boat
+                    // the next stone is along a road or a voyage, or in the next chapter: the way there, on foot and by boat
                     var to = HexFor(hops[0]);
-                    if (journey == null)
-                    {
-                        // forward to the next chapter: its leg; anything else (going back): straight along the ground
-                        journey = to.chapter == cur.chapter + 1 ? BuildJourney(cur.chapter, cur.top, to.top) : null;
-                        if (journey == null) { journey = new Journey { lookS = 0.62f }; AddSeg(journey, false, cur.top, new List<Vector2>(), to.top); }
-                    }
                     if (UpdateJourney(dt))
                     {
-                        journey = null; ClearRouteInk();
+                        journey = null; ClearRouteInk(); journeyChecked = -1;
                         tokenAt = hops[0]; hops.RemoveAt(0);
                         token.localPosition = to.top + Vector3.up * 0.14f;
                         Landing(to);
@@ -354,6 +366,7 @@ namespace Aetherweave
                     if (dir.sqrMagnitude > 0.0001f) token.rotation = Quaternion.Slerp(token.rotation, Quaternion.LookRotation(dir), dt * 12f);
                     if (k >= 1f)
                     {
+                        journeyChecked = -1;
                         tokenAt = hops[0]; hops.RemoveAt(0);
                         Landing(to);
                         hopFrom = token.localPosition; hopT = 0f;

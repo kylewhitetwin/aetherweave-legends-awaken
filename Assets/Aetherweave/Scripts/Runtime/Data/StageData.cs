@@ -15,6 +15,11 @@ namespace Aetherweave
         [Tooltip("Scales every enemy's HP and ATK in this stage (1 = as the level says). Tunes a stage without changing its level.")]
         public float enemyPower = 1f;
         public bool isBoss;
+        [Tooltip("Where the stage happens on the war room map (25 Dec): empty or \"city\" = its chapter's own city; \"road\" = on the road into its chapter; \"sea\" = on the voyage into its chapter; \"home\" = back in Tonatitlan.")]
+        public string place = "";
+        public bool OnRoad { get { return place == "road"; } }
+        public bool AtSea { get { return place == "sea"; } }
+        public bool AtHome { get { return place == "home"; } }
         public Sprite background;
         public List<EnemyWave> waves = new List<EnemyWave>();
         [Header("Cutscenes")]
