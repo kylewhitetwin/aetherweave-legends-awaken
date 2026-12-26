@@ -10822,6 +10822,138 @@
    ]
   },
   {
+   "id": "tzayul_ep1",
+   "owner": "tzayul",
+   "episode": 0,
+   "title": "A Tough Crowd",
+   "background": "dawn",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Dawn on the temple plaza. Tzayul stands before a row of doves on the steps, wings spread, as if they were the council."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Good people of the steps! ...Weaver! You're just in time. They're a tough crowd. Two of them left during the weather."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tzayul",
+     "text": "",
+     "choices": [
+      {
+       "text": "How was the weather?",
+       "reply": "Fair, with a chance of me. ...That's the joke. The doves didn't laugh either."
+      },
+      {
+       "text": "Try it on me.",
+       "reply": "On you? ...All right. HEAR YE! Today will be sunny! ...You flinched. That means it worked."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "When the sun clears the temple, the doves lift off all at once, circle the plaza and settle again."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "They do that every morning. The herald says it's the sun. I say it's applause."
+    }
+   ]
+  },
+  {
+   "id": "tzayul_ep2",
+   "owner": "tzayul",
+   "episode": 1,
+   "title": "Feathers",
+   "background": "dusk",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "At dusk, Tzayul sits on the Herald's House step with a little bundle of feathers in his lap, tying them one by one onto a reed frame."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Don't look. It's bad. My mother would undo every knot and do it again. That's how I know it's bad."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tzayul",
+     "text": "",
+     "choices": [
+      {
+       "text": "Who's it for?",
+       "reply": "Her. It's a fan, for festival days, so she can watch from the shade. ...I don't know how to get it to Tetzcatlan. Not yet."
+      },
+      {
+       "text": "It looks lovely.",
+       "reply": "It doesn't. But thank you. She'd say the same thing, then fix it while I wasn't looking."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He ties one last feather, a long green one of his own, and holds the fan up against the sunset."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "One day I'll take it to her myself and announce it in her doorway. She'll pretend to be embarrassed. She won't be."
+    }
+   ]
+  },
+  {
+   "id": "tzayul_ep3",
+   "owner": "tzayul",
+   "episode": 2,
+   "title": "The Back Row",
+   "background": "night",
+   "lines": [
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "Night, at the foot of the temple. Tzayul is standing very straight and barely moving his beak."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "Shh. I'm practising quiet. The herald says a real herald can whisper and still reach the back row. I can shout to the canal. I can't whisper to you."
+    },
+    {
+     "kind": "Choice",
+     "speaker": "tzayul",
+     "text": "",
+     "choices": [
+      {
+       "text": "Whisper something.",
+       "reply": "...You're my favourite listener. ...Did that reach? It reached. I'm brilliant."
+      },
+      {
+       "text": "You don't need to be quiet.",
+       "reply": "Sometimes I do. Some news isn't for shouting. Bad news. Kind news. I want to be good at both."
+      }
+     ]
+    },
+    {
+     "kind": "Narrate",
+     "speaker": "",
+     "text": "He tries again, softer, and somewhere across the dark plaza a dove murmurs back."
+    },
+    {
+     "kind": "Say",
+     "speaker": "tzayul",
+     "text": "See? The back row heard me. Goodnight, Weaver. Quietly."
+    }
+   ]
+  },
+  {
    "id": "lanu_ep1",
    "owner": "lanu",
    "episode": 0,
