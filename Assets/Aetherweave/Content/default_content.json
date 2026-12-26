@@ -10307,7 +10307,7 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "Not bad. You'd survive a week in the desert. Maybe two."
+     "text": "Not bad. You'd survive a week in the dry country. Maybe two."
     }
    ]
   },
@@ -10315,23 +10315,23 @@
    "id": "reyn_ep2",
    "owner": "reyn",
    "episode": 1,
-   "title": "The Dust Sea",
+   "title": "The Dry Country",
    "background": "sky",
    "lines": [
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "Reyn looks toward a distant golden haze on the horizon."
+     "text": "Reyn looks north, past the mountains, toward a sky the colour of dust."
     },
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "That's the Dust Sea. Where I grew up. Nothing but sand and stars."
+     "text": "That way's the dry country. Where I grew up. Scrub and rock and stars."
     },
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "Left because it was too quiet. Now I miss the quiet."
+     "text": "Left after my father. Too quiet without him. Now I miss the quiet."
     },
     {
      "kind": "Choice",
@@ -10340,7 +10340,7 @@
      "choices": [
       {
        "text": "We could visit someday.",
-       "reply": "...I'd like that. I'll show you where the stars touch the dunes."
+       "reply": "...I'd like that. I'll show you where the stars sit on the hills."
       },
       {
        "text": "Is it quiet here?",
@@ -10356,7 +10356,7 @@
     {
      "kind": "Say",
      "speaker": "reyn",
-     "text": "Desert rule. Always share water. Always."
+     "text": "Dry-country rule. Always share water. Always."
     }
    ]
   },

@@ -436,7 +436,7 @@ namespace Aetherweave
                 new[] { L(Emotion.Happy, "*splash* Night swim! The fish are way friendlier now."), L(Emotion.Embarrassed, "Don't tell Hector I'm in here. He'll want my name and a reason.") } } },
             { "reyn", new[] {
                 new[] { L(Emotion.Neutral, "From here I can see a sparrow land three streets over."), L(Emotion.Serious, "Wind from the east. Smells like the chinampas. Rain by evening.") },
-                new[] { L(Emotion.Neutral, "City lights blind you to the stars. Out on the dunes, the stars blind you."), L(Emotion.Serious, "I'll keep watch. Scouts don't sleep, we just blink slowly.") } } },
+                new[] { L(Emotion.Neutral, "City lights blind you to the stars. Out in the dry country, the stars blind you."), L(Emotion.Serious, "I'll keep watch. Scouts don't sleep, we just blink slowly.") } } },
             { "vesper", new[] {
                 new[] { L(Emotion.Neutral, "You found me. Most don't."), L(Emotion.Serious, "Walk on. I'm not here.") },
                 new[] { L(Emotion.Serious, "The dark is honest. It never pretends to be the day."), L(Emotion.Neutral, "Look away twice and I'm gone. Look away once and I'm curious.") } } },
