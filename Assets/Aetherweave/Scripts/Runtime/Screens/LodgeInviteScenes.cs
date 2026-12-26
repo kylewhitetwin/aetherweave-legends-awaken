@@ -4630,12 +4630,12 @@ namespace Aetherweave
                     "E:...It's deep out there. That's all. I like my reeds.",
                     "H:Come back tomorrow. Bring your nose. ...Fine. Bring your eyes. Your nose is useless.") },
                 { "tavern", Sc("pizo",
-                    "~Pizo arrives at the tavern with a string of fish over his shoulder and drops it on the bar in front of Nsaku.",
+                    "~Pizo arrives at the tavern with a string of fish over his shoulder and drops it on the bar in front of the tavern keeper.",
                     "H:Six! For the pot. Don't argue. You can pay me in stew.",
-                    "~Nsaku, without arguing, picks up the fish and heads for the kitchen.",
+                    "~The tavern keeper, without arguing, picks up the fish and heads for the kitchen.",
                     "N:We have an understanding. I bring fish. He doesn't ask where from. It's very fair.",
-                    "~Pizo sniffs the air and turns his long nose towards the kitchen door.",
-                    "U:He's doing the pepper stew. With the burnt bit at the bottom. That's the best bit.",
+                    "~Pizo sniffs the air and turns his long nose towards the kitchen doorway.",
+                    "U:He's doing the chili stew. With the burnt bit at the bottom. That's the best bit.",
                     "~When the bowls come, he eats as if he's in a race, then stops and looks at yours.",
                     "E:...Are you going to eat that? No? You are. Fine. I'll wait. I'm very patient. ...Are you done yet?",
                     "S:Sorry. My mother says I eat as if there's a heron behind me. When you fish, you learn to eat fast. Something always wants your fish.",
@@ -4685,13 +4685,13 @@ namespace Aetherweave
                     "E:You've never lied to me, by the way. I'd know. It's very nice. It's very rare.",
                     "H:Stay as long as you want. I'll stand. Standing is very relaxing. ...Sitting's for people who can float.") },
                 { "room", Sc("pizo",
-                    "~Pizo arrives at your door soaking wet, with a lantern in one hand and a small bundle in the other.",
+                    "~Pizo appears in your doorway soaking wet, with a pine torch in one hand and a small bundle in the other.",
                     "H:I went night fishing. It was terrible. Look. One eel. And he bit me.",
-                    "~He sits on your floor and starts drying his tail with your towel without asking.",
+                    "~He sits on your floor and starts drying his tail with your cotton cloth without asking.",
                     "N:I want to tell you why I won't go past the fields. You were kind in the canoe. You didn't ask. That's why I'm telling you.",
                     "S:I can't swim. At all. Not one stroke. I'm a fisher who can't swim. It's like a bird that can't fly.",
-                    "E:Everyone thinks I just don't like deep water. I let them think it. It sounds braver.",
-                    "~He wrings out the towel, slowly.",
+                    "E:Everyone thinks I just hate getting wet. Even after the cave. \"Pizo shrieks at puddles.\" I let them think it. It sounds braver than the truth.",
+                    "~He wrings out the cloth, slowly.",
                     "S:After my grandfather drowned, my mother kept me out of the water. Knees and no deeper. By the time I was old enough to learn, I was too scared to.",
                     "D:Every summer the other kits swam out to the lake rocks and dived. I stood on the bank and pretended I was guarding the nets.",
                     "N:So I got very good at the reeds. Better than anyone. I fish where I can stand, and I fish fierce, so nobody notices where I'm standing.",
@@ -4965,6 +4965,7 @@ namespace Aetherweave
                 case "ollin/room": return "2-1";   // owner, 26 Dec: it speaks of the crew
                 case "cuica/room": return "2-1";   // owner, 26 Dec: his dance tells of the road and the crew
                 case "hector/hector_watch": return "2-11";   // owner, 26 Dec: it speaks of the steel soldiers, first met at 2-11
+                case "pizo/room": return "6-8";   // owner, 26 Dec: the crew watched him cross on Bram's tail in 6-8
                 case "reyn/room": return "3-16";   // owner, 26 Dec: it names Cacamatl, exposed in Chapter III
                 // owner, 25 Dec: Aurelian's stargazing (Tezca in exile) waits for Act 2; his room (Tezca crowned) for the end of Act 2
                 case "aurelian/stars": return Game.DB != null ? Game.DB.act2StartsAfter : null;

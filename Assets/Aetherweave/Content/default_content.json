@@ -1455,7 +1455,7 @@
   },
   {
    "id": "pizo",
-   "name": "Pizo Reedwhistle",
+   "name": "Pizo Tollin",
    "title": "The Shallows Snatcher",
    "rarity": 4,
    "element": "tide",
@@ -1478,7 +1478,7 @@
    "greetings": [
     "Low water this morning! Best hunting all day.",
     "Caught six. Ate two. Kept four for you. ...Three.",
-    "Tide's turning. So am I. Off to the shallows.",
+    "Wind's turning. So am I. Off to the shallows.",
     "Night fishing's for the patient. I'm not. Sleep well!"
    ],
    "outfit": "#8b4a2b",
@@ -16389,7 +16389,7 @@
     {
      "kind": "Say",
      "speaker": "pizo",
-     "text": "Five of you, a pile of packs... and something that smells like honey rolls.",
+     "text": "Five of you, a pile of packs... and something that smells like honey and amaranth cakes.",
      "choices": [],
      "emotion": "serious"
     },
@@ -23297,7 +23297,7 @@
     {
      "kind": "Say",
      "speaker": "marrek",
-     "text": "Pizo Reedwhistle. Still nose-first into trouble.",
+     "text": "Pizo Tollin. Still nose-first into trouble.",
      "choices": [],
      "emotion": "happy",
      "enter": "fade",

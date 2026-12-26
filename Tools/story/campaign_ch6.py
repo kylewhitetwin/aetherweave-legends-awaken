@@ -92,7 +92,7 @@ stage("6-5", "The Beach Patrol", 43, 1.15, [[IB, IR], [IB, HD, IR]], "",
 stage("6-6", "Marrek", 43, 1.0, [], "",
       ("Marrek", "dusk", [
           ("N", "Dusk. A hidden cove beyond the last fish shed. A long, low boat heaped with nets sits in the shallows. On the nets, ankles crossed, lies an otter with a grin, writing in a ledger."),
-          ("S", "marrek", "happy", "Pizo Reedwhistle. Still nose-first into trouble."),
+          ("S", "marrek", "happy", "Pizo Tollin. Still nose-first into trouble."),
           ("S", "pizo", None, "Marrek. Still lying on other people's nets."),
           ("S", "marrek", None, "My nets. Mostly. And your friends? No, let me guess. A prince, a herald, an ocelot with a notched ear, the Pit's champion, a fawn, and..."),
           ("N", "He looks at the Weaver for a long time."),
