@@ -22,36 +22,38 @@ namespace Aetherweave
 
         const float Aspect = MapW / MapH;   // parchment space is squashed; distances are measured with u stretched by this
 
+        // the 4x4-screen world (owner, 25 Dec): thick land, a chapter area about a screen across, long roads between them
         static readonly Vector2[] Spine =
         {
-            new Vector2(0.06f, 0.88f), new Vector2(0.20f, 0.80f), new Vector2(0.33f, 0.70f), new Vector2(0.42f, 0.62f), new Vector2(0.50f, 0.55f),
-            new Vector2(0.56f, 0.48f), new Vector2(0.60f, 0.42f), new Vector2(0.63f, 0.37f), new Vector2(0.66f, 0.33f)
+            new Vector2(0.1f, 0.8f), new Vector2(0.2f, 0.74f), new Vector2(0.32f, 0.66f), new Vector2(0.46f, 0.6f), new Vector2(0.58f, 0.54f), new Vector2(0.66f, 0.45f), new Vector2(0.69f, 0.38f), new Vector2(0.7f, 0.31f)
         };
-        static readonly float[] SpineW = { 0.15f, 0.17f, 0.15f, 0.12f, 0.08f, 0.05f, 0.035f, 0.03f, 0.05f };
+        static readonly float[] SpineW = { 0.16f, 0.2f, 0.22f, 0.18f, 0.14f, 0.08f, 0.05f, 0.06f };
         // blobs: u, v, radius (in v units)
         static readonly Vector3[] Blobs =
         {
-            new Vector3(0.40f, 0.85f, 0.07f),   // the north-eastern highlands (Tetzcatlan)
-            new Vector3(0.22f, 0.58f, 0.10f),   // the southern highlands (Tlaxcatlan)
-            new Vector3(0.12f, 0.70f, 0.08f),   // the western coast
-            new Vector3(0.59f, 0.57f, 0.06f),   // the Ek'chan peninsula's root
-            new Vector3(0.62f, 0.64f, 0.065f),  // the peninsula
-            new Vector3(0.645f, 0.71f, 0.045f), // its northern tip
-            new Vector3(0.70f, 0.26f, 0.10f),   // the southern continent: the northern Andes
-            new Vector3(0.76f, 0.18f, 0.14f),   // its heart
-            new Vector3(0.71f, 0.08f, 0.09f),   // the southern Andes
-            new Vector3(0.86f, 0.20f, 0.10f),   // the Amazon reaching east
-            new Vector3(0.80f, 0.29f, 0.06f),   // the north coast
+            new Vector3(0.34f, 0.81f, 0.11f),   // Tetzcatlan's highlands
+            new Vector3(0.44f, 0.75f, 0.11f),   // the jungle road
+            new Vector3(0.54f, 0.76f, 0.07f),   // Chalchapan's gulf shore
+            new Vector3(0.16f, 0.5f, 0.14f),   // Tlaxcatlan's southern highlands
+            new Vector3(0.47f, 0.54f, 0.12f),   // Ehecatepec
+            new Vector3(0.615f, 0.535f, 0.09f),   // the Olmec swamp coast
+            new Vector3(0.83f, 0.63f, 0.1f), new Vector3(0.85f, 0.72f, 0.1f), new Vector3(0.8f, 0.79f, 0.07f),   // the Ek'chan peninsula, cut off by a strait
+            new Vector3(0.68f, 0.2f, 0.13f),   // the southern continent: the northern Andes
+            new Vector3(0.84f, 0.18f, 0.15f),   // the Amazon
+            new Vector3(0.76f, 0.1f, 0.11f), new Vector3(0.92f, 0.24f, 0.08f), new Vector3(0.62f, 0.09f, 0.07f),
+            new Vector3(0.07f, 0.66f, 0.08f),   // the western coast
         };
         static readonly Vector3[] Isles =
         {
-            new Vector3(0.76f, 0.50f, 0.020f), new Vector3(0.82f, 0.47f, 0.026f), new Vector3(0.88f, 0.44f, 0.020f), new Vector3(0.72f, 0.54f, 0.014f),
-            new Vector3(0.92f, 0.40f, 0.018f), new Vector3(0.79f, 0.53f, 0.012f)
+            new Vector3(0.87f, 0.42f, 0.035f), new Vector3(0.93f, 0.47f, 0.028f), new Vector3(0.8f, 0.42f, 0.025f), new Vector3(0.95f, 0.36f, 0.022f), new Vector3(0.9f, 0.53f, 0.02f),   // the Caribbean chain
+            new Vector3(0.12f, 0.22f, 0.03f), new Vector3(0.2f, 0.16f, 0.022f),   // two in the western ocean
         };
-        static readonly Vector2 LakeAt = new Vector2(0.30f, 0.70f);
+        // round seas cut into the land: the gulf between Chalchapan and Ek'chan, the strait south of the peninsula
+        static readonly Vector3[] Seas = { new Vector3(0.69f, 0.72f, 0.07f), new Vector3(0.73f, 0.56f, 0.035f) };
+        static readonly Vector2 LakeAt = new Vector2(0.3f, 0.62f);
         const float LakeRX = 0.05f, LakeRY = 0.04f, CityR = 0.011f;
-        static readonly Vector2 Lake2At = new Vector2(0.425f, 0.86f);   // Tetzcatlan's lake
-        const float Lake2R = 0.016f;
+        static readonly Vector2 Lake2At = new Vector2(0.36f, 0.835f);   // Tetzcatlan's lake
+        const float Lake2R = 0.025f;
 
         /// <summary>Signed: above 0 on land, below 0 at sea or in a lake; roughly the distance to the shore in v units.</summary>
         static float Land(float u, float v)
@@ -67,9 +69,10 @@ namespace Aetherweave
             }
             foreach (var bl in Blobs) f = Mathf.Max(f, bl.z - (p - new Vector2(bl.x * Aspect, bl.y)).magnitude);
             foreach (var il in Isles) f = Mathf.Max(f, il.z - (p - new Vector2(il.x * Aspect, il.y)).magnitude);
+            foreach (var se in Seas) f = Mathf.Min(f, (p - new Vector2(se.x * Aspect, se.y)).magnitude - se.z);
             // a ragged coast: three octaves of noise (bays, coves and a ragged edge)
             f += (Mathf.PerlinNoise(u * 7f + 3.1f, v * 7f + 1.7f) - 0.5f) * 0.06f + (Mathf.PerlinNoise(u * 19f + 8.2f, v * 19f + 4.4f) - 0.5f) * 0.03f
-               + (Mathf.PerlinNoise(u * 47f + 1.9f, v * 47f + 6.3f) - 0.5f) * 0.014f;
+               + (Mathf.PerlinNoise(u * 47f + 1.9f, v * 47f + 6.3f) - 0.5f) * 0.016f + (Mathf.PerlinNoise(u * 110f, v * 110f) - 0.5f) * 0.007f;
             // the lake, with the island city in it
             var lk = new Vector2((u - LakeAt.x) * Aspect / LakeRX, (v - LakeAt.y) / LakeRY);
             float lake = (1f - lk.magnitude) * Mathf.Min(LakeRX, LakeRY);
@@ -80,7 +83,7 @@ namespace Aetherweave
             float lake2 = Lake2R - (p - new Vector2(Lake2At.x * Aspect, Lake2At.y)).magnitude;
             if (lake2 > 0f) f = Mathf.Min(f, -lake2);
             // nothing reaches the border
-            float edge = Mathf.Min(Mathf.Min(u, 1f - u) * Aspect, Mathf.Min(v, 1f - v)) - 0.07f;
+            float edge = Mathf.Min(Mathf.Min(u, 1f - u) * Aspect, Mathf.Min(v, 1f - v)) - 0.035f;
             return Mathf.Min(f, edge);
         }
 
@@ -91,23 +94,28 @@ namespace Aetherweave
         }
 
         // rivers and roads drawn in ink on the land (u, v polylines)
-        static readonly Vector2[] Amazon =
+        static readonly Vector2[] Amazon = { new Vector2(0.7f, 0.19f), new Vector2(0.76f, 0.17f), new Vector2(0.82f, 0.2f), new Vector2(0.88f, 0.18f), new Vector2(0.95f, 0.24f) };
+        static readonly Vector2[] LakamtunRiver = { new Vector2(0.80f, 0.62f), new Vector2(0.825f, 0.66f), new Vector2(0.82f, 0.70f), new Vector2(0.845f, 0.74f) };
+        static readonly Vector2[] IncaRoad = { new Vector2(0.66f, 0.34f), new Vector2(0.665f, 0.27f), new Vector2(0.655f, 0.2f), new Vector2(0.66f, 0.13f), new Vector2(0.65f, 0.06f) };
+
+        /// <summary>The journey from one chapter to the next (leg i: chapter i to chapter i+1): a road on land, and where
+        /// there is sea between, a harbour, a voyage, a harbour and the road on.</summary>
+        class Leg { public Vector2[] walk, sea, walk2; }
+        static readonly Leg[] Legs =
         {
-            new Vector2(0.67f, 0.21f), new Vector2(0.72f, 0.19f), new Vector2(0.77f, 0.21f), new Vector2(0.82f, 0.19f), new Vector2(0.87f, 0.22f), new Vector2(0.93f, 0.24f)
+            new Leg { walk = new Vector2[] {  } },   // I to II
+            new Leg { walk = new Vector2[] {  } },   // II to III
+            new Leg { walk = new Vector2[] { new Vector2(0.24f, 0.76f), new Vector2(0.15f, 0.64f) } },   // III to IV
+            new Leg { walk = new Vector2[] { new Vector2(0.24f, 0.42f), new Vector2(0.42f, 0.43f), new Vector2(0.6f, 0.42f), new Vector2(0.71f, 0.45f) }, sea = new[] { new Vector2(0.71f, 0.45f), new Vector2(0.75f, 0.51f), new Vector2(0.78f, 0.58f) }, walk2 = new Vector2[] {  } },   // IV to V
+            new Leg { walk = new Vector2[] { new Vector2(0.77f, 0.72f) }, sea = new[] { new Vector2(0.77f, 0.72f), new Vector2(0.7f, 0.78f), new Vector2(0.6f, 0.81f) }, walk2 = new Vector2[] {  } },   // V to VI
+            new Leg { walk = new Vector2[] { new Vector2(0.58f, 0.68f) } },   // VI to VII
+            new Leg { walk = new Vector2[] { new Vector2(0.66f, 0.44f), new Vector2(0.69f, 0.36f), new Vector2(0.69f, 0.29f) } },   // VII to VIII
+            new Leg { walk = new Vector2[] { new Vector2(0.76f, 0.16f) } },   // VIII to IX
+            new Leg { walk = new Vector2[] { new Vector2(0.94f, 0.27f) }, sea = new[] { new Vector2(0.94f, 0.27f), new Vector2(0.93f, 0.38f), new Vector2(0.85f, 0.46f), new Vector2(0.71f, 0.45f) }, walk2 = new Vector2[] { new Vector2(0.62f, 0.42f), new Vector2(0.53f, 0.47f) } },   // IX to X
         };
-        static readonly Vector2[] LakamtunRiver = { new Vector2(0.575f, 0.555f), new Vector2(0.585f, 0.585f), new Vector2(0.575f, 0.615f), new Vector2(0.59f, 0.65f) };
-        static readonly Vector2[] IncaRoad =
-        {
-            new Vector2(0.655f, 0.32f), new Vector2(0.66f, 0.27f), new Vector2(0.655f, 0.22f), new Vector2(0.66f, 0.17f), new Vector2(0.655f, 0.12f), new Vector2(0.665f, 0.07f)
-        };
-        // the voyages, as dashed lines at sea (Act 1)
-        static readonly Vector2[][] Voyages =
-        {
-            new[] { new Vector2(0.47f, 0.71f), new Vector2(0.53f, 0.68f), new Vector2(0.57f, 0.66f), new Vector2(0.59f, 0.65f) },                                   // down the coast to Ek'chan's river
-            new[] { new Vector2(0.47f, 0.69f), new Vector2(0.50f, 0.65f), new Vector2(0.52f, 0.61f) },                                                              // Chalchapan through the mangroves to the ruins
-            new[] { new Vector2(0.47f, 0.70f), new Vector2(0.56f, 0.70f), new Vector2(0.68f, 0.62f), new Vector2(0.70f, 0.50f), new Vector2(0.66f, 0.42f), new Vector2(0.64f, 0.36f) },   // south round the peninsula to the isthmus
-            new[] { new Vector2(0.94f, 0.25f), new Vector2(0.92f, 0.36f), new Vector2(0.86f, 0.46f), new Vector2(0.78f, 0.56f), new Vector2(0.66f, 0.76f), new Vector2(0.48f, 0.73f) },   // the long loop home
-        };
+        // the voyages, as dashed lines at sea: the legs that cross water
+        static readonly Vector2[][] Voyages = { Legs[3].sea, Legs[4].sea, Legs[8].sea };
+        static readonly int[] VoyageLeg = { 3, 4, 8 };
 
         static float SegDist(Vector2 p, Vector2[] line)
         {
@@ -247,6 +255,13 @@ namespace Aetherweave
                         ink = Mathf.Max(ink, (1f - Mathf.Clamp01(Mathf.Abs(rd - rw) / (0.6f * scale))) * 0.6f);
                         float roadD = SegDist(sp2, IncaRoad) * pxPerV;
                         if (roadD < 1.1f * scale && Mathf.Repeat(SegAlong(sp2, IncaRoad) * pxPerV / (6f * scale), 1f) < 0.5f) ink = Mathf.Max(ink, 0.75f);
+                        // the roads between chapters: a firm dashed line, once the chapter it leads to is reached
+                        for (int ri = 0; ri < travelRoads.Count; ri++)
+                        {
+                            if (!chapterOpen[travelRoadTo[ri]]) continue;
+                            float td = SegDist(sp2, travelRoads[ri]) * pxPerV;
+                            if (td < 1.4f * scale && Mathf.Repeat(SegAlong(sp2, travelRoads[ri]) * pxPerV / (8f * scale), 1f) < 0.7f) ink = Mathf.Max(ink, 0.8f);
+                        }
                     }
                     else if (!inLake)
                     {

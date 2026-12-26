@@ -15,18 +15,83 @@ namespace Aetherweave
     /// </summary>
     public partial class CampaignMapScreen
     {
-        // each chapter's road winds round its landmark: a loop that starts south of it and spirals outward, one stop
-        // per stage, however many the chapter has (owner, 25 Dec: 15-20+ stages a chapter). Each stop is nudged onto
-        // solid land inside the chapter's region when built.
-        const float HexR = 0.12f, InlayR = 0.08f;
+        // each chapter's road loops round its landmark (owner, 25 Dec: 15-20+ stages a chapter on a 4x4-screen world):
+        // it starts on the side you arrive from and ends on the side facing the next chapter, going the long way round,
+        // its stones evenly spaced along it however many there are. Each stop is nudged onto land toward the landmark.
+        const float HexR = 0.07f, InlayR = 0.047f;   // small until the world is scaled up to its 4x4 screens (build step 3)
+        const float StoneGap = 0.016f;                // between stones along the road, in v units
+        static readonly float[] RoadClear = { 0.062f, 0.035f, 0.04f, 0.035f, 0.035f, 0.03f, 0.035f, 0.035f, 0.035f, 0.035f };
+
+        static float Bearing(int chapter, Vector2 to) { var c = RegionAt[chapter]; return Mathf.Atan2(to.y - c.y, (to.x - c.x) * Aspect); }
+
+        /// <summary>Where the journey into this chapter arrives, and where the one out of it leaves (u, v).</summary>
+        static bool Arrival(int chapter, out Vector2 at)
+        {
+            at = Vector2.zero;
+            if (chapter <= 0 || chapter - 1 >= Legs.Length) return false;
+            var L = Legs[chapter - 1];
+            var last = L.sea != null ? (L.walk2.Length > 0 ? L.walk2 : L.sea) : L.walk;
+            at = last.Length > 0 ? last[last.Length - 1] : RegionAt[chapter - 1];
+            return true;
+        }
+        static bool Departure(int chapter, out Vector2 at)
+        {
+            at = Vector2.zero;
+            if (chapter < 0 || chapter >= Legs.Length || chapter + 1 >= RegionAt.Length) return false;
+            at = Legs[chapter].walk.Length > 0 ? Legs[chapter].walk[0] : (Legs[chapter].sea != null ? Legs[chapter].sea[0] : RegionAt[chapter + 1]);
+            return true;
+        }
+
         static Vector2 RoadStop(int chapter, int k, int count)
         {
             var c = RegionAt[chapter];
-            float clear = chapter == 0 ? 0.058f : 0.035f;     // the capital's lake is wide; elsewhere just the landmark
-            float t = count <= 1 ? 0f : k / (float)(count - 1);
-            float turns = count > 12 ? 1.0f : 0.85f;
-            float a = -Mathf.PI * 0.5f + t * turns * Mathf.PI * 2f;    // start due south, go anticlockwise
-            float r = clear + 0.006f + t * 0.02f;
+            Vector2 p;
+            float a0 = Arrival(chapter, out p) ? Bearing(chapter, p) : -Mathf.PI * 0.5f;
+            float a1 = Departure(chapter, out p) ? Bearing(chapter, p) : a0 + Mathf.PI;
+            float ccw = Mathf.Repeat(a1 - a0, Mathf.PI * 2f), cw = Mathf.PI * 2f - ccw;
+            const float grow = 0.04f;
+            float clear = RoadClear[Mathf.Clamp(chapter, 0, RoadClear.Length - 1)];
+            // go round whichever way keeps the road on land (a coastal chapter loops inland); on a tie, the long way
+            float longW = ccw >= cw ? ccw : -cw, shortW = ccw >= cw ? -cw : ccw;
+            float sweep = RoadRadius(clear, count, shortW, grow) <= 0.075f && OnLand(c, a0, shortW, clear, count, grow) > OnLand(c, a0, longW, clear, count, grow) + 0.15f ? shortW : longW;
+            float r0 = RoadRadius(clear, count, sweep, grow);
+            if (count <= 1) return new Vector2(c.x + Mathf.Cos(a0) * r0 / Aspect, c.y + Mathf.Sin(a0) * r0);
+            // walk the spiral in small steps and drop a stone at each equal share of its length
+            const int N = 240;
+            float total = 0f; Vector2 prev = Spiral(c, a0, sweep, r0, grow, 0f);
+            for (int i = 1; i <= N; i++) { var q = Spiral(c, a0, sweep, r0, grow, i / (float)N); total += new Vector2((q.x - prev.x) * Aspect, q.y - prev.y).magnitude; prev = q; }
+            float want = total * k / (count - 1), run = 0f;
+            prev = Spiral(c, a0, sweep, r0, grow, 0f);
+            for (int i = 1; i <= N; i++)
+            {
+                var q = Spiral(c, a0, sweep, r0, grow, i / (float)N);
+                float d = new Vector2((q.x - prev.x) * Aspect, q.y - prev.y).magnitude;
+                if (run + d >= want) return Vector2.Lerp(prev, q, d > 0f ? (want - run) / d : 0f);
+                run += d; prev = q;
+            }
+            return prev;
+        }
+
+        static float RoadRadius(float clear, int count, float sweep, float grow)
+        {
+            return Mathf.Max(clear, (count - 1) * StoneGap / Mathf.Max(0.5f, Mathf.Abs(sweep)) - grow * 0.5f);
+        }
+
+        /// <summary>How much of a road round the landmark would stand on land (0..1), sampled along it.</summary>
+        static float OnLand(Vector2 c, float a0, float sweep, float clear, int count, float grow)
+        {
+            float r0 = RoadRadius(clear, count, sweep, grow), n = 0f;
+            for (int i = 0; i <= 12; i++)
+            {
+                var p = Spiral(c, a0, sweep, r0, grow, i / 12f);
+                if (Land(p.x, p.y) >= 0.018f && !InLake(p.x, p.y)) n++;
+            }
+            return n / 13f;
+        }
+
+        static Vector2 Spiral(Vector2 c, float a0, float sweep, float r0, float grow, float t)
+        {
+            float a = a0 + t * sweep, r = r0 + t * grow;
             return new Vector2(c.x + Mathf.Cos(a) * r / Aspect, c.y + Mathf.Sin(a) * r);
         }
 

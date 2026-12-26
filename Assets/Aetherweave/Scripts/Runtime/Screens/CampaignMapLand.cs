@@ -16,19 +16,19 @@ namespace Aetherweave
         /// <summary>Each Act 1 chapter's region centre (u, v), indexed by chapter.</summary>
         static readonly Vector2[] RegionAt =
         {
-            new Vector2(0.30f, 0.70f),    // I    The Rising Sun: Tonatitlan's lake
-            new Vector2(0.36f, 0.79f),    // II   The Jungle Road
-            new Vector2(0.43f, 0.86f),    // III  Tetzcatlan
-            new Vector2(0.22f, 0.58f),    // IV   Tlaxcatlan
-            new Vector2(0.615f, 0.63f),   // V    Ek'chan
-            new Vector2(0.45f, 0.71f),    // VI   Chalchapan
-            new Vector2(0.51f, 0.58f),    // VII  The Olmec ruins
-            new Vector2(0.69f, 0.20f),    // VIII Intipacha
-            new Vector2(0.83f, 0.19f),    // IX   Paranatuba
-            new Vector2(0.37f, 0.62f),    // X    Ehecatepec
+            new Vector2(0.3f, 0.62f),   // I    The Rising Sun: Tonatitlan's lake
+            new Vector2(0.44f, 0.75f),   // II   The Jungle Road
+            new Vector2(0.35f, 0.835f),   // III  Tetzcatlan
+            new Vector2(0.16f, 0.5f),   // IV   Tlaxcatlan
+            new Vector2(0.84f, 0.68f),   // V    Ek'chan
+            new Vector2(0.56f, 0.78f),   // VI   Chalchapan
+            new Vector2(0.625f, 0.555f),   // VII  The Olmec ruins
+            new Vector2(0.67f, 0.2f),   // VIII Intipacha
+            new Vector2(0.85f, 0.19f),   // IX   Paranatuba
+            new Vector2(0.47f, 0.56f),   // X    Ehecatepec
         };
         /// <summary>Extra centres that belong to a chapter's region (the isthmus is crossed on the way to Intipacha).</summary>
-        static readonly Vector3[] RegionExtra = { new Vector3(0.62f, 0.38f, 7f) };
+        static readonly Vector3[] RegionExtra = { new Vector3(0.69f, 0.37f, 7f) };   // the isthmus is crossed on the way to Intipacha
         [AutoStaticsCleanup] static bool[] chapterOpen = { true, false, false, false, false, false, false, false, false, false };
 
         /// <summary>The map region a chapter plays in (past the tenth, the capital's).</summary>
@@ -79,12 +79,37 @@ namespace Aetherweave
         static int OpenMask() { int m = 0; for (int i = 0; i < chapterOpen.Length; i++) if (chapterOpen[i]) m |= 1 << i; return m; }
 
         /// <summary>A voyage's dashed route shows once the chapter it leads to is reached.</summary>
-        static readonly int[] VoyageNeeds = { 4, 6, 7, 9 };
-        static bool VoyageShown(int i) { return i >= 0 && i < VoyageNeeds.Length && chapterOpen[VoyageNeeds[i]]; }
+        static bool VoyageShown(int i) { return i >= 0 && i < VoyageLeg.Length && chapterOpen[VoyageLeg[i] + 1]; }
+
+        /// <summary>The roads between chapters as inked lines (u, v), each with the chapter it leads to; built from the
+        /// stage counts in ReadProgress so they meet each chapter's first and last stones.</summary>
+        [AutoStaticsCleanup] static List<Vector2[]> travelRoads = new List<Vector2[]>();
+        [AutoStaticsCleanup] static List<int> travelRoadTo = new List<int>();
+        static readonly int[] stagesIn = new int[10];
+
+        static int StagesIn(int chapter) { return chapter >= 0 && chapter < stagesIn.Length && stagesIn[chapter] > 0 ? stagesIn[chapter] : 18; }
+
+        static void BuildTravelRoads()
+        {
+            travelRoads.Clear(); travelRoadTo.Clear();
+            for (int i = 0; i < Legs.Length && i + 1 < RegionAt.Length; i++)
+            {
+                var L = Legs[i];
+                var from = RoadStop(i, StagesIn(i) - 1, StagesIn(i)); var to = RoadStop(i + 1, 0, StagesIn(i + 1));
+                var a = new List<Vector2> { from }; a.AddRange(L.walk);
+                if (L.sea == null) { a.Add(to); travelRoads.Add(a.ToArray()); travelRoadTo.Add(i + 1); continue; }
+                a.Add(L.sea[0]); travelRoads.Add(a.ToArray()); travelRoadTo.Add(i + 1);
+                var b = new List<Vector2> { L.sea[L.sea.Length - 1] }; b.AddRange(L.walk2); b.Add(to);
+                travelRoads.Add(b.ToArray()); travelRoadTo.Add(i + 1);
+            }
+        }
 
         /// <summary>Which chapters the player has reached: any stage of it open.</summary>
         static void ReadProgress()
         {
+            for (int i = 0; i < stagesIn.Length; i++) stagesIn[i] = 0;
+            foreach (var s0 in Game.DB.stages) if (s0 != null && s0.chapter >= 0 && s0.chapter < stagesIn.Length) stagesIn[s0.chapter]++;
+            BuildTravelRoads();
             for (int i = 0; i < chapterOpen.Length; i++) chapterOpen[i] = i == 0;
             var st = Game.DB.stages;
             for (int i = 0; i < st.Count; i++)
@@ -95,8 +120,8 @@ namespace Aetherweave
         // the relief
         // ---------------------------------------------------------------------
 
-        static readonly Vector2 VolcanoAt = new Vector2(0.225f, 0.70f), Volcano2At = new Vector2(0.20f, 0.745f);   // the twin volcanoes west of the lake
-        static readonly Vector2 CloudPeakAt = new Vector2(0.67f, 0.29f);
+        static readonly Vector2 VolcanoAt = new Vector2(0.215f, 0.63f), Volcano2At = new Vector2(0.20f, 0.68f);   // the twin volcanoes west of the lake
+        static readonly Vector2 CloudPeakAt = new Vector2(0.655f, 0.285f);
 
         /// <summary>Height of the land in world units at a point (0 at sea, in the lakes and in blank regions).</summary>
         static float Height(float u, float v, float f)
@@ -116,7 +141,7 @@ namespace Aetherweave
             // the Andes: a high spine down the southern continent's west side
             var p = new Vector2(u * Aspect, v);
             float andes = SegDist(p, IncaRoad) - 0.012f;
-            if (v < 0.36f) h += Mathf.Exp(-andes * andes / (0.028f * 0.028f)) * (0.9f + Mathf.Pow(Mathf.PerlinNoise(u * 40f, v * 40f), 3f) * 0.6f) * Mathf.SmoothStep(0f, 1f, (0.36f - v) / 0.06f);
+            if (v < 0.36f) h += Mathf.Exp(-andes * andes / (0.04f * 0.04f)) * (0.9f + Mathf.Pow(Mathf.PerlinNoise(u * 40f, v * 40f), 3f) * 0.6f) * Mathf.SmoothStep(0f, 1f, (0.36f - v) / 0.06f);
             // the twin volcanoes, each with a crater
             foreach (var vc in new[] { VolcanoAt, Volcano2At })
             {
@@ -273,15 +298,15 @@ namespace Aetherweave
                 switch (c)
                 {
                     case 0: Tonatitlan(g, stone, plaster, red, gold); Forest(g, 0, 22, new Color32(78, 110, 58, 255)); break;
-                    case 1: Forest(g, 1, 60, new Color32(52, 92, 50, 255)); Village(g, wood, ash, 0.375f, 0.785f, true); break;
+                    case 1: Forest(g, 1, 60, new Color32(52, 92, 50, 255)); Village(g, wood, ash, 0.455f, 0.745f, true); break;
                     case 2: LakeCity(g, stone, plaster, red, Lake2At, Lake2R); Forest(g, 2, 24, new Color32(66, 104, 56, 255)); break;
-                    case 3: Fields(g, maize, field, 0.20f, 0.565f); BallCourt(g, stone, 0.235f, 0.595f); StepPyramid(g, stone, red, 0.215f, 0.60f, 3, 0.16f); Forest(g, 3, 16, new Color32(84, 110, 60, 255)); break;
-                    case 4: StepPyramid(g, plaster, red, 0.592f, 0.60f, 5, 0.2f); Observatory(g, plaster, 0.605f, 0.615f); Forest(g, 4, 70, new Color32(46, 100, 54, 255)); break;
-                    case 5: Stilts(g, wood, thatch, 0.468f, 0.715f); Forest(g, 5, 18, new Color32(70, 118, 66, 255)); break;
-                    case 6: JaguarHead(g, mossy, 0.505f, 0.585f, 1f); JaguarHead(g, mossy, 0.52f, 0.565f, 0.75f); JaguarHead(g, mossy, 0.49f, 0.565f, 0.7f); Forest(g, 6, 40, new Color32(40, 76, 52, 255)); break;
-                    case 7: Terraces(g, field, 0.70f, 0.172f); RopeBridge(g, wood, 0.68f, 0.235f); StepPyramid(g, stone, red, 0.69f, 0.20f, 3, 0.14f); Clouds(g, cloud, CloudPeakAt.x, CloudPeakAt.y); Forest(g, 7, 14, new Color32(96, 116, 70, 255)); break;
-                    case 8: Forest(g, 8, 110, new Color32(36, 92, 48, 255)); Ruin(g, mossy, 0.86f, 0.165f); break;
-                    case 9: StepPyramid(g, stone, red, 0.37f, 0.62f, 6, 0.34f); Forest(g, 9, 14, new Color32(84, 112, 62, 255)); break;
+                    case 3: Fields(g, maize, field, 0.140f, 0.485f); BallCourt(g, stone, 0.175f, 0.515f); StepPyramid(g, stone, red, 0.155f, 0.520f, 3, 0.16f); Forest(g, 3, 16, new Color32(84, 110, 60, 255)); break;
+                    case 4: StepPyramid(g, plaster, red, 0.817f, 0.650f, 5, 0.2f); Observatory(g, plaster, 0.830f, 0.665f); Forest(g, 4, 70, new Color32(46, 100, 54, 255)); break;
+                    case 5: Stilts(g, wood, thatch, 0.578f, 0.785f); Forest(g, 5, 18, new Color32(70, 118, 66, 255)); break;
+                    case 6: JaguarHead(g, mossy, 0.620f, 0.560f, 1f); JaguarHead(g, mossy, 0.635f, 0.540f, 0.75f); JaguarHead(g, mossy, 0.605f, 0.540f, 0.7f); Forest(g, 6, 40, new Color32(40, 76, 52, 255)); break;
+                    case 7: Terraces(g, field, 0.680f, 0.172f); RopeBridge(g, wood, 0.660f, 0.235f); StepPyramid(g, stone, red, 0.670f, 0.200f, 3, 0.14f); Clouds(g, cloud, CloudPeakAt.x, CloudPeakAt.y); Forest(g, 7, 14, new Color32(96, 116, 70, 255)); break;
+                    case 8: Forest(g, 8, 110, new Color32(36, 92, 48, 255)); Ruin(g, mossy, 0.880f, 0.165f); break;
+                    case 9: StepPyramid(g, stone, red, 0.470f, 0.560f, 6, 0.34f); Forest(g, 9, 14, new Color32(84, 112, 62, 255)); break;
                 }
             }
         }
