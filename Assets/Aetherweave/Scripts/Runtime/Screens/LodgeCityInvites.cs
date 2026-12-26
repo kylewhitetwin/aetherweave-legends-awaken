@@ -138,6 +138,9 @@ namespace Aetherweave
             // owner, 26 Dec: Renzo's final scene, at dawn at his stall, after your room (its middle follows your answer there)
             new Outing { id = "renzo_final1", name = "Your stool", place = "Renzo's Stall", bondNeeded = 5, dawnOnly = true, you = new Vector3(31.6f, 0f, 11.4f), youFace = 200f, him = new Vector3(31.0f, 0f, 9.3f), hisFace = 20f },
             new Outing { id = "renzo_final2", name = "Your stool", place = "Renzo's Stall", bondNeeded = 5, dawnOnly = true, you = new Vector3(31.6f, 0f, 11.4f), youFace = 200f, him = new Vector3(31.0f, 0f, 9.3f), hisFace = 20f },
+            // owner, 26 Dec: Elden's final scene, his first evening class at sundown in the palace courtyard, after your room (its middle follows your answer there)
+            new Outing { id = "elden_final1", name = "The first lesson", place = "Palace Courtyard", bondNeeded = 5, duskOnly = true, you = new Vector3(-12f, 0f, 2.6f), youFace = 0f, him = new Vector3(-10.6f, 0f, 3.1f), hisFace = -110f },
+            new Outing { id = "elden_final2", name = "The first lesson", place = "Palace Courtyard", bondNeeded = 5, duskOnly = true, you = new Vector3(-12f, 0f, 2.6f), youFace = 0f, him = new Vector3(-10.6f, 0f, 3.1f), hisFace = -110f },
             new Outing { id = "reyn_final1", name = "Just sand", place = "Reyn's Camp", bondNeeded = 5, nightOnly = true, you = new Vector3(-73.4f, 0f, -38.6f), youFace = 120f, him = new Vector3(-70.8f, 0f, -39.2f), hisFace = -70f },
             new Outing { id = "reyn_final2", name = "Just sand", place = "Reyn's Camp", bondNeeded = 5, nightOnly = true, you = new Vector3(-73.4f, 0f, -38.6f), youFace = 120f, him = new Vector3(-70.8f, 0f, -39.2f), hisFace = -70f },
             new Outing { id = "tezca_father1", name = "What Father remembers", place = "Palace Garden", bondNeeded = 5, nightOnly = true, you = new Vector3(-12f, 0f, 2.6f), youFace = 0f, him = new Vector3(-10.6f, 0f, 3.1f), hisFace = -110f },
@@ -178,6 +181,9 @@ namespace Aetherweave
                 // owner, 26 Dec: Renzo's final scene opens after your room; its middle follows your answer there
                 case "renzo_final1": return !(SceneSeen("renzo", "room") && SceneChoice("renzo", "room") == 1);
                 case "renzo_final2": return !(SceneSeen("renzo", "room") && SceneChoice("renzo", "room") == 2);
+                // owner, 26 Dec: Elden's final scene opens after your room; its middle follows your answer there
+                case "elden_final1": return !(SceneSeen("elden", "room") && SceneChoice("elden", "room") == 1);
+                case "elden_final2": return !(SceneSeen("elden", "room") && SceneChoice("elden", "room") == 2);
                 case "reyn_final1": return !(SceneSeen("reyn", "room") && SceneChoice("reyn", "room") == 1);
                 case "reyn_final2": return !(SceneSeen("reyn", "room") && SceneChoice("reyn", "room") == 2);
                 case "tezca_father1": return !(SceneSeen("tezca", "tezca_shrine") && SceneChoice("tezca", "tezca_shrine") == 1);

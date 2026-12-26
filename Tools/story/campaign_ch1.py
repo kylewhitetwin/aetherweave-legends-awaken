@@ -188,11 +188,11 @@ stage("1-6", "Lanu's Patch", 4, 0.85, [[M, C, M], [T, M]],
 
 stage("1-7", "The Empty Schoolroom", 5, 0.85, [[C, M, C], [T, C]],
       ("The Empty Schoolroom", "steps", [
-          ("N", "A small schoolroom off the temple plaza. Rows of slates, and no children. Elden, an old owl in spectacles, stands at the front lecturing to empty mats."),
+          ("N", "A small schoolroom off the temple plaza. Rows of practice boards, and no children. Elden, an old owl with ink on his fingers, stands at the front lecturing to empty mats."),
           ("S", "elden", None, "...and that is why the planting calendar has twenty days in each... ah. Visitors. Three more than I've had all morning."),
           ("S", "tezca_prince", "confused", "Where is everyone?"),
           ("S", "elden", "sad", "At home, behind locked doors. The beasts came through the schoolyard yesterday. Their parents won't send them, and frankly I can't blame them."),
-          ("N", "He takes off his spectacles and polishes them."),
+          ("N", "He smooths the feathers over his brow."),
           ("S", "elden", None, "If someone were to walk them in, and clear the yard first, I might even get to teach."),
           ("S", "tezca_prince", "serious", "Then we'll do it. The Weaver and I."),
           ("S", "elden", "happy", "Splendid. I'll prepare a lesson on bravery. Short, I think. They'll have just seen some."),
