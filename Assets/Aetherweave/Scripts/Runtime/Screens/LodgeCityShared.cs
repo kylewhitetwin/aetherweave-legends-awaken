@@ -37,7 +37,7 @@ namespace Aetherweave
             Dictionary<string, HangLine[]> scenes;
             if (!InviteScenes.TryGetValue(SceneKey(c.id), out scenes) || scenes == null) return list;
             int hour = DateTime.Now.Hour;
-            bool dawn = hour >= 5 && hour < 8, night = hour >= 17 || hour < 5;   // dusk counts as after dark, as in the 3D city
+            bool dawn = hour >= 5 && hour < 8, dusk = hour >= 17 && hour < 20, night = hour >= 17 || hour < 5;   // dusk counts as after dark, as in the 3D city
             int bond = Game.Owned(c.id).bond;
             foreach (var o in Outings)
             {
@@ -46,7 +46,7 @@ namespace Aetherweave
                 if (OutingHidden(o.id)) continue;
                 string need = StoryNeed(c.id, o.id);
                 string why = need != null && !Game.Save.cleared.Contains(need) ? "(" + NeedLabel(need) + ")"
-                    : bond < o.bondNeeded ? "(bond " + o.bondNeeded + ")" : o.nightOnly && !night ? "(after dark)" : o.dayOnly && night ? "(in daylight)" : o.dawnOnly && !dawn ? "(at dawn)" : "";
+                    : bond < o.bondNeeded ? "(bond " + o.bondNeeded + ")" : o.nightOnly && !night ? "(after dark)" : o.dayOnly && night ? "(in daylight)" : o.dawnOnly && !dawn ? "(at dawn)" : o.duskOnly && !dusk ? "(at sundown)" : "";
                 var lines = scenes[o.id];
                 if (o.id == "bram_yard") { HangLine[] v; if (scenes.TryGetValue("bram_yard#" + SceneChoice("bram", "room"), out v)) lines = v; }
                 var opt = new InviteOption { outing = o.id, name = o.name, place = o.place, why = why, seen = SceneSeen(c.id, o.id), lines = new List<SceneLine>() };

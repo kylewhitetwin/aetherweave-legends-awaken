@@ -21,7 +21,7 @@ namespace Aetherweave
 
         class Outing
         {
-            public string id, name, place; public int bondNeeded; public bool dayOnly, nightOnly, dawnOnly;
+            public string id, name, place; public int bondNeeded; public bool dayOnly, nightOnly, dawnOnly, duskOnly;   // duskOnly: at sundown, 17:00 to 20:00 (owner, 26 Dec)
             public Vector3 you, him; public float youFace, hisFace;
             /// <summary>You and he sit in a canoe, placed between your two seats along the line from his to yours.</summary>
             public bool boat;
@@ -34,7 +34,7 @@ namespace Aetherweave
                 if (o.id == id)
                 {
                     name = o.name; place = o.place;
-                    when = o.dawnOnly ? "At dawn (05:00 to 08:00)" : o.nightOnly ? "After dark (from 20:00)" : o.dayOnly ? "In daylight (05:00 to 20:00)" : "Any time";
+                    when = o.dawnOnly ? "At dawn (05:00 to 08:00)" : o.duskOnly ? "At sundown (17:00 to 20:00)" : o.nightOnly ? "After dark (from 20:00)" : o.dayOnly ? "In daylight (05:00 to 20:00)" : "Any time";
                     return true;
                 }
             name = place = when = null; return false;
@@ -129,6 +129,9 @@ namespace Aetherweave
             new Outing { id = "pip_road", name = "The road outside the gate", place = "Gatehouse Lookout", bondNeeded = 5, nightOnly = true, you = new Vector3(-8.2f, 7f, -48.2f), youFace = 120f, him = new Vector3(-6.4f, 7f, -49.6f), hisFace = -60f },
             new Outing { id = "pip_final1", name = "Behind you", place = "Gatehouse Lookout", bondNeeded = 5, nightOnly = true, you = new Vector3(-8.2f, 7f, -48.2f), youFace = 120f, him = new Vector3(-6.4f, 7f, -49.6f), hisFace = -60f },
             new Outing { id = "pip_final2", name = "Behind you", place = "Gatehouse Lookout", bondNeeded = 5, nightOnly = true, you = new Vector3(-8.2f, 7f, -48.2f), youFace = 120f, him = new Vector3(-6.4f, 7f, -49.6f), hisFace = -60f },
+            // owner, 26 Dec: Tlachi's final scene, at sundown at the West Gate, after the warden's ledger (its opening follows your reason there)
+            new Outing { id = "hector_final1", name = "Gate at sundown", place = "The West Gate", bondNeeded = 5, duskOnly = true, you = new Vector3(-135.4f, 0f, -13.4f), youFace = 221f, him = new Vector3(-136.8f, 0f, -15.0f), hisFace = 41f },
+            new Outing { id = "hector_final2", name = "Gate at sundown", place = "The West Gate", bondNeeded = 5, duskOnly = true, you = new Vector3(-135.4f, 0f, -13.4f), youFace = 221f, him = new Vector3(-136.8f, 0f, -15.0f), hisFace = 41f },
             new Outing { id = "reyn_final1", name = "Just sand", place = "Reyn's Camp", bondNeeded = 5, nightOnly = true, you = new Vector3(-73.4f, 0f, -38.6f), youFace = 120f, him = new Vector3(-70.8f, 0f, -39.2f), hisFace = -70f },
             new Outing { id = "reyn_final2", name = "Just sand", place = "Reyn's Camp", bondNeeded = 5, nightOnly = true, you = new Vector3(-73.4f, 0f, -38.6f), youFace = 120f, him = new Vector3(-70.8f, 0f, -39.2f), hisFace = -70f },
             new Outing { id = "tezca_father1", name = "What Father remembers", place = "Palace Garden", bondNeeded = 5, nightOnly = true, you = new Vector3(-12f, 0f, 2.6f), youFace = 0f, him = new Vector3(-10.6f, 0f, 3.1f), hisFace = -110f },
@@ -160,6 +163,9 @@ namespace Aetherweave
                 case "rowan_final2": return !(SceneSeen("rowan", "rowan_fire") && SceneChoice("rowan", "rowan_fire") == 2);
                 case "pip_final1": return !(SceneSeen("pip", "pip_road") && SceneChoice("pip", "pip_road") == 1);
                 case "pip_final2": return !(SceneSeen("pip", "pip_road") && SceneChoice("pip", "pip_road") == 2);
+                // owner, 26 Dec: Tlachi's final scene opens after the warden's ledger; it follows your reason there
+                case "hector_final1": return !(SceneSeen("hector", "fav_hector") && SceneChoice("hector", "fav_hector") == 1);
+                case "hector_final2": return !(SceneSeen("hector", "fav_hector") && SceneChoice("hector", "fav_hector") == 2);
                 case "reyn_final1": return !(SceneSeen("reyn", "room") && SceneChoice("reyn", "room") == 1);
                 case "reyn_final2": return !(SceneSeen("reyn", "room") && SceneChoice("reyn", "room") == 2);
                 case "tezca_father1": return !(SceneSeen("tezca", "tezca_shrine") && SceneChoice("tezca", "tezca_shrine") == 1);
@@ -236,7 +242,7 @@ namespace Aetherweave
                     if (OutingHidden(o.id)) continue;   // a follow-up outing a scene's choice hasn't opened yet
                     string need = StoryNeed(c.id, o.id);
                     string why = need != null && !Game.Save.cleared.Contains(need) ? "  (" + NeedLabel(need) + ")"
-                        : bond < o.bondNeeded ? "  (bond " + o.bondNeeded + ")" : o.nightOnly && !night ? "  (after dark)" : o.dayOnly && night ? "  (in daylight)" : o.dawnOnly && tod != Tod.Dawn ? "  (at dawn)" : "";
+                        : bond < o.bondNeeded ? "  (bond " + o.bondNeeded + ")" : o.nightOnly && !night ? "  (after dark)" : o.dayOnly && night ? "  (in daylight)" : o.dawnOnly && tod != Tod.Dawn ? "  (at dawn)" : o.duskOnly && tod != Tod.Dusk ? "  (at sundown)" : "";
                     var oo = o;
                     var lines = scenes[o.id];
                     // Bram's yard: one line depends on his title-bout choice in his room scene (approved 20 Dec)
