@@ -212,7 +212,7 @@ stage("1-9", "Cuica's Dance", 6, 0.85, [[T, C, M], [C, T, C]],
           ("S", "cuica", "happy", "Nobody stays scared while they're dancing, Prince. They're too busy watching their feet."),
           ("N", "Inside, Elden starts the lesson. Before they go, he catches Tezca at the door."),
           ("S", "elden", "serious", "One more thing. I've been reading in the palace archive. An old record says that long ago, when the Sunwheel was broken, one piece went south, as a gift between kings."),
-          ("S", "tezca_prince", "surprised", "Broken? The wheel was broken?"),
+          ("S", "tezca_prince", "awe", "Broken? The wheel was broken?"),
           ("S", "elden", None, "So it says. I mean to find out more. Come and see me again soon. I'll have it worked out by then."),
           ("N", "A last pack of beasts noses at the fence. Cuica keeps dancing, just out of reach."),
       ]), None)

@@ -198,7 +198,7 @@ stage("9-13", "Boss: Captain Carrasco", 76, 1.5, [[IS, IS], [CR]], "",
           ("S", "kael", None, "No. But that's the part you need."),
           ("N", "Queen Jaci sets down her spear, walks into the lagoon, and dives. A long time later she comes up in the middle of it with the light in her paws. She swims back and holds it out to Tezca: a shard, glowing gold."),
           ("S", "Queen Jaci", None, "For longer than anyone remembers, this stone slept in my water and harmed no one. Now it brings vultures to my rivers and fire to my villages. A stone like that is no gift to keep. Take it far from here, prince, and keep it better than the vulture would have."),
-          ("S", "tezca_prince", "serious", "I will, Queen Jaci. I promise."),
+          ("S", "tezca_prince", "determined", "I will, Queen Jaci. I promise."),
       ]), boss=True)
 
 stage("9-14", "Ari Comes Upriver", 76, 1.0, [], "",

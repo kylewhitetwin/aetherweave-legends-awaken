@@ -15587,7 +15587,7 @@
      "speaker": "tezca_prince",
      "text": "It's never moved on its own. Not for the priests. Not for Father. Not for me.",
      "choices": [],
-     "emotion": "surprised"
+     "emotion": "awe"
     },
     {
      "kind": "Narrate",
@@ -15763,7 +15763,7 @@
      "speaker": "tezca_prince",
      "text": "Then maybe it should! I'm tired of being told that doing nothing is the wise choice!",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "yelling",
      "react": "shake"
     },
     {
@@ -15778,7 +15778,7 @@
      "speaker": "tezca_prince",
      "text": "I'm not going.",
      "choices": [],
-     "emotion": "angry"
+     "emotion": "determined"
     },
     {
      "kind": "Say",
@@ -15824,7 +15824,7 @@
      "speaker": "tezca_prince",
      "text": "Father...",
      "choices": [],
-     "emotion": "surprised",
+     "emotion": "frightened",
      "react": "recoil"
     },
     {
@@ -15983,14 +15983,14 @@
      "speaker": "tezca_prince",
      "text": "I didn't... I only wanted help. I didn't know it would give it to them too.",
      "choices": [],
-     "emotion": "sad"
+     "emotion": "teary"
     },
     {
      "kind": "Say",
      "speaker": "tezca_prince",
      "text": "I thought if I could bring just one hero, we wouldn't have to be afraid anymore.",
      "choices": [],
-     "emotion": "sad"
+     "emotion": "teary"
     },
     {
      "kind": "Narrate",
@@ -16115,7 +16115,7 @@
      "speaker": "tezca_prince",
      "text": "I'm sorry. I'm so sorry.",
      "choices": [],
-     "emotion": "sad"
+     "emotion": "teary"
     },
     {
      "kind": "Narrate",
@@ -16244,7 +16244,7 @@
      "speaker": "tezca_prince",
      "text": "But Father...",
      "choices": [],
-     "emotion": "sad"
+     "emotion": "teary"
     },
     {
      "kind": "Say",
@@ -16420,7 +16420,7 @@
      "speaker": "tezca_prince",
      "text": "They came. They actually came, and nothing went wrong.",
      "choices": [],
-     "emotion": "happy",
+     "emotion": "awe",
      "enter": "walk",
      "from": "left",
      "at": "left",
@@ -18020,7 +18020,7 @@
      "speaker": "tezca_prince",
      "text": "Broken? The wheel was broken?",
      "choices": [],
-     "emotion": "surprised"
+     "emotion": "awe"
     },
     {
      "kind": "Say",
@@ -19125,7 +19125,7 @@
      "speaker": "tezca_prince",
      "text": "We're going.",
      "choices": [],
-     "emotion": "angry"
+     "emotion": "determined"
     },
     {
      "kind": "Choice",
@@ -19307,7 +19307,7 @@
      "speaker": "tezca_prince",
      "text": "...We came as fast as we could.",
      "choices": [],
-     "emotion": "sad"
+     "emotion": "teary"
     },
     {
      "kind": "Say",
@@ -19533,7 +19533,7 @@
      "speaker": "tezca_prince",
      "text": "Then that's where we go. At first light.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Narrate",
@@ -19677,7 +19677,7 @@
      "speaker": "tezca_prince",
      "text": "Then we ask louder.",
      "choices": [],
-     "emotion": "angry"
+     "emotion": "determined"
     },
     {
      "kind": "Say",
@@ -19865,7 +19865,7 @@
      "speaker": "tezca_prince",
      "text": "Weaver. The warrior.",
      "choices": [],
-     "emotion": "surprised",
+     "emotion": "frightened",
      "enter": "fade",
      "at": "left"
     },
@@ -20153,7 +20153,7 @@
      "speaker": "tezca_prince",
      "text": "We're not leaving it here. Or him.",
      "choices": [],
-     "emotion": "angry"
+     "emotion": "determined"
     },
     {
      "kind": "Say",
@@ -20342,7 +20342,7 @@
      "speaker": "tezca_prince",
      "text": "When I see a gap, I'm going for that stone. Be ready, Weaver.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     }
    ]
   },
@@ -21035,7 +21035,7 @@
      "speaker": "tezca_prince",
      "text": "Then let me find them. The shards. Before anyone else puts more chains on people.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "center"
     },
@@ -21612,7 +21612,7 @@
      "speaker": "tezca_prince",
      "text": "...I'll play.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Choice",
@@ -21836,7 +21836,7 @@
      "speaker": "tezca_prince",
      "text": "He was going to...",
      "choices": [],
-     "emotion": "surprised",
+     "emotion": "frightened",
      "enter": "fade",
      "at": "left"
     },
@@ -21978,7 +21978,7 @@
      "speaker": "tezca_prince",
      "text": "Then this is the plan. Tomorrow night I go to the feast by the front door, as envoy. He won't send his panther in front of the whole city, and they'll all be watching me. Weaver, you take the others through the tunnel.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Choice",
@@ -22820,7 +22820,7 @@
      "speaker": "tezca_prince",
      "text": "Everyone, down! Back through the floor!",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "yelling"
     }
    ]
   },
@@ -24010,7 +24010,7 @@
      "speaker": "tezca_prince",
      "text": "I am Tezca, son of Balam, prince of Tonatitlan. I've come to speak to King K'inich, one royal house to another. And I've come for a friend.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Narrate",
@@ -25227,7 +25227,7 @@
      "speaker": "tezca_prince",
      "text": "Send an envoy first. Send me.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -26000,7 +26000,7 @@
      "speaker": "tezca_prince",
      "text": "My word. As long as I have any say, Chalchapan won't be traded away again. Not to the boar, not to his lord, not to anyone.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Narrate",
@@ -26126,7 +26126,7 @@
      "speaker": "tezca_prince",
      "text": "We can't beat him here. Back to the water gate!",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -26483,7 +26483,7 @@
      "speaker": "tezca_prince",
      "text": "The water's at our knees. Kanek, the boat!",
      "choices": [],
-     "emotion": "surprised"
+     "emotion": "frightened"
     }
    ]
   },
@@ -26742,7 +26742,7 @@
      "speaker": "tezca_prince",
      "text": "NELI! I know where you came from! You were born one of us!",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "centerright"
     },
@@ -26796,7 +26796,7 @@
      "speaker": "tezca_prince",
      "text": "I can't promise that for my father. It isn't mine to give. But I'll ask him, in front of his whole council, with your salt still on my hands. You have my word.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "right"
     },
@@ -26966,7 +26966,7 @@
      "speaker": "tezca_prince",
      "text": "A shard.",
      "choices": [],
-     "emotion": "surprised",
+     "emotion": "awe",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -27115,7 +27115,7 @@
     {
      "kind": "Narrate",
      "speaker": "",
-     "text": "The trees open. In a clearing of black water stand giant heads of dark stone, taller than houses, sunk to the chin in the mud: broad noses, heavy lips, helmets carved like close caps. Their eyes are closed, as if they are sleeping.",
+     "text": "The trees open. In a clearing of black water stand giant jaguar heads of dark stone, taller than houses, sunk to the chin in the mud, with carved bands across their brows. Their blank eyes stare over the water.",
      "choices": []
     },
     {
@@ -27151,7 +27151,7 @@
      "speaker": "tezca_prince",
      "text": "...That's ours. That's my family's jaguar.",
      "choices": [],
-     "emotion": "surprised",
+     "emotion": "awe",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -27233,7 +27233,7 @@
      "speaker": "tezca_prince",
      "text": "They built it. The Sunwheel. These people built it.",
      "choices": [],
-     "emotion": "surprised",
+     "emotion": "awe",
      "enter": "fade",
      "at": "left"
     },
@@ -27298,7 +27298,7 @@
      "speaker": "tezca_prince",
      "text": "That's my father's sword. Mazātl, that's my father's sword.",
      "choices": [],
-     "emotion": "surprised"
+     "emotion": "awe"
     },
     {
      "kind": "Say",
@@ -27633,7 +27633,7 @@
      "speaker": "tezca_prince",
      "text": "We take these home, both of them. And then we go south. To the mountains in the clouds.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Say",
@@ -27957,7 +27957,7 @@
      "speaker": "tezca_prince",
      "text": "I saw children on the docks so thin you could count their ribs. Fishing boats taxed until they rot at their moorings. Nets mended with thread, because the rope comes here. And I saw those same people bleeding beside me on the reef, for our stone.",
      "choices": [],
-     "emotion": "sad"
+     "emotion": "teary"
     },
     {
      "kind": "Say",
@@ -27972,7 +27972,7 @@
      "speaker": "tezca_prince",
      "text": "No. In mine.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Narrate",
@@ -28009,7 +28009,7 @@
      "speaker": "tezca_prince",
      "text": "I'll answer for it.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Narrate",
@@ -28825,7 +28825,7 @@
      "speaker": "tezca_prince",
      "text": "It's the mural. It's exactly the mural.",
      "choices": [],
-     "emotion": "surprised",
+     "emotion": "awe",
      "enter": "fade",
      "at": "left"
     },
@@ -29339,7 +29339,7 @@
      "speaker": "tezca_prince",
      "text": "I'm in your way. Both of you. And I'm not moving until you hear me.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -29394,7 +29394,7 @@
      "speaker": "tezca_prince",
      "text": "No. And no. But it'll be true by tonight, if you let it.",
      "choices": [],
-     "emotion": "serious"
+     "emotion": "determined"
     },
     {
      "kind": "Choice",
@@ -30544,7 +30544,7 @@
      "speaker": "tezca_prince",
      "text": "I will, Queen Jaci. I promise.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "centerright"
     }
@@ -31183,7 +31183,7 @@
      "speaker": "tezca_prince",
      "text": "There's no time to set them. I'll bring them back.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "left"
     },
@@ -31308,7 +31308,7 @@
      "speaker": "tezca_prince",
      "text": "Where is everyone?",
      "choices": [],
-     "emotion": "sad",
+     "emotion": "frightened",
      "enter": "fade",
      "at": "left"
     },
@@ -31835,7 +31835,7 @@
      "speaker": "tezca_prince",
      "text": "Everyone! Now!",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -31895,7 +31895,7 @@
      "speaker": "tezca_prince",
      "text": "They're not yours!",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "right"
     },
@@ -31951,7 +31951,7 @@
      "speaker": "tezca_prince",
      "text": "Itzel told me to leave them. I didn't listen.",
      "choices": [],
-     "emotion": "sad",
+     "emotion": "grieving",
      "enter": "fade",
      "at": "left"
     },
@@ -31998,7 +31998,7 @@
      "speaker": "tezca_prince",
      "text": "Bram... I'm sorry about Durgan.",
      "choices": [],
-     "emotion": "sad"
+     "emotion": "grieving"
     },
     {
      "kind": "Say",
@@ -32083,7 +32083,7 @@
      "speaker": "tezca_prince",
      "text": "I lost the stones. What do I tell my father?",
      "choices": [],
-     "emotion": "sad",
+     "emotion": "teary",
      "enter": "fade",
      "at": "right"
     },
@@ -32141,7 +32141,7 @@
      "speaker": "tezca_prince",
      "text": "Father. I lost them. The stones I carried. He has them, and Ehecatepec's, and he's...",
      "choices": [],
-     "emotion": "sad",
+     "emotion": "teary",
      "enter": "fade",
      "at": "left"
     },
@@ -32374,7 +32374,7 @@
      "speaker": "tezca_prince",
      "text": "Then we go tonight, and we burn it.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "right"
     },
@@ -32730,7 +32730,7 @@
      "speaker": "tezca_prince",
      "text": "Then this is the plan. Pizo goes under the water and cuts their guard boats loose, so nobody follows us. Xico and Mateo take the fire pots to the big stacks. Reyn watches the hounds. When the boats drift, Reyn whistles, and we light everything at once.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "right"
     },
@@ -32852,7 +32852,7 @@
      "speaker": "tezca_prince",
      "text": "Back to the canoes! We've done enough!",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "centerleft"
     }
@@ -32928,7 +32928,7 @@
      "speaker": "tezca_prince",
      "text": "No. No, no. We freed them. We freed every one of them.",
      "choices": [],
-     "emotion": "sad"
+     "emotion": "teary"
     },
     {
      "kind": "Say",
@@ -33180,7 +33180,7 @@
      "speaker": "tezca_prince",
      "text": "I can't hold it! The stone's not in anyone's hand but his!",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "frightened",
      "enter": "fade",
      "at": "left"
     },
@@ -33463,7 +33463,7 @@
      "speaker": "tezca_prince",
      "text": "I don't know who I'd be without you. I don't think I'd be anyone.",
      "choices": [],
-     "emotion": "sad"
+     "emotion": "teary"
     },
     {
      "kind": "Narrate",
@@ -33665,7 +33665,7 @@
      "speaker": "tezca_prince",
      "text": "Then we split. I take the lake, with Ari and Kanek, and Xico and Pizo. Kanek's shallows. We run the boats aground.",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "determined",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -33841,7 +33841,7 @@
      "speaker": "tezca_prince",
      "text": "Then don't take mine!",
      "choices": [],
-     "emotion": "angry"
+     "emotion": "yelling"
     },
     {
      "kind": "Choice",
@@ -34085,7 +34085,7 @@
      "speaker": "tezca_prince",
      "text": "She isn't wrong.",
      "choices": [],
-     "emotion": "sad",
+     "emotion": "grieving",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -34253,7 +34253,7 @@
      "speaker": "tezca_prince",
      "text": "Fill the last jars! Everyone else, hold them off!",
      "choices": [],
-     "emotion": "serious",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "centerright"
     },
@@ -34364,7 +34364,7 @@
      "speaker": "tezca_prince",
      "text": "Elden! It's us!",
      "choices": [],
-     "emotion": "surprised",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "right"
     },
@@ -34601,7 +34601,7 @@
      "speaker": "tezca_prince",
      "text": "And I woke it.",
      "choices": [],
-     "emotion": "sad",
+     "emotion": "grieving",
      "enter": "fade",
      "at": "right"
     },
@@ -34838,7 +34838,7 @@
      "speaker": "tezca_prince",
      "text": "The wheel. Father!",
      "choices": [],
-     "emotion": "surprised",
+     "emotion": "frightened",
      "enter": "fade",
      "at": "right"
     }
@@ -34923,7 +34923,7 @@
      "speaker": "tezca_prince",
      "text": "FATHER!",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "yelling",
      "enter": "fade",
      "at": "left"
     },
@@ -35011,7 +35011,7 @@
      "speaker": "tezca_prince",
      "text": "My father said a chief keeps his people safe. I'm keeping them safe from you.",
      "choices": [],
-     "emotion": "angry",
+     "emotion": "determined",
      "enter": "fade",
      "at": "right"
     }
@@ -35204,7 +35204,7 @@
      "speaker": "tezca_prince",
      "text": "That's not... My friends, they...",
      "choices": [],
-     "emotion": "sad",
+     "emotion": "teary",
      "enter": "fade",
      "at": "centerleft"
     },
@@ -35251,7 +35251,7 @@
      "speaker": "tezca_prince",
      "text": "Then what do I do?",
      "choices": [],
-     "emotion": "sad"
+     "emotion": "teary"
     },
     {
      "kind": "Narrate",
