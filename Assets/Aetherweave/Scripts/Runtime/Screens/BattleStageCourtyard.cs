@@ -296,13 +296,6 @@ namespace Aetherweave
             lake.Plane(new Vector3(0f, -0.6f, 102.5f), 1000f, 245f, 8f);
             Piece("Lake", lake.ToMesh("Lake"), lakeMat, root, false);
 
-            var plaster = Mat("plaster_wall", new Color(0.93f, 0.89f, 0.80f), Color.white, 0.08f, 0f, 0.4f);
-            var red = Mat("roof_red", new Color(0.66f, 0.20f, 0.14f), Color.white, 0.12f, 0f, 0.4f);
-            var stone = Mat("plaza_stone", new Color(0.68f, 0.62f, 0.54f), Color.white, 0.1f, 0f, 0.4f);
-            var green = Mat("grass_chinampa", new Color(0.45f, 0.55f, 0.30f), Color.white, 0.05f, 0f, 0.4f);
-            var bP = new StageMesh.Builder(); var bR = new StageMesh.Builder(); var bS = new StageMesh.Builder(); var bG = new StageMesh.Builder();
-            var r = new System.Random(77);
-
             // islands: centre x, z, width, depth (left cluster x -90..-8, z 30..90; right cluster x 20..100, z 35..95)
             float[,] isles =
             {
@@ -311,67 +304,9 @@ namespace Aetherweave
                 { 34f, 42f, 24f, 14f }, { 62f, 48f, 30f, 18f }, { 90f, 58f, 22f, 16f }, { 42f, 70f, 30f, 18f },
                 { 76f, 86f, 32f, 16f }, { 28f, 92f, 20f, 12f }
             };
-            for (int i = 0; i < isles.GetLength(0); i++)
-            {
-                var ic = new Vector3(isles[i, 0], 0f, isles[i, 1]);
-                float iw = isles[i, 2], id = isles[i, 3];
-                var rot = Quaternion.Euler(0f, (float)(r.NextDouble() * 16.0 - 8.0), 0f);
-                // the island: a stone rim with a green top
-                bS.Box(ic + new Vector3(0f, -0.3f, 0f), new Vector3(iw + 1.5f, 1f, id + 1.5f), rot, 3f);
-                bG.Box(ic + new Vector3(0f, 0.25f, 0f), new Vector3(iw, 0.1f, id), rot, 3f);
-                // houses in rows, a few gaps; one small temple on every third island
-                bool hasTemple = i % 3 == 1;
-                for (float lz = -id * 0.5f + 2.5f; lz < id * 0.5f - 2f; lz += 6.5f)
-                {
-                    for (float lx = -iw * 0.5f + 3f; lx < iw * 0.5f - 2f;)
-                    {
-                        float hw = 4f + (float)r.NextDouble() * 4f, hd = 4f + (float)r.NextDouble() * 2.5f, hh = 3f + (float)r.NextDouble() * 3f;
-                        if (lx + hw * 0.5f > iw * 0.5f) break;
-                        bool skip = r.NextDouble() < 0.18 || (hasTemple && Mathf.Abs(lx + hw * 0.5f) < 6f && Mathf.Abs(lz) < 5f);
-                        if (!skip)
-                        {
-                            var hc = ic + rot * new Vector3(lx + hw * 0.5f, 0.3f + hh * 0.5f, lz);
-                            bP.Box(hc, new Vector3(hw, hh, hd), rot, 3f);
-                            double roll = r.NextDouble();
-                            if (roll < 0.4) bR.Box(hc + new Vector3(0f, hh * 0.5f + 0.15f, 0f), new Vector3(hw + 0.4f, 0.3f, hd + 0.4f), rot, 2f);
-                            else if (roll < 0.6) bR.Box(hc + new Vector3(0f, hh * 0.5f - 0.35f, 0f), new Vector3(hw + 0.08f, 0.35f, hd + 0.08f), rot, 2f);
-                        }
-                        lx += hw + 1f + (float)r.NextDouble() * 1.5f;
-                    }
-                }
-                if (hasTemple)
-                {
-                    for (int t = 0; t < 3; t++)
-                    {
-                        float tw = 9f - t * 2.4f;
-                        bS.Box(ic + new Vector3(0f, 0.3f + t * 1.6f + 0.8f, 0f), new Vector3(tw, 1.6f, tw), rot, 3f);
-                    }
-                    bP.Box(ic + new Vector3(0f, 5.1f + 1.1f, 0f), new Vector3(3f, 2.2f, 2.4f), rot, 3f);
-                    bR.Box(ic + new Vector3(0f, 5.1f + 2.4f, 0f), new Vector3(3.6f, 0.4f, 3f), rot, 2f);
-                }
-            }
-
             // causeways across the lake: a long one out to the left of the temple, a short one on the right
-            Causeway(bS, new Vector3(-26f, 0f, 17f), new Vector3(-58f, 0f, 150f), 4f);
-            Causeway(bS, new Vector3(24f, 0f, 17f), new Vector3(40f, 0f, 36f), 3.5f);
-
-            Piece("CityPlaster", bP.ToMesh("CityPlaster"), plaster, root, false);
-            Piece("CityRed", bR.ToMesh("CityRed"), red, root, false);
-            Piece("CityStone", bS.ToMesh("CityStone"), stone, root, false);
-            Piece("CityGreen", bG.ToMesh("CityGreen"), green, root, false);
-        }
-
-        /// <summary>A thin causeway box from a to b (on the water) with low posts every 10 m.</summary>
-        static void Causeway(StageMesh.Builder b, Vector3 a, Vector3 z, float width)
-        {
-            var d = z - a; d.y = 0f;
-            float len = d.magnitude;
-            var rot = Quaternion.LookRotation(d / len);
-            var mid = (a + z) * 0.5f;
-            b.Box(new Vector3(mid.x, -0.25f, mid.z), new Vector3(width, 0.7f, len), rot, 3f);
-            for (float t = 5f; t < len; t += 10f)
-                for (int s = -1; s <= 1; s += 2)
-                    b.Box(a + rot * new Vector3(s * width * 0.5f, 0.35f, t), new Vector3(0.35f, 0.5f, 0.35f), rot, 1f);
+            float[,] roads = { { -26f, 17f, -58f, 150f, 4f }, { 24f, 17f, 40f, 36f, 3.5f } };
+            IslandCity(root, isles, roads, 77);
         }
 
         // ---------------------------------------------------------------- layer 5: mountains, volcano, sky

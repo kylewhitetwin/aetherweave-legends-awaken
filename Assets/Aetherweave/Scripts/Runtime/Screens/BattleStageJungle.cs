@@ -345,7 +345,7 @@ namespace Aetherweave
                     case Kind.Dark: Card(k[dark], at - new Vector3(0f, 0.05f, 0f), i.r * 2f, i.h, right, i.seed % 2 == 0); break;
                     case Kind.Vine: Card(k[vine], at, i.r * 2f, i.h, right); break;
                     case Kind.Bough: k[dark].Card(at, i.r * 2f, i.h, right, new Vector2(i.seed % 2, 1f), new Vector2(1 - i.seed % 2, 0f)); break;   // upside down: leaves hang from above
-                    case Kind.Rock: Stone(k[rock], at, i); break;
+                    case Kind.Rock: Stone(k[rock], at, i.r, i.h, i.seed); break;
                     case Kind.Log:
                     {
                         var lie = Quaternion.Euler(0f, 112f, 0f) * Quaternion.Euler(90f, 0f, 0f);
@@ -408,27 +408,6 @@ namespace Aetherweave
                 var turn = Quaternion.Euler(0f, a, 0f);
                 b.Frustum(at + turn * new Vector3(0f, 0.62f * r, r * 0.8f), r * 0.36f, r * 0.10f, r * 2.1f, 6, 1.6f, false, turn * Quaternion.Euler(108f, 0f, 0f));
             }
-        }
-
-        /// <summary>A lumpy half-buried stone.</summary>
-        static void Stone(StageMesh.Builder b, Vector3 at, Item i)
-        {
-            const int Seg = 9, Rings = 4;
-            var dice = new System.Random(i.seed * 31 + 5);
-            var p = new Vector3[Rings + 1, Seg];
-            for (int y = 0; y <= Rings; y++)
-                for (int x = 0; x < Seg; x++)
-                {
-                    float el = y / (float)Rings * Mathf.PI * 0.5f, a = x * 2f * Mathf.PI / Seg, k = y == Rings ? 1f : 0.86f + (float)dice.NextDouble() * 0.28f;
-                    p[y, x] = at + new Vector3(Mathf.Sin(a) * Mathf.Cos(el) * i.r * k, Mathf.Sin(el) * i.h * Mathf.Min(1f, k) - 0.05f, Mathf.Cos(a) * Mathf.Cos(el) * i.r * k);
-                }
-            for (int y = 0; y < Rings; y++)
-                for (int x = 0; x < Seg; x++)
-                {
-                    int x1 = (x + 1) % Seg;
-                    float u0 = x * 0.5f, u1 = (x + 1) * 0.5f, v0 = y * 0.35f, v1 = (y + 1) * 0.35f;
-                    b.Quad(p[y, x1], p[y + 1, x1], p[y + 1, x], p[y, x], new Vector2(u1, v0), new Vector2(u1, v1), new Vector2(u0, v1), new Vector2(u0, v0));
-                }
         }
 
         /// <summary>The farmer's hut: clay walls on a low step, a dark door, a deep thatched roof.</summary>
@@ -499,8 +478,6 @@ namespace Aetherweave
 
         // ================================================================ what moves
 
-        /// <summary>Things that drift: leaves falling, fireflies, banks of mist, smoke.</summary>
-        class Drift { public Vector3 p; public float speed, phase, size; }
         Drift[] falling, flies, banks, puffs;
         StageMesh.QuadBatch fallB, flyB, bankB, puffB;
 
@@ -562,16 +539,7 @@ namespace Aetherweave
             }
             if (bankB != null)
             {
-                float strength = (look.mood == StageMood.Mist ? 0.55f : 0.3f);
-                for (int i = 0; i < banks.Length; i++)
-                {
-                    var f = banks[i];
-                    float s = -26f + Mathf.Repeat(f.p.x + 26f + time * f.speed, 56f);
-                    var at = At(s, f.p.y, f.p.z);
-                    float a = strength * Mathf.Clamp01((s + 26f) / 8f) * Mathf.Clamp01((30f - s) / 8f);
-                    bankB.Set(i, at, f.size, f.size * 0.25f, StageMesh.YawRight(at, eye), new Color(0.92f, 0.97f, 0.96f, a));
-                }
-                bankB.Apply();
+                MistBanks(bankB, banks, time, eye, look.mood == StageMood.Mist ? 0.55f : 0.3f);
             }
             if (puffB != null)
             {
