@@ -9,6 +9,7 @@ Stone Guardian and the Jadeheart Golem boss. Run after campaign_ch6.py:
 Script lines as in campaign_ch1.py. Running it again replaces Chapter 7 rather than adding it twice.
 """
 import json, os, sys
+import loans   # trial fighters: who the story puts in a fight, and who may be borrowed
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from campaign_ch1 import scene, CONTENT
@@ -265,7 +266,7 @@ def main():
               "waves": [{"enemies": w} for w in waves]}
         if intro: st["intro"] = "stage_" + sid; new_scenes.append(scene("stage_" + sid, *intro))
         if outro: st["outro"] = "stage_" + sid + "_after"; new_scenes.append(scene("stage_" + sid + "_after", *outro))
-        new_stages.append(st)
+        new_stages.append(loans.apply(st))
     d["stages"] = stages[:at] + new_stages + stages[at:]
     d["stories"] = [s for s in d["stories"] if s["id"] not in gone] + new_scenes
     eids = {e["id"] for e in ENEMIES}
